@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412877;
-	b=XfqediAq1z+icfXh9FknCnFaAiKWcjnmiJyUvy6uxtR2zqLhZK3DVjAnIRkwByV0NLEg
-	 g4/Ar7skgD7FHHcHPxyE4Bp2NWedEtVehRebolhEXQyku/ZVld2sNwkQ0cEMVC/59GB/T
-	 j506RVJzl0gtwgijvHkqaBMpb5r8mBGJTBnRL3fCwVKx7m+liqB72ZyhphqSdxv0qZS7w
-	 0gUUzo2BFc1HVuyjQ9P0P3CBwTlod4XOSD5N48KgvlHBd5iqU8xi5Mqu6hgk/CPjDxt+n
-	 c6zgNP2uZohLwDTfGrTlrcNudChhQzfRyZKrE3NhLK9ciIKA5OxILJ21puPrd7kcLaQ==
+	t=1796412916;
+	b=ywGNjHLj73m1Bzhlog3ErCa+0oumVuvilEcyi/jRjaC8FBE5tobP5byGWL+U6K/dD9N1
+	 KBACG95UyQf75MyHnJX88V7m5ihxna7Tb4po+TDEkzOp7HKOikq9VdHKoMuWu+gANoljI
+	 iP29OiPZ4/SAtHj8ti+VfajiUe+hdhUL4RHxxl4XCXck73ZTHcFYOtYf9t3de6ytCi1FL
+	 2vODY92bdxNHM2lFP/Vk8bZXGMJgm2DllJDh4bWiEcF04ngmEfLPvKKuxuv1cRnni4DW/
+	 ZuSLA70c6Odzoi1y3kzvgKXAXvnDRFr+uJWpy0ad22rtoQAl9geXd1uyBJ1PvLrzTZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412877;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=BGg51Oznrkdw3BgoblulMWyPb57s/rJiyiNVpJKoRHk=;
-	b=EpyxOa228CdeSHxjjSBsHoqP4ql9LqNRYgxxv23Q8/rAg9q5f1ir9P4+glMgNcrJamUT
-	 gvZ8Uw0vKPToiGMoWPr7ab4T6zvALZHnXdr5y0YcFmhZJQalcBF3qJJx4JQzsc0G8a/R7
-	 tNiwAmpOEVPF31r4IvP2/wncAA29sxzjyGwl4t85YRyUAP7Okyesz81VOuSXH1qdDH+EF
-	 WPMLxuZz8DcPIeDKUxKqVw0JwB2wfJztIZIdiAC22vB3CC18ALuCGZ0HKaZsOVKh+jFLb
-	 hIEmToGOjvWISByVuB8U7+nuU9oPK8c5i9n/Pnyp8wEhD0jFYtfkCWWg5bOPEVWbCcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412916;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=E5PfgxyBCrq4v7AbUuC+ez+H3iqnyEcYjKAc+I1uMKU=;
+	b=z3ptKtMWmUNJoR5zD1MFyVahQjgIpQ/s30QQ8+j8J3q0bPF2G7MJ/OiAWepyfhckrNu9
+	 1fFiVQJ7j3QlxERbAo2lsIBrzbZgQH/cDnG0Fmqdp2Z6xxwtcZGpdydo28fvIxu7msISc
+	 kub3k536pCgIfISQJB9qU2LOSrhMQvXvObxibfGXXarB4Cwtmsrx8Xm/7xqE1Nn2InOym
+	 nIRMdzOAR2gThwZhL+CiyLttdErXe/ojttIRl2B31nwe+iP/JjyiWDNsaPPaY9QtAG+WU
+	 gXmvONC57KTTPtpViD96q0RWMyxfxOJt1JiJyQ+jzMCHm88zIsY7IGeQEB4oWxlCuYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=QiyoalAz;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E5CC606A322;
-	Fri,  4 Dec 2026 19:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E5CC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPufYS10;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7785A606A322;
+	Fri,  4 Dec 2026 19:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=QiyoalAz
-Received: from [10.0.0.239] (unknown [4.194.122.170])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 249DB20B7178;
-	Fri,  4 Dec 2026 11:34:22 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 249DB20B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796412869;
-	bh=BGg51Oznrkdw3BgoblulMWyPb57s/rJiyiNVpJKoRHk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=QiyoalAzoUxbWu7F0ZAGdJBQTjEEe7L0Os1k450kSty/6I1gNBfO06ITM23ggMLuL
-	 sAbMYeV8AIQ+V3/eTH7e+VGLh5i4vWCfVYF2T1sQvNl+6kw97Al+oTq31IHmp0vp0a
-	 BaExLs54NwEiDmx0Yh4ImX5hJb2PgCpfAJelrc7I=
-Message-ID: <8c5802dd-89b8-4c00-a2d6-e278ff152ed9@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 11:34:20 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPufYS10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9981F0093B;
+	Fri,  4 Dec 2026 19:35:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796412916;
+	bh=E5PfgxyBCrq4v7AbUuC+ez+H3iqnyEcYjKAc+I1uMKU=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=UPufYS10Tq0X5R5y4Fc60bjjF0ZCytg5QIMUb5qw4HARtHWMQkeaV9lg7BVmgBs8H
+	 /zeIds0zdCwIYvdAQnM/UYebRn2t7N6avqrEjWXFJXUXZpzYaI52qx8/O4PaAj/XlK
+	 KSlTK9+KkxiavOOYjvMHfIK7CFWrsBFHcaCEmcZuDHm2aK/ElWS3Eklkl0AE+2waxV
+	 okMD98U2mgf/zW3ipUYIBP2SBRPEbn6VxhOsuiNLdnpRAt2E+VPpDTGYYPRtnAa57H
+	 +NXHbh3YeTB7+f6GCeOTyxXuMMgh1qXnScGY7UZanadCibONrhgxOh1oQpMMFm6cWm
+	 EoVkpFif4w2ag==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,406 +48,176 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mshv_vtl: Add a per-CPU transition statistics ioctl
-To: Naman Jain <namjain@linux.microsoft.com>, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, corbet@lwn.net
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mhklinux@outlook.com,
- romank@linux.microsoft.com, skinsburskii@linux.microsoft.com,
- muislam@microsoft.com, anbelski@linux.microsoft.com,
- linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, ssengar@linux.microsoft.com
-References: <20261203112422.52576-1-namjain@linux.microsoft.com>
-Content-Language: en-US
-From: Hardik Garg <hargar@linux.microsoft.com>
-In-Reply-To: <20261203112422.52576-1-namjain@linux.microsoft.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 04 Dec 2026 20:35:06 +0100
+Message-Id: <DNC788CJTLSQ.1TK0KU1FNOOFW@kernel.org>
+Subject: Re: [PATCH v6 13/34] gpu: nova-core: mm: add BarMapping
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <d01864cd0dfa8d0bc5e8539f588b76a358024bf2.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <d01864cd0dfa8d0bc5e8539f588b76a358024bf2.1796191007.git.alkumar@nvidia.com>
 
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> +/// A BAR mapping that borrows its backing VRAM allocation.
+> +#[must_use]
+> +pub(crate) struct BarMapping<'pool, 'map, 'gpu> {
 
-On 12/3/2026 3:24 AM, Naman Jain wrote:
-> The VTL driver does not expose per-CPU transition counts or timing.
-> This information is important to track number of VTL transitions based
-> on the use-case, debug issues where a VP gets stuck in VTL2 etc.
-> It is needed in production, where debugfs and tracing are not enabled.
-> Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
-> information periodically or on error handling paths. Report switch
-> counts in each direction, the latest timestamps, and total and maximum
-> interval durations. Include the last observed state so userspace
-> can calculate the age of an unfinished interval. These are elapsed times,
-> not exclusive CPU execution times.
->
-> Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl. Include a
-> flags field and reserved space so the interface can be extended later.
->
-> Use ioctl number 0x46 and capability 0x5 to avoid numbers already used
-> by out-of-tree OpenHCL interfaces.
->
-> While at it, remove the unused num_vtl0_transitions counter.
-> Add documentation in a generic VTL interface file. Documentation for
-> existing ioctls is outside the scope of this patch.
->
-> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
-> ---
-> Changes since v2:
-> https://lore.kernel.org/all/20261203054302.3544702-1-namjain@linux.microsoft.com/
-> Address Sashiko AI review -
-> - Use per-CPU sequence counters so readers do not block transition updates.
-> - Cacheline-align the per-CPU statistics with DEFINE_PER_CPU_SHARED_ALIGNED().
-> - Remove the contention-related EAGAIN error and update the documentation.
-> Other changes:
-> - Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl.
-> - Add a flags field and reserved space so the struct can be extended.
-> - Rename the count and timestamp fields to state the switch direction.
->
-> Changes since v1:
-> https://lore.kernel.org/all/20261117081211.2063781-1-namjain@linux.microsoft.com/
-> Address Hardik's review comments -
-> - Rename the per-CPU variable to mshv_vtl_cpu_stats.
-> - Change the ioctl number from 0x41 to 0x46 to avoid existing OpenHCL
->   allocations, and explain the choice in the commit message.
->
->  Documentation/virt/hyperv/index.rst    |   1 +
->  Documentation/virt/hyperv/mshv-vtl.rst | 106 +++++++++++++++++++++++++
->  drivers/hv/mshv_vtl_main.c             |  77 +++++++++++++++++-
->  include/uapi/linux/mshv.h              |  43 ++++++++++
->  4 files changed, 225 insertions(+), 2 deletions(-)
->  create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
->
-> diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
-> index c84c40fd61c91..9fcff8c0f7db8 100644
-> --- a/Documentation/virt/hyperv/index.rst
-> +++ b/Documentation/virt/hyperv/index.rst
-> @@ -13,3 +13,4 @@ Hyper-V Enlightenments
->     vpci
->     hibernation
->     coco
-> +   mshv-vtl
-> diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
-> new file mode 100644
-> index 0000000000000..d28bc08686c81
-> --- /dev/null
-> +++ b/Documentation/virt/hyperv/mshv-vtl.rst
-> @@ -0,0 +1,106 @@
-> +.. SPDX-License-Identifier: GPL-2.0
+This can be reduced to only two lifetimes, without Mutex<GpuMm<'gpu>> makei=
+ng
+'gpu invariant (which goes away on latest drm-rust-next) it can even be uni=
+fied
+to a single lifetime.
+
+However, a single lifetime may be inconvinient for the region() accessor, a=
+s it
+would only expose a common lifetime. So I think it makes more sense to keep=
+ two
+lifetimes.
+
+I think 'res or 'env for the shared lifetime of BarUserAccess and GpuMm, an=
+d
+'reg for the region lifetime is reasonable. A generic lifetime ('a, 'b) sho=
+uld
+be fine too.
+
+> +    /// Mapping of `region`.
+> +    access: BarUserAccess<'map, 'gpu>,
+> +    mm: &'map Mutex<GpuMm<'gpu>>,
+> +    /// The VRAM region that is mapped.
+> +    region: VramRegion<'pool>,
+> +    unmap_error: Option<Error>,
+
+Ugh, I don't like that, some more on this below.
+
+> +}
 > +
-> +MSHV VTL userspace interface
-> +============================
+> +#[expect(dead_code)]
+> +impl<'pool, 'map, 'gpu> BarMapping<'pool, 'map, 'gpu> {
+> +    /// Maps `region`, which must start and end on a page boundary.
+> +    pub(crate) fn new(
+> +        bar_user: &'map BarUser<'gpu>,
+> +        mm: &'map Mutex<GpuMm<'gpu>>,
+> +        region: VramRegion<'pool>,
+> +        writable: bool,
+> +    ) -> Result<Self> {
+> +        const U64_PAGE_SIZE: u64 =3D cv!(PAGE_SIZE);
 > +
-> +The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
-> +and run a lower VTL.
+> +        let range =3D region.range();
+> +        if !range.start.is_multiple_of(U64_PAGE_SIZE) || !range.end.is_m=
+ultiple_of(U64_PAGE_SIZE) {
+> +            return Err(EINVAL);
+> +        }
 > +
-> +The ioctls described below operate on a VTL file descriptor returned
-> +by ``MSHV_CREATE_VTL``.
+> +        let num_pages =3D usize::try_from(region.len() / U64_PAGE_SIZE).=
+map_err(|_| EOVERFLOW)?;
+> +        let mut pfns =3D KVec::with_capacity(num_pages, GFP_KERNEL)?;
+> +        for page in 0..num_pages {
+> +            let address =3D u64::from_safe_cast(page)
+> +                .checked_mul(U64_PAGE_SIZE)
+> +                .and_then(|byte_offset| byte_offset.checked_add(range.st=
+art))
+> +                .ok_or(EOVERFLOW)?;
+> +            pfns.push(Pfn::from(VramAddress::from_raw(address)), GFP_KER=
+NEL)?;
+> +        }
 > +
-> +MSHV_GET_VTL_STATS
-> +------------------
+> +        let access =3D bar_user.map(&mut mm.lock(), &pfns, writable)?;
 > +
-> +Return a snapshot of transition counts and timing for one Linux CPU.
-> +
-> +Set the ``cpu`` field in ``struct mshv_vtl_stats`` and set ``flags`` to
-> +zero before calling the ioctl. All other fields are output; ``pad`` and
-> +``reserved`` are returned as zero. Possible CPUs are accepted even when
-> +offline. Statistics are shared across VTL file descriptors and accumulate
-> +for the lifetime of the loaded driver.
-> +
-> +Userspace can check for this ioctl by calling ``MSHV_CHECK_EXTENSION``
-> +with ``MSHV_CAP_VTL_STATS`` on ``/dev/mshv``. It returns 1 when the ioctl
-> +is supported.
-> +
-> +.. kernel-doc:: include/uapi/linux/mshv.h
-> +   :identifiers: mshv_vtl_stats
-> +
-> +Accounting
-> +~~~~~~~~~~
-> +
-> +Each switch from VTL2 to the lower VTL increments ``to_lower_vtl_count``,
-> +and each switch back to VTL2 increments ``to_vtl2_count``. Every switch in
-> +an in-kernel re-entry loop is counted separately. Work or cancellation before a switch does not
-> +add a transition.
-> +
-> +All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
-> +
-> +* Lower-VTL intervals run from a switch to the lower VTL to the next
-> +  switch back to VTL2.
-> +* VTL2 intervals run from a switch back to VTL2 to the next switch to
-> +  the lower VTL.
-> +* Totals and maxima include completed intervals only.
-> +* The initial VTL2 interval before the first switch is not measured.
-> +
-> +The statistics work without tracing. They measure elapsed time,
-> +including switch overhead and descheduling, not exclusive CPU
-> +execution time. Only switches made through this driver's x86-64 Hyper-V
-> +return path are measured. Intervals are not split by target VTL.
-> +
-> +There is no reset, histogram, or transition-history buffer. Accounting
-> +adds two clock reads and short per-CPU critical sections to each switch.
-> +
-> +Current interval
-> +~~~~~~~~~~~~~~~~
-> +
-> +The ``state`` field reports the last observed software state:
-> +
-> +* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
-> +* VTL2: Use ``snapshot_ns - last_to_vtl2_ns``.
-> +* LOWER_VTL: Use ``snapshot_ns - last_to_lower_vtl_ns``.
-> +
-> +Counts, durations, and transition timestamps are zero before the first
-> +switch. The state does not prove that the CPU is currently executing in
-> +that VTL. An offline CPU retains its last recorded statistics.
-> +
-> +Errors
-> +~~~~~~
-> +
-> +* ``EINVAL``: The CPU number is outside the possible CPU set, or
-> +  ``flags`` is not zero.
-> +* ``EFAULT``: The userspace buffer could not be accessed.
-> +
-> +Reading another CPU's statistics does not send an IPI to that CPU.
-> +Readers retry if an update overlaps the snapshot; they do not hold a lock
-> +that blocks the transition path.
-> +
-> +Example
-> +~~~~~~~
-> +
-> +Using an existing VTL file descriptor::
-> +
-> +    struct mshv_vtl_stats stats = { .cpu = 0 };
-> +
-> +    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
-> +        perror("MSHV_GET_VTL_STATS");
-> +        return -1;
+> +        Ok(Self {
+> +            access,
+> +            mm,
+> +            region,
+> +            unmap_error: None,
+> +        })
 > +    }
 > +
-> +    printf("cpu=%u state=%u\n"
-> +           "to_lower_vtl_count=%llu to_vtl2_count=%llu\n"
-> +           "last_to_lower_vtl_ns=%llu last_to_vtl2_ns=%llu\n"
-> +           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
-> +           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
-> +           "snapshot_ns=%llu\n",
-> +           stats.cpu, stats.state,
-> +           (unsigned long long)stats.to_lower_vtl_count,
-> +           (unsigned long long)stats.to_vtl2_count,
-> +           (unsigned long long)stats.last_to_lower_vtl_ns,
-> +           (unsigned long long)stats.last_to_vtl2_ns,
-> +           (unsigned long long)stats.lower_vtl_total_ns,
-> +           (unsigned long long)stats.lower_vtl_max_ns,
-> +           (unsigned long long)stats.vtl2_total_ns,
-> +           (unsigned long long)stats.vtl2_max_ns,
-> +           (unsigned long long)stats.snapshot_ns);
-> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-> index 8e374c02128f3..4cbb17a2a6402 100644
-> --- a/drivers/hv/mshv_vtl_main.c
-> +++ b/drivers/hv/mshv_vtl_main.c
-> @@ -19,6 +19,8 @@
->  #include <linux/poll.h>
->  #include <linux/rcupdate.h>
->  #include <linux/file.h>
-> +#include <linux/seqlock.h>
-> +#include <linux/timekeeping.h>
->  #include <linux/vmalloc.h>
->  #include <asm/debugreg.h>
->  #include <asm/mshyperv.h>
-> @@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
->  static union hv_register_vsm_capabilities mshv_vsm_capabilities;
->  
->  static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
-> -static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
+> +    pub(crate) fn region(&self) -> &VramRegion<'pool> {
+> +        &self.region
+> +    }
 > +
-> +struct mshv_vtl_cpu_stats {
-> +	seqcount_t seq;
-> +	struct mshv_vtl_stats stats;
-> +};
+> +    fn access(&self) -> Result<&BarUserAccess<'map, 'gpu>> {
+> +        if self.access.mapped.is_none() {
+> +            return Err(ENODEV);
+> +        }
+> +        if let Some(error) =3D self.unmap_error {
+> +            return Err(error);
+> +        }
+> +        Ok(&self.access)
+> +    }
 > +
-> +static DEFINE_PER_CPU_SHARED_ALIGNED(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
-> +	.seq = SEQCNT_ZERO(mshv_vtl_cpu_stats.seq),
-> +};
+> +    /// Returns a typed MMIO view of a `T` located at the start of the m=
+apped region.
+> +    ///
+> +    /// Returns an error if the mapping is not live anymore, if a `T` do=
+es not fit within the
+> +    /// region, or if the region is not properly aligned for `T`.
+> +    pub(crate) fn view<T>(&self) -> Result<Mmio<'_, T>> {
+> +        // The mapping covers exactly the region, so this also checks th=
+at the `T` fits within it.
+> +        self.access()?.view(0)
+> +    }
 > +
->  static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
->  
->  static const union hv_input_vtl input_vtl_zero;
-> @@ -158,6 +169,8 @@ mshv_ioctl_check_extension(void __user *user_arg)
->  		return mshv_vsm_capabilities.return_action_available;
->  	case MSHV_CAP_DR6_SHARED:
->  		return mshv_vsm_capabilities.dr6_shared;
-> +	case MSHV_CAP_VTL_STATS:
-> +		return 1;
->  	}
->  
->  	return -EOPNOTSUPP;
-> @@ -649,6 +662,37 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
->  	return 1;
->  }
->  
-> +static void mshv_vtl_record_transition(bool to_lower_vtl)
-> +{
-> +	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
-> +	struct mshv_vtl_stats *stats = &cpu_stats->stats;
-> +	u64 now, elapsed;
-> +
-> +	/* Only the local CPU writes, with preemption and interrupts disabled. */
-> +	now = ktime_get_ns();
-> +	write_seqcount_begin(&cpu_stats->seq);
-> +
-> +	if (to_lower_vtl) {
-> +		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
-> +			elapsed = now - stats->last_to_vtl2_ns;
-> +			stats->vtl2_total_ns += elapsed;
-> +			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
-> +		}
-> +		stats->to_lower_vtl_count++;
-> +		stats->last_to_lower_vtl_ns = now;
-> +		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
-> +	} else {
-> +		elapsed = now - stats->last_to_lower_vtl_ns;
-> +		stats->lower_vtl_total_ns += elapsed;
-> +		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
-> +		stats->to_vtl2_count++;
-> +		stats->last_to_vtl2_ns = now;
-> +		stats->state = MSHV_VTL_STATS_STATE_VTL2;
-> +	}
-> +
-> +	write_seqcount_end(&cpu_stats->seq);
+> +    /// Unmap while retaining the mapping and its backing storage on fai=
+lure.
+> +    ///
+> +    /// The first error is retained; later calls do not retry the operat=
+ion.
+> +    pub(crate) fn unmap(&mut self) -> Result {
+> +        if let Some(error) =3D self.unmap_error {
+> +            return Err(error);
+> +        }
+
+So, this checks whether unmap() is called although it has been unmapped
+already...
+
+> +        let result =3D self.access.unmap(&mut self.mm.lock());
+> +        if let Err(error) =3D result {
+> +            self.unmap_error =3D Some(error);
+> +        }
+
+...and here the internal option is set, which also the below destructor nee=
+ds to
+distinguish between the two states 'mapped' and 'unmapped'.
+
+This is much better reflected by having separate types.
+
+> +        result
+> +    }
 > +}
 > +
->  static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
->  {
->  	struct hv_vp_assist_page *hvp;
-> @@ -672,7 +716,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
->  		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
->  	}
->  
-> +	mshv_vtl_record_transition(true);
->  	mshv_vtl_return_call(vtl0);
-> +	mshv_vtl_record_transition(false);
->  }
->  
->  static bool mshv_vtl_process_intercept(void)
-> @@ -725,7 +771,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
->  		local_irq_restore(irq_flags);
->  
->  		hvp = hv_vp_assist_page[smp_processor_id()];
-> -		this_cpu_inc(num_vtl0_transitions);
->  		switch (hvp->vtl_entry_reason) {
->  		case MSHV_ENTRY_REASON_INTERRUPT:
->  			if (!mshv_vsm_capabilities.intercept_page_available &&
-> @@ -807,6 +852,31 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
->  	return ret;
->  }
->  
-> +static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
-> +{
-> +	struct mshv_vtl_cpu_stats *cpu_stats;
-> +	struct mshv_vtl_stats stats;
-> +	unsigned int seq;
-> +	u32 cpu, flags;
-> +
-> +	if (get_user(cpu, &user_stats->cpu) ||
-> +	    get_user(flags, &user_stats->flags))
-> +		return -EFAULT;
-> +	if (flags || cpu >= nr_cpu_ids || !cpu_possible(cpu))
-> +		return -EINVAL;
-> +
-> +	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
-> +	do {
-> +		seq = read_seqcount_begin(&cpu_stats->seq);
-> +		stats = cpu_stats->stats;
-> +		stats.snapshot_ns = ktime_get_ns();
-> +	} while (read_seqcount_retry(&cpu_stats->seq, seq));
-> +	stats.cpu = cpu;
-> +	stats.flags = flags;
-> +
-> +	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
+> +impl Drop for BarMapping<'_, '_, '_> {
+> +    /// Drop unmaps the region and may sleep. Call [`Self::unmap`] to ob=
+serve errors;
+> +    /// on failure the owner must retain this object until device teardo=
+wn.
+> +    fn drop(&mut self) {
+> +        if self.unmap_error.is_some() {
+> +            return;
+> +        }
+> +        if let Err(error) =3D self.unmap() {
+> +            kernel::pr_err!("failed to unmap BAR1 region: {:?}\n", error=
+);
+> +        }
+> +    }
 > +}
 > +
->  static long
->  mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
->  {
-> @@ -826,6 +896,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
->  	case MSHV_RETURN_TO_LOWER_VTL:
->  		ret = mshv_vtl_ioctl_return_to_lower_vtl();
->  		break;
-> +	case MSHV_GET_VTL_STATS:
-> +		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
-> +		break;
->  	case MSHV_ADD_VTL0_MEMORY:
->  		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
->  		break;
-> diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
-> index 32ff92b6342b2..ae3167b93d256 100644
-> --- a/include/uapi/linux/mshv.h
-> +++ b/include/uapi/linux/mshv.h
-> @@ -330,6 +330,7 @@ struct mshv_get_set_vp_state {
->  #define MSHV_CAP_REGISTER_PAGE          0x1
->  #define MSHV_CAP_VTL_RETURN_ACTION      0x2
->  #define MSHV_CAP_DR6_SHARED             0x3
-> +#define MSHV_CAP_VTL_STATS              0x5
->  #define MSHV_MAX_RUN_MSG_SIZE                256
->  
->  struct mshv_vp_registers {
-> @@ -365,6 +366,47 @@ struct mshv_vtl_set_poll_file {
->  	__u32 fd;
->  };
->  
-> +#define MSHV_VTL_STATS_STATE_UNKNOWN	0
-> +#define MSHV_VTL_STATS_STATE_VTL2		1
-> +#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
-> +
-> +/**
-> + * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
-> + * @cpu: Input Linux CPU number.
-> + * @flags: Input flags; must be zero.
-> + * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
-> + * @pad: Reserved; returned as zero.
-> + * @to_lower_vtl_count: Number of switches from VTL2 to the lower VTL.
-> + * @to_vtl2_count: Number of switches back to VTL2.
-> + * @last_to_lower_vtl_ns: CLOCK_MONOTONIC time of the last lower-VTL switch.
-> + * @last_to_vtl2_ns: CLOCK_MONOTONIC time of the last switch back to VTL2.
-> + * @lower_vtl_total_ns: Total time of completed intervals in the lower VTL.
-> + * @lower_vtl_max_ns: Longest completed interval in the lower VTL.
-> + * @vtl2_total_ns: Total time of completed intervals in VTL2.
-> + * @vtl2_max_ns: Longest completed interval in VTL2.
-> + * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
-> + * @reserved: Reserved for future fields; returned as zero.
-> + *
-> + * All fields other than @cpu and @flags are output.
-> + * Durations are elapsed nanoseconds, not exclusive CPU execution time.
-> + */
-> +struct mshv_vtl_stats {
-> +	__u32 cpu;
-> +	__u32 flags;
-> +	__u32 state;
-> +	__u32 pad;
-> +	__u64 to_lower_vtl_count;
-> +	__u64 to_vtl2_count;
-> +	__u64 last_to_lower_vtl_ns;
-> +	__u64 last_to_vtl2_ns;
-> +	__u64 lower_vtl_total_ns;
-> +	__u64 lower_vtl_max_ns;
-> +	__u64 vtl2_total_ns;
-> +	__u64 vtl2_max_ns;
-> +	__u64 snapshot_ns;
-> +	__u64 reserved[4];
-> +};
-> +
->  struct mshv_vtl_hvcall_setup {
->  	__u64 bitmap_array_size; /* stores number of bytes */
->  	__u64 allow_bitmap_ptr;
-> @@ -392,6 +434,7 @@ struct mshv_sint_mask {
->  #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
->  #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
->  #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
-> +#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
->  #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
->  #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
->  
->
-> base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-
-Reviewed-by: Hardik Garg hargar@linux.microsoft.com
-
-
-Thanks,
-Hardik
-
