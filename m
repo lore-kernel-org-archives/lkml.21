@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382649;
-	b=j3EcZCfsTODi6srv5egc/0QJA6jT9SxUkTm8vTIrm0USfQxoxa06a90d8/RSh38mZp4N
-	 NzNRL99S3MLntTB0xiivg+xEvjmMp4ZIoeCFQ8TfdQhefFO6GDdsvcGco/mYx17n1xspx
-	 L7b9SKdFhhC4xGUQw/4opTquZcgXDiaxeLbzjVAXggDN7fmtniE8146hV6KzmKdL+oGtm
-	 J3wqIKI+lV5qWd/dqpGFHBOU0jeWyrM5LKx6/VV5aRogjOEL4UI9wWjBEZ4vG0jKgCmgm
-	 6sZp8ya68EwAhIUrruenRR7VGytvSAkwuGqDo8cynglB9eKWHRvTSgDjxYYnCCQf9kQ==
+	t=1796382663;
+	b=el6eZ4A35tRij9mXn4h+8JDA3RMlVM44dgNOX7wOMlgTw4ptISvTj1zAt4LTIj6wPVDF
+	 XDd9Mpxz5xEeMvEzeRly2DLM/Lzg/B0XK36O1JZPYPpeO/rUPJTofxW0AX3/ljyXLbzkB
+	 5Is/oHNzL22NwAB7kARRKD1/zP7rUGfkxfeDvw2pJ55KXqn3+q+PPaatJm3W1A/6hAmvm
+	 bXTgzpscR3PE9d7NMBQJyxdNvB8wgMPAXckG0VXRdtP6Aqvgc+lix3iBYkfDBAQiMKBs1
+	 HjxGfbuW1oCapxtF9CHkYRT26Ht0deP35m55Y6L7nVN7MAGoCOqVwrTfifHTlwWxbfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382663;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s/zWNcH1PSsehJBxSy4dQlrNnt3oyJH4gbxF8Vsc7vY=;
-	b=jUyWmM/3x7CDHrmiOgbLnLkAldGntd2KTN9K3I3U1zd9uOruz/fiibwObU9dq0TC4moc
-	 G9YYIoyOO+hWSmngRuU+VGtCE356QiZPBQgWxxBxo525ayLpexmNzOt7NicwCn7SSTtZT
-	 oJrPLY9x2jA8o0NV8bH1lraXXOA4GTUc7XgMprYMSRMTL///61X2SlHrWmeaO5SArIYRc
-	 CxwGLvcJualup26gZ0dqQxCmj0bLofMe1p6P1ETLBtt68PGDrBm1hHpxBAFnECWMg1Fon
-	 Tnl/V5WavgHjVx4ru9+MJD0Beo7Zb2QV1f2V+GxSj1aHqnbeA/uuH4bk2RCXjFfLofw==
+	bh=456ChJeCMVz9kkw/cTy8SurIDU8luN+oBSy9OrVhj6U=;
+	b=z+tfq2CMo3SN46iY+7XSa+GthseN9jEOFLOZGCQVvjeoyViSPMxnEOpVj6i38gn+7I2o
+	 pBxqsO1xkg6I/E17wMZmrunFCGQchr54skqiyI8EsihkKcNXgd2ewqkbHft3g6rcLx5Xv
+	 CDt3T6XsqeBdokXW2FnY4awj53VLIUGBRXhqi2h4SM5ScJek+KS+ghqxL9vxp7ZLvjNsf
+	 ICylzPdMzvSsGKKbM5E+ukObkROBtav/E4UUkiYo2/1WKE2GSBeEjRMVHCatWtynCgku2
+	 JIDrRXSgCXseWa1Uh7Cxfv2DOZ4F2unNbFUq2HDRstapnQ3gSKI5AfYDavrgFm2dqKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AonxsZKk;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBI+a7Lb;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC084606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:10:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC084606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3F2606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA3F2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AonxsZKk
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so4721885e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:10:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBI+a7Lb
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38699cf08dfso982858eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:11:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796382647; x=1796987447; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s/zWNcH1PSsehJBxSy4dQlrNnt3oyJH4gbxF8Vsc7vY=;
-        b=AonxsZKkG25vJVq/EaD/PbxaCkaNqfIpxuvX3luDcCf1S7O55PmnA/CrdQ6ZwSUwWE
-         Beg9etRtE2BofNtLMJForjb4XWUG507puSocuJTOqD2KXre22Yx3tmKuGVrMQSnuL+Rg
-         rildyApkXiq5AgzcMPZRcWyS0l5dJmVyt0lfwlD3eacm67+yEPhcVoD38EQjNsGf6zcw
-         48LqT6hkpTxrpmndTZjYBLFtIdW6p8x3WnM63GuNNtjFdxG44uLdI266jCqEGLCObw06
-         tZAOqVhH6/rnBvnNKI6cv3THHETX5LpJd3hE0JXPLJO1EciwXtkOIfxAmXdUMe7Ojp13
-         EoyQ==
+        d=gmail.com; s=20260707; t=1796382662; x=1796987462; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=456ChJeCMVz9kkw/cTy8SurIDU8luN+oBSy9OrVhj6U=;
+        b=GBI+a7Lb4p6GwvgGO/La1CUnIfZ7Fjj16sSC/z6pBMlIsdzK2aKbgzzc7QhdVa2IC6
+         8W+N7qRs+7FKbDJcjitJsm3iEnNnIwiPtUy/G/XxVKA5KzQacdBQM4QOGWwguXuRBH6/
+         130ViE4kd+Y3ZgjN/hHJD/Zvu2pLxnC4Eoh8fq2sjVlgbPWtSA6haDvwyb1f1nHqAEik
+         pViqpg9hDuzTWXLDx2L9rVvjWPktt9npR3SdGjuK9K0DQmOVxN0YHqD1ZwnTUpoVzq0c
+         fyNYW6TX0yVpZKu6Rc+xJoVz2TuCpKTYMQ7CLsMEkk6pGAKg/5SXAOaUqa2MSNBPQu/O
+         e2VQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796382647; x=1796987447;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796382662; x=1796987462;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s/zWNcH1PSsehJBxSy4dQlrNnt3oyJH4gbxF8Vsc7vY=;
-        b=jq5Ptpv2n7WhZDYz7ZKTLKg/rsSUAdSajcwHSHy3enjvbtRtF4WRJL95w/jpR38qvx
-         hlrtDPgTFza1DE43vUYj5C2mPSdZKmM/e96UEXQ6rDT3ICHawcFASNXRNYAg1j8jQD1t
-         eS/t1DexlgIU0jG5F6lZzUmSdzzBEToXAmX5Xf5avIcImzaLdtgeRJXecHVu5zL2I1Lx
-         xMHP+jVSlI0B352CuaawwFjiZBQf/gl+H9jK57jn4rPQHFs2BQk9NGPUA5PIb9thsoUR
-         X71iFrTfh5gA3d36vXwrUoQHCf45doF3EVg+IPyW2Qss1Alz871Tz/Y1iyoYhyFgV9Z+
-         DBiA==
-X-Forwarded-Encrypted: i=1; AL+hErGnPTIM00H+xF1xA78Tht9mnvJhykc+7XiDXpTSv2EE3DaHUrNVsqkdC9i/U8M6+02OdbYCUrP7UeZfUzE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wPrP28jmr/sNyaxfIM92nmtMhrOMzjqnUwC827KWi5aF6rQ67
-	V1SS2uQ2TLpuSGeuiKFkaqpNFEhbBeDsQgrBC5bSzVPoDJnNULgeaMbp
-X-Gm-Gg: AZFdTZcrMi6AiDBuNxBBt2sHKz1QI2ADvJUcIEfgSyjVKkqVxfy6KlrVJU0sLDXC49c
-	mhk2ByBX4zzbnPFTT0debBzBWhjMTlJjyWEhLTYumji/jFBygPBOJ4M8g56u3ZTs+1dPv/nLBqU
-	4NGA7G0R99KBs3KnQkHrtqQjyjkfpCd64Dt+fEGLTGBiWUM2FndCo4hdF+zaPACvIV1U8vqi1wO
-	r1MRv1qo2UQzhFtMXI7D9TZOuijAHmf7ezK590cX0eZOvS97E6fA9i8oQJa4mfokfTcCP73lXyZ
-	aEUPclgNEUGSMyUK/tUjdA+dvrbJ5q1QN2jGk43eP+AT9rY/ybdSUNg63vbCAMoqTUD2DcMQRed
-	fsNYrkA9csGCL5IiJaTAWLBfow9gsmH26fnrexJ2+7LcfMEebHFCSvAUab5om2aSGxRIvvnWkdB
-	4JCAHL4D8F+M5rmQMuEff5fg93pshYgVil2j2DYIVVm1BEKda3p6Klmd30T3ei8mVvSnrl0b6ba
-	Hu3pd+JY3CGmbTq9ZXvdOfTgE2Z36Lzlfplh8K3sXs4vFyNfj+i//vlJ3XuGE5GJ81NYbb4A+Do
-	dgQs9LHCuK6RCYeA0R4d8CScK99Y1FLQm5cRO/uPT3a8Z8AbNfZHbBQ=
-X-Received: by 2002:a05:600c:c8c:b0:4ba:761:c0c5 with SMTP id 5b1f17b1804b1-4bbeb8bd834mr30904045e9.5.1796382646855;
-        Fri, 04 Dec 2026 03:10:46 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890bcsm140246705e9.7.2026.12.04.03.10.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:10:46 -0800 (PST)
-Message-ID: <e4096b26-b8f5-4ebc-a55b-826426cca1ac@gmail.com>
-Date: Fri, 4 Dec 2026 12:10:43 +0100
+        bh=456ChJeCMVz9kkw/cTy8SurIDU8luN+oBSy9OrVhj6U=;
+        b=JMvnjN0swqpyzhPKUCOOMiNjWtd/7Md5O3/g4QuD54G+Ep1Q9dyKLsFEEfEB6DB+l8
+         6etccNuGBI81b5qQBPL80vj9y32HYtQzyDTLDFXCWUY9o1HIyFTSrl5nQ51QL/ZV9Ufc
+         5asnWAkN6zJgVqeZ09X0gN4jYc06X26J/Hfu6iHlV4eMTIG2J2i/nWnK8ywzc972gY0o
+         sytISkGaGek5G38oGIsFqhetpGzbUi/7Mw9UA17dDHC+xBjQVQ3OqR7NPVqSqqul1Okc
+         Uo/1NVm5FN/NIfVyt3f7Xy/yRdih7cfmPhcIE7ux+OYI+gqExSQL4w93d0I2WQeWe9Pt
+         OaLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEpjmgcFeQPFeKuiv4UYJJ3bbtp1Ol/wBmh0DsPmk0tLzgx7OPniHpmjc5a1bdGSM9z7XjBmEMkoOHg5UI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99T5xvfJPdRakmPMZtnT0rrAAEytNm/a+aLZztJvW/MTxswXI9
+	lXIh0GyOBqH0rYYXZ9EqhpA4xhRiDrJvwTGwSVADHQyqIhq/RHvBTGms
+X-Gm-Gg: AZFdTZd6D0ofEvi1dflWxaji/5TVu6EVPzpFumAq1Zzjvt36wLNGoqZ70AUPcGU1Ve2
+	2Xhkx9PkZxCsI/SBM46NUZicDKEdAy4JXTakGYw5ehh85oGCsT94jNS18qmPV8yXwcTrRdVgcBs
+	RjXwcJI8bhkwTaoASyz0VMLGARcrNhE918WaVnSP7tPQywGv5fLhzEEO/DC96xmHNrTWYCUsCvB
+	uEtBTZ8vHW/XDEP0qZE8LHMQCCrvCxw1gwiq4uCEPYuDySzRoJtn9NEF9jwQipFmUHZmj6sBZrq
+	IJTcJZLgmIgCXajlym4WGgRUX5yr2T+1sKgQ/yxWr64qdL1xek+NrBgj2gYjEHhkWHbT1Xwj/AN
+	NJOX1p/s79zvXC9kaGQr1Gk85G1ebJB7JQHxFWCWyB9ukFMgpvmMthnKASUoZEiJ4shI5mCg76t
+	ILhuWtE3BxFjHQq3PKXWEVs2NL4ZQ+P5wNl7lVfD8cB9ZBmYrLGtYkzHKbKc8xtEA6bC4FnROfk
+	DJeadVJxKiLvsXHFnaSYcOE+sEsleMtrWWyWOxWhCWAYFdvxsKrhJbGo8rcwU6wINgYfeefMBbG
+	wF/YlyVyvlu5AsF0ejBdm4Sf/zNlMjqhSC1My1/O2KT6oqukDg3QqA2x
+X-Received: by 2002:a05:7301:4e45:b0:386:b494:8642 with SMTP id 5a478bee46e88-387520ebe2emr1527915eec.13.1796382661426;
+        Fri, 04 Dec 2026 03:11:01 -0800 (PST)
+Received: from LAPTOP-LJ15R92N.localdomain ([152.56.181.33])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm7187808eec.23.2026.12.04.03.10.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:11:01 -0800 (PST)
+From: Akshat Rawat <akshatrawat095@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	Nuno Sa <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-iio@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Akshat Rawat <akshatrawat095@gmail.com>
+Subject: [PATCH] iio: adc: rockchip_saradc: disable vref on resume failure
+Date: Fri,  4 Dec 2026 11:12:37 +0000
+Message-ID: <20261204111238.425-1-akshatrawat095@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,82 +101,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
- range on 32-bit
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
-> vma_offset_end() to translate the end of the range in the file to an
-> address in the VMA, limited to the end of the VMA.
-> 
-> However, the end of the range can lie far beyond the end of the VMA, and
-> on 32-bit, calculating the address can overflow before we limit it.
-> 
-> Consequently, we might unmap only part of the VMA, or nothing at all. For
-> example, when punching a hole covering the first 4.5 GiB of a file that
-> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
-> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
-> anonymous folios in private mappings, and for example poison markers,
-> stay in the hole.
-> 
-> Let's fix it by checking whether the range ends beyond the VMA before
-> calculating the address, which also simplifies the code.
-> 
-> This has low urgency, as it requires 32-bit and punching a hole that
-> extends 4 GiB or more past the start of a mapping. No need to CC stable.
-> 
-> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+In rockchip_saradc_resume(), info->vref is enabled before preparing and
+enabling info->pclk and info->clk. If enabling either clock fails, the
+error paths return without disabling info->vref, leaving its enable
+count unbalanced.
 
-LGTM:
+Add an error unwind path to disable info->pclk (when enabling info->clk
+fails) and info->vref, matching rockchip_saradc_suspend().
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Fixes: 44d6f2ef94f9 ("iio: adc: add driver for Rockchip saradc")
+Signed-off-by: Akshat Rawat <akshatrawat095@gmail.com>
+---
 
+Compile-tested (x86_64 gcc 15.2.0, W=1, CONFIG_WERROR=y) with
+CONFIG_PM_SLEEP=y and CONFIG_PM=n; not tested on hardware.
+
+ drivers/iio/adc/rockchip_saradc.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
+index 5c45fae11890..f2f901017359 100644
+--- a/drivers/iio/adc/rockchip_saradc.c
++++ b/drivers/iio/adc/rockchip_saradc.c
+@@ -613,12 +613,18 @@ static int rockchip_saradc_resume(struct device *dev)
+ 
+ 	ret = clk_prepare_enable(info->pclk);
+ 	if (ret)
+-		return ret;
++		goto err_disable_vref;
+ 
+ 	ret = clk_prepare_enable(info->clk);
+ 	if (ret)
+-		clk_disable_unprepare(info->pclk);
++		goto err_disable_pclk;
++
++	return 0;
+ 
++err_disable_pclk:
++	clk_disable_unprepare(info->pclk);
++err_disable_vref:
++	regulator_disable(info->vref);
+ 	return ret;
+ }
+ 
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-cheers,
-jose a. p-a
+2.56.1.windows.2
+
