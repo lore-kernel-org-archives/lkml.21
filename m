@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386927;
-	b=nToBfPQViacksTEGVEAxuuvP1+OKgjqLZWOGolNcFAwhYQFcE/k1ayDSehgQt/OLo3nl
-	 241M3B5c1glNX6TbwLrvbEny2j2Ihgdq2+izZr8UMGfE6sw6JQZjPyYXKcaIKBYZW9Sd6
-	 agjh3aRav9wUaO6sqt5OR5gXTr3lF3IfBAzFu6D/+5JdjRm14nmp8Lq9SoxwCNnFM9x3G
-	 mbc6H6Xqlwjs3hjAvncNzWUn7Bi7fBq8sTCu9uA4NI+D30lMFAO0O37VzXinSpJWUoDEN
-	 qeT82zlwPixa1xG+5rVLD2TLEYRt/FHs8BetehqFGCRSJuq3eJt8/9Ud+sd6LuBtWSQ==
+	t=1796386922;
+	b=L8ARTTZj6QeXKGMM8PwcT/UKP5ODJgAUXm/2DtxOV8IBuSgp8fmzwQtcDJn0JE/Opyq8
+	 ZyWwNpObjRhZrTUN5XVEZIxcRwjoS2dK+kmRSo9x8B/WOYo+C4QF6Ju8PXUdMfdE7H6Hd
+	 3sb0jGbQlJ3N4MlW9NIDom7t4s8rysSwAv1frF+8YnnNcejgT268ZCJKinbES2ORDZL0H
+	 mBCuP9hyytuXP6Wl6YYHgl+EeWj0vx68ilH9ShSWCqGJ4BuhqSgVyUFvuhsDeequo42Te
+	 BpqGxBe3G5bK/tbAYSqxU4DpKGHpVDmwY0boh5gbzlX7LAoTZ2SpMpZg/9/B9N9VgVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386927;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386922;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
-	b=YLiEwVreFBr2XncQSmjKGtwv/f3Dt9/PjxzIAq6ozedF9L0BEehNOAIJtIUN+7P2Y4Rh
-	 BgAcbyhyVKU/GvcDnDsaD2xSfEr1vOM1uToY833uzWYENGtr/q16Ux6njIw6DXxU1bTON
-	 hDWgfZEOC+JOLp/qyAA79pPYw3v6McduV8Xxp9fh+5VmoSUSXhnf7cDUL7gBZdNzDkAYg
-	 1hCeazLV+deraX0Di5AYW65keOi66w2JFlCFv2JHlKu0LKDwlfkpo3jHJoZxPerphOb12
-	 42dW9jQSyq4BGGk6En2ZgJzjlnUFMN3Tr9WwdbqO1bzjXUCuPCzwsE41ll2GQgcZ6Wg==
+	bh=4ojDPJUlSP1KCAjnjJT/TwIxgLcURdE72c1iVFTvhVs=;
+	b=R9BEbWDIfjuR/DXD5MHRAzTsVUPSwTQ1dFXrOAdZsX5lI7Yg8vi2t+0z6z4zYiqifdgn
+	 LwDKDYg2pDhh9iJ8aCFIvMKPHcYf8vPEX8v57wWP9UoT86rN2SeTZGVPuJPrkBoKTSxcg
+	 5BkxHqz1HAIZZNpyNgzGsm3WI0UZ8a2kBPvwFdrR3sB7SIPj6puIFqmRLn2VzXr2dWf3e
+	 fygLEP/1j/LqFyp5jCE1ct+4a/o+/SaD81FtPUkMctonnfkqMcSrarWamAUOvRPp9ueMd
+	 F9nZM8VkldoXuuvBOgc2NEx4dgAHFwDE2Kmf3DYj2zarThg7MJU8d36ftqvBB60P2Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FtuUEfIu;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88AF606A68D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C88AF606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B917B606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B917B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FtuUEfIu
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 8E320240113
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:21:59 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 6E7C8240103
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:21:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796386919;
-	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=lB7JIZbBXsOKW5/voSY9EOs/8t0dOszUpE0g1OktNZnrkB6TVtRb1yA1Bl1pAIxKb
-	 8P28yKX+52f94mGNiA2qFdzxEU6dUizZQT+rCjvs4OVmF9QXwtgVUpy4tRC/Ya+TTO
-	 meu4s806G2hBGNEFXlu5pk5W/JKOy9dFp55XfMkjSL8tU9dSXCBFU0/aue6TjPv0f9
-	 Dtb6oHyeAMVYn0IEDcxDaK3gZMVhvRI1yCM3J2E/wDKxhqz3hUIK5fZA0FkZ2qFEOI
-	 H+PEIxDfo4bN1RXms8Xb7oQatXse1XpFkNdgeLitVzuulq47p3yN3nXhNusZBd3Mkn
-	 Bim9okm9Mk+OQ==
+	s=1984.8680eb; t=1796386913;
+	bh=4ojDPJUlSP1KCAjnjJT/TwIxgLcURdE72c1iVFTvhVs=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
+	b=FtuUEfIuDf0vX0JfejnzXGmcZwIB6vJa2WprTMgyrn0qgxYstqNFCPioud4FkTsZy
+	 LsgdZS8f3A3o55iC6pGK99A62cG6Fd9eyyP5C3lnH+juM9ksmEySyNRJvGPEF3Ei6r
+	 foiPszPPVlGHXvOmb1cXPWCFs0YIbaR8/wlCfKtk/9pmPSal8LUPVLnyMwui2q4+Hd
+	 ikfPa0LGCL4YwU3QXVPneM+swW8twVZ8tPUQKXtsunRqRr7VwEMUompn+AOZoRzK11
+	 JIRFf/rL3TD1X+ETYFYgLGBh07HGZ690MUyvgQSEa/mqW58jN9clkS6mz8ZPVa8Yn6
+	 1kJQPNJCqadBQ==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrGD3lNsz9rxK;
-	Fri,  4 Dec 2026 13:21:56 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgrG55S8vz9rxK;
+	Fri,  4 Dec 2026 13:21:49 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 12:21:58 +0000
-Subject: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
+Subject: [PATCH v2 0/4] leds: Add driver for disk leds in synology devices
+Date: Fri, 04 Dec 2026 12:21:52 +0000
+Message-Id: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,9 +66,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
-In-Reply-To: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22QQW6DMBBFrxJ5XSN7wIBZ5R5VFBlsiFuMEw/Qo
+ oi710CkbLqbL828N/pPgiZYg6Q6PUkws0Xrhxjg40Samxo6Q62OmQCDnHMAisvge98tV23x+9o
+ bjZSXoFUGdSkZkHh4D6a1vzv083JknOov04wb6bURzGOKtvFYe8uim4HgnGc0TDgeBiWFbIsG2
+ qKV1QxyYziDqN4nOQfGeS4EK5NUpmlOOXVTxDqlG2/D1KvhR4Vz55Ttk8a7jVErNDTOzo7VaS6
+ S6GwE2X6+WRx9WPZeZr6/+JL8W8HMKaMihUy2OlWg9PnucTQ+0YZc1nX9A31Ke9BoAQAA
+X-Change-ID: 20261122-synology_disk_leds-182da42b8902
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
  Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -84,21 +88,21 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=909;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2577;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=pGGGHzJ0epFt24AQPdeG+LRse3iHCTfOSljzu+QcY1M=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBd9gFS3PAaLSXIkMSiVaBx3NPG++r0utq64
- aUrL/T0YICJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9K6aA//c+jrwSuC77bzNKfrvtoHlNfJ2iJ9G9A
- WGbu3zWWhTVLYniquxcVmUvtJTLDpcY+ZC9sj202v35Y9HBHUKTvYmgZYfgcdDeKummF6bU9qMG
- 0Lvo5qNBBN63hc8ruG46KQ3Mjp5lbP0DVDv8Quh00azjiS3in+yAWCp1CGwHflxutssVRUe1sLV
- yl+/GWLHE6J5uMhbdFZl19tWFO77YDpjpj4xrENXZvk8r6L2SqqcSn8abpY4Zg2DtrUuxSfmFPt
- ANGmJlNpJKkoJsRUYOG5Bpa10PB1Jqtx91zP994aaY8Vuh69xldgSV2wA+UraWvZ9rQaTvtWDDI
- cNSkZb373g5eQ7w3l7Yil8HKdsH7OIxV7CmqXB/vy16xuiN/8wvaaiDSw8P3bUcCYluOylio8t6
- Z1NwjhDwSLHMhBI4SeJQnqWEXjM+24JB3ceXD2+9zaE7o33HIiHfPn/jLq4IJ3KE+hhUcr609hI
- 7GBdHlpbIvSnlXRQ9v9ScNfVf8IZH9/edB6MFjWlOqjtu4NP9y3T5j/g5zglzI83CewOxsN66yB
- UHkWPHr4ilvHwlr6OxHtQoueaRWuTMSInRoLQ0mPPaPPXBDHIZv2e6mfZ9HRPhWST/KnqoQU8DO
- kmk3A3PU9VKt9YptHS/gzAoCGOD5ZTuPWM0UTiPr6e9UU/8H6lW8=
+ bh=1kABItDE1g8HiGuyh/ww5Qxq3vu6Fq3Pg8Om80Kcdqw=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBc551Rz79cQOSwv/R7UJzoQbAIoB0DVcRJB
+ HxFi2onCSeJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Lfgg/+MM478sHjf/PSBAEGf30CL5Q3jsl1OAz
+ wFWuBQ4gka0F7GtcOxKvLNqbtL0lsvfaIlU1liNQ4w8iYidEXZ4J4zA+gmyQSBC9Ku2zL1x2aGm
+ m8iuiRR1AfHhYb8XWZtDVZ7qDCSpDmuGQQHWqIMiksZT1e1GTUjeaSKYnW2L18yCfRE3crf114V
+ XowFAwvDC9RlFpFCj6Ucbk08m7QSzie4tGaL6FZvNraJK09rtCYeDI4OeOvl6KOwEUp+CdVYUGQ
+ nyG5W1foOV6y24WSrKGGWRhIriPkietewPXyV36F8hWlfHVj/yDqe/QS6e7QM2PWE4sUnSMU5hM
+ /woFU42mv4sRr4V/dElZnhk+B+BU1qiUNRQIqkICgwug/8LHAD+ywTHY6uF1aVVZ8blykIYr/sH
+ 04iVAhhgMgVpOxyiztFjWMfY35TUeIRp2Ztiwt7PMGFyHiAcrlPv2WxaqlKmbJp0j1+wElKVzkf
+ OazXsrXb+5pfE4Xdnlq/r2y+WUCoAO8KXUMKb6Z/HFRiZ6XSrHfpgYg9se3feIQQN+3A9xzuEFc
+ U6f2LZN+bh7sTzyOPp044LTtNAWerj/dbMurZpS6tvYmiH1k41cs00HRiiRD6Sd7ciwg3Bv4Iue
+ nTHkKEOtLtH6w5F1/AFVyyi+tyGzb2EJxX07/S/zyJVQG5QhTR5s=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -144,36 +148,63 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-This allows storing `RegisterArrayLoc` and using it multiple times.
+Yet another user for the rust led abstractions.
 
-Derive is not possible, as it would introduce the unnecessary `T: Copy`
-bound.
+This adds a driver to control the disk leds on synology devices.
+
+Dependencies:
+- LED Rust Abstraction [1]
+- Rust I2C SMBus IO backend implementation [2]
+
+[1] https://lore.kernel.org/rust-for-linux/20261113-rust_leds-v28-0-b8cf2f74fa57@posteo.de/
+[2]
+https://lore.kernel.org/rust-for-linux/20261201165508.39336-1-muchamadcoirulanwar@gmail.com/
+(patch 1+2)
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- rust/kernel/io/register.rs | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changes in v2:
+- fixed issues reported by Sashiko:
+  - add missing I2C=y dependency in Kconfig
+  - remove register clean in unbind
+  - clear led modes on probe
+  - sort Makefile
+  - capitalize subject line
+  - dt binding rejecting hexadecimal numbers in unit name
+- use () as type for IdInfo
+- add missing LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y dependency in
+  Kconfig
+- refactored to use register! (2 additional patches required)
+- move initialization code into own init function
+- move unbind() code into Drop
+- adapt to rust_leds v29
+- Link to v1: https://patch.msgid.link/20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de
 
-diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-index c4f7be770dcb..6381c52bd397 100644
---- a/rust/kernel/io/register.rs
-+++ b/rust/kernel/io/register.rs
-@@ -209,6 +209,14 @@ fn offset(self) -> usize {
-     }
- }
- 
-+impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
-+
-+impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
-+    fn clone(&self) -> Self {
-+        *self
-+    }
-+}
-+
- /// Trait providing location builders for [`RegisterArray`]s.
- pub trait Array {
-     /// Returns the location of the register at position `idx`, with build-time validation.
+---
+Markus Probst (4):
+      dt-bindings: leds: Add synology disk led controller
+      rust: io: Add `RegisterArrayLoc::index`
+      rust: io: Implement Copy for RegisterArrayLoc
+      leds: Add driver for disk leds in synology devices
 
--- 
-2.56.1
+ .../bindings/leds/synology,disk-leds.yaml          | 151 +++++++
+ MAINTAINERS                                        |   7 +
+ drivers/leds/Kconfig                               |   9 +
+ drivers/leds/Makefile                              |   1 +
+ drivers/leds/leds_synology_disk.rs                 | 453 +++++++++++++++++++++
+ rust/kernel/io/register.rs                         |  13 +
+ 6 files changed, 634 insertions(+)
+---
+base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
+change-id: 20261122-synology_disk_leds-182da42b8902
+prerequisite-change-id: 20251114-rust_leds-a959f7c2f7f9:v29
+prerequisite-patch-id: 89aa72aea271e8b3d6dbaffe46d93c1bff4014a9
+prerequisite-patch-id: 9d6a38e90660f59652540ad258808c8bfa6c0d8c
+prerequisite-patch-id: 8c8dcfb3cca3fd63b704edc30737268d525d0b54
+prerequisite-patch-id: 9976190872fe26c2a980c66a4ebc050fd2bcaf71
+prerequisite-message-id: 20261201165508.39336-1-muchamadcoirulanwar@gmail.com
+prerequisite-patch-id: 8741958d13c628fd7b19b96c3b3dcbbd30ddfb48
+prerequisite-patch-id: 13b003555af95fc3e45de60a39e9a0ff8aabd1bd
+prerequisite-patch-id: f28d13f870e227b99920bc10f9990d8f713f8c00
+prerequisite-patch-id: 5ede68001055ff3faddde5d3173f84ebce2f3e92
 
