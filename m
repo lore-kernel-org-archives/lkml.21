@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379339;
-	b=qhin/mXfeZae8tl5hUsNPFvAx6ytxDoj2ZC2PWM5Ckxxki1fvZAtxkXzFmcd5xITtVpJ
-	 HAybkioY1wK7kADY9vohJF+JJecPQy4jRSH47GvFpE5iHiM9AbwZgemO0UxtXOhVhRcUg
-	 cA0Gkx0azeT9axE1rdyLZ1UQUrf/7B691nzs7zQwXjoyvohDq+t9k2kjXmzgmYARwiaQN
-	 MBDVtH4pahnRQzMHJxMcqPOKrRb7X4z0m9N6YilecHk05kvpdpCvTKzfGOSD2zA5Xxn2+
-	 1QmC5S9ZyCcAmJW/fwMR9h8W6GsDs4XJWPWXLxzc5dI6AQ4s6J4c7uvOzmdzvicMRKw==
+	t=1796379433;
+	b=SIPSjKHAYuGCBTPNoOfEKXYD7w8pYsr7hWajbyjMzzu9ukku/+42MW5W/gpTbVLXgzCT
+	 xS9noWfPPCznMfS/pMZKdg6FerkUrKxofWRPKg7RnFDMpbOoqySf4t3pk1ZhZKDVihHnO
+	 6f2Vpy0M1BDcssd6MRrgodTqj8GEHAzQz9YUPZw+7DgNZjxmPy1HDjWGyuJidLHD53qF6
+	 xeEvSZCY3vh2vUf6wRvi5fSja4odOTxs2CufzZukACzU7zRZzOMzZf9eP2IS9MiyELIs9
+	 FZhOIvWGMAXiRKsNCbOc4OzMaiUmZ/M5IhTf0eMBpw0X1XhnnEuybNHuE6z/hC9jG3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379339;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=dP6lSN6jdyc0IbYY5WIYjMa9EHtLfJ2rrT5//9UVTIc=;
-	b=BIfRNR4l7kF/f7sBS9zgL0U3hpvAJMuUw5/q5fk+LdvPqVg3q5PVAQlWIc4I+h6a1Q/w
-	 n60HITKtHpzk2InZYdeWmU3KR1GtqQ/7QAY6gMR8m7AcNUzQDLAP953cDD5YM0onNdhnS
-	 zKchkUgiWZjuQLI1hSBf2k5c/MYoTgPkKf++r7ixmQGT8l4uRZ6jUlYtEBxkLOtdzmlPX
-	 OvR+WxE9hQHUid/bV10Q+czvohE4dRkktkuPr2ak8pEbQMnyBFENcyN8zq+Ys+QD+GfqE
-	 JkEq4kqvpBKQmi+iR5tX3+2p5YzbMTA8xjrwv6JrB8tn3zDGuRAZNTjAP6c5Eod8DXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379433;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GI5AoJ1vxt5CbmgyDwBHHw3BQ54jGN58YfUWYn3Aiu0=;
+	b=wt3FU0wBp7uDStbHLH3GicVYR1OOO4nl7zlWf/HSheQu1ACYA3VriAzKn+lMyZFmro9Z
+	 O9yC0Lo2YSOctEkcvJlEad1tvHevUPU7l9pdGhBxHnGQb4uzUKWpF1CoJeglUi4QGH08g
+	 QDrfVMzuYYQfbFxlK71vpZLFV8XxsQ2+QBKxCkaziEpHSHi1hRShCkaeEuvbbUZqASPop
+	 q2kzsDdXXYOtixCtV+iDAk9l1Aq3k1YmAKZ7YBbIDmbBXIN/yGGZmQ5lkmnKmZKIA4mHr
+	 R3om2viXX6CrKj7GnzwvsA/8erZLHiUkls80BQ4nDiTVp80Jg4ybuUv/v14qRIbim/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iTJP3JBV;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FewumH2f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954DD606A32D;
-	Fri,  4 Dec 2026 10:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954DD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D95F606A322;
+	Fri,  4 Dec 2026 10:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iTJP3JBV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=dP6lSN6jdyc0IbYY5WIYjMa9EHtLfJ2rrT5//9UVTIc=; b=iTJP3JBVn00YdoJbEAyzDsM7FZ
-	CHy1P+xMexq+8xZH+li4fGAbTDlCH7y/KOUsEZHjTTnxa1rqLzE77RAimAoVTKC4swtEsPz2rOjnA
-	rpYQsL0hwYCGIeIjXPyTlHTViDanL8lKtqkKUzHAC+cHLiOdrjNtsd50MJLWX2+HFl4lsDTP0josR
-	4zhLlo1mhLaiZWLREO437kG3xLZHDAS3mfBnYB1HVNep+xpaQgc+bLHox8sXoAQLuYuD/i6SJFCtu
-	OptOYUa+WS3Yc4IAFWJq5yzkHRIrt3YiscC5Cg4CmcQwwzDExhpQLkaIjVyzzMr40QsMvpegJTPTx
-	659NSD8g==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Lee Jones <lee@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Thomas Abraham <thomas.ab@samsung.com>,
- Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Jerome Brunet <jbrunet@baylibre.com>
-Subject:
- Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
- notifier
-Date: Fri, 04 Dec 2026 11:15:32 +0100
-Message-ID: <1_PSBflJTnmntnWQ9VtHNQ@sntech.de>
-In-Reply-To: <010ICbrATgGeRZaQVEZmbA@sntech.de>
-References:
- <20261127192620.3443537-1-lee@kernel.org>
- <179623822878.3767986.14190863098513127419.b4-reply@b4>
- <010ICbrATgGeRZaQVEZmbA@sntech.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FewumH2f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC9E1F00897;
+	Fri,  4 Dec 2026 10:17:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379433;
+	bh=GI5AoJ1vxt5CbmgyDwBHHw3BQ54jGN58YfUWYn3Aiu0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FewumH2fXmW6K8POEONMOlYfg757FNfcpt/2MkivC4mKfON1/zpyhoQw7786IaQP7
+	 1QwBlgChABQvSfa/9ON0OmjD/g6Bevt2amUZyJUpAygRD35u5Sqkgr0xEstoSftHGB
+	 V2EvyvA3RoIBZ4+pDi+/huNZdmVRD7hJasu25RuFlixoRjfcHExAg2XQRSXriQmy9h
+	 wajo/pS4D8CxuKW1Y9hNf8/CqwAQuGZGWGhKMvNwNQ3sLtKZedLY8Z1NOVMqb4QQoU
+	 g2Oshy5Jz9CI+Cqkvnpw0eIU+z3djkVNYb+nyVyV2bzsps4VPdKHRjo5v0UThcCt8A
+	 d+PzEPHwnVZqA==
+Date: Fri, 4 Dec 2026 11:17:08 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>,
+	John Garry <john.garry@linux.dev>, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] xfs: don't reset max_atomic_write on a remount
+ without the option
+Message-ID: <axKTJCawnZYYm0gA@cronus.toxiclabs.cc>
+References: <20261203225201.52120-1-evanfengff@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,45 +58,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203225201.52120-1-evanfengff@gmail.com>
 
-Am Freitag, 4. Dezember 2026, 11:14:10 Mitteleurop=C3=A4ische Normalzeit sc=
-hrieb Heiko St=C3=BCbner:
-> Hi Jerome,
->=20
-> Am Mittwoch, 2. Dezember 2026, 20:03:48 Mitteleurop=C3=A4ische Normalzeit=
- schrieb Jerome Brunet:
-> > On 2026-11-30 14:51:38+00:00, Lee Jones wrote:
-> > > On Sun, 29 Nov 2026, Heiko Stuebner wrote:
-> > >=20
-> > > > Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=C3=A4ische Norm=
-alzeit schrieb Lee Jones:
-> > > >=20
-> > > > nothing against this patch, but it's interesting that sashiko did n=
-ot
-> > > > notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-> > > > pattern?
-> >=20
-> > Those and the other pre-existing issues can addressed with followups.
-> > The rockchip changes are the only one that would normally go through a =
-subtree.
-> >=20
-> > Heiko do you prefer to handle these 2 changes yourself ? it might be be=
-st if you
-> > have other changes for us in this cycle. Otherwise I can pick this up d=
-irectly.
->=20
-> Yeah, I agree with that (follow up patches) and do plan to apply this
-> patch myself, as there are more clock changes pending too.
+On Thu, Dec 03, 2026 at 02:52:01PM -0800, Yifan Feng wrote:
+> xfs_fs_reconfigure() applies the max_atomic_write value of the remount
+> options whenever it differs from the mounted one, and without the
+> option that value is 0, the default.  So a remount that does not name
+> max_atomic_write resets the limit:
+> 
+>   # mount -o max_atomic_write=64k /dev/vda /mnt
+>   # findmnt -no OPTIONS /mnt
+>   rw,relatime,inode64,logbufs=8,logbsize=32k,noquota,max_atomic_write=64k
+>   # mount -o remount,noatime /dev/vda /mnt
+>   # findmnt -no OPTIONS /mnt
+>   rw,noatime,inode64,logbufs=8,logbsize=32k,noquota
+> 
+> Start the options of a remount from the value in use, in one block
+> with the inode32 setting.  A remount with max_atomic_write=0 still goes
+> back to the default.
+> 
+> Fixes: 4528b9052731 ("xfs: allow sysadmins to specify a maximum atomic write limit at mount time")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 
-too late it seems :-)
-(just saw the applied message)
+This doesn't apply to the tree. Rebase and resend...
 
-But I guess this going directly through should also be fine, as there
-shouldn't be conflicts with other changes.
-
-
-Heiko
-
+> ---
+> v2: one FS_CONTEXT_FOR_RECONFIGURE block for both inherited options, as suggested by Christoph Hellwig.
+> v1: https://lore.kernel.org/r/20261202210828.24694-1-evanfengff@gmail.com
+> 
+> Applies on top of the inode32 remount patch, https://lore.kernel.org/r/20261130001917.56901-1-evanfengff@gmail.com . Tested in QEMU with mount(2), mount(8) and fspick()/fsconfig(). fstests -g quick plus 178 remount tests give the same result lists as with v1 (XFS_DEBUG, xfsprogs 6.1.0).
+> Found and written with the help of an AI coding assistant.
 
