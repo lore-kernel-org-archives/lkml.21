@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345322;
-	b=u9CzCmphm2rh6Dz8e1cNfNIJQnjrEiUIFWOaGx7VBF+RMQ6zgLWFU6VSQqHk14HFxOdb
-	 DOdASbGv/EJ2m7qB6Xjc+OpF8SbqBwNPgeOk/7/OYKye5w0VeBLoflO1NGjk0xjLNZUSG
-	 6xBvWPCjSWKMr2S3ZgWkcOZGpk2Rn0DUfTdo/bSKnIHisuxf65OWSWw9OlDfzn1FQvE5C
-	 5VZFul+HbF2qN34/YyCSi57sLMvweivATX8ZXbeq72LIeDkSVngiYVqre367OQJMZsVcU
-	 X2KPx1P9BhuIKHEhxP81dkKXouhNe3FOEgTkTIX5GXme0d9MvUTLHkZE7XHOUEkdcJA==
+	t=1796345357;
+	b=K8Ope1A4aNzV8iGTRiypFsf1hVdQ4lz71XawDdh8Nqo2Rljfgjx9t9ZO8+iooAnT6y0Z
+	 IJCU2So9Gi1Wt7yGTgNiYe73ZyuBPKKeJNc1JhNhfkk/8DkdBDVjr6zrLF/ZMKD9Ybcm0
+	 gzAzSqwnAlcWPSPUug3YD+EGap7mnbH1+5xWTfzWJG+CcXzkkcyCWurzLk3ejGWVl5UF/
+	 3a4vXtJHfbyyFM15JR+O5ROJ9Qk5muIhcQph9+mRxZYDJ5ZrNMLgCNyoqUhJifCi9bzjo
+	 QMrkJm0Q1Q+WXC0+QSoHJcb+LatSMl9EuGgnuEmr328f95/36ELvnfV2FGDHWuE8J4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345322;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=Y688yjLtrzWFrL8iR3eN0r654RST/HHNP8tJTl5S43I=;
-	b=SVwx+zURwy+lKI+5vuKty2OD7jGMhbkt8NyRfTS5jvlqAib55C5pi+ligpRc0FFj4QBG
-	 X8N1h/aVSxnyVBClk/GtOWgD9VSeq3HI1J/cjcZwdyfvn9QFD4FxUSLe/MkmAfLC4mvHS
-	 lyikCVAHXwTZZh3XrqLBZ53idnT6MWZnJhVcunNgj8sy4TwEwZJjPhTypCqtC3b4gpgWt
-	 fG4SGf3u1DcQTva192Wnwfz7+IB04GMdk/N2GmX00QoWlXiyz5VOBKH2vyTlCDgKzqg6u
-	 Y+AtIlaqgkDYb8ecATmkORD2Yv0UAMPi+XOBzP/fh6+0/q47tm6iL/4Z5cpv3bqYkeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345357;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=hv739HDeK3F65ot7f8RkIdyXBS8OUHQThj0anYqeGJc=;
+	b=MJhcT8b15eOLCzR3aN4+miAN8HdExDIjxg1nO/0aW4HssuTVOBZwnISKqH+e1qVWwifG
+	 F+Fe9s4XLadXNdJxYht9walJT/UwEUW5TOZCBObnSVpuifToY8REK/cbiPEMyOeFC2gEo
+	 U0U1darFVeCCwKzX4mIrQcGps6sy3CpG4ITrzcYGftKBqQEI3u4LWlYDDnkKHEZ0adwh9
+	 Juez7xaiWs2DBiCuIlfdUw0wNByqY5os2KBVDg7K76EbyuhUNlchYWixWWnsbxOye08uW
+	 rl9cPzYRE3ZGk/OEV8rNwWQI3J7zDQyUo3O4jhxkKrdI29lQ2kkMiHuMO0srzEAYvkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixZUDFXp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Tv9aDSPG;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537B2606A322;
-	Fri,  4 Dec 2026 00:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DDB606A322;
+	Fri,  4 Dec 2026 00:49:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8DDB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixZUDFXp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D6E1F00897;
-	Fri,  4 Dec 2026 00:48:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796345322;
-	bh=Y688yjLtrzWFrL8iR3eN0r654RST/HHNP8tJTl5S43I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ixZUDFXpOP/yIecmoU1gMKA83H5yOE6ua9tFm+a8OareqXnQi6dqHCGmK0E3KDSrR
-	 HetQHxGTU+k7em9NP/QnMsgDhTHtHPu1zwS5oWFPrwVLOT8YZQDpG1YNTYhvx64oKW
-	 Vd/ACSCkboB34MoPNR9iDj9SrWI34pFIwRbcFZXs+B7VwhEs9O/3wQxp1vdISvb11I
-	 HDktBCWZkLpM2wHYvrwcWtBOFtKyn1ciw4SQhpXIlAT12YRTYsO+G0oAEDpaKP5DYa
-	 1qBs6U+amvlIN0z0u/XAKnA1Zk32rWmiIwKbxJJuzcfmZWDxfd+jvhaUi7JO/hEv/M
-	 T+In9/FGee/ng==
-Date: Thu, 3 Dec 2026 19:48:36 -0500
-From: Brian Masney <masneyb@kernel.org>
-To: Joshua Covington <joshuacov@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	linux-clk@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] clk: allow a clk_hw to be registered again after
- unregistering it
-Message-ID: <axIN5CQpNIX30a9y@x1g10>
-References: <20261124231751.83938-1-joshuacov@gmail.com>
- <20261124231751.83938-2-joshuacov@gmail.com>
- <179629359981.3767986.8254684000680163977.b4-review@b4>
- <20261203151954.139565-1-joshuacov@gmail.com>
- <179631580115.3767986.8710364303949635390.b4-reply@b4>
- <20261203174218.142726-1-joshuacov@gmail.com>
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Tv9aDSPG
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B40nBJl92400479, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796345351; bh=hv739HDeK3F65ot7f8RkIdyXBS8OUHQThj0anYqeGJc=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Tv9aDSPGEIreJ+UKDwm3LUitfmzGfDzVg27dP4h/mHoYd0EUGwfmKGXcMl/lMAQVW
+	 wn97hHe2OZCSLX+zRbQweeXZwGjhPs0p9TFRSlAuKXrGT8EnEL6DmaWNgR07abHa3g
+	 FwQXhMcMp6vKHFndaseTHl6VxZI80Py7MXK6vXPHqoHiU1Zj9fs5m2R41CKVJ1BbHw
+	 wSJ+tZrqmFtDXmkjNHgej+FV22D0GVIkG3xitZCaqRuc2sI4FE6Rnbnc8PgiHOOaVW
+	 q+CzpAb1bgoTL9wUEga43BuEVoNv2agbVXqRmOMIlXvHB5DL44RDLSGshOU2iZjySX
+	 tdvUt4f1qnc9Q==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B40nBJl92400479
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 4 Dec 2026 08:49:11 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 08:49:11 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Fri, 4 Dec 2026 08:49:11 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Julian Braha <julianbraha@gmail.com>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: RE: [PATCH] rtlwifi: rtlwifi: remove dead halbtc8822bwifionly.c and
+ header
+Thread-Topic: [PATCH] rtlwifi: rtlwifi: remove dead halbtc8822bwifionly.c and
+ header
+Thread-Index: AQHdg1Q8sBmRG/E9Xkqyek9wDxChG7dMC0Vw
+Date: Fri, 4 Dec 2026 00:49:11 +0000
+Message-ID: <5d5f9cebf4164c7ba9cd068e7cb0de59@realtek.com>
+References: <20261203182922.2544575-1-julianbraha@gmail.com>
+In-Reply-To: <20261203182922.2544575-1-julianbraha@gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,30 +82,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203174218.142726-1-joshuacov@gmail.com>
-User-Agent: Mutt/2.4.3 (2026-10-09)
 
-On Thu, Dec 03, 2026 at 05:42:18PM +0000, Joshua Covington wrote:
-> On Thu, Dec 03, 2026 at 05:36:41PM +0100, Jerome Brunet wrote:
-> > I'm not too the sure the WARN() condition is needed though.
-> > It is very late for such a consistency check and what it is checking should
-> > be guaranteed by the registration code, no ? Can't we just skip the check ?
-> 
-> Right. I took the check over from Brian's proposal, and it never
-> triggered in my testing, neither in the KUnit runs nor on the CM5.
-> 
-> __clk_register() sets both pointers and clears them again if the
-> registration fails, so for the clk returned by the registration the
-> check always passes. The only case it would catch is if
-> clk_unregister() is being called with some other clk of the same clock,
-> e.g. one from clk_hw_get_clk(), which clk_unregister() has never checked
-> for either.
-> 
-> Brian, unless you had a specific case in mind for it, I will drop it in
-> v4 and clear hw->core and hw->clk unconditionally.
+Julian Braha <julian.braha@gmail.com> On Behalf Of Julian Braha wrote:
+> halbtc8822bwifionly.c and header halbtc8822bwifionly.h are completely dea=
+d
+> code. No Makefile builds the C file and no C file includes the header.
 
-Yes that sounds good.
+I'll only keep this paragraph during committing.=20
 
-Brian
+>=20
+> It seems these two files have never actually been in use, because they
+> were originally created by commit 94907e8d135b ("rtlwifi: btcoex: Add
+> 8822be btcoex supported files for wifi only") with the intent that the
+> r8822be driver in staging/ would use it for antenna control, once the
+> driver moved out of staging.
+>=20
+> However, the staging driver (and staging copies of these files) were late=
+r
+> removed completely in commit ef4a0c317373 ("staging: rtlwifi: delete the
+> staging driver") without these two files being removed with it, leaving
+> them as lingering dead code.
+
+The actual reason is that years ago we did plan to add RTL8822BE to rtlwifi=
+,
+but finally we gave up and proposed new driver rtw88.=20
+
+>=20
+> Let's remove them.
+>=20
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+
+
