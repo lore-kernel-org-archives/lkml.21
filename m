@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400212;
-	b=3KqZca9WKPhPfbSgM6+p9E5YozNiypAfL4Cj+y5hSm8VPFGSVuSFNEDaDOAi1GXQ/eVd
-	 H4DzpjjP29dM0kY5qY3QGVTA6nd0bWP454n5L7Qdtv1k8ZgMEeplQPus5AqSAbFFMS/cy
-	 YqYHbkFCc2rX9cJe5b9D6Hts1BxuWr6fsIOJv+x4qFd5dv/pc216+BWxRDILTBCZNsBuC
-	 F34NvLQ2MUYl9JxwHhUu/F7lwsX9QGDlJ4H+9tp4B4zGtcsFxV9EoEjj+2DBbiNop6ZrK
-	 j4l16infrZoV22AMiu/fe7XH5+DjrF46+ij1eGQHbp+rF/JQ9gG3LTibWHgCE8Hwsig==
+	t=1796400251;
+	b=3qsiaQi5FA7cNeUIxf8gWI0SgGvixkreXKSQh3eLyuBkqXtDPbO/ar2X8toJimNd2ye7
+	 1NxzuxLl2l13oZorvnmlOvvsyqxvSPseq5O6spxVNtExICDv5Az78Rm4MGN5z8cZBWqa1
+	 fPcFoLEn6mReTLZDieblyRCwO+SZ+gLI+Is1E/x4Brc1PuCtLbmL08rOuXN+tmxwKxXGj
+	 rDmNZyJ+u8hBO4BjBrtzPV55YC592vPoGpuK+phmXkJG9NAkiTYQByjhJYYC3Y008GtqQ
+	 yayIsx5JBVGB5hiP/OECwVFApm5ffAT+T289pxMaJmCiImaTGf9zDS/Yp25FxDQ8uGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400212;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=a02M9wLFK/Qpje5jD067GlDo/ureJ1DrOCSzF1Mw0O4=;
-	b=R0C0bEWLJRw8pEmvAgdqdh9RThuDz+ZwrJZ1B7xXG+OfjQkBu1DiREiSKb0OkXKtSWy6
-	 OdsfvhLSeL9117go1uRyubtYUByomu80GqzJx7XY2djQ7ZzCrWAsdjUPU0k497/Ttv1oe
-	 BUIOmQN1l9y5pCikkxUjuwXyAHi2aFWYDR8y1b73sim2fc6shsAgKhnWsWaMf1IFz5I6/
-	 vGJ58nmb2+4lJ/+52i+6FOlhEidKSWJkC1txutlX5DlQL2mUgWIwJXBZO2GR40xGXsJet
-	 Zr09/2CHvnoyLzb+G3qK27UV2Ne10SCtPi2/bY8GTjCBASWyxDiDmpmXotEqxolJyHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400251;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=0nLtDLgOS+wAUMQo98EStIUcs7AflLNP8f9XrG2MrJg=;
+	b=mQ1ogEmbZcJ/l41rzfxGyra8l7g/rSA6PGGZEci0NylHW1Z2S2ztJkdHc7laDPAPe6GK
+	 fB4sdBIyFxBC0szjsr+Xu61BVi3U49dBYgq7Q0+ICrX4E44fhcbeDMzSbVxeg1767miqa
+	 v14kRfF++MJi0qR8Q92hZf+tU7kLd/7QyaZG8Ov8PoWJqKugiNLO0k4289ysbP0Iwhb84
+	 Q3vlCG8ROu47wzThSC5mxJ9cCVMjiGcNesLy376dFery4v+mKEFJngmP//LpCPFyp0U09
+	 yTz95896psYXKjlERer67bibihrSMLrjEvTqMCYqwr/oXitCZRcoMWvoIZH2QP7e9nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ds2Jof58;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C63BB606A32F;
-	Fri,  4 Dec 2026 16:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C63BB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScV+qMGF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D18606A32C;
+	Fri,  4 Dec 2026 16:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ds2Jof58
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BF7814BF;
-	Fri,  4 Dec 2026 08:03:27 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A916F3F632;
-	Fri,  4 Dec 2026 08:03:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796400210; bh=mHvQQSQLHV3riJkVYOoTBFv1HjQSOxm7bKUOzozxKIc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Ds2Jof58Ib08rho/jGHJLyVbgokhXD/jGz0N2SS4HT/z35Wxk245kWhk2Urv+bRrM
-	 c+l1y+ZLTHMHMSsd/C5GEI4t3JN0vCkp//qZWLFmP9EfTYzcL2fl/KCW0Iz3Rlan5A
-	 5qkP2U8FR66DrcuRY/n1pZO8ozvYSAdTn09dH5j4=
-Date: Fri, 4 Dec 2026 16:03:27 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: iav@iav.lv
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Petr Mladek <pmladek@suse.com>,
-	Feng Tang <feng.tang@linux.alibaba.com>
-Subject: Re: [PATCH RFC 01/10] Documentation: coresight: cpu-debug: Fix the
- module parameter name
-Message-ID: <20261204160327.GC3159023@e132581.arm.com>
-References: <20261127-b4-coresight-cpu-debug-lockup-v1-0-69d3ad1e0fc8@iav.lv>
- <20261127-b4-coresight-cpu-debug-lockup-v1-1-69d3ad1e0fc8@iav.lv>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScV+qMGF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B17A1F0092C;
+	Fri,  4 Dec 2026 16:04:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796400251;
+	bh=0nLtDLgOS+wAUMQo98EStIUcs7AflLNP8f9XrG2MrJg=;
+	h=Date:From:To:Cc:Subject;
+	b=ScV+qMGF5NN55kz9vtrboldNvQgj63hpvIMN0qm6EsFiACTtZzgYJ/Vn/R3DtGPR+
+	 s4EbC3a34I6y2ohL0DnPTPF7ZunIPID0tFTDX0RCteb3cgzQYqjl+yeTit3Fs47QvO
+	 wy+MaO60CmmeKkEcRkG/plKoqJSWrRg26bjIVt/Scnz+eeHZ/apH/i+AAXEhpGPe0r
+	 ex86IUdhIBxApiAlx44QkK2+V6sjgwrgcT93/4Eo+fCbV2N9zEPXoToElSH0JosOp1
+	 2GaS4JhxbMPDI2myhpI4sxzKuO7fchl+632g4ZiLT2468UQsTrieiNQE9fOmUndxcw
+	 CWYPxIiPiR23g==
+Date: Fri, 4 Dec 2026 16:04:06 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Greg KH <greg@kroah.com>, Arnd Bergmann <arnd@arndb.de>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: linux-next: manual merge of the char-misc tree with the
+ char-misc.current tree
+Message-ID: <axLkdm9ApyCL0Rfd@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,17 +60,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gOXByKv0euSJdWiq"
+Content-Disposition: inline
+
+
+--gOXByKv0euSJdWiq
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-b4-coresight-cpu-debug-lockup-v1-1-69d3ad1e0fc8@iav.lv>
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 08:38:38AM +0200, Igor Velkov via B4 Relay wrote:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> The parameter that enables the debugging is "enable"; the module has no
-> "debug" parameter.
-> 
-> Fixes: 0cd555c35131 ("doc: Add documentation for Coresight CPU debug")
-> Signed-off-by: Igor Velkov <iav@iav.lv>
+Hi all,
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
+Today's linux-next merge of the char-misc tree got a conflict in:
+
+  drivers/nvmem/core.c
+
+between commit:
+
+  cd6984bf99b34 ("nvmem: exclude disconnected providers from callback admis=
+sion")
+
+=66rom the char-misc.current tree and commit:
+
+  ed86af5dba81f ("nvmem: don't use devres in subsystem code")
+
+=66rom the char-misc tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc drivers/nvmem/core.c
+index fe9b8a3a5ea02,cce0348650852..0000000000000
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@@ -1115,6 -1113,8 +1143,7 @@@ void nvmem_unregister(struct nvmem_devi
+ =20
+  	nvmem_sysfs_remove_compat(nvmem);
+  	nvmem_destroy_layout(nvmem);
++ 	nvmem_sysfs_remove_cells(nvmem);
+ -	kfree(ops);
+ =20
+  	device_unregister(&nvmem->dev);
+  }
+
+--gOXByKv0euSJdWiq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS5HYACgkQJNaLcl1U
+h9D0hQf/c5YG0JT5cwX1Vxg4ilAlvaaVUmpLw87yNTjn6IoB13pAmV4WCrtGktFO
+F34TTXENSw2+hGfVWuMHwJMi6w9HLbS5OYm68Igg7YMxAvl6EfM/Pa0X8XsEK8GR
+Pe236+8uDbxa5LGzOqKrsoXYOmZDo8b7JVlP1Q+UwN3Eo0E73I3Ta2AH+6874lF8
+tTXugowO85W5vagptyG61fcMRs7z89/R+KJcoV6LUwZLv3qBlKJYPjr9BtWj0AHm
+fS9vC+uy6NRrPLBLTTxHRyopIkjsHmGCmul/sxKEJOC3RTlacvpw4DxGwuWb81xL
+vXFoyW9JIed0gCtE1JWUMXVvgwZs/Q==
+=SNDu
+-----END PGP SIGNATURE-----
+
+--gOXByKv0euSJdWiq--
