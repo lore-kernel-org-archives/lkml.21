@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394922;
-	b=zvi+KU9MVBNVYnP2Kdu4+Mf9621TRIi48Aq/hpifmbw0uspjK5NFqnfJe4jKQVFZW6uE
-	 FI0d3arvmNz5zduDIY3ySLHJKjdkLwY9Vwr0+EPvb5nGbvVGWZf1O7Psary84Oj88NY/J
-	 eavjCEzN5kKGKvRK9wdFbaHUupX4yOaZzAyt/OCtV6wYmb/JezSHRERQbu4fl9nO+VI7y
-	 Lb0XoLLVg2T/AeK4Y+XXdd0FI3iPJ9wE4GenmK7FNyrOXkhG9lqDrvCwM3aCMg+rRxHCB
-	 qifHAOQWucTZcXfGgJihpqBIL0UgYIyV1lu+RZU90MYOPfIVy2xx4+fR0ELcRNdz5UQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394922;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=3F9plOaLNw+QLik5/M0Xf1e4fkr1dU+pfkoiATvSgWY=;
-	b=1Ma475+wLZXePLIOEiuWGOx9a6V5Ifvspbi9jFo7KhNFBujZD4N+OK6p0jhVgYwHOofF
-	 LtChWT4C4a0psF3IOzecW8naSpl92eYtemI8R6SCb+0SrBNVJmU+1fASxoQs6o4piQEZm
-	 dktKJbfFl1WbMhr29B9aGiFetRrjWfhXKEU6KVkux5z/M4z9EL/mnydYD0MvNcI19GRY7
-	 73UgaYHeCsT9JZQZVyngys2l08fqGaANeZphG+OhKusdWDy+n58jE7qVyieHNGp7db1e7
-	 6Farnv6c4v9ZJFe2be6jiQJooy0gXYzm9gNa0ZKwLsUXt6ugyRGLWU6o0TpJU8vV1gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=chg61FQk;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.118
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796394942;
+	b=QiIKj+IK9LuTNF+Yqfqyb90DVVY66cHPzsZ7OReAIFBqc+HdZYsnLFUGrXWAfJ8P9CTf
+	 KHtG/Spi1QQgXNonQD2s2SHfEd67WgPTpOlgGL+hW2NCDdC5R3fg6ds9cuKWpJQyRQ5kI
+	 uV6VCyTjRg2JlFdHXYzoFAQzRtOAZj96OoCYrWNuLo8jX5MV0fwthq5cobvI9hbwcJc41
+	 uFkx/iPNsTwSodtehDSbthm1gLlLx/WCtry2B/Dp2BzMA6aLNl/GiiAkQsSmiexaHIDcg
+	 YXMvYh8JqlpU70UZiaY6P5Tn/f+Rzxvqarxe4p9DejUaqA+9/vBGzvIyieB1Gqck5KA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394942;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MXDSsLHZzhAI4i3UhdGsvgAWhpcojWFYTfER64PLc+o=;
+	b=LTCNTUE5edZQZapLmJjrMpnXG/CM3PNLskT60iMFIMjWn6NWrITr9874yU/G/1p/3YEr
+	 Xn6qFW0E2Gq32azB+aZWz3SPybULcgqDshLr+WjjfU+6wN3TUaJKtZuxtQwg30WiPzSp3
+	 TapfO2krEGzTiM3K5Ojk3eBkqpzOQOuJSnonFrOS5vLwdTXZW24wxf0nVQhGWAxTWn4Y8
+	 QWCx6eMJd7cGs0AuvX1YkoPXB8LdG/7NQjS9anTUzR0z/ySgVA6ofokZSbmC4gyhTuYrj
+	 pACipZm0F4Hvju9RDEDGNbwpqlRVZ8/Qsbdf0HxTWQwlaOze2YVH4FpsCWSY/KrGvxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=WShjShp1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.118
+Received: from YT6PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11022118.outbound.protection.outlook.com [40.107.193.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF08606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF08606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4F2606A322;
+	Fri,  4 Dec 2026 14:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4F2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=chg61FQk
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 45DD01C20C9;
-	Fri,  4 Dec 2026 14:35:13 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 9137F8000E;
-	Fri,  4 Dec 2026 14:35:10 +0000 (UTC)
-Date: Fri, 4 Dec 2026 09:35:07 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev
-Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea
- Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter
- Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>, Thomas
- Gleixner <tglx@linutronix.de>, Linus Torvalds
- <torvalds@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
-Subject: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
- under SCX
-Message-ID: <20261204093507.424049cf@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=WShjShp1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FEJf+fKcPky5XhaNenN0k54CH4DMS2d6x3eB4Ts7LFeQWydrzUdlnMXhvGwdbtSSiBXSxzZCf/4hZOB0Mbkhbe6/6wHVYVSxg40VOfaTtcm1o6pVGRuF2DitGQ3bIjkSg78AF07xVn4MMjqfwY1nD67yqvPQYPuGSoi7t/dkMFAbsZz23EC2hywPDpCZ9gG4N/e/t/SSIyOQ4FkuLqdUnZCo4rBEL6XXKB9RW6mN5fjh6Wy+bmRw9PASt7wQFMV2O++uWcBTUUcLgnFLZcH7O1COzkyhl/wojtgyHWdugfFxN4tmE9UJQMiEafNnzq0Ao946ZIOglmW+EPr7CUUtXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MXDSsLHZzhAI4i3UhdGsvgAWhpcojWFYTfER64PLc+o=;
+ b=UxBjzhepRa2L5l3Yr51N/zq8LYZqfucteOMHrIiAzB0Dm+98rklDNan4IIVF7li8XxJpCIhVHOSXklYOhyVY6b583/uTcSKVRg2/WRAI731buPSPAIi7KwkAGD9hGIGBsPq59lqWVxrjuegbrAriujrbjzuPytG+3PxEm75OK+NhFYm9QqTUqn1IyOzgPyIqafgbWGWXl5Zj57w3RFc1WnHTbQpRxmGtBbNaF8vob0qviirOM0Xu/BKmHKeYJ+C/BTvnlZmoEUQXWrbB7Moqxd1zXO3SwQTO336vx9DBh4Fvd28e6/F6kj+LNkB9fPyWqDXMLa/EP3rEGTu4+AQBJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MXDSsLHZzhAI4i3UhdGsvgAWhpcojWFYTfER64PLc+o=;
+ b=WShjShp1To7S9qaNzliBPnfx5AoxY4gK4z17BO038+UiE+Nqz+2aADafxqFxs3LS8sGy3mPWWYO4II24F4wp8KRBSx7Aqf2XVjO29hGxh1tPJQ8w+PwXrVYdVDcgjoLlSGahYmF/5fB7Kv5evN8f+PzM6PfXkYwSHTHqr7aSJA4KW2thpQ5r25V51ToiVlKSnmys4ZU1+v8qt82DMPITojWImBA7OqhkyxBnd+aZiCeUHEMtgEQOc5O8UiV2ItN2waQLyu1BUsmuA4T3hoHRS+9pMorpZFWAPdGaJXQs7Or/reQw8L0hjonxKJR8R1Ckac3eTTfLwx630vUxZgq18A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YQBPR0101MB5624.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:44::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 14:35:38 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 14:35:38 +0000
+Message-ID: <054ad46a-46bd-4e04-8479-4bc3b19637fb@efficios.com>
+Date: Fri, 4 Dec 2026 09:35:36 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
+ <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+ <ee333f31-f0c4-40a1-9a85-f58db3263818@efficios.com>
+ <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <CAAhV-H4ybY_k2Erf1AQgOLXn0-MGSW5kosF+K3K2S7vuixtB0Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQZPR01CA0172.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:8b::10) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,178 +105,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 9137F8000E
-X-Stat-Signature: tpk77rut3o3m8p94omeqyka59ajutaax
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18aeyfAPgMjeRoFwOIscFWmr/kEZQ7HYik=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=3F9plOaLNw+QLik5/M0Xf1e4fkr1dU+pfkoiATvSgWY=; b=chg61FQkDSqz4RB4tQ+sUTExiYkMWMpB3+COeR6sUsI9Z0AC9IOJx2CGK9tCSnAWYHdOGcS8WC5Ou631jqe23uZZxsQwdvcK2WDqY9NkBbpaIGzFSBJW8GbANyU0Y/0J/EzNgy8jBrkEYsjPBQk9I5XIWRUtmW3W9abtyO++Ig0=
-X-HE-Tag: 1796394910-329216
-X-HE-Meta: U2FsdGVkX181sHPZT4nkD/wR8X+pVTcGiJUQRr7bCyEgEB8qGV4O2HGLq8N50YcFfzemebAMyJdwktq6hGROdb6uBSjGvZlpRdokmEPIrgOtWjKl8jTdieD99Dh1nwrFVJgKRtitfGkbbFSJnBe37P3VxKTUiwDbeJXuMtCR7/MAniFbhZfAYrIMyORaFvfvvinkH4f6g217aA3F6o2+aqnRIZqeUSFzcc5TN7Mfszt0c9nWeCJq3Lzs/HRX496McXTmh7CMt4d9lD9+t0P69s4Jp766RvifiIVEXa657BQYJnSRQJfu+2UAqgtmShcweyQXCJSzDdTc7pRKrO0K6kkJ+RGU4qmHVmwaiYj5cFrMGhvzAkZ6fXxKFquO9zagTyi7ko2JmB2NqC/pDmV+Rg==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YQBPR0101MB5624:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2c020317-8aed-4ae0-6073-08df5213dd4c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|23010399003|5023799004|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021123027099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	dxsm9ltJEvSgzNj+L5EJ45loj0zoqpCgLPV8Sp6KnrucpEGrmKKtmOYUiTx1kvs19TITdhdygGlt0zeVXP6c17UD0h5FmkYFmXQB/QXA/bPp1vhyyxdFFJHgPif0vaR/u5cf/mSKOJoN2J+sznRkOmkANG0vzSScjtn8qhgGXpbPMthVQs2Px2I0iknUIfprszpmuBmcNHHlsz8Imdt3u124W2idgkSp0QeXjXj5DtKsLSbDeNMkoi68gMsIeNv+3kdizc9Mju7quNWQi8WRI4lE7dZKkLM0dGI7nDkb9QR508DpxTk+7OIGTlxil+BGbfSZsE0L0Yr1I1n3II8JXrSIWbNrdl51C/BfLSWNplySSL81V/309D+2M+Eg4Sdulg1vrqKMBsrhLI2YNQ61VhaDOQPkTFQl/hh/OLmdw9snj3XHKEAX+/PS8WFYvhp65I6bJoBstlEh9ElZaqFRYCopJGXFZgRUWu02R1Kh1a8fA6Q9hyOIwWMJ91ZyMlOWo4NiK9oDvFmo9upfw3tE0hua1vjyRzkKAnWKrKQxPDSoKst5jLY9N5n1LnbrIKkbSJFm2fRR4ucV5F82zxVd7S0HzUXbby3KNCiCL5ADtkY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(23010399003)(5023799004)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dkdwYmV6UVdFRW5iU0JlMVAwZ3ViMFZHNzFDbWxQcmErclJsU3BiRndwd2VD?=
+ =?utf-8?B?UXo2VWZEWTUzTGpXa0xZOFVYM3hvbEUwV1BWZGxTbFNQc0NjTWJacHVsaVJ2?=
+ =?utf-8?B?NkNYVmpCdEFsRm42Q1pmNkZub205K1BPU2FFTUNuZlhyb3Q3UlhoSlZ2bEpY?=
+ =?utf-8?B?eGE5Y0Q5WE42N0wvODNHS0x4WDdkKys0Kzl5aVBHZEM2MmF3VmV0a0ZCblVi?=
+ =?utf-8?B?Y3pJaDhnaGdzMFludXZwd0xKUnUvYnBLcTMyb0dFWThTYkY0TWk1dmRSRWVq?=
+ =?utf-8?B?ZVppZVRKYngwclVwbGs2cFpVRmhoZUwzWDl6UDdndlFmZmlleFdoUlB0eVNB?=
+ =?utf-8?B?UlNrSC9HNWhvVmZwWGt5YUVQODlrbmo1M0V2Ykw1QnBlTEM2WU5BWXhrR2Ja?=
+ =?utf-8?B?ZmdLSmE1MzhiaWI5NHgwQlFpa1lJRXd0OU5kMnlCOFZOMkYrbjlZUjlmUmcz?=
+ =?utf-8?B?NEpteHcvOHNVK1UvREcyUHRIWjRocVU2eTVLMEQ3ZXhkOGdEeTBmOFFuTUZW?=
+ =?utf-8?B?SzVPWFo4b1cxKzR4U3EzdEVySCtPdUVKUzZ5RHR3NVkwWGNvVllNUjRKa3Rx?=
+ =?utf-8?B?TzA5d0RWOURhK3BFcERBRG9mM1VVUlhPbDFWeUNZWFZzUjUvNllGUWh4V1RK?=
+ =?utf-8?B?N1VhMUFpOHZ3L05oOEMzVVRtYWhSVkhlckt3M3RQd0RBMEg2RkVBR2UrVUsr?=
+ =?utf-8?B?enUvMnNrd1NNVzhVWDl3SG5za21UQkxmZ0xVRm94bXJUMkx2amVqRCtQQzYy?=
+ =?utf-8?B?cm5kOEc4RjIvZW01aGlHZzVPL0hzMFNtRGM4OHQ5TjR2b1ltcnQwZTVQb2lX?=
+ =?utf-8?B?N2Y4eG9jay9XMmNUUXhxZ3NSemJpbUlDWXI3SHdwWmNueEttcFF0dUNQNERx?=
+ =?utf-8?B?VzRXSlJ6S0tyUitCWFZWMmJneEZyV0Q2aTVWaHVHVi9CcE9FL2gveXBtMjFU?=
+ =?utf-8?B?ZEkyVkNBbStibmV3OTloZTIyVGk2Ykc5RWFFY3dmdDRxYlQzSTMxd3J4TFJa?=
+ =?utf-8?B?dVRLN3JITzNjejA3ZjdFNHNYOUhGRmpoRzJKK2N5LytyeGxXS1BJR1RlTThL?=
+ =?utf-8?B?OTliY0thZnBXZTBhcEU5c1IxVWFGTS9scldOdUZBK2RyNFI1SmNuSW94eWtF?=
+ =?utf-8?B?Mk54N1N3WEF4RWtkUUVXdlZKak1QMWVHb1pWTkx6MVVMd3p5ajJEeFNDN3Ns?=
+ =?utf-8?B?OW9ya3dZcTJmZ3huQmw2dE1Sa3MvdEFicFZldS9TbStkRTI4Mi9uUlZVR3Iw?=
+ =?utf-8?B?RGNpRXVWWjlPbG10UmlBbUVFR3ljMG9haWVhUUk5bHYrbnRFSS9hcVIyUmZL?=
+ =?utf-8?B?RVRoQzNWVUFoMEZuTmg4dWpISytmTTNnaUJVd3BGRXFXYk4yeFcxNkdCdlJC?=
+ =?utf-8?B?VnlHblRJU1hoMTY4aVI1WUhZN3Qwc3VMc0FlQXBzUE5oTi8yTXFPZUZyVFRM?=
+ =?utf-8?B?YkZFVEZDQ3loT0dmK2pjc0hrY2hrR0RaTFhwYW1XVWZMRDA1MzVBT0c0MXdM?=
+ =?utf-8?B?NGhkZnlUV25IZ2xrV045NmZYeWpYc1cxbDhQSTVzNGYrSHF2ZFpyKy9qbHhW?=
+ =?utf-8?B?K3B0cUpxNmFsSCtiTnJGOE4ycjhrbzVsWXBEbk1RQ0M4WW01YkhxRzlQc0tr?=
+ =?utf-8?B?eXh3VEZUQmljRW1SZ2l0RGNleTdOS1RacHhjVmtydGkyNGFaVy9JWmsyYVpT?=
+ =?utf-8?B?VVBTVTBhZi9RZGIzTWt0TzI4YlJ2TWJNQUVteEttYUR2QzFRNHJ3eWxKaEl3?=
+ =?utf-8?B?bVBiQjkvR3dKVVZlSjZBMmhNYTB5MXhhMm13K1VCUDdXNkRGa1ZFRE9KR1BE?=
+ =?utf-8?B?aEV4K2dVWm8wbzlPaGpCMi9GODVaV005RktlU3AyNzQvRWRXZllwTG5WSzFv?=
+ =?utf-8?B?V1QzSjZpdEtMMWNkSno3dFlSZDFLUG5kYmVnOG9BWFhoRXBocXphQWw1cnFy?=
+ =?utf-8?B?WXUwNkJ1U1JCVHBwRmY0U1h1Sy9tMGtqUHJIYjF0aS9HR084QnhYT01OVzh3?=
+ =?utf-8?B?dmliQ08xREpFdkRHamVmbzR5YkZuckYrQ0R6WHU2YlVaUjdUTm5DMDdrTWRM?=
+ =?utf-8?B?dkF1RkNJMmYySmJacG5ibU5xSm9qNzBIR0dkd09oL0prTFJ4ZDY0MGdiWjAw?=
+ =?utf-8?B?aVF2RWhtTWxVbitBTU1sWG5yYnQ5a0FXdXdQakMrQzE3WDJxYXVmbVVISGQy?=
+ =?utf-8?B?SFl1YkhLdzV4bVNqQ05PZHE2T0FVaXVhM0hobFVDbVZKZzBsQkhpUXRxazVp?=
+ =?utf-8?B?MlpZbG5EVnYwWlhXVExqNjRTRVlZWjBjWG1Nck5RMU1uZ1dHN3JSZkFlS1Nn?=
+ =?utf-8?B?RFZKNTQ5cXA3SU5GRTBoQU1EZXJ1MGpLTUduc21TSTY5b3BQb0x0dGV0UDZq?=
+ =?utf-8?Q?D3LHUgq142aE40B7RxAtpvuQYxUZmTKPj21G0x4IaN3vH?=
+X-MS-Exchange-AntiSpam-MessageData-1: NXvN8fajjfyXhJbtmcG3sGOd8elC6CBTaCM=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2c020317-8aed-4ae0-6073-08df5213dd4c
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:35:38.1212
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EM3PsdYNmOfpLuOiQ85496m6sbS2h8JMqDerenU6KPVyqBqNvIgP98javcxAq7+vexHU1FtEFO9qWxkerSEjITO2hnd+BtIRXsqzgWcB7SE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQBPR0101MB5624
 
-From: Steven Rostedt (LLM) <rostedt@goodmis.org>
+Hi Huacai,
 
-While working on my scheduler governors using Claude, it discovered a bug
-with the sched_ext reweight_task_scx() function. It wrote up the change
-log and created a patch. The change log is below which is mostly from
-Claude, but I did tweak it a little.
+On 2026-12-04, Huacai Chen wrote:
+> I should say sorry because my previous reply has some mistakes.
+> Writing to PGDL/PGDH/ASID doesn't imply a "dbar 0", instead, it
+> implies a "ibar 0".
+> But "ibar 0" is also enough for the current purpose. It doesn't block
+> previous read, but blocks previous write, and for hazard protection it
+> flush (not just stall) the pipeline, so blocks succeeding read and
+> write.
+> So the effect is similar to "dbar 0b11000", and it will still be true
+> in future (yes, I think our manuals should be updated).
 
-set_load_weight() hands a changed weight to the class's ->reweight_task
-and only writes p->se.load itself when the class has no such hook:
+Thank you for the correction.
 
-	if (update_load && p->sched_class->reweight_task)
-		p->sched_class->reweight_task(task_rq(p), p, &lw);
-	else
-		p->se.load = lw;
+I agree that "dbar 0b11000" is enough here. membarrier needs the
+store to rq->curr to be ordered before the user-space accesses which
+follow. That store is a write, so the reads which stay unordered do
+not matter. I checked it with the Linux kernel memory model. I added
+a fence which orders previous writes before all later accesses, and
+nothing else. The membarrier scenario of patch 8 cannot fail with it.
+It fails with "dbar 0b10010", the barrier of smp_store_release().
+I can send these litmus tests if you want them.
 
-reweight_task_fair() updates se.load as part of reweighting, but
-reweight_task_scx() only updates p->scx.weight. So a task whose nice
-value changes while it is in the ext class keeps the fair load weight it
-had before, and nothing refreshes it when the task goes back to fair:
-neither switched_from_scx() nor scx_disable_task() does, and fair never
-recomputes a task's weight when it switches in. Forks copy the stale
-se.load too.
+The model assumes one more property. Before a later access runs, the
+previous stores must be visible to the other CPUs. Ordering them on
+the local CPU only is not enough. Is that what "blocks previous write"
+means?
 
-There are two ways to hit it:
+Two more questions:
 
- - renice a task while a BPF scheduler runs it, then unload the
-   scheduler (or move the task out of SCHED_EXT);
+1. Can this guarantee be written down, in the manual or in a document
+   from Loongson which the kernel can cite? Without it, a later
+   change to switch_mm_irqs_off() can drop these CSR writes, and
+   nobody will know that membarrier needs them.
 
- - move a task from SCHED_EXT to SCHED_NORMAL and change its nice value
-   in the same sched_setattr(). set_load_weight() then runs while the
-   task is still in the ext class but already disabled, and
-   reweight_task_scx() returns before it gets anywhere.
+2. Does it also hold in a KVM guest, when the guest writes PGDL and
+   ASID?
 
-Reproduced on v7.4-rc5 under QEMU with scx_simple (switch-all) for the
-first case and scx_qmap -p for the second. Two CPU-bound tasks pinned to
-one CPU, nice 0 and nice 10, measured for 3s after the nice-10 one was
-reniced under SCX and the scheduler unloaded:
+If the answers are yes, the planned next version drops this patch. It
+adds a comment in atomic_update_pgd_asid() instead. The comment says
+that membarrier relies on these CSR writes as a barrier, and cites
+the document. Patch 10 ("Documentation/membarrier: Update the
+per-architecture barrier list") then names these CSR writes as the
+LoongArch barrier. Would you ack such a comment?
 
-	                          nice 0    nice 10   ratio  nice-10 weight
-	no sched_ext (control)    2711ms     290ms    9.33   112640
-	reniced under sched_ext   1500ms    1501ms    1.00   1048576 (nice 0)
-	... with this patch       2708ms     292ms    9.29   112640
+Until the guarantee is written down, I would rather keep the smp_mb().
+It runs only when the next mm is registered for an expedited
+membarrier command, so other processes do not pay for it.
 
-In the sched_setattr() case, a SCHED_EXT task switched to SCHED_NORMAL
-with nice 5 kept weight 1048576 (nice 0) instead of 343040.
+Thanks,
 
-The stale weight survives wakeups and is only corrected by a later
-set_load_weight() for the task, such as another renice while in fair.
+Mathieu
 
-Store the new weight in se.load at the top of reweight_task_scx(),
-before its early returns, so that the sched_setattr() case is covered
-too: storing it next to the p->scx.weight update fixes the first case
-but not the second. The task is not on a cfs_rq while it is in the ext
-class, so this is the same plain store set_load_weight() already does for
-rt, dl and idle-policy tasks.
-
-The bug was found by Claude Code while working on unrelated scheduler
-changes. It also wrote the QEMU reproducer, the fix and this changelog.
-
-Cc: stable@vger.kernel.org
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
----
-
-This is my first completely vibe coded patch. Working on my scheduler
-governors project using Claude Max (thank you Anthropic for the tokens!),
-the agent discovered this bug in sched_ext. It asked me if I wanted to send
-it upstream. I first asked it to make sure that it was still an issue with
-v7.4-rc5 as the tree I was working on was at v7.2. It looked at v7.4-rc5
-and told me that it didn't find anything to address the bug. It then built
-v7.4-rc5, booted it in qemu, created a test for it, and found that it was
-still a bug.
-
-I told it to fix it, which it did, but the first patch was a bit invasive
-in the core scheduler code. I asked it if it could fix it in the sched_ext
-code, where it said "That's a great idea" and created this one-line patch.
-It then wrote the change log and told me how to send it and who to send it
-to. It even asked me if I wanted it to send it! I told it "No!". (Does this
-mean I've been talking with AI bots directly with no human in the loop?? I
-thought they were simply cut-and-pasting the output :-/).
-
-It noticed that the "Assisted-by" tag is no longer needed, but I insisted
-that it included it. As I looked at the "From:" line, I thought to myself,
-it's going to say that I'm the author of this patch. THAT IS A LIE!!!!
-
-<RANT>
-
-This is my first full experience with an AI agent doing code. It was not
-much different than working with junior developers that I have mentored in
-the past. I just told it what to do. It found a bug. It created a test case
-and proved it to be true. I just sat back and watched the token counter rise.
-Now it expects this patch to be sent with me as the author. I can't! God
-Dammit! I entered open source programming because I loved looking at the
-output from very talented programmers. I learned from them so one day I
-could be just as talented and show off what I could do. Open Source is a
-great place to find like minded individuals who are talented and you can
-work together teaching and learning at the same time. I've always said that
-my code was my art. I'm a huge advocate of "giving credit where credit is
-due". If I got something from someone, I always gave them credit even when
-it went against my interests. I love showing off the work of others too.
-
-I didn't write this patch. Putting my name on it is exactly the same as
-going to ChatGPT and having it create a picture and say that I drew it.
-The picture is art and so is code. I will not claim any code created by an
-agent as my own. For this patch, I'm adding "(LLM)" to my "From:" line to
-point out that this came from an agent and not from me. I only supervised
-it, I didn't create it.
-
-God help us for the future of programming if most people entering are just
-using AI agents and not ever writing the code themselves. The first version
-of this patch worked perfectly fine. It was my decades of experience that
-told me it wasn't proper engineering to do it that way. People who just
-vide code will never get the experience for proper engineering. AI agents
-could possibly handle these bad coding choices, but they are going to
-compound and eventually these bad decisions AI makes will become an issue
-even for AI. The reason I know these were bad decisions is because of
-decades of experience in making bad decisions and understanding their
-impact. I learned this the hard way and I'm much better because of that
-now. AI makes mistakes all the time (I even saw in the logs that it tried
-something and it accidentally deleted something it didn't mean to and had
-to redo it). But the engineering design mistakes it makes now will require
-destroying the entire project and rewriting later. Maybe AI could handle
-that but will people understand what was wrong with the design if they were
-not the ones that created it? It's going to be costly regardless. Tokens
-had better become cheaper by then!
-
-Anyway, I'm keeping the Assisted-by tag and marking my authorship with
-"(LLM)" to make it obvious that I did not write this code. I wasn't invited
-to the last Maintainers Summit so I couldn't voice my opinion on the matter
-when they decided to get rid of the "Assisted-by" tag. One of the
-complaints was people who vide coded didn't add that tag and we couldn't
-enforce it. Well, to me, those that do that are no better than those using
-ChatGPT to create artwork and calling it their own!
-
-</RANT>
-
-
- kernel/sched/ext/ext.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index efa1d01d03af..81404b37fbd1 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -5019,6 +5019,15 @@ static void reweight_task_scx(struct rq *rq, struct task_struct *p,
- 
- 	lockdep_assert_rq_held(task_rq(p));
- 
-+	/*
-+	 * set_load_weight() leaves se.load to the class when it has
-+	 * ->reweight_task. Keep it current: it is the weight the task takes
-+	 * back to the fair class. This must come before the early returns
-+	 * below, as a task switching from SCX to fair through
-+	 * sched_setscheduler() is reweighted here after scx_disable_task().
-+	 */
-+	p->se.load = *lw;
-+
- 	if (task_dead_and_done(p))
- 		return;
- 
 -- 
-2.53.0
-
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
