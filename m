@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371322;
-	b=btP0fphJQ5H/8hdm18YuAWOK/4YW9trELoahQ1t3EUYpWM2suMfmln7Vu1u/75ad1P5z
-	 qH77D/h1DHef8qVevK2cnVSUA1peQXBjC6qtHCXxKLXEfHqW122Vfx0TBOkPJwDNuB/Af
-	 R+ouJvIVICR/W+L6EoSS45/gA8tlmKOPIX2upag+5ABE64i40Pks3COkMEmFWkB6g+a48
-	 JXi8GR7e7JXSpb1nEMoq9U8fmuRcMQ+oJfxXqKETg5EedJuHAqp4j1OEUsG7qr4/TpzlU
-	 ZDcwVe6nJDK6r+rVohZnDRzZIMGFlqp8E4bCFRBqfKlbbSsP+grShgrYBK3gjIiDUxQ==
+	t=1796371440;
+	b=0+NOTfyDPhI5cIuphkuGDrd3tr0mjr6XKwAJbulg7Vi5kbX337V4dejsKe6rfY0Edxg0
+	 Mkrv3Z++A7HGted/RpxyHnfAGfxvDwp7OdlIVVHTk4PzM1msVIYmUp8xMghJfxBwWqncu
+	 0f9AuYRioRYUM2+zcAU/Vo8JMM7OkCaaWVbdXETosnEbeQCwWv+so65M7ov0WWIWKHxF1
+	 Jr3GthVNCJ4okSUE4h6xpz3OBmk/DexR68PuF0/WT2car5HiHO8uEh48lBYjIn/H3b7Ry
+	 SwPbJA1sFSvLW8T5+cN8aAKyr2cY/Ckj2nX8NxBS83j0u/B+FWH8i6oHFo3y8CfAYsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371322;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=6VGJ48O71ELVi/wa+3VysidB1AuVGiIdoPILypbSZko=;
-	b=hJBj9dbqe0tSpnDJKqYO+FQgkbt77i4KbRULyivGuWR/axxFUTTwsNRPYpckBIW8A19G
-	 Kj1YmJAgPo2C17wAEw/DV2mBMUEry8nr1tYN7ibJlaomWawjLAZnSqIjKLh05tBBvez4T
-	 MgHiCaV2vhElanceLd0JnSUrOsAf52W0f1H68DbXTPo03VvzG8+89eHSIl2MSWa1JJ3MW
-	 IKMf8V+lH2j/tMHFUXGaqRgfoTXiz+Uv9LmowcW7ve7rOKAHdMRhNfdxB/63yngJOthH7
-	 0jioO+az6zQVE+KP/Or6E9EnaTscJwlNrYxKotNoiJ/ES7WhiDiXYSLy14lPDMBbolg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371440;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MblPW6wM9u8bJdhjA6Rk8RHLeibaWtpJMpq8cGDFO3k=;
+	b=xUrqEBULM1bjDkGQoo7tjop6yL1SkaA9OhZIM4VlnuV3I2srVCj+jdwCCS/zoScchdds
+	 XJjtsQf0YRSPDDbf4V6FKoobfa0Gdij6mnBBDb4kBI5rTZWo+2vL8LX0qjC8fT0wTTp+S
+	 xLryRPxa3i/oFH6Wt5hVFQ9iiahcAGCfF1jQXGveLSYIXbyL/AUw8HXOkIKaeteiOLYTn
+	 OICQwnE4+2G08qbCzgXIFM45RdoRdT41eq2HtepI80gmx9PsTuPO9ljjqw+tkTrD5+iny
+	 NsPhiq+PqOANFTkQiHdZKQXO5ZQsBpX0a6YSD/+UHV4Hw3vREsps+hvMnyoq2zV6vxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rIbYVRku;
-	arc=none smtp.remote-ip=103.168.172.140
-Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0esA21v;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB88606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB88606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2D8606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:03:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B2D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=rIbYVRku
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 5B7A1138009B;
-	Fri,  4 Dec 2026 03:02:00 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 03:02:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796371319; x=
-	1796374919; bh=6VGJ48O71ELVi/wa+3VysidB1AuVGiIdoPILypbSZko=; b=r
-	IbYVRkuE/qA6bRX9IkGPZRzOY3sgtT7sYiAPEk2lBTH3c5JppGsofB4oNnjTpKk3
-	+426JWvWiEANWU5xCnIzvzvjOZTSI2LrkTaO9hPZc/orQZ2ToaVHEbp+XnpSDZ6H
-	bB2U3Q5hm9902NRzalDx8vT6G1KxdWjEp4f83JFC6qdcccTCjdWWqA3MPwFo+QPV
-	KGqHTlbynOrBG8M+w121fnyxExz4T3eS8lzPAiqwxGmENx7XActyAzi79oS0E0Bp
-	0x+z0is7/V9al1MUrkrPu/38nFfCfwvnrEna9nhXwR72DI6GihFDs4HArd/4noSb
-	hciL9oMpKy+zIicJYhzsQ==
-X-ME-Sender: <xms:dXMSa3H46eCPVm065B975IpbuTEdv5AvEgs3NnFclI7m109iZJnTYg>
-    <xme:dXMSa_Ihj9rHNKlPn1ro_1M6fKnD5BZawsbTElVxmgVE37Gb9fAldRacGhw3Bc5b1
-    M_X3bWG92yEPprJEYeCJqQ2j6KW2i5gXcmyE8mKhpPgYE8LeZMYO5X4>
-X-ME-Proxy-Cause: dmFkZTGzb0L1mjJch1ySLdz+QsCVjoC6vx+4ml7G2922QZJ/oUa1mXltG5JxZ0M037JxaU
-    VQEZVjnreXUke5/KWuHG2HICi5UdhE9qB+Z4CGbOAU11+IUUhREJHRtWmPVr3NfjZEJWr8
-    OIRuIiAAB4oONIjEKsJ+VtCX6EJKrBUd++k033xdSUzrYe4twTWMGirJWDWP7zjJWz7d4M
-    5/MEJ9GW0s8vLqlxiZWhJ+66PoctLaCOiiO6a6sTwMPNxqQHQuhLPgjffgmGk8/a3rfyP+
-    twGkO38QB1VZ7XixS1Tu/GlrwIN/kHBiwemxgOTyOUkegvV5YrxP2SjEvSQR9IIyRnQflA
-    d3i3s5oi6gdUMLoMKMsCyWOsQcUyb28WLT0LtCFjPypm/4eXTcUkB0BrkZaDmAkGw4Zwgs
-    f5PdJ2Y4MrJNy5WOdhREIZHbbjRv3toxcfClbaAIbrVITZSoWYXA51OVz/qqAxv3EPgVn2
-    DevRsry0fhr0H7A6d538tHTshNCAvnX+q8dip+ISgT16iHHc/tMEg10vmC/5FuyFbJc1UI
-    OxUjgSoru3DSFEcyQtPFWBuLvj7EinMiMDIjTrJ5cHI2i8SQkHPN6AP14kYDC7II2HhNV6
-    SsG7fi/RD1/diVx9/ZphFjQFvipOqS4nmReQ0LVjRFuSaqde2DmU5pDbs//w
-X-ME-Proxy: <xmx:dnMSa-P308QESziuatxk3j3vvWa53B_GBkIC6cfRnJdGKOHPeqZ0aA>
-    <xmx:dnMSa4bL0Ox_ry_0EPPJ46tRsGc06EjVQBGVM_DN6KZRCeJVsz5Big>
-    <xmx:dnMSa4wfNMchxdQIfAhKRgQGtXjjIHhTzsCSosuc54YpFsf3eUOlFw>
-    <xmx:dnMSazIdxj0-YSZi6R1Wro34tT4nleZxE7J4k0gXyzaKAzNPwWVhfg>
-    <xmx:d3MSa3RZO1a_yuZZ0iUOmHnF8M90BfJBZlIoNxkKUWgB5fBX1KShB1tR>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E7B3FF8009C; Fri,  4 Dec 2026 03:01:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0esA21v
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so3797835e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:03:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796371438; x=1796976238; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MblPW6wM9u8bJdhjA6Rk8RHLeibaWtpJMpq8cGDFO3k=;
+        b=t0esA21vxdZ3yJ19QeqiUQ9NF5omAXWso0NE8Dal8MTRNlXpqrRe+mpPLFGJIEpr0k
+         IG+Pya/dOvCb9niqE3ECyw5pvHwYeQpaybJfp7ubOVUs8X2gEa8Iy8yrB4DDyZ9qeDmo
+         qT6d0ONRHzlC/VE5DgU63UKH5k7zslfATsswMX89PCvEoWxF6w2sCAVJH6w55xjAme4l
+         JsMPIiMPemO29gKVe4e3+dOFDaByzf0k6ys+zNreHqQU2Au6v1YazBPV+JG1uePa+zbS
+         7SN85DMRZaEw5zy2XUNdEX+2y7Oo7t9abAjU6Hb3oSFY5ncNDKXmJS0Ztub53r9/z4q6
+         e7Rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796371438; x=1796976238;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MblPW6wM9u8bJdhjA6Rk8RHLeibaWtpJMpq8cGDFO3k=;
+        b=KBwQdxe3zFHMYQnOMv3RxTKMqwwDBzpWDEhZ4aX8e9SW42pfFASaEXtplq43UAAuLT
+         xwnbENUPNrLr2DVG5iPX7m/0sdV5TIrfhN0ve+rEsrIYN2H+8Z8nK8CisocDJ7WMQOCE
+         fbny87k4gLJqSl/AI6wUDXfACr7usAr9c9V1U7plwx6UtrSHmdnh9kPworhPUHeU58tS
+         Zp9Cjuio6VhZ7rugvWJ+YzGtGsdAhCaSXGxpH7n9CFq1NEX5VTO6dvkShZ1eI1jCEJap
+         cBk4K2oJCTxeR2GW+qKF/3ArDt9jJ8N7aPoTU41fddVGRr1tPCed1PvP5kidQhv9qQNu
+         yBzA==
+X-Forwarded-Encrypted: i=1; AL+hErGapTiKWqtda4NxnVPRaP1sPRT3IgdAsdc5rE6AQm+1zzqVj41FxCrk5i1EUeUMEsjAZVt9RzUGXRl2dEk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gVfzS47UDVzL6TiBkZ7qVoweI19u93+1SwO9xRtCigSA2VY6e
+	nFuZ4HNzlFzETRFZyAiNS7jEM90UVkcnIztKSqp1RUfp4cBhHpSuQf/e
+X-Gm-Gg: AZFdTZf5iJW2XBNds7kjxlIGHQ1Y2bEJxP3AynxE1+1pnzx6LJ+ETovJutDbv8uyNk3
+	g0x6mq21KmqFb8vC6mclYNrIH0qkqPLQ1+OGujrZCxTwAHjXpna6KYRnO/5aDF4jDn1zizhhJUF
+	JQJqB8xkknu2cyXME8Bc/NIN9U5ULCN/l6CDvEFiLU2G1/NAvszYNX1k0Mo4mXUoVfHZW2tbujV
+	Aus53/pqdmsbuhz1SiOnO64FsxWno6mnKrttGpBSzewssiN0GZXWIyzllpMutFAmsJ+N5MvC3ed
+	Owxzca7f5PKDb2O63qhtPbIt7B3IRK4t+cXEwe3QEbVsr0zpu+cRyln1hRC+l7WdTKDpfPikB1M
+	p9XVM5KhrnLIvdLMTuvruSk8iC/7fGNklFfUMawxD3cbGQ6wxPTg+2faACthNKh2Pj+5OLoyx5f
+	fXWVyzDieU/nWzkZV+64kFWD9FKOlhQ0g6IWxR840kBr6W7MmpI1rKtDDh7UyyMYTvtDPyzWt01
+	+X91V+sJsGNHGvpgXXWvzj4Mrh/goVFfgr6Wly3QMXU5Nc72onDrk8ucw/Uc+Nhjg/+OrXFRwO+
+	NexwGhmb925nCCindSYh/1LOExQUsr9FQm/x44UgvL22M5caP3Gx
+X-Received: by 2002:a05:600c:4595:b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bbeb8ce499mr19158105e9.6.1796371438253;
+        Fri, 04 Dec 2026 00:03:58 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b54sm3407139f8f.17.2026.12.04.00.03.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:03:57 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/vkms: use the block height for the vertical stride
+Date: Fri,  4 Dec 2026 09:03:50 +0100
+Message-ID: <20261204080350.13217-1-oaroraetimis@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,51 +101,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A7HDwuuu0RcN
-Date: Fri, 04 Dec 2026 09:01:36 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Artem Novak" <artem122novak@gmail.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
- "Finn Thain" <fthain@linux-m68k.org>
-Message-Id: <d2b7ab99-26a4-4239-aef5-da64d84a4843@app.fastmail.com>
-In-Reply-To: 
- <CAPufuhYvGhg1J5pu9E0S5g9Cx6Vwn8m1mpPsAFzbUP-L0aytEw@mail.gmail.com>
-References: <20261202073219.96697-1-artem122novak@gmail.com>
- <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org>
- <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com>
- <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org>
- <CAPufuhYvGhg1J5pu9E0S5g9Cx6Vwn8m1mpPsAFzbUP-L0aytEw@mail.gmail.com>
-Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Artem
+The vertical step is the block pitch, i.e. pitch times the block
+height, not the block width. R1/R2/R4 have a block height of 1 and a
+block width of 8/4/2, so a vertical read walked 8/4/2 rows per pixel
+and read past the buffer.
 
-On Fri, Dec 4, 2026, at 02:16, Artem Novak wrote:
-> On Thu, Dec 3, 2026 at 7:00=E2=80=AFPM Finn Thain <fthain@linux-m68k.o=
-rg> wrote:
->> If this is intended for CONFIG_VIRT then it's hard to see much benefi=
-t.
->
-> FYI, this isn't intended for CONFIG_VIRT just for clarification;
-> I was considering it as an additional compression option for m68k
-> kernel images in general.
+Fixes: b52fd27356af ("drm/vkms: Introduce pixel_read_direction enum")
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+ drivers/gpu/drm/vkms/vkms_formats.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-While Coldfire systems using U-Boot might support loading
-zstd-compressed kernel images, most other boot loaders don't support
-it yet.
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+index 7f1f29b589e8..6f3ade34fad4 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.c
++++ b/drivers/gpu/drm/vkms/vkms_formats.c
+@@ -103,11 +103,11 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+ 	case READ_RIGHT_TO_LEFT:
+ 		return -fb->format->char_per_block[plane_index];
+ 	case READ_TOP_TO_BOTTOM:
+-		return (int)fb->pitches[plane_index] * drm_format_info_block_width(fb->format,
+-										   plane_index);
+-	case READ_BOTTOM_TO_TOP:
+-		return -(int)fb->pitches[plane_index] * drm_format_info_block_width(fb->format,
++		return (int)fb->pitches[plane_index] * drm_format_info_block_height(fb->format,
+ 										    plane_index);
++	case READ_BOTTOM_TO_TOP:
++		return -(int)fb->pitches[plane_index] * drm_format_info_block_height(fb->format,
++										     plane_index);
+ 	}
+ 
+ 	return 0;
+-- 
+2.56.1
 
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
-68k.org
-
-In personal conversations with technical people, I call myself a hacker.=
- But
-when I'm talking to journalists I just say "programmer" or something lik=
-e that.
-                                                            -- Linus Tor=
-valds
