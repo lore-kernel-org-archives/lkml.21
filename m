@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796407217;
-	b=xb3pg6LNuSItTEVJEuJoyl3opTdgN/7028GN0+y6vfyfV2Oa4qua+Zyevk+yJeyjV7hw
-	 JmLrytf6Q01iCAwejEMgVYwp4SAG0GTtPPdrCezSzGo5PWAmeeZIMkr91M/SiuGadRfO6
-	 X1gqsMVOpy7hBJq5uZpekviLDuGC3THwL/nyIftw9ShxtuwwyyEFgSbIcpNDLAhD3F0b+
-	 WHi9TTKzulB44yMAQcbDnRXdmDfGyVBAyFdI1ny/SMettjLzLamu2nOwC1y/LjMxuPxrK
-	 vKZIgK2OLKzER1Z53IY2Vt6MHfnsAu/QDrqlUE24sZS4sKYKnP22xf5vBDxS/V9SjaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=xyDmwan0Jwuq8kYRYb2whYLF2YJvX3cDneFk7qdNMD6gTuWCXuV9eVBJvVcgXlcQAphh
+	 guy+X1aIbjdRhaadmrn1b9AEDc94dBM8tvL7/t3CJv1exxZrIgGXPx25LGp8+fWcptSjx
+	 i9gF+6H/+vuwyyHBqFM1nQSrNK2bIQM1pwYKeMy2eKjVcOXDhGEofVR40QHXOwxnFivFY
+	 33dLJX3AO5+aXwVqOj1LGN7w8mc9HcaEUlukRlGJLuD1VZfyG4Rrsq6gItYdzLMpT3nAI
+	 6AimThiBEcKzdNHnf7jhMnHkQBej7axwXyX3oxPNFrmpUfr8uUA30zSa24plmLKVYsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796407217;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=tQWD9QUKd3iVc4nTp2la0r05TntROGp7jlAetQAs/ow=;
-	b=DKbTLf7lDfIB7lWyNDtYKaheB79NPPlXYmW/l/N767AKc+yMZXh/MwqR/LElsMTInrEq
-	 GcXIXHCatBpS5XWN5kN1iapgM2ICtusjonsgvjNyfZ7O6W8pc2ZO1/wl2n/UjiIypIdZr
-	 HbLvkp9rEc0Q3CkAEwTd/8LGwHY4lkeA8aDTYjTwfNbM+2E8QMJzJw0B1JKqtksJLtjvE
-	 DDmpXm9lmDC+NN494YutOukD50bGTZappP5NJFuxD7YQjasRRi5E0sYqi8ME3g+761oLA
-	 oJGZ08tKiG4aSnU3w3/hAF8l3vDTPPp8ASfLeQPRc5IIcOEr3mgYUudt0vkf6PGRbnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gsqwg65T;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=BqffVaESBUXkru+WxnjTedX9Nn6lyA2gLSB4HqvBvYM=;
+	b=laEWVOX1Ny136QYWfRNADux6E2VYLlK+Cn/W2BRhJKVRVDbFiavA0unARl/etS2tRC3g
+	 7gZDN39o2VrR0TiBO4pS7SqaKXn8hykT6CS7hqCBjfYPxdXyh5nlqBFBnAeB9i4/D6uK4
+	 AVNAPt6p1+yT9Uywy0lYuZeO05cgOW1mL4c9+iqdSY/Sx14cWTjcl72/jqE6NJSY+8JaM
+	 IUocmoUe5CMYBnfIzBRldeEEHzbnX/tbCTmph2DVzL7KC8iiSR14ig5ZbGnJyihw+0xrj
+	 wFEXihqausik76QCAsgpc/x3zJV14q9WUoKxqoO7nBup2mq4G0SIHgR3uDCrZRMNy0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3OIGgWv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDAD3606A68C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDAD3606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF21606A69C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:00:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF21606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gsqwg65T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407217;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tQWD9QUKd3iVc4nTp2la0r05TntROGp7jlAetQAs/ow=;
-	b=gsqwg65TU0dShBlV+dPYnH9rSna73InafWbOj45bNvBAHqucghEkJqaFkgj8S6Ep/T5a8O
-	YJhHJrpbjLZ6G+Sz0cvk+NP2Jd0WacArBJKvmMEtWGjqYxoltktkL4uLx80ABGcG/4fKvT
-	kNk3NWHo2GGldEUYhpndRZKrb9FbB+w=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-92-t2Qnm-TQN7qHCKyn2HsO5Q-1; Fri,
- 4 Dec 2026 18:00:11 +0000
-X-MC-Unique: t2Qnm-TQN7qHCKyn2HsO5Q-1
-X-Mimecast-MFC-AGG-ID: t2Qnm-TQN7qHCKyn2HsO5Q_1796407204
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C53ED193A3F4;
-	Fri,  4 Dec 2026 18:00:03 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 63423BAC;
-	Fri,  4 Dec 2026 18:00:01 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Jim Mattson <jmattson@google.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>
-Subject: [PATCH 15/17] x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't in-use
-Date: Fri,  4 Dec 2026 18:59:28 +0100
-Message-ID: <20261204175930.2154542-16-pbonzini@redhat.com>
-In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
-References: <20261204175930.2154542-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3OIGgWv
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92110499585so12081956d6.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:00:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796407216; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AgAVopqRsVGHhDswfXTgxzUDW/yIWosgnjZ66bfsuAN8bLUj5TRc3KI/x5BSTdAiqK
+         l5eZP1VPYlf7B92T8RpAaoXW0xeKYKL4FMKrvd4yjmQTNkHZ1fkgBjOP5O9PHzrIH2ic
+         y9ESjgSMQktjAdJw0TCCFswJa1KSdgcijcpgr2h0oHqMV9zmxteZzmAdlkD7TBeunQ5n
+         3EwtS5Tyt5GCKmjDl16sijP4eySONcofmjAOBl9jXyX6Y5XZ5cVaijmEZZeG/gnqFjGd
+         FzPDf9PiTh8lVX1wPST8azuCub+o6JP15LBN/wZuUbEslamAb0NaXDpQ5hH1yiHoePgo
+         cm3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=BqffVaESBUXkru+WxnjTedX9Nn6lyA2gLSB4HqvBvYM=;
+        fh=NY3NONB74Jkq7szKZBRsyhRXmBUsxZwO8sqtTHKUpsY=;
+        b=FuWL7HndBuc3Sa8mtTuqmwu+q195ZsV5e7ov5ijvk1kNe8PCVPkGGKygyPytJ4a/il
+         dqAt6WvlaENq0kOO6gNYGdyFGN/kvkycACI4lMUvASqherABmHi7QJoKdDsDJ1op9pm3
+         uCOXq2OZQ08Tx8HBEA9kiFaXF0ai2QKBxrUPchUG/+CY05VlI3LlbJzEEW0F6IuIdNd6
+         qp0MPD3zcpmboE9MVsG9hccbxlO9/5ZFClcBq1JXcGJofLUZ76lJzIroExNiczjdYqwA
+         xv/+BFViVUaqC7dynpomsu2MWz7bdMU4tkrYuCXJOvCXqGVgyDZcUv9V+yDkzD4A3+u6
+         b8Pw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796407216; x=1797012016; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BqffVaESBUXkru+WxnjTedX9Nn6lyA2gLSB4HqvBvYM=;
+        b=I3OIGgWvKgqxiQHn+OPBIjdkCPss7Nb3gTxd+y2dq2atAm0GR8R3Qi7twtzxkb4Ner
+         7QOUk3z/xgFTU/F1ZLwto46iMdraxkpDuRjkJbHi8G9KMXNtpBt1zPzri/uvFLpF2NEw
+         EfbJNfbzIlOuthM3Ahnr8H9HkHK+P+g0DMT1YGVZHHP53gBccjOpJKN780Z1xJyxxrP4
+         Cplskn1TJ0KvaOB7EjKL/sFk+P6T6XtqID6H65IgW5qqf0bUtp8fGLJD2XmktteIeyIm
+         bt2FCuiM/0u93Lb3k+iF/eAYyV12fTVYNhIcPMOYmmQSt4ByNZzAxf9jrLsvKjEvP0io
+         TdqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796407216; x=1797012016;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BqffVaESBUXkru+WxnjTedX9Nn6lyA2gLSB4HqvBvYM=;
+        b=AtBxgPcE/n66Vj62FpCE5W2vPu8/SmOr+dOOGa4YXaL3nbgFIkSR9TH/Vw5HOhM34c
+         m4S1eGA0Id7FOYiGH4PToYKCXzcDYozeuDBJJ4VkwLaNd6SjYuIaJ3Unt5dA8ZIqozOH
+         S9e4jCNt8t1Asj/v5lcjQOzD4DCrfAs5Vhh65SEgY7+vhq6ZygPCPA7MHatDF9J2XXVw
+         3KlwuqAGD0adfyAOB4bBuqjEvWayxRt1wJw7hA32mRI9Bvsobp0khsvu1mFQboYFD/hb
+         ADimzyOyS8NJPz34CU+d4AJ1bLwnLBkbTIpC10sXYJAK2cqWvzXmuRHDFWhaXXK8ElK8
+         qRJA==
+X-Forwarded-Encrypted: i=1; AL+hErHmoiH++haNPDvOzk5XEEum/VAu8HuiB58LG58rJDMkMEnA4RBcO1wpqtTLBMA3qSF4UKcgji1NtIYnrx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIpWla1vihekPdLlUxEGIkGYirs8J34qgm8qjDnz7eXNFLaLfZ
+	3IyZdq4ZFVrFJ7sOJyflEu/odHaHZnrIwqktrVN+zr4b+sNYylQVvYJ4JK6liATFMlGet68Svnz
+	eGXJpZQdFy4u+gyul8YZ1/Az+C/TGCrlT7331Fnk=
+X-Gm-Gg: AZFdTZeEhMIozMDvDVO4OYIdJd6zBl8Z5AFDxCw//FxHq6A8kMpCZ8vG/WW0bmdrp2s
+	zOP0WBcbQPzP4hFT5G0smKQajOhC484HXKaFywJCnkuQu8YYsvWKx0rkkvZMC+xrfYDnz4Zq+Rv
+	HaeV1e4/8rSiIqWns/nkpyvvefDOoHlKtHnVGTAiSZXIkjYCuKEeXRgKsBshlFW0VIoMMVnJwhV
+	EgsaBjxpOiVLROFdn3r1OyLY590m6RtjFdt47Jd1Wz6Z9abKrSnUFk0rjSlL6nyr2/xsaeaBVAo
+	Ue2tDaso5OaT30vcF0qeQcT8XIPJ8oVbCTMEi/QebASrP8O2pe/amorE0Q6C0lcoK7BdGUNGawL
+	mlkuyRNBfzoG//bW33VqgJkwv2q+84bzPfWcrYYjv/zac8gWfpOg57THhf6iFDxwzRG0hahdf1+
+	mrE7Rl0MpKWHOht079aoxXm79LrRttFHXwVzuyskAr1mfRqgcxaUpyono+hUm4oI/qxk/A5Ow9r
+	HKZjC7GiQzNitJMdRkBTggCGnMrtvZgN+ELbz3E
+X-Received: by 2002:a05:6214:4011:b0:921:ddd8:ca47 with SMTP id
+ 6a1803df08f44-921e2472dbamr42815636d6.33.1796407215734; Fri, 04 Dec 2026
+ 10:00:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,143 +103,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+From: =?UTF-8?B?5q2m6Ziu5rOw57at?= <karaoxiz@gmail.com>
+Date: Sat, 5 Dec 2026 01:00:02 +0700
+X-Gm-Features: Aa3M54qsNGU0ZU4OOGBvLkpM00Qu1iGMohhOAQPud69kaywn2WcAZ6_6-CCViZ4
+Message-ID: <CABTfK2pQ7UW8qB6Lhs9XuHkoiPwAPyH6bjkZrssHnkoWjsp_Pg@mail.gmail.com>
+Subject: [PATCH 4/5] auxdisplay: line-display: do not print "(null)" as the
+To: andy@kernel.org, geert@linux-m68k.org
+Cc: robin@protonic.nl, linux-kernel@vger.kernel.org
+Content-Type: multipart/mixed; boundary="000000000000f851740661d2a5b2"
 
-From: Sean Christopherson <seanjc@google.com>
-
-When updating a guest FPU's XFD, manually clear affected XSTATE_BV[i] state
-if the FPU isn't in-use, otherwise a subsequent load of the guest's FPU
-may trigger an #NM due to XSTATE_BV[i] being stale with respect to the XFD
-value loaded in hardware.
-
-  Oops: unexpected #NM exception: 0000 [#1] SMP
-  CPU: 63 UID: 1000 PID: 1139 Comm: guest_xfd_nm Tainted: G        W
-  Tainted: [W]=WARN
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:restore_fpregs_from_fpstate+0x36/0xa0
-  Call Trace:
-   <TASK>
-   fpu_swap_kvm_fpstate+0x64/0x130
-   kvm_arch_vcpu_ioctl_run+0x334/0x21e0 [kvm]
-   kvm_vcpu_ioctl+0x2c7/0x960 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0x9c/0x4d0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
-
-Arguably, failure to ensure the FPU is loaded is a KVM bug, but addressing
-that issue is non-trivial due to quirks in KVM's uABI.  KVM saves/restores
-INIT and SIPI events via MP_STATE (where valid states are RUNNING, HALTED,
-SHUTDOWN, WFS, etc.) instead of saving/restoring the raw INIT/SIPI events.
-To avoid losing pending INIT/SIPI events, KVM processes pending INIT/SIPIs
-when userspace is getting MP_STATE, i.e. outside of the KVM_RUN flow and
-thus outside of kvm_arch_vcpu_ioctl_run()'s kvm_{load,put}_guest_fpu() pair.
-
-Combined with KVM's emulation of VMX's VM-Exit MSR load/store lists (when
-the vCPU is running nested), KVM will inadvertently trigger an emulated XFD
-write when emulating an INIT VM-Exit outside of KVM_RUN:
-
-  kvm_arch_vcpu_ioctl_get_mpstate()
-    -> kvm_apic_accept_events()
-      -> vmx_check_nested_events()
-        -> nested_vmx_vmexit(vcpu, EXIT_REASON_INIT_SIGNAL, 0, 0)
-          -> load_vmcs12_host_state()
-            -> nested_vmx_load_msr(vcpu, vmcs12->vm_exit_msr_load_addr, vmcs12->vm_exit_msr_load_count)
-              -> kvm_set_msr(vcpu, MSR_IA32_XFD, 0x40000)
-                -> kvm_set_msr_common()
-                  -> fpu_update_guest_xfd(&vcpu->arch.guest_fpu, 0x40000)
-
-Unconditionally doing kvm_{load,put}_guest_fpu() around INIT emulation when
-handling KVM_GET_MP_STATE would fix this specific variant, but the nVMX MSR
-load/store lists are problematic in general and can be reached by even more
-subtle methods outside of KVM_RUN.  E.g. if userspace disables VMX entirely
-by stuffing MSR_IA32_FEAT_CTL via KVM_SET_MSRS or KVM_SET_ONE_REG while L2
-is active, then KVM will force the vCPU out of L2 via a (non-architectural)
-nested VM-Exit.  For now, fix the immediate, urgent issue, and temporarily
-defer a more complete fix for the KVM mess.
-
-Deliberately handle the !in_use case separately in anticipation of fixing
-another, similar bug for the in_use=true case.  If the guest FPU isn't in
-use, i.e. isn't associated with the current task (or *any* task), then
-locking the FPU regs and checking TIF_NEED_FPU_LOAD is meaningless and
-unnecessary, and trying to juggle TIF_NEED_FPU_LOAD vs. in_use in the same
-flow makes the entire mess inscrutable.
-
-Similarly, duplicate the fpstate->xfd update as well (although this one is
-unfortunately more likely to be permanent).  If the FPU is in-use, then XFD
-needs to be updated *after* locking the FPU, otherwise trying to load FPU
-state saved with the old XFD using new XFD will #NM if the old state
-contains valid data for any newly-disabled features.
-
-Fixes: b45f72177594 ("x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state whenever XFD[i]=1")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Suggested-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Chris Mason <mason@kernel.org>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
-Cc: Jim Mattson <jmattson@google.com>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-Reviewed-by: Jim Mattson <jmattson@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119001506.64568-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
----
- arch/x86/kernel/fpu/core.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
-
-diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index 2739264b9cf3..2b81d3d8012c 100644
---- a/arch/x86/kernel/fpu/core.c
-+++ b/arch/x86/kernel/fpu/core.c
-@@ -339,13 +339,24 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
- 		return;
- 	}
- 
--	fpregs_lock();
--
- 	/*
- 	 * KVM's guest ABI is that setting XFD[i]=1 *can* immediately revert the
- 	 * save state to its initial configuration.  Likewise, KVM_GET_XSAVE does
- 	 * the same as XSAVE and returns XSTATE_BV[i]=0 whenever XFD[i]=1.
- 	 *
-+	 * If the guest's FPU state isn't in-use, i.e. if the host FPU state is
-+	 * active, then the guest FPU isn't associated with the current task and
-+	 * *can't* be resident in hardware.  Update the in-memory guest fpstate
-+	 * and clear all disabled components to prevent an #NM on XRSTOR if/when
-+	 * the guest FPU is next loaded into hardware.
-+	 */
-+	if (!fpstate->in_use) {
-+		fpstate->xfd = xfd;
-+		fpstate->regs.xsave.header.xfeatures &= ~xfd;
-+		return;
-+	}
-+
-+	/*
- 	 * If the guest's FPU state is in hardware, just update XFD: the XSAVE
- 	 * in fpu_swap_kvm_fpstate will clear XSTATE_BV[i] whenever XFD[i]=1.
- 	 *
-@@ -353,13 +364,13 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
- 	 * disabled components in XSTATE_BV now, or a subsequent XRSTOR will
- 	 * attempt to load disabled components and generate #NM _in the host_.
- 	 */
-+	fpregs_lock();
-+	fpstate->xfd = xfd;
-+
- 	if (xfd && test_thread_flag(TIF_NEED_FPU_LOAD))
- 		fpstate->regs.xsave.header.xfeatures &= ~xfd;
- 
--	fpstate->xfd = xfd;
--	if (fpstate->in_use)
--		xfd_update_state(fpstate);
--
-+	xfd_update_state(fpstate);
- 	fpregs_unlock();
- }
- EXPORT_SYMBOL_FOR_KVM(fpu_update_guest_xfd);
--- 
-2.56.1
+--000000000000f851740661d2a5b2
+Content-Type: text/plain; charset="UTF-8"
 
 
+
+--000000000000f851740661d2a5b2
+Content-Type: application/octet-stream; 
+	name="0004-auxdisplay-line-display-do-not-print-null-as-the-mes.patch"
+Content-Disposition: attachment; 
+	filename="0004-auxdisplay-line-display-do-not-print-null-as-the-mes.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mx9ag9n61>
+X-Attachment-Id: f_mx9ag9n61
+
+RGF0ZTogRnJpLCA0IERlYyAyMDI2IDE3OjEzOjQ1ICswMDAwClN1YmplY3Q6IFtQQVRDSCA0LzVd
+IGF1eGRpc3BsYXk6IGxpbmUtZGlzcGxheTogZG8gbm90IHByaW50ICIobnVsbCkiIGFzIHRoZQog
+bWVzc2FnZQpNSU1FLVZlcnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJz
+ZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdApUbzogQW5keSBTaGV2Y2hl
+bmtvIDxhbmR5QGtlcm5lbC5vcmc+LAogICAgR2VlcnQgVXl0dGVyaG9ldmVuIDxnZWVydEBsaW51
+eC1tNjhrLm9yZz4KQ2M6IFJvYmluIHZhbiBkZXIgR3JhY2h0IDxyb2JpbkBwcm90b25pYy5ubD4s
+CiAgICBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnCgptZXNzYWdlX3N0b3JlKCkgY2xlYXJz
+IGxpbmVkaXNwLT5tZXNzYWdlIHdoZW4gdGhlIHdyaXR0ZW4gc3RyaW5nIGlzIGVtcHR5CmFmdGVy
+IHRyaW1taW5nIGl0cyB0cmFpbGluZyBuZXdsaW5lLCBidXQgbWVzc2FnZV9zaG93KCkgdGhlbiBw
+YXNzZXMgdGhlCk5VTEwgcG9pbnRlciB0byBzeXNmc19lbWl0KCksIHdoaWNoIHByaW50cyB0aGUg
+bGl0ZXJhbCBzdHJpbmcgIihudWxsKSI6CgogIGVjaG8gPiAvc3lzL2RldmljZXMvLi4uL21lc3Nh
+Z2UKICBjYXQgL3N5cy9kZXZpY2VzLy4uLi9tZXNzYWdlCiAgKG51bGwpCgpQcmludCBhbiBlbXB0
+eSBzdHJpbmcgaW5zdGVhZC4KRml4ZXM6IDdlNzZhZWNlNmYwMyAoImF1eGRpc3BsYXk6IEV4dHJh
+Y3QgY2hhcmFjdGVyIGxpbmUgZGlzcGxheSBjb3JlIHN1cHBvcnQiKQoKU2lnbmVkLW9mZi1ieTog
+5q2m6Ziu5rOw57atIDxrYXJhb3ppeEBnbWFpbC5jb20+Ci0tLQogZHJpdmVycy9hdXhkaXNwbGF5
+L2xpbmUtZGlzcGxheS5jIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAx
+IGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9hdXhkaXNwbGF5L2xpbmUtZGlzcGxh
+eS5jIGIvZHJpdmVycy9hdXhkaXNwbGF5L2xpbmUtZGlzcGxheS5jCmluZGV4IDAwYzRlOTQyYjY1
+YS4uNGE4OGVhY2ZlMjdjIDEwMDY0NAotLS0gYS9kcml2ZXJzL2F1eGRpc3BsYXkvbGluZS1kaXNw
+bGF5LmMKKysrIGIvZHJpdmVycy9hdXhkaXNwbGF5L2xpbmUtZGlzcGxheS5jCkBAIC0yMjYsNyAr
+MjI2LDcgQEAgc3RhdGljIHNzaXplX3QgbWVzc2FnZV9zaG93KHN0cnVjdCBkZXZpY2UgKmRldiwg
+c3RydWN0IGRldmljZV9hdHRyaWJ1dGUgKmF0dHIsCiB7CiAJc3RydWN0IGxpbmVkaXNwICpsaW5l
+ZGlzcCA9IHRvX2xpbmVkaXNwKGRldik7CiAKLQlyZXR1cm4gc3lzZnNfZW1pdChidWYsICIlc1xu
+IiwgbGluZWRpc3AtPm1lc3NhZ2UpOworCXJldHVybiBzeXNmc19lbWl0KGJ1ZiwgIiVzXG4iLCBs
+aW5lZGlzcC0+bWVzc2FnZSA/IDogIiIpOwogfQogCiAvKioK
+--000000000000f851740661d2a5b2--
