@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354992;
-	b=g38OTiJzIROrLJVOMZR83xl1H0XSCifdQw5s+KgmWaeQObnWUWVxL/JZSQGGhSYvQW8D
-	 DozPuLjhGR5riCdPF5iARQhIshaj5UmoGZOBRnpfMDDZANHlynzSWMuzhNzG0ve4Xr3xJ
-	 DyokDMhJaIm6qEE1aPdvnyzbC/8kWqIm7/6F6KN3lxZ2RhyGjBFB2y5rTgFI23Uc8SP51
-	 yzoz40FxbDiDrXMeaS9CdRcvBJEYdmC9ry9uxtNxb88Y82IzcWpGfbNXC0Rm/2rXqWM34
-	 sx1iJWCwklqJW50auBSVaAKYnVAn8XerJ5Yn6UH2oZxAT+tL7mrnDTPGcvTShdxXyUQ==
+	t=1796355009;
+	b=WwrUOqlFb+dZXiCpsI1l3L/JU24fSGEWgXpyxN8RHS2oiT3slWl8hiX6p0fDfHXtLxq9
+	 6XgUt9z5t6DjXaqYi5JI6uYXxoeqN0hCb5vjBc7U0sHV649RX7akLJ6NMzHTFqPI0A+FY
+	 s8438MT26e6S6NAJIuOdL5N7fMX6Yxvmmk6BeT/vd/mdZFqPsaF8BCA4X0I155vwcAeqG
+	 HXgBSY4Ln9zNweN7hWqvMtz9Q+93znUEbtJ7NEWfAVlmjfeqd6lTpO84cxhvMarwbSM3n
+	 Ffgbug7SAw0YsWF43qj/mDmde071P2oLBl+22lGCu184+gybrW3imTYMGnHW9WyWrNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354992;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355009;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=k3EmxKuXtMk0EDeoqBn5LSNI80JLpLZnY6PEvOia1JY=;
-	b=TO0h28fIk6206yQpXpx9+xPpNL/pTyiszM5/8vPMcZHkS9UA90v5ZpcYSdGA9PQabeSK
-	 5gEGIU8PsZGY7RnENepk8XFfTvLeGrxLL36u8RzLFC61oFIxGd/4VaDHh74zY3ArN0XUb
-	 jsFyH7DWDidh8JIpQePDXp82+TCGEaTxvgVFBRtW6YBCFJd3pnVCkILxeIqED8VYS84fL
-	 R7WFDYzG3TnMWUSXqHU1ulhqbdcHrHUQumMcIejR/l+JQy6KiQWoLekqdIzo8Uppu/Sb2
-	 jBrXeZZT8a4UuDoO84xLXlwtcXBk295Dc5hvHMnSWtulzlFbx3enHdm/Jo8mdAYDvqQ==
+	bh=0IYH52rEu836B/GbrI+5Gju5WG05AGgnbnO/sCihAcE=;
+	b=VMXX0DkacqOtE4YzKMVUUi9pPwXX01BPmYjT/yLlsokq/QRGG1bU+kHHtDSF61wAwSHy
+	 DtxhAzM62NN++b/3wf3aEcKEcC047tUVaeGHjIW8KfwB12C9QelyppcR2Mg2f9GSxFqwz
+	 ieRErNxmAaJzXXieOuZy3q7aHvf/JKxxYN9R7MiE+VIdv4z+87hJqI7ALLpH6BrkTKFGj
+	 XwbKpVWIC0kqbTpME0uwtq3DX6f9u2IPPgZYfMiRvLX3zhlbDNXceR+DYqKZDmqlV1H4w
+	 L2XiiMPj4JVANbI1Te1GnYS3SRjn7iYcIZOVXCWo3r82+iZtWmsWLd/pz0MH/OVDAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mr1hQwCp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYQbTOt8;
+	arc=none smtp.remote-ip=209.85.217.42
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE77606A322;
-	Fri,  4 Dec 2026 03:29:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72C4606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E72C4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mr1hQwCp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8A61F000C2;
-	Fri,  4 Dec 2026 03:29:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354991;
-	bh=k3EmxKuXtMk0EDeoqBn5LSNI80JLpLZnY6PEvOia1JY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mr1hQwCpPxnp06UuMxnrGYC+StfU3XCUtEP0CUhocJoShuu3y+Hl0VrGtxnylaQb/
-	 scShLbXjBm+gNWsSSwFLYOJWOQ2xUIYTY97ZYhhnEyA2vkw9L1VSbXOiZIPFSjSK7F
-	 +GCLRMq3mxLwLq/i1DMj2hpIslraVPmymCD2G3g8SQyUh59GzP8tX2f7Ee9LLXF2B6
-	 icuOkgHxqvrJ3Dq3SIyiHeMs1nGXAJAMLuXzRWEbc9DYSkb70qS7BfakKJci6RCRsh
-	 GmrHMlae15xnX6cJg793HG/rTguKcwClqVQSOGKa08nFT1siV5QrEJ0oAjHc24Kccp
-	 VHE/eW+opjhtg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Antoine Tenart <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] tracing/probes: Guard probe dispatchers with tracepoint_srcu
-Date: Fri, 04 Dec 2026 12:29:49 +0900
-Message-ID: <undine-1796354989220575981-7aae146b9ada56e1@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <undine-1796263434843269538-24408f00819fcaf0@undined.local>
-References: <20261202162333.168965-1-atenart@kernel.org> <sashiko-outbox-246248@kernel.org> <20261202134534.45108fef@gandalf.local.home> <undine-1796263434843269538-24408f00819fcaf0@undined.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hYQbTOt8
+Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7cc91ddf447so190265137.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:30:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796355008; x=1796959808; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0IYH52rEu836B/GbrI+5Gju5WG05AGgnbnO/sCihAcE=;
+        b=hYQbTOt8likoZkq+oUiYY1GvrKG06vYK8OwaJpF/eJ2cdt4IaVsnx7J4Ov0uHBlSA3
+         DOmEahtznuBLXndGc3c/BbkpqCpTI10ubC+2dxq8dC9yf+W1q2JiUOheqhu5c1fLDmwp
+         jqfR5Lr+Q0gaotstwgJM9tcVCUAD5t3q2xF3eVJ+5IF3IoP2ucRXHBuRwVjvp6b53wl6
+         93X7b6m6vHsufQ17Bromal7VnYjrsRIUuFnTJlFbD7FEiNp851CNDo9hQEySRqC3WTzn
+         PbmRYRmdf3lj8ZseVpGxEhFZvdQWECWpq/gDH0j1CN+BHJEVgG1AY/3mst8lqhb0OQoZ
+         P3lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796355008; x=1796959808;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0IYH52rEu836B/GbrI+5Gju5WG05AGgnbnO/sCihAcE=;
+        b=E5zS4W4RBWC1typatYtv8nBFj5HNUVIQwTIh7ESZKAOPaogcmsa7mMSSo1eqquJ1UT
+         Ahh+FH/Uj0mzQ66x3JLjBJGLf0JGnLjVeT4Ig53zxMCd3nb1vsv9a80CRPWo8Q59/jjj
+         ExFPMklAIx1oTCQcYEi2rKXQ5PSZb/PrjCmbyBahml+m/wS1KmZDkuBBRt3v7hAF1Fn8
+         1UZyQX+p3LkWM3XUvx1Nwk+Xa2D72tSTOVoFFrm6xLX61yM20v9hLOc7aVjNSR2sGKhI
+         4GM+gKyiWILtmT9CAc2zTwsA7tbZXjwH+FMCa8M7MGZrDYauD+xxJxu78HI0w5hVqpDg
+         lRSw==
+X-Forwarded-Encrypted: i=1; AL+hErHr26GyRAOJad4oFYFxz+7/Z3VUxhV76G1xe54XsnXR61K0iWMGcCOdcHCMGVqHxtcU21xYTdI82IS/2A8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HF4AZbxqL4G5aTKMYA6iRZ0sx5ZvVuSjLC8g99F8nieJtcUHR
+	cuNu8XZhyNjXGo+hNqM2ig00hbDaxvhQ5aC/ljzFj/INd134jPyOarPa
+X-Gm-Gg: AZFdTZej/+bgNDF7DssJRVBuJsKqNBw78dg0mT7K8abfZ3g11dZAwrFCnXyD84+7NKb
+	99MoL1nApBkuL716Jg5Z5Uwpwdg9VgZEO+0jRF4GwezkwQADbHrPXT37FiQDNUs7DEptKKgxyMc
+	qGIoqGlgCYSKGh2Z7FTqVY9Rq/NqsJiS1MLOBDhGPdaQUzoESon3/ebT4Kqbm1t8gMfIDXLpH2Z
+	3jTkYrLbd981ZrQtJbdNHWFwMl+ugExI7HCsq9BaTFgFwMgHK+VVT/heFiROUJz7UeaC6a7GNjx
+	pmKaD9R/gixqhdDwCsSIYaT67csDlSl7PtdmfvAyQJv3IsZuBARWQ76morU6e0Dn/Fo671pO1Il
+	+YvDg6ItOaMGpJmjJ5U0pLihTYgAWFkQaLxtgh4pF5c0tLOvU4EUJeH5vJtS5CF1sCttusBgmIp
+	HQ3augkwuKbwp5CYMSufqZQpgNSrrzIr1BE2YGzM6x32flRCe8n7IXnzvKtATesjra14wo4BqV6
+	qCz1zXzFEIbve7Im7KLr6rhuKuGLaXHP2ToKax1jQQjeyOCZHuK5YslhResgRf6dDvEqSSWhXdQ
+	q8Bg7fa+fFrRHSk7b171aFTuJ2o=
+X-Received: by 2002:a05:6102:2921:b0:7cc:2712:cafb with SMTP id ada2fe7eead31-7daec7b4356mr387383137.15.1796355007884;
+        Thu, 03 Dec 2026 19:30:07 -0800 (PST)
+Received: from danozmo ([38.51.243.38])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae96e9d30sm467815137.6.2026.12.03.19.30.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:30:06 -0800 (PST)
+From: Daniel Ortiz <letargopausado@gmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Daniel Gibson <daniel@gibson.sh>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	linux-kernel@vger.kernel.org,
+	Daniel Ortiz <letargopausado@gmail.com>
+Subject: [PATCH v2] platform/x86/amd/pmc: Add Lenovo V15 G6 ARP to suspend delay quirk list
+Date: Thu,  3 Dec 2026 22:29:40 -0500
+Message-ID: <20261204032940.218310-1-letargopausado@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,164 +99,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Since commit a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of
-__DO_TRACE_CALL() with SRCU-fast"), tracepoint_synchronize_unregister()
-waits only on rcu_tasks_trace and tracepoint_srcu, and no longer waits
-for a standard RCU grace period.
+On the Lenovo V15 G6 ARP (product name 83UU, Ryzen 7 170, BIOS
+TYCN16WW), the internal i8042 keyboard stops working after every s2idle
+resume until reboot. The I2C touchpad and USB devices keep working, and
+hibernation is not affected. The kernel logs these on suspend and on
+resume respectively:
 
-However, kprobe, fprobe, and uprobe event dispatchers still execute only
-under standard RCU protection. Once trace_probe_remove_file() defers
-releasing event_file_link and trace_event_file via call_rcu() without
-an inline synchronize_rcu(), teardown paths that synchronize via
-tracepoint_synchronize_unregister() -- such as event_trace_del_tracer(),
-__ftrace_clear_event_pids(), trigger_data_free(), and
-perf_trace_event_unreg() -- can free trace_array (file->tr), ring
-buffers, PID filter lists, trigger data, or perf state while a probe
-handler is still running.
+  atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
+  atkbd serio0: Failed to enable keyboard on isa0060/serio0
 
-Guard the kprobe, kretprobe, fentry, fexit, uprobe, and uretprobe
-dispatchers with guard(srcu_fast_notrace)(&tracepoint_srcu) so that
-probe execution is synchronized with tracepoint_synchronize_unregister()
-while keeping standard RCU protection for call_rcu()-freed objects and
-avoiding inline synchronize_rcu() in trace_probe_remove_file().
+This matches the EC problem handled for other Zen3+ Lenovo laptops by
+commit 9b9e60dd31da ("platform/x86/amd/pmc: Delay suspend for some
+Lenovo Laptops").
+Booting with amd_pmc.delay_suspend=1 makes the keyboard survive
+suspend/resume, with no atkbd errors in the log.
 
-Also update the stale synchronization comments in disable_trace_kprobe(),
-disable_trace_fprobe(), and disable_trace_eprobe().
+Add this model to the list so the delay is applied automatically.
 
-Fixes: a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+The problem was diagnosed and this change prepared with the help of an
+AI coding assistant (Claude Code, claude-opus-5-5). The change was
+built as an out-of-tree amd_pmc module against 7.2.15 and tested on
+the affected machine.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Ortiz <letargopausado@gmail.com>
 ---
- kernel/trace/trace_eprobe.c |  5 ++++-
- kernel/trace/trace_fprobe.c | 16 ++++++++++------
- kernel/trace/trace_kprobe.c | 13 ++++++++-----
- kernel/trace/trace_uprobe.c |  2 ++
- 4 files changed, 24 insertions(+), 12 deletions(-)
+v2: Add the Signed-off-by line missing from v1.
 
-diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-index f65393fb1c10..9e9b2e53b42d 100644
---- a/kernel/trace/trace_eprobe.c
-+++ b/kernel/trace/trace_eprobe.c
-@@ -711,7 +711,10 @@ static int disable_trace_eprobe(struct trace_event_call *call,
- 	for_each_trace_eprobe_tp(ep, tp)
- 		disable_eprobe(ep, file->tr);
- 
--	/* Synchronization is done in below function. */
-+	/*
-+	 * disable_eprobe() synchronizes via tracepoint_synchronize_unregister(),
-+	 * and trace_probe_remove_file() defers freeing link and file via call_rcu().
-+	 */
- 	trace_probe_remove_file(tp, file);
- 
- 	return 0;
-diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-index 9ab0871a6461..1152ec6f1f02 100644
---- a/kernel/trace/trace_fprobe.c
-+++ b/kernel/trace/trace_fprobe.c
-@@ -519,9 +519,11 @@ static int fentry_dispatcher(struct fprobe *fp, unsigned long entry_ip,
- 			     void *entry_data)
- {
- 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
--	unsigned int flags = trace_probe_load_flag(&tf->tp);
-+	unsigned int flags;
- 	int ret = 0;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tf->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		fentry_trace_func(tf, entry_ip, fregs);
- 
-@@ -538,8 +540,10 @@ static void fexit_dispatcher(struct fprobe *fp, unsigned long entry_ip,
- 			     void *entry_data)
- {
- 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
--	unsigned int flags = trace_probe_load_flag(&tf->tp);
-+	unsigned int flags;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tf->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		fexit_trace_func(tf, entry_ip, ret_ip, fregs, entry_data);
- #ifdef CONFIG_PERF_EVENTS
-@@ -1530,10 +1534,10 @@ static int disable_trace_fprobe(struct trace_event_call *call,
-  out:
- 	if (file)
- 		/*
--		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * trace_probe_remove_file() defers releasing link and file
-+		 * via call_rcu(). Teardown paths (e.g. event_trace_del_tracer(),
-+		 * perf_trace_event_unreg()) synchronize with in-flight
-+		 * dispatchers via tracepoint_synchronize_unregister().
- 		 */
- 		trace_probe_remove_file(tp, file);
- 
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index 1dd6a6942eb7..474c7fd8da61 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -437,10 +437,10 @@ static int disable_trace_kprobe(struct trace_event_call *call,
-  out:
- 	if (file)
- 		/*
--		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * trace_probe_remove_file() defers releasing link and file
-+		 * via call_rcu(). Teardown paths (e.g. event_trace_del_tracer(),
-+		 * perf_trace_event_unreg()) synchronize with in-flight
-+		 * dispatchers via tracepoint_synchronize_unregister().
- 		 */
- 		trace_probe_remove_file(tp, file);
- 
-@@ -1834,11 +1834,13 @@ static int kprobe_register(struct trace_event_call *event,
- static int kprobe_dispatcher(struct kprobe *kp, struct pt_regs *regs)
- {
- 	struct trace_kprobe *tk = container_of(kp, struct trace_kprobe, rp.kp);
--	unsigned int flags = trace_probe_load_flag(&tk->tp);
-+	unsigned int flags;
- 	int ret = 0;
- 
- 	raw_cpu_inc(*tk->nhit);
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tk->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		kprobe_trace_func(tk, regs);
- #ifdef CONFIG_PERF_EVENTS
-@@ -1867,6 +1869,7 @@ kretprobe_dispatcher(struct kretprobe_instance *ri, struct pt_regs *regs)
- 	tk = container_of(rp, struct trace_kprobe, rp);
- 	raw_cpu_inc(*tk->nhit);
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tk->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		kretprobe_trace_func(tk, ri, regs);
-diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
-index fb7991543db7..a53ffd8b2790 100644
---- a/kernel/trace/trace_uprobe.c
-+++ b/kernel/trace/trace_uprobe.c
-@@ -1569,6 +1569,7 @@ static int uprobe_dispatcher(struct uprobe_consumer *con, struct pt_regs *regs,
- 	if (WARN_ON_ONCE(!uprobe_cpu_buffer))
- 		return 0;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tu->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		ret |= uprobe_trace_func(tu, regs, &ucb);
-@@ -1600,6 +1601,7 @@ static int uretprobe_dispatcher(struct uprobe_consumer *con,
- 	if (WARN_ON_ONCE(!uprobe_cpu_buffer))
- 		return 0;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tu->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		uretprobe_trace_func(tu, func, regs, &ucb);
+ drivers/platform/x86/amd/pmc/pmc-quirks.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+index 854caae6d..1f86f3b6a 100644
+--- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
++++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+@@ -261,6 +261,14 @@ static const struct dmi_system_id fwbug_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "83MM"),
+ 		}
+ 	},
++	{
++		.ident = "V15 G6 ARP (83UU)",
++		.driver_data = &quirk_s2idle_need_suspend_delay,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83UU"),
++		}
++	},
+ 	/* https://bugzilla.kernel.org/show_bug.cgi?id=221273 */
+ 	{
+ 		.ident = "Thinkpad L14 Gen3",
 -- 
-2.43.0
+2.56.0
 
