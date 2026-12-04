@@ -1,88 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370862;
-	b=V9E7UkuqSFAgnWV6S1e7KwIFJvUpc77+gFRTrwey3h+dP8maQq2CfUAYfqRzUkW46L89
-	 f7e2D0n0AuIFRVygrXcII2F3BTxWejsnC4tPm/su88fJMXGvQ6GzdFUAy5mIRGE8E/s3w
-	 6fk1rwFxXroM3ZrMa+ckxplZWmRNR4Xk3/FyCZ9cl+9olmvsLShwzxOETG52IRXlGm7/+
-	 uYnUKR36/FUioA8Yubbfq8/S+liOqzLbhAzXiC+I7Q3BbpsNoKFO7lhy+rp8CYeMW+nwA
-	 WzW1xvze+/Cw4FLX2z5Ee97a5opwoDHZ53D/olfcCDAaLVHRc8JBKhEhlE/2XL4I7eA==
+	t=1796370905;
+	b=AFpKA2MtcHVwCd8iZ5zH1wulNxKfjs7SxGNFyfQ+/+clOyNq5SXtWRTJ1CM02n4F99YU
+	 s8Vo3wljUdbjtPvvBFKWNIHANEvQjEP8Pw9Mws8FCuwerzDstq5hD2njNAB13agc2Byln
+	 +ABCsRvpg4cZ7thAhCbH3nIQErfaYl+cQehDLiJDyADM+cW9oYrVpOZ9tnMQ9CNfxK5A3
+	 Ysw6W0sC1OTv2Apy8cHjneWa8Ro2sJwrKSVVZ6HM0XPFaoZl7RMZ2pjVCpQhQvX+st2u9
+	 sKBL4UJbZjTwRCmIJk6S1yKlGCAfaj+M2g94ZS8kL6AiEQVe83e/ykfESe78a2p25hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LmCxjfw6rpWBbBdUG69XeiCLE2rIqKATpwAfbne8SxU=;
-	b=xalfGDon8XCwZcOuE8Zb0hYuK9TCBo/FJ2drEEInkAhk+hU0s4Jbq38c2YU72lcaoLSL
-	 pHYptMrCSW8EM8Bcw6lO1LyfS43INhNKYQq5QTzUDWwbsTwaMNOOhZml/hAX0Ihy8n+Bw
-	 n9LR2tqx65Z+3GpfpKKWSbWNRlC96YB81U1tF6IvNGoP8C5dxPveajUKIIClaz6MwDpNb
-	 h3mPCG5MJb/33w3OPqCZaoDJ2gvAdhCn6LgUjFttUAV1qGnWUoGSiA+N5Ip78G/kMXtYH
-	 enraNKwOvnbfA+3iC2AjCH1rE5X5io1MX0iyzIiDQ92Cp2a9Ad9nBQCDobQD/obYoiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370905;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+	b=JjAbGfuDu0gwdNLOTEK63/6Iug/bdrz2FE35CxV0F8lmeK/24bConNcG7JhDxFfqxZKx
+	 jjJTvnYDToRhu0UJy8TnZOhawxYH0LwpQO5eqK3upYTN6ka3bEbXOUPFFvTotiBu5hhcs
+	 BBp4AIn9Wc3uBlzLW+Up7MN2cf/q07zRynX8mec77kXHnq+SyCPxUkq6M4DRaEyp8zZtE
+	 1uiKkymsAYL3nRbZzFzxXkfojEh15yygQcwVhTYdYCCmdhFSn8cugQ7SvDjv2RDpOufwV
+	 M1OletrtMvsuxapZldySh3fMHKqmIXC/df/gtOb3+ENv9QsFtv4ozxddIN5CW54t+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FMyFKgR0;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="UU/blVNE";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="RcN/7NYk";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DC5606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83DC5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D413A606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D413A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FMyFKgR0
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso2925796a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:54:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UU/blVNE;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RcN/7NYk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796370903;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+	b=UU/blVNEZ8ALkAXn0ZriSwCrHEZwoYdq15t0Wka3I2axNeWI/RtQsc78/vg9NA125Wcxeh
+	1cXF8L1rZFuBNs98Wmy0ZLcdyT94ZVPWayiy/4YIZRi3jeIMaceoZyIq31bphBC8v1vyE0
+	tv0VH/EufaLDeMUPxjjj1oPh5BI46bg=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-660-wOPfv5cgMPWf6NT81xaU7Q-1; Fri, 4 Dec 2026 07:55:02 +0000
+X-MC-Unique: wOPfv5cgMPWf6NT81xaU7Q-1
+X-Mimecast-MFC-AGG-ID: wOPfv5cgMPWf6NT81xaU7Q_1796370901
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a35db2d6b3so3810455e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:55:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796370861; x=1796975661; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LmCxjfw6rpWBbBdUG69XeiCLE2rIqKATpwAfbne8SxU=;
-        b=FMyFKgR0bco8HX/I4pOjBvxVYfJTTDrJuH/R4/fNW2cqiFqsi/1fYaNFfmdxuCJyNz
-         WHc69tvbOvyMN6Shu5NRIslzy+JlY4lU23pBGrTLbKmjSBFTaHEy5h/QR4QC2hgWMfSH
-         NvGqysXJ3LXmOGsaNhfVjFcVfXjQq6xIcumfMH9kVwMXiOytlBU0t6lei/oB+zeymDe0
-         ynVSJx5SDOTb8WKK9aVaJrVNn4OXTKP2zbM7MqB47MfCMdUPAStu+Y/choNbdsIAlzbj
-         KPvbR1xlgPdWBIefpHkwvAcdSyomxO8C40je42ICh6TE3fTuFQxl0luKjPXXtiti0Bs9
-         b9ow==
+        d=redhat.com; s=google; t=1796370901; x=1796975701; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+        b=RcN/7NYk8K/QbY/QsdBL/8JwMTVULZXghV00PY387T76nqRweiOTOjW0TipGiejfBa
+         efyf7B0DnYsQn5Dqq4gvmiHVXje4bdDLMejO99v0s3GTnaBoeCO9jZZhWu+skXgpHFev
+         HLlCWkuxuG+0lzkykW2WajiHUk+SAYm3iCMRw1/L5BSAEY53UvZgMP8fiDvJWO9N6DVd
+         ERdimxislo8QweInVQktjBZZ79X08uCnt/LWmT7x5gyhwsnwRQsdtvo8uKGCLHHlbcy4
+         KqdBocWXUd6o6U5aKi2/pdsA349ibxEUMgy4xjvzIPOZ4ow/kuSM3Ae0lZ3NG5af1F79
+         ZsGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370861; x=1796975661;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LmCxjfw6rpWBbBdUG69XeiCLE2rIqKATpwAfbne8SxU=;
-        b=R6ghZKUvEeF4lNfGXr9P+Sou+4itYpmAihqdIGCIiPGeLz2Rqe7ttR451Fnt4p5ZoD
-         dw30sdWzCqTQ+sZfgWlXfB7TXJkTGmctxffEIeE/KS+2wcf+xeaz7Kg/FLnuvVhM7E9e
-         bh7GY7oq7rSCrPafgNfWVTfHK7FKLQQNZ5ydO9OfvX+MrTSDQ/cmETIvupB7wKOWaHsS
-         FZm8wuREs4MtgHC3jyBid13b753Z1WONwtb8TjA2oJdu8CXzV26V9ymTJIC2L7ttnXjX
-         NWm2nH9NoqAXc9MuG/x+pfx1UTFrnFZWV6SbyCdyYqqCRx4voVOHgdrcVlQA8D/+TKJQ
-         1b3g==
-X-Forwarded-Encrypted: i=1; AL+hErGGn+pwM8qRSVEjtLfxREdgYUyZIEusuHXWA90ermd1A3z94Y6aWvpwJFNJIryZaUzMz0+jS7cyjOLUYiA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RLWxtPJBSqeTiO1QV152kZZw6aSbxUUSC6GfD7kY4ar/xAj5g
-	/bKilqsgW/CMM+tvbYSaG0x3WiFxUSKdRpUz/pEtGVbB4iy3+Xd3CJxsVhPD/RD8ncA=
-X-Gm-Gg: AZFdTZeYEqBH1w6l4/ZQbPGANkYkr7vgOb4Ep6MUctM1HbZ0c4MeKG5kDb8YVgNNWGR
-	bmFHzFBDog1RTZICLQntGSyGPECtf6Eg5dauzMWJaZWc6oPfotS5faYlf/yjfxo8ANOSEdUOKAz
-	TPqU/FA3IGJAQF/nqtbuteJMtyBze39iWigBaiYL+QbUbxRNDT9O10m+1ovu4YFa3VEK3bOhqOB
-	/yNaTPtqCvoiwn0AdDB8/jyCSIej6ot7M+T3NvHk/LwF4tmrCfcsBI0PvIGDWOr8Ph/uZHvQ+KC
-	4WvWXE2xIdtdnKM5Me5Oy9RxrG7sZ33aeA3luY+Sh0eJsivuH+vPLKw/VcF4waTRsTBe6w+eRPT
-	60wyqp3/bpM5uWZggMzd3OGtwYyuS3o6Hd6X+i4+41hQzvTap//eKzf04Dm1BPD//LgtEtS1Rqr
-	kCR1pb11iUCkpj9apJKAkOPkq91LHzcuWfku1FnOKCjacyXhuKB6hI2K0Os05npedVqfZL/hEYk
-	265yQMPQstYZp3ldiIGBokYMqa7qobXn/MVC9WliBWo36LDKhL2OAYLd/5YOX2KWsyNeTHIZRTl
-	gosmhClunJX7G/1lOJN9
-X-Received: by 2002:a17:907:7b94:b0:c51:369a:4263 with SMTP id a640c23a62f3a-c5249062439mr350753366b.10.1796370860878;
-        Thu, 03 Dec 2026 23:54:20 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e81c0sm774202a12.26.2026.12.03.23.54.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 23:54:19 -0800 (PST)
-Message-ID: <772f3bd2-24de-443d-b0c0-d79d1fcc2b90@suse.com>
-Date: Fri, 4 Dec 2026 18:24:11 +1030
+        d=1e100.net; s=20260707; t=1796370901; x=1796975701;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dGo/nTkGtUJaYkcY1LF0Z1gQa5CjzASj4sUzS5Qw0n0=;
+        b=IBUl9NXo7TrwoE7JyWpE0qxY8TXhcVZvXiYgPeMW55SMKmbsCMvQ+r1fr8slUpCrg0
+         x4ioGV1FmIsJfhuPGvXm4LORBYwUJ4Ai31DIL9+Ea2JrvMaLcXfdnMGnDxlveBmOJMSZ
+         ylBxQMUgB4CY/a2Z0GvK8Y77elnY6KHuBu9QBynjVuAIjaOPOdhR0Q2HpZ0kJWPEbJLr
+         DBp/D0XwyOrjf6qIbKmWdTzLcp9MhYbFoaipZ/sUvh2kH5n5hrXLZFu0i/5XXtxBoQMh
+         oUq6s1BTlsCFv+7UueCP93V6maw7ksO8U7LNTch5ZocNORjrwF25gDgQi1QFgdKkeFl2
+         aqbg==
+X-Gm-Message-State: APuU4Z+htesw2fquYBMdqIqc7G0iGRdrYuqIOA9Hdd9OO/SmIJdFNcDe
+	rhK/YfKdHdo6qNBA6kqKC59t9pHEarvMb8gPjySgdBaZSz/OKHy63qp40tTuXhnaXhcRSYCm/dK
+	SUnBE1/3J1BCzNxFMBF1AJuTQ8H00J75mAjUQIhDiLaQ5kAqpWmi95x7NoDxVPuMXsg==
+X-Gm-Gg: AZFdTZe+n7qKPdweHsCXgbu1bpK/TfzAr30dE83Vwzvs4PrYMYjwa+yMNAX1AC7kQrb
+	U9H+DezAZpefca73go5HPtzZevPph0IFe/OvXIP4sQVzkg5VwY4sRVFTWfMyIvLZI5nJWgCgFeS
+	AwNLP4lwbOxOppPdIOSFOFeIqMSC583NdOoQufYaCZ4DWp07OqOSu9BUyrQlrFxh+iO2kFeb6WR
+	05CCEsGc4T8CwHVRxo7D/I4bGDZZe81JKW+vwnPTPv7i8at2RkREhPOKlyveO/7cInf/Uo6aABz
+	n0H406PgwAzCfRDeJOzdP9bcN13xem8H4SJA/OZUxev/TFe45oFRnojegGJ+h61V3gSWhAqaCof
+	IBLJ0tiLyUiyX4Swqb79E/ofdrMptNw3wkUyrGqTkIA==
+X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr19636735e9.30.1796370900701;
+        Thu, 03 Dec 2026 23:55:00 -0800 (PST)
+X-Received: by 2002:a05:600c:4f84:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bbeb8f719amr19636265e9.30.1796370900151;
+        Thu, 03 Dec 2026 23:55:00 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm32465155e9.1.2026.12.03.23.54.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:54:59 -0800 (PST)
+Date: Fri, 4 Dec 2026 02:54:56 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
+Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
+Message-ID: <20261204024719-mutt-send-email-mst@kernel.org>
+References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
+ <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
+ <20261201192254-mutt-send-email-mst@kernel.org>
+ <DN9U4ZGYM9RU.1E1JG2E31R76O@gmail.com>
+ <20261201195613-mutt-send-email-mst@kernel.org>
+ <DN9UONU9XA39.1482A0DDDYWDR@gmail.com>
+ <20261202020853-mutt-send-email-mst@kernel.org>
+ <DNASS50ALPB1.1MW0MMZFIKO4L@gmail.com>
+ <20261203014921-mutt-send-email-mst@kernel.org>
+ <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,109 +128,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] btrfs: don't dereference a missing folio private
- on writeback error
-To: listout@listout.xyz, David Sterba <dsterba@suse.com>,
- linux-btrfs@vger.kernel.org
-Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>, Chris Mason <mason@kernel.org>,
- clm@fb.com, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com,
- peterx@redhat.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- syzkaller-bugs@googlegroups.com,
- syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
- Brahmajit Das <bdas@suse.de>
-References: <20261203133059.2193197-1-listout@listout.xyz>
- <20261204063235.1033893-1-listout@listout.xyz>
- <20261204063235.1033893-2-listout@listout.xyz>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261204063235.1033893-2-listout@listout.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNBN9K27PMWZ.9QKBB7PQ9HXY@gmail.com>
 
-
-
-在 2026/12/4 17:02, listout@listout.xyz 写道:
-> From: Brahmajit Das <bdas@suse.de>
+On Fri, Dec 04, 2026 at 03:56:28AM +0000, Alexei Starovoitov wrote:
+> On Thu Dec 3, 2026 at 7:00 AM UTC, Michael S. Tsirkin wrote:
+> >
+> > I think I will just have to carry an out of tree patch for now.  It's a
+> > bit of a hassle but hey.
 > 
-> extent_writepage() rejects a dirty folio without folio::private with
-> -EUCLEAN, then jumps to the common exit path, which calls
-> btrfs_folio_end_lock_bitmap().  For the bs < folio size case, that
-> function dereferences the folio private:
+> With that attitude don't bother sending any more bpf patches.
 > 
->    btrfs_folio_end_lock_bitmap()
->      bfs = folio_get_private(folio);	/* NULL */
->      ...
->      if (atomic_read(&bfs->nr_locked) == 0)	/* NULL dereference */
-> 
-> so the error path meant to catch such a folio crashes instead.
-> 
-> No subpage lock can be held on a folio without private, so just set the
-> mapping error and unlock the folio directly.
-> 
-> Note: this was only build tested.
-> 
-> This patch was written with the help of an AI coding assistant (Claude).
 
-Again, the last 2 paragraphs will be drop at merge time.
+Apologies if I caused offence, and thank you for the suggestions
+at optimizing the monitoring program. I intend to forward them
+to the vendor.
 
-> 
-> Fixes: 7ca3e84980ef ("btrfs: reject out-of-band dirty folios during writeback")
-> Signed-off-by: Brahmajit Das <bdas@suse.de>
+I merely meant that until that program is optimized, and given a kernel
+change does not appear to be of a general interest, installing an out of
+tree patch or living with bad battery life on this laptop seem to be the
+only two options left.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-
-Thanks,
-Qu
-
-> ---
->   fs/btrfs/extent_io.c | 11 +++++++++--
->   1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-> index b2739838c646..9dded5c670de 100644
-> --- a/fs/btrfs/extent_io.c
-> +++ b/fs/btrfs/extent_io.c
-> @@ -2070,8 +2070,15 @@ static int extent_writepage(struct folio *folio, struct btrfs_bio_ctrl *bio_ctrl
->   	"root %lld ino %llu folio %llu is marked dirty without notifying the fs",
->   			     btrfs_root_id(inode->root),
->   			     btrfs_ino(inode), folio_pos(folio));
-> -		ret = -EUCLEAN;
-> -		goto done;
-> +		/*
-> +		 * Don't go through btrfs_folio_end_lock_bitmap(), which
-> +		 * dereferences the missing folio private for the
-> +		 * bs < folio size case.  No subpage lock can be held on a
-> +		 * folio without private, so a plain unlock is enough.
-> +		 */
-> +		mapping_set_error(folio->mapping, -EUCLEAN);
-> +		folio_unlock(folio);
-> +		return -EUCLEAN;
->   	}
->   
->   	ret = set_folio_extent_mapped(folio);
-
+-- 
+MST
