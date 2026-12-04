@@ -1,107 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381005;
-	b=qCluCBiwx1y27OQ11tBe3voB42X/e0ueEDXjNju9CvG6c97Ejhjwcm/BeS8ldHVmF6OW
-	 ZPPvufhaI4XphD5OaHDacmm8vImzXQF4Swtf6YuxoPpJ34crv+BFtGJTG2OY/6iBcXGvE
-	 ojK308oZ2+oyKf6rKDhL9Fz/+PRbvCKtOSOxzNoEpGedra7xq2yN4Dq6+eGk7Xrjl/qGQ
-	 DhoVclai8SRKp3/2l4GO/OlCetJVEj9G3mcZNIK16aVuZIgHugXos6SEiVmiXYfdAO4OI
-	 AmJXylw9gUy3Fhs8ATp4QJ6cf7AWEW4SX6sQHSPwf7FfbCOUubr9e6/xMEbHvJblWuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381005;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nvC6jx7/1JwP/MOj2Lcqu7i+kotmPejHh6Ao7s9ZQ+w=;
-	b=YTS7QotCRbNw4tubn3Wie86dlAB8OFWTGwxWEDUK0T2fPbhgIJNMr42jQc7b8hkSu13q
-	 r/2swAPcD4Eiqx+WB+X8i7Hva6XcL84VBT69ucQU07jBnJnCKE2AIrHw6gPDrdzn6VQdq
-	 YQwgM2uTQm//vk4Op8tLOHSy3uWZQ5b3BfXbu1vOQzWdvul0y4pyB2dS7PDzG2AaPbkF8
-	 fdq67ApH/P38WhJucOPCUbubM2Qo+We4oQ9/1ny19JUjPGe9/6r5xqSHQC5zh/kGTrB7H
-	 tPXdurvuElDFqFxKk+CNQDJHDigUEsOmAoQP9ui3icecGHfDEGYphcaSwGHimPaundg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6nFcC+n;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796381003;
+	b=4KDID6vjqcWVyclFVbE7N7XGs09oHhy/xYq57lxXnrb3BsqKeE94vrJZ+ASsidAypdlt
+	 XFns9t+6sNCb6KNKDEFb/F9B9yIj5ZU4zRGDpAtWsmaJATWV+ACxKOczyqlWf7qjf1F+Z
+	 0mUOHK8Nkzn0TxplWvzvYm4cvFspuqkf7xpTArypsqvk9iJoGtq/7E5RFeXztZaozVy1M
+	 xc6tvYdGu30rtBNhG8spYW4WRLY1i629rUSbkMaaS1lelDXoE9mi94ss21WuoJSFmx/+Z
+	 DTFjEKDQF/wJcMbk+AkklGeCNX0HOYs4lubLPdyUz4XNb815kzgGv83Pfrhp3fMoEJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381003;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lhWm4eHVAl2Wgtr+xB+5mfHKSLhTIS/0dElW67vFRj4=;
+	b=C/Q+Uy4BH4FN6MHf0/X3ObNLAuJKQBGi2QPCYkdgUndAzfF/ladxFgzqEG0yI+fi6eBQ
+	 iE17BkRWWmNZhNp3mFyuhUWYtSYQdJnKCJwpShbkeTeWTSbpUYqwhnkuqLvXwW5kHTu2V
+	 j08Eu7BDhCgyUXIZ7J4GB3s3BXcHD/CQcNwJWj6L8LRgZijHDgmpQWkkPUEMy9jRaVN6W
+	 abK5PYBNl6kIXmJ1mQwv288vQI3uQq9YhxcxEX+Qkgg7c0RGSvwDzQUi738LVDA6Vqgxc
+	 LP0898pAmo9in4MfrWJc/6VA5594FCa8nZK+qJPIswWngjirojMUqpZ+LJQjIxOzAhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=WWR7gpkb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.60
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011060.outbound.protection.outlook.com [52.101.65.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2D9606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D2D9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743D5606A330;
+	Fri,  4 Dec 2026 10:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743D5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6nFcC+n
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cc751eddf25so374958a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:43:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381005; x=1796985805; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nvC6jx7/1JwP/MOj2Lcqu7i+kotmPejHh6Ao7s9ZQ+w=;
-        b=A6nFcC+nzCEDickuxI/jWG0OPrgQgMGj3YJSpu5KfKRJPw16ShKolFmuCDo0/Yi6Ia
-         nDDMOv6IHOMhxDY9M4tZB8trOlpZSQNQYjhHfqbNYpsPHnJIe7sECghzscNCNGTxpz9Z
-         uQKCFFCZtbMl/kGIwfW1cqYQ8RPXIe031Ebamb75YiX+ndPiroe9EZzl4dPF7fmWpqoN
-         f3HDKHkw8xWWnUmmGqt5gGlVn80xIOnLy8ysWQXO9uaxEtoaUSFhy4sFa3VAGJjj9U6r
-         lHylUU75gNwBtAwrKVot0lPjayWM5lpVX+KhaSZ/QeTMDMaLr7vMV9a6Dc3EfqJZLyyu
-         BeLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381005; x=1796985805;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nvC6jx7/1JwP/MOj2Lcqu7i+kotmPejHh6Ao7s9ZQ+w=;
-        b=n+Y8MqHOhXtP/QJGIUc5HOZiB+x62R+wRcE3qG1m/z0+hMUjNbJi/XIJbHTsBYO0Ad
-         ZzXztGELfVXMe+PUrW9zwj8LZ+jgMVO6PsMbfaVtFBEk31noVs70xGCI+ZxRhH3vdmpl
-         axpJikKsmiHzcJJyAbER4zXXWp2DNCbCzikgROJ0eZP1dtxdPsU8ru6hnAtDe30CgvYC
-         tAVgUFBdVHT/F6nVZICChhCLZ/+6dJ+6FXPhONX9Pan1d8yRJE46mffcVcGr6bSz28yW
-         sweRSV/F6byTF9SGX3V9Yu/Ky7hAyLlK/s1p5ntpL3yNxwg/nCcMXDm2bkmT0JN14L86
-         FuNg==
-X-Forwarded-Encrypted: i=1; AL+hErGnpAjQw9DHYMO8H3PL5gF48I3gQSNZfCfV2efKX1Z/xlgizfq8X4ORlPvWQgacKit8u8hxQeFnZzMGuBs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RtMdoO05lez0MDyRYrdtpxObwArmHPX6kCidnBkXxjzOc+tpf
-	EcYqpi0vF2j7x21ozdkO5tIgrvc00va/iqYFmtAh6D0jbmo1pTQHWcj/
-X-Gm-Gg: AZFdTZeLC8sQfUD8gx4vLnux8djOFflhIorHzcccoYxj1fBsOcXtg+CWdxYh0vS5ds5
-	OI2mYnYOgrA7n0u6YugGJ9JWi0WSRTlk1LmqeShHt5xfM1j6wNIxNmS+2L/Zqb23GJoMvhNaIKC
-	Af0JgKaAdxz8JLgLnoi/JQhHLjUZPavNRK+rGqQvXvC3sgrv1HugmiWm6YwRvT6UmCBeNzd1u3c
-	o9G0aXqSNBwqm9cyY32fpOi4Y8dYqQlh+OHgfCM/rm98Y+x4E0U2xgu6KvJPM+E98Fr/voqi5id
-	YRBy5eE8JGf8bQUeJaCUWtiophrnQKiFupDT/K1f98xQNkXcwVC5NNt7GW1W9Y1Ss3jUrDUgFOs
-	R8XjfaXxnih/g6OjYt2ZVF4jKmarDuAFTpFPzmZ4Gc6WbkjQoLYT3C6FLUbSGNOiB2wgMcBLkqJ
-	WhQIYhQrf3fz90Pmu32+Hg4qOWxsx8AAz1j3hGODSRC75vMxWrPOw20H4MPw1gIlXZ0KVpO5GfH
-	WF4n6u8HPjoDiKVPlbgv3MtssxSORo3YB2nIzuw6ZELpgSnw0enTP62e8IS4+XBVNC9rjQd
-X-Received: by 2002:a05:6a21:7314:b0:3e2:95fb:8cff with SMTP id adf61e73a8af0-4156282041fmr1733060637.55.1796381004658;
-        Fri, 04 Dec 2026 02:43:24 -0800 (PST)
-Received: from archlinux ([2605:e440:15::152])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12a8d1edfsm399280a12.29.2026.12.04.02.43.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:43:24 -0800 (PST)
-From: Mikhail Kalashnikov <iuncuim@gmail.com>
-To: Vasily Khoruzhick <anarsoul@gmail.com>,
-	Yangtao Li <tiny.windzz@gmail.com>,
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=WWR7gpkb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HYmZkHKqr1fOFoJ0GAN2thLy5H4Ee4mu8PtB4zaSCq+XWap0Lb2cCbdR0gKi2DTH08YnxicPGi+xieSMygmEg0z51AuG68Krqcqgty/Y+pOq6ZsocPQpkrUsBlSwiOI0Wbfr/Y9r2PYnlUR2tSIgSsecIZDYUqG3BS/JmoYlISRnXCoeqdUy+8XXQ++2gQWeQj/a6nhQkdPE0z/1PmtkbnjURjmirq6T/qsFPArbnjNc3M8fxOYLmZNIq+7VN/7Ctzz6nmkTD54C3LNJ1LV9hlEuOUHmW0ei+Q+EfN0Ux7T5C+z0Jtt2KjJcBgFjEKsUFwe4TYFnBQ3KdfWsFai+Xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lhWm4eHVAl2Wgtr+xB+5mfHKSLhTIS/0dElW67vFRj4=;
+ b=HTjJW3KASvd+KALowUd2OTKuhf+1KCN2cJY2CNezYkvJGrGPd9tHLm5a3rJP6KDVi8Lo5ngjOqXNWB7CDx9Hk1uVgnAdIWuov6yTBGXI+oGL5uatRbKhKW9/WiBn+/SuuY/nylc8+RVglBC5g3xclmVdQul/dG0T3YiWwyXzbo6sEzbZNIK+0/EG5cB4rfnj4wnZ7ioZC48n89tspw8wDJHt6GkmB+jXygTtJfEtPWCgYGstz/Xhivt9yfYuOY5DaUn8yiP8tkxSeGqNuR2RJMuXTsZlhxMkXf4B8mQHFcj1WfsSYS4SvIRPjMcvrJaad7e4Pp3nd67/7C9FpUTRJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lhWm4eHVAl2Wgtr+xB+5mfHKSLhTIS/0dElW67vFRj4=;
+ b=WWR7gpkb8G8pcCmyLWrgoorOfuLZL5IMiCsB+QhMhHHXbqbrWsewZcXzGO/b2AR5drqI++Y8U7/Q0ajua8lAjdmmfWgCi2ZcWlI07jm5PfIAiSi7RneHsNpgMfOK8cZaxKEwSmy2oL9kmN0z1SSFx6bvSIAsb3xFN3mELHKynh7rYsgDqNmMX9/XkPfZ8+HLH/lSpVYjt9y6tsCnJPobDgNtoRiQqrHIiBCuk7/M2WLbLCz5XsP9j6uEIcAUVQNg1B/grOu9ECug6Yxw30U0xDkYYs0o+VTiFVTcweqrJggajxeGuYc0D03iTCVgEUwSVYC4jwAtnR+fXaFBaphwew==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by AS8PR04MB7590.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 4 Dec 2026
+ 10:43:19 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 10:43:19 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Zhang Rui <rui.zhang@intel.com>,
 	Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	=?UTF-8?q?Juan=20Manuel=20L=C3=B3pez=20Carrillo?= <juanmanuellopezcarrillo@gmail.com>,
-	Andre Przywara <andre.przywara@arm.com>
-Subject: [PATCH v7 0/5] Allwinner: A523: add support for A523 THS0/1 controllers
-Date: Fri,  4 Dec 2026 18:43:01 +0800
-Message-ID: <cover.1796378254.git.iuncuim@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	stable@vger.kernel.org
+Subject: Re: [PATCH 07/10] thermal/drivers/imx91: Acquire runtime PM reference in imx91_tmu_get_temp()
+Date: Fri,  4 Dec 2026 18:40:00 +0800
+Message-ID: <20261204104001.481182-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261203195529.3063246-8-lee@kernel.org>
+References:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2P153CA0003.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:140::20) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,185 +109,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AS8PR04MB7590:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ff704eac-834a-4cec-8214-ff440a85b283
+request-id: 71f7d35b-4ddd-45b5-dcb1-08df51f3690a
+X-MS-Office365-Filtering-Correlation-Id: 71f7d35b-4ddd-45b5-dcb1-08df51f3690a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|1800799024|376014|7416014|23010399003|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	4LYaE4L7ofSrqsPD4jwNSv0PfsTJyPR5wT1SHG/hljZfqKq3iabAivrIIpHZM8jXXpX+cLRgEwuCE4b8gmI3w2EFtZlsQXezjPUf9HCPgGNv+ps4HIJYBMPsskO88PEKwGgKDbUnasnblpkoc8AGUo7KzkrFz4udpwQuFlszaoYtiLeR4Lq7NdTdo2CtEKJZIfDW/P5tklzcXTE6arNKhQHRioLj74hLT1EvZm7/saqpL5ShLI1nPBC2pW1MvJI9OiPYcHhCx5Eq/rrEtDUofWszyu6IuD+Su/9p0DhCyrPrswrqBNO1l1sbBBj3UE4GuHYnkhuOluU6EK5PVqA9k8zyAJydnJWG0ElIGb8Y2oPXhOyccPDy5NtvPRkBmgaCNp0uFvh1OsWY4CdapAOud0L5Ct0vS6PibaoEsV+NAiQqpOzTlS1LPWqEUC0zKIQkddYdrXAb09O690u45X9k6gWPDg6KymLyZTDC3LK/IyhtKmpMnpfOpr1CkX2kgFGG21AwnS5pnIq4KwiNFJzm3pFPyOCWu5+8BmIidP6yYFaHQs1jrA5YwmWSeliiB+HKkdnGZn5/mxw3gAhr1OZH9t33ZAbaCeInmaxsuKsihnY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(376014)(7416014)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?7lQeZoc+aaeY/yNBeRYnlPy31M9NxQ7wT2s4zrdCbArDJZ12r/fjtUHT95b0?=
+ =?us-ascii?Q?KB6K3HYrl+IVlKtSBjdW1A3TU69stV0fdqNygmokHTGnJe9m4AqNSgAmcT/n?=
+ =?us-ascii?Q?ruzGzRYuMF2MHIvJlEgVOfo7gQT0k6EebIpmK8QdBLb+7yMkqKstegcFb5LE?=
+ =?us-ascii?Q?CrBBnblc4IjkEzfKyz4uxcAoh48O1hjbJBuZx5QmmTx/XWotSELxU4rYXKyN?=
+ =?us-ascii?Q?QYrO3LopLrBWwMSQLnHBg7UuYzGxWp9IEuUQvhXUbda50jbs/80Zqw7bOEy9?=
+ =?us-ascii?Q?/DTMlefXZSLnUfcNoELb1wGOWqUS2skIyjDRFVE+i0qi5hB/O5AS6ff11Clh?=
+ =?us-ascii?Q?nhB8jx+IfsJCl6vzAZr7weeE9J0I28aTS9qNoTk40wla3uPDt1slG5sDS8l9?=
+ =?us-ascii?Q?iorAwGcQLYhE3OcwMZIqEiJ5xVJ44OJhJRFka8LvgRr9F6dlCiCkf2Wpm9JU?=
+ =?us-ascii?Q?ORRAqoQAN88itnTWmCjViYhtLDZCDq5rKhEShHpXhHtA3nE4J1mMJzl95g3z?=
+ =?us-ascii?Q?wYlF5+vI+APw+UJZ/AlGRK/AFxU1McLe/AgXCTTURRWUmVq8YkeZEXQI6S65?=
+ =?us-ascii?Q?6NZ/pF5ADbgZZNId+zuYYjfBjaPuKwIUIRno6ck7UiA7zjr6m2/betIbxQ5C?=
+ =?us-ascii?Q?4qJd2d6gNMzIkpmZfhcxFYVZrF4ydg26fIM+DRyDYmW83AoAYnMsNNofu96R?=
+ =?us-ascii?Q?YYosF05nKDKvpjrWyiY9L5ShdJ7YchOMet6YBnWSlG1kofzf+zhrB3OCXi5f?=
+ =?us-ascii?Q?MsBIpHz2ELjukZYoBQbktasHNnz4T6M8PpA4/1qNbYMvtFor9sa/PycIAmg5?=
+ =?us-ascii?Q?XcQGXIiapp+PJXebv2oo6vPCX0dL+5sDKPUk88vIzMtY+5XS4vPeeKrxsYx6?=
+ =?us-ascii?Q?Tmip0TqfLBQQQ7KcQXi+LatIxoQ141xPLcvkV/nD0gbV1sgzsqMQQljimmPP?=
+ =?us-ascii?Q?Qm/lWPBcJbNhBNEedanRDFk2abaizrFzLRsnexdmmqTqXEx/wYalpjz44gjo?=
+ =?us-ascii?Q?vgOYUuZ7T14tT5H/mJObdDIY7F+58MbBW8b3ss8rdU4lIlwD7K0m+NRX/lk4?=
+ =?us-ascii?Q?Tbj/x91wC4Ilkf52d2WyjZOQ/C1nZ405KVe3NcKUFM0o5V9k9l+QdXOXj+Qc?=
+ =?us-ascii?Q?evnjLdqGeq3lrqo8iW/LCL8mX0fw0iCJdi46aMByxDZJYht9D3pPqyolX/K3?=
+ =?us-ascii?Q?BNJyehL//j4iTNk9FkEe3eFRUUczz1ZFS1CyJ4CrnFCwevm4bYa/I0oxOTWY?=
+ =?us-ascii?Q?tZeGYvZXYxAA41nR642mzpYAmfp5bVOP+Y97mO5fUr662hkuMjffG5tXpQfa?=
+ =?us-ascii?Q?ILLgronDHg71MibgZav7+/FNFhHoZdtlypYQTKwMd677CbPcRSwpy6QhuYJT?=
+ =?us-ascii?Q?Ab1v7d2FwFAAKlmorHSsn1LgQ+yxX43MBq/n34rghN2hy7h/Pg2EuQAtlfE6?=
+ =?us-ascii?Q?geLT0JMdDt7EYS96hvEexK+coIrxXjntr9uZU7v/HRe207eq0pmy0AR2mqBT?=
+ =?us-ascii?Q?dKcPnm2KSHYO11ylhnScvV7ZufS5zhMkkmTYg9770fbc13A2Ew/+a9ALwuaB?=
+ =?us-ascii?Q?iqnNKjtF0LWb8ayR0KmbffTOUbRH76lnJwNdbwCJrGY/RbVO9IxIg4JGot73?=
+ =?us-ascii?Q?s71JessMj6uwYRGk6CaEmH6rWWLB/P2Y5hZ2C0z8282o5wX0EZDQVcUjp18T?=
+ =?us-ascii?Q?sn7AYdvrqgIekb7Wb3hkmnJ1yHO6enwHpxC2EfVnY25WUPRTo740U3pEtvFh?=
+ =?us-ascii?Q?ekGFbhuRA1v7ZUBtfghMBkBrCAxk4WRRXqvQf49sUfYPwmeHyBVL?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 71f7d35b-4ddd-45b5-dcb1-08df51f3690a
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:43:19.3404
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: peQEM6IUEB8HFcPncbhhR6lO0wpzhLS5mmHSABHGNV9cTFL6fus5AJElfInRslvkP0Oo3zHFC24U8GEETbM5rvv7Uq5WA4gS4ez+tmHdBN1E5yjMnemuDK9NUwO/wC/+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB7590
 
-This patch series adds temperature sensor support for the Allwinner A523
-family of processors (same die with H728/A527/T527).
+On Thu,  3 Dec 2026 19:54:18 +0000 Lee Jones <lee@kernel.org> wrote:
 
-Based on 7.4-rc5.
+> The thermal core allows get_temp() to be called via sysfs even when the
+> thermal zone has been disabled and imx91_tmu_change_mode() has dropped
+> the runtime PM reference, gating the TMU clock.  Reading IMX91_TMU_DATA0
+> in imx91_tmu_get_temp() while the clock is disabled causes an unclocked
+> register access.
+> 
+> Wrap the register read in imx91_tmu_get_temp() with
+> pm_runtime_resume_and_get() and pm_runtime_put().
+> 
+> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+> Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Only the commit message of patch 1 changed in this revision; the code is
-identical to v6.
-
-Changes v7~v6:
-1) dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
- - reworded the commit message to explain why THS0 and THS1 need separate
-   compatibles: THS0 has a single sensor (DRAM) with
-   #thermal-sensor-cells = <0>, THS1 has four sensors with
-   #thermal-sensor-cells = <1>, and they use different module clocks and
-   interrupts
-
-2) thermal/drivers/sun8i: replace devm_reset_control_get to...
- - no changes
-
-3) thermal/drivers/sun8i: get calibration data from two nvmem cells
- - no changes
-
-4) thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
- - no changes
-
-5) arm64: dts: allwinner: sun55i: add thermal sensors
- - no changes
-
-v6 https://lore.kernel.org/linux-sunxi/20260913145527.18148-1-iuncuim@gmail.com/
-Changes v6~v5:
-1) dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
- - removed the redundant clocks constraint for the A523 controllers
- - simplified the else branch to maxItems: 1
- - dropped the extra example node
-
-2) thermal/drivers/sun8i: replace devm_reset_control_get to...
- - no changes
-
-3) thermal/drivers/sun8i: get calibration data from two nvmem cells
- - skip calibration instead of passing a NULL pointer to the calibration
-   callback when no calibration cell is found
-
-4) thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
- - THS1 has four sensors; added the ths1_3 (NPU) calibration data
- - renamed the scale/offset constants to match the BSP naming
- - check caldata[1] instead of caldata[0] for the factory temperature
- - use SCALE_BELOW as the calibration divisor, as in the BSP
- - documented that the BSP CAL_COM(5000) is applied through ft_deviation
- - updated the commit description
-
-5) arm64: dts: allwinner: sun55i: add thermal sensors
- - put nvmem-cell-names on a single line
- - dropped unused trip labels, kept the ones referenced by the cooling maps
- - renamed the "gpu-trips" container to "trips"
- - added the npu-thermal zone for the fourth THS1 sensor
-
-Changes v5~v4:
-1) dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
- - added empty line between what and context
- - clarified description
- - added missing period
-
-2) thermal/drivers/sun8i: replace devm_reset_control_get to...
- - updated Reviewed-by tag
-
-3) thermal/drivers/sun8i: get calibration data from two nvmem cells
- - removed dead IS_ERR(caldata) check
- - replaced NULL/IS_ERR check with IS_ERR_OR_NULL()
-
-4) thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
- - clarified description
- - added Reviewed-by tag
-
-5) arm64: dts: allwinner: sun55i: add thermal sensors
- - fixed patch subject prefix
- - clarified description
- - sorted thermal-sensor nodes by base address
- - added empty lines between trip nodes (DT coding style)
-
-v4 https://lore.kernel.org/linux-sunxi/20260504050245.646078-1-iuncuim@gmail.com/
-Changes v4~v3:
-1) dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
- - gpadc replaced to mod clock
-
-x) thermal/drivers/sun8i: add gpadc clock
- - removed
-
-2) thermal/drivers/sun8i: replace devm_reset_control_get to
- - no functional changes
-
-3) thermal/drivers/sun8i: get calibration data from two nvmem cells
- - no functional changes
-
-4) thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
- - gpadc replaced to mod clock
-
-5) arm64: dts: allwinner: A523: Add thermal sensors and zones
- - gpadc replaced to mod clock
-
-v3 https://lore.kernel.org/linux-sunxi/20251025043129.160454-1-iuncuim@gmail.com
-Changes v3~v2:
-x) dt-bindings: nvmem: SID: Add binding for A523 SID controller
- - previously accepted, therefore removed from this version
-
-1) dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
- - added changes as requested by Rob
-
-2) thermal/drivers/sun8i: add gpadc clock
- - removed undescribed changes spaces to tabs
-
-3) thermal/drivers/sun8i: replace devm_reset_control_get to
- - changed the commit description to the version suggested by wens
- - added reviewed-by tag
-
-4) thermal/drivers/sun8i: get calibration data from two nvmem cells
- - added spaces in the description block before "*"
-
-5) thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
- - added alignment of functions in compliance with open parenthesis
-
-x) arm64: dts: allwinner: A523: Add SID controller node
- - previously accepted, therefore removed from this version
-
-6) arm64: dts: allwinner: A523: Add thermal sensors and zones
- - no functional changes
-
-Changes v2~v1:
-1) dt-bindings: nvmem: SID: Add binding for A523 SID controller
- - added new patch
-
-2) dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
- - changed clock order
- - added additional nvmem cell with calibration data
- - added requirements for new controllers
- - added description
-
-3) thermal/drivers/sun8i: add gpadc clock
- - removed unnecessary call to clk_prepare_enable() since
- devm_clk_get_enabled()includes this
-
-4) thermal/drivers/sun8i: replace devm_reset_control_get to
- - original function replaced with devm_reset_control_get_shared_deasserted()
- - removed some of the repetitive code executed by
- devm_reset_control_get_shared_deasserted()
-
-5) thermal/drivers/sun8i: get calibration data from two nvmem cells
- - added possibility to get calibration data from two independent cells
-
-6) thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
- - removed magic digits
- - changed description of calibration data procedure for A523
- - changed numbers of array elements with calibration data
-
-7) arm64: dts: allwinner: A523: Add SID controller node
- - fix typo (sun50i->sun55i)
-
-8) arm64: dts: allwinner: A523: Add thermal sensors and zones
- - cell with calibration data divided into two
- - added passive trips for gpu
- - added information that information obtained from BSP
-
-v1: https://lore.kernel.org/linux-sunxi/20250411003827.782544-1-iuncuim@gmail.com
-
-Mikhail Kalashnikov (5):
-  dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
-  thermal/drivers/sun8i: replace devm_reset_control_get to
-    devm_reset_control_get_shared_deasserted
-  thermal/drivers/sun8i: get calibration data from two nvmem cells
-  thermal/drivers/sun8i: Add support for A523 THS0/1 controllers
-  arm64: dts: allwinner: sun55i: add thermal sensors
-
- .../thermal/allwinner,sun8i-a83t-ths.yaml     |  34 ++-
- .../arm64/boot/dts/allwinner/sun55i-a523.dtsi | 172 +++++++++++++
- drivers/thermal/sun8i_thermal.c               | 242 +++++++++++++++---
- 3 files changed, 403 insertions(+), 45 deletions(-)
-
--- 
-2.56.1
-
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
