@@ -1,84 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383084;
-	b=RWtkb+AdQwr+hIeggCNw20QHBltO/ROzakEEqUoh09Ny2qzERhgynwp7d/8ar68ktH8U
-	 tb1mqboqBltsDqy74v0OkNjoUCkh8S/hLphspRltxullJlhUCrBD/BGQDKiq92Yqwr6fe
-	 FWXoH7yAVLJQTESiTM2IZXJ1KSgBW5xvG1syrfLSClvBQvkRflkrp5mFiXo/0rv37Us9X
-	 +v9yG+FrILc/pSs1yPVJqFAydK1w5Ro2ZEciv5OVxD3RlzRY1luUrLPBCmwZXJ6KkHVjh
-	 nrgMP+oCiitjtaryLAERGLlYXWPH7y4H6kYEyxTa7swCEnsuFDRCpGygtpXmvMF3E3Q==
+	t=1796383091;
+	b=TZ64iI3FeFzonFVQ0XqNUu9MXThmb/Wnd3XvOXtRPuvwQMrtQbdj3mIrSMHYpZqDuefQ
+	 5ZKOcKBHkwlWQ7oRuOCnoGEXbwtnBSD4tN4YMepfLG09bZhi9+S3MUx59wmtQja85u1jz
+	 4XDqoMcS0i2kaf4nkjhFSFZTq/I65XtM2vc9a6fLQjhEGHV7LFkii35C+wInSSfNcXmQn
+	 QmFXNi3pOJqc3Z/W/BlKXL/rTgqzhCpbC9g5HF5zpuLF94PRxyOIUQhS8a4Gmbz7cZQYO
+	 7JaUpwGLqd1OI+OPKDgFIgr5sv/jVSTujxTWhnLd6Drsl7563/j91kmw6YOFJ9qjRYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383084;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:DKIM-Signature:Subject:From:
-	 To:Cc:Date:In-Reply-To:References:Organization:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
-	b=CTwTzJCs+rPvH175Ddy0y85i4Mc5L/bJf2BWgu9u9qKqPIFN5JV1PdGwdRUvaw3ceU8O
-	 gEUImyWV1aKzKqDuEGXyCYYUeCXLu2aE7cpya93zjwgR1NIgxF4AAh+PJmlysHuylopUd
-	 DNG987i68RGRcXLFfVLaKyZtC7DXhm2ETBVkfURomYkPswh24VWB5VqFTnASxRD+MagRk
-	 K7wJ5apxCpWJa0hs5ZwnxX0WF1Niw3/Ulg29rwxiu0JppfvPem3/MzYw7qiT1qi1wK/vi
-	 mifLdKdxXvTDFuGPYSBhAZMKIm/YVQzrRZs2kWzhm0BhLdfNr86rSw8mMuIkxNmEd4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383091;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=Ag4YlMcJxJTOXowx2phYuDUTt/E6YkKBIXg0QYiBlhU=;
+	b=FaJAUnb7l9ye1ozAsNUfZKAlQOcnOAsWNV8+DneXTgLK0NGJFztFJoBsJIQBQ68+eQdF
+	 qFBYpKFAW6pf9kZFiO0TnowDXB/3z/vNHFMQKG116KQg+AMJo/ADg8iiGyGQ58O/eann5
+	 uiNkq89Cv4GwtzmzHJG1ezyA1e+k/HH9J0A3CEpiQtBvlTsFZz4+eMOilUAUVKIOP1bj4
+	 JuTxpWH8adkAWoWbd7t+Hjf58wdDwMufAb9LNqx84nZk+zfpoSHvGstvQFEPrZIhP0Vw2
+	 jtLcLC7wHRtXKz9cZmkD19Q3Aomz0+q1/qzozTYcBQhEOV3lSQroQbvK+aCLYjRcsFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FcIZ5kyt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PBQDz91w;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=mECUjQAd;
+	arc=none smtp.remote-ip=83.166.143.169
+Received: from smtp-8fa9.mail.infomaniak.ch (smtp-8fa9.mail.infomaniak.ch [83.166.143.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2716606A334;
-	Fri,  4 Dec 2026 11:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2716606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C55606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:18:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C55606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FcIZ5kyt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PBQDz91w
-Message-ID: <30d6ab17651e1d08b19aeee41b146a8cd1c6c201.camel@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796383080;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
-	b=FcIZ5kytlkGDs7R/2nBrtcN5Ln4xR8NCLa2HL4v86G+UkNmx7KMkwcoLYTSuwNNjc0cLIK
-	8gq8/o5yXD+wcp1sCQu+nFlryoMzLy64d2h5FCDvkBuamBY6Hkjj9gr5RTpnhFwpZ7iLkS
-	Yvi+B1qEnJMKm+xW4+r9vjZgai1EQDHh+xFpTX7UjEEuKCgEXsg/hnNv+sJYSzV9eju6PM
-	CGfPwq4LorMiaWUa80Di5JQ8EXn5LaxML72Ds39dG60Y3OZvkXRtzgIOM/PPPBmlHp+VDj
-	R6AqNc/p4uvFWnhoia6WYmA6wRhdI94DLvapCWn0z/zf+IlN6mO3JjfrVitc/A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796383080;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
-	b=PBQDz91wBlFoebvJJ8W8IfCsrZbmpygFU/q+dNy8Iz/QqprMmE2AkstwH0yTgXH8edjMJ3
-	sjUKXLrls4d63EAA==
-Subject: Re: [PATCH net-next v5 7/9] mfd: soce: Add SWIP core driver
-From: Vasilij Strassheim <v.strassheim@linutronix.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir
- Oltean <olteanv@gmail.com>,  "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
- Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,  netdev@vger.kernel.org, mfd@lists.linux.dev,
- Martin Kaistra <martin.kaistra@linutronix.de>, Benedikt Spranger
- <b.spranger@linutronix.de>
-Date: Fri, 04 Dec 2026 12:17:59 +0100
-In-Reply-To: <20261202172021.GC98551@kernel.org>
-References: 
-	<20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
-	 <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
-	 <20261202172021.GC98551@kernel.org>
-Organization: Linutronix GmbH
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=mECUjQAd
+Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch [10.7.10.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgprV655Cz1Mk;
+	Fri,  4 Dec 2026 12:18:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796383082;
+	bh=Ag4YlMcJxJTOXowx2phYuDUTt/E6YkKBIXg0QYiBlhU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=mECUjQAdJvFRq23Mh8Y7PF55MKi4QZfwTnd9t2Ih+20SQlbxg2c20S7DmqcEi4sAA
+	 qyaXTU8DMLwrj57tCmTxHimcFbGukMV/jxyZUwUwB+ZFnj2fKR1X61BnHRAQ1CXdVY
+	 dx9VfetiSYo7fkHmEs7okF6zxK0JDswnawfEx2To=
+Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgprS3nmbzvZ5;
+	Fri,  4 Dec 2026 12:18:00 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: Christian Brauner <brauner@kernel.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Tejun Heo <tj@kernel.org>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Cen Zhang <blbllhy@gmail.com>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	James Morris <jmorris@namei.org>,
+	Jann Horn <jannh@google.com>,
+	kernel test robot <lkp@intel.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Marco Elver <elver@google.com>,
+	NeilBrown <neil@brown.name>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	Yihan Ding <dingyihan@uniontech.com>,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] landlock: Do not hold exec_update_lock across the TSYNC wait
+Date: Fri,  4 Dec 2026 12:17:53 +0100
+Message-ID: <20261204111754.1452982-1-mic@digikod.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,182 +81,329 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-On Wed, 2026-12-02 at 17:20 +0000, Lee Jones wrote:
-> On Fri, 20 Nov 2026, Vasilij Strassheim wrote:
->=20
-> > Add an MFD parent driver for SoC-e SWIP FPGA IP cores.
-> >=20
-> > Validate the core version before populating the addressed switch, MDIO,
-> > and MDIO mux child devices from Device Tree.
-> >=20
-> > Signed-off-by: Vasilij Strassheim <v.strassheim@linutronix.de>
-> > ---
-> >  drivers/mfd/Kconfig          |  9 ++++++
-> >  drivers/mfd/Makefile         |  2 ++
-> >  drivers/mfd/soce-swip-core.c | 76 ++++++++++++++++++++++++++++++++++++=
-++++++++
-> >  3 files changed, 87 insertions(+)
-> >=20
-> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> > index 87ed55c155f0..ff3378e928fd 100644
-> > --- a/drivers/mfd/Kconfig
-> > +++ b/drivers/mfd/Kconfig
-> > @@ -1291,6 +1291,15 @@ config MFD_QCOM_RPM
-> >  	  Say M here if you want to include support for the Qualcomm RPM as a
-> >  	  module. This will build a module called "qcom_rpm".
-> > =20
-> > +config MFD_SOCE_SWIP
-> > +	tristate
-> > +	depends on OF
-> > +	help
-> > +	  Support for memory-mapped SoC-e Ethernet switch IP cores implemente=
-d
-> > +	  in FPGAs. These devices integrate an Ethernet
-> > +	  switch, an MDIO controller, and an MDIO bus selector.
-> > +	  This is selected if Ethernet switch functionality is configured.
-> > +
-> >  config MFD_SPACEMIT_P1
-> >  	tristate "SpacemiT P1 PMIC"
-> >  	depends on ARCH_SPACEMIT || COMPILE_TEST
-> > diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-> > index f8101d2a9ce9..9f4d2ccc3a24 100644
-> > --- a/drivers/mfd/Makefile
-> > +++ b/drivers/mfd/Makefile
-> > @@ -302,6 +302,8 @@ obj-$(CONFIG_MFD_QNAP_MCU)	+=3D qnap-mcu.o
-> >  obj-$(CONFIG_MFD_RSMU_I2C)	+=3D rsmu_i2c.o rsmu_core.o
-> >  obj-$(CONFIG_MFD_RSMU_SPI)	+=3D rsmu_spi.o rsmu_core.o
-> > =20
-> > +obj-$(CONFIG_MFD_SOCE_SWIP)	+=3D soce-swip-core.o
-> > +
-> >  obj-$(CONFIG_MFD_UPBOARD_FPGA)	+=3D upboard-fpga.o
-> > =20
-> >  obj-$(CONFIG_MFD_LOONGSON_SE)	+=3D loongson-se.o
-> > diff --git a/drivers/mfd/soce-swip-core.c b/drivers/mfd/soce-swip-core.=
-c
-> > new file mode 100644
-> > index 000000000000..2f7d966eeab2
-> > --- /dev/null
-> > +++ b/drivers/mfd/soce-swip-core.c
-> > @@ -0,0 +1,76 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +
-> > +#include <linux/bitfield.h>
-> > +#include <linux/io.h>
-> > +#include <linux/module.h>
-> > +#include <linux/of_platform.h>
-> > +#include <linux/platform_device.h>
-> > +
-> > +#define SWIP_CORE_VERSION_OFFSET		0x0000
-> > +#define SWIP_CORE_VERSION_VERSION_MASK		GENMASK(31, 24)
-> > +#define SWIP_CORE_VERSION_SUBVERSION_MASK	GENMASK(23, 16)
-> > +#define SWIP_CORE_VERSION_REVISION_MASK		GENMASK(15, 0)
-> > +#define SWIP_MIN_CORE_VERSION			0x24
-> > +#define SWIP_MIN_CORE_SUBVERSION		0x01
-> > +
-> > +static int swip_check_version(struct device *dev, void __iomem *base)
-> > +{
-> > +	u8 subversion;
-> > +	u16 revision;
-> > +	u8 version;
-> > +	u32 regval;
-> > +
-> > +	regval =3D readl(base + SWIP_CORE_VERSION_OFFSET);
-> > +	version =3D FIELD_GET(SWIP_CORE_VERSION_VERSION_MASK, regval);
-> > +	subversion =3D FIELD_GET(SWIP_CORE_VERSION_SUBVERSION_MASK, regval);
-> > +	revision =3D FIELD_GET(SWIP_CORE_VERSION_REVISION_MASK, regval);
-> > +	if (version < SWIP_MIN_CORE_VERSION ||
-> > +	    (version =3D=3D SWIP_MIN_CORE_VERSION &&
-> > +	     subversion < SWIP_MIN_CORE_SUBVERSION))
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "unsupported core version %02x.%02x.%04x\n",
-> > +				     version, subversion, revision);
-> > +
-> > +	dev_info(dev, "SoC-e IP core version %02x.%02x.%04x detected\n",
-> > +		 version, subversion, revision);
->=20
-> Please remove this noise.  Only log errors and warnings.
+landlock_restrict_sibling_threads() write-locks
+current->signal->exec_update_lock to serialize TSYNC callers and holds
+it until every sibling has run its task work. That wait is unbounded.
+Readers of the lock, including procfs and process inspection tools, can
+therefore stall on an unrelated task's Landlock operation.
 
-Ok.
+Reserve the thread group for a cross-thread credential update instead.
+A bit in signal_struct.flags has the right sharing and lifetime without
+growing the structure or allocating memory. A separate table would need
+per-operation storage and synchronization. The signal code takes
+sighand->siglock only to check or update the reservation, preserves IRQ
+state, and rejects acquisition during group exit or exec teardown.
 
->=20
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int swip_probe(struct platform_device *pdev)
-> > +{
-> > +	struct device *dev =3D &pdev->dev;
-> > +	struct resource *res;
-> > +	void __iomem *base;
-> > +	int ret;
-> > +
-> > +	res =3D platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> > +	if (!res || resource_size(res) < sizeof(u32))
-> > +		return -EINVAL;
-> > +	base =3D devm_ioremap(dev, res->start, sizeof(u32));
->=20
-> This driver doesn't actually do anything.
->=20
-> Have you investigated 'simple-mfd'?
->=20
-> Doesn't of_default_bus_match_table already do what you need?
->=20
-> Alternatively, since the DSA switch is the primary function of this IP
-> block the switch node can simply be the top-level device and either call
-> devm_of_platform_populate() itself, or have the MDIO and mux sub-blocks
-> sit alongside it under a 'simple-mfd' parent.
->=20
+Unlike seccomp, which updates sibling filter state directly, Landlock
+waits for siblings to update their own credentials. A competing caller
+must restart rather than block so it can run the winner's task work.
+Landlock keeps that restart protocol and the guard releases only a
+successful reservation. No other credential path changes.
 
-This revision intentionally covers only a subset of the switch IPs
-features and variants to keep the implementation and review manageable.
+Exercise the guard in KUnit, including release on success, preserving a
+held reservation when Landlock restarts, and IRQ-state preservation.
 
-I chose a dedicated MFD parent to support independently usable
-functions, such as an I2C controller alongside the switch and MDIO.
-Which functions are present and usable depends on the variant, the
-bitstream and hardware licensing.
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Günther Noack <gnoack@google.com>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Yihan Ding <dingyihan@uniontech.com>
+Cc: stable@vger.kernel.org
+Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Fixes: ff88df67dbf7 ("landlock: Serialize TSYNC thread restriction")
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+---
 
-If the parent needs to read the configuration registers to determine
-which children to instantiate, simple-mfd alone is not sufficient.
-The writing-bindings.rst also advise against using simple-mfd for
-non-trivial devices whose children depend on parent resources.
+Changes since v2:
+https://patch.msgid.link/20261130143603.512171-1-mic@digikod.net
+- Move ownership of the reservation to the signal core after the pull
+  request discussion. Use a scoped SIGNAL_CRED_SYNC guard and keep the
+  Landlock restart protocol unchanged:
+  https://patch.msgid.link/CAHk-%3Dwg23T4sgfm0EjH%3DTKBmfjJfJ-pLp6-fySwFRxNmPzZNhA%40mail.gmail.com
+- Use spinlock_irqsave to preserve the caller's IRQ state on acquisition
+  and release. Test preservation with IRQs initially disabled and use
+  the guard rather than reading the bit directly.
+- Convert the v2 Acked-by and Reviewed-by tags to Cc for fresh review of
+  the core interface.
 
-Thankfully, Bene has explained our reasoning in more detail in the
-parallel discussion on the DT binding patch [1].
+Changes since v1:
+https://patch.msgid.link/20261120151554.2651743-1-mic@digikod.net
+- Resolve current->sighand in current_siglock() before passing the lock
+  to the guards, including the KUnit guard. This fixes the Sparse
+  address-space warnings reported by the kernel test robot:
+  https://lore.kernel.org/oe-kbuild-all/20261123155122.GQ2URc4f-lkp@intel.com/
+- Carry forward the Acked-by and Reviewed-by tags from v1.
 
-[1] https://lore.kernel.org/netdev/20261203142727.00b19361@mitra/
+Changes since the initial report from Lee Seong Hyeon:
+- Rewrite the fix, storing the marker in an unused signal_struct.flags
+  bit protected by sighand->siglock instead of adding a signal_struct
+  field.
+- Treat group exit and ongoing exec as a held marker, because group exit
+  may overwrite the flags.
+- Release the marker with a cleanup class.
+- Clarify that not all readers wait in D state: perf_event_open() waits
+  interruptibly.
+- Add KUnit tests.
+- Credit Lee Seong Hyeon with Reported-by instead of authorship, because
+  the implementation was rewritten.
+---
+ include/linux/sched/signal.h |  11 ++++
+ kernel/signal.c              |  47 ++++++++++++++
+ security/landlock/tsync.c    | 120 +++++++++++++++++++++++++++++++----
+ 3 files changed, 165 insertions(+), 13 deletions(-)
 
-> > +	if (!base)
-> > +		return -ENOMEM;
-> > +	ret =3D swip_check_version(dev, base);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	return devm_of_platform_populate(dev);
-> > +}
-> > +
-> > +static const struct of_device_id swip_of_match[] =3D {
-> > +	{ .compatible =3D "soce,swip" },
-> > +	{ }
-> > +};
-> > +MODULE_DEVICE_TABLE(of, swip_of_match);
-> > +
-> > +static struct platform_driver swip_driver =3D {
-> > +	.probe =3D swip_probe,
-> > +	.driver =3D {
-> > +		.name =3D "soce-swip",
-> > +		.of_match_table =3D swip_of_match,
-> > +	},
-> > +};
-> > +module_platform_driver(swip_driver);
-> > +
-> > +MODULE_DESCRIPTION("SoC-e multifunction switch IP device driver");
-> > +MODULE_LICENSE("GPL");
-> >=20
-> > --=20
-> > 2.39.5
-> >=20
->=20
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 0adb51ab1542..28d1ae73dcf6 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -262,6 +262,7 @@ struct signal_struct {
+ #define SIGNAL_STOP_STOPPED	0x00000001 /* job control stop in effect */
+ #define SIGNAL_STOP_CONTINUED	0x00000002 /* SIGCONT since WCONTINUED reap */
+ #define SIGNAL_GROUP_EXIT	0x00000004 /* group exit in progress */
++#define SIGNAL_CRED_SYNC	0x00000008 /* group credential sync in progress */
+ /*
+  * Pending notifications to parent.
+  */
+@@ -281,6 +282,16 @@ static inline void signal_set_stop_flags(struct signal_struct *sig,
+ 	sig->flags = (sig->flags & ~SIGNAL_STOP_MASK) | flags;
+ }
+ 
++/*
++ * Use ACQUIRE(task_cred_sync, ...) and check ACQUIRE_ERR() before proceeding.
++ * Do not copy or transfer the guard: acquire and release in the same task's
++ * scope, and do not hold it across a non-returning path such as do_exit().
++ */
++typedef bool class_task_cred_sync_t;
++__must_check class_task_cred_sync_t class_task_cred_sync_constructor(void);
++void class_task_cred_sync_destructor(class_task_cred_sync_t *acquired);
++DEFINE_CLASS_IS_COND_GUARD(task_cred_sync);
++
+ extern void flush_signals(struct task_struct *);
+ extern void ignore_signals(struct task_struct *);
+ extern void flush_signal_handlers(struct task_struct *, int force_default);
+diff --git a/kernel/signal.c b/kernel/signal.c
+index dd770e68faee..ae93766a74cb 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -3196,6 +3196,53 @@ static void retarget_shared_pending(struct task_struct *tsk, sigset_t *which)
+ 	}
+ }
+ 
++static spinlock_t *current_siglock(void)
++{
++	/* Only the current task can replace its own sighand. */
++	return &rcu_dereference_protected(current->sighand, true)->siglock;
++}
++
++/**
++ * class_task_cred_sync_constructor - Reserve the current thread group
++ *
++ * The reservation serializes only users of this guard. The caller must
++ * allow siblings to make progress if acquisition fails. No lock is held
++ * on return, and the caller's IRQ state is preserved.
++ *
++ * Context: Task context, subject to the usual spinlock_t rules.
++ * Return: true on success, false if a reservation, group exit, or exec
++ * teardown is in progress.
++ */
++class_task_cred_sync_t class_task_cred_sync_constructor(void)
++{
++	struct signal_struct *sig = current->signal;
++
++	guard(spinlock_irqsave)(current_siglock());
++
++	/*
++	 * Group exit may replace the whole flags word. Both group exit and
++	 * exec teardown kill siblings under siglock; do not start a new
++	 * credential sync in either case.
++	 */
++	if ((sig->flags & (SIGNAL_GROUP_EXIT | SIGNAL_CRED_SYNC)) ||
++	    sig->group_exec_task)
++		return false;
++
++	sig->flags |= SIGNAL_CRED_SYNC;
++	return true;
++}
++
++void class_task_cred_sync_destructor(class_task_cred_sync_t *acquired)
++{
++	if (!*acquired)
++		return;
++	*acquired = false;
++
++	guard(spinlock_irqsave)(current_siglock());
++
++	current->signal->flags &= ~SIGNAL_CRED_SYNC;
++}
++
+ void exit_signals(struct task_struct *tsk)
+ {
+ 	LIST_HEAD(sigq_list);
+diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+index cfa73a2a67ca..75b0fda81c8a 100644
+--- a/security/landlock/tsync.c
++++ b/security/landlock/tsync.c
+@@ -5,6 +5,7 @@
+  * Copyright © 2025 Google LLC
+  */
+ 
++#include <kunit/test.h>
+ #include <linux/atomic.h>
+ #include <linux/cleanup.h>
+ #include <linux/completion.h>
+@@ -492,6 +493,19 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	size_t newly_discovered_threads;
+ 	bool found_more_threads;
+ 
++	/*
++	 * Serialize concurrent TSYNC operations to prevent deadlocks when
++	 * multiple threads call landlock_restrict_self() simultaneously.  If
++	 * another operation got there first, gracefully yield by restarting the
++	 * syscall.  This allows the current thread to process pending
++	 * task_works before retrying.
++	 *
++	 * The core reservation does not hold a lock across the wait below.
++	 */
++	ACQUIRE(task_cred_sync, reservation)();
++	if (ACQUIRE_ERR(task_cred_sync, &reservation))
++		return restart_syscall();
++
+ 	atomic_set(&shared_ctx.preparation_error, 0);
+ 	init_completion(&shared_ctx.all_prepared);
+ 	init_completion(&shared_ctx.ready_to_commit);
+@@ -503,16 +517,6 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		(restrict_flags & LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS) ||
+ 		task_no_new_privs(current);
+ 
+-	/*
+-	 * Serialize concurrent TSYNC operations to prevent deadlocks when
+-	 * multiple threads call landlock_restrict_self() simultaneously.
+-	 * If the lock is already held, we gracefully yield by restarting the
+-	 * syscall. This allows the current thread to process pending
+-	 * task_works before retrying.
+-	 */
+-	if (!down_write_trylock(&current->signal->exec_update_lock))
+-		return restart_syscall();
+-
+ 	/*
+ 	 * We schedule a pseudo-signal task_work for each of the calling task's
+ 	 * sibling threads.  In the task work, each thread:
+@@ -536,8 +540,9 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	 * 5) signals that it's done altogether (barrier synchronization
+ 	 *    "all_finished")
+ 	 *
+-	 * Unlike seccomp, which modifies sibling tasks directly, we do not
+-	 * need to acquire the cred_guard_mutex and sighand->siglock:
++	 * Unlike seccomp, which modifies sibling tasks directly, we do not need
++	 * to hold the cred_guard_mutex or sighand->siglock around the thread
++	 * walk:
+ 	 *
+ 	 * - As in our case, all threads are themselves exchanging their own
+ 	 *   struct cred through the credentials API, no locks are needed for
+@@ -634,6 +639,95 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		wait_for_completion(&shared_ctx.all_finished);
+ 
+ 	tsync_works_release(&works);
+-	up_write(&current->signal->exec_update_lock);
+ 	return atomic_read(&shared_ctx.preparation_error);
+ }
++
++#ifdef CONFIG_SECURITY_LANDLOCK_KUNIT_TEST
++
++static int try_test_cred_sync(void)
++{
++	ACQUIRE(task_cred_sync, reservation)();
++	return ACQUIRE_ERR(task_cred_sync, &reservation);
++}
++
++static void test_tsync_marker_free(struct kunit *const test)
++{
++	const struct cred *const cred = current_cred();
++
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	KUNIT_ASSERT_EQ(test, 0, try_test_cred_sync());
++
++	/* Takes and releases the reservation. */
++	KUNIT_EXPECT_EQ(test, 0,
++			landlock_restrict_sibling_threads(cred, cred, 0));
++	KUNIT_EXPECT_EQ(test, 0, try_test_cred_sync());
++}
++
++static void test_tsync_marker_held(struct kunit *const test)
++{
++	const struct cred *const cred = current_cred();
++	/* Only current can replace its own sighand. */
++	struct sighand_struct *const sighand =
++		rcu_dereference_protected(current->sighand, true);
++
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	ACQUIRE(task_cred_sync, reservation)();
++	KUNIT_ASSERT_EQ(test, 0, ACQUIRE_ERR(task_cred_sync, &reservation));
++	KUNIT_EXPECT_EQ(test, -EBUSY, try_test_cred_sync());
++
++	/* Restarts without releasing the reservation held by another caller. */
++	KUNIT_EXPECT_EQ(test, -ERESTARTNOINTR,
++			landlock_restrict_sibling_threads(cred, cred, 0));
++	KUNIT_EXPECT_EQ(test, -EBUSY, try_test_cred_sync());
++
++	/* Clears TIF_SIGPENDING set by restart_syscall(). */
++	scoped_guard(spinlock_irq, &sighand->siglock)
++		recalc_sigpending();
++}
++
++static void test_cred_sync_irqsave(struct kunit *const test)
++{
++	bool irq_off_acquire, irq_off_busy, irq_off_release;
++	int acquired, busy;
++
++	if (IS_ENABLED(CONFIG_PREEMPT_RT))
++		kunit_skip(test, "RT spinlocks require IRQs enabled");
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	KUNIT_ASSERT_FALSE(test, irqs_disabled());
++
++	scoped_guard(irqsave) {
++		{
++			ACQUIRE(task_cred_sync, reservation)();
++			acquired = ACQUIRE_ERR(task_cred_sync, &reservation);
++			irq_off_acquire = irqs_disabled();
++			busy = try_test_cred_sync();
++			irq_off_busy = irqs_disabled();
++		}
++		irq_off_release = irqs_disabled();
++	}
++
++	KUNIT_EXPECT_EQ(test, 0, acquired);
++	KUNIT_EXPECT_EQ(test, -EBUSY, busy);
++	KUNIT_EXPECT_TRUE(test, irq_off_acquire);
++	KUNIT_EXPECT_TRUE(test, irq_off_busy);
++	KUNIT_EXPECT_TRUE(test, irq_off_release);
++	KUNIT_EXPECT_FALSE(test, irqs_disabled());
++}
++
++static struct kunit_case test_cases[] = {
++	/* clang-format off */
++	KUNIT_CASE(test_tsync_marker_free),
++	KUNIT_CASE(test_tsync_marker_held),
++	KUNIT_CASE(test_cred_sync_irqsave),
++	{}
++	/* clang-format on */
++};
++
++static struct kunit_suite test_suite = {
++	.name = "landlock_tsync",
++	.test_cases = test_cases,
++};
++
++kunit_test_suite(test_suite);
++
++#endif /* CONFIG_SECURITY_LANDLOCK_KUNIT_TEST */
 
-Thanks,
-Vasilij
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1
+
