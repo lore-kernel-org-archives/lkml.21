@@ -1,112 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390334;
-	b=nvzEptsDS7Fc4nspxkXJIbk6PjDyOgQKXHjwalSFePaFfiz4t3ghN7GUTEWBi5AxOLBw
-	 GNEKZkAt7HnH7Wlqo0VU730tF2WloFfUr2S7tXneP0dxqzV2eAJWHuTV/+FlUouC6eib8
-	 ilGUEWd9vvGnC2hQrvR1HgBM0iDXNvr7z9hu20qBCXyvfH7paTTIARvKjZP+xFr7mG3Id
-	 eYkA8bHyMDcYohHne7OlmHSRrIdJz/TtXNzX0QLmrmo4WGbwqbIFP0DyAGL/7mJqA8hx4
-	 +1m7WlBjdnW0IODfcEzSKAQLkpy6wlX8+/ZV7bXTaZckMkniH/AaszIM0XVTh7bxQzw==
+	t=1796390336;
+	b=pei0lMwb2KcyGVuaXe2h93+rzFCkVBbajRt9M+dZDUDLnb1RRc6fxiiUMveqkYkTTzNO
+	 GVxfXd7lG3rrATkjkLLEV1c9EAIr0F8MS4ip2Y1spR6wtwb5mFnlcAHo7m1dl5GVS+F0T
+	 XTi/bE/qk/scgXgv6RL9piS6h++7AugN1X1MQnENnCrxGwy2nGvstHxUt1EiWD1BgNUo6
+	 7dfJsy7Y6qmKrUzbBwyBC61fKQPk0hcpzOdoZkeKb/GRXCb0L2GAb4qqsgL4m6VlE9sbY
+	 EzK9/LZEs1pbTYjAL3U3gkosuuqUaB1ucH4EWDHKUNb4qrrUpdTw9xw0t+uAoqiBS6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390334;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=;
-	b=o6sBpRTb7VtgzElHXl9cMZU7cI9bsvCdFEGg1R9f+uxsU41oYmAaqYcAdRDb7yC3ifOg
-	 oKllxnXOok/qQnRzf8uUncRvD8giO4Uo735jOR20Py6jOhrbCdNlMXn4oN7rDs6OkSE5Q
-	 l2tjRRLk5OGdFH1uQXIOYAZs7nvtQdk0VAFRw8++jJunpnqSIMFVfLZqf7yV9v0TjGPBD
-	 sZVjpZOKpxzXNWo0jYJX5BcxMcKtgV3Z2OTNCVrhZrMhPBoZSSzEOjNMNUxSWLBwi9V11
-	 HUDr5iXbg53u0q+9P2Hd1pPGl+JRXLCQgwpbtWTn5b8Jem+63NbpZD5mmovk6kEVBTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
+	b=zFr6xoZJYGxfPt3KHHmqnU7LS/8alKd+HN668+sKv6ViX+uN8fcFz7g/ku0eBdyRiyhj
+	 DiBKhP56IRLxMwYZ+huuCcSmCKFqUzUUjDMN/DLywNXXT9kovH6Zooxg4qowlvj4p3kFP
+	 EnblKZ0345K+sBHiqvw7QSmj9+nBE/J6XC/TKurA6be34v3G+8ro5KGsXYCfdFPJr7ToJ
+	 wSg8xqPwouPA3CBzoeYuhmoQWpTkROtiAckLoX5plicBMSA6XzcnVeds5hfgNdd6XUSbh
+	 Abz7LJ+mQv02gO0GKJ1pZ+nT66gBoOIn2mq8jVnt7MNcsbYzhgGGk3NRFaywhJVpYsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=blbIsknY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FNqj5ou9;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hALsXuEz;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FB2606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FB2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2971606A691
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2971606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=blbIsknY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FNqj5ou9
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJ7xl2325823
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 13:18:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=; b=blbIsknY0rPTCJzI
-	jwhS7HH9JFp0bJ2Oa0kvsaG4alUFvtJRXr0NicHsj9MUtoTwZgoRSPO7hASEw/pZ
-	YMxlXBW6HTE29+kOIabTOZ7wB2XspNUr8z2u/IJjAShLqGc6F8YACh3LqP+YLZTT
-	RW9NUOXt7le46tBfJVqoJU1LRo5Uth/aPwcOxNkfAz4LhB+c9KebpxRClDHbL3iZ
-	X9J261HZBzr1sN8xOAX4p/nQqAv+KquUzz20PLtGSSqNylSiBMf7vG/35rb/yzMt
-	AvXo9wNeTBp2zOcosZYa0NlV8DF6yNOUMGh+gn1a1unIDNXzkOb9BKKuyngOjOGJ
-	lV/q6g==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq8nhec3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:18:52 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc450e6dc2so803347137.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:18:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hALsXuEz
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so1945137eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:18:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796390331; x=1796995131; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=;
-        b=FNqj5ou9aNkgneGk3ESZUii0Mm/CTXe/vYQ5LnwYjncGW46ipdRZXYDUC+v2AU6i9R
-         8azMTSrjfNBFIo2sE4gvWBl0AJuBQ+2LKS2McUIaTGZKwzeDhzNUwcNe+Kztye7VW6Tp
-         ccNak2+c4JlKlSXg5UeKis72o8Envu3pgIPTsmIlvVQvNPvcmZf3LEwwCmVe0Oe5GQqG
-         nNMSxmxlMXaKqjrzF4ZBMFSxhC8/eIohRFkLEDRJeEIs/OHgGUdCPSCJvzAJ2yM0gnhe
-         p831C1xNienA7LQa/qCawGTxcZQalhE23DG7RVvfLH3D5M3za2yf2oFJYEPsL/GSEJp1
-         vd6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390331; x=1796995131;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796390335; x=1796995135; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=19J66HgTXe9SsVz4pCSj14wOwC/x24ZEhXU/okRuhOc=;
-        b=esswGYAb0T+p+vn80fM32XayfvQGduUiu33JFKQrHrW8V++ZmRB7oel38lGK/HucEA
-         GcEwTksEGSedhgWh2PtC/v4GhO32FDGfUya0o/0xWDMzUmUVPm+EVZZKWA20S91U50pF
-         dmuior0xD2s5GvVEOGeQpIPXhjmb1ak/KTwzadjLywP2K/9XGSgOFK1+M3IIXpB9Q4nI
-         1mS5fXeTpSUQssN8ISbYJNk9VszXG6ICZCk7wjJH4feBJvN1ZKwRV5+vzlxUj7gsi1Bw
-         un95qVd6MmdEm4gWGCJOt/nLgahn9wQdlH4hf97I9Wu0ZtBxQtKIguOg/8tLngYET34H
-         lIwA==
-X-Forwarded-Encrypted: i=1; AL+hErER/x/k9iZGP12Vi/3bLljYJL85X8cHFIV26on/onQ3NQCH9T4xDY9KtgPPQ6BZeniyoDA7x+4556yGfms=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qhc51uDrI8uU0bHHR51jcSYx0J2h9GvsbcOCzENn4nIx4zxe7
-	uTcErPF5u3x8I1bGgUmMPcHuDrNRMmb3rzf1AvVxf7UHhW7K7otm9qBzLEyvVAmZTxbBb6FaS/H
-	WppW0t3hRmhv+OmWLOReZFzX+3kYSFk2CQiIQN1E9dHaU9FdBYz6QMGWQPlI4gkQ9nNs=
-X-Gm-Gg: AZFdTZeaNb3sVhyqTWeVGUtPELchuyTqVgpg6xVvKZAjiwov8pnYguCRTD9aA9w+u6K
-	J/1ITOf1XwoTXaMgLPm5rlF3W+a3H84m/1rvN9jMfvRfg2Xy0BLayeLfo/qDCp4VmOTROx9/kpR
-	InxZvLghWbzz+5FV1WPE84MSdJFRqYbPRy4P9zvmlASX1lfSxX2Nm2zZpEPaayYvjLgXmTHQwwr
-	F4bhMeOnHC7d74ee7Mu3BSZO9Xypr5hJlQCwalVCBb4kOzz8YCrwbpcfDjnEBCxCp60Yt2VLN3S
-	tbVQOWA4jccyy+mabf6sPN3NVyPb+RA4KIIlqHbpBbGCPVTz8VSWJ+d088XNqgMt8IqeGlRzFes
-	DCQ6y7l9EyJm6Yk9iLzktymw08p0goE2bkf5Gg7QBuvKoUnfNOkIMWUiQjgUkKtw4V62JrpYA8Q
-	CKPhagh85BK5M=
-X-Received: by 2002:a05:6102:8092:b0:7da:c57c:d4f2 with SMTP id ada2fe7eead31-7daec8085e6mr1626941137.25.1796390331413;
-        Fri, 04 Dec 2026 05:18:51 -0800 (PST)
-X-Received: by 2002:a05:6102:8092:b0:7da:c57c:d4f2 with SMTP id ada2fe7eead31-7daec8085e6mr1626909137.25.1796390330861;
-        Fri, 04 Dec 2026 05:18:50 -0800 (PST)
-Received: from [192.168.1.35] ([85.196.172.179])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e0b0c9bsm5468905f8f.3.2026.12.04.05.18.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:18:50 -0800 (PST)
-Message-ID: <cdc3058e-4caf-4874-95de-d5873669212b@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 15:18:48 +0200
+        bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
+        b=hALsXuEzrTF+re9rVopc/dTSTNHsOG6rp2m2FWVNkzU0fqTHVFajYPmHYrlB2sZs1S
+         SO3TLfQ+w53675l7RRLBWkDExSw0mxruz0snoTfg3XdmPNbLvuzCHzQMLUXoWvmXcYPY
+         UG3F6x5IZxzEl7toM/V5ke6xMZZa+xO2HA9BnjJWifqPZr4taVhLsMhFrZT3EC3CacTX
+         9vLbDD9rxleDolmn99b1LEhyCq/ljZiyYhO5/osAFGHq6YGPjcayIERceUFJ2z3U95Br
+         1kTJkLzZDGa3ZmmIgu4KWwSz0/6paD4necBpLobJanGZu0e8fBS4D53pGkAvhXcQ/ME/
+         bmSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390335; x=1796995135;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
+        b=li1j11vGaHwmwP5kOnZytyhBj730aJS8iuyR0N9Nj6ahSPDnW7tcCfo1rCFpCTC31z
+         WE+6Ne2Uvm6Jh1uXpeT5JANiOyba1iZwLSCElhNS9l/uWgQCV0qJKZwM1n+DyAlDLqQw
+         q7B/am7lSnn66cSL10xIkNJensD31J1X8oq0Qw4ZnJp1y0LYvdmacRe8f1lCcw1CVFzj
+         hM5xIO9x9FovhAZeOY6RoHbfSfpWV5K4fh5KokfiqDaCsQsjn5jcERt3mDRr1/7+mcDL
+         z8X9alGfSSlmy7/TOvwcCIsvRYMKxH/9ySmeyeAzg7G8l7lpmNqdv9d5JzY9eYNGXYAz
+         8tpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFoWCyObk9FOhJ2GjtXp1qcecjO9Gv+quRXffjlDwZQ/S18smlXPt8V6GYI9QNZNJssKOXP1SyaujQQoLk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEaMsScoc4jalO+IMTzJF6L0k0E4Cr1L5L05C+mINbVBywCaaf
+	W/C4BwRSzKdSXGuG27iBpYUQ5367JAC5pEEP8Tzbw8gO2SkPIv7TkOs=
+X-Gm-Gg: AZFdTZeL9hUOv8EvZ056iGnqL/z9vmO91qFXBV1G03JI6kgDz/8Czi48IKf4tR2C+qr
+	D0qE8h5NuLsKQW1edAezx6JqqN/GG0HlJYrpwOi31NztGkK6w1L6q/reNRZixEGa84RtpJqxjy4
+	nnVHNzlRAHj/3sR0jOMWziqZ2AjfwdlUTwZobgdo08KfnEJLsh1OPo8owf5njfGvUn3pgOFtCGE
+	q5BnMgJsJDR95a9U/KW5T34v0WYONtkiFdLXa47F0r/GkStmouWHeCwWRvObsjFaaAoW+STrjn3
+	EafWJFWR2wKT1PQm3IcRAE/HJUaJbVrZCcKcAw2WA4QezYwBxuwO9KMxFwCDEeuycyaavq3LYcs
+	jvKphG3ORowoLq7MNLEd9CJz7b4ONwsf7P2SEOW2E+twnzePRYu+F5qJGrDUGeNTj7VqAvxEvwB
+	xEytT9/axQP7SPTMpmXLuKe97XSUtwDziw4h04QZtfsgUyQYSwa7L5KjND8U2ioWHE+UQ68Fwcs
+	MTdukIPYOIWPmZG+1p3UxyLmG5ZqUBGlckd56EOwShb5tdz8GMCF/GOQqDaUnv6zPxkg4D2ulHX
+	0/5OHbtn1exrsLUxKBGgNcE/p3qdJCHjT/PCX6gqqs0vkQ126espTS5US4pyTQ==
+X-Received: by 2002:a05:693c:63d4:b0:386:e392:5031 with SMTP id 5a478bee46e88-387520db8fcmr1858519eec.14.1796390334240;
+        Fri, 04 Dec 2026 05:18:54 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:53 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 01/14] treewide: Add backend for macsmc
+Date: Fri,  4 Dec 2026 08:12:41 -0500
+Message-ID: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,165 +151,917 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 10/14] media: qcom: camss: csid: Let a consumer hook
- into the frame start
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
- <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
-Content-Language: en-US
-From: "Gjorgji Rosikopulos (Consultant)"
- <gjorgji.rosikopulos@oss.qualcomm.com>
-In-Reply-To: <20261203-camss-hw-ts-v4-10-c271022b4b0d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: BhB5uKkkhnlBkHlXL3J-BpYseovUZylC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfXzHmvYSpnEZDF
- WPWanLHkXqGIDOP3DoOKtgQRieZxuqWoH+z7Y2mnweB0b0fIFoKP4tSa/iznLNIkHrqQgaJHKH9
- 7ivP1wetiu1qIHvxZESwRSz2TccGjUI=
-X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b12bdbc cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=Q/e3f29T3Hw2hnAEzBPF7w==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=roehnrkoG0YElRrradsA:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX7YKOZmwgFaSg
- jCsTno2KPLU7TBhnmRFXO3U162+y0eevPEud2YRgo6LiwHWmmL7KXIctuPVRbxpZGKVx7JOb+A/
- q8oBtwJcYBY5gD91wxE13CAHg1dK1QlIJJXie+biLKUVh4Hh1uC8pWBt7989QwMH6GVlNc+VSCT
- CAhlPbP3p8rCsuw3GOxA6bs9Ii8pTP0px5RDUFspSHvjr+PISKF7LzA1MyT1MuiZYgls3FPFzbI
- aLinW/oj3F90UhEJpSajePcAjXoVHSuCBNGyRg+/P3NvG/XH44SP1ucSZdcHPQQcTCN5RzQLMI+
- l1nrGcGOaV8MHq76rxYfP+VeAqsxZAqi69qUoNU94VdSk9ZOJ+38YZLF/EkcnJMWn2fvKEvzy/u
- gDiZ1SGRXRDmHelY8rUmdITTGgj1XXArU4ZeVirNhM8qKugP5v9dnzlcbhyyuXdEKoBGyO/47qg
- 5S0eGbXk1gdRuYEuf2w==
-X-Proofpoint-GUID: BhB5uKkkhnlBkHlXL3J-BpYseovUZylC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 spamscore=0 clxscore=1015
- phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040052
+Content-Transfer-Encoding: 8bit
 
-Hi Loic,
+Split the Apple SMC driver into a common core and a backend
+that handles the actual communication. The existing RTKit
+code moves to its own backend, and nothing changes for
+Apple Silicon.
 
-On 12/3/2026 6:53 PM, Loic Poulain wrote:
-> The CSID publishes what it knows about a frame start and leaves a
-> consumer to read it whenever it next needs it. That is too late. By the
-> time the VFE handles a buffer done, the published state may already
-> describe a later frame, so neither the timestamp nor the sequence number
-> can be attributed to the buffer the VFE is completing. With two frames
-> in flight,
-> 
->   SOF_0 BUF_DONE_0 SOF_1 SOF_2 BUF_DONE_1 BUF_DONE_2
-> 
-> BUF_DONE_1 reads back what SOF_2 published, and the two buffers end up
-> carrying the same timestamp and the same sequence number.
-> 
-> Add an optional callback, invoked from the CSID interrupt handler once
-> the SOF state describes the frame that just started, so a consumer can
-> act while that frame is still the one being captured. Nobody registers
-> one yet.
+This lets the same SMC drivers run on other kinds of
+hardware, starting with Intel Macs, as a replacement for
+applesmc.
 
-Just to add i am not in favor to this kind of notifications. Apart from
-that it is called from IRQ. So i think is better to have a flag and call
-directly the function you need.
+Tested-by: Ihor Odainyi <pv4k@odayny.com>
+Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
+Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+---
+ MAINTAINERS                                   |   2 +-
+ drivers/gpio/Kconfig                          |   2 +-
+ drivers/gpio/gpio-macsmc.c                    |  13 +-
+ drivers/hwmon/Kconfig                         |   2 +-
+ drivers/mfd/Kconfig                           |  15 +-
+ drivers/mfd/Makefile                          |   2 +-
+ drivers/mfd/macsmc-core.c                     | 164 ++++++++++++++++
+ drivers/power/reset/Kconfig                   |   2 +-
+ drivers/power/supply/Kconfig                  |   2 +-
+ drivers/power/supply/macsmc-power.c           |   4 +-
+ drivers/rtc/Kconfig                           |   2 +-
+ drivers/soc/apple/Kconfig                     |  14 ++
+ drivers/soc/apple/Makefile                    |   2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     | 185 ++++++++----------
+ include/linux/mfd/macsmc.h                    |  92 ++++++---
+ 15 files changed, 337 insertions(+), 166 deletions(-)
+ create mode 100644 drivers/mfd/macsmc-core.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
 
-> 
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/camss/camss-csid.c | 15 +++++++++++++++
->  drivers/media/platform/qcom/camss/camss-csid.h | 17 +++++++++++++++++
->  2 files changed, 32 insertions(+)
-> 
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
-> index fd53e854454a6fc9d7cbe0c946a852a6f009cab3..b237eb6a47c59626f33ed8342104b333dff98e44 100644
-> --- a/drivers/media/platform/qcom/camss/camss-csid.c
-> +++ b/drivers/media/platform/qcom/camss/camss-csid.c
-> @@ -1400,6 +1400,14 @@ struct csid_sof *csid_get_sof(struct media_pad *pad)
->  	return &csid->sof[csid_pad_to_port(pad->index)];
->  }
->  
-> +void csid_set_sof_notify(struct csid_sof *sof, void (*notify)(void *priv), void *priv)
-> +{
-> +	if (notify)
-> +		sof->priv = priv;
-> +
-> +	WRITE_ONCE(sof->notify, notify);
-> +}
-> +
->  static u64 csid_timestamp_to_ns(u64 ticks)
->  {
->  	return mul_u64_u32_div(ticks, CSID_TIMESTAMP_NS_MUL, CSID_TIMESTAMP_NS_DIV);
-> @@ -1488,6 +1496,7 @@ void csid_sof_event(struct csid_device *csid, unsigned int id)
->  {
->  	/* Read before the sequence number below, which arms the first SOF */
->  	u64 ts = csid_hw_sof_ts(csid, id);
-> +	void (*notify)(void *priv);
->  	struct v4l2_event event = {
->  		.type = V4L2_EVENT_FRAME_SYNC,
->  		.u.frame_sync.frame_sequence =
-> @@ -1496,6 +1505,12 @@ void csid_sof_event(struct csid_device *csid, unsigned int id)
->  
->  	atomic64_set(&csid->sof[id].ts, ts);
->  
-> +	/* Internal notification */
-> +	notify = READ_ONCE(csid->sof[id].notify);
-> +	if (notify)
-> +		notify(csid->sof[id].priv);
-> +
-> +	/* User notification */
->  	if (atomic_read(&csid->frame_sync_users))
->  		v4l2_event_queue(csid->subdev.devnode, &event);
->  }
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
-> index 4925ea714aa74081a2b602f08696734b1087babb..53c82b0546cde02b07ffc6f841ff02b8088e3d9a 100644
-> --- a/drivers/media/platform/qcom/camss/camss-csid.h
-> +++ b/drivers/media/platform/qcom/camss/camss-csid.h
-> @@ -168,10 +168,14 @@ struct csid_subdev_resources {
->   * struct csid_sof - What the CSID tracks at start of frame, per src stream
->   * @seq: Frame sequence number, -1 until the first SOF of the stream
->   * @ts: CLOCK_MONOTONIC time of the frame start, 0 until the first SOF
-> + * @notify: Consumer to tell about a frame start, NULL if nobody asked
-> + * @priv: Handed to @notify
->   */
->  struct csid_sof {
->  	atomic_t seq;
->  	atomic64_t ts;
-> +	void (*notify)(void *priv);
-> +	void *priv;
->  };
-
-Just to add i am not in favor to this kind of notifications. Apart from
-that it is called from IRQ. So i think is better to have a flag and call
-directly the function you need.
-
-~Gjorgji
-
->  
->  struct csid_device {
-> @@ -298,4 +302,17 @@ void csid_sof_event(struct csid_device *csid, unsigned int id);
->   */
->  struct csid_sof *csid_get_sof(struct media_pad *pad);
->  
-> +/*
-> + * csid_set_sof_notify - Ask to be told about every start of frame
-> + * @sof: SOF state of a CSID source stream, as returned by csid_get_sof()
-> + * @notify: Called from the CSID interrupt handler with @sof already describing
-> + *	    the frame that started, or NULL to stop being called
-> + * @priv: Handed to @notify
-> + *
-> + * Unregistering does not wait for a call already in progress, so @notify has to
-> + * cope with running once the consumer has started tearing its stream down.
-> + */
-> +void csid_set_sof_notify(struct csid_sof *sof, void (*notify)(void *priv),
-> +			 void *priv);
-> +
->  #endif /* QC_MSM_CAMSS_CSID_H */
-> 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 03649f08c..1e5ae12ce 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2727,7 +2727,7 @@ F:	drivers/input/touchscreen/apple_z2.c
+ F:	drivers/iommu/apple-dart.c
+ F:	drivers/iommu/io-pgtable-dart.c
+ F:	drivers/irqchip/irq-apple-aic.c
+-F:	drivers/mfd/macsmc.c
++F:	drivers/mfd/macsmc-core.c
+ F:	drivers/nvme/host/apple.c
+ F:	drivers/nvmem/apple-efuses.c
+ F:	drivers/nvmem/apple-spmi-nvmem.c
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 55e428002..63a2b1e2e 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -1582,7 +1582,7 @@ config GPIO_LP87565
+ 
+ config GPIO_MACSMC
+ 	tristate "Apple Mac SMC GPIO"
+-	depends on MFD_MACSMC
++	depends on MACSMC_RTKIT
+ 	help
+ 	  Support for GPIOs controlled by the SMC microcontroller on Apple Mac
+ 	  systems.
+diff --git a/drivers/gpio/gpio-macsmc.c b/drivers/gpio/gpio-macsmc.c
+index b0952d066..8c7a942ad 100644
+--- a/drivers/gpio/gpio-macsmc.c
++++ b/drivers/gpio/gpio-macsmc.c
+@@ -97,20 +97,9 @@ static int macsmc_gpio_find_first_gpio_index(struct macsmc_gpio *smcgp)
+ {
+ 	struct apple_smc *smc = smcgp->smc;
+ 	smc_key key = macsmc_gpio_key(0);
+-	smc_key first_key, last_key;
+ 	int start, count, ret;
+ 
+-	/* Return early if the key is out of bounds */
+-	ret = apple_smc_get_key_by_index(smc, 0, &first_key);
+-	if (ret)
+-		return ret;
+-	if (key <= first_key)
+-		return -ENODEV;
+-
+-	ret = apple_smc_get_key_by_index(smc, smc->key_count - 1, &last_key);
+-	if (ret)
+-		return ret;
+-	if (key > last_key)
++	if (key <= smc->first_key || key > smc->last_key)
+ 		return -ENODEV;
+ 
+ 	/* Binary search to find index of first SMC key bigger or equal to key */
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..91ca7031c 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1245,7 +1245,7 @@ config SENSORS_LTQ_CPUTEMP
+ 
+ config SENSORS_MACSMC_HWMON
+ 	tristate "Apple SMC (Apple Silicon)"
+-	depends on MFD_MACSMC && OF
++	depends on MFD_MACSMC_CORE
+ 	help
+ 	  This driver enables hwmon support for current, power, temperature,
+ 	  and voltage sensors, as well as fan speed reporting and control
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c15..c58cc3315 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -339,24 +339,15 @@ config MFD_LOCHNAGAR
+ 	help
+ 	  Support for Cirrus Logic Lochnagar audio development board.
+ 
+-config MFD_MACSMC
+-	tristate "Apple Silicon System Management Controller (SMC)"
+-	depends on ARCH_APPLE || COMPILE_TEST
+-	depends on OF
+-	depends on APPLE_RTKIT
++config MFD_MACSMC_CORE
++	tristate "Apple System Management Controller (SMC) Core"
+ 	select MFD_CORE
+ 	help
+-	  The System Management Controller (SMC) on Apple Silicon machines is a
++	  The System Management Controller (SMC) on Apple machines is a
+ 	  piece of hardware that exposes various functionalities such as
+ 	  temperature sensors, voltage/power meters, shutdown/reboot handling,
+ 	  GPIOs and more.
+ 
+-	  Communication happens via a shared mailbox using the RTKit protocol
+-	  which is also used for other co-processors. The SMC protocol then
+-	  allows reading and writing many different keys which implement the
+-	  various features. The MFD core device handles this protocol and
+-	  exposes it to the sub-devices.
+-
+ config MFD_MADERA
+ 	tristate "Cirrus Logic Madera codecs"
+ 	select MFD_CORE
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index f8101d2a9..0b0ccf91e 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -22,7 +22,7 @@ obj-$(CONFIG_MFD_CS42L43_SDW)	+= cs42l43-sdw.o
+ obj-$(CONFIG_MFD_ENE_KB3930)	+= ene-kb3930.o
+ obj-$(CONFIG_MFD_EXYNOS_LPASS)	+= exynos-lpass.o
+ obj-$(CONFIG_MFD_GATEWORKS_GSC)	+= gateworks-gsc.o
+-obj-$(CONFIG_MFD_MACSMC)	+= macsmc.o
++obj-$(CONFIG_MFD_MACSMC_CORE)	+= macsmc-core.o
+ 
+ obj-$(CONFIG_MFD_TI_LP873X)	+= lp873x.o
+ obj-$(CONFIG_MFD_TI_LP87565)	+= lp87565.o
+diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+new file mode 100644
+index 000000000..b8905c834
+--- /dev/null
++++ b/drivers/mfd/macsmc-core.c
+@@ -0,0 +1,164 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
++/*
++ * Apple SMC core framework
++ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
++ */
++
++#include <linux/bitfield.h>
++#include <linux/device.h>
++#include <linux/mfd/core.h>
++#include <linux/mfd/macsmc.h>
++#include <linux/mutex.h>
++#include <linux/spinlock.h>
++
++static const struct mfd_cell apple_smc_rtkit_devs[] = {
++	MFD_CELL_NAME("macsmc-input"),
++	MFD_CELL_NAME("macsmc-power"),
++	MFD_CELL_OF("macsmc-gpio", NULL, NULL, 0, 0, "apple,smc-gpio"),
++	MFD_CELL_OF("macsmc-hwmon", NULL, NULL, 0, 0, "apple,smc-hwmon"),
++	MFD_CELL_OF("macsmc-reboot", NULL, NULL, 0, 0, "apple,smc-reboot"),
++	MFD_CELL_OF("macsmc-rtc", NULL, NULL, 0, 0, "apple,smc-rtc"),
++};
++
++/*
++ * There isn't device tree on acpi backend, so we need to use
++ * apple_smc_key_exists to register mfd devs
++ */
++static const struct mfd_cell apple_smc_acpi_common[] = {
++	MFD_CELL_NAME("macsmc-hwmon"),
++	MFD_CELL_NAME("macsmc-power"),
++};
++
++static const struct mfd_cell apple_smc_acpi_rtc[] = {
++	MFD_CELL_NAME("macsmc-rtc"),
++};
++
++int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
++{
++	guard(mutex)(&smc->mutex);
++	return smc->be->read(smc->be_cookie, key, buf, size);
++}
++EXPORT_SYMBOL(apple_smc_read);
++
++int apple_smc_write(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
++{
++	guard(mutex)(&smc->mutex);
++	return smc->be->write(smc->be_cookie, key, buf, size);
++}
++EXPORT_SYMBOL(apple_smc_write);
++
++int apple_smc_enter_atomic(struct apple_smc *smc)
++{
++	guard(mutex)(&smc->mutex);
++	return smc->be->enter_atomic(smc->be_cookie);
++}
++EXPORT_SYMBOL(apple_smc_enter_atomic);
++
++int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
++{
++	guard(spinlock_irqsave)(&smc->lock);
++	return smc->be->write_atomic(smc->be_cookie, key, buf, size);
++}
++EXPORT_SYMBOL(apple_smc_write_atomic);
++
++int apple_smc_rw(struct apple_smc *smc, smc_key key, const void *wbuf, size_t wsize,
++		void *rbuf, size_t rsize)
++{
++	guard(mutex)(&smc->mutex);
++	return smc->be->rw(smc->be_cookie, key, wbuf, wsize, rbuf, rsize);
++}
++EXPORT_SYMBOL(apple_smc_rw);
++
++int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
++{
++	guard(mutex)(&smc->mutex);
++	int ret;
++
++	ret = smc->be->get_key_by_index(smc->be_cookie, index, key);
++	*key = swab32(*key);
++
++	return ret;
++}
++EXPORT_SYMBOL(apple_smc_get_key_by_index);
++
++int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_key_info *info)
++{
++	guard(mutex)(&smc->mutex);
++	return smc->be->get_key_info(smc->be_cookie, key, info);
++}
++EXPORT_SYMBOL(apple_smc_get_key_info);
++
++static void apple_smc_disable_notifications(void *data)
++{
++	struct apple_smc *smc = data;
++
++	guard(mutex)(&smc->mutex);
++	smc->be->disable_notifications(smc->be_cookie);
++}
++
++int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
++		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi)
++{
++	struct apple_smc *smc;
++	__be32 count;
++	int ret;
++
++	smc = devm_kzalloc(dev, sizeof(*smc), GFP_KERNEL);
++	if (!smc)
++		return -ENOMEM;
++
++	smc->dev = dev;
++	smc->be_cookie = cookie;
++	smc->be = ops;
++	smc->is_acpi = is_acpi;
++	smc->event_handlers = event_handlers;
++	mutex_init(&smc->mutex);
++	spin_lock_init(&smc->lock);
++
++	ret = apple_smc_read_u32(smc, SMC_KEY(#KEY), &count);
++	if (ret < 0)
++		return ret;
++	smc->key_count = be32_to_cpu(count);
++
++	ret = apple_smc_get_key_by_index(smc, 0, &smc->first_key);
++	if (ret < 0)
++		return ret;
++
++	ret = apple_smc_get_key_by_index(smc, smc->key_count - 1, &smc->last_key);
++	if (ret < 0)
++		return ret;
++
++	dev_set_drvdata(dev, smc);
++
++	ret = devm_add_action_or_reset(dev, apple_smc_disable_notifications, smc);
++	if (ret)
++		return ret;
++
++	if (smc->is_acpi) {
++		ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
++			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
++		if (ret < 0)
++			return ret;
++
++		if (apple_smc_key_exists(smc, SMC_KEY(CLKO))) {
++			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_rtc,
++				ARRAY_SIZE(apple_smc_acpi_rtc), NULL, 0, NULL);
++			if (ret < 0)
++				return ret;
++		}
++
++	} else
++		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
++			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
++	if (ret < 0)
++		return ret;
++
++	dev_info(dev, "Successfully Initialized (%d keys First key: %p4ch Last key: %p4ch)\n",
++			smc->key_count, &smc->first_key, &smc->last_key);
++	return 0;
++}
++EXPORT_SYMBOL(apple_smc_probe);
++
++MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
++MODULE_LICENSE("Dual MIT/GPL");
++MODULE_DESCRIPTION("Apple SMC core");
+diff --git a/drivers/power/reset/Kconfig b/drivers/power/reset/Kconfig
+index bce996bbe..14d62afc1 100644
+--- a/drivers/power/reset/Kconfig
++++ b/drivers/power/reset/Kconfig
+@@ -142,7 +142,7 @@ config POWER_RESET_MCF_RCM
+ 
+ config POWER_RESET_MACSMC
+ 	tristate "Apple SMC reset/power-off driver"
+-	depends on MFD_MACSMC
++	depends on MACSMC_RTKIT
+ 	help
+ 	  This driver supports reset and power-off on Apple Mac machines
+ 	  that implement this functionality via the SMC.
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index b89ef40df..6e944cc59 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -1193,7 +1193,7 @@ config FUEL_GAUGE_MM8013
+ 
+ config MACSMC_POWER
+ 	tristate "Apple SMC Battery and Power Driver"
+-	depends on MFD_MACSMC
++	depends on MFD_MACSMC_CORE
+ 	help
+ 	  This driver provides support for the battery and AC adapter on
+ 	  Apple Silicon machines. It exposes battery telemetry (voltage,
+diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
+index ef735f863..ced37a701 100644
+--- a/drivers/power/supply/macsmc-power.c
++++ b/drivers/power/supply/macsmc-power.c
+@@ -859,7 +859,7 @@ static int macsmc_power_probe(struct platform_device *pdev)
+ 		return -ENODEV;
+ 
+ 	power->nb.notifier_call = macsmc_power_event;
+-	blocking_notifier_chain_register(&smc->event_handlers, &power->nb);
++	blocking_notifier_chain_register(smc->event_handlers, &power->nb);
+ 
+ 	return 0;
+ }
+@@ -868,7 +868,7 @@ static void macsmc_power_remove(struct platform_device *pdev)
+ {
+ 	struct macsmc_power *power = dev_get_drvdata(&pdev->dev);
+ 
+-	blocking_notifier_chain_unregister(&power->smc->event_handlers, &power->nb);
++	blocking_notifier_chain_unregister(power->smc->event_handlers, &power->nb);
+ }
+ 
+ static const struct platform_device_id macsmc_power_id[] = {
+diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+index 05b9233b9..8cc27891b 100644
+--- a/drivers/rtc/Kconfig
++++ b/drivers/rtc/Kconfig
+@@ -2096,7 +2096,7 @@ config RTC_DRV_WILCO_EC
+ 
+ config RTC_DRV_MACSMC
+ 	tristate "Apple Mac System Management Controller RTC"
+-	depends on MFD_MACSMC
++	depends on MFD_MACSMC_CORE
+ 	help
+ 	  If you say yes here you get support for RTC functions
+ 	  inside Apple SPMI PMUs accessed through the SoC's
+diff --git a/drivers/soc/apple/Kconfig b/drivers/soc/apple/Kconfig
+index db30c0ade..e89bc9cb4 100644
+--- a/drivers/soc/apple/Kconfig
++++ b/drivers/soc/apple/Kconfig
+@@ -52,6 +52,20 @@ config APPLE_TUNABLE
+ 	tristate
+ 	depends on ARCH_APPLE || COMPILE_TEST
+ 
++config MACSMC_RTKIT
++	tristate "Apple Silicon System Management Controller (SMC) Backend"
++	depends on ARCH_APPLE || COMPILE_TEST
++	depends on OF
++	depends on APPLE_RTKIT
++	depends on MFD_MACSMC_CORE
++	help
++	  MACSMC RTKIT allows communicatation with the System Management
++	  Controller on M-series Macs. It is required to use GPIO, control fans
++	  and to control battery start and end threshold.
++
++	  Say 'y' here if you have an Apple Soc
++
++
+ endmenu
+ 
+ endif
+diff --git a/drivers/soc/apple/Makefile b/drivers/soc/apple/Makefile
+index 0481f7f43..7227cf69e 100644
+--- a/drivers/soc/apple/Makefile
++++ b/drivers/soc/apple/Makefile
+@@ -13,3 +13,5 @@ apple-sart-y = sart.o
+ 
+ obj-$(CONFIG_APPLE_TUNABLE) += apple-tunable.o
+ apple-tunable-y = tunable.o
++
++obj-$(CONFIG_MACSMC_RTKIT) += macsmc-rtkit.o
+diff --git a/drivers/mfd/macsmc.c b/drivers/soc/apple/macsmc-rtkit.c
+similarity index 70%
+rename from drivers/mfd/macsmc.c
+rename to drivers/soc/apple/macsmc-rtkit.c
+index 514cba7dc..eaebeb1be 100644
+--- a/drivers/mfd/macsmc.c
++++ b/drivers/soc/apple/macsmc-rtkit.c
+@@ -11,7 +11,6 @@
+ #include <linux/io.h>
+ #include <linux/ioport.h>
+ #include <linux/math.h>
+-#include <linux/mfd/core.h>
+ #include <linux/mfd/macsmc.h>
+ #include <linux/notifier.h>
+ #include <linux/of.h>
+@@ -27,14 +26,6 @@
+ #define SMC_SHMEM_SIZE			0x1000
+ #define SMC_MAX_SIZE			255
+ 
+-#define SMC_MSG_READ_KEY		0x10
+-#define SMC_MSG_WRITE_KEY		0x11
+-#define SMC_MSG_GET_KEY_BY_INDEX	0x12
+-#define SMC_MSG_GET_KEY_INFO		0x13
+-#define SMC_MSG_INITIALIZE		0x17
+-#define SMC_MSG_NOTIFICATION		0x18
+-#define SMC_MSG_RW_KEY			0x20
+-
+ #define SMC_DATA			GENMASK_ULL(63, 32)
+ #define SMC_WSIZE			GENMASK_ULL(31, 24)
+ #define SMC_SIZE			GENMASK_ULL(23, 16)
+@@ -44,24 +35,35 @@
+ 
+ #define SMC_TIMEOUT_MS		500
+ 
+-static const struct mfd_cell apple_smc_devs[] = {
+-	MFD_CELL_NAME("macsmc-input"),
+-	MFD_CELL_NAME("macsmc-power"),
+-	MFD_CELL_OF("macsmc-gpio", NULL, NULL, 0, 0, "apple,smc-gpio"),
+-	MFD_CELL_OF("macsmc-hwmon", NULL, NULL, 0, 0, "apple,smc-hwmon"),
+-	MFD_CELL_OF("macsmc-reboot", NULL, NULL, 0, 0, "apple,smc-reboot"),
+-	MFD_CELL_OF("macsmc-rtc", NULL, NULL, 0, 0, "apple,smc-rtc"),
++struct apple_smc_rtkit {
++	struct device *dev;
++
++	struct blocking_notifier_head event_handlers;
++
++	struct apple_rtkit *rtk;
++
++	struct completion init_done;
++	enum apple_smc_boot_stage boot_stage;
++
++	struct resource *sram;
++	void __iomem *sram_base;
++	struct apple_rtkit_shmem shmem;
++
++	unsigned int msg_id;
++
++	bool atomic_mode;
++	bool atomic_pending;
++	struct completion cmd_done;
++	u64 cmd_ret;
+ };
+ 
+-static int apple_smc_cmd_locked(struct apple_smc *smc, u64 cmd, u64 arg,
++static int apple_smc_rtkit_cmd_locked(struct apple_smc_rtkit *smc, u64 cmd, u64 arg,
+ 				  u64 size, u64 wsize, u32 *ret_data)
+ {
+ 	u8 result;
+ 	int ret;
+ 	u64 msg;
+ 
+-	lockdep_assert_held(&smc->mutex);
+-
+ 	if (smc->boot_stage != APPLE_SMC_INITIALIZED)
+ 		return -EIO;
+ 	if (smc->atomic_mode)
+@@ -103,15 +105,7 @@ static int apple_smc_cmd_locked(struct apple_smc *smc, u64 cmd, u64 arg,
+ 	return FIELD_GET(SMC_SIZE, smc->cmd_ret);
+ }
+ 
+-static int apple_smc_cmd(struct apple_smc *smc, u64 cmd, u64 arg,
+-			 u64 size, u64 wsize, u32 *ret_data)
+-{
+-	guard(mutex)(&smc->mutex);
+-
+-	return apple_smc_cmd_locked(smc, cmd, arg, size, wsize, ret_data);
+-}
+-
+-static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
++static int apple_smc_rtkit_rw_locked(struct apple_smc_rtkit *smc, smc_key key,
+ 				const void *wbuf, size_t wsize,
+ 				void *rbuf, size_t rsize)
+ {
+@@ -120,8 +114,6 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
+ 	int ret;
+ 	u64 cmd;
+ 
+-	lockdep_assert_held(&smc->mutex);
+-
+ 	if (rsize > SMC_MAX_SIZE)
+ 		return -EINVAL;
+ 	if (wsize > SMC_MAX_SIZE)
+@@ -149,7 +141,7 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = apple_smc_cmd_locked(smc, cmd, key, smc_size, smc_wsize, &rdata);
++	ret = apple_smc_rtkit_cmd_locked(smc, cmd, key, smc_size, smc_wsize, &rdata);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -169,48 +161,42 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
+ 	return ret;
+ }
+ 
+-int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
++static int apple_smc_rtkit_read(void *cookie, smc_key key, void *buf, size_t size)
+ {
+-	guard(mutex)(&smc->mutex);
++	struct apple_smc_rtkit *smc = cookie;
+ 
+-	return apple_smc_rw_locked(smc, key, NULL, 0, buf, size);
++	return apple_smc_rtkit_rw_locked(smc, key, NULL, 0, buf, size);
+ }
+-EXPORT_SYMBOL(apple_smc_read);
+ 
+-int apple_smc_write(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
++static int apple_smc_rtkit_write(void *cookie, smc_key key, const void *buf, size_t size)
+ {
+-	guard(mutex)(&smc->mutex);
++	struct apple_smc_rtkit *smc = cookie;
+ 
+-	return apple_smc_rw_locked(smc, key, buf, size, NULL, 0);
++	return apple_smc_rtkit_rw_locked(smc, key, buf, size, NULL, 0);
+ }
+-EXPORT_SYMBOL(apple_smc_write);
+ 
+-int apple_smc_rw(struct apple_smc *smc, smc_key key, const void *wbuf, size_t wsize,
++static int apple_smc_rtkit_rw(void *cookie, smc_key key, const void *wbuf, size_t wsize,
+ 		 void *rbuf, size_t rsize)
+ {
+-	guard(mutex)(&smc->mutex);
++	struct apple_smc_rtkit *smc = cookie;
+ 
+-	return apple_smc_rw_locked(smc, key, wbuf, wsize, rbuf, rsize);
++	return apple_smc_rtkit_rw_locked(smc, key, wbuf, wsize, rbuf, rsize);
+ }
+-EXPORT_SYMBOL(apple_smc_rw);
+ 
+-int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
++static int apple_smc_rtkit_get_key_by_index(void *cookie, int index, smc_key *key)
+ {
+-	int ret;
++	struct apple_smc_rtkit *smc = cookie;
+ 
+-	ret = apple_smc_cmd(smc, SMC_MSG_GET_KEY_BY_INDEX, index, 0, 0, key);
+-
+-	*key = swab32(*key);
+-	return ret;
++	return apple_smc_rtkit_cmd_locked(smc, SMC_MSG_GET_KEY_BY_INDEX, index, 0, 0, key);
+ }
+-EXPORT_SYMBOL(apple_smc_get_key_by_index);
+ 
+-int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_key_info *info)
++static int apple_smc_rtkit_get_key_info(void *cookie, smc_key key, struct apple_smc_key_info *info)
+ {
++	struct apple_smc_rtkit *smc = cookie;
+ 	u8 key_info[6];
+ 	int ret;
+ 
+-	ret = apple_smc_cmd(smc, SMC_MSG_GET_KEY_INFO, key, 0, 0, NULL);
++	ret = apple_smc_rtkit_cmd_locked(smc, SMC_MSG_GET_KEY_INFO, key, 0, 0, NULL);
+ 	if (ret >= 0 && info) {
+ 		memcpy_fromio(key_info, smc->shmem.iomem, sizeof(key_info));
+ 		info->size = key_info[0];
+@@ -219,12 +205,9 @@ int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_
+ 	}
+ 	return ret;
+ }
+-EXPORT_SYMBOL(apple_smc_get_key_info);
+ 
+-int apple_smc_enter_atomic(struct apple_smc *smc)
++static int apple_smc_rtkit_enter_atomic(void *cookie)
+ {
+-	guard(mutex)(&smc->mutex);
+-
+ 	/*
+ 	 * Disable notifications since this is called before shutdown and no
+ 	 * notification handler will be able to handle the notification
+@@ -233,19 +216,19 @@ int apple_smc_enter_atomic(struct apple_smc *smc)
+ 	 * We can't use apple_smc_write_flag here since that would try to lock
+ 	 * smc->mutex again.
+ 	 */
++	struct apple_smc_rtkit *smc = cookie;
+ 	const u8 flag = 0;
+ 
+-	apple_smc_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
++	apple_smc_rtkit_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
+ 
+ 	smc->atomic_mode = true;
+ 
+ 	return 0;
+ }
+-EXPORT_SYMBOL(apple_smc_enter_atomic);
+ 
+-int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
++static int apple_smc_rtkit_write_atomic(void *cookie, smc_key key, const void *buf, size_t size)
+ {
+-	guard(spinlock_irqsave)(&smc->lock);
++	struct apple_smc_rtkit *smc = cookie;
+ 	u8 result;
+ 	int ret;
+ 	u64 msg;
+@@ -293,11 +276,28 @@ int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf,
+ 
+ 	return FIELD_GET(SMC_SIZE, smc->cmd_ret);
+ }
+-EXPORT_SYMBOL(apple_smc_write_atomic);
++
++static void apple_smc_rtkit_disable_notifications(void *cookie)
++{
++	const u8 flag = 0;
++
++	apple_smc_rtkit_write(cookie, SMC_KEY(NTAP), &flag, sizeof(flag));
++}
++
++static const struct apple_smc_backend_ops apple_smc_rtkit_backend_ops = {
++	.read = apple_smc_rtkit_read,
++	.write = apple_smc_rtkit_write,
++	.enter_atomic = apple_smc_rtkit_enter_atomic,
++	.write_atomic = apple_smc_rtkit_write_atomic,
++	.rw = apple_smc_rtkit_rw,
++	.get_key_by_index = apple_smc_rtkit_get_key_by_index,
++	.get_key_info = apple_smc_rtkit_get_key_info,
++	.disable_notifications = apple_smc_rtkit_disable_notifications,
++};
+ 
+ static void apple_smc_rtkit_crashed(void *cookie, const void *bfr, size_t bfr_len)
+ {
+-	struct apple_smc *smc = cookie;
++	struct apple_smc_rtkit *smc = cookie;
+ 
+ 	smc->boot_stage = APPLE_SMC_ERROR_CRASHED;
+ 	dev_err(smc->dev, "SMC crashed! Your system will reboot in a few seconds...\n");
+@@ -305,7 +305,7 @@ static void apple_smc_rtkit_crashed(void *cookie, const void *bfr, size_t bfr_le
+ 
+ static int apple_smc_rtkit_shmem_setup(void *cookie, struct apple_rtkit_shmem *bfr)
+ {
+-	struct apple_smc *smc = cookie;
++	struct apple_smc_rtkit *smc = cookie;
+ 	size_t bfr_end;
+ 
+ 	if (!bfr->iova) {
+@@ -332,7 +332,7 @@ static int apple_smc_rtkit_shmem_setup(void *cookie, struct apple_rtkit_shmem *b
+ 
+ static bool apple_smc_rtkit_recv_early(void *cookie, u8 endpoint, u64 message)
+ {
+-	struct apple_smc *smc = cookie;
++	struct apple_smc_rtkit *smc = cookie;
+ 
+ 	if (endpoint != SMC_ENDPOINT) {
+ 		dev_warn(smc->dev, "Received message for unknown endpoint 0x%x\n", endpoint);
+@@ -368,7 +368,7 @@ static bool apple_smc_rtkit_recv_early(void *cookie, u8 endpoint, u64 message)
+ 
+ static void apple_smc_rtkit_recv(void *cookie, u8 endpoint, u64 message)
+ {
+-	struct apple_smc *smc = cookie;
++	struct apple_smc_rtkit *smc = cookie;
+ 
+ 	if (endpoint != SMC_ENDPOINT) {
+ 		dev_warn(smc->dev, "Received message for unknown endpoint 0x%x\n", endpoint);
+@@ -392,32 +392,24 @@ static const struct apple_rtkit_ops apple_smc_rtkit_ops = {
+ 
+ static void apple_smc_rtkit_shutdown(void *data)
+ {
+-	struct apple_smc *smc = data;
++	struct apple_smc_rtkit *smc = data;
+ 
+ 	/* Shut down SMC firmware, if it's not completely wedged */
+ 	if (apple_rtkit_is_running(smc->rtk))
+ 		apple_rtkit_quiesce(smc->rtk);
+ }
+ 
+-static void apple_smc_disable_notifications(void *data)
+-{
+-	struct apple_smc *smc = data;
+-
+-	apple_smc_write_flag(smc, SMC_KEY(NTAP), false);
+-}
+-
+-static int apple_smc_probe(struct platform_device *pdev)
++static int apple_smc_rtkit_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+-	struct apple_smc *smc;
+-	__be32 count;
++	struct apple_smc_rtkit *smc;
++	const u8 flag = 1;
+ 	int ret;
+ 
+ 	smc = devm_kzalloc(dev, sizeof(*smc), GFP_KERNEL);
+ 	if (!smc)
+ 		return -ENOMEM;
+ 
+-	mutex_init(&smc->mutex);
+ 	smc->dev = &pdev->dev;
+ 	smc->sram_base = devm_platform_get_and_ioremap_resource(pdev, 1, &smc->sram);
+ 	if (IS_ERR(smc->sram_base))
+@@ -458,49 +450,32 @@ static int apple_smc_probe(struct platform_device *pdev)
+ 		return -EIO;
+ 	}
+ 
+-	dev_set_drvdata(&pdev->dev, smc);
+ 	BLOCKING_INIT_NOTIFIER_HEAD(&smc->event_handlers);
+ 
+-	ret = apple_smc_read(smc, SMC_KEY(#KEY), &count, sizeof(count));
+-	if (ret >= 0 && ret != sizeof(count))
+-		ret = -EINVAL;
+-	if (ret < 0)
+-		return dev_err_probe(smc->dev, ret, "Failed to get key count");
+-	smc->key_count = be32_to_cpu(count);
+-
+ 	/* Enable notifications */
+-	apple_smc_write_flag(smc, SMC_KEY(NTAP), true);
+-	ret = devm_add_action_or_reset(dev, apple_smc_disable_notifications, smc);
+-	if (ret)
+-		return ret;
++	apple_smc_rtkit_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
+ 
+-	ret = devm_mfd_add_devices(smc->dev, PLATFORM_DEVID_NONE,
+-				   apple_smc_devs, ARRAY_SIZE(apple_smc_devs),
+-				   NULL, 0, NULL);
+-	if (ret)
+-		return dev_err_probe(smc->dev, ret, "Failed to register sub-devices");
+-
+-
+-	return 0;
++	return apple_smc_probe(dev, &apple_smc_rtkit_backend_ops, smc,
++			&smc->event_handlers, false);
+ }
+ 
+-static const struct of_device_id apple_smc_of_match[] = {
++static const struct of_device_id apple_smc_rtkit_of_match[] = {
+ 	{ .compatible = "apple,t8103-smc" },
+ 	{ .compatible = "apple,smc" },
+ 	{},
+ };
+-MODULE_DEVICE_TABLE(of, apple_smc_of_match);
++MODULE_DEVICE_TABLE(of, apple_smc_rtkit_of_match);
+ 
+-static struct platform_driver apple_smc_driver = {
++static struct platform_driver apple_smc_rtkit_driver = {
+ 	.driver = {
+-		.name = "macsmc",
+-		.of_match_table = apple_smc_of_match,
++		.name = "macsmc-rtkit",
++		.of_match_table = apple_smc_rtkit_of_match,
+ 	},
+-	.probe = apple_smc_probe,
++	.probe = apple_smc_rtkit_probe,
+ };
+-module_platform_driver(apple_smc_driver);
++module_platform_driver(apple_smc_rtkit_driver);
+ 
+ MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
+ MODULE_AUTHOR("Sven Peter <sven@kernel.org>");
+ MODULE_LICENSE("Dual MIT/GPL");
+-MODULE_DESCRIPTION("Apple SMC driver");
++MODULE_DESCRIPTION("Apple SMC RTKIT Backend driver");
+diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
+index cc09ecce0..cdd040f0c 100644
+--- a/include/linux/mfd/macsmc.h
++++ b/include/linux/mfd/macsmc.h
+@@ -47,6 +47,25 @@ typedef u32 smc_key;
+ #define APPLE_SMC_WRITABLE BIT(6)
+ #define APPLE_SMC_FUNCTION BIT(4)
+ 
++#define SMC_MSG_READ_KEY                0x10
++#define SMC_MSG_WRITE_KEY               0x11
++#define SMC_MSG_GET_KEY_BY_INDEX        0x12
++#define SMC_MSG_GET_KEY_INFO            0x13
++#define SMC_MSG_INITIALIZE              0x17
++#define SMC_MSG_NOTIFICATION            0x18
++#define SMC_MSG_RW_KEY                  0x20
++
++#define SMC_INT_SHUTDOWN                0x40
++#define SMC_INT_BRIDGEOS_CRASH          0x41
++#define SMC_INT_ALS_CHANGE              0x2A
++#define SMC_INT_CMD_DONE                0x4B
++#define SMC_INT_THERMAL_LEVEL           0x54
++#define SMC_INT_PLATFORM_FUNCTION       0x55
++#define SMC_INT_SMS_DROP                0x60
++#define SMC_INT_SMS_ORIENTATION 0x69
++#define SMC_INT_SMS_SHOCK               0x6F
++#define SMC_INT_PLIMIT_CHANGED          0x80
++
+ /**
+  * struct apple_smc_key_info - Information for a SMC key as returned by SMC
+  * @type_code: FourCC code indicating the type for this key.
+@@ -80,24 +99,41 @@ enum apple_smc_boot_stage {
+ 	APPLE_SMC_ERROR_CRASHED
+ };
+ 
++/**
++ * struct apple_smc_backend_ops - SMC backend interface
++ * @read: Read SMC key data
++ * @write: Write SMC key data
++ * @enter_atomic: Enter atomic access mode
++ * @write_atomic: Atomic write to SMC key
++ * @rw: Combined write/read transaction
++ * @get_key_by_index: Resolve key by index
++ * @get_key_info: Get metadata for key
++ * @disable_notifications: Disable notfications on removal
++ */
++struct apple_smc_backend_ops {
++	int (*read)(void *cookie, smc_key key, void *buf, size_t size);
++	int (*write)(void *cookie, smc_key key, const void *buf, size_t size);
++	int (*enter_atomic)(void *cookie);
++	int (*write_atomic)(void *cookie, smc_key key, const void *buf, size_t size);
++	int (*rw)(void *cookie, smc_key key, const void *wbuf, size_t wsize,
++		  void *rbuf, size_t rsize);
++	int (*get_key_by_index)(void *cookie, int index, smc_key *key);
++	int (*get_key_info)(void *cookie, smc_key key,
++			    struct apple_smc_key_info *info);
++	void (*disable_notifications)(void *cookie);
++};
++
++
+ /**
+  * struct apple_smc
+  * @dev: Underlying device struct for the physical backend device
+  * @key_count: Number of available SMC keys
+  * @first_key: First valid SMC key
+  * @last_key: Last valid SMC key
+- * @event_handlers: Notifier call chain for events received from SMC
+- * @rtk: Pointer to Apple RTKit instance
+- * @init_done: Completion for initialization
+- * @boot_stage: Current boot stage of SMC
+- * @sram: Pointer to SRAM resource
+- * @sram_base: SRAM base address
+- * @shmem: RTKit shared memory structure for SRAM
+- * @msg_id: Current message id for commands, will be incremented for each command
+- * @atomic_mode: Flag set when atomic mode is entered
+- * @atomic_pending: Flag indicating pending atomic command
+- * @cmd_done: Completion for command execution in non-atomic mode
+- * @cmd_ret: Return value from SMC for last command
++ * @event_handlers: Pointer to Notifier call chain from the backend
++ * @be: Backend operations for SMC access
++ * @be_cookie: Backend context passed to ops callbacks
++ * @is_acpi: Is the backend ACPI based
+  * @mutex: Mutex for non-atomic mode
+  * @lock: Spinlock for atomic mode
+  */
+@@ -108,23 +144,11 @@ struct apple_smc {
+ 	smc_key first_key;
+ 	smc_key last_key;
+ 
+-	struct blocking_notifier_head event_handlers;
+-
+-	struct apple_rtkit *rtk;
++	struct blocking_notifier_head *event_handlers;
++	const struct apple_smc_backend_ops *be;
++	void *be_cookie;
+ 
+-	struct completion init_done;
+-	enum apple_smc_boot_stage boot_stage;
+-
+-	struct resource *sram;
+-	void __iomem *sram_base;
+-	struct apple_rtkit_shmem shmem;
+-
+-	unsigned int msg_id;
+-
+-	bool atomic_mode;
+-	bool atomic_pending;
+-	struct completion cmd_done;
+-	u64 cmd_ret;
++	bool is_acpi;
+ 
+ 	struct mutex mutex;
+ 	spinlock_t lock;
+@@ -225,6 +249,18 @@ static inline bool apple_smc_key_exists(struct apple_smc *smc, smc_key key)
+ 	return apple_smc_get_key_info(smc, key, NULL) >= 0;
+ }
+ 
++/**
++ * apple_smc_probe - Initialize Apple SMC device
++ * @dev: Device for the SMC instance
++ * @ops: Backend operations for SMC access
++ * @cookie: Opaque backend context
++ * @event_handlers: Pointer to Notifier call chain from backend
++ * @is_acpi: Is the backend ACPI based.
++ * Return: Zero on success, negative errno on error
++ */
++int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
++		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi);
++
+ #define APPLE_SMC_TYPE_OPS(type) \
+ 	static inline int apple_smc_read_##type(struct apple_smc *smc, smc_key key, type *p) \
+ 	{ \
+-- 
+2.55.0
 
