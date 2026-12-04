@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426013;
-	b=0zLnFdJSk3rOB9cngWoPuxHq298yoOQEXK6osAZB3UA6d78Y7th47bXoaY7NoICxkWj7
-	 xSDFa0Lj10kOWoPnj1YvbJNPCVoLAf8Uf6G/3b9JStRNFl8PGsYhAWYrnsyoVCWxoldq2
-	 f1QP8f0mBFph2scLHwwcMWXhhdCSt0CW/45sJToE3wtdYf/swOXsrrdw33N5OsXFT3HgT
-	 6iuqilpoCNqE3xvA9BaUnQkR3E2mVuSBGszF/E0Sr4jsKXaaxOcxUwq6YUcvzyenMgojM
-	 cDO2uRNshnIM/UirjmKhRObqtEid4yGnfDKpEHyMzLG/RrB0DVqbzhZDkM2SVyrlRxA==
+	t=1796426043;
+	b=K3LN3Zq0EfFlhkRgSlKgpTzBL4zCJ/to9XrzwFFjs3x2ZUIMds8IN8jPxF3/U9DAvU9U
+	 CiNV5PcElX2SYc1lGzwUVZpz4HwbV77vnBbeWwgaBKvBGQlwklWiKpIaENwxQuG6aMd3Y
+	 NbZmoxOTJ0986Q8Zgj12XHjtNvmjf4ocgLQlvfrl5ZVcukhawK5WOdx4FPyf2gWv6craB
+	 XfkoYJvo++MO4c34M8Sdm1Yf9ZjVpYaDchTLsIQ2+Y2z7CSY6I1fl2m8Iu5M/K+/sWbAR
+	 t7Y1Kr4CSKRxYBawbRfly86ReNXvZZFf2BU7oD6Yc5iuMQ/Qlyln5Fp0bHSmClv7FOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426043;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bRAqNxF7H+ym+4gIonx65Bmt/wJ8borLUfOz8Id3Up4=;
-	b=gU+GqyqwpPlS5wJjOiaeEMMDrD7uzX3nbq5aCgznF8v8YkbT3wDxfpCSJNBOKYGHZa3L
-	 fQ1zXOXDA4dTYAoxy+btouPNTzze+7RYQc7kEo6bKTVdGG8dizHQQVm3gGFkssV6pLtHl
-	 2YxlCAMHSD+zMH2xLGd49Vmob64/8s3G1+71A7ili5qrDD2RMBpe+JOweKJjqVJywz0VO
-	 kn9Ldkg7UJrU/vKBSm5IjGeDw3BIG7FU5WEPUr/WsCE4XdgUZM8n9Slo+lY17oTrv/h+1
-	 VSQlQ6bjGdmHQipN4GcsY4/vcmIrqLS3rwfkbYqMtbaivgTzbqY61BvNwOVc5yAHJpA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
+	b=xC8Z0rKTuPpySSytH7eewp5IKXYcGlETbiieo1y0z2FUZfUhKpmsEzaWF06/oVyi211v
+	 wLpyVUWXXC0pKjBj8gbavlgko1N5EhFm8QwVhotWov/w72Yg0xawzPvcIkAPGW6EvWFul
+	 7M3+trtOm+oy4+wk7ftA7IC7QilQbxovxe3kbH/S58gzQ9dpuNErjapMjKYy8/2kbKZue
+	 eGbO8XWj9rEZWAIzmXUgqMVIgcHwVICHk3dl+bu5Nz/WlkjQK+xUOAkt51w+jH8p3obq+
+	 qLcgTfzor5+oWXrhVjOmhCEmlvYCKugjxuPljL0VwYbfp8DaJg5ZgBNOJ3QWysJM/RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jq3RB1eM;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=none header.from=wkennington.com;
+	spf=none smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=anxGV1vx;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1748606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1748606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524A1606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524A1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jq3RB1eM
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so14372165e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:13:32 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=anxGV1vx
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so733030a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:14:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796426011; x=1797030811; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bRAqNxF7H+ym+4gIonx65Bmt/wJ8borLUfOz8Id3Up4=;
-        b=jq3RB1eMA31NWS4amFDxYvoUN2aBKvQ/YhrrBxC2kFigQFHsVg0dexRDxM/9T/WnBH
-         g+nlhvax/N1Ihe1DwGSjTcfNU5wT/9AhEIodusxVIrKd7s2Zmsjbef7dGZXyVcoAAlD7
-         2CGEyFgfDJdlfzxg6QrConbNloQzaPRIe+ENZMzlw+fbb44Ou3c3Gvyl0JTDB7oj3CPw
-         mhf/EO+lyhWo+1chtJ2wDKeW4iw0D4Am2MIdR58v2w6gi/JU3D/Q0MTRWyWOmUm8qHQW
-         m2mWlqePG2LIQEEN3bc7K+kSvlXZ6malp1DgyiG2Ionv4b2AXwwJ1wnVNhqbNH3Q2LgK
-         rUpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426011; x=1797030811;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796426041; x=1797030841; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bRAqNxF7H+ym+4gIonx65Bmt/wJ8borLUfOz8Id3Up4=;
-        b=y0NoiJ3eAOGDAk7AawC3kyDPzroNJJR4uubgrMJ8UkeTeKTZ/pjzCfU6Xm2sgw84ch
-         LsuduhbDyWW/NRU3O069USErqLsXXTvq2Li92cyy6T5mT2Oq5fD2lrEaT/CVwuWIkjmb
-         KEvEVJucgXyX2LFvJu66e7YKk3Pmdde4LxDMUjRGxBVZd7x0uRwXns3GXhcLXTBHNd8l
-         dTSV7f7KawhU1zUoE5tY0vDJQdHfxDL6FEhiOsUrMLvW4Jg6iyyLcVThqknjDm3e2r6C
-         PLU4Ba5kdkRM455h3KgcVAmYeQKXuEswCO660UTfVLZC85yLJneXtZMhCc9DWj5ETNok
-         B2Bg==
-X-Gm-Message-State: APuU4Z9LbdQqveaGSy41QaDCb0xNURvTsQqM07CbUDbod2jZAQrxfhy0
-	Qj0Hlp1Sy8sNbMIrggSDE+YuQE9rhXtRqP6XSM+kZAu+vYOBzUb+l6V2
-X-Gm-Gg: AZFdTZffk/W4r6+rJ24jV7rnAXHfk1BxdPZZJQdPVueyAL9RI7R9RxP1p6VNDwehHSc
-	BkY2dENIw/4NE73wvpxQm5YtFxk4uNh34wgbeYAJcqmiZ8q/xJN0cP9B4qLlJsb6DQUGMJ3pjhN
-	RDzEH5SDzODLEFnr45AZwUUlXYLDyJRTWFKQbdAWjqQM5Qk6dEwQiXkVMam2j1nkyydJNC21TEd
-	mopZg5LjcB2CdInsXl8ZQe3bOiON33Q31I8n2v2rzuDzwOCMXOrMJMOp+4Kac4YUJuifjDryUbI
-	Ytbks7qaX8tWVKkeHtXEjyi0Gaef1JfWk0BwPdr3ywNHnscNn40wA12DBtB++pi8mgz8itpySTN
-	QRCA3RlvEnnf18zvq3yMZyOrVL5Q3ZVH0rD9+tkXCCojSwgR0CAxBZHr5g+jb4irPYBEA8LuRrO
-	9iz8fEZjrDHXVvy9SxC9EyonWpU6SDcqkAI78cXe/JTRrkuoT/jkqP0QelIhG4vMJ8ezrECPSQs
-	hMYPVwJkpNn5aDJXrnDQjeF+Xe5QPp5KDFTKXkweAHJgEU/+z6Rjvzr8IpYtJ0MuNn/KSEkUojT
-	02nwyl20ioG9dFdETS2XvuR7eeD49uSfEf1a9yr3yKtnf1imiLcTERC5DXsQ1Vn/ES/XynGT75o
-	T9csphHTofivGHwHutR20s2Qady6aV67d3B2utMk=
-X-Received: by 2002:a05:600c:8b86:b0:4bb:b7a7:8377 with SMTP id 5b1f17b1804b1-4bbeb8df0dcmr58877365e9.32.1796426010992;
-        Fri, 04 Dec 2026 15:13:30 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm187638245e9.10.2026.12.04.15.13.29
+        bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
+        b=anxGV1vxt4Sc3cabM5U9HChXRnZdSI4bo4ArTGRgdYh73sABdKjs4PxHnb5QrXQcaN
+         ewWMCcQOaDs6eWxDFRrpmxznH+vihMWuEpO2nhkA/yeyrfQuwAh6hxu1t97n//fzywo5
+         f2XwBJ95tZSiCD/EQ3maOS0HkQwKj1qWrhw61/tqkQMBAztB+CVYJQQ6KScufUUMj7Ry
+         GrXbFogupEbgI/an6JydSNpK0KU35Q5CZSv6oQuAKVn1qOj4bly2Cv2HLLInwgJWQ6T2
+         dtvaFX1S//mojSLpg+5SMGHqdLLbQTmUrFAKljBvdjlNxo7PotU8m0ajCjkaqVlC6FP/
+         LKow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796426041; x=1797030841;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
+        b=VNtLRxI8OmpkI2Lg4zYwUzt3D3PfYYV9sThC/GUSRN0HLJ43ZZrpPddeLlqkOZUJn2
+         WQiOpZWgGufVzmjLBb2YiKEZwxbyWyW18ivKRDZqM6FFgyMTHHEMU5HSNnmwPvj8RbZ1
+         WgCQ7P0e9qqCV2ALn+zbSTYHzcjvNhk4D3flpiI5mck+RVKDHsYfJHTKta2djsuBGkj0
+         UHgs0xEZ0OpuhgKio16iJeA/n/d9qgIJm5WLtb/9ZNozxSIsDgFv4ztXHkcU9oYKX9s7
+         XcyoyEbNeqg0FKzDeCRwS9uqljGuCqlapRA4XIUBGzk3IqLrfYAQqLHzyOoFjsz3/Mkb
+         FnFw==
+X-Forwarded-Encrypted: i=1; AL+hErEG6v/bhHVIOjEFkkdSUxnVAZaoWt1kMp+p9d/IKkSwby9N2MTWskA9C1P1Q5KilFswLSRk7hGOSaQDxas=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjxE9jHsudgtLU8m9PFxVnDIgief3m8djkZIHswnDkynNaxnZL
+	s2NcgsTpRe5dg03srUlFF+gxPGPffFbYVDgVM2rJitN89J6Fi46v8opEa4Q91ciIcVI=
+X-Gm-Gg: AZFdTZcSAdDVNmMQf4Kb5E/i0mL/o1mEcHWmSSMbeNWAzoq2iD3pO83y28gJt4kif9q
+	Ntef/HEY9VzVtqWjfIPUzC9tp387ABMcepXrPbU3jvXpy037Suky566cVFYBgVRUObBYDS6waUH
+	KxkrR8tGPcZUfwlw950L1aaHtJqPfNRCMq+3O11tDbf69dzN8e7U0YF9K7S4LzMt7a5kvpzUYPf
+	KvVoF+oP4LWdaG+w1lVdzLNSNrBToEzhBtRYqOlXkRyjWwSjZM+MluCZfiVi+cG2V0TJazz47Kj
+	iMOUeF93OWBO9Hdg2qO2c72EDVkSKnuuy4YJyXo9OK4PjMvNMKHEKg/wc1sO+Pn7AQxuwqaNMtX
+	sqgN0ri8cGhsHGTVMKBprotK9ky0yExCIjsBV1aadf8F5FUT+fLv6jfG8iKHHGMZKNzzlbe0z04
+	Bp/64FmW15sa3poydoj9lmsx+go+IdN3Tdt1SXChlQOTQFA94xpGgjfazw+Gbpf4THLfkt4stTc
+	ADXpKe1ol1m9YvTqJNKWFGnKGXOX7OaZXQUnMCNlmwsAoFXKHldZrKNW+0MulLqW5SsOyJ5pR2Z
+	sqZQO8Rfk5j65xSsNMzS9glhoDAonE1KQcGFDDe8j85ilVRK4KKXke7g3RW+z+GTpEOUMJUD440
+	kDdfIuoAhiqHtwg==
+X-Received: by 2002:a17:90b:5488:b0:3b1:64d3:f308 with SMTP id 98e67ed59e1d1-3b5e0626213mr3313446a91.43.1796426041271;
+        Fri, 04 Dec 2026 15:14:01 -0800 (PST)
+Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm5872158a91.9.2026.12.04.15.14.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:13:30 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	siqueira@igalia.com,
-	alexander.deucher@amd.com,
-	christian.koenig@amd.com,
-	airlied@gmail.com,
-	simona@ffwll.ch
-Cc: linux-kernel@vger.kernel.org,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] drm/amd/display: cleanup dead link_hwss_hpo_frl.c
-Date: Fri,  4 Dec 2026 23:13:27 +0000
-Message-ID: <20261204231327.2982965-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Fri, 04 Dec 2026 15:14:00 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Tomer Maimon <tmaimon77@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] ARM: npcm: Add CPU hotplug callbacks for kexec support
+Date: Fri,  4 Dec 2026 23:13:58 +0000
+Message-ID: <20261204231358.3790643-1-william@wkennington.com>
+In-Reply-To: <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
+References: <20261128095254.358131-1-william@wkennington.com> <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,97 +107,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The link_hwss_hpo_frl.c file in drivers/gpu/drm/amd/display/dc/link/ has
-always been dead code, since it was created with:
-commit fd2492667680 ("drm/amd/display: move link_hwss to link folder and
-break down to files").
+On Thu, Dec 03, 2026 at 08:17:31PM +0200, Tomer Maimon wrote:
+> Hi William,
+>
+> Sorry for the late reply, and thanks for updating the patch.
+> What workflow are you looking to enable with kexec on NPCM7xx? It
+> would help to understand where a normal reboot isn't sufficient.
 
-Commit bc33f5e5f05b ("drm/amd/display: create accessories, hwss and
-protocols sub folders in link") deleted the header link_hwss_hpo_frl.h but
-seemed to miss this link_hwss_hpo_frl.c file, when creating hwss/. 
+The primary use case is kdump. Even for crash dumps, kexec -p goes
+through machine_kexec_prepare(), which fails with -EINVAL on SMP ARM
+platforms that do not implement CPU hotplug callbacks. A normal reboot
+loses the crashed kernel's memory state instead of letting a crash
+kernel boot and save a vmcore.
 
-Later, commit cbb8e2044b9e ("drm/amd/display: Add DC link support for
-FRL") created a copy of link_hwss_hpo_frl.c in hwss/ which is not dead.
+We don't need regular kexec over a normal reboot in production; kdump is
+the real motivation. Rather than resending the old v2 WFI stub (which
+leaves CPU1 stuck in kernel text and breaks CPU hotplug and full kexec),
+it turned out to be straightforward to hand CPU1 back to the boot ROM
+and make full kexec and CPU hotplug work properly.
 
-drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c is not referenced
-by any Makefile, and is not included as a header.
+> Have you tested repeated CPU1 offline/online cycles and a kexec into a
+> second kernel that successfully brings CPU1 online?
 
-Let's clean up this dead code.
+Yes, I tested this v3 patch on an NPCM730 board running Linux 7.3.6:
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
- .../amd/display/dc/link/link_hwss_hpo_frl.c   | 62 -------------------
- 1 file changed, 62 deletions(-)
- delete mode 100644 drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
+- CPU1 offline/online: 20 cycles before kexec and 50 cycles after kexec,
+  with 0 failures. On each offline, SCRPAD transitioned to the boot ROM
+  parking address (0xffff0218) and CPU1 came back online cleanly. (An
+  earlier revision of the ROM-parking path also passed 200 cycles under
+  load.)
+- SMP kexec: loaded the same 7.3.6 kernel with live /sys/firmware/fdt
+  and initrd via kexec -l and ran kexec -e. The second kernel booted
+  cleanly with both CPUs online ("smp: Brought up 1 node, 2 CPUs") and
+  then passed the 50 post-kexec CPU1 hotplug cycles.
+- kdump: loaded a crash kernel with kexec -p, triggered a panic via
+  sysrq, and captured a vmcore cleanly.
 
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c b/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
-deleted file mode 100644
-index 4b5eccd994c4..000000000000
---- a/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
-+++ /dev/null
-@@ -1,62 +0,0 @@
--/*
-- * Copyright 2022 Advanced Micro Devices, Inc.
-- *
-- * Permission is hereby granted, free of charge, to any person obtaining a
-- * copy of this software and associated documentation files (the "Software"),
-- * to deal in the Software without restriction, including without limitation
-- * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-- * and/or sell copies of the Software, and to permit persons to whom the
-- * Software is furnished to do so, subject to the following conditions:
-- *
-- * The above copyright notice and this permission notice shall be included in
-- * all copies or substantial portions of the Software.
-- *
-- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-- * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-- * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- * OTHER DEALINGS IN THE SOFTWARE.
-- *
-- * Authors: AMD
-- *
-- */
--#include "link_hwss_hpo_frl.h"
--#include "core_types.h"
--#include "virtual/virtual_link_hwss.h"
--
--static void setup_hpo_frl_stream_attribute(struct pipe_ctx *pipe_ctx)
--{
--	struct hpo_frl_stream_encoder *stream_enc = pipe_ctx->stream_res.hpo_frl_stream_enc;
--	struct dc_stream_state *stream = pipe_ctx->stream;
--	struct pipe_ctx *odm_pipe;
--	int odm_combine_num_segments = 1;
--
--	/* get number of ODM combine input segments */
--	for (odm_pipe = pipe_ctx->next_odm_pipe; odm_pipe; odm_pipe = odm_pipe->next_odm_pipe)
--		odm_combine_num_segments++;
--
--	stream_enc->funcs->hdmi_frl_set_stream_attribute(
--			stream_enc,
--			&stream->timing,
--			&stream->link->frl_link_settings.borrow_params,
--			odm_combine_num_segments);
--}
--
--static const struct link_hwss hpo_frl_link_hwss = {
--	.setup_stream_encoder = virtual_setup_stream_encoder,
--	.reset_stream_encoder = virtual_reset_stream_encoder,
--	.setup_stream_attribute = setup_hpo_frl_stream_attribute,
--};
--
--bool can_use_hpo_frl_link_hwss(const struct dc_link *link,
--		const struct link_resource *link_res)
--{
--	return link_res->hpo_frl_link_enc != NULL;
--}
--
--const struct link_hwss *get_hpo_frl_link_hwss(void)
--{
--	return &hpo_frl_link_hwss;
--}
--- 
-2.56.1
-
+Thanks,
+William
