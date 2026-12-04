@@ -1,147 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390707;
-	b=4cn106uYCXrNjZNVK3ef9cIHqhndewO77GOid96eT6b6iL6i5Sf0iDLPlqIXLvV09dSC
-	 Duhi7Oz/fUv7IfvoJqW1uhqp/p2EIR/NSvdkE1EF72eG+vBlYEMqlkoPxyTCrxqsNpSCU
-	 Du4d5WbA75tFUm97ToNRHBxLyHbqOowfndBfKfFpEsMTZuVZ5nzcvyA8YwdI7e5AqymLD
-	 +Dn5xy3RW5DTYam2LxcHBgRmF/bQMOlspj1Sh1SiP7/vBoO2yO80nNVufw/7wrijZ7Crs
-	 l5mREO7uFq3e8h35uYpoZXar3ANh4v3awniQCpGwQFYacR6F6pjrcaSUL5MC8pE1aMg==
+	t=1796390719;
+	b=vT8wMFwaBzhKk4WshKQt8zDq+XxlcG62CZoBckYuEXqEVJsWINAxlOb2ENAEGwioBaql
+	 G8yrCQmR7Ywera3KpGJ0DeItSfGm/XZm0R6ed4yMtcbDRJSIMQo+TII9btdIa7wyZesas
+	 4yiSXJLftofFUzuPZNgjlopcgWWh7HOcchiiT9FvrkIJG/9MCuILlenitVjDlh6oJ13mS
+	 K4RKGlc6VP1CAF0hA25hNe4e3fOG+NY9E849krTRg+T/xQfgI2qTIUmkuNTwEDkbAhGcj
+	 BoaCTx0qQW9rhG89ZiUHzKoWb72T5nbN1sFoNPsZfrlGMYCuQC6wj7GwchHx4fyGvKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
-	b=VmKp52bFvViVFhtZ/gpLQ4sVIh8zMReRm3HfQc642yuQrjqI0fjFsMC7O9V3cDQL6i3r
-	 L0pD24953idIxYORDC2o59RSS07m672Rxd0weo+ujMkpEogvgoJ3WvRPLuYgfF85rvP5n
-	 ixl5ykABvH1Da8bvi/jQ3I/TK3wyFP9n5DcAVI+6hSsuhyWkrnytG5unjaG3CXt/arKE9
-	 mQoSGYODuaHXC15GgtVJSP4VAW/hNX80DGqw6f23+oSRpzFl0RgaFP9Vg3mPUBAyzNn2F
-	 hH+q+0VCz/KOEKMbz493Qe7U0DH6cufo30Zy36UmLn5qDbbRyrv4Do3ceUW+BJ+O2Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390719;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=wei2AoAUF1xricii5h2E1De/UGaQ+qytmgUZDulgpfk=;
+	b=IlvilPmWvp/N735BkN3+ZHWQ+/R1MeXxCYKsFVPN87/bQdfmtyRybcVc9IewCbSWtl2X
+	 3P0QZ9/FImWp77AT/JfmIjsSiRND5r0LyKa0qxs79TymIPVg87JYUoTy9BXEJmiVTbcSd
+	 kl/2mTURAylksFRVxhbLot+PnK1hNyrISXvr2PgAW2c9Znl7DAQ70RiUKCGduTylvjVwO
+	 /947oNfVJt03XuJlNzWF62mcORT2XCnoFoRw6oR+KEkS336H7Ct+3ENRpm0a2edGPGob+
+	 kL4j0ks9AvOQYRwNxVh75inZdNCRMWz61wi5DjVLR383xuM8l0TL0/2ZxC4y83ogO/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QupLIuYN;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E0E9606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E0E9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QupLIuYN
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38692f62b22so1870375eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:25:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390706; x=1796995506; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
-        b=QupLIuYN6M+iw4b94Qip0luGhSfD4nPN5RnWO+r9p+JIJ8NCMjczxVJTOqIURspX2w
-         MM/HTFL/mZ1DyaaUtQPWzDX7+FQb0l1OpGqC5tqQHvEHRnnbJRhStuJXXGaw8fuFAX+9
-         bg+8DhD+MBp6YFCLx3h/rrrd95xunuYqocFXecxkkxk9GWVnVHJKjpJ6gOjK0G0Q1fBD
-         PA/Ls8u9m/gbjsP+imIqf+aUh9ajHxur97LpLqsGRZeE78ibS18xRLHvCh/w68JKDy5q
-         yO8g/pJ1M5RecBtXeW1iz/EHKX8ZEE2J/0FIukm/wNbi+ddYdrwMqfzzm3JrjY4CJYO7
-         EDAA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2101D606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2101D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86303784a96so971158a34.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:25:18 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390706; x=1796995506;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
-        b=OSJ2kB+LE4JLdNMU0ZomtnmLLuFRkpGBEOu2sHDLeAgY3/JJpr4kLOPaqhbr9q2/PC
-         ybTQP5p6u8EzhrfVrkjjwhua8BS+BOVYcnoiB46SC0JA1S8BeT//yvl4YUG7LctnkuD9
-         vnMXkWlj7K5T3wqUR06rQ8W9neDSd51UbqRT5CLptZ0fKhI3LJ9FxWKowFPIbU9NMGlk
-         NvD7jLg2+FaZPgJtpoJ14GxU9bvglwYc4FG3PWwQOuBS/zLxfw1T4pTqQR2wE3z6m2mf
-         V5/9MaLr1SHnic0sJZxA0hRWvjvewjDcim2qn+FGZQ0lVXN2/rCdasY4Wh52Xhg+xpxR
-         AlWw==
-X-Forwarded-Encrypted: i=1; AL+hErEeM2nssKKreLA/VNxVp94mVtlyH7iu6yxKPC3Fag5RYedDuw0qzlmXmhbfsrxHwDULibcOG2+Y6/meEcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnP4FucXLME2lEYF2VIAAgpY9s6dvuAZ4Ll4kb0Uj0p2NxDLvg
-	Nzg6aV7T0taybXTY4S7FyoDHGqfhWou5ci2TOqpDQsmviNNRlgLTl2U=
-X-Gm-Gg: AZFdTZca8yScwrBRS5vxDSP+aTMsIS+DI506uDn85dZ0+AVITTfez44UAVcdIziIAGY
-	QCtpUK7+eQ1Nia4S2QMmhzjfzXc7u4NtZXzPYhpkvP+OZCnM/uVOG9x/a8YbHPnGjNsIDkOJXT+
-	90MYd/dqKQgU66S9SkCOKDBQFSoe+odyhK97Z7du3rSFVicLQ7g/cIihohYNxzVL0FjaD9EMLeb
-	lBWVrdU16j2XgY353YRnqc7yU9ow9mFzhbWaI4UtXRrYNymXF//quGI/dKj0RGhRZyy0akxb4DB
-	IL5adeDJ1I7EmScGnQMcNNSaHc4sMC/bGSueBq7plhC4phTAGvdrLFjHx59iMjtQZMMdg85CKgP
-	+zqaR4H9CnOdSaGFuAOJ3dwwXq2KfpN+jc06B68+e3e06UZHn3DuXNACadqgohDqAmnQd6nnPDM
-	S397LU0SS+EH/gtATFjKIi5Fx/FiT+bEEClZrIXm8psSIyecp6c0Vy+4TDQBdKyUy/3qjXiEyYa
-	9B0EZAz4NCSKCTJtJlB1yECAlZSAoVJ97qgYrSgf4K2Mn3eBzE4XOBXobtbi3fuTKw6kWRjrEIS
-	6AaHGX0AkKr4tGNvUO4uH9SlGPpOxyDTryK+wDQJy9uekx83JEqYZGEFuVo2nw==
-X-Received: by 2002:a05:693c:880f:10b0:384:bc32:fe6b with SMTP id 5a478bee46e88-387521699aemr1999446eec.13.1796390705312;
-        Fri, 04 Dec 2026 05:25:05 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.24.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:25:04 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: 
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
-Date: Fri,  4 Dec 2026 08:12:54 -0500
-Message-ID: <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+        d=1e100.net; s=20260707; t=1796390718; x=1796995518;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wei2AoAUF1xricii5h2E1De/UGaQ+qytmgUZDulgpfk=;
+        b=SwvJ80o9ZPIe09VkplE0tLP7YWj3B2xfICFgYcmBYOI5hEHN+g9HADOJvAzd2TbaUw
+         NVHHESFr4chRadobanBdlqf9owf66L90GK6UkhQ3bAhHPJllLghDSCYKY+5PAm6fGrha
+         0esYPw9tZUCJGTejNan77P0Rbh/9BqU45BsD2cS6bJ+EpPpw19o1uxXjloqJ+wEu05np
+         i0qZ5FrX6++p8v2hXc3pJ3+2OJcImIRNn0ppI/LHqOLL5S03H8pBg/KYGvawz68AebrX
+         OqdkSQ5uwk85ZMOxVrFEtBHQLm5TRW4qchRNOc6ruiDFNtjo5aOffmkOtU+nsdVb11g1
+         9ZTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFC+9P0Qth3zUOzETG+SXicXyKZU6gqYrRxGnuZXqxy0g1CRBdD5lA9lxOiKcoCrR0+vmqxkpRh/DhY71s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lW884ylr3neJ9+B+vx8GQ5Mv7zYlVPHLEHzcmUknypTY0Kf7L
+	aTbGWRy70TsEx3wxXQPfntmQ5pKy1yp+I+6+YLbkgXkgjPZX3WDkpWloPQc7emG2D4W85QD1aeL
+	uleofINzNTx1izHPL6gCMRPgo2ruU46UEywmxH+LAlNx5JgOGgA3/PmNhC/U=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,415 +58,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:16a4:b0:71a:e7ba:8ae8 with SMTP id
+ 006d021491bc7-71bf1ad563bmr1542773eaf.1.1796390718197; Fri, 04 Dec 2026
+ 05:25:18 -0800 (PST)
+Date: Fri, 04 Dec 2026 05:25:18 -0800
+In-Reply-To: <axK_IVn7NOPkxesm@user>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b12bf3e.22b41460.29d412.0209.GAE@google.com>
+Subject: Re: [Intel-wired-lan] [syzbot] [intel-wired-lan?] UBSAN:
+ shift-out-of-bounds in e100_eeprom_load
+From: syzbot <syzbot+e0abb1d45ac291ebebeb@syzkaller.appspotmail.com>
+To: pavankumaryalagada@gmail.com
+Cc: pavankumaryalagada@gmail.com, syzkaller-bugs@googlegroups.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add a /dev/smc device so userspace can talk to the SMC
-directly. Some keys that need to be written aren't handled by
-any driver, or affect several drivers at once, so they
-can't be exposed cleanly through the kernel interfaces.
+> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 
-Keys already managed by kernel drivers can't be written this
-way, to avoid conflicts.
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
 
-Tested-by: Ihor Odainyi <pv4k@odayny.com>
-Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-Tested-by: Aditya Garg <aditya.garg@linux.dev>
-Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
----
- drivers/mfd/macsmc-core.c   | 140 ++++++++++++++++++++++++++++++++++++
- include/linux/mfd/macsmc.h  |  61 ++--------------
- include/uapi/linux/macsmc.h | 119 ++++++++++++++++++++++++++++++
- 3 files changed, 264 insertions(+), 56 deletions(-)
- create mode 100644 include/uapi/linux/macsmc.h
-
-diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-index bc4200f57..a53df6f6c 100644
---- a/drivers/mfd/macsmc-core.c
-+++ b/drivers/mfd/macsmc-core.c
-@@ -6,10 +6,13 @@
- 
- #include <linux/bitfield.h>
- #include <linux/device.h>
-+#include <linux/fs.h>
- #include <linux/mfd/core.h>
- #include <linux/mfd/macsmc.h>
-+#include <linux/miscdevice.h>
- #include <linux/mutex.h>
- #include <linux/spinlock.h>
-+#include <linux/uaccess.h>
- 
- static const struct mfd_cell apple_smc_rtkit_devs[] = {
- 	MFD_CELL_NAME("macsmc-input"),
-@@ -112,6 +115,129 @@ static void apple_smc_disable_notifications(void *data)
- 	smc->be->disable_notifications(smc->be_cookie);
- }
- 
-+static long apple_smc_fops_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
-+{
-+	struct apple_smc *smc = file->private_data;
-+	void __user *argp = (void __user *)arg;
-+	int ret;
-+
-+	switch (cmd) {
-+	case IOCTL_SMC_READ: {
-+		struct ioctl_smc_rw_payload payload;
-+		struct apple_smc_key_info info;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_info(smc, payload.key, &info);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (payload.size != info.size)
-+			return -EINVAL;
-+
-+		if (payload.size > 32 || !(info.flags & APPLE_SMC_READABLE))
-+			return -EINVAL;
-+
-+		ret = apple_smc_read(smc, payload.key, payload.buf, payload.size);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (copy_to_user(argp, &payload, sizeof(payload)))
-+			return -EFAULT;
-+		return 0;
-+	}
-+	case IOCTL_SMC_WRITE: {
-+		struct ioctl_smc_rw_payload payload;
-+		struct apple_smc_key_info info;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_info(smc, payload.key, &info);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (payload.size != info.size)
-+			return -EINVAL;
-+
-+		if (payload.size > 32)
-+			return -EINVAL;
-+
-+		switch (payload.key) {
-+		case __SMC_KEY('H', 'E', '0', 'N'):
-+		case __SMC_KEY('H', 'E', '2', 'N'):
-+		case __SMC_KEY('H', 'I', '0', 'N'):
-+		case __SMC_KEY('M', 'S', 'T', 'S'):
-+		case __SMC_KEY('M', 'S', 'P', 'C'):
-+		case __SMC_KEY('Q', 'E', 'N', 'A'):
-+			break;
-+		default:
-+			return -EPERM;
-+		}
-+
-+		ret = apple_smc_write(smc, payload.key, payload.buf, payload.size);
-+		if (ret < 0)
-+			return ret;
-+
-+		return 0;
-+	}
-+	case IOCTL_SMC_GET_KEY_INDEX: {
-+		struct ioctl_smc_index_payload payload;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_by_index(smc, payload.index, &payload.key);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (copy_to_user(argp, &payload, sizeof(payload)))
-+			return -EFAULT;
-+
-+		return 0;
-+	}
-+	case IOCTL_SMC_GET_KEY_INFO: {
-+		struct ioctl_smc_info_payload payload;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_info(smc, payload.key, &payload.info);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (copy_to_user(argp, &payload, sizeof(payload)))
-+			return -EFAULT;
-+
-+		return 0;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int apple_smc_fops_open(struct inode *inode, struct file *file)
-+{
-+	struct miscdevice *misc = file->private_data;
-+
-+	file->private_data = container_of(misc, struct apple_smc, miscdev);
-+	return 0;
-+}
-+
-+static const struct file_operations apple_smc_fops = {
-+	.owner		= THIS_MODULE,
-+	.open		= apple_smc_fops_open,
-+	.unlocked_ioctl	= apple_smc_fops_ioctl,
-+	.compat_ioctl	= compat_ptr_ioctl,
-+	.llseek		= noop_llseek,
-+};
-+
-+static void apple_smc_misc_unregister(void *data)
-+{
-+	misc_deregister(data);
-+}
-+
- int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
- 		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi)
- {
-@@ -150,6 +276,20 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
- 	if (ret)
- 		return ret;
- 
-+	smc->miscdev.minor = MISC_DYNAMIC_MINOR;
-+	smc->miscdev.name = "smc";
-+	smc->miscdev.fops = &apple_smc_fops;
-+	smc->miscdev.parent = dev;
-+	smc->miscdev.mode = 0600;
-+
-+	ret = misc_register(&smc->miscdev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, apple_smc_misc_unregister, &smc->miscdev);
-+	if (ret)
-+		return ret;
-+
- 	if (smc->is_acpi) {
- 		ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
- 			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
-diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
-index cdd040f0c..a09dc6396 100644
---- a/include/linux/mfd/macsmc.h
-+++ b/include/linux/mfd/macsmc.h
-@@ -8,44 +8,9 @@
- #ifndef _LINUX_MFD_MACSMC_H
- #define _LINUX_MFD_MACSMC_H
- 
-+#include <linux/miscdevice.h>
- #include <linux/soc/apple/rtkit.h>
--
--/**
-- * typedef smc_key - Alias for u32 to be used for SMC keys
-- *
-- * SMC keys are 32bit integers containing packed ASCII characters in natural
-- * integer order, i.e. 0xAABBCCDD, which represent the FourCC ABCD.
-- * The SMC driver is designed with this assumption and ensures the right
-- * endianness is used when these are stored to memory and sent to or received
-- * from the actual SMC firmware (which can be done in either shared memory or
-- * as 64bit mailbox message on Apple Silicon).
-- * Internally, SMC stores these keys in a table sorted lexicographically and
-- * allows resolving an index into this table to the corresponding SMC key.
-- * Thus, storing keys as u32 is very convenient as it allows to e.g. use
-- * normal comparison operators which directly map to the natural order used
-- * by SMC firmware.
-- *
-- * This simple type alias is introduced to allow easy recognition of SMC key
-- * variables and arguments.
-- */
--typedef u32 smc_key;
--
--/**
-- * SMC_KEY - Convert FourCC SMC keys in source code to smc_key
-- *
-- * This macro can be used to easily define FourCC SMC keys in source code
-- * and convert these to u32 / smc_key, e.g. SMC_KEY(NTAP) will expand to
-- * 0x4e544150.
-- *
-- * @s: FourCC SMC key to be converted
-- */
--#define SMC_KEY(s) (smc_key)(_SMC_KEY(#s))
--#define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
--#define __SMC_KEY(a, b, c, d) (((u32)(a) << 24) | ((u32)(b) << 16) | ((u32)(c) << 8) | ((u32)(d)))
--
--#define APPLE_SMC_READABLE BIT(7)
--#define APPLE_SMC_WRITABLE BIT(6)
--#define APPLE_SMC_FUNCTION BIT(4)
-+#include <uapi/linux/macsmc.h>
- 
- #define SMC_MSG_READ_KEY                0x10
- #define SMC_MSG_WRITE_KEY               0x11
-@@ -66,25 +31,6 @@ typedef u32 smc_key;
- #define SMC_INT_SMS_SHOCK               0x6F
- #define SMC_INT_PLIMIT_CHANGED          0x80
- 
--/**
-- * struct apple_smc_key_info - Information for a SMC key as returned by SMC
-- * @type_code: FourCC code indicating the type for this key.
-- *             Known types:
-- *              ch8*: ASCII string
-- *              flag: Boolean, 1 or 0
-- *              flt: 32-bit single-precision IEEE 754 float
-- *              hex: Binary data
-- *              ioft: 64bit Unsigned fixed-point intger (48.16)
-- *              {si,ui}{8,16,32,64}: Signed/Unsigned 8-/16-/32-/64-bit integer
-- * @size: Size of the buffer associated with this key
-- * @flags: Bitfield encoding flags (APPLE_SMC_{READABLE,WRITABLE,FUNCTION})
-- */
--struct apple_smc_key_info {
--	u32 type_code;
--	u8 size;
--	u8 flags;
--};
--
- /**
-  * enum apple_smc_boot_stage - SMC boot stage
-  * @APPLE_SMC_BOOTING: SMC is booting
-@@ -136,6 +82,7 @@ struct apple_smc_backend_ops {
-  * @is_acpi: Is the backend ACPI based
-  * @mutex: Mutex for non-atomic mode
-  * @lock: Spinlock for atomic mode
-+ * @miscdev: Misc Device struct for ioctl ops
-  */
- struct apple_smc {
- 	struct device *dev;
-@@ -152,6 +99,8 @@ struct apple_smc {
- 
- 	struct mutex mutex;
- 	spinlock_t lock;
-+
-+	struct miscdevice miscdev;
- };
- 
- /**
-diff --git a/include/uapi/linux/macsmc.h b/include/uapi/linux/macsmc.h
-new file mode 100644
-index 000000000..ef784539d
---- /dev/null
-+++ b/include/uapi/linux/macsmc.h
-@@ -0,0 +1,119 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT WITH Linux-syscall-note */
-+/*
-+ * Apple SMC Public Interface
-+ *
-+ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-+ */
-+
-+#ifndef _UAPI_MACSMC_H
-+#define _UAPI_MACSMC_H
-+
-+#include <linux/ioctl.h>
-+#include <linux/types.h>
-+
-+/**
-+ * typedef smc_key - Alias for u32 to be used for SMC keys
-+ *
-+ * SMC keys are 32bit integers containing packed ASCII characters in natural
-+ * integer order, i.e. 0xAABBCCDD, which represent the FourCC ABCD.
-+ * The SMC driver is designed with this assumption and ensures the right
-+ * endianness is used when these are stored to memory and sent to or received
-+ * from the actual SMC firmware (which can be done in either shared memory or
-+ * as 64bit mailbox message on Apple Silicon).
-+ * Internally, SMC stores these keys in a table sorted lexicographically and
-+ * allows resolving an index into this table to the corresponding SMC key.
-+ * Thus, storing keys as u32 is very convenient as it allows to e.g. use
-+ * normal comparison operators which directly map to the natural order used
-+ * by SMC firmware.
-+ *
-+ * This simple type alias is introduced to allow easy recognition of SMC key
-+ * variables and arguments.
-+ */
-+typedef __u32 smc_key;
-+
-+/**
-+ * SMC_KEY - Convert FourCC SMC keys in source code to smc_key
-+ *
-+ * This macro can be used to easily define FourCC SMC keys in source code
-+ * and convert these to u32 / smc_key, e.g. SMC_KEY(NTAP) will expand to
-+ * 0x4e544150.
-+ *
-+ * @s: FourCC SMC key to be converted
-+ */
-+#define SMC_KEY(s) ((smc_key)(_SMC_KEY(#s)))
-+#define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
-+#define __SMC_KEY(a, b, c, d) (((__u32)(a) << 24) | ((__u32)(b) << 16) | ((__u32)(c) << 8) | ((__u32)(d)))
-+
-+#define APPLE_SMC_READABLE		BIT(7)
-+#define APPLE_SMC_WRITABLE		BIT(6)
-+#define APPLE_SMC_FUNCTION		BIT(4)
-+#define APPLE_SMC_CONST		BIT(3)
-+#define APPLE_SMC_ATOMIC		BIT(2)
-+#define APPLE_SMC_PRIVATE_READ		BIT(1)
-+#define APPLE_SMC_PRIVATE_WRITE		BIT(0)
-+
-+/**
-+ * struct apple_smc_key_info - Information for a SMC key as returned by SMC
-+ * @type_code: FourCC code indicating the type for this key.
-+ *      Known types:
-+ *       ch8*: ASCII string
-+ *       flag: Boolean, 1 or 0
-+ *       flt: 32-bit single-precision IEEE 754 float
-+ *       hex: Binary data
-+ *       ioft: 64bit Unsigned fixed-point intger (48.16)
-+ *       {si,ui}{8,16,32,64}: Signed/Unsigned 8-/16-/32-/64-bit integer
-+ * @size: Size of the buffer associated with this key
-+ * @flags: Bitfield encoding flags (APPLE_SMC_{READABLE,WRITABLE,FUNCTION,
-+ *       CONST,ATOMIC,PRIVATE_READ,PRIVATE_WRITE})
-+ */
-+struct apple_smc_key_info {
-+	__u32 type_code;
-+	__u8 size;
-+	__u8 flags;
-+};
-+
-+/**
-+ * struct ioctl_smc_rw_payload - argument for IOCTL_SMC_READ and IOCTL_SMC_WRITE
-+ * @key: SMC key to access. Input.
-+ * @size: Size of the key's data in bytes. Input. It must match the size the
-+ *	SMC reports for @key (see IOCTL_SMC_GET_KEY_INFO) and cannot exceed
-+ *	the size of @buf.
-+ * @buf: Key data. For IOCTL_SMC_READ this is filled in by the kernel with the
-+ *	value read from @key. For IOCTL_SMC_WRITE it holds the value to write to
-+ *	@key.
-+ */
-+struct ioctl_smc_rw_payload {
-+	smc_key key;
-+	__u32 size;
-+	__u8 buf[32];
-+};
-+
-+/**
-+ * struct ioctl_smc_index_payload - argument for IOCTL_SMC_GET_KEY_INDEX
-+ * @index: Position in the SMC's key table. Input.
-+ * @key: Key stored at @index. Filled in by the kernel.
-+ *
-+ * Calling this with increasing @index values lists every key the SMC exposes.
-+ */
-+struct ioctl_smc_index_payload {
-+	__u16 index;
-+	smc_key key;
-+};
-+
-+/**
-+ * struct ioctl_smc_info_payload - argument for IOCTL_SMC_GET_KEY_INFO
-+ * @key: SMC key to look up. Input.
-+ * @info: Size, type code and flags of @key. Filled in by the kernel.
-+ */
-+struct ioctl_smc_info_payload {
-+	smc_key key;
-+	struct apple_smc_key_info info;
-+};
-+
-+#define APPLE_SMC_MAGIC 'S'
-+#define IOCTL_SMC_READ    _IOWR(APPLE_SMC_MAGIC, 1, struct ioctl_smc_rw_payload)
-+#define IOCTL_SMC_WRITE   _IOW(APPLE_SMC_MAGIC, 2, struct ioctl_smc_rw_payload)
-+#define IOCTL_SMC_GET_KEY_INDEX  _IOWR(APPLE_SMC_MAGIC, 3, struct ioctl_smc_index_payload)
-+#define IOCTL_SMC_GET_KEY_INFO   _IOWR(APPLE_SMC_MAGIC, 4, struct ioctl_smc_info_payload)
-+
-+#endif /* _UAPI_MACSMC_H */
--- 
-2.55.0
-
+>
+> diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
+> index 29960762e64a..1f7578fa402f 100644
+> --- a/drivers/net/ethernet/intel/e100.c
+> +++ b/drivers/net/ethernet/intel/e100.c
+> @@ -744,7 +744,14 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
+>  		 * complete address.  Use this to adjust addr_len. */
+>  		ctrl = ioread8(&nic->csr->eeprom_ctrl_lo);
+>  		if (!(ctrl & eedo) && i > 16) {
+> -			*addr_len -= (i - 16);
+> +			u16 len = i - 16;
+> +
+> +			if (len > *addr_len) {
+> +				*addr_len = 0;
+> +				break;
+> +			}
+> +
+> +			*addr_len -= len;
+>  			i = 17;
+>  		}
+>  
+> @@ -761,14 +768,33 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
+>  /* Load entire EEPROM image into driver cache and validate checksum */
+>  static int e100_eeprom_load(struct nic *nic)
+>  {
+> -	u16 addr, addr_len = 8, checksum = 0;
+> +	u16 addr, addr_len = 8, eeprom_addr_len, checksum = 0;
+>  
+>  	/* Try reading with an 8-bit addr len to discover actual addr len */
+>  	e100_eeprom_read(nic, &addr_len, 0);
+> -	nic->eeprom_wc = 1 << addr_len;
+> +
+> +	if (addr_len != 6 && addr_len != 8) {
+> +		netif_err(nic, probe, nic->netdev,
+> +			  "Invalid EEPROM address length %u\n", addr_len);
+> +		return -EIO;
+> +	}
+> +
+> +	eeprom_addr_len = addr_len;
+> +	nic->eeprom_wc = (u16)BIT(addr_len);
+>  
+>  	for (addr = 0; addr < nic->eeprom_wc; addr++) {
+> -		nic->eeprom[addr] = e100_eeprom_read(nic, &addr_len, addr);
+> +		__le16 data;
+> +
+> +		data = e100_eeprom_read(nic, &addr_len, addr);
+> +
+> +		if (addr_len != eeprom_addr_len) {
+> +			netif_err(nic, probe, nic->netdev,
+> +				  "Invalid EEPROM address length %u (expected %u)\n",
+> +				  addr_len, eeprom_addr_len);
+> +			return -EIO;
+> +		}
+> +
+> +		nic->eeprom[addr] = data;
+>  		if (addr < nic->eeprom_wc - 1)
+>  			checksum += le16_to_cpu(nic->eeprom[addr]);
+>  	}
+> @@ -791,7 +817,15 @@ static int e100_eeprom_save(struct nic *nic, u16 start, u16 count)
+>  
+>  	/* Try reading with an 8-bit addr len to discover actual addr len */
+>  	e100_eeprom_read(nic, &addr_len, 0);
+> -	nic->eeprom_wc = 1 << addr_len;
+> +
+> +	if (addr_len != 6 && addr_len != 8) {
+> +		netif_err(nic, hw, nic->netdev,
+> +			  "Invalid EEPROM address length %u\n",
+> +			  addr_len);
+> +		return -EIO;
+> +	}
+> +
+> +	nic->eeprom_wc = (u16)BIT(addr_len);
+>  
+>  	if (start + count >= nic->eeprom_wc)
+>  		return -EINVAL;
