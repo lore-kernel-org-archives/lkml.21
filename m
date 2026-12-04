@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400607;
-	b=tLNLuE+Z46WhplFZcsHz8or+Og/JTQwH9L4NR1QWxF9fAWSF533uDyFktLfy1Jj81KTw
-	 AaO3WD6xpQHrZHp0DmqHKBb08tE1qtJ95+l3N1i5JHG/adaTaOtboySXM3lPnipWAqLN2
-	 TPfWiJcRGi/leFU7lHzvXbiuYCDOGXav7S5p+KwSWXCbPOx56WJkgUX1qaqXn83TtoH5o
-	 nXf30ir0iHNnT7x/vaCT3xFFrYB06pcoU0fjD/AWHPEUO6uxbERPwH9dg+TCavz8BX2mZ
-	 HZ35SDbCarY1EUBCZs5eWj7tc93R7d/gc7jwLgfn444mP8Ibk//owHuSrIbHqH2OVJA==
+	t=1796400610;
+	b=rKDk1G4nuntVU3eOzbVJCTb1j7n6knXjn4hub/tiz/APHiDIk3b6xulztNzkUGPcQf/g
+	 sQBmXOV+1VigUVH4HuCtzmg/2TZhQjgTL9hOk79LBNwm4wRNH6iLS+UVs9M2G2MAzDWEO
+	 ym6d6wIiHx6yPsDq7BVj8acNVCO/rpP3KfPYKU11VP0f7Cval9dPGGsj6JAkDtBA+ptbs
+	 rXvkCZLLBIodGVnGNxKw+8UknC65+f/ynU4VnhTFL7LqGLmK43EvkRVwEBYjPIur5PKLc
+	 bfWoVBkTnyJE8QN0I2/oINFF0op99nPvTJiuyYvlhnMfr8wIUXoK+l0lOxVlBcJYnxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400610;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=VMTgAhQPwaY3yvj+33LlJmV+C9tWheuVDpecqNQvVQg=;
-	b=limy+VB1iDofUcFMK55BZcSUTw4FtOEdMb5fcy7+9ToDYw9bEkHt6dUZybTLa+hIHJbl
-	 ndUmC3PuV0lEJ9+rcXeVXgWQml5H62OxXrvsWh6orQgQ/e1APelXcZ/CdqmSkX8pWgrwx
-	 Q35xTDrlvkLHOWpglWpswHzzp55bWJombbn3T8opX1ZOGxI4mFFJzBArCooKyRPypI5/s
-	 1TXx2rVhDg8ztLVw3SKLF12bUV0/BHonEGIN3YsFhPmG9blrCl2LzgR0cfGypRFdlTuuY
-	 wzZm5qK0Zwv1RaAQozFPR6m+CKYi9hVzOr9YojrKBu6Wdyqpm/IguWHkK/KM7x7QpYA==
+	bh=5tcv9vnZBlnlJlD3Tw/C4a1FjhmtSe+6NrovZuLuiQo=;
+	b=fLQGMz2l1G6L+PhzXSH3/9YeEeKOnr2Qts4h1KbfzU8Yi8Hw16Mp5yNajTVVCmI1uKYS
+	 Nf2hTwEPq5BItWcaG6bKVcDNLUjommbV/GQzurrq0dd6sz7uzdOwwbe9ORSNaiqd08K0N
+	 6pZow/UN3cOI3qabgG0qQy20F3J7h+Fk79LZyi/kC1fJVxQbbENYpH9c+mfg42zFT6eQl
+	 o+FA3ltVXJGJGCn6bxdhsbmIMeaybXjqjHtj0xIEManeIviNE//4f9rUnPuUVT8uNd215
+	 ZaqdEgWQE8AlpbELqh1ee0SRJshWAxJebWdL8vyFl2fdyqECnyTj4zHMzHJTgG0Xfiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKWO9J0o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTluax5H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F6F606A322;
-	Fri,  4 Dec 2026 16:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7843F606A335;
+	Fri,  4 Dec 2026 16:10:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKWO9J0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29D121F000C2;
-	Fri,  4 Dec 2026 16:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTluax5H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274E41F000C2;
+	Fri,  4 Dec 2026 16:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400607;
-	bh=VMTgAhQPwaY3yvj+33LlJmV+C9tWheuVDpecqNQvVQg=;
+	s=k20260515; t=1796400610;
+	bh=5tcv9vnZBlnlJlD3Tw/C4a1FjhmtSe+6NrovZuLuiQo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=TKWO9J0odsNvgkBJqu97mxdruIvaxDxN7LeBV+sUEic7R01ys5YYe5m7O9O7q0jeM
-	 y66a+CW7xyKuYzH/iQ0Wtkx2CEZVTFDBFeQQS5kJvxHpnvIlB2VWe+CCHbxdHsa3tj
-	 iEEwvvn0vcQl58YvW2B69DauoUEMcQaxvMSW0n9gqNqKj+6CP2/PPf8ltQEOPCssoy
-	 LxIDWguSMIPRGX5EWPgexGtfGRwmzKfUcRKsx+Bsup52p4PKovvKOpKHYXfgfWmJ0M
-	 eN/zRkT2isF21+aWdJKSkZipa8HWUol5RZmd2Z1Mog8FT8SELu/Td4GMQArfuugIDi
-	 JmkGico6EP+gw==
+	b=KTluax5H2nmfIqps8/v9zjJrC7zk7V/8wcXp9OhADrXKAC8Dgyr1hGYlqdybWVctu
+	 Xw6C2UVljE4iqo3fKRina6bqfP9vGodoCwt0MDOWELa8AifXrSIIo1JHM8oOqzCarl
+	 do6CaCJEV/pprV+pYaaHTMotGEiR3KmJr88v4NaC0gNABHbO9P+Sk2YbyFfZJZKJQ4
+	 4J4kP+LVwWbnHrQJv1f+XEkdhHmu6TFQL4iO7TYWwvBa7brvP5kchWZXIWK399yjQK
+	 Dzo3T7ri8p0nn5wJyLFuvmZMMbRmPMotYm4c68XSe4i/hDefiIXeDVl2LRXQ0xWeR0
+	 8Ju2BuuhnD6MA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB3B3808236;
-	Fri,  4 Dec 2026 16:10:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9B23808236;
+	Fri,  4 Dec 2026 16:10:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,42 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+Subject: Re: [PATCH v2] Bluetooth: hci_conn: Don't leak hci_conn when
+ dequeuing
+ its create command
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 16:10:05 +0000
-References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
-In-Reply-To: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
-To: Thomas Gerner <thomas.gerner@muenchen-mail.de>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, fustini@kernel.org,
- guoren@kernel.org, wefu@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-bluetooth@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org
+ <179640060865.1250723.9288427602692734170.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 16:10:08 +0000
+References: <20261201065927.1189739-1-zhouer@gmail.com>
+In-Reply-To: <20261201065927.1189739-1-zhouer@gmail.com>
+To: Enjan Chou <zhouer@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org,
+ luiz.dentz@gmail.com, oss@fourdim.xyz, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 
 Hello:
 
-This series was applied to bluetooth/bluetooth-next.git (master)
+This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
-> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
-> and bluetooth. Wifi is already enabled for this board. The bluetooth
-> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
-> interface is currently not used because of missing I2S drivers for the
-> SOC and may be added with a later patch.
+On Tue,  1 Dec 2026 01:59:27 -0500 you wrote:
+> When hci_cancel_connect_sync() dequeues a create connection command,
+> hci_abort_conn() returns without queuing abort_conn_sync(). Nothing else
+> cleans up the hci_conn, so it is left behind with abort_reason set and
+> can no longer be aborted.
 > 
-> This patch set enables bluetooth.
+> If an LE connection made through L2CAP is left like this, the next
+> create command for it connects in the controller, but
+> hci_conn_set_handle() refuses the handle because abort_reason is set.
+> The hci_conn then stays in BT_CONNECT and blocks all other LE connection
+> attempts until the adapter is powered off.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
-    https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
-  - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
-    https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+  - [v2] Bluetooth: hci_conn: Don't leak hci_conn when dequeuing its create command
+    https://git.kernel.org/bluetooth/bluetooth-next/c/2e9a9a7bfe4f
 
 You are awesome, thank you!
 -- 
