@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352101;
-	b=Ca0fXzr/pR2pY6ingvQbLeUk5zLP+ZisFxMbBGTHYrRinS8paRXxVI2q3WnJs30n5EAs
-	 627epKa/c9pk7mC/nTFBJ3uZR7BAKE6ItjEnb5R+p/s45yMdvgOqX63T3npYbbyow1h9H
-	 v+mdnjdfw0k0iBrlnE+hY20D0uT3e+qTk7WauD+LL0MtHO2Qil9STMScS0jqLsQz4f5Bn
-	 kjWoa9hA0tCH5OrZkYNCJ9tSJ4aMaTVtm9PFPCtD+CKZUu74nedm4TwpGaqKqqh7XgC7H
-	 NnsqxjB/yfXNizW1uDE8Yt1a6E75ljLs+I0e+PieF0Uqip+VgZwlDmB1xMiflU/ip4w==
+	t=1796352173;
+	b=XiMy18Wl+EkNjBUkcfX4deXwFUF9kDpDoAtbkiL1uSi8s3tNOyONp1VOvh4LS59sMQFH
+	 K3bwj4thnDDLLFBKSDWVHhWaDXk1pkPhEhJIDHA6XhA8F1V3v+01egyCSNBmgSAUsUapu
+	 jaHHb9rrq00q5FvFrrnoc9Xj0nv9Vp3jL3GndGiAcu7gEIyevb/onJL5EQ1lc2CqR4UBj
+	 PJb4U9K4x9zZSQg9sfW1z2LYHaFvSdEYDjhRIMjt+dBMPuAo2LuctTy+tZFSZiYl25R7O
+	 RqZZBxcxTWpET51ofdadbJ46g5OMD6ObZ+C677Fb5NWaLhSC8ailOzachMyC3cxMhjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352173;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3Abc2QjGo8ywXHzmIKeN4NPj5irIWTykpyD5uyDp3wA=;
-	b=zfdNDQRXjx+zs2FXyca1X3p4eobNkGCyChbudsxkl52Wpo+XJ1Aj7KFpQfoX2qvzhvLe
-	 46CXgu4BcEu/SR28aWYd6kGiY9+zkLU/UKTfsM7fLYUCzDUVwAFtVS36KDqlB5ONcriSL
-	 SzFWAldan97g+eIezrjTE3GrpWbn0uD9TI04ll434jm5crolLjuAiLynciBhelt3zQ7vB
-	 8ryWFlJdyJsfR1T02w3VptfnCu1uqUX+DGPd0b/VL77AmVfGkGaDbXL0ClKkFkshhCTOu
-	 T2Ffpf4cN4WzmfXgi0iLTHHVm3bh9ZRs5FSE9y00pJgOGOtF2mK0R40jyF09+le2eZg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qpp/UK7kQCQZyaxp0eJNdaXyyP6Ltw6vyYS1nFjSPLo=;
+	b=c7a4WhtPkVbERtrH+BpJzNAWwejAUTq+xYpO5b4WMtcaujVRUr/OY0ErDWJnGVEIQ2Di
+	 tj4k4F3ljCmb+pamTx15s1lGaWTTHOh99NzeQn5EHywbASsTe4DcMzFnTTX7+YeeII50Z
+	 cdozVjiOEq8HApoEtx+TE4q978eSNt6V1E1a7v+IIAOuexYQLfImqoVA717J9pZIsJUjO
+	 zYVvO5Q8t6semmjK8bswmmRYEoooT391pN4R3vrB/9AM5mfbbE1T+/c+5dU6wXiDbxpCH
+	 +URKyrZKe+5KFL6x+O+4rAszlNliKH6rT53UraYonmfWTxKvKDd+GrS/2mFpc3ytd0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrkO+HrE;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DqwD0Rzu;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1F9606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E1F9606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12FB606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D12FB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrkO+HrE
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f03920c477so4536735ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:41:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DqwD0Rzu
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdece95eca4so256555a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:42:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796352100; x=1796956900; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3Abc2QjGo8ywXHzmIKeN4NPj5irIWTykpyD5uyDp3wA=;
-        b=mrkO+HrEr8u55ww8LvvzNwFxvHxmWXc39IzN1Amw3KB4wOd7EIjS79KeUYUzSalzRM
-         vqyLAzjILTLOko/Sgy9zE5KtqEC9P1NZBS8iGBcixrqv7rXkWZ7RkaDxFn0m0EDXjW/Z
-         Xdf5N2VKZZLNh6wJbQReFqvdOMz0r4XOPDcPPvhbMbrlogeMEwU+hJAx3k9CfDecE9QR
-         QjNuZ5ThJlIxNO3NSEGaRM3NlKKdeGBVFd6WCdjelJQH53yC0HngGicRkbvEI3wsaime
-         LS8EEe+jrNG3hLOtFrXXLoTd6qBDG07hF5qZcFG9BtvkCedHu1ZuMWwMxTMHGEMzPiwX
-         UoTQ==
+        d=gmail.com; s=20260707; t=1796352172; x=1796956972; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qpp/UK7kQCQZyaxp0eJNdaXyyP6Ltw6vyYS1nFjSPLo=;
+        b=DqwD0RzucLcS9CInm8V0aOw64r4sGNaS5NUGGU0jOw2JGwaYAbK+hgkGdk+l/y7m22
+         izjqgsi4xYU2Qk8ctOBRV5oDzdCaZxLViZq4UnIifOvleby6ImY7wep8s7KqvWQ+sDAw
+         35j61lO9Lr3CFFsxeYK8nEVz4tUozkqp+vjXrwuRBNPhZOCGugd49LCjgsBy42azFFUu
+         tUBrVsSAMAnuhYrfmfshPJEkV4+CuV3Qj5VP/R8cxHyXFXwb5MUTORjLuPCU1JwBs/2Y
+         sSjntkGofArDrZn12Bh3VxT1SaelYPHCO2I7gg98DinnA7TtvfRW5ObN9Z9N6UVdEYoC
+         d2Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796352100; x=1796956900;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Abc2QjGo8ywXHzmIKeN4NPj5irIWTykpyD5uyDp3wA=;
-        b=seHscQVp5Wq/BpUzmc/lg7vn3eGw3V0pCRekIDOwogo+0F84v8Yo3fqXhasQbEWnhG
-         olM+XBtSm4/+SIp3lVZkGGA4UMq0Df3xRBxL3f4INGEv8L1fHGH8nI/qklRZ9eZnwoEY
-         EEoGqAu3lW5gATpMUspTKAvn/uOwoEXNOqpZ6j9dPkyT3qu4lQ9BZqFaHafslU1IIHp/
-         o0OTkGpR+oNZpYfxpI9qEGh1h63JkMY3fTQ/X1tFnYnVUK6TOSftBA4tamoE5PJGkiUD
-         iShnA1aqI1aM/lMxpI/vV5c13jaFrFtjeEC0z7a9La7quEeXY8uFqvq5J2q4wB+TosYg
-         XxrA==
-X-Forwarded-Encrypted: i=1; AL+hErEmLArLb0XI9RqFZGlDGToZlxa9VCiD1u6yBlqFSFx1n9CRQYkroYz3oLJFWwjVvLbbGQlgyeSaj85ZH3s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JFYP7BkHSsENteWHU83de9P4K8lGb++fMCUEvBavjex7/oenm
-	7rffSUmShDXVvonGstJIeBP4N8ZYjA8EIFrkOYZU9jx8BuDfwAKylsjb
-X-Gm-Gg: AZFdTZcTFCSvYjrkxcKzJ9ZkJEsLpida1WIhFLJBwy517VtkOU87Mo0dDRiL5+UnNq+
-	KqJspjEc6wF/W6yqlPvuYXJSo/8e6F73r/zdunsRUzr/BxRsj4wndWv6MtodzT1K0uqV22XFabS
-	05SvJR8ovjJwbqc8LhcGZfBJYeWOdD2CaUP6h1TPsk2M0HiIgAj/Zx1WV+KRcLhiSpQdekMEjPd
-	KE+LawEkDVefoiW67qpia+QiFJ1wvK0GBixA/d5g+WBcLCx7IEA0T6/uRr1mvVIH0zc0y0K8qgK
-	0rsOIKz5yQyz0Zaf9yVn9WWazeBrpCG/aVbw65mX0JJSPqpQutmN3/8zd1S669haJrO7Tb6K2Lt
-	Mn8wMEBpBbxopoxfTC/0q/PQC0iSYh+QhLItrSbo6KL2Rd6F5L7mkys6WB7KjQ6HsAYeuD5R5po
-	GredCBBnO9JWmAv5V+5f/RUSwI+vbwERw0fPvSjJdCYtG18bfem+VqY2ufwAX9+PHRmFQ42sIRN
-	o8CRvcZMo+CzV+R+DkBbIZrasoMAvCL7DJXx3ASHKwIzcggGIOb4iMk+eUwrXYPhVTY5gh7PkGi
-	XJnZewyiAEgW1nMADgKnqDx1GA==
-X-Received: by 2002:a17:90a:dfcc:b0:3b3:ec88:72a6 with SMTP id 98e67ed59e1d1-3b5e05533b5mr470529a91.3.1796352099684;
-        Thu, 03 Dec 2026 18:41:39 -0800 (PST)
-Received: from archie.me ([210.87.74.117])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb003esm513677b3a.37.2026.12.03.18.41.38
+        d=1e100.net; s=20260707; t=1796352172; x=1796956972;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qpp/UK7kQCQZyaxp0eJNdaXyyP6Ltw6vyYS1nFjSPLo=;
+        b=afKBvj0fdeoKD0ISHGsSQTtZuwY4EAw+knLgC9ahI4vlUl+BIPBDYOlq8gMOYhCANj
+         1cs1jP+QTPcTxfVNFQRJ5nmVmyGrCGXaQABwpAHHHuv9tl4OD2jEot0St4egWxw9LBXR
+         QGB03OeSvT+ig0Ava59otYHJc1HA2jkd/eHhEAZEHjmd95m0ruSufY18gQWiBTmkOow7
+         fQPjCyw5aP1ExJFvouuhrQmQFam/typBqWtuUdJLRcu10kbES2XmdfB24zXJ5WqkKgKw
+         3l/fHQvCS7dBDn41kF0aJDWC2a7CdaSUi2esaWDXmlKeG3YVWsP4c8/8LqfN8a7W83fz
+         31mQ==
+X-Forwarded-Encrypted: i=1; AL+hErEn9wblPPB8xm1Pk6m80JNLqlkLZdQeUlsQ3ymOd3OFaInG08h0mGVWBC0l6cQ7RGc0FkdyR/On0fPn2Po=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bsqKIDhcWsR+KAsPXsGxdVYPn1mOxLmjeebaXvukz7RhEQXV4
+	EMDL3NRaF+RdN1gJQfRU4PJ9wZr12tKYkwiANzCOrfq8Cq4xrNm/zcasqkjnQsOY
+X-Gm-Gg: AZFdTZdkEi1B+N73IQsM6DEK13mAwA6mfTtLQZr88AafDaLSX542a/ArIzhH9HjpTHI
+	OrYGeaS5Dd+WpTNoKbNwt7Nico2LFvR8dYXdAe2UzmKibgsMvMp5ntbY1QZbUWHchD77O7quXW3
+	9FdWePKe/izw+sgIgSTJMNgR1B8XsJv5R+vmsuRAsXoYIDYM6aWgfGCxqvsJxbmgH3X3DVCINQ5
+	TEG9fHCaF/78vaoCyzB1iwUEIvDZGAmql3ksosJFVcwaV55Sv6/ueu/zS81PDSBwAPnrY6KOJ+u
+	8wcRxxZ/KUXL2FIAwFlz5iMwSyMNuZNGpxSKzk0nZhbqItN+niMK35h5dUQ+twUiUsuNGcc1sYi
+	OV4obInYQpPSheeZB+97CDM921F9I6WiPjLAJKFdPw/kev1IRPubNFZfxvLCcZtGfsvqnZt/oH2
+	GhXGWpAlcTYMpfkbbd5hCYAavy9JV2hoCEvN1IvPb726xoCrBydlkQP46HIH/RuDvb8Zgtf/yPh
+	W5v+gfkC9+NbF5IbN2ZVV9SNs+6Kf/DbLT0PrTgOSZjMUr0X2wAyrDZ6VZlGmy/oqKExPS9fVxT
+	dE7u3NI2mWD0HMdBKS+VzGUvZC9AZ8T+nxJUyzvNn8yykPWaUXnzZt/Dgp9vvav0ALd6cQ==
+X-Received: by 2002:a17:90b:4acf:b0:3b3:ba43:54c0 with SMTP id 98e67ed59e1d1-3b5e060049cmr445582a91.15.1796352172006;
+        Thu, 03 Dec 2026 18:42:52 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de04dbbasm1238463a91.6.2026.12.03.18.42.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:41:38 -0800 (PST)
-Received: by archie.me (Postfix, from userid 1000)
-	id 037A442527D6; Fri, 04 Dec 2026 09:41:34 +0700 (WIB)
-Date: Fri, 4 Dec 2026 09:41:34 +0700
-From: Bagas Sanjaya <bagasdotme@gmail.com>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	mchehab@kernel.org, aleksander.lobakin@intel.com,
-	aleksandr.loktionov@intel.com, tudor.ambarus@linaro.org,
-	bvanassche@acm.org, takano32@gmail.com
-Subject: Re: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing
- regression
-Message-ID: <axIoWDmi87DtZbq4@archie.me>
-References: <20261203211616.10272-1-emmaonana18@gmail.com>
+        Thu, 03 Dec 2026 18:42:51 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] mctp i2c: initialise read bytes when no netdev is selected
+Date: Fri,  4 Dec 2026 10:42:10 +0800
+Message-ID: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,43 +100,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PXx+mgj6iIx53kvi"
-Content-Disposition: inline
-In-Reply-To: <20261203211616.10272-1-emmaonana18@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---PXx+mgj6iIx53kvi
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Commit 2a14e91b6d76 ("mctp i2c: initialise event handler read bytes")
+made reads of an mctp-i2c address return 0xff, but only once a netdev
+has been selected. Before that, mctp_i2c_slave_cb() returns early and
+leaves *val unset, so the bus driver sends whatever it holds (an
+uninitialised stack byte on i2c-aspeed and i2c-npcm7xx).
 
-On Thu, Dec 03, 2026 at 10:16:16PM +0100, Omokefe Emmanuel Onanaroghene wro=
-te:
-> kernel-doc reports struct_group_tagged() members as excess because
-> the macro transformation rewrites it to an anonymous struct and drops the=
-ir
-> member names.
->=20
-> Keep the tag and member name when transforming struct_group_tagged(). The
-> nested members are then recorded as names such as fast.order; accept the
-> existing unqualified @order documentation tag during validation.
+The slave is registered before any netdev is added. Two in-tree aspeed
+device trees set mctp-controller only on mux child busses; there the
+netdevs appear only once the mux has probed, and not at all if that
+fails.
 
-Works for me, thanks!
+Set *val to 0xff for read events on that path too.
 
-Tested-by: Bagas Sanjaya <bagasdotme@gmail.com>
+Fixes: f5b8abf9fc3d ("mctp i2c: MCTP I2C binding driver")
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+---
+I came across this while reading the January read fix. I may be
+missing a reason for the no-netdev path to stay as it is; if so, I am
+happy to drop this.
 
---=20
-An old man doll... just what I always wanted! - Clara
+Tested: a local KUnit test (UML, KASAN) that calls mctp_i2c_slave_cb()
+with no netdev selected and *val preset to 0xa5: without this patch both
+read events leave 0xa5, with it both return 0xff; write events are
+unchanged. I can send the test if it is useful. Also built for ARM
+(aspeed_g5_defconfig + MCTP_TRANSPORT_I2C, W=1 for drivers/net/mctp) and
+booted on QEMU ast2600-evb with an mctp-i2c-controller node and no
+mctp-controller bus: the device binds to mctp-i2c and no netdev appears,
+which is the state this patch covers. Not tested on hardware.
 
---PXx+mgj6iIx53kvi
-Content-Type: application/pgp-signature; name=signature.asc
+This change was prepared with the help of an AI coding assistant
+(Claude); I reviewed it and stand behind it.
 
------BEGIN PGP SIGNATURE-----
+ drivers/net/mctp/mctp-i2c.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-iHUEABYKAB0WIQSSYQ6Cy7oyFNCHrUH2uYlJVVFOowUCaxIoWAAKCRD2uYlJVVFO
-o85kAQCzrgWzR1Aclr/6gIbIOs0oorZ416VLiwIbjFtsvDyj9gEA3p5L3+j7JI0H
-LpTecRx7t+yZbPa4iIaC33oSbDontwI=
-=v2e8
------END PGP SIGNATURE-----
+diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
+index b02476d33..26e8ea7ff 100644
+--- a/drivers/net/mctp/mctp-i2c.c
++++ b/drivers/net/mctp/mctp-i2c.c
+@@ -238,8 +238,12 @@ static int mctp_i2c_slave_cb(struct i2c_client *client,
+ 		dev_hold(midev->ndev);
+ 	spin_unlock_irqrestore(&mcli->sel_lock, flags);
+ 
+-	if (!midev)
++	if (!midev) {
++		if (event == I2C_SLAVE_READ_REQUESTED ||
++		    event == I2C_SLAVE_READ_PROCESSED)
++			*val = 0xff;
+ 		return 0;
++	}
+ 
+ 	switch (event) {
+ 	case I2C_SLAVE_READ_REQUESTED:
+-- 
+2.53.0
 
---PXx+mgj6iIx53kvi--
