@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380281;
-	b=OMJ3jxtog6Ulq0gzYDitjlKyouzITS2vmQr5W2v2Lh1WmmSmk56WhJfh9/h/dgfkKDVr
-	 AKhGLVTECyvC32tBl+WkZ3sCt1ABxW811X+AkGiY9IMQo/4ncCzGgWaDDgM3eiJGq1TZV
-	 yzzP1kiwCPmbgO90DiG5NcmrGMeXGzyX/W671z9WUMcvg2QJyD1TacnWkjGnOdCcvxTUI
-	 WaGYsaD6kC7kvbp2lmUSN9f9SP4WXMYvdGDb9mpB5QLtcvtYdQkDlSj4f/P9YOyJZF2Xq
-	 dFsErwG0RE+Ps0BtwL2XyFMh9JhT97OP5GEf+giCuCNqG4RtmAQ803CU8EwUA6y6SvQ==
+	t=1796380292;
+	b=qZoF6ojKfKZycxP0ny4VUKpbBqtbUadSvxs+A8Hd7dQugAr06A5oRTdf2M8KKHkU1MWi
+	 cRX2ocCrqZ+pI9CTHky4BIDyKAwL8zcruGFpqyx3kzD4d+a+YM8EK+L58fQg3jri2m3b5
+	 JWIL3XYlfosXdpllnfzplT7hIc6yMtksOqM28BmyUOloI54m+aKJ3gav2Cvcz6sM1XxGc
+	 35cZeS4cCc1SLO88YpVEx8hPZhaw6gPDKln6CCr/h80G5HUL21LIU4TyiI+b1NtvMnm0u
+	 1G+HhnnQ/h9evoNmX2fADTGcq5XUXd0Fs6tMUapso0Ju4oNJDae/M6c+HFVLHdLzd/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380292;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=KN0VRRK9DalwYaPysSUjBNQVZno+UiLgTG1lUEBT7gk=;
-	b=ZEgz5xs1DC4PFhm0hus8URkWxLp/Bgyhl6ozK2hsY0OYgSZxgo7tPvA4z2YXgc1HWOqa
-	 XltqCiZZVlOh+BErbF3R4M64JA7r+R3Y3a/y5CHxpr259za8UEu9TjqtAggql12B3EaI1
-	 2YtAw6GSrnsuSuZ8HYak/3eZxsbBLvTKQB21IVN+YjAlIzAx5yWeBtm72r+pqUHIn54Ez
-	 +PNhpoQJHgmncuv5goVpgFcsoXmoLkLxnfYWTi9MwWYf7A+CimzmSEPyJM85ItcFQFt3S
-	 ExsUtAb2DzreM7D1aarFJmaf+qSbx0AtV0V5k1RKjgGc96V7+vO/INlH1BJ4VYXuh1w==
+	bh=vYiwCwRzKlJWu+G/WliIKrQbSsZvtnxNf1vVy2+WXos=;
+	b=Ej3NWAjLpv1Zc6BfUgmDj81zMEkbLVjirTSulR1Irc6YPhvSUnc7LJp0Xwa9ov5wh7HZ
+	 aZEQnbAZAjyyONOujGuM5LMhNdbNmgssAsG0WH3MCzqERfVKsXZfTIITY5x3V+kPhfY6d
+	 xr5YE1evRRTFeyEqJbSqYfzbabVYfCMMGkup3AwV1DoX0LuFP5OIHkQy9664AN4TtZh1k
+	 MhVf11Kwf/WbdJtuySVkxdoV2fzHdGmDz2gUXCdaH+N8or6RJBb+1It9HuybKoWevZKns
+	 QnY9F9q9RQy152NKY5GcIvSab2YUDmESYBP/7KUTWdHW7jDhhdjjmu/EmjLT/ZFH7lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=beagleboard.org;
 	spf=fail smtp.mailfrom=beagleboard.org;
-	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=VKxW1ODb;
+	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=supxqnMI;
 	arc=none smtp.remote-ip=74.125.82.179
 Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CD8606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59CD8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB5C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:31:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB5C606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=VKxW1ODb
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-385d8a00598so1071962eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:31:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=supxqnMI
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38747f42472so1260567eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:31:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=beagleboard.org; s=google; t=1796380280; x=1796985080; darn=vger.kernel.org;
+        d=beagleboard.org; s=google; t=1796380291; x=1796985091; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KN0VRRK9DalwYaPysSUjBNQVZno+UiLgTG1lUEBT7gk=;
-        b=VKxW1ODbDwv4l/Cf/goHN1nKj0QY+7cIoLKDRXWmVv3QFohV0gv/qZ3R94X3ocqai/
-         ulf1biWqIsW76wyGIs/kbCN7ZbHQ9SZB9b4UtXGs5fVYpFA+0VCM8zPOb+0huj1kQ5hP
-         UKtkqKPAdQ1eIxoCvchRxkoidNgox3jtLEqq4pqk8paweTlUNRUZWXrrUzni1Z0ckx2U
-         MzSJzszZPwpJBKaNKEWER4iI8tZufmDMGb5Jg3J9m358ub6qMWUi+wJzPw/gzBiCyxGl
-         TThdsUALyvqHRjgUTafR1Ag2eRDMjQ9XvTEPPGvOoluQbn4JCmRUVQ0I8gDKdsjGsBC4
-         uI1A==
+        bh=vYiwCwRzKlJWu+G/WliIKrQbSsZvtnxNf1vVy2+WXos=;
+        b=supxqnMIqyroUFFBP31PG4lQSx/rKzegj62XX226EnLbQsnjondgmqyKz4rSSoWQtd
+         atsXaX5I+nPKhQasKf3Vt/xfng8DqeBMreHsLMQfGq7zQpRIEthOYQOP5BQz6W6z4Wl2
+         bRe2ykvtcHqs7VSwMcTDeWK/gkE7bljRNoICMp9keT7Ry/YKxYP5nHQnBd8mG4Q9sXon
+         imo8SfL1gcNdKOIKB9DwAVP4iViLr2oORdr0kp+q/8nHtL0sm2ve9JhUfFFjamucJH4k
+         ubtgAjN+IlHo8MKq0b6bQC6yUt0OjxMCwUQiI5I/SNFh/LgfMm/u4H6TKd4oQBdThPtZ
+         P4lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380280; x=1796985080;
+        d=1e100.net; s=20260707; t=1796380291; x=1796985091;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KN0VRRK9DalwYaPysSUjBNQVZno+UiLgTG1lUEBT7gk=;
-        b=vYED7oLcgKmX6o5RfMNbHAJwoYX9dvBJxf7O7hoDveDDYOQzFFJ/rYJbPQ+Rl662l4
-         sRbyEozuDMJdNhmWSSYqtGXoy53h1wMVFr89LiAWfxekFqLEtfgD+t41NfR546MMKQea
-         Q5dt6JkZYcXnz5ccU9OeSwAAc17YK1J+7sxCp9QA589qXgXsK9rJ4iuAM4LZRECI3Xh+
-         B8xMXylWPSY8jUpRGYHXyUsWtR11CCeqapZWk3qyW857LJAl8PaAhogFijW9OntroOJ7
-         IiF6oKZNj3F9eiWwYTZoWq4TU6REmaBa5EsW6mABDMR3kytW/zlF9Ab8bHf1/FVapzlP
-         kzIA==
-X-Forwarded-Encrypted: i=1; AL+hErFQS5c0Ne7J+q60jMpQCA4HoH6JY9aoYnZZDaLeTzNvPMCtvvtw4mA7H14IrAipi726cEoGx9K0BY8QlGg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8SWa95eLG1QTsk3A8r7co3D1X8TGjy2XRajNQbTpRo+jOez1Jq
-	t73AqyTrpYbULAkLB9OTwWMbsC9nhAQgmPDwEFVzXQwY23cia0Hv94gROOmuH/Ag6g==
-X-Gm-Gg: AZFdTZdwCzHkjdj5uqY2cPsxlwEtA8VelDqubrg52rZ0fA50QXiZZLILloK+Y3oXKSA
-	268Z6RXG5fSsxcs0aU7d0PetD6oKDcVz0jetVgKLxPOM2jwGMsYJ2I4xhzcHv33nWJEAeAfsBwh
-	pzgRvJOFphXi+SfalgN7zoYpDN2fYS+SbGZuPMwtyXnPbuLIeS7b8RNaDKVxJk2KUwO87kNJKbt
-	XjnB2CHiFeFo5+dcW+uFigLH13OapKWfjvzry99usD3hnXzSWX0d7SVroRO5zvQIiVOC+WB1OAK
-	oxmV758faAXCgM+Qwifp85hWk7XQJEL4TLwzgjGmHTz6cLXsLfpmQ5Om84j8ZlnPNnLtoXDYADj
-	V6Jqjlr40oL3lRfeX69HJKmjNUk2rX4idh+SY/zl4MCgl5U529YYeGYrvJYJOYQqcnV4KiY/fGI
-	f9ou7/BdOriFEAx1e+WyPHB6dbaJdZ2s9zv4djkguHbTBtHSdIM83swolv8Wgr7ly0WJrhfGlPo
-	T0ZVJiaSasxPHygSnVfqcudJW0QsgzFIMNrcuF7lunXLvRDLzJQv2Zkfn9l7s7Un178wQADLG9Q
-	pxm5R7fUwbIJDSVR7xsigY1I7iTp7xc0sAKhK6UB
-X-Received: by 2002:a05:693c:65d9:b0:387:4455:b38b with SMTP id 5a478bee46e88-38752194207mr1443014eec.24.1796380280341;
-        Fri, 04 Dec 2026 02:31:20 -0800 (PST)
+        bh=vYiwCwRzKlJWu+G/WliIKrQbSsZvtnxNf1vVy2+WXos=;
+        b=XkmK8dfwGP+pGuRe5/X6nEdyT+AFpEciYEsimc7YVsBsrRbDT3YG5eey1Eu9SfgEvv
+         rHyte14OlcWC+j6vUkZ1t+ESrrN6RwVdVNCCAKGxKvpklSarpVrgnNdQlbbxADthrUK7
+         nsRkhIL+OARf76jdFwF5O01DxJywmfPeR9W0iwwbzVQcDjZNmrrVCnHor6r+BpuRYpF5
+         I9wd+mpCd0h7lt2PRZGbgxRoei8sS9hNMgdy0os1Bp8zndxPXmlY3CjVYI4JjnogDCAg
+         4OyEF3mQRL3OvBOn74+9/v2o/y713jx5VC1A2j3ZR1De6IZDyB60KL8YZxYvZWhRW6bs
+         Lamg==
+X-Forwarded-Encrypted: i=1; AL+hErGWq5K00Uxwa9J5JQuYixS7OrMIzWLY5AFOkvdZaU4RSwjninHE7zdHBRZX9H75+nQX8klTirDdrmqH49w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/V6cwkFM4YikBdw/AXJELODLOi7w/CzNf9UrajzhK/6dJj4OES
+	FmJ4ZDoBuoUajUkPAzPfC6O73psQnB0lnjEPdQjdmO9fHwa+Y7b5OkPZxRMKH4d3Hg==
+X-Gm-Gg: AZFdTZc6NdhIZ74Fi3e3OwW39K/WwD7lzQm3MlS4YnV8EVucpdgoDZusElXW/mHrmCY
+	+TnpntFlBuB8hOGjTdwxu85GFSWWp+bIQ1MyFcSRCsZCdyP2YGNtgsndu2rOf/Bi3TaV4gmSyri
+	0INTnDChwY3Sr+5O7EcQCbdMimfpV5lfgxO2M5vQSceVDEb0sUVxaZLsnEHGYj44Y2o8MHo9lTq
+	yxysGhuKjBikmS+TkQJbH9P3NV4lkk10KZPli9HFlG/YEhDwdbL8bSQ/RqGp7uvQybsH9BUtDBH
+	mT0iXsJLeoLs5YYjtNqIxHOYBPR8RA2Uw/m8/aCmScgeYTNyCuGUF2yCJdd8wSOJXOOBK+3hJVA
+	oNNXN+2vTgxWvjhvIH72E+aLFluwlJkbwXxx1r7G3Z9sTxtl/cpMMbrwJVub/vZbpwPTXyaKZuj
+	Gpd+SYoG9CaYVT1RKFtSQJFDENGyjDVvocMbVZK3tB3wfPJJj/1YjK0UEnHsXrsN1KgSowmcv86
+	bz+cVuqJ0IFibzgONvZ09EvQlOwW4UrTTLA25BX6YB0iJ4O+W0og3QhAg8QVRmiu+feVDhN8km0
+	mHDpk7h55sGXiiqdhh/yuyuwZnTf8SUyTHGFMTG5
+X-Received: by 2002:a05:693c:881b:10b0:381:6ac8:ef2e with SMTP id 5a478bee46e88-3875219ff2fmr1741144eec.25.1796380291028;
+        Fri, 04 Dec 2026 02:31:31 -0800 (PST)
 Received: from [192.168.29.54] ([2405:201:4019:32fc:3c55:6b24:5147:322b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm9383608eec.10.2026.12.04.02.31.10
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm9383608eec.10.2026.12.04.02.31.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:31:20 -0800 (PST)
+        Fri, 04 Dec 2026 02:31:30 -0800 (PST)
 From: Ayush Singh <ayush@beagleboard.org>
-Date: Fri, 04 Dec 2026 16:00:46 +0530
-Subject: [PATCH v6 1/9] greybus: operation: keep request active across
- message_send
+Date: Fri, 04 Dec 2026 16:00:47 +0530
+Subject: [PATCH v6 2/9] greybus: operation: arm request timeout before
+ sending
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-gb-uart-transport-v6-1-668b333ae71d@beagleboard.org>
+Message-Id: <20261204-gb-uart-transport-v6-2-668b333ae71d@beagleboard.org>
 References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
 In-Reply-To: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
 To: Jason Kridner <jkridner@beagleboard.org>, robertcnelson@gmail.com, 
@@ -122,209 +122,68 @@ Cc: greybus-dev@lists.linaro.org, linux-kernel@vger.kernel.org,
  rust-for-linux@vger.kernel.org, linux-crypto@vger.kernel.org, 
  devicetree@vger.kernel.org, Ayush Singh <ayush@beagleboard.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7213; i=ayush@beagleboard.org;
- h=from:subject:message-id; bh=opY7LrdvGiVDayifQtXgBozEr6oZIaPDGgoZ4pTDnMA=;
- b=owEBbQKS/ZANAwAKAQXO9ceJ5Vp0AcsmYgBrEpZhSw3CNZJ8QBA2HVq5iZsevd1YeA7ak/ShR
- hXK3VoU8z+JAjMEAAEKAB0WIQTfzBMe8k8tZW+lBNYFzvXHieVadAUCaxKWYQAKCRAFzvXHieVa
- dNnYD/49erpwro1qw4moZn0UyfYelIkFA+9y6zF3rc7Vc/94PVSx/WV+EehVfcDL0tn6leOpHxb
- 9GpWKzKwszu2T17QtWvUnq42By1y4Q+uKVMnDMOzdl6W6I4uGuTO9k1GiVhZJMZ7eok1GE9VvoA
- RbTKt8g/6veAQ3DAUvVVO8U6pfdNv2lsHl4mtc4kUUK2I0uSPtG7cmWKzzDIudh7WiCL6l1+nCS
- ky24EaXStJ6cYjjKB+zuIoPijVoh09S/ylb6Ah2793WKViB392VuyIS6KqfxuHd4GFt2si5cvem
- n9x7oTto9W81+Buy33ObeTtZYzxckxIrlR6+o6YM3ewgZM7wShNXsUccPndSZ8zq2do1OouieeD
- 64jJ0SGFt4EaxLiJ3ZLfHNsugBxkqxmYPNTt0yPqtvUGnuOLE5rJMfFR7/l+b9gaS2vYnL13UZx
- NrW1+nBzmUQxFJFoK+XVbXQso1NB1IN/0NFmGDw6PwJtoPfSZjO//bzlvF990zPzHQovYxFarVI
- 2MjH9TfVQpsDm5agVLkDh8Ii9Y7um2HySfwcR7Lhv4NSJ0PIIhQ3VmUCPQau9fcdylqv7Unl6cP
- YmAeqXzi64l6LSgt5av2rOBMeMo0iAHUguwPX4NRfkxKxtHdg3IrHQ8IJr/eAso4kYZzRbvde0F
- rsMHhRDD2Y6/xLg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1465; i=ayush@beagleboard.org;
+ h=from:subject:message-id; bh=m76EZRWmzOiHgo7n9ySwzlTuqYrthy65kfTfv8A0jyQ=;
+ b=owEBbQKS/ZANAwAKAQXO9ceJ5Vp0AcsmYgBrEpZh4nW2uZ6XbVERapTY4fjScltJKz1AdTvBm
+ 3pz1becKaiJAjMEAAEKAB0WIQTfzBMe8k8tZW+lBNYFzvXHieVadAUCaxKWYQAKCRAFzvXHieVa
+ dPE7D/9JHVwqUwiQIz0N5uKbgW19Q1B6lSirinMzRc5/75NZjwzmB9T2L3xlGLjnULaesyqhSqN
+ mVFC7NR21F5MPnEAmkmJAdATD5ndklm40bOARj58Q3kCoo7t3gcskUnPn+LEPWxzeiokxuuBcYz
+ jEW5xhD2ojEXlUNy15fb4VHPCj8vwiKTxJAK+q6YkLXHwXsEyMbn3KMhx+DTbChCEknUAQ5tlBi
+ pwn9XQJlspc0X14vuI4TgfKzEB3U0bIDZxItonQ2itNqn6ysbe07ket7wxPownu8GwAeaDLnzlW
+ 5kwI5qSROYjcIa1u72xEdymLgeKs7IZDq3V5dArLo7U+XI1GWMUud22V3zBre4vjk62sBZ+f9+v
+ kMecJ1a0ErRsyii+jYcvCsSbfrJg5tkGKdYxtme8B7ZqxJbukVDMzlF+sNy2ttn5CUbmpdphOqJ
+ wloWF0IOcWQkblOd3bSSqxmvk523DXLwftdQW9XTE01WyjyoWh6xCMvMQ+n0ONuPjWXBAf9kS/E
+ +JdOfgbraAfj9zPqlN9CJ0RsLro08DRDnfLwKFij/hSB0PFTc0l+iGaf9a2f/evPHwOa2/1nyYm
+ H4+seb2QtYUgOfaaAjzE7Eb/f5baaxw8rDQ/wT0fCmtcIh9oH8QE5pCEgtY4RgCAJt4Xn0x65+Z
+ BLQDR/mLomW2OzA==
 X-Developer-Key: i=ayush@beagleboard.org; a=openpgp;
  fpr=DFCC131EF24F2D656FA504D605CEF5C789E55A74
 
-gb_operation_request_send() takes a single active count, and completion
-drops it. This would be fine normally, but in case of cancellation (in
-gb_softsvc context, this would happen in module_removed), completion
-(gb_operation_work), can drop the active count, while message_send is
-running.
-The core does call message_cancel before dropping the active count,
-but in most normal circumstances, cancelling an operation that is
-already writing over a protocol (UART) is not really possible. So we
-are only left with making the core wait for the said write to complete
-instead of making active count 0 while message_send is in progress.
-The patch takes a second reference and active count before the send
-and drop them once it returns. If the connection starts tearing down
-between the two calls, return 0 and let the cancel complete the
-operation.
-Since it took at least me a while to truely understand what the initial
-sashiko-bot report meant, here is an example:
-       Thread A                     Thread B + worker                  active
-       ------------------------     ------------------------------     ------
-  1    get_active()                                                      1
-  2    gb_message_send()
-  3      GbNode::write() ...
-  4      ... blocked                state = DISCONNECTING
-  5      ... blocked                gb_operation_cancel()
-  6      ... blocked                  result_set(-ESHUTDOWN)
-  7      ... blocked                  queue_work(completion)
-  8      ... blocked                  wait_event(!active)  [sleeps]
-  9      ... blocked                [worker] gb_operation_work()
- 10      ... blocked                [worker]   put_active()   [:292]     0
- 11      ... blocked                  wait_event wakes, returns       <- too early
- 12      ... blocked                gb_module_del() returns
- 13      ... blocked                [softsvc] Module::drop finishes
- 14      ... blocked                serdev port closed, unbind done   <- bad
- 15      write() returns
- 16    return to caller
+The host driver can complete a request before add_timer is called. The
+main case for this is softsvc, although, depending on which transport
+is used, there is a possibility that response arrives much faster than
+expected.
 
-This patch simply takes an extra active count when calling
-gb_message_send. in core. It also treats both requests and response
-the same, i.e. clear an active count when gb_message_sent() is
-called. Earlier, this was only being done for responses.
+By populating timer earilier, we prevent the starting a timer on
+already completed request (which would then leak an active timer on cleanup).
 
 Signed-off-by: Ayush Singh <ayush@beagleboard.org>
 ---
- drivers/greybus/operation.c | 61 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 43 insertions(+), 18 deletions(-)
+ drivers/greybus/operation.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/greybus/operation.c b/drivers/greybus/operation.c
-index 7e12ffb2dd60..a9eada39ec79 100644
+index a9eada39ec79..cac3b0abf62b 100644
 --- a/drivers/greybus/operation.c
 +++ b/drivers/greybus/operation.c
-@@ -37,42 +37,55 @@ static int gb_operation_response_send(struct gb_operation *operation,
-  * Increment operation active count and add to connection list unless the
-  * connection is going away.
-  *
-- * Caller holds operation reference.
-+ * Caller holds operation reference and connection->lock
-  */
--static int gb_operation_get_active(struct gb_operation *operation)
-+static int __gb_operation_get_active(struct gb_operation *operation, int count)
-+	__must_hold(&operation->connection->lock)
- {
- 	struct gb_connection *connection = operation->connection;
--	unsigned long flags;
- 
--	spin_lock_irqsave(&connection->lock, flags);
- 	switch (connection->state) {
- 	case GB_CONNECTION_STATE_ENABLED:
- 		break;
- 	case GB_CONNECTION_STATE_ENABLED_TX:
- 		if (gb_operation_is_incoming(operation))
--			goto err_unlock;
-+			return -ENOTCONN;
- 		break;
- 	case GB_CONNECTION_STATE_DISCONNECTING:
- 		if (!gb_operation_is_core(operation))
--			goto err_unlock;
-+			return -ENOTCONN;
- 		break;
- 	default:
--		goto err_unlock;
-+		return -ENOTCONN;
- 	}
- 
--	if (operation->active++ == 0)
-+	if (operation->active == 0)
- 		list_add_tail(&operation->links, &connection->operations);
- 
--	trace_gb_operation_get_active(operation);
-+	operation->active += count;
- 
--	spin_unlock_irqrestore(&connection->lock, flags);
-+	trace_gb_operation_get_active(operation);
- 
- 	return 0;
-+}
-+
-+/*
-+ * Increment operation active count and add to connection list unless the
-+ * connection is going away.
-+ *
-+ * Caller holds operation reference.
-+ */
-+static int gb_operation_get_active(struct gb_operation *operation)
-+{
-+	struct gb_connection *connection = operation->connection;
-+	unsigned long flags;
-+	int ret;
- 
--err_unlock:
-+	spin_lock_irqsave(&connection->lock, flags);
-+	ret = __gb_operation_get_active(operation, 1);
- 	spin_unlock_irqrestore(&connection->lock, flags);
- 
--	return -ENOTCONN;
-+	return ret;
- }
- 
- /* Caller holds operation reference. */
-@@ -726,6 +739,7 @@ int gb_operation_request_send(struct gb_operation *operation,
- 	struct gb_connection *connection = operation->connection;
- 	struct gb_operation_msg_hdr *header;
- 	unsigned int cycle;
-+	unsigned long flags;
- 	int ret;
- 
- 	if (gb_connection_is_offloaded(connection))
-@@ -758,11 +772,17 @@ int gb_operation_request_send(struct gb_operation *operation,
- 	gb_operation_result_set(operation, -EINPROGRESS);
- 
- 	/*
--	 * Get an extra reference on the operation. It'll be dropped when the
--	 * operation completes.
-+	 * Take two references and active counts. One is dropped when the
-+	 * operation completes, the other when the host driver is done with the
-+	 * request, so that cancelling the operation waits for both. Take both
-+	 * counts under one lock, so the operation can't be cancelled in between.
- 	 */
- 	gb_operation_get(operation);
--	ret = gb_operation_get_active(operation);
-+	gb_operation_get(operation);
-+
-+	spin_lock_irqsave(&connection->lock, flags);
-+	ret = __gb_operation_get_active(operation, 2);
-+	spin_unlock_irqrestore(&connection->lock, flags);
+@@ -786,18 +786,23 @@ int gb_operation_request_send(struct gb_operation *operation,
  	if (ret)
  		goto err_put;
  
-@@ -779,8 +799,10 @@ int gb_operation_request_send(struct gb_operation *operation,
+-	ret = gb_message_send(operation->request, gfp);
+-	if (ret)
+-		goto err_put_active;
+-
++	/*
++	 * Arm the timeout before sending: the response can arrive, and the
++	 * operation complete, before the host driver returns.
++	 */
+ 	if (timeout) {
+ 		operation->timer.expires = jiffies + msecs_to_jiffies(timeout);
+ 		add_timer(&operation->timer);
+ 	}
+ 
++	ret = gb_message_send(operation->request, gfp);
++	if (ret)
++		goto err_put_active;
++
+ 	return 0;
  
  err_put_active:
++	timer_delete_sync(&operation->timer);
  	gb_operation_put_active(operation);
-+	gb_operation_put_active(operation);
+ 	gb_operation_put_active(operation);
  err_put:
- 	gb_operation_put(operation);
-+	gb_operation_put(operation);
- 
- 	return ret;
- }
-@@ -880,6 +902,9 @@ void greybus_message_sent(struct gb_host_device *hd,
- 	 * reference to the operation.  If an error occurred, report
- 	 * it.
- 	 *
-+	 * The host driver is done with the message, so drop the reference and
-+	 * active count taken when it was sent. If a response failed, report it.
-+	 *
- 	 * For requests, if there's no error and the operation in not
- 	 * unidirectional, there's nothing more to do until the response
- 	 * arrives. If an error occurred attempting to send it, or if the
-@@ -892,15 +917,15 @@ void greybus_message_sent(struct gb_host_device *hd,
- 				"%s: error sending response 0x%02x: %d\n",
- 				connection->name, operation->type, status);
- 		}
--
--		gb_operation_put_active(operation);
--		gb_operation_put(operation);
- 	} else if (status || gb_operation_is_unidirectional(operation)) {
- 		if (gb_operation_result_set(operation, status)) {
- 			queue_work(gb_operation_completion_wq,
- 				   &operation->work);
- 		}
- 	}
-+
-+	gb_operation_put_active(operation);
-+	gb_operation_put(operation);
- }
- EXPORT_SYMBOL_GPL(greybus_message_sent);
- 
 
 -- 
 2.56.1
