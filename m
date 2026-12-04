@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391227;
-	b=rPeJ1TdgzCRD0SwH5XfOiisVcMTAmcvLh4XAEhnqOPBROtXK6heYvPu2RvVuzKOJA5wL
-	 ZncTfjp8zOvs2iHqmaCV3yecOYQPAtHYUWd3EymIqI5UZuH9SU/VODc0Z8sJ8jdeHhVry
-	 uwLxfxzbXODunPNm6INo2FJueMZMFgJk5J9VzkC705L5tp82xNI8T6YLA8fVdDIEZxn7P
-	 GCOSrf0nviIbHhM99d9wzG8LShkCYAMbMhQlmSNs2A49tDwAXCFr9IUGNBVWY2zrBNWKd
-	 /pUudLSmomeBkPB6yWXTOQ1w8CYs4mzJNqW0xX5M5BTE6oO4OOxm47d8ygfVhKayBFw==
+	t=1796391230;
+	b=xQndi3dyvPD5avlkzrGdqRpFXBGQaD6nr6hrxNtMONtbK+m+Nex/XACM4iN93/cVzntY
+	 JT744R8faS2C2bi5Tk/V45Yem8IqNQT+1KUHHsuHbB3mboOSGCJLrB3p245Mbn1XLLa1Y
+	 +UB7n5908tcNYQDyQUsozT8sM8kv4hQFJ6nZnbHG4JCOmyjTtENGla82ehuqdkhI6aAhT
+	 wFxIx3kyGYvo2WHmf8IBNxLwujcZLBClt8otQ4nnrUubWTMhbdDrsLSnF888LgLdYjk3Z
+	 LvwHe1IEyQa8KSChfYOujCnkehFtQIWCkYpCr0lQYON0yrByLsYgxh+IEHI2cpt0BVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391227;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=I1N/s+Xt+Q4PkVPRK+bhNf/juJwizsMWP4pUYLaaj8U=;
-	b=MHfzijDZHB7+NtAxCsYOFAejzNYbrAkAUXITLvQIMb9sc2sW02PYGP/XilX15XhoCYqB
-	 GSJ0PAMSiRHA2xXDdNld265wlumuEeUM+Z9Y9aDWlay1f5/kleHe4swoTFux5eFa1pxa5
-	 jTb9gGx1w8kw+FIYky6PeNSlxrwHRgHfLn2Qef3NqHXSp+BOUwB4wRZHjnk4JYccRRT28
-	 Lsl3lYNrCVmaE6cWUO/0To9O9JmdXVXgIzvmRJLC8vhfUlbymliTvpx3q9H+6JpxZJipF
-	 MAIeI29lw4Z2eKWCa0Fyydm/0o8Zm8mmCtTq9quAwjmeCe6pMn4UNeZ+246/eoW+8xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391230;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=;
+	b=ocsSwUhbLFH1uLyPNaVQFO+x26pn5wGi5+aCW551J3tr4XIeHn/a5a5LjETtpzE2WFk/
+	 HA2Agw4th3e4/coqjXWwofHcpfQq/EjOLTeuNkENXjBxWWoRsNyIXOHwfDWGNXUEFoDbc
+	 hD+hA12PIS6eZQ8OfMgMB9NaVUuXAoxsrF71TjQLME3YOM/Al6w7xG0Zo9JEZFohI6xiU
+	 xRlwXgVWBkKKGcHxtSVLap5oEe7gWi9D4IwoeEKdC0y9CJ4/5Ye7gjS3snw6WgD+JZ/fp
+	 x86gMAM0ks4VjgN1C+YqdEoxw8Q3mLgput3QQxihgETQMaCwwh7WAXF6SutUx/efZLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TD8LBtnT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91EBD606A334;
-	Fri,  4 Dec 2026 13:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EBD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=hYN50QDA;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2CD606A335;
+	Fri,  4 Dec 2026 13:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2CD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TD8LBtnT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1A70014BF;
-	Fri,  4 Dec 2026 05:33:43 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 158A93F632;
-	Fri,  4 Dec 2026 05:33:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796391225; bh=0dNSCW3mwJMSPxs0EY6EbwjXAHhzUSuh5DdYeacGwYI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=TD8LBtnTORuErp9eMjpFrLeHiRMJC+vcYq2KEwbtkCO4A80X59aYxmhnORRLHCepA
-	 U3k2XNwxSRhcNpqr98a1aBOtnawJZGwTNhb7fhpYmJnnH81gt6rK+78J6qpcBVFEVF
-	 rHYcNmmpBaQfUY3cQN/ui2CCs0mFK3Rg2CSf85zc=
-Date: Fri, 4 Dec 2026 13:33:40 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Philip Radford <philip.radford@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org, sudeep.holla@arm.com,
-	cristian.marussi@arm.com, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v1 1/1] firmware: arm_scmi: Lock powercap state updates
-Message-ID: <axLBNKMFdiF8j7UZ@pluto>
-References: <20261204111428.1004885-1-philip.radford@arm.com>
- <20261204111428.1004885-2-philip.radford@arm.com>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=hYN50QDA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=HkaIbfx7ZVSzG6WjU0AcbVaNbcWWn0VfEvPX/zfPFLE=; b=hYN50QDARyhEbFtneWxnynQo8u
+	KCHlfbGv+L7Gsys04f5KcW/YIPU+8ceAU6MXBeiZVvnte9EdPlPZjZFoJXKGPsyppqMYKY4kt0AJF
+	Lcsq6/nJS+mQ8zq7qSF+yIQkdCeVFtf9jJpvigCP90LhU3PsaREH9cDEgPcsE86Lh+HqNEp+gyqW+
+	UkDnLLSALkdIc8QATlKsa4AmvVYFbTEEXdzv8/aBbOWgdyT0fBqAamcWjKmom5lbG3psv//5UNaNe
+	1DCxs4rOKJrFbjbGez4F8RQj1CdJ2EpJYhaG+XPIJhaDyBtT0RWsESZXOsvlay594KVvxNeEv3vxq
+	RIBHFXJ1eVNcNkcO5+9Smx8HLGA4lmgKy9tXjq4JOt+1yEeg/r025JqcEmoH8RPCyHXgju+Zwmd+C
+	il6wF4HL2J8HZdKtjZSnGd+xFe6ALZC4BJbRRc01uHJZFAVevDw8VSc01NZ0Pkt+5fwi5iQmRxsfg
+	zxhDBIdwnCUQ2n2BKy1VPYSg;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xZTQ3-00000000I8E-1cwo;
+	Fri, 04 Dec 2026 13:33:47 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 01/12] smb: client: don't add a decrypted mid back to an exiting server
+Date: Fri,  4 Dec 2026 14:33:26 +0100
+Message-ID: <aa8f1fdcf20d7420de9c3ad7a9f54d611f98afb2.1796391093.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796391093.git.metze@samba.org>
+References: <cover.1796391093.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,68 +75,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204111428.1004885-2-philip.radford@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 11:14:28AM +0000, Philip Radford wrote:
-> Add a per-domain mutex to prevent concurrent limit and enable writes
-> leaving the cached state out of sync during CAP_SET operations.
-> 
+If handle_read_data() fails in smb2_decrypt_offload(), e.g. for a
+STATUS_PENDING interim response, the mid is added back to
+pending_mid_q, unless the server needs a reconnect. The decrypt
+offload work runs on decrypt_wq, so this can happen after
+clean_demultiplex_info() completed all pending mids with
+MID_SHUTDOWN. Nobody completes the mid added back then, so the
+request waits forever, and the mid keeps pointing to the server,
+which clean_demultiplex_info() frees after its 46 second wait.
 
-Hi Philip,
+While the server is exiting, complete the mid with MID_SHUTDOWN, as
+clean_demultiplex_info() does, instead of adding it back. The status
+is checked under srv_lock, and cifs_put_tcp_session() sets
+CifsExiting under srv_lock before cifsd exits, so a mid added back
+before that is still completed by clean_demultiplex_info().
 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-1d52cced-b877-4a25-a7eb-fa3de15745f9
-> Fixes: 758cd5fc13b2 ("firmware: arm_scmi: Add Powercap protocol enable support")
-> Signed-off-by: Philip Radford <philip.radford@arm.com>
-> ---
->  drivers/firmware/arm_scmi/powercap.c | 37 +++++++++++++++++++++++++---
->  1 file changed, 33 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/firmware/arm_scmi/powercap.c b/drivers/firmware/arm_scmi/powercap.c
-> index e6dd18c6a154..144e6435869a 100644
-> --- a/drivers/firmware/arm_scmi/powercap.c
-> +++ b/drivers/firmware/arm_scmi/powercap.c
-> @@ -10,6 +10,7 @@
->  #include <linux/bitfield.h>
->  #include <linux/io.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/scmi_protocol.h>
->  
->  #include <trace/events/scmi.h>
-> @@ -111,6 +112,8 @@ struct scmi_powercap_meas_changed_notify_payld {
->  };
->  
->  struct scmi_powercap_state {
-> +	/* Lock protects enabled and last_pcap while changing a domain power cap */
-> +	struct mutex lock;
->  	bool enabled;
->  	u32 last_pcap;
->  	bool meas_notif_enabled;
-> @@ -444,6 +447,7 @@ static int scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
->  				 bool ignore_dresp)
->  {
->  	struct powercap_info *pi = ph->get_priv(ph);
-> +	int ret;
->  
->  	/*
->  	 * Disallow zero as a possible explicitly requested powercap:
-> @@ -457,10 +461,18 @@ static int scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
->  		if (!scmi_powercap_dom_info_get(ph, domain_id))
->  			return -EINVAL;
->  
-> +		mutex_lock(&pi->states[domain_id].lock);
-> +
->  		if (!pi->states[domain_id].enabled) {
->  			pi->states[domain_id].last_pcap = power_cap;
-> -			return 0;
-> +			ret = 0;
+Fixes: 1254100030b3 ("smb3: Handle error case during offload read path")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/smb2ops.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Use cleanup handlers all over this series and it should be much more clean.
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 8783738a31ad..91a32920aeab 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -5384,6 +5384,18 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 				spin_unlock(&dw->server->mid_queue_lock);
+ 				spin_unlock(&dw->server->srv_lock);
+ 				mid_execute_callback(dw->server, mid);
++			} else if (dw->server->tcpStatus == CifsExiting) {
++				/*
++				 * clean_demultiplex_info() may already have
++				 * completed the pending mids, so a mid added
++				 * back now would never complete, finish it
++				 * like clean_demultiplex_info() does.
++				 */
++				spin_lock(&dw->server->mid_queue_lock);
++				mid->mid_state = MID_SHUTDOWN;
++				spin_unlock(&dw->server->mid_queue_lock);
++				spin_unlock(&dw->server->srv_lock);
++				mid_execute_callback(dw->server, mid);
+ 			} else {
+ 				spin_lock(&dw->server->mid_queue_lock);
+ 				mid->mid_state = MID_REQUEST_SUBMITTED;
+-- 
+2.43.0
 
-Just this.
-
-Thanks,
-Cristian
