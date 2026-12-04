@@ -1,88 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385904;
-	b=nNZscl3e26+ej6JADCcYPJCSUArOZXOQR0bK6GFD/6SSv9HuWUVrcAbIoX6lKECPJFWi
-	 7f9awCVaBx8K6mkaNWWSR+z+r6J3KV5PqC5uIyrydR+L6dhA3xBi/Tj1ZipHlfVR0kJc3
-	 YafkINeBnu+L2hwcORZ1NSgQm6MrerLdPFD4BvjQcj7uqui+biseAXWnyjqKSBlqpiH9V
-	 OTuPIkq44HmMf7B0zWqAlbRVnv5TYc+lxXezwRioGMKVlUKU5OrMWVVebt1rHaUxsEdjC
-	 1ezzwzAHzblD0VxzYAxKhdjHctQkWGUGkryqACB27hD8a/4dUcbuNq7gXZ3IneUzlVg==
+	t=1796385923;
+	b=2RrJ3EeVvzMY+o/HZcdz/V1stD9ZBKDgAv3g0ZSNpQ6+U75+O7ciIrJNov6LzNpxf9Xz
+	 VJ60X7xoqUX9+1PHvCpgI2GexSqoJ+SSybwFprL6sTmMTfeqFpEQBGTxatAschzD5H61g
+	 O6HRTzSgzkaelI8I+EFi8woKiMNaj8jywzn8drFPmYdEy/1N/cXPIWerXxvyY5hMFosva
+	 jVjOtTA4b06AvCs1E9nullPoZkKFMf6OQ3KNBvDumbXy3/uLGxtyWX4uFRSjdJUWnffPv
+	 BEVYwanAi/qf75PZIzd5TfeJYzDb2g0Cstlz/Use96ZcNYBqm9l90SZGEfEkThgxcqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385904;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=luTwmA+Z9Z1L8tL3NMTlo3YGKqvb8ySFVH/J7u/PAgU=;
-	b=HMbHX6naJh0BxpuSYo4i95u2WaJ9e6UpcQzNHUF6rZABJmbagBpSCqgIRt49WEqb5KJ+
-	 nd70M+BpVPpc7iiYJGbDXqUgrP3ChGDuDBPZ7ZiVbXHALUZjdK9Lei17qJb75wwbtBLMo
-	 ReDTryJswnMjC77iDVdSDmehNopdRnthyfhNfUcmg1IcChX+CuSXKHqG36898Rb9XrQMa
-	 ooJtHcgUm1Ee3G1SUeIIv0exffNke3dPraGCQWdZQig7pvMlwmeJWWbJJZv5qKH3XAQN9
-	 JOfyRMKYrbnLnjCGoc+EMdr/hcLPbyjR9SpZzrq+0txJFAcxuHfbMyIIRU/pAYeZRtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385923;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Gmrx7vvtJk0jmwtb8gWhn3NECbcT1ZJn9qqrbPS9IzQ=;
+	b=Q7LEdAaBUdr15vEwAbz7VYKQShpd6/igI/5wP4zlBMqrZCLA5gmuvJa5vTepMlgkjUIb
+	 vZb3i7+e9MzwjxgtuKUkYUPEZy8SkMQtX8VOe0WbsvkunItVOwKngjCV7IQqgKFimFXWE
+	 MVGq/4Kgld3jgqqX+8Qg6+fwATOLjrVLLZaJaGGU2KosZ8NGb+pDd++3HOxFn25t9nIHy
+	 iQWpp52DqGBB5Lma/rlP/DssXJ94IpLXic6qlsULOiThzuUuPMcKsgt+pS8M0vCtETSms
+	 dnVZDNzprKqOxjTBHf8HRfzonDmAtMpEwui4uL5eQMkP8aYQo9uLZ0ztklulBUJszkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1HPnUca;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="DiP6O/bf";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB8A606A322;
-	Fri,  4 Dec 2026 12:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296A7606A330;
+	Fri,  4 Dec 2026 12:05:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 296A7606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1HPnUca
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66371F0092C;
-	Fri,  4 Dec 2026 12:04:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385903;
-	bh=luTwmA+Z9Z1L8tL3NMTlo3YGKqvb8ySFVH/J7u/PAgU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m1HPnUcaDpl/u7kgTSjZGAY9djMixdZiJdHDikg5sLYjygkCR5xi8bZW75w3nv3G6
-	 jxpKHLPnrJJt4em+uRWzxW0fmW1kcMdSwRz8IN+V9hmuQsWA5p8nvop1z7kYtA2DdL
-	 pi0X3m5O1HJJ7tDiiA9EA/YvJZBJU8HN2HnuDDo46MZeGTPcZWw0uw0BnamyeoFQ2S
-	 9psmlVqNbfgCSD1wOPtDr00xtl1us0vTaq08jgm1UVSvOvfuc4VrbJijjWvyCSevD7
-	 SL/9A+zcBEq5sW+ffcIMc1Mh51G/Y/K3b/BCUYfmLfQoFq8AdYn9wf/NLFTr57ufBK
-	 qvCflCq5IL4DQ==
-Date: Fri, 4 Dec 2026 12:04:43 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 26/32] mm/ksm: look up the folio again in
- cmp_and_merge_page()
-Message-ID: <axKsVUeksV8TnfCO@gremlin>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DiP6O/bf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796385924; x=1827921924;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Gmrx7vvtJk0jmwtb8gWhn3NECbcT1ZJn9qqrbPS9IzQ=;
+  b=DiP6O/bfTl+046LbiHybEhMCqo6ESHKToqqeh4knyl/t6zpt1oBGkarZ
+   0A2USwloH+NVZRZsW1MiL20VVz1QcdMSaGIr0K9NkP5GSBfrin1FeTn7s
+   cRzCpcrCpVFHFXeeuTfSIM88ozKOOjsO5GOFcpjj10NF4OIuDOtmn/JGv
+   1urJnqOQ7DOaPVIBTo8lOr2Z1tF+LZNeESYoh57rQMu9RF2Jp2dVm4yZS
+   J1C+l9VgA/3gHjiqw+wmWCiJuxnlb/OMgoKicPr0df7+oMDCe1woEYlry
+   aia0Ti/4nWPp94xWcFZLB83HnroEQ3R0wmuQZH9wDk8yyccp0bDZCTH8U
+   g==;
+X-CSE-ConnectionGUID: yNd00aIuS+2eS1tfnPVq8w==
+X-CSE-MsgGUID: FnTR+RMFRHK4UJ4UADNwwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5383758"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5383758"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:05:23 -0800
+X-CSE-ConnectionGUID: OUuiJpjFTvejKmEPQoWhHQ==
+X-CSE-MsgGUID: uvV0rIA0TWiOvCCCnex0Bg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13971668"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa004.fm.intel.com with ESMTP; 04 Dec 2026 04:05:21 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 9446498; Fri, 04 Dec 2026 13:05:19 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:05:19 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
+	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
+ unregister under sw->lock
+Message-ID: <axKsf5RiFT5nsi48@black.igk.intel.com>
+References: <20261130154304.90482-1-iasnezhkov@gmail.com>
+ <20261130154304.90482-3-iasnezhkov@gmail.com>
+ <axKRdxbxbLXY5ytH@black.igk.intel.com>
+ <179638309350.28131.17575846917506392240@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,58 +87,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
+In-Reply-To: <179638309350.28131.17575846917506392240@gmail.com>
 
-On Sun, Nov 29, 2026 at 11:06:57AM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
->
-> try_to_merge_two_pages() gets a page (not a folio) passed and can end
-> up splitting a large folio in try_to_merge_one_page().
->
-> However, cmp_and_merge_page() does not look up the page's folio again
-> after possibly splitting it, but compares the stale folio against
-> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
->
-> Consequently, we can end up locking a folio we hold no reference on and
-> never unlocking it, but unlocking another folio that someone else might
-> have locked instead.
->
-> Let's fix it by looking up the folio after calling
-> try_to_merge_two_pages().
->
-> This has medium urgency, as ksmd can leave a folio locked.
->
-> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Fri, Dec 04, 2026 at 08:18:13PM +0900, Ilia Snezhkov wrote:
+> Hi Heikki,
+> 
+> On Fri, Dec 04, 2026 at 11:09:59AM +0100, Heikki Krogerus wrote:
+> > Sorry, I failed to notice this before, but with guard(mutex) you can
+> > avoid adding the label.
+> 
+> Thanks for the review. While preparing v4, I noticed that Keisuke
+> Tsukuda's earlier series fixing the same race was already applied to
+> usb-testing as:
+> 
+>   2480026d552e ("usb: dwc3: apple: unregister role switch before taking lock")
+>   3fa9acc765d2 ("usb: roles: wait for callbacks on unregister")
+> 
+> I am dropping this duplicate series. If you would still like a
+> follow-up patch on top of usb-testing converting
+> usb_role_switch_{set,get}_role() to guard(mutex) and documenting the
+> lock-ordering contract on usb_role_switch_unregister(), I am happy to
+> send one.
 
-LGTM
+Ah, no worries, it's not a biggie.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-> ---
->  mm/ksm.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index 444bb7bb62cfe..90cc83275764d 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -2361,6 +2361,8 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->
->  		kfolio = try_to_merge_two_pages(rmap_item, page,
->  						tree_rmap_item, tree_page);
-> +		/* We might have split the folio. */
-> +		folio = page_folio(page);
->  		tree_folio = page_folio(tree_page);
->  		/*
->  		 * If both pages we tried to merge belong to the same (large)
->
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
+-- 
+heikki
