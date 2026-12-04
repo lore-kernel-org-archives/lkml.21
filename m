@@ -1,77 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417578;
-	b=PUT1gstIZPIGK3U4s/Tj1IgKW+xDUR7SgOoR5WXujQDiqfbgbzkQxEJV21P+sn1xI8yl
-	 7zVmzmGrenRY9yNpizV9quvbVF+Kib7CdPv4t+rxFbPXgXldXWRdvRKY0EkXjATiY93Rj
-	 TMjyWOABf1JVaQ1F/iddtxkE/yHWJcSTRD4lFmU9FCd33KHvM+0QCjYj9zwGgja/86KSy
-	 ZjK+KyHnYMUg1psfErS12G6+Smk7eKBmOgWd5WEWdXdUR3WkhgA5kki6erL5psG+JkeqR
-	 WFrAxS/t14KXBmPfuvENhUebBwKlTCMklFXoPYs6JT1ZZ9xVCdY8shcO1kc0UjtW+Fw==
+	t=1796417654;
+	b=gIDQuSDxeoYIwr18b8iiHmPZVN5ifJ4rB0EtomGLavOQ52z/ETxIkV1U4kazy5lyYsts
+	 gdWWulkhJkpoChQ71FRBzpQfL/ggM/G+4hcmNvZ3ETZRgEcHpQDIw22oPxbuAVzDPtDTv
+	 +SLbNr1D44RlN5uLEWorrjUYKUznx79nt1i1SkwL33wAzFCc1dFXsS7AJdylmImfBP1m/
+	 Yjn3BN21/VQqtljtnnD01pim50Sfu7m4lbp25M8eU3GfjbdvAGrwDRwKCBb7x1WnAessO
+	 ZMNLEqAuVGK/fXtvC8Tg/A4FX6Ky+CffhNlDLi23BzPs6ilUgr3tHcwOBr1JjKpG08g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417578;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=r8QoHsOrU5DLncMXSOIxd9JFb74yBriq61UhlatPziQ=;
-	b=OzKVjZ6ntA6HeYAHo6NRXzR2ltH/FyVUdNvAeKdbTh2wrhypG/nIqx15Tp2vhP4z26Wx
-	 bkgD+QRc5fhCfwNGhXq16RjmEAOmegEXVsdcLVzBsBrWwXHSw7+IJ1i0GUuxkZT1FV0xO
-	 3azjeR7EhBT6eZ+qPQGUYgBtvY4dBldwbqiOx0Lb4H3KwAqyptTLjoFQKfitw7mFKGAp9
-	 SD3V8FNf/W8Ze/l8QlkNzMKhVUy3JO1XhI5ec+YkbjgygLm9qD9DE2ugj0tp+kSL3IqeU
-	 7AS9XzbldmNjz+T3g5m/qjZXi4e7QyaW/NpuENitKcFltgZNlNQe2Afu3YnFloSukeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417654;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
+	b=rQRQ+aBsiz+bNor4QmsVFQOs5cJ6elG1ac9mMJPJO/GMHSZlyaaGPtMP+KplKGFnAhj7
+	 RRs+6qMq8ls9OQI/iAEyTD8Bu7UesXXrezIxXfq2RqkxkzlNa9vZYbsQxu3Zp/a/vVcM1
+	 oKFMkpnWaj2N1604Rdu1RIkczvg01JAxvmb+gJFpJ1z2ODTryCI05IFqgXJKKENSIR66m
+	 mo+C6KdnMbAYls2aZZZ1+fvOkfnZEhJFO5QkNiudwq9J1Vrdyby+SI4KyctYq3jNa/Rxn
+	 BGx6IL83GY1tgr1L+jhPVrq7fmQJGDF0Ndom+h8xv9juR5QBPdWjgq/SLmxVyecHyiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=kae2VPsH;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge;
+	arc=none smtp.remote-ip=209.85.215.228
+Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD33F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD33F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C79606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C79606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=kae2VPsH
-DKIM2-Signature:  i=1; m=1; t=1796417574;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:peWY74S/9lXdlKfV8OjKBprXBQc6
-   5FGO+N8Za2cElGYpQ2EsveGGiB5hycZqhAymDtujWinF73bzzyBJomnlsmQpXNWQqhpZKvEiLw4
-   MS+kCoMcAT/bLLIfw4/k9RJO+fNt4amoGRUyWXtvFWc9u1HII5/OIYtWo5tDBDcJE1jGqw2coZE
-   c36spgwd5me3pSLzRtLhzA/Gdxxzokf/igDIvuDAL6nbRXszhhxaV3iWNrnBwregoElZOFuALGP
-   +5OwZvRpHX+glYZ3pHRoC5n2ah3jchcPJQV6Raz9TSjUrp818PjiICPiac1kLrQHP0hqhOLJ7Yd
-   hFEijkko5ypelQ==;
-Message-Instance:  m=1;
- h=sha256:
-   FImAYJhke1+TnpTBh7kmiKXKhix/kylk52dQOvlB+0g=:
-   mVLAs5RU9JyW7fxk9huFMzlq54Vxo/Y3cR8jvX8vrw8=,
-  sha512:
-   Eu11vc6p/fbAYFRp/qRGPEW9sYO8Wmqa6q09Wh/7thq6ruetYcgNyRpMjejjYkz0TKAARCbZsQ1JbzL/iTW9QQ==:
-   SVwHXtRrEorYOd4+Q1LdHi3qMHQFsNsySXK/VgNb6uBHXNK+VvVgPUfU2miyz7CaHzKo9jenCy/xKbYP3bJbmA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796417542; x=1797022342; i=w_armin@gmx.de;
-	bh=r8QoHsOrU5DLncMXSOIxd9JFb74yBriq61UhlatPziQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=kae2VPsH7uqiEoURPhb4rFD9HEIf5vw1vIxj/FkiWe5Q5p/bk2N8n50giBZfAfmG
-	 4etc7uVwndMjFNeYtplhE5e2gw7r2qeYxlAHJz93rez/0EEVIWzXSaRDvnDW3I3Qg
-	 ABsy7PBThp0PijKp5BN55oOeseJlqf4zuVpp2h+hTJR/JV73ErN3A+2CdDY+eK3RX
-	 MpcRaVr5byJbdRR0my/KU4WIvvpIL7S49DBqT/jG6ijWiHNT0ErgcvQRnD/GRmHyu
-	 49WPdzRznbzYK6GvUGlFU4pGjTrB7vNkE26NpUR0qz+13tS669hd5EXAbmU5fSth9
-	 Wyi+zImrStJ0/ldyXg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mwfac-1yNqfv3PMw-00rN2q; Fri, 04
- Dec 2026 21:52:22 +0100
-Message-ID: <df41c6a2-4c09-4582-80a7-5880b183a743@gmx.de>
-Date: Fri, 4 Dec 2026 21:52:20 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge
+Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cd69954c755so1345319a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:54:13 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417653; x=1797022453;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
+        b=Q8VQpJRHgEjSnIGm1k2xSLn9+ruismXeZtz37McJCa4uC8RekJttYaxINs2Qwl1F6u
+         BzgyBM8JU1aFmdKMhxa6Mx/JoCbDrIrddCBRYH0bPIp9JxcfpiAszC3EAKW4e7+GuF35
+         RoeHUaJF1aIiNUKW0/fP46F2xwazOmnlZ2yE/3XQAeo+WoEczsG6s/6JnZCNmstbEAJ6
+         RLj6vCXBzrZJBcZMQIBdxL7Zf/YVyVdTSiQ4SW94Is/7WA1IQppWEfQhAzXUDxgt7f3N
+         6vMD4UAxWpslw3FdMFqtlgtpkkrceH1AxGHfkyd2+U58mrLsoPUN/nSIo7w1QBG9E11N
+         LSMg==
+X-Forwarded-Encrypted: i=1; AL+hErFRT5TkX3aAB+HFQ0kIFB9U2DcU5EWxoyKz/XaxJLnkdH63/l7l/nQUYH1QxQP3Cr5dgJTxJSIAvKrRV7I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/MXxbPOWoVF+S2dDAWnVndTPitZkqgtWAKopmAfhQQZ+ZGwVw
+	mBr+cTA//Cwl6olwPrKCDIFTkY+qcHUUtdWxaPTwObuHOr4zJj4V6VsQGIZCxEhBDXQbCfbWhRq
+	CjCCcd1Jy284a8CGq4AQ4sO5NOst5GQK899XbGQubQCIAUqXQFvxgjUzgar98UGmH9q1vHwm+bG
+	SloakzdnF1eRh24pHNX+Ia/iRzse2e+xH7wJkKMBMZ849Tq1WokkYKrOqJtgu/4X4EgkFD0eene
+	xb8zqruY2xVBaymiH3RVVNh
+X-Gm-Gg: AZFdTZcdatJ1yl+np2ImwAn4DfaN2KmoN01JhqnGiuobLdabrEXIxa4eIZ7txHDP8Cu
+	uevSLGPbvMj2YJuqQQ8zcp8fUdKOC4eYKoeV1zZSAbV3CtHlqT2XOuKKbX2lYenyGm49QHbymqf
+	42Bm6T6D2OU/zvK/Y2scg4eLGwauXkank2QJzGBtOvSrVWTdWJGPnAJj3pvG9N6Pl5Bs8tx3R1V
+	pb1AhJXRVSZ1JGeB9RO+VPBl0Oz71oloEjmQYvuiPnJAMiSltUQd7WwQFC1I55Cp9vmrcSxCHmq
+	okNU7OftakVKT/Waujlqsr3u+8N92zNdA+1H4Y/qpTOuPtJAOFmFiFHwh0ORwVxuBoYiOXOqLEB
+	0vV8NyRl7Qw0gYaF/Nt6M5NVPGSK1Dv3uAQelESbGEWDnEg42+iuM8X2/mqWNNkv4AC5caUULdU
+	2L7cRgARdrY1mLYu2QHb7je3Ptmdb1cbXQID4QEaKu
+X-Received: by 2002:a17:90b:5291:b0:3b4:f260:72d8 with SMTP id 98e67ed59e1d1-3b5e06a473cmr2659186a91.58.1796417653175;
+        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c72ff2b4sm4358246a91.0.2026.12.04.12.54.12
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921de759a01so32794656d6.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:54:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796417652; x=1797022452; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
+        b=LewhiYgeOsUxRtAbkcv/pygQUterDrfBxu3JoKbnMy1LxnZdmMJLbAAuvRWrxCbl5l
+         1F4PMvwBP9v66f70nhvE5VXdQR+Kcafb9H0WiCugu7uBbdSwFYvxfbml/qwsC0JD3xVT
+         N3L62KloS1XX3kyz9DXJxgNA7A1XrxHTEFJwk=
+X-Forwarded-Encrypted: i=1; AL+hErH2eAL8fe0NUQr/qui+ndjmc9pYZjuta6CluK8SFvZriPlnXR4e9oxEmBFBsqi7Pwe8mxdadL38jM+M5SE=@vger.kernel.org
+X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972976d6.24.1796417651922;
+        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
+X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972496d6.24.1796417651311;
+        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a2469sm30933886d6.33.2026.12.04.12.54.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 12:54:10 -0800 (PST)
+Message-ID: <093dd092-0af5-46e3-888d-a897dc0b493c@broadcom.com>
+Date: Fri, 4 Dec 2026 12:54:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,189 +107,139 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: linux-next: manual merge of the drivers-x86 tree with the pm tree
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
- Mark Brown <broonie@kernel.org>
-Cc: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Hans de Goede <hansg@kernel.org>, Mark Gross <markgross@kernel.org>,
- Jordan Brough <jordan@brough.org>,
- Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
- Linux Next Mailing List <linux-next@vger.kernel.org>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-References: <axLgHiAOH-r9fH39@sirena.org.uk>
- <CAJZ5v0ja63SWfLB1zTS0RT4zKiBecJXkmwd37zRjF=n7y2HgYg@mail.gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <CAJZ5v0ja63SWfLB1zTS0RT4zKiBecJXkmwd37zRjF=n7y2HgYg@mail.gmail.com>
+Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
+ router selection
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
+ dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
+ jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bcm-kernel-feedback-list@broadcom.com
+References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+ <179635843084.3146.1303610985327893701@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <179635843084.3146.1303610985327893701@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:759Louwo/9xk67dYrLTN1SB8s47tlXveWaXH1e6AC2BjQGazlEA
- Ag7VsKm/UrlX2Or18V9yRPqK7v5Qgry9SxsNPLotOo0df/vqmsH8T80fPcETVJV8k8zOG4S
- qgjcjEUd7+gAIK1RRe7ijsfESfmjUo0WOXsspJZk7B59ijIJsIUdxYYS5NRXTnWmxIUPoiE
- GT0/Q/gU7DiKIb3V/dTCA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:l4e/IWVHhs4=;REJg7AGQqF7ikVVn/y3nUd37xUN
- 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
- GET48WngP/iTq8k2NCah+KswA8Bju7jWsAgBQ==
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Am 04.12.26 um 16:50 schrieb Rafael J. Wysocki (Intel):
-> On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Mark Brown <broonie@kernel.org> w=
-rote:
->>
->> Hi all,
->>
->> Today's linux-next merge of the drivers-x86 tree got a conflict in:
->>
->>    drivers/platform/x86/uniwill/uniwill-acpi.c
->>
->> between commit:
->>
->>    e8303c339ce44 ("ACPI: battery: add acpi_ prefix to the battery hook =
-API")
->>
->> from the pm tree and commit:
->>
->>    006fc2bb612d6 ("platform/x86: uniwill-laptop: Expose raw battery cap=
-acity to userspace")
->>
->> from the drivers-x86 tree.
->>
->> I fixed it up (see below) and can carry the fix as necessary. This
->> is now fixed as far as linux-next is concerned, but any non trivial
->> conflicts should be mentioned to your upstream maintainer when your tre=
-e
->> is submitted for merging.  You may also want to consider cooperating
->> with the maintainer of the conflicting tree to minimise any particularl=
-y
->> complex conflicts.
->>
->> diff --cc drivers/platform/x86/uniwill/uniwill-acpi.c
->> index 0aee0219cf0e1,e2a6a704e942e..0000000000000
->> --- a/drivers/platform/x86/uniwill/uniwill-acpi.c
->> +++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
->> @@@ -2224,7 -2269,12 +2269,12 @@@ static int uniwill_battery_init(struc=
-t
->>          data->hook.add_battery =3D uniwill_add_battery;
->>          data->hook.remove_battery =3D uniwill_remove_battery;
->>
->> +       sysfs_attr_init(&data->charge_full_raw_attr.attr);
->> +       data->charge_full_raw_attr.attr.name =3D "charge_full_raw";
->> +       data->charge_full_raw_attr.attr.mode =3D 0444;
->> +       data->charge_full_raw_attr.show_const =3D charge_full_raw_show;
->> +
->>   -      return devm_battery_hook_register(data->dev, &data->hook);
->>   +      return devm_acpi_battery_hook_register(data->dev, &data->hook)=
-;
->>    }
->>
->>    static int uniwill_notifier_call(struct notifier_block *nb, unsigned=
- long action, void *dummy)
->=20
-> Thanks for taking care of this, the conflict resolution looks good to me=
-.
+On 12/3/26 20:27, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 9 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 4 · Low: 5
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The commit message, the block comment over
+>    rt6_strict_router_select() and the sysctl documentation all say strict…
 
-Why does the rename operation add partial support for charge_full_raw?
+Right, the wording was wrong. Strict mode ranks a router without a 
+neighbour entry below a reachable one whatever its preference, which is 
+the opposite of the "assume reachable" rule that 3630d40067a2 implements 
+from RFC 4191. v2 describes the mode as RFC 4861 host behaviour with the
+RFC 4191 reachability assumption turned off, in all three places.
 
-Thanks,
-Armin Wolf
+
+> - [Medium] The commit message says that with probing suppressed,
+>    "unreachable routers are recovered through round-robin and traffic-…
+
+Agreed, and the commit message claim was inaccurate: round-robin and 
+traffic-driven resolution only recover routers while no router is 
+reachable. v2 states that a router which is unreachable while another 
+one is valid carries no traffic and is not solicited, and is used again
+once it sends an RA with a Source Link-Layer Address option or an NS.
+
+It si correct that probing it would be harmless while a valid router 
+exists, since INCOMPLETE ranks below VALID. v2 keeps probing suppressed
+unconditionally to keep the mode simple, and documents the consequence
+rather than hiding it. When no router is valid, a probe would put the
+probed router in INCOMPLETE, which outranks the round-robin candidates
+and defeats rule 2, which is why it cannot simply be left on.
+
+> - [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
+>    (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
+
+The mode is meant for netns whose routers are learned from RAs, which 
+are never ECMP siblings. For legacy multipath routes, v2 documents the
+behaviour in the commit message and in ip-sysctl.rst: a sibling whose 
+score is negative (unresolved or failed) is skipped, and otherwise the
+flow hash decides, so neither the ranking of INCOMPLETE below VALID nor
+the router preference applies among siblings. Nexthop objects keep their 
+existing ipv6_good_nh() behaviour.
+
+
+> - [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
+>    VALID) is only added in rt6_score_route() for routes with a gateway…
+
+Same answer: the ranking applies to routes with a gateway and gateway-
+less routes are not ranked, so they lose to any gateway that is 
+reachable or being resolved. This is now stated in the sysctl 
+documentation and in the commit message instead of being implied.
+
+> - [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
+>    routers with no Neighbor Cache entry in the same "unknown or suspect"…
+> - [Low] The in-tree documentation and code comment describe value 0 as
+>    "upstream default router selection" (Documentation/networking/ip-…
+> - [Low] The sysctl is documented as "strict default router selection" for
+>    a CPE learning default routers from RAs on its WAN, but the code is…
+> - [Low] The block comment above rt6_strict_router_select() says that
+>    ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
+> - [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
+>    times during a single route lookup: once in ip6_pol_route() to decide…
+
+- the documentation and comment no longer call value 0 "upstream 
+behaviour", they describe what it does
+
+- the scope (every route with a gateway, not only default routes) and 
+the INCOMPLETE rank (a departure from rule 1, and no rotation while such 
+a router exists) are documented, and the "round-robin" sentence now says 
+"none known reachable and none being resolved"
+
+- the comment no longer claims a guarantee under concurrent lookups
+
+- the sysctl is sampled once in ip6_pol_route() and passed down as 
+RT6_LOOKUP_F_STRICT_RTR, which also drops the per-candidate dev_net() 
+lookups and the rt6_probe() early return.
+
+pw-bot: cr
+-- 
+Florian
