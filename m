@@ -1,74 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374330;
-	b=rApoHzWx+xF3qehVVKKL2RhxXdW4LJfN526igo4QjqVZvac3p20EkevVqRb0RsXifXon
-	 teUCwfNXpw1nh+e6IEkTYj/gYSygDe4gAlPfbBF/dCAOhUum/onTyVXOf1Lg9yJNQ0IeD
-	 cEOUZ1U45Ds7r3hInrhEW7pzOtjQbJEPKXnF0Rc0KcAYDo10LgiBg1YSCzdYoyzF16576
-	 jDOJB28ubFf4jLGBb2szFM93R4jaEeZSvuYr8kXclw4JMRWxo/CFnU9GeiStwlHmYPfjf
-	 4kSCN7OdeRpj7DqligYNGPr7ZnjE4eC+U5AlEUHojjpyKeyq2CEc1+NPRkDPw9kghxg==
+	t=1796374342;
+	b=pc/TFdc4cdjeuYXF60VysTFf3+u6CLmWLU1tQ0W1VzUJfiOjSngJHPY8F5mSokOCa66W
+	 pgYN1htzkQkQlPdju+zlr/FLBXl7eLJjVZ1fNQsJKs23Tq8PXh+owcuzY/XNan49G6RO4
+	 98qqpdErjWut7OaqIRr33XQ4WE5GleBGyYNdHnD+KYcSU7taYl/bI3bKBfJD9/4I6jr79
+	 oJ4lJixN2T0V2kkKA79Aw2wHpB4i3zAGS5JlbCooKj/ylo+w9gknrOR98iVPRZTDoN7LE
+	 lXJI/xRS36Ad7ZcYlgra98TtXg6fH/RH0aVEtljqvNh+GDFux6rJqRBjfKdPG85mf7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374330;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=b7XuhgAOBphb7wrNJmFYKlVJScQMYgj+NiSaVISUd/c=;
-	b=cXZ3syUpRvWIio4oTvQGSiPdWaQkgSzR1VEsU3aHywc0TPHsaDf2u9p53gZXhPOUcM2/
-	 6kvdDOYKPvvBEp2JODS5p+FYPYs9hbiC2QLD7YKIbhVlZZovgi6NFdF94fFXaWjLJahUw
-	 h0J6rekHCgm/oPGjxKDwxRTSnsyrotnsohE/edKTdDGIb+bTgp0lq4e6uIe4hYbaiDASK
-	 RR5y0EYYP1EA31Q35NWyBe1PBt/yistbD6fl8HTXmMvPcJF2ff5+Wy9ploICn+QGsmaaA
-	 GB2A5wV8MwNc4x2TB2de8lnXIdp+j05L+dHrGj6JY1FuWVUVOzhfNie/uUvvn8V4sEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374342;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=9mjZu/kenyrPvI4quo1xTb4y/vl9IqyWCjt+RBMgj5A=;
+	b=sfkgt/gMtmQ6mxiyMkq6li3x4ffddztpgdZwclvRBByIVP45wmVLw9zTSotFcH1JzwlH
+	 bI/I5G6Upe+FFGkx9Djtk/JpSg9meEPL/ZCWhgRKjmWApFIso5vn9PI7tnc8By5Baeiuh
+	 dniC38db6dghBK9oJvdr5UFIFO9t64/Fz1Ij98ilxpWSuEZZMmA45Iw0fcQrj5MF8/jMY
+	 qMVnxsWWlP0YJQWRG+9zo6nwOO6zY23xlWPEQ9kLeNo8RYE2QoOlxE6UeboyJKULhN+6W
+	 cq8scYZbPs+USbZ7nv3logFNFu5k5DOb93dYRsBi1uWMRF4hUKbt6M9ZiOJaxXRbkYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=QaOoZPKP;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=y8NvGfHU;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6016C606A32C;
-	Fri,  4 Dec 2026 08:52:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6016C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D964C606A32C;
+	Fri,  4 Dec 2026 08:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D964C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=QaOoZPKP
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jglc06GD6z4HBZ;
-	Fri,  4 Dec 2026 09:52:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796374320;
-	bh=WjO999KxBWA6naryR1rQsopHi0QnWG2cUlxloaNPvQg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=QaOoZPKPyjNDpxCQcabQSDfOp2Qi6VEAzCmiJWuaxnAtlFIKqHbcQDwKtwG9AsI8R
-	 Bld1AQv/qB2vLNHp58v116dSkYBZlLkYo6EH6FACDYy226WscM80h0YfwlKGhyB79J
-	 N3byfhRuTQhY70wadSuODdxadeYjjInxijDX3814gi8c07OCot6yuV4wDf/k4JLXjt
-	 12++HUoSy4mLN2YAqK5AQQdChuJtdUn7BrkcLLOOTixR2WZksbNMy3BpuuZB8AV+e6
-	 oWtDzyBckKqa3i3KgbTXjkoPovQUO9fVfrXXbFxMkOohip//7gGJHKwveYg8z1Le4D
-	 2rG9Ax0B4lY2g==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jglc05WRPz4G7N;
-	Fri,  4 Dec 2026 09:52:00 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jglbz4Nvfz8vL9;
-	Fri,  4 Dec 2026 09:51:59 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 6F2D95F8B3;
-	Fri,  4 Dec 2026 09:51:43 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <a02184bb-5ca2-4d3a-a7c8-9a55d1f18f16@leemhuis.info>
-Date: Fri, 4 Dec 2026 09:51:41 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=y8NvGfHU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796374335;
+	bh=9mjZu/kenyrPvI4quo1xTb4y/vl9IqyWCjt+RBMgj5A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=y8NvGfHUBVzGeft/gmewjN4Wtq02bQVYHjSaZWcmOhlpUtHPpIkChxX6VLQSEUKJi
+	 u/w2GQd3zUIT9767kl9epXpvZRmQmsqFszGPEjekstPNZZvo1bOR/VIbDGybsvmhtp
+	 u2zS5zwAdA7qz2MYAqkbPWGECD5C6qb1VP+YeZsc=
+Received: from [127.0.1.1] ([223.66.55.193])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id D0D0AEB8; Fri, 04 Dec 2026 16:52:13 +0800
+X-QQ-mid: xmsmtpt1796374333t0owgf62u
+Message-ID: <tencent_982B6A46938250B7EEC18DA0B07255C66009@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499us+NpyId0kYw07rLfDnP9W5lCwniqFvcAQidMENoN3xSnD3KC7D
+	 1rcEunDFpu49mI7ovYKpFEZnXGIqFejbLj5qwMwwSYLMFcSLrcx5W4xGKK7bHjiIbVjgJzUAqWmM
+	 m7U7MrW4qcyAgjV/hRYREDuPJELFNV+fducPy1arIPHUK0jUnH1cgd6haHZ79OZTO6gbW7fHCcD+
+	 TpLs+KcUX6nLvnuzHcq/M7gpVCK1VtR5TR7DpuED0EItw7hxNIBaNqTZTsu9TORS4muwD0rqQ+OB
+	 +PgFjoL9TjzcsfLmCaIs5nIxyA1IzoGpjRuNurazxqD9dDcvp54yLurVvZhZdqXmR3oO8leZyetF
+	 73uZtgcZzoQppypgQtZFfMZyjBJRyoR1WpLmVvYIeF0kUXSB3FZg26kabj4oPfSBEYAhSv0xFfFg
+	 ix00Udb2O9aDwZAG9SGypwEEjHyjHJ1iSyedWwva48rpB/e70c81hSX0IXoDG7ZtwBwvyxa1WKdk
+	 XhUmYjxJQcYbbdmwqMQBWcCwTPX40YvHuYDsyoXZLRKxR4D0Tjvmxx5PYf0m1tKuC2wrf57mIAsr
+	 Wo9/YVdUuUKoOPxB5+DTTtPIFwCed4aByoGqPfHnvp0gD+WBy0z3wOiw0HNiYugC6aQ5kx6RU8VD
+	 5pf0l2482DOB0QnKlSp+bG68W1i0/V/EfJsWe8uQE6U7Iy3L966I7s092lr70mfeaWoq+wCLx8j0
+	 4HCCUNpqdxO1hs1YAshvyGjPXpGiO7k2KoyZRWnvsZsiVqzAxg+XOGbUHODUcZOBagEjTp2p41NQ
+	 vvv22kX5FdTAAr7sxinkzJxfyB3qCyEehMUb+aGotAtc1wy0QiLSvGmdrQJQDQlouZ2PfetoESV6
+	 yv3IAUEkRKq382fo2OEAOf7xeoak5DimWXXuOSqE0ZtJpbAeUr9Bk3qLI07VyZL8YtE+M3na38Ap
+	 8XVFXUYOnkqY++6i3vAy7Z7LdB+En3wBmPlKCp4l73SDWt9jJNUhPHQBTYQSa1NlIsBgszxOvWDN
+	 8OKSNqRDHz1Si0rn9r6vfWLdHXf3b8RDUywf2gvr9Txo9BNWjL/cVLQkfLpl+KyeBHNJ8Szc9M2i
+	 fQKuBunJ5cSMSMSJsOifRGfXmZwqKtWmS2vNSV
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Wu Zhipeng <zepwu@foxmail.com>
+To: Alex Yeo <alexyeo362@gmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>, Kenneth Chan <kenneth.t.chan@gmail.com>
+Subject: Re: [PATCH v5 0/2] platform/x86: panasonic-laptop: add
+ platform_profile support
+Date: Fri, 04 Dec 2026 16:52:13 +0800
+X-OQ-MSGID: <179637433316.226510.11748360150055503274@foxmail.com>
+In-Reply-To: <tencent_44855C92B1AF8A9BD1A820DA2D14703EA807@qq.com>
+References: <20261203085856.1005881-1-alexyeo362@gmail.com>
+ <tencent_44855C92B1AF8A9BD1A820DA2D14703EA807@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,80 +85,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
- "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-To: Baolu Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>,
- Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>
-Cc: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
- Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
- <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
- <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
- <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
- <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
- <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
- <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
- <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179637430416.981325.12981063352670401197@mxe9fb.netcup.net>
-X-NC-CID: kT8rInWMmp+Su1al+IqlBx+ozOiY2HdeUd+IfZGhzwhG60+dV8k=
 
-On 12/1/26 10:04, Baolu Lu wrote:
-> On 11/26/26 07:27, Bart Van Assche wrote:
->> On 11/25/26 2:51 PM, 70sp wrote:
->>> as I mentioned in the referenced regression thread I reported, the
->>> patch I sent out was basically an example to show that it works for
->>> my use case. I wrote that I don't think the patch is ideal (in fact,
->>> I think it's an absolutely terrible solution to fix this). This is
->>> also the reason, why I just sent it as a snippet of code.
->>>
->>> Please take a look at the code before the regression started to
->>> occur. It was implemented universally. These vibe coded patches are
->>> horrible compared to the original code. We are literally making an
->>> exemption for a specific CPU in a place where it shouldn't be. The
->>> actual correct solution would be to make a patch which works
->>> similarly to the pre-regression state.
->>>
->>> If we are going to merge something that is made by a LLM we should
->>> at least make it good. Ideally made by an actual human.
->> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
->> Fixes: tag)
->>
->> Is a better solution possible than the patch "iommu/vt-d: Disable
->> superpages on Haswell with integrated graphics" I posted here:
->> https://lore.kernel.org/linux-block/
->> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-
->> Ubrekb7LPwlRxhCW0J91UBf- TqeRoJQfgYIYBRvMsPmE-
->> Qs1eAg5zbDP0s58=@protonmail.com/T/
->> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
-> 
-> I noticed that there is a similar fix here
-> 
-> https://lore.kernel.org/linux-iommu/20260929151832.80069-1-
-> johnathanc@novasilicon.dev/
+Hi Alex,
 
-I might have missed something, but it looks like this is stalled again.
-And no wonder, even I feel uncertain here, as there are multiple threads
-and fixes (some of them similar) for the problem. Will likely be similar
-for maintainers, so I suspect none will take a closer look at those
-fixes unless someone re-submits one as the agreed on path forward
-freshly, containing all Reported-by and Links to earlier discussions
-(the one from Bart gets close already from what I see, unless I
-missed/misunderstood something, which is quite possible).
+A correction to my Tested-by: the numbers and the tag stand, but a few
+statements were imprecise.
 
-Baolu Lu, could you maybe take care of this, given that you authored the
-culprit, even if that was quite a while ago? Unless somebody has a
-better idea.
+Test environment: Debian 13, 7.3.4+deb13-amd64, built out-of-tree against
+that kernel's headers, on AC. sv off, power-profiles-daemon stopped and
+masked, thermald not running.
 
-Ciao, Thorsten
+Source identity: pre-image ef2ada1b, post-1/2 06b45043, post-2/2 and the
+built .c cb0b9bd4 -- the built file matches the post-2/2 blob.
+
+Mapping (CEFM/EPLE): cool 0x0/0x1, quiet 0x1/0x1, performance 0x0/0x0;
+SEFM 1 + SEPL 0 reads back as custom.
+
+Both nodes -- /sys/firmware/acpi/platform_profile and
+/sys/class/platform-profile/platform-profile-0/profile -- accept and read
+back cool/quiet/performance; they differ only in the errno when rejecting a
+value the driver does not support. custom is read-only (EINVAL on the
+legacy node, EOPNOTSUPP on the class node); max-power is a valid
+platform_profile value but this driver does not expose it, so writing it
+returns EOPNOTSUPP on both.
+
+Two scripted s2idle checks (cool and quiet) kept the profile across resume,
+and a write after resume still reached the EC; no module, ACPI or resume
+errors in dmesg.
+
+The 3x4 AC campaign used direct EC writes (SEFM/SEPL via acpi_call); the
+module was loaded only to report platform_profile. Medians of 3 rounds:
+cool 10.09 W / 47 C, quiet 9.92 W / 54 C, performance 24.22 W / 74 C,
+custom 25.16 W / 84 C -- the fan toggle moves temperature at essentially
+equal package power.
+
+Evidence: tag v5-test-20261204 (v5-ac-4state-20261204 for the campaign) in
+https://github.com/numuly/cf-sv1-2-platform-profile-evidence
+
+Tested-by: Wu Zhipeng <zepwu@foxmail.com>
+
