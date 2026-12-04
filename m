@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365883;
-	b=OSSC8Mt50GBhCqDGDXBmHzHfCpCKWOvdw25X+EhCw7Wcs2wdTSq+FnGeSqWWN8rbPARw
-	 WxZIoJ9+HnCb6Hqbuh77G2Vk89dT0GNvboXlReN0nlkLwsshuCTRmvsznIV7chDLDqfBn
-	 G4ijpQ4CvnOmTYZt0wKa6fdW1EA8dRm2SKG/l5eLoKuDiXYvafLOFww8AHglNv9Np3ekn
-	 EOzCoTEvwmtYdsZdzg+U9wY5PnrNcyMbN3EOrTIJEYzk93aXBYgu89HSCIH7EMEeI3dtu
-	 uZdjzczuL47NVYy3Iau83obSMBSGQZ/rEaX3EWQKsCGEdAMMBYVAz7m002QSqmtg+Ig==
+	t=1796365981;
+	b=z4MU013rfNH6oJk7qchfzt7l743szUb9BkuXNSr+TGgD0SLC4tPSJ8EqJm5bOrmPfKY0
+	 p2KrDlUXU2e7qauos1HUM+GpQbfGQVSVtjGTJ8ax8VuM5MO42hdC+PF26QYTaYyxijV8f
+	 p7s1yN0h0MRV3/W9yuB/GiHHg91xARGxL+Yc2LxQ3+GxHZqI4s4B2SRvesn5u5o1ahYgh
+	 YDpmHTpkBlYIH1g9X+W2H45EzJQvexChlhvWLfQLRWUEm7Y+7oNZBh5xaL/zQ0W03faH5
+	 yC/SMPCNAGQzSwvC77xAfNAHZLl042tzWxfcw60M6rh4TzOVWMkn++UGjAZlJAkLRzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365883;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=QtkIaUH1PEVHMCHE8+MVOXk85k6Fky9YmPA1QH8CokA=;
-	b=rbbbnBD6qAQsOy+HCcSfpg0oPFxr01Hfi3wv4dLbetNfVTNnJI0gh/zIRcfwQOFA02+b
-	 IVJPSYnhacD6G5Q9x4u6vIdn2h9ai886VZ14EDInMIfL5CLEHh40LL3YXXxPOMF6mohZy
-	 ugq3PjwjidGAibQF/slWlKEOiei4vUj22t2CBJL42MRLhaGsiccrYayFIwkF2wSK2CD3K
-	 DnLclNKdzrOKoHmr7tsEtfwLIXn+DBbSA8+e32Oq8yrdX4+THhuoXy7gkg0iC1crPbU3y
-	 1MLb75re2P4Sa8Gr5g3ib4YbYYZw13PReS5r3owDzhOdzptPq5H7o3McYwYqWYp9e2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365981;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=Dfmp2Lq0qLb2D5KoKWeKphWtNKIazHknCJNzejTkUAg=;
+	b=H+ibCoPTyPYvxHPQCHuVH46YlWlJHufgWJpsxmQ6H4I2QV3CpXlW2uzw47KDmhNxXByc
+	 ZD1M3WggxO5G8gEoI264fchqcjxpKjfMNC1wP/KTk8q04aC9c85MN6RP4J/D9VFtVEVuk
+	 jLA4Y+iKAmBvOO+FIdFLM3n7vFCe7IUIAdqmymIN7pl3yNOD/6qb0G9ZpEY64lSWDbxPo
+	 ADISqYSMrm+JmKUBHMyTv8PCxN9flmGEcIhsFJ+oPb3OOTRsVYEJeZTYZpGZAhCwZKBRI
+	 UgfLu0IVkDmkkg+/YMdlINTqqOYAlCfaBjlxXHeotDK+y/MOINihbz/npXDYKRBwqcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G4h1PCVV;
-	arc=none smtp.remote-ip=95.215.58.239
-Received: from mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=listout.xyz;
+	spf=pass smtp.mailfrom=listout.xyz;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CC6606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CC6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G4h1PCVV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vyK6OsINFQZkVXC8MII905Z9fjG+qs/TNcbT2hDweH8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796365879; v=1; x=1796970679;
- b=G4h1PCVVHIjVmlu3i7j3Pz4sqg9fL+a5/zSQ5DWlV4f8z9WP2XgM0ZDjrne4iEWkegOF3gon
- vRGYbDvLFgWgrF+9sfL3C5AZ4cNGTubE3fXXxVAq55rFjX0DxnFDx7jL13RP2WKBroG5jg6dxZX
- PvSLAHhtbhEmlF8r8O5dh5nA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ef0d66ff424df810;
-	Fri, 04 Dec 2026 06:31:19 +0000
-X-Mizu-Trace-ID: ef0d66ff424df810
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AC4606A32C;
+	Fri,  4 Dec 2026 06:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AC4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jghWX0mPTz8v8r;
+	Fri, 04 Dec 2026 07:32:56 +0100 (CET)
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=listout@listout.xyz
+From: listout@listout.xyz
+To: David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org
+Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>,
+	Chris Mason <mason@kernel.org>,
+	clm@fb.com,
+	david@kernel.org,
+	jgg@ziepe.ca,
+	jhubbard@nvidia.com,
+	peterx@redhat.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
+	Brahmajit Das <bdas@suse.de>
+Subject: [PATCH v4 1/2] btrfs: don't dereference a missing folio private on writeback error
+Date: Fri,  4 Dec 2026 12:02:34 +0530
+Message-ID: <20261204063235.1033893-2-listout@listout.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204063235.1033893-1-listout@listout.xyz>
+References: <20261203133059.2193197-1-listout@listout.xyz>
+ <20261204063235.1033893-1-listout@listout.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,113 +69,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 26/35] mm/rmap: don't fail unmapping hugetlb folios
- from private VMAs
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-26-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:30:55 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>,
- Mina Almasry <almasrymina@google.com>,
- Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>,
- James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>,
- Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>,
- Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>,
- Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- linux-mm@kvack.org,
- linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>,
- linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org,
- Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <C0F99ECF-2DFE-4090-9A59-70A3521E26BB@linux.dev>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-26-9bbeabb555d2@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jghWX0mPTz8v8r
 
+From: Brahmajit Das <bdas@suse.de>
 
+extent_writepage() rejects a dirty folio without folio::private with
+-EUCLEAN, then jumps to the common exit path, which calls
+btrfs_folio_end_lock_bitmap().  For the bs < folio size case, that
+function dereferences the folio private:
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
-> 
-> Before unmapping a hugetlb page cache folio, try_to_migrate_one() and
-> try_to_unmap_poisoned_hugetlb_one() try to unshare the PMD table, which
-> requires the hugetlb VMA lock in write mode.
-> 
-> As we already hold the i_mmap_rwsem, we can only trylock it, and give up
-> if that fails.
-> 
-> Since private hugetlb VMAs have a VMA lock as well, the trylock can also
-> fail on private VMAs, for example while another thread is faulting in
-> that VMA. PMD table sharing does not apply in private VMAs, so there is
-> nothing to unshare and we fail for no reason: migration fails more
-> often, and memory failure might leave a poisoned folio mapped.
-> 
-> Let's fix it by only taking the VMA lock and trying to unshare if PMD
-> tables can be shared.
-> 
-> Fortunately, we can drop the anon folio checks now.
-> 
-> This has low urgency, as it requires racing with, for example, a page
-> fault in the private VMA, and migration is usually retried.
-> 
-> Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+  btrfs_folio_end_lock_bitmap()
+    bfs = folio_get_private(folio);	/* NULL */
+    ...
+    if (atomic_read(&bfs->nr_locked) == 0)	/* NULL dereference */
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+so the error path meant to catch such a folio crashes instead.
 
-Thanks.
+No subpage lock can be held on a folio without private, so just set the
+mapping error and unlock the folio directly.
+
+Note: this was only build tested.
+
+This patch was written with the help of an AI coding assistant (Claude).
+
+Fixes: 7ca3e84980ef ("btrfs: reject out-of-band dirty folios during writeback")
+Signed-off-by: Brahmajit Das <bdas@suse.de>
+---
+ fs/btrfs/extent_io.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index b2739838c646..9dded5c670de 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -2070,8 +2070,15 @@ static int extent_writepage(struct folio *folio, struct btrfs_bio_ctrl *bio_ctrl
+ 	"root %lld ino %llu folio %llu is marked dirty without notifying the fs",
+ 			     btrfs_root_id(inode->root),
+ 			     btrfs_ino(inode), folio_pos(folio));
+-		ret = -EUCLEAN;
+-		goto done;
++		/*
++		 * Don't go through btrfs_folio_end_lock_bitmap(), which
++		 * dereferences the missing folio private for the
++		 * bs < folio size case.  No subpage lock can be held on a
++		 * folio without private, so a plain unlock is enough.
++		 */
++		mapping_set_error(folio->mapping, -EUCLEAN);
++		folio_unlock(folio);
++		return -EUCLEAN;
+ 	}
+ 
+ 	ret = set_folio_extent_mapped(folio);
+-- 
+2.56.1
 
