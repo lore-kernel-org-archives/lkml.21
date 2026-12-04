@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398983;
-	b=Sdz01b1PC8oiBjSzx7u9MpZCKW2HgzRpYvkpx5KHiDB/FP0a3xx00end/eIbP2AN1xNw
-	 bf2yI32w1/+IbldoAY8Yk4TEs4TwQnMhW16KbzgQrDHDYO38vDSvfXFzh6YudmqJ6mDl4
-	 j1bBn9u5mOUIgy+BIr/BujG4fvxIhtoL8+RscuOmCO4gEedF95V7v7RJgnHL0D1sVzq97
-	 SymIv1EatbKF+ZwkFyVZBb15qKcB/NoD8TU7MpAX+23R2aHmFyMLDYj3fi2EI3vQyEq3Z
-	 +CTDcHUnPewZaRv8KHS5xLjvZSlDf0T7sgjapduV3LiOXhc2iHfXW2GoMEPxcNeL4iA==
+	t=1796398984;
+	b=sSGgpFeV3j4osE8SnRKCS3XFk+l6iZ8dUZWSisKGffr8Q+4VBhKj2vSWMI2Fz5iLjYdB
+	 f3QVluymd9OXbLnDWeDN2eDDqaMsy1dNv5YjXkkjsjoFWIHA5qp5vGYRS7vWB6kWuP8GS
+	 hcGjSaHrXYcDMWKMH81mIHz1+raIoxpr2w/Cvyd81/J8hw5hdxk0To1Qjnl2mPQptTLMs
+	 UxceWwdBPitNGy0whSIujiy2RVVrQISU/x2PRgQnHJHkdaw4H6q9hdx5qBN8iO29gzg6E
+	 9mVniFWoMxscs2N1h8Z5V/2jXKqPq0+UsbRD6xp7y4G2j5uXm0doiuLE42SIJD5BpQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=llHefOdRrgP0zFdsTwfodlNOpX6X3ss27BjnepWbxcQ=;
-	b=dOZ5Hs90L/PqyHWcPNZD9mKoWjVwlnZxD6YVym1OzkbuSY0PD5nYDOraxvNTQFOiZopw
-	 isNMojynQJBV1WwRjqmiRkiIdsRFJ1RNK8on1SdJYjSuIK1wkgjC4ccTLCuI1UTiEhJcc
-	 GVWNXh1QsrQ0NdsAs29zL6YLBCOMDHYuFzqUeiSiKh8dNs7b3J8WnHzKIEsRc/3adpess
-	 B2Nr1BYja1NAL65+zPF99zKcYau/Dv22HxfpRcU1FxwRrk6hiSGu4g6roL62ElQHeJ9ZZ
-	 P1rmGT0wxmorr4exK1UXrMGbA2VfAL/HAHkK/fKaTNmNxiJK0u5Bij4Aa2nH9boYCGg==
+	bh=jQjtcxkuG9ynMIzikR5hS7WsoX0qsyZd2qLNHtkaFso=;
+	b=CsejHFYtXZHez5eHlf5hx74jsZ3uQmvx/QqK5AlMWQUyDw9QPVkenTQ+x56PK4nXtgc1
+	 cjSfW/pBIp5hJPMlY77Gi+XAYuEePvg9LF6xmi6u1+OFQO5A3pABvKhIYJ2GP4qTznurV
+	 XQM9G/U30NMwJOjSExT7y3zfUjCX27eatF42+u9M5j5DA13TMHcJdG3QRuVwy84o4QZhc
+	 kxbNfUpoo4iZnLdYtW4VUfniK9aDd58zu3jTDtREuKamhVLbhGSMZCEfpJ9E+HJ8Xfv/q
+	 ZXgKoEVh87voPye2zMm9JiBaoJmGpBVeuYnBxCQIagonwKR04bYZvP94dY7iCAsW3/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jf27eJh4;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVWWPD+O;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFB1606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:43:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FFB1606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C265E606A691
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C265E606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jf27eJh4
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so877778f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:43:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVWWPD+O
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so7630105e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:43:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398981; x=1797003781; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796398982; x=1797003782; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=llHefOdRrgP0zFdsTwfodlNOpX6X3ss27BjnepWbxcQ=;
-        b=jf27eJh411hxuE4kSVL/DuMW4NRjLzwj+24fYyiQZqEWbYyWoENrm62p24seBRZbsS
-         ETxz5XupRd9fYRuaAZN8Lh1Hp2iU+JXDH6jS1c6jPpVPS80x2ZEjFINdYgxBMNRSwGNV
-         VOeThCxtROQxgx5/sMetjgDGbnHOu4At8WeM/OclyFeqf3jNkkFDR4FaJ81w4Grxs57h
-         jOwnOXzdXXd2Yr4Dp/BEa9Y+MqFJjnLOhUd0AFS78X4okSkPIQplzMfJPlfcrTUA73BW
-         sVwT2vM9QT5K9VcetUpIZzMxGfHLT4N0c8SthqJ0UW+zNgPjhYjADZ0OYW9MXY/d5pPf
-         el5A==
+        bh=jQjtcxkuG9ynMIzikR5hS7WsoX0qsyZd2qLNHtkaFso=;
+        b=GVWWPD+OgrIwWgiLVMiQrumiwEDnYCcfa5NCY13tq5HiCIorgwY8dFk1kNxh1oW/Ha
+         H10X3MpmGREeLYlFKIIPhOd7GQpFh30R/qiSnk0qB+WvErereTio2YX7We2CPQFu3icD
+         G/NFcGq/IC7Xv+MkfFzcBKvC6o2vR7qgQdINhxyMuBYH0KEXr5lA9hmKwE42nBgnmtF2
+         0OmEr5E4P7HK+O8G0FEFM84ryJTaFa3Qltmq4vayknRNReMb7R2PseAAu5RXd5nVKhaf
+         CV1m8wXInJxbc5VxsQXTj5E4JLLI46SBlVzVA2r8wmeXVxyzLZDynxcBBN9p6ca+XwOD
+         RmXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398981; x=1797003781;
+        d=1e100.net; s=20260707; t=1796398982; x=1797003782;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=llHefOdRrgP0zFdsTwfodlNOpX6X3ss27BjnepWbxcQ=;
-        b=oQuy2pohxolmfyaJna3vYwGIag4YvYWSHpB3S0xRnxdn3GVpskA212zZCLJI4OwCor
-         0fHOQKcOS1uAP4K8UoReOvxcpoyE9CpthDwyZTTn45tsEwNEv7oi6kxJkHd8buZjtrQw
-         8NatXkRaT9eJzAG88ojnen6X/+JrUxiD3xK9eXk2tz+G3JYEg3iVRj7BOwJyvGIiJhZ5
-         aUg9jth3vvR+DzoMRqFbvfZCZUJwlN46Q+6LhyUZyvHoW3RNmxGnmsYqrffNSZAQVjs8
-         Wr3EAM/AhuRwAckjB8tShpssNe74UQcOXikVc59BxRpnlHIEvygi6jnzAC/wXMV7R8b6
-         AH6A==
-X-Forwarded-Encrypted: i=1; AL+hErFqIeokvhFwdA05pivwdLfceVRD0/oQIHnEyGtz37kbX9In966MiRYBUJ/mSHSyoKzsmVRki87QsGcxatY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+C5+o1EnQHOuQ4Mtp972aBK3/wuD6FfT9OdhKccXWnPpwnXGta
-	AV6iqVe60B/JDqxQusgn8qa9Le86qG22oEcZ87l2NdqSigrQO6lxpXjh
-X-Gm-Gg: AZFdTZdeaXB0se77SwDdXkfwCIZnzgO97hwvjU6ECRQyPJRaQTz1maD9GkLA69BOpP4
-	tmRF+2OjTAIq9/SCLT4zmcUpkOBJ6nt5DxO0aKzHIndB5mIrhJgyTjybEH/WPGUh6tGhhl4Gz6F
-	aiK3v81FSDPlABrPS/HlJy8AuCIgMocRZhZDNZ2Eom2ZWtZuDbLzDJkWMQBJiIpQRoz1LrK9+mA
-	RdolGxSQSYeC0QUq+QBNPARPc0J8IA7MZsVUKnw7OCHePE2RTs+8gU56eiMez14Td0bqFyRWa2k
-	59UkTQvzZLVEoUc8Exef8dwJL32mz81Vi8Phq94HDzkROdI9fEhLkmMpG8tKcxpCWC0qyMnxRF8
-	lXJauBxQjEpTF9GokCRa7LH1n4JJ5QEX2DNiDpLJPZhk7S/UqoodQqbjCCUl6IYRF5smok3lGjW
-	guukq6l3ZVbBk7dSvcxX53dtEOFU8yV6pe9ww0h7cFRl3bd8Dh1A+s+XYawAB56h/w/ekn6ln/k
-	s1ZlpCCu2ga+d/l3Mg2I52g7vA1rdBpIbwfQX1EffHsRDNbbwXwobmYRq8UaJDzpHMi+x24Myu9
-	AEUvZ7kPmQM4zVbZbKcPTRFbfSQPOgf56MuvJ1CApgqGKPw=
-X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr44886045e9.26.1796398981033;
-        Fri, 04 Dec 2026 07:43:01 -0800 (PST)
+        bh=jQjtcxkuG9ynMIzikR5hS7WsoX0qsyZd2qLNHtkaFso=;
+        b=rXgqboHl0aVpsHI3ixptZdfx5exASK43B/vGqy3nx1J6bBuixLJAXhxl8KJNzTgpDH
+         EDo2Swg9evovOHx9lONZtXjr7zcn7yP1creZrxWZFQ7L6/zPDA6a6e36Bxy/WD7PCkZX
+         q53Tgun3towpPrFZ78r4YlFgrkJJWHGTh1gSzCqrR9U1ebD5OTlO8KBf7cipbRxg9EiD
+         xcUDS9BglEvJP4ENvp6JfTLHZSN6O8aml4bppQVwF+O6r+0VHeiDtEZRQKYKFwwYcV+g
+         GysJOzp/xhNpswMEAHEvg0K7xPz5897qfW1HufqVwNBRZwgSI/dbVeRYq66rZVYgBrnV
+         l3NA==
+X-Forwarded-Encrypted: i=1; AL+hErHwVmtdahE4Tf2PWYo1EoOR75rfSYp1/5ocr6HmO5lm42shotP7cNkLno4c5xo9c5OacNTKCGsGtL2nBJU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NdYZRWNgyOSQZPBDAsEMhTg7iM+V8Ykw2f5OdDkNvF+NJYuUy
+	mwKiKGb6lUkTMvQzboTfd3bElktXugosW0218WUxw+PmNpHlMEl9Rzox
+X-Gm-Gg: AZFdTZfJTz5FBMWodza1flefCk3m2z6TURL6M00VtUEF1+BJrx81bYeqPzb3jJt7X9t
+	kYTON0X3vrF+YBzQEFiaqeaWWES1tEbrDy8rTz0ExnvIYReNh+ar6sK/mTqawzRvLnSsyev0NCo
+	n5AALIJtGxTpaDHGI6mycpoP/uMQNF4yWNpiO3grnd8OleWaYHSimG+/J5AkueTN36n4wv2L+1R
+	sm6HVmug3QlMxzVExXbAh5D6gPCP/NgqW7mwkM+8txXc6Vl5sCrLDTO4dJ13jnM9uLfEie1zVWe
+	glVe9y3vPCmTyahJBW63iyEVA34ZTHWFTv2V4MNd2uAmmvzjhLeVJRfRfDzF4E1A7dcKEjYGEtx
+	L+Rko4aMGMuKtjopDdDPLYD1+GtjfHxm+00GkfGucpi/fSQuKxO8/DXIAnKVqt20zpZPAOG3a9l
+	08WOhMFmb/65KpULPAv6aStFm60fkPEab5CjgPiUsvQeEDGdROsoeAa0JxvpPG083tyyQmlNSbU
+	PF89gTEqiC8O7nUfCwebdLDhef6/FOtVQEWehiVutSf4+7n08f6GlPOybhBGC6GD1Z8QqWlPw7B
+	F09PO5K8A3BeG+AyO4G+53LhyV6SrtGQWZaZh9j6HSpGXoX+ttp+qaBO9M9FqRUY0pi/
+X-Received: by 2002:a05:600c:e54a:10b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bbeb8d4973mr31288105e9.19.1796398982113;
+        Fri, 04 Dec 2026 07:43:02 -0800 (PST)
 Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25ce51sm63147535e9.5.2026.12.04.07.43.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25ce51sm63147535e9.5.2026.12.04.07.43.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:43:00 -0800 (PST)
+        Fri, 04 Dec 2026 07:43:01 -0800 (PST)
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
@@ -102,9 +102,9 @@ To: Alexei Starovoitov <ast@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v2 bpf-next 1/6] bpf: Add path_chmod and path_chown to d_inode_locked_hooks
-Date: Fri,  4 Dec 2026 15:54:31 +0000
-Message-ID: <20261204155438.1413411-2-a.s.protopopov@gmail.com>
+Subject: [PATCH v2 bpf-next 2/6] bpf: Don't allow the IMA helpers on inode_getxattr and inode_getattr
+Date: Fri,  4 Dec 2026 15:54:32 +0000
+Message-ID: <20261204155438.1413411-3-a.s.protopopov@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204155438.1413411-1-a.s.protopopov@gmail.com>
 References: <20261204155438.1413411-1-a.s.protopopov@gmail.com>
@@ -119,34 +119,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The chmod_common() and chown_common() functions call the path_chmod
-and path_chown hooks with the inode locked. Both hooks are sleepable
-but not in d_inode_locked_hooks. A program can't call the xattr
-setters there now because path->dentry is not a trusted pointer. But
-the list names the hooks called with the inode locked, and the
-verifier would pick the wrong setters if path->dentry became trusted.
-Add the two hooks.
+The bpf_ima_inode_hash() and bpf_ima_file_hash() helpers take
+iint->mutex in __ima_inode_hash(). IMA takes iint->mutex before the
+inode lock in process_measurement(). So a program which calls them
+with the inode locked can deadlock against a concurrent open of the
+file.
 
+The inode_getxattr and inode_getattr hooks are sometimes called with
+the inode locked. EVM reads xattrs with vfs_getxattr() to update
+security.evm from the post setxattr, removexattr and setattr hooks,
+which run with the inode locked. And nfsd_setattr() locks the inode
+before fh_fill_pre_attrs() calls vfs_getattr(). IMA also verifies
+security.evm with iint->mutex held and EVM reads the xattrs with
+vfs_getxattr(). So a program on inode_getxattr can wait for the mutex
+which its own task holds.
+
+The hooks can't go to d_inode_locked_hooks as most callers don't hold
+the lock. Don't allow the helpers on them.
+
+Fixes: 423f16108c9d ("bpf: Augment the set of sleepable LSM hooks")
 Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 ---
- fs/bpf_fs_kfuncs.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/bpf/bpf_lsm.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/fs/bpf_fs_kfuncs.c b/fs/bpf_fs_kfuncs.c
-index 35ccd98a4de6..a512d449b54d 100644
---- a/fs/bpf_fs_kfuncs.c
-+++ b/fs/bpf_fs_kfuncs.c
-@@ -571,6 +571,10 @@ BTF_ID(func, bpf_lsm_inode_rmdir)
- BTF_ID(func, bpf_lsm_inode_setattr)
- BTF_ID(func, bpf_lsm_inode_setxattr)
- BTF_ID(func, bpf_lsm_inode_unlink)
-+#ifdef CONFIG_SECURITY_PATH
-+BTF_ID(func, bpf_lsm_path_chmod)
-+BTF_ID(func, bpf_lsm_path_chown)
-+#endif
- BTF_SET_END(d_inode_locked_hooks)
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index 1e2acb7581e7..608d188ffe0e 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -198,9 +198,17 @@ BPF_CALL_3(bpf_ima_inode_hash, struct inode *, inode, void *, dst, u32, size)
+ 	return ima_inode_hash(inode, dst, size);
+ }
  
- bool bpf_lsm_has_d_inode_locked(const struct bpf_prog *prog)
++/* Hooks which may be called with the inode locked or with iint->mutex held */
++BTF_SET_START(bpf_ima_inode_hash_denied_hooks)
++BTF_ID(func, bpf_lsm_inode_getattr)
++BTF_ID(func, bpf_lsm_inode_getxattr)
++BTF_SET_END(bpf_ima_inode_hash_denied_hooks)
++
+ static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
+ {
+-	return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id);
++	return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
++	       !btf_id_set_contains(&bpf_ima_inode_hash_denied_hooks,
++				    prog->aux->attach_btf_id);
+ }
+ 
+ BTF_ID_LIST_SINGLE(bpf_ima_inode_hash_btf_ids, struct, inode)
 -- 
 2.43.0
 
