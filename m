@@ -1,55 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404254;
-	b=pWzvYOuV7IyBAWUUgTg7PKRUOE4kFYA/T5AgkrhMEGQf8Zh4ceeITFtD1CY8nGjt+rXa
-	 XMDpBP9OL3AQKpZ7J3pHOqKEJPx1IsgTko2aGEnBJlSa4iKDc3T0QbXzlKrsubXcKP1Jr
-	 mEP3LV4AXsAC6hNaXKrW3kjYPPnhYGQdUo3B8Chh8fjBKX8Yd96CNfaebeRimwIn4ZF1Z
-	 i7nyP5XK5juPrun6xGZ3l9RWllsBBmVd7vI1va1kegl/BGFtcBbCdu7M70uMVEvgblcoc
-	 ySXvEmJ/IuxeJS1hAezQ3mD3g5mQTi7me2qjWHfDQljHzgXN4r/1/4zJb/xUSsKqRCw==
+	t=1796404308;
+	b=MtJr4m0j+sD+7VCBUYNaKsLJloA+2IvCklkSI9MlG8Raq08MvwpwlDHfFF0KzR+5AMjW
+	 fJB3pya29/PlXJH/oCTDiqN6fnYYOwPOgkFflnGVxVwB5eFyUBnttloYZwmnaFXQYlEg0
+	 NMDeSyEH3iJSHOhvzv3xO/fquujO/d3bMk1uHqj69YYTAf3kASJ4F/DeVIHbV0/iVwUQl
+	 GhnpIpIO81UIkU0tkWC61cm+/LzLuF5JG91vD02GZf4zxQZj57wColKrGP8IUOYke8Xdq
+	 qnmrOyne6FtrYMYfayQr2M1PXOP66iPDNcarKan+QU0crAyG3qXciz2oeQ/I4htis1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404254;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=6O37+YfLqnP7Flhw1oSM/t2q3xf7ypg8s0oNlo9xuV0=;
-	b=yUBi5JAPmE7CYYSxtxWC7alD28xifcsCKwxmyc3TW/NgukKkcqGE4Y8gj5LrNqSFTrR0
-	 BoTkXsILFbXHndL29qvPcArWJ4LsOPcezQueuOr5xihaW4nBHqtegPEtIpF9JWJnlNELr
-	 wyKeBLZ1e40vxV4imb2Srg+G+FKC+BmFO3yOom3FGD+JX2GZ2aZqZ/vUKD9cBjQrdfnIJ
-	 z0Vo6qXO9ZXHH/FVwo2/lPKoPOWPHj4MgNbY/IJNWNSdrmkrkN3cQnjdO3ZwtlI215KKk
-	 3tDI2acuPOxl0RX42lIXo7/m2bMnRzWweFOppVFHs88TkKqOrEUeEmzHYMTd4lo6Svg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404308;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=;
+	b=DFtj+OQXUljxzBzvoBi/Cu6aiCeUdqxReQ4fS/4WWt1gO6e5wv4fqYphxSE4HFwQXlwN
+	 wM9DlCS7dFagPcYFwGLPe1XZ6WJZ+PT2ggAUOkVjtZgDR5XYBQwppc7Eh5RCXmKSRxHAX
+	 1/G5aesgVVHqaYPVfditCYMMDPgxzCaL8Ocoa50+1UjtOI+5NDd1oT3+chrl0CCx4vYyw
+	 i2uNbeWJdSSA83m8ZdjNeHHTZJM8A4fC7453la9jQfge/naLaHjJWKedf2lN0SwyrPxUP
+	 N4elc5FaSRSD99Crw42auozTl5Sj8SP6yX8h0eGXLT3Qy2F/d4gZp9Ew53FN4+PEdOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsP2IZyr;
-	arc=none smtp.remote-ip=95.215.58.13
-Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QPrHZCSt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="hcB/YKR+";
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095EC606A681
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095EC606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA8C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA8C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsP2IZyr
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6O37+YfLqnP7Flhw1oSM/t2q3xf7ypg8s0oNlo9xuV0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796404251; v=1; x=1797009051;
- b=fsP2IZyroKlozR3pb9tJpOi6JuuXNGAaIrUc1zqMR8StIz3R3r/Pb8F3299lCyHrYrsDSUP3
- ZHhBuM5DcmiFJvg/LrRQRFnPLYebWmBbg2esrz5YP2O6ak6yA+QSHWSmd9HKJ0o+kWd2cUuZedp
- KSTMa0DbmzajLJtFKGQqe/ac=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 2dd71f740a0a2f62;
-	Fri, 04 Dec 2026 17:10:50 +0000
-X-Mizu-Trace-ID: 2dd71f740a0a2f62
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=QPrHZCSt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hcB/YKR+
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id 8BDE11D000DB
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:11:47 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-10.internal (MEProxy); Fri, 04 Dec 2026 12:11:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796404306;
+	 x=1796490706; bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=; b=
+	QPrHZCStjj/5QVydE2+IvRNaDssXW+DXy6l1iIXKcIq9GbOsXGVYB9yiA5sIIYsP
+	Ehzl4cI3ZweEXWLcXcWERzlbfDH+zCvUAh6+2Hf6j8I75FFozAeeda4d/nGWyiv+
+	GzMArYMk1Gtj5RWPErWX5N0u3Z8+rT6w02EX61aRM6iOy/sLSLXPFFQD0B2Dc7ZT
+	1D6YEEGD59uzH7kTwcXRudBuyqVRzBAJH/wypgxpvvH4nj3nISd7WFrCicybX5q6
+	GwIIc09WflGbn5uDNWGZbcOndLMjVGxnY8iuJFcoJjZOMZ+VSEOSTgwNMD3FcO/l
+	8ORFSj/Khn/GUGXptxDvqQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796404306; x=
+	1796490706; bh=iJnDCYidpeLfVsFbZlZ0+yQ4ZYWUNGQp7Nc5+3zjTeE=; b=h
+	cB/YKR+0oR7TCxBVqmD+tY2KHTQXg4dP5HJJNngLRCypt7E1UMbjJEpATbJY326k
+	I4/DYHnCffFDQPso3ToiDqTrHBDQICg+646j5N99BtF19RPS2Y91B1/TT4nXLgYB
+	EIvg6Z+Yr+gvPDNZsPyFBIkCKDKKF8wTepivdq9V9Ea/UnpqPkcq7B2YIiZPWIF9
+	XpjYik8FszQpUYPj3d+XmlBNqhgxvigvHGg/42NUXWaDmHUjcsKsg4bI2eXWSToe
+	NvhPevrLm06H/w0B24kzEUsGUWuDjAm/WekXAAUJsk7q7/UefYJJ1vSqIIGuhyUX
+	egxACXwj9bCgL6ftd+SdQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796404306; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:q7oCJHSJZpgCmhcIdzU5UC+Gax47bfAEyg0nkNVxsgPViF3
+	z6ntsAF7dXiZylDgwiaD8bnhqkwEqj47BDI/yK/ZvuLFGZAYsDVbJBASeK9YgGcr
+	SyGS1bnMyqASaL6/Ymft4sMsmiP7zZyQ9gB+hA8NpF0y7/sZpFKJax5BMsCKVs5p
+	uHEl3tIM59SByuWbFJyY3838NC45ukuRREmjFVf3CoYFwgfGzRJbaraI0QDBN2Fk
+	gmLXQP7TsMZKAFECLgitsleWA3fYGt9qWa5/z97rt7nYB2wEK0XhcshLf0D6Ibi8
+	txqrPiIZ61yPzkxj/xBPmnvYhv+4zzIGLa7WYXw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:o39pzvmgoeNBHc9M9HxrfMCE6cnj38DbL38neds4LBM=:/iAvW74XEMJJmHcoxiM4g6a3DWVGZUQ6WCxt+g7N6SY=;
+X-ME-Sender: <xms:UvQSa5mmTP6b42W_Ab5RdJRnpDdPundwZT5S1k7LRZz_qtx1-nvgzA>
+    <xme:UvQSawu0X0PKYqv_J37j9NjkpdI3U5pNO_ju2OAuHXkjMbkjSsHIMuv_hWUkqNDa9
+    sXDwb3mDFgFldAA010wnyYSBE-0YdqT3GLKPPcOwLfj3CukspqKg9vG>
+X-ME-Received: <xmr:UvQSa7JxuTjaGo6AKSzRlQPI1FUQ9GvA3Q3Fu4JFcvZ-2tnJ_OlJhsnBmAxQcwa9nlR-_lAUAv4P2cHfX4KOIEBsgQl4fNp7>
+X-ME-Proxy-Cause: dmFkZTFyN0f+pBSycltHjOkZ446XUO9OVN/xOp4td6/duup5Tk0fwJNVNE6IJNb1R9rakS
+    MEuWloO18H/wHDFhYjpFaBqVfrG0CmQBaL2X/5mj2fbb6gqxgZsux8lGxW3h9edQKHqfmW
+    hyM5uGuhHGyN+ql/nL2LOXlWjNi0CkxPlXX8VIVMxR0tX6pFFoSVCjWC16p1SHvHU1tzJM
+    lYCt3sCzMh6ygT77+0umdAhkhPf8AO7RZS5cnyrl8zsHyT46oIZhp3l3iZN2gJxdoDPS8t
+    gA0fNPF4WqL+hNGGysz1dDzKzYigdTzSudsrRgXqc31icbQhqxx4ly6Ms8aVTd7Mt26CK2
+    cQF0EQ9Ut0/MEK4ZGbBNCiQvzAGozISY1JyslINpC0cnc8FpjbK3kebOZfPKW/TI+H6std
+    Gd+/3kWH0lISVGyoT+aXKi8Up82hX8sBdCg6/2msSoL4qY4MG2rDTGj1VVNfctAY0qoQYH
+    bDa3yRQ0I1XM6g1sBT2MJGOna4xghA9bkcef92afsHpUDCTVtk2quR72LpnH/mlfi8Dic8
+    2T34UOfzK2wq4E6SnHQO98hEefsUn5hE7xZ5Lj3Z2/lzUZE5/5GIvj0CRPa4ThoDPkAszC
+    lTgnrEjPFhTHKwCW/CMrmO0NzYNF3i8op4Jd1GBDsqPZp8lN2u9fGBfFO5gQ
+X-ME-Proxy: <xmx:UvQSa9g-pkKynAOFFuj5myRl1htEet3eE0vAy_xxkTDaSfmr_k1oQA>
+    <xmx:UvQSa_uKynf9NE9oCv1mJ1yX8cRdXQ-cRLeAhEpt8Nb7_iCPYezaWg>
+    <xmx:UvQSa3hF2oMC3fj2bvXjtauATYPaXMXpCq3cvN3nfiBdOSVhWc9tTg>
+    <xmx:UvQSa6eFw2Kp0-XiEbvbdX5Kfk4ZdjO-NDrX7LpW1lFV3bgy9qP-_A>
+    <xmx:UvQSax7f7TT55r67Uz__-WxUyC9s5jpjGtARaZMwGeaG2X2klJWDcb1Y>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 12:11:43 -0500 (EST)
+Message-ID: <461d7c03-8419-4fb6-973e-a591452197dd@pobox.com>
+Date: Fri, 4 Dec 2026 09:11:41 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,93 +118,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Date: Fri, 4 Dec 2026 22:40:34 +0530
-Message-Id: <1D792D87-F2C1-4A9C-A12B-5461A7B39660@linux.dev>
-References: <axLzJ855jcuues_Q@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axLzJ855jcuues_Q@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.6 0000/1167] 6.6.164-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261204100702.047403948@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/4/26 1:50 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.164 release.
+> There are 1167 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 06 Dec 2026 10:04:56 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.164-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
+Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-> On 4 Dec 2026, at 10:37=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:18:54PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>> Overall impression that you copied'n'pasted AI slop without much effort m=
-ade on
->>> editing and understanding. Also looks like each patch requires a logical=
- split
->>> to a mini-series.
->>=20
->> The whole code is being developed before AI was compatible enough to gene=
-rate
->> all this. Thanks for the AI insight. The logical split is good enough IMO=
-.
->=20
-> Not only me thinks otherwise.
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-No worries. It's probably not worth discussing AI here anyways.
->=20
->> Pretty much same as what Asahi Linux did.
->=20
-> Is Asahi Linux now the Golden Standard for the Linux kernel patches?
-
-What I am quoting are patches that are upstreamed into the kernel. I believe=
- they had similar vigorous review like these. Nevertheless, Sven has pointed=
- out the errors here.
->=20
->> I would be nicer if you could elaborate the split by a few examples rathe=
-r
->> than just making a statement.
->=20
-> Examples? Hmm... I'm puzzled a bit by the request, but if you really want
-> something, take any of my 8+ patch series in the past from Git history.
-
-Well this was a reply to a comment where you were asking where the author wa=
-s for the past half year. My bad, I replied to the wrong email here.
->=20
-> --
-> With Best Regards,
-> Andy Shevchenko
->=20
->=20
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
