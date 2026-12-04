@@ -1,41 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370475;
-	b=1DxCEOKIqactCNQ9S0ffXTuaJJn3oLYSq5ONRtOgXDeqPT+g/5sMZYqEVT5jVrLWoSno
-	 5i4zNBrkH/EloimQ1wlHm0OGuf6S0xAx409s/QBVvTrHepKEsTlYZR+7iqofZ2XCn4P6R
-	 6eFPbpmIggnVAYzv8dwE2vHQoWGBWS1AyoCdYxpzdh7ABEC3GMsr62YfoNNG3NNqWTIOP
-	 im7Y9mqJAFDvA/QtrztmLqye/oNxMFrr9LVzjXohuXvyWbrvl162DVZoUgwMDzApFAa+q
-	 e57OrQL/+5FLn33rMP7z3gzHoS8/E9uRbgBrK1oFB4tgveyAP/zlSsi2r90CE8yFWwA==
+	t=1796370542;
+	b=PK0jezSUCbM5p73YG7YuQtY5073t+hiUa+tHpy4oZiDM5ytmoBpEUEEgf9R2Ga0eF9QT
+	 8xfxY/BYOrSRX0TWFdXnRgloHjxhxC3uQR7+LywDy1sWqheTzYsBNscoiWRe5hK66sVjG
+	 KtWIvxVqy6oQkxDBchqwbPUakZJCELp4p/ZCqZ5E3nxyBDfnOctkcFIAAfZ7Txppk4USI
+	 beg7zyKZLn+hOkIf5FHYl9kNVA2yxYKb2ng55B/mlfmp4+AGLZ8w44PgL/yzXEt4VonJC
+	 DNNNXCXZclEHHFRY2BwjBmD18+kFnogUW+DhPijkny/0I82ClWaaqZGgZ9ZzXMrFXvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370475;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=GAZovZYYz6rAPvnU4GUyZVBqoOvd0zVdBb2vD2g8PE4=;
-	b=l2fh4kCcjdLBatBA/dUcXwGIwWYIFrGNHzFnCGDTfY/xG6Eq4rFH2b1KkPfwibuNFyYE
-	 bQR0wqlZ3lsDElySVH7zxfNWIkCxiRcqsmbsyoebqxQXknqkdTZ7ajAZe0f04rwpMZ7Z+
-	 tx6XqnYli/U+SyXMhFqihLRPZNxlT0stN3b9b0vbPDjFK4nYiiGmtk3Ddp5zg+B7XT/mt
-	 gbNJfIXXWWvdxFMZtwDhQQKMQzFSWdpOBhU1Z4KfmdPNvXhEWFSmXRnwy2aaQDvJ8L779
-	 54/ZtNLSxnwlScZud3k0YxMiVpIg3UTSZZodvdM8W4ykcPGrLLEOAULGT2Vf8u1+C+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370542;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6kkwrWHV1a9fm2mknJv/WVGgJw9dKuw2A0T8h6A/q1s=;
+	b=eqmLMfjIHNmjQ2E2uNwuOjG6BvOnp0jjJM9zagtgLH46DBkCWVnBu2f3vChXx1Lidq8N
+	 wMRd196Y+r8e0EEbfDEvHDKKRAzl/dPG8zTD7gDFibq5m5ii1/IUJGyIuO86e/qs0s87a
+	 efgubArn0QxR5nuSqoDDKUH3n6iMPV5rZAla8ccSvKGTyjptqbS60gx809Q/zEGqH6Gml
+	 Rjcpkcqvvzf75yv38cIduyXPa6MZvqNZCp5+BIZl/dzHxd0/kMjP8aPflFf8KdHouecH5
+	 Fkq0mJOeqecI6ngadfsirdnhhMfJEskgCO15xYQ0EGWvZ+Y2NBcxaWgvwyP2ETssXdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67CE4606A334;
-	Fri,  4 Dec 2026 07:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67CE4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.102])
-	by gateway (Coremail) with SMTP id _____8CxvtAicBJrSawlAA--.12321S3;
-	Fri, 04 Dec 2026 15:47:46 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAxlMwfcBJrfGo5AA--.19914S2;
-	Fri, 04 Dec 2026 15:47:45 +0800 (CST)
-Message-ID: <d57083f5-9171-425b-a2f7-87ae5d28866b@loongson.cn>
-Date: Fri, 4 Dec 2026 15:44:53 +0800
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=oct5uLR+;
+	arc=none smtp.remote-ip=43.163.128.47
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.47])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991D8606A322;
+	Fri,  4 Dec 2026 07:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991D8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=oct5uLR+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796370532; bh=6kkwrWHV1a9fm2mknJv/WVGgJw9dKuw2A0T8h6A/q1s=;
+	h=From:To:Cc:Subject:Date;
+	b=oct5uLR+o4iWPOtdbp9H4DFQ9ENgRuzIMxQLinObHwXfLe4IWzDRcAWIaYJutegKo
+	 NCUozJlA2/u1Uh5tXlQ2hSfZLNcFO+O9w/1iZoZfTKxQ2ixC/LBkkjPdD+/xAwbo2P
+	 Usv0Wk52uwYrnE1MqIQvSPAYfPqsaQhXtoj2IsqM=
+Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id C3234620; Fri, 04 Dec 2026 15:48:50 +0800
+X-QQ-mid: xmsmtpt1796370530tfx5av0hd
+Message-ID: <tencent_8009C27B7F9DD74B6CDDE35EB5126CAB410A@qq.com>
+X-QQ-XMAILINFO: N0xl8emtHWY1LEONG0j/8H+Xsgye0V+zzaWiHoRtWNpHXzk6mHWnGWTf5UXUFA
+	 hQFreztp7stthDsxG2f2Db/vZd14FARkcQP9vRi+fy1bF2CWRnCUuDWNUWTKghljW6PCpY1nPV2E
+	 L73/eIhR22HVJxsI149V3tOWieMPGCvIB6/uW8lGNuZa22KS6j/9aE3xIZxzslSzeTe4yfaOZ+UB
+	 maHwU8cnAKSVgEDGa9M+4TqqA+EBZEhiT5dtZsf8xOeryDKrPGVArGMYSkkZwIZMbRGh6zJvKili
+	 23TDMTYVs90Y75McUDTyJsZ7z/nE4h26Njx97QoQrcUnE53fnQDPOKXMkaH+n4jtCABQmPRPO5BB
+	 FyB0PjDDIpgiLrloKJBN+pK88PLgRWLbXbzVdu/EtJEQ5pJPwATv9aNwCgHy2eDhRS4pg53TE26q
+	 YXksHJQlCf4iLH4N57f9Jek0r19/5NlIQD3vR8KWZVEogKNIe8shnZMlOrbpXqrfvISu19SxClI9
+	 o5x5P+DCSwLSYkU0astKSIJsdbLYlGiIEBQ6I3IDGrEeRaGQykra/+9zA7oSr4OGGRWwCqVoqpp3
+	 akqdlyUjK0aPMHWvWYr+WILW1I6MctmQvdUXILmturPPNrW6gRy3UcpLSC3bylQovRjIqek0JfRN
+	 ISRhIVa5m/x3FAd4AosXlE5ve7ITWFsL3Rk4BWp1mwovMGzx1JbDsLUhfcu/vwXmnFbHycNED1RS
+	 gszxVZQ+fjmlPLTkR2olpfjv4eVvnG06q1U3Nc3qn6tNtY0N6w9w44gbPMMrcMzTR2Wun0Vndxwq
+	 zlEfIs/XbnwBBTffHvC1VoJ9ohOMwku1sRiWI9olWKGhANdAosZ3aootnL4eAaB8JKU6ZZK4CCQY
+	 hqYEwRXOCprakx9JE2spfRTmlOEQasTT2PfR09sLeS0MtNeCT3HzhTU4KQdW/N7eljWK8BQ119EB
+	 lgdULd8PxrVgLWnbmruxIegn9CLMe+VcntAT+3uzedA8KjTr0p/x52y2bBdJzZsgXvYLIoNLjH0F
+	 OtXs60WEtOhN4H17CIwLw7n8tEzW5b6NqXJIEj4h17+n5U6xO28+9VIWqLt+SAM2IFWVvjKMRibn
+	 1MDT1nVI8ithEiMQbHOQgONWGYZho7Y1Cnnr7CQ1FQmr4VVWzVUFS6k2GOicO+iPPiSkx/
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: sthho law <17236081@qq.com>
+To: 17236081@qq.com
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Acayan <mailingradian@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] Input: add STMicroelectronics FTM5 touchscreen support
+Date: Fri, 04 Dec 2026 15:47:20 +0800
+X-OQ-MSGID: <1796370440.32551.0@17236081.qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,94 +75,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] tpm: loongson: reject an undersized DMA window
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: Peter Huewe <peterhuewe@gmx.de>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, linux-integrity@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261202114445.37551-1-fangxy@xiaopeng.com>
- <20261203022357.44242-1-fangxy@xiaopeng.com>
-Content-Language: en-US
-From: Qunqin Zhao <zhaoqunqin@loongson.cn>
-In-Reply-To: <20261203022357.44242-1-fangxy@xiaopeng.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxlMwfcBJrfGo5AA--.19914S2
-X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoW7WrWkKw4DWF4rJr13tw45CFX_yoW8AF1kpF
-	ZYk3y8AFWrAr1xKr1Fyr45Aa4Ykrn8X3y7Kay8Ga48Aw1qqrnYqry0qFnI9ry7urs7Jr10
-	qrWvqr48uF1qyFcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64
-	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
-	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2I
-	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
-	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
-	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jUsqXUUUUU=
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 
+Hi,
 
-在 2026/12/3 10:23, Fang Xieyan 写道:
-> Hi Qunqin,
->
-> The automated review raised a coupling concern: if TPM_BUFSIZE is ever
-> raised above the hardware's per-engine window size (currently 4096 for
-> dmam_size = 64 KiB / 16), the probe check would reject working hardware.
->
-> Two possible directions:
->
-> A) Keep the probe-time rejection as-is (v3).  Simple, and correct as
->    long as buffer_size >= TPM_BUFSIZE holds on all supported platforms.
+This series adds support for the FTM5 generation of the STMicroelectronics
+FingerTip touchscreen controllers, tested on a Meizu 16X (Snapdragon 670).
 
-As commit 1e41cfc5549c notes: TPM_BUFSIZE may need to be increased 
+The existing stmfts driver speaks the FTM4 command set.  FTM5 controllers
+answer a different one: the hardware register window is accessed through
+command 0xFA, scanning is enabled with 0xA0 <mode> <settings>, and events
+are read as 8 byte records with 0x86, the last byte carrying how many
+records are still pending in the FIFO.  The chip ID, 0x3936 on this panel,
+comes from register 0x20000000 instead of the FTM4 system information
+command.  Against an FTM5 controller the FTM4 probe path never observes the
+status event it waits for and fails with -ETIMEDOUT, which is what
+motivated this driver.
 
-again in the future, which may create compatibility issues with firmware. 
+The driver is intentionally small: it checks the chip ID, issues the soft
+reset (register 0x20000024, value 0x81), waits for the controller ready
+event, enables the active scan mode and drains the event FIFO into the
+input subsystem from a threaded interrupt handler.  Suspend and resume
+re-run the same initialisation.
 
-Let's go with the approach below.
+It does not download firmware: these controllers boot their own firmware
+from flash and announce themselves with a controller ready event, so the
+download protocol is out of scope.  Gestures, the touch keys and switching
+between AP and SLPI mode are not implemented either.
 
-> B) Move the buffer_size bound to recv-time instead, so the driver
->    adapts to whatever window the firmware provides without coupling
->    to TPM_BUFSIZE:
->
->      if (data_len > tpm_engine->buffer_size)
->          return -EIO;
+Patch 1 adds "st,fts" to the st,stmfts binding, so FTM5 panels can be
+described without abusing the FTM4 compatible; the wiring, the supplies and
+the interrupt are the same.  Patch 2 adds the driver.
 
-Furthermore, I propose passing `buffer_size` into the hardware to avoid 
+I am aware of the in-progress FTM5 work on stmfts.c by David Heidelberg and
+Petr Hodina.  If a single driver selecting the protocol by chip ID is
+preferred, I am happy to fold this into stmfts.c instead; I kept it apart
+first so that the register protocol can be reviewed on its own.
 
-this situation and make returning `-EIO` justified. as follows:
+Testing was done on the Meizu 16X: SDM670, controller on an i2c-gpio bus
+(the GENI controller of this board returns zeros for register reads),
+level-low interrupt on a GPIO, 1080x2160 panel.  Touch reporting, tracking
+IDs and s2idle suspend/resume were exercised through evdev with a
+framebuffer test overlay.
 
-@@ -12,7 +12,8 @@ struct tpm_loongson_cmd {
-        u32 cmd_id;
-        u32 data_off;
-        u32 data_len;
--       u32 pad[5];
-+       u32 buffer_size;
-+       u32 pad[4];
- };
+Signed-off-by: sthho law <17236081@qq.com>
 
- static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
-@@ -61,6 +62,7 @@ static int tpm_loongson_probe(struct platform_device *pdev)
-        cmd = tpm_engine->command;
-        cmd->cmd_id = SE_CMD_TPM;
-        cmd->data_off = tpm_engine->buffer_off;
-+       cmd->buffer_size = tpm_engine->buffer_size;
+sthho law (2):
+  dt-bindings: input: touchscreen: st,stmfts: add st,fts
+  Input: add STMicroelectronics FTM5 touchscreen driver
 
-        chip = tpmm_chip_alloc(dev, &tpm_loongson_ops);
-        if (IS_ERR(chip))
-
-
-Qunqin,
-
-Thanks.
-
->
->    Probe stays unconditional.
->
-> Do you have a preference?  Happy to send v4 either way.
+ .../bindings/input/touchscreen/st,stmfts.yaml |   8 +-
+ drivers/input/touchscreen/Kconfig             |  10 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/fts5_touch.c        | 478 ++++++++++++++++++
+ 4 files changed, 496 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/input/touchscreen/fts5_touch.c
 
