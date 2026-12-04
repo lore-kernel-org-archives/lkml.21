@@ -1,64 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377775;
-	b=KYnFnRr4VwAO37kG3AwUWqkcBwdVccUuwqvdjkuOIhncRyHWGvRf3SHIVrEMMLdzbVTt
-	 7Ab8Y0ZvDJNGge5zfulF2bpk4GIxBL2zp09moaiv4O+rYWhdBzRe7TjWMSA+lDuu3GS6u
-	 kRIOWJdekxk9rcqAiCNQpsN1JivnkLxfvHeIe1kBoWtSL4LyRqz52AhkmROMRXpy4ZwqY
-	 qku3/KTKfteW0dNPb55n2SmVc3jA6tdbn7S//hokde5Uekv/nrn83i+c1uU/hIjb11Ar6
-	 4tm8wNULmC9O7PV7MFgvDo6mhnZpPS7eeWZci5emXXP0BdcJNA1XZCce+OIKo5M5/nw==
+	t=1796377856;
+	b=edZx6jo7e/TfV7DAcKUoOpFOqo8WIk+lkO1UD1+eu25kJYKu4GFokhNJx4KpxHOtd8b2
+	 Yq9yLM1aTsvXOkmvXvVYBYUvNuFG0WKeCqilpu2bGEp4hD/yNx/rmC+w+ueTWRs6UDPuR
+	 Qbmx6NgvIsJLGbABVIwU3X4cV91k66WETrgD2HmsMSJs2K2pBDRM5k8Nufad8KCOpiKwT
+	 i9U83ruc35DDjkr7Se0GeatggVP3W7V2AfhCdNqBwxuTeb6or8QRtk/Y7PBtGCb90qhOQ
+	 aR+HJLpzbwus8gsMfrwGTqlA3OZ4/csSBsJz8RuzD3bSrnx2V5YGWPFQXQ8KdIwSdoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377775;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XYYvzfX7DQ+bCepMwTMy2CBFNA/+XCvpTPybZgRdZMo=;
-	b=Ak9MEZ2GECWzRJJf0wVV56gAXU06VfPYsO2OknMlR49p1oqPqhqKIQwSwH/BVR3Vfj45
-	 K5owKwDiWPPJmyeoLSzZ8kRNYVUhohmaG3tsvL1PsuDSP3RiUrxTUxLgfrWETrq2AoLTO
-	 35hIlE6y+DuSQK0D6ehB5sje/M+U6IG1g1DL/vuKBcZ6Df1aGXwuoHcb7iHTXvhkP27n+
-	 EoEr+vczWsMjxQCIvbSLGySiQRJCcGtNsK1C46AR2a7oyCKWwoJMFUXLz3qVnPZqiw1aQ
-	 PxfZOzXUiuRvHQqU05NqqppAU+W3Ecb1/XZBSec639Zc584m1QyEoVBk+akOSvCHPuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=M/jL3JvixvPI5lTBQ+1Ft7OuUVXXPOAPmlLhcALw0wo=;
+	b=PsgAcOrkFyzhsAv3gcRyDCGAoeSUoXocbMpcQxj8liZNLJWnmu1U5tnU4aYZj0WPbIIY
+	 hLfh1L2QTLEUnUAMvb7Mu5d1fd7aJwfZoBHIGaWD7uUjMeAeDq0ZEXDV0EpmA8UBRaK1O
+	 zISxjMy/vtZcZkY9XWxzwtA7KxGVZOU84hH9eV9SJxJisH7XmOCJfJgK2BzzcftR2inTG
+	 jwqJfwMxa+WXP1mE9kBBXFMOvQM+NRayoYI2ccPGp+tdFsNVdXfI61nodlRO8tXYuFzYN
+	 vpjwSl8w2UYY4z8WJfppyvsD4vJKDMcGNkWf0YYcbFD/le0nDa17bSG64yQn3E1DsBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLllmhFl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5h42lhU;
+	arc=none smtp.remote-ip=209.85.160.52
+Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2096606A33A;
-	Fri,  4 Dec 2026 09:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3F2606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D3F2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLllmhFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65AEE1F000CE;
-	Fri,  4 Dec 2026 09:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377774;
-	bh=XYYvzfX7DQ+bCepMwTMy2CBFNA/+XCvpTPybZgRdZMo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fLllmhFlSFhOzKPDrymvDk0ULekQlNHNzIuC5GYE7rvn46YlzuZGnoW5lK/AoeyJP
-	 oZEPg44jzpyFjwwuMIu6kUbCNjjIjILXtgtPv4Ilvntn4khgkJnLY51evetixEwhRk
-	 yOUU1cycRaY1w7vLZnZiSPPnjdY9QQpwHZUmyQrsA7UoO0oCkxhILN4A9mm2TAdmtB
-	 PgLeG5cqd4v2SgpT/fjXgF/8y2rD7Esw8NqXv2W15wmdIbeRXK+IFntsbs4U+l/mx3
-	 KFTd/eAUtP6M4Wf4iMXfm0xkC+9nT5hzlc4VR0FbY7cr1T0l+myLEt2rnGFXkkzJ9h
-	 rpDgthFN8uOxQ==
-Subject: Re: [PATCH net v3 7/7] net/smc: skip the urgent byte when it is the
- next unread byte
-From: netdev-bot+sashiko@kernel.org
-To: hexlabsecurity@proton.me
-Cc: edumazet@kernel.org, pabeni@redhat.com, davem@davemloft.net,
- kuba@kernel.org, mjambigi@linux.ibm.com, sidraya@linux.ibm.com,
- alibuda@linux.alibaba.com, willemb@google.com, dust.li@linux.alibaba.com,
- guwen@linux.alibaba.com, guangguan.wang@linux.alibaba.com,
- tonylu@linux.alibaba.com, ubraun@linux.ibm.com, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, hidayath@linux.ibm.com, horms@kernel.org,
- wenjia@linux.ibm.com, linux-kernel@vger.kernel.org, raspl@linux.ibm.com,
- netdev@vger.kernel.org
-Date: Fri, 04 Dec 2026 09:49:32 +0000
-Message-ID: <179637777294.3146.2610356583355852527@kernel.org>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-References: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5h42lhU
+Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-4b8587b395aso487311fac.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:50:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796377855; x=1796982655; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=M/jL3JvixvPI5lTBQ+1Ft7OuUVXXPOAPmlLhcALw0wo=;
+        b=t5h42lhUhBMTKu6Sr0IjWUDMeoOn0PV9D2JVMb+1txJy8YAJhPX1zUDa4VQb+VnEht
+         nFdaVUAf2N22TdMTJQlnAP4H/LO+6xkV4us987SKl1UYlRL+9dy3RkBZRcDPdKg0TXfn
+         dVdQr81m5Jc8AFPsMSm920d+a5f+G5HRjpJJIdCphoXh5f2VYGhRAaho0DsnQPpo1ypO
+         u6/wdC+NNqQmkYoiuno4LZQomqagQI52xew+qAxLtQD3P39L54YsuJuUBffJOlgfuuet
+         CfTjUzJas9P3N12Xk8IcWySG7Xgs6FcC6Qgjg6tYf/P1J9kqo0kH/HH2tuqPBnRP5YLH
+         /quw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796377855; x=1796982655;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=M/jL3JvixvPI5lTBQ+1Ft7OuUVXXPOAPmlLhcALw0wo=;
+        b=gAievvkdCwqjrnw+voX9kRMaDXro04gziTWskVaaoOBiT/CG4S/FuVo0KhbjYZkJ00
+         YXkMQ9hZGMaUlZ8w0BTQuDFGVN9YBetZNFTxZMNcPFnEyTp9OcUZIeXwTBktfp3cfefb
+         nqS6HCaZD0EorQjBmGvmNmErDZzR3yIWHuDMDLYAF5+XiztfHmHo0NQro1u5qM/IFTx9
+         dz4VNvifsF8qxF48onjOc20U56sTFAmWUVKeDxwGEKPaIFGAJaHg7OEzgI84KTSlLi2A
+         Tr0OWTQu0X3e/SfR00lSKTEOzj1pZwlCUkUJsvgWlk192/EEmWpvU6Gd6HfIxIEZsUIf
+         he7w==
+X-Gm-Message-State: APuU4Z/P+39ouuTd9v1aQgL370muVlhyu6NzK6Y6zvyfv1NcIoVZkvys
+	vdrZ/nM2Q3n2DOqr8DzLkDIvxGDLUquJ9O01CfxvmJxB0K0XMeeuBu/T
+X-Gm-Gg: AZFdTZcwFmOOnmgddZCX9UiIF+qHg89SQsCxJo21xb4185bhwgRzVKJj9Fzbu5p+m6F
+	02Tgsa4zQrpQkSJykELdu/dLQlssAoikq5YdiXMtCroo/Svcy27jtjOMaBrRxoTd7To/ZStIErr
+	uDVLFYo65J/PQfCVqeJ0+9ZWXA+V9Q88X0nTq15JtFOZbaZjG4OJnwupP0Q2nuU5YdUHzyL76hw
+	lmabUervx0cFVmV7MQiDtDyxSc/RrELNJG43r6wxl/PZsVRi5k+tKHQ5IcMqHJU0phq2/kwJ1l0
+	gGCNHw7pFZFftS/l4hyj2gPa5cM3LdeQtvevr0AoS1t4WkW5kjXpa6uDmjwATpiLyktwgROLhU8
+	+/wG/BIc+9fv+srqdwlJ3eXpQvnY2KrI/qVdruHKKx75G/Kw5WgrHN9AusUSBx25vzql8NiBkUq
+	sbRx0rQp5CcHySBYEMDoWg4cjEjqCSHzOSPrB0Zbu5X1C0hv+a9c91W1E8JII5HrSV8uZzGSiXw
+	rPzBFiINuIzX75hJjPG+QGCuODCgPD+D9TaK6n0LuuEu2mNZ8+ZyGKfERqQAQsECsclUNdGpBnG
+	BoYzJ1eixTqQuK8Z9myBWV0s/ml68G4ESjA6q53LOQnTlCPaKMA7UBZDpe88tcuHEyXs8EzA+Gr
+	iE8GeJycMbtsan+lhjTJp0AF5ktWFDBh3GGLpnmTZa22woOgdG/IA+9YoNIkYA3u2mNzn+e6VQq
+	hYDEx+ylHIyeXWfm7mZAWK7A8v4b7/ceacclR29DxHxCJCOeR6gqzY0e0=
+X-Received: by 2002:a05:6870:2e05:b0:4a7:4324:1814 with SMTP id 586e51a60fabf-4e3d85a14d6mr1014273fac.59.1796377855262;
+        Fri, 04 Dec 2026 01:50:55 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c2005e86sm1010293fac.17.2026.12.04.01.50.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:50:54 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Fri, 04 Dec 2026 02:50:31 -0700
+Subject: [PATCH v2] serial: 8250: prevent DMA callbacks from restarting a
+ closing port
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,99 +92,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WPz26EIBDGX8VwLiKiZrOnfY/GA+As0FW0MFo3G
+ 9+9sCa9N5k5fPPnm9+8SITgIJJr8SIBNhfd7JOoPwqirfQGqBuSJnVVd7yqOY2rmhzSvCZHeqn
+ big6TpNGuOMw/nm6ctkKoZuiae9MqkoyWAHe3v4989qdOLl+gMTvnCSUjUBWk1zaXEJ8sJfWwY
+ 25bF3EOzzfkxrPNv3hScCoGoUFchO54czOTdGOp54n0xwkU4HtNz+NJeQJhALgWFnGJV8aMw/I
+ BwcNYzsGwZVUs6omNzq87Oxt5hpkA5mEzf5lk8fdHfxy/VS+lgm4BAAA=
+X-Change-ID: 20261021-submit-serial-8250-dma-shutdown-v1-533b4d64f45b
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Disabling UART interrupts does not prevent a DMA completion callback from
+running. A TX callback can submit more data or enable THRI after shutdown
+has cleared IER. An RX callback can also submit a new receive if data is
+still present. A callback already running when terminate_sync() starts
+can therefore restart the channel whose buffers are about to be freed.
 
-Low priority / nit picks for your consideration:
+Mark DMA as shutting down under the port lock when disabling interrupts.
+Check that state under the same lock in the completion callbacks and
+submission paths, so callbacks either finish before the shutdown boundary
+or leave the channel stopped. The DMA provider's synchronization still
+has to drain callbacks before release_dma() frees their resources.
 
-- [Low] The stable backport prerequisites are not stated.
-- [Low] The patch changes what urg_rx_skip_pend means but leaves its
-  definition comment alone.
+Apply the same boundary to OMAP, which has its own shutdown and DMA
+callbacks but shares the channel-request and release helpers. Check it
+in MediaTek's receive callback after taking the port lock as well: its
+earlier private shutdown check cannot serialize a callback that has
+already passed that check. Reset the state after requesting channels
+on the next open. Leave the Broadcom integrated DMA path, which manages
+its own shutdown state, unchanged.
 
---
+Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
+---
+ drivers/tty/serial/8250/8250.h      |  2 ++
+ drivers/tty/serial/8250/8250_dma.c  | 17 ++++++++++++++---
+ drivers/tty/serial/8250/8250_mtk.c  |  3 +++
+ drivers/tty/serial/8250/8250_omap.c | 15 ++++++++++++---
+ drivers/tty/serial/8250/8250_port.c |  2 ++
+ 5 files changed, 33 insertions(+), 6 deletions(-)
 
-net/smc: skip the urgent byte when it is the next unread byte
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index 21ed9c41b751..457732e941af 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -51,6 +51,8 @@ struct uart_8250_dma {
+ 	unsigned char		tx_running;
+ 	unsigned char		tx_err;
+ 	unsigned char		rx_running;
++	/* Protected by the UART port lock. */
++	bool			shutting_down;
+ };
+ 
+ struct old_serial_port {
+diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
+index 1da605cc8601..5f52ed5c14c3 100644
+--- a/drivers/tty/serial/8250/8250_dma.c
++++ b/drivers/tty/serial/8250/8250_dma.c
+@@ -19,11 +19,13 @@ static void __dma_tx_complete(void *param)
+ 	unsigned long	flags;
+ 	int		ret;
+ 
++	uart_port_lock_irqsave(&p->port, &flags);
++	if (dma->shutting_down)
++		goto out;
++
+ 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
+ 				UART_XMIT_SIZE, DMA_TO_DEVICE);
+ 
+-	uart_port_lock_irqsave(&p->port, &flags);
+-
+ 	dma->tx_running = 0;
+ 
+ 	uart_xmit_advance(&p->port, dma->tx_size);
+@@ -35,6 +37,7 @@ static void __dma_tx_complete(void *param)
+ 	if (ret || !dma->tx_running)
+ 		serial8250_set_THRI(p);
+ 
++out:
+ 	uart_port_unlock_irqrestore(&p->port, flags);
+ }
+ 
+@@ -71,6 +74,8 @@ static void dma_rx_complete(void *param)
+ 	unsigned long flags;
+ 
+ 	uart_port_lock_irqsave(&p->port, &flags);
++	if (dma->shutting_down)
++		goto out;
+ 	if (dma->rx_running)
+ 		__dma_rx_complete(p);
+ 
+@@ -80,6 +85,7 @@ static void dma_rx_complete(void *param)
+ 	 */
+ 	if (!dma->rx_running && (serial_lsr_in(p) & UART_LSR_DR))
+ 		p->dma->rx_dma(p);
++out:
+ 	uart_port_unlock_irqrestore(&p->port, flags);
+ }
+ 
+@@ -94,6 +100,9 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 	int i;
+ 	int ret;
+ 
++	if (dma->shutting_down)
++		return 0;
++
+ 	if (dma->tx_running) {
+ 		if (up->x_char) {
+ 			dmaengine_pause(dma->txchan);
+@@ -185,7 +194,7 @@ int serial8250_rx_dma(struct uart_8250_port *p)
+ 	struct uart_8250_dma		*dma = p->dma;
+ 	struct dma_async_tx_descriptor	*desc;
+ 
+-	if (dma->rx_running)
++	if (dma->shutting_down || dma->rx_running)
+ 		return 0;
+ 
+ 	serial8250_do_prepare_rx_dma(p);
+@@ -308,6 +317,8 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ 		goto err;
+ 	}
+ 
++	scoped_guard(uart_port_lock_irqsave, &p->port)
++		dma->shutting_down = false;
+ 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
+ 
+ 	return 0;
+diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
+index 4e16cfb05a85..cb0b4598ad07 100644
+--- a/drivers/tty/serial/8250/8250_mtk.c
++++ b/drivers/tty/serial/8250/8250_mtk.c
+@@ -106,6 +106,8 @@ static void mtk8250_dma_rx_complete(void *param)
+ 		return;
+ 
+ 	uart_port_lock_irqsave(&up->port, &flags);
++	if (dma->shutting_down)
++		goto out;
+ 
+ 	dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
+ 	total = dma->rx_size - state.residue;
+@@ -131,6 +133,7 @@ static void mtk8250_dma_rx_complete(void *param)
+ 
+ 	mtk8250_rx_dma(up);
+ 
++out:
+ 	uart_port_unlock_irqrestore(&up->port, flags);
+ }
+ 
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index ed0b8f125332..665f1f692f83 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -780,6 +780,8 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	scoped_guard(uart_port_lock_irq, port) {
++		if (up->dma)
++			up->dma->shutting_down = true;
+ 		up->ier = 0;
+ 		serial_out(up, UART_IER, 0);
+ 	}
+@@ -963,6 +965,8 @@ static void __dma_rx_complete(void *param)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	guard(uart_port_lock_irqsave)(&p->port);
++	if (dma->shutting_down)
++		return;
+ 
+ 	/*
+ 	 * If the tx status is not DMA_COMPLETE, then this is a delayed
+@@ -1019,6 +1023,9 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 	/* Port locked to synchronize UART_IER access against the console. */
+ 	lockdep_assert_held_once(&p->port.lock);
+ 
++	if (dma->shutting_down)
++		return 0;
++
+ 	if (priv->rx_dma_broken)
+ 		return -EINVAL;
+ 
+@@ -1080,11 +1087,13 @@ static void omap_8250_dma_tx_complete(void *param)
+ 	bool			en_thri = false;
+ 	struct omap8250_priv	*priv = p->port.private_data;
+ 
++	guard(uart_port_lock_irqsave)(&p->port);
++	if (dma->shutting_down)
++		return;
++
+ 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
+ 				UART_XMIT_SIZE, DMA_TO_DEVICE);
+ 
+-	guard(uart_port_lock_irqsave)(&p->port);
+-
+ 	dma->tx_running = 0;
+ 
+ 	uart_xmit_advance(&p->port, dma->tx_size);
+@@ -1123,7 +1132,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
+ 	int skip_byte = -1;
+ 	int ret;
+ 
+-	if (dma->tx_running)
++	if (dma->shutting_down || dma->tx_running)
+ 		return 0;
+ 	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo)) {
+ 
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 36b2b0a2c05c..a6b8de8f2e1f 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2446,6 +2446,8 @@ void serial8250_do_shutdown(struct uart_port *port)
+ 	 * Synchronize UART_IER access against the console.
+ 	 */
+ 	scoped_guard(uart_port_lock_irqsave, port) {
++		if (up->dma)
++			up->dma->shutting_down = true;
+ 		up->ier = 0;
+ 		serial_port_out(port, UART_IER, 0);
+ 	}
 
-With this patch, smc_rx_recv_urg() sets urg_rx_skip_pend whenever the
-reader has not yet passed the urgent byte. Before, it was set only when
-regular data was in front of that byte. The patch also calls
-smc_rx_update_consumer() for a zero-length recv(MSG_OOB), so the urgent
-byte is skipped and the sender does not stall.
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261021-submit-serial-8250-dma-shutdown-v1-533b4d64f45b
 
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-> Cc: stable@vger.kernel.org
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
-[Severity: Low]
-Should this stable tag name the patches this one depends on?
-
-The hunk in smc_rx_recv_urg() only applies on top of two earlier patches
-in this series:
-
-  "net/smc: update the urgent state under the socket spinlock" adds the
-  valid and byte locals, the bh_lock_sock() block and the if (len > 0)
-  layout that this patch rewrites.
-
-  "net/smc: order the urgent mark across the cursor wrap rollover" adds
-  the smc_curs_sdiff(...) > 1 test that this patch changes to > 0.
-
-At the baseline, smc_curs_sdiff() does not exist anywhere in net/smc/.
-
-The cursor wrap patch already marks its own dependencies with
-"Cc: stable@vger.kernel.org # depends on 2/7 and 4/7". Could this patch
-carry a similar note? Without one, anyone who backports it alone based on
-the Fixes: tag will hit a context conflict and won't know which patches
-to take first.
-
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 2680b91e882b9..579ee008900ce 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -342,12 +342,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  	valid = conn->urg_state == SMC_URG_VALID;
->  	if (valid) {
->  		byte = conn->urg_rx_byte;
-> -		if (len > 0) {
-> -			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> -					   &conn->urg_curs) > 1)
-> -				conn->urg_rx_skip_pend = true;
-> -		}
-> +		/* The reader has not passed the urgent byte: have
-> +		 * smc_rx_update_consumer() skip it once it is the next
-> +		 * unread byte.
-> +		 */
-> +		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> +		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				   &conn->urg_curs) > 0)
-> +			conn->urg_rx_skip_pend = true;
-
-[Severity: Low]
-This isn't a bug, but should the comment on urg_rx_skip_pend in struct
-smc_connection in net/smc/smc.h be updated as well? It still reads:
-
-	bool			urg_rx_skip_pend;
-					/* indicate urgent oob data
-					 * read, but previous regular
-					 * data still pending
-					 */
-
-With the old > 1 test, the flag meant at least one regular byte was in
-front of the urgent byte, which matched that comment.
-
-With the new > 0 test, which no longer depends on len, the flag is also
-set when sdiff == 1. In that case the urgent byte is itself the next
-unread byte and no regular data is pending, for example after
-recv(MSG_OOB|MSG_PEEK) at the mark.
-
-The SIOCATMARK handling in af_smc.c checks urg_rx_skip_pend together with
-sdiff == 1, and smc_rx_update_consumer() is gated on the flag. From the
-smc.h text, someone could conclude that this combination cannot occur,
-but after this patch it happens routinely.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0%40proton.me
