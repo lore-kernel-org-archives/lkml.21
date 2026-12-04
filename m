@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402875;
-	b=13zJRMF/hNXPEaVCbKbOM+r955KVTGFHEejuzh19TY6ywGdtbK6P8k90LBFU2aoJ7hD2
-	 ufCge/R1/Z68CtGHB9tXY0gtR/49Pj1fDtRYbvzsLPRzUJ7TysEzAZMFN+tqE3ahuoyHo
-	 KlXMImuosdWVsUs8SrpKPmOEkUOfQxEuuSchlY8uufyQ/oB2dfp7GsZnLbNKVbLF/IIcA
-	 wMzVc6aNGxlYZkZsCV0WE50fYDpSi+09CkRvgbmjKvbMz1oBOW2kylgInGQWrF7G3eyJf
-	 lN4KoFxwfx1Ue3Jce1xh65yfFWtV/gWR9rgv0ctjhgTBABuE6WEXqvJqTNzNFzsXRSA==
+	t=1796402894;
+	b=ESQYyS0SIRKprWayo9atTx7Z8ZGTweVxSvWwgrXRN9NXSxZ2qO59OudisE24n4y4LM6m
+	 BTHm4gy59iqbavvSHQcAhtJpFLfaB06KEJ+S3HTkwxnI6F5y+0uBT5rCK5chWcex1wb4Q
+	 t/5/Io4QkkdJtcJuift6kOiaxaEllIAprUbhxByb5Urg7CFZUH7jNrmK+sF7NR9JzhyNe
+	 kmd9+t0LSGajL+c8nLLB6EB8vr/g19Ol2tSjI4SJtgiNgA9L/+3sTFcGkS3qR1T18erJ6
+	 PB/jnFbH3gpyJhFXDqUjj2P46UzvXFPyxPw6JERKns6Tg/CJxoyoCV25o2xk9B7QMjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S3K1gqRvncCEX0W3L36VqfNWnAkyAgo2eJOJMmHQvBQ=;
-	b=ACU+CKnAKA5/DXhEW/c5GrEgckT81K0CtnSDc1XnkZBhRpMU4bHaAurFowpb6k4LwiYf
-	 Ufw7cX/uG2lmBxELFSTmIGeARKEJ+QWcZeFH788ejQ1hycgi4x1Rg5vEE9eOwoIeEq6fg
-	 P67On2eb+N3MTf/o8GsLY7S24/YQp2bjYqiZW+3RvuIQJelCP5eX0K5Nq1V4kpvHcdKW7
-	 IuLnXG4Rpih8do1eK1z2SgeVZGIYNJB1nAU2eEjQ2FtwCB3dd5bMlfTxwjo/m7kfxjuQa
-	 orFG07GIOd5Pqnl8R45/m6dyzQXAEMBuxEa/ausjRsEx0i0zWDWFCChwjbg/CFUeBcA==
+	bh=YBPzbwYm2cB/BNwK6Ou+0jG4AwJz2YKyEnQhQ0RrhKI=;
+	b=RUey809gtFgChnyFf0LYmlkK1eW32wIXB63qgIWUxJyslf5D4l+sMh0/eqJt6vS9+mlK
+	 yEOmx7RHmXPKLunDXMGSkVLoVRjHhwAstDgKzJz4BT7Me6dq81zTBjqkV7xV38VMvSxxc
+	 MsptVGTUCyJBgctdPZnZk7XzPezPKNetvh9JdebEtCbLCPz8F8R495Vjza0bee06plcQs
+	 dgB89bPv4mKGaPYCCG4FI3+4heaenPo7iH8x3+dbQ6N7uEUqDU1FpuVfLRvTDM96a57HV
+	 qZyDoglzuqYW3phP1i829c34+1pj2XaU+dpu9KXKbgi380yi5baiOG+vQj1IAUSw7/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naA7PElc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bREsK3VB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992B2606A32C;
-	Fri,  4 Dec 2026 16:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA9A606A322;
+	Fri,  4 Dec 2026 16:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naA7PElc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F601F00897;
-	Fri,  4 Dec 2026 16:47:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bREsK3VB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656D31F000CE;
+	Fri,  4 Dec 2026 16:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402875;
-	bh=S3K1gqRvncCEX0W3L36VqfNWnAkyAgo2eJOJMmHQvBQ=;
+	s=k20260515; t=1796402894;
+	bh=YBPzbwYm2cB/BNwK6Ou+0jG4AwJz2YKyEnQhQ0RrhKI=;
 	h=From:To:Cc:Subject:Date;
-	b=naA7PElcg6WB9AZTknSu5N54kKGu+rnvYIDggqg9ozJ5zKD0dGZNiy+pPhsGkiSXQ
-	 /wq9mZS6HsmQ2UNkhGPn+1Fn9iGTfDo8U/1g1kHkoeJvAL1Sdg//H/FX2DRYE2AKv9
-	 VyDnfSA9RZ106obP7jeiWYw5IHR7fMXwdM5zA3C9S4ABSTw0iZipXpzgdQNWx3UANL
-	 0boXzcQakTPmbk0iYZxNI0zevBYP4zNvl2u2Dfb8QvhxkU8Cp1c1rCJyVCaH9RVPMq
-	 pBSyhw2SS7LOcxqwvfuGus0/wDeRI0Q4Ouy1HZU3h/vcdmNn1e2kvWdV36dumGF4WW
-	 ZNyRSGfud2sAw==
-From: Sasha Levin <sashal@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: [PATCH] perf build: Do not use the mypy cache
-Date: Fri,  4 Dec 2026 11:47:52 -0500
-Message-ID: <20261204164752.853673-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	b=bREsK3VBgvlUZMep9Ia9iRQ2qY4ZKviBWCeYJCAa/KaBSByjD4uumOhRVr9s5e+EZ
+	 hmAiPAUBU267os6XbNbWAgmy2nBIqpT68X3dhOTUzLjllvKntlyoEtGu0DOrC6OHvw
+	 FKJYGbhmEcuGnP02o3nnPr6ilXTNwx7fkTYEVrJMYGM9m6alkubLOvQugQc8gnwJ0E
+	 r4ruZpNmfJagMPmTPUwkeItF9xbCmA/DI/HbeJM+0d0kUpUbYXgr/FgDjuvY89BeJg
+	 gw8AOJ9AOXWXKD++dzsxo5/8redUzNB9cnMeUrMRh1vI4LVWcCwSihY0TATuH9sqzI
+	 AAjYH+nerYGPw==
+From: Chuck Lever <cel@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Jeff Layton <jlayton@kernel.org>,
+	<linux-nfs@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [GIT PULL] Another NFSD fix for v7.4-rc
+Date: Fri,  4 Dec 2026 11:48:12 -0500
+Message-ID: <20261204164812.11776-1-cel@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,74 +59,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The build runs one mypy process per Python file, in parallel, and since
-commit b3e9c396d0ac ("perf build: Make mypy build test opt-out
-(NO_MYPY=1)") it does so whenever mypy is installed. All of them use
-the default cache, .mypy_cache in tools/perf of the source tree.
+The following changes since commit 1ecc5b7c95ae585042ccbf3c587897dd99e2ddb5:
 
-Since mypy 1.20 that cache is an SQLite database by default. mypy 2.4.1
-sets the journal mode of the database every time it opens it, and that
-fails if another process has the database locked at that moment:
+  nfsd: unlock the locked parent after crossing a mount in CREATE (2026-11-19 11:14:13 -0500)
 
-  sqlite3.OperationalError: database is locked
+are available in the Git repository at:
 
-mypy reports this as an internal error and the build fails:
+  https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux.git tags/nfsd-7.4-2
 
-  error: INTERNAL ERROR -- Please try using mypy master on GitHub:
-  [...]
-  make[3]: *** [util/Build:426:
-    /tmp/kci/kernel_build/util/setup.py.mypy_log] Error 1
+for you to fetch changes up to 3e9497e1bf0c4c8b7257ce4f749315ec5c81244b:
 
-Which files fail changes from build to build. KernelCI's arm64 perf
-build of mainline, with mypy 2.4.1, has failed this way in 17 of 22
-builds since November 26.
+  NFSD: Check the entered export on a mount crossing (2026-11-29 20:17:01 -0500)
 
-Pass --cache-dir=/dev/null so that mypy uses no cache. The build also no
-longer writes .mypy_cache into the source tree.
+----------------------------------------------------------------
+nfsd-7.4 fixes:
 
-mypy does not start worker processes without a cache and exits with
-"Cache must be enabled in parallel mode" when MYPY_NUM_WORKERS or
-num_workers in a mypy configuration file asks for them, so set
-MYPY_NUM_WORKERS=0 for these runs. Each run checks a single file, so
-workers would not help.
+Issues reported with v7.4-rc:
+- Close a mount-point crossing gap introduced in v7.4-rc
 
-Fixes: b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
-Reported-by: kernelci.org bot <bot@kernelci.org>
-Closes: https://lore.kernel.org/all/179589234320.273234.15340882774679334017@kernelci.org/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+----------------------------------------------------------------
+VeroFess (1):
+      NFSD: Check the entered export on a mount crossing
 
- tools/perf/Makefile.perf | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 4cc5bb3011da4..142237fc626f4 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -269,6 +269,11 @@ endif
- # (substituting escaped spaces so multi-word overrides like MYPY="mypy --strict"
- # are removed as a single token) so child Makefile.build sub-makes inherit the
- # MYPYPATH-wrapped export MYPY environment variable.
-+# One mypy process runs per file and they run in parallel. mypy's cache cannot
-+# be shared by concurrent runs (opening its SQLite database fails with
-+# "database is locked"), so turn it off. mypy does not start worker processes
-+# without a cache, so set MYPY_NUM_WORKERS=0, which also overrides num_workers
-+# in a mypy configuration file.
- ifneq ($(force_fixdep),1)
-   MAKEOVERRIDES := $(subst __SPACE__,\ ,$(filter-out MYPY=%,$(subst \ ,__SPACE__,$(MAKEOVERRIDES))))
-   ifeq ($(NO_MYPY),1)
-@@ -278,7 +283,8 @@ ifneq ($(force_fixdep),1)
-   endif
- 
-   ifneq ($(MYPY),)
--    override MYPY := MYPYPATH=$(srctree)/tools/perf/python $(MYPY) --ignore-missing-imports
-+    override MYPY := MYPYPATH=$(srctree)/tools/perf/python MYPY_NUM_WORKERS=0 $(MYPY) \
-+      --ignore-missing-imports --cache-dir=/dev/null
-   endif
- endif
- 
-
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
--- 
-2.53.0
-
+ fs/nfsd/nfs4xdr.c |  6 +++++-
+ fs/nfsd/vfs.c     | 32 +++++++++++++++++++++-----------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
