@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386648;
-	b=wv79zePeOn8lB7BRf9buq5fLu0IoX+2OaoU2qVLmex1RKXmpRYwb6Yz1Tv/b6TWl0Wdh
-	 WbZEohpgpP9RIVuT2oX+sd20bO2+/3m+F75JyDrJd68gdWFNBv7K6pa0xwBvYy7eQQ4uy
-	 IUtzIvCONSFLecvIK4T9ExvoPd/ynuVsqF2yJ6LQbvygCcroXIeQbSKUP1I/IC2YaSIdi
-	 ZIgK3A/xolhXY+jsQIeT4bo9MzI2KekIVYCb4/a84OwWGLWUzYd0Z7ezq0hRe4u/MBQou
-	 GiY3SC1IssygFoFo3oN1kKJQx98zv/aoi5Xb9yL/WcXIU20K710JyawcrisaT+vkfew==
+	t=1796386687;
+	b=bL5XTtVJWTlVVAHGqgcmAZKBGKwZVd1XPgCjF2AaVb+FJqXnfx916mk81clxZHHWvz+n
+	 RHo8RY04YU9Sgb+OXF+biiyS1xihQfnWPQoNgqLqQba/qWMZuydqVLIEiVfFK3BsJnALO
+	 Py/vTN82mV1uT1rosCm2TYM88aoC40MyXE/d9iWmSjn2TidMaK8xqo5ed7+s87i3c3ot0
+	 wmlFqfRhNOGOlNYugxyqILbnMN9OVBLEmHk2H+XeX4jY4jnNxTdKv8/f50ydMKLHkW96a
+	 vQAzYPKHDPsV1CcsO17tFwy5qkDm1vgOJJJGDgIGQJGnvovTLR/7fDwYaPggLd79bFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386648;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HsSL0dNVgFyhwKDcqnqpCfcbtzGsxtEHom96x1UNREs=;
-	b=yjpzLP9jY4OE0sk/lA9ML8AlmiSY9Jgy6cYycVcb2HpDZIsJ1LhH6QJvpqMwhcP/QvvN
-	 bXZsxWgxAzMwSwTFowtSo/6vd4UUD9iBa+DnGJMPsgy+aRWxwlM+LqznTcPigKn9bLx8w
-	 3kZLe0cN269QPGhccqUchBpyEn6rn/Y6CJk3V+n3PUrm2EqY3MytSPllqXRYqXRv9xxtG
-	 zRXgWmv9lfKH3RugzZKTUPMsEFVCcRymcNeIr0RhCE8L2A+jK4qQDFcT6N5neTTCJCxHr
-	 3WAQOTCMRGz4eBkpRSgznJW4Nwp0f5S4GpQyB9ckp4gxZUfkNyEmL0+1zBeaHdw1unA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386687;
+	h=DMARC-Filter:DKIM-Signature:Date:X-Lms-Return-Path:Cc:
+	 X-Original-From:Subject:Mime-Version:Content-Transfer-Encoding:
+	 References:Content-Type:Content-Disposition:Message-Id:From:Received:
+	 In-Reply-To:To;
+	bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
+	b=K3IGTFByVRxMb+hqIe4wW/QZzP66DfXYcim/bFLDq/q4hh2MiQislNyilCzB1me5FX93
+	 psBFB9rjZ3N3To6I9/qB7Nq7Xl0D24/mjkSTT0zD0qRi8heJyWPFofkJAkqhnt/PqyFkD
+	 qX0I1JCjVvKlWxoVCzYt4xTZer5xk/DIEKF/eoxgi2qnkRyaMm2Wl1/AG8lCVI/uCkh9b
+	 YZ501ib0YZiNuvtREKn/JoZb3rWm2hGbQ/iJb785con0CfcA0BOdAekLrvwgWYQSLK2pE
+	 xHiHh0/ZiVSI4u40vhzG4xpd/lFoBt62PiukwvqBFputGHh/1iL3kL8BfFb7YdJtMjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b="GtN/DAKX";
+	arc=none smtp.remote-ip=209.127.231.60
+Received: from va-2-60.ptr.blmpb.com (va-2-60.ptr.blmpb.com [209.127.231.60])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6B9606A32C;
-	Fri,  4 Dec 2026 12:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6B9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 05CC7C91;
-	Fri, 04 Dec 2026 13:17:20 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id BC679600E3FE; Fri,  4 Dec 2026 13:17:19 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:17:19 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-Message-ID: <axKvTxQBpof4aS5u@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4D8606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F4D8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=GtN/DAKX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796386677;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
+ b=GtN/DAKX0P6ZgOfThjxLBpi6MsYKDrqXOCK0oNs8BS4p0klfEDcHov325q6PvYxqCrHGym
+ zmDYEwup++z6OqgvSPxYi7Ff/ZsJwcpJDQtXr16Ke9DB8GHMW6Msg2FHR92Vuu+BVlHLlN
+ AHFmEABn+IqE6KIgIbBu+YKhODKzs+bGjby8GuWTYGubAkrK6kfSQnheTVotjHBcCFLD+0
+ QM/KgN37yF2b/4fyCBjkG++rRx2I8kzJVwN7NeEQYxcjOCC6JRLj7+l9E5bzCMxAjEAtFX
+ jVmx6U30DnyO8wsDUXba4jHeKuO9FJ1oOSe0myWfdb1SiZnWHTVbiLJUj6BClg==
+Date: Fri, 4 Dec 2026 20:17:53 +0800
+X-Lms-Return-Path: <lba+26b12af74+3d0786+vger.kernel.org+colyli@fygo.io>
+Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+X-Original-From: Coly Li <colyli@fygo.io>
+Subject: Re: [PATCH] bcache: fix available bucket accounting in bucket allocation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,59 +58,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+References: <20261103070407.1211071-1-robertpang@google.com> <axGGeIf7cRdA8eAT@studio.local> <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-3-dmatlack@google.com>
+Message-Id: <axJg3YUEzJJ21fFi@studio.local>
+From: "Coly Li" <colyli@fygo.io>
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 12:17:55 +0000
+In-Reply-To: <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
+To: "Robert Pang" <robertpang@google.com>
 
-On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
-> Embed the bitmap in struct pci_dev rather than allocating it. Every
-> device needs one during enumeration, so allocating it separately saves
-> nothing and only adds a failure path that every caller has to tolerate.
-> The values remain the one allocation, since their number is not known
-> until enumeration is complete.
+On Thu, Dec 03, 2026 at 03:03:56PM +0800, Robert Pang wrote:
+> Hi Coly
+>=20
+> Thank you for your review. Please see my comments and question below.
+>=20
+> On Thu, Dec 3, 2026 at 7:15=E2=80=AFAM Coly Li <colyli@fygo.io> wrote:
+> >
+> > Hi Robert,
+> >
+> > NACK this patch. Let me explain inline.
+> >
+> > On Mon, Nov 02, 2026 at 11:04:06PM +0800, Robert Pang wrote:
+> > > In bch_bucket_alloc(), a cache set's avail_nbuckets is decremented wh=
+enever a
+> > > bucket is allocated, assuming that the bucket becomes unavailable onc=
+e
+> > > allocated. However, when a bucket is allocated but the GC mark is uns=
+et or
+> > > reclaimable, it is available still. This false counter decrement lead=
+s to an
+> > > inflated in-use measurement, which triggers cache bypasses once CUTOF=
+F_CACHE_ADD
+> > > is reached, persisting until the next garbage collection cycle.
+> > >
+> > > Fix this by ensuring avail_nbuckets is only decremented when the allo=
+cated
+> > > bucket is already marked and not in the GC_MARK_RECLAIMABLE state.
+> > >
+> > > Signed-off-by: Robert Pang <robertpang@google.com>
+> > > ---
+> > >  drivers/md/bcache/alloc.c | 3 ++-
+> > >  1 file changed, 2 insertions(+), 1 deletion(-)
+> > >
+> > > diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
+> > > index 3ec240ec685d..2d0cb9b414ac 100644
+> > > --- a/drivers/md/bcache/alloc.c
+> > > +++ b/drivers/md/bcache/alloc.c
+> > > @@ -446,7 +446,8 @@ long bch_bucket_alloc(struct cache *ca, unsigned =
+int reserve, bool wait)
+> > >               b->prio =3D INITIAL_PRIO;
+> > >       }
+> > >
+> > > -     if (ca->set->avail_nbuckets > 0) {
+> > > +     if (ca->set->avail_nbuckets > 0 &&
+> > > +         GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE) {
+> >               ca->set->avail_nbuckets--;
+> >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
+> >       }
+> >
+> > An allocated bucket can still have GC_MARK(b) as GC_MARK_RECLAIMABLE.
+> > Because current bcache code permits a bucket to be reused (if b->pin
+> > is 0) before gc thread finishes whole garbage collection procedure.
+> > In this case, the condition
+> >         'GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE)'
+> > will be false, so a bucket allocated but avail_nbuckets counter isn't
+> > decreased.
+>=20
+> I've been digging into the bcache allocation path and noticed we don't
+> have any explicit documentation on avail_nbuckets in bcache.h.
+>=20
+> To map out its actual behavior, I traced how the field is handled
+> across different functions. Below, I see it is reset and rebuilt like
+> this:
+>=20
+> bch_btree_gc_finish():
+>=20
+> c->avail_nbuckets =3D 0;
+> for_each_bucket(b, ca) {
+>   if (atomic_read(&b->pin))
+>     continue;
+>=20
+>   BUG_ON(!GC_MARK(b) && GC_SECTORS_USED(b));
+>   if (!GC_MARK(b) || GC_MARK(b) =3D=3D GC_MARK_RECLAIMABLE)
+>     c->avail_nbuckets++;
+> }
+>=20
+> And below, it is used to calculate dirty buckets:
+>=20
+> __update_writeback_rate():
+>=20
+> int64_t dirty_buckets =3D c->nbuckets - c->avail_nbuckets;
+>=20
+> Looking at these two pieces together, my takeaway is that
+> avail_nbuckets is meant to track buckets that are materially
+> available=E2=80=94meaning both completely free buckets (!GC_MARK) and tho=
+se
+> that are allocated but reclaimable (not dirty and not holding
+> metadata).
+>
 
-Pardon for being dense, but I don't understand the last sentence
-in that paragraph at all.
+Yes, this is the usage of c->avail_nbuckets. Another location is
+gc_stats.in_use, it contributes to decide the bypass behavior.
 
-> +++ b/include/linux/pci.h
-> @@ -334,6 +334,35 @@ struct pci_vpd {
->  	u8		cap;
->  };
->  
-> +/*
-> + * Reservations are tracked for the largest configuration space a device can
-> + * have, since quirks can still change pci_dev.cfg_size after the device has
-> + * been enumerated.
-> + */
-> +#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
-[...]
-> +	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
-> +};
-> +
->  struct irq_affinity;
->  struct pcie_bwctrl_data;
->  struct pcie_link_state;
-> @@ -521,6 +550,7 @@ struct pci_dev {
->  	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
->  	u32		saved_config_space[16]; /* Config space saved at suspend time */
->  	struct hlist_head saved_cap_space;
-> +	struct pci_saved_caps saved_caps; /* Saved capability registers */
+And yes, it is the buckets number of not-in-btree buckets and
+reclaimable buckets.
 
-A few thoughts:
+But this value is not a realtime counter, that measn, the latest
+value is just when gc finished. Then most of the time this counter
+doesn't represent the current buckets status.
 
-* The first 64 bytes of config space (the Type 0 or Type 1 Configuration
-  Space Header) are already stored in saved_config_space[].
-  Yet saved_caps allocates bits for those dwords.  It would be nice
-  to replace saved_config_space[] with the new store for consistency
-  and to avoid wasting those bits in saved_caps.
+=20
+> The issue I'm seeing is that the way we decrement avail_nbuckets in
+> bch_bucket_alloc() can drift and get out of sync with this definition.
+> I wanted to run my analysis by you. Does this interpretation of
+> avail_nbuckets and therefore the proposed patch match its intent?
+>=20
+> > >               ca->set->avail_nbuckets--;
+> > >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
+> > >       }
 
-* Conventional PCI and PCI-X Mode 1 devices only have 256 bytes of
-  config space.  Can we somehow avoid allocating the extra
-  (4096 - 256) / 4 = 960 bits = 120 bytes?  Or do you think that's
-  not worth it?  If you think it's not worth it, maybe document that
-  design decision in the commit message?
+I would treat it as best effort, or have to.
+When inc/dec c->avail_nbuckets, c->bucket_lock should be acquired. So if
+you want to keep c->avail_nbuckets to be accurate, you also need to inc
+c->avail_nbuckets when the dirty bucket to be cleaned after writeback,
+and dec c->avail_nbuckets when mark a bucket to GC_MARK_DIRTY by writing
+data to an empty bucket. Otherwise, this counter is always inaccurate.
 
-Thanks,
+This is why c->avail_buckets changes when,
+- Resets to latest state after gc finishes.
+- Increases when free a bucket
+- Decreases when allocate a bucket
 
-Lukas
+Because keeping this counter always updated without locking cost is hard,
+so I treat it as a best effort to update c->avail_buckets. And current
+code results more aggressive dirty data writeback, gc trigger and data
+bypass, IMHO this is intended as design.
+
+Just my own thought, FYI.
+
+Thanks.
+
+Coly Li
