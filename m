@@ -1,75 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408574;
-	b=UQrxlUksZ/CyTtLnRvNC6i9MUwImHnf5hpF+/Tm1jZYdX0MY5P/+1EwHGXwsb9wrsqnp
-	 tAUj6S8uDjotAz7Kp3oNsGd/3Bm73ynQd4uTu0rrl1K7me+T7AE5OkWAizel2iYnZ3W3V
-	 Z54yYkN4wOXBDiR7mNlZTz82W09Ll43P+saZfhvC7SC6YK7lzpp7VJAz/az6ssnL6Xgpx
-	 Z9gEYN6sxUyLyq1W6Ghqb8g6CakE9+Onw2KRXwbdbDGvFdDs+/lzRK60998lWNtNA0Lwv
-	 myWLmvMSacKZtij18N4pxsUnWrPFAjNitzNS/3hcEBD1oXhwDrWOUGwnFmul52/V+nQ==
+	t=1796408590;
+	b=39NnzbaMA4V01D2E69PZFpz5llNoTZRRiCepd45GFAAWhsdRe2NR4m/TSVurPHDODIdZ
+	 cuGpNmJdm2u4TO4sPVFY2k86u8/XEvYfrAHXzNIgNOBSzfHUfd/9W9i4fAqHaMDh0w5XQ
+	 cSknefXPVTEBlv4ZM7Wn63OULoUb30VNms6QuNvtuy3pV+ia189in+JQkCXTMENfGEuD+
+	 VZflKkgtwdO8fbBnJTcY88IUdsjyI8d3LxnyERI/d1/Vqvj4ITqPFkDMv7w1yWOqZBDcq
+	 pQyv/6dVe22zybyTfDN4somoEf2QtVOZjoOteamWqkcrutky0oyKK/caFc0QbPMdFNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408574;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=cGEmUDzR9juP61i0obXzU9U9Qfs0ZI2rjRBHePEzrQg=;
-	b=uQIwdfJCDZrTKvSFF/B85d4+7LOzewxrsg6CSJcv6Y6jgRu34WG7s1wlhjpGgIBYcK3S
-	 bTMHQZG45QDZCraU8Dphqm3baebkdwE/PYcjDyoTakm7ypGBp+aOcQr6dW+zXCwcoA7MG
-	 3KO6EZjxU6izXmPJNY3SSCx1Ts6E+keM7XwYCkkBRVE4YvsHeb2ho7adS2/VZsC5cOMrC
-	 g/AeNtFOG6XPZxr8RXRgGjFWtq4t5I07co1QkT2e5y3MVn/IkkBZfSUm/DTbQ8B9zn6QP
-	 V0dLNIDaGdsuq37tCbXnHUMwdBHbuB7RmTj03hO1tC7CkbGSZjC+L0poU3Jf+LI3mig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408590;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=lkvLquyqzfisl+Bn9mfolN+9URUY1kXzjN/r+CLzy7M=;
+	b=OqKZP67Keydh5T7F1cxdj9m/fybA+SmzQdj0Psnyay/S+3pH6tpPrcPMocg/El1fMuBq
+	 B/guG+/1B/B1KTXH53MkUauTxM3LaoM8wQzelQnps1rZiwgxdVGD0KQPXE0yn+H56NSjS
+	 +h6RpmKYfe9BhbKLYzZegnWYpe/Cm8tiXmPNd3TIwg3IQxwPG/2rGzPZKggnv7eQoozLM
+	 gRYnpNds2tjysP1m8lXDgsNLhhJfyB4GrTj8z+dFmv/+igmwH6thP9Ixzh1VjdHuWOcWv
+	 IIYHnM4ubWTYdGaheXl5fYV3rWHM1a64QhigZD4jHZvIRR4QCECjDc3dPauid2mjmmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="iTtbe/f5";
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nYvvm1dc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k88TaVv5;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFBE606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEFBE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A332606A32C;
+	Fri,  4 Dec 2026 18:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A332606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iTtbe/f5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796408574; x=1827944574;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=cGEmUDzR9juP61i0obXzU9U9Qfs0ZI2rjRBHePEzrQg=;
-  b=iTtbe/f5i6+pDgot2ZUFd1e5+Wlhqu6H7HVYbj4WEa/vQ7gu5eiiXV44
-   zrK8DAKG63dOghOYyuDqyt0uCUl0J/2wWddUFVN+vBmfeGU0RHfSut314
-   Vdct2p2xGyoZtavbhXJH8kEUuN+7QAJwQN14yOaQjV0+Ea6UgxSqbGp4z
-   oO8cdeN8Yc4KkPg2ZWdCVZUuN7sTeylXIVJpLorVU2QtDn4T1C53NVJH5
-   G9wd7GETyJOExs3/LPT4kJcppRiJCJOvOscAUb6YBgzqcyoTtOvW8RXRY
-   f7mwUzvuMm8vQvCn1ZLjN+oohrtE2RnBWgdTCGhRtCTHtPILm5+VOrBcs
-   Q==;
-X-CSE-ConnectionGUID: KA6KgAjlSXK+aSDcH2dbQA==
-X-CSE-MsgGUID: guPGS61NQ62xMyMbInTdnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5372928"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5372928"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:22:40 -0800
-X-CSE-ConnectionGUID: R4519Qd3RN+RMiJnOnZR+A==
-X-CSE-MsgGUID: oJB09w47SIaQQ7RB1mpU1w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14041620"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:22:37 -0800
-Date: Fri, 4 Dec 2026 20:22:34 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?utf-8?B?5q2m6Ziu5rOw57at?= <karaoxiz@gmail.com>
-Cc: andy@kernel.org, geert@linux-m68k.org, robin@protonic.nl,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] auxdisplay: five small fixes for linedisp and lcd2s
-Message-ID: <axME6pinXeW9ywiK@ashevche-desk.local>
-References: <CABTfK2qU9i+1kmPsh_n8kni=ruTTG31RSpy--dzYs0EgdPX2Nw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nYvvm1dc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=k88TaVv5
+Date: Fri, 4 Dec 2026 19:23:05 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796408587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lkvLquyqzfisl+Bn9mfolN+9URUY1kXzjN/r+CLzy7M=;
+	b=nYvvm1dckIZ+I3k6iJ6lCDoHWqCemmVJwVWrzkApiz7saTkk+aAfoYWQFCitLipa2KMl0T
+	1oUD0KeQHPPutbK3IRHPCQs46pxnwRkEqDn1fzi8LHD3zcCqlF8A1RvaDjYV+fkNZluvfT
+	Nsxx3RqzUS2ELHk40lHXKsFVcP3zfXY6NxyBhi7iy+rDQhBtHOUCOarWRLblkAqONCZPjt
+	pBiM/83lvGNfP9Ms4wIAu7Xjs+ePNEcHBwm9wC9FgEh40mgTlaDQQzCUMInRw2pzRf94JD
+	IAM0+T7eGBRWJbGEuMDgxx3rHTN0RUIBtiRzf5YLW+XjKNrk9ioHAOTbMhna6w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796408587;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lkvLquyqzfisl+Bn9mfolN+9URUY1kXzjN/r+CLzy7M=;
+	b=k88TaVv5C7mvd8Kgy2VL174q9Xu3IA/YW7x82NL9IfcU86s8wDB1A0DcQ/3AcJCB7qGDRE
+	5KOJYav9INqYsuBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, juri.lelli@redhat.com,
+	mingo@redhat.com, vincent.guittot@linaro.org, tglx@kernel.org,
+	anna-maria@linutronix.de, frederic@kernel.org, will@kernel.org,
+	boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+	kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+	longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+	hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <20261204182305.mcwMVU1F@linutronix.de>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+ <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+ <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,19 +90,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABTfK2qU9i+1kmPsh_n8kni=ruTTG31RSpy--dzYs0EgdPX2Nw@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
 
-On Sat, Dec 05, 2026 at 12:55:43AM +0700, 武阮泰維 wrote:
+On 2026-12-04 13:03:35 [-0500], Mathieu Desnoyers wrote:
+> The planned next version will drop the WARN_ON_ONCE() and keep the
 
-Please, resend using `b4 relay`. This contribution doesn't follow the required format:
-- patch has not to be an attachment
-- the series should be linked to a single email thread
+be aware that all printks with the RQ held can be deadly if the console
+is not nbcon.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> Thanks,
+> 
+> Mathieu
 
-
+Sebastian
