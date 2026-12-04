@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382411;
-	b=k/gWWz9iUAOBKnnScGi0AAhG5xkwFp0hjwT+cJBNlCFmx1btb/MNKGI5ut1kWFs3+sF8
-	 G0wYJPdMf3qKQ3vlY6WKskA/xk6PvoxLAX7ApLbVa0/Z2BRdmq/d/nl4Ut6eXurZ4oabE
-	 swjrXQmf06VvHR0jzL3fJlmku3J5WFsIMx62WrDmoPgjG++XmlUQWtuEZe3HQGYnMdHKh
-	 CwcnMMVWytYiIZgvZONOecxffWJIhZLKjl90RDtd+1dqqxI1QTbHEbCMvHt750XgnyF0Q
-	 daLIbt5EQKJtFmEFNsS+0WHJG5PpmUVvNxqGR0Ci16Cmt4tsERpqmuNg9vJ67IPm0JA==
+	t=1796382417;
+	b=UtZd5yflGeTswGhLximxXE6GE8+c5WP8R3Gh1mbb5fuS+YLT5sB6N2jT4ak8it/p+dfw
+	 U4a5Ti7CKktOgpbIae4tNQNgh6JQ+6S+sKmsz1WjqpqyaEneXBconw6F5Ds35OypJV5fP
+	 Bck15RZboIv6XiWTPyxMpq34Jc3dRD/FL1d27Lec8fB3JvcD1TY025Aa6KQfi+yKPvB4r
+	 Pitcy9xy0hbcCgdLLgOoDStqWPu1rVPipRVB0oKhKwHFP4FaHZZZfyGwnWw3T2Zkce8pN
+	 a1fGBvsvr0BIW8e/J1DH0Vs63cFvjGUrcXjAyTGnUdk8aTaVDLkoW+2iNi9r+gfMkbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382417;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
-	b=tFxDvMUvbnhKHLXFWP4iKeKPXovPI/k43jfwfMqUP1WGFcPxOqNnAyNIbX8HRz89IsF7
-	 XNa5aSj7RIfe3W9WNEjYljadlQwwn/rNY8Zj1yNApw0Knqr8rCeFe5I0ihq4l/rWcOm5Q
-	 rNliRCiG6m5juXJDNjl7Ojs+CPq9umBPklzd+XkLdpcoDIecX4Yr7pqZHJQndaAF4d7kH
-	 Ff8Pq8PIs1VPmZBenkllrNmdeqtSUzbVdDsaYjIBUsDAYmerPGCbT47TLNaEyCuv8F9wh
-	 Ic7pxLW7t7WAGsMQ+IH62pWzOIxnGzqbO7jrcHXwGoGVhD0nyfttvI/dGIUTHxQs0Gw==
+	bh=4v77PpMHNu8ey0T6UM8aK6oo6Od9m9h6DniRCHvxLXQ=;
+	b=XLeZpZ7ivtsKw3qLfjS76KeVkUGQhOUZ7gKfi59RAn90SB5B/G0BiPsmU1xtv2Bmd6hA
+	 QhDBTZJwBywxRyxWs+o7pqqH7Hpwrob3TG0Ey67gY+IKay/WaoTBXfoIiEt5WQNWFqxmO
+	 ZT4juGTuOa2DiEb9ASZWJ7s/6OOxtBBPG1z2XBsnO3YjZaocmxRkK6Szht56jKwk06Wg9
+	 fD0K/4Xx4xTt+qwVpdqEcLgJs9C2+rjV39WV2AetqRbBdFQUxHSiSRggpU1j1wJ8JuDsz
+	 h3s6ePIfNi/m8TjH+phv6a+N3AwE24nkNgWj+Gavp330Rx8PSQIIATSivi4GKBMwTuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UnGDnKBu;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05D9606A333;
-	Fri,  4 Dec 2026 11:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05D9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EE8606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:06:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EE8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UnGDnKBu
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id B3A4A4E4185D;
-	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 589131A1947;
+	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6C58F6088A;
-	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E2E6E11EA187F;
-	Fri, 04 Dec 2026 12:06:24 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1D474603C4;
+	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 488CC11EA18ED;
+	Fri, 04 Dec 2026 12:06:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382402; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
-	b=TLTZKgXXcoNSgz5RbGb/U6chjY3o3ksJx5heHbDtmQ8CtCx768MpYr0yYPnt1SB/9KDfSC
-	KXwOpd09JPSTCHlTmu788Qmxe1nUYnVZkRGGMtn4m5F5uOG1ugVMytxMg03HbIO8olXWbh
-	Ljp2AEif3KcMTp3Kb/uV/vr8I3nZFcQ01PDBOJTkfPuQcyJz9Vf0X2nBg3IuaGqiQ41yU7
-	XSn2HjZltvy54f4wiP3rSYN1x5NfB4FZgtfT6j6kTpN7bTSCy2U2hw9hI0h20hti1eUIaY
-	fNjkP9gAuAUOoI89An8gosJcU0jVUIxAmc1guUlTL97kEODHlx6HiFdTjhg2nA==
+	t=1796382411; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=4v77PpMHNu8ey0T6UM8aK6oo6Od9m9h6DniRCHvxLXQ=;
+	b=UnGDnKBuKGrL95AxrjGYPC96wEyo6BiRR1tb63YJZv8XyExQjCIC2sNcnoEvNT6bPejAE4
+	d8UZiuEUq0BFpAJ/oBZofk0i25Qz2rG9bRFNsUMGrguVC0zFEYaUbQoxgpqOHmkUUD35rg
+	ywf7yq7kFU6jZ9gGf6eBBvqe+4okv6vcknGhZWA1DAjiAw6hL29WjACEUCQ/9qzAFO0liM
+	ICPPWZLP765qF+xCraLp0b1Q382iCHxlyyFb3+l8UGTxi+6kK1n5OcKpbbyJfN7sgZzsTy
+	FxCpTXzE8rJKswX8u8ZCgbgcVPAPV3UjBkn8tfHiH7iU+ZJcFb8SUTT5X8Dyvg==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: davem@davemloft.net,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -84,10 +85,12 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Frank Wunderlich <frank.wunderlich@linux.dev>,
 	Pietro Ameruoso <p.ameruoso@live.it>,
 	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 00/12] net: phy: Introduce MII multiplexers
-Date: Fri,  4 Dec 2026 12:06:09 +0100
-Message-ID: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII multiplexers
+Date: Fri,  4 Dec 2026 12:06:10 +0100
+Message-ID: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,120 +103,249 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi everyone,
+It's not unusual for network equipment to have some flavors of "combo
+ports", where multiple physical connectors are available for one single
+network interface.
 
-3 years after pitching the idea at Netdevconf Vancouver, this is V1 of a
-framework to deal with multiplexed MII interfaces.
+Usually it's for SFP and RJ45 ports and in such a case, only one port
+can be used at any point in time.
 
- - What we want to do:
+There are numerous ways to implement this in hardware. It can be a
+gpio-driven multiplexer, a small glue in the SoC, inside an ethernet
+PHY, etc.
 
-The end-goal is to support multi-port ethernet interfaces. There are
-multiple use-cases for that, the most common one is combo-port:
+The simplest form of that multiplexer lets the hardware select the
+port in use, without any software way to control it. This is the case
+on the Turris Omnia, where the mux is controlled by a GPIO directly
+connected to the SFP cage's mod_def0 signal. When a module is inserted,
+the mux automatically switches to the SFP cage.
 
-        /-- RJ45
-MAC ---X
-        \-- SFP
+Introduce a binding for MII muxes, for now only for the automatic
+muxes. The Ethernet controller has a mii-mux-handle property, pointing
+to the new mux node.
 
-To achieve this, we can use several HW designs:
+This node has a compatible, as it may use dedicated drivers to control
+it, and lists all the ports of the mux.
 
-1 : Use a physical switch on the MII path:
-
-           PHY
-    xMII  /
-MAC --- Mux
-          \
-	   SFP
-
-This is what we find on Turris Omnia for instance. Here, the switch is
-driven directly by the onboard electronics, it's connected to the SFP's
-mod_def0 signal, and we can't switch it at all from Linux.
-
-2 : Use a multiplexer in the SoC:
-
-         /-- xMII -- PHY
-MAC -- MUX
-         \-- xMII -- SFP
-
-This is what we have on Banana Pi R4 I believe.
-
-3 : Use a PHY that contains a Mux:
-
-    xMII   /---SFP
-MAC ---- PHY
-           \-- RJ45
-
-This is what we have on Machhiatobin for example.
-
-- What we do here:
-
-To make this "digestable" (well, it's already 12 patches, here goes my
-netdev budget), this series adds the easiest case: The first one.
-
-This allows adding the core mux infrastructure, the bindings, a small
-driver and demonstrating that on upstream supported HW. Because the HW
-does the switching, this series does NOT include the logic to drive a
-mux from userspace. This will come later.
-
-With this series, we can now use both WAN ports on omnia :)
-
- - What we don't do here, but will do next:
-
-Next step is to add some uAPI path to drive that, this will be done with
-the phy_port API. end users don't care about the HW design, they want to
-select the port to use, and phy_port represents them already.
-
-The example for that will be mcbin.
-
-Finally, we'll add driveable MII muxes (for bpi r4 and others).
-
-This was tested on Omnia.
-
-Note that patch 12 should likely go through the mvebu tree.
-
-Thanks,
-
-Maxime
-
-
-
-Maxime Chevallier (12):
-  dt-bindings: net: Add Ethernet MII multiplexers
-  net: phy: Introduce phy_mux, a MII multiplexer representation
-  net: phy: Don't create the sysfs links for PHYs behind a mux
-  net: phy: phy_mux: Allow attaching a mux to a net_device
-  net: phy: phy_mux: Add port selection logic
-  net: phy: phy_mux: Support SFP cage ports
-  net: phylink: Factor out phylink_clear_phydev()
-  net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
-  net: phylink: Support PHYs reached through a phy_mux
-  net: phylink: Support an SFP cage behind a phy_mux
-  net: phy: mux: Add the mii-mux-auto driver
-  ARM: dts: turris-omnia: Describe the WAN port multiplexer
-
- .../bindings/net/ethernet-controller.yaml     |   6 +
- .../devicetree/bindings/net/mii-mux-auto.yaml |  89 +++
- .../devicetree/bindings/net/mii-mux.yaml      |  74 ++
- MAINTAINERS                                   |   9 +
- .../dts/marvell/armada-385-turris-omnia.dts   |  29 +-
- drivers/net/phy/Kconfig                       |  10 +
- drivers/net/phy/Makefile                      |   2 +
- drivers/net/phy/mux/Kconfig                   |  18 +
- drivers/net/phy/mux/Makefile                  |   3 +
- drivers/net/phy/mux/mii_mux_auto.c            |  99 +++
- drivers/net/phy/phy_device.c                  |   3 +-
- drivers/net/phy/phy_mux.c                     | 698 ++++++++++++++++++
- drivers/net/phy/phylink.c                     | 264 ++++++-
- include/linux/phy.h                           |   3 +
- include/linux/phy_mux.h                       | 147 ++++
- 15 files changed, 1423 insertions(+), 31 deletions(-)
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ .../bindings/net/ethernet-controller.yaml     |  6 ++
+ .../devicetree/bindings/net/mii-mux-auto.yaml | 89 +++++++++++++++++++
+ .../devicetree/bindings/net/mii-mux.yaml      | 74 +++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 4 files changed, 175 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/mii-mux-auto.yaml
  create mode 100644 Documentation/devicetree/bindings/net/mii-mux.yaml
- create mode 100644 drivers/net/phy/mux/Kconfig
- create mode 100644 drivers/net/phy/mux/Makefile
- create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
- create mode 100644 drivers/net/phy/phy_mux.c
- create mode 100644 include/linux/phy_mux.h
 
+diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+index 30b2a335116e..e2836351cd7a 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+@@ -100,6 +100,12 @@ properties:
+     description:
+       Specifies a reference to a node representing a PHY device.
+ 
++  mii-mux-handle:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Specifies a reference to a node representing an Ethernet MII
++      multiplexer.
++
+   phy:
+     $ref: "#/properties/phy-handle"
+     deprecated: true
+diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+new file mode 100644
+index 000000000000..7a965f6e8dcc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+@@ -0,0 +1,89 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/mii-mux-auto.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Ethernet MII multiplexer switched by the hardware
++
++maintainers:
++  - Maxime Chevallier <maxime.chevallier@bootlin.com>
++
++description:
++  A two-port Ethernet MII multiplexer that the hardware switches by itself,
++  without any software control.
++
++allOf:
++  - $ref: mii-mux.yaml#
++
++properties:
++  compatible:
++    const: mii-mux-auto
++
++patternProperties:
++  "^port@[0-9a-f]+$":
++    $ref: mii-mux.yaml#/$defs/port
++    unevaluatedProperties: false
++
++    properties:
++      takes-precedence:
++        type: boolean
++        description:
++          The multiplexer switches to this port by itself as soon as the
++          port gets active, whatever the state of the other port.
++
++required:
++  - compatible
++  - port@0
++  - port@1
++
++oneOf:
++  - properties:
++      port@0:
++        required:
++          - takes-precedence
++  - properties:
++      port@1:
++        required:
++          - takes-precedence
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    ethernet {
++        phy-mode = "sgmii";
++        mii-mux-handle = <&mii_mux>;
++
++        mdio {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            phy0: ethernet-phy@0 {
++                reg = <0>;
++            };
++        };
++    };
++
++    mii_mux: mii-mux {
++        compatible = "mii-mux-auto";
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        port@0 {
++            reg = <0>;
++            sfp = <&sfp0>;
++            takes-precedence;
++        };
++
++        port@1 {
++            reg = <1>;
++            phy-handle = <&phy0>;
++            phy-mode = "sgmii";
++        };
++    };
++
++    sfp0: sfp {
++        compatible = "sff,sfp";
++        i2c-bus = <&i2c0>;
++    };
+diff --git a/Documentation/devicetree/bindings/net/mii-mux.yaml b/Documentation/devicetree/bindings/net/mii-mux.yaml
+new file mode 100644
+index 000000000000..cbd99251f460
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/mii-mux.yaml
+@@ -0,0 +1,74 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/mii-mux.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Ethernet MII multiplexer
++
++maintainers:
++  - Maxime Chevallier <maxime.chevallier@bootlin.com>
++
++description: |
++  An Ethernet MII multiplexer sits between one Ethernet MAC and several
++  Ethernet PHYs or SFP cages that share the MAC's MII, only one of them
++  being usable at a time.
++
++select: false
++
++properties:
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++patternProperties:
++  "^port@[0-9a-f]+$":
++    $ref: "#/$defs/port"
++
++required:
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: true
++
++$defs:
++  port:
++    type: object
++
++    properties:
++      reg:
++        maxItems: 1
++        description:
++          The port number.
++
++      phy-handle:
++        $ref: /schemas/types.yaml#/definitions/phandle
++        description:
++          The Ethernet PHY reached through this port.
++
++      phy-mode:
++        $ref: ethernet-controller.yaml#/properties/phy-connection-type
++        description:
++          The MII mode used between the MAC and this PHY.
++
++      sfp:
++        $ref: /schemas/types.yaml#/definitions/phandle
++        description:
++          The SFP cage reached through this port.
++
++    required:
++      - reg
++
++    oneOf:
++      - required:
++          - phy-handle
++          - phy-mode
++        properties:
++          sfp: false
++      - required:
++          - sfp
++        properties:
++          phy-handle: false
++          phy-mode: false
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bfa5a7248973..8685ed44840a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -10081,6 +10081,12 @@ S:	Maintained
+ F:	rust/kernel/net/phy.rs
+ F:	rust/kernel/net/phy/reg.rs
+ 
++ETHERNET PHY MUX
++M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
++
+ EXEC & BINFMT API, ELF
+ M:	Kees Cook <kees@kernel.org>
+ L:	linux-mm@kvack.org
 -- 
 2.56.1
 
