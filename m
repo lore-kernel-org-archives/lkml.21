@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796403622;
-	b=Pi6ZUHEl8hv+PEZOSc+S37xwxRe4mrb7MneaDD9fKVxj3l+syB7dNcERvBTDDyxsTXA/
-	 szfpyBCMHtkuqxgGzIsuilQS4lU+wgt0GtcbV8AqaCsJLgPxl4IU3SkONjoaGzth2sA80
-	 V11lfOU1vVcW/CdNcWT08IMZjYzi+E0i+kbHaHg1giunYKMU944S+uAYxe4XLH6WX57cn
-	 syvxVx5jT86Ev4SV2MOpOdVhl3J3NJfOD6rJj0knPz81mbP2riC8aF+Rju+IXpIJAHxQZ
-	 MTlcsMnqiKJu/iISMLSXrHMqJFkwxrU9qpLqjKD+WBjOWzmvrIElCxfpeLTzZNQbzzg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403622;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=;
-	b=Ogk+WRz0ymX6DHwLvhe5VCOKkHJ6o9UgwUQJ1EnNaotU53yf8O+oJMR09fTZGvyCumYe
-	 BObLyFZI260BkUNZCfpCQ6VZKFZdA86xmG2kGDIWtLiVaCkSc2XzED7DBnwLSD3n+HPzU
-	 cN5TCXSerELSI18v3xXwnDZ/EoGzDI5s1neMu+KTi4gDPAvYts6Abb/NSGRDSt5poqT6f
-	 IdaY2K2F/xRaiur8dXIapoSYdL7njKgYr++gnP5p9pT3hlBLuzgoc7AE7aWOYSqc8uFpc
-	 MkgOVuYOLkuBZrjCKjTsi832uBUyY6UEE+0S9fMhB20o2YcB23y8exzo+xnlN3mT0Fw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jsRYrkmh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796403627;
+	b=cmdn6m/6GQ7EkfrnLMM4PbImQKSK/pbFjMOBd3bV9e8X34CydqqQ2MgEpa5vXv/MYlyD
+	 uF15p08+sOtCKuEhKXXvOsOx0PP9fB4aXrUyZB3AdR3v9ncLpHgMeRNrNijxLdfyz3/JL
+	 xFe0B714B5IvefGhbkVn4PA0eJsV1NPDBd3x6Q46kQpFGp3XYhl51egNj79wQH+VEnk65
+	 AguqsqdN4rN67o68VaXiZHtOlQxRfUzAtkxXsQvuVqn2wZryqm5r9seBGagfToVbQB9+P
+	 Nh7EOCrKsx/LlG0WZASmByJuNsyu3Vws6LFvwlYayM223urxf6GTIjjvvTsozbTZqVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403627;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject;
+	bh=xtg/9qRGm+t4TNvI2Z6CQ29iPEeg7hghiyLNSwihK30=;
+	b=EXz6wXFMg4OEUHRVd8cVeBrurImxQWpxEviEYvLHTsfZjyBfyjSsclqfVUwgbd9AuPO+
+	 kI2M5QXZ5mlF5O993re7P7A5QLXsFLrbmIHYwH+7+yr1awJdL+AVLwELz/pg+L+neif6O
+	 qYMVqSjlABqz4QKkyhX/9lcqHXqHYY7Pz71rCAKu0axGd7o0ueAwak5IWWrY5ZHFfSmgv
+	 BtVv8TTQsL26K+DCfXJcpms+Wl09EBcfhbyHjnk2t5cht9ogkEJQwlj2e31CcDYVeR7Mh
+	 WSOwR795t0lk1XZISkAfTtDPr6Ghm37awoGGnaXsD+SjVWW3CnOseFroCmT0/jxbhTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTvEomBL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E07606A335;
-	Fri,  4 Dec 2026 17:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E07606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7DD606A33B
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jsRYrkmh
-ARC-Seal: i=1; a=rsa-sha256; t=1796403559; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=FZ3LlZL8WQTxF5slO522j0X0Bx83cl+1hlCt7BCvNXi9s3zPBewtzs9LahpibUwu7z6c2D7CQc3M7AQaS8i9eAl6RlZpRAILLnOvpUP991RSC195rkFJhZxHLykkQt2k5e0C/H0evDoTQqXPtMwYb96P1Yn7VdWQ6KoCSodvhco=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796403559; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; 
-	b=VCMEoXTjydMiJ2nH8UV3vr0AkH9nblF4e/ZMnd3Pl5IaJo7ZYl75NWOyMsynzLdgEnySJmL9lXavpW7W7A459rdN5cUcka/yo5RtyXoSyQbyqPVbY1dh/Q0hzdaZR7iBSrhpPcUsyARsLYX2WJo51t+85NL8Ie7RjCtyT+qa/cg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=jsRYrkmh9OkcUlIV8omzK8r6VqhV1nCytGuXZsBGSyHPfAok8RGbUqOjJYA+b5k/p0tb+x9qrnczkqsmQDSV0p2uAKDUAbfqkm7sqov59eweXES/bwDcU9aPHKpJo5rOXnXkogXoQxx+kquqaSUzTjiqjJ2IJWD22G03wDKoafU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796403556961796.5645903062077;
-	Fri, 4 Dec 2026 08:59:16 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 66E8518205D; Fri, 04 Dec 2026 17:59:12 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:59:12 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Igor Paunovic <royalnet026@gmail.com>, 
-	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-phy@lists.infradead.org, kernel@collabora.com
-Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-Message-ID: <axLsanr0m83u7uEd@venus>
-References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
- <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
- <2026120340-designing-playroom-0d07@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTvEomBL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57A461F000CE;
+	Fri,  4 Dec 2026 17:00:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796403626;
+	bh=xtg/9qRGm+t4TNvI2Z6CQ29iPEeg7hghiyLNSwihK30=;
+	h=Date:From:To:Cc:Subject;
+	b=PTvEomBLKPcJKlkA6dORDs4l5UPjOdAatKO+IjR5/saPkcULS/pyBw67j0sjZC8yb
+	 bVfxSuB5cpAc9H7iYhTdowRSjk/2GUVMUwbZkprRMBViw38RdJ/2312nfHckP3mDHj
+	 FF1xK3GJO8frE4avyHi9AoNdDpuFbSZOBhWFe06lzs9tDph+pnlEDEUtkT4qAZsZYv
+	 CtucDIGBDVKjfmyhHtFpb5K++z8ZKhI2dvp2A089WSKKPcEI4920P6yWeAfZSV6o6c
+	 jVBwEZx5LSRFdKV8Wkh0xyhe+4FLltlYrvEPxJzsnHn1yt6gv0n38hqEll070Rmcei
+	 cV2FCCQX1vBlg==
+Date: Fri, 04 Dec 2026 07:00:25 -1000
+Message-ID: <0f58ea57f40538fbdae05c19823a3d1c@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Lai Jiangshan <jiangshanlai@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] workqueue: Fixes for v7.4-rc5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,92 +52,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bazzrm5meahfrfhd"
-Content-Disposition: inline
-In-Reply-To: <2026120340-designing-playroom-0d07@gregkh>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.394.11
-X-ZohoMailClient: External
 
+Hello,
 
---bazzrm5meahfrfhd
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-MIME-Version: 1.0
+The following changes since commit edf1066ba69c89c42c3007e4230c7b9cb13405a8:
 
-Hello Greg,
+  workqueue: Skip redundant unbound updates during CPU bringup (2026-11-24 11:53:40 -1000)
 
-On Thu, Dec 03, 2026 at 05:48:53PM +0100, Greg Kroah-Hartman wrote:
-> On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
-> > Update dwc3_enable_susphy() to take dwc->lock while updating
-> > GUSB3PIPECTL to protect the read-modify-write cycle from other users
-> > accessing the same register, which is soon introduced.
-> >=20
-> > Note: technically there is already dwc3_ss_phy_setup() as a second user,
-> > but it runs and finishes before any call to dwc3_enable_susphy() should
-> > happen.
-> >=20
-> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> > ---
-> >  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
-> >  drivers/usb/dwc3/glue.h |  2 +-
-> >  2 files changed, 16 insertions(+), 5 deletions(-)
-> >=20
-> > diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-> > index daf5aec07fbf..0cb1b33a7c98 100644
-> > --- a/drivers/usb/dwc3/core.c
-> > +++ b/drivers/usb/dwc3/core.c
-> > @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
-> >  	return 0;
-> >  }
-> > =20
-> > -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
-> > +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
-> >  {
-> >  	u32 reg;
-> >  	int i;
-> > =20
-> > +	lockdep_assert_held(&dwc->lock);
->=20
-> Can't you also use __must_hold()?
+are available in the Git repository at:
 
-That sure works and looks quite sensible to me. As this is the only
-feedback for the v19, would it be okay to send that as follow-up?
+  https://git.kernel.org/pub/scm/linux/kernel/git/tj/wq.git tags/wq-for-7.4-rc5-fixes
 
-The merge window comes close and I would love to see this series
-landing in v7.5. It ensures USB-C keeps working on recent Rockchip
-SoCs when the cable is hotplugged in opposite direction (which is
-broken with upstream since USB support got introduced for the
-platform) and unblocks further fixes on the PHY side as well as
-USB-C DP AltMode DRM series at the same time.
+for you to fetch changes up to fa3089a04a4d529b61d7749bd691d99f310e87f4:
 
-Greetings,
+  workqueue: fix cancel_work_sync() on ordered workqueues (2026-11-25 06:00:08 -1000)
 
--- Sebastian
+----------------------------------------------------------------
+workqueue: Fixes for v7.4-rc5
 
---bazzrm5meahfrfhd
-Content-Type: application/pgp-signature; name="signature.asc"
+- cancel_work_sync() and disable_work_sync() could return while the work
+  item was still running on an ordered workqueue.
 
------BEGIN PGP SIGNATURE-----
+----------------------------------------------------------------
+Alice Ryhl (1):
+      workqueue: fix cancel_work_sync() on ordered workqueues
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsS8VwACgkQ2O7X88g7
-+prwHRAAhbzS/N9LEG+erP7QOYJb/+MobNxLM0THr2f0/TQGAKkzfqmHMNBYpL3S
-2RA+lcWBC38ztQHcqkIZZ1tvdkXTk6P5CiQjZOiQYMskF64MT7Yy6biVGJ2/Zqrz
-eR+fcaipaJ0lapfUs9pgL6rSgmZpzGqQxyhUigHA+PxMvoJ3ktYYHCzhathQQEyO
-9pCFGjN9F11CJNJwCtBGoOy6AIcFOXKHCSq6rS0WFHmf2maZAA3CmfadHYEKSVJy
-XBdK73FvLx4jPFo3kVWBavxxbzaX4fq+zj6ktpq2Rrt81UHYbKNkluPxkeY1/wnS
-rHjBllUxtlETj0hDs9I2XfgFsd0hQBoC1BfhKHJWd7VzKiHbrd8lHPcPelsDyAy7
-rZu6Tqdt8O6p5QarX/a41woMZsBRBJb3Xkv4SXeWSgsbiaF9awt4ScbmAS/6bzp0
-mk0S5n6L3mbRexb52tC/n9Bmkg+7aE2FBjRXhV7BcT3ACaMOQL7Cx8H6970GgAn1
-GMsH3zGsoY3Q8LXlG+4xRHSXkhpCHv636Kne6BGFPmqYxV9Ml5hSpaiUQgMGDII5
-pt+hSSykFQOIlhIWbewgFNck3zcyd8LYNtah0wpg7kYgf0KvRmZ6+xbbsQGPOOi7
-SAWjRkuVUENUbR8kHzKaaNciAf1a6RMadZHXENitvg6i9IoxxBw=
-=RSU4
------END PGP SIGNATURE-----
+ kernel/workqueue.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---bazzrm5meahfrfhd--
+-- 
+tejun
