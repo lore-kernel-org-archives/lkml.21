@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375122;
-	b=e9K0dTlq1H0B3UepHRl7bHIRyJwB49lcegOa3THvXbUpRgvm+jv/2P9Ztq+GtX2gRux7
-	 ++d30Zd8CCyzFJNUIjvNPgB8Hn1nwoLOXWoHWjfel9ZHcPMx/jWwtFoEMe0oTcJHjgt6/
-	 raLFeJtAGznUKmLfA/ttM49/8Co5p90ZXcrP3wpC4STDi2e8eCzayaykuDlSq/KWAvI1J
-	 uvVBKz+qwOMNETwV7w0K7ZcsYNVOr0kU5H4I7F38zX4oHBMS2//ac0SlhxTMlrgBlc7Fp
-	 gSJ11rZ62HDwA5DLsd+hZKcONfGWNYP/gteVlr7jlWu8V60XMRcq9gKgF3Ya7uRp15A==
+	t=1796375119;
+	b=Gk1HijhSZnugGqwnw5k4RdXT8OM4NGrKq+qX59c4RUrdaaldykq8PxaYaRshmGf0LiUo
+	 gKU9yXF47+ldCmSlEFG2uT/iKetB/EnwHOc/dZhTFJ+4rgzhynMS05bbZ0b2zQYamkDvf
+	 jYfQw0eqYQmAp9r49VFXVuekjFWgJ+QWH2RS31bTrNigiuSDbp8gLnGgjDa+s0veiVp3E
+	 R283BOD0CAD1p5pubjVLkijiRWoLqAgTDV03Y6wpyeHe8fp59MgYhq+YFUTX01lsZT3A5
+	 jSe/wSeKDO8kwmxdz9+9xK1oWVvg9wI/v1FviB8qNasDJidgfxpC5u87hVhIoTSUe0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375119;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=XdOZo5ld26J9xqwjEiWztjwIwtY6vNRvgFjdHM2j6ig=;
-	b=PFLqN/uDshfNKeq8GuttCunzAgA9BAZBTX9ACYufpa7CwNV1TAFPaNNdww6Iib6K17w9
-	 3BnaGpCVaFL+Y31JT2WLx4iKPq/RUWUMr/2R49qG0LSwVeM6ra9/s3CKO/nI7piQM4I4O
-	 1uzOisK8B69qCnstnqG07QJPrdepUtYClI8OblwhK0PvK/SQ95Ruj1E0Q384+XXQvVeea
-	 o9677nZRN2rpMe7529rBRuAbEFK9S2RNb9y3L8axetamN2yjJtScH/sQqkoWhfrV2LB83
-	 MFPueCSmFS3MpVoIlhOMlfZcqgQRw9VbaJckWGjbHYsX6ckqVCB0QSEsWwhdE3hLtAw==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=wS8EW94V/Ooyim52fpcnBYTYoVjncxfy1ZGH2lu8KyI=;
+	b=Xe60VwMfchSwHMcGoyrjneGvPpRy01ZcmyBYgnk5kOgYZPZovSQImYpIXg9Mhh5ZKItB
+	 UmWT5cRKXROcw8B5Q3W0AklShIPKNT7r1s9ra9h6vZ/BmEwF/zE/kA+DaJKdMFw42z4Cv
+	 OCWR78YHOxl3FYG3xvFbr5fDW9HPKOZtJ4rDqGym5lAocmrH/Ff1Xk8mcE/yrq4U4eRwm
+	 XT5j0RA3+ddf+mOa+QuUv81f5jRqHWlP0aie6z3RT2hXK+t2yWhm8YLP6a0e7soUORnCw
+	 IgSSON1bpCqnDPe5hrLPPd5gx9/2KUuqSE1A6QxW416R2Uhfc02y7ZHbHDSKqcMAvXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ODV0Gm94;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4D61606A680
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D61606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ODV0Gm94
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DBDA606A32C;
+	Fri,  4 Dec 2026 09:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBDA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=XdOZo5ld26J9xqwjEiWztjwIwtY6vNRvgF
-	jdHM2j6ig=; b=ODV0Gm94i9b9kHmsTGC/bh35V6BthqbrzbFUKIEXjzSYGB/JO5
-	PaX9vze7SxUpanOhcASh8/5bfQYOetVR0pPE/1488aAUr0Xw93plwr+mB1KiybRe
-	b0YXJlQJ3eMth9u7cau7GAeqjbc89PJ6veVDN4ZtcC0/GVDhNd2F3vyD0=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.180.187])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn8kY7ghJrcnAoAQ--.373S2;
-	Fri, 04 Dec 2026 17:04:59 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=wS8EW94V/O
+	oyim52fpcnBYTYoVjncxfy1ZGH2lu8KyI=; b=cDJG5Z6rDVGetwr/prb5JigYYY
+	caionZD+FW3mLFkVo9RoyuelYjzgVoY5IMt9mj/fAOmwpClmKVC1naHCcsJDottO
+	isgCcVi4eGkhDxZHkzm4WvMMB+mHJ4uQ5I+93MACsVxTYb3OgCyfsXRbWcxnTLlD
+	2Tj0cJ+JJIMCukq5o=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkC22gA6ghJrL9OKAg--.4871S2;
+	Fri, 04 Dec 2026 17:04:58 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Bernie Thompson <bernie@plugable.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Helge Deller <deller@gmx.de>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	linux-fbdev@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] drm/panel: skip enable after a failed prepare
-Date: Fri,  4 Dec 2026 17:04:59 +0800
-Message-ID: <20261204090459.1019182-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-249081@kernel.org>
-References: <20261204040332.175830-1-xiaqinghuan@mail.ustc.edu.cn> <sashiko-outbox-249081@kernel.org>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
+Date: Fri,  4 Dec 2026 17:04:55 +0800
+Message-Id: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,49 +62,51 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBn8kY7ghJrcnAoAQ--.373S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Jr1DurWkurW5uFW5Aw4UXFb_yoWkCFX_u3
-	4UW3WUXa18GFWUt3W3Kw1kKrsI9Fs5CF98uay0vFsIyry8AFs7Gwsavas3u39rGwsrCrWq
-	vF1kZa4Y9r13ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbIxYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+X-CM-TRANSID:BrQMCkC22gA6ghJrL9OKAg--.4871S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrZr1xAFyfKFyxCw4fAFyxZrb_yoWkKrg_ua
+	4v9rykG3W8GFnxCF1xCr4DZrWIkayrZrn29w1DJr98GryfArs5GF4kZr1rZFs7Ja13Jrn3
+	Ar9a9r48uw4a9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb6kYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
 	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
-	c2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
-	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
-	tVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
-	CY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
-	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IU8pnmtUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA7sD
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF
+	Wl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
+	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
+	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j
+	6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
+	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUg_gCUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sRhdqG0wAAsq
 
-Hi,
+These patches fix two independent problems in the fbdev paths used by
+the udlfb driver. Both were found while analyzing failures observed on
+a DisplayLink USB adapter; the changes are compile-tested only and no
+hardware testing was performed.
 
-disclosure first: I draft these mails with an AI assistant and edit them
-myself; the content, the measurements and the decisions are mine.
+Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
+a larger mode while the shadow buffer is disabled or its allocation
+fails. The driver kept the previous, smaller shadow buffer and
+dlfb_render_hline() used it to compare lines of the larger framebuffer.
 
-Thanks for the review.
+Patch 2 fixes framebuffer registration reporting a failure after the
+framebuffer has already been registered. A failed console takeover is
+not fatal for the framebuffer itself, but drivers treated the error as
+fatal, freed the live fb_info and left a dangling entry in
+registered_fb[]; the next open then dereferenced freed memory.
 
-- [Low] "overly broad locking claim": correct, the claim should be scoped to
-  the four drm_panel helpers. Four panel drivers still read the flags without
-  follower_lock (panel-anapass-ana38407.c:228, panel-samsung-sofef00.c:179,
-  panel-synaptics-tddi.c:59, panel-samsung-s6e8aa5x01-ams561ra01.c:768, all in
-  the backlight ->update_status() path). The message should not claim more
-  than "the four drm_panel helpers".
-- [Low] stale follower_lock doc: correct. include/drm/drm_panel.h still says
-  only "Lock for followers list." while prepared/enabled/prepare_failed are
-  now documented against that lock.
+Based on v7.3.5.
 
-The [Medium] race reported on v2 is addressed in v3: the four helpers take
-follower_lock before looking at the state, so a concurrent prepare can no
-longer leave prepared && prepare_failed behind.
+YuanZhe Liu (2):
+  fbdev: udlfb: drop stale shadow buffer when the framebuffer grows
+  fbdev: fbmem: don't fail registration when fbcon cannot take over
 
-Would you prefer the two doc/wording fixes as a v4 respin of the single
-patch, or should I keep them for a follow-up? I have not sent a v4.
+ drivers/video/fbdev/core/fbmem.c |  8 +++++++-
+ drivers/video/fbdev/udlfb.c      | 12 ++++++++++--
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
-Regards,
-Qianhui
+-- 
+2.34.1
 
