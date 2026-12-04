@@ -1,89 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380161;
-	b=OW1WJsb9mr0vYVJX/pXCxYwTmWaTHV4MV19GgN9PLpgLSufNar6ZC+1h+70Ak/8RHQhG
-	 Crb8I80avdCS8pj6fOYbvNaVT8DXQ9cyrb5urCiIV+BSJMFBHbr88t7dHCCD0sFyw3Kbc
-	 eQBxPvxqPZ+vpm5Ky9dvDuiU8pnk1z/JOLnJv1j1bBVcjGvOl1tdvDeDOX3LkDo4TFUKR
-	 AD0ByD0udy3iBEt52KAv0FJJJoCFamdDJTIYdZpsbCrdY7l0TrwYuV4xVqxVBJQJLDwHp
-	 Mnx/8cEp2YoMJzg/nkvrhnjDzcalm+0QEK6uz2lWBmNPTJzJ0RSdE6MXh4sHpGwffTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=WZIK9zawaVS2o9Z/EC18SJtV+ZsgLSc+Mapqf8sjMkA=;
-	b=sGRsRIJ13hYkSAEOkdSxW+ZylG3DKJW9qwjvgs9SY1dNKSYth+RWMDoS4leqduSvX+3N
-	 zsfegz+XcMwzJWZgqtiOMiE0SDXHhuxLIzO62mCkh48XLAz1plXvZ71t7GnnGvsHIeZsk
-	 jSPh2W9rA0+od5mixTWbGR1UBzRJFLNL4/fGNXa57CfR1YVC3QjCZUqZk/dfRm1po1ZJf
-	 +YCyqmk52D39qix9uucZXzKU620ImNhQH0Ykl+AVlrlNtF8QoRLd4VVLiON3PrvAukbNA
-	 usfDJgJRRfo4pJa6VsCE7YtQYgPjpzXDoG+TmSIInRvsl2fhie882+0b4go3DoaxsHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5INXJk7;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796380151;
+	b=dFTfpDAHam63oFjX1Ppnqnlj3vwHud+rJ1fRIRpm+y0kBUlma1LY5B7kZHDZiD9OvWFr
+	 swBSqL2AIt+opt+Tk44Ct/vS4FeVq1hWs6TYqpLL0VwBVFBWYnFkLbmft4B6Lhd8FZrD+
+	 YotjCcKh7tEliok3bC65QFu3q8hYJHxEZk/5mkQoeDMmvy+/AfihYKGqukcI4JeFI0C8i
+	 3eb4xQH0L426uTS3lL2g3Ht5OJRQqkpNkoIY1oXhN+0dXHlZu7Fr+sbecFQvYdYevE9T5
+	 G4ECtMqqEM8VpWyq9TIk6MvjWgwCGfQ7O8N8gbjJzapyndla7WnXGPY4hEw+IIYL0KA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380151;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IsFmUkg5VoUyco/PAftGerYGTjiEz6o1ve0xyzx4Aa8=;
+	b=dk91EUQ5yIGLpjix4TGk8HYtN0hpLxWwS5ZBed0687UADHgouw36lhpIOA3HtPCWDlfw
+	 4UmmQ2RG2xnjY0AZo7cbNzJ3/5Oa9e9sm1VZovlqHkLcImkWc6OH8RBStC/LyD7V3invU
+	 kdp9vA13mBSeGurMU23eOSK1Brbmu6LP4tNe1ppA8h+0kdmKcn/meQR4ZwUVNyfDoTE+C
+	 JcK0+C9rsCFQxLL9Iax8EaSqLxxTuuXUrmZ4X8ideHtiTNGo5ByBkb1N579eO6fYZNaC9
+	 njIGNvz1/6CKhtMt3EIzqZj3WKO9a8blTwlwVFh2C81vzjyTYU+vfOtoe5DlzOuCTTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H+wTynVv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.56
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011056.outbound.protection.outlook.com [52.101.52.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F9260A2629
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:29:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15F9260A2629
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB7A606A697;
+	Fri,  4 Dec 2026 10:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB7A606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5INXJk7
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-862b090e3c3so413811a34.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:29:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380160; x=1796984960; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WZIK9zawaVS2o9Z/EC18SJtV+ZsgLSc+Mapqf8sjMkA=;
-        b=V5INXJk7kD7+byQ2KsFi+OA9eFS0EUNdw6+JsIs5pFXxSvgl2jZ6DmySluXi7ko6Lx
-         i87ji4xuYKSMt9fPlKrWbE7wlMicQMHzga9XQLuTVMHTy3RCAZ30+jQXPWSLNqIMH8Bz
-         eDTjmT4AesLkQkVhEI/OOcjrqR3RmLQr9JtfndxPOz+FDbvJ7Q4WXYc9h4F8bHLYlcDI
-         tiwpqU57RayQHbv7u8TzT0Pg1t3Ug4qsw9qTHfdNZvx+L5aaQYk+hfGIph+F/HEOrZxL
-         m1IN8cnP51+aWBvav4PhqZ+AQaIupSM3/Fx/PcdDLkhVfdC7DYyLF31sgC4DxH9IlpGi
-         zc+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380160; x=1796984960;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WZIK9zawaVS2o9Z/EC18SJtV+ZsgLSc+Mapqf8sjMkA=;
-        b=maraXt2TM5XUs7vBsSiKcJLBKi8xvoPo0A9MEwoDQFiTug7+9aLMc5GsJNmfI7QhMl
-         9eqnBa4aWrSfZhXbwrd6iDhsOlJ4b3Jecks3KH9zSqxSE0rY3/Lvo+jxXhIg5r5cHkh9
-         oVgHS85TdkuheQhcenDjWxcHeRohefCylYNgSvvdFtCt2gXYyyBl46CWYmcPwo5qvDNz
-         UMj3jCpOeTTl+FtJkSoqScoBHOrtQaWXLCVttzZCbsUxnbKhRipWDzgMp+90gug7dXPU
-         r5GjOvKseUahky0+FD/Tg8ShOt6IaPAmu9Ohw1V9SEx/M5HYxyD5p/xfmQIc/V/SNCTr
-         AHuQ==
-X-Gm-Message-State: APuU4Z8prp3bcwrl+XOfL46ZzVNLKeb69YdNO5ggtgQ2/bdFOzBlAcAC
-	gL0j3ZUAN3chuY55azVChXQMg1J4AZZOQuhMc1tmj0Vt8d2KOnirguVQ
-X-Gm-Gg: AZFdTZemNLvhKLV+5GF3o5CzaqegWZh/vG7thp8sGJvey6jGy12TxVub7PkZ6yvpE7u
-	eo33kRzXD2M1A8h9tQENV+pFAWCrxb+68Rz2MKaiXncnW6CxL7tblGi3pbwS2LwrR1xDgM4vJdK
-	9Gky6WLvWho8XSAGno0yWFW8ZlZ2lLST7GFVyU+yQKkD7j3CEF6E02Z5itZNlOayqgLywyzwCFZ
-	b70y/fdp/85oJ8gwGTJGaIn+IUnmqTNGOGg2qLGktoECXDxwJm97xtAd0IKwXdsJRFKt1/AeW4m
-	meTu+MzviBzh0lpJzf6k7KPk0OgqCpLaaMDTIXDkpYKQeEUDe07froSO2/JRaB+QOQubad1zsQy
-	ON32xi04JZr2V6RwmEi6GE4Wp0oZbkO9csa5uwxtzHatCr+t1usxmnXVs+f7wAwtV83x77R5AlL
-	anucmvFq/UWoTxn+m/ss669y5wyn+qUMictVlJnxFMMYFF6kvIbYUCqWODFCWNB12OUc6l3c9pk
-	U3xfP8QXd5E80fV1mq3++xF34Z/D70SwG9R7Uy58LKxB6g75cJoX7T8jASlW540oqiCXECp5vLR
-	5fZEC11zIZPSnYE9B65d5PGmcU3L21vWaJrCm4hX8bJKDyMxkR6uqXqsvuRYfH9dhf1KoQiXtJh
-	4D13W3wrm+5ARhKSKR7K1Dj6dIB7/+TjBiaGwbRlLW38z0SOh12TREz5xv46FctpwdgyAcenVbg
-	4TjQq2W6qS3pFi8DAGUmqsu4qYtO0e2vy8jUEOhQJr4/C3rikiGWHH6w==
-X-Received: by 2002:a05:6830:91d:b0:862:9ff6:53b6 with SMTP id 46e09a7af769-863f89c973dmr1740624a34.23.1796380160087;
-        Fri, 04 Dec 2026 02:29:20 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fad14sm1747533a34.9.2026.12.04.02.29.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:29:19 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 03:28:55 -0700
-Subject: [PATCH v10 10/11] serial: 8250_dw: discover Allwinner A523 FIFO
- depths through FCC
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H+wTynVv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y5t1jNpikV3nJUhWqpkq71WQRxfZPx/Ut824XmZu6Q7N1ypyIcvJkzZbL/aYXNoLc1SSoqmbV/6bxfAN0JQfbz9jL92OGj5qWqjXuL+2hMhOqz2ptHiwhE5rMWQkirGwUjt3iQv7WJqARWuZmzZXTF44POWOOPTE5ovd7gDCOrapgSaMHZV2l/5JLdVF/0N1UsnJdyHUvj4tDOBrXliVxcJdJIxEzBMEeKXBjTs8QTXAzBsQT+Ezwl0zmGwWmNbbTAbN8ujkycPKArRRgITBwvM1HN89JBgz9FvIcq3HQEzyT6fpUJuoqlSHMt2fUfHxITm0roC3kqAT5joOLOIK7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IsFmUkg5VoUyco/PAftGerYGTjiEz6o1ve0xyzx4Aa8=;
+ b=RjZjkGvXFPZqtYe0b02wSuLY5JHxW99aDUHPXpvYyxI+9xa8MBJMSB0Tjz4zgkRrGGao0qAbSjlXJSTa0tPQ7HubnLFBHMRh2KyosBtlGSyvl60d21G5M/xUDCEByVfBl4bJp6WZCR7hSGosc+Ixmeqh5CIiGUtRPHhS0KCf9TwaSWRclQKgBnPoczOJ3a9xtGcFvlhmoZ2LyfuJUEvBcp3JKHTkQcLfj8AlJlZUmbv2rbEmOMRsKuaXlIwJym4h6Wn9mcO73hfbWRpFOWu1hXOwSUD/y1k8XFz5tumYug+op7xcynKjoonTMFE0URHibUqV/ckMKFhAZCnnE3sw7Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IsFmUkg5VoUyco/PAftGerYGTjiEz6o1ve0xyzx4Aa8=;
+ b=H+wTynVvnS9l9AGswdM8HU6/Y6Ba8VH3BEVyovvT8+s0TBaLZH9JMCSHEDOmiWqQprPK5CDGTiMypvE+THeVgZLa8uG227O/pFXqkLIDYMVfFGpqQX5WuPLHNqKEdW6Bk4szVJdxPhV2odTpKRMUtOSDDw7AJysLGsP1Hqw0603xbKztQUU5utNcbDI8cMbJ04uVg7N0w5l5UeuqSs4JBBmpZb2A3NdVXY0rBjYQWxVf/nWdnuBbSQViSW5tXxku+1NP+mwY+Qho//Ldq94jQy7yg98Z3WC8DKqMnBo25WN5Q8EG5PZMHJNtdeT0lNPnH1Fo/zxCVz1K9g47U15mJA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by PH7PR12MB7937.namprd12.prod.outlook.com (2603:10b6:510:270::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 10:29:06 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 10:29:06 +0000
+Date: Fri, 4 Dec 2026 11:28:56 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: linux-kernel@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: Re: [PATCH] rv: Adapt handle racing preemptions in nrp
+Message-ID: <axKV6PhOz7eUZ4z9@gpd4>
+References: <20261204080908.129943-1-gmonaco@redhat.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204080908.129943-1-gmonaco@redhat.com>
+X-ClientProxiedBy: MI3PEPF00007542.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4d0) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,113 +99,484 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-h616-uart-fifo-v1-v10-10-1a9fb4f79635@gmail.com>
-References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
-In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|PH7PR12MB7937:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1b8799af-2d8b-426e-143f-08df51f16c7a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|261026140227099003|10067099003|261021123027099003|56012099006|11063799006|261102123227099003|261022075727099003|261009223027099003|261021121427099003|261022105027099003|261026121527099003|261028144727099003|22082099003|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	xCzTbRstIzo8Nqboi/AW1C2Dy9IRqUFPjavosDxgVVdmcin0zcUAZsa3RBY+lD1VNHDdXV+DP0TjYA6jNsyx3NUm2ItlvXJJOWKwq5QawYCisWBJuFI8LIgsQb2CPvLdsIBs/STy+qX65nAZwg7Ar4UP+YFCquskrC3q3Wz78l+LSgOLN1epa/6m/bE2Xo3EM7KKb9iFF6TTk3RyvBdHSNS/zMhEaX/Ro27XGwJp4v2Q681tx1yKHzkl/ZGgb2EzQUsn9kBsVGXImZbZBzw2fuUDqGD3ZmiKSlm6EKYEL7iBU4q5t8G/uopqyPBW+9DIyTLxyl+3SvvF8hEuKTAYAecV+XAHivd84BM03Uysu5nhMVFXRlZksu+o9i3tIL+i1ObnIhJVX8oY8nYDHd6JhpQOYivOoUFvQ4JwXfQc7b7Qu9LWXYcluoDIpcpQTLa6DFd6NW1PkO7Kbj4Di7xjCMyHbuO4gaNQKLbhd+Fvqa5vLt0chJBJ46ab7ZXkCermGmGJ5JLVDiE3aKtsyfDtBquAUDXdIlOmuMPOVMpVJ7tXhLhU6cZ1B0M/7abOVaQKlk1Om/TLlFpkbrmyeSzZNhkCpJP4EFJr9NVyRk38AUYwfRFxQMpKXJxL0k5DO1psLFZ0SScNTvA9SP+4xRLbHjQgmlDV+HmOllqYA9+dIx8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(261026140227099003)(10067099003)(261021123027099003)(56012099006)(11063799006)(261102123227099003)(261022075727099003)(261009223027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261028144727099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?blX9HuGMwzgtPE3eGUpM8FUzqhuSUficL8FkWoc1jEQVW1SXQbqChj7sTnG5?=
+ =?us-ascii?Q?afZ3XHxbWQPDabwMqWAD/hohp+FLrdH4BiVxzRPBOVF8c02vnBTBcCaLLXDc?=
+ =?us-ascii?Q?aN8C6Oit/26tNKiclCbLQW42b2zJsqwYxFv1t4jNodMx3jIAnpyx5khnSXZm?=
+ =?us-ascii?Q?weug41xjVYdVYia9h1jVy4MTnxWLy0iY/O2rIncB1R6B2786I9A1ztteONrc?=
+ =?us-ascii?Q?Op/Z97Vabq2MxHxvpUb0z1x83aXxQmobZcdArhpK/RWN5i82mKT8/lFVdRuE?=
+ =?us-ascii?Q?htDHQl0vJgTy9JRNETB6NX9hkL7WLh6xpgtK+hrh1+GCfR7wS8JZ93HYIW4e?=
+ =?us-ascii?Q?Y8v2fLe1q05K1FrvjN7Y6WF+P2/mBvWg5ZXOL+NNspyu1iwvzVAFL1fllCDy?=
+ =?us-ascii?Q?/Xz4d5bwS/F0RxdvXN6tlvrBCjwVdHV7LQVClwPUjE22CLsulSzYW+3F5eey?=
+ =?us-ascii?Q?1AQhsRyYuZ7lhHQeOHUbNPh86c/9DEQbfpk0mnM3zHSir57GXvz8LpILfq/1?=
+ =?us-ascii?Q?tkIP6R6Xf3Ipd+nBd8dvGQA0aKiKfpzom1suhOvhjyzFDmXSsud5NFZNgvLA?=
+ =?us-ascii?Q?Swvs6vD/qMYTNobRiCksLNaTWSWkQH/37OJKcuekYX529rJwyWwS0C511Oy3?=
+ =?us-ascii?Q?DGG+pYtomqbN9j3plZqSDfZb/atavNNx7YI6urOJE73vAr8gqOS0CjgUc7UG?=
+ =?us-ascii?Q?82WIzqJKnV6xJ3+gYKJwNydOeihrlMfX/yJ/pA4qyUkkkozJhyRXDJkSwm2z?=
+ =?us-ascii?Q?gBz25//Pj68aNbsxKAG1H/tidbVDX7esCcv3OmIAV20eTaEB9tCBdN2wb167?=
+ =?us-ascii?Q?hEgCAjDdxlUZ+fozw5PK5WW4jWDb4Tfy8dZTTil5ky4e+zVrJoWHR1WghF0Z?=
+ =?us-ascii?Q?LRcGf4Iqbok1cIjWl2S4Sde7+xW7ObV9Qj1X6cDmfXNyoVk74ueyA4A8htsb?=
+ =?us-ascii?Q?RhZgnIEgzqILD8v41fnex2c+o4LlCkvbd2xqT6zIy4d4RVklPK1/yq/Q0CqK?=
+ =?us-ascii?Q?7Urm0s2zUsRUlIq/wMAvjtX3TSMKwSnscx8Cux5TjobKUvYAbrYu4NmClf2n?=
+ =?us-ascii?Q?usuYXnYSVWP9iN8G2W/ycPbsbkcqkhWuF2IrKTxbWbGG1q3LxthdrBu4d3w7?=
+ =?us-ascii?Q?aOit3HZzdSFjieIN5VlffRYf9stHQIRZJEnBhHhr7jfUIbmRy32kEoivpzFN?=
+ =?us-ascii?Q?FcycxJzt85LS86SlbH6rekMsmKfumDCyuF5/bDmoduSf0P6yy/sFMGkRa+xj?=
+ =?us-ascii?Q?0jjrMWFADuDp0j833sAQced0jz6aPA/Go0C6mk029/5k5UArBDpjltcdePJF?=
+ =?us-ascii?Q?v6WPJwFpxJfVQb/my6dh4t2vGcSvUCHKcrVxb5z+vcjgyS9L7xljsQ8kfyiv?=
+ =?us-ascii?Q?VhrQBaYZTPqA4D4eQiMaawSEVTt7ecrIsX8Op0pyj4kon6SUq32kd3YjWlWB?=
+ =?us-ascii?Q?gjkgcgJuuA93B/eU/7a23F5lla4/k+INBXy5KWdlVMDeko+AOUwF2A7+Ccz5?=
+ =?us-ascii?Q?EtUiSvT1a8z42X+kvAM/GY5hlXiA5Mjo50ziAEbbvh1AjRY2UTh/N4w95BeS?=
+ =?us-ascii?Q?/cwtgnMsSkUWGXXO76QPQ9pV6VkRRa4o9maLllv41OZ+ppnPPDnxs+PQu2ff?=
+ =?us-ascii?Q?5njr/g0ouO0JVAH65YZCQi0f/Xev33G2PW5IAzrfi9+uktlrk1tDOEN6IGtO?=
+ =?us-ascii?Q?SeO+ocxov5zx94hSLVbCKYOUW7ar6hoa2eDLy3QOupO7UrxHb7KAIo/SGfmI?=
+ =?us-ascii?Q?zoxBkNnJ/Q=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b8799af-2d8b-426e-143f-08df51f16c7a
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:29:06.0494
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JdCVy6EfL1KK0sXgb4Gn4pd4szoq18BEemPu4Hecg7M80O+XLt4rgXhmbCyO+GSYoEyPBqjlpZlxxY3nGeRqcg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7937
 
-The A523 UART integration, also used by A527 and T527, has 64-byte FIFOs
-on UART0 and 128-byte FIFOs on UART1 through UART7. Each controller reports
-its TX/RX FIFO depth in bits 31:8 of the FIFO Clock Control register at
-offset 0xf0. The field holds a byte count, not a logarithmic encoding.
+Hi Gabriele,
 
-Read this field in the sunxi setup callback when platform data does not
-provide a fixed FIFO size. A fixed size takes precedence, so H616 retains
-its 256-byte configuration without accessing FCC. The probe has already
-enabled the clocks and deasserted reset before invoking the callback.
-Leave the FIFO clock-control bits untouched.
+On Fri, Dec 04, 2026 at 09:09:07AM +0100, Gabriele Monaco wrote:
+> As Prateek pointed out and Andrea validated, the schedule_entry event
+> may be seen before the set_need_resched event that caused the
+> preemption. This rare race can occur because the schedule_entry is
+> emitted before taking the rq lock.
+> The nrp model expects a strict order and catches this as a violation.
+> 
+> Add a branch to handle this inverted order. Essentially allowing a
+> preemption provided the set_need_resched is visible before being done
+> scheduling (switch out or sched_exit if there was no switch).
+> 
+> This weakens the model because it allows a preemption without
+> need_resched where the flag is simply set later in an event unrelated to
+> the preemption.
+> 
+> Guard this by transforming nrp in a hybrid automaton and also mandate
+> the TIF is set when preemption occurs.
+> This applies in all preemption cases besides a nested preemption,
+> where the flag is cleared by a racing scheduler call.
+> 
+> Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+> Cc: Andrea Righi <arighi@nvidia.com>
+> Cc: Nam Cao <namcao@linutronix.de>
+> Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
 
-Use the shared DesignWare trigger setup to validate the depth and build
-the FIFO-relative threshold table. Invalid depths fail probe before
-registration instead of producing zero or truncated thresholds. The 8250
-core derives the transmit load from the discovered depth.
+In addition to the issues reported by sashiko, maybe we should also add:
 
-Select this setup for the A523 compatible. Like H616, this integration
-has Allwinner-specific debug-divisor and RS485 registers overlapping the
-generic DesignWare feature probes. Use the common sunxi PIO setup,
-BUSY-safe integer divisor programming and software RS485 handling. Keep
-the APB clock gate enabled during termios updates with SKIP_SET_RATE.
+Fixes: 53bc5c556b82 ("sched: Set TIF_NEED_RESCHED before calling __trace_set_need_resched()")
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+That commit moved the tracepoint after setting TIF_NEED_RESCHED, making
+this inversion possible. Before it, the callback completed before the
+flag became visible.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 7695755666bc..466fafa0bddb 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -44,6 +44,10 @@
- #define RZN1_UART_xDMACR_8_WORD_BURST	(2 << 1)
- #define RZN1_UART_xDMACR_BLK_SZ(x)	((x) << 3)
- 
-+/* Allwinner FIFO Clock Control register */
-+#define SUNXI_UART_FCC			0xf0
-+#define SUNXI_UART_FCC_FIFO_DEPTH		GENMASK(31, 8)
-+
- /* Quirks */
- #define DW_UART_QUIRK_OCTEON		BIT(0)
- #define DW_UART_QUIRK_ARMADA_38X	BIT(1)
-@@ -63,6 +67,7 @@
- struct dw8250_platform_data {
- 	u8 usr_reg;
- 	u32 cpr_value;
-+	/* Fixed FIFO depth; zero selects discovery during setup */
- 	unsigned int fifo_size;
- 	unsigned int quirks;
- 	int (*setup)(struct uart_port *p);
-@@ -666,7 +671,15 @@ static int dw8250_sunxi_setup(struct uart_port *p)
- 
- 	p->type = PORT_16550A;
- 	p->flags |= UPF_FIXED_TYPE;
--	p->fifosize = data->pdata->fifo_size;
-+
-+	/* Apply given FIFO size or try to autodetect it */
-+	if (data->pdata->fifo_size) {
-+		p->fifosize = data->pdata->fifo_size;
-+	} else {
-+		u32 fcc = dw8250_readl_ext(p, SUNXI_UART_FCC);
-+
-+		p->fifosize = FIELD_GET(SUNXI_UART_FCC_FIFO_DEPTH, fcc);
-+	}
- 
- 	up->capabilities = UART_CAP_FIFO | UART_CAP_NOTEMT | UART_CAP_AFE;
- 
-@@ -913,6 +926,12 @@ static const struct dw8250_platform_data dw8250_h616_data = {
- 	.setup = dw8250_sunxi_setup,
- };
- 
-+static const struct dw8250_platform_data dw8250_a523_data = {
-+	.usr_reg = DW_UART_USR,
-+	.quirks = DW_UART_QUIRK_SKIP_SET_RATE,
-+	.setup = dw8250_sunxi_setup,
-+};
-+
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
- 	.quirks = DW_UART_QUIRK_OCTEON,
-@@ -965,6 +984,7 @@ static const struct dw8250_platform_data dw8250_tda54 = {
- static const struct of_device_id dw8250_of_match[] = {
- 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
- 	{ .compatible = "allwinner,sun50i-h616-uart", .data = &dw8250_h616_data },
-+	{ .compatible = "allwinner,sun55i-a523-uart", .data = &dw8250_a523_data },
- 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
- 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
- 	{ .compatible = "renesas,rzn1-uart", .data = &dw8250_renesas_rzn1_data },
+Thanks,
+-Andrea
 
--- 
-2.53.0
-
+> ---
+>  Documentation/trace/rv/monitor_sched.rst | 45 +++++++++++++++++--
+>  kernel/trace/rv/monitors/nrp/Kconfig     |  2 +-
+>  kernel/trace/rv/monitors/nrp/nrp.c       | 57 ++++++++++++++++++++++--
+>  kernel/trace/rv/monitors/nrp/nrp.h       | 48 +++++++++++++++++++-
+>  kernel/trace/rv/monitors/nrp/nrp_trace.h |  4 ++
+>  kernel/trace/rv/rv_trace.h               |  2 +-
+>  tools/verification/models/sched/nrp.dot  | 21 ++++++---
+>  7 files changed, 163 insertions(+), 16 deletions(-)
+> 
+> diff --git a/Documentation/trace/rv/monitor_sched.rst b/Documentation/trace/rv/monitor_sched.rst
+> index d3ba7edc202f..c2cc8f25ac18 100644
+> --- a/Documentation/trace/rv/monitor_sched.rst
+> +++ b/Documentation/trace/rv/monitor_sched.rst
+> @@ -225,8 +225,8 @@ occurred, as the situation above is hard to pinpoint::
+>    |                           #===========================================#
+>    | schedule_entry              |                       ^
+>    | schedule_entry_preempt      | sched_need_resched    | schedule_entry
+> -  |                             |                      schedule_entry_preempt
+> -  |                             v                       |
+> +  |                             |                      schedule_entry_preempt;
+> +  |                             v                       |  need_resched == 1
+>    |                           +----------------------+  |
+>    |                      +--- |                      |  |
+>    |   sched_need_resched |    |     rescheduling     | -+
+> @@ -242,7 +242,8 @@ occurred, as the situation above is hard to pinpoint::
+>    |                           |                      | <--+
+>    |                           +----------------------+    |
+>    |                             | schedule_entry          | sched_need_resched
+> -  |                             | schedule_entry_preempt  |
+> +  |                             | schedule_entry_preempt; |
+> +  |                             |    need_resched == 1    |
+>    |                             v                         |
+>    |                           +-----------------------+   |
+>    +-------------------------- |    nested_preempt     | --+
+> @@ -250,6 +251,44 @@ occurred, as the situation above is hard to pinpoint::
+>                                  ^ irq_entry         |
+>                                  +-------------------+
+>  
+> +The ``schedule_entry`` events are emitted before taking the rq lock, this means
+> +that they can race with the ``need_resched`` event. In practice this mean that,
+> +although the ``need_resched`` event is what caused the reschedule to happen,
+> +the monitor might see it *after* the ``schedule_entry_preempt`` event.
+> +For this purpose, the model allows another branch, for simplicity represented
+> +separately here, that allows a racing preemption provided it is followed by a
+> +``need_resched`` before being done scheduling::
+> +
+> +    schedule_entry   #=========================#
+> +    schedule_exit    H                         H
+> +    irq_entry        H                         H
+> +  +----------------- H   any_thread_running    H
+> +  |                  H                         H
+> +  +----------------> H                         H <+
+> +                     #=========================#  |
+> +                       |                          |
+> +                       | schedule_entry_preempt;  |
+> +                       |    need_resched == 1     |
+> +                       v                          |
+> +    irq_entry        +-------------------------+  |
+> +  +----------------- |                         |  |
+> +  |                  |     racing_preempt      |  | schedule_exit_vain
+> +  +----------------> |                         |  | sched_switch_preempt
+> +                     +-------------------------+  |
+> +                       |                          |
+> +                       | sched_need_resched       |
+> +   sched_need_resched  v                          |
+> +    irq_entry        +-------------------------+  |
+> +  +----------------- |                         |  |
+> +  |                  |     racing_resched      |  |
+> +  +----------------> |                         | -+
+> +                     +-------------------------+
+> +
+> +Excluding coming from ``nested_preempt``, all ``schedule_entry_preempt`` also
+> +contain a guard for ``need_resched == 1``, which is especially necessary to
+> +avoid false negatives in the backup branch where scheduling must be visible
+> +before ``need_resched``.
+> +
+>  Due to how the ``need_resched`` flag on the preemption count works on arm64,
+>  this monitor is unstable on that architecture, as it often records preemption
+>  when the flag is not set, even in presence of the workaround above.
+> diff --git a/kernel/trace/rv/monitors/nrp/Kconfig b/kernel/trace/rv/monitors/nrp/Kconfig
+> index f5ec08f65535..61a5846aa0f5 100644
+> --- a/kernel/trace/rv/monitors/nrp/Kconfig
+> +++ b/kernel/trace/rv/monitors/nrp/Kconfig
+> @@ -4,7 +4,7 @@ config RV_MON_NRP
+>  	depends on RV
+>  	depends on RV_MON_SCHED
+>  	default y if !ARM64
+> -	select DA_MON_EVENTS_ID
+> +	select HA_MON_EVENTS_ID
+>  	bool "nrp monitor"
+>  	help
+>  	  Monitor to ensure preemption requires need resched.
+> diff --git a/kernel/trace/rv/monitors/nrp/nrp.c b/kernel/trace/rv/monitors/nrp/nrp.c
+> index 4b5646a70094..be6f4a036079 100644
+> --- a/kernel/trace/rv/monitors/nrp/nrp.c
+> +++ b/kernel/trace/rv/monitors/nrp/nrp.c
+> @@ -16,7 +16,39 @@
+>  
+>  #define RV_MON_TYPE RV_MON_PER_TASK
+>  #include "nrp.h"
+> -#include <rv/da_monitor.h>
+> +#include <rv/ha_monitor.h>
+> +
+> +static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_nrp env, u64 time_ns)
+> +{
+> +	if (env == need_resched_nrp)
+> +		return test_tsk_need_resched(ha_get_target(ha_mon));
+> +	return ENV_INVALID_VALUE;
+> +}
+> +
+> +static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
+> +				    enum states curr_state, enum events event,
+> +				    enum states next_state, u64 time_ns)
+> +{
+> +	bool res = true;
+> +
+> +	if (curr_state == any_thread_running_nrp && event == schedule_entry_preempt_nrp)
+> +		res = ha_get_env(ha_mon, need_resched_nrp, time_ns) == 1ull;
+> +	else if (curr_state == preempt_irq_nrp && event == schedule_entry_preempt_nrp)
+> +		res = ha_get_env(ha_mon, need_resched_nrp, time_ns) == 1ull;
+> +	else if (curr_state == rescheduling_nrp && event == schedule_entry_preempt_nrp)
+> +		res = ha_get_env(ha_mon, need_resched_nrp, time_ns) == 1ull;
+> +	return res;
+> +}
+> +
+> +static bool ha_verify_constraint(struct ha_monitor *ha_mon,
+> +				 enum states curr_state, enum events event,
+> +				 enum states next_state, u64 time_ns)
+> +{
+> +	if (!ha_verify_guards(ha_mon, curr_state, event, next_state, time_ns))
+> +		return false;
+> +
+> +	return true;
+> +}
+>  
+>  #ifdef CONFIG_X86_LOCAL_APIC
+>  #include <asm/trace/irq_vectors.h>
+> @@ -73,6 +105,15 @@ static void handle_sched_need_resched(void *data, struct task_struct *tsk,
+>  		da_handle_start_event(tsk, sched_need_resched_nrp);
+>  }
+>  
+> +static void handle_sched_switch(void *data, bool preempt,
+> +				struct task_struct *prev,
+> +				struct task_struct *next,
+> +				unsigned int prev_state)
+> +{
+> +	if (preempt)
+> +		da_handle_event(prev, sched_switch_preempt_nrp);
+> +}
+> +
+>  static void handle_schedule_entry(void *data, bool preempt)
+>  {
+>  	if (preempt)
+> @@ -81,17 +122,25 @@ static void handle_schedule_entry(void *data, bool preempt)
+>  		da_handle_event(current, schedule_entry_nrp);
+>  }
+>  
+> +static void handle_schedule_exit(void *data, bool is_switch)
+> +{
+> +	if (!is_switch)
+> +		da_handle_event(current, schedule_exit_vain_nrp);
+> +}
+> +
+>  static int enable_nrp(void)
+>  {
+>  	int retval;
+>  
+> -	retval = da_monitor_init();
+> +	retval = ha_monitor_init();
+>  	if (retval)
+>  		return retval;
+>  
+>  	rv_attach_trace_probe("nrp", irq_handler_entry, handle_irq_entry);
+>  	rv_attach_trace_probe("nrp", sched_set_need_resched_tp, handle_sched_need_resched);
+> +	rv_attach_trace_probe("nrp", sched_switch, handle_sched_switch);
+>  	rv_attach_trace_probe("nrp", sched_entry_tp, handle_schedule_entry);
+> +	rv_attach_trace_probe("nrp", sched_exit_tp, handle_schedule_exit);
+>  	attach_vector_irq();
+>  
+>  	return 0;
+> @@ -103,10 +152,12 @@ static void disable_nrp(void)
+>  
+>  	rv_detach_trace_probe("nrp", irq_handler_entry, handle_irq_entry);
+>  	rv_detach_trace_probe("nrp", sched_set_need_resched_tp, handle_sched_need_resched);
+> +	rv_detach_trace_probe("nrp", sched_switch, handle_sched_switch);
+>  	rv_detach_trace_probe("nrp", sched_entry_tp, handle_schedule_entry);
+> +	rv_detach_trace_probe("nrp", sched_exit_tp, handle_schedule_exit);
+>  	detach_vector_irq();
+>  
+> -	da_monitor_destroy();
+> +	ha_monitor_destroy();
+>  }
+>  
+>  static struct rv_monitor rv_this = {
+> diff --git a/kernel/trace/rv/monitors/nrp/nrp.h b/kernel/trace/rv/monitors/nrp/nrp.h
+> index 3270d4c0139f..e2e71a940d32 100644
+> --- a/kernel/trace/rv/monitors/nrp/nrp.h
+> +++ b/kernel/trace/rv/monitors/nrp/nrp.h
+> @@ -11,6 +11,8 @@ enum states_nrp {
+>  	preempt_irq_nrp,
+>  	any_thread_running_nrp,
+>  	nested_preempt_nrp,
+> +	racing_preempt_nrp,
+> +	racing_resched_nrp,
+>  	rescheduling_nrp,
+>  	state_max_nrp,
+>  };
+> @@ -20,14 +22,25 @@ enum states_nrp {
+>  enum events_nrp {
+>  	irq_entry_nrp,
+>  	sched_need_resched_nrp,
+> +	sched_switch_preempt_nrp,
+>  	schedule_entry_nrp,
+>  	schedule_entry_preempt_nrp,
+> +	schedule_exit_vain_nrp,
+>  	event_max_nrp,
+>  };
+>  
+> +enum envs_nrp {
+> +	need_resched_nrp,
+> +	env_max_nrp,
+> +	env_max_stored_nrp = need_resched_nrp,
+> +};
+> +
+> +_Static_assert(env_max_stored_nrp <= MAX_HA_ENV_LEN, "Not enough slots");
+> +
+>  struct automaton_nrp {
+>  	char *state_names[state_max_nrp];
+>  	char *event_names[event_max_nrp];
+> +	char *env_names[env_max_nrp];
+>  	unsigned char function[state_max_nrp][event_max_nrp];
+>  	unsigned char initial_state;
+>  	bool final_states[state_max_nrp];
+> @@ -38,40 +51,71 @@ static const struct automaton_nrp automaton_nrp = {
+>  		"preempt_irq",
+>  		"any_thread_running",
+>  		"nested_preempt",
+> +		"racing_preempt",
+> +		"racing_resched",
+>  		"rescheduling",
+>  	},
+>  	.event_names = {
+>  		"irq_entry",
+>  		"sched_need_resched",
+> +		"sched_switch_preempt",
+>  		"schedule_entry",
+>  		"schedule_entry_preempt",
+> +		"schedule_exit_vain",
+> +	},
+> +	.env_names = {
+> +		"need_resched",
+>  	},
+>  	.function = {
+>  		{
+> +			preempt_irq_nrp,
+>  			preempt_irq_nrp,
+>  			preempt_irq_nrp,
+>  			nested_preempt_nrp,
+>  			nested_preempt_nrp,
+> +			preempt_irq_nrp,
+>  		},
+>  		{
+>  			any_thread_running_nrp,
+>  			rescheduling_nrp,
+>  			any_thread_running_nrp,
+> -			INVALID_STATE,
+> +			any_thread_running_nrp,
+> +			racing_preempt_nrp,
+> +			any_thread_running_nrp,
+>  		},
+>  		{
+>  			nested_preempt_nrp,
+>  			preempt_irq_nrp,
+> +			nested_preempt_nrp,
+>  			any_thread_running_nrp,
+>  			any_thread_running_nrp,
+> +			nested_preempt_nrp,
+> +		},
+> +		{
+> +			racing_preempt_nrp,
+> +			racing_resched_nrp,
+> +			INVALID_STATE,
+> +			INVALID_STATE,
+> +			INVALID_STATE,
+> +			INVALID_STATE,
+> +		},
+> +		{
+> +			racing_resched_nrp,
+> +			racing_resched_nrp,
+> +			any_thread_running_nrp,
+> +			INVALID_STATE,
+> +			INVALID_STATE,
+> +			any_thread_running_nrp,
+>  		},
+>  		{
+>  			preempt_irq_nrp,
+>  			rescheduling_nrp,
+> +			rescheduling_nrp,
+>  			any_thread_running_nrp,
+>  			any_thread_running_nrp,
+> +			rescheduling_nrp,
+>  		},
+>  	},
+>  	.initial_state = preempt_irq_nrp,
+> -	.final_states = { 0, 1, 0, 0 },
+> +	.final_states = { 0, 1, 0, 0, 0, 0 },
+>  };
+> diff --git a/kernel/trace/rv/monitors/nrp/nrp_trace.h b/kernel/trace/rv/monitors/nrp/nrp_trace.h
+> index 2e13497de3b6..70682a53261a 100644
+> --- a/kernel/trace/rv/monitors/nrp/nrp_trace.h
+> +++ b/kernel/trace/rv/monitors/nrp/nrp_trace.h
+> @@ -12,4 +12,8 @@ DEFINE_EVENT(event_da_monitor_id, event_nrp,
+>  DEFINE_EVENT(error_da_monitor_id, error_nrp,
+>  	     TP_PROTO(int id, char *state, char *event),
+>  	     TP_ARGS(id, state, event));
+> +
+> +DEFINE_EVENT(error_env_da_monitor_id, error_env_nrp,
+> +	     TP_PROTO(int id, char *state, char *event, char *env),
+> +	     TP_ARGS(id, state, event, env));
+>  #endif /* CONFIG_RV_MON_NRP */
+> diff --git a/kernel/trace/rv/rv_trace.h b/kernel/trace/rv/rv_trace.h
+> index 2f8a932432c9..373e939d8b3c 100644
+> --- a/kernel/trace/rv/rv_trace.h
+> +++ b/kernel/trace/rv/rv_trace.h
+> @@ -154,7 +154,6 @@ DECLARE_EVENT_CLASS(error_da_monitor_id,
+>  
+>  #include <monitors/wwnr/wwnr_trace.h>
+>  #include <monitors/snroc/snroc_trace.h>
+> -#include <monitors/nrp/nrp_trace.h>
+>  #include <monitors/sssw/sssw_trace.h>
+>  // Add new monitors based on CONFIG_DA_MON_EVENTS_ID here
+>  
+> @@ -189,6 +188,7 @@ DECLARE_EVENT_CLASS(error_env_da_monitor_id,
+>  
+>  #include <monitors/stall/stall_trace.h>
+>  #include <monitors/nomiss/nomiss_trace.h>
+> +#include <monitors/nrp/nrp_trace.h>
+>  // Add new monitors based on CONFIG_HA_MON_EVENTS_ID here
+>  
+>  #endif
+> diff --git a/tools/verification/models/sched/nrp.dot b/tools/verification/models/sched/nrp.dot
+> index 77bb64669416..cbab8fec6c57 100644
+> --- a/tools/verification/models/sched/nrp.dot
+> +++ b/tools/verification/models/sched/nrp.dot
+> @@ -6,22 +6,31 @@ digraph state_automaton {
+>  	{node [shape = circle] "nested_preempt"};
+>  	{node [shape = plaintext, style=invis, label=""] "__init_preempt_irq"};
+>  	{node [shape = circle] "preempt_irq"};
+> +	{node [shape = circle] "racing_preempt"};
+> +	{node [shape = circle] "racing_resched"};
+>  	{node [shape = circle] "rescheduling"};
+>  	"__init_preempt_irq" -> "preempt_irq";
+>  	"any_thread_running" [label = "any_thread_running", color = green3];
+> -	"any_thread_running" -> "any_thread_running" [ label = "schedule_entry\nirq_entry" ];
+> +	"any_thread_running" -> "any_thread_running" [ label = "schedule_entry\nschedule_exit_vain\nsched_switch_preempt\nirq_entry" ];
+> +	"any_thread_running" -> "racing_preempt" [ label = "schedule_entry_preempt;need_resched == 1" ];
+>  	"any_thread_running" -> "rescheduling" [ label = "sched_need_resched" ];
+>  	"nested_preempt" [label = "nested_preempt"];
+>  	"nested_preempt" -> "any_thread_running" [ label = "schedule_entry_preempt\nschedule_entry" ];
+> -	"nested_preempt" -> "nested_preempt" [ label = "irq_entry" ];
+> +	"nested_preempt" -> "nested_preempt" [ label = "irq_entry\nsched_switch_preempt\nschedule_exit_vain" ];
+>  	"nested_preempt" -> "preempt_irq" [ label = "sched_need_resched" ];
+>  	"preempt_irq" [label = "preempt_irq"];
+> -	"preempt_irq" -> "nested_preempt" [ label = "schedule_entry_preempt\nschedule_entry" ];
+> -	"preempt_irq" -> "preempt_irq" [ label = "irq_entry\nsched_need_resched" ];
+> +	"preempt_irq" -> "nested_preempt" [ label = "schedule_entry_preempt;need_resched == 1\nschedule_entry" ];
+> +	"preempt_irq" -> "preempt_irq" [ label = "irq_entry\nsched_switch_preempt\nschedule_exit_vain\nsched_need_resched" ];
+> +	"racing_preempt" [label = "racing_preempt"];
+> +	"racing_preempt" -> "racing_preempt" [ label = "irq_entry" ];
+> +	"racing_preempt" -> "racing_resched" [ label = "sched_need_resched" ];
+> +	"racing_resched" [label = "racing_resched"];
+> +	"racing_resched" -> "any_thread_running" [ label = "sched_switch_preempt\nschedule_exit_vain" ];
+> +	"racing_resched" -> "racing_resched" [ label = "irq_entry\nsched_need_resched" ];
+>  	"rescheduling" [label = "rescheduling"];
+> -	"rescheduling" -> "any_thread_running" [ label = "schedule_entry_preempt\nschedule_entry" ];
+> +	"rescheduling" -> "any_thread_running" [ label = "schedule_entry_preempt;need_resched == 1\nschedule_entry" ];
+>  	"rescheduling" -> "preempt_irq" [ label = "irq_entry" ];
+> -	"rescheduling" -> "rescheduling" [ label = "sched_need_resched" ];
+> +	"rescheduling" -> "rescheduling" [ label = "sched_need_resched\nsched_switch_preempt\nschedule_exit_vain" ];
+>  	{ rank = min ;
+>  		"__init_preempt_irq";
+>  		"preempt_irq";
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> -- 
+> 2.56.1
+> 
