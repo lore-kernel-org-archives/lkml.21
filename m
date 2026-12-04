@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409888;
-	b=juINsnaXNygjasBB79IkTwRC1jWnXe+FFsgxkHUV4mbTSMEEEjpl8l4Q5AsMEWMkftsw
-	 mrwCxahh2gg3lMMqhcuNOgcaRLu80BQCob4OqaUzRTTHsiH1hTXTISREDdVe5oV3OE/b2
-	 ccuPy6s1s3NQZBbOa0FTZkPdtlupp0DImiD//v43XnCk3SEnI7+7LgFOaHdsxgIa/kdrF
-	 f2+eY0/MpgeUHq+gw1EkC2yLQ3wQm0WE6Xa0+34Z2dhsnoSu82U1yItR3QtUzgO2JZ37m
-	 WGUqQoESo+qIzaJaRO2Va56pPJgMpN2xZZa6gc/7KR9GmouKy/S0pIBjVm4AN9VmMUA==
+	t=1796409887;
+	b=ftzG1UoFTn8V5YUx7wsEH+rgcYLMRKaB/REMPLUpnrITpc6m62xM6QrW0A8MuO5S3x/L
+	 KoUwMlnuJ7/sUWJcicFx29jHy8t0MA//9ak6YL1/V6fn980mmNaKOreWQ7w7WNTPfPta0
+	 u/KCuDwllRe/9EH3cXeskiAHqWGIeIi4w2LqlGEnkToJnZoFXkL3MDJ8RIc/x0FZiLCk9
+	 CQ2QurdKG1eHQWWmrHRVwXeIdWPJaPMbXCd4QjMQ22HjEaHXvmmmsmUSdmpt7QDRYa17N
+	 sGKngHBabMju6vZzEg6xE/D5i2a3qb7VOtEbP+8qkR5/iYnTOSbsomYBkifahti0ylA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409888;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0c9ogRQrJkzTtjIl1veIXti4iGhyItNv1G5ljI0AsE8=;
-	b=pFxapLySYu+xIPaT8qt4dikjSjxY4/mNXOyKD2R1e/2MpX7RzZCXV0OmNh/2ooMCusnO
-	 0NqNOGbNGgIJs+L7jdlBLSAwoZMGZ/huZlmoE8jTFNP196OXEzXS/2Lf6CFIa2Gx2XnXN
-	 5DS9BnnKeuaz0cJWJ+LEoeuXgkgytBMb1fFcf/GW0X6WXS4UCUkCS1imLKEQicWD6ZbIN
-	 PQePos+aNo8SnFjJ3iCmf1XnQgJNHGvIJdlIOR+OhuKLBJUWXg3vUl3wVLoIU0GigG3Wc
-	 bFjUxa3qmPYHI65tHkaOdEEjkUFD2x9l2HLjJaBI79NF9J0mrpOx/ay/OURSMQuNd1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409887;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=+6TTNfz0NERVJYl1dUk4rVS0r2ilIMJI+RGSDTL4+/w=;
+	b=jye7oPbhr38GcY/4vl437RRXskWruIKwLopl0yzNYDlUYMzzKNJWMrQPm6PlmGaZaGEQ
+	 HSv152UY/ucxwLjEw3+s2TOkLmHX6Gc6UibKMkUks+muezyIWfixlfjLuOvHhXsD5aqiE
+	 qTxdATLOnw5HDCLBlgBK/DKkWBG6VJrwGbZkXaBVRTPfKV/uhofEL6+Yr74HQ8aZ/wzef
+	 udJ2DCnBhW0Tqr9BDdfoXqs+ETsFZDvrHOsdqzzEY5msQRzple4A6+2gNNQVoNGmedMii
+	 jqfDXOOLTlXECK/P/WWEdEP1mbXp3tzBdWM6kpmCIDs6ryS/zttOVKHTVZl64EqiIoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj2Dn7oG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="n/Y7THgJ";
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3048A606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F2B606A33B;
 	Fri,  4 Dec 2026 18:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87F2B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj2Dn7oG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9E3351F00ACD;
-	Fri,  4 Dec 2026 18:44:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409887;
-	bh=0c9ogRQrJkzTtjIl1veIXti4iGhyItNv1G5ljI0AsE8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Uj2Dn7oGvqnY2fiPr1YSju3cMVvDOqpUcDORUQjM4LZMZSDOzliluy8UjcKDS3X2/
-	 w/xqElqBbRCCQj2dUH/Sxw2AOVg4BYIjgv1U+GF/3AAH6n4m7Fs+LQC1heeJ/7ODiz
-	 oUqQvN3eH0Z4yT5saUg832ywGZskbOU3/DiHKadE+3OlDL93CPxVPhTYS0CEAsefGA
-	 GoP596+DzMO/PGjeORXYuHSy4sQKeW3l9P6PUfGt1wn9lH7msnuekAGxAlgowoVYRg
-	 S51rkyG/DNJIawMXM7aGrk1rlmPT0at0SY5fATCgolSVAYrsA6CcT5d13dzyYaj1pr
-	 3Ap49TnC0BHuw==
-From: Nicolas Schier <nsc@kernel.org>
-To: nathan@kernel.org, Hamdy Abou El Anein <info@daylightlinux.ch>
-Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
- corentincj@iksaif.net, mmarek@suse.cz
-In-Reply-To: <20261201221013.16216-1-info@daylightlinux.ch>
-References: <20261201221013.16216-1-info@daylightlinux.ch>
-Subject: Re: [PATCH] scripts: extract-vmlinux: return failure when
- extraction fails
-Message-Id: <179640574544.634644.16506957327491211213.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:35:45 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n/Y7THgJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796409888; x=1827945888;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=+6TTNfz0NERVJYl1dUk4rVS0r2ilIMJI+RGSDTL4+/w=;
+  b=n/Y7THgJcXsmSpuBffOZ0DMbOWw/wLLAyVw7nbl767PKx0/bQ8blPhji
+   MLj2M6X+Iq7QRPbxeEqazUN939LRfhNXxIITVniReTCXKkwuib8zg/wnv
+   zHQ40FW6Q1Vz/GKwRfnEpv47c/jsn83/bZY1g4iPlBjtdgGw8ZmA8bn4N
+   Stb4qcAecO9s2o2Es7aBEsEmZ09/Lg9V/bsrkdMX4e3kT68E1bdFGzc4J
+   3RjpH8EORBxEi8NPh7JkeResvJ6In1RadGtayWepk0h1Nj3/QKwKdnBBl
+   P38H82urw6hsaeIcpmE+tvCjjNxJRgiJGmC3ZbdUETG+bdr+alnquc+/3
+   Q==;
+X-CSE-ConnectionGUID: K2euOf0NTGGmZFZSL4GJwg==
+X-CSE-MsgGUID: QpDXrXJ+QL26NZAcU6OSuw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5313277"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5313277"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:42 -0800
+X-CSE-ConnectionGUID: rze00fGYQZyYI2cq5iS4ig==
+X-CSE-MsgGUID: 905IgepnS7mzh5djf4yqnQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14199917"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:40 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: luzmaximilian@gmail.com, platform-driver-x86@vger.kernel.org, 
+ Jan Baisch <jan.baisch@protonmail.com>
+Cc: hansg@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tFBQSOg6K9g5HOowRo8KoZG-Y15izMI0sXN0GP6gf05nIxHc2KB2j_Btfm4gaZNgHwVAIx72Kcyf3r8h-DDjtWroVqCvsXO0P2pAtrc4huE=@protonmail.com>
+References: <tFBQSOg6K9g5HOowRo8KoZG-Y15izMI0sXN0GP6gf05nIxHc2KB2j_Btfm4gaZNgHwVAIx72Kcyf3r8h-DDjtWroVqCvsXO0P2pAtrc4huE=@protonmail.com>
+Subject: Re: [PATCH] platform/surface: aggregator_registry: Add Surface Pro
+ 12 (Intel)
+Message-Id: <179640987522.24655.8083662553900797859.b4-ty@b4>
+Date: Fri, 04 Dec 2026 20:44:35 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,44 +82,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=749; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=973siYfNsUr7x7Q/fYM//C/mQhghXcSIo16GwEcZGhI=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrEvn2LSJs1MbQEvwu1TRFmr18Vu830WjdxvggI
- W9fk/MLyb6JAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxL59gAKCRAHUgpwFiYS
- aUevD/0WrlubR+hwaBEYVf95HZsc/31Pb9MRC1T3eQWpsg2MtyXnp1HjCGcPrmwZZvyR6ifWbyP
- OEBnNkTWwR85WOJnV2WRXRxCDKIwQo9HiC5o3+OOyvU0o6KH8OZQF5vUaO0Y3HVXvTJcGBMVwEC
- GASOqu98jg47bXoa4nlag2uvLrLw3Ovqc5gNv9z5+yQFRZvSn9JuGtEDC/uRPHVBaEszGMT70Nx
- sKB5WLalTxymE6G4xTP4DVjL60CyfF1OnUx4shJQHR/d6oxvJerFv+JINWnhXL0Jr7aZ8rnq725
- LgPiB3/OpWmgLi5Cdp9OtH+7/wWMX2xF/ibMzwtKqd0j5M8FhCmGKWwCCSg2n9yLLtmgShIhN14
- a8WHALh4fUR052PF3UQrs5Laa2gaSikz2JEEHUhGAiG5nxR0+06ueMgJVxvxgfJ0PPPgJapRSWQ
- y8W8dLg2TUhlpAKLE/qdEsDJB0VfnaYWJA1pJSfYhRUQEJK8wow39SyBp68Wv03B8Viydu5lueS
- pw+cd4zgjoFOLEcb+P80y7yZ+ZfwSNASrZjgxqAqk+Dm1EjFYSpUk4wvTGsqF45v7ndXHsptG2h
- 1NAvl4Oev6eGMoPHp6+lfpqwi7kejUPNqVBqyL1TmeMoreYB5tS8iSScwS9U9ul0FWMvFVcTTln
- QpYnPflosmig7pQ==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+X-Mailer: b4 0.15.2
 
-On Tue, 01 Dec 2026 23:10:13 +0100, Hamdy Abou El Anein wrote:
-> scripts: extract-vmlinux: return failure when extraction fails
+On Sat, 14 Nov 2026 09:18:46 +0000, Jan Baisch wrote:
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+> The Surface Pro for Business 13-inch 12th Edition (Intel) uses the
+> MSHW0743 ACPI ID for its Surface Aggregator platform hub. Map it to
+> ssam_node_group_sp9, which the Surface Pro 9, 10 and 11 Intel already
+> use.
+> 
+> Tested the registry entry on CachyOS 7.1.6. It enabled battery and AC
+> reporting, the Flex Keyboard and touchpad, and the fan, thermal and
+> platform profile devices.
+> 
+> [...]
 
-[1/1] scripts: extract-vmlinux: return failure when extraction fails
-      https://git.kernel.org/kbuild/c/cbab1b30
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
+The list of commits applied:
+[1/1] platform/surface: aggregator_registry: Add Surface Pro 12 (Intel)
+      commit: 31a5db1af45e35d66e473b9e11e3b1ad8c652ab4
 
-Best regards,
--- 
-Nicolas
-
+--
+ i.
 
