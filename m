@@ -1,61 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360831;
-	b=SIV2cIX2zUcYM9mdEm/UEAWYVi65ZzbyNARH6DbKEwNyVjdV8EjX9Ojr5euzbjU2GS7K
-	 dwZh65+fyhKQb/gml4YQWk6RmZkGrwnYJbJujYsFzr11Z3H2yqVjBQo3iEu7JnY1nY42a
-	 kc5s73b8sB+YKKyL8mZd+0wzVQLnHN7bb4MZSXhUluhY5fqlZIpnBkw7Kos67xk2DfSZ4
-	 N8NYGLf/ZoPHfjnTTTF2KISVqJOh0J2P3VkRnG78hu/fDvcgaOthLyatpwZ4Qwknt9JP1
-	 7OLPV+3HESF3w70Anzd8zb2ea7NSEL4FqSEFHCuBVCeVQHXmFGD8R5F+SEa3vrgZ8/Q==
+	t=1796360867;
+	b=fP4ueyqJqfRUB+yd/pQa2S1CLSkUuvaccTcDclFVC5CM+5EeYivGGlbm1bvPEpX/decr
+	 1qpGshNVhIIDTw2RTTU3KIJ3CRVXTOE6jyXhXJYG2SFNRG/GRHXTCYXxVwXlJp+1ZrD09
+	 PT2ONqoxuydxNogkHe2Vcx9ZI7pSBUkycMQcN3fnMXyKcimkdqjTyrW5S25tSXpcVKMtP
+	 P6zF12lrzHktSaJtEDxTgoPwvT4a1s9W84EilNnSFP4jRDjvNAdHMf/p4FtIYwXQ6LKvH
+	 hrI8eZ1m38vWGJoYZXC6eTEaP5sOWDH0LvyXwIz0nFsEsehfN5wfBCrMg/Nhst/Wijw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360831;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BYWgdB5inZJrGjD5Gr5FNWwSJy1g/JPmvzssq/QfoGk=;
-	b=OcdWmGKQ5mEG+JCLwJcjdfobVuuak/zbFLlQ/NH9TUNu1fcrhHTdrMaa53nqOB1LPUL0
-	 dZHbtQq3cMokmr1wG35Zxck+Gt2AO0/1wfhGWQeHzO63NuDO5gXV4RKPUa44YmKIbJHTO
-	 0soMNUnMM7LlLTq+Mw46le6X6S4puWfs7FUbdduCqBHv7tmxTej64SOA5ppfYyBvuL5T+
-	 z4mEz2ipbzYsUxqIFbp309Nl6y0Nd7iWHHI8l9Ye68v1rdr2C4WAEXh6ZOn0ORKAAvczy
-	 14q82v/3YQXh2VZcBLqyh8c1lX6b/ib9bWu1VOm1NvJyhwfdPmFs3E2HMlO58yCjbbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360867;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PUVahAtFpmeqAfmDeuiifRHmef70xHCWiczlBw9Vw4g=;
+	b=wGsDGegM+r8P2DYSHNaPKAtmCgGRCl6chw4zlpYGurSsBG6GVJsrtaP1fsjtw5gEuy07
+	 nqbEBmj4lpswZScg6yY6VfrZ5PllRGcDgVFzavnPICKHdboUP2JcSYNWQC2bqeFYybRm/
+	 9KsT8N4ptUOf4oaWNHu21b62INsFltx1v3jXFOo2qR09VlgCKITPkjGRvlyi/TgTSPcYc
+	 3mz6pldwfyvbVpe5YrhTt88R6dmaMtTyRHSVclQ7gmhiWMj+EgWe5WpfeunMjeUtiB8dB
+	 zKsra6Wrp7yGF6yzOmiWNCGxgcd8wDnoeRWmCAjBDYubSZyuLXxwWXtx6Iz1d4G7C8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=MHaGO+mh;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=qL09x7Es;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Of+KsBTs;
+	arc=none smtp.remote-ip=125.209.209.51
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EBC606A32C;
-	Fri,  4 Dec 2026 05:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23EBC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C52606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C52606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=MHaGO+mh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=BYWgdB5inZJrGjD5Gr5FNWwSJy1g/JPmvzssq/QfoGk=; 
-	b=MHaGO+mhmfu0EF7XDw10tn07XAmFrsODD0Q44ZKjgTN2u9ekECqiRwLYl+quaMg6SuT1tsDHOZO
-	GZPqiZyGc9QYTN+/vMmlTXSLS0UUFd+VeMLC5W+1Ns4jbxwVPerI0FqVp4cwM1mlaDMJbSgabgD3H
-	iH4Sdhc53DdooJCQyHymqenAFb/Ox1z1Iav4fBroNsB99YSLcmkYhG2RVjYbqbpkCeWkk1pRG2iPn
-	XRdlAGwfe6pIIjM1hU+Atjsp48gjLYn5gle2rrFx1ueD2PuvtSpVFvSnwbpFlGsbw1FjSmH0ojVLQ
-	u6wi5z2QBxZuDZc8yPHmr7WA8EX7bbNF8VVg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZLVi-00000005EMp-12x8;
-	Fri, 04 Dec 2026 13:07:07 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:07:06 +0800
-Date: Fri, 4 Dec 2026 13:07:06 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	"David S . Miller" <davem@davemloft.net>, qat-linux@intel.com,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] crypto: qat - fix missing DH public key validation
-Message-ID: <axJKevov3FCeYWtT@gondor.apana.org.au>
-References: <20261125231859.1857450-1-rc4d5a@protonmail.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=qL09x7Es;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Of+KsBTs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796360864;
+	bh=bXZ0ZgXYktDMP4AYpDhftJtx7RKOI0pi1L4UOz0IjDU=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=qL09x7EspKaqQYpOLR0hM+EQC3jPdxYrWDiff/UjqrKzm3FyOxl8Q1Re1tuFO5hrU
+	 v/wdThtFY2VMB6Q/kG/3eUxUprq3qMMNUug4yjZYK/RgCiBC5UuZkfbcTm0dusfD1i
+	 7tioZ6XOcFfnBp4agJx1/27yTR3uv4vHNeHOmICdp7wkAeS/8cyS3wIdj06EOe+deO
+	 25maPxcfUnDhvOB3SQoHce1Bp+PzZZZ8i7cJRBM9hqCMIzvTz48D1YfQJM9pCgLt7B
+	 GKKlfapnZz9YEILgUh/Y+119RxOhzWcMLbIpuwmGqHuuKkMi72q3c2zdJxYtr1t9Zt
+	 44TgeogOzl2FQ==
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id hcuHN6evSy6nITYrsElwNQ
+  for <linux-kernel@vger.kernel.org>;
+  Fri, 04 Dec 2026 05:07:44 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796360864; bh=bXZ0ZgXYktDMP4AYpDhftJtx7RKOI0pi1L4UOz0IjDU=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Of+KsBTsGj61uJlSiLURy02R15NB2h1W97z3CQ+HeqvdzKwcHXarWavuyUW3TBmvn
+	 LG8/JoMNoXG3zkFuBNyeMlUvJLZhuuisZmBsUMPnlK21D+pDpAlR9TKk+6rMVE+Fbh
+	 6+7sEPTBnHlapOJ86Az94DwYCXmOXcmfFMNQo/vjXU8zH+P9Nkv7QZEoUqd37JFE9x
+	 TGctfIGr0kA3bnj8CXWhokxkK8uLF6VP+HkhkpykHh2+1Tpo/1nMT6hkNAxseGaJcp
+	 v7z8Y0KG7cfcr2fZ2oBIMgwgkw9SuynUqV23tKCQhZ2SEDJaqRwwafqpv+kXD5XNZX
+	 EX51NsFV4kSLQ==
+X-Session-ID: Lh4+kntmQbecCtu1ARjurg
+X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: YdbZKqMlFqJZ+HmqFot/+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Lh4+kntmQbecCtu1ARjurg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 05:07:43 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Tom Zanussi <zanussi@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v3] tracing: compare named histogram expressions recursively
+Date: Fri,  4 Dec 2026 14:07:43 +0900
+Message-ID: <179633347054.69950.8886355849048927258@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,58 +90,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125231859.1857450-1-rc4d5a@protonmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 11:19:18PM +0000, Ryan Prinz wrote:
-> qat_dh_compute_value() passes the peer's DH public value into the
-> hardware queue without checking it. The only checks on req->src are
-> on length (req->src_len > ctx->p_size); never on the value itself.
-> 
-> crypto/dh.c's dh_is_pubkey_valid() is the generic software check for
-> this: it rejects a value outside [2, p-2], but only when FIPS mode
-> is enabled, and only for callers using the software implementation.
-> QAT's hardware path has no equivalent check in either mode.
-> 
-> QAT registers "dh" at cra_priority 1000, versus the generic software
-> implementation's 100, so any caller requesting "dh" gets this
-> unvalidated path whenever a QAT device is present and the requested
-> modulus size (1536/2048/3072/4096 bits) is one QAT supports;
-> qat_dh_set_secret() only falls back to software for sizes outside
-> that set.
-> 
-> drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
-> in-band DH-HMAC-CHAP authentication. Three of its five supported
-> group sizes, 2048, 3072 and 4096 bits, match QAT's hardware sizes.
-> Forcing the derived session key Ks to a known value lets an
-> attacker who holds a handshake transcript perform an offline
-> brute-force attack against the pre-shared key, which is what the DH
-> exchange is documented to protect against on top of plain CHAP.
-> 
-> Fixed by validating the peer-supplied value before it reaches the
-> hardware queue, rejecting any value outside [2, p-2].
-> 
-> Fixes: c9839143ebbf ("crypto: qat - Add DH support")
-> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-> ---
-> v3:
->  - Giovanni pointed out that this range check was about to exist
->    twice, byte-for-byte identical, once here and once in the
->    HiSilicon HPRE fix for the same bug. Moved the comparison itself
->    into crypto_dh_pubkey_in_range() in crypto/dh_helper.c, exported
->    via dh.h, so this and the HPRE fix (and the generic software path,
->    if that's wired up too) share one implementation instead of each
->    carrying a private copy. This driver's own zero-padding and (p - 1)
->    computation are unchanged; only the final comparison call moved.
->    Depends on the separate "crypto: dh - add shared DH public key
->    range check" patch.
+Named histogram matching checks only the outer hist_field properties.
+Different expressions with compatible wrapper fields can therefore share
+the first trigger expression tree, which can read beyond records of the
+second event.
 
-This needs to go into a patch series.  Otherwise it's impossible
-for Sashiko to review this.
+Compare the complete operand trees before sharing named histogram data.
 
-Thanks,
+Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v3:
+- Ignore the presentation-only field name when comparing constant fields,
+  as identified by the Sashiko review. A folded constant is printed as a
+  literal and reparsed without a name.
+- Rebase onto trace/for-next.
+
+v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
+v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ kernel/trace/trace_events_hist.c | 66 +++++++++++++++++++++++---------
+ 1 file changed, 48 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..67cdf64f06c2 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6474,6 +6474,52 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 	return true;
+ }
+ 
++static bool compatible_optional_string(const char *str, const char *test_str)
++{
++	if (!str || !test_str)
++		return str == test_str;
++
++	return strcmp(str, test_str) == 0;
++}
++
++static bool compatible_hist_field(struct hist_field *field,
++				  struct hist_field *test_field)
++{
++	unsigned int i;
++
++	if (field->flags != test_field->flags ||
++	    field->fn_num != test_field->fn_num ||
++	    !compatible_field(field->field, test_field->field) ||
++	    field->offset != test_field->offset ||
++	    field->size != test_field->size ||
++	    field->is_signed != test_field->is_signed ||
++	    field->buckets != test_field->buckets ||
++	    field->operator != test_field->operator ||
++	    field->constant != test_field->constant ||
++	    !compatible_optional_string(field->type, test_field->type) ||
++	    (!(field->flags & HIST_FIELD_FL_CONST) &&
++	     !compatible_optional_string(field->name, test_field->name)) ||
++	    !compatible_optional_string(field->var.name,
++					test_field->var.name) ||
++	    !compatible_optional_string(field->system, test_field->system) ||
++	    !compatible_optional_string(field->event_name,
++					test_field->event_name))
++		return false;
++
++	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
++		if (!field->operands[i] || !test_field->operands[i]) {
++			if (field->operands[i] != test_field->operands[i])
++				return false;
++			continue;
++		}
++		if (!compatible_hist_field(field->operands[i],
++					   test_field->operands[i]))
++			return false;
++	}
++
++	return true;
++}
++
+ static bool hist_trigger_match(struct event_trigger_data *data,
+ 			       struct event_trigger_data *data_test,
+ 			       struct event_trigger_data *named_data,
+@@ -6481,7 +6527,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ {
+ 	struct tracing_map_sort_key *sort_key, *sort_key_test;
+ 	struct hist_trigger_data *hist_data, *hist_data_test;
+-	struct hist_field *key_field, *key_field_test;
+ 	unsigned int i;
+ 
+ 	if (named_data && (named_data != data_test) &&
+@@ -6506,23 +6551,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ 	}
+ 
+ 	for_each_hist_field(i, hist_data) {
+-		key_field = hist_data->fields[i];
+-		key_field_test = hist_data_test->fields[i];
+-
+-		if (key_field->flags != key_field_test->flags)
+-			return false;
+-		if (!compatible_field(key_field->field, key_field_test->field))
+-			return false;
+-		if (key_field->offset != key_field_test->offset)
+-			return false;
+-		if (key_field->size != key_field_test->size)
+-			return false;
+-		if (key_field->is_signed != key_field_test->is_signed)
+-			return false;
+-		if (!!key_field->var.name != !!key_field_test->var.name)
+-			return false;
+-		if (key_field->var.name &&
+-		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
++		if (!compatible_hist_field(hist_data->fields[i],
++					   hist_data_test->fields[i]))
+ 			return false;
+ 	}
+ 
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.43.0
+
