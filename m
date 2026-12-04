@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351192;
-	b=pAVQzoESNJUdxtc2rNdPyBwP9pEMjzV3n9BAa8zMOcxVIyYNwZFs4ttVnP8WZCY0pFI9
-	 8VtpLpDP+NZi0ZRWokU63CKJOjrn0lP8gnfYXNwy2P8zl4BfRIQFLIPwheTC3QhD3Y3C0
-	 My1p+oHKzLR1FJjflrNefzdzhFOfW3QRIDkgrIZc/Ds8uPMqfWieDprgBrzjuY6xweGc9
-	 JiHHnSp39CBa4nKNiXSzimczuiGyeYWV1pGMaOOLjBzLgAZqyPtBhCfYAi9udCxsgEtrW
-	 OEtjickuGZSqWL1s4LU45SXiOtYya+4yT61lz1lBwb4W66qe3U/CsO1xL3bXHZPkgYw==
+	t=1796351204;
+	b=N1xCKidi5WJc/xJSOZEZqAhQoSrB4nrrq1At0wr/d2UzUs70e6PwvyNJDHkSwY3wZVLN
+	 ymYgD64R9TE+wgNH1Dh5+dYKsEUngsdirnyd+EQLkoO07P7yqYbflXPVwudnzg2XTGj9X
+	 muRhPY3ZVtE2IPNh1P74V91wuz66entpUl5wpzyCM9t8z9G431KbcWke3huyJsMqiDi5f
+	 2BRsScJdA7Qe2N0sXiWKgyFgFNx+rcCkp9JWvLPhVbVlVPPkpfKqHSwCunxrUUGU5KJPj
+	 TIufZfhC+HKHyndFND36fw6tBRZtNWd2rBp23tXsZRJ7Ppd++Ev4bhrV3bLUIEJZbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351192;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
-	b=mHAVlxaCYmMr48w30witDYXFwoQOo6jmwRDsOHht4jiiQy3posfcpVFPLhrybdvSmV80
-	 6cTb6BST0DUOiKRqleCpeKWd+Hkvcur3tOPHWVFN4IHuY7TvS9lQutG0anlfVRYjio301
-	 QJbMPPEWOER1gCfjR+ACr2ex4taZRbiyPQao+WFpsFuN7Y+tVkmlEkhQ1157dLB0R/JfP
-	 +qigj+NovWNla87hlHfNMA5Pp7ncjSlbtsYTiRmH5PdFPuAPiVxUn+J0V11cVUsIGwQll
-	 136ZV5tGvf7+rZU8un/7uu2mKV/VdpLfSgw30Wld8KKKxDlNWST0DmX2r+/EBWHKVUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351204;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=mFqc1w5MoSQqAKtu2EunAdHotMnLGL7rc2EOG85E+To3/+1j28jpuSupq6IsBJVktcnq
+	 t8fGcbqkDhM0nVYoIiiUBP+PWxu0Y4UG5YUx4Fm/VwfaG4JgX22atYGckt0s0mLGzcVqt
+	 BVkzF68LHXAOlWVWXNjUd2+ozK1EZbZ9NXr6TggNr9TmKEpZfjLe8GpTcTyY/gXC0QtYf
+	 VNq6XjYdycOItepnw8ys4IO7MEG/uVPJMjCRHQwr79fGhihEi1aMAZO8zEQvmXpajuRT0
+	 cX2xDKWpRz+3By12waiO1W2/AdiPWnMxv1ffEBU0lRN8jLBueOu7myTq4fe4rKiQWww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IO3dgMar;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D963C606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1933606A69C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1933606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727821F00936
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351192;
-	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PKg+NreAVQrHszU5rcXFYIPBZI3xLFv61MDL8LiBV1ivTD+TN74ZJNzkk//zYEBcg
-	 TDeGMyzdJOzfCJaizf2w7Z5ggtNf9v+Lb9VY7t9svxkCCG5XSX33kPQpra9ZhPvzYJ
-	 XWNxV4/yOR+IYPgkLvqGeAZxwZ6CufzPHm9rkZmGbDIqKAOQm9QlOw/1V43ZxCKek7
-	 pLLagijNOeosP5U/5pcX1q7vetEySTxpFJlfX1stVWm9G/n/5QlzRo8Tj6liL0FsIh
-	 UHesOCTPBAqtV0OZ2cwYeKUe3g6x8sPyxlTxvhNj6vWxBfF5jQ8GmRwFJZ1AvKE1uC
-	 vfMMpOiGE+HXQ==
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so725435e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:26:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFqFjceBISB22F3XCSxp6pPT4+6qcn1pLsUyeb0CbBdTMx1D5nfwFIxvliOmHfZmxe1nWB6NCMz3dEqg28=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Q9t9HkKQzZ6sTEO9Ac910/fD3Ji7FDduXX+HqAvMxwALGWHfk
-	wJcs+snwQdjeWmYPF1mJTLCcNtCqhED2EV9PW+/BWrFyOPf0AnZByDop0dAA0Pmf92WB7rJqAE7
-	Y9sTSBu0K0qRN1ivDVO4JfApeHjeMSok=
-X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id
- 5b1f17b1804b1-4bbeb8f6cf9mr5067285e9.32.1796351191167; Thu, 03 Dec 2026
- 18:26:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IO3dgMar
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796351202;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=IO3dgMarg20unhGS8IIkX6vhaDyyYlGX+nsh2eyWviv0qS3GXBvQFD+jgqGDbFHSSwy3uD
+	WK6bLkPJJ1sr2+eX87TdhWQyEzEY5SMzVbjHtr71WEqrqQo90FbJ8jqb9l9XBxtvlkwwZX
+	AvXo7QmfisyumiYvUDd517Yw7/wHgRg=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-604-UlZvSKHqNEK2tLCccL_Dqg-1; Fri,
+ 4 Dec 2026 02:26:38 +0000
+X-MC-Unique: UlZvSKHqNEK2tLCccL_Dqg-1
+X-Mimecast-MFC-AGG-ID: UlZvSKHqNEK2tLCccL_Dqg_1796351196
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2D1A5191BF1B;
+	Fri,  4 Dec 2026 02:26:36 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 319D1180A1D9;
+	Fri,  4 Dec 2026 02:26:34 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	akhilrajeev@nvidia.com,
+	thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	thuth@redhat.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: tegra - Fix empty message check on cmac final()
+Date: Thu,  3 Dec 2026 23:26:32 -0300
+Message-ID: <20261204022632.462133-1-bmeneg@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,113 +81,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org> <awztAhy5Kj-EhUUe@thelio>
-In-Reply-To: <awztAhy5Kj-EhUUe@thelio>
-From: Guo Ren <guoren@kernel.org>
-Date: Fri, 4 Dec 2026 10:26:17 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
-X-Gm-Features: Aa3M54rfbTT1FQoJUawAob2e1O3VYUZr738PPluJTecMdxrtC-WCUP6XGHPpN_w
-Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
-Subject: Re: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
-To: Drew Fustini <fustini@kernel.org>
-Cc: Han Gao <gaohan@iscas.ac.cn>, Inochi Amaoto <inochiama@gmail.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, Chen Wang <chen.wang@linux.dev>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, sophgo@lists.linux.dev, 
-	Alexandre Ghiti <alexghiti@rivosinc.com>, Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, 
-	Chen Wang <unicorn_wang@outlook.com>, Xiaoguang Xing <xiaoguang.xing@sophgo.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Mon, Nov 30, 2026 at 11:27=E2=80=AFAM Drew Fustini <fustini@kernel.org> =
-wrote:
->
-> On Mon, Nov 30, 2026 at 01:58:35AM +0000, GUO Ren (XuanTie) wrote:
-> > The early version of C-SKY C910 core has a store merge buffer
->
-> It is confusing to me that this now says C-SKY. If it is going to be
-> changed from the previous revision, then I think there needs to be an
-> explanation. It is not clear what the difference is between T-HEAD and
-> C-SKY.
->
-> > delay problem. The store merge buffer could improve the store queue
-> > performance by merging multi-store requests, but when there are not
-> > continued store requests, the prior single store request would be
-> > waiting in the store queue for a long time. That would cause
-> > significant problems for communication between multi-cores. This
-> > problem was found on sg2042 platform with the qspinlock lock torture
-> > test.
-> >
-> > So appending a fence w.o could immediately flush the store merge
-> > buffer and let other cores see the write result.
-> >
-> > This will apply the WRITE_ONCE errata to handle the non-standard
-> > behavior via appending a fence w.o instruction for WRITE_ONCE().
-> >
-> > This problem is only observed on the sg2042 hardware platform: it
-> > takes hours of locktorture stress testing to trigger the livelock
-> > once, and an interrupt can break the livelock. No user space
-> > application has been observed to hit this problem, so there is no
-> > need to modify user space WRITE_ONCE(). The vDSO code runs in user
-> > space context as well, so its WRITE_ONCE() does not need the errata
-> > fence either.
-> >
-> > Acked-by: Arnd Bergmann <arnd@arndb.de>
-> > Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
-> > Reviewed-by: Leonardo Bras <leobras@redhat.com>
-> > Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-> > Tested-by: Han Gao <gaohan@iscas.ac.cn>
-> > Tested-by: Yao Zi <me@ziyao.cc>
-> > Cc: Chen Wang <unicorn_wang@outlook.com>
-> > Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
-> > Cc: Paul Walmsley <pjw@kernel.org>
-> > Cc: Drew Fustini <fustini@kernel.org>
-> > Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
-> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > Reviewed-by: Drew Fustini <fustini@kernel.org>
-> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> [..]
-> > diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-> > index 4f77b3c6d7fd..dfa99f1cfd4e 100644
-> > --- a/arch/riscv/Kconfig.errata
-> > +++ b/arch/riscv/Kconfig.errata
-> > @@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
-> >
-> >         If you don't know what to do here, say "Y".
-> >
-> > +config ERRATA_THEAD_WRITE_ONCE
-> > +     bool "Apply C-SKY WRITE_ONCE errata"
->
-> Also, here it is ERRATA_THEAD_WRITE_ONCE but "C-SKY WRITE_ONCE"
+The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+always keeps the last block of the message, full or partial, in the residue
+buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+residue.size > 0.
 
-Thanks, Drew, for the feedback.
+Checked on a NVIDIA Orin IGX system during its self-test:
 
-To clarify the naming change: XuanTie is the RISC-V processor brand.
-The early C910 (and related C9xx) cores were developed as part of the
-C-SKY lineage. After Alibaba acquired C-SKY Microsystems in 2018 and
-formed T-Head, the brand transitioned, but for these early silicon
-revisions the vendor identification remains tied to C-SKY. This is a
-legacy naming issue rather than a recent rebranding. Specifically:
+  alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+       cfg="init+update+final aligned buffer"
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
 
- - XuanTie is the RISC-V processor brand of C-SKY Microsystems Co., Ltd.
- - JEDEC JEP106AB lists C-SKY Microsystems Co., Ltd. as the
-manufacturer associated with ID 0x5b7.
+And no self-tests failures after the patch applied. From /proc/crypto:
 
-That is why the commit message and Kconfig help text now say =E2=80=9CC-SKY=
-=E2=80=9D.
-The Kconfig symbol itself stays ERRATA_THEAD_WRITE_ONCE for
-consistency with the existing T-Head errata infrastructure (e.g.
-ERRATA_THEAD_GHOSTWRITE). I=E2=80=99ll update the commit log with this brie=
-f
-historical note and tighten the Kconfig description to make the
-C-SKY/XuanTie relationship explicit.
+  driver       : tegra-se-cmac
+  module       : tegra_se
+  ...
+  selftest     : passed
 
-References:
-[1] https://www.xrvm.com/product/xuantie/C930
-[2] https://www.xrvm.com/declaration
-[3] https://www.jedec.org/standards-documents/docs/jep-106ab
+This commit changes the check to use the residue size instead of req->nbytes and
+also free the residue buffer on the fallback path, which was being skipped,
+leaking it on every CMAC of an empty message.
 
+Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+---
+ drivers/crypto/tegra/tegra-se-aes.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/crypto/tegra/tegra-se-aes.c b/drivers/crypto/tegra/tegra-se-aes.c
+index 0fd1d7035899..122c3345b7e7 100644
+--- a/drivers/crypto/tegra/tegra-se-aes.c
++++ b/drivers/crypto/tegra/tegra-se-aes.c
+@@ -1647,9 +1647,11 @@ static int tegra_cmac_do_final(struct ahash_request *req)
+ 	u32 *result = (u32 *)req->result;
+ 	int ret = 0, i, cmdlen;
+
+-	if (!req->nbytes && !rctx->total_len && ctx->fallback_tfm) {
+-		return crypto_shash_tfm_digest(ctx->fallback_tfm,
+-					NULL, 0, req->result);
++	/* After update, leftover data is kept in the residue buffer. */
++	if (!rctx->residue.size && !rctx->total_len && ctx->fallback_tfm) {
++		ret = crypto_shash_tfm_digest(ctx->fallback_tfm, NULL, 0,
++					      req->result);
++		goto out_free;
+ 	}
+
+ 	if (rctx->residue.size) {
 --
-Best Regards
- GUO Ren
+2.52.0
+
