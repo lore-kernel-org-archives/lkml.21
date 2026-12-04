@@ -1,62 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413365;
-	b=rqjqxFd/Opq7RFM8RKVZDBu5R3kc9KgJ6UuMYOlQ8ikjSLrfoKU6moDQrVWNasl+TywT
-	 HJRbZmQwQOcuLZEmAb86QjaVcNj/wSLAhRjSGIPvtk710MJcmGxYmfozOQLO2WCGQT/ug
-	 xBILkpa1ushc4PC21ercdKvXPUuKZcGfxi/SS+lbZjUQa8hik+tIJ+8EZPMPkIQtLuBfq
-	 6wm4iGT28Ar71QtfMrQXQhM73cj8G6XfeLTucWuqeMxxHq3Z7oScbRGtC7NTZEvIRZhYV
-	 vmvw7Zxs+Do7uuhFwkyquXRz2N8DIZcENe1St/4me0yRqr1P0RWUmPmIBz4QiYgy2mA==
+	t=1796413361;
+	b=vpU3Fe1TezQtsjf3HxGPVjP+aUDUPnI33zVkAx5GXKTEVZ5o3N6uVOHGT4Qx4RIWPOFA
+	 Uz7QtlZoIAeJBrQ0JSY8bmPDE7v/vsH5sR5YYy/loMMIX3b2OfpN0hyEAnBJQbp9g2ipO
+	 NpuBHsRDM2JCyJxQi4z3UVII6jGj4BPhTBMg+nps+bE4AWhtH/3dZ+L0Hm9/LpYLbyF4f
+	 VxDjcZu1guM9otEjLOdVTFgrr0Jn4igrPc73TttZ5rZL3/kjnsKnu9MXOiKLgx4SB5Yts
+	 wqcj9rbC5Yn3aXf1RJkdBPDjmV3eJta4CGtxmgVoulKP2P64Fue6sykoeMcbFJMHYuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=p7wl73SAa1LUoXYuizvMfpVpv3jTQvx1ZVq/VIvKY14=;
-	b=ACxxLUHAu/FyCqyZFkU5rvaVB5E3S6l+zLr2fudbkm8wDj+9cTqxKR+ViqWE1UOx3eZp
-	 D/jRYxtw4rq8wFEXIjhy+RwalC0krCWz6giozBIPoktopqWXHSUP+RTQjveW3IcTM+8z8
-	 Yz1CbHnHLF63gICf5U+4gtIk5h7xBpYbydB/4MLK82k1ncuBaBkYhE31B34OF9Sf6eno6
-	 7aK/dcDUuzZHSDwMWNV8gPHY7PQkXb3UCLGU8QYmNhIOXH7EVvXS2jCyySTvfIMXPtTWA
-	 qBxEN6D7aE97RZk0pzXhws1r5tP0yG5ffqlgZ9UqfL6KT3SCnkWpXCohhpkPm0Qi6BQ==
+	bh=MMVkRDjf2RLt1RU4xGLzef+La7mwF8w9uUAb6aY3X9E=;
+	b=4K60NkbGFbRstYKlDPMTiuesbUhmSuMOZFNS9nfJrcVofBUnRaHCQCCenQE2nwbRmcD2
+	 FZmfMcynlhDX03/WxxSzDX+T4YmDWO/bAEh1eU6uOS/fQn7nLgiuXCVqemJ+wfZ4gSJoB
+	 vcccAGKuT/GglBJvN+X/9NWCnZ4LFro8hN+1Bb38cvJs+gpNlPZrwFr3fBWRN03bGx7pE
+	 kBcnIuQWb+e2RbTnxOEWrQUQQHuHs1AI332Z3s25NHePWrSVTzEATPrtNzVVY97botQuO
+	 mKFRuiSysPsMBSRlJDsfh1ew7dZ3T1P8ADku62PY2zJrkNRxvoA7LXo9Tb9AqVor7Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxY5keh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDkHp57x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91F060A383A;
-	Fri,  4 Dec 2026 19:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B2160A3813;
+	Fri,  4 Dec 2026 19:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYxY5keh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838011F0093B;
-	Fri,  4 Dec 2026 19:42:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDkHp57x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842C01F00AD8;
+	Fri,  4 Dec 2026 19:42:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413365;
-	bh=p7wl73SAa1LUoXYuizvMfpVpv3jTQvx1ZVq/VIvKY14=;
+	s=k20260515; t=1796413360;
+	bh=MMVkRDjf2RLt1RU4xGLzef+La7mwF8w9uUAb6aY3X9E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CYxY5kehSZuCNy07WyaC1JOlrHixvaPvgKGWJUEYTn+4Pc0xDilFp2fwBtmrh3l//
-	 G2H3MJWZnopaHczwxDzv7z+AoE7vKqY0oWT9+lbBa5fw1vqCdI6CrMyLnunms/t6ou
-	 Wc52qwKFRA2WeFDcav7RF6P7ig+gCoeiaNYgK5ipE2M06W7HMKWEUJoBYlz3QdyMnB
-	 w9dWsIkIYT1aHnARYyLT+kKraxw4Kaj0LnKjAfw7Dztv+tGsYsYKbBDIYMOpiorOyL
-	 uH1198PP5QvYTWM5NVPCnLkiiceI/RKZ8hEODiaX+7byJHRp5Jl7Os1n8kpOaE/Zbh
-	 G1tY4NotpM0JQ==
+	b=KDkHp57xD+8UrgxovzsCNnrLzk3EyMavlH/MHuMVAXmKIsvFpCxrev6LRg9pB2Xjd
+	 hfhWEc8B02e9zgodsKGGIvxNKoEiZLkpyKLnywrWiy5LzIzdCAlmFgbWWC6WdHcv0X
+	 ptDfNoS/u8NS+a9I4so5Zs/Azzh7a1awq5J8k9aEXhhIk57cx2mf57eWODxuOc/i73
+	 +04cVC2PPX7H/1R/UcnXohi1IyKh4KdpwEB7eu8TsfRmH7/aztY6GwHvB59EEMNlq+
+	 /LtuKEkICLUkbnMU3kLeuhjn/X104Oi3k6LxsR0M+9LOD1uVCXYCF4PpIRbA8CZAye
+	 TPktR684FuvVA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Michael McAllister <me@michaelmcallister.org>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	devicetree@vger.kernel.org,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Adam Skladowski <a39.skl@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-Date: Fri,  4 Dec 2026 13:42:19 -0600
-Message-ID: <179641334318.1124094.13551330026518404188.b4-ty@b4>
+Subject: Re: [PATCH v2 0/2] Fix SM6115 MDSS register access during runtime resume
+Date: Fri,  4 Dec 2026 13:42:15 -0600
+Message-ID: <179641334366.1124094.17405318477473446125.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
-References: <20261118112407.103412-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <179305118390.93309.15055947565850813746.sm6115-mdss-ahb-v2-0@michaelmcallister.org>
+References: <179305118390.93309.15055947565850813746.sm6115-mdss-ahb-v2-0@michaelmcallister.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,20 +77,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 18 Nov 2026 12:24:07 +0100, Shawn Guo wrote:
-> Commit d8005dd04efc ("arm64: dts: qcom: nord: wire up GPI DMA for QUP
-> I2C/SPI engines") put the QCOM_GPI_SPI channels of SE 0-3, 7, 8, 11
-> and 12 into the uartN nodes instead of their spiN siblings, and left
-> spi4 and spi14..spi19 without any. The UART nodes now carry dmas
-> properties the GENI UART binding doesn't allow, and 15 of 18 SPI
-> engines can't use GPI DMA.
+On Mon, 26 Oct 2026 21:46:23 +0000, Michael McAllister wrote:
+> This fixes garbled compressed scanout on my device (Moto G10, SM4250)
+> after display power cycling. MDSS needs the DISPCC AHB clock before the
+> DPU child resumes, so this adds it to the binding and shared SM6115 clock
+> list. I tested this on 7.2.9 and power-cycled the display 20 times.
+> 
+> Changes in v2:
+> - Remove blank lines between commit trailers.
+> - Add the received review tags.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-      commit: a2116845add7cc00b741914ad4f21338d508057a
+[1/2] dt-bindings: display: msm: sm6115-mdss: Add missing AHB clock
+      commit: 0079f4470dcc97b6698aa3d4c9a120011e8965ae
+[2/2] arm64: dts: qcom: sm6115: Add missing MDSS AHB clock
+      commit: 2f5435d556858431d887d1850df1b19a6944f8f5
 
 Best regards,
 -- 
