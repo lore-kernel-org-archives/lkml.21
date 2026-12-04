@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386687;
-	b=bL5XTtVJWTlVVAHGqgcmAZKBGKwZVd1XPgCjF2AaVb+FJqXnfx916mk81clxZHHWvz+n
-	 RHo8RY04YU9Sgb+OXF+biiyS1xihQfnWPQoNgqLqQba/qWMZuydqVLIEiVfFK3BsJnALO
-	 Py/vTN82mV1uT1rosCm2TYM88aoC40MyXE/d9iWmSjn2TidMaK8xqo5ed7+s87i3c3ot0
-	 wmlFqfRhNOGOlNYugxyqILbnMN9OVBLEmHk2H+XeX4jY4jnNxTdKv8/f50ydMKLHkW96a
-	 vQAzYPKHDPsV1CcsO17tFwy5qkDm1vgOJJJGDgIGQJGnvovTLR/7fDwYaPggLd79bFg==
+	t=1796386744;
+	b=PBEl8CXqK3eZ6R6mzgBsG+Rsn4cs8RyBixF1vFgsqV0w69w7lhNkAAjZurKoEuirUlph
+	 XgKGJZ7YBS8viEI36IVIwdlXOxUBIen01hq2ePRqVInx9LT1BlUX6yMmpeoHWRFfC5Fhg
+	 I/7cyCvQsDSu2uv079tRN0iF1WXuaDyoCftOKKa776vJ6yYuhx6B0okPcsxCp4elrdxkO
+	 JemnuVy1fCufYiMtRf9fwDRhwYCScr1agVqCXmoME/w48TYUjtOogTMSh5oXoK+UOAJex
+	 rGJMGBw/VkQ0kfAF7UeGSvL01CEw34ZygyZSppsWnF/khWXmUJNJ00/gzE1iO63QxVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386687;
-	h=DMARC-Filter:DKIM-Signature:Date:X-Lms-Return-Path:Cc:
-	 X-Original-From:Subject:Mime-Version:Content-Transfer-Encoding:
-	 References:Content-Type:Content-Disposition:Message-Id:From:Received:
-	 In-Reply-To:To;
-	bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
-	b=K3IGTFByVRxMb+hqIe4wW/QZzP66DfXYcim/bFLDq/q4hh2MiQislNyilCzB1me5FX93
-	 psBFB9rjZ3N3To6I9/qB7Nq7Xl0D24/mjkSTT0zD0qRi8heJyWPFofkJAkqhnt/PqyFkD
-	 qX0I1JCjVvKlWxoVCzYt4xTZer5xk/DIEKF/eoxgi2qnkRyaMm2Wl1/AG8lCVI/uCkh9b
-	 YZ501ib0YZiNuvtREKn/JoZb3rWm2hGbQ/iJb785con0CfcA0BOdAekLrvwgWYQSLK2pE
-	 xHiHh0/ZiVSI4u40vhzG4xpd/lFoBt62PiukwvqBFputGHh/1iL3kL8BfFb7YdJtMjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=F/XuqVc7mmLcyH8KOPNKkbtEhzJo8nbh/WHCvM946Bg=;
+	b=N6VplZucPPIXr6J4fvLoR6veatVxxSK9fIjsSqJ5LqFJR/qlcklH0m1k5B4cPFOYZYQy
+	 ebwEYzkjseFKf2LmkfCB5Lzq8ciHIQmVTopHcY+AWKjNJ3gNkwATUpeKwu1rws10WOsAF
+	 RjliNwLwclU1LNTpJnZM5EZuowTB2GsOvJhZRakz/+QODtzNHlTajgN4GmVr/0d2RTTZ+
+	 EHIURh4IzOAPLpV21eeOCrTiVbkprDq6X+NPaSTa4iiPJI9AY+KS7PRfJARow1kiIrdsv
+	 p2+BnmDJr3cdX7IPTOFjFKDMS+ksr6dQEVr/EBsoFcg/XTIfS8YnAYrOEv1/z9t3eIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b="GtN/DAKX";
-	arc=none smtp.remote-ip=209.127.231.60
-Received: from va-2-60.ptr.blmpb.com (va-2-60.ptr.blmpb.com [209.127.231.60])
+	dmarc=pass header.from=minyard.net;
+	spf=pass smtp.mailfrom=minyard.net;
+	dkim=pass header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=fKnbNNyg;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4D8606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F4D8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837F9606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:19:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837F9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=minyard.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=minyard.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=GtN/DAKX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796386677;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=SAuvP+CSTD8AzTfh0kpfdOUhh2r0agsV6/NfVo7Cd+U=;
- b=GtN/DAKX0P6ZgOfThjxLBpi6MsYKDrqXOCK0oNs8BS4p0klfEDcHov325q6PvYxqCrHGym
- zmDYEwup++z6OqgvSPxYi7Ff/ZsJwcpJDQtXr16Ke9DB8GHMW6Msg2FHR92Vuu+BVlHLlN
- AHFmEABn+IqE6KIgIbBu+YKhODKzs+bGjby8GuWTYGubAkrK6kfSQnheTVotjHBcCFLD+0
- QM/KgN37yF2b/4fyCBjkG++rRx2I8kzJVwN7NeEQYxcjOCC6JRLj7+l9E5bzCMxAjEAtFX
- jVmx6U30DnyO8wsDUXba4jHeKuO9FJ1oOSe0myWfdb1SiZnWHTVbiLJUj6BClg==
-Date: Fri, 4 Dec 2026 20:17:53 +0800
-X-Lms-Return-Path: <lba+26b12af74+3d0786+vger.kernel.org+colyli@fygo.io>
-Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-X-Original-From: Coly Li <colyli@fygo.io>
-Subject: Re: [PATCH] bcache: fix available bucket accounting in bucket allocation
+	dkim=pass (2048-bit key, unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=fKnbNNyg
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso569147a91.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 04:19:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=minyard.net; s=google; t=1796386743; x=1796991543; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=F/XuqVc7mmLcyH8KOPNKkbtEhzJo8nbh/WHCvM946Bg=;
+        b=fKnbNNygE4P5zOFR3g2VAmWQvFMduOA8dOCJx5vXCB6vfNk7TjCE5QcRTDyHfD5X1b
+         qf1U05sRHoLrGz4AvheByqov2BwFwfZLdmoTwwj1RFEfLS4LDvUt5R9DCkAV4cQM13Qt
+         CJ8UofDcS4Fn/YAAs/AtdB1lS8qwgWQFqRYAKsRz8Jtf2H2tQixSDd09RoIv8H6CDB0u
+         6Qc6XuiakcyHeFIMKbPd1mX1klT6dvxK1zg6zis1CQCKzLYpFsE3HgZViWIX9VYs2XW9
+         GDRtPOcnds9vjaPB7yp66RCB4x0bLsdntUzV8STpDfB1kDGMVE72puGotkB4JJ09z3Rl
+         CYCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796386743; x=1796991543;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F/XuqVc7mmLcyH8KOPNKkbtEhzJo8nbh/WHCvM946Bg=;
+        b=hjr5mWMk0Wj1O3nsN1sa7x5fZMeoegCfYNq3aMICIuwOxURuQBmlACNTfC+roZqjWr
+         cMH+kr1EPKCfs1ULetSGdzIjiNan8UYf786gFLGFFFYtupO1Krt4YkXJSHlM7ufjpqeL
+         P7x6OyigigwCgn6/xE+/ShEW7+K7Und4zbUyjLv8PbTZ3684n2KdXnC9zWl4raMYQK+f
+         YbpkLS0u0MYllvZicdJdkThCrSORw4sTOQAoVsDTD9eZ+iRJsd2AB7KqzcuvYbCbGmh+
+         T1Augzki+/VKaq9AyqpEtecLjc34KwqQoztTGEkPE8ExKcJsgDyzEbM3/XiaJCD/pdFP
+         GdeQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzM/+EdgY4gB2lc2I0tu6MrIwQfoRMEmHSevrcoDNNTIUxX0AgX/ZNpxATbxvnstcrchlP4/ga2siezNM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcuzPvRy1lOARbSyGobg7UaNNe6xtzPSrZWvnk/GHBw7Odrn9P
+	WkUdnxAzPbk+/fwCTqWv06lwsucwiS8oiOtanm+toQVGBmxRpZDG7yAIoU7EBhhUUZuveFKGSwk
+	PVxGrGe4=
+X-Gm-Gg: AZFdTZdjLnXJB+tC2PuAs8iGz6QqP1GWF/cJWu4CNV2aYPKko4CmreQ8VuNLgkdRiVh
+	weuRHadG0I/rwjrEK2pXMDF57rOfBB2/X8wBOQJY3c5VkgCpwVdAHQd43FPA6rgRfYLIT9s0kUa
+	bSwPsh/JOrMaT+GDaEgbPQti8thNZOu1GhKbWQ6IyFCbierV8l5+LSZ17kcfxU2T/XBTkGYtUl7
+	JjGsFKCpW7Jho5KihyukHmPQSCjlNDKAqBbWRziQS2AgdSrJk1cNpOR6PCnei/7v5bOn1cBEdSH
+	j4iekIzGwwCbUTn52pK+dtXAQAE5sgzbaJVdbDYJPpgw9YZzzZPm0PzL+A6JNs/toboaKSLRnqk
+	allwffIbFov5k0DPkLbguSYs5Ihkj3+yqR8b7eyDZglNo+urqB17NNMYbniQYk3imSZL0arFwM+
+	2esUkHg6MTovqUc7WBc/eUABcWBzIrEreY7ETIUsCtU9yh2ahHVyJSZ/j4LoYMKB2GFcPryB5lD
+	Z/7a35ZemfL1wF0GRCDsb3tzvOkIFXK1T2XehhKK9LVN+8l6pdgvYz9jPpeIyauPrKtuP1Xi6jy
+	NBhfI5gDY5pxqnq3PXAsi+SWEwkdhkx0Oa83nY6+SWfO3ZsAgMHkJUwbzpxIefG36Mf2XhqAIwo
+	DKEj8EvyE6/9seAvZVi3Xd4Tqt09q7UOkrB7dtZivQtCxCk+I
+X-Received: by 2002:a17:90b:5808:b0:3a7:9e3d:b3 with SMTP id 98e67ed59e1d1-3b5e06c5e5bmr1572092a91.66.1796386742604;
+        Fri, 04 Dec 2026 04:19:02 -0800 (PST)
+Received: from mail.minyard.net ([2001:470:b8f6:1b:8845:54f1:ad2b:39ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881bfsm3746853a91.1.2026.12.04.04.19.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:19:02 -0800 (PST)
+Date: Fri, 4 Dec 2026 06:18:58 -0600
+From: Corey Minyard <corey@minyard.net>
+To: anhnh.4work@gmail.com
+Cc: openipmi-developer@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ipmi:msghandler: Put the interface on the BMC changed
+ retry
+Message-ID: <axKvskwx8ViIajqD@mail.minyard.net>
+Reply-To: corey@minyard.net
+References: <20261203-kbug-l1316-v1-1-233b33545491@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,146 +98,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-References: <20261103070407.1211071-1-robertpang@google.com> <axGGeIf7cRdA8eAT@studio.local> <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <axJg3YUEzJJ21fFi@studio.local>
-From: "Coly Li" <colyli@fygo.io>
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 12:17:55 +0000
-In-Reply-To: <CAJhEC04w6tODJ4ddVSmvHijkrkzFQ9_o2GFqeWaqLpkqUauq6g@mail.gmail.com>
-To: "Robert Pang" <robertpang@google.com>
+In-Reply-To: <20261203-kbug-l1316-v1-1-233b33545491@gmail.com>
 
-On Thu, Dec 03, 2026 at 03:03:56PM +0800, Robert Pang wrote:
-> Hi Coly
->=20
-> Thank you for your review. Please see my comments and question below.
->=20
-> On Thu, Dec 3, 2026 at 7:15=E2=80=AFAM Coly Li <colyli@fygo.io> wrote:
-> >
-> > Hi Robert,
-> >
-> > NACK this patch. Let me explain inline.
-> >
-> > On Mon, Nov 02, 2026 at 11:04:06PM +0800, Robert Pang wrote:
-> > > In bch_bucket_alloc(), a cache set's avail_nbuckets is decremented wh=
-enever a
-> > > bucket is allocated, assuming that the bucket becomes unavailable onc=
-e
-> > > allocated. However, when a bucket is allocated but the GC mark is uns=
-et or
-> > > reclaimable, it is available still. This false counter decrement lead=
-s to an
-> > > inflated in-use measurement, which triggers cache bypasses once CUTOF=
-F_CACHE_ADD
-> > > is reached, persisting until the next garbage collection cycle.
-> > >
-> > > Fix this by ensuring avail_nbuckets is only decremented when the allo=
-cated
-> > > bucket is already marked and not in the GC_MARK_RECLAIMABLE state.
-> > >
-> > > Signed-off-by: Robert Pang <robertpang@google.com>
-> > > ---
-> > >  drivers/md/bcache/alloc.c | 3 ++-
-> > >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
-> > > index 3ec240ec685d..2d0cb9b414ac 100644
-> > > --- a/drivers/md/bcache/alloc.c
-> > > +++ b/drivers/md/bcache/alloc.c
-> > > @@ -446,7 +446,8 @@ long bch_bucket_alloc(struct cache *ca, unsigned =
-int reserve, bool wait)
-> > >               b->prio =3D INITIAL_PRIO;
-> > >       }
-> > >
-> > > -     if (ca->set->avail_nbuckets > 0) {
-> > > +     if (ca->set->avail_nbuckets > 0 &&
-> > > +         GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE) {
-> >               ca->set->avail_nbuckets--;
-> >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
-> >       }
-> >
-> > An allocated bucket can still have GC_MARK(b) as GC_MARK_RECLAIMABLE.
-> > Because current bcache code permits a bucket to be reused (if b->pin
-> > is 0) before gc thread finishes whole garbage collection procedure.
-> > In this case, the condition
-> >         'GC_MARK(b) && GC_MARK(b) !=3D GC_MARK_RECLAIMABLE)'
-> > will be false, so a bucket allocated but avail_nbuckets counter isn't
-> > decreased.
->=20
-> I've been digging into the bcache allocation path and noticed we don't
-> have any explicit documentation on avail_nbuckets in bcache.h.
->=20
-> To map out its actual behavior, I traced how the field is handled
-> across different functions. Below, I see it is reset and rebuilt like
-> this:
->=20
-> bch_btree_gc_finish():
->=20
-> c->avail_nbuckets =3D 0;
-> for_each_bucket(b, ca) {
->   if (atomic_read(&b->pin))
->     continue;
->=20
->   BUG_ON(!GC_MARK(b) && GC_SECTORS_USED(b));
->   if (!GC_MARK(b) || GC_MARK(b) =3D=3D GC_MARK_RECLAIMABLE)
->     c->avail_nbuckets++;
-> }
->=20
-> And below, it is used to calculate dirty buckets:
->=20
-> __update_writeback_rate():
->=20
-> int64_t dirty_buckets =3D c->nbuckets - c->avail_nbuckets;
->=20
-> Looking at these two pieces together, my takeaway is that
-> avail_nbuckets is meant to track buckets that are materially
-> available=E2=80=94meaning both completely free buckets (!GC_MARK) and tho=
-se
-> that are allocated but reclaimable (not dirty and not holding
-> metadata).
->
+On Thu, Dec 03, 2026 at 08:53:38PM -0600, Anh Nguyen Hoang via B4 Relay wrote:
+> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> 
+> When __bmc_get_device_id() is called without an interface, it takes a
+> reference on the first interface of the BMC. If the BMC's device id or
+> GUID has changed, it re-registers the BMC and jumps back to
+> retry_bmc_lock without dropping that reference, so the interface is
+> never freed. Drop the reference before retrying, as the other retry in
+> this function does.
 
-Yes, this is the usage of c->avail_nbuckets. Another location is
-gc_stats.in_use, it contributes to decide the bypass behavior.
+Correct, this is in my for-next tree for next release.
 
-And yes, it is the buckets number of not-in-btree buckets and
-reclaimable buckets.
+Thank you,
 
-But this value is not a realtime counter, that measn, the latest
-value is just when gc finished. Then most of the time this counter
-doesn't represent the current buckets status.
+-corey
 
-=20
-> The issue I'm seeing is that the way we decrement avail_nbuckets in
-> bch_bucket_alloc() can drift and get out of sync with this definition.
-> I wanted to run my analysis by you. Does this interpretation of
-> avail_nbuckets and therefore the proposed patch match its intent?
->=20
-> > >               ca->set->avail_nbuckets--;
-> > >               bch_update_bucket_in_use(ca->set, &ca->set->gc_stats);
-> > >       }
-
-I would treat it as best effort, or have to.
-When inc/dec c->avail_nbuckets, c->bucket_lock should be acquired. So if
-you want to keep c->avail_nbuckets to be accurate, you also need to inc
-c->avail_nbuckets when the dirty bucket to be cleaned after writeback,
-and dec c->avail_nbuckets when mark a bucket to GC_MARK_DIRTY by writing
-data to an empty bucket. Otherwise, this counter is always inaccurate.
-
-This is why c->avail_buckets changes when,
-- Resets to latest state after gc finishes.
-- Increases when free a bucket
-- Decreases when allocate a bucket
-
-Because keeping this counter always updated without locking cost is hard,
-so I treat it as a best effort to update c->avail_buckets. And current
-code results more aggressive dirty data writeback, gc trigger and data
-bypass, IMHO this is intended as design.
-
-Just my own thought, FYI.
-
-Thanks.
-
-Coly Li
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: b2cfd8ab4add ("ipmi: Rework device id and guid handling to catch changing BMCs")
+> Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> ---
+> Runtime test: QEMU, x86_64 defconfig + IPMI_HANDLER + IPMI_SI +
+> KPROBE_EVENTS, on next-20261202 (its ipmi_msghandler.c is the same as
+> the one in ipmi for-next). A scripted BMC behind ipmi-bmc-extern changes
+> its product id while the guest runs. A read of ipmi_bmc.0/product_id by
+> uid 1000 then takes this retry. The interface is then removed through
+> the ipmi_si hotmod parameter, with kprobes on ipmi_unregister_smi() and
+> intf_free().
+> Before the patch: the refcount is 2 when entering ipmi_unregister_smi()
+> and intf_free() is never called.
+> After the patch: the refcount is 1 and intf_free() is called.
+> Same result with two KCS interfaces on one BMC. With an unchanged BMC,
+> both kernels free the interface.
+> 
+> This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+> 
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1):
+>   drivers/char/ipmi/ipmi_msghandler.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/char/ipmi/ipmi_msghandler.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
+> index 52e95e1949b9..f80d16dce449 100644
+> --- a/drivers/char/ipmi/ipmi_msghandler.c
+> +++ b/drivers/char/ipmi/ipmi_msghandler.c
+> @@ -2770,6 +2770,7 @@ static int __bmc_get_device_id(struct ipmi_smi *intf, struct bmc_device *bmc,
+>  			 * the next interface for the BMC.
+>  			 */
+>  			mutex_unlock(&intf->bmc_reg_mutex);
+> +			kref_put(&intf->refcount, intf_free);
+>  			mutex_lock(&bmc->dyn_mutex);
+>  			goto retry_bmc_lock;
+>  		}
+> 
+> ---
+> base-commit: 551bbbed906516e04956e4de0896fb8c1317ea86
+> change-id: 20261203-kbug-l1316-6fcc56d75287
+> 
+> Best regards,
+> --  
+> Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> 
+> 
