@@ -1,92 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424365;
-	b=DBBUk5TL9li0eCq90alu8fr/dok0QNyLMckPstys46uSL/ukbshTC7BXPeeDY0SKq2vR
-	 WQwcjyBSEG4Q2Ta//oikf01wPUhkpbUqz8z7cjZU6odUTEspTt3bmy669AJz0rbzRv8VV
-	 +yUvBKoLEujjnR6F6EIKLZjEy4COnJTdhEZdFWSU/sFzrfip/5OWiy3QnCYvzIGTtaog9
-	 Q3oD2acFcYM2xRdeuD9c934M/ieVHQI9pckOJmbg84RVEcVilgHqFyKGPvevk4Hs7PPRB
-	 ADW2i+AgxQNFvttAt7zH4O32vlA34xb1FVOFFaZ3gi7EHjfJlgImHJT49spkUIyhdgQ==
+	t=1796424373;
+	b=Qc83D925fMfxa/+ygu0vlfCC89y0Od/4ecUUAPJY3VGXDHpV39jH1akvXSGrL+B93AZl
+	 ZWI3J2pG32IwpHjZxCasa2m3bYNYO5qInVz5gS7GWuTZ6WmSk8iaXHzNjoBBlIf5Rd5C0
+	 WQs3MXaH6XBuXGbpMy7SIKllhHUe0YgMIoaVjHpU8G+eU7i/WS0nZce4NAAvgGkA9qRiB
+	 j5LeTlZsbedPm7XaVk74WtJQzisHjg4hUim5jekcW/w51iO9USg5h4ioFfeHBZ74JOq7h
+	 gNCaGO/bhWigmuX2FTjjwYT8O81Cx1/SDRt/HypmECmAIbeShDglV1tMUJNZxEnjSEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424365;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VzWTrrH5rqQlTz2ei7QGlbz6QW1AZbXnFH36NbTM3PY=;
-	b=shh+CR+qe9uJEzdWXFsKr2kaYKddu7bzXj411w0w83cMtGdebJE1JPo/9ZFV1Yw+0zdT
-	 kXjI36JaBJaf4RpkP38HVT9aRb0HenwZyEfk4ddVVmnXUJ13HyB947mckVC+xIophmMA5
-	 ypu48GKSOT/ZDdx5d1/DYHMLykl76uLLfYMlVtMfxpthZFL5PLMx1Nw2aErHhC9sU6DWo
-	 XEVOHX8IuOCoEW+qZfTtb5CzijBvpXuJ9J0rwdL43GsfDdt2aDEDXXhtz73YDuxYxt8mG
-	 hSs7zlJmjqMytueXxk1wy8Vwp6W9rx6KSfcNeX8vEuws+jdrageBfRNZQ/ClnFHOnfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
+	b=dGngeD+s+4aGBC0eDJa/NVZ4bHRgLSxRy5FLuGR89O2AxRSe4Rk1M4yD1z4H7hOCyrL6
+	 ROgBGL4oJzB7BEZyitKHxma0Um59YYWD+KfnfTo19SHrcHHQF0v2E03NhKw1VO3BXgDLX
+	 VvLKeyT5IWOhZIApoxLykpM/AcHApf0e3v3WfhKJittoAq60qHFGBCJ0TL048tdkqdVdp
+	 URRW7VA9mQ/R9Y+JyASzkZJlA2gAPMWz29GR2KqdKMiKd4xBPtzjw0eRbwrrnV190c99H
+	 BlotXOucv/nMD+BGtIRy2wWgyqIMJXUCL18xwc3o3hYgOQWMH8K5FQU+Dc2fLAuUwLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKxIrzEQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="L/oV7YTE";
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E6B606A339;
-	Fri,  4 Dec 2026 22:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCB4606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BCB4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKxIrzEQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03471F00936;
-	Fri,  4 Dec 2026 22:46:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424364;
-	bh=VzWTrrH5rqQlTz2ei7QGlbz6QW1AZbXnFH36NbTM3PY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XKxIrzEQsHxkMl0Eh4wFPU+k1imE80f52JJxx08hWnqS8BAAVyVaDNG8M8jtIOALW
-	 R3WK+5S/25OUELtRZWT7b0fCAq6j34fQPtGCRVqwVGjXlmH5hq14eoBfB+4CsH8lTo
-	 QSy9De11gF2mastGtWfzV9QV8UWve8jMwh0ih8AubAQP7sphghgyQAwJTXqyjmKPrh
-	 +9gn774R3qtYGPDDgY4pKvOVA6ewbxXoZhbf9G/9WBHhdolWz07Wgy9blCP7L0Qrdc
-	 sHYu+FGGqg+IZZU32CkS/lPZq8uDA62Z4h8K49n5I3EomeM3PV2wUjPIejrMR1GrSF
-	 tN/6/+UKYdHyA==
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 84643198003A;
-	Fri,  4 Dec 2026 17:45:55 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 04 Dec 2026 17:46:00 -0500
-X-ME-Sender: <xms:okITa9u2CBJA0_HNvl1aP7ARis-oMysqg2gnhxA1DBoLCm3M6ylb2Q>
-    <xme:okITa5dTgXgXVPqtxCk0jnNZnQ13LJmuwKXnf-nfuBVwLWaFVFYdEM8w31MBskW9W
-    a2MM9prqRlnjeQePU3XFYojOxcUjlopKDxGgfG5L2fvC5lNZg1cWTDs>
-X-ME-Received: <xmr:okITa8ZDYl2nbKMsSyBhILtCnVVjAYrXg4_bjM1zQhSP5ROcnMuoJatpCvw>
-X-ME-Proxy-Cause: dmFkZTFC5LXTcv36HxrCZC7SLu2dOeAJJXSH/JcSsE+wpUYvT4pz7QT05FXGZ0qNcwS0U8
-    h1YI0D08+EqqWDkKPehiYzirh1bcI8Ntj77cEc0kSs3K5dZ57kyh15526tYF7uHEZt2HBL
-    gwMkS3Y2kIxMni5hfQT4M6f3oxfWfR5GwToJoWcDRt+2t71FFw5gEJ/ivTxszkKfMtt+wy
-    XMIFj2l7MP1/hPX1wfQy57GYyI6+EgzVqVFyxemk5tm1Gk9N0yoOKy1SPEaSlc1yvo6z8+
-    k6HaXYaZGkrc6sFN5nl8hCeFY3U+UOOnT1x9QMdYKS9rLwG6eYJ39lvS/9YqHyBDDgaJH4
-    +cl3+KimeDMX6t7+clZqvBXqt2Y9HSym1ua0Pz6ej+2NNTKnoXPZctSOpn162W7V4Ln+la
-    Ws3B1STj3fZrH1JJY7n44YIWEU89up2sgDNqz7mcGc08c9SZbVVSWnCgMlau2CFWfyCa41
-    z/2xJTmFLHGl4rI7AwBhiIisYX8/QaHF9UOLioEXV6pknEYBDULNHqX749SWbXqahWHj3F
-    Cyn5JN4emDgNhQfTvzs5RSCYsFnL6uNX3ijKdNEmAmPc+36ky1NOCWC+Hc8iPOMDy5rfhS
-    kdDlL35F4E5/0Sp2GHnYPE4MHbK0b7nU9Y3FCroLBOoS1m2149rauDEhXzUg
-X-ME-Proxy: <xmx:okITay5KCn2J5JFWI-mC4VKiO-gbqoti6tTvP-lZz4BKRyoIa4mKTw>
-    <xmx:o0ITa8A4kSWOeZBaDAHnVpavadIj3j-2MVNpeNPM-9jjgHOHqw1cLQ>
-    <xmx:o0ITa1l2Y8pEQORma3PyWB5HduOlg43pHqY_sQ84j6Cm1XkZcdCW6g>
-    <xmx:o0ITa3mi7h-J4nKddZ3-oN_CoL-B0r8So1HSut1FWW-xZ9nu9wqM1g>
-    <xmx:o0ITa0fwfzRryaKE8XhHwdQ22qJ5QLs03ydOwZ4EWEBhrR5L6lmKpHJv>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 17:45:52 -0500 (EST)
-Date: Fri, 4 Dec 2026 14:45:51 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Harry Yoo <harry@kernel.org>
-Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
-	hch@infradead.org, abuehaze@amazon.com, akpm@linux-foundation.org, 
-	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
-	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, jackmanb@google.com, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-xfs@vger.kernel.org, mhocko@suse.com, 
-	ritesh.list@gmail.com, rvvandan@amazon.com, stable@vger.kernel.org, surenb@google.com, 
-	vbabka@kernel.org, willy@infradead.org, ziy@nvidia.com, 
-	David Hildenbrand <david@redhat.com>, Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, usama.arif@linux.dev
-Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
- for costly __GFP_NORETRY allocations
-Message-ID: <axNCXqd77MnUVhlO@shutemov.name>
-References: <20261001082152.2879289-1-dipiets@amazon.it>
- <aw12ZA6QugnWNSnX@thinkstation>
- <axHjfsDZpq0Oj3-W@shutemov.name>
- <axK6nSmiF7FYG4kM@thinkstation>
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=L/oV7YTE
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so1482810a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:46:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796424372; x=1797029172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
+        b=L/oV7YTE9NrFmS0cNFak18rrcaAPGOonWu+beuM8YdRytt/IgipuPAeOpIMME1paVx
+         6oqPrDTSGX+6JuXMg9MOSwHWpnUSugWy97xlcfsueWT53JT1uDLkebV0Z89YyAjA8oGL
+         QK0F2armRddmie8PXvfMSI0EJgc/ATqEd/1tRGVFERMHy/3STW9Bes1S1bMBjNytGC7z
+         /LWRs5u3AjdwM/7nXSi0fTxswoThoVqhO10gz+2A/jeZ9EPDle3DolYos05Gu8mi5nh+
+         Qutcph892ai7yWe1p6gqBn8KNe5N0NSaK/9gFzcSpU+ugS0RoBwlDxau5+MyAB+3XBLG
+         zkSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424372; x=1797029172;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
+        b=rps4xHqGNCMwoU98+HCocW35KQZPb9khB3CGCO/9BZHae+FsZwnKptjZ0psFb8M+e8
+         VkXgKQf84+BEBpwp2SG6NmE/Ck2yWZpXxdYu8hoKZg+Gpq44kyrcxXfWRpvGjdRefMAb
+         Pv1+/+uAYk9GiYsTAcDqiqvwP4tDSlB9jD4IxdNaU9f+5+Z+Le5nxiRUL0SZ0fwxJHad
+         xylzDjPw+Gk2e7refk+0gCkn4GhC5mNkH4DUD/zK1KtmNu8zWrs09t/bJoOfawx2G1Vr
+         7U9wFvxjtkfLAKgAMBbFzVMG0qOUktZXOsWiDpl4tofNBVZzmawY2egsY0eKSRHtNKkA
+         XGKg==
+X-Forwarded-Encrypted: i=1; AL+hErFAvXOS05yTser4P4VsCkmpQPuuM+BApPiYFbSRyM/cXFYaNX5MUWSo8uoRPgoEjmInBPUSieqj2/vmLlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsVS5EkdAhU3ZcE2O7X0M07LCVh6Ylj8A9vCgluUJOUChXpJhY
+	3zp/FDOvB1x3fIXEpbN1GH8QSlUM7pMHyCJ2/WPAbTpn77dPWW+Kpgn/zzzbqvf/DA==
+X-Gm-Gg: AZFdTZchcQr7ZcI4QRaVi/69V/vH9mtZ1qMH8TSWQ9tQqblq70CGS/dyBypavvRpHl5
+	12XJdVPIuVBeAmfjAIFUkkW47+5LzKGim1TtYqR383sqrLj4RKX9Y34LPvjjiawXLJH+UWYqj/j
+	YAFbqYy/0H5VnAOdV7pbWlu/6hAeRHyBT+WqnyoCHB4UsdJMANhU/nfDmMtLTihFjmqtQVF7m2v
+	LaAxGM309y8K+WVzdZb6Fqco+jsuSjNVd54Ow0UNidp5vjTkUz9/USGjnDe1ViZtFrDFmpdMNNM
+	doGiDySnRtw50v+lyMrrJsUbKd9NAfOBK2k6wy0W2FKDU52ZuqyBYgSFwhMay/AhFdrG4JBfjGl
+	gJXkrxtiFg2SiOqfo12fzx95uTyCtMAyeZD3qt73gdFVzgkcni1pT3JjajurQE8tLmo5UEb4TEz
+	c9/+5vZxmNoF/YVdTNxKN8vHJAILefrmH1k36SqWFnqTF7JLolSQ7utFWl+qqg02dRSGYP5C1nR
+	L8imUC5lHzaxJY6LjYS9HVDD7XmqK3W9YPGVjJCF4f1ISsaMR0gvcr/aGce2hOKwZqnJgQfotlG
+	G9sBdJL8Vti3VPJFcAsLWvm5O9WHHP70J8BqtX+p14G09aulBH+WZLxCiIikDX/FfmR2Cng2S5V
+	hUcWjUUY1+DtgYZlopgrBOW0KUgFF03cylOUav/D5GoXCt1/of7Dzo6XBlh3zOAQKWScxItIT0H
+	lvdsnnZJZkw7yXlX+eZK5i3917El5fdUQ8tOLDS8D8Qrb3WtCWqq3mJjoI4wA8Shop9ttKfhlhb
+	D299mp/nIKIlyfJQ1An36Q6KFZj6s600mvtXKy56MRqFShwNIg0z9a7hJRUwueTQ3Jh8aDEgT1A
+	JSXMChzcAupR/SRczfk4eUZSiCbDWD5tH8fhR+gLsbA=
+X-Received: by 2002:a05:6402:c746:b0:6bc:3179:8ed4 with SMTP id 4fb4d7f45d1cf-6bcc192da07mr2111854a12.17.1796424371566;
+        Fri, 04 Dec 2026 14:46:11 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfcd34csm1311998a12.17.2026.12.04.14.46.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:46:10 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: willemb@google.com
+Cc: netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	izaiahsun@gmail.com,
+	zirajs7@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v4 1/2] net: keep the TCP fixed-ID flags on the header they describe
+Date: Fri,  4 Dec 2026 23:46:10 +0100
+Message-ID: <20261204224610.237968-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <willemb.26a81c70aad48@google.com>
+References: <cover.1795869698.git.julius@bairaktaris.de> <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de> <willemb.26a81c70aad48@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,52 +147,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axK6nSmiF7FYG4kM@thinkstation>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
-> On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
-> > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
-> > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
-> > > >  	bool can_retry_reserves = true;
-> > > >  	unsigned long alloc_start_time = jiffies;
-> > > >  
-> > > > +	/*
-> > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
-> > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
-> > > > +	 */
-> > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
-> > > > +	    !(gfp_mask & __GFP_THISNODE))
-> > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
-> > > 
-> > > Does this apply when the order is not costly but reclaim_compact_order
-> > > is promoted to a costly order by defrag_mode?
-> > 
-> > No, the check uses the request order and the promotion happens later.
-> > 
-> > I think the question is whether, under defrag_mode, a __GFP_NORETRY
-> > request whose reclaim and compaction get promoted to pageblock_order
-> > should skip direct reclaim like a costly one does.
-> 
-> Yes, that's what I meant. Thanks.
-> 
-> > Such a request of order 1-3 currently compacts at pageblock_order,
-> > reclaims at pageblock_order and compacts again, then fails without
-> > dropping ALLOC_NOFRAGMENT.
-> 
-> which should be avoided given the purpose of this patch.
+Willem de Bruijn wrote:
+> When !encap and a stale skb->inner_protocol remains from an earlier tunnel
+> decapsulation, does skipping xfrm_output_gso() without clearing
+> skb->inner_protocol cause xfrm4_tunnel_encap_add() and
+> xfrm6_tunnel_encap_add() to skip saving the inner header offsets?
 
-I am not sure. I can see it both ways.
+Yes. A tunnel that decapsulates clears skb->encapsulation but leaves
+inner_protocol set, and the xfrm tunnel and transport mode outputs take
+a set inner_protocol to mean that the inner headers are recorded.
 
-The request is not costly, but under defrag_mode the only way to serve
-it is costly work: reclaim and compaction at pageblock_order. That is
-what this patch spares costly __GFP_NORETRY requests.
+[...]
+> qdisc_pkt_len_segs_init() then sees a negative or invalid
+> skb_inner_transport_offset(skb) on the offloaded SKB_GSO_ESP packet and
+> drops it with SKB_DROP_REASON_SKB_BAD_GSO.
 
-On the other hand, non-costly requests are expected to reclaim and
-compact. If these skip it, block device writes get order-0 folios
-whenever no free unmovable chunk is around, even when one pass could
-have made a whole block for them.
+It does: after fraglist GRO inner_transport_header was never set. v5
+clears inner_protocol in the crypto offload path of xfrm_output() when
+the packet was not encapsulated on entry, so both modes record the
+packet's own offsets. The selftest now forwards a decapsulated VXLAN
+stream with rx-gro-list on into offloaded tunnel and transport mode
+SAs; both cases lose every segment on v4, transport mode also on
+net-next, and pass on v5:
+https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Julius
