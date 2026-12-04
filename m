@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375436;
-	b=gp+0RePDWDq5kVtr6Q8hn+mkk3al29RihotKwH97sDXrgm/5Ecif7exgYLEgocr8Tpmh
-	 Q6AAZL2HYHUjjUKlNCMS61GjKqryY5OjvgzMmQxSwjzWpmHk6uiqOG0BRpimUKIiVC2bj
-	 xGUC9El3Q88pZXRhc6Yft4Zt7/r7KwHzTZV43YDma7SXxbkV7cCO2sJQ/zf5DM92ftsWs
-	 z+IDMcykQA69nc0SjcKAhzNBXQ4iHdYVEeKwaQpUF5NUGdbfsH+QhopyQEBcBwNxuTQ1A
-	 eNB/PTz9GrXNVWm1alRbsJJPNsRyj3NSi8SxLiDG42o6QCAIg2prW1tH+wOhXOtbYeA==
+	t=1796375449;
+	b=lqiJicppIdkgH8knXx8InuTeBw9xE9EPciqvil4HdoSovmnURPzOyHw5n6h2Vnyi4dyK
+	 wAxg5H9i7s85gzxry2hiCUaYwRlo/h0pSi8iAxphAdkkjlcIERlNpz/JncgZ0VogrevCY
+	 MIAwkZdrT1nUHHwoz8EGvPkK9GtzyC7Fc6P2VQqTpxo1hstqgx3zNz5V7Nh3GncgvEJLU
+	 c0oLJCCLOp0GiVnszhjU6aVyOrM2b7Oc2mWeK2vP24c8mHDXryB8wJRyF7AwW/dxcTBeI
+	 JLlaaHn7M5gG2WVGwUwtIQK1/mtyq6393qqZKWiQulG8hXyxkfpwpoLb5BVfE57SM7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375436;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fZOpEq0hVCZApD02WjQ6NBwhSTS1rEO2abRrPlG3cIE=;
-	b=lTvWnWeI9O8Fn0RzCvuNbJCifU49UajyvN51xMU4WYNTXerNMKJZvUb/6HhOWu27vyS1
-	 FGiIMMVg1HqfGgjQNPzJlsncgqqY8jkhXFNuu4tOK8adujN0h2HjMDHqQIb5D8jcigw/0
-	 ngPCiYflXnvBdCURAYCizmCpDaOVD0BZzhi51US+F74hx+tP3+B3fixvrHg8bl+2LmKJ0
-	 Iw9usUjDxbJQXmPERYuW2RidcNXD1oL2mTq385kXG322gBJcHLQs7atecaCtrWlI42jde
-	 AtGRO6leibgJII+nP5oISCCldZZ8BIItixv3XPf45s3O+88r/KZzHBvcJmzZoqR2yAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375449;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=335AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=;
+	b=PFI+vdgL8zRH1blJvRLSIltVkIIdUXzqfQMemXRztQTrDkMKabmmhSBU157OR2JOA4KN
+	 YMnA0I1vpBN2RCC/+S1kGm6VdcFDb5wR75sKTraIQ4fIv10Gizl42EgUlk2B6l+F67CGq
+	 iKo9QbNlLaIAIaz2PsL/qykoj8hvG83GWMBdkYPtzsz7rIK0Bv8CUr/KhaGeDdE8CkQ2U
+	 QxVzH/6q8Fw1qwIDX3bsmq8QOyvK6VhAcjtQbVn81d+IUnXJcV4mKrgKKLAhWpKaWwAaP
+	 FKKMN4rnlfTCZrtmQTHUdUaCVL4NudN5Sw8o1TG54mhg7g5KZpMNa80NLu8HX4zZqvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSD6uPJz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B79D606A322;
-	Fri,  4 Dec 2026 09:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401AB606A322;
+	Fri,  4 Dec 2026 09:10:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401AB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSD6uPJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D909B1F000CE;
-	Fri,  4 Dec 2026 09:10:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375435;
-	bh=fZOpEq0hVCZApD02WjQ6NBwhSTS1rEO2abRrPlG3cIE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VSD6uPJzXEAc5sWmn2RhzVe55dx1dCStZX+mdjkM7FlxQWfP1RhZVYKPa9KSJsTlO
-	 Xe2AXCT+SEJcU6Xqd4L60rzOFMZiX/vO8Dz98gol6/dJ6BSQD1ro3b+lmtCey8LRum
-	 i4ovhXKxSU98KRQLzwy5Iw265uoEEo7Tn0RKRNjiDgt5wH1Jf5xVAgx04BTsWpz0e7
-	 uqG0gKgHwaQ8p06NWphaXXNZKYuB82TZfys3mNpFcBsAmkrD/nybidnkG0RNPPxRrN
-	 tczCg5rg4RILa0HRy78bxvU9pBFfao+ZmyXutlkdE0571vbVKNOnkka7qwM3GKmIvo
-	 9sLL6K+VPBYRQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZPJJ-000000061yN-1VFx;
-	Fri, 04 Dec 2026 10:10:33 +0100
-Date: Fri, 4 Dec 2026 10:10:33 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Armin Wolf <W_Armin@gmx.de>, Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 01/10] driver core: Disable driver overriding by
- default
-Message-ID: <axKDieUR7UdhfNgo@hovoldconsulting.com>
-References: <cover.1795171088.git.u.kleine-koenig@baylibre.com>
- <f7b5c6319203d288a166e6f811c6ea07e12d5f4f.1795171088.git.u.kleine-koenig@baylibre.com>
- <20261120185909.GB1133597@ziepe.ca>
- <axJ9BQQnDju68qws@monoceros>
- <axKBltZ7bl4w_HID@hovoldconsulting.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M32XW1lR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=33
+	5AXvkv2yH2+Io4cUsmo6pwzFoUaLXTFkmBXYmZ41w=; b=M32XW1lRvgXjU3TUhP
+	MmZCZGNg0DDWERkj+jPkRTmmiPIgzvDBjAqctyjVtnV0Pmn0ibLvgLZPjOiI7459
+	QUYjgm5QZJ4O1OHFP2GCFS8Zhng/OS0snzAhI0J/tdVN/gfB20gPnD09cgyFPWVc
+	zOjvRVi+N3YOoX1OQiiRKvh5A=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCX82tpgxJrGOEJMg--.34081S2;
+	Fri, 04 Dec 2026 17:10:01 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: stable@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/omap: dsi: check IS_ERR() on syscon_node_to_regmap() in dsi_probe()
+Date: Fri,  4 Dec 2026 17:09:58 +0800
+Message-ID: <20261204090959.1768328-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,64 +65,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="reKRXBi5LqOqvQxM"
-Content-Disposition: inline
-In-Reply-To: <axKBltZ7bl4w_HID@hovoldconsulting.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCX82tpgxJrGOEJMg--.34081S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7urW8tr1xGw1kKry3CFyrtFb_yoW8GrWrpr
+	WqkayUur1qyr4fKrySqasIya40yw17GFWS9F9rJwn7uFn8Jw15Wr13Wa4YqFZ5trWkGF4a
+	yFsrAFWkXFyxZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jDa93UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QlaqmsSg2nS6AAA39
 
+dsi_probe() stores the return value of syscon_node_to_regmap(np) into
+dsi->syscon without checking IS_ERR(). If syscon_node_to_regmap() fails
+(for example with -EPROBE_DEFER or -ENOMEM), probe succeeds with an
+ERR_PTR stored in dsi->syscon.
 
---reKRXBi5LqOqvQxM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+When the DSI pads are later enabled, dsi_omap4_mux_pads() and
+dsi_omap5_mux_pads() pass dsi->syscon directly to regmap_update_bits(),
+dereferencing the ERR_PTR and crashing the kernel.
 
-On Fri, Dec 04, 2026 at 10:02:14AM +0100, Johan Hovold wrote:
-> On Fri, Dec 04, 2026 at 09:44:29AM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> > On Fri, Nov 20, 2026 at 02:59:09PM -0400, Jason Gunthorpe wrote:
-> > > On Fri, Nov 20, 2026 at 12:11:02PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> > >=20
-> > > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Docu=
-mentation/admin-guide/kernel-parameters.txt
-> > > > index 8228c9acc530..ed505e362b1d 100644
-> > > > --- a/Documentation/admin-guide/kernel-parameters.txt
-> > > > +++ b/Documentation/admin-guide/kernel-parameters.txt
-> > > > @@ -424,6 +424,12 @@ Kernel parameters
-> > > >  			do not want to use tracing_snapshot_alloc() as it needs
-> > > >  			to be done where GFP_KERNEL allocations are allowed.
-> > > > =20
-> > > > +	allow_driver_override
-> > > > +			Allow matching drivers without
-> > > > +			.support_driver_override =3D true to devices using
-> > > > +			driver_override. This is a dangerous operation in
-> > > > +			general allowing root to oops the kernel.
-> > > > +
-> > >=20
-> > > I feel like this is more appropriate as a lockdown level than a kernel
-> > > command line?
-> >=20
-> > Not sure what a lockdown level is, but I think a kernel parameter is
-> > appropriate as a shortliving workaround for a driver that lacks the
-> > required flag to be allowed to use driver_override without a taint. So
-> > I'm keeping that mechanism.
->=20
-> But it's just a taint. Dropping panic_on_taint seems like a better
-> temporary workaround if ever needed.
+Check IS_ERR(dsi->syscon) and return PTR_ERR(dsi->syscon) on failure.
 
-I see now that you are disallowing driver override as well, I
-misremembered and thought you were just suppressing the taint.
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Johan
+Fixes: 9e1305d0d1fd ("drm: omapdrm: dsi: Handle pin muxing internally")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/gpu/drm/omapdrm/dss/dsi.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
---reKRXBi5LqOqvQxM
-Content-Type: application/pgp-signature; name=signature.asc
+diff --git a/drivers/gpu/drm/omapdrm/dss/dsi.c b/drivers/gpu/drm/omapdrm/dss/dsi.c
+index 838b34ea7..8ffe66620 100644
+--- a/drivers/gpu/drm/omapdrm/dss/dsi.c
++++ b/drivers/gpu/drm/omapdrm/dss/dsi.c
+@@ -4981,6 +4981,8 @@ static int dsi_probe(struct platform_device *pdev)
+ 
+ 		dsi->syscon = syscon_node_to_regmap(np);
+ 		of_node_put(np);
++		if (IS_ERR(dsi->syscon))
++			return PTR_ERR(dsi->syscon);
+ 	}
+ 
+ 	/* DSI VCs initialization */
 
------BEGIN PGP SIGNATURE-----
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-iJEEABYKADkWIQQHbPq+cpGvN/peuzMLxc3C7H1lCAUCaxKDhRsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIACgkQC8XNwux9ZQhA4QD+KTcFXHc2p0Tl2rNPDVG5
-IEJS4BVXAJ8JbAIfn2bD7QsA/RnUFNs7HYL2DgUBfMf+k27Vw6K6rxzI8btP4WhE
-7PsF
-=KwEp
------END PGP SIGNATURE-----
-
---reKRXBi5LqOqvQxM--
