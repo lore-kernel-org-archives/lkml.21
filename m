@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370644;
-	b=FwERlTYMUfdZH/xoT8XGI/j0ptLqxyZc5dgmKjCSVq5jmJ+MFRSmthiLhSpJpzvOXJR6
-	 +IAC/3xq2wC1nnmKs0iQE+9aWUJ5hhFFOvVPk0wR8QVAatpKwoBaTOe2dDT984q95hQm9
-	 mFLc9lh4Hh5r9rL6Wy3HprIQ2X8P7h+kQWIUPcDnslLdFZosCG7Cs3BTFL2N4tY/XBrrW
-	 yRzsIyiGyyMpgKvSY6+Q8URBx4R8Rf4sWVKpYqC2CFKzqceN/3Jcs6zUy5LibLSX2aFRl
-	 4AhgJgg5CGMZfEE2ob72opkarMCmJyALaQVBtw0z3TVNj52BuOpXYM8tarp/EfWZxsQ==
+	t=1796370664;
+	b=HGTTe8Sy7x28Sw/9y8WJokgsJ038kB9AMFLMn4Py2zbhoWJsSgKCMuYEbTVm1CPKHlX0
+	 sSCY3thHgI8cUqwm+s6cdktYrp6AvgOQ+pbGc5yhgHE1Gl8DorbuEch/aDXwpMbUS64B4
+	 +62XrBdZ3iNrPchBAwfHfp/3pYa+78qBUIK4j2eULOjpD7na6l+KA/NvTe4XCXt6jNkii
+	 DehypyAUfaYgCU9BAR5VfANYSZ7WSpno3gil0SF03dM9JJ4rOtX/u02Q9h/XJEOyzrjth
+	 fAuZG1tEqSP48Tzra1475XmgMeoGhfCEqUZh++sL8g+aPj++aEInNCIAfV8depgXj4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370644;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=ggOSs4bef794j2DpdwoW4wB1lZ4hFjAjEnIWYtrSOs0=;
-	b=ZU4p1G71M3e/dPEAdpHzhzlg70Uhfshz6WMVaaPaPRX6a5d8CV4BQa517ymS+IY4QzBf
-	 pTbkyywdsZC7eUM4OeZ1rQ99qFkogrDV5LKNaMB7vx/ZTvApJWQunbId9XybsOa91BBZJ
-	 petwx2m5s4Aup2chEzHsQ8egiKtJJCnCln8vEc7e3YEQ9quT0zzy9VT6y5ZwLPg+zBjdd
-	 Ium1/VsxRsT9bTP4vjuMGjDT9ltvj8i8aD6wvhyKTuUfzdG6U/JPXjtqgk7WQpOOPMUQ+
-	 56Xrb17Ec9lHgKgrkzrGWFSVu4nZpssjUrB3wZhWVufU5ITz/AegbpPxAxZsrZuE2gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370664;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=G9z7vQdtiilFal7euhzbX6rf6GLtn2E7YfFH8h/rCEo=;
+	b=qyB1cG9hyc0Qws+eql6jORRowXUNi79d8wVySI1dAivPfOlMLmRV1WF4Ob5Qk6rIk8o5
+	 Kr2nH0QVpsnvv7wv3gT9ocYkD6/SMfJiSJfrKz7IiI2Hk+/0dnSbh9y0hYCCu/+9YFxK3
+	 il44ZFVDgnq0/EBE4fG+Hcbqzw2i4cP0xa2LUX8gRsmnYifB2e1kI1mcRBzfPVgmQSFev
+	 G2mtIJVQh8sWaqM5X2WbIB4cdj+Y7WGIdS85Au2Y3Rz1wLlG9up3vxeaO4mu/UhIhL+1r
+	 IVjZaiyuRbOM1dJv9wZc0Fu4Sbz07DJnNmqkl/CjltNXjKOFrVTdS3Rk2UCDUibuLMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qehi2XDw;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi+vzZQM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA518606A335
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:50:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA518606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4769D606A330;
+	Fri,  4 Dec 2026 07:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qehi2XDw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gg
-	OSs4bef794j2DpdwoW4wB1lZ4hFjAjEnIWYtrSOs0=; b=Qehi2XDwZQPgNkcXPs
-	b2KgaomysBm9J08aQ+t0fo3GbsaP1KiUARlnzeXt0leT/Gd4xBjGtQvjmaiHai6A
-	fRfmQUl3LRloy7vWwN8dJh0fPn7PhyhUlhBwumbY/DOCPXsINvhqHpd/Zqr+fluT
-	8krs/4oT6stX+jdoBhRW2ePd8=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDHQ4GUcBJrYj1wJw--.8797S9;
-	Fri, 04 Dec 2026 15:49:46 +0800 (CST)
-From: Xuewen Wang <wangxuewen_ky@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Dandan Wu <wudandan@kylinos.cn>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 07/31] ntfs: report logfile metadata and emptying errors
-Date: Fri,  4 Dec 2026 15:49:00 +0800
-Message-Id: <20261204074924.3927421-8-wangxuewen_ky@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
-References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi+vzZQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03A831F000C2;
+	Fri,  4 Dec 2026 07:51:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796370663;
+	bh=G9z7vQdtiilFal7euhzbX6rf6GLtn2E7YfFH8h/rCEo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fi+vzZQMT9W8TdCaRNtJsWmLWDekrpJVmswkOxwqVXPXHSQ9Lp358OW4Q/YH7rYUA
+	 vF5iNxaTUlp2HMIvYS/tmCupGQJ0CwUM5hOAqULWOy5dK9aO8XOP42QzDssPzdgkh2
+	 bQRO61YRZxjEI0zOuqDTGk+MIeoRsVGFV4+hpB9iSIDT/uEHev2mel5SQAblJfOT+L
+	 Lj6WyjPW57aLHxqymBkPmE/xL7xptKOgPVDz1a0w5AaivpQlIbT1X7y2vGu26LwTMv
+	 wuvpudcuWsOnbQ+EyL1G3m4njPrd69dKX7e2zmXpXbg6H3TKFxdQthd0DxQQ5x8naD
+	 G2RIkDuxy3cKg==
+Subject: Re: [PATCH net-next v2 3/5] net: dsa: mt7530: register the GPIO
+ controller last in setup
+From: netdev-bot+sashiko@kernel.org
+To: wanghr2026@mail.zgclab.edu.cn
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 07:51:02 +0000
+Message-ID: <179637066256.3146.15251240010012967643@kernel.org>
+In-Reply-To: <179628050300.1224.1177004205751897262@mail.zgclab.edu.cn>
+References: <179628050300.1224.1177004205751897262@mail.zgclab.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,254 +66,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDHQ4GUcBJrYj1wJw--.8797S9
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Xw4UKw15Ww4UWw47tw45trb_yoW3uw1Dp3
-	WrGrn8K39Yk3W3WrsrtFyDZ3Wayw1ftay2qry3A3WIvwnYgr4ktFy5KF909Fy8KryrG34U
-	uF4YyrZrCFsxZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_F4i7UUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7xqhimsScJq-vgAA3M
 
-From: Dandan Wu <wudandan@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Logfile validation and emptying can detect corruption or I/O failures
-without recording them. Report an unusable nonempty log after trying
-alternate restart pages, keeping unsupported versions distinct from
-corrupt restart metadata.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-Report a missing required logfile, read failures, and write failures or
-corrupt runlists when emptying it, including on remount. Retain the
-existing read-only fallback.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
----
-Changes in v7:
-Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
+- [Medium] mt7530_setup_gpio() allocates the gpio_chip with
+  devm_kzalloc_obj(priv->dev) and registers it with…
+- [Medium] net: dsa: mt7530: GPIO controller registered before
+  mt753x_setup() finishes
 
- fs/ntfs/logfile.c | 58 +++++++++++++++++++++++++++--------------------
- fs/ntfs/super.c   |  2 +-
- 2 files changed, 35 insertions(+), 25 deletions(-)
+--
 
-diff --git a/fs/ntfs/logfile.c b/fs/ntfs/logfile.c
-index cdc951309d0c..5fb7e3864521 100644
---- a/fs/ntfs/logfile.c
-+++ b/fs/ntfs/logfile.c
-@@ -17,14 +17,14 @@
-  * @rp:		restart page header to check
-  * @pos:	position in @vi at which the restart page header resides
-  *
-- * Check the restart page header @rp for consistency and return 'true' if it is
-- * consistent and 'false' otherwise.
-+ * Check the restart page header @rp for consistency. Return 0 on success,
-+ * -EOPNOTSUPP for an unsupported version, or -EINVAL for corruption.
-  *
-  * This function only needs NTFS_BLOCK_SIZE bytes in @rp, i.e. it does not
-  * require the full restart page.
-  */
--static bool ntfs_check_restart_page_header(struct inode *vi,
--		struct restart_page_header *rp, s64 pos)
-+static int ntfs_check_restart_page_header(struct inode *vi,
-+					  struct restart_page_header *rp, s64 pos)
- {
- 	u32 logfile_system_page_size, logfile_log_page_size;
- 	u32 ra_ofs, usa_count, usa_ofs, usa_end = 0;
-@@ -43,7 +43,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
- 			(logfile_system_page_size - 1) ||
- 			!is_power_of_2(logfile_log_page_size)) {
- 		ntfs_error(vi->i_sb, "LogFile uses unsupported page size.");
--		return false;
-+		return -EINVAL;
- 	}
- 	/*
- 	 * We must be either at !pos (1st restart page) or at pos = system page
-@@ -51,7 +51,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
- 	 */
- 	if (pos && pos != logfile_system_page_size) {
- 		ntfs_error(vi->i_sb, "Found restart area in incorrect position in LogFile.");
--		return false;
-+		return -EINVAL;
- 	}
- 	/* We only know how to handle version 1.1. */
- 	if (le16_to_cpu(rp->major_ver) != 1 ||
-@@ -60,7 +60,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
- 			"LogFile version %i.%i is not supported.  (This driver supports version 1.1 only.)",
- 			(int)le16_to_cpu(rp->major_ver),
- 			(int)le16_to_cpu(rp->minor_ver));
--		return false;
-+		return -EOPNOTSUPP;
- 	}
- 	/*
- 	 * If chkdsk has been run the restart page may not be protected by an
-@@ -75,7 +75,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
- 	if (usa_count != le16_to_cpu(rp->usa_count)) {
- 		ntfs_error(vi->i_sb,
- 			"LogFile restart page specifies inconsistent update sequence array count.");
--		return false;
-+		return -EINVAL;
- 	}
- 	/* Verify the position of the update sequence array. */
- 	usa_ofs = le16_to_cpu(rp->usa_ofs);
-@@ -84,7 +84,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
- 			usa_end > NTFS_BLOCK_SIZE - sizeof(u16)) {
- 		ntfs_error(vi->i_sb,
- 			"LogFile restart page specifies inconsistent update sequence array offset.");
--		return false;
-+		return -EINVAL;
- 	}
- skip_usa_checks:
- 	/*
-@@ -99,7 +99,7 @@ skip_usa_checks:
- 			ra_ofs > logfile_system_page_size) {
- 		ntfs_error(vi->i_sb,
- 			"LogFile restart page specifies inconsistent restart area offset.");
--		return false;
-+		return -EINVAL;
- 	}
- 	/*
- 	 * Only restart pages modified by chkdsk are allowed to have chkdsk_lsn
-@@ -108,10 +108,10 @@ skip_usa_checks:
- 	if (!ntfs_is_chkd_record(rp->magic) && le64_to_cpu(rp->chkdsk_lsn)) {
- 		ntfs_error(vi->i_sb,
- 			"LogFile restart page is not modified by chkdsk but a chkdsk LSN is specified.");
--		return false;
-+		return -EINVAL;
- 	}
- 	ntfs_debug("Done.");
--	return true;
-+	return 0;
- }
- 
- /*
-@@ -315,6 +315,7 @@ err_out:
-  *
-  * The following error codes are defined:
-  *	-EINVAL	- The restart page is inconsistent.
-+ *	-EOPNOTSUPP - The logfile version is unsupported.
-  *	-ENOMEM	- Not enough memory to load the restart page.
-  *	-EIO	- Failed to reading from LogFile.
-  */
-@@ -328,10 +329,9 @@ static int ntfs_check_and_load_restart_page(struct inode *vi,
- 
- 	ntfs_debug("Entering.");
- 	/* Check the restart page header for consistency. */
--	if (!ntfs_check_restart_page_header(vi, rp, pos)) {
--		/* Error output already done inside the function. */
--		return -EINVAL;
--	}
-+	err = ntfs_check_restart_page_header(vi, rp, pos);
-+	if (err)
-+		return err;
- 	/* Check the restart area for consistency. */
- 	if (!ntfs_check_restart_area(vi, rp)) {
- 		/* Error output already done inside the function. */
-@@ -372,8 +372,6 @@ static int ntfs_check_and_load_restart_page(struct inode *vi,
- 				ntfs_error(vi->i_sb, "Error mapping LogFile page (index %lu).",
- 						idx);
- 				err = PTR_ERR(folio);
--				if (err != -EIO && err != -ENOMEM)
--					err = -EIO;
- 				goto err_out;
- 			}
- 			size = min_t(int, to_read, PAGE_SIZE);
-@@ -452,6 +450,7 @@ err_out:
-  */
- bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- {
-+	int report_err = 0;
- 	s64 size, pos;
- 	s64 rstr1_lsn, rstr2_lsn;
- 	struct ntfs_volume *vol = NTFS_SB(log_vi->i_sb);
-@@ -461,7 +460,7 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 	struct restart_page_header *rstr1_ph = NULL;
- 	struct restart_page_header *rstr2_ph = NULL;
- 	int log_page_size, err;
--	bool logfile_is_empty = true;
-+	bool logfile_is_empty = true, unsupported_version = false;
- 	u8 log_page_bits;
- 
- 	ntfs_debug("Entering.");
-@@ -495,8 +494,9 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 	 */
- 	if (size < log_page_size * 2 || (size - log_page_size * 2) >>
- 			log_page_bits < MinLogRecordPages) {
-+		report_err = -EFSCORRUPTED;
- 		ntfs_error(vol->sb, "LogFile is too small.");
--		return false;
-+		goto err_out;
- 	}
- 	/*
- 	 * Read through the file looking for a restart page.  Since the restart
-@@ -516,6 +516,8 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 			}
- 			folio = ntfs_read_metadata_folio(mapping, idx);
- 			if (IS_ERR(folio)) {
-+				if (PTR_ERR(folio) == -EIO)
-+					report_err = -EIO;
- 				ntfs_error(vol->sb, "Error mapping LogFile page (index %lu).",
- 						idx);
- 				goto err_out;
-@@ -574,7 +576,11 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
- 		 * not abort if the restart page was invalid as we might still
- 		 * find a valid one further in the file.
- 		 */
--		if (err != -EINVAL) {
-+		if (err == -EOPNOTSUPP)
-+			unsupported_version = true;
-+		else if (err != -EINVAL) {
-+			if (err == -EIO)
-+				report_err = err;
- 			kunmap_local(kbase);
- 			folio_put(folio);
- 			goto err_out;
-@@ -594,9 +600,11 @@ is_empty:
- 		return true;
- 	}
- 	if (!rstr1_ph) {
-+		if (!unsupported_version)
-+			report_err = -EFSCORRUPTED;
- 		ntfs_error(vol->sb,
- 			"Did not find any restart pages in LogFile and it was not empty.");
--		return false;
-+		goto err_out;
- 	}
- 	/* If both restart pages were found, use the more recent one. */
- 	if (rstr2_ph) {
-@@ -624,6 +632,8 @@ is_empty:
- 	return true;
- err_out:
- 	kvfree(rstr1_ph);
-+	if (report_err)
-+		ntfs_report_file_metadata_error(log_vi, report_err);
- 	return false;
- }
- 
-@@ -767,10 +777,10 @@ io_err:
- 	ntfs_error(sb, "Failed to write buffer.  Unmount and run chkdsk.");
- 	goto dirty_err;
- rl_err:
-+	err = -EFSCORRUPTED;
- 	ntfs_error(sb, "Runlist is corrupt.  Unmount and run chkdsk.");
- dirty_err:
--	NVolSetErrors(vol);
--	err = -EIO;
-+	ntfs_report_file_metadata_error(log_vi, err);
- err:
- 	kvfree(empty_buf);
- 	kfree(ra);
-diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-index d975effb9558..92761243b204 100644
---- a/fs/ntfs/super.c
-+++ b/fs/ntfs/super.c
-@@ -1374,7 +1374,7 @@ static int load_and_check_logfile(struct ntfs_volume *vol,
- 	int err = 0;
- 
- 	ntfs_debug("Entering.");
--	tmp_ino = ntfs_iget(vol->sb, FILE_LogFile);
-+	tmp_ino = ntfs_system_iget(vol, FILE_LogFile);
- 	if (IS_ERR(tmp_ino)) {
- 		if (!IS_ERR(tmp_ino))
- 			iput(tmp_ino);
+net: dsa: mt7530: register the GPIO controller last in setup
+
+This patch moves the GPIO controller registration in mt7530_setup() after
+the FDB flush. With that order the controller is not published when
+mt7530_setup() itself fails. The commit message says this is needed for
+the next patch, where a failed setup disables the regulators.
+
+> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+> index 17c62b53ca062..e784123fb79ce 100644
+> --- a/drivers/net/dsa/mt7530.c
+> +++ b/drivers/net/dsa/mt7530.c
+> @@ -2594,6 +2594,11 @@ mt7530_setup(struct dsa_switch *ds)
+>  		}
+>  	}
+>  
+> +	/* Flush the FDB table */
+> +	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  #ifdef CONFIG_GPIOLIB
+>  	if (of_property_read_bool(priv->dev->of_node, "gpio-controller")) {
+>  		ret = mt7530_setup_gpio(priv);
+
+[Severity: Medium]
+mt7530_setup() is only the priv->info->sw_setup() step of
+mt753x_setup(). After sw_setup() returns 0, mt753x_setup() still runs
+two fallible steps, mt7530_setup_irq() and mt7530_setup_mdio(), so the
+GPIO controller is not actually registered last in setup.
+
+If either of those fails, mt753x_setup() returns an error and
+dsa_switch_setup() jumps to unregister_notifier without calling
+ds->ops->teardown(). Nothing unregisters the gpiochip that
+mt7530_setup_gpio() added with devm_gpiochip_add_data(), so
+mt7530_gpio_get(), mt7530_gpio_set() and the direction callbacks stay
+reachable from /dev/gpiochipN and from in-kernel consumers.
+
+Once the later patch in this series sends the mt7530_setup_irq() and
+mt7530_setup_mdio() failures to mt7530_disable_pwrs(), the core_pwr and
+io_pwr regulators are switched off while that controller is still
+published. mt7530_setup_irq() getting -EPROBE_DEFER from of_irq_get()
+is a realistic way to get there.
+
+With a single switch the probe failure eventually releases devres. In a
+multi-switch tree, where mt7530_probe() has already returned 0, the
+chip stays registered until unbind, and a retried dsa_tree_setup()
+would call devm_gpiochip_add_data() a second time on the same device.
+
+Doesn't this leave the guarantee described in the commit message only
+half met? Would it make sense to register the GPIO controller from
+mt753x_setup() after mt7530_setup_mdio() succeeds, or to remove it
+explicitly on those error paths before the regulators are disabled?
+
+[Severity: Medium]
+Does this reordering fully meet the goal in the commit message, that "the
+controller must not be registered across a failed setup"?
+
+mt7530_setup_gpio() registers the chip through devres on priv->dev:
+
+drivers/net/dsa/mt7530.c:mt7530_setup_gpio() {
+    ...
+	return devm_gpiochip_add_data(dev, gc, priv);
+}
+
+So the gpiochip lives until driver unbind, not until DSA teardown.
+mt753x_teardown() powers the switch down but does not unregister the
+gpiochip:
+
+	mt7530_disable_pwrs(priv);
+
+DSA can call ->teardown while the driver stays bound. One case is when a
+step after ops->setup fails in dsa_switch_setup(), for example
+dsa_switch_setup_tag_protocol() or the user_mii_bus allocation or
+mdiobus_register():
+
+net/dsa/dsa.c:dsa_switch_setup() {
+    ...
+teardown:
+	if (ds->ops->teardown)
+		ds->ops->teardown(ds);
+    ...
+}
+
+Another case is when a sibling switch fails in dsa_tree_setup_switches().
+Switches that already set up successfully are then unwound:
+
+	err = dsa_switch_setup(dp->ds);
+	if (err) {
+		dsa_tree_teardown_switches(dst);
+
+In both cases mt7530_setup() has returned 0 and the gpiochip is
+registered. The switch is then powered off while the GPIO controller is
+still published.
+
+If the tree is set up again, would mt7530_setup() call
+devm_gpiochip_add_data() a second time on the same device? That would
+leave two "mt7530" gpiochips for the same fwnode, with the stale one held
+until unbind.
+
+Since the devm registration is tied to the device rather than to
+setup/teardown, can reordering calls inside mt7530_setup() alone keep the
+controller from staying registered across these failed DSA-level setups?
+
+>  		if (ret)
+> @@ -2602,11 +2607,6 @@ mt7530_setup(struct dsa_switch *ds)
+>  	}
+>  #endif /* CONFIG_GPIOLIB */
+>  
+> -	/* Flush the FDB table */
+> -	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	return 0;
+>  }
+
 -- 
-2.51.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179628050300.1224.11499384961750115678%40mail.zgclab.edu.cn
