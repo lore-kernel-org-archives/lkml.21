@@ -1,65 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.87.157.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366758;
-	b=kLZaHre8VkQ99wXcQG1FVZvylx7CNrAlWViqWmKtPUyJgUeMwrz5AtPR/HhivLLg5Ge9
-	 htkMnIO1dvUbwQqt+sKeVPLLGSZBY2xRuOQE5i0sMf0+UAjjVeS55cZV1449PgHqwFQAG
-	 OSRrQ9rzRhgoFyY8jlbCGtwfQgEbVoXN78VOS0ZqD5k29/moXwS3UvG81R/A+4xqc+1Ym
-	 25aIPrIiOVTH7C4yBW5AfDs0PAUp6Ab0Oc3g9lXE7PjJz1fvsNENjxuwkJaJQIq5MS7bw
-	 GIMi/mr4dhanTMu4yBsVzooqC5K53qyVHCrEWb04YrmTu+Uf7Dz/V+hCUY2IVl7NaSQ==
+	t=1796366787;
+	b=1vF9eDzIalXod6m3NVw2ycGApIzuISL8vXfeWMRF8G50WctsAQcld6eYuR+TonAotTWV
+	 x3a3O4jPxom3UONgGcw1IbLD0hBaYmJXIgaYb6X5blzSURMKZORA3LSEtsf0anYUk4Hba
+	 31LiMeGcpsAQ7/luOKTULhcaylbLtLf83OlSrR+aJ2kiaCzB1/Cez3C2bqWrH63EDwwk9
+	 mOrlQOFH7jiZWfytk6MViEcxllXYa9XC4vGdqSoDJZE5fIIh6r2mexZEKfzK/pNw5dSiI
+	 eEDLgy2kF7fE1Y68H1Ukxaae/ioQhqnGDSDldF9caHDnBuirotSelul2jALHcGQVHfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366758;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-MAIL;
-	bh=Nn++TlP0Rcds7hgPhSAA3Dp2J7bqxeQmpUGezYRl6VA=;
-	b=aOtRXOJ5nBrHT/QhUggrODVCicp1RIn3NzhoTtma3HPewB1a5vSlFBvVg0dC1VbELWlo
-	 JAq2sUEulJereqbsgxovrw22xkyk5MhmEyEzZzR3zAfVHW7NUqf54w7mcGgIMfBwnNNXD
-	 BGF3p4IdttVEhJ5qEZz4Ys6dE6xrvNlhNSQ5pOAzFKGaBiONSsGGApSW0/G+XUhv6D8zo
-	 HzdNQS4yN+/TZPo76gd1mlZf9W0jgG+edDMPcfsBoFDjXGo2Sq0PmTgiFmQCsXNn/aiNe
-	 FaGO/RpVBRHgIz8xi2GQOQtcGhWacLWbeJ+izpo6JHTOgHR2ggTc32deUgosUNj1Ujw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366787;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=cUgkWhtAE2ETOaStG181UFJ1+AzTPEJi7iFug491RYA=;
+	b=bbYZ9+cdjkrULWLpM/sLlCL81cJ5K+TsA4117/99vqvdud+qAHFKUrfgsN/OYt+4miik
+	 AHsn0dtPjiNVxn/yI/0KLNg6J+YMXp2kJDRur0RA9Jav2cGwIK3682uxu15jLR3IrRRjc
+	 gKc+pXRUNC4hKnqWgJPpTD8w02NMvxMelzsmuQ+DE/TWhfWbUCsZdqKI57C12TnpsbrfI
+	 k8clnMAxznwFYnsvS0uKuKCn3K6dRYx78OK/NedNO4qNI9k9BuA7Ukc2+FKwIfGq/9dKs
+	 XN6YF36z8McKrAI1RLDfLahSUe+i81ZuraeXUNup9PjEerZUOZJ3ecpOkG7Do/ho6wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ite.com.tw;
-	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=lPn6rs1Q;
-	arc=none smtp.remote-ip=219.87.157.213
-Received: from ironport.ite.com.tw (unknown [219.87.157.213])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBF0606A322;
-	Fri,  4 Dec 2026 06:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFBF0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=lPn6rs1Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=ite.com.tw; s=dkim;
-  h=from:subject:date:message-id:mime-version:
-   content-transfer-encoding:to:cc;
-  bh=Nn++TlP0Rcds7hgPhSAA3Dp2J7bqxeQmpUGezYRl6VA=;
-  b=lPn6rs1QMxQdww8nmQU0NcC8Zh/4I710E5nUvm56v23GHKnYDTY9cEmj
-   28Cq1rSOgh+oqoG/xKf0Aw93ISnQPGphTrIcxsf+TEDa+LqfvT4uYzfqx
-   i87xdkPrgWEHp63Y+bkQ32b4aFJK1l8pqh1Tib+2s5atwlAqbPWDiHjLw
-   hnWzKDVg3ejeaCileeqwa6TT7/1pArKa8VUY0V+gV1gatTxxoDk6W0Jwz
-   yeZ0HWnr2xgSShgkie5geLcneSoy8I/vWI+3plY4NaMHdzuEbldreQW50
-   o3qPGOtE91GNZ6+scSBitQ8UDx5fCD2gYIk4UFghULTW82XTKo7VmKqZu
-   w==;
-X-CSE-ConnectionGUID: Sj/jjYPXTM+dXhghGa7+aQ==
-X-CSE-MsgGUID: 9OjhfZNqTQi+t22ug3xkNg==
-Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 04 Dec 2026 14:45:48 +0800
-Received: from jiraproxy.ite.com.tw (jira.internal.ite.com.tw [192.168.35.200])
-	by mse.ite.com.tw with ESMTP id 6B46jiv6092244;
-	Fri, 4 Dec 2026 14:45:44 +0800 (+08)
-	(envelope-from ite_pd@ite.com.tw)
-Received: from [127.0.1.1] (ITE01791W10.internal.ite.com.tw [192.168.37.107])
-	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 2F2112D5D;
-	Fri,  4 Dec 2026 14:45:44 +0800 (CST)
-From: Amber Kao <ite_pd@ite.com.tw>
-Subject: [PATCH v4 0/4] usb: typec: ucsi: Add IT527x/IT885x series support
-Date: Fri, 04 Dec 2026 14:46:24 +0800
-Message-Id: <20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9445606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9445606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxqLW5YRJrB6glAA--.12119S3;
+	Fri, 04 Dec 2026 14:46:17 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxBc23YRJr+WQ5AA--.19078S2;
+	Fri, 04 Dec 2026 14:46:16 +0800 (CST)
+Subject: Re: [PATCH v1] LoongArch: Only send SIGTRAP for ptrace in do_watch()
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261204035531.10133-1-yangtiezhu@loongson.cn>
+ <CAAhV-H5LV-e7sGQ=efuHpBsRYE+DU2YM8KYN_buEboymw7Z=3Q@mail.gmail.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <dcb21c27-a7c1-faa6-ab6c-16d4c5604a08@loongson.cn>
+Date: Fri, 4 Dec 2026 14:46:15 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,101 +54,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQ6CMBAF0KuQri1ppy0FV97DuGhLkZoohELFE
- O5uwQ1G4maSn/nzZkLeds56dEwm1NngvGseMfBDgkytHleLXRkzAgIZKSjFg/EOu962ZZwC5Ii
- FzqXKqJJUaxTv2s5WblzN8+WT/aBv1vQLtDRq5/ume61PA116//xAMcGUm5xwqiot2CmuU9Pc0
- /6JlgcBtkS+R0AkpIay4EwaI+GHYBsC+B7BIqEkK0ApkstKfBHzPL8BHbbld0sBAAA=
-X-Change-ID: 20260911-ucsi-itepd-it527x-5b87a61a71bb
-To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
-        Yaode Fang <Yaode.Fang@ite.com.tw>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Amber Kao <ite_pd@ite.com.tw>,
-        Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.15.2
-X-MAIL:mse.ite.com.tw 6B46jiv6092244
+In-Reply-To: <CAAhV-H5LV-e7sGQ=efuHpBsRYE+DU2YM8KYN_buEboymw7Z=3Q@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxBc23YRJr+WQ5AA--.19078S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7Kr1rJF4ktF13Zr15uF1xWFX_yoW8Xw43pr
+	Wxur1vkryDGryqqFsxKw47Zay3Cw1vqFWUJwn5t3yDZrZ8Xa9IgFZ3Kw4aqr43Jrn8A3Wj
+	qF4vq3WfCF45CFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
+	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07
+	AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02
+	F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw
+	1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7Cj
+	xVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r
+	1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8zw
+	Z7UUUUU==
 
-This series extends the itepd UCSI driver with support for more ITE
-Type-C PD controllers.
+On 12/4/26 1:01 PM, Huacai Chen wrote:
+> Hi, Tiezhu,
+> 
+> On Fri, Dec 4, 2026 at 11:55 AM Tiezhu Yang <yangtiezhu@loongson.cn> wrote:
+>>
+>> A previous fix introduced attr.sigtrap checks in breakpoint_handler()
+>> and watchpoint_handler(). At that time, the aim was to avoid forcing
+>> SIGTRAP when attr.sigtrap is 0, but this caused do_watch() to force
+>> SIGTRAP when attr.sigtrap is 1.
 
-The IT527x series and the IT8855, IT8856 and IT8857 run the same UCSI
-firmware codebase as the IT8851 and are software compatible with it, so
-they are described as fallbacks to "ite,it8851". The IT8853, IT8856,
-IT8857, IT5272 and IT5274 drive two Type-C connectors, the other
-variants drive one.
+...
 
-This series applies on top of usb-testing, after commit c17a6730ae5a
-("usb: typec: ucsi: itepd: Add DisplayPort alternate mode support").
+> This exactly reverts f087903018e3 ("LoongArch: Only send SIGTRAP
+> signal if necessary in do_watch()"), if f087903018e3 is unnecessary,
+> why does it exist?
 
-Signed-off-by: Amber Kao <ite_pd@ite.com.tw>
----
-Changes in v4:
-- Rebased onto usb-testing, on top of commit c17a6730ae5a.
-- 1/4: picked up Rob's Reviewed-by from v2 (same diff minus the example
-  changes).
-- 2/4: keep the DisplayPort sentence in the Kconfig help text.
-- 3/4, 4/4: new, add Amber Kao as binding maintainer and module author.
-- Link to v3: https://patch.msgid.link/20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw
+This partially reverts commit f087903018e3 ("LoongArch: Only send
+SIGTRAP signal if necessary in do_watch()"), simplifying the logic
+to:
 
-Changes in v3:
-- Drop DisplayPort alternate mode support, it will be sent separately.
-- Move the Kconfig and MODULE_DESCRIPTION updates into a separate
-  patch (Heikki).
-- dt-bindings: restore the maintainers entry and drop the unrelated
-  example changes
-- Link to v2: https://patch.msgid.link/20260918-ucsi-itepd-it527x-v2-0-7b2d9437cc72@ite.com.tw
+         if (current->ptrace)
+                 force_sig(SIGTRAP);
 
-Changes in v2:
-- dt-bindings: drop the second example, it only differs by the
-  compatible string.
-- dt-bindings: express the IT527x series, IT8853 and IT885[5-7] as
-  fallbacks to "ite,it8851"; all parts run the same UCSI firmware
-  codebase, so the driver needs no per-part handling.
-- dt-bindings: add IT8855, IT8856 and IT8857.
-- dt-bindings: move the variant description out of the 'compatible'
-  property and shorten it.
-- dt-bindings: fix indentation in the existing example.
-- driver: drop the "ite,it5271" of_device_id entry, now covered by the
-  fallback.
-- driver: update MODULE_DESCRIPTION and the Kconfig prompt to cover the
-  IT885x and IT527x series.
-- Link to v1: https://patch.msgid.link/20260911-ucsi-itepd-it527x-v1-0-14c8041afb53@ite.com.tw
+In commit f087903018e3, the aim was to avoid forcing SIGTRAP signal
+when attr.sigtrap is 0 so that standard perf test cases could run
+properly. However, it mistakenly assumed that perf_bp_event() would
+not send a signal when attr.sigtrap is 1, which led to adding the
+redundant checks in breakpoint_handler() and watchpoint_handler().
 
-To: Amber Kao <amber.kao@ite.com.tw>
-To: Jeson Yang <jeson.yang@ite.com.tw>
-To: Yaode Fang <Yaode.Fang@ite.com.tw>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Amber Kao <ite_pd@ite.com.tw>
+Given that the generic perf subsystem already handles attr.sigtrap
+via perf_bp_event() and send_sig_perf(), the extra SIGTRAP signal
+in do_watch() breaks perf_event semantics by delivering SI_KERNEL
+instead of TRAP_PERF, causing the BPF selftest "perf_skip" to fail.
 
----
-Amber Kao (4):
-      dt-bindings: usb: ite,it8851: Add IT527x and IT885x series support
-      usb: typec: ucsi: itepd: Update descriptions for IT885x and IT527x series
-      dt-bindings: usb: ite,it8851: Add Amber Kao as maintainer
-      usb: typec: ucsi: itepd: Add Amber Kao as module author
+Just preserve the necessary current->ptrace check, and remove the
+redundant attr.sigtrap handling.
 
- .../devicetree/bindings/usb/ite,it8851.yaml        | 34 +++++++++++++++++-----
- drivers/usb/typec/ucsi/Kconfig                     |  8 ++---
- drivers/usb/typec/ucsi/ucsi_itepd.c                |  3 +-
- 3 files changed, 33 insertions(+), 12 deletions(-)
----
-base-commit: 7018748a0ac67b08688dee4b26d226952346d38e
-change-id: 20260911-ucsi-itepd-it527x-5b87a61a71bb
+I will update the commit message in v2 to make this clearer.
 
-Best regards,
---  
-Amber Kao <ite_pd@ite.com.tw>
+Thanks,
+Tiezhu
 
