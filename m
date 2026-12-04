@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397831;
-	b=uxMwrZDSSpUBZdqi502W2z5drVzcCHaPNd2RKnpoJxlb05vq4fkKaFjet4fApsXis5GT
-	 L7A4FWY3J0mohS4e8QFtwGtfiNv+hzkb11ZhoxDdliaVQYSRsUHGODymZ3sxPjGBmAtbJ
-	 SbvrzWvdTpC3Bd9o4c6WbISLjScYZFwnqfyFUY41gCPsXBvQq7IX5DB4XtzHq9gWcAE04
-	 VI9aI6bzUsxIs1aT1ERmZrcz8iV/0JKphYWQPFUAKcEg41lY6Hk3YqQjBBaOFv2cguP5Z
-	 jboToZqLDXAtPgcPUZ1deJ0TbQJ7ADFYIUHZ7YQ2Z/WGJkBES8kaiz1NMiwCVA1FObQ==
+	t=1796397869;
+	b=pLLCw6TKE0Z3yo9yeH/dwwHTAM7viW40kWVIteTZi3XRd77qG3muai7iH81yWLXJIJRX
+	 6ypRGuLt8QjNTvrvo/TYSyQ3zW38Lz1+b4Iju87d855JbwnbFJObO2VWjo2nJ3cMPFicP
+	 mbVRk+IOe4K91jm0DWmwbkpsCPiVNqv6r9j0RDoKWyT7WtDQKdmlGMoeV6i8F0PVEUJsX
+	 RkeImMh9oE0rk43oiXfdHBo4Tr60twdQ20ZjzlxJ4lClQ9NiAB7KGQYRsVZNX7FCbqQki
+	 9zxYcRE1eUqEmv3Qib6lm574NZx/SxIN5BYArXz0FniQGkdaOB4uo6l+o0AIyrHM5Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397869;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=R+A5WRLSMFX2QZywfyLQSntnOBezOO0FczN7BHT8e/w=;
-	b=F7XM3Aug4fDQssSoNryd3UkEILYEWdTXc8GtRX8mYqP9THpFR1jnGR2OgmdrKCFoMWsP
-	 oy8aqRwNK5j6it+T/Ypfa9B+KcVvkgX2UsykfjtqviWXhJzn+6qjEQRT3zgpsawA9ak8m
-	 JxhdHLagyXQq5R2TdG4hn/hSe1JEaQkoKAdR42KeEWgN1nUull4EUp/hkbIHA12yQ/1fv
-	 DgWdxeZ8ofyE7ox6uSX0mJZH/sET+t1700ytfheHqF8NWm4Sv1ZxRG7bkKhGvqe+KrTDz
-	 KsZS0+Gh0v8TaBvj+H01C03Sp+dWW7ktb6eULeaIVzgS0GaGBDEoe5POrmIl74/VrRA==
+	bh=NbF2PV4OsUdx4DUZAsZZ6vAyjf0khVqZZVFtqTPpvlc=;
+	b=XQ+kbouFC99mcbBtQkCiZCtYtqx+8L2QNvZfipC27o48IkFJBuVEcjBdgBNhGxKeMmTL
+	 niG2xN4sxcqoIrH+sHTIj5+BnxP0jLIosbND/wC/t0Up4HcRqo6OsA6DiWBcfgInm4Wjj
+	 Bg8PX1gt8YsbZaUzgH1+3DQlD5HEhR5J5HMrwsV6sAmURPQ7CG5aQ1q5G19/umgUXEzp7
+	 c7NqH6gs6lXr3yR4+a+TSAO4fnxKK9fGCpsL8yrXSCcZVdfNjOzEnVlFtnLd0Ghid1b1c
+	 Ijqvv5z+tY1/hMmNFFNBr2wOMSs4lGEQpWqRAB3zEFBuGsLE+z33eO/IB+IHQDb1aPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJBQGy5d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUThWLXG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BE4606A332;
-	Fri,  4 Dec 2026 15:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C72606A322;
+	Fri,  4 Dec 2026 15:24:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJBQGy5d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA62D1F000CE;
-	Fri,  4 Dec 2026 15:23:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUThWLXG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C30E1F000C2;
+	Fri,  4 Dec 2026 15:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397830;
-	bh=R+A5WRLSMFX2QZywfyLQSntnOBezOO0FczN7BHT8e/w=;
+	s=k20260515; t=1796397869;
+	bh=NbF2PV4OsUdx4DUZAsZZ6vAyjf0khVqZZVFtqTPpvlc=;
 	h=Date:From:To:Cc:Subject;
-	b=FJBQGy5dlUdQxnj5+CotKXnh1RI0/H1SPNYRzQ2Q15JGI2kvlS5LI/eAccCBflwki
-	 AlUH+hlgpjJK7Sax7fbjfLITtQPPnk450x1oIjb1597EzXoPZfIROrmIB8GEsEugnu
-	 sRKTCehcM0t41H+zjgUAVsIAQDhRbv8NkSVW7FWg7JMKVjC8/k2Lx+G08+uKYBmctc
-	 jFztQgsm8vXmwnj5k8CI8kj6YVZAtutGKmUMTmS3GJpdHJ0LM48c5BO4lil4Qh3Baz
-	 aSSknLku2as17HsCx1bGAeEx+hhe08JLhx6yQdQlN4Dhd17w9O3FypyDMauFNuGSlV
-	 gR4YB+MKAabNw==
-Date: Fri, 4 Dec 2026 15:23:46 +0000
+	b=OUThWLXGMebiuo4qOfr8atOQxQnSlVwyeY2xpuVhM39palcOB7wyB7RYMSi9tM2IH
+	 RhW7sb0WQMKwj3aN+VAib75isldPrPwWtfOr/40+F6nzcxd4WrUw7r0SwvWZ1GQsHT
+	 h8fMd/twjJmj6AElgUjT0EiCzfey9zREvmfO5PvyiavSMRSq84H4eNiraezOs13NB9
+	 v9+EpPEYDM7houPjfHSBKOcLv5/uuuDUTimlvG2JTnqsTu3b3Cd/TqPxwzLLSayobr
+	 sSKHibfh7mjZw2hlPipTPSUl5YH8xtClc8Uar5hKcmP3ZMFH5gMAWYruN/e7KimU2B
+	 LYkKznniFKWAQ==
+Date: Fri, 4 Dec 2026 15:24:25 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the rdma tree with the origin tree
-Message-ID: <axLbAqZuydIcRJgj@sirena.org.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the vhost tree
+Message-ID: <axLbKbYtJsIw8iis@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,68 +55,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nJ9ENA5LEUtLLenS"
+	protocol="application/pgp-signature"; boundary="MIGhHTbqZe3kXQdG"
 Content-Disposition: inline
 
 
---nJ9ENA5LEUtLLenS
+--MIGhHTbqZe3kXQdG
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+Commit
 
-Today's linux-next merge of the rdma tree got a conflict in:
+  d849109353abb ("nvdimm: virtio_pmem: reset the device if nvdimm_bus_register() fails")
 
-  MAINTAINERS
+is missing a Signed-off-by from its committer
 
-between commit:
-
-  19c729c9be549 ("RDMA: Clean up the INFINIBAND subsystem entry")
-
-=66rom the origin tree and commit:
-
-  f05ad59fd619c ("RDMA: Add a maintainer profile and document branch workfl=
-ow")
-
-=66rom the rdma tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc MAINTAINERS
-index 1c6d8650231c1,b0793bdcfbc1c..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -13132,7 -13123,8 +13132,8 @@@ L:	linux-rdma@vger.kernel.or
-  S:	Supported
-  W:	https://github.com/linux-rdma/rdma-core
-  Q:	http://patchwork.kernel.org/project/linux-rdma/list/
- +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git for-ne=
-xt
-+ P:	Documentation/infiniband/maintainer-profile.rst
- -T:	git git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git
-  F:	Documentation/devicetree/bindings/infiniband/
-  F:	Documentation/infiniband/
-  F:	drivers/infiniband/
-
---nJ9ENA5LEUtLLenS
+--MIGhHTbqZe3kXQdG
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS2wIACgkQJNaLcl1U
-h9De8wf9Ec436HJCKkxXYec/t5cHx6DTnM2jPlCqHESNrHsK56VAKFT7X0Fbf/if
-NZ52Z5U9NpthcDSmzzEUhURgwr4xi+pLlxZdefrJudVMubh1vHVThVPKzZmsy4we
-pPRS31hJ4iK1UsJWuHNqZBmyZye5e1YRCcrKGrSOnEErhIVuUQMKF3VCe1/dc1Ap
-dbXqmiRAvWXrjAuTlzLWtvfPjGlzq6esofzvJRI5rhnjg7IbY4F6TVzZeLz+6EHU
-IUs70lwbcC2Ba+h3JT34cHjEpksVlxp63WsfuZsj3VFCzsgmOFREMF52qawDGPyA
-7Urkr81sK1LHw5nTfjMeu4YC9Ay0mA==
-=+MQh
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsS2ygACgkQJNaLcl1U
+h9ABKAf9FrEN2b3ZXM/xBySu8dlt0nKrXhVyscNRNKv+cjE0iAFB2HIkW+sxCjAs
+qDmgQsWlvWN+9akuMu3o013/uTzk5UaI0HCIgN7MhBJsjzRptwh6RKin5jYT7L8n
+07YNH7oUu2znPAJ5PP+UHThyyOmdhQF58+/kk9ws6lwao9S8FPFao0thN6Tye/Xk
+xJZ0w5x9D3XVfaYjDmYs2v2ovt+O6maBf7xsgnR5VhROqUpF4yQdeINj5S1uohpb
+xyyvnSg24nPve7AhH0aocathB3WDoVKj9mn4T7nsAnCyBeV/E/pwwkq7QvaGPNAc
+ZMLCVJkAL86tSKXqiHfzz/6dWZFgrQ==
+=XIM9
 -----END PGP SIGNATURE-----
 
---nJ9ENA5LEUtLLenS--
+--MIGhHTbqZe3kXQdG--
