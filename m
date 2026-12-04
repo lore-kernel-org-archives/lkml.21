@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648012;
-	b=lG+SzI2oxLS+ZMkJhmEWHxBFwPL2XrjhtqyfAMPL/McRbSQ8gCzuisCvWycjOY9MtVHL
-	 KAY3zGohnBrBS6mMnBPIE31Wxy5WS11HqXL/4VsTcmhSWJkRmx+3P5A6nBqvuXIE+i3j8
-	 lE73lYmaTPhIBeT+v/t6qgMVw3jsI3LTEY/oYty/UMvcQxxqYZNI8uS3kQImRIcCWXBpM
-	 ui8uQmu9yKIwmZ2syJYqQXYdeLGysx6o5BDdJgV5uKqLvi/vuj4AIAXh89Ds2YzdaV/v6
-	 brBuSnIz6IQEC3p4iD+xhsYuZsLAE243LmSw6vKziGS2/NhUE2lJ7ulcP+pMvS7sQJQ==
+	t=1796648018;
+	b=AO6NXwEPHYk7j2jI/81EsEIpUs0G2fD7RxdlMXS35eYpAOW27iHIqeRYJiPBw6psCgnj
+	 4hF5qsvrQv2+5u+14A65+vA8QnG+ElGODAj1A/wU9JMMT/TSDE0V6jdcA55TbyN2ZihwN
+	 8mZjDc7i9k7O5ENlYG1X6wL/R/2OawPQwyf+tVzdDo4gqs/okDoRONRBbZSbX1NUVz21h
+	 90vHDqlbBTn2Y+Erh1Wlg1DJTaQ+h95TgA9Tdz6++qOcoisxb/YqUu8WOVoqrq5G7wT82
+	 Q+Mb5VTDY/S3jtUyGaG96XPU15ZteGY4IamoAUCKjgY2qinA1svEvtTGCkGywOEPmmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648012;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=HdmAv8Iem/urLfOMZty0vub2X+nojN+r8YuXxsJcaRA=;
-	b=N0bX91bfz1W0EzZznwnFEa5e7JHsWdsOJO1U/7HWlOWO7mWNme3cYTCerClfQMUM6bXI
-	 dvwha4Ka62oSfnvB5C7kZihPkhKPVAy97BcQoXKpHzwy3uEgoQtZwDJLKg0bDydcZhHmE
-	 0ypl0RDVOowuakbdSZLCYkCQaufMj9PlDYSwQ05DwmwY9jftB9/I4w5nDSd30pU8eBevF
-	 kpSmPW1ceTU2iGgRS9Prnm5kP32KDWpr0WeLbBTXdk36dcOFm6mYf8+YW/jwHsZOGcJ1b
-	 vHZ9gt+ZH1F6U7H9vcjCK/thBiiEGfOG0oVINymd21VVWeWXIQcYSmyBHtreJpVuTwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648018;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xB81XYXiuhaT0ajgZ15W7h2GZg1QN5LGmgBIg2YG7p8=;
+	b=yIkXRw8gNaJ6GsQ3a/paB/8XMhH1gJzGaaEr6uaF129NwXwUQUhlUjqj2bMqaoMUYUJC
+	 LiJFVQosMru8O1Zg5/3L8tFj96VmHukL8v/rOAqRmcaFeXsWQQzGTPq+CngF4trDa/NfC
+	 xxwgae3JWNCAKTeGq9aB+zMAaGP1400ju5+7iv2jwtOnbGzQZWQ4w/0dxM3gmgBbC5ZBa
+	 LaW4ef5faQaX/XWvmBQnOO+uW4G+1CZsA0c1aL9kH7bjvNqt6AdbkrL+kOMA6QICAhBha
+	 jVm6ikcT4S26LL9T39yaZt+6yr3SJ5wGrqBOGNwQ/CkPoanKCn6ng0idnxTopSXIpDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BLPUtEAa;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJdLoKKU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B96606A31D;
-	Mon,  7 Dec 2026 12:53:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7821B606A31D;
+	Mon,  7 Dec 2026 12:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BLPUtEAa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796648012; x=1828184012;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:to:cc;
-  bh=BANnWBPE/4icurdU7C4hFNtiFoG4fBU+gkyf9+rMDFs=;
-  b=BLPUtEAaBYUEUtPuXfB/vKZxGTJjcnlyXvN9wT/dc9j1fhsQ350ZYC6J
-   S2BSmp6onlwmP5ooqcdM5V8rMwhvvMDtz6vXrcDzN6+vHcV7G04U7u5EW
-   hFcgCGzX1u9eiF5CToVVMoNXrPsMWJ0c6Ch1NtmErupBOnEgds5ebGcVH
-   TsMdkX4NvCZT8c3cWVNo3+euxkcxql8bi60SRovO0nNWt3b7bV4cGvFqG
-   2d9dog5nKzRjl4F+d2O7jyc831N5ocYjkvsNC+qv4tglNeqmXHWpBhK7/
-   xMh1941i3xqQgcHWCqqZeBBRwwweCNc/iRgfiJimOX0qA5LQwFFfbCuB/
-   A==;
-X-CSE-ConnectionGUID: GWY8d/N+TpaXsygLUwrU9g==
-X-CSE-MsgGUID: 93LEExFaSOOS+x7WMvS8Zw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="179980"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="179980"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:53:31 -0800
-X-CSE-ConnectionGUID: mr1inV/bRxOaq/VbikisBQ==
-X-CSE-MsgGUID: Bn9OZXeLTGq4x9TJTkqLCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15220313"
-Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:53:30 -0800
-From: Alexander Usyskin <alexander.usyskin@intel.com>
-Date: Mon, 07 Dec 2026 14:53:08 +0200
-Subject: [PATCH char-misc] mei: csc: avoid double disable on error
- promotion
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJdLoKKU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C741F00936;
+	Mon,  7 Dec 2026 12:53:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796648018;
+	bh=xB81XYXiuhaT0ajgZ15W7h2GZg1QN5LGmgBIg2YG7p8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=bJdLoKKUUD7y1s2YwKucmu/xA/ab/Xcsdossvklq2OiwQwzebt/zyBJXDM7SHhGl9
+	 JQRlXWS/pMvamVMpTvJJFX3rRv7F39atm7qubJSix7tjj0TrirO3XslceFPhyfiihJ
+	 MI7Z2HSK7kUZSw/lVgSlt2nf+kYNPhRF2c4XrsoGdIIZWn5EPqRJVfkisviVA+8MmN
+	 QzNgGxq8O0sKzF9X1dho+IfUATzkfnzO/oSyQV+Ok4w8l1fvelSVr27NF0hTgjkeb6
+	 CA9gtlYDQnSbA80lCg5sWNsh8zRVKJFlnYyT88IsKQKUZOE4diEJrV+IZb1DD84yJ0
+	 Ioed7nUor6yxw==
+From: Mark Brown <broonie@kernel.org>
+To: =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
+ openbmc@lists.ozlabs.org, linux-spi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Anton Protopopov <a.s.protopopov@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+In-Reply-To: <20261201113408.342584-1-a.s.protopopov@gmail.com>
+References: <20261201113408.342584-1-a.s.protopopov@gmail.com>
+Subject: Re: [PATCH] spi: wpcm-fiu: Check the error of the SHM syscon
+ lookup
+Message-Id: <179640835307.164407.17361306395479120284.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:19:13 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,67 +62,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-csc_err_fix_double_disable-v1-1-5a7bca6694be@intel.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MUQqDMBCE4avIPjegQQz2KlKCSabtQquyiyKId
- 3fbp+GH4TtIIQyle3WQYGPlebJobhXl9zi94LhYk6991/g6uKw5QiQ+eY9lXtMHsbCOtg5IIfS
- t77uUyIBFYK8/Pvw0cV/WTI/zvACh68V4dwAAAA==
-X-Change-ID: 20261207-csc_err_fix_double_disable-eeb7794296bb
-To: Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Menachem Adin <menachem.adin@intel.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Zekai Zhao <zekai.zhao@intel.com>, 
- Alexander Usyskin <alexander.usyskin@intel.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796648009; l=1497;
- i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
- bh=BANnWBPE/4icurdU7C4hFNtiFoG4fBU+gkyf9+rMDFs=;
- b=kEwxJ8emYqj5LY9UMfDfajHQ2kzvXxAvfmUkZUqA2wGZktJwsQNmF492A0MdIAKSyGpDQ6TGn
- fDv/3wd+YxtACMjXQC4Nathl3Hv/H7Kc/jnuGkvwSPL3XO0Rn687QW2
-X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
- pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1132; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=FJnUj6x76UuIsFmJ0Ak/sBHzusFzaNTpJwbvuUquiRY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1vhtqjiVzse7g9f7bN0vq+SNzReelbb9qVj/WjUyY
+ TVvzd/pHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIdiTDP5vl93sPfHnM9Xb6
+ yigZ89VnT0VKbFPy3ff/0fzdG6OsbdgYGY6KG+5rvHzjlG1+4dYH5Rv7xC2Z9ok2Pv/V3786w6e
+ 6hRMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-PCI error can be promoted to pci_channel_io_perm_failure on recovery
-failure.
-In this case pci_error_detected() callback called twice.
+On Tue, 01 Dec 2026 11:34:05 +0000, Anton Protopopov wrote:
+> spi: wpcm-fiu: Check the error of the SHM syscon lookup
 
-Second call to mei_csc_pci_error_detected() callback causes double
-execution of pci_disable_device().
-This leads to permanently disabled device and warning like:
-[  555.125855] mei_csc 0000:9b:00.0: disabling already-disabled device
+Applied to
 
-Fix this by disabling device in PCI error flow only when it is not
-already disabled.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Cc: stable@vger.kernel.org
-Fixes: ff7472afb37d ("mei: csc: add pci error handling")
-Reported-by: Zekai Zhao <zekai.zhao@intel.com>
-Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
----
- drivers/misc/mei/pci-csc.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Thanks!
 
-diff --git a/drivers/misc/mei/pci-csc.c b/drivers/misc/mei/pci-csc.c
-index fc09cfb5cdc7..fb3664df93e8 100644
---- a/drivers/misc/mei/pci-csc.c
-+++ b/drivers/misc/mei/pci-csc.c
-@@ -282,7 +282,9 @@ static pci_ers_result_t mei_csc_pci_error_detected(struct pci_dev *pdev, pci_cha
- 
- 	mei_synchronize_irq(mdev);
- 	mei_stop_fast(mdev);
--	pci_disable_device(pdev);
-+	/* Avoid double disable if upgraded to permanent failure */
-+	if (pci_is_enabled(pdev))
-+		pci_disable_device(pdev);
- 
- 	switch (state) {
- 	case pci_channel_io_normal:
+[1/1] spi: wpcm-fiu: Check the error of the SHM syscon lookup
+      https://git.kernel.org/broonie/sound/c/91981e43cd70
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261207-csc_err_fix_double_disable-eeb7794296bb
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Best regards,
--- 
-Alexander Usyskin <alexander.usyskin@intel.com>
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
