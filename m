@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403578;
-	b=c3T4lEiToN/4htRTN2fZiRm3Txlbtxjr5Np7TQrB3nOsmRRCyIcM6l7TBtv0L7UjTTUf
-	 jAjYhAvgPPGie51aWlaKHIRQ93+kV/RcWdrCU+FevvPO33K+Y0OX1ARpbhYdTUyAKNxnd
-	 cgdrpl7bbVDS2FsdvXPLOzJGojToSwncnOU+qsF26dHoR9bW0CnWkzqg0keH5LXQi+Bi2
-	 Vm4jQwXHxdVqs5KoomO9Ka35y5NcNOXNcoV8biTDlb1xdBApE+nHEjeDCFaDEyCD6AzYL
-	 BlawGV2zbYhYWBCq1+H8Gm5QdGgLLTf8qkrZjfCKFI48lQNlRfHcGpTpgE3cgdTcrmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403578;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:To:Cc:
-	 X-Developer-Signature:X-Developer-Key:Autocrypt:OpenPGP;
-	bh=4KZfnZZWUgpacNaNvWb37H6nYeezWlIgqRQQEVtr3Zc=;
-	b=3iXaCAzqZ25wlXrlCq+TKCAR/1EXuAPux0W8F2maPhnXIiE4FVdtgudteEiYcI42chFK
-	 N3wYZjxtGjBjG2CM+F4qZM4kAK2OcT5BeJzM/r5D9t2JphyoyQ029wvtTFCAoDQ/d1zzR
-	 1C5geU3EVm/6eH5PO30o320P5XW1uZ3iIJlJd+K07wu2nwDXgsch9r5nG4fQS6rZ+g2TP
-	 9FxJ7HEDFWQgoO9CbRvaZCyr+aELpf6Tly8vHcqP8yv79tg0dE0UGGpdytpY2ohnNS2WZ
-	 7HrzjVsp19uUJPXXu8uLP/zCx8nrGM1MTbqlyDLXZERzzYdZNdV/QuZMsDn8uPasIlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Y1ZtKFhh;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796403622;
+	b=Pi6ZUHEl8hv+PEZOSc+S37xwxRe4mrb7MneaDD9fKVxj3l+syB7dNcERvBTDDyxsTXA/
+	 szfpyBCMHtkuqxgGzIsuilQS4lU+wgt0GtcbV8AqaCsJLgPxl4IU3SkONjoaGzth2sA80
+	 V11lfOU1vVcW/CdNcWT08IMZjYzi+E0i+kbHaHg1giunYKMU944S+uAYxe4XLH6WX57cn
+	 syvxVx5jT86Ev4SV2MOpOdVhl3J3NJfOD6rJj0knPz81mbP2riC8aF+Rju+IXpIJAHxQZ
+	 MTlcsMnqiKJu/iISMLSXrHMqJFkwxrU9qpLqjKD+WBjOWzmvrIElCxfpeLTzZNQbzzg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403622;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=;
+	b=Ogk+WRz0ymX6DHwLvhe5VCOKkHJ6o9UgwUQJ1EnNaotU53yf8O+oJMR09fTZGvyCumYe
+	 BObLyFZI260BkUNZCfpCQ6VZKFZdA86xmG2kGDIWtLiVaCkSc2XzED7DBnwLSD3n+HPzU
+	 cN5TCXSerELSI18v3xXwnDZ/EoGzDI5s1neMu+KTi4gDPAvYts6Abb/NSGRDSt5poqT6f
+	 IdaY2K2F/xRaiur8dXIapoSYdL7njKgYr++gnP5p9pT3hlBLuzgoc7AE7aWOYSqc8uFpc
+	 MkgOVuYOLkuBZrjCKjTsi832uBUyY6UEE+0S9fMhB20o2YcB23y8exzo+xnlN3mT0Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jsRYrkmh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1226C606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1226C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E07606A335;
+	Fri,  4 Dec 2026 17:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E07606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Y1ZtKFhh
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 9616E240027
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:59:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796403575;
-	bh=4KZfnZZWUgpacNaNvWb37H6nYeezWlIgqRQQEVtr3Zc=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=Y1ZtKFhhn2jlL7hbaUIpSENbc1D3NiLjCGQp/kuXHtuXmiT9xLI9hNDM4+cIZCkp5
-	 enklC4IpguGbalsSaj1BBMDYgmIh7lqj4dgDqYs5Y+VUHL0hmODge8Jh8EJaivlfMd
-	 8KYjhzCd/kkzZYIseSkDv4dW5zanzglY0pMBhwV6Bg207BaFpuDugQJnjSKYbMX5a8
-	 84rgE9FIWQI5Xm6lOlcqWpRaSdUC2mvREtIFVFbXDKARqxmOmTYnOOk8FHfI2jCdth
-	 8jGNvEOlsHgdSfWFqI01JpS9uuoO/jRjDhtgvU3K5obDp3HyVrw3rfUtK3SrQvdFeZ
-	 LuY9autOf1PWQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgyQZ5VnSz6v0g;
-	Fri,  4 Dec 2026 17:59:34 +0100 (CET)
-From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 16:59:35 +0000
-Subject: [PATCH RESEND v4] ACPI: SPCR: Support UART clock frequency field
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jsRYrkmh
+ARC-Seal: i=1; a=rsa-sha256; t=1796403559; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FZ3LlZL8WQTxF5slO522j0X0Bx83cl+1hlCt7BCvNXi9s3zPBewtzs9LahpibUwu7z6c2D7CQc3M7AQaS8i9eAl6RlZpRAILLnOvpUP991RSC195rkFJhZxHLykkQt2k5e0C/H0evDoTQqXPtMwYb96P1Yn7VdWQ6KoCSodvhco=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796403559; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; 
+	b=VCMEoXTjydMiJ2nH8UV3vr0AkH9nblF4e/ZMnd3Pl5IaJo7ZYl75NWOyMsynzLdgEnySJmL9lXavpW7W7A459rdN5cUcka/yo5RtyXoSyQbyqPVbY1dh/Q0hzdaZR7iBSrhpPcUsyARsLYX2WJo51t+85NL8Ie7RjCtyT+qa/cg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=jsRYrkmh9OkcUlIV8omzK8r6VqhV1nCytGuXZsBGSyHPfAok8RGbUqOjJYA+b5k/p0tb+x9qrnczkqsmQDSV0p2uAKDUAbfqkm7sqov59eweXES/bwDcU9aPHKpJo5rOXnXkogXoQxx+kquqaSUzTjiqjJ2IJWD22G03wDKoafU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=WrEQLqsYB4wuOgotF5B5vE5FJ5sRscyaY6b8jrVAswI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796403556961796.5645903062077;
+	Fri, 4 Dec 2026 08:59:16 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 66E8518205D; Fri, 04 Dec 2026 17:59:12 +0100 (CET)
+Date: Fri, 4 Dec 2026 17:59:12 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Igor Paunovic <royalnet026@gmail.com>, 
+	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-phy@lists.infradead.org, kernel@collabora.com
+Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
+ lock
+Message-ID: <axLsanr0m83u7uEd@venus>
+References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
+ <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
+ <2026120340-designing-playroom-0d07@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,224 +76,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-acpi_spcr-v4-1-5bba4dc3e9b7@posteo.de>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Len Brown <lenb@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-acpi@vger.kernel.org, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6200;
- i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=GF3qJ28po4tzQKhOOmc1ZjYhXtmA/fVN39S6nEBHPRI=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvF29jpTy4usrkXuFPiOtAtfS4/u4S0zBFfiF
- hB5Sm3FA4OJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxdhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9KzDBAArhxZVV2TqfA2y+dx5iAaRYSIl21ee5b
- 62yctfy+wd/bmdMvEWWyxudS7UZNtx1kuoUkMEaD2sAHNmUvwzJK/J8gOhJO8JVFu0GQyzQ/bF7
- jnUD4U6J7hfHaI0hWeGeDascHblV82pfxRCFV1SjzhAzaNQN6YvfDvOsksLwOY2LiCMni3nKJ0V
- 6dQYEH1ZlJ5aFlQEVzwzZfUJomj53gxdyN577rMaCApgSt6M/Xo7NtplvTrZnb9RzVlCyy/KxR/
- pm+4h0gjVN1aZte1qj0lDtSEpafyvVYu8V8IZmGRPk9enEvmwS735m5dI/lSfUBM+0vZ42y32x/
- qANZfjKBR+PxKX6uenOA4WoB7HeMCzT+GWOPM53F7Mi/ohrN8YGLEcM8bF64UO4lQ5zEYtGpvN3
- y43cmzo97Zu9NttSSierrnljOd6Yu5wIVN9nBRLqUMNMwYZlDtlBLsXQRHrINvG+qxer9VATk1j
- Vvtqw8hh2SdEFuE/zZ8oUhpj1dZrxLaG0u707z2KE0Tm5c5//IIUPxKf7M1Ej8+46sO6y+xDLWt
- G1AN+9FhI9Lg46bfBmyziBKKJ40oEkFgr7q7vyp0HG31/1IdTtAmcxaoyd/BMJhAR7M4oHzzi9I
- Z0Jaj6VZv0wORZMG7E7wyihHf4Rzlo71XuAb3bDV/TSc5/9vH39o=
-X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
- fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
-  keydata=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
-  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="bazzrm5meahfrfhd"
+Content-Disposition: inline
+In-Reply-To: <2026120340-designing-playroom-0d07@gregkh>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.394.11
+X-ZohoMailClient: External
 
-Prior to this patch, we assume the uart clock frequency is 1843200 Hz in
-the early console. This behaviour results in garbage console output if the
-actual uart clock frequency differs.
 
-The UART Clock Frequency field was added in the Microsoft Serial Port
-Console Redirection (SPCR) specification revision 1.08. If present, use it
-to configure the serial port with the correct uart clock frequency.
-Fallback to old behaviour if missing.
+--bazzrm5meahfrfhd
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
+ lock
+MIME-Version: 1.0
 
-Add function `setup_earlycon_with_uartclk` to set uart clock frequency
-while still allowing to reuse the same console string with
-`add_preferred_console`.
+Hello Greg,
 
-Link: https://learn.microsoft.com/en-us/windows-hardware/drivers/serports/serial-port-console-redirection-table
-Signed-off-by: Markus Probst <markus.probst@posteo.de>
----
-Changes in v4:
-- merge patches together
-- rewrite commit message
-- Link to v3: https://patch.msgid.link/20260615-acpi_spcr-v3-0-9a59ebad74ea@posteo.de
+On Thu, Dec 03, 2026 at 05:48:53PM +0100, Greg Kroah-Hartman wrote:
+> On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
+> > Update dwc3_enable_susphy() to take dwc->lock while updating
+> > GUSB3PIPECTL to protect the read-modify-write cycle from other users
+> > accessing the same register, which is soon introduced.
+> >=20
+> > Note: technically there is already dwc3_ss_phy_setup() as a second user,
+> > but it runs and finishes before any call to dwc3_enable_susphy() should
+> > happen.
+> >=20
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> >  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
+> >  drivers/usb/dwc3/glue.h |  2 +-
+> >  2 files changed, 16 insertions(+), 5 deletions(-)
+> >=20
+> > diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> > index daf5aec07fbf..0cb1b33a7c98 100644
+> > --- a/drivers/usb/dwc3/core.c
+> > +++ b/drivers/usb/dwc3/core.c
+> > @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
+> >  	return 0;
+> >  }
+> > =20
+> > -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+> > +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+> >  {
+> >  	u32 reg;
+> >  	int i;
+> > =20
+> > +	lockdep_assert_held(&dwc->lock);
+>=20
+> Can't you also use __must_hold()?
 
-Changes in v3:
-- add separate function for earlycon with uartclk
-- Link to v2: https://patch.msgid.link/20260525-acpi_spcr-v2-0-c042089d73ca@posteo.de
+That sure works and looks quite sensible to me. As this is the only
+feedback for the v19, would it be okay to send that as follow-up?
 
-Changes in v2:
-- fix uart_clk_freq possibly being interpreted as parity/bits/flow
-- Link to v1: https://patch.msgid.link/20260505-acpi_spcr-v1-1-fd4bc6f4eb53@posteo.de
----
- drivers/acpi/spcr.c           |  3 ++-
- drivers/tty/serial/earlycon.c | 17 ++++++++++++-----
- include/linux/serial_core.h   | 11 +++++++++--
- 3 files changed, 23 insertions(+), 8 deletions(-)
+The merge window comes close and I would love to see this series
+landing in v7.5. It ensures USB-C keeps working on recent Rockchip
+SoCs when the cable is hotplugged in opposite direction (which is
+broken with upstream since USB support got introduced for the
+platform) and unblocks further fixes on the PHY side as well as
+USB-C DP AltMode DRM series at the same time.
 
-diff --git a/drivers/acpi/spcr.c b/drivers/acpi/spcr.c
-index 73cb933fdc89..c79c809f49d4 100644
---- a/drivers/acpi/spcr.c
-+++ b/drivers/acpi/spcr.c
-@@ -228,7 +228,8 @@ int __init acpi_parse_spcr(bool enable_earlycon, bool enable_console)
- 	pr_info("console: %s\n", opts);
- 
- 	if (enable_earlycon)
--		setup_earlycon(opts);
-+		setup_earlycon_with_uartclk(opts,
-+					    table->header.revision >= 3 ? table->uart_clk_freq : 0);
- 
- 	if (enable_console)
- 		err = add_preferred_console(uart, 0, opts + strlen(uart) + 1);
-diff --git a/drivers/tty/serial/earlycon.c b/drivers/tty/serial/earlycon.c
-index ab9af37f6cda..5a20fe9e3fb6 100644
---- a/drivers/tty/serial/earlycon.c
-+++ b/drivers/tty/serial/earlycon.c
-@@ -135,11 +135,14 @@ static int __init parse_options(struct earlycon_device *device, char *options)
- 	return 0;
- }
- 
--static int __init register_earlycon(char *buf, const struct earlycon_id *match)
-+static int __init register_earlycon(char *buf, unsigned int uart_clk_freq,
-+				    const struct earlycon_id *match)
- {
- 	int err;
- 	struct uart_port *port = &early_console_dev.port;
- 
-+	port->uartclk = uart_clk_freq;
-+
- 	/* On parsing error, pass the options buf to the setup function */
- 	if (buf && !parse_options(&early_console_dev, buf))
- 		buf = NULL;
-@@ -163,8 +166,9 @@ static int __init register_earlycon(char *buf, const struct earlycon_id *match)
- }
- 
- /**
-- *	setup_earlycon - match and register earlycon console
-- *	@buf:	earlycon param string
-+ *	setup_earlycon_with_uartclk - match and register earlycon console
-+ *	@buf:			      earlycon param string
-+ *	@uart_clk_freq:		      uart clock frequency in Hz or 0 for BASE_BAUD*16
-  *
-  *	Registers the earlycon console matching the earlycon specified
-  *	in the param string @buf. Acceptable param strings are of the form
-@@ -177,10 +181,13 @@ static int __init register_earlycon(char *buf, const struct earlycon_id *match)
-  *	<options> string in the 'options' parameter; all other forms set
-  *	the parameter to NULL.
-  *
-+ *	If the uart clock frequency is specified in the 'options' parameter,
-+ *	the value of the param @uart_clk_freq will be ignored.
-+ *
-  *	Returns 0 if an attempt to register the earlycon was made,
-  *	otherwise negative error code
-  */
--int __init setup_earlycon(char *buf)
-+int __init setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq)
- {
- 	const struct earlycon_id *match;
- 	bool empty_compatible = true;
-@@ -209,7 +216,7 @@ int __init setup_earlycon(char *buf)
- 		} else
- 			buf = NULL;
- 
--		return register_earlycon(buf, match);
-+		return register_earlycon(buf, uart_clk_freq, match);
- 	}
- 
- 	if (empty_compatible) {
-diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-index bdc214386e4a..9b2bcd4295a9 100644
---- a/include/linux/serial_core.h
-+++ b/include/linux/serial_core.h
-@@ -1099,11 +1099,18 @@ int of_setup_earlycon(const struct earlycon_id *match, unsigned long node,
- 
- #ifdef CONFIG_SERIAL_EARLYCON
- extern bool earlycon_acpi_spcr_enable __initdata;
--int setup_earlycon(char *buf);
-+int setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq);
- #else
- static const bool earlycon_acpi_spcr_enable EARLYCON_USED_OR_UNUSED;
--static inline int setup_earlycon(char *buf) { return 0; }
-+static inline int setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq)
-+{
-+	return 0;
-+}
- #endif
-+static inline int setup_earlycon(char *buf)
-+{
-+	return setup_earlycon_with_uartclk(buf, 0);
-+}
- 
- /* Variant of uart_console_registered() when the console_list_lock is held. */
- static inline bool uart_console_registered_locked(struct uart_port *port)
+Greetings,
 
----
-base-commit: 237a1c39e8dfd3e1c6f1f023eea37a48ec04cc63
-change-id: 20260430-acpi_spcr-61902fd923f2
+-- Sebastian
+
+--bazzrm5meahfrfhd
+Content-Type: application/pgp-signature; name="signature.asc"
+
 -----BEGIN PGP SIGNATURE-----
 
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmqOIQQbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSt08QALWMim65nIIS428BheYg
-aq6BqxDGGqORhlf7aCFGTtNaeNDsu1Tny7sNTe+TEXpKl+AwoFTJ+4+bxl50AYyp
-8Niod0JGjEoxkQKsU/aScvCvEvMuPXOABfUGFtzieNpfswU2n6LHjywy+RP1mTEn
-aPP1arQGGGhe5b5lvolREN0VbGvymtiLr6P+qOhs76ib/dkOegq2/njBX7UlQ7Fy
-dIQo1A/NayUn5F7VWQKUz6ZHLX9bVZYSe2gstKpl5C8Ybwfaj/HgeT1TAdMoQ2K/
-KG0HgcWwIyoIaIms+yED6WSQKJwexx4zn/t2w/Qi2eSVF6WSqNdY3rrHf3sY3luj
-g5wYs2AvNnGjQU6iNGs7DLwwasHgqwZcOwRIdTvY8z3UP5Wpj5y01a+dJJG378zR
-cZhEQUmDn21jBlJvpqSKUoNRZc1L/8uNfQLbnOMVBNOUBXIQ9Z29j2IkqGsYeTG8
-uUndjyA/2SlEU29w2G6/MnJykNiW4oMxryXabXvh8dXc+SPQkUIM71ivo4y2/HgM
-3XGz9l+cgJk61F0oAHtzie7MorsEGVLMA2n4TpibkUCLRIjK3e5QvEBDHZILWHPA
-k2b8dkF2cdu8Q4nbI3PzXUFzuq/rsBpncSvYd/zDQrEMxzhNUVmuX7B9Ws7I0P36
-VKkGQqUFJNNx7LLynD7XaJ7l
-=nupY
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsS8VwACgkQ2O7X88g7
++prwHRAAhbzS/N9LEG+erP7QOYJb/+MobNxLM0THr2f0/TQGAKkzfqmHMNBYpL3S
+2RA+lcWBC38ztQHcqkIZZ1tvdkXTk6P5CiQjZOiQYMskF64MT7Yy6biVGJ2/Zqrz
+eR+fcaipaJ0lapfUs9pgL6rSgmZpzGqQxyhUigHA+PxMvoJ3ktYYHCzhathQQEyO
+9pCFGjN9F11CJNJwCtBGoOy6AIcFOXKHCSq6rS0WFHmf2maZAA3CmfadHYEKSVJy
+XBdK73FvLx4jPFo3kVWBavxxbzaX4fq+zj6ktpq2Rrt81UHYbKNkluPxkeY1/wnS
+rHjBllUxtlETj0hDs9I2XfgFsd0hQBoC1BfhKHJWd7VzKiHbrd8lHPcPelsDyAy7
+rZu6Tqdt8O6p5QarX/a41woMZsBRBJb3Xkv4SXeWSgsbiaF9awt4ScbmAS/6bzp0
+mk0S5n6L3mbRexb52tC/n9Bmkg+7aE2FBjRXhV7BcT3ACaMOQL7Cx8H6970GgAn1
+GMsH3zGsoY3Q8LXlG+4xRHSXkhpCHv636Kne6BGFPmqYxV9Ml5hSpaiUQgMGDII5
+pt+hSSykFQOIlhIWbewgFNck3zcyd8LYNtah0wpg7kYgf0KvRmZ6+xbbsQGPOOi7
+SAWjRkuVUENUbR8kHzKaaNciAf1a6RMadZHXENitvg6i9IoxxBw=
+=RSU4
 -----END PGP SIGNATURE-----
--- 
-Markus Probst <markus.probst@posteo.de>
 
+--bazzrm5meahfrfhd--
