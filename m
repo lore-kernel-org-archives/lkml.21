@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411207;
-	b=0T7RsHo04glgEGPc5xhv3tf+wlwuV2zKrByjlPr8SDculxddrsh9qLuLT4T1s3p3kZXd
-	 l99y7YOSCQY9wbc9eSGSwp+QI1eKWQW0L2SJ3dBZiwFgP9/lgvk0zbUBFbah5Tq5XjgKo
-	 YU3+YhvD91bqvbPaQbI0OfDK4UYwBXejNDLrUjPFxX6BFTt8Dc9f52E5UYZSoCuX6XkI2
-	 Md5lvNulQvfuB/r/e/nGj+eeOb+/hG8yhdveg9GoU0hZhZR7aFBHw5+Exhd5Zi9KdTOdD
-	 5fnyrESgpLWWPuntcdf33BqPjXXouK1PI5odyqL/Z2NtM3HIQRCMc8A2BWHzyi8cMrw==
+	t=1796411222;
+	b=UKog7Rz8UDn6Uw1bSsw+VlwVOZyt/x5cVelUm/s+SxDR7qQAma9ndNrBXfmogzHwBZfS
+	 4TzDNmFPzLgZqIEorDbalxbcJKyCGHPxCX0pZJlCC66zRIQey6YPQphsIuiwEU7xk0RIN
+	 FcgjaScXx4wkHT6BBXjq+Y97WRUuiEf5jf45MuVn9N9/73Hpd9+uBjOH50gNWzeHUNEEC
+	 LAfzrxa1e0zkD1JYoqZ6e4kPEmI7C7YfS5W0HB0xKKSk1/c/4GRCFkGp4yJHT5MCz9XQf
+	 xew2M17XlsFCK9I/QTeYitCGKsIHM+mCxOS4WLbj6FOpq7uWtSzw6Bds4O8uZqdNWuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411207;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
-	b=vTNA4uP+f+d7L33xMr+95DmOYxsoW4gu9KeCLHiKzX/eKoFXVXnQf1J6Exm74kbHuJQL
-	 rZvfFCnvWdObFDcWoOCRjPPB2Ug0Q//IBegCJ7CajHLmd/8S/VnfUNjI3I+y7tkj8EdM2
-	 xCl7hjwQ/8GK1nxn60+iCzOJIOIXsIG/BrTvF+9HRD4vgJ6gukg2IQ2MsCKYjYMmzE7BH
-	 e5iVpWB6iXedjSrniCjuWcRhSCV5rnsnnkwgF27Akw7fG49CmMKGPw8dF0J2eU0vAaYFQ
-	 qq704AkGa77fhCYAMQF3Qt6mV0/9EEgvyP8q6ZfR7a5mcTO4vdTBfn+crBZ1u09DX7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411222;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=;
+	b=KeGWfIf8E44dMPMjn+a57MWMd+EDu+lvnSpz3no0pmGK/QnaeQSgJnclM5sOoaL3sm35
+	 tWMObkTEAqp2npSU28TSimW42+X+fNqDdG0bLlum5QnfI1st1IImJfAiXd6+AU976KelB
+	 SUhKSJCznXZYVeJNrQtwR5+CCJpDelwfpK3Qo9EySzN6tWX4ZSVq2A1EdMgX4vkndK5Mx
+	 dRWSbtgEszV3ihaKVfCNhlTwlpwg7lMaLdP814G2iUm+Vj5xJmMIrDCLJeroO0RFl+7c/
+	 L92uxPvsPwhV85zhCrk2HPCRSAjkgi9JIOucpttlvLoxJTuuc+oLqiABqBNLeqkZPtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztbAeFGk;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77449606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77449606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E2E606A32D;
+	Fri,  4 Dec 2026 19:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E2E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztbAeFGk
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1117483f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:06:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796411206; x=1797016006; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
-        b=ztbAeFGknF9gtY3DiQADsxsk1oigOoql0oSRhnkZkmQ4yPRGXc6dbj0EMakUG9NAt7
-         qdAQoobDiNViF1petWn1MUCt3lL4vQDBYi+PuzxlMiMKXDmLPMaZXCy5B+CwgnAP2RWd
-         bJfh56jzBQOHG9SIG4B6whg5akrW6f/u24rVe2+xZk9R+P38SSeR0HzYLk2PIvQGjRc0
-         SGBmBRs1x68IlzNOsgrAXi5uZJR1yjGdAH26lPWJiLIXa46DJzDWfIldTOp4v/0bQUIQ
-         5Fu21ORQOJENNDyiauss/nKCBT6h4oMnR5Mf7gJzxjscSh3hTh6wMAClezzGOGQjAFO1
-         y3pQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411206; x=1797016006;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
-        b=fCtd+dhi7ug0igHQ6wYIR2An1OhwdTfPR2zyM5Ok7yR2qQsfQlGa2XlTZh+4L4Aodv
-         SimXPJcFEiRq/9k7QAW3UVMGjlC4xBS8rtbUX5g49PMnH0fZ4V8dHFyKVki+h82QRnuH
-         V6EH2LTSAdR4ucc6o+PUMfNMHgNgCHNbO7B5a0rUjRCvw+o/thc3Fx13qCcCl+IPnA5c
-         Q+5sGFESimCvk3rhLPM3qIfU2pSfVz/2NczOUANYVSs9PkTQuAr6lFJJH4VeQdnoLcqJ
-         kY72vZwxD4pCJcUCzo+WmOFVxyRXaje0il2Q6ZAIydEx8ArvjnIW/IL+nOKw04r/sura
-         DM7A==
-X-Forwarded-Encrypted: i=1; AL+hErFIliGxlFXML6IoUSQ2cDEPgP2zZoWBt6rav2XztanDnPFHiNdsu78BgJW0Ztvbc5/YxYgIb4ovTtpNRdQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7ZXXnnO+BHgxVQnWHL4UOzzfQhHWzZP96Q1vZuEtf4VmyUxl0
-	hOMew1Q7UxWFM11FhqWM85Q/D7XzD7DoDIIqf/Zu0o4V24IfLSAUtLNb
-X-Gm-Gg: AZFdTZc1baOQSsFSJEfrZ2ckHi5OndLwgBSvvI5sy0F05byf70goqFw+DD3EyyKpuIS
-	56yRtUIHedkTdGi41rrPsAIl4fZXEICYpVYPhwGtGepL/hPWoGHQqbjvtARzfykxENejhOYsrsQ
-	UohxpSCqtARCqZ+ekhOPm0t5av5M/X8RsXOK/xtsGForyAldkHn+O/K9eJP46eNDiUKMCIuojnA
-	zTlq4tVieESrnT088CRkS9kjAIo0zXAyZmmMQEFFQJbVhiu4d0avxMjFS6MEZyR/EICbFBjgOsP
-	rD7N7+VOs8DJECMPZgNGikJM6KBiw0u53bbc0qum2tWI9QXOHS+R5eUPFmGIvDFQs9iVx0ZmUKF
-	8bhHqsVbPUAY4hxA1Oe/5bhIzG2DHMsWuAHTsCGUYhaw3EAWBQJT8rxKlTicf2ojdGZuwoMqxjC
-	bs9IABRp4zTar0ZzjtIUcHvU9aqKgpaUR9KWgx5NFX/UBDvFON7mzt5e1oodRQSU/CI+gE1X5g2
-	N1I1zRYfLDXuMCfzcg8jXbvZjrHx36F3aG9w+JEkspwcoWvgQsfSDzu4Fm0XuoHb06QzjTTuC00
-	DQj/a6cGGpQUkTjnRMFir1ZrGExN5aa9A4f7/la3tiJapXtHPxOR75Cg8+E1YkFcFe1lJw==
-X-Received: by 2002:a05:6000:2085:b0:4ae:e824:1fa8 with SMTP id ffacd0b85a97d-4d1e8db7b23mr6180472f8f.9.1796411205637;
-        Fri, 04 Dec 2026 11:06:45 -0800 (PST)
-Received: from gmail.com (mob-194-230-144-43.cgn.sunrise.net. [194.230.144.43])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm6352196f8f.55.2026.12.04.11.06.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:06:45 -0800 (PST)
-Date: Fri, 4 Dec 2026 20:06:43 +0100
-From: Vaibhav Gupta <vaibhavgupta40@gmail.com>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: Bjorn Helgaas <helgaas@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>, linux-ide@vger.kernel.org,
-	Philipp Stanner <pstanner@redhat.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
-Message-ID: <axMPQyzeo9g6LTfE@gmail.com>
-References: <20261203161435.GA814283@bhelgaas>
- <20261203163655.312310-1-weidongw@illinois.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcL-004wOn-LI; Fri, 04 Dec 2026 20:06:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=; b=M7NFtcnX5zRechfJrQg6ORNk9q
+	A7ktlJTXR6pjzXyw/Qfebq0YceaiAzDpGD4DJ/BiL10Ls/GaKlyZ3lz/w66mfLhTjMsA9/Nf528Ye
+	cEZzFwRTdrLyTeTQSSZtdHmRHW6K9Kn7KoPIV13C+YvC/qO+pw1M+OkAal+ZqAVhKeLDTwKR7bwxH
+	CO2dgspRw9p+va692MAWWb+LOd9JwV8Ne9vbEpnBABsxvXel3kIoAIz7s1xaYMp/Vlx4TlprTQo2y
+	wu+lM+l8f5bH1pt+8rcIAKr91/7o+lAk6LwhzHAq14x8Tx+gwld8Y0tIy7a0exwXHYWZ0TKD3zrTh
+	Yf5YIeqQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcA-0008FK-Kc; Fri, 04 Dec 2026 20:06:38 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZYc9-0044Vm-TQ;
+	Fri, 04 Dec 2026 20:06:38 +0100
+Message-ID: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+Date: Fri, 4 Dec 2026 20:06:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,31 +66,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261203163655.312310-1-weidongw@illinois.edu>
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 10:36:55AM -0600, Weidong Wang wrote:
-> On Thu, Dec 03, 2026 at 10:14:35AM -0600, Bjorn Helgaas wrote:
-> > I think a better fix would be to remove ata_pci_device_do_resume() and
-> > a lot of the related PCI power management completely.  Most of that
-> > should be done by the PCI core itself, without involving the drivers.
-> 
-> Thanks Bjorn, and thanks Niklas for the offer to help. Moving libata
-> to generic power management sounds like the better fix. It touches
-> most of the PCI ATA drivers, and without PATA hardware to test on I
-> don't think I can do it justice, so I'll leave it to someone who can
-> test it rather than send a v2 of this one.
-> 
-> Weidong
+On 12/1/26 02:06, Bobby Eshleman wrote:
 
-Hello Bjorn and Weidong!
+>  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+>  {
+> -	return vsock_net_mode_global(vsk);
+> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+>  }
 
-Thanks for the cc Bjorn!
+> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+>  	struct virtio_vsock *vsock;
+>  	bool seqpacket_allow;
+>  
+> -	if (!vsock_net_mode_global(vsk))
+> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+>  		return false;
 
-Weidong, thanks for the patch. As Bjorn mentioned above, I tried to move
-ata drivers to generic PM but the blocker was testing. One good starting
-point would be to test my patches on a VM via QEMU device. If you would
-like to, you can do that testing.
+I was comparing this with other transports and noticed
 
-Vaibhav
+static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
+					u32 port)
+{
+	return true;
+}
+
+static bool
+vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+{
+	return vsock_net_mode_global(vsk);
+}
+
+If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
+seqpacket is not. Just checking, was this the intention?
+
+thanks,
+Michal
