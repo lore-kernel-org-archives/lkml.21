@@ -1,81 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409534;
-	b=3WqGiFGMDp3wVRvxGoFZ21DbS4INWuWhzeGHFPyES8LgawP9+PTbMSJMRLj4V+ssGR86
-	 vtPBMghZFgnr+VhWju8m1FDKf8aHHZr0HBHRtiknuCrQVLIxUNRT0oxVxYqCzCVBOXo6O
-	 BNQKkQldsRRnag9CAk2hRngoN2BLpYbLO3WZM8RfGnDODNt63MwjQpoS1Ec8RjRl9ovcs
-	 7zI2P1PONHsvPBDcJH7kw9PkBRxzA6w0wFLbmVaYNeusGHdvQc+utEIE5FHeLNee7x1fJ
-	 xrsEm8WQQEeDSL0SJmJljuyuamuU3I0G63wmQATNoEUFDqmP3pUhnH/ZbdRuA5pwajA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409534;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QAwNlrmdqYrJtX4PaHFqa0ge1h6QcQmSUsuHpLT9W3M=;
-	b=rhnJYvkrwyiR3RTddDpllMGfPVjfUoEvaX0RhC1JiXZ/N+Z2Q9RSUSmTkL24+EjZXl8f
-	 koxgsJElN2a476V+Dp/l/+eJZRcX4DUGVZNS1QbUYva0Ofh/Ks2BPafsl9Iwg+QX//JIX
-	 MxNbOo61kHUcXvFayGDo1n16TqGqtYvT4d9fj+P50nTdH3402N/7Bp1lPHn9v0j6/SxhY
-	 LSUImZDXgOqsgmBXPpxI8+rxkigZGk1IqH8M1AykssHgvFt0JOpT8H9SbkB9S4epFq6Ip
-	 TsjCu0wBsJmaFppxLl3z5Gdd1mWpTbF+NJ3zGuFlokyDxSN1xShqRyBKJG6GfBt8Ppg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qnT2R1x7;
-	arc=none smtp.remote-ip=35.162.73.231
-Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796409525;
+	b=5DRIqfSHA9JpQCWrQkSdYVeJpCaW/JQkM0wu2+MXARKJTFge75VyA6flCBfiNFdkplPE
+	 oP4KJcnhkk/2AqXVARpwyElEksCMooDOV8JtmejqB0Mb6P+Zlrc4tXwpKtFaGbCrPpz/H
+	 3COAucq1rBvlZp7XOTQxEh5Lb9dz5MApAvQKnO90ZV0bt4tj4ivSygRTJsa76xKUAvJbb
+	 4apTfhrr4LzPwbv2MiWoeprthn7llkgYUPX5SCwZLlZk4fIclYA/KYHLk2snLor6g2GWr
+	 hLSOjdibbzvegqaAIpwaJwMn8VdsohmW71CRBOGreE0x1q3pitnj3RXTH5m8CyZOC0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409525;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+	b=Ef9i1GcoNaGaDspZ/Jocj79Zcg3VwIsUlHHddzMpZHD0MdHMoLsOdaRELc4MWO4JHVU3
+	 13qiM4m6ytbkSl5IkJLcS8ooLmVSEijN5K3HfAbDxfvi7Jj62YM1FjF+2tZfxmVNcLaTV
+	 u0sm2LaFvb4emtte0+9dF9NU922ubFaa9vOyqxE1p6nGtfEyktHbHQh7xa4ft1E+eSJL7
+	 FnE/ZcmLtG0d4KyEcLqF2j2Lfu97EG4Hb/V+XgSRpt6nkz3wfk5hxnKCF46XldfnuOMbz
+	 FWkEUrklqnc39lCMiqFoNB5XRPDrv8/aFhPQcdiTlQr8FrClzS7BQeLMqL9nPHvJZmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.109
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020109.outbound.protection.outlook.com [52.101.191.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0455C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0455C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1184606A32C;
+	Fri,  4 Dec 2026 18:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1184606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qnT2R1x7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1796409534; x=1827945534;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=QAwNlrmdqYrJtX4PaHFqa0ge1h6QcQmSUsuHpLT9W3M=;
-  b=qnT2R1x77Axz8GaQoVTu1z204b9wVVZi46YcnpdvnoQtDyKUN7PcwRC+
-   wLwXuJ1ZpkzkSh26aeksc2t3IfAdFsYltp/EVFCfec1ikV7jB/AtXvVRx
-   0XhBhSgKS+8iW0prRd7mwWxDvVRP+QE4biQGqmOYp6zxnHoJ9MAdnQXYn
-   npC3LGavQh4XCkdeFZyqwcv8upwKGyD0biVECAfBiUArJIQC70HtDuaUE
-   zSzlQDyg4F+M2eKR6vHVBz5KuNOoJuAmAIMZEX5TdZ0TflFaeIBG9HMeE
-   CjwFbJjMoZvLvpMxf5IuibNgMqJbllvHc0Ws3lZHg1vnCH3Hd+8vhKCYh
-   g==;
-X-CSE-ConnectionGUID: yYamNZ7mQ5CXm8Y6kcr8iA==
-X-CSE-MsgGUID: jXxeYbWERvOuTm4keADQcQ==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
-   d="scan'208";a="35779108"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:38:51 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:21282]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.37.107:2525] with esmtp (Farcaster)
- id 8cd3e521-b077-46b9-ad6f-8831b0e93393; Fri, 4 Dec 2026 18:38:51 +0000 (UTC)
-X-Farcaster-Flow-ID: 8cd3e521-b077-46b9-ad6f-8831b0e93393
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 4 Dec 2026 18:38:50 +0000
-Received: from dev-dsk-lshahed-1a-d9c3b839.eu-west-1.amazon.com
- (172.19.123.145) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 4 Dec 2026
- 18:38:49 +0000
-From: Ibrahim Elshahed <lshahed@amazon.de>
-To: Lu Baolu <baolu.lu@linux.intel.com>, David Woodhouse <dwmw2@infradead.org>
-CC: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, Anselm Busse
-	<abusse@amazon.com>
-Subject: [PATCH v2] iommu/vt-d: Validate table addresses in dmar_fault_dump_ptes()
-Date: Fri, 4 Dec 2026 18:38:42 +0000
-Message-ID: <20261204183842.3723-1-lshahed@amazon.de>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=jfSlX1gl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MDH5IoLQPT03r6axGVEf7VuWjbHfFW88uAr2lmYhy5q0oNXalq8cs7F2BoUmP9M7W+7fgi7JCGCdT7nGaZSF6TDdugAfYjuX0oaXUiUSk6/+Qks9ivl3N4kLJqEASmt9/cdAu3yPggzgg5S7l46x3dQidl2cljSvCeoqXapBpcFCOfmdP5OVH9//fgeQhxa1izhEjKzRC3P2XvfpkyISdNwowRoPTPOH8iYIbvEK4g7oTrLVuE76lm786DLQtypoGcQ4qbp0Pt9XWmfdoCCUBIKOQEw6H7YAYY6IZyGv4elToH2Zk1I1fPoNDe87EF7dEgYOZKtezC/Dk2OUd4fK8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+ b=ULP7IOfcs3HkmkiPgNe2m6LyET6OBVEuHJKjajjBlCl2Lwp3ZGhZCOnNkX1pMVlDsvBWtCvImcegLveI12XIoWYF3JHkFlmuDr53L9oIM7mph6K3vsjkAjGrKYAL8i2k92tixvhvxjGmt99Tq9a1gsx0ANrkJuadbqrFjhLZWvsMHLJqoEpLezVtkXnuZmvtXn24Zvv8rqXCZsP6URpm5nlNXAhq5Kx9ZZqDmTfQmrt6gLf6Dczk6BWjrCkGhRfjii41JNvQ3c2+KUcZ5Hl5qIvnlotqOBVV4QwK3m38pZqoJ+rk3dHHc/v7AGuZ+3dWk68xwgFx7LwLH1anaszxcQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JvMO/0NKKhRd5fHuFEcSrYiBVPqUlWJt+80u661oviU=;
+ b=jfSlX1gl/Y3B6vMxvb85U2AQ56nXYkWhn87i/0v2yqkko7+f0fDFYBy1vj3FcF2RP2uB+IWUTq1N4SsLmUGCJ/Rk6yuNCI9QJguFqgYaEfrublcHUZvLmEn5ce6zW2J5g30SHpjpmW23UKgRW5xqbyZ3vDyOpAnD6OFJvCN1T3NID3XWn9ZLfup6mk9QWLA13qBVhFjCFatmYcLW9zT5FOJV5VdL7hMJ8T54Leh0FRlZI8BCOp9d9ESSE/oXwcHXp+OqB7/lL4mbxh2Io44pM2rmxbWaQ4C8AeLutiD4jHCbduOg8mfTOHCRBxEQN5WrSTpJ4LIXt7uKtYM6pOJHbQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT2PPF19CAA2300.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b08::414) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 18:38:40 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:38:40 +0000
+Message-ID: <4ec655f5-d309-4db4-8544-f3600feff80a@efficios.com>
+Date: Fri, 4 Dec 2026 13:38:36 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+ will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+ stable@vger.kernel.org
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+ <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+ <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
+Content-Language: en-US
+In-Reply-To: <3de69426-43c6-4fd0-9f21-d87df7463e2e@efficios.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT1PR01CA0083.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:2d::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,156 +113,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PPF19CAA2300:EE_
+X-MS-Office365-Filtering-Correlation-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|4143699003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	9EHZ6gNdHf+vd/P665QH8y8GDrb9FOS40zLTZ3fLU+S06gMfgH+ZlN6Tm2QP2cTMGGGu1jbmDwd+AdImRSqFBmcQiuPnnShk4DvhxBmV17eSBajrzt5t/9PirrisKvrNOeliegZSQonnKrIH+fTJvE+gju8cX66NpSrmhTnY9fxQijsZt0RzYMzYVmbu4rCRXmdoYWHBSW0MUbVxFn93IuHQnMGTGqdhL2/knM//3xASKh7ecQl4WDtfDDdmKHrUunbuEHDcVKrMX706m70Je6+CqYZv8eyzTRd3hedktzPK3EwLk6paI9ZD5+u1CJrUgCyqBd8NLmYG1CGOs36fmKX6jZFI2q7cXaA/DmTTDdLMW+8TttgMgavQqSaOwE9birqt9KVpmuOkkwFN3Uup0hnigOS/2l1nBvE206emNM/9x/+k5Rx470fKjEKhNyIeDPPkPPe7P8Csj6yysXaJh9mAx37xooO2h6Ik/gKv+D9WcqJ7MmH8S6luBUCxUw0+vndQrPlf8TlEzABF9PPajuEMEqxxNXzaeWUwt7G/lF9WBwA+bEEHbFryhFUC9FWcFUgZoYG3ECpYKEJA19x9uq+H5wlCMsDCoUl2RFNtiYs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T0dST1dMMkNTdW50UTFMUjBTR3FYOXZpeEpRT2RESklKSjUrdTFqRlptamFh?=
+ =?utf-8?B?YjRqc1gwdXgxZkh1WSt5UURyWXF4ZVVqaE45VTE2Vy84YUNTMUhNdk8wODZU?=
+ =?utf-8?B?THJ5ZWRjL1ZVT3lSZU1wMzhrY1ppL2pBMEdoN2lLSkFtT3BLRE9XZ05HWElI?=
+ =?utf-8?B?TFUzcFJjMXF2WWFsd2N0REFzOXQrS1h1MkZ4eC9DN0dqRmRBQnQveU1pMk5m?=
+ =?utf-8?B?SDViOUlqUXZBVkNHTWhuR3FQc0JRY3JoVFdlSnhiaGtKcG9rcGpvMk1UOExS?=
+ =?utf-8?B?aEJYOFlKN1VTMDlnZTJ3aktJZ0d1OHJ3SUFOYVNQdTBUOENmRjNreXAvajlM?=
+ =?utf-8?B?N3lta2s0SVZxY1UzOE9EUVBwU0tIYnpxclNMZHRTNFZIRHVwT1dHQWZ1TlNi?=
+ =?utf-8?B?Q1lmMCtPS09xVFBsNmliSlpidUI1SHhzNWY4cjVkaGthbkhoSXRySkxrMHQr?=
+ =?utf-8?B?aUZaTHY0cEJSb25JOFppUTBCL0E0eHF3UVJFQ3RKMDBsenE3YUpXTTA0akZz?=
+ =?utf-8?B?WUh2VEVvdHM2QXEzazYxdXpJSmpuY2FXdHdqNzNzVzMwUTNtRlZVcVVFZERS?=
+ =?utf-8?B?MWNhK29IRnBPaGs5eFgyRjBFU28wTnl2MGljYjNqdlBrUkZPY2ZHcmlCTnQ5?=
+ =?utf-8?B?WUVkT2gyVzN0MzVwSjRobG5PVjM1VVBGcWMrU1BUS1FVSnNsd2VZWEljTFBu?=
+ =?utf-8?B?V0w0bHJkNU5mdGYyazEySktHRHZWQ3JPMXNyOW56YVpkcklPUzBLSU1qZE1h?=
+ =?utf-8?B?d0pyRjFPVG83V1pxSVBDODU4WXBoeEFsK2VoTld3aWY0TFFKWkUwNXkwM2do?=
+ =?utf-8?B?ZXZGcm5lOGRVMXFsczdVejBqRmVRM2NjKzd1WUhjczJreWNtVjBIeFNtRkFj?=
+ =?utf-8?B?WHRVTEtqSFNSb2ZwTjgweFVpNTNsTUpyUVo2S2c3alR2clErVStLOUdNM2Rx?=
+ =?utf-8?B?STIraFZWMHBLditMeGkydURkazJjV05vY0w2TmNqY2MxZFNtQ2x0bDBBSzFn?=
+ =?utf-8?B?dVM5VSswN004MUhvS0JQMDVRN3VESDFkVkszc1BtZ0JZcnBNRWVURWNkZkZU?=
+ =?utf-8?B?UkY1ZUo0dmU1b1RlaFFzeU83KzM0WGg5Qi9BemlxblU2UUtpald1NTdpYUVq?=
+ =?utf-8?B?SzBFU2dCbzNsVjhzUzhPZTRycnhKUU5aR1VDK3diZERRejR0aVpmSHhUMGNm?=
+ =?utf-8?B?REIwaUJXTE5nOFF5RFliVm91Vm02cC85S2RmZm1XQlFNZlpjUHFYK2xmKzJy?=
+ =?utf-8?B?cnJoZ3llUWowMmQxZHdiMFFpazhLSXcyOEZqY0FlMVdKMFNGSW80MW1Ec0Fv?=
+ =?utf-8?B?VGpKaUNIOG8zdEs0eUlGNURJcllEUTVVOU1ZdUd6algzdWYvbWNUWEpuMEZl?=
+ =?utf-8?B?Q29KVUY3ZlZYeU94OUd0N0llbnRNTlFMdFF1M05mWGlYdFJjN3NyeTllbEJR?=
+ =?utf-8?B?eU5GQ1U1RGgxTnhWazlDVWhublZlRkpLcmJqY3MvNGU4Y2VRdG1pV1ZVNENk?=
+ =?utf-8?B?VkRvZEgxaUh0eVgvaWZweFBDMFFNeWhMZWcrMVJTenNTOXBtSXh2MUVsV2lk?=
+ =?utf-8?B?SnJLL2tENnl3WTJ5NVRBYnYzZDdRM0NDWnBNVnpoNmJXUGh2THJ4NXhJVVIz?=
+ =?utf-8?B?dDRVZ3MybFdnZmx6S2FVVFFNWUJhMlNxQzZuMTFYaGRZNkV1OW5LcS9udGp2?=
+ =?utf-8?B?YXhMcG0zVGxqLzZwcGY1N0ZJaS8wNERHTDZzeDVNbHB4bmtTcFBuSyt3aStS?=
+ =?utf-8?B?YnRNcWwydmlmNXZXWmJRMUVzVXlHbml5eFl4UStibm1tai81YXU4TGpuYlc0?=
+ =?utf-8?B?UWEzV0tMSHdRRWNUckFtWHRWb0c2LzJkeis4cVNCM0VyRStOL0lxc2RJVkFH?=
+ =?utf-8?B?SGVGWkloRUVPazY3aDlWRTVIaHdpbVNtVVRpdUdqVWZxTWhZQ0ZqRmE0cnlk?=
+ =?utf-8?B?enFVdHpyZVRIK285cklHL0JKQ3QvTWQ4ZE5tcFNzUUxFaEt4d2oxY2lUK2c2?=
+ =?utf-8?B?SnpXNWNhN01TaUpPY09aR1dHcDZGSklucHVLOFd4QitFYjJJYkp4T0NBMDlh?=
+ =?utf-8?B?aGxVZWowM0xUZE1MOUYzQ0t2TGMwb2Z2L1pBckQrMUxuaTd5L2dib0g5MnNW?=
+ =?utf-8?B?Mmw0SFlHUXA3OFNXcXVJOWN5WUF5b2pNcndTZ3NuWktOVlpaMElobXVLWGZp?=
+ =?utf-8?B?Z1Jzc2p1WHBZNmJWeklCdTZhY2R6dTdwTjRkR0xsYnB1ZElBbUpHSExXN21z?=
+ =?utf-8?B?T1FNaVRBME0xQTh0UnRTMk40Q3ZRQk11ZTdhZHNDdlJmMnNHcyt0UGtXZ3hq?=
+ =?utf-8?B?dzhkcUlLa2daVjg1MktBTzFkUDNqWnNLbmtSK2FoQlkxTnpQcDRZVjhUSEJP?=
+ =?utf-8?Q?Hxy82t/EoLIqDZtlhEdVO1CtdvybjyGEIBGklJIP3Njtk?=
+X-MS-Exchange-AntiSpam-MessageData-1: b9oZbhn8Oh1uTY5UjGNU80YQu6tLCUqeU+Y=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d933ac9c-ecd2-43f3-4f9f-08df5235d0f3
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:38:40.3349
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3BNYu4Q01pxZ/vKc6UyMpNaPU2abwayt32uQigQmhUW3Gb5AQZn3UkR6PukAIlnYcg686cxF5Qt4vYNXcc9kIVRt3g+8y56GbO4tiorTaKw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PPF19CAA2300
 
-dmar_fault_dump_ptes() walks the root entry, context entry, PASID
-tables and page tables of a device that has just taken a DMA fault.
-It translates each page-table address found in those entries with
-phys_to_virt() and dereferences the result, without checking that the
-address is backed by memory in the direct map. The walk runs from the
-DMAR fault interrupt handler.
+On Fri, Dec 04, 2026 at 01:03:35PM -0500, Mathieu Desnoyers wrote:
+> The fallback itself is safe. The top waiter is blocked, so it cannot
+> exit. The boosted task then runs on the parameters of the top waiter.
+> They are not those of the head of the chain, but they come from a live
+> task.
 
-If an entry is corrupt and points at an address that has no struct
-page, such as one past the end of RAM, phys_to_virt() returns an
-unmapped virtual address and the dump faults in the interrupt handler.
-A recoverable device fault becomes a panic. Pointing a device's
-context entry past the end of RAM and letting the device DMA gives:
+This was incomplete. In a chain, the top waiter is often a boosted
+SCHED_OTHER task, with no deadline parameters of its own. After the
+fallback, replenish_dl_entity() finds no parameters in the donor. It
+gives the owner a deadline of now and no runtime, at every tick. The
+owner then runs ahead of every deadline task on its CPU.
 
-  DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
-  DMAR: Dump dmar0 table entries for IOVA 0x100000
-  DMAR: root entry: 0x0000000100e0e001
-  DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
-  BUG: unable to handle page fault for address: ffff9fb940000000
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  Oops: Oops: 0000 [#1] SMP NOPTI
-  RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
+The same state happens without the fallback. When the donor of a
+blocked, boosted task changes, the owners below it keep the old donor.
+The blocked task keeps prio -1, and its dl.deadline does not change
+while it sleeps. So rt_mutex_adjust_prio_chain() sees no change at
+step [3], and stops before the owners below it.
 
-A struct page alone does not make the address safe either: a reserved
-page inside a RAM section has one but no direct-map entry, and reading
-it faults the same way.
+One CPU. O and M are SCHED_OTHER. A (10ms/100ms) and B (20ms/200ms)
+are SCHED_DEADLINE. L1 and L2 are PI futexes. A takes L1 with a
+timeout:
 
-Reject page-table addresses without a struct page before translating
-them, and read each page-table entry with get_kernel_nofault(), so a
-bad pointer ends the dump with a message instead of a crash. The root,
-context and PASID tables are allocated by the driver and are left as
-they are.
+  O                M                 A                    B
 
-Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
-Co-developed-by: Anselm Busse <abusse@amazon.com>
-Signed-off-by: Anselm Busse <abusse@amazon.com>
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
----
-v1: https://lore.kernel.org/all/20261128121255.66061-1-lshahed@amazon.de/
+  locks L2
+  spins            locks L1
+                   blocks on L2
+                                     blocks on L1
+                                       M, O: donor A
+                                                          blocks on L1
+                                                            top waiter: A
+                                     times out on L1
+                                       M: donor B
+                                       O: still donor A
+                                     exits
+                                     0-lag time:
+                                       parameters cleared
+  replenish_dl_entity(O):
+    A's parameters are 0
+    deadline = now
 
-Changes in v2:
-- Read the page-table entries with get_kernel_nofault(); pfn_valid()
-  alone lets a reserved page that is not in the direct map through.
-- Leave the PASID directory and PASID table lookups as they were.
-- Reword the comment above dmar_fault_table_virt().
-- Drop Cc: stable.
+The "no parameters" branch comes from "sched/deadline: Do not
+replenish a boost from cleared parameters", in the first series. Its
+changelog expects the deboost to come "soon enough". Here no walk
+reaches O before it releases L2.
 
-Tested on iommu/next with a test-only hook that rewrites a device's
-context entry before the device DMAs, in QEMU (q35, intel-iommu, legacy
-mode) and on an Ice Lake bare-metal host. Without the patch a context
-entry pointing past the end of RAM, at the local APIC or at a reserved
-page oopses; with it the dump prints "legacy mode page table address is
-invalid" or "page table at level 4 is not readable" and the kernel does
-not oops.
+I reproduced this on v14, in a VM with one CPU, with proxy execution
+on and off. A third deadline task runs a 3ms job every 50ms, with a
+50ms deadline. From A's 0-lag time until O releases L2, two jobs out
+of three miss their deadline. In the control run, A stays alive after
+its timeout, and no job misses its deadline. A debug printk confirmed
+the donors of M and O, and the refills of O.
 
- drivers/iommu/intel/iommu.c | 44 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 38 insertions(+), 6 deletions(-)
+The walk stops at M upstream too: the series does not change
+rtmutex.c. Upstream, O would read the freed task_struct of A. This is
+from reading: I did not run upstream. This patch fixes that, but its
+changelog is wrong in three places:
+- "for a while": the owner keeps the exited donor until it releases
+  the lock.
+- "The boost is then only less accurate": not when the top waiter has
+  no parameters (see above).
+- "it needs a walk preempted at the right step": the scenario above
+  needs none.
 
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 5a2e705a2f2e..6a0a9dd05ce9 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -552,15 +552,34 @@ static void free_context_table(struct intel_iommu *iommu)
- }
- 
- #ifdef CONFIG_DMAR_DEBUG
-+/*
-+ * A faulting device's page-table entries may hold garbage. Return NULL if
-+ * @addr has no struct page.
-+ */
-+static void *dmar_fault_table_virt(u64 addr)
-+{
-+	if (!pfn_valid(PHYS_PFN(addr)))
-+		return NULL;
-+
-+	return phys_to_virt(addr);
-+}
-+
- static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
- 			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
- {
--	struct dma_pte *pte;
-+	struct dma_pte pte_val, *pte = &pte_val;
- 	int offset;
- 
- 	while (1) {
- 		offset = pfn_level_offset(pfn, level);
--		pte = &parent[offset];
-+		/*
-+		 * A table address with a struct page can still lack a direct-map
-+		 * entry (e.g. a reserved page); read the entry without faulting.
-+		 */
-+		if (get_kernel_nofault(pte_val, &parent[offset])) {
-+			pr_info("page table at level %d is not readable\n", level);
-+			break;
-+		}
- 
- 		pr_info("pte level: %d, pte value: 0x%016llx\n", level, pte->val);
- 
-@@ -572,7 +591,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
- 		if (level == 1 || dma_pte_superpage(pte))
- 			break;
- 
--		parent = phys_to_virt(dma_pte_addr(pte));
-+		parent = dmar_fault_table_virt(dma_pte_addr(pte));
-+		if (!parent) {
-+			pr_info("page table address is invalid at level %d\n",
-+				level - 1);
-+			break;
-+		}
- 		level--;
- 	}
- }
-@@ -621,7 +645,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
- 			return;
- 		}
- 		level = agaw_to_level(ctx_entry->hi & 7);
--		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
-+		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
-+		if (!pgtable) {
-+			pr_info("legacy mode page table address is invalid\n");
-+			return;
-+		}
- 		goto pgtable_walk;
- 	}
- 
-@@ -659,10 +687,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
- 
- 	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
- 		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
--		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
-+		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
- 	} else {
- 		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
--		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
-+		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
-+	}
-+	if (!pgtable) {
-+		pr_info("scalable mode page table address is invalid\n");
-+		return;
- 	}
- 
- pgtable_walk:
+Neither v14 nor dropping the WARN, as planned in my previous mail,
+fixes this.
 
-base-commit: 93425b1e99e00c165b9287575e2e3b43d3ee1282
+Thanks,
+
+Mathieu
+
 -- 
-2.47.3
-
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
