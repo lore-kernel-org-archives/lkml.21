@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409637;
-	b=BiIzsxsrYP8pgnvTKPv/NidSn7FfB/ZAUrnQOTQCh2LWIdjRQ2mn2nk8mKX78vLnhkts
-	 eR0sBQIIeDJDAM/rjCZDeXCvDbHnFLaE8Dz3jX2G+ghbWQMUa+PUy42Bf3eoSO+kGHNKr
-	 ag8Pg7qBHyxxsSbPKx+H5egIisB9uZoAX0OkbbKwz8DEMdfKGH4XJPavrS+TRc5CN1qq5
-	 t07lbrp3S5loO6wkdxywLmVTQYlJ6/lWBYV7Rzj8Ukro05gLSfW8McdL/shuwUbYPBlCX
-	 rkB15YT+m3i31lJwGKQhGTYbtFxUTj8SUPmFQinyRoyGD4cWd6hQNQ96Mh3A/gyhAkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409637;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OAKfNpDRNbXUCxJjwP7a4yyfNRhEXq93kWGUWac8J8c=;
-	b=F9hs027kxNlAKauYacuCTGm4zAFOKYGT/7B700EH0+fKRuO2RrNXN1lcLrffxamgFNuR
-	 2NJ+ydDPsLpeHimwe+6JeUJ9H1rPfYZcVb6m5uWgL77ephTGPKIELBUq5ZYnD5YVUGpMx
-	 VolXck14Z6bDVjsXbD+L8MX6zDyo0F8tVv+QX8Zm5DrOI0nWPDD1TCt4LjsrrCnTD2V5M
-	 ul1lSgAa04OFYHQfbAywETgn4/JOBtNhrPi7Phiuizesb/+7b1uUF1RiO1HmreAXNvFqd
-	 lAUt3NHVxXQwVRcm0YnqBeIEs2OtimOIPmAJ5diPcKnXP6qLwm0UfogQT/zX8Uqsg9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqmFaSWu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6869606A330;
-	Fri,  4 Dec 2026 18:40:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqmFaSWu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796409637;
-	b=bticVrJUBHBHIlRQuwagTvttxlW/6i9YkGE2bKSJ9RWPMv+kIdvQiKhSddQfNNgUWoIm
-	 NNC5i15DLAO34HZkxhXEzmTCNtaaJBOd44vC6FuHmmVfU9PJUH1Fuc0T5lJhzPaRPSHqu
-	 T4yeMDK8fw1JtNZ4H1k00CUAnC2MPK/ey+9CuDwhvTtD6NO/+lPdMAOCotBs7Wivl5Fzr
-	 z19IQ8qEkVpYazkQxZvqUpR7accZkdkb+tM6CE+2qiTkgX+PeSewjRSPyuHk1s1Qg4CJk
-	 Uof3pM4EBPcMfQ/aZNkfH+23ae1uJBF1KvCgX1o9zPaThq1nwgU2IynZwu3u+Ttk6fA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796409637;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OAKfNpDRNbXUCxJjwP7a4yyfNRhEXq93kWGUWac8J8c=;
-	b=aSlasQWANjB2DzDb0IL5zN91SMsix7eF2mZT8Ufk9d3tRKrNGsOEryxEuNThu2oYnH9I
-	 ksWtipbZKTFW09JP5fTnZla1Mi6pTW/PkItnoivIEt9pARaXumSvaOPPMb5/zunf8VupJ
-	 S7sOoSTXDuIZ/SlGmEuR4KeutLVubM5BRqePi3jHT5jJDQERHi3naerahwoCUlXfrx4c1
-	 o4SJIZLVZYgsY3p7lk1AalpFkHfxV99D/OppujsdnWmRCO5uxXMKxrgWIar7bJk7M+ds0
-	 eghKh8O2T0KSwLBO8Ci/50ZFRlomCXtuT/YH4BlHrCdpMbhlHiqOsKGNPUqnveBRDQg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796409654;
+	b=z0p/8U7OA1V8li0ZNg0fc7HQktXUjdzHB5MSzjUAoBB+Kk0NJL8TNx+tEPJ0w6jjX6Ss
+	 zY5DL5LIzS8/zumlDRmehFW5rkMmlTwDO4MRVA/PSrNBbfnAd2wf2HNSO3jqEXx/r2Aaz
+	 suz2FYiSMnDCUCkPNsaF8hPRP9LcHITNqqmfSkqqItVZA1Ua/1EQ/Nze6CPdj81pJkSPm
+	 OoUY9Gq69Ax4J3lzG2sroFmKLRiwIp5Pq8YFUVhoJJ19Rg51soMuocfQj1AYLQQS7iKis
+	 ISrKcejAuKEtm4udGlH/zallT+c6e0frJRF6tyjn/n2zIWksyBLxAu0rClXq2sIy3mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409654;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c54qv+sgtFpouMCKGhSN6q5V0VMH+gyajG5LDcvBiAM=;
+	b=RIysYJfXTk2g6j69UJYDEKKJt1aOIUj3Bmf+Tb9hV773xre4dgxuj1K4qwFp+OvsvxVd
+	 MydKYF0PsDUpcr/B9Udm1XPY2kgLQy7bApyId59a1sxBgkjVCdf7ZRMxB+NyhNYHNGeHW
+	 xd4KVSH6IIE6Q6BZrd+KewImbeIywhV8ERIynAHXKrrX+rSkJEfZJwykSHXO55emVSPAy
+	 GPekoaWvpt3TtqA9Cfx0gbehKQlhTD3UOfQOmQKPFdmdSQvkx2op0OsFDyiSsdfVd8mPU
+	 3fpZROpjI5auKIyPIOuurIo49PLV6aOQp52IoVo1Hy0wCzZqTpks9xr+7xHJRkT9VzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=R5yGnF2a;
+	arc=none smtp.remote-ip=91.218.175.3
+Received: from mta0.migadu.com (out-3.mta0.migadu.com [91.218.175.3])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF4421F00A12;
-	Fri,  4 Dec 2026 18:40:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409637;
-	bh=OAKfNpDRNbXUCxJjwP7a4yyfNRhEXq93kWGUWac8J8c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CqmFaSWueJlbfPYKJmJJGAX2B3ACqUc+uJd5Q6twVfH9z8OtAkKfr8JedTI9Y8LUu
-	 NsoK8WtlBvKGoDEX2V7MVbNS5IjF/3jGQzPYUuPtea5yxdKDM3XyJ8QgZJNiFKvqJW
-	 Q/HOuUL4NLjMyPMUHCDDhCXjEnKBeh1Cf3E2TKOy3GwgPavNs/5RPtL05nAvX8usVK
-	 pV2wrylHGC0H6rsJgDQuOtUCgZzY4pwsERsrvw8NWI5ybaEWdVWPuoBmaRVMhTlycz
-	 QQ6/eY9On/StuPP7AdqrUFcbW1jc5Py2qaNozfqRZl343sSUtv4aHM26A9kJXDIgi3
-	 QZ5jts93Xq3jg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6B0414DC3A;
-	Fri,  4 Dec 2026 18:40:35 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 19:40:35 +0100
-Subject: [PATCH v5 04/13] ntfs: do not consume delalloc reservations when
- filling holes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FA760A3838
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48FA760A3838
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=R5yGnF2a
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6pPKqiY/2ZK8tgC4KM0fyOWstR5pAlhST38kWhgQP4M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409651; v=1; x=1797014451;
+ b=R5yGnF2aUgeh9FZw56bWMZrR3sibUNiY+87PU9S+mWGWYRBQEzPYx29k/QFVCKYNbYn2Q9Pz
+ jaf2n1E8/i49kDv61PKhZZEks66sAYHFvWlhoMy6Efplgvuqk/9428CowB9op7Z+FL2IHa0XVFB
+ pM91d7JPbSIwhysiwzI9bWcU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8ea15043d1e39f9a;
+	Fri, 04 Dec 2026 18:40:51 +0000
+X-Mizu-Trace-ID: 8ea15043d1e39f9a
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 00/12] cgroup: don't hold cgroup_mutex for cgroup.kill and cgroup.freeze
+Date: Fri,  4 Dec 2026 10:40:29 -0800
+Message-ID: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,87 +76,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-ntfs-delalloc-fixes-v5-4-1cd0267df2cd@proton.me>
-References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
-In-Reply-To: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2206;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=VOdT+R589IiPbkCNPimXh8aVfQlflJWTd9p3BMnw9xw=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxhToUbX7f+lHk5uXPJ3E8FXgceLdH96CkSXMLjHXA//
- 6Wol1ZDRykLgxgXg6yYIkvH/xshPiHfPi2L0+qDmcPKBDKEgYtTACby7hAjw+3ZrxL+fLIue1Iv
- ddl/iqD5bsme+hnm1S93XGCV5QpuP8/wV+LmnutplqKzU5xXnzje9mDFn9oTukIcy7/cXmi06qT
- DPn4A
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+cgroup.kill and cgroup.freeze take cgroup_mutex and hold it while they
+walk every task of the subtree. cgroup.kill is how userspace OOM
+killers, service managers and container runtimes stop a workload, often
+when the system is already under pressure. Waiting for cgroup_mutex
+makes the kill as slow as the slowest cgroup operation on the machine.
 
-ntfs_attr_map_cluster() always calls ntfs_cluster_alloc() with
-is_dealloc set, which makes the allocator skip the dirty_clusters check
-and subtract the allocated clusters from vol->dirty_clusters.  That is
-right for writeback converting an LCN_DELALLOC run, whose clusters were
-reserved by the buffered write, but ntfs_attr_map_cluster() also fills
-plain holes for fallocate(), direct I/O and page_mkwrite(), which never
-reserved anything.  Those allocations release reservations that belong
-to dirty data of other files, and can use clusters that are promised to
-that data, so writeback of the delayed data can later run out of space
-although every earlier check succeeded.
+In the Meta fleet:
 
-Reproducer: write 1 MiB to file A without syncing (statfs() free space
-drops by 256 clusters), then fallocate() 1 MiB on file B: free space
-does not drop at all.
+ - Over the last ten days we recorded several hung-task reports of
+   tasks blocked for more than 120 seconds in cgroup_kill_write(),
+   waiting for cgroup_mutex. The writers were systemd, two userspace OOM
+   killers (oomd and systemd-oomd), buck2 (a build system) and our
+   container agent.
 
-Only treat the allocation as consuming a reservation when the run being
-filled is a delalloc run.  Filling a hole now fails with ENOSPC when the
-remaining free clusters are all reserved for delayed data, so a write
-fault into a hole of an mmap()ed file gets SIGBUS in that case, as on
-other filesystems with delayed allocation.
+ - In the reports that named the mutex owner, the owner was a
+   mkdir or rmdir that was itself waiting for kernfs_rwsem to add or
+   remove cgroup files. Two more were a mkdir reclaiming memory while it
+   allocated memcg state.
 
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-Cc: stable@vger.kernel.org
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/attrib.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ - Over four weeks, a D-state sampler saw cgroup.kill writers waiting
+   for cgroup_mutex for up to 61 minutes.
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 3f19fd2ec7..31ee811458 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -5557,8 +5557,14 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
- 		}
- 	}
- 
-+	/*
-+	 * Only a delayed-allocation run holds a reservation in
-+	 * vol->dirty_clusters for the allocator to consume.  Holes filled by
-+	 * fallocate(), direct I/O or page_mkwrite() have none and must leave
-+	 * the reservations of other writers alone.
-+	 */
- 	rlc = ntfs_cluster_alloc(vol, vcn, clu_count, lcn_seek_from, DATA_ZONE,
--			false, true, true);
-+			false, true, lcn == LCN_DELALLOC);
- 	if (IS_ERR(rlc)) {
- 		err = PTR_ERR(rlc);
- 		goto out;
+There is work to shorten the kernfs_rwsem waits, but cgroup.kill doesn't
+need cgroup_mutex in the first place. It needs every task that is in the
+subtree when the kill starts to get SIGKILL, including tasks that fork
+or move while the kill runs. This series keeps that guarantee without
+cgroup_mutex, and moves cgroup.freeze off cgroup_mutex as well. After
+it, these writes don't wait for other cgroup operations (a freeze write
+only waits for other freeze writes), and other cgroup operations don't
+wait for a kill or freeze walk.
 
+Patches 1-6 fix bugs found while auditing these paths and in the
+reviews of v1. They don't depend on the rest and can be taken first.
+Patches 1-5 are tagged for stable; patch 5 needs patch 4.
+
+ 1. A failed migration can make a task walk miss a task that never left
+    the cgroup, for example a cgroup.procs reader.
+ 2. A child forked while cgroup.kill walks its parent's cgroup can
+    survive the kill.
+ 3. cgroup.kill of a cgroup below a threaded cgroup can kill processes
+    that live outside of it.
+ 4. A cgroup with its own tasks and child cgroups reports frozen=1 while
+    part of its subtree still runs, and can stay frozen=1 after a thaw.
+ 5. rmdir of a cgroup whose last task is still exiting breaks the
+    ancestors' frozen counts, so they can stop reporting frozen=1.
+ 6. cgroup_leave_frozen() tests the freeze trap bit without siglock.
+
+Patches 7 and 8 add selftests for bugs 1 and 4. Patch 9 tests cgroup.kill
+in threaded cgroups, which must keep working, and below them (bug 3).
+Patch 10 splits the kernfs active reference handling out of
+cgroup_kn_lock_live(). Patch 11 moves cgroup.kill off cgroup_mutex and
+patch 12 does the same for cgroup.freeze. Both walks rely on patch 1.
+
+Without cgroup_mutex, cgroup.kill (patch 11) keeps its guarantees this
+way:
+
+ - Fork: a child forked while a walk runs is killed, as in patch 2, with
+   counters so that several walks can overlap.
+ - Migration: a task that leaves a cgroup in a subtree being killed is
+   killed when the move commits, so moves out of the tree and inside it
+   can't escape. A task that moves in from outside may or may not be
+   killed; it arrived after the kill started.
+ - CLONE_INTO_CGROUP: a child placed outside the subtree by a parent
+   inside it is killed.
+ - pid namespaces: a task killed by a move or a fork is killed the way
+   the walk would kill it. The walk sends SIGKILL from the writer, so a
+   pid namespace init is spared only if the cgroup.kill writer is inside
+   its pid namespace.
+ - Threaded cgroups: a cgroup can't switch to threaded while it, or a
+   cgroup below it, is being killed. Otherwise a thread from outside
+   could join the tree, and killing that thread would kill its whole
+   process. A cgroup must be empty to switch, and cgroup.kill returns
+   right away for an empty tree. cgroup.kill refuses threaded cgroups and
+   the cgroups below them, as patch 3 does with cgroup_mutex.
+
+Three behaviours change, and patch 11 documents them:
+
+ - A process moved out of a tree while the tree is being killed now gets
+   SIGKILL during the move. Before, the move waited until the kill was
+   done.
+ - A process in the tree that creates a child outside it with
+   CLONE_INTO_CGROUP gets a child that is killed right away. Before, the
+   fork waited until the kill was done, and then failed.
+ - Writing "threaded" to cgroup.type fails with EBUSY while the cgroup,
+   or a cgroup below it, is being killed. Before, it waited until the
+   kill was done. The cgroup has to be empty to switch, so this needs a
+   kill and a switch that run at the same time.
+
+cgroup.freeze (patch 12) gets a mutex of its own for writers. New
+cgroups inherit the freeze state under css_set_lock. The walk sets the
+new state of every cgroup in the tree before it walks the tasks, and
+then walks only the cgroups whose state it changed and that have tasks.
+Each task is set to the state of the cgroup it is in at that moment.
+
+Testing, in an 8 CPU VM with lockdep:
+
+ - reproducers for bugs 1-5: 1, 3, 4 and 5 need no kernel changes, 2
+   needs a sleep added by a debug patch. Bug 6 was found by reading the
+   code. The new selftests in patches 7, 8 and 9 fail without patches 1,
+   4 and 3;
+ - Tejun's reproducers from the review of v1 pass;
+ - race tests that widen each new window with sleeps from the same debug
+   patch, including migrations that fail, pid namespace inits that move
+   or create threads in cgroups the walk has passed, an ancestor that
+   switches to threaded, and cgroups created below a subtree the freeze
+   walk skipped. Each passes, and fails with its protection turned off;
+ - a random stress test (freeze, kill, migrations that succeed and fail,
+   fork, clone3, pid namespace inits, mkdir and rmdir), followed by
+   checks that the tree freezes and empties;
+ - the test_freezer, test_kill and test_core selftests;
+ - KCSAN in strict mode, with no reports in the changed code.
+
+Changes since v2, from the reviews by Sashiko and Andrew Morton, and
+Andrew's testing of v2 on a 64-CPU guest:
+ - New patch 3 (Sashiko, Andrew): cgroup.kill below a threaded cgroup
+   could kill processes that live outside of it. Mainline has this too,
+   so it is a separate fix for stable, with a selftest in patch 9.
+ - Patch 11 (Sashiko, Andrew): a switch to threaded also fails with
+   EBUSY while a cgroup below it is being killed.
+ - Patch 11 (Sashiko): the fork path decides whether its SIGKILL is
+   forced the way the walk does, by the cgroup.kill writer.
+ - Patch 12 (Andrew): the task pass skips branches without tasks, and
+   the state pass updates their frozen state. With 1,024 empty children,
+   a freeze or thaw write takes a median of 183 us, against 416 us in v2
+   and 273 us before the series.
+ - Patch 12 (Sashiko): the task pass walks only the cgroups whose state
+   the state pass changed.
+ - Patch 8 (Sashiko, Andrew): check cg_name() results before using them.
+ - Patch 1: Sashiko reported the failed migration bug on v1 as well.
+ - Rebased on cgroup/for-next 7e16ab5a117a.
+
+Changes since v1, from Tejun's review (patch numbers as in v3):
+ - New patch 1: a failed migration could make the kill and freeze walks
+   skip a task. The bug is in css_task_iter and mainline has it since
+   5ee01f1a7343, so it is a separate fix for stable, with a selftest
+   (patch 7).
+ - Patch 11: a task that leaves a tree being killed is killed the way
+   the walk would kill it, so the cgroup.kill writer's pid namespace
+   decides whether a pid namespace init dies.
+ - Patch 11: cgroup.kill returns 0 right away for an empty tree, and
+   CGRP_THREADED is set only when a switch to threaded succeeds, so a
+   switch that fails can't make cgroup.kill fail with EOPNOTSUPP.
+ - Patch 11: document the CLONE_INTO_CGROUP case.
+ - Patch 12: set the state of the whole tree before walking the tasks,
+   so a frozen task moved ahead of the walk doesn't run again.
+ - Patch 5: the stable tag names patch 4.
+
+v2: https://lore.kernel.org/r/20261130173425.4117363-1-shakeel.butt@linux.dev
+v1: https://lore.kernel.org/r/20261129183524.1052436-1-shakeel.butt@linux.dev
+
+Shakeel Butt (12):
+  cgroup: don't lose a task in css_task_iter when a migration fails
+  cgroup: kill a child forked while cgroup.kill runs
+  cgroup: refuse cgroup.kill below a threaded cgroup
+  cgroup/freezer: check own tasks and descendants for the frozen state
+  cgroup/freezer: don't update the frozen state of removed cgroups
+  cgroup/freezer: test the freeze trap bit under siglock
+  selftests/cgroup: test cgroup.procs reads across a failed migration
+  selftests/cgroup: test the frozen state of a cgroup with tasks and
+    children
+  selftests/cgroup: test cgroup.kill in and below a threaded cgroup
+  cgroup: factor out cgroup_kn_break_active() and
+    cgroup_kn_unbreak_active()
+  cgroup: don't hold cgroup_mutex for cgroup.kill
+  cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+
+ Documentation/admin-guide/cgroup-v2.rst       |  17 +-
+ include/linux/cgroup-defs.h                   |  30 +-
+ include/linux/cgroup.h                        |   4 +-
+ include/linux/sched/task.h                    |   1 +
+ kernel/cgroup/cgroup.c                        | 500 +++++++++++++++---
+ kernel/cgroup/freezer.c                       | 249 ++++++---
+ tools/testing/selftests/cgroup/test_core.c    | 154 ++++++
+ tools/testing/selftests/cgroup/test_freezer.c | 108 ++++
+ tools/testing/selftests/cgroup/test_kill.c    | 127 +++++
+ 9 files changed, 1023 insertions(+), 167 deletions(-)
+
+
+base-commit: 7e16ab5a117a40032257a6bdd8e47e9cdacf4dca
 -- 
-2.56.1
-
+2.53.1-Meta
 
