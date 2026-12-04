@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.29
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796358343;
-	b=YYy32dNhFtd3x0Iusx8+SpcEBAlJKIvG+stkN8IBmyJHVJcAmrluMrzCVXHeR8NAn9H8
-	 ybOTRMJBeMoAUmCHIcsiFvLOd95MaDxMQ3ySyn0indTQP0XieN4Xbz4x9g0G4L87eRFpZ
-	 NllU2bFwVcnS1QSbV1tYnK6S623qARXi0GWL3SM+QcuUOFiWdN0Dq7yFf8TdMM4A1IlLx
-	 a86iNtdlv/lsfWhNPqydFE24hJLnLw7qXHRgteJWrWUZUKCVBmMGtgdlz84LI66DtA7+O
-	 BjehpJ9CaX6BUmqn9B7MDYIx1XAVUXm3122c/Nca8wWHFnilG5bFZ02YWbkhdWFp7yw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358343;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oa8sw2FyZaGqEudl881w6XkVwDTsRotaHLQZbiuoXMI=;
-	b=bCmXNEwJ4lw6msCjtEZ1DfR1wlLdEX+h0KTBNpnUrSkPApkHdNC6mViDn6i5LgnKC2k9
-	 eY3Uti5DZGdbuiPPz+ZBJO3QGBacWDt2qvu1qZeYtwt5QNEewKMQrc9fU9vMWmEXkM2w+
-	 wEWr2ZIBGMEG72dJJxPjFo++wE4gxpn/TZQPfiP/hXHgNkjyjskUT+PvQai2CEyezvCkq
-	 EtCgU92Jqj5Su6xmCNuenUg4KFBQmhhwyUDaKZn8I38ZKClSAcWpFzjstmEexiKSszqxo
-	 LPDD2mTHWcOR2o2cYkMxB2G56ywV9eobJxCcqYpqz512gczvhGyD+WnBMcRAd1U1Y7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LSru+4bA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.29
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010029.outbound.protection.outlook.com [52.101.46.29])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796358432;
+	b=s/5Ncio1PfpLbyG27WQInFtxT+eznouOUT5WYHUxSjb7L2CUxJg/oyCNJKUZcAW2wKJG
+	 D2yTaf0CzfS2MBbUT0ERMPBkXOF9FWoQ/LVS7M2nD94a0LQwbA3M+HJcyF4KOgwpKf+mY
+	 zQYhBzV6l9NK/xXb/lgrVyd6sqjyHeHicB9RWSjjhuHlGu8k2dRUyNO0DT+chTXjLtFbx
+	 X7+Jjq86TxnlUnAp4A1oR4RnTsdZYqK9OW/wMgyAGZcZ1s+0VAOfemFQGu7/gnK032wY0
+	 gkLgpVHeIMe2DSX5UhzA9KPCy8RRqtEc2epvazoDefn8mRxFEYqz/3CXzcXR9Ct7iCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358432;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nKjKBi9USecokVP3Y27pgKYSvXSoLivB5gEpSVqhIFI=;
+	b=zsH/yiPBdACbbzvt3ZESWlK12nZdPczVx8ryvWZ2BPZaGrmNGfwQ7q14wzFpW78nSn6T
+	 CDqteDNlDjomuADM3Gk0oOoPiNu3rmPe33Cneezs4zr1jMcdTmO00adUkC0kUej3wF1j0
+	 q/ddiHRQeB6ItzE3rIY0oCMf/zsqyeTrZ6D2DAmSlGubt4yzp3WRkyj4h2+yctz5QihWK
+	 KebMZVKjD9GWJ4TcO/zPCTeSWOVxPvwKJVRwA7aBw99LXTVziRrkl2KHypZgaf5jZbgBC
+	 pa3tEseS0p1JstAm1FawCBRQP8qirH3ThXFNZLfFvi9F0wbpjRmG++QlgJ32rsoGIjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQN3JOJY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BB6606A322;
-	Fri,  4 Dec 2026 04:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BB6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951A7606A32C;
+	Fri,  4 Dec 2026 04:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LSru+4bA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LC7fG0a727Q3bE+tsLTqELJTKwL9kehHvSxb+3jjkTexXqSyYP7JwEypaxXqB/5krViodj70QfwfVgTBLYGL+bGPK9S2vrx0OAEsG/frGuqtji48wJ3qlTAXpHMw4G7LsVo+9aNMkURhTXium5aBBA6DR7TCQ1Nr5HO4q6qEwvLOrs3iQN/ZVx2DbGyKWOnKMgMKk14wfny9Dzsl3v5tSmpjXF3kDiFMQqwB27NKAmwnaeSg4eLPQbL1wxMi5ckz3pvwTrEGkWfwFZjXKea2ujrCChx8URyWSDfPBoyEI5y0v5K8QMbFh8TTcGj/esMh/4Cba6bwf9NE0bcgqSY1Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oa8sw2FyZaGqEudl881w6XkVwDTsRotaHLQZbiuoXMI=;
- b=H2SK2b773mKxIRHooVfccl4GbdZhqEUTg4bz6/Ek3GPYOBDvdsq9l80zmL2yhDu9rkjeBpok+55Qxfi4qZ3410NmX9gGx2Zxl4bdvg8BcA1Q1rONEiTXNkiLj8K19zFAuj8tFTJKjvTT+elUTRmxyIqMlAxcgxzLCQ7WQAplM2uWVQ4M+NT8K+trZbJZtG50cgZ0EwV1PGZECCXH7dtqmJ9nkP4Et1OnEnMgNug5sBZ9QpDPSR95NLQ41aJGJOmIKj4TyH6tXAqkhGvwKIBHoaZPiyJskuevoeHqclmYUvb8xG8ecZaXCXGo2wfG6HZmtZkXrBfl7OHKOfz9PtRIZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oa8sw2FyZaGqEudl881w6XkVwDTsRotaHLQZbiuoXMI=;
- b=LSru+4bAYsfpcmm5ycCVdgQ0qEvQ6xYwT+4+z3OFN4TUwbuRwO6dmJ0FUSoNB21YOEKnBT6yJz4QpNqgmyHgv0kToYoeLPBaoZJOnNQ5V1o/O16fyrYOxzxEc4pAuEFM9eVmDeB7kMFAUkEYSS65wnzaUBW+4Sljip2YQAKHNpI5+m7WKZ1SgUXmJNFCDpOQLNvPgQuURG0mLK+eLp3B9Pz41M/CR3Lyy6NuqECTM8qXdhFBwnINJ1LGp2a9n4qjbl+UWHZqOQY0Mkh2EM1EEt0cxzGVnYhO3Q9c9YsHzzZagrEmdAsg2/L/0lLitLxC/hg7rh8dgHJ+PZw8xWUUVQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SA3PR12MB307772.namprd12.prod.outlook.com (2603:10b6:806:516::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 04:23:37 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 04:23:37 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 13:23:34 +0900
-Message-Id: <DNBNUB0DCGQQ.3TIV6P4R1NEK0@nvidia.com>
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 01/15] gpu: nova-core: gsp: nvkv: add const constructor
- for Key
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
- <20261203-b4-r000-switch-v1-1-b1463ec6dae2@nvidia.com>
-In-Reply-To: <20261203-b4-r000-switch-v1-1-b1463ec6dae2@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0213.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c5::19) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQN3JOJY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CEA1F00897;
+	Fri,  4 Dec 2026 04:27:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796358432;
+	bh=nKjKBi9USecokVP3Y27pgKYSvXSoLivB5gEpSVqhIFI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KQN3JOJYcTbLkqAV3DZoyJfXOSe+X2WtdwzI+eKDfs7OqcB41LogrLi3bTGZeQjpC
+	 5sxvWa5m+hHoO4ulep9lAvZSDBY7FsyEA9Fq1pFdpnxorUFm/B9qXivcaz+JM7RVks
+	 xwpD3SXR4BhjGFId6ta2hyCCxtC2PsKn0tJ4kh373gs62CMpar8utIpBT3BZw5ck+v
+	 KL2LUstNOr6QFO3gzgGbW90S3WA3W13tBKnO9HgBq6FjWsYS9C7zf1NyhDKpGYG5lo
+	 8bGinFQB+H7LhcOf5JOmAIlFcfU9bZyD/4Ompjs9H/7++gLEuXVwm2LkOM0+2VscK8
+	 gOXAqH/KFo0DQ==
+Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
+ router selection
+From: netdev-bot+sashiko@kernel.org
+To: florian.fainelli@broadcom.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
+ dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
+ jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bcm-kernel-feedback-list@broadcom.com
+Date: Fri, 04 Dec 2026 04:27:10 +0000
+Message-ID: <179635843084.3146.1303610985327893701@kernel.org>
+In-Reply-To: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,115 +66,424 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SA3PR12MB307772:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8643fb8d-3642-474f-d304-08df51be5dcd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|7416014|376014|23010399003|366016|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	LUvcrEfPpY3+yZrOZ+tlneiE+Y7jyZTRU0g0/wDmCy1RemV5XXjrFCRQx/RDUdgsDcWbPAPmawxEfqqyAfU5MvLzImuMRADH8eDZ/ktQ9PKHtiU4dqkxLWK9XkgVTscbVPj+Apc7b0ibfr6DN2KppHWvcjiMCAuVUXezV9ZDJJH/6kUq1ihNdJulIw/lL5C/dxvfABqSKgbNiaSEcz8Gp9w3jDspGaO+62mhrm/gABo1mE/TM4jW62HUX9AiFKHzcWaatHz77+SGrfvgAEhQg9tEg/81tj5un36kURMXvnCrs5BWhUezm82b+47sGrB+x2F0cle9wHrhjEd8CM6KJJKrGe1hQKG1Dxa6+fq93bZLf2cie7WzsI+zpFzl1Ya6y9XVxwqj30ewJvoZezWks69R2uiWymAiZ4SG72zuaMY/Zx7i+mh22wXv/IhMsglTo5AOInJBrnImPID/MwhxLMKc+MSfo+n/zwnMatx+ZpL7WXaWpjKXV91UN59yQ3DIudw3ag0c+c/pqj+2KmxJaMWU8BqRP0qQauSxQP5uu9c3Q7xi6PB07bUQFNEOG+CTpmMzljyAABVAZnTgyImhueJBxiKkJO3OM/V1yYhKnndEjtr/fNUKA8bmcmRsrZyzm5EFCxHR60ttCX8o5DarYsVg3soCLRQnuNOpyBbGv2uhJdzP88snZtg/5NqDJJNj1hBSpgk+EvHZLBcYO4NokA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MFJldzFuS3ZFUzU3ZGNsWmpCUEt3WEtRT1lIeHZmak81L2tOWTdrTXNhQkJq?=
- =?utf-8?B?bVk5YTBCMDNGV3JreHVpVDIvMDNON0dUby91b05KSkdrK0N2Q3l3RmJHdG1o?=
- =?utf-8?B?cW1iSldleFhrdWhmbExIM24rTHFzN2sxUFNjdFZIaGNsMTVmUWJLQ29KYzRY?=
- =?utf-8?B?ZFFyS0VqWmdXY21XMkRBV3VaYWw5ei9TY2FSZGNYZjRXUVdqTVlXY3BRUGNq?=
- =?utf-8?B?S2lkazR6YTdhM2FSUEx4QWJlUWJvak9IWXkxTkRrWXBjRnlOUjl4ME1LMytX?=
- =?utf-8?B?N01zSWV6U2E0djZJd21teXlNR2hKYzlYSjY5d01uYVNyVjIzSTgxM1BjZk5Y?=
- =?utf-8?B?SlgwS3ovYTVrcG8yRXdNamNTNFIxaTdleU1QQ2JvMk5vTnNDdlM5d0lRYWZ2?=
- =?utf-8?B?MUlpOEFVU3VnejJJUFh4K0NlbjE3SWx1ODFGc1VpQ2ZKR2RoeDZEUkh3VmJs?=
- =?utf-8?B?R1hWZHFDL05Qckd0WTZCT1dtY3IzQkhNUGpJL0NLYUx2ZktVVWcyRVhtUTVZ?=
- =?utf-8?B?WnIzN0xPcWRvRXFudGhsRmVtSGxkR1RsWnV5ZHdDVGFXbW9PM0o1OGlQUEJR?=
- =?utf-8?B?TGVtUVFMaGJZdy9XQ0xXVTJQSTQ1b0lReWpTR1NXVFdySWNoUDA2TkFsRytu?=
- =?utf-8?B?ait5Yk9aWnhBckJCeWwvc01veGF3L05UTXZIK0xRTG9LVEZMVlo4cmE2WTVQ?=
- =?utf-8?B?UDEvTGZ6aUtnZXdTUndDTFM4cmptV1kwVDJzN3JyaFQ3WnhENG1zME4venZU?=
- =?utf-8?B?YThDMFE3UUVtYmJJU0g1OC83M1dHMXdDQXRLSEpMZExodURaRjVkQ1RZeFRz?=
- =?utf-8?B?NUNRV0p6TXBMdkMvNVZxb0FsNWttK0ZPRUtWWVNzTTVvRFhmdUQyYmNWRUlR?=
- =?utf-8?B?a2lmMmFXaDNNdkxkSktRNVB4aTdWTmhERjBqbUV6SXVqR3lxeVk0SEtsand4?=
- =?utf-8?B?RkpERjdZMVd1RHk3b0dkay95azIybmd2SURVTk9BeWJmN25hQVlBZ1U2OUI4?=
- =?utf-8?B?dHRtSGxHUXB2Ynpyb2lOZkNzeTkxNmlzWWp4Ly8zTGU1cjg1N0xDelJQU1hv?=
- =?utf-8?B?RnNYSVVjMzM4UVlyekFDSElJWFpwVzBTU3JKWi9EVmNOb3lGZWU1SkhZWC9D?=
- =?utf-8?B?ZkhXVVl2WkJ6M09NR2JOS3F3bllmMXl0a21PVThiZG0xZHdUblJYdy93Rjdi?=
- =?utf-8?B?eXNqTi9hWGdUdTlxSEJUUE5jL1NWdUxzYVdIeU0yeUxld1MwU3RlR3ZhSFBr?=
- =?utf-8?B?SW1aMUNYbVZJN0RnVnZ3bGYrMWdzM0QzL1lYeHV2ZDA1Z0hNRzluTy9oSURC?=
- =?utf-8?B?YXdjY05TOXBIbWNTajZJek9TTzlkR2NEak8yaDN3K1Zqc3BuVkZpN0hYSXY0?=
- =?utf-8?B?cGhyQVUyTjl0Nit6TW5yRk13RWxKekV1cUhHWnNSZFVWZG5ZWTcvWE9qWHdD?=
- =?utf-8?B?M1NoVEVTRy8vb1pxMk5EVzU0ZEx0Nmw3dmovN3M1QlZFLy8xS2NLZUd4cXhC?=
- =?utf-8?B?MHFUMVB4WlhTOWlZOEovdDV6NFczNThaUW5vL3BoK3gyNVVXS2pVbXh4QWtH?=
- =?utf-8?B?Z2QyRjA5dnhzaGhtUS94N2J2MTZBSjBId2w5Vk1wRkgwKysrbk95V0dlUlhE?=
- =?utf-8?B?Z0xEbUt3aWE0Tk5SNEE4OGk1bTVheHlMNDdVV05BY2l1d3hRMUk3TmZUY0F4?=
- =?utf-8?B?Nm91NmRaZlIvRWpEUzdOY293dlhaZitML0hhMnFSVHlGTTR3SWRwUlFlSUxY?=
- =?utf-8?B?TUZUeVdiNkt1WmNSWnczdGpUdXRlKysvL05pTWhybE1tVnJyL2tUb2M2R3o5?=
- =?utf-8?B?K2ZjYVQrdmliVmIvNU8wSGtrSUdHWnVSc2JqMmF3QmNkcHJKM0hDYld6OVVw?=
- =?utf-8?B?eVBsR3NyRWRnQ1J2aDlkRUtiNFJVbVNzLytqSVhkbjdLcWlvL2NpUGRVRCtt?=
- =?utf-8?B?NStsOWtGL0xaQjc4QUplNzU3OWZTVVhPQ2EvL013bFNPdW81UjNGdXVwZzR2?=
- =?utf-8?B?N3ErRVh0cVFwVGFjSUFxWUVpcFZ1WnBaWisyME5ETTdtNG04emhjVFhnQXhr?=
- =?utf-8?B?RmdXZDlKUEJMeTJjUjg4R21pSHREc1I0WTRSYUExZGY4aW1PcTNSeGlnTmVu?=
- =?utf-8?B?c012U0JNelc2SFh0bkxWTFc1UTlrZmhqY1Q1V0p5TjRIaDFENEEvQ2l0SDRw?=
- =?utf-8?B?bWtabTFhMmxBdy9oNnRDSGJsckVaYk5LdEcrZEZxR3BTQVF2RXB5bjNicCtV?=
- =?utf-8?B?WjZ6UGdpQXBha3pZejYwZUVIYXJiZWJYNnV5S0JqczJnNVV3eitWeGM1R01S?=
- =?utf-8?B?aEo5eklNVGxaY0g4UW1BV3JLRWdSOFZvVXBiaFltTThmY3h2TUJ0SWFpaXpt?=
- =?utf-8?Q?lKBJOzLOpEGSes0G/uIFsrFEOhf+94c9aiBqOQjwYIz2q?=
-X-MS-Exchange-AntiSpam-MessageData-1: 0/bKi6QjZQFw4g==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8643fb8d-3642-474f-d304-08df51be5dcd
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:23:37.1052
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MIlSVVSTN1kJtZHnTZ5HlPJymvvULUfNz3XG5cyyQYOZlBK5ehDlt3oW6mKfkTpxrrsOUD8NWXPLWhxYxFdwwQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB307772
 
-On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
-> It is useful to be able to build keys as constants, which the `From`
-> implementation does not allow. Add a const `new` constructor and use it
-> where relevant.
->
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/nvkv.rs | 9 +++++++--
->  1 file changed, 7 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gs=
-p/nvkv.rs
-> index f81a9e60d89c..20015b5b0509 100644
-> --- a/drivers/gpu/nova-core/gsp/nvkv.rs
-> +++ b/drivers/gpu/nova-core/gsp/nvkv.rs
-> @@ -50,17 +50,22 @@ impl<T, const KEY_ID: KeyId, As> Key<T, KEY_ID, As> {
->      /// The maximum size in bytes we allow to materialize on the stack w=
-hile
->      /// encoding or decoding a [`Key`]. This is checked at compile time.
->      const MAX_STACK_SIZE: usize =3D 32;
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 4 · Low: 5
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message, the block comment over
+  rt6_strict_router_select() and the sysctl documentation all say strict…
+- [Medium] The commit message says that with probing suppressed,
+  "unreachable routers are recovered through round-robin and traffic-…
+- [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
+  (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
+- [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
+  VALID) is only added in rt6_score_route() for routes with a gateway…
+- [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
+  routers with no Neighbor Cache entry in the same "unknown or suspect"…
+- [Low] The in-tree documentation and code comment describe value 0 as
+  "upstream default router selection" (Documentation/networking/ip-…
+- [Low] The sysctl is documented as "strict default router selection" for
+  a CPE learning default routers from RAs on its WAN, but the code is…
+- [Low] The block comment above rt6_strict_router_select() says that
+  ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
+- [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
+  times during a single route lookup: once in ip6_pol_route() to decide…
+
+--
+
+net: ipv6: add strict RFC 4861 6.3.6 default router selection
+
+This adds a per-netns sysctl, net.ipv6.route.strict_router_selection.
+When set, reachability-based router selection also applies with forwarding
+enabled, and rt6_score_route() ranks candidates by neighbour state above
+the device and RFC 4191 preference scores. In that mode rt6_probe() also
+skips RFC 4191 router reachability probing.
+
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..0ea2d7818ea29 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -2586,6 +2586,35 @@ skip_notify_on_dev_down - BOOLEAN
+>  
+>  	Default: 0 (disabled)
+>  
+> +route/strict_router_selection - BOOLEAN
+> +	Apply strict default router selection as described in RFC 4861
+> +	section 6.3.6.
 > +
-> +    /// Create a new [`Key`] from `value`.
-> +    pub(crate) const fn new(value: T) -> Self {
-> +        Self(value, PhantomData)
-> +    }
->  }
-> =20
->  impl<T, const KEY_ID: KeyId, As> From<T> for Key<T, KEY_ID, As> {
->      fn from(value: T) -> Self {
-> -        Self(value, PhantomData)
-> +        Self::new(value)
->      }
->  }
-> =20
->  impl<'a, T, const KEY_ID: KeyId, As, const N: usize> From<&'a [T; N]> fo=
-r Key<&'a [T], KEY_ID, As> {
->      fn from(value: &'a [T; N]) -> Self {
-> -        Self(&value[..], PhantomData)
-> +        Self::new(&value[..])
->      }
->  }
-> =20
+> +	By default, neighbour reachability is only taken into account
+> +	when IPv6 forwarding is disabled, and a router with no neighbour
+> +	entry is considered reachable when CONFIG_IPV6_ROUTER_PREF is
+> +	enabled. When enabled, reachability is also considered when
+> +	forwarding is enabled, for example on a CPE that learns its
+> +	default routers from Router Advertisements on the WAN.
+> +
+> +	Candidate routers are ranked by neighbour state first: routers
+> +	with a valid neighbour entry come first, then routers whose
+> +	address resolution is in progress, which stay selected until
+> +	resolution completes or fails. The device match and the RFC 4191
+> +	router preference (CONFIG_IPV6_ROUTER_PREF) only break ties
+> +	between routers of equal reachability. If no router is known to
+> +	be reachable, routers are selected in round-robin.
 
-optional nit: Also switch the Default impl over?
+[Severity: Low]
+Is the scope described here accurate? The text only mentions default router
+selection. Once the sysctl is set, though, ip6_pol_route() sets
+RT6_LOOKUP_F_REACHABLE for every lookup in the netns, including forwarded
+traffic.
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+The strict branch in rt6_score_route() only checks this:
+
+	if ((strict & RT6_LOOKUP_F_REACHABLE) &&
+	    !(fib6_flags & RTF_NONEXTHOP) && nh->fib_nh_gw_family) {
+
+There is no RTF_DEFAULT or RTF_ADDRCONF check. Static gateway routes of any
+prefix length are ranked by neighbour state too, including static ECMP
+siblings, and probing is suppressed for them.
+
+The last sentence also seems to conflict with the INCOMPLETE handling. A
+NUD_INCOMPLETE router is not known to be reachable, but it gets
+RT6_STRICT_RANK_PROBING (0x100). find_match() then leaves do_rr false, so
+no round-robin happens while such a router exists.
+
+Could the documentation cover both of these points?
+
+> +
+> +	RFC 4191 section 6.2.3 router reachability probing is not
+> +	performed when enabled.
+> +
+> +	Possible values:
+> +
+> +	- 0 (disabled) - upstream default router selection
+
+[Severity: Low]
+This isn't a bug, but once this is merged the documentation is itself
+upstream, so "upstream default router selection" no longer says what value
+0 does. The block comment above rt6_strict_router_select() uses the same
+wording ("default 0 = upstream behaviour, bit-for-bit").
+
+Could both describe the behaviour directly? For example: reachability is
+only considered when forwarding is disabled, and with
+CONFIG_IPV6_ROUTER_PREF, routers without a neighbour entry are assumed
+reachable.
+
+[ ... ]
+
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index df843178e5ecc..d1795e91602e6 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -653,6 +653,61 @@ static void rt6_device_match(struct net *net, struct fib6_result *res,
+>  	res->nh = nh;
+>  }
+>  
+> +/* Strict RFC 4861 6.3.6 default router selection, runtime-controlled
+> + * via net.ipv6.route.strict_router_selection (default 0 = upstream
+> + * behaviour, bit-for-bit).  When enabled:
+> + *  - reachability-based selection also applies with forwarding on
+> + *    (a CPE learns default routers from RAs on its WAN and must
+> + *    behave like a host there): see ip6_pol_route(),
+> + *  - candidate routers are ranked strictly by neighbour state in
+> + *    rt6_strict_reach_rank(), replacing the rt6_check_neigh() verdict
+> + *    entirely; the rank sits above the device score (bit 1) and the
+> + *    RFC 4191 preference score (bits 2+), so preference only breaks
+> + *    ties between equally reachable routers (RFC 4191 sec 3).  The
+
+[Severity: Medium]
+Does this ordering actually follow RFC 4191? The commit message makes the
+same claim ("so preference only breaks ties between equally reachable
+routers as RFC 4191 section 3 requires"). It also lists this as a defect:
+
+  with CONFIG_IPV6_ROUTER_PREF enabled, a missing or unresolved
+  neighbor entry is scored as reachable
+
+That scoring was added deliberately by commit 3630d40067a2 ("ipv6:
+rt6_check_neigh should successfully verify neigh if no NUD information are
+available"). That commit quotes RFC 4191:
+
+  "If the host has no information about the router's reachability, then
+  the host assumes the router is reachable."
+
+Strict mode does the opposite. For a missing, NUD_NONE or NUD_FAILED
+neighbour, rt6_strict_reach_rank() returns RT6_STRICT_RANK_UNREACH.
+rt6_score_route() turns that into RT6_NUD_FAIL_DO_RR, and find_match()
+scores it 0. That is below any VALID router (0x200), whatever the
+preference.
+
+As a result, a high-preference router the host knows nothing about loses
+to a low-preference router with a VALID entry. Under RFC 4191 the
+high-preference router would win. rt6_probe() also drops RFC 4191 router
+probing in this mode.
+
+Would it be more accurate for the commit message, this comment and
+ip-sysctl.rst to describe this mode as RFC 4861 host behaviour with the
+RFC 4191 changes turned off?
+
+> + *    reachability ordering itself does not depend on
+> + *    CONFIG_IPV6_ROUTER_PREF:
+> + *      NUD_VALID       known/probably reachable  -> highest rank
+> + *      NUD_INCOMPLETE  resolution in progress    -> middle rank; the
+> + *                      router stays selected while its solicitations
+> + *                      are in flight, so unrelated lookups cannot
+> + *                      rotate away and spread NS across routers,
+
+[Severity: Low]
+Does this guarantee hold when lookups run concurrently? The rank only takes
+effect once a neighbour entry exists and is NUD_INCOMPLETE. That entry is
+created later, in the output path:
+
+  ip6_finish_output2()->__neigh_create()->__neigh_event_send()
+
+Nothing orders that against the rr_ptr rotation in rt6_select(). For
+example, with three routers R1, R2 and R3 and no neighbour entries yet:
+
+CPU0
+rt6_select()
+   R1 scores DO_RR, R1 selected, rr_ptr rotated to R2
+
+CPU1, before CPU0's packet creates R1's neighbour
+rt6_select()
+   R1 and R2 still score DO_RR, R2 selected, rr_ptr rotated to R3
+
+CPU2
+rt6_select()
+   R3 selected
+
+All three routers are then solicited at once. tb6_lock only serialises the
+rr_ptr store.
+
+There is also a short window where a new neighbour is NUD_NONE (rank 0)
+before __neigh_event_send() moves it to NUD_INCOMPLETE.
+
+The outcome is harmless, because the first router to become VALID wins.
+Could the comment be reworded so it does not claim a guarantee?
+
+[ ... ]
+
+> +static int rt6_strict_reach_rank(const struct fib6_nh *fib6_nh)
+> +{
+> +	struct neighbour *neigh;
+> +	int rank = RT6_STRICT_RANK_UNREACH;
+> +
+> +	rcu_read_lock();
+> +	neigh = __ipv6_neigh_lookup_noref(fib6_nh->fib_nh_dev,
+> +					  &fib6_nh->fib_nh_gw6);
+> +	if (neigh) {
+> +		u8 nud_state = READ_ONCE(neigh->nud_state);
+> +
+> +		if (nud_state & NUD_VALID)
+> +			rank = RT6_STRICT_RANK_VALID;
+> +		else if (nud_state & NUD_INCOMPLETE)
+> +			rank = RT6_STRICT_RANK_PROBING;
+
+[Severity: Low]
+This isn't a bug, but it departs from the RFC the mode is named after. RFC
+4861 6.3.6 rule 1 puts routers in INCOMPLETE state and routers with no
+Neighbor Cache entry in the same "unknown or suspect" class. Rule 2 then
+requires round-robin among them.
+
+Here NUD_INCOMPLETE gets its own middle rank, above no-entry, NUD_NONE and
+NUD_FAILED. While any router is INCOMPLETE, find_match() picks it, do_rr
+stays false, and rt6_select() never advances rr_ptr.
+
+The code comment and ip-sysctl.rst present this as a deliberate choice. The
+subject, the commit message and the sysctl name still call it "strict RFC
+4861 section 6.3.6" selection.
+
+Could the commit message mention this departure from rules 1 and 2?
+
+[ ... ]
+
+> @@ -693,6 +748,12 @@ static void rt6_probe(struct fib6_nh *fib6_nh)
+>  	if (!fib6_nh->fib_nh_gw_family)
+>  		return;
+>  
+> +	/* See rt6_strict_router_select(): no RFC 4191 6.2.3 probing in
+> +	 * strict RFC 4861 6.3.6 mode.
+> +	 */
+> +	if (rt6_strict_router_select(dev_net(fib6_nh->fib_nh_dev)))
+> +		return;
+
+[Severity: Medium]
+Can a router that failed once stay deselected indefinitely after it comes
+back? The commit message says:
+
+  unreachable routers are recovered through round-robin and
+  traffic-driven resolution instead.
+
+That only works when no candidate is VALID or INCOMPLETE. A VALID candidate
+scores m | 0x200. A FAILED, NONE or missing router returns
+RT6_NUD_FAIL_DO_RR, which find_match() scores as 0. find_match() only takes
+do_rr from the winner:
+
+	if (m > *mpri) {
+		*do_rr = match_do_rr;
+		*mpri = m;
+		rc = true;
+	}
+
+So do_rr stays false and rt6_select() never rotates. The deselected router
+gets no traffic, so no traffic-driven resolution happens. With this early
+return, no NS is sent to it either.
+
+That leaves inbound ND as the only way back. For an RA without a Source
+Link-Layer Address option, ndisc_router_discovery() calls ndisc_update()
+with lladdr == NULL and NUD_STALE. __neigh_update() rejects that when the
+old state is not NUD_VALID:
+
+	err = -EINVAL;
+	if (!(old & NUD_VALID)) {
+		NL_SET_ERR_MSG(extack, "No link layer address given");
+		goto out;
+	}
+
+Take R1 (high preference) FAILED and R2 (low preference) STALE or
+REACHABLE. R2 is used until R1 sends an RA with SLLA, which is optional in
+RFC 4861, or an NS.
+
+Before this patch, a CONFIG_IPV6_ROUTER_PREF=y host scored R1 as
+RT6_NUD_FAIL_PROBE and probed it once per rtr_probe_interval.
+
+The reason given for suppressing all probing does not seem to apply while
+a VALID router exists. A probe would move R1 to INCOMPLETE (0x100). That is
+still below VALID (0x200), so the selection could not change until R1
+answers.
+
+Could probing be kept in that case?
+
+>  	nh_gw = &fib6_nh->fib_nh_gw6;
+>  	dev = fib6_nh->fib_nh_dev;
+>  	rcu_read_lock();
+> @@ -786,7 +847,28 @@ static int rt6_score_route(const struct fib6_nh *nh, u32 fib6_flags, int oif,
+>  #endif
+>  	if ((strict & RT6_LOOKUP_F_REACHABLE) &&
+>  	    !(fib6_flags & RTF_NONEXTHOP) && nh->fib_nh_gw_family) {
+> -		int n = rt6_check_neigh(nh);
+> +		int n;
+> +
+> +		/* Strict mode replaces the rt6_check_neigh() verdict with a
+> +		 * reachability rank ORed above the device and preference
+> +		 * scores (single neighbour lookup, no state races between
+> +		 * two reads).  Rank 0 means not reachable: hand back
+> +		 * FAIL_DO_RR so find_match() scores the candidate 0 and
+> +		 * round-robin applies (RFC 4861 6.3.6 rule 2).  A non-zero
+> +		 * rank (VALID or INCOMPLETE) outranks every DO_RR candidate;
+> +		 * INCOMPLETE additionally keeps selection on the router whose
+> +		 * solicitations are in flight, so unrelated concurrent lookups
+> +		 * cannot rotate it away before resolution completes or fails.
+> +		 */
+> +		if (rt6_strict_router_select(dev_net(nh->fib_nh_dev))) {
+> +			int rank = rt6_strict_reach_rank(nh);
+> +
+> +			if (!rank)
+> +				return RT6_NUD_FAIL_DO_RR;
+
+[Severity: Medium]
+The comment above only describes find_match(), but fib6_select_path() also
+calls rt6_score_route(). What happens to legacy ECMP siblings there?
+fib6_select_path() treats any negative score as an unusable sibling:
+
+	if (rt6_score_route(first->fib6_nh, first->fib6_flags, oif,
+			    strict) >= 0)
+		match = first;
+	...
+	if (rt6_score_route(nh, sibling->fib6_flags, oif, strict) < 0)
+		break;
+
+ip6_pol_route() now passes RT6_LOOKUP_F_REACHABLE for every lookup,
+including forwarded traffic.
+
+Take a static multipath route on a forwarding router, via fe80::a (A) dev
+eth1 and fe80::b (B) dev eth2. A is VALID or INCOMPLETE, and B is missing
+or FAILED. rt6_select() picks A. Every hash bucket owned by B breaks out on
+-1 and falls back to A.
+
+rt6_probe() also returns early in strict mode, so B is never solicited. B
+carries no traffic either, so it is never resolved, or re-resolved after a
+failure, unless the gateway itself sends ND.
+
+Before this patch, a forwarding router ignored neighbour state in
+fib6_select_path(). Nexthop-object multipath also treats a missing
+neighbour as good, in ipv6_good_nh():
+
+	int state = NUD_REACHABLE;
+
+So under the same sysctl, ECMP behaves differently for nexthop objects and
+legacy siblings. Is that intended?
+
+> +			return m | rank;
+
+[Severity: Medium]
+How does this rank compare with gateway-less routes in the same leaf?
+Those skip this block and score at most 0xe (2 | 3 << 2). Consider two
+routes at the same metric:
+
+  ip -6 route add default dev ppp0
+  default via fe80::1 dev wan0 (from an RA)
+
+Neither route qualifies for ECMP, so both exist side by side at metric
+1024.
+
+While fe80::1 is only NUD_INCOMPLETE, it is not known to be reachable, yet
+the gateway route scores m | 0x100 and beats the device route. Packets then
+queue or are dropped behind a router that may be dead, until it goes
+FAILED and drops to rank 0.
+
+Once fe80::1 is VALID, a low-preference RA route (2 | 1 << 2 | 0x200) beats
+a medium-preference device route (0xa), whatever the RFC 4191 preference.
+Before this patch, a CONFIG_IPV6_ROUTER_PREF=y host picked the device route
+on preference.
+
+Doesn't this conflict with the stated rule that preference only breaks ties
+between equally reachable candidates? A device route needs no router
+resolution, yet it ranks below every gateway that is not FAILED or missing.
+
+>  		}
+> +
+> +		n = rt6_check_neigh(nh);
+>  		if (n < 0)
+>  			return n;
+>  	}
+> @@ -2282,7 +2364,11 @@ struct rt6_info *ip6_pol_route(struct net *net, struct fib6_table *table,
+>  
+>  	strict |= flags & RT6_LOOKUP_F_IFACE;
+>  	strict |= flags & RT6_LOOKUP_F_IGNORE_LINKSTATE;
+> -	if (READ_ONCE(net->ipv6.devconf_all->forwarding) == 0)
+> +	/* Strict mode applies reachability-based selection also with
+> +	 * forwarding enabled, see rt6_strict_router_select().
+> +	 */
+> +	if (READ_ONCE(net->ipv6.devconf_all->forwarding) == 0 ||
+> +	    rt6_strict_router_select(net))
+>  		strict |= RT6_LOOKUP_F_REACHABLE;
+
+[Severity: Low]
+Can a single lookup see the sysctl change partway through? It is read here,
+then again for each candidate in rt6_score_route() (from both find_match()
+and fib6_select_path()), and again in rt6_probe().
+
+If an admin writes the sysctl at the same time, candidates in the same
+__find_rr_leaf() pass can be scored on different scales. Some get legacy
+rt6_check_neigh() scoring (at most 0xe), others get m | 0x100 or
+m | 0x200.
+
+On a forwarding router, a change from 1 to 0 after this point also runs
+the legacy rt6_check_neigh() path with forwarding on, which neither mode
+intends.
+
+Would it be cleaner to read the sysctl once here and carry the result in
+strict as a new RT6_LOOKUP_F_* bit? That would also remove the dev_net()
+lookups for each candidate.
+
+>  
+>  	rcu_read_lock();
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130222631.1786545-1-florian.fainelli%40broadcom.com
