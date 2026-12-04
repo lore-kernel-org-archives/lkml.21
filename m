@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400121;
-	b=uted7wXtKxNRwabxYUhXvfzhPo4RO9wOveR9kQqviZyvxqmeEVp8Oh/ojfvg1lWlPIcy
-	 j6Q7EOXq/gNSShQYXeW/7m4aCbmigiegrPYuyqEdnurWzNV2sYXZvPTE9ceGVll5ZxBIu
-	 XD282wElFl46dbkRHebew+ozZ8fVpNOXOfLMuLayo5/HLcYKhmLp4cQErF6Ogd+i8iskn
-	 FuFUAabovG1erkkh7xbw6XqhK2W+lVdcImSb3HK4+NhfbcnC+AN35zmJI7SjaF4sxOPHa
-	 KTqV9Hud71zgiMcKASFBdRj6a5u/tIQ1vDrYXv+/MgbexpVUVo1m8SQUbL53yflMXaQ==
+	t=1796400127;
+	b=qnAVsf34q2qllDW8VSTefhPpoE+OxMZFTKxH0MnU4kHCrmpdLWVnq8TK7UyJfzUfAYVN
+	 XOQ0X+ezZt/htXjosrK1lXhVMVppEP+44iNAwqk1uJtEe+/fCHW+tyHJO8oCRmjcQafDF
+	 k7MobJlJscFh7VCM94Cknz7zZmEtY5YfbUqdhKueEx4KJgRgSqMPPPm2IsKxWCiMy0T7F
+	 Lk7r3Ow8JhEh0dAZyfmG5WGEptSe0U9lthNRc++nCDnS/w76bSNj8J4MqFY9qJ9hgg1A2
+	 ALvqBdjtuEpf69fq3FJ5goCE/AqBzPp2MoOKzpjVmbDBWNe7wcSbFw2udeP6GiSw1fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400127;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=N9Spu7huf1t0B1b1RcVrvh4fEYRRBWzj5qAXmaZ+eCg=;
-	b=uxQq5i7dQbuAYoxm1DoN16hC1xY5M4XhDL+nUuwEPtMdAhs6PhmotgGq7AniGF1RA0bU
-	 5MuqMmeJFZiYnIPG6bKRVWEB56WUzl7yrhkm1N1ORDB/Ok5I4+gt2fMP0wuulhonTvyLG
-	 9YISaCr9HtrNm+t8ovy+7n4DljuebUaGy/xmya49MpPgSL4qDJWvLW82SyXlbC5hwyB4t
-	 l0B0Fp7wlomOoe2Nbfksde6BUDdT2kCmmb8AyxVNE+FFOy+e2YCpyn18J/Elb5nGGL431
-	 fYjXrrJa8aZBEDwFYn9KKyW1o1Vn/wy29kztzNYKwda99zPttWZS7Ft9Yna/slQWS2Q==
+	bh=UbINPBXM+ItFzrLJGk44tHQo9p8HdcEnpRyGbzfRx+o=;
+	b=CajyrFFrtCp4o7F3ThcTUih7LNvi6nF+STsIVBfZ/bbLQdP1WCqnTzwtzWjrBBgIMDMq
+	 A/42nobPvBOgFyHoakF1hGXb75EMvHoxca3vAgDHX6g1MGNElDFpXxowRKqxCfLc3ARp0
+	 rcJ88b1YNywR8KVlhrblc9tIeyPemdWkRAyeexWBbpTv2rdJBzp3Ds+I7cCf0S7yeeE34
+	 W3kaOXirukSHi8BdhmG0O3/TCB9snOSftlzaZCsaZNQfXJ+7OFzAxVNOO5sGei5Ms7bzO
+	 08pLOnGxOXHjrxpZwXyvwMf/8NjMdgRDhZ3O+xabZ2A/iG1pMpjRqhv32UZGU6zSIlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="YpDf/zH0";
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=P7Gk9Q2L;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D0B606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D0B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8E3606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8E3606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YpDf/zH0
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8b271e573adso529090b3a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:02:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=P7Gk9Q2L
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so552584b3a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:02:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400120; x=1797004920;
+        d=1e100.net; s=20260707; t=1796400126; x=1797004926;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N9Spu7huf1t0B1b1RcVrvh4fEYRRBWzj5qAXmaZ+eCg=;
-        b=DuIPHdeeZXsdKPE3YKlunrZSApkCddz0YtwE4JuU7W9B3tPxz2oNSVxJeX2Fh5vapp
-         vZjkM+L0FRfBREI2bSGc+qw7tIb/3iwWZZ2vrwFaUiRqOXXyQidVHOu+2Hn+qeb7X07v
-         0id6pjDAA1mIxrTOVulKqvNTijTFxBKHbQk9vYwplTBEUFsEPiY0rEnFcih3emrJmE4n
-         Yb8Kohpnj6bG0vax4W3O8dE89GeK7jMGSjlxQeiI3YsG+XyNj4e3lXfOgkl26vgX3Y6U
-         nF8xU63wXV1Ugwn1WbgFq/CT7d88hd4QJSbHH5V5mLFVA4wFFCAK1+weKQxlkYaGF4fn
-         n4EQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYufAZh3qFXghKoyKhKjBTx6RWSNOP3M+99OTAaFuml6qd54eoc2rWQPTw0hgtF335jt9GaNEkoIh48Uo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7/toT0kKzd3Fny+GrNSPlylRHsFMcCkfJlUyspd5/jNxwNy6F
-	D3YSDTvuzyV8yJsRY/vnYiQb2wOD/uwMdmbWXV3lqKbA5JnfZYwHa8v7vH5z+Pf18CSkXws2YZo
-	1dPoObG/ZOLVxHOl+tTmiqA5pTFzbNJ5BrIvpqfQoNme55EZ3oI2zcpHTD1TEM9jQUZG/tCwM7l
-	59Uvga5ML2UT6yHrYCtY5BumzIVcla7MPjTABqXfl0+Ph+NqDWG2wVIVTeHN/URlw8/KhkKylDA
-	Tkv6lAkC67PJtnI+Yj4
-X-Gm-Gg: AZFdTZdlHx8Pjw7qS5tNafoWcCKpuF9EdrKHYJrDn1KLVYeDRtTJ03TrnJq7yQh/hPH
-	pTGyo5xq8tHzB+UyzRmACAxEDJ/htEAZ/lBnk07TSO8YAqnj+SXWObFzlFfwRf/KM0eqDhPRwzr
-	4zPMV3She1dhwKazTsXfkkP3Vugq32rtwAyNk+7HgrnB9iwcyeT6VVomkBhojKly8SjA1XbaUA3
-	bE86+HMCMfVq696MnfmKumkuwbRTQ3A5pu1kOk6syboHlcfgtnaYa7kc0wu7mU7raCsgFH/LMyw
-	yYePk6Tq/0a+fP1FnxG/W/Sx/4XYfrtT9mJLJpyp7UIjv3Faf3+ciH+y4JRMQXFCaW9ZnCH4mPT
-	VFZitBb1IWsii936W2v8FjHI85kF9Npfv/abma6Sonh2RlqUL5xIPq6aum+motVfkw5aqKcLEK3
-	5w9XfUQ/hRuHCTekxDTVU7ySYriMI1iJzL7UOJ
-X-Received: by 2002:a17:90b:4490:b0:3ac:7556:8eed with SMTP id 98e67ed59e1d1-3b5e0626070mr1962195a91.44.1796400119796;
-        Fri, 04 Dec 2026 08:01:59 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5de259fb5sm769604a91.1.2026.12.04.08.01.59
+        bh=UbINPBXM+ItFzrLJGk44tHQo9p8HdcEnpRyGbzfRx+o=;
+        b=qH3UMuHj3/dNVQ0kJ0+pGHbuMRdJ3o+A5sVPgYF3D+dzs/607V2/gUqtFcqOsGe4qW
+         ZUbkdT2Qwb4eG172w1Qpx9HdoOHdXDwpWAYp+WU+LyAlE7YrcoL/BvbIQIEA+fIiMiyy
+         DMuP45E9z57u7U2kO6yEWyLO2KOtMWwMkGDUKr7OSSUAGutpvP8ANEGkH6Ie3MlNDih8
+         aSK4frGi6MQkOWwyAxj9xjyfCaYGigVeiFwB14L/YJLS1GTP7KGENnH9Ox+NXw0V9a4L
+         2GP/y3+qm52XrbiaqdcYjo7obTW0Zpnx3Se/pvLsIIB28DDjErETAXTUximgxNQXrZY+
+         upuA==
+X-Forwarded-Encrypted: i=1; AL+hErF7z1AdRtPt7S3cDGFteZJ1l7q7hoSDvnNXCtkfUavDAltfleyPUv8lUKuTLC7Otqfao0SrpWF/lCIlkh0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Y83Qh2bTVutQ896nLop8V4gNmSXucoTvrSfO+icE6AcjGX4av
+	ar0wJs6eCbI/mqY6mRLuEgzLn3wivFWonT4Tu5pY7clrwghTaVm6L0LxfyyKqiUJwE+Urdu1GM7
+	UPEek5QUmjjjFDfJQpdCl7I3BhtoYteQAux80Ab4xdd07E8QlNOhJTPs7nmrwQfYxNVOalv5h2w
+	r0DGFv7q4h0YlmWsSiH0db/sh5z3VpCJs7KyFMczs2MIxDtKSD01EOLPSpJ+CpxEKrhd3vCGLCL
+	T9ez4Js0JQrEsRn2nf7
+X-Gm-Gg: AZFdTZde2yOxzXdunoJUm0JveYqTNkdy0rFhQOXR7IeahqaccvOP4kXvz8o8Y1bN2NL
+	yiIBTWu/NNJ0Ku8z5/qhgrGG5LG4X7SwUebybwj+nIYFTE+MumUOu4qfU0s5XfRrtHl9q3bXZro
+	nCtPovs1C+Q8WfpHa8WPaDlppZOlW+/UyLj/HOcbbuxP+gp7cpXUMFrcJzYjyspe698GFFUtIjC
+	H0Sg0bOm7iHSIFESqgG4e+H4exLUOZc9Fe2tChZJNfAyasDf1J900U3QdR9MND5jrf1k1YR1g3C
+	ePc7az2Z9WvY83pWsZx8/N2Xmfb9LloSxFs8q8FMTR8vQb9bhD62URGta3lwg8lhsmTgbKOWPQU
+	8m6eJWU4zGA/ejMLcTVLwREAWnh4pVmJARpjsDo9d31MKLlZCXstmCf5pWipBKfmvNhmIgpH+er
+	MaZPzdjQ6eehpQU2ZjWTzKz859OFm2SHaMTw==
+X-Received: by 2002:a05:6a00:1c91:b0:89f:d620:232 with SMTP id d2e1a72fcca58-8de2da0fc68mr2136018b3a.35.1796400125512;
+        Fri, 04 Dec 2026 08:02:05 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8de12eaf5d4sm11948b3a.15.2026.12.04.08.02.05
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 08:01:59 -0800 (PST)
+        Fri, 04 Dec 2026 08:02:05 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9210ad74fdeso19809826d6.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:01:59 -0800 (PST)
+Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-67dc4e966b5so1055826d50.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:02:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796400118; x=1797004918; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796400124; x=1797004924; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N9Spu7huf1t0B1b1RcVrvh4fEYRRBWzj5qAXmaZ+eCg=;
-        b=YpDf/zH06bBmdNiQyO+58kZBlguCN6by0vSS6IGM8lBpie4EybtaqC1WFE4/hUAwUh
-         cofqe1NYwTukAv5TauBJDbtc3a9Eir37HxYdyGlhhftN/dXM766TfhOiVCVcHTxxGB9C
-         /qMIl4Piy+hdaqksdIuv+S28HfK4BgdekMZss=
-X-Forwarded-Encrypted: i=1; AL+hErEI89baPigLyZ+xTGwEqW2lkPvLTw3Ym/s9YTxRebI2INvUsShejmYBuHQ2XirCpImTLwHlXUlnWJaf2JA=@vger.kernel.org
-X-Received: by 2002:a05:6214:2f0c:b0:921:889d:861 with SMTP id 6a1803df08f44-921e245f3b0mr36637456d6.29.1796400116903;
-        Fri, 04 Dec 2026 08:01:56 -0800 (PST)
-X-Received: by 2002:a05:6214:2f0c:b0:921:889d:861 with SMTP id 6a1803df08f44-921e245f3b0mr36636426d6.29.1796400116047;
-        Fri, 04 Dec 2026 08:01:56 -0800 (PST)
+        bh=UbINPBXM+ItFzrLJGk44tHQo9p8HdcEnpRyGbzfRx+o=;
+        b=P7Gk9Q2LJ/a39/7tQkdNpWvYwfTiaOOAqBOsgQSP741WY92TSQk4O8Iy0V82sRXcfD
+         LNjPegj8P1I62uERTG5SDBdsBzjEX9trjFNQoh3L0HZMHIzi/c8kWCJ/yc1irvHkw7cz
+         5Ph6cRxOJrq3mUiogfvalr/0wFD4cZTZ1Gwrw=
+X-Forwarded-Encrypted: i=1; AL+hErFLLYjY7CloBW9yAXXNKmQ9MBr6c+Q1V7xDvxaTA2bIJY8FkyDRjf07xlnDyEQP0uLb50HngPL3NCVY5V8=@vger.kernel.org
+X-Received: by 2002:a05:690e:1241:b0:67e:653b:3197 with SMTP id 956f58d0204a3-67f6a39977cmr1233781d50.14.1796400123669;
+        Fri, 04 Dec 2026 08:02:03 -0800 (PST)
+X-Received: by 2002:a05:690e:1241:b0:67e:653b:3197 with SMTP id 956f58d0204a3-67f6a39977cmr1233711d50.14.1796400122879;
+        Fri, 04 Dec 2026 08:02:02 -0800 (PST)
 Received: from mgmt5.dhcp.broadcom.net ([192.19.222.250])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.53
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.02.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:01:55 -0800 (PST)
+        Fri, 04 Dec 2026 08:02:02 -0800 (PST)
 From: Siva Reddy Kallam <siva.kallam@broadcom.com>
 To: leonro@nvidia.com,
 	jgg@nvidia.com,
@@ -109,11 +109,11 @@ Cc: netdev@vger.kernel.org,
 	ajit.khaparde@broadcom.com,
 	dharmender.garg@broadcom.com,
 	sachin.holla@broadcom.com,
-	Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>,
+	Usman Ansari <usman.ansari@broadcom.com>,
 	Siva Reddy Kallam <siva.kallam@broadcom.com>
-Subject: [RDMA v2 09/13] RDMA/bng_re: Add SRQ verbs
-Date: Fri,  4 Dec 2026 07:48:01 -0800
-Message-ID: <20261204155249.1002019-10-siva.kallam@broadcom.com>
+Subject: [RDMA v2 10/13] RDMA/bng_re: Add Stats verbs
+Date: Fri,  4 Dec 2026 07:48:02 -0800
+Message-ID: <20261204155249.1002019-11-siva.kallam@broadcom.com>
 X-Mailer: git-send-email 2.43.5
 In-Reply-To: <20261204155249.1002019-1-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
@@ -129,611 +129,824 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
+From: Usman Ansari <usman.ansari@broadcom.com>
 
 This patch adds below verbs.
-- bng_re_create_srq
-- bng_re_modify_srq
-- bng_re_query_srq
-- bng_re_destroy_srq
+- bng_re_alloc_hw_port_stats
+- bng_re_ib_get_hw_stats
 
-Signed-off-by: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
+Signed-off-by: Usman Ansari <usman.ansari@broadcom.com>
 Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
-Signed-off-by: Sachin Holla <sachin.holla@broadcom.com>
 ---
- drivers/infiniband/hw/bng_re/bng_dev.c      |   5 +
- drivers/infiniband/hw/bng_re/bng_res.h      |   8 +
- drivers/infiniband/hw/bng_re/bng_roce_hsi.h |   6 +-
- drivers/infiniband/hw/bng_re/bng_sp.c       | 151 +++++++++++-
- drivers/infiniband/hw/bng_re/bng_sp.h       |  26 +++
- drivers/infiniband/hw/bng_re/bng_verbs.c    | 241 ++++++++++++++++++++
- drivers/infiniband/hw/bng_re/bng_verbs.h    |  24 ++
- include/uapi/rdma/bng_re-abi.h              |  11 +
- 8 files changed, 469 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/bng_re/Makefile         |   1 +
+ drivers/infiniband/hw/bng_re/bng_dev.c        |   3 +
+ drivers/infiniband/hw/bng_re/bng_fw.c         |   1 +
+ drivers/infiniband/hw/bng_re/bng_fw.h         |   7 +
+ .../infiniband/hw/bng_re/bng_hw_counters.c    | 296 ++++++++++++++++++
+ .../infiniband/hw/bng_re/bng_hw_counters.h    |  89 ++++++
+ drivers/infiniband/hw/bng_re/bng_re.h         |   3 +
+ drivers/infiniband/hw/bng_re/bng_res.h        |  10 +
+ drivers/infiniband/hw/bng_re/bng_sp.c         | 159 ++++++++++
+ drivers/infiniband/hw/bng_re/bng_sp.h         |  83 +++++
+ 10 files changed, 652 insertions(+)
+ create mode 100644 drivers/infiniband/hw/bng_re/bng_hw_counters.c
+ create mode 100644 drivers/infiniband/hw/bng_re/bng_hw_counters.h
 
+diff --git a/drivers/infiniband/hw/bng_re/Makefile b/drivers/infiniband/hw/bng_re/Makefile
+index 5e650a35b185..a9a851cc2fa6 100644
+--- a/drivers/infiniband/hw/bng_re/Makefile
++++ b/drivers/infiniband/hw/bng_re/Makefile
+@@ -14,4 +14,5 @@ bng_re-y := \
+ 	bng_dev.o \
+ 	bng_sp.o \
+ 	bng_fp.o \
++	bng_hw_counters.o \
+ 	bng_verbs.o
 diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniband/hw/bng_re/bng_dev.c
-index 43bd58d88430..2748c9b9b984 100644
+index 2748c9b9b984..33556edaf37c 100644
 --- a/drivers/infiniband/hw/bng_re/bng_dev.c
 +++ b/drivers/infiniband/hw/bng_re/bng_dev.c
-@@ -58,6 +58,11 @@ static const struct ib_device_ops bng_re_dev_ops = {
- 	.pre_destroy_cq		= bng_re_pre_destroy_cq,
- 	.destroy_cq		= bng_re_destroy_cq,
- 	.poll_cq		= bng_re_poll_cq,
-+	.create_srq		= bng_re_create_srq,
-+	.modify_srq		= bng_re_modify_srq,
-+	.query_srq		= bng_re_query_srq,
-+	.destroy_srq		= bng_re_destroy_srq,
-+	INIT_RDMA_OBJ_SIZE(ib_srq, bng_re_srq, ib_srq),
+@@ -20,6 +20,7 @@
+ #include "bng_xid.h"
+ #include "bng_verbs.h"
+ #include "bng_fp.h"
++#include "bng_hw_counters.h"
+ 
+ MODULE_AUTHOR("Siva Reddy Kallam <siva.kallam@broadcom.com>");
+ MODULE_DESCRIPTION(BNG_RE_DESC);
+@@ -62,6 +63,8 @@ static const struct ib_device_ops bng_re_dev_ops = {
+ 	.modify_srq		= bng_re_modify_srq,
+ 	.query_srq		= bng_re_query_srq,
+ 	.destroy_srq		= bng_re_destroy_srq,
++	.alloc_hw_port_stats	= bng_re_alloc_hw_port_stats,
++	.get_hw_stats		= bng_re_ib_get_hw_stats,
+ 	INIT_RDMA_OBJ_SIZE(ib_srq, bng_re_srq, ib_srq),
  	INIT_RDMA_OBJ_SIZE(ib_cq, bng_re_cq, ib_cq),
  	INIT_RDMA_OBJ_SIZE(ib_pd, bng_re_pd, ib_pd),
- 	INIT_RDMA_OBJ_SIZE(ib_ucontext, bng_re_ucontext, ib_uctx),
-diff --git a/drivers/infiniband/hw/bng_re/bng_res.h b/drivers/infiniband/hw/bng_re/bng_res.h
-index 93df8af08a54..e9c20d5eea22 100644
---- a/drivers/infiniband/hw/bng_re/bng_res.h
-+++ b/drivers/infiniband/hw/bng_re/bng_res.h
-@@ -305,6 +305,14 @@ static inline void bng_re_ring_nq_db(struct bng_re_db_info *info,
- 	bng_re_ring_db(info, type);
+diff --git a/drivers/infiniband/hw/bng_re/bng_fw.c b/drivers/infiniband/hw/bng_re/bng_fw.c
+index 4004c5a76899..a5b4040ce283 100644
+--- a/drivers/infiniband/hw/bng_re/bng_fw.c
++++ b/drivers/infiniband/hw/bng_re/bng_fw.c
+@@ -462,6 +462,7 @@ int bng_re_rcfw_send_message(struct bng_re_rcfw *rcfw,
+ 	if (rc)
+ 		return rc;
+ 
++	msg->posted = true;
+ 	cookie = le16_to_cpu(__get_cmdq_base_cookie(msg->req, msg->req_sz))
+ 				& BNG_FW_MAX_COOKIE_VALUE;
+ 
+diff --git a/drivers/infiniband/hw/bng_re/bng_fw.h b/drivers/infiniband/hw/bng_re/bng_fw.h
+index 1571bdf61cff..6c5a4e76be8d 100644
+--- a/drivers/infiniband/hw/bng_re/bng_fw.h
++++ b/drivers/infiniband/hw/bng_re/bng_fw.h
+@@ -30,6 +30,8 @@
+ 	   !((pass) & BNG_RE_FLAG_EPOCH_CONS_MASK))
+ #define BNG_FW_CREQ_ENTRY_POLL_BUDGET	0x100
+ 
++#define BNG_RE_OOS_COUNT_MASK	0xFFFFFFFF
++
+ /* CMDQ */
+ struct bng_fw_cmdqe {
+ 	u8	data[16];
+@@ -130,6 +132,8 @@ struct bng_re_rcfw {
+ 	/* cached from chip cctx for quick reference in slow path */
+ 	u16			max_timeout;
+ 	atomic_t		rcfw_intr_enabled;
++	u64			oos_prev;
++	u32			init_oos_stats;
+ };
+ 
+ struct bng_re_cmdqmsg {
+@@ -139,6 +143,8 @@ struct bng_re_cmdqmsg {
+ 	u32			req_sz;
+ 	u32			res_sz;
+ 	u8			block;
++	/* Set once the request is handed to firmware */
++	bool			posted;
+ };
+ 
+ static inline void bng_re_rcfw_cmd_prep(struct cmdq_base *req,
+@@ -158,6 +164,7 @@ static inline void bng_re_fill_cmdqmsg(struct bng_re_cmdqmsg *msg,
+ 	msg->req_sz = req_sz;
+ 	msg->res_sz = res_sz;
+ 	msg->block = block;
++	msg->posted = false;
  }
  
-+static inline void bng_re_srq_arm_db(struct bng_re_db_info *info, u32 th)
-+{
-+	u64 key = 0;
+ /* Get the number of command units required for the req. The
+diff --git a/drivers/infiniband/hw/bng_re/bng_hw_counters.c b/drivers/infiniband/hw/bng_re/bng_hw_counters.c
+new file mode 100644
+index 000000000000..be32c59cc59e
+--- /dev/null
++++ b/drivers/infiniband/hw/bng_re/bng_hw_counters.c
+@@ -0,0 +1,296 @@
++// SPDX-License-Identifier: GPL-2.0
++// Copyright (c) 2026 Broadcom.
 +
-+	key = BNG_RE_INIT_DBHDR(info->xid, DBC_DBC_TYPE_SRQ_ARM, th, info->toggle);
-+	writeq(key, info->priv_db);
++#include <linux/types.h>
++#include <linux/pci.h>
++#include <rdma/ib_mad.h>
++#include <rdma/ib_pma.h>
++#include <rdma/bng_re-abi.h>
++
++#include "bng_res.h"
++#include "bng_sp.h"
++#include "bng_fw.h"
++#include "bnge.h"
++#include "bnge_auxr.h"
++#include "bng_fp.h"
++#include "bng_re.h"
++#include "bng_hw_counters.h"
++
++static const struct rdma_stat_desc bng_re_stat_descs[] = {
++	[BNG_RE_RX_PKTS].name		=  "rx_pkts",
++	[BNG_RE_RX_BYTES].name		=  "rx_bytes",
++	[BNG_RE_TX_PKTS].name		=  "tx_pkts",
++	[BNG_RE_TX_BYTES].name		=  "tx_bytes",
++	[BNG_RE_RECOVERABLE_ERRORS].name	=  "recoverable_errors",
++	[BNG_RE_TX_ERRORS].name                =  "tx_roce_errors",
++	[BNG_RE_TX_DISCARDS].name              =  "tx_roce_discards",
++	[BNG_RE_RX_ERRORS].name		=  "rx_roce_errors",
++	[BNG_RE_RX_DISCARDS].name		=  "rx_roce_discards",
++	[BNG_RE_TO_RETRANSMITS].name           =  "local_ack_timeout_err",
++	[BNG_RE_SEQ_ERR_NAKS_RCVD].name        =  "packet_seq_err",
++	[BNG_RE_MAX_RETRY_EXCEEDED].name	=  "max_retry_exceeded",
++	[BNG_RE_RNR_NAKS_RCVD].name            =  "rnr_nak_retry_err",
++	[BNG_RE_MISSING_RESP].name             =  "implied_nak_seq_err",
++	[BNG_RE_UNRECOVERABLE_ERR].name     = "unrecoverable_err",
++	[BNG_RE_BAD_RESP_ERR].name          = "bad_resp_err",
++	[BNG_RE_LOCAL_QP_OP_ERR].name       = "local_qp_op_err",
++	[BNG_RE_LOCAL_PROTECTION_ERR].name  = "local_protection_err",
++	[BNG_RE_MEM_MGMT_OP_ERR].name       = "mem_mgmt_op_err",
++	[BNG_RE_REMOTE_INVALID_REQ_ERR].name   = "req_remote_invalid_request",
++	[BNG_RE_REMOTE_ACCESS_ERR].name        = "req_remote_access_errors",
++	[BNG_RE_REMOTE_OP_ERR].name         = "remote_op_err",
++	[BNG_RE_DUP_REQ].name               = "duplicate_request",
++	[BNG_RE_RES_EXCEED_MAX].name        = "res_exceed_max",
++	[BNG_RE_RES_LENGTH_MISMATCH].name   = "resp_local_length_error",
++	[BNG_RE_RES_EXCEEDS_WQE].name       = "res_exceeds_wqe",
++	[BNG_RE_RES_OPCODE_ERR].name        = "res_opcode_err",
++	[BNG_RE_RES_RX_INVALID_RKEY].name   = "res_rx_invalid_rkey",
++	[BNG_RE_RES_RX_DOMAIN_ERR].name     = "res_rx_domain_err",
++	[BNG_RE_RES_RX_NO_PERM].name        = "res_rx_no_perm",
++	[BNG_RE_RES_RX_RANGE_ERR].name      = "res_rx_range_err",
++	[BNG_RE_RES_TX_INVALID_RKEY].name   = "res_tx_invalid_rkey",
++	[BNG_RE_RES_TX_DOMAIN_ERR].name     = "res_tx_domain_err",
++	[BNG_RE_RES_TX_NO_PERM].name        = "res_tx_no_perm",
++	[BNG_RE_RES_TX_RANGE_ERR].name      = "res_tx_range_err",
++	[BNG_RE_RES_IRRQ_OFLOW].name        = "res_irrq_oflow",
++	[BNG_RE_RES_UNSUP_OPCODE].name      = "res_unsup_opcode",
++	[BNG_RE_RES_UNALIGNED_ATOMIC].name  = "res_unaligned_atomic",
++	[BNG_RE_RES_REM_INV_ERR].name       = "res_rem_inv_err",
++	[BNG_RE_RES_MEM_ERROR].name         = "res_mem_err",
++	[BNG_RE_RES_SRQ_ERR].name           = "res_srq_err",
++	[BNG_RE_RES_CMP_ERR].name           = "res_cmp_err",
++	[BNG_RE_RES_INVALID_DUP_RKEY].name  = "res_invalid_dup_rkey",
++	[BNG_RE_RES_WQE_FORMAT_ERR].name    = "res_wqe_format_err",
++	[BNG_RE_RES_CQ_LOAD_ERR].name       = "res_cq_load_err",
++	[BNG_RE_RES_SRQ_LOAD_ERR].name      = "res_srq_load_err",
++	[BNG_RE_RES_TX_PCI_ERR].name        = "res_tx_pci_err",
++	[BNG_RE_RES_RX_PCI_ERR].name        = "res_rx_pci_err",
++	[BNG_RE_OUT_OF_SEQ_ERR].name        = "out_of_sequence",
++	[BNG_RE_TX_ATOMIC_REQ].name	     = "tx_atomic_req",
++	[BNG_RE_TX_READ_REQ].name	     = "tx_read_req",
++	[BNG_RE_TX_READ_RES].name	     = "tx_read_resp",
++	[BNG_RE_TX_WRITE_REQ].name	     = "tx_write_req",
++	[BNG_RE_TX_SEND_REQ].name	     = "tx_send_req",
++	[BNG_RE_TX_ROCE_PKTS].name          = "tx_roce_only_pkts",
++	[BNG_RE_TX_ROCE_BYTES].name         = "tx_roce_only_bytes",
++	[BNG_RE_RX_ATOMIC_REQ].name	     = "rx_atomic_requests",
++	[BNG_RE_RX_READ_REQ].name	     = "rx_read_requests",
++	[BNG_RE_RX_READ_RESP].name	     = "rx_read_resp",
++	[BNG_RE_RX_WRITE_REQ].name	     = "rx_write_requests",
++	[BNG_RE_RX_SEND_REQ].name	     = "rx_send_req",
++	[BNG_RE_RX_ROCE_PKTS].name          = "rx_roce_only_pkts",
++	[BNG_RE_RX_ROCE_BYTES].name         = "rx_roce_only_bytes",
++	[BNG_RE_RX_ROCE_GOOD_PKTS].name     = "rx_roce_good_pkts",
++	[BNG_RE_RX_ROCE_GOOD_BYTES].name    = "rx_roce_good_bytes",
++	[BNG_RE_OOB].name		     = "out_of_buffer",
++	[BNG_RE_TX_CNP].name                = "np_cnp_pkts",
++	[BNG_RE_RX_CNP].name                = "rp_cnp_handled",
++	[BNG_RE_RX_ECN].name                = "np_ecn_marked_roce_packets",
++	[BNG_RE_REQ_CQE_ERROR].name            = "req_cqe_error",
++	[BNG_RE_RESP_CQE_ERROR].name           = "resp_cqe_error",
++	[BNG_RE_RESP_REMOTE_ACCESS_ERRS].name  = "resp_remote_access_errors",
++};
++
++struct rdma_hw_stats *bng_re_alloc_hw_port_stats(struct ib_device *ibdev, u32 port_num)
++{
++	int num_counters = 0;
++
++	num_counters = BNG_RE_NUM_EXT_COUNTERS;
++
++	return rdma_alloc_hw_stats_struct(bng_re_stat_descs, num_counters,
++					  RDMA_HW_STATS_DEFAULT_LIFESPAN);
 +}
 +
- static inline void bng_re_hwq_incr_cons(u32 max_elements, u32 *cons, u32 cnt,
- 					u32 *dbinfo_flags)
- {
-diff --git a/drivers/infiniband/hw/bng_re/bng_roce_hsi.h b/drivers/infiniband/hw/bng_re/bng_roce_hsi.h
-index 6c9d45464ef6..68361e5812fa 100644
---- a/drivers/infiniband/hw/bng_re/bng_roce_hsi.h
-+++ b/drivers/infiniband/hw/bng_re/bng_roce_hsi.h
-@@ -1119,7 +1119,8 @@ struct cmdq_create_srq {
- 	#define CMDQ_CREATE_SRQ_PBL_PG_SIZE_PG_8M   0x4UL
- 	#define CMDQ_CREATE_SRQ_PBL_PG_SIZE_PG_1G   0x5UL
- 	#define CMDQ_CREATE_SRQ_PBL_PG_SIZE_LAST   CMDQ_CREATE_SRQ_PBL_PG_SIZE_PG_1G
--	u8	reserved40[5];
-+	u8	srq_size_hi;
-+	u8	reserved32[4];
- 	__le64	reserved64;
- };
- 
-@@ -1224,7 +1225,8 @@ struct creq_query_srq_resp_sb {
- 	u8	reserved8;
- 	__le32	xid;
- 	__le16	srq_limit;
--	__le16	reserved16;
-+	u8	srq_limit_hi;
-+	u8	reserved8_1;
- 	__le32	data[4];
- };
- 
-diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/hw/bng_re/bng_sp.c
-index a4e6692a48ba..40fe509db724 100644
---- a/drivers/infiniband/hw/bng_re/bng_sp.c
-+++ b/drivers/infiniband/hw/bng_re/bng_sp.c
-@@ -112,7 +112,10 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
- 
- 	attr->max_srq = le16_to_cpu(sb->max_srq);
- 	attr->max_srq_wqes = le32_to_cpu(sb->max_srq_wr) - 1;
--	attr->max_srq_sges = sb->max_srq_sge;
-+	/* The CREATE_SRQ SGE field is only 4 bits wide */
-+	attr->max_srq_sges = min_t(u32, sb->max_srq_sge,
-+				   CMDQ_CREATE_SRQ_SRQ_SGE_MASK >>
-+				   CMDQ_CREATE_SRQ_SRQ_SGE_SFT);
- 	attr->max_pkey = 1;
- 	attr->max_inline_data = le32_to_cpu(sb->max_inline_data);
- 	/*
-@@ -766,3 +769,149 @@ int bng_sp_destroy_cq(struct bng_re_res *res, struct bng_sp_cq *cq)
- 	return 0;
- }
- 
-+int bng_sp_create_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
++static void bng_re_copy_err_stats(struct bng_re_dev *rdev,
++				  struct rdma_hw_stats *stats,
++				  struct bng_roce_stats *err_s)
 +{
-+	struct bng_re_rcfw *rcfw = res->rcfw;
-+	struct bng_re_hwq_attr hwq_attr = {};
-+	struct creq_create_srq_resp resp = {};
-+	struct bng_re_cmdqmsg msg = {};
-+	struct cmdq_create_srq req = {};
-+	struct bng_re_pbl *pbl;
-+	u16 pg_sz_lvl;
++	stats->value[BNG_RE_TO_RETRANSMITS] =
++				err_s->to_retransmits;
++	stats->value[BNG_RE_SEQ_ERR_NAKS_RCVD] =
++				err_s->seq_err_naks_rcvd;
++	stats->value[BNG_RE_MAX_RETRY_EXCEEDED] =
++				err_s->max_retry_exceeded;
++	stats->value[BNG_RE_RNR_NAKS_RCVD] =
++				err_s->rnr_naks_rcvd;
++	stats->value[BNG_RE_MISSING_RESP] =
++				err_s->missing_resp;
++	stats->value[BNG_RE_UNRECOVERABLE_ERR] =
++				err_s->unrecoverable_err;
++	stats->value[BNG_RE_BAD_RESP_ERR] =
++				err_s->bad_resp_err;
++	stats->value[BNG_RE_LOCAL_QP_OP_ERR]	=
++			err_s->local_qp_op_err;
++	stats->value[BNG_RE_LOCAL_PROTECTION_ERR] =
++			err_s->local_protection_err;
++	stats->value[BNG_RE_MEM_MGMT_OP_ERR] =
++			err_s->mem_mgmt_op_err;
++	stats->value[BNG_RE_REMOTE_INVALID_REQ_ERR] =
++			err_s->remote_invalid_req_err;
++	stats->value[BNG_RE_REMOTE_ACCESS_ERR] =
++			err_s->remote_access_err;
++	stats->value[BNG_RE_REMOTE_OP_ERR] =
++			err_s->remote_op_err;
++	stats->value[BNG_RE_DUP_REQ] =
++			err_s->dup_req;
++	stats->value[BNG_RE_RES_EXCEED_MAX] =
++			err_s->res_exceed_max;
++	stats->value[BNG_RE_RES_LENGTH_MISMATCH] =
++			err_s->res_length_mismatch;
++	stats->value[BNG_RE_RES_EXCEEDS_WQE] =
++			err_s->res_exceeds_wqe;
++	stats->value[BNG_RE_RES_OPCODE_ERR] =
++			err_s->res_opcode_err;
++	stats->value[BNG_RE_RES_RX_INVALID_RKEY] =
++			err_s->res_rx_invalid_rkey;
++	stats->value[BNG_RE_RES_RX_DOMAIN_ERR] =
++			err_s->res_rx_domain_err;
++	stats->value[BNG_RE_RES_RX_NO_PERM] =
++			err_s->res_rx_no_perm;
++	stats->value[BNG_RE_RES_RX_RANGE_ERR]  =
++			err_s->res_rx_range_err;
++	stats->value[BNG_RE_RES_TX_INVALID_RKEY] =
++			err_s->res_tx_invalid_rkey;
++	stats->value[BNG_RE_RES_TX_DOMAIN_ERR] =
++			err_s->res_tx_domain_err;
++	stats->value[BNG_RE_RES_TX_NO_PERM] =
++			err_s->res_tx_no_perm;
++	stats->value[BNG_RE_RES_TX_RANGE_ERR]  =
++			err_s->res_tx_range_err;
++	stats->value[BNG_RE_RES_IRRQ_OFLOW] =
++			err_s->res_irrq_oflow;
++	stats->value[BNG_RE_RES_UNSUP_OPCODE]  =
++			err_s->res_unsup_opcode;
++	stats->value[BNG_RE_RES_UNALIGNED_ATOMIC] =
++			err_s->res_unaligned_atomic;
++	stats->value[BNG_RE_RES_REM_INV_ERR]   =
++			err_s->res_rem_inv_err;
++	stats->value[BNG_RE_RES_MEM_ERROR] =
++			err_s->res_mem_error;
++	stats->value[BNG_RE_RES_SRQ_ERR] =
++			err_s->res_srq_err;
++	stats->value[BNG_RE_RES_CMP_ERR] =
++			err_s->res_cmp_err;
++	stats->value[BNG_RE_RES_INVALID_DUP_RKEY] =
++			err_s->res_invalid_dup_rkey;
++	stats->value[BNG_RE_RES_WQE_FORMAT_ERR] =
++			err_s->res_wqe_format_err;
++	stats->value[BNG_RE_RES_CQ_LOAD_ERR]   =
++			err_s->res_cq_load_err;
++	stats->value[BNG_RE_RES_SRQ_LOAD_ERR]  =
++			err_s->res_srq_load_err;
++	stats->value[BNG_RE_RES_TX_PCI_ERR]    =
++			err_s->res_tx_pci_err;
++	stats->value[BNG_RE_RES_RX_PCI_ERR]    =
++			err_s->res_rx_pci_err;
++	stats->value[BNG_RE_OUT_OF_SEQ_ERR]    =
++			err_s->res_oos_drop_count;
++	stats->value[BNG_RE_REQ_CQE_ERROR]     =
++			err_s->bad_resp_err +
++			err_s->local_qp_op_err +
++			err_s->local_protection_err +
++			err_s->mem_mgmt_op_err +
++			err_s->remote_invalid_req_err +
++			err_s->remote_access_err +
++			err_s->remote_op_err;
++	stats->value[BNG_RE_RESP_CQE_ERROR] =
++			err_s->res_cmp_err +
++			err_s->res_cq_load_err;
++	stats->value[BNG_RE_RESP_REMOTE_ACCESS_ERRS] =
++			err_s->res_rx_no_perm +
++			err_s->res_tx_no_perm;
++}
++
++static void bng_re_copy_ext_stats(struct bng_re_dev *rdev,
++				  struct rdma_hw_stats *stats,
++				  struct bng_re_ext_stat *s)
++{
++	stats->value[BNG_RE_TX_ATOMIC_REQ] = s->tx_atomic_req;
++	stats->value[BNG_RE_TX_READ_REQ]   = s->tx_read_req;
++	stats->value[BNG_RE_TX_READ_RES]   = s->tx_read_res;
++	stats->value[BNG_RE_TX_WRITE_REQ]  = s->tx_write_req;
++	stats->value[BNG_RE_TX_SEND_REQ]   = s->tx_send_req;
++	stats->value[BNG_RE_TX_ROCE_PKTS]  = s->tx_roce_pkts;
++	stats->value[BNG_RE_TX_ROCE_BYTES] = s->tx_roce_bytes;
++	stats->value[BNG_RE_RX_ATOMIC_REQ] = s->rx_atomic_req;
++	stats->value[BNG_RE_RX_READ_REQ]   = s->rx_read_req;
++	stats->value[BNG_RE_RX_READ_RESP]  = s->rx_read_res;
++	stats->value[BNG_RE_RX_WRITE_REQ]  = s->rx_write_req;
++	stats->value[BNG_RE_RX_SEND_REQ]   = s->rx_send_req;
++	stats->value[BNG_RE_RX_ROCE_PKTS]  = s->rx_roce_pkts;
++	stats->value[BNG_RE_RX_ROCE_BYTES] = s->rx_roce_bytes;
++	stats->value[BNG_RE_RX_ROCE_GOOD_PKTS] = s->rx_roce_good_pkts;
++	stats->value[BNG_RE_RX_ROCE_GOOD_BYTES] = s->rx_roce_good_bytes;
++	stats->value[BNG_RE_OOB] = s->rx_out_of_buffer;
++	stats->value[BNG_RE_TX_CNP] = s->tx_cnp;
++	stats->value[BNG_RE_RX_CNP] = s->rx_cnp;
++	stats->value[BNG_RE_RX_ECN] = s->rx_ecn_marked;
++	stats->value[BNG_RE_OUT_OF_SEQ_ERR] = s->rx_out_of_sequence;
++}
++
++static int bng_re_get_ext_stat(struct bng_re_dev *rdev,
++			       struct rdma_hw_stats *stats)
++{
++	struct bng_re_ext_stat *estat = &rdev->stats.rstat.ext_stat;
++	u32 fid;
 +	int rc;
 +
-+	if (srq->max_wqe > BNG_SP_SRQ_SIZE_MAX) {
-+		dev_err(&res->pdev->dev, "SRQ size %u exceeds max %u\n",
-+			srq->max_wqe, BNG_SP_SRQ_SIZE_MAX);
-+		return -EINVAL;
-+	}
-+
-+	hwq_attr.res = res;
-+	hwq_attr.sginfo = &srq->sginfo;
-+	hwq_attr.depth = srq->max_wqe;
-+	hwq_attr.stride = srq->wqe_size;
-+	hwq_attr.type = BNG_HWQ_TYPE_QUEUE;
-+	rc = bng_re_alloc_init_hwq(&srq->hwq, &hwq_attr);
++	fid = PCI_FUNC(rdev->aux_dev->pdev->devfn);
++	rc = bng_re_qext_stat(&rdev->rcfw, fid, estat);
 +	if (rc)
-+		return rc;
++		goto done;
++	bng_re_copy_ext_stats(rdev, stats, estat);
 +
-+	srq->dbinfo.flags = 0;
-+	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+			     CMDQ_BASE_OPCODE_CREATE_SRQ,
-+			     sizeof(req));
-+
-+	/* Configure the request */
-+	req.dpi = cpu_to_le32(srq->dpi->dpi);
-+	req.srq_handle = cpu_to_le64((uintptr_t)srq);
-+
-+	req.srq_size = cpu_to_le16(srq->hwq.max_elements & U16_MAX);
-+	req.srq_size_hi = (srq->hwq.max_elements >> 16) & U8_MAX;
-+	pbl = &srq->hwq.pbl[BNG_PBL_LVL_0];
-+	pg_sz_lvl = ((u16)bng_re_base_pg_size(&srq->hwq) <<
-+		     CMDQ_CREATE_SRQ_PG_SIZE_SFT);
-+	pg_sz_lvl |= (srq->hwq.level & CMDQ_CREATE_SRQ_LVL_MASK) <<
-+		      CMDQ_CREATE_SRQ_LVL_SFT;
-+	req.pg_size_lvl = cpu_to_le16(pg_sz_lvl);
-+	req.pbl = cpu_to_le64(pbl->pg_map_arr[0]);
-+	req.pd_id = cpu_to_le32(srq->pd->id);
-+	req.eventq_id = cpu_to_le16(srq->eventq_hw_ring_id);
-+	req.srq_fwo = cpu_to_le16(((res->dattr->max_srq_sges <<
-+				    CMDQ_CREATE_SRQ_SRQ_SGE_SFT) &
-+				   CMDQ_CREATE_SRQ_SRQ_SGE_MASK) |
-+				  (((srq->fwo_offset >> BNG_SP_FWO_4K_SHIFT) <<
-+				    CMDQ_CREATE_SRQ_SRQ_FWO_SFT) &
-+				   CMDQ_CREATE_SRQ_SRQ_FWO_MASK));
-+
-+	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req), sizeof(resp), 0);
-+	rc = bng_re_rcfw_send_message(rcfw, &msg);
-+	if (rc)
-+		goto fail;
-+
-+	srq->id = le32_to_cpu(resp.xid);
-+
-+	srq->dbinfo.hwq = &srq->hwq;
-+	srq->dbinfo.xid = srq->id;
-+	srq->dbinfo.db = srq->dpi->dbr;
-+	srq->dbinfo.max_slot = 1;
-+	srq->dbinfo.priv_db = res->dpi_tbl.priv_db;
-+	srq->dbinfo.toggle = 0;
-+	srq->dbinfo.seed = 0;
-+	spin_lock_init(&srq->dbinfo.lock);
-+	srq->dbinfo.res = res;
-+	srq->dbinfo.is_l2 = false;
-+
-+	/* Arm the SRQ */
-+	bng_re_armen_db(&srq->dbinfo, DBC_DBC_TYPE_SRQ_ARMENA);
-+
-+	return 0;
-+
-+fail:
-+	bng_re_free_hwq(res, &srq->hwq);
-+
++done:
 +	return rc;
 +}
 +
-+int bng_sp_query_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
++int bng_re_ib_get_hw_stats(struct ib_device *ibdev,
++			   struct rdma_hw_stats *stats,
++			   u32 port, int index)
 +{
-+	struct bng_re_rcfw *rcfw = res->rcfw;
-+	struct creq_query_srq_resp resp = {};
++	struct bng_re_dev *rdev = to_bng_re_dev(ibdev, ibdev);
++	struct bng_roce_stats *err_s = NULL;
++	struct ctx_hw_stats *hw_stats = NULL;
++	int rc  = 0;
++
++	hw_stats = rdev->stats_ctx.dma;
++	if (!port || !stats)
++		return -EINVAL;
++
++	if (hw_stats) {
++		stats->value[BNG_RE_RECOVERABLE_ERRORS] =
++			le64_to_cpu(hw_stats->tx_bcast_pkts);
++		stats->value[BNG_RE_TX_DISCARDS] =
++			le64_to_cpu(hw_stats->tx_discard_pkts);
++		stats->value[BNG_RE_TX_ERRORS] =
++			le64_to_cpu(hw_stats->tx_error_pkts);
++		stats->value[BNG_RE_RX_ERRORS] =
++			le64_to_cpu(hw_stats->rx_error_pkts);
++		stats->value[BNG_RE_RX_DISCARDS] =
++			le64_to_cpu(hw_stats->rx_discard_pkts);
++		stats->value[BNG_RE_RX_PKTS] =
++			le64_to_cpu(hw_stats->rx_ucast_pkts);
++		stats->value[BNG_RE_RX_BYTES] =
++			le64_to_cpu(hw_stats->rx_ucast_bytes);
++		stats->value[BNG_RE_TX_PKTS] =
++			le64_to_cpu(hw_stats->tx_ucast_pkts);
++		stats->value[BNG_RE_TX_BYTES] =
++			le64_to_cpu(hw_stats->tx_ucast_bytes);
++	}
++	err_s = &rdev->stats.rstat.errs;
++	if (test_bit(BNG_RE_FLAG_ISSUE_ROCE_STATS, &rdev->flags)) {
++		rc = bng_re_get_roce_stats(&rdev->rcfw, err_s);
++		if (rc)
++			goto done;
++		bng_re_copy_err_stats(rdev, stats, err_s);
++		if (bng_ext_stats_supported(rdev->chip_ctx, rdev->dev_attr->dev_cap_flags)) {
++			rc = bng_re_get_ext_stat(rdev, stats);
++			if (rc)
++				goto done;
++		}
++	}
++
++done:
++	return BNG_RE_NUM_EXT_COUNTERS;
++}
+diff --git a/drivers/infiniband/hw/bng_re/bng_hw_counters.h b/drivers/infiniband/hw/bng_re/bng_hw_counters.h
+new file mode 100644
+index 000000000000..acfdc5a8fdeb
+--- /dev/null
++++ b/drivers/infiniband/hw/bng_re/bng_hw_counters.h
+@@ -0,0 +1,89 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++// Copyright (c) 2026 Broadcom
++//
++#ifndef __HW_COUNTERS_H__
++#define __HW_COUNTERS_H__
++
++struct bng_roce_stats;
++struct bng_re_ext_stat;
++
++enum bng_re_hw_enum_stats {
++	BNG_RE_RX_PKTS,
++	BNG_RE_RX_BYTES,
++	BNG_RE_TX_PKTS,
++	BNG_RE_TX_BYTES,
++	BNG_RE_RECOVERABLE_ERRORS,
++	BNG_RE_TX_ERRORS,
++	BNG_RE_TX_DISCARDS,
++	BNG_RE_RX_ERRORS,
++	BNG_RE_RX_DISCARDS,
++	BNG_RE_TO_RETRANSMITS,
++	BNG_RE_SEQ_ERR_NAKS_RCVD,
++	BNG_RE_MAX_RETRY_EXCEEDED,
++	BNG_RE_RNR_NAKS_RCVD,
++	BNG_RE_MISSING_RESP,
++	BNG_RE_UNRECOVERABLE_ERR,
++	BNG_RE_BAD_RESP_ERR,
++	BNG_RE_LOCAL_QP_OP_ERR,
++	BNG_RE_LOCAL_PROTECTION_ERR,
++	BNG_RE_MEM_MGMT_OP_ERR,
++	BNG_RE_REMOTE_INVALID_REQ_ERR,
++	BNG_RE_REMOTE_ACCESS_ERR,
++	BNG_RE_REMOTE_OP_ERR,
++	BNG_RE_DUP_REQ,
++	BNG_RE_RES_EXCEED_MAX,
++	BNG_RE_RES_LENGTH_MISMATCH,
++	BNG_RE_RES_EXCEEDS_WQE,
++	BNG_RE_RES_OPCODE_ERR,
++	BNG_RE_RES_RX_INVALID_RKEY,
++	BNG_RE_RES_RX_DOMAIN_ERR,
++	BNG_RE_RES_RX_NO_PERM,
++	BNG_RE_RES_RX_RANGE_ERR,
++	BNG_RE_RES_TX_INVALID_RKEY,
++	BNG_RE_RES_TX_DOMAIN_ERR,
++	BNG_RE_RES_TX_NO_PERM,
++	BNG_RE_RES_TX_RANGE_ERR,
++	BNG_RE_RES_IRRQ_OFLOW,
++	BNG_RE_RES_UNSUP_OPCODE,
++	BNG_RE_RES_UNALIGNED_ATOMIC,
++	BNG_RE_RES_REM_INV_ERR,
++	BNG_RE_RES_MEM_ERROR,
++	BNG_RE_RES_SRQ_ERR,
++	BNG_RE_RES_CMP_ERR,
++	BNG_RE_RES_INVALID_DUP_RKEY,
++	BNG_RE_RES_WQE_FORMAT_ERR,
++	BNG_RE_RES_CQ_LOAD_ERR,
++	BNG_RE_RES_SRQ_LOAD_ERR,
++	BNG_RE_RES_TX_PCI_ERR,
++	BNG_RE_RES_RX_PCI_ERR,
++	BNG_RE_OUT_OF_SEQ_ERR,
++	BNG_RE_TX_ATOMIC_REQ,
++	BNG_RE_TX_READ_REQ,
++	BNG_RE_TX_READ_RES,
++	BNG_RE_TX_WRITE_REQ,
++	BNG_RE_TX_SEND_REQ,
++	BNG_RE_TX_ROCE_PKTS,
++	BNG_RE_TX_ROCE_BYTES,
++	BNG_RE_RX_ATOMIC_REQ,
++	BNG_RE_RX_READ_REQ,
++	BNG_RE_RX_READ_RESP,
++	BNG_RE_RX_WRITE_REQ,
++	BNG_RE_RX_SEND_REQ,
++	BNG_RE_RX_ROCE_PKTS,
++	BNG_RE_RX_ROCE_BYTES,
++	BNG_RE_RX_ROCE_GOOD_PKTS,
++	BNG_RE_RX_ROCE_GOOD_BYTES,
++	BNG_RE_OOB,
++	BNG_RE_TX_CNP,
++	BNG_RE_RX_CNP,
++	BNG_RE_RX_ECN,
++	BNG_RE_REQ_CQE_ERROR,
++	BNG_RE_RESP_CQE_ERROR,
++	BNG_RE_RESP_REMOTE_ACCESS_ERRS,
++	BNG_RE_NUM_EXT_COUNTERS
++};
++
++struct rdma_hw_stats *bng_re_alloc_hw_port_stats(struct ib_device *ibdev, u32 port_num);
++int bng_re_ib_get_hw_stats(struct ib_device *ibdev, struct rdma_hw_stats *stats,
++			   u32 port, int index);
++#endif /* __HW_COUNTERS_H__ */
+diff --git a/drivers/infiniband/hw/bng_re/bng_re.h b/drivers/infiniband/hw/bng_re/bng_re.h
+index c290f015c82d..c492bc004612 100644
+--- a/drivers/infiniband/hw/bng_re/bng_re.h
++++ b/drivers/infiniband/hw/bng_re/bng_re.h
+@@ -9,6 +9,7 @@
+ #include "bng_res.h"
+ #include "bng_fw.h"
+ #include "bng_sp.h"
++#include "bng_hw_counters.h"
+ #include <linux/wait_bit.h>
+ #include <linux/workqueue.h>
+ #include <linux/xarray.h>
+@@ -273,6 +274,7 @@ struct bng_re_dev {
+ #define BNG_RE_FLAG_NETDEV_REGISTERED		0
+ #define BNG_RE_FLAG_RCFW_CHANNEL_EN		1
+ #define BNG_RE_FLAG_TBLS_ALLOC_INITED		2
++#define BNG_RE_FLAG_ISSUE_ROCE_STATS		29
+ #define BNG_RE_FLAG_MPC_FW_CHANNEL_EN		31
+ #define BNG_RE_FLAG_MPC_FW_THREAD_EN		32
+ #define BNG_RE_FLAG_MPC_DB_PAGE_EN		34
+@@ -300,6 +302,7 @@ struct bng_re_dev {
+ 	struct bng_mpc_ctx	*mpc;
+ 	struct bng_re_qpc_limit_info	qpc_limit_info;
+ 	struct bng_re_dpi		dpi_privileged;
++	struct bng_re_hw_stats		stats;
+ };
+ 
+ #define to_bng_re_dev(ptr, member)	\
+diff --git a/drivers/infiniband/hw/bng_re/bng_res.h b/drivers/infiniband/hw/bng_re/bng_res.h
+index e9c20d5eea22..d9064fb377bb 100644
+--- a/drivers/infiniband/hw/bng_re/bng_res.h
++++ b/drivers/infiniband/hw/bng_re/bng_res.h
+@@ -405,6 +405,16 @@ static inline u8 bng_re_base_pg_size(struct bng_re_hwq *hwq)
+ 	return pg_size;
+ }
+ 
++static inline bool _is_ext_stats_supported(u16 dev_cap_flags)
++{
++	return dev_cap_flags & CREQ_QUERY_FUNC_RESP_SB_EXT_STATS;
++}
++
++static inline int bng_ext_stats_supported(struct bng_re_chip_ctx *ctx, u16 flags)
++{
++	return _is_ext_stats_supported(flags);
++}
++
+ void bng_re_free_hwq(struct bng_re_res *res,
+ 		     struct bng_re_hwq *hwq);
+ 
+diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/hw/bng_re/bng_sp.c
+index 40fe509db724..f2b3c0234b90 100644
+--- a/drivers/infiniband/hw/bng_re/bng_sp.c
++++ b/drivers/infiniband/hw/bng_re/bng_sp.c
+@@ -915,3 +915,162 @@ int bng_sp_destroy_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
+ 
+ 	return 0;
+ }
++
++/*
++ * Free a response side buffer after a query.
++ *
++ * Firmware DMAs the response straight into the side buffer. If a posted
++ * command times out, the driver only abandons it, firmware may still
++ * write the response later. Freeing the buffer then would let firmware
++ * write into memory that has been reused, so leave this small buffer
++ * allocated in that case.
++ *
++ * A timeout reported before the command was posted, such as after a
++ * firmware stall was already detected, never exposed the buffer to
++ * firmware, so it is freed as usual to avoid leaking one on every call.
++ */
++static void bng_re_free_sbuf(struct bng_re_rcfw *rcfw, struct bng_re_rcfw_sbuf *sbuf,
++			     struct bng_re_cmdqmsg *msg, int rc)
++{
++	if (rc == -ETIMEDOUT && msg->posted)
++		return;
++
++	dma_free_coherent(&rcfw->pdev->dev, sbuf->size, sbuf->sb, sbuf->dma_addr);
++}
++
++int bng_re_get_roce_stats(struct bng_re_rcfw *rcfw, struct bng_roce_stats *stats)
++{
++	struct creq_query_roce_stats_resp resp = {};
++	struct creq_query_roce_stats_resp_sb *sb;
++	struct cmdq_query_roce_stats req = {};
 +	struct bng_re_cmdqmsg msg = {};
 +	struct bng_re_rcfw_sbuf sbuf;
-+	struct creq_query_srq_resp_sb *sb;
-+	struct cmdq_query_srq req = {};
 +	int rc;
 +
 +	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+			     CMDQ_BASE_OPCODE_QUERY_SRQ,
-+			     sizeof(req));
++			     CMDQ_BASE_OPCODE_QUERY_ROCE_STATS, sizeof(req));
 +
-+	/* Configure the request */
 +	sbuf.size = ALIGN(sizeof(*sb), BNG_FW_CMDQE_UNITS);
 +	sbuf.sb = dma_alloc_coherent(&rcfw->pdev->dev, sbuf.size,
 +				     &sbuf.dma_addr, GFP_KERNEL);
 +	if (!sbuf.sb)
 +		return -ENOMEM;
-+	req.resp_size = sbuf.size / BNG_FW_CMDQE_UNITS;
-+	req.srq_cid = cpu_to_le32(srq->id);
 +	sb = sbuf.sb;
++	req.resp_size = sbuf.size / BNG_FW_CMDQE_UNITS;
++	bng_re_fill_cmdqmsg(&msg, &req, &resp, &sbuf, sizeof(req),
++			    sizeof(resp), 0);
++	rc = bng_re_rcfw_send_message(rcfw, &msg);
++	if (rc)
++		goto bail;
++	stats->to_retransmits = le64_to_cpu(sb->to_retransmits);
++	stats->seq_err_naks_rcvd = le64_to_cpu(sb->seq_err_naks_rcvd);
++	stats->max_retry_exceeded = le64_to_cpu(sb->max_retry_exceeded);
++	stats->rnr_naks_rcvd = le64_to_cpu(sb->rnr_naks_rcvd);
++	stats->missing_resp = le64_to_cpu(sb->missing_resp);
++	stats->unrecoverable_err = le64_to_cpu(sb->unrecoverable_err);
++	stats->bad_resp_err = le64_to_cpu(sb->bad_resp_err);
++	stats->local_qp_op_err = le64_to_cpu(sb->local_qp_op_err);
++	stats->local_protection_err = le64_to_cpu(sb->local_protection_err);
++	stats->mem_mgmt_op_err = le64_to_cpu(sb->mem_mgmt_op_err);
++	stats->remote_invalid_req_err = le64_to_cpu(sb->remote_invalid_req_err);
++	stats->remote_access_err = le64_to_cpu(sb->remote_access_err);
++	stats->remote_op_err = le64_to_cpu(sb->remote_op_err);
++	stats->dup_req = le64_to_cpu(sb->dup_req);
++	stats->res_exceed_max = le64_to_cpu(sb->res_exceed_max);
++	stats->res_length_mismatch = le64_to_cpu(sb->res_length_mismatch);
++	stats->res_exceeds_wqe = le64_to_cpu(sb->res_exceeds_wqe);
++	stats->res_opcode_err = le64_to_cpu(sb->res_opcode_err);
++	stats->res_rx_invalid_rkey = le64_to_cpu(sb->res_rx_invalid_rkey);
++	stats->res_rx_domain_err = le64_to_cpu(sb->res_rx_domain_err);
++	stats->res_rx_no_perm = le64_to_cpu(sb->res_rx_no_perm);
++	stats->res_rx_range_err = le64_to_cpu(sb->res_rx_range_err);
++	stats->res_tx_invalid_rkey = le64_to_cpu(sb->res_tx_invalid_rkey);
++	stats->res_tx_domain_err = le64_to_cpu(sb->res_tx_domain_err);
++	stats->res_tx_no_perm = le64_to_cpu(sb->res_tx_no_perm);
++	stats->res_tx_range_err = le64_to_cpu(sb->res_tx_range_err);
++	stats->res_irrq_oflow = le64_to_cpu(sb->res_irrq_oflow);
++	stats->res_unsup_opcode = le64_to_cpu(sb->res_unsup_opcode);
++	stats->res_unaligned_atomic = le64_to_cpu(sb->res_unaligned_atomic);
++	stats->res_rem_inv_err = le64_to_cpu(sb->res_rem_inv_err);
++	stats->res_mem_error = le64_to_cpu(sb->res_mem_error);
++	stats->res_srq_err = le64_to_cpu(sb->res_srq_err);
++	stats->res_cmp_err = le64_to_cpu(sb->res_cmp_err);
++	stats->res_invalid_dup_rkey = le64_to_cpu(sb->res_invalid_dup_rkey);
++	stats->res_wqe_format_err = le64_to_cpu(sb->res_wqe_format_err);
++	stats->res_cq_load_err = le64_to_cpu(sb->res_cq_load_err);
++	stats->res_srq_load_err = le64_to_cpu(sb->res_srq_load_err);
++	stats->res_tx_pci_err = le64_to_cpu(sb->res_tx_pci_err);
++	stats->res_rx_pci_err = le64_to_cpu(sb->res_rx_pci_err);
++	if (!rcfw->init_oos_stats) {
++		rcfw->oos_prev = le64_to_cpu(sb->res_oos_drop_count);
++		rcfw->init_oos_stats = 1;
++	} else {
++		stats->res_oos_drop_count +=
++				(le64_to_cpu(sb->res_oos_drop_count) -
++				 rcfw->oos_prev) & BNG_RE_OOS_COUNT_MASK;
++		rcfw->oos_prev = le64_to_cpu(sb->res_oos_drop_count);
++	}
++
++bail:
++	bng_re_free_sbuf(rcfw, &sbuf, &msg, rc);
++	return rc;
++}
++
++int bng_re_qext_stat(struct bng_re_rcfw *rcfw, u32 fid,
++		     struct bng_re_ext_stat *estat)
++{
++	struct creq_query_roce_stats_ext_resp resp = {};
++	struct creq_query_roce_stats_ext_resp_sb *sb;
++	struct cmdq_query_roce_stats_ext req = {};
++	struct bng_re_cmdqmsg msg = {};
++	struct bng_re_rcfw_sbuf sbuf;
++	int rc;
++
++	sbuf.size = ALIGN(sizeof(*sb), BNG_FW_CMDQE_UNITS);
++	sbuf.sb = dma_alloc_coherent(&rcfw->pdev->dev, sbuf.size,
++				     &sbuf.dma_addr, GFP_KERNEL);
++	if (!sbuf.sb)
++		return -ENOMEM;
++
++	sb = sbuf.sb;
++	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
++			     CMDQ_QUERY_ROCE_STATS_EXT_OPCODE_QUERY_ROCE_STATS,
++			     sizeof(req));
++
++	req.resp_size = sbuf.size / BNG_FW_CMDQE_UNITS;
++	req.resp_addr = cpu_to_le64(sbuf.dma_addr);
++	req.function_id = cpu_to_le32(fid);
++	req.flags = cpu_to_le16(CMDQ_QUERY_ROCE_STATS_EXT_FLAGS_FUNCTION_ID);
 +
 +	bng_re_fill_cmdqmsg(&msg, &req, &resp, &sbuf, sizeof(req),
 +			    sizeof(resp), 0);
 +	rc = bng_re_rcfw_send_message(rcfw, &msg);
-+	if (!rc)
-+		srq->threshold = le16_to_cpu(sb->srq_limit) |
-+				 ((u32)sb->srq_limit_hi << 16);
++	if (rc)
++		goto bail;
 +
-+	/* After a timeout the command is only abandoned, firmware may still
-+	 * write the response. Leave the small buffer allocated in that case.
-+	 */
-+	if (rc != -ETIMEDOUT)
-+		dma_free_coherent(&rcfw->pdev->dev, sbuf.size,
-+				  sbuf.sb, sbuf.dma_addr);
++	estat->tx_atomic_req = le64_to_cpu(sb->tx_atomic_req_pkts);
++	estat->tx_read_req = le64_to_cpu(sb->tx_read_req_pkts);
++	estat->tx_read_res = le64_to_cpu(sb->tx_read_res_pkts);
++	estat->tx_write_req = le64_to_cpu(sb->tx_write_req_pkts);
++	estat->tx_send_req = le64_to_cpu(sb->tx_send_req_pkts);
++	estat->tx_roce_pkts = le64_to_cpu(sb->tx_roce_pkts);
++	estat->tx_roce_bytes = le64_to_cpu(sb->tx_roce_bytes);
++	estat->rx_atomic_req = le64_to_cpu(sb->rx_atomic_req_pkts);
++	estat->rx_read_req = le64_to_cpu(sb->rx_read_req_pkts);
++	estat->rx_read_res = le64_to_cpu(sb->rx_read_res_pkts);
++	estat->rx_write_req = le64_to_cpu(sb->rx_write_req_pkts);
++	estat->rx_send_req = le64_to_cpu(sb->rx_send_req_pkts);
++	estat->rx_roce_pkts = le64_to_cpu(sb->rx_roce_pkts);
++	estat->rx_roce_bytes = le64_to_cpu(sb->rx_roce_bytes);
++	estat->rx_roce_good_pkts = le64_to_cpu(sb->rx_roce_good_pkts);
++	estat->rx_roce_good_bytes = le64_to_cpu(sb->rx_roce_good_bytes);
++	estat->rx_out_of_buffer = le64_to_cpu(sb->rx_out_of_buffer_pkts);
++	estat->rx_out_of_sequence = le64_to_cpu(sb->rx_out_of_sequence_pkts);
++	estat->tx_cnp = le64_to_cpu(sb->tx_cnp_pkts);
++	estat->rx_cnp = le64_to_cpu(sb->rx_cnp_pkts);
++	estat->rx_ecn_marked = le64_to_cpu(sb->rx_ecn_marked_pkts);
 +
++bail:
++	bng_re_free_sbuf(rcfw, &sbuf, &msg, rc);
 +	return rc;
 +}
-+
-+int bng_sp_destroy_srq(struct bng_re_res *res, struct bng_sp_srq *srq)
-+{
-+	struct bng_re_rcfw *rcfw = res->rcfw;
-+	struct creq_destroy_srq_resp resp = {};
-+	struct bng_re_cmdqmsg msg = {};
-+	struct cmdq_destroy_srq req = {};
-+	int rc;
-+
-+	bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+			     CMDQ_BASE_OPCODE_DESTROY_SRQ,
-+			     sizeof(req));
-+
-+	/* Configure the request */
-+	req.srq_cid = cpu_to_le32(srq->id);
-+
-+	bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL, sizeof(req), sizeof(resp), 0);
-+	rc = bng_re_rcfw_send_message(rcfw, &msg);
-+	if (rc)
-+		return rc;
-+	bng_re_free_hwq(res, &srq->hwq);
-+
-+	return 0;
-+}
 diff --git a/drivers/infiniband/hw/bng_re/bng_sp.h b/drivers/infiniband/hw/bng_re/bng_sp.h
-index 26a5178d63a5..bdc046be1ffc 100644
+index bdc046be1ffc..74375615146b 100644
 --- a/drivers/infiniband/hw/bng_re/bng_sp.h
 +++ b/drivers/infiniband/hw/bng_re/bng_sp.h
-@@ -105,6 +105,28 @@ struct bng_sp_cq {
- 	atomic_t			nq_users;
+@@ -127,6 +127,86 @@ struct bng_sp_srq {
+ 	u16				eventq_hw_ring_id;
  };
  
-+/* SRQ SP layer structure */
-+/* The firmware takes a 24-bit SRQ size and limit */
-+#define BNG_SP_SRQ_SIZE_MAX		0xFFFFFFU
-+/* The first-WQE offset is passed to firmware in 4K units */
-+#define BNG_SP_FWO_4K_SHIFT		12
++struct bng_roce_stats {
++	u64	to_retransmits;
++	u64	seq_err_naks_rcvd;
++	u64	max_retry_exceeded;
++	u64	rnr_naks_rcvd;
++	u64	missing_resp;
++	u64	unrecoverable_err;
++	u64	bad_resp_err;
++	u64	local_qp_op_err;
++	u64	local_protection_err;
++	u64	mem_mgmt_op_err;
++	u64	remote_invalid_req_err;
++	u64	remote_access_err;
++	u64	remote_op_err;
++	u64	dup_req;
++	u64	res_exceed_max;
++	u64	res_length_mismatch;
++	u64	res_exceeds_wqe;
++	u64	res_opcode_err;
++	u64	res_rx_invalid_rkey;
++	u64	res_rx_domain_err;
++	u64	res_rx_no_perm;
++	u64	res_rx_range_err;
++	u64	res_tx_invalid_rkey;
++	u64	res_tx_domain_err;
++	u64	res_tx_no_perm;
++	u64	res_tx_range_err;
++	u64	res_irrq_oflow;
++	u64	res_unsup_opcode;
++	u64	res_unaligned_atomic;
++	u64	res_rem_inv_err;
++	u64	res_mem_error;
++	u64	res_srq_err;
++	u64	res_cmp_err;
++	u64	res_invalid_dup_rkey;
++	u64	res_wqe_format_err;
++	u64	res_cq_load_err;
++	u64	res_srq_load_err;
++	u64	res_tx_pci_err;
++	u64	res_rx_pci_err;
++	u64	res_oos_drop_count;
++	u64	active_qp_count_p0;
++	u64	active_qp_count_p1;
++	u64	active_qp_count_p2;
++	u64	active_qp_count_p3;
++};
 +
-+struct bng_sp_srq {
-+	struct bng_sp_pd		*pd;
-+	struct bng_re_dpi		*dpi;
-+	struct bng_re_hwq		hwq;
-+	struct bng_re_db_info		dbinfo;
-+	struct bng_re_sg_info		sginfo;
-+	u32				id;
-+	u16				wqe_size;
-+	u32				max_wqe;
-+	u32				max_sge;
-+	u32				threshold;
-+	/* Offset of the ring inside the first pinned page, 4K multiple */
-+	u32				fwo_offset;
-+	u16				eventq_hw_ring_id;
++struct bng_re_ext_stat {
++	u64	tx_atomic_req;
++	u64	tx_read_req;
++	u64	tx_read_res;
++	u64	tx_write_req;
++	u64	tx_send_req;
++	u64	tx_roce_pkts;
++	u64	tx_roce_bytes;
++	u64	rx_atomic_req;
++	u64	rx_read_req;
++	u64	rx_read_res;
++	u64	rx_write_req;
++	u64	rx_send_req;
++	u64	rx_roce_pkts;
++	u64	rx_roce_bytes;
++	u64	rx_roce_good_pkts;
++	u64	rx_roce_good_bytes;
++	u64	rx_out_of_buffer;
++	u64	rx_out_of_sequence;
++	u64	tx_cnp;
++	u64	rx_cnp;
++	u64	rx_ecn_marked;
++};
++
++struct bng_re_rstat {
++	struct bng_roce_stats	errs;
++	struct bng_re_ext_stat	ext_stat;
++};
++
++struct bng_re_hw_stats {
++	struct bng_re_rstat            rstat;
 +};
 +
  int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw);
  
  int bng_sp_alloc_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl, u16 size);
-@@ -141,4 +163,8 @@ int bng_sp_resize_cq(struct bng_re_res *res, struct bng_sp_cq *cq,
- void bng_sp_cq_untrack(struct bng_sp_cq *cq);
- int bng_sp_destroy_cq(struct bng_re_res *res, struct bng_sp_cq *cq);
+@@ -166,5 +246,8 @@ int bng_sp_destroy_cq(struct bng_re_res *res, struct bng_sp_cq *cq);
+ int bng_sp_create_srq(struct bng_re_res *res, struct bng_sp_srq *srq);
+ int bng_sp_query_srq(struct bng_re_res *res, struct bng_sp_srq *srq);
+ int bng_sp_destroy_srq(struct bng_re_res *res, struct bng_sp_srq *srq);
++int bng_re_qext_stat(struct bng_re_rcfw *rcfw, u32 fid,
++		     struct bng_re_ext_stat *estat);
++int bng_re_get_roce_stats(struct bng_re_rcfw *rcfw, struct bng_roce_stats *stats);
  
-+int bng_sp_create_srq(struct bng_re_res *res, struct bng_sp_srq *srq);
-+int bng_sp_query_srq(struct bng_re_res *res, struct bng_sp_srq *srq);
-+int bng_sp_destroy_srq(struct bng_re_res *res, struct bng_sp_srq *srq);
-+
  #endif
-diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniband/hw/bng_re/bng_verbs.c
-index 8ec0a19867b5..0f71740a254f 100644
---- a/drivers/infiniband/hw/bng_re/bng_verbs.c
-+++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
-@@ -1327,3 +1327,244 @@ int bng_re_poll_cq(struct ib_cq *ibcq, int num_entries, struct ib_wc *wc)
- 	 */
- 	return 0;
- }
-+
-+/* SRQ helper function */
-+static int bng_re_init_user_srq(struct bng_re_dev *rdev,
-+				struct bng_re_srq *srq,
-+				struct ib_udata *udata)
-+{
-+	struct bng_re_ucontext *cntx =
-+		rdma_udata_to_drv_context(udata, struct bng_re_ucontext,
-+					  ib_uctx);
-+	struct bng_sp_srq *sp_srq = &srq->sp_srq;
-+	struct bng_re_srq_req ureq = {};
-+	struct ib_umem *umem;
-+	size_t bytes;
-+
-+	/* srqva is mandatory, a shorter request cannot describe the ring.
-+	 * Fields past inlen (from an older library) stay zero.
-+	 */
-+	if (udata->inlen < offsetofend(struct bng_re_srq_req, srqva))
-+		return -EINVAL;
-+
-+	if (ib_copy_from_udata(&ureq, udata, min(udata->inlen, sizeof(ureq))))
-+		return -EFAULT;
-+
-+	/* The ring may start inside a page, firmware takes the offset in 4K
-+	 * units, so a finer alignment cannot be described.
-+	 */
-+	if (!IS_ALIGNED(ureq.srqva, BIT(BNG_SP_FWO_4K_SHIFT)))
-+		return -EINVAL;
-+
-+	/* Bound the ring size before pinning any user memory */
-+	if (sp_srq->max_wqe > BNG_SP_SRQ_SIZE_MAX ||
-+	    check_mul_overflow((size_t)sp_srq->max_wqe,
-+			       (size_t)sp_srq->wqe_size, &bytes))
-+		return -EINVAL;
-+
-+	bytes = PAGE_ALIGN(bytes);
-+	umem = ib_umem_get_va(&rdev->ibdev, ureq.srqva, bytes,
-+			      IB_ACCESS_LOCAL_WRITE);
-+	if (IS_ERR(umem))
-+		return PTR_ERR(umem);
-+
-+	srq->umem = umem;
-+	sp_srq->sginfo.umem = umem;
-+	sp_srq->sginfo.pgsize = PAGE_SIZE;
-+	sp_srq->sginfo.pgshft = PAGE_SHIFT;
-+	sp_srq->fwo_offset = ureq.srqva & ~PAGE_MASK;
-+	sp_srq->dpi = &cntx->dpi;
-+
-+	return 0;
-+}
-+
-+/* SRQ operations */
-+int bng_re_create_srq(struct ib_srq *ib_srq,
-+		      struct ib_srq_init_attr *srq_init_attr,
-+		      struct ib_udata *udata)
-+{
-+	struct bng_re_dev_attr *dev_attr;
-+	struct bng_re_ucontext *uctx;
-+	struct bng_re_dev *rdev;
-+	struct bng_re_srq *srq;
-+	struct bng_re_srq_resp resp = {};
-+	struct bng_re_pd *pd;
-+	struct ib_pd *ib_pd;
-+	int rc, entries;
-+
-+	ib_pd = ib_srq->pd;
-+	pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
-+	rdev = pd->rdev;
-+	dev_attr = rdev->dev_attr;
-+	srq = container_of(ib_srq, struct bng_re_srq, ib_srq);
-+	spin_lock_init(&srq->lock);
-+
-+	if (srq_init_attr->attr.max_wr > dev_attr->max_srq_wqes) {
-+		ibdev_err(&rdev->ibdev, "Create SRQ failed - max exceeded\n");
-+		rc = -EINVAL;
-+		goto exit;
-+	}
-+
-+	if (srq_init_attr->attr.max_sge > dev_attr->max_srq_sges) {
-+		ibdev_err(&rdev->ibdev,
-+			  "Create SRQ failed - max_sge %u exceeds supported %u\n",
-+			  srq_init_attr->attr.max_sge, dev_attr->max_srq_sges);
-+		rc = -EINVAL;
-+		goto exit;
-+	}
-+
-+	if (srq_init_attr->srq_type != IB_SRQT_BASIC) {
-+		rc = -EOPNOTSUPP;
-+		goto exit;
-+	}
-+
-+	/* Kernel SRQs need post_srq_recv, which is not supported yet */
-+	if (!udata) {
-+		rc = -EOPNOTSUPP;
-+		goto exit;
-+	}
-+
-+	uctx = rdma_udata_to_drv_context(udata, struct bng_re_ucontext, ib_uctx);
-+	srq->rdev = rdev;
-+	srq->sp_srq.pd = &pd->sp_pd;
-+	srq->sp_srq.dpi = &rdev->dpi_privileged;
-+	/* Allocate 1 more than what's provided so posting max doesn't
-+	 * mean empty
-+	 */
-+	entries = bng_re_init_depth(srq_init_attr->attr.max_wr + 1, uctx);
-+	/* max_srq_wqes is already one below the firmware maximum */
-+	if (entries > dev_attr->max_srq_wqes + 1)
-+		entries = dev_attr->max_srq_wqes + 1;
-+	srq->sp_srq.max_wqe = entries;
-+	srq->max_wr = srq_init_attr->attr.max_wr;
-+
-+	srq->sp_srq.max_sge = srq_init_attr->attr.max_sge;
-+	/* Size every WQE for the device maximum number of SGEs */
-+	srq->sp_srq.wqe_size = bng_re_get_rwqe_size(dev_attr->max_srq_sges);
-+	srq->sp_srq.eventq_hw_ring_id = rdev->nqr->nq[0].ring_id;
-+	srq->sp_srq.sginfo.pgsize = PAGE_SIZE;
-+	srq->sp_srq.sginfo.pgshft = PAGE_SHIFT;
-+
-+	rc = bng_re_init_user_srq(rdev, srq, udata);
-+	if (rc)
-+		goto fail;
-+
-+	rc = bng_sp_create_srq(&rdev->bng_res, &srq->sp_srq);
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Create HW SRQ failed!\n");
-+		goto fail;
-+	}
-+
-+	resp.srqid = srq->sp_srq.id;
-+	rc = ib_copy_to_udata(udata, &resp, min(sizeof(resp), udata->outlen));
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "SRQ copy to udata failed!\n");
-+		if (bng_sp_destroy_srq(&rdev->bng_res, &srq->sp_srq)) {
-+			/* Create fails, so the core drops the SRQ and nothing
-+			 * can retry the destroy. Release the queue memory
-+			 * instead of leaking it.
-+			 */
-+			ibdev_err(&rdev->ibdev, "Rollback of SRQ %u failed\n",
-+				  srq->sp_srq.id);
-+			bng_re_free_hwq(&rdev->bng_res, &srq->sp_srq.hwq);
-+		}
-+		goto fail;
-+	}
-+
-+	return 0;
-+
-+fail:
-+	ib_umem_release(srq->umem);
-+exit:
-+	return rc;
-+}
-+
-+int bng_re_modify_srq(struct ib_srq *ib_srq, struct ib_srq_attr *srq_attr,
-+		      enum ib_srq_attr_mask srq_attr_mask,
-+		      struct ib_udata *udata)
-+{
-+	struct bng_re_srq *srq = container_of(ib_srq, struct bng_re_srq, ib_srq);
-+	struct bng_re_dev *rdev = srq->rdev;
-+
-+	if (srq_attr_mask & IB_SRQ_MAX_WR) {
-+		/* SRQ resize is not supported */
-+		ibdev_dbg(&rdev->ibdev, "SRQ resize is not supported\n");
-+		return -EINVAL;
-+	}
-+
-+	if (srq_attr_mask & IB_SRQ_LIMIT) {
-+		unsigned long flags;
-+
-+		/* The limit is a count of posted WRs, so it cannot exceed the
-+		 * depth reported by query_srq (max_wr), which is one below the
-+		 * ring size.
-+		 */
-+		if (srq_attr->srq_limit > srq->max_wr)
-+			return -EINVAL;
-+
-+		/* The limit is programmed into HW, but the resulting
-+		 * NQ_BASE_TYPE_SRQ_EVENT is not decoded yet, so
-+		 * IB_EVENT_SRQ_LIMIT_REACHED is not delivered. The NQ event
-+		 * handler is added with the NQ servicing patches.
-+		 */
-+		dev_warn_once(rdev_to_dev(rdev),
-+			      "SRQ limit event delivery is not supported yet\n");
-+
-+		spin_lock_irqsave(&srq->lock, flags);
-+		srq->sp_srq.threshold = srq_attr->srq_limit;
-+		bng_re_srq_arm_db(&srq->sp_srq.dbinfo, srq->sp_srq.threshold);
-+
-+		spin_unlock_irqrestore(&srq->lock, flags);
-+		return 0;
-+	}
-+
-+	ibdev_err(&rdev->ibdev, "Unsupported srq_attr_mask 0x%x\n", srq_attr_mask);
-+	return -EINVAL;
-+}
-+
-+int bng_re_query_srq(struct ib_srq *ib_srq, struct ib_srq_attr *srq_attr)
-+{
-+	struct bng_re_srq *srq = container_of(ib_srq, struct bng_re_srq, ib_srq);
-+	struct bng_re_dev *rdev = srq->rdev;
-+	struct bng_sp_srq sp_srq = {};
-+	int rc;
-+
-+	/* Get live SRQ attr */
-+	sp_srq.id = srq->sp_srq.id;
-+	rc = bng_sp_query_srq(&rdev->bng_res, &sp_srq);
-+	if (rc) {
-+		ibdev_err(&rdev->ibdev, "Query HW SRQ failed!\n");
-+		return rc;
-+	}
-+
-+	/* Report the user-visible depth, not the ring size with its spare slot */
-+	srq_attr->max_wr = srq->max_wr;
-+	srq_attr->max_sge = srq->sp_srq.max_sge;
-+	srq_attr->srq_limit = sp_srq.threshold;
-+
-+	return 0;
-+}
-+
-+int bng_re_destroy_srq(struct ib_srq *ib_srq, struct ib_udata *udata)
-+{
-+	struct bng_re_dev *rdev;
-+	struct bng_re_srq *srq;
-+	int rc;
-+
-+	srq = container_of(ib_srq, struct bng_re_srq, ib_srq);
-+	rdev = srq->rdev;
-+
-+	rc = bng_sp_destroy_srq(&rdev->bng_res, &srq->sp_srq);
-+	if (rc) {
-+		/* The SRQ may still be live in firmware, keep its queue memory
-+		 * pinned. The core keeps the SRQ and may call destroy again.
-+		 */
-+		ibdev_err(&rdev->ibdev, "Destroy SRQ failed: %d\n", rc);
-+		return rc;
-+	}
-+
-+	ib_umem_release(srq->umem);
-+	srq->umem = NULL;
-+
-+	return 0;
-+}
-diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.h b/drivers/infiniband/hw/bng_re/bng_verbs.h
-index b11294558e8d..76263cf1b8a8 100644
---- a/drivers/infiniband/hw/bng_re/bng_verbs.h
-+++ b/drivers/infiniband/hw/bng_re/bng_verbs.h
-@@ -59,6 +59,15 @@ struct bng_re_cq {
- 	struct mutex		resize_lock;
- };
- 
-+struct bng_re_srq {
-+	struct ib_srq		ib_srq;
-+	struct bng_re_dev	*rdev;
-+	u32			max_wr;
-+	struct bng_sp_srq	sp_srq;
-+	struct ib_umem		*umem;
-+	spinlock_t		lock;		/* protect srq */
-+};
-+
- static inline u32 bng_re_init_depth(u32 ent, struct bng_re_ucontext *uctx)
- {
- 	/* @ent must be non-zero: roundup_pow_of_two(0) is undefined */
-@@ -66,6 +75,12 @@ static inline u32 bng_re_init_depth(u32 ent, struct bng_re_ucontext *uctx)
- 				   ent : roundup_pow_of_two(ent) : ent;
- }
- 
-+static inline u16 bng_re_get_rwqe_size(int nsge)
-+{
-+	/* RQ WQE header + SGEs */
-+	return 16 + (nsge * 16); /* header=16, each sge=16 bytes */
-+}
-+
- int bng_re_query_device(struct ib_device *ibdev, struct ib_device_attr *ib_attr,
- 			struct ib_udata *udata);
- int bng_re_modify_device(struct ib_device *ibdev, int device_modify_mask,
-@@ -114,4 +129,13 @@ int bng_re_pre_destroy_cq(struct ib_cq *cq);
- int bng_re_destroy_cq(struct ib_cq *cq, struct ib_udata *udata);
- int bng_re_poll_cq(struct ib_cq *ib_cq, int num_entries, struct ib_wc *wc);
- 
-+int bng_re_create_srq(struct ib_srq *ib_srq,
-+		      struct ib_srq_init_attr *srq_init_attr,
-+		      struct ib_udata *udata);
-+int bng_re_modify_srq(struct ib_srq *ib_srq, struct ib_srq_attr *srq_attr,
-+		      enum ib_srq_attr_mask srq_attr_mask,
-+		      struct ib_udata *udata);
-+int bng_re_query_srq(struct ib_srq *ib_srq, struct ib_srq_attr *srq_attr);
-+int bng_re_destroy_srq(struct ib_srq *ib_srq, struct ib_udata *udata);
-+
- #endif /* __BNG_RE_VERBS_H__ */
-diff --git a/include/uapi/rdma/bng_re-abi.h b/include/uapi/rdma/bng_re-abi.h
-index ebf2ff965fc9..dfba021bc69f 100644
---- a/include/uapi/rdma/bng_re-abi.h
-+++ b/include/uapi/rdma/bng_re-abi.h
-@@ -62,4 +62,15 @@ struct bng_re_resize_cq_req {
- 	__aligned_u64 cq_va;
- };
- 
-+struct bng_re_srq_req {
-+	__aligned_u64 srqva;
-+	__aligned_u64 srq_handle;
-+};
-+
-+struct bng_re_srq_resp {
-+	__u32 srqid;
-+	__u32 reserved;
-+	__aligned_u64 comp_mask;
-+};
-+
- #endif /* __BNG_RE_UVERBS_ABI_H__*/
 -- 
 2.43.5
 
