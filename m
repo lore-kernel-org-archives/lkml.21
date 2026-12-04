@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416127;
-	b=t5xelKB7UfHFMm8R2QpjnVyq+fOdgD5/02spWMK9646H7HGvCzjkLmPwxowEAppc7UPK
-	 oVcXe/y3DZRMoSkK5A8hh9TW/ehhsJrVcG2lfkPn3X2P3C9X1DaWOdTU7cKXntGVyYWkV
-	 l1Jhmn4GPLVKuvjksP/GhbRGcjLHmeV5TUicfcLly6YP86NxAbJ+4ffl+2Vape2ZVOkJR
-	 W1jxfP0xD+v4nULH33GM3k3NFYipTQqTbBofqSQAurq1m30KpaKP2/aHm+FYUMVIQca+v
-	 XZXs0GZHpadkSpeZeKWV9tA4lDzlSMpBAt8DfXZ944b0JQrSc47HAByZOJnJ+nRaepQ==
+	t=1796416162;
+	b=uiV4rFqwA/IIAI15gUoRayJzqfA+bM9Ly/wLEg5whGAQJEsoqRDPG7i5qDhTNPfNFBVS
+	 +5FMZSu+QYSuIPHBhBluEl152iomJxyzHdm0fb3Re0oNCjxNS78wY/kKmtZQX6wXru1A2
+	 gILyu9HyjYzBOMED3Rs7Rh9bauwuxICnpKz37vm/MGr9P4bPuont6jDIEjH4WLHCDLkJS
+	 FHw6fAxNJHy1/qNJRDFmv6eaJToGpFxETADchq+KIFYdkd83sGJwnEJv5fqbeQbVNKLxz
+	 Bv02OLFqcW1kpIdo/+XGd1p0LNHJzKOC33tvRxOjBDcovE73BXPGCAv8XcygvPLHPyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416127;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gEIiCpOTqPjci9LBgad06fmd4agar9BQpTTrrkb0yKo=;
-	b=iu6K96IbCh4QjZBqM+11WH9iXtaBBOEgMG9K1oQ3qOp+X4/qJznliRvrXCSKAJBmf1lQ
-	 wLK/DQHEal12CwY4D8McyisEEGZ3HDRTxhbFV6FQpDbXUbjkE+otl5xsDJrN+sk1jX2Ii
-	 R324J/3nEsCr52uxiD8r9nqr3YpLNSN7X7Q4aeLb9LZiJDpvCEXf979u0JP1RzAZmb1yz
-	 AaFIElNkwY/MF8LNPbBrC2BUI6sQLVP9RsIRAy07nQSq6hn0gmeRhmIL2Qd+WjT5i/URY
-	 kW+56Iy8OGUgGtkJjUuEI2XOjjTuUW6lFraYitoKIs7j39NVNqF+IzIEi0WRiYNbmmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416162;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=IBGRTcXBR6IOOcUbmti6LjCz2aePe6Q8Ej9fmL0SlQo=;
+	b=qfaSZtRQUTEgKbPH5MXiGPZ55AC1y2gQ6omaTBSVAAryoTXUi/gj7bByHYezbfI2p9JX
+	 J75sl6q5I/sSUvdHr8o1DYvoTiHSWzxjR7g2J9oIxFXTR4uoa4hQ5ZoMgFDj66gtUXG15
+	 /adzbEMrozNhENsd2o2w3QYDJZbWHIBPVH7COn0tIWDhwW0e4jyeUWrrJ9UhmQRmQiSrQ
+	 EYXTSzIVfQuDCFrXdC9EA5WXkZu4WTnjmRICtyIRs72pTW7GofxmZRDVWP4pkulRx1KLp
+	 47vM+7XAaIy9J46WwzbXaIMUXgv8HqIDUm3lcvBGNFquhoYm46WVKXZlr+qR/v1V4Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1VjMvN5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cM25gXUG;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 579CD606A322;
-	Fri,  4 Dec 2026 20:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D0B606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D0B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1VjMvN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B141F0093B;
-	Fri,  4 Dec 2026 20:28:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416127;
-	bh=gEIiCpOTqPjci9LBgad06fmd4agar9BQpTTrrkb0yKo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=J1VjMvN5ztuwTdnzDPioHbtgCvEvC0veZi6ieseR16dwWSxyNB9CnCdzcqqjXkfBh
-	 nybcvhgH7QvtsLbJb3UzMdQjqC8SMUd4UqT8k/dLKWmYmCF02GWkDQ+wPypmJyFxwL
-	 U9l/vzzPSo40oySPXjXt//R09KYDvpiv92c0U+c4BGUaFkbY8UaVoOZ6LhpYYzAif9
-	 lqvE3s5Jn6xFvZTRQW8RboA23R5scCbiau8YXyyzgtMztHMTgbk9xbeotiVqGE37+G
-	 xUfC7bF4IR2091SYMn7Z0x2baWs9PNFRH2DrMqzhnPilquwp1x6wrMYoUCCnI2ncdY
-	 qbKqcx4Sjeuew==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Fri, 04 Dec 2026 20:27:38 +0000
-Subject: [PATCH v7 7/7] kbuild: build rust crates in parallel with the rest
- of the build
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cM25gXUG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796416162;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IBGRTcXBR6IOOcUbmti6LjCz2aePe6Q8Ej9fmL0SlQo=;
+	b=cM25gXUGaw5C19xeXJ26stNIaDQVjBk1Pzkk8hfIPYyQsVoLJYpsCOBdNky68oUTHX5JEu
+	Elb+l413n/5ZHgzqGR/io2GaoeY1ZN0hr9UqU/Lyc3/KywY1bQWL96FEo4sV3kW/AUo5h6
+	sT2ZMLNwhGzDxdh/nKRyOSm/gEQm7ww=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-640-eTEuaJa8NT-kTjDxfb-MIQ-1; Fri,
+ 4 Dec 2026 20:29:18 +0000
+X-MC-Unique: eTEuaJa8NT-kTjDxfb-MIQ-1
+X-Mimecast-MFC-AGG-ID: eTEuaJa8NT-kTjDxfb-MIQ_1796416157
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A920C18B5F88;
+	Fri,  4 Dec 2026 20:29:17 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8F37FBBD;
+	Fri,  4 Dec 2026 20:29:16 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH 6.1.y 00/24] Fixes for various (mostly x86) KVM vulnerabilities
+Date: Fri,  4 Dec 2026 21:29:15 +0100
+Message-ID: <20261204202915.2226192-1-pbonzini@redhat.com>
+In-Reply-To: <20261204180423.2168641-1-pbonzini@redhat.com>
+References: <20261204180423.2168641-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,176 +78,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-build-speedup-v7-7-19a89034d8d1@kernel.org>
-References: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
-In-Reply-To: <20261204-build-speedup-v7-0-19a89034d8d1@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Geert Uytterhoeven <geert@linux-m68k.org>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>
-Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
- rust-for-linux@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4608; i=ljs@kernel.org;
- h=from:subject:message-id; bh=YrMgcfw0iKwiNTgr8GoTeIHKGoFjr/h8vZK95LQjFV0=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKFlex+H5Ob59R5NpZN/i5X7F3eJ/taaxb1P2yPOLH+/
- rsN3HMUOkpZGMS4GGTFFFmefxHfHyQSNq/zgr8bzBxWJpAhDFycAjARcyFGhk8rew/91p97acOF
- bWlPd9T4vA2TN3x5T9G+Y4bGxzbm2iaGf3o3C347sxx4Xcf/7NXN1+nxttbvruZFyye1J6S73N2
- 8jgkA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-When CONFIG_RUST is specified make prepare builds all of the rust
-components before descending into the tree.
+I didn't mean to send this, as it was prepared but (clearly) not tested.
+Too many branches to send out...
 
-This means nothing can be done until all of these are compiled, resulting
-in a stall at the start of every clean CONFIG_RUST build.
+I do intend to test and re-post it, but it will take a few days as there
+is a public holiday early next week.
 
-This also implicitly slows down every rust-capable LLVM allmodconfig build
-as this enables the CONFIG_RUST option.
-
-Fix this by allowing rust crates to be built alongside the C code.
-
-Remove the rust build from the make prepare step, then establish a
-dependency between rust code located elsewhere in the tree upon rust
-components contained in rust/.
-
-Do this by establishing a top-level list of directories containing rust
-code, KBUILD_RUST_DIRS, upon which the dependency is expressed.
-
-Finally, ensure that no rust code is located elsewhere and fail the build
-if any is found to ensure that nothing is missed in future.
-
-Care is taken to ensure the rust/ dependency is also established for any
-module being built to account for external rust modules which rely upon it,
-and that only one rust/ build will be performed at any one time.
-
-External rust modules builds are unaffected - make modules_prepare ...
-(where ... are other goals) will build rust/ first.
-
-The rustdoc and rusttest goals invoke rust/ directly rather than via
-Kbuild, so build rust/ first there too.
-
-Every Rust and C object was confirmed to be byte-for-byte identical after
-this change.
-
-Whole build, 128-thread Threadripper 9980X, best of N runs:
-
-                                         before   after     delta
-                                         -------------------------------
-  x86 defconfig+RUST, clean                36.5s    32.6s     -3.9s (-11%)
-  x86 allmodconfig, clean                 297.0s   278.3s    -18.7s (-6%)
-
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- Kbuild                 |  5 +++++
- Makefile               | 17 ++++++++++++++++-
- scripts/Makefile.build |  5 ++++-
- 3 files changed, 25 insertions(+), 2 deletions(-)
-
-diff --git a/Kbuild b/Kbuild
-index a6a0192dea08..9670556059dd 100644
---- a/Kbuild
-+++ b/Kbuild
-@@ -115,3 +115,8 @@ obj-$(CONFIG_NET)	+= net/
- obj-y			+= virt/
- obj-y			+= $(ARCH_DRIVERS)
- obj-$(CONFIG_DRM_HEADER_TEST)	+= include/
-+
-+# Rust code elsewhere in the tree depends upon rust/.
-+ifdef CONFIG_RUST
-+$(KBUILD_RUST_DIRS): | rust
-+endif
-diff --git a/Makefile b/Makefile
-index b41f613e42e4..879d124e1f69 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1416,11 +1416,14 @@ prepare0: archprepare
- 	$(Q)$(MAKE) $(build)=. prepare
- 	$(Q)$(MAKE) $(build)=scripts/mod
- 
-+ifdef CONFIG_RUST
-+export KBUILD_RUST_DIRS := drivers lib mm samples
-+endif
-+
- # All the preparing..
- prepare: prepare0
- ifdef CONFIG_RUST
- 	+$(Q)$(CONFIG_SHELL) $(srctree)/scripts/rust_is_available.sh
--	$(Q)$(MAKE) $(build)=rust
- endif
- 
- PHONY += remove-stale-files
-@@ -1767,6 +1770,14 @@ modules: modules_prepare
- # Target to prepare building external modules
- modules_prepare: prepare
- 	$(Q)$(MAKE) $(build)=scripts scripts/module.lds
-+ifdef CONFIG_RUST
-+# Avoid two instances of rust/ being built at any one time.
-+ifneq ($(filter modules_prepare,$(MAKECMDGOALS)),)
-+ifeq ($(filter all vmlinux modules %Image% dtbs rustdoc rusttest,$(MAKECMDGOALS)),)
-+	$(Q)$(MAKE) $(build)=rust
-+endif
-+endif
-+endif
- 
- endif # CONFIG_MODULES
- 
-@@ -2035,13 +2046,17 @@ rustavailable:
- # Documentation target
- #
- # Using the singular to avoid running afoul of `no-dot-config-targets`.
-+#
-+# rust/ is built alongside the rest of the tree, so must be built first here.
- PHONY += rustdoc
- rustdoc: prepare
-+	$(Q)$(MAKE) $(build)=rust
- 	$(Q)$(MAKE) $(build)=rust $@
- 
- # Testing target
- PHONY += rusttest
- rusttest: prepare
-+	$(Q)$(MAKE) $(build)=rust
- 	$(Q)$(MAKE) $(build)=rust $@
- 
- # Formatting targets
-diff --git a/scripts/Makefile.build b/scripts/Makefile.build
-index 0c4ec5b71658..5fad2bc6130e 100644
---- a/scripts/Makefile.build
-+++ b/scripts/Makefile.build
-@@ -381,8 +381,11 @@ quiet_cmd_rustc_o_rs = $(RUSTC_OR_CLIPPY_QUIET) $(quiet_modtag) $@
- 		$(cmd_ld_single)) \
- 	$(cmd_objtool)
- 
-+rust-dir-ok = $(or $(KBUILD_EXTMOD),$(filter rust $(KBUILD_RUST_DIRS),$(firstword $(subst /, ,$@))))
-+
-+# Ensure that any rust code located elsewhere from rust/ is listed in KBUILD_RUST_DIRS.
- define rule_rustc_o_rs
--	$(call cmd_and_fixdep,rustc_o_rs)
-+	$(if $(rust-dir-ok),,$(error $@: Rust code in a directory not listed in KBUILD_RUST_DIRS, see the top Makefile))$(call cmd_and_fixdep,rustc_o_rs)
- 	$(call cmd,gen_objtooldep)
- endef
- 
-
--- 
-2.56.1
+On Fri, 04 Dec 2026 19:03:59 +0100, Paolo Bonzini wrote:
+> Loongarch:
+> - Flush TLBs *before* dropping mmu_lock
+>
+> RISC-V:
+> - Flush TLBs *before* dropping mmu_lock
+>
+> x86:
+> - Flush TLB *before* dropping mmu_lock, and flush them entirely
+> - Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+> - Pin kvm->mm prior to borrowing mm when setting event channel
+> - Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
+> - Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
+> - Ensure guest FPU is resident in hardware when updating actual XFD MSR
+> - Ensure pCPU is valid before sending IPI to deliver posted IRQ
+>
+> Generic:
+> - Invalidate all GFN=>PFN caches when VM and/or its process is dying
+>
+> Paolo
+>
+> Hou Wenlong (3):
+>   KVM: x86/mmu: Move round_gfn_for_level() helper into mmu_internal.h
+>   KVM: x86/mmu: Fix wrong gfn range of tlb flushing in
+>     kvm_set_pte_rmapp()
+>   KVM: x86/mmu: Fix wrong start gfn of tlb flushing with range
+>
+> Jun Miao (1):
+>   KVM: Fix comments that refer to the non-existent
+>     install_new_memslots()
+>
+> Kyle Zeng (1):
+>   KVM: x86/mmu: Flush all TLB entries, not a precise range, when
+>     yielding
+>
+> Peter Zijlstra (1):
+>   ptrace: Convert ptrace_attach() to use lock guards
+>
+> Sean Christopherson (18):
+>   KVM: x86: Grab lapic_timer in a local variable to cleanup periodic
+>     code
+>   KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge
+>     SPTE
+>   KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out
+>     of __rmap_add()
+>   KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline
+>     wraps
+>   KVM: x86: Reset local APIC timer metadata on RESET, INIT, and
+>     KVM_SET_LAPIC
+>   KVM: VMX: Retry APIC-access page reload if invalidation is in-progress
+>   KVM: x86: Use standard mmu_notifier invalidate hooks for APIC access
+>     page
+>   KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may
+>     block/yield
+>   KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event
+>     channel
+>   KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+>   KVM: WARN if there are dangling MMU invalidations at VM destruction
+>   KVM: WARN if there are in-flight memslot updates when a VM's process
+>     exits
+>   KVM: Set mn_active_invalidate_count when the VM's mm is released
+>   KVM: Invalidate all GFN=>PFN caches when VM and/or its process is
+>     dying
+>   x86/fpu: Bail early from guest XFD update if XFD isn't supported
+>   x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't
+>     in-use
+>   x86/fpu: Ensure guest FPU is resident in hardware when updating actual
+>     XFD MSR
+>   KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted
+>     IRQ
+>
+>  Documentation/virt/kvm/locking.rst |   2 +-
+>  arch/x86/kernel/fpu/core.c         |  37 ++++---
+>  arch/x86/kvm/lapic.c               |  79 ++++++++++-----
+>  arch/x86/kvm/mmu/mmu.c             |  75 ++++++++++----
+>  arch/x86/kvm/mmu/mmu_internal.h    |  14 +++
+>  arch/x86/kvm/mmu/paging_tmpl.h     |   5 +-
+>  arch/x86/kvm/mmu/tdp_iter.c        |  11 +--
+>  arch/x86/kvm/vmx/vmx.c             |  53 ++++++++--
+>  arch/x86/kvm/x86.c                 |  16 +--
+>  arch/x86/kvm/xen.c                 |   7 +-
+>  include/linux/kvm_host.h           |   7 +-
+>  include/linux/sched/task.h         |   2 +
+>  include/linux/spinlock.h           |  26 +++++
+>  kernel/ptrace.c                    | 154 ++++++++++++++---------------
+>  virt/kvm/kvm_main.c                |  78 +++++++++------
+>  virt/kvm/kvm_mm.h                  |   2 +
+>  virt/kvm/pfncache.c                |  12 +++
+>  17 files changed, 374 insertions(+), 206 deletions(-)
+>
+> -- 
+> 2.56.1
 
