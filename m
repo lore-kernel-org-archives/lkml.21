@@ -1,95 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642820;
-	b=k2DdM0NHIMsfoX0/izS75IczCosRGyndlrtfEVP/JDx7wP+qOAgN7x4+pso8F6Fmoz5y
-	 /17nYSyfmLGCgtB6LyweSnb81YMs2Gv6BoKnjlU32ajUtIPVz1YUSPSmwY3ZuVAu6FbEM
-	 5usHx8jSqfOUQVoxGKNzXOV7OrXiL1I7oN3fgMYRwigdqbPG1DLVE34tmXlXg71U7ceqL
-	 CfF/5dDaEUvD/kdCj9/8gJpi8BppNQf7Kar96AXaoD7YOvdQLKthur1gqcfEl5U+CevT2
-	 29Cz18STi7lflCUU3+gqQzL/kGMXEfwAjgT0h2M3/J6ZysrM9uuRWknIu26+WordtFw==
+	t=1796642853;
+	b=Md6jfIgznixYK7HiCIC58pADijOSQm1+Q0sJ3o2bK3JHLch8sd9F8+swyEbedYbvckG+
+	 Zfa1XAMRIYRAWxpLEX4e19ABquR/JDJ2fLFKHfvMI1NpuOIVDZR6KOLwfx2RcRok5qIrK
+	 oY0q/fn1TJoS6HNKB4iOX/9z9KyLzDemYPcXuJm+2C1vZKOpLtfhbQlsjzWktfFlr+zJ2
+	 CFz6tPPvN/Y2N6m5Nw3kcyashnJpFnMEpkHT5o/K4EBMvK//O96IFtcJTH5w8et3bfPl/
+	 mheJx7OTx7dMbQ89trD0hjR+ckR8V4GDxhtNcrL6ZCI3oceQ5zwsceFaaH8yEZ0nCyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iX9FkkNEFl7Rs9hdzp4z1iHSfW+4uzsk9HlZSdlNkV4=;
-	b=mdgHGGUA+TdvDsSU4QTViWFRRAMetQ5lCL6BROIWmd2ctZYBVAqK5wx3uw5m2RtSdbcI
-	 wP8N8S1kuOx3aC3lyYXm4fto681/GzU/k5HuNuxOh0gT4Q4bk3+/5rGKx4h7G3ZltfnlA
-	 3BjbMnu0Px+/hKS1zaIhVbLEfSBi0tiwZDVNwnnvZiW0WBQHaE1n7spi/lcRMpv0eethv
-	 gSmKLdfNU0SkYsKWmSCfV2Q4ZkrW8bXKDHg2SAswdzEs6UXEogynOoz8xLEI//KDZujlV
-	 3ARug+ce9J+QiTScigA0BoHG8XS7yywG3AZbfScjkBSmWVlX1HF0Q8uMlFyaA9MdNIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642853;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Ujm54Q5YSckW3dXFt0wmmMREOLyzplr+oFs/cel0r14=;
+	b=GT5qP3VZbE4Ekmd9TZTOQvWdTGEmEgytjcjTV3FCJAO6m2hUJ5sk+ah5g/7rHzBL+gX7
+	 flANhDulOZTbzsqN2a/1fA2d184HvMJi9bDEIQqXaTFiJ8WDKvl9fhwPVJK4C8eQsEuFj
+	 P+pzLaLIOm5j+gMg4RHAx5HKzf16RYfS8PqMtq2tEx7e2AV1jAVR5gi8DPJWn1ADMWUdK
+	 0qM9wL1IQTeRwvDvbN5UE/MIFatox9mr4JmPyhivvzy9uNjjZv1d8JGhK44yjRmnSnbIS
+	 jCDSp1zw8D5WCvneMlMH9MNnEQ7TaEo4zjEyVKDD2yi16eaYfj1/Ty4GF/QS90JqHXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=AQRa+J9Z;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uyqprvi6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B11A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 11:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B11A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09EA606A31D;
+	Mon,  7 Dec 2026 11:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=AQRa+J9Z
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso2175240a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 07 Dec 2026 03:26:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796642818; x=1797247618; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iX9FkkNEFl7Rs9hdzp4z1iHSfW+4uzsk9HlZSdlNkV4=;
-        b=AQRa+J9ZNH3GxMEap0bZl0qc1R2gqMulvoElgvErjUENynUPxN52Brc2/cm8uQE1/V
-         BRAkK250TA2K2htjHj7yTPc/VQrmlKaE6wst2Y5j/P7A2d89KLMqm56fz/bECT/cG19p
-         T6oEjkF3Nv7AD6qiEGrmbbOBS3UujsKibP48Y=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796642818; x=1797247618;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iX9FkkNEFl7Rs9hdzp4z1iHSfW+4uzsk9HlZSdlNkV4=;
-        b=RYeL49eXWRmDMBifuQEquZuKvfZKQt0uajGxXo48JTopNqAJQGLzvDEVqrP/Ka7i8R
-         vaVWdSmVEAxPaGxDvTIG5sr8y9VASzYptXVjm4Kzl293coX0B17Ty3uUwUwhFQKub6xi
-         x3pp55o6nkfSdBH4dj3+1ycZiUGjzEncN4G03WijWSj76Yq9+PhpitE4SrWhmo3JNsnj
-         AFXhMrKe2E7wfm8RZp4UbCuPU8Sm2++MwFUkeZfosjN2ZpkBBuJ4ey2uai7/RzVBog8g
-         dAEVdhyZ4LMYfG5lSkSTggjHI7sYb3UlKt2sz21XKVgbStR3Nllt1HDM9AKjpkPyYDui
-         xM+Q==
-X-Forwarded-Encrypted: i=1; AL+hErFNfUgJF2n+We0iTTs9hofoNGH7DWTtRUOMk87WIjivNogyK0mTg1b4vcUg1+r0UDxLzs8M6EHWTkB1ff8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/92/nhFxRLZI2FB+1NziTlGBbkfqB0xb5Jm7MAky3zwcsC5Vs2
-	XRzPprsKFS0brDo4NXkh9hF8zlbmet00pqmwx6kda1I7R9IrldKgedj1JKClaGcrG1E=
-X-Gm-Gg: AZFdTZcRR4vl4lL30HPXmggkfk40LuG4UqllLhCHQV4BeBaQ7XOo2ljFRLB76HiWTad
-	cCWt8B+tq/C481JqPABfuCyYrE4/QijPkRPzP3Yq62U8MSRFat3O/zDBcFecJwViaGGK8q7NGyO
-	lItj14md3ttCmvxRornSV0lnMozG4EGGhcHeA3lxNCpyg6YUhYYFMV/5sIiAZiTx/eOZIHs2VIy
-	Yoc01ygF+oyd4BatskNEwS6cL9/C+hYZlVMq8NlH9JnaArQvAPreDZdUaTA0cb6bzGILbAn4oid
-	553XKyG8Ts7CE8fWYWvuKlBLTOMqwJ0dRrGmQ6iOACY5Yj5++4oqrRoWpN0cB3FlAVCiFYBgE0k
-	1nE692b8MiScwA4mk0iTCAy6qa2/aam69vf5YEuuIP8N+vzK8OYqGsnemFGQbvjbChy89x25Yy2
-	9OQeMem9yOBgYR71Fv1kZf5v1onHggD31NLIbFzrfm6RkJo1Lpi2XETQtew0cQR1OlOUxM9j1NY
-	ISElsY8x3A6N/JXNt9bQLvjSVidNSqfS6yiNb6XRSK80towrSkUjycMoZxE5E1N7b9LF72KsE0g
-	O3e3KWVu/9JFDqsQ90obQ+jwVvynM090mtgjTwLjs7XMuheOTrTCPnKnzcxUecMZDBURCJG64Um
-	b5TYa1I1hH/2Frgh5rYPuEecbaqNNrXv6CO7Jl8OazoxVxzWsjkdk50wLoeoi0wrg
-X-Received: by 2002:a05:6a21:6b85:b0:3e8:e808:1b18 with SMTP id adf61e73a8af0-4156124560cmr7132927637.8.1796642818332;
-        Mon, 07 Dec 2026 03:26:58 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123564cc0sm4836346a12.10.2026.12.07.03.26.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 03:26:57 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: "Theodore Ts'o" <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH v2] ext4: check a cached xattr block before comparing it for sharing
-Date: Mon,  7 Dec 2026 16:56:52 +0530
-Message-Id: <20261207112652.2350490-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uyqprvi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7CC81F00936;
+	Mon,  7 Dec 2026 11:27:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796642853;
+	bh=Ujm54Q5YSckW3dXFt0wmmMREOLyzplr+oFs/cel0r14=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Uyqprvi6dZNRRhII9rP7KtHGbVYrvISPxSUAqj37fNv7/c5K0ZbCs5OoSToHjy+Pp
+	 yPgUzZbvh+lapPsGHM/r6k8rjtgk7sVqC4xbRU6GcSrSK8VYuq8r/Qwdd6WBXxgCr1
+	 FQZzQhslJDFBS7mw+lW3zPNoIw4eA+8mPju8Kn1h4kMTdFR2bPMHAKSh3uEVlESep2
+	 VxG1prepqrlTuthywYd40HGAzesNT/LNO+VSc5LTJPUeR/fWtVG99nhHV3PUgtMiNo
+	 KAUeK7Hv/NbV1UUWc2pfwRNU2/8viW3v9nQgW1wJ0goRAJm0yTUQC6HtrG024YpLt9
+	 2xt85oOTEQlRA==
+From: Mark Brown <broonie@kernel.org>
+To: Raju Rangoju <Raju.Rangoju@amd.com>, 
+ Krishnamoorthi M <krishnamoorthi.m@amd.com>, CL Wang <cl634@andestech.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Yang Shen <shenyang39@huawei.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Cheng Ming Lin <linchengming884@gmail.com>, 
+ Alvin Zhou <alvinzhou@mxic.com.tw>, 
+ Cheng Ming Lin <chengminglin@mxic.com.tw>, linux-spi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-riscv@lists.infradead.org
+In-Reply-To: <20261126-macronix-upstreaming-spi-driver-fixes-v1-0-ca8e924cca1b@bootlin.com>
+References: <20261126-macronix-upstreaming-spi-driver-fixes-v1-0-ca8e924cca1b@bootlin.com>
+Subject: Re: [PATCH 00/12] spi: Misc fixes around the dummy buswidth
+ handling
+Message-Id: <179639584600.164407.7172610689104842871.b4-ty@b4>
+Date: Fri, 04 Dec 2026 14:50:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,95 +72,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-ext4_xattr_block_cache_find() reads each block the mbcache offers with
-ext4_sb_bread() and hands it to ext4_xattr_cmp(), which memcmp()s the
-values at the candidate's own e_value_offs.  The mbcache entry outlives
-the buffer: once the clean buffer has been reclaimed, the block is read
-from disk again and nothing checks that copy.  If the block has changed
-on disk meanwhile - on a crafted image where a file's extent points at
-it, by a write to that file - e_value_offs can be anything up to 65535:
+On Thu, 26 Nov 2026 20:10:19 +0100, Miquel Raynal wrote:
+> spi: Misc fixes around the dummy buswidth handling
+> 
+> While working on the dummy.nbytes -> dummy.ncycles conversion and
+> especially the conversion of the spi controller drivers, I realized
+> there were many misuses of the buswidth (plus some misc enhancements).
+> 
+> This series is sometimes limiting the dummy buswidth to be the same as
+> the data buswidth, which means I am now flagging controllers (or at
+> least drivers) which I believe do not support 1-1-2, 1-1-4 or 1-1-8
+> transfers. This is required to avoid issues on the number of dummy
+> cycles on controllers handling the dummy phase as an amount of data
+> ("bytes"). For the controllers managing cycles we now have a much
+> cleaner alternative, which will be implemented in a following series.
+> 
+> [...]
 
-  BUG: KASAN: use-after-free in memcmp (lib/string.c:665)
-  Read of size 8 at addr ffff888027cfa3c0 by task poc/9468
-   memcmp (lib/string.c:665)
-   ext4_xattr_cmp (fs/ext4/xattr.c:3153) [inline]
-   ext4_xattr_block_cache_find (fs/ext4/xattr.c:3199) [inline]
-   ext4_xattr_block_set (fs/ext4/xattr.c:2074)
-   ext4_xattr_set_handle (fs/ext4/xattr.c:2518)
+Applied to
 
-Check the candidate with ext4_xattr_check_block() first.  If that
-fails, fail the setxattr() as the read error above does, and clear
-MBE_REUSABLE_B so that later lookups skip the block.  Mark the blocks
-that ext4_xattr_block_set() writes itself as verified, as
-ext4_ext_grow_indepth() does, so that a block still in memory only gets
-the header test.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
+Thanks!
 
-Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-v2: on a failed check, clear MBE_REUSABLE_B; mark the blocks ext4 writes
-itself verified, so sharing one costs no extra checksum (Sashiko review).
-v1: https://lore.kernel.org/r/20261206183029.1771074-1-piyus@iiitd.ac.in/
+[01/12] spi: amd: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/c14fc746cd35
+[02/12] spi: amlogic-spifc-a1: Fix a typo in a macro
+        https://git.kernel.org/broonie/spi/c/ccccf4135a30
+[03/12] spi: atcspi200: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/dc6920076ce4
+[04/12] spi: ath79: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/b9ba494333da
+[05/12] spi: atmel-quadspi: Drop redundant address buswidth check
+        https://git.kernel.org/broonie/spi/c/fe053e61237e
+[06/12] spi: atmel-quadspi: Reject SDR address with DDR data
+        https://git.kernel.org/broonie/spi/c/532ea486477d
+[07/12] spi: atmel-quadspi: Advertise DTR for the octal controller
+        https://git.kernel.org/broonie/spi/c/cf56e1a3679e
+[08/12] spi: hisi-sfc-v3xx: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/3569919c1d0c
+[09/12] spi: mtk-nor: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/9f67233396a6
+[10/12] spi: sg2044-nor: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/8e06e3bbf77a
+[11/12] spi: ti-qspi: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/eb14685d53bb
+[12/12] spi: zynq-qspi: Validate the dummy buswidth
+        https://git.kernel.org/broonie/spi/c/f96e0680783c
 
-Tested on d70570cf8003 (xattr.c as in master and ext4/dev): KASAN in
-memcmp() in 6 of 7 boots before; none in 2 boots with v2, where the first
-setxattr() fails with EUCLEAN and the next 29 get blocks of their own (with
-v1 all 30 failed).  Reproducer available on request.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
- fs/ext4/xattr.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 277731c424a0..5de5fd687c4f 100644
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -2218,6 +2218,7 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
- 			memcpy(new_bh->b_data, s->base, new_bh->b_size);
- 			ext4_xattr_block_csum_set(inode, new_bh);
- 			set_buffer_uptodate(new_bh);
-+			set_buffer_verified(new_bh);
- 			unlock_buffer(new_bh);
- 			ext4_xattr_block_cache_insert(ea_block_cache, new_bh);
- 			error = ext4_handle_dirty_metadata(handle, inode,
-@@ -3188,6 +3189,7 @@ ext4_xattr_block_cache_find(struct inode *inode,
- 	ce = mb_cache_entry_find_first(ea_block_cache, hash);
- 	while (ce) {
- 		struct buffer_head *bh;
-+		int error;
- 
- 		bh = ext4_sb_bread(inode->i_sb, ce->e_value, REQ_PRIO);
- 		if (IS_ERR(bh)) {
-@@ -3196,7 +3198,22 @@ ext4_xattr_block_cache_find(struct inode *inode,
- 						 (unsigned long)ce->e_value);
- 			mb_cache_entry_put(ea_block_cache, ce);
- 			return bh;
--		} else if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
-+		}
-+		/*
-+		 * The mbcache entry outlives the buffer: if the buffer was
-+		 * dropped since the block was checked, this is a fresh read
-+		 * that nothing has checked, and ext4_xattr_cmp() trusts the
-+		 * value offsets.
-+		 */
-+		error = ext4_xattr_check_block(inode, bh);
-+		if (error) {
-+			/* Do not offer this block for sharing again. */
-+			clear_bit(MBE_REUSABLE_B, &ce->e_flags);
-+			brelse(bh);
-+			mb_cache_entry_put(ea_block_cache, ce);
-+			return ERR_PTR(error);
-+		}
-+		if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
- 			*pce = ce;
- 			return bh;
- 		}
--- 
-2.34.1
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
