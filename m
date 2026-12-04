@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349390;
-	b=L5vvd4Ue6FZXLCGsLYfm6SxYKiRQwhAQOtoUKCBzArCVIaMu8iSZ4WJ/lajOqn+qPuJp
-	 os2fLZX5kDgAez2v/2jSvyDHlt6kGRceofAwUhVshowki0MiGQjmM5l2dhReW9BfaMexM
-	 JpsX2X80u2S4+vwC3jxYYFwQ+UH+vaaoKO/SNf86XHif3LE+vcndjKqSJIfU2lS5VKreG
-	 7T6Y7AsT/c5Hxea//ZwtM/MZ6paSchuF42LG6j2fcAId1Lb2HZ3I+7PGq0HbBsOI1z8vX
-	 tNQzlfKe9y9gvUs6Ju0jNPe3Ky1ZLbTMdEncGxMeokXoeomnvnVpA8K/gb4uImTxGbg==
+	t=1796349453;
+	b=zIiKIvTrqlCEC5Qsd1D1eghabc3qdWV13M4vt1/Y0w/jvinPV4jj+Rex0TJIFiyXCfal
+	 VPq6HvWoqG/7FiB+XBwAX0yVmmFFRIxkpSYgcgtue1eZbMfvH3j7BlQkOcmfR9N2iRsmm
+	 qsvK4iXc1J59j/VCHILaNuJUXk6I7/8vSdkHUObt5vyqngnh7u8oAGU8LjCsRAJrJhQBE
+	 p7PzfJO75Cvmx5lEDOeOn/C5knPHJLS7l79dJRssVvH+aCklZVQMP3koaagELQKWVoZiz
+	 SH8bxcnaKkMDu1bNvOMdUVP+pVeL9Ssj+dZVNHLQYG20PfUT2gdCF+qxhlyqZZCQLWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349390;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6oWz2pMPchhgOEg8i7nfBhgktgQWE8GkQO4wVZmOY+E=;
-	b=V1l4AdLjmrfLnmgatWpnh3Gu5DSRLmRd+tKiOplebTp51hIGh/aa+jaraJaIt1tVGKg6
-	 s1h/+eqpJU98t1c6K5V8925uCAx0/OI1Fi1w9HfMryXYlZiZQKfb10+ai0lIlVTMoZzdj
-	 /1ds8tVAUfdDR2BsOZrwGhvJc7SUSO8B28tGvR7JwueoASq9LXy1tfLnSEbgZFei05jlh
-	 /tDKY1EN4LxUcDCTOfmTckZdlepwiAGFw75Sl/lQTL8u3v5kTGkZ6f2dCKyeyqjP93UsU
-	 C2TRj8LHvinXG+mYR9JF4PDBtyazVQKW/NGUegCZJCZIJ+Indxaoz+vQIqr+XzmDR2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349453;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=PUgXtkNsIEZu/0R/2jJj+ZLz83JMj9p4HIlJOo1jBp4=;
+	b=ygS2nQEUyrPbD9zN2xabbAiKlsztx/cD2o9QLRVnb5TqeLEhbxbgB2MXhw8Obc32VhRu
+	 RY06X0oXXOSqx7B+XtR6xElLp4WhzhrOROQGmvVg9n3BZ9QiNRwsgUETZhS2czy+5VSVs
+	 CZ8wzzGvyI403wI0OJXVphN8DKNvaapi+GJJr8T1A3my/RWgTH7FHiRg2ZyUm8iO4O/EE
+	 GFUI3nHPHMeRFKN13kBF5y24kqFwIWcJIgAzmn11sLEre4ztgWalKSQsbCT1PXFYvMrlp
+	 xfNg72VCd3O80prS3ASltasYztnIe7IA27/Ftnqj2WInwRhEPHtMhVRMZgo3mzXFenw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lDPPSxVj;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=aRdpiZn3;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D605606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:56:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D605606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40F5606A32C;
+	Fri,  4 Dec 2026 01:57:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E40F5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lDPPSxVj
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-944138ed63fso48049085a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:56:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796349389; x=1796954189; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6oWz2pMPchhgOEg8i7nfBhgktgQWE8GkQO4wVZmOY+E=;
-        b=lDPPSxVjh++pV1zxRguM/mgq1jVyUweFYri3MtKEwTAmAdtvkH8PpT195tOtReev3I
-         5c2cGelysKEZP4jbWadjdew/854HMxsSb3dFxDegdiCW+7yit74VFrc3Pxqlmpc3Z/ld
-         u5ocFjy0Re7+S+tOTT3fzGAYH1H/1bChJZyHbDSzy0c813cr1XQDagBhoUWMEX1amyHV
-         zTblw9VbX+7qegC+DbAYlIF/hVg+TrRJDQJJO13Q4EuFGCmOnP6oalWUffs/RvnCXoH+
-         83yYCG6jPzSuO47CjxcK4EmOY4rYE227bCDbTC9V0rpGBGPZO/Yu01bLTQpMVA0/o2zE
-         UlYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796349389; x=1796954189;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6oWz2pMPchhgOEg8i7nfBhgktgQWE8GkQO4wVZmOY+E=;
-        b=L9Pj5dM2HWPju6hIDULKec0r1Edo5ffTdtQum93DeHHTflkqSWCqTy+n3pqdPoxlay
-         QTL0WttwC/Pc3XanDWjDcaLXX/QMVmAvsR+SJleurNN+x583BTQw5RcvrXHmoVXtQ8YD
-         2rQRy4XEPDal+QKgWQI6Q/HPi1MY1jTD9GpBgqg7j2c0C8VUqabi/xcqG9x7b6Az+bc8
-         mxMp/p4Jms0EFRoNc7Q2FECKLKNRz1oGhEHphUWwfpj5UDBmN22KAVeSUp5WIDvhZBz4
-         FoNU5FVZFkLRnwaXM9nJXpcvJDltzbr5QkyLFbW3LwEHxyMCRiuGVCNviIoBqXI5izG0
-         DjTg==
-X-Forwarded-Encrypted: i=1; AL+hErG82aCggbOOjE7E2/PKWqBxBvwdr9Ua+f9OZ01SrtcyqVgW0YkqVlhHZ9itxOyscT8gfRD6cqaTIV856gE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X7ZYu1IXBBiflKvbjqvGykBml3+GVRNq1ZkFLBhJ1fMHFuI1x
-	y0PCEZqAm6jqwnKaomNYGnND1+tQB6U/SBPLBAiInxf5GWjha3tHk0DpJpEn/3VmVyAAYRyFWaj
-	e9+DFYqPqVw==
-X-Received: from qvbv19-n2.prod.google.com ([2002:a05:6214:85d3:20b0:91f:8f6:9128])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:28d4:b0:949:7c8c:54d1
- with SMTP id af79cd13be357-94a82f11998mr90074185a.52.1796349388828; Thu, 03
- Dec 2026 17:56:28 -0800 (PST)
-Date: Thu, 03 Dec 2026 20:56:28 -0500
-In-Reply-To: <62ca72824c5079c2266be2545337e55c@tipi-net.de>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=aRdpiZn3
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0BAC9227;
+	Fri,  4 Dec 2026 02:54:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796349288;
+	bh=JAejbCbRwM/GZCAJxr+xm/NB2l72Qr1KrEOwBbimnYU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=aRdpiZn3ET/tawHJW82Lf7CRErpBeREeCH/ZNXUhhRSI3XkuQNk00kfp/Lhpng3ab
+	 +QWePWcQoryo14a5183NpWuaWT3SuZDQTyKCnW2qAUPGAFpaCDvb3/81w/uJYZC92q
+	 O+ijUok7XCUvONOz41UJ4CUwl7+54y29Y0+VseHc=
+Date: Fri, 4 Dec 2026 10:57:23 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Ian Rogers <irogers@google.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Keke Li <keke.li@amlogic.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Subject: Re: [PATCH 1/5] media: amlogic: c3-isp: Set .owner = THIS_MODULE in
+ v4l2_file_operations
+Message-ID: <20261204015723.GA613470@killaraus.ideasonboard.com>
+References: <20261203171549.438355-1-irogers@google.com>
+ <20261203171549.438355-2-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,68 +66,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261127-nb-genet-mtu-nn-v2-v10-5-749c7cc45d97@tipi-net.de>
- <179586516579.3135.9485431888259061826@kernel.org> <62ca72824c5079c2266be2545337e55c@tipi-net.de>
-Message-ID: <willemb.c4b4c1ee8012@google.com>
-Subject: Re: [PATCH net-next v10 5/8] net: bcmgenet: split frames that end
- just past the transmit threshold
-From: willemb@google.com
-To: Nicolai Buchwitz <nb@tipi-net.de>, netdev-bot+sashiko@kernel.org, 
-	florian.fainelli@broadcom.com
-Cc: opendmb@gmail.com, bcm-kernel-feedback-list@broadcom.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, f.fainelli@gmail.com, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	pierremarinleclercq88@gmail.com, dave.stevenson@raspberrypi.com, 
-	justin.chen@broadcom.com
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203171549.438355-2-irogers@google.com>
 
-Nicolai Buchwitz wrote:
-> On 28.11.2026 12:26, netdev-bot+sashiko@kernel.org wrote:
+On Thu, Dec 03, 2026 at 09:15:43AM -0800, Ian Rogers wrote:
+> video_register_device() passes vdev->fops->owner to
+> __video_register_device(), which sets vdev->cdev->owner = owner so
+> chrdev_open() pins the V4L2 driver module while the device node is open.
+> When .owner is omitted in a const struct v4l2_file_operations,
+> vdev->cdev->owner is NULL and the driver module is not reference counted
+> on open().
+> 
+> Set .owner = THIS_MODULE in isp_cap_v4l2_fops, isp_params_v4l2_fops, and
+> isp_stats_v4l2_fops, found with Clang's require_explicit_initialization
+> attribute.
 
-> > [...]
+This sounds like a game of whack-a-mole. A better solution would be to
+improve the API to make this error impossible in the first place. I'll
+send an RFC.
 
-> > [Severity: Medium]
-> > bcmgenet_probe() computes the window for every part as:
-> >
-> >     priv->tx_thld_window = priv->dma_max_burst_length *
-> > ENET_BURST_UNIT;
-> >
-> > The 8 bytes per count comes from a single bcm2711 measurement at burst
-> > 0x08. The commit message says the bcm2711 sends nothing at 0x10, so the
-> > 0x10 case (16 * 8 = 128 bytes) was never measured.
-> >
-> > The 46 byte result shows the unit is at least about 5.75 bytes per
-> > count.
-> > Does it show that the unit is exactly 8, or that the window grows
-> > linearly
-> > with the burst count?
-> >
-> > v5_plat_data and bcm7712_plat_data both use DMA_MAX_BURST_LENGTH
-> > (0x10).
-> > Their real window could be wider than 128 bytes, for example because of
-> > a
-> > wider bus. In that case bcmgenet_xmit() would send a frame with
-> >
-> >     tx_thld_len + tx_thld_window <= skb->len < real window end
-> >
-> > without splitting it. If a shorter frame follows, wouldn't that bring
-> > back
-> > the Tx DMA stall where every later bcmgenet_init_dma() fails?
-> >
-> > Later in the series, "net: bcmgenet: allow the MTU to be changed"
-> > raises
-> > max_mtu for every GENET_IS_V5() part, so this becomes reachable on
-> > those
-> > 0x10 parts. Has the window been verified on any part that programs
-> > 0x10?
+> Fixes: fb2e135208f3 ("media: platform: Add C3 ISP driver")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+>  drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c | 1 +
+>  drivers/media/platform/amlogic/c3/isp/c3-isp-params.c  | 1 +
+>  drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c   | 1 +
+>  3 files changed, 3 insertions(+)
+> 
+> diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c
+> index 11d85f5342f0..da0506548d34 100644
+> --- a/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c
+> +++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-capture.c
+> @@ -502,6 +502,7 @@ static const struct v4l2_file_operations isp_cap_v4l2_fops = {
+>  	.poll = vb2_fop_poll,
+>  	.unlocked_ioctl = video_ioctl2,
+>  	.mmap = vb2_fop_mmap,
+> +	.owner = THIS_MODULE,
+>  };
+>  
+>  static int c3_isp_cap_link_validate(struct media_link *link)
+> diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+> index ae0777a20bda..686f22c99d69 100644
+> --- a/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+> +++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+> @@ -764,6 +764,7 @@ static const struct v4l2_file_operations isp_params_v4l2_fops = {
+>  	.poll = vb2_fop_poll,
+>  	.unlocked_ioctl = video_ioctl2,
+>  	.mmap = vb2_fop_mmap,
+> +	.owner = THIS_MODULE,
+>  };
+>  
+>  static int c3_isp_params_vb2_queue_setup(struct vb2_queue *q,
+> diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c
+> index 8a5d7e1a30c9..888a4a6434e8 100644
+> --- a/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c
+> +++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c
+> @@ -140,6 +140,7 @@ static const struct v4l2_file_operations isp_stats_v4l2_fops = {
+>  	.poll = vb2_fop_poll,
+>  	.unlocked_ioctl = video_ioctl2,
+>  	.mmap = vb2_fop_mmap,
+> +	.owner = THIS_MODULE,
+>  };
+>  
+>  static int c3_isp_stats_vb2_queue_setup(struct vb2_queue *q,
 
-> No. 46 bytes is what I measured on a bcm2711, which programs 0x08. The
-> 8 bytes per count is a fit based on that point, rounded up to 64 for
-> margin.
+-- 
+Regards,
 
-> Florian: Do you know (or can check the RTL) if the window is related to
-> DMA_SCB_BURST_SIZE at all?
-
-Is this a blocker?
+Laurent Pinchart
