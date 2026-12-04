@@ -1,67 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381013;
-	b=muDKQeMDWidOSvUH7lrJHlkO2Lyxm1XPLzWnTAp+XjrVRvp/bXuAciEnZ13TxFOgtCSm
-	 AKIWaO+41z990PUDI8VxlwODqYIgi3TermMWk9avQJeFTcXR6xcU/Aj3F/k+Uo7C5CQti
-	 XTha+vbe+7DMcsa8S6Upma/9M6AWshpb3QkRhzuF7QnVQ+hKvNXNWmvXvqTpcNkJ+jvHV
-	 J5jFmJDR2m2YednqIgUCcPNcZLUiqr6PKAxxfYbGRCMjQT24jAzsuF2mxXGnJxorguBTW
-	 IQMy+1Hp/y9vfAbbnS9ses2rKNyBGJL1mQ1oH8O4nuzfMfUN/CfS11VzylJ1TJ7KFAw==
+	t=1796381018;
+	b=4wmyIY0uyK5VdvnXgyZYoDyIdtSH8S9R/fodvPLxM/XOhk6zOX/+reno9K7DoF43XiJW
+	 X07PN1xC9b9RE+6bZP3dDkkz01VGwbMYrg8f6XTwsbVGvf7C3J+4R5PJG+YPvZ17VtAJL
+	 GGzug69VuF1JGPJurTYBhZEHusOVsK/JrOtIsGGKSUmwjXWdPbapwf6cu3NkTPHDWgs7n
+	 QhYomuNkMlUBQGQsAcevFXH6ahlur0SVgBtYdmCSvy7IVxHKUrugv25lDPJ7rssRcj+yz
+	 uXk1dhINkE08AMNql3YR3HkOcw8PGRGGvGcuysxhyaICf405vV2s0LmQNsm/mxXw14g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381013;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cC6FZNHgps4robaOTwrAIIRi8afOMaywj0zd6wKBa7c=;
-	b=1Y8rociSluV37hoCoSesjWgRkM65t26v2tuVI1OAYov82b4N3NyiHE8zBv2QNbsaV303
-	 aYIC+e+CdeNNXhH6/fAulGnKTM0DUzTrHFfVLa/ILQ5USj9nOWedfhu0rBca4Ng8knseT
-	 yPeWLutpcSe9bkVkQ43mcgPk/1uiouIZ4se37+r7r+hdYkKtWXBizae4FRUwhxf4ojKpG
-	 4zEK9jSHc3qJ2AQ7pbmD1HoHycso9nWL98iyiBSQ2lQEEi0y1cFKS85yfkcYq/PtkR6N8
-	 CbBNo9ix+XWd+kiE+ixv+98AdXLfG7NENmGBjnluLP42d5xY46GmRcRtPafkYRiXl2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381018;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m7W0eIIPljak/EtTZzjqJwyhzSWtrV4oUPK30v6sxy4=;
+	b=ZRtoAWswo5SBQP58MtA+f4CvqKqls4oj32MQU/scUtgGS2XBdziYIw9t+XRSt18U2bJs
+	 t1IUjkbTp+pt6G2Z9JeQmykk1i34ber6QF9P8wQylRz6ZyxD7kKOX41IOqZYYaQ/zVhXu
+	 EIzqTtRJidK1HIXxWLBXvMXXSl6eKQqk8L6BrGzvPdUdocrZ4lEJ1RjK6az22dE4qJ/ls
+	 W19FVg5lvBfkwpFqJxXJDP4/n2X/+0hAlI40sWH15RY/iAeAgKPfNZx+tqlND/vZwawNf
+	 bCX07BQxVTfY9dqEUjAIg5iP2g6x4ATctYu10SE7IrjUFJf/XSDSlJF4ADCMYFCQ+Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FMjtYk8r;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C928B606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:43:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C928B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQt5g+0R;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490AD606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:43:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490AD606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FMjtYk8r
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2C20114BF;
-	Fri,  4 Dec 2026 02:43:29 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4AE383F86F;
-	Fri,  4 Dec 2026 02:43:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796381012; bh=N/iFpVK3OKjqIu2WCbqGO9jVhxsyPxKp4/zcuO+/+JQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=FMjtYk8rMk/UWHNophrYEAiZfbMd8WHvXOS6+I2RIIbg51RMxMPA8CCExWQUn+Ql9
-	 FFureDrX1ru5WRfjMjV3j2vqa6a7Wk8MssO8dgjBiH/ZjsIRAQhn33MF2TA8SkE21T
-	 retEW9NPSillm5AEteEkyTmhnZAlG8p3A7IS6cNM=
-Date: Fri, 4 Dec 2026 10:43:27 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Harry Yoo <harry@kernel.org>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>, linux-mm@kvack.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQt5g+0R
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cddc597d062so498531a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:43:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796381016; x=1796985816; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m7W0eIIPljak/EtTZzjqJwyhzSWtrV4oUPK30v6sxy4=;
+        b=LQt5g+0Rpoerws9/1MkExHQxeuFoxRAT810NWqCKdiNy2eYqjohOJQKjmhiMDIOLY6
+         jrzx2vA4eGRPBclQf5RXQ/2ErzCE8gzvm3CLo+vvXzpEg/XnfE7QnWwlXFAXzxsjR4vu
+         LxzO/CYAtqXzfgTS4Vom9mo6Z4lzqiKkZQvOfQSBYkbKyWD5aTKERh/PFT3cWZEc33Y1
+         IMuiTlMiBpJ1J5hwLvDsqkh3OfNsiVm9kcp3Z5vX1bc+GiCWWNAqgxeWOG/g5K9O4tYJ
+         kuCUUgcUk4G3N43xRlR/1k8Uv4uzjVC32ldVd83bef9JsYlOyG7OTML4Lg7spyd69Ui1
+         E35w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381016; x=1796985816;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m7W0eIIPljak/EtTZzjqJwyhzSWtrV4oUPK30v6sxy4=;
+        b=N3uOtowgGbQlL09eVi6GiTAwXx/BzHWRGG22QYkuCXSXwBECqR+qndWuz//zsQvUwA
+         ONHPaxW12yI8WCD5EYP2kxJzgQOo2D/Y7X73pkSOsxW/J4eowKsyjmAXOGk7hwHI2lpr
+         qv3BYU/BbMYluMKAdvc9z719d9i9YMouIA8rqiY8SLwuleBTQQGHJuWZqDxSSGTmZn93
+         ZYCW9DCPe0eZzgGnitnTlHzGaMNrqM6k+aHeup52xk7az3VOvS0G90VK5nyUoY9Rwih2
+         ZydFGntva8N3KJIE81SPBJEj1vH64oOmGtBWuJH80YWfXhVLgcApVB/slgOuLxNnRmzJ
+         wGYg==
+X-Forwarded-Encrypted: i=1; AL+hErG1zwFfEhny6PzpbiKSVf1bgTCaOExQd9ApPvPObkXtKlBilVvgiC5SprcGGeBU4J3t3vqi+woA3/nIvI4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z88jlC1b72NNaLssibwjg50WsVKNQB+3RYD6idLmQoML39gXVVG
+	HsvRNDBGo0T1HG+w5lmgZkBeUZYcXJ6fyEbKkTwqCZiX7lUFMbYqKtOj
+X-Gm-Gg: AZFdTZdmCZcL5gM39wpMQVxXgrlWcxIOyZo+vsQRhcXl33VQ7h/KLdmaJRR7B6KEnNA
+	mbqXF4qJcVqDCtpukLbNGHPQjc5tq06JFwIHATBS7iYsmTsXCLRJWKQgpCnWUJPDkzGIh0aZfwD
+	MH6E6L+ZLM7NwahhcSxCm0rkqQpL8svEiA5vpD/gvv3K2b4tI5xXtbmZEdir8giWUzdjXc/PCLW
+	8HEmTS3THXYPqscXbIW8NHmEBwRzIrt9fCR2C6/N2YK0ZhqISaDASl/dtP/j45q7NLcWe22ddK4
+	N8YDoLZS+ZEcPN7e6R0QDeLD8FiG7vTwTfmIXu0Brqz+D7DlPYaZ8OdQeU/WePlndVNn3NhivwE
+	TpFxd87eesC1aFZ7LyvxnvzE8q+u1XjM8Uf193nMybpaUt2Nv1iLBduMEs7JkDaKaC2gO9qNzMh
+	X4O8NuzpsMmOUTmhhet1FZ0Sa3D7CYnXMpo5G2OzanYF4SvhQlUqtOvH+VdZCBmJuBR810LDVkc
+	Fs6JGYEqCFPYE7y5FjukJvYViBmJy132JP+394yKrbOam8XCWXaKJPzc5Qm9wO7tOImAdyH
+X-Received: by 2002:a05:6a21:888e:b0:3dd:a197:ede6 with SMTP id adf61e73a8af0-41562918c07mr1538128637.53.1796381016407;
+        Fri, 04 Dec 2026 02:43:36 -0800 (PST)
+Received: from archlinux ([2605:e440:15::152])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12a8d1edfsm399280a12.29.2026.12.04.02.43.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:43:35 -0800 (PST)
+From: Mikhail Kalashnikov <iuncuim@gmail.com>
+To: Vasily Khoruzhick <anarsoul@gmail.com>,
+	Yangtao Li <tiny.windzz@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	syzbot+527fed49e5b988882c9a@syzkaller.appspotmail.com,
-	Breno Leitao <leitao@debian.org>
-Subject: Re: [PATCH] mm/slub: don't let kmemleak report rcu sheaves
-Message-ID: <axKZT5kyaNJW56yb@arm.com>
-References: <20261113151837.123795-1-ngocthang2710.1999@gmail.com>
- <0e626675-c6f9-40d7-a4ae-de069154ada2@kernel.org>
- <avzduIJralOKBgxK@arm.com>
- <av3NBYxYXyYk_tjS@arm.com>
- <awbq19zVSt5cqM2V@thinkstation>
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	=?UTF-8?q?Juan=20Manuel=20L=C3=B3pez=20Carrillo?= <juanmanuellopezcarrillo@gmail.com>,
+	Andre Przywara <andre.przywara@arm.com>
+Subject: [PATCH v7 1/5] dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
+Date: Fri,  4 Dec 2026 18:43:02 +0800
+Message-ID: <05f62012c04954682f3090459e680de14e6eea37.1796378254.git.iuncuim@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796378254.git.iuncuim@gmail.com>
+References: <cover.1796378254.git.iuncuim@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,48 +113,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awbq19zVSt5cqM2V@thinkstation>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 02:10:45PM +0000, Harry Yoo wrote:
-> On Wed, Nov 18, 2026 at 04:06:29PM +0000, Catalin Marinas wrote:
-> > On Tue, Nov 17, 2026 at 11:05:28PM +0000, Catalin Marinas wrote:
-> > > diff --git a/mm/slub.c b/mm/slub.c
-> > > index 45e077c7526c..13b8e57d6dae 100644
-> > > --- a/mm/slub.c
-> > > +++ b/mm/slub.c
-> > > @@ -6278,6 +6278,14 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj, unsigned int free_flags)
-> > > 
-> > >  		local_unlock(&s->cpu_sheaves->lock);
-> > > 
-> > > +		/*
-> > > +		 * A sheaf allocated with kmalloc_nolock() is not tracked by
-> > > +		 * kmemleak, so neither its objects nor the rcu callback queued
-> > > +		 * after it would be scanned. Fall back to defer_kfree_rcu().
-> > > +		 */
-> > > +		if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK) && !allow_spin)
-> > > +			goto fail;
-> > > +
-> > >  		/* Don't wake up kswapd, it will cause deadlock under pi_lock */
-> > >  		empty = alloc_empty_sheaf(s, __GFP_NOWARN, alloc_flags);
-> > >  
-> > 
-> > For the objects queued in a sheaf, rather than the !allow_spin fallback
-> > above, it's simpler to move the kmemleak_ignore() call in
-> > kvfree_call_rcu() before kfree_rcu_sheaf(), so they are treated the same
-> > as on the non-sheaf path.
-> 
-> No strong opinion on this but kmemleak_not_leak() would let kmemleak
-> track objects queued in a sheaf?
-> 
-> Wondering it'd make sense to mark bnodes with kmemleak_not_leak() as
-> well instead of calling kmemleak_ignore() on all objects.
+The A523 has two thermal controllers built from the same register block,
+but they are wired differently and are not interchangeable in the device
+tree, so they need separate compatibles:
 
-bnodes are allocated with __get_free_page() and these objects are not
-tracked by kmemleak. Instead we'd need kmalloc_alloc/free() on bnodes
-but I think the existing kmemleak_ignore() is simpler, it covers other
-cases as well.
+  * THS0 has a single sensor (DRAM) and is addressed without a sensor
+    index, i.e. #thermal-sensor-cells = <0>. It uses CLK_GPADC0 and its
+    own interrupt.
+  * THS1 has four sensors (big CPU cluster, little CPU cluster, GPU and
+    NPU) that are addressed by index, i.e. #thermal-sensor-cells = <1>.
+    It uses CLK_GPADC1 and its own interrupt.
 
+A single compatible cannot describe both: #thermal-sensor-cells differs
+between them, and the driver also needs the sensor count to tell which
+calibration fields in the eFuse belong to which controller.
+
+Both controllers share the bus clock and the reset line, and both take
+their calibration data from the same two nvmem cells.
+
+The calibration data for both thermal controllers (THS0, THS1) is split
+across two nvmem cells at different offsets, requiring the two cells
+to be read and merged. To maintain backward compatibility, the name of
+the old cell remains "calibration" and the new cell is named
+"calibration-second-part".
+
+Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ .../thermal/allwinner,sun8i-a83t-ths.yaml     | 34 +++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
+index 3e61689f6..792081af5 100644
+--- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
++++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-ths.yaml
+@@ -24,6 +24,8 @@ properties:
+       - allwinner,sun50i-h5-ths
+       - allwinner,sun50i-h6-ths
+       - allwinner,sun50i-h616-ths
++      - allwinner,sun55i-a523-ths0
++      - allwinner,sun55i-a523-ths1
+ 
+   clocks:
+     minItems: 1
+@@ -47,11 +49,16 @@ properties:
+     maxItems: 1
+ 
+   nvmem-cells:
+-    maxItems: 1
+-    description: Calibration data for thermal sensors
++    minItems: 1
++    items:
++      - description: Calibration data for thermal sensors
++      - description: Additional cell in case of separate calibration data
+ 
+   nvmem-cell-names:
+-    const: calibration
++    minItems: 1
++    items:
++      - const: calibration
++      - const: calibration-second-part
+ 
+   allwinner,sram:
+     maxItems: 1
+@@ -107,6 +114,7 @@ allOf:
+             enum:
+               - allwinner,sun8i-h3-ths
+               - allwinner,sun20i-d1-ths
++              - allwinner,sun55i-a523-ths0
+ 
+     then:
+       properties:
+@@ -132,6 +140,26 @@ allOf:
+         - clock-names
+         - resets
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - allwinner,sun55i-a523-ths0
++              - allwinner,sun55i-a523-ths1
++    then:
++      properties:
++        nvmem-cells:
++          minItems: 2
++        nvmem-cell-names:
++          minItems: 2
++    else:
++      properties:
++        nvmem-cells:
++          maxItems: 1
++        nvmem-cell-names:
++          maxItems: 1
++
+ required:
+   - compatible
+   - reg
 -- 
-Catalin
+2.56.1
+
