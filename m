@@ -1,92 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397292;
-	b=R1hA8ko6Qv7/R+rERwAADZxOmszPcvU4ygGTcSn8RuAslfM6o+52UHrWbuVfD/KcCF2A
-	 6/su1Zt3GMyHfEOmTJvVAErRzKikkd6o0Y9Ujy0RG4x+No0tW/pCIkrsyOzTwgy/lReZc
-	 iz6aITIcwI+i4Mc8WllcH/q0Sig9SvXWoqzdZ0/CaJnBxLtfbitJvRjIoeZQ8csq5e2BA
-	 bYujNDnZoMz/lNw/iXSD1F+4i5yOEUTNMIKn9B5O5PeN32/KQw0uj4YkY7muxxrS0mKn5
-	 NyVnX/r5qonIbvMlu8C/lvvesrqIsuSkpKJ3XhkCVDQMAZUWMd3Kcu+hCljAZBGBcLg==
+	t=1796397295;
+	b=w5/0AUI6ZZU/YmpcJWD4M374r6+2SbhopZsKYIWzgaztUj9ebQlDO05MuR0IEL12qmCX
+	 EKt0PDwBI8h+1TowbodqxFeVYjsDwpR6mhRKeLbntyjiCUCMdSd29NC+08Wkechkg8woM
+	 K+MVt48mP1IRO0wdu21gJbaTgD4v6e7+zkzzIG3ZcSPxoU8krfSTRh+tLut0umRBLDWo/
+	 Xa8xYWdSvguApp7aiYbozCPtwL8KDdpeivAqp0YyphCzMKNc2D/t4paZp93vcwTxRP60R
+	 a8iKGpz8IQDzl+uB3wd8wY5Rcd2rh9WyQEFL5wzsv++CvGTjLfmFbsg4dMY0y1awpMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kG6oqlCMXPWT0U+k0i1XCPGxJl28DvddsWZBmB+/904=;
-	b=Cazp+/yyyyBiT9LWKDG2I4dq7J4hJYUy+JT/PhAgepQLKqgMMUcdO0x9ui5wftMq+NX4
-	 lkG8lFSPcx8Db9wtuXDENJiryfH6njwqgnpfvksPSsCVwSF/tbWC2hvfQf2XqSeuTv+3z
-	 Js8rklFIFcFKOg3WZC7RfINATTz34OCjxJ7JggE6gpsdCGkFdrUTxqytaFcsZ/gG1G+Wv
-	 lz0eG+c1vcONeVdXHBe+JTDiLfg+VejvpUnlBnTtCqROyPoVI7DQNwQBCy6FGu6dnM2DA
-	 sKDyMmRvTzhUZoM+Q75XazL0pVQxN4jfpoOChykAUi8pou+My7Cmjj39RhkGM1xwNsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397295;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=3l54ROGx8dplQSJ77C91dm70gwaP31G5QBauvCMrdeY=;
+	b=ZS4he6kMufzUhlsRNdpIYbvjsWOcI1FGdQkZYLEEHi18l8oC+Q1dnsoDQIOd8G6BIuxD
+	 hnsw9OJ+v2skXkQnNVuenTQVGCCjkO4y85WDL5i7BhOHS2HczLbHF15nyvS4htLqgzEdg
+	 hN6/ti2E+ibMCWHbOlUPs45EUY/uVT9kM0aCB8YCLkj3voLmQiPlICOlyv+B9xJu69oXm
+	 EA/3A3TCD3zyNDTNjC4opHRboAWJ6HMxPejBRqMvgt2lieirPtclXQYn8r8OLwrNZ0CVo
+	 +66TYoyYHJcpRuWSw5LUzrCZ3d7JsTt0pwe9ETYRUgZlPSE9YEPgvW7TNqXaQArIc+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=flhmtzpz;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=RvT6Bzs4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=os+Pm0PW;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5BC606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A5BC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6670A606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6670A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=flhmtzpz
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2efddf749e5so10748735ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:14:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796397291; x=1797002091; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kG6oqlCMXPWT0U+k0i1XCPGxJl28DvddsWZBmB+/904=;
-        b=flhmtzpzJrsySQliBnWJcJWciwOWij5ekovTzeFrBm8grT3mZ5WO4lE9r4qpKtK/Jx
-         LLhEG+6e9MTVgJYj+VecYN7/VWGO5Vu0jkCKQ/PvWmekoA8J9JdVvly0Bha8hBKgfo84
-         RATSWoEXsH6KWSC6TviLTwMQv9K1z0Pk7IHH0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397291; x=1797002091;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kG6oqlCMXPWT0U+k0i1XCPGxJl28DvddsWZBmB+/904=;
-        b=CvZTd1nlY09m0EpsLAAGnsDGzO7DnQHbcim1wfalgRqjs0hGe7gqUZg55QxnC6kswT
-         xDtuyVYP/DH2Qqu/Gvq9TELMEBq0XLDaraKF5YROrCU/q940VwCOiqXMFLVbhIiAobhn
-         8XtbEmLG1LDpWHLv++WS5vjFGCvCqI9UBjWtrawzqI7sRLFLgBgiDHWFQnV0bwhHCgpB
-         /Pi8WCOCiZne7H5/sUCqX3HFAIDmOW9PvJXDtVjvTLqg+KMNZUiWIfKqiDBQL98/mKec
-         g3JFFplM7E6dCRfQeWSjrz9atnw8IFM1ZN3gN5HRf8u3Q93SUQVcl6RYLu8b8a9C+M/U
-         vH9A==
-X-Forwarded-Encrypted: i=1; AL+hErEeniYG2/S7KrizafvbH6P9gWIb9J1C6LorKDdQ328P+ma/nF9QJNc21bXJgJAvHP2UvJkuDjn0wISWlAs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6WXr6dpIa8CdhOJTgbaVuDotGojW1zmPuZ4/vvGaN4HsFYGvs
-	IhhhJOxKKLMFw0uNCvcN6fO9gf59DZMWedr5761Ic4yTxI0CJzH/3apVksLXBO+8oAc=
-X-Gm-Gg: AZFdTZdww9Bp1Pwsh52F5iGFdJpKYiOWybrb22eGCnPwamigzaBsNapuIP/slnthXaT
-	+qPc3ficHQyLVGu5AgeNWUro60z0IFObFYLm2BpSbksGcHLZPYD1hnh5UNOqrLcUU+/O//7vU0h
-	P62yHXiMTmLJt6fPEf4jlfuPJFC1uyML6pcETTKCyDda8PL2V0S3/NMgOhU3hC/tJDXeWm/NLyW
-	4WG6Jgsl4igtqHZEfI0+zKkN+oyR1n8ULNFRd6zXjtQmRca4DpNQcVUGH729O0u3oZDjU5uvAUg
-	B0CSv1jLKEgi+Nq4LRwybVpOjpGAnf4Q64tRXO0VwqeKZKQECCzwDkgzZOJtRKj9WX4GrS1Teys
-	dcDykSRZvpR8NVoXaa1ng4L1PJXtoj5g5xBeLD/p4xINwnn5JPav7hH3uGFW37zo1pBB7V/gf0v
-	c9/itqVy9h+Tx/gaA0WgSgHap0vmpczMiTn7LwegpBxEE953XxQ/FvhqYW4ZTTKNp5iA+xH7ebc
-	7eCwAQDN6a20CjZ35UCLArpwoWpzTlpb4RQGFc7AJZ+YPLYWPBmBNbSbSKDBz523BshFrFNcUWn
-	YeZpFMtF0GkpyaNs6uBrUgLQmW4e4G15HFUU9lJeHvudqsS8sjmWWMacBOoWuRHXxUZh4AWdboz
-	A50F+t/EPM05IXj/Uu6Y5JI7xZ6xqqY+9GUYkvMHsOJoBfI6Em7BRin4H6Og35r+W
-X-Received: by 2002:a17:902:ec86:b0:2e9:5e06:3345 with SMTP id d9443c01a7336-2f197076780mr45156095ad.2.1796397290788;
-        Fri, 04 Dec 2026 07:14:50 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da61sm14284285ad.1.2026.12.04.07.14.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:14:50 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	linux-cifs@vger.kernel.org
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [BUG] ksmbd: slab-out-of-bounds read in ksmbd_compare_user() on session re-authentication
-Date: Fri,  4 Dec 2026 20:44:45 +0530
-Message-ID: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=RvT6Bzs4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=os+Pm0PW
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 681B01400152
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:14:53 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:14:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796397292;
+	 x=1796483692; bh=3l54ROGx8dplQSJ77C91dm70gwaP31G5QBauvCMrdeY=; b=
+	RvT6Bzs4Ii/Mkfdet7wd1R7XAllct7k2YOzd8vi6TpHTAy/y81CUNGvy5/OiouQm
+	baL0gEY4jPMHsr0IfVpdrZuNSaTRUOHHz0rd2iR9XB0WtvtvhNu3eJtsm7eN8cyx
+	iNdFuAgCh3V7IF7PveSOxvvA2yUnTfjTSuwE9q2kb73zmjobIUcpzOLYEgNSA6Sp
+	Pv4gDiE4DtyYXsg/s/a5HEF1gLPeTJ4rOEAybTPM1/3kYmIu9A+Q8C1ycYJhDcvd
+	mFwYBJW3U3PIsr/ujxH/jQn+gII89ernMZ4xQ5qesTxqMrOeYrScnicODgq3sq6v
+	ljcVsKa6LEzz3WeFEWVw3Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796397292; x=
+	1796483692; bh=3l54ROGx8dplQSJ77C91dm70gwaP31G5QBauvCMrdeY=; b=o
+	s+Pm0PWC0920VLJQo/+rrrwULtRF1AwZcU865g5alGTwEef82IpVVLpGjhJvod1u
+	yNm3uITDfdbEnBJd0n8O5EI1UTk0vYZaKpo/FqVhwpU15dPrce9wN3o7oRKC5Lmw
+	V+sEjIFWMEDP5X1wczLG4/X0sNpTSloLQO3Kb2NoKf6ynBmRtrfPU/UOZ3ZpY6GL
+	OiTu3QUk5VW0BoQPbZPulU0Op+0NKsBWfPpjjkOh8D+Rcb4VKqW6fo+WWVVmHxh1
+	tx1qrtRxJUX5flcgZBG2x1C43XMInmSJaPmnwgWpmJZO47oU2sJvyfpmE9yII5eM
+	QE3CjmrYhuqxb4s0jK/sw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796397292; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:A6mmZUb59Y6+7HLL3qrYscl2AGeAMLgLO9HJZlMujjcDkxX
+	mFCwGZcOFW7M/jCoWlgQlBGnUzoAhuW/HpDRYYnbI4eEjzgsxIQ3EHLuEWzyueJm
+	wH3jw5yMQcnajH7x00cBidfAPRyX2QMb8vmG2oVbEjxuFb0BwIVJT2w1hCJgo8FP
+	D0zvbr/ScyXfScv0aI3RiI9Gc0xKJ2qyZ7w8MP8GU1rKeml+LKvFUFFi+vatbp6n
+	/wiX6XZXCuRZLye1I5qoV7FyLo+fpGlVmJkwpR7U1dQXf6EC51fj3Nvew7L6BGuO
+	P5mHxXLk2FPMCyZ92llA2ppCPfEtQXBM/LopeRA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:rmsaEhyh4OHOy5+NgvUj/+/MKvMJz2BuXq1FDOY68K4=:V/7wSCeCZaYmnVVlf0XUpAlv3aad4YDMmQMWRg9udGU=;
+X-ME-Sender: <xms:7NgSa9nWNzahk5LiRztMutQmQP5cKodZnCrwo8HnuDzlJG6YeeHL2g>
+    <xme:7NgSazpEaFrxj82tyOS2C9Xo9B7lOAv29zfnf4eGv0ii5wlT5Ff3rNwYiamilPO75
+    j_dZkrxwPdP3VFqVf5EdYDn05UybOBxvie7ZJ1m6F6HcYKLCidG9BLD>
+X-ME-Proxy-Cause: dmFkZTEPDfI+361WdffWkjGTWPdTjGdYRpomHB9QiatQ5TMWtWzYqc4YBI8aQg5I1nAxPA
+    I0n6LncZLLE5jj048FfE0hYDLje6Y2aBc2zTSMmKEjSv8QxYVa0ATiCV4lis9Cm+UlSFx0
+    4qqVWIESBbMmdh3LkhhOlUojV0sORWZdwqmpt5gXiK06upGXpp/CpOOTNAvbYYEqpRxjk4
+    BvWq9IMLoIPUy/9+O5/khCjsLbynt+oSJx6Fajtcg2xsuPbUGsAsobpI1TYES834W8bBa0
+    OaDzVApdqgomPnukTOYq+FTNeiMlFQWdEJpLc/nuYtMpscEot6dJBFBz/vCQSkN5hp89SU
+    zzT8lf/RScT3yyc0cUaRPTvvdI4QYAzyrLbj7QDBOQtPY1tEpawDqXACA3pufn4osgp2u5
+    A/6Tu0Xu4OMlmo6O0Oltk8YBN5Lot/gBqda7ClijIMHM+I1anqFcRwrwyMguOqUx4G/6sJ
+    Ppj4UKkhq/LaBljSyj9RQ5lSqI+vnR2aOMTXco2nq9nBEE0J/tUF2VPkAGzNY4dZOY2lp2
+    AtwL5WsbjIWzMXLlgkNIXNmPhRmXXy0C+so9GfADgiPCkAhvfs0F1YFUZNde6F68olhcdN
+    35TzNrrlufd9Qn0DldALXt6tq4CkAMSJ7OCUeilfq/0vaiBsqPvPmMHmjqtg
+X-ME-Proxy: <xmx:7NgSa5K4vuTILadKbITKpJ7AYl4kMEMjEpV8vx2z5N5cGkg_ODdMag>
+    <xmx:7NgSa3bGbYC-Vj1Ty0xCE6WAKdZTeUEh4Hib4q5xqOQjOrAFczoVGQ>
+    <xmx:7NgSaz9gF4NjPJoEeNh1WkJIOQJ4WpxtDZ7wU0lmgCgGBez32h5DBg>
+    <xmx:7NgSawYDMLztu4QBOruM_00CrkmXeOpfL6_VjJ8tAJH6cwCuVi5dLw>
+    <xmx:7NgSazBXgoTOPe2Rle80uaLJwms87fj6CWhgABJV8IRwDpjE4mM6470t>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 59ED52C00085; Fri,  4 Dec 2026 10:14:52 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,135 +115,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261204151445.0JTQkluyTK-SmGb2K12_LG_pBCkcgyIqkEzh9Y-KTzQ@z>
+X-ThreadId: AGpaznFded8J
+Date: Fri, 04 Dec 2026 10:14:32 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Rong Zhang" <i@rong.moe>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ linux-kernel@vger.kernel.org
+Message-Id: <838fb650-2eb7-4c51-be0b-6a7148766402@app.fastmail.com>
+In-Reply-To: <e72ebb9d2acdc44a63249ad2588a097d69cf69c2.camel@rong.moe>
+References: <mpearson-lenovo@squebb.ca>
+ <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+ <20261204022032.3074618-4-mpearson-lenovo@squebb.ca>
+ <e72ebb9d2acdc44a63249ad2588a097d69cf69c2.camel@rong.moe>
+Subject: Re: [PATCH 03/13] platform/x86: lenovo: think-lmi: cache current value at init
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On Fri, Dec 4, 2026, at 8:28 AM, Rong Zhang wrote:
+> Hi Mark,
+>
+> On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+>> When we read in current BIOS setting at init, cache it then to avoid
+>> having to process it later, as it doesn't change.
+>> 
+>> This does introduce a couple of changes in behaviour:
+>> 
+>>  - If the attribute value is changed we modify the cached value to show
+>> what was set. Previously this would have read back the value - which
+>> would have been wrong, so this should be an improvement.
+>> 
+>>  - Previously a malformed attribute (invalid name or value) would have
+>> been registered, whereas now it is skipped. It is better not to show
+>> invalid entries
+>> 
+>> During code review it picked up that if attributes are cleared the
+>> setting pointer could be leaked with a driver re-probe.
+>> 
+>> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+>> ---
+>>  drivers/platform/x86/lenovo/think-lmi.c | 67 ++++++++++++++++---------
+>>  drivers/platform/x86/lenovo/think-lmi.h |  1 +
+>>  2 files changed, 43 insertions(+), 25 deletions(-)
+>> 
+>> diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
+>> index 63ea212b4bda..6580b1401f01 100644
+>> --- a/drivers/platform/x86/lenovo/think-lmi.c
+>> +++ b/drivers/platform/x86/lenovo/think-lmi.c
+>> @@ -1047,25 +1047,11 @@ static ssize_t display_name_show(struct kobject *kobj, struct kobj_attribute *at
+>>  static ssize_t current_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+>>  {
+>>  	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> -	char *item, *value;
+>> -	int ret;
+>> -
+>> -	ret = tlmi_setting(setting->wdev, setting->index, &item);
+>> -	if (ret)
+>> -		return ret;
+>>  
+>> -	/* validate and split from `item,value` -> `value` */
+>> -	value = strpbrk(item, ",");
+>> -	if (!value || value == item || !strlen(value + 1))
+>> -		ret = -EINVAL;
+>> -	else {
+>> -		/* On Workstations remove the Options part after the value */
+>> -		strreplace(value, ';', '\0');
+>> -		ret = sysfs_emit(buf, "%s\n", value + 1);
+>> -	}
+>> -	kfree(item);
+>> -
+>> -	return ret;
+>> +	guard(mutex)(&tlmi_mutex);
+>> +	if (!setting->current_value)
+>> +		return sysfs_emit(buf, "unknown\n");
+>> +	return sysfs_emit(buf, "%s\n", setting->current_value);
+>>  }
+>>  
+>>  static ssize_t possible_values_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+>> @@ -1204,8 +1190,16 @@ static ssize_t current_value_store(struct kobject *kobj,
+>>  				ret = tlmi_save_bios_settings("");
+>>  		}
+>>  	}
+>> -	if (!ret && !tlmi_priv.pending_changes) {
+>> -		tlmi_priv.pending_changes = true;
+>> +	if (!ret) {
+>> +		char *s;
+>> +
+>> +		if (!tlmi_priv.pending_changes)
+>
+> Is the `if' doing anything? Overriding true with true is idempotent.
+>
+agreed
 
-ksmbd_compare_user() compares two users' passkeys over the length of
-the first one only:
+>> +			tlmi_priv.pending_changes = true;
+>> +		/* Update setting so read back shows correctly */
+>> +		s = kstrdup(new_setting, GFP_KERNEL);
+>> +		kfree(setting->current_value);
+>> +		/* if kstrdup fails, show will handle null value */
+>> +		setting->current_value = s;
+>
+> Since new_setting is going to be freed later, i.e., no one else will use
+> it, why not assign it to setting->current_value directly?
+>
+> Hint: adopt __free() and guard(), and then no_free_ptr() is here to help
+> you.
+>
+Ack. I'm sure I tried this and then sashiko (run privately) complained about something...but I'll have a look at it again. I suspect I've made a meal of this.
 
-  fs/smb/server/mgmt/user_config.c:108
-      if (memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
+>>  		/* let userland know it may need to check reboot pending again */
+>>  		kobject_uevent(&tlmi_priv.class_dev->kobj, KOBJ_CHANGE);
+>
+> What's the intent here? Notify on every successful write or only on
+> tlmi_priv.pending_changes flip?
+>
 
-Each passkey is allocated by ksmbd_alloc_user() at the hash_sz of its
-own login response from the user-space daemon:
+Should be on a pending_changes flip...I need to revisit this section.
+Thanks
 
-  fs/smb/server/mgmt/user_config.c:59
-      user->passkey_sz = resp->hash_sz;
-      user->passkey = kmalloc(resp->hash_sz, KSMBD_DEFAULT_GFP);
-
-so nothing makes u2's passkey as long as u1's.  ntlm_authenticate()
-calls it when a client re-authenticates a session, with u1 the
-session's user and u2 the user just logged in for this request
-(fs/smb/server/smb2pdu.c:2344; the expired-session branch at 2355 makes
-the same call).  When the second login response carried a shorter
-hash, memcmp() reads past the end of the new passkey:
-
-  BUG: KASAN: slab-out-of-bounds in memcmp+0x51/0xd0 lib/string.c:665
-  Read of size 8 at addr ffff888040fc1dc0 by task kworker/2:2/3253
-  Workqueue: ksmbd-io handle_ksmbd_work
-   memcmp+0x51/0xd0 lib/string.c:665
-   bcmp+0x36/0x60 lib/string.c:697
-   ksmbd_compare_user+0x97/0xd0 fs/smb/server/mgmt/user_config.c:108
-   ntlm_authenticate+0x37e/0x9a0 fs/smb/server/smb2pdu.c:2344
-   smb2_sess_setup+0x155e/0x1730 fs/smb/server/smb2pdu.c:2774
-   __process_request+0x28f/0x4e0 fs/smb/server/server.c:163
-   __handle_ksmbd_work+0x440/0xbc0 fs/smb/server/server.c:296
-   handle_ksmbd_work+0x5f/0xa0 fs/smb/server/server.c:387
-
-  Allocated by task 3253:
-   __kmalloc_noprof+0x2ba/0x620 mm/slub.c:5562
-   ksmbd_alloc_user+0x13b/0x360 fs/smb/server/mgmt/user_config.c:60
-   ksmbd_login_user+0xb2/0x100 fs/smb/server/mgmt/user_config.c:28
-   session_user+0x1ba/0x240 fs/smb/server/smb2pdu.c:2294
-   ntlm_authenticate+0x212/0x9a0 fs/smb/server/smb2pdu.c:2328
-
-  The buggy address belongs to the object at ffff888040fc1dc0
-   which belongs to the cache kmalloc-8 of size 8
-  The buggy address is located 0 bytes inside of
-   allocated 1-byte region [ffff888040fc1dc0, ffff888040fc1dc1)
-
-How it is reached.  The reproducer registers itself as the ksmbd
-daemon over the ksmbd generic netlink family (KSMBD_EVENT_STARTING_UP),
-then connects to the server over TCP as an SMB 3.1.1 client and does
-an NTLMSSP session setup as user "u" twice on the same SessionId.  Its
-daemon answers the two LOGIN_REQUESTs for "u" with hash_sz 18 and then
-1, with KSMBD_USER_FLAG_GUEST_ACCOUNT set so the NTLMv2 check is
-skipped and the first setup leaves the session valid.  The second
-setup then compares the session's 18-byte passkey with the new 1-byte
-one.  It has reproduced every time we ran it: five runs on two
-kernels, one of them unprivileged (below).
-
-Impact - who can trigger it:
-
-  - The two lengths come from the daemon's login responses; an SMB
-    client controls only the account name and the NTLMSSP blobs.  So
-    the trigger is a daemon that reports a different hash size for the
-    same account on a later login.  We have not found a way to make
-    ksmbd.mountd do that from the network, but we have not audited
-    ksmbd-tools either.  This is the trust boundary of 7405d0ba2943
-    ("ksmbd: fix slab-out-of-bounds read in ksmbd_alloc_user()"),
-    which bounds hash_sz from above; nothing bounds it from below
-    against the session's earlier login.
-
-  - With CONFIG_SMB_SERVER_CHECK_CAP_NET_ADMIN=y, the default,
-    handle_startup_event() and handle_generic_event() require
-    CAP_NET_ADMIN, checked by netlink_capable() against the initial
-    user namespace.  An unprivileged user cannot register as the
-    daemon or send it a login response, from a user namespace either,
-    so on a default build this needs root (or a compromised or buggy
-    daemon).
-
-  - With that option disabled, neither handler checks anything.  We
-    ran the same reproducer as uid 65534 with every capability dropped
-    (CapEff and CapBnd 0), on a 7.4.0-rc5 build with the option off
-    and no daemon running: it registered as the daemon and triggered
-    the same KASAN report.  So on such a build any local user can
-    trigger it while ksmbd.mountd is not running.  While it is
-    running, handle_startup_event() refuses a second daemon, but
-    handle_generic_event() matches a response to its request only by
-    type and by a handle from an IDA, not by sender, so a forged
-    LOGIN_RESPONSE from another process would be accepted as well; we
-    have not tried that.
-
-  - What the read does: it reads up to passkey_sz bytes from a
-    shorter allocation, here 17 bytes past a 1-byte kmalloc-8 object.
-    Nothing read is returned to the client; the bytes only decide
-    whether the re-authentication is accepted or fails with
-    -EKEYREJECTED.
-
-Seen on 7.4.0-rc5 and REPRODUCED ON ksmbd-for-next (d70570cf8003,
-2026-12-04) with KASAN.  On 7.4-rc5 the read came from the
-valid-session call (smb2pdu.c:2344 there); on ksmbd-for-next the same
-program reached it through the expired-session call, smb2pdu.c:2402:
-
-  BUG: KASAN: slab-out-of-bounds in memcmp+0x8b/0xb0
-  Read of size 8 at addr ffff88805834a120 by task kworker/1:0/26
-   memcmp+0x8b/0xb0 lib/string.c:665
-   ksmbd_compare_user+0x82/0xb0 fs/smb/server/mgmt/user_config.c:108
-   smb2_sess_setup+0x222d/0x3610 fs/smb/server/smb2pdu.c:2402
-
-ksmbd_compare_user() and both calls are the same in mainline
-(007722b8211f, 2026-12-03).  The comparison has been this way since it
-was added in a58b45a4dbfd ("ksmbd: set RSS capable in
-FSCTL_QUERY_NETWORK_INTERFACE_INFO"), so v5.17 and later.
-
-A patch follows in reply to this mail.  Users whose passkeys differ in
-length are not the same user, so it compares the lengths before the
-bytes.  On ksmbd-for-next, same config and image before and after,
-only that change between the two builds:
-
-  without the patch   KASAN slab-out-of-bounds read, as above
-  with the patch      the same program runs to the end and the
-                      re-authentication is rejected (STATUS_ACCESS_DENIED,
-                      as before), no report, twice
-
-This was found by AI-driven fuzzing built on top of syzkaller; its
-analysis was then checked by hand against the code and every claim
-above was reproduced.  The reproducer is fuzzer-generated, runs the
-daemon and the client in one program over loopback, and we are happy
-to send it on request.
-
-Kapil Vaswani
-Piyus Kedia
+Mark
