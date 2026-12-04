@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354017;
-	b=WTbJpJFwrKulbaQr8k2ZGXUmwiLeRlAQ3eQCG8OIQ8PRJ2iIpbtXOI89VzVM7uAjxDPO
-	 jHJMp3CaYhkvP1zzRGLvaBHGilHBtqDa/qemnEhshjpwFke9+UKpJJRg8ljWXjkDULgTI
-	 bavV9VCVfu55MM5cBzeTEr8FIfmvVbmklhYHRZsR9DXP1rYkMQWLIDa8W9i11BMWV/0lq
-	 TS2TadTFEOx1R59+WmuC28mQmyPmJcpZsMaiFwrSvFivyvJjU3ynilxNJHhCEHQSTXhf5
-	 5ZaTMsyKeVIMGWwEaNwNirwWCUr0KXe44+Mc5K4S0OwRT9pilO9e0LHWQWbrcQ3fcWw==
+	t=1796354077;
+	b=WlrVlzSjNbWQ0mxXuOXhnnrENxCI+Jrgh/XM8zXkxiMwH9x4It/bqUxt0c+bUFZICU4p
+	 OSBcKs9pLF3OAvGAO3kPZvWJRWiaz1f7Q/6W+qGa8qw9bocm7KNeAcrG8OBX2Rb9vDCPU
+	 UIhas1ntJBOH4unCoUz4LHisqVrJsPS1Oh5FDLUOhYvmaDdOfmutIIXIeNF9Jrdj5//Bt
+	 bHKThcrGoKz+lylSpAoufoI++mNp5pKCLjqEPkX6MYxNw95TMp46QrYTw/H6G+ZYiLAq0
+	 gu4Z6CBgQfZRUiePLAFlzdkjYkstoZWUwwnG5MdEufLHYHI7KlVC9uiB5cK0cq0Q+3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354077;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/v2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=;
-	b=bbCPzkVwCcCyCNxGG/O3QIphBcCrWLzaKuU2wMf/gm356U5fHp5oPGy1ZAIF8xdUBBux
-	 m4bFd63cmhCiP9v4AMBatJXUktjfoEvnEhVcVLYP/pfLheAeHvansMqcqcr3aMMdHo+dR
-	 gs5HYY7pztM9NlvbjmiMjIqrX4u3sXRGaBU/xBMbWi+0G1iXmuDvN+bw7LNBj40RH/7yu
-	 u/DyAfNTq57e5YozXQ5UkyxG9OYsiF0UXsDEC56k6FZVhr/NUwic5JFEBh4RnI05/Y8q/
-	 4p83c3h4K6HfuFCQM5NEkrDq+Lz4RuJjUciheM2nE4WlVL/bsoLOgyWe9ybr6b0WD/w==
+	bh=mb4lX6O1U/TIfEvTbzRWfxRYNS7YriVRYnUqg3gee70=;
+	b=xeN9tjlkZ1HWC9Pf9hZgM+OomWkFooaoEV89Sao8A+Hpk2Q4hhU+W8U0QN/kuxI7Gb4y
+	 MZDiYuz2bTSGdmgrt5EBVwEWJ8ZAMBPH45+rWMxxO+2m+17CdwVKbcQJLO6teKoxY6QGN
+	 hwG32BGB8RLMip8oAQF6nA5MTrz2iyFxfgBYKtSU3nt8yqnwkNvUEWPg1hTuBSuiYsD8F
+	 qp+c/oPCQ5Fx6Af1Bz5YLuPk7gWPPmAsC4kWTe9s+DvqtcOCnBhWvP6yuccx0E8S85XAy
+	 OSzX5hOg8UKuFORwoc+Yq6Cpf/8VaGzLcH0v06gAAE9OfYJEbFO1DvDKvHVfATyPEQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CNzULhLf;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE36606A32C;
-	Fri,  4 Dec 2026 03:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE36606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915EC606A32C;
+	Fri,  4 Dec 2026 03:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 915EC606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CNzULhLf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/v
-	2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=; b=kgDoKiX0uxtDDK2Vf2
-	xFov7fjTAOA/eUUhK98RUEXeAA55PhZx7bUooeGV5uuSwWR2+eYumkYxVl0FBj97
-	b2j5EzCxvJd3QAbxb2EPTnkmKIXrPf2nvZ3Pe4G8qp3cXqR5P61Wc3sFQblNSSOL
-	x2GgiwzkIi6dAH/FQzLmoogvo=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mb
+	4lX6O1U/TIfEvTbzRWfxRYNS7YriVRYnUqg3gee70=; b=CNzULhLfU7iZ5Sr7jA
+	J0tFsAHBYxPjJQLXOpsRK1IUC/C6N6yNbSbRFo89jrCQ8fKFLhObZCUgeG7v/HbZ
+	S1/XryRhxS2XWvmc4wdghtZHj/6I5zhaLR7EPZS/o2SdOu4y0MMNwIiv/MNYjOvJ
+	/S8cte8AiqtXmOabEHGpzCGBY=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+LbLxJrwbC_NA--.19642S2;
-	Fri, 04 Dec 2026 11:13:32 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHjxMKMBJrLCX4MA--.50052S2;
+	Fri, 04 Dec 2026 11:14:18 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
+To: Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Hongren Zheng <i@zenithal.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] Input: cyapa - serialize firmware update and input unregister
-Date: Fri,  4 Dec 2026 11:13:31 +0800
-Message-ID: <20261204031331.1758678-1-zihengw03@163.com>
+Subject: [PATCH] usbip: vudc: check ep0->req_queue before list_last_entry() in get_gadget_descs()
+Date: Fri,  4 Dec 2026 11:14:17 +0800
+Message-ID: <20261204031417.1758713-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -61,87 +64,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H+LbLxJrwbC_NA--.19642S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw17KFy5Cw1UZF4xZF48tFb_yoW5WFy3pr
-	W5Wayjkr17t3y0q3sFyr4UZFWxKwn7KayYkrWkJ3WxAF45tryF9r98Ja4xCFyUJr98Cr4j
-	qF4kC3y5ua1UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RxismsSL9yZLgAA3c
+X-CM-TRANSID:_____wCHjxMKMBJrLCX4MA--.50052S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur18Jr4fCF4DGFy7ur15urg_yoW8Gw1kpF
+	s0grWUAr1xXF4fZry0yFs09a4F9wnxCry7KrySk3y5AF43Aw4q9r13t3sY9rs3ArWkZr42
+	gF4qqwnY9rW2vrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmOJ5UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gptvWsSMAqkzQAA3e
 
-cyapa_update_fw_store() checks, unregisters, and clears cyapa->input
-before acquiring state_sync_lock. Because kernfs only serializes writes
-per open file handle, two concurrent writes to update_fw on separate file
-descriptors can both observe a non-NULL cyapa->input and call
-input_unregister_device() twice on the same input_dev.
+get_gadget_descs() drops udc->lock to invoke udc->driver->setup(),
+reacquires the lock, and unconditionally calls list_last_entry() on
+&ep0->req_queue. If setup() did not queue a request or the queue was
+emptied while the lock was released, list_last_entry() computes an
+invalid struct vrequest pointer from the list head, leading to memory
+corruption in list_del() and usb_gadget_giveback_request().
 
-Calling input_unregister_device() while holding state_sync_lock would
-deadlock against cyapa_close() and invert lock ordering with
-input->mutex. Add a dedicated update_fw_lock mutex to serialize
-cyapa_update_fw_store() around unregistering cyapa->input and the
-subsequent state_sync_lock-protected firmware update and reinitialization.
+Check list_empty(&ep0->req_queue) after reacquiring udc->lock and return
+-EPROTO if no request is queued.
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: c806b0b84d20 ("Input: cyapa - add sysfs interfaces support in the cyapa driver")
+Fixes: ea6873a45a22 ("usbip: vudc: Add SysFS infrastructure for VUDC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/input/mouse/cyapa.h | 2 ++
- drivers/input/mouse/cyapa.c | 7 +++++++
- 2 files changed, 9 insertions(+)
+ drivers/usb/usbip/vudc_sysfs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/input/mouse/cyapa.h b/drivers/input/mouse/cyapa.h
-index ce951fe4516a..7e2b0712bb98 100644
---- a/drivers/input/mouse/cyapa.h
-+++ b/drivers/input/mouse/cyapa.h
-@@ -377,6 +377,8 @@ struct cyapa {
- 	 * to sync and wait other interface and detecting are done or ready.
- 	 */
- 	struct mutex state_sync_lock;
-+	/* Serializes firmware update and input_unregister_device() */
-+	struct mutex update_fw_lock;
+diff --git a/drivers/usb/usbip/vudc_sysfs.c b/drivers/usb/usbip/vudc_sysfs.c
+index 47f3a7d51..531b16958 100644
+--- a/drivers/usb/usbip/vudc_sysfs.c
++++ b/drivers/usb/usbip/vudc_sysfs.c
+@@ -44,6 +44,10 @@ int get_gadget_descs(struct vudc *udc)
+ 		goto out;
  
- 	const struct cyapa_dev_ops *ops;
+ 	/* assuming request queue is empty; request is now on top */
++	if (list_empty(&ep0->req_queue)) {
++		ret = -EPROTO;
++		goto out;
++	}
+ 	usb_req = list_last_entry(&ep0->req_queue, struct vrequest, req_entry);
+ 	list_del(&usb_req->req_entry);
  
-diff --git a/drivers/input/mouse/cyapa.c b/drivers/input/mouse/cyapa.c
-index c086d28f1412..24b4bcd33837 100644
---- a/drivers/input/mouse/cyapa.c
-+++ b/drivers/input/mouse/cyapa.c
-@@ -592,6 +592,7 @@ static int cyapa_initialize(struct cyapa *cyapa)
- 	cyapa->state = CYAPA_STATE_NO_DEVICE;
- 	cyapa->gen = CYAPA_GEN_UNKNOWN;
- 	mutex_init(&cyapa->state_sync_lock);
-+	mutex_init(&cyapa->update_fw_lock);
- 
- 	/*
- 	 * Set to hard code default, they will be updated with trackpad set
-@@ -1087,6 +1088,10 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 	else
- 		fw_name[count] = '\0';
- 
-+	error = mutex_lock_interruptible(&cyapa->update_fw_lock);
-+	if (error)
-+		return error;
-+
- 	if (cyapa->input) {
- 		/*
- 		 * Force the input device to be registered after the firmware
-@@ -1104,6 +1109,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 		 * previous state just as it entered fw update entrance.
- 		 */
- 		cyapa_reinitialize(cyapa);
-+		mutex_unlock(&cyapa->update_fw_lock);
- 		return error;
- 	}
- 
-@@ -1124,6 +1130,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 	}
- 
- 	mutex_unlock(&cyapa->state_sync_lock);
-+	mutex_unlock(&cyapa->update_fw_lock);
- 
- 	return error ? error : count;
- }
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
