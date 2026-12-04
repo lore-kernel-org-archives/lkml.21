@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369607;
-	b=IehkqqhwV7YYhCpvIwTykNtRJqStm6hqWhaMf5RLUrVVySAKkfGooCSfFlR73pEVpH6i
-	 vxljqzjIb2GE+JPsVOZclGR5eItVhrDUDfr5bArOaL2tnE/ZXdvq0M4Woqbm2Xw2U7Trx
-	 aBbpfM+NZNtTSAesNPNu97ezRvLWzsgaEloTSN+p82857d+TdwKQ1DOq//CigApxNKrr4
-	 FWny76rNnD0BHrAu6XD8eG73uHM+t6HDLnzbRPgWxtiu3sWaVuRa3NM8vlDbBWNRTrLFB
-	 k0758GM7vWWFg66yDYMQzkkoY4lpqaxkA2rZ8+iAsdrXS75+13cGTxUBpit2l+R1qfQ==
+	t=1796369622;
+	b=aFslQ+/JyUkp+eaqIYyjr4qeGozpZDqaPZF+BOjHW736gVeSXL9Oqy5kksSMUh1coUg7
+	 7PpS1AAgc6in475Tdd9hja1mbLdZShv+yv6loxrPKoP5jXmaXIXYItV9k1NlQchE4yTbh
+	 DO9mmBCcUCiJMufBAa7ygMJc0C+1Pl3SbCISqJMGBjuhUFW9k2s8+Hj3I+DOeu/5t4qke
+	 wLIgFAeVAAlR2c5eBNHqLjjTiCkjlArEmGdwmtWP2eEMMgHj0jyO2dpYjKsasRw+skzzi
+	 XYjhv/DldxUHaL6shYaF+PPMNE+H5KbU8EXom+x5crI9zWPA8otA6MVn4P3JNRrSdiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369607;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=VYsm+3SvCezoE4tqN0Vq+GAZfuf6hGmnlWq1UyEkrug=;
-	b=GwSrarlRVBIaBH7KN17Wc7lzKaLXN8YJWp8NxuWizJAzQiG+IwrB7ssZA8wt02jOS0wr
-	 I5yX9EaBI70Mt/2LqSbG7CHi8RijYC8GB6rmn/DoK4VMxGRE6/iFb66+lIYyOYAwwJINF
-	 t/L7qhvo7X7w05gOmVxLVIEcwGJfPAWZnq/nt/IoVwnPj22XW98ohJJuVHHKeRTJfAK9d
-	 uEa1tVF5Sai+NQk6LL05nKVeIXC0HZzlPw0Cnb9KS3+8VUEDbyh6DYKXvGYtOF13aeScB
-	 bfZKHmHs3ZvTFDA6I5vTyhNYhabxAFXMXlTXFr1PQTDb+Qs0pA67hXr/x4ZJhvjx1sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369622;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=2bT0o0oK7Vwq0GHJsSxjpxZjRbIBQhYsGcP7MOpDWZ0=;
+	b=tlGiftEbuAr5eCv2XouHzafDugey9QTXHVshK+0M+Gr57HxBgJd/b584sgxjPtVfVdJy
+	 H9vDfxHQ5wjxXEHsS3JSU0eVWQhWq6bxfrJJgZGgcnmhxmfXTKAPnMPSPxQTcp4U1XHf7
+	 HHwo5GbTylPJJvyCA0QIH4SKkxvKN/nlqsG5De7e15X2zkksXqme/rHl7lO9HnrAPTZRB
+	 YIbzUKXmztcjyyb3ccayvI+xKjQO3bMIotF5Rg+HYynjTZe4s1qSEl5F/GuV1MzkdXhj/
+	 8QWS7Yn+1FVs8x5dpDEZWE7WCmwBdirx/HRecG5LTCg91d1ZYK0ng/KvwsQOjYFPQyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="eWh5cd/L";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ibejntxH;
+	arc=none smtp.remote-ip=217.74.67.75
+Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BDD606A32C;
-	Fri,  4 Dec 2026 07:33:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7983C606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7983C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eWh5cd/L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796369606; x=1827905606;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=VYsm+3SvCezoE4tqN0Vq+GAZfuf6hGmnlWq1UyEkrug=;
-  b=eWh5cd/LHHDZ0BQhSJWPdQ9E6caV2ZTCLFs10lwkfO9LBRHMhi594qP3
-   rh7Y7AOBvSnC1ouRNac7baSzFyIw2BR8jFo9DvevN3/YGVyrQrZH0D8p4
-   bg2CZ51hTylqJ1lPkJOmJBJWUBFFwW5LONHF38HLYV5QVRB3biscS8DA6
-   dO2cm4f2W/dOE7Yo2M3ZwV3ly4QZ8KsibTpk64Y0ER7J4/os0wkufELev
-   tLAlm4CLgfB0B7fqAIDeZ/e35aYWqhIbVijM7fyLC9XYfZX5fpP0HaybT
-   3QOpJO5NfizW5hJKUivOEYlKQBAfOZU+qJJYWZwqirW7SqXNViT502VCb
-   w==;
-X-CSE-ConnectionGUID: P02Acaq8Qx+XDDvbjrNTuQ==
-X-CSE-MsgGUID: T6ASpoF4QKq/9VfdbUbvhw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5207045"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5207045"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:33:25 -0800
-X-CSE-ConnectionGUID: cxd73/kNRYGb5JvtYeGCtQ==
-X-CSE-MsgGUID: zKOKLsWkSFacyiEYg/d0GQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14272760"
-Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:33:20 -0800
-Message-ID: <7465e210-295a-431e-8621-9a93b22c0a24@linux.intel.com>
-Date: Fri, 4 Dec 2026 15:33:17 +0800
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=ibejntxH
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Fri,  4 Dec 2026 08:33:36 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: gregkh@linuxfoundation.org,
+	jiashengjiangcool@gmail.com,
+	yun.zhou@windriver.com,
+	zzzccc427@gmail.com,
+	bigeasy@linutronix.de,
+	nab@linux-iscsi.org
+Cc: Slawomir Stepien <sst@poczta.fm>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v3] usb: gadget: f_tcm: take the TPG in tcm_bind() instead of tcm_alloc()
+Date: Fri,  4 Dec 2026 08:33:32 +0100
+Message-ID: <20261204073332.1657586-1-sst@poczta.fm>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,367 +62,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 14/18] iommu/vt-d: Handle reattach of the restored
- domain
-To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- David Woodhouse <dwmw2@infradead.org>
-Cc: Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
- Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
- John Starks <dev@jstarks.net>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-15-skhawaja@google.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261123044949.3610702-15-skhawaja@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1796369618; bh=2bT0o0oK7Vwq0GHJsSxjpxZjRbIBQhYsGcP7MOpDWZ0=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=ibejntxH5gXmvfo7ZplmfwnAWFZVzHx++Q/JKNyDc/jbr4KzoWzWYwgqvCo0+FJ3h
+	 u9KbvWpnhTyua4O7YvH+fZh+zC3KKYzpy2OMj1gOmI5UT546DNfd0FDIQ9JLoEMF2C
+	 KvMA0CqQvRyi7WmVNj6LmJfoRLR7H8w2nE/2zLKI=
 
-On 11/23/26 12:49, Samiullah Khawaja wrote:
-> Reattach the restored domain to the preserved device using restored
-> domain ID. While reattaching do not setup the context and PASID entries
-> as those are preserved during liveupdate.
-> 
-> Note that in this phase nothing clears IOMMU_SER_FLAG_INCOMING of the
-> restored domain or the restored state of the device, so the restored
-> domain cannot be replaced yet. Replacing it is left to a later phase.
-> 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> ---
->   drivers/iommu/intel/iommu.c      |  36 ++++++-
->   drivers/iommu/intel/iommu.h      |  20 ++++
->   drivers/iommu/intel/liveupdate.c | 170 +++++++++++++++++++++++++++++++
->   3 files changed, 224 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> index a487b6ca0415..3b31d0962e33 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -3174,6 +3174,25 @@ intel_iommu_domain_alloc_second_stage(struct device *dev,
->   	return &dmar_domain->domain;
->   }
->   
-> +/*
-> + * A restored device translates through the preserved page table, so use the
-> + * stage of its preserved RID_PASID entry. The stage allocators reject flags
-> + * that the stage doesn't support.
-> + */
-> +static struct iommu_domain *
-> +intel_iommu_domain_alloc_restored(struct device *dev, struct intel_iommu *iommu,
-> +				  u32 flags)
-> +{
-> +	switch (intel_iommu_restored_pgtt(dev)) {
-> +	case PASID_ENTRY_PGTT_FL_ONLY:
-> +		return intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
-> +	case PASID_ENTRY_PGTT_SL_ONLY:
-> +		return intel_iommu_domain_alloc_second_stage(dev, iommu, flags);
-> +	default:
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +}
-> +
->   static struct iommu_domain *
->   intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
->   				      const struct iommu_user_data *user_data)
-> @@ -3185,6 +3204,9 @@ intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
->   	if (user_data)
->   		return ERR_PTR(-EOPNOTSUPP);
->   
-> +	if (dev_iommu_restored_state(dev))
-> +		return intel_iommu_domain_alloc_restored(dev, iommu, flags);
+tcm_alloc() runs when a TCM function is symlinked into a gadget
+configuration. It searches tpg_instances[] for the function instance
+and copies the TPG pointer into fu->tpg at that point, under
+tpg_instances_lock, and fu->tpg is never updated afterwards.
 
-Hmm, this check is based on the device's state, not on the caller's
-intent. Could the restore path in iommu core tell the driver explicitly
-(through a @flags bit) that it is allocating the restored domain? Add a
-attribute for this domain, ...
+The function and the TPG can be set up in either order. If the
+function is linked into a configuration before the TPG directory is
+created, fu->tpg stays NULL. Creating and enabling the TPG afterwards
+lets tcm_bind() succeed, and the first USB request that reaches the
+target code dereferences the NULL fu->tpg. Likewise, if the TPG is
+removed (usbg_drop_tpg() detaches the gadget first) and a new one
+is created and enabled, the next bind keeps using the freed TPG.
 
-> +
->   	/* Prefer first stage if possible by default. */
->   	domain = intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
->   	if (domain != ERR_PTR(-EOPNOTSUPP))
-> @@ -3325,6 +3347,9 @@ static int intel_iommu_attach_device(struct iommu_domain *domain,
->   {
->   	int ret;
->   
-> +	if (dev_iommu_restored_state(dev))
-> +		return intel_iommu_attach_restored_device(domain, dev);
+Store the TPG in struct f_tcm_opts instead: set it in usbg_make_tpg(),
+clear it in usbg_drop_tpg() and copy it into fu->tpg in tcm_bind().
+opts->tpg cannot change while the function is bound: tcm_bind() only
+runs for an enabled TPG, and usbg_drop_tpg() detaches the gadget before
+clearing it. No extra locking or reference counting is needed.
 
-... and, here check the domain attribute instead.
+With fu->tpg no longer set in tcm_alloc(), the tpg_instances[] lookup
+there serves no purpose: f->fi already identifies the instance for the
+item's whole lifetime. Drop it, and with it the tpg_instances_lock
+acquisition. config_usb_cfg_link() calls tcm_alloc() with gi->lock
+held, so this also removes the gi->lock -> tpg_instances_lock edge
+from the following lockdep report:
 
-> +
->   	device_block_translation(dev);
->   
->   	ret = paging_domain_compatible(domain, dev);
-> @@ -3568,16 +3593,23 @@ static void intel_iommu_release_device(struct device *dev)
->   		info->pasid_enabled = 0;
->   	}
->   
-> +	if (dev_iommu_restored_state(dev))
-> +		intel_iommu_detach_restored_device(dev);
- > +>   	mutex_lock(&iommu->iopf_lock);
->   	if (dev_is_pci(dev) && pci_ats_supported(to_pci_dev(dev)))
->   		device_rbtree_remove(info);
->   	mutex_unlock(&iommu->iopf_lock);
->   
-> -	if (sm_supported(iommu) && !dev_is_real_dma_subdevice(dev) &&
-> +	if (!dev_iommu_restored_state(dev) && sm_supported(iommu) &&
-> +	    !dev_is_real_dma_subdevice(dev) &&
->   	    !context_copied(iommu, info->bus, info->devfn))
->   		intel_pasid_teardown_sm_context(dev);
->   
-> -	intel_pasid_free_table(dev);
-> +	if (!dev_iommu_restored_state(dev))
-> +		intel_pasid_free_table(dev);
-> +	else
-> +		kfree(info->pasid_table);
+  WARNING: possible circular locking dependency detected
+  task is trying to acquire lock:
+   (tpg_instances_lock){+.+.}-{4:4}, at: tcm_alloc
+  but task is already holding lock:
+   (&gi->lock){+.+.}-{4:4}, at: config_usb_cfg_link
 
-Nit: dev_iommu_restored_state() is now evaluated three times in this
-function. Read it once into a local variable?
+  the existing dependency chain (in reverse order) is:
+  -> #2 (&gi->lock):
+         config_usb_cfg_link
+         configfs_symlink
+  -> #1 (&sb->s_type->i_mutex_key#24):
+         configfs_depend_item_unlocked
+         usbg_make_tpg
+         target_fabric_make_tpg
+         configfs_mkdir
+  -> #0 (tpg_instances_lock):
+         tcm_alloc
+         usb_get_function
+         config_usb_cfg_link
+         configfs_symlink
 
->   	intel_iommu_debugfs_remove_dev(info);
->   	kfree(info);
->   }
-> diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
-> index 633747672c22..7e397eed391a 100644
-> --- a/drivers/iommu/intel/iommu.h
-> +++ b/drivers/iommu/intel/iommu.h
-> @@ -1322,6 +1322,10 @@ void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd);
->   void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
->   					       struct iommu_hw_ser *iommu_ser);
->   void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu);
-> +int intel_iommu_attach_restored_device(struct iommu_domain *domain,
-> +				       struct device *dev);
-> +int intel_iommu_detach_restored_device(struct device *dev);
-> +u16 intel_iommu_restored_pgtt(struct device *dev);
->   #else
->   static inline void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd)
->   {
-> @@ -1335,6 +1339,22 @@ static inline void intel_iommu_liveupdate_restore_root_table(struct intel_iommu
->   static inline void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
->   {
->   }
-> +
-> +static inline int intel_iommu_attach_restored_device(struct iommu_domain *domain,
-> +						     struct device *dev)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline int intel_iommu_detach_restored_device(struct device *dev)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline u16 intel_iommu_restored_pgtt(struct device *dev)
-> +{
-> +	return 0;
-> +}
->   #endif
->   
->   #ifdef CONFIG_INTEL_IOMMU_SVM
-> diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
-> index 34651698b8e9..f907e52576e5 100644
-> --- a/drivers/iommu/intel/liveupdate.c
-> +++ b/drivers/iommu/intel/liveupdate.c
-> @@ -444,6 +444,176 @@ void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
->   		      iommu->name);
->   }
->   
-> +static void domain_detach_restored_iommu(struct dmar_domain *domain,
-> +					 struct intel_iommu *iommu)
-> +{
-> +	struct iommu_domain_info *info;
-> +
-> +	/*
-> +	 * Unlike domain_detach_iommu(), the restored domain ID is not freed
-> +	 * here. A restored device can be removed and probed again while its
-> +	 * preserved context and PASID entries still use this domain ID, so it
-> +	 * stays reserved. Once iommufd reclaims the restored domain, the
-> +	 * normal detach path frees it.
-> +	 */
-> +	guard(mutex)(&iommu->did_lock);
-> +	info = xa_load(&domain->iommu_array, iommu->seq_id);
-> +	if (--info->refcnt == 0) {
-> +		xa_erase(&domain->iommu_array, iommu->seq_id);
-> +		kfree(info);
-> +	}
-> +}
-> +
-> +static int domain_attach_restored_iommu(struct dmar_domain *domain,
-> +					struct intel_iommu *iommu,
-> +					struct iommu_device_ser *device_ser)
-> +{
-> +	struct iommu_domain_info *info, *curr;
-> +	struct iommu_domain_ser *domain_ser;
-> +	struct iommu_hw_ser *iommu_hw_ser;
-> +	int restored_did;
-> +	int ret;
-> +
-> +	if (!iommu_domain_restored_state(&domain->domain))
-> +		return -EINVAL;
-> +
-> +	if (!device_ser->attachment.domain_phys ||
-> +	    !device_ser->iommu_phys)
-> +		return -EINVAL;
-> +
-> +	domain_ser = phys_to_virt(device_ser->attachment.domain_phys);
-> +	if (domain_ser->restored_domain != &domain->domain)
-> +		return -EINVAL;
-> +
-> +	iommu_hw_ser = phys_to_virt(device_ser->iommu_phys);
-> +	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL ||
-> +	    iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
-> +		return -EINVAL;
-> +
-> +	restored_did = device_ser->attachment.attachment_id;
-> +	if (!ida_exists(&iommu->domain_ida, restored_did))
-> +		return -EINVAL;
-> +
-> +	info = kzalloc_obj(*info);
-> +	if (!info)
-> +		return -ENOMEM;
-> +
-> +	guard(mutex)(&iommu->did_lock);
-> +	curr = xa_load(&domain->iommu_array, iommu->seq_id);
-> +	if (curr) {
-> +		kfree(info);
-> +		if (WARN_ON(curr->did != restored_did))
-> +			return -EINVAL;
-> +
-> +		curr->refcnt++;
-> +		return 0;
-> +	}
-> +
-> +	info->refcnt	= 1;
-> +	info->did	= restored_did;
-> +	info->iommu	= iommu;
-> +	curr = xa_cmpxchg(&domain->iommu_array, iommu->seq_id,
-> +			  NULL, info, GFP_KERNEL);
-> +	if (curr) {
-> +		ret = xa_err(curr) ? : -EBUSY;
-> +		goto err_unlock;
-> +	}
-> +
-> +	return 0;
-> +
-> +err_unlock:
-> +	kfree(info);
-> +	return ret;
+Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+2799146a53c356f8017d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2799146a53c356f8017d
+Link: https://syzkaller.appspot.com/ai_job?id=51e1f189-6d91-4321-a6ba-07d4eb3cd8cd
+Signed-off-by: Slawomir Stepien <sst@poczta.fm>
+---
+v3: rebased on usb-testing, where patches 1 and 2 of v2 and the g_target
+removal are already applied. No functional change.
+v2: https://lore.kernel.org/all/20261123142513.204652-4-sst@poczta.fm/
 
-nit: cleanup.h asks no mix of goto-type unwind and guard(). Just kfree()
-and return inline.
+ drivers/usb/gadget/function/f_tcm.c | 23 ++++++++---------------
+ drivers/usb/gadget/function/u_tcm.h |  6 ++++++
+ 2 files changed, 14 insertions(+), 15 deletions(-)
 
-> +}
-> +
-> +/**
-> + * intel_iommu_attach_restored_device() - Restore device domain attachment after live update
-> + * @domain: Restored domain
-> + * @dev: Restored device
-> + *
-> + * Return: 0 on success, or negative error code.
-> + */
-> +int intel_iommu_attach_restored_device(struct iommu_domain *domain,
-> +				       struct device *dev)
-> +{
-> +	struct iommu_device_ser *device_ser = dev_iommu_restored_state(dev);
-> +	struct device_domain_info *info = dev_iommu_priv_get(dev);
-> +	struct dmar_domain *dmar_domain = to_dmar_domain(domain);
-> +	struct intel_iommu *iommu = info->iommu;
-> +	unsigned long flags;
-> +	int ret;
-> +
-> +	if (!device_ser)
-> +		return -EINVAL;
-> +
-> +	ret = domain_attach_restored_iommu(dmar_domain, iommu, device_ser);
-> +	if (ret)
-> +		return ret;
-> +
-> +	info->domain = dmar_domain;
-> +	info->domain_attached = true;
-> +	spin_lock_irqsave(&dmar_domain->lock, flags);
-> +	list_add(&info->link, &dmar_domain->devices);
-> +	spin_unlock_irqrestore(&dmar_domain->lock, flags);
-> +
-> +	return 0;
-> +}
-> +
-> +int intel_iommu_detach_restored_device(struct device *dev)
-> +{
-> +	struct device_domain_info *info = dev_iommu_priv_get(dev);
-> +	struct intel_iommu *iommu = info->iommu;
-> +	struct iommu_domain *domain;
-> +	unsigned long flags;
-> +
-> +	if (!info->domain_attached || !info->domain)
-> +		return -EINVAL;
-> +
-> +	domain = &info->domain->domain;
-> +	if (!iommu_domain_restored_state(domain))
-> +		return -EINVAL;
-> +
-> +	info->domain_attached = false;
-> +
-> +	spin_lock_irqsave(&info->domain->lock, flags);
-> +	list_del(&info->link);
-> +	spin_unlock_irqrestore(&info->domain->lock, flags);
-> +
-> +	domain_detach_restored_iommu(info->domain, iommu);
-> +	info->domain = NULL;
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * intel_iommu_restored_pgtt() - Get the translation type of a restored device
-> + * @dev: Restored device
-> + *
-> + * Return: PGTT of the preserved RID_PASID entry of @dev, or 0 if the entry is
-> + * not present. Without a preserved PASID table the IOMMU is in legacy mode,
-> + * which only supports second stage, so PASID_ENTRY_PGTT_SL_ONLY is returned.
-> + */
-> +u16 intel_iommu_restored_pgtt(struct device *dev)
-> +{
-> +	struct iommu_device_ser *ser = dev_iommu_restored_state(dev);
-> +	struct pasid_entry *table, *pte;
-> +	struct pasid_dir_entry *dir;
-> +
-> +	if (!ser->intel.pasid_table)
-> +		return PASID_ENTRY_PGTT_SL_ONLY;
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index a3c4b62b3ad0..72acd2d998ec 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1730,6 +1730,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
+ 
+ 	tpg_instances[i].tpg = tpg;
+ 	tpg->fi = tpg_instances[i].func_inst;
++	opts->tpg = tpg;
+ 	mutex_unlock(&tpg_instances_lock);
+ 	return &tpg->se_tpg;
+ 
+@@ -1770,6 +1771,7 @@ static void usbg_drop_tpg(struct se_portal_group *se_tpg)
+ 		tpg_instances[i].tpg = NULL;
+ 		opts = container_of(tpg_instances[i].func_inst,
+ 			struct f_tcm_opts, func_inst);
++		opts->tpg = NULL;
+ 		configfs_undepend_item_unlocked(&opts->func_inst.group.cg_item);
+ 	}
+ 	mutex_unlock(&tpg_instances_lock);
+@@ -2306,6 +2308,11 @@ static int tcm_bind(struct usb_configuration *c, struct usb_function *f)
+ 		mutex_unlock(&opts->dep_lock);
+ 		return -ENODEV;
+ 	}
++	/*
++	 * tcm_bind() only runs for an enabled TPG, and usbg_drop_tpg()
++	 * detaches the gadget before clearing opts->tpg.
++	 */
++	fu->tpg = opts->tpg;
+ 	mutex_unlock(&opts->dep_lock);
+ 	us = usb_gstrings_attach(c->cdev, tcm_strings,
+ 		ARRAY_SIZE(tcm_us_strings));
+@@ -2710,22 +2717,10 @@ static void tcm_unbind(struct usb_configuration *c, struct usb_function *f)
+ static struct usb_function *tcm_alloc(struct usb_function_instance *fi)
+ {
+ 	struct f_uas *fu;
+-	unsigned i;
+-
+-	mutex_lock(&tpg_instances_lock);
+-	for (i = 0; i < TPG_INSTANCES; ++i)
+-		if (tpg_instances[i].func_inst == fi)
+-			break;
+-	if (i == TPG_INSTANCES) {
+-		mutex_unlock(&tpg_instances_lock);
+-		return ERR_PTR(-ENODEV);
+-	}
+ 
+ 	fu = kzalloc_obj(*fu);
+-	if (!fu) {
+-		mutex_unlock(&tpg_instances_lock);
++	if (!fu)
+ 		return ERR_PTR(-ENOMEM);
+-	}
+ 
+ 	fu->function.name = "Target Function";
+ 	fu->function.bind = tcm_bind;
+@@ -2735,12 +2730,10 @@ static struct usb_function *tcm_alloc(struct usb_function_instance *fi)
+ 	fu->function.setup = tcm_setup;
+ 	fu->function.disable = tcm_disable;
+ 	fu->function.free_func = tcm_free;
+-	fu->tpg = tpg_instances[i].tpg;
+ 	INIT_WORK(&fu->delayed_set_alt, tcm_delayed_set_alt);
+ 	spin_lock_init(&fu->delayed_set_alt_lock);
+ 
+ 	hash_init(fu->stream_hash);
+-	mutex_unlock(&tpg_instances_lock);
+ 
+ 	return &fu->function;
+ }
+diff --git a/drivers/usb/gadget/function/u_tcm.h b/drivers/usb/gadget/function/u_tcm.h
+index cb3b99f76aa0..c882acba8d3d 100644
+--- a/drivers/usb/gadget/function/u_tcm.h
++++ b/drivers/usb/gadget/function/u_tcm.h
+@@ -15,14 +15,20 @@
+ 
+ #include <linux/usb/composite.h>
+ 
++struct usbg_tpg;
++
+ /**
+  * @dep_lock: protects @can_attach.
+  * @ready: true once the function instance has been given a name.
+  * @can_attach: true a function can be bound to gadget
++ * @tpg: target portal group associated with this function instance. Set
++ * when the TPG is created, before it can be enabled, and cleared after it
++ * has been detached, so it never changes while the function is bound.
+  *
+  */
+ struct f_tcm_opts {
+ 	struct usb_function_instance	func_inst;
++	struct usbg_tpg			*tpg;
+ 	struct mutex			dep_lock;
+ 	bool				ready;
+ 	bool				can_attach;
 
-Legacy vs. scalable mode should be decided with sm_supported(iommu), not
-by whether a PASID table was preserved. In scalable mode, a restored
-device without a preserved PASID table is an error, but here it is
-silently treated as second stage.
+base-commit: 7018748a0ac67b08688dee4b26d226952346d38e
+-- 
+2.56.1
 
-The PASID table has already been restored into info->pasid_table in
-intel_iommu_probe_device(). It's simpler to look up the RID_PASID entry
-through that instead of parsing the serialized physical address again.
-
-> +
-> +	dir = phys_to_virt(ser->intel.pasid_table);
-> +	table = get_pasid_table_from_pde(&dir[IOMMU_NO_PASID >> PASID_PDE_SHIFT]);
-> +	if (!table)
-> +		return 0;
-> +
-> +	pte = &table[IOMMU_NO_PASID & PASID_PTE_MASK];
-> +	if (!pasid_pte_is_present(pte))
-> +		return 0;
-> +
-> +	return pasid_pte_get_pgtt(pte);
-> +}
-> +
->   enum pasid_lu_op {
->   	PASID_LU_OP_PRESERVE = 1,
->   	PASID_LU_OP_UNPRESERVE,
-
-Thanks,
-baolu
