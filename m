@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424615;
-	b=FnxZReWSJewHN5fXyIFDzyh7adKAt1nAwh01Cqhs6uUBBlVIEiAvLALYRGSJ5BNEvxOt
-	 f/8+6tnF29OkZqtxWvghMDDdYCugHjohl5Yx0P+qEyTnLzbP0zC3QBU7IGxKBhALt1+bW
-	 0vc02my1x+jZGajPZjnSm8q/KRxKcezGhbin3PYfIaiCuns2zI5PfKHY9k9x/PJu2xskM
-	 iEWalmwSDZDJH696DMz3Hj3rBf8B/vZ1dIjvTTW+Rf+Z9X38RdF4cWWWgSrAvQOvA/ra8
-	 jnnAKDe25qMGg25SU11ZnLV0t7P2s+FGjHNmg3j1/DX9lu50BB/O07rTcCmGcRgCmPg==
+	t=1796424613;
+	b=llsR4aSFyRa4XnFUeXU6Oc0F6urtOwlAumW8CZfrm5+L6SqkK52ZzKm3y6yaWa9RC0Eh
+	 bDKCjBEk6Pl2EW3lAvg37l/I4zgk/Squw1sz71WLjBPRIBsrXbXQZhwc+YNsX0VS8iCjv
+	 k5G+IIBgozq3JZAtLEImButPiBUVBJvIrkwJ7QAbKEoFvs/7PcRb2VBkPowmwrjajdFT2
+	 W1rKp3XHxGdaMhBUGQSmx+y87MstAtKKRjCXylZSmVCKlh9QooiPcHL/ACNavEl0ITqII
+	 M/sBB/r/56yeqNLlD659hfrqQAbj/7YWvYJT+0gXW+s3zxsQHONTQ24o8Vco3ACmhlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424613;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=teiye2vuG2dg/MfrGr0L2V4Ta6zQlXSq9GY0h8USJ4E=;
-	b=UXkxrl7rPpXD2ZHPUBPKzPmvYPWcDrWzP95WSPQqp7GCBAtHERdJaK6leabkRJveKCy9
-	 +NkzjpQpXKvlAsofu/XH6L4bsHdmG/aq0I0taSUJLt3xUJtrNuT2zsw4FT/NT+AwbahBM
-	 rjVUoTd75K3bHgk9RVu5gFdPT3TVO3gDbdGD153xcEZ2SnqiVeuG2HPawc40P2WjKda2w
-	 1bWnGksmQ/I/FR5GcSueZkv5+uqgyc1nkuvH2V7O/1/I6aMpmYmYoFSEJFJWYu36Sc2XD
-	 ZF3jn/TivU1pbauB7vK6lOQ1oVq1HMevj4WzKajXyprO3uV4llAO188oQVel3GNCNFw==
+	bh=FYutg8QdIK1nieTWb9VlVxJja272RQ174c7sKZMSyFE=;
+	b=olem+3lDgWJ3C0CoYQNgydBSAAIZP2UfTvGYK2SjUwlqGca3ujLpDWg1XJQj5/XGIAma
+	 pHJNIBqew5DRM4kxrf8oNme/b/nwvgk0v+CDIr6MzDY6C144qtYXR6niqEysYFn8YbKvL
+	 8g0lvUxsDcDgA9PuUYuaL3cHOlyoHo5SUZi9+E3XtWRDk1MOoz+T8FMiqSeRaX3/tZJ2A
+	 eg+rqlV0iD93M5j827IHkmSTUxvxujN33ZFEdLGHPo/mHVRAJTSDHK7nZzSi71HYhfRQV
+	 iPRa/VVFxJh3qYTYcUuF3TRSCQttVt+4njvQnM/9l50daIqsHvkm57H5dRU6WuaivsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYd5KFBT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyFr+exx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6EA606A68F;
-	Fri,  4 Dec 2026 22:50:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4A2606A681;
+	Fri,  4 Dec 2026 22:50:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYd5KFBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C49951F00A14;
-	Fri,  4 Dec 2026 22:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyFr+exx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379D81F00A18;
+	Fri,  4 Dec 2026 22:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424615;
-	bh=teiye2vuG2dg/MfrGr0L2V4Ta6zQlXSq9GY0h8USJ4E=;
+	s=k20260515; t=1796424613;
+	bh=FYutg8QdIK1nieTWb9VlVxJja272RQ174c7sKZMSyFE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TYd5KFBT8VlpI3mLNU6wdzSvLPmVAGuboVGCwrFqV4nstjnW9FsD8QQtDWC9d/WXw
-	 /ovEOqbLwf6ejil5Ethgs7ZULAp3ZOMk4NTk9X6nkQHwF6tLlmfFT7NYTFD+mJ/wpI
-	 D5d5RWKitfjw4B8dmkIcvWC5R30Um2N+9WDznNIvA7F37p+xwPeP3IdpUMrhdblXHp
-	 PsBPtey7RA4H8G4XtykBzplXcw7hKGPJbQUMa19UqUBxTyy7mUef7rd2VOMDGrmO2Y
-	 EE2uLXRQleDMZ+fMXftN2mnubs7gLXfxJ7iyjE03HS8WZlGHHJpJ5ZqklcfgRmb1uv
-	 KmqSqejtXVBvQ==
-Message-ID: <sashiko-outbox-250778@kernel.org>
+	b=iyFr+exx4eqKtGqPf2Fb1Mh/cMiE6UR0pM+6WHcVO9SfHLLmjHruTt+IOecc0m4Hh
+	 Oh/oLcBXQRyVjEoD4lSBwMGHQFF3gLkyv6VNmdg9zWLRhBOhBmDUr3j6XDaKUDcJ4F
+	 02dhjWP7DIalyjTI97OASQR3bbFuTEOVnYGnpz5boWiWEcBIG8q9THPWRKXWsWspKm
+	 ldQtyyePczuTplFnooNlv+7GPJxFIrGTbyFBonIdqbqGrw3gbKgMLubAJvldXLWLth
+	 j1FPqKjnregUstG6D/tbDMjaSe4kX9iNRoEkvzswVLyqOyFq429K2vv8odsPu1cYGo
+	 hqcp6j2IyUYlw==
+Message-ID: <sashiko-outbox-250776@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/11] kconfig-audit: Introduce policy overlays
- schema
+Subject: Re: [PATCH v2 04/11] Documentation: Describe kconfig-audit usage
+ and design
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmed S. Darwish" <darwi@linutronix.de>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Julian Braha" <julianbraha@gmail.com>, "Emanuele
@@ -53,12 +53,12 @@ Cc: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Frederic
  Barbosa" <debarbos@redhat.com>, =?utf-8?b?WmJpZ25pZXcgSsSZZHJ6ZWpld3Nr?=
  =?utf-8?b?aS1Tem1law==?= <zbyszek@amutable.com>, "Daan De Meyer" <daan.j.demeyer@gmail.com>, "Luca
  Boccassi" <luca.boccassi@gmail.com>, linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203224916.118064-7-darwi@linutronix.de>
+In-Reply-To: <20261203224916.118064-5-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-7-darwi@linutronix.de>
+ <20261203224916.118064-5-darwi@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:50:14 +0000
+Date: Fri, 04 Dec 2026 22:50:11 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,60 +68,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] kconfig-audit: overlay schema accepts selector-only no-op rule
-  entries
-- [Low] kconfig-audit: policy-overlay-v1.yml title omits overlay
+- [Low] docs: kconfig-audit exact-rule precedence contradicts
+  _map_pattern_rules()
+- [Low] docs: kconfig-audit enabled pattern rule misses zero-match
+  failure
+- [Low] docs: kconfig-audit Invocation section omits -P / --policy-file
+  option
+- [Low] docs: kconfig-audit omits duplicate name_pattern rule rejection
 --
 
-commit 58352cb3df2432252016c1d667a0a661fb223c7b
+commit b13b53469deef91d63f2604f80547d95c6a4d51c
 Author: Ahmed S. Darwish <darwi@linutronix.de>
 
-kconfig-audit: Introduce policy overlays schema
+Documentation: Describe kconfig-audit usage and design
 
-This commit adds the JSON Schema for kconfig-audit policy overlay files,
-reusing the shared rule definitions in rule.yml, and updates the neutral
-rule description to mention overlays.
+This commit documents kconfig-audit usage, policy format, and dependencies,
+links it from the PREEMPT_RT configuration guide, and references the new
+documentation in the missing-dependency error message.
 
-> diff --git a/tools/kconfig-audit/schema/policy-overlay-v1.yml b/tools/kco=
-nfig-audit/schema/policy-overlay-v1.yml
+> diff --git a/Documentation/tools/kconfig-audit.rst b/Documentation/tools/=
+kconfig-audit.rst
 > new file mode 100644
-> index 0000000000000..d95e9197a53c5
+> index 0000000000000..5b8e2fa842b1e
 > --- /dev/null
-> +++ b/tools/kconfig-audit/schema/policy-overlay-v1.yml
-> @@ -0,0 +1,49 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +"$schema": "https://json-schema.org/draft-07/schema#"
-> +
-> +title: kconfig-audit policy schema
-
-[Severity: Low]
-This title matches policy-v1.yml; should it be "kconfig-audit policy overlay
-schema"?
+> +++ b/Documentation/tools/kconfig-audit.rst
+> @@ -0,0 +1,517 @@
 
 [ ... ]
 
-> +  rules:
-> +    type: array
-> +    minItems: 1
-> +    items:
-> +      allOf:
-> +        - $ref: "rule.yml#/definitions/rule"
+> +Check a ``.config`` against a policy known to the checker::
+> +
+> +   audit.py check -c path/to/.config -p preempt_rt
 
 [Severity: Low]
-Can an overlay rule entry pass validation with only name or name_pattern and
-no override fields?
+Should this section also document -P / --policy-file?  parse_args() in
+tools/kconfig-audit/audit.py supports checking against a custom policy
+file, but this option is not mentioned anywhere in the document despite
+the policy authoring guide below.
 
-definitions.rule in rule.yml only requires name or name_pattern and leaves
-all override fields optional.  Since audit.py relies on the schema rather
-than re-validating during parsing, a selector-only rule (such as forgetting
-expected: neutral) silently becomes a no-op against an existing base rule.
+[ ... ]
 
-Adding minProperties: 2 alongside the rule $ref in allOf would reject
-selector-only entries.
+> +Note that pattern priority conflicts are detected only for symbols prese=
+nt
+> +in the checked ``.config``.  An exact ``name`` rule continues to take
+> +precedence over all pattern rules for such symbols.
+
+[Severity: Low]
+Does this match Checker._map_pattern_rules() in
+tools/kconfig-audit/audit.py?
+
+Checker.__post_init__() calls _map_pattern_rules() before
+_find_pattern_rule_issues() checks exact rule precedence.  When a symbol
+in .config matches multiple highest-priority pattern rules, audit.py
+aborts with EX_DATAERR even if an exact name rule covers that symbol.
+
+Either _map_pattern_rules() should skip symbols covered by an exact rule,
+or this note should reflect that conflicts are still rejected.
+
+> +
+> +Duplicate rules are rejected
+> +----------------------------
+> +
+> +Duplicate exact symbol rules are rejected.  The policy below:
+
+[Severity: Low]
+Should this section also mention duplicate name_pattern rules?
+Policy.add_rule() in tools/kconfig-audit/audit.py rejects identical
+name_pattern strings at parse time with EX_DATAERR, even when they have
+different pattern_prio values or match no symbols in .config.
+
+[ ... ]
+
+> +``enabled``
+> +   The symbol must be set to ``y`` or ``m``.
+> +
+> +   For an exact ``name`` rule, a missing symbol fails an ``enabled`` rul=
+e.
+> +   An explicitly unset symbol also fails.  For a ``name_pattern`` rule, =
+the
+> +   rule applies only to symbols matched in the checked ``.config``.
+
+[Severity: Low]
+Is this accurate for an enabled name_pattern rule that matches nothing in
+.config?
+
+In tools/kconfig-audit/audit.py, Checker._find_pattern_rule_issues()
+reports an issue and exits with EX_CONFIG when an expected: enabled
+pattern rule matches zero symbols in .config, unless an exact symbol rule
+in the policy matches the regex.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203224916.1180=
-64-1-darwi@linutronix.de?part=3D6
+64-1-darwi@linutronix.de?part=3D4
