@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388690;
-	b=pErN02dFr9VW56Vp0f6fDoQpVXq0JylWYEtBk/pHPQ4C+Iu7GTYvLfIpmIxVwpsijyqw
-	 h7Nby7A4EJB1gLTshM/7gggcYot8Wdjm33lrxVq/YNZ/HSasn3lIPXflXHUp2IKlUV2bZ
-	 mUZ0Z1v/p79BfimWAHprz57NbRV/vFUNrU/+4+hOTWpgGrdFF+eEKRuuBSejNvt2M3VYa
-	 Jt34u/Gy5bjvAgF3dmKLFSj3NSiQV4IWGucnfvQ2L7UQNp7M6mhdAmX+JNsjIw+P1TUuT
-	 L0r3zTkoZ2x4gtJeQumXf5/TqeoyY+Oh20nzeVpJ65ooqQTILDgCsrx9xiVJo7nnvxg==
+	t=1796388700;
+	b=oyZ4DC88v1kNeR1KJy93FSL1b21tkYXRdGxFvyQHCJ6p2DYlCjyGsNB1rp14h2S5wt5x
+	 3Of8OqgchKhTdRnSvS2HTWdPfrKGic2IP/sA2lmx0gktfB2ypvKRhVqNCZf4l/F9krkoo
+	 SKrqaZbaxWmaNNaYvxFv8f/WDoYF6PzcLH+owpUBU7YZYqw/NOn9XrkF2PSp3gUdrTIu7
+	 SGRfsnpDiH9PQuJo0297HeK2W9dd417/E8PbqSECpo3VT8imO7/6NBn6bzP3Mwy7sT1sY
+	 cgncdfhhx/n7NH83qnXwvdWLnu+bT/+VyUyO+VabADBbkSJLtDJ1zjkwbcN/rRG0rrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388690;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=NRKcMqi6Q3zgRRoQ8Zip84rd9Ul9r2duE3rg+nFXQEs=;
-	b=b8RQg9in4noImavawJpbjPXLnIpM51M/TNShITOZLyKFJgWv9zt+blkM9GNmawoVghR2
-	 Y7aKVqb6kOfX2KXIOkVkX/ZwD6mpMoypqG1vuLh1MhkTfJbBLmyOWLuivnBFdi1NdYnCl
-	 ZAJrx46NJyaj9SdbEIh42moYw77+ZEYMad+7ZePkYwcSALKDjrqTTHf1ef0CXSRF/CN51
-	 Mg806eHLuZaxDNjvd+M24HuuxvRSNSemZLdPikF8FBYaL+6YTLFIccDIajbTAIzjOip8A
-	 +9Vviw4Sn++S2llNzYiDAJd1fcgDMS+yWotjiCUFVCVkMIGqofavMTsNImRF8znEVUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388700;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=iVJt/gkd8X30KZFhrovRIW4AG41uSiV/5i3PvKbLhxg=;
+	b=YJbEZ9a8SfjXJSaNpx56h+QeJbBMu5tNd0/RDPbdkpMB3MJLAlJaPeDjySJV19a8PzJJ
+	 4GuAikOhhsmrrszzGjHHN2rXOyq3d4mE5oeHe/PN3MHLJOCQLCx0sJsZ4MBC/k9wTyh8E
+	 ltgUXqIZkHu/T8QOI2O7gkcPLbo760KcxaqY5UHOlzpNYpCo2YFibS21d9XYGyoTuvhwN
+	 yXeXWEAtE0Kc1788wimGJQWkOLOuVb+RAk7L8SK6i6cW9OUKTVrtVgLXyrUuDpH1ukZfK
+	 kOPg+LHClC+U8dcaMzwFZOKv/REZGNjLjphS0kPFHQAA2r6BQIshlTp3CGvnNRUanrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFXSOVg5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lv/LcSRH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8051606A330;
-	Fri,  4 Dec 2026 12:51:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5807606A32C;
+	Fri,  4 Dec 2026 12:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFXSOVg5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0191F00A10;
-	Fri,  4 Dec 2026 12:51:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lv/LcSRH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B051F00931;
+	Fri,  4 Dec 2026 12:51:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388690;
-	bh=NRKcMqi6Q3zgRRoQ8Zip84rd9Ul9r2duE3rg+nFXQEs=;
-	h=Date:From:To:Cc:Subject;
-	b=SFXSOVg5RE29HRYDzCHjZAIDn90GjHAhbmWQMmTCOpOdKOSTjNAnviJCLa4QTX5U5
-	 cnH2KGqgXt01hZvSV+ptQspdMJwBRRncLk0SvmgwS+VcVO+pab3xJ4HvguY/m1TmF3
-	 oCTAfgz4zggU5s9nnbYJAoiRtwr9jlS2ZRjGMJvQ66ad1UnVp0cJpyGKu8Dsfp1TeD
-	 DlcnfTNfIWgGKpd79hGekqdUsfR1cf4EAm/eG8S5YHE50KCldRFGUiFZAzFlsbqvkb
-	 Btyl4bObkVHaW86O/F85fLgi79c5RUARqWxtFsBJ7HVQs0t5eC/EL56mPjYjIRlW98
-	 YZlngB94G4wPA==
-Date: Fri, 4 Dec 2026 12:51:26 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	Steven Whitehouse <swhiteho@redhat.com>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Missing signoff in the gfs2 tree
-Message-ID: <axK3TtDXKK7AYzCx@sirena.org.uk>
+	s=k20260515; t=1796388700;
+	bh=iVJt/gkd8X30KZFhrovRIW4AG41uSiV/5i3PvKbLhxg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Lv/LcSRHzO1iHFG3h+io8rsjvgLqUKmWgR9XO1rO/JxV8N7cbHODQkqvAbHufbOp3
+	 7FRtiO0fI4pB/xRW0AA/NmBZv4q0FVifEWFHS7UiJ9hQh6h3tX1CpiT0jfqNe2iily
+	 Xm2faQYT/ZlqpT0Y2c1aHJ56m3lnSTGlR97d73MvFI3E5x1J4DIjGA49MSaZ9IKBtm
+	 6KZmrYu09ySp7LhZ7dULxuY6xd6riAHjPjy5pIzGx2hOxA8iPz9ysig3+8BNYC7V6J
+	 JCJBzcBp007R5VXmzba640H/o/A+1+KMf61s2DAw50yjFbvr2yLfmDBRzNCyyQgAqn
+	 yVgMIebZxcxhw==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Fri, 04 Dec 2026 13:49:55 +0100
+Subject: [PATCH v2 04/31] mm/shmem: fix commit limit bypass with very large
+ shmem sizes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,34 +53,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="h80uXPTBLfvMCFZS"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-fixes_core_3-v2-4-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2065; i=david@kernel.org;
+ h=from:subject:message-id; bh=fe37e27evJejepHQgvl2+uuUehegpi8yVZYw+BmDZaA=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3jdDnipfXYJcuYY6Iho8njG/FNQpXbozN9Zepbl
+ HuvZ/ztKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCLB/owMXx33hQs/il9WGc7D
+ bKwzbd+JA88mLlRgiGl55vMoafP/LQx/pdxX7F131yNixRLzd387p949OS/zo+Qvm8Tq/FN7pgt
+ oMwMA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
+VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
 
---h80uXPTBLfvMCFZS
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+With the default shmmax and shmall, userspace can trigger this through
+shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
 
-Commit
+Consequently, the resulting negative count makes __vm_enough_memory()
+succeed and lowers vm_committed_as such that it will go negative. This
+effectively disables the commit limit with vm.overcommit_memory = 2 for
+as long as the shmem file exists.
 
-  3614596e0f11b ("gfs2: Fix the inverted barrier mount option")
+Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+which cannot overflow. We now reject such problematic sizes with ENOMEM,
+like any other size above the limit.
 
-is missing a Signed-off-by from its committer
+On 32-bit, VM_ACCT() can still return numbers that don't fit into
+the long that __vm_enough_memory() consumes. However, only ftruncate()
+to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
 
---h80uXPTBLfvMCFZS
-Content-Type: application/pgp-signature; name="signature.asc"
+This has low urgency, as it only affects systems with
+vm.overcommit_memory = 2.
 
------BEGIN PGP SIGNATURE-----
+Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/shmem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsSt04ACgkQJNaLcl1U
-h9AXYAf8CEzka8DtsYkioBL8f6LvpdptsZ1njPpVM2mzmk5oVOoWdmqvqnDsXn4O
-1aFeNVxfDH5CvqB/QDnzWcbI2CoIU3eW0ehov+KsR9M+rSZuZsJXbBRgp9oKpXWy
-SDKsrNXbDfnY6GiiWtTtmRDNT2yFMxbbYSA8iwSaIZvbOSvLyo7dR0v3NNpUP6df
-So8w1r4RdjFM3IjxLC5l14tJIF5qIfInzKsYj+GlhKIhUu/ewlciPSFezcCC5dYK
-4ltSdNYhXZOX8KMNZWwad82gNXBYUiaB1gs+3qGE1z26JZZPkmwG8S1hNKMsPixf
-1dspHLB1O/WidtTyH3umufG2N4NgWg==
-=6iwn
------END PGP SIGNATURE-----
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 7dfef65cfdbc4..58b337efe7b02 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -88,7 +88,7 @@ static struct vfsmount *shm_mnt __ro_after_init;
+ 
+ #include "internal.h"
+ 
+-#define VM_ACCT(size)    (PAGE_ALIGN(size) >> PAGE_SHIFT)
++#define VM_ACCT(size)    DIV_ROUND_UP_POW2(size, PAGE_SIZE)
+ 
+ /* Pretend that each entry is of this size in directory's i_size */
+ #define BOGO_DIRENT_SIZE 20
 
---h80uXPTBLfvMCFZS--
+-- 
+2.56.1
+
