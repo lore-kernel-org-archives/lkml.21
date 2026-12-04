@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648124;
-	b=SxTx4jo585Vk6/MtO3dw/cA3sxuKbbzMTD/u3B9/KbU0XyCRIT8+kKCEiaoPa2YwEiJu
-	 OPLUgcTot3hr6VKFIjCtvzyoM9lrxyQDaEDcMSh8eANcXrYhCLVx47Oi1coVY//Ifv3CO
-	 ah+Zj5o2ruQaTXNuegXxMUMyVX2lamoYlkyhgWmG/9sefjljRLIJLWc8hX6IspER6mNAi
-	 QlzCKL+szKYNZROarh8pROHOqDo7DVK0gMpZ4mKZMmIQJrp/yFVCqw5bEEWSazFNfpKuo
-	 5+pyOH2XVmwY/Ty9r7MfppdzlFyeG6aSAfpZ7XUzZRW5Be/hpXozJmuAcTa/aPX2J3A==
+	t=1796648132;
+	b=0CURKJJrnEAyQhtfLwiKOr68MKg2c2WaAm2TtzSW9XXFCX28TRJeK1YuNwivnYv7dgMa
+	 gywrhhgKABufN5WGSK+JQBQk4vOaljP4MZXGp/1okUDEfiq573yKXx8wvdNLJgoXMmkjY
+	 REDx8cgemE/jsg+WojoW0FZHnOqt2lJBQOxARz0/W+hZmaDeEfEtbHTTNNrpNrWjy4Kak
+	 Azzshryh3KzjRRyCWdJxmoY3+JYAf8/OmNu1Zz9F0rwvVDlS7XtWecof75SbKqE/tQsSZ
+	 HPATGNVzHAetZMYK+UBRJ2I3yIQRuchfkFM8fTNxmiivxRGmCyqp7fJlO6Lbik3Md+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648132;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=m18x4H1d5I6VrNOJ2mbfmmLKooV14UVjGYlWxjrwhO8=;
-	b=UmqW7WjOvdUvYFgSPL5jQqLEWYiIiolbEbb9KCKL/oio78sIzXQpBSG1QhpXBcln+7xb
-	 cjwnjzno0E+z2b5lU/6tznOA26EDgSF5SWznGjagb+oBzl0qIfjhMIaESHWRhGbxXh2i9
-	 7SO48F2AM9N850xnyUueJBJrtjEUwunEN134oxDJ1/SF7iYTwIJuWEr8ROCRw4UQiZ76K
-	 AoNAisCVtgxquW6YqKbMfUqNhOTed4t0xpKF4y2zCTVqh9JWS4U6DizonZ4EZAgJ9CIxi
-	 yBsm4pYawdkGxNfnlPwNcedXFQlcBd57OKz+KCWwgs2Tdk6lAw6I80ChughRmgMz5Qw==
+	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
+	b=feMAaOZp67UC1ea9/+6vSXflrUxC4fRbZ+W7Mw4j4qxVlcrhqJkEJ1eLF04wfs648413
+	 w8nXY/WirDBUN6BPlAdox7Bav/wIour2X45AdTnx61VyFpov/28FyCF6V7nvBJZYSDxAR
+	 1XDbYjcMKShfJDL5q+NT/TfgML48yfnvd5/E6eMt+EtyC27i4gXbGtYJX+PQ5sTc0ZPjV
+	 Sh3pnFhf+RMAt3t/fgWSrPHtHKbD71JWn6TfX5l4G8R62bS3qknmQ2dVw+FjpKvQYmcmr
+	 7qG81IpjGD5P44e47f+he4wS+yMHTea1Ul+GmEBXELc+2QLwcfJv+GwRsuj7NT57UQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAwXChwz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE093606A31D
-	for <linux-kernel@vger.kernel.org>; Mon,  7 Dec 2026 12:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E5F606A31D;
+	Mon,  7 Dec 2026 12:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAwXChwz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8891F00A11;
-	Mon,  7 Dec 2026 12:55:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC451F00936;
+	Mon,  7 Dec 2026 12:55:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648123;
-	bh=m18x4H1d5I6VrNOJ2mbfmmLKooV14UVjGYlWxjrwhO8=;
+	s=k20260515; t=1796648132;
+	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=bAwXChwzN9j5lFE7E+M0xH238nQh+ZcMifYoHK8zbcidV/U6Q/+7LWIhvRjIRlcZ/
-	 JWFAszxsb/0MOrkFaHcqHJFhi5IIE+kqP5y633NT/tciL8GFCBKU+KK2aZnKpu7xTt
-	 Tk/mq5Hgr7VHTEFWmcIFbWNiQWgOnzetCX61DaEwHVDc6G5RfvFTeFHQkL6/ZE6Bri
-	 B7+gSQQ617skLcsDagytSchBW5YjI9hnt0DES4Jse3xhG0bOGnNcKejaccNk9xu6jf
-	 dK8Gsx6BDeJFAG9h7mvWQRQrPVhA19SwME/hEpc42t0KdVP0f9ALEvMUqvs9Gg/p8H
-	 DpO2660Ya0dtA==
+	b=CqeHjwgXHEuidTsB4ni8O+dd/BCqBe51A10YswqDB4lEWceNX9xUpFPBBTfFOSyUN
+	 6PZkW2SNFfbgBTt/aH7OJ7rTZayiFfP8zmFP+nFcbZ14TDhaWD83zQ20gVMf8mPFjN
+	 bJQLTyFWIJUQxnW35HE4pbN356FU+dLqGgx713oOGjp79ae9d/IcJeLYKDkKpULi0V
+	 cZtYjaFF/csqqNGYOQohDiaBajhHbBfmFMpuoeosQjkftdUx5PiowTDtTvR2IiU3El
+	 Is4nZf2EWLrpJ3+NjUWlsKBGudKWcbjx7ea9yjfTZIsQP+PXPPPayPQkT5RLDxcrem
+	 54wap2K9KWjgg==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261130-arizona-regulator-v1-0-727bc83b897c@gmail.com>
-References: <20261130-arizona-regulator-v1-0-727bc83b897c@gmail.com>
-Subject: Re: [PATCH 0/5] regulator: arizona: clean up Device Tree and
- platform data handling
-Message-Id: <179640848136.164407.17122080435743007826.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:21:21 +0000
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
+ conor+dt@kernel.org, wangweidong.a@awinic.com, perex@perex.cz, 
+ tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker
+ amplifier
+Message-Id: <179640777102.164407.13557782868356909997.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:09:31 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,50 +64,42 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2541; i=broonie@kernel.org;
- h=from:subject:message-id; bh=eS/co2kcNhsrWPuGxsVqsw7zx20DebBzhhB0h8nu2sk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1uz8m3isJOvjiQ7/yMwM24btidM+8hpcaAj4Fanxx
- ylOP+NPRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACbybSrDP/U/e371zBHxO+tm
- ceBF5f6tUnxWNwI5TkeqTrVfKFqRPoeR4WJ0ruEiffv14u6S81/UKb+eKXJVhqdVavM7Nsn6d1l
- buAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1980; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1hzo/ifnO3VZR5m919x0gc8fp76Uk5226PmB/+Yh5
+ ype/OVY2FHCwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJRL5g+KZkvpW7JPLYo5z0
+ km9Cdc+XFpVs2WTiELt9w7rs/EctyowMG17/nTUv0cTxYubtjX6Fay2/epawPHgVZ5Fi5R1f6hr
+ FCQA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 21:58:34 -0800, Dmitry Torokhov wrote:
-> regulator: arizona: clean up Device Tree and platform data handling
+On Tue, 01 Dec 2026 14:03:08 +0800, Qianhui Xu wrote:
+> ASoC: aw88461: add the Awinic AW88461 speaker amplifier
 > 
-> This series fixes a Device Tree node reference leak, cleans up Device
-> Tree parsing and external DCVDD detection, and removes internal platform
-> data usage from the Arizona LDO1 and MICVDD regulator drivers.
+> This adds support for the Awinic AW88461, a speaker amplifier of the
+> AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
+> tablets, where two instances drive the left and right speaker.
 > 
-> An earlier change left the child ldo1 Device Tree node reference leaked
-> when acquiring the enable GPIO failed in arizona-ldo1. Fix that error
-> path, then allow Device Tree parsing to run regardless of parent
-> platform data while short-circuiting early when no Device Tree node is
-> present. Next, assign default init_data directly in regulator_config
-> instead of staging it through platform data and drop the unreachable
-> empty consumer supply check in arizona-ldo1. Finally, consolidate
-> external DCVDD detection and flatten Device Tree property parsing in
-> both drivers, and tidy up minor coding style issues in arizona-ldo1.
+> The part reports PID 0x2308 and is tuned from an ACF firmware image, so
+> the existing AW88395 device library is reused for parsing and profile
+> selection.  It differs from the other family members in two ways: it has
+> no sample-level VCALB backup register, so the startup ramp is done by the
+> driver itself, and it is always wired to a reset GPIO and always needs a
+> firmware image, which is why the new compatible makes both properties
+> mandatory in the binding.
 > 
 > [...]
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
 Thanks!
 
-[1/5] regulator: arizona-ldo1: fix OF node leak on enable GPIO error
-      https://git.kernel.org/broonie/regulator/c/4281158c1841
-[2/5] regulator: arizona: always parse device tree properties
-      https://git.kernel.org/broonie/regulator/c/b3a3205d520a
-[3/5] regulator: arizona: stop using platform data for init_data
-      https://git.kernel.org/broonie/regulator/c/5f2a0269d514
-[4/5] regulator: arizona: simplify Device Tree property parsing
-      https://git.kernel.org/broonie/regulator/c/374f4565c2a2
-[5/5] regulator: arizona-ldo1: clean up coding style
-      https://git.kernel.org/broonie/regulator/c/56142fd10a21
+[1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
+      https://git.kernel.org/broonie/sound/c/2f1e8c7f7cd3
+[2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
+      https://git.kernel.org/broonie/sound/c/e316e097ee60
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
