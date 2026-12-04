@@ -1,67 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391368;
-	b=m3fh34n9TzLRjjghQdPnQ3XsE7qs/QkjZYHvPwzJ/1YgRG+IrXW7kL8Gp/jUA/YLGIqg
-	 OuNXWIz+ApYRySwZm1S+Iy+UnIo2Jz9aZU1Hb6CpQvZgTuJJxfYXG23aT7IgcN3A6Uaiv
-	 79AP4+cnvpt5J8BPrNXWR7HiCVJrSOAAkGZnxhTtwElR+DJeHqFYS94UuytltES9M6Rfn
-	 oxPQFowNBlxj4pYVCdfSm8bQYveC2GwsWThHJBoxYEgQg9JszyHnFb74ffRr3AgWhmAj+
-	 Tsv02myAZD9vXFQKdQtJTd4nwZ23WsjS0V2errpASmrtNzQKwA3az/lcFUXWvASZ/9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391368;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=f3jKS+b1hPvChVdwpbSIZt6AV/QGrtCZy1KbIBgucp4=;
-	b=M4kdrAoRDUIumgLoq9nbDxbzo6UrdCXE+zDB351EdHBxw05b5KKsm7FCCTqmOqY4C0Jc
-	 tyXv64PDuD6SwKrmVnL0WaX2f+D3yjNf2nBAZ0etupC7zcqmeQnyxxxxtVcoXc2t44OIQ
-	 vhJuzROLAtc1Ci/NAcOruupHd/IGO9WL2hv01vyt2cd8UnRy53m7xQDwOj0vqH5ohgOo+
-	 DVcCJbGUpB23R+Q++nIaUDjngAePYPtsuAmmogEeJxEhu4Fguc5K9TPyVrqw/2AcIDGZ+
-	 x9/0e9BjR6A9WEuJZ+znwoam0Q6VfUzDxKBfb/wi/51M8WfgRealQRiQuB28vQZ2L1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=URRWiwLP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796391440;
+	b=MQTj03jXLhyoAOVAjVjhqWEF+NSnSCz/P1J7QOVQ6HmvlgYde97s/M2JeRiVRJQpND3Z
+	 QdTTOv0jzWtg31+qrYeMfW0Sn0XyBGlwcvI3jcvDHBMLYIkTofw/vtVTHpHwLyYfVYkoH
+	 KkMNe5C1seYZldWKTur18q/3GIWJ6wE8Frl9d30GPIzpXVibYjMIgO72KwFYy0EOmRPlG
+	 406u3hraKB9QaOt0HXxzY32QcgqTRXOiXUWr73Ai+0KwlxtvJuQYOIxUDM2dPG+Zl+0Mh
+	 OsPz+QAF1ZbmNWwfh//UAp328vXbRa1ONMa8gvv6ypScWGqVJkk+t5qHMLbX6xK3Igg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391440;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KhGHzvH3bn+aNsCOGVV+py9jw2l2WCV7ga5rtEUXUXw=;
+	b=wi7YfXeN7uXa3thBLPP/SktjfUBRyVPRa8d4+IzLHs6BWXAgw5W1GcjCQc/zvb9Hq2o8
+	 ROrnQDT6kpGoSiZuG8WzoQDh9WNxfF8JIExJSXcNmRnSC+7PG6Z7CRcFul5MFsqXO3hUF
+	 vmpjAJ/ZnSeor3uVecQS+tCOmIADbw8p5M8KXilMbeyn+qNvE6gY1BdInDGS2vJntTVQ3
+	 +opMSMebZOZCfyfkOCV3g8buA0Bif03LBAmPCB6z2jgrC0jaDWR2OG+EHSh4laFyggTIU
+	 Dq7f6L5W5rkF7BJ2LiSKYSs6/33IKdKvPb/CiXiSn3oEa9Hop+kvCniMSTANtv33Duw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=k7VjucHj;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26E5606A322;
-	Fri,  4 Dec 2026 13:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26E5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A2DE606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A2DE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=URRWiwLP
-ARC-Seal: i=1; a=rsa-sha256; t=1796391348; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ecp+95FAnwC22oILKbspNxtAjHzLAh/V8lUo1An4RMEAGHY1b3AxlpqWmqq+RSwrYESGje/XpZnpWF0d0XWGMj45kdyXmJRV0sNuvQP06goLQm5hGyPz9s5DXUYQs8Nne9qhAAPA9I1EdZojpxbY/zH6bu4tlA6fmRI5CdvK1ag=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796391348; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=f3jKS+b1hPvChVdwpbSIZt6AV/QGrtCZy1KbIBgucp4=; 
-	b=l68qRp8U0lSRts2Tt5tkDoEkHEnP6yGEQqze1hB28Dq0nbt5rHIIP7xtmBJNHj6fiv0HifxWNEhtIPYMIpVSISN/pIh6JM6f5kJSczmdqFahjrUDtzx0nXzYBq3ENvEgRRy0K920re7J19JW4ZeL1dJC75y5ygiqlxLw3cJQyqI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=URRWiwLPKvvwN2+/jx679fOVQxDUF/oQ9WdBPMde/Ms/6ZRaixioFx2afMWmpQAy4rjpPg4qqq3j9p2+tybf08OYMUHT3xCvbynznh0DvqDdYqDLc18X6SyEKQVFkJ63WsvZrIF4oOxzPRqYsD2Vzk+fE0vxFpwxJi380Fdrmu5hF6ed2prQ72nPHAfDho4Rry6P1USJLFPbKjqsTHJU7OW35HDP9mp2dq8fToliMglEc9LHRsMCS+q9hPPCR19zZVuI9+nnJaGSXAaVrwOmPJEd522HHrbN1YUbtKedqhvxDQ9vdAUQxmTAstWdXV4g6rM5aFzXp6UwGq5A+QsVAA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=f3jKS+b1hPvChVdwpbSIZt6AV/QGrtCZy1KbIBgucp4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796391344681945.1221433631108;
-	Fri, 4 Dec 2026 05:35:44 -0800 (PST)
-Message-ID: <4f7aa869e791ec25a223a4aa8df028ddbb0f63aa.camel@rong.moe>
-Subject: Re: [PATCH 04/13] platform/x86: lenovo: think-lmi: store
- attributes as linked list
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: derekjohn.clark@gmail.com, hansg@kernel.org,
- ilpo.jarvinen@linux.intel.com, 	platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261204022032.3074618-5-mpearson-lenovo@squebb.ca>
-References: <mpearson-lenovo@squebb.ca>
-		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-		 <20261204022032.3074618-5-mpearson-lenovo@squebb.ca>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:30:31 +0800
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=k7VjucHj
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-6b8e2d8df4fso385618eaf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:37:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796391439; x=1796996239; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KhGHzvH3bn+aNsCOGVV+py9jw2l2WCV7ga5rtEUXUXw=;
+        b=k7VjucHjzrRH/B+eTrLkiXKZxmuVDtEZaQ1r9am8EBYNietxVWGq1qPgVsnlYapmkM
+         17M1UfLJslTo9NmcN0Md/6OQ0bnzlLdiithrT0fQKBZ0WY0w5Lqdw9CuEXszE+a1VN5K
+         BOgHKked6ygiXCppEyk8Bbdcg1v3BRSXXJDfzSKu2QxMJrwQGye+xZLz0pSaLs/FT5j+
+         K0ZU3D+/bT/QFjHufcjMXv8cWgFHDoGjFl/x/D/tFjZUIJ5oXyvT88Qw5V8+mOL5BCTy
+         BlkAAf2mU46hqjnNXKHw87KrOBddLgSxC9pOTUuk21jJk2uFB9p/Y3L4CI5XA9x9xThz
+         5wTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796391439; x=1796996239;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KhGHzvH3bn+aNsCOGVV+py9jw2l2WCV7ga5rtEUXUXw=;
+        b=iFRrLRESbzoM0akh4Ua9JfIT4e4bpNnxJCARHKNGzIrXo0XSRyv1bZuxMnK5tuh9wr
+         /w54nXYnQQ2kVaKsPGLioTO+hg5bk707bKRaZeDc7/FpxaUe8aX57NIElW2PCMv8QTU1
+         YDLPuniEw8SeOv1/KA0ej2jYnZ1uULWJ5Jly5hk9rfSIBFIAvepNXqBnOJ83J41Qn3kV
+         RQRs/qWTIGbgnQLmXpa68LP2wLjmNtSwz+i7orSolqsFXi7py7NDpAJ+273oE2uVUKxq
+         GcUO8alVA023KXNfNrGIg0FYMuMqk/6ERQClXesLz5qc6V8fLBx2zw6pgx8DF5cWSuCM
+         jAxw==
+X-Forwarded-Encrypted: i=1; AL+hErHaFNEmOwlj8GkZZcteMcgpBwSUBFAP5lDXkIj7aezxPNfU7Yj4QGyagDz1LhthsVcDvSlDjA4GZbb5iVw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QpkIIPN2o9U8WyzbOz9S9S4w5yWFBpVVvpqgZufzrCbkd8BDs
+	kDp7wj5kRDo68haKlvI4y0Ko93Uvs9tYbsDib/batoS0eee3OM3TwmsPEZBLuM6u3y4=
+X-Gm-Gg: AZFdTZc78PfOn0uBO/uYNU1HkZfRk+wZou+Lz+djp6daqS1TVCeVKJLSfmbpDWhXL45
+	aXImpTf51Z+W3iF6f0WLiDH/R53ShPhzzvpAezocuZjFyyC66NK57g3HmOuLv7i27uFFJcUN+Bw
+	0ZxnFv4eQO5hAWRLe5sncJloKjTLc9rPn2qYKKI+J471y21+kbttmv7gTpaTA4tNy1RBBPlRgdw
+	pKfwuP3gDNfV1zaWtWE1cG+5U9PZSU2naEDUbr0YmwI0ojQn5W6GgICWhuaLDF2d1ZvlrmJZ/yn
+	uSNbt7epEShrNhg2OdrGQk35D8gZDdkiCgzugbij8GmVVbIlhdg/iLVE10n4MphNeegrbgtGBlg
+	Na/3tIpSCowdQTkpRVeUS6cI/LjzimX7zc1O1o6J1TYoKJH9+y1tq9m1T3/H5T668lXAsJ3qbcC
+	a2y40yKupMJbK/PTwnXq81ZKQyCEARtzpwmXT4s430JH4T/DBgsf3uQdrfbyY1RRwLJrMNnrlZ9
+	Z8YSbr8B1N72AcyCKp1fkMSTMgSyMfQEET++0VWpFegjl48DVtACy9YY6q95jxOK45dEshzaX3Z
+	9hUw9mzef5UXsKC6OqaItTLYfp1dhAM=
+X-Received: by 2002:a05:6820:8592:20b0:71a:df61:2ec with SMTP id 006d021491bc7-71bf21b6768mr1205299eaf.90.1796391438919;
+        Fri, 04 Dec 2026 05:37:18 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81e76bdsm2145525a34.8.2026.12.04.05.37.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:37:18 -0800 (PST)
+Message-ID: <70717fcc-59a5-4029-92d7-42617160c757@riscstar.com>
+Date: Fri, 4 Dec 2026 07:37:16 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,191 +92,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/4] reset: toshiba: introduce a TC9564 reset driver
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
+ abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
+ daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
+ marex@nabladev.com, changhuang.liang@starfivetech.com,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261203200948.1595470-1-elder@riscstar.com>
+ <20261203200948.1595470-3-elder@riscstar.com> <axKLBbXWC7FjG9Ns@lore-desk>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <axKLBbXWC7FjG9Ns@lore-desk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Mark,
+On 12/4/26 3:42 AM, Lorenzo Bianconi wrote:
+>> Define a new auxiliary device driver that manages resets implemented
+>> by the Toshiba TC9564 SoC.  The TC9564 clock driver will create the
+>> reset device, which will bind to this driver.
+>>
+>> The reset controller uses two registers to control a set of 13 resets
+>> that can be asserted or deasserted.  Only a subset of the resets can
+>> currently be managed.
+>>
+>> The MMIO region containing the two control registers is mapped by
+>> the clock controller driver, and passed via the auxiliary device's
+>> platform data.
+>>
+>> Some common definitions are added to <linux/soc/qcom/tc9563.h> to
+>> specify the interface between the clock and reset drivers.
+>>
+>> Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+>> Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Alex Elder <elder@riscstar.com>
+>> ---
+>> v5: - Code related to the I2C and PCIE resets (including code that
+>>        warned if they were used) has been removed.
+>>      - The Kconfig now selects AUXILIARY_BUS
+>>      - Philipp's Reviewed-by tag has been added.
+>>
+>>   MAINTAINERS                     |   1 +
+>>   drivers/reset/Kconfig           |   8 ++
+>>   drivers/reset/Makefile          |   1 +
+>>   drivers/reset/reset-tc9564.c    | 165 ++++++++++++++++++++++++++++++++
+>>   include/linux/soc/qcom/tc9563.h |   9 ++
+>>   5 files changed, 184 insertions(+)
+>>   create mode 100644 drivers/reset/reset-tc9564.c
+>>
 
-On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> Use a linked list for storing attributes instead of a fixed array.
->=20
-> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> ---
->  drivers/platform/x86/lenovo/think-lmi.c | 55 +++++++++++--------------
->  drivers/platform/x86/lenovo/think-lmi.h |  3 +-
->  2 files changed, 25 insertions(+), 33 deletions(-)
->=20
-> diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x=
-86/lenovo/think-lmi.c
-> index 6580b1401f01..7a24985882ea 100644
-> --- a/drivers/platform/x86/lenovo/think-lmi.c
-> +++ b/drivers/platform/x86/lenovo/think-lmi.c
-> @@ -1249,6 +1249,7 @@ static void tlmi_attr_setting_release(struct kobjec=
-t *kobj)
->  {
->  =09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
-> =20
-> +=09list_del(&setting->node);
 
-I guess you need a scoped_guard() or lockdep_assert_held() for it, but is
-it useful to keep the list in the first place? It seems that no one
-touches it once probe finishes.
+. . .
 
-Thanks,
-Rong
+>> diff --git a/include/linux/soc/qcom/tc9563.h b/include/linux/soc/qcom/tc9563.h
+>> index 086f37a40d801..f778ce9ae2e7c 100644
+>> --- a/include/linux/soc/qcom/tc9563.h
+>> +++ b/include/linux/soc/qcom/tc9563.h
+>> @@ -16,4 +16,13 @@
+>>   #define TC9563_GPIO_CONFIG		TC9563_GPIO_EN0_OFFSET
+>>   #define TC9563_RESET_GPIO		TC9563_GPIO_OUT0_OFFSET
+>>   
+>> +/* Name of the clock driver and the reset auxiliary device it creates */
+>> +#define TC9564_CLK_MODNAME	"clk_tc9564"
+>> +#define TC9564_RESET_DEV_NAME	"tc9564-reset"
+>> +
+>> +/* Platform data passed to the TC9564 reset auxiliary driver */
+>> +struct tc9564_aux_data {
+>> +	void __iomem *regs;
+> 
+> nit: I guess we do not really need it.
 
->  =09kfree(setting->name);
->  =09kfree(setting->display_name);
->  =09kfree(setting->possible_values);
-> @@ -1440,14 +1441,14 @@ static struct kobj_attribute debug_cmd =3D __ATTR=
-_WO(debug_cmd);
-> =20
->  /* ---- Initialisation -------------------------------------------------=
--------- */
->  /* Utility function to free record when not in the attribute_kset list *=
-/
-> -static void tlmi_free_attr_record(int i)
-> +static void tlmi_free_attr_record(struct tlmi_attr_setting *attr)
->  {
-> -=09kfree(tlmi_priv.setting[i]->name);
-> -=09kfree(tlmi_priv.setting[i]->display_name);
-> -=09kfree(tlmi_priv.setting[i]->possible_values);
-> -=09kfree(tlmi_priv.setting[i]->current_value);
-> -=09kfree(tlmi_priv.setting[i]);
-> -=09tlmi_priv.setting[i] =3D NULL;
-> +=09list_del(&attr->node);
-> +=09kfree(attr->name);
-> +=09kfree(attr->display_name);
-> +=09kfree(attr->possible_values);
-> +=09kfree(attr->current_value);
-> +=09kfree(attr);
->  }
-> =20
->  static void tlmi_release_attr(void)
-> @@ -1465,8 +1466,6 @@ static void tlmi_release_attr(void)
->  =09=09kobject_put(pos);
-> =20
->  =09kset_unregister(tlmi_priv.attribute_kset);
-> -=09/* Clear up settings array */
-> -=09memset(tlmi_priv.setting, 0, sizeof(tlmi_priv.setting));
-> =20
->  =09/* Free up any saved signatures */
->  =09if (tlmi_priv.pwd_admin) {
-> @@ -1505,7 +1504,8 @@ static int tlmi_validate_setting_name(struct kset *=
-attribute_kset, char *name)
-> =20
->  static int tlmi_sysfs_init(void)
->  {
-> -=09int i, ret =3D 0, auth_ret =3D 0;
-> +=09struct tlmi_attr_setting *attr, *na;
-> +=09int ret =3D 0, auth_ret =3D 0;
-> =20
->  =09guard(mutex)(&tlmi_mutex);
->  =09tlmi_priv.class_dev =3D device_create(&firmware_attributes_class, NUL=
-L, MKDEV(0, 0),
-> @@ -1530,29 +1530,25 @@ static int tlmi_sysfs_init(void)
->  =09=09goto fail_device_created;
->  =09}
-> =20
-> -=09for (i =3D 0; i < TLMI_SETTINGS_COUNT; i++) {
-> -=09=09/* Check if index is a valid setting - skip if it isn't */
-> -=09=09if (!tlmi_priv.setting[i])
-> -=09=09=09continue;
-> -
-> +=09list_for_each_entry_safe(attr, na, &tlmi_priv.settings, node) {
->  =09=09if (ret) { /* We had a critical failure. Just clean up */
-> -=09=09=09tlmi_free_attr_record(i);
-> +=09=09=09tlmi_free_attr_record(attr);
->  =09=09=09continue;
->  =09=09}
-> =20
->  =09=09/* check for duplicate or reserved values */
->  =09=09if (tlmi_validate_setting_name(tlmi_priv.attribute_kset,
-> -=09=09=09=09=09       tlmi_priv.setting[i]->display_name) < 0) {
-> -=09=09=09tlmi_free_attr_record(i);
-> +=09=09=09=09=09       attr->display_name) < 0) {
-> +=09=09=09tlmi_free_attr_record(attr);
->  =09=09=09continue;
->  =09=09}
-> =20
->  =09=09/* Build attribute */
-> -=09=09tlmi_priv.setting[i]->kobj.kset =3D tlmi_priv.attribute_kset;
-> -=09=09ret =3D kobject_init_and_add(&tlmi_priv.setting[i]->kobj, &tlmi_at=
-tr_setting_ktype,
-> -=09=09=09=09=09   NULL, "%s", tlmi_priv.setting[i]->display_name);
-> +=09=09attr->kobj.kset =3D tlmi_priv.attribute_kset;
-> +=09=09ret =3D kobject_init_and_add(&attr->kobj, &tlmi_attr_setting_ktype=
-,
-> +=09=09=09=09=09   NULL, "%s", attr->display_name);
->  =09=09if (ret) {
-> -=09=09=09kobject_put(&tlmi_priv.setting[i]->kobj);
-> +=09=09=09kobject_put(&attr->kobj);
->  =09=09=09continue; /* use loop to clear remaining items */
->  =09=09}
->  =09}
-> @@ -1664,6 +1660,7 @@ static struct tlmi_pwd_setting *tlmi_create_auth(co=
-nst char *pwd_type,
-> =20
->  static int tlmi_analyze(struct wmi_device *wdev)
->  {
-> +=09struct tlmi_attr_setting *attr, *na;
->  =09int i, ret;
-> =20
->  =09if (wmi_has_guid(LENOVO_SET_BIOS_SETTINGS_GUID) &&
-> @@ -1699,6 +1696,7 @@ static int tlmi_analyze(struct wmi_device *wdev)
->  =09=09pr_info("ThinkCenter modified support being used\n");
->  =09}
-> =20
-> +=09INIT_LIST_HEAD(&tlmi_priv.settings);
->  =09/*
->  =09 * Try to find the number of valid settings of this machine
->  =09 * and use it to create sysfs attributes.
-> @@ -1804,7 +1802,7 @@ static int tlmi_analyze(struct wmi_device *wdev)
->  =09=09if (setting->possible_values)
->  =09=09=09strreplace(setting->possible_values, ',', ';');
-> =20
-> -=09=09tlmi_priv.setting[i] =3D setting;
-> +=09=09list_add_tail(&setting->node, &tlmi_priv.settings);
->  =09=09kfree(item);
->  =09}
-> =20
-> @@ -1890,15 +1888,8 @@ static int tlmi_analyze(struct wmi_device *wdev)
->  =09return 0;
-> =20
->  fail_clear_attr:
-> -=09for (i =3D 0; i < TLMI_SETTINGS_COUNT; ++i) {
-> -=09=09if (tlmi_priv.setting[i]) {
-> -=09=09=09kfree(tlmi_priv.setting[i]->name);
-> -=09=09=09kfree(tlmi_priv.setting[i]->display_name);
-> -=09=09=09kfree(tlmi_priv.setting[i]->possible_values);
-> -=09=09=09kfree(tlmi_priv.setting[i]->current_value);
-> -=09=09=09kfree(tlmi_priv.setting[i]);
-> -=09=09}
-> -=09}
-> +=09list_for_each_entry_safe(attr, na, &tlmi_priv.settings, node)
-> +=09=09tlmi_free_attr_record(attr);
->  =09kfree(tlmi_priv.pwd_admin);
->  =09kfree(tlmi_priv.pwd_power);
->  =09kfree(tlmi_priv.pwd_system);
-> diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x=
-86/lenovo/think-lmi.h
-> index 54d5c3b8233e..d0d8428ee440 100644
-> --- a/drivers/platform/x86/lenovo/think-lmi.h
-> +++ b/drivers/platform/x86/lenovo/think-lmi.h
-> @@ -100,6 +100,7 @@ struct tlmi_pwd_setting {
->  struct tlmi_attr_setting {
->  =09struct kobject kobj;
->  =09struct wmi_device *wdev;
-> +=09struct list_head node;
->  =09int index;
->  =09char *name;
->  =09char *display_name;
-> @@ -123,7 +124,7 @@ struct think_lmi {
->  =09bool reboot_required;
->  =09bool thinkcenter_mode;
-> =20
-> -=09struct tlmi_attr_setting *setting[TLMI_SETTINGS_COUNT];
-> +=09struct list_head settings;
->  =09struct device *class_dev;
->  =09struct kset *attribute_kset;
->  =09struct kset *authentication_kset;
+I'm not sure what you mean here.  The mapped registers pointer
+is required by the auxiliary reset driver, so we need to pass
+it via platform data.
+
+
+If what you're saying is that we could just pass the pointer
+alone, rather than a structure that *contains* the pointer,
+that is technically true.  (And I think that's what you're
+saying.)
+
+The reason I did it this way is that assigning an __iomem
+tagged pointer to a simple void pointer (like the platform
+data) produces a "sparse" warning:
+
+   warning: incorrect type in assignment (different address spaces)
+
+That happens in the clock driver (when setting the platform
+data) and in the auxiliary reset driver (when getting it
+from the platform data).  I didn't like that, so I enclosed
+it in a structure to avoid the problem.
+
+I *would* prefer to just pass the mapped pointer.  But even if
+I try to cast away the warning with (void *) we get a different
+warning from "sparse":
+
+   warning: cast removes address space '__iomem' of expression
+
+I think the __iomem tag has value and putting it inside a
+structure preserves it (and avoids these warnings).  So
+that's how I did it.
+
+Unless there are other objections I'd like to keep it this way.
+
+Thanks.
+
+					-Ales
+
+
+> Regards,
+> Lorenzo
+> 
+>> +};
+>> +
+>>   #endif /* __QCOM_TC9563_H */
+>> -- 
+>> 2.53.0
+>>
+
