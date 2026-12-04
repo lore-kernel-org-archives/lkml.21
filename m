@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796397063;
-	b=1qRq/3xO9uYIItNXa8BPK4XfLYibQc4s0dq3t1nWK8/7zLZlSBpz0wvVKoqysSzUiRVG
-	 MslS8xYUu4M2N6RgpOE67wWeCrzfmB4qQ0uFAHT//iPhahUwAg3zT9e/tGIsqmNlhQnOc
-	 uXR9iLjWe8tk59Y8sb3v4GDOpagMngWE8wNwlFsVsXcsgj6GJ+8j30KdLVdW/GD12+9eK
-	 qYP7BC1NLywjDCVGeASSZbQw/1uh4inL7+97fD+wVdXRPBF5M0jzam2+RpxpHhUaBBJFa
-	 n/EP43iPOYnJuWBjNOqAEf+LPcSLl0rlg8g/eXt0IeZj5tsTRtxgTtU+vcyo/QhVQjQ==
+	b=FPRV65nDDpKRluUYube6oOvlAas0Z17Ku5rk/4VaCXiyqscrwBc146ApJUtV5KIteLIr
+	 mWDkMJdKYmDmcqd3AR39CKBT2BJs6kXO1AajDOIbHoIRV3CAaWA8QVc7N23kFQr/vaSZt
+	 AN7z4nBXMqRrePNIXMJfpENxGUajEAraoYO3PNYDYyOUpaMLJ2KhdqI2HRdYsWfb74Y+S
+	 jIXxUkpqm5KkK+/XZyqmH0w3yU3tK/BjBGTlpIJwupHjQ4Sv05UwVDuS5I5sv7IjrrdrK
+	 Mro9uFUaBOSRRepF5QGSrlLtX2e0Is4G7718sopLFD1PTW4jBVE2x/n3IpnZaD3249w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796397063;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0HKIR1++fRLrJZHqFTPZoiBJ4/l87mN22/zh+wSycaQ=;
-	b=fLL8gW9O72gQBIdxWTAs1dejGSXEit+O/xVlcKZrGcRJXXW6df/IDP/BSOeDcmqpHbkS
-	 f4kw6mQvnN/iSg6C6ZpKQFLkHOJFaVtOdLw2QvbYPTTTM2b3IDLKgJBOPEkPq/tKFgWzc
-	 YQASrh7WS66pLcf/BkTj0t7vrDFHiovz0neQjtDyAXfEaFweiu+JTGXZ4N0FCIIfMsvLB
-	 PdxUd4aRtSiqpXZLVbo3ZLcDZBcQzwtN1wwVNEJb8iVobS+1Bz9/eFHAWH8QER/igSz15
-	 9fg6s60b6UTt/91Iin6D/05o7rCKymwbD4xXbKukpFd/DmoFzBDm0wCh9kNigU3KV9w==
+	bh=3c8ThEP1j5y+/BVuWYUmIX/ZLEECBDruBfVhom42TkY=;
+	b=1eBIbp+K90mFrSCOiD0dydtNhOZiaePUijgCuaKYc5TzI0NMkcRMezQ1R5hnXthvUuFG
+	 zcAQUQL4F1TVZykMwygfGp+4nYRePZRpfaqGdq7gvZl6RRAXfgFqqsQxeOPhA4JriHNLt
+	 ipj7cDktWcD4EK5rJOT0jGPr9qzmImYKIPfd7fj2h6uk105QyeB9qEVUJmh0MdIgcFZXS
+	 bvIET4nPruzTgPu9rt+S91wK1Bk+K0Yf2wqeYf1nK2bLT8qQCmaYsghhjoIiIJBOGswpx
+	 29OvbTJ6M2+xMKwWROGIpJbBTq7z9TP1ap0vQDvk2wcPk4sLXO+VKKiGH46S+PB0Lzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YpyRbja5;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dKu2Z2M7;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC1D0606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC1D0606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DE9606A689
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66DE9606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YpyRbja5
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5198302d38so176637566b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:11:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dKu2Z2M7
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c525b413cceso181541666b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:11:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796397061; x=1797001861; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796397062; x=1797001862; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0HKIR1++fRLrJZHqFTPZoiBJ4/l87mN22/zh+wSycaQ=;
-        b=YpyRbja5fRqyV5JeKDVhkVXNIl6HexynszYHQBCI5/2KAjVtzKXspyuUAV0p/Xez/Y
-         I/jStY3N9IMgnBiCZSbDAfMUPk++8MNAinu6zaQn2G/VxaQ+/a7dRSvBVUNIXZ9VovSy
-         Ti9/c67ZmZxs1mTeYWjsjEmP5b4HGaPgAXmMmaFhCR/gROB/dSKPYHyfEt/hX/2T8EJB
-         S/5JDb8eOSFAV6GPOor450Vi78eWdgyvYiDEgoaDlFJ5GGj35gVbbeK8/gm+txIb7h5V
-         5HRlDi45qBjOFC5c0obue6/B3T0Rkb/BD1Adi/kgAxN2LstKkuuZC7b84VHckFCXFLmY
-         UlAg==
+        bh=3c8ThEP1j5y+/BVuWYUmIX/ZLEECBDruBfVhom42TkY=;
+        b=dKu2Z2M7WTxw+Y/3B0uJE4rivavthDLVb8jiW5+y6OOeVDmoNnLpaf/HMUbzJUGVXW
+         eBAZvVtyPQMr03nKzbPZggSclqdA7Z9ToetABI/gioxk8GRwpdvPtLH8ltQkxJv0ue6e
+         Q3LGliH/K2KvFb9lNfSMWP/GTreYCysNxvK5SfKgDia7wqXTJag7MoiniiWvc7a+tFbp
+         jZ5x+OR40WOulDTmYOtX6Efw5GuwFH4SvtnVuNdqh8VPPXDLJcpwEbw8pScvleV00MY2
+         K9iNtdORNwFSzz+wJwTizF6JSIWX5Lnm32OVK7KTQFSBFQ8hlbciDN0+9oFZ9HqQG8WV
+         ZBYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397061; x=1797001861;
+        d=1e100.net; s=20260707; t=1796397062; x=1797001862;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0HKIR1++fRLrJZHqFTPZoiBJ4/l87mN22/zh+wSycaQ=;
-        b=e/DblBU6ush0QxEDIM+T9DubYSf2WAS3K/4xp3ODQb0Qgitw2Xu73lBd72L2PQCaSk
-         mEu83iI+jQRWsbya8UNr0YeJV9ECkjAth+lFy9gfvmvqUrbL1PexkHhh2K9JpqBUTwf5
-         TnOv8MkoPl9gSU2Dqef1OqAGtos4OpXh2RVD3IgKpxEEfoP7jNWaIqeOVW5Drf9Zj0T9
-         CxlUWzAjPAWQzfM9K+LuApIuVRfuGw7+ImFZwnbyfllrFb07498AqkmL4OKQPfRikZqE
-         BEnJAF7IIDPwWvOfB3ry2j/+j3tbNTDDFpp57AKzq+TU6rSVc+b5AQ9zKnNEf5YQGFmb
-         QcxA==
-X-Forwarded-Encrypted: i=1; AL+hErHmJP+iZxP5f4iL3f7Nnn6leuWGdd9XapaP4u7uJl/Imbh3Q4qrvfGUtolwW9RVFMFDaJL0TqjcRbN2r3Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9hJWp3KN0ih0Ki7Ti/ktIbwrY5ByW8Dwzm99uQ5LvvfXjBlM6
-	AxE187O27uztYvI1kg3t1UIFo00LYirMCNAFpdDgZ4lzaji1Y2hS6KbU
-X-Gm-Gg: AZFdTZdzWe68JkZ4+C8N1OQ//CPL7R9QHN7l71P3/XNbStRoW7pYhvL9S3XTMWoaxB9
-	47HZ1Nu6T051ix2AVQ325U1wo1UYTb9pvMIYP1eHXZQUPnJn+bHyUXnnyAic7o4bUX5vHILDaBB
-	YclhABFl/bE04ytQ/1BQXhYIAEHdFW5uJZrixAtSFXoAn9xt/tIYIO777viR7tb/pOskee5uDH3
-	fYUGQDpKhVV2GWtPcjUK7Vi+CVTGGJ4NaEb/8JpvgMkN56dP9ccvCSQKMN4e5E2yWqckRW6N7Di
-	Z2JzmhcbvuTVhsS1Mk3dILl7a7HNO1xtioWIJ4QbOl2UZ2fflqUk/fkti7aC6WQO7ibCs8XYZhB
-	nC4VCA86hRt8nmntgQp9c/+nmukSoqHirsC11R0VLuVDfP2xZAB23oGYMFy+/iI9vTIsG1GHjPY
-	J4M85inLLurazF+KQ08tK/TrAUkvha8TgZo+fYaIWoj4vyif9GvDjJMh8BlGpdzNw+W1wf0E5Sl
-	bKBw9TMjGma1ENfmqbQRNpkcbUCvbigKFzSajxvkQLdCWWL57TgIsOYxOx8OWJ/pp8naVYq8sgl
-	ACgfNM9Vv/myb0R8NiDXYq66p9Zs
-X-Received: by 2002:a17:907:60c9:b0:c50:62ca:6f7 with SMTP id a640c23a62f3a-c5262571017mr151997466b.25.1796397060927;
-        Fri, 04 Dec 2026 07:11:00 -0800 (PST)
+        bh=3c8ThEP1j5y+/BVuWYUmIX/ZLEECBDruBfVhom42TkY=;
+        b=TyuemBAxK0mGQthMB3hwHi9P3JRycKD43JL8K05PecKkKFicq66kn5bahFYxWfdebj
+         fzQ65cTZaRamkin5QMgTxRefdQkk6CR4kSRMtZ+tLyDq2GNgOGvugQ6bX32IYpAERIQn
+         +SiOwPH/muvg6eTBGlEHDs0To1T1nBRsJHaXIUxJrYMlWnVPqWiWEUM1xkUweZvRh+wS
+         Y980+xMvV2ZoDNmidNrHv6f/0dZYIGUbHDYAo5CHDJ1AyFbVcKS7XfMRoLOira23O6u/
+         1zZwvU8xXHAoVqZhhWxl5YkPrym2N+OhWb4U3W93/b32Op6ASprXCcrfDqoxWWRW7o8t
+         Oy8Q==
+X-Forwarded-Encrypted: i=1; AL+hErF7kH/Nyg1Gepv82a/Gi4lY9eyRQHuOJ3VX2e58jEpHfKvfx2brTQQmE0432ae0ziuc8pbT4iZlwiLjqY4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+a1AYUPdvVQT6V17m3wBBKyQCPkNArUiTnQgTOEMiUG4y2+l/5
+	6jaRc72leGr/UFWINkkCxIpZV2H1yON8kfwKo3WejtD2MK7KfcORZDj3
+X-Gm-Gg: AZFdTZfZsHCCqoP9bbY7ZKmBBCy9uXBfXkbKITL6FR8/XJBnCzk6G73xu5fTRlX/fkt
+	P/Gt/XjerlMN+FeY/CxwUBrvNrP6FMK5EYZfQrPbJK0I0uj98rSS1ba1RImjgGgxDSRsIH5DkGa
+	rgvXnaTuWlYDQQu+Px3GQ5aLGHc0E/zRtCUl14iKjL8xZko+xa6hepRUYLacuSGz6ezK6GjpaK3
+	R9vax3WgLyjFOuHlPlnL/b2190aK8MOTHClSzxFB+rPoQKBfipJTyxYm5WO5NktxFaCC7B+FRk9
+	k1rO3DjfqySsB1qwfyvpbBdgWQg158YzKeVaMHRWEiJslVVZ+WAbc3XO2k2+4A9ao6MWY0Aaonj
+	B0bSNtiQTd5cgLOv+lIE6Dl96b/kHTCbFOtR0z9PrZuJxTGd8jyhRSMgMd+RHNyUn0aRW9hELAz
+	sADs29o2HovTUDOwWcY4w1MgtPuBKICjSIXT9Mkf/JVEfRhOYh7p74ruevmwXE0/YaUHVGVeCMi
+	cIrPMTMM+JB9hIZQ8nTTNrWhlcf9SKroOaAvE3KJMdfuiHQNB0vmV/h92yNzkq8qo/B9wKY0Kzi
+	3bxUYtKF2Br5XEPFGufkcClaD82I
+X-Received: by 2002:a17:907:73c2:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c526200212emr173743566b.3.1796397061803;
+        Fri, 04 Dec 2026 07:11:01 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:a7a0:f785:7f17:f988:40ad])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa20cfsm961640a12.13.2026.12.04.07.11.00
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ffe1bsm128070866b.50.2026.12.04.07.11.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:11:00 -0800 (PST)
+        Fri, 04 Dec 2026 07:11:01 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-arm-kernel@lists.infradead.org,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -98,9 +98,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
-Date: Fri,  4 Dec 2026 16:10:48 +0100
-Message-ID: <20261204151052.393800-3-wafgo01@gmail.com>
+Subject: [RFC PATCH 3/6] dt-bindings: mfd: brcm,twd: Add BCM47622
+Date: Fri,  4 Dec 2026 16:10:49 +0100
+Message-ID: <20261204151052.393800-4-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204151052.393800-1-wafgo01@gmail.com>
 References: <20261204151052.393800-1-wafgo01@gmail.com>
@@ -115,160 +115,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CFE without secure firmware does not provide PSCI. It keeps the
-secondary cores in WFI and on wakeup they jump to the address in the
-GPIO GeneralPurpose register (0xff800568).
-
-All cores wake up together, so use a holding pen like mach-versatile.
-
-Tested on BCM6755 (ASUS RT-AX56U).
+BCM47622 has the same timer/watchdog block as BCM4908.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- arch/arm/mach-bcm/Makefile         |  1 +
- arch/arm/mach-bcm/headsmp-bcmbca.S | 36 ++++++++++++++
- arch/arm/mach-bcm/platsmp-bcmbca.c | 79 ++++++++++++++++++++++++++++++
- 3 files changed, 116 insertions(+)
- create mode 100644 arch/arm/mach-bcm/headsmp-bcmbca.S
- create mode 100644 arch/arm/mach-bcm/platsmp-bcmbca.c
+ Documentation/devicetree/bindings/mfd/brcm,twd.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm/mach-bcm/Makefile b/arch/arm/mach-bcm/Makefile
-index 6baedf4c6..d13011a8d 100644
---- a/arch/arm/mach-bcm/Makefile
-+++ b/arch/arm/mach-bcm/Makefile
-@@ -60,4 +60,5 @@ endif
- ifeq ($(CONFIG_ARCH_BCMBCA),y)
- obj-$(CONFIG_DEBUG_BCMBCA)	+= board_bcmbca.o
- obj-$(CONFIG_SMP)		+= bcm63xx_smp.o bcm63xx_pmb.o
-+obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)	+= platsmp-bcmbca.o headsmp-bcmbca.o
- endif
-diff --git a/arch/arm/mach-bcm/headsmp-bcmbca.S b/arch/arm/mach-bcm/headsmp-bcmbca.S
-new file mode 100644
-index 000000000..9e7d462e8
---- /dev/null
-+++ b/arch/arm/mach-bcm/headsmp-bcmbca.S
-@@ -0,0 +1,36 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ *  Copyright (c) 2003 ARM Limited (holding pen from mach-versatile)
-+ *  All Rights Reserved
-+ */
-+#include <linux/linkage.h>
-+#include <linux/init.h>
-+#include <asm/assembler.h>
-+
-+/*
-+ * Entry point for secondary CPUs on BCMBCA (CFE, no PSCI).
-+ * This provides a "holding pen" into which all secondary cores are held
-+ * until we're ready for them to initialise.
-+ */
-+ENTRY(bca_secondary_startup)
-+ ARM_BE8(setend	be)
-+	mrc	p15, 0, r0, c0, c0, 5
-+	bic	r0, #0xff000000
-+	adr	r4, 1f
-+	ldmia	r4, {r5, r6}
-+	sub	r4, r4, r5
-+	add	r6, r6, r4
-+pen:	ldr	r7, [r6]
-+	cmp	r7, r0
-+	bne	pen
-+
-+	/*
-+	 * we've been released from the holding pen: secondary_stack
-+	 * should now contain the SVC stack for this core
-+	 */
-+	b	secondary_startup
-+
-+	.align
-+1:	.long	.
-+	.long	bca_cpu_release
-+ENDPROC(bca_secondary_startup)
-diff --git a/arch/arm/mach-bcm/platsmp-bcmbca.c b/arch/arm/mach-bcm/platsmp-bcmbca.c
-new file mode 100644
-index 000000000..e888a2a37
---- /dev/null
-+++ b/arch/arm/mach-bcm/platsmp-bcmbca.c
-@@ -0,0 +1,79 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SMP for BCMBCA Cortex-A7 SoCs booted by CFE without PSCI.
-+ *
-+ * CFE keeps the secondary cores in WFI. On wakeup all of them jump to the
-+ * address in GPIO GeneralPurpose register, so we hold them in a pen.
-+ */
-+
-+#include <linux/cacheflush.h>
-+#include <linux/delay.h>
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/jiffies.h>
-+#include <linux/smp.h>
-+
-+#include <asm/smp_plat.h>
-+
-+#define BCA_SMP_BOOT_ADDR	0xff800568	/* GPIO->GeneralPurpose */
-+
-+asmlinkage void bca_secondary_startup(void);
-+int bca_cpu_release = -1;
-+static DEFINE_RAW_SPINLOCK(bca_lock);
-+
-+/* pen runs with caches off */
-+static void bca_write_cpu_release(int val)
-+{
-+	WRITE_ONCE(bca_cpu_release, val);
-+	smp_wmb();	/* before cache clean */
-+	sync_cache_w(&bca_cpu_release);
-+}
-+
-+static void bca_secondary_init(unsigned int cpu)
-+{
-+	bca_write_cpu_release(-1);
-+
-+	raw_spin_lock(&bca_lock);
-+	raw_spin_unlock(&bca_lock);
-+}
-+
-+static int bca_boot_secondary(unsigned int cpu, struct task_struct *idle)
-+{
-+	unsigned long timeout;
-+	int released;
-+
-+	raw_spin_lock(&bca_lock);
-+
-+	bca_write_cpu_release(cpu_logical_map(cpu));
-+	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-+
-+	timeout = jiffies + HZ;
-+	do {
-+		smp_rmb();	/* pairs with bca_write_cpu_release() */
-+		released = READ_ONCE(bca_cpu_release) == -1;
-+		if (released)
-+			break;
-+		udelay(10);
-+	} while (time_before(jiffies, timeout));
-+
-+	raw_spin_unlock(&bca_lock);
-+
-+	return released ? 0 : -ETIMEDOUT;
-+}
-+
-+static void __init bca_smp_prepare_cpus(unsigned int max_cpus)
-+{
-+	void __iomem *reg = ioremap(BCA_SMP_BOOT_ADDR, 4);
-+
-+	if (WARN_ON(!reg))
-+		return;
-+	writel(__pa_symbol(bca_secondary_startup), reg);
-+	iounmap(reg);
-+}
-+
-+static const struct smp_operations bca_smp_ops __initconst = {
-+	.smp_prepare_cpus	= bca_smp_prepare_cpus,
-+	.smp_secondary_init	= bca_secondary_init,
-+	.smp_boot_secondary	= bca_boot_secondary,
-+};
-+CPU_METHOD_OF_DECLARE(bca_smp, "brcm,bca-smp", &bca_smp_ops);
+diff --git a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml b/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
+index e5136a37b..217f621fa 100644
+--- a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
++++ b/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
+@@ -20,6 +20,7 @@ properties:
+     items:
+       - enum:
+           - brcm,bcm4908-twd
++          - brcm,bcm47622-twd
+           - brcm,bcm7038-twd
+       - const: simple-mfd
+       - const: syscon
 -- 
 2.56.1
 
