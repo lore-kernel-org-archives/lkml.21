@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648093;
-	b=ROhxONMjsYn+I99IZ+RZN/3V8UuOMQ0hJDXTjv5bxE87e+JXPE0JPsnNbHQWy6BwWjGz
-	 q5li1Mhyv57YeR3YyrAbqgJeiFwuap7FMzhNsa/qJnY/nU/OnSI77P6yL9z4KzQfa28fd
-	 Hb+F8H5SueleXbf5sx1HoBYfyWP/3SaeytdDtjk5SaYaLdq1ixuhwrxfwVUnZyfyHozuD
-	 +vasQu0b+/FqEds9E7t+zAKFLJEeH9lh6nw8VEFvsoqavSuvg6gQurWI/dp3mJNUUipgE
-	 HKLo1iuC/XFJ8rFJmGIfFQ+6CHyxOibmpSfCPd85Mt82l6+BUu/3e9AnCBga7UwbpoQ==
+	t=1796648106;
+	b=ePaQybGjcZu0aSQV4ySQIulKdzt2hUyeIK4jLUatiGa9Q5JWgvzr5Kw8hKxKqiCUBiJ7
+	 B+Iah5QYD/EFh2YnrHsd/wIUWH6u91zf641ZHLLjlBD1IC/tWkJwUs+mg8BhOH2svISSx
+	 qHCNdRtft1NSbBSCiJWxE427yluJJrSRsYcora/wZGCBSXUHSEtctb2Ecqvw93tF6y0bg
+	 WX7LuStctSojVTu3/LOcacMnRn+yfebFF6JWlgRnVG4xCDTXjtonC5FqGTAhHYcIESTzQ
+	 ZaQKRZ/+uWDNreCrvl2HZkAUxj/pJ6IIwv1to9FG7Prsdwx5yRehdR8sAd+1tmNz8FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648106;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RnoQVY70JNLxR+vh7hyEXO340fyXY8EsQJ1mmfTkSvk=;
-	b=SmTajZXku3j3xZPJWDSw6kYZSFMMn6KKXQ9lD13/nqwPki/ieMopKTsJfqSfcEtW8dfq
-	 WycGo+Q7B6I5saDvenxJSnEJ8dus/8lqR5hlrQVUjpZvO/9ttgFef6B8x4QZHHw+Q+/xK
-	 YUw3Rf1VcpmBSVjRJ+Y0ZkMZou/KNAS7D8HnExG3O/M4p2CtMEGZYnKsWRXgiTP7sEHmJ
-	 HIUL2n6BMb51UZzCe4LKGW2SQpCrF202aPEGMMKC53FXvlyR4q9UgW2vzQbmSzG9WFfHF
-	 QnBqPtKIoEgAtSH4DSGqrb1sfQ4h5Xxh/fDdM9EpNsufoLdHIrDkP94R+daKS4UdeGw==
+	bh=jjh7yovnKpxBHIWzKoBqYckiWwaAx02ckjcRJJmTbhA=;
+	b=yQllxtJruFt6yXbw0sE7AU5HjDdqLuZ4yX7125F0RJX0IrhSuLVV37DHIuu03QVrosRd
+	 cI2Zl1HWJdSo0pYzbEKwLTKufG0Hm0jLXlm1i3JxrQ7P2PC2NgloQgXJ4zJF+bTl5Igvp
+	 YC9Z65ub+g030mv96xWOfdoMxbcoh4gbHo4cdtxJqigdkghfleleKXQrmbxh183gc9hfP
+	 neHMRqpVodENmp3Up0B0/KGceRujxIF5PE+cwCc/jXs8EbgjqidcZrQnLMUlR6/jADl3V
+	 DlPZ7TH1crE/O2El7q8DMg1se+hkKJP9izf488JAvSOkH0dmS2ygYHy0RKOi8a22rzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3wVXPIv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJhiSA+S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6145E606A321;
-	Mon,  7 Dec 2026 12:54:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B80D606A692;
+	Mon,  7 Dec 2026 12:55:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3wVXPIv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E24A01F00A10;
-	Mon,  7 Dec 2026 12:54:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJhiSA+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5100F1F00936;
+	Mon,  7 Dec 2026 12:55:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648093;
-	bh=RnoQVY70JNLxR+vh7hyEXO340fyXY8EsQJ1mmfTkSvk=;
+	s=k20260515; t=1796648106;
+	bh=jjh7yovnKpxBHIWzKoBqYckiWwaAx02ckjcRJJmTbhA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=f3wVXPIvI5Lo/HG66ZuP7ovkn7yjgJc42wMHkIaK3IsffvKQgp0PUsFRB0AWLs8WL
-	 pGv+8yCVTxvE+4w1LCNMCuXFsg+qBXhyk8WcAVCEHE5TKNPFQ5kG0MlFL9Rl6/KtJG
-	 7vh1KqV026mgjd5IJaFIIgeqpAnpFPF0wkJNoSiKp2nGzQBXuS1fletiq1lpmZKag8
-	 9DX0IhoRtswzhnZm9UIUV6/vos35PWJyf8NpzGJfdgLeDgj9QMNlHRlE9vCxU9etOS
-	 Ize1Z81JS0EOcSy/9UltOhZyfhlIMtDktvntZEem2ppTQ7aqzJHGphDnaDtncUgeuJ
-	 Tjjhc8uNS09RQ==
+	b=SJhiSA+Ssn/nRb5utXGK9roEeXo0xxPfPzEtTUdMiiGu+r97eGF7HvoxPtFsfJIik
+	 CWhIQc9gyN+G4Wk8DeYBZsuwJLFcaPVc4YCT3luREAmEiaPLwGgWASPRA8AtpJsDTn
+	 3GxUPgBvAwuNZ2mmOK+5uoNAznR2dcmQU/UNk8o8tmJArmOmwRvdqNZuWkKpqMaDSZ
+	 +8yzKwGsASAwZC/J4NKTlyQE3pCeLQcvOmWn4pzA005mVx5SRSe7OCJB3BG5efGgJJ
+	 Q+GvU0IcS3aYHSgsagC6bGpJYDlsn7cWjTkxfkgmMMCo/T1Nj1y9wx23oZm19EC7d8
+	 ByEWv4ceAvcgA==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Lin Tzu Yang <rongh7426@gmail.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130034800.824934-1-rongh7426@gmail.com>
-References: <20261130034800.824934-1-rongh7426@gmail.com>
-Subject: Re: [PATCH v2 0/2] ASoC: hdmi-codec: ELD fixes for unplug and
- hotplug races
-Message-Id: <179640906200.164407.1518392703654641529.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:31:02 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+In-Reply-To: <20261127163612.280186-1-clamor95@gmail.com>
+References: <20261127163612.280186-1-clamor95@gmail.com>
+Subject: Re: [PATCH v1 0/3] regulator: dt-bindings: maxim,max8907: for Mark
+Message-Id: <179641017610.164407.17906550045442501693.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:49:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,37 +61,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1572; i=broonie@kernel.org;
- h=from:subject:message-id; bh=AjJqX1bFfoA63S8eOXi8REm/qU9yHVg2T9glgh//jbY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1syaXConbyXxNkntpPq6np0PeO4/FDvb/1LlxzPuF
- /IMyZ7NHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIoDLD/+IneZUThB8FT0lb
- 5936tC3zVkbZ3s/TNl6zPaS3/FOH8lRGhks+S4SE95zbtXzdhktSkppfPZh3fGFzOHDjuaETT/o
- Ka14A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1783; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=1KdlpjgZ3vorfIol3QRkNtmL0WH0MGRmBptThj6Haq8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1ixf9XTuipSTr71W3FglcHvVrr8vBJfHmVR1Jl79X
+ Xp9uuD11I5SFgYxLgZZMUWWuCzul/Ulr9fwHVzYBjOHlQlkCAMXpwBMREWJkWH/w03nlf5qRvTn
+ 50au4MuWVD8xx2+6jK/ZdP4Z0WFNZ3oYGZYxLNrNmn/yuGhc5d4Mx457foa6XVXlRwRO7q7461x
+ ZywUA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 30 Nov 2026 11:47:58 +0800, Lin Tzu Yang wrote:
-> ASoC: hdmi-codec: ELD fixes for unplug and hotplug races
+On Fri, 27 Nov 2026 18:36:09 +0200, Svyatoslav Ryhel wrote:
+> regulator: dt-bindings: maxim,max8907: for Mark
 > 
-> Two fixes for how hdmi-codec handles the ELD across hotplug.
+> All changes which should be picked into regulator subsystem collected across
+> all my patches for MAX8907.
 > 
-> Patch 1 is v2 of "ASoC: hdmi-codec: Clear the parsed ELD on unplug".
-> Patch 2 was sent separately as "ASoC: hdmi-codec: Hold the lock while
-> the ELD is updated or read" and depends on patch 1, so they are now
-> sent together.
+> Svyatoslav Ryhel (3):
+>   regulator: dt-bindings: maxim,max8907: Convert to DT schema
+>   regulator: dt-bindings: maxim,max8907: Document LED support
+>   regulator: dt-bindings: maxim,max8907: Document io-channel-cells
+>     property
 > 
 > [...]
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
 Thanks!
 
-[1/2] ASoC: hdmi-codec: Clear the parsed ELD on unplug
-      https://git.kernel.org/broonie/sound/c/6c397da8ecfe
-[2/2] ASoC: hdmi-codec: Hold the lock while the ELD is updated or read
-      https://git.kernel.org/broonie/sound/c/4fdb26508399
+[1/3] regulator: dt-bindings: maxim,max8907: Convert to DT schema
+      https://git.kernel.org/broonie/regulator/c/00dc88c282d7
+[2/3] regulator: dt-bindings: maxim,max8907: Document LED support
+      https://git.kernel.org/broonie/regulator/c/9792b04afefb
+[3/3] regulator: dt-bindings: maxim,max8907: Document io-channel-cells property
+      https://git.kernel.org/broonie/regulator/c/f1460f64d3f2
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
