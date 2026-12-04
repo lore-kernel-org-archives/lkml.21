@@ -1,102 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388349;
-	b=REB/MGzbSapKu3mfLIr/W+WSnHjRdsqQrDZPr2NNAXVHk8rJ/T9qtEN/X2dIKcUk1nDb
-	 HJzk+a52acQKxwtg6K5DG5UjobBq2KkU2vHCQbhBBwX88Zr7/cdEbRji5xhx7dIBS3ijN
-	 wDKYF6C8dx75M0XEw+i/Gcqfa09KKmL8AE/QgLO3itS+2TgaNhPKBBAmy4N71ZuSubONH
-	 YX4WY2DDZDEDfHAKCqHRFyARhxzjt9SOF9JBbWT5X+pZ8oIJpd6KEmcdig3mrlb76mMXh
-	 EEL5h6DxjCxc4sqK3OL+Pi0OPywGgWAWYRfomOUFqT7SorjisL3C3bI7Aj155+aeJsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZMXqptt6o4pdfbRU38J/jshvHsbuScYdOlkW2obDEgQ=;
-	b=EMAKLAj3jUKUM+Bd52LW88T2MzSbo/0V+Kfybdqg+ye9D19lEsK55UXFvvi6O46MTT6b
-	 5u8XputsunYrk6jJD1wd6oUe/YWybmXP7VspF6RatCLNpKrbZcFcckF78Y9nzWUT5FPnF
-	 Kbz2p4vpJM5GI73z24oLUuJRJuaWhOPLXeJLqatXJRgFoWW9TtsW1UBzfZdNFbiMB0tYx
-	 gLBB1u7WEOu08L7z3UUOopCiAfZrZODSzok4iTGNiUvBXrmfAtG6jEBXmf2Y1YDPQpgPA
-	 Aat/6QZYlxEifvtpKtWZFnj0BSMkJZ/D0S394WrEWt8Vy4xwyKOYcs1Hq3C06s0i4Sw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPnxlhQ8;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796388426;
+	b=qZUNdS9QwRk0Fazrdl3HhbHry0i3MDllPl8O0Dx2GBRJWqMgW9w6/+rtJYJJOP0XvCxf
+	 mSOPKavckhqhINaxDibznO6HP6nits1GvS2PDVmT8sEGTIub7edBLGfNFD/BaQ0hS3vq8
+	 6pJ0+UVViASxa7wi5394YTJ/4FP1n/xcQEx7v+wmdGHyCtF1kQB/CAflFih57Ty/lV1Lw
+	 lsExZmIgy1P6mTBhl8pxDL7Y69+yB5mEWn9zOHi68DgCjbr1JUf/qeEm9Kj1c9QXru9sJ
+	 7i3yxTbJMGeKuMpbkDme0q4eMPH93bvrRgDlSBo+i68uGUMvBB4mcO5Kx+nRfR3fYOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388426;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=avNUc5a9FloUXILpjfVC6PSK/rrE0KsgU+rQIQPcjw4=;
+	b=J17YEIW5Y7opoP0fjApOIJtidOwO/FP70mzA2Q4aGiItgpWNl+GI586WKVvLvO7+YLox
+	 8ieOrk2W4tzUbMJ30Vputz7gViun0hRR2+8V+SlLeSoWkHmeBtBkiusPZ4FA2YHahmNFr
+	 KkO4Jnwf0vjw7MSTk5ju3v7j5nvvc6C/dT98x4t7wlRJ9zBpKzUOqctcpCWYkKEt9TQHr
+	 0a0vICY/71BCyt6Nufbhc+ifzi4lj99sFrwR+v2G/xS8wgn/54hIMNT5qUfbmsT63Id6j
+	 9ik6g6hPkq1x/W6RJ6ZV9v7tarSkIAkOsCGpbzIHNSmDxlMnwbdXJ9z6fABkUm/9ojQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jQW+Ba+e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012010.outbound.protection.outlook.com [40.93.195.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F69606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F69606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BA0606A322;
+	Fri,  4 Dec 2026 12:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67BA0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPnxlhQ8
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso530521a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 04:45:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796388348; x=1796993148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZMXqptt6o4pdfbRU38J/jshvHsbuScYdOlkW2obDEgQ=;
-        b=wPnxlhQ8Bqb+NkZHDjouWe9NyR/w21qorfiM35mmmQKmgpOCAIaI6mfax1w+Or1dR5
-         2NbXXt+RC8VfBvlUdpH7Ac/kpBURAVlQ8i0NYFaPhkteIN00GMsAHxtZ91ei8Xg6ZXSy
-         EAc/WyMdC/Q31JwiXtcQQ4q8ohTVKClIrIMa117pdb9GSc/plApWlQIIrpAOwS7XHcCy
-         yMlvP29H6oIKFqCWrQjhd4ITlny6dtouU3ZqYKvm+JTACN1QWsjtBe9yyaaCTmn97Nab
-         jXJac6ehbKkCVlTJdUFXWoZ9SSKHzc7qY1xEo4nO+ScA7XC0HMWD2QCRJ5pUFhj6vVPT
-         P59g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796388348; x=1796993148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZMXqptt6o4pdfbRU38J/jshvHsbuScYdOlkW2obDEgQ=;
-        b=xkhGcPF1xCW0lpv4LXVG1wpWa6Vjs1nvqmpgNpIIIAn73WkT6pjZGf+rYbXwo4AZSK
-         bc6ELxyKch344kqnJeaF/VAFY5FBjjAGB6C83m9avlwIwbQRqnlcnN8GbLvxin2v7C3c
-         h5lZKeeShc+ASVTLNlKoItiXQ2RavPUaSWXbA2CI2HHGfexceSBPfmMKUuc1L83Rr0Gj
-         bYCfkyMBfoiL9VEIo3DqSc0MUgmaHA50us5YAp9aDMNHElBzpGsIuO8I6vzDummJRk8x
-         0qfxSwSim3ZqsJjBbPBKv3nhmHnisz0jqjPb0VU1qT06NBdL2WNJlXzJizSq52eOjgIy
-         BraQ==
-X-Forwarded-Encrypted: i=1; AL+hErENTkZukdLcArwQ1La8aLqdXBcUdre0ezCBHF1x9goWGS0k/8FcdkVTlcJTkbhvThPFLKLSBNtkRNvOxYk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGla6dhATkPVOeNDGAqs9dRzejRrp8wG/7KzYYAfQnl4EXpbwnb
-	Xfupm30AOBKPT0fkMGhDeQWfWRwOkvZDXkBpuXoM+mEypaXgGofthwZ7g2T8TGt7zgU=
-X-Gm-Gg: AZFdTZei/CW3HdAI6+9H9cVULLhai7LCDvYUvo+iIev89SB0pSw5PCuDgdEsFk4IiGS
-	xo+ny9Q1OBBVYzOVO8KPeyhz7Ceg1rgyd19Z/fR3cU/wXIuXlhr/7rSW/3rP8Z5ltdQZrNyxBz7
-	pxDH4bGQbMrBGpaYnJoP2VPDmvyCWkiru+8RGLpPVrsw4W23u2eLdSSGd65ZNJW+VuLSubXb4TL
-	sdW8Zoizbv3iJjvkMtOzrFi86RR7ghDZ/IKbytJl1+578kIYesf5q4YlEeXWSGBKec/Wp7PMj4g
-	APipNGbe7KS+q1pb4Qnpf37f7sb5z+Gak/PYVp+6pFGSTTOFKsPxMevmyPXnEwjorLU6hT1XRRV
-	bJoJPOmwXbEvoSlltNQN3v/8QZW/6rTWuoDHtKgQ92gvWWQbi0ooUsRWA1ctWrOOWB/OwrrhFQb
-	SRi9WwkJt4WpJTdkIlfUG0/c4vVrLg+pg4TK2X3WV5TsxcC9G3tR5uiAelCvJh19xHePts8NAhc
-	HP/mcCTnMrT7p11pkRAtmqAELhZctHTGJGVFY2lgoNaewTQ4q6nl1xDPOqXmtbbx4ky6oESg4Km
-	axkaXDwIkoBLaENXoYOAPTTQpl4tQzSogd8a/zWhIXPi8RaJTCJgL0QHT50dtNeQefZMFnygc+M
-	ePQ==
-X-Received: by 2002:a17:90b:520e:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b5e064a0a2mr1014551a91.28.1796388347783;
-        Fri, 04 Dec 2026 04:45:47 -0800 (PST)
-Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfd04e53sm1684971a91.2.2026.12.04.04.45.44
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 04:45:47 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Emil Renner Berthing <kernel@esmil.dk>,
-	Hal Feng <hal.feng@starfivetech.com>,
-	Drew Fustini <drew@beagleboard.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>
-Subject: [PATCH v2 2/2] pinctrl: starfive: jh7100: Reject malformed pin properties
-Date: Fri,  4 Dec 2026 20:45:31 +0800
-Message-ID: <20261204124531.80365-3-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261204124531.80365-1-zhiqizhangg@gmail.com>
-References: <20261204124531.80365-1-zhiqizhangg@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jQW+Ba+e
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=EPK/NwmHNBpqTXUjFieFNNkKuU09frnu1B58n2XWimzAWgEfZ+C5Ap6E2ok0MAfRmoPi5PrLn2WP8IYTouwV+dcuwGvucEWw7I2b5ckUcLsdFzFWDinRMkhP5urFsQkhqON1uVm8gNmBst2r2vshgml4o8sgDIo4yR6/kmRwK4OGcpp4P6cXbWGZHnnAkxUJBm0INWB/C0OQcr03MrA3AXOSm/n+abBFjL9ZBLxVjt3Gg7mVsCFGUKLkE7zYgGnnR+M7H+yzngMUUmvooWFJjAGgTymyJ7ueIMF2E5rYkovZtMG1kqQ3jBcs9W+/w6wfZNMkotyATW1DwRbBIL1GWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=avNUc5a9FloUXILpjfVC6PSK/rrE0KsgU+rQIQPcjw4=;
+ b=l8ZPSJudnO/TolqX1he3JXp4sQVZhmdUa03nTDeT1Z/r2cVVBUbntdwGrDD3A3juPM+gUJiXQenCLv9XRTUDTHwl77/Cgv9E4GwKx+ei2LhyiklrCsvGbROxP4IupxY4l0G63xqHyyQHDH2l7RjX3puq6VD0gvdvxZnEmIZpGOQqA6EJrauhpstp7mKGv1ro4te3r768FARI3VJAeG7NsPMOaptoOpHvFddRVTffDX+fpUHbGxUr1On4y8D4/0tGKwi3HpXRKtqTTGti+TrMKyl+gCG/y0DnkM4VDzc403wJlOJOlaL7MXdrawyOpZuzL5a/4c9rNytglessSvAOCQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=avNUc5a9FloUXILpjfVC6PSK/rrE0KsgU+rQIQPcjw4=;
+ b=jQW+Ba+eTamTdBpuoXN6GOvwJk9c16jCHqe96qD/Xx2qZWI2JrZ0BYmmefoV8DAlTaGNfLUg8YmlDUudlRTiozef3WQrfFsITYfOpE3NCQq9fHvekAjjcbVnqehOVlysjgfaGL6B1f+Dnqd0Th1EZTWM3qDoIjZvjABndhWbinQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BN9PR12MB5356.namprd12.prod.outlook.com (2603:10b6:408:105::23)
+ by IA1PR12MB8466.namprd12.prod.outlook.com (2603:10b6:208:44b::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 12:47:02 +0000
+Received: from BN9PR12MB5356.namprd12.prod.outlook.com
+ ([fe80::8e9c:2f3d:9679:942e]) by BN9PR12MB5356.namprd12.prod.outlook.com
+ ([fe80::8e9c:2f3d:9679:942e%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 12:47:02 +0000
+Message-ID: <22187d85-6d93-4ed6-ae57-93690688de50@amd.com>
+Date: Fri, 4 Dec 2026 18:16:55 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/9] ASoC: amd: Use devm_pm_runtime_enable()
+To: phucduc.bui@gmail.com, Mark Brown <broonie@kernel.org>,
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, Kees Cook <kees+treewide@kernel.org>,
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+ wangdicheng <wangdicheng@kylinos.cn>,
+ Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261204111644.63432-1-phucduc.bui@gmail.com>
+Content-Language: en-US
+From: Syed Saba Kareem <syed.sabakareem@amd.com>
+In-Reply-To: <20261204111644.63432-1-phucduc.bui@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PN4P287CA0033.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:26f::11) To BN9PR12MB5356.namprd12.prod.outlook.com
+ (2603:10b6:408:105::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,143 +102,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN9PR12MB5356:EE_|IA1PR12MB8466:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2d811a97-d79a-4705-0dd7-08df5204b15f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|1800799024|23010399003|11063799006|6133799003|261009223027099003|4133799003|22082099003|18002099003|56012099006|10067099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261022075727099003|261021123027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	TaGW16uAY30YBVn0nQgMsonLYXzE04klOZvuLbElSJjzswFyLKGsifV6GoMgwa0qY9zXwtDL1ufm1CByfea1y957SQmEPjTU5xVn+/IQUJRTmhDq1X9ZmZ5hh+4G9fogc88Otm6v/rXDB+A4NvGr1oXmjiblhTW7cA1XNfsmqRUnW3axL1EGWAwjVAgcf0Dmx04/GvIbGWn+B0KRvfrtu4Sf+MhzMOIGZ+mOKdrb7ML3EVtq4YJV4yZVnDGryL+wmVqEQxvJv+lOY0S/NGvUuLZPvGXMpa1PiJiOa8EbEWmrstD0hAoSJ9v3UhrrBVet9bneoqdYMzdvc8N5u79CPz2GU1CD9yA/HTPie0wsrH2ifatvdDCJeKydnNZYu6Wg/DjlQ2p8qly/IfPARcrfh+RoExhPEEPemwIp7zIrMxrk4c/H5Ssvtakm9ukm4L2H++tu9zrz6OYZ3eJO7ztosN6ybzmh3V3SRJOAOhCm1gjT1vC7kyPjGd1eV7ZF/XaXlulUVa35i2xyAg7oVWl+ypD7Syf37yzoM50U6ggwClQwYme1NZixlOac0kBv+3Fhu1MSWQiB4SlL1Rey+woeD1sx9fPzrQkYILup+GadJsuT5WITLWo+2RqNdw0upEtA
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5356.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(4133799003)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261021123027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UzRqUU11V2E3dW9xelpoQzRVTUZ0blpmelVwRGNnSjhDbTcwbHMyN0JSNXlS?=
+ =?utf-8?B?ZytiQUlNdFJKRHJMblNtVzBJQTh4SFdadGVCV09seUxac1dVQUVyWGJxWGl4?=
+ =?utf-8?B?bDdFNkY0eklxZklKTk1DTVNDb0Q4WFphekgzRjlxQ0hYZzdFNldKNUdyZnJY?=
+ =?utf-8?B?Yi90Vi9NRjFITTA0dit2R3ZJYnpiWDF3TG5mUkxtZmhRZlNrbTBzaXE2RGxL?=
+ =?utf-8?B?NXY5SDdVMmlnQklmeW9TYVUxYVh4eGZrQmFQWGQvRnhjUExScWt2dVFQQWRC?=
+ =?utf-8?B?dlJNWGVQa20razQ0Y0M2VkxrV1AyQmNWdVZWT0RadFlXK0VZclkxRXFPV1Mw?=
+ =?utf-8?B?UmR2bXpjQlcvRmpGWGVPY1h4b1MzbGpnUDFXOVp4VE50bW5PenB0RktoOVB3?=
+ =?utf-8?B?dktvUWY1bWxiMG5nNnJFcXd3dGJYNm9HdVhKczNRTGtoczllS1NLM0dSd3Vl?=
+ =?utf-8?B?Z2dNK3RIcER0eS9KUWQ4UzVZUzBOOU5UNXE0OWZpd29vcmZ1WEpDS1BpeW1l?=
+ =?utf-8?B?Q3VwZlBySVc2aUNjNzJFQjVTRDk4eWhBR1pxa09VSnFoalB4aGEwU0ltK3N0?=
+ =?utf-8?B?M2JmYWx4OGx3UkU3MWxYNTVkK2hsbHZmZzhUZ3ZsK25Vb2dxZ0ZQWWJxMFdO?=
+ =?utf-8?B?blhTTjJlY1F2NFJEbk44TWI0TGdyOGgrQmtUQ2taVjZ6UzdIM2dvVnc1RDVV?=
+ =?utf-8?B?UnFTeDBKWjB1dXhXYzVQNEh3U1dYeWlFMEpkekFNblN5SEVnakVURWljRHl1?=
+ =?utf-8?B?bW9uQllyVDA4Qm9RUDNnUWZFU1lEbHl2UHNjb21kZ2RzK1ptaFJtSFdsUFpZ?=
+ =?utf-8?B?NXVVdG9zcldQRzJsaHdnU2kvTmlhZzBaNXQ0WkJORHZxZDRidVIwUHNzSnBt?=
+ =?utf-8?B?VVYvL2xmQW9oVjcrVXJXTDZjVEVNQU9kRXVMVjFlTHgrTlR4cmdER1BTNGsv?=
+ =?utf-8?B?VjdsZitaR0VrZ3FPRlN6Y2w0WTZIVkVSMlJwZkZEQlRtYUJHZEt0cUlDWElK?=
+ =?utf-8?B?RWNqOWdXVjlaRThXcVFxMGh5U29Ga1VWM1hTOVhnclRyL1ZLR2d4R2gwTGFu?=
+ =?utf-8?B?c3FWK24ybGdUSUlTMFlPYXBFOXlkbXF0RDJJWHBQZUtGT0JaRmxtMWNHVFFv?=
+ =?utf-8?B?VmZ1bVV6UXI4K0Q3MUdWKzFabEh4czFmMlhrdmcrcENRTVIrMXcxKzFUaUVx?=
+ =?utf-8?B?ejBIVUlCUEJTRG5qSTQxOWxvTnNVRWNOWVdjU001VUw2cm10QVA4ckE0NVRW?=
+ =?utf-8?B?NlRMWEdkTTZ4aktkNVgwb1BaSGZ1UG41a1laenRRcGRidnNZaHhuOU4vcXZM?=
+ =?utf-8?B?MjRtUkRCcXE3R3dWdms5M3ZFb3ZYTUN1alJYZmJwODl1NXNNcWY0VTZzQk03?=
+ =?utf-8?B?eEFLNUJZTU1sNEdsNjN5VDhYY0tzUGpWbjhHeFpMcTUyT2phaEQrZWZXQ00z?=
+ =?utf-8?B?UGp6MzhBQXFwS2JscU8xbC95SUNWMTlORWhRbXZCTlRYakF3RmNYN2dIL0RN?=
+ =?utf-8?B?ZHN3R2NXTFFXMG52cVI3Nzc3WktVZTB1RFVQbEhKc1o3YnA5bVptVHFOQlpF?=
+ =?utf-8?B?VC9YSXBGeE9WanpWU1FoUkVHL3FtK3dLdGJEZjdRd0NrZEF0RldWN2NseHEr?=
+ =?utf-8?B?bnlKdklNdXl2djRJc3dyT1FTZXVXaGdKTUFPMjdBcHVDYVEzczlycFl6Z3pi?=
+ =?utf-8?B?Nnp6NGZGU2I4Tjhrb0xhMytqZXIxMkJQbklSRlBiaFFCaHpzL213M3RZWE9P?=
+ =?utf-8?B?ZVkrY3JiaTJkNzFWWXMrbEJyZTRTUEhoV3FRNE9ONlF1Z21ZWDNKYmpJZU85?=
+ =?utf-8?B?V2Y3NU50RWhpaTFaWHZ3SkQya1hZZFBrMHhmOFNZTlBreXFSZ0FqNkRYT3ZD?=
+ =?utf-8?B?VThUdk1qVlEreXE4aUxUanA2bWNrMWRldXNWUGdNcW9aVGRQeVNOQ2k1UWFT?=
+ =?utf-8?B?MHJ4cGNyeXN6RndIK2tpWXdoV0FNaHMwMGRVYjY1TW4vWVZySHFIQUxXRDA3?=
+ =?utf-8?B?YWJGZVBBSENhbjB2d3NJNzBEckM5WndLa1pjV0lWVjFhanNHYm9jMHhNWjZF?=
+ =?utf-8?B?NW1SMm5uWVR5WUpuazVhMVNWTmw3SHp3Vm9mcHBjNzVNTzJ1dFVwSU5TdVQ4?=
+ =?utf-8?B?NmRYS1QvV09GdHNJVkhQYTVyemdReTRmVHlrWU10WElDWHlMMkFHaEpOWUc4?=
+ =?utf-8?B?SVlxRW1UNlVqR2JhNWJJVE9YSGltZGF1d0Nzek53dkwzMkdlTlBzZWh2OEdl?=
+ =?utf-8?B?TDdmU2JWaWJLSkF3QjJndlhTclpjZEtESmhraDVaZy80NERRSlVKK2pNd1Zm?=
+ =?utf-8?B?MHgySC9ST0dIcENHTlRIaHBhbkhHaE1WT2V4NklkSGo1N3dsV1lWdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2d811a97-d79a-4705-0dd7-08df5204b15f
+X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5356.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:47:02.0618
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Adao/xYtk+WnT72NgsHQSHGfRheWNJogUEWXk0e1SFAq+nU7l16aESrGDxqttfk1V93VdiJ5qKsqNmKgaJZBCg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8466
 
-The JH7100 binding allows each pin group to specify either "pinmux"
-or "pins", but not both. starfive_dt_node_to_map() used
-of_property_count_u32_elems() to decide which property is present, so a
-negative parser error was handled the same way as an absent property.
 
-A group that contains a malformed "pinmux" property and a valid "pins"
-property is therefore accepted as a "pins" group. Similarly, a malformed
-"pins" property can be ignored when a valid "pinmux" property is present.
-
-Use a helper to check property presence separately from array length.
-Reject groups that specify both or neither property, and require the
-selected u32 array to contain at least one element before sizing and
-filling the maps.
-
-I found this issue. OpenAI Codex helped draft the fix, and I reviewed
-the result.
-
-Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive SoCs")
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
----
- .../starfive/pinctrl-starfive-jh7100.c        | 61 +++++++++++++------
- 1 file changed, 43 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
-index d89f6a4722..eea9e8cad9 100644
---- a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
-@@ -472,6 +472,34 @@ static void starfive_pin_dbg_show(struct pinctrl_dev *pctldev,
- #define starfive_pin_dbg_show NULL
- #endif
- 
-+static int starfive_dt_count_pins(struct device *dev, struct device_node *np,
-+				  struct device_node *child, bool *is_pinmux)
-+{
-+	bool has_pinmux = of_property_present(child, "pinmux");
-+	bool has_pins = of_property_present(child, "pins");
-+	const char *propname;
-+	int npins;
-+
-+	if (has_pinmux && has_pins) {
-+		dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: both pinmux and pins set\n",
-+			np, child);
-+		return -EINVAL;
-+	}
-+	if (!has_pinmux && !has_pins) {
-+		dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: neither pinmux nor pins set\n",
-+			np, child);
-+		return -EINVAL;
-+	}
-+
-+	*is_pinmux = has_pinmux;
-+	propname = has_pinmux ? "pinmux" : "pins";
-+	npins = of_property_count_u32_elems(child, propname);
-+	if (npins < 1)
-+		return npins ?: -EINVAL;
-+
-+	return npins;
-+}
-+
- static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 				   struct device_node *np,
- 				   struct pinctrl_map **maps,
-@@ -491,21 +519,14 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	nmaps = 0;
- 	ngroups = 0;
- 	for_each_available_child_of_node_scoped(np, child) {
--		int npinmux = of_property_count_u32_elems(child, "pinmux");
--		int npins   = of_property_count_u32_elems(child, "pins");
-+		bool is_pinmux;
-+		int npins;
- 
--		if (npinmux > 0 && npins > 0) {
--			dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: both pinmux and pins set\n",
--				np, child);
--			return -EINVAL;
--		}
--		if (npinmux == 0 && npins == 0) {
--			dev_err(dev, "invalid pinctrl group %pOFn.%pOFn: neither pinmux nor pins set\n",
--				np, child);
--			return -EINVAL;
--		}
-+		npins = starfive_dt_count_pins(dev, np, child, &is_pinmux);
-+		if (npins < 0)
-+			return npins;
- 
--		if (npinmux > 0)
-+		if (is_pinmux)
- 			nmaps += 2;
- 		else
- 			nmaps += 1;
-@@ -524,9 +545,16 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	ngroups = 0;
- 	mutex_lock(&sfp->mutex);
- 	for_each_available_child_of_node_scoped(np, child) {
-+		bool is_pinmux;
- 		int npins;
- 		int i;
- 
-+		npins = starfive_dt_count_pins(dev, np, child, &is_pinmux);
-+		if (npins < 0) {
-+			ret = npins;
-+			goto free_map;
-+		}
-+
- 		grpname = devm_kasprintf(dev, GFP_KERNEL, "%pOFn.%pOFn", np, child);
- 		if (!grpname) {
- 			ret = -ENOMEM;
-@@ -535,7 +563,7 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 
- 		pgnames[ngroups++] = grpname;
- 
--		if ((npins = of_property_count_u32_elems(child, "pinmux")) > 0) {
-+		if (is_pinmux) {
- 			pins = devm_kzalloc_objs(dev, *pins, npins);
- 			if (!pins) {
- 				ret = -ENOMEM;
-@@ -562,7 +590,7 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 			map[nmaps].data.mux.function = np->name;
- 			map[nmaps].data.mux.group = grpname;
- 			nmaps += 1;
--		} else if ((npins = of_property_count_u32_elems(child, "pins")) > 0) {
-+		} else {
- 			pins = devm_kzalloc_objs(dev, *pins, npins);
- 			if (!pins) {
- 				ret = -ENOMEM;
-@@ -579,9 +607,6 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
- 					goto free_map;
- 				pins[i] = v;
- 			}
--		} else {
--			ret = -EINVAL;
--			goto free_map;
- 		}
- 
- 		ret = pinctrl_generic_add_group(pctldev, grpname, pins, npins, pinmux);
--- 
-2.54.0 (Apple Git-157)
-
+On 12/4/26 16:46, phucduc.bui@gmail.com wrote:
+> From: bui duc phuc <phucduc.bui@gmail.com>
+>
+> Hi all,
+>
+> Use devm_pm_runtime_enable() in AMD DMA drivers to
+> automatically disable runtime PM when the devices are removed.
+>
+> This allows removing their remove callbacks.
+Please address the comments from Sashiko and post a new revision.
+We'll revision the updated patch from the AMD side.
+>
+> Link v1:
+> https://lore.kernel.org/all/CAABR9nEtxzKfPEfD_ayUf5m8yMY67SEyH4fytz06UE4W1AZD2w@mail.gmail.com/
+>
+> Changes in v2:
+>   - Enable runtime PM before registering IRQs and components.
+>   - Restore ACP_EXTERNAL_INTR_ENB in Raven and Vangogh probe functions.
+>   - Preserve original error codes instead of converting them to -ENODEV.
+>   - Remove redundant error messages.
+>
+> Compile-tested only.
+>
+> Best regards,
+> Phuc
+>
+> bui duc phuc (9):
+>    ASoC: amd: ps: Use devm_pm_runtime_enable()
+>    ASoC: amd: ps: Simplify component registration
+>    ASoC: amd: raven: Use devm_pm_runtime_enable()
+>    ASoC: amd: raven: Preserve probe error codes
+>    ASoC: amd: renoir: Use devm_pm_runtime_enable()
+>    ASoC: amd: renoir: Preserve probe error codes
+>    ASoC: amd: vangogh: Use devm_pm_runtime_enable()
+>    ASoC: amd: yc: Use devm_pm_runtime_enable()
+>    ASoC: amd: yc: Simplify component registration
+>
+>   sound/soc/amd/ps/ps-pdm-dma.c         | 20 +++++----------
+>   sound/soc/amd/ps/ps-sdw-dma.c         | 21 +++++----------
+>   sound/soc/amd/raven/acp3x-pcm-dma.c   | 37 ++++++++++++---------------
+>   sound/soc/amd/renoir/acp3x-pdm-dma.c  | 31 ++++++++--------------
+>   sound/soc/amd/vangogh/acp5x-pcm-dma.c | 34 ++++++++++--------------
+>   sound/soc/amd/yc/acp6x-pdm-dma.c      | 20 +++++----------
+>   6 files changed, 61 insertions(+), 102 deletions(-
