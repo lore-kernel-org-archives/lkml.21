@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388647;
-	b=y+6F0iAbTJJYOdMsSPqTS5Oy3bZFeq83pEBnlcRBOcciYH5sxTL1FOJO4bCd0JFzBqta
-	 MwZWqdVtA/sBWEtnlgijf38Qpcvcv8FY9JwWZFRqwgOldQOzyZIifBChdYtzrhxV4Xidn
-	 gshHn5PrvkyBQgSCioCjpYvrzFk3nz6SMyts4bipwTt8bKTDcdVBJuf3qYewgQuxjyvv2
-	 rZ4W2Y3E8h5eORSlQZetuLa+8kNE6kbNiLBxnNBFxC11L7hVVCH8kcW5n9pOMQXss4cw3
-	 +hFYaMlXKVl7ejAe9L7RsBBVSEMALbZ1GEe8TeAf0HodR/IKVuvKNRXUb4mktxdMX5A==
+	t=1796388646;
+	b=WP8s9sg6W/oLMLHTnIvf0sDIHpYe2D6JbehU0Cx2wroG0FcGANJCvL2qCBFgsPW/1ZNK
+	 i67qHN7jV6D9ICa+1VbfV5phNmQFz0cmFXKrkn3ywWGn+nLZqk5FqR2uhIo8k3LQFY2Bm
+	 rMl3FBOLPB3NMEVK8vlg8G+ZGL7sqT5fUX8ibec0wPyZTsUpkrkmIbGMgjusZy9/AWbSo
+	 /2e5L5Yc5OxWt5E8yU6mZAkztstAvUcTjr73dBMU2jxLligSK0I7mZhkiSj7LGgI3rsxx
+	 mPWLsxbiFmUWP8c5Sb0KMg7RnSgN+Xo6/O40IPkU7U5ceRsL4Jzvdoj5scvTEsue2eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388647;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=5HL2hC65Mj/xRHG3nQIhErGIBTZvhweJ9dd5WKlmHmc=;
-	b=Xh8H4bv8+Jhe2Qrp88A+GI2hS3gHzAsCZXcnk5iJbmhRlZxgA8ThPxdlUW9FLZYy5YF4
-	 f0vVkSJN3hEd3Smcj6CmPhu3C1zw5VArXqWgB2WIGltyIsAr5uytZeJS455PgaeuVbJ1Z
-	 jP9/eHyd4yJedaDsVGrM7PMvB+xSzRn+lDRjYvd4PmAefmKCaUuzCkCKjsuT4wbAn79LN
-	 Mv23t3L6QHVHfZKvAgdOvqX5a2xnhmQ4dJ+UAwvMH8q4xUhG/q70vDLrn9zprKWbHLEap
-	 L0JBc0xWTrIGylk3yTCYHHJOAr1JhjT6xvVbj177vjQsy+d478vDmlQEtrE8goOhVmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388646;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=VCCoQRC8oPvUt/LFbmbe/aW3Uz1cgePTy5nH6Dpn4+k=;
+	b=pi9tcO9O22LlAu8Nf3xeA/Z2N8ARvvyT8/f02LF3EkgcbQ/9RAjVnzhzFy8nuT1AFeha
+	 qsIEPbV56U44+EC0Mfq8ohKFjsj/m1wHh+IhuivxkrSWpGBfeWgR6XOi0SsLGdTvH9kCA
+	 IXT66YXz7hPDfQNR1JsrCRWm3dlPYRwasEm9kAMVq4iqlEARkKB0DTmNOOr5z9mT6KvOF
+	 heRopHDVZoDOGS9fp++fW967HaTF+uYQTFWGxqoaPdkQOKrqS+kDIWbZx2vCZLYnxekRO
+	 vv0NpciuK4SMzb5WRBlX6pUfUlCkC0AdyaR50snnMHPE6DaK/EIQdWLcDdjl07EQxOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ievgQsDZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FILM7aBK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783CC606A330;
-	Fri,  4 Dec 2026 12:50:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ievgQsDZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C951F0093B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB1E606A32C;
 	Fri,  4 Dec 2026 12:50:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FILM7aBK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B947C1F000CE;
+	Fri,  4 Dec 2026 12:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388647;
-	bh=5HL2hC65Mj/xRHG3nQIhErGIBTZvhweJ9dd5WKlmHmc=;
-	h=Date:From:To:Cc:Subject;
-	b=ievgQsDZazc7X2bEhCqvSlRJ9VTks3rzymiz82FBcZsMXuTOmO313U0cvUtfzxF73
-	 9+ksZKJKXSacJXvUTqzSmVXT/NIRVVcfPTwksfif/8br+jPNbmIOzvYCGrYrXuIfJn
-	 MX8mL09skyH280/AIaMlXUBTtdlVp/rdJe2XFgSEy5mIRk21zXTZJJ0VKH2QDdl3n5
-	 SqjBtsfiKgRlybDCHw+/KS5M7NXcuXzcJ7eaAAlNjIUwSSFbHB3R1lpxnUkVFQT1pk
-	 lWpbNZgNBXEHrDGxQfiI2g34x7+nDox5K5ZW4LiyV7fSM+vMgyS/85uGbXmgW8SPC7
-	 +R8eUm5J6ZkjQ==
-Date: Fri, 4 Dec 2026 12:50:43 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 3
-Message-ID: <axK3I83ZyvimvDE7@sirena.org.uk>
+	s=k20260515; t=1796388645;
+	bh=VCCoQRC8oPvUt/LFbmbe/aW3Uz1cgePTy5nH6Dpn4+k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=FILM7aBKh4hWLNkCNq03XKAnU3NFkiEShmxz6qwAbdtWzQeXpE1R/FRRVsCte3nHF
+	 zmYp1Xs+PDfMqddwGhlSJUFnothSjg5wOHHQ5SJTmt7qIbmYBMsoJlkZkwE5IvtL2j
+	 u0jwKNClRCX8McyqquzRkO+NoepUslPWIWdf+G6A7sHfQnJjiphMsvxnoSOhdwg1ki
+	 5na271XkCgLmTgGsrrJYosJtb2JAMfS2SIeF74pCG2y8aC1rEr6uBRmcZqWQi/IbgO
+	 wed8fZaSIxSLq77NOdUXt5z83D31CZ9E49bDQwD6FPjYjCAs0SEEe2uwcz45xyZV+h
+	 9V3X+j0cu4WKQ==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Fri, 04 Dec 2026 13:49:52 +0100
+Subject: [PATCH v2 01/31] mm/shmem: count only the swapped pages in the
+ requested range
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,85 +53,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rxr7p/0ZrmBWt8ML"
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-fixes_core_3-v2-1-9aad65727632@kernel.org>
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2363; i=david@kernel.org;
+ h=from:subject:message-id; bh=zyYG7Lta+XYm94fI8HfaGG9D45I3ow24H63jT7XiV9A=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv39sraq/FKa06ctWVVf30pNTmu4cm6fI1/3tb2JA
+ qcf7Y/721HKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBENjAzMnx/kveg03+j9pst
+ RVZfrZLFP/88vshFahpPTAH/Vj/eq7MZ/llWaq7ljk+deun7BqmDJTui/2vu6U69u0/PIrkhWlF
+ NhhsA
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
+shmem_partial_swap_usage() counts whole swap entries even when only part
+of an entry falls within the requested range. Further, when a walk
+starts inside a large entry, xas_pause() can resume beyond its end and
+skip subsequent entries.
 
---rxr7p/0ZrmBWt8ML
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+smaps_rollup, especially for private writable mappings where the
+function can be called once per empty PTE, but we can also undercount
+it.
 
-Hi all,
+Let's fix it by clamping each entry to the remaining range and advancing
+"start" to avoid counting pages twice, and by using xas_set() to resume
+at the first uncounted index after cond_resched_rcu().
 
-Changes since 20261202:
+This has low urgency, as it only affects the "Swap" statistics in
+/proc/<pid>/smaps and smaps_rollup. No need to CC stable.
 
-The qcom tree acquired a conflict with the origin tree.
+Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/shmem.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-The pci tree acquired a conflict with the origin tree.
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 9bc4388e38c6b..57eaa867028ef 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1256,14 +1256,32 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 
+ 	rcu_read_lock();
+ 	xas_for_each(&xas, folio, max) {
++		unsigned long nr_pages;
++		pgoff_t first, last;
++
+ 		if (xas_retry(&xas, folio))
+ 			continue;
++
++		/* Obtain the range of the spanned entry. */
++		nr_pages = 1UL << xas_get_order(&xas);
++		first = round_down(xas.xa_index, nr_pages);
++		last = first + nr_pages - 1;
++
++		/* Clamp to the remaining range of interest. */
++		first = max(first, start);
++		last = min(last, max);
++		if (first > last)
++			continue;
++
++		/* Account only clamped range as swapped. */
+ 		if (xa_is_value(folio))
+-			swapped += 1 << xas_get_order(&xas);
+-		if (xas.xa_index == max)
++			swapped += last - first + 1;
++		if (last == max)
+ 			break;
++		start = last + 1;
+ 		if (need_resched()) {
+-			xas_pause(&xas);
++			/* Resume at the first index that is not counted yet. */
++			xas_set(&xas, start);
+ 			cond_resched_rcu();
+ 		}
+ 	}
 
-The wireless-next tree acquired a conflict with the net-next tree.
+-- 
+2.56.1
 
-The amdgpu tree acquired multiple conflicts with the drm tree.
-
-The iwlwifi-next tree acquired a build failure, I used the version from
-next-20261203.
-
-The drm-xe tree acquired a build failure, I used the version from
-next-20261203.
-
-The vhost tree acquired a conflict with the origin tree.
-
-The cgroup tree acquired a semantic conflict with the vfs-brauner tree
-which I fixed up.
-
-Non-merge commits (relative to Linus' tree): 13800
-
-
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 438 trees (counting Linus' and 135 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---rxr7p/0ZrmBWt8ML
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsStyMACgkQJNaLcl1U
-h9BWegf/fdxteOtH4mzUyXwHRITxqq5P0bTxPmsHjLvFeUqPK+29hTa/QMqV9cgD
-QjDr6K5Qrchja7LuJLSm+UiUT4vfHgIqC+BLWBVIvMWXpdBtalrSX6LWMWnGzQhI
-agEDzvEv3U5B5stuEZodUFdwExqDvCRpNY9wPG6C9YnsmaTBYlkvdQ3VWKDmxoPm
-w4iBc+2lCPlQjk1IfTc0cEnY9fdbAUEF+3XCibrXxnz5mq4Q2eZ+a1zHE2JXZCMc
-0GlZ3Wt5zHEZhxrWhzh4l1C4oE1iAa7FFr+ISA4mzsXd+ep9iJWQX1Z8bFdbxWDF
-yB3G6JSq7bFSSPqBiPohMr72SFBhig==
-=eFA8
------END PGP SIGNATURE-----
-
---rxr7p/0ZrmBWt8ML--
