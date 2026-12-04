@@ -1,83 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382548;
-	b=R7iWywcD3HPDmdR8Cc4swPCX+j5Kr+ByxD5Msi+QugKi3w4NuY7Vxxup6oGXLQSVxZY3
-	 t076SfQoZwbEAwICDtRm+5rxulyXDkOFt3rbnue0ZFmvskg7X6pDfFDicXQ7znD++dRbZ
-	 MA6MPPOgHn6/q5mUzdUc7M4epT2i5CQRMnXlVYnQ5XDuMrOd8IqeiOihxczSDHKXNg7j+
-	 +PHBTnk73h7ZNYerit8NMYk+NBceaFmAgwJF5UhD5TQ3oWBDgSI8eCiNVnE4p9EbICTdZ
-	 dCE2mtjxTsNogWOtmhaSpudW1yGgV0XrbNWGZyGBn0c+JBXaJBEQ3z+POYRqmwNEaxg==
+	t=1796382595;
+	b=r563+6hoKjLarKK3z9ohfEmzgqeKcQXySY9FhjnGZMAW/gT+kS5z9dVRwPXfBF30dEkb
+	 YwNLLrz8wFy25eoZ6vbFxWuyiH4QzApnYom1TZBHN5rKNO/kH7nuVbxbVb51tTglZ76lC
+	 KcECp1dvcBJeCzb1CW7SeoKkc1jl5JbcjbomH+XVqf/Q19Dk4QeAA71hOtvNfNpEodxwd
+	 FJtnfl5p5p0st27EGvpG5kwpIHa11dnxSWinsOUClU2NkxbPoquC6HHw+jmxYuVZeAbcf
+	 bOved1UZWtNP6aZiuVhzgypF90f+VYF5jdck0UCjll8soTWlFm/PkQWWNNyde8VBANA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382548;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=XVkHk0Sy/Lwe21UxF0iwaQVSsGcP8CyydjMQAJCinlo=;
-	b=YeqQcOUraLnZq9oeyMLp0Kb5CXoaN+ior7kFMFaLVtwTCMU7h+as83oi+qppzSdfPbCh
-	 QKHsgXCHiWF77pfYdVsxlE4dlXg9bZl9HiCtwWx5o6vhx9maQi/8KPK6ost2bKyj9qQ/e
-	 Pj05YpCmTTPmD0Wbu9G11watU/+8/1LrVTk3T/tUMnDwtkOOnSgHBHuAF0CPLO2HR8MMO
-	 ARI45pCX/zEuvXpe4pl1E8Qo02jAcmgypCT1IQz7EezYGkLseUaX250cWk21jHQQ8ZHtR
-	 en1slsGZ+TblRD5o6yjsP+iiHToR9dXnilbC1xo7+SrBfIAJS2oQBTYRwOhtNErR3dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382595;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6EBee3hfsczw/45m2C1GDnPDuop+AkjIqqwaTsfT4Ds=;
+	b=mz8B5q8y07TzgTCz5gooG9ZQFRF5Txg8D+p/lUJh79voQeIPDO80RSw3A2vKyWstPI/Z
+	 jMbmQfBcYQLKdxF3cuOtSL7IvrGooVWg6aoZFklFLGmJ8LA+mRKCrcPYAASzHnOlWub0k
+	 FX2i6vO/acbCnG2oZ/Vz7L4lcsyuzpiINuLd9xlhx7We6Vk7P+fBwJUGlun99ID8PcHYP
+	 s3OlrQnOe5Y1h8w77F5+khc8RFBsPwpK7t9SXRMEY4iwHAQRVMtpeUv/aaAQmlg6xKPS1
+	 cS7HSecWBsgmncsOEWcnDVXa7cWKWWQpNfj9mNyms3IER68o9VzT/8sqVAWjk+woDTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ZrL+/WY+";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4821606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4821606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ubdmYopX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6A17606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A17606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZrL+/WY+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796382548; x=1827918548;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=XVkHk0Sy/Lwe21UxF0iwaQVSsGcP8CyydjMQAJCinlo=;
-  b=ZrL+/WY+w6ORZhNcwpKlOHCshKn821Qv6qae8ihxe5A3JGxJCDRAJzAs
-   CvnrptBNECdCoRuozEN4FjqUmyx3g1ucVoPFa9uAk65e80BN+gqhkq9Ue
-   FVedsOgGonhuyJ3t3H2ZiPbqScubg5xrMhfOIdCfDWopdXuLOtrChJubP
-   SZ+x2N0YUzcFMcfWJNBPx7S0tWOxhCoJ03o+bikL3ZwHGdJPshp1gz5f8
-   RnnTOTw6dkEtpLHoVHf57zgzkUmtr8Lk918azA2SlQ1f85WDLpUYyTnNu
-   DtDjxIl2ZhwXIWmKO0brX7bCDQLkTaa6HqXHHKh3gPUkJsGN0wcb7Z9rm
-   Q==;
-X-CSE-ConnectionGUID: f9rJlO/sTDufdg9i3l1QzQ==
-X-CSE-MsgGUID: SRv5GsHsT7yhwKgsCQOZ9A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5224940"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5224940"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:09:07 -0800
-X-CSE-ConnectionGUID: +021UuynSKiUQ2+7ajaL5A==
-X-CSE-MsgGUID: icEg4digTDeAZezEKme1/A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13917218"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:09:04 -0800
-Date: Fri, 4 Dec 2026 13:09:02 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Johan Hovold <johan@kernel.org>
-Cc: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] devres: update node debug info on in-place
- devm_krealloc()
-Message-ID: <axKfToclbs9z5hb7@ashevche-desk.local>
-References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
- <axFVq1Fy8RH4T9wt@ashevche-desk.local>
- <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
- <axKEOJQmHug5dS3I@ashevche-desk.local>
- <axKHziVVY2-pWpoH@hovoldconsulting.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ubdmYopX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0B30614BF;
+	Fri,  4 Dec 2026 03:09:50 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 72B573F632;
+	Fri,  4 Dec 2026 03:09:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796382592; bh=a+Uis4e0AyW6YX1ZD0kXHkddx5TaLyTLov6MkgPzpWM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ubdmYopXNvl0qBfKBmV6NcQhNzGAiyW7sYeYIt5zjUfjQwR+tehxugeCG551o+8oC
+	 ZX570FccFocsbqorKTXTb+Mgh/fFm3qqgc0Bc4RodoaLeTW1oBDvKfuZXL5aXD0TGV
+	 MOUlfGssN1ZBZxOdtZZRe3W2LDtb5DepGJhlKpbc=
+Message-ID: <a1df9f81-0e30-40e0-b9d3-f94a1bcd3416@arm.com>
+Date: Fri, 4 Dec 2026 11:09:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,49 +53,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKHziVVY2-pWpoH@hovoldconsulting.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/panfrost: fix stuck reset.pending on JOB_BUS_FAULT
+To: pedro@performanc.org, dri-devel@lists.freedesktop.org
+Cc: Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
+ <adrian.larumbe@collabora.com>, linux-kernel@vger.kernel.org
+References: <a3b7a3f3-4da6-4a41-b842-cf9778dd7ba1@performanc.org>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <a3b7a3f3-4da6-4a41-b842-cf9778dd7ba1@performanc.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:28:46AM +0100, Johan Hovold wrote:
-> On Fri, Dec 04, 2026 at 11:13:28AM +0200, Andy Shevchenko wrote:
-> > On Fri, Dec 04, 2026 at 08:39:19AM +0800, Eric Yun Lin Chiang wrote:
-> > > On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
-> > > > Do we really support shrinking for realloc() in kernel?
-> > > > I am under the impression that we don't, so in such a case info should
-> > > > not be updated. Please, check this and confirm.
-> > > 
-> > > devm_krealloc() accepts a smaller size and returns the same pointer,
-> > > like krealloc() does, but no memory is given back. My changelog said
-> > > "shrunk", which made it sound otherwise.
-> > > 
-> > > The patch only changes the size recorded in the node's debug info, so
-> > > on its own it only changes debug output, which is not much of a reason.
-> > > I wrote it as groundwork for letting KASAN check devres allocations
-> > > against the requested size rather than the rounded-up bucket, and I
-> > > should not have sent it without that context. Please consider this one
-> > > withdrawn. I will come back with the KASAN part as one RFC series,
-> > > together with a concrete case it catches.
-> > 
-> > Doesn't matter. We should not lie to the users of the traces. If size was not
-> > shrunk, it is not changed based on what the caller of krealloc() asked for.
-> > If you want to add that to the trace, it should be an additional field or
-> > so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
-> > but I have no idea what will be a perception of any of these approaches.
+On 19/11/2026 19:10, ThePedroo wrote:
+> From: Pedro Olímpio <pedro@performanc.org>
 > 
-> I believe krealloc() can shrink, unlike devm_krealloc().
+> panfrost_job_handle_err() signals job->done_fence and then calls
+> drm_sched_fault(), which just queues the scheduler timeout work.
+> panfrost_job_timedout() bails with DRM_GPU_SCHED_STAT_NO_HANG when it
+> sees the already-signaled fence:
+> 
+> 	if (dma_fence_is_signaled(job->done_fence))
+> 		return DRM_GPU_SCHED_STAT_NO_HANG;
+> 
+> so the reset never runs and reset.pending stays stuck at 1. Every
+> later job is then enqueued in pfdev->jobs but never started ian
+> panfrost_job_hw_submit(), until it hits the 500ms timeout.
+> 
+> Queue the existing ordered reset work instead, which runs
+> panfrost_reset() unconditionally (when pending is set), even though
+> the fence was already signaled.
+> 
+> Fixes: 030761e097b4 ("drm/panfrost: Queue jobs on the hardware")
+> Signed-off-by: Pedro Olímpio <pedro@performanc.org>
 
-Do we have a test case for that? Because as I read the __do_krealloc()
-I see that *sometimes* (if some conditions happen)it might allocate a new
-buffer with a smaller size.  kasan_krealloc() in all three cases returns
-the same address back without any reallocation done.
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-Where am I wrong?
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+> ---
+>  drivers/gpu/drm/panfrost/panfrost_job.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panfrost/panfrost_job.c b/drivers/gpu/drm/panfrost/panfrost_job.c
+> index d59b4863b8ad..8c45ffec1107 100644
+> --- a/drivers/gpu/drm/panfrost/panfrost_job.c
+> +++ b/drivers/gpu/drm/panfrost/panfrost_job.c
+> @@ -497,10 +497,8 @@ static void panfrost_job_handle_err(struct panfrost_device *pfdev,
+>  
+>  	pm_runtime_put_autosuspend(pfdev->base.dev);
+>  
+> -	if (panfrost_exception_needs_reset(pfdev, js_status)) {
+> -		atomic_set(&pfdev->reset.pending, 1);
+> -		drm_sched_fault(&pfdev->js->queue[js].sched);
+> -	}
+> +	if (panfrost_exception_needs_reset(pfdev, js_status))
+> +		panfrost_device_schedule_reset(pfdev);
+>  }
+>  
+>  static void panfrost_jm_handle_done(struct panfrost_device *pfdev,
 
