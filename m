@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428330;
-	b=C0SJa/2s5w6uGam6yE8h6Lca4XNCZ9rTwoHuh0b3GTquF5NJz95FDMsluAaQSO4AP+FN
-	 wFgaKeCHWeICTIiYRaRI9kD74qsjE/Mcod/Er0xNUB4GpHE6NXlp9Kp1wwaPanCIr3vyP
-	 3b9Vs9nwqn7Nz0WBuVAZDooel47M4hZvbw7YY+kHWoLplpZ3g+SC9mEM/ggBSFsk2Q2Is
-	 DgZNiEjY0vVhzva5shI06Gz27vkSbn+9CVEIjFBOKpmSISw5irmDm+Mi6XWPiaaDxm9Qo
-	 9qOOOch9cmLV90nz4pEzzE/KTQtlA/gDJvpzg6uzvSQWhgyDi8iI0kj+IVt89YuLo7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
-	b=sdZE6B9+KdcAf0P46XO6yhxzH84MAmQHdNht4FNXS5JzWAL30JcMP7ZuqWrlb44mt0gI
-	 RbQV/dtbHuX2UeAxL3v+ngxyNrf/L1t7STUSgVSZO161jv0AzSyvLIJ736YJhemlnp9tN
-	 xqnfno/e3Ad72IZ3RWvGSINbnGKB8M1TVA19e/x+rl20wP3mduqfhOsmZL9UuIXB3Sf5c
-	 psKTHLNsONvcpFlNFvgCDSlH+/te+MrRNZBirgqHoB3JskIFVC2bMzqHaDe1ifp9dYXUJ
-	 OWqFXejICSesDN4SBsnePEO4uJflLRfo3QW7vTb7PNtFzTDwMfsc7iPrWC9+iwC3byg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wog9aUOw;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796428452;
+	b=up8PYl+WfHEIvxcmRPAaKqUNDnMyPC2IscJqzBSY6yMZ8iCvhjlYfd1HjS05d5l+RLfD
+	 R5GDTLvUCiJVbDu5cBAABKpoKl1fSjrLqN1iRZ7NbJDnbDAsj5jPi4r/+gMNGFxj03Gam
+	 Ltvxxv6VGVV8VYkPCpQ9ChcBVNneH6JXen7eIqu2u7R2FCEKHPzX8qOcEiE/SaVuYWNOy
+	 wXxqIPd0fRkl9RDEppKJsKB+zqe8lY/wCRxgbrJJTHsdQmpmr8GNoPCyVLxc98p2s/8WU
+	 UIqcg9ZElGRrTYgvpRhq3FgNRDbK2/0vI38YwytM4/nr5S1xj0sWEm3KboO/guPjxiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428452;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3DHwBC9P18d4QwpVr4HCD5bpFJNCnWLBrOgeW3aIZl8=;
+	b=J/ZQpcVcCVvDxiGjYPEnSEg+lvqJhGdon6Crlanvf7MmZjQ41WBJDU2J8YSJFpdppCMb
+	 B486//W05r7Z3AwIwqwx8o36pkDvi8WCJfKRkOEH3wQptFIhdb6yf3gn2i5JemcYdOqT/
+	 SLwHEv+xhm6VfxnykxS+qZzCrtUg8ylchcY4OwZcSwWqToxMuIH7ybbelxbjV4JzT8HRO
+	 cZRnk1kOxcIqVyFUE4m+eDP9FvVrbK9+Hbdv1WBg9lFXPFR3Dllr+C6G7FE9F8XzKDXoN
+	 HMzmk5dzq0LmDDlQNTv3ChufX2Xi6507sn250weZKCdbfNxvk25pko7X7IdNcvwL9gw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=KsJlxQV+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4636A606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4636A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6653B606A322;
+	Fri,  4 Dec 2026 23:54:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6653B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wog9aUOw
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b402824d07so909660a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796428329; x=1797033129; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
-        b=Wog9aUOw7LZupVxwZXFIACJU0BKpZx/0EChq0q18MDWpQonZhq+RPP62PPEwnZbzrR
-         B34hNBA4NdCDcYG+k01wWP89jxo+7zjRCzt1vgEb7n7tTEzDiWojRhD6W/XFr0UkikQi
-         ZiR2L2Xdvx0uJnqp2QJF08QitWgJo5C5dPbBmhw4Zglaybo7Zl1hxY1BHpwJ0mtBf4/f
-         JL8wPji11ARqCVvGP4IiIU9ifvMYFDdn0KOtVkUBy/Z693mvrtu5Ip/BDzrVPg9lZh7/
-         EF2WrG2/OJr2dEdIBf/sk/0jHGOZqZLBTKQ5+C4Tprr1x56mtPEVEcsDqmCQuc2uGEoh
-         HdMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428329; x=1797033129;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
-        b=nMrK0wp6ne+Rgxd6ujwc2ancikUWndDIQP5SBE4kTLDDIuq1dJV5LgvFxWCU5dYiHR
-         5PG9LWGsXW+ciu8JoE05KTEohTfuS7P52hwQiNXn5dUsmtdHJtu5FJxm0TuAf4NKmUEL
-         CZr8N03ghB3DN/0Fd/yCdokbb1pDe7Vh8fLyphPUJNQx/KBDp3yA37o2Ni8UnzsO0MZo
-         hpvap7tgM1Z8Gd5nLv4t3Q/1m3Fwc9QUQVIzQDkW8Tk4JGZatho2Gn4YVHO1sYF44pDO
-         mLF5Nc1PwnHFW8QeWSymzV9NL7StLmUfW85XmA64C0hAd7qyxTCkPt2yWW6Ecuv190Pp
-         ujlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFv8FAj7KR1r2juP/kExTiAo7o30/YanCTVhHQmOuAj4DBGKxKjB9ZDgjmUxZC7pm4OM5GtsJbVBKxSfDY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtRhD/YyVF5Yhwjg4LJ18meCLeV6SX02UPipXgeWfhDgZcTzyJ
-	pEozVmbJ0R0YCBIUVZxvjX5yYZMqEcYjvsnTdCU5Zotim/02k+9oFLSRYJtdswtGDq5jfrsMERo
-	o1O9nqg==
-X-Gm-Gg: AZFdTZd+pOG4AUBhvv7w263bIQjyT8t4NHMCnl92bz1kJfNnWgfXuXoZytp9L9gHhnz
-	3mc/NlWFYA//YaQVNi9wrHQEgIHaZin3F7IMJzkz1bQUcEmpKy1Rbu6lJQHF/20Z7w/9+pTc3nT
-	s6ia0LbmG8/Qy+cPfk4SWdZY7k1SX/VAUBul56vg+EoKHIxgaE7SQIe1FlIBHWDuqowivUwCat4
-	qXCrbFAggtCNAKpbnKe4jjfP5j6O7GwRF+2k7PWAAIu2u2WaDlHb/oAcrPB4o4/3xk/ovGR6mTj
-	EssqVwx0VvIrE6hCwTv1kcas9J0WR2N0IYa0oNTn2Qg47ilzpCldatKgj25IXJclN2qPht0TLMw
-	sihKhE2YmQvVLZgu2p9VP4dnxocbvxDkBbnpMOhV9D14S7NfLlHXptYnK3kk/pEE3IiYYgfTIa9
-	F09xPQQdozcASEJrUGVRsU0+pq0R5aghCFjVuSkPzKpjrlKlFN0qBzZtVGCcYNIN6HRA88AYJk8
-	PPS/UxRdm0VDUWKJoeFaGNHA/lk/IG9STiG54EzBBC4XBKO4Am6+9fW4vFyO/uptBV5o4+C57zS
-	ojnimZxXUlC4HDAekaDYMINl9wMAY2LGDCunccMcFS6fqcR3c0qSis9CrguEI/3Y
-X-Received: by 2002:a17:90b:1a84:b0:3aa:6b5d:a00a with SMTP id 98e67ed59e1d1-3b5e069989bmr3270082a91.53.1796428328904;
-        Fri, 04 Dec 2026 15:52:08 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb05d3sm2434892b3a.38.2026.12.04.15.52.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 15:52:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=KsJlxQV+
+ARC-Seal: i=1; a=rsa-sha256; t=1796428429; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=WExyer8lQutwzv7jjcdDABt3R6qpP+4fC5jXNvkeuuEyyJQqcWxIIfpg6wlgykOHrcLeq+yAES6OXnu2F1lBoubMbf6UP7VW4tw0xLMl8OMITfr8yXxJhIJPcFN6Wp88k9ALULvGiN3lbocX6zV4639k/KWc1FUNSawuDk5Ey9I=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796428429; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=3DHwBC9P18d4QwpVr4HCD5bpFJNCnWLBrOgeW3aIZl8=; 
+	b=XyN1X6nfsIKCu4qpP0rcrp3Ktk5UOnYgeLF2VbO/u0D3W8e8RZlRYb07yG069tNiPrw0DscSgqK2uTobA3yvPKTs25u9FfLcY1yUPGHAPpoMq50pcOM9X6wKlsxzTYqq8dpeX3noQj4gkWJ/SXE9t/Wwc/5LJ86po4ljV9RmE20=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=KsJlxQV+f7cG098mqm3J+M2+SAg1OBQ/WDmi4RzE34ydlhfWb8R9peWzm6cExL7GTPk9Me7DnR8yLzt0/YoYq6Olj3Cq1L3ZnhjvcqB3XeiZ5zySkBWK+c3S+SprpD5to55E3Ut76OChMqvF+9ivdJniasyeigbKBS63nVDdftk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=3DHwBC9P18d4QwpVr4HCD5bpFJNCnWLBrOgeW3aIZl8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796428427388261.07665388390126;
+	Fri, 4 Dec 2026 15:53:47 -0800 (PST)
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+Date: Fri, 04 Dec 2026 16:53:43 -0700
+Subject: [PATCH 2/2] drm/tyr: unmap regions out-of-sync with gpuvm
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,98 +58,271 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 15:52:05 -0800
-Message-Id: <DNCCOZQVWA7E.336UCT8YKTMM8@google.com>
-Subject: Re: [PATCH v2 2/2] PCI/DOE: Poll briefly for a response before
- sleeping
-From: "David Matlack" <dmatlack@google.com>
-To: "Michal Clapinski" <mclapinski@google.com>, "Bjorn Helgaas"
- <bhelgaas@google.com>, <linux-pci@vger.kernel.org>
-Cc: "Lukas Wunner" <lukas@wunner.de>, <linux-kernel@vger.kernel.org>, "David
- Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261103163101.1696520-1-mclapinski@google.com>
- <20261103163101.1696520-3-mclapinski@google.com>
-In-Reply-To: <20261103163101.1696520-3-mclapinski@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-b4-mark_failed-v1-2-39a5dca6d594@collabora.com>
+References: <20261204-b4-mark_failed-v1-0-39a5dca6d594@collabora.com>
+In-Reply-To: <20261204-b4-mark_failed-v1-0-39a5dca6d594@collabora.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Deborah Brouwer <deborah.brouwer@collabora.com>, sunke@kylinos.cn, 
+ alvin.sun@linux.dev, Sami Tolvanen <samitolvanen@google.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10112;
+ i=deborah.brouwer@collabora.com; h=from:subject:message-id;
+ bh=8Za8LHR5t3ttHQrXaPWvj6u7sg20Vsegqv7h/rSV/nQ=;
+ b=owGbwMvMwCVWuULzOU9c7WvG02pJDNnCQR0zmPZyvY3Ivz3t7W2PwGfeap+tJ3XGZq2ZJ7v7x
+ 6e4rdHdHaUsDGJcDLJiiixn7Y16xKveG+nO/98MM4eVCWQIAxenAEzEbjHDH77b7tyVF1urFf8q
+ yfwpW+nHcO3xYc8jziV/P0w8fa91ijrDf29ByQVf9uw5zePy893e0B8bH3HxpKTIcd8s9Z/WE7U
+ kiBsA
+X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
+ fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
 
-On Tue Nov 3, 2026 at 8:31 AM PST, Michal Clapinski wrote:
-> +static int pci_doe_wait(struct pci_doe_mb *doe_mb, unsigned int *delay_u=
-s)
->  {
-> +	if (test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags))
-> +		return -EIO;
-> +
-> +	if (*delay_us <=3D PCI_DOE_POLL_SPIN_MAX_US &&
-> +	    !hrtimer_highres_enabled()) {
-> +		udelay(*delay_us);
-> +		*delay_us *=3D 2;
-> +		return 0;
-> +	}
-> +
-> +	if (*delay_us < jiffies_to_usecs(PCI_DOE_POLL_INTERVAL)) {
-> +		fsleep(*delay_us);
-> +		*delay_us *=3D 2;
-> +		return 0;
-> +	}
-> +
->  	if (wait_event_timeout(doe_mb->wq,
->  			       test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags),
-> -			       timeout))
-> +			       PCI_DOE_POLL_INTERVAL))
->  		return -EIO;
->  	return 0;
->  }
+If a mapping fails either during sm_step_map() or on sm_step_remap(), an
+error is returned without updating gpuvm so that a page table may be left
+partially mapped and out of sync with gpuvm bookkeeping.
 
-I think this could be simplified to a fixed busy-poll followed by the
-existing wait_event_timeout():
+Keep track of the range that may be out of sync and make the unmapping
+functions aware of these potentially inconsistent regions so that they can
+unmap the remaining mapped pages without failing on holes in the page
+table.
 
- - Backing off exponentially doesn't buy much while we're spinning,
-   since the CPU time is spent either way, and it means a response can
-   sit unnoticed for longer. Instead, re-poll the DOE Status register
-   every couple of microseconds for a fixed budget (e.g. ~250 us), which
-   notices a response almost as soon as it's ready.
+Marking the VM unusable and disabling its hardware address space following
+a failed page-table update will be addressed in a follow-up patch when
+the vm_bind ioctl is enabled.
 
- - Do this unconditionally rather than only until high resolution
-   timers are enabled. That bounds the wasted CPU time to the same
-   budget per wait, behaves the same at boot and at runtime (including
-   with CONFIG_HIGH_RES_TIMERS=3Dn, where hrtimer_highres_enabled() is
-   always false), and avoids depending on hrtimer_highres_enabled(),
-   which as far as I can tell has no other users outside of kernel/time.
+Co-developed-by: Sami Tolvanen <samitolvanen@google.com>
+Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
+Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+---
+ drivers/gpu/drm/tyr/vm.rs | 132 ++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 121 insertions(+), 11 deletions(-)
 
- - After the budget, fall back to the existing wait_event_timeout()
-   with PCI_DOE_POLL_INTERVAL. Operations that take longer than the
-   budget behave the same as they do today, so there's no regression
-   for slower devices, and this keeps the change small. A finer-grained
-   sleep between the two could always be added later if a device needs
-   it.
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index e80f2cdd0fb5..98a8802c2c4b 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -72,6 +72,25 @@
+     regs::gpu_control::MMU_FEATURES,
+ };
+ 
++/// With a 4KiB granule, 2MiB is the smallest block mapping size
++/// and corresponds to a 2 MiB huge page.
++///
++/// ARM64 LPAE stage 1 translation (4 KiB granule):
++///
++/// L0 (512 GiB per entry)
++///  |
++/// L1 (1 GiB per entry) ---- 1 GiB block
++///  |
++/// L2 (2 MiB per entry) ---- 2 MiB block
++///  |
++/// L3 (4 KiB per entry) ---- 4 KiB page
++///
++/// See [AArch64 Memory Management Guide - Translation granule].
++///
++/// [AArch64 Memory Management Guide - Translation granule]:
++/// https://support.arm.com/documentation/101811/0106/Translation-granule
++const PT_MIN_BLOCK_SIZE: usize = usize::SZ_2M;
++
+ impl_flags!(
+     /// Flags controlling virtual memory mapping behavior.
+     ///
+@@ -328,9 +347,64 @@ fn drop(&mut self) {
+ /// Implements [`DriverGpuVm`] to provide VM operation callbacks (map, unmap, remap)
+ /// and associated types for buffer objects, virtual addresses, and contexts.
+ pub(crate) struct GpuVmData<'drm> {
++    /// Range that failed page-table updates may have left out of sync with
++    /// the VA tree. Outside it, the page table matches the VA tree. It is
++    /// empty until the first failure.
++    pt_out_of_sync: Range<u64>,
+     _phantom: PhantomData<&'drm ()>,
+ }
+ 
++impl<'drm> GpuVmData<'drm> {
++    /// Records the region potentially left out of sync with gpuvm
++    /// after a failed page-table update.
++    fn mark_failed(&mut self, _context: &PtUpdateContext<'_, '_>, region: &Range<u64>) {
++        // Out of an abundance of caution, expand the affected region
++        // in case it was mapped as a block (i.e. a huge page).
++        let block = Alignment::new::<{ PT_MIN_BLOCK_SIZE }>();
++        let end = region.end.align_up(block).unwrap_or(u64::MAX);
++        let region = region.start.align_down(block)..end;
++
++        let span = &mut self.pt_out_of_sync;
++        *span = if span.is_empty() {
++            region
++        } else {
++            span.start.min(region.start)..span.end.max(region.end)
++        };
++        // TODO when vm bind is enabled:
++        // 1) Turn the VM into a state where it can't be used.
++        // 2) disable the hardware address space so that gpu can't access failed mapping
++    }
++
++    /// Unmaps `region` from the page table.
++    ///
++    /// A failed update can leave holes in the range it covered, so only the
++    /// part of `region` inside `pt_out_of_sync` is unmapped page by page.
++    fn unmap(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Result {
++        // Determine if any part of the region may be out of sync with gpuvm.
++        let span = &self.pt_out_of_sync;
++        let to_probe = region.start.max(span.start)..region.end.min(span.end);
++
++        if to_probe.is_empty() {
++            return self.unmap_in_sync(context, region);
++        }
++
++        self.unmap_in_sync(context, region.start..to_probe.start)
++            .and_then(|()| pt_unmap_mapped(context.dev, context.pt, to_probe.clone()))
++            .and_then(|()| self.unmap_in_sync(context, to_probe.end..region.end))
++            .inspect_err(|_| self.mark_failed(context, &region))
++    }
++
++    /// Unmaps `region`, which lies outside `pt_out_of_sync` and so is fully mapped.
++    fn unmap_in_sync(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Result {
++        if pt_unmap(context.dev, context.pt, region.clone()).is_ok() {
++            return Ok(());
++        }
++
++        self.mark_failed(context, &region);
++        pt_unmap_mapped(context.dev, context.pt, region)
++    }
++}
++
+ /// Per-mapping private data stored on each `GpuVa`.
+ ///
+ /// A remap splits an existing mapping and may have to rebuild page-table
+@@ -392,6 +466,7 @@ pub(crate) fn new(
+             range.clone(),
+             reserve_range,
+             GpuVmData::<'drm> {
++                pt_out_of_sync: 0..0,
+                 _phantom: PhantomData::<&()>,
+             },
+         )
+@@ -708,6 +783,7 @@ fn sm_step_map<'op>(
+                             start_iova..(start_iova + total_mapped),
+                         );
+                     }
++                    self.mark_failed(context, &(start_iova..start_iova + op.length()));
+                     return Err(e);
+                 }
+             };
+@@ -720,7 +796,9 @@ fn sm_step_map<'op>(
+             let total_mapped = iova - start_iova;
+ 
+             if total_mapped > 0 {
+-                let _ = pt_unmap(context.dev, context.pt, start_iova..iova);
++                if pt_unmap(context.dev, context.pt, start_iova..iova).is_err() {
++                    self.mark_failed(context, &(start_iova..iova));
++                }
+             }
+ 
+             dev_err!(
+@@ -747,7 +825,7 @@ fn sm_step_unmap<'op>(
+         let length = op.va().length();
+ 
+         let region = start_iova..(start_iova + length);
+-        pt_unmap(context.dev, context.pt, region.clone()).inspect_err(|e| {
++        self.unmap(context, region.clone()).inspect_err(|e| {
+             dev_err!(
+                 context.dev,
+                 "Failed to unmap region {:#x}..{:#x}: {:?}",
+@@ -824,7 +902,7 @@ fn sm_step_remap<'op>(
+         if region_end > region_start {
+             let region = region_start..region_end;
+             context.extend_lock(region.clone())?;
+-            pt_unmap(context.dev, context.pt, region.clone()).inspect_err(|e| {
++            self.unmap(context, region.clone()).inspect_err(|e| {
+                 dev_err!(
+                     context.dev,
+                     "Failed to unmap remap region {:#x}..{:#x}: {:?}",
+@@ -843,7 +921,8 @@ fn sm_step_remap<'op>(
+                 head_paddr,
+                 unmap_start - aligned_start,
+                 prot,
+-            )?;
++            )
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+         if let Some(tail_paddr) = tail_paddr {
+             pt_map(
+@@ -853,7 +932,8 @@ fn sm_step_remap<'op>(
+                 tail_paddr,
+                 aligned_end - unmap_end,
+                 prot,
+-            )?;
++            )
++            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
+         }
+ 
+         let (op_remapped, remap_ret) =
+@@ -949,8 +1029,8 @@ fn get_pgsize(addr: u64, size: u64) -> (usize, usize) {
+ /// virtual address `iova`, using the protection flags specified in `prot`. It
+ /// automatically selects optimal page sizes to minimize page table overhead.
+ ///
+-/// If the mapping fails partway through, all successfully mapped pages are
+-/// unmapped before returning an error.
++/// If the mapping fails partway through, an attempt is made to unmap
++/// all successfully mapped pages before returning an error.
+ ///
+ /// Returns the number of bytes successfully mapped.
+ fn pt_map(
+@@ -1055,10 +1135,10 @@ fn pt_unmap(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>)
+ 
+         // SAFETY:
+         // No other io-pgtable operation can currently access this range because Tyr holds
+-        // the gpuvm_unique mutex for the entire sm_unmap() operation.
+-        // We know that this page table has one or more consecutive mappings
+-        // starting at `iova` with the total size of `pgcount * pgsize` because
+-        // gpuvm callbacks provide exactly the range that was previously mapped.
++        // the gpuvm_unique mutex for all vm update operations.
++        // Every range passed here is fully mapped, so this page table has one
++        // or more consecutive mappings starting at `iova` with the total size
++        // of `pgcount * pgsize`.
+         let unmapped = unsafe { pt.unmap_pages(iova_usize, pgsize, pgcount) };
+ 
+         if unmapped == 0 {
+@@ -1073,3 +1153,33 @@ fn pt_unmap(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>)
+ 
+     Ok(())
+ }
++
++/// Unmaps the pages of `range` that are still mapped, skipping any holes.
++fn pt_unmap_mapped(dev: &Device, pt: &IoPageTable<'_, ARM64LPAES1>, range: Range<u64>) -> Result {
++    let mut run_start = None;
++    let mut iova = range.start;
++
++    while iova < range.end {
++        let iova_usize = usize::try_from(iova).map_err(|_| EOVERFLOW)?;
++
++        // SAFETY: The VM update holds the `gpuvm_unique` mutex, so no other
++        // io-pgtable operation runs on this page table.
++        let mapped = unsafe { pt.iova_to_phys(iova_usize) }.is_some();
++
++        match (mapped, run_start) {
++            (true, None) => run_start = Some(iova),
++            (false, Some(start)) => {
++                pt_unmap(dev, pt, start..iova)?;
++                run_start = None;
++            }
++            _ => {}
++        }
++
++        iova += u64::SZ_4K;
++    }
++
++    match run_start {
++        Some(start) => pt_unmap(dev, pt, start..range.end),
++        None => Ok(()),
++    }
++}
 
-Something like this (untested):
+-- 
+2.56.0
 
-	static int pci_doe_wait(struct pci_doe_mb *doe_mb, unsigned int *polls)
-	{
-		if (test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags))
-			return -EIO;
-
-		if ((*polls)++ < PCI_DOE_POLL_SPIN_COUNT) {
-			udelay(PCI_DOE_POLL_SPIN_US);
-			return 0;
-		}
-
-		if (wait_event_timeout(doe_mb->wq,
-				       test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags),
-				       PCI_DOE_POLL_INTERVAL))
-			return -EIO;
-		return 0;
-	}
-
-where callers start with polls =3D 0, so they don't need to know about a
-minimum delay.
-
-One thing to watch out for is that this does more config reads during
-the busy-poll. On devices where the DOE mailbox is handled by the same
-firmware that services config requests, polling too aggressively could
-slow down the response. Could you measure a couple of step sizes (e.g. 2
-us vs 5 us) on the B200 and see if it affects the response time?
