@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382438;
-	b=B4+WlzWnQlJTtL01Sf9ItYG8GfNIG3IxCfvsJGdLXk0QPw0PGaQYQpMDCh7ik6Cp73k+
-	 8ZrPDMviGhzk82iO4WI8LeYXSjAQVq2FDwphgV6fqmTSiM7RJr4LWZ/qroPAyDS5L2R+V
-	 iV43hLfcOVajMABGYk5S7jTKcwZyf5mcm6ydfHFZ+W8sSYPUwtqoogAmFqIHGeBXc9HiA
-	 ZO/mYmKwn4MC4IETFzj6OGmuBRqsxCdd4rNyViJSG2/87l6fXP08hgHs7T+iQTCiSvh9G
-	 ZYAKSInJCB81qopPK1m0In3BTrS7bl+du7i3VHWxXdDCBJSOfpD7NHVQxRFf/vAZeeA==
+	t=1796382445;
+	b=wmDDj5Pq7uipOPngRwNvmtBLJ7kCY3JilQUTJkXh8YfUpbHZO6DfEm1TPJhGbHyofavN
+	 r3uyBPjjV6FcfflRwSqSta6TXiUiS2vA2Eykb3RxM4IMxHXB7hJ16m6RPp29gPM9bSQGE
+	 j2btmlMbRqke34pbtTAl2BIclM8r4pXiw3tDCIR3OL+jvPnQGkcTxG6/C+3CfcY4j+uVJ
+	 PXwmisKki5aqMji04F5TLRfyPqjWYQc55nQzJTcjo+XGIt0D6Dg5zYyw9p5QD2ctWZGd2
+	 LRLaU9GinC8MhLfolxEAqOSmjaQ4k2NPGVpGD7HRGSzQxZjkJjpj0Mw2YHFIFtl1jbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382438;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8EhyEShyQ9rM9UEMX/uTHsaiTJTeBu356Ozg7LDJwQQ=;
-	b=HMxB0T75n6C4xoI3PJdCpIh9LL2vogG3zd6tTOt601KyS3K7LSSVWRcXo8ebpeOJd6Bu
-	 q0k/qE+YJNiVj0/3PE9SI/hNNe/sVV6uUkGct4lsstSSE5YTj2zbLv6EDFBOdmiIfM/Xk
-	 d2nKPXPt88dHy4OQ29zrwhovAfRes0pKK9F8Wq//6wpKc7Fjg7ouF5rTuzk6fp/hZKJ9D
-	 XaRZxjFYQLBLypxgsB3sZ457TcMKhirvbCTO3HCqnEl8BrhPFETRlyhSORUtFIsZikYoT
-	 TsJnJQQsI6dRUXXsUA24tqMnPVC2h4dF3qJpzeQFdfh2xf5euoAnfrGOJ7QV0VhfJ9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382445;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=nC8EOp5uJkLf4DZDBkITEJ7omvhj/1PRQsjmNya4Cko=;
+	b=E0jIpFWsgWb2hbDqI7wkIkI51lrdXj7IZAL6G7BglGAiHeSbVHyBKy7ehRot0Oa1d9M0
+	 pY308kT+LYu43PIaU1AJ9N2vKFIQ5DsNHLdEMsOY+pRt87HhNJJz1t4wYrb4AsQgn8TpW
+	 nQVUfHRX8KAsrxpUg3Y5WkXjPVUSqmYCAg1no2HEwonxJK8qYc6I2T8In2z5HA0k19gPf
+	 p9zaPygW/ygLZ6uaAH645d/aAMnLbEbLZksbzHwLKchYu0CWF37f4uns8xaxDFCHWoF4a
+	 wp3bWbXCPNLSqtAZMUD7JDRgaWZ2sb0VwrD6cOdbJzXbTSIvAzL8Xu36fz4sTJiJe8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=fqTInt2B;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Q8x9kPzf;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E29606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E29606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05A7606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:07:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05A7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=fqTInt2B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796382435; x=1796641635;
-	bh=8EhyEShyQ9rM9UEMX/uTHsaiTJTeBu356Ozg7LDJwQQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=fqTInt2BHJ5PIPRN6GURthxG6vRjtwEcijOvLOVg7LKdHWb8J4JNTGWEI2TWkOR1Y
-	 3+AE//ORQ/24SlNiG7SH1s9917hDR39yJRjL67Kpk2Bt7JFVmlLyzTfeDrekQX+t4A
-	 X6OtBVfPvKAhjBnOTqHG0GxpOjMXk1Bh6woerjV/hZ9UTJO9PqlJ49gtD/STot+36Z
-	 eUCG4yYDWne7HmsgQbRLZGI4BdNIug5QTI+Xe1GZoqVuKMdrvu+cuVZm8fE7sc5eb4
-	 vjD3JDw3M/nNFsA/ZXw6hsCGLdKVKMIoXBlEHkKLK4E9L/vMwys1Hwrv8oHewGzBa6
-	 gJt73S0wp+a0g==
-Date: Fri, 04 Dec 2026 11:07:13 +0000
-To: Xiubo Li <xiubo.li@clyso.com>
-From: James Sawyer <jamessawyer@protonmail.com>
-Cc: james@jamessawyer.co.uk, Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] libceph: reject secure mode without a session key
-Message-ID: <tEUtAkqXuOjvuDo2Y9-4OuFTiZnZtJa4wFDDunoX4GGR_pKGPynk_UakxnwhT8Y2-88af8SNxVHPCs7--Si1elYTlPrfL36dgMTg4iBvN_o=@protonmail.com>
-In-Reply-To: <CAOJNxRLgLTC=vLMFiTGE8u6hp=RxViobMDqtu4UJPf6mOBB=Ng@mail.gmail.com>
-References: <20261203-ceph-msgr2-authnone-secure-v1-1-c1cd2150b13b@jamessawyer.co.uk> <CAOJNxRLgLTC=vLMFiTGE8u6hp=RxViobMDqtu4UJPf6mOBB=Ng@mail.gmail.com>
-Feedback-ID: 659972:user:proton
-X-Pm-Message-ID: 828492f28a6f8b2cb517f37a45f99b2c97d88c61
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Q8x9kPzf
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 90BB04E4185D;
+	Fri,  4 Dec 2026 11:07:23 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 65045603C4;
+	Fri,  4 Dec 2026 11:07:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A13FF11EA187F;
+	Fri, 04 Dec 2026 12:07:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796382440; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=nC8EOp5uJkLf4DZDBkITEJ7omvhj/1PRQsjmNya4Cko=;
+	b=Q8x9kPzf1h2fHJh/9pb73awcy///Mg9UyU4tJxIZMSlXrqgU999cqb6ELehn6coPdbBo8p
+	rXnWdAGmd0NpsWNPxy00Lq+I0iDUwG3MEXHaknPQHagljBB73OvnLDDIUcJiDUFR9Uah03
+	dd8QYVOY/ZhQqLUKEZomiMJg3OEkZjaza8vJzl4iFX6nljZWa3sL4G98Y90exKGlupZmUD
+	ZAhnbTBRZZKYlorkmzhsYQV50N81tFqjgfBdl5x7vGJi0JV5u+IZqGy9Wv0QmW2iZdwJKa
+	emvwbiq0G3uPdzJyIDt6kN9pULw8mX37R/eSutOk10sm56DPjXggc/U1OYOakg==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: davem@davemloft.net,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	thomas.petazzoni@bootlin.com,
+	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Christophe Leroy <christophe.leroy@csgroup.eu>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	marcin.s.wojtas@gmail.com,
+	Daniel Golle <daniel@makrotopia.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Frank Wunderlich <frank.wunderlich@linux.dev>,
+	Pietro Ameruoso <p.ameruoso@live.it>,
+	Aleksei Sviridkin <f@lex.la>
+Subject: [PATCH net-next 05/12] net: phy: phy_mux: Add port selection logic
+Date: Fri,  4 Dec 2026 12:06:14 +0100
+Message-ID: <20261204110622.1106492-6-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,161 +100,333 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Xiubo,
+As Muxes drive multiple MII ports but only one can be used at a time, we
+need logic to select which one to use, and notify the parent (i.e. the
+netdev).
 
-Thanks for testing it, and for telling me.
+Selecting a port tells the MAC to start using what's at the end of the
+MII line (a PHY, an SFP cage, etc.), so that it can start configuring
+its MAC, PCS, Serdes and so on accordingly.
 
-I did not know about Georgi's report. Please drop my patch in favour of his=
- series; I will not send a v2.
+Deselecting it tells the parent to stop using it.
 
-James
+All the ports are deselected when the mux gets attached, and nothing is
+selected until the parent starts the mux with phy_mux_start(), which it
+is expected to do when the interface is brought up.
 
-On Friday, 4 December 2026 at 12:55 AM, Xiubo Li <xiubo.li@clyso.com> wrote=
-:
+The selection policy is as simple as it gets for now, the first port is
+selected.
 
-> Hi James,
->=20
-> Thanks for your great work.
->=20
-> I tested this on top of ceph-client testing in a KASAN
-> VM with a fake msgr2 monitor.  The unpatched client oopses in
-> gcm_crypt() as described; with the patch, crc, secure and prefer-crc
-> clients all fail with "con_mode 2 without a session key", with no WARN
-> or KASAN report.  rbd I/O against a real cluster, with cephx in every
-> ms_mode and with auth none, behaves the same as before.
->=20
-> While an equivalent fix was already reported to security@kernel.org by
-> Georgi Steffenhagen earlier, as part of a larger series that is still bei=
-ng
-> handled there.  That series also covers the case your notes leave out,
-> a con_mode the client did not offer.
->=20
-> Thanks,
-> Xiubo
->=20
->=20
-> On Thu, 3 Dec 2026 at 22:11, James Sawyer via B4 Relay
-> <devnull+james.jamessawyer.co.uk@kernel.org> wrote:
-> >
-> > From: James Sawyer <james@jamessawyer.co.uk>
-> >
-> > process_auth_done() takes con_mode from the peer's AUTH_DONE frame and
-> > passes it to setup_crypto(). With auth_none there is no session key and
-> > no connection secret, and setup_crypto() only warns if the peer chose
-> > secure mode anyway:
-> >
-> >         if (!session_key_len) {
-> >                 WARN_ON(con->v2.con_mode !=3D CEPH_CON_MODE_CRC);
-> >                 WARN_ON(con_secret_len);
-> >                 return 0;  /* auth_none */
-> >         }
-> >
-> > The connection then carries on in secure mode with no AEAD transform.
-> > The first frame it encrypts, the AUTH_SIGNATURE that process_auth_done(=
-)
-> > prepares straight away, dereferences the NULL gcm_req:
-> >
-> >         WARNING: net/ceph/messenger_v2.c:720 at setup_crypto+0x264/0x29=
-0 [libceph]
-> >         BUG: kernel NULL pointer dereference, address: 0000000000000030
-> >         Oops: 0002 [#1] SMP PTI
-> >         RIP: 0010:gcm_crypt+0x1b/0xd0 [libceph]
-> >          prepare_head_secure_small+0x8b/0xd0 [libceph]
-> >          __prepare_control+0xdb/0x1a0 [libceph]
-> >          process_auth_done+0x2d5/0x3d0 [libceph]
-> >
-> > This was reproduced on 7.0 with a monitor that answers a keyless client
-> > (name=3Dadmin, no secret) with AUTH_DONE and con_mode =3D SECURE. The c=
-lient
-> > crashes whether it asked for ms_mode=3Dsecure or ms_mode=3Dcrc, because
-> > nothing checks the mode the peer picked against the ones the client
-> > offered. A client with a cephx key is not affected: it offers only ceph=
-x
-> > and refuses to be steered to another protocol.
-> >
-> > Make the condition the WARN_ONs describe an error, so that the
-> > connection fails instead.
-> >
-> > This is a different path from the one closed by the fix for
-> > CVE-2026-22992 (mon_handle_auth_done() now returns the auth handler's
-> > error). With auth_none the handler succeeds, so that fix does not apply=
-,
-> > and the crash above was reproduced on a kernel that already has it.
-> >
-> > The problem was found, reproduced and fixed with the help of an AI
-> > coding assistant (Claude). The reproducer, a fake msgr2 monitor in
-> > Python, and the before/after tests ran on the author's lab machines:
-> > stock 7.0.0-43 oopses, and with this patch the connection is refused wi=
-th
-> > "con_mode 2 without a session key". Built with W=3D1 on 7.4-rc1 with no
-> > warnings; checkpatch clean.
-> >
-> > Fixes: cd1a677cad99 ("libceph, ceph: implement msgr2.1 protocol (crc an=
-d secure modes)")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-> > ---
-> > A monitor can answer a keyless (auth_none) msgr2 client's AUTH_DONE
-> > with con_mode =3D SECURE, and setup_crypto() only warns and carries on
-> > with no AEAD set up, so the client oopses in gcm_crypt(). Reproduced
-> > on 7.0 with a fake monitor, for both ms_mode=3Dcrc and ms_mode=3Dsecure
-> > clients. Clients with a cephx key are not affected.
-> >
-> > Notes for reviewers:
-> > - This is not the path fixed for CVE-2026-22992; that fix is present
-> >   in the kernel that crashed.
-> > - With the patch, the client re-handshakes about 400 times a second
-> >   while hunting after the rejection. Stock libceph does the same for it=
-s
-> >   existing "bad con_mode" -EINVAL (measured 14,137 against 15,030
-> >   handshakes over the same window), so the lack of backoff predates thi=
-s
-> >   change.
-> > - The client could also reject a con_mode it did not offer. That is
-> >   left out here.
-> > ---
-> >  net/ceph/messenger_v2.c | 12 ++++++++++--
-> >  1 file changed, 10 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/net/ceph/messenger_v2.c b/net/ceph/messenger_v2.c
-> > index b323b61e7023..85132360a2c4 100644
-> > --- a/net/ceph/messenger_v2.c
-> > +++ b/net/ceph/messenger_v2.c
-> > @@ -716,8 +716,16 @@ static int setup_crypto(struct ceph_connection *co=
-n,
-> >         }
-> >
-> >         if (!session_key_len) {
-> > -               WARN_ON(con->v2.con_mode !=3D CEPH_CON_MODE_CRC);
-> > -               WARN_ON(con_secret_len);
-> > +               /*
-> > +                * auth_none yields no session key and no connection se=
-cret,
-> > +                * so there is nothing to set up secure mode with.  The=
- peer
-> > +                * picks con_mode, so reject anything but crc mode here=
-.
-> > +                */
-> > +               if (con->v2.con_mode !=3D CEPH_CON_MODE_CRC || con_secr=
-et_len) {
-> > +                       pr_err("con_mode %d without a session key\n",
-> > +                              con->v2.con_mode);
-> > +                       return -EINVAL;
-> > +               }
-> >                 return 0;  /* auth_none */
-> >         }
-> >
-> >
-> > ---
-> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> > change-id: 20261203-ceph-msgr2-authnone-secure-acd58760af48
-> >
-> > Best regards,
-> > --
-> > James Sawyer <james@jamessawyer.co.uk>
-> >
-> >
-> 
+For that, we introduce mux_port_ops:
+
+      /--- parent_ops
+      |
+      |                    / phy_mux_port_ops
+      v     +-----+        v
++-----+     |     |------ PHY
+| MAC | ----| MUX |
++-----+     |     |------ SFP
+            +-----+        ^
+                           \ phy_mux_port_ops
+
+They allow notifying what's at the end of a mux'd MII line (a PHY, an SFP)
+that it has been selected or deselected. That way it can act accordingly
+to stop trying to reach the MAC.
+
+For now, only deselect is implemented, the rest will come later.
+
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ drivers/net/phy/phy_mux.c | 134 +++++++++++++++++++++++++++++++++++++-
+ include/linux/phy_mux.h   |  29 +++++++++
+ 2 files changed, 162 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
+index 691bca09e0af..407269980edc 100644
+--- a/drivers/net/phy/phy_mux.c
++++ b/drivers/net/phy/phy_mux.c
+@@ -14,6 +14,11 @@
+ static LIST_HEAD(phy_muxes);
+ static DEFINE_MUTEX(phy_mux_mutex);
+ 
++enum phy_mux_state {
++	PHY_MUX_STOPPED,
++	PHY_MUX_STARTED,
++};
++
+ struct phy_mux {
+ 	struct list_head node;
+ 	struct device *dev;
+@@ -26,12 +31,97 @@ struct phy_mux {
+ 	struct xarray ports;
+ 	int n_ports;
+ 	int max_n_ports;
++
++	struct phy_mux_port *current_port;
++	enum phy_mux_state state;
+ };
+ 
++static void phy_mux_port_deselect(struct phy_mux_port *port)
++{
++	if (port->ops && port->ops->deselect)
++		port->ops->deselect(port);
++}
++
+ static void phy_mux_phy_link_change(struct phy_device *phydev, bool up)
+ {
+ }
+ 
++static void phy_mux_port_set_parent_phy(struct phy_mux *mux,
++					struct phy_mux_port *port, bool used)
++{
++	if (port->type != PHY_MUX_PORT_PHY)
++		return;
++
++	if (!used)
++		port->phydev->phy_link_change = phy_mux_phy_link_change;
++
++	if (mux->netdev)
++		mux->netdev->phydev = used ? port->phydev : NULL;
++}
++
++static void __phy_mux_deselect_port(struct phy_mux *mux,
++				    struct phy_mux_port *port)
++{
++	if (mux->pops && mux->pops->deselect) {
++		mux->pops->deselect(mux, port, mux->parent_priv);
++		phy_mux_port_set_parent_phy(mux, port, false);
++	}
++
++	phy_mux_port_deselect(port);
++
++	port->selected = false;
++}
++
++static int __phy_mux_select_port(struct phy_mux *mux,
++				 struct phy_mux_port *port)
++{
++	int ret;
++
++	if (mux->pops && mux->pops->select) {
++		ret = mux->pops->select(mux, port, mux->parent_priv);
++		phy_mux_port_set_parent_phy(mux, port, !ret);
++		if (ret)
++			return ret;
++	}
++
++	port->selected = true;
++
++	return 0;
++}
++
++static int phy_mux_select(struct phy_mux *mux, struct phy_mux_port *port)
++{
++	int ret;
++
++	if (mux->current_port == port)
++		return 0;
++
++	if (mux->current_port) {
++		__phy_mux_deselect_port(mux, mux->current_port);
++		mux->current_port = NULL;
++	}
++
++	if (!port)
++		return 0;
++
++	ret = __phy_mux_select_port(mux, port);
++	if (ret)
++		return ret;
++
++	mux->current_port = port;
++
++	return 0;
++}
++
++static void phy_mux_phy_power_down(struct phy_mux_port *port)
++{
++	phy_suspend(port->phydev);
++}
++
++static const struct phy_mux_port_ops phy_mux_phy_power_ops = {
++	.deselect = phy_mux_phy_power_down,
++};
++
+ static int phy_mux_port_bind_phy(struct phy_mux_port *mux_port)
+ {
+ 	struct phy_device *phydev;
+@@ -129,6 +219,9 @@ static int phy_mux_attach(struct phy_mux *mux, struct net_device *dev,
+ 	if (has_phys)
+ 		dev->phydev = NULL;
+ 
++	xa_for_each(&mux->ports, id, port)
++		phy_mux_port_deselect(port);
++
+ 	if (dev->dev.parent)
+ 		mux->devlink = device_link_add(dev->dev.parent, mux->dev,
+ 					       DL_FLAG_STATELESS);
+@@ -188,13 +281,15 @@ EXPORT_SYMBOL_GPL(fwnode_phy_mux_attach);
+  * phy_mux_detach() - Detach the mux from its parent
+  * @mux: The mux
+  *
+- * The PHYs behind the mux are detached.
++ * The mux is stopped and its PHYs are detached. Caller must hold rtnl when
++ * the mux was started.
+  */
+ void phy_mux_detach(struct phy_mux *mux)
+ {
+ 	if (!mux->netdev)
+ 		return;
+ 
++	phy_mux_stop(mux);
+ 	phy_mux_detach_phys(mux);
+ 
+ 	if (mux->devlink) {
+@@ -208,6 +303,41 @@ void phy_mux_detach(struct phy_mux *mux)
+ }
+ EXPORT_SYMBOL_GPL(phy_mux_detach);
+ 
++/**
++ * phy_mux_start() - Start selecting ports
++ * @mux: The mux, attached
++ *
++ * To be called when the parent is ready to use the PHY of the selected
++ * port, typically when the interface is brought up. Caller must hold rtnl.
++ */
++void phy_mux_start(struct phy_mux *mux)
++{
++	struct phy_mux_port *port;
++	unsigned long id = 0;
++
++	mux->state = PHY_MUX_STARTED;
++
++	port = xa_find(&mux->ports, &id, ULONG_MAX, XA_PRESENT);
++	phy_mux_select(mux, port);
++}
++EXPORT_SYMBOL_GPL(phy_mux_start);
++
++/**
++ * phy_mux_stop() - Deselect the port in use and stop selecting ports
++ * @mux: The mux
++ *
++ * Does nothing when the mux isn't started. Caller must hold rtnl otherwise.
++ */
++void phy_mux_stop(struct phy_mux *mux)
++{
++	if (mux->state < PHY_MUX_STARTED)
++		return;
++
++	mux->state = PHY_MUX_STOPPED;
++	phy_mux_select(mux, NULL);
++}
++EXPORT_SYMBOL_GPL(phy_mux_stop);
++
+ /**
+  * phy_mux_alloc() - Allocate a mux
+  * @dev: The mux device
+@@ -305,6 +435,7 @@ int phy_mux_fwnode_add_ports(struct phy_mux *mux,
+ 		port->type = PHY_MUX_PORT_PHY;
+ 		port->fwnode = phy_fwnode;
+ 		port->mux = mux;
++		port->ops = &phy_mux_phy_power_ops;
+ 
+ 		ret = fwnode_get_phy_mode(child);
+ 		if (ret < 0) {
+@@ -357,6 +488,7 @@ void phy_mux_unregister(struct phy_mux *mux)
+ 	rtnl_lock();
+ 	if (mux->netdev && mux->pops && mux->pops->detach)
+ 		mux->pops->detach(mux, mux->parent_priv);
++	phy_mux_stop(mux);
+ 	rtnl_unlock();
+ }
+ EXPORT_SYMBOL_GPL(phy_mux_unregister);
+diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
+index cdc58b56a3b4..6a42ffff02b7 100644
+--- a/include/linux/phy_mux.h
++++ b/include/linux/phy_mux.h
+@@ -11,6 +11,14 @@ struct net_device;
+ struct phy_mux;
+ struct phy_mux_port;
+ 
++/**
++ * struct phy_mux_port_ops - ops for the multiplexed mii ports of the mux
++ * @deselect: Disconnect the port from the MII
++ */
++struct phy_mux_port_ops {
++	void (*deselect)(struct phy_mux_port *port);
++};
++
+ enum phy_mux_port_type {
+ 	PHY_MUX_PORT_PHY,
+ };
+@@ -23,8 +31,10 @@ enum phy_mux_port_type {
+  * @phydev: For PHY_MUX_PORT_PHY, the PHY device behind the port, while the
+  *	    mux is attached
+  * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY
++ * @ops: How to drive that port
+  * @interface: The MII mode the link runs in when this port is selected
+  * @attached: For PHY_MUX_PORT_PHY, the PHY is attached to the mux's netdev
++ * @selected: The port currently drives the MII
+  */
+ struct phy_mux_port {
+ 	u32 id;
+@@ -33,20 +43,29 @@ struct phy_mux_port {
+ 	struct phy_device *phydev;
+ 	struct fwnode_handle *fwnode;
+ 
++	const struct phy_mux_port_ops *ops;
+ 	phy_interface_t interface;
+ 
+ 	bool attached;
++	bool selected;
+ };
+ 
+ /**
+  * struct phy_mux_parent_ops - Ops for the device providing the single MII
+  *				that's multiplexed, usually the MAC
+  * @attach: The mux is attached to the parent.
++ * @select: A port was selected, the parent must now use it (e.g. connect
++ *	    to its PHY)
++ * @deselect: The port is no longer in use
+  * @detach: The mux is going away, the parent must detach from it. Called with
+  *	    rtnl held.
+  */
+ struct phy_mux_parent_ops {
+ 	void (*attach)(struct phy_mux *mux, void *priv);
++	int (*select)(struct phy_mux *mux, struct phy_mux_port *port,
++		      void *priv);
++	void (*deselect)(struct phy_mux *mux, struct phy_mux_port *port,
++			 void *priv);
+ 	void (*detach)(struct phy_mux *mux, void *priv);
+ };
+ 
+@@ -63,6 +82,8 @@ int fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
+ 			  struct net_device *dev, u32 phy_flags,
+ 			  const struct phy_mux_parent_ops *pops, void *priv);
+ void phy_mux_detach(struct phy_mux *mux);
++void phy_mux_start(struct phy_mux *mux);
++void phy_mux_stop(struct phy_mux *mux);
+ 
+ #else
+ 
+@@ -78,6 +99,14 @@ static inline void phy_mux_detach(struct phy_mux *mux)
+ {
+ }
+ 
++static inline void phy_mux_start(struct phy_mux *mux)
++{
++}
++
++static inline void phy_mux_stop(struct phy_mux *mux)
++{
++}
++
+ #endif /* CONFIG_PHY_MUX */
+ 
+ #endif /* __PHY_MUX_H */
+-- 
+2.56.1
+
