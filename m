@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394895;
-	b=4zFPUsNyAtt/rNmkHW8XRd2pHOv7Fj8rZpp1Xqeb0tWxirerT6vXSERqjFRlg9AarAIi
-	 FhFocFCrW/igRlrA7IxX8or+/1bExJRp6T1x3KT/OMJRWYSttFWy0XnuHeJGuzovK3Go/
-	 h0fpwFn2L34ml27SVpUs8F44kHR0LJdeWyP9nTM9knEjVRdNahnqyVjGPZVoS7+2jsGTD
-	 sIedP4+/Nyneb3REm/3l/Yp5HsFTxAnozFxQNY1DEO+01NbIt4QJ9Xq7lEDRDCEOaoQgv
-	 Vpq3eZS5gGaW7H733DhU+pTxi+sPkbmRZE4PwbiRfUA6JnGVp+LMGIB14CDs2d7udxg==
+	t=1796394920;
+	b=l9SSoHixIgnBiazvJuJVDOCujqqK0BzMy6p/GREkCKnz3v68A86LKCpw0DqFW7VGO9EC
+	 PBTgsLHDYB4aBjyCCbm+vADAAb4edYMwuDzFJzYASl4G+rbar5iqJuCscj0Z/XioQ/un2
+	 ptVHkdEYbgUpa3e0Dzqgva5us/EHrQcBsalbfNvqz8ZEAvo8xVS6FQOsxliKdIAlcuaKD
+	 gNMaKUh1V2tPOejNESlierwY1P/8aYpvtfAqlC9kdr7runllpFCMnx5ImXU1pGwGanoBk
+	 D2tAyhbSerYeZINwF69RNsXoaWP9m+yCnXIUujq6+TCG5x8WTNnhQovxpoD2SlQz7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394895;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1xoYOq6ROA+bxH1+Pzc95HmMuoy4BZDRRWxX9H88FZE=;
-	b=s4DHoYhe0aMzxXffqqzxtDzqELkCVP2b5u4xzSQCskrgFAV+/B/+ZJp/kD/d2m1GEMim
-	 8K/0nMwHixor8IvMdX7e7BA0oe+HQphc3CV6gnhjLjhxzdJbno3jmG6BLjMHk1vc/0HfH
-	 /qhKj+bOCgt1aSUBpmuP+x7N0xtSyZXklFxBVEFfzsuA1eqTPDJgUigPASg/U4dffRgyE
-	 z1jbjT3+wAtlecCEOJYK/K1xRSU0nMmkcM9DgBOCpiUBPyC8tUj/KcOMdn4XtE5QpHEJv
-	 /bmrVte86ihq/T5R1ididC+ILkFvJmBiAvTvWfTXjhCbO8N5fO4EZ8tFbQsLXN3E2Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394920;
+	h=DMARC-Filter:DKIM-Signature:References:Subject:Date:Mime-Version:
+	 X-Original-From:Cc:From:Content-Disposition:In-Reply-To:
+	 X-Lms-Return-Path:To:Message-Id:Content-Transfer-Encoding:Received:
+	 Content-Type;
+	bh=fnYeBNRD8mB7Kzd24HPNNJudjrB6205MOMYeyiUqzbA=;
+	b=sQ+mlKdL9M11pt+lBLpszFYIhK1K9aD02DugDqfcGSjMCKW83M5vm0zXl+r0lyHEQ+Q6
+	 yB5EMQ9fDuNsTMh72lB/eagrQDsvzOsy7qrWPvq6YVheS4ozrs3rPXP39hn/TClZjGQGr
+	 QtpcEbS3yaVJVD3STFA5kWB6GmyovbiJqtN2P+big3PexlI3yx+cFu78et1uzdSVhQJwg
+	 LaOJ7EeEIo5lpp8ostqW7mHmJYQCJfTguN3E0F7fcHPPbv6BQXCK7j2beTjV5NMmaZOAM
+	 bNe/1oQizu9ZTPClNDssgnF11VtMEZn/VkF9H2t+FVVPI57lKA8URjgcd0ClnoGJLTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFhVyaSB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=QJkqLQou;
+	arc=none smtp.remote-ip=209.127.231.53
+Received: from va-2-53.ptr.blmpb.com (va-2-53.ptr.blmpb.com [209.127.231.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA154606A32C;
-	Fri,  4 Dec 2026 14:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB0F606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB0F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFhVyaSB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E12F1F000C2;
-	Fri,  4 Dec 2026 14:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394895;
-	bh=1xoYOq6ROA+bxH1+Pzc95HmMuoy4BZDRRWxX9H88FZE=;
-	h=Date:From:To:Cc:Subject;
-	b=iFhVyaSBwWfu9I3h5TqxaJGvc2RVXCmFHrRlseYuzn86AtjnzioRZHgpY6GcDUXKN
-	 /IctY8puZD9Qb19pOSUGuqHoMnpCuMJiJHo1sYApUn9OncjzBQaD+7VldXGN7zwgxo
-	 abbJXa5JeJzD6HZFwmyF4OEp8dN7dtTtFCSgOoP6JoFMvZHj/gxzABhL/apx+i6Zn8
-	 ywRijE/NdmSNi84dxuagGDjTZERCPzGdK8CPA05Ugshb2YKst2zSzah+HwjkImbfQX
-	 XRyJQzNVdxNs7GwZa3jNOP2O6UooyTcI2xZn3pcJY1lzrfQUkTw1W65t0hFm8HpIiM
-	 M/JZY0xDSvqXw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id B6B68780043;
-	Fri,  4 Dec 2026 09:34:54 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 09:34:54 -0500
-X-ME-Sender: <xms:js8Sa2ebvjJrt5VQq9W5dD9kyGh039CJFTpLFL7dZQ0NI1DZwUvPEQ>
-    <xme:js8Sa7CISUsflxO3IAvVTwfEhxJrmNIf-_0yc_2vPZaJz4_iWhaiU9v8CyO3REqt2
-    eTVfGba43JtbxaGNC9OcT9kQIP3J5x5Y-3Cw3WznApW64rKPhy-eZLB>
-X-ME-Proxy-Cause: dmFkZTGU+j8kO7p8+syuXHFPGUu/tBkuuxcAWgJhD4aLlXqaxTinlOjZHUH8Gr6cZUje0Q
-    OihL5tIz9lj1scWoK28sPur+XYkX01uq0h4BNYTig8RPXYcX1b2RTkfbQ5Qu2RRTPBqkSP
-    cRcBM79+07YxAuRFxmPEOA8aMucS+yxDwbKTalT95/ei0ryivl3k/Sg7eOXj7ODJ/xCay6
-    GvOZqEz+Su8YHFchk0I5f6YKRFbZwA3tNGR8gViJf5D+E2alFEneIxaoKdrylQIYyFSmuQ
-    J2HC4HNsyZ9BdfhWhvNs3kDUh66BDZWyy/qccBPDt65MZzEgvtTzisv48gthqNNnqwkukY
-    ViPstHF+qCAZU65aLwHiwszsi2/buv9earQpVrUgBHx/tChOTADx09hANCx+OwBtiZ9NeG
-    w2Yr2PHuUp2tPhASQp+iA1HpcOgDUQWvaTjSw+kpLiKMLDDjZLUrH1RECj9qqfwo7oS+t0
-    EDQRQ7ZHGqKmv2IyPaD9onZbZ9sSQOWl/TV7WEoKV+SgPM+3AMVc53x41k2hGIQYZCfYuw
-    EBg/qswEnzhUNN/HTU+YovGDowXtblyFneU8aztjy2QwhYWKJAkvUfJTUS9e9D6Nhsy9+D
-    Z4LaNYgcEdTsc/tn+Y6gk3yF+xs8yKxgEyhCfSY8TOBpynecFa7z98IQBa8Q
-X-ME-Proxy: <xmx:js8SawGlR9JRrvNS_bWef_-zWlHpEu8DMza83uYtxNgIBSW_0MIi_Q>
-    <xmx:js8SazaH-TNWN0WxFmsBHZew6gNbxxf_RsaYHRtP_HVkZmnovEoOZQ>
-    <xmx:js8Sa6BxWz6cU3S-_XnqeZ5wAVJplqCNFt6zliGOCxMkvnyujeqqVg>
-    <xmx:js8Sazkc7sKtmkEQ_xYQqz7NmaDnw6ZLuVVgqlfVjg12GDvQWI_5lg>
-    <xmx:js8Sazz41fKDTSnQ8BuchP0UQZggfdIOaa5RKWYYa__9O2DkXZmgm3PM>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 767A5F6008B; Fri,  4 Dec 2026 09:34:54 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=QJkqLQou
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796394914;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=fnYeBNRD8mB7Kzd24HPNNJudjrB6205MOMYeyiUqzbA=;
+ b=QJkqLQouBthM0vx8yawA/XBG1cRIzA3mzxm7J4/p+uY4jOPRWZh9ihUrjkqsmQXiurypsz
+ q//FTTh8CPAX1wDeJRraCu7kjX8yZf0idSM7EWKzOz0RNCVEhZxouvZg99qVvbh2mhvDXD
+ xzhWmBEBqwrL6Vs0Et2KJYVDT1DwrVPhMXu/5Z3JsvCmzyQGjQWo0DBnIPLhhjVoxOZNfx
+ oArqQXwJwGn1EraqCNnjGiRkLp6q4VPdhe1Z8YOp6OjYjHLjocgjq8LXm4Exj17JD5ZUM1
+ UkZICwJa8J1XSpy54FPOweVHvM3HWlImC4z/j2oWhyGdDxPzaKgupgHlsDi2DA==
+References: <20261201091602.3003132-1-fan.chen@easystack.cn>
+Subject: Re: [PATCH v2 1/1] bcache: fix use-after-free when waiting for dirty-init threads
+Date: Fri, 4 Dec 2026 22:35:10 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,158 +55,182 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: AlyfSAddWJyo
-Date: Fri, 04 Dec 2026 09:34:34 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
- sched-ext@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, mason@kernel.org
-Message-Id: <20261204091840.14930-1-mason@kernel.org>
-Subject: [PATCH v2 sched_ext/for-7.4-fixes] sched_ext: Don't skip NONE tasks in
- sched_ext_dead()
-Content-Type: text/plain
+Mime-Version: 1.0
+X-Original-From: Coly Li <colyli@fygo.io>
+Cc: <linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+From: "Coly Li" <colyli@fygo.io>
+Content-Disposition: inline
+In-Reply-To: <20261201091602.3003132-1-fan.chen@easystack.cn>
+X-Lms-Return-Path: <lba+26b12cfa1+e6df25+vger.kernel.org+colyli@fygo.io>
+To: "Chen Fan" <fan.chen@easystack.cn>
+Message-Id: <axLK0XPnO3xndD3v@studio.local>
 Content-Transfer-Encoding: 7bit
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 14:35:12 +0000
+Content-Type: text/plain; charset=UTF-8
 
-sched_ext_dead() leaves p->scx.sched set if the task was punted by
-scx_fail_parent(), which leads to a use-after-free of the parent sched.
+On Tue, Dec 01, 2026 at 05:16:02PM +0800, Chen Fan wrote:
+> We use multiple threads to count dirty sectors in parallel (read-only).
+> bch_sectors_dirty_init() waits for the last dirty-init thread to set
+> state.started to 0.
+> 
+> However, after the last thread sets state.started to 0 but before it calls
+> wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
+> return from wait_event() directly, and free local variable state.
+> The subsequent wake_up(&state->wait) then accesses freed memory, because
+> bch_sectors_dirty_init() has already exited.
+> 
+> Fix this by using a completion to wait for all dirty-init threads, so that
+> no dirty-init thread can still access state after the wait completes.
+> 
+> This issue was triggered in our environment with the following stack:
+> ------------[ cut here ]------------
+> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
+> [30433.718972] Call trace:
+> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+> [30433.729401]  __wake_up_common_lock+0xbc/0x118
+> [30433.735050]  __wake_up+0x20/0x38
+> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+> [30433.746169]  kthread+0xf0/0x108
+> [30433.750583]  ret_from_fork+0x10/0x20
+> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+>       ---[ end trace ]---
+>
 
-Tasks hold no reference on their sched, so p->scx.sched has to be
-cleared before the sched is freed. sched_ext_dead() doesn't do that
-for a task at SCX_TASK_NONE, and scx_punt_task() leaves a live task at
-NONE with p->scx.sched set:
 
-    scx_sub_disable(sub)
-      __scx_init_task(parent) fails
-      scx_fail_parent()
-        scx_punt_task(parent, p)      NONE, p->scx.sched = parent
-    sched_ext_dead(p)
-      list_del_init()                 p is off scx_tasks
-      state is NONE                   p->scx.sched stays
-    scx_root_disable(parent)
-      scx_task_iter_next_locked()     doesn't visit p
-    scx_sched_free_rcu_work()
-      kfree(parent)
-    scx_bpf_select_cpu_and(p)         a new root has a sub-sched
-      scx_error(p->scx.sched)
-
-sched_ext_dead() also reads the state without the rq lock, so it can
-race with scx_rehome_task(), which transiently goes through NONE:
-
-    scx_sub_disable(sub)              sched_ext_dead(p)
-    ====================              =================
-    task_rq_lock(p)
-    scx_rehome_task(parent, p)
-      scx_disable_and_exit_task()
-        state = NONE
-                                      state is NONE, skip
-      p->scx.sched = parent
-
-The fix used here is to drop the skip, so that every dead task is taken
-off its sched and marked SCX_TASK_DEAD. The fast path for SCX_DISABLED
-is from Andrea Righi.
-
-Fixes: 337ec00b1d9c ("sched_ext: Implement cgroup sub-sched enabling and disabling")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of v7.4-rc5.
-
-I had claude reproduce both paths with KASAN.  The punted task hits the bug in
-10 of 10 runs, and the race hits it in 8 of 3,168 tries.  Neither does with this
-patch, and the sched_ext selftests pass.
-
-  BUG: KASAN: slab-use-after-free in scx_vexit+0xe9/0x100
-   scx_vexit+0xe9/0x100
-   __scx_exit+0x9f/0xd0
-   scx_bpf_select_cpu_and+0x23e/0x2b0
-   bpf_prog_test_run_syscall+0x46a/0xa40
-  Freed by task 73:
-   kfree+0x212/0x600
-   scx_sched_free_rcu_work+0xa60/0x1020
-
-v1->v2:
-- Skip the rq lock while no BPF scheduler is loaded (Andrea)
-- Describe the race with scx_rehome_task() (Andrea)
-- Update the comments to match
-
-v1: https://lore.kernel.org/all/20261203202815.32456-1-mason@kernel.org/
-
- kernel/sched/ext/ext.c | 37 ++++++++++++++++++++++---------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index efa1d01d03afa..e199bc54d6241 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -1014,8 +1014,9 @@ struct task_struct *scx_task_iter_next_locked(struct scx_task_iter *iter)
- 		 * cgroup_task_dead() removes the dead tasks from cset->tasks
- 		 * after sched_ext_dead() and cgroup iteration may see tasks
- 		 * which already finished sched_ext_dead(). %SCX_TASK_DEAD is
--		 * set by sched_ext_dead() under @p's rq lock. Test it to
--		 * avoid visiting tasks which are already dead from SCX POV.
-+		 * set by sched_ext_dead() under @p's rq lock, or under
-+		 * scx_tasks_lock while disabled. Test it to avoid visiting
-+		 * tasks which are already dead from SCX POV.
- 		 */
- 		if (scx_get_task_state(p) == SCX_TASK_DEAD) {
- 			__scx_task_iter_rq_unlock(iter);
-@@ -4973,6 +4974,9 @@ static bool task_dead_and_done(struct task_struct *p)
+Fixes: b144e45fc576 ("bcache: make bch_sectors_dirty_init() to be multithreaded")
+Cc: <stable@vger.kernel.org> # 5.7+
  
- void sched_ext_dead(struct task_struct *p)
- {
-+	struct rq_flags rf;
-+	struct rq *rq;
-+
- 	/*
- 	 * By the time control reaches here, @p has %TASK_DEAD set, switched out
- 	 * for the last time and then dropped the rq lock - task_dead_and_done()
-@@ -4985,6 +4989,16 @@ void sched_ext_dead(struct task_struct *p)
- 			rhashtable_remove_fast(&scx_tid_hash,
- 					       &p->scx.tid_hash_node,
- 					       scx_tid_hash_params);
-+
-+		/*
-+		 * If disabled, @p is %NONE with no sched and, being off
-+		 * scx_tasks, can't be picked up by a racing root enable. Skip
-+		 * the rq lock.
-+		 */
-+		if (scx_enable_state() == SCX_DISABLED) {
-+			scx_set_task_state(p, SCX_TASK_DEAD);
-+			return;
-+		}
- 	}
- 
- 	/*
-@@ -4992,24 +5006,17 @@ void sched_ext_dead(struct task_struct *p)
- 	 * ENABLED transitions can't race us. Disable ops for @p.
- 	 *
- 	 * %SCX_TASK_DEAD synchronizes against cgroup task iteration - see
--	 * scx_task_iter_next_locked(). NONE tasks need no marking: cgroup
--	 * iteration is only used from sub-sched paths, which require root
--	 * enabled. Root enable transitions every live task to at least READY.
-+	 * scx_task_iter_next_locked().
- 	 *
- 	 * %INIT_BEGIN means ops.init_task() is running for @p. Don't call
- 	 * into ops; transition to %DEAD so the post-init recheck unwinds
- 	 * via scx_sub_init_cancel_task().
- 	 */
--	if (scx_get_task_state(p) != SCX_TASK_NONE) {
--		struct rq_flags rf;
--		struct rq *rq;
--
--		rq = task_rq_lock(p, &rf);
--		if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
--			scx_disable_and_exit_task(scx_task_sched(p), p);
--		scx_set_task_state(p, SCX_TASK_DEAD);
--		task_rq_unlock(rq, p, &rf);
--	}
-+	rq = task_rq_lock(p, &rf);
-+	if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
-+		scx_disable_and_exit_task(scx_task_sched(p), p);
-+	scx_set_task_state(p, SCX_TASK_DEAD);
-+	task_rq_unlock(rq, p, &rf);
- }
- 
- static void reweight_task_scx(struct rq *rq, struct task_struct *p,
+> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+The patch is good for me, I add the Fixes and CC stable in the above commit log.
+
+This patch is added into my for-next. Thanks.
+
+Coly Li
+
+> ---
+>  drivers/md/bcache/writeback.c | 38 +++++++++++++----------------------
+>  drivers/md/bcache/writeback.h | 10 +--------
+>  2 files changed, 15 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+> index 4b237074f453..450685115670 100644
+> --- a/drivers/md/bcache/writeback.c
+> +++ b/drivers/md/bcache/writeback.c
+> @@ -12,6 +12,7 @@
+>  #include "debug.h"
+>  #include "writeback.h"
+>  
+> +#include <linux/completion.h>
+>  #include <linux/delay.h>
+>  #include <linux/kthread.h>
+>  #include <linux/sched/clock.h>
+> @@ -904,8 +905,7 @@ static int bch_root_node_dirty_init(struct cache_set *c,
+>  
+>  static int bch_dirty_init_thread(void *arg)
+>  {
+> -	struct dirty_init_thrd_info *info = arg;
+> -	struct bch_dirty_init_state *state = info->state;
+> +	struct bch_dirty_init_state *state = arg;
+>  	struct cache_set *c = state->c;
+>  	struct btree_iter_stack iter;
+>  	struct bkey *k, *p;
+> @@ -953,12 +953,7 @@ static int bch_dirty_init_thread(void *arg)
+>  	}
+>  
+>  out:
+> -	/* In order to wake up state->wait in time */
+> -	smp_mb__before_atomic();
+> -	if (atomic_dec_and_test(&state->started))
+> -		wake_up(&state->wait);
+> -
+> -	return 0;
+> +	kthread_complete_and_exit(&state->done, 0);
+>  }
+>  
+>  static int bch_btre_dirty_init_thread_nr(void)
+> @@ -975,8 +970,9 @@ static int bch_btre_dirty_init_thread_nr(void)
+>  
+>  void bch_sectors_dirty_init(struct bcache_device *d)
+>  {
+> -	int i;
+> +	int i, launched = 0;
+>  	struct btree *b = NULL;
+> +	struct task_struct *thread;
+>  	struct bkey *k = NULL;
+>  	struct btree_iter_stack iter;
+>  	struct sectors_dirty_init op;
+> @@ -1014,9 +1010,8 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+>  	state.total_threads = bch_btre_dirty_init_thread_nr();
+>  	state.key_idx = 0;
+>  	spin_lock_init(&state.idx_lock);
+> -	atomic_set(&state.started, 0);
+>  	atomic_set(&state.enough, 0);
+> -	init_waitqueue_head(&state.wait);
+> +	init_completion(&state.done);
+>  
+>  	for (i = 0; i < state.total_threads; i++) {
+>  		/* Fetch latest state.enough earlier */
+> @@ -1024,23 +1019,18 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+>  		if (atomic_read(&state.enough))
+>  			break;
+>  
+> -		atomic_inc(&state.started);
+> -		state.infos[i].state = &state;
+> -		state.infos[i].thread =
+> -			kthread_run(bch_dirty_init_thread, &state.infos[i],
+> -				    "bch_dirtcnt[%d]", i);
+> -		if (IS_ERR(state.infos[i].thread)) {
+> +		thread = kthread_run(bch_dirty_init_thread, &state,
+> +				     "bch_dirtcnt[%d]", i);
+> +		if (IS_ERR(thread)) {
+>  			pr_err("fails to run thread bch_dirty_init[%d]\n", i);
+> -			atomic_dec(&state.started);
+> -			for (--i; i >= 0; i--)
+> -				kthread_stop(state.infos[i].thread);
+> -			goto out;
+> +			break;
+>  		}
+> +		launched++;
+>  	}
+>  
+> -out:
+> -	/* Must wait for all threads to stop. */
+> -	wait_event(state.wait, atomic_read(&state.started) == 0);
+> +	/* Wait for all threads to finish accessing state. */
+> +	for (i = 0; i < launched; i++)
+> +		wait_for_completion(&state.done);
+>  	rw_unlock(0, b);
+>  }
+>  
+> diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
+> index 31df716951f6..1ebd7e26ed25 100644
+> --- a/drivers/md/bcache/writeback.h
+> +++ b/drivers/md/bcache/writeback.h
+> @@ -28,22 +28,14 @@
+>   */
+>  #define WRITEBACK_SHARE_SHIFT   14
+>  
+> -struct bch_dirty_init_state;
+> -struct dirty_init_thrd_info {
+> -	struct bch_dirty_init_state	*state;
+> -	struct task_struct		*thread;
+> -};
+> -
+>  struct bch_dirty_init_state {
+>  	struct cache_set		*c;
+>  	struct bcache_device		*d;
+>  	int				total_threads;
+>  	int				key_idx;
+>  	spinlock_t			idx_lock;
+> -	atomic_t			started;
+>  	atomic_t			enough;
+> -	wait_queue_head_t		wait;
+> -	struct dirty_init_thrd_info	infos[BCH_DIRTY_INIT_THRD_MAX];
+> +	struct completion		done;
+>  };
+>  
+>  static inline uint64_t bcache_dev_sectors_dirty(struct bcache_device *d)
+> -- 
+> 2.43.0
