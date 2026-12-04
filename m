@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411515;
-	b=wAldI3a6FOn/EGAUyvz4Aupaqq8WIQuvoGTtZoTh/d9PFCjA0FQPp3Ev7fO14cKNZYGU
-	 kQYm09YmJxlgnPtaZrz4Ih3KbrCqguDAAQdIgBJJEVdsmavUafl3fKwYma+X8hahzJ3nR
-	 f985SdOB04kneYuAwcGjAuP9p7oPh65CfRGlJYAmHsiJMicIy6GxJr81fpE3p8aTHqrZd
-	 LUbgYGc6/Npo8h2ig5CJJ0DJRhEapS+jSbh3nE4cfZ1PDto8OmAO1eav9g616Ny7NPlqi
-	 WSqYB3tTa7y7Povgg6wn4NnT38b+I1wlsIgspzoIMTLk+JKwgJ7bPloZtJ+MTJMrWEw==
+	t=1796411516;
+	b=KkEGy1yLOL3jswad4CeUu0hEjfh0dXLFZu6YTpnYqrS0BxPpvt9weAfquXry2ipqM00I
+	 E/IGWsZNtRxSWUiK7Sh/9ZlV1f+OTL0hxVotdSPF2WGV8GgTd6lsRfCUAF3aoV5Tu5nlz
+	 WESkVsDzfZBA2zRk/5aFGntGhtmp+v2t5HpVKqN3ji7BdkTa0necraHvAw99WFNNUo/4z
+	 OMqIJyQ3xUXl31WKE4HBrgNjk92Tkay7967bzgZ9jPWAYj7MbZw7O1dmRCPY5vpXrF/PX
+	 n0XFzegTMr9beyatexT6yfnkyocgu7faH7s8FiOSlNePLfNRVPHBcDnQPQ2nTdaC7TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KF8oz+FEC5OmZOhc15f62+SSCSQd/AZHvjcBNI//S9s=;
-	b=TIsu4A++ABhBgu7vvxYBz0eRArsrw2X7fSRRbvSNxQRB16NoCZq9quu06O4ZuB1Q+7oU
-	 vamHjYe8JdM1UGCYksT4gLcBR75xjd4EgRg8PyvAafxiwSBLm0/RRwtvRnPY1z5m7Jw6U
-	 5ch5TEfHm2qrz+x+DMcMQos5OOvGSB0AdO12xLyZTDWA2B2xEbZZ6EFWfT0umFa7Ywaht
-	 +0V19OEiH+ZQzBhznt7A5SJbnsk0QXvXXwJlBrrTZSplbGnrrGXjR3KJT/wLbW0sIuTlN
-	 EAd9+eUEuR9NhIVT11O2KGA/G+XchbB/UeamVZqr1ovVuuA4/u3ya7dIqApNRCzk6XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411516;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PXuKZQcqe6OL43LwYrQZVCvv59s6c59+EVpYZd2ribA=;
+	b=DTByk4bUiqbVdG0Cv4JEH4Rp2zgpJZ8mECOJFwZcsMlXUw9BZ24g9/j4lXstSbv9srwW
+	 pykvIQ4W4D7FY+Q59EEiAyo9j9DdBmNt4EkDkaeXgKlawjYG3fvckPsBb6NXh0nJUi+bt
+	 8R4ItVFYCPyKqdmYicdkacBKdfixyoo50YM7tpHauD4lzbSEJxjcYmj62pHm+biA+x0f5
+	 gWwfRNtAEsqTbiFz0lAT1Iwjpf4EuLZnWsRUo6huVJxyRxhhSTndXqp1HE0yNKXVXfTdC
+	 f5NU5cz9auYdI9sUlC9KYIRjhitS4xZ4yxdQzPvbXmbk1EaedMsB8u5mMfgHHhJEDEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=Af+9pJAX;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=iib5klh6eracvaofd3czck4o4q.protonmail2 header.b=iwc3A2eI;
+	arc=none smtp.remote-ip=79.135.106.101
+Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE45606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE45606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6AE606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6AE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=Af+9pJAX
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so9681845e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:11:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1796411513; x=1797016313; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KF8oz+FEC5OmZOhc15f62+SSCSQd/AZHvjcBNI//S9s=;
-        b=Af+9pJAX8qZ+/exQYfOzYWtAe4qxve3ACxdA/uvbUzkrSX44bbbrXpoM+Vp93Hipji
-         T0DsJSVOxPufPzeHGfeDWf3L7e55zLhnrX8BweVUAxOYUgKwEC42nxjhIOT2jOpq+S3t
-         EQzyMzSP78cnq38iJXG+eqRbtIqV3EMyK9D0Nvjs2hsRWvYXrYzcCNEnCU98j4PBWnfL
-         ingpBk97a+PNvY16rFV8qEagwllc86ZvYcSGEWUXriZ92/Ng9CxIjHFmDMQlSnG4PbfO
-         NLQyjjj8Dc+VIvKIKTy/vnvcCC7g2At6hBSMlDhTkdmw+1ar+WCpODf7JVD3+Sxt5iHQ
-         rdSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411513; x=1797016313;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KF8oz+FEC5OmZOhc15f62+SSCSQd/AZHvjcBNI//S9s=;
-        b=BcoOi9vXs7kS6YRRft4/i7QNgNYouOMVItTvSt3JmQHRUrTbtGHjN3ut9epMQNs6V2
-         tTK+osPUCwZiZmv/tXLfeiO52AEm4OSEjnA4MZ/ldfhaZW7OjhISvupAUHPY0Ya2fy+d
-         w3ZLfHmbjosxAgnLzzTLyk/rPvavgWj7MuQL969HDbq05o7IRh2Vc5qQ0Z8bdEaDeRyP
-         3goCH7tOu46b4Znxplrgaf1NsXyoxVP4XGs/To4/cIsiJo1WUgQaXZLpgK2/2qSu5YeG
-         dQxoJevlhMmw6MF4iNcdxgkxIczz40doHjxWSudJ9HELNHzha2kzXJDPQNEikNSIbxas
-         5DwA==
-X-Forwarded-Encrypted: i=1; AL+hErElKVXtZ65gheNhZTp831U5+0t/xnXIiEJntlGczdyNm9yNE3fAdnGdUibnpynodCRNL5DoTDnMtyMEkqU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2HUrxl0irq1QuQ5cJR763B+Gk0+n9CyP/Wuld1FEq+yutVQ1v
-	1WurBzcDRGL2TTBEl1qzSdDEqty994Y+wq33DYzkTvCpLmfgWzNkL90=
-X-Gm-Gg: AZFdTZfNEblfm4zrVV0vIqomWzpGujAYl+nKGY5RKeE9rqH7ysRzLWe6uRgTvOwX+Wo
-	ZWK84uveZGBlOPQiuR13KD6epFf6KacVAgPFFH45svpjSyNcC40S7ynIGj1ar9pGcAY0PQukyFO
-	lcae1oNvaZQU499gBQ1WNKDpQSFd5GMOwBcnk0AGXzNb9SWUf6ELP63n+dLX0EQwQfNaL7/NklA
-	A8/Z1GAzGySaMy2IeRpnL/6gKvbpQNeYD0f3mIyFTVj7KJLYq3NztoZg89FGKMlKF6geB/+v1cl
-	af2Mug/Ti72r1kwg0C7AdtRuQ5LWRQoHsxPSjE1TFqrJKt1LsPRMegdssrkzuHQPZZHlVtpO/dK
-	ALfs8Sl50HnLaMaQymyR+k8SCLQKf3swWucbIRImJCFigHf9L0UF0ByqEvKJ7XistgsuOI9RmKo
-	JnqTOBfXvdb2xCKpcM39SsDojfZh92WFkyWeulDEScYE758xybI03TNMnBhi32WCBA4ZAKXuacF
-	5LumVw1oJs/2NUVipqqGa8+CCs7t87+oP5csOO513gLWCEdhZ9MTwJbSWCihMFwPWzXiO5NXh2s
-	L8/j3AgYPv83hZAqtTT2IOdkcvJQ2R/q5E/fhyjrCGR1UWOTkuHHudhAsrHyKycJ2cB0lhbvp56
-	Xj7pN
-X-Received: by 2002:a05:600c:6219:b0:4bb:d58e:eaa8 with SMTP id 5b1f17b1804b1-4bbeb6fced4mr57528045e9.1.1796411512881;
-        Fri, 04 Dec 2026 11:11:52 -0800 (PST)
-Received: from [192.168.1.3] (p5b0571f3.dip0.t-ipconnect.de. [91.5.113.243])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm184488715e9.3.2026.12.04.11.11.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 11:11:52 -0800 (PST)
-Message-ID: <b74874e2-55a0-45a7-8e8d-9c3452c58068@googlemail.com>
-Date: Fri, 4 Dec 2026 20:11:51 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=iib5klh6eracvaofd3czck4o4q.protonmail2 header.b=iwc3A2eI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=iib5klh6eracvaofd3czck4o4q.protonmail2; t=1796411513;
+	x=1796670713; bh=PXuKZQcqe6OL43LwYrQZVCvv59s6c59+EVpYZd2ribA=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=iwc3A2eI39AaOlkU31uYGCobmVePzKjyNOUvAsoGrfwF7ex049DXv8OwWnwoZZrb6
+	 yhH1jN1krhqBxaqvaYVnF0TPLBNtMGprZWP1l50pBvTPnGA4PPQbJ7DlqsA//VmfqJ
+	 6FBQ+i4oQkzPGPPwDWy+gEIVo6Sz1Pfa4kj0mV1bAnQOyOooYwh3OiAIluFxseoj8J
+	 khKtbVLx4oVEwTGZ9GqkU16lqyR0shdqPBnWDx3b+dKge6gkqmuQ6MKSsJlEJ+rbjt
+	 qHkfDIcDm/tIXZotnpImG9JbFvqLzq1r/R2aYSy6rvmLXMx14Pa5KpExzOORNVVKDa
+	 +5rOsjE1MWDrw==
+Date: Fri, 04 Dec 2026 19:11:48 +0000
+To: Hungyu Lin <dennylin0707@gmail.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: almaz.alexandrovich@paragon-software.com, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, =?utf-8?Q?Cl=C3=A9ment_Smagghe?= <cle.smagghe@gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: disable the 'ads' mount option by default
+Message-ID: <179641150476.219543.4596807937867937768.b4-reply@b4>
+In-Reply-To: <CAGEkeHcXi5aHbn-YD45mRbej3uzfu9x_QOHidQDz83kV9P00Bg@mail.gmail.com>
+References: <20261115103845.56074-1-dennylin0707@gmail.com> <CAGEkeHcXi5aHbn-YD45mRbej3uzfu9x_QOHidQDz83kV9P00Bg@mail.gmail.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 4aa282cb9ece8cf791c01aa219ed676408af5872
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,43 +64,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.18 000/703] 6.18.67-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261204100627.522266145@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Am 04.12.2026 um 10:58 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.18.67 release.
-> There are 703 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+The same problem hit a pacman package cache on an ntfs3 volume here,
+on 7.3.6.  The cache held 172 package files with an epoch in the name,
+such as name-1:1.6.11-2-x86_64.pkg.tar.zst, written by earlier kernels.
+With ads on by default, readdir lists all 172 of them, but stat, open
+and unlink of each one fail with ENOENT.  ntfs_nls_to_utf16() splits
+the name at the ':', so the lookup asks for a file "name-1" with a
+stream named after the rest, and there is no such file.
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+As a result, rm -rf fails with "Directory not empty", "pacman -Scc"
+cannot finish, and pacman cannot store new packages with an epoch in
+that directory.  Remounting with ads=3D0 made all 172 files reachable
+again.
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+So the default breaks any volume that already holds names with ':',
+and making ads opt-in, as this patch does, fixes that.
 
-
-Beste Grüße,
-Peter Schneider
-
--- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
-
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
