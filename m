@@ -1,59 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357033;
-	b=bXCM4/+Cls9q331a1XJf20ndTJm8VTeHbF2H1YoCE2iUiHadhGWbRM/PEAFVoyGb9Em+
-	 Zqp1D/agq9YUbN+Z9AHiKot3lsK9Rv8KdjLGYKvz4wqmNqlO1qgIvhwfBZ003SECweYXq
-	 QwlI5EKxznv7Ys34BFqv7ycm42+oqNPLP0Ia5DAcUOrJE6gjNMquAFLjM1mpdTAk88M2a
-	 V3wMAMBAvHioSNkjnpxE7psFnAazBELZYWVDgF34HpPm7HvfxkWjj/e+JhvsXe6mJtyTD
-	 R99ZlXPcAjCEz4tog0fWO30phoOpmrHOT3ZbVguLW42+Z2HP2bho52Vo5lrUcrLQaoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357033;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=0BUuBzPGjvGOWwILGwtjmfaljIMqUzN8m2KvjiKP5RQ=;
-	b=s9M3gLHYRnNJsUYStPoLRCJ8mbJws2nvLCvfbJ6NDi55rTflvrY6hFXUegjUeT7/0scV
-	 +SWZ7c811vFVa5LW/NYeV70wccb7OGPRsx9v4gTElyyPlC9wRwbZWAEQaebkPaw3bIzDe
-	 I4vT+lhJ3OyrkP8W2rmWzsdm9aoGP2yUfESOJfq+zEPJqHSWcoEui7lZOEVzfDiXkLitU
-	 ymwb0yT1lq78BV5q7LJ7i/CeajOfOA0KoDsa89w5i7zV0DI7uJoEj184nSD4AbsprgcLW
-	 HC2nMANMPWWKg02y9njeLGxqwqLhfr4V7u0RhQhfB/x+KK2dTfKwu8CTSxxhA36AQCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kxUcPEVO;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B468606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B468606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796357205;
+	b=diERA17YIupJW72oNMkJMb454DCXeR+z4+i1U23m5YCQef8+gLO2T3zw3hmS0qLbfJLf
+	 y9kSbWFEIDnVEPxAyb2u6IShqanowxPEFT96I4v71AHv36ADwZbPsj0iKJ58eS5aN2PDB
+	 b+eNX38iX1lQHYVb4DS5wxv4GJeS1vuUbZgJKLAqFXE3SVpPxcmBzY6WaYNPDrPdW+nj0
+	 G+vtXTAWnM2pQaGPXgE3llwguh2MVYIi3Xqns03BXHj+OfYH1SbLD5Wi8xI8DVgLseeSy
+	 yBzrMlROFjTSlef9SsKzwJH7lbnrCaoX2/ZvGY2dNDUwCPJ5DYnpvYd2OahFBEHM4Rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357205;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HzHx8rMKSn6XpwP9KDNzuoHzn/eYQWjPVsSwHm1uqCc=;
+	b=vJlhyvdWv7T3R9mJdmU85cqqYEbL7oTac9v/o+9vWz1gw5m8uK5xng/IM+bkJCqr8DVx
+	 S1hlVTkgxGBkoo5S6doei53bRI80kJCWTMePZCSieWtvdXkCFfqOMeSr17bjcSrkywA8r
+	 vZZjRmtcVWf+RJVAmI8IykRxJNe59JbDvFiMYKe1auZmx7jwkPWK0VqyWZeAsnB11Ka6E
+	 K+ad20/ReHBEJqS+VBFbKoZkd5mwMIh1My3PSq+hQ50BZx0kVb3cDUb296kfam9rOCNcI
+	 kZMhDAwefA1zNMZSpMHBliJTbj4vV2zZD8HimSO21LfwdL8mlgMA8t44/th4oYk/4Zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NULkXZ7w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010053.outbound.protection.outlook.com [52.101.56.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C833606A32D;
+	Fri,  4 Dec 2026 04:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C833606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kxUcPEVO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=0BUuBzPGjv
-	GOWwILGwtjmfaljIMqUzN8m2KvjiKP5RQ=; b=kxUcPEVOyO9EFOaBBDxoUU/jrk
-	Jr2Xe4m6zPB4rwe100tt6IlRsC6InYb69R1gSsnTXUiaidJRT+71NdHayZiBgwt6
-	1uNJ+IPnLcYgihcV4m7bQnJW3tgCIm45PL6HHcGFtzwGsf4hRYzcWplVrBviQANB
-	PlAwHqvsf07Sngd38=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.180.187])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSqVOxJrfhwnAQ--.1565S2;
-	Fri, 04 Dec 2026 12:03:33 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] drm/panel: skip enable after a failed prepare
-Date: Fri,  4 Dec 2026 12:03:32 +0800
-Message-ID: <20261204040332.175830-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NULkXZ7w
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JUcEJ2fXmFDWVvnfqszpv0nwo2tP45u31LhyukaCmwL7VMeTdKF+h82UidTi4QXQcAX/yJFizeQoWNbr20VF/+g6RPAMLEKHiYYhanBKntOxd9+pdQ275h4aZrBmSTkmg7eOF0PhgWpsk7ONKb50aHgXRyT+H9mbShcVQiv4j3i/AH5HwDgYsQyHVMBgE9yvdteWTIfObG2Nl3tW663FJWNmABxosLDuuZ+/vtz6uUSpOWNTbfKt67c/cAdp9g2Suhch0ebCvll1DTkugW3jd4IpgEZ+PCKU5Lrhpd5OngvXxVzWiT/zI7P4vuIql1CBiVI0/PFGuZNhl/FTj0+Hbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HzHx8rMKSn6XpwP9KDNzuoHzn/eYQWjPVsSwHm1uqCc=;
+ b=swzZdQ7K3MrbaD4yuEfIuax88BCgKM1TM0N2c51+MiB8GJasSxVEtEv0i/kIccyldLdY06MH894aKRJi3Ffr3vYU5TxLXtWF31TIeVuGfwP+KinxUh5VyYb6xCw5BrnoySyFbjaY6Nm74Y7ay+dnGaxURvQIUOPuHl0gogL/dj6bSsHEXBIS52Zv57VE56icJe3enP7j2/+GepRwb05X8Yi1QK5qOnNDuqRW352Z0Mq6mi9mYzSGFOML3Z7a06U4umVuV3GtLwXE1VE+3D7JRYxaKboymxl0fvhk16+N5cIK3Mm7wZpXzj5dDs4oN0H+Y2KQFpAyivRGPn8Y5zNkPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HzHx8rMKSn6XpwP9KDNzuoHzn/eYQWjPVsSwHm1uqCc=;
+ b=NULkXZ7wdltJJLjPGtrWhQfBfgXdprpnxQXJgYNJywRC7cc6y8aLZdH5en9AsoUmZBdZx4j+4Gg//z6iOtNGgIizOWRC/Wp+M8LhcyJxE+oBA8EILpWlnGJ2sGow/lVa1YWfRpqvUJEfirv0XTxs401jZGC2dct2V84m9YKjFKBznX9ZD8zxWCXNWt477L1Kv0nRepimE2dQRv7b2PEE8glSZJxjCbwQVqXECvLrTUUA0lJ/dn1/lLPOGaejlVAZ8yZR0yjZJE7JPSkVW/38RpN5P7lBasWLuDghzbvYCifbU0bdZdo1XKahxHCoZZXRz5N0wFSmE1LmUYj3OjPJUw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by SA1PR12MB6893.namprd12.prod.outlook.com
+ (2603:10b6:806:24c::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 04:06:41 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 04:06:41 +0000
+From: Alistair Popple <apopple@nvidia.com>
+Date: Fri, 04 Dec 2026 15:06:13 +1100
+Subject: [PATCH 1/2] gpu: nova-core: gsp: Add compute properties to
+ GspStaticInfo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-nova_gpu_static_info_v2-v1-1-162bc6bf0a4a@nvidia.com>
+References: <20261204-nova_gpu_static_info_v2-v1-0-162bc6bf0a4a@nvidia.com>
+In-Reply-To: <20261204-nova_gpu_static_info_v2-v1-0-162bc6bf0a4a@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>
+Cc: John Hubbard <jhubbard@nvidia.com>, nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, Alistair Popple <apopple@nvidia.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796357190; l=5479;
+ i=apopple@nvidia.com; s=20261105; h=from:subject:message-id;
+ bh=7wOV/YSg1hwAZN+5zXF/iBIQHBmF1ImodvAPg+hCVkI=;
+ b=djDA2ZYO15RmL0z9odvDwdstBpaz3fLKatwFrrXaT1RKeP8mOqkOsDi9WHoVqKxDr+z88ENLN
+ VgVM5YYtgEhDMqJskm2szBdNbCSKkUBToWeUKn0yQRAcn440wA8WjYu
+X-Developer-Key: i=apopple@nvidia.com; a=ed25519;
+ pk=WdWPT9rAq3YNfXldbGv1NSGVLGxzQGFGJvRUiShhNqs=
+X-ClientProxiedBy: SY5P282CA0108.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:20b::14) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,181 +107,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgD3ZSqVOxJrfhwnAQ--.1565S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3AF17ZF47GFyxXF4fJrW3trb_yoW7GrWxpF
-	ZxJryayrWrXr1Skw12yF4DA3W5tws7KF1xtF95G3W5Zw13AFnFk3ykG397ZFWfJr18AF45
-	tr13XFn3Ww4DurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
-	c2xSY4AK67AK6r45MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
-	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
-	tVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
-	CY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
-	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IU5pMNUUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA0sM
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|SA1PR12MB6893:EE_
+X-MS-Office365-Filtering-Correlation-Id: 151c97ff-9882-4b9e-9e46-08df51bc0042
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|56012099006|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	xAaBBHsk2kiAoyrl0vfiIyDQk5JOp+PYQdqZyfex3L5W4xJjI9WkmVJhStQJoZ8CG8qwZUL7xhZHFcf/2Fsppm5SAYOQHTkERUHmabZXM8Kzeh7C1L8ZaFL0ylr5tUf0Sulps0VkTuYsSxxrRWUerLc/PTuSESGweJeSdNEJbd0TOfcm+zvgeCuMLycWasx2kQ9LA/o1ndrPBD4BFrDjv0S8ghpaZGu62BjtbK5aWncmog2HUbQyM0Cw3PxpUhExN2M+ZPVzrTGwN0DwxU4uww40b9bf3zOzA4GlO+LqH7ujBZHb4TxxwgCQCtNTCLklA/bh0P4SCFR1Ilgpq04bjAz82q/3OB43B6EdPRCxuH1avf0/ACmjwkDNxTfnYYHwKPgljLMVFWr/EXpsrY758qG4JO+WJJso5UonAo8iR8axV5vnQqrYJYJJVYEMmgXs5DXU9upgsDqrp6EYXjfoTcLdkQGCxRfkNR3uUyXi0ULDCDH2L1Qk8AmbeHyTx6juf2cUmF4rqX4shKSBTdLHcyqVQAbz061MWyFlS35daMN31Xvbpy384fP70/433YJHycGVg0WYABnWdpVaP1al7ZVusIIXV/LCl2lSBzoIKgV+1lRzLVwy89LRqlUdXvsQ9/BsYFrD99JJJehDkLc4oCtd04rk3pfp8FndH0x/+Gg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dVg0VTdBR1pEMEdQTmdDejRZUG5nN1BwTVViNmQ1UlhpekE0aUpTZHQ5UHRM?=
+ =?utf-8?B?bnZQRXM3OEF1QkhGMTlIaHlZcFZ4cGE4U2ZRUnhsL0NpVDJZYzdaeEpMNEdh?=
+ =?utf-8?B?eVo4WVJtR25iR05TaWxvUGxJN1BBaHgxZVorTHJHYVpYVXRISnBoaGcyTGNG?=
+ =?utf-8?B?cWlkNkNudXpBTk1NZC8yOHJ5K2ZSZEVQK0tVWmRvOXlCWW9Hbjh2QWVqbmFz?=
+ =?utf-8?B?NEpiVjdRSGtFNFdFWG5raS9ZNytnZUNmVVZmcnQxTXB5SXZwaGRwWjFsc1Np?=
+ =?utf-8?B?ZXU3dnVhZVR4NndTRkVRZWlMdit0Qmp0NHFkUkRmUkIwNlIvc2NPTVlGdjhY?=
+ =?utf-8?B?aXlqanh2U3ZuaUFRdURsdjNOZVZtcUg0VHg4MkNGMHN5SnRBa2wyYXJWQkUr?=
+ =?utf-8?B?TDRoSEMyZjdIUUJmZmtXQzY1RElVZHNnWjcvdWNBNjFIWUVTWURGVVFtd1Nn?=
+ =?utf-8?B?TzdvS0V2Qm9pb2poTjJ3YmlKZG1nTVIzVnVUSnBGQkdoMzQ3QW9HYmdVZTZG?=
+ =?utf-8?B?TEZ6WFI0cnRSVHFJNHFEdEFhVkNsZ2NkN2tpUEdDQzJQM1VXeUN0TDEraGZJ?=
+ =?utf-8?B?ckRtK2xaUlpZaUh6cnFHVUVIek5YaWM3dHluekpybEpPR1BOY3pZc0U4RzFF?=
+ =?utf-8?B?TlhGeHVzRk1IQ3ZMODkxMmdYdHRVcTR1TTZjbkdWMmdjWGNUSVJCSVN6V2kr?=
+ =?utf-8?B?ZnlDZzB0MDJId0pXZGtnMVNoNG5lUktteDRKV29PUVhtdzlzaFVhcG5ZVnRv?=
+ =?utf-8?B?MmJxT0tOOEZZb202bnB1ZGZjUE1qQ3lDRGs4aHp4cE5xNUVlc01EcWFXOGlI?=
+ =?utf-8?B?cU1kTUtaTGthRjF1MnVYVlVqZTlPT0pBdkU0YitsQm5qTUgxM1NYOW9PN0V0?=
+ =?utf-8?B?WG5uRnVDRHVrUHd2cnhTRjlmZC9sMnREVHlxa0FKeVk0aFBzajUveTVaanp0?=
+ =?utf-8?B?dEFyYzJma2t5L29TZWM3YXJlS3RRcUlRdWV4UjluWHdHSXFsNzRlNlpVTjda?=
+ =?utf-8?B?MktQZlMreUw5SHg3WjJhT2J6RXBuOVlSMmEzZm9KQ2dKR3VZcC8relBRejN1?=
+ =?utf-8?B?MUFJdHdxK054ZndYa0FwQm5aVFlyWHFiUmxvUFdZYTl3V0VFVGF1d05uTmlq?=
+ =?utf-8?B?b0xrTkxScnBKRnF6Z1V2TXcvUDZLN2o2RXBrRk5xV0pQTzM2Wm9CZzdTd3JT?=
+ =?utf-8?B?SlhtZUdoYjdpc0N6Tm9JY0IrdnFueDJFRDBXY2JDSm9QY2U3NEk3SUlid2tO?=
+ =?utf-8?B?TG5JWkZyUDBOSGY5anZUajJDcGwwRHRGYUJhUGtsa1BLOXMzS0xCdlRFZ1hM?=
+ =?utf-8?B?cVRwM2tsZmFoSW1ZTUpmVmtyc3VaMmxsUkJySHF4WFRxNXUwK2MrcUw5UTN6?=
+ =?utf-8?B?UjkrYUhkbjVCMWtiYW96VElBWDFyek8vRUE5aldGVUF3OS9sK2hSUHREbTAr?=
+ =?utf-8?B?UWF3YzBjZXRmd1N1YXBjUXRneXZrSTNITVc1Tm5aUGNGZ04zblBrVXBYYXhq?=
+ =?utf-8?B?VURFZm9INkdhNUlweUJudTVNQTZKeGd6eHlIcjFiSGw1L3FHeXdLaUIyY3hW?=
+ =?utf-8?B?ZmpiWURSWTJlY0dDb3dyN3VENklia1MzeERnKzBqeEFNTjlRVytZR2RYN3R3?=
+ =?utf-8?B?eG9YU3lubzhEL3RUOXU5Um9qQWJrZlpCdHpMR3NKTCtiU25xK1A1OEVwd2lq?=
+ =?utf-8?B?bkluL0lwV1lWVDRrY2lRUWs5VTFpMGRabTNUNjBJUzhYZCtXZms4dC9WaUtE?=
+ =?utf-8?B?V0lZS2dZWUhKeS9MMzVNUzBZTHF3Y0l0OXpMQ3NiZlNXWkJQN1hVc3FaeEk2?=
+ =?utf-8?B?M0dJR3dHQXQvcllIYnBxUEtaSUdWdjkvQk01TzhBYjk5N0FPSHkxSEN6YzIw?=
+ =?utf-8?B?MXlSeWlYL1BRTXlQVThPMEZGckJPZW4wY0NDNTBZSTJEamV4QkRxQnphRnMr?=
+ =?utf-8?B?WlArUkM3KzBRL0pmMVdDUmZDSWZrY2hObldtdy9UNEdyaHFvN0pyQk1TbmtZ?=
+ =?utf-8?B?Y2VSYWNFYVdmVVZGL3lzZVU5ZTlMcmx5cVNVdDBrMnl4QnZUTFlaaStPRVFr?=
+ =?utf-8?B?VFBPYktpdW5RU3NLdmpTaVQvOUR5bTB3NnlIUktydEthNHJlVnNHOGlkRmlN?=
+ =?utf-8?B?ekd2Umg1NVBPODVXY3NnSnI1UUNZS2FLRVByUTdEZEIvT3kwUXAwUHdXdUJX?=
+ =?utf-8?B?MmR3T3hOZ0FMZndIcFNzZ2VlK3hZRWJYeHFlN0o5K1FacG1qZk1wT1dMVm45?=
+ =?utf-8?B?WGRJb1lHVmNEVGZaY3ljTnQ0enN2ckw3MFppak5VbUIzempXc1R3Y2hxaFMw?=
+ =?utf-8?B?RERWY0ZFN0Z6MTFOZ2RCVFFXUjZIOGEwU0R5ck9iSGdDQVBJVTYzQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 151c97ff-9882-4b9e-9e46-08df51bc0042
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:06:41.2212
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Mc+rWLrh6AzwBoY8aPMXzrBnxR+6QQqDWWzuaTFVkfPpFD5moOljV7b8qhu37NQ2COshtLaF9qlJswmvX+6anQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6893
 
-drm_panel_prepare() cannot report a failure to its caller, so a panel
-whose prepare callback failed is left unprepared while the bridge enable
-chain still calls drm_panel_enable(). enable() cannot rely on the
-prepared flag for this, as some drivers call it without preparing first
-(sti_dvo_pre_enable()), so record the failure separately.
+GspStaticInfo holds the static GPU configuration which GSP returns in
+reply to GSP_INIT, such as the GPU names, the GID and the FB regions.
 
-Set prepare_failed when the callback fails and skip the enable callback,
-its backlight and the followers while it is set. unprepare() clears it,
-as none of them ran, and disable() only uses it to stay quiet about
-disabling a panel that was never enabled: a panel that was enabled before
-the failed prepare is still disabled.
+GSP reports these as keys of the GMCAPI static config, so add them
+to the GSP_INIT response schema and to GspStaticInfo. A subsequent patch
+allows nova-drm to report them to userspace.
 
-All reads and writes of prepared, enabled and the flag happen with
-follower_lock held, which all four helpers now take before looking at
-the panel state. This keeps a concurrent prepare() from leaving the
-panel both prepared and marked as failed, which would make unprepare()
-skip the whole unprepare chain and leak the prepared state.
+None of the keys are required. Firmware which predates a key does not
+send it, in which case the value decodes as None. GSP also reports zero
+for a clock it cannot determine, so zero means unknown for all of these.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Signed-off-by: Alistair Popple <apopple@nvidia.com>
 ---
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
----
- drivers/gpu/drm/drm_panel.c | 49 +++++++++++++++++++++++++++----------
- include/drm/drm_panel.h     |  8 ++++++
- 2 files changed, 44 insertions(+), 13 deletions(-)
+ drivers/gpu/nova-core/gsp/commands.rs     | 14 +++++++++++
+ drivers/gpu/nova-core/gsp/commands/gmc.rs |  5 ++++
+ drivers/gpu/nova-core/gsp/fw/commands.rs  | 42 +++++++++++++++++++++++++++++++
+ 3 files changed, 61 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-index 26d937856..1e1d9e5ed 100644
---- a/drivers/gpu/drm/drm_panel.c
-+++ b/drivers/gpu/drm/drm_panel.c
-@@ -581,17 +581,20 @@ void drm_panel_prepare(struct drm_panel *panel)
- 	if (!panel)
- 		return;
+diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-core/gsp/commands.rs
+index 985cfc2a958e..e7281fb8997e 100644
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -23,6 +23,20 @@ pub struct GspStaticInfo {
+     pub(crate) usable_fb_regions: KVec<Range<u64>>,
+     /// Exclusive end of the FB physical address space.
+     pub(crate) total_fb_end: u64,
++    /// Number of streaming multiprocessors (SMs), or `None` if GSP does not report it.
++    pub sm_count: Option<u32>,
++    /// Width of the FB memory bus in bits, or `None` if GSP does not report it.
++    pub fb_bus_width: Option<u32>,
++    /// Size of the GPU L2 cache in bytes, or `None` if GSP does not report it.
++    pub l2_cache_size: Option<u32>,
++    /// Maximum frequency of the graphics clock in Hz, or `None` if GSP does not report it.
++    ///
++    /// GSP reports zero if it cannot determine the frequency.
++    pub max_gpc_clk_hz: Option<u64>,
++    /// Maximum frequency of the memory clock in Hz, or `None` if GSP does not report it.
++    ///
++    /// GSP reports zero if it cannot determine the frequency.
++    pub max_mem_clk_hz: Option<u64>,
+ }
  
-+	mutex_lock(&panel->follower_lock);
+ /// Error type for [`GspStaticInfo::gpu_name`].
+diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+index a6cc5759c2a2..0b19acbdbed7 100644
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -190,6 +190,11 @@ fn read(payload: &mut SBufferIter<core::array::IntoIter<&[u8], 2>>) -> Result<Se
+             bar1_pde_base: reply.bar1_pde_base(),
+             usable_fb_regions,
+             total_fb_end: reply.total_fb_end().ok_or(EINVAL)?,
++            sm_count: reply.sm_count(),
++            fb_bus_width: reply.fb_bus_width(),
++            l2_cache_size: reply.l2_cache_size(),
++            max_gpc_clk_hz: reply.max_gpc_clk_hz(),
++            max_mem_clk_hz: reply.max_mem_clk_hz(),
+         })
+     }
+ }
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 9083175ee6e5..48a327082358 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -26,6 +26,7 @@
+             Encodable,
+             Encoder,
+             Key,
++            Optional,
+             Required,
+             TruncatingArray, //
+         },
+@@ -334,6 +335,11 @@ pub(crate) struct GspInitResponseSchema => GspInitResponse {
+         fb_regions: Accumulated<FbRegionSchema>,
+         bar1_pde_base: Required<Key<u64, 0x1020>>,
+         vmmu_segment_size: Key<u64, 0x1050>,
++        sm_count: Optional<Key<u32, 0x0400>>,
++        fb_bus_width: Optional<Key<u32, 0x0401>>,
++        l2_cache_size: Optional<Key<u32, 0x0402>>,
++        max_gpc_clk_hz: Optional<Key<u64, 0x1060>>,
++        max_mem_clk_hz: Optional<Key<u64, 0x1061>>,
+     }
+ }
+ 
+@@ -345,6 +351,11 @@ pub(crate) struct GspInitResponse {
+     fb_regions: KVVec<FbRegion>,
+     bar1_pde_base: u64,
+     vmmu_segment_size: u64,
++    sm_count: Option<u32>,
++    fb_bus_width: Option<u32>,
++    l2_cache_size: Option<u32>,
++    max_gpc_clk_hz: Option<u64>,
++    max_mem_clk_hz: Option<u64>,
+ }
+ 
+ impl GspInitResponse {
+@@ -402,6 +413,37 @@ pub(crate) fn total_fb_end(&self) -> Option<u64> {
+     pub(crate) fn bar1_pde_base(&self) -> u64 {
+         self.bar1_pde_base
+     }
 +
- 	if (panel->prepared) {
- 		dev_warn(panel->dev, "Skipping prepare of already prepared panel\n");
--		return;
-+		goto exit;
- 	}
- 
--	mutex_lock(&panel->follower_lock);
--
-+	panel->prepare_failed = false;
- 	if (panel->funcs && panel->funcs->prepare) {
- 		ret = panel->funcs->prepare(panel);
--		if (ret < 0)
-+		if (ret < 0) {
-+			panel->prepare_failed = true;
- 			goto exit;
-+		}
- 	}
- 	panel->prepared = true;
- 
-@@ -627,6 +630,18 @@ void drm_panel_unprepare(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	mutex_lock(&panel->follower_lock);
++    /// Returns the number of streaming multiprocessors (SMs), or `None` if GSP did not send it.
++    pub(crate) fn sm_count(&self) -> Option<u32> {
++        self.sm_count
++    }
 +
-+	/*
-+	 * A failed prepare() returned before the panel callbacks and the
-+	 * followers ran, so there is nothing to undo here. Drop the failure
-+	 * so that the check below does not report it as a driver bug.
-+	 */
-+	if (panel->prepare_failed) {
-+		panel->prepare_failed = false;
-+		goto exit;
-+	}
++    /// Returns the width of the FB memory bus in bits, or `None` if GSP did not send it.
++    pub(crate) fn fb_bus_width(&self) -> Option<u32> {
++        self.fb_bus_width
++    }
 +
- 	/*
- 	 * If you are seeing the warning below it likely means one of two things:
- 	 * - Your panel driver incorrectly calls drm_panel_unprepare() in its
-@@ -638,11 +653,9 @@ void drm_panel_unprepare(struct drm_panel *panel)
- 	 */
- 	if (!panel->prepared) {
- 		dev_warn(panel->dev, "Skipping unprepare of already unprepared panel\n");
--		return;
-+		goto exit;
- 	}
- 
--	mutex_lock(&panel->follower_lock);
--
- 	list_for_each_entry(follower, &panel->followers, list) {
- 		if (!follower->funcs->panel_unpreparing)
- 			continue;
-@@ -683,12 +696,17 @@ void drm_panel_enable(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	mutex_lock(&panel->follower_lock);
++    /// Returns the size of the GPU L2 cache in bytes, or `None` if GSP did not send it.
++    pub(crate) fn l2_cache_size(&self) -> Option<u32> {
++        self.l2_cache_size
++    }
 +
- 	if (panel->enabled) {
- 		dev_warn(panel->dev, "Skipping enable of already enabled panel\n");
--		return;
-+		goto exit;
- 	}
- 
--	mutex_lock(&panel->follower_lock);
-+	if (panel->prepare_failed) {
-+		dev_warn(panel->dev, "Skipping enable of panel that failed to prepare\n");
-+		goto exit;
-+	}
- 
- 	if (panel->funcs && panel->funcs->enable) {
- 		ret = panel->funcs->enable(panel);
-@@ -733,6 +751,8 @@ void drm_panel_disable(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	mutex_lock(&panel->follower_lock);
++    /// Returns the maximum frequency of the graphics clock in Hz, or `None` if GSP did not
++    /// send it.
++    ///
++    /// GSP sends zero if it could not determine the frequency.
++    pub(crate) fn max_gpc_clk_hz(&self) -> Option<u64> {
++        self.max_gpc_clk_hz
++    }
 +
- 	/*
- 	 * If you are seeing the warning below it likely means one of two things:
- 	 * - Your panel driver incorrectly calls drm_panel_disable() in its
-@@ -743,12 +763,15 @@ void drm_panel_disable(struct drm_panel *panel)
- 	 *   figure out how to reverse the order of the shutdown() callbacks.
- 	 */
- 	if (!panel->enabled) {
--		dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
--		return;
-+		/*
-+		 * A failed prepare() is an expected reason for getting here,
-+		 * so only the warning is dropped.
-+		 */
-+		if (!panel->prepare_failed)
-+			dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
-+		goto exit;
- 	}
++    /// Returns the maximum frequency of the memory clock in Hz, or `None` if GSP did not send
++    /// it.
++    ///
++    /// GSP sends zero if it could not determine the frequency.
++    pub(crate) fn max_mem_clk_hz(&self) -> Option<u64> {
++        self.max_mem_clk_hz
++    }
+ }
  
--	mutex_lock(&panel->follower_lock);
--
- 	list_for_each_entry(follower, &panel->followers, list) {
- 		if (!follower->funcs->panel_disabling)
- 			continue;
-diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-index d9059a960..f21845257 100644
---- a/include/drm/drm_panel.h
-+++ b/include/drm/drm_panel.h
-@@ -280,6 +280,14 @@ struct drm_panel {
- 	 * If true then the panel has been enabled.
- 	 */
- 	bool enabled;
-+
-+	/**
-+	 * @prepare_failed:
-+	 *
-+	 * Set when the panel's prepare() callback failed. enable() is skipped
-+	 * while it is set. A later prepare() or unprepare() clears it.
-+	 */
-+	bool prepare_failed;
- };
- 
- void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
+ nvkv_decode! {
+
 -- 
-2.53.0
+2.54.0
 
