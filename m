@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796392400;
-	b=w2M/hSZedAAHNqrTlZyJ8Q5ZhUDMvLlXjgfi6jQjH18AZKWQEPiAD3StXRsk62uzwBx0
-	 Sj987VAfcH09dElz/pVPCfqnzbO0ihu6lijYqNaFIT2Yw9cb6+Gv2gJj5G18KILRThl1r
-	 zn6Tk5LXt+HAbu/fGLwN99/powI2t/HzunBPLo9vVaLrK6taC3JUAtHOQMYqNvvDDT56/
-	 90ekwAg5MhcNbF0bewIRZ6fBiEUej70yUELKY360++KDoHbCfTCnVM0j1d5nsl+02L0pr
-	 Tv8433AaE/cY2GYb6xmM+8JCCMQO0MV8JI10S48VI4+wt68c5lLk6BooPXWH6f2OtuA==
+	t=1796392401;
+	b=G3BKKDv3Nuur2Ntcmm/gFdZFPMvAsKRmFM06Sj41Vtm8GQc6rzoZiTyKCMkWzzct4YyU
+	 j+9JJKP1+CTsv8QrC0lZFprkdrfzwhbr/+vkSScQSAuf78J3CP2+NmPfpgKIVrkSLsaAE
+	 Ac0tV1pTanljQWnb6nvp8kXEVrGrhYeM/TL7U0i0SHUKNptQD86wu6iRu7ZGxS9oI1ada
+	 GeP0h2w+o4flDLmO4flUCNnIJ2PlXoThKCIPHU35aXx3tTEIEY1u5hDPonqFBpcLAqQho
+	 oSYT5/rCQLc7enlevpFvPmn5JdqhvW5Hq0o4pq9d1UOIvcV9INMQvM680SKAcgCGMFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392401;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qBau5rw5J6AekuoLcNapSBdl79SLwdfEmVT9tH/55rc=;
-	b=SlRPXUp0dc3JlM/TB2toYiFPJrO9EkIGOsWnTVUnkbidEHZOf29cuvzDDsYwnevj9FyS
-	 kdSIEZCCwYVzZ5dEX9kAokyYcIH00ESZ4eV5TNixYqM+slyQogMzpJvbuHQPmAwGlWbFq
-	 U2nHoacCzsggCajiG0xp/x8eE9t+6Az43mT9yUOzLRgHvu0H1EyLdTCTe3Q/ftrPzfdpO
-	 5cMHmhNBdqTqSkOa5Tft4oiGWlNtnVcVafq0TvRdU0tRCsavdNeQvi+buQ2uQ2O/B9qsK
-	 zXIzsNeuCSLxsgy23xEiIUlHnde0kHSwW2+AIpcC85iUCY1/KCsO43nZzCFS2tLD1VQ==
+	bh=tCyeE6rjpRdfSk23z33g3QJTzulekZrt6itR/mSevTU=;
+	b=5EW0Jj96lShWL1aWTFGSQXNfNqd7oZ3xvvB8/B8BKP/4dfsjkgas7LboiQW+ARGkQuw+
+	 WttaQj6UONTxn9fAZ+Ir735/wa4ck2+PDEqI7oQMros0xo64rUtYvDAV/E8ta+u+8HuOI
+	 1MGwU6dM6BofceuDJcCyUyWFto9p5IQe/FN0rIuqNdygmy0qojTT9U8u9C1refMR+SM6C
+	 5ae3ZK3ReqCXxN0ZVnDs3IDyCu7BE7b/OInwWVM96ByY/GQSPccl43B1dAug8i4RXQsyV
+	 NEj14FirpT8Zxu+OsmmAJqmBm31PNAmLUawpVGHAcewuxtCTtojxiACKNhshH/P7PFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZQ+0K2BK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=YZ8WT6qY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D95606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D95606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9A4606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A9A4606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZQ+0K2BK
-ARC-Seal: i=1; a=rsa-sha256; t=1796392348; cv=none; 
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=YZ8WT6qY
+ARC-Seal: i=1; a=rsa-sha256; t=1796392358; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=MTsH560qnSnZp4tVhF0DrW6kth43gRmGBZgKaRioK013K3/s6Dfz9/sTLGA1jC4BpFhQ6qBN008R6zttDjtHJEM/rtw3U8Ki6m4/l2lk+vCxbodEYkBvqHC8ORVTZ3cxV+70Rb6/eSdZGLFjWIgdF86D+Ve8CuoFdChHTPyRTx0=
+	b=WD4dZ1Vp/wrZDfo1BfMpyVuYl4cwO3S/Ucde5vKForzTswxSGQM7txcgkhTo2fpfWyylBSUVbYSbOLsaGKR9dJtyQ8S+46PTlOhOdz8wLqkLBlSXTvVFhw3jnVeypgN6TQUBFGsHeJsUonHtWmDWHPxjGnfF7E+lr2BSwpZkTds=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796392348; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=qBau5rw5J6AekuoLcNapSBdl79SLwdfEmVT9tH/55rc=; 
-	b=KSvj0AL2ws67b8wuZwIXa6LBFmDwI5ALp+KCf6ONkL6rDrKtcZqDviYdulTzQVQvF3u823/yz91xWCy6Mdb4cEl4i9iVRmVu7OziqLONYDlOMJYeWjwKNHuNBz3Ap8xE3p5N5LJDwfBd9YUOrLr4TI5yOEupJf3PJtzMUBsFZ/s=
+	t=1796392358; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=tCyeE6rjpRdfSk23z33g3QJTzulekZrt6itR/mSevTU=; 
+	b=Nih+G6vhkXJw4Vt4jGZi1o4AMVS8BSxAEZsRRUpcJqRzA61wcQlBVIQSZiQoWgH3yAef/1KxFU35ajQ9Uh+EU5XYP7MpWJrGQeXFkYNplkirZ5aoIEJDCe+LoOD/oEZjxyhfv9EgaHG4iK+/kZx4bqmhGR3WV87aUvA2EeDe+2c=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=robert.mader@collabora.com;
 	dmarc=pass header.from=<robert.mader@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZQ+0K2BKLTBYyJox7IrUH6fMhBvbw5e7SMQtH5DgPZ8Pq/P/0erdEiddM9RvVqPbE3hoBkihLtXRqChNBkE7oSlHlrU16NqU5+gN11Xk0WTHEOo+TmUNkkA40OW7mLfFnfbnXN6b+A4uTNaSLmPxsTUddmyhl0U8l2Uk6sSVSVk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=qBau5rw5J6AekuoLcNapSBdl79SLwdfEmVT9tH/55rc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796392346745287.43461630326647;
-	Fri, 4 Dec 2026 05:52:26 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=YZ8WT6qY2MGObxfndwdAWZslCVsteifZNo3f2i7nbmAFrBVMwzGUF75vBZP0RbQgLobJHHflZzDxMqviDV3D6Ac1txtdwBS5D4aB3WQuz/GVZVsSss+rmBk13H/6GrPpAgoBezbP79VwRP8Ep7X8M4Um0Y8TU8OhecrBbewY+hY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=tCyeE6rjpRdfSk23z33g3QJTzulekZrt6itR/mSevTU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796392356471906.0954964379006;
+	Fri, 4 Dec 2026 05:52:36 -0800 (PST)
 From: Robert Mader <robert.mader@collabora.com>
 To: dri-devel@lists.freedesktop.org
 Cc: Pekka Paalanen <pekka.paalanen@collabora.com>,
@@ -65,9 +65,9 @@ Cc: Pekka Paalanen <pekka.paalanen@collabora.com>,
 	David Airlie <airlied@gmail.com>,
 	Leandro Ribeiro <leandro.ribeiro@collabora.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 1/4] drm/vkms: Fix inverse lut naming scheme in script
-Date: Fri,  4 Dec 2026 14:50:35 +0100
-Message-ID: <20261204135131.195561-2-robert.mader@collabora.com>
+Subject: [PATCH v1 2/4] drm/vkms: Make LUT test reusable
+Date: Fri,  4 Dec 2026 14:50:36 +0100
+Message-ID: <20261204135131.195561-3-robert.mader@collabora.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204135131.195561-1-robert.mader@collabora.com>
 References: <20261204135131.195561-1-robert.mader@collabora.com>
@@ -82,91 +82,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-We went with in srgb_inv instead of inv_srgb in commit 3c7c3c12dfc7
-("drm/vkms: replace uniform sRGB LUT and its inverse with optimal ones")
-thus adopt the script to reflect that.
+Factor out the logic so we can reuse it for other LUTs and, While on it,
+add an average error which will become useful in follow-up commits.
 
-Fixes: e64f6256cd12 ("drm/vkms: add script to create optimized LUTs for color curves")
 Signed-off-by: Robert Mader <robert.mader@collabora.com>
 ---
- .../gpu/drm/vkms/scripts/color-curve-lut.py   | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/vkms/tests/vkms_color_test.c | 29 +++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
-index c8f13643bdb7..6a1fa804d16f 100644
---- a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
-+++ b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
-@@ -371,7 +371,7 @@ class Functions:
-         return pow(x, 2.2)
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+index c3c61037cb71..409e7a7d6861 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
+@@ -120,20 +120,35 @@ static void vkms_color_test_linear(struct kunit *test)
+ 	}
+ }
  
-     @staticmethod
--    def inv_pow22(x):
-+    def pow22_inv(x):
-         return pow(x, 1.0 / 2.2)
+-static void vkms_color_srgb_inv_srgb(struct kunit *test)
++static void vkms_color_test_inv_lut(struct kunit *test,
++				    const struct vkms_color_lut *lut,
++				    const struct vkms_color_lut *inv_lut,
++				    u16 tolerance_max,
++				    u16 tolerance_avg)
+ {
+-	u16 srgb, final;
+-	u16 tolerance = 11;
++	u16 sum = 0;
++	u16 count = 0;
++	u16 tmp, final;
+ 	u32 x;
  
-     @staticmethod
-@@ -381,7 +381,7 @@ class Functions:
-         return pow(((x + 0.055) / 1.055), 2.4)
+ 	for (u32 i = 0; i <= 4095; i++) {
+ 		x = i * U16_MAX / 4095;
+-		srgb = apply_lut_to_channel_value(&srgb_eotf, x, LUT_RED);
+-		final = apply_lut_to_channel_value(&srgb_inv_eotf, srgb, LUT_RED);
++		tmp = apply_lut_to_channel_value(lut, x, LUT_RED);
++		final = apply_lut_to_channel_value(inv_lut, tmp, LUT_RED);
++
++		KUNIT_EXPECT_GE(test, final, (int)x - tolerance_max);
++		KUNIT_EXPECT_LE(test, final, (int)x + tolerance_max);
  
-     @staticmethod
--    def inv_srgb(x):
-+    def srgb_inv(x):
-         if x <= 0.0031308:
-             return 12.92 * x
-         return 1.055 * pow(x, (1.0 / 2.4)) - 0.055
-@@ -397,7 +397,7 @@ class Functions:
-         return pow(max(aux - c1, 0.0) / (c2 - c3 * aux), m1_inv)
+-		KUNIT_EXPECT_GE(test, final, (int)x - tolerance);
+-		KUNIT_EXPECT_LE(test, final, (int)x + tolerance);
++		sum += abs((int)x - final);
++		count++;
+ 	}
++
++	KUNIT_EXPECT_LE(test, sum / count, tolerance_avg);
++}
++
++static void vkms_color_srgb_inv_srgb(struct kunit *test)
++{
++	vkms_color_test_inv_lut(test, &srgb_eotf, &srgb_inv_eotf, 11, 0);
+ }
  
-     @staticmethod
--    def inv_pq(x):
-+    def pq_inv(x):
-         m1 = 0.1593017578125
-         m2 = 78.84375
-         c1 = 0.8359375
-@@ -414,7 +414,7 @@ class Functions:
-         return a * (pow(x, 0.45)) - (a - 1.0)
- 
-     @staticmethod
--    def inv_bt2020_oetf(x):
-+    def bt2020_oetf_inv(x):
-         a = 1.0993
-         if x < 0.081:
-             return x / 4.5
-@@ -472,7 +472,7 @@ def print_help_and_quit(function_table):
-     print("Possible function names are:")
-     for func in function_table.keys():
-         print(f"  {func}")
--        print(f"  inv_{func}")
-+        print(f"  {func}_inv")
-     sys.exit(1)
- 
- 
-@@ -491,8 +491,8 @@ def parse_cli_params(args, function_table):
-         plot = True
- 
-     func_str = args[1]
--    use_inverse = func_str.startswith("inv_")
--    base_func_str = func_str[4:] if use_inverse else func_str
-+    use_inverse = func_str.endswith("_inv")
-+    base_func_str = func_str[:-4] if use_inverse else func_str
- 
-     func_pair = function_table.get(base_func_str)
-     if func_pair is None:
-@@ -517,10 +517,10 @@ def parse_cli_params(args, function_table):
- 
- def main(args):
-     function_table = {
--        "srgb": (Functions.srgb, Functions.inv_srgb),
--        "pow22": (Functions.pow22, Functions.inv_pow22),
--        "pq": (Functions.pq, Functions.inv_pq),
--        "bt2020_oetf": (Functions.bt2020_oetf, Functions.inv_bt2020_oetf),
-+        "srgb": (Functions.srgb, Functions.srgb_inv),
-+        "pow22": (Functions.pow22, Functions.pow22_inv),
-+        "pq": (Functions.pq, Functions.pq_inv),
-+        "bt2020_oetf": (Functions.bt2020_oetf, Functions.bt2020_oetf_inv),
-     }
- 
-     func_str, func_pair, lut_size, plot = parse_cli_params(args, function_table)
+ #define FIXPT_HALF        (DRM_FIXED_ONE >> 1)
 -- 
 2.56.1
 
