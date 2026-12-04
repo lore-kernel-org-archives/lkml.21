@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383583;
-	b=ottpkxE3AY7HVJrwA03N10fVGFFNX4Nf+siYf+2LqT62BNgqclgHlJwiJnxMBjfpCTCR
-	 /6jDNygnhAgEGRY9EfsyKzIoAJxq/1B/5QtJnkCCPEoEvPwtRBCS8IbJZylpvfHLjvD02
-	 kIRG2JwKUWYMqrKA5M/vSZQbCijYC4GLPLcMTs5B4JviV/eGrmD0oUUjF6y4l6tpaE/16
-	 zfVYV2JL6H3Z0Co62VvKm3y1MiD1x//24bIr7Qcc0tNth0Zj1O+8RhVxxd+s5cUUaak5q
-	 EkexP8R1Da8F76mjlpO/1Zc+qJCnZOo1FzV3rT6uUq4uMVvZpLUnWkQJg9FNHOuXjVg==
+	t=1796383603;
+	b=0tXoRl04SqP8jZo7K6fktTvCFbj7IIxBwI4up0Ck3N0sdNQyWrnR0+ml9RiVVg7ZhEZg
+	 3Mm2tl7FTyGyGZgEJU5t/Pu+Vxgynocwj/5FMTEOhtgY/0WfD8hC1HuVHMu/uFr/plF6K
+	 0ypBB//OAzayHqdIzYxdBXoajrbTZ0lkIoNU7IjS9QP1EzI3jqgFram0e4+MhEEm8ZUOj
+	 KX7urpL2U37v6X0ADASU35lJxOVkiJhd7mjPTr0o8gLPIqfmUw85ZdPNHcrcHy8iMxDWC
+	 jx/iB+KmT4ZcsWhqZncTdp1VPMirS2CAEWF7OPGshPksAMh8/iebhEzhvwyifAKKpjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383583;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Content-Language:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-PPP-Message-ID:X-Rspamd-Server:X-Rspamd-Queue-Id:X-NC-CID;
-	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
-	b=GXV37qFT/oMyWxbrprgSDjT5l4mx6DZIRwY4dyuKxnzjUPkjo4Aelam3Br4zOKpylXiQ
-	 QbTApU5b/YF5WG7h77tcK4dLkuXwzXFxGQ0AV+a6BtBABs18R7zXTMI7wq50H6GCgPqKM
-	 ubIgul00RxYnPnt6TzjxkkQ0YzXb4mhQT2SSI/ME/T1MHnlgA9T20wjm33W9ih3FK41pG
-	 e1Yw1KWGD9nk7XXQN3MhORNOo5wCBz09nBdEPQ34+Lues4HwMMJqVfhavlI8Koi8cgpEt
-	 ElQCQsSmys6j+3xFYxub9ucfpUdO2+XRd99e3Y5IyEqu8AeZebVRdzZZE4V/Wmgw0Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383603;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7hIS+ItrFHN1D+u+cGtlUJG8Fy3MwNt0YiT6d0qN4V0=;
+	b=hpFned1/IsMuGNceoxg6iFccIG19M/ydej6Zihhx7iBHlVmYjqE3hKMc2CwZDevaAaMS
+	 FjuQV5QWtgJ1wUfm0Pze42P5FJVHF2kOBxqQ4JGXrpEbapKUGN2cLBQ2BnqnVPH7rRuzy
+	 2dWJnLejA4HFYLjvLmremGMtlB/kzX6rWp3DF9Vqspm7CZp65pMumZWNk6/wurcS/93Ta
+	 y7hRPb+ngZDQl4iYPgqKu8XKacbXIuXLyDnETADLqsbmwE/DECXawSyIIFJmtQdu82CqH
+	 EcatNFpsGIE8Q/YQ7WWXpguANINYvr82/5SJ98/uCMlmf4RQUvqqMqZwUmaeuhgZT+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9184606A32F;
-	Fri,  4 Dec 2026 11:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9184606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kV4hfs3N;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70BA3606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:26:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BA3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k3BbSz47WT;
-	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796383510;
-	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
-	h=Date:From:Subject:To:Cc:From;
-	b=AlxAun3Qdir++3BumHcA/dve4XuEcHu8DcIgXpJf/NNmBzqIwv4HoBaZwbviM/6Z8
-	 dr/A0+mAwZYKF1cm8Fv/Age3noKbK82wuDmuR5DgCImBssZR1yytRk8QGU62x6R6nj
-	 zeRVJJ0FiL+Df32lw235bREWUrGnLVakk3nsC6pdTttTFp/DImUnlQeKw3tFFT3iuM
-	 lu2F1CPEaWyGRG7yRnNQ7dGlAehJAfJANPdzFgIF+Rqh4xfX3oZ70hFmvt6yla840l
-	 8erkt6lW/ax13XL0dpA2OCBFyvlFizjpobvSoKsrlTzBqUiFMDOsWKth4L2LHXr5gc
-	 4vUOj2qs0hvgw==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k2JLlz44Bp;
-	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgq0j2dGYz8sZd;
-	Fri,  4 Dec 2026 12:25:09 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2C35D5FBAF;
-	Fri,  4 Dec 2026 12:24:29 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
-Date: Fri, 4 Dec 2026 12:24:26 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kV4hfs3N
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C2B3614BF;
+	Fri,  4 Dec 2026 03:26:39 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9032B3F632;
+	Fri,  4 Dec 2026 03:26:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796383602; bh=THwWKcQceXFRVUAuklR4X7qoQ4pVOODi0RQb6Qcy4KU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=kV4hfs3NJfisAG88ypPC/i46Pf+/NkP547mHZK18aQJko5vYfJfkA0p8CJ+sUbuhK
+	 bXfdUlWNJwrSOI7Kuur2fFddpfnXjpgOXNU0KrjDodr/VTHNCm8wwq+pKjNWm7IYxm
+	 IPBjjYT42CihEtIHRnFgwBQw2IcyYr5qXI1EsP7k=
+Message-ID: <9d2bf68d-5855-457c-bd61-fc8e72d4c7fe@arm.com>
+Date: Fri, 4 Dec 2026 11:26:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,43 +54,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-Subject: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
- fixes exists, but are ignored
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
- Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org,
- Marcin Mennemann <marcin@mennemann.net>,
- Linux-fsdevel <linux-fsdevel@vger.kernel.org>,
- Linux kernel regressions list <regressions@lists.linux.dev>,
- Christian Brauner <brauner@kernel.org>, Senjin <senjin@hatchling.org>
+Subject: Re: [PATCH] drm/panfrost: Unmask the interrupts of a re-enabled
+ address space
+To: aiyengar1990@gmail.com, Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
+ <adrian.larumbe@collabora.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261121-panfrost-mmu-as-mask-v1-1-13ffb84d5562@gmail.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261121-panfrost-mmu-as-mask-v1-1-13ffb84d5562@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179638346964.1296748.9907760202132058737@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 2C35D5FBAF
-X-NC-CID: 887GUvVTrKLOSeqttzcns/YSmgFwGNd5xYwE0Z9tvqFeYKEKC3E=
 
-Hi Linus!
+On 21/11/2026 19:05, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> Sashiko reported this in a review of an unrelated patch.
+> 
+> After an unhandled fault the AS is in as_faulty_mask and its interrupts
+> are masked. panfrost_mmu_as_get() re-enables the AS but writes
+> MMU_INT_MASK before it clears the AS from as_faulty_mask, so the
+> interrupts stay masked and the next fault on the AS hangs the job until
+> the scheduler timeout. Clear the bit first.
+> 
+> Fixes: ed7a34c57def ("drm/panfrost: Disable the AS on unhandled page faults")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/20260811215454.A1C8D1F000E9@smtp.kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-SEEK_DATA/SEEK_HOLE is apparently broken in ntfs3 for WOF compressed and
-dedup files since c6132696772839 ("fs/ntfs3: implement llseek
-SEEK_DATA/SEEK_HOLE by scanning data runs") [v7.0-rc1]. Marcin Mennemann
-and Senjin (both CCed) both reported this in October and provided fixes:
-https://lore.kernel.org/all/20261005223318.19303-1-marcin@mennemann.net/
-https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.net/
+Reviewed-by: Steven Price <steven.price@arm.com>
 
-Neither afaics got a reply from the maintainer Konstantin Komarov -- who
-should have seen it, as Konstantin added a bunch of changes to next
-during November. A prodding from Marcin didn't help either:
-https://lore.kernel.org/ntfs3/20261122144302.32486-1-marcin@mennemann.net/
+> ---
+> Tested on a Mali-G31 (H616), 7.3.5 with 8a597d099b8b and e9672bf9382f:
+> a heap fault after an unhandled fault got no MMU interrupt and the job
+> timed out; with this patch as the only change it is handled at once.
+> 
+> Claude (Anthropic) wrote the patch and the commit message; I reviewed
+> them and tested as above.
+> ---
+>  drivers/gpu/drm/panfrost/panfrost_mmu.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> index faa62643c..98d52aca4 100644
+> --- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> +++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> @@ -283,9 +283,9 @@ int panfrost_mmu_as_get(struct panfrost_device *pfdev, struct panfrost_mmu *mmu)
+>  			 * disabled. We need to re-enable the MMU after
+>  			 * clearing+unmasking the AS interrupts.
+>  			 */
+> +			pfdev->as_faulty_mask &= ~mask;
+>  			mmu_write(pfdev, MMU_INT_CLEAR, mask);
+>  			mmu_write(pfdev, MMU_INT_MASK, ~pfdev->as_faulty_mask);
+> -			pfdev->as_faulty_mask &= ~mask;
+>  			panfrost_mmu_enable(pfdev, mmu);
+>  		}
+>  
+> 
+> ---
+> base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
+> change-id: 20261121-panfrost-mmu-as-mask-f5e7ba0994b9
+> 
+> Best regards,
+> --  
+> Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> 
 
-It's been broken a few months now, so it's not totally urgent; but OTOH
-it's not an ancient regression, and users tend to be somewhat upset when
-a file they expect to find data in is shown as empty. So I thought I'd
-at least tell you about this, maybe some prodding from your side might
-help -- or maybe you (or Christian, who's CCed) might know somebody who
-can evaluate if those changes are safe to merge.
-
-Ciao, Thorsten
