@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796354361;
-	b=Tae33LGjpo4KEdAE0l8jN5UMsEPKKeNFkPoscVLh9iJnlLnr2k06d/90G5f2SKntB/5F
-	 buyu7/NmGKSOYpCENrpJ9MpoYFDCsC04Hfw607AXHStWrIV3slZ9GPfEdNAk0w3015YrK
-	 u74lrPrazHL4BFnshPXNBVk1xoWBd2atx9WW4qmNj0XmYytfj6D81n/YIgKzkh7cmKIRr
-	 oFu0M/90jR4mohLo7wBIh7wUau9iPuYQQFf1aqXlsGO81TViL+pmz2f63ZPwR3LJ3VW93
-	 4td1HcrxgwoI2dM8KXSpzpDOA93OOmlMi8hgNtRn8q79EI3/x2eMzKC/TbtTpMIO89g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354361;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jyWzOk9UksVCj1waz3KfzXPSx3zAppfk5mLDa/+T28M=;
-	b=Ep5j8JmtnLGf/PkZOEO6x77okl8sqmTusR+F21ZxJ5/ZM9IMWhO6JFHw6gSVPe4miYS6
-	 q6Ch76CMaTbbsipIx12DSOlacKCx/clGkGjNzm+gY6geAe1JhKGlgbPVU0sFEo9vaD/6F
-	 oNgzLQFJ+0WWalEPILpS3oZA0bLAHrs1dZgdwcaUXj8HAP92rT69n8j0OCh3IuOcbLuN9
-	 QcRRA+kbnVJ42q5NBXshJcoOYBc5EHOPFtX4Boeu7qEYjftPgsGiJTohRabwS+Fov9JP4
-	 31CTBvPxhVLE7O48TCK8I/BquPS0e/fUU0rT9UB/fqPgI4gkwZy9cLiftQRl4V2BCOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/Ebnwg6";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E26606A337;
-	Fri,  4 Dec 2026 03:19:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/Ebnwg6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796354361;
-	b=f7sM8nqWAnHrukUh4sThsGTVw541wZE+oJcuR77bmAcyrwkjlgxsHKZHGCqTIp6JtugS
-	 ItxCGhxZpE6tSSXbNqmww7+yyml+xB/8ASs+dkdfwlmz5ThKvN/jRLWSpFmXs+5XEqQte
-	 RUH5+sTEc9AnVcPqxLqBoj6jI4UDYIbNMnhoUoGlcy8WsVyEYAidvrvQ7gc88lYnboJAT
-	 4+9ZL9WQqr6QnirhKKAhcDtOdBXK1nNS/2JtSm//hA84firxHhMPcKDsqSqcxxyrW77vW
-	 qQfitg9xGtQWQBvZ/BtvvpB+JS3gpNQIcdRvSIUYZNsReuCjYVgT2Xioz3qdVn18OxQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796354361;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jyWzOk9UksVCj1waz3KfzXPSx3zAppfk5mLDa/+T28M=;
-	b=RbkjLsUY0ZBUkWKClxfxML6SEBRQRHy8DsLuH0/cdrEP93a5flx52fxsuzR7tXsthtQA
-	 huh+AUqofms6p7d6ZcMogQuJosWC0JLXazlUsqoZ/4vHOtrrR0xFmj/cvTn4QIlWsp32N
-	 /Z3hOExakYBcMnXENOPQIXn+VjtzCQAoeHOlqyGebP1pET8yi/mrrDlz11KnUsmzOjcDo
-	 6R8HghLi0r9ccNVwy0KUksY4Ia1N+3MTlYSW3aCKgluIQX9Njp9eiGjWKOsxTtyBIhoHh
-	 EawtP0n3Jw8TV5ABxsZOkWG8yI3inpow4VCNatK1C/GzgHsCCF2kfM2ba1Ygfci6UDA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796354368;
+	b=cdpi77qZU3lqWNF02UXTidgAaKokEzgJyFq+a+x+FCfFJD+Uef3qhDGaptN0YHFGcoSU
+	 NUVw8VhoI8rM9daqEp7zL5SgYgQdJcrwv/94XnJD2TsN0Ls6I3XXCz9hZnjTpYC1h5cLe
+	 Ga7XYNcOtMZowxWN1RasJVDT0Hvk9yGn9AE3yNBUL1+Jl2ctThhBTN/LKOGGBmQe8OWmw
+	 poDU+DWggvCx1H2kexRtmr0onvO9w935mMbNlrhunD+zoe2q6J0q7Mk6+mRP57YuulIUU
+	 KtIe5URvltwLtoHJdy+Nr+3W9tUPeo1NTbg4M7qNJm0T33X/ZfUcs7ZkcHi0UrICXww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=A/f7zIsFvh//CAFfe9SoBpsUYm7vtbf8yvfJVyosCf8=;
+	b=gHJl+mJzASkN0/Sp5HKMuU2bP8yLutULwAq4O4t6AZLqgP7H9M4HVTM74jXBHh8O9JPo
+	 YoYwGuMY1PfBMSGnOgpnXxckNw27wo++Jqd12S+wXuDoBsIOaZvjU0kKr4TWXDN+rPnhY
+	 WsvhbdVP+L7b8b/eFRMEo90u0VmIu4+00slG2xjk/mlIBHufwT5Aaq5TatLafebqzhotw
+	 3n4fh6F24xpekbPk9jaw94EVN8B2qV7ccgD+8U59KmOysYUCXvqm0ycD/Ol5DhHkAiFji
+	 bWaHaZysJfkd2RzaWD13Y+QkgrDL3Pn2fP11NrxgaRpOqcoQ6+4PJBm85ifyyLpR0ZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OW3DqGFu;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1741F000CE;
-	Fri,  4 Dec 2026 03:19:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354361;
-	bh=jyWzOk9UksVCj1waz3KfzXPSx3zAppfk5mLDa/+T28M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=a/Ebnwg6/KrgQhzBI4pyolzRXWKHsjqIe1JHaWe8D0NmK/66KkekZY47a9OP2F9TP
-	 80ud2bQ147OPp90ObMtCCnoH/z7ZJ4ZupBWhheC24RK45ERfkCB4BoMHOTXCWPpZvW
-	 FzukrYwvgFe5aqEfOA2RQZqeQ0Lhbd+vk+Yhl8LvLXvOfvM7F0Qsm4JwVnVtUXcswV
-	 Rheun7ECYdAajurl4EihdgK6z4tsq9OKQ0wbdEEwr7dPTVkNDJBHXSTXozfTdZEEIp
-	 gMwkZ1kFzoMqePI3g7WuIagKNR3eIHUJ/pq+SnIjjpmRmUvzBVMVZ69Bu5Lz9zRZFp
-	 xVQ2kKllO5GuA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D5744D8B0;
-	Fri,  4 Dec 2026 03:19:20 +0000 (UTC)
-From: Song Yan via B4 Relay <devnull+imeoer.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 11:19:19 +0800
-Subject: [PATCH] ovl: do not revalidate disconnected real dentries
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF23606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF23606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OW3DqGFu
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8bee140cdd7so24901b3a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:19:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796354367; x=1796959167; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A/f7zIsFvh//CAFfe9SoBpsUYm7vtbf8yvfJVyosCf8=;
+        b=OW3DqGFu0pRtFWtyK1uWtmtWOtMSZJ+wNIN+pddgObRcPN6DJDXXtYqv9P5dpzpsVD
+         wrLRf2/qOH/ZdzmxvhWPgYvrk3NoJ2syqEByPvT9YliDDDilHVaJcS6Ng1vy6nJiJ+6C
+         T0OHSvvxA+lHbiGjNmN/Zm79rpNIUqYtwbhTJhX3YC2c9DLO/Qp8db4zAzDgeipMVslm
+         MWTg1rI8k2j47kHfNX5AvSfT3rUl6YDgOSRN7itD+Hew22JI81IaXXHj+BNQgnQ15s3N
+         Bz1/nMQIy0Vdex/T09rQgAEACF0wzwmcmlE+F6gCWtujGytVdXngT5ihMo5R1qTfrOdV
+         5q/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796354367; x=1796959167;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A/f7zIsFvh//CAFfe9SoBpsUYm7vtbf8yvfJVyosCf8=;
+        b=IZ/Poo063UQc4vFI2aKw3yRK5mx4Ce3Z3IGruRQ/wnE7mKI40TV4/Hi+3c//9cM4Hw
+         Hz7d7NVYq5Q/cVzL48VC25jsxVIBwAmv7wz9A8jShgvcKG1A79XHLEvDn2sojoyYygEQ
+         CfZW7lGo2nPvXvzNJQi3E4IousUo/V1lVFxVbemnYnCIt0xCOQZm3a3YZrYKJ/ThkYn0
+         7K1X+ti5Li6bviiYj7R8ffDoB39GJqW8VIpf43X8FVGJNl8ZvFoNTozfl+93AxrPkk7O
+         dNiF1QQeqRn0l4PnPQEScqlcSOGOc0DiXPEzda6Ur0hYszFqqxYmKuSEjD1LCLQPsCYd
+         o6Tw==
+X-Forwarded-Encrypted: i=1; AL+hErFkpA+hYAvrk2o2Mmk+izwnPcsmsEBJXzLkY9wab5LdZTCLDvFLGVMBoyRzJNs3aVyOVprRB7Idb4dRZG8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5FsAy8r++uzfWhMK7ufvEbHMJ/TmOWt+bSMBb70LAXBkOfSh9
+	ERsvyUIISO3YHjKzw9xagK8GxpkfnjTV0dOg3axa5IzKSF6utdJIzQrV
+X-Gm-Gg: AZFdTZdrq1zg2YOpjI2U/cfoQUhJGs/QGxF5iqqOyuTYPxGOv75lIx+y38vIAEJq1X5
+	v4gDrCWe6whUzHvIKYiIThBj583+3U5Tlp/Zw4x32vrxvhkEQ3XpHC2LXx0jKQp/1WTFfSDxw6R
+	lKcckdWcLhQS8rj1clcOBPgqgh5/2tL3waPjcLO9MICxhTekuDrwCntwQ1oG+HmODzUfCcs2cr2
+	SHtFhEhwHaZQR0UnnACQC3zER9avk7NyFQsz3PPqPBaB5oyIUUxOBiV3HvFOIblON31vnOhvCwJ
+	zkVybHT7e3VTRH940Kt6NyrwgfXfkKivHIp9SU2+FS8SAQyJTQvve32auBQFwbNVBhjerCdEh67
+	CGKZX31jz4QCWrC9h9LnpfSaz56cdiHWx9BTS4ZQxq3FH8hfhHhGDJEpE8Tb44N8EPbPgQ7ZIhL
+	9C6mFb4IB7Tp8pftbKfmhx6dMwMBmpqRzzPi3tC5Q9lJ3CSRpkFdH/RdJIqStnOXhkw+Un0IKz8
+	6bghzwaK4IhtW9Y+C7nNUNNMrr/vfESzwl+J5FjLMeV78ptwk8OqajP6DCjB073hmCsLq9Ihv7w
+	nLkDCPPzJnVgD+toiHAt4TgjiJGuphhAai5HEbCiyQFZl5pJPfrgE/AHrON74MWr/jF7GNVHDNF
+	1xut4F17Ybs0nz73dfJVk
+X-Received: by 2002:a17:903:388e:b0:2ed:4b23:c41b with SMTP id d9443c01a7336-2f1ba0ee4e8mr10263665ad.3.1796354366252;
+        Thu, 03 Dec 2026 19:19:26 -0800 (PST)
+Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm3316285ad.28.2026.12.03.19.19.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:19:25 -0800 (PST)
+From: Jason Yang <jason98166@gmail.com>
+Date: Fri, 04 Dec 2026 11:18:56 +0800
+Subject: [PATCH v9 06/10] phy: rockchip-samsung-dcphy: Explicitly request
+ exclusive reset controls
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,97 +95,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADYxEmsC/yWNzQrCMBAGX6Xs2YUmjUV8FfGQn09dKYlk2yKUv
- rtRj3OYmY0UVaB07jaqWEWl5Abm0FF8+HwHS2pMtrejsb3j4LisEyfRWHJGnJG4iX6S5Gfw8TS
- 4ASGMJoJa5FVxk/dvcLn+WZfwbN63Svv+AdcocKOCAAAA
-X-Change-ID: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
-Cc: linux-unionfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Song Yan <imeoer@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354358; l=2687;
- i=imeoer@gmail.com; s=20261204; h=from:subject:message-id;
- bh=xDICKJOiZq9t5vo9OxkPVFFHTyrwXGyf2paYlLCkvhs=;
- b=6Q0jT4yTKX+U2lK0lgiB1HThNCf4NK5w/tvWpz3ehjmMdVvkxwrWpVjSiOZjC8wkhSx9SoUl2
- H+vkgwKNTvADTnNP0rDRJEo3pB6mXhSHrjC4mw7HRTIUT+Bk9g+QOyV
-X-Developer-Key: i=imeoer@gmail.com; a=ed25519;
- pk=5RgsvI1vnl2kzcLzb8lP5SsJnzoa+D6+3MfSpqRukEY=
-X-Endpoint-Received: by B4 Relay for imeoer@gmail.com/20261204 with
- auth_id=1736
-X-Original-From: Song Yan <imeoer@gmail.com>
-Reply-To: imeoer@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-dcphy-rx-v1-v9-6-fad1cfe7f536@gmail.com>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Guochun Huang <hero.huang@rock-chips.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Michael Riesch <michael.riesch@collabora.com>, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Jason Yang <jason98166@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796354337; l=2028;
+ i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
+ bh=EoR4W8V4/5mNIEtrKUNQbS1HekuiTOQnEYbc1lb5h7o=;
+ b=10KX4h1/iCxB8+nFSknenrAUFDMm68RVHv5OOX7PxRSzrKEFv73DnaVcg6Rviwas5pK08dMEb
+ 9SdpayS4HIAAwxg+REPt1J3R5ZuCE12CiUtuUfbN86kFPoxkCfZqqGj
+X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
+ pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 
-From: Song Yan <imeoer@gmail.com>
+Since the reset controls obtained in the DC-PHY driver are exclusively
+used by the DC-PHY, use exclusive reset control request API calls.
 
-When looking up a copied-up non-directory file with a lower origin
-after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
-trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-stores the resulting disconnected dentry (d_parent == d, d_name == "/")
-in oe->lowerstack[0].dentry.
+No functional change intended.
 
-On the next cached lookup, ovl_revalidate_real() invokes
-d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-dentry, passing d's own non-directory inode as dir and "/" as name.
-VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-lowerdir this fails persistently with -ESTALE: since 6.16 (commits
-2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
-while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-immediately; on older kernels fuse_get_dentry() invalidates the entry
-timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
--ESTALE without dropping the overlay dentry, subsequent accesses keep
-failing until the overlay dentry is evicted.
-
-Reproducer with a FUSE lowerdir:
-
-  mount -t overlay ovl \
-    -o lowerdir=lower,upperdir=upper,workdir=work,index=on merged
-  echo copied >> merged/f
-  sync && echo 2 > /proc/sys/vm/drop_caches
-  stat merged/f   # ok
-  cat merged/f    # ESTALE
-
-Skip ->d_revalidate() in ovl_revalidate_real() when parent == d.  The
-upper dentry is still revalidated as usual, and a disconnected lower
-origin (or mount root) has no parent-child name binding to revalidate.
-
-Fixes: 5be1fa8abd7b ("Pass parent directory inode and expected name to ->d_revalidate()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Song Yan <imeoer@gmail.com>
+Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Jason Yang <jason98166@gmail.com>
 ---
- fs/overlayfs/super.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index e61aab199..51150b4e8 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -104,6 +104,15 @@ static int ovl_revalidate_real(struct dentry *d, unsigned int flags, bool weak)
- 			parent = dget_parent(d);
- 			dir = d_inode(parent);
- 		}
-+		/*
-+		 * A disconnected lower origin dentry or mount root has no
-+		 * parent directory or real component name to revalidate.
-+		 */
-+		if (parent == d) {
-+			if (!(flags & LOOKUP_RCU))
-+				dput(parent);
-+			return 1;
-+		}
- 		/* In RCU walk the dentry name may go away at any time */
- 		if (!take_dentry_name_snapshot(&n, d))
- 			return -ECHILD;
+diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
+index d6acc3e2d448..4685a9dead6d 100644
+--- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
++++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
+@@ -1596,22 +1596,22 @@ static int samsung_mipi_dcphy_probe(struct platform_device *pdev)
+ 	if (IS_ERR(samsung->pclk))
+ 		return dev_err_probe(dev, PTR_ERR(samsung->pclk), "Failed to get pclk\n");
+ 
+-	samsung->m_phy_rst = devm_reset_control_get(dev, "m_phy");
++	samsung->m_phy_rst = devm_reset_control_get_exclusive(dev, "m_phy");
+ 	if (IS_ERR(samsung->m_phy_rst))
+ 		return dev_err_probe(dev, PTR_ERR(samsung->m_phy_rst),
+ 				     "Failed to get system m_phy_rst control\n");
+ 
+-	samsung->s_phy_rst = devm_reset_control_get(dev, "s_phy");
++	samsung->s_phy_rst = devm_reset_control_get_exclusive(dev, "s_phy");
+ 	if (IS_ERR(samsung->s_phy_rst))
+ 		return dev_err_probe(dev, PTR_ERR(samsung->s_phy_rst),
+ 				     "Failed to get system s_phy_rst control\n");
+ 
+-	samsung->apb_rst = devm_reset_control_get(dev, "apb");
++	samsung->apb_rst = devm_reset_control_get_exclusive(dev, "apb");
+ 	if (IS_ERR(samsung->apb_rst))
+ 		return dev_err_probe(dev, PTR_ERR(samsung->apb_rst),
+ 				     "Failed to get system apb_rst control\n");
+ 
+-	samsung->grf_apb_rst = devm_reset_control_get(dev, "grf");
++	samsung->grf_apb_rst = devm_reset_control_get_exclusive(dev, "grf");
+ 	if (IS_ERR(samsung->grf_apb_rst))
+ 		return dev_err_probe(dev, PTR_ERR(samsung->grf_apb_rst),
+ 				     "Failed to get system grf_apb_rst control\n");
 
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-change-id: 20261204-b4-ovl-disconnected-revalidate-58343ebb61ce
-
-Best regards,
---  
-Song Yan <imeoer@gmail.com>
-
+-- 
+2.43.0
 
