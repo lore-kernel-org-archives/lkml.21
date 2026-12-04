@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350952;
-	b=JFaEWOpbtqQGNHV5DwXi7VpA4NvvmRxjSEgoXPeQnTMBEFa0ooCpwWxpbF9jUBxpcTCv
-	 b9bd/pPB909dpvcT4rRWegGZptFGoSZk20FifpwjD3uVgIkpr+CBh7aTqmZ22E3y880h1
-	 M+iUyV7IB5xkYj4yXq5/puRvYtU+Da0mEO8hzOM1wnlyIreDA3vKV77oZy1OgdhBK35IS
-	 N1xq6Rhu9xRhJ44t5OKiKpDEEG1yede7oxsQ/TLryhAUHRrGhCI+CDGNBew6CxvLX+wlL
-	 MscGI1PFltSRDFfmSdgVqTfXwHE5YnvupD6MtvkUfCj3l745gRwYSmMo+aTindDMV0A==
+	t=1796350974;
+	b=rzwtTw5ua7C0BQZV6/VFLpmVlAKu668glhPS5mmGi078G9jWWGEiodnI7DR99SeaL3dQ
+	 vcGlgSyiH0T0lVa+igy0zjVEKJ7KBe9l7fpx++3yNl8jtZ0fwXbqbPM4sINpPh+riz68b
+	 arjVok6v+SMeJgGQZMpWWqJz14syUMqWePCAuMBSweW+16Dmxz+jxk5CfdNOb1tfT6CQq
+	 Pu94sG/KYVYO7FDMyIHUjbe8eujPdxejHSFWxUOpJsJOwyYyMGZTjjvIDcfDojpEgjeZp
+	 zKkh0BmcRK2sxieGSGdheS5mr8cpk8IY2dZJOv70CW4D+qrXhmXCmBlR4mwdM6XB3aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350952;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QBt5EN+r4mXzh9e+qH59vif+j3lZg0aQbJT+IzE7qBk=;
-	b=dqqiCGACUWZUxbhASBr5SsHgPb6BWlqYR8pU78/TWB+e9rLNzxVjwGAvRQDpzbdGJwIC
-	 KjUbKsPAIyVG/7/iZzb2rRl9br0b+kQ/daWSzGq1+CF2k11LhfGoA/RpJXekYSy739Nej
-	 HHcixNksSrSrfBUKDO07y2kKT6P7j+U9LeM8e+110BhcA9rG+YXjpgFIupLEIX8PanEJl
-	 ZCr+HBOKUjsKNEnC3oCs0r4Xg9zR7ioUm4+FTgOzAwL5r/3rlKusFSWvWysS3b9Kv7b0L
-	 0z+pgLsmkfGnqTXeYef01vE449ltIcfUK8osYjKeyJMIJ/dFHU58b+iU1b+FtbEvxlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350974;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fwTdutUREqDT/9y/IC7hjqRbjFmoWvP+fr7umGsx2+E=;
+	b=oBzrAlZOwNqdaOkfmVAS+puSGgRWjo+M6wW35YmldLnYH0kIgI5EYhvreEspDc0hh0Ub
+	 WVtTb8bWRjwbLMksq8Vhc/hFyUr7HQZvfHvRLEGiTXLUfcdFlrFaRdi75Mc4M7LqiO5MN
+	 Ov28nVE7Zyy/zRkuVOMWCecaOIQeCDCR88atzBZZFIGiK1BXaKcQp9vLtdkgUBxCrjBVG
+	 8GwimQGZu9Mm0gQZAHkzXUV0Hb8ht39nWi/joFJfwPIK6I0Q1q2xylEJx6YpH4qZ7/CAZ
+	 wrIpFcZkKTdI5KpZbK16M+P9KCAF2M9sgznNOfi+pqwkGeJjb7NiV/R3MOh8C7AN8Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF6VlJqr;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9915606A32D;
-	Fri,  4 Dec 2026 02:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9915606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=uU9TPusE;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 814D5606A32C;
+	Fri,  4 Dec 2026 02:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814D5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF6VlJqr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QB
-	t5EN+r4mXzh9e+qH59vif+j3lZg0aQbJT+IzE7qBk=; b=DF6VlJqrFAtfZokC2w
-	f2Do1yTIEo7ElTlmoegNHRbAMEnEPqf+nR3eNwgDef1HLcQAYXermpB3SLxS5dU5
-	sl9ecavt5BlVWdXBk79Owt/X96lSAzvTNr9qaIgH4wAVc26YEJ9/XJgJlNSOCb1s
-	c1EM6vu4zkgziwnhkpFclZt/g=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDXn6+0IxJrjgDWLw--.30432S2;
-	Fri, 04 Dec 2026 10:21:42 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Davidlohr Bueso <dave@stgolabs.net>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] refscale: keep automatic shutdown disabled for modular tests
-Date: Fri,  4 Dec 2026 10:21:39 +0800
-Message-ID: <179635089894.74470.15613341564830901965@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=uU9TPusE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=uU9TPusEXAUrQN3Q7DfW5uL2H8bOFfwEnEs6WKXxoEo9R/bAl2ULDwAQIENQ2miBAbIQ+xFsgLvmU
+	 MZKiVMVwdau3WcUyTna5f+ckxEuRIFOH2ZSs46ACsFVtOUThoxpunA6ioAeQkhredmn2pBhvUMzL/7
+	 OHJ8I0UUOVNriHFw=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1223f9e58-6b759;
+	Fri, 04 Dec 2026 10:22:50 +0800 (CST)
+X-RM-TRANSID:2ee36b1223f9e58-6b759
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b1223f64fe-846d1;
+	Fri, 04 Dec 2026 10:22:50 +0800 (CST)
+X-RM-TRANSID:2ee16b1223f64fe-846d1
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v7 3/3] net/rds: defer the probe cm_id destroy to rds_wq
+Date: Fri,  4 Dec 2026 10:22:44 +0800
+Message-ID: <20261204022245.381-4-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261204022245.381-1-chenaibing@cmss.chinamobile.com>
+References: <20261204022245.381-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,49 +70,155 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXn6+0IxJrjgDWLw--.30432S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWxuw43CFyxJFWxtrW7twb_yoW8Aw4kp3
-	yrAw1Dtw1xXrW3A3WxZFs5WFyYk3Z8J343KFykK397C3Z3Zr1jgw13KF4UWa429wsagrsx
-	XrZIvrnI9FyDA37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi-BMNUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hZVHmsSI7Y8jAAA3v
 
-A modular refscale test used to default to leaving the machine running.
-The conversion to shutdown_secs tests CONFIG_REPRO_TEST, which does not
-exist. The default is therefore 300 seconds even for a module, and the
-normal completion path can power off the machine.
+rds_ib_laddr_check() is called from rds_trans_get_preferred(), which runs
+both on the bind path and from the passive connection path, where
+rdma_cm's handler_mutex is already held:
 
-Use CONFIG_RCU_REF_SCALE_TEST to restore the module default of zero.
-Keep the built-in default and explicit shutdown_secs overrides
-unchanged.
+  cma_ib_req_handler()
+    rds_ib_cm_handle_connect()
+      rds_conn_create()
+        rds_trans_get_preferred()
+          rds_ib_laddr_check()
+            rdma_destroy_id()
+              mutex_lock(&id_priv->handler_mutex)
 
-The issue was found by our static-analysis tool and manually reviewed.
+rdma_destroy_id() takes the handler mutex of the probe id, which is a
+different instance of the same lock class, so lockdep reports a recursive
+locking dependency as soon as a connection is established.
 
-Fixes: b0c8dd5097aa ("refscale: Ditch ref_scale_shutdown in favor of torture_shutdown_init()")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Destroy the probe id from rds_wq instead, so that the destroy runs without
+either rds_trans_sem or handler_mutex held.  The work item is allocated
+before rdma_create_id(), so an allocation failure fails the address check
+instead of falling back to the synchronous destroy, and the number of
+pending destroys is bounded by RDS_IB_MAX_PROBE_PENDING (64).  Above the
+bound the check fails with -ENOMEM; callers treat that like any other
+unsuccessful laddr_check().
+
+rds_ib_exit() flushes rds_wq before the transport is torn down, so a
+queued destroy cannot run after the module text is gone.
+
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 ---
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built refscale.o on x86-64 with GCC 11.4 and W=1
-(CONFIG_RCU_REF_SCALE_TEST=m). No runtime or hardware test was
-performed.
+ net/rds/ib.c        | 53 +++++++++++++++++++++++++++++++++++++++++++--
+ net/rds/transport.c |  7 +++---
+ 2 files changed, 55 insertions(+), 5 deletions(-)
 
- kernel/rcu/refscale.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/rcu/refscale.c b/kernel/rcu/refscale.c
-index 4f3460700e34b159228b06a742ba6ef48940d007..0045d3367277bff7104ae5ad09e74b99511d904f 100644
---- a/kernel/rcu/refscale.c
-+++ b/kernel/rcu/refscale.c
-@@ -93,7 +93,7 @@ torture_param(int, nruns, 30, "Number of experiments to run.");
- // Reader delay in nanoseconds, 0 for no delay.
- torture_param(int, readdelay, 0, "Read-side delay in nanoseconds.");
- // Maximum shutdown delay in seconds, or zero for no shutdown.
--torture_param(int, shutdown_secs, !IS_MODULE(CONFIG_REPRO_TEST) * 300,
-+torture_param(int, shutdown_secs, !IS_MODULE(CONFIG_RCU_REF_SCALE_TEST) * 300,
- 	      "Shutdown at end of scalability tests or at specified timeout (s).");
+diff --git a/net/rds/ib.c b/net/rds/ib.c
+index 784d358fe..a3ee52fa9 100644
+--- a/net/rds/ib.c
++++ b/net/rds/ib.c
+@@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
+ }
+ #endif
  
- struct reader_task {
++/*
++ * The probe cm_id must not be destroyed from the caller's context:
++ * rds_ib_laddr_check() may run while rdma_cm's handler_mutex is held (the
++ * passive connection path), and rdma_destroy_id() takes the handler_mutex
++ * of the probe id, which is a different instance of the same lock class.
++ * Queue the destruction on rds_wq, which runs without either that mutex
++ * or rds_trans_sem.
++ */
++struct rds_ib_probe_work {
++	struct work_struct work;
++	struct rdma_cm_id *cm_id;
++};
++
++static atomic_t rds_ib_probe_pending = ATOMIC_INIT(0);
++#define RDS_IB_MAX_PROBE_PENDING 64
++
++static void rds_ib_probe_work_fn(struct work_struct *work)
++{
++	struct rds_ib_probe_work *pw =
++		container_of(work, struct rds_ib_probe_work, work);
++
++	rdma_destroy_id(pw->cm_id);
++	kfree(pw);
++	atomic_dec(&rds_ib_probe_pending);
++}
+ /*
+  * Early RDS/IB was built to only bind to an address if there is an IPoIB
+  * device with that address set.
+@@ -406,6 +431,7 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+ {
+ 	int ret;
+ 	struct rdma_cm_id *cm_id;
++	struct rds_ib_probe_work *pw;
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	struct sockaddr_in6 sin6;
+ #endif
+@@ -414,11 +440,25 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+ 	bool isv4;
+ 
+ 	isv4 = ipv6_addr_v4mapped(addr);
++
++	pw = kzalloc_obj(*pw);
++	if (!pw)
++		return -ENOMEM;
++
++	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING) {
++		atomic_dec(&rds_ib_probe_pending);
++		kfree(pw);
++		return -ENOMEM;
++	}
++
+ 	/* Create a CMA ID restricted to IB devices and try to bind it. */
+ 	cm_id = rdma_create_id(&init_net, rds_rdma_cm_event_handler,
+ 			       NULL, RDMA_PS_TCP, IB_QPT_RC);
+-	if (IS_ERR(cm_id))
++	if (IS_ERR(cm_id)) {
++		kfree(pw);
++		atomic_dec(&rds_ib_probe_pending);
+ 		return PTR_ERR(cm_id);
++	}
+ 	ret = rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
+ 	if (ret)
+ 		goto out;
+@@ -484,7 +524,9 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+ 		 cm_id->device ? cm_id->device->node_type : -1);
+ 
+ out:
+-	rdma_destroy_id(cm_id);
++	INIT_WORK(&pw->work, rds_ib_probe_work_fn);
++	pw->cm_id = cm_id;
++	queue_work(rds_wq, &pw->work);
+ 
+ 	return ret;
+ }
+@@ -541,6 +583,13 @@ void rds_ib_exit(void)
+ 	rds_ib_destroy_nodev_conns();
+ 	rds_ib_sysctl_exit();
+ 	rds_ib_recv_exit();
++
++	/*
++	 * rds_ib_laddr_check_cm() may have queued a probe destroy on rds_wq;
++	 * wait for it before the module text goes away.
++	 */
++	flush_workqueue(rds_wq);
++
+ 	rds_ib_mr_exit();
+ }
+ 
+diff --git a/net/rds/transport.c b/net/rds/transport.c
+index 4e667580f..cb37d9b08 100644
+--- a/net/rds/transport.c
++++ b/net/rds/transport.c
+@@ -105,9 +105,10 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
+ 			continue;
+ 
+ 		/*
+-		 * ->laddr_check() may create an rdma_cm id and take
+-		 * rdma_cm's handler_mutex.  Don't hold rds_trans_sem
+-		 * across it: the module reference keeps trans alive.
++		 * ->laddr_check() creates an rdma_cm id and may reach into
++		 * rdma_cm's locking.  Its destruction is deferred to rds_wq,
++		 * but don't hold rds_trans_sem across the check itself: the
++		 * module reference keeps trans alive.
+ 		 */
+ 		up_read(&rds_trans_sem);
+ 
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
