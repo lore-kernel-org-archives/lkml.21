@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375957;
-	b=bU4yml6EPaI0IN+BHqctwnrJ7UQt9JZI7BQ7vyWGCyHwcC0CHM6bTgf2DH37BcRUIUYk
-	 m3vHPggyCk09uBS0dQ8we7uj1XLco7FOYSaLfJZ2PolejVo4s9ydA95GicPL2mOiypvTz
-	 nALvPBum6EPqi2u59fHYuxb5nKnzO9r0bXpnNYtgVUUOhORGqeiakKJoy/Rg6hcVkC1jg
-	 4ef+TeqCk89eqbsqYZiYxfiqch1+pt02s68I6/xJsoCckGMcOazc3K2Cb6Vxom2n17uaJ
-	 3m5ISrZUb8+dIs9Quzu6BN91NvqVZpGL/VFLww5uYggQ2fojmJqKmqNLWvpO51Bfn0Q==
+	t=1796376059;
+	b=T5M3OPbT7KtFudNq7UKl3UynhIwCdMk+/aXaRcE24IIyEjlj+G7q6sg/pr7XnfZOcpjU
+	 5Vdm417T5d/eWHkHP0SaS3xqcyb0qgIgwYplF8DcqCtfrKbTamMsCv6otfHKSmtYdUpE2
+	 3Gx7kIxxUkOGid/BZKEggpMpqXXknKlW/0/5wYlvBGgtlEqGpIWFCkaXmieojXskS78Dl
+	 sVlDXZUuAlhT7nMV0s9rJXI9vz9IdM+8qhoR+UjmhvtvKjy9viYO9EjhtL0Yj0I7hefea
+	 RfZq5zlWj4IC/XNYrBt3FwnG1wVTbxMTemW3kkvyf5UOKBusAulCBls0lBwvFU0KJ3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375957;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
-	 Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=iMFHPui6OaWHWWi4I6t7BlAeqT4sJyc3fKXaSGiO9ak=;
-	b=x/J3Eu4oy5X7YzMPeEs/FwSFclVG3RpsYHS47Rb/lJXdcw3daGfe0ZQIZZTYpzOzUsuo
-	 55Q6Ey1hNl7wEkTQzofhoR51OVzE+4qeXH+gF+3KObWlEvF0KlO6jruBORIEdPMAmW8zQ
-	 yMWtzh5n5GRUZeVO6faWvWgevoo+74FLlQzPaj6Ul1hUaFow3glWNoZSZwLrAbJEPR1Vs
-	 yh7H/C7+rZHawXdKsfUSt7vkhKwejvzQOBYK+2oF/J5Gj/Z/3eoKRR0FqV0NsfJR9Mo2v
-	 fL7b7b7ZbkHa68CsnsTUNEDphuU+taMrfAf7QsyuPmyDgnasu0nkDbB5bCUFRPMQPcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376059;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=zOZnbMMxpV+2WnQDUddqDVX8c445CBOB3A+Rn/v1kbU=;
+	b=1y0/IyCLkgYumGi2/QdU7XTH7DOybAGFURlr0FEWVNW5PPGzErpMyOBjYWZZDXv+y/qu
+	 oMfQfDw2UWouxDehaB7u3UYu1LhONldlmFaALJhkby2XaCWcPyD6avp9TY4XhQNe9d60k
+	 8kjRGuOrO/5G9GMdfVoY0a+CTOJFq4McTg9Qww88KiQEZtZoMHL+/jK9jD42VjUJbbrtZ
+	 TmbDqNz8/w6fMTngjUqFguB+rCLWE6OXVOTi83YN/CfOq/CHoKhG3ndGXlbzHDNO9vv5q
+	 2opJFvbvUJ/s9d8aaSSavT9PY16x1MzleWGAACN3baXpCD9SpLmfnjufCV26PZj9vPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEAbh1LW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3rJHQhUg;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED1E8606A322;
-	Fri,  4 Dec 2026 09:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED1E8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YsiMqNfl;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD51606A339
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD51606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEAbh1LW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3rJHQhUg
-Date: Fri, 04 Dec 2026 08:59:02 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796374749;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
-	bh=iMFHPui6OaWHWWi4I6t7BlAeqT4sJyc3fKXaSGiO9ak=;
-	b=pEAbh1LW1smBWneQm/T0DYiZWNNJC80rb3izbY5GCVtE5l4ZBDb2g8fs3us7sexLLDipao
-	tG6UPzFs5M6RLDr2VmdAb6wUWIGUf3xATi0o0NdCYo2cEJxSDtpePF0yWUIAs2KXLnIgwd
-	kFi0ZwBARaI6h0uH4D+p1X7UG3BXzJ+oLaNfgp5Zcsa+wU8M8Ix0xfCuMVbH349yeRDA8a
-	BR7Svkj6u4Eyq+zzqzhEh/R2AfOUyV+myiM22xal0cHv/BVtremeKPfmhUMIW32sNc5aS2
-	sdeC1/Vqhp06EU02EYrJ9+WnhHHYMZcNwmtGK67K2rn5JLFIluYdpcJ8qEq47A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796374749;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
-	bh=iMFHPui6OaWHWWi4I6t7BlAeqT4sJyc3fKXaSGiO9ak=;
-	b=3rJHQhUg0InraMugYtGjKeto1M6udraZyIbG+jQw3xMj+NUS79ohp6fQizsIbbIoNVkw4r
-	YOIIvuo+LPOThoCQ==
-From: "tip-bot2 for Peter Zijlstra (Intel)" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/urgent] sched/core: Fix race between
- set_cpus_allowed_ptr() and CPU hot-plug
-Cc: syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, x86@kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YsiMqNfl
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=zOZnbMMxpV+2WnQDUddqDVX8c445CBOB3A+Rn/v1kbU=;
+	b=YsiMqNfldLMuRSkJ5c+BRhDNHRCKFhgh2ecDTILU+hmHANYBErMXwrVTdQk+PC3pzM/MtNwM3
+	g7MXwtMjGJCZuCa3v5H8QrYvlHz3DgprlFngXvdHsBbBr0h0/aU9VssUtLIb/scfNDHb7BbuB39
+	ELnHL2BorrRKOGcNUfi2XQg=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jgmCZ5j7Cz1K9WT;
+	Fri,  4 Dec 2026 17:19:22 +0800 (CST)
+Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9880F4056C;
+	Fri,  4 Dec 2026 17:20:47 +0800 (CST)
+Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
+ whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 17:20:46 +0800
+From: Zenghui Yu <yuzenghui@huawei.com>
+To: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
+	<radu@rendec.net>, <wangzhigang17@huawei.com>, Zenghui Yu
+	<yuzenghui@huawei.com>
+Subject: [PATCH] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
+Date: Fri, 4 Dec 2026 17:20:42 +0800
+Message-ID: <20261204092042.1457-1-yuzenghui@huawei.com>
+X-Mailer: git-send-email 2.23.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,202 +69,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179637474298.2082270.12599021593852340696.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ whupemo200006.china.huawei.com (7.152.185.252)
 
-The following commit has been merged into the sched/urgent branch of tip:
+gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
+within the kmalloc() limit. It is broken in two ways:
 
-Commit-ID:     95266806273dfc1aa0833a8cf716442746cdc954
-Gitweb:        https://git.kernel.org/tip/95266806273dfc1aa0833a8cf716442746c=
-dc954
-Author:        Peter Zijlstra (Intel) <peterz@infradead.org>
-AuthorDate:    Thu, 03 Dec 2026 15:46:08 +01:00
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Fri, 04 Dec 2026 09:39:34 +01:00
+(a) It adds @istsz instead of subtracting it when computing the ID bits;
 
-sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
+(b) and it only updates its local lpi_id_bits, so the caller keeps using
+    the original, uncapped value when publishing the LPI ID space
+    (gicv5_init_lpis()).
 
-Sebastian decoded a syzbot report that can reliably trigger
-affine_move_task()'s WARN_ON_ONCE(!pending):
+The branch is dead code, though. With the current LPI_ID_BITS_LINEAR (12),
+a linear IST is used with at most 14 LPI ID bits. On 1-level-only HW,
+lpi_id_bits is at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS), and
+MIN_LPI_ID_BITS is at most 14 as per the specification. On 2-level-capable
+HW, a linear table is used only when lpi_id_bits fits in
+((10-ISTSZ) + (2*L2SZ)), which is at most 14 as well. A table with 14 LPI
+ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
+with 4K pages and larger with 16K/64K pages.
 
- "After the affinity of an IRQ has been changed, the
-  IRQ-core sets IRQTF_AFFINITY and wakes the relevant
-  interrupt threads which need to adjust their affinity mask.
-  The thread will then invoke set_cpus_allowed_ptr() to update
-  the mask. Based on the new mask a CPU is chosen on which the
-  thread should run.
+Rather than fixing the dead code, remove the cap and add a build-time
+assertion: the maximum possible linear table, derived from
+GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
+KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
+page/MAX_ORDER configuration that would make the table too large.
 
-  It is verified that this CPU is online however there is no
-  guarantee that this CPU remains online while
-  affine_move_task() is moving _this_ task. Since the current
-  task requests the migration the stopper/
-  migration_cpu_stop() is involved at which point the task
-  pauses for a while. If the CPU goes offline (or is no longer
-  cpu_online_mask) then __migrate_task() (due to
-  is_cpu_allowed() reject) will return the rq of the CPU on
-  which the task is currently running (which does not match
-  it's task_struct::cpus_mask).
-
-  The aftermath: The IRQ-thread's CPU and task's cpus_mask
-  do not match. A migrate_disable()-> schedule() will change
-  task_struct::cpus_ptr ensuring that the following
-  migrate_enable() will update the task to the requested
-  affinity mask. At this point, affine_move_task() expects
-  task_struct::migration_pending set but it is NULL because
-  noone requested an affinity change while the task was in
-  migrate-disable section.
-
-  There are a few spots where set_cpus_allowed_ptr() does
-  not use cpus_read_lock(). In the IRQ thread case, there will
-  be an update following if the CPU goes offline so it is not
-  really needed to block CPU hotplug during the update."
-
-That is:
-
-  CPU-A					CPU-B
-  irq_thread()
-    irq_thread_check_affinity()
-      set_cpus_allowed_ptr(B)
-        __set_cpus_allowed_ptr_locked()
-	  affine_move_task()
-	    stop_one_cpu_nowait(..., migration_cpu_stop);
-
-					<cpu-hot-unplug> // bye-bye!
-
-  </switch-to: stopper-thread>
-    migration_cpu_stop()
-      __migrate_task()
-        is_cpu_allowed() // false! XXX case
-	complete()
-
- </switch-to: irq_thread>
-   // now running with cpus_mask =3D B, on CPU-A
-   migrate_disable()
-
-   schedule()
-     migrate_disable_switch()
-
-					<cpu-hot-plug> // we're back!
-
-   migrate_enable()
-     __set_cpus_allowed_ptr_locked()
-       dest_cpu =3D cpumask_any_and_distribute(, &p->cpus_mask); // B
-       affine_move_task()
-         if (cpumask_test_cpu(task_cpu(), &p->cpus_mask)) // false!
-	 if (!(flags & SCA_MIGRATE_ENABLE)) // false; this is in fact migrate_enable
-	 WARN_ON_ONCE(!pending) // BOOM!
-
-Cure this by making migration_cpu_stop() call select_fallback_rq() in
-case of !is_cpu_allowed() and force the cpumask to something possible.
-This avoids getting into the situation where we run on a CPU outside of
-our allowed mask.
-
-Since the return value of select_fallback_rq() must, per construction,
-be is_cpu_allowed(), there is no point in checking that again, so remove
-the __migrate_task() helper and directly call move_queued_task().
-
-Reported-by: syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6a9919ac.94649fcc.25487e.0005.GAE@google.=
-com/
-Debugged-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Fixes: af449901b84c9 ("sched: Add migrate_disable()")
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
 ---
- kernel/sched/core.c | 43 ++++++++++---------------------------------
- 1 file changed, 10 insertions(+), 33 deletions(-)
+ drivers/irqchip/irq-gic-v5-irs.c   | 46 +++++++++++++++++-------------
+ include/linux/irqchip/arm-gic-v5.h |  2 ++
+ 2 files changed, 28 insertions(+), 20 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index e089ccc..54df37f 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -2655,27 +2655,7 @@ struct set_affinity_pending {
- 	struct migration_arg	arg;
- };
-=20
--/*
-- * Move (not current) task off this CPU, onto the destination CPU. We're doi=
-ng
-- * this because either it can't run here any more (set_cpus_allowed()
-- * away from this CPU, or CPU going down), or because we're
-- * attempting to rebalance this task on exec (sched_exec).
-- *
-- * So we race with normal scheduler movements, but that's OK, as long
-- * as the task is no longer on this CPU.
-- */
--static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
--				 struct task_struct *p, int dest_cpu)
--	__must_hold(__rq_lockp(rq))
--{
--	/* Affinity changed (again). */
--	if (!is_cpu_allowed(p, dest_cpu))
--		return rq;
--
--	rq =3D move_queued_task(rq, rf, p, dest_cpu);
--
--	return rq;
--}
-+static int __select_fallback_rq(int cpu, struct task_struct *p);
-=20
+diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
+index 9d60f474aa4f..79176a9a7c2f 100644
+--- a/drivers/irqchip/irq-gic-v5-irs.c
++++ b/drivers/irqchip/irq-gic-v5-irs.c
+@@ -7,7 +7,6 @@
+ 
+ #include <linux/acpi.h>
+ #include <linux/kmemleak.h>
+-#include <linux/log2.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ 
+@@ -16,11 +15,32 @@
+ 
  /*
-  * migration_cpu_stop - this will be executed by a high-prio stopper thread
-@@ -2698,7 +2678,7 @@ static int migration_cpu_stop(void *data)
- 	local_irq_save(rf.flags);
- 	/*
- 	 * We need to explicitly wake pending tasks before running
--	 * __migrate_task() such that we will not miss enforcing cpus_ptr
-+	 * move_queued_task() such that we will not miss enforcing cpus_ptr
- 	 * during wakeups, see set_cpus_allowed_ptr()'s TASK_WAKING test.
+  * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
+- * table. Systems supporting only a 1-level IST table aren't expected
+- * to require more than 2^12 LPIs. Tweak as required.
++ * table. Such systems aren't expected to require more than 2^12 LPIs.
++ * Tweak as required; raising it above 14 also raises the size bound
++ * checked below.
+  */
+ #define LPI_ID_BITS_LINEAR		12
+ 
++/*
++ * Upper bound of LPI ID bits used by a linear IST.
++ *
++ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
++ * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
++ * bits; MIN_LPI_ID_BITS is at most 14 as per the architecture. On
++ * hardware with 2-level IST support, it uses a linear table only when
++ * ((10-ISTSZ) + (2*L2SZ)) covers the ID space, which is at most 14 as
++ * well.
++ *
++ * LPI_ID_BITS_LINEAR may ask for more than 14; the assertion makes sure
++ * the maximum possible table fits in one kmalloc() chunk.
++ */
++#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
++	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
++
++static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
++		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
++	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
++
+ static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
+ static LIST_HEAD(irs_nodes);
+ 
+@@ -78,20 +98,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_irs_chip_data *irs_data
+ 	n = max(5, lpi_id_bits + 1 + istsz);
+ 
+ 	l2istsz = BIT(n + 1);
+-	/*
+-	 * Check memory requirements. For a linear IST we cap the
+-	 * number of ID bits to a value that should never exceed
+-	 * kmalloc interface memory allocation limits, so this
+-	 * check is really belt and braces.
+-	 */
+-	if (l2istsz > KMALLOC_MAX_SIZE) {
+-		u8 lpi_id_cap = ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
+-
+-		pr_warn("Limiting LPI ID bits from %u to %u\n",
+-			lpi_id_bits, lpi_id_cap);
+-		lpi_id_bits = lpi_id_cap;
+-		l2istsz = KMALLOC_MAX_SIZE;
+-	}
+ 
+ 	ist = kzalloc(l2istsz, GFP_KERNEL);
+ 	if (!ist)
+@@ -317,9 +323,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
+ 	 * number of IDs.
+ 	 *
+ 	 * For 1-level tables, we should support a number of bits that
+-	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
+-	 * the level 1-table gets too large and its memory allocation
+-	 * may fail.
++	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR to keep
++	 * the table small; the worst case is checked at build time, see
++	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
  	 */
- 	flush_smp_call_function_queue();
-@@ -2736,19 +2716,16 @@ static int migration_cpu_stop(void *data)
- 		}
-=20
- 		if (task_on_rq_queued(p)) {
-+			int cpu =3D arg->dest_cpu;
+ 	if (two_levels) {
+ 		lpi_id_bits = idr2_id_bits;
+diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
+index 299e75bc9525..1210c6de8452 100644
+--- a/include/linux/irqchip/arm-gic-v5.h
++++ b/include/linux/irqchip/arm-gic-v5.h
+@@ -252,6 +252,8 @@
+ #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
+ #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
+ 
++#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
 +
-+			if (!is_cpu_allowed(p, cpu))
-+				cpu =3D __select_fallback_rq(rq->cpu, p);
-+
- 			update_rq_clock(rq);
--			rq =3D __migrate_task(rq, &rf, p, arg->dest_cpu);
-+			rq =3D move_queued_task(rq, &rf, p, cpu);
- 		} else {
- 			p->wake_cpu =3D arg->dest_cpu;
- 		}
--
--		/*
--		 * XXX __migrate_task() can fail, at which point we might end
--		 * up running on a dodgy CPU, AFAICT this can only happen
--		 * during CPU hotplug, at which point we'll get pushed out
--		 * anyway, so it's probably not a big deal.
--		 */
--
- 	} else if (pending) {
- 		/*
- 		 * This happens when we get migrated between migrate_enable()'s
-@@ -8480,7 +8457,7 @@ static int __balance_push_cpu_stop(void *arg)
- 		rq_lock(rq, &rf);
- 		update_rq_clock(rq);
- 		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p))
--			rq =3D __migrate_task(rq, &rf, p, cpu);
-+			rq =3D move_queued_task(rq, &rf, p, cpu);
- 		rq_unlock(rq, &rf);
- 	}
-=20
-@@ -11392,7 +11369,7 @@ static int sched_non_preferred_cpu_push_stop(void *ar=
-g)
-=20
- 		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p) &&
- 		    !is_migration_disabled(p)) {
--			struct rq *dest_rq =3D __migrate_task(rq, &rf, p, cpu);
-+			struct rq *dest_rq =3D move_queued_task(rq, &rf, p, cpu);
-=20
- 			if (rq !=3D dest_rq)
- 				schedstat_inc(p->stats.nr_migrations_cpu_non_preferred);
+ #define GICV5_IRS_IST_CFGR_L2SZ_4K	0b00
+ #define GICV5_IRS_IST_CFGR_L2SZ_16K	0b01
+ #define GICV5_IRS_IST_CFGR_L2SZ_64K	0b10
+-- 
+2.33.0
+
