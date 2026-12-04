@@ -1,51 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383433;
-	b=FfVw8bhwDkBLoIsYBRWiM6bK47Ny71MAWw+BDNBVby+aV+xcEuCmxdTvLDyF5lBIOkDV
-	 +8OLZUq1ZUt6jkJUUKlsZzCTy55XhQFpI8usaBTdm6zr4PJ72HoSG7Pph0Fi91dYsBLwG
-	 0xRFDF7RyCa05I4XR6TgF99K2zrQXb+T2BqehK3rH1ZAgqJslqdnpZ7ww7qvzH08v5jmV
-	 TVrxeRoEpEz0ygzB9rtHx5YhWlxAyGht/MBiSika7afAXt2JgoaHPVb/LHBLIjaMODtAW
-	 UAuu9vMlVKVjO7oEZkoSBRJeO/q3Pf40nps5oC335NIEYfKjF/Q+DnVOoFOkZjyXuzg==
+	t=1796383441;
+	b=0ohrBoWP2rKS7F9ZmM4qVehahHSWEQ4V6sGH10rklCc2tT51W20fYEYSiZ4g1RR19Bd/
+	 d/37IlRIGg/0Gimv/fvCsNMoCYkRsbm0QeFy2Pazz+ufDfie6jQXfgQf+3ttsY3VWXa05
+	 K3WMiR3fSOpOpxQh1ejL5PBrX/02/O7lUtsiyZgtRpF/yigwv36CPQgz3DaUOEqF+VwCi
+	 8AzeEMQ9JeuqQUPFYrMf/DsEzHPR2/lSNDdATv+E37E2OVDAjOWSBXjITNcRJlcOkHF7u
+	 t2hd/mfcR5mNzBgalava/F2dY4Nv8rNC5DRSeS1PlJNMtN6NNrDggi0ngU6Rd2RcedQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383433;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=OnRQE39fCTJrc6iXZCoHjK2g9Og3GsoCuiHTjqLBKpQ=;
-	b=sDcz5XGtCSNR7BR0KKcA8SAUtyScR/y6MkLyZ3OLg8W0yI6t3bCzNGDU20XyjVZC/HYn
-	 hyd0zynvYH5sMsIqqtSUEyJHkhfrZQOmBg9swLuvWgTgJczd9CoeZ0L45wFkBk+ZrcxYm
-	 jJdn/qCRYiYJ7hJaAWP+Lv/sa43Wt0BUxY4qLoSN16XvdjfFmMxsLBrQcQ9M61jbYAepJ
-	 Px5dVtDjv7cmrswy90zHw6FflRPPL7bbElwKjRoAqCbtfhNsJdixaBOl9kv+kxfqSYvVz
-	 kJR6BCjvlMFsZbImdDan1P/dRuetV2v9Aqv7aIj4v7ydVXEjg9+zfxN28JxCpcGkZHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3sULT1BGDKawuR3p2tP00dsGna0XYxqBfQTn9VewC90=;
+	b=GotURCLQnDuDO+7oVDBqux6aTeCQj+a7t2+TQGd0cDqdv5ZErXpZxTdyfD1lFJFOW3zU
+	 ClXS9GYjPdObVNFet0jcxi1ygtsFbG5zOPImpBLpfWtxxE+Um58OwlJ85iK1ZpofyqrW3
+	 CuE3E81mhwWavXQVwiKQqroAaBke2C6TqMFDpaNSoYL+7eZjaLZYtHVkxPIxfxJ2QkNND
+	 sgqXlZ2VwG7ervyrmXmD+SCPit/hNIxmzhG9rInw35Jbhj4hSpwn2KDymuEwr431l2XlQ
+	 2UCTpQ+JjH8lZovYfrVG1uTUttzc510wifjMx008cWbqUXQDZveTk9FbVKoIOLXa7Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gcPoRHog;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95F5460A260B;
-	Fri,  4 Dec 2026 11:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F5460A260B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZg3kqLq;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA89460A380F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA89460A380F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gcPoRHog
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4245516A3;
-	Fri,  4 Dec 2026 03:23:49 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BE3853F632;
-	Fri,  4 Dec 2026 03:23:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796383432; bh=DqjyVq7JakixKqnBXWBvBLDHEFO46I+V1BBsDnCge5Q=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=gcPoRHogMvNEa6xDaLgWrZ47sOHTFDCVR7MnrvBsLZBt/W9tdCA4jfj0ty0DnUEi+
-	 xVCEdFESGxhG0AGWHBZJ6fFeEUEk3S+P9wbyURfR5PZC1Qa4B6RA4mSxF/eYXejH9h
-	 Wx2tcRxb5gXhC1245PeW67rPBs1+4JmGHqVZjNzs=
-From: Leo Yan <leo.yan@arm.com>
-Date: Fri, 04 Dec 2026 11:23:29 +0000
-Subject: [PATCH v2 7/7] perf docs: Describe multi-record thread maps
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZg3kqLq
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f04fab527eso8725315ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:24:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796383440; x=1796988240; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3sULT1BGDKawuR3p2tP00dsGna0XYxqBfQTn9VewC90=;
+        b=FZg3kqLqUn5Lc7ApPfPbLUK8LXN0INGXTjA6TqHpZMJ6PZJk8exOvw1MNkWMxCcSqC
+         TTjC8+fMZMkcc/bQlLF8/UlOTTstv3YQ5Co62NO209GK8tgJM1G49zJpSR7a49q2+LgX
+         Ba+eoPnExl0FroQPTmGr9XdH6dCkKe4wks5DrULzeLLPFm6hvS/C7fUN4tGvEryvkQUd
+         y5Fw1hETqPu8mq39S1PXDcwJqaZxSW4g7jHoFprKftkvR0x1AOOkhf1mUZTrZNnGQ3VU
+         YlgBQY2EzN2FY5uyqEEOgj7hCMOAdb977Z5UsRsY0WPU1EZUbrpWlTjGTsv5o+2W+L60
+         MnfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383440; x=1796988240;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3sULT1BGDKawuR3p2tP00dsGna0XYxqBfQTn9VewC90=;
+        b=VowZSO0d6xmyYNP2X+DnMYcXH1Z7wNsuxhuODKNiK6k4PEHxKJYNeu29t61IiprI5D
+         GbEWg9VXFkL09bgAK0ZnMqKivzOPkz9QkTgo3tkIanTWo1UvhzDxt61BcOiAsOKdzqX5
+         rUDxO2lqTTLsU4Z2RVAs3alAtpeFTVeW53Ni11Rbzs/Los3rhTl+4buoAXZj/8GNlO33
+         Obx3psxoaeHgz+6l8ZBxY3eTNhpah2XQQIfId1m9j39ZeM5xNXPLzt2gEjQaJOwSX86R
+         wjd8byArUYBjHkcbr+dzvaRbGnyckNueY18lTEu0S2nt9NrFZPrgjvmvsc4gm/BVr5OR
+         nWQA==
+X-Forwarded-Encrypted: i=1; AL+hErGDN91Og5itJ3DKZguLR8hqJpLhnY5gtzc/6Vb8JdcU8lYaNUwgzqsDZi1YEP2f3xXFD0rw+y0cU6ysCQI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHw5CIbHttyH0uFdmUrjPxn0/GGPGbwiSKINqbTXHzdzAj48ihq
+	vldcPuqKuU7RxrSf8+XRTsys6oC7SeEP8IH9wGcApB796xH4D2kdnEfl
+X-Gm-Gg: AZFdTZeCExiPy27GqnWiBYGty83tSVZwbuM/iKIhlC0rqsQN8Vo8QeEV+kJ0RW1K23j
+	cuIhB5cW2UQN3fp91ROJgg+ejWB1Ir37gx7m09ztD1p9dZdxYvbN5YMhaKI//puHMxzIq6QYsfx
+	K0q75RPD2Mbbr3lsPI+k/Ez1tOe/flP6z4r5xQEl50mw8nC1gg2jWIzN45lkjdOaMapDVOfLyXP
+	zM+T3M0IrplZ4/+r21tWcA/VW83Tnmab4j5Ggp6/voDL3hYOik3joiolTKKpKuM9rh3l5R4br4c
+	RMF/DMaIyZmbFgrwLD6vhxJ4E9wOv4OPP5DTUfJgRlxe7sgyn6ms9qloYgceDS1xzfYZ942VArn
+	wEiMNBm7Zgd5+q22rwjO9P4DppfAhLXFWtVZoCJvxyBUQ8+foeQGb9VTvi8N4IwC02goNitFfKm
+	VADc/Ea5QdNo3P/Nnu7VPMgvyv+o0J0JpaMwzQdKvRo9z5D41i7dwEXypfuLXYkjwWyg1PKCUWz
+	2QLa8yRLIoDu/zreYCYqOfLxf+HJuOnCEv4mFebXki0uGXutIPizyx47cQtp23oAWp7agEhhUFe
+	JQnzoBN2xk1T+j+Sg2JKX/xGYgr39dd2s9Rh3dml4XXu/VDfqvq7O03rKyrbNDQOl5aOKhvKdlW
+	9lm7OLIHPUtuORYBVCNhHzRMpYsn1AnidAVIttJ7jECpS
+X-Received: by 2002:a17:90b:2b4d:b0:3b4:9d6:5be3 with SMTP id 98e67ed59e1d1-3b5e063ebb9mr1543583a91.11.1796383440216;
+        Fri, 04 Dec 2026 03:24:00 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm9273523a91.15.2026.12.04.03.23.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:23:59 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Sheetal <sheetal@nvidia.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kees Cook <kees+treewide@kernel.org>,
+	u.kleine-koenig@baylibre.com,
+	Danilo Krummrich <dakr@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Piyush Patle <piyushpatle228@gmail.com>,
+	Chen Ni <nichen@iscas.ac.cn>,
+	HyeongJun An <sammiee5311@gmail.com>,
+	Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	linux-tegra@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 09/11] ASoC: tegra: tegra210_mvc: Use devm_pm_runtime_enable()
+Date: Fri,  4 Dec 2026 18:22:18 +0700
+Message-ID: <20261204112220.63695-10-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
+References: <20261204112220.63695-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,76 +118,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-perf_fix_large_threads-v2-7-a6c077f3037d@arm.com>
-References: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
-In-Reply-To: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Suyash Mahar <smahar@meta.com>, 
- Amir Ayupov <aaupov@fb.com>
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796383419; l=1961;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=DqjyVq7JakixKqnBXWBvBLDHEFO46I+V1BBsDnCge5Q=;
- b=EokjswEzEt088XDJTdSib/yIfTxRVmfrFZ/EpAntwggP74/lhhpS6tpdbq/p8DXPtX5JwbfHI
- kgtaiHAI6QdCTG54Udzwr6roNcxkxmdx8of/fbEazdIfNESH4UXdQdp
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
+Content-Transfer-Encoding: 8bit
 
-Document the PERF_RECORD_THREAD_MAP layout using the structure names
-and flexible array declaration from the code.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Describe the continuation flag and ordered assembly of split maps.
-Explain that readers must collect the complete map before allocating
-per-thread counters or processing statistics, and that split maps
-require updated readers.
+Replace pm_runtime_enable() with devm_pm_runtime_enable()
+and remove the redundant remove callback.
 
-Signed-off-by: Leo Yan <leo.yan@arm.com>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- tools/perf/Documentation/perf.data-file-format.txt | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ sound/soc/tegra/tegra210_mvc.c | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/tools/perf/Documentation/perf.data-file-format.txt b/tools/perf/Documentation/perf.data-file-format.txt
-index 359d6ef0c80aac26a02b81ff590c3545daebf40b..4d6e81e65b59587b867b747d821ca2f1f03baf03 100644
---- a/tools/perf/Documentation/perf.data-file-format.txt
-+++ b/tools/perf/Documentation/perf.data-file-format.txt
-@@ -656,6 +656,30 @@ struct auxtrace_error_event {
- 	char msg[MAX_AUXTRACE_ERROR_MSG];
+diff --git a/sound/soc/tegra/tegra210_mvc.c b/sound/soc/tegra/tegra210_mvc.c
+index a3f8aeb94cef..c39d29566209 100644
+--- a/sound/soc/tegra/tegra210_mvc.c
++++ b/sound/soc/tegra/tegra210_mvc.c
+@@ -739,6 +739,10 @@ static int tegra210_mvc_platform_probe(struct platform_device *pdev)
+ 
+ 	regcache_cache_only(mvc->regmap, true);
+ 
++	err = devm_pm_runtime_enable(dev);
++	if (err)
++		return err;
++
+ 	err = devm_snd_soc_register_component(dev, &tegra210_mvc_cmpnt,
+ 					      tegra210_mvc_dais,
+ 					      ARRAY_SIZE(tegra210_mvc_dais));
+@@ -746,18 +750,11 @@ static int tegra210_mvc_platform_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, err,
+ 				     "can't register MVC component\n");
+ 
+-	pm_runtime_enable(dev);
+-
+ 	tegra210_mvc_reset_vol_settings(mvc, &pdev->dev);
+ 
+ 	return 0;
+ }
+ 
+-static void tegra210_mvc_platform_remove(struct platform_device *pdev)
+-{
+-	pm_runtime_disable(&pdev->dev);
+-}
+-
+ static const struct dev_pm_ops tegra210_mvc_pm_ops = {
+ 	RUNTIME_PM_OPS(tegra210_mvc_runtime_suspend,
+ 		       tegra210_mvc_runtime_resume, NULL)
+@@ -771,7 +768,6 @@ static struct platform_driver tegra210_mvc_driver = {
+ 		.pm = pm_ptr(&tegra210_mvc_pm_ops),
+ 	},
+ 	.probe = tegra210_mvc_platform_probe,
+-	.remove = tegra210_mvc_platform_remove,
  };
+ module_platform_driver(tegra210_mvc_driver)
  
-+	PERF_RECORD_THREAD_MAP			= 73,
-+
-+Lists thread IDs and command names.
-+
-+struct perf_record_thread_map_entry {
-+	uint64_t pid;
-+	char comm[16];
-+};
-+
-+struct perf_record_thread_map {
-+	struct perf_event_header header;
-+	uint64_t nr;
-+	struct perf_record_thread_map_entry entries[];
-+};
-+
-+Large maps are split into records that fit in the 16-bit header.size field.
-+PERF_RECORD_MISC_THREAD_MAP_MORE (1 << 0) in header.misc is set when another
-+record follows and clear for the final record. Each record's nr counts only
-+its own entries. Concatenate entries in record order, preserving their
-+positions, until a record with MORE clear completes the map. Consumers must
-+assemble the complete map before allocating per-thread counters or processing
-+statistics. Split maps require readers that support this convention; maps
-+that fit in one record are unchanged.
-+
- 	PERF_RECORD_HEADER_FEATURE		= 80,
- 
- Describes a header feature. These are records used in pipe-mode that
-
 -- 
-2.34.1
+2.43.0
 
