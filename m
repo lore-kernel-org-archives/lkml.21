@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368911;
-	b=vQxcJY/Xc6GjuKVgV7ggM6Bu5Lo+ezHjOBsgkXQzWgFi9TA8CsJ8tPVImdqXyXCRh70z
-	 pcuy80uAkyWxWDgU0IRmOq9Ve7dur+IiSEbR5KJaA8VNkFicLADU9qVf2UuPKioUaQK5u
-	 TNA4/oKystx07HJqyeCpk4mdkfzzT6UxMq533TsOwR+fujQ8yiPk65GAOPlpbFdyB10FZ
-	 Q15+UIRdXhDibULxc62P/LxQBA7sC7Z9yp4T85L7Q8uvMhBfSHrkGPr+uasglPnneu6+R
-	 +7HD/6jSO2LZML5cNbhj0Nsr4cIVgzlpwVoeMpfJZ6fqbTZS5aEjcOF77G6Q0AJzvJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368911;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=eMVFNzWfHrPJFXGTrVFyxunu4kM5Sj24wD0ih3U6HxU=;
-	b=JLM7mQz0hyKt7MPl5MUfvwdcDIQG7NbdwJROM9EweEjX4mBXZ32ePPBwZyvV0IJ7hmki
-	 oNbdvCWH5ebXgwu1McuaXwERfs6E8MfeKioGkLEsH6gfmV75fkkLuEpSvYfkxbfdnYvgS
-	 rnHVtmcCSBJ22nq46zzeKRKngFzPtptX2w/oWGqisc5DNnYxbMKVJWt82wS6wEYfTGrpT
-	 1pkyzEftNBKnwwxcEjw2cxBIUEaLDaOXSeLfhwLjgYGQFEN+pq1XYP+tsY8bGM8OdRN1j
-	 DyXl+ckZtNmywb3pFDZir2YVkLQMA7XEF1CQegG2P+b3KbCTWzSEciIhdE22Sf+CSJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=A21YUgbK;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1DFE606A339;
-	Fri,  4 Dec 2026 07:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1DFE606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796368912;
+	b=O4VuOqRrlEZwmq+7A2fyoQhPu66iZLL7E31IjQIe5KgNLjH3rwd52U1NkB/b1M6SGRxY
+	 x7JyM4DSE3lebWRS/1ZWxOGEPmh0+zMgLFlP2/52e2gpGJbzHtV0LlpBV73mpBB2hS3Fe
+	 3/39kXzJRr2KWp128L6HYEJ66kT9pX7knn7jdFIGGvQzoSrGKz/gLaUfMrxyQ0KzUXgGj
+	 OfNLDMM4f2pnxnfFr9Y3M7h+qUzf+C311kfTCwIXEZ7i/OLB8Wa+IQiW4FFI7GG91gtuN
+	 v6i+g6hPHVAesMv/9B6/kFPfpfWH8TnnxBCM2BCzKodRJPeOEa1sa1iHzXBbWhRg7cQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368912;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=JOp1BtpsWboOjWE9t/1Ml9G3n/L5uxCHTXkk2UV9OkE=;
+	b=KL1Dkfx84t2CVjoIdITVGcvRqxhL31PIRzFdnZ4azxhVvUKSWxf9mnKGYmHI7qZY8t9C
+	 zQ4yMnXF5aROrkhGTRNeF5mGFQ771paft8scYrPAsCB9ihmtqcJRax2Yu1Yl5xt+rgcCc
+	 hXHmUqmx57vekCtafzj56lby0oZFsqbeWvjYfZR0+s92B40R06HCmRq4K+JSLsEtCDrg4
+	 ngFMVHgPiwMhv9XakBSZBEqOvMKdqkc3K40F2b68dULV9dcOxb8Wp78uBMhWGK1x4RqED
+	 csCyu6gki3QFtB4BmyyYjj1w2PYPIkQM9u3BMrGnzhZngbYmc/oZmumsSl5Va8hB6Xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pppi3NMi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B412606A682
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:21:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B412606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=A21YUgbK
-Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 9F92C20B716D;
-	Thu,  3 Dec 2026 23:21:29 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9F92C20B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796368910;
-	bh=eMVFNzWfHrPJFXGTrVFyxunu4kM5Sj24wD0ih3U6HxU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=A21YUgbK8A3Ij6lNMI+V55W5ZssSsaR8PYlNHutKO48aEoeI8iv/LgmeK5xeisX9u
-	 7F8yuETSsnlKlzvDFUxbcvF1r5ZtKO0o4soCYoZ1+u6vI9ePme4U5BV6BleoHLS/yR
-	 jpOkNvZZWBIhpTwyZpHALok8DNr7BqclCjR2+U+Y=
-Message-ID: <111acb39-eadc-42ab-a74d-7ad95cc232a4@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:51:27 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pppi3NMi
+Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-86203d56413so114484a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:21:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796368911; cv=none;
+        d=google.com; s=arc-20260327;
+        b=J7dW/84dk1mRKBX9Q8T8sTRhedhcYImFcAQdKTwHLUN3soHOCXY7ttm6xiqh2AlSQH
+         Th4b0pZ+JkM+/mCh0kQCi2VtRefTTkR0yTR73wGzU0+ysS95Gygc/aTybsgwLy8lSfGF
+         RSGH2xt4xMIfkNfgsffSi5YK7Z1PeFGjKyVbPNEs4IOc7/HjtzVVYGO6s6iUB0el9qCz
+         Cc5ySIo/iDchlLVyp/392t00EUG9mOrZxc0DNOx2Czyawvdfa8dFNpN9dYffxclIcWDr
+         KmCrU1j3NGsCZ9Y22/z0N/p0PG2iQhbMw0GTgTCmXjJBU7WWVpZyQ46wPW9QPaquU7RH
+         NBug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=JOp1BtpsWboOjWE9t/1Ml9G3n/L5uxCHTXkk2UV9OkE=;
+        fh=ML5WOlNFYKP1gLT53Es6hhGakqhgV5KCa9vfqtHeXM0=;
+        b=hux1UoCNYHlnozyXal2OPT6aNxOXXdZ/vKerkCsP3/BGWExqi5swCSTBoQoPlB1s77
+         Q4M7V6h47oknQu21pqjmX4gGZqAN5ob4/70CXrFbSgk+K5vg6FUTv/JPgAJjTF4h7c4v
+         F7gjLAWOdhV8buAJiLcfAXbn1LFWAscNZ3H8FbdXeKoARW+uKR497b68ysMYYJ9yLBp1
+         CYxcuaSyIx64sB0KLC6DaEy8R3y0CI2UY9ONDmoK66GEyqYhxbI+YHOJnelHVHyWn+mf
+         FZxNuKgAQaHZNHfy8MEQJCxMaKwTP3eEccUG8Xi+3oQtONjIahe3Hf2Imt9TR9dnHuN4
+         t+Hw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796368911; x=1796973711; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JOp1BtpsWboOjWE9t/1Ml9G3n/L5uxCHTXkk2UV9OkE=;
+        b=Pppi3NMibBwfecw8vtHsJdxGFyZdBYzxCyi/jdp8MjMAKdwUzA7Nhup6a7GY7jFMrv
+         NQANCqd4hHFynes2jXGzfTK8OJYKvZz3u4w8gbtnV8yLY6Hm/TjzLs2QJ4/U9C0cLJwD
+         xyGguDm591GJR3iitavhqqbw3YmhO0/vbkpYARuCb5cPEzBvj/KI4wUeQoBZ/Y3nOo7y
+         HTozhlaRsBPn4Pm2+xe21QfYX4r9rVKtAkIzNIJ2Nep7L2IYljGqg0ivXiThNeN2WAxH
+         AAlvQjvAPi7pSghhIaY+XhEBEzxEMzORNuoqhBbPbfS7RwC9nq5ufCP6VgjOlsB3ehKh
+         saWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796368911; x=1796973711;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JOp1BtpsWboOjWE9t/1Ml9G3n/L5uxCHTXkk2UV9OkE=;
+        b=SiuDr6aCr3FvoqVH+QqNOnR6FH5Sj1oHLBMvdaEoVIdfXiK+809sXB3OEa+Jm8HfOj
+         u4/7JUIjrXqCD8RRKW69bCDZZlmYbGJSQAJnBOElyh9q4zUpnARWr0z9vS3O8OX13Zbh
+         e/jwwp9tvvii5S1G0W9IMVlhePHz51mNgLh/t6AApv5Zvjzs5HzXCNl1zg/9L52VA/O7
+         rLlLoYzz0vsdFZjz5J5B3CFKxyJjjNsYpQMzzEbaH0vls16j+O572y0t4JNHYqAZU42m
+         r4N0sSWAwqy3ZXp3Utb5YtpBAMEu7DywXZvE/tuC4v39k/SbHPbOcUlVjVDjpuqhkv8A
+         +qIA==
+X-Forwarded-Encrypted: i=1; AL+hErGodhqiraqN0NtXO0JUaE10kiD22xzmR/pQIky4m0PK9ri8Xo7sN5xbJe3uFM4/C8vtqQCyN6WAsW9qPKI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9C0cidPMRvZZCIdJ2seGhxfqVH4pc5Ju4urh2o3boukxCwSJUu
+	6vnSdy21o2RKMM+ySLdhdsker7Ur4pKNG9aT7PdU9k0A0DTHIDtPud9jQoTGjliFgKpwTc58/6C
+	5sSDKM9in/laUFHp7fZHapoLUkm4KFF0=
+X-Gm-Gg: AZFdTZevacVtlUsSXyztpBMlZg5sL8RDBdT25yg34J4W4jIwUvWRETy3VJP5QJjoz3Q
+	EVNCY7ErQ/MPBF6Kh/fEmSWsABeT0vDXhjtOaAf9VHifi2ogkVF9JikUdyzeM6B28Y3EeU0HsdQ
+	UojhYEcju22Msc9rT0EieVKbjZJ+DLIgQ2ECVaxKgdN2TiibN4Ny6rOs+tg936ND7H+yLto7hhl
+	QU4fP4fCeBFELqdol77Ck08As44RjKmxJw6Xq2Q9rb/YjAGwnsV8r8hiEZW0ZQNjDp7BnfScN7c
+	4/Fw7KAc4Hh168LWYvVxYLhwXBVt8yyifro+aRujSKIQJoLNJ5j+u+WW+vW+ytnxycGx8RpiWf5
+	JaqlNtneJqiKU/j3DHTm2XwmYUsIpE0+1LPWWIjoictPW5YdKD1nQ8Ytg16KIh9oBD8bX8QP86u
+	YC6sRgqTxnhalfv8xWSX8G6Cd0hugWE427Mo8pW/V/Ulssd1zqUuwR
+X-Received: by 2002:a05:6820:810:b0:71a:de33:922c with SMTP id
+ 006d021491bc7-71bf205e405mr904566eaf.45.1796368911128; Thu, 03 Dec 2026
+ 23:21:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,127 +104,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/14] leds/trigger/cpu, hotplug: Update name & callbacks
- to match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-9-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261029225856.1173-1-dennylin0707@gmail.com>
+In-Reply-To: <20261029225856.1173-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Thu, 3 Dec 2026 23:21:40 -0800
+X-Gm-Features: Aa3M54oCQPAFos9hBYQbbTQUA0Wo_d3tW96EZq-mZdSAGK9_Ge0m51PWVemy_zk
+Message-ID: <CAGEkeHfdA-nBfEXQyy5K463N2Q1xXwfnQBrz6Vrw2_1CAOcTuw@mail.gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: preserve colons in volume labels
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, xfcyhuang@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
+On Thu, Oct 29, 2026 at 3:58 PM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> With the ads mount option enabled, ntfs_nls_to_utf16() replaces an
+> interior colon with NUL. ntfs_set_label() restores the full length, but
+> does not restore the overwritten character before writing ATTR_LABEL.
+>
+> For example, xfs_io -c 'label -s Backup:2026' succeeds on an NTFS3 mount,
+> but the label becomes "Backup" after unmounting and mounting it again.
 
+Gentle ping. This applies on top of the symlink target fix, which adds
+the parse_ads argument:
+https://lore.kernel.org/ntfs3/20261029203457.59990-1-dennylin0707@gmail.com/
 
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The CPU LED trigger registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-> This is misleading because the 'starting' suffix denotes the earlier,
-> interrupts-disabled STARTING section, and not the ONLINE section.
-> 
-> Rename it to "leds/trigger:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 73c1b41e63f0 ("cpu/hotplug: Cleanup state names")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
->   1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-> index 679323c2ccda..5e3cb6c98843 100644
-> --- a/drivers/leds/trigger/ledtrig-cpu.c
-> +++ b/drivers/leds/trigger/ledtrig-cpu.c
-> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
->   	.ops = &ledtrig_cpu_syscore_ops,
->   };
->   
-> -static int ledtrig_online_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_online(unsigned int cpu)
->   {
->   	ledtrig_cpu(CPU_LED_START);
->   	return 0;
->   }
->   
-> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_offline(unsigned int cpu)
->   {
->   	ledtrig_cpu(CPU_LED_STOP);
->   	return 0;
-> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
->   
->   	register_syscore(&ledtrig_cpu_syscore);
->   
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
-> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-> +				ledtrig_cpu_online, ledtrig_cpu_offline);
->   	if (ret < 0)
->   		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
->   		       ret);
-> 
+Could this be picked up?
 
-Looks good to me.
-
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Thanks,
+Hungyu
