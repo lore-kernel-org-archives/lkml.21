@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364190;
-	b=ENNB0Zkg3J85V9TbF+crQGX9RMqx4WJsV+6aj8kbQDu8o1A2bveqYiS+PUNEjxoABs6V
-	 qoXIjBrPLwpTV/chksUk55LTFuIQrlp6sTz83+OywpShLINWlbYp/dh68QkkghL1S82nH
-	 zWP329A2Qw3mYWUOuH8LtUaeSP775C0HYnR/PaU4h4rTrfbXC07thHEW8B+DV8uR5EDA7
-	 z+ANqb0NnzOo+AGVfPBKm/U7cL9OH3taXkaKHf4VbdWK81iXdU2GJO9REp/C18by9FbWg
-	 kZqzcJPlRy06S4SuYMTEWS7rqPzRnyHmn+K2jVhrJEG2i7mUDzuyU3h78G5+P/l6lTw==
+	t=1796364241;
+	b=kVTAu6gVVAvBAwp690aC76Hlrn9smo5doJJKDI9ABBeN3tnr8PCmMJyKjzNBXDHyWjh2
+	 0tnv5b85K1BCzRyAibGywbdSdBioyHi7zScvUyjQDi41XrfCzJGRzCVaqaQ402Pnr6M4n
+	 5a43CnrWOmCpDypwy8F3rPk+EN7i8Ta7oYkRQoZk3GjiborNkdNT53PNJpJa8u3r10QGG
+	 5FfU6hvPlUfqEBSZPJ31ePe+r3Q0Qdy+B2lM2Vvtzt36GZRj02e1yFtrhfj2PU5Q3igc/
+	 H/f+M1i7if+ufxfWcgNB79pDboreotpijK87WFgW400B8E9X/i8wouvO3OU2iQeVLGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364190;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=WX/rGPcAgudMwxFn96We2ERFqu6dTG3OI0+0qZDt+Tg=;
-	b=4LLko5CmRANieH+b26qS/FNeGVXmfdp/Ah8deHCxoOEVxlYozmrSeeQ0B8Ussgf1Rw31
-	 KD3oQjY2BDEywVCJ89FPbe2X+z3DgyV6fktPHlOACZOjDEmFS1SHxOJhYTuS/IosGSavv
-	 r7ocjOs+hfy3ejUe16EoQ85I2Wvv/XJ9W6sDZMAe/JijyW0yi+rmoG4PF2kXx9seUafKR
-	 YwvkTkHdOHe5PekBJ6E/+nK0fbAveqS6FZNDO3HcNFIlXcZDkZpSE/l4FKkfmy0Cef+0O
-	 3AbsFbfnoRojzTXW2kUfGXL/t6UfmNiB0DWmD3/0lWNO3XzEIRCq/MAZyqDG9gdEPvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364241;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=mAOHDYqfW58jdJbYjXiWxn/A+6JC4fjzkR/E9fHmybM=;
+	b=h7hiOev9497q5F8IbrkZvEHpGBIKqiYEL1O+K9r9M9ipEvrcgI0gFJzqs6Csui+QgLZN
+	 UakLO1Ri+/onaNRucj7F0/J7dLaJcwQXePbYKFcxD/b7AoumbVAYruHSoGlR6gYPCGNNV
+	 T3ByFx7j4wJp/ftw3Dq5ut24mP0UM3rcWIDf8M2UtECgjjwVo0Mma2Ft9oqmUScz/feQC
+	 aFIWRZ1ggF2Xo8DvNaJ53SDThYWKFA+L4ZgWrFv7jSmmhSkJHqGRm3aJU3VS1xK+y9p6+
+	 Hq151qsIITa8L+XgJg8wm6L3Wy/qCGvx2Zw7RXh5EN6g7SYQBBH5bQZ2OiCBEeGpDFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wJWb3iNC;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fGp5Q9f9;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7029D606A32F;
-	Fri,  4 Dec 2026 06:03:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7029D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857FA606A322;
+	Fri,  4 Dec 2026 06:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857FA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wJWb3iNC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796364123;
-	bh=WX/rGPcAgudMwxFn96We2ERFqu6dTG3OI0+0qZDt+Tg=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=wJWb3iNCViPVI3sHLR/7da1bQ7AaGMZDdxcoIOaK/UYIZjj2US1Z+adh/56jlgmoa
-	 6lYXRNtz44uAuhczQISHIXkPUSunS9yVy+Rie33rnfx05Zdd4uK9u0xbIsrMpoJ8tD
-	 S+FkhnzROJRXWJxrGliCMlqydNN3WtN3LIJwMxsQ=
-X-QQ-mid: esmtpgz13t1796364122t3982262e
-X-QQ-Originating-IP: ZdXTIupR8NHKSMIZgnDJz8BsevDgeLeh59MFzZlhkQU=
-Received: from = ( [183.48.244.222])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 14:01:59 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5743493020452660379
-EX-QQ-RecipientCnt: 18
-From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Date: Fri, 04 Dec 2026 06:01:35 +0000
-Subject: [PATCH v5 5/5] MAINTAINERS: Add entry for SpacemiT timer
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fGp5Q9f9
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796364236; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=mAOHDYqfW58jdJbYjXiWxn/A+6JC4fjzkR/E9fHmybM=;
+	b=fGp5Q9f9WjWlR13Y6qyJl7ieNBvJ/VaYPMcO5I+mQvBvhQ9zBDBLoVe5MFM2HM5pOtRm2vhnDkwVFipVmgjaUFBgEuvkw4rVddJPr1J9lA8uVcbonRaFCZPGZvTJNnBBJCadIEeg0IbpwmwpiFWcamtx13w83g2lzAj+uNTF8o8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=34;SR=0;TI=SMTPD_---0XGGDdGU_1796364232;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGGDdGU_1796364232 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 14:03:54 +0800
+Date: Fri, 4 Dec 2026 14:03:52 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Nicolas Pitre <nico@fluxnic.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Jan Kara <jack@suse.cz>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org, linux-mm@kvack.org,
+	selinux@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] mm/memory: store the PFN of CoW PFNMAP mappings
+ in the anon page offset
+Message-ID: <axJXyCUYbI04U4FG@U-V2QX163P-2032.local>
+References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
+ <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,82 +85,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-spacemit-soc-timer-v5-5-c863b6ffc645@linux.spacemit.com>
-References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
-In-Reply-To: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=896;
- i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=JFB+ADNoy1EOzitKWB71dWZr9eVlaWb5pgrLhSxP8c0=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4bY3y7LCrIWUSx/2SOyt3L6/6MtBcxf3B9N4u93Zc
- m3eMCV2lLIwiHExyIopsnQ/4NlW4BNlWyBQ6Aszh5UJZAgDF6cATEStlpHhXmm6yYVNSp7vVr8u
- 32NRnPo7kvPmy73P7Ry3L5lzstf+BiPDjq+GXz91BG1akK1+KDngX8MfB6kZ7gs7IlLyNm2+lsT
- ICgA=
-X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
- fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NyTsQ4JOu2J2Ac6lHAqFDOgMxFwf8Kg5bed7F5M7Vq+oBsZHDXZ3pbgw
-	41hGEYebPcMcta7ovDItckVEAq23YqUGQP6wczRipdZ530Qni/BiN36zMXororqGLtZakY3
-	Tr8fMBpxwJN819df52rsaoI2v92gasjX+oCj8eFT8YX4zsaxtp3REOuweMKJ95zQFV/V1/6
-	NOqK2b82wCpmZ/VuM1blZ5XhmcZ2P2/vFjvEd4fnEmksI2ivXWzAKxfwliyhWwQoP6gzEXG
-	khGrpTH1kfHJDL9RAgkhzQIPmtA9ZX4CssJf8UGWV9xK2LzPvHR36Dz0SW4rq8W4nNVtK7K
-	EheCqBFiWR5jp4/2a0fSsWjFEkZhNW0zuN19ppipbnpOO9SGFOvZKxvswubwBsiWj4JMEy2
-	fuQjiWKvZ5HTXoybeTfxbk2MWYRBHeRn6BSSJBePxPWvW6p/rzbR0/cGdXjWjKZUY2Bb4O9
-	rz+NAAUEK2UGMrf32+BsPJx3HL6OJv2P2KD+VpK5x6suHgVR4blchY/jP77yQ7Pvk8qfvpF
-	3AGMXrddPjdDnMqAlxohAxMkJ1Tfgf0/Bv0GLm7NDJFfhxDYTaMpcJvoqAlHgOPyKzC/0iw
-	X/XvluntFL3gl5pfxGANlBIlzw7GmN1YdI+oLumxOFKiCBeIfXb1kx4mr4ehll7AdorbDtL
-	rwyUrFXKPIEjuYvXV9C/T10dErN6otRsPMIiJ860K3ZOEqh+jJlPHmlDGplxGdIq+mRCRQ0
-	KagR86Xpwkrr+/3h99VWymn8CsQPD3j/4NwD3GEFlmGdSNbSbdmdt4VP8FqAM22kPt3YPip
-	vfsYWxRFcRTad6Zv2YRZ/mXJeJmq96isIun7ha7t2x31CMXg2FoCgUJSqbvaGURir2TN/P6
-	+1o8C1TMtH6/WZ7Ttkg8djHI9jteZymwjSgortDotjxyt5daZQn4PiTS39iqvHzuKPuH7WZ
-	yOsRat9WC9vTQUg2X4Ayjxb7YBPXMVBnbxMua8fpa8wQGf2fKl9mCuhlp2b9uZh8P39XMa+
-	kNCWtdJPl1EGDMTZDZge6xwzoZ9IBAhN/n8N1YmvIRUBqFq044B0/kOOQ7VCJahiLStFkKI
-	eB6I6+B9xcrUpCNBAd57WYpffUBklx+yOqLBpX72urC2WgXtrB6wdU=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-2-2e06735c100d@kernel.org>
 
-Add a maintainer entry for the SpacemiT K1/K3 timer binding and
-clocksource driver.
+On Thu, Dec 03, 2026 at 01:33:25PM +0100, David Hildenbrand (Arm) wrote:
+> remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+> first PFN of the range in CoW mappings, such that __vm_normal_page() can
+> reliably identify CoW'ed anon folios without arch support for pte_special.
+> 
+> However, vm_pgoff is also exposed to user space as the file offset,
+> through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+> and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+> reports PFNs to CAP_SYS_ADMIN.
+> 
+> Consequently, such mappings can leak physical addresses to user space. In
+> particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+> inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+> mapping of /sys/fs/selinux/status can leak PFNs that way.
+> 
+> We don't want to expose the PFNs of mapped pages to user space.
+> 
+> Now that we have the anon page offset per VMA, let's fix it by storing
+> the PFN in there instead. That value is never exported to user space.
+> 
+> We already handle the anon page offset properly during VMA splits etc.
+> Only copy_vma() must be taught to not reset it for VMAs not managed by
+> core mm, which includes any PFNMAP mappings.
+> 
+> This has medium urgency. Do not CC stable, as backports would be tricky
+> either way and not worth it.
+> 
+> Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
----
- MAINTAINERS | 6 ++++++
- 1 file changed, 6 insertions(+)
+Reviewed-by: Yin Fengwei <fengwei_yin@linux.alibaba.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..e607e9cb07a0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26372,6 +26372,12 @@ S:	Maintained
- F:	drivers/reset/spacemit/
- F:	include/dt-bindings/reset/spacemit,k3-resets.h
- 
-+SPACEMIT TIMER DRIVER
-+M:	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-+F:	drivers/clocksource/timer-spacemit.c
-+
- SPANISH DOCUMENTATION
- M:	Carlos Bilbao <carlos.bilbao@kernel.org>
- R:	Avadhut Naik <avadhut.naik@amd.com>
-
--- 
-2.56.0
-
+Regards
+Yin, Fengwei
