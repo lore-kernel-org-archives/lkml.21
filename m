@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346747;
-	b=23Ck9J8CvAyBh4j2iqXw9ZlDyI9UMJHvWMLkps8M77IHj02isSxiedCmLIT/q1ft3GJb
-	 BnvBn3FkuQwR7Jhpmx7fKdFW1BpRvldtBXfbOweYn6Mt0H/6/oa83RZcdzQRQxarhWOWH
-	 alUUm+U1fi4cChLWCMRAKTFsncnvbtpjlq/OytBxsqLDAbElBo4bTDMg203Epj6PAQ/OW
-	 pnydzsOtMbnJzNRWRTnTXTQlyalx2iltjoEWCqxd6FzJyiTMJpi1LrEqW8cPWBCb5QHoO
-	 pZ/7YxmO18152bhegpRGVnc7E4s0d2hDxLX9ZgxYc0k2muR+ccYhiot45rgcr0kE8Ww==
+	t=1796346795;
+	b=oH2fOG/Ax79mkzM4f2hbZxh0PI46EuSSq4LhN5TiL//cNM7QTTCnZvK6071n11BEAmcy
+	 SwtxaCcyu9/oXrnx0gtpIeZ1iJpB75Ys4jqbiQSRpEmZ4y5nLuvRMaJ7OofQb0ZWRhPVU
+	 CYKUgGdw8NIoJRZ9BuBTvmNTzPlQh529qxezk3LvgyuE0/HRcpD1FDwmRYyJgb8WIRXn6
+	 BNnXAuWLQQsXEKQFvHtYYVcSh/POBPW0oalKrn4AbkYREtgx+v4n9yJL9WpUfWwNjA77u
+	 OMx/9Qz5X10sTnjU2YfXiai2vTEmtdosPpl3XuP6NiWbuac84L3A8YItGPWlMIjiaVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346747;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bgoY2gfkCcg+9CJsVxCi2R1Spdm4fAcVuWu/jrGXnMo=;
-	b=Bue0TtY19cy3zZUP+rhFgwBG9QAGdyKAM26tanvI9+ycUdPx7IMDZTEkHhCeD2vHNso4
-	 8MVqYShk9i+aLIMeMjRIbNPQm0YvVLxIrjiLbZCDYxqtgVBDjGGNv8PB3Y6248syQVYkm
-	 h2qhglaH1f4e5UPg3FtTERyB3hXgN/hQ4lKEwpLo0aPiUvCUQhuwt3hMxKDmV3zGQIXIA
-	 cz2sfNOCpsXGOXNabESveLvvUTWMHfC7YP7d+IfzIHFgInqOcU0Un5mSqORZh/Bh2bB88
-	 RGUAiZ68kL/+nzO8fyaReevP3socIXkMBmgv7I+IaDqMiLGSxrVoA1Xc5V22n2jufxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346795;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=jT+0a8/b7cK79A+fE09ljq5qeG+GLDESuP9O7qtm+iA=;
+	b=G4kFRLMkMEYMYYl1S7ttm68GZ3cjdlQS28S5MlInon0EtbZJXbHou0dRzn+xXMIpQimY
+	 lZAobzPXeyS5Kq+FtV+SapOFicbvhAa6QhbP7A3NXYgbWTM7pC07LlCttDdA5bOiQu62X
+	 LeMZtXdB88ouKGkCdZZvswXouIidPG66h3RsbOVZhnoVOCHCC/aHctqLfKraILi7IFL5F
+	 IBVfvJkWMGxx1ajxWIB8Q8pWck3JDDOeSliI7pRMvOsCEgEny1lQjfy2CFkJ9ZZ3fKR5f
+	 tPx+GDvAkgj87aqh62DSVi4du0rN6qiw9q2rQZMuXoNXgomI+MFhRd2aaq81URvu+9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u3mTyEVg;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0458A606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0458A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MILmlShX;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154AB606A322;
+	Fri,  4 Dec 2026 01:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154AB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u3mTyEVg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=bgoY2gfkCc
-	g+9CJsVxCi2R1Spdm4fAcVuWu/jrGXnMo=; b=u3mTyEVgPEHio1UZ+xU0ngsKCM
-	+5lxjXMV2vCd0RU9zGhVU2hu77j49K6yTm6ud0NaDVpBbj4SH6n4cbrQCmAOlbw6
-	/PzyxyCvDBCYCsetUwnQT92sHYb9gWDvmAzXSY49Aoa56g5A0HX9ZQZjFk4r1bNY
-	pCsEfdCd2641wpsKE=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.180.187])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHKyBqExJr4WMmAQ--.1235S2;
-	Fri, 04 Dec 2026 09:12:10 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] drm/panel: skip enable after a failed prepare
-Date: Fri,  4 Dec 2026 09:12:10 +0800
-Message-ID: <20261204011210.2494057-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MILmlShX
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796346790; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=jT+0a8/b7cK79A+fE09ljq5qeG+GLDESuP9O7qtm+iA=;
+	b=MILmlShXrpZAAXpK3FdrDf10PCjfnbfOsGaW9bIQBvXXggv/AlTPxoMkMYA8nHxogGftm1K+oAsKz7j4GNqPMSXIGVxnY+IJwVs6laedAnYi1xnDAV8MZeNRYQiBL333zgBk7gVRNmPUwr+E/1r5I7z1+h/8gHUOiB1agzBp33o=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGFQWGm_1796346789;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XGFQWGm_1796346789 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 09:13:10 +0800
+Date: Fri, 4 Dec 2026 09:13:08 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Niklas Cassel <cassel@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Anju Zheng <zaj01616726@alibaba-inc.com>
+Subject: Re: [PATCH RFC] PCI: Add warning about possible danger for
+ pcie_bus_perf mode
+Message-ID: <axITpJQ8Bh4djbvW@U-2FWC9VHC-2323.local>
+References: <20261125155829.77269-1-feng.tang@linux.alibaba.com>
+ <awfwUC5vomjlih2U@ryzen>
+ <aw7W3MxJ1UKdSI6v@U-2FWC9VHC-2323.local>
+ <axFoEuXBJjulDLya@ryzen>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,160 +64,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDHKyBqExJr4WMmAQ--.1235S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJw1rGr43CFWDKF4DWFy8Zrb_yoWrZFy8pF
-	Z3JryayrWrXr1Ska1ayF4DA3W5tws7KF1xtF93G3W5Zw13AFnFk3ykG3yxZFWfJr18AFs8
-	trnxJFn3Ww4DurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8
-	ZwCY02Avz4vE14v_KwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
-	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
-	Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
-	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
-	14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IU5sJ53UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAnsf
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axFoEuXBJjulDLya@ryzen>
 
-drm_panel_prepare() cannot report a failure to its caller, so a panel
-whose prepare callback failed is left unprepared while the bridge enable
-chain still calls drm_panel_enable(). enable() cannot rely on the
-prepared flag for this, as some drivers call it without preparing first
-(sti_dvo_pre_enable()), so record the failure separately.
+On Thu, Dec 03, 2026 at 02:01:06PM +0100, Niklas Cassel wrote:
+[...]
+> > > My series [1] avoids this without pcie_bus_perf: with the default strategy,
+> > > it sets each Root Port hierarchy to the largest MPS that all of its devices
+> > > support, i.e. 256 bytes for both your Root Port and the NVMe. Since a
+> > > Function must not generate TLPs larger than its own Max_Payload_Size, the
+> > > Root Port then returns Completions of at most 256 bytes, even for the
+> > > 512-byte reads your NVMe issues. The NVMe also gets the same 256-byte
+> > > payloads as with pcie_bus_perf, so nothing is lost by dropping it: the Root
+> > > Port's 512 bytes don't help a link whose only device supports 256.
+> > > 
+> > > Would you be able to test the series on that server, without
+> > > pci=pcie_bus_perf?
+> > > 
+> > > [1] https://lore.kernel.org/linux-pci/20261020122854.1500883-5-cassel@kernel.org/
+> > 
+> > Hi Niklas,
+> > 
+> > I tested your series with this NVMe device, it worked fine without
+> > 'pci=pcie_bus_perf', and also triggered the "Malformed TLP" error
+> > with the parameter, same as the mainline kernel. 
+> 
+> Thank you for testing!
+> 
+> I assume that you mean that it triggered the error even with my series,
+> if you supplied 'pci=pcie_bus_perf' ?
 
-Set prepare_failed when the callback fails and skip the enable callback,
-its backlight and the followers while it is set. unprepare() clears it,
-as none of them ran, and disable() only uses it to stay quiet about
-disabling a panel that was never enabled: a panel that was enabled before
-the failed prepare is still disabled.
+Yes. 
 
-All reads and writes of the flag happen with follower_lock held, which
-unprepare() and disable() now take before looking at the panel state.
+> That is expected, since my series only changes the default strategy for
+> MPS and MRRS configuration.
+> 
+> So your quirk should be accepted regardless, since it can be backported
+> and is needed when using strategies other than the default.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+Thanks for your review and suggestion!
 
- drivers/gpu/drm/drm_panel.c | 39 +++++++++++++++++++++++++++++--------
- include/drm/drm_panel.h     |  8 ++++++++
- 2 files changed, 39 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-index 26d9378..71ff02c 100644
---- a/drivers/gpu/drm/drm_panel.c
-+++ b/drivers/gpu/drm/drm_panel.c
-@@ -588,10 +588,13 @@ void drm_panel_prepare(struct drm_panel *panel)
- 
- 	mutex_lock(&panel->follower_lock);
- 
-+	panel->prepare_failed = false;
- 	if (panel->funcs && panel->funcs->prepare) {
- 		ret = panel->funcs->prepare(panel);
--		if (ret < 0)
-+		if (ret < 0) {
-+			panel->prepare_failed = true;
- 			goto exit;
-+		}
- 	}
- 	panel->prepared = true;
- 
-@@ -627,6 +630,18 @@ void drm_panel_unprepare(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	mutex_lock(&panel->follower_lock);
-+
-+	/*
-+	 * A failed prepare() returned before the panel callbacks and the
-+	 * followers ran, so there is nothing to undo here. Drop the failure
-+	 * so that the check below does not report it as a driver bug.
-+	 */
-+	if (panel->prepare_failed) {
-+		panel->prepare_failed = false;
-+		goto exit;
-+	}
-+
- 	/*
- 	 * If you are seeing the warning below it likely means one of two things:
- 	 * - Your panel driver incorrectly calls drm_panel_unprepare() in its
-@@ -638,11 +653,9 @@ void drm_panel_unprepare(struct drm_panel *panel)
- 	 */
- 	if (!panel->prepared) {
- 		dev_warn(panel->dev, "Skipping unprepare of already unprepared panel\n");
--		return;
-+		goto exit;
- 	}
- 
--	mutex_lock(&panel->follower_lock);
--
- 	list_for_each_entry(follower, &panel->followers, list) {
- 		if (!follower->funcs->panel_unpreparing)
- 			continue;
-@@ -690,6 +703,11 @@ void drm_panel_enable(struct drm_panel *panel)
- 
- 	mutex_lock(&panel->follower_lock);
- 
-+	if (panel->prepare_failed) {
-+		dev_warn(panel->dev, "Skipping enable of panel that failed to prepare\n");
-+		goto exit;
-+	}
-+
- 	if (panel->funcs && panel->funcs->enable) {
- 		ret = panel->funcs->enable(panel);
- 		if (ret < 0)
-@@ -733,6 +751,8 @@ void drm_panel_disable(struct drm_panel *panel)
- 	if (!panel)
- 		return;
- 
-+	mutex_lock(&panel->follower_lock);
-+
- 	/*
- 	 * If you are seeing the warning below it likely means one of two things:
- 	 * - Your panel driver incorrectly calls drm_panel_disable() in its
-@@ -743,12 +763,15 @@ void drm_panel_disable(struct drm_panel *panel)
- 	 *   figure out how to reverse the order of the shutdown() callbacks.
- 	 */
- 	if (!panel->enabled) {
--		dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
--		return;
-+		/*
-+		 * A failed prepare() is an expected reason for getting here,
-+		 * so only the warning is dropped.
-+		 */
-+		if (!panel->prepare_failed)
-+			dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
-+		goto exit;
- 	}
- 
--	mutex_lock(&panel->follower_lock);
--
- 	list_for_each_entry(follower, &panel->followers, list) {
- 		if (!follower->funcs->panel_disabling)
- 			continue;
-diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-index d9059a9..f218452 100644
---- a/include/drm/drm_panel.h
-+++ b/include/drm/drm_panel.h
-@@ -280,6 +280,14 @@ struct drm_panel {
- 	 * If true then the panel has been enabled.
- 	 */
- 	bool enabled;
-+
-+	/**
-+	 * @prepare_failed:
-+	 *
-+	 * Set when the panel's prepare() callback failed. enable() is skipped
-+	 * while it is set. A later prepare() or unprepare() clears it.
-+	 */
-+	bool prepare_failed;
- };
- 
- void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
--- 
-2.53.0
-
+- Feng
