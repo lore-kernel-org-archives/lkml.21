@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796352853;
-	b=cL2yykxYb0UymiMJyQC3PuTbmPIgz+yh0VVbrMcR3ShIm3UHi+zMxldSjYV0At4TP3Tv
-	 0jCS/+0SOytbdSBJfkz7U9tsJ6jRtlmT177OhmsnujIUpSw/rnsG6gOf0uB3Su1ujwkUI
-	 lzLbgXGEUWH3r1HLX+Rwvmq7fk2zGDcLv5E8PTjflCFfwLaZuPTkGEfrXBCk2dkYcEyZh
-	 kI8aqVkQ2FZDCwZtv6Wc2IpbUro50w7UDsNzn1xNY2VYgouvHkqOGbeB9EqGUnkitKDRp
-	 pSPzrq8Zt45WO2QdAspOXDHWn5OkkbcbU/wiuYdYvJSDoKTOKcjwjy9HeNZKN50dFYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352853;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FcUPCh2zeC07k5siAXZSIuREyKPnCHylTH950n9Xpi0=;
-	b=isLVKaWXxbeZktwJfrj3Dynfcb5ixTodXfAKPEZ6e2Ax5I4hSK2UuvAGpqzPN1HjLM+d
-	 fWAqLV5Q3+RWAYMWVC3CH2iom6rHQm6ac6gpDnfyCf6Iy8datUjdQai4oy0QadJvPKO/M
-	 GYajjGUMKmOs2j62rs6g0a21sO3LQD921MOPZJVOygx0Yh9Ah1LOFx0TDvGjVYdhpikcd
-	 K3iRkAQJFIC+kVgjS4tIjnCPEM5lYwRacQlILuNrrFBBMc4efAfSglKXz/vG3U4lHv00/
-	 10u75fflF+LAUUSXWjKvSNYW9cfcr122GBdMOcV7651/e43S1VxBJRONc0Z40Nc1EXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jDrKmZP/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796352902;
+	b=HTtdcg5x2neMcxopmBm0OdhBkkoQXSO/+txF4TbNvqTWSss2VN9IDBs7zZ2bmFrvjfVA
+	 H6t4H+tZ+o/YnXFFJszBFcgdPvPy029d9/ATmMUlo8J6whLZQFIhgxjPzA61uqYuJp1zi
+	 YM7qhXBhL4oNHu7dbRkwif79ysXZBqsjkTFNTHzwiWVC18My42Xx1hDPNSwSwZEcZDB6B
+	 KpZjR0BracPvaoJlolRjtjDY+o01sl16nyNrJq/kMHmey093SRHJwGSDGLo8WiXhPc2r9
+	 Ileem6LehLEdJPg98wejQYbIs7WSXPl2IrP72Ukil6y9iQ/2OUJ+IKIpdc16sTZYe3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352902;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nmxy6s5/s+vN0a8UGvV4+CHg3qilvjxueYuHrk6i28k=;
+	b=CSaJOoVcfJjgZRueuKw77xO2/xmpT16XCPOBjgzByAuxWfNxyZKUzmTDieqN4LasW4MQ
+	 0jwH3QiFFpiCb4fJrDDniuBKlNUCBAqYncXHMdMYS/WNV9jjGg4phIgg3PEiW6s3aHjg4
+	 +7O7wunUY0ykN0+7179NLG+SIyZi4WPDx3kd32Wx8bWsBMkh1gS5OnrjWTS2k1RBZ9KeC
+	 fQviQanJ5xqEcACXFbpIyabg0u/upIKDAGs9pixb0bVnxiSaKlv5B6aupmClV6+kQOFEK
+	 Aumk+2FCiJTI433tyuJxlRM/tvcpmBsU428emrhcPPSAEND09yJpQQ+pDLdsCejx8dQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNgHZWb0;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C78606A322;
-	Fri,  4 Dec 2026 02:54:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662F2606A322;
+	Fri,  4 Dec 2026 02:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDrKmZP/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796352852;
-	b=Uw2beq4NOGQBTVocA1W5gnSuwoBgW8nscGACSqqZHEyr/cKeVux0JToSRJU4OWH5nKRO
-	 uj6jzNsae2AONGZIBQrJpzc5j+0iLyWpsxKi+TS9GSNGQ1hkmtctBT27TFixKhhjlnkLY
-	 Dd/ozjQGgpGwvrN0FtIAkwNx7yTY608vJ13l2HWS5hmT5OVACFMNn5A/raumUMYpDWzsG
-	 TgXa9093W3Ac7VLkfEmgnMiCu0imZ1uY2/XyTxUuBo4dLWA7Lvf/ubZLL/1e8RDNwNIou
-	 0hvwQvpHbCD3fH4fIa02JTZfzjRho7anOo7LDE+FAI2kfq777DJBhtme+zaDImN7piw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796352852;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FcUPCh2zeC07k5siAXZSIuREyKPnCHylTH950n9Xpi0=;
-	b=idpuBAX195jW7HltVLh/IikvIay3TVCKM0ZNLtv0I4z5EYUShfecDUIrDJHvhYW8n7ed
-	 O2UcgEhN8D+iEr/zuL4gGTMLdnTGHzC4XN1B8cuy2PCWziQFQ1nxvMysyJWcl2fkUUa3L
-	 cWYvvse84vhKUXxaLoPqHMmK6RlPXyzi5DvqXLkqvE+spaHPoLr0LoKmYqc8WzO9a2mqx
-	 hlFVkqHS3jwgjJMnzCkI4N1iFQJnoul/f3xxLvUkmh1z48X0wbgbwNAmOJc4d/dqepsg0
-	 4JE/pTc9FUzSADzTiCALtqz7Iw7XwwzIMmqH6LH4VkIBuuVwinw74O8NwAD5E6gZAOQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2AA451F000C2;
-	Fri,  4 Dec 2026 02:54:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNgHZWb0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFE061F00935;
+	Fri,  4 Dec 2026 02:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352852;
-	bh=FcUPCh2zeC07k5siAXZSIuREyKPnCHylTH950n9Xpi0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jDrKmZP/GYKypKqZhRke6OPCR0MHWNZdUb8D5MI7CFRhSk55iFbrukUPETKww7dnF
-	 10R7qz6BVyi2sVtarnKhgPHySVXrTPyJtrmiXnwAXKg3uPxbwSbeM4eIsfiikyvQxg
-	 2VFq8CJriQf5/GgDeNwD1S3t8Q4zIzlIo46RUDet7WKF1s6LNrHFkzWb8VAqGNxpS7
-	 Iv1IPkQ5li5VILuWplsN4GT+Aw9v541GvRk6J9LWUjXDOCQ0XBNoZyLQhkY2UHO5Ns
-	 Ya3ElT5cF0uWDvh2V808b1+rx8d7O5wbxFUf8utkZ7RtoIPyHHx1ioNdegKecOM0BG
-	 B+p2mjQH2zU/A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B15FC4221B;
-	Fri,  4 Dec 2026 02:54:11 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 20:54:12 -0600
-Subject: [PATCH] scsi: target: configfs: Bound the output of
- target_dev_lba_map_show()
+	s=k20260515; t=1796352901;
+	bh=nmxy6s5/s+vN0a8UGvV4+CHg3qilvjxueYuHrk6i28k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DNgHZWb0ugQDP8U7/46te7RlwVOZp96rWooVA8wtJYKrIUsUrE1Ep04r4LgIOU+Yh
+	 VNqh48cGfrRkleDV4FfFAeSSAUllEacppkPhjOq/Vzy/rmoCVHqV0GcgJNcLWg7mOu
+	 o04kloD6NMI4ap5cK9jhW4dI2xKwJXewxAQivUn743l9xXH3vgB5DL868W7dBtGoT5
+	 bqLlXHZlhprsfwcBVwPIdWX9cxk0Ma8p9MThV6AkTqqnKcNvGAMs/Prxxp25d1S+VU
+	 6BNVWvxPxtOUIBvYk8xWmdw06eyE64u91ByBdVP/26Zf+433h0lGcUNOC1eA+8cLbx
+	 2QuY1vW9AxXzw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: oleg@redhat.com
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH 2/2] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+Date: Fri, 04 Dec 2026 11:54:57 +0900
+Message-ID: <undine-1796352897212403480-a86812975f777e70@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <axFZeslQUWCfJ1Ac@redhat.com>
+References: <179629192497.2709886.2379669650835098449.stgit@mhiramat.c.googlers.com> <179629194562.2709886.5573348043761281153.stgit@mhiramat.c.googlers.com> <axFZeslQUWCfJ1Ac@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,121 +58,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-kbug-l986-v1-1-00584b0bc42a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFMrEmsC/yXMTQ5AMBBA4as0s9akrX9XEYtiMEhJi0jE3RXLL
- 3l5Fzi0hA4KdoHFgxwtxkMGDJpBmx45td6ghEqkEiGf6r3nc54lHKM8jVuhsZMafL9a7Oj8XmX
- 12+31iM32DuC+H5Js+5ZtAAAA
-X-Change-ID: 20261203-kbug-l986-e4975d0aef1a
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Hannes Reinecke <hare@suse.de>, linux-scsi@vger.kernel.org, 
- target-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796352851; l=3726;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=yFBnJxEBq5efBmKhzaSnWCO1xvR9GWTgjPP8hdvTUPc=;
- b=W39lbQpi3iGUzIvEkqLNwKxjxaOjA0vUgC9d5TLgzSpcumxTwN/o4PRUCvYr/9SaP5/SbOmOk
- mF+QbMBXxZ5DNI80eIrJuYuSIXogntBLGHrcIUE8X6MZ4gcBVrvttr5
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+On Thu, 3 Dec 2026 12:58:50 +0100, Oleg Nesterov <oleg@redhat.com> wrote:
+> On 12/03, Masami Hiramatsu (Google) wrote:
+> >
+> > @@ -1194,6 +1197,19 @@ static int remove_breakpoint(struct uprobe *uprobe, struct vm_area_struct *vma,
+> >  {
+> >  	struct mm_struct *mm = vma->vm_mm;
+> >  
+> > +	/* No breakpoint was ever installed if prepare_uprobe() never succeeded */
+> > +	if (!test_bit(UPROBE_COPY_INSN, &uprobe->flags))
+> > +		return 0;
+> > +
+> > +	/*
+> > +	 * Pairs with the smp_wmb() in prepare_uprobe().
+> > +	 *
+> > +	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
+> > +	 * we must also see the stores to &uprobe->arch before
+> > +	 * set_orig_insn() reads them.
+> > +	 */
+> > +	smp_rmb();
+> 
+> Acked-by: Oleg Nesterov <oleg@redhat.com>
+> 
 
-target_dev_lba_map_show() appends every map and member with sprintf()
-and never checks the room left in the configfs page. The stored map can
-print longer than the 4095 bytes it was written with. A pg_id above
-INT_MAX is stored as a negative number, which prints one character
-longer. Every map line also gets a newline even if the input had none.
-Reading lba_map back then writes past the end of the page:
+Thanks!
 
-  BUG: KASAN: slab-out-of-bounds in number+0x85d/0x8b0
-  Write of size 1 at addr ff11000002f69000 by task init/1
-   ...
-   sprintf+0xb1/0xe0
-   target_dev_lba_map_show+0x20a/0x330
-   configfs_read_iter+0x2ec/0x5d0
+> But again, it can use test_bit_acquire() unless I am confused.
 
-Use scnprintf() with the remaining space instead.
+Ah, indeed. I'll switch this to test_bit_acquire() in v2 too.
 
-Found by a static analysis tool.
+> 
+> And perhaps it would be better to change uprobe_unregister_nosync()
+> to check UPROBE_COPY_INSN once?
 
-Fixes: 229d4f112fd6 ("target_core_alua: Referrals configfs integration")
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-Tested in QEMU (x86_64, defconfig + TARGET_CORE, with and without KASAN)
-on v7.4-rc4+ (9437ee8b6cf6), where this function is the same as on scsi
-for-next. As root, a map was written to the lba_map attribute of an
-rd_mcp device and read back.
+Hm, I think keeping the check in remove_breakpoint() is safer for 3
+reasons:
+ - It can race with uprobe_mmap() and then makes an orphaned
+   breakpoint. (uprobe_mmap() does not take register_rwsem.)
+   Since remove_breakpoint() is called under mmap_write_lock(mm),
+   it can avoid such race.
+ - uprobe_apply(uprobe, uc, false) also calls register_for_each_vma() ->
+   remove_breakpoint().
+ - As Sashiko pointed out on this patch, if MMF_HAS_UPROBES is still set on
+   an mm, remove_breakpoint() still needs to set MMF_RECALC_UPROBES before
+   skipping set_orig_insn().
 
-Before: with 314 members whose pg_id is 2147483648 and up (4089 bytes
-in, 4404 out), KASAN reports the write above. Without KASAN, the read
-hits the WARN_ON_ONCE() in fill_read_buffer() and returns -EIO. With
-valid pg_ids and a 4095-byte map that has no final newline, one NUL
-byte lands past the buffer (seen with slub_debug=FZ).
-After: no report in either case, and the output stops at 4095 bytes. A
-small map reads back unchanged.
+> 
+> In any case UPROBE_COPY_INSN must die ;) see the TODO comment in
+> prepare_uprobe().
 
-No Cc: stable: only root can write this attribute.
+Agreed. Since this may involve bigger refactoring across arch dependent
+code, that should be done later.
 
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Thank you,
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/target/target_core_configfs.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/target/target_core_configfs.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/target/target_core_configfs.c b/drivers/target/target_core_configfs.c
-index 2b19a956007b..bb35d2dc48ad 100644
---- a/drivers/target/target_core_configfs.c
-+++ b/drivers/target/target_core_configfs.c
-@@ -2601,12 +2601,12 @@ static ssize_t target_dev_lba_map_show(struct config_item *item, char *page)
- 
- 	spin_lock(&dev->t10_alua.lba_map_lock);
- 	if (!list_empty(&dev->t10_alua.lba_map_list))
--	    bl += sprintf(b + bl, "%u %u\n",
--			  dev->t10_alua.lba_map_segment_size,
--			  dev->t10_alua.lba_map_segment_multiplier);
-+		bl += scnprintf(b + bl, PAGE_SIZE - bl, "%u %u\n",
-+				dev->t10_alua.lba_map_segment_size,
-+				dev->t10_alua.lba_map_segment_multiplier);
- 	list_for_each_entry(map, &dev->t10_alua.lba_map_list, lba_map_list) {
--		bl += sprintf(b + bl, "%llu %llu",
--			      map->lba_map_first_lba, map->lba_map_last_lba);
-+		bl += scnprintf(b + bl, PAGE_SIZE - bl, "%llu %llu",
-+				map->lba_map_first_lba, map->lba_map_last_lba);
- 		list_for_each_entry(mem, &map->lba_map_mem_list,
- 				    lba_map_mem_list) {
- 			switch (mem->lba_map_mem_alua_state) {
-@@ -2626,10 +2626,10 @@ static ssize_t target_dev_lba_map_show(struct config_item *item, char *page)
- 				state = '.';
- 				break;
- 			}
--			bl += sprintf(b + bl, " %d:%c",
--				      mem->lba_map_mem_alua_pg_id, state);
-+			bl += scnprintf(b + bl, PAGE_SIZE - bl, " %d:%c",
-+					mem->lba_map_mem_alua_pg_id, state);
- 		}
--		bl += sprintf(b + bl, "\n");
-+		bl += scnprintf(b + bl, PAGE_SIZE - bl, "\n");
- 	}
- 	spin_unlock(&dev->t10_alua.lba_map_lock);
- 	return bl;
-
----
-base-commit: 4ff20abe28d65a0c52f0b280008fcfb93c3ee2b2
-change-id: 20261203-kbug-l986-e4975d0aef1a
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
