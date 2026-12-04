@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420416;
-	b=4sLzGLJV3khSMsB7qeEmwo3TFRvjG0wsuPHKjOdvLokbG1YDW4a11GTP0JY6Cho2RD3X
-	 MT2NuSxJdIP0twHkRL4H5ncS1V56DkJq+7xn04X4cbM1Xd10on3Utt6O7qkRDbot5n4Vu
-	 8um8Yb3dYGDLuQdPZLPB4xQnZH2w08SbSKhNvQ41JD/oAOwNplCr93EDlPEBa5Iz5qT0G
-	 +6E0QQXJMt6P0x0MzpImGw5wv2cK4B6+R9vngERXPr9t03Pe5L+h7bzd9YERf2FSVFhXu
-	 qfGnraqezJVBIfr2Mq+uoEYlte0u/32924p05C4Z2Seu3S6ch4I4UfN+9eS+aWxYO8A==
+	t=1796420417;
+	b=gX4ICARelu4SK3Lt5xNS6TtixM1QAQJnWmzZCyYeSLZED4yDn14UHbpC4v6AE++7vGJ0
+	 U6lKdfRaWgC3gJsVERwpYEs5YtO7PXSYZrs+auSclrB1PVf5ZQAxMmkIAYU+ztAzCLkB3
+	 dPkO/Ea00zPTrN1y3zAQwdA7CuXXrNsXZdPxzn6+QgfHOOc23+hY82I2XO3+T+yYLxsJh
+	 960JBr0JZmGCbtgMYFCq6LLCta3y1Pe5pT7ucCHTbe4BjZYqt4D2kVPwzumEMv/vhkkTL
+	 yzcTccOhJtS0UOfc7zGqv0f0898iJSFq+m19RkXsTpThdSVEu+zJwOXN0EIEuFOf28Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420416;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420417;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lqulUJVyweg4nPtpLEwFzlzaKHmqirhJ9SCkeRU5hfc=;
-	b=BvmQ/+qhfTOINFs7EtkDmfhbWQMFFrVcKyEj04vEbCNRYF4ME3FZeyVN9tB1g+TBt1KN
-	 ud7XLdB4eN3E32VPdZjsoE6ClC6FJR8qc/Mb1FdZzb0FXgcmmQ2G/cZsAeb0HA3XSHS5f
-	 Yg+B6h0GmY+0yuuwxMqk/1bFFyPQv1S5PkHxx2gX11uP7bisiMRj1l1q63DskEwh07yuH
-	 xuSmDa6NaxsWhBZFJ9UMoP0VpMeuISQMRDGageqE+mEVHcYshtnZ2BlcnGunUYzZ2IPSG
-	 NNVJxULlPWfS/fmPAOPPRDyUDpMtzN/xlb87Uc9p86cKx50C38rnSOsyIWeBblmsZag==
+	bh=TKYuTbBwKof0h/TSzy5S7yq4mEwa+X0b8c1qYSvjaWo=;
+	b=uFvuBKecmz3LxYezmPxyL4X1oGZ7UudGW/z0yDafOnzgCrsmiaY0NVENcxsw98k8dMEi
+	 UDjy6RSLHToy48+ysW894ykzzXo7YWoBKCWED4mNlV0uSFcZ1FTOnRWG/6O8KCp1c4Da6
+	 fUiy1Z0QR5mweLg7juQCjKcoP9LS5HRK805ftW5RqS8Dw17In29xhgx9T+lrt+03MibTL
+	 reRjoVI16K5AvgUOfZPpHNA3K7LI+7ijRPnmQYVBchOju3zuOYIOyLdbIX/ozzeW4mOJL
+	 QP2nJzlzyLiqmJZJv0hp/P7GR2Jv4EBE1fFLXCSIBJuPbjDHu9AudFZKDiluNL305vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CoGC9/Pn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGI0iqG7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD8860A260F;
-	Fri,  4 Dec 2026 21:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C53B60A2622;
+	Fri,  4 Dec 2026 21:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoGC9/Pn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE51B1F00ADD;
-	Fri,  4 Dec 2026 21:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGI0iqG7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CAD31F01830;
+	Fri,  4 Dec 2026 21:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420416;
-	bh=lqulUJVyweg4nPtpLEwFzlzaKHmqirhJ9SCkeRU5hfc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CoGC9/PnlOVrxtJ5BYvcOH56ootTmYa67LS6U7d5cTy1kWFRxcr/9a5sFoq5Bp/yq
-	 n5R3lp+d5uKV0MMJe4Qlk0MTI+vAwIWJ5B7EL3UKSCHXdFtivCpuhd9Ja/L03WevFG
-	 3fcFve0QQi6zdozDMtxBOUquTghtFTTi0LOtxniwZs6/5h64jb2gODTl2Sf6Gbp/4O
-	 SZ4t23pWTbMqFaPXUiNrGLPvidDoDaPjicMEwWKxF/ueDOKrLGgphxvJtRRcxPrigO
-	 bWwf7K2iy3EVk892xBsChDWmJ4m8sD3ue1KgGNBs/EUBFEfLQ2+JkT63DwhMxnLjVp
-	 mUa7QwFJrcC5A==
+	s=k20260515; t=1796420417;
+	bh=TKYuTbBwKof0h/TSzy5S7yq4mEwa+X0b8c1qYSvjaWo=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=VGI0iqG7xpHrItcHvRuOOsMDt0OY4W7eoLYZLRVaWBuq3RZhjOBBxqzJKrAtl9/Wy
+	 twaD9aRpSZveORQwAI1Takk03H/Phcc6EZkYfLW7k8fEQhhEKpG6HfuPbAxaUgEpVm
+	 MIGQoFDurdKDPmAVcnMpuNpOWQGH5ZlUNrWmmtheTpEHy8ycBEq5J7QFsRzCmBrZDd
+	 NR5qK4cKSHm9CnPWJZubEnR1SL7k6dP4buK39Xodcbqzd8BGJ/NLGUvhnwWhuxancJ
+	 qQZ6DLH/HS3gI3FXvue7XT54lm0SXfJZbWyRvUu/jcCzOppq2Jz6svLIv6XdAnDIxG
+	 8m6wODElk2img==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Melody Olvera <melody.olvera@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	yzddMr6 <yzddmr6@gmail.com>
-Subject: Re: [PATCH] soc: qcom: llcc-qcom Fix SM8750 settings
-Date: Fri,  4 Dec 2026 15:39:42 -0600
-Message-ID: <179642032045.1328189.6282587808492996622.b4-ty@b4>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH] clk: qcom: hawi: Constify known static data
+Date: Fri,  4 Dec 2026 15:39:43 -0600
+Message-ID: <179642032039.1328189.8267728225344467634.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113-topic-8750_llcc-v1-1-6536cb46d7fe@oss.qualcomm.com>
-References: <20261113-topic-8750_llcc-v1-1-6536cb46d7fe@oss.qualcomm.com>
+In-Reply-To: <20261112154357.271072-2-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261112154357.271072-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,14 +68,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 13 Nov 2026 10:01:27 +0100, Konrad Dybcio wrote:
-> Bring the settings in line with the with the recommendations (and also
-> with the downstream kernel).
+On Thu, 12 Nov 2026 16:43:58 +0100, Krzysztof Kozlowski wrote:
+> The static 'struct qcom_cc_driver_data' and array 'xxx_critical_cbcrs'
+> are already treated by common.c code as pointers to const, so constify
+> few remaining pieces.
 
 Applied, thanks!
 
-[1/1] soc: qcom: llcc-qcom Fix SM8750 settings
-      commit: b30e0cbc96fdce04dc865b4f0f9dda9e58582de9
+[1/1] clk: qcom: hawi: Constify known static data
+      commit: 672e42ba9c4836daa027a6c06c2e38c60160beae
 
 Best regards,
 -- 
