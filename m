@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372046;
-	b=XqYeVEldFx2IQdKIJHLYio58Hnznvm101Vw3ziadSWAncFzYUTfTZPMJL1866HSE26q1
-	 +5i3Me+XTwupoK0cs537/xUvW69/Aw81kkw6B2PsT874XbQ7oexsKHRBklgrdv5sNu6tg
-	 5mUZKBj8ar1NUsSoyweCZj0zupzT8ldfVaWwf94NlwdBRWIeVx1aHR+HCgEurRk4dFDgs
-	 kkuTj8lmFFcoXgT7BV3fn2/kY9w61MjJ0PSfzxd5RYo0xV1SwkW1RsYjy/ggwsLpTkZvC
-	 vC1ON0KYGh+RJuKMQvvGGDj9jDKwZQlx44mSFM+L12RYTb0HDRfYQ7+tbC1a53tsf5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372046;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796372096;
+	b=ZvCw09RJneFDiABSSgDCXSYJ3HZ5CT46h1527NdwgFEZDJl7aTFwYoRVJd5hlRW9L8zO
+	 wvzb2I2iMHR5MCYaf9hr0MBIyxZKqyFwGCB3UXH1F2GLX8qIexr7aDgAUEWG++RLpKW0j
+	 2spGMTZrVxo3xwkJnZcm5NtQb6Sn/Cxy7CxpLxrLbJSvMCXFYScvyt+pOsEKNXU5ZuJhz
+	 MT7NgiGW4zp3fEQKcOGrSNbtextZlxIoESWxnFPePx2527re3EtWgChn5guYzMrrwRPtK
+	 aXBY5NNJYuesCEXzJYZl5QoacIY8CUhYQv7SHHiJpKxwG1LvC523/p0dvPlpwKuVJ0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8ln5radJRQ5/Nv+TVPJ8n3aZURUOZI9iBdZkGPDD+6Y=;
-	b=sCXQevf6i1RgXN3i6fQdliq8kUQYhaGy6LrnDgFFCE5Y05DH0GJyipJzCyShHGnENWuC
-	 pQjpZ2cFuHlRrLFM/CQEDLFptHed4UXcwHzjM+98Jl7ENjatM22KaTIGcnx9f6VksXeWu
-	 pnr4oh+UR696qjV/col+nPVslFVgki/RTXD9DSwb2qUwk5s56PU8g5FnpduApXXCpVHRy
-	 hLdzCm4vq2CBNIXpu4XFxVMNKBqsJ/+fAepWp1yWmKEszP0KBUAQt2iK1eleyajCrV/pj
-	 lU4EZd7b6v/mNE1ILkqsZh2Rs9rVYhV+UhMDzUVPfcQfFFv7pKUxl/n/qll6D6lEmxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Bsh30DvD4dl6hdEqW7rttLHSnbuBwkW1mxeTuDyZlIY=;
+	b=eaR8uHUbaNLCsSY/DOq0ANVOV34Sugg53eSerHdQcWlO2qo8ttDVbaqWleZRxrHMBKLG
+	 AHgHBwKONCwBMd3RC1qbzlnjBToNh8xyormbYPKyEv65X/DTgFnzhuTAKF2rdPWaRx0oI
+	 lrt3JmXHFdc9Idekz9FI+TjBTrgybu8jUP9CUX7yadELEltJXE6EWWTn8vfA+EQbwpC2+
+	 diJbRjVirLdZiZ0LeLjVOE/cuZFKHJn1+TrNSI44CD+cS0oQoDI6zdr8jn3+EFAf3r2/Y
+	 Q6WrdZv1FwheTFPxlxb+oTaJzlWu/whOmMVFoGaVadAYdv1+j+/Gp0xTk4h7gAmFOIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B38Htqj8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0QKOiIv/";
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9D0606A681
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:14:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF9D0606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DE7606A681
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DE7606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B38Htqj8
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5255770bf8so151588466b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:14:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796372044; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OOfM1Z4fnmSzCmR3UO66+1DpT5TsTKIEG4IMo+FbDTlI8w3xXgsVDOLYY+txq022SV
-         Tx3SjddEU7pvTZvFEjWlzuYlzlfWTWWK/kgvll5gP+hnu86Lf/5hyEuegTTSzgSjFfif
-         uR/C62JiHpjXysZGnN82i2ZSy1ZoMi8gqWZHk4cBYiEWlNXIcfegSZYOzq97TyDOypRu
-         Xj2KHjRbAtRdSG05MEB4+OBS+AoPO6vO9AyE6dpwi5Ink8ohFk8B2M/m9UZOxhArwP4d
-         xpo1ao92XQbKPDJb7XuVpaSUTKUqSCEuNalVWTlBbcfZjBxdrafktNP61N0KL/SAiAhG
-         lbJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8ln5radJRQ5/Nv+TVPJ8n3aZURUOZI9iBdZkGPDD+6Y=;
-        fh=NVrhjZhyOOjNJ+pdQjR0eTcN4YPo0mt+OlKoWuGN6Sk=;
-        b=XOcT+5B90J7ZLG/y2wPnjlf0PLzpAxKCNLCQAa9I/OKsDKS4+IEpDeJsTk21skVgWt
-         QxPi0vSWQG9doBIAxBm6y5ZTLz7KLrOUISuUGyTB2kInfCmQrCPE1ySlZ8q9jq5GakQm
-         02iny7ytpwOCRpEk/BwWenSYqb1JZX3G9QQgWXSMtvEBu2fQudPFGhXl0QnOUkr09A0o
-         k/kCtEg6IWXse11LYFlZNryM0vsqA1A+eUr9Q/hJwN3DIxDDBNMxITRc3D2j3DPD7/9A
-         ORQYOlo1h31hUXR33MJQuToABshgYVF5gqJG03TyzdCftVIms6ARsxCszUq/prd7NA0F
-         jR+Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QKOiIv/
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso465792e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:14:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796372044; x=1796976844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8ln5radJRQ5/Nv+TVPJ8n3aZURUOZI9iBdZkGPDD+6Y=;
-        b=B38Htqj8JnccMc01oNV52c8Zq9NqdZusDRjYj7X94zUlONuNWHwlaIgu44O+4T7Ib0
-         0J1o9jqFmEn7cJEt196Jfo+p0eWUKaZjMiP0YOxGbUW5szmYgru237V3/LKJrywXxtLd
-         7wh3SmU625P7cjpBx87yYKkHCnhph4alsCrwpshcHgZ1AmY7JoVbO4fjZyZwUnv1jI19
-         O3F6NaNPCyRrVRTCkxrB3b1jkn/Q3wIcUF9RvCXEDybdkObAiZz9EuT/t4Wdi1VzFwUs
-         /K2ts67J2ObqbBrBWsaAjAgysBFZFDymhDme35pOC563Elb52aJX0Idx4Z+vd9R1KQKj
-         sdKQ==
+        d=gmail.com; s=20260707; t=1796372094; x=1796976894; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bsh30DvD4dl6hdEqW7rttLHSnbuBwkW1mxeTuDyZlIY=;
+        b=0QKOiIv/UX3y69PuA/+1rXAs1rwo4k+HP5kbmipKUUjOLyFHazdZOmaHkb30cZoHZ5
+         siqZ0V+QByv3N+wHK4M7JJZmWowYbY7NljBuWWk5DcpWdzMvCX3SNVObto4xXPaeqXn2
+         XYFf7h8wZQk0m1G/oA8MxS2pMkb+AA2d6PbKDrHtb2zRL4Zj8MGIKGiUjk0x0RtClSm0
+         izF18bslxIHdWZEUlmlm2qTPyfArM38ScBUQrAiNsvycQYxCNUS3gLCkQWpYOCGYMm+8
+         slosGyKLm6qjIM4YGehI0iWpKBnv4oQcb40A8WknXMtmKQG/tIMBV4Babztxd1BhNSsr
+         PlKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372044; x=1796976844;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8ln5radJRQ5/Nv+TVPJ8n3aZURUOZI9iBdZkGPDD+6Y=;
-        b=iaC6Yo8ziWHUWd6tqh4/3iwroo9QRMWHwiH8LcI1dyKROb5u+iv+m0NShdmLUGUN/3
-         Zn//tuRCXmf0DkKYwGb43LZ7JddRtUIPL5r3IXBCg+7Ohz1B3F/aBD8LfJMtvUKiOFq5
-         KM6Nbh+9tIuYLxpMZus9isnB4uPDiO++fJkFvVQdT629Ujwg46NdEJZCdJjRt08lxJ7H
-         lQh8lYiAy9RFIgeXgvHqmu6iNWJqCRPovqQY9mzjTzbWzI8MesAy0K6oCIp+4dTgCxcs
-         HFQ2pn4ie5Kivni6nISD7OdZGqIfOCRbYxYqXZAc+NYJBZGVb7z8i7Y1Sfh7a8R63o/f
-         4V9A==
-X-Forwarded-Encrypted: i=1; AL+hErGAqkjYOQHLgMDU+/KsOuTlPTA7e8NrOl5XuF9xUUxHAi5YiUxMoqT/PT5MNY1o4PdyWvkDklGdqU6qeE4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+t6mxuiBMirHSOkOyVxiH5Eb6J9Q+qBIvZ48dmcxvCcFAuRYBo
-	MVktjWUth06B3OB4APblNUmJ/FGTG7D2m/CNjZAzkzwgO52OtJ3mcbaGX2DRfEiabyzgQz4wwd/
-	rY2lxz/H9i/ih4874i5EA7x/Cux9tito=
-X-Gm-Gg: AZFdTZdIX9DHqkAFNoDSOAHiInEV3R+D7CkOkbpQoaLLhwYcOUVyxJNG7m77vHaAp9d
-	pTo+HrW50xv4NE7B/WH9zD0+lmjtAUAT+TWqkGJeMeGiQzIgSOZYojtkWmXplFvHPMj7liYsGf0
-	NCT5siSq7v+efRSJDQ8ahOA+nSkof1PJga0EydyobCr6DkF9XZiShSPCl1R6J8B5Ae22FO50BqU
-	k7k0E3JEEAAlJobBS8Oi+9qXvtYkLNJS36xL76pWJF0en987eUxRwH9o5zyW4XuXEVy0lg+Xkaf
-	ZuD9stckSVC7ykwtq/yFTxSmISKOyurbfMBlKZ+VXT39DMWbrbCMIkLgEAf5J7i8ZqKk7PDU6R5
-	KGeDv9mQEJv74Jj9Ct10X8xyEAzeHFe74nrpYkW3VfjFom1B0w8t64uAQk4A=
-X-Received: by 2002:a17:907:2d1f:b0:c51:e6f3:27f1 with SMTP id
- a640c23a62f3a-c52625148cemr80118466b.24.1796372044135; Fri, 04 Dec 2026
- 00:14:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796372094; x=1796976894;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bsh30DvD4dl6hdEqW7rttLHSnbuBwkW1mxeTuDyZlIY=;
+        b=MYYk+P/BM8dRxiZJzWu9sJedX9Kq4zTw/0vJig5G4+NDe3MusiUsUQSl+nXPfe0+7o
+         N4NJEmZL4qITenOpd1wOE1jNl9OFIDJi/Bw665PsDIaEX3kiY09Rj5ULcwQcUMw6yxDQ
+         rWdc2nuqd/4u4lFVrEaKoxYmN6F3heNLTnCDTOojY+EVFkIuUzEWQcxHSqsYBo2HChcv
+         SiRlo1UlorAjR9ec8qehGEUDf40MM52JiQSkt3Mez9AKD0lj+RXWjy1+XcZzlQpzRhqI
+         4XnwEotnoeJ52o2kakOWJqgeF7gZ2CAxTBG2cUIHpaUTWrrc8KGEM842qIDeHKkOWG+/
+         u3/A==
+X-Forwarded-Encrypted: i=1; AL+hErE6uUy1r7ENu2IZ+kVrCay4Y47cqJD711D850lC6pmOAZA4wXfgzf6AIQ/ZPH0iOJvrnR247BCbJ+ZfB1s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gB/gFg99ebUz9TKClKIur+cZXfgaOBMJHlXy2MjS0uIZ8+1wk
+	uYpiJUzPzPrFWSIPLo6GqJhcmFnSddqqO5wXJm0gKQNHnvhYvJKfnrDT
+X-Gm-Gg: AZFdTZdvLcL6KTUDBJbOCJsfGYgaPdKhhdpis/AG7yWH9s31QxHVtD/vAdVR2IznFLn
+	yfV4cmhdo9wthOPrMNyZ+VBemZBzWWgVhcmeKhR0DuEr66GWxWhkd3tZqNUv4mW03Djh2L5K/6R
+	/24PZvxfgejL0HxcPC33MHtuHt62C8M4X3CZ+uG/WuaZuTOdrn3UzxJUCmrHgZjJdgALWfAClT6
+	VmHot8WgWHac2Gldi0LCtKi+VQgvLXlAIa8fggnUtCaXKcLdHR1VK6eRuGHD9ZO7RMROmxwQe/h
+	6kejNowKZYJhl2Vnx9vBXDsxDQ3SmstawnMJbQBjmPXdtXOyWYwWMpsgEsPFEoPGQ29tbdlsgSZ
+	wDzUOIY1bDVnA8WROQcjdH/n9btTBvtmEissOoFi+1+rUXbSCqdZIO5VkbgodOR0a4jO0CIl+FL
+	Zh1k1GgPHVHUuULXJEbZW11heyNLyAtUweO3YkPd+jjWAd+mqT7/BX4PAX4GGgAccweYWNL+2RQ
+	Sre1ZWqB09L6BqlCG3zeVVTL2FIQj0teHN8Lne8Mt4k833Ih4hE3keE7WlRV+ajkbY9NsQ998dc
+	uEmdSiCfDo+u+nOT0sh+kc2bRkRaWQ==
+X-Received: by 2002:a05:6512:250d:b0:5bf:b144:fcbb with SMTP id 2adb3069b0e04-5c386176b0dmr312303e87.28.1796372094095;
+        Fri, 04 Dec 2026 00:14:54 -0800 (PST)
+Received: from NB-6746.. ([188.243.183.76])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3849a5f1csm434572e87.7.2026.12.04.00.14.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:14:53 -0800 (PST)
+From: Artem Shimko <a.shimko.dev@gmail.com>
+To: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maxime.chevallier@bootlin.com,
+	pavel@ucw.cz
+Cc: Artem Shimko <a.shimko.dev@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v9 1/2] net: phy: dap8211r: fix kernel-doc comments for extended register helpers
+Date: Fri,  4 Dec 2026 11:14:45 +0300
+Message-ID: <20261204081448.3199171-2-a.shimko.dev@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204081448.3199171-1-a.shimko.dev@gmail.com>
+References: <20261204081448.3199171-1-a.shimko.dev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,43 +111,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203144653.27577-1-andrii2014hatsuk@gmail.com> <2026120433-ferris-scavenger-fc4d@gregkh>
-In-Reply-To: <2026120433-ferris-scavenger-fc4d@gregkh>
-From: =?UTF-8?B?0JDQvdC00YDRltC5INCT0LDRhtGD0Lo=?= <andrii2014hatsuk@gmail.com>
-Date: Fri, 4 Dec 2026 10:13:52 +0200
-X-Gm-Features: Aa3M54pkMjrMrA7Sm4zVVmgZLnYCCBh0alWRg6DLnKUVvODkpE-WWJxO5fSY34Q
-Message-ID: <CAAYrM+qL1oH7h3y65Xu-bqhBNCW0MFaJ859rzNeMT1TdXsphXg@mail.gmail.com>
-Subject: Re: [PATCH] staging: greybus: uart: convert tty_minors IDR to XArray
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: johan@kernel.org, elder@kernel.org, dtwlin@gmail.com, 
-	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+The kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
+incorrectly state that the caller must hold the MDIO bus lock.
 
-Got it, thank you for the explanation. I saw this in scripts/checkpatch.pl,
-which currently emits:
-"WARNING: Deprecated use of 'DEFINE_IDR', prefer 'DEFINE_XARRAY' instead"
+Remove the misleading sentence from both comments since the functions
+lock MDIO internally by themselves.
 
-I will check the archives to understand the context better.
+Fixes: d90265e75584d ("net: phy: add DAPU Telecom DAP8211R(I) Gigabit Ethernet PHY driver")
+Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+---
+ drivers/net/phy/dap8211r.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-Best regards,
-Andrii
+diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
+index 0bf770f8ebbb..1fe20efd394d 100644
+--- a/drivers/net/phy/dap8211r.c
++++ b/drivers/net/phy/dap8211r.c
+@@ -69,7 +69,6 @@ static const int dap8211r_internal_delay[] = {0, 150, 300, 450, 600, 750, 900,
+  * @reg: Extended register address
+  *
+  * Reads a PHY extended register using the indirect access method.
+- * The caller must hold the MDIO bus lock.
+  *
+  * Return: Register value on success, or negative error code
+  */
+@@ -97,7 +96,6 @@ static int dap8211r_read_ext(struct phy_device *phydev, u16 reg)
+  *
+  * Modifies a PHY extended register using the indirect access method.
+  * New value = (old value & ~mask) | set.
+- * The caller must hold the MDIO bus lock.
+  *
+  * Return: 0 on success, or negative error code
+  */
+-- 
+2.43.0
 
-=D0=BF=D1=82, 4 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 05:54, Greg=
- KH <gregkh@linuxfoundation.org>:
->
-> On Thu, Dec 03, 2026 at 04:46:53PM +0200, Andrii Hatsuk wrote:
-> > IDR is deprecated in favor of XArray.
->
-> Not really.  Please look in the archives for why this type of patch
-> keeps getting rejected.
->
-> And where are you being told that this type of conversion is necessary
-> or wanted?  That needs to be changed.
->
-> thanks,
->
-> greg k-h
