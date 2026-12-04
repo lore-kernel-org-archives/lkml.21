@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406028;
-	b=N89eR5eSqlkpf/YTl0PsiLxHHB32CXbuWjMDhJPzyOY8FTzJFtPh01Ri/DX4tDFaPrsZ
-	 f0IMni1m2Ftm6kiZVK43S0t+neYHdiML0gNv5SJ+Hp7d7tjJ4v0ly7iiNSDj8tdnJw2jL
-	 q14dlI3UIAnSAns1+XVol7MOg6ge+CMiEeXtYc/MbtTSKkd+uW6wwxkZcQkB0SEjEQgoV
-	 I53OhG+8itMQfCQYMCY3zhDxwoyLNusmKYTytu/YbG/jubhts78/G9GjL/kK1dWHl+38A
-	 2GluwgRKqcqTFmK0ERws2A1dcpgXx1BaxybWel6iCVfVxTUtVKdED9KPmTkfyIBEEKQ==
+	t=1796406031;
+	b=pX8e6QcMLnVqaxfUBDVT11Ofc8i5s+R0mQvFR+hiCNS9+gZStitjctxyn71biLGqZDfI
+	 5zptUrqawrXMHT1P55H9MummPhp7/ZR47TcNhVMGDm2ub4L+pd40x8LH9WwF7jheSurMc
+	 noYtWPhO4Yj72FFfYRF6ojRTHED1YjN8sV6iPcbGvDyI02VPKf9ya9vHWAk0uj+SkNXBn
+	 AJYWp3qqTVsaH97g98ynN0UbAzaW3VXC+WMzUsvoeme6/fWV07vuAQ0UOtNgS5ImDy1/V
+	 Ear+sTv7QqZ6P5/UGx4grAN/pLVZEyRrf5cvQ3iRkCctwhVC9U7wFMwL9UIjprnTLEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ouvb2HldZWjaqchzVPJBohuGf03xEXampQ9L63/XXd8=;
-	b=mWlKJnCh8+zFYFUoSfC/nAOyYZsEjkvDkwTUu1YZF1TvhJxkUFMJ1pvsXz/UlzUqHSAq
-	 ER3F+jb9LWEDcpbJ6JEH2g/krqRNhnjPlREK/OL8JT/qc8dze+JOjHOVeMwf3o/haaXdj
-	 UmJbUYgvJIxdb9BLCR5XxljbHQIGDg0pMy4yBaTZ1Ohu4SkSvmISkiy+0cqnertxGsCLl
-	 M4kU3vwnLMT5FhUfimhrMxnlZ9ajwiruoYCtMUPAfjIH2wcgqyzUUJt3TicZaKmP/df3Z
-	 V7IgHH+b/BXRF2/tN/o4Q9b+nN4BcJ2O6k7LvyZMadsSdQT6+CR/h4OWevFpMDYvL3Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6PSF4tJuzmn0rh1shUo7H0o0GSYQHDPJknqHbZkKkSA=;
+	b=XFyiBFHucF4N3V9Tsgfc/oddLc8AD1iE0TlxwZukV8vv7t/zzodwNgIxJ8HToBFGifDJ
+	 HbaHlG2bHRUnn5UbnKo+VzqMuz3HlIKCwbDnaTQD4NxCwQx+rW+gGdc76nU8QSHK4ck8W
+	 9IW9WKswJkjFWWVv2yT4NEXeasCVg6KafU32O8Sai5GrPnplBq1AJ7PC5e6uGRti6AMan
+	 nL09ByLiFV5VBxxSmIPnS1c5BXQGfqkv5eWY8WYuEjRNBRlElm7/51bPpfQ+CTaCTswM8
+	 1EMgYeTIg66t2ZaXWdk6xN8wiav2h/TQbNKxfKt08/TPyGRN+rwKVuhRi3coeHZOo0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=furiosa.ai;
 	spf=none smtp.mailfrom=furiosa.ai;
-	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=SgbYsdAA;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=lymBnVwB;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B058606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B058606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E31606A336
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E31606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=SgbYsdAA
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so721933b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:40:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=lymBnVwB
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b6b22be970so555504b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:40:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1796406027; x=1797010827; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ouvb2HldZWjaqchzVPJBohuGf03xEXampQ9L63/XXd8=;
-        b=SgbYsdAAQpvJ2bkQ39bICOuyCyd5i/PkcR2qZVdWO1uwfR3ZiuTFeOm0Ljpur9vJYW
-         zx+a09yAXv2jlU6NkAHGgvVCjTn/NvQ8GKyFWLnzSpnIrr3H2a3KzK4WIPC9lqGnGKYB
-         k7mqnGWZFU3fB2K3Z3ydvg588lh2rQUB1/5mw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406027; x=1797010827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=furiosa.ai; s=google; t=1796406030; x=1797010830; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ouvb2HldZWjaqchzVPJBohuGf03xEXampQ9L63/XXd8=;
-        b=TLfjTkN9VQyT6GkLRGZtW0sRvyzmMVVfniOhszjakY9WFDJKuPDDkdKA3hsPQqSdoG
-         PefOBKL9Lil6DyGEHAlNPf8aaotCjFgF1tA5eVVmcNQUYTr9/plVFw0A4dCAFKtoGbd+
-         lja9hzLWXLUTXQgR2pr3IQv3NomgBT0n6tbJEoeNQndvj/Zus4qj5M9q0ZiaUI64vAv9
-         rZW8p/S1OmZHyPpRWrEFStgtrXhsaxjqvsBkiKfw9bPrOt+lmIkcdsutZ+064T+WGtlH
-         stfJpTWydZOhPkzge4puDyR2n1PLrkX9Pw1hDE8nzMND6DPSh/likGKPfpbSZ+Ll80VT
-         45Xw==
-X-Forwarded-Encrypted: i=1; AL+hErEXCMTCSO1oqGujXd8SQk8XWahMKuaDTE0VRMzPXNbSkplaYo3oRauybCyFODnM3QNEwKSnDShadrQIwjg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/H/yjAL9iX3YamhuwY6fg8+ePX0QYJEtNC86//vvX2xeHv6Ir
-	8xbRhsmLvFtj2QApY765CVq8+3NyMNNHxgQ4LcL26beilfaz0M8BehY0qvDI4Seh/JM=
-X-Gm-Gg: AZFdTZfgFpqrSI3SPEpOVhXXm9CBqUnRXYvO0fcumvls0U+OGR2crXorVhHFZ7FR0o2
-	/54LaDebJfCTKvpszYBMbYnZRcI3P7V98DA85zXgwwbChjFA59589NegF5NJs+3/+zMwRBOb65R
-	rJAbDqEmaRhYay5J4Jb4Pifiy1S4jyqtW9SZEFyYUOYECW2InatkGxpqXwGqgOFOax3vehax5FZ
-	NKP1I0h+TAROubJZYc+wMMgJYnUVrbzwO7Y/EWkfDnbPTmfdnMmrizGigmB/uOLi38rnwpw1/HT
-	7glMShCNhCoOq36YF/qVfGKqtx2CbIuzCFj2TC7Ef/Iz+My+MIkoIZlE+9caXDlrnPs9mVMpnpq
-	SAfXnzkJ3/82K1tOi+fHncuc+bgm5WaeAXQzPgTAPJJBnLNDzyPZlQ06o8XeFI6QeJwvD+Ew0ni
-	gQZllv/NvXyuEjyLenoRu6ti+Gu/Cwe1xQOnrvefL076wdwS/1gPG/uBKz9IqLIeb/eLHS0pGMF
-	meUede11UAyZZ2VTDFoAMt4gOnox1jRLiha+WwUXD6C0XolkJM4Bgl4HBSAJlNWLIwJJzsWUEar
-	sMmtLSW/in+yXkJz/j3f09DmyhqjU0SN86vpbLfGhIp4ABSouFG0Iba1LG1R0ahe8Na8/PS2Pjj
-	xYC749zp6xW0s
-X-Received: by 2002:aa7:8895:0:b0:8dc:6d4f:3cea with SMTP id d2e1a72fcca58-8de2e4d5df5mr2352275b3a.44.1796406027572;
-        Fri, 04 Dec 2026 09:40:27 -0800 (PST)
+        bh=6PSF4tJuzmn0rh1shUo7H0o0GSYQHDPJknqHbZkKkSA=;
+        b=lymBnVwBVEw39wHlCIlmGjhvRF4etZReE9ixOwzvbSa6ZgwlTR064J9DuR0OYUYcjc
+         LXJPH7p9dtnmXUsMGe/enzGCncq7zMtRJl4rK8I0sIGNFHtPWPdIrYWAPvK1IaRw9fco
+         qTi2BEKc6lLB0RZRTe237P9PQeMgN6+9IgIl4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796406030; x=1797010830;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6PSF4tJuzmn0rh1shUo7H0o0GSYQHDPJknqHbZkKkSA=;
+        b=v+x3acpARYMfy9+4E+7/IXl3pJHiqVy6rPYH2eaAKxhaaXHU3VuAs3dyjxyZ1FuKZg
+         CLKHUqWFmKk9Sr8QtWxE6LOUNyNKDsSa1Ry643bEKIxSfO5XZmaY4Z1NQKIw+LUjhWjh
+         TE7/EqyvEP6aAr/VwxT885Zzig9TyKarByDOuTUdo0TK25e3FJG190TEcmEr4BBKpWfj
+         K1DDJxedcL06Nzme9odktkojNjpNsb+7TU65jiRu6I0QsebOIgDhznsDeXYIXwAVxA+8
+         /rnBVaJu+N13/KYfWCrunEFdmpibPlQsjDERq4RtN2UCgDAyTG+PbWkz/DAovl6hdfLF
+         4xwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIVeK2wp/C0RRIGX8B3eyid8HrxFbSUxBMrulJMbHuiyT6YvIdWcwWV6t7OQdJukuu/AXT7drmdUgCuKI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cc13MyHxZZgl4ZJcEICn561bCTnKnh/XvCXlqpB+C80g6td9j
+	i9SnsnnNGglsyPIS1qLXjbauXWn1ehVABMYeNlomxRk7Zp5Qa7wnubnDgg3bb12/KGM=
+X-Gm-Gg: AZFdTZfy53iU0Hf2GRDN0fe+mjUGkrQEc4f1LzYIoJHThorrzKduZiNbD9oF0QbbFGI
+	JPwGcL6Fv9FRQOz8f2zHcHcnQgd8ThJk8cl2tXK+Q7ULRpmXCpM2zWWkzZQI3/lM2R5y+8NxHEp
+	cTSnjEtuOl47MiZXSPNo28UssBsoxU0ZuTZ7bDAdfsOEGQrbidLTduRM2+DC53Ps8zeiZyYP6Fh
+	vm33myDqUIkGnm3p1rRZ3NMbvtWRpfzXVB04063yjeApWrPUDKRblMoURM9sWK0yXXbf8rNIZWA
+	mLTssLIuvuSWpCbKQQ1F6IAPW2zX/71kz/W/Mv+lwmZiHGXa9cfTdfFbuBx3O3XuErwzasGYmVl
+	FEsblA5wC7Y4Qqw6axHutw8hEaOHl/7+sb7z1NpPzFO1D/VCbA2NVf18t8aIt3MHDyXR74pqt8z
+	/hk0u7W5Bu/pYUpop5UuTmKTRC444Rh1Tre548ZGXeaGsvlrNCa2j5JhRM6gVZFM0tSfyI9ZXOr
+	E4pXCpq6gsyYBmVvA3KqAOxVE96ZrmmNQbAGoqdLfVz7igQIyuy7WfDhHc/zqnVeyAdAlbFIk4/
+	QW317KSrM+iTD7R6RwCudjCvfgRu0MKfwClH+vdu5/Lf95jIe6HEKtSjiSUkQ71imvHF7DcE536
+	6ubBhFIM3yZVj
+X-Received: by 2002:a05:6a00:2d0b:b0:893:1336:4816 with SMTP id d2e1a72fcca58-8de2ebaf3d3mr2884908b3a.57.1796406030068;
+        Fri, 04 Dec 2026 09:40:30 -0800 (PST)
 Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fed01sm2074545b3a.19.2026.12.04.09.40.25
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fed01sm2074545b3a.19.2026.12.04.09.40.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:40:27 -0800 (PST)
+        Fri, 04 Dec 2026 09:40:29 -0800 (PST)
 From: Sidong Yang <sidong.yang@furiosa.ai>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Oded Gabbay <ogabbay@kernel.org>
@@ -84,11 +85,14 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	Hu Xinyao <huxinyao@kylinsec.com.cn>,
 	dri-devel@lists.freedesktop.org,
 	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/3] accel/rocket: Fix BO creation and prep_bo handling
-Date: Sat,  5 Dec 2026 02:40:06 +0900
-Message-ID: <20261204174009.274509-1-sidong.yang@furiosa.ai>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] accel/rocket: Fix iommu_map_sgtable() return handling in create_bo
+Date: Sat,  5 Dec 2026 02:40:07 +0900
+Message-ID: <20261204174009.274509-2-sidong.yang@furiosa.ai>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204174009.274509-1-sidong.yang@furiosa.ai>
+References: <20261204174009.274509-1-sidong.yang@furiosa.ai>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,39 +104,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes three bugs in drivers/accel/rocket/rocket_gem.c, based
-on drm-misc-fixes:
+iommu_map_sgtable() returns ssize_t, not int. Storing its return value
+in int ret truncates any mapping of 2 GiB or larger (reachable via the
+__u32 args->size) to a negative value. The error path then removes the
+drm_mm node without calling iommu_unmap(), leaking the IOMMU mapping and
+causing subsequent allocations at the same IOVA to fail.
 
-1. Store iommu_map_sgtable() return values in ssize_t (avoiding int
-   truncation and leaked IOMMU mappings on >= 2 GiB allocations), size
-   the drm_mm node from gem_obj->size, and unmap short mappings on error.
-2. Skip dma_sync_sgtable_for_cpu() in rocket_ioctl_prep_bo() when the
-   fence wait fails.
-3. Wait on DMA_RESV_USAGE_READ in rocket_ioctl_prep_bo() so PREP_BO also
-   waits for in-flight jobs that published read fences on input BOs.
+In addition, if iommu_map_sgtable() ever returns a short mapping, the
+error path fails to unmap the already mapped range, and the drm_mm node
+was sized from the unaligned args->size rather than gem_obj->size.
 
-Tested on a ROCK 5B+ (RK3588).
+Store the return value of iommu_map_sgtable() in ssize_t, size the
+drm_mm node from gem_obj->size, propagate negative errors directly, and
+unmap partial mappings before returning -ENOMEM.
 
-Changes in v2:
-- Dropped "Reject zero-sized BO creation". Its description was wrong
-  (the ioctl already fails with -ENOSPC, nothing crashes) and Hu Xinyao's
-  patch [1] covers it. On top of [1], 1/3 needs "git am -3".
-- 1/3: rebased without that patch.
-- 2/3: reworded the commit message, dropped Cc: stable.
+Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
+---
+ drivers/accel/rocket/rocket_gem.c | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-v1: https://lore.kernel.org/r/20261128063844.1537615-1-sidong.yang@furiosa.ai
-[1] https://lore.kernel.org/r/2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn
-
-Sidong Yang (3):
-  accel/rocket: Fix iommu_map_sgtable() return handling in create_bo
-  accel/rocket: Skip CPU cache sync when prep_bo wait fails
-  accel/rocket: Wait for read fences in rocket_ioctl_prep_bo()
-
- drivers/accel/rocket/rocket_gem.c | 37 ++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 13 deletions(-)
-
-
-base-commit: ae720e1e682846a3c23ba572d96a38f46709bef0
+diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
+index 8f802df3e0f1..c50b685bf6df 100644
+--- a/drivers/accel/rocket/rocket_gem.c
++++ b/drivers/accel/rocket/rocket_gem.c
+@@ -66,6 +66,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	struct drm_gem_object *gem_obj;
+ 	struct rocket_vm *vm;
+ 	struct sg_table *sgt;
++	ssize_t mapped;
+ 	int ret;
+ 
+ 	shmem_obj = drm_gem_shmem_create(dev, args->size);
+@@ -77,7 +78,7 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 
+ 	vm = rocket_vm_get(rocket_priv);
+ 	rkt_obj->vm = vm;
+-	rkt_obj->size = args->size;
++	rkt_obj->size = gem_obj->size;
+ 	rkt_obj->offset = 0;
+ 
+ 	sgt = drm_gem_shmem_get_pages_sgt(shmem_obj);
+@@ -94,19 +95,27 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	if (ret)
+ 		goto err;
+ 
+-	ret = iommu_map_sgtable(vm->domain,
+-				rkt_obj->mm.start,
+-				shmem_obj->sgt,
+-				IOMMU_READ | IOMMU_WRITE);
+-	if (ret < 0 || ret < args->size) {
+-		drm_err(dev, "failed to map buffer: size=%d request_size=%u\n",
+-			ret, args->size);
++	mapped = iommu_map_sgtable(vm->domain,
++				   rkt_obj->mm.start,
++				   shmem_obj->sgt,
++				   IOMMU_READ | IOMMU_WRITE);
++	if (mapped < 0) {
++		drm_err(dev, "failed to map buffer: err=%zd request_size=%zu\n",
++			mapped, gem_obj->size);
++		ret = mapped;
++		goto err_remove_node;
++	}
++	if ((size_t)mapped < gem_obj->size) {
++		drm_err(dev, "failed to map buffer: size=%zd request_size=%zu\n",
++			mapped, gem_obj->size);
++		if (mapped)
++			iommu_unmap(vm->domain, rkt_obj->mm.start, mapped);
+ 		ret = -ENOMEM;
+ 		goto err_remove_node;
+ 	}
+ 
+ 	/* iommu_map_sgtable might have aligned the size */
+-	rkt_obj->size = ret;
++	rkt_obj->size = mapped;
+ 	args->offset = drm_vma_node_offset_addr(&gem_obj->vma_node);
+ 	args->dma_address = rkt_obj->mm.start;
+ 
 -- 
 2.53.0
 
