@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378263;
-	b=ayHxr/2jTsrk1KhhTgVFmc8cDBPGbo0g5waa/b54ejtM2Tb6TAwN4KJ1V4ljWSV4aiyC
-	 mrU7HDGR4FgCthVFSozVx1OXO9wjcEU7kgf/C/PAA7EU63zSdE6Q6PlcIZMfo8+Yedj7e
-	 ZNVVm6iFFVwpwWBLwWdx47Ra4XLsbNFnQYTKqUJ0FVon8rwP6o3viMcLt0i++E8BxGyDO
-	 WGYklLqSfGkz5w1v6V7WehRUAK7NtzW86BCo1ddPLnpK5lzmBivLYfkZwBNQaufRxpVSi
-	 2fwfXze3DtsBDDWAvK+X0fHK9Aq6puV8SiyIFzN/S+uxNnXcddkK/lSlMTCS+P0gAAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378263;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=ZEVbqJPemSqfdv/UVfmSQEsHEqNxqI9uglrMEhmDc5M=;
-	b=G7Rage4TnbXvsD4de0BpQAxmVBXmeK/t8GDr0++W1kRA8d6mKyHpCkHqhHas2xq62XtS
-	 kiUWkV7jaJAe2vdIdYQ3p/xSRloM9tfGZDENdCX7UVJdDijIDShSqBt6L9yN3nixKzarb
-	 SGL+VQ8yQ6xcRs2PUiE/Ws2SrmvLlqNmbGD16+ExGVPka7Z8bkEkRDtNyXmXPVNieCIFl
-	 WrM/Q1+FsL74jS3hFJkLwWZ+7eFGuB4MDHkvrXW2M05GruiNvbIMPJZAfiW6S98WUETH9
-	 2TzPUoo0TTQQFWq+GuTxiiMXt/r6zIEPE++mm89wySbbfjhQEupMkRyI8y7UxWjmBxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vLwTYMt8;
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796378339;
+	b=PFGDy6oUENjUDXfGIZFEZVipeHt2vhRLb6OJ3hTIXRviydBB/SdDM78rtPfk2RMsHGSi
+	 sB41as0NFeIZ3+FB6NyFv7hFgSE9q/6i+URs0JpRxpqVxYt642p+B9cuuV7/d66ojesc0
+	 32IAgjrZl8j7o061DJ5ZkUoshE5sHs//nv/9VH03adPQtiSU/0cQoiLNjiFk/DZvXXUgq
+	 0c0VAujET8o1HK9036uFRAlp7KKlcR15IBS/+hkT06H0VGvCTq8jb9LgPvNzCSEj3jJcA
+	 BlqZ9Vw+Q+dZYbnwFAXroDD/TWV8tyWSR46DXpS7+IaAz0y0HQTaRi10U1384D1FokA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378339;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=d8/pBhBarwdkYh2lFO4/JZuAYWTfXOfCkkLHEMaRUik=;
+	b=PzmIHrgBuSYIm2FXpGZwhsvHSsLUDVH/AUkxDo2Te6Y5bcmpH6lDEiubvY2C/nMQylT6
+	 LTnPaen1H0EqGRLlkCoVxdVD+7j2M6JK9VuJNGs5CXrvOKcgYSH4BX+t7ioQxVot3Z2dQ
+	 e4jdKiz0TqPUPhuXnuvK0HLvLcVgAzCdOazBiARr6F5+bpLWw06hepYd8X2yoKD+HEVA/
+	 P3irbqh0tizrgKiCYn7Chi3FKJU2Att6bbA0yAoFP7nn+x5tKCUk0e5QV9Op8aHzTfECs
+	 aIXBKtHRZYEiGJRfPWGHttOX4X1ZrvlKlyWPFUSsGAVV354NfHh2UnRxsHNrtjir2Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=hh9YtRIg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.68
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010068.outbound.protection.outlook.com [52.101.229.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55CCE606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55CCE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F6F606A322;
+	Fri,  4 Dec 2026 09:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F6F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vLwTYMt8
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ad2c6491fso1153005eaf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:57:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378261; x=1796983061; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZEVbqJPemSqfdv/UVfmSQEsHEqNxqI9uglrMEhmDc5M=;
-        b=vLwTYMt8/W8b5s3+VYdHYsMASFagFhaVrxxBlIa/GCaSZk5Xw2aRtmA4jAe/rXaaAO
-         VFti7MbAIR7GIOec8OvnAyuskwyFTGGyj2s2QUFt1EdvhjQcu2cMGcHPuc7WdsZyAOFq
-         lmVuqZd01kampbgqSBgETQYvw2Pr15lRS3CBZUoJWKjye6ZsYu7LOSUWWUcbBRb3hCmd
-         teZNreCJHekdsmJ/aifYIHCD+1+vsVQH+xfZkjSU1PvbWkO0U/5L+Ugs6sH401s1INkg
-         3Uf0clleFFgEZDw8e5/WA/Pfkb7OVaCc1zXPyy+XhqyIi9zvIgy3KEov/owKWg4jNr4G
-         UBPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378261; x=1796983061;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ZEVbqJPemSqfdv/UVfmSQEsHEqNxqI9uglrMEhmDc5M=;
-        b=SRs3oqI+zreMElp9Jb4n4Xab+RtNlqcDggEcTn1vUPvCB2WFhZIfASlG8fjhtnCys2
-         kzUl5eGaJKN9xsBFl0p1O0ThkvMhz8FoezgkrPRBCTQlLLZuJGWFsq+FpHQQbvAyk1Fp
-         zMEQOC6Sk5LIv2o/1Q7ezLT0MhaPzLE9Lwom66/3KZAikdekeWn76G6v0W2xdcf5NPBO
-         FAfpw5dep6jI55IBG0w6d0ZeiN+VKAbtxzjU+LzSPV4GNhDhkJAPsO5YA+gAVZlbrIY0
-         0c99weMbSrvc7MEHCp/Eh74sfZ+5GD9sJU++wqgWEe3ILDRfSUISYqhwkw+2FQAz4m2D
-         GR8Q==
-X-Gm-Message-State: APuU4Z/J/+fItUCoq7sEDI94pyGEhuTMuhNftND50rr6wf90FNAWx5aG
-	NZ9JVjADtdaS3L8ehj8j33RkUnp2XHGrzwg9XiRAlbT2BaU/sVXVeujZ
-X-Gm-Gg: AZFdTZf0zYvJ9YAMVx8AiIAf3VeaYyzQ/6T0cK9b9sPUWbHjKh3ZAC+jqVBVdW00U8d
-	j69Ex4D/TAhTQoIMzUICrhKRC6+ftfgk17uhI81qyjmCM/EA84p3T7d46CNDij+6Mhx7f1zS25C
-	R1IKPzvMxHpzHYcjGQkfE63Wxkx435nY1bkUdLEXWt3Blm0ZJjErksbKUtU5A6Xcx5vWP95ZPuA
-	yLAPzXcLASpkoyy5GvIn6DlJUOHEnszB+x4GKYslAewhaVNaUxAXVwdxhPJYelOn6wai9xHVSBj
-	MZH/9xjQoH2A9u6YAYVUAD89BRCQ7HCvp/fG/JwuuGBBJpFbCw80wWh/t29YQOZ1FsCVtD6YZNJ
-	iW+ZJTP2SDjwSGpIF4eJxWLXLFfLHAkh6+6k341S7ORk9b/mORDpM0NGZIAgZqFIXUKotQb2TO3
-	ycmZKZOn90BfOpEfSKBfwqQPAka4YQvbGqsbsVz71+z4LpZ5KtArRPo//ZzuXK30eoCUIVYDQQ7
-	RpFtEXr8CBthDtyAJ/UPWs7MWSrRzQLo6YMkb43GZllcb8VPoXw5KyLAlojibWUL5VjB6sl8u7J
-	m0DP1uVH8D8MlANtkpU8oqFKdHJ859c57aPgqXI4ldW7gl3CnNI7yYCAGrPSu3ywY/+hQYQVhyV
-	DiYVH4T1tU5shm9bdZwLvRd9+nUuu/u63IOfROMLLnPfuoMHP4qgkbt9iu5whOya+p8KgxxcVDN
-	B2Z9b0Y91TJRNOMbwlzUn1Fzga86gD25jMoVVTZ6ZreejvJFH0JJTAGC9sOW3Qwy+QepBsl8WlU
-	6YZ
-X-Received: by 2002:a05:6820:61e:b0:71b:8112:ff69 with SMTP id 006d021491bc7-71bf20875a8mr783223eaf.37.1796378261215;
-        Fri, 04 Dec 2026 01:57:41 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef100275sm2010878eaf.6.2026.12.04.01.57.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:57:40 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 02:57:35 -0700
-Subject: [PATCH v2] serial: 8250: release the transmit PM reference on
- shutdown
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=hh9YtRIg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OaPcXbxVpR1DRPnuu04gR/qQrlpOFS78Yeiz1KUiH3keeVkoaeg4dp43oeuQ9O2lQry7W32iLgGfng/5blc7s0pOvr7xlykEzJ55Itk/Xhh99QBC03ZjoiecS03FiOBByccp23/Osd1C6X7TJvxsiYEa1ENwG4E/fdio7QJ9Ku0vIueT4V3AOfyjWf3K2o67MB4Pn+0xhX0g53pTSuKcFv+thOcc158KD+NwLGxKyWWkj94n2osY2Y4I59xbmvKohd55FF94MtTSefFtdxH2R1JyA0dV6pU//pAEvq8g57mjdg1EWrwYm64yZ5gdxJhjEmZpTSYiTekBcOsobSKAjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=d8/pBhBarwdkYh2lFO4/JZuAYWTfXOfCkkLHEMaRUik=;
+ b=gjSualz32v/sBR2cM5XSMubkCiSbi2iXyJIG46G3t2s9zaJql9mW6vmaACUsQCwavWl1V22Ne4/lq2rcaNe/8ataMMevAHgu9zfa1sDe4vARKzI1SDpF41cpn4Oujw3JrbXwf+f4iu/ylRU7PQNjowbANxaVd3Z/wb7wsybBNI8E75Meem/PQCXcALryju8W/mszttLhVR7r/oScrbnqTFBOW+tpGrB8dValCLeA0zacwKSI2H0ZhHciXZba5O2cWiTcaMPWsuz6gp4LKTQbOoudeZ6qksX1aCXnROmxIuS8sfcWr8RvCPyAKulIAD0g37/xab4G6csrgm3AdYCpug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=d8/pBhBarwdkYh2lFO4/JZuAYWTfXOfCkkLHEMaRUik=;
+ b=hh9YtRIgm5ccxJVFFwWbRL69LAo60jtB1QBdLKhcBrseOiroiDViejF5b8792bFE8RHFqdCPmhWsx4QZU57d8XHt9QbGm9udUKryFOo3KJfi7Fb56/FRWDtXnnbYl8ghYBI8kXzYwMndE8hIvr9Gz6+Ffh+glHfK7Qdf1yyqLgs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by OS9PR01MB17480.jpnprd01.prod.outlook.com
+ (2603:1096:604:44d::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 09:58:56 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:58:56 +0000
+Date: Fri, 4 Dec 2026 10:58:36 +0100
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+To: Prabhakar <prabhakar.csengg@gmail.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: Re: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
+ parameter selection
+Message-ID: <axKOzHdCMC3_omj7@tom-desktop>
+References: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+X-ClientProxiedBy: FR4P281CA0445.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c6::18) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,112 +108,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WQwW6EIBCGX8Vw7oiy21Y99T0aD6Aj0FW0MFo3G
- 9+9sCa9N4HDPzP88/08WEBvMbAmezCPmw12dlGIl4x1RjqNYPuomSjEW1kIAWFVkyVIz+QIlXg
- tgHZYJghmpX7+cbCV0Ku6qMu+x2p4Z9Fq8TjY/bnmsz119PnCjpJ3mlAyICgvXWdSiejO4wWHO
- 6W2sYFmf39ibmWy+SdRPCUUWNVXOciLUtWHnqQd826eWHucSB6/1/gBdHKeSOQRm8wQLaHhXFv
- Kb+gdjvnsNV9WxUM38dG6dednI81w7VHfTEqQR5n9JWmP4xfDup10cgEAAA==
-X-Change-ID: 20261022-submit-serial-8250-tx-pm-shutdown-v1-db9091dde8f7
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OS9PR01MB17480:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7dc54f6d-dec9-47b1-433d-08df51ed359f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|52116014|376014|7416014|366016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|56012099006|261022075727099003|261026121527099003|261102123227099003|10067099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|38350700014;
+X-Microsoft-Antispam-Message-Info:
+	vW6ffGKKHkgVZlMDQdgEvJoob2NvDxx27p9oMUDoPh72i3fp0vPMbeb2WLzClhMIYjZxNJazY/Ax8PVb0ixBpLpx9LdPzRvmYS2SqifarpSz5r9mT89U2ICNDZWaK7N8z2HDQHnEHFsdnM0mav58qjD1ocpc/pdyT8AkODa9IjcMeW6Hq9YQ2d9BhR+k0RJXI6mE+kzBVuGzD5//ovKcT00bpGz2rVGH2Xo5+E8/lPVUF9iyfJeLE8iKJBStGa5ldyNKivmYFTGTdrCkGOI7Mc+R4zxMntFg/RV44SpFQsIrKsOMe457u69t90j9sXdwFKdZaB2ymHXUN+QdL6fHu2fnHOb0NvJ4YpVhzPb5f+6q11jdD9ExwJ82nBW+wzuVNxEla1K/FyshQHWfigKA4wI6aVQhIr4BcQEEA4m36Gh0YEn661vPiKeY8o37rBrV6qjQLZQu86wJLiXKBgI6DA4nRA81qhcwPiI/yzW0M5rpGSbws4fq3qQgUALx4p/9d2ApgYcqxQGRbn4RrrZeIawqRKi+X99IMwedBHRjV8t+FOyUhr2G4GbnrXDIkpzYrVvuN+o2NqvI0jKZeBUUocWbVJ+XFHKDCyZlCAdciZlNayZwi1ri/oKvAcdr+kD4U2QAePKrMlMM+bCzX0md9Snuv2rH1MZabZJCUjJ1N2q1ADeeXUsmewBEwABeaEXp
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(7416014)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261022075727099003)(261026121527099003)(261102123227099003)(10067099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(38350700014);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?lgzNA7tH+upTtqs0SBvG4tv/kqudLerNkndsmuzhRN4f7nS45AwsV6U70OFs?=
+ =?us-ascii?Q?80ejSH4DVszZl9MoeMTA9QmwRs8VrB1VLZqZt/p0Taf+pE4A70YLOyzqOabr?=
+ =?us-ascii?Q?E1ciaA625651RlEJUZn+zSNMCF1wy5dYBanHyYduEeuBoSgOXikKh/EWYgAa?=
+ =?us-ascii?Q?La1VyoHW7BCCXZp6keDgfX/6bsRdU9Il0ZO0moaXiT8Vz3eIYHVB6GulxVo1?=
+ =?us-ascii?Q?tcEvKEjIlL4J+kt5QCbr380MOaXeBQz5mwDDmRVQNXvz6oWPUN8HqBVEOcGh?=
+ =?us-ascii?Q?l/ZBDwekex/PTrXbvZT/dqvaMX+I6hvFfiBPrnGToDHJ5Vl9zvLAcFkqgApS?=
+ =?us-ascii?Q?yfKZdShV6QmW0YOLEDre+WG4iJl9cQhJjsYawZ6WGryzZlWopVwjspbeYOlQ?=
+ =?us-ascii?Q?ZkAlX95bUH+/NJCBxnhc8PlTIE1/Ux/LG7eod6BLUQ5lOEeFAmJLUDr/NvjA?=
+ =?us-ascii?Q?nA2l3i47SDttCPXTt4YJe9HZDBFAx47xNh7W0XTe/CjjObvoLa8HN8IfEZ5G?=
+ =?us-ascii?Q?/lComf1VWSDOGyCyVanTgcqDkMsTA7Un6mzujnl3kwFB98/rhQzYPeHEOgRs?=
+ =?us-ascii?Q?prjYvggyjX6amDidPvpmYus0reQyr7vC5QF1rOQC5vwsPISy0jNvHmjrbp1o?=
+ =?us-ascii?Q?h0odmfFZ6wlgGj/eJAMUAlwHhxcVLGIHkIsQb8V8ZIoOd1QzUDGUeDT9xRfN?=
+ =?us-ascii?Q?sGP3GVqkAAdYdwaF2B35PKI1CE9+VjNpBAjlUA6gyZPkfBoNwyMglKQ6MpAL?=
+ =?us-ascii?Q?FYIqPgqJ2UGjvfXFNrXwcb/6M+SPDAjSAXnm5ChC7FwYLkLrQTKX/NAbLoav?=
+ =?us-ascii?Q?9nqrVR5nUdUzeIzNCPYWC+f24fOEpxLrnHcAu6R9mQZUpqqUGC4/2y/P/m2B?=
+ =?us-ascii?Q?0RpZXdh6JY03sXe9i3czjvuoR+rYmRAhuY0fQGONp+HnnbvHECnMSyZprxSR?=
+ =?us-ascii?Q?rnGHEyEoV779+cXj/BnywlhVRxSuo9EB17zQ55TC0BTsOO6ISSfmeVz1AQM6?=
+ =?us-ascii?Q?hpIhXRDctdkUjn9D5kOGcKXp4izXjXiNo7dAMiVmVddvce2iEgstn9SH2lyR?=
+ =?us-ascii?Q?iIuf6AUogFSar6RTLj/tMzzIYm2vL7PqY8vPwzC58/r4enBoe/hj9GfeXxog?=
+ =?us-ascii?Q?ZfmgM2dyMjuo1EGkaJB9e1TSh+pcrhpHLvidsJdEDV4JJHYzY1aOI3BgQ7bc?=
+ =?us-ascii?Q?WhrxMiHSMpXuV9r5HP9Eas/sMOZb8BKZdTryBW2gviVTpFn561k7GCSh1UD+?=
+ =?us-ascii?Q?BWiGm7scDZlBtdEHPPOKJsUG9zeBZ6MZvyHuZ0qLyGnUgYs76D+aodzLrHkv?=
+ =?us-ascii?Q?wvJq5S9VysAVNaGofR2+6NCAaTpWl98MwoHz6voAzE9WjyJ2jYTfThhKaXM1?=
+ =?us-ascii?Q?ksWGrp/hsMaRdawm/3g2qim7N1ACW5xWDmU9pAJ5yN2BfGgooSUAeooC+mPF?=
+ =?us-ascii?Q?EJHfSpkOS8aXACcAVJjaQtlYwiqt0xkkZXIMmGJWjb4VKs2dU/6mWCXgUCBE?=
+ =?us-ascii?Q?+7LiVt7jmss6/ZDO2hHPsUZDGnHD5YCuK7HKumVIQZ0RF/44iI2sunvaQuai?=
+ =?us-ascii?Q?bpXCHmKjKKrzNbsTCCXDFT655DkkSyxTItimFMPpMmvkxoBzkkEj+fhQ2WY/?=
+ =?us-ascii?Q?0Hb22bvRgqFPfEDHCA5TMz74Xn9hHx8knfuANSGwjnlvLhRkRlnYSywdvFN3?=
+ =?us-ascii?Q?6XDAdQaimNw/iuilke4G9urnsWFDDVkq4HWk5zmjFkER6dNVVZ3SvTpLd2kt?=
+ =?us-ascii?Q?mSYkQNXi26Fx4DBedgMSiXXs1TOupiS31H1nsvr3EA+xynSCJZcF?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7dc54f6d-dec9-47b1-433d-08df51ed359f
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:58:56.0929
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bA30gON+Gp4slOacnk/WS8sATci7E9AlWN9q4pUSSlEw/xd5cfaT6FjA92dbUcoz+cRqkHcZ+nmmmpSS9ynKpaObJNxEsFppZjWid1qPRzCaH7X+GfAqAhkr2BlUUzNB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB17480
 
-Transmit holds a runtime PM reference until the transmitter-empty path
-clears THRI. A hangup can shut down the port while that reference is still
-held. Shutdown clears the interrupt enables and stops DMA, leaving no TX
-interrupt to release rpm_tx_active. A suppressed DMA completion cannot
-release it either.
+Hi Prabhakar,
+Thanks for your series.
 
-Drop the transmit reference after shutting down TX in both the generic
-and OMAP shutdown paths. Their separate shutdown PM references keep the
-UART accessible throughout cleanup. The exchange in the helper also
-handles shutdown after the normal TX path already released its reference.
+On Tue, Nov 03, 2026 at 05:20:53PM +0000, Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> 
+> Hi all,
+> 
+> On RZ/V2H(P) and RZ/V2N the DSI HS clock is derived from the pixel clock
+> produced by the CPG PLLDSI and its divider (HS clock = pixel clock *
+> bpp / lanes), and the PLL in the DSI block has to reproduce it to within
+> 0.5 Hz. A display mode is usable only if a single set of CPG parameters
+> satisfies both the CPG and the DSI PLL constraints, but the two were
+> checked one after the other instead of together:
+> 
+>  - Mode validation took the CPG parameters with the smallest frequency
+>    error and only then checked the DSI PLL. A divider that lost on CPG
+>    error alone was never tried against the DSI PLL, so modes were
+>    rejected although another divider or PLL setting would have worked.
+>  - The PLLDSI divider's .determine_rate() runs its own search when the
+>    clock is set, so it can pick parameters other than the ones the DSI
+>    driver validated.
+> 
+> The first two patches add the clock-side support, the last two make the
+> DSI driver use it:
+> 
+>  1. Let the DSI driver cache the CPG divider parameters it validated,
+>     per PLLDSI instance, and have .determine_rate() reuse them when the
+>     requested rate matches.
+>  2. Add rzv2h_cpg_get_pll_pars_validate(), which offers each candidate
+>     to a callback and returns the first one it accepts.
+>     rzv2h_get_pll_pars() becomes a wrapper passing a NULL validator, so
+>     existing callers are unchanged.
+>  3. Evaluate every divider against the DSI PLL limits, keep the one with
+>     the smallest DSI PLL error and hand it to the CPG using the cache
+>     from patch 1.
+>  4. If no divider gives a usable pair, search again using patch 2 and
+>     take the first CPG candidate that is at most 50 Hz off at the PLLDSI
+>     output and gives a DSI HS clock error below 0.5 Hz. 50 Hz is at most
+>     2 ppm of the 25 MHz minimum PLLDSI output, so the pixel clock error
+>     stays negligible.
+> 
+> The cache in patch 1 is indexed by PLLDSI instance and shared by all CPG
+> instances, as the DSI driver only knows which instance it targets. If
+> there is a cleaner way to hand the parameters over to the CPG, I am
+> happy to rework it.
+> 
+> Testing
+> -------
+> "modetest -c" on [RZ/V2H EVK] (DSI -> ADV7535 -> HDMI, 4 lanes,
+> [monitor]) lists 27 modes instead of 21. No mode is lost, and these are
+> the newly usable ones:
+> 
+>   mode        refresh   pixel clock
+>   1920x1080   59.94 Hz  148352 kHz
+>   1280x720    59.94 Hz   74176 kHz
+>   720x480     60.00 Hz   27027 kHz
+>   640x480     60.00 Hz   25200 kHz
+>   640x480     59.94 Hz   25175 kHz
+>   720x400     70.08 Hz   28320 kHz
+> 
+> Dependencies
+> ------------
+> Based on next-20261102 plus two patches from Tommaso that are not in
+> that tree:
+> 
+>   [1] clk: renesas: rzv2h: Forward PLLDSI mux rate requests to the parent
+>   [2] clk: renesas: rzv2h: Report the DSI duty cycle from the LVDS divider
+> 
+> [1] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-fixes-v1-1-47f23de6bdb1@bp.renesas.com/
+> [2] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-fixes-v1-2-47f23de6bdb1@bp.renesas.com/
+> 
+> Geert, Biju: I would suggest taking everything via renesas-clk
+> with an Ack from the DRM side, or providing an immutable branch with
+> patches 1-2 for the DRM tree. Please let me know which you prefer.
 
-Fixes: d74d5d1b7288 ("tty: serial: 8250_core: add run time pm")
-Reported-by: Raul E Rangel <rrangel@chromium.org>
-Closes: https://lore.kernel.org/r/20261022152019.1621716-1-rrangel@chromium.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-tx-pm-shutdown-v1-v1-1-0e894afa3bb8@gmail.com
----
- drivers/tty/serial/8250/8250.h      | 1 +
- drivers/tty/serial/8250/8250_omap.c | 1 +
- drivers/tty/serial/8250/8250_port.c | 5 ++++-
- 3 files changed, 6 insertions(+), 1 deletion(-)
+I tested this series on my RZ/G3E display tree, where I have also DSI
+support. Test was done using the following display pipeline:
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 21ed9c41b751..4a7d26e2dbf0 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -190,6 +190,7 @@ void serial8250_wait_for_xmitr(struct uart_8250_port *up, int bits);
- 
- void serial8250_rpm_get(struct uart_8250_port *p);
- void serial8250_rpm_put(struct uart_8250_port *p);
-+void serial8250_rpm_put_tx(struct uart_8250_port *p);
- DEFINE_GUARD(serial8250_rpm, struct uart_8250_port *,
- 	     serial8250_rpm_get(_T), serial8250_rpm_put(_T));
- 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index ed0b8f125332..bdef7c4b6b20 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -795,6 +795,7 @@ static void omap_8250_shutdown(struct uart_port *port)
- 	if (up->lcr & UART_LCR_SBC)
- 		serial_out(up, UART_LCR, up->lcr & ~UART_LCR_SBC);
- 	serial_out(up, UART_FCR, UART_FCR_CLEAR_RCVR | UART_FCR_CLEAR_XMIT);
-+	serial8250_rpm_put_tx(up);
- }
- 
- static void omap_8250_throttle(struct uart_port *port)
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 36b2b0a2c05c..d8a5ca46d9a9 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -672,7 +672,7 @@ static void serial8250_rpm_get_tx(struct uart_8250_port *p)
- 	pm_runtime_get_sync(p->port.dev);
- }
- 
--static void serial8250_rpm_put_tx(struct uart_8250_port *p)
-+void serial8250_rpm_put_tx(struct uart_8250_port *p)
- {
- 	unsigned char rpm_active;
- 
-@@ -684,6 +684,7 @@ static void serial8250_rpm_put_tx(struct uart_8250_port *p)
- 		return;
- 	pm_runtime_put_autosuspend(p->port.dev);
- }
-+EXPORT_SYMBOL_GPL(serial8250_rpm_put_tx);
- 
- /*
-  * IER sleep support.  UARTs which have EFRs need the "extended
-@@ -2486,6 +2487,8 @@ void serial8250_do_shutdown(struct uart_port *port)
- 	 */
- 	synchronize_irq(port->irq);
- 
-+	/* TX interrupts can no longer release the transmit reference. */
-+	serial8250_rpm_put_tx(up);
- 	serial8250_rpm_put(up);
- 
- 	up->ops->release_irq(up);
+	DU0 | DU1 -> DSI
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261022-submit-serial-8250-tx-pm-shutdown-v1-db9091dde8f7
+All 29 modes of my display are working fine.
+Here my results:
 
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+=== CRTC 45 (index 0, profile dsi)  .plldsi0 -> .plldsi0_csdiv -> .smux2_dsi0_clk -> dsi_0_vclk1, DU dot clock lcdc_0_clk_d ===
 
+IDX MODE               REQUESTED[Hz]  plldsi0[Hz]  plldsi0_csdiv[Hz]  smux2_dsi0_clk[Hz]      dsi_0_vclk1[Hz] ERROR[Hz]  RESULT
+  0 1920x1080-60.00        148500000    297000000          148500000           148500000            148500000         0    OK
+  1 1920x1080-59.94        148352000    890111999          148352000           148352000            148352000         0    OK
+  2 1920x1080-50.00        148500000    297000000          148500000           148500000            148500000         0    OK
+  3 1680x1050-59.88        119000000    238000000          119000000           119000000            119000000         0    OK
+  4 1600x900-60.00         108000000    216000000          108000000           108000000            108000000         0    OK
+  5 1280x1024-75.02        135000000    270000000          135000000           135000000            135000000         0    OK
+  6 1280x1024-60.02        108000000    216000000          108000000           108000000            108000000         0    OK
+  7 1440x900-59.90          88750000    177500000           88750000            88750000             88750000         0    OK
+  8 1280x800-59.91          71000000    142000000           71000000            71000000             71000000         0    OK
+  9 1152x864-75.00         108000000    216000000          108000000           108000000            108000000         0    OK
+10 1280x720-60.00          74250000    148500000           74250000            74250000             74250000          0    OK
+11 1280x720-59.94          74176000    445056000           74176000            74176000             74176000          0    OK
+12 1280x720-50.00          74250000    148500000           74250000            74250000             74250000          0    OK
+13 1024x768-75.03          78750000    157500000           78750000            78750000             78750000          0    OK
+14 1024x768-70.07          75000000    150000000           75000000            75000000             75000000          0    OK
+15 1024x768-60.00          65000000    130000000           65000000            65000000             65000000          0    OK
+16 832x624-74.55           57284000    114568001           57284001            57284001             57284001          1    OK
+17 800x600-75.00           49500000     99000000           49500000            49500000             49500000          0    OK
+18 800x600-72.19           50000000    100000000           50000000            50000000             50000000          0    OK
+19 800x600-60.32           40000000     80000000           40000000            40000000             40000000          0    OK
+20 800x600-56.25           36000000     72000000           36000000            36000000             36000000          0    OK
+21 720x576-50.00           27000000     54000000           27000000            27000000             27000000          0    OK
+22 720x480-60.00           27027000     54054001           27027001            27027001             27027001          1    OK
+23 720x480-59.94           27000000     54000000           27000000            27000000             27000000          0    OK
+24 640x480-75.00           31500000     63000000           31500000            31500000             31500000          0    OK
+25 640x480-72.81           31500000     63000000           31500000            31500000             31500000          0    OK
+26 640x480-66.67           30240000     60479999           30240000            30240000             30240000          0    OK
+27 640x480-60.00           25200000    352799988           25199999            25199999             25199999          1    OK
+28 640x480-59.94           25175000     50349998           25174999            25174999             25174999          1    OK
+29 720x400-70.08           28320000    169919998           28320000            28320000             28320000          0    OK
+lcdc_0_clk_d enable_count:
+
+=== CRTC 60 (index 1, profile dsi)  .plldsi1 -> .plldsi1_csdiv -> .smux2_dsi1_clk -> dsi_0_vclk2, DU dot clock lcdc_1_clk_d ===
+
+IDX MODE               REQUESTED[Hz]  plldsi1[Hz]  plldsi1_csdiv[Hz]  smux2_dsi1_clk[Hz]      dsi_0_vclk2[Hz] ERROR[Hz]  RESULT
+  0 1920x1080-60.00        148500000    297000000          148500000           148500000            148500000         0  OK
+  1 1920x1080-59.94        148352000    296704010          148352005           148352005            148352005         5  OK
+  2 1920x1080-50.00        148500000    297000000          148500000           148500000            148500000         0  OK
+  3 1680x1050-59.88        119000000    238000000          119000000           119000000            119000000         0  OK
+  4 1600x900-60.00         108000000    216000000          108000000           108000000            108000000         0  OK
+  5 1280x1024-75.02        135000000    270000000          135000000           135000000            135000000         0  OK
+  6 1280x1024-60.02        108000000    216000000          108000000           108000000            108000000         0  OK
+  7 1440x900-59.90          88750000    177500000           88750000            88750000             88750000         0  OK
+  8 1280x800-59.91          71000000    142000000           71000000            71000000             71000000         0  OK
+  9 1152x864-75.00         108000000    216000000          108000000           108000000            108000000         0  OK
+10 1280x720-60.00          74250000    148500000           74250000            74250000             74250000          0  OK
+11 1280x720-59.94          74176000    445056000           74176000            74176000             74176000          0  OK
+12 1280x720-50.00          74250000    148500000           74250000            74250000             74250000          0  OK
+13 1024x768-75.03          78750000    157500000           78750000            78750000             78750000          0  OK
+14 1024x768-70.07          75000000    150000000           75000000            75000000             75000000          0  OK
+15 1024x768-60.00          65000000    130000000           65000000            65000000             65000000          0  OK
+16 832x624-74.55           57284000    114568001           57284001            57284001             57284001          1  OK
+17 800x600-75.00           49500000     99000000           49500000            49500000             49500000          0  OK
+18 800x600-72.19           50000000    100000000           50000000            50000000             50000000          0  OK
+19 800x600-60.32           40000000     80000000           40000000            40000000             40000000          0  OK
+20 800x600-56.25           36000000     72000000           36000000            36000000             36000000          0  OK
+21 720x576-50.00           27000000     54000000           27000000            27000000             27000000          0  OK
+22 720x480-60.00           27027000     54054001           27027001            27027001             27027001          1  OK
+23 720x480-59.94           27000000     54000000           27000000            27000000             27000000          0  OK
+24 640x480-75.00           31500000     63000000           31500000            31500000             31500000          0  OK
+25 640x480-72.81           31500000     63000000           31500000            31500000             31500000          0  OK
+26 640x480-66.67           30240000     60479999           30240000            30240000             30240000          0  OK
+27 640x480-60.00           25200000    352799988           25199999            25199999             25199999          1  OK
+28 640x480-59.94           25175000     50349998           25174999            25174999             25174999          1  OK
+29 720x400-70.08           28320000    169919998           28320000            28320000             28320000          0  OK
+
+For all the series: 
+
+Tested-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+
+Kind regards,
+Tommaso
+
+> 
+> Cheers,
+> Prabhakar
+> 
+> Lad Prabhakar (4):
+>   clk: renesas: rzv2h-cpg: Allow MIPI DSI to reuse PLL divider
+>     parameters
+>   clk: renesas: rzv2h-cpg: Add validation hook to PLL parameter search
+>   drm: renesas: rz-du: mipi_dsi: Improve DSI PLL parameter selection and
+>     cache results
+>   drm: renesas: rz-du: mipi_dsi: Add fallback CPG PLLDSI parameter
+>     search
+> 
+>  drivers/clk/renesas/rzv2h-cpg-lib.c           | 109 ++++++++++-
+>  drivers/clk/renesas/rzv2h-cpg.c               |  15 +-
+>  .../gpu/drm/renesas/rz-du/rzg2l_mipi_dsi.c    | 174 +++++++++++++++---
+>  include/linux/clk/renesas.h                   |  38 ++++
+>  4 files changed, 300 insertions(+), 36 deletions(-)
+> 
+> -- 
+> 2.56.0
+> 
