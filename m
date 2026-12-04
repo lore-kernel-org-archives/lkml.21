@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375577;
-	b=o/0miPWDPAzAIYZhAHrIPl0ku0vfWOXkl7Ce2eUqh/ILEWCg7GRFTjbMSVhawF00qhQ+
-	 Up/UDZBX5y310sH+TcqtCUx54XIryJ8GMwsEZhvdPcaDYrN5GL4uMMdKJM2HzeBlNUGRo
-	 QobNh8UR6e5XTABDdt48ugctrQXxaBzLQ3rxd7mAFTwlbc8Cpr5Q9FqSqha85svQZZ5AL
-	 3l1xOUknVNUDWswkqBoXCjML4SJxsa2/CWTGuA4pg7JCwByTYH6TtVPsDu8KhD5kb1UA1
-	 6Cm37f2WguqpWUJJ7CBDfdGSJJDpGsQj3EhSodMgq9QAYo4jjSzTuPrd1DkTviWDMeA==
+	t=1796375611;
+	b=oBPdU7t+W5p+SvY2Wu33xXDeCuH7OMIi1AD0ydJLapR82ot+H6o0ZbnvfiJS0kryg4yr
+	 PvJW3fLg+Lm5byT3IsWr58ojVFQUjNOr9rjKzwhjqjevHmEo3A6rZ0HXFmXbtOI+nTmHw
+	 C+7TsWuTkrTqqzFoLpzC0ULlSYulUO6WBH52QrufbNuFXvMegQvJdCDwYtLCdn01YDB22
+	 NCnVd5s7G2p0zmjn/CcuD757jH/0ocyeY/p4ICQbUNVA5IvA8EuQTLA2l1wxds7WDTf0d
+	 BPAsiYh457THSkC1ajragWdqm4ZdNC4+ylbxupBIUMRqvExe3aaxgnZHtDcq1FXft2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375611;
 	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Disposition;
-	bh=IFv8p/Lh1sJGAmEd42FA4KP8hdl2aM3lSZlMqDO9ozo=;
-	b=1rYMmuo7RcYjLDA3SMIZk07gMTy8yWnzFixftmsw8MRKqqXOY5zlg3OMztK/G0w5Glte
-	 7CDb24LDgZnlgMqLlgxkVJOyDNA6vWi1zvRjHWC4Y6PjX/Nue3tP5LXXVlBU0jxMUXkLZ
-	 GgV3daXFbJmAq1CQrMseM/ai4U8zmuI0RXfPQX6XdtmxbxhmpiNNUFNIB/uevbJCsl7J4
-	 qQI55RkHn/S+XElbD/OSverwvqD8IQgIwL1QJs/nwHlygAX7dtiBhWYBjRZUUMVvLZxM5
-	 9D7H4kvHfQe7MEbciX73rPh8Bk3S9+MpJKWyAFL2mnbDx2DT5y9yge5+LGt8vKQTvjg==
+	bh=cUwCSkzYu8sreBf2d8+zzHScio6WuqygfccWPTC9i7s=;
+	b=gn8RLvjjA/yR/ulj7cwA5khoLrxLpIzXXdcb/u54d5n9YhF4njPqtw+2oO9DHrlpKt2a
+	 DAiy7HGgj4JMDI0lXm3k5unVYyHfLaBVqIGVNbI5FEZlkCXU4tNOzFhtU+ctnmNM1KGQW
+	 mjIoMdEcKuAMD1Nij8fD9uZTJ2aNTQPAj87C7R9orLw3sNVF0hgA1/6zLQz/bMokmUExK
+	 XlZLNFs8jvXinmO64b2N1QCe/AmWeULcUVyvwTK1A2A+81/359vhUtOv6JhyILs4Mcyx3
+	 wy2JEwrNGGYxvvGWcZZS3SHScXQ0dPv9cUgm42fg2DOyz6clckQLFw8RmRUSEaYV+uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaJHab83;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrZERStR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B49606A322;
-	Fri,  4 Dec 2026 09:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5AF606A322;
+	Fri,  4 Dec 2026 09:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaJHab83
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDA21F00897;
-	Fri,  4 Dec 2026 09:12:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrZERStR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BF661F000CE;
+	Fri,  4 Dec 2026 09:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375576;
-	bh=IFv8p/Lh1sJGAmEd42FA4KP8hdl2aM3lSZlMqDO9ozo=;
+	s=k20260515; t=1796375611;
+	bh=cUwCSkzYu8sreBf2d8+zzHScio6WuqygfccWPTC9i7s=;
 	h=Date:From:To:Subject;
-	b=ZaJHab835BtXPprBcJ49Ferk6Xjx0/MolGT6kFlSfkhqwT0tCQG34PosMt6ufEhGu
-	 Viap2oatg3+Yw7Ke3rx4zPC05IzGK6p/QMFDUchGrxLOxA3aA/H6FJRmhKVnLFs57F
-	 quHxM8imsWPaH0f4OHrzd1W+gUg2VH/YkxGqSojBhnBYa71u2f376OEs2spST9yyRh
-	 i1pqMIdo6PG4RmuqKG9IDlxSTZrMnF8PKULC7ugrbZ0kMabBOc3YFivgNZHUxZHMht
-	 U4GAUPvL6lyQGreKdZ096bodErytCkDzyUaVH5J5tni4zkGXpU/2YgIXlsAD5O/xND
-	 /D2MVkDnrHiFA==
-Date: Fri, 4 Dec 2026 01:12:54 -0800
+	b=NrZERStRNpGZQ4CIFbW7zJ17r29XMZ3z8lcSNmPIO788KjHW9H9uab/Z1H2jbMc2o
+	 HJN2Y3LOTx15XYMAFY6dnpEawye980rUee11EOXLJJQo9EEfosRpBSvfCLKGy6QZix
+	 prGXwzBoFuI5yEpQp07JeeM86n8UEIKbbyAchiiclB5Cf1k3WR3xLE9ER9+a8mvz2P
+	 MyYZoWqPB+8hQnPOkgULRFN+i0rAi8O/OcIVvkZSrhw8Fj2nCnCyA81iHXia0QsPSn
+	 eWMrbIqcNVGeSZXmKigF9J6EMpiVVrLFKaTQNL7MTpQ6yJnstQOwNhGy+cjGU6qq9A
+	 2+coY22rERsgw==
+Date: Fri, 4 Dec 2026 01:13:29 -0800
 From: Drew Fustini <fustini@kernel.org>
-To: soc@kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
-	Kanak Shilledar <kanak.shilledar@axis.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org
-Subject: [GIT PULL] RISC-V T-HEAD devicetree changes for v7.5
-Message-ID: <axKEFpB4qD-ReMkS@thelio>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: [GIT PULL] clk: thead: Updates for v7.5
+Message-ID: <axKEOQGIKtiFiYW1@thelio>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,44 +65,28 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/fustini/linux.git tags/thead-dt-for-v7.5
+  https://git.kernel.org/pub/scm/linux/kernel/git/fustini/linux.git tags/thead-clk-for-v7.5
 
-for you to fetch changes up to 7d750d5e30d6d260a74e00b0d681c9658e2c8655:
+for you to fetch changes up to 4f38d7bdaef4b1e2e0a6c69beab111fd2488b22e:
 
-  MAINTAINERS: matches th1520 in filenames for RISC-V THEAD SoC (2026-11-28 04:02:18 -0800)
-
-----------------------------------------------------------------
-T-HEAD device tree changes for v7.5
-
-Updates for the TH1520 SoC and its boards:
-- Add the MISC subsystem clock controller node
-- Clean up th1520.dtsi and the BeagleV Ahead and Lichee Pi 4A device
-  trees with dt-check-style
-
-The binding for the MISC clock controller is shared with the clk tree.
-
-Also update MAINTAINERS: match th1520 in filenames with an N: entry
+  clk: thead: th1520-ap: add support for MISC subsys clocks (2026-11-27 13:30:04 -0800)
 
 ----------------------------------------------------------------
-Drew Fustini (1):
-      Merge branch 'thead-dt-bindings-for-v7.5' into thead-dt-for-next
+T-HEAD clock changes for v7.5
 
-Icenowy Zheng (3):
+Add the MISC subsystem clock controller of the TH1520 SoC:
+- Add the thead,th1520-clk-misc compatible and its clock IDs to the
+  binding
+- Add the USB clocks and the MMC/SD bus clocks to the th1520-ap driver
+
+The binding change is shared with the T-HEAD device tree branch.
+
+----------------------------------------------------------------
+Icenowy Zheng (2):
       dt-bindings: clock: thead: add TH1520 MISC subsys clock controller
-      riscv: dts: thead: add device tree node for MISC clock controller
-      MAINTAINERS: matches th1520 in filenames for RISC-V THEAD SoC
+      clk: thead: th1520-ap: add support for MISC subsys clocks
 
-Kanak Shilledar (4):
-      riscv: dts: thead: beaglev-ahead: Cleanup with dt-check-style
-      riscv: dts: thead: th1520: Cleanup with dt-check-style
-      riscv: dts: thead: th1520-lichee-module-4a: Cleanup with dt-check-style
-      riscv: dts: thead: th1520-lichee-pi-4a: Cleanup with dt-check-style
-
- .../bindings/clock/thead,th1520-clk-ap.yaml        |   5 +-
- MAINTAINERS                                        |  21 +---
- arch/riscv/boot/dts/thead/th1520-beaglev-ahead.dts | 119 ++++++++++---------
- .../boot/dts/thead/th1520-lichee-module-4a.dtsi    |  56 ++++-----
- arch/riscv/boot/dts/thead/th1520-lichee-pi-4a.dts  |  90 ++++++++-------
- arch/riscv/boot/dts/thead/th1520.dtsi              | 127 +++++++++++++--------
- include/dt-bindings/clock/thead,th1520-clk-ap.h    |  10 ++
- 7 files changed, 236 insertions(+), 192 deletions(-)
+ .../bindings/clock/thead,th1520-clk-ap.yaml        |  5 +-
+ drivers/clk/thead/clk-th1520-ap.c                  | 64 ++++++++++++++++++++++
+ include/dt-bindings/clock/thead,th1520-clk-ap.h    | 10 ++++
+ 3 files changed, 77 insertions(+), 2 deletions(-)
