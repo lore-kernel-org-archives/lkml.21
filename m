@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406030;
-	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
-	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
-	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
-	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
-	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+	t=1796406035;
+	b=m0Vk8g79upDWnkEwZuC+trhUBxkFQSYgKAfmuayi8VUU1n9j06undkmeCmlSq2tlNnYV
+	 aeNa1kcSzU+Tk7uWm7D07ZT8RnkUQl9KJ9LD81VUFXySGEbVmQOSKsE25GidJJ1FWpHHJ
+	 LO4363diddcj/0ufSLFDbhahVS0qF/k4fUDbVMRvtiF750rx/dWabbV1OoDOIbU1L2+OZ
+	 fptsqxOQOJo7Xdm+mGXve4qf7/LZndONivhOJ7XLLfTrtr9fx3Yj21ug0PYdDKy4pmM+r
+	 g+wrYPnSogbzfK3Jpu39mg/3TNDD0Mr5oWnd4kEEBuKWl+X1lT5oPEozdEIc2xN3tZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
-	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
-	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
-	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
-	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tpqdnSuB+znhrxcoUMf2zcADv34Ykf58TmOPlqIPuWk=;
+	b=O7S+jsP8bpIpHoVzLTJVzKRTRgZb8iouhKjH/2SFiIAvRao7bbck8YRId1CFR51LzqM/
+	 Vkjjw+fFNiJxDTnApoIdZ3/ELAjUqJKBqFS7QlMWNHaQYoiioQPN+F3zKBe4zdR/SauJF
+	 b9znz7ygqzS24I4juUOuq0nW1hC8dISI+12P2gOlrtu7p7AtcnHEBJ7JfPIZUQrnzuHKJ
+	 A8FYE2RnVqyQsuvg+uDW2bMD+vgVzt+W62cW8u4k1AAHon3alX0dPvudjo0D/9QYKDb02
+	 yCg75q5y6TZnh/4sMDP3cBS/zKbvRmwf8nOq6QNfe+o9/Yz5FSV56O/E4/lNf3Z4ZVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=furiosa.ai;
+	spf=none smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=aMnccbUB;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
-	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7150C606A33A
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7150C606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
-	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406030;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
-	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
-	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
-	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
-	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
-	 c12A3oehcgwOA==
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=aMnccbUB
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so916304b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:40:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1796406035; x=1797010835; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tpqdnSuB+znhrxcoUMf2zcADv34Ykf58TmOPlqIPuWk=;
+        b=aMnccbUBu0skBu6CT8HIsgg5lMbgZUE9xDdfrhYEY0qj2QgoG98LYDndYtt9zwLd61
+         klBx/qOQ00SPLCa0O+4zw3TfhwwKnPkJTvpFjVR9vuEccClw/r1Pe6PUyv8Dr7YCK1qu
+         iXrt5ln4eafbxmEPddkLZJA6LUrU8JhnAkWXk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796406035; x=1797010835;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tpqdnSuB+znhrxcoUMf2zcADv34Ykf58TmOPlqIPuWk=;
+        b=dhE8cWhVq8ZjChPSR6WNq/Zntjf0GzKs/jLponsP677har3dHr9+hvwa8IZb5zIYXp
+         5qKACcxkTMxpyCHX7CSve5gC5Msabdv8Y9gtK+jnEvxi0Cg1xZHAYgl/nmFfUaxtmGfx
+         vUG+At58p60XVqcr4Ua8pUjS0NVTzUY7i+8JtQaWXehSW6PJOlOp2j8xbG6hoXDE+d/8
+         bPbdvxvmSOUa7v1i2M5JjKF83yhZL1+pxKqcJDJQjxifoWDVUea4wWePkk5GqeoUXi4h
+         16g3pAGXSL7//6N5RCpzRGoTVRs5lG83t88IhIhCoj2z3klnJZFge1Fis6hu4FxBoRfs
+         mUEA==
+X-Forwarded-Encrypted: i=1; AL+hErFkZ4+F3Yy+2o4Bow7HfQl4MnvtCZ8V5MWDXpLOSUDxxAZZ2tMknpPXQy7nJ6iHK2GXm5kDUAHEmM+/h04=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/y+pkbFav12E8ud81Nj7LwuaIiAd7ZKLx35TogtKsNzNaSipwP
+	ceJossTdlWMOy2YhLZvKBo0hHqB4pzFGxm9BnDhn72/WYF8wg7JUqb9MFbxUPMwyPl5V6i1cwof
+	hei2IwWA=
+X-Gm-Gg: AZFdTZdia9cG761Ztwu4+YsZi7Uo0vg4kHo1TGXPqYc41cXv9vls9GJTjFT/B0+76zq
+	sCvjciBpeZKj8H+MvwQgPqU+OgL2p3NTuASpZn1jnfcG5FlmN3miwehYVPBKHGNq+kDWJZnr0I1
+	4ilK/83UwM5qyX1+tL7ARxodB8peDq9WdYufnQD435VJgMO5KOKTKgo6v45f0y01W3f+qsjug6F
+	5K9Ix4vulykFk3NYxOK4vuycR+XWuU7dfTXYF62JCtztg3UAAeRViM3bknhi3VbnlUTszxlqF/Q
+	AHuYw5kt6eY++O5M+WtuqxHTP29279QyCbyFhr/WQaGCPqSHQfbu8gagJ3Eg+xoShu7NICcbzBu
+	dQC4JpLpfkZM+b4qAaIhK563cJNKQ/HHnx0v56K0c1tBWeNCBIq5GMWDzrvTsE/Z9gv8ebVLvdL
+	w7Lf+djSVexYZAvFD94dXcmZFtxTrn+5LMy8aQ8jBkv1Q1NoGPoTCi865SMxFi44J/Tu2m+LY7H
+	DdHKJMhw9rUzluWolw/ZX3voWkJLHinQQnuPaK7VSsPrXKE89d6Twfdj07ZMqp6CCD+gCwQ7PLa
+	S9mbd0VcHp+C8SG/OJinjinAA4jvvR6sc7w+WbwTOf3N4hJE5h0yWxPOBSCpk6KKmlMVBo37UhR
+	MmYRPQ/FL2MLc
+X-Received: by 2002:a05:6a00:3020:b0:8a0:2cfd:87cb with SMTP id d2e1a72fcca58-8de2da10397mr2765416b3a.43.1796406034737;
+        Fri, 04 Dec 2026 09:40:34 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fed01sm2074545b3a.19.2026.12.04.09.40.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:40:34 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Haoming Gao <Naixumogu@whut.edu.cn>,
+	Hu Xinyao <huxinyao@kylinsec.com.cn>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 3/3] accel/rocket: Wait for read fences in rocket_ioctl_prep_bo()
+Date: Sat,  5 Dec 2026 02:40:09 +0900
+Message-ID: <20261204174009.274509-4-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204174009.274509-1-sidong.yang@furiosa.ai>
+References: <20261204174009.274509-1-sidong.yang@furiosa.ai>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,148 +101,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
- default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
+DRM_IOCTL_ROCKET_PREP_BO begins CPU ownership of a BO and has no
+read/write direction flag: userspace calls it before reading an output
+buffer as well as before overwriting an input buffer for reuse.
 
-On this point, I think it makes sense to provide some general context.
+Since commit 4d8cb7be620e ("accel/rocket: publish read fences for input
+buffers"), in-flight jobs attach DMA_RESV_USAGE_READ fences to their
+input BOs. Waiting only for DMA_RESV_USAGE_WRITE therefore returns
+immediately while an NPU job is still reading the buffer.
 
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
+Wait for DMA_RESV_USAGE_READ so PREP_BO waits for both write and read
+fences before transferring ownership back to the CPU.
 
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
+Fixes: 4d8cb7be620e ("accel/rocket: publish read fences for input buffers")
+Signed-off-by: Sidong Yang <sidong.yang@furiosa.ai>
+---
+ drivers/accel/rocket/rocket_gem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
+diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
+index 2fdf9cf6548b..586b7230872d 100644
+--- a/drivers/accel/rocket/rocket_gem.c
++++ b/drivers/accel/rocket/rocket_gem.c
+@@ -161,7 +161,7 @@ int rocket_ioctl_prep_bo(struct drm_device *dev, void *data, struct drm_file *fi
+ 	if (!gem_obj)
+ 		return -ENOENT;
+ 
+-	ret = dma_resv_wait_timeout(gem_obj->resv, DMA_RESV_USAGE_WRITE, true, timeout);
++	ret = dma_resv_wait_timeout(gem_obj->resv, DMA_RESV_USAGE_READ, true, timeout);
+ 	if (!ret)
+ 		ret = timeout ? -ETIMEDOUT : -EBUSY;
+ 	else if (ret > 0)
+-- 
+2.53.0
 
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
-
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
-
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
-
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
-
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
-
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
-
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
-
-Thanks,
-Danilo
