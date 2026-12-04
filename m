@@ -1,78 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386631;
-	b=a/DqXZwKH5mPW5WxPne/PMBMSnVYQQYUjl3NO6LCqPFkB4cdhxG/YHIQbkzqZ7vMJhYA
-	 /ILFg6RutQFqnsw5MW+0PIgl1CxB1gaeqVxLAhdWloVaRgMg1LA8U+xAKo30gKmwY/nJX
-	 8FD7/dzpNNXVbD4jCmNtqlp8gd9q2cIzopJDgoxhQ4gEzRDjNq6z896vKUQcnCDq/+7O/
-	 fCzRSV0uhA6laRrBZ5yVeRMzLgAd9iZ8gS6+W7U8QxHG6gMHSZvY3gHquhpDbd15BQ3aT
-	 j5EJwTR8Ilf3+dfAFvEPgHpRrQQDAxX5KXQQWCsoqQXwRXaRYxLBoo85e5nLtfe5A3w==
+	t=1796386648;
+	b=wv79zePeOn8lB7BRf9buq5fLu0IoX+2OaoU2qVLmex1RKXmpRYwb6Yz1Tv/b6TWl0Wdh
+	 WbZEohpgpP9RIVuT2oX+sd20bO2+/3m+F75JyDrJd68gdWFNBv7K6pa0xwBvYy7eQQ4uy
+	 IUtzIvCONSFLecvIK4T9ExvoPd/ynuVsqF2yJ6LQbvygCcroXIeQbSKUP1I/IC2YaSIdi
+	 ZIgK3A/xolhXY+jsQIeT4bo9MzI2KekIVYCb4/a84OwWGLWUzYd0Z7ezq0hRe4u/MBQou
+	 GiY3SC1IssygFoFo3oN1kKJQx98zv/aoi5Xb9yL/WcXIU20K710JyawcrisaT+vkfew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386631;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=y9t56FiDr0f93P6txqIcOVg8toWF6AIXyF1Mu6+Waps=;
-	b=3cETVfrQBavB7qNG8uR2FLBNW34xSR121OwR0O/94G2yR0Do54o2k7YCSv8fzoG+FfMf
-	 pGuI3uGvTRr8RUr+B8M+ybvJpBwHodW8jHL9o+iUcdRJrc5QmdrE46cVZaJK//zkcE3O6
-	 d7JRjYKtIqD7vkJVX2L1QyWep60Tib8PSjyZ8IOcJYfG9hZp0cjNG9Sk71jKbik5ncYq8
-	 ncBSZudhYAHPgc4l2IdVYI3mpj3q1nXXC6Fhuz2WikjowmoLlgn2rl7vN5O8MQ2o2OZDT
-	 N83Ts0DcQ4LdiXQBOt6bAhZR3rcPaV8E8MZ8IQCOM2ERIQehSvpsp3IdguPOA1O+/dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386648;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HsSL0dNVgFyhwKDcqnqpCfcbtzGsxtEHom96x1UNREs=;
+	b=yjpzLP9jY4OE0sk/lA9ML8AlmiSY9Jgy6cYycVcb2HpDZIsJ1LhH6QJvpqMwhcP/QvvN
+	 bXZsxWgxAzMwSwTFowtSo/6vd4UUD9iBa+DnGJMPsgy+aRWxwlM+LqznTcPigKn9bLx8w
+	 3kZLe0cN269QPGhccqUchBpyEn6rn/Y6CJk3V+n3PUrm2EqY3MytSPllqXRYqXRv9xxtG
+	 zRXgWmv9lfKH3RugzZKTUPMsEFVCcRymcNeIr0RhCE8L2A+jK4qQDFcT6N5neTTCJCxHr
+	 3WAQOTCMRGz4eBkpRSgznJW4Nwp0f5S4GpQyB9ckp4gxZUfkNyEmL0+1zBeaHdw1unA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VO9fL4vT;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93C7606A322;
-	Fri,  4 Dec 2026 12:17:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93C7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VO9fL4vT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796386631; x=1827922631;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=y9t56FiDr0f93P6txqIcOVg8toWF6AIXyF1Mu6+Waps=;
-  b=VO9fL4vTRKejSGNK0ftp3e1n9eBO6pq1UN6TXdK1babwqO1+J6bwbk0C
-   HMAtnyK2BhTo4tx+Gss6gbQuwwZstvc0jZ+K9r3sjn36OKnLKYZDdQvaE
-   BfNt14h4GOqZXDVTQhjyY7taRwO7mTHh53u4qTM+TkvypGtWYNdMnROoJ
-   ZLaVgMjSEp7u//5cD2O7GI4H6jqcpuozGgxHZo3RWivaNj/bKtqZ8l8rh
-   rDLZpO5D/vPlzWP0+7pcUzMtQ90hIqlQlQHnHfzHckr/MZz55o/rTdZuS
-   HNcWe4iHaFaON5ogdDN/DHGAkyaO7MuxqZyta+2+Jg1Id/5lDjDtP7xHF
-   A==;
-X-CSE-ConnectionGUID: mPpmaScyRky5kplFfYTmgw==
-X-CSE-MsgGUID: d0eqpazJRv+gGSmcrYtryA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5340065"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5340065"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:17:10 -0800
-X-CSE-ConnectionGUID: j6dLM/t+RjKs3qx2mYilCQ==
-X-CSE-MsgGUID: K0cADTsNQp2tm8qeNl4jcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14074617"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa002.jf.intel.com with ESMTP; 04 Dec 2026 04:17:08 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 03CA298; Fri, 04 Dec 2026 13:17:07 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:17:06 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: iasnezhkov@gmail.com
-Cc: gregkh@linuxfoundation.org, linux@roeck-us.net, badhri@google.com,
-	shufan_lee@richtek.com, linux-usb@vger.kernel.org,
-	phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: typec: tcpm: restart DRP toggling on Ra/Open in
- TOGGLING
-Message-ID: <axKvQhq-77WSeEWh@black.igk.intel.com>
-References: <20261130222659.37286-1-iasnezhkov@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6B9606A32C;
+	Fri,  4 Dec 2026 12:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6B9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 05CC7C91;
+	Fri, 04 Dec 2026 13:17:20 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id BC679600E3FE; Fri,  4 Dec 2026 13:17:19 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:17:19 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
+ capability registers
+Message-ID: <axKvTxQBpof4aS5u@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-3-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,104 +74,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130222659.37286-1-iasnezhkov@gmail.com>
+In-Reply-To: <20261106004218.604799-3-dmatlack@google.com>
 
-On Mon, Nov 30, 2026 at 10:26:59PM +0000, Ilia Snezhkov via B4 Relay wrote:
-> From: Ilia Snezhkov <iasnezhkov@gmail.com>
-> 
-> When a DRP port using a TCPCI controller such as RT1711H/RT1715 or its
-> ETEK ET7303/ET7304 compatible silicon is connected via an e-marked
-> USB-C cable (for example to a USB-C PD charger whose own port is
-> temporarily open), the TCPC can stop DRP toggling during its Rp phase
-> upon detecting a single Ra pull-down, reporting CC_STATUS with
-> LOOKING4CONNECTION=0, CONNECTRESULT=0 (Rp), and (Ra, Open) or (Open, Ra).
-> 
-> In _tcpm_cc_change(), case TOGGLING only transitions out of TOGGLING
-> for source (Rd), sink (Rp), audio accessory (Ra+Ra), and debug accessory
-> (Rd+Rd / Rp+Rp) states. (Ra, Open) and (Open, Ra) fall through with no
-> state change and no call to tcpm_start_toggling(). Because the TCPC has
-> already exited hardware toggling, the port remains stuck presenting
-> static Rp: PD chargers never see Rd and never source VBUS, and
-> subsequent USB host connections fail to enumerate until another
-> TCPC_CMD_LOOK4CONNECTION command is issued. (fusb302 already avoids this
-> internally by restarting toggling in fusb302_handle_togdone_src() on
-> unexpected CC states.)
-> 
-> In _tcpm_cc_change(), under port->lock, when port->state is TOGGLING
-> on a TYPEC_PORT_DRP port and the reported CC state is (Ra, Open) or
-> (Open, Ra), restart DRP toggling starting in Rd via
-> tcpm_start_toggling(port, TYPEC_CC_RD). Starting the next cycle in Rd
-> lets an attached PD source detect Rd and apply VBUS instead of
-> immediately re-triggering Rp+Ra. If tcpm_start_toggling() fails (for
-> example on a transient bus error), fall back to SNK_UNATTACHED so the
-> state machine does not remain stuck in TOGGLING with hardware toggling
-> stopped.
-> 
-> Per TCPCI Rev 2.0 Table 4-15, while LOOKING4CONNECTION=1 the CC1/CC2
-> fields report Open/Open (00b), never Ra, so (Ra, Open) and (Open, Ra)
-> cannot false-trigger while a TCPCI controller is still toggling.
-> 
-> The wedged (Ra, Open) failure mode was observed on an MT6789 smartphone
-> using an ETEK ET7303 TCPC (RT1711H/RT1715 compatible) with Anker and
-> Apple USB-C PD chargers over e-marked C-to-C cables.
-> 
-> Fixes: f0690a25a140 ("staging: typec: USB Type-C Port Manager (tcpm)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
+> Embed the bitmap in struct pci_dev rather than allocating it. Every
+> device needs one during enumeration, so allocating it separately saves
+> nothing and only adds a failure path that every caller has to tolerate.
+> The values remain the one allocation, since their number is not known
+> until enumeration is complete.
 
-LGTM. But I hope Badhri has time to check this. FWIW:
+Pardon for being dense, but I don't understand the last sentence
+in that paragraph at all.
 
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+> +++ b/include/linux/pci.h
+> @@ -334,6 +334,35 @@ struct pci_vpd {
+>  	u8		cap;
+>  };
+>  
+> +/*
+> + * Reservations are tracked for the largest configuration space a device can
+> + * have, since quirks can still change pci_dev.cfg_size after the device has
+> + * been enumerated.
+> + */
+> +#define PCI_CFG_SPACE_EXP_DWORDS	(PCI_CFG_SPACE_EXP_SIZE / sizeof(u32))
+[...]
+> +	unsigned long	dword_map[BITS_TO_LONGS(PCI_CFG_SPACE_EXP_DWORDS)];
+> +};
+> +
+>  struct irq_affinity;
+>  struct pcie_bwctrl_data;
+>  struct pcie_link_state;
+> @@ -521,6 +550,7 @@ struct pci_dev {
+>  	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
+>  	u32		saved_config_space[16]; /* Config space saved at suspend time */
+>  	struct hlist_head saved_cap_space;
+> +	struct pci_saved_caps saved_caps; /* Saved capability registers */
 
-> ---
-> Changes in v2:
-> - Move recovery from rt1711h_irq() in tcpci_rt1711h.c into
->   _tcpm_cc_change() case TOGGLING in tcpm.c, serializing all TCPC writes
->   under port->lock via tcpm_start_toggling(port, TYPEC_CC_RD).
-> - Fall back to SNK_UNATTACHED if tcpm_start_toggling() fails.
-> - Update Fixes tag to f0690a25a140 and add stable@vger.kernel.org to Cc
->   (per Heikki Krogerus).
-> 
-> v1 (withdrawn):
-> https://lore.kernel.org/r/20261126003308.48940-1-iasnezhkov@gmail.com
-> 
-> Testing note:
-> - Regression-tested on an MT6789 smartphone with ETEK ET7303/RT1715
->   (tcpci_rt1711h without driver-local recovery) across 10 USB-C
->   PD/PPS, Type-C, and USB host attach/detach cycles in both
->   orientations with no regressions.
-> - The wedged CC_STATUS=0x01 (LOOKING4CONNECTION=0, Rp, Ra/Open)
->   failure mode was directly captured in ET7303 I2C registers on the
->   same board.
-> 
-> Found and drafted with an AI coding assistant.
-> 
->  drivers/usb/typec/tcpm/tcpm.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index bf7fd63..91a7296 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -6624,6 +6624,14 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
->  			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
->  		else if (tcpm_port_is_debug_sink(port) || tcpm_port_is_sink(port))
->  			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
-> +		else if (port->port_type == TYPEC_PORT_DRP &&
-> +			 ((port->cc1 == TYPEC_CC_RA &&
-> +			   port->cc2 == TYPEC_CC_OPEN) ||
-> +			  (port->cc1 == TYPEC_CC_OPEN &&
-> +			   port->cc2 == TYPEC_CC_RA))) {
-> +			if (!tcpm_start_toggling(port, TYPEC_CC_RD))
-> +				tcpm_set_state(port, SNK_UNATTACHED, 0);
-> +		}
->  		break;
->  	case CHECK_CONTAMINANT:
->  		/* Wait for Toggling to be resumed */
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
-> 
+A few thoughts:
 
--- 
-heikki
+* The first 64 bytes of config space (the Type 0 or Type 1 Configuration
+  Space Header) are already stored in saved_config_space[].
+  Yet saved_caps allocates bits for those dwords.  It would be nice
+  to replace saved_config_space[] with the new store for consistency
+  and to avoid wasting those bits in saved_caps.
+
+* Conventional PCI and PCI-X Mode 1 devices only have 256 bytes of
+  config space.  Can we somehow avoid allocating the extra
+  (4096 - 256) / 4 = 960 bits = 120 bytes?  Or do you think that's
+  not worth it?  If you think it's not worth it, maybe document that
+  design decision in the commit message?
+
+Thanks,
+
+Lukas
