@@ -1,98 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393790;
-	b=YoA9sYIqk5YFzPsF41qn6rbcc5HLkeao5LJWleEVHuUOF0wQ7FifuBQsqUPTrq2bkj3m
-	 pco6NB92AG0eWACf2RQx2rQkQvfHuD5l3P+zNz5vCZvsesDUHEnq6n6z6i6I6UCQP8AY2
-	 v1lSVDZzwTV1ckCqfkloLqtQJnj49+YZKVlMmMgl0xHQS9Oh4og6pZjHydCSBTWGoyvEs
-	 k8YQr3bQMqsQURU2lZ0MdyfDw+cfFIoDv/931HCT+33Glciq+nJCGgeLM/FJWTZKbq1im
-	 Lt4kgE6juRcpYHScL4pDptavDW6qRrkuei5m/CNetpS+9i9/QFvO9REdHxABKDuPUQg==
+	t=1796393863;
+	b=VO+S1GLVkyy4ivB0pQfaUKVu7fmrNpOgTxMCR3UL4ZOcxbmuJFSVVJ0rrDp8tR712vpY
+	 DHMLyadm051LMTdO7YtyDz67LJPfijGmBiJi0H7w5xxsCI/sQg/9xuMYJnq2hFhV4cIdh
+	 hBvaC5xq8eYuaFdHtLvVb9l9rZgB0SY1QtGvmzqoEfsEv6VziMxHjUCgrwve2/vFblESv
+	 eOOi9IlC8zhETDriad+FeTeAsusTkfRaRLE8ehBEmVcFL0bPIbyZ1CKvm7QM0Pe1BTUYa
+	 cK48Sfuu7X+9chE9oDHnYpK7ioSy4CxjKSrbc9MeFmynHMBdJNDKd5zX29UkNzkqe0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VLGf9u7c7A102UqJ5lZze9NAfJrbIB5Xz8DKrNTC0GU=;
-	b=TfjjkMrLC7Zv1ZD0QxMYuRDeGPqBoiz82HWM99XErgsmHAJHs4P3vqH+h89rAVar11CY
-	 fO1GPOa+Rq6X1nNnTQcOL6p1v2W5T8WMwaM0mDaLGSMiNO+DcknGBEbH97OI+jk2SivnH
-	 YHdn2LtGm2FoIuG7Rxz8YF5gGolg/HaPEEUhjRHIrQ9xfeVHruYNv6tzBneIhDr+mFdcM
-	 EdcU1i+VVtFUDTdzL7LyHJKtw7oTKwf5/YeapaCeygieKoqIyY09IzW2IlAkTQ+tHMnn6
-	 tTb9zuysPCCL1xatH90emtFGG1ncDaTPYWPEQzrG87loc4X+gVeI7uhJUj0w9O15Tdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393863;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+	b=XzT8Ne5YP+p7SYuESp4unzAYMBPmoPVWen+9Cri2/9133g2ZpOcJTuxRjF/ZLeLQSMiA
+	 loi6vsi5Gi1ARA/tE+VL15l00aCJH+l2WvTRnmJcno5r60HM0rMh9kc1CmSjgOEHSpTUp
+	 EOPT9s+fVNBMAyKEIUJoQqgAFl5bXTzzX7Viho22YqK5THo4AcoieAYtuvr/vpsv65v9u
+	 8Nh+Y56op9kwrM+ImfII3pLiXU5amN6w9qxij1bcQcRUh4S54RrQkWRJBxEt17fW6Qrq4
+	 b0D8TpqqctWOCeyLLezBsQ8RBGbCKZRjY0mjc7Ht7Pjig4l9hp7PS+z5++Ex/kqvl/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GN7Nye8O;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TUGb80K3;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="TbNe2/zt";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C65606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C65606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DB9606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54DB9606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GN7Nye8O
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so1357635eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:16:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TUGb80K3;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TbNe2/zt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796393863;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+	b=TUGb80K3ctSox45EgsbNuPTos9NMGEmBYE7W+2RXVoBT4AqfHQRVcvHVDsS1WSGUgFb1J8
+	erY/Whu4USyLmd7l9Uiz0IZw/PNFJDzsgyuaBXxx23yIP8Wu9sCpUSZ00STIQHvlO9A0sz
+	zZMXAZ3lRDWD+LaoqEZNeO70uuAulhk=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-126-ZX7HhIyHOQ6xTF_cmbfWVQ-1; Fri, 4 Dec 2026 14:17:38 +0000
+X-MC-Unique: ZX7HhIyHOQ6xTF_cmbfWVQ-1
+X-Mimecast-MFC-AGG-ID: ZX7HhIyHOQ6xTF_cmbfWVQ_1796393857
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so6506875e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:17:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796393789; x=1796998589; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796393857; x=1796998657; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VLGf9u7c7A102UqJ5lZze9NAfJrbIB5Xz8DKrNTC0GU=;
-        b=GN7Nye8Owgpn2rxkD7TGF3HoWuJx31OHMOTLycyWV7k7052ixVtkRB06yBJo2ziyRw
-         Rp0hupSrAmJQzC692njcx1Z6nTxaapXd+V2KphSpMoDtUHiIEfGr36+DIUNL3/64ecQX
-         Rbmukplaz8m1FdZxvPFtx7AeVHO42SMkyWMSRHrLLnCOAOD5RBgh3qMV3krMTm4wPaCL
-         CCYYDwa7dvqDEKp41s1s5b4u/+qrIjSFw+sMOeFpC4oPqQb1v0lRuhS0Mw2Gv13pR4hq
-         jAPD2jpGBq/t7CIgKQGtyHc4VRHlVfqm1DWHjRgpXcR4ZLx07irSIn5BZM0DM5BhdxUl
-         I7lA==
+        bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+        b=TbNe2/ztFbPQpVURj+SL6K6p/H69GGEw5vFD3I2dd5A1VT19apM7Be3LU0IYGOcCg7
+         vle7h5DtY39Dn8igtdRgoo78qcEeqoUWM+voeJJJGVMKLgv4/vEijjZ5wdbsyLWLZomS
+         55VQv7P50xq8ol5FL6gG1Bwl2JBhxW6YjWFI8LRs2n3l8ckp8wJ5824ysTFJwVimnNsk
+         pDEatKEr1n4dGPqYLRGr63lTYFt9wElPbJKj5+VM+2cJgxDkCPwA/VknrFJDMaHlIGSr
+         8kM+Nk0MkNmebZbTsczSTH3TBJV8R2Ggo45XIzQOk7EP3M2ShLkXM5eXeox4ZtuFUdeQ
+         wCfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393789; x=1796998589;
+        d=1e100.net; s=20260707; t=1796393857; x=1796998657;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VLGf9u7c7A102UqJ5lZze9NAfJrbIB5Xz8DKrNTC0GU=;
-        b=ypjBxTKOSRKjX6J9Jz8tYQXKnepextW3OyQHwNwGz8ZzBKiGZSFkBQHqzQPzIEoOq8
-         Z72FFn8JR5Zk/f7ucwa5dJkmXxYheRDE+aoguXo8GmBwiHha5nw6YhDyWSw+w3M9Qu2P
-         iwJrfzsPnwyiDT9+dc3S0EC4l4jANiTqwUXj+MkUoqVeyt6XBhf72YLmfVqVVtJaHP19
-         L0EbEBuo0bfxnXe5Cmwvn30lGpzvvw4nek3ygTku3h7//pDerGTvtcaV3FNhzUWX+fgR
-         hJ5LiaXLgE/08Uiphjn42VbH7xuIVw6d3suFK9wDtG5o/nNi+35Fi4gkNYroneViK3ju
-         QQMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrFVbqllIgcG7wN+1rhpEBR2Zo2ol66HCXQnCrtmZwbzSyk36nfz6WKgeg7Fmdui2r37ZCBfBVg7H7LaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKK3r+4wj7HdGQaKZlBXO68A2E2tuerJC+76oRYD7HfA5QHQgh
-	kXp92Fh8HhGX5OpQaazcII6nwMhxBIICkPG/cZUyBSKIuQ7+NgXMAJEn
-X-Gm-Gg: AZFdTZfRoOdkixiO5JMoVsxxqdaOk+AJ8+st/mnkdQepzt0q0Wb+geOdQXJ0wq30+4u
-	v2FAz2ByDqcU9JUcUg62ncSTjJ4ShPadvfGXUNH5QTvt/yWKzgr7Tmstfju/shUgBlWHmiBNg4h
-	py/Fv1LUscK6PoyAwlDZ7GwVGma6Tl7pk+g6Yc8LbI5G0N86KDdRsULoe0zOdYCYqvMKHHKAXr8
-	pOe9FP7DUrsAueG53mzFAQ7ddJ4tnmrYTbqg9Ody+9Tnrh5uPtOBOq7JhyI1leNX8kSfeQJPJpY
-	wee7VSQzvY00puT5WYOhZI1/t6/ZtM76PAW+0ebkGI3i6zjAISyzN53mSXKyxoaXJ85q5lARPMR
-	J/Mr7Vb5EYSaMeFgG2CkgglgYd5tUvtZHNXzH8Ql611od1dICLWsplyE0zV7U99rslnOuUyGl3r
-	IGhQecRsKJZlfddKhs/sZmRdeApyV72vcuGsGpoLWN/Hh88UxBzO+z67gxAyRhtTBdv5gkQPtfs
-	fSFF1dQ3p3OypZUG6YOTy1+oHJhqbSrMGDMDObH+BSchQnVhkZ8GydrmCLOjjO9wSI2x3LK1gry
-	T82ERaIe8Qiee0dJrSaS7xqFqe3agKe52glYzE9ZFM/lqqT/3PlWYLAd9Qm6xEw01lM0/BZhj7V
-	fIkjM
-X-Received: by 2002:a05:7301:3f0a:b0:387:4f69:3c1a with SMTP id 5a478bee46e88-38752018ef9mr3003800eec.1.1796393788921;
-        Fri, 04 Dec 2026 06:16:28 -0800 (PST)
-Received: from ThanhNguyxn ([2001:ee0:4101:4a8f:904c:6010:5c68:d210])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm9702261eec.0.2026.12.04.06.16.25
+        bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
+        b=wn/a7MSpIOo2fxgDDs773nNQ8nDkHLzSfQIm46TbOttgS7X3qIGVdcyD6ago3c7f1q
+         qUwcufqqVQwTIE5qSt9ReljETNmhqTH9HLuaJFTHoIgryxRqO434vCtAjv38DY0jswyq
+         V+osz7O4U3YwPKvqtHyAAQJW5edKfAdDDHzm3/wFyA5McmASiokg+tAOIochdrPMxC0v
+         9fiX+kiVtKY8yz0y/hjOuFnWfjttno8vQOdleNd2c+Tcw8YGqk42t8un07BZBS4sgkOC
+         LzAfq924/rCubooUpeEI+hwt1vmtQ5xXN3SUdY59NUdxtJI/m6UQgEHxiKgSUWW2iYTZ
+         ZGSg==
+X-Forwarded-Encrypted: i=1; AL+hErExV2lkk3BDXGK2fK4zMtmf1IX1q3knCfCuqG7ekpUxeGNuRSlUIeqhDgJ38JP6qlUAVGPZ7KuTLoo6kCQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91jQGgzEmXillAac+LQccCqWOHD1bGjN0976X+u1M1/2ABz81f
+	JCwL5Q5ywahJaieiUCKqbz1GsxMidGVcCMAQ1sScHrMM+qCAyzqJlmHfNnWQ2u4+5Pqy4rNcFOH
+	GJYVdKNcLUF2hlY0/Y1QI3mJaaOutgoOFhF1r1i4q7VrvSDhA8iMp4CQ+4wNYapoGAw==
+X-Gm-Gg: AZFdTZdzfwFTLvRexg6PSfC37b3CGjq9o9nVeGsgTrWOFiRVeh+4vwKkj9sHWQ8XbVF
+	3nAFPCN+SD9w3lkpaJMPZiFXPvH1+0Ntgb2PPnGlUilc+85i5qEWOwv8+ay/muUqHkkcxbBvMHI
+	Q4KXE8k6W4woTHfR4pCSzeaSNNtWx42ekT/eGl/7yftvaeXznVYk27+Xn3hkEBwrXb+nA+hIMjo
+	9Dv/ce9DOlRsTmAFUP99B1efAn3HNkCsCHaojOqaYUDJZqqr4CD4kF+d6wKynascTsZajCzVuTk
+	X1aZmY3VQvlemd/g7rw3CslHeMGUxT+nmsuAADBYSlqgHUbm2uwNtfpIupbHgvO9p/KzobAMMvL
+	MvMigd5dd9n4Uq5NzxfR8PPwzE3v5VTepsfJP3vRLjJGC4kBVOG7FnX6ExMxgEZaw
+X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr48778905e9.2.1796393857229;
+        Fri, 04 Dec 2026 06:17:37 -0800 (PST)
+X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr48778285e9.2.1796393856802;
+        Fri, 04 Dec 2026 06:17:36 -0800 (PST)
+Received: from trufa.redhat.corp (mx0.herbolt.com. [5.59.97.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm170680465e9.9.2026.12.04.06.17.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:16:28 -0800 (PST)
-From: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Jiri Pirko <jiri@nvidia.com>,
-	netdev@vger.kernel.org,
+        Fri, 04 Dec 2026 06:17:36 -0800 (PST)
+From: Lukas Herbolt <lherbolt@redhat.com>
+To: martin.petersen@oracle.com
+Cc: target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+a104228f8a378b00e6ad@syzkaller.appspotmail.com,
-	Thanh Nguyen <thanhnguyentuan2007@gmail.com>
-Subject: [PATCH net] netdevsim: allow reload_down when current netns is exiting
-Date: Fri,  4 Dec 2026 09:16:19 -0500
-Message-ID: <20261204141619.1630-1-thanhnguyentuan2007@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	linux-scsi@vger.kernel.org,
+	michael.christie@oracle.com
+Subject: [PATCH] scsi: target: Keep Block Limits VPD page 64 bytes without atomic writes
+Date: Fri,  4 Dec 2026 15:17:31 +0100
+Message-ID: <20261204141731.1482104-1-lherbolt@redhat.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,53 +116,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a network namespace containing a netdevsim instance is destroyed,
-devlink_pernet_pre_exit() reloads the devlink instance back into
-init_net. If debugfs dont_allow_reload is set, nsim_dev_reload_down()
-returns -EOPNOTSUPP without tearing down netdevsim's per-netns
-notifiers (hwstats netdevice_nb, fib_nb, nexthop_nb), yet
-devlink_pernet_pre_exit() still moves devlink_net(devlink) to
-init_net.
+Commit 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
+changed the Block Limits VPD page (0xb0) length reported by LIO from
+0x3c (64 bytes including the 4-byte header) to 40 (44 bytes total) when
+thin provisioning is enabled and the backend does not support atomic
+writes, which is always the case for fileio.
 
-Subsequently, when nsim_dev_hwstats_exit() runs during device removal
-or reload, it calls unregister_netdevice_notifier_net() against
-init_net instead of the exiting namespace, silently failing with
--ENOENT and destroying hwstats->hwsdev_list_lock while netdevice_nb
-remains linked on the exiting namespace's netdev_chain. Remaining
-teardown in cleanup_net() then invokes nsim_dev_netdevice_event() on
-the destroyed mutex / freed nsim_dev, triggering
-DEBUG_LOCKS_WARN_ON(lock->magic != lock) and a use-after-free.
+The SCSI disk driver only reads the thin provisioning fields of the
+Block Limits VPD page when the page is at least 64 bytes long (see
+sd_read_block_limits() in drivers/scsi/sd.c; this requirement dates
+back to the original "buffer[3] == 0x3c" check added in 2011).  With a
+44-byte page the MAXIMUM UNMAP LBA COUNT, MAXIMUM UNMAP BLOCK
+DESCRIPTOR COUNT, OPTIMAL UNMAP GRANULARITY and MAXIMUM WRITE SAME
+LENGTH fields are ignored by the initiator and sdkp->max_ws_blocks and
+sdkp->max_unmap_blocks remain zero.
 
-Do not let dont_allow_reload reject reload_down() when the current
-network namespace is already being destroyed (!check_net()), so
-nsim_dev_reload_destroy() cleanly unregisters all per-netns notifiers
-before devlink transitions the instance to init_net.
+As a result, for LIO fileio LUNs (and iblock LUNs whose backing device
+does not support atomic writes) the SCSI disk driver falls back to
+SD_MAX_WS16_BLOCKS and advertises a discard limit of 4 GiB - 512 bytes
+instead of the max_write_same_len-based limit of the target, so WRITE
+SAME based discards larger than max_write_same_len fail with
+TCM_INVALID_CDB_FIELD:
 
-Reported-by: syzbot+a104228f8a378b00e6ad@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a104228f8a378b00e6ad
-Fixes: 6b3e73774815 ("devlink: fix reload error on netns teardown")
-Signed-off-by: Thanh Nguyen <thanhnguyentuan2007@gmail.com>
+  WRITE_SAME sectors: 4097 exceeds max_write_same_len: 4096
+
+Discards are also silently disabled for LUNs that only advertise
+emulate_tpu, because sd_discard_mode() requires max_unmap_blocks to be
+non-zero to select UNMAP mode.
+
+Restore the pre-710ad826e300 behavior and keep declaring a 60-byte
+(64 bytes total) page when thin provisioning is enabled, with the
+atomic write fields left zero-filled.  The buffer is allocated with
+kzalloc() in spc_emulate_inquiry(), so no explicit zeroing is needed.
+
+Fixes: 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
+Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
 ---
- drivers/net/netdevsim/dev.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/target/target_core_spc.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/netdevsim/dev.c b/drivers/net/netdevsim/dev.c
-index c6b17b387..f016a97e1 100644
---- a/drivers/net/netdevsim/dev.c
-+++ b/drivers/net/netdevsim/dev.c
-@@ -951,9 +951,10 @@ static int nsim_dev_reload_down(struct devlink *devlink, bool netns_change,
- {
- 	struct nsim_dev *nsim_dev = devlink_priv(devlink);
+diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
+index f20bc6ea019b..87ae50eed7bc 100644
+--- a/drivers/target/target_core_spc.c
++++ b/drivers/target/target_core_spc.c
+@@ -597,7 +597,15 @@ spc_emulate_evpd_b0(struct se_cmd *cmd, unsigned char *buf)
+ 	 */
+ 	put_unaligned_be64(dev->dev_attrib.max_write_same_len, &buf[36]);
  
--	if (nsim_dev->dont_allow_reload) {
-+	if (nsim_dev->dont_allow_reload && check_net(devlink_net(devlink))) {
- 		/* For testing purposes, user set debugfs dont_allow_reload
--		 * value to true. So forbid it.
-+		 * value to true. So forbid it, unless the current network
-+		 * namespace is being destroyed.
- 		 */
- 		NL_SET_ERR_MSG_MOD(extack, "User forbid the reload for testing purposes");
- 		return -EOPNOTSUPP;
+-	put_unaligned_be16(40, &buf[2]);
++	/*
++	 * The thin provisioning fields end at byte 43, but the SCSI disk
++	 * driver only reads them if the page is at least 64 bytes long
++	 * (see sd_read_block_limits()). Keep declaring the full page
++	 * length including the (zeroed) atomic write fields when atomic
++	 * writes are not supported, as was done before atomic write
++	 * support was added.
++	 */
++	put_unaligned_be16(60, &buf[2]);
+ 
+ try_atomic:
+ 	/*
 -- 
-2.56.1
+2.56.0
 
