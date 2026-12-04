@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796369051;
-	b=zEVItSYLGogU88A+sSBWj6Ty3iinmMTScSfU8wf7NvbCFVRQXnYzBN6O7tBN/E4yNHjG
-	 XWpIeFsSqfrIekJr6IUQfyrMR9/7QCZSE+tVaD2++dmPJquxjrOz9pxS16tH/refztlPq
-	 1O20hb0yk5YGVX5PvxbU+4jN4kNWwPa0Mc7Y7KjjbNzouYWJgoPKpOasOYBF/AymyQaSu
-	 KQoQiQfTqjvVNE9QeBzK7CHstQGFzfxMddyzI7DTjdtxcFh3OXDVKtfMJOSrrlsAcMglB
-	 Yi09TNmA7I7oDDB7Kb6EkY4qPBe7r+1pqn4LPRx0GkIcCC+6otdzO4mNDMPAIYdOz7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369051;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
-	b=csxHGHqQECqHY+IZ+m3SnfkBWkHva/5067FmlvdJpnEpYwr1ZuR6kiI4nppuXF5Un11Y
-	 KAn+PSFZ/GnF6rIBeFpW0PLnMLHwPB1seKmpp0XV7/mCnujCK5UjbSlLrBmgnMCLc93oG
-	 ppT3gl2YxWBoEfinK3V7213tZxKxFNQpumVrfUbFNTJOBPcuruc0futEg2MPBnfvpfmwJ
-	 JvUO7Y3wp9R01YEcKPvKJtWtVGOjFBj8NkaHm8bHj4n/qNpXMdECKYnoohQL98bONvWfJ
-	 5SNk3lDhXF0GMG9s3EhNv52obPQMg5mzcKO0Hm+U52oeJ6NdLT0kVecZxo7/jSx0D+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abEranx8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BB606A322;
-	Fri,  4 Dec 2026 07:24:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abEranx8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796369050;
-	b=GQObv8wsmDLqMGFxeJ8zDEJ1R0nhcEI0F7m57Sn3gtb0Mejxi9O5dIDGqTpRq/2tW7UX
-	 TcQYPKH3YdIhOpasfHP+PO17UaQSUDZduiah41V+pu7KFdPKV70je7PQjGak++V6h8pWm
-	 tn9wSqhT+ZsRln4ehT38auMmIQDvlgI50mogciU3THIM26k0zRRAp/FUd7zNIoLMuhVAa
-	 fPsP0vpPIUK8X4DABngbb/xP2Svsg9R3V6Axixtc/c7Yv9tAExq+wqZUgOKjQfEGUm5XZ
-	 cjtI4rSn2hmydLU4li8GyYQmepKOcI8IltYp1Rjr9hewoR4VLnZtdiDb+Z2ciciJsgg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796369050;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
-	b=ScSQP8G7EMZ0QRwPVAYcD8RXe5ZVvLNGSNKGC4ZkxEVB0IlkW24Cz1i3VZzMSlo91/ia
-	 RBFerxriAAzYvSjzVF7s0zGEzSjc4mUdqsVVzBo2tDdiypkeEGZfvkP4iafHCzYUocKdp
-	 5YEBjKtsZI91qMtB9KdlDVjhMTVzv5eMhNsyTnbi2+Tv2grPBAsGvKPWaoGsEJoGpZGzB
-	 HrhkXsQ4LXdmwyKT8hpxnbDRrWTfprKniO4Cav1A5kLImrmIVuSfoegXdpKHt+8e8nlqp
-	 aBE4mt/5mjgURlBCbiu8qTg0CgW2Rcd93Qs7y87lU357v5YMC+BzFqZgJbgp0iJioDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796369058;
+	b=PEhy47Gu/HxU+3e07VtI2IUVCAOxRq6NtRHa714T/KLjrVR6yCqHYO0Gnmpy20zPQADw
+	 E35K/hFLP5EMB4lJWayegvWccQjSJVzABNswP1gPM07vTSmJ0X/hvGmb7x6xv+nXyBscJ
+	 rkT6n7Qd5gUn8Jux7NaHUjSHfU/8JbkrSVoIF/lP+r7MRnNS1Qp4rhBT+NNdwU/OPNgaS
+	 w/kgoVmKnl+gcd/gAiaCxPZ72tXqsI3hBrtSVcCre0RCBTjuTV1umPp5PQIWsVPK/q1vE
+	 Ty9NvBYtkJJS7OSSlHv2BZ+oDTb3VYtpocix64m99/FAqWra5dsDxRlTxSVK4QOzAyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=de8YgCAcYezj2cM0nTkFpRaxULa+4+H6ZO8POG/0zaw=;
+	b=14/xQz3/crD9GCOcpmq+jl4CuPh1/6IBatkseRRdFcaMlJSxumQwQWeYZlVfyFTsTy6k
+	 bhMebBofASXiACsLGKZRUsv962DdqgS2Zzi23t0riM5JtnkIVtwlpHGRsOMKvKLjmG2Mr
+	 KdCIZS4M790icow89m53dC+IY9KHtrVeJVR1nQCQEmM+m0dW3/Yfss/ZLqYMygo2m9PS1
+	 eTAEbckAuntGzFeSj7TkpMKsab2Fli9WYIh6wsmVtSFCM29q0W1kCgxxvPfYQqq2PO3Pl
+	 ifkKcmop5RcPtyhuvU5FWg9l4u7tGMXTUMi0k0CcGlKbeYP/PokI8AYgzPQVOW1XQeg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0H0uRwuW;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F30441F000CE;
-	Fri,  4 Dec 2026 07:24:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369050;
-	bh=Zs2v173kW7Ov+PrwsfuBdft7cYXnAWZsOCca3RKhuCY=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=abEranx8sANKFAyZmxMJkcg31sQGuGCLZzU2Ro6CczGC7ncv3MXYtjMM3xICqzmhz
-	 awYFAXYnfxaKyX0R8kGi/BpTFCBnqyv1b9KSG3FbbwGE8z+zjXoaNheDEsdv1EJwIx
-	 Ov6D61HzIGrOr7wjQ0LM8wE31qjg+fMHeHmlx8oMCJsoS8OXZnVfQLfrNFZ0ffCNW2
-	 +XqIZjJLDezty9ZHEVK57ndhxztdRJ2VBkWl54CBTYYWcP6W1Hkv/ONqzq6yIzBTGG
-	 +w1llUnI2rJku7dyFhwNTmkIj/6u21RolvtBCq4dI4R2KG++n5EpvdPN8MxkolkBsu
-	 0yiD3zPu/pwgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 577BE4D993;
-	Fri,  4 Dec 2026 07:24:09 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Archie Pusaka <apusaka@chromium.org>, linux-bluetooth@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: hci_conn: fix use-after-free in
- le_conn_timeout()
-Date: Fri, 04 Dec 2026 15:24:08 +0800
-Message-ID: <20261204072408.486-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90905606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90905606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0H0uRwuW
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so358967b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:24:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796369058; x=1796973858; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=de8YgCAcYezj2cM0nTkFpRaxULa+4+H6ZO8POG/0zaw=;
+        b=0H0uRwuWHMpPrBb5lPfXXR/oweyb7c51BZqjOl3jiK4qEG2bt5lvo0LC8zYme05Kvf
+         KQnSMIPXTTikN4suCVT3jqA3DrutteSFqENUl06C5Sr7MAIh/QvwuFlAgomAIU7ayZ3Y
+         08rwsbKXnOlSWh2nV1vQ1iO+0GDHrvkDT8SZ7vQC9APLY0O1HU5ev19sLIIRZXb2QkUY
+         SX3IIVi9FXMtN9TPiFJ+0QWuLy+8U4uez9qji8+vhKkYwOyKKpSTCH1an4ZSen0l+2Pi
+         IdvJmtrL9dj9bm6cF04OE82nKGeuqqJz7A43nhqkhTP6G39AUtKjaf9i1KEUskq8K1ti
+         FKbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796369058; x=1796973858;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=de8YgCAcYezj2cM0nTkFpRaxULa+4+H6ZO8POG/0zaw=;
+        b=uvKRaoGPlfr9StrtyyntvaZ5XoL5im2d95Qw9cUJu7n18Z66T0eWlnX9WF8n9oSZ9g
+         YWFLN/5IMlnekHcyxHZ7mO6UwQsva0dsosqOuXvDpYt6iClNM96PF5vNknBVWw6fV4Xq
+         yej8j3XkaHilwCR6DtwkIQrIRVjWsTkSGR8wASsHzK5PzLGOcvVEcpRwYVC0qJsS9Q8L
+         dBFLFWsIiRS3peoNPpOdpUpgA026QyjufVDZMm25zOOUPJvcsbB7AUJulMYvrebW8Byu
+         A3zH9nsEEGL6iWTCGBjT8wHWGAvroq5z98tFo0LBJOgEbEglMISX0jIAp4QoPKKhTtct
+         kKNg==
+X-Forwarded-Encrypted: i=1; AL+hErE0EvQafxemqdd77Gj2MPFt+DC0Q/Uyt100DoLl0VrKhxZlshuiEk++a+sHYj56GTbS7FL9c8JrC+p3yVw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uQkYwh5rPuIiRozusrwSF+BApxgQ78WYsOw8EJFoIvHS38Cgu
+	zuR0o3ibdLc/0uwEd3TLHn4NOdJyOcF4Np3E0RoK902qISmlRVSP28fK
+X-Gm-Gg: AZFdTZdwOd2w6QbjfWNJk0HfDOBKsa8xb3EOeB58eX0sVDwQDXBSUt+0Dok9LSSkciS
+	k9A/OLHWj3itb8utYluySS9k1eCpLYScdz3a/vLRpJ07o1lPip5Q1vhtJgl3bsFX2FVxIVPC4/5
+	ZdLhz65sydAQuOBTlExbxB0y9zwEujVBstZbRX4mlrFs3TTEGgm3NSW6vOaDWKKKl5bJ65ZL4Kb
+	L4qVWSK5lQPFqWBBIkjArrGLFj8khsCOvfpxVxVrBWWczeGUiySgkbwjZqx04cbX7FnIXEHiHT0
+	Z9VIPHnAsPujlZB+jT2aiCG3LfzBTpnjZdx9r8W6AYzdosd534wCDZlrnYH0W2SutyDGrpTDczQ
+	1f7EOETCN5oDs0unROAVny5Thm7uxp/je+NjHBKrVcj4P0BacLIaWoVA+Sl84L0F+n/7fALV/7t
+	9QzLThAT4zv8MRN1c1MdQumruSvuAnK7byoVJrn3bUIRLVvMWofk3KO/kvM5YXmxS8yCuv8MvKf
+	WaG+zI2es+XXciOuQptZWxhNqbqA/yBAoDwWUrTi8/O8AlkM3Hpf3YENEd+V0YhIbhTHtOk2hCX
+	DK3UaC+zeaus3adLGCCXpej3JoRHzfZGEz7MnrHfYxtiwP8N5RmniIMLgWsT
+X-Received: by 2002:a05:6a00:2d9b:b0:8ac:3a71:38a6 with SMTP id d2e1a72fcca58-8de2e7c4df1mr1345803b3a.52.1796369057683;
+        Thu, 03 Dec 2026 23:24:17 -0800 (PST)
+Received: from DaejunLaptop.vivo.xyz ([98.98.232.247])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1358b3c4sm936020b3a.49.2026.12.03.23.24.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:24:17 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: daejun7.park@samsung.com,
+	Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org,
+	Dave Chinner <dgc@kernel.org>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Brian Foster <bfoster@redhat.com>,
+	Pankaj Raghav <pankaj.raghav@linux.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] xfs: skip the fsync flush when a later flush has completed
+Date: Fri,  4 Dec 2026 16:23:06 +0900
+Message-ID: <20261204072352.4356-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130125841.GB27971@lst.de>
+References: <20261126-xfs-fsync-flush-seq-v3-1-830f5dd79fae@samsung.com> <20261130125841.GB27971@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,226 +104,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369048; l=7159;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=8KIozGG6c49Cf74QY3fTxgh2vyJfL5L7VkxqFSwg1Hg=;
- b=uQIDfH6SOQRtFsP0gfU+SFdIvS14RexKya/j4I1EfFBQnbfE+vren2srBkntzBpQqkHq4RMHL
- T5cQ8gTpAa5CfwB0MqmCL6WEWN/gAdmGVqdD9kHU2s9eb91mrFSKfRh
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+On Mon, Nov 30, 2026 at 01:58:41PM +0100, Christoph Hellwig wrote:
+> >     32 AGs, 512 clients:              4812 -> 3256, 0.5 -> 21.6 s
+[...]
+> The  32 AGs, 512 default number looks a bit worrysome.  What is the
+> file system and log size in this case?
 
-When initiating an LE connection via directed advertising,
-hci_cc_le_set_adv_enable() and hci_cc_le_set_ext_adv_enable() queue
-conn->le_conn_timeout onto hdev->workqueue without holding a reference
-on conn.  Meanwhile, hci_conn_del() only cancels conn->le_conn_timeout
-asynchronously via cancel_delayed_work() before freeing conn through
-hci_conn_cleanup() -> hci_conn_del_sysfs() -> put_device(&conn->dev).
+80 GiB with a 64 MiB internal log. The log is the mkfs.xfs 6.6.0
+default; I set agcount=32 by hand. With 8 CPUs, mkfs.xfs 7.1.1 gives
+this device 4 AGs, or 8 if it is non-rotational. With 8 AGs, the 64 MiB
+log and a write back cache, 6 boots per kernel:
 
-If hci_conn_del() runs from another context (such as hci_abort_conn_sync()
-on hdev->req_workqueue) while le_conn_timeout() is already executing on
-hdev->workqueue, cancel_delayed_work() does not wait for the running
-worker, conn is freed by bt_link_release(), and le_conn_timeout() then
-dereferences the freed conn in hci_conn_failed() or hci_abort_conn():
+  clients  MB/s base -> v3  v3 vs base, 95% CI  max latency (median)
+   128     1786 -> 6587     +269% [+261, +276]   0.4 -> 0.4 s
+   256     3090 -> 4650      +51% [+47, +54]     0.3 -> 4.1 s
+   512     4202 -> 4638      +10% [+7, +14]      0.4 -> 24.9 s
+  1024     4358 -> 4532       +4% [+0, +8]      10.2 -> 27.1 s
 
-  BUG: KASAN: slab-use-after-free in hci_conn_failed+0x26e/0x290
-  Read of size 8 at addr ffff8880077291b0 by task kworker/u17:1/70
-  Workqueue: hci0 le_conn_timeout
-  Call Trace:
-   hci_conn_failed+0x26e/0x290
-   le_conn_timeout+0x17c/0x1d0
-   process_one_work+0x8cf/0x19c0
+With the default AG count, v3 shows no throughput loss, but the long
+latencies remain.
 
-  Freed by task 69:
-   kfree+0x308/0x530
-   bt_link_release+0x3c/0x50
-   device_release+0xcd/0x240
-   kobject_put+0x14d/0x280
-   hci_cmd_sync_work+0x191/0x2e0
+[...]
+> And this looks really weird.  The changes are fairly minimal, but
+> if reproducible something is wrong as we should not slow down
+> workloads that do not have a volatile write cache.
 
-Switching hci_conn_del() to cancel/disable_delayed_work_sync() is not
-safe because hci_conn_del() is called with hdev->lock held (including
-from le_conn_timeout() itself on the HCI_ROLE_SLAVE path), which would
-cause an AB-BA lock inversion with hdev->lock or a self-deadlock.
+Thanks. On a write through device, with 24 runs per kernel instead of 3
+over 6 boots, the slowdown did not reproduce:
 
-Fix this by keeping conn alive with hci_conn_get()/hci_conn_put() across
-the lifetime of conn->le_conn_timeout, disabling the work via
-disable_delayed_work() in hci_conn_del() and hci_dev_close_sync() (putting
-the reference if a pending work item was cancelled), and re-validating
-conn with hci_conn_valid() and conn->state == BT_CONNECT under hdev->lock
-inside le_conn_timeout() before calling le_disable_advertising(),
-hci_conn_failed(), or hci_abort_conn().
+                        v3 vs base, 95% CI
+  4 AGs, 256 clients    +0.6% [-1.3, +2.6]
+  32 AGs, 512 clients    0.0% [-1.1, +1.1]
 
-Also move flush_delayed_work(&conn->le_conn_timeout) in
-create_le_conn_complete() before acquiring hdev->lock (where conn is
-already pinned by the hci_cmd_sync reference) to avoid a lock ordering
-inversion with le_conn_timeout() acquiring hdev->lock.
+> Is this just the extra atomics?  Can you check if the overhead
+> disappears if you only maintain the counters if data or rt device
+> cache flushes are needed)?
 
-This issue was found during a static audit of asynchronous work teardown
-paths and reproduced on v7.4-rc4 using a virtual HCI (/dev/vhci)
-reproducer in QEMU KVM with KASAN, Lockdep, and DEBUG_OBJECTS enabled.
-With the patch applied, 3 x 150 concurrent timeout/close iterations plus
-additional LE connection-complete cancel, create-error flush, and device
-power-cycle tests completed cleanly with no KASAN, ODEBUG, or Lockdep
-warnings.
+In the dbench runs above, gating the counters on bdev_write_cache()
+showed no gain. With the CPU as the limit, the counters seem to cost
+about 2.5% at 8 and 16 jobs: fio 4 KiB overwrites with fdatasync on a
+write through null_blk, 6 boots per kernel:
 
-Fixes: 9489eca4ab2f ("Bluetooth: Add timeout for LE connection attempts")
-Fixes: 3c857757ef6e ("Bluetooth: Add directed advertising support through connect()")
-Fixes: 5cd39700de9b ("Bluetooth: Make sure LE create conn cancel is sent when timeout")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
----
- 0 files changed
+  jobs  v3 vs base, 95% CI  gated vs base
+     1  -0.4% [-1.2, +0.5]  -0.5% [-1.5, +0.6]
+     8  -2.6% [-5.2, +0.0]   0.0% [-2.0, +2.0]
+    16  -2.4% [-5.6, +0.8]  -0.9% [-2.8, +0.9]
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -1739,6 +1739,26 @@
- 	put_device(&conn->dev);
- }
- 
-+static inline void hci_conn_queue_le_timeout(struct hci_conn *conn)
-+{
-+	hci_conn_get(conn);
-+	if (!queue_delayed_work(conn->hdev->workqueue, &conn->le_conn_timeout,
-+				conn->conn_timeout))
-+		hci_conn_put(conn);
-+}
-+
-+static inline void hci_conn_cancel_le_timeout(struct hci_conn *conn)
-+{
-+	if (cancel_delayed_work(&conn->le_conn_timeout))
-+		hci_conn_put(conn);
-+}
-+
-+static inline void hci_conn_disable_le_timeout(struct hci_conn *conn)
-+{
-+	if (disable_delayed_work(&conn->le_conn_timeout))
-+		hci_conn_put(conn);
-+}
-+
- static inline struct hci_conn *hci_conn_hold(struct hci_conn *conn)
- {
- 	BT_DBG("hcon %p orig refcnt %d", conn, atomic_read(&conn->refcnt));
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -736,6 +736,12 @@
- 
- 	BT_DBG("");
- 
-+	hci_dev_lock(hdev);
-+	if (!hci_conn_valid(hdev, conn) || conn->state != BT_CONNECT) {
-+		hci_dev_unlock(hdev);
-+		goto done;
-+	}
-+
- 	/* We could end up here due to having done directed advertising,
- 	 * so clean up the state if necessary. This should however only
- 	 * happen with broken hardware or if low duty cycle was used
-@@ -744,13 +750,16 @@
- 	if (conn->role == HCI_ROLE_SLAVE) {
- 		/* Disable LE Advertising */
- 		le_disable_advertising(hdev);
--		hci_dev_lock(hdev);
- 		hci_conn_failed(conn, HCI_ERROR_ADVERTISING_TIMEOUT);
- 		hci_dev_unlock(hdev);
--		return;
-+		goto done;
- 	}
-+	hci_dev_unlock(hdev);
- 
- 	hci_abort_conn(conn, HCI_ERROR_REMOTE_USER_TERM);
-+
-+done:
-+	hci_conn_put(conn);
- }
- 
- struct iso_list_data {
-@@ -1345,7 +1354,7 @@
- 			hdev->acl_cnt += conn->sent;
- 		break;
- 	case LE_LINK:
--		cancel_delayed_work(&conn->le_conn_timeout);
-+		hci_conn_disable_le_timeout(conn);
- 
- 		if (hdev->le_pkts) {
- 			if (!hci_conn_num(hdev, LE_LINK) ||
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -1619,9 +1619,7 @@
- 
- 		conn = hci_lookup_le_connect(hdev);
- 		if (conn)
--			queue_delayed_work(hdev->workqueue,
--					   &conn->le_conn_timeout,
--					   conn->conn_timeout);
-+			hci_conn_queue_le_timeout(conn);
- 	} else {
- 		hci_dev_clear_flag(hdev, HCI_LE_ADV);
- 	}
-@@ -1695,9 +1693,7 @@
- 
- 		conn = hci_lookup_le_connect(hdev);
- 		if (conn)
--			queue_delayed_work(hdev->workqueue,
--					   &conn->le_conn_timeout,
--					   conn->conn_timeout);
-+			hci_conn_queue_le_timeout(conn);
- 	} else {
- 		if (cp->num_of_sets) {
- 			hci_le_ext_adv_set_enabled(hdev, set->handle, false);
-@@ -5969,7 +5965,7 @@
- 			}
- 		}
- 	} else {
--		cancel_delayed_work(&conn->le_conn_timeout);
-+		hci_conn_cancel_le_timeout(conn);
- 	}
- 
- 	/* The HCI_LE_Connection_Complete event is only sent once per connection.
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5852,7 +5852,7 @@
- 		disable_delayed_work(&conn->disc_work);
- 		disable_delayed_work(&conn->auto_accept_work);
- 		disable_delayed_work(&conn->idle_work);
--		disable_delayed_work(&conn->le_conn_timeout);
-+		hci_conn_disable_le_timeout(conn);
- 	}
- 	hci_dev_unlock(hdev);
- 
-@@ -7573,6 +7573,13 @@
- 	if (err == -ECANCELED)
- 		goto done;
- 
-+	/* Flush to make sure we send create conn cancel command if needed.
-+	 * Flush before taking hdev->lock since le_conn_timeout() acquires
-+	 * hdev->lock.
-+	 */
-+	if (err)
-+		flush_delayed_work(&conn->le_conn_timeout);
-+
- 	hci_dev_lock(hdev);
- 
- 	if (!hci_conn_valid(hdev, conn))
-@@ -7592,8 +7599,6 @@
- 	if (conn->state != BT_CONNECT)
- 		goto unlock;
- 
--	/* Flush to make sure we send create conn cancel command if needed */
--	flush_delayed_work(&conn->le_conn_timeout);
- 	hci_conn_failed(conn, bt_status(err));
- 
- unlock:
+So v4 will keep the counters only for a device with a volatile write
+cache.
 
+[...]
+> So the default log about is 64MiB?
 
+Yes, up to 128 GiB. For a larger file system, mkfs.xfs 7.1.1 makes the
+log 1/2048 of it. On a non-rotational device, many CPUs can make it
+larger.
+
+Best regards,
+Daejun
