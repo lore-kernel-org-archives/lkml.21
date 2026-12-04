@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417520;
-	b=OKm5V4jUKhNiDoPeGjVeUYOGse29X2x3MblZWwfK0+2mOaD5HpGJmhg7CemDmEsgxoqA
-	 XLVwYarPk4ceGwby2UqYWQPIi1YZa2DoeXYweIABtPDkBSEiUNvjTN/z/hjdLyRUfDtmq
-	 wuTnIgME8xCks5tLFw1Dt5HMDyfZNMroeWaNNXMLC8Tt/xuRtQVDCTWDbqyu75TIRDXFi
-	 9jLEtnk/kqgqIMjOKorNxK0rsoY4PgXVG5Pg1uQwh+g7bGHc8qx+EDcuBN/1d8kyE6IwW
-	 YLjYNhb2D6MNiREdLTWrImoF9gl7Jrb0Dg67ek00qjIRSm6go4ErQInXmpfGqEbaHOw==
+	t=1796417523;
+	b=pjDefLMfUiCYa6JpRL+MI4O0Hopji31+JqTlIWE/GZ2QYJbhFxrJZbU+Tx/4G5NY7nSw
+	 N5Urkzd7kN6blahOLKUTsk6/owW7zPvOYYDR6qJVPgxhYc7Mil2iZGGPc7an5lkItnzIZ
+	 Cwf3oY+9679RtMOf5SKe6PAwWYJsmzSpdTMQ44Pr5A7VYnTMGVlxbFzKMyd4WWFJCnmYM
+	 HFEOVHRFccM6xJR9haZt06ZlanTBZBqS53eJWFBE2NaB3gUv0XTItJfVQjpqVB89kt2BR
+	 Co+F3JVR9BFhVmhFdyHaYlmq0En1M+uX05QNJ6GbofWR9wG9zDyq5rVk7obXwhwgAjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=gD6ahG9ce/jS87T2pBoASAzJ5yjbjs6PGFvUhsDtVMs=;
-	b=bJ/YfP4KhFdsWo+LIC5oX3ll2cbeafpZ3hFS4COsJ7lojWSA/YfOCfTkP3WnjxdbCq44
-	 iKj9FwPG5B0tBpwK3k7p9JcRrApc99FTEgwyypJ7hoOg8Mjj3FJreWS8H4F+BtNWIWM57
-	 B9W1Lkqzfqdr1r5k1TQbX69rXQ58NWpnulfsWjPyg33RYGL/jofGbxelCHy4VsUkfP5CJ
-	 vE622vK65j1l159ZcMWQ6c8xXL6birJes6hYbRbs/6Ura+DwwY9KS3mBo36hXzq+J643n
-	 FIYyBPkj6jlkZK1RpkxWsoLLc8olseWAsbeEZsRLHqr4BJmm5sXnVSpO4Ef9/DlF4HA==
+	bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
+	b=gBIaYaytktWSadJ+ZIOOBPjxWA56YqQy9iZAeQ6InJpseLqnXUqOTwHyWMewzP6r/DlM
+	 1VXVdqzqD5uH/62irRXrytSDW9c4rQ4/pl03aQTD7FvBPYAf7iBibPiy396leJ9gscCam
+	 Onsgmz+rYmoiUxb9yYigT5UJdEbrxgPQp8gcBYrvynTW3wmx25kuPTXZMWgvppkEcj/lk
+	 QrSuvSRqQpQK7hnISDDRcNhBaxJCa/U1xyVh8qs1LDKQ6rsvbc1Azhqq27yQIEJv0G4MO
+	 NcJFUsjZ8K5IxNRSSdzEbR5DIH30iCAPcJSDG/FVRWHYm37ic1pVvtQtOhqZSqXP6vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qIyfdq7K;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3rZbbby;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC16606A33B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC16606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0216F606A686
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0216F606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qIyfdq7K
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5e46459so2465432c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:51:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3rZbbby
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a0f79047so2353335eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:52:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417519; x=1797022319; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796417521; x=1797022321; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gD6ahG9ce/jS87T2pBoASAzJ5yjbjs6PGFvUhsDtVMs=;
-        b=qIyfdq7KtPcn6tcpup1LPcDc9uYl5dppSKDM9CPopW353Ax/sLbxSDknAWcJeZ+Mja
-         w361IznW9ZpKvJrsv9aEgQ9NwQoWD+VaulEZf/35RUPI0xBPpSFF/Sl0jyZzUrwdyzO4
-         3W0c0PYNL62BDIQFK33Ja7tFCXz8yamy1KhSsGLpr0yBkJ7tt3yi9KhrI0QWvYfRFjDV
-         02cP+QlYyMPamL1+PTdg2gAkC/6kUHNGOznb10TN2A4BNzj0qaiDDjPLYdvylG9wDAEO
-         Mn029J1BQ6e+WCh78/uaWH9/ekE8A+Iuvh25ib4fJcTiK4ivrFc/Ieu2wgZqs2XxLV0z
-         c0KA==
+        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
+        b=G3rZbbbyoEc29JHbNSLsmPdrgGFzGRExRbLKNopTIFL7KT7UEB0kzN0mDdCGzltayN
+         /v5hGOzwbcrIXOKGgqVqVE5n1tvE9UvTrDB0WWM7NIHL7s00YbbkxsynWmRpGFglTbDc
+         eG2xW/6A/krBxlYkKq1Yb3JS7ojRiTlTm9LWroyL+dqSqFM7dpTXW+YFNQSnz8CFZMUQ
+         faZewudtyD3yoHKG/A7imAkVou7oiatCfRwJQlFvcvxFm4BaQvFtjbOcrVj2eUJJRthu
+         IG4Q3vLq80fAqytgN5ZRn8e1dYIDWL2rBEEAD++/Ij4YcOrOG5bwwvEfTDPIQO93N0ek
+         cBmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417519; x=1797022319;
+        d=1e100.net; s=20260707; t=1796417521; x=1797022321;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gD6ahG9ce/jS87T2pBoASAzJ5yjbjs6PGFvUhsDtVMs=;
-        b=Nq73hS0pbTrQczRFv5Gp5bOh/K3l4Xks1NhNYBjrIOU7mwL9GHo4SLz7zy0BAql84P
-         9vOdqnbed5Jhx43ITCKSD9GZ0ZhByU9PPpij2MtuULyBc7RtYnJ3w4NsDo74gtaFrTel
-         E8hu07Kn26G7gny3wVatAtTfoUWTDLzEfbUh3vBCMcaHj9+TaUvKDpESjQO3NE0Zqk2z
-         IQ/WgvdxS53V6jtjh/LIs+rXDpENXAlecYWuGxrkpPb2FRzO7ojoyDV6hGFyFZueXZA8
-         /nXH+L1fZJmkimW+ekGRtyqLZfsS5WsrbJ2xjj3e2iROd0hWPbYTe5eA56xGJNqbCtQ/
-         PROw==
-X-Forwarded-Encrypted: i=1; AL+hErHOvF+fWVdgebtEp9moOyPP50U/oH2wIBjJ7tQQHYY4kTlkzqWsDK0Ay72s6HO8oFYe8XmNlxPXjrUwl7s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8q4Qu1ojKh+ak7cH5n6KpynU4o7vZu8W7jqDXAO5LaLwwiXuGY
-	JtzhTt539aQjU7XR0w2gWeFtXRGmH1bX05miErAA9dy8w3io3MrdzOWeVL+tHrBkdbAEC24nQVh
-	5cA==
-X-Received: from dlboy11.prod.google.com ([2002:a05:7022:128b:b0:1b5:9bda:4c97])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b
- with SMTP id a92af1059eb24-1b5d71035b9mr2631603c88.10.1796417518769; Fri, 04
- Dec 2026 12:51:58 -0800 (PST)
-Date: Fri,  4 Dec 2026 20:51:37 +0000
+        bh=CKqdSK1ma0cssLxo7AC15Q7SA0E+531Y27eEQYI+kK4=;
+        b=Qp971n4KHwZyofdllPntHMj68yw0OvZQLEKS9D9aKN9GN0IevxS3wV7hOYVmg4+quh
+         7Vi2RtH3TLYssfZK/wswaouN/g1xy8dw+XE6dXfAiX3LPvaHQXWTG1Yicpart9J3Hn4k
+         cbDPUK7hA4Ae81ygpiMm5HUXGkVlp0eJOkWrldlXQ2Lflc+KZHZ5jCCUpnz9uyCLCDTV
+         JDvdk/qHc+QVTRM3htBiOEoGbEbdyUkTlAkh0fDf0a0wTpomU9/JahaggzgSQpIk7ywV
+         gCzTdiobUBK8lzA2svY71D/59hEkjSARFejUtAD9xwr4We2/1ppwBYEBv0Y+j7u2gisg
+         Jabg==
+X-Forwarded-Encrypted: i=1; AL+hErHQATTmCxvEErhoXt5RwyFgyKt9b3NH6OeNwNBXP8pnXqs0TX1BozHiWuE1cHdAHiB0DjGOPvJtVzcYyZY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFImig/RsyswG3Yw1x3rkir39E7s0q9DCfttWnMAJyM15BS/TCZ
+	5Czl0lBVplsxuow+V3OPWwBS2jKFE7n+brvRk1g9ALiihgauquTdmiDQhUDqmZElRkVevtHeQ4v
+	Bdw==
+X-Received: from dybnj2.prod.google.com ([2002:a05:7300:d082:b0:386:a9a2:8073])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f797:b0:386:636f:c25e
+ with SMTP id 5a478bee46e88-3875215507bmr2909874eec.12.1796417520791; Fri, 04
+ Dec 2026 12:52:00 -0800 (PST)
+Date: Fri,  4 Dec 2026 20:51:38 +0000
 In-Reply-To: <20261204205138.874599-1-elkin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204205138.874599-1-elkin@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204205138.874599-2-elkin@google.com>
-Subject: [PATCH v2 1/2] usb: misc: usbio: stop resubmitting bulk IN URB on
- fatal status
+Message-ID: <20261204205138.874599-3-elkin@google.com>
+Subject: [PATCH v2 2/2] usb: misc: usbio: validate endpoint maxpacket sizes in usbio_probe()
 From: Elkin Cruz <elkin@google.com>
 To: Hans de Goede <hansg@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -92,67 +91,54 @@ Cc: Antti Laakso <antti.laakso@linux.intel.com>, linux-usb@vger.kernel.org,
 	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-usbio_bulk_recv() unconditionally resubmits usbio->urb in softirq
-completion context regardless of urb->status. When the bulk IN endpoint
-encounters a terminal status such as -EPIPE, -ESHUTDOWN, -ENODEV,
--ECONNRESET, or -ENOENT (for example on endpoint stall, disconnect, or
-usb_kill_urb()), resubmitting the URB causes either a tight softirq
-resubmission loop on persistent errors or a wasted submission against a
-terminating URB, and zero-length completions also inspect stale
-bpkt->header.flags bytes.
+usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
+USB descriptor maxpacket sizes without verifying that each buffer can
+hold its packet header. A malformed USB descriptor with a smaller
+maxpacket size causes unsigned underflow in length checks and buffer
+overflows in usbio_ctrl_msg() and usbio_bulk_msg().
 
-Return without resubmitting on -ENOENT, -ECONNRESET, -ENODEV, -ESHUTDOWN,
-and -EPIPE (matching usb-ljca), verify urb->actual_length covers the
-packet header before checking USBIO_PKTFLAG_RSP, and log unexpected
-usb_submit_urb() errors.
+Reject devices with -EIO when control or bulk endpoint maxpacket sizes
+are smaller than sizeof(struct usbio_ctrl_packet) or
+sizeof(struct usbio_bulk_packet), respectively.
 
 Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- drivers/usb/misc/usbio.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ drivers/usb/misc/usbio.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-index 7b5f8669aee3..6142a32c18a9 100644
+index 6142a32c18a9..0d08d75139de 100644
 --- a/drivers/usb/misc/usbio.c
 +++ b/drivers/usb/misc/usbio.c
-@@ -239,17 +239,31 @@ static void usbio_bulk_recv(struct urb *urb)
- {
- 	struct usbio_bulk_packet *bpkt = urb->transfer_buffer;
- 	struct usbio_device *usbio = urb->context;
-+	int ret;
+@@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
  
--	if (!urb->status) {
--		if (bpkt->header.flags & USBIO_PKTFLAG_RSP) {
-+	switch (urb->status) {
-+	case 0:
-+		if (urb->actual_length >= sizeof(bpkt->header) &&
-+		    (bpkt->header.flags & USBIO_PKTFLAG_RSP)) {
- 			usbio->rxdat_len = urb->actual_length;
- 			complete(&usbio->done);
- 		}
--	} else if (urb->status != -ENOENT) {
-+		break;
-+	case -ENOENT:
-+	case -ECONNRESET:
-+	case -ENODEV:
-+	case -ESHUTDOWN:
-+	case -EPIPE:
-+		dev_dbg(usbio->dev, "Bulk in urb terminated: %d\n", urb->status);
-+		return;
-+	default:
- 		dev_err(usbio->dev, "Bulk in error %d\n", urb->status);
-+		break;
- 	}
+ 	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
+ 	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
++	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
++		return -EIO;
+ 	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
+ 	if (!usbio->ctrlbuf)
+ 		return -ENOMEM;
+@@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
+ 		usbio->txbuf_len = 63;
+ 	else
+ 		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
++	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
++		return -EIO;
  
--	usb_submit_urb(usbio->urb, GFP_ATOMIC);
-+	ret = usb_submit_urb(usbio->urb, GFP_ATOMIC);
-+	if (ret && ret != -EPERM)
-+		dev_err(usbio->dev, "Submit bulk in urb error %d\n", ret);
- }
+ 	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
+ 	if (!usbio->txbuf)
+@@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
+ 		usbio->rxbuf_len = 63;
+ 	else
+ 		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
++	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
++		return -EIO;
  
- int usbio_bulk_msg(struct auxiliary_device *adev, u8 type, u8 cmd, bool last,
+ 	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
+ 	if (!usbio->rxbuf)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
