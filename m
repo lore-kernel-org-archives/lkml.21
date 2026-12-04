@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359597;
-	b=R4ynNk3wnEXNnxscHH9JG6+Lu1ARZ7zOk4sDhTk8KpNZDm8oM9rlTx+y2gnF+R1uzEVd
-	 IKyOZ0uycApa2JStMd6/4eYXIUobwCNcGce70K9J37ABb7spba0GMYnaed0+qw/muYfrC
-	 u38QAUOtdPjwBrTnDNCT+O2f3a+Q5anbCpu0/yl02iSvYtyqfVk2wPpEFcf/vvKWfRXWG
-	 0SwECeqm9+hAyssKoQZNr2OefBnnJPA0F1usGlYB6mc6yPWFrLdhk7cIHQ4McsrpN9fU4
-	 79XJsWSMgdH/yTinZJLkHT/IkNMlrYqK9i5ZkLN3AeMRzu3CPpodxZAeJoEM3ztmSTg==
+	t=1796359693;
+	b=T4LkiKf7KRO0cEjbLveTPhIGIDfFI/ppHYUxPuKWSe0TTUUJX8M8UXCJrQSI1mSkAfFN
+	 P5r9nagEAWDCfVTYJkOiYlyBLBXlLlFdPqQnCwuZxMnPgxPSgUnf38g60dNUkXxm+XZPa
+	 oac5GIKvQxnNlvekXcfhmt4fCWCq0hOTtrX2Y7gu3PKQvLTDAQIJ74j3GQGX4qJCcx5n8
+	 BK1vxgIlzI7hyUKuVzXIMavy2cSNWXFa8ETFRoxiCcoZW1jVZCMtu0w7qC6oXEfkQh7us
+	 C8NTG0EvFgUzUGPjhzTgkJYrxC2NWOd96CrzRACGf+iz4hwT1HpgE6Tv3KBmt7WNRWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359597;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:From:Content-Disposition:
-	 X-Lms-Return-Path:Mime-Version:Received:In-Reply-To:Cc:Subject:Date:
-	 References:Content-Type:X-Original-From:Content-Transfer-Encoding:To;
-	bh=27nzPceHJL00QVCp059CgSyMJ4yvMS15O2tgMia38H8=;
-	b=y8NRypweCn1Umap2BR96YXYljj9iIc812G7Lleg8s3jZoV3ul7kmWkagCynTcTYrCqlv
-	 9khVQ1fFNGjhKpVLVBSxusE9O2whDWPB15vBoUt0kWa//ebQx8y3YJqn5J5Uv9usxHx4P
-	 59UN0uq9N+h0yX3BDPwNbay04Csgw6T9jJiyl2sf2OAQ85YH+cqOrBncYQe2ePy718y5k
-	 aoxzC7ubsUpzdKYtRMC/zmYi6msl7HzwoHTLmeH+EytN+JI/Y4sde+cUHjPTyfDoVqafe
-	 Nya9nbMItoGz7AEcPerQ+cS87kFsM/RBWS5H1Ri+DUkh9bh19Hw2qkDLRhBY8nx2I6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359693;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2RDT15M0ABBla7wj302clmYC3t0qmPlGQsrqIIMv9PA=;
+	b=OHor4ZzN96S69s84rKmHhub5fTiBaFqRHe6YlgF5gg3KZDne2m9S9DO004Carq4gE+h7
+	 syxF6dnpxStM0mhH+vieJfjccvVamV2qe3qmcB3BtrdTtWFRixnYlPtITLB4qzws9woOK
+	 EN4TE4TT3/c8sKhJSk5kO+WoD71QtqmQ/qcTlD75TBdguhHsJOeOZO/CzJqvrsyWTFzBZ
+	 0YHq5HWwkV8yx/7Zl6wA2ovGtNAEhUSQlKhiMiaL14bxgYXmTC7ZuExPgvstLZIppYLtB
+	 ezIlo904PYdJPeuz9IgnsjQdAMadowk3PFO6N5aE1YBbehzgD8gRCIovjnjGMWTUPWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=igTTFkGi;
-	arc=none smtp.remote-ip=209.127.231.51
-Received: from va-2-51.ptr.blmpb.com (va-2-51.ptr.blmpb.com [209.127.231.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rzo98lPm;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD8F606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FD8F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF58606A322;
+	Fri,  4 Dec 2026 04:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BF58606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=igTTFkGi
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rzo98lPm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796359589;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=27nzPceHJL00QVCp059CgSyMJ4yvMS15O2tgMia38H8=;
- b=igTTFkGiVNy/qP1xq+3sDXoeMw5kZTyuNOAcnpIJ1FDGLrG2ZYEvJ4KmyexRtTA1aWoqT9
- Da8BhiDi07MZbi+eNYUOsnesAS2kfzFcpgRTICzcl8ReHg1V5zPT6OUtmsdRrYKZHHrXak
- RBK0d4Pqed2/0TYPsF7HYZt8ChPLYg8hq0JpC5t0U/2K0MAxoj8kUiSvltF2yHndUnbSdY
- q/nXR24akBGt2V7n70VAqEjhOG2KQxMAOQ5B6BcNg4GwgyBn6ipLpiR6kGgPc0lfNZrZR6
- AEyqeoL9R5FKdPEvPCCh4VoGVdvqk3Ovags5x6LvVzt86Y9RbQQCDJSgduZN+A==
-Message-Id: <axJFiukG45Rga_Hs@studio.local>
-From: "Coly Li" <colyli@fygo.io>
-Content-Disposition: inline
-X-Lms-Return-Path: <lba+26b1245a4+909b42+vger.kernel.org+colyli@fygo.io>
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=2RDT15M0ABBla7wj302clmYC3t0qmPlGQsrqIIMv9PA=; 
+	b=rzo98lPmKYA9C85O6vZPLMzKwUyslTOrOD6peuJzge6xYq8eKdhsWEQDExwowyWb3bqbFZ2dfav
+	5yzQRh3EUZTF3LXxiC2MiHwJhNRTjHF7lNIZqrtoWxaoZStTbUQfvMrmXM6T9f3aU0ecEK2s0CDp/
+	C5FvAcHL1bDsgqaaS4J4At2f2lBnNYES1OTTvuyPA+3TMBzjVSXvoaf/lzZlIGj7QOPof05w8wM0K
+	iQCw3Vf/XhNzLd4sEcMbZsXwYdHPVVYJhEgbECBR/8lFZ9Oq4EK9vpPAXLvhPCRlnAK7YvalVspLY
+	iZqbkRKYXMy2AHcacAgGGy+XUWrxT9IGMsYA==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZLD7-00000005E2u-3e6q;
+	Fri, 04 Dec 2026 12:47:54 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 12:47:53 +0800
+Date: Fri, 4 Dec 2026 12:47:53 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: mt4022@columbia.edu
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, tz2294@columbia.edu
+Subject: Re: [PATCH bpf v2 1/4] rhashtable: Add trylock_irqsoff for callers
+ that can't spin
+Message-ID: <axJF-QDb1VlRdOLl@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+ <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,75 +78,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Fri, 04 Dec 2026 04:46:27 +0000
-In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
-Cc: "Kees Cook" <kees@kernel.org>, "David Hildenbrand" <david@kernel.org>, 
-	"Ingo Molnar" <mingo@redhat.com>, 
-	"Peter Zijlstra" <peterz@infradead.org>, 
-	"Juri Lelli" <juri.lelli@redhat.com>, 
-	"Vincent Guittot" <vincent.guittot@linaro.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, 
-	"Vlastimil Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, 
-	"Michal Hocko" <mhocko@suse.com>, 
-	"Dietmar Eggemann" <dietmar.eggemann@arm.com>, 
-	"Steven Rostedt" <rostedt@goodmis.org>, 
-	"Ben Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, 
-	"Valentin Schneider" <vschneid@redhat.com>, 
-	"K Prateek Nayak" <kprateek.nayak@amd.com>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Kent Overstreet" <kent.overstreet@linux.dev>, 
-	<linux-bcache@vger.kernel.org>
-Subject: Re: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing sequential_io
-Date: Fri, 4 Dec 2026 12:46:23 +0800
-References: <179635128328.74470.8992894868872270442@163.com>
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Coly Li <colyli@fygo.io>
-Content-Transfer-Encoding: 7bit
-To: "Pengpeng Hou" <hppiscas@163.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
 
-On Fri, Dec 04, 2026 at 10:28:03AM +0800, Pengpeng Hou wrote:
-> When bcache is modular, fork copies the parent's sequential I/O counters
-> but skips the code that resets them for the child. On a miss in the
-> recent-I/O table, bcache folds the inherited count into the average
-> before updating the current count. The average is used to decide whether
-> to bypass the cache.
+On Sun, Nov 22, 2026 at 07:25:12PM -0500, Mani Tofigh via B4 Relay wrote:
+> From: Mani Tofigh <mt4022@columbia.edu>
 > 
-> Reset both counters for modular bcache as well as for built-in bcache.
-> Leave the bypass algorithm unchanged.
+> A caller with IRQs disabled can run inside a bucket lock's critical
+> section on its own CPU, e.g., in NMI or in a kprobe on the hash function
+> that the resize worker calls with the lock held.  If it then inserts or
+> removes a key of that bucket it spins on the bit lock forever.
 > 
-> The issue was found by our static-analysis tool and manually reviewed.
+> Add rhashtable_params.trylock_irqsoff.  With it, inserts and removes
+> called with IRQs disabled only try the bucket lock and return -EBUSY if
+> it's held.  A caller with IRQs enabled can't run inside a locked section
+> of its own CPU, so it still spins, and so does the resize worker.  The
+> flag is a compile time constant in the fast paths like
+> insecure_elasticity, so other users don't pay for it.
 > 
-> Fixes: cafe56359144 ("bcache: A block layer cache")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-
-Acked-by: Coly Li <colyli@fygo.io>
-
-Thanks.
-
-Coly Li
-
+> On UP without DEBUG_SPINLOCK the lock bit isn't kept, so these callers
+> always get -EBUSY there.
+> 
+> Suggested-by: Alexei Starovoitov <ast@kernel.org>
+> Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
 > ---
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
-> runtime or hardware test was performed.
-> 
->  kernel/fork.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
->  	p->blocked_on = NULL; /* not blocked yet */
->  	p->blocked_donor = NULL; /* nobody is boosting p yet */
->  
-> -#ifdef CONFIG_BCACHE
-> +#if IS_ENABLED(CONFIG_BCACHE)
->  	p->sequential_io	= 0;
->  	p->sequential_io_avg	= 0;
->  #endif
-> 
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+>  include/linux/rhashtable-types.h |  3 +++
+>  include/linux/rhashtable.h       | 34 ++++++++++++++++++++++++++++++++--
+>  lib/rhashtable.c                 |  3 ++-
+>  3 files changed, 37 insertions(+), 3 deletions(-)
+
+I have to say that this looks horrible.
+
+> diff --git a/include/linux/rhashtable-types.h b/include/linux/rhashtable-types.h
+> index 3576b8f08aff..a5c4e696c193 100644
+> --- a/include/linux/rhashtable-types.h
+> +++ b/include/linux/rhashtable-types.h
+> @@ -52,6 +52,8 @@ typedef int (*rht_obj_cmpfn_t)(struct rhashtable_compare_arg *arg,
+>   * @min_size: Minimum size while shrinking
+>   * @insecure_elasticity: Set to true to disable chain length checks
+>   * @automatic_shrinking: Enable automatic shrinking of tables
+> + * @trylock_irqsoff: With irqs disabled insert and remove don't spin on
+> + *		     the bucket lock and return -EBUSY
+>   * @hashfn: Hash function (default: jhash2 if !(key_len % 4), or jhash)
+>   * @obj_hashfn: Function to hash object
+>   * @obj_cmpfn: Function to compare key with object
+> @@ -65,6 +67,7 @@ struct rhashtable_params {
+>  	u16			min_size;
+>  	bool			insecure_elasticity;
+>  	bool			automatic_shrinking;
+> +	bool			trylock_irqsoff;
+
+Please call it something more obvious like used_in_nmi.
+
+But I have to say that I'd rather draw a line and say that rhashtable
+should not be used in NMI handlers and if you guys need that please
+design your own data structure.
+
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
