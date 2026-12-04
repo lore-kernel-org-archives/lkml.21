@@ -1,53 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352731;
-	b=hJbhQux/k0Lo0D2moXLhjP6KBaF6B0brFIyOmZvibrcr05lMOdXNZPkHGHjGFnai9fMb
-	 2dwEgRyvvfDNwbCFyfSi/5N+r4pfj+8IQaH+DhjlM8/BYNPhEgZteV0QJMRfHfuUGUX4k
-	 9gUU5yNTPteCHQ0kW7F0I7VL0LXbefgYIRCr8c7+rCuUHQF8B6/dhPWz0v4geijTEQ33d
-	 3hsyqhjAMGRTt7ii7TelMXcSZNqdPhxt6zKpdeqMasC+Rp0fwLAYr28L9N+zd6gtPbpnS
-	 gwHGXrxVBD29j7ZlZ+gQM9l7m58e0UVF32DsDpAu/INMUgt32Tco4O/NCktbnoPjXHw==
+	t=1796352806;
+	b=fN4Qz8O3DJe25BI5hEYZSupmhq25Dta6ZXQZW4v+WvRxDoFarFLNNYHHYKjctmR3KaOJ
+	 2sBaoR/JrdI05vbgNABNjm6XTa3/up3xkqyA5Dw/nGJEqAsfuvXcbDZ5W55asYBiXimVq
+	 eSTVU+ZbAjzTFerVgawe4OzeQUmMCuD4tscihPR/ECKXcbl2o+jqquT0GLDFsDX+pPylR
+	 fGOByde9Q/qinrleYghnPi5UlV+EDOjqI2u9BgrSkrZN++yDOGdhL5ubm70oi3oV0T1Dm
+	 cq5Pa2bQNRF4fpg+lLNtboBxJewSxrZSO52gUiVs+NPxkB7K2KTyXk4JUKeM5Y6W7bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352731;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=eY9ZKH7raR5GHH+naJ3wlEqx0+2X4DC9njTkkj94drE=;
-	b=FNP5czIqhZGb0kXNBcpjENua1P3qTAM1slJHQy/lgp5d5NQnVkRdROcQtFqe8ZQy5h3g
-	 YS5FmyOGiLV2JhHUjIXJ1oJz5zVfrwG/us4JQonYpkg9SlOYgOk8S/wT3tXaZR6P0j/4S
-	 qASt6fqWxxqaMoUvPOMaudAkxXC/Gb8ZYx3orv28Nv4hFMxm8V/YFaZhCQSUZpFfw/wT2
-	 axbLSI5brwljPhquCp4oghTEP5MnCeVd8J1V9+D57dEdK/I3RhqPji2KUxTtl0a1Vxd7K
-	 2IiUCI7vR/9bcsCmlkseXF5RwbGZQjYbMIbHqcmsr+nX1eGK7nE8gQHV+p/jpVpCYcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352806;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=wW3U/kpH0y+9MlgSOlvK1vE2P6HJpRpWkjDOXR/0uxQ=;
+	b=q/0071cHD/BnKr9Eolr2rCPH0JkIgdsq5NpMpo6ft4+xHvRq/WOE77DIOWUuTDJpbVjE
+	 0U9kSFe74RbR3Z3fLcRYlq/jy37Mq0kPqr7q9ubOQ9Z9pw6xwGPlfA2uMMaytzobw0XJP
+	 05p1WHBkcRbYp4bwbaRDSKUz75LAtL1S+RYkykNkZVQdFu5G6pLd+yBPZYMegrOC675Gr
+	 9K57j7Paop8Mhr2a2oFg87TZGraSYqfpewJkXw8iNbf8aRFrzdqtPNMdUVRtn5qWAyEtB
+	 nHx+hiMtmVtrg+/CDK9Y2is6bH1XQer4lqM9XnM77oFriHKwQnY/yZV4baPvlVELx7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0E1F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0E1F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=eY9ZKH7raR
-	5GHH+naJ3wlEqx0+2X4DC9njTkkj94drE=; b=MHz6YzCiTPEfFdmssM7a7/zl+O
-	uobg6UwJGIE9jxpO1rbWfp6BfvDTQOjgq5Ia3tjX4/n0S9YDkxztWL0gXkI/u7b0
-	pcgMDDUBVxD3rxHpOoyzbKH1a7VaTwrY4dJYPho39Fvr6rvrNXMSUWUQfYQZopCI
-	xmw/VgVktzMLhuaFA=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2408:8670:ae1:0:7623:2b75:a9ee:53e8])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWmwDIKhJr7g6JAg--.53772S2;
-	Fri, 04 Dec 2026 10:51:53 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: david@ixit.cz
-Cc: oe-linux-nfc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH] nfc: nfcmrvl: free skb when USB TX cannot be submitted
-Date: Fri,  4 Dec 2026 10:51:47 +0800
-Message-Id: <20261204025147.11753-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IPcl3hLg;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1C9606A322;
+	Fri,  4 Dec 2026 02:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1C9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IPcl3hLg
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=wW3U/kpH0y+9MlgSOlvK1vE2P6HJpRpWkjDOXR/0uxQ=; b=IPcl3hLgo5Tojp3yJ/NGU4YNNv
+	pwXAjDLeoq/CV15idnGD6H5yVd6FNIhZNLLhcaC775XJJqVKf/cM0faNxpYnTsY7C36nn2xTxEqG5
+	5SRQnbroWujvDiYHzVn+PfYk22TD0lmmscOAkKTY8q4zLQXqHEXDW0PtqLQy86Drsp696Ywuwm2Yj
+	4dtrFixE/hu9F1aGwm4ysEyOx+KnnJ2wVw8vZhtTSyb1wa3cB6JPYncFo1vHWro5vKMv2kVMrH4d2
+	Fm8cHPzb56xWFhPjtpVaGqbFb8JCIGinAAqCiLKAVKChRJq3+oyvJ2yE9S6kEhZCmtzBmlJexwfS1
+	NApLyA+A==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZJQ6-0000000GSkP-2RIm;
+	Fri, 04 Dec 2026 02:53:12 +0000
+Date: Thu, 3 Dec 2026 21:53:07 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Coly Li <colyli@fygo.io>, 
+	Kent Overstreet <kent.overstreet@linux.dev>, linux-bcache@vger.kernel.org
+Subject: Re: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing
+ sequential_io
+Message-ID: <ktchozzy4adew3ru6yget52esvnq5itdajpeovikqmfhhxwvu4@hakpkzmvfm4w>
+References: <179635128328.74470.8992894868872270442@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,81 +72,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkBWmwDIKhJr7g6JAg--.53772S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7urWfuFy8Xr4xGF1xJry8AFb_yoW8ZF1fpF
-	Z8GFyYvFWDtrW0gF4Utr47ua15JanrCay8CFW29rn7ZFnxG3yxA3y8KF18Ga98urWqk3y2
-	yFZ0qFZYgF1rJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
-	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
-	648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK6IIF6r4UMxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20x
-	vE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v2
-	0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxV
-	WUJVW8JbIYCTnIWIevJa73UjIFyTuYvjTRA0edDUUUU
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUOEWsNkVpSiQADsu
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
 
-A bulk OUT endpoint with a zero maximum packet size makes
-usb_submit_urb() return -EMSGSIZE. No completion callback runs, so the
-skb handed to the USB transport is leaked. The in-flight count also
-retains the increment taken before submission.
+On 26/12/04 10:28AM, Pengpeng Hou wrote:
+> When bcache is modular, fork copies the parent's sequential I/O counters
+> but skips the code that resets them for the child. On a miss in the
+> recent-I/O table, bcache folds the inherited count into the average
+> before updating the current count. The average is used to decide whether
+> to bypass the cache.
+> 
+> Reset both counters for modular bcache as well as for built-in bcache.
+> Leave the bypass algorithm unchanged.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: cafe56359144 ("bcache: A block layer cache")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Free the skb on immediate send errors, including a missing endpoint or
-failed URB allocation, and undo the count increment on submission failure.
-Keep the existing return codes, successful submission, completion,
-deferred queue, close and resume handling unchanged.
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
 
-Base: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-Reported-by: syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=6ff33f5523299c56d363
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -222,14 +222,19 @@
- 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
- 	struct urb *urb;
- 	unsigned int pipe;
--	int err;
--
--	if (!drv_data->bulk_tx_ep)
-+	unsigned long flags;
-+	int err;
-+
-+	if (!drv_data->bulk_tx_ep) {
-+		kfree_skb(skb);
- 		return -ENODEV;
-+	}
- 
- 	urb = usb_alloc_urb(0, GFP_ATOMIC);
--	if (!urb)
-+	if (!urb) {
-+		kfree_skb(skb);
- 		return -ENOMEM;
-+	}
- 
- 	pipe = usb_sndbulkpipe(drv_data->udev,
- 				drv_data->bulk_tx_ep->bEndpointAddress);
-@@ -254,6 +259,10 @@
- 				"urb %p submission failed (%d)\n", urb, -err);
- 		kfree(urb->setup_packet);
- 		usb_unanchor_urb(urb);
-+		spin_lock_irqsave(&drv_data->txlock, flags);
-+		drv_data->tx_in_flight--;
-+		spin_unlock_irqrestore(&drv_data->txlock, flags);
-+		kfree_skb(skb);
- 	} else {
- 		usb_mark_last_busy(drv_data->udev);
- 	}
-
+> ---
+> The original patch was prepared with Gemini. Codex assisted with this
+> review and revision (Assisted-by: gpt 5).
+> Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
+> runtime or hardware test was performed.
+> 
+>  kernel/fork.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
+>  	p->blocked_on = NULL; /* not blocked yet */
+>  	p->blocked_donor = NULL; /* nobody is boosting p yet */
+>  
+> -#ifdef CONFIG_BCACHE
+> +#if IS_ENABLED(CONFIG_BCACHE)
+>  	p->sequential_io	= 0;
+>  	p->sequential_io_avg	= 0;
+>  #endif
+> 
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> 
