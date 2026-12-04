@@ -1,103 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428325;
-	b=gXo1LMaqDXdLgtplagdPYExVbeC73Vp40NUchCX6Mim0RzdxQ75BiCO+MCRbny1Ft70X
-	 eqfqjDQCFipVxLHFRCglGWMUPeWnO81fmmOslMTQEO7rQtlXebjs0MVhZgD1NzLwel4Ko
-	 T62zAsegC17VgyEmpHBrAHlNpBPKwYg79GaJ1wo/oXmN3K6SUitD608WbSItF0SPvjNiW
-	 Wq2NYNk9WIq90u5oSUCewVlOkErBeSKCUVEmUXgMRAjqpy+6nO4OxywPjLN6iPiLJUVB8
-	 lnnClUwBUj/J6gpHyfRGHm5MUVBDZG4UpaF0JAz70H4eaIp2VPSdRD8QpQvx7GkC/lQ==
+	t=1796428330;
+	b=C0SJa/2s5w6uGam6yE8h6Lca4XNCZ9rTwoHuh0b3GTquF5NJz95FDMsluAaQSO4AP+FN
+	 wFgaKeCHWeICTIiYRaRI9kD74qsjE/Mcod/Er0xNUB4GpHE6NXlp9Kp1wwaPanCIr3vyP
+	 3b9Vs9nwqn7Nz0WBuVAZDooel47M4hZvbw7YY+kHWoLplpZ3g+SC9mEM/ggBSFsk2Q2Is
+	 DgZNiEjY0vVhzva5shI06Gz27vkSbn+9CVEIjFBOKpmSISw5irmDm+Mi6XWPiaaDxm9Qo
+	 9qOOOch9cmLV90nz4pEzzE/KTQtlA/gDJvpzg6uzvSQWhgyDi8iI0kj+IVt89YuLo7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428330;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/ECHwzZmtbH0UYloM2qo9yyx3XrQOVu8ZMSm1dhoKpQ=;
-	b=zq4PCgdX4mkwh2+OUGPLN6lROZokkkXvrC98/Ul/18POBFMua8xBonD7xq3sqdjsq+34
-	 gKllUnlqfFfF8kydRxkaEnYSto3ncVYt4OO2t3pUwGFG5buEfTDAXGFvq6NnAg0y94Bsl
-	 8fqqMVghDtQB/y6c5iS0u9wehrOQMxnJkS8s2N6zAxTfcCjo1DPQOoC0oMx6WA0UHiWsV
-	 8dDgfGCzdJ3Z2PjdXfDcwLyWUawVBH993pv4cGKNJ/kdTa2rWZ3bCyjKFLrbUQp7Ao+bD
-	 oMn4YYS8vwEbhPq5q19h8OcOtVMJhRfV+/bhXmM5XKQ7AFRNJMTw0xTDYPmggOpKCMQ==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
+	b=sdZE6B9+KdcAf0P46XO6yhxzH84MAmQHdNht4FNXS5JzWAL30JcMP7ZuqWrlb44mt0gI
+	 RbQV/dtbHuX2UeAxL3v+ngxyNrf/L1t7STUSgVSZO161jv0AzSyvLIJ736YJhemlnp9tN
+	 xqnfno/e3Ad72IZ3RWvGSINbnGKB8M1TVA19e/x+rl20wP3mduqfhOsmZL9UuIXB3Sf5c
+	 psKTHLNsONvcpFlNFvgCDSlH+/te+MrRNZBirgqHoB3JskIFVC2bMzqHaDe1ifp9dYXUJ
+	 OWqFXejICSesDN4SBsnePEO4uJflLRfo3QW7vTb7PNtFzTDwMfsc7iPrWC9+iwC3byg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h7gnESaH;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wog9aUOw;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0DD606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF0DD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4636A606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4636A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h7gnESaH
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso1863355eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:52:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wog9aUOw
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b402824d07so909660a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:52:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796428324; x=1797033124; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/ECHwzZmtbH0UYloM2qo9yyx3XrQOVu8ZMSm1dhoKpQ=;
-        b=h7gnESaHuAFrMLckHovgRhG/bKXlmVmDK2HVWTp3fiBh5fZzLE8hM3TQ4eK73gxpWj
-         Gp+Mt5wbQpXjyUfWL6stJAywqu6XZjRMZ/kZZbJSjqmirrLg7GhL9tw8+19G6yyWh/Qx
-         lDPeZFJErHLggWKPK/g7xBjYOlHpcPqlpLcx2tjARwPiBmAUtP5vV9vvNH1CqJrsATDk
-         fEEEeiAi5hzBwT/4nT+ShO5nWciNrUXTlUBhgHGtgvxhUxk4jG+erjDKzZlqdrMijE5f
-         A9NovyqF93KiED4NmJIiay6GYJ+S2Nghk4y7PzyvXtkl/nusk+auuyH+GchWjHBvoPXX
-         OjaQ==
+        d=google.com; s=20260707; t=1796428329; x=1797033129; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
+        b=Wog9aUOw7LZupVxwZXFIACJU0BKpZx/0EChq0q18MDWpQonZhq+RPP62PPEwnZbzrR
+         B34hNBA4NdCDcYG+k01wWP89jxo+7zjRCzt1vgEb7n7tTEzDiWojRhD6W/XFr0UkikQi
+         ZiR2L2Xdvx0uJnqp2QJF08QitWgJo5C5dPbBmhw4Zglaybo7Zl1hxY1BHpwJ0mtBf4/f
+         JL8wPji11ARqCVvGP4IiIU9ifvMYFDdn0KOtVkUBy/Z693mvrtu5Ip/BDzrVPg9lZh7/
+         EF2WrG2/OJr2dEdIBf/sk/0jHGOZqZLBTKQ5+C4Tprr1x56mtPEVEcsDqmCQuc2uGEoh
+         HdMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428324; x=1797033124;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ECHwzZmtbH0UYloM2qo9yyx3XrQOVu8ZMSm1dhoKpQ=;
-        b=2QHbKNz7BvedvIn4HOdmAH/xr0sHbsgK3S7sXEIYi8gip4r77tPk/ig6VYRMOClG2m
-         NVxVYA6+ysfWeIRYPN1IJA7Ru+A8dg6NZdWDVG7JW3BPMCOoZkrrGfr5DTpIU4SKBYgc
-         BWhHlBtLDdjUkEwIM/vBjlNzUYsIZpJTIdyNXIcNDKBmNSzukhUyq9eaZ9wRNhg3YQb8
-         KpFXIv8GBsmf03o4KXNa0nQ5rtUT4nU9wvH5HfE4vPWdQnXQSROcSm5NnIKafqsfi8hZ
-         VMxhUCfvdk405L100n+Gxs5SbJUEov9Mjyzu1SMdO8EJecSBV2JenkwttacCpcMWR6Tk
-         forA==
-X-Forwarded-Encrypted: i=1; AL+hErGrUTM50nwGHM2ioXleT92EoSMcCEsHYSu8a35d5YC4sp94VXZu5MrW8/LlyD2IoqvDABztyE8rnq5wG1U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3QHm7hLr8mYo28cSHtshn/igmR630U/S6tw3nd3yAfB9CVI4q
-	MCtjWSNIA8W/wcjwZ3qtcVPMvH8XOLYOUqRCelnB7b2HVpjIVT8oE6Wf
-X-Gm-Gg: AZFdTZeHqxr6KkNHdZWAddpvfFZIYs5zgwxc75RYJZUbdLqVK/DLkQ1YciER/EfV4Yt
-	GwoUAAZIdzpQuSbPAgjblzY/Xurf0LUm14TvkD9YuSbvlnyzi6J7c7Xk3UX8up+5Jl87FgrvpzA
-	wxh0xfNCkPr/ub4Udp2DfGrYyc768j4giXVZf84f5y4xk0jJoAc4MmNNJSTDTLC335gxVXylYJy
-	Y0pnfTrUwhtfuFhhGA4H3hwcNjzCAQd7XEJGG6NtRM8LvUlztvsHHdW/uFBmekFU7p8EUORj+Ut
-	8OkAa/R6ISbUMwLtI1xnQLVmzngm07/e0u6utk0+QXvEwYEco8N1T1efyxOAWRiJi5u7Uh72k/S
-	sAPsnYYOaeCdoWv+EpnJZJ5grPzKWemWJEgtJVadm2RGb9BBkKEFTAy9rDlMjyHiQknRJ+o3xPS
-	QEBJPZtmNOhTVw6PjVWjSHOCSemX7r2R9a2v6XT47ApqD85YEbAp61w1ft9/9/6+pJsSKcBh8PA
-	nTmx2IT7xQ8FG863lAQD8L+aFNGuo9J/W4bbS5KjSS77U7YuZfhx0xlIQQBDd7riWzXDcEd+VCi
-	OFp67RkSgja9W1QOxL4DofBQ7O2vbfPFHr6dxgeakZnjBULjHlgdvCau1iwDfj4gDeT8AnSGqB3
-	/QGy0MA==
-X-Received: by 2002:a05:7301:f2e:b0:387:3d8a:d7f6 with SMTP id 5a478bee46e88-38742a0b7ebmr5627226eec.0.1796428323906;
-        Fri, 04 Dec 2026 15:52:03 -0800 (PST)
-Received: from flipper.lan (2403-580b-35b2-8--9d8.ip6.aussiebb.net. [2403:580b:35b2:8::9d8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm11499796eec.15.2026.12.04.15.51.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:52:03 -0800 (PST)
-From: Kel Modderman <kelvmod@gmail.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Kel Modderman <kelvmod@gmail.com>,
-	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] media: venus: Skip the IOVA reservation when the range is already reserved
-Date: Sat,  5 Dec 2026 09:51:39 +1000
-Message-ID: <20261204235141.1264368-3-kelvmod@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204235141.1264368-1-kelvmod@gmail.com>
-References: <20261204235141.1264368-1-kelvmod@gmail.com>
+        d=1e100.net; s=20260707; t=1796428329; x=1797033129;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
+        b=nMrK0wp6ne+Rgxd6ujwc2ancikUWndDIQP5SBE4kTLDDIuq1dJV5LgvFxWCU5dYiHR
+         5PG9LWGsXW+ciu8JoE05KTEohTfuS7P52hwQiNXn5dUsmtdHJtu5FJxm0TuAf4NKmUEL
+         CZr8N03ghB3DN/0Fd/yCdokbb1pDe7Vh8fLyphPUJNQx/KBDp3yA37o2Ni8UnzsO0MZo
+         hpvap7tgM1Z8Gd5nLv4t3Q/1m3Fwc9QUQVIzQDkW8Tk4JGZatho2Gn4YVHO1sYF44pDO
+         mLF5Nc1PwnHFW8QeWSymzV9NL7StLmUfW85XmA64C0hAd7qyxTCkPt2yWW6Ecuv190Pp
+         ujlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFv8FAj7KR1r2juP/kExTiAo7o30/YanCTVhHQmOuAj4DBGKxKjB9ZDgjmUxZC7pm4OM5GtsJbVBKxSfDY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtRhD/YyVF5Yhwjg4LJ18meCLeV6SX02UPipXgeWfhDgZcTzyJ
+	pEozVmbJ0R0YCBIUVZxvjX5yYZMqEcYjvsnTdCU5Zotim/02k+9oFLSRYJtdswtGDq5jfrsMERo
+	o1O9nqg==
+X-Gm-Gg: AZFdTZd+pOG4AUBhvv7w263bIQjyT8t4NHMCnl92bz1kJfNnWgfXuXoZytp9L9gHhnz
+	3mc/NlWFYA//YaQVNi9wrHQEgIHaZin3F7IMJzkz1bQUcEmpKy1Rbu6lJQHF/20Z7w/9+pTc3nT
+	s6ia0LbmG8/Qy+cPfk4SWdZY7k1SX/VAUBul56vg+EoKHIxgaE7SQIe1FlIBHWDuqowivUwCat4
+	qXCrbFAggtCNAKpbnKe4jjfP5j6O7GwRF+2k7PWAAIu2u2WaDlHb/oAcrPB4o4/3xk/ovGR6mTj
+	EssqVwx0VvIrE6hCwTv1kcas9J0WR2N0IYa0oNTn2Qg47ilzpCldatKgj25IXJclN2qPht0TLMw
+	sihKhE2YmQvVLZgu2p9VP4dnxocbvxDkBbnpMOhV9D14S7NfLlHXptYnK3kk/pEE3IiYYgfTIa9
+	F09xPQQdozcASEJrUGVRsU0+pq0R5aghCFjVuSkPzKpjrlKlFN0qBzZtVGCcYNIN6HRA88AYJk8
+	PPS/UxRdm0VDUWKJoeFaGNHA/lk/IG9STiG54EzBBC4XBKO4Am6+9fW4vFyO/uptBV5o4+C57zS
+	ojnimZxXUlC4HDAekaDYMINl9wMAY2LGDCunccMcFS6fqcR3c0qSis9CrguEI/3Y
+X-Received: by 2002:a17:90b:1a84:b0:3aa:6b5d:a00a with SMTP id 98e67ed59e1d1-3b5e069989bmr3270082a91.53.1796428328904;
+        Fri, 04 Dec 2026 15:52:08 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb05d3sm2434892b3a.38.2026.12.04.15.52.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 15:52:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,78 +88,98 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 15:52:05 -0800
+Message-Id: <DNCCOZQVWA7E.336UCT8YKTMM8@google.com>
+Subject: Re: [PATCH v2 2/2] PCI/DOE: Poll briefly for a response before
+ sleeping
+From: "David Matlack" <dmatlack@google.com>
+To: "Michal Clapinski" <mclapinski@google.com>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, <linux-pci@vger.kernel.org>
+Cc: "Lukas Wunner" <lukas@wunner.de>, <linux-kernel@vger.kernel.org>, "David
+ Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261103163101.1696520-1-mclapinski@google.com>
+ <20261103163101.1696520-3-mclapinski@google.com>
+In-Reply-To: <20261103163101.1696520-3-mclapinski@google.com>
 
-venus_reserve_iova_region() has the same problem as Iris: when the
-device tree already reserves IOVA 0 to 0x25800000 for the video codec
-with an "iommu-addresses" reserved-memory node, dma_iova_try_alloc()
-can't get the range and the probe fails with -ENOMEM.
+On Tue Nov 3, 2026 at 8:31 AM PST, Michal Clapinski wrote:
+> +static int pci_doe_wait(struct pci_doe_mb *doe_mb, unsigned int *delay_u=
+s)
+>  {
+> +	if (test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags))
+> +		return -EIO;
+> +
+> +	if (*delay_us <=3D PCI_DOE_POLL_SPIN_MAX_US &&
+> +	    !hrtimer_highres_enabled()) {
+> +		udelay(*delay_us);
+> +		*delay_us *=3D 2;
+> +		return 0;
+> +	}
+> +
+> +	if (*delay_us < jiffies_to_usecs(PCI_DOE_POLL_INTERVAL)) {
+> +		fsleep(*delay_us);
+> +		*delay_us *=3D 2;
+> +		return 0;
+> +	}
+> +
+>  	if (wait_event_timeout(doe_mb->wq,
+>  			       test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags),
+> -			       timeout))
+> +			       PCI_DOE_POLL_INTERVAL))
+>  		return -EIO;
+>  	return 0;
+>  }
 
-Skip the reservation when an IOMMU_RESV_RESERVED region already covers
-it, as for Iris.
+I think this could be simplified to a fixed busy-poll followed by the
+existing wait_event_timeout():
 
-Claude Code (Claude Opus 5.5) wrote this change and its changelog
-together with the Iris one. It is compile-tested only.
+ - Backing off exponentially doesn't buy much while we're spinning,
+   since the CPU time is spent either way, and it means a response can
+   sit unnoticed for longer. Instead, re-poll the DOE Status register
+   every couple of microseconds for a fixed budget (e.g. ~250 us), which
+   notices a response almost as soon as it's ready.
 
-Fixes: 953439251b59 ("media: venus: Fix iova allocation from restrict region")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kel Modderman <kelvmod@gmail.com>
----
- drivers/media/platform/qcom/venus/core.c | 26 ++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ - Do this unconditionally rather than only until high resolution
+   timers are enabled. That bounds the wasted CPU time to the same
+   budget per wait, behaves the same at boot and at runtime (including
+   with CONFIG_HIGH_RES_TIMERS=3Dn, where hrtimer_highres_enabled() is
+   always false), and avoids depending on hrtimer_highres_enabled(),
+   which as far as I can tell has no other users outside of kernel/time.
 
-diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index 7087af32060..07d216e8c05 100644
---- a/drivers/media/platform/qcom/venus/core.c
-+++ b/drivers/media/platform/qcom/venus/core.c
-@@ -7,6 +7,7 @@
- #include <linux/interconnect.h>
- #include <linux/io.h>
- #include <linux/ioctl.h>
-+#include <linux/iommu.h>
- #include <linux/delay.h>
- #include <linux/devcoredump.h>
- #include <linux/list.h>
-@@ -385,6 +386,26 @@ static void venus_unreserve_iova_region(struct device *dev, struct dma_iova_stat
- 		dma_iova_free(dev, &state[i]);
- }
- 
-+static bool venus_iova_region_reserved(struct device *dev, unsigned long start,
-+				       unsigned long size)
-+{
-+	struct iommu_resv_region *region;
-+	LIST_HEAD(resv_regions);
-+	bool reserved = false;
-+
-+	iommu_get_resv_regions(dev, &resv_regions);
-+	list_for_each_entry(region, &resv_regions, list) {
-+		if (region->type == IOMMU_RESV_RESERVED && region->start <= start &&
-+		    region->start + region->length >= start + size) {
-+			reserved = true;
-+			break;
-+		}
-+	}
-+	iommu_put_resv_regions(dev, &resv_regions);
-+
-+	return reserved;
-+}
-+
- static int venus_reserve_iova_region(struct device *dev, struct dma_iova_state **iova_state,
- 				     unsigned long start, unsigned long size)
- {
-@@ -398,6 +419,11 @@ static int venus_reserve_iova_region(struct device *dev, struct dma_iova_state *
- 	if (!state)
- 		return ret;
- 
-+	if (venus_iova_region_reserved(dev, start, size)) {
-+		*iova_state = state;
-+		return 0;
-+	}
-+
- 	end = start + size;
- 	rem = end - max(start, PAGE_SIZE);
- 	dev->bus_dma_limit = end - 1;
--- 
-2.55.0
+ - After the budget, fall back to the existing wait_event_timeout()
+   with PCI_DOE_POLL_INTERVAL. Operations that take longer than the
+   budget behave the same as they do today, so there's no regression
+   for slower devices, and this keeps the change small. A finer-grained
+   sleep between the two could always be added later if a device needs
+   it.
 
+Something like this (untested):
+
+	static int pci_doe_wait(struct pci_doe_mb *doe_mb, unsigned int *polls)
+	{
+		if (test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags))
+			return -EIO;
+
+		if ((*polls)++ < PCI_DOE_POLL_SPIN_COUNT) {
+			udelay(PCI_DOE_POLL_SPIN_US);
+			return 0;
+		}
+
+		if (wait_event_timeout(doe_mb->wq,
+				       test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags),
+				       PCI_DOE_POLL_INTERVAL))
+			return -EIO;
+		return 0;
+	}
+
+where callers start with polls =3D 0, so they don't need to know about a
+minimum delay.
+
+One thing to watch out for is that this does more config reads during
+the busy-poll. On devices where the DOE mailbox is handled by the same
+firmware that services config requests, polling too aggressively could
+slow down the response. Could you measure a couple of step sizes (e.g. 2
+us vs 5 us) on the B200 and see if it affects the response time?
