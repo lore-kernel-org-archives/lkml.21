@@ -1,75 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418155;
-	b=mPZIoNSu2sQzy+pN1LKM7zoz8HZyyPody8gz9r0w7rPvGS3ij7C11W+1WQDtAl31Xb0c
-	 0tqQ1s8CjBiO6ZkVg8PyKogiJuCB5SmacEDzCT0L0fRIpwUKXDMepu7ZDtNE17G1h2Tcu
-	 LY07VvmDec1mFLAh/fAgKfUpAMeX09OIhGauXQjrmWER8TpRZlFR+2RmkvPxMeAWNiOu8
-	 V1fIgFPtfKEhCzubipk6eYhUQMHEub2C0s6MM1bvoMsT8En85cxnHnDhAzZqv9rwLWozZ
-	 ECx9iqWoMddKnvAgsgwP7T/ODTYY1B6Gup4gXUcLTjD2DIGURDKdcsm3fq6NNGbTlZQ==
+	t=1796418164;
+	b=RHQQoWxIzDm+SLeNiBl5C1E8uVIro5pw3LewM9xJcsTRV20+ICdfPfP9bR2T4+p9e5D6
+	 6P0rPxgw/UkIjYZGKD7+qtBAZR4B1zYDjin5s/T1WkC8tm8H2AzTJNBY/Q8q7RQP03ubQ
+	 eKMO/rZf0f9PwZf1d61x7cxrqZ7v62c9fz3M/plcHC2OYoYEjKXM6vRK3ReYJKpC3vIUj
+	 MzYaQwNNTkqFX5PI9jUj43XYwKycBqFflnpw06vc6TRWRhKGQTUN9+9YQWL/De1eq0/vD
+	 5Azxn3CA4GR8+lV1d4QJc7M1NNjR0Jz5oNRseBm+MIRl8x8stQMnDWpYAHQfcDsC4HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418155;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=Ly+cKkb3TyhazIktmYVLFOGCXS5CC3fwdG/7Flaweoc=;
-	b=BTyJbSbIn/OQSqKj9KTbkOLLsuPlJ7y32jF/h9BPq7qBLJ6wlkEdhlyPRLCH2hjNb+fp
-	 zJxX63BB3Bwp5BehmB3M7wUvkxB/RF74mSlNriPYlR5lE4XltgzKuTJdX1RoJpe6yOkVf
-	 v04mmveMNJ59ocYEGnVeZ+5SJtR/Fic+Fuv22M+cPOvdQHQdaqpSCf3NtDhPU8jX2Oa21
-	 7SXw4ZurSsBd9Bc5PeFLZ9L42WYZLyL0Ns/BuOV3EuNEUQ3SY5bPdVUNZlBcs0/FCzjty
-	 UKVi+3jbWrEFBAuR1YqNXe7fmCEAF+njOVKrYAgEfmO7AkdgXY/ksrS9ZG6DCrRK96w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
+	b=LDxP5Z/SvyXyQq5CjEVRKaZVQO4DLecg+Gs8KW4KwZjSySUKzwFkPF+Ll2dqGodBvNZY
+	 +TmBaWSbDoKq+Pxu26IOQPfsMkHgeMaGP2G35YhaoSsJ95dH2ic9x1cA7FB5F1lc23Hom
+	 7oZVs/ahhmy/0iQ8MIsi6dYZEELqUNkpf5yDWf0A3vGm2XtSoi0MKA+EjPYfYPhTgRSw7
+	 84UgX5Eo8TZvp+ekSb93aG5fAOZv/HaLFYYKvlGN1YWOSfJtkAY/3tup2oSvy8qzRN14T
+	 Rl8NhWmsvFb6ytV6WjQKpdjgEcM1AtqxCx+eM4Sgx/Mj5rivi21I9Bmqr3MmaDmQTHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eidpQF+8;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s6fDZd3J;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F83606A338;
-	Fri,  4 Dec 2026 21:02:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F83606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40F2606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40F2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eidpQF+8;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s6fDZd3J
-Date: Fri, 04 Dec 2026 21:02:29 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796418152;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ly+cKkb3TyhazIktmYVLFOGCXS5CC3fwdG/7Flaweoc=;
-	b=eidpQF+8RBP4Jj0+RgQxQQu5M8iL1qz/lrIVK0bZSgfYsTL3AW6+SsVjxuZ/IDXKREMGHr
-	vagYHbCLyCzjvSY2cUZh39ap+Mgi3wXlzHSdS5FRPdstNjnMqqlDfG2Tn0WuvAmrYCtacH
-	LGL66TF2r8pJ54C4q76kGTTHhmgJGpdqmQ/yXz4aZW1S95NpJSmHGFrjwecW6OKYVZq1c8
-	RKGG8zrLwEM6nuJ0Q+hD5vO+b2u8oGqsXKq2k2Mgv318Zov/F0NYLAa6BsNpzJQDwDjx4t
-	c5jnhu7p9AVurVsw1RlhOekL1tsgvIEyDvL0NNWvi+ZqSvvWCoKRIIqYN2xMgw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796418152;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ly+cKkb3TyhazIktmYVLFOGCXS5CC3fwdG/7Flaweoc=;
-	b=s6fDZd3JnkbR1JDYZU5p8MyRaKq0XoRy0E7MKQ6q73CUlqCtoj9/EEnRW96b1CpwZyAYvG
-	Yo2unM8OUzG/Y6Ag==
-From: "tip-bot2 for Andrea Parri" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: irq/core] irq_work: Fix use-after-free of hard irq_work on PREEMPT_RT
-Cc: Andrea Parri <parri.andrea@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, stable@vger.kernel.org,
- x86@kernel.org, linux-kernel@vger.kernel.org, maz@kernel.org
-In-Reply-To: <20261130093516.5653-1-parri.andrea@gmail.com>
-References: <20261130093516.5653-1-parri.andrea@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso1280989f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:02:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796418162; x=1797022962; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
+        b=NxOFgkK+NEOBbUIwZLPxU8PzOxttAjsSJFay5B2Xt9YxOC6Sr1monwLEXn0yPhTMfC
+         cl1CZGSotgszUjWj4qDk9SdGfRrY5CD/vOTFvFPgqvq2kdCehY4t+5Vuvwz9aFAfY+w7
+         qPTGTOIWgkRMWGV6QtjePfJXzZtThOMAirR/T7F/c7uWy/Huv5J2yc8JT7yox6B5EXYu
+         xI3AyRBFgifzelZnJFFZmkLiCJxC3LFz/fGjV4xRak0X9VZY6ws+UMibPCBx5p8qSyKH
+         fiQHzoXo1DUNv3THfmJb2CdYofFCaD6VHo/VtmTPZ6UHHkU69jtdxy1+7Efi9NMPU+hK
+         dgGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796418162; x=1797022962;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
+        b=iuXYfk8xWfG3CKhboHXywW7YCs4vS+a18r6hUQa11wyuNq//iFHaShooz3DXdaL+nO
+         YPavfIPXCISXOcCmJkMBVDOVoJv9HooGi8jjIwbiJxJUttGYSP1CQHhQh/YrPMKRMQ5l
+         8xCab0x4/aAYGx7zCjyeKBCbvc/5tjMfnlPcMNdpiS+QhS75xRKc3tL6ifD2Dw/VExlw
+         zN9SJKFZ1B6lFFOQWICxWldobtSLWgfwra0Olf+8FFFLBjk3S1XUWaT6EhjfcNr/MojM
+         X2OH5MIWGh6Esykgd5sg47ISkCDT/HgSB3Mvf7EEfWjQ9u5MykW9jLNwKceBLh5uO7RE
+         50rQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfVOt4ZeQL/IiTdr7TorQsrxc33Cz85Cx4eae/g38og7trRTiqWd6iMRSTMNpdYrpn/woennDiF10vuIs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGH+tx77O9y89ajmpAIfUumPvbJan0uxqClt5NUqsoTUqXbfQqD
+	ST9Cf1AGXZbG57WfXMF/AUSe1CNqFDdPE4T7NYYNnka7e0BM5l6/ZYFw
+X-Gm-Gg: AZFdTZcuXBtYBrvxorznzdP5gDfWK2cwZ+9zYFi3t50m1L5KAC4XpEAQpBawXZlvFyF
+	RJsd5+Ko1W8qpmx2mmRLJH7QB4GujtT0zZSlp92fUc7f68L7H5ALxWQDIfyL5XeehUhdSXg52jK
+	uAVGCN+TUEAptuKWEWDzO2QBGkC/OH50ngWrlYkZYD+thigVmLpPJW9veY6tJJx5qor4kxe3phJ
+	0U59A04cSRrVRrKkXKwBe4yOPvFU18oqp5k/S9cqKNCm6rBITJO4wiunZ1gSyb80iJ8KbqL42V5
+	IWGDCQm0Nbyt05JJJ5irwUj+QgOwkJDsvi0vgJvNrBz2uNx6fHREXMX+kMAZ+YtetCxEEFKH8wa
+	ei/M2H7V2HUgoYAMo0N+tRx5PmCrUxbnIebTXj90bnZU0xHOVRCkiU0EunBPOR3jkCq79LVKgAb
+	eXxmb2nMx6geuTYnBljKAHDUwofk0DKzaeDTlXUNGhQkOEqqeVtCn4YXBrvZmzCyLl7dgNFvniS
+	dqA2fPcGKPDxEyaw4yJFSgFKIahXAA7UnE+0FlU4fagl2uwg83WJm+ilOKGbdJqNWcKWF6sUOv+
+	uFWxVzgZiACydPn/KEw821xdeUuL
+X-Received: by 2002:a5d:5f8a:0:b0:4a9:3fba:5eef with SMTP id ffacd0b85a97d-4d1e974df14mr6412927f8f.24.1796418161963;
+        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
+Received: from m2.. ([37.142.157.219])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm7225027f8f.0.2026.12.04.13.02.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Michael Zaidman <michael.zaidman@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
+	Germain Hebert <germain.hebert@ca.abb.com>,
+	Christina Quast <contact@christina-quast.de>,
+	Rio Liu <rio@r26.me>,
+	Bruno Giacomazzi <brunoceg1@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+Date: Fri,  4 Dec 2026 23:02:31 +0200
+Message-ID: <20261204210233.11284-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+References: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,79 +111,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179641814990.2082270.3926510512623732428.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the irq/core branch of tip:
+Hi Linus,
 
-Commit-ID:     f173884be701588ad63bc0fadef13fe9b1da1574
-Gitweb:        https://git.kernel.org/tip/f173884be701588ad63bc0fadef13fe9b1d=
-a1574
-Author:        Andrea Parri <parri.andrea@gmail.com>
-AuthorDate:    Mon, 30 Nov 2026 10:35:15 +01:00
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Fri, 04 Dec 2026 21:56:06 +01:00
+On Tue, Dec 01, 2026 at 10:12:25PM +0100, Linus Walleij wrote:
+> > Documentation/driver-api/pin-control.rst describes no such interface.
+>
+> I mean literally what I say, that you should implement it,
+> as opt-in, per-driver, in the pin control core. I could help, of
+> course.
 
-irq_work: Fix use-after-free of hard irq_work on PREEMPT_RT
+Thanks. I'll look into this as part of the MFD rework after this series
+is merged. Your help will be very welcome then.
 
-On PREEMPT_RT, when the architecture has an irq_work interrupt,
-irq_work_sync() on an IRQ_WORK_HARD_IRQ item spins until IRQ_WORK_BUSY
-clears and returns without waiting for an RCU grace period, so the
-caller can free the item right away.  irq_domain_remove_sim(), for
-example, frees the structure holding its hard item just after
-irq_work_sync().
+> > - Patch 3 adds the gpiochip without the four files. The gpiochip uses
+> >   the pin functions that the chip reports at probe.
+>
+> Fair enough.
+>
+> > - The four files move to a separate patch at the end of the series,
+> >   with an entry in Documentation/ABI/testing/. No other patch
+> >   depends on it.
+>
+> I would NACK that patch, so I recommend not sending it.
 
-irq_work_single() reads work->node.a_flags again after clearing
-IRQ_WORK_BUSY, in irq_work_is_hard(), to decide whether to call
-rcuwait_wake_up().  For a hard item that read can hit freed memory, and
-if the freed memory has IRQ_WORK_HARD_IRQ clear, rcuwait_wake_up() then
-dereferences work->irqwait as well:
+Understood. v5 will not include that patch. Patch 3 adds the gpiochip
+without the four files.
 
-  CPU 0 (hardirq)                     CPU 1
-  irq_work_single(work)
-    work->func(work)
-    atomic_cmpxchg()  // clear BUSY
-                                      irq_work_sync(work)
-                                        // spins until !BUSY
-                                      free work
-    irq_work_is_hard(work)  // use-after-free
+> You are advising the HID maintainers to merge a custom pin
+> control ABI that the pin control maintainer is opposed to?
 
-Test IRQ_WORK_HARD_IRQ in the flags that irq_work_single() read on
-entry instead.  The bit is set when the item is initialized and never
-changes afterwards, so the result is the same.  With an irq_work
-interrupt, irq_work_single() then no longer touches a hard item after
-clearing IRQ_WORK_BUSY.  The rcuwait_wake_up() path, which relies on
-the synchronize_rcu() in irq_work_sync(), is unchanged.
+No, that was not my intention. Sorry if my wording gave that impression.
 
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the test.
-
-Fixes: 09089db79859 ("irq_work: Also rcuwait for !IRQ_WORK_HARD_IRQ on PREEMP=
-T_RT")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261130093516.5653-1-parri.andrea@gmail.com
----
- kernel/irq_work.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/irq_work.c b/kernel/irq_work.c
-index 73eabcb..0969f62 100644
---- a/kernel/irq_work.c
-+++ b/kernel/irq_work.c
-@@ -227,7 +227,7 @@ void irq_work_single(void *arg)
- 	 */
- 	(void)atomic_cmpxchg(&work->node.a_flags, flags, flags & ~IRQ_WORK_BUSY);
-=20
--	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !irq_work_is_hard(work)) ||
-+	if ((IS_ENABLED(CONFIG_PREEMPT_RT) && !(flags & IRQ_WORK_HARD_IRQ)) ||
- 	    !arch_irq_work_has_interrupt())
- 		rcuwait_wake_up(&work->irqwait);
- }
+Thanks,
+Michael
