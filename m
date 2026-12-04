@@ -1,113 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356923;
-	b=LOLer0zNYgZokeWAEg/nKYA30Sg11MEtrisM7YR0UoBRVUL1OvIy6ikXr9CPJaGo2nSw
-	 AdeYHfdO/7dIAxG0u+olWfSYL/Q50v/6RZ2NJFiLoe8OEZQHpHqw045VrqaPNN4e0irrz
-	 lIjeHbR/2PPiQxxSPdLwnq4J5QtP470h3l7prRvTqTxOlgKzCvfWinVgOU8CbVCNHbTLC
-	 qizzAtQWeHTjIhg5L+wSsTG6N4Ld5PM/iCRjMBpNowMRwYgpv/OtA+OyVI55n1rCO0l1U
-	 12RC64eJzBF6xC0cl/RaY9JeHBaPVM2cci3xzCONUE+ea3iC9iCddUeqMdAU39qcFtQ==
+	t=1796356962;
+	b=t4shXY+rMgbugc+Hg+2RyB9orQ3/MtwEwCMyCXlGaoyWeIP6XJsb+bIQ/Gmjv/kz8IiR
+	 VTL1MaKntXreoEvVkvt9J+46Aor+T3qc6b9k3SL8pfXtlKKp8itEouOHtrGOXpE9zHNgS
+	 IVa7MDYI+NNfWlFe/64bHunCC1Q5Dzy3R/2Y0T5C3gU5c82Sh2NUX+IB4A06xTkRtIl3W
+	 pweYQDWuhN7t6XelfEEdzs4mFfhPlhRdjtHHLDoa0Up2SoEupg5c186tdgQ70D4batIMa
+	 CTi1FECTxTDvK/QfuSWVOhIXWDd2NDxEK1B92kJ2VR/dWmfh2x35Id+NLnwrB0D9vAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
-	b=gDbSdZouHk+x/a06S4mRcNlMyMf24rVsalJ2wSXPRcLxRVH6f/GXveO3u3RkQGy/kh1W
-	 rclUmA8+bfQnFiK8A5LfteMW0VUnv79UjJEhE19/7Pb4aLZHAuwjUDOunAlXRlQu28o60
-	 ucnhm8EXdYRo2zet3VJbX9fc1gPBCcja1mHiiNTQbKBBpf/6JA/ZT1KkR9+JDJRlwU6Q3
-	 4kpFc8NX/oZLBdrmzVmUxEljLVKctwE01nOb4OT0rPmplz1JvRPR+cSv904dg94mwcyPm
-	 NFv8dh1XROoL1poZYfwsLSOaJWrpL6vI9TjkLmeq+ZGgMx2TVlbG8HmxwLGQ+o8mXhA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NRUe+DfY+Kpzz+7G2G/ew7M5W2xS1PkeLlx2MJzUAvk=;
+	b=WYovvMDDB5SE+5HigtIdwVPgapVlMpNng7HNoTdvEGtKLHp6yrkfAYwbE5vrFKuNPdWs
+	 HvuWh4IKsr9Y1PCLUKyYTGb2pzCKJ7AeshuFAJLQfxIROS1ZTM9Z68O5bMGSWDPqP2BsR
+	 f0ammu7s0rvtOrQm+drInipud05WxNaB+ekXFYx2N+hmkRW31Pmf7llC5bh+DBhLUsTmn
+	 vszkQylDgJ0qndXx9NbyVbK2ffd03FOGq5A8M7ezWPdMqDz6lmmsAx9M8qiVPsd3a+KHt
+	 K9CEWEWPgvzXmuQHBecx51lPW8ni0QKILP/HRjQtnShFmP6Ln+IqinkHwUe8ncdmvhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0q5dp3bj;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcnPiqGP;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B54606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B54606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8442C606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8442C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0q5dp3bj
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so367461b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:02:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcnPiqGP
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so278661f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:02:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796356922; x=1796961722; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
-        b=0q5dp3bj7kFe60IqDIeRDNGon7prEL+XSEAc0fF2QHY/1rGmKCtWtySS8km+1JHJ71
-         HHuKWq2e/rHBFPfrEX4h8MaVscPrEtZXna8qzbFF5lCdjEo9kh2gGufE4mVzr+XWAW+1
-         VaOb1PyFDArFQD5bEJU0nUdEeZr+h887KkaCLiVyUs8sXIwIVMH15Ojid4SPjSvQOQk1
-         AYv2TokZGw7hrbjCTMYKrnBaGt3JX5tpB2MFCayxi6+JAY9BE/ABWx5pxUB2o4lCl6Ti
-         Fgco3E8YBVIK6OtqcMH/5Tq+HkAd085sNr+UZtNA3HfO6x/rJB7tWyOaI64c85cvJJWm
-         X1qg==
+        d=gmail.com; s=20260707; t=1796356961; x=1796961761; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NRUe+DfY+Kpzz+7G2G/ew7M5W2xS1PkeLlx2MJzUAvk=;
+        b=zcnPiqGP0mjQhAO+/HJ7KwEAOmJpVaGJmrxNTZ+ztdMnloMT0zlR3XZ/QbvN3A7PKS
+         6FyS2ytxjt6Wx6QSbRE3n4suyD5TM3VI94MY3rfRn0JFWSkSB+JERpbjSddBDtKARgT/
+         APE2Oacjrn2Wq3VUHq5Kx9iHBhoqlHQQZ2QAfl3qb3x/t+0KMN8OSVjRiPFFJ2IM0VhY
+         1/FIYDPz4y/CB+5JJOfLMjDsO99qHxAYHcseqvVbDyjw5k3WuLbEe8fkturOfKFGttOS
+         A8jEW7uxymmzx1X2NMhxVkITfOnmW3MZaVsdRg6RpZI8gPy605wWHGWjjSMSS6Ief4QX
+         2QFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356922; x=1796961722;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
-        b=iJ647KWSDlz/FblHMHQgkXgfzp6Y3Sc6MYwB3ZozOVFE6rFGSbZeHsHBccOr6zz55N
-         hXgY6vj10a/7O39mKxL392MpLo+LupgoBk6IT6CGouncPgzW5dFyu/lPGkiP7aym8K7a
-         6UdP7OeXd3EW3yBZuwwXCaOCHZU5XoTb0Adqru4/ucFK0CX5f7Vqywn0PeqbxAotSCAC
-         DkjHpxkLt/ajiqu3jFgaMr1erT2065IXEIc9btCYTpfCrTBGSocrevV8/ghT/HcNAK4L
-         Up06s6BbrJ3KUnyAO/ZDy7K1EQgbRLUm/1+QqmkjN5K3q1sYOh31wcRfVhmbL2N2ePPA
-         neJw==
-X-Forwarded-Encrypted: i=1; AL+hErEVUPJFayrJG4Davj/NuEFxbrUtqn0tAb12FrBKUyJce72BEk3bTMZQwdzifdALWh/MmuJQP0IHxAD/OtM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zvkczQOsCMEPjuth+GTiR5NUwHKS/IT8fbVDzWG8mmLkYo2r4
-	3hcLYXsJgalnTF3Q16of1t9piKSrp2k7qcuHILV5fEvygC3c4mhzQMsf
-X-Gm-Gg: AZFdTZdmtDgnWcLzxtpnuntSXw6rV6E4um6j7swiEwpszEjfvmYOzrQCB6N6cqaTdps
-	VtKjuVvXNp/VLXabbc1fzTxa6lFGQmqmJuyAWnqA3e/FcQqXAUniPpNWVkAo1zL7xGOs2Et1Azi
-	yTX2gelkP+ob4nyjOyVb72b8Y7kZ6t9SlacFk0V0iV89JXjraW3Ho1ScnuG3+8ORpvODIy+Yitk
-	GZK1H1bTkk3l+BP5do3iiESXMlLECQhkqaZxtx6q6qcnL2w8kVRic3DMu9Y/WvzuPPI5mwYtGQn
-	FLeDE+Uf4uZs93Z4gnS+zo9b4JOdtTGRL3dLhT8Fdw30dCsRP92B7SXZyY3P17V3lYscs1dXNLm
-	9CA8iVtw1hZaUvygqiq0v7yZpj6IAly7zb33pf3Gh23Q8rlKmIPuoWKidBUXNP88NXVFejs3mYe
-	pUYa9QQUmP/SUnAqZG52NA3DopnWlTS392zVV4C83am9sV36e/xkD+39eqBIdJKqw99Hkyy+kEh
-	cdjgs4RCuLB/sDbwR+accuBGlNbCzloEkAbcTFCbKGIQia5FrzL+O6pF9cmbljoRuZr52bNL5WT
-	ULGpMZd8kotx2MoOy5JgY2jRvjyXdAcQLJPKgLmUIu98xxJxk55bqbtUpry6+k33wgSBer9IwjY
-	cvWZkCFiuFDiSV/YPSEkJOTrH0nTAhlsU1w==
-X-Received: by 2002:a17:90b:2241:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3b5e067825dmr687212a91.34.1796356921571;
-        Thu, 03 Dec 2026 20:02:01 -0800 (PST)
-Received: from localhost ([153.61.198.244])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm6994057a91.14.2026.12.03.20.02.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 20:02:01 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 04:02:00 +0000
-Message-Id: <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Steven Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu"
- <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
- <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
- <mark.rutland@arm.com>, "Alexander Shishkin"
- <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
- "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
- <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
- <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
-In-Reply-To: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
-References: <20261202153739.57959-1-leon.hwang@linux.dev> <20261202153739.57959-2-leon.hwang@linux.dev> <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com> <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796356961; x=1796961761;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NRUe+DfY+Kpzz+7G2G/ew7M5W2xS1PkeLlx2MJzUAvk=;
+        b=aY/Ojc1eBTXebnN7dcNfvXL2r+9jB57MoNpup0om/WrPiV+ZRe/44W1zo8ZNjT56fS
+         4OtvpfUEOR8G5yLfIWdXuz7xLM89Ydau9UKLPamCe1iH8fciuNN0jWs/aCU9zctTdJcQ
+         QYU7XOXMdMM0nkc2VwL85dmOFP8eLAJth/fSKv1xx84lctL89oFq7JLyHSlzG1TUkOu2
+         h/2vXs82MoXbP+LekrjvX2tZk9yUM9+lrLFfF6ncQbInDmcGyTUW8kiqFnWPBbF/bp1o
+         y3PA+EnjOWrG7/NSE2VguOvZuaPMr2UqdJale64vv5rVsJoj6DHByv6QdQYIv+ducbBC
+         vFRw==
+X-Forwarded-Encrypted: i=1; AL+hErF1fcrx6O9LhItE3N98PxG1w63/rD4RAy8o+OsoXZ33xnJ4ch2apEvGrc4zJr6jNOU9gcJwt+/c8SOSW8E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rQTZOK8Ngqt8bV4XHFoSq1GUAkARjjAuKrm4Ammm17bm61J1F
+	Rz5dEVmL7XSIzD5GE7sNWIMNz6M1SYQ2fSkdh25dTFgFvgLe5jFHMiSB
+X-Gm-Gg: AZFdTZcIq6g9hOFL+Uwh3bzXg6iHo1xJH4SZm+j2U2MIkclfqIntmHJw/wFh1eqi3om
+	/xv87n4qvvAhc3HdLAHBvNHi4/DTr2ILDvZe7B1JQ4gx5KLvaG7nfAAIEvxVfmFj/lMpFc4DufB
+	JLrt2tZ5RX3CRrYXvTmiEEHpmZqfYYH/2BPz1k1UTglFQMnGKdpbMW9TZD7bIQ99+Cy2fRPWBW9
+	8k0Tfji4BW9xTnQkPJxW4oh1dMmM0Jw2UWVFkFSqpFCdYQsZ2YGDq+j2ndQCAXLP6W2oLANgENI
+	X9WAl37eS9nqE9/DFzAUEolpC5ogY9iGjjyrZmgiiAfx5tIYTO4xUlJtmb4AFzxWhxDp4CdgBqV
+	F92IWKcPxRvlP7qpFBVyiaUMUxIsLcNpX1gumY4mWVy2PWoYUwFVtft3oprAx/PPj1ItpgHHo3G
+	Nrs4tvT6HBlWgSWVsuIQXLoteV+2pta5ZGVTlVjL6X7vQaMkGeT77ZiuAUD+/9i1wCEt7ogyOg+
+	DEWfkxSaVHL9jr/Nrysc0HnVdCD3r3NVFvmLWATbCGdNseCv1jJVRIJevpll9JilX+45716OlCH
+	/bZUvyR9d6wlVcU9gfDCdQGbenFhUdSaf7LFjjFqT6LYUAq+Re9we58yyc9C5l9t1FaHWDawtiB
+	YFf96enylpiXDZg==
+X-Received: by 2002:a05:6000:240f:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4d1e2360259mr1436445f8f.2.1796356960727;
+        Thu, 03 Dec 2026 20:02:40 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm2943192f8f.47.2026.12.03.20.02.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 20:02:39 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] tracing/filters: Fix MATCH_END_ONLY on dynamic char arrays
+Date: Fri,  4 Dec 2026 04:02:38 +0000
+Message-ID: <20261204040238.5221-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,11 +97,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 10:20 PM Leon Hwang <leon.hwang@linux.dev> wrote:
-> Perf has no equivalent of netlink extack. I'd like to pass a 'const char
-> **errmsg' to the perf attach helper, so it can return a static error
-> msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
-> errmsg was set.
+regex_match_end() assumes the length counts a trailing NUL, which is
+wrong for a __dynamic_array() of char. On xfs_lookup,
+'name ~ "*.txt"' misses "foo.txt" and matches "a.txtz".
 
-It won't help.
+Replace it with regex_match_end_str(), which uses strnlen(), for all
+MATCH_END_ONLY filters and give that the regex_match_end() name.
+Rename regex_match_end_dynstr() to regex_match_end_dyn() to match.
+The char pointer path passes strlen() + 1, so it is unaffected.
+
+Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: David Carlier <devnexen@gmail.com>
+---
+Changes in v3:
+- Rename regex_match_end_str() to regex_match_end() and
+  regex_match_end_dynstr() to regex_match_end_dyn() (Steven)
+- v2: https://lore.kernel.org/linux-trace-kernel/20261203145822.591395-1-devnexen@gmail.com/
+
+Changes in v2:
+- Remove regex_match_end() and use regex_match_end_str() for all
+  MATCH_END_ONLY filters (Steven)
+- v1: https://lore.kernel.org/linux-trace-kernel/20261126215228.1205862-1-devnexen@gmail.com/
+
+ kernel/trace/trace_events_filter.c | 24 ++++--------------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
+
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index 42a57cb57ff9..c38477a4bc51 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1083,16 +1083,6 @@ static int regex_match_middle(char *str, struct regex *r, int len)
+ }
+ 
+ static int regex_match_end(char *str, struct regex *r, int len)
+-{
+-	int strlen = len - 1;
+-
+-	if (strlen >= r->len &&
+-	    memcmp(str + strlen - r->len, r->pattern, r->len) == 0)
+-		return 1;
+-	return 0;
+-}
+-
+-static int regex_match_end_str(char *str, struct regex *r, int len)
+ {
+ 	int slen;
+ 
+@@ -1106,7 +1096,7 @@ static int regex_match_end_str(char *str, struct regex *r, int len)
+ 	return 0;
+ }
+ 
+-static int regex_match_end_dynstr(char *str, struct regex *r, int len)
++static int regex_match_end_dyn(char *str, struct regex *r, int len)
+ {
+ 	int slen = strlen(str);
+ 
+@@ -2061,18 +2051,12 @@ static int parse_pred(const char *str, void *data,
+ 
+ 		if (field->filter_type == FILTER_COMM) {
+ 			pred->fn_num = FILTER_PRED_FN_COMM;
+-			if (pred->regex->match == regex_match_end)
+-				pred->regex->match = regex_match_end_str;
+-
+ 		} else if (field->filter_type == FILTER_STATIC_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRING;
+ 			pred->regex->field_len = field->size;
+-			if (pred->regex->match == regex_match_end) {
+-				if (!field->size)
+-					pred->regex->match = regex_match_end_dynstr;
+-				else
+-					pred->regex->match = regex_match_end_str;
+-			}
++			if (pred->regex->match == regex_match_end &&
++			    !field->size)
++				pred->regex->match = regex_match_end_dyn;
+ 
+ 		} else if (field->filter_type == FILTER_DYN_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRLOC;
+
+base-commit: 52cb4f95588e12edff0420886fe32d5e2f7f2649
+-- 
+2.55.0
+
