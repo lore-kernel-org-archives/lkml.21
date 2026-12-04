@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=42.62.85.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370583;
-	b=MPy7PSGRYwHyJvnEH7OAHYDK+3Sj7Q+bsOxNddOEY/YJ1t0jDOsletI1YiZ3BVu09aqv
-	 SN/3bCjfqb160HMyUS1ri/WaYyqB/Bg2uj7aqOIxc3l+6VezP4VA3muVGZ6ZU64nNEtdk
-	 9H0QWdNF2IAnYFLRU/qlXrj+4hsUd6ZoC3DCKWSG/MYrgzsqv808oJNmygjTilYMUoh59
-	 swO367TkAz3NAh2fnlSTgbqOICIK3Z4mulf1Q+bwH9a7lkWhF5Tn2myGM89eoyWCpXCmY
-	 2E1XZGM2RgP+9hIzZGxYrwkjOQLKw5Po682ch3+z+nR/Birs45hfwugpyaLPsYv7lBg==
+	t=1796370602;
+	b=2KXhuZgqNBb+wiPW0VodcGiCpGhBXGIbeeAovr4ffuH15VZvtecYQlydLBWo3h6j3oLQ
+	 8s5b6s8MH1s9HHzwmu3JtH9FD/sID01EqalsBnpFZOYB7yoqxTK1q56qC6/k8HTlkd0Lb
+	 kgZo9EqAtlPx3R/r4/gntt6E3r2krSLw3ez3KjqHP97uqPn4M0RwU86KPE6ntQyZ7Vv3w
+	 whaoiNC3+iHYrT3Awcv9gUfbMCPV+AbVzHT9cnon4VXtzchaxex1Z1PUnllhMAKNhZzTY
+	 9jltgb55TWL5KwPehmgravkCUJMxO3Sz/zWSste2HM3zh55RBhHQDUih/0hUpif5wSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370583;
-	h=DMARC-Filter:Received:Received:X-Lms-Return-Path:Content-Type:To:
-	 Date:X-Mailer:Content-Transfer-Encoding:CC:From:Subject:Message-ID:
-	 MIME-Version:X-Original-From:Received:X-Originating-IP:
-	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL:
-	 DKIM-Signature;
-	bh=UKP22uiopxBNjIQYIcCzpMv0mzM7yA2MhUN1xPWGh3U=;
-	b=iElOWLY8ja58mJIVfhqpCU5UHDX77ccTuZ63LVEYctu9YCQWq4OYXDnRbsx4sqa+2I5u
-	 cIC5zCvldoxTN1Lx+96c09aJ56RrqUFaik6Mmo/dGJjTgSUFZn9GY7WdFVgrxEguX5yg6
-	 vlxPHGsAg6r1h7oHdptu1msJ8WN2BPQk4Mmy6ZDe2JU5hYmdfrgJu8Sr0pYaL3PfR0t4n
-	 2GPbjggXHWGgcN7Q2kQvOLwHMrSXAdJICtdp8/fC27nkXvmbyHB5yMuhGVLlvcp76gmIX
-	 X7Tk4gCKgeavUDhNB2RSJRHoLxzr7zf6vgWtwKH7FPDACkNG1x8hKoFXZ5KvSeJ0dHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370602;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=MWaSOh/sCiAY40JdPTk90GkDHYPLtNdn+ary0OUsPPk=;
+	b=PaLpwWSrpBxg4KJKNeXkN1HZ/w7xZsJ7VpH5NO1aui2Su2678DcnINxLeRrradH8z/HJ
+	 SfIK+aaCDbqVSg5N4fVFIG7ZS6qqJsvNIdHqQdTi+X3fgEGmJc3uAfGsutNBWThrr/NWm
+	 9S4/YnTZCoGnJa5Lv2ETUi8IYrNIdmKlCZ/Db6q8qAJJtnBllx1BxB5snJC1UrBueVwCB
+	 R0wQwuYgaGzT7F9RykNjyqmCs618u3zI+7WeC1G/C+05m6GKQVvqtf4w+kKZwkjw25+XM
+	 IHu72TWw9mOogbOuycDF/B7cl9GQEf3U7W298hADJInLuq6SdEgH60/9qrpqpv38cmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=d-robotics.cc;
-	spf=pass smtp.mailfrom=d-robotics.cc;
-	dkim=pass header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=eNoDQ+LB;
-	arc=none smtp.remote-ip=42.62.85.75
-Received: from spam01.horizon.auto (spam01.horizon.auto [42.62.85.75])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DkLceXn9;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91823606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:49:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91823606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=d-robotics.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-robotics.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB21606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB21606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=d-robotics.cc header.i=@d-robotics.cc header.a=rsa-sha256 header.s=d-robotics header.b=eNoDQ+LB
-Received: from spam01.horizon.auto (exchange003.hobot.cc [10.69.1.10])
-	by spam01.horizon.auto with ESMTPS id 6B47nKV7016735
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NO);
-	Fri, 4 Dec 2026 15:49:20 +0800 (+08)
-	(envelope-from tao.lan@d-robotics.cc)
-Received: from localhost (10.9.0.252) by exchange003.hobot.cc (10.69.1.10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_RSA_WITH_AES_128_CBC_SHA256) id 15.1.2308.27; Fri, 4 Dec 2026
- 15:49:20 +0800
-X-Lms-Return-Path: <lba+26b12707e+dd8985+lists.infradead.org+tao.lan@d-robotics.cc>
-Content-Type: text/plain; charset="UTF-8"
-To: <miquel.raynal@bootlin.com>, <linux-mtd@lists.infradead.org>
-Date: Fri, 4 Dec 2026 15:48:39 +0800
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 7bit
-CC: <richard@nod.at>, <vigneshr@ti.com>, <broonie@kernel.org>,
-        <linux-spi@vger.kernel.org>, <vikrantyadav4802@gmail.com>,
-        <linux-kernel@vger.kernel.org>
-From: =?utf-8?q?=E5=85=B0=E6=B6=9B?= <tao.lan@d-robotics.cc>
-Subject: [PATCH] mtd: spinand: Avoid encoding the plane select bit twice
-Message-ID: <20261204074839.3822300-1-tao.lan@d-robotics.cc>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DkLceXn9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MW
+	aSOh/sCiAY40JdPTk90GkDHYPLtNdn+ary0OUsPPk=; b=DkLceXn9pMJboXKGw+
+	CUIcQXNIV30f9gPScKt/cmRg0S13cdxN4Ve7enhp6dVkkB/ArJ8Di/zVsPLbTaMd
+	y2QFP8IEuJByNmRPYLqRftqpMYf/NNP+C/+kE46hOuhrkqnU1ZHTCjpzKPl+IPj6
+	2eMkNsuMxkfUt9epvVi6xuLKM=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHQ4GUcBJrYj1wJw--.8797S3;
+	Fri, 04 Dec 2026 15:49:42 +0800 (CST)
+From: Xuewen Wang <wangxuewen_ky@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Xuewen Wang <wangxuewen@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v7 01/31] ntfs: preserve synchronous buffered read errors
+Date: Fri,  4 Dec 2026 15:48:54 +0800
+Message-Id: <20261204074924.3927421-2-wangxuewen_ky@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,86 +66,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Original-From: tao.lan@d-robotics.cc
-Received: from server-P1GENOA-D12-ATX.. ([58.250.251.58]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 15:49:17 +0800
-X-ClientProxiedBy: exchange001.hobot.cc (10.9.15.110) To exchange003.hobot.cc
- (10.69.1.10)
-X-DKIM-Results: exchange003.hobot.cc; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam01.horizon.auto 6B47nKV7016735
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-robotics.cc;
-	s=d-robotics; t=1796370569;
-	bh=UKP22uiopxBNjIQYIcCzpMv0mzM7yA2MhUN1xPWGh3U=;
-	h=To:Date:CC:From:Subject;
-	b=eNoDQ+LB4fUnocHI8kSkgKjecSwb1WPTAZzebXSLsoO6Q98KLq2g9V0Y/lt4sBBYl
-	 aTnuZJAnbjil4pIjq1stmMJw7SB6RZ/DKLsOgS3CpHiHPhDn4iyZ/83m2Q+bPm3wcj
-	 jWJtnwEQNze7wsXY3ZYsHLAttxg4JnzGqM89d24/6G4dJhY0rBw5Nl1sWrzuV12CuH
-	 eCgnrTsSqmPQt+YBlVNhsg1bgnIzofDQ3NAx/ZP1+OolzR27FDm1xQ/jUkleDzfXqV
-	 1oWYeayEKnCrun/BTw4hOLv3DrJ7WbcE0ubnd5TR/C3a/cpjGA+JQPF5JFvEN1Y8BR
-	 MjLya7a/RTRww==
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHQ4GUcBJrYj1wJw--.8797S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18Cr1kWryDGw4kAw4UCFg_yoW8ZFy5pF
+	Z8Cas8Ka1xGr47uFn3tFZ8A3WS9ry8JayUXFW09w1ak3WYy3s0gas5K3WYyF1rKa4UGw1r
+	Wr4rtrWqgF15AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zZjgJJUUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzhagiWsScJYeRQAA31
 
-From: "tao.lan" <tao.lan@d-robotics.cc>
+From: Xuewen Wang <wangxuewen@kylinos.cn>
 
-spinand_create_dirmap() already encodes the plane in each descriptor's
-base offset. For devices with an explicit plane-select flag, the cache
-read or write path also encodes it in the column passed to spi-mem.
-The dirmap fallback adds the base and the column, so plane 1 on a device
-with 4 KiB pages starts at column 0x4000 instead of 0x2000.
+iomap_read_folio() discards errors from the mapping callback. Returning
+success from ntfs_read_folio() then makes the page-cache reader report EIO
+instead of the original allocation or metadata lookup error.
 
-On an FPGA platform with an MX35UF4G24AD, programming odd eraseblocks
-completed without an error, but the blocks read back as erased. On the
-vendor kernel, removing the extra encoding stopped the whole-block
-write loss. The tested device sets SPINAND_HAS_PROG_PLANE_SELECT_BIT
-but not SPINAND_HAS_READ_PLANE_SELECT_BIT, so the read-side change was
-not tested on hardware.
+Capture a negative mapping result through the iomap iterator's private
+pointer and return it from read_folio. Keep asynchronous completion and
+partial-read handling unchanged.
 
-Keep the plane encoding in the dirmap descriptor only. Pass a column
-relative to that descriptor to both dirmap helpers, as required by the
-spi-mem API.
-
-Fixes: ca229bdbef29 ("mtd: spinand: Add support for setting plane select bits")
-Cc: stable@vger.kernel.org
-Signed-off-by: "tao.lan" <tao.lan@d-robotics.cc>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 ---
+Changes in v7:
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
-Notes:
-    OpenAI Codex helped adapt the existing fix for upstream, draft the
-    commit message, and run local build checks. No new hardware tests were run.
+ fs/ntfs/aops.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-    The Airoha-only proposal (Message-ID:
-    20261130162743.12168-1-vikrantyadav4802@gmail.com) addresses a controller
-    that interprets offs as a buffer offset. This patch keeps offs relative
-    at the common SPI NAND callsites without changing the spi-mem fallback.
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d0d1a8402bc4..d02d8dde833e 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -49,6 +49,18 @@ static const struct iomap_read_ops ntfs_iomap_bio_read_ops = {
+ 	.submit_read		= ntfs_iomap_bio_submit_read,
+ };
+ 
++static int ntfs_read_folio_iomap_next(const struct iomap_iter *iter,
++				      struct iomap *iomap, struct iomap *srcmap)
++{
++	int *error = iter->private;
++	int ret;
++
++	ret = ntfs_read_iomap_next(iter, iomap, srcmap);
++	if (ret < 0)
++		*error = ret;
++	return ret;
++}
++
+ /*
+  * ntfs_read_folio - Read data for a folio from the device
+  * @file:	open file to which the folio @folio belongs or NULL
+@@ -73,6 +85,7 @@ static int ntfs_read_folio(struct file *file, struct folio *folio)
+ 		.cur_folio = folio,
+ 		.ops = &ntfs_iomap_bio_read_ops,
+ 	};
++	int err = 0;
+ 
+ 	/*
+ 	 * Only $DATA attributes can be encrypted and only unnamed $DATA
+@@ -104,8 +117,9 @@ static int ntfs_read_folio(struct file *file, struct folio *folio)
+ 			return ntfs_read_compressed_block(folio);
+ 	}
+ 
+-	iomap_read_folio(ntfs_read_iomap_next, &ctx, NULL);
+-	return 0;
++	/* iomap_read_folio() otherwise discards synchronous mapping errors. */
++	iomap_read_folio(ntfs_read_folio_iomap_next, &ctx, &err);
++	return err;
+ }
+ 
+ /*
+-- 
+2.51.0
 
- drivers/mtd/nand/spi/core.c | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index e88374529..176fd8bcf 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -531,9 +531,6 @@ static int spinand_read_from_cache_op(struct spinand_device *spinand,
- 	else
- 		rdesc->info.op_tmpl->data.ecc = false;
-
--	if (spinand->flags & SPINAND_HAS_READ_PLANE_SELECT_BIT)
--		column |= req->pos.plane << fls(nanddev_page_size(nand));
--
- 	while (nbytes) {
- 		ret = spi_mem_dirmap_read(rdesc, column, nbytes, buf);
- 		if (ret < 0)
-@@ -625,9 +622,6 @@ static int spinand_write_to_cache_op(struct spinand_device *spinand,
- 	else
- 		wdesc->info.op_tmpl->data.ecc = false;
-
--	if (spinand->flags & SPINAND_HAS_PROG_PLANE_SELECT_BIT)
--		column |= req->pos.plane << fls(nanddev_page_size(nand));
--
- 	while (nbytes) {
- 		ret = spi_mem_dirmap_write(wdesc, column, nbytes, buf);
- 		if (ret < 0)
-
-base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
---
-2.43.0
