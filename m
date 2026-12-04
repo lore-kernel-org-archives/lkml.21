@@ -1,77 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402177;
-	b=BlTy8G48yJU/YWoaAPyPzsC5+GqTId+aXOPxPGZvCWxTm9Ef+3zUHRuxTtm/7GiZT9uq
-	 nXSSuMMMWP92JKbQCUCCiKTFbLAyaarAdckWnINsj4xjh2RyYy8F2YUejkfFs02XzLOyv
-	 dZzYPkszmC9RpcVBMF3g0IDqdTV37ZkM6rRR2cc3O0k7t64kOhVi/xq978nefGH7ENMnQ
-	 a4Q8W11xR33Ku78VgVbvFGCcvvcyG0Yjm/Vvx/VJHjchatLPJBtCVE8kHnM7LRRlOHw9C
-	 xB+T2iqRNBpjf4mtatntRUnDOvzTASWHxe8NISj6VzRXHzrSS82GOkrqqFs3IXuRKxA==
+	t=1796402187;
+	b=m8UEzMS8ge9eo+nPLI6SX3cJyVpvgRX2JYcrDIDxux4z1K/OJodS97xEBNN3z7EHF36L
+	 Msx2ED/JWIslQl4mDc6tbmfrJtPWLbunIvEl31czFh2ALq4InXl77rGXWiEHCkbfXPeRy
+	 FHdcHiNme3snEvjaiWhEJl4lJQpFbAiGfUxiQ99l060zQRKjXiFVPzTpJBxCSUh202AK4
+	 RJVuevpTwJKRer3cXMl+COESf7EM46kfiUXL/7mZq1pH5ELo19Gh6sQI2G8yc9bkm6u3Z
+	 P1J6xsSShaiiqtpCpL6LjKefm+LhLS3z/1v6cxGVEmQmcZwuG02oARAfazhhebrz7wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402177;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=NmEn7mZ4hvEWHqj0O9/ljBnPGm/cTEhrk2APAZJjOYU=;
-	b=ihA4lm2HUChhnZRgH2/yMZVE61KLDnLa6Cg7SHUHoNvxe+BWY6RYR8q8uWhtFA2Dlllg
-	 wrGjcQGRBcSvuwBAahPcawc/yO5wJBq3Y4jk8ubVNoPcqjj6JoIoS/hywuMlLkL+apHez
-	 P8EYL2VoI75MYiDIKFZ59Qh+Rrz3DJZMq/eVdP76RxwB2WS9GEHTuR69YBN733oa3pc3+
-	 tsNSNcMJiTDTKAMccNG5EDKi28CFBMayIY76v8YWcYQbZXrsIcB91StdKp4siVUv1drdN
-	 Y38Pyj+SpImP5aDBPbkjwYRxDkZDx4balComael7i2ha0OY8pxnoR+MaQoWYMpr+WVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402187;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pyb9GkQIWzQCUnpfJa2DRLjbakQGJJ05wdPqP+d8Gg8=;
+	b=abTel1JbsmzRB1afUW+Zy74zCi29p9N6w4XQQALz+gadkoI+8EaPJ1zIpSotj5GoNRq4
+	 xRtLiuDHH19JtsUQv383JLmgoZdXXf4jo3qGqA1daQ7NQyBg90lGYxdQEtNaPXAJmwHPx
+	 HpKfB1Iabm7d4Ts9TWDdYTJbgplOv66hi4bqVDwROZ+ZR73w3ludHTeX9dFH9H7teDKzg
+	 a91ZwAoRQmYbdJezgrVITPZZ6LAkyQAWhKzmrAcEizPfXxBZYUvFXQFb+wN8wG1TGLUBn
+	 L3C8XkrgFcAoF4OQjvTupOAMKML/W3Q7GK3snGNMz2K7pUBJXStt3+zc6qwYUIVpYpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELtLYBtV;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hcBpYMSG;
+	arc=none smtp.remote-ip=95.215.58.105
+Received: from mta1.migadu.com (out-105.mta1.migadu.com [95.215.58.105])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAEFE606A32C;
-	Fri,  4 Dec 2026 16:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAEFE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC12606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC12606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELtLYBtV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796402177; x=1827938177;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=NmEn7mZ4hvEWHqj0O9/ljBnPGm/cTEhrk2APAZJjOYU=;
-  b=ELtLYBtVrhEB7883wByh0tArmiGioweCtvxLDB4pWp2YaO5IYvKG+xvT
-   LdiXghPXdEuK7mf+fsgKsMN36FpDb+J7BGN6sD8/rDbScbacEkBOqK7Sm
-   RTtBT+P/11p4j+63QfYW3iRFjhYMR7ppJAttsYV2vNE/XKi7ydXMAdtUs
-   tMZ8UJpNuz6mrPDwgO565CKIfEbM/55yivrzhkjbKBZrj+zG9jrN4kHyN
-   uMsgbjx/OvWFWp8A0DpTz6yqrcgCUgp5YuE+J8SCU48bMSeDnYlmIFxTP
-   TfqQim0M0nMG/icSLWvOTGpuc1a8gA3Z3RpywtrGcBwYJcLmqLM56J+xM
-   g==;
-X-CSE-ConnectionGUID: 1cLpI3liTUWvinYL/ucyPA==
-X-CSE-MsgGUID: qLwnATkHQ0SVm7/yZyy3Eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5492288"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5492288"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:36:16 -0800
-X-CSE-ConnectionGUID: i3O9w4+BSLWqU59xUqutFQ==
-X-CSE-MsgGUID: XXEXORK4S52H8PQ/0zDYDw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13985118"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:36:13 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 18:36:10 +0200 (EET)
-To: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
-cc: andi.shyti@kernel.org, Hans de Goede <hansg@kernel.org>, 
-    baocheng.su@siemens.com, tobias.schaffner@siemens.com, 
-    LKML <linux-kernel@vger.kernel.org>, linux-i2c@vger.kernel.org, 
-    platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] platform/x86/siemens: simatic-ipc: add fan
- monitoring support for BX-59A
-In-Reply-To: <20261116142351.1228943-3-benedikt.niedermayr@siemens.com>
-Message-ID: <66037d75-4f83-95fb-af9f-aa10b00398c2@linux.intel.com>
-References: <20261116142351.1228943-1-benedikt.niedermayr@siemens.com> <20261116142351.1228943-3-benedikt.niedermayr@siemens.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hcBpYMSG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wVGiZc2BbWO+FNrqePFcxsmP0s6X4u6DnESlyw1xNNs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796402184; v=1; x=1797006984;
+ b=hcBpYMSGrGmYN6pFvaJxFkxVcuqgmSJRT+B35PBOnJVMTYGeBG2BnnkN4wDKuT69tcdeh+k2
+ KojxdTEItQi0C1Agw226likO9cyzp/+dQLCaRYGm701IKwu3tm3mazQcPK3g1EGyr+vbLBge+Rq
+ +94juKCfprdaye7hJMc5mMBs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a4dbaa9ac8ed91ec;
+	Fri, 04 Dec 2026 16:36:24 +0000
+X-Mizu-Trace-ID: a4dbaa9ac8ed91ec
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 08:36:19 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Hui Zhu <hui.zhu@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Chris Down <chris@chrisdown.name>, 
+	zhangjiao2@cmss.chinamobile.com, Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, Hui Zhu <zhuhui@kylinos.cn>, 
+	stable@vger.kernel.org, Song Hu <husong@kylinos.cn>
+Subject: Re: [PATCH v2 2/2] mm: memcg: fix memory.high throttle lost to u64
+ overflow
+Message-ID: <axLr7FjjNvqOT1XB@linux.dev>
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
+ <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,97 +69,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-264666775-1796402170=:1171"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <32198723709067dfefc0d7048e03586a25714453.1796367145.git.zhuhui@kylinos.cn>
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Fri, Dec 04, 2026 at 03:18:20PM +0800, Hui Zhu wrote:
+> From: Hui Zhu <zhuhui@kylinos.cn>
+> 
+> calculate_high_delay() squares max_overage and scales it by HZ in u64.
+> max_overage is the ratio ((usage - high) << 20) / high, and memory.high has
+> no lower bound, so the product wraps once a cgroup is about 130x over its
+> limit (at HZ=1000). The wrapped value is arbitrary and can be exactly zero:
+> with memory.high set to one page and usage at 2049 pages, max_overage is
+> 2^31, the product wraps to zero and the penalty comes out 0 jiffies instead
+> of the 2 seconds the formula calls for. The caller then takes its
+> "penalty_jiffies <= HZ / 100" exit, skipping both the throttle and the
+> reclaim retry loop.
+> 
+> Use check_mul_overflow() for the two multiplications and return
+> MEMCG_MAX_HIGH_DELAY_JIFFIES when either of them wraps. An overflow means
+> the exact product is at least 2^64, so the delay is past its cap even when
+> nr_pages is a single page, and the caller clamps to the same value anyway.
+> 
+> Song Hu reported this and proposed check_mul_overflow(). Zhang Jiao posted
+> an earlier fix using an overage cap; per Johannes Weiner's review this
+> version uses check_mul_overflow() instead.
+> 
+> Fixes: 0e4b01df8659 ("mm, memcg: throttle allocators when failing reclaim over memory.high")
+> Link: https://lore.kernel.org/all/20260818012115.65838-1-husong@kylinos.cn/
+> Link: https://lore.kernel.org/all/20261029073857.974-1-zhangjiao2@cmss.chinamobile.com/
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Song Hu <husong@kylinos.cn>
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 
---8323328-264666775-1796402170=:1171
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Mon, 16 Nov 2026, Benedikt Niedermayr wrote:
-
-> Some fans on the BX59-A are connected to the ADT7475 fan controller
-> which is connected to the NCT6126D Super I/O chip's SMBus interface
-> (supported by the i2c-nct6126 driver).
->=20
-> Other fans on the BX59-A are connected to the NCT6126Ds hwmon interface
-> which is controlled by the nct6775 driver.
->=20
-> This patch enables the required drivers.
->=20
-> Signed-off-by: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
-> ---
->  drivers/platform/x86/siemens/simatic-ipc.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
->=20
-> diff --git a/drivers/platform/x86/siemens/simatic-ipc.c b/drivers/platfor=
-m/x86/siemens/simatic-ipc.c
-> index 4a4509fc9263..8f99032897dd 100644
-> --- a/drivers/platform/x86/siemens/simatic-ipc.c
-> +++ b/drivers/platform/x86/siemens/simatic-ipc.c
-> @@ -33,7 +33,7 @@ static const struct dmi_system_id simatic_ipc_whitelist=
-[] =3D {
-> =20
->  static struct simatic_ipc_platform platform_data;
-> =20
-> -#define SIMATIC_IPC_MAX_EXTRA_MODULES 2
-> +#define SIMATIC_IPC_MAX_EXTRA_MODULES 5
-> =20
->  static struct {
->  =09u32 station_id;
-> @@ -53,10 +53,10 @@ static struct {
->  =09=09{ "emc1403", NULL }},
->  =09{SIMATIC_IPC_IPC227G,
->  =09=09SIMATIC_IPC_DEVICE_227G, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_227G,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPC277G,
->  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_227G,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPC277E,
->  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_227E, SIMATIC_IPC_DEVI=
-CE_227E,
->  =09=09{ "emc1403", NULL }},
-> @@ -71,19 +71,19 @@ static struct {
->  =09=09{ "emc1403", NULL }},
->  =09{SIMATIC_IPC_IPCBX_39A,
->  =09=09SIMATIC_IPC_DEVICE_227G, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_BX_39A,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPCPX_39A,
->  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_BX_39A,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPCBX_21A,
->  =09=09SIMATIC_IPC_DEVICE_BX_21A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_21A,
->  =09=09{ "emc1403", NULL }},
->  =09{SIMATIC_IPC_IPCBX_56A,
->  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_59A,
-> -=09=09{ "emc1403", "w83627hf_wdt" }},
-> +=09=09{ "emc1403", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPCBX_59A,
->  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_59A,
-> -=09=09{ "emc1403", "w83627hf_wdt" }},
-> +=09=09{ "i2c-nct6126", "nct6775", "adt7475", "emc1403", "w83627hf_wdt"  =
-}},
->  };
-> =20
->  static int register_platform_devices(u32 station_id)
->=20
-
-Acked-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
-
---=20
- i.
-
---8323328-264666775-1796402170=:1171--
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
