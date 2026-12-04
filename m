@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401367;
-	b=45CrrxusUxZ2XxOfOYy07ZPjTrQZapTZCeb/GVF3M8zUkh/1MCgCdYEi1AkyXCxzztBr
-	 IGSEDV4w4tf8gTeTZ6QJKHpIbhK0SWfGyrzQRp3rzSDcUPxUBJoXkRMvQy6iau0kv0CTb
-	 SoZ47pqGvovbbgWnRgSqAaY3Bv2YcOtznEWf4ZmruTVWpbt9s6s2uchKSII6T+MSEflvZ
-	 FE4Dg2jr+/UhCvhAT3VA2MIm23MoXf49WsWKkw8x7Or5b6Nhs0s340gCdPhq1D4lLnoBd
-	 KiXZDBx/gZIze0JJh4LZ1844lqH/YoxjP4B2bYTYd9nulwsqqLtEJUYqpjTOok0Ktuw==
+	t=1796401360;
+	b=Me3wRi57vyC63rSREZunH4UZzLvxeF5djs1vLrg4UcFdaf+m/wkvpsR5TyWFPKM4lM3N
+	 1RDvfll6/e6ctfaZ9FmvhdULkOT2cwTCyHgAue2zRAMdBmUHRcHpd3KJ8lCdPuAn74OXv
+	 W4ZPckljEr/KgKTzyQoFVyORpZ9X1AF+qXYbYErw1p52HgX7raD9IP/YGXW1bzaL7ew6i
+	 qLM74n9FghORtO94H6Y8SkG6mL5bMfeW9oY5cwo9MKURr/rHZb21t5Pds/tJAHlX1MrPv
+	 YYoafNDZRP70+fCizYs/bXByPzh6xFLR/R6AeqqzQxWvhXsiDBOWsvbvFisw2X/MG8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401367;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X1Hzhs8fYb1fQ1oUlgenfJRROOf7RMffeqTjveqBOaI=;
-	b=CoUY08b+yvdn/GF7mTagtLJ+Ls4UqXNshqle4nKWmQJUJvvxufyCnjGGVkj+Kls56Oiy
-	 NzJDN6UxkPfEsOcyzY5Ak59myscEcxlG6UK4zihgbL3tr12569MPK/9Dqd3JA/pIMAKcB
-	 CidIujCRyvGH90gMk54oAH22m5c9seH4DWLEV0U/MSZ86X1Oo0G+yv1pFYTcugLeAE/FR
-	 bTKBTPpoyK7/5pJT6eUSxcN/Hh6i3+42cDb9iK9WNe0lMTAcsMgk9J9+O33ZCI0K+tSK/
-	 eyBWwlz43HSTFmOP9EmWOJXjvMG/6kov+rIjI1EYtdL39ZgVukingpeq70vvKgkllvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401360;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yt9EGTC3rXrf0Li4PSlAXSnALq6SxwOWUGCi0f3jbGA=;
+	b=fu4bs/sf2RYJDKetX8MYLy+0QxtqFf8n0aOq5koUt9vPLxwNInXnuIyIOf4f06SErSgF
+	 pm8soW95oap6PMpdGy+KfYGIn12hDAr2vZqNAf8M3tNMcFyMQFQDbBkfQr131mJjDehsq
+	 dsPb27s1/naQWnT3dYe0Xkc+7epb1z7ZbkdbU+cbKVnpsRPPglfTBEXCwKQliXE3gpFP3
+	 Nfm9jnmF/VV9ECHmj+tfQlcsKVI0FQAkCaO0hXq/ovknpAiHP1fTyPCnUpBOBSeo5PPH9
+	 7SQcG6em0e/xBPNF99oEXbgGcb8zwEEjUBY7v9TZfi1chYu9MXxIc/Q7hVxixbvwA1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9wN9+3R;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC50606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC50606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9wN9+3R
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso1370950eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:22:47 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C75EE606A335;
+	Fri,  4 Dec 2026 16:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75EE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401366; x=1797006166; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X1Hzhs8fYb1fQ1oUlgenfJRROOf7RMffeqTjveqBOaI=;
-        b=q9wN9+3RnoRD/lFfjbjApjLGSiNZvLNgfe5QcCIt5V3YbvJJFx1AtlvHnr4AkZrluE
-         914QEYz0bSAA6+bw6ay1o20Sh/OEmhlqfZ8RALIrAmUuXTuONnHDAgsZRzcJm5jUxAIA
-         utuGGQn8BEZcpzDZIPMwZABIRyIHKYSmxJ5G7Scir1AkhYRiv1tfWJPJeXfnaruz3dxx
-         Uqkc8dcO42OZaDqME+QkP47N0K9vYGApeEyWAt700X4ANVrh6YA1VmqMMxQdLg8NiZop
-         i4d9hO9rnEhUhMhpCD3x0FjNzFF0GJeLymCMfZQ9vyyAIDrq+YhSKLY+/NnUuOVIeQx6
-         tLnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401366; x=1797006166;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X1Hzhs8fYb1fQ1oUlgenfJRROOf7RMffeqTjveqBOaI=;
-        b=JxgpP+oa9lJFoxHSOz9L2b1+X+MBzo95ohwXHIROdCHbkj0tvMGY2JADVhgsZasiNo
-         lX77oDujme16vD4F19+d5B+4+kEbSL2X0dKSoB+IwDFQuUKm1i4FC3SqmO1i3SgttL+x
-         kIvPBl2wfsOCMeQjCBDKkKuC11GDErihD9imK16OABJZxsOoLTbb8ixQry4RI+fOXQQX
-         vV++WIzzIxpkwUBQiRtA5cYnEPHUyFdUGjJ4nR2Q5usKWBjcY0tgXl13Dcj4/1hi3B2F
-         SXRe2puASrQS1els1HrTDMnkUu/D/rft1/LixrNcAP89UFywaTDovTatlrlnfy2Z3/6c
-         t/uw==
-X-Forwarded-Encrypted: i=1; AL+hErHpmSSugXQjnonT6E16slxtSr8hTuwDOr7/7DjxPr4DQwRQhic/rqHwlzbn+dXeYBM6Naf3FZOtE9cuQP0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT9l8l9cYjPoHMsuSsuZq4tpe1KNMmdJzjvX0NaljWg8SXZl9C
-	Skx4ZouuHA739UYbs1ApBFKzsEBv251mIwudPv8O01f858Ofm0Tj7rIv
-X-Gm-Gg: AZFdTZfEWcQaRI4HNJvn4/dDeAuwgQPVG4IYhWy6UDy/HzFCMRakHRTeLCWtgGriCol
-	M0AwBFKWksEn44bc4g9CrOn1Yh/rdxQTjzrqyzhQ49oph0zhlQAd0AfeHeX4xPHKiL0kCjf9WfF
-	aZWhI44G6rH3XtU4TFe4ttEXLMhdrHivylbGGvXmZtyoIm0XMvmVdrwnClJn6M9eu+OUVCf5XfS
-	bcLj4KbkcTMD53jUxxcVOIdBb18ZKV/RDBLTEf8+GBCeXJAllYnsewbt3Xa3H7q4McMzq25rVY9
-	sUpr/1ACamrbBXDBlP7Sr0CdbZWgV3tmCVOxPh9Eecmxyv9cLv0Rc3v8/t537/deMeka6Z/faX+
-	yMZ8ztOoUjNdnsStl2sHzB0IGdMvcZWsPgIRxvPbJ8WUkN6To4uB2/Ys2P4l9Kqu8pz+GsV5gZb
-	aV1LCigsW9r/qYPZEI5pFBaYNnclHyeqZeSbBQrp5fuHgp5/MU75tdGXt2n8vvwVdsGfzPf9pgT
-	tfTXPaGCleTA83W0x7ALS/BXbNHpEAwMFGA6zKOxrz/SkIkT8Hs98fbBrPIxk15TbqMO7NKLRhy
-	e5HBis26x8vRCAZ3M44kDtlUuWN39DmZd0JyDSHqWPvh4MnxoqR0EqFP9gHl44JywjMGIWdhXbF
-	VqyLfu7lN4KrkqFEcNsaegXTRYv9+8s1Ym+XhvHdQzP3qcBb36K0+9i+dFfBg9ZXQUFmc2EL83P
-	jFd1XhXf/3tIgyii6wHMplGjloWFEmr2pmx9Ot1uT0Sw==
-X-Received: by 2002:a05:693c:8211:b0:386:b823:d6c0 with SMTP id 5a478bee46e88-38751fbefccmr2310601eec.4.1796401366114;
-        Fri, 04 Dec 2026 08:22:46 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm11834807eec.11.2026.12.04.08.22.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:22:45 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Gwendal Grignou <gwendal@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>,
-	linux-iio@vger.kernel.org,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=yt9EGTC3rX
+	rf0Li4PSlAXSnALq6SxwOWUGCi0f3jbGA=; b=jqUNHdPCs2Jf92c3RdV9f8mg6K
+	chuQ3w7EoefP1QkUc7TsD0v/FrkqUUD4SaFglsttk0ZbHtPFgnkhR/gCkg9Ng+vj
+	WiW/cR8gD9zPNZBIVr1ym7sMqMc+M82lKVB6rbWrFLmRjcChddKo9muoPXFEYU/R
+	4XpZhiuv/sdZ57L7M=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCmrgHC6BJr4UONAg--.44842S2;
+	Sat, 05 Dec 2026 00:22:26 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v4 3/6] iio: proximity: sx9324: reject negative hysteresis values
-Date: Fri,  4 Dec 2026 21:52:16 +0530
-Message-ID: <20261204162221.923093-4-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204162221.923093-1-kapoorarnav43@gmail.com>
-References: <20261204162221.923093-1-kapoorarnav43@gmail.com>
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] USB: serial: mos7840: fix use-after-free in write path
+Date: Sat,  5 Dec 2026 00:22:26 +0800
+Message-Id: <20261204162226.17678-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,41 +59,184 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkCmrgHC6BJr4UONAg--.44842S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxtFWUurW8Xry5Kr18KFyfWFg_yoW7ArWxpa
+	98Kw4UtryUJw4UGw1DJFs0vayUKa1rXFW7ur17trZIvr1Sy34Sk3Z7Cr90yF4UZr93Kryf
+	Kr1vvrZ09r1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
+	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVWUMxAIw28IcxkI7VAKI48JMxC20s026x
+	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
+	JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
+	4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG
+	6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr
+	1UYxBIdaVFxhVjvjDU0xZFpf9x07bIKsbUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sS2c0KRwAAs5
 
-sx9324_write_hysteresis() copies the value into an unsigned int before
-comparing it with the threshold, so a negative value becomes a large
-one, passes the "val >= pthresh >> 2" check and sets the largest
-hysteresis instead of being rejected. The comparison is done in
-unsigned int, so this happens on both 32-bit and 64-bit architectures.
+The write URB pool is allocated at open() and freed at close(), but the
+TTY line discipline can still invoke the driver write() callback after
+close() has returned.  tty_release() calls the driver close() before it
+cancels the flip-buffer work, so a port that is still processing
+received data can flush pending echo characters to the driver and
+dereference the freed URBs.
 
-Return -EINVAL for negative values, before converting them.
+A KASAN slab-use-after-free was observed in mos7840_write() while
+reading the transfer buffer of a freed urb, followed by an "urb
+submitted while active" warning when the same freed urb was resubmitted.
 
-Fixes: 4c18a890dff8 ("iio:proximity:sx9324: Add SX9324 support")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Give the write URB pool the same lifetime as the port instead: allocate
+it at port probe and free it at port removal, after the URBs have been
+killed.  This matches how usb-serial core manages its own read and write
+URBs and makes the write callback safe against a racing close().
+
+The issue was found by exercising the driver with a virtual USB device
+during automated testing.  The change has only been compile tested; no
+physical device was available for runtime testing.
+
+Fixes: 0de9a7024e7a ("USB: overhaul of mos7840 driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
- drivers/iio/proximity/sx9324.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/usb/serial/mos7840.c | 68 +++++++++++++++++++-----------------
+ 1 file changed, 35 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/iio/proximity/sx9324.c b/drivers/iio/proximity/sx9324.c
-index 3f2f15d237e9..ef217f055472 100644
---- a/drivers/iio/proximity/sx9324.c
-+++ b/drivers/iio/proximity/sx9324.c
-@@ -646,9 +646,14 @@ static int sx9324_write_thresh(struct sx_common_data *data,
- static int sx9324_write_hysteresis(struct sx_common_data *data,
- 				   const struct iio_chan_spec *chan, int _val)
- {
--	unsigned int hyst, val = _val;
-+	unsigned int hyst, val;
- 	int ret, pthresh;
+diff --git a/drivers/usb/serial/mos7840.c b/drivers/usb/serial/mos7840.c
+index ef803e74ab4b..f4eda9bc7b23 100644
+--- a/drivers/usb/serial/mos7840.c
++++ b/drivers/usb/serial/mos7840.c
+@@ -500,30 +500,12 @@ static int mos7840_open(struct tty_struct *tty, struct usb_serial_port *port)
+ 	struct moschip_port *mos7840_port = usb_get_serial_port_data(port);
+ 	struct usb_serial *serial = port->serial;
+ 	int response;
+-	int j;
+-	struct urb *urb;
+ 	__u16 Data;
+ 	int status;
  
-+	if (_val < 0)
-+		return -EINVAL;
+ 	usb_clear_halt(serial->dev, port->write_urb->pipe);
+ 	usb_clear_halt(serial->dev, port->read_urb->pipe);
+ 
+-	/* Initialising the write urb pool */
+-	for (j = 0; j < NUM_URBS; ++j) {
+-		urb = usb_alloc_urb(0, GFP_KERNEL);
+-		mos7840_port->write_urb_pool[j] = urb;
+-		if (!urb)
+-			continue;
+-
+-		urb->transfer_buffer = kmalloc(URB_TRANSFER_BUFFER_SIZE,
+-								GFP_KERNEL);
+-		if (!urb->transfer_buffer) {
+-			usb_free_urb(urb);
+-			mos7840_port->write_urb_pool[j] = NULL;
+-			continue;
+-		}
+-	}
+-
+ /*****************************************************************************
+  * Initialize MCS7840 -- Write Init values to corresponding Registers
+  *
+@@ -699,13 +681,6 @@ static int mos7840_open(struct tty_struct *tty, struct usb_serial_port *port)
+ 
+ 	return 0;
+ err:
+-	for (j = 0; j < NUM_URBS; ++j) {
+-		urb = mos7840_port->write_urb_pool[j];
+-		if (!urb)
+-			continue;
+-		kfree(urb->transfer_buffer);
+-		usb_free_urb(urb);
+-	}
+ 	return status;
+ }
+ 
+@@ -751,14 +726,6 @@ static void mos7840_close(struct usb_serial_port *port)
+ 	for (j = 0; j < NUM_URBS; ++j)
+ 		usb_kill_urb(mos7840_port->write_urb_pool[j]);
+ 
+-	/* Freeing Write URBs */
+-	for (j = 0; j < NUM_URBS; ++j) {
+-		if (mos7840_port->write_urb_pool[j]) {
+-			kfree(mos7840_port->write_urb_pool[j]->transfer_buffer);
+-			usb_free_urb(mos7840_port->write_urb_pool[j]);
+-		}
+-	}
+-
+ 	usb_kill_urb(mos7840_port->read_urb);
+ 	mos7840_port->read_urb_busy = false;
+ 
+@@ -1521,7 +1488,9 @@ static int mos7840_port_probe(struct usb_serial_port *port)
+ 	struct usb_serial *serial = port->serial;
+ 	unsigned long device_flags = (unsigned long)usb_get_serial_data(serial);
+ 	struct moschip_port *mos7840_port;
++	struct urb *urb;
+ 	int status;
++	int j;
+ 	int pnum;
+ 	__u16 Data;
+ 
+@@ -1542,6 +1511,19 @@ static int mos7840_port_probe(struct usb_serial_port *port)
+ 	mos7840_port->port = port;
+ 	spin_lock_init(&mos7840_port->pool_lock);
+ 
++	/* Initializing the write urb pool */
++	for (j = 0; j < NUM_URBS; ++j) {
++		urb = usb_alloc_urb(0, GFP_KERNEL);
++		if (!urb)
++			goto error;
++		mos7840_port->write_urb_pool[j] = urb;
 +
-+	val = _val;
++		urb->transfer_buffer = kmalloc(URB_TRANSFER_BUFFER_SIZE,
++					       GFP_KERNEL);
++		if (!urb->transfer_buffer)
++			goto error;
++	}
 +
- 	ret = sx9324_read_thresh(data, chan, &pthresh);
- 	if (ret < 0)
- 		return ret;
+ 	/* minor is not initialised until later by
+ 	 * usb-serial.c:get_free_serial() and cannot therefore be used
+ 	 * to index device instances */
+@@ -1696,6 +1678,13 @@ static int mos7840_port_probe(struct usb_serial_port *port)
+ 
+ 	return 0;
+ error:
++	for (j = 0; j < NUM_URBS; ++j) {
++		urb = mos7840_port->write_urb_pool[j];
++		if (!urb)
++			continue;
++		kfree(urb->transfer_buffer);
++		usb_free_urb(urb);
++	}
+ 	kfree(mos7840_port->led_dr);
+ 	usb_free_urb(mos7840_port->led_urb);
+ 	kfree(mos7840_port);
+@@ -1706,6 +1695,19 @@ static int mos7840_port_probe(struct usb_serial_port *port)
+ static void mos7840_port_remove(struct usb_serial_port *port)
+ {
+ 	struct moschip_port *mos7840_port = usb_get_serial_port_data(port);
++	struct urb *urb;
++	int j;
++
++	for (j = 0; j < NUM_URBS; ++j)
++		usb_kill_urb(mos7840_port->write_urb_pool[j]);
++
++	for (j = 0; j < NUM_URBS; ++j) {
++		urb = mos7840_port->write_urb_pool[j];
++		if (!urb)
++			continue;
++		kfree(urb->transfer_buffer);
++		usb_free_urb(urb);
++	}
+ 
+ 	if (mos7840_port->has_led) {
+ 		/* Turn off LED */
 -- 
-2.53.0
+2.34.1
 
