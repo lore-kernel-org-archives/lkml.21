@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796362900;
-	b=XEa8UonHFnyulTTgSC+N4sBc5EWoUAOAX5AGpdE1DeJrAmbqsnjMzsWXTWlOcL0Ki6pa
-	 9utRSOZ6Ss3GgCHe7qIFWpQvATzuu9ZhlgdNiNB0+oH3awqLk1VQhehLdyEpd5GzwjBI0
-	 5E9TqiDrrcg0keSHnKYOsm7lqqT2sEXZQz2rZvS4MbzR9pwOQMAm9G4U8PB9/y85Ae0ni
-	 Gg7lNrWohVC5+mczx6vpSdA28SzKBgjPisez4VD+79S3Qlitq/EDgRslR6lXqaU6RLebo
-	 XZO68XC5zU4vDjaapYeQ1NAB3f7sDalyOzz6lI+cXyMFwhpBwhRS9TBlzz6BOwM9MEQ==
+	b=luEEr/ehQF21kN6U5MdiKY/YFx+fwNxpNq7Imch43E/Ff9hJXDF6FxrHhEn7/vEM1bGx
+	 23Ps2waPzbUrsEUg8yj/le4xSxtZym6+1uFZMohDpipPIs9LhpaTQoSssiMf2hc3cf5qX
+	 z5ROfv34OoYrak6cv9gydhJj1y5BR+T0UoRAP8JMoyAUh1tSlQ9PvYP3DGH+WtxZFIRnG
+	 K6hM4fYjAFfaE3FUHhbRRT4UFVnnXJAh9iFw35Ht9gnSvU6vRRpyvMKpHIgXPm+pdcHv9
+	 RZweOdGCRRFseqajn9xTy8Leic6DWqFVelhkIegb0wbR2sXVYW3HyHJxGlrOWSd29kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796362900;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
-	b=dHl4/Efo27tWqzs8zLVwnZx8Sv1UZbTqlM41NG6FA3XuDpkOjYil0dPRe1w+3mn1ErGr
-	 levV4P1VExO1fxmzjDTZSZiqj83ydg7Hm7OuYi96Zry9782P64fGU8box1tzfjbM/F8c7
-	 M3MhUBnU5Fuoo3OI7YoOsLBu74xn6/7ygObColsWBtBcQVobnzAJTPuzLTNnC2TcAGUg9
-	 15EBsVPqdejSYcMqtzCTpSVSpszs0fI2IWcn+AtGOpAhNq8dJJFtfUumf9PF2ZgVuKvXB
-	 8wTNc0wM/fDBMXlC5FcSEbTytKVpWZRrnuLac46n23TFOTzeN4vGuRZGpr2B+Nk5eVA==
+	bh=elNJ85KMKoep0uWK65RCtaKDLXREA3IiD8AB4m2JQ5A=;
+	b=LrU8Rvcn+BSfXe534jiT+mOjBctYANNzCD/MIyCQo/RWjVZtPgwyMB28KEPTIFQHwc0z
+	 QIkPRvIN9h/8i8g7LZ9Uvf6s+6KgeHEkhjIhkmNYZqLHoPvo3P1IBN6N/UhUNwkzUTpIL
+	 zs2M19hbLBpQaHEaXMutd5cj2/JavRawp+hkIkqIP0CMGhgKaFgQU9DHhFi+AF37Svyoq
+	 fY8SlaRF+Q5C1S70vSfMdxowgQ4ForuzOxk5NtQSeB+bQ3zXV9CePlS/Pnw46RiwR5aUx
+	 NdYo1Tr1LwvWzmCsld5f8cpzdvjnuHtmCck6bQyLYKTlIya1t6mdp+qwHETJAPAdw8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYaj8wZ6;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1w1HeOu;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF3F606A692
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF3F606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8475F606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8475F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYaj8wZ6
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cc73895c7d5so741095a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:41:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1w1HeOu
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-571bc0b66d7so345520b6e.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:41:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796362897; x=1796967697; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796362898; x=1796967698; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
-        b=eYaj8wZ62f47rN9IqptUwFmdW+oynicp8NwHKhrs2jPoVZn11FnBbVeoKEHI30u3NM
-         etFvPE/JUXo9/NIn5mRsTR3s48h9T+13imlN1seNgdVbMk1nIxjk+Rv4Cdh27BuX3fsP
-         wlqOq3L078acGrXiqXwHc44WRkoUPAss4TLvZ/jj5ncYIl6oK6ErNPYSVBPg0xgUAy68
-         ztER7FwhhTZEbWOYirxDcdcJ1aq1Pxzkr5E7C9kPNZkxz20UU2hjBNyaFUxp21MDXsSw
-         9kFw+M0Vf5fShnjtmakxUH5BjkbB5JrksDYY4M+tBYVPQBO1+3oWtBMJ2yKvt5Idm7aS
-         VnXg==
+        bh=elNJ85KMKoep0uWK65RCtaKDLXREA3IiD8AB4m2JQ5A=;
+        b=d1w1HeOuNU7KPWa6kPphqcReqhj8zd34txKUWWPJzrH99uQxr8K7KGFxonR7xtxl1Q
+         dTzQ/WlgJMGZwFeQY6cAfTCB6xeMYYDx9iTOy5e3tcZPSfUJZbCg6XqQLRlssnwm21eu
+         aX4/Es0NOuW5+QKeFsj9hUQi37D8q74lNSJItQO6L51F0RzQrQkr4ITWoBtIWlEP0Pf4
+         qN8/4pNYeXoqv3zhhIUeabQO7TmEWWoj2W9RBP2WI5eYt/L32A9cCQqkWoGzNcO/vAmk
+         +czugk+TFHOPLakQ0dNtglEtIBb2nMIjya2dXny4feoHXbxcw2ckjT2iDbSd5NglcqPF
+         CFag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796362897; x=1796967697;
+        d=1e100.net; s=20260707; t=1796362898; x=1796967698;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
-        b=ZpwdC/qt1cMKUs+X4h3QxSYDXPud2RLYll+FnFCGCxA8T2oLBBbNP/QbDzAyOdTJCt
-         HX9cr9SXWtg8N7SCY5AO8EDCA4fDjIuFRAW6MlNwtqPKzFCbLS0bwYcjx2pf6YkW3h0C
-         vr3dkkx+YvlVFBTqx2H4aDa8f5aRz9wQ0DtZ3d/RWDPqgm0J8KOR0xLV6LN5rqInzPHR
-         eYItbLVmD7nC+MAqhnlrQOrGg1HeC57+rxFlkTsF5ZijrC/5SPtDewt9aa+pe7zKXKBv
-         A+HZGIf+b6IpbEyRC/NAxDk2MSQ2+cG7Pph1pQPdwrCDvgqXM6+80NOXgvDEg6GsQpeS
-         CcBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJRprRC1oDnyjqfFmApPIDAVLwbisVfciEcQbIB4iaUKnVlyHhW8XBkFsU+t7zQ3nnVkSFfR3iDDWF60k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Wdce06OrZUF+/scoJu1tgLeXwgEyoSYWhvwzmSLg+roIfD3MQ
-	tf368OlwyAmG0x33yoLOen0a0m7+fVRh/pwNCoJ5ISXH1VNngWcHjIZgCS9BMd9gE/sqPuxU/rx
-	HdA==
-X-Received: from pgfd20-n2.prod.google.com ([2002:a05:6a02:6554:20b0:cd8:c4be:4fc3])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:6a1b:b0:3fa:f23f:a1d2
- with SMTP id adf61e73a8af0-41562128a55mr1119178637.37.1796362896501; Thu, 03
- Dec 2026 21:41:36 -0800 (PST)
-Date: Fri,  4 Dec 2026 05:41:05 +0000
+        bh=elNJ85KMKoep0uWK65RCtaKDLXREA3IiD8AB4m2JQ5A=;
+        b=RMuYHCuXM4wETXfiN3/KCM3vrCEP3dAgZW17TlvAQYIFbanebQ1+StMBMUcg6isr9G
+         wI68Yd/qphXhCNv69Z8WMfRpUcaHPbvwxiTQSwKo4u4BbpGIk8cVrKoNYOdGi9JcmvBi
+         qY1wSCyPt4vT7E7KiV3MevlPgnV1liLwzoZ252MlfTgv8xJ7xw2j74GujUnlxWe93PYo
+         /+ums9Wf3XIQ3Ht5gui28lJ/5utSeX96ZghiJzqJMX3EMbXH5tme1b6KOQP5/iswdK+8
+         CZ8S7TVgCZChgMCXaWQc1H9H3DcMXq7YrHhHjrRnfErVKPlV9CVixyGsJUIBiI5x8FYC
+         aGfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaA0iMmrBscwthjVHIIS1DrqmwZ8HCYEq4y75BLML/2ocxEnpipuyJtCGybjPtHoV6SaBz55ricYQJZj8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6PzJ9/mjHBuGRURTc6hd6mZ0HfIyA7Qqpc8jC4rp8jtQDXPtX
+	okvNS7DaypbBf94dWki9fNHrCthB61fZZ0plCXhFGd5FppJiM6EPqflknnujyGb9+BSHarIZNrc
+	1eg==
+X-Received: from iog26-n1.prod.google.com ([2002:a05:6602:80da:10b0:9cb:41b6:2064])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1627:b0:6e0:edfa:9b48
+ with SMTP id 006d021491bc7-71bf20a2fccmr733057eaf.77.1796362898222; Thu, 03
+ Dec 2026 21:41:38 -0800 (PST)
+Date: Fri,  4 Dec 2026 05:41:07 +0000
 In-Reply-To: <20261204054107.96092-1-tavip@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204054107.96092-1-tavip@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204054107.96092-2-tavip@google.com>
-Subject: [PATCH net 1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
+Message-ID: <20261204054107.96092-4-tavip@google.com>
+Subject: [PATCH net 3/3] selftests: net: add TCP_ZEROCOPY_RECEIVE leftover and
+ hint tests
 From: Octavian Purdila <tavip@google.com>
 To: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
 	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -93,50 +94,490 @@ Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
 	linux-kernel@vger.kernel.org, Octavian Purdila <tavip@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In tcp_zerocopy_receive(), zc->recv_skip_hint tracks the remaining unread
-bytes in the current skb while mapping pages into the user VMA. When the
-mapping loop finishes because length reached zc->length while at least
-PAGE_SIZE bytes remain in the current skb, zc->recv_skip_hint still holds
-those remaining bytes rather than an unmappable skip length.
+Add a kselftest covering TCP_ZEROCOPY_RECEIVE leftover copybuf handling
+and recv_skip_hint computation for both IPv4 and IPv6 multi-frag skbs:
 
-Because tcp_zc_handle_leftover() runs before zc->recv_skip_hint is
-cleared for length == zc->length, a caller that supplies a copybuf gets
-copybuf_len bytes copied out of the next mappable page. That advances
-copied_seq into the middle of a page frag, forcing subsequent
-TCP_ZEROCOPY_RECEIVE calls on the same skb to fall back to copying. This
-commonly triggers when GRO, coalescing, or BIG TCP produces skbs larger
-than the user's receive mapping buffer.
+- full_mapping_with_copybuf: filling the requested VMA length mid-skb
+  must not copy into copybuf or misalign subsequent zerocopy calls.
+- unaligned_vma_len_with_copybuf: unaligned zc.length values map
+  floor(len / PAGE_SIZE) pages without triggering spurious leftover
+  copies, including when exactly one page remains in the skb.
+- mid_frag_skip_hint_no_copybuf: when copied_seq is mid-frag,
+  recv_skip_hint covers only the remainder of the partial frag rather
+  than the entire skb.
+- mid_frag_skip_hint_with_copybuf: with a large copybuf, mid-frag
+  leftover copy stops at the next page boundary so remaining frags map
+  via zerocopy.
+- tail_straggler_copybuf: legitimate sub-page tail straggler copying
+  continues to work.
 
-Skip tcp_zc_handle_leftover() when the requested mapping length was
-filled and at least PAGE_SIZE bytes remain in the skb, while preserving
-sub-page tail straggler copying when fewer than PAGE_SIZE bytes remain.
-
-Observed while investigating low TCP receive zerocopy rates in
-throughput benchmarks with BIG TCP and copybuf enabled, and confirmed
-via code inspection. Reproduced on an unmodified kernel with a BIG TCP
-loopback reproducer and the new tcp_zerocopy_receive selftest added in
-this series, and tested against both as well as tcp_mmap.
-
-Fixes: 18fb76ed5386 ("net-zerocopy: Copy straggler unaligned data for TCP Rx. zerocopy.")
 Assisted-by: LLM
 Signed-off-by: Octavian Purdila <tavip@google.com>
 ---
- net/ipv4/tcp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/tcp_zerocopy_receive.c      | 428 ++++++++++++++++++
+ 3 files changed, 430 insertions(+)
+ create mode 100644 tools/testing/selftests/net/tcp_zerocopy_receive.c
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d2ef..b94d5b2d77daf 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -2333,7 +2333,7 @@ static int tcp_zerocopy_receive(struct sock *sk,
- out:
- 	vma_end_read(vma);
- 	/* Try to copy straggler data. */
--	if (!ret)
-+	if (!ret && (length != zc->length || zc->recv_skip_hint < PAGE_SIZE))
- 		copylen = tcp_zc_handle_leftover(zc, sk, skb, &seq, copybuf_len, tss);
- 
- 	if (length + copylen) {
+diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
+index 27761239d0699..1684241c97087 100644
+--- a/tools/testing/selftests/net/.gitignore
++++ b/tools/testing/selftests/net/.gitignore
+@@ -51,6 +51,7 @@ tcp_fastopen_backup_key
+ tcp_inq
+ tcp_mmap
+ tcp_port_share
++tcp_zerocopy_receive
+ tfo
+ timestamping
+ tls
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index 875ce04438149..a78816c3bc303 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -206,6 +206,7 @@ TEST_GEN_PROGS := \
+ 	so_reserve_mem \
+ 	tap \
+ 	tcp_port_share \
++	tcp_zerocopy_receive \
+ 	tls \
+ 	udp_splice_checksum \
+ # end of TEST_GEN_PROGS
+diff --git a/tools/testing/selftests/net/tcp_zerocopy_receive.c b/tools/testing/selftests/net/tcp_zerocopy_receive.c
+new file mode 100644
+index 0000000000000..92b4f5eac1293
+--- /dev/null
++++ b/tools/testing/selftests/net/tcp_zerocopy_receive.c
+@@ -0,0 +1,428 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Tests for TCP_ZEROCOPY_RECEIVE leftover copy and recv_skip_hint handling.
++ */
++#define _GNU_SOURCE
++
++#include <arpa/inet.h>
++#include <errno.h>
++#include <linux/tcp.h>
++#include <netinet/in.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <sys/socket.h>
++#include <unistd.h>
++
++#include "kselftest_harness.h"
++
++#ifndef SO_ZEROCOPY
++#define SO_ZEROCOPY 60
++#endif
++
++#ifndef MSG_ZEROCOPY
++#define MSG_ZEROCOPY 0x4000000
++#endif
++
++#ifndef TCP_ZEROCOPY_RECEIVE
++#define TCP_ZEROCOPY_RECEIVE 35
++#endif
++
++#ifndef TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT
++#define TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT 0x1
++#endif
++
++#define NUM_PAGES 8
++#define PARTIAL_OFFSET 100
++
++static bool tcp_timestamps_enabled(void)
++{
++	char buf[16] = {};
++	FILE *f;
++
++	f = fopen("/proc/sys/net/ipv4/tcp_timestamps", "r");
++	if (!f)
++		return true;
++	if (!fgets(buf, sizeof(buf), f)) {
++		fclose(f);
++		return true;
++	}
++	fclose(f);
++	return atoi(buf) != 0;
++}
++
++static void drain_errqueue(int fd)
++{
++	char cbuf[256];
++	struct msghdr msg = {
++		.msg_control = cbuf,
++		.msg_controllen = sizeof(cbuf),
++	};
++
++	while (recvmsg(fd, &msg, MSG_ERRQUEUE | MSG_DONTWAIT) >= 0)
++		msg.msg_controllen = sizeof(cbuf);
++}
++
++static void fill_pattern(uint8_t *buf, size_t len)
++{
++	size_t i;
++
++	for (i = 0; i < len; i++)
++		buf[i] = (uint8_t)((i * 31 + (i >> 12) * 17 + 1) & 0xff);
++}
++
++FIXTURE(tcp_zerocopy_receive)
++{
++	int cfd;
++	int sfd;
++	size_t page_size;
++	size_t total_len;
++	uint8_t *send_buf;
++	uint8_t *zc_buf;
++	uint8_t *copy_buf;
++};
++
++FIXTURE_VARIANT(tcp_zerocopy_receive)
++{
++	int family;
++};
++
++FIXTURE_VARIANT_ADD(tcp_zerocopy_receive, ipv4)
++{
++	.family = AF_INET,
++};
++
++FIXTURE_VARIANT_ADD(tcp_zerocopy_receive, ipv6)
++{
++	.family = AF_INET6,
++};
++
++FIXTURE_SETUP(tcp_zerocopy_receive)
++{
++	struct sockaddr_storage ss = {};
++	struct tcp_info info = {};
++	socklen_t slen, info_len;
++	int lfd, mss, buf_sz;
++	int one = 1;
++	int ret;
++
++	self->cfd = -1;
++	self->sfd = -1;
++	self->send_buf = MAP_FAILED;
++	self->zc_buf = MAP_FAILED;
++	self->copy_buf = NULL;
++
++	self->page_size = sysconf(_SC_PAGESIZE);
++	self->total_len = NUM_PAGES * self->page_size;
++
++	lfd = socket(variant->family, SOCK_STREAM, 0);
++	if (lfd < 0 && errno == EAFNOSUPPORT)
++		SKIP(return, "address family %d not supported",
++		     variant->family);
++	ASSERT_GE(lfd, 0);
++
++	ASSERT_EQ(setsockopt(lfd, SOL_SOCKET, SO_REUSEADDR,
++			     &one, sizeof(one)), 0);
++
++	mss = self->page_size + (tcp_timestamps_enabled() ? 12 : 0);
++	ret = setsockopt(lfd, IPPROTO_TCP, TCP_MAXSEG, &mss, sizeof(mss));
++	if (ret < 0 && errno == EINVAL) {
++		close(lfd);
++		SKIP(return, "TCP_MAXSEG %d not supported for page_size %zu",
++		     mss, self->page_size);
++	}
++	ASSERT_EQ(ret, 0);
++
++	buf_sz = 4 * 1024 * 1024;
++	ASSERT_EQ(setsockopt(lfd, SOL_SOCKET, SO_RCVBUF,
++			     &buf_sz, sizeof(buf_sz)), 0);
++
++	if (variant->family == AF_INET) {
++		struct sockaddr_in *sin = (struct sockaddr_in *)&ss;
++
++		sin->sin_family = AF_INET;
++		sin->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++		slen = sizeof(*sin);
++	} else {
++		struct sockaddr_in6 *sin6 = (struct sockaddr_in6 *)&ss;
++
++		sin6->sin6_family = AF_INET6;
++		sin6->sin6_addr = in6addr_loopback;
++		slen = sizeof(*sin6);
++	}
++
++	ret = bind(lfd, (struct sockaddr *)&ss, slen);
++	if (ret < 0 && errno == EADDRNOTAVAIL) {
++		close(lfd);
++		SKIP(return, "loopback address unavailable for family %d",
++		     variant->family);
++	}
++	ASSERT_EQ(ret, 0);
++	ASSERT_EQ(getsockname(lfd, (struct sockaddr *)&ss, &slen), 0);
++	ASSERT_EQ(listen(lfd, 1), 0);
++
++	self->cfd = socket(variant->family, SOCK_STREAM, 0);
++	ASSERT_GE(self->cfd, 0);
++
++	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_ZEROCOPY,
++			     &one, sizeof(one)), 0);
++	ASSERT_EQ(setsockopt(self->cfd, IPPROTO_TCP, TCP_NODELAY,
++			     &one, sizeof(one)), 0);
++	ASSERT_EQ(setsockopt(self->cfd, IPPROTO_TCP, TCP_MAXSEG,
++			     &mss, sizeof(mss)), 0);
++	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_SNDBUF,
++			     &buf_sz, sizeof(buf_sz)), 0);
++
++	ASSERT_EQ(connect(self->cfd, (struct sockaddr *)&ss, slen), 0);
++
++	self->sfd = accept(lfd, NULL, NULL);
++	close(lfd);
++	ASSERT_GE(self->sfd, 0);
++
++	info_len = sizeof(info);
++	ASSERT_EQ(getsockopt(self->cfd, IPPROTO_TCP, TCP_INFO,
++			     &info, &info_len), 0);
++	if (info.tcpi_snd_mss != self->page_size)
++		SKIP(return, "tcpi_snd_mss %u != page_size %zu",
++		     info.tcpi_snd_mss, self->page_size);
++
++	self->send_buf = mmap(NULL, self->total_len,
++			      PROT_READ | PROT_WRITE,
++			      MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(self->send_buf, MAP_FAILED);
++	fill_pattern(self->send_buf, self->total_len);
++
++	self->zc_buf = mmap(NULL, self->total_len, PROT_READ, MAP_SHARED,
++			    self->sfd, 0);
++	ASSERT_NE(self->zc_buf, MAP_FAILED);
++
++	self->copy_buf = malloc(self->total_len);
++	ASSERT_NE(self->copy_buf, NULL);
++}
++
++FIXTURE_TEARDOWN(tcp_zerocopy_receive)
++{
++	if (self->cfd >= 0) {
++		drain_errqueue(self->cfd);
++		close(self->cfd);
++	}
++	if (self->zc_buf != MAP_FAILED)
++		munmap(self->zc_buf, self->total_len);
++	if (self->send_buf != MAP_FAILED)
++		munmap(self->send_buf, self->total_len);
++	free(self->copy_buf);
++	if (self->sfd >= 0)
++		close(self->sfd);
++}
++
++/*
++ * MSG_ZEROCOPY over loopback triggers skb_copy_ubufs() on receive, producing
++ * order-0, offset-0 PAGE_SIZE frags that satisfy TCP_ZEROCOPY_RECEIVE mapping
++ * requirements (same setup as tcp_mmap.c).
++ */
++static void send_and_wait(struct __test_metadata *_metadata,
++			  FIXTURE_DATA(tcp_zerocopy_receive) *self,
++			  size_t len)
++{
++	size_t sent = 0;
++	int inq = 0;
++	int tries;
++
++	while (sent < len) {
++		ssize_t n = send(self->cfd, self->send_buf + sent,
++				 len - sent, MSG_ZEROCOPY);
++
++		ASSERT_GT(n, 0);
++		sent += n;
++	}
++
++	for (tries = 0; tries < 200; tries++) {
++		ASSERT_EQ(ioctl(self->sfd, FIONREAD, &inq), 0);
++		if ((size_t)inq >= len)
++			break;
++		usleep(10000);
++	}
++	ASSERT_EQ((size_t)inq, len);
++}
++
++static int do_zc_recv(int fd, void *addr, uint32_t len, void *copybuf,
++		      int32_t copybuf_len, struct tcp_zerocopy_receive *zc)
++{
++	socklen_t zc_len = sizeof(*zc);
++
++	memset(zc, 0, sizeof(*zc));
++	zc->address = (uint64_t)(uintptr_t)addr;
++	zc->length = len;
++	zc->copybuf_address = (uint64_t)(uintptr_t)copybuf;
++	zc->copybuf_len = copybuf_len;
++	zc->flags = TCP_RECEIVE_ZEROCOPY_FLAG_TLB_CLEAN_HINT;
++
++	return getsockopt(fd, IPPROTO_TCP, TCP_ZEROCOPY_RECEIVE, zc, &zc_len);
++}
++
++/*
++ * Filling the requested VMA mapping mid-skb must not trigger a leftover copy
++ * into copybuf, which would misalign copied_seq for subsequent zerocopy calls.
++ */
++TEST_F(tcp_zerocopy_receive, full_mapping_with_copybuf)
++{
++	size_t half = self->total_len / 2;
++	struct tcp_zerocopy_receive zc;
++
++	send_and_wait(_metadata, self, self->total_len);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, half,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, half);
++	EXPECT_EQ(zc.copybuf_len, 0);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf, half), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, half,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, half);
++	EXPECT_EQ(zc.copybuf_len, 0);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + half, half), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++}
++
++/*
++ * Passing an unaligned zc.length maps floor(len / PAGE_SIZE) pages and must
++ * likewise avoid an unaligned copybuf read mid-skb.
++ */
++TEST_F(tcp_zerocopy_receive, unaligned_vma_len_with_copybuf)
++{
++	size_t req_len = 4 * self->page_size - 1;
++	size_t aligned = 3 * self->page_size;
++	size_t total = 7 * self->page_size;
++	struct tcp_zerocopy_receive zc;
++
++	send_and_wait(_metadata, self, total);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, req_len,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, aligned);
++	EXPECT_EQ(zc.copybuf_len, 0);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf, aligned), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, req_len,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, aligned);
++	EXPECT_EQ(zc.copybuf_len, 0);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + aligned, aligned), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, req_len,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, self->page_size);
++	EXPECT_EQ(zc.copybuf_len, 0);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + 2 * aligned,
++			 self->page_size), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++}
++
++/*
++ * When copied_seq lands mid-frag inside a multi-frag skb, recv_skip_hint
++ * should cover only the remainder of the partial frag, not the entire skb.
++ */
++TEST_F(tcp_zerocopy_receive, mid_frag_skip_hint_no_copybuf)
++{
++	size_t expected_hint = self->page_size - PARTIAL_OFFSET;
++	size_t rem = self->total_len - self->page_size;
++	struct tcp_zerocopy_receive zc;
++	ssize_t n;
++
++	send_and_wait(_metadata, self, self->total_len);
++
++	n = read(self->sfd, self->copy_buf, PARTIAL_OFFSET);
++	ASSERT_EQ(n, PARTIAL_OFFSET);
++	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf, PARTIAL_OFFSET), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
++			     NULL, 0, &zc), 0);
++	EXPECT_EQ(zc.length, 0);
++	ASSERT_EQ(zc.recv_skip_hint, expected_hint);
++
++	n = read(self->sfd, self->copy_buf, zc.recv_skip_hint);
++	ASSERT_EQ(n, (ssize_t)expected_hint);
++	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf + PARTIAL_OFFSET,
++			 expected_hint), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
++			     NULL, 0, &zc), 0);
++	ASSERT_EQ(zc.length, rem);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + self->page_size,
++			 rem), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++}
++
++/*
++ * With copybuf provided (even larger than a page), mid-frag leftover copy
++ * should stop at the page boundary so the next call maps the remaining pages.
++ */
++TEST_F(tcp_zerocopy_receive, mid_frag_skip_hint_with_copybuf)
++{
++	size_t expected_copy = self->page_size - PARTIAL_OFFSET;
++	size_t rem = self->total_len - self->page_size;
++	struct tcp_zerocopy_receive zc;
++	ssize_t n;
++
++	send_and_wait(_metadata, self, self->total_len);
++
++	n = read(self->sfd, self->copy_buf, PARTIAL_OFFSET);
++	ASSERT_EQ(n, PARTIAL_OFFSET);
++	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf, PARTIAL_OFFSET), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
++			     self->copy_buf, 2 * self->page_size, &zc), 0);
++	EXPECT_EQ(zc.length, 0);
++	ASSERT_EQ(zc.copybuf_len, (int32_t)expected_copy);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf + PARTIAL_OFFSET,
++			 expected_copy), 0);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, rem);
++	EXPECT_EQ(zc.copybuf_len, 0);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf + self->page_size,
++			 rem), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++}
++
++/*
++ * Legitimate sub-page tail straggler copying must continue to work when the
++ * mapping did not fill zc.length.
++ */
++TEST_F(tcp_zerocopy_receive, tail_straggler_copybuf)
++{
++	size_t total = 4 * self->page_size + PARTIAL_OFFSET;
++	size_t aligned = 4 * self->page_size;
++	struct tcp_zerocopy_receive zc;
++
++	send_and_wait(_metadata, self, total);
++
++	ASSERT_EQ(do_zc_recv(self->sfd, self->zc_buf, self->total_len,
++			     self->copy_buf, self->page_size - 1, &zc), 0);
++	ASSERT_EQ(zc.length, aligned);
++	ASSERT_EQ(zc.copybuf_len, PARTIAL_OFFSET);
++	EXPECT_EQ(zc.recv_skip_hint, 0);
++	EXPECT_EQ(memcmp(self->zc_buf, self->send_buf, aligned), 0);
++	EXPECT_EQ(memcmp(self->copy_buf, self->send_buf + aligned,
++			 PARTIAL_OFFSET), 0);
++	ASSERT_EQ(madvise(self->zc_buf, zc.length, MADV_DONTNEED), 0);
++}
++
++TEST_HARNESS_MAIN
 -- 
 2.56.1.915.g69d5ec7298-goog
 
