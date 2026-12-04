@@ -1,137 +1,221 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.158.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796411876;
-	b=5E/XIUT5bRtVOF4Pghl4wChkUeVT8QqdzdqqjEHI8HczTCQX5U48t65V72d8j2f6Xa50
-	 xbmlm3rW5xt4HLmIIWLKIKfLxBrKTQJI6wUe8C0TXbLcKuKpgOV2rJ80Gc4qwDhXMgsbB
-	 fbiFN8x9m+WR3DYr11v+qxAkQdWktc6nunLobLlUdyzDuMKS0QMYEc9Y1PbfZD9HL8Mfd
-	 aV/iEDZ1pm8ZMIBrz6HTDgaf3iAFpd/GOVyCR8dZwjrn/IC/9z/6qbusS+1/AiqpzZshS
-	 eTu0zk9UC8i4wFfhI+u7o+DYW8Iiv9T+4Sp/lLqgVExdUsmmpnlZOo8XkL2NI/4BOpQ==
+	t=1796411877;
+	b=aQr8ta0j435x8vdCF1e9aDpPVssSzjx8K3Kjp/m5NJJDWzbb6+Dzrr1ndc6mUDJjBf+6
+	 nJROo0VWqMYp8GnTzkefo/jaeFd6IH5U/tgWCj6TpO5utJCSUwif+pKp+htC5w0ngwmQD
+	 zDbkTE6wnzgdg3+dFBNfX0RAlpcGfkEElzswTUHq+nPLJRAqkjJLhGuXLLIJXHDHzEK3o
+	 jm17tU7wOFoy0fPlLNpe6TRo7XZxdTnxOZuQ3glyJvgdsK4HKPLIQbVVBqst5WcyAZP48
+	 LHDEVjcUXHv7/pQIvAEnRkBMT0gZYL4o9w0k0XpZijwvsTvmghdx2A15KPnpowOO6fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411876;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411877;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:Received:DKIM-Signature:Received:Received:
+	 X-SNPS-Relay:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=yGH1mzdlpBC6LYc08WOGP0oS07oUObr1sXygPrYhE84=;
-	b=f1qU9ol9UEpQ1OPkzFkpvbxKUW4WdQE8sh1BBu+VKmxNxEKpCmETckiuhttqMAWfmozq
-	 UQG1IU+D+4RVeYQnl2mL49clC3GWrfYxFLaHb1ghA9v26WYo7dlhvV7tY8pE5LsCpwPNA
-	 rEHBI00HOpNv7rQH6SLnZf9JbCp2jNkXxwOuosFbXgOpVr3t4s3s+S9cEBl04ItjIjmCt
-	 Of0u2G6v2vQlBhFUyyJ+hAgPbUKfQs22A1eCSk5vMXxD1OwHxkk493Z1otCt5Z8oeTL9A
-	 ofhNhhNDYCMco8sOE8ynLubtztB2sqRMYsouUUOHOVfXjLQA0pT29yDr3d4tnc9nBpQ==
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=EzPMuYcFRwTkicfo6B1kD4Wzf7hCcFFtlgfe6CDvt/A=;
+	b=HdXGQx7dRma6qmGCaPKomkVqc+PnLHTiikOOgPI5C8Y4L9JOpho0aGgNB/lZeCqgVRd0
+	 lSrxjPF3VrfpAJolyoL+2L2H5xETfNTrSmPtwZ3PjxWa87qUyOt0jIg5PADASGLWAnT0k
+	 0O/f5EJP87J3Q3IeupNZ+MHSdrYkUpCZKh2Gx+1TrB9jMbS98EuuZlmoiQsLskoDwUdJo
+	 UE6cWb2h13V1CZacSe53p0T7GPu7sZJu6Wy8l9ASCtFOSevyc05+UnJnBjEsxgvUAwqsE
+	 yzGhNCXr+gvYybQN1N0THbTE16r2pj738lqnXpa0MM1s+oNlaPehZXHGi2UEECtiDHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0O8sA6n;
-	arc=fail smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=Me4lcuGV;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=RkG7gbIh;
+	dkim=fail reason="signature verification failed" header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=FOeGU4j4;
+	arc=fail smtp.remote-ip=148.163.158.9
+Received: from mx0b-00230701.pphosted.com (mx0b-00230701.pphosted.com [148.163.158.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB27A606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:17:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB27A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DFB606A32F;
+	Fri,  4 Dec 2026 19:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DFB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0O8sA6n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796411876; x=1827947876;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=yGH1mzdlpBC6LYc08WOGP0oS07oUObr1sXygPrYhE84=;
-  b=C0O8sA6nVoZfnAo/68a5GReC8WYoMOb4RXYCMsCmXiaD2hUD/V/5TxWj
-   chKPjYiLbk/Th+wMwtlxOUFceeqrtQ60vBmm88DgBjSeAznh/pcypfubF
-   KLj7IavD7A4IR7yCUV/L4c+Bd4g9YghtAv3xlxnrJHCd1Sw6euc7UFsme
-   fgslHwX2Ab8Z70bJ1nTAt94/rdSInoBchhEcGLAnyn23TzVczyYD+8jJ8
-   7OgZcYAm85lFLrSX/yPXuC0RXOmDgUw3vWKNLfLAwZldAiP8Hup2Rff+n
-   eS45AzQvoKTUUS5N+yXJMgZgxd3KK6Rh8f0jed/scNDy5jOKKTPbTNghH
-   g==;
-X-CSE-ConnectionGUID: 665K5n9aTZqXsdgKFnGvfQ==
-X-CSE-MsgGUID: rEMrsYCtRkm1TSE6TnSJ3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5322273"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5322273"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:17:56 -0800
-X-CSE-ConnectionGUID: VPEyYaiBTbmoAo43klFV6Q==
-X-CSE-MsgGUID: wkJBRdvpQZCNje53C24nyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5629090"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:17:55 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 11:17:54 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 11:17:54 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.53) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 11:17:53 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=Me4lcuGV;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=RkG7gbIh;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=FOeGU4j4
+Received: from pps.filterd (m0297265.ppops.net [127.0.0.1])
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4I9ZmL4121911;
+	Fri, 4 Dec 2026 11:17:46 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-id:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	pfptdkimsnps; bh=EzPMuYcFRwTkicfo6B1kD4Wzf7hCcFFtlgfe6CDvt/A=; b=
+	Me4lcuGVIegLTWEnjVvLK8fyBGBZm+Q8hHYKRSbkwqsg72P7GfZBdgicF+m8GFjP
+	zy2PMP+x59iwRnKwLE6RsLnbs8SMTNICJi5Y1d40Pl6qz3HjLFkVsKX9EOHBqdQL
+	+3NRHHHnqsGk9zkcOS3dOaTBmk+W7H9uSvHSzSTssWh46J3hoykNosKb+t7ddmmy
+	y4GqYBtPUNLHHno4vc9XqbSVMohq+qRfmFaBIO4GdxOzIIHc+vH9XNHDbDb8L4K2
+	j+BwAUpCd6uHAWb9P/xx/pnhcoDeZGDvGT/3CLJtEjbHuhOzqd/KB4xksmW5oc9e
+	OLUl/H9wVpyQOHHIz12Gig==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jbq9dg1r3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:17:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1796411865; bh=EzPMuYcFRwTkicfo6B1kD4Wzf7hCcFFtlgfe6CDvt/A=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
+	b=RkG7gbIh8qFcLE+wvme9bfzHcKk629Fs0wO6reWjBHGI0Qpm4bdX3X7gKQirrD4bu
+	 VqzpsIjkLxyL5q21NiMU89CEZ7xd3J3fOuXSMl2pAiSap/aJUjAxwF11/Bh2OCmmgI
+	 d/8tBFhQkmCyTBm06u4k23SMnf+5EtJAO70mpV0DKre1FLqQDAUIJV03LFXJY5pfpH
+	 aBMxpVgKH41StysNDZoUTPCfF7HoB9acHoYiqR87sPRMKGqgGZM4niRibVe98WE/Te
+	 cWJSy4Dmgl+pwUEiM5pkDzShTyFX3EyhUa6cmtZdY+jjnpBq115YUMYpFDhygMCsRk
+	 +S0CTslvB2AUg==
+Received: from mailhost.synopsys.com (badc-mailhost4.synopsys.com [10.192.0.82])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id BE7B740136;
+	Fri,  4 Dec 2026 19:17:44 +0000 (UTC)
+Received: from o365relay-in.synopsys.com (sv2-o365relay3.synopsys.com [10.202.1.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
+	by mailhost.synopsys.com (Postfix) with ESMTPS id E0E06A00BB;
+	Fri,  4 Dec 2026 19:17:43 +0000 (UTC)
+Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
+Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
+Authentication-Results: o365relay-in.synopsys.com;
+	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=FOeGU4j4;
+	dkim-atps=neutral
+Received: from BL0PR07CU001.outbound.protection.outlook.com (mail-bl0pr07cu00102.outbound.protection.outlook.com [40.93.4.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
+	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
+	by o365relay-in.synopsys.com (Postfix) with ESMTPS id 70092401ED;
+	Fri,  4 Dec 2026 19:17:41 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Lm5+UpspFdaMiGhwKF6J40JQdGNbzcKgSxMAkac5FDzSsBC+MQEInKHh1REQfxrPue2/hP7B1DYn+LrcMN7cMQbFg+4qVZdVMckJ3jhwFe5b1Eb9lIESj31xJ930jte15olQl0e1UVLFkdJI6QUnvLxtVP66QqGEdOVLK/hpftGyfooAYDmk25d715o1Y4zLpiH519q78AFQBXv4CI5vuwLTlcL4gUjBgy04qGWxeTQsG+2gW+pNI3MGr42XKgVSAaBuVhWBuyi29XJBBQlh9Q6xTpo1XK6zTW3K9PLuMXig0SdsT5lvPiWQ2VgUkmvlB+XZsxt8/n1DV0+CpgujNQ==
+ b=D9tSgRaVXIg9T82PP7zfjaaccoLl10x+9WJj4jOtSVCH6OaTqbhlp1rzs52N9hIz6JI4SQqZknYRLPq+fJGKaHrMayHTXW/gD0pTrUmRdTzMBKGCCMbom46HNCy6ZToSWNSm2MG3O5d+uNgDLgKXKqJgRs+Bhtit5GP97D6c+j5MrgW1vboIJXpAFT5gZoLKknXgKOPm896hUjo5lfZzEhH55WQT0CwS3dAxxTV0xl7ymHqDZ0t0iIUnEg+uFHjuZTLB/OtGxI1pYX0gpFYHxELJN6qf5iGghh9rc+0h0JJPypSu7VyEz/gsdY18f1J3Qvr6eDMHz6II5bojxM4bNg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3gcCBqrtSsR7fSr5b/r40rhUBz/A21eJlSML7VZ6dlw=;
- b=mUwqXuh4O2/PdzfwqJTKZR8X2viHMofj3GVX4NnqLoyu2RaNdXFybEFKWRphgp36Feh4zkPEXkNRKU1VjfPjVLa05ED1Z76wIDoQtKEYl6l/IZt+eetW4BUrfQQmUCkhOjbG9J+Pxiu6J5qX0jryuEA8jEY7OLEL4UgIGF0pboFB2qwFRUJGnE7LhVYSt8vrO4QFTksdMURL6kPqLe1SMbDcBYzF51d3a7439BmmqdYsrmBzDe+KQbaR0IbtVd9Q21V+QgExumbcaGYGU1jazEODPJIoUU3Fk3thpVP8IkC/i1lWwUneqNWZWVlsSH/rphksf5woP+gpPQWXxpGcdQ==
+ bh=EzPMuYcFRwTkicfo6B1kD4Wzf7hCcFFtlgfe6CDvt/A=;
+ b=mABY7aGAxf5RBZvEGgBKhUfVwSuI46kuQ8Z5530j1MTC2KzHh5rERK2R5o8bH6CRSuNHn+Sm1nq42Jl2fcHiufn1ACtJ0RbXZ6YKk8RA17NsliPu7giTgXyruA9kUxMu4NCAsEEox3JtUmO1R5bnwVwFiwYr9I+Vo17K2EebMBujjAvN4wyVIUYSqM71gqu09eXbHsiZZL+LFu7xU8aXCiXUOIILzKZnRmGdqSwVgDhmmtNg5Tw5QE7cHZDSeCEn+fKJdjdOGd5sCEtdunrCUlU35KgB1mOSo8ehtM7NIim3oYW2YeRaMnJT+nVEz6nIjunjYEmNbe7Bep2t0QhjGA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by SA3PR11MB892134.namprd11.prod.outlook.com (2603:10b6:806:52e::9) with
+ smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
+ dkim=pass header.d=synopsys.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EzPMuYcFRwTkicfo6B1kD4Wzf7hCcFFtlgfe6CDvt/A=;
+ b=FOeGU4j4g7xIB+qZhnZ/2rAMDVVooEqMB5GEnskw94oAgWuQiPBV/lj73zgXebqYJFJCFSenctrrojK/GznPRdSo/IBBOhwN8PbQHp8BcsSn5goOdmjIELE3GQ3gaM+iv0xanVKZc6Pg1ShTP9WjVcumWiQvycN+Sn1WR2MvJ1Y=
+Received: from DS7PR12MB9525.namprd12.prod.outlook.com (2603:10b6:8:251::12)
+ by DS0PR12MB6606.namprd12.prod.outlook.com (2603:10b6:8:d2::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 19:17:51 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 19:17:51 +0000
-Date: Fri, 4 Dec 2026 11:17:48 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Natalie Vock <nat@pixelcluster.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>, "Arun
- Pravin" <arunpravin.paneerselvam@amd.com>, Matthew Auld
-	<matthew.auld@intel.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, "Niranjana
- Vishwanathapura" <niranjana.vishwanathapura@intel.com>
-Subject: Re: [PATCH v6 05/35] drm/ttm: Support defragmentation moves
-Message-ID: <axMR3EnVlK33+hr1@gsse-cloud1.jf.intel.com>
-References: <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-6-matthew.brost@intel.com>
- <oSBtwxXhSwSj3ZfM2wEHwQ@pixelcluster.dev>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <oSBtwxXhSwSj3ZfM2wEHwQ@pixelcluster.dev>
-X-ClientProxiedBy: MW4PR03CA0248.namprd03.prod.outlook.com
- (2603:10b6:303:b4::13) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+ 2026 19:17:31 +0000
+Received: from DS7PR12MB9525.namprd12.prod.outlook.com
+ ([fe80::4125:6ab7:5608:96c4]) by DS7PR12MB9525.namprd12.prod.outlook.com
+ ([fe80::4125:6ab7:5608:96c4%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 19:17:31 +0000
+X-SNPS-Relay: synopsys.com
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+To: Inochi Amaoto <inochiama@gmail.com>
+CC: Minas Harutyunyan <hminas@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Felipe Balbi <balbi@ti.com>, Paul Zimmerman <paulz@synopsys.com>,
+        Dinh Nguyen <dinguyen@opensource.altera.com>,
+        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        Yixun Lan <dlan@gentoo.org>, Longbin Li <looong.bin@gmail.com>
+Subject: Re: [PATCH v2 1/3] usb: dwc2: gadget: honor pullup requests in
+ core_connect
+Thread-Topic: [PATCH v2 1/3] usb: dwc2: gadget: honor pullup requests in
+ core_connect
+Thread-Index: AQHdcaGi9VmLE8X/DkmVgRzGyhTpvbdNZLcA
+Date: Fri, 4 Dec 2026 19:17:30 +0000
+Message-ID: <axMRKl7Cmflc4dmh@vbox>
+References: <20261111055628.183891-1-inochiama@gmail.com>
+ <20261111055628.183891-2-inochiama@gmail.com>
+In-Reply-To: <20261111055628.183891-2-inochiama@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=synopsys.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS7PR12MB9525:EE_|DS0PR12MB6606:EE_
+x-ms-office365-filtering-correlation-id: c16b9e65-59cd-46ab-4e17-08df523b3e2b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|3023799007|38070700021|10067099003|56012099006|261021123027099003|261021121427099003|261102123227099003;
+x-microsoft-antispam-message-info:
+ ZdKG0PemXUbcz4mYGRVNF51svoRYaVAL1dVemKDtu9vCELlD/XdMB93VsP9rk14SWnwv6s81jIT38uLh9A+xBqTP6g3+js4bamRnukljvv2d6KWOV5O3pwKe4+hI0FxNIjpHAo/M/HZnBUnDagquQgBMGlJZ+dfu3fHzhVDnkEI4AUK2P04HxFTEGG4d4lq5UdeRewnp1CINqtIBpJ7/d7He5pRPxm5vUggsU0aESgqg2uf9qGn4KGS3sGER3Vp/ImjlmiZcQQgxLjIjvl/5Way0jWTNoWrTeTGw23AAcvXFPSqXp9SeCyowADD51c8FS4eTyTvKQ18CLM7q/f1FTIKe+qfreAD9/0dnNnwpoD72SXnrnZk82n49X8Org8Oyd/NyL7i0P/glGXdcGA8qDCjfW2JH1DyA5OxD8kbGEz8qDmXQjRBgXO62WHljWFKRLt1eFUOAieJ/grpjTXhnx9Bif0BymASX8RL23AeDLVa/mQ2sJqomsSf1+QmN+jAu3K5O8bb+Egz1aG2a0CmepOhSDe6SRGmXfuqP255dV8qAChBotSH98eTA8JRLPLagSVw7znHYFUzT71EeghW/Kzt3PrKbbFwX26rYbkk483lacidoZCugbLEIY83g7xuw0pf1otqJzVok/zbouIZ2MkX17gEHsoN8xSvroVktdIoYjisLUIwExRAQusPzzb+YxnuBUQ7Jx+SycqS8nA6EKngd57FTJ9jhdLYJfDbFcUI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9525.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(3023799007)(38070700021)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?QnJsQkpaYzhFNmpGZm1OTzM1Y2ZLUG8zU1pNZFhubmx5MXYxZkNxMUg2QlBv?=
+ =?utf-8?B?RU1qTXlYSVdnbnNMaE9PRWhQbEp0d0NBTmNmajhaUnMrTG1TRVYvck5teTc3?=
+ =?utf-8?B?U28wNjZ6SyswQzY0emZFTXBqMDJSb0EyVVJsVlhCK2lqdHU0dmR3eE5KMTE0?=
+ =?utf-8?B?SjErZE1WOGpXcExuK0s1QmV5M1FGVTZiQm55QTlNMUVZWXIwNXlGaDdqSGZI?=
+ =?utf-8?B?QVN3dmxwcDFOL0pDOXZNQzM5SWVVUml3YnBFNWs5SDAwc3BiRjlrUkQ4aExs?=
+ =?utf-8?B?ajNIcWh5Z01xa0JvUWttNzN4MngvVGhaT3BIZXZkeEtTcFA3NE9DbWpyMUtn?=
+ =?utf-8?B?cFpjL2hBb2oxSTVFa3pkcTZRbjBub002dHZPdTlaTUV4MWgxM29XQUEvOUxt?=
+ =?utf-8?B?MzRuQUQ2czg3cGoxRStaZFF5VnBqZnJFcVNiYWRYcXpmZkhrRWhNdHByTnU1?=
+ =?utf-8?B?QzRLNGFQV045VUx5V3ZTNXhsbnRaN3dDdGNkVUc3SC9kSjJ0M2NlVHFQZ1RS?=
+ =?utf-8?B?b2phcS9YZGgrTmR2ZnpaR0dhVlBhNEl6dUNwRGpJKzFQcDRFVEppM2dWQnpW?=
+ =?utf-8?B?Y01mV042SWtkeVEwbVc0MFp5NjJyUEs3bWZYR1JNK3hHY1lWS2FoKzc5b2Er?=
+ =?utf-8?B?OSsyRG1vN3Y0bndDV2tkTk9ubTU5RVNid01XOWxVTEhwaVh0RlFTMmVJbHdw?=
+ =?utf-8?B?ZTdsRUpyNTVBd1J4ZE4rUHpoeUFjNGFHWDhiTk9CM0krOEFvY0ErMDZBdjhG?=
+ =?utf-8?B?S3R2S0lldEFpUU93bG16TzBVYWhVZ0lML0wxV1JBYTIyYU9iUWMyQUR1bzkz?=
+ =?utf-8?B?Z2p0VEY1dE1mQktoMHUzdTBzSllXRFFRSXVpeWdpVk55TjJhcGVSUzdkM3pG?=
+ =?utf-8?B?cG1DOGpiRS9rRk9ESHNZYkpiTkN0TnlNUzExUUJoVDEyTmFZckNZVjduckoz?=
+ =?utf-8?B?cUd2V010N2taaDJ5NkJoMVNweVJib3AvdTVFQm8vMFNWMzVTNW45NmtLd2cw?=
+ =?utf-8?B?ZFYydWJnbERzdjlSMW9TeUJSbGR1ZVJYQjg5V3Nob1gxUE5CZHQzSnFrQlZR?=
+ =?utf-8?B?M2VjeUx1cU9iKzltekQvTjJoSUY3bVovR0dQWm1iWlpoTTRSR0FHcVNsRlkv?=
+ =?utf-8?B?S2orMXFkeEdCdUFVbS9HUzQzbkl4VHJxN3I3Qk9sd1R4aE1LeWYvLzJLTGpO?=
+ =?utf-8?B?WG5VT05reTNOV0dKT29MWGdmVTBFN3diUklxZHNJYXBNVDdDanpBbUhLN0lB?=
+ =?utf-8?B?bFVYSUY3MmY0TytoTVVOelMxZW1zM01sRVRQSEtRTmhWR09rV1lEOHl5MmF5?=
+ =?utf-8?B?TFNxeThMSTIrZlh4b1lWV1lZeGxIenFIeHdwK0JKWUdHVjdiOHRVeFJlMkFP?=
+ =?utf-8?B?T2FiLzBFMmYzeDhSUitGaU5kMFdYU1M2c1psSVdIbHFjVUhaZGJVUkdEczRz?=
+ =?utf-8?B?TWxDUFM4dHp4T3BWaERpQlN2MVd3LzNlSmltMlQ1RVZrOU5YdUxXdXZjb01F?=
+ =?utf-8?B?WVRoRWdQRmQ1RWZIdytYc1ByczBDZURLdjZEb0RteFZ6RlZkYU9WbnBkZ01V?=
+ =?utf-8?B?bXpPN1RIbjcxSUI0QVlYU3h5a0wwRm01Rys3NDVEQWJ3MGZlNVoxVUFCVHFB?=
+ =?utf-8?B?R2ZxeG5LZXR2Rm9ENW16dk5HYThtcGNDUi9sckR3Tm5LZVI2RFhkNUR2cy9I?=
+ =?utf-8?B?bmQ3ZWh1Um5zNEZ4TzhtK0VObFQybkx2bTVuN3krTVFTdFV0KzdHQ3VFQ0lW?=
+ =?utf-8?B?N3NSQnJweU9PZVo5R205c2M3WlpkM21LaVh4OWxtQ25uQWNWaTFFcGlLUmsx?=
+ =?utf-8?B?aWZKQVd4UjhuamxhU3I2RTBPdXRkVWRVR0xMcWdEc29HcEozQkloVGMrQkds?=
+ =?utf-8?B?RDZsbFJEb0V0ZTJONUhHWGZLZmJWclBINk9EUHVicnkxQXJWVVpqektPOXJj?=
+ =?utf-8?B?MnQ0aWl4QVJKVXdrMXhqcFBNTUJlWGRIRTBxU0YvSXFGK3hSUkxhSEVTbU5M?=
+ =?utf-8?B?Wmp5b2VOZENIREtVbThCNzBvdkF3cDNCc2hDMlpYT0F5YlV2R25ybnpuRlk5?=
+ =?utf-8?B?N2p4L2VCd2lsT0dYQWluU2tYVFRpVnNkNDhocFhvVEJ2b252azltMXJhN2RY?=
+ =?utf-8?B?bWtZdnZBUnEyVTFhWkdIa1ZCTWRKS0RTbzVYQ1hVSEFLb3cybE5EeDBEZ0J1?=
+ =?utf-8?B?bEFjQlptODdBZ1JyRUtncFQ3aU9PdWJMbUlCa2p1aXV5cW5qM3lCTXVKVUJm?=
+ =?utf-8?B?OGpJR3FBOE1ZQk15cm12eHo1QkkzRC9aQWQxWHYya1c1Rkl0a0FnUFBlcGFK?=
+ =?utf-8?B?Q29LS3RSaHF6ampkc2hVRXZGVUpDUU9uOTZQV084ZXVGUlFhSUdMUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <514B0B98A2DA09498272EDE508341E21@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -141,454 +225,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SA3PR11MB892134:EE_
-X-MS-Office365-Filtering-Correlation-Id: e5287682-accc-492d-dbed-08df523b4a08
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|56012099006|10067099003|261009223327099003|261021135927099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261021133027099003|261028144727099003|261022115727099003|261009223027099003|261022113327099003|261026135527099003|261009221227099003|261009220027099003|261102123227099003|261026130827099003|261009221727099003|261021130227099003|18002099003|22082099003|5023799004|11063799006|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: UpS+iuNK4x49tg1T0x9iEMaEG6SRSIa5I/asvSOYov06sb6ARZKoFXp7ND70Yr50oaf8BwNthABRfB/eJbhSBV5agcECUtE3xX1nXCkpgoTtx45BnusZlVNLSM1VbvwyYnvCl248yldcjA9ujjtShD3PC8oUU1VJFk1ylIlarUY67jD23rcxfD51W8tSoyWpq8O98uY/1hmHMCoUFbV8iuSK60RAb2WwmtTe1u6r582KX+L2CDQHmv6pWQSuO+DH3fMBw71S7K8oDXBTOYy9n8oVIFS5nptKXNd6Qi6G7KrL+6vEjIql5QLo2U7FEzxP+BmJvRMCHGQtsFKzoN6Ho6XtSgLtxHF8EzDzFa+H6r8hJJsDa+e8Tyryh/yygfZWUH4+V9MffBViB/4ReJ33OatI0Xrrop8fmmJusTSZduKKuzM2yiuuEjf5HacN84wa+EQyWPi7bqsUlorIqRk1TU5wyp87Cr31SOVLshp0rgqAy+x7aLr8rySOBi540eJA55Z7vlFG/Ur4Wy13jDLSEgn2LfTvA4rKh2/aUZelh82bhKXH1a8be/a3kNhAONIlOqC/8ttjFcLwudAlSaycOihhuGHlN5p93x/iA/aKrzYI+GaQOTE2FmpQOt5CWuS3bKwimnH2wMUWezjBZr1ZB+Ht7yg9kL8o3nNTFHMzJPw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(56012099006)(10067099003)(261009223327099003)(261021135927099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021133027099003)(261028144727099003)(261022115727099003)(261009223027099003)(261022113327099003)(261026135527099003)(261009221227099003)(261009220027099003)(261102123227099003)(261026130827099003)(261009221727099003)(261021130227099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?5tWCYQ1Pcb2IDtkkKk11Rr1Uy17PRFiuUo+5ZMMFcnILbcGriYUNlBBXAo?=
- =?iso-8859-1?Q?qDdd55B/ljEi48VQ8BZUi9d7/NKwuN6VPY741XoVwekSfo9xGdm8GCkDsH?=
- =?iso-8859-1?Q?KUBNVSIQCePOu3vornLLDEkt7EndZMJjZmxf6s86EbRS0XNmttBhTV1G8Z?=
- =?iso-8859-1?Q?oUPbFJzge3eEkzDXpezfTOT2VDkfOMPrOnHTDV7XzBgS9hrSYM+MyP2LDZ?=
- =?iso-8859-1?Q?PuVLX7isQYojbvJ77id7Qu3rU+hCd8k4eorZ2xJIcJkmvVerFqIiMfHThu?=
- =?iso-8859-1?Q?eQfZtizkYM6bjV9zv6Qnt25ItbRCatZCTR8KGwnmDaLWPqB7uUHOsMd31c?=
- =?iso-8859-1?Q?2R3IY4YqAgnp5VFa3o9t57BCGuYy3ERmssrlf+JTyYLTi0siD7/bMgpbyO?=
- =?iso-8859-1?Q?yp0HXN3gjrWrlR2i9zc6XdcHYxhso2f/YT2/zKJySSYFsRev8A255OHUAc?=
- =?iso-8859-1?Q?8ArMhgRnHvXGstq56OJJZ/NiIBhB5sonOm3+C+jhDeEsru6P8y3oAbbGTH?=
- =?iso-8859-1?Q?lYVKqB6CHDQmWGEMD8LobUFCkJg6s2lBqJiOAZBM652juATjxhjfac5rTu?=
- =?iso-8859-1?Q?CHH902txhzOx192EBm0CMzgGu/OxQJip0gXFjWkFumfhmqINl7NIohKzR5?=
- =?iso-8859-1?Q?B0dls4/wlOc0DvmRkdh0TMyXlOeSrnilJqN/cILyPTN7cxEwuRTJX1hXfF?=
- =?iso-8859-1?Q?+QSFfngTWnWjrmN5uBMIKlPppFcihYleYGXeKqEedP6WRsprouePUuDGRq?=
- =?iso-8859-1?Q?SyHulL1tWdWAeflEdPdcv6pGhgGqqUG5FtW7O6ydd840fAXfFiR0piOCcF?=
- =?iso-8859-1?Q?X4WnlpHNogPpxhjBIq7jHSC9XXzBKj4g6ehQaEQG98tjEOp2mhPCEgb1BN?=
- =?iso-8859-1?Q?+nh5CMA1nx3skkiElgxDt+XVT/3O/tvKoiLZu9HwU0Ndvuj+2jRtGOEqV/?=
- =?iso-8859-1?Q?Rv54K556x8xhwxBZfn7BpaFok2MW+YklG3b4kdei1j4GYiwqer4FPRAO5L?=
- =?iso-8859-1?Q?VzoEX5cgp1KpZMKYucbLHJ3XzxjVpupiF5SxAiRZb+pgHCrUQAeOI+eFhk?=
- =?iso-8859-1?Q?K22SKBIezAb5lLJI7Izuqv8vl9plDD1cGykKPU3ln4RyR+E1LEACMLvIxN?=
- =?iso-8859-1?Q?x7PtzKcVJmymINAgWr6uHbXxXWtv8NhGFgzyrbPWsJTSrTru6Su20DvHoi?=
- =?iso-8859-1?Q?A0LxKxvLFVmR325AxBQn/+J1b7gwDpl5CBBo3sqYzJe27UeFAhRbOp1uQa?=
- =?iso-8859-1?Q?+P+XzS91OznreKKwGec4MS+KE+4n36HqFm0eXYqBdQWmm/vBOyBRi632Ro?=
- =?iso-8859-1?Q?cka+D55YJbGvq+z8l6uswdSj6w3sK69E58NPmf77tB60rYLuziir9D8qrn?=
- =?iso-8859-1?Q?WbX/Kn4Z78yvf7zwxf7TxYLipcbqbefUYjHuCr4YhsoDRJX3ZVBk0J0T46?=
- =?iso-8859-1?Q?L+zABsXWBJJpucZUPOyeRRWT6WjE4D0WLQEs20qzCcLoKlwul/3V1QyhEp?=
- =?iso-8859-1?Q?ThNXhhA8cPJOWXF9ti/pmlnqdDhzlmTov52QZNg7UnqzcNpW3a8jaOyqrd?=
- =?iso-8859-1?Q?LGssAji8fOwMiOp4phDGqp/Z5gOygtynhhMkV3OZxMHElQz/vPTPKK0Ul7?=
- =?iso-8859-1?Q?S4Lom//XkkBC1hmiNSTeeCxAF7JuzabN2KuoReCajDQsFzjeG22p7/1xnH?=
- =?iso-8859-1?Q?qWPqEdmCn6O4/27BNfM4qiHhuFLfJRkhrIQgeIHyl2Mj8/dlPaUmQ9d9qL?=
- =?iso-8859-1?Q?5dgxW6JR993k3W6IoaxXl9LlkD3KXsnZH4s3FPyq6S5YPUI4rG4bAv34pd?=
- =?iso-8859-1?Q?dePT/18prw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: CD39j/jTVnh/f81jVhL7fvbzq09WZb7VgYC9sonaFH+Mio5qe5NMhpSmDWEQ5ewx4CVVnojyEs+fmSGPINOxHgpygEVj9c57+miD5VSZiRFQ9854msHu+DacgyHrCpEvv60l3qmXZyBziMPWYxS5ybj1OVrHtLdb4mvGP7e78+lWR0al4KXY/9uyonTEMjWCzHOTmwSx9Y+rog28OCBSFYDdwnA5sOlpS3D5jtSmRWdmoONBJWJs9yQk7ydI2Z6pKJCDhrtO2CDFTdKb/ouAUfFaYULFJonprxkdfR/7nkA/eI+waRZ+UqSQQRKJVGMrd/QiLqTFjgImg3B9T15Mgg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e5287682-accc-492d-dbed-08df523b4a08
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-Exchange-RoutingPolicyChecked:
+	ATGfdWvGRArCyYEPYOVO+75AF2kXmVVGVADQMr7Ch7M/ZXAx5EyMQGLRYkxDgaNW/4zI9NcnlKBxB+oa8TPxfP1KUp4vmpHdZCAG0znsabJFNUjKYyuNDzItpdwC2Tot85JRYS7RkoZ7QQspXxJOVqC4DO/hYwI1B9k+Yxpl0nTNYUbUFFlJvWOTrrBBZXJa6wpziP0fKVCTZtgCq1ZVE2wqrhEiXhcriycECoxjZ8aBwQAWKDbZmNE3VptDrAxo2ErcbidTZZdh9e78vzByvTSiizNKjC0fQmvRHCz806P0/32hXFmG3rFDTdj0kSgsJorkAUSetya5YM+3nZt+Fw==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	B17nLHdlFkivJhBO5xgC+w8nYzltTrv+fdt38x/ZobxcKawryA2+0z/ufi8tjFH8hKyAUAlbhHnbvScxJM9CicXZNDuFJHlo+8b8GM5VIElPVbWZKM1ws2vJWXp+xhfds5p6hOhFnvWBLTaA6K9pUyYIKWDBD0Q7/wnx6cQKILtLhYpKNua3iNDW5wGZQql95xYCh+7IUm4qvXTGrk078xpX3MRXKZ748hFH5IjtUGQUmxxcRJYGAfBEwIjFc0EHlDJ7n0jh9jAE2nbaK2X0xBzbkIFcyq29kjJ/WviUhaxlMT3PiIY1KT9evdQ6UWtj9obBcdrZQrRnjlFu3GF5cE0z1utYRIIrLQact2AFf5EcqAPPkowlAK+Yq/SPaYuRoo7MHX/E0vrayOl+MmLJ1VPWzaHaqUWtW6medqbCFpYD5hqo2PSE/o2gDPwq04MDnnTDhSLdt01Q4gFw2cDjuPzbf+/onrkdYeDXeMNMkJjQNBekzvL5N/C6Tq736uDVDMfLrlxTLu/hgXTAMXGuDO5jr+9ekeryZZxavGVgw5PcWx4evyAhhp8kDX3JVhAzxSVmd8bDOECz513sp/u92maRemkbX8lqQGw8D/0F0IzLkCmdPtt9ugazUG3XnRxFqGV8JmAHwa2rqA3kXT2NYA==
+X-OriginatorOrg: synopsys.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 19:17:51.0325
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9525.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c16b9e65-59cd-46ab-4e17-08df523b3e2b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 19:17:30.9232
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: J/0sI3fwaf+7u4bZgZxHgcGlAHc1Vg/6h5RDuUtI1L5hMT6uoeI8lDKgKtb0SaqBrssYRLfsfGohlqvGkB426A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB892134
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 8dAeTnAcRMHhhClOWT0UFr70nkd0EwLGaFgCHKCcQSMfM9BjtbfiEUNAEeiz9JKuMiRot47RnIxAT2pfd2A3dQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6606
+X-Authority-Analysis: v=2.4 cv=JsFkP84C c=1 sm=1 tr=0 ts=6b1311da cx=c_pps
+ a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=-4-sGo8i1FcW4KD7_GeR:22
+ a=pGLkceISAAAA:8 a=jIQo8A4GAAAA:8 a=Wax-Lx7TSizGCJGL-u0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: GB4x1d9OH70IRxJSXgLZyFyL-a2jTym2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3NiBTYWx0ZWRfXwO9fTrF4xsCL
+ FAk4XrHoPrF0CMPjtp4W4AGAPXSEulLn933CzXGbfb8K/pAjKtEDyvNqTq+bPvfx+cibYb9bK3D
+ 9+f1wg8d8do3iunb4eJinq1TqWTxQI4=
+X-Proofpoint-GUID: GB4x1d9OH70IRxJSXgLZyFyL-a2jTym2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3NiBTYWx0ZWRfX2u+XjxQi/QlX
+ c5Svwy6zRKq/iAljFImTxjJveIt2WcKwSEaNgdSemu1zXD2LVaVISCbKYWI9wuDfrYM2pGun2fD
+ ZUYH41ugKH4/hFdhiBnre0zAb26pxK/ZjokScby6cHERWRO7GUNGay2qfgsNuXxYTjGW9VUez0e
+ 3WwY1sCQJ+ylWIcy1GBg4PQh0DHBIh/dVnvEgBuuucz9yRwFWuuNOFcTHt0PJ9T78IMAiuTWcjo
+ sgpOtY2MSqTRjfna1wBgWjUzADWHUTgRczmz+psINSlk2QOVrLpy6UfG+fI+ECcAEiQQyDcv5pf
+ ZUfodwAH9BNpI9azGSYjjNwNnKS49osxBdUSMyN09nTCcqAMFz2egLMoMx2HDhI45j80LKY3ZH6
+ SGyp2BMFZ7bSTO+NyUpukhuPdFRida/zXnHnBDUx2trF8S1kBcUMD3S7WjCyFxm8OPmR4qixBAf
+ HDQ3J2nfNCqW1k8oTbA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 bulkscore=0 suspectscore=0 spamscore=0
+ malwarescore=0 phishscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ clxscore=1011 lowpriorityscore=0 classifier=typeunknown authscore=0 authtc=
+ authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2611040001 definitions=main-2612040076
 
-On Fri, Dec 04, 2026 at 03:04:35PM +0100, Natalie Vock wrote:
-> On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
-> > Add infrastructure to let a driver re-back an already-resident BO with
-> > fresh pages (e.g. at a more beneficial order) by reusing the normal move
-> > machinery.
-> > 
-> > Add ctx->defrag, which makes ttm_bo_validate() skip the "current
-> > resource already compatible" short-circuit so a move is forced even when
-> > placement is unchanged. In ttm_bo_handle_move_mem(), when defragging a
-> > populated BO, stash the old tt, create and populate a fresh one
-> > (allocating new backing), and hand the old tt to the driver move
-> > callback via bo->defrag_old_tt for copying. On success the old tt is
-> > unpopulated and freed; if populate or the move fails, the freshly
-> > allocated backing is discharged and the BO is restored to its original
-> > tt and placement.
-> > 
-> > The old tt is handed off through bo->defrag_old_tt (reservation-lock
-> > protected) rather than the operation context. The pointer describes BO
-> > state for the duration of the move, so keeping it on the buffer object
-> > is better layering and lets ttm_bo_move_accel_cleanup() pick it up.
-> > 
-> > Because a defrag move commonly fails (beneficial-order pages are often
-> > unavailable) and then leaves the BO untouched on its original backing,
-> > defer ttm_bo_unmap_virtual() for the defrag case until the new backing
-> > has been populated and the move is about to commit. Ordinary moves still
-> > unmap up front. This avoids needlessly zapping and refaulting every
-> > userspace mapping on the common failure path where nothing moved.
-> > 
-> > Teach ttm_bo_move_accel_cleanup()'s ghost path about defrag: instead of
-> > tearing the move's source tt down synchronously, hand bo->defrag_old_tt
-> > to the ghost object so it is kept populated until the copy fence signals
-> > and then unbound and destroyed asynchronously, while the BO keeps its
-> > new tt. This lets a driver pipeline defrag teardown behind the GPU copy
-> > rather than blocking on it.
-> > 
-> > This is driver-opt-in and a no-op unless ctx->defrag is set.
-> > 
-> > v4:
-> >  - Single unmap (Niranjana)
-> >  - Warn on defrag_old_tt in TTM memcpy (Niranjana)
-> >  - comment around -ENOMEM in ttm_pool_iter_lower_order (Niranjana)
-> >  - warn on defrag in ttm_bo_bounce_temp_buffer (Niranjana)
-> > 
-> > Cc: Carlos Santa <carlos.santa@intel.com>
-> > Cc: Ryan Neph <ryanneph@google.com>
-> > Cc: Natalie Vock <nat@pixelcluster.dev>
-> > Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> > Cc: Matthew Auld <matthew.auld@intel.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-> > ---
-> >  drivers/gpu/drm/ttm/ttm_bo.c      | 90 ++++++++++++++++++++++++++++---
-> >  drivers/gpu/drm/ttm/ttm_bo_util.c | 18 +++++--
-> >  drivers/gpu/drm/ttm/ttm_pool.c    | 10 +++-
-> >  include/drm/ttm/ttm_bo.h          | 17 ++++++
-> >  4 files changed, 123 insertions(+), 12 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
-> > index 53c68e29ebc2..a32b78c80989 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_bo.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_bo.c
-> > @@ -125,49 +125,119 @@ static int ttm_bo_handle_move_mem(struct ttm_buffer_object *bo,
-> >  {
-> >  	struct ttm_device *bdev = bo->bdev;
-> >  	bool old_use_tt, new_use_tt;
-> > +	bool defrag;
-> >  	int ret;
-> >  
-> >  	old_use_tt = !bo->resource || ttm_manager_type(bdev, bo->resource->mem_type)->use_tt;
-> >  	new_use_tt = ttm_manager_type(bdev, mem->mem_type)->use_tt;
-> >  
-> > -	ttm_bo_unmap_virtual(bo);
-> > +	/*
-> > +	 * Only the BO that is the actual defrag target (moved in place via
-> > +	 * ttm_bo_validate(), evict == false) is being defragmented. The same
-> > +	 * ctx->defrag is threaded into evictions triggered while allocating
-> > +	 * that target's new backing (ttm_bo_evict_alloc()), so guard against
-> > +	 * an unrelated victim BO (evict == true) being misclassified as a
-> > +	 * defrag move and needlessly reallocating its backing.
-> > +	 */
-> > +	defrag = ctx->defrag && !evict && new_use_tt && bo->ttm &&
-> > +		 ttm_tt_is_populated(bo->ttm);
-> 
-> If ctx->defrag && !evict, any other part of this condition failing is
-> invalid and means a driver bug, doesn't it?
-> 
-> 	defrag = ctx->defrag && !evict;
-> 
-> 	if (defrag && WARN_ON(!new_use_tt || !bo->ttm || !ttm_tt_is_populated(bo->ttm))
-> 		return -EINVAL;
-> 
-> (or WARN_ON_ONCE, see below)
-> 
-
-Yes, this is corrcet. Let me adjust and s/WARN_ON/WARN_ON_ONCE.
-
-> >  
-> >  	/*
-> >  	 * Create and bind a ttm if required.
-> >  	 */
-> >  
-> >  	if (new_use_tt) {
-> > +		struct ttm_tt *defrag_old_tt = NULL;
-> > +
-> > +		/*
-> > +		 * For a defrag move, stash the current populated tt and force a
-> > +		 * fresh one to be created and populated (at beneficial order).
-> > +		 * The old tt is handed to the driver move callback to copy the
-> > +		 * contents from, and freed once the move completes.
-> > +		 */
-> > +		if (defrag) {
-> > +			defrag_old_tt = bo->ttm;
-> > +			bo->ttm = NULL;
-> > +		}
-> > +
-> >  		/* Zero init the new TTM structure if the old location should
-> >  		 * have used one as well.
-> >  		 */
-> > -		ret = ttm_tt_create(bo, old_use_tt);
-> > -		if (ret)
-> > +		ret = ttm_tt_create(bo, old_use_tt && !defrag_old_tt);
-> > +		if (ret) {
-> > +			if (defrag_old_tt)
-> > +				bo->ttm = defrag_old_tt;
-> >  			goto out_err;
-> > +		}
-> >  
-> > -		if (mem->mem_type != TTM_PL_SYSTEM) {
-> > +		if (defrag_old_tt || mem->mem_type != TTM_PL_SYSTEM) {
-> >  			ret = ttm_bo_populate(bo, ctx);
-> > -			if (ret)
-> > +			if (ret) {
-> > +				/*
-> > +				 * Discharge the freshly allocated backing and
-> > +				 * leave the BO on its original tt/placement.
-> > +				 */
-> > +				if (defrag_old_tt) {
-> > +					ttm_tt_destroy(bo->bdev, bo->ttm);
-> > +					bo->ttm = defrag_old_tt;
-> > +				}
-> >  				goto out_err;
-> > +			}
-> >  		}
-> > +
-> > +		bo->defrag_old_tt = defrag_old_tt;
-> >  	}
-> >  
-> >  	ret = dma_resv_reserve_fences(bo->base.resv, 1);
-> >  	if (ret)
-> >  		goto out_err;
-> >  
-> > +	/*
-> > +	 * Only tear down mappings after populate succeeds, as population can
-> > +	 * commonly fail during defragmentation moves.
-> > +	 */
-> > +	ttm_bo_unmap_virtual(bo);
-> > +
-> >  	ret = bdev->funcs->move(bo, evict, ctx, mem, hop);
-> >  	if (ret) {
-> > -		if (ret == -EMULTIHOP)
-> > +		if (ret == -EMULTIHOP) {
-> > +			/*
-> > +			 * A defrag move targets the BO's current placement and
-> > +			 * must complete in a single hop. A driver requesting a
-> > +			 * bounce here is unsupported: restore the original
-> > +			 * backing and fail the defrag rather than retrying the
-> > +			 * multihop with ctx->defrag still set, which would
-> > +			 * misclassify the bounce as another defrag move and
-> > +			 * overwrite/leak bo->defrag_old_tt.
-> > +			 */
-> > +			if (unlikely(defrag)) {
-> > +				WARN_ON_ONCE(1);
-> 
-> Here you use WARN_ON_ONCE (which, btw, could probably be folded into the if like so:)
-> 
-> 		if (WARN_ON_ONCE(defrag))
-> 
-> which should imply unlikely()
-
-Yes, this is better.
-
-Will change.
-
-> 
-> > +				ret = -EINVAL;
-> > +				goto out_err;
-> > +			}
-> >  			return ret;
-> > +		}
-> >  		goto out_err;
-> >  	}
-> >  
-> > +	if (bo->defrag_old_tt) {
-> > +		ttm_tt_unpopulate(bo->bdev, bo->defrag_old_tt);
-> > +		ttm_tt_destroy(bo->bdev, bo->defrag_old_tt);
-> > +		bo->defrag_old_tt = NULL;
-> > +	}
-> > +
-> >  	ctx->bytes_moved += bo->base.size;
-> >  	return 0;
-> >  
-> >  out_err:
-> > -	if (!old_use_tt)
-> > +	if (bo->defrag_old_tt) {
-> > +		/* Failed defrag move: restore the original backing. */
-> >  		ttm_bo_tt_destroy(bo);
-> > +		bo->ttm = bo->defrag_old_tt;
-> > +		bo->defrag_old_tt = NULL;
-> > +	} else if (!old_use_tt) {
-> > +		ttm_bo_tt_destroy(bo);
-> > +	}
-> >  
-> >  	return ret;
-> >  }
-> > @@ -339,6 +409,10 @@ static int ttm_bo_bounce_temp_buffer(struct ttm_buffer_object *bo,
-> >  	struct ttm_resource *hop_mem;
-> >  	int ret;
-> >  
-> > +	/* We shouldn't be bouncing temp buffers during a defrag */
-> > +	if (WARN_ON(ctx->defrag))
-> > +		return -EINVAL;
-> 
-> but here you use WARN_ON without ONCE. Any reason for that mismatch?
-> I get not wanting to spam the journal on every move if something in the
-> driver is busted, but then we should be consistent.
-> 
-
-Let's do a WARN_ON_ONCE here too.
-
-> > +
-> >  	hop_placement.num_placement = 1;
-> >  	hop_placement.placement = hop;
-> >  
-> > @@ -1090,7 +1164,7 @@ int ttm_bo_validate(struct ttm_buffer_object *bo,
-> >  	force_space = false;
-> >  	do {
-> >  		/* Check whether we need to move buffer. */
-> > -		if (bo->resource &&
-> > +		if (bo->resource && !ctx->defrag &&
-> >  		    ttm_resource_compatible(bo->resource, placement,
-> >  					    force_space))
-> >  			return 0;
-> > diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_bo_util.c
-> > index 8c5de3a0506f..21a25048d64d 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-> > @@ -161,7 +161,7 @@ int ttm_bo_move_memcpy(struct ttm_buffer_object *bo,
-> >  	bool clear;
-> >  	int ret = 0;
-> >  
-> > -	if (WARN_ON(!src_mem))
-> > +	if (WARN_ON(!src_mem) || WARN_ON(bo->defrag_old_tt))
-> >  		return -EINVAL;
-> >  
-> >  	src_man = ttm_manager_type(bdev, src_mem->mem_type);
-> > @@ -653,10 +653,22 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_object *bo,
-> >  	 * bo to be unbound and destroyed.
-> >  	 */
-> >  
-> > -	if (dst_use_tt)
-> > +	if (bo->defrag_old_tt) {
-> > +		/*
-> > +		 * Defrag move: @bo already points at the freshly allocated,
-> > +		 * beneficial-order tt that the move copied into. Hand the old
-> > +		 * tt (the move's source) to the ghost so it is kept populated
-> > +		 * until @fence signals and then unbound and destroyed, instead
-> > +		 * of being torn down synchronously. @bo keeps its new tt.
-> > +		 */
-> > +		ghost_obj->ttm = bo->defrag_old_tt;
-> > +		ghost_obj->defrag_old_tt = NULL;
-> 
-> ghost_obj->defrag_old_tt needs to be in ttm_bo_transfer.
-> (I really need to get around to the per-member-copy TODO there, I don't
-> like this footgun at all)
-> 
-
-See below, I can drop bo->defrag_old_tt. The fallout will be slightly
-different way to pipeline the destroy of the old TT - we will need 2nd
-ghost object to hold onto the old TT or a new helper. More below.
-
-> > +		bo->defrag_old_tt = NULL;
-> > +	} else if (dst_use_tt) {
-> >  		ghost_obj->ttm = NULL;
-> > -	else
-> > +	} else {
-> >  		bo->ttm = NULL;
-> > +	}
-> >  
-> >  	dma_resv_unlock(&ghost_obj->base._resv);
-> >  	ttm_bo_put(ghost_obj);
-> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> > index a053d78191f6..182e84efcd92 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> > @@ -875,9 +875,17 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-> >  	 * pages. Record it so the driver can later try to defragment the object
-> >  	 * back to beneficial order.
-> >  	 */
-> > -	if (it->beneficial_order && it->order == it->beneficial_order)
-> > +	if (it->beneficial_order && it->order == it->beneficial_order) {
-> >  		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-> >  
-> > +		/*
-> > +		 * If we are defragmenting, we only want beneficial_order, so
-> > +		 * any failure is treated as -ENOMEM.
-> > +		 */
-> > +		if (it->ctx->defrag)
-> > +			return -ENOMEM;
-> > +	}
-> > +
-> >  	it->order--;
-> >  	it->page_caching = it->tt->caching;
-> >  	it->allow_pools = true;
-> > diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-> > index cd3d3980dbce..c5205b8e8f10 100644
-> > --- a/include/drm/ttm/ttm_bo.h
-> > +++ b/include/drm/ttm/ttm_bo.h
-> > @@ -135,6 +135,16 @@ struct ttm_buffer_object {
-> >  	 * reservation lock.
-> >  	 */
-> >  	struct sg_table *sg;
-> > +
-> > +	/**
-> > +	 * @defrag_old_tt: Used internally during a defrag move to hand the BO's
-> > +	 * previous, populated struct ttm_tt to the driver's move callback so
-> > +	 * that it can copy the contents into the freshly allocated
-> > +	 * beneficial-order backing. Set by TTM, consumed by the driver; the old
-> > +	 * tt is freed (or restored on failure) by TTM once the move completes.
-> > +	 * Protected by the reservation lock.
-> > +	 */
-> > +	struct ttm_tt *defrag_old_tt;
-> 
-> FWIW, I don't exactly love stashing temporary state in BO members like
-> this.
-> 
-
-Me either. I already have defrag_old_tt in the context, so it doesn't
-need to be stashed in the BO for the ->move() vfunc.
-
-It actually needed for ttm_bo_move_accel_cleanup moving the old TT to
-ghost.
-
-Any objections to converting the code to use ctx->defrag_old_tt
-everywhere and dropping bo->defrag_old_tt entirely.
-
-Then we have two options that I see:
-
-1. A new varient of ttm_bo_move_accel_cleanup used when
-ctx->defrag_old_tt is set called driver side in ->move()
-
-2. ttm_bo_handle_move_mem creates 2nd ghost object owning delayed
-destroy of defrag_old_tt after ->move() returns.
-
-I'd lean towards options #2. I have coded it doesn't look to bad.
-
-Matt
-
-> We already have the "evict" being passed around in a similar way as
-> defrag_old_tt needs to be passed around, i.e. given to the move_notify
-> callback and then passed to accel_cleanup.
-> 
-> Maybe we could refactor the move_notify callback to take a some kind of
-> "notify data" struct that contains these kinds of parameters and then
-> add defrag_old_tt there?
-> 
-> Natalie
-> 
-> >  };
-> >  
-> >  #define TTM_BO_MAP_IOMEM_MASK 0x80
-> > @@ -194,6 +204,13 @@ struct ttm_operation_ctx {
-> >  	 * reclaim/compaction before falling back to a smaller order anyway.
-> >  	 */
-> >  	bool beneficial_reclaim_backoff;
-> > +	/**
-> > +	 * @defrag: Defragmentation pass. Attempt a move even when the bo's
-> > +	 * current resource is already compatible with the requested placement,
-> > +	 * so that the backing store can be reallocated at the pool's beneficial
-> > +	 * order.
-> > +	 */
-> > +	bool defrag;
-> >  	/**
-> >  	 * @resv: Reservation object to be used together with
-> >  	 * @allow_res_evict.
-> > 
-> 
-> 
-> 
-> 
+T24gV2VkLCBOb3YgMTEsIDIwMjYsIElub2NoaSBBbWFvdG8gd3JvdGU6DQo+IFRoZSBjb25uZWN0
+b3IgSUQgd29yayBpbml0aWFsaXplcyB0aGUgcGVyaXBoZXJhbCBjb250cm9sbGVyIGFuZCBjYWxs
+cw0KPiBkd2MyX2hzb3RnX2NvcmVfY29ubmVjdCgpIGV2ZW4gd2hlbiBubyBnYWRnZXQgZHJpdmVy
+IGhhcyByZXF1ZXN0ZWQgYQ0KPiBjb25uZWN0aW9uLiBBZnRlciBhIGhvc3QtdG8tZGV2aWNlIHJv
+bGUgY2hhbmdlLCB0aGlzIGNsZWFycyBTRlRESVNDT04NCj4gYW5kIGxldHMgdGhlIGhvc3QgZW51
+bWVyYXRlIGFuIHVuY29uZmlndXJlZCBnYWRnZXQuDQo+IA0KPiBDaGVjayBlbmFibGVkIGluIHRo
+ZSBjb25uZWN0aW9uIGhlbHBlci4gU28gdGhlIGRldmljZSB3aWxsIGtlZXANCj4gZGlzY29ubmVj
+dCB1bnRpbCB0aGUgY29udHJvbGxlciBpcyByZWFkeQ0KPiANCj4gRml4ZXM6IDUxMGZmYWE0OGVh
+YyAoInVzYjogZHdjMjogSW5pdGlhbGl6ZSB0aGUgVVNCIGNvcmUgZm9yIHBlcmlwaGVyYWwgbW9k
+ZSIpDQoNCkNhbiB3ZSBDYyBzdGFibGU/DQoNCj4gU2lnbmVkLW9mZi1ieTogSW5vY2hpIEFtYW90
+byA8aW5vY2hpYW1hQGdtYWlsLmNvbT4NCj4gLS0tDQo+ICBkcml2ZXJzL3VzYi9kd2MyL2dhZGdl
+dC5jIHwgMyArKy0NCj4gIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDEgZGVsZXRp
+b24oLSkNCj4gDQo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3VzYi9kd2MyL2dhZGdldC5jIGIvZHJp
+dmVycy91c2IvZHdjMi9nYWRnZXQuYw0KPiBpbmRleCA2YzhhOWYwNWZmZjAuLjVjOGU4NTQ5MzI4
+OSAxMDA2NDQNCj4gLS0tIGEvZHJpdmVycy91c2IvZHdjMi9nYWRnZXQuYw0KPiArKysgYi9kcml2
+ZXJzL3VzYi9kd2MyL2dhZGdldC5jDQo+IEBAIC0zNjY0LDcgKzM2NjQsOCBAQCB2b2lkIGR3YzJf
+aHNvdGdfY29yZV9kaXNjb25uZWN0KHN0cnVjdCBkd2MyX2hzb3RnICpoc290ZykNCj4gIHZvaWQg
+ZHdjMl9oc290Z19jb3JlX2Nvbm5lY3Qoc3RydWN0IGR3YzJfaHNvdGcgKmhzb3RnKQ0KPiAgew0K
+PiAgCS8qIHJlbW92ZSB0aGUgc29mdC1kaXNjb25uZWN0IGFuZCBsZXQncyBnbyAqLw0KPiAtCWlm
+ICghaHNvdGctPnJvbGVfc3cgfHwgKGR3YzJfcmVhZGwoaHNvdGcsIEdPVEdDVEwpICYgR09UR0NU
+TF9CU0VTVkxEKSkNCj4gKwlpZiAoaHNvdGctPmVuYWJsZWQgJiYNCj4gKwkgICAgKCFoc290Zy0+
+cm9sZV9zdyB8fCAoZHdjMl9yZWFkbChoc290ZywgR09UR0NUTCkgJiBHT1RHQ1RMX0JTRVNWTEQp
+KSkNCj4gIAkJZHdjMl9jbGVhcl9iaXQoaHNvdGcsIERDVEwsIERDVExfU0ZURElTQ09OKTsNCj4g
+IH0NCj4gIA0KPiAtLSANCj4gMi41Ni4wDQo+IA0KPiANCg0KQWNrZWQtYnk6IFRoaW5oIE5ndXll
+biA8VGhpbmguTmd1eWVuQHN5bm9wc3lzLmNvbT4NCg0KVGhhbmtzLA0KVGhpbmg=
