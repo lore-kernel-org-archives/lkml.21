@@ -1,107 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378463;
-	b=4R72Uys8YAdXgHlrHCqLxH1JFii+nF0sObY9I7b8U+LvMA0Cg/HivXrWG+7wGoh3+22Y
-	 kz0sO9oa+NvqODjR+kGVcUklONZnAiKMBTf3zmAo9ZcEHG/TmJD5ROj52wCZJ1lPYU+qW
-	 YcGULCenlmQaalxs/qkvm4Xf4zkwIfVvfsSIwaGVc8l3nGhElL5udSSlg5P/pSGvbDrDC
-	 /o07xZb6lKIku0VnQW2t1nkXEOz+HdJnTMiysDEaDeykF1xKxxAcFootsLwVOHFdPvy4E
-	 S5/OYKpArDMNXz+x9HvZAM4bfBTMjd2+dFmT950jv0nz4x4xZymU5ypkyWrUlVF6NgQ==
+	t=1796378489;
+	b=ZgeCpd/+VmldB5GKNQs+JVOOr+hmLZNxxyxf/HLWTq48QfkxGwaL7rYBZtKmpdYOPDhq
+	 I2LJURozcu1+OKzBfXzg7FA6u4F4xSlHjS1L4nCX70+IG9+eDoHPT6BC1oU/JkYkHUdZ6
+	 HVLKLzDBHjh0XczAmzZ5BwUpVCiWoZeIz2nCSv8elWwE5bKB71ZAufhM75ekioypKeIue
+	 Ru87/kdmyrf+RwNjVnjnqAnrJMI/Z1uj0p0gSf3DNNdWp/C93uwRzZswj/Fpzxdswviss
+	 d9Mfic/T4U0tWQ5KYbnA5MiosFk5DFUdKPrfRQlhVp0KjXqgthckty5IXhQ4Vnl4weg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-	b=mcR77+vFJfZhn/wxxHgy8T9ROTG3G+lmI/w6j01Wj7Th5siDUA6Nany7iuXlSXbOjUcb
-	 9GN4yG6eKvQPK9iLUzQbqzAl4lx9TgDHr70W+IfNolQYdLfhmni3iaj7NWFHp2Lan5uvt
-	 kVgZXjLvvvoMizX6a0gfJkcwTk5c4aP2J+IWKWfZxM09ixA8zzdWjhka8SJaGi/L+KlUn
-	 r8TUXOW+J/gFXL4eUJhR00atOp49sXytcYZTrSAIBO7Mav1DKcHIRlj8a35hcA5jmlLrv
-	 BaxsarFNqQWw7eXU6+OKhjbLD2a+bDHc9BvEt63qrYt29suPJlcjVfmyeEahAAYq9qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378489;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
+	b=3IkITdFhYVgeqqDhIycs4gqNAV/P58EKIdrn6XSykzVzpV1Yp17eUVSQAYHbia+ADOIA
+	 0KHfJNO9xzE05CCbHLN2veiQLgunP7Ks7qPwuI+y3mj3MYocIuiBo0ouA8ZDYhUsETgPl
+	 5l3CiC71pZoipEe8eWtb9nLwSWJXYUntkD8kzYVY0iAMzmKlO2SmCknnJAd06+1r80CEC
+	 MBWY1TgwKU4EHL+YXGpz6mRa2GCJKnG695+5pcb7NBjNd36cEWHcyOZx9LfCg6tWU8a0v
+	 IjrhpEGQbCj4Q7pY1uh1pSu3eqbv123BU+nf3nmSZC42R/F/I/XFN5kww9tfSAgNvQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mW5uiUMw;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UtP3px/M";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEF5606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CEF5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE8B606A322;
+	Fri,  4 Dec 2026 10:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mW5uiUMw
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so574050f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:01:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796378462; x=1796983262; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-        b=mW5uiUMwekW1Cgcaj4YeW+i93fXkdQljeRvLrfseAhvaVaFCaASi41ljasu1eSYzov
-         e3J5/nUq+XXez3BNv5bV/yVjKYLWegHsjDIM8TV25e5BnhnuOvYZ05lDAgqNrF2ukSlV
-         pg2sYFBujpQdVNrc+EQGHRO3SsgXBX1cE5kdf7al4CY521t187ne1d/e6xYMVsVxHht3
-         w93dF8yQDdLJw12H8kSS5bqWNb8lpjuJWlOtZtuyGu/KKFIzfylS1eCgvoHFgumkPxCe
-         x2ATsQro/XFhQozExeIVW+XoFCkI/hN6iGAzH/QHCCwNvzveS/xPDtA3O7ZLk+d3XSUp
-         SEcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378462; x=1796983262;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-        b=u4aHFSSpOsFZa6dtAXmeD2Kx/6xS/VEl6+NiHXdLCZXP1liKF12DGT8hOB8aNuswOh
-         FUSlE+zO8OjpacyTibVABXS2luU6VUlctk8S3KRKuXQZ/4CY6Z06LSB1nJqL1kPSHF8N
-         4wtOtxXbUb7nbUKIfwgiBJmwOgnFsnVLbEMj4aRb5SucvshCopsA/oxUuIpTGSYe6pws
-         V4ageKEt+h1vUHOPfDZ1j9++iHGSEpaUIn6BZARqzFPDX9PdgG4fLc73o+RSbo8UNCWu
-         h5KWXeeq4YEl6rzuALqgao/0LwOjaZYkJg+Tf4Glg+6BfpYb2XK7Xq+96f81w8YODwki
-         MDaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnS22/Y4aWibt4CW8K16g/l8c4UpAlf5lU/qWshJVHUKF6ccp+aB8iDOY54iig8077hx9to3ZejfY/7dc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dfwUfcEPqxrzpj2E0boD21ZhnnfD8HPuL/P0HQEVzLhgFu4wY
-	Wmsl77VaufkLS/NKrvtYSL5Q+bvpOLFybuFH7sdm88SwCDlOZvZ1RSpBrlHDNBx2wao=
-X-Gm-Gg: AZFdTZeYTDoyd8W2D7qfqLpRAC+xfXN5lvJXeJoFvvIuZT5TsjzYo+kjhlj6YSEbfIC
-	aznJFhsk7Xi0LGc2os0CVPoscobHEQO2s7+W6ByDQ0m8c5tlfAOS5rKkCr+GoR5xYiezBXZPR98
-	u3NBPeC9j+eC3VIjt3fHFBg0uEj3Z2hKXoy9pfR8Hy4ZaNNHEe5eVVeme5WpUFu/TiMQBiUJPz1
-	KqI/tYv5B90okl436uN5OQxT+yZZ42d/lxwEux/s4aXB7i9W413TeTBzYkLoI2XpgCDfDCyenfD
-	bVjsXWLyjv7Oc50YrlPOJECl5eMDBwYX3CTUlPCeT3lTsMhooDTsTWD4LNL/yRsDCcBtePbZQQl
-	WJ1BUUg9krsPj9KMtNTP+ni1lQuxzwrTzafZdbalyraJV0gVBc/5IY2lTSwZEhqjB6+KPqtD/lk
-	Ho5T7h6mGjcD3L5Q1rAZDPc1xrZVzu4KWlNbTIxvxihVRjgRBfID/jBekWGJNUWcaFVwFGaL5hv
-	JQ/sP0zNaKw2Ib2PIrwf2vw5WVBwsAQW5STIRs0eEK3OCyw26dnhFQAUC+IyGN5z0536uiFnLD5
-	kcs/0vRcfcmgxsAt/gSG7HwZgv6WIHpR10kkx0U=
-X-Received: by 2002:a5d:5f04:0:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4d1ebd95e7amr2696600f8f.42.1796378456449;
-        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm4503366f8f.24.2026.12.04.02.00.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:00:51 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axKOsolwxcVp0oxE@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtP3px/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D02E1F000C2;
+	Fri,  4 Dec 2026 10:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796378488;
+	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UtP3px/MzW3j1W9ZzV7Y/VS3ACCgtdCO+NLQfq93ta6OoPmCtT3Xq+pT12mEj13rc
+	 dJNQL3YFIFgII3FGGBLvjfJTqFAohx29SsejnqDs/s1b1keIQN9LuQW4JUuFvKNQaT
+	 zASonUobC8hrjbHxbZ5oMAy5pcFs0KqOJu4ZAO3sPkJI522dM3UQla0FAYvTLPstja
+	 Ax0suoBfzhdGDJL8rL4n+Mnr+GKrD4VUIPHbyP/MLutFTsb5zB2RbwXpl812gkwi7E
+	 VksXz3VASr9i36LD31RyCqRNSrx2F7r7NNwX3FFYifznEKzFAxduiFUw5VwUhDssqL
+	 5rv96EmhEe3rQ==
+Message-ID: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+Date: Fri, 4 Dec 2026 11:01:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,44 +51,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Mark Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+ linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+ <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
+ <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
-
-[..]
-
->>> >The comment should be improved to define what consitutes a 'format'. I
->>> >was advocating that the format should define enough to check the
->>> >signature and the challenge universally.
->>> >
->>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
->>> >
->>> >Poking at the IETF RFCs with AI a bit I think it should be described
->>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
->>> >challenge and uses the CWT packaging which defines how the signature
->>> >is placed.
->>> >
->>> >I think ARM uses this format too, IDK what AMD uses.
->>> >
->>> >The EAT itself should have information inside that describes the
->>> >"tdx-quote-1.0" idea, so we don't need it externally.
->>> 
->>> Perhaps we need 2 attributes, "evidence-packaging" and
->>> "evidence-format"? This is a bit unclear to me to be honest.
+On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
+> On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:
 >>
->>I think for now we can just have the packaging, the "CWT EAT". It is
->>supposed to be self describing so userspace should be able to
->>understand what it is after looking inside it.
->
->Okay.
+>> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:
+>> >  create mode 100644 drivers/iio/position/as5600.rs
+>> >  create mode 100644 rust/kernel/iio.rs
+>>
+>> How about adding entries to MAINTAINERS for the driver and for the abstraction?
+>> Would be good for you to get Cc'd on Rust related stuff for IIO.
+> 
+> Hi Joshua,
+> 
+> That sounds interesting, and I am available to maintain the Rust IIO
+> abstractions and the AS5600 driver, though I am not sure where to add
+> them in MAINTAINERS.
+> 
+> What do the other IIO maintainers think? Maybe they could give some
+> guidance on whether these entries should go under the existing IIO entry
+> or a separate [RUST] section, and whether I should list myself as M: or
+> R:.
 
-Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
-find this anywhere. Could someone from Intel jump in and point me to
-where this is claimed? Peter?
+For the bindings and Rust drivers I'd do something like (only a suggestion):
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 02015eaec312..9f4f09dff554 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12983,6 +12983,12 @@ S:     Maintained
+ F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
+ F:     drivers/iio/multiplexer/iio-mux.c
 
-[..]
++IIO RUST SUPPORT
++M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
++S:     Maintained
++F:     drivers/iio/*/*.rs
++F:     rust/kernel/iio.rs
++
+ IIO SCMI BASED DRIVER
+ M:     Jyoti Bhayana <jbhayana@google.com>
+ L:     linux-iio@vger.kernel.org
+@@ -13007,6 +13013,7 @@ F:      drivers/iio/
+ F:     drivers/staging/iio/
+ F:     include/dt-bindings/iio/
+ F:     include/linux/iio/
++F:     rust/kernel/iio.rs
+ F:     tools/iio/
+
+Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
+
+-- 
+Kind regards,
+Joshua Crofts
