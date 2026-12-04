@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359428;
-	b=5kT8H610eONGBDnXJlDZevFQN7IOzonoamqFX7u9mPpMik2OKqnrF+2rcCl6yDRfmj08
-	 aqoD5/KwJdw/ffPLffTihnTboXzJ7pZhmjUqpGmDj6UMZkt7ko8+i+TLzAwvLhX8cULoO
-	 S234VE843UiYkNrhdBMLGOGVrKFeRb0viTRntpnxYhAh4885O+CuZxv5SpJuQ3BE4S+Ib
-	 hzq9L/zOWp4LHrAGlGgDQUeojUIlS3fOOGx/fh1tzJNx+Hc0kN+1nZVf8qtpq75h8D0Mr
-	 XLZMwurJ1dWpZoucyAtAO3FUEC76kgrKETaoROluJErZ+XNh3lxX1HUDmNX/y/QFgGA==
+	t=1796359470;
+	b=uos1ykFRMfsEx2Kczs+pGmpt2GBJ1C/ulWnR/P6Sy0hdkiAmAkWaGlEtVzkuSpBEwmCS
+	 5MoYSGiSgez0OlQriuI0h7JYoIAC/XNi7fvy4CDJCX2E0gWAlXYY2ddyn0FhxyTVILP4K
+	 M2AFHjP4gyp5t87XJfqP4Zxa1YHYRRwgJC/LnKPjccKeaYOFeq66XE+lIq/9gTg6NusNr
+	 biBloUyDhL801Mr1bm/Mg+oFtf7wfovJ9DoJkHWd6NH77y7d9MCmGDbvJSKFon4kGm8Ca
+	 XhH7hqutMCGGDFjbZkG39/K9qPYeqJnorlSCdVAyk7pWV1ZjZt8CrAYul70fYN9FjaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yal8/GISTRxGQShsWu63/s3Ht8t74nWnAm30r06a1j0=;
-	b=TA/pn97vyIzyU1WRuSWdTKL0VdWAhWysRCFTKwdN9Zp4cHWGurB4SI5+6x2p1FNcxMH2
-	 KPaxuwtN/vFWrmQVakLIsIFk6YNF6K88ZExqwhAPODwVBAZXB2QSXBOkWs4sD8O+7AAqp
-	 FZDr1aE3fXvEGe+AZrubAtFEgggfbDl1n8AEBWoGzbpBaXG1T4q+j+yloVw85BKRlrmLU
-	 LRPPWkW7u7VbSlg2il4zdUj+eO8arSJ+Edy2fBNuYw3fUuiT+qHSuPP4OjE46W5GRvlPy
-	 pzsR/52mTeF4U/9uPMW9jk8erDWpyTgrbQt7XfyfTwnGutdGiPvxr+APJj7ZqYY6peQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359470;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
+	b=PPx874w5AoZdC4+cw11gR8VzrDgUjpJCWQ/D8/g8+Batybzch7aV/dYC08Y17K98WWFI
+	 1LyKcj/XJRkjo77G5LlBEOHD0gle102NGr3a4XTR5jib4kn4fAoMDy5b0+u6LuQWov5xL
+	 23RH3B6H4yUbvkXkKlZSzFv1oVFa5rOdfzYMNKIj/kYsZMSfPWxEkgqTGTz1Q714U4a9l
+	 xpMx4jsTnqByIctHitaGlk6gm6JsZ1D+7PLjC2daAIj4qlNt7HzslSVk/QbVK8mgO7zA0
+	 GX3IxDFJ9utQXEFAi4wBGnN7QlhQts0Ct0lvokBIBwlAtmjMEmXVVomZ+WqnSLFN71w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Sk/HWycA";
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SK/WBn38";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51635606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51635606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE16606A685
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sk/HWycA
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5363fa3d3e4so9734361cf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:43:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796359427; x=1796964227; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yal8/GISTRxGQShsWu63/s3Ht8t74nWnAm30r06a1j0=;
-        b=Sk/HWycATxrsP2l43kltyGH52XCSpNnl/LhBLIjQKqL9haqAubJwW0Hu2pXF7hG5kk
-         U+NJNum5SmbHzZvE3mYr+dWXurRyFIMr7bwlW7MMKtgn4N1cqk1h4CwdbCRSzOa2H66A
-         /0bm/jtya5+L/AV/mPKZ4yHZaY+gjfhudXFJsxGZfwbgvBOZ/ptqX4cZ9QtcmTbn4atU
-         57nklhsQt7vQy6KxB6tIKHmDBmD8m3jVyzvbhY5TWbVQoBrjwb6OwZJX1z632yFfdAx8
-         vGB4j5eGE+SfYWKTempS/Qj4pATJYM3O7FwcniHzxHlRWn8Ey1qfhNtl3G38Fi9rCDoj
-         K7/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796359427; x=1796964227;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yal8/GISTRxGQShsWu63/s3Ht8t74nWnAm30r06a1j0=;
-        b=YGpo1BUHJbKiMIaEZYdEat8ktnKJ9XeZWmqrNdJO4sQ+JpvtDT0Op8vJeJSCYN4SG3
-         TvGNwdQBZE0QVxt4NYsHehWyTexoUu/+L1bA0fFYD3KEy+FW+PyC6UP6/R4LbyyX4bvg
-         guqq5UeaisFII1LXAU02IWhYyaoBmzZ8BL5kFun+kVRMzesKvyQdc44GLwA2/YBkKu7C
-         uLusR2Zx0+ImABO1lHUOqwLa816YfP8ZXUVgznXzD5G7H+rgajvNxLbO7g4kHqcW7bmO
-         wXljejvK/23xH9t5xj0B9CDGYAsElDvSkBmKHs/yHd6O6aMIBEwkQsTg9NEQvRSBAz6L
-         y0pw==
-X-Forwarded-Encrypted: i=1; AL+hErE9dE/8Uil3q+K+tlJQxCzQ4HzXZvL+wFeprjoHQRGGwjhDrhCnJ/S2dLy1wTlOYjtGDsLHOK3PwlPQeYY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yx1PiCvvdCaEIug1N963zejsHKF/B0NAPq6Z8F0L+mWI3YMWb
-	/nqKirNFCb1XsFgsQQf6JernKixyv3qNQUWsKEwcsSv7YzdpY0Okuj+7DFjdC8tstbQKrgCf1lS
-	W7+zTqWRWvA==
-X-Received: from qtzz5-n1.prod.google.com ([2002:a05:622a:ab05:10b0:530:ea7d:fe41])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1ba8:b0:536:8f5a:628
- with SMTP id d75a77b69052e-55e38d64218mr10736481cf.52.1796359427138; Thu, 03
- Dec 2026 20:43:47 -0800 (PST)
-Date: Thu, 03 Dec 2026 23:43:46 -0500
-In-Reply-To: <179612268917.3146.3443593330313080426@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SK/WBn38
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F601F00933
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796359470;
+	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=SK/WBn38dqB7gOr46EKn7y1HJRBWilffH/lT7NZ6YGP4nwe7icJAX3aGFLKe7uD/M
+	 BLEKztI+UrIRojKEIGjVDHAj+HkSOyAaJ3sorHF3mZOujwbeEV1TnBNaIs/CuD0a/j
+	 64AcKp63wN7BdgRYuGtMbnj/09wWCrV+7GBWCbVT5lsKQPHlIl+6JCWywalsMtzHle
+	 SSSKcmdkyYhIzoOsEgnfqH3HBzRGZr6mYaMUfjPgqeWRBT8e4dqG8lhXm3eJ1w1JG/
+	 F4jqCvfgSYrpTmupN/l4Zq5L/AOpt64c1cf1Z+RW0yca2G3XVC2Ot2OD5Zvd2E8HRu
+	 2qFI4oOzDGMvw==
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9213922de73so11020666d6.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:44:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9Fr8MfSFdAG25lYxQtaPPbnipXQe4NxfNehXbIK/jdB1kUHgKWZcu1wxSb8ve5pWUdu6avKlh3FCVib4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8flV3MBZd0m14cd+ICRd/HCoO/AZfxJU26p2GQmINVt2BfY2OI
+	JGHW4s7hfHCAg5JQNfiM9+eNqPsSROWSYV58wR5nP6HhlRv3OzBudLrQl4Ad/oWyfmtMDtu7eK9
+	W1bSJuTa4edVXeXAuJYRzKExQo/4P9r4=
+X-Received: by 2002:a05:620a:468f:b0:949:6d95:f63a with SMTP id
+ af79cd13be357-94a82f179e3mr137129485a.78.1796359469233; Thu, 03 Dec 2026
+ 20:44:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,124 +58,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130100001.3346131-1-amadeus@jmu.edu.cn> <179612268917.3146.3443593330313080426@kernel.org>
-Message-ID: <willemb.1cf443602c3cb@google.com>
-Subject: Re: [PATCH net-next v3 1/2] net: phy: motorcomm: add
- led_brightness_set for YT8521
-From: willemb@google.com
-To: netdev-bot+sashiko@kernel.org, amadeus@jmu.edu.cn
-Cc: Frank.Sae@motor-comm.com, andrew@lunn.ch, pabeni@redhat.com, 
-	kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net, 
-	hkallweit1@gmail.com, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
+ <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+In-Reply-To: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
+From: Song Liu <song@kernel.org>
+Date: Thu, 3 Dec 2026 20:44:17 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+X-Gm-Features: Aa3M54qzHdML2ey9EJpKWSmcRDb7YjeeKZ4J0JhPJ36NEj4bYZhLLWKkE5YU6NM
+Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-bmV0ZGV2LWJvdCtzYXNoaWtvQCB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1
-dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwNCj4gaXNzdWUocykgdG8g
-Y29uc2lkZXIuDQoNCj4gQ3JpdGljYWw6IDAgwrcgSGlnaDogMSAoMSkgwrcgTWVkaXVtOiAwIMK3
-IExvdzogMA0KDQo+IElmIHlvdSBiZWxpZXZlIG5vbmUgb2YgdGhlIGlzc3VlcyBhcmUgbGVnaXRp
-bWF0ZSwgcGxlYXNlIHJlcGx5IHRvIGVhY2gNCj4gaXNzdWUgb2YgTWVkaXVtIHNldmVyaXR5IG9y
-IGhpZ2hlciBhbmQgZXhwbGFpbiB3aHkgdGhlIEFJIGlzIHdyb25nLg0KPiBJZiBhbnkgb2YgdGhl
-bSBhcmUgbGVnaXRpbWF0ZSBhbmQgeW91IHBsYW4gdG8gcmVzcGluLCBwbGVhc2UgbGV0IHBhdGNo
-d29yaw0KPiBrbm93IGJ5IGluY2x1ZGluZyAicHctYm90OiBjciIgYXMgYSBzZXBhcmF0ZSBsaW5l
-IGF0IHRoZSBlbmQgb2YgeW91ciByZXBseQ0KPiAob25lIHN1Y2ggcmVwbHkgcGVyIHNlcmllcyBp
-cyBlbm91Z2gpLg0KDQo+IC0gW0hpZ2hdIFRoZSBuZXcgTEVEIGJyaWdodG5lc3MgcGF0aCByZWFj
-aGVzIHRoZSBQSFkncyBleHRlbmRlZCByZWdpc3RlcnMNCj4gICAgd2l0aG91dCBob2xkaW5nIHRo
-ZSBNRElPIGJ1cyBsb2NrLg0KDQo+IFByZS1leGlzdGluZyBpc3N1ZXM6DQo+IC0gW0hpZ2hdIFRo
-aXMgcHJvYmxlbSB3YXNuJ3QgaW50cm9kdWNlZCBieSB0aGlzIHBhdGNoLCBidXQgdGhlIGV4aXN0
-aW5nDQo+ICAgIExFRCBod19jb250cm9sIGNhbGxiYWNrcyBoYXZlIHRoZSBzYW1lIG1pc3Npbmcg
-TURJTyBidXMgbG9jay4NCg0KPiAtLQ0KDQo+IG5ldDogcGh5OiBtb3RvcmNvbW06IGFkZCBsZWRf
-YnJpZ2h0bmVzc19zZXQgZm9yIFlUODUyMQ0KDQo+IFRoaXMgY29tbWl0IGFkZHMgYSBsZWRfYnJp
-Z2h0bmVzc19zZXQgY2FsbGJhY2sgZm9yIHRoZSBZVDg1MjEgYW5kIFlUODUzMQ0KPiBQSFlzLiBU
-aGUgY2FsbGJhY2sgdXNlcyB0aGUgZm9yY2UgbW9kZSBiaXRzIGluIHRoZSBMRUQgZ2VuZXJhbCBj
-b25maWcNCj4gcmVnaXN0ZXIgKDB4QTAwQikuIEl0IGFsc28gbWFrZXMgbGVkX2h3X2NvbnRyb2xf
-c2V0KCkgY2xlYXIgZm9yY2UgbW9kZQ0KPiB3aGVuIHN3aXRjaGluZyB0byB0aGUgbmV0ZGV2IHRy
-aWdnZXIuDQoNCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvcGh5L21vdG9yY29tbS5jIGIv
-ZHJpdmVycy9uZXQvcGh5L21vdG9yY29tbS5jDQo+ID4gaW5kZXggYTg3ZTgzZmRmNTkwYy4uZTBj
-NjQ3N2E1M2U0NCAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC9waHkvbW90b3Jjb21tLmMN
-Cj4gPiArKysgYi9kcml2ZXJzL25ldC9waHkvbW90b3Jjb21tLmMNCg0KPiBbIC4uLiBdDQoNCj4g
-PiBAQCAtMTc3NSw2ICsxNzc5LDQ0IEBAIHN0YXRpYyBpbnQgeXQ4NTMxc19jb25maWdfaW5pdChz
-dHJ1Y3QgcGh5X2RldmljZSAgDQo+ICpwaHlkZXYpDQo+ID4gIAlyZXR1cm4gcGh5X3Jlc3RvcmVf
-cGFnZShwaHlkZXYsIG9sZF9wYWdlLCByZXQpOw0KPiA+ICB9DQo+ID4NCj4gPiArc3RhdGljIGlu
-dCB5dDg1MjFfaHdfbGVkX29uX3NldChzdHJ1Y3QgcGh5X2RldmljZSAqcGh5ZGV2LCB1OCBpbmRl
-eCwNCj4gPiArCQkJCWJvb2wgdmFsdWUpDQo+ID4gK3sNCj4gPiArCWludCByZWcsIHZhbDsNCj4g
-PiArCXUxNiBtYXNrOw0KPiA+ICsNCj4gPiArCXZhbCA9IHl0cGh5X3JlYWRfZXh0KHBoeWRldiwg
-WVRQSFlfTEVEX0dFTkVSQUxfQ0ZHX1JFRyk7DQo+ID4gKwlpZiAodmFsIDwgMCkNCj4gPiArCQly
-ZXR1cm4gdmFsOw0KPiA+ICsNCj4gPiArCW1hc2sgPSBZVFBIWV9MRURfRk9SQ0VfRU4oaW5kZXgp
-IHwgWVRQSFlfTEVEX0ZPUkNFX01PREUoaW5kZXgpOw0KPiA+ICsJLyogMDogZm9yY2UgT0ZGLCAx
-OiBmb3JjZSBPTiwgc2FtZSBhcyB0aGUgdmFsdWUgKi8NCj4gPiArCXJlZyA9ICh2YWwgJiB+bWFz
-aykgfCAodmFsdWUgPDwgKGluZGV4ICogMykpOw0KPiA+ICsJaWYgKHZhbHVlKQ0KPiA+ICsJCXJl
-ZyB8PSBZVFBIWV9MRURfRk9SQ0VfRU4oaW5kZXgpOw0KPiA+ICsNCj4gPiArCWlmIChyZWcgPT0g
-dmFsKQ0KPiA+ICsJCXJldHVybiAwOw0KPiA+ICsNCj4gPiArCXJldHVybiB5dHBoeV93cml0ZV9l
-eHQocGh5ZGV2LCBZVFBIWV9MRURfR0VORVJBTF9DRkdfUkVHLCByZWcpOw0KPiA+ICt9DQo+ID4g
-Kw0KPiA+ICtzdGF0aWMgaW50IHl0ODUyMV9sZWRfYnJpZ2h0bmVzc19zZXQoc3RydWN0IHBoeV9k
-ZXZpY2UgKnBoeWRldiwgdTggIA0KPiBpbmRleCwNCj4gPiArCQkJCSAgICAgZW51bSBsZWRfYnJp
-Z2h0bmVzcyB2YWx1ZSkNCj4gPiArew0KPiA+ICsJaW50IHJldDsNCj4gPiArDQo+ID4gKwlpZiAo
-aW5kZXggPj0gWVQ4NTIxX01BWF9MRURTKQ0KPiA+ICsJCXJldHVybiAtRUlOVkFMOw0KPiA+ICsN
-Cj4gPiArCS8qIGNsZWFyIEhXIExFRCBzZXR1cCAqLw0KPiA+ICsJcmV0ID0geXRwaHlfd3JpdGVf
-ZXh0KHBoeWRldiwgWVQ4NTIxX0xFRDBfQ0ZHX1JFRyArIGluZGV4LCAwKTsNCj4gPiArCWlmIChy
-ZXQgPCAwKQ0KPiA+ICsJCXJldHVybiByZXQ7DQo+ID4gKw0KPiA+ICsJcmV0dXJuIHl0ODUyMV9o
-d19sZWRfb25fc2V0KHBoeWRldiwgaW5kZXgsICh2YWx1ZSAhPSBMRURfT0ZGKSk7DQo+ID4gK30N
-Cg0KPiBbU2V2ZXJpdHk6IEhpZ2hdDQo+IElzIHRoZSBNRElPIGJ1cyBsb2NrIGhlbGQgb24gdGhp
-cyBwYXRoPyB5dHBoeV9yZWFkX2V4dCgpIGFuZA0KPiB5dHBoeV93cml0ZV9leHQoKSBhcmUgYm90
-aCBkb2N1bWVudGVkIHdpdGg6DQoNCj4gICAqIE5PVEU6VGhlIGNhbGxlciBtdXN0IGhhdmUgdGFr
-ZW4gdGhlIE1ESU8gYnVzIGxvY2suDQoNCj4gSG93ZXZlciwgcGh5X2xlZF9zZXRfYnJpZ2h0bmVz
-cygpIGluIGRyaXZlcnMvbmV0L3BoeS9waHlfZGV2aWNlLmMgb25seQ0KPiB0YWtlcyBwaHlkZXYt
-PmxvY2sgYmVmb3JlIGl0IGNhbGxzIHRoZSBkcml2ZXI6DQoNCj4gCW11dGV4X2xvY2soJnBoeWRl
-di0+bG9jayk7DQo+IAllcnIgPSBwaHlkZXYtPmRydi0+bGVkX2JyaWdodG5lc3Nfc2V0KHBoeWRl
-diwgcGh5bGVkLT5pbmRleCwgdmFsdWUpOw0KDQo+IFRoZSBjYWxsIGNoYWluIGxvb2tzIGxpa2Ug
-dGhpczoNCg0KPiBwaHlfbGVkX3NldF9icmlnaHRuZXNzKCkNCj4gICAgeXQ4NTIxX2xlZF9icmln
-aHRuZXNzX3NldCgpDQo+ICAgICAgeXRwaHlfd3JpdGVfZXh0KHBoeWRldiwgWVQ4NTIxX0xFRDBf
-Q0ZHX1JFRyArIGluZGV4LCAwKQ0KPiAgICAgIHl0ODUyMV9od19sZWRfb25fc2V0KCkNCj4gICAg
-ICAgIHl0cGh5X3JlYWRfZXh0KHBoeWRldiwgWVRQSFlfTEVEX0dFTkVSQUxfQ0ZHX1JFRykNCj4g
-ICAgICAgIHl0cGh5X3dyaXRlX2V4dChwaHlkZXYsIFlUUEhZX0xFRF9HRU5FUkFMX0NGR19SRUcs
-IHJlZykNCj4gICAgICAgICAgX19waHlfcmVhZCgpIC8gX19waHlfd3JpdGUoKQ0KPiAgICAgICAg
-ICAgIF9fbWRpb2J1c19yZWFkKCkgLyBfX21kaW9idXNfd3JpdGUoKQ0KPiAgICAgICAgICAgICAg
-bG9ja2RlcF9hc3NlcnRfaGVsZF9vbmNlKCZidXMtPm1kaW9fbG9jayk7DQoNCj4gV2l0aCBDT05G
-SUdfTE9DS0RFUCwgd291bGRuJ3QgdGhlIGZpcnN0IGJyaWdodG5lc3MgY2hhbmdlIGhpdCB0aGlz
-DQo+IGFzc2VydGlvbj8gVGhhdCBjaGFuZ2UgY2FuIGNvbWUgZnJvbSBzeXNmcyBvciBmcm9tIGEg
-c29mdHdhcmUgdHJpZ2dlcg0KPiBzdWNoIGFzIGhlYXJ0YmVhdC4NCg0KPiBXaXRob3V0IHRoZSBi
-dXMgbG9jaywgdGhlIDB4MUUgcGFnZSBzZWxlY3QgYW5kIDB4MUYgZGF0YSBwYWlycyBoZXJlIGFy
-ZQ0KPiBub3Qgc2VyaWFsaXplZCBhZ2FpbnN0IGNvZGUgdGhhdCBob2xkcyBvbmx5IHRoZSBidXMg
-bG9jay4gVGhhdCBpbmNsdWRlcw0KPiBwaHlfbWlpX2lvY3RsKCksIG90aGVyIGRldmljZXMgb24g
-dGhlIHNhbWUgTURJTyBidXMsIGFuZCB0aGUNCj4geXRwaHlfKl9leHRfd2l0aF9sb2NrKCkgY2Fs
-bGVycyBpbiBzdXNwZW5kL3Jlc3VtZS4NCg0KPiBDb3VsZCB0aGUgcGFnZSBzZWxlY3QgY2hhbmdl
-IGJldHdlZW4gdGhlIHNlbGVjdCBhbmQgdGhlIGRhdGEgYWNjZXNzPw0KPiBUaGUgd3JpdGUgd291
-bGQgdGhlbiBsYW5kIGluIGEgZGlmZmVyZW50IGV4dGVuZGVkIHJlZ2lzdGVyLCBmb3IgZXhhbXBs
-ZQ0KPiAweEEwMDAgb3IgdGhlIFdvTCBjb25maWcuIEEgY29uY3VycmVudCBsb2NrZWQgbW9kaWZ5
-IG9mIDB4QTAwQiBjb3VsZA0KPiBhbHNvIGJlIGxvc3QgYmV0d2VlbiB0aGUgcmVhZCBhbmQgdGhl
-IHdyaXRlIGluIHl0ODUyMV9od19sZWRfb25fc2V0KCkuDQoNCj4gVGhlIG5ldyB5dDg1MjFfaHdf
-bGVkX29uX3NldCgpIGNhbGwgaW4geXQ4NTIxX2xlZF9od19jb250cm9sX3NldCgpIGhhcw0KPiB0
-aGUgc2FtZSBwcm9ibGVtLCBiZWNhdXNlIHBoeV9sZWRfaHdfY29udHJvbF9zZXQoKSBhbHNvIGhv
-bGRzIG9ubHkNCj4gcGh5ZGV2LT5sb2NrLg0KDQpQbGVhc2UgcmVzcG9uZCB0byB0aGlzIHNhc2hp
-a28gZmluZGluZw0KDQoNCj4gV291bGQgaXQgd29yayB0byB0YWtlIHBoeV9sb2NrX21kaW9fYnVz
-KCkgb25jZSBhcm91bmQgdGhlIExFRHhfQ0ZHDQo+IGNsZWFyIGFuZCB0aGUgR0VORVJBTF9DRkcg
-cmVhZC1tb2RpZnktd3JpdGU/DQoNCj4gVGhlIGxhdGVyIGNvbW1pdCAibmV0OiBwaHk6IG1vdG9y
-Y29tbTogYWRkIG1pc3NpbmcgdHJpZ2dlciBsaW5rIGZvcg0KPiBZVDg1MjEiIG9ubHkgY2hhbmdl
-cyB5dDg1MjFfbGVkX2h3X2NvbnRyb2xfZ2V0KCksIHNvIGl0IGRvZXMgbm90IGZpeA0KPiB0aGlz
-Lg0KDQo+ID4gQEAgLTE4MDEsMTAgKzE4NDMsMTUgQEAgc3RhdGljIGludCB5dDg1MjFfbGVkX2h3
-X2NvbnRyb2xfc2V0KHN0cnVjdCAgDQo+IHBoeV9kZXZpY2UgKnBoeWRldiwgdTggaW5kZXgsDQo+
-ID4gIAkJCQkgICAgIHVuc2lnbmVkIGxvbmcgcnVsZXMpDQo+ID4gIHsNCj4gPiAgCXUxNiB2YWwg
-PSAwOw0KPiA+ICsJaW50IHJldDsNCj4gPg0KPiA+ICAJaWYgKGluZGV4ID49IFlUODUyMV9NQVhf
-TEVEUykNCj4gPiAgCQlyZXR1cm4gLUVJTlZBTDsNCj4gPg0KPiA+ICsJcmV0ID0geXQ4NTIxX2h3
-X2xlZF9vbl9zZXQocGh5ZGV2LCBpbmRleCwgZmFsc2UpOw0KPiA+ICsJaWYgKHJldCA8IDApDQo+
-ID4gKwkJcmV0dXJuIHJldDsNCj4gPiArDQoNCj4gW1NldmVyaXR5OiBIaWdoXQ0KPiBUaGlzIGlz
-IGEgcHJlLWV4aXN0aW5nIGlzc3VlIGFuZCB3YXMgbm90IGludHJvZHVjZWQgYnkgdGhpcyBwYXRj
-aC4gVGhlDQo+IGV4aXN0aW5nIExFRCBod19jb250cm9sIGNhbGxiYWNrcyBhbHNvIGFjY2VzcyB0
-aGUgZXh0ZW5kZWQgcmVnaXN0ZXJzDQo+IHdpdGhvdXQgdGhlIE1ESU8gYnVzIGxvY2suDQoNCj4g
-VGhlIGVuZCBvZiB5dDg1MjFfbGVkX2h3X2NvbnRyb2xfc2V0KCkgZG9lczoNCg0KPiAJcmV0dXJu
-IHl0cGh5X3dyaXRlX2V4dChwaHlkZXYsIFlUODUyMV9MRUQwX0NGR19SRUcgKyBpbmRleCwgdmFs
-KTsNCg0KPiBhbmQgeXQ4NTIxX2xlZF9od19jb250cm9sX2dldCgpIGRvZXM6DQoNCj4gCXZhbCA9
-IHl0cGh5X3JlYWRfZXh0KHBoeWRldiwgWVQ4NTIxX0xFRDBfQ0ZHX1JFRyArIGluZGV4KTsNCg0K
-PiBCb3RoIHJ1biB3aXRoIG9ubHkgcGh5ZGV2LT5sb2NrIGhlbGQsIHRha2VuIGJ5IHBoeV9sZWRf
-aHdfY29udHJvbF9zZXQoKQ0KPiBhbmQgcGh5X2xlZF9od19jb250cm9sX2dldCgpLiBUaGUgbmV0
-ZGV2IHRyaWdnZXIgcGF0aCB0aGVyZWZvcmUgaGFzIHRoZQ0KPiBzYW1lIGxvY2tkZXAgYXNzZXJ0
-aW9uIGFuZCB0aGUgc2FtZSBwYWdlIHNlbGVjdC9kYXRhIHJhY2UuIFRoaXMgcGF0Y2gNCj4gY29w
-aWVzIHRoYXQgdW5sb2NrZWQgcGF0dGVybiBpbnRvIHRoZSBuZXcgYnJpZ2h0bmVzcyBwYXRoLg0K
-DQo+IElmIHRoZSBsb2NraW5nIGdldHMgZml4ZWQgaGVyZSwgc2hvdWxkIHRoZSBidXMgbG9jayBj
-b3ZlciBhbGwgb2YNCj4geXQ4NTIxX2xlZF9od19jb250cm9sX3NldCgpLCBpbmNsdWRpbmcgdGhp
-cyBmaW5hbCB3cml0ZSwgYW5kIGFsc28NCj4geXQ4NTIxX2xlZF9od19jb250cm9sX2dldCgpPw0K
-DQo+IFsgLi4uIF0NCg0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtyAgDQo+IGh0dHBzOi8v
-bmV0ZGV2LWFpLmJvdHMubGludXguZGV2L3Nhc2hpa28vIy9wYXRjaHNldC8yMDI2MTEzMDEwMDAw
-MS4zMzQ2MTMxLTEtYW1hZGV1cyU0MGptdS5lZHUuY24NCg0KDQo=
+Hi Masami,
+
+On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
+[...]
+> >
+> > Does this make sense?
+>
+> Yes, I understand the livepatch issue you are describing: when a function
+> is marked `inline` without `__always_inline` and the compiler generates
+> an instance, the implicit `notrace` on `inline` prevents ftrace (and
+> thus ftrace-based livepatching) from patching that copy, so you have to
+> convert it to `__always_inline` or drop `inline` for such cases.
+>
+> My concern is that modifying inline macros globally could lead to the
+> exclusion of inline function calls, including those within the internal
+> execution paths of ftrace and call-graph tracing, from tracing (via
+> `notrace`), thus there is a risk of the loss of protection against
+> recursive calls.
+>
+> -----
+> For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
+> `function_test_events_call()` before `preempt_disable_notrace()` and the
+> recursion counter check) call `arch_local_save_flags()` and
+> `arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
+> `current` via `current_thread_info()` before setting
+> `current->trace_recursion`, and `is_kernel_text()` (called by
+> `core_kernel_text()` in MIPS `prepare_ftrace_return()` before
+> `function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
+> architectures without an objtool-like static check for `notrace`, any
+> remaining or future plain `static inline` helper on those paths can
+> break silently.
+> -----
+>
+> Also, regarding your earlier question about `__switch_to()`:
+>
+> > Hmm.. Do we really have the protection today? For example, on x86,
+> > __switch_to is marked with __notrace_funcgraph. But __switch_to
+> > calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xt=
+ra
+> > is actually traceable.  Is this a problem?
+>
+> That is actually fine, because __notrace_funcgraph on __switch_to()
+> is specifically for function_graph's current->ret_stack tracking across
+> the current task switch, not general ftrace recursion.
+>
+> In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
+> if __switch_to() itself were graph-traced, entry would push the return
+> address onto prev_p->ret_stack while return would pop from
+> next_p->ret_stack. On the other hand, switch_to_extra() is called after
+> current_task has already switched to next_p, so `current` remains
+> next_p across both entry and exit of __switch_to_xtra().
+> This consistency is important for function graph tracer.
+
+Thanks for the explanation! I can understand the concern here.
+
+> On the other hand, if notrace is removed from inline macro without static
+> verification, an un-inlined "inline" helper called from notrace or
+> ftrace pre-recursion paths has no such safeguard. That is why I believe
+> we need compile-time validation (similar to noinstr checks) before
+> changing inline globally.
+
+However, it appears that we are using "inline" as "notrace", which
+seems wrong. IIUC, recursion avoidance is the requirement for the
+tracing subsystem, but "inline means notrace" applies to the whole
+kernel.
+
+Shall we review all the "inline" uses in the tracing subsystem, and
+add "notrace" to functions that cannot be traced. Then, we can
+remove notrace from "inline". Would this work? AFAICT, we may
+or may not need a static analysis tool for this.
+
+Thanks,
+Song
