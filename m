@@ -1,63 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420424;
-	b=LLdtmMDWGLiFr5OFRO8fXK2etPF0QFh3T1t3vMd2uQ8SokvSg3TrE6uJ3NTSLYp0b66+
-	 2y9avnt2G/mNXI/RODNxC69V9GVfUzmFiy6lDCMsmgBfXVl2mSXCj9z2gaQnRW6oMa+SP
-	 6izqNOoZS2MtL87qatCcbDbWjznR80zhjuUNAbujyhS7jMKqWhX6BIfnI70Uh7RXDOfb8
-	 /ucqao/lOwKYfWQBtJdFHZSv9YtQP7MvkVrPJwtfv7SnmyuzFIYLewtAZrOxIjRts1bLu
-	 X3laCsQ+voF0YMwxdPG/76WEEh4X5I+8jLfx6JDLF5xpD4u1zddmwr/Ksj2ZDvI63uw==
+	t=1796420429;
+	b=fwSzYfmEOLx/ebN5ftVsTl/E0oRzfP2f+1ZLNR0jWPBaVFEmKw6N9UWkcFlzMsTJK0Ts
+	 AKG59KJnhfciY2Sa0mm5DH1My/7MQ4MUQqkeveXn9stE8tXYCWpc/PegwjGz4XnMyJlN1
+	 FGSPG8v6mXoGr+uhFOkmbtPKeD2SmvJBbtws+0vxPhTlDuY7PUFS17rXAGW5o0kCtNIyv
+	 Vwsj9ku/0MK2Lv1u624tND20xiIXZEfwKkqCf70X4uLA5A3pIhjXzflMl4sKjF9n/sc9Z
+	 NKC1YyL+ZqTtdc6ffYlcYU8wn7Rs9W6agKOX+B+1Jlbicsi9UF8BZEgqz8NIEWaCHGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jFPzuVow1FGtMQ9sa8r6vtUGBDLFtF10Rd09kM20C7w=;
-	b=qpJ/xTc+dYbT0F5MVvLYK1wb8DloLwM/WtNzWxGUgADoekmuiaC6qE6VdWhtnCbMJLPH
-	 XgRtCTTGOoTjaaJFIg0fvW9SQiyugVOoX1n3IIERFG20idOcdu4vgtMJq53LtJGZlv7NU
-	 hHGOOfXuROPJ2XD/ZoQhtaqbKr2L8yCbLHP62ArlesfCueHuU7FK8XTlSFs5qv2scIuSy
-	 KFDtibGBi1rpfFL3OQHDX6fXU9WWLXskOgR5qWnvdkYwypKiRR9Z1hfgECwTbUPhXJuao
-	 VAIGaH7788WSrsCsYZei0zXJrDvq5p4bC3o/BrFgXS7HWgKVgy3UIpxvEGBe9I+IAfw==
+	bh=K+NOqHxjCJdaY2NMiMLEXpRMN6OoZgDxdDNbIS8UCn0=;
+	b=3KLf8Hz422/9jb0vggYYUrLG7cCePBj+R4UIM1BlSytzVcmXkZY1Cb0guuqDczlvqEq2
+	 Ds0/y/e3/5qsDjQkuzQ4bA8SRfeYljV1gu5vs4515/sHbro2iqMFb7qekZTWFvZb3/hcW
+	 odGzw3iqjX7GjWo2f6jP+5DAIaR2sf9uHMtFyByqaqTJB9l32+aXWMgODT+iWKymHnqwq
+	 Z1HJuQkmJBwM2J3/9Re9Y92+LX8SWOfufxlwmGND1ol7X6Pr5MI4VW6fi4yydJymiJMJ/
+	 snLp5HKvLooaeK43JYZeT/P/zGyjmhEj6ALtfpi5EbRLDqvCv+YJ0xWVd1WnFnlfDtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPrbywN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLMNkxCC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277AC60A2609;
-	Fri,  4 Dec 2026 21:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473C260A2621;
+	Fri,  4 Dec 2026 21:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPrbywN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBB3F1F00A06;
-	Fri,  4 Dec 2026 21:40:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLMNkxCC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4851F00A12;
+	Fri,  4 Dec 2026 21:40:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420423;
-	bh=jFPzuVow1FGtMQ9sa8r6vtUGBDLFtF10Rd09kM20C7w=;
+	s=k20260515; t=1796420429;
+	bh=K+NOqHxjCJdaY2NMiMLEXpRMN6OoZgDxdDNbIS8UCn0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cNPrbywN5w7ammiM9kY5Tb7S2PQG9AK0dns0WuEMZ5pnkYhaSY8nVhEEBG/H5hYpr
-	 h/gZ7CnxXavh1d55JDV72KJTYbSZOXt3J9fxf/NXC7kmXryNXbTpOx0jxwVQJxSPb/
-	 r3XM61coUyuy3yByyEjG5e9p/b8bXaZAcq1VFpO7FI6g1Nc4HOFSfPymJYDqfFwA2O
-	 LD20qTw4gMhHYqXlW5eULPiXG+6uIx2vayFLfqLiGcemKllrM7cL5yloao9m5Um01Z
-	 gUKPMMyHYjsEAGe9n8f95tcxMUnYdtardTV7QbSk8D5FcNmifypNGVVvAs2LAz+G6H
-	 RZW2kz9elUqtg==
+	b=KLMNkxCC9QkrmV+OlS1Vb5zrSXRVl+pWW22WXNQBdcq6Pu4YODfWhGb7AOsaKw+Da
+	 Axthf4mQi99E1VPXhiJL215RjX5q5RwlmDfGO21BBp5cZJEWMYa1xOnd8kwgTo4llQ
+	 20yMAoh5fA1aAfx6aRhWJKmmzmiVPC35O54jr6ccn4NgffXpDgkHwYy9ySZxZwinr2
+	 xZ9en5q7gIHl8B8kH4+eoN3eL8BXOiJzvOlxsbUrPphkeYRT2o9YvGtvp0G08v7lhG
+	 wqv8cLfBewZM2a8cvAuL43tC2zV0jmK6gcA1QVvRc4p01ZDrPPpPVmIe0PtA3neitD
+	 JxQf9KCCa/hqA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Wei Deng <wei.deng@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Imran Shaik <quic_imrashai@quicinc.com>,
+	Ishu Brar <patches@brar.si>
 Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	mani@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: hamoa: Move the PCIe and UART graph nodes to the board DTs
-Date: Fri,  4 Dec 2026 15:39:47 -0600
-Message-ID: <179642032033.1328189.10046220307542532849.b4-ty@b4>
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH RESEND v3 0/2] clk: qcom: Add SM7250 graphics clock controller
+Date: Fri,  4 Dec 2026 15:39:51 -0600
+Message-ID: <179642032066.1328189.2094204934931862420.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-hamoa-dt-fix-v1-1-55efbac840f4@oss.qualcomm.com>
-References: <20261112-hamoa-dt-fix-v1-1-55efbac840f4@oss.qualcomm.com>
+In-Reply-To: <20261116-gpucc-sm7250-v3-0-df68449f0e36@brar.si>
+References: <20261116-gpucc-sm7250-v3-0-df68449f0e36@brar.si>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,20 +75,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 12 Nov 2026 16:00:25 +0530, Manivannan Sadhasivam wrote:
-> hamoa.dtsi describes an empty port/endpoint pair under the pcie4 Root Port
-> and another one under uart14 node. Both belong to the M.2 Key E connector
-> and only the Hamoa and Purwa IoT EVKs ever wire them up. Every other board
-> including hamoa.dtsi inherits two dead nodes they never connect.
-> 
-> Apart from the dead nodes, the change also confuses the pwrctrl driver.
+On Mon, 16 Nov 2026 11:51:31 +0530, Ishu Brar wrote:
+> Add the graphics clock controller (GPU_CC) of the Qualcomm SM7250 SoC
+> (Snapdragon 765/765G/768G): a binding patch with the header, and the
+> driver. It provides the GMU clock with its Lucid PLL, the GPU CX and GX
+> power domains and the GPU SMMU vote clock. The driver is written in the
+> current style of the qcom gpucc drivers; the PLL settings, frequency table,
+> register offsets and GDSC data come from the downstream driver of the
+> platform.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: hamoa: Move the PCIe and UART graph nodes to the board DTs
-      commit: 027723ea42053453b82bbcea8a2dc835e0f30d4c
+[1/2] dt-bindings: clock: qcom: Add SM7250 graphics clock controller
+      commit: 26400296db453528b5c4bebe8582d7452d967936
+[2/2] clk: qcom: Add SM7250 graphics clock controller driver
+      commit: 04a485772080bd265b37b0cd6c969e7c1138c027
 
 Best regards,
 -- 
