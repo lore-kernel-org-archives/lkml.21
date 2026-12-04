@@ -1,68 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391095;
-	b=QIDLVpuQiHC27ms8h1xkIEgtcHD6R0+6GlPmGIL1eSNIQzj7MDhUPf5pe2uDb4bsE1YF
-	 V/LqXJzgvXXcbsrhJ0Fwvf/cqIqOcsgo/L/9w3yGrYpf95TR1LjUyXAnWGJ4MCbQQw1Vp
-	 YCOD6PHg0CHMMUwYiT7PNZBfO4nRJmruMf36Gvq3OYoa/1QuDGZLpZ0Zbxv6RmUmWzcEI
-	 ridnz2JCB9FcFXdF+b1lDi6iGMvxE4Kr15rqaTZPUgIgKdU+P9KXVKyRDIkZfKBnbpD2y
-	 /BvCG0CPl4ntqx8Phr0yaPkTa0PNUlrxV59DLlnH1BJHDPcpuTktzCku8yp2MEM2QgA==
+	t=1796391101;
+	b=BD0X43+30ngw5UttlUIbAH0kDgiqMRqOFq6BmdDMHZKgHdxjsg54FepRLV1wySwhAXCp
+	 3ObPYUPMLUYUmvwjQ/R4GBjIWuuTb9IfxWGm7ERM7T56jVpChQlL8DOHMfZ8PzUR3WkD0
+	 JXoSgBz8DKB+KcojlBtR4+Yuz3jb4UB7ghCkzPLzkoQKfMHk0E+wqNTEjq9ogL4Cxha76
+	 hT16jOc9gvaHU/H5rlt5sStEILF+tMk32gCvUy1ri/T44R9CHdr8oLB2tTiuwhajD4ap5
+	 WRZx2NKyGsXpkhLfTp6YGeXv2IWWsyh+fJ9yB3kGgd2prc8i+NbXde2aOfpoL/E2TPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391095;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=MVKr/RhIqbWUZnTSl+pRdQUzyNHatvy7heSqKExet04=;
-	b=DJIavv3wzmvg3sobIpVeSElMu2GYgFQeiNiWfFEKXESOvkJo0RSYzXFRugUKrr0DaTpF
-	 NyMEmMqL2/NbnH1mDioy92ZyVbG2pj+MhL7qVEcnq9L5kw5BaulT8RTwRjlrUQPqBIx+y
-	 ALCCPimLGYj3Ezh4ku4PxgD+xAzoA8SnyNLptoBLpDFajpev8h8JXDDUk8P6xU0A52zXw
-	 vVVPLl480V6uQlswd9eBSjjy/uLSS+5sM0DKhk0Eyk8nFdcDQvrNYNCz1CioqIl/HXPs+
-	 sgzgvDvq8wwlSpygnXsDZbA3oVzdt2rvjGYtkad5nJGSPK3sYQw0UIKVtJZlff3HlsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391101;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=NN19nkPmG58lRe6ry0n/Yv4qAyhYf1wVZQcl3dOfRaA=;
+	b=gjSUywSwLmP/5t+aEEAkYiBl9sPdBmB5y/nNjJWh1sZdRsPXeQJmkblIOpVijDtJU3yr
+	 Bk9y4QxL1/D7q/M5FsXaEZ/k4zv/4flqpXH21PoGwIyt79iWSAuiWs70Q4wrVGHbPtKLV
+	 LIhfixFk4Jvr8V6Pu3gbvNInhnxqk4APNeZ8zn/23Ejwcz6VpjTo/hdA+0WF4SGO+wGUn
+	 hk6Ykif9kEgLWTXrueStO/aI4ovKQko0MTPPq4L751+DR0Hu30CM1f4LzOgnZEnNTFshO
+	 g0VU64osYdZil1olzqUvOU6c2ZwrsRrp+gNIXModzP7jyPdC6nxZWcCIqxKXReAdmUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="mT7CN/AB";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fknqAUv6;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F039606A32C;
-	Fri,  4 Dec 2026 13:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F039606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54728606A336;
+	Fri,  4 Dec 2026 13:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54728606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=mT7CN/AB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=MVKr/RhIqbWUZnTSl+pRdQUzyNHatvy7heSqKExet04=; b=mT7CN/ABLmI8JGuU7GesiTInWN
-	mis5eD1oHsHVx6O+TCmW57SdNSDL0NDjd6zxSUwNEsts+fq8qEZUtTKL7KhSYFdT3UzL/dj1Ea92h
-	xKxPjDhRprlNYd17yXt5L+I6o7BMmccjdPly7wBdBzYdjJ4YIrszfUzVYQxUKf3N98Wo=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZTNh-003Ezo-78; Fri, 04 Dec 2026 14:31:21 +0100
-Date: Fri, 4 Dec 2026 14:31:21 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: filipp.dunsky@gmail.com
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v5 2/3] net: mdio: Add Cortina CS7542 bus
- controller
-Message-ID: <a8fb9a30-a714-44de-bce4-660cd64caed5@lunn.ch>
-References: <20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d@gmail.com>
- <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fknqAUv6
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc2e67d3;
+	Fri, 4 Dec 2026 21:31:37 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: mchehab@kernel.org
+Cc: hverkuil@kernel.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] media-go7007: Fix resource lifetime and error-unwind issues
+Date: Fri,  4 Dec 2026 21:31:32 +0800
+Message-Id: <20261204133134.1954814-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,29 +54,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-b4-cs7542-mdio-v5-2-c9b9b51bf58d@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24140d37603a2kunmc1544a8c448b3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ0kdVktPGk8YThhOSRlKGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NNQlVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=fknqAUv6yM9AHnWXBJbm+74hSv+1lwSyGFmpSZWU9BKZuWocpGBTaKKGNkFdt542KknQzramsBOcZRzFgKuDfWfDkUw1b5S4PyZAJ5b5cHWIjOvtGHmf9+ih/WMyKUKkAO2yWhR1d8T5TFxI9CJ3WOKNMlKEuJZbfPTt1efG4Os=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=NN19nkPmG58lRe6ry0n/Yv4qAyhYf1wVZQcl3dOfRaA=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 04, 2026 at 06:57:54AM +0300, Fil Dunsky via B4 Relay wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
-> 
-> Support Clause 22 reads and writes through the CS7542 management
-> interface. Retain the firmware-configured prescaler and unrelated
-> configuration bits while enabling manual operation.
-> 
-> Use sleepable polling for the bounded wait in the MDIO bus callbacks.
-> Report timeout errors directly without tracking a pending transaction.
-> Use managed bus allocation and registration to cover probe failures
-> and removal.
-> 
-> Acquire and enable the required APB input before accessing registers,
-> and retain it for the lifetime of the registered bus. Managed bus teardown
-> runs before the managed clock is disabled. The firmware MDC prescaler is
-> preserved; no clock-rate or divisor programming is introduced.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Fix the resource lifetime and error-unwind issues described in the
+individual patches.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Free the boot firmware on the two initialization failure paths.
 
-    Andrew
+
+Tian Xuechen (2):
+  media: saa7134-go7007: Fix potential boot firmware leak
+  media: go7007-usb: Fix potential boot firmware leak
+
+ drivers/media/pci/saa7134/saa7134-go7007.c | 1 +
+ drivers/media/usb/go7007/go7007-usb.c      | 1 +
+ 2 files changed, 2 insertions(+)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
