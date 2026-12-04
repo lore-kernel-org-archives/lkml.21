@@ -1,107 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346010;
-	b=V1oi/1Z5wWFuSyxw2udanZBoBMbVhSNYj6wyFwUF1w42zGyfA1NiXgz4w1rjsECL/PG1
-	 jCSWNtD9ceiGB1lk2YdQ0NKga4HU3dItTVVm1YWqM7e9KirSH3q0Sca2diOsAtVfwR8Ci
-	 8ISXTw0EaQPNkpc84UgdbJM3N705e+nu0vIoULW+LeadthSrzhDR5UAdtcF7RlNc7g+9+
-	 +ZgapOxukQqNgxYsBINZxQ7bTMGHpH18YHZ9N78ELoxA8PMzpNlSJRMzkvOnBxj807mOG
-	 vqif0/OxhTpvpfTDTgTMkKrbfjDcOAX90boJx7PBc8bjsGn4+cRrOma9iO1CyxqboAw==
+	t=1796346013;
+	b=RVSh4A4ipNBsalEibCIPeYtpccR4Z9CdC2/A065Ww7zvxMQNseTy390Bpra4B9F09i20
+	 OWWsUqeefWpG9UQ3LhjeOcWODtJdXvig0uauccZSRB+UjLIDFhFAIqvAsaHmCxs96nybZ
+	 2E2md21dUyhZGU/+/tqt11XE4MYkparpAy7YLlJILIfoyq5cQ+fB5GjsU8e3LYZdrrFqS
+	 2uRHqkQtRDy9SAPe2LbuU7PVZgZ3yeUByrJTzb2rNVQmjaaniH56qUZ4iFHC1MREOJvk0
+	 sZSIM1VZrBx3IO2DwftZ4xVG6wh3x3q/Bu/YKlBNTOgs9uQnYUqWeDK0fzySmK5CGKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346010;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yOOclrbPHj15GPlltqYGlmiE+MMUrC6KAbtavq7ejyQ=;
-	b=IvDx6PTtGdH0VqTtK1l4gN0T8o32KL7eql1AumBrwbbrgA/c+RqOZngiimxYnySNtC6G
-	 T+QUE0W0opABfT0KwQwugECGsXvy1dRZmGPP/ZROlz0ZKCAyca4cu2QCkVRRtMXcQfAXl
-	 waI5VIRfeykbyRRscHo7IQY+FU4DIGZIlImmjGwcZJfJFVYU4LJoeIYuDfp595s5CC8bs
-	 jAkDe3iTqpP0jyyljG7RgBLgJHhVn8pLFSBso0AuA0czF5rKWeG0hMTuZx9c0T/GK8KQW
-	 y4v3oCw6mlFwPTotoY2cGr7dS857iHiP9Og28p/zVUTcrxUTXyJAWc2baeFziL0njZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346013;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=LQUAHUnE5/JONDw8q3yzaPx2RdxEOT5cFGh8PaTuT3Y=;
+	b=ERvkYpc4vFt+sqooPiTcThljt/VH4FTElIscKtHILosz1d8sZJmwgDByuuCGjFm8pS9L
+	 3hprQo+Rr9TuTeJK/lG52MaJBj7Be6QX19zkyHX0OQ1Y1qoe9uZs2Iw0oCgTCD9MQgfhG
+	 3BBGBb41JtHE1bgD/gEZkLfgDNV12vTb77yymh6Yqkd9M43TM31ynLO56Ja6Q3Rf1/f9+
+	 XIzZsYagLdWuwvwDD/I1gsT1wSRdG7djeUuLmW0XxvTZRuwhe2xneaHoQsJbyybiqeiuQ
+	 YT+S0hXmaOZkIdWZy9uYWEX4CApKFVoNxCiv5X0ztAHOH65/dY2YLKFn0Z4nJyN/ZCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g7nlm8AX;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZP8gZWBE;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AE9606A680
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1AE9606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FDE606A33D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:00:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10FDE606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g7nlm8AX
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02f04a426so1423625ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:00:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346009; x=1796950809; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yOOclrbPHj15GPlltqYGlmiE+MMUrC6KAbtavq7ejyQ=;
-        b=g7nlm8AXu/BCYVC4eWENsKLjvxf9WqPgfQFyn58brl8MjdasKtCc+OSmRPx9OgfpqB
-         BNyZTZJ50kg30rCZXlwUpWZ5UwKOQ7rGxFdbC5wTnjAqAkQkti4/mBBNpOPO4df0uINj
-         MfF5KkC7jpVbzt5dj2hWPeg7fB9A6ysMLxO8SdsZguOW+6iTjsq3PbW9zrJT2azHYdRv
-         P1kgAbcpUd+J6yHK+DVA2cDAYtyU1ZHaekJLl7+0sqolE0rILtnqvQK4XCNcJDpaqtw4
-         17zR1jKKgvzIDx+Z2NBf0I9yPQ878+WL/3Ews88m3Hjn+UZPlW9/s1dszy7jyenVUdPe
-         6oDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346009; x=1796950809;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yOOclrbPHj15GPlltqYGlmiE+MMUrC6KAbtavq7ejyQ=;
-        b=govrUVtd8/dLAQxlriRGBzd8vYkMrxVfIT8z5D25ZJz1HXjFNwRLm1pv7qPQcof37o
-         kmUJ4LOkXPWCDQ9ds1dovizrvhjKoMqVs+Hk4uN+yN/n00MDQzzmeVhM3qgzfq6kdODH
-         lgc8eXwAI1cxByX3uIlnzz6dJBjXiUl1ch0jmozqY556Ld1AKX/Yzrcjm9zXvwbcmf6R
-         KCeGPtnWG8wXoU1+XXsrsZz3zHM5MBsjonSG6D84WBjYd1pP3RjYHQBalJS4OuY5Hzyy
-         gygw1Oz6xoV4iEB9W6sI8x8CN2LIU47cP+/6kYfI/e+6QJx1+q8gCkRlDHQ0u/S17J6W
-         13fw==
-X-Forwarded-Encrypted: i=1; AL+hErFXIFIQ84Sd1nVoDcLamIch6YKli0juXLDdHamERCQE0/dfZ4K6TUgWv2IKdkVvTCgMjZ9n0Orwrlv/itM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9joHuzFpT9iuMq75LoSZveSb3Dtjrih2Cc2WWKfmqd44eprj9i
-	bBFJs/2QOHV0HDarkjVX/jzrJvurbdEb/ZfJ0nzZlbzdTDRldrVg/MO9lf0ItfkQ0HY=
-X-Gm-Gg: AZFdTZdkj4djBlUuncxFlaqiSN+EVjSbSqKOPf4OnFmwNi6SsuHEAWcbBrub9svd2HA
-	rirRYmZrAc8xFqaKpee9fYdPzpgUqU7t/6qda6eTPeoq0cK7cWAe1nxpJZR5WWjqnPx9I806JJu
-	rAFfUerwpzw2kfZcEScfcdCJSk8bjybYrSH2KV5Ewv0K50tPFcWEOk8L04IiVbX5o4bGDwaR2VU
-	fZ+NLuYUuxqSc2mxm2bjCWi5v+MmAH7VwA0oQrT2X9B4syKHlW9jZHPVZr3EXLOmf4VT9qfFTb1
-	gi88afOqfER5ovs3mwL35KK+bzaYYLMimntyPnqGbsYwOxsA4wx1J+t+XKpZoRmNnrKzDzClhpO
-	HdHjhSadLXVuMN/+z8eru2p09zaKVtnZNUcfmayCINZ5QmWbJFc5we9zicU8wzcRFQOPvGIjucK
-	XzzWG71JAV8JgTRGi6xi6kYViuFYpTEOhExZjpZGKUKo4JV/dsZv0snf7m3kWcyoXVKPXiFcvBT
-	0h/Mtl8WnaLzIMm6IG/yBRUMdJdpC9VawqrbO+SPLaUcLOONFW6N/B9sRrkVd7oJ9/a8X1Nu3G9
-	qvV4Gi9xmNnUZCYPiSEgsoP2vg1DAbH2wxVoDw==
-X-Received: by 2002:a17:903:2ca:b0:2f0:96e5:1850 with SMTP id d9443c01a7336-2f1ba231ff9mr2882845ad.58.1796346008891;
-        Thu, 03 Dec 2026 17:00:08 -0800 (PST)
-Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm2148285ad.48.2026.12.03.17.00.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 17:00:08 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v3 7/9] arm64: dts: phytium: add PE2204 SoC and Phytium Pi V2.1 board dts
-Date: Fri,  4 Dec 2026 08:59:03 +0800
-Message-ID: <20261204005905.29740-8-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261204005905.29740-1-idleassetsd@gmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ZP8gZWBE
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 3DEAA140010F;
+	Thu,  3 Dec 2026 20:00:12 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 20:00:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796346012; x=1796432412; bh=LQUAHUnE5/JONDw8q3yzaPx2RdxEOT5cFGh
+	8PaTuT3Y=; b=ZP8gZWBEMUQzhhen+2NFlYg85INPAzE6Djxc71z+muQ5ndd4Dn9
+	Z8H42wUmHtHoHi1beJfDWqJ5heQH68kA1o+c0Jp5aT39yWGEcwdP5M+Tsaj1Sh57
+	yVqtXK3ElMNxTI3rf2Myb7XgeVUpq9OKk9uQNUITy4hU6dUsFYp+FA5jMBavaxk2
+	2ZlN96pDgGfY0/rEh6r0n6o2xL5yF8Pe7mSx7NctelqQqfld5M+daU9ePBO3Q9Yq
+	JOXB9vT71q3fczkyRoq/vg7crrUU9pwNIVZaX9D1gJ9WkrdhDSMtS8JCn10nfA6h
+	qbsseHoIZt/50XFWNPj9OS0elPpPFuhou0A==
+X-ME-Sender: <xms:nBASa0NT51dUe7pInhiK2U8BZXLUFN3m2mOrxLCnrHui06jE6xgU1g>
+    <xme:nBASa4yzMPfSW3m63PajpmlN1sjG5zaDNfFGrb6u1pd5VW3HA9YzBnBboZjF7Q097
+    fmdUSognlJxTO33332RwMjtDq2o38p4xAEPMsd9-19g6MhR-_054mSk>
+X-ME-Received: <xmr:nBASa1twXZtGNDBz5_uqzevcofQA0H8iazpED2AIt4qiFSnwtRhZm_JUASql>
+X-ME-Proxy-Cause: dmFkZTFI2KILngVtrN6sHEDe+mjOncJP6rJqxxS8+jXNf/C7V8B1SCnk7dgyKzCTxiR6Iv
+    GaEgGjlC5t0+WISHmzsLZ3FlP+cik3L+0YQqUpJwPYeVaUNy8Yfghrakbk1YpRWlsgP8/O
+    aadJ462qJq1q2dZeKhCDd74qN3fi4/R9awT9VvtUFEcN2JT155pR62zAhxStUijppNIv6P
+    rrLdNBIRdhmR+sDljFzJidymehYJIb2vKK3aAsX7tVuIi5F+ODi2ST38llFIslphRec3PS
+    ZvB0h6kjGEPcZ9mFFYq3LalUNOnGO3c9YYmPlFMil69WOahgN2pcLKBT6y8S0jxc7h2FQw
+    lr/w89TE/+UrnO98xUM6+9UL6bDuP9Khvml/2OYlos2X7K19DkzeG/0asdoCRnBOxAu7EX
+    YyCnBekQMV/ldCK7q+NdDp0vAdhd1F2C2p4e9QA1TjxlE3NS47431TU4fY4bGV5eSF4s35
+    vkPAc28K33JWvv5lZxor1FVIEYcJQ4bM/wYtUG+fEH2he0tcFq/K3GJ/67/qWtKvCh9hY9
+    60ssvXRASUfsYEAQ+77iSXJ89MmJDeCb2+HACQ62LzJnfQZCqtovrLoekNjkJUhHd3xTdZ
+    FYT3pKiTxlQ6DFDSGdGQ35E5UA15i1UE0cyxnY5XiamFFjDgBaX360wbkGkQ
+X-ME-Proxy: <xmx:nBASa57mNOYgRf_gLkE3gw-DG_oD3LyxnL0TusOS75ePzC2KGMkdHA>
+    <xmx:nBASa8Q4S7Hi9ajwGNxNWbeW3Iq23ksllbjBTobubE2ktqv1SfIgWQ>
+    <xmx:nBASawoq5Hk8KATkhdL4WJTXrn3B8yqdTlSvGnAdIDpDU5QTByXpPw>
+    <xmx:nBASayJ1NfQkYiAcGDdJP5nJ3lH7NLfc3GH-mQhEB_RlnV14XvKw8Q>
+    <xmx:nBASayOYXeeHmW6LHm1wnYYIrbMdJ4225eNyyta0eSUJwQp7j2g1LjLo>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 20:00:10 -0500 (EST)
+Date: Fri, 4 Dec 2026 12:00:14 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Artem Novak <artem122novak@gmail.com>
+cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
+In-Reply-To: <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com>
+Message-ID: <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org>
+References: <20261202073219.96697-1-artem122novak@gmail.com> <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org> <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,355 +91,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary=83233281686938701179634601438
 
-Add minimal bootable Device Tree sources for the Phytium PE2204 (E2000Q)
-SoC and Phytium Pi V2.1 (4 GiB) single-board computer, describing the
-big.LITTLE FTC664/FTC310 CPU topology, PSCI, one PMU per CPU type using
-GICv3 PPI partitions, GICv3/ITS, ARMv8 architected timer, memory layout,
-firmware reserved regions, and PL011 UART console with its fixed 100 MHz
-clock.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-The low RAM bank ends at 0xfb000000 (omitting the top 80 MiB of the
-2 GiB window, 0xfb000000-0xffffffff), which is permanently reserved for
-resident SCP/TF-A/OP-TEE secure firmware. The two explicit
-reserved-memory nodes protect additional resident TF-A/PBF firmware
-regions that the vendor U-Boot does not inject dynamically at boot time.
+--83233281686938701179634601438
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Based on original work by Shaojun Yang <yangshaojun@phytium.com.cn>.
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
----
- arch/arm64/boot/dts/Makefile                  |   1 +
- arch/arm64/boot/dts/phytium/Makefile          |   2 +
- .../boot/dts/phytium/pe2204-phytiumpi-v2.dts  |  51 ++++
- arch/arm64/boot/dts/phytium/pe2204.dtsi       | 238 ++++++++++++++++++
- 4 files changed, 292 insertions(+)
- create mode 100644 arch/arm64/boot/dts/phytium/Makefile
- create mode 100644 arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v2.dts
- create mode 100644 arch/arm64/boot/dts/phytium/pe2204.dtsi
+On Thu, 3 Dec 2026, Artem Novak wrote:
 
-diff --git a/arch/arm64/boot/dts/Makefile b/arch/arm64/boot/dts/Makefile
-index f2d7cd6eb5..4605ba7f0f 100644
---- a/arch/arm64/boot/dts/Makefile
-+++ b/arch/arm64/boot/dts/Makefile
-@@ -28,6 +28,7 @@ subdir-y += mediatek
- subdir-y += microchip
- subdir-y += nuvoton
- subdir-y += nvidia
-+subdir-y += phytium
- subdir-y += qcom
- subdir-y += realtek
- subdir-y += renesas
-diff --git a/arch/arm64/boot/dts/phytium/Makefile b/arch/arm64/boot/dts/phytium/Makefile
-new file mode 100644
-index 0000000000..a24bc7f0ff
---- /dev/null
-+++ b/arch/arm64/boot/dts/phytium/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_PHYTIUM) += pe2204-phytiumpi-v2.dtb
-diff --git a/arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v2.dts b/arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v2.dts
-new file mode 100644
-index 0000000000..ba4da6a0ad
---- /dev/null
-+++ b/arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v2.dts
-@@ -0,0 +1,51 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Device Tree Source for Phytium Pi V2.1 (CEK8903-E2KQ, PE2204, 4 GiB DDR4)
-+ *
-+ * Copyright (c) 2023-2024 Phytium Technology Co., Ltd.
-+ */
-+
-+/dts-v1/;
-+
-+#include "pe2204.dtsi"
-+
-+/ {
-+	model = "Phytium Pi V2.1";
-+	compatible = "phytium,pe2204-phytiumpi-v2", "phytium,pe2204";
-+
-+	aliases {
-+		serial1 = &uart1;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial1:115200n8";
-+	};
-+
-+	memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x0 0x7b000000>,
-+		      <0x20 0x00000000 0x0 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		/* Resident TF-A / PBF secure boot parameter table */
-+		firmware@80000000 {
-+			reg = <0x0 0x80000000 0x0 0x10000>;
-+			no-map;
-+		};
-+
-+		/* Resident secure monitor / firmware high-memory carveout */
-+		firmware@2000020000 {
-+			reg = <0x20 0x00020000 0x0 0x1e0000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&uart1 {
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/phytium/pe2204.dtsi b/arch/arm64/boot/dts/phytium/pe2204.dtsi
-new file mode 100644
-index 0000000000..e4cfabc632
---- /dev/null
-+++ b/arch/arm64/boot/dts/phytium/pe2204.dtsi
-@@ -0,0 +1,238 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Device Tree Include for Phytium PE2204 SoC family
-+ *
-+ * Copyright (c) 2021-2024 Phytium Technology Co., Ltd.
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+/ {
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	sysclk_100mhz: clock-100mhz {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <100000000>;
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu_b0>;
-+				};
-+			};
-+
-+			cluster1 {
-+				core0 {
-+					cpu = <&cpu_b1>;
-+				};
-+			};
-+
-+			cluster2 {
-+				core0 {
-+					cpu = <&cpu_l0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu_l1>;
-+				};
-+			};
-+		};
-+
-+		cpu_b0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc664";
-+			reg = <0x0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			i-cache-size = <0xc000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_b0>;
-+		};
-+
-+		cpu_b1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc664";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			i-cache-size = <0xc000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_b1>;
-+		};
-+
-+		cpu_l0: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc310";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <516>;
-+			i-cache-size = <0x8000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_little>;
-+		};
-+
-+		cpu_l1: cpu@201 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc310";
-+			reg = <0x201>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <516>;
-+			i-cache-size = <0x8000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_little>;
-+		};
-+
-+		l2_b0: l2-cache0 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-unified;
-+			cache-size = <0x100000>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+		};
-+
-+		l2_b1: l2-cache1 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-unified;
-+			cache-size = <0x100000>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+		};
-+
-+		l2_little: l2-cache2 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-unified;
-+			cache-size = <0x40000>;
-+			cache-line-size = <64>;
-+			cache-sets = <256>;
-+		};
-+	};
-+
-+	pmu-ftc310 {
-+		compatible = "phytium,ftc310-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_partition0>;
-+	};
-+
-+	pmu-ftc664 {
-+		compatible = "phytium,ftc664-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_partition1>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		uart0: serial@2800c000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800c000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@2800d000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800d000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@2800e000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800e000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		uart3: serial@2800f000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800f000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		gic: interrupt-controller@30800000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0x0 0x30800000 0x0 0x20000>,
-+			      <0x0 0x30880000 0x0 0x80000>,
-+			      <0x0 0x30840000 0x0 0x10000>,
-+			      <0x0 0x30850000 0x0 0x10000>,
-+			      <0x0 0x30860000 0x0 0x10000>;
-+			ranges;
-+			#address-cells = <2>;
-+			#size-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <4>;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+			its: msi-controller@30820000 {
-+				compatible = "arm,gic-v3-its";
-+				reg = <0x0 0x30820000 0x0 0x20000>;
-+				msi-controller;
-+				#msi-cells = <1>;
-+			};
-+
-+			ppi-partitions {
-+				ppi_partition0: interrupt-partition-0 {
-+					affinity = <&cpu_l0>, <&cpu_l1>;
-+				};
-+
-+				ppi_partition1: interrupt-partition-1 {
-+					affinity = <&cpu_b0>, <&cpu_b1>;
-+				};
-+			};
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+};
--- 
-2.47.3
+> Hello,
+>=20
+> On Wed, Dec 2, 2026 at 5:38=E2=80=AFPM Finn Thain <fthain@linux-m68k.org>=
+ wrote:
+> > With which bootloader did you test your patch? How shall reviewers test
+> > it?
+>=20
+> I tested the decompressed kernel under QEMU,
+> but I haven't tested a bootloader loading the Zstandard compressed
+> image directly.
+>=20
 
+If this is intended for CONFIG_VIRT then it's hard to see much benefit.=20
+You can help reviewers to understand the problem that your patch solves by=
+=20
+following the usual kernel development process:
+
+    "[the patch] description can be as long as is required; it should say=
+=20
+    what the patch does and why it should be applied to the kernel."
+
+> Regarding the reviewers part, I will provide steps on how to verify
+> the target in the v2.
+> Also how am I going to reach out to them?
+>=20
+
+Please read Documentation/process/5.Posting.rst
+and so on.
+
+> > A compression level of 19 would be infeasible on m68k hardware as it's =
+too
+> > expensive to uncompress it. Compared to level 1, level 19 costs about 3=
+0x
+> > the CPU time (measured on this IA32 laptop, with huge caches relative t=
+o
+> > 68040).
+> >
+> > Recall that any bootloader needs sufficient RAM for the dictionary, the
+> > uncomressed kernel image, plus an initrd, as well as whatever overhead =
+is
+> > imposed by the loader operating system. So your code probably won't wor=
+k
+> > on small systems (anything with less than about 32 MB of memory).
+> >
+> > $ f=3Dvmlinux ; zstd -1 -c < $f | ( time zstd -M1M -dc ) | cmp - $f
+> >
+> > real    0m0.089s
+> > user    0m0.037s
+> > sys     0m0.000s
+> > $ f=3Dvmlinux ; zstd -19 -c < $f | ( time zstd -M8M -dc ) | cmp - $f
+> >
+> > real    0m2.835s
+> > user    0m0.049s
+> > sys     0m0.005s
+> > $ f=3Dvmlinux ; zstd -19 -c < $f | ( time zstd -M7M -dc ) | cmp - $f
+> > /*stdin*\ : Decoding error (36) : Frame requires too much memory for de=
+coding
+> > /*stdin*\ : Window size larger than maximum : 8388608 > 7340032
+> > /*stdin*\ : Use --long=3D23 or --memory=3D8MB
+> >
+> > real    0m1.404s
+> > user    0m0.002s
+> > sys     0m0.000s
+> > cmp: EOF on '-' which is empty
+> > $
+>=20
+> Oh I see. I'll revise the patch to v2 in a day or so.
+> Also one more thing: does your testing laptop have i386 instructions
+> or familiar?
+>=20
+
+I don't plan to use zstd on IA32. That 30x I quoted was merely a ballpark=
+=20
+figure intended to give you some insight into time-space tradeoff involved=
+=20
+in data compression in case you're unfamiliar with it.
+--83233281686938701179634601438--
