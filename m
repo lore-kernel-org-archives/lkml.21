@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384519;
-	b=rE03Do/XAiubDnh93NfI/Dustjne4zSgeOYuABRWPCxa7Jcj1oJm1jtyLL/T+9O9Qn6g
-	 DqkHVvtge4pFFnUpalZSQV98RM8qHTK84MJmRBqT96bt8RpkJQMuPG1IkXZAFcFammsoE
-	 HsSjJL/RkaO/wKaN+O1M9u6A4Zvk2TUBGLr5ZvrceVJT+GGd0wfcmlt/Zid8wmtmaMJAe
-	 CHaUKl+whNfM+zY54mBEALfUv+E5xny1eY+3ikuC5pz7K3QlVZSo1sXnInrBwy6htgcHa
-	 SSWhKEqPRbOLPrZFa9NFwefYw7sL89FogJ6qjyGBFc8X3kQid6lbfpgVV91EfP4DM5w==
+	t=1796384557;
+	b=tVnlQOdpuHsL/2WGK1Xf+rcZSviPT3YzIL/XhXprps1PNYcjPsdOdVzKvQkXNDqFIpHy
+	 XzFnz7MHaX581Q4Y2a5jC7uFY5DVdsm2uV+2EV1EHv2H93WQQBowpIOgPL4qTZ2mOtIiQ
+	 hpqM7XARxJ8sDKOG1MlCq0MrqOMjMai8wXXG2nij6zqQAyibvsWVWHbV5t3jQxym1FRvB
+	 9TV1ZXqHWLKwR7Vbw4A/WdSPDLad+yXKrnwrfVYF/tcJRv6DffBNiz3yXgquyr4TDpN+r
+	 L9HySitWC0h8MObo61eRcVmDw9WvuczK4LJ166LqZUMtwYG/lIjAkxxHU1Zw+0DbcUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
-	b=UmKFBCsQSUBCPBMAQp45iM+oYJ0UKEQ9PtZFt4fH9pDlkCuvBHsguriIBt8xUeYMtXqh
-	 Fdf2njnIqUSIj/TUapdSJyrBCiuyn+LEVnAEAJ3n8QRNATvut4Sdp9flNrpHRYMCfhRRi
-	 vxq2cHAJr1BD4Quh5D2FdI0F6L87iVwoihOtsReJiuUGu+O1ankMqxjSlL73g2v50D4Y/
-	 ZCT58a5rydirA+IQIsyI3Se0PHs3qzCaGuR+k8/a8wXSmVnNmfCb1aei7jcLGExRnAtGZ
-	 YSPdyCBPTQVJaaDvbbEpAEmnR/9ThlM4qpEsvmHkN/tvCoupWAy5//E6L7djEpnIixQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384557;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HRFecsKiviLI00LdHa0vtxgn1AAZzptrHtrZQ2ISnd4=;
+	b=PV5Klo65ZngVpogHLX4uGI27w0+/4+6zgSl0ryP54Jsldw5uUGEwvpzRYBi0qdlMtdyK
+	 4MY5rSiOWjAwYP4kI7SQ3N9OX3DBsT5ZCMPf86n5CNxjiH4pY4/EJhmhYawLwQQWKkem6
+	 RaSS0GjT8EjOXCi44Wp5kFamWs07uH39vEI6tbIB8sAF0kdBiE1Onvdq6c+qBNYsEXAa3
+	 gnXoXSXn5PCujePeGwUTTWsJa2JVEqdH02UmL7NSPKICVRjxnRveHO+o2uLLw+6E5ZRV3
+	 DnirzCoIKp9NPyqfPGSpnul2Pa982BlyxEXhU1grVrELNSBKkW43sEMpwzZwh1ZmQBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNhFVOkJ;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="irRXj7/G";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4793B606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:41:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4793B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626E7606A322;
+	Fri,  4 Dec 2026 11:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNhFVOkJ
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso1934299eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:41:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796384518; x=1796989318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
-        b=VNhFVOkJHbdIG8F7JqV0udSgUPQyLk8LiFWM4kZzPBelj7h3e/lHRdHPosgxNXPwQ5
-         Q7ZZ23r5g3+BQtvob7Xr62qvZxYjuACZJYZF5wge5RtwYYjkmB3Y9fbAsOXxSeN9I7o3
-         lBfU2msJMgnqYMA3LL5p+PzLcM/HqlhhgJA99lUXGfu6ovAwJ6ldpCS/vAb13p6gqNuo
-         XbAXA6AJ99C5vwhgkQIbk8FxbUESt6OwBDBMmnmnMi0FwKGHXlsDbBlCeO1f0reBzt5u
-         Ne5on7otcrI3hdLA1ih48ZlEqGYbrqckP18fzJuejqk5iRSMX7+slUArdUyE0KzIEeEV
-         Bv8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384518; x=1796989318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
-        b=O0V5FcpZIsGmuU80WvjY1viqUoXXH+36QyP3dg2Nq6/9CDyLXhL2/YQQCZ/uvfvoJM
-         A1nldTYWtq5ZNx00cWJNgqJU9O5AYj0JVBoKh/qQJYtiCeZJcREiouvkCIts8PmlrPuq
-         668yO5kmXa3w1VqI54OBpPqQR6JQbB0/Y03NvMvVnx/cjS3ygJZwEsIcLfX5WU0M81xh
-         TDM5kCmRx0/6Y13DY1AUCFEBkYuLoG/17yxQvnrM1veJrXDiOG+n7ruIoEHme9HXM7bV
-         /TSSygGwP3WXl2MBOEmI2Wp9ivd05g4kPYFdrDZd8yIH4imheTy7nJXaU8pCfbfPZE6T
-         StVA==
-X-Gm-Message-State: APuU4Z/zPREV31fve15JOKEt8RGbjFUrURP03XIQtDEtgR4pDeclHQ9E
-	2a7JeRO/rDCT523NHQRkwgRWFttyAURDZVhk3UPQnwem4zIejsntnlY/
-X-Gm-Gg: AZFdTZczOWW5YeIydR891XrTAFA2d93YZTDSmI9tC+DjEoX9GBQ600IZ2coA7K8Ks2p
-	ncHbY5g73xwobsHcCEcVjJeysay5fePrpVTVwGkPqOTEWjX6r2ac14GL3R4goc4/nxg9+9zm7Zp
-	ZgqQmqAgFDF/NM0ykEgIXyPgk/QpR9bvpcICo7ShI1qkpng/4Qw/87mMmmxFDcl7XJWiuZixqd/
-	Fi5d628bJhJzHYRZuSmj3G7KoIKUodCXnJNtNu14Y8ucIANqDz7gvLUeUyzAjyMT4k1c5x3bb+2
-	iqXRTKVu81M/aPB2AYjeKfeVL/VsbL3/8HipAOR3b5Xgpq+oAFmyomWXXYA/44lO1WLWQv5taIn
-	KXMQtofuoHGlcVCQ6FwWLJ/9sjGCmhNa2qxu7lrDXDT7ozIkohjV3TUBbo+ZTfbECHN7/wjrurb
-	bJ8KCta68VKvvqGMNb1+pKcyFFJb8fH+JnK4a1+nnOiMI2wr3f/EpStWw2hhlBuoFQ3T2JvIzCG
-	JdZjuoEiyO3Yp7oHzqTiAYZsYFu4R26upNTI3tJZmDdcwlChNFPkZg5dtkcgM8OlG31qC8pUg6j
-	/N6gl4jxGoe+UHaFSBStV5yG5OijcqYNUJotqHoARiNDkHiSLK9h
-X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr1783881eec.41.1796384518147;
-        Fri, 04 Dec 2026 03:41:58 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm8143692eec.4.2026.12.04.03.41.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:41:57 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] sound: Add a generic result header
-Date: Fri,  4 Dec 2026 11:41:22 +0000
-Message-ID: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irRXj7/G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6FE51F000C2;
+	Fri,  4 Dec 2026 11:42:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796384557;
+	bh=HRFecsKiviLI00LdHa0vtxgn1AAZzptrHtrZQ2ISnd4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=irRXj7/Gvp4DgFewbkAP96mAk1j0msE2ZUqgvwon+sUWsjGftVFa/PHcHF+2hKZ3Z
+	 dT40+WyPtCDDu7KqzigPaItQrWpOpsDTIpCC3o52pwMqv+g0GM9qtkgFXutrCQNFGW
+	 zwKezs26Z4qpbS3ZRNxn3cXCUij74WeWwS0rmF+E=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	David Laight <david.laight.linux@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Waiman Long <longman@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 0193/1167] locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering
+Date: Fri,  4 Dec 2026 18:53:40 +0900
+Message-ID: <20261204100707.089924102@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,107 +68,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add include/sound/snd_result.h to provide a common result
-structure for sound APIs.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-Some sound APIs return unsigned int values but also use
-negative error codes to report failures. Since the return
-type is unsigned int, negative error codes are converted
-to unsigned values. This makes it hard to tell whether
-the returned value is an error or a valid result.
+------------------
 
-For example, returning -1 from an unsigned int function
-produces 0xffffffff, which could also be a valid value
-returned by the function. This makes it difficult to
-handle errors when the full range of unsigned values
-can be used.
+From: Peter Zijlstra <peterz@infradead.org>
 
-The new result structure uses a type field to identify
-what kind of value is stored. It supports error codes,
-signed integers, unsigned integers and pointers. Helper
-functions are provided to create each type of result.
+[ Upstream commit 1b9e01fcc47aff00d2fd64693c5dcd620eff5865 ]
 
-This allows sound APIs to return errors and different
-kinds of values without using special values to indicate
-errors.
+The atomic_cmpxchg() in osq_wait_next() removes the current CPU's node
+from the tail of the queue and puts @old_cpu back.
 
-More result types and their corresponding helper
-functions can be added later as needed by other
-sound APIs.
+This is very much like an 'unlock', which is RELEASE, rather than
+ACQUIRE.
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Additionally, on success (the only case where the ordering is
+effective), this returns NULL which means both callsites will do nothing
+more, there are no subsequent operations to order against.
+
+Furthermore, the osq_lock() caller will then return false, indicating
+failure to acquire -- the mutex must go block. Again, not making a case
+for ACQUIRE.  Neither atomics nor locks provide ordering on failure.
+
+Since ACQUIRE makes no sense, while RELEASE makes it more symmetric with
+osq_unlock(), switch the ordering. This then makes osq_unlock()
+consistently RELEASE.
+
+Fixes: c55a6ffa6285 ("locking/osq: Relax atomic semantics")
+Suggested-by: David Laight <david.laight.linux@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Waiman Long <longman@redhat.com>
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/sound/snd_result.h | 61 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 include/sound/snd_result.h
+ kernel/locking/osq_lock.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/sound/snd_result.h b/include/sound/snd_result.h
-new file mode 100644
-index 000000000000..61503675e7fb
---- /dev/null
-+++ b/include/sound/snd_result.h
-@@ -0,0 +1,61 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Generic result type and helpers for sound APIs
-+ * that need to return an error code or a value of
-+ * a different type.
-+ *
-+ */
-+
-+#ifndef __SOUND_RESULT_H
-+#define __SOUND_RESULT_H
-+
-+enum snd_result_type {
-+	SND_RESULT_ERR,
-+	SND_RESULT_INT,
-+	SND_RESULT_UINT,
-+	SND_RESULT_PTR,
-+};
-+
-+struct snd_result {
-+	enum snd_result_type type;
-+	union {
-+		int err;
-+		int i;
-+		unsigned int u;
-+		void *ptr;
-+	};
-+};
-+
-+static inline struct snd_result snd_result_err(int err)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_ERR,
-+		.err = err,
-+	};
-+}
-+
-+static inline struct snd_result snd_result_int(int value)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_INT,
-+		.i = value,
-+	};
-+}
-+
-+static inline struct snd_result snd_result_uint(unsigned int value)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_UINT,
-+		.u = value,
-+	};
-+}
-+
-+static inline struct snd_result snd_result_ptr(void *value)
-+{
-+	return (struct snd_result) {
-+		.type = SND_RESULT_PTR,
-+		.ptr = value,
-+	};
-+}
-+
-+#endif
+diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
+index ebb1493915ce9..b3748ed287ebb 100644
+--- a/kernel/locking/osq_lock.c
++++ b/kernel/locking/osq_lock.c
+@@ -53,7 +53,7 @@ osq_wait_next(struct optimistic_spin_queue *lock,
+ 
+ 	for (;;) {
+ 		if (atomic_read(&lock->tail) == curr &&
+-		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
++		    atomic_cmpxchg_release(&lock->tail, curr, old_cpu) == curr) {
+ 			/*
+ 			 * We were the last queued, we moved @lock back. @prev
+ 			 * will now observe @lock and will complete its
 -- 
-2.55.0
+2.53.0
+
+
 
