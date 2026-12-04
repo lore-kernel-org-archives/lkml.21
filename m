@@ -1,93 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356962;
-	b=t4shXY+rMgbugc+Hg+2RyB9orQ3/MtwEwCMyCXlGaoyWeIP6XJsb+bIQ/Gmjv/kz8IiR
-	 VTL1MaKntXreoEvVkvt9J+46Aor+T3qc6b9k3SL8pfXtlKKp8itEouOHtrGOXpE9zHNgS
-	 IVa7MDYI+NNfWlFe/64bHunCC1Q5Dzy3R/2Y0T5C3gU5c82Sh2NUX+IB4A06xTkRtIl3W
-	 pweYQDWuhN7t6XelfEEdzs4mFfhPlhRdjtHHLDoa0Up2SoEupg5c186tdgQ70D4batIMa
-	 CTi1FECTxTDvK/QfuSWVOhIXWDd2NDxEK1B92kJ2VR/dWmfh2x35Id+NLnwrB0D9vAQ==
+	t=1796356994;
+	b=iB+09hAnWU4vSK7spKLjbUWCTk5Y0q7aL6hJ5QyB66gghJinbS/nE6AFuqk7dGPyCkBO
+	 Cm6aEIUt10d/NejKiz0d+2IPiVrOHTp8SA1ACXcKRYyxRq0094/v3/XR1lxGdtLkLFble
+	 idcUgy2p6s/UyKE0hbIZIFahfSp/0ip8bN6J62Bi24qQAKFqIpwzKEEPzSSIolTfDN7EH
+	 +qkmyFWuxKrEqYNwcg8ysyrrbQRWMhr2jmoTVSryuqr/wda4HdMzACPdG09Ek6KxnRBgh
+	 OAc5fkX9dwr1pGWfGydq3oZbO5vQoGRNgEsfxsQrV8ccyybHyecPOMI9ZB3t5fOC6gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356994;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NRUe+DfY+Kpzz+7G2G/ew7M5W2xS1PkeLlx2MJzUAvk=;
-	b=WYovvMDDB5SE+5HigtIdwVPgapVlMpNng7HNoTdvEGtKLHp6yrkfAYwbE5vrFKuNPdWs
-	 HvuWh4IKsr9Y1PCLUKyYTGb2pzCKJ7AeshuFAJLQfxIROS1ZTM9Z68O5bMGSWDPqP2BsR
-	 f0ammu7s0rvtOrQm+drInipud05WxNaB+ekXFYx2N+hmkRW31Pmf7llC5bh+DBhLUsTmn
-	 vszkQylDgJ0qndXx9NbyVbK2ffd03FOGq5A8M7ezWPdMqDz6lmmsAx9M8qiVPsd3a+KHt
-	 K9CEWEWPgvzXmuQHBecx51lPW8ni0QKILP/HRjQtnShFmP6Ln+IqinkHwUe8ncdmvhA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=DTAH3Lckwgp3giAF12zYKAhaX6nOfFOLPijqlv7FSUc=;
+	b=RisXGuCbhiRQjhjryrggkky7/lAk+6jcTSASZs314v7xXXfVjwD4h3WTcg/QUb79++T3
+	 AcWzCKLT0AGlr2xB2VMwNSIdlyT7PLm9l0DVd+CLz/9FY+3eDc1Pzay+BpYShet6Z4s7j
+	 Sov0NuM1mLWYZWaVBmyW3qLyTHFydUglONJV0TE48x7/AwZq4MA7rxDPk6H8+tR5FJwlR
+	 TvSQmj6GtjS7NNFCPy6tsEFCQZeI7AQvxHHtuAT3nOQxMfYuU/aMLyN7TAs2xBhmp99R6
+	 YJcUFeyj5/6+YmdGuYYHjT79ujfn2xlIixH7J0CnsYAzv1uetzXaljo+w+sLEcxzx+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcnPiqGP;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZ9kdKcH;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8442C606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:02:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8442C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E931606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E931606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcnPiqGP
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so278661f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:02:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZ9kdKcH
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921db6a9009so6078376d6.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:03:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796356961; x=1796961761; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NRUe+DfY+Kpzz+7G2G/ew7M5W2xS1PkeLlx2MJzUAvk=;
-        b=zcnPiqGP0mjQhAO+/HJ7KwEAOmJpVaGJmrxNTZ+ztdMnloMT0zlR3XZ/QbvN3A7PKS
-         6FyS2ytxjt6Wx6QSbRE3n4suyD5TM3VI94MY3rfRn0JFWSkSB+JERpbjSddBDtKARgT/
-         APE2Oacjrn2Wq3VUHq5Kx9iHBhoqlHQQZ2QAfl3qb3x/t+0KMN8OSVjRiPFFJ2IM0VhY
-         1/FIYDPz4y/CB+5JJOfLMjDsO99qHxAYHcseqvVbDyjw5k3WuLbEe8fkturOfKFGttOS
-         A8jEW7uxymmzx1X2NMhxVkITfOnmW3MZaVsdRg6RpZI8gPy605wWHGWjjSMSS6Ief4QX
-         2QFQ==
+        d=google.com; s=20260707; t=1796356993; x=1796961793; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DTAH3Lckwgp3giAF12zYKAhaX6nOfFOLPijqlv7FSUc=;
+        b=iZ9kdKcH5NgtNDikFgktWn2r5qdAQXiKMScfCsVbovkmH8xjCUeor2v+y54JKuW9lX
+         WlogVQd2rhB8WpjlYUKoRwTLL+mT9tE0UvYGBnPXgPAa1Nqvq/Z4qBRgbX0Cy1Nmz7fr
+         ku3mmL6tGbHSBR9uN96kx45WWcCNQm9wF3BHp0+PFDRBVuJRFpJGrouYURoqPTxtf/Mm
+         XNjAMWmAWGrhuJQ64QRy4gPzAQd1WnsBnQjXrt6AOoXfo4PhLtBfZm3GqkzHgHIEfb8s
+         GWghJorOZ/n+8VdNoTCAxxST0McAuAaqrG0zvsw56RkHav/MXA9ztl6kaDkkcle9YJlU
+         Q+LA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356961; x=1796961761;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796356993; x=1796961793;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NRUe+DfY+Kpzz+7G2G/ew7M5W2xS1PkeLlx2MJzUAvk=;
-        b=aY/Ojc1eBTXebnN7dcNfvXL2r+9jB57MoNpup0om/WrPiV+ZRe/44W1zo8ZNjT56fS
-         4OtvpfUEOR8G5yLfIWdXuz7xLM89Ydau9UKLPamCe1iH8fciuNN0jWs/aCU9zctTdJcQ
-         QYU7XOXMdMM0nkc2VwL85dmOFP8eLAJth/fSKv1xx84lctL89oFq7JLyHSlzG1TUkOu2
-         h/2vXs82MoXbP+LekrjvX2tZk9yUM9+lrLFfF6ncQbInDmcGyTUW8kiqFnWPBbF/bp1o
-         y3PA+EnjOWrG7/NSE2VguOvZuaPMr2UqdJale64vv5rVsJoj6DHByv6QdQYIv+ducbBC
-         vFRw==
-X-Forwarded-Encrypted: i=1; AL+hErF1fcrx6O9LhItE3N98PxG1w63/rD4RAy8o+OsoXZ33xnJ4ch2apEvGrc4zJr6jNOU9gcJwt+/c8SOSW8E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rQTZOK8Ngqt8bV4XHFoSq1GUAkARjjAuKrm4Ammm17bm61J1F
-	Rz5dEVmL7XSIzD5GE7sNWIMNz6M1SYQ2fSkdh25dTFgFvgLe5jFHMiSB
-X-Gm-Gg: AZFdTZcIq6g9hOFL+Uwh3bzXg6iHo1xJH4SZm+j2U2MIkclfqIntmHJw/wFh1eqi3om
-	/xv87n4qvvAhc3HdLAHBvNHi4/DTr2ILDvZe7B1JQ4gx5KLvaG7nfAAIEvxVfmFj/lMpFc4DufB
-	JLrt2tZ5RX3CRrYXvTmiEEHpmZqfYYH/2BPz1k1UTglFQMnGKdpbMW9TZD7bIQ99+Cy2fRPWBW9
-	8k0Tfji4BW9xTnQkPJxW4oh1dMmM0Jw2UWVFkFSqpFCdYQsZ2YGDq+j2ndQCAXLP6W2oLANgENI
-	X9WAl37eS9nqE9/DFzAUEolpC5ogY9iGjjyrZmgiiAfx5tIYTO4xUlJtmb4AFzxWhxDp4CdgBqV
-	F92IWKcPxRvlP7qpFBVyiaUMUxIsLcNpX1gumY4mWVy2PWoYUwFVtft3oprAx/PPj1ItpgHHo3G
-	Nrs4tvT6HBlWgSWVsuIQXLoteV+2pta5ZGVTlVjL6X7vQaMkGeT77ZiuAUD+/9i1wCEt7ogyOg+
-	DEWfkxSaVHL9jr/Nrysc0HnVdCD3r3NVFvmLWATbCGdNseCv1jJVRIJevpll9JilX+45716OlCH
-	/bZUvyR9d6wlVcU9gfDCdQGbenFhUdSaf7LFjjFqT6LYUAq+Re9we58yyc9C5l9t1FaHWDawtiB
-	YFf96enylpiXDZg==
-X-Received: by 2002:a05:6000:240f:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4d1e2360259mr1436445f8f.2.1796356960727;
-        Thu, 03 Dec 2026 20:02:40 -0800 (PST)
-Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435dbccsm2943192f8f.47.2026.12.03.20.02.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 20:02:39 -0800 (PST)
-From: David Carlier <devnexen@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] tracing/filters: Fix MATCH_END_ONLY on dynamic char arrays
-Date: Fri,  4 Dec 2026 04:02:38 +0000
-Message-ID: <20261204040238.5221-1-devnexen@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        bh=DTAH3Lckwgp3giAF12zYKAhaX6nOfFOLPijqlv7FSUc=;
+        b=o6oBChoTKUAozVWWbr2BKmc9kKmXoDP7hLk0zST4pVVp/W3QkVeIST8yO3QOKqm8YM
+         zJj2YgIGdKOm2xCayHu374x0QTstpMO7y3zKH+20WBQ6wHeOm4n5Ygdtkh22zdrz+TQY
+         w4k1tzIQGK+flfo4V7cgkacNCwv7PgZGg93jKWISc8ErHZkwFBE2kjAwEFNYL8B2L1d0
+         UdzZ7PM3Dho24WGHt1PieY/eXF8xHcYo8HKBgrdPhN+kmOHhlppITju7P6Y6aB/5sh2M
+         9qwKEIzzeQbmiVzo6acBOWmPBpH8XHfMM16wQLghEpa+4SXSEpy0tT9LPFOJHeo1QJRw
+         7Wag==
+X-Forwarded-Encrypted: i=1; AL+hErFLcW84fzqsLF5PF4emd/rRRigimbqocCpba2aiu3qQaQ3IzupIJi5x39Q5g31XvclosEvstkkK5sEYgxI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AXQIANELgFt6aBb9U480wxTYgaVqv9xkiITvUsd4G6LSJ8NbG
+	KC4GSsg8O4wbcC3Gm/rJNRHoLhE3c0Tb35xkV/KGsSgdQbbPo1DOYbH9kvLSWSls9HMaYxPqjG2
+	Ixlw7yFg5eA==
+X-Received: from qvqd2.prod.google.com ([2002:ad4:50a2:0:b0:921:6405:b9a0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5989:b0:921:d2af:b99e
+ with SMTP id 6a1803df08f44-921e2471180mr11915436d6.34.1796356992893; Thu, 03
+ Dec 2026 20:03:12 -0800 (PST)
+Date: Thu, 03 Dec 2026 23:03:12 -0500
+In-Reply-To: <20261127-tcp-l3mdev-exempt-ports-v3-1-f875b1184f26@nexthop.ai>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,89 +77,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261127-tcp-l3mdev-exempt-ports-v3-0-f875b1184f26@nexthop.ai> <20261127-tcp-l3mdev-exempt-ports-v3-1-f875b1184f26@nexthop.ai>
+Message-ID: <willemb.ddd823353b4f@google.com>
+Subject: Re: [PATCH net-next v3 1/2] tcp: add net.ipv4.tcp_l3mdev_exempt_ports sysctl
+From: willemb@google.com
+To: Kalash Nainwal via B4 Relay <devnull+kalash.nexthop.ai@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>
+Cc: Shuah Khan <shuah@kernel.org>, Joel Granados <joel.granados@kernel.org>, netdev@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Kalash Nainwal <kalash@nexthop.ai>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-regex_match_end() assumes the length counts a trailing NUL, which is
-wrong for a __dynamic_array() of char. On xfs_lookup,
-'name ~ "*.txt"' misses "foo.txt" and matches "a.txtz".
+Kalash Nainwal via B4 Relay wrote:
+> From: Kalash Nainwal <kalash@nexthop.ai>
 
-Replace it with regex_match_end_str(), which uses strnlen(), for all
-MATCH_END_ONLY filters and give that the regex_match_end() name.
-Rename regex_match_end_dynstr() to regex_match_end_dyn() to match.
-The char pointer path passes strlen() + 1, so it is unaffected.
+> With tcp_l3mdev_accept=1, an unbound listener also matches connections
+> that arrive in a VRF. If a VRF-bound listener exists on the same port
+> and both use SO_REUSEPORT, the lookup returns whichever is first in the
+> listen bucket, not the VRF-bound one. Since AF_INET and AF_INET6
+> reuseport sockets are inserted at opposite ends of the bucket, the same
+> setup can pick the VRF-bound listener for IPv4 and the unbound one for
+> IPv6.
 
-Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: David Carlier <devnexen@gmail.com>
----
-Changes in v3:
-- Rename regex_match_end_str() to regex_match_end() and
-  regex_match_end_dynstr() to regex_match_end_dyn() (Steven)
-- v2: https://lore.kernel.org/linux-trace-kernel/20261203145822.591395-1-devnexen@gmail.com/
+> This breaks, for example, a BGP daemon with a TCP-MD5 key only on its
+> VRF-bound listener: IPv6 peers in the VRF reach the unbound listener
+> and the session comes up without MD5.
 
-Changes in v2:
-- Remove regex_match_end() and use regex_match_end_str() for all
-  MATCH_END_ONLY filters (Steven)
-- v1: https://lore.kernel.org/linux-trace-kernel/20261126215228.1205862-1-devnexen@gmail.com/
+> Add net.ipv4.tcp_l3mdev_exempt_ports, a per-netns port list in the
+> same format as ip_local_reserved_ports. For a listed port, an unbound
+> listener does not match connections that arrive in a VRF, so only a
+> listener bound to the VRF or to the receiving device can take them.
+> Only listener lookup changes. Other ports and default-VRF traffic are
+> not affected. The default is empty.
 
- kernel/trace/trace_events_filter.c | 24 ++++--------------------
- 1 file changed, 4 insertions(+), 20 deletions(-)
+> This is opt-in rather than a change to the lookup itself. With both
+> listeners present, existing setups get a stable result that depends on
+> creation order and address family; making the bound listener always
+> win would change that for every tcp_l3mdev_accept user.
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 42a57cb57ff9..c38477a4bc51 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1083,16 +1083,6 @@ static int regex_match_middle(char *str, struct regex *r, int len)
- }
- 
- static int regex_match_end(char *str, struct regex *r, int len)
--{
--	int strlen = len - 1;
--
--	if (strlen >= r->len &&
--	    memcmp(str + strlen - r->len, r->pattern, r->len) == 0)
--		return 1;
--	return 0;
--}
--
--static int regex_match_end_str(char *str, struct regex *r, int len)
- {
- 	int slen;
- 
-@@ -1106,7 +1096,7 @@ static int regex_match_end_str(char *str, struct regex *r, int len)
- 	return 0;
- }
- 
--static int regex_match_end_dynstr(char *str, struct regex *r, int len)
-+static int regex_match_end_dyn(char *str, struct regex *r, int len)
- {
- 	int slen = strlen(str);
- 
-@@ -2061,18 +2051,12 @@ static int parse_pred(const char *str, void *data,
- 
- 		if (field->filter_type == FILTER_COMM) {
- 			pred->fn_num = FILTER_PRED_FN_COMM;
--			if (pred->regex->match == regex_match_end)
--				pred->regex->match = regex_match_end_str;
--
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
- 			pred->regex->field_len = field->size;
--			if (pred->regex->match == regex_match_end) {
--				if (!field->size)
--					pred->regex->match = regex_match_end_dynstr;
--				else
--					pred->regex->match = regex_match_end_str;
--			}
-+			if (pred->regex->match == regex_match_end &&
-+			    !field->size)
-+				pred->regex->match = regex_match_end_dyn;
- 
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
+     This compatibility argument does not justify adding a permanent  
+65536-bit
+     port bitmap sysctl (and 8 KiB per network namespace) instead of fixing
+     listener lookup:
 
-base-commit: 52cb4f95588e12edff0420886fe32d5e2f7f2649
--- 
-2.55.0
+     1. The current behavior is explicitly documented as unspecified, not a
+        UAPI contract. Documentation/networking/vrf.rst (commit b1165777fe0b)
+        already warns that with tcp_l3mdev_accept=1 "it is unspecified which
+        listening socket will be selected to handle connections for VRF
+        traffic" and calls out this exact TCP-MD5 failure mode.
 
+     2. No deployment can meaningfully rely on the current behavior. Because
+        inet_hash() prepends AF_INET sockets (LIFO) and appends AF_INET6
+        SO_REUSEPORT sockets (FIFO), the same startup order selects opposite
+        listeners for IPv4 vs IPv6, and any daemon/VRF restart flips the
+        winner. Worse, whenever the unbound listener sits ahead in the  
+bucket,
+        the VRF-bound listener is completely unreachable (it cannot match
+        non-VRF traffic and its own VRF traffic is stolen). For non-reuseport
+        listeners, compute_score() already prefers sk_bound_dev_if != 0.
+
+     3. Netdev precedent is to fix SO_REUSEPORT short-circuit shadowing in  
+the
+        lookup without a sysctl:
+        - d894ba18d4e4 ("soreuseport: fix ordering for mixed v4/v6 sockets")
+        - d9fbc7f6431f / 0ee58dad5b06 ("net: tcp[6]: prefer listeners bound  
+to
+          an address")
+        - 8d6c414cd2fb ("net: prefer socket bound to interface when not in  
+VRF")
+
+     4. The bitmap sysctl leaves the real bug unfixed everywhere else: every
+        unlisted port keeps the IPv4/IPv6 divergence and MD5/AO bypass,
+        non-VRF SO_BINDTODEVICE + unbound SO_REUSEPORT (sdif == 0) remains
+        broken regardless of the sysctl, and UDP (udp_l3mdev_accept=1,
+        udp[46]_lib_lookup2() when !reuseport_has_conns()) has the same early
+        return.
+
+     Please drop the sysctl and rework the series to fix device-bound
+     listener preference in inet_lhash2_lookup() / inet6_lhash2_lookup()
