@@ -1,131 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407836;
-	b=yfjQD//iQP5zvLvBDYAVyZ2lYiNzyJDhoG5BtXW49OZsIs9shi61bF9/PkZQwYKasJZd
-	 HhCPNTyHplM9e19pkP0lRhTG1a+BF7iKpwVH8W+wb8eypHuXTEhCKatvOfBz6AyeZn+Wz
-	 LpfAVAPYXoXj/qN9klyvEhMEwyFoU9nXhmcSl3tENDHziRxnB/K44ZSdJ6qvqA4WgTeNL
-	 qnYUCcs6+SeqyhDZbLp1gOSjhOT1OUE7JHvtrjzUilBvx4MvIfQDYOiMBFV50Mq7IcWte
-	 S39ZaY1Ir5NkR+RQ2Zlz4eqKMu5VhWSOrIV3HssEGa7FX2E53ihM5uslnel5JLXCWIA==
+	t=1796407875;
+	b=Jz3wMrZItDm1BiLkA/2uXxot2ik32fWQThNrSiwdE75uzaHSJvQcMTeK53MoMhHKsaJA
+	 TggHgd/1QzpEbl5hTRkrwEBxikkrz9yrs71sj41PqN4HKR7wKIfl5dJ8J+4nHtYKy63yg
+	 CfUJLyHH/6eLtNGFKVPNQShakbW/DGfueiPNQoDjgswP/xEdWgVmOjBwaBYIA3EYTkYBn
+	 ZRtlWoJ2YmBUp89Qw4bOIecu/ehrpT+/moKRKAy0F3nfY+IRkPHUWoH1B7prI5AxEoEX+
+	 JWyFBTX5GMpf/d3iRsh48zC2OFPR/t/9SJK3+khZNyvf15G9dWkgpEOfYJyYYeEQ6Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407836;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=6scetMIt3ZjRO4iMKtRt/heGSVR+7qLXOjVwUfgWtDI=;
-	b=DvT0vtuigqHG1lDazRJQURC2PHg5O+qV8xDUfEXTvud0QcFb+M86eXPstyqFzUd1vydU
-	 NOryCXSVVGiLNXp+6Znbf77JAku74uj6p2OxiJCx2RHu9zhn4CPMRRpDd0r202AZ+ufG/
-	 4pm7S4owKWXPALS3Ft1LKrmSq4OH0PRkJ2+G+mNHAPWiG5fmI/zX7TxgF6dC+uurJTblj
-	 hEnGhMl8gZshtKLvgw8AoUYBNIgN4F09cJ8AxR4LGViUWQeNPImdQIUXPj8ubgOu9Hk+h
-	 LNqMr256BtQnCbpGbBYLYJS+pVUPYrZ14Ubqx5Ovy+OkuGsydd/FgyLFwHaZkR31/lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407875;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=WuAuDwk9XzKghiVdyx+R9sJ14VhXscMzWH8iSaSpauA=;
+	b=qqPvAKi53qs4UjX9Qcjv4QqqZ81lHN5d9yQQvrwLx1hdAlNMx+MHHOJjkYECqHh//HiR
+	 A3hJuAv1GmCcBTAjI5WdZpmJL1nLWhkJlR7s57Yw4VNlEUWYySCGOOa/g5qwdYxLIubhU
+	 jMwpYjmfcSh4C+ESWuX5iLrprZDt1xZ5CsYA5dym/OiwbZDzod/dgRZO8YR/HQAbaRyaj
+	 EAI0b5/uLr08GVCXUbG7iDbAPoBEUSZoJqJLQJdG0oU//AgW2DfBP9X5XcvbXiHDyv6DA
+	 4TB168SUXR10P1xJaEdorHwraj9Qeva3vtCc0MgMwirkDrNj+Urmec0YSFtU9y79bng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csail.mit.edu;
-	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=RZbjOyCe;
-	arc=none smtp.remote-ip=128.30.2.78
-Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=QHCJRYwN;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18EF606A691;
-	Fri,  4 Dec 2026 18:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18EF606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520DA606A322;
+	Fri,  4 Dec 2026 18:11:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 520DA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=RZbjOyCe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=6scetMIt3ZjRO4iMKtRt/heGSVR+7qLXOjVwUfgWtDI=; t=1796407835; x=1797271835; 
-	b=RZbjOyCenY4fKD/vA83sjTG0T/mdrZxbo6VN9/D1n5jbxbpK6i3Eg0F71mdkjqrVxGyXs2o49Xw
-	AU7FDOzpSNhIT63be0jGFG/8rlKmAc6K6MzDdz0VA+O2K4bCULwoVgI13lIbBgqBopq9fxLhDUVvb
-	caupNQ31WMrlHiarzDQ9QbEdUzT3U8VmsfYMAMByKY0keNnwKm9S1bO/r+SDKjQXp9nC7HVziQqDO
-	igdIGKFCMxMswi52AVo4bJmnugz0U52jclX8mfI62q85ptG87oTp8DexYkqBBduuQbB2Lk4hltZYv
-	d5kJXJ2KiJBGP5TpPXyk43P9eWeBUzCn7SIw==;
-Received: from [49.207.236.45] (helo=csail.mit.edu)
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZXjJ-006fLB-GH;
-	Fri, 04 Dec 2026 13:09:57 -0500
-Date: Fri, 4 Dec 2026 23:39:36 +0530
-From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Tejas Patel <tejas.patel@xilinx.com>,
-	Rajan Vaja <rajan.vaja@xilinx.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <axMB4AifGmzm7tpG@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
- <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=QHCJRYwN
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 9439F40E0219;
+	Fri,  4 Dec 2026 18:11:11 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 7vcbNV8YAq-K; Fri,  4 Dec 2026 18:11:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796407868; bh=WuAuDwk9XzKghiVdyx+R9sJ14VhXscMzWH8iSaSpauA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=QHCJRYwNzct9msSUUO5rvonvRVG+Q7R5Dgh9FILKlu8I9+YRT/cG5jqU7u9pkiC9m
+	 a0c7FWO//lTRNJctLyK1mUwMdMwT5Dd64nDX+yeb8a4xAbX+jspS7dOmLSL2H42wjI
+	 xtJBSSAtjhKoHiMW6vdVVmje3linyRbp3BAMMQS5yLq+SaUQToG5NKk7RzdtALYm4r
+	 /G2aG3kTU84YBhMEnWNUnvswPELTEeib+cwbKPyZme6PsebTGShSa5ikIjGdS0t6b3
+	 eWV5QMuBYtBhmHHXx7U1bsmcCqARZR0a6DCILlgR0r9dmHPmNnssPl/LDqWKA68eMw
+	 Tv1Lr9/cnf2TICxq6prv0GI/jp4rfW03b7T4zheU0yUdc5LJ+KXm+fSgOF8t1M71Bg
+	 9Eigm5roj1avPNYoPUlLB8QcHG164Wx05p9aOo7TBC2voq/i8Iiy/GoVWsFmAoYeZX
+	 ka7E6LEcbYkvfAJXlwWzbFli2gbY1qTS3PWLBeod/qCjRhmzcAnXCMU2fKfkEZi3L0
+	 qtEWQG6sOt6Wm6NvQQOtzfxHQc1r5xSk632G0cbdkqKedxpPGNTC8TIvtWFCo7K98P
+	 g+/kPhaq1OH49u13fmZLOi4hInHDDiaq6hiMmL57qtTn8ANsrqFDyPMuo9ScNgvdzn
+	 6gzIx/onbZAkDxxNVKzGhI2s=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 2478D40E0149;
+	Fri,  4 Dec 2026 18:10:59 +0000 (UTC)
+Date: Fri, 4 Dec 2026 10:10:56 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Xingyuan Mo <hdthky0@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"maintainer:X86 ARCHITECTURE (32-BIT AND 64-BIT)" <x86@kernel.org>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"open list:X86 ARCHITECTURE (32-BIT AND 64-BIT)" <linux-kernel@vger.kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] x86/microcode/AMD: Validate the equivalence table size
+ on Zen and newer
+Message-ID: <20261204181056.GAaxMCMDElIHxWClay@fat_crate.local>
+References: <20261204093907.2319771-1-hdthky0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,38 +84,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
+In-Reply-To: <20261204093907.2319771-1-hdthky0@gmail.com>
 
-On Fri, Dec 04, 2026 at 11:24:45AM +0530, Prasanna Kumar T S M wrote:
-> 
-> 
-> On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> > The SGI setup registers its CPU hotplug callbacks at
-> > CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
-> > This is misleading because the 'starting' suffix denotes the earlier,
-> > interrupts-disabled STARTING section, and not the ONLINE section.
-> > 
-> > Rename it to "mailbox/sgi:online", following the naming convention
-> > documented in Documentation/core-api/cpu_hotplug.rst.
-> > 
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> > 
-> > No functional change intended, except for the update to the name string,
-> > which gets reflected in sysfs output and instrumentation.
-> > 
-> > Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
-> 
-> This change doesn't introduce any functional change and doesn't fix a bug.
-> Why "Fixes: " is added here, is it intentional? I have same question for all
-> changes in this series.
-> 
+On Fri, Dec 04, 2026 at 05:39:21PM +0800, Xingyuan Mo wrote:
+> A container whose hdr[2] is larger than the file therefore underflows the
+> size_t and makes the loader parse memory past the end of the buffer. On
+> a Zen system a crafted kernel/x86/microcode/AuthenticAMD.bin in the
 
-I agree, Fixes tag is not needed for this series; I'll drop it in v2.
+Eh, if someone can craft the blob, then you have bigger problems than this.
 
-Thank you!
+Lemme guess: you've been staring at the code and thought there's a verif hole
+there? Or were you having an LLM poke at the code?
 
-Regards,
-Srivatsa
+Or is this a real issue? If that, I would be very interested in the details...
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
