@@ -1,56 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416353;
-	b=X1jmlyvZv52YPnP/GdBfyeqa7j5tKb5ArFI8Y9YajGZNPCugaznXNTovvFnQpS84KQF1
-	 hK/rVse4360XKY34cqX3WO/2NFyadQ/cahuQjNne7zQq7VonTIWn+Swr17oMRrThu3Pc6
-	 pXN1qKlHJz4DTEw2lgVHE2M/QnctcAzRY2PubH7jSsuznBhae6X/FLNmPihzssDgf7iMu
-	 so5rrvEPEqGNK01FvYMs9PyGM3BO5vLpbv4nNBY8/BrNuKx7zAVPJURSmRdw3Fcm1GZQ0
-	 XzDuLjcfiKme/wNXR6JcBDVj8I0oAnwlLi+MgjcKmckWq55jMWxjFwe9haAiS8qpw3w==
+	t=1796416376;
+	b=QrNIvVFHNjqU0ZsGKa5qyLQjQbEd+Sn0JmzV6T+ZzNz7Txkakesj6FzUhEjvJuwNAixz
+	 QUesc02z8eVp6/OqHy7h2FhwLHGcH+h4ExX+2vd3LMjMjQkuBQNNUT6jKr/HcHSuRT+6s
+	 B/ecERZut/WKKGR8w7OUUkKG1PlbkT5Y3hoTgqzOFfH/Kv1aBp3izOVnFP6mFf8Rw0p1r
+	 8KJ6O5gYIrgNyHiYBJPQvlk0Dmt0iAWAr9EcszikF/XNROw3IPrMPGdsEVI4uU4dQRx2+
+	 oFMJdnX/DxQ/sosZJEI6RLo6tsWLxxwERtBTZWqEwjPNsMZiqhF95mbpFa4zuUnwDoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416353;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4Pb6u0dbEhl4/Z8DsfBf86ehCnQQsc5sre/2GPOw6o8=;
-	b=iH93WaNUmlZL/9+HmwzZ/dHbYhzAgGuSixTigUJqAiDpxQ8SJZp/tPCyy8sixdX1F42q
-	 +K72ON6wjn0lWyN3qqitmGcQZARqLvBi3UgITsnTkHsoterHGHPxvYAxozsnSvmrnQDTM
-	 NATHmharC0jjIDPjnL9ILm2578fA3+OLm282qcuXxG5YQWOvBAKom/gWBSzbdBIOqhfXp
-	 APmkvsMxKfSN6uAyGAGrTdl+khvuydtbGw3ZB0bTUH2KivxHr4dRbLVZz4kelCmMu3MQi
-	 XVsaPoc4B2EKoSwNOp9ehv692S0+mpE1958Ttyh22spI8SI6dcziNF13F/O0bvMOkLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416376;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=c3davbxekaBfsKcGQyugBat0CsqsDpZaz4L9qNBVavc=;
+	b=kcoQV4NBYYw59IwcsnE/qRjAkltvmyvVJH6SKaJ1kSrDzPfoTdJcssQreQ9+vO60gHU/
+	 IRPXBwHThUPT3TQARZbDnI1EWRiuYXaSMtfzoXfcUM8kMGu9chBIU3HRNmfo+Yhf55QyK
+	 ztZA9rz99yj+MVEIjYtR8/aaW6cUXarIrBOpc9nouoz2bJmiD2oRKLefa6KstfrEq8UK2
+	 3DuZK591k8FyRKrwxmKPCn0npebOzP3qJiQTZQtbbz0YjGYAKasmIzeF/2WKGM1Unzw1N
+	 17MuFNGIeQG7TjPHH8hMQjm/jaEBPIs7ciAhzaVYb43tEJiolRdjlPpUFTB6z/yhWpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=PmNXYtIB;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=ZC9cUkbv;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEB7606A32C;
-	Fri,  4 Dec 2026 20:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEB7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89DD606A32C;
+	Fri,  4 Dec 2026 20:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89DD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=PmNXYtIB
-Received: from [IPV6:2a03:a780:1ab:100::816] (unknown [IPv6:2a03:a780:1ab:100::816])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B4F845340323;
-	Fri, 04 Dec 2026 21:32:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796416345;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4Pb6u0dbEhl4/Z8DsfBf86ehCnQQsc5sre/2GPOw6o8=;
-	b=PmNXYtIBR9jR/BBwlvVEfh2/R77vfUR0mxXmW08ftHWMb/7mgg1RXm90ty87ochwfg6lXh
-	fPO+Zn64e/PQqaPQl76Xqbe5ig25BpRK+AG0j6+KgVP5o+j30P1qdSqzP3USMlEvpL8QsN
-	LZWjAMGKJjJgpbBP4uHOFvpSxGG77O8=
-Message-ID: <b7f5bcb3-9802-4f76-8247-4bdd3a90449f@ixit.cz>
-Date: Fri, 4 Dec 2026 21:32:24 +0100
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=ZC9cUkbv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=c3davbxekaBfsKcGQyugBat0CsqsDpZaz4L9qNBVavc=; b=ZC9cUk
+	bvwSJfzoc/p8W57rODD5OQJtBhMus1fJKPA4psLcb3hthXGMP8iSoIO09MWb13xklWqzQn7oskJ1B
+	g2VWA+oN6ISZ86VX5+D12om/D7P7AiNKlFRFG0z7Q6D1P86GTNDLWNWbKZq6qO0XvnGwiqLSXMTda
+	5lp2NwDWSHKj5v3AHE1NusnwRtnoP1OnJ10zvb+5z2snFy9Ma6EGMGq+oRW0wBEVQ5sNoPClIMJDt
+	iFsaBgwCbgPTJgEoei0MLO+zKfiShKPhujkJiKnHpy3ff2gDY1AiqQUc+9Tg7KJHBrQ2BY6zHCh1M
+	QTrzyBYP7J76dDRaGsf1IpgXLhAg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xZZwl-00000002XTT-48RR;
+	Fri, 04 Dec 2026 20:32:00 +0000
+Message-ID: <23c44369bd3577dedc5026cdf37e7b48bbd4b740.camel@surriel.com>
+Subject: Re: Virtual Swap Sync
+From: Rik van Riel <riel@surriel.com>
+To: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>
+Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>, "David
+ Hildenbrand (Arm)"	 <david@kernel.org>, Baoquan He <baoquan.he@linux.dev>,
+ Michal Hocko	 <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt	 <shakeel.butt@linux.dev>, Muchun
+ Song <muchun.song@linux.dev>, Kemeng Shi	 <shikemeng@huaweicloud.com>,
+ Barry Song <baohua@kernel.org>, YoungJun Park	 <youngjun.park@lge.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)"	
+ <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka
+ (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
+ =?UTF-8?Q?Baghdasaryan=EF=BF=BC?=	 <surenb@google.com>, Qi Zheng
+ <qi.zheng@linux.dev>, Axel Rasmussen	 <axelrasmussen@google.com>, Yuanchu
+ Xie <yuanchu@google.com>, Gregory Price	 <gourry@gourry.net>, Wenchao Hao
+ <haowenchao22@gmail.com>, Jonathan Corbet	 <corbet@lwn.net>, Hugh Dickins
+ <hughd@google.com>, Baolin Wang	 <baolin.wang@linux.alibaba.com>, Tejun Heo
+ <tj@kernel.org>, Michal =?ISO-8859-1?Q?Koutn=FD?=	 <mkoutny@suse.com>,
+ Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan	 <kunwu.chan@linux.dev>,
+ Meta kernel team <kernel-team@meta.com>, Linux Memory Management List	
+ <linux-mm@kvack.org>, Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>,  "open list:CONTROL GROUP - MEMORY RESOURCE
+ CONTROLLER (MEMCG)"	 <cgroups@vger.kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, Wei Xu
+ <weixugc@google.com>, Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 04 Dec 2026 15:31:59 -0500
+In-Reply-To: <axMYDd1BrX41s_H1@cmpxchg.org>
+References: 
+	<CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+	 <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+	 <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
+	 <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
+	 <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
+	 <CAKEwX=MsPkczkkU8HsbOOCC-Ntf5k2wea+u51cgdnpGy4vD-uA@mail.gmail.com>
+	 <axMYDd1BrX41s_H1@cmpxchg.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,99 +121,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger
- state changes
-To: Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Fabricio Akio <fabricioakio@gmail.com>
-Cc: Robin Snyders <robin@snyders.xyz>, phone-devel@vger.kernel.org,
- Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
- <179641334329.1124094.1272201683424242276.b4-ty@b4>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <179641334329.1124094.1272201683424242276.b4-ty@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 20:42, Bjorn Andersson wrote:
-> 
-> On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
->> qcom_smbx does not handle the charger's chg-state-change interrupt, so
->> a charge completing is not notified and consumers can keep a stale
->> status. Allow the interrupt in the binding, handle it in the driver,
->> and describe it for PM660 and PMI8998.
->>
->> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
->> tree: each charging-state change is notified and the battery status
->> follows. The PMI8998 patch is untested on hardware.
->>
->> [...]
-> 
-> Applied, thanks!
-> 
-> [3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
->        commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
-> [4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
->        commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
+On Fri, 2026-12-04 at 14:44 -0500, Johannes Weiner wrote:
+> On Fri, Dec 04, 2026 at 11:30:46AM -0700, Nhat Pham wrote:
+> > On Tue, Dec 1, 2026 at 10:27=E2=80=AFPM Chris Li <chrisl@kernel.org> wr=
+ote:
+> > >=20
+> > > On Mon, Nov 30, 2026 at 4:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com>
+> > > wrote:
+> > > > Ah I see. It's logical footprint, but enforced on an
+> > > > allocation/used
+> > > > basis rather than mapping (i.e address space reservation, which
+> > > > existing vm.overcommit modes regulate).
+> > > >=20
+> > > > I think swap sizing is still the wrong interface for this.
+> > > > IMHO, it's
+> > > > a crude emulation, with some downsides:
+> > > >=20
+> > > > Say the desired logical memory limit is 4GB. We have 2GB of
+> > > > physical
+> > > > memory limit, so we emulate that by setting swap size to 2GB.
+> > > > Now say
+> > > > I have a hot file cache of 1GB, and 3GB of cold anon. That
+> > > > should be
+> > > > allowed, but you'd thrash prematurely or OOM because you can
+> > > > only
+>=20
+> It shouldn't be a vswap blocker. This is as incremental as it gets.
+> No memsw setup is broken, no zram setup is broken.
 
-Fabricio made 1/4, 2/4 Cc: stable, but DT changes seems to miss the stable tag,
+Agreed. The current upstream kernel does not support the
+total logical memory limit functionality, so this should
+not be a prerequisite for merging vswap.
 
-Since without these changes the codepaths won't get executed, I would propose 
-these for stable later, would that be reasonable?
+This is something we can integrate later.
 
-David
-
-> 
-> Best regards,
-
+--=20
+All Rights Reversed.
