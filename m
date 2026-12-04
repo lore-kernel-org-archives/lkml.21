@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368547;
-	b=H64Tj1Y3Mn9W/O8ePW69yBw8Eks64Bdgr2goiYizFJNYB7wtSfKE+hzJnIYd4/XLslpa
-	 wqAwME7YJfz/7XEDM2EpgychzLRUsDJbf/xafP/zDO1R2aMoHvMYUOy9RRB5GMPnEWvpn
-	 e4MlWg5Q9h1bRmEfWaLzHYf8BaVEpNml40BFK/3J0WzuZcLXKp2+B1s8qaK6PXpqjCNU0
-	 gciswF4CHQRldp5WWrRuqeDZSMz+nT+V7zT/nD3FCy9/EhXKF4QlKydS7tkJo9pz5D7OJ
-	 UCQjziIcMEtCdW8OP2j/2kAx8a2BFV860G7SQnnRsrFiSsrvE1/Y/KGxy6W04dD0hXQ==
+	t=1796368652;
+	b=vv42QJolkHLdte+GB74aekzgWPjTroGCx4H9H+wj5ImXzZO1bfHhoWaG5GMWa9f7xzrj
+	 3ZNLtJurbeqknIKprMNghQegkMuK6NUg1uWPIz4IACGJXld7Ei1MXrATFaua2A9Nl7+Rz
+	 24ea7usR3PagfQNJtMvSaHz6vkyesc9ccI5/6ScfTmb03/DLj/OOVeRAB23fR76aSyVcn
+	 wHs2ZqIgS+uFNEhkE9KfI6mm+vQls5GFi4oTwCIgJkHA8V4NBK6iyXZMEdaiz5XUNvPYR
+	 dEBRkdMyCtMyJh9+TsZyqIE8nn7ik5yV4MqKtKH7C9bidfxOpA0G2ZKuoz6m03Qh6AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368547;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vD9J/b8fpWBtgQ3J9/xOr2318OyrLmkq918PvQF2IjU=;
-	b=iTnCRs4lWMVbxIvnGOmFhoRWqLKu7T7B3m/LaG2D0R/cy+FoZAeVxF/5z/zrotb3lPlv
-	 xjKeqYHLiDF/dGpzJet1wL6Ou73Hs1TBXU/8lYuIIfFsWTuXwHi4j8YvFt0bfKfHZUofP
-	 rZcWVSAenxPPbUB2Ktemn60F3S1OodEvLB1nuPH8G9lnjPC7wY2aYOUNsTF1XJjYmQ3hd
-	 8xbSkHsZF3Rxz6Kc180dtOH2uVwkfOHzAbSHeiL7/V50zZvzBSbeuyaRmtowU+0lB0Bi6
-	 gAjA2rdNRggicvJ1Au0gJPdnEMYF5hw5quXD3MDZdLnRjb13C21Yk2gCkdOBYYc1pcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368652;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=HgXCGfPHFZjPNO550o4+lWwmmsoly34pmY0FCbgCJBk=;
+	b=MZf4pH7vfp7b2tk9FfvmPoxQK3vPnZ6E0qW4j88feKG/5LDkUKx/Pn/wiTE91XrYeg+D
+	 UFBujGZ55dzmlFCFtWxfjZatA0hlJaEWT1oUxJcDPF/1AmQmdBoYI/lOnpnTvvVZUtLjH
+	 rPD0KAV1lkj5pfN2YRIBnYQQW/i43aDb46qyh6PSQR+cyuiVbNGDk1jLHXISlmmrCBYmM
+	 chaG7gd+4odbmqZ0tm0PfXgrdbcuL0JBwLjzX7FEn2U5TcMS1Ob25dnn754R93QNmaWyt
+	 cG6+VGSooJHnL4h0jcuM/hqqbuWLkEvzR5hNRg7WX4iqiXS8sDCxH8hE8SKlamKX9dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zMiV/oP4";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FEF+VUb3;
+	arc=none smtp.remote-ip=91.218.175.88
+Received: from mta0.migadu.com (out-88.mta0.migadu.com [91.218.175.88])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DE1606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49DE1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35165606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:17:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35165606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMiV/oP4
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso724312eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:15:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796368546; x=1796973346; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vD9J/b8fpWBtgQ3J9/xOr2318OyrLmkq918PvQF2IjU=;
-        b=zMiV/oP4/v6h7S1iaEMJrWvIIGLDHdSPnAjNJKmooA80kwE3uM9iGltgEady8XUskt
-         MvZIVmILZ8I+o222f6a5otL11XRTvsSNcntt7+bICSQq5bUvgsGqH3I09rhqe+42bPtT
-         S4D/l049fmKpfiERyOrs1JVXbA9jwyETUbhbXojvhkMTvbt6GNcUfS5ViIqZbHg2S57b
-         1lZwbY6/T6slNWA6ox1kIrJ1oANKquGCjo1d/0zaZFFjUvdOBGO7itWxiFZ9vVBlAP8b
-         6RuUGQlAQ0j9PZxgmdzOqTjY4GUPv8wdPWpZxc9xtKGvr4fYPjY/8jtZCVbgf5Pnw2PN
-         x0MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796368546; x=1796973346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vD9J/b8fpWBtgQ3J9/xOr2318OyrLmkq918PvQF2IjU=;
-        b=E2AgGNpagL1ofnevtCJBTAkgiK//TPqc6/r5e4giVXCa9rEjMTSlT6kLTg9jK9rsFa
-         ciT2dgA68RzIVesZdW7uRahkxCLW4/Zp6G+1UD+zy/aswZX9JTkQEQL8/H6qvwqwor33
-         ELo82QpSnAXMs1vQlgunU7t1xiU3n89p7GOcK/mbJd087R1qPse0Wb1wngnUo7NXOtJu
-         3b97GKyoy/qKjb+TILvC3F0Gm85i94Cknh/Tg1vC7A0lxXDmi6FltQQn5OvPq4tSoSQZ
-         XBnEmdVRlDgqzUpaX35BUMgBTmJphwUV5q1y0kyCg6bWyv+8sknHrU0QXSdW+mJ0sFzY
-         mvSA==
-X-Forwarded-Encrypted: i=1; AL+hErHvHXCBcDRDTRADmjbpNOglXkVz4i6/DB3e/vcahogP13KcALzzrSuQClPDBx99Hk4eswoqMrlL1XKqc9I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dHyCN9frOwKvjtDU8MbPk06WS3RB0YgjxMKfHsOu+gWmpq0v8
-	jNtrFli5OHbs1ibqLgAnXRX0NUYTE3gqt1v9qcr0xoY84yVZocBWicjZ
-X-Gm-Gg: AZFdTZfq+7EdT9htq5DFzohqiryjpD+5D9MXimP/CUgfn9gadCGNQ3SPwtcbabzGfpa
-	zl2qvAWXbP8flH9KRGRIPA0XlVIMPfvyFsTBu9kLJ+7rGcgT1vEsOarOCfZV3W/MpqIESQYB/OZ
-	AQDRqOU15C4f1Gj1T0XUrokCpkO4Z2e//S13KhpT+C+KxKAiLMUOiABYsOWvNkN5VSPgUoWOpw9
-	t2iFFKOkmDenv6MTfs312efv37+l0ZKv/9/YSFeueTY7AoVmcWSr83XYh9iKlTvA+MgnI2o0Gtq
-	6grXaOmmjEm7dOUgkB/EeY2sunh6M5vk6kD7nmiEs2p60Kc+AnGJEe3APt9enyYKyy7ziY2g+iD
-	gUV35lscx9iciUe06Ssoab/4qEtcb/A762pQD/ZxXF9WC86VHHlLXKa++NyNmObzeHcY1qYVXgA
-	xj5iC3XX01GwfMeJujUDV/Zl8ZeE6cjzfrRzLWliU2a4VU7Sf31ao15hzzIOg/ZAfG4YwvMJl+M
-	0FruJ8l26CDc0qVrMlTCIIb57JRQUIQDJiWG9xx+/Bu2M7DKgomXzZ0fQzraGBEAYr7Q2JSNpjZ
-	sVHxiwt3sa6GxySsGVPkkiFcdTCkHYQvoQ==
-X-Received: by 2002:a05:7301:fe94:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-387521ec3b9mr1290780eec.32.1796368546044;
-        Thu, 03 Dec 2026 23:15:46 -0800 (PST)
-Received: from fedora ([2409:40e3:543c:415:b336:a754:40be:beaa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm6048703eec.11.2026.12.03.23.15.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:15:45 -0800 (PST)
-From: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Huang Rui <ray.huang@amd.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Perry Yuan <perry.yuan@amd.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-Subject: Re: [PATCH] cpufreq/amd-pstate: Do not cache bios_min_perf from populated CPPC_REQ
-Date: Fri,  4 Dec 2026 12:45:30 +0530
-Message-ID: <20261204071530.21240-1-farrukh13hasan31@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1fbd5718-11db-42f0-89e2-6255afc3c5f4@amd.com>
-References: <20261203130758.38506-1-farrukh13hasan31@gmail.com> <1fbd5718-11db-42f0-89e2-6255afc3c5f4@amd.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FEF+VUb3
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QOxW3WtFmljPTMMcJ/UTYh12gOqp3Pa8r3WUsmixwRI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796368649; v=1; x=1796973449;
+ b=FEF+VUb3Pe9C8Dz9DiuKYCNhzJ+eRD9iCKsOUwrvHpTh40xknwbcE3GLeCCE6G7o7OH8A2Ur
+ IDW4Aq/Skh+jpYQiLs5fDJCPnCpCIK3nNr886mp/FZtOVMEvjYdt5obcHj6VKJjsTN4swAJ9x+w
+ 0qRLS3ZSXFwJUkiXxB8nbtx8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 727cc1638c2b8086;
+	Fri, 04 Dec 2026 07:17:28 +0000
+X-Mizu-Trace-ID: 727cc1638c2b8086
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,63 +57,163 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
+ range on 32-bit
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203231317.a373d18fa27198137ea0e61b@linux-foundation.org>
+Date: Fri, 4 Dec 2026 15:16:55 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <4E14E5C3-3E90-4170-A2CF-55389448BD88@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+ <9CB3DC39-869D-484B-AAD2-D38432CAE612@linux.dev>
+ <20261203231317.a373d18fa27198137ea0e61b@linux-foundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-(Resending in plain text so this reaches the mailing lists.)
 
-On 12/3/26 20:38, Mario Limonciello wrote:
-> Can you tell me more about the actual issue that reproduced this?  Did 
-> you really see a problem with warm reboots?  Or are you having a system 
-> crash?  Can you give me some reproduce steps?
-> 
-> My knee jerk reaction was this doesn't make sense for kexec and the 
-> shutdown sequence both are expecting this flow.  Sashiko seems to agree.
-> 
-> https://sashiko.dev/#/patchset/20261203130758.38506-1-farrukh13hasan31%40gmail.com
 
-Hi Mario,
+> On Dec 4, 2026, at 15:13, Andrew Morton <akpm@linux-foundation.org> =
+wrote:
+>=20
+> On Fri, 4 Dec 2026 14:44:20 +0800 Muchun Song <muchun.song@linux.dev> =
+wrote:
+>=20
+>>=20
+>>=20
+>>> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>>>=20
+>>> When truncating a file or punching a hole, hugetlb_vmdelete_list() =
+uses
+>>> vma_offset_end() to translate the end of the range in the file to an
+>>> address in the VMA, limited to the end of the VMA.
+>>>=20
+>>> However, the end of the range can lie far beyond the end of the VMA, =
+and
+>>> on 32-bit, calculating the address can overflow before we limit it.
+>>>=20
+>>> Consequently, we might unmap only part of the VMA, or nothing at =
+all. For
+>>> example, when punching a hole covering the first 4.5 GiB of a file =
+that
+>>> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that =
+VMA.
+>>> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+>>> anonymous folios in private mappings, and for example poison =
+markers,
+>>> stay in the hole.
+>>>=20
+>>> Let's fix it by checking whether the range ends beyond the VMA =
+before
+>>> calculating the address, which also simplifies the code.
+>>>=20
+>>> This has low urgency, as it requires 32-bit and punching a hole that
+>>> extends 4 GiB or more past the start of a mapping. No need to CC =
+stable.
+>>>=20
+>>> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to =
+take a range to delete")
+>>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>>=20
+>> With Sashiko's comment resolved:
+>=20
+> This?
 
-Sorry, you and Sashiko are right about v1. It breaks kexec because
-device_shutdown() -> cpufreq_suspend() -> amd_pstate_suspend() keeps
-MAX_PERF and DES_PERF non-zero, and commit 0e850278016e dropped the
-check for that reason. Please drop v1.
+Definitely.
 
-I had not tested a cold boot before. When I checked a clean cold boot
-(poweroff -> power on) on stock 7.3.6-200.fc44.x86_64 with
-dyndbg="file drivers/cpufreq/amd-pstate.c +p", the issue reproduced
-directly on cold boot:
+>=20
+> --- =
+a/fs/hugetlbfs/inode.c~hugetlbfs-dont-overflow-the-end-of-the-unmap-range-=
+on-32-bit-fix
+> +++ a/fs/hugetlbfs/inode.c
+> @@ -346,10 +346,10 @@ static bool hugetlb_vma_maps_pfn(struct
+> }
+>=20
+> /*
+> - * Can vma_offset_start/vma_offset_end overflow on 32-bit arches?
+> - * No, because the interval tree returns us only those vmas
+> - * which overlap the truncated area starting at pgoff,
+> - * and no vma on a 32-bit arch can span beyond the 4GB.
+> + * The interval tree returns only VMAs that overlap the range =
+starting at
+> + * start, so vma_offset_start() stays within the VMA on 32-bit.
+> + * The end can lie far beyond the VMA.  vma_offset_end() must check =
+the
+> + * page offset before converting it to an address.
+>  */
 
-Hardware: ASUS TUF Gaming A17 FA706IC (BIOS FA706IC.302, Ryzen 7 4800H)
-There is no "Requested CPU Min frequency" option in BIOS.
+LGTM.
 
-MSR_AMD_CPPC_CAP1 (0xC00102B0): 0xffac4218
-  lowest=24 (404791 KHz), lownonlin=66 (1113175 KHz),
-  nominal=172 (2901000 KHz), highest=255 (4300902 KHz)
+Thanks.
 
-On cold boot, dmesg logs on all 16 CPUs show:
-  amd_pstate: Found Requested CPU Min Frequency of 4300902KHz on CPU0
+> static unsigned long vma_offset_start(struct vm_area_struct *vma, =
+pgoff_t start)
+> {
+> _
+>=20
 
-Under balanced (powersave governor, balance_performance EPP):
-  scaling_min_freq: 4300902
-  scaling_max_freq: 4300902
-  MSR_AMD_CPPC_REQ (0xC00102B3): 0x8000ffff (max=255 min=255 des=0 epp=0x80)
-
-Under powersave (power EPP, max capped at nominal):
-  scaling_min_freq: 2901000
-  scaling_max_freq: 2901000
-  MSR_AMD_CPPC_REQ (0xC00102B3): 0xff00acac (max=172 min=172 des=0 epp=0xff)
-
-Earlier I observed the 2901000 KHz clamped state while powersave was
-active, which made me suspect a leftover value across reboot/crash. On
-cold boot this firmware leaves MSR_AMD_CPPC_REQ at 0xffff (min=max=255),
-so after 0e850278016e, msr_init_perf() latches bios_min_perf = highest_perf.
-
-For v2, which direction would you prefer so that I can prepare and test
-the patch before sending it?
-1. Reject min_perf >= perf.highest_perf in msr_init_perf()
-   (seems least invasive to me as it avoids touching suspend/kexec for
-   lower bios_min_perf values).
-2. Restore the check on other CPPC_REQ fields in msr_init_perf() and
-   clear MAX_PERF/DES_PERF in amd_pstate_suspend()/offline.
-3. Add a DMI quirk for FA706IC.
