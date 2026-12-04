@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358116;
-	b=uj5V96a2x1kwfGw+qIj8pQ93G0wQ63YXrN7ZiaGTlSc0yF46H+emXS7U176WU58ulZ1n
-	 Y06V1Ow9Btm7O0X2mayIABjbs/LG0d5j/thFWh0RdK8PumpLRSTmlwGtAspq0qRTSQOVV
-	 DczgP7geB402lmk4stXCr1Frzqg7UZeF3XuBs8MwqS+kcH44QNm81X9roYmf4/cSx8K8x
-	 vHUJRZdn+ncabZvr9YEwKugvmgJXjXNV0lg5C0Jw1qkbgb0xMM7kwDYdE02YvyfV76o9H
-	 SJ5XueeDk1vX6Ow2LUzKVEdkanOCKSGb6xxd24q95b4Xg0trzI3oxjLCk687jGzmETg==
+	t=1796358204;
+	b=u0ziFgYEdH3sLTa90y5gNng2QKbmimbXikml9wyrsDv6VQt2uFKYS71xFu7VsjzLtwF/
+	 0NDHW2qCz/WaGe7mOdHPAU2LxYXerzfygR4/As7cTLyvnQKDcmO9ruMQZED0Qj1E0s4jn
+	 RQK0quV8FsJFqs75wXjACIpqEJtnKCd3J6Is5olwNLTYSdMUv5w6JKQQwRnpi/NtzXPaT
+	 twLKjJr3HCfXEm+WuK7RWTX4qYnsVMiJxBLfd/c/j3FDDhN1UiPv8tm7Y75jwoM446ty8
+	 ShoG6eO3RpUxKRIkzj0OjOGtS7hc+9Tw8jJFXdfIDG9aNQGET0B105z+HB34R+GJOow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358116;
-	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:X-Lms-Return-Path:Cc:
-	 From:Subject:References:Received:Content-Type:To:Mime-Version:
-	 Content-Transfer-Encoding:In-Reply-To:X-Mailer:X-Original-From;
-	bh=drld3HP8BYC0Km9NRsHqRzto3v1R1s3MrUKyXQ/6PrY=;
-	b=DOxgsSuagVpq/fKPCtFxZmOwpTJS9c/dtLjt+zw7yqwd0wTtv6+/RdICDVYCu0DdisvQ
-	 yMCbuswCmzG3IWJCjtvpl6CdSiB/eIMsEIz5bHBAcF2Iz59bR7hhT2MimmsFf214FYYoU
-	 e9W2fx9PohiN8yOQ0u+oMEoKi28OzqIaq5+tbyJU7VYUyXSliHJFdE82a+Cbo4dWsmtZX
-	 fWg1fb6vxdpgRfbDVo4NzwA2SSkvadTToIlHQu00/2YqhCwsy23EfdBWOLRH/odJg3Q1F
-	 S8ckvrUpRGWzhvriIyNnW17nZu/fDmHr6BVtgpXKXOfC/dn633ywzgKx3INFpfiUDXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358204;
+	h=DMARC-Filter:DKIM-Signature:Cc:From:Message-Id:References:To:
+	 In-Reply-To:Received:Content-Type:Subject:Date:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:X-Original-From:Mime-Version:X-Mailer;
+	bh=RdN4gsDPczkyLyEBX4H+t97/jwoWA4reUQ//bxuzQzI=;
+	b=1b2ii1ln2Mo0SH5cSBxviTjTYGxd+IWVnHLgJ+6VhhRO+DSe7OCNMFz+wD8Rl1hJQ3Ig
+	 cyrnMRm2RPWvCYTWiJn0DkmLF7d3loNO5vJObwmWyZ/dMaMMaCzd/cJxigAtKb3n7h8Bi
+	 kITSCbUk3Sy76Jgbl+PntgxMo9K4DLtBR+Upej5BG4AwKowZILWH1iO1sp9vdGIl2OScl
+	 ykrJSAmv2KMursh58SqJtGFlOIjvz6v9BpIX6x8d43vfCAIuTfzR+TxI3d20ToXz6RiA2
+	 WQRn7rR/pReXnLkn4t7hKTBCMkMUNZM9eVCgHnZpskVjnmrlfgnE1jEKnNU73Ef2CPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=deepcomputing.io;
 	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=LLSXkfmK;
-	arc=none smtp.remote-ip=209.127.231.27
-Received: from va-2-27.ptr.blmpb.com (va-2-27.ptr.blmpb.com [209.127.231.27])
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=oBSHfCPt;
+	arc=none smtp.remote-ip=209.127.231.37
+Received: from va-2-37.ptr.blmpb.com (va-2-37.ptr.blmpb.com [209.127.231.37])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A185606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:21:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A185606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF933606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:23:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF933606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=LLSXkfmK
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=oBSHfCPt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358104;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358199;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=drld3HP8BYC0Km9NRsHqRzto3v1R1s3MrUKyXQ/6PrY=;
- b=LLSXkfmKAL24q3zywTarknkdeijTpNvBLLBz+nOeGyDlYyNJzPKIX7cciNsar4ESVqD4VY
- CJHAiz+MlL40iXsXLC5v6eDA2rHy8ou8VnL5FVYAm7U6QK5QrcBMZjd36vdP2vpzLK2d7p
- FO/Fu65EfesLr+rdPcxfk+pxEcA5BskcZWbGl27+0FnpQOGtxkWnmH8LTLRd+ORstZ1d+H
- 99k8vOjK1gpaRTbvFqXEYzWQ3AcA95k2XvxFw69ieT+PhTRyV06qWgyF23E0XmVIYd+NRB
- 2bn/+aLMvdXhjwoWUp1/sTQfyuRGF8twpjdVToLff410mVgYq87FRQTvvbx5Hg==
-Date: Fri,  4 Dec 2026 12:21:11 +0800
-Message-Id: <20261204042112.2985112-14-yang.wang@deepcomputing.io>
-X-Lms-Return-Path: <lba+26b123fd7+e97171+vger.kernel.org+yang.wang@deepcomputing.io>
-Cc: "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
+ bh=RdN4gsDPczkyLyEBX4H+t97/jwoWA4reUQ//bxuzQzI=;
+ b=oBSHfCPtXoUbNeP75pdPf1sMqnIK9swuE1hCsGb6LWacPqF897pvcwusB269xwwbqdePHF
+ CB4IS9PGvsnaXoHVoPmZ+aioiLDufI1dYnm2CeQ2QM7lHYLh8qCEBU8f7O7xAKsX/IWFHW
+ owfsPBzHt0S8zJohJZFBOn6a8RD8w1s2CbeUWhRVnOpy7sfI+vZdLHvdWlgVyDN2GY4VVT
+ SskSZlfdw3bFTSfD/8fOXknfBt0pJGgSsTbX4hbe5kpPaSO2YubNdSqAE1wtYJdyr8+hAR
+ YnB3gh+1O6mk5+tkSAatoGdARKYr4W91Umy4YicX+I1TwTvUBBzz2dV70HnqFA==
+Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>, 
+	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
+	"Guenter Roeck" <groeck@chromium.org>, "Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, 
+	"Palmer Dabbelt" <palmer@dabbelt.com>, 
 	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
-	<linux-riscv@lists.infradead.org>
+	"Sandie Cao" <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>, 
+	<chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>, 
+	<spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
 From: "Wang Yang" <yang.wang@deepcomputing.io>
-Subject: [PATCH v2 13/13] riscv: defconfig: Enable the FML13V05 EC keyboard modules
-References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
-Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:42 +0800
+Message-Id: <20261204042310.2985518-1-yang.wang@deepcomputing.io>
+References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>  <20261118085742.1817536-6-yang.wang@deepcomputing.io>  <awlv4wDjNQ8nXYiH@google.com>
+To: "Tzung-Bi Shih" <tzungbi@kernel.org>
+In-Reply-To: <awlv4wDjNQ8nXYiH@google.com>
+Received: from ubuntu.. ([218.17.141.187]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:23:17 +0800
 Content-Type: text/plain; charset=UTF-8
-To: <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 5/9] platform/chrome: Add SpacemiT K3 eSPI EC transport
+Date: Fri,  4 Dec 2026 12:23:10 +0800
+X-Lms-Return-Path: <lba+26b124036+9d6c28+vger.kernel.org+yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 7bit
+X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,49 +74,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
 X-Mailer: git-send-email 2.43.0
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
 
-Enable the K3 controller and build EC transport and keyboard as modules.
+Hi Tzung-Bi,
 
-Prepared with OpenAI Codex assistance.
 
-Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
----
- arch/riscv/configs/defconfig | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-index 21e7011a3b1d..de3d0c27748f 100644
---- a/arch/riscv/configs/defconfig
-+++ b/arch/riscv/configs/defconfig
-@@ -112,6 +112,7 @@ CONFIG_PCIE_FU740=y
- CONFIG_PCIE_STARFIVE_HOST=m
- CONFIG_DEVTMPFS=y
- CONFIG_DEVTMPFS_MOUNT=y
-+CONFIG_SPACEMIT_ESPI_BUS=y
- CONFIG_SIFIVE_CCACHE=y
- CONFIG_MTD=y
- CONFIG_MTD_BLOCK=y
-@@ -149,6 +150,7 @@ CONFIG_INPUT_MOUSEDEV=y
- CONFIG_INPUT_EVDEV=y
- CONFIG_KEYBOARD_GPIO=y
- CONFIG_KEYBOARD_SUN4I_LRADC=m
-+CONFIG_KEYBOARD_CROS_EC=m
- CONFIG_SERIAL_8250=y
- CONFIG_SERIAL_8250_CONSOLE=y
- CONFIG_SERIAL_8250_DW=y
-@@ -260,6 +262,9 @@ CONFIG_VIRTIO_PCI=y
- CONFIG_VIRTIO_BALLOON=y
- CONFIG_VIRTIO_INPUT=y
- CONFIG_VIRTIO_MMIO=y
-+CONFIG_CHROME_PLATFORMS=y
-+CONFIG_CROS_EC=m
-+CONFIG_CROS_EC_SPACEMIT_K3=m
- CONFIG_CLK_SOPHGO_CV1800=y
- CONFIG_CLK_SOPHGO_SG2042_PLL=y
- CONFIG_CLK_SOPHGO_SG2042_CLKGEN=y
--- 
-2.43.0
+Thank you for suggesting that LPC and K3 share their protocol helpers.
+
+In v2 they share response polling, protocol v2/v3 transfers and
+
+readmem. The EC core requests the IRQ for both transports. Existing
+
+transports keep their low-level default, and K3 uses the rising edge
+
+from the board DT.
+
+
+
+I have posted v2 and would appreciate your review.
+
+
+
+https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.=
+
+io/
+
+
+
+Best regards,
+
+Wang Yang
