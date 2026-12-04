@@ -1,83 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648030;
-	b=JYWR9n7TvsISMvlG2lMNLbKEwNV2lreW3TtqyeRMpIr2xQgLaeGI7AFIM3bgmOaOiq2G
-	 +WslyRMl+MeUKCURyTSFIwjJZLVt76Cqvo8IwMmj/HroAjGjtb6GC3135jog7+wfc0Ie7
-	 Z74D4eA7p/FT/gN0Kyo3tQM8oqaTr0H7kZ/IB4sAj8G9oZRytnSl3LfJqxDVxeIrSTC33
-	 3vjUsHq5HXKLXDtEPrrTKfbVFxYfdmfnY0t376jW6Pb9OHXQ1w0oRzL7hep5FrhBQsPI/
-	 vCJZQY4ssYIjDWYayKuRUYicPZShJ7Rgi7aDh46RrC3FDLaer6Y6RWJAj0+OUR3ZsMA==
+	t=1796648031;
+	b=lYIgEC3RgnqtBv3KrX4TNjnGkj9sauej+Qv7Jobcqs3RaXQ5+rdywMaQlg69lOYWCJWi
+	 eyJz/xEPoBOkAOUnNl76QCxiDZsGFyTSzOrqC20+sEI1yvmVDFfI7L7/fTlGiXJ7cJnbn
+	 qb5dQURMsNoXVoCc/UEwaebw6bheXCBNhStgNYbsDz65uSWcH2mot/CT1rduq5X2nFlUU
+	 jKhQPHND37CY3vqUVKTZvn61DijloqYVaoE/D5IGMPQvFfju276M2tFPoCJwGfuK/4a2M
+	 WqzRN7Do57cogfj2Xh4sDxZ0v3LmE6BP/JwF1/i00Y6T/k6q0AO2Y/e4amxikyMP3KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648030;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=;
-	b=yvDfcxYoZvAeau6EKeyybnLo4i+uKiFQptKW/W6qkGNGp2cGrC0Z+I4AXuPAT32z9v/Q
-	 F5HEZ7xI918GGUI7NFYLNrTlWv56AMAMR9bJTB11cwKyQorMQZDrbmvjNQl4E/+7L1ike
-	 rOkkXOkdCEZ0szTkwEB5pkNXN4JyNe8IbdUKwMfocD8Oj7oQOswakWBr70lhcWWTKT4MT
-	 BQqRWulh5OGYxNTSz3XgN+OAaLfjyM29rbuaY6saihJwlAWAnV0jMLqpmxvH7Ninvl7Um
-	 aHnmnw+6IJQSXzB8CUQdDwl64BCx7j0kW5F2BLbgIDPSEELIfgbZ7naweuf+02rrlDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648031;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=t++NFKtvKGEfbiPDA9lIHMKU0PJnNylsA9EWT5Zqht0=;
+	b=cL82tdMnpFuwsco98nSBVYD0pd7vKyOWSN6ku5VLKeLMlSUjmLxyR8coe6wuLa8S2BzQ
+	 Zde+lfMgrkoPBZswrRRA/EZdojXSJAunhsuY3sH9kQeEpcBkK6/NNeYIYBGMAKP0ASYfX
+	 dibBSCm/+3aTbWlhLY389H67xinIi0vw2v4kwHvj6/YfI/uYlXwSea5YvuHNBG62TI8Hb
+	 vGKXtndB5fHzcfUO9fJncla+o+FL5GLP2/EuL503sNaPt+WouKnqHiwKB7O7GGRCP5n0v
+	 5DZsSXdJAeFyLnpghd79reQHK1sCaSozVR2JhgkYAqRCCo+cBrIQlMf67ShAVfDB+4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/UXCChL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/afixW0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B29606A31D;
-	Mon,  7 Dec 2026 12:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F6B606A33C;
+	Mon,  7 Dec 2026 12:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/UXCChL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB75D1F00936;
-	Mon,  7 Dec 2026 12:53:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/afixW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E18E1F00A11;
+	Mon,  7 Dec 2026 12:53:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648030;
-	bh=N1yvt2XwzLooWXpasoPIiBYS32Rw4BOTmln4ifftet0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T/UXCChL4jeahfNgAjnBZ9NMXLGAQ5rhJbD6+Dm7ysVFqnyMEGTw1do5S/8twWCgi
-	 Nsb+g9Ese7ilsgcHO5vAU8JBYvtZtjtdxjkOk6QiXHW3SEmLq+YMf69iM29013uPBy
-	 nKa7MoXqozFliJji2Tgtx+wpDVwAtNB/w9cs0QtDfFM/xO/l7flOrPFbwlE5Y4gTp+
-	 DQlgxVPR+DTPqRBT9L/sWwkwHIet98a3dKQOndDlYkXJ+1B+UeyH1Y7QgypWuufcQk
-	 AfzFB55Cq1109MjP+lKxi10sDLf0XZfs6sle3xR51Vtu+487Q9Nc9TBZz9VroqTvhN
-	 nI6fKYo4ZbpFg==
-Date: Mon, 7 Dec 2026 14:53:36 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>, linux-mm@kvack.org,
-	Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <axasUJOknSdOWZfc@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
- <20261203104925.77590A0b-hca@linux.ibm.com>
- <axF9BESVLl_aMnLm@kernel.org>
- <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+	s=k20260515; t=1796648031;
+	bh=t++NFKtvKGEfbiPDA9lIHMKU0PJnNylsA9EWT5Zqht0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=b/afixW0iRBl7wL9eGeD3k1GL10uKcDIs5ivQxvC0V4YtpckCNYmmZFNERQrn32oV
+	 Fxa9aYhVX2JX3tRmaGdCd3YMk+PfT/hyPF/PIJM2Ee7kpygXIbqRClpE2pWclwvKTz
+	 P4k8a8zPW+5tXT/Z8iy8APUszblw7NuZ1IMtMnHJ3Iefp6sCzHTiBC4M6zljEynnzs
+	 tAtHAnjPhm1Hb1Fqrmsa7fAgnrMNlW2ekRC4D3uxZLg4oOhzmYH/qa7tDUnDDiZ7GA
+	 +s1n/GgeqRd2/t5qTOgeuRLowKEbRBDB7hVR4efy2c+C6KjAKAnTSRaHOvFN6CVCeE
+	 t/z9Eojnb0EIQ==
+From: Mark Brown <broonie@kernel.org>
+To: Cezary Rojewski <cezary.rojewski@intel.com>, 
+ Liam Girdwood <liam.r.girdwood@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Hanxiang Xu <xuhx@hust.edu.cn>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261202021839.1-1-xuhx@hust.edu.cn>
+References: <20261202021839.1-1-xuhx@hust.edu.cn>
+Subject: Re: [PATCH] ASoC: intel: atom: SST: log the byte-stream message
+ header before handing it to the dispatch queue (uaf read of struct
+ ipc_post)
+Message-Id: <179640385527.164407.3972507432392057219.b4-ty@b4>
+Date: Fri, 04 Dec 2026 17:04:15 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,56 +63,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1273; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Ol30pDpm1CZB6hbuXCI5ZSanxHvGtZJgeF4+1xKFgMk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1kSzHWDdk1Jw6ofmtD1PTpS69v5aeVS7OeBd9dbjr
+ BsPbU1e3lHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJfNJk+Kd1+r7Frmnmr37L
+ +T+umtss/ifryFpV12fLZJa/XrPtA6MCI8Mr+7tfE+tzPIL9+VKXn56YFtm/51DVxdVdQbcuGLv
+ O5eMHAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, Dec 04, 2026 at 10:40:58AM +0100, Christophe Leroy (CS GROUP) wrote:
-> 
-> 
-> Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
-> > On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
-> > > On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
-> > > > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
-> > > > inittext section writable").
-> > > > 
-> > > > Remove it.
-> > > > 
-> > > > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > > > ---
-> > > >   arch/s390/include/asm/set_memory.h | 1 -
-> > > >   1 file changed, 1 deletion(-)
-> > > 
-> > > I'd rather keep it, since it would be useful for execmem_force_rw(), which
-> > > is doing set_memory_nx() + set_memory_rw(), which could be replaced with
-> > > set_memory_rwnx().
-> > > 
-> > > set_memory*() calls are quite expensive on s390 (I guess that's true for all
-> > > architectures). Collapsing calls doesn't seem to be the worst idea.
-> > 
-> > I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
-> > added on x86 and maybe others as well.
-> > 
-> > Since the rework is going to be slow, I can take it from here and post
-> > a more general patch that updates other architectures too.
-> 
-> RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+On Wed, 02 Dec 2026 02:18:39 +0800, Hanxiang Xu wrote:
+> ASoC: intel: atom: SST: log the byte-stream message header before handing it to the dispatch queue (uaf read of struct ipc_post)
 
-True, but the essence is the same :)
-And I like RISCV name better.
- 
-> > > Something like the below maybe?
-> 
-> Yes would be nice to just do like for set_memory_rox(), with a fallback in
-> include/linux/set_memory.h
+Applied to
 
-I'm rather thinking that all architectures that support set_memory should
-have one-step set_memory_rox() and set_memory_rw_nx() and the stub in
-include/linux/set_memory.h will be empty.
- 
-> Christophe
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
--- 
-Sincerely yours,
-Mike.
+Thanks!
+
+[1/1] ASoC: intel: atom: SST: log the byte-stream message header before handing it to the dispatch queue (uaf read of struct ipc_post)
+      https://git.kernel.org/broonie/sound/c/770d9763cff4
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
