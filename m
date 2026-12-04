@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399098;
-	b=zo8pO9Vt7LV2nuAM+U6FMrgdazjj5IskK2KdJBpymRDKF2d0pkkmvLV0WuQNu71WfbFP
-	 bMBGEhdHKm8/OgUa63sS8WEBfWwhKpTjrZ55YkRN2Frj0wxFhiwHPwg8F8pc1cK1hidt6
-	 /7cNRA0gh5Nswqa7P2X1z1DsQVyzGKfa8zetoBKXlVhzYKnhms5sEhRNeIUEud+bSJ5i3
-	 C9AeHhdnHcTRIu954q7KZXL2LgvHOzWJ547pQfwXL1Q102nbR9m9y6iQ6bJkgN4BrybPe
-	 AH/ahMxHZHF6DS0MI59lHia5+H+OFG+YYDUk8n29tQVh54tPNJVhasmq6WwFdGWf+zw==
+	t=1796399106;
+	b=QoJ4ckK1YRcfOrp7YYMYZcgIExckF+ykV//rB1rwySExyhKw+zwxXJquRDOLkyFkHNca
+	 IH2M8wMqFoij3E0jqrT8kdU2zH3ATqochH+X7QP4P+HJybi2xvbL5YC8mHg84+085qHjE
+	 ja1omlY/Re6TOW6Zghx+UIQ8ZOGv7abntRoMubMiNSL0H7C1MTIzsvAW4O6687BdJ1RsB
+	 m2uuR5TISBbGCMqouOayWnq3xC5gtbLwSvZBqpY3NVzOlktCOScq+/pbzuIj78icN3R4X
+	 tsRYUtIOykbKSqkBEadRPAIF5TWzgSl/UjiHuYRXQ+rSEw6i5DvI54VQnw/iwZetj6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399098;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Z1SdeKaICwGbM49Oy9V6EE//loYKaTdE4OGG2OJYOHU=;
-	b=k+eM5c1ye3cbVIn7/DYg4C7yt8lMpRTKDrr8laY4JfkdoPjC5yVTJIPzju7Z2vSmy29t
-	 I/hlDIDIPy2MYC8jwwQeBsyEacIPpFrDQr+bPWCT2oLUO5XFAdZTEMXAGyqsJBlTOZMWr
-	 5Sezp8zNb8V/WxmbyVrfeAvC9kaDBqUld7eJIvbdIHT22ShzgGvtbpaObUeTul2UztiKv
-	 fgTD9Ew/RTE1ld69QzQ7UctCcP6N3X9I15wtbovUsZYba0V/osB0O/qhjU5vvVHjr6/kF
-	 dpLymrFsu4VU1btf5NSc7ikyPbJyYbjapDrwieWl2lfEWEMbgBuygrYwZlYJteBZm/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399106;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ITrzKtclfIfl5zX4+1+Bctx+VFwz5c4/FmQFSDgV8SY=;
+	b=a4bQ8I/kpYQbBOLBborKl4BHtm/QsJRXvIGKeCmsQQkwSPF0wDYYy12ArvEBqAprOoVW
+	 XAbU51uzfw0A7fx07vXXuCTcxR3G/IZZzk34LaDLhDIOUr28hXTWSmGwOZF6aJWC95/xy
+	 jNTqSi8lalDgEnBAUY2h6P8+ggThZbWbT8biANgea2UXwUvNS5n9d5AnIvLqax2MRHA4w
+	 59uQ1GXK/sT5IwQeqUI/avjZsnwdwz+e06rOcAM8tEWg//b2jeiK4UkS4obVQcW1JNEUK
+	 xfKIQ7kRhMCBrVpCbPu3kTcNWTNZ+boogUl/kbugYcAfHK/Kl4i1ZSq1YEjz+j2yzyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=cS52fTaI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ky6Dnq6U;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kwsypIZU;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92EA3606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92EA3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30905606A332;
+	Fri,  4 Dec 2026 15:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30905606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=cS52fTaI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ky6Dnq6U
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 9B5EE1400128
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:44:56 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:44:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796399095;
-	 x=1796485495; bh=Z1SdeKaICwGbM49Oy9V6EE//loYKaTdE4OGG2OJYOHU=; b=
-	cS52fTaI6VPu2hAxx4ZIOM5ujPGj272t9Ho9v65jTjtxW4dnSZE/gto9VuNEpZ/b
-	tkOOGKMzz6OIc0BCK67W12NwlqpJiKn6hBOx2K77lBES2KocsftNnjaPW2xZlIxa
-	tyn+DFHajKJJyxKuszBSRcpypAZ3AZXtW/sDl9ZBPdExIbkX0HyqgJTDwTnNj4qr
-	QXttIXipowJI/aiWX+VSvfluoB3PvwIziatv8mbMbBz3pS7DAzPbAeZs85JvcHb9
-	RoUplsJJGwiA4bZPWk5Ujy9aTuP3XVK0MHEHglaQQU4s/QU5RyeG/8NggBVF4aHz
-	/uR4CEw8Bl8fXtIcVHIp6g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796399095; x=
-	1796485495; bh=Z1SdeKaICwGbM49Oy9V6EE//loYKaTdE4OGG2OJYOHU=; b=k
-	y6Dnq6UqVgjNMqK9KjbzFk3NDBEizOBwRIQY99WpffOetBArjL+kto2jH56Ka3yK
-	fJBveT++LDZGU/IZUEsoOL76e6K2lN7hHdQeLfhzZRqiTiZKpTlNsSxyemjW99kP
-	KNzraowx81Wa1UrROxhzIEfgbAvjReGEW2dicEx3dcqyeR63a2C9jkJijLe8yS4t
-	H7w/2aoQ6BXI8ir4+aX020ffmaMMYvJLKQoWmQB7SNqAbKuMjrVGxJBH3+NUjO2g
-	40ANM3xaAGFdUWOLgSAiO7YJ62+AfWVf3+91Pk0C67tQnjocRzGCbbeZu+GOytWm
-	kJPr7T7W0kVmjBf6hiWGg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796399095; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:AQVzITh7LHBgqAFb/LSOHkRY9xIuUaWYNVlnqlHlvBTFKXP
-	pbsD4U2Iym3kJyFeQsY5yoZtFji33Uo6CoZ7RHm0fC7texXXn6W5kn/8P9F8mHJC
-	DnOGCbcg0GC61lRk1gfCgM1/FKbuDDcD4Lu4NOfXCBsaM7qEVJOYRir+NCW1uXnY
-	2nYPC4Dt9RdkLr/8ogB1EvMhgaPQZH1fyLrOV1vscKDblORoA52GIPwxecRg/bQu
-	m8gpXPHL/w8A6QpKFfeqxqTa5wLStCykprNQKRkADDyrntvFyI4q0sDqzouK/sPe
-	DxwzYPkz17O4E2VmqTi4EFY3aV+ZbZm3gxVxtaw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:q6ANgXqZhdPToA3AXiI8ItMtwWn63558ZoCEW3mMJqU=:Y7z1ZmqLcEBorG6roRfBN4vns6QYPqBaxLcxRswxIRI=;
-X-ME-Sender: <xms:998Sa6eW854YCnm2hhiMMy0YBpYf-s5zGRepfVAMBmhfasAjWnhqdw>
-    <xme:998Sa_AClBYiIMLpiTV-HVxfevA0b_R39uHjhz92jEu--my2rS-1S1F0JHR4H8WPQ
-    D6CODFZwJooIx_Q9uWo1PIFlzpyE4LVJdpffmo4j8-HF9vGInWj8VYH>
-X-ME-Proxy-Cause: dmFkZTEtTDcD2JlVnilk6z5SMU43Oe988qYHZ59ntsG/NcYxG9DSdbPm1sJjKEX13abxHh
-    6P3UzqlPox+nyVoJPB1nKaT+cm3fdlrMycxPJWPGxzBbzRi7VcsoGyttFWhCaWN8UmsqQe
-    JBbdwP7DMU3bZCDPylvOLj0Lmw0cZJ2LhjGiAXZUmOzsnPWrquGzgOtC4pgBDQ/wD0X5RS
-    p4PpHohSrJNqnn0NW1s91QoX/auVuD60hAlQ7raYFAaKhtL6mwQB85jeG0gIE9rYkVh/0b
-    dpgF4kLRmFkA+MQ9T8A4zcraF0dbqJU8L9fm5tnNObR0YcIQIcMuQ4G3jznED1Jx/KNYt2
-    CFr/7fMsoDrqvvqVXpie0EjXZzuViklGTqJ1pjtDo0ehZBelCphK1RJfVBhpBiutqJoMe0
-    L0/Nf6bi5ABXxqhAXn7d2DEnXb9WmjGOX+UZweul26TDEniKB2jDFN2GChgOkDFUdW3sS4
-    j6Kcj8S0W5HmTjTS/XJFrK1JNrJLqiG2itG3Tfv9P3Q2E9/AdVreWIPISU90xagAHLW7wz
-    5dwZVrICKB6p7OJf7i0/4tKIkmIUp/M2DqwDpo/OfLR2e2/xm3vhOkG6z9nzg4dDie1CvD
-    jPU/Xw5Z9PaNys+v1IO2UdJlsqRJ0up2dLS6buEgWw5FJlpY+KPZajVeQnTw
-X-ME-Proxy: <xmx:998SawCet0oUxKMKVFVB93k5x5oPVkXneOgxXDaQTMLyE26RWIr8ag>
-    <xmx:998Sa0xK8G7aSY_z5keLPGj61crppanCXJ2nUkZNoa71iabrrnij1g>
-    <xmx:998Sa13GY3CZ6DkI1_doqnF0OVFC6asL2Aa8Kh8v4qzCgw71XweQGQ>
-    <xmx:998Sa8xxHpGCBFTYM72sxO4VLdFxYEO-if_JeHb8YiO_A-JBKSNw9A>
-    <xmx:998SaxasvEWXJO3zdCO8Zfb_e31Qm9VBOz2-Is8zJKbkG74gxP8YrpHl>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 899402C00085; Fri,  4 Dec 2026 10:44:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kwsypIZU
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796399094; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=ITrzKtclfIfl5zX4+1+Bctx+VFwz5c4/FmQFSDgV8SY=;
+	b=kwsypIZUB09DM0uWZ9gGLCX4HJQ53p9TFP2DANEh0dPB6LeqEbMfMzTN7z5Sz6Pu+7B7tJ8oIkIO+AisdZ+Z/bWD6TjIj4Vdl9IvCWk5mPPB3ShAdfndlyRYQrULO/d6TrkyQ1MgVMnCDCPemFkzvHzecxXmbxv9XQSIZKB+54U=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04549905|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00983952-0.00372105-0.986439;FP=3311335940794098405|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kGpnOng_1796399093;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kGpnOng_1796399093 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 23:44:54 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] mtd: mtdpart: use parent_size consistently in the bounds check
+Date: Fri,  4 Dec 2026 23:44:47 +0800
+Message-ID: <20261204154447.49925-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,286 +62,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A5MJ_c4k_tAw
-Date: Fri, 04 Dec 2026 10:44:35 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org
-Message-Id: <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
-In-Reply-To: <cc37ea7d89b68c796f00f3520d5101fc2604af86.camel@rong.moe>
-References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-8-mpearson-lenovo@squebb.ca>
- <cc37ea7d89b68c796f00f3520d5101fc2604af86.camel@rong.moe>
-Subject: Re: [PATCH 07/13] platform/x86: lenovo: tlmi: Retrieve auth information
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+allocate_partition() validates a partition against parent->size, but
+the surrounding checks and the truncation itself work on parent_size
+since commit 9e3307a16953: with SLC emulation, add_mtd_device()
+shrinks mtd->size while part.size keeps the original value.  This
+leftover condition mixes the two size domains, can fire for a
+sub-partition that fits, and its u64 addition can overflow.
 
+Compare the size against parent_size - child->part.offset instead,
+which the preceding offset check guarantees not to underflow.  The
+practical impact is limited; this is mainly a small fix to keep the
+boundary handling consistent.
 
-On Fri, Dec 4, 2026, at 8:48 AM, Rong Zhang wrote:
-> Hi Mark,
->
-> On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
->> Add authdata module for reading in the authorisation account
->> details from the BIOS.
->> 
->> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
->> ---
->>  drivers/platform/x86/lenovo/Makefile        |   2 +-
->>  drivers/platform/x86/lenovo/think-lmi.h     |  13 ++
->>  drivers/platform/x86/lenovo/tlmi-authdata.c | 135 ++++++++++++++++++++
->>  drivers/platform/x86/lenovo/tlmi-config.c   |  10 +-
->>  4 files changed, 156 insertions(+), 4 deletions(-)
->>  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
->> 
->> diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
->> index d22b56553297..f1600b562273 100644
->> --- a/drivers/platform/x86/lenovo/Makefile
->> +++ b/drivers/platform/x86/lenovo/Makefile
->> @@ -5,7 +5,7 @@
->>  #
->>  obj-$(CONFIG_IDEAPAD_LAPTOP)	+= ideapad-laptop.o
->>  obj-$(CONFIG_THINKPAD_LMI)	+= think-lmi.o
->> -obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o
->> +obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o tlmi-authdata.o
->>  obj-$(CONFIG_THINKPAD_ACPI)	+= thinkpad_acpi.o
->>  
->>  lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
->> diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
->> index 07a235b3a886..75b21dcc2f42 100644
->> --- a/drivers/platform/x86/lenovo/think-lmi.h
->> +++ b/drivers/platform/x86/lenovo/think-lmi.h
->> @@ -13,6 +13,7 @@
->>  #define TLMI_INDEX_MAX        32
->>  
->>  #define TLMI_ATTRIBUTE_GUID "4B79FBA6-FFD4-41B6-8EA8-E81CDA0F5FC3"
->> +#define TLMI_AUTHENTICATION_DATA_GUID "1178acfd-78a1-46d8-a8eb-5f7cb74a3b4e"
->>  
->>  /* Possible error values */
->>  struct tlmi_err_codes {
->> @@ -75,9 +76,20 @@ struct tlmi_pwdcfg_ext {
->>  	uint32_t nvme_master_password;
->>  };
->>  
->> +/* fields specific to tlmi-authdata driver */
->> +struct tlmi_pwdcfg_authdata {
->> +	bool strong_password;
->> +	bool deploy_mode;
->> +	bool sys_mgr_pwd_ctrl;
->> +	bool power_on_pwd_ctrl;
->> +	bool storage_pwd_ctrl;
->> +	bool sys_mgr_setup_ctrl;
->> +};
->> +
->>  struct tlmi_pwdcfg {
->>  	struct tlmi_pwdcfg_core core;
->>  	struct tlmi_pwdcfg_ext ext;
->> +	struct tlmi_pwdcfg_authdata authdata;
->>  };
->>  
->>  /* password setting details */
->> @@ -149,5 +161,6 @@ struct think_lmi {
->>  struct component_match;
->>  void tlmi_attr_match_add(struct device *master, struct component_match **matchptr);
->>  void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
->> +void tlmi_authdata_match_add(struct device *master, struct component_match **matchptr);
->>  
->>  #endif /* !_THINK_LMI_H_ */
->> diff --git a/drivers/platform/x86/lenovo/tlmi-authdata.c b/drivers/platform/x86/lenovo/tlmi-authdata.c
->> new file mode 100644
->> index 000000000000..668d07029139
->> --- /dev/null
->> +++ b/drivers/platform/x86/lenovo/tlmi-authdata.c
->> @@ -0,0 +1,135 @@
->> +// SPDX-License-Identifier: GPL-2.0-or-later
->> +/*
->> + * Lenovo ThinkLMI authentication data WMI interface driver.
->> + *
->> + * Read in the WMI authentication settings and their properties.
->> + *
->> + * This driver supports the "Common WMI" approach implemented on
->> + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
->> + */
->> +
->> +#include <linux/cleanup.h>
->> +#include <linux/component.h>
->> +#include <linux/device.h>
->> +#include <linux/module.h>
->> +#include <linux/types.h>
->> +#include <linux/wmi.h>
->> +#include "think-lmi.h"
->> +
->> +#define AUTHDATA_ENTRIES 15 /*number of entries returned from BIOS */
->> +
->> +static int tlmi_authdata_sanitize(const union acpi_object *obj)
->> +{
->> +	int i;
->> +
->> +	/*Scan through query result and check it's sane*/
->> +	if (obj->type != ACPI_TYPE_PACKAGE)
->> +		return -EINVAL;
->> +
->> +	if (obj->package.count < AUTHDATA_ENTRIES)
->> +		return -EIO;
->> +
->> +	for (i = 0; i < AUTHDATA_ENTRIES; i++) {
->> +		/* Every entry is an integer which makes this easy */
->> +		if (obj->package.elements[i].type != ACPI_TYPE_INTEGER)
->> +			return -EIO;
->> +	}
->> +	return 0;
->> +}
->> +
->> +/* Get password settings from BIOS */
->> +static int tlmi_authdata_get(struct wmi_device *wdev, struct think_lmi *td)
->> +{
->> +	const union acpi_object *obj __free(kfree) = NULL;
->> +	int ret;
->> +
->> +	obj = wmidev_block_query(wdev, 0);
->> +	if (!obj)
->> +		return -EIO;
->
-> Use modern WMI APIs and move __free() declaration to wherever the
-> resource is allocated.
->
-ack
+Link: https://lore.kernel.org/linux-mtd/20261203080547.15619-1-fangxy@xiaopeng.com/
+Fixes: 9e3307a16953 ("mtd: Add support for emulated SLC mode on MLC NANDs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
 
->> +
->> +	ret = tlmi_authdata_sanitize(obj);
->> +	if (ret)
->> +		return ret;
->> +
->> +	td->pwdcfg.core.password_state = obj->package.elements[0].integer.value;
->> +	td->pwdcfg.core.min_length = obj->package.elements[1].integer.value;
->> +	td->pwdcfg.core.max_length = obj->package.elements[2].integer.value;
->> +	td->pwdcfg.authdata.strong_password = obj->package.elements[3].integer.value;
->> +	td->pwdcfg.core.supported_encodings = obj->package.elements[4].integer.value;
->> +	td->pwdcfg.core.supported_keyboard = obj->package.elements[5].integer.value;
->> +	td->pwdcfg.ext.hdd_user_password = obj->package.elements[6].integer.value;
->> +	td->pwdcfg.ext.hdd_master_password = obj->package.elements[7].integer.value;
->> +	td->pwdcfg.ext.nvme_user_password = obj->package.elements[8].integer.value;
->> +	td->pwdcfg.ext.nvme_master_password = obj->package.elements[9].integer.value;
->> +	td->pwdcfg.authdata.deploy_mode = obj->package.elements[10].integer.value;
->> +	td->pwdcfg.authdata.sys_mgr_pwd_ctrl = obj->package.elements[11].integer.value;
->> +	td->pwdcfg.authdata.power_on_pwd_ctrl = obj->package.elements[12].integer.value;
->> +	td->pwdcfg.authdata.storage_pwd_ctrl = obj->package.elements[13].integer.value;
->> +	td->pwdcfg.authdata.sys_mgr_setup_ctrl = obj->package.elements[14].integer.value;
->> +
->> +	if (WARN_ON(td->pwdcfg.core.max_length >= TLMI_PWD_BUFSIZE))
->> +		td->pwdcfg.core.max_length = TLMI_PWD_BUFSIZE - 1;
->> +	if (WARN_ON(td->pwdcfg.core.min_length > td->pwdcfg.core.max_length))
->> +		td->pwdcfg.core.min_length = td->pwdcfg.core.max_length;
->
-> Why would you need to WARN_ON() firmware stuff? Usually it's meant for
-> kernel stuff.
->
-I've seen warns for FW stuff lots of the time. It handy as when we do Linux enablement we try quite hard to make sure the kernel boot log is clean of errors and warnings. 
-My goal here is that if a platform BIOS is giving invalid values then I get a nice warning that I can go and beat up a FW team about. I'd like to leave this in.
+Base: v7.4-rc5 (fe6ff8d5d675); the condition is unchanged since
+9e3307a16953.
 
->> +
->> +	return 0;
->> +}
->> +
->> +static int tlmi_authdata_component_bind(struct device *authdata_dev, struct device *config_dev,
->> +					void *d)
->> +{
->> +	struct wmi_device *wdev = dev_get_drvdata(authdata_dev);
->> +	struct think_lmi *td = d;
->> +
->> +	return tlmi_authdata_get(wdev, td);
->> +}
->> +
->> +static const struct component_ops tlmi_authdata_component_ops = {
->> +	.bind = tlmi_authdata_component_bind,
->> +};
->> +
->> +static int tlmi_authdata_probe(struct wmi_device *wdev, const void *context)
->> +{
->> +	dev_set_drvdata(&wdev->dev, wdev);
->> +
->> +	return component_add(&wdev->dev, &tlmi_authdata_component_ops);
->> +}
->> +
->> +static void tlmi_authdata_remove(struct wmi_device *wdev)
->> +{
->> +	component_del(&wdev->dev, &tlmi_authdata_component_ops);
->> +}
->> +
->> +static const struct wmi_device_id tlmi_authdata_id_table[] = {
->> +	{ TLMI_AUTHENTICATION_DATA_GUID, NULL },
->> +	{}
->> +};
->> +
->> +static struct wmi_driver tlmi_authdata_driver = {
->> +	.driver = {
->> +		.name = "tlmi-authdata",
->> +		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
->> +	},
->> +	.id_table = tlmi_authdata_id_table,
->> +	.probe = tlmi_authdata_probe,
->> +	.remove = tlmi_authdata_remove,
->> +	.no_singleton = true,
->> +};
->> +
->> +static int tlmi_authdata_match(struct device *dev, void *type)
->> +{
->> +	return (dev->driver == &tlmi_authdata_driver.driver);
->> +}
->> +
->> +void tlmi_authdata_match_add(struct device *master, struct component_match **matchptr)
->> +{
->> +	component_match_add(master, matchptr, tlmi_authdata_match, NULL);
->> +}
->> +EXPORT_SYMBOL_NS_GPL(tlmi_authdata_match_add, "TLMI-AUTHDATA");
->> +
->> +module_wmi_driver(tlmi_authdata_driver);
->> +
->> +MODULE_DEVICE_TABLE(wmi, tlmi_authdata_id_table);
->> +MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
->> +MODULE_DESCRIPTION("ThinkLMI Authentication Data WMI Driver");
->> +MODULE_LICENSE("GPL");
->> diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/platform/x86/lenovo/tlmi-config.c
->> index ef5efae2e395..ddbf0307f810 100644
->> --- a/drivers/platform/x86/lenovo/tlmi-config.c
->> +++ b/drivers/platform/x86/lenovo/tlmi-config.c
->> @@ -415,14 +415,16 @@ static const struct component_master_ops aggregate_ops = {
->>  static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
->>  {
->>  	struct component_match *match = NULL;
->> -	guid_t tlmi_attr_guid;
->> +	guid_t tlmi_attr_guid, tlmi_authdata_guid;
->>  	struct think_lmi *td;
->>  	int ret;
->>  
->>  	guid_parse(TLMI_ATTRIBUTE_GUID, &tlmi_attr_guid);
->> +	guid_parse(TLMI_AUTHENTICATION_DATA_GUID, &tlmi_authdata_guid);
->
-> ret =
-> if (ret)
->
->>  
->> -	/* At minimum need to support BIOS settings */
->> -	if (!wmidev_exists(&tlmi_attr_guid))
->> +	/* At minimum need to support BIOS and authentication settings */
->> +	if (!wmidev_exists(&tlmi_attr_guid) ||
->> +	    !wmidev_exists(&tlmi_authdata_guid))
->>  		return -EOPNOTSUPP;
->>  
->>  	td = devm_kzalloc(&wdev->dev, sizeof(struct think_lmi), GFP_KERNEL);
->> @@ -440,6 +442,7 @@ static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
->>  
->>  	/* Register the other components */
->>  	tlmi_attr_match_add(&wdev->dev, &match);
->> +	tlmi_authdata_match_add(&wdev->dev, &match);
->
-> Check errors.
->
-Ack
+Changes since v1:
+- Reworked the commit message following Miquel's review: the primary
+  point is the mixed size domains left by 9e3307a16953, the overflow
+  is a secondary observation, impact wording downgraded.
+- Fixes tag now points at 9e3307a16953 instead of the initial import.
 
-Mark
+Boundary analysis: the preceding check guarantees
+child->part.offset < parent_size, so parent_size - child->part.offset
+cannot underflow.
+
+Testing: built and booted v7.4-rc5 with and without the patch on a
+debug-only harness (fake MLC master, 256 KiB eraseblock, two pairing
+groups); a sub-partition of an slc-mode parent partition keeps its
+requested size with the fix in place and is resized by the truncation
+path without it.
+
+ drivers/mtd/mtdpart.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/mtdpart.c b/drivers/mtd/mtdpart.c
+index ddded0dbe77e..1b396f3bd928 100644
+--- a/drivers/mtd/mtdpart.c
++++ b/drivers/mtd/mtdpart.c
+@@ -143,7 +143,7 @@ static struct mtd_info *allocate_partition(struct mtd_info *parent,
+ 			part->name);
+ 		goto out_register;
+ 	}
+-	if (child->part.offset + child->part.size > parent->size) {
++	if (child->part.size > parent_size - child->part.offset) {
+ 		child->part.size = parent_size - child->part.offset;
+ 		printk(KERN_WARNING"mtd: partition \"%s\" extends beyond the end of device \"%s\" -- size truncated to %#llx\n",
+ 			part->name, parent->name, child->part.size);
+-- 
+2.50.1
+
