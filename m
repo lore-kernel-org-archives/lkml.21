@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406911;
-	b=DLUGQvIn5Wq56Pum+/zb/Ce2U7THz3UgooKsKeY/2XeOr78dIZb6pGYEv8BARqCcKWAW
-	 mVFaJR7CYYO+MAnzMMDh+17lfNAGMDe/S8rRuwbaKbFVMZRIKYFtVUboxEKbUOVV9TK4L
-	 W0xcnv7ufWP5BBoKkR8onz/mBjTGuZfKHkxlpVFPxxUVSQjFqlfYiqWl9ZmQ2SJ9gr+6k
-	 M/giqbO+RWecglxzJAVIIDK374kq+XJhHuBLvLRlckjQlM0GA+5/sFbRwpNo7/e84rRQV
-	 B7E2OkVLz9xDFh4D2OZCrsGhsLQE9laA/LiRp8IOhY2wSmvJI4rcFZsg29w0ytzK2iw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406911;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WPIAYRjODngETi9UrJJ6Yzm4HP4CnBT2Fpn0K3XJScc=;
-	b=Yn6TpK6/SfInmilyQQLM1pmxhubFj+0wZktfDVP6HAAamOmNgyytObMC8bSUyKZOTB4Y
-	 8gmiHNYWrqcIPyXmHBQVpnVvuYWhKNuhaWC+ecZpB5eeeEUTNxtvF/AyjGhymwP+RAvwo
-	 3TKu8JhFC6PqtjqibTxIwWW4HTOK5qQYercFQz4Y3K2tCfqyFAr+VF42y4hdeSo5trwcX
-	 mDGltxfyqPQyHlAt5vi2Lf+lHh10q2vDcVBgpMQgQ5t9dwJKlkSzvWyT/Z7G76yvXmH0r
-	 0xujFIiumBzNzKGKOcLJc+nFLb9P/pSDWharBKcu+gzMCSQN02NOyIWxWIMzmc9b7XA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796406919;
+	b=TB5jhkxq+Fvrpor82KVrsq5yRcM1GZjvj8+XHirM/PTYockMSb62vju+CvIxYss+JvY6
+	 qDwbUI/QZDrHoQJsC+Gt3KLs/RmyobvshmImzdK1q9zA/Z02gWnGgvKfG5nntK4k8pV8D
+	 GcUHZ912jIObOrRHm1Q4mgXGnnw/1UW/mP/FiKgQUVXfTn08LAvOOktik63vmdqHgJfOk
+	 FQUPxwuRvYfDUhi+D9rwU384+PPRmb0mEz5JiQLazu6G9E+rhVspD5qCboCZdH/r8HGep
+	 TaLmHIOiFN72pMv/yQkFu0oK8WHu68t9yq2m28xtkY5i8LnQzcZ7tGbS1lz5vnmAEmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406919;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=nAbJC1mdzy1jGT8OB+nvpv081UxU9a8ogu5elhCHZwU=;
+	b=IOIl28GV6an3ccCBkp2rhUrzrBJliFrmp+wBb2E0+rzJtrD9ysXY6IXKz+VQzrrxv0om
+	 ShjXU3Htc7nC3rFErI2192ZLcI23FFJzUeMbN+QLGPesdaRQv44FpmfvCIiva/Ytitk7e
+	 GGWaquXlH2Trpzco5j+1i+F+3kCVzINV5iONY/sVYDRviqcLr/Ojjgi8uGnW0T+/LlQxz
+	 J64sWCqtzi/+3JMIgsardXanygZETP7M3GlW7yk0TIbyMsaEQui+Nuo9Ds4NuZvRjyWYl
+	 jP4PaOet7m/zGcQ3w43LLALR4fJENC+J31bzgCLLv7q6ZhNFR1U4rJe2mlVg7K2eyAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=QSNrIqqC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA016606A322;
-	Fri,  4 Dec 2026 17:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA016606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id 43BDD361;
-	Fri, 04 Dec 2026 18:55:07 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 26A6960CF5F4; Fri,  4 Dec 2026 18:55:07 +0100 (CET)
-Date: Fri, 4 Dec 2026 18:55:07 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-Message-ID: <axL-e_DkBm68Osg4@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CE606A32C;
+	Fri,  4 Dec 2026 17:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7CE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=QSNrIqqC
+ARC-Seal: i=1; a=rsa-sha256; t=1796406902; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=eVVwiN0AmrgnT4e9HjzFS9ZD0aUe/GO0UCLvnt/TnXdZey7hjPlJY+BRe9LyCRGrzC2o4iB19iIEgEzHqYYHU6ZwEUvnXqpR9CtNdSWcgNZo1JxN1O8pVQmKVe7fzelmXJBcCvlQYw+lNfAxij3i31H+RTPYTqdBruUByAvwPvs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796406902; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=nAbJC1mdzy1jGT8OB+nvpv081UxU9a8ogu5elhCHZwU=; 
+	b=BW6KKmyYYC6RIrjJSBgN6qSY23VSHOdnXNy+IUApRDaVeiwYCFtECMRAkPfxXtNmOauvGn8cJ1Jg/hzElh474i5RCbPBIcXKiiLy7FEcQWspxR0+zszELxuQVCgtv8JcjWO6QsCHiPuNIT7MT0xu30QWlynLRLi8GoKweBXhSFk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=QSNrIqqCcG/Mgp3GAlB190hByi4EbSJGFUTiUWDEfGkr0+FSJBGvpD0SiUG0fe+ykynRqBmXl0dWwGYBTAW4FL7UjyfwMU29o5xYzjCsrMB/Q/Nc3Ji/y45b560mKqzZTuhUX6DUE4a8LSQ0p20wPIWwvC31BzFH9aMYW8Pj420Ju4HSsXP0JzgVshDoWizW6Ee4LuPeP62Hgtm1rrm0rhc3QKYwP9cDETIfJFbkejZ+TyCqMSYoC6As0aGAJbwM1vfjJpNGykSdnyudPA4xLzYM5VfDJLB5mol0OJev3x/SZTNIMUNEC6L/fSMAq2C7+reI49b45fdJIMpDGUo/Vg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=nAbJC1mdzy1jGT8OB+nvpv081UxU9a8ogu5elhCHZwU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796406899415702.6472050598944;
+	Fri, 4 Dec 2026 09:54:59 -0800 (PST)
+Message-ID: <3e300b22948cc5a9c010180e036d432eb8531db1.camel@rong.moe>
+Subject: Re: [PATCH 00/13] New Lenovo common WMI driver - tlmi
+From: Rong Zhang <i@rong.moe>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
+	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
+	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <1ffaaa56-46b2-48a6-88b4-60a02e6d7dd8@app.fastmail.com>
+References: <mpearson-lenovo@squebb.ca>
+	 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+	 <43de629a47286b8681658ed4bf0e3cf09a74e3b1.camel@rong.moe>
+	 <1ffaaa56-46b2-48a6-88b4-60a02e6d7dd8@app.fastmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 01:49:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,50 +72,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-3-dmatlack@google.com>
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
-> The store holds capability registers only. The configuration space header
-> continues to be saved in pci_dev.saved_config_space, which is embedded in
-> struct pci_dev so that saving it cannot fail.
+Hi Mark,
 
-I'd prefer moving saved_config_space to the new store as well
-for consistency and simplicity.  As an optional optimization,
-the saved-caps library could skip the hweight and test_bit
-operations for the lowest 16 dwords.
+On Fri, 2026-12-04 at 09:42 -0500, Mark Pearson wrote:
+> On Fri, Dec 4, 2026, at 8:19 AM, Rong Zhang wrote:
+> > Hi Mark,
+> >=20
+> > Thanks for working on this.
+> >=20
+> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+> > > This series introduces support for a new Lenovo 'common WMI'
+> > > implementation.
+> > >=20
+> > > The Thinkpad, Thinkstation and ThinkCenter FW teams have implemented =
+new
+> > > WMI methods for interfacing with the BIOS settings. This implementati=
+on
+> > > will be available for 2027 platforms and is intended to be common acr=
+oss
+> > > the business units.
+> > >=20
+> > > The new driver is called tlmi and can run alongside the existing
+> > > think-lmi driver. Initially the BIOS's will support both interfaces.
+> > >=20
+> > > The first 5 patches in the series update the existing think-lmi drive=
+r
+> > > with changes that means it can share structures with the new tlmi
+> > > driver. They also introduce fixes for issues I found when implementin=
+g
+> > > tlmi.
+> > > The remaining patches introduce the new tlmi functionality. I've trie=
+d
+> > > to break them up into reviewable chunks.
+> > >=20
+> > > The tlmi driver for now offers the same functionality as think-lmi -
+> > > with support for modifying BIOS settings and authentication options.
+> > > It also introduces 'platform' settings and 'function' settings.
+> > >=20
+> > > During implementation I needed some functionality to be common betwee=
+n
+> > > modules. Using the wmi-helpers module seemed a good place for this, b=
+ut
+> > > please let me know if it's not suitable.
+> > >=20
+> > > Testing has been done on the X1 Carbon G14, ThinkCenter X Tower and
+> > > Thinkstation P5 G2.
+> > >=20
+> > > Much of this implementation builds on the recommendations from Armin,
+> > > Derek and Ilpo from the original RFC. Many thanks for the guidance.
+> > >=20
+> > > Mark Pearson (13):
+> > >   platform/x86: lenovo: think-lmi: Convert name arrays to pointers
+> > >   platform/x86: lenovo: think-lmi: Clean up attributes if not added t=
+o
+> > >     list
+> > >   platform/x86: lenovo: think-lmi: cache current value at init
+> > >   platform/x86: lenovo: think-lmi: store attributes as linked list
+> > >   platform/x86: lenovo: tlmi: New tlmi driver for common WMI
+> > >     implementation
+> > >   platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
+> > >   platform/x86: lenovo: tlmi: Retrieve auth information
+> > >   platform/x86: lenovo: Move TLMI helper functions into wmi-helpers
+> > >   platform/x86: lenovo: tlmi: Add authentication sysfs entries
+> > >   platform/x86: lenovo: tlmi: Add platform attribute support
+> > >   platform/x86: lenovo: tlmi: Add function attributes support
+> > >   platform/x86: lenovo: tlmi: Add method identifier
+> > >   docs: ABI: sysfs-class-firmware-attributes: Update Lenovo sections
+> >=20
+> > Sashiko found quite a lot of issues in the series, so I am not going to
+> > seriously review this series yet, in case you'd need to change the desi=
+gn
+> > a lot in the next revision.
+> >=20
+>=20
+> Yeah....that's going to keep me busy. They didn't show up in my inbox so =
+I had to go looking for them.
+>=20
+> I'd been running sashiko with a few tokens I managed to get through work =
+and thought I had it at the stage where it was pretty clean (and I'd run ou=
+t of tokens). Looks like some new things which is interesting.
 
-> +/*
-> + * Return the slot holding the value saved for the DWORD containing @off, or
-> + * NULL if there is nowhere to save it. Reservations that do not fit in the
-> + * device's configuration space and a failure to allocate the values were
-> + * reported during setup, so return NULL quietly for those. Reaching any other
-> + * register that was not reserved is a kernel bug.
-> + */
-> +static u32 *pci_saved_cap_slot(struct pci_dev *dev, unsigned int off)
+I've been doing so, too. I always make stupid mistakes so my Sashiko
+instance helps me get rid most of them before submitting.
 
-Documentation should be kerneldoc-formatted so that it's recognized
-by cross referencers such as elixir.
+My suggestion is to keep Sashiko up to date and choose an appropriate
+model. What model did you use?
 
-The "slot" terminology is a little unfortunate as it sounds as if
-there's a connection with struct pci_slot. 
+If you are using DeepSeek V4.1 Flash 1017, do not set effort to max.
+Sashiko's prompts make it prone to overthink, and such overthink has a
+potential to cause it to focus on minor issues rather than critical ones,
+as well as making it very expensive :-/
 
-> +/**
-> + * pci_write_saved_cap_word - change the saved value of a 16-bit register
-> + * @dev: the PCI device
-> + * @off: offset of the register in configuration space
-> + * @val: value to save
-> + */
-> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u16 val)
+If you are using a /chat/completions endpoint, please set
+send_reasoning_content =3D true, or else the model will lose its mind
+(literally, i.e., losing its chain of thought).
 
-Another naming issue:  "write" sounds like something is written to
-config space.  You're actually updating the saved config store.
-
-Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
-
-Aside from the issues mentioned, this looks pretty good!
+Note that some providers' /chat/completions endpoints return CoT in
+another field called "reasoning", which is unsupported by
+send_reasoning_content. In this case consider switching to api =3D
+"responses".
 
 Thanks,
+Rong
 
-Lukas
+>=20
+> > That being said, I will glance at each patch and see if I have some
+> > additional suggestions on the design.
+> >=20
+>=20
+> Thanks - appreciate it - especially if I'm doing things incorrectly from =
+a design perspective.
+> This whole feature turned out to be more of a beast than I expected.
+>=20
+> Mark
