@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410149;
-	b=NquG8A0EqnnCsDOG1a/WZd8q85bucqcbLD1goMgWsP5XbhQOTkke8mcMWLbNjxI901L4
-	 5afGUJDxAJDDZkhStSpbIioIY6TEBCWtces8xM4VbmyJUTjKH8lrOrdKjsSAnmnt3+a+7
-	 1rYbpCRxigIUEDNPRNHQY5lD78oDHVvrXEyCGf69Oq8MHMtZbyBWSE3BkoCi7Yqn7wBSX
-	 SNgjtrtRqoD08nb7th0CH0f4cEcbbmEgJ9CfLroZwyRi0xFR4FpGKACDyeA10RT2zyOgo
-	 e52jW5p3xjlmDr//G/XFcHRbWHix2VdsKRfHmzAX/jyoWxIxyCw5Y/mu2+e9vssj9Jg==
+	t=1796410164;
+	b=mJu+q38UQ8iTE2xLmToXwXAd5NQVMOHtMXypwEQAcUa3O/yNVh0du/pAzrXHRlJwC7lD
+	 53iA/kRIxFsksRxhKs1sXo0hHMCPSQqrj1mrQfGEE/uW1gi0zjx7+6fGM3ZxBuZAhrIYf
+	 Wau+4iwSOM97VqDasXKR+lAnyh/x0kxXv3KY+m6sUaIgFmO3abfmXe2yoJVHCTdrn3CL5
+	 pedZ2qhx1C36fb7ltlS0I2uRED6hHnR6MKta3xNcYamhteTKLuaCkOThFNcvk/7jJxHAM
+	 wq5ce9CqBNx09QCkROenKFW9TnQmXjq2lVNNfMF6LApHLxZh1UucZA0Dktoj8t5h2Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WYl/10tPdOJgxIo17Nul636eMu1KlM7XtH405i6h1+Q=;
-	b=3TwwAYLr79APrMN4EQslsPfFaWG1YYMf20CeGjlGEf/0u3dyGxfY13IodIK0IrlPvSLP
-	 ydii4YxWHnZYup36/Q+lktY0Et6GIGdHabp+mlTbnHmOufsYyNR41hv0YsWzM9ZOfNzFd
-	 09BA2vJNuZDsYHeqSTbvnDRi5GWLL4v3HmUcyRdofXgEAYXSlCL5Qfr5WA1XXb4HK6beV
-	 ccn+bd47OxNVHkgEANUnVpTC41LIUoLXejVddXpV1wv0tb844KxHnjsmfy4gxF3qdkaCh
-	 /Z35EKFlMFrrL22bfo6+m/juXR/8hauri7e/dfwVvV69rNe4sZibH/TddHvrW0wofRA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zlOrfbz9rhbuNPXZDmQKQoceJdCJ6p0PrlFjJX4Xdq0=;
+	b=cDTUjPBz/lrtLQYPtgroNTA2PDGr/d/B0mH8QP6lbE3rK45CXfoL1y8e8mWGItLF/wRx
+	 0hJSNN/uECXjn480gJPCKsCmMfk4U7fOCYJR3iT5G66MYAMhJ9bVtrBvepDhRwjt+1Y+r
+	 WvMpORWPwwC/XW+1nSyGFtrX80sA+N8LX7m4xJYTBrFe5YkUL+wKqqWI7A6YNSGUlhE2M
+	 Y0BKjadyv5HrEVF9kvQDFEgUM/0Nvb4xqAppxPtIpoGmoKZHOto5fqd3IGXGHPncNms6L
+	 nh7WxaUTKz9OvSVMctPj1qcafRdc10K5X/UQbCEYKgvD5nEJR4fRbtcBd4sqim6ALCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sa6tffx0;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGb2eqys;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345F4606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 345F4606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F38606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F38606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sa6tffx0
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so2605295c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:49:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGb2eqys
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d60183f9so1475353c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:49:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410148; x=1797014948; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WYl/10tPdOJgxIo17Nul636eMu1KlM7XtH405i6h1+Q=;
-        b=Sa6tffx0b8jbKonIjO+gQVFdHMxq9yECRkipd1L/4+edMVe41KyZ63rEdAogybEvas
-         31CwA6eTN7oEJTgtq0sZg5tPmKagD/9oVIeuw4yzE8xxlkMLsQSxswAION+/lQMu47a/
-         SJdkYzXiU9wHAQtrR6cdK56bjMZL2lmWxu30Pw4qmDaqKpCJZdWthuiGqWTYDcCtaUPU
-         mUFrKHmjiKdJZ3MXfe8PpupilumFEq0BqcietjCW9UJsazd/5V2PKNvPUB5rR7wmkDLG
-         fvy6q1WxKIiStZ35nF7EsD3v/ftX+B5MeEsIu1nJ6ikuC9MKVKIh6qDwBYxnrYCsTLW5
-         XInw==
+        d=gmail.com; s=20260707; t=1796410163; x=1797014963; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zlOrfbz9rhbuNPXZDmQKQoceJdCJ6p0PrlFjJX4Xdq0=;
+        b=FGb2eqysZk2S4nqCw9SS2vuBvdHIJJQmJB+RuVVnkq7L44I2VD/VZ9ZYspBdw7Cd66
+         85k6nE6jUMYrOfbu/5WV/WL66vGXcS6RS7V1qEYihyKRDRvhRhNuzutf/ULdM2a2Iqou
+         nnZAkaZTFHUFL8mjo1y74lVWTKzBzdb16pXDa0ZhAEAqXxbKBe1GmbKuUp/s49w0R16T
+         9/9laW+ICiIotQnLEqK05xap+8jUCXnmwjXdJSe5S2ivofFe68ujmiPG9B5wFaRpY3FM
+         sL+EPlnO/AJkJPV6X4OMDa6JbQp0HaiVs0ocFh9qJmvZF6xCMKjm/rJBynAlz9wG/zjf
+         uqew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410148; x=1797014948;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WYl/10tPdOJgxIo17Nul636eMu1KlM7XtH405i6h1+Q=;
-        b=IGkiN576WXYp+9kxkmJa/x4kXsjNQ8SXQnAIM9vFzGBio4ulBwBeKwfbnD8wuUxufy
-         7FSLd4UEwVte/0RaZln/peGwsGxgKxo5ff+MCrccAfkeIYVQIoFBgQvjEBFqGzFriIOo
-         7UgFqTWIJhlspmMm3P5BsV9lcfO40Fg/MO3JkLdRZAA+3/y4EGbV8wgFlu+fJCMJ6t74
-         e08i2X0yKWFGHf/3A5t2Q4ky+990MmfLST/r2677OvEljJ7TYmp+HlBWP6iMJb4Imnpp
-         lB3qW06TJd2XDrVnXyI3pTuiOYqdpD36fylbJB1+9f39HgWJ2kK5okXmwLeN6D1UJCIn
-         38cQ==
-X-Forwarded-Encrypted: i=1; AL+hErG79/frWZ4N0JgKAujD6Cjr2n7y/ngpQ6Kco+RjFEFtiaZKeIapBxxWy/4+coQPo7T3vAkAIPRuukELtqo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+q7aiU3Wv8snFzd6JahuI7COkQ/lXL6B+HAFHs9voZWhziH/s4
-	FtnSdZc6yCTvAizlm1FcofjB07olUWphglg5kppzQDIyN2Kwo9RbiS5md9D+rePi
-X-Gm-Gg: AZFdTZfw1FTunMeb/tB5neuiqThHPIZi5jGYfHYbcOfsiDL1Irhla2KD30JpY3m/DUI
-	4NomQZnftYN9BnEf4++DhFBxemo2PXTx6hyYAhEhGj1HxzM/noVLwbhRcivZ6fTfEjs+7HNvtHq
-	U35RKzmpa9RLbB65SHEXtcLedVUJEInnop60iGw14al8qgWWWecmMVreGnSQrOtMyCTbi3Mh354
-	3KIsN3CSrbjEm0QEksEz/UDdC6Pr90C06fuQ8NZJnoY+Sayh+8yZ/ePOWVv+dx/jQe+dI/54Vil
-	zrf9yT7IqVJM9lBpwh9NUfeUEo3/yUsLOQ9diOfe4bgvdz9rT0o8OA/1cTPQDGxx1YhLULo63jd
-	fwUbJcxMad2yROnHnsSOP555HKLPySdefnMm+GGZWGyUhlhOVFnh3bFsabhR+bFDSYSICzbnL6L
-	ymjb/c+LJ2r5J71Z/pysTPQ6SkbIpvA3niAiYvxj88lNOBX18pP3ZGJ8FUjGtq+nfZfI1L6Xsiw
-	gt8qomPNqWSmk+dVuoQKZs3Ah6XCI/VOmzIQXUAxVFllE5U2zIaKSBSaCoyQfz3LvPwetPEvrRq
-	lu21mLyDcns4ZXny5AClgcSRICJY2AG9KqA1RlIDlEGv8Sr3K1ZZTKM+oPzAq7cFJKH3hQqJ6O5
-	WlQ/Jqv1mT8gC
-X-Received: by 2002:a05:7022:b0cd:b0:1b4:f5cb:ebe3 with SMTP id a92af1059eb24-1b5d97b9c0dmr1905828c88.16.1796410148399;
-        Fri, 04 Dec 2026 10:49:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796410163; x=1797014963;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zlOrfbz9rhbuNPXZDmQKQoceJdCJ6p0PrlFjJX4Xdq0=;
+        b=yag/whGDI42wlLWlY/N8KQ2o5tsuAbEHa7+DKmup31EtFzJAvfZe0FJzn6A3k2HiI2
+         pxL4S+zOH7fmG5CHwyvN8iIr07EgmsmGT2en2Vc2lqiWlQs5asa5AJQbqQytcV/M4Rlc
+         vzoxMenp5tlRaX6svAy0rY3KiZnhmzKn1gxyzA8GCBe54b29DWzo21YyG3dhKq1ZDqE3
+         htse5gTnG82mmscyxz2mC1Va+S8exazk8cNXkORf1960dNg6Q6Ka+mo5Uw5Sv9JbQcJI
+         67PHUogOKvo5ubhLMZhl03h0uKXmjwdPTV1A3UYxhStV1U/beDhpGk1Iz2fhpeCsTVsa
+         aq+g==
+X-Forwarded-Encrypted: i=1; AL+hErHFmFUmqSLA3kq+pyY9LT0DlhB3HsMph9L9ESFKcRHjGS26GT+3rD5NCeEbox8g++tN7/Lw9y4YL6/6mR0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+LeqUnlH5oM2/FW0ze0rms7h12I2uGQVZWakx7+17D8MwXXqH
+	Wqm99kvW7jXB4dJOTod89UrcOxNu2DNSt6nE/EI49ntasHXSmQCxMCLX
+X-Gm-Gg: AZFdTZdlWvlBkHygyAM8eG4sfjm69lV4JYmc4r9RTcbvXFnfNKskDEUtiHqJumKei3i
+	/hWrEH857RFPe8t+mOCiCU7cmPJgTZ1KLUUEPN7GKuEvBgigPdJ5bHofvm+mepF76aDIFtCLX2Z
+	iDPAMDOHU51ceAiJttqh6vbEP/51feDKCZecNDUlqr4AOGZGdOUqpswuTGWxDqFVxECFjA8x04L
+	G0GvmnNqEugRNAsZbTLFDmF7aLDfSvBHwRxgVSkOBFE1rHXPvkkCFMrnNMktkKqV0L5H7V2a+T9
+	M8AxRJ8wKRQXcYKm5gC07YJiBF45ZbdjA97gVGrPp0AvlhB1MF+f2ru9BwGy1+mn2EO8ToYoXIa
+	khzio6t0JLcFV9IFwXgsTpasQpOUl6C0tw8Tul2RTv2E/mybzlJKKi9Ru6zzfldCq1bL7UpI97a
+	uYTO5/j/O/SAur6WKMkGFQsofK6pHNXobIzA+aByX1gDApzo+2jsYw950z+4NdRdv8l+li/Jp83
+	G+CK0ZwVas2IJ/kc3rqBsSD1hEHtt37tl+9xjyoYVLORHrsWaZupjVZrAKn7+zuVXAKrVIdHenx
+	JMZzVuz40uOUWioH9odPtHp7AZmRIELxZciomRJZQ49YvVY7TajT8ZxaucGimKZ4sWquYOQsT8a
+	kuABcEuTiabfC
+X-Received: by 2002:a05:7023:e58:10b0:1b5:31e4:9970 with SMTP id a92af1059eb24-1b5d70fb6c5mr2396354c88.8.1796410163112;
+        Fri, 04 Dec 2026 10:49:23 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm10166434c88.0.2026.12.04.10.49.07
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646217esm8075277c88.11.2026.12.04.10.49.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:49:08 -0800 (PST)
+        Fri, 04 Dec 2026 10:49:22 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	netdev@vger.kernel.org,
+To: Sathya Prakash <sathya.prakash@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
+	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
+	Ranjan Kumar <ranjan.kumar@broadcom.com>
+Cc: "Martin K . Petersen" <martin.petersen@oracle.com>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Bhaktipriya Shridhar <bhaktipriya96@gmail.com>,
+	MPT-FusionLinux.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net 2/2] ip6mr: Take mrt_lock when filling the output list of a new MFC entry
-Date: Fri,  4 Dec 2026 10:48:41 -0800
-Message-Id: <20261204184841.1686426-3-praneethb2002@gmail.com>
+Subject: [PATCH] scsi: mptfusion: Handle firmware events one at a time again
+Date: Fri,  4 Dec 2026 10:49:15 -0800
+Message-Id: <20261204184915.1686726-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204184841.1686426-1-praneethb2002@gmail.com>
-References: <20261204184841.1686426-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,30 +106,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ip6mr_update_thresholds() reads mrt->maxvif and mrt->vif_table[] to
-fill the output interface list of an MFC entry. Its comment says that it
-is called under mrt_lock, which mif6_add() and mif6_delete() hold while
-they change these fields. ip6mr_mfc_add() takes mrt_lock when it updates
-an existing entry, but not when it fills a new one.
+mptsas handles firmware events, such as device hot plug and expander
+status changes, as work items on ioc->fw_event_q. The SAS topology code
+relies on these handlers running one at a time. For example,
+mptsas_hotplug_work() looks up an expander's port_info with
+mptsas_find_portinfo_by_handle() without sas_topology_mutex, although
+the comment above that function says the mutex must be held, and then
+passes it to mptsas_expander_refresh(). mptsas_expander_delete(), run
+for an expander "not responding" event, unlinks and frees the same
+port_info, also without the mutex.
 
-This was fine while MRT6_ADD_MFC held RTNL, like MRT6_ADD_MIF and
-MRT6_DEL_MIF do. Since commit a4c98421720a ("ip6mr: Replace RTNL with a
-dedicated mutex for MFC."), MRT6_ADD_MFC holds only
-net->ipv6.mfc_mutex, which the MIF updates do not take. A new entry can
-then be filled from a MIF table that changes during the scan, and its
-output list may match no MIF configuration that ever existed. Traffic
-for the group is then dropped, or later forwarded through a MIF index
-that was reused.
+The queue used to be single threaded. Commit b2990536f447 ("scsi: mpt:
+Remove deprecated create_singlethread_workqueue") made it an unordered
+workqueue, reasoning that only a single work item is queued on it. But
+mptsas queues a separate work item for every firmware event. Since that
+change, two events can be handled at the same time, and a hot plug event
+can use a port_info that an expander removal event has just freed.
 
-Take mrt_lock around ip6mr_update_thresholds() for a new entry too.
+Use an ordered workqueue again, so firmware events are handled one at a
+time as the topology code expects. An ordered workqueue is unbound, so
+WQ_PERCPU is dropped.
 
-This was discovered by a static analysis tool: Clang context analysis
-checking the locking rule in the comment of the IPv4 twin,
-ipmr_update_thresholds() (an LLM was used to turn the comment into a
-rule); the IPv6 path was then found by code inspection. The issue was
-not triggered, and the fix was only build-tested.
+The unlocked lookup was found by a static check that turns the locking
+rule in a function's comment into a Clang context-analysis requirement
+on its callers.
 
-Fixes: a4c98421720a ("ip6mr: Replace RTNL with a dedicated mutex for MFC.")
+Fixes: b2990536f447 ("scsi: mpt: Remove deprecated create_singlethread_workqueue")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -148,26 +147,28 @@ Notes:
     responsibility for it.
     
     Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested, and I have not observed the race
-    myself.
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
 
- net/ipv6/ip6mr.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/message/fusion/mptbase.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index abe2116704c5..cfd864c538a8 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -1524,7 +1524,9 @@ static int ip6mr_mfc_add(struct net *net, struct mr_table *mrt,
- 	c->mf6c_origin = mfc->mf6cc_origin.sin6_addr;
- 	c->mf6c_mcastgrp = mfc->mf6cc_mcastgrp.sin6_addr;
- 	c->_c.mfc_parent = mfc->mf6cc_parent;
-+	spin_lock(&mrt_lock);
- 	ip6mr_update_thresholds(mrt, &c->_c, ttls);
-+	spin_unlock(&mrt_lock);
- 	if (!mrtsock)
- 		c->_c.mfc_flags |= MFC_STATIC;
+diff --git a/drivers/message/fusion/mptbase.c b/drivers/message/fusion/mptbase.c
+index 3a431ffd3e2e..f6814c465175 100644
+--- a/drivers/message/fusion/mptbase.c
++++ b/drivers/message/fusion/mptbase.c
+@@ -1985,9 +1985,8 @@ mpt_attach(struct pci_dev *pdev, const struct pci_device_id *id)
  
+ 	INIT_LIST_HEAD(&ioc->fw_event_list);
+ 	spin_lock_init(&ioc->fw_event_lock);
+-	ioc->fw_event_q = alloc_workqueue("mpt/%d",
+-					  WQ_MEM_RECLAIM | WQ_PERCPU, 0,
+-					  ioc->id);
++	ioc->fw_event_q = alloc_ordered_workqueue("mpt/%d", WQ_MEM_RECLAIM,
++						  ioc->id);
+ 	if (!ioc->fw_event_q) {
+ 		printk(MYIOC_s_ERR_FMT "Insufficient memory to add adapter!\n",
+ 		    ioc->name);
 -- 
 2.25.1
 
