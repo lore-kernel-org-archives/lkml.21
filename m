@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411180;
-	b=Hf0FcGREM1bUMY8v/L89nAiivOe4ajb98sVIoNZEqs2JWFWLXOwZFHb9DTwYRIa6o9LL
-	 wnfLLUCq/EwKV4Vz9CH7D90FlkXIk/F6TDdPeulpmL9/ZbEDTo+Fr90ZYoYCMA9hbWPal
-	 yv6KHWEdZAFGi7vREQvpff5PGepEM4ZO+FAg48hN9px3fOxZpFpIHV7ImmYyjeNK3pxEI
-	 TTS+cQHHpYJJYvEe5giWee9X6iOVJUg369AQC2c+1jr5l2x2Dhv3chiHW+4PSueotpP9/
-	 dwcOwgzRVVsDh2m3a3GbXLAvmHnArG/aZhaOPCRxEBpbY/05UmTs3b/ekBU8IqYvtRA==
+	t=1796411207;
+	b=0T7RsHo04glgEGPc5xhv3tf+wlwuV2zKrByjlPr8SDculxddrsh9qLuLT4T1s3p3kZXd
+	 l99y7YOSCQY9wbc9eSGSwp+QI1eKWQW0L2SJ3dBZiwFgP9/lgvk0zbUBFbah5Tq5XjgKo
+	 YU3+YhvD91bqvbPaQbI0OfDK4UYwBXejNDLrUjPFxX6BFTt8Dc9f52E5UYZSoCuX6XkI2
+	 Md5lvNulQvfuB/r/e/nGj+eeOb+/hG8yhdveg9GoU0hZhZR7aFBHw5+Exhd5Zi9KdTOdD
+	 5fnyrESgpLWWPuntcdf33BqPjXXouK1PI5odyqL/Z2NtM3HIQRCMc8A2BWHzyi8cMrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411207;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=81pB+7IxOj1JIFRbnFGuG+Ebf120vc1g1oVisMJhAcQ=;
-	b=TSJPxIByXhNb/fIBE47LML2OgLndBhW2YzuCsD52wGZe9TjMY3exgLC1vFKuvM7Ip7AP
-	 qGeZVLg10xNPlYW+4RTCWcWkrW9MDvVQhH/kw7icxtjJUilnNSN2ep3T6SDtps9L7WHtY
-	 W7YTl6y48mKYPa+vjp3QR3dtIKHcLl0qzwt3zLc8yhCkTliMU5KzAFMojNAN/9zxwM5ZS
-	 DEhv51+EILpOo+IGMzT/ETaTmd+tyrTpduBdMAFlwZnJhAvEQft3ychHCOoICAaoK93nC
-	 bKXM5l3Q1L3U9Hzg+43HNPLg97+a4y4IF7I+Q2UXgRXeIvJqk1qmpU4FLHIoqmxN2Yg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
+	b=vTNA4uP+f+d7L33xMr+95DmOYxsoW4gu9KeCLHiKzX/eKoFXVXnQf1J6Exm74kbHuJQL
+	 rZvfFCnvWdObFDcWoOCRjPPB2Ug0Q//IBegCJ7CajHLmd/8S/VnfUNjI3I+y7tkj8EdM2
+	 xCl7hjwQ/8GK1nxn60+iCzOJIOIXsIG/BrTvF+9HRD4vgJ6gukg2IQ2MsCKYjYMmzE7BH
+	 e5iVpWB6iXedjSrniCjuWcRhSCV5rnsnnkwgF27Akw7fG49CmMKGPw8dF0J2eU0vAaYFQ
+	 qq704AkGa77fhCYAMQF3Qt6mV0/9EEgvyP8q6ZfR7a5mcTO4vdTBfn+crBZ1u09DX7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+TluDa0;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztbAeFGk;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9DB606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9DB606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77449606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:06:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77449606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+TluDa0
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385c497bf94so2911034eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:06:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztbAeFGk
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1117483f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:06:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796411179; x=1797015979; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=81pB+7IxOj1JIFRbnFGuG+Ebf120vc1g1oVisMJhAcQ=;
-        b=e+TluDa0YWXBFu4ETHGE4MsRs48Tz6PSuHLjh9aKBKhJ6RVhtv7JVAsFBjctRjmhV0
-         0IlGursjcVZxMnt5L9PGdUUnN9toYXz7B3Xe9DyAVPGujCkdOEUm9vF9Dxcaq214OEhU
-         txfUFzy8XwFEcyxyRB3Cj4G45I8qxCJShvTnAl7nwGUg/v9yeeUQk//5rbW2dP34NNMN
-         DfpT6izP/AgtTSbb6f9CvRpW/bCjXIXTXQ5Xw5aUoLuNMlHtbC1V7osd2HLSbGFzI/Wv
-         vLlMpM/gMqJY1pM3sKx0xEPRA/8bUD7Xff9secsEourR95bA41YeZfc8BRB/InWIcPKL
-         O5Pg==
+        d=gmail.com; s=20260707; t=1796411206; x=1797016006; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
+        b=ztbAeFGknF9gtY3DiQADsxsk1oigOoql0oSRhnkZkmQ4yPRGXc6dbj0EMakUG9NAt7
+         qdAQoobDiNViF1petWn1MUCt3lL4vQDBYi+PuzxlMiMKXDmLPMaZXCy5B+CwgnAP2RWd
+         bJfh56jzBQOHG9SIG4B6whg5akrW6f/u24rVe2+xZk9R+P38SSeR0HzYLk2PIvQGjRc0
+         SGBmBRs1x68IlzNOsgrAXi5uZJR1yjGdAH26lPWJiLIXa46DJzDWfIldTOp4v/0bQUIQ
+         5Fu21ORQOJENNDyiauss/nKCBT6h4oMnR5Mf7gJzxjscSh3hTh6wMAClezzGOGQjAFO1
+         y3pQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411179; x=1797015979;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=81pB+7IxOj1JIFRbnFGuG+Ebf120vc1g1oVisMJhAcQ=;
-        b=UuvdiXY2PAGaZ8T9zOcCWdQLytBNe+CjppSGngl/Jj/WbX4mxFonnaA/prUHiP/uvd
-         eBn+Erp8mwtwKBB94wNBcp4jNAVmB7bS3ue+l+FCiHFFkIy/N0nz5pU+JxgQDZ2cAscO
-         i/N6GLcRLO9bJxsHQInvboSF5WC0TKhBQu00NTH+DI4r4p5bdNDRHVEJKL66nSAKu163
-         7g+tf3mlQ0Uj4n7kfIMzvLhztryD6xusjgTlL++fT0yo7IRmWEyxI7t2AOt6y0v7JNqR
-         qSDKBPS1Vkhca2Ke3tKL4vr2vNY/Ps4yAcrQmNUsNl1bOpLDWjM7Hmbykl0SoTe4jkYr
-         dIIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdeKkRiNLkjBsRigSTfJn+1V8WDLtvssG0YJDlL+G1RVwDHVgHhZtx1aHiaGIuFtEXjXh8VKZffj3uzkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYIEvon3Sn95LJ52CflYLjgNbpGPFyjsMaBAajtk1zDraLaI/2
-	5ORO/DYdYAR9OPUlNCMl6IQrj2f5VCxa5B8VN4Ff6UAX2I/t8osoaFFc
-X-Gm-Gg: AZFdTZffPupMT4UIVQarCE0jvA5S1kmY+76YNx3nO4dOkbTsaRt6rzI83h1KRd4KNzg
-	EW/VksrBoy7CmE6PtBRYC4GgmYQLpK6+FEnqX92L3pW3XikiajphuY/Mj4tma1F26VpsIvB/QHN
-	kCjZMOyfK2OyBE/9sZR3s97Hn8xGIeswaryWIdxMFv06817EYmfiEEhh48V3lbjuixboIFWuwDm
-	NEaYfSn4ONHE/GYIgTpeRsgbVq57XT3GQBmskglG9oUHhwptcaZ5fq74hiI1Hl2eaoNTPChJd39
-	Z0GaGTkzmzRQuw9L4vYhFNyf4DvL+Vcw/WqKP93FNX+NT7bPCpD8O5nSkWhe4Arzt1DfXFblT9G
-	mhaSdBlu60AsafHbzrvoN5YeA7FxXdDwmq+Tlz5G3MxyMxjTt8GP7UvEEaDSujpc/FVM3hNLDVu
-	UQBd167fSvrqGSqLp4M8BWoYahrMhH+sM9nqQ9EarlBZL5NVQxt919OxTnYr6iRKsF/UmghqPSp
-	ATg6dsGafz2MXNzttXCNPiiXooo6kPdaq0+WY2P2OaUjPorJHhK+okDZzpOEU0nZO5Bl1TH2oeK
-	XmOmTnVgLcQl3i6CT+LnVMbYV0iEatjNJr9MI4XaFuXDay+JhlZo2/PnDsIDFYCwRG/h9Plo+Fb
-	VL4rQO6IcXSnhKlv+MKD1nwM9IZpF
-X-Received: by 2002:a05:7301:7109:b0:387:5351:9efb with SMTP id 5a478bee46e88-38753519f56mr2493650eec.32.1796411179053;
-        Fri, 04 Dec 2026 11:06:19 -0800 (PST)
-Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:ac2:3b38:fcf4:51a7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10400518eec.5.2026.12.04.11.06.15
+        d=1e100.net; s=20260707; t=1796411206; x=1797016006;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UAC0/P7uJLwbh8/pJIyvKOB8QBEyof6Z7m7K+NaeOVo=;
+        b=fCtd+dhi7ug0igHQ6wYIR2An1OhwdTfPR2zyM5Ok7yR2qQsfQlGa2XlTZh+4L4Aodv
+         SimXPJcFEiRq/9k7QAW3UVMGjlC4xBS8rtbUX5g49PMnH0fZ4V8dHFyKVki+h82QRnuH
+         V6EH2LTSAdR4ucc6o+PUMfNMHgNgCHNbO7B5a0rUjRCvw+o/thc3Fx13qCcCl+IPnA5c
+         Q+5sGFESimCvk3rhLPM3qIfU2pSfVz/2NczOUANYVSs9PkTQuAr6lFJJH4VeQdnoLcqJ
+         kY72vZwxD4pCJcUCzo+WmOFVxyRXaje0il2Q6ZAIydEx8ArvjnIW/IL+nOKw04r/sura
+         DM7A==
+X-Forwarded-Encrypted: i=1; AL+hErFIliGxlFXML6IoUSQ2cDEPgP2zZoWBt6rav2XztanDnPFHiNdsu78BgJW0Ztvbc5/YxYgIb4ovTtpNRdQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7ZXXnnO+BHgxVQnWHL4UOzzfQhHWzZP96Q1vZuEtf4VmyUxl0
+	hOMew1Q7UxWFM11FhqWM85Q/D7XzD7DoDIIqf/Zu0o4V24IfLSAUtLNb
+X-Gm-Gg: AZFdTZc1baOQSsFSJEfrZ2ckHi5OndLwgBSvvI5sy0F05byf70goqFw+DD3EyyKpuIS
+	56yRtUIHedkTdGi41rrPsAIl4fZXEICYpVYPhwGtGepL/hPWoGHQqbjvtARzfykxENejhOYsrsQ
+	UohxpSCqtARCqZ+ekhOPm0t5av5M/X8RsXOK/xtsGForyAldkHn+O/K9eJP46eNDiUKMCIuojnA
+	zTlq4tVieESrnT088CRkS9kjAIo0zXAyZmmMQEFFQJbVhiu4d0avxMjFS6MEZyR/EICbFBjgOsP
+	rD7N7+VOs8DJECMPZgNGikJM6KBiw0u53bbc0qum2tWI9QXOHS+R5eUPFmGIvDFQs9iVx0ZmUKF
+	8bhHqsVbPUAY4hxA1Oe/5bhIzG2DHMsWuAHTsCGUYhaw3EAWBQJT8rxKlTicf2ojdGZuwoMqxjC
+	bs9IABRp4zTar0ZzjtIUcHvU9aqKgpaUR9KWgx5NFX/UBDvFON7mzt5e1oodRQSU/CI+gE1X5g2
+	N1I1zRYfLDXuMCfzcg8jXbvZjrHx36F3aG9w+JEkspwcoWvgQsfSDzu4Fm0XuoHb06QzjTTuC00
+	DQj/a6cGGpQUkTjnRMFir1ZrGExN5aa9A4f7/la3tiJapXtHPxOR75Cg8+E1YkFcFe1lJw==
+X-Received: by 2002:a05:6000:2085:b0:4ae:e824:1fa8 with SMTP id ffacd0b85a97d-4d1e8db7b23mr6180472f8f.9.1796411205637;
+        Fri, 04 Dec 2026 11:06:45 -0800 (PST)
+Received: from gmail.com (mob-194-230-144-43.cgn.sunrise.net. [194.230.144.43])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174d08d42sm6352196f8f.55.2026.12.04.11.06.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:06:18 -0800 (PST)
-From: "Hemendra M. Naik" <hemendranaik@gmail.com>
-To: netdev@vger.kernel.org
-Cc: jiri@resnulli.us,
-	jhs@mojatatu.com,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	vishy0777@gmail.com,
-	tahiliani@nitk.edu.in,
-	"Hemendra M. Naik" <hemendranaik@gmail.com>
-Subject: [PATCH iproute2-next v10 2/2] tc: pie: print avg_dq_rate in human-readable format
-Date: Sat,  5 Dec 2026 00:35:38 +0530
-Message-Id: <20261204190538.642275-3-hemendranaik@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204190538.642275-1-hemendranaik@gmail.com>
-References: <20261204190538.642275-1-hemendranaik@gmail.com>
+        Fri, 04 Dec 2026 11:06:45 -0800 (PST)
+Date: Fri, 4 Dec 2026 20:06:43 +0100
+From: Vaibhav Gupta <vaibhavgupta40@gmail.com>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>, linux-ide@vger.kernel.org,
+	Philipp Stanner <pstanner@redhat.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
+ resume
+Message-ID: <axMPQyzeo9g6LTfE@gmail.com>
+References: <20261203161435.GA814283@bhelgaas>
+ <20261203163655.312310-1-weidongw@illinois.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,53 +102,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261203163655.312310-1-weidongw@illinois.edu>
 
-Print avg_dq_rate using tc_print_rate() instead of displaying the
-raw bytes/second value.
+On Thu, Dec 03, 2026 at 10:36:55AM -0600, Weidong Wang wrote:
+> On Thu, Dec 03, 2026 at 10:14:35AM -0600, Bjorn Helgaas wrote:
+> > I think a better fix would be to remove ata_pci_device_do_resume() and
+> > a lot of the related PCI power management completely.  Most of that
+> > should be done by the PCI core itself, without involving the drivers.
+> 
+> Thanks Bjorn, and thanks Niklas for the offer to help. Moving libata
+> to generic power management sounds like the better fix. It touches
+> most of the PCI ATA drivers, and without PATA hardware to test on I
+> don't think I can do it justice, so I'll leave it to someone who can
+> test it rather than send a v2 of this one.
+> 
+> Weidong
 
-This converts the kernel-provided rate to a human-readable bits/second
-string (for example, 10742Kbit), consistent with how other tc
-schedulers display rate statistics.
+Hello Bjorn and Weidong!
 
-Update the tc-pie(8) example to match the new output format.
+Thanks for the cc Bjorn!
 
-Signed-off-by: Hemendra M. Naik <hemendranaik@gmail.com>
-Signed-off-by: Vishal Kamath <vishy0777@gmail.com>
-Signed-off-by: Mohit P. Tahiliani <tahiliani@nitk.edu.in>
----
- man/man8/tc-pie.8 | 2 +-
- tc/q_pie.c        | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Weidong, thanks for the patch. As Bjorn mentioned above, I tried to move
+ata drivers to generic PM but the blocker was testing. One good starting
+point would be to test my patches on a VM via QEMU device. If you would
+like to, you can do that testing.
 
-diff --git a/man/man8/tc-pie.8 b/man/man8/tc-pie.8
-index 5a8c7820..ec0d4af2 100644
---- a/man/man8/tc-pie.8
-+++ b/man/man8/tc-pie.8
-@@ -115,7 +115,7 @@ is turned off.
-    qdisc pie 8036: dev eth0 root refcnt 2 limit 1000p target 15.0ms tupdate 16.0ms alpha 2 beta 20
-     Sent 63947420 bytes 42414 pkt (dropped 41, overlimits 0 requeues 0)
-     backlog 271006b 179p requeues 0
--     prob 0.000092 delay 22200us avg_dq_rate 12145996
-+     prob 0.000092 delay 22200us avg_dq_rate 10742Kbit
-      pkts_in 41 overlimit 343 dropped 0 maxq 50 ecn_mark 0
- 
-  # tc qdisc add dev eth0 root pie limit 100 target 20ms tupdate 30ms ecn
-diff --git a/tc/q_pie.c b/tc/q_pie.c
-index 04c9aa61..97690d49 100644
---- a/tc/q_pie.c
-+++ b/tc/q_pie.c
-@@ -220,8 +220,8 @@ static int pie_print_xstats(const struct qdisc_util *qu, FILE *f,
- 	print_string(PRINT_FP, NULL, " delay %s", sprint_time(st->delay, b1));
- 
- 	if (st->dq_rate_estimating)
--		print_uint(PRINT_ANY, "avg_dq_rate", " avg_dq_rate %u",
--			   st->avg_dq_rate);
-+		tc_print_rate(PRINT_ANY, "avg_dq_rate", " avg_dq_rate %s",
-+			      st->avg_dq_rate);
- 
- 	print_nl();
- 	print_uint(PRINT_ANY, "pkts_in", "  pkts_in %u", st->packets_in);
--- 
-2.34.1
-
+Vaibhav
