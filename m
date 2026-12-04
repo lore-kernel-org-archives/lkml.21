@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400925;
-	b=20ybAjGsYP0uH1vja5GKO8BmM/H/SADcv6eaahIP1SGcnfRhB/QCZvHzTOLfJuFZgtCQ
-	 DaqSVWO4vj+E73kihKEMpH3i/NnI6XI1FeoV5phXxSRxQXAWmhHM6+e1TdTPWXUWQzkre
-	 3SPquVoaMQ3rzXO85vOKt9RxvZb6g9CcmKl08P+c7kryVapWKBNODm1dWH3/FR6fEpxNz
-	 WcZGpBhdZL41vLY8eqgSnn26nSFTuEAsu9UW5tIx/jV6ITeJV8K5VF3PeuOW2/TvRSCgv
-	 9lRSV2ETZuEdIMmoHkUpaVweH9XeMhRyaPzocEJK8fpmwUdaAiDegWdKS5jgIktJieQ==
+	t=1796400932;
+	b=JdoZvJ2VM575bt0ZqrexZanHUMY4AC5ZixCv9ZMxvCCJb/t6YGL3YTm3sPkT6s3npXUj
+	 4QAHiycwNQdg8m60oEj9KuTa2zatnLbuSYxr8NyFHmPBdvE+G31Rlj8NslM8WmkVwYJ4I
+	 CLhjTCEsQrS9RDhIY6XUmz63FLZTH0ANmfoY8QqDOykKaJKC9fyexFuXgC4kh6FNWivvt
+	 f2TsJd14tA4i5SpSfpy0VUiji15gkqFlWMK3z/2bz4jyYuiG8XEUaSgYIehydd+OYzfdf
+	 MUoaK0xUnI+ONDyD5aK6a7LXmS21SwvlIqjBQls1zHyuuKF4TGnjWfY9qJ8wJfnRNQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400925;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z3RyWOZKScE2kBNw1ToiRBWTeQjP5GuwVdbJYV+c2mo=;
-	b=0Gi7A88R7GD5MQ36kBoFJNos/fndEauhQf71N7vq/SptyWwCytfIp6+nw7FLUh3tz0lU
-	 DzneDeYhE7HSMi9K1KKlA6ZIqDvOFjzV96nm2GTg1wAv5zeRz+UH68MHiXpAKgPbgxN/A
-	 MnD2kSOpcOtmwAJJsa/L3fAdDPutpv2wp7f9N8I69mpz41Wvg1wDE+st+dIexFmFZIT0R
-	 jE3C4Iroo+4nI2v9YYHs3Ch7CZCAd906W6CuXxGLhZPoShZ0EshJWrgj4XWJpz6UtLIJd
-	 zWGAR655pGcr72pajN8uusi9dWyxBKrfUM4e9zuBY4UAlOmWeFMCTsxGUUczt25dLLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400932;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=KZ4xSDSjlIMWQHICclLrBpr4DpXMp8ppM22mKIaveQo=;
+	b=J1bCqbjRZvpTO9yF2uS/tS9x2+1lMTaAH2NQWN8VtAL7KbwBg5mI6bigly39OyRpoDEv
+	 bwH29LapBSyMmrxv75Y9fapoBsKmcbIxb50lw2xemLuNu9Ij6anSMDkcmjOkQa3DFjZTY
+	 HFdXk70Hd9mdW1oqUo0otC4oCSBIGijVrbf7cymdyk+hfUrE3bke7s+BrmKoFKDMWeIDl
+	 7mDtMB33vao/1tW7hqRVJ0RXeqCKgUaCFsQJQrEII0wC3Q45Nv3hSVF3VGF9mG0fqWnO3
+	 lH3kwQP5VvqpciA4m0q1nm8E7ueYvDuZ1DwuHzrQADiuQmK1NynCgma8NM0z79CTGSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7a1jE7n;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mtTTivZc;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC01E606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:15:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC01E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3CE606A32D;
+	Fri,  4 Dec 2026 16:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3CE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7a1jE7n
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3869f03af6aso1414276eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:15:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400924; x=1797005724; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z3RyWOZKScE2kBNw1ToiRBWTeQjP5GuwVdbJYV+c2mo=;
-        b=U7a1jE7nIOi1Dedb2fP9ppZiEMLbTsfHQEbK4iIYrY5FqY/SqGRzDewM34qw4zfwrN
-         /rbs7wqiFywsA7Kzr/jc1Y3XR68xzPj1ly9xZGypFYuyRZACGbSquqfOKVM7iKM8fahZ
-         kI5v0fZgiUXNoZNHapyAMEwYQ9g+d0slXLhVANTdgIxXw4i4P3/EU8uRK54Nnjr4/riA
-         l298hdLnrdZ3foeQBrZCWeRDf98QvSgG5xVtHGSStnGgdcHPlu2QMEpra11gmUmt6Kz5
-         hO06Ued3XRShDzl34jKo3FC2HKOVF2zll207b0zEIo7QgcaKoWSAY4YzKMY3nnLKnryA
-         /HtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400924; x=1797005724;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z3RyWOZKScE2kBNw1ToiRBWTeQjP5GuwVdbJYV+c2mo=;
-        b=G3nEeYaTAtZK5V27uIP2AheY1+inNMNeGa3OcAd6eAEE5bQYUgt8nuSZ+znlKY+fb8
-         5/8HNuND12aa0jd4Nbb+Eyb7Ft9gTkCKbjEOlbbl8ApOb7CMYtAs+Pw0aAb49EIlIG9F
-         sKNrVZe1Oellz0cXqxlo7PTsLpscT0hvQ4ZWY9o7SOk463fGEg40qelH2fa2zdijd8cO
-         rTUprbMwsErn7HVZdIDj4LF+T5bS37GEA1si794o5Pe10NmM/lTnJLZSYntDvp0zI/aA
-         Y0HzCH79d+cw7AdGqfKpkULbap5/I/VNchIGIYCKH92ST2AkySEmGu3ZutVHiRo5k6s6
-         7khQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTKlpyAqg7UHKpprr2jKOwK+1UUUcMBVJnBl/eQvPHjqTToW4E1AwnVkLhktkz9zsKfs/QdpA7oRTSYaU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqH8ZuKUjQ04blv9Q5D8wKu1x/bqb4zy5yDjt/3JyVJnSi0Ugd
-	liWuESoW5YpJdHvjPRQi1LB0bAL/art7C3z66cBVndZKD8D7eB3jLwf0
-X-Gm-Gg: AZFdTZdqz9+n+Nra0g/KEmqPJ3Z8WyzpCi/LstziE/ilQzKTKo2GliyDfBpNxTpubyF
-	N2WE93lVB/UU7QWdcEjTHVZcpubr5sLz8Ugx7ZU3hr4R38FdkE+xHTaRrvSvjKQF9WPn70idcj9
-	1HDqLFjEFV09ylyjGcj/am7IQkfc78t2QSHMwh5FWYOrandmyVQid++Sct7mXRAeRlBijDZ9IRC
-	IGfudXWUeSNWHho/9LkYO/U4h0aGatPBOgiiLIzot0kzh7EuRvHH+lGKmVdiX0FLcyRXWfYf7a8
-	Yk7kruYQ+uqf4rXudZs824nzem3lBYykU1HS2zyik0p1J4KqJJP94MpcVg+0X1pXL8L2a23+A2+
-	f3WBLS8LUDB0Kts2oJPmE/hKq1FzCgftLgcZVFp6YYrPDVjTLNA5ZJymaFCXclFB743HqyXOE2E
-	mrhR4heBct+vu5X3Pd2E789TO2CirGFaECO4Uopy+3e60GL138vng+f1jRwON8t9E4795ksqnKd
-	prPk6LpyOJNBNwOqVJN367D9xsLL81+Q0dvlGzg5DqYifWkGNBpJaTSyyp0BKfIzNr3m4YfBSOP
-	95seKvHO9x8aJBXFJ5T0Fiq/HVd3W5BdpZZd5MlpGUS1t3BBg49x4m+D9ZWIQeLP9yQe
-X-Received: by 2002:a05:7300:c00d:20b0:385:7045:1736 with SMTP id 5a478bee46e88-38742da913cmr5610275eec.19.1796400923668;
-        Fri, 04 Dec 2026 08:15:23 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm14258769eec.18.2026.12.04.08.15.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:15:23 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.5 1/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
-Date: Fri,  4 Dec 2026 16:15:15 +0000
-Message-ID: <20261204161515.598479-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <axLiLhjAB9KwpVjp@gpd4>
-References: <20261120-scx-fix75-v1-1-254f782ff9b0@gmail.com> <axJk5TQEcU73dz8O@gpd4> <20261204122324.579433-1-hang.zhengyang1010@gmail.com> <axLiLhjAB9KwpVjp@gpd4>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mtTTivZc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=KZ4xSDSjlIMWQHICclLrBpr4DpXMp8ppM22mKIaveQo=; t=1796400931; x=2111760931; 
+	b=mtTTivZc7oshZ3bziD7RbN7nTNMEZEoq5MjoW2XbA2M/qsNfS07FFtKCxphfB9OYhSp7mmzxQno
+	pFmFLpfkcLC1E9sH04jfW2rJdWx3wzSeQB9R/SjXOooiFIZqopbubkKEj0mNymhqhCXj2iu+2rq/e
+	5KpI9+9t1gp1PrNtYhuJSzHt2SQg2QLBwwJKIs202ECit+i428XHsnrn11332t4oul9zTFWLomrKE
+	rnUrLF+IHmVms9Koe5cHy9d9F8sZQiOLkozGpuF15Dh/MlkQ1EXIMrKP+erOdgSklQ60XCyojp07K
+	9XmymagKtDILnQe619nCuL7TTuPdAKIBTtEA==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xZVwV-000000029WT-0au3;
+	Fri, 04 Dec 2026 17:15:27 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Subject: [PATCH v9 00/14] futex: Create {set,get}_robust_list2() syscalls
+Date: Fri, 04 Dec 2026 13:15:16 -0300
+Message-Id: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,11 +61,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Q3U7DMAwF4FeZck2Q8+O04Yr3QAhljbNFQIOSL
+ to09d1JhxhC7eWx7O9IvrJCOVJhT7sry1RjiWlswT7s2HB044F49C0zCRJBSuRTGi/vPKf9qUx
+ v4TTRmRtwnsi7wVhk7fArU4jnG/ry2vIxlinly62j6mX6w6GELa5qDlwIqcAqQuvpOR7cR3SPQ
+ /pki1fxzzDSbBq4GJ0VVvu9pz6sDHM3WpXcNEwzAAM5AHQQ/Mrofg0Ddvs1tWuGF2DRWiFQDiu
+ jvxuiLWwafTOcDqQ7pZST/T9jnudvvurkN8UBAAA=
+X-Change-ID: 20250225-tonyk-robust_futex-60adeedac695
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-dev@igalia.com, 
+ libc-coord@lists.openwall.com, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-Hi Andrea,
+This patchset creates two new syscalls {set,get}_robust_list2(), that allows for
+setting multiple lists per task and using 32-bit lists on 64-bit kernels.
 
-Thanks for the explanation! I'll drop the patch then.
+ * Use case
 
-Best,
-Hang
+The use-case for the new syscalls is detailed in the last patch version:
+
+  https://lore.kernel.org/lkml/20250626-tonyk-robust_futex-v5-0-179194dbde8f@igalia.com
+
+ * The syscall interface
+
+Userspace have access to two sysctl to get the list limits:
+ - futex.robust_list2_list_limit: the number of robust_list heads per task
+ - futex.robust_list2_elements_per_list: for every list, how many elements can
+ it handle
+
+After that, userspace can set a robust list like:
+
+  idx = set_robust_list2(head, 0, FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY);
+
+On success, idx gives the index on the robust lists array that where head was
+set.
+
+Getting the list head for this index:
+
+  get_robust_list2(0, &head, idx, 0);
+
+To clean such index later, userspace can use:
+
+  set_robust_list2(NULL, idx, 0);
+
+The kernel guarantees that an index returned by NEW_ENTRY is an empty element.
+Userspace is the responsible for not messing up with the list.
+
+The commit message that introduces each syscall has the detailed information
+about the interface.
+
+ * Testing
+
+I expanded the current robust list selftest to use the new interface,
+and also ported the original syscall to use the new syscall internals,
+and everything survived the tests. Tested on both x86 and arm64.
+
+Also tested with glibc's tests nptl/tst-robust* and nptl/tst-mutex*.
+
+ * Changelog
+
+Changes from v8:
+- Simplified the syscall interface. No more CREATE/MODIFY flags.
+- The code itself got much simpler as well, without the switch case multiplexing
+- User can modify any index at any giving time. To create, a flag
+  FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY returns an unused index
+- Reordered the preparatory patches
+- Link to v8: https://patch.msgid.link/20261115-tonyk-robust_futex-v8-0-a4fe47333a28@igalia.com
+
+Changes from v7:
+- Expanded the selftest for more corner cases and error handling
+- Fix a lot of Sashiko findings, including:
+- Refactor handling of 32-bit lists in get_robust_list2 
+- Fix legacy 32-bit list creation overwritting 64-bit list
+- Fix 32-bit list never getting cleared
+- Fix corrupting error code
+- Fix logic for modifying list elements
+- Link to v7: https://patch.msgid.link/20260925-tonyk-robust_futex-v7-0-d1095991152c@igalia.com
+
+Changes from v6:
+ - Interface now uses CREATE/MODIFY semantics instead of SET. This allows to
+ both libc and app to use the lists without conflicts.
+ - Rebased on top of mainline, including the new VDSO changes
+ - v6: https://lore.kernel.org/r/20251122-tonyk-robust_futex-v6-0-05fea005a0fd@igalia.com
+
+Changes from v5:
+ - Complete interface rewrite, there are so many changes but the main
+   ones are the following points
+ - Array of robust lists now has a static size, allocated once during the
+   first usage of the list
+ - Now that the list of robust lists have a fixed size, I removed the
+   logic of having a command for creating a new index on the list. To
+   simplify things for everyone, userspace just need to call
+   set_robust_list2(head, 32-bit/64-bit type, index).
+ - Created get_robust_list2()
+ - The new code can be better integrated with the original interface
+ - v5: https://lore.kernel.org/r/20250626-tonyk-robust_futex-v5-0-179194dbde8f@igalia.com
+
+Feedback is very welcomed!
+
+---
+---
+André Almeida (14):
+      futex: Use explicit sizes for compat_robust_list structs
+      futex: Make exit_robust_list32() unconditionally available for 64-bit kernels
+      futex: Give a specific head pointer to exit_robust_list()
+      futex: Introduce futex_get_robust_lists() and futex_sched_data::robust_lists
+      futex: Create exit_robust_lists() for multi-robust list
+      futex: Use the multi-robust list infrastructure for current syscalls
+      futex: Expose robust_list2 limits via sysctl
+      futex: Create syscall set_robust_list2()
+      futex: Make futex_task_robust_list() get list by index
+      futex: Create get_robust_list2() syscall
+      futex: Wire up set_robust_list2 syscall
+      futex: Wire up get_robust_list2 syscall
+      selftests/futex: Expand for set_robust_list2()
+      selftests/futex: Expand for get_robust_list2()
+
+ arch/alpha/kernel/syscalls/syscall.tbl             |   2 +
+ arch/arm/tools/syscall.tbl                         |   2 +
+ arch/m68k/kernel/syscalls/syscall.tbl              |   2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl        |   2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl          |   2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl          |   2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl          |   2 +
+ arch/parisc/kernel/syscalls/syscall.tbl            |   2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl           |   2 +
+ arch/s390/kernel/syscalls/syscall.tbl              |   2 +
+ arch/sh/kernel/syscalls/syscall.tbl                |   2 +
+ arch/sparc/kernel/syscalls/syscall.tbl             |   2 +
+ arch/x86/entry/syscalls/syscall_32.tbl             |   2 +
+ arch/x86/entry/syscalls/syscall_64.tbl             |   2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl            |   2 +
+ include/linux/compat.h                             |  13 +-
+ include/linux/futex.h                              |   1 +
+ include/linux/futex_types.h                        |   9 +-
+ include/uapi/asm-generic/unistd.h                  |   7 +-
+ include/uapi/linux/futex.h                         |  17 +
+ kernel/futex/core.c                                | 193 +++++--
+ kernel/futex/futex.h                               |  16 +
+ kernel/futex/syscalls.c                            |  91 +++-
+ scripts/syscall.tbl                                |   2 +
+ .../selftests/futex/functional/robust_list.c       | 594 +++++++++++++++++++--
+ 25 files changed, 856 insertions(+), 117 deletions(-)
+---
+base-commit: 39cc4e512ebcd2a6d106d710285040a4e43c2dd9
+change-id: 20250225-tonyk-robust_futex-60adeedac695
+
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
+
