@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796413332;
-	b=B/EuZWqkmYHdhbaexuv6m4DQtmUZiUVERTZB8lOF6wllw5Wob6k/FytO/jaEs68xY+gI
-	 hpF0NaJVLyS62ShwfCZa1pI6DCKDWRvhJZATenebL660hDbIbkzlxmb+6uEn2YyRcYlIc
-	 kT3m9IwMlrPoYIjA6UFs5ZjfVGBRiEEKDYeG0TiRLCpBHImhORfyC8cHQfW86K7S/rRpq
-	 EfQItvixUFqlDkihX1ME9PoEKLG5cb3pxKAYpa7yXlnjN2zXJCu6jsjujO118jwHOPg8S
-	 KGrdnbZIoazRDWttvmMTaEqVaG32LPzsrDF6EHZLmNzprEpLacJ/kqq3bXH7FRzDNVg==
+	t=1796413328;
+	b=n/JEr2VAy3t/mctnyVBpESNdUklJquD+JZJYoDYoxUmN5SpIhNXwbupuho89X/SiXMOe
+	 5Uc3IBjUxJgdrxyFnTnQQWp0LGjDgpj67jd4eDNwMTurG0cXmHNdonbC946hPQBkkrJDn
+	 SkWJXtIxixDEoh06ClLGlFrOoOQz/iIKLoWeMexuGBsNUb0Qk9R0bKGCAQQIr0aObVhnO
+	 wDZgy9kHJnx/EZBsB0jzSIf/4j4FquU87lSc3anhDKCGEUl4Puz6FOz4grNETrn1WK97X
+	 0wh1gSjazlBpounJALtH1lFEsWXa0RQ0ybnCQZh172RnDSB0uxc2Ym4lbs4l+O5n/Og==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413332;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=SMfqFHcqNfAxZ3bct2kQEr4FrOFtmAnA72BcvxzpRjk=;
-	b=QqF3+KebRAitCxPcFv83ttPoPzCeVj7VgWxBZ39lAYGTSYxOa9fHSKOsMTSRr3zzfMnP
-	 iJ81fOUv5YbCcR93heH+PIIK5NDYAyWq1BDRflqyAi46pAk/viZMwhqhW/tnRn2o+yCm/
-	 iHwBh6iVWzOXSRwvXsZNUDjNa6RmieTKnuTboDyk4hPchHsoWu1VrvkL2FuGC7jUCHjny
-	 aONjMs5bcVxMO8OZJFRxl3/D2fx+SCBrJ+wYFjGlXe0PaQJAoQYo68NTWgrKjG03pndk+
-	 ENN5TyOur+6oBNrtr1VHhcjqUFwXwLCCJXd/Qofjz75DBLBHtmYCZqYemnDStz34WEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413328;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YjoE7Y/CT8LmU6OAVOHLVkNmMUuPZ7PsNjH3xYmxA1Q=;
+	b=dyNGoaVmB/PkQ8huHe4h3bRT6BGdjSsGwwznsgD/CXQDc8ZrQSEqdEV3L5kCcADxAYoI
+	 iMjv07dU8Yv1hTQWsX4TyRpw3pV57JGEOjLu8Hn4ByQ+ps+1GN4k7Pzjr17gtJWauCqTE
+	 cH9BWUbXB6zVQGQ3OaV0dmC+EiTxHhd51lbVcGFL8jXqGijzgCJKX3yTsnstq1fD5rTP8
+	 RxCLZnDS5dNjK9vywxh4fbBfPgLK42jiMwlxwNtDdwswKs2bhla93RR2RLjwyRKMX3rog
+	 arVY8BqmAs4dlimDE6aeiKD/Pa6MUMedGuuBQR0Mrr/REbU7klV5rLAgY9wBx8z6DTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=jpsIj+xn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WzD/WXJZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF6606A32C;
-	Fri,  4 Dec 2026 19:42:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DF6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B074C606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:42:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B074C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=jpsIj+xn
-ARC-Seal: i=1; a=rsa-sha256; t=1796413319; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=IlHtUD7ru1dIa15oBUGHlZve4ZG67qJamHFGa2NJMVjHQNvb+xafxIihyDH/r4o6uvuiqAvd1BT8QYtThmHPaR/Vs8lMvgCoCjgpvc1zTrp8LEuWazh7Seh1Rd8WT1gY1Oqn+8WbWnD2bHanKxUQWEAxnRHXdIyHXQFSbl6KD7Q=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796413319; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=SMfqFHcqNfAxZ3bct2kQEr4FrOFtmAnA72BcvxzpRjk=; 
-	b=GyimeBQgY8YdHSr+nk5Ok8KC65F1ou5bf3oXyHooOy9vmYSFvFNRbY/oB3xWp8jsBKPf9Pq/ckpsRVHJlxTcjQaEyb+jgKbkn+nM/dLLmF9lwcNADNad8pBdXK7juSSlZzzDjHbSRB+7YlECkVlOOsEm+ejAjRshSonBAIVcQ6E=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=jpsIj+xnai49caWKXQQg7IxGuMEXR4g4q+OUuhFFJkL556xBuyKkKoBkRGbgVTVunTwWxkcXO7gzv/GXNvoVFoW9UZGjhwimJpoOrvV1b857c9vRkIOizBynSooax0CFfsOwhPcrSGCkdi4UDb8AwJTdv48C5Ntl7dW3hBroeQMaG7FGX4td8Rhy27gUKdItdWLMOidHDK3INe/UFW/ObQz2uZX05ZBs2ixWzd/DsNu+9k3Dd9o6y8H2FSdVtAUcTmrkWKUdvZuYkqoirbzBHmqsfW8bdkh3kSi5DNpfyol/2KLoNoyUj9bdfYYoep9at9qyc/zOrS+Fe+Uc5e/Vuw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=SMfqFHcqNfAxZ3bct2kQEr4FrOFtmAnA72BcvxzpRjk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796413317421904.0022371816978;
-	Fri, 4 Dec 2026 11:41:57 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Sat, 05 Dec 2026 03:41:46 +0800
-Subject: [PATCH] platform/x86: ideapad-laptop: Unify keyboard backlight
- handling
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzD/WXJZ
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1406304f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:42:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796413326; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AMeQgCDHl1X6UFxsSPnVJqrbG8gACrPREIOtdWHrW2ekFZI8QOccd8MUc2+UGmniDR
+         J2n5x1t/6+qDyyPbVjx2EapRIuxHAy2z7tPAiHlgE0215RKd9nPPSWhCcT9mVmhxxju1
+         rJANuAyUBYd2V0HnMB9E5Tn19MIR5GHcDozWti/iA5mrbWXAwx/WKDWYEkbrMOIHe4Vm
+         3UPz5y1bLqikfT/voKt/mgjRRI25WPBXA2xtjJELOJoABllJclqUuH2SZLwQzP3hKxUu
+         I2MTcXYXW7FRUpxgDBC67kT5py2HQ/Q0XgUJBgPFzvPgu0MxgLJ16g9QuGdvuOcbKSV+
+         lLTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YjoE7Y/CT8LmU6OAVOHLVkNmMUuPZ7PsNjH3xYmxA1Q=;
+        fh=I++sbu52LWpTfyvQgUxEoA8mqpKc96pc+Xp2a/HCg0Q=;
+        b=pZfnx32HKPHvZsD13e5fTtswxjprYJ5FPuOj57FE2PyGv2dEp+B2sG7I7Rw6EFlE/e
+         zw5f9gWWpWA0yx5WjOk2npUmlNO+Kbgv+0LvIQNjFDcQ8B7lUFM2tDc8/Z95i1kx4usM
+         RRdIhQAIOjMcNRRtKQ5Kj//IAwHq+I5YageBgcIWOZeb/j/lYD3CfS4IExPRN8+k9DO6
+         X7sJs4Y9UXXy892v6uHFYgVDBqMc2LK6HF14NA+UPR5MLWHqwdEr9I96kS4aseAjV6fH
+         31lSjrKG9gukDarIKLgudfWdIWWZosff++j5oBYErYN9nrVOMuXF6G+GWYgsljQ3a9nZ
+         W8xw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796413326; x=1797018126; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YjoE7Y/CT8LmU6OAVOHLVkNmMUuPZ7PsNjH3xYmxA1Q=;
+        b=WzD/WXJZw5QlqsKQaJc09gKP3FtMZQfdSc5i8x/Ni4YE6zGoaeDyApASX8ID7tyugU
+         8h5ExRxzceIdARUP1FEpc/FMY86cWUcL+OUoGxZZmRRcdf3XAp5JDHoeSjQ1NyCs8B9K
+         fMSdCN6sLM8iLSfBhsNqP7YD0rObzU2P6e4ZLFNM9hfS/bV7KiRBeIbMErHN+VLK7dpA
+         4WPRMM4EgjeGqSp9KCrLBDxxAbQ6Win931R5IzgJ3FYKWfepK08VRD7uvDC1kEyplcrI
+         vlNZcj3PT5ukWtTJHfB4koCcpO8ABdAYb0xrZi9arPb2xrabFGZprBsrQS+NAdKtdoym
+         GgPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796413326; x=1797018126;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YjoE7Y/CT8LmU6OAVOHLVkNmMUuPZ7PsNjH3xYmxA1Q=;
+        b=pKedXjtmYX2MmEECaBxVPuC6paN4wjvEADJ9B1ndmN7FMvAiRgB1fx0IT80oPHz6DM
+         UpiX4sytv6TOLAfKnjeYurrLXL9OBGZy2Cepfz5UtVndLym1yKCvW6DUTChQ7jYoMHWN
+         BdTnEdAZE42gYfnAtg1A3nJiEg52sybrJugASOCnSC7o2F+BdHeojz+TrkJm/jLwQhj6
+         yTfxrcAKALU8NwrF9RXWVWpOy1EsSth6OT0mH8Ri+3ajY9MCWa7sfdpKAGPh9O6AQgp1
+         PG+jkiiFavQzKd9CFsBpIHFVB8V9+SbB/ntxrWVeKwrsk4MY8CVJ7kpV6e03AHt5RMRY
+         bREQ==
+X-Forwarded-Encrypted: i=1; AL+hErGikYEPC0NNlVYVyM6tiN2bt6KQoLjh/LMrJtZAviJ8Dzlzbcn/RynkE38Wcy/gzqKTKgn0ISE3GtcL9+Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFeew/gVgkq3gmweNjJawLrhq1DAlnSC8fhB5F/gJBOhfEb9Ut
+	enGJZK/UAerMMU3zwPPZsPtckxpWtQED+cfPzecXnJqeeGO33aFdwd2LskFYhffkrxzuotu0LFE
+	HXAqVcrY2TVUJtNVOWnMVq/6Y+UIpxFU=
+X-Gm-Gg: AZFdTZey99DumE7USUNfYMkxiNS6yvMLrDc8hpGdIxizlQ8tA8G5ZZzirE/dVffWHbk
+	UfOCDDbBynK4d83x7jWjezFdF/+37cbxUsp0TBvqO2M+lZPtPsdT5nKxz/gFypF1q9jGsamKZnm
+	F+sxSahxbdakYteab1mWVRsLGy58qUbm5JLwbPCX+Bsse9lcZwIw6qJe1/IEnNVK4LU6NBmc7iK
+	O0WyrtvxCwseBJKjjvzVEt2OL6gGH9e8LkEszmlQ3QJwnzAsnfVFzvBCBnesiNFv2pemcsFUcxV
+	8kAOUWByn1VA/vbmZqGZ3zxwgOycqdCpDV/oKUOne2RpyW1XsmjkJBJ85dWFGcZZAEaZI33+JeE
+	4froEtoIOEu+6Gw5G+dCe/O5Kj+GJMkst36MwBw1d+ewzWujWiEAy03TueeYoi+Jl1q5JGkeF3N
+	/jVnJoX5u9go0+T9RzA/+ouP72ED3MkuIIIyoYFAdw4kdVotObNvfIcVg=
+X-Received: by 2002:a05:6000:2ac8:b0:499:527f:ce55 with SMTP id
+ ffacd0b85a97d-4cf4c4ccc55mr9057977f8f.27.1796413325940; Fri, 04 Dec 2026
+ 11:42:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,296 +105,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-ideapad-refine-kblc-v1-1-21a42513cae2@rong.moe>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRubaaJcaryMU2Zxw02pCSdzdc/
- vr6/hcE9IQB6uQCjwcFWlxEliZgBuV6ZNRFg7XccFsVkahW1TGPlhyySc+GaZmXueBCCllBfK7
- veH7Vpv0ddj2i2d4U3PcDL4m/4HcAAAA=
-X-Change-ID: ff0c0f96-ideapad-refine-kblc-b84742028289
-To: Ike Panhc <ikepanhc@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Punnay Sharma <punnaysharma805@gmail.com>, Artem <temmi556@mail.ru>, 
- Arnav Kapoor <kapoorarnav43@gmail.com>, platform-driver-x86@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+References: <20261117-bpf-preempt-v2-r2-v3-0-586376ec3672@sentinelone.com>
+ <DN38312WXPDJ.2KLUTCWSDFL3P@gmail.com> <CAEf4BzavErcSOZhGobqEo68d+2bCnJ8vFxxT_vqb+oQw1j1d7g@mail.gmail.com>
+ <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com> <CAEf4Bza2on4t-L8KnbK0hr5HjRgTJOZxnBY-roD+DMWJHzxOyw@mail.gmail.com>
+ <DNAPUBI5JFNS.I5B7K2RNSXA7@gmail.com> <DNBD7525M49F.10V12YJ4V4JOU@gmail.com>
+In-Reply-To: <DNBD7525M49F.10V12YJ4V4JOU@gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Fri, 4 Dec 2026 12:41:53 -0700
+X-Gm-Features: Aa3M54qhglPxcu_2DmvFBynkMfRu60-cKB23Phj6KvSeJlsJSpeo-0eWnyM4Yxo
+Message-ID: <CAEf4BzZQrqVFp+a9E+Skz+muHYjejsOJ84zOxFtuVzuem2bPcw@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3 0/4] bpf: Check recursion per task for
+ preemptible programs
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: mikeba@sentinelone.com, bpf@vger.kernel.org, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-There are multiple ACPI methods controlling the keyboard backlight:
-HALS/SALS and KBLC. The former pair are legacy ones, while the latter is
-present on modern models. Their divergences lead to inconvenience and
-scattered code snippets.
+On Thu, Dec 3, 2026 at 12:03=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Thu Dec 3, 2026 at 1:44 AM UTC, Alexei Starovoitov wrote:
+> > On Wed Dec 2, 2026 at 5:29 PM UTC, Andrii Nakryiko wrote:
+> > >
+> > >   slot =3D (old & 1) ? scratch_slot_get_slow(mask, old, depth) : zero=
+;
+> > >
+> > > If I change "zero" above to actual "0", it causes 3x more verificatio=
+n
+> > > instructions (which for the task switch handler gets me over 1mln),
+> > > because verifier starts tracking zero const value as special branch
+> > > everywhere, with eliding NULL check after map lookup, etc. zero globa=
+l
+> > > var mitigates that.
+> >
+> > Will check.
+>
+> I see the growth since 7.1. That line alone doesn't give me 3x and 1M
+> together. Processed insns of wprof_task_switch in pull 170, -mcpu=3Dv4,
+> default rodata:
+>
+>                       clang 20       clang 24
+>   kernel            zero     0     zero     0
+>   ----------------  ----  ----     ----  ----
+>   6.18              164K  166K     157K  159K
+>   7.1               218K  259K     206K  248K
+>   7.3               234K  320K     212K  294K
+>   7.4-rc            159K  245K     137K  219K
+>   bpf-next          174K  242K     314K  511K
+>   bpf-next + [1]     93K   94K     112K  112K
+>
+> Which kernel, clang and options did you use?
+> Did you change only this line?
 
-Collect most KBLC code snippets together into a new helper method called
-ideapad_kbd_bl_kblc(). HALS/SALS ones are collected into
-ideapad_kbd_bl_legacy(), which is called by the former to simulate KBLC.
+scrolling back through history, that 3x was a different issue still.
+By removing scratch_slot_put() in one of code paths for ut_xxx family
+of programs, there was a major change in register allocation and
+Meta-internal 6.9 kernel's verifier went crazy. I undid this
+"optimization" and that 3x issue went away. Sorry for false alarm.
 
-The KBLC code path is rewritten to transparently handle the type of
-keyboard backlight, return value and success status.
+The "0" vs "zero" effect I was seeing is similar to what you have in
+the table above, up to 60%-ish percent increase, not 3x.
 
-Also rename and rearrange the pre-existing macros for KBLC to improve
-readability and consistency. Based on my analysis to the DSDT tables of
-different devices, some bit fields are added or changed. Particularly,
-BIT(0) means success, the type parameter takes 12 bits instead of 4, and
-the value parameter takes 16 bits instead of 4.
 
-Since BIT(0) is now checked before returning from ideapad_kbd_bl_kblc(),
-a QUERY_TYPE failure no longer prints a warning on devices with a
-stubbed KBLC method, and the warning message itself now prints the
-correct type (with only the relevant bit field).
+>
+> The elision is there since 6.14 and costs nothing up to 7.1.
+> The growth has two causes. clang 20, each cause removed:
+>
+>   kernel    zero     0   no spill   same ids   both
+>   --------  ----  ----   --------   --------   ----
+>   7.1       218K  259K       218K       259K   218K
+>   7.3       234K  320K       255K       292K   234K
+>   7.4-rc    159K  245K       180K       217K   159K
+>   bpf-next  174K  242K       180K       243K   181K
+>
+> - Spill, since 7.1. With 0 clang keeps 'prev' in r3 instead of r6.
+>   One arm of task_id() spills it around bpf_get_smp_processor_id().
+>   task_infos_emit() walks items[] with a pointer. Stack liveness takes
+>   that as a read of the whole frame. So the dead slot keeps the two arms
+>   apart. The value 0 plays no role here.
+> - Ids, since 7.2. The NULL check keeps the id, see 06d518a5583f.
+>   An elided lookup has no id, so check_ids() fails.
+>
+> So the gain depends on register allocation. With SCRATCH_DEPTH 4
+> 7.3 takes 290K with 'zero' and 243K with 0.
+>
+> Pls keep 'zero' for released kernels. Without the other 'zero' lines
 
-Reported-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Closes: https://msgid.link/20261126073107.765676-1-kapoorarnav43@gmail.com
-Signed-off-by: Rong Zhang <i@rong.moe>
----
- drivers/platform/x86/lenovo/ideapad-laptop.c | 165 ++++++++++++++++-----------
- 1 file changed, 97 insertions(+), 68 deletions(-)
+yep, I'm keeping it even if for latest kernel it won't matter
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index b225dfee18c5..a28e7f8dfb90 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -147,9 +147,11 @@ enum ymc_cmd {
- };
- 
- /*
-- * The enumeration has two purposes:
-+ * The enumeration has multiple purposes:
-  *   - as an internal identifier for all known types of keyboard backlight
-- *   - as a mandatory parameter of the KBLC command
-+ *   - as a mandatory parameter of the KBLC GET/SET command
-+ *   - (the latter two) as the return value of KBLC QUERY_TYPE command
-+ *   - as the max hardware brightness
-  *
-  * For each type, the hardware brightness values are defined as follows:
-  * +--------------------------+----------+-----+------+------+
-@@ -173,25 +175,27 @@ enum ymc_cmd {
-  * | Write                    |      off | low | high |
-  * +--------------------------+----------+-----+------+
-  */
--enum {
-+enum kbd_bl_type {
- 	KBD_BL_STANDARD      = 1,
- 	KBD_BL_TRISTATE      = 2,
- 	KBD_BL_TRISTATE_AUTO = 3,
- };
- 
-+enum kbd_bl_op {
-+	KBD_BL_OP_QUERY_TYPE		= 1,
-+	KBD_BL_OP_GET_BRIGHTNESS	= 2,
-+	KBD_BL_OP_SET_BRIGHTNESS	= 3,
-+};
-+
-+#define KBD_BL_PARAM_VALUE	GENMASK(31, 16)
-+#define KBD_BL_PARAM_TYPE	GENMASK(15, 4)
-+#define KBD_BL_PARAM_OP		GENMASK(3, 0)
-+
-+#define KBD_BL_RETURN_VALUE	GENMASK(15, 1)
-+#define KBD_BL_RETURN_SUCCESS	BIT(0)
-+
- #define KBD_BL_AUTO_MODE_HW_BRIGHTNESS	3
- 
--#define KBD_BL_QUERY_TYPE		0x1
--#define KBD_BL_TRISTATE_TYPE		0x5
--#define KBD_BL_TRISTATE_AUTO_TYPE	0x7
--
--#define KBD_BL_COMMAND_GET		0x2
--#define KBD_BL_COMMAND_SET		0x3
--#define KBD_BL_COMMAND_TYPE		GENMASK(7, 4)
--
--#define KBD_BL_GET_BRIGHTNESS		GENMASK(15, 1)
--#define KBD_BL_SET_BRIGHTNESS		GENMASK(19, 16)
--
- #define KBD_BL_KBLC_CHANGED_EVENT	12
- 
- struct ideapad_dytc_priv {
-@@ -240,7 +244,7 @@ struct ideapad_private {
- 				  * >0: initializion finished
- 				  * <0: unregisteration ongoing/finished
- 				  */
--		int type;
-+		enum kbd_bl_type type;
- 		struct led_classdev led;
- 		unsigned int last_hw_brightness;
- 		struct mutex mutex; /* protects brightness tracking */
-@@ -412,11 +416,6 @@ static int exec_sals(acpi_handle handle, unsigned long arg)
- 	return exec_simple_method(handle, "SALS", arg);
- }
- 
--static int exec_kblc(acpi_handle handle, unsigned long arg)
--{
--	return exec_simple_method(handle, "KBLC", arg);
--}
--
- static int eval_kblc(acpi_handle handle, unsigned long cmd, unsigned long *res)
- {
- 	return eval_int_with_arg(handle, "KBLC", cmd, res);
-@@ -1820,9 +1819,61 @@ static void ideapad_backlight_notify_brightness(struct ideapad_private *priv)
- /*
-  * keyboard backlight
-  */
--static int ideapad_kbd_bl_check_tristate(int type)
-+static int ideapad_kbd_bl_legacy(struct ideapad_private *priv, enum kbd_bl_op op, u16 value)
- {
--	return (type == KBD_BL_TRISTATE) || (type == KBD_BL_TRISTATE_AUTO);
-+	unsigned long res;
-+	int ret;
-+
-+	switch (op) {
-+	case KBD_BL_OP_SET_BRIGHTNESS:
-+		return exec_sals(priv->adev->handle, value ? SALS_KBD_BL_ON : SALS_KBD_BL_OFF);
-+	case KBD_BL_OP_GET_BRIGHTNESS:
-+		ret = eval_hals(priv->adev->handle, &res);
-+		return ret < 0 ? ret : test_bit(HALS_KBD_BL_STATE_BIT, &res);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int ideapad_kbd_bl_kblc(struct ideapad_private *priv, enum kbd_bl_op op, u16 value)
-+{
-+	unsigned long cmd = 0, res;
-+	int ret;
-+
-+	switch (op) {
-+	case KBD_BL_OP_SET_BRIGHTNESS:
-+		if (value > priv->kbd_bl.type)
-+			return -EINVAL;
-+
-+		cmd |= FIELD_PREP(KBD_BL_PARAM_VALUE, value);
-+		fallthrough;
-+	case KBD_BL_OP_GET_BRIGHTNESS:
-+		switch (priv->kbd_bl.type) {
-+		case KBD_BL_TRISTATE:
-+		case KBD_BL_TRISTATE_AUTO:
-+			cmd |= FIELD_PREP(KBD_BL_PARAM_TYPE, priv->kbd_bl.type);
-+			break;
-+		case KBD_BL_STANDARD:
-+			/* KBLC does not define KBD_BL_STANDARD, simulate it. */
-+			return ideapad_kbd_bl_legacy(priv, op, value);
-+		default:
-+			return -EINVAL;
-+		}
-+		fallthrough;
-+	case KBD_BL_OP_QUERY_TYPE:
-+		cmd |= FIELD_PREP(KBD_BL_PARAM_OP, op);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	ret = eval_kblc(priv->adev->handle, cmd, &res);
-+	if (ret < 0)
-+		return ret;
-+	if (!(FIELD_GET(KBD_BL_RETURN_SUCCESS, res)))
-+		return -ENXIO;
-+
-+	return FIELD_GET(KBD_BL_RETURN_VALUE, res);
- }
- 
- static int ideapad_kbd_bl_brightness_parse(struct ideapad_private *priv, unsigned int hw_brightness)
-@@ -1844,26 +1895,7 @@ static int ideapad_kbd_bl_brightness_parse(struct ideapad_private *priv, unsigne
- 
- static int ideapad_kbd_bl_hw_brightness_get(struct ideapad_private *priv)
- {
--	unsigned long value;
--	int err;
--
--	if (ideapad_kbd_bl_check_tristate(priv->kbd_bl.type)) {
--		err = eval_kblc(priv->adev->handle,
--				FIELD_PREP(KBD_BL_COMMAND_TYPE, priv->kbd_bl.type) |
--				KBD_BL_COMMAND_GET,
--				&value);
--
--		if (err)
--			return err;
--
--		return FIELD_GET(KBD_BL_GET_BRIGHTNESS, value);
--	}
--
--	err = eval_hals(priv->adev->handle, &value);
--	if (err)
--		return err;
--
--	return !!test_bit(HALS_KBD_BL_STATE_BIT, &value);
-+	return ideapad_kbd_bl_kblc(priv, KBD_BL_OP_GET_BRIGHTNESS, 0);
- }
- 
- static int ideapad_kbd_bl_brightness_get(struct ideapad_private *priv)
-@@ -1886,23 +1918,13 @@ static enum led_brightness ideapad_kbd_bl_led_cdev_brightness_get(struct led_cla
- static int ideapad_kbd_bl_hw_brightness_set(struct ideapad_private *priv,
- 					    unsigned int hw_brightness)
- {
--	unsigned long value;
--	int type = priv->kbd_bl.type;
--	int err;
-+	int ret;
- 
- 	guard(mutex)(&priv->kbd_bl.mutex);
- 
--	if (ideapad_kbd_bl_check_tristate(type)) {
--		value = FIELD_PREP(KBD_BL_SET_BRIGHTNESS, hw_brightness) |
--			FIELD_PREP(KBD_BL_COMMAND_TYPE, type) |
--			KBD_BL_COMMAND_SET;
--		err = exec_kblc(priv->adev->handle, value);
--	} else {
--		value = hw_brightness ? SALS_KBD_BL_ON : SALS_KBD_BL_OFF;
--		err = exec_sals(priv->adev->handle, value);
--	}
--	if (err)
--		return err;
-+	ret = ideapad_kbd_bl_kblc(priv, KBD_BL_OP_SET_BRIGHTNESS, hw_brightness);
-+	if (ret < 0)
-+		return ret;
- 
- 	priv->kbd_bl.last_hw_brightness = hw_brightness;
- 
-@@ -2684,18 +2706,25 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 	}
- 
- 	if (acpi_has_method(handle, "KBLC")) {
--		if (!eval_kblc(priv->adev->handle, KBD_BL_QUERY_TYPE, &val)) {
--			if (val == KBD_BL_TRISTATE_TYPE) {
--				priv->features.kbd_bl = true;
--				priv->kbd_bl.type = KBD_BL_TRISTATE;
--			} else if (val == KBD_BL_TRISTATE_AUTO_TYPE) {
--				priv->features.kbd_bl = true;
--				priv->kbd_bl.type = KBD_BL_TRISTATE_AUTO;
--			} else {
--				dev_warn(&priv->platform_device->dev,
--					 "Unknown keyboard type: %lu",
--					 val);
--			}
-+		int ret = ideapad_kbd_bl_kblc(priv, KBD_BL_OP_QUERY_TYPE, 0);
-+
-+		switch (ret) {
-+		case KBD_BL_TRISTATE_AUTO:
-+		case KBD_BL_TRISTATE:
-+			priv->features.kbd_bl = true;
-+			priv->kbd_bl.type = ret;
-+			break;
-+		/* KBLC does not define KBD_BL_STANDARD. */
-+		default:
-+			/*
-+			 * Stubbed method. The device either has no keyboard
-+			 * backlight or exposes it via a non-ACPI interface.
-+			 */
-+			if (ret < 0)
-+				break;
-+
-+			dev_warn(&priv->platform_device->dev, "Unknown keyboard type: %d\n", ret);
-+			break;
- 		}
- 	}
- 
+> 11 wprof_ut_* progs hit 1M on 6.18 to 7.4-rc.
+> bpf-next loads all 46 progs without 'zero'.
+>
+> wprof_task_switch is slow on bpf-next for two more reasons:
+>
+> - task_state() returns a value of one of two maps. Such states stay
+>   apart.
 
----
-base-commit: fea9dfe6c4d93dc3f4b4b3534dc25bf283eaef08
-change-id: ff0c0f96-ideapad-refine-kblc-b84742028289
+yep, fallback from task local storage to backup hashmap, useful
 
-Thanks,
-Rong
+> - task_infos_emit() loads tis->items[i].task with a variable offset.
+>   Pass 0 gets a number and fails, so more passes follow.
 
+and this part is a necessary complexity as well, huge savings in practice
+
+>
+> [1] fixes the liveness and the two maps.
+> With it 0 and 'zero' cost the same, 135-185 ms instead of 250-750 ms.
+>
+> [1] https://lore.kernel.org/bpf/20261203195823.4058490-1-alexei.starovoit=
+ov@gmail.com/
