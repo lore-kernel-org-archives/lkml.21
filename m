@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350458;
-	b=5QRvqa/zgO7dle8mVj8jPxdbEFn3wJiCq3YzVlXgO7trWAQs6DfzDUx37QdrLjbdjqwz
-	 QRH1SLITgW5ZcrrI+pXY10558kCtRpndJbK0LDaysOhUtgEEMgE6/GxWCD/axGtjLQY8J
-	 tXB0ywybImDigeG4J3wa5VNAJG0akUXHfXdfiN/B9fQd5UlQVbC+1iecNcUXUhqoQ1YRV
-	 9FWKQOYz4hYtDkGI+PbA8oLRdDqbKxZMsheroonlkVHinhQ4OlmIEZmUJu2xJ+M6NSnPi
-	 xkQSJpFn8StG4MaBg3xtvnLVDy5UlNOBEU6/VyoYL+OUNQhyhx9GSqXqeYAAc/vPPNQ==
+	t=1796350459;
+	b=NV6YtdaUxq3kew/eTVuaqcBkkw3Vyfb483picg229e6yj08GTFXetx7k8kOxvUIXVhVX
+	 ml+F7s4MhzYJfJsCdlmR9QJuv1/9RX5yXurulis1BICsCKQUsMKhjgGPpTqoe/cs80XPP
+	 8xZlbYI892+iVlnhy2cY/3A/knDcKAWgYqNitWdBZoINJ5u2JSQHoqkbsXlhyTpYj4J22
+	 GsTAFMWa0vSuRacKGuvgHI4Ygzi3lbgFjlcReQPJo+zEg5d48IlSY5ATo9FZTPOvpa3ye
+	 pnvGjv6rlJcrsXuwW7A23M63VtwIo+rKmgJhf+Qw97dy4ECNG46lQqbGhJU3UuZ+D5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350458;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=diB3cv0WDW58jvXro/Wlz4bHODebUFaNdDVCvt8Wwkc=;
-	b=vB0GVpoFq9s17+p+HgYMjQNfWY/aSDIHPA6XM35q0+7DctukEwWXrow1YCcTPXJYvo8B
-	 m7Oa5ZposZSLKi7sAkC2xz3x+zANH3K5sOPnlvB4eFu+H9rPhaEk073+giGbCE0LZ6AYK
-	 wcPdiaaAVOrxV/dUjlctq3j5e3+AsCB4M/62J28f28agDPgYKDKJ6WAgW/DTJKLA0t0vN
-	 LZrwrzM+g/I6VyC3r5IpWlQ2wSp8L6tFPimnaUnf+oO0jL9Fdagd/Tghby0a2UUO0JOjd
-	 UKVnfslT9yaznEYfG+cAHF+DxNsUfIChgV2H3kxITIPh/JCeLYenItXMIJxDq0fkPFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350459;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
+	b=sSBxQtPiy48ESqDGmfhOXyQZItKHb27B0URCsZvBp2LRBMnu+yhJ2+7hD5uzoHaq3WUv
+	 nMnIlqUd4nYv4+00H1HchRMPebMSWdD7gW8n0YZyvRqx9IeeMSoRaU8AP6TRNDmTwE1o7
+	 uKVCKQUs9iZXF1ZVbTEizE60slfTgK1Z+x8FcmVWVNHf49Rw8JEerbG+0sIe4CsFNNSpA
+	 PBJ4BHfWtTIctNXdVjj6NqPn4SCZc3yK4JTNFF5QWpfZvsalVKnBpBxEQ2pRRtP9esr3X
+	 Mc94h+uxFxMbOSKz+6TK31o2ykRP6sxHFHz5ZAxDrylHxVOmjn6nm/sJs12oC/9REPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="fuh/cgvY";
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB539606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED0E606A333;
 	Fri,  4 Dec 2026 02:14:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB539606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED0E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mULW+9iR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=di
-	B3cv0WDW58jvXro/Wlz4bHODebUFaNdDVCvt8Wwkc=; b=mULW+9iRkn1HphXKD1
-	y311i+VgayG+35fqrm0Vgj7Cp81h+P+Il7Indm2iagXJhsqCHxvE/1WwSzk4uyzI
-	UboSZliYSeskGGefnnj/rPo5kVBS2S1zGSX0ICABr9I/IY9QGqPA604NPA6xJt5Q
-	bjpEQwng9kZyu4kkVhJ6QOthY=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDHdjDbIRJrF+SSJw--.6324S2;
-	Fri, 04 Dec 2026 10:13:47 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linuxppc-dev@lists.ozlabs.org,
-	linux-serial@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=fuh/cgvY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796350449;
+	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fuh/cgvYt3WRU6za4IlzixuX7jNXiVhohLV9sXGIlSepK77snYwpRAM4/VOBn1Dur
+	 3jjgubgAlqG3NtlPz5fgGXait8CdbUIGAge4C5V0KeHbIT4FQAfMuRTClF/UjM99fu
+	 kEEqOzyQ42iaCBHR7pU1LcHLkL9ua/iSEXfeVXlI=
+Received: from localhost.localdomain ([107.173.101.132])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 3831C655; Fri, 04 Dec 2026 10:14:03 +0800
+X-QQ-mid: xmsmtpt1796350443tipq869h9
+Message-ID: <tencent_244240C50457B73D6BD4DCD9C2269E33A808@qq.com>
+X-QQ-XMAILINFO: Mi+38GKm5OhVyhcLIydVEE/a1JkMYgMYpXSomW5Jqe9+NXtHOJyKugTwSBXxZr
+	 VMOoY2P6EdxMu95xzty5wAIEXMFBfaZL8K2oQTqX7YEQKGHejjbJ6EXGEMg+OH6tiuQks+H9dCy+
+	 VRD00K9iPJb0AEomeEdo4DXV74QQXA7ZL5YfK2/gUYxuOL9ytfAcRdqW9A7sd+GhJJ0H5d4iTtX4
+	 g29CM0bfWI4fiDqeUxECAZCQrYIDCTJRGHhWz/T86295nhnaKIoXbeExaMqTeJA33zjYDO2CBIND
+	 zgdXeaa1HB/0/5O3eHa2aqgclrK5tB3AGege+XqgAh+2CuovpiAaGQ6pyY02Hty1wzmpiT8lJLgW
+	 CYBbIA0KjMm8sdZayePB0EgqVLEONyPpxaMtWf5atDujp1Q6dJvA3Did/C5fjm6WQjvq5gkx0dMx
+	 oAgtMvW5rtlZ+BzvNnAWrdXBaEgaQmO87yTNzSDDfFHx5S1OI97BjhG1QSqXsAqgb8I5pA6xcxIx
+	 OfNs8bF9igXoXQFjHMtMDm5j1fDcjz5ZmWHwyVQnO63iNV2FX6zBsfSkpgzUwCcnuS9mGyNEMUvb
+	 VDqPZwavkc+PR3WzT+ixYzOnrupzv+FU2+71mGd0Q0zSowcrCyJeTgADOHunbdm9wHOSxrg/MloE
+	 vTCXTy+bAJPXwLPc2kw9wUaiDMriZtQx3hViknAKKu8WvZhs2uUGLNJ0DJh98SIQZhpUuuJ/ZzC0
+	 2tsAo/tjQSc03vd8AOI9KP2RjDv5pMsh4XQavUxgNBQC4NkOAX/TV2+zCkp4UItI4N7vTqSGJR9B
+	 aitNCBR85kegnRXQVH1jr33Z+0HPipmEm9VfGpro3XVK7rySmM5YOKjGEdEbeoWzVUG+r4Ge0J/h
+	 ITE1pBO86KSKp+bKHwK+6jvaUitNO0sVeKKDxjdSXfbW5uILjl/SD/Sgwo+apSFYaVLfiaVybIoN
+	 QbC8Nac2paSEoRQoJ8vgWW6Cl7nie79IDFhN4eQ9kr5LsgpYE6J311NpkXw7+8
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
+To: lukas@wunner.de
+Cc: helgaas@kernel.org,
+	bhelgaas@google.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] hvc_vio: fix CONFIG_HVC_OLD_HVSI ifdef guards
-Date: Fri,  4 Dec 2026 10:13:44 +0800
-Message-ID: <179635042485.74470.11009210054559560119@163.com>
-X-Mailer: git-send-email 2.50.1
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
+Date: Fri,  4 Dec 2026 10:14:02 +0800
+X-OQ-MSGID: <20261204021402.2360805-1-ziyou.dev@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
+References: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +84,16 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDHdjDbIRJrF+SSJw--.6324S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF1kJF18Jw43Cw4DZF4Utwb_yoW8Cr13pa
-	9Yga1Yyr4kGFWUAa47Aa18GFW5CanxAFy2k3y8Za43urn5WryqvFsxKryfAwn5XFZ7Kr1a
-	vr1v9w1aka10ywUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rzep2sSIdy3XgAA3l
 
-When the old HVSI driver is selected, HVC VIO should exclude the
-overlapping protocol match and stop after its early console setup. Both
-tests currently use HVC_OLD_HVSI without its CONFIG_ prefix.
+Hi Bjorn, Lukas,
 
-Use the configured symbol at both sites, without changing the other
-terminal protocols.
+Gentle ping on this patch.  It's been two weeks since I replied to
+Lukas' question about the ACS Violation in the log.  Happy to provide
+more details or rework the patch if needed.
 
-The issue was found by our static-analysis tool and manually reviewed.
+This fixes a DPC recovery failure on devices that need a few seconds
+to become config-ready again, and is marked for stable.
 
-Fixes: 4d2bb3f50036 ("powerpc/pseries: Re-implement HVSI as part of hvc_vio")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built hvc_vio.o for pSeries with Clang 18 and W=1 with HVC_OLD_HVSI=y.
-The hvc_driver_table initializer no longer included hvterm-protocol
-after the change, while hvterm1 remained. No console I/O was performed.
-
- drivers/tty/hvc/hvc_vio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/hvc/hvc_vio.c b/drivers/tty/hvc/hvc_vio.c
-index 14c6a556461769efca84df643897e4e6bec6f626..7b7373eaaa407ad35239c438172b75f3f6de2883 100644
---- a/drivers/tty/hvc/hvc_vio.c
-+++ b/drivers/tty/hvc/hvc_vio.c
-@@ -42,7 +42,7 @@ static const char hvc_driver_name[] = "hvc_console";
- 
- static const struct vio_device_id hvc_driver_table[] = {
- 	{"serial", "hvterm1"},
--#ifndef HVC_OLD_HVSI
-+#ifndef CONFIG_HVC_OLD_HVSI
- 	{"serial", "hvterm-protocol"},
- #endif
- 	{ "", "" }
-@@ -417,7 +417,7 @@ void __init hvc_vio_init_early(void)
- 	udbg_putc = udbg_hvc_putc;
- 	udbg_getc = udbg_hvc_getc;
- 	udbg_getc_poll = udbg_hvc_getc_poll;
--#ifdef HVC_OLD_HVSI
-+#ifdef CONFIG_HVC_OLD_HVSI
- 	/* When using the old HVSI driver don't register the HVC
- 	 * backend for HVSI, only do udbg
- 	 */
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+Thanks,
+Ziyou
 
