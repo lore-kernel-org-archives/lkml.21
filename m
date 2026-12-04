@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377856;
-	b=edZx6jo7e/TfV7DAcKUoOpFOqo8WIk+lkO1UD1+eu25kJYKu4GFokhNJx4KpxHOtd8b2
-	 Yq9yLM1aTsvXOkmvXvVYBYUvNuFG0WKeCqilpu2bGEp4hD/yNx/rmC+w+ueTWRs6UDPuR
-	 Qbmx6NgvIsJLGbABVIwU3X4cV91k66WETrgD2HmsMSJs2K2pBDRM5k8Nufad8KCOpiKwT
-	 i9U83ruc35DDjkr7Se0GeatggVP3W7V2AfhCdNqBwxuTeb6or8QRtk/Y7PBtGCb90qhOQ
-	 aR+HJLpzbwus8gsMfrwGTqlA3OZ4/csSBsJz8RuzD3bSrnx2V5YGWPFQXQ8KdIwSdoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377856;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=M/jL3JvixvPI5lTBQ+1Ft7OuUVXXPOAPmlLhcALw0wo=;
-	b=PsgAcOrkFyzhsAv3gcRyDCGAoeSUoXocbMpcQxj8liZNLJWnmu1U5tnU4aYZj0WPbIIY
-	 hLfh1L2QTLEUnUAMvb7Mu5d1fd7aJwfZoBHIGaWD7uUjMeAeDq0ZEXDV0EpmA8UBRaK1O
-	 zISxjMy/vtZcZkY9XWxzwtA7KxGVZOU84hH9eV9SJxJisH7XmOCJfJgK2BzzcftR2inTG
-	 jwqJfwMxa+WXP1mE9kBBXFMOvQM+NRayoYI2ccPGp+tdFsNVdXfI61nodlRO8tXYuFzYN
-	 vpjwSl8w2UYY4z8WJfppyvsD4vJKDMcGNkWf0YYcbFD/le0nDa17bSG64yQn3E1DsBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5h42lhU;
-	arc=none smtp.remote-ip=209.85.160.52
-Received: from mail-oa1-f52.google.com (mail-oa1-f52.google.com [209.85.160.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796377881;
+	b=djj23H/aPS3OsvCWJnoDekojs2ncfsZd+x7jTPNGJGzI0q+fGxZi10G2fo+NIKZneiXk
+	 NhoVTGs2mE4rjp6HGjP8l3S4Y0lx+6XDADmqFUwr5PejIN2DCLURaT9gLw40Vn56uUK4O
+	 BmLeCyctEtM9FAfDDmkEwK+KHAK8Lhvl+7uN3KKzxSg8s5h5P2w4KmJwL77OEWyOejMEz
+	 a61I+XC5+coWoL6iGiD4/Plj0WTwdOFAxdjXEsEmLfQmK0IIVeiTtGYkeK6afepnhofVT
+	 aaSqLm3g3tsOCeBSeysZST2KPuyoQQQ14RVgM+jzPUypWbEwF2vpfdkyxgn3HUzPaLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377881;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=H0TAYqibr8KrlSmAYpi/n2nJs5mAxV09NRxkbzJCc8k=;
+	b=XLemXiZcQ2PPUu0EBIY+7Gh2lHHFN23Ti4j1gs9y7umoQPNOUQuLoXVWT2JKBazsEgNK
+	 tYBWBi4YgvJRg4BZwRLD8PRkPAQjjTFxXNTW8NISg6XJMkdSYESCCqvSZVMStpRFPiwTo
+	 i+/3owrtYTfp3QWje4Lu6Vr3qB32bJcOl4RSduY1B/rIfGKuvdB9KmnoLfWLBx58vWIwm
+	 R9jMHdBhMqwozzN1GGtajbnyk60BW4fMCReBvmT17JV8EIYee1e5PNUEXJkAQVY33Yvvp
+	 kYWJg/gVk5ZhjA+CwpDiUHjp/CGZKmw4GFw0gIxisU9ZSMXf0TMFjxJnIjon1WsflTw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=GPTRIU5F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.56
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010056.outbound.protection.outlook.com [52.101.46.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3F2606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D3F2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC6B606A322;
+	Fri,  4 Dec 2026 09:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC6B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5h42lhU
-Received: by mail-oa1-f52.google.com with SMTP id 586e51a60fabf-4b8587b395aso487311fac.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:50:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796377855; x=1796982655; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=M/jL3JvixvPI5lTBQ+1Ft7OuUVXXPOAPmlLhcALw0wo=;
-        b=t5h42lhUhBMTKu6Sr0IjWUDMeoOn0PV9D2JVMb+1txJy8YAJhPX1zUDa4VQb+VnEht
-         nFdaVUAf2N22TdMTJQlnAP4H/LO+6xkV4us987SKl1UYlRL+9dy3RkBZRcDPdKg0TXfn
-         dVdQr81m5Jc8AFPsMSm920d+a5f+G5HRjpJJIdCphoXh5f2VYGhRAaho0DsnQPpo1ypO
-         u6/wdC+NNqQmkYoiuno4LZQomqagQI52xew+qAxLtQD3P39L54YsuJuUBffJOlgfuuet
-         CfTjUzJas9P3N12Xk8IcWySG7Xgs6FcC6Qgjg6tYf/P1J9kqo0kH/HH2tuqPBnRP5YLH
-         /quw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377855; x=1796982655;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=M/jL3JvixvPI5lTBQ+1Ft7OuUVXXPOAPmlLhcALw0wo=;
-        b=gAievvkdCwqjrnw+voX9kRMaDXro04gziTWskVaaoOBiT/CG4S/FuVo0KhbjYZkJ00
-         YXkMQ9hZGMaUlZ8w0BTQuDFGVN9YBetZNFTxZMNcPFnEyTp9OcUZIeXwTBktfp3cfefb
-         nqS6HCaZD0EorQjBmGvmNmErDZzR3yIWHuDMDLYAF5+XiztfHmHo0NQro1u5qM/IFTx9
-         dz4VNvifsF8qxF48onjOc20U56sTFAmWUVKeDxwGEKPaIFGAJaHg7OEzgI84KTSlLi2A
-         Tr0OWTQu0X3e/SfR00lSKTEOzj1pZwlCUkUJsvgWlk192/EEmWpvU6Gd6HfIxIEZsUIf
-         he7w==
-X-Gm-Message-State: APuU4Z/P+39ouuTd9v1aQgL370muVlhyu6NzK6Y6zvyfv1NcIoVZkvys
-	vdrZ/nM2Q3n2DOqr8DzLkDIvxGDLUquJ9O01CfxvmJxB0K0XMeeuBu/T
-X-Gm-Gg: AZFdTZcwFmOOnmgddZCX9UiIF+qHg89SQsCxJo21xb4185bhwgRzVKJj9Fzbu5p+m6F
-	02Tgsa4zQrpQkSJykELdu/dLQlssAoikq5YdiXMtCroo/Svcy27jtjOMaBrRxoTd7To/ZStIErr
-	uDVLFYo65J/PQfCVqeJ0+9ZWXA+V9Q88X0nTq15JtFOZbaZjG4OJnwupP0Q2nuU5YdUHzyL76hw
-	lmabUervx0cFVmV7MQiDtDyxSc/RrELNJG43r6wxl/PZsVRi5k+tKHQ5IcMqHJU0phq2/kwJ1l0
-	gGCNHw7pFZFftS/l4hyj2gPa5cM3LdeQtvevr0AoS1t4WkW5kjXpa6uDmjwATpiLyktwgROLhU8
-	+/wG/BIc+9fv+srqdwlJ3eXpQvnY2KrI/qVdruHKKx75G/Kw5WgrHN9AusUSBx25vzql8NiBkUq
-	sbRx0rQp5CcHySBYEMDoWg4cjEjqCSHzOSPrB0Zbu5X1C0hv+a9c91W1E8JII5HrSV8uZzGSiXw
-	rPzBFiINuIzX75hJjPG+QGCuODCgPD+D9TaK6n0LuuEu2mNZ8+ZyGKfERqQAQsECsclUNdGpBnG
-	BoYzJ1eixTqQuK8Z9myBWV0s/ml68G4ESjA6q53LOQnTlCPaKMA7UBZDpe88tcuHEyXs8EzA+Gr
-	iE8GeJycMbtsan+lhjTJp0AF5ktWFDBh3GGLpnmTZa22woOgdG/IA+9YoNIkYA3u2mNzn+e6VQq
-	hYDEx+ylHIyeXWfm7mZAWK7A8v4b7/ceacclR29DxHxCJCOeR6gqzY0e0=
-X-Received: by 2002:a05:6870:2e05:b0:4a7:4324:1814 with SMTP id 586e51a60fabf-4e3d85a14d6mr1014273fac.59.1796377855262;
-        Fri, 04 Dec 2026 01:50:55 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c2005e86sm1010293fac.17.2026.12.04.01.50.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:50:54 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 02:50:31 -0700
-Subject: [PATCH v2] serial: 8250: prevent DMA callbacks from restarting a
- closing port
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=GPTRIU5F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=J4POPX3ECTp8OSYODWXszQUZUqUn5mPhBjuuGOCCUVC3GelZV6SOn8Xb9xsNRbDxlEjMZmCbkGWVMFs70FXsG43zMFKsNUbi+rLWp7ysFI8qTVJzjijT4xHPAmyYlnohLXEELl0cZltRIKsi8VDnbmuC8+EMv+hM3Poc6mmOMnMtJnFdJ8VQrTbhZScnZaUsMvNj/yyW0xz+Z2vBrbu+Kc6gkGznMWHYpA3fU6gCdlWW9c1qzOy2CUl1TQ8aKeO1noI7ofFYUlaIZzC56RyoYBqm9HgO3nKLG9nmEn64bXjNa+lAjSwso867RVl1Wd6wnP7PQ+TEAIzOYpcMC+vudQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=H0TAYqibr8KrlSmAYpi/n2nJs5mAxV09NRxkbzJCc8k=;
+ b=FT+2UK1fOBH3NT8qhdV4Wega3+zfKZyaFFE83AbhXyq96ucu98crWG9iUrESgnG5+kiorXe4mVgevCwmGDqdvDvXbCRelFz5E8QCzqqiQ3a3s28aOYc2+xl+ivXzfr9LflsMl+z5Wpa/9eZ7hHbZhsgiVFa3/hItb0opT4Tq32u/1aqQ54m1gGWnGwQskqDpeSc+YH7JETxV26+amrUie+ovHq2jqP3wX+a9dPoXMv91P1wsPwMOn+pdCDIqzZUUN9ufmthSQ8QhC819Fxc/4EzVg+Lq6mOM0/5uTA0o8xCyJNdPM6oP1I3wI2MFBEx3uN3zjjxq1Sz1G/10Hg9tNQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=H0TAYqibr8KrlSmAYpi/n2nJs5mAxV09NRxkbzJCc8k=;
+ b=GPTRIU5FuAMCgintg7JjL0+Ym85Y/SvtSnOUfwq8z9kga1+39g2yDcqPDzfT00xFTnT+9YpZTSAICHoySmFuvuXuLVnAjR2GZfLZBHxd9IGMhBno9Ee9UO20WPLgRRZRkBzSoXmat/qIO3TiwAlIBrmcuMJfjmaf+lZQMGKjr3UERLAMQWDSvFXtnkGBN40V4ayLeeESEKOcuZKCkpUOLtKJC3NHHnN88DdR3fVCjzOwYCwUPppVA/vXq5ODoD4Sjkl74rqX5n4I/xmU3qhfTNIrJ6MksZUOdDNeCYTu+fihTWSVo5FDOmsJS18ZhA8DTWI3YXdkqk1CHF00KRuitw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SAWPR03MB989178.namprd03.prod.outlook.com
+ (2603:10b6:806:4d3::18) by BY1PR03MB7875.namprd03.prod.outlook.com
+ (2603:10b6:a03:5b1::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Fri, 4 Dec
+ 2026 09:51:18 +0000
+Received: from SAWPR03MB989178.namprd03.prod.outlook.com
+ ([fe80::433c:5b4a:9497:d73e]) by SAWPR03MB989178.namprd03.prod.outlook.com
+ ([fe80::433c:5b4a:9497:d73e%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:51:17 +0000
+Message-ID: <0b7b2629-1a31-429d-bbce-dc1062b8e211@altera.com>
+Date: Fri, 4 Dec 2026 15:21:11 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI: altera: Convert root port IRQ to a requested handler
+To: Manivannan Sadhasivam <mani@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Krzysztof Wilczynski <kwilczynski@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Dinh Nguyen <dinguyen@kernel.org>, Rob Herring <robh@kernel.org>,
+ Marc Zyngier <maz@kernel.org>, subhransu.sekhar.prusty@altera.com,
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Radu Rendec <radu@rendec.net>
+References: <20261014100723.1643089-1-mahesh.vaidya@altera.com>
+ <auRrmtLrRv3fOsXA@debian>
+Content-Language: en-US
+From: "Vaidya, Mahesh" <mahesh.vaidya@altera.com>
+In-Reply-To: <auRrmtLrRv3fOsXA@debian>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0140.namprd03.prod.outlook.com
+ (2603:10b6:a03:33c::25) To SAWPR03MB989178.namprd03.prod.outlook.com
+ (2603:10b6:806:4d3::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,243 +104,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WPz26EIBDGX8VwLiKiZrOnfY/GA+As0FW0MFo3G
- 9+9sCa9N5k5fPPnm9+8SITgIJJr8SIBNhfd7JOoPwqirfQGqBuSJnVVd7yqOY2rmhzSvCZHeqn
- big6TpNGuOMw/nm6ctkKoZuiae9MqkoyWAHe3v4989qdOLl+gMTvnCSUjUBWk1zaXEJ8sJfWwY
- 25bF3EOzzfkxrPNv3hScCoGoUFchO54czOTdGOp54n0xwkU4HtNz+NJeQJhALgWFnGJV8aMw/I
- BwcNYzsGwZVUs6omNzq87Oxt5hpkA5mEzf5lk8fdHfxy/VS+lgm4BAAA=
-X-Change-ID: 20261021-submit-serial-8250-dma-shutdown-v1-533b4d64f45b
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SAWPR03MB989178:EE_|BY1PR03MB7875:EE_
+X-MS-Office365-Filtering-Correlation-Id: e3eb1b90-2d83-4c2f-904d-08df51ec2472
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|5023799004|11063799006|4143699003|55112099003|261009221727099003|22082099003|18002099003|261009223027099003|261009223327099003|261009220027099003|261009221227099003|56012099006|261021123027099003|261026135527099003|261028144727099003|10067099003|261026130827099003|261022075727099003|261021121427099003|261026140227099003|261021135927099003|261021130227099003|261102123227099003|261022105027099003|261021133027099003|261022115727099003|261022113327099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	mZaPxb8rKyJv21bKMsi2Ie4mvh4n2FGFgGUik8QlhGwNabnlmeA4NxGsPn2AvVdn73l/0isxnH6E2QGQWKSlbu6f3qg9BwNNACQEUVC5dQPt6Kex/G1IGXEdxP8WiVIkWkM+qOAbU0WoIB2jyo5NZscCfb6CnjjotA6j/ieFdKdx9eqpVB56Uw1n1BagbW1mu+Sh1H6NF8yoTK3+NGW3UjVLODgOVY5EAzNX8fYJ8x/Zx9jJB6kcgzyql2Yylm3vB6aXdL4hxAvzRT27ltrQC8ib3ItVwBHJLIFy2/DGLHht0m3fhD/gAk7Vt2hBPnX2pIbeC2ot4W0dOYdrNmukFfm9lJhWESgWuTMi4xCIPHF+19X0q3S3M4T6Gz0Jm8QqwdFqWrOZZDQDdbeN+BjYyye7yc/hSsTP2KkbX5hIzHspHpvKqzrsATRLh6By1Vyklkkzv7I2atLZilRqeGCkMGuYwKNTL281aBJc0BRzDwke2NG1AUL9eape9A7PbkttDsL+T0nYsuFy5nDGtZEbXdwCUcOI9h5fKNwe8W2sWIEAHmsuNBzj0JCtHBaa3OHCesFJkMY0m2zbq9wmI3Bu0AYPMVWl2sg3meGHrIqDXPY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAWPR03MB989178.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(4143699003)(55112099003)(261009221727099003)(22082099003)(18002099003)(261009223027099003)(261009223327099003)(261009220027099003)(261009221227099003)(56012099006)(261021123027099003)(261026135527099003)(261028144727099003)(10067099003)(261026130827099003)(261022075727099003)(261021121427099003)(261026140227099003)(261021135927099003)(261021130227099003)(261102123227099003)(261022105027099003)(261021133027099003)(261022115727099003)(261022113327099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RDM2UDFRc21ZYVZmUXVzeWJrNnRlSS8vWW8xTWJuQ0pqSFE4ODJkakRCNjhF?=
+ =?utf-8?B?aHZrSFFka3V0R2k4T0ZqS2wzbnFSdGFaSWE4WDQ5L3N0OFhZYllOeDQ1eDRv?=
+ =?utf-8?B?dVlKMmZVUzIzRE1xOVlRUlhXQ1ViRUNqZnkyc0x4eUEzRkt3MWkwNjRwY1d6?=
+ =?utf-8?B?VFRXRXBsWVJQU2d4RWdBYjkvZElIb0wwTWN0b24zeUQ1QU5Id0lrQ0h2WEdD?=
+ =?utf-8?B?S1ViN3labWYrUklRMC9ObmdLd2J6eDJFK2ZTSnMzanRpK3h4MkljRGxnM3Ro?=
+ =?utf-8?B?S3NsYWFkdFE1RlE0YXY5SGphMWMzOEJkaHVWWWhMMXlETEhRS2ZlMlc4Tkk3?=
+ =?utf-8?B?ZFFJUytla1YrTys4TzRnZ1ZKY3JCUXI1V2lyVWxEL2xpMGFOTHRtdk5zVnAz?=
+ =?utf-8?B?c2Vub1gvZEpoRXgwblJSZ3NZeHpGTFVaSGRGZUtxTWp5RkVXOUJDTnRzckM5?=
+ =?utf-8?B?emhOQ1JkcHFqeGNJM21TK01EVUc1c05NTEdsaEljL2VEbmNVcytrd2FTdlIy?=
+ =?utf-8?B?MTBWaFVOOVF1aTVGUDd1d0R1eHAveWZ1SC9ieVF1dGNhNTFEdHVKYUR6ZGIz?=
+ =?utf-8?B?VVl4MURuVjlvR0xiU1Y1RWpldnpqc3RiZ3ptY3JUSmRpUDFPRi9xMjFxU3Jo?=
+ =?utf-8?B?bnJSV0JzL2ZZWU5HaEJPdFB2S2J3SW05aG9ZWlZCc3ozLy9oay9md0hVa1F2?=
+ =?utf-8?B?ejlQTFpnY0psVml4Z21Tc1pzeDBxVnljUEU2REp0VGVOMXRaUjR3bU43U09p?=
+ =?utf-8?B?KzJGdnJjTkl1eU9CbllpOTJOMDhRblFVUGJxNW1MVzQ3SFRoalVDOFdZYUFm?=
+ =?utf-8?B?UlZWZ2k3bUF5c3Nicnc5V3AwbnVpcVJHKzlRakNLTVE3NENIbXRXWjc3Tk02?=
+ =?utf-8?B?cDhLbVFwaXpTZS8yZ3lSN1dheVcwVi9RSVZxQk9EUEY1ZkZSZkZLR3o5aHcy?=
+ =?utf-8?B?WldvNkcxYjRmVXBodGd6N0tGcXJLVlZjSEY4ZHppYm1JMEY5TEFUdTJHckkv?=
+ =?utf-8?B?WCswQzBxZkFmL2xab2VuSG1uNSt4UytPN2p2M0VSN3FodFN1VVlRSGI4NFRk?=
+ =?utf-8?B?cTlnWnNYaXhzbXY0K0tzNDFMREdXZ1FaUDViZ3JiUnZzZFhtL3FlQ3N4emhB?=
+ =?utf-8?B?cXZYMndFRUNrU2JGMnFYWDQrekRsSTRYNG94VEUvdGlHWEJIaHJlQmhCV2Vl?=
+ =?utf-8?B?YXVxRFI1ZVcvRThDcnBWL0FJUENQRld5MHVuWWhZOXdIQVFpQ2VWMWZiLzhp?=
+ =?utf-8?B?S295MnB6WWZNNlJCNmMxaldVOVVmTWFpdWMzUUxmWDJGTzRGWW9HMUlGTGov?=
+ =?utf-8?B?MnowK3czRTlUQ1A5R2ZNcS81OW5yVUoxVVgwUVAyZlJwZ0dvYVNuU1hmQWUr?=
+ =?utf-8?B?QW9xZm5MZUVzaXVpTGlMemdFbVk3V0J5Q1hsNjJEbTNKWER1Sk5vczRNQ3pG?=
+ =?utf-8?B?VGp4bXdvcnY2UENmM3NHemlzMWlUUFdidUljQ1Ayb3A2VzFSNXNLV25CTzBs?=
+ =?utf-8?B?akpneVJ1eDgrakhGcDVKcWJjTnVYV0Z4OUtMc3o0TXpSZFdCZDBsSGRzYVpD?=
+ =?utf-8?B?QW1mbHU5aDFvQTUxUkNqYU5IekxYTmZoSk9Nci9qblMySS9EL3hVMis4V0t2?=
+ =?utf-8?B?OFY2OVJCR2lZM0FKbFlGUFgxdEdlT090WW1SWGR2TVg0MUV5L1pDSHNCY09U?=
+ =?utf-8?B?QjE3eHNiUmlpTWQyL0tZNEljM0Q3M0twMXR2cWhnZGQ1eXh3M0dvSWZZbkl5?=
+ =?utf-8?B?N1ZiMldxaUFmVTNoUjJwWmtCenRSR0JKUW1Dd1NOODB2OXNMeUdsL2ZzSWVN?=
+ =?utf-8?B?dVdnY2MwMHVTR0xSYXZ2K3BkMVhESVJoYkxUdE90OEk1S1ZiWHc0b044SFNN?=
+ =?utf-8?B?UFpORXJHVW16clhvdEowM1lrTnJ6bUhoenVsZjd3UlNLWTg1TEMrN0hqSm1J?=
+ =?utf-8?B?WWtnaVplYllzYkZyVUNiSHhKejl1ZkttMUhXN2lGVXlpbTJiOE1GYmJ1bTZE?=
+ =?utf-8?B?L1pDZU5kaGdKMUwzU203NmdaeDZDQjd4dTVqZHJlZHIyd3hBdzVHYy9uaWx0?=
+ =?utf-8?B?eEV5RG12SUZMY2RwMGRTQVpKSEFQSWxjVzVRaXF4MjJKVnZIMmM5ZTJSUk5i?=
+ =?utf-8?B?WDh3WHp6Z3NRRk53U0tuemNheW5xdjhXRGlBV0dhcnRtOU5PVXNRMWdvZ29P?=
+ =?utf-8?B?LzEvM2NCVkVXcm84VHNTYytqa0diZFdwbzZENHpkandSNnFMbjNxTFFDdlcy?=
+ =?utf-8?B?eXorNzNnTTRIL0JVN0N1azI1LzhIRWwybW5McmkzSmFRTGVkVUpobGNoZVJr?=
+ =?utf-8?B?UFhqdUx4M3dVOEs3dmJYbmVVMkNhaDJpd2wwajlUdDQ5ZTFnRjhRZz09?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e3eb1b90-2d83-4c2f-904d-08df51ec2472
+X-MS-Exchange-CrossTenant-AuthSource: SAWPR03MB989178.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:51:17.7048
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0EkIT1p7S3OrSDJrZDZA8GFMFxo70syDlkTEgaqSTANxqqIbd0m/MHP3MlGstIflOtCknYmgF9W214unoA1kvewzkGE6vJDYPGTOhFB4ZLA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR03MB7875
 
-Disabling UART interrupts does not prevent a DMA completion callback from
-running. A TX callback can submit more data or enable THRI after shutdown
-has cleared IER. An RX callback can also submit a new receive if data is
-still present. A callback already running when terminate_sync() starts
-can therefore restart the channel whose buffers are about to be freed.
 
-Mark DMA as shutting down under the port lock when disabling interrupts.
-Check that state under the same lock in the completion callbacks and
-submission paths, so callbacks either finish before the shutdown boundary
-or leave the channel stopped. The DMA provider's synchronization still
-has to drain callbacks before release_dma() frees their resources.
 
-Apply the same boundary to OMAP, which has its own shutdown and DMA
-callbacks but shares the channel-request and release helpers. Check it
-in MediaTek's receive callback after taking the port lock as well: its
-earlier private shutdown check cannot serialize a callback that has
-already passed that check. Reset the state after requesting channels
-on the next open. Leave the Broadcom integrated DMA path, which manages
-its own shutdown state, unchanged.
+On 30-10-2026 15:35, Manivannan Sadhasivam wrote:
+> On Wed, Oct 14, 2026 at 06:07:23PM +0800, Mahesh Vaidya wrote:
+>> altera_pcie_irq_teardown() removes the chained handler before removing
+>> the INTx domain. Removing the handler prevents new invocations, but does
+>> not wait for one already running on another CPU. Such a handler can
+>> therefore access pcie or pcie->irq_domain after they have been freed.
+>>
+>> Chained handlers bypass handle_irq_event(), so synchronize_irq() cannot
+>> rely on IRQD_IRQ_INPROGRESS and may return without waiting if the parent
+>> irqchip does not report IRQCHIP_STATE_ACTIVE.
+>>
+>> Convert the chained handler to a requested hard IRQ. Request it only
+>> after creating the INTx domain and call free_irq() before removing the
+>> domain. free_irq() then synchronizes against any in-flight handler.
+>>
+>> Use IRQF_NO_THREAD because generic_handle_domain_irq() requires hardirq
+>> context. Use IRQF_NO_SUSPEND to preserve the suspend behavior of the
+>> previous chained cascade. Request and free the IRQ explicitly because
+>> automatic devres cleanup happens after remove() returns.
+>>
+>> Fixes: ec15c4d0d5d2 ("PCI: altera: Allow building as module")
+>> Reported-by: Bjorn Helgaas <bhelgaas@google.com>
+>> Link: https://lore.kernel.org/linux-pci/20260430204330.3121003-3-mahesh.vaidya@altera.com/
+>> Suggested-by: Dinh Nguyen <dinguyen@kernel.org>
+>> Assisted-by: ChatGPT:GPT-5
+>> Signed-off-by: Mahesh Vaidya <mahesh.vaidya@altera.com>
+> 
+> Thomas, can you please share your review?
 
-Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
----
- drivers/tty/serial/8250/8250.h      |  2 ++
- drivers/tty/serial/8250/8250_dma.c  | 17 ++++++++++++++---
- drivers/tty/serial/8250/8250_mtk.c  |  3 +++
- drivers/tty/serial/8250/8250_omap.c | 15 ++++++++++++---
- drivers/tty/serial/8250/8250_port.c |  2 ++
- 5 files changed, 33 insertions(+), 6 deletions(-)
+Thomas/Bjorn/Krzysztof
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 21ed9c41b751..457732e941af 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -51,6 +51,8 @@ struct uart_8250_dma {
- 	unsigned char		tx_running;
- 	unsigned char		tx_err;
- 	unsigned char		rx_running;
-+	/* Protected by the UART port lock. */
-+	bool			shutting_down;
- };
- 
- struct old_serial_port {
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1da605cc8601..5f52ed5c14c3 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -19,11 +19,13 @@ static void __dma_tx_complete(void *param)
- 	unsigned long	flags;
- 	int		ret;
- 
-+	uart_port_lock_irqsave(&p->port, &flags);
-+	if (dma->shutting_down)
-+		goto out;
-+
- 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 				UART_XMIT_SIZE, DMA_TO_DEVICE);
- 
--	uart_port_lock_irqsave(&p->port, &flags);
--
- 	dma->tx_running = 0;
- 
- 	uart_xmit_advance(&p->port, dma->tx_size);
-@@ -35,6 +37,7 @@ static void __dma_tx_complete(void *param)
- 	if (ret || !dma->tx_running)
- 		serial8250_set_THRI(p);
- 
-+out:
- 	uart_port_unlock_irqrestore(&p->port, flags);
- }
- 
-@@ -71,6 +74,8 @@ static void dma_rx_complete(void *param)
- 	unsigned long flags;
- 
- 	uart_port_lock_irqsave(&p->port, &flags);
-+	if (dma->shutting_down)
-+		goto out;
- 	if (dma->rx_running)
- 		__dma_rx_complete(p);
- 
-@@ -80,6 +85,7 @@ static void dma_rx_complete(void *param)
- 	 */
- 	if (!dma->rx_running && (serial_lsr_in(p) & UART_LSR_DR))
- 		p->dma->rx_dma(p);
-+out:
- 	uart_port_unlock_irqrestore(&p->port, flags);
- }
- 
-@@ -94,6 +100,9 @@ int serial8250_tx_dma(struct uart_8250_port *p)
- 	int i;
- 	int ret;
- 
-+	if (dma->shutting_down)
-+		return 0;
-+
- 	if (dma->tx_running) {
- 		if (up->x_char) {
- 			dmaengine_pause(dma->txchan);
-@@ -185,7 +194,7 @@ int serial8250_rx_dma(struct uart_8250_port *p)
- 	struct uart_8250_dma		*dma = p->dma;
- 	struct dma_async_tx_descriptor	*desc;
- 
--	if (dma->rx_running)
-+	if (dma->shutting_down || dma->rx_running)
- 		return 0;
- 
- 	serial8250_do_prepare_rx_dma(p);
-@@ -308,6 +317,8 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
- 
-+	scoped_guard(uart_port_lock_irqsave, &p->port)
-+		dma->shutting_down = false;
- 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
- 
- 	return 0;
-diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
-index 4e16cfb05a85..cb0b4598ad07 100644
---- a/drivers/tty/serial/8250/8250_mtk.c
-+++ b/drivers/tty/serial/8250/8250_mtk.c
-@@ -106,6 +106,8 @@ static void mtk8250_dma_rx_complete(void *param)
- 		return;
- 
- 	uart_port_lock_irqsave(&up->port, &flags);
-+	if (dma->shutting_down)
-+		goto out;
- 
- 	dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
- 	total = dma->rx_size - state.residue;
-@@ -131,6 +133,7 @@ static void mtk8250_dma_rx_complete(void *param)
- 
- 	mtk8250_rx_dma(up);
- 
-+out:
- 	uart_port_unlock_irqrestore(&up->port, flags);
- }
- 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index ed0b8f125332..665f1f692f83 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -780,6 +780,8 @@ static void omap_8250_shutdown(struct uart_port *port)
- 
- 	/* Synchronize UART_IER access against the console. */
- 	scoped_guard(uart_port_lock_irq, port) {
-+		if (up->dma)
-+			up->dma->shutting_down = true;
- 		up->ier = 0;
- 		serial_out(up, UART_IER, 0);
- 	}
-@@ -963,6 +965,8 @@ static void __dma_rx_complete(void *param)
- 
- 	/* Synchronize UART_IER access against the console. */
- 	guard(uart_port_lock_irqsave)(&p->port);
-+	if (dma->shutting_down)
-+		return;
- 
- 	/*
- 	 * If the tx status is not DMA_COMPLETE, then this is a delayed
-@@ -1019,6 +1023,9 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
- 	/* Port locked to synchronize UART_IER access against the console. */
- 	lockdep_assert_held_once(&p->port.lock);
- 
-+	if (dma->shutting_down)
-+		return 0;
-+
- 	if (priv->rx_dma_broken)
- 		return -EINVAL;
- 
-@@ -1080,11 +1087,13 @@ static void omap_8250_dma_tx_complete(void *param)
- 	bool			en_thri = false;
- 	struct omap8250_priv	*priv = p->port.private_data;
- 
-+	guard(uart_port_lock_irqsave)(&p->port);
-+	if (dma->shutting_down)
-+		return;
-+
- 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 				UART_XMIT_SIZE, DMA_TO_DEVICE);
- 
--	guard(uart_port_lock_irqsave)(&p->port);
--
- 	dma->tx_running = 0;
- 
- 	uart_xmit_advance(&p->port, dma->tx_size);
-@@ -1123,7 +1132,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
- 	int skip_byte = -1;
- 	int ret;
- 
--	if (dma->tx_running)
-+	if (dma->shutting_down || dma->tx_running)
- 		return 0;
- 	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo)) {
- 
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 36b2b0a2c05c..a6b8de8f2e1f 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2446,6 +2446,8 @@ void serial8250_do_shutdown(struct uart_port *port)
- 	 * Synchronize UART_IER access against the console.
- 	 */
- 	scoped_guard(uart_port_lock_irqsave, port) {
-+		if (up->dma)
-+			up->dma->shutting_down = true;
- 		up->ier = 0;
- 		serial_port_out(port, UART_IER, 0);
- 	}
+Gentle ping. Anything you need from me here, or is this still waiting on 
+an IRQ review?
+Still applies cleanly to v7.4-rc1 and pci/next.
+The sashiko review of this posting came back with no issues found:
+https://sashiko.dev/#/patchset/20261014100723.1643089-1-mahesh.vaidya@altera.com?part=1
+I do not think this needs an IRQ maintainer ruling, IRQF_NO_SUSPEND
+just preserves what the chained parent already did, since
+suspend_device_irqs() skips chained descriptors. Happy to drop the flag
+if anyone would rather, or to send a v2 without the Assisted-by: tag,
+which the process docs have since removed.
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261021-submit-serial-8250-dma-shutdown-v1-533b4d64f45b
+- Mahesh
 
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+> 
+> - Mani
+> 
 
