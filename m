@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420048;
-	b=OJTVEDPZRS477NgarvIetxrCDsQSt4MUP9xFk/CwWcy8/3BVUEgiqRYncmgvZKiDiklV
-	 POVg0eP1KXScdlTwOzaUVDZCjZYSvfvnctpJlKOeVUZsm3f1Z3jyXEB4ms8ERLEMwiddD
-	 2H3yuUtxvnN/tFa0yx1sj9FEyD8Xu6Ii3XvaeCNKxkymVP7B10vtbhXZajD/G0D1fV34/
-	 Cvze0QLb53YYdDfU9Q+saRP3Hy9fxlsZWuJtdJgOu6sXcKkwrhDbpAmUpdhZ3cB0hUtwE
-	 CMqNtMVsmz2K7/Ye0ImQtH/7yxxSmaCqn+vsJ04eN/IoY+uVlL3dg7IXMr9V8SdOBIw==
+	t=1796420054;
+	b=2bktQH/6HGmjAjD3a++IPGOBmiAF9wqwkFN6WypwqnSieZupK/M/HPQgfd7Urw9xjADm
+	 VoESzBEQLyXj6J2Iki5Y4MrkPxudthB5tyztt8WGz3SsEAQSX5HtbAPiB/6tLuYqu3v3R
+	 C8I7WzDopZ3qa3sP/Y9649qqo2nlg2uf8E7tuF2JtEBLydLi7hHJ2Hftn6c5AR7D8I1GZ
+	 wvyWkd0mAJ5aq1e1v9jRS6HLGl1wUqYdO4e6xlVm6+zdurCZ2xv7R/qG7GoujBtLqbYS8
+	 fIkIaavOP237sEz/yEJcAxNTzKwh4u2WY/LyTn2JRUpaJc0T1PCAp7w6B6NGpEpY1eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420054;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=LA40KJvIhNGZS7H8PPlVr16inDxCtT5GXTkQCNfK0u0=;
-	b=x7hR4sRg/j9ULnkK18hmaGhpQXIif16DB0/Rex2dP+1rXRrRWZry8htD91+NFwAfajw4
-	 rzGtz4gtVKoz61LvK/nmMLFzlK126/Rq02irIIeqgqfllUVzK3lcG9UQ0a2Ky57nZdquC
-	 kUA6vPv3CezLq8nSRPFqe+EqBLBL3LjsBMs1pIxabg9zqZQmtzmuRIDGyk18IJWTeC39S
-	 rb4pql37Jx4bs+pN93xteh5i2BAuhg13HYXtLQhqtvmaUMNyX/hOw9hP4/16emlLpRSOW
-	 qkxkyKOTgW9tkgxlf/iVcXmlq9uPIur0fYHNxVazLeNNzaEbfMeGc120t7QrRAsIhiQ==
+	bh=D8Q1RWnIwImSakn4coGA195HwP7upOmwhKbb8WRYW0A=;
+	b=x6K9Sg2Shs8b0HxuMVeP/X/H22w7cBJ5Hb5T36UmeP99i1JoXirkMmF79e+usOVobCgy
+	 PplkAGMeCdBKQ9DQHcBC+THwCORw2okPlNTLS/xSpp5D8pTkQdgbFVUr/SKgaJRo1XWvK
+	 HZFaCOBLGm/wtQCeov/3+qmlDl5WOJgZhPcKCkDAJfXm1qvchSkcWhSbqv5KFF79Ls3Bm
+	 trejcWZQXPtTsPoLkxmQJlOVB1E1rcm8D6C6YVtEYcT9CzCZrwWHkpv4I5OsevGGz2YD5
+	 szwVu2G0apLqx8yXFZiwHBdVYeht8xvpfBzsDRNXhzTupXeewHgFZquhBJTVKVwDeEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tGRUo4as;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nzJIENi4;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50140606A330;
-	Fri,  4 Dec 2026 21:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50140606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40E3606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40E3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tGRUo4as
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nzJIENi4
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 228761A1957;
-	Fri,  4 Dec 2026 21:34:07 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 977604E418A0;
+	Fri,  4 Dec 2026 21:34:12 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E4D44603C4;
-	Fri,  4 Dec 2026 21:34:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 07A3711EA1870;
-	Fri, 04 Dec 2026 22:34:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6338A603C4;
+	Fri,  4 Dec 2026 21:34:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C157611EA1870;
+	Fri, 04 Dec 2026 22:34:07 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420045; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796420051; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=LA40KJvIhNGZS7H8PPlVr16inDxCtT5GXTkQCNfK0u0=;
-	b=tGRUo4asa4/ywyNgT4B0zGckqRmjnJM6mNrM3vcbZ3TBYP42z+wQv3mfw9+bEaJcN0RNHl
-	EyYdjikm8fDks+JKFMW8CGzCgIM7qz5NOKKb3nyC3hvQBbzZkFF++VqE+Hbvh+L747Zgce
-	qY8gyFxcND2+twm9jSu+8AhO37P8RlcpPvorg6oPNdJdElPKbt6fO82z+GyjHbJGqhmylu
-	kGAHrhm/UONqWzyuNICuSiXUabDutGfETSV7ZdkvdCyTDufBgj2paA+qORUHdNVJ/MvgH9
-	0sKAF9da1K425qOFUt3Sf6mGQpGjIZykC5CjwpKDtzNvgDO6OHw/2pk0fLXdLg==
+	bh=D8Q1RWnIwImSakn4coGA195HwP7upOmwhKbb8WRYW0A=;
+	b=nzJIENi4MYAGRyqSWj59TOt7j6DmT12b9GLeRMe8nGnaL1FQLZCtNzLjGwVCN1GfaXJaYl
+	iAKM7NcXN68klZctcwZrDTsn0ku2r+frVo9u0awPsWP3fIozk9lMuxtNVJhPC8tIgpOp6K
+	BZadWWQ91ru2QM307k3EeBGUSgIMEh9VqA7lCaOKh9Bi7G5d78g6oOkzlC0lRRGp2nFSFA
+	y/OtUemOBEI/BPQK1yVYPSadxNWafYbNG7fbKoLcGUekgdwDOY7vhIP8nZHf+IPhH9hWQp
+	r3Tzc8FZEyP7Jku5zhZHPv0b2N447VN//6JgyXPBbYD79bOYGXN6aM81ZlF4Nw==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Stefan Agner <stefan@agner.ch>, 
- Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-tegra@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261129-submit-tegra-nand-irq-teardown-v1-v2-1-3bca5788d65c@gmail.com>
-References: <20261129-submit-tegra-nand-irq-teardown-v1-v2-1-3bca5788d65c@gmail.com>
-Subject: Re: [PATCH v2] mtd: rawnand: tegra: drain the IRQ before disabling
- the clock
-Message-Id: <179642004367.1379194.3960243015518093180.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:34:03 +0100
+To: linux-mtd@lists.infradead.org, 
+ Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: bcm-kernel-feedback-list@broadcom.com, 
+ David Regan <david.regan@broadcom.com>, Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Sasha Levin <sashal@kernel.org>, 
+ Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
+ Frieder Schrempf <frieder.schrempf@kontron.de>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Han Xu <han.xu@nxp.com>, 
+ David LaPorte <dalaport@amazon.com>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201190503.4023210-1-florian.fainelli@broadcom.com>
+References: <20261201190503.4023210-1-florian.fainelli@broadcom.com>
+Subject: Re: [PATCH v2] mtd: nand: spi: add Etron EM73C044VCF support
+Message-Id: <179642004757.1379194.12253818862084283588.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:34:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,22 +80,21 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 29 Nov 2026 00:56:38 -0700, James Hilliard wrote:
-> On unbind or a late probe failure, the NAND clock is disabled before
-> devres releases the IRQ. The handler signals command and DMA completion
-> before its final write to the interrupt-status register, so it can still
-> access the controller after the clock has stopped.
-> 
-> Register the runtime PM cleanup before requesting the IRQ. Devres then
-> frees the exclusive IRQ and waits for any running handler before dropping
-> the PM reference, on both removal and probe failure.
+On Tue, 01 Dec 2026 11:05:02 -0800, Florian Fainelli wrote:
+> Add support for the Etron EM73C044VCF SPI-NAND chip (manufacturer ID
+> 0xD5, 1Gb/3.3V, 4-bit ECC). The device only reports four ECC status
+> states on read, so the exact number of corrected bitflips is not known
+> for the "some bitflips corrected" state and the maximum for that state
+> (3) is reported. The "correction limit reached" state reports 4. With
+> a 4-bit ECC strength the MTD bitflip threshold is 3, so any corrected
+> bitflip is reported to upper layers as -EUCLEAN.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: tegra: drain the IRQ before disabling the clock
-      commit: d12bef3b9649bfe73cbd250c3a7a3764835abe8f
+[1/1] mtd: nand: spi: add Etron EM73C044VCF support
+      commit: 3775fbe490a7bc81b2267ce617f68ab1adf8d07f
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
