@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378237;
-	b=QfVlJxMRWfCazws9RDc56HRi9H/bj8jV/VW5M2XrJxcp7YnmsxYVJJHprL2dJWRTtIFY
-	 OJOhUfCYD7LIcsdOQqqeLR6sHQzqX2hAe+yATt3IkHMUjNqMM7amBTbQtw9H5xU1fHR7U
-	 t/JRoXLkc6ze2ovsx5bDYxiUmgIudKwgNBtxpcVilbRe+V1L7qGvd8w7hWxgYIzqsAmLA
-	 ujamfb9MPA0SgNE2l8+fycs7ySDNuubbxTG7udc/w07KoNhIeMDUu//3wqkrYo4qvsCRa
-	 80rfCIsij6dZ5z2L9gp7CT47+ZjrfmpZLogTRp6yZzc/DfU/oVOR9rt0GmSSBsUJmLg==
+	t=1796378252;
+	b=XQ+mvHc3PiRBXRvzE8R7UoQB8gYtWWi3vpxWmJ64EgKcvyaLKjg8ickffCZ0+BuHhFOw
+	 ZSc6ojGka2xs9sq/SNHZxwOZlMhkmUhZqI5sB5B+9tkA5+NVe2azZcdYZVoj+PAH7Ivvr
+	 UXvGNrPuEvwy/kYiLYfR3U0PXnp31ZP8vPS0a4yxxi6Gh3CNGkQl9Z4ULO60dTek/lz3M
+	 ZKN0XYK6SjA3GSj3Lq3MjWU/2oNPxXB4SAk/gxqGcQ3B6q7/dpVSfMc2akStksWvRQRlk
+	 8becw0BwhQ7tfO2ONOAfst5fMKcq4jH3cXOH8dqS7Lmb457v124JHL6smGngLRTD9lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378237;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0SdbOMPRyx8QTMw8Lhq7Hp0pzqs6ZN7w2N0rJ3xFqsk=;
-	b=SiQak89vbvRjDsSwwoBrgpI0m1qNUO3wJ2wzFPZIkHY/EQeuzOIBZNCx1H4o1Wq0dZTQ
-	 utbAz8rWCWm1nnpw5aHFc3XGzqxhh8KCf/4oIetMk6xX3QYE5XgcuxgWrbKAA2xMa3gbu
-	 3h233+20IvabOfR8EPOaMgF499LGSAfEmlyqGOqANOh2JhocTjOwrdRcm86Rga6liqIv6
-	 ZMP+yLwnuxWMTnydsDPrbqyiFbJFfRThNY9jYary/8jvfOvkLUN+cxN6pH2pJJ32chceI
-	 LDUTT5rpZqUEtfU2aFlzcCksSS3eRhGhIxUddaWGKqz3g7Q04M40BrECeOsPkJyaz0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378252;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L3FnQL/7ZOAxyIYfORkD0VIU5T2D7cEGh9dhdVQlgmU=;
+	b=bfeQgD3dSxtcDjxfc8M0H7X0cZtrOF86d/OEw6ME4kHdh68lisEUmcWKR5D8Qaki29ny
+	 0uNzfsiuWbzCeYYVMaLG2kdCMnK1t4ZbuHtbfNNPDMUFHSOzrl3o+H4NvoucOpo0DqMnd
+	 edDV3S02558SVSfUKLvKA2DMhl3IhSehZzaxjQtnHEPtE2rcEQci8Q2GhxfouP2nUlEYa
+	 vxhZpi4OGPtM/Zx1qz482A2RFc7VztJf6Kukjbx3+FdJXK11vqaNKUEN/Tz6xIjVOzm2I
+	 4jFybuvl6FJijaNVfbc2LwrKeFNxRoCn0iorhGTXtZvGybzMeWvnAyeMesflLNE6nzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ft9Iz3wn;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96202606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96202606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=tmY84ZIg;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D063606A330;
+	Fri,  4 Dec 2026 09:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D063606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ft9Iz3wn
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D1E5E14BF;
-	Fri,  4 Dec 2026 01:57:12 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0EEE23F632;
-	Fri,  4 Dec 2026 01:57:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796378235; bh=7rqrKkZwXYBraCurzolq0opQHeZZZ1udwuKibqetmbI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ft9Iz3wnN4ojgXW+86AdcsWtatdujlybYhkMxKwbrl6xdM0/iRNWLOnP8s33VmmNA
-	 lYSpvGeNkTh644g5Uh0kmU2VvMPKxK4ELqEiEMtk4eaOzeWEaNjK/KLaHOxdz6MPsa
-	 q1t3tAQefR9N3ZAo2WdWBOlAeIYcFhuqq54nEtwE=
-Message-ID: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
-Date: Fri, 4 Dec 2026 09:57:10 +0000
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=tmY84ZIg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=tmY84ZIg1l6S0SxCUiHw7P8691zvCnkqhwUSTmLEshuqJx+0KqnHuSb3kIvyEU/w3sbQJQbOuyqEX
+	 wgOx+c4JOhfx/sm2eNB2WMatHXDmTt/uL8AdRDDvDczJgtfMzoCO/PsTvZV+axp4feSxewoZlmWjI3
+	 yt+mkmRwI/hAQ25I=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b128e87f29-46002;
+	Fri, 04 Dec 2026 17:57:28 +0800 (CST)
+X-RM-TRANSID:2ee86b128e87f29-46002
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from Z04181454368174 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b128e859b6-94c34;
+	Fri, 04 Dec 2026 17:57:28 +0800 (CST)
+X-RM-TRANSID:2ee46b128e859b6-94c34
+From: zhangjiao2 <zhangjiao2@cmss.chinamobile.com>
+To: deller@gmx.de
+Cc: James.Bottomley@HansenPartnership.com,
+	linux-parisc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zhang jiao <zhangjiao2@cmss.chinamobile.com>
+Subject: [PATCH] parisc: fix race in iosapic_unmask_irq() missing spinlock
+Date: Fri,  4 Dec 2026 17:57:22 +0800
+Message-ID: <20261204095722.1909-1-zhangjiao2@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,172 +69,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
- linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
- sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org,
- gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev,
- oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com,
- sdonthineni@nvidia.com, lpieralisi@kernel.org
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261203190500.429721-2-suzuki.poulose@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 03/12/2026 19:05, Suzuki K Poulose wrote:
-> Right now, we configure and activate the RMM at boot. This is not ideal
-> if there are no users for it (e.g, KVM is not enabled in CCA mode with
-> kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
-> hibernation. Delay the RMM activation and leave it to a user (KVM or
-> PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
-> to serialize the activation requests.
-> 
-> Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> ---
->  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
->  include/linux/arm-rmi-cmds.h   |  1 +
->  2 files changed, 54 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
-> index 77255a90e0a6..8e53d4ff9ade 100644
-> --- a/drivers/firmware/arm_rmm/rmi.c
-> +++ b/drivers/firmware/arm_rmm/rmi.c
-> @@ -15,9 +15,12 @@
->  
->  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
->  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
-> +static bool rmm_ready_for_activation;
->  static bool arm64_rmm_active;
->  static bool arm64_rmi_is_available;
->  
-> +static DEFINE_MUTEX(rmm_mutex);
-> +
->  /* is_rmm_active: Returns if the RMM is ACTIVE */
->  bool is_rmm_active(void)
->  {
-> @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
->  	return regs.a0;
->  }
->  
-> -static int rmi_configure(void)
-> +static int __init rmi_configure(void)
->  {
->  	unsigned long granule_feature;
->  	unsigned long granule_size;
-> @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
->  	return register_memory_notifier(&rmi_memory_nb);
->  }
->  
-> -static int __init arm64_init_rmi(void)
-> +static int rmm_do_activate(void)
->  {
->  	int ret;
->  
-> -	/* If we can't agree on the RMI ABI version, don't proceed further */
-> -	ret = rmi_check_version();
-> -	if (ret)
-> -		return ret;
-> -
-> -	ret = rmi_read_features();
-> -	if (ret)
-> -		return ret;
-> -
-> -	ret = rmi_configure();
-> -	if (ret)
-> -		return ret;
-> -
->  	/* Activate the RMM */
->  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
->  	if (!sro)
-> @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
->  	/* Mark the RMM is usable */
->  	WRITE_ONCE(arm64_rmi_is_available, true);
->  	pr_info("RMI configured\n");
-> +	return 0;
-> +}
-> +
-> +
-> +/*
-> + * rmm_activate - Activate the RMM if it is usable.
-> + *
-> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
-> + * ACTIVE).
-> + */
-> +int rmm_activate(void)
-> +{
-> +	int ret;
-> +
-> +	guard(mutex)(&rmm_mutex);
-> +
-> +	if (!READ_ONCE(rmm_ready_for_activation))
-> +		return -ENXIO;
-> +	if (READ_ONCE(arm64_rmi_is_available))
-> +		return 0;
-> +	if (READ_ONCE(arm64_rmm_active))
-> +		return -ENXIO;
+From: zhang jiao <zhangjiao2@cmss.chinamobile.com>
 
-Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
+iosapic_unmask_irq() performs an IRDT entry write via
+iosapic_set_irt_data() + iosapic_wr_irt_entry() without holding
+iosapic_lock, while both iosapic_mask_irq() and
+iosapic_set_affinity_irq() correctly hold the lock during similar
+read-modify-write operations on the same hardware register.
 
- * rmm_ready_for_activation is used only in this function and
-arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
-use WRITE_ONCE() which makes this look extra dodgy.
+This creates a race condition where iosapic_unmask_irq() can interleave
+its two 32-bit writes to the IRDT entry with writes from a concurrent
+set_affinity call, producing a corrupted hardware entry.
 
- * The other two have some minor justification because we have the
-functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
-hence pair with WRITE_ONCE() when setting. Although AFAICT those
-WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
-rmm_do_active() call below), so there's no actual need for the
-READ_ONCE() here. My preference would be to switch to the helpers rather
-than encode the READ_ONCE here.
+Add the missing spin_lock_irqsave/spin_unlock_irqrestore pair around
+the IRDT write, matching the pattern used by the mask and set_affinity
+callbacks.
 
-Thanks,
-Steve
+Signed-off-by: zhang jiao <zhangjiao2@cmss.chinamobile.com>
+---
+ drivers/parisc/iosapic.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> +	ret = rmm_do_activate();
-> +	if (ret)
-> +		rmm_ready_for_activation = false;
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(rmm_activate);
-> +
-> +static int __init arm64_init_rmi(void)
-> +{
-> +	int ret;
-> +
-> +	guard(mutex)(&rmm_mutex);
-> +	/* If we can't agree on the RMI ABI version, don't proceed further */
-> +	ret = rmi_check_version();
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = rmi_read_features();
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = rmi_configure();
-> +	if (ret)
-> +		return ret;
-> +
-> +	rmm_ready_for_activation = true;
->  
->  	return 0;
->  }
-> diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
-> index a84e50ac851c..1aa3a293af11 100644
-> --- a/include/linux/arm-rmi-cmds.h
-> +++ b/include/linux/arm-rmi-cmds.h
-> @@ -65,6 +65,7 @@ static __always_inline void rmi_smccc_invoke_once(struct arm_smccc_1_2_regs *reg
->  	arm_smccc_1_2_smc(regs, regs);
->  }
->  
-> +int rmm_activate(void);
->  unsigned long rmi_feat_reg(unsigned int index);
->  
->  int rmi_delegate_range(phys_addr_t phys, unsigned long size,
+diff --git a/drivers/parisc/iosapic.c b/drivers/parisc/iosapic.c
+index 035c996e3ca9..7a44e198f299 100644
+--- a/drivers/parisc/iosapic.c
++++ b/drivers/parisc/iosapic.c
+@@ -606,14 +606,17 @@ static void iosapic_mask_irq(struct irq_data *d)
+ 
+ static void iosapic_unmask_irq(struct irq_data *d)
+ {
++	unsigned long flags;
+ 	struct vector_info *vi = irq_data_get_irq_chip_data(d);
+ 	u32 d0, d1;
+ 
+ 	/* data is initialized by fixup_irq */
+ 	WARN_ON(vi->txn_irq  == 0);
+ 
++	spin_lock_irqsave(&iosapic_lock, flags);
+ 	iosapic_set_irt_data(vi, &d0, &d1);
+ 	iosapic_wr_irt_entry(vi, d0, d1);
++	spin_unlock_irqrestore(&iosapic_lock, flags);
+ 
+ #ifdef DEBUG_IOSAPIC_IRT
+ {
+-- 
+2.33.0
+
+
 
