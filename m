@@ -1,71 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369864;
-	b=GgH7lppkJOnXe0wDmwhNiMlYA34T8LYOhkPKyJwiEF5a6I0Gr2niWrSO1O1FtDcHZmYK
-	 UVFBlXn3REUdW1/xsQJTFUGHur4bgfdoNoXkDd2nEMfqPuDjzNZHfRtO5pITDCCpLxAE3
-	 YQCMhieDxaDuQ4QTsAoOCkZ2hXvPhdz02xBHKB7mLo67Y+U4FwaFNNN5tfEnwyeyxTpUx
-	 3qbdzsOSEa5GsWRL7CV1UR8b4DvGzluw8SD35R93vXEmuhvWlkxiqrQeywUyejOZZeeMn
-	 fgz9eNSl59ghodKyDHbYqrHn4alZKFSe7P4RFlwXwru9El4KsdrRgRe5/3X6nn/u/og==
+	t=1796369879;
+	b=Ne1R6xnYqvvA+Q6Zk+uFIavfQmFF+Kmbo88wyZO2KD/YXH1LrPFcHaDAoAndT4v9Bf5j
+	 n+QyjQ7RJJw1lVp1MbBRU7bNmW7WuNj9pj7fcdpQwgz78oo232ODc14+VsEMirB2eu3b5
+	 cqR5doPHqKVKUVOTPzgp7BHvwOSL/F3rOjDpN/rxMuFLRPwXNHVjRQkC4rmYFk7PHBG2B
+	 32HMcml61VptfEJkU81hkVFiD6DL73qBsQdN2kDcyIFFNkoWtiXkk4QKEcS6yQ6L26MUD
+	 WQi5Us5ZNuk5DQkzRAev99c2/RvhZsURqKPI2UQ0FXY2u/ZB1ehzx6Glo1mGGxnEXSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369864;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 References;
-	bh=1zBYzwb/Z2G/yOzvrB5uCytY78oQOx0l+sk1cCw11ds=;
-	b=qDe8zVaTerRMz224je+3muk0N+NZBzD2bywbTNHXmFJZgX7t7Gq9t34PKcbyxfMUXT3O
-	 8rwvMo3YI4YjNKIY2yc6/0iyZ1rMFRO2OWAqoYjdPCuYB0ZKwfF8cAwSB5/+31/9vKT4I
-	 J1/yg1pdPt0D6cjd7Vdh9G6aXxYvAustC/DhjWWdlagGRs08BDNmlPwLzdapPNOePY8hF
-	 Myiku+Qmx+Epv7gdPjWsoeByhzODX3+ROVC8quQ0M0TF5KJcy5QRvQvTQRpryDnWnq/PV
-	 lxMrrCV2yXAhodaCJN/chbZcfgjqaxQK9CTUqr8NQzxLEsew49HEO7fMYFUjM81agZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DAYazLO5xuD4Nvf6gF7am7eiTXRv+JySKVilC7pllkg=;
+	b=iZG1m48Fhcuqd9h99nFKEUtNx8bYdfVWnYFZ5HhL/UGGBI9Tr5orirVeULyiiCc4JlxH
+	 wR5yGJR85GSDS4wwr79JTt6dvyOfW6iXiwdSIOudincAYRjHsYxpKn3fWYaFjB8Z+z2Z2
+	 UiTRoY9xiWilAPwOwORSMrdcPu9/k4/9EeY5xKug6sT9HBaMnf/HjzpKEp4AX7mOmPTxn
+	 e/8+lN5HsdkQNInOr7SUWYxY8wLrwqcnWk1/cv5WfdOU7tuSv3MoIVdI8AISZBosOL2av
+	 wToAWTjE28pUFlG7UD5ZofhHhbszmN8jkt43tCwRzYzdQ7OCI4zFcTrWXwgGZqoKOUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AMXLOkOn;
-	arc=none smtp.remote-ip=43.163.128.53
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5FZzO8V;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959A5606A322;
-	Fri,  4 Dec 2026 07:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959A5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9887A606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9887A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=AMXLOkOn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796369855; bh=1zBYzwb/Z2G/yOzvrB5uCytY78oQOx0l+sk1cCw11ds=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AMXLOkOnKNnsIjZIlF47LyHBNPPXMCNiMfmUIZbSIjZFcQcJhUe2kAYqVymRY0TuV
-	 7E+sb4W05c16rF2nIjv9Ui1MRx8yx7wb1rac65kHFNJ7ZA2kVbt79Ikw3mcGsENDUh
-	 hiTtu6JGF/o2z1uGxyWxY1oMxs5mOC5xGvFvYFlQ=
-Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 959BD491; Fri, 04 Dec 2026 15:37:25 +0800
-X-QQ-mid: xmsmtpt1796369850tf077ido9
-Message-ID: <tencent_804108EFA4F35B89B67BD4AB3B8262B51507@qq.com>
-X-QQ-XMAILINFO: OceFL/Df14eYaiUZ6ZfFqtcIMM3mN3+voNXQDA2WtUI6wiDUof9y9KvYZzNSRK
-	 3v4nhVkGb/GA+GCvylQolelYKRI/Lnnv/jWGUSWg6dMWi/SxQF0mf9Uimb2qBiMzWL0KIUJgAMZ8
-	 JhNpIGaxfiEZD9XJ8yFr+hvqPxPd1OwXNy5A9Ul/pxyD6p6ObS/qVi0K2M/avstLgFNOh9AXnPum
-	 cU4dOBwAO7GX1MkBpZqSy3bTXF9tsygyx0I63vgTZtFyZLsTyNSc7LAlfqGd3SEvzgwT3XlsOi1c
-	 sC5jircnN+RtwnrdYdzCrrwPdVrblRb/S5aLayIEa9CsH9Co5NsbVI06OPYj071XGKRyuatmvDyM
-	 6qX9M/1vVMu2rIwCT//3JBhTZMUsc5DGsYUdeI3CE+2R3f2OjBcyMcH5nCUPn+kMMCVLQj3FFRI+
-	 jyYTfxqLU3nrjaZJNyuUA/v50joEBX7c6fQzKXiOGreiS6jTApordO1PXy6t3MDqU8O4oWkRYuzf
-	 yErmIEwGIXGlv9z6a+GtF5OgMzjJCw4wgRWKZMcuwbaP3te36SyE692lr6JItbZFxQ8sGRXnqP+Z
-	 LLSOQ73QUOKxlQFJ5AucQmiO9koL6XQLT9FPwqlEYV7HnORHAs5eF8tRPy0HFWj/r1pNXFzq7Ixr
-	 TBOuVoOWDYBhIPWbI38SUS5krGliT6DKydpgqHlSngvSuvDevI2v8vRbTwzSjfApKhjpB2+so6uQ
-	 uJvhl3Ahc829f0uGdVIa1Hu7YwT+E+4jZ5TddgjPIbKp0yOH3hw/IuMPC/j9JzPgJhUCWgBIX1fy
-	 6gPA6EK426wd+5E6IXccZZqeVOXR9v1UalJYbxEbntzydSaFXjuM3TIU6+8zH96PyF8efWLzqTh8
-	 Hk+L/0c2IOAe2Vx2JPimDJryQ7xGlEgi/PDqEYk9z2nz585hX3z0qFEqzbTTXJewGFdrwnpvGpqL
-	 b9Z90CUW/e4qBnoLMuYGEQOrc+mdJX1hMiIZ7qwSgF8vTsKguCIwEKiw3Ji3k2PVwiioPqwJTcaZ
-	 A1r0KWjOHGVkEoVZYF5ATxEP5141FiIWEL5h80M/osyrzG5YTV
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: sthho law <17236081@qq.com>
-To: 17236081@qq.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Acayan <mailingradian@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] Input: add STMicroelectronics FTM5 touchscreen driver
-Date: Fri, 04 Dec 2026 15:35:55 +0800
-X-OQ-MSGID: <1796369755.32249.2@17236081.qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w5FZzO8V
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f07a960666so6785885ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:37:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796369878; x=1796974678; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DAYazLO5xuD4Nvf6gF7am7eiTXRv+JySKVilC7pllkg=;
+        b=w5FZzO8VJySt2u1ZuKqouk6c+j4NjqC//EM/U4deTCvzSuQEdbDiGalhM1rrR9mHLu
+         jhpsPyS60KS28l0UFAHYd/4i5cVfc4zxgTmteYle9ng76E29gpEJLcXbi7+jqBIVVZsx
+         rxnQ27IDAvxbfhL/eYCXJISS/FDfEQuUnRaefeTVLJwFME+hs70dm6IyIVTgLhg5jYon
+         y2LvmvJdV/bpjlpYCQ35wpURgYHfQpeXiUhf7fZf0IGtQ3icfkggsr2cmyXoDJjGSPHw
+         cARKp/rQK8LF31JBI6D3sHt5KNnJSkXEoHlMtkmCQoPq4/WN7UpN/Mlv7YPvuytkDEZ3
+         UKdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796369878; x=1796974678;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DAYazLO5xuD4Nvf6gF7am7eiTXRv+JySKVilC7pllkg=;
+        b=U18Qo1gpJ4CCzvW83s1QBeKtMnvnIWaeXHrFGk3lETwtSWGwSBL/wYMJH+bi7htquT
+         fepWa9DQKOeVzNWK9RThNnG2AcZcgH/3ULgrGo0v/A9dI5d55PEs3fAbxMqu2AeNB7ow
+         dvLtTWHnm5GP1f9iydu1VRwp5OJH4TdjSQXQ080FX5ksNRhD08THVZydNkT/k0kN4ztg
+         99V2lhg+BmNi7tY82a9WE8Z8SgnK8R+rms7Z05JVkZB7KCSziyrPT4jO4knZc51Sco78
+         mb3WAa1QoaowSglahc2E56dRELw422gUGD7k515YCfBbbVcWOT4INVL4Zuy1e08+aN7/
+         ABXg==
+X-Forwarded-Encrypted: i=1; AL+hErGVanXF+P341YOkixS5NB9YUXuM7mD0GMiG4jhphNp1+0FdKqFj0dszthZqfqk1xUe4qBpAAa5ND9A41gg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/g23+HgB+joIqAT3jc3HWUaFiPAIcuEgj4IHmv6fnxfYOhsdfr
+	uODwfy0JA3Pcq55nGFjfe3/Aw2ShZqpPc6IBDjLAGHzabKjP5pdGliXa
+X-Gm-Gg: AZFdTZf2bNplddigO3dqN2atIhcCg562FOMhXqP1n69icaEWik8Sc1rwHtlzZdT/w/1
+	IOUzSBGrjm817OHFTLtfkgx3ecr1iu64SPzwb7xw+oMLWGL5dnjt5ouYhuQcn+4vzWoeKVybIzb
+	+wP/LQF1ulKMe0ncdrXpYj97II3dFtBe/uepkjvop0e2D+/KaUPMHYJBMefRFBoE5/bHkwH+Lm6
+	9/DeNUBVo6lMZFGVMfcDj8/ynx4FiFRAVKkfRapbu7K0x22gojeA9nmKrB2IbNpft5+Xu8z8Ofi
+	WXrDgt2ENQsAYTJk5tnULjxNX1f9yYTejmLN3lLARDgKBKtsvFHiUmw75NBUCsWPcBinNuapxhv
+	8Cai9qrzAQTKU7W9VKrhanic+G0EL/uiFY6Fi3aABdRIyxY3g2GbSFyJt4uzrfJ0VCWIs7BGFld
+	HrC9gGdYaYsxwrzcU5BI0BK3cjBFUxXOuiwbOtUIpnSLxiXDzn6Lno6byg4u+42aTOwl6oCbmA9
+	JJNdp9ul/xflEYpscwwmNx7NL+AqaMf9n448p2RI7GsH3TEHD/Kgbx7P2fpBHEMgTg+XlUEsSYy
+	owAXvgsk6cRSCulbg41MDKJr8mVhvJfsEeQBpKMaH68TkKIdfQ==
+X-Received: by 2002:a17:902:d986:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f1ba1a4697mr10852815ad.38.1796369877674;
+        Thu, 03 Dec 2026 23:37:57 -0800 (PST)
+Received: from [198.18.0.1] (104.194.78.75.16clouds.com. [104.194.78.75])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e842sm6811245ad.4.2026.12.03.23.37.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 23:37:57 -0800 (PST)
+Message-ID: <6317141c-beaf-42ba-a9c1-150cedb72c89@gmail.com>
+Date: Fri, 4 Dec 2026 15:37:51 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,555 +90,401 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1796369755.32249.0@17236081.qq.com>
-References: <1796369755.32249.0@17236081.qq.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] docs/zh_CN: cleanup headers
+To: Weijie Yuan <wy@wyuan.org>, Alex Shi <alexs@kernel.org>,
+ Yanteng Si <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130092246.922704000@wyuan.org>
+From: Alex Shi <seakeel@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261130092246.922704000@wyuan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add a driver for the FTM5 generation of the STMicroelectronics FingerTip
-controllers.  The existing stmfts.c speaks the FTM4 protocol, which FTM5
-firmware does not answer: the system information command (0x80) returns
-only zeros and a reset never produces the status event the driver waits
-for, so probing such a panel fails with -ETIMEDOUT.  On the Meizu 16X
-panel reported here the FTM4 probe timed out after 1.0 s while the chip
-did acknowledge its I2C address, and the chip identifies itself as 0x3936
-when its hardware registers are read out through the FTM5 protocol.
+Applied, thanks!
 
-FTM5 reaches its hardware registers through the 0xFA command, selects the
-scan mode with "0xA0 <mode> <settings>" and reports touch data as fixed
-size 8 byte records that are read with 0x86.  Implement that protocol.
-
-The controller drives its interrupt line low while its FIFO is not empty,
-so a missed edge leaves the panel silent until the next touch.  A slow
-workqueue drain empties the FIFO as well, which keeps the line moving
-independently of the interrupt state.
-
-The panel rails also feed the display and stay enabled, so suspend only
-stops scanning and resume restarts the firmware and re-enables scanning.
-
-Signed-off-by: sthho law <17236081@qq.com>
----
- drivers/input/touchscreen/Kconfig      |  10 +
- drivers/input/touchscreen/Makefile     |   1 +
- drivers/input/touchscreen/fts5_touch.c | 478 +++++++++++++++++++++++++
- 3 files changed, 489 insertions(+)
- create mode 100644 drivers/input/touchscreen/fts5_touch.c
-
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8a..32f1026 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -370,6 +370,16 @@ config TOUCHSCREEN_EXC3000
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called exc3000.
- 
-+config TOUCHSCREEN_FTS5
-+	tristate "STMicroelectronics FTM5 touchscreen"
-+	depends on I2C
-+	help
-+	  Say Y here if you want support for STMicroelectronics FTM5
-+	  (FingerTip) touchscreen controllers.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called fts5_touch.
-+
- config TOUCHSCREEN_FUJITSU
- 	tristate "Fujitsu serial touchscreen"
- 	select SERIO
-diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de8..0b59a5b 100644
---- a/drivers/input/touchscreen/Makefile
-+++ b/drivers/input/touchscreen/Makefile
-@@ -43,6 +43,7 @@ obj-$(CONFIG_TOUCHSCREEN_ELO)		+= elo.o
- obj-$(CONFIG_TOUCHSCREEN_EGALAX)	+= egalax_ts.o
- obj-$(CONFIG_TOUCHSCREEN_EGALAX_SERIAL)	+= egalax_ts_serial.o
- obj-$(CONFIG_TOUCHSCREEN_EXC3000)	+= exc3000.o
-+obj-$(CONFIG_TOUCHSCREEN_FTS5)		+= fts5_touch.o
- obj-$(CONFIG_TOUCHSCREEN_FUJITSU)	+= fujitsu_ts.o
- obj-$(CONFIG_TOUCHSCREEN_GOODIX)	+= goodix_ts.o
- obj-$(CONFIG_TOUCHSCREEN_GOODIX_BERLIN_CORE)	+= goodix_berlin_core.o
-diff --git a/drivers/input/touchscreen/fts5_touch.c b/drivers/input/touchscreen/fts5_touch.c
-new file mode 100644
-index 0000000..60a0f8f
---- /dev/null
-+++ b/drivers/input/touchscreen/fts5_touch.c
-@@ -0,0 +1,478 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * STMicroelectronics FTM5 (FingerTip) touchscreen driver
-+ *
-+ * The FTM5 firmware generation uses a different command set than the FTM4
-+ * controllers handled by stmfts.c: hardware registers are accessed through
-+ * the 0xFA command, scanning is started with 0xA0 <mode> <settings> and
-+ * touch events are fixed size 8 byte records that are pulled out with 0x86.
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/input/mt.h>
-+#include <linux/input/touchscreen.h>
-+#include <linux/interrupt.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/slab.h>
-+
-+#define FTS5_CMD_HW_REG			0xfa
-+#define FTS5_CMD_SCAN_MODE		0xa0
-+#define FTS5_CMD_READ_EVENTS		0x86
-+
-+#define FTS5_REG_CHIP_ID		0x20000000
-+#define FTS5_REG_SYSTEM_RESET		0x20000024
-+#define FTS5_SYSTEM_RESET		0x81
-+
-+#define FTS5_EVENT_SIZE			8
-+#define FTS5_FIFO_DEPTH			32
-+
-+#define FTS5_SCAN_MODE_ACTIVE		0x00
-+#define FTS5_SCAN_MODE_LOW_POWER	0x01
-+#define FTS5_SCAN_MULTI_TOUCH		BIT(0)
-+
-+/* the upper nibble of the first event byte selects the event class */
-+#define FTS5_EVENT_ID(ev)		((ev)[0] & 0xf0)
-+#define FTS5_EVENT_ID_READY		0x00
-+#define FTS5_EVENT_ID_ENTER		0x10
-+#define FTS5_EVENT_ID_MOTION		0x20
-+#define FTS5_EVENT_ID_LEAVE		0x30
-+#define FTS5_EVENT_ID_ERROR		0xf0
-+
-+#define FTS5_MAX_CONTACTS		10
-+
-+struct fts5_data {
-+	struct i2c_client *client;
-+	struct input_dev *input;
-+	struct touchscreen_properties prop;
-+	struct regulator_bulk_data supplies[2];
-+	u8 *buf;
-+	unsigned long contacts;
-+	bool ready;
-+	struct delayed_work poll;
-+};
-+
-+static int fts5_i2c_write(struct fts5_data *ts, const u8 *data, int len)
-+{
-+	struct i2c_msg msg = {
-+		.addr = ts->client->addr,
-+		.len = len,
-+		.buf = (u8 *)data,
-+	};
-+
-+	if (i2c_transfer(ts->client->adapter, &msg, 1) != 1)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static int fts5_i2c_wr_rd(struct fts5_data *ts, const u8 *wbuf, int wlen,
-+			  u8 *rbuf, int rlen)
-+{
-+	struct i2c_msg msg[2] = {
-+		{
-+			.addr = ts->client->addr,
-+			.len = wlen,
-+			.buf = (u8 *)wbuf,
-+		}, {
-+			.addr = ts->client->addr,
-+			.flags = I2C_M_RD,
-+			.len = rlen,
-+			.buf = rbuf,
-+		},
-+	};
-+
-+	if (i2c_transfer(ts->client->adapter, msg, 2) != 2)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static int fts5_reg_read(struct fts5_data *ts, u32 reg, u8 *val, int len)
-+{
-+	u8 cmd[5] = {
-+		FTS5_CMD_HW_REG,
-+		(u8)(reg >> 24),
-+		(u8)(reg >> 16),
-+		(u8)(reg >> 8),
-+		(u8)reg,
-+	};
-+
-+	return fts5_i2c_wr_rd(ts, cmd, sizeof(cmd), val, len);
-+}
-+
-+static int fts5_reg_write(struct fts5_data *ts, u32 reg, u8 val)
-+{
-+	u8 cmd[6] = {
-+		FTS5_CMD_HW_REG,
-+		(u8)(reg >> 24),
-+		(u8)(reg >> 16),
-+		(u8)(reg >> 8),
-+		(u8)reg,
-+		val,
-+	};
-+
-+	return fts5_i2c_write(ts, cmd, sizeof(cmd));
-+}
-+
-+static int fts5_read_events(struct fts5_data *ts, u8 *buf, int count)
-+{
-+	u8 cmd = FTS5_CMD_READ_EVENTS;
-+
-+	return fts5_i2c_wr_rd(ts, &cmd, 1, buf, FTS5_EVENT_SIZE * count);
-+}
-+
-+static int fts5_scan_mode(struct fts5_data *ts, u8 mode, u8 settings)
-+{
-+	/* select the FTM5 system command page */
-+	const u8 page[7] = {
-+		FTS5_CMD_HW_REG, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00,
-+	};
-+	u8 scan[3] = { FTS5_CMD_SCAN_MODE, mode, settings };
-+	int ret;
-+
-+	ret = fts5_i2c_write(ts, page, sizeof(page));
-+	if (ret)
-+		return ret;
-+
-+	return fts5_i2c_write(ts, scan, sizeof(scan));
-+}
-+
-+static void fts5_report_contact(struct fts5_data *ts, const u8 *ev, bool down)
-+{
-+	struct input_dev *input = ts->input;
-+	unsigned int slot = ev[1] >> 4;
-+	unsigned int x = (((int)ev[3] & 0x0f) << 8) | ev[2];
-+	unsigned int y = ((int)ev[4] << 4) | ((ev[3] & 0xf0) >> 4);
-+	unsigned int pressure = ev[5] ? ev[5] : 1;
-+	unsigned int major = ((ev[0] & 0x0c) << 2) | (ev[6] >> 4);
-+	unsigned int minor = ((ev[7] & 0xc0) >> 2) | (ev[6] & 0x0f);
-+
-+	if (slot >= FTS5_MAX_CONTACTS)
-+		return;
-+
-+	if (ts->prop.max_x)
-+		x = clamp_val(x, 0, ts->prop.max_x);
-+	if (ts->prop.max_y)
-+		y = clamp_val(y, 0, ts->prop.max_y);
-+
-+	input_mt_slot(input, slot);
-+
-+	if (down) {
-+		__set_bit(slot, &ts->contacts);
-+		input_mt_report_slot_state(input, MT_TOOL_FINGER, true);
-+		touchscreen_report_pos(input, &ts->prop, x, y, true);
-+		input_report_abs(input, ABS_MT_PRESSURE, pressure);
-+		input_report_abs(input, ABS_MT_TOUCH_MAJOR, major);
-+		input_report_abs(input, ABS_MT_TOUCH_MINOR, minor);
-+		input_report_key(input, BTN_TOUCH, 1);
-+	} else {
-+		__clear_bit(slot, &ts->contacts);
-+		input_mt_report_slot_state(input, MT_TOOL_FINGER, false);
-+		if (!ts->contacts)
-+			input_report_key(input, BTN_TOUCH, 0);
-+	}
-+}
-+
-+static void fts5_handle_event(struct fts5_data *ts, const u8 *ev)
-+{
-+	switch (FTS5_EVENT_ID(ev)) {
-+	case FTS5_EVENT_ID_ENTER:
-+	case FTS5_EVENT_ID_MOTION:
-+		fts5_report_contact(ts, ev, true);
-+		break;
-+	case FTS5_EVENT_ID_LEAVE:
-+		fts5_report_contact(ts, ev, false);
-+		break;
-+	case FTS5_EVENT_ID_ERROR:
-+		dev_warn_ratelimited(&ts->client->dev, "firmware error %*ph\n",
-+				     6, ev + 1);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
-+static int fts5_drain(struct fts5_data *ts)
-+{
-+	int count = 0;
-+	int i, ret;
-+
-+	for (i = 0; i < 2 * FTS5_FIFO_DEPTH; i++) {
-+		ret = fts5_read_events(ts, ts->buf, 1);
-+		if (ret) {
-+			dev_warn_ratelimited(&ts->client->dev, "read events: %d\n",
-+					     ret);
-+			break;
-+		}
-+
-+		if (!FTS5_EVENT_ID(ts->buf))
-+			break;
-+
-+		fts5_handle_event(ts, ts->buf);
-+		count++;
-+	}
-+
-+	if (count)
-+		input_sync(ts->input);
-+
-+	return count;
-+}
-+
-+/*
-+ * The controller drives nIRQ low while its FIFO is not empty, so a missed
-+ * edge silences the panel until the next event.  Empty the FIFO from a slow
-+ * workqueue as well, which keeps the line moving regardless of the IRQ state.
-+ */
-+static void fts5_poll(struct work_struct *work)
-+{
-+	struct fts5_data *ts = container_of(to_delayed_work(work),
-+					    struct fts5_data, poll);
-+
-+	if (ts->ready)
-+		fts5_drain(ts);
-+
-+	schedule_delayed_work(&ts->poll, msecs_to_jiffies(100));
-+}
-+
-+static irqreturn_t fts5_irq(int irq, void *data)
-+{
-+	struct fts5_data *ts = data;
-+
-+	if (ts->ready)
-+		fts5_drain(ts);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int fts5_startup(struct fts5_data *ts)
-+{
-+	struct device *dev = &ts->client->dev;
-+	u8 id[4];
-+	int ret, i;
-+
-+	ret = fts5_reg_read(ts, FTS5_REG_CHIP_ID, id, sizeof(id));
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(dev, "chip id %*ph\n", 4, id);
-+
-+	ret = fts5_reg_write(ts, FTS5_REG_SYSTEM_RESET, FTS5_SYSTEM_RESET);
-+	if (ret)
-+		return ret;
-+
-+	msleep(150);
-+
-+	/*
-+	 * A freshly reset controller reports CONTROLLER_READY; firmware that is
-+	 * already running does not, so a timeout is not fatal.
-+	 */
-+	for (i = 0; i < 20; i++) {
-+		ret = fts5_read_events(ts, ts->buf, 1);
-+		if (!ret && FTS5_EVENT_ID(ts->buf) == FTS5_EVENT_ID_READY)
-+			break;
-+
-+		msleep(20);
-+	}
-+
-+	if (i == 20)
-+		dev_dbg(dev, "no CONTROLLER_READY event\n");
-+
-+	return fts5_scan_mode(ts, FTS5_SCAN_MODE_ACTIVE, FTS5_SCAN_MULTI_TOUCH);
-+}
-+
-+static void fts5_release_contacts(struct fts5_data *ts)
-+{
-+	int i;
-+
-+	for (i = 0; i < FTS5_MAX_CONTACTS; i++) {
-+		input_mt_slot(ts->input, i);
-+		input_mt_report_slot_state(ts->input, MT_TOOL_FINGER, false);
-+	}
-+
-+	input_report_key(ts->input, BTN_TOUCH, 0);
-+	input_sync(ts->input);
-+	ts->contacts = 0;
-+}
-+
-+static int fts5_suspend(struct device *dev)
-+{
-+	struct fts5_data *ts = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (!ts)
-+		return 0;
-+
-+	ts->ready = false;
-+	disable_irq(ts->client->irq);
-+	cancel_delayed_work_sync(&ts->poll);
-+	fts5_release_contacts(ts);
-+
-+	ret = fts5_scan_mode(ts, FTS5_SCAN_MODE_LOW_POWER, 0);
-+	if (ret)
-+		dev_warn(dev, "failed to stop scanning: %d\n", ret);
-+
-+	return 0;
-+}
-+
-+static int fts5_resume(struct device *dev)
-+{
-+	struct fts5_data *ts = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (!ts)
-+		return 0;
-+
-+	ret = fts5_startup(ts);
-+	if (ret)
-+		dev_err(dev, "failed to resume: %d\n", ret);
-+
-+	ts->ready = !ret;
-+	fts5_drain(ts);
-+	enable_irq(ts->client->irq);
-+	schedule_delayed_work(&ts->poll, msecs_to_jiffies(100));
-+
-+	return ret;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(fts5_pm_ops, fts5_suspend, fts5_resume);
-+
-+static void fts5_power_off(void *data)
-+{
-+	struct fts5_data *ts = data;
-+
-+	regulator_bulk_disable(ARRAY_SIZE(ts->supplies), ts->supplies);
-+}
-+
-+static void fts5_remove(struct i2c_client *client)
-+{
-+	struct fts5_data *ts = i2c_get_clientdata(client);
-+
-+	ts->ready = false;
-+	cancel_delayed_work_sync(&ts->poll);
-+	fts5_release_contacts(ts);
-+}
-+
-+static int fts5_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct fts5_data *ts;
-+	struct input_dev *input;
-+	int ret;
-+
-+	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-+	if (!ts)
-+		return -ENOMEM;
-+
-+	ts->client = client;
-+	ts->buf = devm_kzalloc(dev, FTS5_EVENT_SIZE * FTS5_FIFO_DEPTH,
-+			       GFP_KERNEL);
-+	if (!ts->buf)
-+		return -ENOMEM;
-+
-+	ts->supplies[0].supply = "avdd";
-+	ts->supplies[1].supply = "vdd";
-+
-+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ts->supplies),
-+				      ts->supplies);
-+	if (ret)
-+		return ret;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(ts->supplies), ts->supplies);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, fts5_power_off, ts);
-+	if (ret)
-+		return ret;
-+
-+	/* let the rails settle before the controller is talked to */
-+	msleep(20);
-+
-+	ret = fts5_startup(ts);
-+	if (ret) {
-+		dev_err(dev, "failed to start: %d\n", ret);
-+		return ret;
-+	}
-+
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+
-+	input->name = "STMicroelectronics FTM5 Touchscreen";
-+	input->id.bustype = BUS_I2C;
-+
-+	/*
-+	 * Declare the multi-touch axes before parsing, touchscreen_parse_properties()
-+	 * only fills in the limits that the device tree provides.
-+	 */
-+	input_set_abs_params(input, ABS_MT_POSITION_X, 0, 0, 0, 0);
-+	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, 0, 0, 0);
-+	touchscreen_parse_properties(input, true, &ts->prop);
-+
-+	input_set_abs_params(input, ABS_MT_PRESSURE, 0, 255, 0, 0);
-+	input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
-+	input_set_abs_params(input, ABS_MT_TOUCH_MINOR, 0, 255, 0, 0);
-+	input_set_capability(input, EV_KEY, BTN_TOUCH);
-+
-+	ret = input_mt_init_slots(input, FTS5_MAX_CONTACTS, INPUT_MT_DIRECT);
-+	if (ret)
-+		return ret;
-+
-+	ret = input_register_device(input);
-+	if (ret)
-+		return ret;
-+
-+	ts->input = input;
-+
-+	/*
-+	 * The trigger type comes from the device tree, so request the
-+	 * interrupt without IRQF_TRIGGER_* flags.
-+	 */
-+	ret = devm_request_threaded_irq(dev, client->irq, NULL, fts5_irq,
-+					IRQF_ONESHOT, dev_name(dev), ts);
-+	if (ret) {
-+		dev_err(dev, "failed to request irq %d: %d\n", client->irq, ret);
-+		return ret;
-+	}
-+
-+	INIT_DELAYED_WORK(&ts->poll, fts5_poll);
-+	schedule_delayed_work(&ts->poll, msecs_to_jiffies(100));
-+	ts->ready = true;
-+
-+	i2c_set_clientdata(client, ts);
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id fts5_of_match[] = {
-+	{ .compatible = "st,fts" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, fts5_of_match);
-+
-+static const struct i2c_device_id fts5_id[] = {
-+	{ "fts5_touch" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, fts5_id);
-+
-+static struct i2c_driver fts5_driver = {
-+	.driver = {
-+		.name = "fts5_touch",
-+		.of_match_table = fts5_of_match,
-+		.pm = pm_sleep_ptr(&fts5_pm_ops),
-+	},
-+	.probe = fts5_probe,
-+	.remove = fts5_remove,
-+	.id_table = fts5_id,
-+};
-+module_i2c_driver(fts5_driver);
-+
-+MODULE_DESCRIPTION("STMicroelectronics FTM5 touchscreen driver");
-+MODULE_LICENSE("GPL");
+On 2026/11/30 18:01, Weijie Yuan wrote:
+> As discussed in [*], the Translator field (and related ones) is
+> repetitive, redundant and difficult to maintain.
+>
+> Let's remove them to make our source clean.
+>
+> [*] https://lore.kernel.org/linux-doc/87o6cvrs27.fsf@trenco.lwn.net/
+>
+>   [1/2] docs/zh_CN: remove translator-related headers
+>   [2/2] docs/zh_CN: remove Translator field in header template
+>
+> Changes in v4:
+> - Rebase onto commit b8372eaeae0b ("docs/zh_CN: add clang-format guide
+>    translation").
+>    [ It is possible that not applying these changes on this specific
+>    commit is likely to result in failure or conflicts. ]
+> - Still remove "Copyright Chucheng Luo 2020" thanks to the ack from him.
+> - Remove newly added ones in recent commits.
+>
+> Changes in v3:
+> - Add the content that should have been deleted. (thanks, Dongliang)
+> - Add Reviewed-by trailer for [2/2] from Dongliang.
+>
+> Changes in v2:
+> - Do not touch top-level labels, maybe deal with them later. (Dongliang)
+> - Still miss SPDX-Identifiers in some files by checkpatch, because we
+>    generally want our translation aligned with English version unless
+>    direct ack/instruction from original translators.
+>
+>   .../zh_CN/accounting/delay-accounting.rst          |    2 --
+>   .../translations/zh_CN/accounting/index.rst        |    1 -
+>   .../translations/zh_CN/accounting/psi.rst          |    1 -
+>   .../translations/zh_CN/accounting/taskstats.rst    |    2 --
+>   .../translations/zh_CN/admin-guide/bootconfig.rst  |    2 --
+>   .../translations/zh_CN/admin-guide/bug-bisect.rst  |    4 ----
+>   .../translations/zh_CN/admin-guide/bug-hunting.rst |    4 ----
+>   .../translations/zh_CN/admin-guide/cputopology.rst |    4 ----
+>   .../translations/zh_CN/admin-guide/index.rst       |    8 --------
+>   .../translations/zh_CN/admin-guide/init.rst        |    4 ----
+>   .../zh_CN/admin-guide/lockup-watchdogs.rst         |    1 -
+>   .../zh_CN/admin-guide/media/omap3isp.rst           |    8 --------
+>   .../zh_CN/admin-guide/mm/damon/index.rst           |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/lru_sort.rst        |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/reclaim.rst         |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/start.rst           |    6 ------
+>   .../zh_CN/admin-guide/mm/damon/stat.rst            |    4 ----
+>   .../zh_CN/admin-guide/mm/damon/usage.rst           |    6 ------
+>   .../translations/zh_CN/admin-guide/mm/index.rst    |    5 -----
+>   .../translations/zh_CN/admin-guide/mm/ksm.rst      |    5 -----
+>   .../zh_CN/admin-guide/module-signing.rst           |    3 ---
+>   .../translations/zh_CN/admin-guide/numastat.rst    |    2 --
+>   .../translations/zh_CN/admin-guide/README.rst      |    5 -----
+>   .../zh_CN/admin-guide/reporting-issues.rst         |    5 -----
+>   .../zh_CN/admin-guide/reporting-regressions.rst    |    5 -----
+>   .../translations/zh_CN/admin-guide/sysrq.rst       |    8 --------
+>   .../zh_CN/admin-guide/tainted-kernels.rst          |    4 ----
+>   .../translations/zh_CN/admin-guide/unicode.rst     |    4 ----
+>   Documentation/translations/zh_CN/arch/arm/Booting  |    2 --
+>   .../zh_CN/arch/arm/kernel_user_helpers.txt         |    3 ---
+>   .../translations/zh_CN/arch/arm64/amu.rst          |    2 --
+>   .../translations/zh_CN/arch/arm64/booting.txt      |    2 --
+>   .../translations/zh_CN/arch/arm64/elf_hwcaps.rst   |    2 --
+>   .../translations/zh_CN/arch/arm64/hugetlbpage.rst  |    2 --
+>   .../translations/zh_CN/arch/arm64/index.rst        |    1 -
+>   .../zh_CN/arch/arm64/legacy_instructions.txt       |    2 --
+>   .../translations/zh_CN/arch/arm64/memory.txt       |    2 --
+>   .../translations/zh_CN/arch/arm64/perf.rst         |    2 --
+>   .../zh_CN/arch/arm64/silicon-errata.txt            |    2 --
+>   .../zh_CN/arch/arm64/tagged-pointers.txt           |    2 --
+>   .../translations/zh_CN/arch/loongarch/booting.rst  |    4 ----
+>   .../translations/zh_CN/arch/loongarch/features.rst |    1 -
+>   .../translations/zh_CN/arch/loongarch/index.rst    |    1 -
+>   .../zh_CN/arch/loongarch/introduction.rst          |    1 -
+>   .../zh_CN/arch/loongarch/irq-chip-model.rst        |    1 -
+>   .../translations/zh_CN/arch/mips/booting.rst       |    4 ----
+>   .../translations/zh_CN/arch/mips/features.rst      |    4 ----
+>   .../translations/zh_CN/arch/mips/index.rst         |    4 ----
+>   .../translations/zh_CN/arch/mips/ingenic-tcu.rst   |    4 ----
+>   .../translations/zh_CN/arch/openrisc/index.rst     |    4 ----
+>   .../zh_CN/arch/openrisc/openrisc_port.rst          |    4 ----
+>   .../translations/zh_CN/arch/openrisc/todo.rst      |    4 ----
+>   .../translations/zh_CN/arch/parisc/debugging.rst   |    4 ----
+>   .../translations/zh_CN/arch/parisc/index.rst       |    4 ----
+>   .../translations/zh_CN/arch/parisc/registers.rst   |    4 ----
+>   .../zh_CN/arch/riscv/boot-image-header.rst         |    4 ----
+>   .../translations/zh_CN/arch/riscv/boot.rst         |    4 ----
+>   .../translations/zh_CN/arch/riscv/index.rst        |    4 ----
+>   .../zh_CN/arch/riscv/patch-acceptance.rst          |    4 ----
+>   .../translations/zh_CN/arch/riscv/vm-layout.rst    |    5 -----
+>   Documentation/translations/zh_CN/block/blk-mq.rst  |    8 --------
+>   .../translations/zh_CN/block/data-integrity.rst    |    6 ------
+>   Documentation/translations/zh_CN/block/index.rst   |    6 ------
+>   .../translations/zh_CN/core-api/assoc_array.rst    |    8 --------
+>   .../translations/zh_CN/core-api/boot-time-mm.rst   |    8 --------
+>   .../translations/zh_CN/core-api/cachetlb.rst       |    9 ---------
+>   .../zh_CN/core-api/circular-buffers.rst            |   10 ----------
+>   .../translations/zh_CN/core-api/cpu_hotplug.rst    |    8 --------
+>   .../translations/zh_CN/core-api/errseq.rst         |    8 --------
+>   .../translations/zh_CN/core-api/genalloc.rst       |    8 --------
+>   .../zh_CN/core-api/generic-radix-tree.rst          |    4 ----
+>   .../translations/zh_CN/core-api/genericirq.rst     |    8 --------
+>   .../zh_CN/core-api/gfp_mask-from-fs-io.rst         |    8 --------
+>   Documentation/translations/zh_CN/core-api/idr.rst  |   10 ----------
+>   .../translations/zh_CN/core-api/index.rst          |    4 ----
+>   .../translations/zh_CN/core-api/irq/concepts.rst   |    4 ----
+>   .../translations/zh_CN/core-api/irq/index.rst      |    4 ----
+>   .../zh_CN/core-api/irq/irq-affinity.rst            |    4 ----
+>   .../translations/zh_CN/core-api/irq/irq-domain.rst |    5 -----
+>   .../zh_CN/core-api/irq/irqflags-tracing.rst        |    4 ----
+>   .../translations/zh_CN/core-api/kernel-api.rst     |    5 -----
+>   .../translations/zh_CN/core-api/kobject.rst        |    4 ----
+>   Documentation/translations/zh_CN/core-api/kref.rst |    8 --------
+>   .../translations/zh_CN/core-api/local_ops.rst      |    4 ----
+>   .../zh_CN/core-api/memory-allocation.rst           |    8 --------
+>   .../translations/zh_CN/core-api/memory-hotplug.rst |    8 --------
+>   .../translations/zh_CN/core-api/mm-api.rst         |    9 ---------
+>   .../translations/zh_CN/core-api/packing.rst        |   10 ----------
+>   .../translations/zh_CN/core-api/padata.rst         |    4 ----
+>   .../translations/zh_CN/core-api/printk-basics.rst  |    5 -----
+>   .../translations/zh_CN/core-api/printk-formats.rst |    5 -----
+>   .../zh_CN/core-api/protection-keys.rst             |    8 --------
+>   .../translations/zh_CN/core-api/rbtree.rst         |    4 ----
+>   .../zh_CN/core-api/refcount-vs-atomic.rst          |    4 ----
+>   .../zh_CN/core-api/symbol-namespaces.rst           |    4 ----
+>   .../translations/zh_CN/core-api/this_cpu_ops.rst   |    8 --------
+>   .../zh_CN/core-api/unaligned-memory-access.rst     |    8 --------
+>   .../translations/zh_CN/core-api/watch_queue.rst    |   10 ----------
+>   .../translations/zh_CN/core-api/workqueue.rst      |    6 ------
+>   .../translations/zh_CN/core-api/xarray.rst         |    9 ---------
+>   Documentation/translations/zh_CN/cpu-freq/core.rst |    8 --------
+>   .../translations/zh_CN/cpu-freq/cpu-drivers.rst    |    8 --------
+>   .../translations/zh_CN/cpu-freq/cpufreq-stats.rst  |    8 --------
+>   .../translations/zh_CN/cpu-freq/index.rst          |    4 ----
+>   .../translations/zh_CN/dev-tools/gcov.rst          |    1 -
+>   .../translations/zh_CN/dev-tools/index.rst         |    2 --
+>   .../translations/zh_CN/dev-tools/kasan.rst         |    1 -
+>   .../translations/zh_CN/dev-tools/kcov.rst          |    1 -
+>   .../translations/zh_CN/dev-tools/kcsan.rst         |    1 -
+>   .../translations/zh_CN/dev-tools/kmemleak.rst      |    1 -
+>   .../translations/zh_CN/dev-tools/kmsan.rst         |    1 -
+>   .../translations/zh_CN/dev-tools/sparse.rst        |    8 --------
+>   .../zh_CN/dev-tools/testing-overview.rst           |    1 -
+>   .../translations/zh_CN/dev-tools/ubsan.rst         |    8 --------
+>   .../translations/zh_CN/devicetree/changesets.rst   |    7 -------
+>   .../zh_CN/devicetree/dynamic-resolution-notes.rst  |    6 ------
+>   .../translations/zh_CN/devicetree/index.rst        |    7 -------
+>   .../translations/zh_CN/devicetree/kernel-api.rst   |    7 -------
+>   .../translations/zh_CN/devicetree/of_unittest.rst  |    6 ------
+>   .../zh_CN/devicetree/overlay-notes.rst             |    6 ------
+>   .../translations/zh_CN/devicetree/usage-model.rst  |    7 -------
+>   .../zh_CN/doc-guide/checktransupdate.rst           |    2 --
+>   .../translations/zh_CN/doc-guide/contributing.rst  |    2 --
+>   .../translations/zh_CN/doc-guide/index.rst         |    2 --
+>   .../translations/zh_CN/doc-guide/kernel-doc.rst    |    2 --
+>   .../zh_CN/doc-guide/maintainer-profile.rst         |    2 --
+>   .../translations/zh_CN/doc-guide/parse-headers.rst |    2 --
+>   .../translations/zh_CN/doc-guide/sphinx.rst        |    4 ----
+>   .../translations/zh_CN/driver-api/gpio/index.rst   |    6 ------
+>   .../translations/zh_CN/driver-api/index.rst        |    6 ------
+>   .../translations/zh_CN/driver-api/io_ordering.rst  |    7 -------
+>   .../zh_CN/driver-api/media/v4l2-dev.rst            |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-device.rst         |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-event.rst          |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-fh.rst             |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-intro.rst          |    8 --------
+>   .../zh_CN/driver-api/media/v4l2-subdev.rst         |    8 --------
+>   .../translations/zh_CN/driver-api/phy/phy.rst      |    4 ----
+>   .../translations/zh_CN/filesystems/debugfs.rst     |   11 -----------
+>   .../translations/zh_CN/filesystems/dnotify.rst     |    4 ----
+>   .../translations/zh_CN/filesystems/gfs2/glocks.rst |    8 --------
+>   .../translations/zh_CN/filesystems/gfs2/index.rst  |    8 --------
+>   .../zh_CN/filesystems/gfs2/uevents.rst             |    8 --------
+>   .../translations/zh_CN/filesystems/index.rst       |    2 --
+>   .../translations/zh_CN/filesystems/inotify.rst     |    4 ----
+>   .../translations/zh_CN/filesystems/sysfs.txt       |    2 --
+>   .../translations/zh_CN/filesystems/tmpfs.rst       |    2 --
+>   .../zh_CN/filesystems/ubifs-authentication.rst     |    8 --------
+>   .../translations/zh_CN/filesystems/ubifs.rst       |    8 --------
+>   .../translations/zh_CN/filesystems/virtiofs.rst    |    7 -------
+>   .../translations/zh_CN/iio/ep93xx_adc.rst          |    4 ----
+>   .../translations/zh_CN/iio/iio_configfs.rst        |    4 ----
+>   Documentation/translations/zh_CN/iio/index.rst     |    4 ----
+>   .../translations/zh_CN/infiniband/core_locking.rst |    9 ---------
+>   .../translations/zh_CN/infiniband/index.rst        |    9 ---------
+>   .../translations/zh_CN/infiniband/ipoib.rst        |    9 ---------
+>   .../translations/zh_CN/infiniband/sysfs.rst        |    9 ---------
+>   .../translations/zh_CN/infiniband/tag_matching.rst |    9 ---------
+>   .../translations/zh_CN/infiniband/user_mad.rst     |    9 ---------
+>   .../translations/zh_CN/infiniband/user_verbs.rst   |    9 ---------
+>   .../translations/zh_CN/kbuild/gcc-plugins.rst      |    1 -
+>   .../translations/zh_CN/kbuild/headers_install.rst  |    1 -
+>   Documentation/translations/zh_CN/kbuild/index.rst  |    1 -
+>   Documentation/translations/zh_CN/kbuild/kbuild.rst |    1 -
+>   .../translations/zh_CN/kbuild/kconfig.rst          |    1 -
+>   Documentation/translations/zh_CN/kbuild/llvm.rst   |    1 -
+>   .../zh_CN/kbuild/reproducible-builds.rst           |    2 --
+>   .../translations/zh_CN/kernel-hacking/hacking.rst  |    4 ----
+>   .../translations/zh_CN/kernel-hacking/index.rst    |    4 ----
+>   Documentation/translations/zh_CN/locking/index.rst |    4 ----
+>   .../translations/zh_CN/locking/mutex-design.rst    |    4 ----
+>   .../translations/zh_CN/locking/spinlocks.rst       |    4 ----
+>   .../zh_CN/maintainer/configure-git.rst             |    5 -----
+>   .../zh_CN/maintainer/maintainer-entry-profile.rst  |    4 ----
+>   .../zh_CN/maintainer/modifying-patches.rst         |    4 ----
+>   .../zh_CN/maintainer/pull-requests.rst             |    5 -----
+>   .../zh_CN/maintainer/rebasing-and-merging.rst      |    4 ----
+>   Documentation/translations/zh_CN/mm/active_mm.rst  |    7 -------
+>   Documentation/translations/zh_CN/mm/balance.rst    |    7 -------
+>   Documentation/translations/zh_CN/mm/damon/api.rst  |    7 -------
+>   .../translations/zh_CN/mm/damon/design.rst         |    7 -------
+>   Documentation/translations/zh_CN/mm/damon/faq.rst  |    7 -------
+>   .../translations/zh_CN/mm/damon/index.rst          |    7 -------
+>   .../translations/zh_CN/mm/free_page_reporting.rst  |    6 ------
+>   Documentation/translations/zh_CN/mm/highmem.rst    |    6 ------
+>   Documentation/translations/zh_CN/mm/hmm.rst        |    6 ------
+>   .../translations/zh_CN/mm/hugetlbfs_reserv.rst     |    6 ------
+>   Documentation/translations/zh_CN/mm/hwpoison.rst   |    7 -------
+>   Documentation/translations/zh_CN/mm/index.rst      |    6 ------
+>   Documentation/translations/zh_CN/mm/ksm.rst        |    4 ----
+>   .../translations/zh_CN/mm/memory-model.rst         |    7 -------
+>   .../translations/zh_CN/mm/mmu_notifier.rst         |    8 --------
+>   Documentation/translations/zh_CN/mm/numa.rst       |    7 -------
+>   .../zh_CN/mm/overcommit-accounting.rst             |    8 --------
+>   Documentation/translations/zh_CN/mm/page_frags.rst |    7 -------
+>   .../translations/zh_CN/mm/page_migration.rst       |    6 ------
+>   Documentation/translations/zh_CN/mm/page_owner.rst |    7 -------
+>   .../translations/zh_CN/mm/page_table_check.rst     |    7 -------
+>   .../translations/zh_CN/mm/page_tables.rst          |    6 ------
+>   .../translations/zh_CN/mm/physical_memory.rst      |    4 ----
+>   .../translations/zh_CN/mm/remap_file_pages.rst     |    7 -------
+>   .../zh_CN/mm/split_page_table_lock.rst             |    7 -------
+>   .../zh_CN/mm/vmalloced-kernel-stacks.rst           |    6 ------
+>   Documentation/translations/zh_CN/mm/zsmalloc.rst   |    6 ------
+>   .../translations/zh_CN/networking/alias.rst        |    6 ------
+>   .../translations/zh_CN/networking/driver.rst       |    4 ----
+>   .../translations/zh_CN/networking/generic-hdlc.rst |    4 ----
+>   .../translations/zh_CN/networking/index.rst        |    6 ------
+>   .../translations/zh_CN/networking/ipv6.rst         |    4 ----
+>   .../translations/zh_CN/networking/mptcp-sysctl.rst |    4 ----
+>   .../translations/zh_CN/networking/msg_zerocopy.rst |    9 ---------
+>   .../translations/zh_CN/networking/napi.rst         |    4 ----
+>   .../translations/zh_CN/networking/netif-msg.rst    |    4 ----
+>   .../translations/zh_CN/networking/netmem.rst       |    4 ----
+>   .../translations/zh_CN/networking/secid.rst        |    4 ----
+>   .../translations/zh_CN/networking/sriov.rst        |    4 ----
+>   .../translations/zh_CN/networking/team.rst         |    4 ----
+>   .../translations/zh_CN/networking/timestamping.rst |    4 ----
+>   .../translations/zh_CN/networking/vxlan.rst        |    9 ---------
+>   .../zh_CN/networking/xfrm/xfrm_proc.rst            |    4 ----
+>   Documentation/translations/zh_CN/PCI/acpi-info.rst |    7 -------
+>   Documentation/translations/zh_CN/PCI/index.rst     |    7 -------
+>   Documentation/translations/zh_CN/PCI/msi-howto.rst |    8 --------
+>   .../translations/zh_CN/PCI/pci-iov-howto.rst       |    8 --------
+>   Documentation/translations/zh_CN/PCI/pci.rst       |    8 --------
+>   .../translations/zh_CN/PCI/pciebus-howto.rst       |    8 --------
+>   Documentation/translations/zh_CN/PCI/sysfs-pci.rst |    8 --------
+>   Documentation/translations/zh_CN/peci/index.rst    |    6 ------
+>   Documentation/translations/zh_CN/peci/peci.rst     |    6 ------
+>   .../translations/zh_CN/power/energy-model.rst      |    4 ----
+>   Documentation/translations/zh_CN/power/index.rst   |    4 ----
+>   Documentation/translations/zh_CN/power/opp.rst     |    4 ----
+>   .../translations/zh_CN/process/1.Intro.rst         |    8 --------
+>   .../translations/zh_CN/process/2.Process.rst       |    8 --------
+>   .../translations/zh_CN/process/3.Early-stage.rst   |    8 --------
+>   .../translations/zh_CN/process/4.Coding.rst        |    8 --------
+>   .../translations/zh_CN/process/5.Posting.rst       |    8 --------
+>   .../translations/zh_CN/process/6.Followthrough.rst |    8 --------
+>   .../zh_CN/process/7.AdvancedTopics.rst             |    8 --------
+>   .../translations/zh_CN/process/8.Conclusion.rst    |    7 -------
+>   .../zh_CN/process/applying-patches.rst             |    4 ----
+>   .../translations/zh_CN/process/changes.rst         |    2 --
+>   .../process/code-of-conduct-interpretation.rst     |    1 -
+>   .../translations/zh_CN/process/code-of-conduct.rst |    1 -
+>   .../zh_CN/process/coding-assistants.rst            |    3 ---
+>   .../translations/zh_CN/process/coding-style.rst    |   12 ------------
+>   Documentation/translations/zh_CN/process/cve.rst   |    1 -
+>   .../process/debugging/gdb-kernel-debugging.rst     |    2 --
+>   .../zh_CN/process/development-process.rst          |    1 -
+>   .../translations/zh_CN/process/email-clients.rst   |   10 ----------
+>   .../zh_CN/process/embargoed-hardware-issues.rst    |    1 -
+>   .../zh_CN/process/generated-content.rst            |    3 ---
+>   Documentation/translations/zh_CN/process/howto.rst |   11 -----------
+>   Documentation/translations/zh_CN/process/index.rst |    4 ----
+>   .../zh_CN/process/kernel-driver-statement.rst      |    1 -
+>   .../zh_CN/process/kernel-enforcement-statement.rst |    1 -
+>   .../translations/zh_CN/process/license-rules.rst   |    1 -
+>   .../zh_CN/process/maintainer-pgp-guide.rst         |    4 ----
+>   .../zh_CN/process/management-style.rst             |    1 -
+>   .../zh_CN/process/programming-language.rst         |    1 -
+>   .../zh_CN/process/researcher-guidelines.rst        |    3 ---
+>   .../translations/zh_CN/process/security-bugs.rst   |    5 -----
+>   .../zh_CN/process/stable-api-nonsense.rst          |    6 ------
+>   .../zh_CN/process/stable-kernel-rules.rst          |   10 ----------
+>   .../zh_CN/process/submit-checklist.rst             |    3 ---
+>   .../zh_CN/process/submitting-patches.rst           |   10 ----------
+>   .../translations/zh_CN/process/threat-model.rst    |    3 ---
+>   .../zh_CN/process/volatile-considered-harmful.rst  |   11 -----------
+>   .../translations/zh_CN/rust/arch-support.rst       |    4 ----
+>   .../translations/zh_CN/rust/coding-guidelines.rst  |    4 ----
+>   .../zh_CN/rust/general-information.rst             |    5 -----
+>   Documentation/translations/zh_CN/rust/index.rst    |    4 ----
+>   .../translations/zh_CN/rust/quick-start.rst        |    5 -----
+>   Documentation/translations/zh_CN/rust/testing.rst  |    4 ----
+>   .../translations/zh_CN/scheduler/completion.rst    |    8 --------
+>   .../translations/zh_CN/scheduler/index.rst         |    9 ---------
+>   .../translations/zh_CN/scheduler/sched-arch.rst    |    8 --------
+>   .../translations/zh_CN/scheduler/sched-bwc.rst     |    8 --------
+>   .../zh_CN/scheduler/sched-capacity.rst             |    8 --------
+>   .../translations/zh_CN/scheduler/sched-debug.rst   |    4 ----
+>   .../zh_CN/scheduler/sched-design-CFS.rst           |    4 ----
+>   .../translations/zh_CN/scheduler/sched-domains.rst |    8 --------
+>   .../translations/zh_CN/scheduler/sched-energy.rst  |    4 ----
+>   .../zh_CN/scheduler/sched-nice-design.rst          |    4 ----
+>   .../translations/zh_CN/scheduler/sched-stats.rst   |    4 ----
+>   .../translations/zh_CN/scheduler/schedutil.rst     |    4 ----
+>   Documentation/translations/zh_CN/scsi/index.rst    |    8 --------
+>   Documentation/translations/zh_CN/scsi/libsas.rst   |    6 ------
+>   .../zh_CN/scsi/link_power_management_policy.rst    |    8 --------
+>   Documentation/translations/zh_CN/scsi/scsi_eh.rst  |    7 -------
+>   .../translations/zh_CN/scsi/scsi_mid_low_api.rst   |    8 --------
+>   .../translations/zh_CN/scsi/scsi-parameters.rst    |    8 --------
+>   Documentation/translations/zh_CN/scsi/scsi.rst     |    8 --------
+>   .../translations/zh_CN/scsi/sd-parameters.rst      |    8 --------
+>   Documentation/translations/zh_CN/scsi/wd719x.rst   |    6 ------
+>   .../translations/zh_CN/security/credentials.rst    |    3 ---
+>   .../translations/zh_CN/security/digsig.rst         |    3 ---
+>   .../translations/zh_CN/security/IMA-templates.rst  |    3 ---
+>   .../translations/zh_CN/security/index.rst          |    4 ----
+>   Documentation/translations/zh_CN/security/ipe.rst  |    3 ---
+>   .../translations/zh_CN/security/keys/index.rst     |    3 ---
+>   .../translations/zh_CN/security/landlock.rst       |    4 ----
+>   .../zh_CN/security/lsm-development.rst             |    3 ---
+>   Documentation/translations/zh_CN/security/lsm.rst  |    4 ----
+>   Documentation/translations/zh_CN/security/sak.rst  |    4 ----
+>   Documentation/translations/zh_CN/security/SCTP.rst |    3 ---
+>   .../translations/zh_CN/security/secrets/coco.rst   |    4 ----
+>   .../translations/zh_CN/security/secrets/index.rst  |    2 --
+>   .../zh_CN/security/self-protection.rst             |    4 ----
+>   .../translations/zh_CN/security/siphash.rst        |    4 ----
+>   .../zh_CN/security/snp-tdx-threat-model.rst        |    4 ----
+>   .../translations/zh_CN/security/tpm/index.rst      |    3 ---
+>   .../zh_CN/security/tpm/tpm_event_log.rst           |    3 ---
+>   .../zh_CN/security/tpm/tpm_ftpm_tee.rst            |    3 ---
+>   .../translations/zh_CN/security/tpm/tpm_tis.rst    |    3 ---
+>   .../zh_CN/security/tpm/tpm_vtpm_proxy.rst          |    3 ---
+>   .../zh_CN/security/tpm/tpm-security.rst            |    3 ---
+>   .../zh_CN/security/tpm/xen-tpmfront.rst            |    3 ---
+>   .../translations/zh_CN/sound/hd-audio/controls.rst |    2 --
+>   .../translations/zh_CN/sound/hd-audio/index.rst    |    2 --
+>   Documentation/translations/zh_CN/sound/index.rst   |    2 --
+>   Documentation/translations/zh_CN/staging/index.rst |    4 ----
+>   .../translations/zh_CN/staging/magic-number.rst    |    8 --------
+>   .../translations/zh_CN/staging/speculation.rst     |    4 ----
+>   Documentation/translations/zh_CN/staging/xz.rst    |    4 ----
+>   .../translations/zh_CN/subsystem-apis.rst          |    4 ----
+>   Documentation/translations/zh_CN/usb/acm.rst       |    7 -------
+>   .../translations/zh_CN/usb/authorization.rst       |    7 -------
+>   Documentation/translations/zh_CN/usb/chipidea.rst  |    7 -------
+>   Documentation/translations/zh_CN/usb/CREDITS       |    7 -------
+>   Documentation/translations/zh_CN/usb/dwc3.rst      |    7 -------
+>   Documentation/translations/zh_CN/usb/ehci.rst      |    7 -------
+>   Documentation/translations/zh_CN/usb/index.rst     |    7 -------
+>   Documentation/translations/zh_CN/usb/usbmon.rst    |    7 -------
+>   .../zh_CN/userspace-api/accelerators/ocxl.rst      |    4 ----
+>   .../zh_CN/userspace-api/ebpf/index.rst             |    4 ----
+>   .../zh_CN/userspace-api/ebpf/syscall.rst           |    4 ----
+>   .../translations/zh_CN/userspace-api/futex2.rst    |    4 ----
+>   .../translations/zh_CN/userspace-api/index.rst     |    4 ----
+>   .../zh_CN/userspace-api/no_new_privs.rst           |    4 ----
+>   .../zh_CN/userspace-api/seccomp_filter.rst         |    4 ----
+>   .../zh_CN/userspace-api/sysfs-platform_profile.rst |    4 ----
+>   .../translations/zh_CN/virt/acrn/cpuid.rst         |    8 --------
+>   .../translations/zh_CN/virt/acrn/index.rst         |    8 --------
+>   .../translations/zh_CN/virt/acrn/introduction.rst  |    8 --------
+>   .../translations/zh_CN/virt/acrn/io-request.rst    |    8 --------
+>   .../translations/zh_CN/virt/guest-halt-polling.rst |    8 --------
+>   Documentation/translations/zh_CN/virt/index.rst    |    8 --------
+>   .../translations/zh_CN/virt/ne_overview.rst        |    8 --------
+>   .../translations/zh_CN/virt/paravirt_ops.rst       |    9 ---------
+>   Documentation/translations/zh_CN/how-to.rst        |    4 ----
+>   351 files changed, 1802 deletions(-)
 
