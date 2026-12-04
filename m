@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353472;
-	b=htn7HQtHBI06gTSBK3xLEdOsTlO8H88QKJJor3+D30VUktLKJYd/PDTrJ2E5OZ0wXv5c
-	 mJKwsLAbijD+obXd56I270CrYDxGfk4bDqcQmtZuIn7Rj5KfqPi8Sq94IE6Yhbm5kO4Jw
-	 rOkJqVCWLB0qW+XED6/K/lCBPFpMP2Y+W/cGHLEajEYGbdCXoUyHaQnKinIf12rLlOOG4
-	 0QIsKkNhd9xj+/XIC0igS1g71okdXDba0bZD1njkL92f/6hLSRalw4FbNrendk60nYkpo
-	 k88QXt73UPryM5NuRZr57jPg2AN2f5h+fgi9oWH+R1D+mvDCikMB4FEDVUcpcHtkLFQ==
+	t=1796353513;
+	b=hcQZFvuVs7VHVNbk+fgjBnGfNrSavulAcX+zpi/xmuugKewn5OA/6K1lxrdDmnb3MsOq
+	 L9KvQ0w3hmoF5cdEI2nRyv76xiOdJCZYFlkTAyL65GwrSJ1bK3zYsYVmurcxpr/gC/7RJ
+	 jjqGXGEjQBHrLIJ6WJgPg5wzvRCBOhqXbF/8eZFzxU9Vhakw3OPIYQCLYXOGl2tnsGdTl
+	 bIa8C1US+vJCsiMBz41zn42d6ZKlWxaunEAvRg3Eyp2wO8EO799k0UHPP5Um/dn+J95i4
+	 WSGiRArxZSGsPsLVR1wCJc8wotgIOss58VzaI/EICxssW8JQo+1r4zqK/aIyNydVwig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353472;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eZcvnGlgW3QFQbCoXeAjDAEZXlDTCSxMkcwl8DAImms=;
-	b=vCiPgHo+m3kocBQy8xWpupz0KVBZcnoZgJUSXb1OiXBHJFy3I75+zv/sNZHBJhaPtb+I
-	 CFkXULGqZzz/8IyBLLcqsp/PMJGETZOduVx57UoqKn256vULPX9G5acwhjkkrDHDJAOmz
-	 CVmjTE+BZ+r9U7n5aDooU4DDwN2nL7hdm9ojekdlG8KHOLvTpg10s82jzK436truum/yd
-	 lAZApfw3qyfIObVDW5MCg/1NGYXCCkmPiBOunMAYOneb/+tYJm3cWIlxC1X/rEb1z8Efy
-	 RbObMzknxyk4swXs7nKWlcnuRWiyEu09c7TsUTHA9pKtkRCnItYGtKQbrI9u15kBXug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353513;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=huy28erq1USLi5g45Ac50Rdp1vxe0LumbO2QBlcvEc8=;
+	b=ML/+4u2tCsn0DK4rPAqu5uKVbNTUDq9RkqNHxCBKsugAIUC0Hgi0uH5Td9R+W2sYI1uQ
+	 7LYosD2yJMFyipFH+gGdgnLvID+jHZXkn+GdiqT/LORbRLc5h61m6f59v1uAfPgN0Gu88
+	 HnzRvJ+gwgd+7SHGD6GyJxmqvqNe1SqUWUcgsK7GdaPf0SjrSeRValjz0Gbq5uPzcdoe5
+	 NVKqUJcIr+mFpP/kKTEItNNvox1agOZJ2CXrSfmJuALpJyshSCCFx8TRmFYPgl/ZiQbQz
+	 Lont9KUBaTsNGN4sd/rzLLcpM9azSPCFjH6flVAGchbwqTLaMiNSnezxDt71taJozjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OiTXfduT;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RTXT/TgM";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C31606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:04:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C31606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBB0606A322;
+	Fri,  4 Dec 2026 03:05:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OiTXfduT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796353469; x=1796612669;
-	bh=eZcvnGlgW3QFQbCoXeAjDAEZXlDTCSxMkcwl8DAImms=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=OiTXfduTg96JaSdicg7DHFvLToqmvGqpMtRSYA4k8XD2wpG0lDkNh17MbSVMKlA2w
-	 Y6hskFMCg2Yqz7CH9WhLcehPseF79+vo4w62ke4J/IPi7r9pUZlyNf0/SIBLbDdlx6
-	 mRYHHSyGs1svyow0GJVNM4WIihFuG/WaDf8397Fgo6n2WW5oyEwx01WqbIK+h9mTj1
-	 9nDhJG0q3A17Fp1dK/qyayST3Qy2mHyR96XEsKDI5ndx5J6XDyld0I7i9SrBruP6gM
-	 x5HgGVga5FctHfZHfop0j3UFCmb7tW0Qyf/Y/Zs7zQCTjn4tYZYrSaVzpnRRWPVTqR
-	 IJ4fCGLN+/Pig==
-Date: Fri, 04 Dec 2026 03:04:22 +0000
-To: Hidayath Khan <hidayath@linux.ibm.com>
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Jakub Kicinski <kuba@kernel.org>, Alexandra Winter <wintera@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org
-Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets receive path with the socket lock
-Message-ID: <20261204030412.1230827-1-hexlabsecurity@proton.me>
-In-Reply-To: <05057376-2f04-4643-b8f5-d33f6b273211@linux.ibm.com>
-References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me> <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com> <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com> <05057376-2f04-4643-b8f5-d33f6b273211@linux.ibm.com>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: fb655bd2b7d97b4d0fc776c726aeb6f52c4f50e7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTXT/TgM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DCD1F000C2;
+	Fri,  4 Dec 2026 03:05:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796353513;
+	bh=huy28erq1USLi5g45Ac50Rdp1vxe0LumbO2QBlcvEc8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RTXT/TgM+r9Km2Ja0atzTciZw8dK5INY3ZfPXO3JJMIzU+uCMTbhFBprQsCQYAVMW
+	 6wrWHF1mmH3LxQ6AW9294GOMmAi12n6hzlVLGEaXfS8y4cL/ox234Mi+++fEAAw/uO
+	 tqJV8O45TDeFh8YXdN6n2bJ5uYvRgcsZjA4xOfRtBjPxH5aO+drmR/k5pLdDQlCXv7
+	 sFVsMtYB3vxSAJqG1XVG6VXsQbhV0avJQrktjMPRt/kRZa1/T8ivC/ksLNAaoo8lkw
+	 To3yDIj6FXSSl5JVHl0zzmUxUbnBEJU++ucuGZMXg2OFiyIMj7GZMJvQ6RGBsR0MRy
+	 WygY5IHzcMZYw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: rostedt@goodmis.org
+Cc: Shuah Khan <shuah@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v4 15/15] selftests/ftrace: Add event filter syntax check test case
+Date: Fri, 04 Dec 2026 12:05:10 +0900
+Message-ID: <undine-1796353510613750674-216066fd301df36f@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261125204717.260e01cf@robin>
+References: <179323784538.740114.15323117974242744566.stgit@devnote2> <179323798449.740114.5416715723328926616.stgit@devnote2> <20261125204717.260e01cf@robin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,53 +59,29 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On 30/11/26 2:04 pm, Hidayath Khan wrote:
-> Here are the Stage 1 v4 patch series results from the z/VM machine.
+On Wed, 25 Nov 2026 20:47:17 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
+> On Thu, 29 Oct 2026 10:39:44 +0900
+> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> 
+> > From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> > 
+> > Add a new ftracetest test case (filter-syntax-check.tc) to verify valid
+> > event filter expressions, error_log caret reporting for malformed filter
+> > expressions (empty filters, missing fields, unbalanced parentheses and
+> > quotes, dangling logical operators, invalid fields/values/cpulists),
+> > newline truncation on multi-line filter input, and error returns on
+> > invalid subsystem filters.
+> > 
+> 
+> I added this and it fails on a kernel with this series, so I'm removing it.
 
-Thanks for the run, and for the three 300 s runs of msglimit_bound.
-v5 cites it: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-0-=
-0bce531e20d0@proton.me/
+Yeah, this does not work on older kernels. Let me fix it with new multiple
+caret feature.
 
-> In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL an=
-d
-> tracker is never set, and the netdev_put() at the end still runs. Harmles=
-s,
-> since netdev_put() tests dev first, but should it be under if (dev) rathe=
-r
-> than passing the address of an uninitialised local?
+Thank you,
 
-Yes. It is under if (dev) in v5.
-
-> afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in softirq,
-> while iucv_sock_listen() writes it plainly under lock_sock().
-[...]
-> Should both be marked again?
-
-Both are marked in v5: READ_ONCE() in afiucv_hs_backlog_add() and
-WRITE_ONCE() in iucv_sock_listen(). The object code of the KCSAN
-build changes with either one, and the object code of the KASAN build
-changes with neither, so it is annotation only, as you say.
-
-On 30/11/26 9:14 pm, Hidayath Khan wrote:
-> The series should go to stable as a unit. Could you say in each
-> changelog why the patch is needed in stable ? Is 5/8 included as a
-> prerequisite ?
-
-I added no sentence on stable to the changelogs in v5: all but 5/10 and
-10/10 say what a user of a released kernel sees without the patch, and I
-write the series for mainline. What goes to stable, and when, is yours
-and the stable maintainers' call. 5/10 (v4's 5/8) is a prerequisite of
-6/10 and nothing else: it moves code and changes no behaviour, and its
-stable tag says so.
-
-On 01/12/26 11:15 am, Hidayath Khan wrote:
-> The msglimit_bound bracket, 1 lost in 6297 cycles, is from v1 of the
-> series, not from net-next.
-
-Noted. v5 does not use that number.
-
-Thanks,
-Bryam
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
