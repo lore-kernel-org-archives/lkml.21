@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384582;
-	b=pbFl3w8r9NnoZZMBo9tFuJIMPRbmSpL7x7cCv1w9DDWV/evBFB3iUp7V7RFLyaYGog4D
-	 onlEm1f9TInnwcsJn9zOm02vlSxPY3cOvMhw2AJd+3fb7VhWKKD7sNJiuZtEDFonBxRBn
-	 yr4wMTLt8sxTiS4sR2qHz2WS+eTz/OX9hVUF5wV4B2HhwYKVKAMDX4ZMYCG67A2Wh4tny
-	 pTw33B2dH5rBRg5xs7YZCD4PJTfOIvcu2xyb6kYm4HiurJtKrmYURIclZ5NmpZ5A5WBHw
-	 SBmxPFcWDdOkU83G57jUrD72Lws7GVJY1sWVKUm5tbWqRw9zfJz80synjCSSCprdmiA==
+	t=1796384593;
+	b=d/6GwiTQqwaTqV3VcTkO8Gt8sKaK0SoopMO0qBBzq+BKO3OcPl+mGXdOgsB6yd3lTdqG
+	 1jtoxQ5UeN6WcDZfBXuQ+mLU1uzbwVUkE723wXSo9ng8b3GfVBJFIrRDTS4BnnisS5dPI
+	 QQ2+a8w/oC3vF13GcDehHGIE5V5c7KFlqfLyVCfqF9sZZ4cUPGLNsw3093LSOyYGdaFUN
+	 63tVTZUc5IYWdLDAcndgW8/gEfitjVYfMeCXlWL7//8HwRIEEydoqeJ22UVt4m11ftWj+
+	 IA585yrKPyO5Km1FVU9N5QLSWqHlZbYg2jkH43gYFxpgeF097YipS+unu0gD0v+LyFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384582;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fK5R8voVl7JKM8jfBu9GEx8XtIvykYRVgqw8OPrbx5E=;
-	b=LoQsEud98jl6Od6538iOm1t5I/PkuDyD3mzg6rkRgnNPK2iVIhh21NUqwvDbo2C4sQGQ
-	 4Mxqi+IViQ/w/K4mP06Z7bFdbvZ4mVtNZnivBkzEWdQ3zgD9k3vL9u4YYA3Fae24I5s6u
-	 /Pj4fvi604UV2lTk8lkBeZrXXGK5lt0XXV3FzKWghBWKFlL7rnFdmbyrn1sJbEHIUA0/D
-	 /zfrtr9m0jKsKKFCSPBkYPIM9Q4ggXy5Nld4zn9jSlHB3kO6NMND8IEwmj3Tp4BRM9On7
-	 6jIbEWXGDj3fOffFGPYdT2F0Yy+D1VsFyPAWoP/K33r1oLosfbOWqaEHYez+Q9igAcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384593;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+dvOMN7/1x7H3mXptIwNA2qZe/3rfFD6HJcVgqdu23c=;
+	b=2YTi6c1cNtGdVKUL7TusOholHWR9A66V8HSMRa76pU77RcjkaFsWOENWF8j/InjseD9b
+	 oL9Xuq2VRr0+Whp1VzwShaMBCIf7nx09mHwMHk2Eogacw3KiynE1SXu51Q8D0aPiiiWYg
+	 MmNi/PwOsngJkg4fuNOxV6ykT+L4C2IOzjhhPfGECC3O7YbMRgoietyCqX7IXB3Ong0iD
+	 0SCR0ssDXh6zE/BIU54pJcq/qeCnIiOKQ/4LJfcyq9r6b6tF1KtmQ96mF6lFmPiUe8rHO
+	 vFP+5T144jh3xoz2GPhZ/2hQNjpleV95eUAaeMO/sPqGaoAl/mwc5J4iQTZlob6eqUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="G8Px/WCI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC95B606A32C;
-	Fri,  4 Dec 2026 11:43:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G8Px/WCI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BBB01F00931;
-	Fri,  4 Dec 2026 11:43:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384582;
-	bh=fK5R8voVl7JKM8jfBu9GEx8XtIvykYRVgqw8OPrbx5E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G8Px/WCIY4JrTlehkQQXp0dyUtr3xCwAZDcNyXxaFHmvBi4UatYDJgQRucan0mNTP
-	 RgFLC9BEqbSCBtns9pH7YcmGfo5+DOopgX6rEB346XQRYjd0kOAXQCqThEvHxHLLSs
-	 qwq3+x6sbbTxJf//aHZG7C3PvAAhCB3tS95GzR3Q=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	David Laight <david.laight.linux@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Waiman Long <longman@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0194/1167] locking/osq: Fix unlink queue corruption
-Date: Fri,  4 Dec 2026 18:53:41 +0900
-Message-ID: <20261204100707.114718428@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22BC606A322;
+	Fri,  4 Dec 2026 11:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22BC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id D31953A4;
+	Fri, 04 Dec 2026 12:43:10 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id BD45E60CF5CC; Fri,  4 Dec 2026 12:43:10 +0100 (CET)
+Date: Fri, 4 Dec 2026 12:43:10 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+Message-ID: <axKnTqO7TXbMx43H@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,119 +72,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261106004218.604799-2-dmatlack@google.com>
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
+> Allocate the DPC capability's save buffer in pci_dpc_init() rather than
+> in dpc_probe(), and report an allocation failure, which dpc_probe()
+> ignored.
 
-------------------
+Good catch, could you amend dpc_probe() to handle the allocation failure?
 
-From: Peter Zijlstra <peterz@infradead.org>
+> 
+> dpc_probe() runs when the portdrv DPC service binds to a port, which is
+> long after the device has been added, and does not happen at all if the
+> service is not enabled. Until then pci_save_dpc_state() silently saves
+> nothing, so a reset in that window loses the DPC Control register.
 
-[ Upstream commit 408b129aac48b574c0c9d11137a89eefba825d5d ]
+That shouldn't hurt.  I think the expectation is that until the
+DPC port service driver binds, the DPC Extended Capability is in
+power-on reset state and it's not managed by the kernel.  So the
+kernel doesn't have to care about restoring it.
 
-Very similar to commit 50972fe78f24 ("locking/osq_lock: Fix osq_lock
-queue corruption"), make sure to order the prev->next store against
-the next->prev store.
+Moreover according to PCI Firmware Spec r3.3 table 4-6 bit 7,
+the kernel is not supposed to modify the DPC Extended Capability
+unless it has been granted control by platform firmware.
+It seems this is violated by moving the allocation to pci_dpc_init().
 
-Fixes: 50972fe78f24 ("locking/osq_lock: Fix osq_lock queue corruption")
-Suggested-by: David Laight <david.laight.linux@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Waiman Long <longman@redhat.com>
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/locking/osq_lock.c | 60 +++++++++++++++++++++++++++++----------
- 1 file changed, 45 insertions(+), 15 deletions(-)
+Note that dpc_probe() is gated by the rules applied in
+get_port_device_capability(), which checks whether DPC control
+was granted by the platform.  pci_dpc_init() doesn't perform those
+checks.
 
-diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index b3748ed287ebb..29597052f442c 100644
---- a/kernel/locking/osq_lock.c
-+++ b/kernel/locking/osq_lock.c
-@@ -84,6 +84,49 @@ osq_wait_next(struct optimistic_spin_queue *lock,
- 	return next;
- }
- 
-+/*
-+ * Set prev->next; this is the counterpart of osq_wait_next() in that
-+ * by setting ->next the wait is terminated and progress is resumed.
-+ */
-+static inline void osq_link_next(struct optimistic_spin_node *prev,
-+				 struct optimistic_spin_node *next)
-+{
-+	/*
-+	 * Suppose:
-+	 *
-+	 *                   tail
-+	 *                    |
-+	 *                    V
-+	 *   CPU1 -> CPU2 -> CPU3:
-+	 *   n: 2    n: 3    n: nil
-+	 *   p: nil  p: 1    p: 2
-+	 *
-+	 * And this is CPU2 doing the self-unqueue concurrent against CPU1s
-+	 * unlock()/unqueue(). Since 'prev->next == NULL' and CPU1 will be
-+	 * stuck in osq_wait_next() until the below store of 'prev->next'.
-+	 *
-+	 * CPU2				CPU1
-+	 *
-+	 * next->prev = prev;		osq_wait_next()
-+	 * WMB				MB
-+	 * prev->next = next;		next->prev = prev
-+	 *
-+	 * Without the WMB it would be possible to have conflicting stores
-+	 * like:
-+	 *
-+	 * CPU2				CPU1
-+	 *
-+	 * prev->next = next // CPU1.n = 3
-+	 *				next = osq_wait_next() // = 3
-+	 *				next->prev = prev // CPU3.p = nil
-+	 * next->prev = prev // CPU3.p = 1
-+	 *
-+	 * Which would result in list corruption.
-+	 */
-+	smp_wmb();
-+	WRITE_ONCE(prev->next, next);
-+}
-+
- bool osq_lock(struct optimistic_spin_queue *lock)
- {
- 	struct optimistic_spin_node *node = this_cpu_ptr(&osq_node);
-@@ -107,20 +150,7 @@ bool osq_lock(struct optimistic_spin_queue *lock)
- 
- 	prev = decode_cpu(old);
- 	node->prev = prev;
--
--	/*
--	 * osq_lock()			unqueue
--	 *
--	 * node->prev = prev		osq_wait_next()
--	 * WMB				MB
--	 * prev->next = node		next->prev = prev // unqueue-C
--	 *
--	 * Here 'node->prev' and 'next->prev' are the same variable and we need
--	 * to ensure these stores happen in-order to avoid corrupting the list.
--	 */
--	smp_wmb();
--
--	WRITE_ONCE(prev->next, node);
-+	osq_link_next(prev, node);
- 
- 	/*
- 	 * Normally @prev is untouchable after the above store; because at that
-@@ -196,7 +226,7 @@ bool osq_lock(struct optimistic_spin_queue *lock)
- 	 */
- 
- 	WRITE_ONCE(next->prev, prev);
--	WRITE_ONCE(prev->next, next);
-+	osq_link_next(prev, next);
- 
- 	return false;
- }
--- 
-2.53.0
+> Allocating during device setup makes buffer existence depend only on the
+> capability being present, which is what the save and restore paths
+> already assume. It also puts every capability save buffer in one phase
+> of a device's life, which a later patch relies on.
 
+pci_save_dpc_state() and pci_restore_dpc_state() become no-ops if
+no saved_state has been allocated, which never happens if platform
+firmware hasn't granted control.
 
+So my impression is that this patch isn't needed, but a fixup to
+handle the allocation failure in dpc_probe() is.
 
+Thanks,
+
+Lukas
