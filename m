@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419421;
-	b=C2DIlBx94Nzh99Hd8kjFnLgbNMHcvMxEAA0BUPM39oMKhFCbwmCP7NOxcVuFoUAxheYq
-	 0Tt99ixliY3OWRJQtws0FEC3ycGbwJEIMqfAAnl2YC3mNrOMULXHUU8nanMS0pdisBFn8
-	 MyI2hRLaFkc/SOrVubO8bMuVrnhzMVbt/s7TlSgnip8OR0KGGZ81y3Rg5rCuCFwCQh2ve
-	 1NTc8f67FVGJNwtantXHYCULCoSETkLWEMIwxAaeg0cV6l3lvYZHWNY970ysXuedJ93qZ
-	 3Nnf5WagxmythWkbofIW4buOlHQArCPoaX9M//eWV2/7pS5g0om8DRh0vl6A5K/6vAw==
+	t=1796419428;
+	b=rHNqzyFEz3iu3mDjTqb8qG3zwpYE5PA6avuM0/l1njQQSMkm8wnCdJQjmyRUD0jl+6Tp
+	 oX7Df8dorPZOx+Wk/+MPtcYPAHc3j6T6zZU6+R44+i/JKuJuZVc9y/NV02UuY3QILQfRv
+	 SXKx63xca4D4MHxKlZYOCKe36Jsmu8Y0iJ0CV3Jnc8jr+q96ehx4yg4E4dpfikGtuG9AH
+	 RiQ+r9G1fUPAyHSV+l25jcg0ClnkWoVDuuSTETfX6cGo4Ph9RZrEcsaeQ69Guiwg6araD
+	 i9TW9tNCM1IS6/wEfnzYLndBb0TXGZ68a9sN110eaAypqGBM/24z4zHAhBRmY+mWiPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=C1ADS5RJ2XwY4fXkqABtU7yGA7N55bdWsAKV1yHiwqk=;
-	b=pc54OazTWGUdvouHDTfRcpFy6x2dQCyjDJkcSGfD9UZ47cKRpRu/5+cSm8mi5stKSs+l
-	 NU3ZckuwIG3Bw9aCMt2w0k4lfRMGOpaFFVgJGVULMT52RLZg1+FZOYTkwbEhQcsOxyAmX
-	 78jdGC3Sn6NbIYP/yzNnZcUVC7gdt2RSBvGE+WxSuP7pR14P6+kwdR4t4M26oo96KI7nO
-	 1To0UeEyYsvMvFbVqYBztgVyZeevcoSfQWfLOWyPk1CP9ulWnBJ12fTIncklE2n5xVXrm
-	 PimaLlLFF+Q8DOns7HNhr47djlY1/kaig4ZD89q/SwUiiezCqkZFuk4hinsKcFxYPAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419428;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=bVMzKu5my7RCe+JTJkRmBiB6NDwzFStm7XpYiypjxA8=;
+	b=nlG02WqtaAAfzUlYy8Dvx26CQT+9WiM63Pu9yu/zbd6A+z87JkRIvFEZ0rgX1nCpND16
+	 w7L1bKfypDTX0S6aKxsDqe1mxK+SkkL5G8JWoBV+n7MIh2lG9cXKU3foAeaSXhkTeoDNC
+	 8oi+8+KjSeSsNl54drwqCC+dl3uAePsTf1qoNcLuL3OIw/5iugr9eIWLhgCJjkDnDa/eT
+	 N+gx7UF0svk4C4+143yugXIz8oni0RaRRxZR0ygt3HzC4pc16ytzL/VZA83TqtZubEbCe
+	 ZQrmhm9/ybxDT5vJ+uj0HDFj1ErXWwuPtHF15qBfCyE475NSoDN8uxFzQp3J+6z/AQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gkIuqRJa;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hL5T7PYb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31742606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31742606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CFE606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gkIuqRJa
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b5d8de9619so1105002b3a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:23:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796419420; x=1797024220; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C1ADS5RJ2XwY4fXkqABtU7yGA7N55bdWsAKV1yHiwqk=;
-        b=gkIuqRJaQLCnW9T9uvZVRz5s1O4SEPWKOHtOjyuw+NnOkUtxv3TASguZtfl1sxMfDF
-         G/wsy9riuKzls5y10V5Typ1k0i0DT8y2Ps/g0sZV+WMt97kedCBVN/d/LjTp/K2d5rG5
-         ivYB11SlaDwUSuKaS27kYG/1dVwG5ySnmRrKIlVIjCAiF3wuHbfhVUMx6mKAwjxV6885
-         aASVXkbF7QdEOYbMHlL9yz8etsO7EP5tSETcYf+Eq22B1RxjjbpfUxXvFKejVjOMMnJd
-         L8smXQoEcsUa3xyebVqw45EZ/5RaA87qVUMXlHqUvPTNZxRn+8QsGnIlibV4GQ8bMDr0
-         GbQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796419420; x=1797024220;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C1ADS5RJ2XwY4fXkqABtU7yGA7N55bdWsAKV1yHiwqk=;
-        b=T7zAzE8gwsCSaBEwUqLThmH3F/pM7cV4M+xs2bMzdN8wx9M523T0wP+HIZSLmze9U/
-         xg7zddHJGfkMBjC5BBIqf7v9Zfp8Q4Ijs2oyvKGDQ+Aulpt8zI6BBEd99yUJks/RzY9l
-         QE7b1EoN/bvNGWx47LBDwwARAXXUKz2H7uR4mKUc1I5kDwPP1p1TNK5P0+78vr7L4o9H
-         NXeoeTbGT09nR4z8vyQ6TyqnTH73s1OwTHFUxdBdsA7mSSpggFNkJN4BCT1HLKcQSRmv
-         MJP5YT4wgPvQ3Sg1arYdrPcDvMnRQPzDVtCMHiXxU2bdoEOTcy6jQXuu+thNO82GxkSv
-         iXNA==
-X-Gm-Message-State: APuU4Z9QmT65pRPnQZ+p1fqWnjQ0uYeSUFp03hgGgIN5mgqGcvFuCHex
-	PCs9q/UuDkO//871uxYJIrq6Y9uXhWIptdfjdo/H5zDmJAZiHrddmCX1tN9LWYjus+AzSEqAm/M
-	j2ipw+Q==
-X-Received: from pfuj2.prod.google.com ([2002:a05:6a00:1302:b0:89e:d261:98c6])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:9a4:b0:8b1:af8c:73f4
- with SMTP id d2e1a72fcca58-8de2c860163mr2956618b3a.16.1796419420144; Fri, 04
- Dec 2026 13:23:40 -0800 (PST)
-Date: Fri, 4 Dec 2026 13:23:39 -0800
-In-Reply-To: <axK3uIq17KpkKyQU@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hL5T7PYb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251CD1F00936;
+	Fri,  4 Dec 2026 21:23:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796419428;
+	bh=bVMzKu5my7RCe+JTJkRmBiB6NDwzFStm7XpYiypjxA8=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=hL5T7PYb9sxTo7b9qlLO3sVVrnboiSNThhLkbzwN1YldNTw/Pw25S6pBpsnu5WtF+
+	 Kdnx6gq8vkDmeoZOPo1peqBFYwgZ06RVPwn8rq2SDMk1pO9JF00nIUaR/XwWzq6cBi
+	 y07qamxKhs9e5VLIl4lVfbPyP/Uh9YBKArx2AJQJh2Md1BrbBJYJRaWPMJhHQa/Ewz
+	 tu7Zhwvpi1jgRhi/kvHP9T81Z6A4M0HvSdLdhPLIyCnN4WlFhmhv/tJt+yIzlzKDV3
+	 mgc69Z4S81yhgR5iMl5rvg4DCuTPJoP5YPvNv+y9+q92sKV0PjVUcd6IEG6BehiHb6
+	 8XQEWJqB8Fs3w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CC023808236;
+	Fri,  4 Dec 2026 21:23:48 +0000 (UTC)
+Subject: Re: [GIT PULL] arm64 fixes for 7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <axMgXHk4Y71nBPvm@arm.com>
+References: <axMgXHk4Y71nBPvm@arm.com>
+X-PR-Tracked-List-Id: <linux-arm-kernel.lists.infradead.org>
+X-PR-Tracked-Message-Id: <axMgXHk4Y71nBPvm@arm.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux tags/arm64-fixes
+X-PR-Tracked-Commit-Id: caf9636865a8d7ca367d119d68459fc20d627077
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 4df3737acb8f5e3a8728d9669edfa0f738f7c05c
+Message-Id: <179641942678.1896328.5549884801401216027.pr-tracker-bot@kernel.org>
+Date: Fri, 04 Dec 2026 21:23:46 +0000
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,20 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <axK3uIq17KpkKyQU@sirena.org.uk>
-Message-ID: <axMvW7Ag-AMwMNYN@seanjc-mac.roam.internal>
-Subject: Re: Missing signoff in the kvm-x86 tree
-From: Sean Christopherson <seanjc@google.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
 
-On Fri, Dec 04, 2026, Mark Brown wrote:
-> Commit
-> 
->   f2579e5bc64c8 ("KVM: selftests: Make the x86 SSE register helpers volatile")
-> 
-> is missing a Signed-off-by from its committer
+The pull request you sent on Fri, 4 Dec 2026 20:19:40 +0000:
 
-Fixed, no idea what went wrong in my workflow.
+> git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux tags/arm64-fixes
+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/4df3737acb8f5e3a8728d9669edfa0f738f7c05c
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
