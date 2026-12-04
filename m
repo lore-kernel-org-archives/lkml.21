@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410259;
-	b=4ic7OzYWUU7sh5AqkelRfKiS1RUEeV0okt6tLY8YBW2BGLd6c6aTrm/4ebJz5bdC7nzw
-	 W67kO1qPUQb6d0K+HuT+EeVDoXP+8umZ6X+jPCliDeSpVjlRN7Np3y2GhGEHl9ji/Seuk
-	 gPxHA+TNDGEuwqmRB5naXPu+x/gOVyissgYC5pM5vBY132huoJRf+itwErSiNwmE7F/bf
-	 IHHv8eR8ewmPDK+8HXzsrc0BbIMYSzHw0WaR2biZ8lZw65di1U7kO00O8WbqxvcgxSGYA
-	 hTt12PM74Gp2pjsQA6gOAtWd/sZKnTxXggJxygHbT0ePR613ZlnMNQEgqB3MWiOilEA==
+	t=1796410263;
+	b=Voabjqffb4Fag64eoT2IKyVaYGQX/jx6KEJspHAqatZjtTDc6EJ1r3Xq9TArMxQ5/q2G
+	 6ZEjgs2JxEmLNp8SawIhh4ydKObW+TbHGX292ivU7lGEaNG69UJFKGfXXwKnXwBsgEqEV
+	 lTwokfCzOhH0JXZ/Zycx51DipEaFyOohDFhuRdkT7SPwnIwrazexh6JhEh7ATzVSrDkky
+	 CKVfrwS+4/7EskDQ/GBopyc+sGgITXdQwpwcNRMRzoYrSUxnslrX+UIfacW5nPfGTY+wp
+	 vpFtBUA7K2erBAo6dkvdzei0V2/LchK7YWr/FdU9uQ6cnbHwhsPCuJLo+av+UgXMlQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
-	b=UFgWKFdk8nMp0Oi8x9x3hmms9SeEZ/EVYYfhoUhz6Ts9lpptTcjxSXC4Rs+3W5yK2EQU
-	 6M2N6R/llcKB2Vo4Zje3jmzsDF9D8VF6iLUYmskKj652DPoBZqIVHWcqAbcgeGtDrNtbW
-	 RV4IGkxDPQNHSRsI5EAXTFgCv7eAFJeMNa0wir38ZpuXSFSb8ESjwFqm9+KUCluFjYRVA
-	 XdWd6m0TDgJAiUt0uCWVG2UaGvfeqItIK9Xi2hKOJlV6i6s71/Y2mk/A3IM6bZ/vG+OBd
-	 ano6aY5PTiIsdp/C6cD9TlkfEXQg9sTvrBS3blpnd74d8uYqQUxR/qJzDhF8X/GOwMw==
+	bh=Ao7+B4MyxdEzowbTo4+hCIpn7A03WMARYM2Oj5b7mMU=;
+	b=dLKb+1lVkeM7ca3AzeTEUYNA/LjbBDwakfY0JVljQm3YRomZkQeN2lDqt0h6fl4eRUIM
+	 k01KCblA0dTpApKq3ekx4GRQXCYxfIKKDj/dUgaENEP4gDte38UTbvJ7Y4PBDKW7EsDJI
+	 Yjae8QVBkHQW5Ony37PDqY40tm9SganI/x4gMWgDlWbFtcKZ9GYxn96trPnfAba3DCCu1
+	 H0hm425FN/KFNb0I2Xtz6mo06FJ7Thu1yhmLYe8Zf0YzCfffhItQwXX/Bplqs5xh+JckU
+	 cTLSowWs9B0lLcuVDFaPf87PdthCXI8dQsLSTy97V8hwt3chyWzjCkxCOuXJEPtNy1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q19YsFwe;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNWoc9WY;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22474606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22474606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFF2606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFF2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q19YsFwe
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so1817837eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:50:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNWoc9WY
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1018542f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:51:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410258; x=1797015058; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410261; x=1797015061; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
-        b=Q19YsFwei6/ko6siFnY5u7LG8B8bx1y4J4DtAh+YqHjn0RMZzvBJypj0BP8IOchkQa
-         /k2jw8U618jgMS327rYbpZ9JbWNNkEY4sm5ve2muv/jFwbuf/Op7Dmhua+oj3OXjGUWL
-         BVg8SMuiT94zbSMdeg3LStsw4cz9wogyUgWxWpcQrFCP2B4Zzg+7AiMgihxAO1CWdO7R
-         cNX8Eo2ZL763hzQmKaN0+Hw2wTpLSnQelqkMXPJcWeNrXypnwccW4bMc6CcmdYY/7BfC
-         YQZor4MBFNRDRNon5LibYvoCkqka9jFbBeFZXtYsXQVtx5sWjSBwy3Cha0Zzazgq33og
-         AEJQ==
+        bh=Ao7+B4MyxdEzowbTo4+hCIpn7A03WMARYM2Oj5b7mMU=;
+        b=YNWoc9WYNkJZBjSbdWjhFxBIlpQj5SCq5pmv83c1w2LWEOGugoqJT/MZ+X8P2Tue8Y
+         /UVczUcMDfJ4xgbwLr2kJRX1ZBGC4DwbOSkwX8nOrFdjderiu9ELXVI2vD1vc5V3mqX8
+         PrUkWfCM+/tA1xCbxVXCCVpwS77nHsYOugaVouPYa/KPeWu91BW87x3ipDghQb17AToG
+         PgWOGhnYO0Zy8ba2gVlpp+s9B81C7+S6L5OcuO3zZq0mXJEzzUjHDazBeGkTX1lIhhA/
+         UwRoqMAMnRhJQLffRBshWrLLyNyMf3aDfSUBiXVm+qgufofKtDBeqVsdh/l9xws7uNqY
+         gJug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410258; x=1797015058;
+        d=1e100.net; s=20260707; t=1796410261; x=1797015061;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZXhjr0LQhmbS8C57jvn9nST5Y85ZMjv8jG1ocXT2M/Y=;
-        b=QPQfP9HTLZRCdKLLVoxT3ixwfljI+mgltAeovICkjRP7R0RpGmRe/CcGFp9d1cMh2w
-         +AejpbPlNFVrG14EaNcS5RnWX/8MwUop03eVQeUzmkjWa1oJzRaTT9JQ5n1d1dcrADOE
-         3UwSvl+Z6ysOsY/ncJgOqwnJi+4hoTMnFH4QHIj3fWF+gMt/rOmwlZMY6J0xPTVjneA8
-         97WNofMrLZcRRcnZhOXCgsftAmQ+vmWlindt2Mq5InhP61ir/b3xV1C2rvikZwkeXi26
-         ooOeuzUuNnrAOFBRvDzg9DE5opigOepUugaVg25YoiN/vN6fqc1gx6tgi/OoiadLP1wo
-         pNoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLwtAw3rtjsFCRlodwHmwqtAw0Dh6RPuNboSx6AqZajAE25z1AfIp1mKkGER3xbSTJeAZV3JgniaNJADI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAxp30bCSCddIQZ6cf00aBuhFFUOnh/udMR104VJ50y46aN8x7
-	kv69Dy5J9yY3WTZkHhK1w+Bnj/dKh0sxTjvTddzWYdHALGHGL0T4QsnP
-X-Gm-Gg: AZFdTZceczyfN6I6zUBXJueBoFGm7Z+fP2D0hYEZWaXH6uz8eIc4nAUjfjIKgJF/UN0
-	LAWoOlgJBtAm8eF9qqITIHJJGomNKaUYUKUg5cKBFzh9AXQwnZ99xiAuspQ0c4/+QTMmAhaLf1N
-	CgQZNm24dA6i3VkDI1MZSvJ33ZQmTVbA/rbqt221YiYR2but2il2saOnb6zUlk8rLGdytBA5pw8
-	vkWB4Womy2s/okmBCZUMpi08sC9W+wbyKJUn+4u8qtbdgVuyjHfhI6Y41aAxEXRFsNNEsN0NO0S
-	azuu8L3V36etbrXixchI/n+Cd4xNA3MjDtEyNPD3oXv6LBBxsvQXhN63PAyGZpr6taNrvq4bVcq
-	wKoGok1wTcGL2TJhuQsImHrbHKvmNb5TLsNn+FL5kZ0VD2S4IIwqHzaRAq7792g1EsIxqvE5i2t
-	ApmSJ4OjZRMJJkV5+PSjYMQhS3XgRzuvlJHA0EXPiEn86iKW+8Ie1azEjx+Han1hh6p9Rq9E79O
-	9xwchVdslLVERRJo2THWcST1rkG8aMqfgqpVk543hFk+0S7bGlJSTXdWjMBSk9wGSQJy/h/8vgl
-	Mf/R3A2ba8oGI/686wAO4qIAbmbEGhKas9oS4IjlNqyiirv1NRhTd9atD20hPdJIuKk=
-X-Received: by 2002:a05:7301:3f0a:b0:387:4f69:3c1a with SMTP id 5a478bee46e88-38752018ef9mr3669963eec.1.1796410258280;
-        Fri, 04 Dec 2026 10:50:58 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10328311eec.5.2026.12.04.10.50.57
+        bh=Ao7+B4MyxdEzowbTo4+hCIpn7A03WMARYM2Oj5b7mMU=;
+        b=nw7/fizH8dZzsnLNBxv/0PqfM5C8yTHtHmGwmaFNFjNn8LfYN/WpefJo660f3iRKKv
+         hlMqq9CJY118kIb/vu+EA+6jr6tRAVM7+zf8eMzWpIWdUpnuS6ovW1U1ICOsSCiLpNXU
+         CyPUDulf/L9w5sxpRN/Mj60dCSLmpHvKnN6B+4TTXQ099s8JIUqeu+hQ1BereZYTjqrP
+         +e6X+5fZEdss7rr2jiulW07VuJEl5zcN3jypRWXz9bdRqcqbs2vok/SAv5yeMOQHo4VQ
+         ZJ6tdi1oye3x75MleCqKPTFJDnqIyRJfvETr1bRqDWYgwW845JUtG+EgOeRqpScxUbXx
+         +iJg==
+X-Forwarded-Encrypted: i=1; AL+hErFz1YCPPGxV1C2jng1YQ5MvbA8uV7U2V1+ntdNSMNURXXpui6mr4FW6ILkGVNE33dzSF7FydDPQc7nuAZg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFfBrX6V3WJSgvP0nVbbxmXKlM2l6BiLFCpZ8+BksOZVUcOb9E
+	2JBP5P/1b+Dq0NTsMK0EwiVUFIEMjOY45NZihNWVoG6CmvrD7dzt3gpvBgnZQQ==
+X-Gm-Gg: AZFdTZfY3AyQIm8NwqMoJDPT4IxpkiCiPoFdm4rEcMps56RUfesY9MIMJMug5QgD+66
+	FOG6cRXv5bwS6/xQxlH9X5z3aCyspoEajp4KF9wGk9cvrctT97dYUa+i+jkkHV3gAS/d0/3XlXp
+	r4/xwrsmE4V9UhMvHmcMZb8e9BjAzOk/qhCMfn50VW+qeyO29Z5aRpLHIbau6EUBSVOJwLEXKOL
+	TrQGG6g5CNqwY9ctqMPnkWgC35GRwwWls4SU89DSPOakDCr1+pe+ySWxUez6oEmXSFtDnHfOI56
+	OTYweh1v7GQU/foha3mlSV7AvOxhOoPe4Ts/ZfYWi4QilHD21JfRm0W25kqRs0Uw7hEcFCHpLY+
+	d7qtd6r9w/ttikCfDBuJ5toiDouA1Dvbsp2lwdxhMr/6Y5iuGMVFGad8EsxQOG6eyI8AlvMEOAG
+	juy/upwKUalRrlqZSVBooPRUl6WGKSqVl4pI7X3vxPHRfz72GvpVgJxTvFKj6OtllLt7hK+8Sfo
+	n02dxDWQEhMFNPw1zsAs0w4PtLkXb9geab8qg4E/RGNuUr2mq8pdi+0VCFYFJqFHd+lgHOcdFkg
+	lLgBQQL4RQa6LvABmh84zf3KnhVcGpcvAmEHRQSihYVoiLClXm1tuySM7WHsSx8qALpWh5rIGZg
+	nPWsLKGe9fItDwQ==
+X-Received: by 2002:a05:6000:4616:b0:4bc:bd14:2fb6 with SMTP id ffacd0b85a97d-4d1e9b1f33bmr5490062f8f.21.1796410260859;
+        Fri, 04 Dec 2026 10:51:00 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm7109497f8f.59.2026.12.04.10.50.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:50:57 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Sean Young <sean@mess.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
-	linux-media@vger.kernel.org,
+        Fri, 04 Dec 2026 10:50:59 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	David Carlier <devnexen@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] media: imon: Always take ictx->lock when changing the IR protocol
-Date: Fri,  4 Dec 2026 10:50:55 -0800
-Message-Id: <20261204185055.1687759-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+Subject: [PATCH] tracing: Do not cache the event across trace_pipe splice calls
+Date: Fri,  4 Dec 2026 18:50:56 +0000
+Message-ID: <20261204185056.207092-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,115 +101,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-imon_ir_change_protocol() is called from rc_register_device() during
-probe, with ictx->lock held by imon_init_intf0(), and from
-store_protocols() without it. It tells the two apart with
-mutex_trylock(): if the lock is already taken, it assumes that its
-caller holds it. But another task may hold it instead, for example
-lcd_write() while send_packet() waits up to 10 seconds for a packet to
-complete. The protocol change then runs send_packet() without the lock.
-On devices that send with control URBs it refills ictx->tx_urb while
-that URB is in flight, pointing its setup packet at a new control
-request, and frees the request when usb_submit_urb() fails with -EBUSY,
-while the host controller may still use it. The lockdep_assert_held()
-added to send_packet() by commit 7019553ab850 ("media: imon: grab lock
-earlier in imon_ir_change_protocol()") reports this case, but nothing
-prevents it.
+tracing_fill_pipe_page() leaves iter->ent set when an event does not
+fit, and the next splice prints it without looking it up again. The
+reader page it points into can be freed in between, for instance by a
+write to buffer_subbuf_size_kb.
 
-The trylock cannot simply become mutex_lock(). While probe holds
-ictx->lock, rc_register_device() can open the new device, which takes
-rdev->lock, and store_protocols() holds rdev->lock when it calls
-imon_ir_change_protocol().
+Look the event up on every call under the reader locks and clear
+iter->ent before dropping them.
 
-Drop ictx->lock around rc_register_device() in imon_init_rdev(), so that
-neither caller holds it, and take it unconditionally in
-imon_ir_change_protocol(). The lock order is then always rdev->lock
-before ictx->lock. imon_init_rdev() takes the lock again before it
-returns, so the rest of the probe is unchanged.
-
-The unlocked call was found by a static check that turns the locking
-rule in a function's comment into a Clang context-analysis requirement
-on its callers.
-
-Fixes: 23ef710e1a6c ("[media] imon: add conditional locking in change_protocol")
+Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
 Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Signed-off-by: David Carlier <devnexen@gmail.com>
 ---
+ kernel/trace/trace.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested; I do not have this hardware, and I
-    have not observed the race myself.
-
- drivers/media/rc/imon.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/media/rc/imon.c b/drivers/media/rc/imon.c
-index 56958576a13f..f1f0bd336f21 100644
---- a/drivers/media/rc/imon.c
-+++ b/drivers/media/rc/imon.c
-@@ -1102,20 +1102,21 @@ static void imon_touch_display_timeout(struct timer_list *t)
-  * This function gets called two different ways, one way is from
-  * rc_register_device, for initial protocol selection/setup, and the other is
-  * via a userspace-initiated protocol change request, either by direct sysfs
-- * prodding or by something like ir-keytable. In the rc_register_device case,
-- * the imon context lock is already held, but when initiated from userspace,
-- * it is not, so we must acquire it prior to calling send_packet, which
-- * requires that the lock is held.
-+ * prodding or by something like ir-keytable. In neither case is the imon
-+ * context lock held (imon_init_rdev() drops it around rc_register_device),
-+ * so we must acquire it prior to calling send_packet, which requires that
-+ * the lock is held.
-  */
- static int imon_ir_change_protocol(struct rc_dev *rc, u64 *rc_proto)
- {
- 	int retval;
- 	struct imon_context *ictx = rc->priv;
- 	struct device *dev = ictx->dev;
--	const bool unlock = mutex_trylock(&ictx->lock);
- 	unsigned char ir_proto_packet[] = {
- 		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x86 };
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 181b565786a9..a399707b62c7 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -5626,14 +5626,20 @@ static ssize_t tracing_splice_read_pipe(struct file *filp,
+ 	if (ret <= 0)
+ 		goto out_err;
  
-+	mutex_lock(&ictx->lock);
+-	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
++	trace_event_read_lock();
++	trace_access_lock(iter->cpu_file);
 +
- 	if (*rc_proto && !(*rc_proto & rc->allowed_protocols))
- 		dev_warn(dev, "Looks like you're trying to use an IR protocol this device does not support\n");
- 
-@@ -1147,8 +1148,7 @@ static int imon_ir_change_protocol(struct rc_dev *rc, u64 *rc_proto)
- 	ictx->pad_mouse = false;
- 
- out:
--	if (unlock)
--		mutex_unlock(&ictx->lock);
-+	mutex_unlock(&ictx->lock);
- 
- 	return retval;
- }
-@@ -1999,7 +1999,15 @@ static struct rc_dev *imon_init_rdev(struct imon_context *ictx)
- 	else
- 		rdev->map_name = RC_MAP_IMON_PAD;
- 
 +	/*
-+	 * rc_register_device() calls imon_ir_change_protocol(), which takes
-+	 * ictx->lock, and may open the device, which takes rdev->lock. Since
-+	 * store_protocols() calls imon_ir_change_protocol() with rdev->lock
-+	 * held, ictx->lock must not be held here.
++	 * An event that did not fit in the previous call was not consumed
++	 * so we look it up again in case the buffer changed in the meantime.
 +	 */
-+	mutex_unlock(&ictx->lock);
- 	ret = rc_register_device(rdev);
-+	mutex_lock(&ictx->lock);
- 	if (ret < 0) {
- 		dev_err(ictx->dev, "remote input dev register failed\n");
- 		goto out;
++	if (!trace_find_next_entry_inc(iter)) {
++		trace_access_unlock(iter->cpu_file);
++		trace_event_read_unlock();
+ 		ret = -EFAULT;
+ 		goto out_err;
+ 	}
+ 
+-	trace_event_read_lock();
+-	trace_access_lock(iter->cpu_file);
+-
+ 	/* Fill as many pages as possible. */
+ 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
+ 		spd.pages[i] = alloc_page(GFP_KERNEL);
+@@ -5657,6 +5663,8 @@ static ssize_t tracing_splice_read_pipe(struct file *filp,
+ 		trace_seq_init(&iter->seq);
+ 	}
+ 
++	/* Do not keep a pointer into the ring buffer */
++	iter->ent = NULL;
+ 	trace_access_unlock(iter->cpu_file);
+ 	trace_event_read_unlock();
+ 	mutex_unlock(&iter->mutex);
 -- 
-2.25.1
+2.55.0
 
