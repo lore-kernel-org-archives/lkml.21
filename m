@@ -1,76 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390230;
-	b=GBqndzFJJINSUGN/diHp0XrXB8njsfGjGUZfw1pR6Z0m6BvnuThyyLPq8gJLX0iT4Vnx
-	 pIodH5xtuSj0pwat/tov1LvWaGBdZ9xwzT2ROUdw7Vviy4HXrP4M9IL3Pa2hLH80Eg+xW
-	 V/xBfOhwivnxd/75SA4ZViwG6AVw0IkCQHRnoEVhyr5kMua+m4HlEhuF2IxcXHu8Z2A2L
-	 9IR/F+BVLcbiFxpiiOShDEZQaQ7oXoZqwh9yph9M2B3MxjpZg2vH0s0o+A2XKNDdTbBWY
-	 dQTVRTwvyx5KiZU8g0yYPMHH/hVqXlRCjaaa1o93o+d+5IlWh2gh2queeloORi6VCUA==
+	t=1796390307;
+	b=f2w/SxNBzrhTWDyOxJEP28LGOWJwxQXM97spvVwtOHfWv6yDHxsJAIfMDqfDW0F/GaoV
+	 ZEpF1QOb62NdQ00EbT8p8VZwrlxvlBecSeEp9T2/O/7NcKyz33rk9cnH6/KwJZwxk+VsS
+	 lt5VLY7MR42EFboE+GxIKtngfnvGgaRkvpF0VfsRDoMjVyfcoru5dKZUQdY6dACiGqKUi
+	 pcafPWdJfNFQnte29KCMPsixuRz65i6SikYDhZyGdmtLrJ6HVyhY+k2Ou3aJwznSKAchY
+	 cDO3cqmFZ2T/cieCYm6ysplHCECYyLWW47SmvQAqQ537CmKKdfs7zE6mEBJv4AxueXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390230;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=tzbtQHWdSgp8LA3U6zFxnEn0TpQ7QUGuSvjIEaW+5X8=;
-	b=BPnhmI7FOTvrz6v9hMJvb3prTCcZ+ROo8g9enoef6tLtJemex0ZOMh1b5209dRjCIDgU
-	 cQ9WPBgQUr4/laHnkpsfHIB2GMyBHWhL2P8Xum1Vlv5ei4oVE3W+DPL8CruwA39+tBAdH
-	 xzTqwNyIuO/3/9A/Z5gj6SxpeMT7R9DyBz/lFDd2M+ouSURTSDZdX9PsGL6ZMeOQoioSJ
-	 a70ZWfzOaB1hRYqkUCc4poorchBnuvEQY/tFoimrVv863zCFHxpSFD0gkD4nkgT5hqW06
-	 jvGO9tktAFQZw84FVU9SBuRB3R7CDMhXwGoxA2nSsCCds9jDS6gaMzvx16kVet/TyGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=IsF9YTW/IfcM5whniqi2iMtNSXfOSy6xzHZOBf5NP1D9tW1E2dyU/XDVT+8KPd9jpc2D
+	 4NwP49NeXxQtfhCYJDdXuwqqObp7o0Q0g+Q+aVKsW4q3/pHZt88QARv6xpw8LHiLKlcXL
+	 S5aD0pHZrvnv74yYAKD6JYoL1nz+nR/mkiSL+pRGpsLi/ej6Pjmp3mTzp4EhVWLZGeiKH
+	 vvkhz8SaNdMkHZNbjwGDp1bVtvoKqbJ3Oo4O2RP7E3i5RqyhHNwXRfOpn5tPjMa/mWMCl
+	 BltZxA1uH4F5BlhIG0w3eGybtYpSdT0VbD3RZYyCsMLEvNN+iWv1IGLsrzQaFh5nREQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pixelcluster.dev;
-	spf=pass smtp.mailfrom=pixelcluster.dev;
-	dkim=pass header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=uLLUjATd;
-	arc=none smtp.remote-ip=51.210.91.30
-Received: from smtpout1.mo538.mail-out.ovh.net (smtpout1.mo538.mail-out.ovh.net [51.210.91.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD48606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FD48606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pixelcluster.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pixelcluster.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FC4606A339
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FC4606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=uLLUjATd
-Received: from director1.derp.mail-out.ovh.net (director1.derp.mail-out.ovh.net [79.137.60.221])
-	by mo538.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsTm4y0Pz61p7;
-	Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
-Received: from director1.derp.mail-out.ovh.net (director1.derp.mail-out.ovh.net. [127.0.0.1])
-        by director1.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
-Received: from mta6.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.164.72])
-	by director1.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsTm3bqRz6Ly1;
-	Fri,  4 Dec 2026 13:17:00 +0000 (UTC)
-Received: from pixelcluster.dev (unknown [10.1.6.0])
-	(Authenticated sender: nat@pixelcluster.dev)
-	by mta6.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id 625678E177E;
-	Fri,  4 Dec 2026 13:16:59 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-112S006a8e6f40e-8d03-422b-b86a-44da128dbd7b,
-                    C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
-X-OVh-ClientIp:141.95.41.139
-From: Natalie Vock <nat@pixelcluster.dev>
-To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Matthew Brost <matthew.brost@intel.com>
-Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
- Arun Pravin <arunpravin.paneerselvam@amd.com>,
- Matthew Auld <matthew.auld@intel.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject:
- Re: [PATCH v6 03/35] drm/ttm: Record sub-optimal page order allocations in
- ttm_tt
-Date: Fri, 04 Dec 2026 14:16:58 +0100
-Message-ID: <sMHf2OrwT5utLgEBBWQc5Q@pixelcluster.dev>
-In-Reply-To: <20261203202352.4153159-4-matthew.brost@intel.com>
-References:
- <20261203202352.4153159-1-matthew.brost@intel.com>
- <20261203202352.4153159-4-matthew.brost@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386ab9ab619so1491857eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=MnPHgjzofKVvp9SNhVd3DwD6XRHHOqq8htwEEf3Lbljqw5/zCRM7A7bf/e1aYAFtLs
+         U3ILGvc6INhq6ptgOhp8j+aXUazaxOj+H/jNl9ztjXKKHVRmV6zQne3ppg4EtT/cS1i0
+         tlO6hYBhJ2HKTdSFpe0WLqDESJ6hdaNSNiBVyAfafAT0gzuL55tzyvzwTB9hWyyUz7fb
+         HhjWoYBL/rySFEWkeBNVgdEgOdLiP3lsXmk2fZk1jvnfADZjqx0wCh8faxdS0yrOpTwD
+         jPqJ1rOIJTw5dzcwuRk+qVwT9kpGnQxf5z2JO7uR7v+CYLQn3qgrhD05jUkcVSTU9M5t
+         SEpA==
+X-Forwarded-Encrypted: i=1; AL+hErGOY+6Uk1o2cpw93G3r1KYVBv/0UZnATjzDO5VGsDXDqe1ul9Gejo2r/zmmGZ609JLOhZBxLkHwqoLBHuc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR8SqMlns+HaUl/+V8IqsgAS2GDKjPhDXuHuFoKxvWWedq9+0+
+	CgzfHDtzhDAxSHGkZfHGPYK6LA4Tw7t1OPM4ephySsyXY9qK6Yvruf0=
+X-Gm-Gg: AZFdTZcLRdIuIKjtPq7S50uHZdR6Q71x+S0UQN9qfHN+gA/GKT6hYgfI0qlorK1GvX8
+	ljPbFOLT7KAjQcUckXawKpBlnuscyEbVqZ1qmngZqtRXAKZHaopOUpidbopUuEH9IgcqV27ZWBB
+	BLxH1feHbkFeGvyQ6dutaAgI+I47OVkpjKlQ+aOK7CDGdGMM+7B6rLc0s1QVtotF6Mo4dRaV0zu
+	vlJTP/Hv2NyHuUxYYWXFMEDcI9BSfcbn2TiIWC7ffG62nzvsFCW9boWJqBoidkyQzx37lOzrygV
+	30eBYqZud1O1m0TsYJjn3gwYlaM2mE8mV8VUmDX9XDa8d8l5Zrj6jBEqHiupuRKNP4X8Tz3nUmo
+	QMhzQrotnV12UC9+IjnYq2hc6vqMcVZRER8LIw3xbUTKrqySYbIHYY/sq+8ys7GwBtuo7R5Xw6R
+	Mayis59hkrxTiOGAru0GgLPP8ZkUVC41EUHhqZ22+bkAxm1lq7/jEGDiIa9Dfex7eL3c3XMTovE
+	r+E5eT9Ra9WL4iqBnGu5zE5xumRZ5aOp0HeYd0cQQyHH1HCbJQX4AcNgdJb5YOgrePPxk5IcSLo
+	S6FmIg27RO7k6aFNHtbLajX3BHVQT0AofMdEt0sVDz1QS3AuVzbgnyZW57spTQ==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,165 +145,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-x-ovh-tracer-id: 13640277372568953148
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTETSJhkvPh3bnEfCmYQnBVDpdqHuLuYhNvn4Or+h/E1kg8Cw7JbmS+2s7CFogAWAIPqKFx+qQAsxKO4sOXz/zbbGPp59DVCKHPKJWh56UzEkErRA2eaiQycZ5R4wV577IVvkh9vj+zifTALsfWSWLiyUkDph1z6+hdVqHyyTGxwrChXMTn4at2QI7pk2rIWm7RTYkE26ujGVX/47H/tPIxAHHuvGJ0g16BzBfnS5TCCAGZVxb78cF9dAPl06dajRlLMZ+6useSck5CgrGtFqoNQrRq4GLOqe+VWifnO7jUzMPtnKxEiQ7/khkJh3Kv424rGJGZxFbeFbi4K5fKA5peTUUE5+ME8KfBU/9wh4L9tMrJGKxPexmmUEV66nT1yuihSU7M6n8NC22894oIui29wkCDZklwuL5AY4dtOYXeWwLbQKXJYGZ6MJeMQIHsQgpiDE4OIoE578BVBJWV9qWaHCCgguD0o9KfLpYf/vsu3N7XgAM+wZwxgIepq8BKE9QkjRm5ufPZf7vuZu6mcMp88MSDTItp3P8w1ntlr0eVmcVmnQZku1wTK3RetPfEw58H70J7krFFrgMwczL7Yk2EWWoKYVEEUnurQte0PUqIMnbX7r6oXKH3xB/T+birsKZPLLJtESJtaay7tLNgnGqRdhP+iTDERn3pEth9kbU1iqQ
-DKIM-Signature: a=rsa-sha256; bh=tzbtQHWdSgp8LA3U6zFxnEn0TpQ7QUGuSvjIEaW+5X8=;
- c=relaxed/relaxed; d=pixelcluster.dev; h=From; s=ovhmo-selector-1;
- t=1796390220; v=1;
- b=uLLUjATdmE2EYolqlXN8BzUKzX3CdDNFHop02uVJHdtbnACvlOpZ9zi1gcP8r8YYX9nH/Tw3
- d4TBnYA2o9eGQ/Z6iCxuU3WM6B42jdnUTU0DU8DVRZfcAx3vCDhOXX5qEXqiGO6h8SrDJrIkSzt
- 5WRPkGXjVOtX3OA5rtEL1ZW+9V3wqbzyc3otwvU8Z2degwtPl2e79fLPVJZ/h/jQgyd25O0EAAj
- jNdyyWmPpt3yXZjfWgDARn0iSrvb5jsAR2+4ayguz0fdaBKJUBPPwlTV2Pviwv1BP/WpwneIfI3
- fwFQtGDFbAdvllnOyjBOHviowQABAO0EvJqblRTlOtrMw==
+Content-Transfer-Encoding: 8bit
 
-On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
-> When __ttm_pool_alloc() fails to allocate a chunk at the device's
-> beneficial order and falls back to a smaller order, the object ends up
-> backed by a sub-optimal set of pages. Nothing currently records this, so
-> a driver has no way to know an object would benefit from being re-backed
-> with beneficial-order pages later.
->=20
-> Add TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED to struct ttm_tt page_flags,
-> cleared at the start of every fresh allocation (in both ttm_pool_alloc()
-> and ttm_pool_restore_and_alloc()). Set it in __ttm_pool_alloc() when an
-> allocation at exactly the beneficial order fails before dropping to a
-> lower order.
->=20
-> Drivers can use this hint to queue the buffer object for later
-> defragmentation.
->=20
-> Cc: Carlos Santa <carlos.santa@intel.com>
-> Cc: Ryan Neph <ryanneph@google.com>
-> Cc: Natalie Vock <nat@pixelcluster.dev>
-> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-> Cc: Matthew Auld <matthew.auld@intel.com>
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
-> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
-om>
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-> ---
->  drivers/gpu/drm/ttm/ttm_pool.c | 13 +++++++++++++
->  include/drm/ttm/ttm_tt.h       | 24 +++++++++++++++++++++++-
->  2 files changed, 36 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
-l.c
-> index c6fbcdba9bdb..e06bd3cf6855 100644
-> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> @@ -812,6 +812,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, st=
-ruct ttm_tt *tt,
->  			    struct ttm_pool_alloc_state *alloc,
->  			    struct ttm_pool_tt_restore *restore)
->  {
-> +	const unsigned int beneficial_order =3D ttm_pool_beneficial_order(pool);
->  	enum ttm_caching page_caching;
->  	gfp_t gfp_flags =3D GFP_USER;
->  	pgoff_t caching_divide;
-> @@ -862,6 +863,16 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, s=
-truct ttm_tt *tt,
->  		/* If that fails, lower the order if possible and retry. */
->  		if (!p) {
->  			if (order) {
-> +				/*
-> +				 * Failing to allocate at the device's beneficial
-> +				 * order means we are about to back this object
-> +				 * with a sub-optimal (smaller order) set of
-> +				 * pages. Record it so the driver can later try to
-> +				 * defragment the object back to beneficial order.
-> +				 */
-> +				if (beneficial_order && order =3D=3D beneficial_order)
-> +					tt->page_flags |=3D
-> +						TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
->  				--order;
->  				page_caching =3D tt->caching;
->  				allow_pools =3D true;
-> @@ -926,6 +937,7 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_=
-tt *tt,
->  	if (WARN_ON(ttm_tt_is_backed_up(tt)))
->  		return -EINVAL;
-> =20
-> +	tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
->  	ttm_pool_alloc_state_init(tt, &alloc);
-> =20
->  	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-> @@ -958,6 +970,7 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool,=
- struct ttm_tt *tt,
->  	if (!restore) {
->  		gfp_t gfp =3D GFP_KERNEL | __GFP_NOWARN;
-> =20
-> +		tt->page_flags &=3D ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
->  		ttm_pool_alloc_state_init(tt, &alloc);
->  		if (ctx->gfp_retry_mayfail)
->  			gfp |=3D __GFP_RETRY_MAYFAIL;
-> diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
-> index 406437ad674b..ce7533677d77 100644
-> --- a/include/drm/ttm/ttm_tt.h
-> +++ b/include/drm/ttm/ttm_tt.h
-> @@ -90,6 +90,14 @@ struct ttm_tt {
->  	 * TTM_TT_FLAG_BACKED_UP: TTM internal only. This is set if the
->  	 * struct ttm_tt has been (possibly partially) backed up.
->  	 *
-> +	 * TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED: Set by the TTM pool allocator
-> +	 * when at least one chunk that could have been allocated at the pool's
-> +	 * beneficial order had to fall back to a smaller order. This indicates
-> +	 * that a sub-optimal set of pages was chosen for this object, and can
-> +	 * be used by drivers to queue the buffer object for later
-> +	 * defragmentation. Drivers should access this via the
-> +	 * ttm_tt_is_beneficial_order_failed() helper.
-> +	 *
->  	 * TTM_TT_FLAG_PRIV_POPULATED: TTM internal only. DO NOT USE. This is
->  	 * set by TTM after ttm_tt_populate() has successfully returned, and is
->  	 * then unset when TTM calls ttm_tt_unpopulate().
-> @@ -101,8 +109,9 @@ struct ttm_tt {
->  #define TTM_TT_FLAG_EXTERNAL_MAPPABLE	BIT(3)
->  #define TTM_TT_FLAG_DECRYPTED		BIT(4)
->  #define TTM_TT_FLAG_BACKED_UP	        BIT(5)
-> +#define TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED	BIT(6)
-> =20
-> -#define TTM_TT_FLAG_PRIV_POPULATED	BIT(6)
-> +#define TTM_TT_FLAG_PRIV_POPULATED	BIT(7)
->  	uint32_t page_flags;
->  	/** @num_pages: Number of pages in the page array. */
->  	uint32_t num_pages;
-> @@ -179,6 +188,19 @@ static inline void ttm_tt_clear_backed_up(struct ttm=
-_tt *tt)
->  	tt->page_flags &=3D ~TTM_TT_FLAG_BACKED_UP;
->  }
-> =20
-> +/**
-> + * ttm_tt_is_beneficial_order_failed() - Whether the tt is backed at a
-> + * sub-optimal page order
-> + * @tt: The struct ttm_tt.
-> + *
-> + * Return: true if the pool allocator had to fall back below the pool's
-> + * beneficial order when backing this tt, false otherwise.
-> + */
-> +static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt=
- *tt)
-> +{
-> +	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-> +}
-> +
->  /**
->   * ttm_tt_create
->   *
->=20
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
+
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
+
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
 
 
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
 
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
+
+-- 
+2.55.0
 
