@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360421;
-	b=TdOWeeJqIDLVihDYYge99bGsP8273qCck+bxOngwrRYrjxIgGd7HenKo0FZfhfu1yg7R
-	 EWv4FQmEDu59lSD4Uw6nkyyPgx6Xhlt+4tBGbDH7Xs6pBMJFKGJXkSOmRUHZkBOEPU00r
-	 3OELvltxf+pn13CXFHev6/wubGo8A9k0FHslz73131PaujjcpRU2RjtD1Db6mT784+yWB
-	 TD7n6Y3C2daMNyMWSCiRhu945LC7NW1lW333DPoXM5idjMKFSqBFOKNZWfTytsHVvUIWQ
-	 tmP8Q6btByNSbh6PWT7sCHFVis3H3x89FPKJ9b41mcUxOfqZTYozyrzgwNcHLOwdbsQ==
+	t=1796360417;
+	b=KX7zdpUL/3iZVqwlI0v8EOTeaoBYCw3qAUhuhIpesD8Z/SIx6qomViAtBhnvy8JmvATN
+	 elqYcQYsijj296hNtmPYMXmneKuNopyOP4RfeANfHOt+VmpzZq/+Lsh1c0PLCoAsvoCI0
+	 g+QvzBe5RAUaxZpPk1bbCKo+GQtx/USCj3BdAv2cWOAkkVxcDb55+EvvDGFcpFbF+vlRI
+	 z8JF84xwgcrdS8tGN1R/saQoktj26F84JV/1yt3xMSfmEU+gSqGbBbyP1SY6l56jW/ZGB
+	 iF1C7/y8oaYbxN1WYln22BjD78LoEI1h0Y8QhS0ql2gNRae72nc+BOjdgDUKiJFoBFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360417;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Tjco7MciXZ7SZmaYTiqJl9WmolAV/xo3on4H6P9LVkA=;
-	b=eVR28LQ8qgXAPvPiPsVnUPx3eEqMQ11lifaT0PbwXmXrtiChwuBDR+bAuk3x1XOSfAku
-	 UcJaCUzfdQpwIrP9qb+98qaeq4jKLP9sLlmfUpPEwzThjuqf1hBzJZx0+nUGflWq+LSl8
-	 Bo6nYxSo4h8EXNNSG4edzGz+P/2t9WqhqNA/P9/3qRqxp9L31dG7ESIkqbRXH7OQcfD/d
-	 IcO3WZd25/G5Gv/fPAPGELacCrAxIcENdLzTf6Hs8tJ8+6inTJBkLc90ECEAqLHVzDxAz
-	 Eji+GJgvdoOxEqR1CeYGEumhFidVi5/ZIoaW26cwvLK27oh+BVdrc96GgTs8xTwLDtw==
+	bh=wmT9FCWVIvhiqOE1K6SGArmFgOPipbRwkdFx3JIPQ+U=;
+	b=a29FVB0vWpaaG/1rTJHMauxQiPg9Lwvg2cwE6LP3x7Dq3lhjTAkU+qIF1LZyz1D5+Xqv
+	 wgMhwUmCOmq4WMChe8K4KpTXpWNqcnyUyFM0Ein8CJ2nzBxVenCzSH8vC+KkaKNkyeWw/
+	 W6KXFoKnI2dg25+oURF5b0Y5rpet382gmouX5MwuYS1X5+PsK5jAa8w4R9gXF/g8eEFU9
+	 Esej+wplmQZoA1HSAzZzNZk9B4X7Sa18FHsDedguKm/ir0WUdl4x7MhzabAFaeMzsYnaR
+	 QfAMrgo+fTnanv4JRsnJLsH7+b2tdDMKi8dC+bApWeDsE154vnBxPN5J8Z3ip26cznA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1sODNCq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fQeEY/+v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE355606A6AF;
-	Fri,  4 Dec 2026 05:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CAA606A6A9;
+	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1sODNCq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A424F1F00937;
-	Fri,  4 Dec 2026 05:00:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQeEY/+v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3045C1F000C2;
+	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360421;
-	bh=Tjco7MciXZ7SZmaYTiqJl9WmolAV/xo3on4H6P9LVkA=;
+	s=k20260515; t=1796360417;
+	bh=wmT9FCWVIvhiqOE1K6SGArmFgOPipbRwkdFx3JIPQ+U=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=d1sODNCqBhFBSE8sucBQaTT1FNYmsUG303G3sy23CXlXZFc6F90sDz2/ScHRXgSan
-	 jwQ6cq6PfDblJQLk9Xep8xO5Po7jlUHspHz6WxdgnWASquY/+/LR5wvTKDKvPc5p5y
-	 It/TrH4YYCxtgBPridIcuLmDdD8SKIsF4carWHnHgYl7A5wksUrHSLNEZ7d6vJPHKj
-	 TTwHWCWYLitFNR7uwkAD3CFwe9R1K6umI7fGSncj24Iu2dhsoNV5u03TJgdZZYMCJ0
-	 o4wdJ0rdIw2lMiNf63nHXTk4oLctL01b2o9kS5CXu2xPpEaq9y6do1eRshXXEJ/wPL
-	 HmjYDga1BmWrQ==
+	b=fQeEY/+vfSMBsyf/3QG+HVv1HSn66Z6rzh67Zyc97mI/ew9Y6rb3N0h1VhRPe46pl
+	 OIzw/pbqnDutVzKbJZ314FOJt8avsdqUfFlQhq0he6qilZskqQUGCBBrhccDlpWE/j
+	 seB4eAXr46C3XYZQWtCkjAGEQRfTog7fLZBhcUkFKQvTQDtt6UpgUQ7sN+zoxiCX3D
+	 y1hYosXaTHEms4Zug6m4rsLs9dkdZ6e00iyCc0YjMR7ETlbgjLjOwrXOaKad7esDKC
+	 AcCgkUXyMcraGiyFnujjlUTUOJSUQeDCxLhiOPJ1CTVCvybxmMsxoyj9R8HleqVzW+
+	 Fe1VAhxdCkgUQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C0D3924A7A;
-	Fri,  4 Dec 2026 05:00:21 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D83924A7A;
+	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] net: page_pool: Drop fast and slow from the params
- kernel-doc
+Subject: Re: [PATCH net-next v8 0/2] selftests: net: veth: propagate check
+ failures to exit status
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179636042015.834438.17668997268021609083.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:20 +0000
-References: <20261125184640.2407270-1-takano32@gmail.com>
-In-Reply-To: <20261125184640.2407270-1-takano32@gmail.com>
-To: TAKANO Mitsuhiro <takano32@gmail.com>
-Cc: hawk@kernel.org, ilias.apalodimas@linaro.org, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org
+ <179636041564.834438.4365092761908559921.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 05:00:15 +0000
+References: <20261201071206.7311-1-emmaonana18@gmail.com>
+In-Reply-To: <20261201071206.7311-1-emmaonana18@gmail.com>
+To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Cc: tianyi@cloudflare.com, hangbin.liu@linux.dev, willemb@google.com,
+ kuba@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, skhan@linuxfoundation.org,
+ kernel-team@cloudflare.com, tianyi.gao@linux.dev
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 18:46:40 +0000 you wrote:
-> struct page_pool_params groups its members with struct_group_tagged(),
-> so fast and slow are group names, not members.  kernel-doc does not
-> expand the group, and reports both as excess:
+On Tue,  1 Dec 2026 08:12:04 +0100 you wrote:
+> Four checks in tools/testing/selftests/net/veth.sh report failures
+> without setting ret, allowing the script to exit 0 even when a check
+> fails. Set ret=1 in chk_channels() and the three "bad setting"
+> negative tests identified by Tianyi during review of v2.
 > 
->   Warning: include/net/page_pool/types.h:105 Excess struct member 'fast'
->   description in 'page_pool_params' (did you mean one of: 'flags',
->   'offset')
->   Warning: include/net/page_pool/types.h:105 Excess struct member 'slow'
->   description in 'page_pool_params'
+> Patch 1 fixes the invalid TX channel test, which used nproc + 1
+> to determine an out-of-range value. However, nproc can be lower
+> than num_possible_cpus() when CPU affinity or cpusets restrict
+> a process, meaning the kernel may accept the requested queue count.
+> This could cause false failures on a correctly functioning
+> kernel once the propagation patch makes failures honest.
 > 
 > [...]
 
 Here is the summary with links:
-  - net: page_pool: Drop fast and slow from the params kernel-doc
-    https://git.kernel.org/netdev/net-next/c/e35fcde45de3
+  - [net-next,v8,1/2] selftests: net: veth: derive invalid-tx test value from kernel max
+    https://git.kernel.org/netdev/net-next/c/8c7c33b40c10
+  - [net-next,v8,2/2] selftests: net: veth: propagate check failures to exit status
+    https://git.kernel.org/netdev/net-next/c/912e6e578d91
 
 You are awesome, thank you!
 -- 
