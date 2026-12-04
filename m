@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420417;
-	b=gX4ICARelu4SK3Lt5xNS6TtixM1QAQJnWmzZCyYeSLZED4yDn14UHbpC4v6AE++7vGJ0
-	 U6lKdfRaWgC3gJsVERwpYEs5YtO7PXSYZrs+auSclrB1PVf5ZQAxMmkIAYU+ztAzCLkB3
-	 dPkO/Ea00zPTrN1y3zAQwdA7CuXXrNsXZdPxzn6+QgfHOOc23+hY82I2XO3+T+yYLxsJh
-	 960JBr0JZmGCbtgMYFCq6LLCta3y1Pe5pT7ucCHTbe4BjZYqt4D2kVPwzumEMv/vhkkTL
-	 yzcTccOhJtS0UOfc7zGqv0f0898iJSFq+m19RkXsTpThdSVEu+zJwOXN0EIEuFOf28Q==
+	t=1796420419;
+	b=VG2UMJ7sjgKsXnYHkM+RhJw78M/wtP3OUg32macydZOKMBXxgr/w+0uVtapljGCU1EGF
+	 ZkxxxGcyodvLQOm4KzwokeYyYIIOuYqNWcGnwTrA/F16rWgnf1ooQJXEvx5aB1fqGXJJS
+	 Yf1ona2tz/hZGgPOBo9x9dY+6conpkqpud1tgXcJziMs50TkglHizdfcHm/iPEb59CLkE
+	 sinrGoXOR13QFo0hAfzUsCJofBiOi3G9/QciFeIPUxi4fdoQSk60pPmv94CulrNKifZUD
+	 oa9i8gRS6kFBzBStWnGCF41gnSu22ShSiDp81llH+hwf0fvBlKDHytcKcwUnlt1kzaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420417;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420419;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TKYuTbBwKof0h/TSzy5S7yq4mEwa+X0b8c1qYSvjaWo=;
-	b=uFvuBKecmz3LxYezmPxyL4X1oGZ7UudGW/z0yDafOnzgCrsmiaY0NVENcxsw98k8dMEi
-	 UDjy6RSLHToy48+ysW894ykzzXo7YWoBKCWED4mNlV0uSFcZ1FTOnRWG/6O8KCp1c4Da6
-	 fUiy1Z0QR5mweLg7juQCjKcoP9LS5HRK805ftW5RqS8Dw17In29xhgx9T+lrt+03MibTL
-	 reRjoVI16K5AvgUOfZPpHNA3K7LI+7ijRPnmQYVBchOju3zuOYIOyLdbIX/ozzeW4mOJL
-	 QP2nJzlzyLiqmJZJv0hp/P7GR2Jv4EBE1fFLXCSIBJuPbjDHu9AudFZKDiluNL305vA==
+	bh=xTWUJuPazs6Sl+RONsjSJ1L7tb4rosidps3aD7lz0F0=;
+	b=Fq6LCx3pxgKadrFtGhuBNT3fwK+hpkN3jPWSBPk9iCE1gJebPFqI2bxwbSyV4J8/gL9k
+	 wMpck9ISP/0FMITRkU1mRkjMzloHP83JJ2A3a20YDJBV+xP8xbD1p5NXURRw9mvndR38g
+	 CLVxnHYuZvpibeUqFfOkhs2qNvA6sTuK8p20xiTysSEMrcdrTlpBe3BQGI2alG4MwP1az
+	 UxesRZO6kdHG4dUM0raKvxR+Ndv+ID5TUkwpwlQFuEpmqjQpTdD9uLXGxKCjjSeIo5TU9
+	 Pw1OL6NF3ByBwUvmoeqIpqtUTk12SMv0yBy+YuBiQbCYbfzoSJPmf4yXzIrZQeF7VMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGI0iqG7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8mf0v7G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C53B60A2622;
-	Fri,  4 Dec 2026 21:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDD3606A332;
+	Fri,  4 Dec 2026 21:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGI0iqG7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CAD31F01830;
-	Fri,  4 Dec 2026 21:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8mf0v7G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830FC1F0182A;
+	Fri,  4 Dec 2026 21:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420417;
-	bh=TKYuTbBwKof0h/TSzy5S7yq4mEwa+X0b8c1qYSvjaWo=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=VGI0iqG7xpHrItcHvRuOOsMDt0OY4W7eoLYZLRVaWBuq3RZhjOBBxqzJKrAtl9/Wy
-	 twaD9aRpSZveORQwAI1Takk03H/Phcc6EZkYfLW7k8fEQhhEKpG6HfuPbAxaUgEpVm
-	 MIGQoFDurdKDPmAVcnMpuNpOWQGH5ZlUNrWmmtheTpEHy8ycBEq5J7QFsRzCmBrZDd
-	 NR5qK4cKSHm9CnPWJZubEnR1SL7k6dP4buK39Xodcbqzd8BGJ/NLGUvhnwWhuxancJ
-	 qQZ6DLH/HS3gI3FXvue7XT54lm0SXfJZbWyRvUu/jcCzOppq2Jz6svLIv6XdAnDIxG
-	 8m6wODElk2img==
+	s=k20260515; t=1796420418;
+	bh=xTWUJuPazs6Sl+RONsjSJ1L7tb4rosidps3aD7lz0F0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b8mf0v7GlbbFu1Y7EnRj7KjCfThLgeJbJIq18+LTKeh/jA9VNf4ghmjmGBlLJk1RS
+	 HhKfWLr/NWZrNKFRn8Eit/iHjZYKG1t+vyshjN3XBnBSdz8MLW09DheIujcPbBY44+
+	 XykhW6HGSoyM46syIhEoQGpl+uymf/XZ9WFPU0Ig4nmHQRXveqoUdO/f6xau/LsHEc
+	 VqYliimkD83hzLsT3+C10koUPxoHbrbf1m8xTfEHYwpDcIT3PPPNw5udl7XNzYqx4Q
+	 nKpjxclDbMkEUA2hlHGN/PVUYYlK8g0UZ2rwa2383qD4uVQmGmUxzh2yqaU0k3qivD
+	 Ukmsemj8QB7jA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dang Huynh <danct12@riseup.net>,
+	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bhupesh Sharma <bhupesh.sharma@linaro.org>,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH] clk: qcom: hawi: Constify known static data
-Date: Fri,  4 Dec 2026 15:39:43 -0600
-Message-ID: <179642032039.1328189.8267728225344467634.b4-ty@b4>
+Cc: Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: (subset) [PATCH v2 1/2] arm64: dts: qcom: msm8937: Fix CPU4 thermal trip point type
+Date: Fri,  4 Dec 2026 15:39:44 -0600
+Message-ID: <179642032035.1328189.2093958836989967970.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112154357.271072-2-krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261112154357.271072-2-krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261112120030.99510-3-krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261112120030.99510-3-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,15 +75,16 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 12 Nov 2026 16:43:58 +0100, Krzysztof Kozlowski wrote:
-> The static 'struct qcom_cc_driver_data' and array 'xxx_critical_cbcrs'
-> are already treated by common.c code as pointers to const, so constify
-> few remaining pieces.
+On Thu, 12 Nov 2026 13:00:31 +0100, Krzysztof Kozlowski wrote:
+> CPU4 thermal zone, unlike the rest CPU5-7, has reversed types for
+> 75 and 85 *C trips: the "passive", not "hot" should be used for alert
+> triggering cooling device.  Wrong types could cause missing thermal
+> throttling of CPU4.
 
 Applied, thanks!
 
-[1/1] clk: qcom: hawi: Constify known static data
-      commit: 672e42ba9c4836daa027a6c06c2e38c60160beae
+[2/2] arm64: dts: qcom: sm8150: Fix missing wake-gpios in PCI
+      commit: 40ba49ce7387d5090f1db11be4d83dd23788b5d4
 
 Best regards,
 -- 
