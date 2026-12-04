@@ -1,95 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407343;
-	b=JJP5VnTLckxd21u5lP95FI7NAAHrKvnnvzHtC5rOf50LYvByfCbtDREhciZ2v8q2uuHC
-	 qZw3I3tTQiSBvfmqRbsSsPAwYEqpTKdmgpaSbwPKxC0s7NpN3QF8xJue7lNwaottmQ/oL
-	 iEHRayIJsVzLgHHl2QEEa3Gmp6H5lzIm1tTHZfjzFH/Zu6tW+vwbfxSzwuLunkcawjmw7
-	 uaMYs4tMB7KNCR/Py4zMMOI8/tm7LF+Bti2kV8RAMz2+quo069QWBkYl3tYzoBcyh1JC3
-	 T2GOwLHRbCFaXUNKmrx99F4OJJkljA2zPBOJXPPM2wCZdw308YDEMXTeNUX0Oub5Gcg==
+	t=1796407373;
+	b=Sp/lq8nCuFUEf6jEfjMTH0MVs+pxImWgCzft/kRXci4RJ/9tZymq44MjxnHmjOSoZLwh
+	 //Y/N0lXNvWN6D0MNO56mWkA9JNK6FUE/870vWSyWZPOJp8TOT9rbjvFSrs6f1P8nqtWt
+	 7hIutUGYfPr5sIlj2/SkIUcr5CR99LIE7l/IKOiD+s8bMkpkc7lDQJOLEwjJOEA2T8os8
+	 QJFBFauBG2sjZxEtzof4zy2URZxIZC+4JFr0Dzh0117MlCgOHGxwqEaVFJrd3TA+2h4iG
+	 TYtWpD5bRXaWgIwaqGHCSHelOr30OAyk/OH072w14lcCwYYflAJqqgtH1XLfOn/JjBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=K23tZ1bGCWWpYzKpcX9NEOB5gdNp3GGVrDUROI1zWaU=;
-	b=SjpodEZWUAMnBokt7yNXLK/5YJZlTGg102nvTXrkA/9BNLxwlU4xRVBxBIJq1Ed9j78Q
-	 upSuiGOMvpakAhfFLgdTDPrgjOLrPZYOh8EzQ7qQ3JECgCRBtdXdrzxQo7X8y4SXwQdwm
-	 AqYQFUkJekzRvMDdMIl5HYbWhNoPZpghHX633mRtqH3WloV664TqvEp3E2FvuF5tnr40P
-	 ax2isuJYkwyKzrelzw5P2emc4YMOReOgRRTxCTe7mwgGZNpmzEayKqaFCXAcHa+453XWl
-	 JJuvFOEMJlm/b0bQ/cV/yT0OP/+fcdM+1vSUj/AGb8KBZJAzV3CjlKfoS7FyuCNTfrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407373;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=XtS5lpLuWQ4LEZF/HKQlE+7LHKsxJmfx+7V8uKMII3w=;
+	b=fPCr124tq5N81YSuVMBndTDsvxQzzdEDs0HLncVKHzypaOCUtuqYtD6pAv6HsEyOxLnX
+	 7+faIJC0fEF/W4CFEWpiSCjpsHNHlcUpcATh2AIkPheMb/J1kxujByCPNMk5ztWAFLGJe
+	 O7vhUP91SY1jj8OCt7uL0tWyG4YpiaWMhLhqXEYPow2+7Z5GME7OXGuHy9KKHKT9q7ohQ
+	 CWljE9aBjO5kREANCqd07LGs2eTlYIldiy7/7XzAIwWPb4EPoslpc5O3zR67Ylue58fJ2
+	 XhdrNBNdI+kv9oJlI6ERQXredX+BZV6rvQJ4vc9oAmmFkRkE7flibPrdXH/8SXUa8gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQf6LLZB;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LbixhJ73;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70D4606A335
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70D4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A40B606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A40B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQf6LLZB
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48ff6bd58b8so81408f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:02:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796407341; x=1797012141; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K23tZ1bGCWWpYzKpcX9NEOB5gdNp3GGVrDUROI1zWaU=;
-        b=jQf6LLZBCDas5LsbSNVC1VAKC7CQ2mnOLUTojq/NIpuTmpubwBtoOx94iznwokEolL
-         F7QJEV3poLmVJlIoJHhjnVNyHv4cuSNyNvy8KTDLJYKa/1rgRFS6vE0YF/zIhzUuUw7g
-         atShE8ZjLSJ6GbHDm1qvLuIly8FeB7LxRhFfeZjGKFmPfe+s2W1UNi5m2uVLei9QfVX9
-         Cj86MRx4lj9U+GKELtrvkh8dSx2l2fURYG1uf9qNbAjMhcAHO9lw4LhH2I5uhVO3LJhL
-         /vCBpf8+GZnt3sXPboyIDFe2CGIhdUjAGwwrriOl0OCX/Q747VFTGNFpOmfn26bT/lVP
-         tKxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407341; x=1797012141;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K23tZ1bGCWWpYzKpcX9NEOB5gdNp3GGVrDUROI1zWaU=;
-        b=UzVm/aB2nvJEbVafjl+sZzhtSSrXy+5GGgtxldtYklWBPS1FzXiHkVjuXmx7BwMJQS
-         PvUGYd48vyW6/E2Y72YD6sUq+JOKlnh5gXqZqd3+6yJaou/rpvTjL1t4MEQAxrV5ZL2X
-         APUSrxzNi3vwZYwhtYOrx1TRwa9UEuXvwVmbtZGWip/wTYq8LzOGJlJjMB3eoziDBX6w
-         rc3/+mOKwkDz9M+cd0B+Rej+ixsOfSBSS8eP/yX0PAxVwJ5TNBe/A1MCA0dJN+SiajPi
-         pJRrwFaw4HLv/GBXFHXYgws5I4KlGs1Hjb+FeVBykEiV4qzcIibA/Wr5oU0Z6KWrmpXE
-         Xxuw==
-X-Forwarded-Encrypted: i=1; AL+hErGPSvB4RKsez208mFpw+kQfgE3J4l80+FRDIz/gNm9BiV1kFIwjjIwurvOyubVtH3mMmEHMTX54wof9/Y8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+lY/Zw0vvE2evfY3GmspGh66C2RxOjUFHSQRqs/mnVv1kGRMk
-	UdG/cGUgcP0DLh4KsngYuX+c3vvVZPUFb7fB4orqh8prIGomsR8Yl587
-X-Gm-Gg: AZFdTZeI/grgjHl7etg2ynwZHXxk3TkIAtMSbYMZcQF2VmT0T8UnDQ2ihSH5sYLy65T
-	ZbfQkVXdW2hsWeIUlXx/+1mLnNqNgrjOWW9YJibqGll9eRZnopWSBsUzACn+wvhnbHXu7DakvWl
-	PFqnWIQwCVV7oO6IO3/JV1r94wMfTcmmbS3HIairp9x0wmfcYF2oxIASG7KHYwKHtSJB91dULfA
-	D78C/pdhsBLCsWtVRraHd3bKHqHX0oxqDaUCWHBxA/oWcbVC+ZRYvZayM4nT7/6+OB0V5bTZ76Q
-	AcwQRRjL/A1sLva+WNTiTDbiOSsHKvVSe3RCu5JwXV4GDzVVC3xb3o/YpBi+HlbU971nQbiTlIC
-	6gjAjGNSBJDpOomdoJhgMm3L0RmC6AsCimQHrdnH4YQG4BKt1LXZF1i14jFZ6X3rcQeeLdeYrgF
-	nnEnuPpGgioLYVPKkEB2lpAXge2nKV3wlV28mPZbzP1yLRFiOo56vLSPRU+c6akOGWchQauLzAH
-	pj9rrsk5Hbv72cgnOR753tEY7H3tgEF0ZRT3QxieVJ/45uvwnNZlC/TY0MjbfJ7aTbnPdSWWNuA
-	iR3SxqZoynWaxbL1h3ZeOhG8iyRHQ71krcGcD9OZUYVdDIlTnrxYEZ+LHhHDFuLyJqFSqHIs
-X-Received: by 2002:adf:e189:0:b0:490:6e0f:a01d with SMTP id ffacd0b85a97d-4d4286102d0mr425401f8f.1.1796407341047;
-        Fri, 04 Dec 2026 10:02:21 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0d4sm7031616f8f.29.2026.12.04.10.02.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:02:20 -0800 (PST)
-Date: Fri, 4 Dec 2026 21:02:17 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Chuyi Zhou <zhouchuyi@bytedance.com>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/fair: Use the task's cfs_rq for PELT on delayed
- wakeup
-Message-ID: <axK7kZVYLh2o7mrL@scheduler.schedules>
-References: <20261204122046.2745532-1-zhouchuyi@bytedance.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LbixhJ73
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796407372;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=XtS5lpLuWQ4LEZF/HKQlE+7LHKsxJmfx+7V8uKMII3w=;
+	b=LbixhJ73PmPGhk0RfprZ6j/OXH5aSSS+yV2znEuPijQbQOGCfmWEn/ClCnVL0WoaNbiX8j
+	vOPyX1GzMXijC/sPq6GhrzR0DF55tOK8VtZi1g/9S+bU3m+EGMfSaaRbAFGSkgHrWfD+7A
+	xw2kpaSaExwxb05luThBnAe2acJf6G4=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-593-PCnCU8hkMcqzzcUwj26Naw-1; Fri,
+ 4 Dec 2026 18:02:48 +0000
+X-MC-Unique: PCnCU8hkMcqzzcUwj26Naw-1
+X-Mimecast-MFC-AGG-ID: PCnCU8hkMcqzzcUwj26Naw_1796407368
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DFDFF18AE6E7;
+	Fri,  4 Dec 2026 18:02:47 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0DA5CBB9;
+	Fri,  4 Dec 2026 18:02:46 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Subject: [PATCH 6.12.y 00/17] Fixes for various (mostly x86) KVM vulnerabilities
+Date: Fri,  4 Dec 2026 19:02:28 +0100
+Message-ID: <20261204180245.2166967-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,57 +73,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204122046.2745532-1-zhouchuyi@bytedance.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Hi Chuyi,
+Loongarch:
+- Flush TLBs *before* dropping mmu_lock
 
-On Fri, Dec 04, 2026 at 08:20:46PM +0800, Chuyi Zhou wrote:
-> A task's PELT averages are tracked on its group's cfs_rq. With CFS
-> bandwidth control, that runqueue's PELT clock excludes time spent
-> throttled.
-> 
-> When a task marked for delayed dequeue wakes up, requeue_delayed_entity()
-> uses the root cfs_rq for EEVDF placement and also passes it to
-> update_load_avg(). If the group was previously throttled, the root clock
-> can advance the task's last_update_time past the group clock. The next
-> update on the group clock can then see a negative delta and reset the
-> timestamp without accumulating load.
-> 
-> Pass the task's cfs_rq to update_load_avg() on delayed wakeup.
-> 
-> Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
-> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
-> ---
->  kernel/sched/fair.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 2d9d3d686261..40b8f96b6b4a 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -8142,7 +8142,7 @@ requeue_delayed_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
->  		cfs_rq->h_nr_queued++;
->  	}
->  
-> -	update_load_avg(cfs_rq, se, 0);
-> +	update_load_avg(cfs_rq_of(se), se, 0);
->  	clear_delayed(se);
->  }
->  
-> -- 
-> 2.20.1
+RISC-V:
+- Flush TLBs *before* dropping mmu_lock
 
-:-)
+x86:
+- Flush TLB *before* dropping mmu_lock, and flush them entirely
+- Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+- Pin kvm->mm prior to borrowing mm when setting event channel
+- Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
+- Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
+- Ensure guest FPU is resident in hardware when updating actual XFD MSR
+- Ensure pCPU is valid before sending IPI to deliver posted IRQ
 
-Makes sense.
+Generic:
+- Invalidate all GFN=>PFN caches when VM and/or its process is dying
 
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+Paolo
 
+Kyle Zeng (2):
+  LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+  KVM: x86/mmu: Flush all TLB entries, not a precise range, when
+    yielding
 
-Thanks!
+Sean Christopherson (15):
+  KVM: x86: Grab lapic_timer in a local variable to cleanup periodic
+    code
+  KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge
+    SPTE
+  KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out
+    of __rmap_add()
+  KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline
+    wraps
+  KVM: x86: Reset local APIC timer metadata on RESET, INIT, and
+    KVM_SET_LAPIC
+  KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may
+    block/yield
+  KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event
+    channel
+  KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+  KVM: WARN if there are in-flight memslot updates when a VM's process
+    exits
+  KVM: Set mn_active_invalidate_count when the VM's mm is released
+  KVM: Invalidate all GFN=>PFN caches when VM and/or its process is
+    dying
+  x86/fpu: Bail early from guest XFD update if XFD isn't supported
+  x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't
+    in-use
+  x86/fpu: Ensure guest FPU is resident in hardware when updating actual
+    XFD MSR
+  KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted
+    IRQ
 
-Kayra
+ arch/loongarch/kvm/mmu.c   | 12 +++---
+ arch/x86/kernel/fpu/core.c | 37 ++++++++++++------
+ arch/x86/kvm/lapic.c       | 79 +++++++++++++++++++++++++-------------
+ arch/x86/kvm/mmu/mmu.c     | 49 ++++++++++++++++++-----
+ arch/x86/kvm/vmx/vmx.c     |  5 ++-
+ arch/x86/kvm/x86.c         |  2 +-
+ arch/x86/kvm/xen.c         |  7 +++-
+ virt/kvm/kvm_main.c        | 57 +++++++++++++++++++--------
+ virt/kvm/kvm_mm.h          |  2 +
+ virt/kvm/pfncache.c        | 12 ++++++
+ 10 files changed, 187 insertions(+), 75 deletions(-)
 
+-- 
+2.56.1
 
