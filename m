@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361743;
-	b=hNiZs0H0fpyXPdUoII3ak3EJJRuc6p/SVwijuMnMLJ4F2jpfqcikWUL/PVg5GzV1aGGo
-	 JaPa0QrRak4y3yPjh3NsktaFI2HRIkdzwx1suB4TX4XvkGhYrYIppE2/SsLs4WTQ38yII
-	 rwfM9617UyH8+859q8pnP4F+2rH/orLa0ZbLLWYSkFc6URl+0BickpZFUA3EM5JA9wACQ
-	 9meaOFHHLp0/Wd0mc6uR+3B/d7drtF6JwDX5/sC8sANKbI4SI6D0Wsh94Pods1OdP4fTV
-	 QC2uuhWOfNbr8NAtRju0zcpE79U0ZtEdk32kmC8OVcfPP6j8EgfaXvEoNhkZxjQ/3xg==
+	t=1796361859;
+	b=ihNZoe6Gigt2rH5DX/E4z/ilviN+h2su1raj7i7JBQLBb5wcTbc09PM4jqZpAeLqxY3X
+	 k95FVPfa9eLy5y8KazOGleWoKbf4tlRYsgWGzja/hWeztVqJIsYDZXw3GjztDnIByEZVP
+	 PR1ApMOvLKO09BVe0JMeJeyUObUHCZX8CMcCESm9tWY3GU6S9Xj5gCZy4fLEaleBtg1w5
+	 MUY19kkJXIkfwhHZxOn87kQtlXBbLuI51sfRpZl5LkUw1eLohGSU85iMhXGrEsoNvOfHz
+	 PDkBkyCTXZelHJZDUP3cjLU6JZR5ops97KmgOfA4CMabnQ6bIkOnuUVTBHUpXKJrMqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-	b=Tkjhl7LRP6uHyEqhKHILmbG7VZPF4rEKHcqDo3oXueCCUdQ2fc6CxJ4kvWA4qKWwFkxl
-	 fJLIWHaUCZ5mgR0xZfbMgV0mGY6qbMjpEuKFB3ubQEKQed3f2bLxaJpv2nOIn41zIiyI2
-	 gQvHteU/o7bOXoi3ziFW4MGUnmvpySeam4OdCVCYALbtgxEMe78PBqCpZaZoxJrm25JXJ
-	 anZdrhI2Wk960Ev3yc7EcIewZr70NS/J7sdwJx4zLwzYCFIlwL0omxK27qVntNqTXujz5
-	 6Ah3DagiGipHURO7vMKvYwyNR6HDBEDg1K357/KVEuF0e84XfWN98ePIHnfsLOhCU+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361859;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=+SL7ay5RKnYkFATju/wSyRkL6bNZuGuUHmgJm8lSKmo=;
+	b=yf6aOTnx/fbUbWw05tZmyP8BnFSdcfezMdvUXwb73Z3V9xaHh39UdAXjZ5/o8B2A4hSM
+	 ymzFhNu8CBonepCe2Knq0WhYzJdP8tOZNbCbj7rLvRmjqFzm5yLDCDaFwhvI27Wlj56qU
+	 Ikzi1tSacXhLHivbOCghyy9RI2GMp39CaFq/+16MSVMT1+71LWKmON+KGht3WBmCDdjyi
+	 528CJ484JmHIMD1duIdOvfSoFRz3VXL4vJ8e6lRGKI1Yo7TqJ7amVBtrzoNmecr+N4Q1S
+	 RDTuH9j3iyW0e62vQxVY2Zbo/01WYhZ/KXTv7gC+NKqt0ZnjOzKSNkBHy9/CPeXPx3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF18606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BF18606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so759469eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:22:23 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64207606A32C;
+	Fri,  4 Dec 2026 05:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64207606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796361742; x=1796966542; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-        b=eYGwd3boeEX1HJfWBr19M+AsrIpYnaj2GENKJP4a/iX6OK/PyZgP3J8p5KDwOWKDAH
-         B0HV/Ju9g2O5tNTw4lz5e2ox7FOASn7y7OLbj1ZwLBssQiNiRVZwHriYLmJgAwKuNLTy
-         c7FTQfKapmbiMv42XlPMIvrWASQMAIzgp4rcgq/IS11kdBnkxapITuy8gGXRq+UKIRQU
-         2AoxRCtLWKW2tcoIsRKSI6DgqhWTPOfwIUGvvWj9kmZxdZ398BAUcvSnZN6km9w7au5K
-         VC/1ccpRqkjVO4ojolWELCj+e9W7xXwoWMQvrs1crHuaw68mFEVzvMdYlwKDpGij2KTs
-         F94w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796361742; x=1796966542;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-        b=GYdq533cBsWvg8LUtDf04etuR6dLMw8kRFJRzLDnb1oRMg+L1RAtQEOsQHX+poLHxA
-         jgO3EsbVqR5Sxd1j8TUan7mFyCRORap/RThkh+iwK3uSE3f1twr9qHJgLV9OsMTcZxWT
-         ec3vYjYPrJMVNVOvADcJXsep1tlchLsUYAO+XUrx/ETx2NmfxBMlrF5NR6MSJywI7/8q
-         vpo3waP9z9GcC/qDE0/hAjwHbBsdqK3fFgTzLYwY5l+uODxGYlcQsjdg4jGWPL8USmv9
-         3iDusGS5NXli4jJZV/or5GzWHlSeJkROA0XZbQn1+JnkuCk9oFODzOwVWYAh9MCrSvAJ
-         VEAg==
-X-Forwarded-Encrypted: i=1; AL+hErEXMU6EtxitSDmIqKzBK9BREhHoCkhqCoivMRRIvUG6iBODGe5NySsKAVStCSvPniBDyl6dP3p7l8cZkM4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EMYSPBeZNCAFemh/dWTHxqrGjJQ4CW7tq/tlSZU5Qe6vpBgWJ
-	Etu8cijd5YTZ42J/+t9hBbR3niusesr1fKsIi4JGmuaVXFSSEtr7UA7n
-X-Gm-Gg: AZFdTZchYLCcTBJoW3RFHkt2e2VJ7o7wV9jTRHgJMRg/KSCiypsjzlF/kq+dRQQ42g7
-	yiA4Cs1mFcPTfHYJaFUYlPfsEzcXavYQntsXaEkbHZyfK5cQb1aOcyx1IL3Iwh9Fdk2s98/sSbf
-	oPFwoxh7/NoZm4ZpnxHGaYmxKTfXYm3ZTJu5kZpnF/bCED/8F6Jx0rIqP2hqkNLPlRYZEgfi72N
-	U0RWQR5nnb/bFRuwv8xNhr+NSNQ8ibWOrQN8yOajRqX87VcBVfHpzFy5h7okti1OMB3VHQIHDTH
-	QWxjoOA2RoaYqD1yx6l7iwMsZ7aZQlR9I2rv072XVC+RwN865KmYfmWG90YO+p1cCoZdoFtERUW
-	pmv6sReNw1TWLkEHWdqwWbG5pZetg/CyMApGx2S4EpXDdXEst9lEzxidh5LuK46MN9Uqn0eZKsc
-	m8y95+/1rvy63f0HeS3VtyDZPh7OVw+Wx5pzHIaHL7KR8o9ubj4ALM1qVQY/wVbVBMquDyyfaVD
-	3XEFNwqB1QWkoPXdXAzc0uksqm+k2dcQCsY6N7ZVATXL0tWH9bDRc0qaJteH1l0ejszk566/Xww
-	1LWzSZv7rtUft1EG/KDnIGIOc+JwFqURu2wWHhYY93ZDuqc5w+NggMPfEmnimGAINw==
-X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr1150953eec.4.1796361741997;
-        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm3933330eec.0.2026.12.03.21.22.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Andrea Righi <arighi@nvidia.com>
-Cc: David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	sched-ext@lists.linux.dev,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=+SL7ay5RKn
+	YkFATju/wSyRkL6bNZuGuUHmgJm8lSKmo=; b=QrK3oYbWu5E0kAKC8GHXsVVva7
+	tG0LYsGLyYbcayREpNtXJU5Gag3fxMFWvgEjUQGtwOueoS0GocAfQetrhMhwcVCj
+	K72NIinWjDs2xk8k7bCY86DbaQvz3Tsw9gv3z9STkhosM4aDyTeu+1pBkgu0sn2L
+	/Pf1fH8UTNspN8dD8=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDW2v1xThJrBQCJAg--.42911S2;
+	Fri, 04 Dec 2026 13:24:02 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Antti Palosaari <crope@iki.fi>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.5 0/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
-Date: Fri,  4 Dec 2026 05:22:13 +0000
-Message-ID: <20261204052213.239229-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
-References: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH] media: dvb-usb-v2: keep dvb_usb_device alive until frontend release
+Date: Fri,  4 Dec 2026 13:24:00 +0800
+Message-Id: <20261204052500.kern178-v1@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,13 +60,306 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkDW2v1xThJrBQCJAg--.42911S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3AFWxJrW8ZF4UAry8CF1fCrg_yoWfuFykpF
+	WkKFW5KFWUJrn3Ww4DAwn8WFZY9a1vya4rGa47Kw13uF1fC34xGry8K3Z8trs5Grn7Cr1D
+	Xw47WFyUAF4UCFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+	4UYxBIdaVFxhVjvjDU0xZFpf9x07bOpBhUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE1fzQAAs0
 
-Hi Tejun, Andrea,
+A frontend character device that is still open when the USB device goes
+away is released after dvb_usbv2_disconnect() has freed the
+struct dvb_usb_device that hosts its dvb_adapter.  dvb_frontend_release()
+then takes fe->dvb->mdev_lock and writes into freed memory:
 
-Gentle ping on this series. It still applies to sched_ext/for-next
-(05fb9c3599fa).
+  KASAN: slab-use-after-free in mutex_lock
+  Write of size 8 at addr ffff88800aa30690
+  ...
+  dvb_frontend_release (dvb_frontend.c:2942)
+  __fput (fs/file_table.c:512)
+  ...
+  kfree (mm/slub.c:6802)
+  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
 
-Happy to resend or change the approach if you prefer.
+The frontend and its struct dvb_device survive, because the open file
+holds a reference to both, but nothing keeps the parent dvb_usb_device
+alive.  The same happens when probe fails after the frontend has been
+registered: the error path frees the device while a file descriptor may
+already be open.
 
-Thanks,
-Hang
+Add a reference count to struct dvb_usb_device.  Every registered
+frontend takes one reference and drops it from a wrapper around
+fe->ops.release, which the DVB core calls when the frontend is finally
+freed, after dvb_frontend_release() has returned.  Disconnect and the
+probe error path mark the device dead and drop the framework reference;
+the I2C adapter, the driver's disconnect callback and the private data
+are released with the last reference.  The transfer helper and the
+frontend init/sleep callbacks check ->dead and return -ENODEV instead of
+using a device that is gone.
+
+The same signature was seen with four different dvb-usb-v2 drivers
+(gl861, az6007, lmedm04 and au6610), so the lifetime has to be handled
+by the framework rather than by a single driver.
+
+Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
+Cc: stable@vger.kernel.org
+
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/media/usb/dvb-usb-v2/dvb_usb.h      | 11 +++
+ drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 94 +++++++++++++++++++--
+ drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c  |  3 +
+ 3 files changed, 100 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
+index ecdc20d45132..7580c464086e 100644
+--- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
++++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
+@@ -11,6 +11,7 @@
+ 
+ #include <linux/usb/input.h>
+ #include <linux/firmware.h>
++#include <linux/kref.h>
+ #include <media/rc-core.h>
+ #include <media/media-device.h>
+ 
+@@ -350,6 +351,7 @@ struct dvb_usb_adapter {
+ 	struct dvb_frontend *fe[MAX_NO_OF_FE_PER_ADAP];
+ 	int (*fe_init[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
+ 	int (*fe_sleep[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
++	void (*fe_release[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
+ };
+ 
+ /**
+@@ -360,6 +362,10 @@ struct dvb_usb_adapter {
+  * @rc_polling_active: set when RC polling is active
+  * @intf: pointer to the device's struct usb_interface
+  * @udev: pointer to the device's struct usb_device
++ * @kref: reference count; the object is freed once the last user that
++ *  can outlive USB disconnect (a frontend file descriptor) drops its
++ *  reference
++ * @dead: set when the USB device is gone; transfers must not touch it
+  * @rc: remote controller configuration
+  * @powered: indicated whether the device is power or not
+  * @usb_mutex: mutex for usb control messages
+@@ -379,6 +385,11 @@ struct dvb_usb_device {
+ 	bool rc_polling_active;
+ 	struct usb_interface *intf;
+ 	struct usb_device *udev;
++
++	/* lifetime */
++	struct kref kref;
++	bool dead;
++
+ 	struct dvb_usb_rc rc;
+ 	int powered;
+ 
+diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
+index bd86d250433d..4a82590bd363 100644
+--- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
++++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include "dvb_usb_common.h"
++#include <linux/module.h>
+ #include <media/media-device.h>
+ 
+ static int dvb_usbv2_disable_rc_polling;
+@@ -88,6 +89,34 @@ static int dvb_usbv2_i2c_exit(struct dvb_usb_device *d)
+ 	return 0;
+ }
+ 
++static void dvb_usbv2_device_release(struct kref *kref)
++{
++	struct dvb_usb_device *d = container_of(kref, struct dvb_usb_device,
++						kref);
++
++	/*
++	 * Last reference: no frontend file descriptor can start a callback
++	 * or an I2C transfer any more.  Release what the disconnect path
++	 * had to keep around for those callbacks.
++	 */
++	dvb_usbv2_i2c_exit(d);
++	if (d->props->disconnect)
++		d->props->disconnect(d);
++	kfree(d->priv);
++	usb_put_dev(d->udev);
++	kfree(d);
++}
++
++static void dvb_usbv2_device_get(struct dvb_usb_device *d)
++{
++	kref_get(&d->kref);
++}
++
++static void dvb_usbv2_device_put(struct dvb_usb_device *d)
++{
++	kref_put(&d->kref, dvb_usbv2_device_release);
++}
++
+ #if IS_ENABLED(CONFIG_RC_CORE)
+ static void dvb_usb_read_remote_control(struct work_struct *work)
+ {
+@@ -556,6 +585,10 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
+ 	int ret;
+ 	struct dvb_usb_adapter *adap = fe->dvb->priv;
+ 	struct dvb_usb_device *d = adap_to_d(adap);
++
++	if (d->dead)
++		return -ENODEV;
++
+ 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
+ 			fe->id);
+ 
+@@ -595,6 +628,10 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
+ 	int ret;
+ 	struct dvb_usb_adapter *adap = fe->dvb->priv;
+ 	struct dvb_usb_device *d = adap_to_d(adap);
++
++	if (d->dead)
++		return -ENODEV;
++
+ 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
+ 			fe->id);
+ 
+@@ -630,6 +667,27 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
+ 	return ret;
+ }
+ 
++static void dvb_usbv2_fe_release(struct dvb_frontend *fe)
++{
++	struct dvb_usb_adapter *adap = fe->dvb->priv;
++	struct dvb_usb_device *d = adap_to_d(adap);
++	void (*release)(struct dvb_frontend *) = adap->fe_release[fe->id];
++
++	if (release) {
++		release(fe);
++#ifdef CONFIG_MEDIA_ATTACH
++		/*
++		 * __dvb_frontend_free() detaches fe->ops.release, which is
++		 * this wrapper now, so the driver callback is left attached.
++		 * Drop the reference dvb_attach() took instead.
++		 */
++		dvb_detach(release);
++#endif
++	}
++
++	dvb_usbv2_device_put(d);
++}
++
+ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
+ {
+ 	int ret, i, count_registered = 0;
+@@ -661,9 +719,27 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
+ 		adap->fe[i]->ops.init = dvb_usb_fe_init;
+ 		adap->fe_sleep[i] = adap->fe[i]->ops.sleep;
+ 		adap->fe[i]->ops.sleep = dvb_usb_fe_sleep;
++		adap->fe_release[i] = adap->fe[i]->ops.release;
++
++		/*
++		 * A frontend file descriptor can outlive USB disconnect.  Hold
++		 * a reference for the whole frontend lifetime, so the release
++		 * callback the core invokes when the frontend is finally freed
++		 * still runs against a live dvb_usb_device.
++		 */
++		dvb_usbv2_device_get(d);
++#ifdef CONFIG_MEDIA_ATTACH
++		__module_get(THIS_MODULE);
++#endif
++		adap->fe[i]->ops.release = dvb_usbv2_fe_release;
+ 
+ 		ret = dvb_register_frontend(&adap->dvb_adap, adap->fe[i]);
+ 		if (ret < 0) {
++			adap->fe[i]->ops.release = adap->fe_release[i];
++#ifdef CONFIG_MEDIA_ATTACH
++			module_put(THIS_MODULE);
++#endif
++			dvb_usbv2_device_put(d);
+ 			dev_err(&d->udev->dev,
+ 					"%s: frontend%d registration failed\n",
+ 					KBUILD_MODNAME, i);
+@@ -840,9 +916,10 @@ static int dvb_usbv2_exit(struct dvb_usb_device *d)
+ {
+ 	dev_dbg(&d->udev->dev, "%s:\n", __func__);
+ 
++	d->dead = true;
++
+ 	dvb_usbv2_remote_exit(d);
+ 	dvb_usbv2_adapter_exit(d);
+-	dvb_usbv2_i2c_exit(d);
+ 
+ 	return 0;
+ }
+@@ -912,6 +989,9 @@ int dvb_usbv2_probe(struct usb_interface *intf,
+ 		goto err;
+ 	}
+ 
++	kref_init(&d->kref);
++	usb_get_dev(udev);
++
+ 	d->intf = intf;
+ 	d->name = driver_info->name;
+ 	d->rc_map = driver_info->rc_map;
+@@ -992,11 +1072,12 @@ int dvb_usbv2_probe(struct usb_interface *intf,
+ 	return 0;
+ err_free_all:
+ 	dvb_usbv2_exit(d);
+-	if (d->props->disconnect)
+-		d->props->disconnect(d);
++	dvb_usbv2_device_put(d);
++	goto err;
+ err_kfree_priv:
+ 	kfree(d->priv);
+ err_kfree_d:
++	usb_put_dev(d->udev);
+ 	kfree(d);
+ err:
+ 	dev_dbg(&udev->dev, "%s: failed=%d\n", __func__, ret);
+@@ -1018,11 +1099,8 @@ void dvb_usbv2_disconnect(struct usb_interface *intf)
+ 
+ 	dvb_usbv2_exit(d);
+ 
+-	if (d->props->disconnect)
+-		d->props->disconnect(d);
+-
+-	kfree(d->priv);
+-	kfree(d);
++	usb_set_intfdata(intf, NULL);
++	dvb_usbv2_device_put(d);
+ 
+ 	pr_info("%s: '%s:%s' successfully deinitialized and disconnected\n",
+ 		KBUILD_MODNAME, drvname, devname);
+diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
+index 7e817ea506c6..c942a754aab8 100644
+--- a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
++++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
+@@ -13,6 +13,9 @@ static int dvb_usb_v2_generic_io(struct dvb_usb_device *d,
+ {
+ 	int ret, actual_length;
+ 
++	if (d->dead)
++		return -ENODEV;
++
+ 	if (!wbuf || !wlen || !d->props->generic_bulk_ctrl_endpoint ||
+ 			!d->props->generic_bulk_ctrl_endpoint_response) {
+ 		dev_dbg(&d->udev->dev, "%s: failed=%d\n", __func__, -EINVAL);
+-- 
+2.34.1
+
