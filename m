@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.24
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.20
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796382723;
-	b=ZhPxJyJp8RDVP7G49j2IqFgYeHKst9nrnZHwrsc8KaY8qOaTf64slNe+QMWUTIMebfOo
-	 Nk+Dg2hN4onGM3RMgpniNWYk+CXR9BB7+cwO1DXdDhhik1HBEbCQCP8zQOxJJZ6EbXi4+
-	 dPKxdKIbwOj+SiRP8m5ibkFUr++x9S6D9ErNbRtJIBl7yQumbHDWeEwSNo2jWlfBebj8T
-	 2lq8SV/NktU7VL5N3p1eBweZuNV1RZCcpBFFOWOmE7icmhTIC5zdm2AhGxEEcXKuN1JXx
-	 Jl1rWJihWjcogCfwS/evUNna4IQpnb0np6Ml3niv2h4pu4Iwv/ZPZ3P+ojMXIq8ggug==
+	t=1796382724;
+	b=Mr5FqZZ+aD1uc1jL0zulMjkR2i2/nLh7NznRF+pGSx2iu94Jx3gV9nZRjfVjALtmGudr
+	 z/ouhnmpJ/Y/5iULQD5eieovHSl0Z1oqyPxYdCeOYmCRe4mKjLmO4yOsnLERgcyN0EfWt
+	 Ib0GUpwoVaX722xATcxRoU890jtxHmNKAGr9Cgp772EBtSzBncsYXy8kOKaYDqxtUK1pz
+	 kViyqnByhGLhHS17iwvPsHCQd4dxkusD9H+OtPZj6MVyaq7IFxFgx/pMvZAgDuHY5YM+F
+	 er++hokYO2sUuPC1EWmXMW2zS3akmh3ypwoQ0Bt7LqMVCFDPFu39sFbP2TqI7kl4yaQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382724;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,76 +26,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GGkGpjhIrZHv5Nt/XENG6+w2JPUtMMnllgDWxg8gFbI=;
-	b=b+XtknuK1Fx5MsJqNRuLK2Di+QyL89D+TC7YBm0n1rP5HCB2ycGu+mXkMjx6oVj3mhBo
-	 L7Qu+pIzxdxfjy+tphGuRB63R1faGZzM/a6yIj2BG/uMbJxq1G0zl+5nMPdDx/w6sXLRm
-	 UVsfnT1/WoS82+OPPxu/MXdxHjiid8L+O60yx64Re8r2MiWs3YZfzYoT3wrKwtLluhMiP
-	 UdLh3U5QJSTqFNJwzvEIjpojpko13tWN9b6qJmEslPL/R/H2z4FnYctyXrzw3kRIS1uuq
-	 /lxqDOECCIPZupgqh6YTBcWdVZkSOvm5eiG1onyh/elEc0e/IGTOlM0fK0DV1BGnaLg==
+	bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
+	b=zAQDPh0/y/o/a+3QO0kfF1X+LC+8Dfu5mIPMba1mgBr4Jw/xkUggkL99yZM7o3MqQex7
+	 MAZneso0ZJ2k4tlCZ5PVjYaVmEeWDxpCE6/pgZayShyBjmM8A321DpDFcMwLkxEHDai5W
+	 N8olRJP6uijRN3WWrZ3gh2cgVnUjms82FdGIhkPdp1ZTrZ3UDlj4nNOdfJsqp9J3kDcLW
+	 8bglAbmFIvEQO2uv6MC8SRQSMw20i9bYpLGlqumWxTZ4PXfWTqDYFlrvvILCH6XZP9TI7
+	 lECd9WMKK3l2YmsnKdUyO3pZM2tv5mrFFtzgYwxzLr0diQJW9b3yluPivOBqhBVY12A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foss.st.com;
 	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=WdsAfxtc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.24
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013024.outbound.protection.outlook.com [52.101.72.24])
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="QPiU/E0X";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.20
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013020.outbound.protection.outlook.com [40.107.162.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE6B606A687;
-	Fri,  4 Dec 2026 11:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CE6B606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698AA606A697;
+	Fri,  4 Dec 2026 11:12:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698AA606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=WdsAfxtc
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=QPiU/E0X
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=npCQ3BrpFBY9R7T2enJq4RBMM984Qut50qJibYSrPIt9NWVI2z/i6Esz8WxXNzBUj3QQN7ruOF1nmMqz/x1e17fcgwdkamlJb682EhbF16jsCTvvycUr4r1IaD2RRggv897pdrRH3E6po7DM49oBGTq4rgoaeb9Wg9/78tDBceiRxVzhUvkB2LnDdiUe8zkmtE1qApnW5fRK7g26QdQGPR2T3fm/QBpiCKrDy6cHvXAi/PKD4/xspvh8GiLEp5KKA20hE+wwz4pFgIdUTI9nmsvDl9IrC9zj/PamlB3UCLhhKvrGXtRRzW5Z91ddVVeu6Jr/FxbBnoBZ6bx57ilxyA==
+ b=Qomh33u2JWpK3v0Tbo6ls7q/QkEqONyZZpi6APPrqH/ePmuz01KeK63MRabTW4mHvTGHvbh+DZoMssIn6X48FBgo9R5AqwbfmqI5QG2HJV1KE0tz7ZxectVPDGC+ZTKU2d4HjClusCLXdIc+/3MAtJtBarwh5D4CaLvcCXxQJO6dZRZuebkQfD2us5avRdhYm8fT+HZZ7UBPorcWaNV67BRWIWYWnJ+J1vLQaE2hvWwKh7cDGRHle0Rg61rc2oKWCUKKf/BSksftJsCRTuBAfx4GjfbzrZIjwf1ReiwYni1sTEQIfIN+VTwK17wDb9R11IMXLFDp48/8AzipzT5k5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GGkGpjhIrZHv5Nt/XENG6+w2JPUtMMnllgDWxg8gFbI=;
- b=ZpXW9Eorp6d6/yB9LpWWNs/Kls+ijCQ0RxC74VdjUtAkFECG3aBZd60tMzT94ofzrFJpY31qBI3A7gHM/S0sFzES6VR9qw44ZsNJcVZjZ7C2enY2/F3VwpwKoEHBSSCdHbJrcpR9MroqUUsEH2Xd/wBPOCOq/bV2MGKUhyzWXiPJdaczcuWVkIkXvhBFKxdSWn5u6IPXLQwTGM6ZLXThc2mWRHgSlFE8MEPrbgqdkZ+4ZWrgXXWw18hTnneiv31LagPU39r/VHqmPA2COGHrSamrMes43AYnz5G+hfaAIINSBXnFrCuifP9r7jt+S/TTJIiZrN29GABhcNfZu4QVTg==
+ bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
+ b=bV2oaIls/0HBphMVdZaTJJk4/juRON80OLs+QEOw7eBTpHsGO8PR3yQQX4RGbdntjOr6RBC/G1Lz1/DjCDwgznKMNB7MKDQOB3vuI51kUPhRj/xf38DA9OMKVIDa3qcvooEFY/1boYoH9s5rpv26rbsunClYTFOt9Qoq2Ig+d0G93wus96Xjxfo4spdFwY1b52+pd7i9HtuvAMu1KxJGipmq86Wn5UkqqiECHyyWHhm1vrohs+d2wNw63XhiV/n59fOUWdbOLhtI+Jybk8yQJnK9Miag2ExUHwqS03uCdfUuUQO/lgy6fsKZh4me6zf4T0uc+I/Yk1Ndm0tR4d3XJw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.59) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GGkGpjhIrZHv5Nt/XENG6+w2JPUtMMnllgDWxg8gFbI=;
- b=WdsAfxtcxOw2mCEpYTMdurxRhOSEiJbjJjfDxs1YRJHCPTEl4WHC3YcM0VB4nQ1qTkcvqnevS/GFFR9Wu7Qs2P+USlsmoL+DHw+2AtmrS7j0LUHxkdH2pn3nyoJu7/zMPG/F+H58PydEdROmxpRr3+p1CUWS/jW+B/Tp36YSBmjCeUdCXOG0FVXq9IqXrydGtS9PK3zENpZl364Jhm84wlhU5p4TxAAZFecm6HDHntB//dt1G3HC1rxbTu4t2lQIY5DfaRw4lXKXFujQGnKNR9eT0cFGhPP8DO2GoJ5vx4se9YuV4b8jT5Z/UgigtVevbJHhylbxsM/Blb/UGQRxCw==
-Received: from VIXP296CA0027.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:36e::7)
- by DB9PR10MB5884.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:398::20) with
+ bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
+ b=QPiU/E0XqR2kPadAmy4Ta4Znz2CQFYmLhUuGkxZFY87wYg57EVcnvUKsZzviAlUG6npltItnviJAJOuwBn2KRmOht6fW2dt2XhJ3QusZhYf88gt2gy+5VP3yMN4Ak+7LR5VDrfnTHOC1mEEKCBM3Jjco4PrV/xpK38i0Rfh+7j4DRIp3Cp+Gryv8UCbxKytri40tuthXgVBgDYuG6i9IVSmWyNH0JBnqhYwntDribsTWUE4+z7peEN6h1XRO6avLuYn/R0Pzuc1OxmjBtJizekLqsDPEUXihQoFRO9HSb/qSmA/64R4tQfbEMnBa4k6np3Tk14Jx/cfZJwFWaSJ4cw==
+Received: from DU2P251CA0008.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:230::10)
+ by VI1PR10MB8253.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:119::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 11:11:58 +0000
-Received: from MI3PEPF00008485.eurprd02.prod.outlook.com
- (2603:10a6:800:36e:cafe::16) by VIXP296CA0027.outlook.office365.com
- (2603:10a6:800:36e::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
+ 11:11:55 +0000
+Received: from DB3PEPF0000885A.eurprd02.prod.outlook.com
+ (2603:10a6:10:230:cafe::a4) by DU2P251CA0008.outlook.office365.com
+ (2603:10a6:10:230::10) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 11:11:57 +0000
+ Dec 2026 11:11:55 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MI3PEPF00008485.mail.protection.outlook.com (10.167.240.132) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DB3PEPF0000885A.mail.protection.outlook.com (10.167.242.5) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:11:57 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:11:55 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 12:13:18 +0100
+ 2026 12:12:59 +0100
 Received: from localhost (10.130.77.105) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 12:11:57 +0100
+ 2026 12:11:52 +0100
 From: Alain Volmat <alain.volmat@foss.st.com>
-Date: Fri, 4 Dec 2026 12:11:41 +0100
-Subject: [PATCH 10/11] media: stm32: dcmipp: isp: add 2 pads to be
- connected to isp-params & stats
+Date: Fri, 4 Dec 2026 12:11:33 +0100
+Subject: [PATCH 02/11] media: stm32: dcmipp: add enum to name ISP subdev
+ pads
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-10-e809f8c193e6@foss.st.com>
+Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-2-e809f8c193e6@foss.st.com>
 References: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-0-e809f8c193e6@foss.st.com>
 In-Reply-To: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-0-e809f8c193e6@foss.st.com>
 To: Hugues Fruchet <hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab
@@ -121,171 +121,168 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008485:EE_|DB9PR10MB5884:EE_
-X-MS-Office365-Filtering-Correlation-Id: 956e5501-e24e-4362-30f3-08df51f76967
+X-MS-TrafficTypeDiagnostic: DB3PEPF0000885A:EE_|VI1PR10MB8253:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6560f486-6d75-4f8a-c5ba-08df51f76822
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|261009223327099003|261009221227099003|261009223027099003|261009220027099003|3023799007|261009221727099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261021121427099003|261028144727099003|261021123027099003|261022105027099003|261026140227099003;
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021123027099003|261021121427099003|261022075727099003|261009221727099003|261009223027099003|261009220027099003|261009223327099003|261009221227099003|261102123227099003|261022105027099003|261026140227099003|261022115727099003|261028144727099003|18002099003|22082099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	PGz6NccKCVPcH74JGv5B5eIIa33hOI5f6gUMIKbQQD+mk/PVv06r9dHslXSF9G6AieO78+AibUFRBNiKbhWtS18sJHB8fRmm7h9RKgV3p9wg54iyyz8segqoHEEkVNaOPXOjinTr8805mSYcfjH534hpMegL7sR4z2HPSQPDLtzMeOdVZRKjf2lA/gKe0aHLE9KJ2KbrrMrVHh0DZxrmNHBSIisCLOgyUhkM1Jvhv4JoXfrtxcH/xmCP/vubOPRux54ThmuMUGIV6TVpXxbXikMF+UtpJhTb2VuTOj+gCwH+k4ZzRm0bTLa5OsGVaKDHU6PrbKDXfwXDqr/GJdPPF2Mv1SxSu+NTV0xeVLjHpbtGw+pWawUN1sQlg9EU8ytSsZbzz/15KZhCMi9IEF49KFw53CrY8k+XuGHGhxspm0PWqAX+pikPYZ+x8C5bGITT3xCdFb4P4YfDLleRFSBJAv4b3UGdeiq8X6kkIzAa9+3UrEHST6qHQ9sJf/chbDYgwCbfOfRK+CWNRvDdAZh0oPK57hAss7gBVqvzEdVlyQXpYbDKqyQodvTdzuuNPMTbZVIECNSH7OBv5Vm01ni20fsNEJRo8FzYlFIzEebILIW7qaxAl3CMe39bFus+hJ1xVtKSBZGm4FmII80f5EARbsRs6d+8zNqnrskRwKDyBPQ2ung4fREVzA8Wa/eUXjZgNtJnvTayyXRg2DR76HJWJw==
+	K0+UxCqdp6MH52TAfNsege/i8DbLQta0riQ6/FRq2LjxxMTnTnladkGmBn1D2cJ+3XRCpu9lKv+SdLZiAb0jRODAB15ZherIXklsI14ePy58mPsiIxD3esIazP04KeXOggsYgFCevc0KMkk87cmH6HYKbGR4qgmjOydEdq1p3LNAysROLBEbmyGYpDPm+bJTg+xhVppxF1oy8rUqfIXzKLx9KXnORsPG0TKEFYs4eIHuZrA9AtBy9oaV3hoyz1tQYKgPkyNNLgEJbcNTA9B7zr8enzenZyL8kuyV3IymQpLTnTddu9iUSSdPTMaJLu9+dUk8JbGpg7DhS7TXjUMbzo829XVzzxBN+U+Eh4UPA3HSlAx/NTAglGMhSSxyUjQbKyQ9m7nFA19MajmABW3lz8K27c/ms+NKVkuhV5CwK7vZY/gugyJXnt+fju8vUNKdqeXu8oM1lxRRq4kwR7tHZyMqAMWdUiq5hWfKoFXFtrcypJuuDq5mZ0YBkWA/QyAbGh3ov/YkndqHuWjVUeKYm6qOwqw2fzG6snOjG+mIQDRm5yLAP7h97o2IwEPhlNoZnqli2oXh1ClUw5O0Vg3gTtzjrrRaK6UtS2h0aX04fGnon9l5jpBoOY95TMaIdOCgZRxkVm0hhqqtxXq2EIwqwsHFPowg4vxJzby1U6YDv7F9A32CAdUvXwRu2Fytuz0IsrJeKhiMYu9/atfq238SCQ==
 X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(261009223327099003)(261009221227099003)(261009223027099003)(261009220027099003)(3023799007)(261009221727099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261028144727099003)(261021123027099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022075727099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009223327099003)(261009221227099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022115727099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	tP821zWc6VOQPehYdKpwZ6WZ7BWS8qsiFD6iX4P0ssYW8A9li+BB0I5gav1JL1VTKswvuWffZRlS+ZCHK1iGPVZH50SpEUrp7VzxPut8papAG7H1wepZECxcjNzh48Bv6MiBu6Dpzq3KFYGWQwk4fJ7i9ivvLD3T40c+WsscqaDGQs+GUOi2Sg+3Bnp27dRVIviJjnczNoVu72r+aNzCUfIu6NK2+BMR8q8YVCWPmJFLMfJMtjnWpMv6nM9hgV5UqfNpOglrSq6AS+KPV96b9VnPa5s+NTljMhvyVrR0SczX0RNeLfVY1vU+b0D1I5FYo6e/vhKlcbg5B051A9bsawbNCLlPlOP/+AQLrirp2yWEnSaaxdPqlYkp0IQpsp8pS849YCWOAaBAo5wb1mLww6gwqbgdOQyrl87hiSTj3X6mGzJt1W8ATDxx+wEfFd/T
+	gjFZ45ebP0FbnggpnzFgTHloxUKWVVUJP/w2/fnWCVO85WRIGysAr/b+MPynOcZ1Y+vTfvlHp94d8/gq4zrWdm5ggsB6YKgSnyxgJMuJ54IKoRD38PA1UNdb7FQJVCmqGRUdZ3mWTOZb8BThc3x9pGfUVP++bLc4Sr6QXfBbdNMW/rZVLoZ4mJCHl/gACmdlP4q0unog/CCfLvzDLCD0T+65irax2cpof9uQo14wVer75i3dmaD9bytGLLHUGEcjKpP8v+xhJh6FS5/inABCjfvEsZaTiMMPPDXA5H4SuWbltcS6RRmtOILQjeMnucanv3kMkcZZukztpNqA2t8qy+/Nty8Pt05OiQTfF0pN3m5Wf859GTL97rlitjQ5kdxheM5YYYby4GOtff6Ck3PKxmnxdM6Wpcq9VvELOj7xIW9cztgxIRiCzZ07cXxmcLnH
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:11:57.6328
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:11:55.4649
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 956e5501-e24e-4362-30f3-08df51f76967
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6560f486-6d75-4f8a-c5ba-08df51f76822
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008485.eurprd02.prod.outlook.com
+	DB3PEPF0000885A.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB5884
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB8253
 
-Addition of pad 3 and pad 4 into the dcmipp-isp subdevice in order to
-connect the isp parameter output device and isp stats capture device.
+Introduce an enum dcmipp_isp_pad in order to use macros
+to identify a pad instead of magic numbers.
 
 Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
 ---
- .../platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 52 ++++++++++++++++++++--
- 1 file changed, 48 insertions(+), 4 deletions(-)
+ .../platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 41 +++++++++++++---------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-index 2d941f1e867c..381a80f7c383 100644
+index 2ddb1e27c5bb..d8ce12a2cbcb 100644
 --- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
 +++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-@@ -39,6 +39,7 @@
- 
- #define DCMIPP_CMSR2_P1VSYNCF	BIT(18)
- #define DCMIPP_CMSR2_P2VSYNCF	BIT(26)
-+#define IS_META_PAD(pad) ((pad) >= DCMIPP_ISP_PAD_SINK_PARAMS)
- 
+@@ -40,6 +40,14 @@
  #define ISP_MEDIA_BUS_SINK_FMT_DEFAULT MEDIA_BUS_FMT_RGB565_1X16
  #define ISP_MEDIA_BUS_SRC_FMT_DEFAULT MEDIA_BUS_FMT_RGB888_1X24
-@@ -48,6 +49,8 @@ enum dcmipp_isp_pad {
- 	DCMIPP_ISP_PAD_SINK_VIDEO,
- 	DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN,
- 	DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX,
-+	DCMIPP_ISP_PAD_SINK_PARAMS,
-+	DCMIPP_ISP_PAD_SOURCE_STATS,
- 	DCMIPP_ISP_PAD_MAX
- };
  
-@@ -97,9 +100,11 @@ static void dcmipp_isp_adjust_fmt(struct v4l2_mbus_framefmt *fmt, u32 pad)
- static int dcmipp_isp_init_state(struct v4l2_subdev *sd,
- 				 struct v4l2_subdev_state *state)
- {
--	for (unsigned int i = 0; i < sd->entity.num_pads; i++) {
--		struct v4l2_mbus_framefmt *mf;
-+	struct v4l2_mbus_framefmt *mf;
-+	unsigned int i;
- 
-+	/* Initialize the sink & source pads of data */
-+	for (i = 0; i < DCMIPP_ISP_PAD_SINK_PARAMS; i++) {
- 		mf = v4l2_subdev_state_get_format(state, i);
- 		*mf = fmt_default;
- 		mf->code = IS_SRC(i) ? ISP_MEDIA_BUS_SRC_FMT_DEFAULT :
-@@ -118,6 +123,15 @@ static int dcmipp_isp_init_state(struct v4l2_subdev *sd,
- 		}
- 	}
- 
-+	/* Initialize isp params & isp stats pads */
-+	mf = v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_PARAMS);
-+	mf->width = 0;
-+	mf->height = 0;
-+	mf->field = V4L2_FIELD_NONE;
-+	mf->code = MEDIA_BUS_FMT_METADATA_FIXED;
++/* enum for the isp pads */
++enum dcmipp_isp_pad {
++	DCMIPP_ISP_PAD_SINK_VIDEO,
++	DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN,
++	DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX,
++	DCMIPP_ISP_PAD_MAX
++};
 +
-+	*v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_STATS) = *mf;
-+
- 	return 0;
- }
- 
-@@ -125,6 +139,14 @@ static int dcmipp_isp_enum_mbus_code(struct v4l2_subdev *sd,
- 				     struct v4l2_subdev_state *state,
- 				     struct v4l2_subdev_mbus_code_enum *code)
- {
-+	if (IS_META_PAD(code->pad)) {
-+		if (code->index)
-+			return -EINVAL;
-+
-+		code->code = MEDIA_BUS_FMT_METADATA_FIXED;
-+		return 0;
-+	}
-+
- 	return dcmipp_pixelpipe_enum_mbus_code(DCMIPP_ISP, code);
- }
- 
-@@ -132,6 +154,9 @@ static int dcmipp_isp_enum_frame_size(struct v4l2_subdev *sd,
- 				      struct v4l2_subdev_state *state,
- 				      struct v4l2_subdev_frame_size_enum *fse)
- {
-+	if (IS_META_PAD(fse->pad))
-+		return -EINVAL;
-+
- 	return dcmipp_pixelpipe_enum_frame_size(DCMIPP_ISP, fse);
- }
- 
-@@ -144,6 +169,12 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
- 	    v4l2_subdev_is_streaming(sd))
- 		return -EBUSY;
- 
-+	/* Metadata pads have a fixed format */
-+	if (IS_META_PAD(fmt->pad)) {
-+		fmt->format = *v4l2_subdev_state_get_format(state, fmt->pad);
-+		return 0;
-+	}
-+
- 	dcmipp_isp_adjust_fmt(&fmt->format, fmt->pad);
+ static const struct v4l2_mbus_framefmt fmt_default = {
+ 	.width = DCMIPP_FMT_WIDTH_DEFAULT,
+ 	.height = DCMIPP_FMT_HEIGHT_DEFAULT,
+@@ -137,7 +145,7 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
  
  	if (IS_SINK(fmt->pad)) {
-@@ -260,7 +291,8 @@ static int dcmipp_isp_set_selection(struct v4l2_subdev *sd,
+ 		struct v4l2_mbus_framefmt *src_fmt =
+-			v4l2_subdev_state_get_format(state, 1);
++			v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN);
+ 		struct v4l2_rect r = {
+ 			.top = 0,
+ 			.left = 0,
+@@ -146,18 +154,18 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
+ 		};
+ 
+ 		/* Adjust SINK pad crop/compose */
+-		*v4l2_subdev_state_get_crop(state, 0) = r;
+-		*v4l2_subdev_state_get_compose(state, 0) = r;
++		*v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO) = r;
++		*v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO) = r;
+ 
+ 		/* Forward format to SRC pads */
+ 		*src_fmt = fmt->format;
+ 		src_fmt->code = dcmipp_pixelpipe_src_format(fmt->format.code);
+-		*v4l2_subdev_state_get_format(state, 2) = *src_fmt;
++		*v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX) = *src_fmt;
+ 	} else {
+ 		struct v4l2_mbus_framefmt *sink_fmt =
+-			v4l2_subdev_state_get_format(state, 0);
++			v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 		struct v4l2_rect *compose =
+-			v4l2_subdev_state_get_compose(state, 0);
++			v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 
+ 		fmt->format = *sink_fmt;
+ 		fmt->format.code = dcmipp_pixelpipe_src_format(sink_fmt->code);
+@@ -166,8 +174,9 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
+ 			fmt->format.height = compose->height;
+ 		}
+ 		/* Set to the 2nd SRC pad */
+-		*v4l2_subdev_state_get_format(state, fmt->pad == 1 ? 2 : 1) =
+-			fmt->format;
++		*v4l2_subdev_state_get_format(state, fmt->pad == DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN ?
++					      DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX :
++					      DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN) = fmt->format;
  	}
  
- 	/* Update the source pad size */
--	for (pad = 1; pad < sd->entity.num_pads; pad++) {
-+	for (pad = DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN;
-+	     pad <= DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX; pad++) {
- 		src_fmt = v4l2_subdev_state_get_format(state, pad);
- 		src_fmt->width = s->r.width;
- 		src_fmt->height = s->r.height;
-@@ -431,12 +463,23 @@ static int dcmipp_isp_disable_streams(struct v4l2_subdev *sd,
- 	return 0;
- }
+ 	/* Update the selected pad format */
+@@ -266,7 +275,7 @@ static int dcmipp_isp_set_selection(struct v4l2_subdev *sd,
+ static void dcmipp_isp_config_demosaicing(struct dcmipp_isp_device *isp,
+ 					  struct v4l2_subdev_state *state)
+ {
+-	__u32 code = v4l2_subdev_state_get_format(state, 0)->code;
++	__u32 code = v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO)->code;
+ 	unsigned int val = 0;
  
-+static int dcmipp_isp_get_selection(struct v4l2_subdev *sd,
-+				    const struct v4l2_subdev_client_info *ci,
-+				    struct v4l2_subdev_state *state,
-+				    struct v4l2_subdev_selection *s)
-+{
-+	if (IS_META_PAD(s->pad))
-+		return -EINVAL;
-+
-+	return dcmipp_pixelpipe_get_selection(sd, ci, state, s);
-+}
-+
- static const struct v4l2_subdev_pad_ops dcmipp_isp_pad_ops = {
- 	.enum_mbus_code		= dcmipp_isp_enum_mbus_code,
- 	.enum_frame_size	= dcmipp_isp_enum_frame_size,
- 	.get_fmt		= v4l2_subdev_get_fmt,
- 	.set_fmt		= dcmipp_isp_set_fmt,
--	.get_selection		= dcmipp_pixelpipe_get_selection,
-+	.get_selection		= dcmipp_isp_get_selection,
- 	.set_selection		= dcmipp_isp_set_selection,
- 	.enable_streams		= dcmipp_isp_enable_streams,
- 	.disable_streams	= dcmipp_isp_disable_streams,
-@@ -493,6 +536,7 @@ struct dcmipp_ent_device *dcmipp_isp_ent_init(const char *entity_name,
- 	const unsigned long pads_flag[] = {
- 		MEDIA_PAD_FL_SINK, MEDIA_PAD_FL_SOURCE,
- 		MEDIA_PAD_FL_SOURCE,
-+		MEDIA_PAD_FL_SINK, MEDIA_PAD_FL_SOURCE,
- 	};
+ 	/* Disable demosaicing */
+@@ -298,7 +307,7 @@ static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
+ 	struct media_link *link;
+ 
+ 	for_each_media_entity_data_link(isp->ved.ent, link) {
+-		if (link->source != &isp->ved.pads[2])
++		if (link->source != &isp->ved.pads[DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX])
+ 			continue;
+ 
+ 		if (!(link->flags & MEDIA_LNK_FL_ENABLED))
+@@ -314,8 +323,8 @@ static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
+ static void dcmipp_isp_config_decimation(struct dcmipp_isp_device *isp,
+ 					 struct v4l2_subdev_state *state)
+ {
+-	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
+-	struct v4l2_rect *compose = v4l2_subdev_state_get_compose(state, 0);
++	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
++	struct v4l2_rect *compose = v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 	u32 decr;
+ 
+ 	decr = (fls(crop->width / compose->width) - 1) << DCMIPP_P1DECR_HDEC_SHIFT |
+@@ -331,7 +340,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 				     u32 pad, u64 streams_mask)
+ {
+ 	struct dcmipp_isp_device *isp = v4l2_get_subdevdata(sd);
+-	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
++	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 	struct v4l2_subdev *s_subdev;
+ 	struct media_pad *s_pad;
  	int ret;
+@@ -341,7 +350,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 		return 0;
  
+ 	/* Get source subdev */
+-	s_pad = media_pad_remote_pad_first(&sd->entity.pads[0]);
++	s_pad = media_pad_remote_pad_first(&sd->entity.pads[DCMIPP_ISP_PAD_SINK_VIDEO]);
+ 	if (!s_pad || !is_media_entity_v4l2_subdev(s_pad->entity))
+ 		return -EINVAL;
+ 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
+@@ -353,7 +362,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 		reg_set(isp, DCMIPP_P1FSCR, DCMIPP_P1FSCR_PIPEDIFF);
+ 
+ 	/* Configure Statistic Removal */
+-	crop = v4l2_subdev_state_get_crop(state, 0);
++	crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 	reg_write(isp, DCMIPP_P1SRCR,
+ 		  ((crop->top << DCMIPP_P1SRCR_FIRSTLINEDEL_SHIFT) |
+ 		   (crop->height << DCMIPP_P1SRCR_LASTLINE_SHIFT) |
+@@ -389,7 +398,7 @@ static int dcmipp_isp_disable_streams(struct v4l2_subdev *sd,
+ 		return 0;
+ 
+ 	/* Get source subdev */
+-	s_pad = media_pad_remote_pad_first(&sd->entity.pads[0]);
++	s_pad = media_pad_remote_pad_first(&sd->entity.pads[DCMIPP_ISP_PAD_SINK_VIDEO]);
+ 	if (!s_pad || !is_media_entity_v4l2_subdev(s_pad->entity))
+ 		return -EINVAL;
+ 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
 
 -- 
 2.34.1
