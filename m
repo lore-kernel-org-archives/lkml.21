@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400101;
-	b=TzoMmKjL0CQ8puby2q5Oqho7sHrMHqbfH+2UaCeUtM6u09b2xG2k55v9tGl7PADuBsPy
-	 yShxg8Jrc2Qkjet4z5HnotCm/OagXBQCf6n4duZ+J6Tt/vjsZP0yLDadxVbRkAGD7hIQ1
-	 bSNgEPnxuJGBnzjuDqD58h1yJV0kHfjDiT/bdy0pukpzim1nkSYe34fUqHSq8yTU+PKiJ
-	 5NA4XrrN+Pl7qcaSdllh7959WYRnM5EnEIr16b1GimIBfx/tYpvrAgiWs4Eb//TPqQiER
-	 koeKFuwhmJTJe9GRYXJBu5waCg99ZC5cK0jHrschsogAW+Ox9dLm90zxR56pofNKL1Q==
+	t=1796400105;
+	b=WK9IiLjrQlU4ZtkvUDSsoms0l39HySJvcEoyrERdniF6MKauSpl9fzc/3KUQFG0xX5zK
+	 VR32LkTjUOZuC9sQLLOBs12+rZtVtlgPC9WT5IExtBYeUxUZHyWpeG+GdWIAQcPGljqfZ
+	 3LZDmvM90Fy8mR8HARN144502sGUNpXyBEeAMA08nogStwJr1c4GcCBdLXhgoZ0fKh6G+
+	 oc7aep3l+QxLgsiTBzwn42L0IAxtATxYfkIJd2xPZeRb/y/nOnwf9gjAVisqqX9RVNgFN
+	 7p4+UEBoDA+Awbx21BxzNY6tlKAyq+O/tfP/Vn4LtNzHuS/FBtE9I75/OkSwW3J2kuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400105;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=4WHPFj8pBf9zCtL9+nbgCvR3GUem7SD5D+Ybrzvjy18=;
-	b=fMAgVmQ2spFnQ8aCyMrMXN+7w+oaKVlheEmF8Afs2F+FI9NVDL0w//sIIVzSGdYV7u27
-	 h6SjrjLMJ3j9sNth9omQ1EdYNolK9NQKOw338SxocCCcHw3mzAV91HdrZzzi6/iVgM7rO
-	 iSa/hWXTKluIKvzJhXwJGEfHM8+lQjzhXHCWaCI1033ce1TC+zokNiTDoiEKv5V/LSy99
-	 N+m2q1qWs/t9pFkAJ7owl9D0jeDY1KDenV7JYnGkbywrNSK2TpMGO+gUKNun9a3J2rRhX
-	 vXcpH/PFiZsK/jOzFzZb9yNYvX0oXQhHPryLtqCz3pR6kFr6azc6LSZwQkLpBAywr3w==
+	bh=UFWzFIjDZWEPhPAx/cG3ti3lRJQ8vNDVoac7IHycnDg=;
+	b=azZmzux9dUquMxmO7D8DUFsD4wkoiTzKMaaA77RhCx8WmWlqQNwCrNj+j4jPYZlTpxlJ
+	 CjD2yOukI91UT7G1us1qQBTD+Uf3VzB/f2vFAeyD9mA+Zsmwd4tpmZzSLCJ4oYXROZHgJ
+	 mjzZFMtClGlm//4IP1Jc6qBxswVuu8ieigejche0I9rqPlGKKgTNTdAPCNW/5y6jeq+RH
+	 Fz7hA0tEQ1/5PjaJQFAHazGY1x3PjW4zg4W04jjEd3vy51MozApbHJl90fn63Glp+OZxb
+	 y6Xz8idCKwI1AsoSj9mpcl5ZNbHHwhkeZynjqbgWGtOhK2MgGmPlr9Z2UAlZ9OVfXOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FbiqiyCc;
-	arc=none smtp.remote-ip=209.85.217.97
-Received: from mail-vs1-f97.google.com (mail-vs1-f97.google.com [209.85.217.97])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AlhhbAfY;
+	arc=none smtp.remote-ip=209.85.222.227
+Received: from mail-qk1-f227.google.com (mail-qk1-f227.google.com [209.85.222.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D0DF606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D0DF606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3BB606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:01:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3BB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FbiqiyCc
-Received: by mail-vs1-f97.google.com with SMTP id ada2fe7eead31-7d2b25786d9so624402137.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:01:40 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AlhhbAfY
+Received: by mail-qk1-f227.google.com with SMTP id af79cd13be357-94a7cf5badbso150687485a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:01:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400100; x=1797004900;
+        d=1e100.net; s=20260707; t=1796400104; x=1797004904;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4WHPFj8pBf9zCtL9+nbgCvR3GUem7SD5D+Ybrzvjy18=;
-        b=XMFfLg+y3j1vZrn75tRmClLQrqJbkxG9J6lhbJQRKTL2hzwGdAijy3qkDua29gn8XO
-         v0lSTDxd84fcu2ssNQh+rr+2xsEY9cL+PIL/XETE0f+IYrgAVukM5vO1mCjD5IjJPYxs
-         9pK8olTtguXQVqPHR7rElamrN4Uvg9BEjkfKXdjR6UNfsALDSO9mWuPK3mXjvmZ+mE25
-         9LfTsPw/GHCZHyGfgjihQNMaNB+e97uiwyoepYyWmdGnexPcH1uEFVDG7c8LbeUYBY1V
-         zK3TUZWkiVy0ZjtAcMbc93fjsPvoyJxjLetK9vdQynA+rbJ9KQXz4nKwiwXss10IDb6n
-         d2rA==
-X-Forwarded-Encrypted: i=1; AL+hErGsppy8N2kYzDHwz76+p3A43U2DIyK1st3hYyZQCzrDeIhg+aC0tcUSLPW1EZhpgg2mIiAMmfRxmHOzX3A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vykrXRRR1uqJkuYY+MGuTMyOfXZiWLHKzBRalsGOwrSUnFSgO
-	Loe4OWKoE0Wgjh0A4onUnq8snlx/5cS0yuL8xRQ6XDiFSLt4lBHnFuPHK3qPw226P6iRKYY/LYd
-	JiqA0HaVtVb0bDOkq1jmkOkqx93fq8abybuc9wR5ktaB6QJ5UX1OmKMqUg/fr4ouo/aL64w6br9
-	dCvApgWFRBI6QaHXgXuOELAC/OgJIXmogRzJK7/OMkJ87u0ZnfXQeByGf3ToIKXosDOi+ch8VFJ
-	G8L42X7cWRPSawNNrFG
-X-Gm-Gg: AZFdTZdwN4oTBO2O8jAYrlHZSYCy3c9KR0ODXbHWopTu7m3hPbniUXZlrZIcUYV4R+R
-	e8ZBQBxZyRIXZ3GAAwjhpE8nvLMJVEjWAck5F39f+8UJ98W84YKpF0yMZCVVF5I4cCCX6X3vAw2
-	kET5gLCEG4UbAWa2VIrjsc687XCPqikey7KLs2nVEF1RYzNLQ6uDpTj4RSnJZKhzPCbht3XEveU
-	m+gBqvaEIKlxCPuDEzBLa3dsRcfTXcNSJ1Uo1VuAKqTi1nAejsbAxOzIHfi1CbWfIJAPIxeWyzp
-	FLP+AEeEQheMvyBRNQZqEwYEk77b3Jd9ZOuDPLmOX9LADBZSZmKby+kxzqgyWYRmJzeBOr8zWlc
-	f2AT3q1P8iH7hRhdefX1SQ4dctUt7F3TCYF+S49wfj8IE+74zDKYHRegLJ5eRCohG2lsTBpSGvS
-	u5ogrUbomStnvp1+z4KNa0iEe6GUBr6IrUUQ==
-X-Received: by 2002:a05:6102:3fa3:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7daec315ffcmr2151204137.0.1796400100049;
-        Fri, 04 Dec 2026 08:01:40 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id ada2fe7eead31-7dae9065676sm19048137.0.2026.12.04.08.01.39
+        bh=UFWzFIjDZWEPhPAx/cG3ti3lRJQ8vNDVoac7IHycnDg=;
+        b=1+Iayrzax6gzfOT0MHGeIed7orcHwH+qwh1J6TjVoJVVIu9K9G//cYLavxgYwSlmMn
+         D9oTmIae5jm/RiQuy4BZzoorYXHCKJDVg/GWpf70aGAh0zoNHGJWIEZvqIgDikxy6OWx
+         pGczPUSVqT+SKErsK8QuDdPKzu4Vit3jkv46T3Sjdkf0j9xeArO5LnSsLii4LLX71UcM
+         slJydoLBTjHOMmZanYmhtZhlnpxfgKR1Z4Y9axDJ0umHFVilb2l+lN0vKpKsJ9/JyP9p
+         jdzG9WvOD/AxwvwECCFT3MPl5UaqTFgBNfzZO+TnWP3lwgZkZUJLZEx/TEcYlBUpqyo+
+         NnoA==
+X-Forwarded-Encrypted: i=1; AL+hErHjqRqJfnyTI6+uxqQMevaIUVcRN5xqptKjlGeYulo980KFaqjF6QmQvoAzQ7HFek/PXnEOWLdMlAIKzGs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UTznDh1p6MmB7EqWOfqeknbtsIpHP5IU1CmsDi+BBjfooHo0K
+	mBkZniBTJ3QaJdUtxbAAdmbTyrswOh1pNTuO80oZ3VgJH8OsnQhfsl0Ztd4PThBO/aZy7Amkhte
+	kPxm5EQQefA19CtLIdvlNKJASn8DT10488nsbf4o2MEOrUeuwnD36DOm710tKHB3+5/PzUhRAv3
+	qlDAbLLfFkIllpEEigMA+teZB+rk4xUwpb/+khintVEj6vswkgASu/YWEHroGoxiYzJfh/Cjw80
+	HFklZWA+B/tYsbZLT8E
+X-Gm-Gg: AZFdTZeCBVA3F8pFq9e3ULZKzq6fFfaARyqJYNrPyH9ESE4fu07wLBHoJOt/uV7pRRK
+	liPY3FqoxU5V6L81IAmWsxRklxuE8+FPxrDXsehNB9g5eZ2NkwQOU+4GEpBA0Ngty3FB/ILozBA
+	7tNxLouTlri3gDyJ3RLN69gTo0hgBusn65qfs8dw+19DVvIp0qJUYwhugO5EV40+CRN2YmpeaZe
+	jn5gD8YyceMkBRijtDsylN9fecANe+sYhn+9xRKdPCIpzyRR7hxKQ4V3WyaPTPimoB78/9iizce
+	5Bb0R4Sd3rxO13oqou4m+cWbAl6RHCNeOSAn29Uxys8ac2qGL5JOMfHoxh26SI523pFeHPpMHoD
+	lNr0czFw5Lzs5r3tSHXBEChCK6pNA35tS74K4ZvyoordiiAgFAkAFr0v/v6dCTn49iuncUrmujO
+	GjOgluamFb7kiSoqiIXj+ZPrYkwvJU56Z1Mj8w
+X-Received: by 2002:a05:620a:480b:b0:949:73f3:837 with SMTP id af79cd13be357-94a82bdddf9mr387224785a.24.1796400104323;
+        Fri, 04 Dec 2026 08:01:44 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a7e73faccsm21699885a.6.2026.12.04.08.01.44
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 08:01:40 -0800 (PST)
+        Fri, 04 Dec 2026 08:01:44 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921dfb7ca12so22296226d6.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:01:39 -0800 (PST)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-990c957f129so2067922241.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:01:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796400099; x=1797004899; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796400103; x=1797004903; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4WHPFj8pBf9zCtL9+nbgCvR3GUem7SD5D+Ybrzvjy18=;
-        b=FbiqiyCcjc0EsfgBd6su4NpIwBk85ygEk7PMQcgHofLKcmdmzzsfufDDvB8dMhcIbd
-         8OA2+E7y67FcjyI923dZrjoBR42WLWJ7bnkZtoR9v9/Be06fx4mQZpdaGSQgbT8NWLpy
-         7NmrI8664lVRS5Xwy2E6wLbQ/g7efiz5SCLsE=
-X-Forwarded-Encrypted: i=1; AL+hErESduR7VCj3BPhG8aQT8aWqzFXU+GMlids1FvVlO6PkVBbVh88k5+iFYdnzNYkctamc8Gy0hQxoLga7Ess=@vger.kernel.org
-X-Received: by 2002:a05:6214:3b8a:b0:921:3369:a766 with SMTP id 6a1803df08f44-921e24793eamr39942186d6.37.1796400099201;
-        Fri, 04 Dec 2026 08:01:39 -0800 (PST)
-X-Received: by 2002:a05:6214:3b8a:b0:921:3369:a766 with SMTP id 6a1803df08f44-921e24793eamr39941366d6.37.1796400098438;
-        Fri, 04 Dec 2026 08:01:38 -0800 (PST)
+        bh=UFWzFIjDZWEPhPAx/cG3ti3lRJQ8vNDVoac7IHycnDg=;
+        b=AlhhbAfYdojJ+a5V5pB0qEgeRbZxwe/wZAZ4EBHDpmCKTnhRz5asB1MG8058xLqbEp
+         2gxZWHk9yZLLcPWOsVJqjGGiTHBzvE8P1903kPYkH/xK5JN4HaxD/oOQ0mXU4/8PSV4F
+         rUxRmrdjAr8Ompw5T5byUwgD1BX0lxZGofIsc=
+X-Forwarded-Encrypted: i=1; AL+hErFIkg4Ge1yhz4qPiB1NlJWmBGDmMnMK4yjhq4hSABpS0Q2LbNXbG9KvQY6IXDEN6hJ+LPecyY5YsW78TDo=@vger.kernel.org
+X-Received: by 2002:a05:6102:510b:b0:7d2:ca2b:ad5b with SMTP id ada2fe7eead31-7dad6b46323mr4204876137.42.1796400103392;
+        Fri, 04 Dec 2026 08:01:43 -0800 (PST)
+X-Received: by 2002:a05:6102:510b:b0:7d2:ca2b:ad5b with SMTP id ada2fe7eead31-7dad6b46323mr4204770137.42.1796400102651;
+        Fri, 04 Dec 2026 08:01:42 -0800 (PST)
 Received: from mgmt5.dhcp.broadcom.net ([192.19.222.250])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.36
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:01:37 -0800 (PST)
+        Fri, 04 Dec 2026 08:01:41 -0800 (PST)
 From: Siva Reddy Kallam <siva.kallam@broadcom.com>
 To: leonro@nvidia.com,
 	jgg@nvidia.com,
@@ -109,10 +109,11 @@ Cc: netdev@vger.kernel.org,
 	ajit.khaparde@broadcom.com,
 	dharmender.garg@broadcom.com,
 	sachin.holla@broadcom.com,
+	Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>,
 	Siva Reddy Kallam <siva.kallam@broadcom.com>
-Subject: [RDMA v2 05/13] RDMA/bng_re: Add GID verbs
-Date: Fri,  4 Dec 2026 07:47:57 -0800
-Message-ID: <20261204155249.1002019-6-siva.kallam@broadcom.com>
+Subject: [RDMA v2 06/13] RDMA/bng_re: Add PD verbs
+Date: Fri,  4 Dec 2026 07:47:58 -0800
+Message-ID: <20261204155249.1002019-7-siva.kallam@broadcom.com>
 X-Mailer: git-send-email 2.43.5
 In-Reply-To: <20261204155249.1002019-1-siva.kallam@broadcom.com>
 References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
@@ -128,458 +129,251 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Sachin Holla <sachin.holla@broadcom.com>
+From: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
 
 This patch adds below verbs.
-- bng_re_add_gid
-- bng_re_del_gid
+- bng_re_alloc_pd
+- bng_re_dealloc_pd
 
-Signed-off-by: Sachin Holla <sachin.holla@broadcom.com>
+Signed-off-by: Suresh Rupanagudi <suresh.rupanagudi@broadcom.com>
 Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
+Signed-off-by: Sachin Holla <sachin.holla@broadcom.com>
 ---
- drivers/infiniband/hw/bng_re/bng_dev.c   |   3 +
- drivers/infiniband/hw/bng_re/bng_res.c   |  17 +-
- drivers/infiniband/hw/bng_re/bng_res.h   |  26 +++
- drivers/infiniband/hw/bng_re/bng_sp.c    | 200 +++++++++++++++++++++++
- drivers/infiniband/hw/bng_re/bng_sp.h    |  13 ++
- drivers/infiniband/hw/bng_re/bng_verbs.c |  69 ++++++++
- drivers/infiniband/hw/bng_re/bng_verbs.h |   3 +-
- 7 files changed, 329 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/bng_re/bng_dev.c   |  3 ++
+ drivers/infiniband/hw/bng_re/bng_res.c   |  7 +++-
+ drivers/infiniband/hw/bng_re/bng_res.h   |  3 ++
+ drivers/infiniband/hw/bng_re/bng_sp.c    | 27 ++++++++++++++-
+ drivers/infiniband/hw/bng_re/bng_sp.h    |  8 +++++
+ drivers/infiniband/hw/bng_re/bng_verbs.c | 43 ++++++++++++++++++++++++
+ drivers/infiniband/hw/bng_re/bng_verbs.h |  8 +++++
+ include/uapi/rdma/bng_re-abi.h           |  5 +++
+ 8 files changed, 102 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/infiniband/hw/bng_re/bng_dev.c b/drivers/infiniband/hw/bng_re/bng_dev.c
-index 174d0523709e..34b65b52e7a2 100644
+index 34b65b52e7a2..cec881c28640 100644
 --- a/drivers/infiniband/hw/bng_re/bng_dev.c
 +++ b/drivers/infiniband/hw/bng_re/bng_dev.c
-@@ -40,6 +40,8 @@ static const struct ib_device_ops bng_re_dev_ops = {
- 	.disassociate_ucontext	= bng_re_disassociate_ucontext,
- 	.mmap			= bng_re_mmap,
+@@ -42,6 +42,9 @@ static const struct ib_device_ops bng_re_dev_ops = {
  	.mmap_free		= bng_re_mmap_free,
-+	.add_gid		= bng_re_add_gid,
-+	.del_gid		= bng_re_del_gid,
+ 	.add_gid		= bng_re_add_gid,
+ 	.del_gid		= bng_re_del_gid,
++	.alloc_pd		= bng_re_alloc_pd,
++	.dealloc_pd		= bng_re_dealloc_pd,
++	INIT_RDMA_OBJ_SIZE(ib_pd, bng_re_pd, ib_pd),
  	INIT_RDMA_OBJ_SIZE(ib_ucontext, bng_re_ucontext, ib_uctx),
  };
  
-@@ -346,6 +348,7 @@ static void bng_re_dev_uninit(struct bng_re_dev *rdev)
- 
- 	bng_deinit_mpc(rdev);
- 	bng_re_free_xid_tables(&rdev->bng_res);
-+	bng_sp_cleanup_sgid_tbl(&rdev->bng_res.sgid_tbl);
- 
- 	if (test_and_clear_bit(BNG_RE_FLAG_TBLS_ALLOC_INITED, &rdev->flags))
- 		bng_res_free_tbls(&rdev->bng_res);
 diff --git a/drivers/infiniband/hw/bng_re/bng_res.c b/drivers/infiniband/hw/bng_re/bng_res.c
-index 6fbe88001eba..08ac4d62fd57 100644
+index 08ac4d62fd57..471f3bfb71f7 100644
 --- a/drivers/infiniband/hw/bng_re/bng_res.c
 +++ b/drivers/infiniband/hw/bng_re/bng_res.c
-@@ -412,6 +412,7 @@ void bng_res_free_tbls(struct bng_re_res *res)
+@@ -409,6 +409,7 @@ static int bng_res_alloc_dpi_tbl(struct bng_re_res *res,
+ 
+ void bng_res_free_tbls(struct bng_re_res *res)
+ {
++	ida_destroy(&res->pd_ida);
  	mutex_lock(&res->dpi_tbl_lock);
  	bng_res_free_dpi_tbl(&res->dpi_tbl);
  	mutex_unlock(&res->dpi_tbl_lock);
-+	bng_sp_free_sgid_tbl(&res->sgid_tbl);
- }
- 
- int bng_res_alloc_init_tbls(struct bng_re_res *res)
-@@ -419,8 +420,22 @@ int bng_res_alloc_init_tbls(struct bng_re_res *res)
+@@ -419,10 +420,12 @@ int bng_res_alloc_init_tbls(struct bng_re_res *res)
+ {
  	int rc;
  
++	ida_init(&res->pd_ida);
++
  	rc = bng_res_alloc_dpi_tbl(res, res->dattr);
--	if (rc)
-+	if (rc) {
+ 	if (rc) {
  		dev_err(&res->pdev->dev, "DPI tbl alloc failed\n");
-+		return rc;
-+	}
-+
-+	rc = bng_sp_alloc_sgid_tbl(&res->sgid_tbl,
-+				   res->dattr->max_sgid);
-+	if (rc) {
-+		dev_err(&res->pdev->dev, "SGID tbl alloc failed\n");
-+		goto free_dpi_tbl;
-+	}
-+
-+	return 0;
-+
-+free_dpi_tbl:
-+	bng_res_free_dpi_tbl(&res->dpi_tbl);
+-		return rc;
++		goto free_pd_ida;
+ 	}
+ 
+ 	rc = bng_sp_alloc_sgid_tbl(&res->sgid_tbl,
+@@ -436,6 +439,8 @@ int bng_res_alloc_init_tbls(struct bng_re_res *res)
+ 
+ free_dpi_tbl:
+ 	bng_res_free_dpi_tbl(&res->dpi_tbl);
++free_pd_ida:
++	ida_destroy(&res->pd_ida);
  
  	return rc;
  }
 diff --git a/drivers/infiniband/hw/bng_re/bng_res.h b/drivers/infiniband/hw/bng_re/bng_res.h
-index b43827ee1b18..77e7c5569833 100644
+index 77e7c5569833..0c7b7c286a35 100644
 --- a/drivers/infiniband/hw/bng_re/bng_res.h
 +++ b/drivers/infiniband/hw/bng_re/bng_res.h
-@@ -39,6 +39,29 @@
+@@ -8,6 +8,7 @@
+ #include "xid_allocator.h"
+ #include <linux/bnge/hsi.h>
+ #include <linux/sizes.h>
++#include <linux/idr.h>
  
- #define RCFW_DBR_PCI_BAR_REGION		2
+ #define BNG_NQE_MAX_CNT		(128 * 1024)
  
-+struct bng_re_gid {
-+	u8 data[16];
-+};
-+
-+/* Per-slot GID context handed to ib_core in add_gid */
-+struct bng_re_gid_ctx {
-+	u32			idx;
-+	u32			refcnt;
-+};
-+
-+struct bng_re_gid_info {
-+	struct bng_re_gid gid;
-+	u16 vlan_id;
-+};
-+
-+struct bng_re_sgid_tbl {
-+	u16			active;
-+	u16			max;    /* number of entries */
-+	struct bng_re_gid_info	*tbl;   /* array gid entries */
-+	u16			*hw_id; /* array of hw gid indices */
-+	struct bng_re_gid_ctx	*ctx;   /* array of per-slot IB contexts */
-+};
-+
- struct bng_re_reg_desc {
- 	u8		bar_id;
- 	resource_size_t	bar_base;
-@@ -202,8 +225,11 @@ struct bng_re_res {
- 	struct mutex			dpi_tbl_lock;
+@@ -226,6 +227,8 @@ struct bng_re_res {
  	struct xid_manager		*qp_xids;
  	struct xid_manager		*ah_xids;
-+	struct bng_re_sgid_tbl		sgid_tbl;
+ 	struct bng_re_sgid_tbl		sgid_tbl;
++	/* PD ids, 0 .. dattr->max_pd - 1 */
++	struct ida			pd_ida;
  };
  
-+#define to_bng_re_res(ptr, member)	container_of(ptr, struct bng_re_res, member)
-+
- static inline void *bng_re_get_qe(struct bng_re_hwq *hwq,
- 				  u32 indx, u64 *pg)
- {
+ #define to_bng_re_res(ptr, member)	container_of(ptr, struct bng_re_res, member)
 diff --git a/drivers/infiniband/hw/bng_re/bng_sp.c b/drivers/infiniband/hw/bng_re/bng_sp.c
-index 622cba5e4927..83921f23a423 100644
+index 83921f23a423..786d591a91b3 100644
 --- a/drivers/infiniband/hw/bng_re/bng_sp.c
 +++ b/drivers/infiniband/hw/bng_re/bng_sp.c
-@@ -2,11 +2,20 @@
- // Copyright (c) 2025 Broadcom.
- #include <linux/interrupt.h>
- #include <linux/pci.h>
-+#include <linux/unaligned.h>
+@@ -98,7 +98,7 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
+ 	attr->max_mw = le32_to_cpu(sb->max_mw);
  
- #include "bng_res.h"
- #include "bng_fw.h"
- #include "bng_sp.h"
- #include "bng_tlv.h"
-+#include "bng_re.h"
-+
-+static const struct bng_re_gid bng_re_gid_zero = {{0,}};
-+
-+static inline bool is_zero_gid(struct bng_re_gid *gid)
-+{
-+	return !memcmp(gid, &bng_re_gid_zero, sizeof(bng_re_gid_zero));
-+}
+ 	attr->max_mr_size = le64_to_cpu(sb->max_mr_size);
+-	attr->max_pd = 64 * 1024;
++	attr->max_pd = le32_to_cpu(sb->max_pd);
+ 	attr->max_raw_ethy_qp = le32_to_cpu(sb->max_raw_eth_qp);
+ 	attr->max_ah = le32_to_cpu(sb->max_ah);
  
- static bool bng_re_is_atomic_cap(struct bng_re_rcfw *rcfw)
- {
-@@ -129,3 +138,194 @@ int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw)
- 			  sbuf.sb, sbuf.dma_addr);
- 	return rc;
+@@ -329,3 +329,28 @@ int bng_sp_del_sgid(struct bng_re_sgid_tbl *sgid_tbl, u32 index, bool update)
+ 		index, hw_id, sgid_tbl->active);
+ 	return 0;
  }
 +
-+int bng_sp_alloc_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl, u16 size)
++/*
++ * PD ids are software only, no firmware command is involved. They are
++ * handed out by an IDA and range over 0 .. max_pd - 1.
++ */
++int bng_sp_alloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd)
 +{
-+	u16 i;
++	u32 max_pd = res->dattr->max_pd;
++	int id;
 +
-+	sgid_tbl->tbl = kcalloc(size, sizeof(*sgid_tbl->tbl), GFP_KERNEL);
-+	if (!sgid_tbl->tbl)
-+		return -ENOMEM;
++	if (!max_pd)
++		return -ENOSPC;
 +
-+	sgid_tbl->hw_id = kcalloc(size, sizeof(u16), GFP_KERNEL);
-+	if (!sgid_tbl->hw_id)
-+		goto free_tbl;
++	id = ida_alloc_max(&res->pd_ida, max_pd - 1, GFP_KERNEL);
++	if (id < 0)
++		return id;
 +
-+	sgid_tbl->ctx = kcalloc(size, sizeof(*sgid_tbl->ctx), GFP_KERNEL);
-+	if (!sgid_tbl->ctx)
-+		goto free_hwid;
-+
-+	for (i = 0; i < size; i++) {
-+		sgid_tbl->tbl[i].vlan_id = 0xFFFF;
-+		sgid_tbl->ctx[i].idx = i;
-+	}
-+	sgid_tbl->max = size;
-+	memset(sgid_tbl->hw_id, -1, sizeof(u16) * sgid_tbl->max);
-+
-+	return 0;
-+
-+free_hwid:
-+	kfree(sgid_tbl->hw_id);
-+	sgid_tbl->hw_id = NULL;
-+free_tbl:
-+	kfree(sgid_tbl->tbl);
-+	sgid_tbl->tbl = NULL;
-+	return -ENOMEM;
-+}
-+
-+void bng_sp_free_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl)
-+{
-+	kfree(sgid_tbl->tbl);
-+	kfree(sgid_tbl->hw_id);
-+	kfree(sgid_tbl->ctx);
-+	memset(sgid_tbl, 0, sizeof(*sgid_tbl));
-+}
-+
-+void bng_sp_cleanup_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl)
-+{
-+	u16 i;
-+
-+	for (i = 0; i < sgid_tbl->max; i++) {
-+		if (!is_zero_gid(&sgid_tbl->tbl[i].gid))
-+			bng_sp_del_sgid(sgid_tbl, i, true);
-+		sgid_tbl->tbl[i].vlan_id = 0xFFFF;
-+		sgid_tbl->ctx[i].refcnt = 0;
-+	}
-+
-+	memset(sgid_tbl->hw_id, -1, sizeof(u16) * sgid_tbl->max);
-+	sgid_tbl->active = 0;
-+}
-+
-+int bng_sp_add_sgid(struct bng_re_sgid_tbl *sgid_tbl,
-+		    struct bng_re_gid *gid, const u8 *smac, u16 vlan_id,
-+		    bool update, u32 *index, bool is_ugid, u32 stats_ctx_id)
-+{
-+	struct bng_re_res *res = to_bng_re_res(sgid_tbl, sgid_tbl);
-+	struct bng_re_dev *rdev = to_bng_re_dev(res, bng_res);
-+	int i, free_idx;
-+
-+	free_idx = sgid_tbl->max;
-+	for (i = 0; i < sgid_tbl->max; i++) {
-+		if (!memcmp(&sgid_tbl->tbl[i].gid, gid, sizeof(*gid)) &&
-+		    sgid_tbl->tbl[i].vlan_id == vlan_id) {
-+			dev_dbg(&res->pdev->dev,
-+				"SGID entry already exist in entry %d!\n",
-+				i);
-+			*index = i;
-+			return -EALREADY;
-+		}
-+		if (free_idx == sgid_tbl->max &&
-+		    is_zero_gid(&sgid_tbl->tbl[i].gid))
-+			free_idx = i;
-+	}
-+
-+	if (free_idx == sgid_tbl->max) {
-+		dev_dbg(&res->pdev->dev, "SGID table is full\n");
-+		return -ENOMEM;
-+	}
-+
-+	if (update) {
-+		struct creq_add_gid_resp resp = {};
-+		struct bng_re_cmdqmsg msg = {};
-+		struct cmdq_add_gid req = {};
-+		int rc;
-+
-+		bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+				     CMDQ_BASE_OPCODE_ADD_GID, sizeof(req));
-+
-+		req.host_gid_index = cpu_to_le16(free_idx);
-+
-+		/* GID as four le32 dwords in reverse array order */
-+		req.gid[0] = cpu_to_le32(get_unaligned_be32(&gid->data[12]));
-+		req.gid[1] = cpu_to_le32(get_unaligned_be32(&gid->data[8]));
-+		req.gid[2] = cpu_to_le32(get_unaligned_be32(&gid->data[4]));
-+		req.gid[3] = cpu_to_le32(get_unaligned_be32(&gid->data[0]));
-+
-+		if (vlan_id != 0xFFFF) {
-+			req.vlan = cpu_to_le16(vlan_id &
-+					CMDQ_ADD_GID_VLAN_VLAN_ID_MASK);
-+			req.vlan |=
-+				cpu_to_le16(CMDQ_ADD_GID_VLAN_TPID_TPID_8100 |
-+					    CMDQ_ADD_GID_VLAN_VLAN_EN);
-+		}
-+
-+		/* MAC in network format */
-+		req.src_mac[0] = cpu_to_le16(get_unaligned_be16(&smac[0]));
-+		req.src_mac[1] = cpu_to_le16(get_unaligned_be16(&smac[2]));
-+		req.src_mac[2] = cpu_to_le16(get_unaligned_be16(&smac[4]));
-+
-+		if (is_ugid)
-+			req.stats_ctx = cpu_to_le16(CMDQ_ADD_GID_STATS_CTX_STATS_CTX_VALID |
-+						    (u16)stats_ctx_id);
-+
-+		bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL,
-+				    sizeof(req), sizeof(resp), 0);
-+		rc = bng_re_rcfw_send_message(&rdev->rcfw, &msg);
-+		if (rc)
-+			return rc;
-+		sgid_tbl->hw_id[free_idx] = le32_to_cpu(resp.xid);
-+	}
-+
-+	/* Add GID to the sgid_tbl */
-+	memcpy(&sgid_tbl->tbl[free_idx].gid, gid, sizeof(*gid));
-+	sgid_tbl->tbl[free_idx].vlan_id = vlan_id;
-+	sgid_tbl->active++;
-+
-+	dev_dbg(&res->pdev->dev,
-+		"SGID added hw_id[0x%x] = 0x%x active = 0x%x\n",
-+		free_idx, sgid_tbl->hw_id[free_idx], sgid_tbl->active);
-+
-+	*index = free_idx;
++	pd->id = id;
 +	return 0;
 +}
 +
-+int bng_sp_del_sgid(struct bng_re_sgid_tbl *sgid_tbl, u32 index, bool update)
++void bng_sp_dealloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd)
 +{
-+	struct bng_re_res *res = to_bng_re_res(sgid_tbl, sgid_tbl);
-+	u16 hw_id;
-+
-+	if (!sgid_tbl->active) {
-+		dev_err(&res->pdev->dev, "SGID table has no active entries\n");
-+		return -EINVAL;
-+	}
-+	if (index >= sgid_tbl->max) {
-+		dev_err(&res->pdev->dev, "Invalid index: %u\n", index);
-+		return -EINVAL;
-+	}
-+
-+	/* Remove GID from the SGID table */
-+	hw_id = sgid_tbl->hw_id[index];
-+	if (update) {
-+		struct bng_re_dev *rdev = to_bng_re_dev(res, bng_res);
-+		struct creq_delete_gid_resp resp = {};
-+		struct cmdq_delete_gid req = {};
-+		struct bng_re_cmdqmsg msg = {};
-+		int rc;
-+
-+		if (hw_id == 0xFFFF) {
-+			dev_err(&res->pdev->dev,
-+				"GID entry contains an invalid HW id\n");
-+			return -EINVAL;
-+		}
-+
-+		bng_re_rcfw_cmd_prep((struct cmdq_base *)&req,
-+				     CMDQ_BASE_OPCODE_DELETE_GID, sizeof(req));
-+		req.gid_index = cpu_to_le16(hw_id);
-+		bng_re_fill_cmdqmsg(&msg, &req, &resp, NULL,
-+				    sizeof(req), sizeof(resp), 0);
-+		rc = bng_re_rcfw_send_message(&rdev->rcfw, &msg);
-+		if (rc)
-+			return rc;
-+	}
-+
-+	memcpy(&sgid_tbl->tbl[index].gid, &bng_re_gid_zero,
-+	       sizeof(bng_re_gid_zero));
-+	sgid_tbl->tbl[index].vlan_id = 0xFFFF;
-+	sgid_tbl->hw_id[index] = 0xFFFF;
-+	sgid_tbl->active--;
-+
-+	dev_dbg(&res->pdev->dev,
-+		"SGID deleted hw_id[0x%x] = 0x%x active = 0x%x\n",
-+		index, hw_id, sgid_tbl->active);
-+	return 0;
++	ida_free(&res->pd_ida, pd->id);
 +}
 diff --git a/drivers/infiniband/hw/bng_re/bng_sp.h b/drivers/infiniband/hw/bng_re/bng_sp.h
-index d1a93affa22c..c93fe6ec0bcc 100644
+index c93fe6ec0bcc..e3fa2bcbeae2 100644
 --- a/drivers/infiniband/hw/bng_re/bng_sp.h
 +++ b/drivers/infiniband/hw/bng_re/bng_sp.h
-@@ -53,4 +53,17 @@ static inline bool bng_re_is_internal_queue_memory(u16 dev_cap_flags)
+@@ -52,6 +52,10 @@ static inline bool bng_re_is_internal_queue_memory(u16 dev_cap_flags)
+ 	return dev_cap_flags & CREQ_QUERY_FUNC_RESP_SB_INTERNAL_QUEUE_MEMORY;
  }
  
++struct bng_sp_pd {
++	u32	id;
++};
++
  int bng_re_get_dev_attr(struct bng_re_rcfw *rcfw);
+ 
+ int bng_sp_alloc_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl, u16 size);
+@@ -66,4 +70,8 @@ int bng_sp_add_sgid(struct bng_re_sgid_tbl *sgid_tbl,
+ 
+ int bng_sp_del_sgid(struct bng_re_sgid_tbl *sgid_tbl, u32 index, bool update);
+ 
++int bng_sp_alloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd);
 +
-+int bng_sp_alloc_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl, u16 size);
-+
-+void bng_sp_free_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl);
-+
-+void bng_sp_cleanup_sgid_tbl(struct bng_re_sgid_tbl *sgid_tbl);
-+
-+int bng_sp_add_sgid(struct bng_re_sgid_tbl *sgid_tbl,
-+		    struct bng_re_gid *gid, const u8 *smac, u16 vlan_id,
-+		    bool update, u32 *index, bool is_ugid, u32 stats_ctx_id);
-+
-+int bng_sp_del_sgid(struct bng_re_sgid_tbl *sgid_tbl, u32 index, bool update);
++void bng_sp_dealloc_pd(struct bng_re_res *res, struct bng_sp_pd *pd);
 +
  #endif
 diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.c b/drivers/infiniband/hw/bng_re/bng_verbs.c
-index 45ade397342a..59fa84040476 100644
+index 59fa84040476..95317907d612 100644
 --- a/drivers/infiniband/hw/bng_re/bng_verbs.c
 +++ b/drivers/infiniband/hw/bng_re/bng_verbs.c
-@@ -390,3 +390,72 @@ void bng_re_mmap_free(struct rdma_user_mmap_entry *rdma_entry)
+@@ -459,3 +459,46 @@ int bng_re_del_gid(const struct ib_gid_attr *attr, void **context)
  
- 	kfree(bng_entry);
+ 	return rc;
  }
 +
-+int bng_re_add_gid(const struct ib_gid_attr *attr, void **context)
++int bng_re_alloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata)
 +{
-+	struct bng_re_dev *rdev = to_bng_re_dev(attr->device, ibdev);
-+	struct bng_re_sgid_tbl *sgid_tbl = &rdev->bng_res.sgid_tbl;
-+	struct bng_re_gid *gid = (struct bng_re_gid *)&attr->gid;
-+	struct bng_re_gid_ctx *ctx;
-+	u8 mac[ETH_ALEN] = {0};
-+	u16 vlan_id = 0xFFFF;
-+	u32 tbl_idx = 0;
++	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
++	struct ib_device *ibdev = ib_pd->device;
++	struct bng_re_dev *rdev = container_of(ibdev, struct bng_re_dev, ibdev);
 +	int rc;
 +
-+	rc = rdma_read_gid_l2_fields(attr, &vlan_id, mac);
++	pd->rdev = rdev;
++
++	rc = ib_is_udata_in_empty(udata);
 +	if (rc)
 +		return rc;
 +
-+	/* -EALREADY: same GID/VLAN already in HW, share the slot */
-+	rc = bng_sp_add_sgid(sgid_tbl, gid, mac, vlan_id,
-+			     true, &tbl_idx, false, 0);
-+	if (rc < 0 && rc != -EALREADY) {
-+		dev_err(rdev_to_dev(rdev), "Failed to add GID: rc=%d\n", rc);
++	rc = bng_sp_alloc_pd(&rdev->bng_res, &pd->sp_pd);
++	if (rc) {
++		ibdev_err(&rdev->ibdev, "Failed to allocate PD: %d\n", rc);
 +		return rc;
 +	}
 +
-+	ctx = &sgid_tbl->ctx[tbl_idx];
-+	ctx->refcnt++;
-+	*context = ctx;
++	if (udata) {
++		struct bng_re_pd_resp resp = {};
++
++		resp.pdid = pd->sp_pd.id;
++		rc = ib_respond_udata(udata, resp);
++		if (rc) {
++			ibdev_err(&rdev->ibdev, "Failed to copy PD udata\n");
++			bng_sp_dealloc_pd(&rdev->bng_res, &pd->sp_pd);
++			return rc;
++		}
++	}
 +
 +	return 0;
 +}
 +
-+int bng_re_del_gid(const struct ib_gid_attr *attr, void **context)
++int bng_re_dealloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata)
 +{
-+	struct bng_re_dev *rdev = to_bng_re_dev(attr->device, ibdev);
-+	struct bng_re_sgid_tbl *sgid_tbl = &rdev->bng_res.sgid_tbl;
-+	struct bng_re_gid_ctx *ctx = *context;
-+	int rc = 0;
++	struct bng_re_pd *pd = container_of(ib_pd, struct bng_re_pd, ib_pd);
++	struct bng_re_dev *rdev = pd->rdev;
 +
-+	if (!ctx) {
-+		dev_err(rdev_to_dev(rdev), "GID entry has no ctx\n");
-+		return -EINVAL;
-+	}
-+	if (!sgid_tbl->active) {
-+		dev_err(rdev_to_dev(rdev), "SGID table has no active entries\n");
-+		return -EINVAL;
-+	}
-+	if (ctx->idx >= sgid_tbl->max || ctx != &sgid_tbl->ctx[ctx->idx] || !ctx->refcnt) {
-+		dev_err(rdev_to_dev(rdev), "GID entry is invalid ctx\n");
-+		return -EINVAL;
-+	}
-+
-+	/* Delete the entry from the hardware */
-+	ctx->refcnt--;
-+	if (!ctx->refcnt) {
-+		rc = bng_sp_del_sgid(sgid_tbl, ctx->idx, true);
-+		if (rc) {
-+			/* IB-core continues with its gid table cleanup even if we
-+			 * return error from here. Hence we keep the ctx->refcnt as 0,
-+			 * indicating no reference from IB-core; but hold on to the
-+			 * sgid table entry, indicating FW GID still exists.
-+			 * It will be re-used if same GID is added again.
-+			 */
-+			dev_err(rdev_to_dev(rdev),
-+				"Failed to remove GID, rc=%d\n", rc);
-+		}
-+	}
-+
-+	return rc;
++	bng_sp_dealloc_pd(&rdev->bng_res, &pd->sp_pd);
++	return 0;
 +}
 diff --git a/drivers/infiniband/hw/bng_re/bng_verbs.h b/drivers/infiniband/hw/bng_re/bng_verbs.h
-index c72b94e10d78..0357ec9afda4 100644
+index 0357ec9afda4..d73ffb34a56e 100644
 --- a/drivers/infiniband/hw/bng_re/bng_verbs.h
 +++ b/drivers/infiniband/hw/bng_re/bng_verbs.h
-@@ -45,5 +45,6 @@ void bng_re_dealloc_ucontext(struct ib_ucontext *context);
- void bng_re_disassociate_ucontext(struct ib_ucontext *context);
- int bng_re_mmap(struct ib_ucontext *context, struct vm_area_struct *vma);
+@@ -28,6 +28,12 @@ struct bng_re_user_mmap_entry {
+ 	u8 mmap_flag;
+ };
+ 
++struct bng_re_pd {
++	struct ib_pd		ib_pd;
++	struct bng_re_dev	*rdev;
++	struct bng_sp_pd	sp_pd;
++};
++
+ int bng_re_query_device(struct ib_device *ibdev, struct ib_device_attr *ib_attr,
+ 			struct ib_udata *udata);
+ int bng_re_modify_device(struct ib_device *ibdev, int device_modify_mask,
+@@ -47,4 +53,6 @@ int bng_re_mmap(struct ib_ucontext *context, struct vm_area_struct *vma);
  void bng_re_mmap_free(struct rdma_user_mmap_entry *rdma_entry);
--
-+int bng_re_add_gid(const struct ib_gid_attr *attr, void **context);
-+int bng_re_del_gid(const struct ib_gid_attr *attr, void **context);
+ int bng_re_add_gid(const struct ib_gid_attr *attr, void **context);
+ int bng_re_del_gid(const struct ib_gid_attr *attr, void **context);
++int bng_re_alloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata);
++int bng_re_dealloc_pd(struct ib_pd *ib_pd, struct ib_udata *udata);
  #endif /* __BNG_RE_VERBS_H__ */
+diff --git a/include/uapi/rdma/bng_re-abi.h b/include/uapi/rdma/bng_re-abi.h
+index d5cda958b0f8..3f571fd35a23 100644
+--- a/include/uapi/rdma/bng_re-abi.h
++++ b/include/uapi/rdma/bng_re-abi.h
+@@ -39,4 +39,9 @@ struct bng_re_uctx_resp {
+ 	__aligned_u64 uc_db_mmap_key;
+ };
+ 
++struct bng_re_pd_resp {
++	__u32 pdid;
++	__u32 comp_mask;
++};
++
+ #endif /* __BNG_RE_UVERBS_ABI_H__*/
 -- 
 2.43.5
 
