@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796363868;
-	b=CQ73hZYdobE/5DWSV/X1grU7049qtYOWpK8LJBiQZcfDDBybGck1hxoZ5UL/A0gmgoOR
-	 hXpAc3Qmz02M+U9qpg+BfYi/OepEiJjf3CxUwTrhYSEtRKMaxIBA7CROyzSSxFGk5mx+G
-	 mfoeucxEoNsGca4Z4cTRCUmhsXFZBbTsKP/+puaMKAXa0qxlovtTVmcbdnZLMN4YWWAbf
-	 IPKJsEMjDuwOWs+wPVa8hVP5CxtIbuT9hnwXI/C0pMlBEi2/P6cbnq2VrKYhB4NomlskV
-	 XPoQW2r7/98m6bYDLRGqLa12qI0PnRkM78pQipXiCJCo0OSIrvZWDWIwMUHRTbA5pEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363868;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796363916;
+	b=4/uBfLTseQv0Zc+JGHQL8DVUqE/wdLXRzi/dn39l5+eEwwLDMIy5UhqQcjXO0X9/CjAs
+	 QK43KfS2s4ha4QD3vZLDXFGi1Ugbhv28ycEQyLdYaFsWSXHHTRnoNbVzUQZxdld6HydnG
+	 OmJ/YLUQk2345xREK3Hc1erBZ2vkXpKopAviG2tf/YSdi/jzlE2BIIcMYm4KNHHpaASAw
+	 PA+jNqwcSPYBUPxQrt545sOiMXAjPFKu53XZHJgQkMjzI6l2ABhg2LVoLB2brsvqHvVBY
+	 Q6/fiS2GEPe01bkBY9LC/+NPEHbCSqzu4hzY91N/56czhaUPedTQt1cjuwr169vsopQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gO0F7gPcIOuF2iO5KTtv/T0iaozp+rbgvJYsRePN6w4=;
-	b=JBzgVmO/hqaE6izs+ONmAUrNy0VKmJZFjWbxHSNhVMn2Q3G9et5I/19oq8Y2y1H9JD0q
-	 vDGNiKKNO+vsa3aAnaYGcWJ98UhY/iMw3Yu5eq5GirzRGb+/relJXWOJgJ0e3i96b1q6E
-	 HP1f9dbCnCBA4ejp3GU7J9nLjsgNplSMB5AOB0nhFbWpNfBZQjcHMa/hdVKheqNYI6mQN
-	 5eeUx+TrWXIQX5Et3pKl3Ccd1BRyAW3sBlbIhtsA4JmpEot0sezzIXJMfP1/XT1gXYigG
-	 43psPYFHlfc7YATk7X/ghsttNBstLutf6oVvqo/KUlk2PTP0MFN8zHT+3EhaMlMl/PQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=60iDqJyfmcOvT2rglRRRI0RPjqtax3udNgCfrJGnBjs=;
+	b=h+q3F2+mDK3mtpA8zLec0zvMBVWbz5Tp7MgO15JJjjMxzh1owoNo6Sy4q6V00Sg3KfH/
+	 avX4L4migv6SY8LJ9gCKIqc3wQP4s2CJEYkjIe3NlcDMiNFxvnytVLO+G3xrku/OCoKtw
+	 /OVVLW+mXMm+p8wv8/WkmF+NQizsaw+h9yls468thfvjyxZqxzjWtiXHqY+9N2NZhtW4w
+	 YqSzCSN0yg6HhxOCT6K9dJ7hMZFuqmmo1zsM/A2zcPtcKUzROPR471C5/L/R+/Fy0sYPr
+	 ILnyAjAEUFaFbH50TKfvOqLfLjLck3G5fBMfzoBU6ta46khrBMN0ACdgBMUb5MMQS2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySpqJT5j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+qdvGEw;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2812D606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2812D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F5A606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:58:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F5A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySpqJT5j
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67da564d9f2so602854d50.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:57:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796363867; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qmQgoOkHFGJAiqOdUdhMIUfprIsdpdCQsBAi6Y1xYCX/tMrmPRAf6RBKsH9ewzHwQN
-         c/hATaZbqsuhcIYjidJAjK3fLco7VNWz1QtPhvzbGwcCo5ClFosyJRteC9teJ26ZmCrT
-         +B+pWPoNjTAfUQdfs8rkUKSn9hHAZocHyrJeu0k7dznw9n5C9ZtLCxXCKCFQQr9TDsg8
-         s7a5ZXcRvnwiirF58paNcljcL4Lxt9bsw7pL+wpjfATM5J1BH+O5uC7SIH59awT0ss7M
-         7i54vaFtUUTBFiel3r0vQtpRnBBEuxNpZKrlLvARj9CQggUoAaeAMVVMbTqbmOX0bGXH
-         c7MQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gO0F7gPcIOuF2iO5KTtv/T0iaozp+rbgvJYsRePN6w4=;
-        fh=uU8pcNQRJdJ2L+sccZb5RGf1NvLlWjV++3f3sRgFkfc=;
-        b=Cimv3P2wMIN5lJo7Oy9RCCjf9WvoQf7z3RSRdTomHgeX3ymHW0XQaPa0ZQWHWdz2/C
-         EE0Y6+qNUxtXQDuzaa+x96PNfoRHGyUSQbmMnqu1JRzWu+bOcyhlJve2qEE531m5EO9j
-         rMrs6+yIpffyec2JlvKc40E78n0UuTfLD8+kEdWMNC0sdkVBWJ0UJvk7RWYA0V5/ykG/
-         XQY9ARfymxVjSIuTR7QGu/at0CzXpIzbPQ0KfuXMPdzFKqXuJY/MntRPiBXk6NNEpxHm
-         xcXJ6EJ/Mh17c4IknVoAvWQZc1wCtVdeHscuD8q5R7uDX6PlC5g8VZbQ1v2Mj/pJ2djs
-         I/YA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+qdvGEw
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c1a3374400so258731e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:58:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796363867; x=1796968667; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gO0F7gPcIOuF2iO5KTtv/T0iaozp+rbgvJYsRePN6w4=;
-        b=ySpqJT5jJK4p139e58rCdU9V0DnVsnQrx76L26cimU0+8qfv+s+bGQ6gHL8oW/1pub
-         cYQpxBgjt2mv95nA+pnPIBwgNAGfUmpqIQtdz7QGCcs2ITAFmbWnY3ZAb1h6FfBgZxgr
-         AV3UOy5KT1h6RUSnswZzjYfibkHnF1RYY/ABf+8wiAnRXZ0MCxUUum2icJr2JH2TP+U8
-         V3KUENluhAv8GPIWhBGuhBidtK9jAfeOM8oT+NoVSVIjzA1DB+6DfW89+z8HEs+twvy/
-         3g2wLkJF9SaJ4bF1BaXNXNi5x29jB+ngPprVCOU0hqdqCy5k3nMdVch47hRQc1xXikcz
-         kFPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363867; x=1796968667;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796363915; x=1796968715; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gO0F7gPcIOuF2iO5KTtv/T0iaozp+rbgvJYsRePN6w4=;
-        b=oL77Tn2YSzPMaiBI5NCC/K62BKptzzj11xvIj2nsc72lbeTuvawSRnz4wJsmfftoXO
-         JN7FElr5pBzaUNNAtadV1xvuUd2K37SkzcQG/AtYJUkzRmHqTOt90DnBe3szQXKf55TA
-         jVU1+5IkVHkazetXdb9uWCjN5YGtyMjSwwfDilNsTIjKRSqw/IlxwrD06WnPa3+ZAmSA
-         edVc0nqhGOiiqaxzJ+lekIhhRq6Rx+DD4DR8+DkAbusnmFpZ3npqp8E1Wev2Y8zgl2oN
-         wp6eHRLpkbppnZD8qszV47+qEyUlgvC/Fwc3WVG0R++npWWED8A9WrOGR6NY/xglgJk7
-         cZJg==
-X-Forwarded-Encrypted: i=1; AL+hErGmSdG7LX4fEUixBYwBSY1pX25kAjDCwKFyigVYCdaGpHa4aFZJQf8j0sGBwQJhns9tZPSNGDbs7yfToKk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsdzrw66utMIV7dXfCEq5/IpGEgbBve8Lu4HlxkIxkXeJ2Olhu
-	t2fQhxz/gIQkj81J1Cx/oZkV7o5utq/IqGwiB+5/D0YJiPNcf/mcyDtQjDfDU4Q5q6E5ajw7n9C
-	+ZS9RY7cciG3a63LdOfEFgydB9xj2W7I=
-X-Gm-Gg: AZFdTZcAKtcgf5zL2E+2suA7PxZMT2McBhqN9GsOBdKlrijkVh/soiytkNcBrcj6VR1
-	bOhnChe+0d8EGbhwRhW4Vq4zBZtRxXjr6AeBM1UrKwfQiA9OzUiDy/Xsf1EbvL9wHIOi8kLJjDr
-	lBUOQObGvHTIkBRGiWLnAzTA1HonsesCqRd8yKkXYJ9T48g+N3Ez5hEkfjvgHAA8MxdVrvQ2bda
-	IdlHL6AVqmuRbKj6naCGIuuO83TfU5YcEQlwVBFkB3KmO/7UGd96at2QfJw2OzrHEwqi95c2Z48
-	4CzQUEdlBkugrgHrnpGr5XNzgDZgwkdjgYqVdc143WC5bY5pjUH2PmpFW+stWbiqAGDm3KFsCXw
-	i3Vhzu49kTx5hrT9xF2O6UrJx2FVP5sLLOUEOuA==
-X-Received: by 2002:a05:690e:1202:b0:67d:c046:4f83 with SMTP id
- 956f58d0204a3-67f6ec58bdemr568208d50.30.1796363867011; Thu, 03 Dec 2026
- 21:57:47 -0800 (PST)
+        bh=60iDqJyfmcOvT2rglRRRI0RPjqtax3udNgCfrJGnBjs=;
+        b=W+qdvGEwrZ9tU4SakqVGSB+McW/8rJM6J4CR0O84mawIaz0xzZI4XEs2mPrHAyu4UT
+         YjL/00QTnOJ4ATKiaiJj+jj61jpAWDE3k9Vunx88RdASCxBdxuL5I5wNqLma5eUlmsI9
+         8Bm/TjuLvMi0uyDi2ynOe8692JIg45QTNsxY/1SH3KigItFZO55QPTSnRohtZOiGV4NR
+         b3KWfjGNM+qsmZLuBTpVSuej3U+A2wXabRLq7DeAFfoZEQjGGUmaxAnlPKLj7MYpsmb/
+         tN0M1ZDrtAaUz2GuZnyDmcxY7uQN2N+m3TRqM9x9pnU7SYqJDR4krr5MF4jQWbW73Gb+
+         W01g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796363915; x=1796968715;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=60iDqJyfmcOvT2rglRRRI0RPjqtax3udNgCfrJGnBjs=;
+        b=DcjwZAX5kmKD8wWhBE3uUIELv30V6IiuLnty9UGsqLhHppA2RRFfmmZsdBWNbppRM5
+         jncHkKeAThlS/C4XNxTmxL2TNHite1YFEY3o8SOZSYX8iZGwTkT9kVMRKofXbfFUgUFY
+         aBrS7QoOBpyPRY8ysDnHtgZi7wZwY1TXpk88PWkWogcYv/VFbz6tJ5RYQ1TinrlKUKvb
+         xHTvfQatDw5JGV9etABm7vZCAjPIFCxgC7ZPjkQ+NslUw2C8Bm4Nv5qWaLAjvZd9xl7o
+         XmJMREOS6dDPvj6Tma4uqHsoCLnIEiKdKb7l209mmt27x3vQejpTtkIEcNW64l6E/fnS
+         CQbA==
+X-Forwarded-Encrypted: i=1; AL+hErGOrcAdm7yPCtB3KzGGfpt/D2f/J7ZOg5EZUQKHtg5Q8lQwJ9WzUKSPvtnD0V87rILqVvDl47b5P+a+hWk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aT+lJdImwFpDvgSrmdQgR9oWer4DVWd096Sn7LXSRDzjWYkqn
+	yMa3OZfqC2Kwoq+AMEHOV/cs79HBVE612zR6s3GfEmnxAJuOLY9hs+ZD
+X-Gm-Gg: AZFdTZc8czY0zdhEkNgIux9TalGOn7xqiQDVWhucZliHGGNGZdIJRt4mgR0QEpZtyVK
+	NTLHyUEh3PdqC14pcH+gVC192wscGBt6TLyAQMtwIC1HWAexK3LfbyJM5rW5D6NVuJ9XIXepUNU
+	vcRvDV1btIgmxXK/ddrXB5SBZeyoJSndY97EFkYFUq/CGBj8UVUGu07EY1WM6QpYwY/eiazNeE6
+	hsqjR4aVL/vy3UJ0EyLRM6RndX9pTfzo8imUcTKivnx+rJQGZGR7FJtF9zWuYQQ5GquuC81XWNg
+	1ah7B5bWjU5HS7smXkQVRv2frS1/xp7qNrXOJ109ken4UtGil+39vN7VxdrJHoPck2kPp45s/Di
+	85Hk9l12EzZq8wfkG75xi+D0KkAHBJPK2H/aV8CflbStLQ9I7j4aZEade6GvV19K2KaQv1iyMsD
+	RmEqNs3WPIxKukyix7WNZqXPB6zhLWuMECAro5ICb4ygu+v6/XrqqTAD6A7FaueqFXZjljfCpKt
+	g6yYwLgZa6cSzp+fNDujPxmWcQMty7imPbBXQCbysjbHDrpXcJa2d4TyjP/fHZy9hdXZl9gTTjx
+	qK2EF3DieZi8ZqhQMyZ7eUJUFdf2XgHoyQC47qVMgtQmMr+ox1Pg4RPGo6hRb5KXJP1+ewKekwz
+	8RKbTnEfh
+X-Received: by 2002:a05:6512:1044:b0:5c0:b5c:4052 with SMTP id 2adb3069b0e04-5c385f420b3mr182906e87.2.1796363914612;
+        Thu, 03 Dec 2026 21:58:34 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037d8608sm3921801fa.30.2026.12.03.21.58.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 21:58:32 -0800 (PST)
+Message-ID: <5a147154-c37e-4438-86b6-2e4639781f4e@gmail.com>
+Date: Fri, 4 Dec 2026 07:58:30 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,106 +93,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-uartlite-remove-clk-v2-1-920d6ba90074@mbzuai.ac.ae>
-In-Reply-To: <20261203-uartlite-remove-clk-v2-1-920d6ba90074@mbzuai.ac.ae>
-From: Shubhrajyoti Datta <shubhrajyoti.datta@gmail.com>
-Date: Fri, 4 Dec 2026 11:27:35 +0530
-X-Gm-Features: Aa3M54rrhZ0TWCOsdF6wAMyM55fBy5a7T65nigRMqLdd3zs9A9-24x23aMsWIVg
-Message-ID: <CAKfKVtG=OD=wXMqX28NAdswMXCvYwY+EB9L1=z=g4=LYuRKfpQ@mail.gmail.com>
-Subject: Re: [PATCH v2] serial: uartlite: Disable the clock after the port is removed
-To: arina.kharlamova@mbzuai.ac.ae
-Cc: Peter Korsgaard <jacmet@sunsite.dk>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, 
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
+ Matti Vaittinen <matti.vaittinen@linux.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796049052.git.mazziesaccount@gmail.com>
+ <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
+ <axGiSc4pD_tm0lv-@ashevche-desk.local>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <axGiSc4pD_tm0lv-@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 4:40=E2=80=AFPM Arina Kharlamova via B4 Relay
-<devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
->
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
-> ulite_remove() calls clk_disable_unprepare() before ulite_release().
-> When the port is open, ulite_startup() holds a second clk_enable(), so
-> the clock is unprepared while still enabled, and then
-> uart_remove_one_port() runs ulite_shutdown(), which writes
-> ULITE_CONTROL and calls clk_disable() on the unprepared clock. For a
-> console port the clock is gated before the console is unregistered.
->
-> The device can also runtime suspend during the remove. The
-> pm_runtime_put_sync() that the driver core calls before ->remove()
-> arms the autosuspend timer, or suspends at once when
-> autosuspend_delay_ms is 0. ulite_runtime_suspend() then disables the
-> clock a second time, and after ulite_release() it dereferences the
-> cleared drvdata.
->
-> Hold a runtime PM reference across ulite_release(), so the device is
-> resumed and cannot suspend while the port is torn down. Disable the
-> clock after runtime PM is disabled, and only if the device is not
-> runtime suspended, then unprepare it.
->
-> Fixes: 14288befeb57 ("tty: serial: uartlite: Add clock adaptation")
-> Fixes: 5bbe10a6942d ("tty: serial: uartlite: Add runtime pm support")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> I noticed this while reviewing a related fix in the same driver. With
-> the help of an AI coding assistant (Claude); I reviewed the analysis and
-> the fix. Compile-tested only, not tested on hardware.
-> ---
-> Changes in v2:
-> - Disable and unprepare the clock after ulite_release(), so
->   ulite_shutdown() and the console unregister run with the clock on
->   (Sashiko review).
-> - Skip clk_disable() if the device stayed suspended because
->   pm_runtime_get_sync() failed.
-> - Fixes: add 14288befeb57, which added the clock calls in this order,
->   instead of 6a7ce07d6cb7.
-> - New subject.
-> - Link to v1: https://patch.msgid.link/20261201-uartlite-remove-clk-v1-1-=
-bdffc49566f6@mbzuai.ac.ae
-> ---
->  drivers/tty/serial/uartlite.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/tty/serial/uartlite.c b/drivers/tty/serial/uartlite.=
-c
-> index b9a14dc2f2fd..b6d5cd462886 100644
-> --- a/drivers/tty/serial/uartlite.c
-> +++ b/drivers/tty/serial/uartlite.c
-> @@ -893,9 +893,13 @@ static void ulite_remove(struct platform_device *pde=
-v)
->         struct uart_port *port =3D dev_get_drvdata(&pdev->dev);
->         struct uartlite_data *pdata =3D port->private_data;
->
-> -       clk_disable_unprepare(pdata->clk);
-> +       pm_runtime_get_sync(&pdev->dev);
->         ulite_release(&pdev->dev);
->         pm_runtime_disable(&pdev->dev);
-> +       if (!pm_runtime_status_suspended(&pdev->dev))
-> +               clk_disable(pdata->clk);
-> +       clk_unprepare(pdata->clk);
-> +       pm_runtime_put_noidle(&pdev->dev);
->         pm_runtime_set_suspended(&pdev->dev);
->         pm_runtime_dont_use_autosuspend(&pdev->dev);
->  }
+On 03/12/2026 19:09, Andy Shevchenko wrote:
+> On Wed, Dec 02, 2026 at 03:39:21PM +0200, Matti Vaittinen wrote:
+> 
+>> The BD7971x are logically similar to BD7970x. Main difference is the
+>> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
+>> BD7971x use 10-bit DAC word.
+>>
+>> The SPI data format differs. The BD7971x requires two least significant
+>> bits to be zeroes, and carries the DAC word in following 10 bits. The
+>> channel number is in highest 4 bits.
+>>
+>> Add support for the BD7971x family of DACs.
+> 
+> Subject went wrong (w/o required prefix).
+> 
+> ...
+> 
+>> +/* The BD7971X uses 16-bit data transfers. Four high bits define the channel
+>> + * and following 10 bits define the DAC word. Two last bits must be zero.
+>> + *
+>> + * Let's try having the 4 channel-bits as an address and following bits as data
+>> + */
+> 
+> /*
+>   * The multi-line comment style should follow this
+>   * example. It's even inconsistent to the one used
+>   * in the driver.
+>   */
+> 
+> ...
+> 
+>>   	struct bd79703_data *data = iio_priv(idev);
+>> +	unsigned int tmp = val;
+> 
+> This signed->unsigned trick begs for a comment. It's quite easy to miss and
+> someone might introduce some issues due to that.
 
-  Minor comment from AI
-
-  pm_runtime_get_sync() returns a negative errno on failure but the
-return value is not checked. While there's nothing useful to do in a
-void remove path, a dev_warn() or a print can be added.
+I was a bit unsure whether to do this or not. With the data-sizes these 
+DACs use, this assignment shouldn't really be needed. Still, leaving 
+shifting to be done with signed int felt a bit error prone, in case 
+things change. If you agree the assignment to unsigned makes sense, then 
+I suppose adding a comment is good idea.
 
 
-  Reviewed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Very valid points. Thanks Andy!
 
->
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261201-uartlite-remove-clk-9dfc2176f6c9
->
-> Best regards,
-> --
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
->
->
+Yours,
+	-- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
