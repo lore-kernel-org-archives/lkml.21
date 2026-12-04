@@ -1,75 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407378;
-	b=cpYkLjJDS9qi0GBZ6xr1oSbhBpG63rRzjuRzKJRw8BlZTgWCNhaojk66pf+Iu2sTlrbw
-	 knzCuzlJhUO+b85nnU3tp946IwbV6nxu0OaJK/qmeMnlAT/aD6SAVJZD8Fer38eicAnmh
-	 vxKO74mJPRDLDbl5R9ZJCjwJP0S6abQUVQfMnh+hJlT3fVSzcqA71Hmpbfi+vpqkj75se
-	 g9k3aabdcSKhZdP/79zV8TwZHLO6qj7F2wFe852wlBEHc23yXwF12RmOEEtIrzRxxPZjQ
-	 asy0agFsU1kMzE1BVZgjUX/epaRb+2S9asHQO7mzJwk5laEtS8D2+dpIqA6DtFH2K2g==
+	t=1796407380;
+	b=FiaUN7Ss7FESfQAE8NqAmetVNG/8mSsMM4NoI3SD+A+4TeP7xCLFSsWbXuY8r9o+9gjP
+	 TwXMjeE9khcWI+0BjhXqr3SMckjGMV8AEltE44AHuyJpqMcLcMjSMr6GnHG5aFVnxhFLC
+	 GV+RZZcLpaVWvSYUaRxa/ibdVaQqvLYPOmk8+GwVoA2bDdFP+ZXk6esK+HtaPJ/CH0P16
+	 Nhko5zZag62cs7Nh71Uu4vBwvBVhLu7P2rqXEUHNbVt9meEqrbTc8vcvL2kuHrl92wkwI
+	 JDSEjl8WGUnmuzbhq+VVQiJuhNqQ9dMl6XhDEH1HDmhHZEWhSqOeAFVj8//2+lZXI1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407380;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=OMwKivXnjCGmKhS6BbD3xWH+c+E8pdnVEnkm8CVVscw=;
-	b=aKrVXE1vopZ6z4KxZhULIj3QKKoSfk1AXbbTi0aHSeGbGMUGs+Y6zI6p1bKa+tY4kJhj
-	 W9LqngUxQXGRaLKn6gGCwO1uOPJQWGbA4+DMrk4afPa6wagb8vNkmPwH/qJORniv735Tu
-	 VVLEv6ZF3yGhN7FzdlZNe41oCH6+pIotpX+bU9ZqA5dAtlWI5BPaIA0JEESW73uDV7r2+
-	 PLb0Mp0BCmOZu4Fy8FX0QOylAi+X46PScj3SpBUDUP9pptiG/Hay3nAY2z7c5DLREPRbE
-	 5V/bgzk0SMmxI7n5z0fDe2vzcxT/3gWZHoofdpMrGIUCZC1qwQrIGv7Uk3VK1Mqntiw==
+	bh=R4yaQ37RcV+06T0cvqyQTsy0c75sj8kxLatQWBtCOtU=;
+	b=CRqC6zRvKWucXPOk+ukag3OA7byRqmWUrtU3pvgT6G/Q6g54NCX6fxEo3+UftIG/zAkM
+	 hmI/pp1ortZ1LN5DqWKIsMA4BqJ2rzGE92BloHlSnB+FOZlCc2EQhiBD/DQb9p1W2lx3C
+	 ibGJq2aAz14pzUwmtpmmamWnL58zb/6OCod//Hr8Ojyqj+fTKg93iEZHUrOhrbvF6PA2y
+	 IQaazrzmfQuPAKdpJIcaKsXcOGNBU/Wg+WDNdiXwUwNDjFllhxvPU9/4AgUz7HAKITLCA
+	 tNUlKF1WkDHJbnXf4KphOIARSe2rURQ2f1BxJvydORzPjUUxFEfnBjYQCR7HqjukrXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hIHUVFLH;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VziE0olO;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0082B606A6A0
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0082B606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B09A606A6A7
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B09A606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hIHUVFLH
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VziE0olO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407378;
+	s=mimecast20190719; t=1796407379;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OMwKivXnjCGmKhS6BbD3xWH+c+E8pdnVEnkm8CVVscw=;
-	b=hIHUVFLHcVt0DkRvPRo4KBt3oS8Bd3nKm0hLCJBDFCWMsP2bwaAWYtkulQUvxa9IIz7uHV
-	BmdrCJDDauLuUZigzBjqQvsPvHLLGHLjDialeUEb30WlXAupyK6vhty16VB4lawV5ClN8V
-	gDkhKEDz6vG44OUlyfyzJhq+3Hl0S8Q=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=R4yaQ37RcV+06T0cvqyQTsy0c75sj8kxLatQWBtCOtU=;
+	b=VziE0olOw6YPV6/DJqMCO8X4jSlO+LiG0zcoD7hOZu0JEtEZ/ynYGSpqaEFTBmp1XCY0jR
+	0vAiK8CrI2nkG3O5t+DMWxvLBFoT0gmrFi5L0vEeIoddOrFXwlB/M3JsDHceLM3dpWK7QO
+	syC1LC571c8PBMxBnCH7lIHNHy8VkOk=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-588-XFHdXa8qNaKKVNgMz5Ng9A-1; Fri,
- 4 Dec 2026 18:02:52 +0000
-X-MC-Unique: XFHdXa8qNaKKVNgMz5Ng9A-1
-X-Mimecast-MFC-AGG-ID: XFHdXa8qNaKKVNgMz5Ng9A_1796407371
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-146-Kfl61tvLNouslvmYtnlsTA-1; Fri,
+ 4 Dec 2026 18:02:54 +0000
+X-MC-Unique: Kfl61tvLNouslvmYtnlsTA-1
+X-Mimecast-MFC-AGG-ID: Kfl61tvLNouslvmYtnlsTA_1796407373
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 77FEC18BC480;
-	Fri,  4 Dec 2026 18:02:51 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E58F5193A3E8;
+	Fri,  4 Dec 2026 18:02:52 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BD535BB9;
-	Fri,  4 Dec 2026 18:02:49 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D5E04BB9;
+	Fri,  4 Dec 2026 18:02:51 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	stable@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	Stefan Teodorescu <fane@google.com>
-Subject: [PATCH 6.12.y 02/17] KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE
-Date: Fri,  4 Dec 2026 19:02:30 +0100
-Message-ID: <20261204180245.2166967-3-pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Subject: [PATCH 6.12.y 03/17] KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add()
+Date: Fri,  4 Dec 2026 19:02:31 +0100
+Message-ID: <20261204180245.2166967-4-pbonzini@redhat.com>
 In-Reply-To: <20261204180245.2166967-1-pbonzini@redhat.com>
 References: <20261204180245.2166967-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -86,94 +83,45 @@ X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit d31322f7c0003c4b3cba9d44c85fd73aa877c9f9 ]
+[ Upstream commit 4e29a0c758a9ef3668f7e52305a6727796ff516b ]
 
-Queue a TLB flush when eagerly splitting a huge SPTE and adding a child
-SPTE to the rmap fails due to hitting the recycle threshold.  If adding to
-the rmap fails, __rmap_add() zaps the entire list of rmaps, including the
-recently-added child SPTE.  Eliding the flush in that case is unsafe as the
-huge SPTE is still PRESENT, after the TLB flush  performed by __rmap_add(),
-i.e. can be (re)cached by running vCPUs.
+When recycling all rmaps, propagate the result of kvm_zap_all_rmap_sptes()
+out of __rmap_add() instead of unconditionally returning "true", to make it
+more obvious why a TLB flush is required.  Barring a KVM bug elsewhere that
+corrupts the rmaps (mmu_lock is held for write), it's impossible for
+kvm_zap_all_rmap_sptes() to return "false".  And if rmaps are corrupted,
+KVM has far bigger problems then potentially leaving behind stale TLB
+entries.
 
-Push the TLB flush out from __rmap_add() to its two callers by returning a
-bool to indicate that a TLB flush is needed.  Return "TLB flush needed"
-instead of success/failuire so that a feature cleanup can simply return the
-result of kvm_zap_all_rmap_sptes() (which *should* always be true; if there
-isn't at least one rmap entry, then things have really gone sideways).
+Assuming there are no egregious, fatals bug elsewhere in KVM, no functional
+change intended.
 
-Fixes: 0378739401cf ("KVM: x86/mmu: Avoid unnecessary flush on eager page split")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reported-by: Stefan Teodorescu <fane@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261113155010.442816-2-seanjc@google.com
+Link: https://patch.msgid.link/20261113155010.442816-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/mmu/mmu.c | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index c4f33dc6dabc..0c2bbb9bd301 100644
+index 0c2bbb9bd301..bf72fd678175 100644
 --- a/arch/x86/kvm/mmu/mmu.c
 +++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1573,7 +1573,7 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+@@ -1591,10 +1591,9 @@ static bool __rmap_add(struct kvm *kvm,
  
- #define RMAP_RECYCLE_THRESHOLD 1000
- 
--static void __rmap_add(struct kvm *kvm,
-+static bool __rmap_add(struct kvm *kvm,
- 		       struct kvm_mmu_memory_cache *cache,
- 		       const struct kvm_memory_slot *slot,
- 		       u64 *spte, gfn_t gfn, unsigned int access)
-@@ -1593,8 +1593,9 @@ static void __rmap_add(struct kvm *kvm,
+ 	if (rmap_count > kvm->stat.max_mmu_rmap_size)
  		kvm->stat.max_mmu_rmap_size = rmap_count;
- 	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
- 		kvm_zap_all_rmap_sptes(kvm, rmap_head);
--		kvm_flush_remote_tlbs_gfn(kvm, gfn, sp->role.level);
-+		return true;
- 	}
-+	return false;
- }
- 
- static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
-@@ -1602,7 +1603,9 @@ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
- {
- 	struct kvm_mmu_memory_cache *cache = &vcpu->arch.mmu_pte_list_desc_cache;
- 
--	__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access);
-+	if (__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access))
-+		kvm_flush_remote_tlbs_gfn(vcpu->kvm, gfn,
-+					  sptep_to_sp(spte)->role.level);
- }
- 
- static bool kvm_rmap_age_gfn_range(struct kvm *kvm,
-@@ -6828,7 +6831,7 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
- 		 *
- 		 * However, if a given SPTE points to a lower level page table,
- 		 * that lower level page table may only be partially populated.
--		 * Installing such SPTEs would effectively unmap a potion of the
-+		 * Installing such SPTEs would effectively unmap a portion of the
- 		 * huge page. Unmapping guest memory always requires a TLB flush
- 		 * since a subsequent operation on the unmapped regions would
- 		 * fail to detect the need to flush.
-@@ -6840,7 +6843,15 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
- 
- 		spte = make_huge_page_split_spte(kvm, huge_spte, sp->role, index);
- 		mmu_spte_set(sptep, spte);
--		__rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
+-	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
+-		kvm_zap_all_rmap_sptes(kvm, rmap_head);
+-		return true;
+-	}
++	if (rmap_count > RMAP_RECYCLE_THRESHOLD)
++		return kvm_zap_all_rmap_sptes(kvm, rmap_head);
 +
-+		/*
-+		 * Queue a TLB flush if adding the SPTE to the rmap zapped the
-+		 * child SPTE that was just added.  In that case, replacing the
-+		 * huge SPTE with a shadow page will effectively unmap guest
-+		 * memory (see above), as the huge SPTE is still PRESENT and
-+		 * can be (re)cached in the TLB before it is replaced.
-+		 */
-+		flush |= __rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
- 	}
+ 	return false;
+ }
  
- 	__link_shadow_page(kvm, cache, huge_sptep, sp, flush);
 -- 
 2.56.1
 
