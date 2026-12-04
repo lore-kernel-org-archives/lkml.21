@@ -1,112 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404866;
-	b=DirSg0Yq7PcmNxIyIRBa+k2pCZ0U5jTQytmWmLQqQbjZr44UDxWiaXfg9/8eXFIDi179
-	 gYHWtiw/XiJlgUlmiYj/Uvw9u/IoWFufUK90ruKLR/t7iVwnP9KXqbcFWSdg3nthEbCPH
-	 RUQDSf+2cyyjxa/B5qsZ9dKQdwSU9s+3zY7/2xLJgYiCGwj/A7Lk3jP+GZE6ZYew4doXR
-	 IEDmGoGsZ8YplyQoaT3cC+2kyzWsKai3ixv/3fgVsMOHKwFAJ7/eWI8TWY9IP17WZjD2K
-	 aFuhSN/m675e4Y4k5E9YVf2GEeLB6OaDr4OgH/W3WXp62rqEHUCGxOUQrjiDz3eC01w==
+	t=1796404879;
+	b=DlOPVY2jxxcq5b0Xop+4+YTj93fd/q+wxQ15Rd6+sMss1q7VPfc6w1snK0HxRJ9IaAd5
+	 aijvAeYyNvIpk96QfDmgKKoyNke7tym00To76aCttvCyc69Wski/1g16Oaum2SNX17EIu
+	 TSIZw6z9rco8q4e8y/UhtX6frohthAb2vf11DusYApx9GedLuBoLqK0+B5ISe+ZZH1sFR
+	 1TUfnJCUi8wHd0yhSQ0E3umNXheYQLkQg06CQ/s4x6kBr6fGCv7p/go8DGEx9NyvlZwTM
+	 efb+24W9cp7hfRjNjg+Fq4oZAjWpspQLG1tmNFxAOAn6QfpR1jjflMcKpC8jFZ50fYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404879;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SgTdisw4weFFU/SSoSfjlYvmRDI0fwmEGIQGk60hXDA=;
-	b=JkD+BpCzx7Ojo+Oz7CuKpa47MgqWlZWAMEwu8498XxYl+cm14VxVfZ3sl/oK7ls9iOyx
-	 JWcQcC1ax+GaaY8/ZfeuweaxlquPJvH5x8L3P3HkJT1etNx+Unf3lwTVeao8yUDuP7vNe
-	 yksWO5izqXDK2G9iZNHxHXBjrxVwI3N1ZGCYaKQVCXPwq2nV6AITaai2FDvtb4AFPYAil
-	 yDGi3RkAh6/AnOVVorf1SIy7sFj+b9v/G5Z0ssT3RfEyjG2SAcXQsQ+df5Cbs6CvKFC5c
-	 8B1Uj6SubYwSYuwICQPKe7DJuSSD+3jH/VSnRF/NKKU2BhjiHGxcYxBKeYo1gzG8vfA==
+	bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYiS4Ysxoas=;
+	b=ybLORofydSfuJi+/W2U5s1t0yhqDfcsdJAfSNpuh/m4XZcKCSVVBB2Pu77iytix+oS7b
+	 wHwuScb1+evKdfQ3bRDkKI5eZ+KFUa4Kguuvyrawqazsh3gKqxok8WkngR++TCGcMXT2r
+	 oVfeanwJf8WIwtI1bZbdfDO1NneVI6U/N/TvJDDhtxqrCybbESXf707SWFZK4tadchSM1
+	 pwmXZmhdSXzHpGgtjti5qDs8T2VNBhpyEDSgThvKV+4DgNr+4v2NqU2eLmwEszx8opJ8Z
+	 Id2mImqRSy4rW8V4fHyqHjh25mCDi16bUbMoZifl9L8zXyzgwUspw1aQyMrRRqEVbMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=gVMbjoJi;
-	arc=none smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b="VK/vS0GD";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npuslhQc;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5190A606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5190A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547FE606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 547FE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=gVMbjoJi
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-57e47de950fso740261b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:21:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796404865; x=1797009665; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SgTdisw4weFFU/SSoSfjlYvmRDI0fwmEGIQGk60hXDA=;
-        b=gVMbjoJiaei1pmZEHL9sWTcXCM7wfnTvv1VqqoGecO7yJHYu3K0z2Ubw+sTTUEOjt4
-         rXp9QEaR09zile3HkpUv3mN4K5+o9MRvsuC2qZ24c1VAEU+PojGwaC2mv8ZdFaMhhbBi
-         wf8dMFWSvqPvXqdsxrJJitBB5vHXF2iSDHpfD9SVF3UzoaNujswBYPRHtuAjmiX0sLp4
-         NSywXN9LiMR5h+U9YGZjF18aBgmWB0B/f2zjxSyA12uiu4rbA5swrJwOusYAXNRa2rdI
-         djnU3mdK1N8cMECzb9L6Hfg1Or1lbnAbsoVuzAhBE+aYCe05uo4gZvOSuGrZnbBZY+HE
-         in7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404865; x=1797009665;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SgTdisw4weFFU/SSoSfjlYvmRDI0fwmEGIQGk60hXDA=;
-        b=mMaBCGf+jMoqI8d0nOuLFOWDKKnBZ8qw71iOSTSOhufMGxKsQO7ZCbBsVbCU6u0PMN
-         K4EpeKFsZjYHYvkq1FLfsZfj9J8SLeMAnSUoZjdsh5YoNdComZJBD0ASwvVQ+EWTQfFK
-         +ZQZKRIRcF2KknC5tLsCzMm767nxVvgbzNkxRKlYosYPHSgv8jzoiXlqsh31NexoYWP3
-         fQ4QWPyCzyFIbBRJ7YetlefDnwr4TzNinVvK4d3NgaFZyu3G+MHfclHwGp3Woh3a41iQ
-         BZ4dBpcV/3fAvi4uO3eoK4cKa0dqCTHMcm+BABv1uEVT0sd9KrZmk5uDgHgEK5LiA9mt
-         nx7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGAuXS99Dxl/pGTtj4V6lCyosD7KsQiq+TfkBn5s2hznqsLR+ZNOgBJs6UQ0w9JCMLQCIPDeIMOe34obI8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+72OB47BDHQygpFIOYGTXPWhZqUvdTEwGLEd9nbkuxQWqVhyt8
-	ESNZV5/7gqtA/LYTxoq69C/Zzmo6sDpF2YqL7U5o2/r1bb1NurgFvpPt67wyoAMFNPw=
-X-Gm-Gg: AZFdTZejCoLgVsUEq5L9npbDT7H8jQHW6KcxXo04r7Ikesf3GMX2FeYQhvuR6YvGiZX
-	tX75Kt9Ei2hCdC20qvBdZ6eSx2xCoVBgmepdR0fDIuSDg5qi2CtlSkp5VPZJVfmOfDqWTMSFpyI
-	0mwxiuG+7cZMa9p3tYgh6RqodokoCSU5M+KNsKFaQ6lCu0qOnZfkFQTDfRUcG9mdYWudqpBvAfS
-	mtl+x89ChxFQXUByMv8j8B45RokbH1ClgV0jpTpAzrcyQFtgDlpwbtJ3UJlqzKEjw3V7/Jky4Gp
-	gtBoDM9qOJ1ZjWeUrcIasfuw3PyncpoHkcL0JL/gO++bMUkC3UB4bUKh32Oj3aIBMUEXCeHjsGx
-	fyp4bsDJtWNx8JnBO2VShOe4tF5tmFxGEGDn6D0C7QK8ZJz+wINIu33OkrfkCL9kZt41/B8EFf7
-	auaynlgxzv9iBCqySUdZTBfePRa8W+nHRTy4wK96Ff19OJQ2S5tpqq7BS2Obt00mEYiF0PzJUKk
-	LPCVM3DCEx+dpr54R1rkUf9tbmP77dxYYmxfNAN1rmeOaozKz2S13uICODWYE3GRiBuEqrSxAg0
-	jA==
-X-Received: by 2002:a05:6808:1a1e:b0:577:2888:47a6 with SMTP id 5614622812f47-57f209213a0mr2240341b6e.66.1796404865168;
-        Fri, 04 Dec 2026 09:21:05 -0800 (PST)
-Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a839csm2003312b6e.9.2026.12.04.09.21.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:21:04 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZWxy-00000009m4R-2C5O;
-	Fri, 04 Dec 2026 13:21:02 -0400
-Date: Fri, 4 Dec 2026 13:21:02 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <20261204172102.GJ1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <yq5awlpp1nre.fsf@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=VK/vS0GD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npuslhQc
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailflow.phl.internal (Postfix) with ESMTP id 763B613802CC
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:21:18 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 12:21:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1796404878; x=
+	1796412078; bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYiS4Ysxoas=; b=V
+	K/vS0GDTEiXRVzHgQOb28LdHhPYlhuWPUuk0QwaKoCvFYGWSXYgEnH3eP48nVbdy
+	uj1CsvzyEKA878KmdY5z1y+5RTlE2INnj2Tu55/RftrgsTvnszmZJ7fHVv8TFZ0C
+	JHewopNPb9CPLu7lYJPnnPjpDIh2Q8Qy9037Us9mjjyg9ukgvU/NOugluTNpBO8V
+	9f3YCXRbKYH48xLJK0fT6Gd04wq8sFybkgX7+gSwNBUbt+hAbmXVJ56Hfic19sd0
+	8zKiEl5Z663af2X51Fbg09lbiK50y7L7iMaq7+iBNd9fpaB3aPaz/GFI0KImLji1
+	V3oLX9jKZzDUnkaF2Yg5Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796404878; x=1796412078; bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYi
+	S4Ysxoas=; b=npuslhQcfAvS1NXP6K6RcGMQ+tbl7+d/3Q6Hl6tJrm71ceqdU30
+	vRBQ0pMlJPdMJvLJKztlBvBYzGDhY4ui5s9iQqxa4ZUdMUbMUXMDxi8PEW9wc779
+	ZVD/fUf7q3/l1hsbXySmTOSJhqsm5pCiteep9PaujT9Y1JKhsDfCOWzAE7fbZdKk
+	vBcH5AV0GasS4NzfUVfrDUPt4AIPdCPiA9EMydzEAJ0u/kXSXf69CZwfyYfrZZ1X
+	VQqtUWUHPIprYWapDCPqHDbt0ohpftla64w7EDTeAmW8S43DVmXw/PUTuv4Na3h6
+	PV5nYHvkhteW/Scnm8U3uVnvDM3C9+0nv9g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796404878; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:iHbGpRVMlqYbk56GR3ywcP4RN1RQI/zDAME8+xXmj9vmOjS
+	kGEeMDaE8V1VW33FSKxsRlVs4gtyfFw2L7YhXUrdlC8qCRpBe6Jr7wfAxeU2cg67
+	2AjvHd2rmWOcStMJ8n+yJ5/r2YDJmPr+R+F5/e5Hm7Q2rEiDn2kIt6Dp5GyfXub5
+	XtgsDiPWrt5s6oxAkEf+rk9Ezby1MOJij1zf348QeZIsSJS1OxqOB648X7oiPDDd
+	RqgEM9KHFBU9pi0LMHmo7v1vUUVR9D69EYTB/weIGWMemQmRRfNLLzw4LzV1wGpA
+	3mVzN4rvfCDSlclLgTK+vUJKcykoN9pEA0WwcOg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:TX0l3H0KPwaaXLyiS22gWYSOVI92lgZDEgD1HeV20kY=:jrsfYCpxkut0FsGBNhgQ0clCiI/48vgC9UtUj0LSc4o=;
+X-ME-Sender: <xms:jfYSa5BVwOXbRHJi3YKN0Sqw-hilRJAmpBmzShhF5KSLQV1_N3ersg>
+    <xme:jfYSa5LVTHYkmZBR2DjC4_FD0bFWVeccfsBunV1yVBfPUV-_f2yRuqYtjU6e899qi
+    LoSSDk8SKv0FmM2ClqvmYOhNY-G9tgvQcZPQkAvZHXK2slqWXjHNxN60g>
+X-ME-Received: <xmr:jfYSa4oA8kvLIgXA6RKQj47oR8nI0UigAO_pPjibeAA2u3eChfQL2Bof-iE>
+X-ME-Proxy-Cause: dmFkZTEozyvHhBdIx0F3bcTR1maZw61sY7fqPbw7pmE151X7MRC2fnMn96N1/CU0ZgGlUo
+    4TiGpTKJX8I0/l5U9eHuu5vUgxph1kpqHLsSzcV4z+h/WrPUQm3dX5k2F59TpyUvW/LRaw
+    4apwOqLvEK+5UT9h9deQJHLJbHwsBaGO7QTqWkoGK03waZ894pTjCK/zyNuL3106UffM55
+    ZuFvInnsVWzgqMo4ATXv8RA5PG/VO6a+PkjN/JfgcjlpGs6BmsRfdihS6W8p42Mcb1l9yT
+    aQ6FLbhNQM/mNknxFGTq0PZpuZUndsCNEYtQrBqwISfG6XCtdhzeH2tc4MkIDltM0QLzTC
+    j8a9NGTIpu74I8RcnPA2V9EVCtw6zzA2MXn05ijeLmEMavX/BpEkhe/kYiUFE5yVgFG2rZ
+    JzLb3HXE44wFgbiHAhRrwbf4kD/YN8n2AdNUBGGEUXH3dsGB48curKLjgHhVSLVlsF0xsw
+    1Srq0IUQcbK8pNmfbudnPF04OIMIhjvamUC36Wph0OsLCw1vMnx49+lP61du4BxxXJ+G4h
+    iX6fxEZ5mqHQn/tooOcIZ5/uROXKVPkqrTh73kYTtiXnTkZqpjTSF3yflzNNnzFfKxqFMJ
+    tvrnhkxyVnvE6Jw+7sInMq1LD0TPF9CTV7m0aFcdNbB6KjQXHtwcKe2yDXBA
+X-ME-Proxy: <xmx:jfYSa6Pdz7M0JxrPdwD7hfnHGuqu-Lc-KbO9xJFtMa9iXx75n1PzJw>
+    <xmx:jfYSa9Ns4Mord6WvbBjL5MLu3aBbg6cgZVacxBzUTCF1jwZgKp6hPA>
+    <xmx:jfYSa03bKFKsSYE1jYxe8ovDT1Mp2W8QyRz1NlJlPuX4NWKaEM5R7g>
+    <xmx:jfYSa52elPmpudGFXNJAIT05cHHxY4EHx2vKDd4j7Z2ZgJRathgCbA>
+    <xmx:jvYSa26gkx4puhsup9WakCR2VGxoYFYin317Zw_-wwuh54oLNNV2SBOk>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 12:21:16 -0500 (EST)
+Date: Fri, 4 Dec 2026 18:21:15 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Martin Belanger <martin.nvme.dev@gmail.com>
+Cc: Chuck Lever <cel@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Hannes Reinecke <hare@kernel.org>,
+	kernel-tls-handshake@lists.linux.dev,
+	linux-nvme@lists.infradead.org,
+	Alistair Francis <alistair.francis@wdc.com>,
+	Martin Belanger <martin.belanger@dell.com>,
+	Daniel Pereira <danielmaraboo@gmail.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+Message-ID: <axL2iyuw7WxHz3Zp@krikkit>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit>
+ <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit>
+ <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+ <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+ <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,30 +142,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <yq5awlpp1nre.fsf@kernel.org>
+In-Reply-To: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
 
-On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
-> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
-> and ctlv_publish()? TSM drivers may call attestation_register() while
-> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
-> taking registration_lock here introduces this dependency:
+2026-12-02, 14:12:21 -0500, Martin Belanger wrote:
+> Hi Chuck,
 > 
->     pci_tsm_rwsem -> ctlv->registration_lock
+> On 12/2/26 13:51, Chuck Lever wrote:
+> > Do you have a long-term plan for KeyUpdate for hardware offload?
 > 
-> CTLV operations hold registration_lock while invoking callbacks, and
-> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
-> dependency.
-> 
-> I think we should preserve this lock ordering:
-> 
->     ctlv->registration_lock -> pci_tsm_rwsem
-> 
-> and avoid taking registration_lock during ctlv_publish() and
-> ctlv_device_add().
+> Not yet. Today the device path supports only TLS 1.2
+> (tls_set_device_offload() rejects other versions), so a TLS 1.3
+> socket always uses the software path. KeyUpdate in hardware needs TLS
+> 1.3 offload first.
 
-That doesn't seem like tsm is using its locks right. Lets not create
-another rtnl_lock :\
+This is in (slow) progress, and includes KeyUpdate support, which is
+quite complex:
+https://lore.kernel.org/all/20260917224355.2288021-1-rjethwani@purestorage.com/
 
-Jason
+Since TLS offload is currently transparent to users, we want it to
+also be transparent for 1.3.
+
+If you have time, you could run some tests using those patches. Maybe
+you'll hit some issues that haven't been seen yet.
+
+-- 
+Sabrina
