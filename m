@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388261;
-	b=NxTn28Eqjvx8ivhlq4cEdHgeJzzLNCW9jlxPVXJFmUOkBFelpXjGuh0hTGiR5/AwG0ig
-	 JsBSU/VNZVHs/pKUXAHKOEJyDZPOsqn8jOud+KHeyskXrGPfZ5nbS+G8SmMKJEU8Q98c5
-	 K9cbu9cAurzL43OtA4j6c1q4u9SyZ1tS1HS3yKNX+IgCK8C0hLVEb43k48azTQY0OydFp
-	 cNHrcDU3o7GXRK4rbG4LNxwEvwFZ2cpxswjBBqaUj+wew6sCHZcZxETcd4buG+7fN/UAN
-	 yY0qmmaD9pKT+bqD1xKF8KMOvYEkJqAR6W9Zlx2pb+Gq+KOGZNYZ0Ejm7Fzyckz3j3A==
+	t=1796388266;
+	b=Bg15f2zPEZAY19EAQFXSCFywZ/04CMkk27R/v5vuQ44i90GtDAtiqw11qiy27CzAuqh3
+	 xiqrazrXrUgnmGQJqytgN18TcynGeVYtzJeDHznbrsSHuyeI7Ye+7/1RRJSafNIlGa2u/
+	 WHww7OO4IbcT/X0UJn2TURFQPG2z8FQGRSlxuIYooEQAW5/PgyelDmOufnWqecy5ufe3m
+	 wXtySWHLEoSUMInRPckRKO9E8Yr2FRakQZWTO7zSpm8SLHfN+HjXLAMNTWpHw6cTqlpEA
+	 PW53V28/vB8Ov+uTfGtXLXRoLA7FZjeg6IOO2k6vwITjgQioRkVnfufvGgbu9thvGQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388261;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JlcKtNzkdtL3cd19OeqiDx1fNt4YDoUAZDzvTkjkgR4=;
-	b=ayr+7DxChw6zYygKsvZbuVq1pQhH/g70teDOLSDbjaGDPp0+XOb3hDDhLnwJlzyVf12p
-	 DOs63xvtlbFx5yvWwHumjOlCbQqrVCBAbrntt874GXMoUpN1vvxAqGbfOX66bL8pZys7g
-	 KPjqdBqiZVRJsVD/K4NzwLilWx/5grmnHmSTh1OBmQmaZtLzkUfmt8+XHIadgrqR2XHjq
-	 ttQIA5+OZ8MAkmScEXuIv4vzvpDnXYJ7f+KoY8+sbJ7UH3ymeT8WyFsV3aIQJKHxPVIRL
-	 XoYSMb5qg+UPKOdseIerwJLQV/70H0BRpm5ejI8pDCrpmdrSbrCF5P4ORByapvshfaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388266;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3Mr86YiMbn4CxC+ZFAJAmhBn7Tj4BhEIMas68K0YmN0=;
+	b=j4+tSaW2qjGr7VwSYpR3IEdorWZGYzaBUgIREqNBaR72cg4RiWJLQ++YfaFBNp6HMi5p
+	 FsCOW/Kka+QcpQoIT8ckj6KQUqv7zNp+aTmt+bGOtzWtXVBvvCy+BJMrfuqnAhkndWp8m
+	 eV411zB5JzBWhfh1lFTH2Icqo3PnptzzTTKjjqrBAsarZagqyEccyBW1Z56BTI3DetKxl
+	 sdpysU05s1NvuSuS+q4999Os5Va48VP+RWH/mCVSaObKczvuPVui3sSS97TXOpZlIWe3b
+	 omksUPAu+/8jgyn4cAOJ6U0ioTEUZJgPt2G8DThf3foXiD8I97BSPx0Oa1lndi+Bm+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3iKOhYy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK0Sl+0Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56A5606A332;
-	Fri,  4 Dec 2026 12:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29474606A32C;
+	Fri,  4 Dec 2026 12:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3iKOhYy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 109B41F000CE;
-	Fri,  4 Dec 2026 12:44:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK0Sl+0Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13251F000C2;
+	Fri,  4 Dec 2026 12:44:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388261;
-	bh=JlcKtNzkdtL3cd19OeqiDx1fNt4YDoUAZDzvTkjkgR4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c3iKOhYyZ6seIuvjXTS4TIcJhhU+tRf6D7Kc67VfCyQcqdx9Hn5dFuNrnF4JQeGc5
-	 mALHoOHBFJObfMzjql736Si7fHWn4E+u+bli6QdUlMAHnP+0LXyM2gH1Z5N8lZbQpq
-	 aGBfFUTQMWxu/qveB9dLwx/WQPHu5gfyBVdYbLXcFYJ7Zjlpm9H+x9k1TSO9kA8Ofn
-	 +WQyzZchutshJEEl3qr3os6fJtKRmHwo5S9GGtJ3G/sNpLutGyDBfFEZhz3dJd/wC9
-	 9AIb+4gx9rEFS6N+t1U69EUVit3D7COXs0qfSr8J9Tr/iWVEDiI3dfKiy4d2Qjy3H5
-	 9uM/CCVp2Q5Xw==
-Subject: Re: [PATCH net] ip_tunnel: fragment IPv6 payload when the tunnel MTU
- is below IPV6_MIN_MTU
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 12:44:20 +0000
-Message-ID: <179638826057.3146.10849891210543072271@kernel.org>
-In-Reply-To: <20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk>
-References: <20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5@jamessawyer.co.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796388266;
+	bh=3Mr86YiMbn4CxC+ZFAJAmhBn7Tj4BhEIMas68K0YmN0=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=dK0Sl+0Qz4b+j/YP1MNuLbIVD4KVWfx4xEIX9nfWx6YT2o22w58auH9URQyJGvSaA
+	 +eazcOX+7EZ0mNVuzeD6uhG64JBA9wF8jQ6NmWLfc0Ot8XTx4ww1UV89W6w2xa5mSH
+	 Nd4C/QRyGOFZTDrHMQhBg69OTcVR8Td/CECU0M+PNmhk/elXbirM0RDwxqxohnhBHz
+	 nU0IQywR1awalfxacgv4f4etdXAUybOJ5FIKGFURMkWiRrPWsyz6Fto1RnCbltEJsV
+	 MjRkhrvxEQO/hqsyBMeM8KRZO5KCLzWFfx1B5mJHf3lnEqaHZ2FX2BXaZAj0N4uBRB
+	 Pu0B/IpmQh2Jw==
+Message-ID: <d39209f4-7a58-41d4-aa15-9871d58f91fd@kernel.org>
+Date: Fri, 4 Dec 2026 13:44:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,154 +51,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a
+ KSM folio
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: xu.xin@linux.dev
+Cc: Felix.Kuehling@amd.com, James.Bottomley@HansenPartnership.com,
+ airlied@redhat.com, akpm@linux-foundation.org, alex.sierra@amd.com,
+ alex@shazbot.org, apopple@nvidia.com, ast@kernel.org,
+ axelrasmussen@google.com, balbirs@nvidia.com, baohua@kernel.org,
+ baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, bigeasy@linutronix.de,
+ byungchul@sk.com, chengming.zhou@linux.dev, cl@gentwo.org,
+ clrkwllms@kernel.org, dave.jiang@intel.com, dave@stgolabs.net,
+ dev.jain@arm.com, djbw@kernel.org, gorcunov@gmail.com, gourry@gourry.net,
+ hagen@jauu.net, hao.li@linux.dev, harry@kernel.org, hughd@google.com,
+ jack@suse.cz, jannh@google.com, jgg@ziepe.ca, jhubbard@nvidia.com,
+ joshua.hahnjy@gmail.com, kas@kernel.org, kasong@tencent.com,
+ kraxel@redhat.com, lance.yang@linux.dev, liam@infradead.org,
+ linmiaohe@huawei.com, linux-cxl@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, ljs@kernel.org,
+ manfred@colorfullife.com, mason@kernel.org, matthew.brost@intel.com,
+ mgorman@suse.de, mhocko@suse.com, muchun.song@linux.dev,
+ nico.pache@linux.dev, osalvador@suse.de, peterx@redhat.com,
+ qi.zheng@linux.dev, rakie.kim@sk.com, riel@surriel.com, rientjes@google.com,
+ roman.gushchin@linux.dev, rostedt@goodmis.org, rppt@kernel.org,
+ ryan.roberts@arm.com, shakeel.butt@linux.dev, shivankg@amd.com,
+ shy828301@gmail.com, sj@kernel.org, song@kernel.org, stable@vger.kernel.org,
+ stevensd@chromium.org, surenb@google.com, usama.arif@linux.dev,
+ vbabka@kernel.org, vivek.kasireddy@intel.com, wangkefeng.wang@huawei.com,
+ weixugc@google.com, willy@infradead.org, ying.huang@linux.alibaba.com,
+ yuanchu@google.com, ziy@nvidia.com, zokeefe@google.com
+References: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
+ <20261204063227.646753-1-xu.xin@linux.dev>
+ <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/4/26 12:06, David Hildenbrand (Arm) wrote:
+> On 12/4/26 07:32, xu.xin@linux.dev wrote:
+>>> So far we were under the assumption that only VM_MERGEABLE VMAs may
+>>> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
+>>> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
+>>> rmap walks) relies on related properties: for example that a KSM folio
+>>> is always mapped at rmap_item->address, also in child processes.
+>>>
+>>> We ignored one scenario: turning a COW-shared folio into a KSM folio in
+>>> one process will make all processes mapping it suddenly see a KSM
+>>> folio, even if VM_MERGEABLE is not set for them.
+>>>
+>>> Consequently, rmap walks can miss such folio mappings, resulting in
+>>> the KSM folio no longer being reclaimable or migratable.
+>>>
+>>> Worse, if such a process calls mremap() while the kernel is migrating a
+>>> KSM folio, mremap() moves the migration entry that try_to_migrate()
+>>> installed, and remove_migration_ptes() will not find it at its new
+>>> address. Once migration frees the source folio, the moved PTE still
+>>> holds a migration entry that refers to the freed, and possibly already
+>>> reused, folio: the next access through that PTE will hang, or worse.
+>>>
+>>> Further, if ksmd scans the child, rmap walks will not even find the
+>>> parent's VMA: the child's rmap_item references the child's anon_vma,
+>>> which the parent's VMA is not linked into.
+>>>
+>>> Let's fix it all by refusing to convert a folio into a KSM folio if it
+>>> might be shared with another mm. When merging two folios that are not
+>>> KSM folios yet, try both directions: as long as one folio is not shared,
+>>> we can merge.
+>>
+>> Hi David, two quick thoughts:
+> 
+> Hi,
+> 
+> thanks for taking a look!
+> 
+>>
+>> 1. Dose refusing to merge two CoW-shared folios might reduce merging
+>> efficiency in some workloads (e.g., QEMU)? 
+> 
+> At least not for QEMU. QEMU doesn't really share its guest memory with any
+> children, and fork() is pretty rare in QEMU nowadays.
+> 
+> QEMU sets QEMU_MADV_DONTFORK, unless for qtest (which KSM doesn't really apply to).
+> 
+>> I' wondering if we have another
+>> approach instead of blocking it, could we store the original folio's
+>> folio_anon_vma() (and linear_page_index) in rmap_item under the folio lock
+>> and drop the addr check in rmap_walk_ksm()? That would allow rmap_walk_ksm()
+>> to find the parent's VMA even without VM_MERGEABLE or after mremap().
+> 
+> No, having KSM folios in processes without VM_MERGABLE is the real violation,
+> and we shouldn't hack around that.
+> 
+> In this fix I keep it working as long as you don't have two pairs of COW-shared
+> pages. If something is already COW-shared, it's effectively deduplicated already
+> using a different mechanism.
+> 
+> So really only what's disallowed is converting a COW-shared page into a KSM page.
+> 
+>>
+>> Or does exposing KSM folios to non-VM_MERGEABLE VMAs still break too many
+>> other mm assumptions?
+>>
+>> 2. If blocking two CoW-shared merges is the only viable option, it's deserved to
+>> explicitly document this limitation in Documentation/admin-guide/mm/ksm.rst.
+> 
+> I think this was just one (of multiple, I'm afraid) major oversights by the
+> authors of KVM.
+> 
+> Let me see if I can come up with something for the documentation that doesn't
+> sound too specialized.
+> 
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+I ended up with:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
+index 8968ae3f55c0a..079db28bfc5b4 100644
+--- a/Documentation/admin-guide/mm/ksm.rst
++++ b/Documentation/admin-guide/mm/ksm.rst
+@@ -27,6 +27,9 @@ KSM's merged pages were originally locked into kernel memory, but can now
+ be swapped out just like other user pages (but sharing is broken when they
+ are swapped back in: ksmd must rediscover their identity and merge again).
 
-- [Medium] The commit message and the new comment in tnl_update_pmtu()
-  (net/ipv4/ip_tunnel.c:556-561) both say the change matches sit.
-- [Medium] For collect_md GRE/IPIP, ip_md_tunnel_xmit()
-  (net/ipv4/ip_tunnel.c:640-646) sets `df = htons(IP_DF)` from…
++Note that KSM might not merge identical pages if each of them is already
++shared between processes as a result of fork().
++
+ Controlling KSM with madvise
+ ============================
 
---
 
-ip_tunnel: fragment IPv6 payload when the tunnel MTU is below IPV6_MIN_MTU
-
-This patch changes tnl_update_pmtu() to take df by reference. For IPv6
-payloads it now clears df when the computed tunnel MTU is below
-IPV6_MIN_MTU, so the outer IPv4 packet is fragmented instead of dropped.
-ip_tunnel_xmit() and ip_md_tunnel_xmit() are both updated to pass &df.
-
-> diff --git a/net/ipv4/ip_tunnel.c b/net/ipv4/ip_tunnel.c
-> index 0875474a578a4..6ea2bf14047b3 100644
-> --- a/net/ipv4/ip_tunnel.c
-> +++ b/net/ipv4/ip_tunnel.c
-
-[ ... ]
-
-> @@ -553,6 +553,13 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
->  					   NULL;
->  		daddr = md ? dst : tunnel->parms.iph.daddr;
->  
-> +		/* IPv6 cannot signal a path MTU below IPV6_MIN_MTU, so no
-> +		 * Packet Too Big can be sent below. Fragment the outer packet
-> +		 * instead of dropping it, as sit does.
-> +		 */
-> +		if (mtu < IPV6_MIN_MTU)
-> +			*df = 0;
-
-[Severity: Medium]
-Does this fully match what sit does? The comment and the commit message
-both cite sit, but ipip6_tunnel_xmit() also raises mtu to IPV6_MIN_MTU
-before using it:
-
-net/ipv6/sit.c:ipip6_tunnel_xmit() {
-    ...
-		if (mtu < IPV6_MIN_MTU) {
-			mtu = IPV6_MIN_MTU;
-			df = 0;
-		}
-
-		if (parms->iph.daddr)
-			skb_dst_update_pmtu_no_confirm(skb, mtu);
-
-		if (skb->len > mtu && !skb_is_gso(skb)) {
-			icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
-    ...
-}
-
-Here mtu stays below 1280. Earlier in tnl_update_pmtu() this call runs
-with that value:
-
-	if (skb_valid_dst(skb))
-		skb_dst_update_pmtu_no_confirm(skb, mtu);
-
-__ip6_rt_update_pmtu() returns early when mtu < IPV6_MIN_MTU, so the
-inner route PMTU is never lowered.
-
-The rt6 metric update and the ICMPV6_PKT_TOOBIG branch just below this
-hunk both require mtu >= IPV6_MIN_MTU, so neither of them runs either.
-
-That seems to leave every inner IPv6 packet from 1281 bytes up to the
-tunnel device MTU (about 1476 for plain GRE) going out as outer IPv4
-fragments while the reduced PMTU lasts. This includes full-size TCP and
-GSO segments, and the sender is never told to use 1280. Is that intended?
-
-With sit, only packets of 1280 bytes or less are fragmented. Larger ones
-get a PTB(1280).
-
-The tests in the commit message used 1232-byte UDP payloads, which are
-exactly 1280-byte IPv6 packets. At that size the two behaviours are the
-same.
-
-Should this also set mtu = IPV6_MIN_MTU before the
-skb_dst_update_pmtu_no_confirm() call, so the existing PMTU update and
-PTB paths run as they do in sit? If not, the comment and the commit
-message should probably not claim parity with sit.
-
-[ ... ]
-
-> @@ -632,7 +639,7 @@ void ip_md_tunnel_xmit(struct sk_buff *skb, struct net_device *dev,
->  
->  	if (test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags))
->  		df = htons(IP_DF);
-> -	if (tnl_update_pmtu(dev, skb, rt, df, inner_iph, tunnel_hlen,
-> +	if (tnl_update_pmtu(dev, skb, rt, &df, inner_iph, tunnel_hlen,
->  			    key->u.ipv4.dst, true)) {
->  		ip_rt_put(rt);
->  		goto tx_error;
-
-[Severity: Medium]
-For collect_md GRE/IPIP tunnels, can the outer packet now go out without
-DF even though the tunnel key asked for it?
-
-When IP_TUNNEL_DONT_FRAGMENT_BIT is set, df becomes htons(IP_DF). For
-IPv6 payloads below 1280, the new "*df = 0" in tnl_update_pmtu() then
-clears it, and iptunnel_xmit() writes the result into iph->frag_off.
-
-The uAPI for this flag doesn't mention an exception:
-
-include/uapi/linux/openvswitch.h:
-	OVS_TUNNEL_KEY_ATTR_DONT_FRAGMENT,      /* No argument, set DF. */
-
-include/uapi/linux/bpf.h:
- *		**BPF_F_DONT_FRAGMENT**
- *			Add a flag to tunnel metadata indicating that the
- *			packet should not be fragmented.
-
-TCA_TUNNEL_KEY_NO_FRAG is also a plain flag.
-
-geneve_xmit_skb() still honours the same key flag as given:
-
-drivers/net/geneve.c:geneve_xmit_skb() {
-    ...
-		df = test_bit(IP_TUNNEL_DONT_FRAGMENT_BIT, key->tun_flags) ?
-		     htons(IP_DF) : 0;
-    ...
-}
-
-So the same request would now give DF on geneve but no DF on GRE/IPIP.
-
-The commit message says:
-
-    For collect_md tunnels this also overrides
-    IP_TUNNEL_DONT_FRAGMENT_BIT in this one case, as sit does.
-
-However, sit has no collect_md path for IPv6 payloads and never reads
-IP_TUNNEL_DONT_FRAGMENT_BIT. The sit precedent doesn't seem to cover the
-md case.
-
-The notes below the commit message raise this as an open question. Would
-it be better to limit the override to !md? The other option is to
-document the exception for IPv6 payloads below 1280.
+As announced, I'll resend this series in a bit.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-ip-tunnel-ipv6-min-mtu-df-v1-1-ef4b415911a5%40jamessawyer.co.uk
+Cheers,
+
+David
