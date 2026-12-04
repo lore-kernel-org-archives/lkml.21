@@ -1,116 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425662;
-	b=xys1U2YYRmUbIPN3H3hv/Kvo+9G1yKLBiJ6siQfc12WTIW8YNKbaXpUA6++nPLOAKhu5
-	 HmEpdGquxItmhvqC6rDdGbw1PVU5Gn24yIp1oxJgSyQWKhsMk8vmxi3o0hKgqsKQPRZsa
-	 2bFZCPMRzSJdJjP1VhLOwxYHp+QnrNguMuJ+d5VxV37wDatrcx+Ezw8AlT25zyrmQzCYL
-	 8xDF8z4KkPNJLF8LVz+CtBGCYzKY6QfKA3w3f56xHOeU4agJWYGClRwcviZ8bjBIWeQrF
-	 fCq08AO9aflQjIq4AISnyZDibPYTvUDt1/4mSv85+o/tD3Nq2FiH9siKzKBedWHleUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425662;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=LUH10vTvJL2GDE9Rzmd/vCFHxtOTQUo4mhTF0Q3ehn0=;
-	b=a5EMqRLOodDqQt3iHm6gHYRz9CSnk+MYJSh6e5h3TJa6YMfUplwsbixEk5nog577eAtM
-	 fim5BFxDlO8CNNPI5hqdatQNXSOD7GRYilHm7OyTaQToXNc3azWNGgSDuuIanzji3QCfa
-	 YxguI6DN4deGeMA5WksYZrKGEdBSnivML8iANh7bsxDs1LAHINtqHB0O4od7qHtJe9iiy
-	 KhoqSzZ+AqL14cAZ4+OS4lHG6CJDHYMsHkxDIHtyUKgUarAXdoaAQlrEZkoQ2oUwX3sOg
-	 jBCC/XyQU2KwJ1sosJz1yfv9nLlugDgUNrfC9bzCwSJIga5RGCmhp84XMVopr8ie7wQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=W4K0K5DZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=boDNxklM;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796425780;
+	b=YBii4LuxplcslpmmmDxRDdrVufAxnH4sV/jmwLQ2yuJBn/Do28NmPxw22nRI8+usw172
+	 SluXnnCpFZNnq9y++npykK4yZ7MwuLoO/dnVlj39Fkwv8YE2sD9U8sInigWTuxdFzFRU0
+	 dys8dDrIo4yrzCLUXz+a8NgkWknhkv6DpxI+IAKFJjNGwgoquzLBfs/TEGdR2gKvRH5fs
+	 lDnTDI+1iMMbTqLEwOve9vEE73P9xMorS5JZ68CJ6FtX3cLEH1frDNGwmIxaAh4U4CmXK
+	 yJ9RWlA5JmtuJwcU01Y64drSez/clJCe8iOwGiaeFI0+GIaiAGYjeYeI5ZV+X02KN/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425780;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SmdqjvojWPVIwvZhIBy3Ss+kNIecxpG2hqdkDJh21S0=;
+	b=HzzjHzjnhFtW4WisAxLYHRZRMNsfSrXd77Y1isSIp0ocMEBo49D1M8plwHxxXcjhxlP9
+	 pq2NqYYqXdcbKfAieISC1i9D32pDdFzZT6qqQhsWfUPKbTN5P0ko9BZWQKfIh9pnOThcP
+	 mrWJUWC3s3VEXyNoPWSyk0bjm6XIPiiTz08jf+chNIenYAEpBFHIUzu3m66qQiOgOGdyB
+	 kpydS3yobE9U2cPqwtC1LwENlQfVuKzUyl8va3hVMbCGQUPTNoOUeu4Imbm94Dx/2YqkH
+	 md1K30xv60t6JTPmN9FGJb31U0Xkjq+hl9fG9dEF+vEg/w9CoI3tNhwi+J6lfKX8yCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gG0aHmn0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.36
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011036.outbound.protection.outlook.com [40.93.194.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFD2606A6AB
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DFD2606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F230E606A322;
+	Fri,  4 Dec 2026 23:09:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F230E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=W4K0K5DZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=boDNxklM
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 0675B1D000EE
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:07:32 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 18:07:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796425651;
-	 x=1796512051; bh=LUH10vTvJL2GDE9Rzmd/vCFHxtOTQUo4mhTF0Q3ehn0=; b=
-	W4K0K5DZf4+9YKu5Et8JA1wggreWDzBizlGTLYnuS/dTNQL+dua0ETrZt3dIY4Jl
-	KrvixaDeNQwz2rngGRnKs96iZLbW50w3KhdiKN+Scrfrm0iQJHdOXzlB8Vu4PEBp
-	6/ZV0YZ59uY7Z/OGgCmdAjLfCgzfMtT+FbTZVpzccrsSBEag56uQjEc3JFgltJFR
-	Dd++qPxWH2P55hD+7b8ZLfiN9V5KbnzRBlRGzmRLP4As6V5yazBLd1hyx8Qh6RxO
-	WJNaEEb4UylxktRUVDUhL/7ggaqJ3YUC9L+PRRET+B0E2dpAPvOeg+n33/jKO4CF
-	wMKetaSaOEBA/UErGXpdIg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796425651; x=
-	1796512051; bh=LUH10vTvJL2GDE9Rzmd/vCFHxtOTQUo4mhTF0Q3ehn0=; b=b
-	oDNxklMbOIxixp05P6KEhb0DiaRH5pnMJCQpk24LRVraSc7XqeolMLXE2PiMRMHa
-	rvjYalpYef2JHiBOEi5+RSotyfqSEiTwtQifvZupuzyEdydyzsvtGmtU+vwy70Qc
-	dSmWg8C9XzJLbeYFqqYY6km/c0xBeXxJ9NVfi56zGHXFV+SXyLVAi8OT783U7E2y
-	p3pv5SmRGeSTIBLcTCyhlBxKwitT4afZRWgR6/W9EiuyGZSxDu2RG6bxA6wMdI4P
-	H6rvbcraZM+Dq682V4ov3UgJjPsOGtvRZb8KxIjl2SR4BzJIFhtUUB57VbxIcsNy
-	6fo7j5MHMihR2cR/Acm9A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796425651; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:h+3Koocj3ZRY7gR2njyzFY3mm9c/vs2NkagVyzeORcuXFCu
-	Oph36Q9RGZ29imtOP/yZeir6J40nqIA6VtvPY25WTym/nlP6GtZjQObnbSsNtczu
-	ZDotVXBzmD/SFqX2bYjXFKO92z69lM75w458drjkyX/3L6Z94Nbj13la0u5Ri/4u
-	exCING/VtXSAQicxMlm7fN5GrXmYG90FUPj1avyxlSenzphKSjuQ/J1xKnuz84o7
-	2WzG+2bg1t2N/9Cgm3n9YvoIz8wivk6fxbaKSlVVV1kocMjk7Yx4VJiKLFgRmRo/
-	qdsSUCvIBKOZTGPVIhU+Wva2ZmP6ncIPbAYd8HA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1QaqU18k7JrdfLKsyFLhSV1jJXofqfpwOce8wOsXkOY=:WFES1p+xhpQeWe9CSp64ENVaZaCHjw9NtNE0B/+1Oqg=;
-X-ME-Sender: <xms:s0cTa6KFkKgn46Q8CMOb10ewFgplcurFedqv-Tbuni2Qg6nAeo3JLQ>
-    <xme:s0cTazqckdC2JyxcN-_szqW53OJtkN4VvOb3J1wa44lQS9emeKYBhJ_tl6HDy_kEs
-    mcsHw8b3-xjM2dovwtd3gSAGWcwNOPl_9WPlsMPyMISPBiSXwPP0WFY>
-X-ME-Received: <xmr:s0cTa6xd6Sb_YfAUb4DSiKCwGaXx7Ev1aC8lsFLpCbTFJ40Sl-Cj5ugStlMfZdwlZZZmCxiUYcz1s2iv3rM>
-X-ME-Proxy-Cause: dmFkZTEDJ48xcOea6SPaN2OwfeOb7olFUCI+UGYCsnLAE19UWdj4/bRey2May0GIhpKLx8
-    LrxxNtN7TZV7C+P9RZD0fMGqQ+ko3h7NdAcJCij2CU+iiRRUalNzx5LeG33I+UuS5OtfIV
-    W8c3NNKTP+2jZzTZ3Mry9o3BFB8Hq5iRUoYZWTXj+tLXqA10l3iPoDf/jXZXqIGv8IosFN
-    Qr2/SJR7aQo5zL0G7KtUPWRuHtSeP5qgteckZZrGOgP/YEFlz5covtXLADrTkW92izeVIC
-    CJlpx6JMAsIKqBSqRiFHbInGvzhPzngX5RgZN5QkXgmYSBHmOM7Qc2BIWU32s+ITVIRgVt
-    FtufPX2S2IXVwjw2I3NqCGow9KB6Tui1IVr86aSWiNIsLsVDQRDa68UfKOsoGFw0y03hvH
-    ivcIa4zv9baChA+qwS80OZcd9xdFEnjDA5Wtk0bq5G0T0MOacrHY/FnObqHQiP4vL7tH5F
-    wUhmGjsWPwqjvHleL9qukx79drzD8RDDKmgqw0CXr9397IOlDxrmRszOMJbGUIdJ8GttKB
-    cWNlxx7zZoxcYq5ealMJ2LVvZWhQRh+Cc0hYEV4UN3ozjUHWi271aFXIRPom0szblcq1TH
-    MC6/6ipMmTLGO43s5yCv0Y6S5gTD30JZeL5mQ3DKRGc21EWzmgIrC6Sl+JeQ
-X-ME-Proxy: <xmx:s0cTa_PDEcIbgf8FJDGJUi9wds_BB-blqzUjCGo_l6QbsgPeuacAlQ>
-    <xmx:s0cTa34I2kukEVGxwIPvxfqslSJACy9FMovAW2UroXGScnRta6OUsw>
-    <xmx:s0cTawkTED_sYPzlnmbhQW9jGzvGrmlm9IKvIA5RaO7UWi0Xqr2MFQ>
-    <xmx:s0cTa4SLAe4oqglRAhwF82w2XYZ8AE-2QGFaMeKqecSphd3-YNoIRQ>
-    <xmx:s0cTa4FNgEbOqo5Pb6V_9zEOCs9PQXvk2p3yb37SYaJjIABTU0Olb1Q0>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:07:31 -0500 (EST)
-From: Juanlu Herrero <juanlu@fastmail.com>
-Date: Fri, 04 Dec 2026 15:07:18 -0800
-Subject: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
- syncs
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gG0aHmn0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GGbftK1s5R8E+HF935l0X/m6cnnOE+ieApjCwqSIxNdRrF2pvKzyTnj28w940uESNazZzn83txu5aBmuNEhwQ5Ij/KHJzX5MgeH3WMkbYb6jJLwFhMaiz2knI9CDJDCjJJZ1L69G7UW/Eb8yhjxaNruj4pn87O4FzWXS5iPfzkcCOPh43lddhert3roQUW3chT3EyxHgmNEKVz+XqRGRlYS0mASHV5swM2U5sTUaalQpTihz0X+MxzV6Ovi+uXWiZhZ+EzFE0VyaHCRm47apeFfeZILO24Wif6sJ/uu0P+/XfaE0MUfYc+/2fPY5KZv0/t/oJYSzZaLGZ7fIzJOMdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SmdqjvojWPVIwvZhIBy3Ss+kNIecxpG2hqdkDJh21S0=;
+ b=MdJxtlRODKJegdJCxwguAT1aetZ3B3Djl3smvb9ff/NZwPNACgSEvNUiXULePTL2feMMHMgchFx6DW/CelZS4+aXRLJa76lz7M+5biGEi7SLUCICwT2LLAuIpG+Suou8goNaivhfrNO9747rqO6faz5qm66aEz647O0NH4qApkLHpHK72S9foDxgsDX3xuDzpJV+UUdltzh6N7EzFGWa5STsv2Nx8fR8bla3xfd2DJ6PnyKPklbQObNqYBhiV8gn3AgbOyy5dxzmqo0ykN0CFy6eDaSqLqk9o0T650cI/BR8LaGuvhHpCq0hZc61HTlc8/UhyB6f2Z+wZA3YelyR+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.233) smtp.rcpttodomain=163.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SmdqjvojWPVIwvZhIBy3Ss+kNIecxpG2hqdkDJh21S0=;
+ b=gG0aHmn0Vt/+5sEfq3/jYN6C/YAAMzHZYkNLkR9PUEaTNxn4HcnA0CPDGFRtRYXDRZnEXmx2rR9mAUSf1yIghFz2li4BF9yT+Sfi7VcqWYJiUCnFFZOqmmOTBq1IkiVFRa10HZwi5X1Pr1ScZ7Ya1Xq61WtoDUsnzENTZI3gf2+VWgJj6KQITRhlmFgI2NeEqGQ6JgFl4Za5c6WSX/NkHq5VTfilO4yL5ijgqpXJxIBk/+5sMg4HEYyRhl5dtS8Gh7sJ/EZpcn5faF/QHF31VKjAz8xWcU5Jld+ux+VB7yGltTQY/JP/IZathlk+SalxJ+n3TPSX48o+4ULhC/TnJg==
+Received: from MW4PR04CA0257.namprd04.prod.outlook.com (2603:10b6:303:88::22)
+ by MW3PR12MB4491.namprd12.prod.outlook.com (2603:10b6:303:5c::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 23:09:36 +0000
+Received: from MW1PEPF0001888F.namprd03.prod.outlook.com
+ (2603:10b6:303:88:cafe::5c) by MW4PR04CA0257.outlook.office365.com
+ (2603:10b6:303:88::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 23:09:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.233) by
+ MW1PEPF0001888F.mail.protection.outlook.com (10.167.249.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 23:09:36 +0000
+Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
+ (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 15:09:13 -0800
+Received: from drhqmail203.nvidia.com (10.126.190.182) by
+ drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 15:09:12 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
+ (10.126.190.182) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 4 Dec 2026 15:09:11 -0800
+From: David Thompson <davthompson@nvidia.com>
+To: <zihengw03@163.com>
+CC: <andi.shyti@kernel.org>, <asmaa@nvidia.com>, <kblaiech@nvidia.com>,
+	<linux-i2c@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, <cbabroski@nvidia.com>, David Thompson
+	<davthompson@nvidia.com>
+Subject: Re: [PATCH] i2c: mlxbf: return error code from mlxbf_i2c_reg_slave()
+Date: Fri, 4 Dec 2026 18:09:08 -0500
+Message-ID: <20261204230908.27695-1-davthompson@nvidia.com>
+X-Mailer: git-send-email 2.30.1
+In-Reply-To: <20261202110348.1641432-1-zihengw03@163.com>
+References: <20261202110348.1641432-1-zihengw03@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,139 +116,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
-In-Reply-To: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, 
- Robin Murphy <robin.murphy@arm.com>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Juanlu Herrero <juanlu@fastmail.com>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW1PEPF0001888F:EE_|MW3PR12MB4491:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a87dbf3-16f2-4bbd-2f3b-08df525baa72
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|18002099003|22082099003|10067099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	BbNz843GkA19h5IKF6fkSL0I9eMz2DkG6zXGU7yDuecvxSPpNVtF5H46Uj64tTLrSEbCnBxaYDN+3R5M1x1+48IQUZQaMV24urOb3rnCjIwzrOTLpEjGCC8ZMSXPXh059Xyx+x5u3atw5em4+zKA3iP096DSIf6/v5SJozcbOmJa8PrC2/rXQl0Th5dsYd9rsHgMPp4hko6EfsLANGxg/+46I3cgVJx61FbAD56AQKtcG/NfqHzFSEoowJ8fD/htIjNvUOzahqKYtREjQnS16FmHKrJdifjf/gtzLSA95c0UWtbgN/eMNZy41DlHgIFYsnN+R/RKj4Rz+g9PBDL56fikjER18mbcoEIOu5gzjDmhQqe56QRMj+6Qvzp8ShZxFw4MgQG0p9Bw0RucaXT+FBXfku2qWVuge4lwIgNDd22Fnd75OREWue4GIKfRf7aPyK7Pg9TWj16KTISJt7ibeCuvqIDREeZrotGkE1s7GP0OWqdceNL3AXUlpJRwDw/14UiNj5sra1DIVuf9cR3IMfi4aX8mjYbmwZnzKZdYp5JY2WyiyFT+D3mVYk5+tUqv+uR75qtl6T8Pbc2rVf3WKINdeJeldTDjbZTzzoaC2A9rx+NKRsLlrK95T9MebtGD4CwGErMhB9ab6b27uA0vfJh6GSUJ+MXkKx68cP4P8AH2ib3T1RW0Shzb2ZfcAWlHGFeyZrihqYY4LeyrHPS3uA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nu/mWtlYJ/h41UnUPyu34N5cOtblc3VAa4X7yoJmpLrA/PdwnSh5exbd/cYQGmiQu/tD3Ykce5ZM46oECFKlvi8Ueg+JRpg9oQnJxShT50Agk3u/qmGBQ9LC31nXva5uaD27LQ8di3ycSbKAFsDv/PWFJlP5sVBBqq6dHLi/zPp8v0Mg33OrZc8aMBXtkfpokXdAjR1nb5lhtTVNjQNARDJv8/eMGJnuI17nZxht4If5usCa9BoApVm91eaY3NoMEWvqVvLm91kxyELyge/+nIj9S2m2uWStjFlgO/XYZVy5TX1fBKsUvEqntBalhQSmNZK6rh6LSbPKzZT8iGRSkHt16/Oes7Wz4xH2aFwBxEPGe0ZNig/kAe2tcl1ZhT97Uqe9JxpicOc4lWwHPxonxdMh00s3r0na6fkbV1yGbOWBoK4/oJQGXlU0KbdsRjPb
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:09:36.4042
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a87dbf3-16f2-4bbd-2f3b-08df525baa72
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MW1PEPF0001888F.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4491
 
-Partial syncs may search many hash buckets. Track a conservative size
-bound per bucket and skip those unable to contain the requested range.
-
-The bound grows on insertion and resets when the bucket empties; ordered
-map/sync/unmap lifetimes keep it conservative. Bucket locking orders
-updates even when later insertions do not change the bound.
-
-Use the full lookup for overflowing ranges and retry failed searches
-that skipped buckets to preserve diagnostic selection.
-
-Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
----
- kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 47 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-index f5605ac800fbe..e9d72e7dc5e82 100644
---- a/kernel/dma/debug.c
-+++ b/kernel/dma/debug.c
-@@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
- struct hash_bucket {
- 	struct list_head list;
- 	spinlock_t lock;
-+	/* Upper bound on live mapping sizes; reset when the bucket empties. */
-+	unsigned long max_entry_size;
- };
- 
- /* Hash list to save the allocated dma addresses */
-@@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
- 						   struct dma_debug_entry *ref,
- 						   unsigned long *flags)
- {
--
- 	struct dma_debug_entry *entry, index = *ref;
-+	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
- 	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
-+	/*
-+	 * Wrapped ranges and misses after skipping buckets need the full
-+	 * lookup to preserve diagnostic selection.
-+	 */
-+	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
-+	bool skipped = false;
-+
-+retry:
-+	entry = __hash_bucket_find(*bucket, ref, containing_match);
-+	if (entry)
-+		return entry;
-+	put_hash_bucket(*bucket, *flags);
- 
--	for (int i = 0; i < limit; i++) {
-+	for (int i = 1; i < limit; i++) {
-+		unsigned long max_entry_size;
-+
-+		index.dev_addr -= (1 << HASH_FN_SHIFT);
-+		*bucket = &dma_entry_hash[hash_fn(&index)];
-+		if (use_bound) {
-+			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
-+			if (max_entry_size < ref->size ||
-+			    max_entry_size - ref->size < min_offset) {
-+				skipped = true;
-+				goto next;
-+			}
-+		}
-+
-+		*bucket = get_hash_bucket(&index, flags);
- 		entry = __hash_bucket_find(*bucket, ref, containing_match);
- 
- 		if (entry)
- 			return entry;
- 
--		/*
--		 * Nothing found, go back a hash bucket
--		 */
- 		put_hash_bucket(*bucket, *flags);
--		index.dev_addr -= (1 << HASH_FN_SHIFT);
--		*bucket = get_hash_bucket(&index, flags);
-+next:
-+		min_offset += 1ULL << HASH_FN_SHIFT;
- 	}
- 
-+	*bucket = get_hash_bucket(ref, flags);
-+	if (skipped) {
-+		index = *ref;
-+		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
-+		use_bound = false;
-+		skipped = false;
-+		goto retry;
-+	}
- 	return NULL;
- }
- 
-@@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
- 			    struct dma_debug_entry *entry)
- {
- 	list_add_tail(&entry->list, &bucket->list);
-+	if (entry->size > bucket->max_entry_size)
-+		WRITE_ONCE(bucket->max_entry_size, entry->size);
- }
- 
- /*
-  * Remove entry from a hash bucket list
-  */
--static void hash_bucket_del(struct dma_debug_entry *entry)
-+static void hash_bucket_del(struct hash_bucket *bucket,
-+			    struct dma_debug_entry *entry)
- {
- 	list_del(&entry->list);
-+	if (list_empty(&bucket->list))
-+		WRITE_ONCE(bucket->max_entry_size, 0);
- }
- 
- /*
-@@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
- 	}
- #undef DMA_ATTR_UNMAP_VALID
- 
--	hash_bucket_del(entry);
-+	hash_bucket_del(bucket, entry);
- 	put_hash_bucket(bucket, flags);
- 
- 	/*
-
--- 
-2.53.1-Meta
-
+Thanks for the patch. Looks good to me.=0D
+=0D
+Reviewed-by: David Thompson <davthompson@nvidia.com>=0D
