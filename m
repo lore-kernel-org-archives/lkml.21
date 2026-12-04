@@ -1,107 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796422236;
-	b=gavI9ia85w5QMugApwUsJs2LaIoiN7l/GXvS6Og1lR/QPqGxAdkNeWhejQDyZ5LedcSp
-	 JVprFWfH6M7GDYRmPdTM1X2zjUonpe2sxkBuDH2nn3yUYX4QF5tqV9jfNQF5L6tgxBFWl
-	 zjH5tdzX/vER97Pg4igKlsD0O5qzmRhWYJpy359ih2Fi6ZTttwjS8HW5PY0t2MbM3EY+p
-	 VYiJZdYCZGFHEwoc3YiAHQTitV/J2GOMmjuTCftHnBjjPsOSZ5k9Mc/oUmVhAdnXCVt4b
-	 faWC7PGgbID6FJP7oiW09s6gbZH58oGtBVQlJiGit+g94boKMuo4gQRhpTSLbBdC1Uw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422236;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1lB8hamCPEPFQniwN/eMevFLHq6VFZ8yZKLqlRmFkMM=;
-	b=pAaOfN7gl9mCi5jWBASWnio90nUA9duHKt+5F+G9HS6qX9J/NINJfxeuK7KeaDkIEbYu
-	 VHtDctAUXXrpevOltuJ/RjCBkiFX67eCLRnBp/IRwYh4actGfjhjhcxlHvsCWvqwltdgM
-	 xrfqd8fC7tbCQTc1K4BDFSA6JinncvkkdzHEQMhrJF8g9VE3aM/noLN/KDhnkgCCIQJXb
-	 0aNTUOKzYOYQ0MfH9nnklTOtVv8RtKIAjLBA7VZ5MaX1OagTESFrWUDcu4GhQxtOkJgKv
-	 CsI+DnsZaFVQOT0f8XOwgXgOI0dFdxzgez2vLblhb8IpTBdiPIMoTf3wmI3RK5+aw7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="3Da/E/5n";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010002.outbound.protection.outlook.com [52.101.56.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796422263;
+	b=e1H00vjQKrWzBgsMk5p6e6xuRp5Poz5yAxkfmawPxf6oSXx66wHbZw+VlP1iZmbhnFCG
+	 mNKVc8Hn0y8z/N0tMHtE9LrAmUHL5LB/ueLNJgE0X48iRyU9BxaZjVkCVic3MDeNPqOqM
+	 y6PuMC5bdXxkRMw2gXhSrOujRvsw9nWG19SlInjwQkyy2GuDX3pNFQQEOGfBvgYJfxqOW
+	 fptVnBy2trMnrNWsb5nZ4cKCUF0D++N3xH5bCgHsJ1wRT1B9reO3drckX70NnKYgcu1n/
+	 qTfrj8z4blKEr2P6jEQhIrWcbfxdKw6Y+4WK9VKh2Syw6eC4/BVz70QADwKJ+9Y1I8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422263;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kLzAZ313cyitxzVPOBgCaGs4v8X0CzZUaCPt0jDv5XA=;
+	b=zAGOWfr3RwqFE6nrTBNSWZYuM7q88HUGtq++YIDaUqqYMqm+z4DWgKlgoZIXGTVSh7Jv
+	 EG9TOszscMCh1Edt+l+/uUotoXAIe3rNuEErCzU0FOYOBSMpWefYhoBRlgZzRYXKto46I
+	 OweRZ+PnOpv8/N9BvIks9wK7yc36q1aGr8DzTAW1iLCQS67k+bqbVBuHnpWNujTAC3W4S
+	 JrhJGihbUsuCGhyn7iXFvnT2ZLAPwnNzIxkC3+1wBh1qMkXQsKGo4AxMSHG2+8B3HoS7L
+	 Svbu0nHDXTqdAxwHi8twoNllmJzdhUIVPZqZEyDnWeSWWnWL6rLx+U7HrG4fH+iGNAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=T3Rr6UL1;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JJvDASMI;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5667F606A322;
-	Fri,  4 Dec 2026 22:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5667F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCA7606A680
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCA7606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3Da/E/5n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KWa0ycnwRaV7RWJebV+EFGcs7OX91oVWrs6BQQJN+1DrHZCwAMXG61KLSL7imHmraOFIgjKUDPtmtZ58S95L/LRy9+oM07os57fHJ1Sol6SEP93JtpqMZEFgduJRV5CQyjJpNTXTAWa6dgwBmoxSh/aFePfEWzk19seQiNUdBg/SGuXFM7In62wkQmlICEp+ctzcLvTgprBtLwGtflwoA0f8+rX3ZQfBWVLKvkE6a+Ii/etz0nmWnqLkceZepg0HbdTu+lN7QbiQi0DvTguF947Cauvn7kQx5d0puKe3qBm0d3loH4879Td6t1KZXRvW/fkpa58yHDEo8x3NChpbQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1lB8hamCPEPFQniwN/eMevFLHq6VFZ8yZKLqlRmFkMM=;
- b=JtX49qY/b/7rPKYJvEB/wPMNqQFkbOrZeCRI03DwbeyYB7L0CdBvYg4WNClD8B4+/NPjDwSARFc8WLj9OV6A+S7kQdpDiIu3nObuhb8uytPQVrhOyHGZgNLUuu5SAxosSKgKl1p7vwCilXANrVepmE1G2MwbkJclJXFhkjvyqwfxmS5gfrVHkA9EuFS762Od3LShD5Ahq/6s26kFKrvcgblhaE2vy5qDL4ZF5TEpSK1GSkA4cOln7ZRuwOHa8rkO7rWTqaFtA9UpppOhRgG2IXRs6Vn2l64iMME1FTNbUyoVN8rh4TDqI3oVn3a+6KOnTJOGNmZGNY9N/vEdflQE6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1lB8hamCPEPFQniwN/eMevFLHq6VFZ8yZKLqlRmFkMM=;
- b=3Da/E/5n+Zl3l1qpN2n1NLq1PzmO0qsmhYmVdXQOpOZQsXAfXbLePg5BeV3r/7VRAj6NBSR+6hVIM4dJtGpiwa5wvQkAgSNyjPgdso9I+i93AXOpPoAZihtbe0QZOvmnO4DFIrPvY/0GZ6VYAiFbdqe1dwACEeD4Yy97uEyiDLY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by PH7PR12MB6466.namprd12.prod.outlook.com (2603:10b6:510:1f6::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 22:10:22 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 22:10:22 +0000
-Message-ID: <d67efc1e-ed58-47c4-a2b4-79ef1d81dd0c@amd.com>
-Date: Fri, 4 Dec 2026 16:10:18 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/19] fs/resctrl: Rearrange top-level files in info
- directory
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
- Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <fe6f1e9ce6d812c1801115266720eef07831d6e0.1794437052.git.babu.moger@amd.com>
- <29f43167-b74d-4b6c-93d3-0af22140e345@intel.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <29f43167-b74d-4b6c-93d3-0af22140e345@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SA0PR12CA0018.namprd12.prod.outlook.com
- (2603:10b6:806:6f::23) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=T3Rr6UL1;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JJvDASMI
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id AD18C13802F4
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:11:00 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 04 Dec 2026 17:11:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796422260; x=1796425860; bh=kL
+	zAZ313cyitxzVPOBgCaGs4v8X0CzZUaCPt0jDv5XA=; b=T3Rr6UL1rjcBUGhkeh
+	j2IbKWIxxcKZ2+pnbezc0R0gX/SI3fESMdyr9sxCxN++1FUb9Z2F9YtUpYX8agO1
+	nluHvMpGwdH7/P350VmdksglXi1VTVPl3EOo/29qo45INyy0lc2i75S4Fo6Yyw3/
+	29WqOJB20XopINiqbqv+wd5jA/DtqTdqtViDNNxCkdhb1ActyjRHq+vOxcRo41MA
+	XoGfc3Ze0/473mWIQkHVtMRDoGBk1XwUfnGXLTkG9UDiJTGv8qfx93o0gFUdvZXq
+	9Ymu8ype1rtfIBHQOXgK+uPJEXAQM3AUBhjaWU4SrlYB7UzZyeWCOVTHGCvd45GW
+	UDTg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796422260; x=1796425860; bh=kLzAZ313cyitxzVPOBgCaGs4v8X0
+	CzZUaCPt0jDv5XA=; b=JJvDASMIuAZGBvY2Yhx2YHE/yxwDPE6SaGhcReiwX0pv
+	IyVTdKhIEWNvToZEE/X1uwkHClfrESUQq+a5N0CuNSWt7nwP1JeLIserBKEejJls
+	UmR2nYmhpeYShybg3Lt36C61okwuGEf1Zl+3aTpb7i4QMNsXgh+GmkTcNjgBGaDR
+	zlta+ugyOr4swhKL7aRgmQ7Y9k2X0N3abRpq0skHZ1h7KFLhVPM4yzWqIwzxoRkl
+	fkgTHELugQFTS5KBoY1iUFj3dsouVi5lCbf8pQo+CxqSjMvrYWK2uTHc5thi+4LW
+	G/nfA+sDQgOj8ks/m5meMjTo/soP3QgTa5lWwUQrkA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796422260; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:LZy6YhnXg2+10TZoMX9p879JRlPEZIQCHt3R62eOtEVRPBJ
+	G8gthMOYTktpq0KavSo2uieDf06X7CNqKNDoeWOdLKtAUgFfKqdhgXbhMO7C/tuh
+	OkeC9HBsCfq+DSrByNkDoUA4Fy6s/9ChcGQS1jNqu+SkukyUOT6bhRtLhMWFyS0I
+	swXhwXxabzwZ0DF5KIEcaJoTdDqnuibCHWmK2Ey/Hnfp3LNAT5K4T5vKSTdkz50/
+	YUs7izRoVlGUHlrwW6/0823BT+BK7eOqrYM+GNVvEq6t102hcrnVDmW3p29h7PSs
+	0UJQMgRg2GYcbTReoWBCjGIUqVl2UNiUlAMsijw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:yjf3kVjQYbBVcn3VA+CEIH1LWzo9KWZEUlNfYatFAt8=:ZH29Z+ocFYYTKXjZumySoQswc104s9jn88kRwGyEdI8=;
+X-ME-Sender: <xms:dDoTa62Zb_XxxH-8Q4N4cSKZvmFqdAYSJXDhjURsfIPmLdpuBWzw8g>
+    <xme:dDoTa36woFEUTOM3Vm_LYU4daaQBN2Q8NcO8l8jaJjWdGUIbRoiG_6fis8ZwOWqS1
+    1mjixb7Xt_1JirLb6SjQUctbRgiJ1VB_EjIrxHW-nTFXOVRR1meHppT>
+X-ME-Proxy-Cause: dmFkZTFMe7Rl1EEqT8AYRvNl18X1SQ3QK885PwAPnl0cahv9/cAhvLfNFMS/9TWvzQ2xWm
+    oq1WfluMcgeB2ydq7XHAU5z7TsKcGrtt8VGqQqkacxc+lwx7bBAEBV7DrEi8jsHNQE4sJV
+    ZBfsOEYYzaUbYOLpQAtoae8I/scG5dTQdUA/GLKHrvmILJwNcE2P54QhHWvBYqwq3WCFrq
+    PEYeczISnCQb8Y+CvQHdL+svvtpGH0/9Jw/7HBFPqkAf4H42zWPm8mSkRFgxotMzHMS6Ee
+    KYDJjM0ACExawbsz66vNfZWyp957VgX61dbp82EKRMehEcwfXVNhhlXVHnZw5A5NuYBANj
+    noVuRhukW8TEUhF7m9lnndgBBVTsQuzLVuS4HlU5jkSZt3g9etcMqBMAVzRQC7eQ4mphe/
+    jR3vDUzF/rEOe3n172v8y1p3+oBvwGW0vsGWvQDryjOWoO8QcKTCcpAl1WNkDaWFD0LOVZ
+    WV7cW4HNDkGW1FIkOl5jEkYq8YgbRFaN0YjiChAtzmf93xFGrwNap1fcwy3XvWk/49qDUQ
+    fv9VKTNtBk73hDgWDSWDSqbvu74YVNxkSIl7BQE6ydDJT0Jtizd1yQ6YjKpT4viHTx6fvj
+    M/CJVUX7IWBmn/sZFJUra1KkwocfsCwEzZprm6fmDYwQ5MrQ6hSv0+PmZ1XA
+X-ME-Proxy: <xmx:dDoTa9bk-y6lBpHbc2H6cBz-m7qve261F_l6aBOxzgnw8YpKKzQf_g>
+    <xmx:dDoTazeuiWgu4M8vcx58T-EhHSO8f0nQiwJ1zdKdqUHMSkaC8b5Z_g>
+    <xmx:dDoTa2JVZRW79j-P4ESGLLnk0847M_wAmOFoAeKApc2pPeN_1eBeRQ>
+    <xmx:dDoTa4KEHE59nGX_wwsPVLBYB4hgXTCVWTPhzrhZE2bzA1OPexrP9A>
+    <xmx:dDoTa8CgHpGgCk54yHXZkkrBKTuL1X-AhAjWV-7CyvphT0haG-Sv5M8s>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id B09F0B6006E; Fri,  4 Dec 2026 17:10:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,141 +114,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|PH7PR12MB6466:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e5e8881-deb4-4718-b06d-08df525363d0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022075727099003|261009223027099003|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	1CtRMzP7Nt1q4CSH9i11KR5uw2i+ZlC+YbvtxYFdDwiPInbo85XTAYxgutkIc1aA/6hjBiOrEU/NQ/apq8OJVbCA3j9f1H9P0IEVUZ8rc/zJNC8lRz+xowpPNUFwKMuVNESiUt6NUt1d/k696In5ey/qlEFXkGiLzXEgc2VFqPiFdLiry9NG2QlbIQ0qfMCDmKUtXqkEDtfTd+iktr0IASQGEbve/OYskMzAK0todqJIvhLEw0bSruOm3/0GderpKz39/YmOiWMTWRUzFuQUJjfrmFAAL5Svrsj32qiN1nkPLA8uNouyc/DosJVsqEf9InuhS20AV+OfE4atUKEVR3+uVcufrOGGoNm1U5eKZA5UaaxhVOHLB4XN5TPcOwbVCgmRBMHfuEIZgMmKFVjVzYXAwt6aW7Q5384lztWuB4wDZon2A3bsY2jbVhrQrqWfcV0J+/yU2iA3F1zLnyftfxAeCpd840OyP079RrF6YHUa9dxmCI6byMLN57zOkoCLjmDVBb+gz5CSoslMbMwOYdQdz7/BY7bTN1V9bv5AZZ6LU6Jf6TdMOiwug6C/i25P9DUMTbisvMqxvB+SePYYCHY7kehu5k1cuJ+jwPW0vz8awY6YB3/Nxr5nmxxprGL5gMdqPSNYbO2VORPMYP6/6S85u6pPMIn8GCHdOzvQ4Fg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261009223027099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RnNSajBTQUpLWnRwVllIUXowai9BanZ2VklkNFU2Tk5yYjhaeThCOEhsOGV1?=
- =?utf-8?B?K0EzU3A4TzdiNEVveVNhbG9ObUkvalBXTEhuZ0ZCM3ZwcU5TY2xIZUljdWkz?=
- =?utf-8?B?MG1WdmlubDBnUXcwc24xZzg0SVFxeEtXWDFIdUdvaGl3cE4wTGlzM3ZoUCtM?=
- =?utf-8?B?RmUzT0JUK2NleXVaUWxPcWdYWDMvdm10ZjNTdnIxRzQ4UXB0MTU2MHBBZ2py?=
- =?utf-8?B?clhGZGZXcE1UVWhCUHNnUTdJdUpPUEpnZ050RHlLU2YwYUFHUGgydlc3QzI5?=
- =?utf-8?B?L1F3ZmVtV0l1YjNMY01IZVZpL0RsUmw1RGVoYWdoUGg0U0FyTThZOXFybHhW?=
- =?utf-8?B?d0c0VWRVMm1hVE95U1pwYytOZEJhSG1WTEdvQnZHRmZ1enVaek9KV1FLM0Fn?=
- =?utf-8?B?c01DVFNLdlVUcnp4akhweENPbC9rYVFodjNmL1Q5NW9QSmU4ZHBCN09tVEg4?=
- =?utf-8?B?K3czOWdUWlNYa0RZc3FBSnc2YWFHcXprbzU1L2Q0MFBOc1lzSzBnbGJuenpY?=
- =?utf-8?B?WFJwaXQ1OERIY3hDbXBXQ0RPdUJKN2tIa3pPSHhoVFJKYU1HVlBIOXQyWWJ3?=
- =?utf-8?B?cHRKOFFCcHR1TWtlaVJ5M1htUVFaSlc1OVhoZlpCcWVkemhIcElDVkMvS2VP?=
- =?utf-8?B?T1loMm41NW9oeTJOS1ViNHhqYmhpd3hhL0dXQUcyY0RQL1JYTVhDT1M3Nmk5?=
- =?utf-8?B?d0Z4ZStDd1N6UnZPVnl2TThVSmhyQzk2MG85MWhnMmxNdTlDYXNsS0hjK2V1?=
- =?utf-8?B?K0ZVV0FxbkkvT1hsYVFiK2dWYUp5VUpBakk3ZEx1QlRkYzBwTmxYSUNmR2VT?=
- =?utf-8?B?UjRHMkNxTkpkRUZGNmlSRmtrK01kTDJoQmtsa3hwNXlvOHNzVFpaSDhldVBo?=
- =?utf-8?B?VEFzUFFPZ2JTWDZpMHBKSzBpVFV1a0FYUXpUcm9pNWhmOGlsd0daaWxoODdI?=
- =?utf-8?B?MnJjenJWdjN1TEI0ZFR6dklwMGFIb3YzYVNSNzR3amhKVGpySzIxNXJhek5p?=
- =?utf-8?B?bWlHWURZU2RrM05FdEZVMlBOWjNCK0doS0RoMnFKK2NLR2pDQVEydjUrR3NG?=
- =?utf-8?B?RmZsblUrY3hiV0lOMmp5anZyVnYwanhyamNGbk9yd1g2WndYeWZ4dFFJZXZP?=
- =?utf-8?B?R2FMK3JoTFQwZGJxRTJXcEtJZFBGM1l2REZkVWFEdnJRcXl6YlVrSSszT0Nv?=
- =?utf-8?B?TGRwbDJudWdaT3h1bGs3bWxreG1BajRjeUV4SEwwOElxREN5ZW4vb2xRVnhZ?=
- =?utf-8?B?N2ExVVIzaC9GT2xwTEd6UXYzRmx2OHZ0Nnp2RWYwZG5HSmt3bXNSeGprQkVJ?=
- =?utf-8?B?clNWQ0JhbVg3R3ErdU93NlR6aERQMExrRnR3UHZZcEQvYWpDOGxMMlUwQXUw?=
- =?utf-8?B?OXI2ZEpsREdVZXordm9NY21kSVZWNXJXbUl1dzRTZlV6VlZ3SlR3cHpVOWVX?=
- =?utf-8?B?MVpTSE9WR1dHaXo0REMydmhlWjZmS3lxZXI3TjB4ZmN5WmVkUVpiVU8ybkN3?=
- =?utf-8?B?cllWVHdVZ21QZTBnN2ZyZGt0YWF5MWh6bHhsNDgzTGVMWm01WThyOXQyMk96?=
- =?utf-8?B?dTZjRjk4UWllWHBHYnhueHgrS3FwM0ZiU2hhU2lKbFZ5d1NsUVZYUnZ3Y2U3?=
- =?utf-8?B?VDA2T3VQbEpJWldsLytXbVJyTm5Eb2RtdlhrSm51QURKNXR1RUJqYnpqRTdl?=
- =?utf-8?B?Rm5nVmJtMlRqTVlneEVRM3lzRXVGSGREVTI4YkRIeGxsNWVrVTM5b212dlJi?=
- =?utf-8?B?VWNaTmxxblcwMWdrM084RFFhNkFTbStZREdCYUNSNDJJQWNJQWFRQlFrVUVn?=
- =?utf-8?B?MFl2WVA2em51QnFpcy9IVkdpTmpzUXZkQjRqdE5WOWpNR1lVVGZvaWt6QUNw?=
- =?utf-8?B?dWhwMVdDUFNiVnh3Sk15NDV3bHFEUkJlVEszbis1UElmeVdtTFpMVU9NakQ3?=
- =?utf-8?B?cDMrb09oVm5VZ0dnVWNpY0NvK0NndmZSa0hJSUwvVjAycWFkOGpwU2cyREds?=
- =?utf-8?B?bzk0T1pyKzJIaDlxSHQzd3I0M3hzREVWUnhOZGJhNEhBZHNKbUgwOXlBVGF5?=
- =?utf-8?B?aVVuUzhIUERHSmszNnNYQlQzamk2cWdHMXRvdzZoaWExV0orNERBZWxRTzky?=
- =?utf-8?B?b25Jc3Q3cTdaNkFIOVF2RkJhWlJUbjJRNmtGVmJENGlxWGpVZkFNb0lXWUhL?=
- =?utf-8?B?VGI5WC9lMGg1N1BOOGFtbnA0SWNaRWxrRWxFMGE0dzhhQ1FRZTFnYThOL0Y5?=
- =?utf-8?B?Z3FRNllJdjUzM1gxZmp2dnNjWTV1ODU3K0JwdS9lT2xIdmU1RzVpUTZ2dzda?=
- =?utf-8?Q?Yuhq2BcwofQV0DVc5Q?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e5e8881-deb4-4718-b06d-08df525363d0
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 22:10:22.2495
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: u+R2ngyLt2kYb+mHCSOY856CxFUGLkjZI2hth2AQEKY9wQtCvpAks0063CB3e99i
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6466
+X-ThreadId: AhA1A09r2DmR
+Date: Fri, 04 Dec 2026 17:10:38 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
+Cc: "Dave Wysochanski" <dwysocha@redhat.com>,
+ "David Howells" <dhowells@redhat.com>, linux-nfs@vger.kernel.org,
+ netfs@lists.linux.dev, linux-kernel@vger.kernel.org
+Message-Id: <20261204-b4-nfs-netfs-reads-v1-0-1c4b6379509c@bacik.io>
+Subject: [PATCH 0/2] NFS: netfs fixes for short and redone reads
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Reinette,
+Hello,
 
-On 12/1/2026 10:54 PM, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 11/11/26 2:44 PM, Babu Moger wrote:
->> The "last_cmd_status" file reports the status of the last command
->> executed by the resctrl subsystem. Since it is documented after all
->> other files in the info directory, it is easy to overlook.
-> 
-> No. This just makes up this strange reason to justify a change that
-> is actually needed by this series. The _actual_ reason is that the
-> documentation contains "Finally, in the top level of the "info" directory
-> there is a file named "last_cmd_status"", so it's written as if that is the
-> last and only top-level file. Since this series introduces more top-level
-> info files the existing structure needs to change to support that.
+When fscache is on, NFS does its reads through netfs, and there are two
+cases where it tells netfs the wrong thing.
 
-Ack.
-> 
->>
->> Create a dedicated section for top-level files in the info directory
->> and move the "last_cmd_status" documentation there.
-> 
-> Needs motivation _why_ this change is needed.
-> 
-> Consider:
->    The resctrl documentation describes the "info" directory's files
->    directory by directory and closes with "Finally, in the top level of the
->    "info" directory there is a file named "last_cmd_status"." The text
->    assumes that "last_cmd_status" is the only file in the top level of the
->    "info" directory, leaving no place to document another one.
-> 
->    Add a section for the files in the top level of the "info" directory, in
->    preparation for documenting additional top-level files.
-> 
+If a READ comes back short and NFS asks for the rest, only the last
+reply is counted, so netfs takes a complete read for a short one.  In
+the middle of the file it fails the read, and at the end of the file it
+clears data that was read.  The first patch counts all of it.
 
-Looks good. Thanks
+A pageio header takes its netfs reference when its RPC is set up and
+drops it at the end of nfs_read_completion(), and the two don't always
+go together.  A redone header never drops its reference, so the reader
+hangs, and the block and SCSI layouts send no RPC and drop a reference
+they never took.  The second patch takes the reference with the header,
+and passes netfs the error if sending the requests again fails.
 
->>
->> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
->> Signed-off-by: Babu Moger <babu.moger@amd.com>
->> ---
->> v7:  New patch to move the last_cmd_status in new section.
->> ---
->>   Documentation/filesystems/resctrl.rst | 29 +++++++++++++++++----------
->>   1 file changed, 18 insertions(+), 11 deletions(-)
->>
->> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
->> index d13a4998ee7e..2d672bbb69be 100644
->> --- a/Documentation/filesystems/resctrl.rst
->> +++ b/Documentation/filesystems/resctrl.rst
->> @@ -529,18 +529,25 @@ with the following files:
->>   The upper bound for how many "CTRL_MON" + "MON" can be created
->>   is the smaller of the L3_MON and PERF_PKG_MON "num_rmids" values.
->>   
->> -Finally, in the top level of the "info" directory there is a file
->> -named "last_cmd_status". This is reset with every "command" issued
->> -via the file system (making new directories or writing to any of the
->> -control files). If the command was successful, it will read as "ok".
->> -If the command failed, it will provide more information that can be
->> -conveyed in the error returns from file operations. E.g.
-> 
-> Reading this I believe the original text has a typo:
-> "more information that can be conveyed" -> "more information than can be conveyed"
-> 
-> This patch just copies it as-is but this seems like a good time to fix this.
-> If you agree, could you please add the fix as well as a mention in the
-> changelog ("Fix the description to say that the file provides more
-> information "than" can be conveyed in the error returns.")
-> 
+The second patch needs the first, since a redone read now comes to an
+end and its replies can be short.  This is against v7.4-rc5.  Thanks,
 
-Agree. Will do.
-Thanks
-Babu
+Josef
+
+---
+Josef Bacik (2):
+      NFS: Report all of a read done in parts to netfs
+      NFS: Tie the netfs reference to the pageio header
+
+ fs/nfs/fscache.c  | 23 ++++++++++++-----------
+ fs/nfs/fscache.h  | 14 ++++++++++++--
+ fs/nfs/pagelist.c |  2 ++
+ fs/nfs/read.c     |  4 +---
+ 4 files changed, 27 insertions(+), 16 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261204-b4-nfs-netfs-reads-1c4b6379509c
