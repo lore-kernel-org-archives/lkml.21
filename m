@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418324;
-	b=XMcjqJHjrzrmegVWbgALBt2Ox1FkW/BSiyZgG4Ve2WWxIX2Uh89hhGuNov1Y57cLuJEK
-	 oaagFgH6fuxmoIdvm6cFr/V72mHZ0pyLtKklRNw/3o8kkFDSEuvfZPgw8PklH7MnvHOAI
-	 W0zDL5i8jh4ZMG/5xwEFdjK+68LLkyJmyrsW0g8UckhkOEY3mdnV5uDBW22zthwETbPSf
-	 N+kIok3CUlLVT75bjv5FTErs3B7s7Q41eOii8BYDe9AfmtlTa/pV4GP1jBD3hnRpJG2kq
-	 bZhY/S910ee/XmfQMoAkhLNPs+TVcKa9PaUrJuVYy/ymG9+7bf9Wbuh9aTrTtegTUfw==
+	t=1796418384;
+	b=QT+lFxPw2TiZQMmYhixlWbXtQxDn8fTc+MSEQ4+zzXGnwuDnjwomu0pi4+Ovf4YJp/6Z
+	 CUtxirtUr+onVarQ+vLGP4VatjUyfkw7PnZWannW0D4kp5IGJx9TVtrxXRRsriGb28cs1
+	 4bPduJstLO840yjZ7gIHBU0e7puvMmsV1SrKG2IRs6QeLDeXbTGdkZYvLmTpK62PdQ+CO
+	 u8cloj96ALzqzOD9sBKQDhdoEVfwIkg3hjm88S90MaaZyB1YEoVnhCz2T8XmjEapp47OG
+	 FRYqQXASE5/Ct5KA6K6NAF1i4OocLQKvkSyVR8jnuBCk9sprZpqyz+yG1JHNR5zYzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=d5J5JZye12liJkiG82wwLoVHI1/UMIR3c4vQAYZit04=;
-	b=H0/DuPuHzwOPdxupcF4u6ofurrdq/H6xOWdHozlkaQ5Lm40BCrJdAx+mQzAFUfGFCT9G
-	 61/2dHqeuPoXFhwfDB2dINckUugwROpew6K09tMEWE4YdHysOFPGpXEiqrIWSQnlGMFLq
-	 0hpOr9HiA32s/PDL2QDAMWDTwtcEOtitoTp5WR/Jp60FSnKZykPF0ZXF6sAvVxKSNQylR
-	 K6D6s25HHoyFHecFe0vw7ToMoQartbEPDqZVuBxxvqh4mf8T3qv5ly43FgNuNuVDW9yP/
-	 i5F/HFlKEOsCeVR6uR3ph/Zx1JHXyCqLOF1xfULbjGRbTJvO6yfBso5BSUKcY6yMZpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418384;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fpjOpSrS6vHOqpcl//QOsSDWu+5uWEIAv5jRVBJF+NI=;
+	b=WfAiZlPKCMHe8tA62FefqCJZtUyECihvo3xl64taGxhTPQD+5fS/iqWooLG7zWpuOjtX
+	 WTXD2TVOSnkmpyIMLzd3/+8Q5fFfUSb6SOOeeRtg/XyHPnTirPv54hT1NkVz8Qn/JKt++
+	 m8OJf5GcrrWbXmLi0xXKkUFkTuEUR7eisI0fFR9mSu/UtIGzOzpCRlkOSnjbLHu/d6GG7
+	 fjGe4d0u6VYDaNSAhr4e3Gopg2ktMZID/Emlxg88yXwwun5h5iv85I34TxvHTaQRkDRx9
+	 wvJqmvldO4qM6vUXJDrqazVmtjE2uJU71I4jOSH/xakegWP/yrL7ugZ0JMJH5z6NDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ArxjVsxJ;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuc30HcN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B668606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B668606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2048606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ArxjVsxJ
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a4654add56so9412955e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:05:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796418323; x=1797023123; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=d5J5JZye12liJkiG82wwLoVHI1/UMIR3c4vQAYZit04=;
-        b=ArxjVsxJejJhNNhVXDnfzOVh0HRei0WRlN5l3Pbl0CJjeX88h8XKY9u5k23rCXpB14
-         uv2SBRf5alCZaepZCs6NwtsyksnJiFrZm1cRUOwA8NJec5iRMHeegGyVEl76bGnoHfDD
-         vSWqGkil0JrYUHi8ZQ74jrOmGekLTtrL3Tpnz4vnrxp8L0HAuIcaNIf2HKuWQaFBTKfo
-         Nk0pUjqjsZY4EXLe6JYECauTqrRxaRg8ZSGgPiSdyNnYG/LUk55PfVU5OyhGmxxrN+5P
-         S0lYT/fpo/gVhRMKJzcLHAzlh99eKCuYd1kuUpPN4pE+c8ZeYymE5X8b19tjPpPJIM1R
-         Ynmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418323; x=1797023123;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d5J5JZye12liJkiG82wwLoVHI1/UMIR3c4vQAYZit04=;
-        b=Bwv7n1KmEWFhO3BvE270dztrAcaqpwi1EQYOwOJZzOyePbrHPKMmP5QBYElLWqT7I8
-         Q1NTJlrdh1aKSTOdSC1PaKDtIyput7OK8nmRvJYiCux2lCQk1LDWI6WekDIahMUlAkXS
-         HCFJ+ID/QKJEx9W+AY0Tq6TX7JVO3oDEMpRDPiXW57SYGzmgi4lWvGdUdlSpmaTAQagX
-         SAOjUcpoqesTYPjPPtynEZ54CVneFyGSMiIctn8qjP6rP9mM7brKv2ggGmz0+lqCpQme
-         /BZEnKzce6T5NDuMtPdVINQ4MitLcez1GOeFNXr+ne4OBKyVAKQ0StLRzldyWPxhy6VX
-         r6DQ==
-X-Forwarded-Encrypted: i=1; AL+hErEv9x3rSuqH4TjYvaMuO7QFdp8yuXN49S8Q/85m4gF2QFXWdWv/P+yw/v15fcZjM5l6XX7Vy40fy8gGOZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cLZi2H+dEqJ9iQI448VWJwmMxXOgnI1Ph/PVnz8RzTGwARMoB
-	JFsHiiXmjcTdpxdFQBVwDWScLFrqx78G3+8qoTIYETnPBFhQc7BHm94DSVG1Xl1UKNV461OZjH1
-	uAw==
-X-Received: from wmbb13.prod.google.com ([2002:a05:600c:588d:b0:4bb:e308:d8de])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:8b5c:b0:4a1:7e77:c382
- with SMTP id 5b1f17b1804b1-4bbeb8bd7c1mr57533665e9.5.1796418322597; Fri, 04
- Dec 2026 13:05:22 -0800 (PST)
-Date: Fri, 04 Dec 2026 22:05:14 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuc30HcN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E9C1F00A06
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:06:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796418384;
+	bh=fpjOpSrS6vHOqpcl//QOsSDWu+5uWEIAv5jRVBJF+NI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Tuc30HcNrSx8uFGc4SkbyV0kXBGi3pG58MqjkDcmen1oiumis4HeLaT8399PiB4DZ
+	 EDoZNAdf3sKIln0WZyDgzoL/yFnhv8BkL1V2ktL1xtDnBeVfSRhycIrFdzaZoOpvcO
+	 gCHsExk6PuycjlaneM4njaHv/WnjIYXmwN/aN1sMPlAlhpbx4VZqP0sG4Fr92N8RJ0
+	 IqCUCMI2hLcnacUyp4siAckb6kq34FsmPaGeP9QU/INFGaKjE8vehrohr0l+StCn5R
+	 NVEWm8FyYwURfzLiDovhMT06S1JWTm+6nJpxGwnDPTikmLCKUkYJzRt0mkliObRFoP
+	 f7fu873Acy+uw==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c26207ee6eso827232e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:06:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFQMQbBuyZgRbHhzl2zRUy8AqEK0igH4t49wEOn9lJig9f82Z2nEruqh+ztm8rgkd9y3q/6uucK28YLoDE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tj/Y8BvlueFmeoJCV4Dt/vdte0iAIWUmGWQWZk1uYL7MKprJ6
+	WFMRdckjKf4+ghPu7IFxlZTAyfBw0Pe1VxRkWFWrgejB+gSN/64PHhlYqgwAxNXiDeKP6cP/Xv2
+	XPFMjfc02Obqi1fAFvvU/xFVhuhsDY78=
+X-Received: by 2002:a05:6512:6d4:b0:5c3:3e13:22dc with SMTP id
+ 2adb3069b0e04-5c3861c9d64mr823958e87.31.1796418382847; Fri, 04 Dec 2026
+ 13:06:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,80 +58,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAkrE2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMT3dySVN2MxKKU1DzdnJR0XdNESzNzk2RjizQTcyWgpoKi1LTMCrC B0bG1tQDfo/PrYAAAAA==
-X-Change-Id: 20261204-mte-harden-ldg-5a9674c38f47
-X-Mailer: b4 0.14.3
-Message-ID: <20261204-mte-harden-ldg-v1-1-a0a5d0360f6f@google.com>
-Subject: [PATCH] arm64: Harden MTE inline assembly helpers
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <axLgHiAOH-r9fH39@sirena.org.uk> <CAJZ5v0ja63SWfLB1zTS0RT4zKiBecJXkmwd37zRjF=n7y2HgYg@mail.gmail.com>
+ <df41c6a2-4c09-4582-80a7-5880b183a743@gmx.de>
+In-Reply-To: <df41c6a2-4c09-4582-80a7-5880b183a743@gmx.de>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 22:06:10 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gCS=U9BsZ7+9hhm_60e7db5z88eP8GG=bt1+Y9G5JdUg@mail.gmail.com>
+X-Gm-Features: Aa3M54p-LXMRfjtDDDRbamarPpU-zXOMBl7zSsrk21hCDG35ZjY2QSTTHXf5zn0
+Message-ID: <CAJZ5v0gCS=U9BsZ7+9hhm_60e7db5z88eP8GG=bt1+Y9G5JdUg@mail.gmail.com>
+Subject: Re: linux-next: manual merge of the drivers-x86 tree with the pm tree
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Mark Brown <broonie@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Hans de Goede <hansg@kernel.org>, Mark Gross <markgross@kernel.org>, 
+	Jordan Brough <jordan@brough.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	Linux Next Mailing List <linux-next@vger.kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Currently, nothing prevents the compiler from treating LDG as a pure
-function of its input and reordering it w.r.t. memory accesses. For
-example, it could treat a LDG-STG-LDG sequence to the same address as
-LDG-LDG-STG and CSE it into LDG-STG (or similarly STG-LDG)!
+On Fri, Dec 4, 2026 at 9:52=E2=80=AFPM Armin Wolf <W_Armin@gmx.de> wrote:
+>
+> Am 04.12.26 um 16:50 schrieb Rafael J. Wysocki (Intel):
+> > On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Mark Brown <broonie@kernel.org> =
+wrote:
+> >>
+> >> Hi all,
+> >>
+> >> Today's linux-next merge of the drivers-x86 tree got a conflict in:
+> >>
+> >>    drivers/platform/x86/uniwill/uniwill-acpi.c
+> >>
+> >> between commit:
+> >>
+> >>    e8303c339ce44 ("ACPI: battery: add acpi_ prefix to the battery hook=
+ API")
+> >>
+> >> from the pm tree and commit:
+> >>
+> >>    006fc2bb612d6 ("platform/x86: uniwill-laptop: Expose raw battery ca=
+pacity to userspace")
+> >>
+> >> from the drivers-x86 tree.
+> >>
+> >> I fixed it up (see below) and can carry the fix as necessary. This
+> >> is now fixed as far as linux-next is concerned, but any non trivial
+> >> conflicts should be mentioned to your upstream maintainer when your tr=
+ee
+> >> is submitted for merging.  You may also want to consider cooperating
+> >> with the maintainer of the conflicting tree to minimise any particular=
+ly
+> >> complex conflicts.
+> >>
+> >> diff --cc drivers/platform/x86/uniwill/uniwill-acpi.c
+> >> index 0aee0219cf0e1,e2a6a704e942e..0000000000000
+> >> --- a/drivers/platform/x86/uniwill/uniwill-acpi.c
+> >> +++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
+> >> @@@ -2224,7 -2269,12 +2269,12 @@@ static int uniwill_battery_init(stru=
+ct
+> >>          data->hook.add_battery =3D uniwill_add_battery;
+> >>          data->hook.remove_battery =3D uniwill_remove_battery;
+> >>
+> >> +       sysfs_attr_init(&data->charge_full_raw_attr.attr);
+> >> +       data->charge_full_raw_attr.attr.name =3D "charge_full_raw";
+> >> +       data->charge_full_raw_attr.attr.mode =3D 0444;
+> >> +       data->charge_full_raw_attr.show_const =3D charge_full_raw_show=
+;
+> >> +
+> >>   -      return devm_battery_hook_register(data->dev, &data->hook);
+> >>   +      return devm_acpi_battery_hook_register(data->dev, &data->hook=
+);
+> >>    }
+> >>
+> >>    static int uniwill_notifier_call(struct notifier_block *nb, unsigne=
+d long action, void *dummy)
+> >
+> > Thanks for taking care of this, the conflict resolution looks good to m=
+e.
+>
+> Why does the rename operation add partial support for charge_full_raw?
 
-We could fix this with the "memory" clobber but that would signal to the
-compiler that LDG might alter values in memory, forcing unnecessary data
-reloads across it. Similarly, 'volatile' would prevent the compiler from
-folding successive LDGs to the same address, which should be sound.
+It doesn't, the other one does though:
 
-Instead, indicate that the operand is a memory address ("Q"), which has
-the same ordering requirements w.r.t. memory accesses without discarding
-already-loaded values. Ideally, we'd want to be able to indicate to the
-compiler that LDG supports an immediate offset but there's no way to do
-that as "m" requires the instruction to support all the modes of LDR.
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/=
+?id=3D006fc2bb612d6265eecc704b4c57d6a1242ada63
 
-Similarly, use 'volatile' on IRG to indicate that it has architectural
-side effects (PRNG engine) such that successive IRGs wouldn't be folded.
-
-Fixes: 2cb34276427a ("arm64: kasan: simplify and inline MTE functions")
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- arch/arm64/include/asm/mte-kasan.h | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/include/asm/mte-kasan.h b/arch/arm64/include/asm/mt=
-e-kasan.h
-index de910f1c19e1..3bca8455ff90 100644
---- a/arch/arm64/include/asm/mte-kasan.h
-+++ b/arch/arm64/include/asm/mte-kasan.h
-@@ -100,8 +100,9 @@ static inline u8 mte_get_ptr_tag(void *ptr)
- /* Get allocation tag for the address. */
- static inline u8 mte_get_mem_tag(void *addr)
- {
--	asm(__MTE_PREAMBLE "ldg %0, [%0]"
--		: "+r" (addr));
-+	asm(__MTE_PREAMBLE "ldg %0, %1"
-+		: "+r" (addr)
-+		: "Q" (*(const u8 *)addr));
-=20
- 	return mte_get_ptr_tag(addr);
- }
-@@ -111,8 +112,8 @@ static inline u8 mte_get_random_tag(void)
- {
- 	void *addr;
-=20
--	asm(__MTE_PREAMBLE "irg %0, %0"
--		: "=3Dr" (addr));
-+	asm volatile(__MTE_PREAMBLE "irg %0, %0"
-+		     : "=3Dr" (addr));
-=20
- 	return mte_get_ptr_tag(addr);
- }
-
----
-base-commit: ca56f6d71fa68eee3fe05ba7fc1109d0ae994435
-change-id: 20261204-mte-harden-ldg-5a9674c38f47
-
-Best regards,
---=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
-
+And now it depends on which way you do the merge.  Or have I missed anythin=
+g?
