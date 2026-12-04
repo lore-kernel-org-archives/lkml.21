@@ -1,49 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394005;
-	b=nvkuPszQzCxSGPSUiXkoNDCT0cDuX/tWc1l9uGfZaQBZCa98wMxd/9a4RUfhEmZjhUsH
-	 p4Ei1p8UnoXqktJQhKgrkrOj+Y/VOSb6T13yLHWmXiwQ7B8QfPMm/RNDJ8RjEkBJDj603
-	 ni5SiLUEwah88/Gd477s4oDp7E8jrOgMSZsRL/Oy5Jfv6/s/JlAdBJrydnsRKXjGvy3J4
-	 u24BNihJvjNcW8BmECsUY6KN2cu2ZdyXBC4nzE/O8NosFXPi+GXE2xIEMRIzCd/be13jg
-	 9gNxKypKRP1/vjLSAGuz+rbbBeCQlfcUfjcoSrL93mjxeSkYHZ3Pqmk+jjQlV4MR6bw==
+	t=1796394052;
+	b=mS20Ee2CGLdISPpIG/zorafhsvRIpEPY5LfuoDzmC1djedHaudEQxqEErc/OphJm+UN3
+	 McRVH7V6F2nOsFpiUJhKCTHZcQeM422zodP5ca5zNEsg8fOsQ+LDqNx85SjRNyO1EKxSW
+	 DlQRgwrN+davWSh+oBpdZK6b68ZnRV7mi6idledPFewMVSFcUqF+RvVBbzGrnz4LuKFRV
+	 NS+nWFO91zIsxG6sVdYUNMoJ3drtFRBPyc6pECjdCxFSM/OaOBnjiOfoz7+zYXO6Tnv1J
+	 xxRO+UkIf5F5N2hOGFL7l5SbZ8fGMmGyR0HA0iOQQgPPKZXtFLYTgN8H3IBpAOaALFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394005;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=n3ZFv9Nil5mgXDmlCc3fyFSw2Exl3WPMrMl7DQWHG10=;
-	b=tAjTSOVe2OSfYD8OfVNuG3k72HfveQS8riUvfEQx867l9WxPaaXRXYWbwu8jZ7Z2maps
-	 nGklLDi2s6BT8mWfdPTf+qsaN4Fm04ojdVj2kxSiPchdy78QEv3+qL9p0grhmq3jqeMjF
-	 tjZMam1pOMzxPOe4W6yDal1o+6Ra6waPZr5w8NATGQp04snmRhg+AmtSt1N58MDCTKiE8
-	 J2ocT+XGj0edPljki3sOmkkmy1G8+TXds8fE4jsnFFmgxJBiZ+schv/qLHbhtShkWS+mv
-	 eeN07T26Si0TazQ8kDuh7a1GYNXDPhB0qXDIJld+aRQqQ2jBJ31vpMLeE2nt1UlNvbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394052;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=JL7sWXJT873QcVBipmdv6cdiThbZD0ftyT57WAbJhuE=;
+	b=LOOP9yaprYMWv6YPFv4fi+D4U3nRCwHHLNhGaeYz8w0aKc3k0HvaVrU7TJeJEw9p/Uju
+	 jERn5Mo471mi/lp5M1R60+DNu6MkDO2Sib9pHJC9kwMUt0c7UEmuoqj5b9MgAKHDEfXkY
+	 79ilv+7U8COYrX5MDX38DNoXP3EjrQn4pwAb1cyqaWl4L9YB+wcOdBt1LmRNUOVh5JsGh
+	 YbcUePJCwZBNW9vd85Z7dIzKMIloNFMuNLVzD9mpCTlarlkeHnDalNkxGAihVY5LTMm03
+	 r9t4E74IKJQMRIe3hK2ySgYJpCsfTNnAsv9c1MtSuObLfnuVCEheofi32gBt8WnShIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHyaZG4+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HjQy1MH8;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1ED1606A322;
-	Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91EE606A322;
+	Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHyaZG4+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6564C1F000C2;
-	Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394005;
-	bh=n3ZFv9Nil5mgXDmlCc3fyFSw2Exl3WPMrMl7DQWHG10=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gHyaZG4+++ubTKP7JAR9fCezcdLYKG8A4fO3+4aImPEkSNPpuBvUAuGtLhUv1q38g
-	 Va+UkW3lPSTt0ZdaJCTdNb81mLFn51ADhJrSdNEksbmzt8SFTeDX4iKNlsEnMflJm+
-	 PE6X7TLafrjq1xlSaTI9bNlhjST/muddCRN6XvOIlE/bgrgkG4ymumFDAHneTPT+qm
-	 FxL/KswuVP4jiMsmqA9krXCJw4/g8HA4yVChOVREdcrEjmCvw0fdkZ7gIEh8AaDjQg
-	 wSllTdiJSPo7mUpyTTWFbHE7/3wYv1Vz54TWQjrukUtFEU0vQSoQBpN7nTUTZ7xdin
-	 x90H1eBETXbmA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C2A3808236;
-	Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HjQy1MH8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796394052; x=1827930052;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=lh3B1iibBHPzYsrqFutq/21LsPvBtcF13QL+Utm+kts=;
+  b=HjQy1MH8A5S0TTD/Y85qnkSi1fpqzdChU9CV6FPonciHE4CTBc6nyOQW
+   09DC35aLWn7YTaZHFtnKYzs1uARF6FmQvy2CmplPbdBUymwqKp/mKCKef
+   0pMtQTo2rATZo1tcCHYW9EU9XfKf8pRlyL1o7wzUKDTA/MP1R9UaZqb6w
+   Napob6pVkhNtfac1KMrPhSo9uNrgV9VA/lWDezXXx0r14GZDb/W2QD559
+   A0CRbGI3D/5VnnVHZMeoJKpKVw2qTelx+V2pZHwqeG42aGqgV3N9Zzt6D
+   Bo+fV2iJTN3SkynPDcgbUIeghRCuLuXBLwwi3ClPziNq4pzQvZXkL5vSU
+   w==;
+X-CSE-ConnectionGUID: ANZYQxAPTxe9TBgjknrAFg==
+X-CSE-MsgGUID: f+aBv5D1SvSy3Ugs+wyPSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14837"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14837"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:20:51 -0800
+X-CSE-ConnectionGUID: BIMPdcfuQ8Oq0e1tID6lWg==
+X-CSE-MsgGUID: BtclBQlFR2eognQf0Ykkxg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14402566"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:20:40 -0800
+Date: Fri, 4 Dec 2026 16:20:38 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 00/14] Add macsmc support for Intel Macs, replacing
+ applesmc
+Message-ID: <axLMNkKCA0QgPuH4@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,44 +112,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179639400415.1187341.3369666053294272778.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 14:20:04 +0000
-References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
-In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: sgarzare@redhat.com, stefanha@redhat.com, mst@redhat.com, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
- willemb@google.com, horms@kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Mon, 30 Nov 2026 17:22:30 -0800 you wrote:
-> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-> VHOST VSOCK DRIVER to further help with patch review and ongoing
-> maintenance.
+On Fri, Dec 04, 2026 at 08:12:40AM -0500, Atharva Tiwari wrote:
+> applesmc is very old, and all of its code is lumped into one
+> driver. Fan control, sensors, the light sensor, the motion
+> sensor and the keyboard backlight in a single file
+> with its own way of talking to the SMC. It is hard to extend
+> and to support new machines.
 > 
-> For context, discussed offlist with Stefano and Stefan beforehand.
+> This series adds Intel Mac support to the macsmc drivers that
+> were written for Apple Silicon (the Asahi implementation).
+> The SMC works the same way on both platforms, so we share a
+> lot of code with Asahi. Only the way of talking to the SMC
+> differs.
 > 
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> To make that work, patch 1 splits the macsmc driver into a
+> common core and a backend. The existing RTKit code moves into
+> its own backend. Patch 2 adds an ACPI backend for Intel Macs
+> with I/O port, MMIO and interrupt support. After that, each
+> function gets its own small driver using the standard kernel
+> interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+> instead of one large driver doing everything.
 > 
-> [...]
+> On Intel Macs these drivers replace applesmc (hwmon, light
+> sensor, motion sensor and keyboard backlight) and acpi-sbs
+> (battery and adapter). They are mutually exclusive with the
+> drivers they replace, so only one is used at a time.
+> 
+> The series is organised as follows:
+> 
+>   1      Split macsmc into a core and backends
+>   2      ACPI backend for Intel Macs
+>   3-6    New drivers: watchdog, IIO light and accelerometer,
+>          keyboard backlight LED
+>   7-9    RTC support for T2 Macs, a T2 detection flag, and
+>          disabling the broken ACPI RTCs
+>   10-11  Power supply support, replacing acpi-sbs
+>   12-13  hwmon support for Intel Macs
+>   14     ioctl for userspace access to SMC keys
 
-Here is the summary with links:
-  - [net-next] MAINTAINERS: add Bobby Eshleman as vsock co-maintainer
-    https://git.kernel.org/netdev/net/c/e9d78fc6741a
+This AI slop needs a lot more *human* work. Take your time, polish
+the output. This series anyways missed v7.5.
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+With Best Regards,
+Andy Shevchenko
 
 
