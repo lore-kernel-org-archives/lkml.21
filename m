@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796407190;
-	b=fd/71AM7bwVeJDQlmpuhr2teDWImho314pUYKsSp8zL1MpGbEdewXxEnONLLup13ElyQ
-	 ztXESBHEH68CxlYmKMG3ur0zDGgYinzsbBTKMGXyQ/mjNYB+yqQmFayrMzOG5hx0GrQu9
-	 lvwpjhkaU/kpQtb0TJkhHE8jqQ7Uh7rIcCH4BdNlu1l631D03glHSiMzpCHek8wKujKAx
-	 DaXOtyGv3boFDDOMyteo+pmyQBb+5JLZjhkTEK5xFeA10xMK/0kro76lydBJb2ZwM4gpH
-	 fSxrzxhGYzn2x5MkirfZXv24DEfY2KK4iYKalRf0L8zkohB6nt4i6hN7649A2gUN94w==
+	b=XmXW2uUEaOD59XvASeaQQ3WAiUQMUVKdWvQtiapug0UxUM64ZP0lX5M8ZCId019TRbci
+	 +ZyJ+Ep7E1STPYa0dN+r6vNQD1iR7qs30/1WcJi70iXqjRqhURImXteFCf8wsYztkdeYI
+	 uTCwCtQYjsxlvaTvgkwHKlQQo5R1FwholBhZRm/9/o5r5JOF+Vvu1W3ERcV+C6u84ugBK
+	 widGuQYMrrGMFEcyuvuhziwLPhdBqGlCxjFPWJYfzp5bB3xE2H8VTUUkekwgTzv2+p5YT
+	 5GLDWIQ/VZwOycqjH+ZjOUfHCNgCXSvOhFWQq1NDFePNr1IRfCtRYXXzS/3K0moZbxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796407190;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=F/KxoSseq5jnakxEjUH4u477En7TE203W7XLkcFlyJo=;
-	b=FFhlpANGd1U3XbDgZcmif+WcPSa53Nr0OkWBLqUgTm/9UuFQ4cAudhSnogUuajb/4Ms6
-	 VgCmcWbus6u0CJGW3f1OZ9JkX3mfHI/LtKNaLrYygX7wm12pjJajtZnAjAWw+k2ZFPPLP
-	 p3C4/qaSQvP7jf6A6lbyHYFWYjemBK6LNSkGXrSfcn7iI8ChmGMKUub5parWhIsaX/Thk
-	 GS51Xq3jOtw8s0WLmyTUdA3GdQpm32JDPMtoqbpwIQQq5gG79CGjx7PU/Yf/L3+ND+Xns
-	 UwYgGkwPA6nXrwnrOdfGIrgdGgti/zKxyoJcuDO1QZuKNzFZMkmjGz2h5KmanU0NvfQ==
+	bh=+5J2+Ea/SgBDnynTyWrCxvHb0HC5eVKQknyy5/Xl978=;
+	b=MazuzKaUzdbFtv4qfI4o7npZ503pZjMiYc7y8h8gohlTSaQoeMZHgdH4I5/VI9ogCSL6
+	 lk3xVoh4Wke0fTckB04HUoAHAR3j1rGjNstFfjsmC+9azRgA/p8glfS9k7QO78lO/2m2X
+	 DOu5KGMXgqn8c5IrnN4YXl6bRb4hS0NjeYh8TWwvPbKik9+twvwU5sSUlcqBQZX5LRYFE
+	 D2Jcx0MEW9w0xi972Rx1/WGxpK/6KQ12i3Ic3Z645kUSL8IRPe/nhWamtlJnAdepbtNNJ
+	 4IRhxcKOvNuLcKn5qfy+f1QZRVTYGhJEk2t+p5MGaO5dA+iKNhnjr9OQCTw33N1MmkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jox18gaf;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="E/+9rTfB";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1A1606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 919FE606A69C
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:59:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F1A1606A697
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 919FE606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jox18gaf
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=E/+9rTfB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
 	s=mimecast20190719; t=1796407189;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=F/KxoSseq5jnakxEjUH4u477En7TE203W7XLkcFlyJo=;
-	b=Jox18gafGOKMup5KAXfRZ8Lo6blhRj2OkqbcoMmr47JkwVEa1wKBSTwfbFUpN5+Ioy9Z2D
-	dQRQQu4iOjoNX5TD/poeJpL8whAmcM5sujCkwqOPj+Y7uuNI2EivrA7jlyWN5idWG7O+ul
-	vfs2+UWkxi0TD1nth5dwc0LaHc2PUzQ=
+	bh=+5J2+Ea/SgBDnynTyWrCxvHb0HC5eVKQknyy5/Xl978=;
+	b=E/+9rTfBqNX2LarV5xuhSvGu8XAi4GI35tdy2Uo7rmb5KxUJ0FUXegOLLw5nAoSdg5RXcF
+	2QOqogIEQaRmXl8UNkPhrCH7pCS2fX9RH/aEr0jbo+HMFutt5ydt/RSEcfXBIg4Zo/vMLy
+	L9/395K2E3auT9UCMANawIxlWc6Zd9g=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-286-V683b7R1OyOekiEZUISsXg-1; Fri,
- 4 Dec 2026 17:59:46 +0000
-X-MC-Unique: V683b7R1OyOekiEZUISsXg-1
-X-Mimecast-MFC-AGG-ID: V683b7R1OyOekiEZUISsXg_1796407185
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-597-xA8-UX2sOHq_qmOsjVTzig-1; Fri,
+ 4 Dec 2026 17:59:44 +0000
+X-MC-Unique: xA8-UX2sOHq_qmOsjVTzig-1
+X-Mimecast-MFC-AGG-ID: xA8-UX2sOHq_qmOsjVTzig_1796407183
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 209D518B95D0;
-	Fri,  4 Dec 2026 17:59:45 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A30A2BAC;
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 44C9318799B5;
 	Fri,  4 Dec 2026 17:59:43 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C72A4BBD;
+	Fri,  4 Dec 2026 17:59:41 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Kyle Zeng <kylebot@openai.com>,
 	stable@vger.kernel.org,
 	Sean Christopherson <seanjc@google.com>
-Subject: [PATCH 06/17] LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
-Date: Fri,  4 Dec 2026 18:59:19 +0100
-Message-ID: <20261204175930.2154542-7-pbonzini@redhat.com>
+Subject: [PATCH 05/17] RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding
+Date: Fri,  4 Dec 2026 18:59:18 +0100
+Message-ID: <20261204175930.2154542-6-pbonzini@redhat.com>
 In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
 References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -85,55 +85,65 @@ X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
 From: Kyle Zeng <kylebot@openai.com>
 
-When flushing/unmapping stage-2 mappings in response to a memslot updates
-(including the "flush everything" when a VM is being destroyed), flush TLBs
-*before* dropping mmu_lock, as KVM relies on the stage-2 mappings being
-completely unreachable prior to dropping mmu_lock.
+When unmapping a GPA range, flush TLBs for the processed GPA range *before*
+dropping mmu_lock.  The ENTIRE point of holding mmu_lock is to ensure other
+MMU operations will either see the present stage-2 PTEs, or can rely on any
+references to the old PTEs being fully zapped.
 
-E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
-but before TLBs are flushed, then the MMU notifier task can observe the
+E.g. if a MMU notifier invalidation event runs while the zapping task has
+dropped mmu_lock and yielded, then the MMU notifier task observe the
 missing PTE and return without issuing its own TLB flush, resulting in a
 use-after-free (if the to-be-invalidated page was freed or moved).
 
-Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
+Fixes: 60aa6734f542 ("RISC-V: KVM: Batch stage-2 TLB flushes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kyle Zeng <kylebot@openai.com>
-[sean: rewrite changelog]
+[sean: rewrite changelog and drop the comment]
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119172647.64295-3-seanjc@google.com
+Link: https://patch.msgid.link/20261119172647.64295-2-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/loongarch/kvm/mmu.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ arch/riscv/kvm/gstage.c | 9 ++++++++-
+ arch/riscv/kvm/mmu.c    | 2 +-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
-index 64fddd9f0ada..67e2d108800a 100644
---- a/arch/loongarch/kvm/mmu.c
-+++ b/arch/loongarch/kvm/mmu.c
-@@ -300,18 +300,16 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
- 	kvm_ptw_prepare(kvm, &ctx);
- 	INIT_LIST_HEAD(&ctx.list);
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 0aace3215d3e..ee9bf5ff3ee8 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -449,8 +449,15 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 		 * If the range is too large, release the kvm->mmu_lock
+ 		 * to prevent starvation and lockup detector warnings.
+ 		 */
+-		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
++		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end &&
++		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
++			if (flush) {
++				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
++							    (addr - start) >> PAGE_SHIFT);
++				flush = false;
++			}
+ 			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
++		}
+ 	}
  
--	if (lock) {
-+	if (lock)
- 		spin_lock(&kvm->mmu_lock);
--		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
--					end_gfn << PAGE_SHIFT, &ctx);
--		spin_unlock(&kvm->mmu_lock);
--	} else
--		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
--					end_gfn << PAGE_SHIFT, &ctx);
-+	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
-+			  end_gfn << PAGE_SHIFT, &ctx);
+ 	return flush;
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index 6861c0e2728d..f8abd3281a75 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -211,10 +211,10 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
  
- 	/* Flush vpid for each vCPU individually */
- 	if (ret)
- 		kvm_flush_remote_tlbs(kvm);
-+	if (lock)
-+		spin_unlock(&kvm->mmu_lock);
+ 	write_lock(&kvm->mmu_lock);
+ 	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+-	write_unlock(&kvm->mmu_lock);
+ 	if (flush)
+ 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+ 					    size >> PAGE_SHIFT);
++	write_unlock(&kvm->mmu_lock);
+ }
  
- 	/*
- 	 * free pte table page after mmu_lock
+ static void mmu_split_memory_region(struct kvm *kvm, int slot)
 -- 
 2.56.1
 
