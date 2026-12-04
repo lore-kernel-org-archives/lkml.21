@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359470;
-	b=uos1ykFRMfsEx2Kczs+pGmpt2GBJ1C/ulWnR/P6Sy0hdkiAmAkWaGlEtVzkuSpBEwmCS
-	 5MoYSGiSgez0OlQriuI0h7JYoIAC/XNi7fvy4CDJCX2E0gWAlXYY2ddyn0FhxyTVILP4K
-	 M2AFHjP4gyp5t87XJfqP4Zxa1YHYRRwgJC/LnKPjccKeaYOFeq66XE+lIq/9gTg6NusNr
-	 biBloUyDhL801Mr1bm/Mg+oFtf7wfovJ9DoJkHWd6NH77y7d9MCmGDbvJSKFon4kGm8Ca
-	 XhH7hqutMCGGDFjbZkG39/K9qPYeqJnorlSCdVAyk7pWV1ZjZt8CrAYul70fYN9FjaQ==
+	t=1796359553;
+	b=r5MB+OE2CmD/KOvTj38lgOzpQGE87i4PpPdIPFc4VR44fsOePhZ8L25hf+fs+HvyjWhQ
+	 8uPNVDXl9U0TbCozCwqIoiYYMc/FBjIWOUDpHOKCbJdw6zzwqkNRa2UDVPD4DJKqWimU1
+	 W+5l/L9k+mZvZWpsj+m6Sj1KAql4oJNQxTxkYWtCY18qXLPMtmEFF844DU13UcvLA56bw
+	 59uVLt9VKKXezwB0XzdWCKEXhdABiaiLbVqmsXRFDJWA+8zbIf5wu1In5etOALcKIcBQa
+	 g04CqXDJzk7CLaCiLIR0aKJ/miuQNfxaGxZes0pmkzvUKGcMSfI1CS4uF7QdBJ1Gf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359470;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	b=PPx874w5AoZdC4+cw11gR8VzrDgUjpJCWQ/D8/g8+Batybzch7aV/dYC08Y17K98WWFI
-	 1LyKcj/XJRkjo77G5LlBEOHD0gle102NGr3a4XTR5jib4kn4fAoMDy5b0+u6LuQWov5xL
-	 23RH3B6H4yUbvkXkKlZSzFv1oVFa5rOdfzYMNKIj/kYsZMSfPWxEkgqTGTz1Q714U4a9l
-	 xpMx4jsTnqByIctHitaGlk6gm6JsZ1D+7PLjC2daAIj4qlNt7HzslSVk/QbVK8mgO7zA0
-	 GX3IxDFJ9utQXEFAi4wBGnN7QlhQts0Ct0lvokBIBwlAtmjMEmXVVomZ+WqnSLFN71w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359553;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+lOT4cidYCZ2rdd2DWsa0RUlyEvu5TQ8ENj8e9qJquU=;
+	b=vDZ9Kg07lHheLQVOa/7cdm9aBbTXVP8I0N5R9vAqK380h/2ShaHSJBBJ/tDX8QUqTyM1
+	 WsFKQCQTkxWAiP4Ds0j+zAz9M+8KjoKcYyf2L5ZscLNrj4Oq2VIZ5JnoXXybztB4Wi1OF
+	 IEssbhqjx9HPMaUaqrXyubydfFnvFnflOQ3QFlWM0ulusFS4cBEoM3eVMihi1EjDlFEDC
+	 izhrCWzrd7wbHPbU/WCBIcUiHMl1LnQRI6LloM+OzLpyzjpABh+WI1aeLw5TrqCTJViDM
+	 l+wvSXWIkZlAHLvhw1sET4bQumZ0+ZvbaABaDwRsAekAq2wGz3DPE25NOocSumQPhHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SK/WBn38";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8yLMxp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE16606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAB2606A322;
+	Fri,  4 Dec 2026 04:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SK/WBn38
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F601F00933
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:44:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8yLMxp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92A881F000CE;
+	Fri,  4 Dec 2026 04:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359470;
-	bh=5PRs/i2tuPWnrnMo0DYTg62LfLn1rKNH28GRhrP+5Ck=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SK/WBn38dqB7gOr46EKn7y1HJRBWilffH/lT7NZ6YGP4nwe7icJAX3aGFLKe7uD/M
-	 BLEKztI+UrIRojKEIGjVDHAj+HkSOyAaJ3sorHF3mZOujwbeEV1TnBNaIs/CuD0a/j
-	 64AcKp63wN7BdgRYuGtMbnj/09wWCrV+7GBWCbVT5lsKQPHlIl+6JCWywalsMtzHle
-	 SSSKcmdkyYhIzoOsEgnfqH3HBzRGZr6mYaMUfjPgqeWRBT8e4dqG8lhXm3eJ1w1JG/
-	 F4jqCvfgSYrpTmupN/l4Zq5L/AOpt64c1cf1Z+RW0yca2G3XVC2Ot2OD5Zvd2E8HRu
-	 2qFI4oOzDGMvw==
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9213922de73so11020666d6.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:44:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG9Fr8MfSFdAG25lYxQtaPPbnipXQe4NxfNehXbIK/jdB1kUHgKWZcu1wxSb8ve5pWUdu6avKlh3FCVib4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8flV3MBZd0m14cd+ICRd/HCoO/AZfxJU26p2GQmINVt2BfY2OI
-	JGHW4s7hfHCAg5JQNfiM9+eNqPsSROWSYV58wR5nP6HhlRv3OzBudLrQl4Ad/oWyfmtMDtu7eK9
-	W1bSJuTa4edVXeXAuJYRzKExQo/4P9r4=
-X-Received: by 2002:a05:620a:468f:b0:949:6d95:f63a with SMTP id
- af79cd13be357-94a82f179e3mr137129485a.78.1796359469233; Thu, 03 Dec 2026
- 20:44:29 -0800 (PST)
+	s=k20260515; t=1796359552;
+	bh=+lOT4cidYCZ2rdd2DWsa0RUlyEvu5TQ8ENj8e9qJquU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Hm8yLMxp6YFAa7irSjiOoQSjuFLN9hajYy6+M5fEgrOL1AT0WG3sMnnq3NePIQ8l8
+	 x5xEltxFtdfl29u2wk3W+917DTZPCgZEBVd8jry1EN5GZDIXi7Rn7TrPVj44MsUJ5O
+	 1EadkP6LrYBfDhk0pvNBEOZP7OSFq7kbI3LDql3bq119Actz4sGvgHhxpKyO6mXe7Z
+	 kFTwIr4e3lDMnHnQcBIkvLaiLW5d2oOUgSqUVrbw701hrAMqrEih5Fi3EqaMcsVcvc
+	 6gGFtBGQLQ0FyD+1LBYrXEImrL9OucxbFJeMEPo/RULnIH+vnWoIEOnnE/U/o+5bz8
+	 7+NE5SqVJwp+w==
+Subject: Re: [PATCH net-next] net: mana: Clamp the recorded RX queue in
+ mana_select_queue()
+From: netdev-bot+sashiko@kernel.org
+To: jmaxwell37@gmail.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com,
+ longli@microsoft.com, gargaditya@linux.microsoft.com,
+ hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 04:45:51 +0000
+Message-ID: <179635955108.3146.8320191705505135864@kernel.org>
+In-Reply-To: <20261201044330.3046262-1-jmaxwell37@gmail.com>
+References: <20261201044330.3046262-1-jmaxwell37@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,102 +67,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
- <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com> <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-In-Reply-To: <undine-1796351292985256604-4bff1b4983af2813@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Thu, 3 Dec 2026 20:44:17 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-X-Gm-Features: Aa3M54qzHdML2ey9EJpKWSmcRDb7YjeeKZ4J0JhPJ36NEj4bYZhLLWKkE5YU6NM
-Message-ID: <CAPhsuW5koAvvdkf7PYhos1FD3skOXUX0UMM4yeMBqwy+myWsKw@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Masami,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Thu, Dec 3, 2026 at 6:28=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
-[...]
-> >
-> > Does this make sense?
->
-> Yes, I understand the livepatch issue you are describing: when a function
-> is marked `inline` without `__always_inline` and the compiler generates
-> an instance, the implicit `notrace` on `inline` prevents ftrace (and
-> thus ftrace-based livepatching) from patching that copy, so you have to
-> convert it to `__always_inline` or drop `inline` for such cases.
->
-> My concern is that modifying inline macros globally could lead to the
-> exclusion of inline function calls, including those within the internal
-> execution paths of ftrace and call-graph tracing, from tracing (via
-> `notrace`), thus there is a risk of the loss of protection against
-> recursive calls.
->
-> -----
-> For example, `tracing_gen_ctx()` / `tracing_gen_ctx_flags()` (called in
-> `function_test_events_call()` before `preempt_disable_notrace()` and the
-> recursion counter check) call `arch_local_save_flags()` and
-> `arch_irqs_disabled_flags()`, `trace_test_and_set_recursion()` reads
-> `current` via `current_thread_info()` before setting
-> `current->trace_recursion`, and `is_kernel_text()` (called by
-> `core_kernel_text()` in MIPS `prepare_ftrace_return()` before
-> `function_graph_enter()`) calls `in_gate_area_no_mm()`. Across
-> architectures without an objtool-like static check for `notrace`, any
-> remaining or future plain `static inline` helper on those paths can
-> break silently.
-> -----
->
-> Also, regarding your earlier question about `__switch_to()`:
->
-> > Hmm.. Do we really have the protection today? For example, on x86,
-> > __switch_to is marked with __notrace_funcgraph. But __switch_to
-> > calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xt=
-ra
-> > is actually traceable.  Is this a problem?
->
-> That is actually fine, because __notrace_funcgraph on __switch_to()
-> is specifically for function_graph's current->ret_stack tracking across
-> the current task switch, not general ftrace recursion.
->
-> In __switch_to(), raw_cpu_write(current_task, next_p) updates `current`:
-> if __switch_to() itself were graph-traced, entry would push the return
-> address onto prev_p->ret_stack while return would pop from
-> next_p->ret_stack. On the other hand, switch_to_extra() is called after
-> current_task has already switched to next_p, so `current` remains
-> next_p across both entry and exit of __switch_to_xtra().
-> This consistency is important for function graph tracer.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Thanks for the explanation! I can understand the concern here.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> On the other hand, if notrace is removed from inline macro without static
-> verification, an un-inlined "inline" helper called from notrace or
-> ftrace pre-recursion paths has no such safeguard. That is why I believe
-> we need compile-time validation (similar to noinstr checks) before
-> changing inline globally.
+- [Medium] The commit message says mana_get_tx_queue() is already bounded
+  because it "returns an indirection table entry, which is always below…
+- [Low] The commit message's explanation of the trigger does not match
+  the current tree.
 
-However, it appears that we are using "inline" as "notrace", which
-seems wrong. IIUC, recursion avoidance is the requirement for the
-tracing subsystem, but "inline means notrace" applies to the whole
-kernel.
+--
 
-Shall we review all the "inline" uses in the tracing subsystem, and
-add "notrace" to functions that cannot be traced. Then, we can
-remove notrace from "inline". Would this work? AFAICT, we may
-or may not need a static analysis tool for this.
+net: mana: Clamp the recorded RX queue in mana_select_queue()
 
-Thanks,
-Song
+This commit wraps the recorded RX queue returned by mana_select_queue()
+into the range of real_num_tx_queues with a modulo. Forwarded skbs that
+carry a queue index from a device with more queues then no longer trigger
+the netdev_cap_txqueue() warning. It also reads real_num_tx_queues once
+with READ_ONCE().
+
+> This is easy to hit on Azure when container traffic is forwarded out of
+> a MANA VF: veth sizes its queues with num_possible_cpus(), while mana
+> sizes them with num_online_cpus().  On a guest with more possible than
+> online CPUs the veth devices end up with more queues than the VF, and
+> the index chosen on the veth survives into the VF transmit path.
+
+[Severity: Low]
+Does this description of the trigger match the current tree?
+
+In veth_init_queues(), the real TX queue count defaults to 1 unless
+IFLA_NUM_TX_QUEUES is given:
+
+drivers/net/veth.c:veth_init_queues() {
+    ...
+	if (!tb[IFLA_NUM_TX_QUEUES] && dev->num_tx_queues > 1) {
+		err = netif_set_real_num_tx_queues(dev, 1);
+    ...
+}
+
+num_possible_cpus() only sets num_tx_queues, which is the maximum. With
+one real TX queue, queue_mapping stays at 0. veth never calls
+skb_record_rx_queue(), so skb_rx_queue_recorded() is false and
+mana_select_queue() takes the mana_get_tx_queue() path. A default container
+veth would not seem to hit this.
+
+On the mana side, mana_probe_port() sets:
+
+	apc->num_queues = min(gc->max_num_queues_vport, MANA_DEF_NUM_QUEUES);
+
+MANA_DEF_NUM_QUEUES is 16, and num_online_cpus() only caps the maximum.
+A port with default settings would not show the quoted "real number of TX
+queues is 32" either.
+
+The real trigger looks wider than described. Any forwarded skb whose
+queue_mapping - 1 is at or above the MANA port's real_num_tx_queues hits
+it, whatever the possible and online CPU counts are. Examples are traffic
+from a multi-queue ingress NIC, or from a veth created with numtxqueues or
+resized with ethtool -L. The code change covers all of these cases.
+
+Could the commit message be updated to describe the actual trigger
+conditions?
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..eafba38488e8c 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -684,18 +684,26 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
+>  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
+>  			     struct net_device *sb_dev)
+>  {
+> +	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
+>  	int txq;
+
+[ ... ]
+
+> -	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+> -		if (skb_rx_queue_recorded(skb))
+> +	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
+> +		if (skb_rx_queue_recorded(skb)) {
+> +			/* The queue was recorded by another device, which may
+> +			 * have many more queues than this port, so wrap it
+> +			 * into range like skb_tx_hash() does.
+> +			 */
+>  			txq = skb_get_rx_queue(skb);
+> -		else
+> +			if (unlikely(txq >= num_txq))
+> +				txq %= num_txq;
+> +		} else {
+>  			txq = mana_get_tx_queue(ndev, skb, txq);
+> +		}
+>  	}
+>  
+>  	return txq;
+
+[Severity: Medium]
+Can mana_get_tx_queue() return an index at or above num_txq here?
+
+The commit message says:
+
+    mana_get_tx_queue() returns an indirection table entry, which is
+    always below apc->num_queues.
+
+That does not seem to hold while the channel count is shrinking. Take an
+ethtool -L that reduces the queues from 32 to 16:
+
+mana_set_channels()
+  apc->num_queues = new_count;
+  mana_attach()
+    mana_alloc_queues()
+      netif_set_real_num_tx_queues(ndev, apc->num_queues);  /* now 16 */
+      ...
+      mana_add_rx_queues() / netif_set_real_num_rx_queues()
+      ...
+      mana_rss_table_init(apc);  /* indir_table rewritten for 16 */
+
+mana_detach() only calls netif_tx_disable() and netif_device_detach(). So
+__dev_queue_xmit()->netdev_core_pick_tx()->mana_select_queue() can still
+run on other CPUs inside this window. Take a skb with no recorded RX queue
+and no usable socket mapping. mana_get_tx_queue() would read the old
+table:
+
+	txq = apc->indir_table[hash & (apc->indir_table_sz - 1)];
+
+This can return 16..31, and mana_select_queue() returns it without a check.
+netdev_cap_txqueue() would then print the same "selects TX queue N, but
+real number of TX queues is M" warning and move the packet to queue 0. The
+value is also cached with sk_tx_queue_set(). That cache does recover,
+because the txq >= num_txq check recomputes it later.
+
+mana_alloc_queues() can also fail between netif_set_real_num_tx_queues()
+and mana_rss_table_init(). In that case real_num_tx_queues is not rolled
+back, but mana_set_channels() restores apc->num_queues:
+
+	apc->num_queues = new_count;
+	err = mana_attach(ndev);
+	if (err) {
+		apc->num_queues = old_count;
+
+indir_table can then keep entries above real_num_tx_queues until the next
+successful attach.
+
+The patch reads real_num_tx_queues once to cope with concurrent queue
+count changes. Would it make sense to bound the final txq against num_txq
+on every path? Another option is to rewrite indir_table before
+real_num_tx_queues is lowered.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201044330.3046262-1-jmaxwell37%40gmail.com
