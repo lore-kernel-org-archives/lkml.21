@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368815;
-	b=xfjeeQFWs7PY9d7aN7Ru9455iH615TyaWdSn9lAe4o2wbSxVcQd+MGy8usAI7Jv0ow19
-	 m7QsGy4b664pZYx+dfDCmxLmg3mtr9RpzTa5J7+Hh7AD3F7bA7fg9Xe6UujDA5PzFY56H
-	 icO8mj9bhCNKVQCNo2FnEBMKtXF53cR+iSUHmAXuZzKUmmGNXyTpcORyevJ0n0Hs+zPbM
-	 YuXy2t7dgcD0H7SpTbQvU6oPf7e6zkdRR9ksvdhEAXj3bo242ox53kg+SGtNAUKqYOGj6
-	 wla1LBOcLneCdbAjGQer32qeTTuE1VM6rqlYWwAwnZmKCnIaRRiihyeYPA5bA8/CwQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368815;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=z72DBFXMi7FxVWe3OgZW3QW1oyxYXevDOfmc/WO+Ko4=;
-	b=FkDEWVDsZGhLwAw+Cxt1Zbd3CoSihCxFGHUCgmNl5cNqbSsiCT9DvGHj3NXha8wXHFb9
-	 bgVQp6Vf6YAJrVPpSggTs4ZSPEtxE089cZhMrgJtltxeZqACibZYMFK4+zvG2Ccecc8mW
-	 bbwvSSy22rohv+h6HjvoC8O3ER8nHX5QgmMcPztFo9bKhK3PCpNQlghQPG5tFh/DBoiGm
-	 nfg25YI1uwnRVUN1pcF1nTZzIziSn1ZT4DwRUPmC07w07T/396Fbkz6a8I8Om/1CWMQXq
-	 0rCmJvU/oW1QRcnLWJx2fKMiSw+fVxL/FQGkbFFC9vfEcWW6PQ1b65gKoKqMRYFdDXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UEjUpHnw;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC3E6606A330;
-	Fri,  4 Dec 2026 07:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3E6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796368849;
+	b=Y+BgG6NRH+pxO2IBgWMVRD/vlAtRy5zl57J8IO2aRqD7pVqsxsSCuW2Wht2lqQLMGh7F
+	 qBoTOK16nXL05+t85zpyD6Nb3BoHnf7435LwlY60KKDU4LBjdpR4ubaEtsvx/3kSKozIr
+	 DJ1TQNNoFpWc1jcuZSpXYzwdAjCErf0b35m2hrK/I2GCJfQZpIOy4D3YD6a246U1jzJKd
+	 1fsAq59v5OYWtVuqVjxiXQIxcfxZc9lpQm/P3RJ9GGGsEKftXUKiB8UhoXs/L7lxakFtu
+	 C0eFWfSY6+LsLpaaxvdJR4jRakZE69JoCVvAqLg10IBdySaKjx2UPr/WQFLMX3HnsDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368849;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1wE8yTRQuUFAfxQcimBUfXZYhKAY7mafEjH/qNiWXiA=;
+	b=BFGXreJjjiCb9FvRttu1H1gFdabnS2YPKPioAbO6veNjiy+hUQ3guILP9AjDWSDwQaIF
+	 5UbEUYCdm92U59aBws3IKdZkEe3szik69khht0ERtj9XmiZgeurSJnOISpIK3NaDcE5YG
+	 /QAizboQ/K8gosDStb4RHUayyb17pb9ddKqDE9DjWQq4SbcDTrR/bXAuclQxu8DmZpIi8
+	 dNyHVnNy2pmuSPaRcmOLHnqyAdCKLIKtkWVVF2Cdh1x84ZkswZz8BGhnfJ6NhX2kBww48
+	 pn8hhT0tu/MclCuandsdUZ1cnFaaCmrckzg3xYu9jOh7MFr39tq0lrVQjd4cTqiNSPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxRnUddn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DA7606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:20:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UEjUpHnw
-Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 4614520B716C;
-	Thu,  3 Dec 2026 23:19:53 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4614520B716C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796368813;
-	bh=z72DBFXMi7FxVWe3OgZW3QW1oyxYXevDOfmc/WO+Ko4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UEjUpHnwQlC/GTNSR88tOuoF3Lh+jMacgR9E73IyxNBL+DO3zrQv1rsjt/BdzafAV
-	 zGpfq3/t1Ez1s5+ACRSYW/nNDKjVXXbqbvdrXvjxUeloTOWlWFPb/2UW3dvKz68I1X
-	 tv/j3afQKiwVUo4iTbya4zAw+WgaDyseWCFTR/xs=
-Message-ID: <d2989325-1709-4226-b2ad-5cfcf116d808@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:49:51 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxRnUddn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796368848;
+	b=P76Y+4PTuUTBg4TQ87c8WdhKVctUkbwq0i8FBcLhoxs8D+v8Tf9niZEMZ022bVfWEuCh
+	 epYxXlE7VsBythyn7xewmZxdHYCOA7L/qoAG7Q2hELqXzywUkgsulZ51dWgTc1fsc0ygO
+	 krkbYlyq69MVA3j3yCeLCXiQXQ2GaeLw5gHrRyeKJaJGbCfOsMXc/1HVmm/EOp/Y7Diqb
+	 5ZQCbIckBkXrH6AHUMIDrJ+ctoFQhMEfs1nGqMi3+WSasCqHhJ5cQ9dJ5glTz5iJv46f1
+	 i63M8qqR1o1AZGFLqwz4phjA/CMXWuFafBRpZLdTMasduPVz7YsxA46elsa3/2wtf6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796368848;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1wE8yTRQuUFAfxQcimBUfXZYhKAY7mafEjH/qNiWXiA=;
+	b=Jd4J2U1gE2tTVZodA/His0DHMCB6krjMrkjteDKX3xXEDMeItUhanOn/EXkEDeW0vxcy
+	 5wKF8BKQ9PM/gx2GmEJ6k6zVa4YZfOth92KcZ2nvQWiwM2qlWv3cqAvSRE13qh96aOPJA
+	 L8M3bmuirQdxYYfs74+FM/sGJu9JRb/E/tv83mhkoTgHUXwxVm5XgPKtyjFv/FKYpVbZK
+	 378iOT5T+sxaDbd39GHFieKdFr/JKsltQufLbvvmph/nMP8lwGJL8qvvbgXIMexJ1sUlW
+	 c+aK/yqrf5DpbyN8w3K+AZ/6c/pPiUDvcFUlxEGfXK4asyhACmGJx7GylsuHBIe3V7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 239DF1F000C2;
+	Fri,  4 Dec 2026 07:20:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796368848;
+	bh=1wE8yTRQuUFAfxQcimBUfXZYhKAY7mafEjH/qNiWXiA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RxRnUddnJJ7q9X7pE1hfDi3tlpkiywMFN06NVyd17VmaANavcaqUdmgAL94WixVzu
+	 mL84Si7XEQI5S/RqU5XlDflzI/Ic4QOgetdxxNEVAyxQjI8J1b/UGoLx2LWdrCADHo
+	 k4ucpoczOmAIVG1Bj8ISo3RgfovP6CYCJ94JfJX+osMF39RNvh1mTejUuSz9IcvqIq
+	 X/7LlspmEYNHWW78ll9u21wFRwxJix9KI5bn1m24BsX3TEBmli8AiWtCIZ3AiWw209
+	 2AyF615RanNC7QFocnuAhjtM2IHAzc1SST4qe+OmEL9vvFDrCJBrNn41TrE5OjlHcM
+	 sC6BFK1965ncQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 769904D98C;
+	Fri,  4 Dec 2026 07:20:47 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 07:20:47 +0000
+Subject: [PATCH v3] phy: rockchip: samsung-hdptx: Power down the lanes on
+ phy_power_off()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,131 +83,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
- callbacks to match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-hdptx-lanes-pwroff-v3-1-541ddf143bb3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NTQ6CMBgFr0K6toa2UIwr72Fc9Ocr1CAlLVYM4
+ e62uGFhXE7y3syCAngLAZ2LBXmINlg3JGCHAqlODC1gqxMjWlJOCClxp8dpxr0YIODx5Z0xuNZ
+ acWBGSElROo4ejJ036fX25fCUd1BTNuVFZ8Pk/HurRpJ3fwORYIIVNadaNlByUV3ah7D9UbkHy
+ oFIdwr2W0GTwgCwpmFlBYbvFeu6fgAIqCKdCQEAAA==
+X-Change-ID: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Damon Ding <damon.ding@rock-chips.com>, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368847; l=3065;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=aITniBwEgcW5PcGEfehFK8+qmJwp9S8x2P1tWe+Tkcc=;
+ b=YL6a00WgfrOoybqpYKuAQfmnZhTdli/B6dUdjcY6+8knT6dZYnnswZ4lWWneR9TLi4BEM20kX
+ 5YiZFAxtH3BBru92SO7bYIsA5GPKa3TJOgQLwVeK0LGXm6Zb5jUYBlq
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
 
+From: Arun Iyengar <aiyengar1990@gmail.com>
+
+Since the PHY became a clock provider, rk_hdptx_phy_power_off() only
+drops the usage count, which the consumers of the PHY PLL clock hold
+too. On RK3588 the VOP holds it while runtime active, so with another
+output in use the HDMI lanes keep driving the link after HDMI is
+switched off.
+
+Disable the lanes directly in rk_hdptx_phy_power_off() and keep the PLL
+running for the clock consumers.
+
+Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider support")
+Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an Orange Pi 5 (RK3588S), HDMI only, with KASAN: 20 HDMI
+off/on transitions and 6 mode sets from 1600x900 to 3840x2160@120,
+picture back every time; two s2idle and two deep suspend cycles resumed
+with a mode set after each.
+
+DP mode (eDP on RK3588) is not tested: the Orange Pi 5 has no eDP
+output and I have no eDP panel. For DP mode the change is reasoned from
+the code: the next link training re-enables the lanes (set_lanes) and
+deasserts the lane reset (set_voltages) through phy_configure().
+
+Developed with Claude (Anthropic) as a coding assistant; I reviewed and
+tested it.
+---
+Changes in v3:
+- Always disable the lanes in power_off, drop the DP check (Sebastian)
+- Kept the Reviewed-by tags, this is the only code change
+- Link to v2: https://patch.msgid.link/20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com
+
+Changes in v2:
+- Shorter commit message (Damon); no code change
+- Collected Reviewed-by tags
+- Link to v1: https://patch.msgid.link/20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com
+---
+ drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+index 6879eecc5a9f..14bef86635d8 100644
+--- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
++++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+@@ -1768,10 +1768,24 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
+ 	return ret;
+ }
+ 
++static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
++{
++	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
++			   FIELD_PREP(LANE_EN_MASK, 0));
++	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
++}
++
+ static int rk_hdptx_phy_power_off(struct phy *phy)
+ {
+ 	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
+ 
++	/*
++	 * The lanes are owned by the PHY consumer alone, hence shut them
++	 * down right away.  The PLL is shared with the clock consumers, so
++	 * leave its fate to the usage count.
++	 */
++	rk_hdptx_lane_disable(hdptx);
++
+ 	return rk_hdptx_phy_consumer_put(hdptx, false);
+ }
+ 
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The APLIC direct-mode driver registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
-> This is misleading because the 'starting' suffix denotes the earlier,
-> interrupts-disabled STARTING section, and not the ONLINE section.
-> 
-> Rename it to "irqchip/riscv/aplic:online", following the naming
-> convention documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   drivers/irqchip/irq-riscv-aplic-direct.c | 10 +++++-----
->   1 file changed, 5 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/irqchip/irq-riscv-aplic-direct.c b/drivers/irqchip/irq-riscv-aplic-direct.c
-> index bfd11a884316..2b58db452824 100644
-> --- a/drivers/irqchip/irq-riscv-aplic-direct.c
-> +++ b/drivers/irqchip/irq-riscv-aplic-direct.c
-> @@ -181,7 +181,7 @@ void aplic_direct_restore_states(struct aplic_priv *priv)
->   		aplic_idc_set_delivery(per_cpu_ptr(&aplic_idcs, cpu), true);
->   }
->   
-> -static int aplic_direct_dying_cpu(unsigned int cpu)
-> +static int aplic_direct_cpu_offline(unsigned int cpu)
->   {
->   	if (aplic_direct_parent_irq)
->   		disable_percpu_irq(aplic_direct_parent_irq);
-> @@ -189,7 +189,7 @@ static int aplic_direct_dying_cpu(unsigned int cpu)
->   	return 0;
->   }
->   
-> -static int aplic_direct_starting_cpu(unsigned int cpu)
-> +static int aplic_direct_cpu_online(unsigned int cpu)
->   {
->   	if (aplic_direct_parent_irq) {
->   		enable_percpu_irq(aplic_direct_parent_irq,
-> @@ -314,9 +314,9 @@ int aplic_direct_setup(struct device *dev, void __iomem *regs)
->   			 * interrupt on all CPUs
->   			 */
->   			cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> -					  "irqchip/riscv/aplic:starting",
-> -					  aplic_direct_starting_cpu,
-> -					  aplic_direct_dying_cpu);
-> +					  "irqchip/riscv/aplic:online",
-> +					  aplic_direct_cpu_online,
-> +					  aplic_direct_cpu_offline);
->   		}
->   	}
->   
-> 
-
-Looks good to me.
-
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
