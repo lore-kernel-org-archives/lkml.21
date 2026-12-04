@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380014;
-	b=BZ4mh3zrBMNHiPdII+2sL8CaaahuYquwSl334I3ullpFAIr3EA6aZM0jxFRMEq9kZS0i
-	 fTkixWO2JvxuWn1XntFj4JqH49NHMQ3qyqPdBDKceTJR7JFKKPnikQTbe5kZGzJuXEdCu
-	 AZrPJp+nC8fTycqYyaVU7R8BV+kd81qGqgIzmRnqaO8VKLp7MC7TG7vc804Z6wPDnyvo6
-	 bQsAPYKpPz9aiRfBAPyrE/RhDMfPOU6Z/2cLiiYf+2vZB3smC46fLFu4jbG/SY4nIahTh
-	 4h6E57BqqQ5+QBYljmvFKplyRD5x+dVt6mZWQZWA1QEMKbgcKCIfrzwTAyC1OuTekBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380014;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C5ONqeKV6DduWy1M7bUIwMSLQTbf4E816RmFBZZOxQ8=;
-	b=Mi9Bzay4JRxCGQKzrlu8frPcDfsZUokUYoT2dR6d6KYhr65dkebc1kN7LrzKsFDG0Yuh
-	 K+Hmuhkmo1V5ffiNt7YNu6pXd8/lwz3NlT+9lP5DFUUElocyQUFIz0DW/fmJ8YaSiUjXd
-	 mQwa11HpS9s+mAu60wE4nW53TVA0AXcZFQ8AyNqljg6cafKe0SHIaCN5ZqJpFOJVO5xu3
-	 CdME0jmM9Wz+tWFZ/OY8k0G/pchOUrkkeLaDSf8IJTpGVYeXRsjkXXde3NXZeqN2t/iSr
-	 t8WmwUWtqE7Cz0l2wMqeW8wFFvOOXr3kBH5sGJEB6k23WsW7ykPi+2ctybgueSeIdQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8WBGFFu;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796380036;
+	b=x2amDT5Lg+bTwL4ff4kGebC9eIdMLtVRBEcr5lHgNbKTwJkqW9nNkoy/1Lc1jU4v67ph
+	 kwbGtAlQRNTOG6vxujkZKdU7xU7E12PvZp31kMUYsc/SEx4bgmau2FKV0hHmdC2aOEOcy
+	 tt+L4qlmAcpjA8VKw//98UUQZ892axi6X6I70PWc2uv4Tv1lUFvEnKcUMDk6D1hHmma8q
+	 5zHEqJ6QjLOAoVaxEWVf6jTeOAXZuV9AJBwrQIF+uCFJkBvLKxNDYlxbMq4jjYwMmo7tz
+	 c5RSRIvrOwopzNlW0WuIJQwIvS175UVxgtL3iW7P+RrMp/Gh2CCtpIUTbNcczGbONXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380036;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BZEw9AYUAxSjVFJQw1TIv1OkLEVw8Y4SeXTVMrvP0sw=;
+	b=dVwDf1I7U01D/HSNy/4E0QwHC7Vv5O7DLoD6vMl37EPWJhh8xsQhdoxmKEb1NLi4qCqN
+	 Qy9CmzfPJW63N6ylSkBllVsEPgDtT4nosSqJqcO9i0ogBN5iqbHF94EfFKMr6rPT0ZO0x
+	 wDSCu30H2isaa6txPuR8pOwZ+k7+Q9wyctcaRFYwt2TNDqQQtLqjDAKI7XyQIfecVeJud
+	 gIdtbuykWK7wL2Xt1fM5aCtaARNCoIr09TuoNNPm2m1zYPDepi6AAqFOAB+mQxeGJqwhy
+	 EnMPkFYGNNET0f1c1EgFyfnFA2meilvtCoedeVqkJXxNB49zIWaYcwQiApo4lnIOwtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kChDO7DB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F46606A322;
+	Fri,  4 Dec 2026 10:27:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kChDO7DB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796380036;
+	b=RxwL+Qihu9+gowczNwFmUbEGtE09r2bd21yvQRU6DEG1nciePPpR9XlEKK7N/qHevmMa
+	 YWvZWFvo+LCb3CyOACKKbCwUJTRTwRUdD+Q8EuA24UDW3Nn1QpjhfMH2ycOINJCxFYZIN
+	 oUah68eAGL1PGFzZjKYsDS3xkBAhuvRLA6+58T1MmsF34FJELQye6n7pabLIedBnCHokv
+	 c5AYA3u/jd5LlGIYzN8e4p0xEEdfG5U1s+h11rVX/Wdi0fjTEIL7910ieYokDRXZbtC3O
+	 ursbnmNBiRQ3uNsbRQ9vDSofEO0VvG38sUtbeamuWxQZkUuOYSyqzGZpT7vgY8m7XeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796380036;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BZEw9AYUAxSjVFJQw1TIv1OkLEVw8Y4SeXTVMrvP0sw=;
+	b=cUB80wYWXxDEMe91Ut1IbkRND1BhdyOI2f3i0B/HQYoOTisyhl41e5HmBBVHrvgGX/rs
+	 hRRV+oVohRjkynHydUFIKJixeWoCFZ0pwjJDIMKcEoN3zoOU9Omd1lLy5GDeEh8jw60Ze
+	 vMaCA6WPXUzLUZMOHIooGVfMG0+7DhrSXMulBPQbQHKsPHY6MnYjmt/np/f8ig4pmNMBs
+	 A6wY58T+DwsyKRiCpIkdaAVDftNdoCwZdyQTlVe3JmSWNP5u1np95UAfJevlyF7+Wpo+E
+	 2xgUeg1pUb4A3ebvUze8JWiEnF95EgBwpq/+ovRlXwnC4corgHSpz/aF/Zzq45NvZAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A81606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A81606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8WBGFFu
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48dee593f18so780533f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:26:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380012; x=1796984812; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C5ONqeKV6DduWy1M7bUIwMSLQTbf4E816RmFBZZOxQ8=;
-        b=M8WBGFFuNQJb/eSUbwWVbG9jeZzTGpL1qvwhkRjd+U/+05k+hsyqYuQ+A3maBfb4RR
-         42xusKY7zMgyoG2/9kZZTLR/V+Su87ZAjkYu3DrdAFM8c93NE1P48/r2PIueyyLwu52/
-         3bnMxEX0b5/t4Px0SA3swveQzXt5wR4OrMLZFjUWljbJzvIqE9YTkdsikVvWsdXTO6Rs
-         gilVHk6jY0wBL6sMrRMdiuj8nzm27FQCa92BOkYSZUhq5Ujc9y1r49iRujQ+vycUnB+G
-         rlIs0Kw2flCkM7EmTsXirNxE4ykih+sk3jPrRQZcRNlK3DGKWVb6NF2T5DHkrtLt87nz
-         QXeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380012; x=1796984812;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C5ONqeKV6DduWy1M7bUIwMSLQTbf4E816RmFBZZOxQ8=;
-        b=u+aeX2M4cx8q3rpDszw2NHNXzNmH2bO9uSfDVH4cUH94F6zfVNNxXm5bwvFtEz0GaE
-         3yLHn2CQCpV89SATS5y9GXdh175iQoPEtn1jMSXJ8FZWuq7UrSalwK98bndBbt35C817
-         4HM41CN5AC6StB1mUFUBMDbhfBBU70LiUTOt2SVBsidRTyuaooiPF1HnUHRqAMnbBz4v
-         LS0rglbCT1UjkBaFWZ5zAqNSWXlEr034NHLc+WOE5cmepAVMCIlqNmvbxFi8UbNbbKlR
-         2oqWHTR1DIJQ2LkssMvYQrvYFg0qYpH+VvuYwznbDHhTL8Luc6eoQ927yf1tlQQ9n8+e
-         +wdQ==
-X-Forwarded-Encrypted: i=1; AL+hErFL6huuSxFtMv83EI//wWMGADlWzPMXcKAKaCYRhReZf4j7jThtn4zSju80g5pcdfD32LRjLJs+ZIIXYtA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z94nVn6sqIHO+CZ5yyUu9K4mWdIErOS+TFvZmEh15yUG7Fg8NDD
-	vV+nBo3dnoYlQgpcx0ygd5zaOoqantvH2/aUgX7newRxvg0qVgptAZAQ
-X-Gm-Gg: AZFdTZe0qiyhHxpNbK9DEZ1BHj6T5Y3g6NTFmbHHprdwQre9tfw0/NQHWpOlkP9MzGF
-	SDH/ond8S5ZBRZjU9vcQaboo716lPOAvTUL7H8/h1wZ/S1ZI99HFZLmQVgY7QDQABMPX5ykPT4e
-	zgF82GBGAuP8O5OCBCdCNAfYsRJb5m1wBJGfIxrfJHMrSCAObuRHEZvc2omEjX8gH0NeD4MMJzi
-	gfKvpC1CC6od0F7PAl8X7b26CztbadZVWFuGzTAu8ZTyVZ0TS8HYOfth4taxG6A+QXgJbb6eAy3
-	Mex9jXzMBSBNliQdvvHb+4O2iRbhb5yzK2v2Tv65LOcNzwlZJgGSx2vRYR6SzkNaHYH72Dozpxu
-	QYQ4Su0dZvVPN3EQw5EiQ617QtXzN97Dd709C3DMMA/m5m0SFmF/xswuzYsH6BqcrYnm5nHAlPt
-	5Q0/3DvXmm4mz2RDS4/Ow26MIQi7vp6Y+EaxLegB5KSrECwnwgli7UKLrpeRurTWYjBg7MxPX40
-	BJ3uHxweN2xWNzgfYoggiBbJ6JiBe0I9ikmBpCqnN5WegDi2Cho3rHe3jH5fMDjH048svz+udQA
-	hoS02cn0gvFeuD/Yh8gvtJnB7aQiZJ/VgBe+pwGZzFD01vwW3eoDteY=
-X-Received: by 2002:a05:6000:619:b0:4a7:1fca:e52e with SMTP id ffacd0b85a97d-4d1ec91ba67mr3084653f8f.50.1796380011516;
-        Fri, 04 Dec 2026 02:26:51 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm5677413f8f.9.2026.12.04.02.26.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:26:51 -0800 (PST)
-Message-ID: <8104662c-d870-49e2-a92c-4b4e7ea609f7@gmail.com>
-Date: Fri, 4 Dec 2026 11:26:47 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id C6E5D1F000C2;
+	Fri,  4 Dec 2026 10:27:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796380036;
+	bh=BZEw9AYUAxSjVFJQw1TIv1OkLEVw8Y4SeXTVMrvP0sw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kChDO7DB/RSAM39zTjzuyzVpcbEEJkxBNM7wW3Lbq7r9LEWjQa4mFyPE3bRzp7RPh
+	 NGcTIw42xqJzdEdCMIellyj6QlD1ob121w80YCpWl1bv0ja3ENbnDkUyiEW+PkxF1x
+	 FviZJsb/IQS+zsa1JyVI6f2CmojbfznWNST7otvVxNsDUY4wCqGNlzo8JGnWYa2RoP
+	 YpFEoUPd8cXlwWNah1kwryyetAPlCXWmI+D1AXkI5c6f72dZFmLSOLsLYZ63HeWjt3
+	 Db9LX3+W7WjqvShFnz7I4r+BcweWngd00bGphkjjtLz9W0q7W5No6nyqDWy2S8Zw4S
+	 E0f+LY61YvfFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 54B824DA20;
+	Fri,  4 Dec 2026 10:27:15 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 18:26:18 +0800
+Subject: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,100 +82,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/35] mm/hugetlb: return the reservation to the
- subpool on error
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dkwpgujKexgWpZ3CqLSkrQ2Gc
+ HcBL+DyJS/v/5kF9ISBXbOZeUwUyNkVxCFjqpe2QyC9MhNcVLngBYwyqh6eyllDHUQMMQBO0Ut
+ Am4ALXZvyXKiy5WxtjB4NTXv/3vw4vNsHqrhFN6OnEJ3/7AdSvnn/bqUccsBTrUzNdaXLy60bJ
+ L2Oyg2sWZblC8/iwzLcAAAA
+X-Change-ID: 20261203-patch-kconfig-tests-extra-env-02d8f573c5b0
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Julian Braha <julianbraha@gmail.com>
+Cc: linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380034; l=5213;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=VPUu/ygjcehxxenQhgEPeRpXizg45WAE5pCqvqfI8uE=;
+ b=f39wx63/iTsHIQvaJashBlw9o6MXPvEIWSnmaXWyVpMnyKte29Cvb/n3fvtV55yZwn3j6oRRQ
+ Zr+lIu6VHNHCjVm4AJmRhzPbaJjfTpow48GbQapPxTIxZEUGoykY0Rh
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When we fault in a folio in a shared hugetlb mapping at an index that is
-> not reserved yet on a min_size= mount, alloc_hugetlb_folio() can take the
-> reservation from the subpool minimum, and we perform the reservation for
-> the folio's index in the reserve map.
-> 
-> If something goes wrong before adding the folio to the page cache,
-> restore_reserve_on_error() is supposed to undo the reservation in the
-> reserve map, and free_huge_folio() is supposed to return the reservation
-> to the subpool, like we do for CoW mappings already.
-> 
-> However, as the folio consumed a global reservation, it has
-> HPG_restore_reserve set. So restore_reserve_on_error() keeps the
-> reservation in the reserve map, and free_huge_folio() restores the global
-> reservation instead of returning it to the subpool.
-> 
-> Consequently, the reservation from the subpool minimum is stuck at that
-> index until truncation. As vma_commit_reservation() does not charge the
-> hugetlb cgroup reservation, a later fault at that index will consume it
-> without a cgroup charge.
-> 
-> Reproduced with a failing UFFDIO_COPY on a min_size= mount, followed by
-> a fault at the same index, inside a hugetlb cgroup:
-> 
-> 	hugetlb.2MB.rsvd.current: 0 instead of 2097152
-> 
-> Let's fix it by clearing HPG_restore_reserve in shared mappings as well.
-> On success, adding the folio to the page cache clears the flag.
-> 
-> Note that we have to clear the flag before vma_commit_reservation()
-> now, such that the race handling can set it again when we raced with
-> another reservation.
-> 
-> This has low urgency, as it only affects the subpool minimum and the
-> hugetlb cgroup reservation accounting on min_size= mounts.
-> 
-> Fixes: 1c5ecae3a93f ("hugetlbfs: add minimum size accounting to subpools")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-with sashiko's points addressed:
+Ruff's B006 (mutable-argument-default) lint flags using mutable data
+structures such as {} as default argument values because Python
+evaluates default arguments once at function definition time and shares
+the same object across all calls, so in-place mutations persist across
+subsequent calls.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Conf._run_conf() and Conf._allconfig() both declare extra_env={} and
+mutate extra_env in place:
 
--- 
-cheers,
-jose a. p-a
+- Conf._allconfig() assigns extra_env['KCONFIG_ALLCONFIG'] when
+  all_config is set. No existing test currently passes a non-None
+  all_config to allyesconfig(), allmodconfig(), allnoconfig(), or
+  alldefconfig(), so this does not trigger a failure today, but a
+  future caller doing so would leave a stale KCONFIG_ALLCONFIG entry
+  in the shared default dictionary for subsequent calls in the same
+  pytest session.
+- Conf._run_conf() assigns extra_env['srctree'], mutating both its
+  default dictionary and caller-owned dictionaries passed via
+  extra_env (such as warn_changed_input in
+  scripts/kconfig/tests/warn_changed_input/__init__.py).
+
+As a defensive cleanup and readability improvement, default extra_env
+to None in both methods. In _run_conf(), merge extra_env into the local
+env dictionary and set env['srctree'] there instead of mutating
+extra_env. In _allconfig(), build a fresh local dictionary copy before
+inserting KCONFIG_ALLCONFIG.
+
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+---
+Found with ruff (B006) and prepared with AI coding assistant help
+(Antigravity). Verified on top of kbuild/linux.git (kbuild-for-next,
+1b9279a567d0) with ruff 0.17.6 ("ruff check --select B006,F,E,W
+scripts/kconfig/tests/conftest.py", 2 B006 diagnostics before and 0
+after), scripts/checkpatch.pl --strict, and in a Linux container
+(Python 3.11.2, pytest 7.2.1) with "make O=/tmp/build testconfig"
+(35 passed) plus an end-to-end regression check against the compiled
+scripts/kconfig/conf binary confirming no KCONFIG_ALLCONFIG leak across
+allnoconfig() calls and no in-place mutation of caller-owned extra_env
+dictionaries in _run_conf() or _allconfig().
+
+Changes in v2:
+- Drop both Fixes: tags since no existing test triggers the all_config
+  leak, as pointed out by Julian Braha.
+- Reframe the commit message around Ruff lint B006 and readability /
+  defensive cleanup.
+- Move AI assistance and verification details below the '---' cut line.
+- Rebase onto kbuild/linux.git (kbuild-for-next, 1b9279a567d0) and trim
+  stale Fixes-derived recipients.
+- Link to v1: https://patch.msgid.link/20261203-patch-kconfig-tests-extra-env-v1-1-e48cf80d6d59@gmail.com
+---
+ scripts/kconfig/tests/conftest.py | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/scripts/kconfig/tests/conftest.py b/scripts/kconfig/tests/conftest.py
+index d22c080a4e40..38e6ab2c264a 100644
+--- a/scripts/kconfig/tests/conftest.py
++++ b/scripts/kconfig/tests/conftest.py
+@@ -37,7 +37,7 @@ class Conf:
+ 
+     # runners
+     def _run_conf(self, mode, dot_config=None, out_file='.config',
+-                  interactive=False, in_keys=None, extra_env={},
++                  interactive=False, in_keys=None, extra_env=None,
+                   silent=False):
+         """Run text-based Kconfig executable and save the result.
+ 
+@@ -54,9 +54,6 @@ class Conf:
+             command.append('-s')
+         command += [mode, 'Kconfig']
+ 
+-        # Override 'srctree' environment to make the test as the top directory
+-        extra_env['srctree'] = self._test_dir
+-
+         # Clear all KCONFIG_* environment variables
+         env = {
+             varname: os.environ[varname]
+@@ -64,6 +61,12 @@ class Conf:
+             if not varname.startswith("KCONFIG_")
+         }
+ 
++        if extra_env:
++            env.update(extra_env)
++
++        # Override 'srctree' environment to make the test as the top directory
++        env['srctree'] = self._test_dir
++
+         # Run Kconfig in a temporary directory.
+         # This directory is automatically removed when done.
+         with tempfile.TemporaryDirectory() as temp_dir:
+@@ -78,7 +81,7 @@ class Conf:
+                                   stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE,
+                                   cwd=temp_dir,
+-                                  env=dict(env, **extra_env))
++                                  env=env)
+ 
+             # If input key sequence is given, feed it to stdin.
+             if in_keys:
+@@ -176,7 +179,8 @@ class Conf:
+         defconfig_path = os.path.join(self._test_dir, defconfig)
+         return self._run_conf('--defconfig={}'.format(defconfig_path))
+ 
+-    def _allconfig(self, mode, all_config, extra_env={}):
++    def _allconfig(self, mode, all_config, extra_env=None):
++        extra_env = dict(extra_env) if extra_env else {}
+         if all_config:
+             all_config_path = os.path.join(self._test_dir, all_config)
+             extra_env['KCONFIG_ALLCONFIG'] = all_config_path
+
+---
+base-commit: 1b9279a567d09a2be46f5ac233071b3aea0e7f8c
+change-id: 20261203-patch-kconfig-tests-extra-env-02d8f573c5b0
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
+
