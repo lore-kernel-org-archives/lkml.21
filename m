@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407296;
-	b=pGDK7qR3B6jEebutkhlRmQcYHV0YIPVulZdtrnjYqJdOfCW5HZP9tn5Gt1NSJX1scd2y
-	 jZKJWjAYWVnvSK5pUULYvo/mz+qKwVS4piOxRwY27JtQlOrSwnk/5xWES+VMMmEbkzuuX
-	 RIHm+aix/Liy86J6RT2xnF1HbLw4xNszlQmWFGLplFVRlxwXWqr/WjbUV6cZYwk5briRe
-	 amJaXLqLDszUVryUc8EUHvJvVV0zktaaa+3JiAWHygzmsi9prsVY9cR5eYmoeigva4pIl
-	 WkaY7v0ye/UUwz068nHiGMVsMhUubAM6dZL08zAXpxMDK8ErJJH57N8twg5adqMV28g==
+	t=1796407297;
+	b=jD1c4Y7KWqNyh3mubSIDJk8+BZGozIVMGAsPuFrvgUQo495EXDqpuusnTqdVsTwZ82W7
+	 eAqFYxuNKda7+TlhI7zHL4nEZLoiG7DgedcLpQaa+Z21TyDq3KU7zQGgR7FKTDt4ZUzth
+	 oIDVluXl8nKMbByk+NAVH4X+VboiZZLmm1WnYKYXD8Wx4rW3/M2/RC1/Zthu7wPlbYoT8
+	 VuB/xMJ7VmmHdgCFngqpGXO+RYIUEBCtGlmFNelNOp73QMge0BdBOlgihX19BS7jlbjys
+	 STk3flhKkliS3DyZ8xv9R2u08HCcs+uAUKlFYbxXd8xyxnX/xXhHC1m8Wg2t4w9HLCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407297;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=W0Nx9IheSoXZVr0FOJq2LPdXVZwJIJYvBHb8Ulcrhac=;
-	b=Xq9I9Kfd2TnM5GhibzKT0dBp5ZD7XmyhA8h35n4Wi7Yx/pVeO3bM1nKLkemFrM5YcmkP
-	 DKx3a3kpZAijzNPWBC47ZXyXGEefhEUH+etGToG7Kf/3ScpMaLbDa2p8IAkZCfgidKzIp
-	 9qLcXrrl5f9+WpcRmh0eVbUzyACZFUJmeE4HFJWbPXvtX94NyNhB+TfH4Wcb0v5RkC0zc
-	 u3WD5Tpbh8oR3OpyFpOL1mIPKxwApWU2Q6ioa+0vunX7/XHvCdL3rvUAw3nnjOolfI/X1
-	 FAPIH6mNDAlnI7d9gbeNAHgLMFmuOivQSZuCeQFKgUvTbIPyLQWV/pirGmscIrS0aRw==
+	bh=SM0/41j5uqTDxNmMfB1pb//Lnt9+32U8d803W8EkSiw=;
+	b=jnhNcxQcWxvJVDEsdXkd9+nU+CIbUDsoxu0mlQWIKLZr9/BXzvuWEXgEGEzaKErwxFAf
+	 Zw+loeKL0m+Hegc+DdKNsNRFOmardx3UQTaz0acIzWB3cAJ/kOYCqJFVnKb0I6CU67AZv
+	 Iv+RnfJrxGZmvQHL5jUaaLgYX49vkmfBYKZhI1tZ5vvSokaOrceQQedSeB8NC01pXElFB
+	 O6MM+hp6GGoh2Iw2ro6QIUeBhqMHhLq8+gGGxFiwBr1UReP4VyZpTUnbbLJKVLLFJptSG
+	 YXS9U8+LStIMrm4WP8yNXheEAQKtYjgfqxSa0XfnH38g3uukfYa2lZodV0Esn55wMOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YbuAPe0y;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H71F7P1B;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47C660A261A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A47C660A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E063660A2622
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E063660A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YbuAPe0y
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H71F7P1B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407295;
+	s=mimecast20190719; t=1796407297;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=W0Nx9IheSoXZVr0FOJq2LPdXVZwJIJYvBHb8Ulcrhac=;
-	b=YbuAPe0yVLiQu/GerXFHfX7bWeNeqmlnSUjIngjlTO0UCDyo8IEcA5tVhSuJLnceE52MS+
-	fOxn3rQojymM8pVx8UzLupiA9dMvgbk65HrfuSfcAYyJD64jl/xaeRjihK3DP843NAaADo
-	5+6r49mgWpNTAGlNeXaiECmJ84Nm+BY=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=SM0/41j5uqTDxNmMfB1pb//Lnt9+32U8d803W8EkSiw=;
+	b=H71F7P1BVaeVUF8Vyri5G6U9zjYN91kJvTiSyU4UR7GilbWJRTV1XAtRQ8Ci/23yn3B9kM
+	rjOjSDwURtkMfIfz41kNP29n+PuLEEZ6aLVyB3t6dwu0HvZrAtOcM1na++lrc5UMDtzWPl
+	pDjOt94RGF2MCSIlmw3cV9FBOIMa37g=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-358-9pkg_WQEMdWnrwDyj6_wQg-1; Fri,
- 4 Dec 2026 18:01:28 +0000
-X-MC-Unique: 9pkg_WQEMdWnrwDyj6_wQg-1
-X-Mimecast-MFC-AGG-ID: 9pkg_WQEMdWnrwDyj6_wQg_1796407287
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-127-so3cC56YOoC3xbQZT84GGQ-1; Fri,
+ 4 Dec 2026 18:01:33 +0000
+X-MC-Unique: so3cC56YOoC3xbQZT84GGQ-1
+X-Mimecast-MFC-AGG-ID: so3cC56YOoC3xbQZT84GGQ_1796407291
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id EBDE4192EF66;
-	Fri,  4 Dec 2026 18:01:26 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BC12B18C0DA9;
+	Fri,  4 Dec 2026 18:01:31 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1609D1955E80;
-	Fri,  4 Dec 2026 18:01:24 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3915B1955E88;
+	Fri,  4 Dec 2026 18:01:29 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Sean Christopherson <seanjc@google.com>,
-	stable@vger.kernel.org,
-	Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>,
-	Chris Mason <mason@kernel.org>
-Subject: [PATCH 6.18.y 13/17] KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying
-Date: Fri,  4 Dec 2026 19:00:55 +0100
-Message-ID: <20261204180059.2165490-14-pbonzini@redhat.com>
+	Stefan Teodorescu <fane@google.com>,
+	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Jim Mattson <jmattson@google.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>
+Subject: [PATCH 6.18.y 15/17] x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't in-use
+Date: Fri,  4 Dec 2026 19:00:57 +0100
+Message-ID: <20261204180059.2165490-16-pbonzini@redhat.com>
 In-Reply-To: <20261204180059.2165490-1-pbonzini@redhat.com>
 References: <20261204180059.2165490-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -86,127 +89,140 @@ X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit c4424cbaaf04f3d3113d838ef836529a533b390a ]
+[ Upstream commit 28743b52a883547367ca1a8de86ecbc30fd9a660 ]
 
-Invalidate all GPCs in kvm_flush_shadow_all(), i.e. when a VM or its owning
-process is dying, to ensure a GPC can't be used after the associated mm has
-exited, e.g. via a timer callback.  Take care to invalidate the caches
-before notifying arch code that memory has been reclaimed, as all in-flight
-accesses must complete before KVM SEV performs cache maintenance on the
-affected memory.
+When updating a guest FPU's XFD, manually clear affected XSTATE_BV[i] state
+if the FPU isn't in-use, otherwise a subsequent load of the guest's FPU
+may trigger an #NM due to XSTATE_BV[i] being stale with respect to the XFD
+value loaded in hardware.
 
-  BUG: KASAN: use-after-free in kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
-  Write of size 8 at addr ffff88852702c800 by task swapper/4/0
-  CPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-rc3-master-g587858367581-dirty-kasan #1 PREEMPT(lazy)
-  Hardware name: LENOVO 21HMCTO1WW/21HMCTO1WW, BIOS N3XET48W (1.23 ) 11/01/2023
+  Oops: unexpected #NM exception: 0000 [#1] SMP
+  CPU: 63 UID: 1000 PID: 1139 Comm: guest_xfd_nm Tainted: G        W
+  Tainted: [W]=WARN
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
+  RIP: 0010:restore_fpregs_from_fpstate+0x36/0xa0
   Call Trace:
-   <IRQ>
-   dump_stack_lvl+0x91/0xf0
-   print_report+0xd1/0x630
-   kasan_report+0xf3/0x130
-   kasan_check_range+0x11c/0x200
-   __kasan_check_write+0x14/0x30
-   kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
-   xen_timer_callback+0x1eb/0x2b0 [kvm]
-   __hrtimer_run_queues+0x43e/0x8b0
-   hrtimer_interrupt+0x3aa/0xa00
-   __sysvec_apic_timer_interrupt+0xc1/0x3a0
-   sysvec_apic_timer_interrupt+0x8d/0xd0
-   </IRQ>
    <TASK>
-   asm_sysvec_apic_timer_interrupt+0x1b/0x20
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x7965608db pfn:0x52702c
-  flags: 0x17ffffc0000000(node=0|zone=2|lastcpupid=0x1fffff)
-  raw: 0017ffffc0000000 ffffea0014864108 ffffea001c118e48 0000000000000000
-  raw: 00000007965608db 0000000000000000 00000000ffffffff 0000000000000000
-  page dumped because: kasan: bad access detected
+   fpu_swap_kvm_fpstate+0x64/0x130
+   kvm_arch_vcpu_ioctl_run+0x334/0x21e0 [kvm]
+   kvm_vcpu_ioctl+0x2c7/0x960 [kvm]
+   __x64_sys_ioctl+0x90/0xd0
+   do_syscall_64+0x9c/0x4d0
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
 
-Alternatively, invalidate_all() could reuse invalidate_start(), but that'd
-require tweaking invalidate_start() to special case "all", as simply
-in 0=>ULONG_MAX is subtly misleading/wrong.  Because invalidate_start()
-takes an exclusive @end, using ULONG_MAX wouldn't strictly guarantee that
-all GPCs are invalidated.  That's somewhat of a moot point since GPCs only
-ever deal with user addresses and CONFIG_HAVE_KVM_PFNCACHE is only selected
-by x86, which guarantees ULONG_MAX is a kernel address.  But getting the
-logic "right" the first time is easy enough.
+Arguably, failure to ensure the FPU is loaded is a KVM bug, but addressing
+that issue is non-trivial due to quirks in KVM's uABI.  KVM saves/restores
+INIT and SIPI events via MP_STATE (where valid states are RUNNING, HALTED,
+SHUTDOWN, WFS, etc.) instead of saving/restoring the raw INIT/SIPI events.
+To avoid losing pending INIT/SIPI events, KVM processes pending INIT/SIPIs
+when userspace is getting MP_STATE, i.e. outside of the KVM_RUN flow and
+thus outside of kvm_arch_vcpu_ioctl_run()'s kvm_{load,put}_guest_fpu() pair.
 
-Reusing invalidate_start() would also be suboptimal, as it requires taking
-the per-GPC lock twice.  That's extremely unlikely to matter in practice,
-but again, open coding invalidate_all() isn't complex, and avoids making
-invalidate_start() itself (slightly) more complex.
+Combined with KVM's emulation of VMX's VM-Exit MSR load/store lists (when
+the vCPU is running nested), KVM will inadvertently trigger an emulated XFD
+write when emulating an INIT VM-Exit outside of KVM_RUN:
 
-Fixes: 982ed0de4753 ("KVM: Reinstate gfn_to_pfn_cache with invalidation support")
-Cc: stable@vger.kernel.org
-Reported-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Closes: https://lore.kernel.org/all/20261017193911.40182-1-amirmohammad.eftekhar@cispa.de
-Suggested-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+  kvm_arch_vcpu_ioctl_get_mpstate()
+    -> kvm_apic_accept_events()
+      -> vmx_check_nested_events()
+        -> nested_vmx_vmexit(vcpu, EXIT_REASON_INIT_SIGNAL, 0, 0)
+          -> load_vmcs12_host_state()
+            -> nested_vmx_load_msr(vcpu, vmcs12->vm_exit_msr_load_addr, vmcs12->vm_exit_msr_load_count)
+              -> kvm_set_msr(vcpu, MSR_IA32_XFD, 0x40000)
+                -> kvm_set_msr_common()
+                  -> fpu_update_guest_xfd(&vcpu->arch.guest_fpu, 0x40000)
+
+Unconditionally doing kvm_{load,put}_guest_fpu() around INIT emulation when
+handling KVM_GET_MP_STATE would fix this specific variant, but the nVMX MSR
+load/store lists are problematic in general and can be reached by even more
+subtle methods outside of KVM_RUN.  E.g. if userspace disables VMX entirely
+by stuffing MSR_IA32_FEAT_CTL via KVM_SET_MSRS or KVM_SET_ONE_REG while L2
+is active, then KVM will force the vCPU out of L2 via a (non-architectural)
+nested VM-Exit.  For now, fix the immediate, urgent issue, and temporarily
+defer a more complete fix for the KVM mess.
+
+Deliberately handle the !in_use case separately in anticipation of fixing
+another, similar bug for the in_use=true case.  If the guest FPU isn't in
+use, i.e. isn't associated with the current task (or *any* task), then
+locking the FPU regs and checking TIF_NEED_FPU_LOAD is meaningless and
+unnecessary, and trying to juggle TIF_NEED_FPU_LOAD vs. in_use in the same
+flow makes the entire mess inscrutable.
+
+Similarly, duplicate the fpstate->xfd update as well (although this one is
+unfortunately more likely to be permanent).  If the FPU is in-use, then XFD
+needs to be updated *after* locking the FPU, otherwise trying to load FPU
+state saved with the old XFD using new XFD will #NM if the old state
+contains valid data for any newly-disabled features.
+
+Fixes: b45f72177594 ("x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state whenever XFD[i]=1")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Suggested-by: Stefan Teodorescu <fane@google.com>
 Reported-by: Chris Mason <mason@kernel.org>
 Suggested-by: Chris Mason <mason@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: David Woodhouse <dwmw2@infradead.org>
+Cc: Jim Mattson <jmattson@google.com>
+Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-6-seanjc@google.com
+Link: https://patch.msgid.link/20261119001506.64568-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- virt/kvm/kvm_main.c |  1 +
- virt/kvm/kvm_mm.h   |  2 ++
- virt/kvm/pfncache.c | 12 ++++++++++++
- 3 files changed, 15 insertions(+)
+ arch/x86/kernel/fpu/core.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 99020bf84895..15f03a5d5e6f 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -902,6 +902,7 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
+index 023f0f8da527..c098cb1d9215 100644
+--- a/arch/x86/kernel/fpu/core.c
++++ b/arch/x86/kernel/fpu/core.c
+@@ -325,13 +325,24 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
+ 		return;
+ 	}
  
- 	idx = srcu_read_lock(&kvm->srcu);
- 	kvm_arch_flush_shadow_all(kvm);
-+	gfn_to_pfn_cache_invalidate_all(kvm);
- 	kvm_arch_guest_memory_reclaimed(kvm);
- 	srcu_read_unlock(&kvm->srcu, idx);
- }
-diff --git a/virt/kvm/kvm_mm.h b/virt/kvm/kvm_mm.h
-index 9db0a64d9d54..23bbf785afd7 100644
---- a/virt/kvm/kvm_mm.h
-+++ b/virt/kvm/kvm_mm.h
-@@ -62,12 +62,14 @@ kvm_pfn_t hva_to_pfn(struct kvm_follow_pfn *kfp);
- void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
- 				       unsigned long start,
- 				       unsigned long end);
-+void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm);
- #else
- static inline void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
- 						     unsigned long start,
- 						     unsigned long end)
- {
- }
-+static inline void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm) { }
- #endif /* HAVE_KVM_PFNCACHE */
- 
- #ifdef CONFIG_KVM_GUEST_MEMFD
-diff --git a/virt/kvm/pfncache.c b/virt/kvm/pfncache.c
-index 728d2c1b488a..57f53fe6f583 100644
---- a/virt/kvm/pfncache.c
-+++ b/virt/kvm/pfncache.c
-@@ -19,6 +19,18 @@
- 
- #include "kvm_mm.h"
- 
-+void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm)
-+{
-+	struct gfn_to_pfn_cache *gpc;
-+
-+	guard(spinlock)(&kvm->gpc_lock);
-+
-+	list_for_each_entry(gpc, &kvm->gpc_list, list) {
-+		guard(write_lock_irq)(&gpc->lock);
-+		gpc->valid = false;
+-	fpregs_lock();
+-
+ 	/*
+ 	 * KVM's guest ABI is that setting XFD[i]=1 *can* immediately revert the
+ 	 * save state to its initial configuration.  Likewise, KVM_GET_XSAVE does
+ 	 * the same as XSAVE and returns XSTATE_BV[i]=0 whenever XFD[i]=1.
+ 	 *
++	 * If the guest's FPU state isn't in-use, i.e. if the host FPU state is
++	 * active, then the guest FPU isn't associated with the current task and
++	 * *can't* be resident in hardware.  Update the in-memory guest fpstate
++	 * and clear all disabled components to prevent an #NM on XRSTOR if/when
++	 * the guest FPU is next loaded into hardware.
++	 */
++	if (!fpstate->in_use) {
++		fpstate->xfd = xfd;
++		fpstate->regs.xsave.header.xfeatures &= ~xfd;
++		return;
 +	}
-+}
 +
- /*
-  * MMU notifier 'invalidate_range_start' hook.
-  */
++	/*
+ 	 * If the guest's FPU state is in hardware, just update XFD: the XSAVE
+ 	 * in fpu_swap_kvm_fpstate will clear XSTATE_BV[i] whenever XFD[i]=1.
+ 	 *
+@@ -339,13 +350,13 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
+ 	 * disabled components in XSTATE_BV now, or a subsequent XRSTOR will
+ 	 * attempt to load disabled components and generate #NM _in the host_.
+ 	 */
++	fpregs_lock();
++	fpstate->xfd = xfd;
++
+ 	if (xfd && test_thread_flag(TIF_NEED_FPU_LOAD))
+ 		fpstate->regs.xsave.header.xfeatures &= ~xfd;
+ 
+-	fpstate->xfd = xfd;
+-	if (fpstate->in_use)
+-		xfd_update_state(fpstate);
+-
++	xfd_update_state(fpstate);
+ 	fpregs_unlock();
+ }
+ EXPORT_SYMBOL_GPL(fpu_update_guest_xfd);
 -- 
 2.56.1
 
