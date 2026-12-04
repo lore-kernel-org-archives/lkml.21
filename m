@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409639;
-	b=s24HYTyOuFObsg0xynKeLaQJ6xlRFX/Zej1zjP74Kkj80BIYL5uRx0N3s2Jb0fB/F3ZI
-	 zMwrBp7zqcjxN1qny/lbkIUIHQ6zg4NVKo+ULMz/rf6FAcq1gJhqfx3oj3Pv3yCo5zykA
-	 vk3qmOEbM4brrM5MYR1nHyc6ksGeruZWePukJ/n9vXakAsy8bAzY7kRAJFtbM9uX15cYJ
-	 JNfRwk+Snbod1VNi75lCX5O/drP+tG6Nchj78jeOlelF4VsqoIERUCIgyhJ2nWvaz9Wnb
-	 7KBIwyvd9kbK1DlTEp2EQSStGX4ZKxYTD0zwHBFRvdg7k4XmBFerAUg3rkbFZyCi7Yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409639;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1t70HDrKz8OG9OR18kIIo5keJsJ095lfoVo4S3VWOO4=;
-	b=zRvnd3crnhXfDcO3WkupGo2TmunKtdaHpDpwYhcWA04uYD2zLe0zbNGo/r6B/ckuKZGU
-	 bUUEjd0feV2jcybftS2S0nDJrOV7xEHApG7X6Jkepgngz5nyYDhIo9cpV1tytOMNthoLs
-	 m2UTIHXR3ihXLEJ9iVHsX6gex+W37z9ge03Xm623V0VY90WZ3bYixIEywKyQXZoPkG4/R
-	 vyy9ExoIwTypCRKrp2zVm5yxckTmTsGgQPn32Wmx4KdF/vve7nQk2M7zMYE1x4BtzjlC9
-	 6sLKRupteSZnOz5CGb21QfnJJqX12Z1AZrC80O4WjB+wGMmAjN5MnfS3+6CVZyZHcXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI5ZMJhS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF2F606A69D;
-	Fri,  4 Dec 2026 18:40:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI5ZMJhS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796409638;
-	b=au0JpdySq0zXMAklmsLrm/5xBr1nMbIHW3wge4LRa76e4iqnfZuv45K14/E+rpOmrTZG
-	 nnLxaGBAddngJRNSn2N0tZZGBpIMKeUT6QKFAWoUAOHZNlv3nYEAxF34JZGJGoroYHisQ
-	 Nh5uwp4grmUX06rDEPpi3l/8iSiqzwPFjKSxIIu7xJi8Fe3QIgrwjcpEO5B8PDrbsJGmR
-	 BX4MuBUOr5Lyy7SCiWnxwByWVSl2zlhw3Me6Nd/fNV2RCeDN+hb+E6JYtrP7SxJp6oWmA
-	 +BmWYwpoMzF38UfT5y3NfWLFKwH9YK8s2SLPkC/P5rN7yWDODbFv10d6F0imH9o44Nw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796409638;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1t70HDrKz8OG9OR18kIIo5keJsJ095lfoVo4S3VWOO4=;
-	b=YnKUANQr45YoJu9lK1/Lb1XAoBlynvJSKfMkjhtFNZP2pKfOk8196yVTq5k4iuUJigIl
-	 ASrS8CssIC3abPZa4lyQmNCI5YbuxSS02GjwHOCRIsGNexm1kl2eYKXMIHE4EGvNEfMZp
-	 pU2WicMHn57HeZ2KacqpxCsL778kQan1WX2HhT9voUcmpvrXGDkNlYpMswUVUSDG+M0qG
-	 +TzVGqp7Qb7XLnSJ+n8aeb8w5pAFDZYjJtVTFrKaOcJqoE1JpK4CXlpYjPUn59VHEyOyI
-	 Zdp4V0EW/jzlXm5gARQmyTrftNHsymSz6EbSpSqyj9LaSHnx9o7FinB2uQMZriuK+Jg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796409662;
+	b=mbn7rjghnN4SbmrZ1LLCsp990uHQo6MLdFEvCf6+B3Jd2zjqgjPSb6tRrXl43G5MpZk1
+	 xvtwCv9lB74GBwvQfwGjYJCZoZzuEobdL7UVjwqhvkKQpxCpyi5v5HGOVMmQXAPTLSt//
+	 SYakp1k+j1asi7KCfpeduX8GwF0k5QSpItIxOA5q5PwWMjUK5Tuvhs+vvieMR0szfPyh3
+	 1EDjkgQdbVOw3bA8aYUJvGuZ3L2AM2LjunGEOQs4afnHx097t442zZdqi9yk1qKBgHMhL
+	 G6iJatFdpoAHzVB3x0Te9zYe+XpYq6MvjKmJn2j0FbEP1HCDkwVD+B7SKsLk9qt3z4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409662;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T4UihkWZaDcs+U906egwtP3WYwuzK697wuTSbAu8lvk=;
+	b=hKc22WoOz5B1z8naiiJiAJ3ZyeBJAJ3jZ7kT1mp9HWl9DCRuy/knoeCiG8n0XMB+OdOa
+	 Ec37fyr5tjTt5Kq7seNMJgJ+X+5L67oR0A/bS/IEUPBpQrHwGuqElWZjgy444mhLzjahl
+	 onReBLCsj4l3cGkNEcDs+R4nr9VcjgYZWk7rYSH6o+cks0JrrihFBKdbirZEuTAAhQjqj
+	 NmOV2aGtDr4S1CLZk0OmS3uKegCajck6acOmGw0G9ipNRY2rWQo533QVGUMc1heeHylvQ
+	 +LPXHqKCe0saAcIEk2c72o8bcr3sX4LZwZOQqFfBLirrXuf3kWZfBG0q2JkwDqPQ5iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wRPXnmuS;
+	arc=none smtp.remote-ip=95.215.58.190
+Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C77491F00A1C;
-	Fri,  4 Dec 2026 18:40:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409638;
-	bh=1t70HDrKz8OG9OR18kIIo5keJsJ095lfoVo4S3VWOO4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cI5ZMJhSJIjh/B+fH09kZeQoC8D5Ul1FvvY/5M9RSHPpOXRNhHEbTT+VzivGdfflR
-	 JyT8ud+5FiCW0etfGlZxPr3Y+S91g35n1n61N/KObweCNRKvompyl4eYGgCUrvWDmg
-	 bkan2cx6MazUNBiKjRg9rCfOm3lLQPdP2bKNtjgRmWzWMhjSf+HkF/gVHFYO/iCrqd
-	 5IJpxuJxC+4yDUZx6kcGEayalkDBWd0J60UHFnwb1sFr/IGR4/cf2AM/X4ysLrFddW
-	 T2MXhoiObyfCeTmxM0EYevkXqYFqN2dK3ztqYWyUbPksYog4foid+CO+FKMPiFayzf
-	 eS3Dtcuuel/rQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E37BD4DC46;
-	Fri,  4 Dec 2026 18:40:35 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 19:40:38 +0100
-Subject: [PATCH v5 07/13] ntfs: do not shift the cluster number of a
- delalloc run on split
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E101606A69A
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E101606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wRPXnmuS
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=LxH173pq4dXpbXBbiY5zy9sXzRH2WBngH7lOBvQ/NJM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409660; v=1; x=1797014460;
+ b=wRPXnmuSv+AL1CEig7FnpY+Y4MBhDIse/jzuLFpdAPukr2IiPYzMFD9ng9NEn8tQAqhIbICq
+ ZYUIPA3SuiBCadB/sy3S7pqG1ZCkLhViQjm71IsMHh8Hn9rttXePwkZTOk4h6uABXk8TDQ2iehE
+ CzCsKlSt4OuKuA2SCRKcapkc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2c4c30dd6063a274;
+	Fri, 04 Dec 2026 18:40:59 +0000
+X-Mizu-Trace-ID: 2c4c30dd6063a274
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	Qingye Zhao <zhaoqingye@honor.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 01/12] cgroup: don't lose a task in css_task_iter when a migration fails
+Date: Fri,  4 Dec 2026 10:40:30 -0800
+Message-ID: <20261204184041.1489976-2-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
+References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,125 +82,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-b4-ntfs-delalloc-fixes-v5-7-1cd0267df2cd@proton.me>
-References: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
-In-Reply-To: <20261204-b4-ntfs-delalloc-fixes-v5-0-1cd0267df2cd@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
- Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3686;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=aMbMqvI+XGbM//Srte++hpbLq7uYUPIQAW9dhcModak=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmxhTgXTtyyPf4ZNnef4dYVB7+ZNXcnfb3+P+2pecOyum
- dOiZH3XjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAExkei/Df19hg+bcD9bdadGJ
- rn3T+n1LfnoxT3Pesbz59GxmywNFWYwMHetr5k3qdmu3NvMzk61Ikn6YMd3o1ow3sz03V0+59pW
- BGwA=
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+A cgroup.procs reader can miss a process that never left the cgroup.
+With processes 148, 150 and 151 in src:
 
-ntfs_rl_punch_hole() and ntfs_rl_collapse_range() advance the lcn of a
-run they split with "if (lcn > LCN_HOLE) lcn += n".  LCN_DELALLOC (-1)
-is greater than LCN_HOLE (-2), so splitting a delalloc run turns its
-tail into a run of real clusters starting at n - 1.
-ntfs_rl_insert_range() advances it unconditionally; its callers insert
-holes, so only a hole split for a non-hole source and a split delalloc
-run are affected.  ntfs_rle_lcn_contiguous() has the same problem and
-can merge a delalloc run with a following real run.
+  read one byte of src/cgroup.procs
+  echo 151 > empty/cgroup.procs        fails with ENOSPC
+  read the rest                        "148 150", 151 is missing
 
-The punched-out part then goes to ntfs_cluster_free_from_rl(), which
-frees clusters that belong to other files or to metadata, and the part
-left in the runlist maps the file onto them.  Delalloc runs normally do
-not survive the writeback that fallocate() does first, but a buffered
-write that fails after ->iomap_begin() leaves one without dirty folios
-(fixed by the next patch); FALLOC_FL_PUNCH_HOLE or COLLAPSE_RANGE
-through it then corrupts the volume (ntfsck: "Found 1 inconsistent
-bitmap block(s)").
+Since commit 5ee01f1a7343 ("cgroup: fix race between task migration and
+iteration"), cgroup_migrate_add_task() skips an iterator past a task
+before it moves the task to mg_tasks. If the task was the last one on
+->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks
+next. If the migration then fails, out_release_tset splices mg_tasks
+back onto the tail of ->tasks. The iterator finds mg_tasks empty and
+moves on to the next css_set, so it never returns the task.
 
-Only shift the lcn of runs that have real clusters.
+Any task walk that doesn't hold cgroup_mutex can miss a task this way.
+cgroup.procs reads are the easiest case, because they keep the iterator
+between reads. A ->can_attach() callback can fail the migration, for
+example cpuset's for a cgroup without CPUs.
 
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
+Point such an iterator at the first task that is moved back. The
+iterator can then return a task twice, which a migration to a css_set
+it hasn't walked yet can already cause.
+
+The selftest added later in this series fails without this patch.
+
+Fixes: 5ee01f1a7343 ("cgroup: fix race between task migration and iteration")
+Reported-by: Tejun Heo <tj@kernel.org>
+Closes: https://lore.kernel.org/r/a6553d7921f3f47b7b890bfd232de644@kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-241838@kernel.org
+Cc: Qingye Zhao <zhaoqingye@honor.com>
 Cc: stable@vger.kernel.org
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- fs/ntfs/runlist.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ kernel/cgroup/cgroup.c | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
-index 76ba6ab72b..1e87db35ce 100644
---- a/fs/ntfs/runlist.c
-+++ b/fs/ntfs/runlist.c
-@@ -1770,7 +1770,7 @@ s64 ntfs_rl_get_compressed_size(struct ntfs_volume *vol, struct runlist_element
- static inline bool ntfs_rle_lcn_contiguous(struct runlist_element *left_rle,
- 					   struct runlist_element *right_rle)
- {
--	if (left_rle->lcn > LCN_HOLE &&
-+	if (left_rle->lcn >= 0 &&
- 	    left_rle->lcn + left_rle->length == right_rle->lcn)
- 		return true;
- 	else if (left_rle->lcn == LCN_HOLE && right_rle->lcn == LCN_HOLE)
-@@ -1832,7 +1832,8 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index f6df19241772..a5a7395dc5b8 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -865,6 +865,35 @@ static void css_set_skip_task_iters(struct css_set *cset,
+ 		css_task_iter_skip(it, task);
+ }
  
- 		i_rl[0].vcn = start_vcn;
- 		i_rl[0].length -= dst_rl_split.length;
--		i_rl[0].lcn += dst_rl_split.length;
-+		if (i_rl[0].lcn >= 0)
-+			i_rl[0].lcn += dst_rl_split.length;
- 	} else {
- 		struct runlist_element *dst_rle, *src_rle;
- merge_src_rle:
-@@ -1988,7 +1989,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
- 
- 		(*punch_rl)[0].vcn = start_vcn;
- 		(*punch_rl)[0].length -= first_cnt;
--		if ((*punch_rl)[0].lcn > LCN_HOLE)
-+		if ((*punch_rl)[0].lcn >= 0)
- 			(*punch_rl)[0].lcn += first_cnt;
++/**
++ * css_set_splice_mg_tasks - move the tasks on a css_set's mg_tasks to its tasks
++ * @cset: css_set of interest
++ *
++ * The tasks go to the tail of @cset->tasks.  An iterator that is done with
++ * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
++ * This happens when cgroup_migrate_add_task() skipped the iterator past the
++ * last task on @cset->tasks and the migration then failed.  Point such an
++ * iterator at the first task that is moved.  It may return tasks that it
++ * returned before, as it may when a task migrates to a css_set it hasn't
++ * walked yet.
++ */
++static void css_set_splice_mg_tasks(struct css_set *cset)
++{
++	struct css_task_iter *it;
++
++	lockdep_assert_held(&css_set_lock);
++
++	if (list_empty(&cset->mg_tasks))
++		return;
++
++	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
++	list_for_each_entry(it, &cset->task_iters, iters_node)
++		if (it->task_pos == &cset->tasks)
++			it->task_pos = cset->mg_tasks.next;
++
++	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++}
++
+ /**
+  * css_set_move_task - move a task from one css_set to another
+  * @task: task being moved
+@@ -2851,7 +2880,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+ 	spin_lock_irq(&css_set_lock);
+ 	list_splice_init(&tset->dst_csets, &tset->src_csets);
+ 	list_for_each_entry_safe(cset, tmp_cset, &tset->src_csets, mg_node) {
+-		list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++		css_set_splice_mg_tasks(cset);
+ 		list_del_init(&cset->mg_node);
  	}
- 
-@@ -2008,7 +2009,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
- 
- 		new_rl[new_1st_cnt + 1].vcn = end_vcn + 1;
- 		new_rl[new_1st_cnt + 1].length -= first_cnt;
--		if (new_rl[new_1st_cnt + 1].lcn > LCN_HOLE)
-+		if (new_rl[new_1st_cnt + 1].lcn >= 0)
- 			new_rl[new_1st_cnt + 1].lcn += first_cnt;
- 
- 		if (one_split_3)
-@@ -2136,7 +2137,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
- 
- 		(*punch_rl)[0].vcn = start_vcn;
- 		(*punch_rl)[0].length -= first_cnt;
--		if ((*punch_rl)[0].lcn > LCN_HOLE)
-+		if ((*punch_rl)[0].lcn >= 0)
- 			(*punch_rl)[0].lcn += first_cnt;
- 	}
- 
-@@ -2150,7 +2151,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
- 
- 		new_rl[new_1st_cnt].vcn = end_vcn + 1;
- 		new_rl[new_1st_cnt].length -= first_cnt;
--		if (new_rl[new_1st_cnt].lcn > LCN_HOLE)
-+		if (new_rl[new_1st_cnt].lcn >= 0)
- 			new_rl[new_1st_cnt].lcn += first_cnt;
- 
- 		if (one_split_3)
-
+ 	spin_unlock_irq(&css_set_lock);
 -- 
-2.56.1
-
+2.53.1-Meta
 
