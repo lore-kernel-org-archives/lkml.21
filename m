@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398538;
-	b=S8AKpGVD6WRCRh3Yt52ed68HFnAb5fRM/1qF8fAblhq/irbm0aAHI1VYncQ6z45C1SEk
-	 t3zFH1L4PTQQl6u+cZOYxZ0Gdhf0CM0LUkNRnFJ+iIvAty5mlw4hBNXoRvrQ81U94MGXn
-	 SsghuKSMqeWN/gSToNS7VmdkEaageTj0mulP1gFHKQVHpElXoiLtd5PenRsNNFcCTu4eH
-	 0f7oCMgAHnV4aOdzbPpxkduScDEWsQEqf5zOOLWcc95WHubmuRZOKEwh7t+spUWbRGs7I
-	 6mLywwK3VwSCk6XfV/7GY/LfRIDiEvwGAbAqHdhVXXyNEAzXtcIj94KLs2v2j0tZT+A==
+	t=1796398581;
+	b=1ZGFSH/cdLFl4XpowmjGRZP9o7IpdchMBUJRN359ajBeSiTiO289AqA5eUD6EwhBUR9T
+	 h7KrCY2rpepcwNF9aVJZ6IXR+OtPBuNxEYMvPVvMznTIqaDQRb8hfZhjZQShj5+UsWWuY
+	 ThvHOu28buwP3cTP/Z2IzkNR60fcAZPwQPdIqVeAtqnafeTbRVmUKnTzFfw3dKR0bRsTd
+	 7hevz518d/9nfyi/uCkz+CqI9IooO9pIbKYF/zUecEKDBZrmUwsphIp+aTdUBi/FP2zcj
+	 LDud00KS0/4xpy/HlDznyPey19d7RANRt9e7liDHwZiaj3W0GSPn/UcmuExko9X3LsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398538;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1dUM6wPL35PlQBP+zP7RfQqgcvetqSMX2sgI9rsglsw=;
-	b=O7zeonfYjeE+QB+5xpFXRH8/sq5A+Q3hIvEr9FOr9qyX41ICxmnxzE6zgGKWabtjXiqi
-	 aYPtRzcpfA/FBf+YCDjF1Gr0tS/r+4z9dX/UFDlosY9xj64d7oqZunbjFDmsTkSCzUP3d
-	 iVDlYYmEOXgO9MzdF0wcyJTExaLAuJKf3xcj3OOZoUGALlPgnr8sYvs+2YG2f9pGPtjuK
-	 sAwXzOUaBALRdMa8pAi8m6OW50aqZi5zkbPjaqA8vVG5aQ1/lYGCF9SaFAGBig1FqRI8G
-	 qBEhSR6ZE6HHbLsdMSCKSZkwdJnUSutOekDZsIY8xlRbyX0UA9onfc3LAxotFh4JBZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398581;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=+/v04keVGNElpkV3A+Gf/vT9aMtECcWY9IW6H+I5ZN8=;
+	b=d3nF3JB+f0bMp3o5Kf7fkQxT70Asvjm40AaDTsVRzAYTdqm/P16WXh/UZsU5lvfowdp1
+	 nYDxdsv1GeaH2Y6CskJoLRDiaKaAD6cvuESrvUJiHT9Q4MgBA52UhoR40dT4evLHjmJ9S
+	 ML9r/JaMZzZHjusfvf3+C/BgI5hfrFMpI2W3UDeItETXBpP7zYdGemtQARgDm/2DngmNn
+	 6ZHkXp+5cpZ/zCPKhRLauCU+Bnf/g0SvQ/3MNxr9WrprCH1y7P1ffHTSTRk37wPlCjPXX
+	 AAigRA08U82QP2pW0kFabbtlN2w5oLhsgEBMrc7drXhI3engNDRrPP66L80OuqJ1Fog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=o8vfyUyz;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DP2wm9Ij;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XezDXnP3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF644606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF644606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B652606A333;
+	Fri,  4 Dec 2026 15:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=o8vfyUyz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DP2wm9Ij
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 485BA1300385
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:35:37 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 04 Dec 2026 10:35:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796398536; x=1796402136; bh=1d
-	UM6wPL35PlQBP+zP7RfQqgcvetqSMX2sgI9rsglsw=; b=o8vfyUyz+LgB46hRUH
-	FfnXEtzophLi/ws0tbmQQ7cgrhqQhJwa4GqYA84wtwrbVIbTY+TPIybXbbm06IiP
-	nFjH18DndfZ87HYiWLg3SJPcO5sANyd7dpj9e0wmiMolLw1y9n/MIc2KiC+zTRIL
-	NrYJn8EcunE5zVWY2T6LT83MsF0sRFleH1vl705Qm5T9D/Ad7xicOUfJ+dOP7/fu
-	tDANqrY2qRX8h6P+BBn6Yg2kAjIAuXT19eIalNcvJvEdwFXvhtPeIkbduAJsgT+/
-	UyqA1iG46sy4GJx15Hg0p/5w4dob6c3alsPzHXtJFtNDwZp8Ld4VA1ANLV5s5bZL
-	IYBQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796398536; x=1796402136; bh=1dUM6wPL35PlQBP+zP7RfQqgcvet
-	qSMX2sgI9rsglsw=; b=DP2wm9IjQw9K/SJXAefOvrZ7qzVVvxK6JzUuroKdSE6g
-	Ac9JIO3/XMe6lMNdxIF2p6ajRgy4mLpFHx8lQOCCTzlgNYUWAxl4xpqfDxhUYYgy
-	VXlSC3zkrasLo1+8bq+dGDdUNOKag8ox7WTpL6L9l1tiGBuc4JYJNzl7HbGYipFv
-	9mTPlYkdpZFv5yZoLLZCLdo3Xt6lM5Xx1O7gge1fCr40hx9g5Ahvt2Fa/pWt71Op
-	j/ja+3dc+mbh5UtlOoQSbvsOoSlGXHAim/3qSgAc2mZJFJfUoHJBrjxrmj5pf9wO
-	sp/EcNa46WwBi/AfBdWUSWQaYMcZRW1h9cUEZyReLA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796398536; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:B+j4n/T1h4gSXwMI8BK7rFuuO8Cibk++whh7m/Gh4CYm+qR
-	cy47x2msx5m7zEkyeDzs1McBrLiH/vCgVpIhF29fBOLrhtvVwgqyEmQizjn+hat7
-	IiyoJ2X6/7Puh11jrCpVZ8rIJd8XJbURwgUwoKNNKZ+G7MBNQRByUKn6+l6J+LaI
-	eMc9D1c1I63srEMoxvmJmMWw1I7D30ptohgb2dsWEezdPC6+lxk+ctPUh7qUQDwS
-	x1NCERtj3bD7YbdRqTL1Ljitcsl+8Jgt+q0I2IXKr/YGSYQx33CK6EezfO2UTKFa
-	pz1ht0UYCqssnoqxWFhb8ceVnLX4SN3bof4AU8A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:htK2WQ2WQdYpk9MydmMSz6L32xFxudBAk1+BsyQPXJc=:+hZ9+Hxrgu6LMTXlwdL2ZccBeOmpURnGH5MyEqv4/bo=;
-X-ME-Sender: <xms:yN0Sa1ISBTQh6HjdFWTMroZPbbC9PckF3iB5ErueyG557dqtzISzHA>
-    <xme:yN0Sa79MxY_wBAcvulVPtyWHTNyK831a_0xNPToUffX3zd5LsVYhjE3c3hsf3zavz
-    Rfp_8UvIehkZ2W5Lfzr47t3zCWhB6kUyUiX2WUexv6h7tzaW-_fJMMK>
-X-ME-Proxy-Cause: dmFkZTEXWTk3vbfO2ZPJvU99Mi3EHh0qp/LrbZlRCtzVEB6IikEHluPmnnjLESor+Bqj2T
-    o9tVIH1va+jMW5KAYiwxknu8F2ZFFzc0gpfs9azIje+hpUdF4vWJgtD/NMaEu8JTSlVMBn
-    WNxopAfMXu4CAOcgOmc9WWpFaV/BwdzjzAKcKeZZ6H1mcm5ZX5jImoVlrma7Ort8DICWBW
-    vn5MS+cVYbxyHWTgR6woYXP3ttBeJBrw0E++QxBRQ4PRNzpi75zNdZgSbmFBgQla5okEaA
-    6hIX2Mw72lAJ3r5dDdxp6HptHz9g3t3Nh8PnKffeTlU6NiYQ3Q+O8Nd2FuMBuXiutZl9mN
-    mudJ58u8932zg8NgWpXGrqBVYlmZYnBiS15RyQc5sZnMdrDLA1/v0OnnXPrlqoKgrW2XuR
-    oYaXg1jE3e9Lg2h/JpQxq/d9bVPejrTteD/Ngg9uQ1WveMrrsfeKQB3xe0D3ZgFRS07Il6
-    brMyNU9KWagSNpnsPg9X5lqOmn4ZKkxmPUxbH76vWKroNSTYPKGVCbiaV4DbpnI8IxFFbd
-    4xWE7pTqftKgY2uUpshI1b+X2IXCODpZ77JafS2FYZ49V3deXKocFv/2OKGyV/9GpEKxZZ
-    MypfPsQ8y6sCgKYrsVal7ewGKA8ME3B7b8tTkKuLQUF6pcB8maInuZgqpm/w
-X-ME-Proxy: <xmx:yN0Sa2tWx704IrZteLcA0b8cb82fJt3N-fYyyShkNTmdURSHUD8A0w>
-    <xmx:yN0Sa5DJa0XZhjE4z91f2iMz-gJMOkyPDoMk_akaJwBNisNj70Ne1w>
-    <xmx:yN0Sa4Oga6XHanxAye21pyHct-imqLI4liNuKi8jJF6QDzx-KOkpyA>
-    <xmx:yN0SayzegfsWgkIgHq2-AZvCtdvxvldoMLQ8DG9hFKLHw49aFP2PyA>
-    <xmx:yN0Sa2g9p_qHdDlZSsoYbuA2IZfj3vvmAAHyjkQiUXAcKxUy7H_veJCc>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 00A9AB6006E; Fri,  4 Dec 2026 10:35:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XezDXnP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B781F0092C;
+	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796398581;
+	bh=+/v04keVGNElpkV3A+Gf/vT9aMtECcWY9IW6H+I5ZN8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XezDXnP3rNbv9a6SjOegtW22nO6U7Y61qsehtKyhMOOFjSIw/sYbdgmBIWhrd18LE
+	 hUOOKl93V6hyACcQapJ569KbW+pCAyTgFZzdP+8M6KKrOmSVt4mMlw+XaiMkX5CRBp
+	 JEDakAkDrrA2CWmjB5ZhjanBhyaZsYx7pEX5p3R0tkvatb6gt+ZYrICxHObmDNwanu
+	 szzYoBzQNjPE2nYDuGHW3Hpm6hKr0boAspxdJ+rxDlrOMT4aXVEVEt+bsYSOCgZLBa
+	 mUYMSDWhjZwftp9jj98zlnO6KAnyzOkwsfM5b5bmREQy9DHeSTVA8+jSYcZnhk+w0n
+	 uC2RuYzS+Y38A==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZVKd-00000007BHq-0ODT;
+	Fri, 04 Dec 2026 15:36:19 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/2] KVM: arm64: vgic-v3: Fix redistributor region indices above 255
+Date: Fri,  4 Dec 2026 15:36:12 +0000
+Message-ID: <179639847310.1420428.14982921754133566910.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
+References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,76 +83,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AnOZWMQir22N
-Date: Fri, 04 Dec 2026 10:35:15 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Tejun Heo" <tj@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>, driver-core@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261203-b4-kernfs-chown-mode-v1-1-8dfef37010fb@bacik.io>
-Subject: [PATCH] kernfs: use the refreshed mode to drop setid on chown
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, christoffer.dall@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, raffaele.tranfaglia@gmail.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-A chown through an inode with an old copy of the mode can leave setuid
-or setgid set on the node, drop a setgid bit that should stay, or fail
-with EPERM for a caller that neither owns the node nor has CAP_FOWNER.
-All three reproduce with sysfs mounted in two network namespaces, a
-chmod through one mount and the chown through the other.
+On Tue, 01 Dec 2026 08:30:09 +0000, Raffaele Tranfaglia wrote:
+> The index field of KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION is 12 bits wide,
+> but kvm_vgic_addr() keeps it in a u8, so indices from 256 upwards alias
+> indices 0 to 255. Reading region 256 returns region 0, the first region
+> can be registered with index 256, and region 256 can never be
+> registered.
+> 
+> Patch 1 keeps the index in a u32, the type the redistributor region
+> helpers already take.
+> Patch 2 extends the vgic_init selftest to cover index 256, which fails
+> without patch 1.
+> 
+> [...]
 
-notify_change() sets ATTR_MODE only if the copy has a bit to drop, and
-chown_common() goes by the copy for ATTR_KILL_SGID. "kernfs: refresh
-the inode before changing attributes", which this builds on, computes
-the mode again but keeps both decisions.
+Applied to fixes, thanks!
 
-Fix by making both decisions again from the refreshed inode, which also
-means EPERM for such a caller where only the node has a bit to drop, as
-with a current copy.
+[1/2] KVM: arm64: vgic-v3: Don't truncate the redistributor region index
+      commit: 7aefef11bab0197242ad95f981df1a2250c74b10
+[2/2] KVM: arm64: selftests: Test redistributor region indices above 255
+      commit: 62e5609d453f15d4caec25d46204b957d7dc5b3a
 
-Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory support.")
-Reported-by: Tejun Heo <tj@kernel.org>
-Closes: https://lore.kernel.org/all/1347ee3f0a83e14e2ef5db37147e3966@kernel.org/
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
-Applies on top of
-https://lore.kernel.org/all/20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io/
+Cheers,
 
- fs/kernfs/inode.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+	M.
+-- 
+Without deviation from the norm, progress is not possible.
 
-diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-index 88d0c0c875184..ef0c0093e1c50 100644
---- a/fs/kernfs/inode.c
-+++ b/fs/kernfs/inode.c
-@@ -117,12 +117,25 @@ static int kernfs_setattr_refresh(struct kernfs_node *kn, struct inode *inode,
- 
- 	kernfs_refresh_inode(kn, inode);
- 
-+	/*
-+	 * ATTR_KILL_SUID without ATTR_FORCE is a chown, which picked
-+	 * ATTR_KILL_SGID by the cached inode too.
-+	 */
-+	if ((ia_valid & (ATTR_KILL_SUID | ATTR_FORCE)) == ATTR_KILL_SUID) {
-+		ia_valid &= ~ATTR_KILL_SGID;
-+		ia_valid |= setattr_should_drop_sgid(&nop_mnt_idmap, inode);
-+	}
-+
- 	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
- 		iattr->ia_mode = inode->i_mode;
- 		if (ia_valid & ATTR_KILL_SUID)
- 			iattr->ia_mode &= ~S_ISUID;
- 		if (ia_valid & ATTR_KILL_SGID)
- 			iattr->ia_mode &= ~S_ISGID;
-+
-+		iattr->ia_valid &= ~ATTR_MODE;
-+		if (iattr->ia_mode != inode->i_mode)
-+			iattr->ia_valid |= ATTR_MODE;
- 	}
- 
- 	/* may_setattr() would take kernfs_iattr_rwsem again */
----
-base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
-change-id: 20261203-b4-kernfs-chown-mode-8dfef37010fb
-prerequisite-change-id: 20261203-b4-kernfs-setattr-refresh-b66a2529427e:v1
-prerequisite-patch-id: bccd06fdcc285b16afbaea74d74e5a7e77c2518d
+
