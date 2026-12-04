@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796358470;
-	b=tkUUOlpEVk0s9SsSWE5VDuMK9NuusAYiFMa0NFPRGr2jYXQe8aW47kOxEmFLY8OQpRUT
-	 B/VtqNpZ8+8VLUZ97u6+WpHqv2FIfP9Mhgl0X3jmG5LcU6WMn/KgE5TRpG5uhd/21X0ci
-	 rkZU3hHzBWiWafGYoiEwZqusnV9RQdS9umcpjZkU6YG1AY2d7/YIH6TtW79woD/ALGx2d
-	 WrDyw1w2b888+qvRbK/lu50BSbIPid4z8P590zZ17/HP0turHdsVesuJXqxhQPAQkjnlF
-	 J4Y3PpXlVOVfMbgBJdNv9eKgW3ufYAAc44rE/2Adnhd24rwRMJzzQqVA1ryYyOWHC/A==
+	t=1796358479;
+	b=XaAAhtdHO/n3lOR/m+bOmnwIvJiBl5tscnFTOMJFQd75tYnO6cM3zE/4o2v6iS6e94fm
+	 tQKlbTHoOuJn2IBwpwTSzYdl0nAaSRRm20PBkrhvpVuDU1lMoNIZtLtPUpDDx3eBymcZl
+	 3C0VgbCAIGgOxAzpgP/3ooqvHv7NI35mzzxDyG0SPF/LZoYnPfjdYRbGF5yC8w2JvXXZx
+	 ygFEinfXO2E8ajiO2tkmUACedtpy255g1c+AoNJcZnb/5sM56I41e2J4LXXYEWPKruQpQ
+	 6EBEjNfK6zlzZB5kEcwQa0fQjh56oKicWOpRkMqacUZzbvjTiPthpWxrU9UvtZ9K0Mg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358470;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8Cfyfx2kCYUHp+NDY4v+PjnZaJJuF/nvMsT7RIs+ktc=;
-	b=wukckmzgC4t+OqggAO8IBEXtDgqHnYmU+3D7PI1EEuA8lA8In/t1GwyiybfBA3/B2KAd
-	 4axytimakiNE0RLue8rcLOTeyb/WQkXZtpF79/gpFVe9mZLcXzTD5iVZ6E65ilw+sqP70
-	 dKM9FcgswGG+MzWlortJatWVesnlBQ4812o10tehG5YVA3nLoUuQFoXbxxj3OdXEETPSm
-	 FHS8v+N/lFg11W1FRJhZFrv+oFOtH9h7IdTD9epiR6hUt2OVFPZK6ba9AuuU86x5hsh2i
-	 MAizwit3IlwzIeiPBU7DNRlZcdRbgPFADnsN3LxrxO05AzlrQ7XWhnJiqCGtnv5jnnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358479;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1X5deNadNWlwfUE0xdnA+Gxi/B8Ctgooz686izsNXoE=;
+	b=wETK9ByrrULXycyqVTbuegseppNCVb25wLvYflubTt8cbOGKnsxxJE8/H6jKMQkSH7HZ
+	 ew71iBpFZI9Xt+PGU3mdTUHtMIfH9wSS9d9jWQ1y5sSTp+luxQd+WPJXPLZ2tYmh6jys7
+	 fXqDVsoprL5PxXrUwxBkJdOzRRJ6+E97R43DhDJR1CeLpCFW0DJ/xJjdrTY3zWQ0RLqpH
+	 ftYpV4DkSTaS0tVzyb61EW3ct+sIRAIooT67vdnowCN9wn1LXO9TdR4+jhUg66DFsETax
+	 H/5dnDvazNj2fpntUBKCmMsH67c8Z1UGps7Tw173HV3X2ErUsYtOmu1ByHmo+TS7maw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=I5jBQIKm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.32
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012032.outbound.protection.outlook.com [52.101.43.32])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMBRKRvL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78139606A339;
-	Fri,  4 Dec 2026 04:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78139606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904E6606A33E;
+	Fri,  4 Dec 2026 04:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=I5jBQIKm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qBWLaPR5khfZIBsyxXCc7zbfH9A2m6fsaAwXr+AySwMRAh50fxAS8T1t2NswLvjS/kSls0E6AhzB22OJ0EV6qGYpthjYBOxE9CXZ2WiIUGd5r151OhpAc3RNY50V59B7LWmKAPslRIabbbNC2KsMJc2V+CC8eqtGe7B2y1ftFJrE9SdLIY/p5lCgxpjkKqJvObecXXYXWmmzKBM284o3hYY9dOZiaidTITlODyqVf4vdTMKeNdPK4YDsfyOUID+ofnbbjQ5OYDXij3p91Cmb90snTFHtDoUgpbWRJQp49zv6LN6VDDQGIkoSHdP3Af6vREn/16MEZsoLE/z0xaDDHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8Cfyfx2kCYUHp+NDY4v+PjnZaJJuF/nvMsT7RIs+ktc=;
- b=Y0J+rqmP/4FXBl7Wx6auyg+sDHN8ari1iqjq1q0wIaps0A1QovJ27/4vI3oXHMhMlYh34z+Xie9FBUJ0jDJTlnZ141yqpecBOwAgSJ5yojqU2tLzZB51a9YNe3naP3Qy8UZd+IdAyj9BsUQWNYILWdvFYNcB0EebdjsjiVVWbgjlADeAB4EKWb77OWj7AnZso95xiz6OyVV+mhnqH0UC+OUt7tEEDe1+nM8+vOCJou4Lri7qzARekMGygYoKW0zBYS9jkdQuehpxkky9K7ExUbdeapBiI8+Kw5Tf1Wrxzt8vk4RzbBprslfemnH+3y1lFH+/Q7gfkz5i3kka1QeT0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8Cfyfx2kCYUHp+NDY4v+PjnZaJJuF/nvMsT7RIs+ktc=;
- b=I5jBQIKmgTogTU9HCax/lC/khSkZcp+zMQASHEY547CwMfF5Psl8Cs0v/IIX0Zos7jiIgRM1eDkWdPNDtETeHYO+xZu/MnoznA0qCZXM2uQDcVpClC8rUq2mkb5FU5MPegx6yRZZny17QqmQyf6/5JItCVcSyIQ/5UmF63X9lRIK+hqvtwIX6OcwPWa9RIQMnX3KfQ0tbbmj0RM9S1N3MEJcY6NU89isa0mruoGKo4OYm4nE79MLZHCXED/gzEgQUv2SRt5PIexBYDFTOUHt/pQqRTmU/MDY0goydKxGJ4KOO0ud3+t5bCjiYUG5bxcjjL2tjY2aie4Gs+KZ4udNcQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- SA3PR12MB307772.namprd12.prod.outlook.com (2603:10b6:806:516::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 04:27:45 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 04:27:45 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 13:27:42 +0900
-Message-Id: <DNBNXHAZ36PC.2AD5OX7OZFH4T@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 15/15] gpu: nova-core: firmware: delete the r570
- bindings
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
- <20261203-b4-r000-switch-v1-15-b1463ec6dae2@nvidia.com>
-In-Reply-To: <20261203-b4-r000-switch-v1-15-b1463ec6dae2@nvidia.com>
-X-ClientProxiedBy: TY4P286CA0136.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:37f::13) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMBRKRvL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796358479;
+	b=MU2R5pdFLtAuInWvDFBbH3aLRAtnU+heRrRCGRuRksElLEkUbPeWGff0rSYInI6p9vKN
+	 8mUJAzGNahmT9igfImSk3tqY72/xc3tiLGD787U1gk/38UqGt/GXL1MIfbeFpFntartEt
+	 9+yeGaDUiiyyps/+MzkU0ndLYK3iSty4OdKMc3UPNEDWIOru++fS137HESN4ChFjDNk+S
+	 xHMWROrMLu4iKWlfirAm+NrMOkawdzsCgtPUHV6dx5KT3K8P9Jz6DquIejyiXCgUpcY5X
+	 pQ20Czcnuj+/1C7UFqqkPTYAtqrWnymg/gbtDK2PSTWSvFOEkDzPp4ba2x8gHhJMF+A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796358479;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1X5deNadNWlwfUE0xdnA+Gxi/B8Ctgooz686izsNXoE=;
+	b=Xvpu9FMEvk8SiDteTZ+XNIcdzU8S3H20+L9w06Jaw1y32RbiqUNoiL+yNKrIPJojJ0RK
+	 8rYUYJXpf/RLJ4fRi0UTPTZN/B9n1iNVqwV2RhIH/y2E0Kv95jMO8sT9rvpgbq30FS6wp
+	 Oa2jKJyiqFgcBAWetPJkEoJWWeXUAr2ZEdLdkwKHz3OduVhsSh8eRxOoIPnye4fS50eDG
+	 5JhcYnmW9Z4WidAU0M0OiJIWX3A7GyDhLGnMoUiOuTgrzJ62SJZCRx6zYzF+xqiIZQ1LR
+	 uWCt/xlL+HDUBBietpqVCihqrcqUWc0Mm+F2xxARVsJcQcHWTOWbbUZxAYxahigi1IQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C791B1F0092C;
+	Fri,  4 Dec 2026 04:27:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796358479;
+	bh=1X5deNadNWlwfUE0xdnA+Gxi/B8Ctgooz686izsNXoE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KMBRKRvLxZFB3l0rm8oH19vN3MMus7E3dihLQ3XFYNmjvsjFF/gK2yd2w6+73is4s
+	 4hfCZJ+xqF9u6DkKWJ4THe5/0DT4IZm8qepC+1C6kd/YOM9t1g3cajTZYp8EVVcFsk
+	 D5vgM3HHQ/M3czDS//q0iFQGA2qvg2+VYvErpJINJxyY5Jf7LftjOi2bb6pTy1Fj2C
+	 gigQaJz6Rwpc/n1uL072nbdGtOdnKqADwdrz/wRUQ0p6pkWorHYwdnFYG9fU0LR4EY
+	 mipw9tOCiKxs+4i418e2rLTLWowic8c+KOzZGos5im0R4cedmvQwsgBFALTvO3k4aV
+	 TPngAiqy0k/4A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 547854D8FB;
+	Fri,  4 Dec 2026 04:27:58 +0000 (UTC)
+From: Ivan Novikov via B4 Relay <devnull+ivan.novikov.lv@kernel.org>
+Date: Fri, 04 Dec 2026 12:27:49 +0800
+Subject: [PATCH] ALSA: hda/realtek: Fix headset mic and buttons on Acer
+ Predator PT315-53
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,103 +83,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SA3PR12MB307772:EE_
-X-MS-Office365-Filtering-Correlation-Id: d1bfdd16-5731-4349-db5a-08df51bef1d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|7416014|376014|23010399003|366016|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261022075727099003|261009223027099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	imZQT2JZcedfa6iFd09H75Dc9/J4cr/ILCH3XTMXhoWWQXdENAM43Ge0GzK5K3Ve7OCwfftSCm+ri6DHf5C3GC20gN+OQvxSVsmhBP4kis7BPSso/2zsxQm3slGEKGx2oh0nADezpYtDYmDppSbsmz4gnKfqXNhfVhnDvxx0B00tdYolBxpQQQpKMTeGLH4hbAK5yBQlHMnrdNYRJ7jp3bgnba2bScGR0wIgFcUviEpIi46LY9/RXkGpqu8+c1R6vNNxwHtSlt6UeAe9D/7Tqdk/UgZb65fodUpK8YphJiWYSrPvdpT9oVCnQVOgTRgWCibi/TmrqN60RkCG40aIEDP4t8fSFAnVwYoiOYSDfleY9rPeacjiV0Gi5cI7O4NAKRLZle8EnNry+R1qJHbCEummDSCssYwh6dlVe1Qpk5P5lYQ6Mqb+jfXzfU049c7t10WUNOPm8NgUCPjU98WyXSZc3mg351bgKQY1jX/0Mhll+AOr1T6Szl3pWuW/IwZkrmBw1wj3RELguQqb4lWkN0nwgoOfmlaBS+cA9EP7TEdviUd1Ua9fZdilBaqHfQtLWLIYEgIKRMlSefdCSalWcaAIJTssRPtPc2vmXGJY8eJBOUPaUvlVqxenOOh+JGX7I/nnmWyndxYg91vW/mzqmmbvv2k7qZqyci3XC2m8D4yocHkBoPZ+EtBk4PKMwN0015iIaj1+oELQPOgohB2bfQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bkhWQ2hEWml4T09GZ3pCY3RlVGN6aXgweWhMcHVkWmlGRlpGc3RlRmM3eTBt?=
- =?utf-8?B?dVFmbDJQbUxlckRQQVFWWWIxenVveTdxejNqSU1QWFZBcnhFZ2IzcHAzK3ha?=
- =?utf-8?B?K3BHYU1EdjNQQUgrK011UHFEcHA5NlJjOXdiMVExdFlVa2FDa0FRWHBGQmZ1?=
- =?utf-8?B?cXp5ZWpZQ2gxb1FVVkhhQ0k5L1VtQ0xCZ0ZVdm5vMXZEdmt6QWR2aHJnZXhh?=
- =?utf-8?B?NVhmS1BlR1phUzRRQitNQ2xPTEdsWkV6aXhlRjAvaklyaWY5eVd2R3pXbGRX?=
- =?utf-8?B?WW5SeFZ3cys3Q25IU0lDcUZuaEdCUGM5cmk1Y3lUWWQ0Zm4vNDJXVkhjTXk0?=
- =?utf-8?B?eGhKL1ZqdjJsNVB5WDlzaUh6eHdGVGpRTmlsa0NsOGl3RXdWQXdaakVIZ2FW?=
- =?utf-8?B?aFpFamRiWHMvNmRTenU0Y1Bod2R0bnZPR204eEY1TTNOWVRWMFdNanE3TjNp?=
- =?utf-8?B?MlkwY20rVmdobkFvUGErSElYN0NnVnhzQURaT3R6a2FCazJMMUR5NW1UdGFI?=
- =?utf-8?B?QWp1T0NsUStvNzZwVmNkemxJTGIxZndXQ2JkYmJnNHhLK3ZKVzNkSmNmSENL?=
- =?utf-8?B?NURuTHZlL1orMC9PenRGZGovN0NnM0VnYWYwZDcweHRVTHYyNXV4VlVNUmJa?=
- =?utf-8?B?RUhmV1JndTZtTy9Ma1dJSExiM2p1cVhyVzZicGcvT2RFdWp1SGxjV0Z4MUZy?=
- =?utf-8?B?Ym9RaTU1czVpSkQ0b0JrTXAvKytnUko5L1VocEJmNkliQjUwVkltYXA3OGk3?=
- =?utf-8?B?NldxQzY4ODVnWlM0OUtWdlRyV09pWWYrdDJaeEplWmdUTXpBTG1BbTFESnNm?=
- =?utf-8?B?a3ZBREwzUmMrMVgzN3J2L0owbGx6YUI3RFJUVW53MXJUcFFnVTd6ZVJBTlBW?=
- =?utf-8?B?MGYvR3R1RURnWTJNbDhxb21jdmE2M3YrVkcyeG5oT2o0a25XR3lYTXZ5dFlV?=
- =?utf-8?B?VFNkZ3pyUnI2WXlNU09DR01jNEZtbmYxQVk1bWFXOFpSanZlSW5LOUNEWjFy?=
- =?utf-8?B?MTVNa0JLdTdWbmxtNG9QeTlNWnFrQ2Z2VWVJb2ZXVVBBdmdyL252a2NHNzda?=
- =?utf-8?B?bGdpRjdxcmdKRHFmQjVHUTJ2TVB2WWkzTHRpcW9rejhYZTdlMXlCbWJqY2VS?=
- =?utf-8?B?Z2tzTGtoS2ErajJRbE1EOEs1NUFlaFp3VHI5cmwwRkQ0enVXQ3JBbDRhdS9w?=
- =?utf-8?B?SkVoRkpCaU53SW1qMncrcFA4MlV3ZldGM3dlWjU4SjZTdHkyV2VUQ1FGRHlO?=
- =?utf-8?B?UXhzbHVUQlBhbWxpeUlvQ2lQWHk3ZisvM0xQMUg0K21KT0xwZklyQ2ZoSkth?=
- =?utf-8?B?OTZ6YllrZFRJSVpCS2dNb1hNdHBFd1hTU2U0bXB4bnV5NWlZdmtnQWRERWZ2?=
- =?utf-8?B?NjJBMXdlcTk3REpueG1OODByOUtSeWhGcHlPQ1dUdDFLOWw5OHFzZlVJYlJt?=
- =?utf-8?B?d1YzbGxkeG9rdnBVbVZLQnNZeWZFUHVTbTVtREhYVnhoMVFpb3BHY1RjN01a?=
- =?utf-8?B?Yjc2bXNodTVsck81ZnJZYlFSTnR6WjcvTzRGRUJrODkxWWJ1Rjd1amV1L0pH?=
- =?utf-8?B?YnFmZHJuZld4TDh4UVNNWktBajBXWHdLQjN2QmdyOHcxVlRPU09qeU1YVXlS?=
- =?utf-8?B?eWkrYWh4V282Nzh2TzhNa3VYWi9yMmJ2QVg4UDRNMm9PWUNBbzhaQzBaS1dl?=
- =?utf-8?B?OE5EdjhJcGJ6UU4zK3NLMkNNNUFjK09nS2E5R0tMWWRxNDE3NnI1dndIdi94?=
- =?utf-8?B?MG1ZbzkzNXoyMjNnNXcrQ3E2a1NBL3Nna244NGZPRDVmZ1NBc21YZjl2VVRn?=
- =?utf-8?B?R1Z1ckVHaVBtd2svbmxENm5JNE5XVHBOeFJtYVExVC81bldEbHFFRHlGYXBG?=
- =?utf-8?B?bjR3cVU4aTRXMGp2Tkd0TU16SDljMEpCWW9WWWlSYjFlclMvOG9ZMjVZSXFv?=
- =?utf-8?B?Y2FmM2ZvOFZ4RzFDTm1rNzN3c1k0bDlKSGR5bU1LTnpFNDY2ZTFRSTZyRVRU?=
- =?utf-8?B?NDJhZEh1clorVWF1b1loNUVPRVVPZS90ZUNPeE5TZnIrL1dFUmRCSDNSSjhZ?=
- =?utf-8?B?dkJoekpWWld5cFF1M2hucTh3bW1zakpkRFFTSy9CNnhEbEFBZHdlMWxxaGJW?=
- =?utf-8?B?QW96SGxEcjZteWNrclphd0UvZGg5ZGZXVVVrS21Db0tLc3JrNnVPckhQWUxW?=
- =?utf-8?B?RHZIU0QyWTJwNm84UTY2RG9Icy9GeGVQVkl2elJpbzJDaG8vbmtaY1hpUG9m?=
- =?utf-8?B?eVhlT2xFQWFqWU1YZGFlOFAwTlFQUjNYWUN3amJyMVB5b3hLeWp1WWVPWFNI?=
- =?utf-8?B?NEdrZFd0ak5jdkZKK3VaTmxJSjhPSVkrSGFUMWJLQU9yWm51Ym1WenptWCs3?=
- =?utf-8?Q?jkQDwvJYK3S/cBYmUoI/m3IH/zblD5FTul1IsYZ5mgdmg?=
-X-MS-Exchange-AntiSpam-MessageData-1: wRXLiVewScaIgQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d1bfdd16-5731-4349-db5a-08df51bef1d6
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:27:45.5481
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wZX6S27IZOMNDI31qSKf8ycgCYZrOxWDL/PKwQ5Nwzsy/Di1A7OlbTWx378TTzZbAYuRbyBwIUQkA97TSBSqvg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB307772
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-acer-pt315-headset-v1-1-de691e4afff5@novikov.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs3aStlw0vIpxUdofGBdAOtWYE
+ N7dKstvcc5OiiRQ6qudEt6isi4F9lJRmP0ygSUWkzOus8407AMSb7m2Lc/wUZG5vvroGjuYG0Y
+ q4ZYwyuc/vT9O62t4IuTfiY7jCx/79BB2AAAA
+X-Change-ID: 20261204-acer-pt315-headset-37ad241b08ef
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ivan Novikov <ivan@novikov.lv>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796358476; l=5219;
+ i=ivan@novikov.lv; s=20261204; h=from:subject:message-id;
+ bh=ewmRArCNUqNvNcZ7YhFgSni4C7213vm9ZWx2zdXncfQ=;
+ b=1pCEHq3Q664ocGILJqY2rmyF7qc/+86XcMreFnm5OCfx9p/ly4QeoCCI7DGuBf0dnX3hvTHbC
+ eU+zdD6tzhzBl76iwY5Dq4w1GOCAkV5mepTiQX5911JFh/zMuqE5qgN
+X-Developer-Key: i=ivan@novikov.lv; a=ed25519;
+ pk=Y1y7agMchVPTrOAvICkeJDz34HtdGN9UwuXEtfef3Ig=
+X-Endpoint-Received: by B4 Relay for ivan@novikov.lv/20261204 with
+ auth_id=1738
+X-Original-From: Ivan Novikov <ivan@novikov.lv>
+Reply-To: ivan@novikov.lv
+Content-Transfer-Encoding: 7bit
 
-On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> The driver no longer refers to the r570 bindings, but their module is
-> still declared, and its generated definitions are still compiled.
->
-> Delete the r570 bindings module, along with the last comment that names
-> r570.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Reviewed-by: Timur Tabi <ttabi@nvidia.com>
-> Reviewed-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/fsp.rs                      |    3 +-
->  drivers/gpu/nova-core/gsp/fw.rs                   |    1 -
->  drivers/gpu/nova-core/gsp/fw/r570_144.rs          |   31 -
->  drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs | 1060 ---------------=
-------
->  4 files changed, 2 insertions(+), 1093 deletions(-)
->
-> diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
-> index ea08cd58346f..5976a1730981 100644
-> --- a/drivers/gpu/nova-core/fsp.rs
-> +++ b/drivers/gpu/nova-core/fsp.rs
-> @@ -259,7 +259,8 @@ fn frts_vidmem_offset(hal: &dyn hal::FspHal, fb_info:=
- &FbSizes) -> Result<u64> {
->          // As per OpenRM's `kfspPrepareBootCommands_GH100`.
+From: Ivan Novikov <ivan@novikov.lv>
 
-Think this comment is no longer accurate.
+The Acer Predator Triton 300 PT315-53 (ALC295, SSID 1025:1540) leaves
+the combo jack mic pin (0x19) unconfigured in the BIOS, so a TRRS
+headset plugged into the combo jack has no working microphone.
 
-Otherwise:
+Configuring 0x19 as a headset mic is not enough on its own: the pin's
+presence detect only reports a plugged mic once the jack has been put
+into headset mode, and the driver switches the jack to headset mode
+only while the headset mic is the selected input.  With auto-mic
+enabled the internal mic therefore always wins and the jack stays in
+headphone mode, which records nothing but noise.
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Expose 0x19 as an always-present headset mic, disable auto-mic so the
+input is chosen by the user (selecting the headset mic switches the
+jack mode and runs the CTIA/OMTP detection), and enable the headset
+key detection so the inline volume buttons work.
+
+Tested with a 4-pole CTIA IEM headset: the mic records with headset
+mode active, volume up/down keys are reported, and the internal mic
+keeps working when selected.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Ivan Novikov <ivan@novikov.lv>
+---
+ALC2XX_FIXUP_HEADSET_MIC, used for several Acer Nitro models with the
+same codec, is not enough on this machine: it configures the pin but
+never switches the combo jack into headset mode, so the mic records
+only noise.  The new fixup follows alc287_fixup_legion_16iax10h_aw88399(),
+which combines alc_fixup_headset_mode_no_hp_mic(), alc_fixup_headset_jack()
+and suppress_auto_mic in the same way.
+---
+ sound/hda/codecs/realtek/alc269.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a4b433387..30c09842d 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -3993,6 +3993,30 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
+ 	}
+ }
+ 
++/*
++ * Acer Predator PT315-53: the BIOS leaves the combo jack mic (0x19) unconfigured.
++ * Its presence detect only works once the jack is switched to headset mode, which
++ * the driver does only while the headset mic is the selected input, so auto-mic can
++ * never pick it.  Expose it as an always-present headset mic with manual input
++ * selection (selecting it switches the jack mode), and enable the inline buttons.
++ */
++static void alc295_fixup_acer_headset_jack(struct hda_codec *codec,
++					   const struct hda_fixup *fix, int action)
++{
++	struct alc_spec *spec = codec->spec;
++	static const struct hda_pintbl pincfgs[] = {
++		{ 0x19, 0x03a1113c }, /* headset mic, no presence detect */
++		{ }
++	};
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
++		snd_hda_apply_pincfgs(codec, pincfgs);
++		spec->gen.suppress_auto_mic = 1;
++	}
++	alc_fixup_headset_mode_no_hp_mic(codec, fix, action);
++	alc_fixup_headset_jack(codec, fix, action);
++}
++
+ static void alc245_fixup_hp_spectre_x360_eu0xxx(struct hda_codec *codec,
+ 					  const struct hda_fixup *fix, int action)
+ {
+@@ -4608,6 +4632,7 @@ enum {
+ 	ALC287_FIXUP_CS35L41_I2C_4_THINKPAD_ACPI,
+ 	ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD,
+ 	ALC2XX_FIXUP_HEADSET_MIC,
++	ALC295_FIXUP_ACER_HEADSET_JACK,
+ 	ALC289_FIXUP_DELL_CS35L41_SPI_2,
+ 	ALC256_FIXUP_ACER_SFG16_MICMUTE_LED,
+ 	ALC256_FIXUP_ACER_HEADSET_MICMUTE_LED,
+@@ -7288,6 +7313,10 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc2xx_fixup_headset_mic,
+ 	},
++	[ALC295_FIXUP_ACER_HEADSET_JACK] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc295_fixup_acer_headset_jack,
++	},
+ 	[ALC289_FIXUP_DELL_CS35L41_SPI_2] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cs35l41_fixup_spi_two,
+@@ -7661,6 +7690,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x151e, "Acer Nitro AN515-45", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x1534, "Acer Predator PH315-54", ALC255_FIXUP_ACER_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1025, 0x1539, "Acer Nitro 5 AN515-57", ALC2XX_FIXUP_HEADSET_MIC),
++	SND_PCI_QUIRK(0x1025, 0x1540, "Acer Predator PT315-53", ALC295_FIXUP_ACER_HEADSET_JACK),
+ 	SND_PCI_QUIRK(0x1025, 0x159c, "Acer Nitro 5 AN515-58", ALC287_FIXUP_ACER_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1597, "Acer Nitro 5 AN517-55", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x159e, "Acer Nitro 5 AN515-46", ALC2XX_FIXUP_HEADSET_MIC),
+@@ -9136,6 +9166,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 	{.id = ALC285_FIXUP_HP_GPIO_AMP_INIT, .name = "alc285-hp-amp-init"},
+ 	{.id = ALC236_FIXUP_LENOVO_INV_DMIC, .name = "alc236-fixup-lenovo-inv-mic"},
+ 	{.id = ALC2XX_FIXUP_HEADSET_MIC, .name = "alc2xx-fixup-headset-mic"},
++	{.id = ALC295_FIXUP_ACER_HEADSET_JACK, .name = "alc295-acer-headset-jack"},
+ 	{.id = ALC245_FIXUP_BASS_HP_DAC, .name = "alc245-fixup-bass-hp-dac"},
+ 	{.id = ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO, .name = "alc256-honor-mrb-xxx-m1020-audio"},
+ 	{.id = ALC287_FIXUP_LENOVO_LEGION_AW88399, .name = "alc287-lenovo-legion-aw88399"},
+
+---
+base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
+change-id: 20261204-acer-pt315-headset-37ad241b08ef
+
+Best regards,
+--  
+Ivan Novikov <ivan@novikov.lv>
+
+
