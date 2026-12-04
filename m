@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404194;
-	b=TcHeefKqpAueouOet/sCIo9CKKHqzr76dFBEkHiDk52AGwWx+I2U+x+Sy+AFSYK/O6+T
-	 V1bnB3+07/v71IucoZ3lPSH9JkQtyi5d1hzMjYtMcuOO6oUcHQ1PIUDRjQba5j4mffG07
-	 YAC8NmxZctW199bZ1eERALHWOaNdIFDnTO59NDZkSzGNP801iQbBAezIA8kghoZOOS9dW
-	 MGXY4qZUZ0uoAiE/2yVXkQ3t0QxPiXhorgPb/quoqXBl35YSTxFVCuXqZgBBeY5NMOWaZ
-	 ibRIjBsENeb3kgj5T6M8j/GM34fmHDWM+dZ1+zFii8bsHOuuiEqGERx7a4tO2zDc1+A==
+	t=1796404254;
+	b=pWzvYOuV7IyBAWUUgTg7PKRUOE4kFYA/T5AgkrhMEGQf8Zh4ceeITFtD1CY8nGjt+rXa
+	 XMDpBP9OL3AQKpZ7J3pHOqKEJPx1IsgTko2aGEnBJlSa4iKDc3T0QbXzlKrsubXcKP1Jr
+	 mEP3LV4AXsAC6hNaXKrW3kjYPPnhYGQdUo3B8Chh8fjBKX8Yd96CNfaebeRimwIn4ZF1Z
+	 i7nyP5XK5juPrun6xGZ3l9RWllsBBmVd7vI1va1kegl/BGFtcBbCdu7M70uMVEvgblcoc
+	 ySXvEmJ/IuxeJS1hAezQ3mD3g5mQTi7me2qjWHfDQljHzgXN4r/1/4zJb/xUSsKqRCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404194;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8mj0ANy8v0awuDz4sUUSMTfdgZkI7PoOYhbQckqjfiA=;
-	b=Clw9Cjb6s599NeSqeaasGz6wUc5bC1qDWVXkKl+1KBCMxGIK0/nOUECDi3FBtfqK2BnO
-	 +3LMAX1joySz6Hd1qofGn5MqOkeOYKV0PrlBBHECENfhLM4r2PAvCiKGAo0pSTHJp1tyy
-	 qzpSAcIF7HhoQgU9B3RMMGoPIYZQdK5uBfCSq3VhRDesMwfFcJAbFl2N9DumRFK8p/ROd
-	 62/CHD7kyntqGo5luChK/+2gAJQtwC+o/gU1fxo2eXnXV3pqDQDwePjbShtEi/2PGVGJG
-	 PKfIspcZnEyFwiUZCToSfdoGy9pFvLFyWx0YWUdWfHz44pG3LijYLUn7OE26B2fZYug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404254;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
+	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
+	 To:X-Mailer;
+	bh=6O37+YfLqnP7Flhw1oSM/t2q3xf7ypg8s0oNlo9xuV0=;
+	b=yUBi5JAPmE7CYYSxtxWC7alD28xifcsCKwxmyc3TW/NgukKkcqGE4Y8gj5LrNqSFTrR0
+	 BoTkXsILFbXHndL29qvPcArWJ4LsOPcezQueuOr5xihaW4nBHqtegPEtIpF9JWJnlNELr
+	 wyKeBLZ1e40vxV4imb2Srg+G+FKC+BmFO3yOom3FGD+JX2GZ2aZqZ/vUKD9cBjQrdfnIJ
+	 z0Vo6qXO9ZXHH/FVwo2/lPKoPOWPHj4MgNbY/IJNWNSdrmkrkN3cQnjdO3ZwtlI215KKk
+	 3tDI2acuPOxl0RX42lIXo7/m2bMnRzWweFOppVFHs88TkKqOrEUeEmzHYMTd4lo6Svg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQd3jgpB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsP2IZyr;
+	arc=none smtp.remote-ip=95.215.58.13
+Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07E6606A322;
-	Fri,  4 Dec 2026 17:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095EC606A681
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095EC606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQd3jgpB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62AB21F0093B;
-	Fri,  4 Dec 2026 17:09:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404194;
-	bh=8mj0ANy8v0awuDz4sUUSMTfdgZkI7PoOYhbQckqjfiA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EQd3jgpBvuaODXh/JpGcJKLGzfSlkrIBsUjkkw8xmf/wdYm+pwCQK6GK+KW1f8p1I
-	 8iaEyWOhxkrs0QtIfA2elra4UvJePHeDhs0VmvHsC73vGCeSuZFgMuMqrcjJSxGWmf
-	 xHatvXG6DDKf+KuRn/tCW5A/QoOzz+WX+B47w7En51aydH5ILtbWfaZ5ozOaxv67/R
-	 v1w8FIeGDq3bMrYHrA9rlZ8y45FGkvSPq/5KyT3iIr0EOPWQEfZn7OY5xkXqU+gwW3
-	 GZW+1ZqDRfUW1tut2uPcZbI5B0CaNENpBKahhUx4OIPCFcC001JHVMcfw0CwXPfFFL
-	 o5twSHw1ECJbA==
-Date: Fri, 04 Dec 2026 07:09:53 -1000
-Message-ID: <03643694988c245d0cf8da3f7ee61680@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 5/8] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-In-Reply-To: <20261203045618.982539-6-changwoo@igalia.com>
-References: <20261203045618.982539-1-changwoo@igalia.com> <20261203045618.982539-6-changwoo@igalia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsP2IZyr
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6O37+YfLqnP7Flhw1oSM/t2q3xf7ypg8s0oNlo9xuV0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796404251; v=1; x=1797009051;
+ b=fsP2IZyroKlozR3pb9tJpOi6JuuXNGAaIrUc1zqMR8StIz3R3r/Pb8F3299lCyHrYrsDSUP3
+ ZHhBuM5DcmiFJvg/LrRQRFnPLYebWmBbg2esrz5YP2O6ak6yA+QSHWSmd9HKJ0o+kWd2cUuZedp
+ KSTMa0DbmzajLJtFKGQqe/ac=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 2dd71f740a0a2f62;
+	Fri, 04 Dec 2026 17:10:50 +0000
+X-Mizu-Trace-ID: 2dd71f740a0a2f62
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Aditya Garg <aditya.garg@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,29 +58,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Date: Fri, 4 Dec 2026 22:40:34 +0530
+Message-Id: <1D792D87-F2C1-4A9C-A12B-5461A7B39660@linux.dev>
+References: <axLzJ855jcuues_Q@ashevche-desk.local>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>,
+ =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+In-Reply-To: <axLzJ855jcuues_Q@ashevche-desk.local>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: iPad Mail (24B156)
 
-Hello, Changwoo.
 
-On Thu, Dec 03, 2026 at 01:56:15PM +0900, Changwoo Min wrote:
-> + * From @p's own ops, ops.enable() included, @p can't leave the scheduler
-> + * concurrently. Elsewhere, e.g. from a timer or a tracing program, the write
-> + * can race @p leaving and outlive the clear, as with
-> + * scx_bpf_task_set_dsq_vtime(). Synchronizing such writes is the BPF
-> + * scheduler's responsibility.
 
-This seems problematic with sub-scheds. AFAICS, a write which races @p
-moving to another scheduler can land after the clear and leave the value on
-a task that the other scheduler now owns. The other scheduler would then
-take it for its own value, so e.g. a sub-sched can make its parent fail.
+> On 4 Dec 2026, at 10:37=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
+el.com> wrote:
+>=20
+> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:18:54PM +0530, Aditya Garg wrote:
+>>> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
+>=20
+> ...
+>=20
+>>> Overall impression that you copied'n'pasted AI slop without much effort m=
+ade on
+>>> editing and understanding. Also looks like each patch requires a logical=
+ split
+>>> to a mini-series.
+>>=20
+>> The whole code is being developed before AI was compatible enough to gene=
+rate
+>> all this. Thanks for the AI insight. The logical split is good enough IMO=
+.
+>=20
+> Not only me thinks otherwise.
 
-We have kfuncs which can be called with or without the rq lock held and
-grab it as needed, e.g. scx_bpf_cpuperf_set(). Can scx_bpf_task_set_priv()
-follow the same style?
+No worries. It's probably not worth discussing AI here anyways.
+>=20
+>> Pretty much same as what Asahi Linux did.
+>=20
+> Is Asahi Linux now the Golden Standard for the Linux kernel patches?
 
-Thanks.
+What I am quoting are patches that are upstreamed into the kernel. I believe=
+ they had similar vigorous review like these. Nevertheless, Sven has pointed=
+ out the errors here.
+>=20
+>> I would be nicer if you could elaborate the split by a few examples rathe=
+r
+>> than just making a statement.
+>=20
+> Examples? Hmm... I'm puzzled a bit by the request, but if you really want
+> something, take any of my 8+ patch series in the past from Git history.
 
---
-tejun
+Well this was a reply to a comment where you were asking where the author wa=
+s for the past half year. My bad, I replied to the wrong email here.
+>=20
+> --
+> With Best Regards,
+> Andy Shevchenko
+>=20
+>=20
