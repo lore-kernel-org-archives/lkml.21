@@ -1,81 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422596;
-	b=ehndhWMKXaULGVhgg5RTIR7peOG5xrF6djzJmg+r0RITheGM8CPUGEg77fBjUjdFn6M4
-	 dztk7A85FZwAbkLyY2H1Au4VS75nA793Xfu2Jevezbi1paUmZHCFZa9c6vLNyR8M6YItg
-	 jcrFgPvXH/W7l8fT5LkKFmuI/Gv2Tb3YnXO/xTBZi/oAYuZQN9Ui6qYvY6LKXLdqKHMme
-	 PHY9JBoy20N+gCiq5O21T7Z6cH9lPROeME/uk9vKaF3jPyEPXxCoweQCSff9Fzap0mMva
-	 lGK/8kk3adYjq7yZ9L7AdsE9sa/Na1gFg2C0KAWnUdgz+XwdeOl+wkZpawfzvBOfnSQ==
+	t=1796422739;
+	b=n1BrL1uBu4L9impbQGAS8K4X0QoaqZ6GytCT4kPjIHjl3+HiM7jWtY5xzKHSp/T5vxxk
+	 VDwblbvumRZvcNfBIjjdEEHXwROwL7WQo5bIjdXkwjPCQrcVzee+KdX6KS7Oyk/Te0CPX
+	 ipBLbJkdJxcJltyUDSFCyQmKa6t1SR2mmu2gBC0W29MJD4jD+50TvfbHu02LHjPmBib8y
+	 xn0kAFNbe9ylxfSJCSx20Er/Mj8je/PclEUPsMRNbXfYDen3mpIAjJO1MuMMlHY7JPxRi
+	 DSBRBgx3rJTH+V2wPB/50sFG3z3qJ2u7yl5Z9F7R0G9VDE1eiVIShXfqC/svMMfvHjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422596;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EYePW8hNrQeM9oaShPPgeqgrK0QbKqQb8hW/PJ30GWg=;
-	b=c5xuTQPeB+bWDnh1weyMcHvzrbc98p3WKPpRFy5rBnsMoa3G5zpHoFU8c5ZF6xWCsrAj
-	 rCYlVoexQEbgh1JPzUb4QTVV2mOLkc5vEpjIWmv1p/iTig7/sZElPIYuwxcLzDRKyUQOm
-	 Df2ugJ40MW/9AMHCsE7UovXvTpHt19i6wW1Vslz69WumnaEJh82FraaMdR0M83VtFKA+2
-	 my8ZCTZMZwVIKPRHit9fPUFv+C9TNDyQdjAvEtjSOu7BC7ciG5z+AFpQps5jHPoWCxfHL
-	 7AoLU9zR6AU+9iNn51MGT+C6sqgpeRosqNAIgg5qnUSlZeh6c4qwj40e2wu6kaZwy8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422739;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=24xttA7p0wiQHl6U5BwPTmqms38dKbGMy5bA/Ecivg4=;
+	b=hMGuGMWJlRQhEUlCT2P35csJ7dT/1fzFGb0TXzd1QjjQyH39PL8kfbxbVnF/JB8LlN+7
+	 MYGTgf2f3gOe8Q+tiA71M2bNNdWp1F/drRFFlCRf7dDovjrnzGJTiyb5mjWMXwZIOsmYe
+	 +6gWdz/8LwJnzb+kweyfSd689gdT9Bdpoe8ZvEI05r93pqCqcwp8oCXrARfYnnx2cchkD
+	 n3nE0dz5Ff3OTkgWRQxGal9XAGjhNd0JD0opnSbcNktzeaBYeodln3wZkmcGROCGCe/0l
+	 Ss9aL+ecdK8g1WB8Lu1BcZZSD3hPzsb0iw2WvfTN+jCfqfvYSAmz3tS9jTn/x34Q8lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmhwyGZc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KezwGnep;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2B014606A322;
-	Fri,  4 Dec 2026 22:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E99A606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmhwyGZc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 13A501F0093B;
-	Fri,  4 Dec 2026 22:16:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KezwGnep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54CC1F00A14
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422595;
-	bh=EYePW8hNrQeM9oaShPPgeqgrK0QbKqQb8hW/PJ30GWg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mmhwyGZcpsQNlseOSfxGSeRNlWbfiiXkXZLCiBnCwALFl5/AoHpbdR4E32qDcIRwi
-	 dFyReKVnwfGLZ2W0TOgdR1ZJ4YjZR0RlKwXpQ0R62uAzCQqzXXkbNu7NBNVuS4mtGI
-	 nWoCamVq+I1DN6b7OUmv/qsR2SSRFFgq1O4qNxnPd38ygxBOCRrZHY5mb5ObG+h+Cf
-	 313tWltEUrcoVAHMEZ3TiHVKCS7kTBbB0CI2cyWIbKnWbl7whfSaGJtfFXrwCoA+VH
-	 VsUZgC2cQuFlnCQA3oC+tx/SZCpbRZ30ZrwcSrj7znFDmYbtyG/swnJSJVxaS0Xxeb
-	 edEH0FtQQrcyw==
-Date: Sat, 5 Dec 2026 00:16:31 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <axM7v0CW4PfgcrJB@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261129232320.GC2118@sol>
+	s=k20260515; t=1796422738;
+	bh=24xttA7p0wiQHl6U5BwPTmqms38dKbGMy5bA/Ecivg4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KezwGnepL3OyScoR1DNCfUCmt4Q2kIjr1K5roBv4yftuRCjy2DtGdTUyHzTLcjrFR
+	 QKszJNcyjn1Il4Xou0H4G/S+bCkEo/FMxuhx1yQVWxdPgznaqlmXb/GJWPwzI23KyD
+	 RG6OfFGepgGEmj+5EG54Ru4+caHKONyeni+EkCt/OZ+oKgj9YeU6QulapjENAaAi96
+	 gWyAZ1RM6LTtIl51bfI+pSTvYCiGAovR3+SaSwN3rTURQAORqcNlZNHqGW7mCBAgQT
+	 rL0UwaDfnH787OguIQPaqLayzM49vcVA2B8LBaSxzLRrgp+Ulrch8bdkQf//BvDCo9
+	 5ObwWFIhFou1g==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso1187535e87.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:18:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGFEiBy53ivPF+SxKkU6+2bHPVp8OVRu6FG6pu7PVPD56z/MvZJp4mwOH5UgfcmgA2O2sJP2JltaPHHPDY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+huXpqzbuwVJSbGL1I3bnHhmfeopmr/RvWQMYf6CPNg3yqxhB+
+	uBHE8q0CEQvl3Z4AviLh0T9gB4luFiGZn3GZca/VkQMRF24Qxa+Awu9h/DW4zxFbym4hNv3jaul
+	MNEJzDVlMH1+ODdLEQj8K7gwk2VdKkFE=
+X-Received: by 2002:a05:6512:12c3:b0:5bf:d60a:5c60 with SMTP id
+ 2adb3069b0e04-5c3861aa496mr977613e87.55.1796422737538; Fri, 04 Dec 2026
+ 14:18:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,53 +59,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129232320.GC2118@sol>
+References: <20261127132550.1677771-1-mstrozek@opensource.cirrus.com>
+In-Reply-To: <20261127132550.1677771-1-mstrozek@opensource.cirrus.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 4 Dec 2026 23:18:44 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=EYazNWus8aRL7uCBdt4Kumh9H1FA_rhX+jQG95zBr8g@mail.gmail.com>
+X-Gm-Features: Aa3M54psMdqfw0i6lMYK5-5DLtp_cISHHE-KfR4rVTrDOz-AVznbzaR0B7ro4aM
+Message-ID: <CAD++jL=EYazNWus8aRL7uCBdt4Kumh9H1FA_rhX+jQG95zBr8g@mail.gmail.com>
+Subject: Re: [PATCH v2] pinctrl: cs42l43: Add GPIO controlled mic/spk mute LEDs
+To: Maciej Strozek <mstrozek@opensource.cirrus.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, patches@opensource.cirrus.com, 
+	linux-gpio@vger.kernel.org, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Charles Keepax <ckeepax@opensource.cirrus.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
-> On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > OVERVIEW
-> > ========
-> > 
-> > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > key_type_trusted. In addition, extend TPMKey support to derive a
-> > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > hierarchy handles (such as TPM2_RH_OWNER).
-> > 
-> > This allows provisioning an asymmetric key whose private portion stays
-> > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > memory, while letting privileged setup load the blob into a keyring and
-> > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > can have its X.509 certificate enrolled into MokList while its private
-> > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > network daemons such as iwd can similarly authenticate with TPM-bound
-> > client keys.
-> 
-> Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
-> unprivileged attack surface.  Unprivileged processes will be able to do
-> add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
-> operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
+On Fri, Nov 27, 2026 at 2:26=E2=80=AFPM Maciej Strozek
+<mstrozek@opensource.cirrus.com> wrote:
 
-It's good to have this code and this was my annual update. I agree
-with you on that it could be that there is not enough weight.
+> Add ability to use cs42l43's GPIOs to drive speaker and microphone mute
+> LEDs. The LEDs must be described using
+> 01fa-global-mute-led-(spk|mic)-mute-gpio ACPI property, which tells
+> which of the 3 available cs42l43's GPIOs to use for the respective
+> function.
+>
+> Signed-off-by: Maciej Strozek <mstrozek@opensource.cirrus.com>
+> Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 
-However, "KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than
-MIN_KEY_SIZE" is something that makes using and writing tools more
-difficult and is not such big deal to begin with.
+Patch applied!
 
-Also, one thing that I would like to put in place, and which I've
-successfully implemented at least in Rust (I've made widely used
-Rust TPM2 protocol stack in the past), is to extend TPMKey loading
-to interpret TPM Command blob part.
-
-So what I'm suggesting is that maybe I'll do that and cherry
-pick those non-asymmetric related patches to that?
-
-It would be nice to be able to anchor keys in a robust manne.
-
-Br, Jarkko
+Yours,
+Linus Walleij
