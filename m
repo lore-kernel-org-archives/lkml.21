@@ -1,71 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398581;
-	b=NNFaPuYdEkPXShEs23FbrLoIzykRl7UfnYKGJFyB8sHzStoRzKz7q8OCEDF+gnuNmAzw
-	 A8Wusq7HI3F3HntTMIrYJfwViDabsC0TAL/2bYYEtaadF/+ORHWuA4d5pf7u4Xc0mHT6G
-	 8pTHurVztFxo35tjJLPXqJ71sONQy86xUfnFT7+DE9uPEx+KJXjp7m+M7DshGGIMlEqfU
-	 rrnhYrHjU4t4+GcNqHDeWDiZYiQncKgLzMWHkXPkg7ft5lN1F30AWcOm9SJ4MGvfjFX3r
-	 5QsJAcQlJCiiziMNFPbQT1lhY5Mk86GaFVfIgzYFqg+6lqr2UQYqXtpV3bl8sQFEGwQ==
+	t=1796398591;
+	b=LDdLo5FDuoMYp9PT8P2Txad2UWzund6Cm8SU55y/D51wc5YO2MnnYSLa24LMJnEZiDBw
+	 fSfR+QZnqa6juJpQh+ajeve9prWmOyy0oN8iJQtRJhhvNK+CFQBT9FeY8vDRdjGupY4zM
+	 LlupuIO2LDdzhjP2FT8jHK8dnPfZOfnRvt5irYmMnyu7sa1DUNfgMUMSNKslKve1Xhylt
+	 33MDSMUBuuzg58gJfVyHAuqaG9+kmv22pRLBJi4U6PiSDUsfK9AVWQ+93FwIf3ro8zfvh
+	 s6PNQPYF5w64U2hdfH/VuPsPC/XzQIxsd+sXq0JxBkeeXWXPyC3cRkNURE8CxRZtjBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398581;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=6l4tt65M3OCxHjs9Pm0ZymjQBmdgnMpzzZy2D5M+PKE=;
-	b=QgUir0+mKVFEimKc4zLv6W4hEMTo58zRvhKa9KCtZ2KEXfK4YYXdq0kATTjo+cbbvMMe
-	 /HPPHjLcRK5URYrIYHiWhmWQRk1ABKyGo9KmptG0g932pXLJzY4VgJLcoIOi8/tZogGtl
-	 TDD5IJpoaulMayoRVHPJH9MPY/FV2Fk4AFhmD1NeSH/t6LbesH2FIUMKyuncXj0sceKdf
-	 J6mY98nhCp8x46a67xfggkzEfkt7M1j7mMbQq+xZdrIvqk6MWfMXRPeXxMouFDnVSitPN
-	 T3geCsqA6yrqOCVNDX2xupb4RdPFx69k2wAnmwztpZS7cGZgpMaAzhU8Sj97JIVBK5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398591;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=T8C4kVrYCcP6Oss1YMeSzuYjaer/KT1AeLr6moWmp4E=;
+	b=tU4q9dZe3DKGERWWPBJIoHUpcdDgTE8gA8N9BBA5WL4ZGklGoQ/0bqhqpMYVwm8zapoW
+	 UStZiVTpj0HmDtqHJc4YSD6H8e6Na95uTACga3+9vLM5AI1SX5d+qYp2q3cAI/IoDaOXZ
+	 5j0QRWN2SW7XVBHNWA5gw5Zsn8QiWZp/f2+v82dgkA1i2Q6zcpBw+OEgh//L5wsvofE/I
+	 0gmTlj1Ekye1tQix0Z2awxCKQfwwAThgJNKQzeLQtQEf1i0JyHqrRe2sLYV99NksuY5k+
+	 sMDnXnsYObJUwPI/dlqQwyjPgwaj65zCDoR/odHe5XptRoV4e7HEDaF7cwS4OcMqd/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw9xOUMq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=meta.com;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 212CB606A336;
-	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw9xOUMq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620201F00897;
-	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398580;
-	bh=6l4tt65M3OCxHjs9Pm0ZymjQBmdgnMpzzZy2D5M+PKE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fw9xOUMqxyzkzugs5gRnCU4lokVD2wjDRWMQ8hLyffVTZdZTdW9OmffvU6AU2z8ao
-	 JXzdnfQGmzDeBpPl8XNBuNWd3fOWRxcOtowQlVMvWUDtDzcb1TVEpxkf4H5AYYhzPn
-	 ehTevmE4DMtbhtcFHjyAEY8NcqvpLAXi060U2ve2B4Cq1XGDs08TPZ7OkQwLQKSAgQ
-	 ow7Ipu/jMnPYoz4bi43CyfTIGvnJYD3NFWQTzBqO83OuIFq/k/42xgMJdIICEDM1x/
-	 6eI6iKTBZ3DzCbHRTbYnMoMgGxtBm0J8C8soOhKIy+gDxBqiDh4vrGw7fzzFreGgHw
-	 rqPiXeSA7DD8g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZVKc-00000007BHq-13yl;
-	Fri, 04 Dec 2026 15:36:18 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>,
-	Ben Avison <bavison@riscosopen.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Akihiko Odaki <akihiko.odaki@daynix.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
-Date: Fri,  4 Dec 2026 15:36:09 +0000
-Message-ID: <179639847302.1420428.15817771715875539948.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201225016.62335-1-bavison@riscosopen.org>
-References: <20261201225016.62335-1-bavison@riscosopen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189DC606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189DC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FVZOE1049202
+	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 07:36:30 -0800
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7gu0bk-9
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:36:30 -0800 (PST)
+Received: from twshared9449.02.snb2.facebook.com (2620:10d:c085:208::f) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Fri, 4 Dec 2026 15:36:26 +0000
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 51F9B300D15B9;
+	Fri,  4 Dec 2026 07:36:04 -0800 (PST)
+From: Keith Busch <kbusch@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi
+ Grimberg <sagi@grimberg.me>, Pengpeng Hou <hppiscas@163.com>
+CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <179635028452.74470.12081064276340771080@163.com>
+References: <179635028452.74470.12081064276340771080@163.com>
+Subject: Re: [PATCH] nvme: handle the compat submit-I/O command without
+ copying tail padding
+Message-ID: <179639856433.1243276.15120418978643974450.b4-ty@kernel.org>
+Date: Fri, 4 Dec 2026 07:36:04 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,34 +68,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, bavison@riscosopen.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, akihiko.odaki@daynix.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-FB-Internal: Safe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX+ED0Rg35cf6d
+ xoBm7xOmyLWESGgUwf7C/q7/mC9VOzjd+owRny+b7qL7TiwqFYcp7R0Abqyejxa9sjxwTTzidde
+ HbjqZf3Dndwr//CnLg5LJwU15I4bXymtZ0omHUlqN0uG7fpBHHV86qpHeaY/Ks67SeLkObSwyhv
+ 17B113h7J0AkncDU/fZsaTzaeDy7YIiU8+KBeV8ZvCh57aTWcEAUWDglwRnBrDvqzt2oD7sJIkB
+ T362yj4ZTM4c/t+xpaWNmW+SdvbtNEUpQgX7onijhccV04I/A7WyQhLwiXNep6HgCVPADEtEZoY
+ W9f7Q2mC2xH9afSJZqaiuNjnh/ojSOsdlxxUCgYSVkgapHTUjIlm34PbsGU5PjgkemcHdw04JXp
+ sa1XlwyFEZeowfd4VrGo/+QoTFlsiPi0I8hVBB6X7n0zyCQgZRQ6DINo0SD8ADrMyVdPm+mDP6W
+ uLcq2qAbVfy59zTtdUg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX3WDGB3rlI6cv
+ vSR11X8G9bNrwYOMfLm3K8aHnevmx7/8eVmugLOy38zdFojRNbXeu/ABfqTmW26noExqMw2/3bu
+ oXqrUHNpGDVeKBo3KGwP2moJOxmrKLg=
+X-Proofpoint-ORIG-GUID: A92IlzQuvpTuke-dbv407KiAJTw6vqvN
+X-Proofpoint-GUID: A92IlzQuvpTuke-dbv407KiAJTw6vqvN
+X-Authority-Analysis: v=2.4 cv=AYUkjHXG c=1 sm=1 tr=0 ts=6b12ddfe cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
+ a=VwQbUJbxAAAA:8 a=lFzLRiqfNha0hBEpJn4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
 
-On Tue, 01 Dec 2026 22:50:16 +0000, Ben Avison wrote:
-> Since commit 7af0c2534f4c ("KVM: arm64: Normalize cache configuration"),
-> access_clidr() returns __vcpu_sys_reg(vcpu, r->reg), but the cp15_regs[]
-> entry for the AArch32 CLIDR (MRC p15, 1, <Rt>, c0, c0, 1) names no
-> register, so r->reg is 0 (__INVALID_SYSREG__) and a 32-bit EL1 guest
-> reads 0: no caches, LoC 0. The register is trapped (HCR_EL2.TID2, or
-> TID4 with FEAT_EVT), so the hardware's value never shows either. The
-> AArch32 CLIDR is architecturally mapped to CLIDR_EL1[31:0], so it should
-> read what the vCPU's CLIDR_EL1 holds, as 64-bit guests already do. Name
-> CLIDR_EL1 in the entry, as its neighbour CSSELR does with CSSELR_EL1.
+On Fri, 4 Dec 2026 10:11:24 +0800, Pengpeng Hou wrote:
+> On ABIs with less trailing padding in the compat submit-I/O request,
+> the encoded command number differs from the native one. The old compat
+> translation handled that command separately. Commit 89b3d6e60550
+> ("nvme: simplify the compat ioctl handling") folded the paths together
+> but guarded the compat case with the bare COMPAT_FOR_U64_ALIGNMENT
+> name, so dispatch misses the request on those ABIs.
 > 
 > [...]
 
-Applied to fixes, thanks!
+Thanks, applied to nvme-7.5.
 
-[1/1] KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
-      commit: 1eca9d70e9e04e5cbd3a9efc927013b4e94ad889
-
-Cheers,
-
-	M.
--- 
-Without deviation from the norm, progress is not possible.
-
+[1/1] nvme: handle the compat submit-I/O command without copying tail padding
+      commit: 9355a9275ffd32eb8a445b1c4741950563d0cbf2
+--
+Keith Busch <kbusch@kernel.org>
 
