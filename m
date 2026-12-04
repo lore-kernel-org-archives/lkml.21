@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796398863;
-	b=28MdIvjl3uCDQ5aVihA+inrOJahQRpdGxaEPwExxCQXV+lw2dMvq4WtPWm6MANnB6vtm
-	 6uls1X7V1piMoSkFDm3H261rq0BTu6SpA+XLY7oFkgadXdDreaS/8lRW09VzPWwaCC+LW
-	 ZxVPkes7IUL9+Gob7nzgqmzutL8GvmqZotNm30phrWrwlgFomYzUwfNhzbieZrZkQzITb
-	 RMZeVFeOGKYGROJMqK+Ai+uPZ1wf3L55CWFqZsrPt9DQvubv1eFXuRtuxilD/7xDKVDNK
-	 XpVpQ3bVrMQIo+gSxOXdVqF6RTOYA1GBg4mJMMi04pyhhmR+We+jaLuWZUn+L7erMuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398863;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hMoPYKldJ1xbTW8hK1NIypPQs+ZXJGi8vA2eCsbMNnM=;
-	b=mBLVgaj5DoPSuPljPP+ohq1wcQXdoxrr9k4QS4Fot+EYZuEDZIQ54lzBVGRwNEbquohq
-	 +hy/qePwkuIp156Al/R4OP5kGAI1nr51zSO4jcrz9zGfCfIp8/b2I+T9BHRTslUMzvZrR
-	 hMzL5ei2PBJOpjrQucpIRvpFHI8d5fryZY/yymDW/FIh97V0yAuw1Vtkc58UwsCQ5HOUB
-	 vkQMt0gWk74Oh2l/s1l/lIy/kvMniuePghvIuO3httiL/YAkqweUEjc8JyvT3PpMXadn8
-	 sGasFZCSepOx1fGWVPkLVeZwjVKbLHFD032Z+ncPlWBsjQpc7dReB/XvAfnuJnE0DQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=flgJXXrZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012010.outbound.protection.outlook.com [40.107.200.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796398884;
+	b=bUAx3bHPY6mL1TC8HVZdKMmevE4AqbHO9ohNiVBjcqAW2nz1nCq7D9DR5oeImIt6Be6U
+	 JiHHbkbcgtljHTM+A1/wgMZnDNZ+9qAk0Di/1RZv/6j28zQ4Nvfh6lfUsJ2LvSxEBVogI
+	 WXxiQcrwB4jEFSzKSe5jBw8nY4yap59ZcfnUlXNkBW3AykxLteel250IVuXIe9a8cLBR3
+	 lOmwapACEMCx//RHyHycq0lx6GkXHFmB9j84CTCUZ84EjqBE8kSjIbAZMK71XIymeTdZ9
+	 k0ayc30H0szssPNZjXBLctaDzw4RzsiOSwmE0Cjy+fucGO2p1HAGSYmJ/Wifzw/Qo7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398884;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=idUL3OuvuEE2f1TY3CPRuOabr+g6zi1GW+kos3+YqgE=;
+	b=F85p5NrMRtFdgGEiGeDvcNd10moMk/ODDNQxNy/hTs2DWQdnRgUgfOUldzyHIixraCvx
+	 v8fdK4Ts3Tz2OjV+ry7C9dM8VJ+i4fVVBYl/U/OWari8gs6sAshCcMQ+Ip/i2m0tyr0Ls
+	 mMHB/I3Oar7f4nUF1lhGSg3vJycx1j8JptG8uCr+glv18RONJ6zCXNc5Veqeid+agLQQc
+	 zvAdNsce6VL3M9ia9JzvQ8jsscDVBfJdFp7LOgRnrNuzpVvfCxsg5R3z1SNMSZVQUXASw
+	 Qt1wAGgsodY0KRmHs7tmaMCaAESofkfxqpFQscoVxlOX+LIleE6wCR3g7ecFjddQEEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=IMGzEy16;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=37UfvsED;
+	arc=none smtp.remote-ip=103.168.172.152
+Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5532E606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5532E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AF8606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51AF8606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=flgJXXrZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ecnNUEgBOsODU7Xq+5dYi3/qgWObGHCCltS59AhKDX/htHuZ5qK6o6cE4v2r09aI520+HC8GWMMgqQu6Ekj8m8yrbNC3oAD+GZwallYGlZSwRmHw2KXhgES6YaSDnMOZOlPbNWti4bnr+ivugLfNc7E4Uale5agv8pmDkBuWsM3thF4b6H7PEzEIigJ3q4NEwl5VA1j+i7X2xxekoxlXOiihXMquuUQDg3NxsyNvNQFnA5K8tc3bMVCizRc7GCRVS8FLcZX16H5rQfOL20Tewem51UrS5C+jRgKQNzTTbqZXGgOxgUr/ZIQSTHXkB3rKlQwBQumDA9TFS3EEwuTWvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hMoPYKldJ1xbTW8hK1NIypPQs+ZXJGi8vA2eCsbMNnM=;
- b=Rqd31+fOU/0Fox0CMaBMPfmE4gE7Bw2r++9yhBiRDDuv7l0peH32G/J+jE9UU0r8JitdKNnYX+VQs+vTR+n27JrznErQa3gXiX7oVOEKbVbluiWZq2gH1kP7MOq8+R1jC5icxkB9avP18+3C+2ELPI+L0ssHaeDt7RlWX+GPTn+7KZQTOYVcqLZ+p9yPp/YfSJ7gax85GDtIHvL5VhxzJTHm0Cj9GPmOKClyGBVv0g5nj891rGixS0goSva0IWwlBvrzTiJNMx7BqcM+1nB2n5eKiK/7LUFnscPTDbWtmSnCZCkaldk+d8cr3VqwzSqep9QTgN0WYSk0r5b2drIhkg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hMoPYKldJ1xbTW8hK1NIypPQs+ZXJGi8vA2eCsbMNnM=;
- b=flgJXXrZo0SOJa27ydIWQEOXD0AWlup6i7q+LhCFUQa4RCUUtgIKRb7Cp9gQHjNsvdt53cqXUYs6+djHkeAWNayhRsEKZuV6njH6KPOkrBcX1f31ipvpqYiACNup0XTtBll3M9SWTjIJETT9Qptrshzdg1VFJjrdgtz3rBP/5ma+e1LcjSnMZUd9g7nSsfsDRqQeTZpQgstlH4eFAYHe+yBsmbvM5yNOutTl61S8T1r+FFnLQymCPmK/qg1tc2WYLibv/IHwCwRzbhVZ5zQbCA/xP8E3rhKp6/M75DqFPL8ZXMvCxYxH27YvqM4YxxH1V2NUUukSpWJ060Iq26eekg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by LV2PR12MB5917.namprd12.prod.outlook.com (2603:10b6:408:175::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 15:40:35 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 15:40:34 +0000
-Date: Fri, 4 Dec 2026 16:40:23 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>, Zicheng Qu <quzicheng@huawei.com>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
- under SCX
-Message-ID: <axLe54vTUeRzDJdk@gpd4>
-References: <20261204093507.424049cf@gandalf.local.home>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204093507.424049cf@gandalf.local.home>
-X-ClientProxiedBy: MI3PEPF0000753C.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::4d8) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=IMGzEy16;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=37UfvsED
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 6CE311400140
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:41:23 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:41:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796398882;
+	 x=1796485282; bh=idUL3OuvuEE2f1TY3CPRuOabr+g6zi1GW+kos3+YqgE=; b=
+	IMGzEy16Mojn8fS96qBfe6U8uX1SDn6vBa/DXcGQppZIyZfwf+YECNEKljmn268d
+	gnniPErXCPxoDCerphQ5UJC/dVCa91mcknPg83GEgCvprHdM+LPP4OMNK81XpEKr
+	GpyVoY0Kraf8qLklrI0jGJAR/gx6yTjIA52J+UGB7OgNZSsC2jVWyEG/ZKywybkV
+	PSrpoq6NiqTfKwTQEqtf/oT3ifWHeAkIOaWEOjeEtW2a5c8z5QepWXHFk4IYS+zW
+	2v700twQ2gy56aorCMDWoW0CsQbOG1Qh4EiB1hNrjOdGabHcFooDFbh08tfgdKBk
+	MN0z0GBR483PU9HfvKEKNw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796398882; x=
+	1796485282; bh=idUL3OuvuEE2f1TY3CPRuOabr+g6zi1GW+kos3+YqgE=; b=3
+	7UfvsEDREgzmVIJM15P95zeGiBdWUCEQYcVxmohBfyPQIxa0VX17bqdHn9YyIXbe
+	qucir7pVIQYp6CDPHhWtkmeNqRCqdzRrhMpdAL2mix1Z9ww1yP3cESXKqpA3rbeq
+	kkd6YTXXop7JEKICBcnAv3JatvVTugDajqSD4eBsFqZY2X8CkolMFfSOhvtWy1kO
+	Y3u+ZjFHFLcob/3idlbqt4sHyWD+1cq1a6bbDIH4kUXX3ToEMq8UZod8Y2v477hB
+	w6q1FmKPQy+/APYegkKEZI9FHL88jiGjkoW04CnyD3ww7vf3kKDgfzUudT7kMHKT
+	NOtZhdn3DxhOs8fRBrlyQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796398882; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:UyLrlOEYvXiUTa1hc+7LTEOm1gBYvz32Rg0iw5w4zTwtrLM
+	a22O8jlTNFFA5Na7qtmnZb1/Cfh9n+wd592ErlzsdZCtqvSZw+GdtIwRTfe2y4U9
+	zTg2Wg3tMyjrk4/XVfOQN50W+VuxWur2pXbeuz9DEaA4QSroFYNiDaNcFc3Tn30S
+	KlZecsCuH6gSEmcdHZOAMAFdA7OciOYnwiUYRPtkd2hO9IeNCmlV/iZBiVBZ3hwv
+	UbiAXGcLFNNCKr/ru7rz+ZVG9KrLyhpWulWmv3BebqC/vxlwgBCPwxORbgY0Fdbs
+	ibr++TyeeKSbGvCu21xlmeEAAkRzi68eirIoDSg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:A8A9R4f0P7/fYLjwPBn6ZNUeQC8/LDO5RhSRlBmr6/E=:uu1KF5hYpRoSxJ87S+bGlQ76uGTcX7OrahA7+4YV6Rg=;
+X-ME-Sender: <xms:It8Sa61CIaawY_ADL-M5Kod36F4K9MDFCR5DxESbgeGMx6tyli0wdw>
+    <xme:It8Sa36lG_cMCF8FCTyKY7r7cmgezk1mf4cgQRK455RpGsRzJk0qcRNK7sgcwqFf-
+    H8KPyQEZHp4F-YsO_knYrc2veuqIOTPwnCJ3vdZuPNlA2Sud7DS_XPF>
+X-ME-Proxy-Cause: dmFkZTEBXlncSncUw/3w6+dFQmwg3Xtl8TMzAUTp8XbueoDtyDsO6QUuyMhxpZV+/LK5tK
+    lSXR9qW5qL7Mla7vU1NNEOZXF7ScsCdzo/UWs73sB1sWbOGCXDFg3bY0NY27zPsmNcdv4x
+    C2SVVkXEWy79fL9ZgBgtH2Ddqgl7HpRt/uw+/MqeE/amD2mUAjAG3I8slZPerMhFDUesAm
+    fBIvFR8n0R3CfKRhLxOK7vWiUkaYN5EQ/WSbvQ7wGJidKX83EZYy6nmCru5NmZHXhY51zv
+    nP7uqTzrWjDDNqt+barIeR6u2iPJ8ZlpKJpxqQZd4K53ogDq2mvj6nBuxfPEBHS4QMQjFG
+    qbGBhCKYgFaBrq+FIyWQYGpsRPZaKAR3KwydJspSpx9msyDM9A8xQkPxoaAmectQIPb10U
+    XkX2Z/6YO3B3EAP/6bEeVnM/t6TDuK2r1foPTIfimebNhJItwn1PBzjrKcD8rYg5J04uMQ
+    OXYb3kRtBJaAQPwY42Lv7AEvUIXyMKch0IdbV2pfUgc0//WsqICHLzQcKW31GR8xGFu91T
+    un318t12l+WWHUs63l2IKyoBuKxN2c0H8dy/XEZiBN1+5gis6YwcuqPjn61HMMbrRehhEN
+    n16qEURBrTJg/oGFvvEg55yldxvjVUkg/onUTLinrTQDrEMdEkBPOw7rmwHw
+X-ME-Proxy: <xmx:It8Sayb2JYF99R8QF9kDm50PYrlFQNZfXeqaqCq36X5xauaFa1SOOQ>
+    <xmx:It8Sa3r2JfYlDNM-YMDJrHC1AIf9FrZ1iGrDlATZOgl31diygntaLg>
+    <xmx:It8Sa_NpV9mznzdTL1kfRdelpS9QA1e3-Y4O2SO8nvy4b7Un2G1l3w>
+    <xmx:It8Sa6rcGwguQJHcellGFs8HmmB4RogBi-MzoHGpmNFpTjQYnpdIDg>
+    <xmx:It8Sa5RFZ0fjIEDPSGTaVSRwOHw0hKJugSPHrddHkWGvArUQky4dprAp>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 1906B2C00085; Fri,  4 Dec 2026 10:41:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,126 +115,447 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|LV2PR12MB5917:EE_
-X-MS-Office365-Filtering-Correlation-Id: ab1f0b71-ddfe-4c47-0553-08df521cef9a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|11063799006|5023799004|18002099003|22082099003|56012099006|261026121527099003|261102123227099003|10067099003|261021121427099003|261028144727099003|261026140227099003|261021135927099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	PyVb/Y9N9I/oZFyZsDlYJOJC9tw3o80822f1DqNFhSFmoaa9LI5/IvdH9gCGHJu9cLGTCPvwgudGd8uP+M1QMACEY7CfQZt1ASLJAYRsKWt2JC6RpR+9e05dpTofU0gRjZ7b/iXsg2QLSL8P3PE6QMHtkL8SsRRB9GE8EE7oBek6/7JRiB4R7fbu7kM9MbyFJAP1yWDz57YPu9kO6TKNrT4ZRh0o8j+9Ww5ER1VZJ/AJL5AngsH+on6gLEYAlITSQni95nnP4yQvozD5EykgRKNZBc5hnTh2pJb2uJ2TEVyDAXrOCruIEYLrK5ZvKLa2R+UVr6DynUeOVEpVBfagAlh2TLm254VVag4SVgVsjtWhJZbRUTQbK1fUZMu/w6nOwhjRz3vk0DSMzMgGC5DmlpEnvq1EewpklPH3yj/abaqtb+IYNyhYHkuEioKds/RezjcqKIHu3h8kVovokxXjU81J90zRNmowq9Ulkxt0cPWvuag1UrpPmd4fS7SpsVASLZUi0gc0BwZ5MxH4nxxSWAq1h7/ehhZPyawLYY8Rq5x5JYwCE4I9rauRM+vcMq+0t8GjLR+cW132tFezVFoHBnbTjbZeg2D6uEinJK5wCKNJNU7m63CHRTOceRuez0hZa9jVD4ByWrlgaksYPT5WmkZK/swBy6Vd4mmVfp/X01M=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(5023799004)(18002099003)(22082099003)(56012099006)(261026121527099003)(261102123227099003)(10067099003)(261021121427099003)(261028144727099003)(261026140227099003)(261021135927099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?2utp+9PtH9qTriyhjuvmOA+Npnp8O4hq3+CawKotm34NKOblv6y1racK+Q1l?=
- =?us-ascii?Q?ZYLdewt8F6upUeGox6Zl9++c0/rAhYzgpHIbFODpN16/saB4NTvJ8K2uquQD?=
- =?us-ascii?Q?7DGWaa6Epe5XpvIg39zSRBToMuEpzTPpcIcV/IMWrpsDdJqXZBZP0QKcTxw1?=
- =?us-ascii?Q?zSJul/+80VIA+YFkMlMTev/eyqVIjZC+KmrvnFlK8wByPQTibhKz3GZHYMvz?=
- =?us-ascii?Q?5jcfKeThEQ26+L/7xQAemN70IBrVB0ZMGTDWrKdT3fbWJt7O/nD0AgXNCwlW?=
- =?us-ascii?Q?Fc0B5ZD1C3GpCiYSTSuIGoypQvSpwLgjlsN2rETW9OB5CyY/gkQo3nAr0Cj2?=
- =?us-ascii?Q?aKl0Ad2zDC09ETU+7nJPh6O83gKHrLJPFczk00K6La1ZeD0x49HwhhpKxeRO?=
- =?us-ascii?Q?gvxk9YdFMnjd5zubORxysiP2OKxFoxo/8zX5P5bS0R+JqEyhRwHoIPaaFy3r?=
- =?us-ascii?Q?iF5no850W/lkIvD6a0jUpAZdTuyEh6wgosPz0bQfkcMr9bMvepObcNNntj1i?=
- =?us-ascii?Q?iql4uxBv3ppRq2y012/IDcfyEtmehzZi+KUPRz2Cd3TIINHFeZmujzQQGNWn?=
- =?us-ascii?Q?WpVRHvAFqJqnYLUqK2MEmf89eCM2nK43tyPUoah1iTgSqLpjAV7J5A6kq0lz?=
- =?us-ascii?Q?RR3Qp4Zw5n4E406LaQa3JOGLUT4UZ3ElxwB0tvwOYT7TqlmBfMCEJphfUC94?=
- =?us-ascii?Q?NTbCQM/wv+QjH41pGswRzPeSrukuFCENQ+icsgxdshqGpIIhB9/F8Kvsu7gJ?=
- =?us-ascii?Q?joKAOnUCxtEhybc7s4ZLO2XJjss8XDUc8mycf3XuSoEcWy4eOUKDdfZ8hxpX?=
- =?us-ascii?Q?3D/Ia3eOGP6xGKdGiFLxNmkX1orvbSVR1xLtLdzb1hdSuojgFvL0P1voZIw/?=
- =?us-ascii?Q?wKfuWSC4Ia9bqWZ1s7sGkjeqnlp+iTXx6T5NLfXOYhdckvh4TvhmxCyPais/?=
- =?us-ascii?Q?InDSH2kFal2teIUyHe38fnajVzfSOJcW8P01GWI3QY/BocJPy4ge45CHNzv5?=
- =?us-ascii?Q?z7cD228U1KS+9z0uXycd6AVmX9sjOCbpvs5ymbv3Q3GevNBDNta2umT8vun+?=
- =?us-ascii?Q?dyuD48cbGAjOi9KLHFaHdW48pKHD2h4qShwnw5iV2n2xl1g+Y7O9nRdmCFhu?=
- =?us-ascii?Q?htRotPH7lQOIr4O+uWCrKN2N9W8UX8t/xey5dRZQ+g+MhRNbebUqtH18MK2m?=
- =?us-ascii?Q?5LSN1gsmi4dVE1X0AEuIMk2r47VNBrhXRuZX6KZ1pYsSr4ZDYNn1Hv69G0Qp?=
- =?us-ascii?Q?rT5RNkMDlS0J9B0c1XFgkqLkVKI1IwojRB0ATu0qc8b2n8Vec9KA6EWfJP+U?=
- =?us-ascii?Q?h3dFBLCm+J5ylxkcbeT9e2RyxLKKxQX4vzul1oAIDYUcJtDfbkLrxfyJydYH?=
- =?us-ascii?Q?qx+e0n7F2n/ALEQe3t68LNUwKCrC13UqW0CrLDdpRUqqqXLLijVMSL1SqOIt?=
- =?us-ascii?Q?R10pFbNoG4JJmngrd/L08D9cKkxV9vJ+ySuGx7wKqjysJL3sKU1AGgKDSxkX?=
- =?us-ascii?Q?r9bWti4lBszEbIKHlKJ8PC2iDSR86lCm6jIjihRxMlYFAHnLqUPjAlgv1djC?=
- =?us-ascii?Q?daZsez2W/urmYAEKDq+b5B2cpIudidI2t0NBT9x24fdfsUIr38iZLDjzv+IY?=
- =?us-ascii?Q?8J0sd6EGwrfYHN91t5HQwu+mD+GueU81YiEd77tAEPscOQSH9JPh+0cS9s8R?=
- =?us-ascii?Q?g+RH7r/+CfFfjkkyfHYZx9NhnGybrZq4c7tC2bEoBHymJTywdKyeKlPAsaId?=
- =?us-ascii?Q?me9XCvAa4g=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ab1f0b71-ddfe-4c47-0553-08df521cef9a
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:40:34.5964
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7X96HDmw920lWDkVnggziQqnL001qEmZhD/9XJ1ei/WF/GTuvLJkunNV4PnY2r6zqGTN5FdeKij50eNcs7u/Ag==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5917
+X-ThreadId: AXbU8V2B7AcF
+Date: Fri, 04 Dec 2026 10:41:01 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Rong Zhang" <i@rong.moe>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ linux-kernel@vger.kernel.org
+Message-Id: <c7cf1c6f-bf62-45f3-806b-6f4cb6cd6a35@app.fastmail.com>
+In-Reply-To: <cf568550a9d43376c3a004d4c55aaeabff6b4639.camel@rong.moe>
+References: <mpearson-lenovo@squebb.ca>
+ <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+ <20261204022032.3074618-7-mpearson-lenovo@squebb.ca>
+ <cf568550a9d43376c3a004d4c55aaeabff6b4639.camel@rong.moe>
+Subject: Re: [PATCH 06/13] platform/x86: lenovo: tlmi: Add BIOS attributes sysfs
+ entries
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Steven,
 
-On Fri, Dec 04, 2026 at 09:35:07AM -0500, Steven Rostedt wrote:
-> From: Steven Rostedt (LLM) <rostedt@goodmis.org>
-> 
-> While working on my scheduler governors using Claude, it discovered a bug
-> with the sched_ext reweight_task_scx() function. It wrote up the change
-> log and created a patch. The change log is below which is mostly from
-> Claude, but I did tweak it a little.
-> 
-> set_load_weight() hands a changed weight to the class's ->reweight_task
-> and only writes p->se.load itself when the class has no such hook:
-> 
-> 	if (update_load && p->sched_class->reweight_task)
-> 		p->sched_class->reweight_task(task_rq(p), p, &lw);
-> 	else
-> 		p->se.load = lw;
-> 
-> reweight_task_fair() updates se.load as part of reweighting, but
-> reweight_task_scx() only updates p->scx.weight. So a task whose nice
-> value changes while it is in the ext class keeps the fair load weight it
-> had before, and nothing refreshes it when the task goes back to fair:
-> neither switched_from_scx() nor scx_disable_task() does, and fair never
-> recomputes a task's weight when it switches in. Forks copy the stale
-> se.load too.
 
-We already discussed this with Zicheng and Peter [1]. The approach we
-settled on was to rebuild the load weight in switching_to_fair(), so
-fair prepares its own state before enqueue, rather than having sched_ext
-maintain fair's inactive state.
+On Fri, Dec 4, 2026, at 8:44 AM, Rong Zhang wrote:
+> Hi Mark,
+>
+> On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+>> Implement the sysfs entries for the attribute settings, along with the
+>> ability to modify and query them.
+>> 
+>> Implement the save_settings and pending_reboot sysfs entries.
+>> 
+>> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+>> ---
+>>  drivers/platform/x86/lenovo/think-lmi.h   |   1 +
+>>  drivers/platform/x86/lenovo/tlmi-attr.c   |   4 +-
+>>  drivers/platform/x86/lenovo/tlmi-config.c | 362 ++++++++++++++++++++++
+>>  3 files changed, 366 insertions(+), 1 deletion(-)
+>> 
+>> diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
+>> index 82f3644b9089..07a235b3a886 100644
+>> --- a/drivers/platform/x86/lenovo/think-lmi.h
+>> +++ b/drivers/platform/x86/lenovo/think-lmi.h
+>> @@ -148,5 +148,6 @@ struct think_lmi {
+>>  /* Used by tlmi to sync the different sub-drivers */
+>>  struct component_match;
+>>  void tlmi_attr_match_add(struct device *master, struct component_match **matchptr);
+>> +void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
+>>  
+>>  #endif /* !_THINK_LMI_H_ */
+>> diff --git a/drivers/platform/x86/lenovo/tlmi-attr.c b/drivers/platform/x86/lenovo/tlmi-attr.c
+>> index 04c2ecf5053b..8818010a45cd 100644
+>> --- a/drivers/platform/x86/lenovo/tlmi-attr.c
+>> +++ b/drivers/platform/x86/lenovo/tlmi-attr.c
+>> @@ -21,7 +21,7 @@
+>>  #include <linux/wmi.h>
+>>  #include "think-lmi.h"
+>>  
+>> -static void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
+>> +void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
+>
+> This was introduced by the previous patch. Please avoid unnecessary back-
+> and-forth changes.
+>
+Sure. The change is just because in this patch tlmi-config needs to use that function - hence the change, but not a problem
 
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
-> @@ -5019,6 +5019,15 @@ static void reweight_task_scx(struct rq *rq, struct task_struct *p,
->  
->  	lockdep_assert_rq_held(task_rq(p));
->  
-> +	/*
-> +	 * set_load_weight() leaves se.load to the class when it has
-> +	 * ->reweight_task. Keep it current: it is the weight the task takes
-> +	 * back to the fair class. This must come before the early returns
-> +	 * below, as a task switching from SCX to fair through
-> +	 * sched_setscheduler() is reweighted here after scx_disable_task().
-> +	 */
-> +	p->se.load = *lw;
-> +
+>>  {
+>>  	if (setting) {
+>>  		list_del(&setting->node);
+>> @@ -33,6 +33,7 @@ static void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
+>>  		kfree(setting);
+>>  	}
+>>  }
+>> +EXPORT_SYMBOL_NS_GPL(tlmi_attr_release_setting, "TLMI-ATTR");
+>>  
+>>  #define ATTRDATA_ENTRIES 8 /*number of entries returned from BIOS */
+>>  
+>> @@ -157,6 +158,7 @@ static void tlmi_attr_component_unbind(struct device *attr_dev, struct device *c
+>>  	struct tlmi_attr_setting *attr, *na;
+>>  	struct think_lmi *td = d;
+>>  
+>> +	/* This should not be needed - but make sure settings list is clear */
+>>  	list_for_each_entry_safe(attr, na, &td->settings, node)
+>>  		tlmi_attr_release_setting(attr);
+>>  }
+>> diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/platform/x86/lenovo/tlmi-config.c
+>> index 9f57b0ba8dc5..ef5efae2e395 100644
+>> --- a/drivers/platform/x86/lenovo/tlmi-config.c
+>> +++ b/drivers/platform/x86/lenovo/tlmi-config.c
+>> @@ -18,6 +18,7 @@
+>>  #include <linux/mutex.h>
+>>  #include <linux/mutex_types.h>
+>>  #include <linux/stddef.h>
+>> +#include <linux/string_helpers.h>
+>>  #include <linux/types.h>
+>>  #include <linux/wmi.h>
+>>  #include "think-lmi.h"
+>> @@ -28,6 +29,359 @@
+>>  #define SET_ID          1
+>>  #define SAVE_ID         2
+>>  
+>> +static DEFINE_MUTEX(tlmi_config_lock);
+>> +
+>> +/* ---- Helper functions---- */
+>> +
+>> +static ssize_t tlmi_populate_string_buffer(char *buffer, size_t buffer_len, const char *str)
+>> +{
+>> +	struct wmi_string *wmistr = (struct wmi_string *)buffer;
+>> +	u16 len;
+>> +	int ret;
+>> +
+>> +	if (!str || !buffer)
+>> +		return -EINVAL;
+>> +
+>> +	ret = wmi_string_from_utf8s((struct wmi_string *)buffer, buffer_len, str, strlen(str));
+>
+> Use wmistr you introduced above.
+>
+> Passing buffer_len is incorrect, see also
+> drivers/platform/wmi/tests/string_kunit.c for examples.
+>
+This function gave me so many headaches. Thanks for the pointers.
 
-There is also the associated PELT state to consider here,
-se->avg.load_avg depends on the load weight, so updating se.load alone
-can leave them inconsistent when the task returns to fair.
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	len = le16_to_cpu(wmistr->length);
+>> +	wmistr->length = cpu_to_le16(len - 2); /* Remove the extra null added */
+>> +	return len; /* minus extra null and + the length field */
+>> +}
+>> +
+>> +/* Send request to BIOS and scan return buffer for error codes */
+>> +static int tlmi_request(struct wmi_device *wdev, u8 instance, u32 method_id,
+>> +			struct wmi_buffer *wmibuf)
+>> +{
+>> +	struct wmi_buffer wmibuf_return = {0, NULL};
+>
+> = {};
 
-Zicheng's v4 series [2] addressed both pieces: rebuilding the weight
-in switching_to_fair() and recalculating load_avg before attaching the
-entity back to fair.
+ack
 
-Peter, Zicheng, do you remember why that series did not land upstream?
-Was there any open issue to address, or did the series simply fall
-through the cracks?
+>
+>> +	char errstr[32];
+>> +	int ret;
+>> +
+>> +	ret = wmidev_invoke_method(wdev, instance, method_id, wmibuf, &wmibuf_return,
+>> +				   sizeof(struct wmi_string));
+>> +	if (!ret && wmibuf_return.data) {
+>> +		/* extract error string */
+>> +		if (wmibuf_return.length < 2 || wmibuf_return.length > sizeof(errstr) * 2)
+>
+> The buffer's length contains the wmi_string's length field, why not
+> subtract it? And you didn't check the wmi_string's validity.
+>
+Not following this one I'm afraid - but I assume it's the same as what sashiko has highlighted? Let me know if you mean something different to sashiko.
 
-Could we revisit that approach before adding the fair-state update
-to reweight_task_scx()?
+>> +			ret = -EINVAL;
+>> +		else
+>> +			ret = wmi_string_to_utf8s((struct wmi_string *)wmibuf_return.data, errstr,
+>> +						  sizeof(errstr));
+>> +		kfree(wmibuf_return.data);
+>
+> Why not:
+>
+> 	if (...)
+> 		return -EINVAL;
+>
+> 	struct wmi_string *wmistr __free(kfree) = wmibuf_return.data;
+>
+> 	ret = wmi_string_to_utf8s();
+>
+Ack - that does look better
 
-[1] https://lore.kernel.org/r/20260527112624.GT3126523@noisy.programming.kicks-ass.net
-[2] https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com
-[3] https://lore.kernel.org/r/ajvGJ4Uui745fbBA@gpd4
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		if (!strcmp("Success", errstr))
+>> +			return 0;
+>> +		else if (!strcmp("Not Supported", errstr))
+>> +			return -EOPNOTSUPP;
+>> +		else if (!strcmp("Invalid Parameter", errstr))
+>> +			return -EINVAL;
+>> +		else if (!strcmp("Access Denied", errstr))
+>> +			return -EACCES;
+>> +		else if (!strcmp("System Busy", errstr))
+>> +			return -EBUSY;
+>> +		else if (!strcmp("System Locked", errstr))
+>> +			return -EACCES;
+>> +		dev_warn(&wdev->dev, "Unknown error condition %s\n", errstr);
+>> +		return -EIO;
+>
+> -EPROTO?
+>
+Ack - that's nicer
 
-Thanks,
--Andrea
+>> +	}
+>> +	return ret;
+>> +}
+>> +
+>> +static ssize_t common_type_show(char *possible_values, char *buf)
+>> +{
+>> +	if (possible_values) {
+>> +		/* Figure out what setting type is as BIOS does not return this */
+>> +		if (strchr(possible_values, ';'))
+>> +			return sysfs_emit(buf, "enumeration\n");
+>> +	}
+>> +	/* Anything else is going to be a string */
+>> +	return sysfs_emit(buf, "string\n");
+>> +}
+>> +
+>> +static ssize_t common_current_value_store(char *name, const char *buf, int wmi_id,
+>
+> `name' should be const char * if you are not intended to manipulate it.
+>
+>> +					  struct think_lmi *td)
+>> +{
+>> +	char *new_setting __free(kfree) = NULL;
+>> +	char *wmidata __free(kfree) = NULL;
+>
+> Move them to where the resources are allocated.
+>
+>> +	size_t namelen, valuelen;
+>> +	struct wmi_buffer wmibuf;
+>> +	char *start;
+>> +	int ix = 0;
+>> +
+>> +	/* If a save has been done then a reboot is needed */
+>> +	if (td->reboot_required)
+>> +		return -EPERM;
+>> +
+>> +	/* Strip out CR if one is present */
+>
+> \n is LF.
+>
+>> +	new_setting = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
+>> +	if (!new_setting)
+>> +		return -ENOMEM;
+>
+> I am not in favor of the idea of abusing kstrdup_and_replace(), because:
+>
+> - Only the trailing LF should be stripped
+> - You don't take the advantage of the sysfs buffer size
+>
+> I'd suggest:
+>
+> 	if (size && buf[size - 1] == '\n')
+> 		size -= 1;
+> 	if (!size)
+> 		return -EINVAL;
+>
+> 	char *new_setting __free(kfree) = kmemdup_nul(buf, size, GFP_KERNEL);
+>
+> If LF in between is not allowed, please return -EINVAL instead of
+> silently clipping the string.
+>
+
+Funnily enough this bit is borrowed directly from think-lmi. It's probably not needed here as the FW teams are giving much cleaner strings now...but seemed sensible to keep it just in case.
+
+Personally I prefer the original but I don't feel strongly about it.
+
+>> +
+>> +	/* Calculate and alloc buffer for command string */
+>> +	namelen = struct_size_t(struct wmi_string, chars, strlen(name) + 1);
+>> +	valuelen = struct_size_t(struct wmi_string, chars, strlen(new_setting) + 1);
+>> +	wmibuf.length = namelen + valuelen;
+>> +	wmidata = kzalloc(wmibuf.length, GFP_KERNEL);
+>> +	wmibuf.data = wmidata;
+>> +	if (!wmibuf.data)
+>> +		return -ENOMEM;
+>> +
+>> +	/* build argument buffer from inputs */
+>> +	start = wmibuf.data;
+>> +	ix = tlmi_populate_string_buffer(start, namelen, name);
+>> +	if (ix < 0)
+>> +		return ix;
+>> +
+>> +	start += ix;
+>> +	ix = tlmi_populate_string_buffer(start, valuelen, new_setting);
+>> +	if (ix < 0)
+>> +		return ix;
+>> +
+>> +	return tlmi_request(td->config_wdev, 0, wmi_id, &wmibuf);
+>> +}
+>> +
+>> +/* ---- Attribute sysfs ---- */
+>> +static inline struct tlmi_attr_setting *to_tlmi_attr_setting(struct kobject *kobj)
+>> +{
+>> +	return container_of(kobj, struct tlmi_attr_setting, kobj);
+>> +}
+>> +
+>> +static ssize_t display_name_show(struct kobject *kobj, struct kobj_attribute *attr,
+>> +				 char *buf)
+>> +{
+>> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> +
+>> +	return sysfs_emit(buf, "%s\n", setting->display_name);
+>> +}
+>> +
+>> +static ssize_t current_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+>> +{
+>> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> +
+>> +	guard(mutex)(&tlmi_config_lock);
+>> +
+>> +	if (!setting->current_value)
+>> +		return sysfs_emit(buf, "unknown\n");
+>> +	return sysfs_emit(buf, "%s\n", setting->current_value);
+>> +}
+>> +
+>> +static ssize_t possible_values_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+>> +{
+>> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> +
+>> +	return sysfs_emit(buf, "%s\n", setting->possible_values);
+>> +}
+>> +
+>> +static ssize_t type_show(struct kobject *kobj, struct kobj_attribute *attr,
+>> +			 char *buf)
+>> +{
+>> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> +
+>> +	return common_type_show(setting->possible_values, buf);
+>> +}
+>> +
+>> +static ssize_t current_value_store(struct kobject *kobj,
+>> +				   struct kobj_attribute *attr,
+>> +				   const char *buf, size_t count)
+>> +{
+>> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> +	struct think_lmi *td = dev_get_drvdata(&setting->wdev->dev);
+>> +	int ret;
+>> +
+>> +	guard(mutex)(&tlmi_config_lock);
+>> +
+>> +	ret = common_current_value_store(setting->name, buf, SET_ID, td);
+>> +	if (!ret) {
+>> +		char *s;
+>> +
+>> +		td->save_required = true;
+>> +		/* Update setting so read back shows correctly */
+>> +		s = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
+>
+> ??? Please don't repeat the same operation twice.
+
+Yep - fair.
+>
+>> +		kfree(setting->current_value);
+>> +		/* if kstrdup fails, we'll handle it in the show */
+>> +		setting->current_value = s;
+>> +		return count;
+>> +	}
+>> +	return ret;
+>> +}
+>> +
+>> +static struct kobj_attribute attr_display_name = __ATTR_RO(display_name);
+>> +
+>> +static struct kobj_attribute attr_possible_values = __ATTR_RO(possible_values);
+>> +
+>> +static struct kobj_attribute attr_current_val = __ATTR_RW_MODE(current_value, 0600);
+>> +
+>> +static struct kobj_attribute attr_type = __ATTR_RO(type);
+>> +
+>> +static struct attribute *tlmi_attrs[] = {
+>> +	&attr_display_name.attr,
+>> +	&attr_current_val.attr,
+>> +	&attr_possible_values.attr,
+>> +	&attr_type.attr,
+>> +	NULL
+>> +};
+>> +
+>> +static const struct attribute_group tlmi_attr_group = {
+>> +	.attrs = tlmi_attrs,
+>> +};
+>> +__ATTRIBUTE_GROUPS(tlmi_attr);
+>> +
+>> +static void tlmi_attr_setting_release(struct kobject *kobj)
+>> +{
+>> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+>> +
+>> +	tlmi_attr_release_setting(setting);
+>> +}
+>> +
+>> +static const struct kobj_type tlmi_attr_setting_ktype = {
+>> +	.release        = &tlmi_attr_setting_release,
+>> +	.sysfs_ops	= &kobj_sysfs_ops,
+>> +	.default_groups = tlmi_attr_groups,
+>> +};
+>> +
+>> +/* ---- sysfs entries --------------------------------------------------------- */
+>> +static ssize_t pending_reboot_show(struct kobject *kobj, struct kobj_attribute *attr,
+>> +				   char *buf)
+>> +{
+>> +	struct think_lmi *td = dev_get_drvdata(kobj_to_dev(kobj->parent));
+>> +
+>
+> Why doesn't this need guard(mutex)(&tlmi_config_lock)?
+
+It probably should
+>
+>> +	return sysfs_emit(buf, "%d\n", td->pending_changes);
+>> +}
+>> +
+>> +static struct kobj_attribute pending_reboot = __ATTR_RO(pending_reboot);
+>> +
+>> +static ssize_t save_settings_show(struct kobject *kobj, struct kobj_attribute *attr,
+>> +				  char *buf)
+>> +{
+>> +	struct think_lmi *td = dev_get_drvdata(kobj_to_dev(kobj->parent));
+>> +
+>
+> Ditto?
+
+ack
+
+>
+>> +	return sysfs_emit(buf, "%d\n", td->save_required);
+>> +}
+>> +
+>> +static ssize_t save_settings_store(struct kobject *kobj, struct kobj_attribute *attr,
+>> +				   const char *buf, size_t count)
+>> +{
+>> +	struct think_lmi *td = dev_get_drvdata(kobj_to_dev(kobj->parent));
+>> +	char *wmidata __free(kfree) = NULL;
+>> +	struct wmi_buffer wmibuf;
+>> +	int ret = 0;
+>> +
+>> +	/* save command triggered by writing 'save' */
+>> +	if (!sysfs_streq(buf, "save"))
+>> +		return -EINVAL;
+>> +
+>> +	/* Use lock in case multiple WMI operations needed */
+>> +	guard(mutex)(&tlmi_config_lock);
+>> +
+>> +	/* Check there is actually something to save */
+>> +	if (!td->save_required)
+>> +		return -ENOENT;
+>
+> Returning -ENOENT on a file could be confusing IMO.
+>
+> Though thinklmi is already doing so, sigh...
+>
+Yeah. I'm happy to change it to something else. Will look into that for v2.
+Two wrongs don't make a right etc.
+
+Mark
