@@ -1,88 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384517;
-	b=eFtjkLJp3yEN1B3tj2SgojZufGFKpwEPo6B+b/gzfjdsb4KeJLRyQv1BMwXXhFbihAWX
-	 onaj1dAoJsCmVybxVa2o1NmPFa0eDVNUHlQzTcBNLlkOaTgb8K+h8WO/Z7muTybhcCjr5
-	 zzpyQCHYbS112j2uRRs6B9hum9hsqqOR2fPtY35c5iDv0EfC1Z5Jz+ooQmqSeW2UyLf/L
-	 KYeAREimil4Pd2EGBm07vV7oT7ygJkG1IuyKegwPZYBWUK0uf8vyknWXGlTxp9Oc131+D
-	 zF5PW8+2ASIWoVRKC6beEMQKYnU6AVEPSQqFsqmQRUWmk4PNJ2VMN1jDO3/cZC+5JQg==
+	t=1796384519;
+	b=rE03Do/XAiubDnh93NfI/Dustjne4zSgeOYuABRWPCxa7Jcj1oJm1jtyLL/T+9O9Qn6g
+	 DqkHVvtge4pFFnUpalZSQV98RM8qHTK84MJmRBqT96bt8RpkJQMuPG1IkXZAFcFammsoE
+	 HsSjJL/RkaO/wKaN+O1M9u6A4Zvk2TUBGLr5ZvrceVJT+GGd0wfcmlt/Zid8wmtmaMJAe
+	 CHaUKl+whNfM+zY54mBEALfUv+E5xny1eY+3ikuC5pz7K3QlVZSo1sXnInrBwy6htgcHa
+	 SSWhKEqPRbOLPrZFa9NFwefYw7sL89FogJ6qjyGBFc8X3kQid6lbfpgVV91EfP4DM5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384517;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
-	b=F48KPS/nUboEIm6Ria3xJE0Wa1OrQq6jr6YFcUMZk6jewBvo5BbyHjXn30PXpzS2ICou
-	 LkFLWTSenar+HwGpoaPijnKivtiz5NTWQRXZgCMKlomW8YnisJ0xYvK/2yvbGO7tCpMOU
-	 Bg1StpCtcOnTbXK6tjFwm9KFGC2Ke5f6fvPqr7LgHHRMSJ9M1TDRwIgsmeKKNhtw4van6
-	 NL0TiFCOIyewf8bKejnKx0SqNW9VY4CuxY6nBCY00OD+QcEwserGlYlRCQVULjUSmy9tZ
-	 ySTh6ey1RIMGgnG+P1yu5HqglWAR0SQsq/9/TXMNd4vwrvDo1qd5VkpmjKNJ7/Bb8rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
+	b=UmKFBCsQSUBCPBMAQp45iM+oYJ0UKEQ9PtZFt4fH9pDlkCuvBHsguriIBt8xUeYMtXqh
+	 Fdf2njnIqUSIj/TUapdSJyrBCiuyn+LEVnAEAJ3n8QRNATvut4Sdp9flNrpHRYMCfhRRi
+	 vxq2cHAJr1BD4Quh5D2FdI0F6L87iVwoihOtsReJiuUGu+O1ankMqxjSlL73g2v50D4Y/
+	 ZCT58a5rydirA+IQIsyI3Se0PHs3qzCaGuR+k8/a8wXSmVnNmfCb1aei7jcLGExRnAtGZ
+	 YSPdyCBPTQVJaaDvbbEpAEmnR/9ThlM4qpEsvmHkN/tvCoupWAy5//E6L7djEpnIixQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=CR7Kllfl;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+jXWcera;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNhFVOkJ;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3AF606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA3AF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4793B606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4793B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=CR7Kllfl;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+jXWcera
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796384513; x=1796989313;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
-	b=CR7KllflhqvX/+qYVGtrol/cx6Ka2xUlXeMH2O8/QB2ZfPnbbhQB+5lyvh7aOixPC2gi2ZJJ0bYm4
-	 nIJX9GaX/BgkHieoDCvNeU4SEPnh6mYGka81j0k+gS9WNcvZpSodz/g5HiCE9Uh0BCDY18h0AxgKTv
-	 uUcxmydUQhzT3fLaOwCOGYAMF9D/IVH4nfTPZRu1DyUSogI6/g9ehbOzXM5jTGsPyJpF8YjLvgA7FT
-	 nmdDBFaBulYnRPoMyOvOCCMuozd1r6AMqlVnY87n9nYgvUfiVPTwGxwWkgx+ok6beKobNO28tcMO3D
-	 R86x3Dw76ZRgZx4Sq2FidJs0CN9RbFQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796384513; x=1796989313;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=4KL74VQZIxdN0Cb5H8PBY20zyUb9SYC0i3PPEg0WSZM=;
-	b=+jXWceraZAEicPoY8xHrJd54JdDSxgP7fxkBC0WdjJRsiAsEnRLEHibZ4UDoTzEk/2dYYRIGk4C6r
-	 BjtQKUxDg==
-X-HalOne-ID: af3776b6-efd7-11f1-9281-816d8bbe17ea
-Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
-	by mailrelay6.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id af3776b6-efd7-11f1-9281-816d8bbe17ea;
-	Fri, 04 Dec 2026 11:41:52 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Jens Axboe <axboe@kernel.dk>,
-	Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH v3 0/3] rust: block: add rbrd, a RAM backed block driver
-Date: Fri,  4 Dec 2026 12:41:44 +0100
-Message-ID: <20261204114147.243508-1-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNhFVOkJ
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso1934299eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:41:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796384518; x=1796989318; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
+        b=VNhFVOkJHbdIG8F7JqV0udSgUPQyLk8LiFWM4kZzPBelj7h3e/lHRdHPosgxNXPwQ5
+         Q7ZZ23r5g3+BQtvob7Xr62qvZxYjuACZJYZF5wge5RtwYYjkmB3Y9fbAsOXxSeN9I7o3
+         lBfU2msJMgnqYMA3LL5p+PzLcM/HqlhhgJA99lUXGfu6ovAwJ6ldpCS/vAb13p6gqNuo
+         XbAXA6AJ99C5vwhgkQIbk8FxbUESt6OwBDBMmnmnMi0FwKGHXlsDbBlCeO1f0reBzt5u
+         Ne5on7otcrI3hdLA1ih48ZlEqGYbrqckP18fzJuejqk5iRSMX7+slUArdUyE0KzIEeEV
+         Bv8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796384518; x=1796989318;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZWS/URKDi3CxzRzIYD07XFQfgBg5+XqqUC8GcndTTOo=;
+        b=O0V5FcpZIsGmuU80WvjY1viqUoXXH+36QyP3dg2Nq6/9CDyLXhL2/YQQCZ/uvfvoJM
+         A1nldTYWtq5ZNx00cWJNgqJU9O5AYj0JVBoKh/qQJYtiCeZJcREiouvkCIts8PmlrPuq
+         668yO5kmXa3w1VqI54OBpPqQR6JQbB0/Y03NvMvVnx/cjS3ygJZwEsIcLfX5WU0M81xh
+         TDM5kCmRx0/6Y13DY1AUCFEBkYuLoG/17yxQvnrM1veJrXDiOG+n7ruIoEHme9HXM7bV
+         /TSSygGwP3WXl2MBOEmI2Wp9ivd05g4kPYFdrDZd8yIH4imheTy7nJXaU8pCfbfPZE6T
+         StVA==
+X-Gm-Message-State: APuU4Z/zPREV31fve15JOKEt8RGbjFUrURP03XIQtDEtgR4pDeclHQ9E
+	2a7JeRO/rDCT523NHQRkwgRWFttyAURDZVhk3UPQnwem4zIejsntnlY/
+X-Gm-Gg: AZFdTZczOWW5YeIydR891XrTAFA2d93YZTDSmI9tC+DjEoX9GBQ600IZ2coA7K8Ks2p
+	ncHbY5g73xwobsHcCEcVjJeysay5fePrpVTVwGkPqOTEWjX6r2ac14GL3R4goc4/nxg9+9zm7Zp
+	ZgqQmqAgFDF/NM0ykEgIXyPgk/QpR9bvpcICo7ShI1qkpng/4Qw/87mMmmxFDcl7XJWiuZixqd/
+	Fi5d628bJhJzHYRZuSmj3G7KoIKUodCXnJNtNu14Y8ucIANqDz7gvLUeUyzAjyMT4k1c5x3bb+2
+	iqXRTKVu81M/aPB2AYjeKfeVL/VsbL3/8HipAOR3b5Xgpq+oAFmyomWXXYA/44lO1WLWQv5taIn
+	KXMQtofuoHGlcVCQ6FwWLJ/9sjGCmhNa2qxu7lrDXDT7ozIkohjV3TUBbo+ZTfbECHN7/wjrurb
+	bJ8KCta68VKvvqGMNb1+pKcyFFJb8fH+JnK4a1+nnOiMI2wr3f/EpStWw2hhlBuoFQ3T2JvIzCG
+	JdZjuoEiyO3Yp7oHzqTiAYZsYFu4R26upNTI3tJZmDdcwlChNFPkZg5dtkcgM8OlG31qC8pUg6j
+	/N6gl4jxGoe+UHaFSBStV5yG5OijcqYNUJotqHoARiNDkHiSLK9h
+X-Received: by 2002:a05:693c:63cf:b0:387:4332:d3d1 with SMTP id 5a478bee46e88-387521a1addmr1783881eec.41.1796384518147;
+        Fri, 04 Dec 2026 03:41:58 -0800 (PST)
+Received: from localhost.localdomain ([103.149.158.169])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm8143692eec.4.2026.12.04.03.41.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:41:57 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH] sound: Add a generic result header
+Date: Fri,  4 Dec 2026 11:41:22 +0000
+Message-ID: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,114 +96,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds rbrd, a RAM backed block driver written in Rust that
-works like brd, together with the Rust abstractions it needs:
+Add include/sound/snd_result.h to provide a common result
+structure for sound APIs.
 
-1) a `Guarded` page kind: a reference counted page whose data is only
-   accessed under a bit spinlock in `page->private`. A guard gives
-   access to the page data as a byte slice while the lock is held, and
-   `try_get_raw()` takes a speculative reference for lock-free lookups;
-2) a `discard_granularity` option for `GenDiskBuilder`;
-3) the driver itself, configured through configfs like rnull. Its pages
-   are kept in a flat array of atomic page pointers, so finding, adding
-   or removing a page takes no lock.
+Some sound APIs return unsigned int values but also use
+negative error codes to report failures. Since the return
+type is unsigned int, negative error codes are converted
+to unsigned values. This makes it hard to tell whether
+the returned value is an error or a valid result.
 
-Unlike brd, rbrd never lets a read and a write copy the same page at
-the same time: each copy holds the page's bit spinlock. brd allows
-this race, so a read that overlaps a write can return a torn mix of
-old and new data. In Rust the race would also be undefined behaviour.
+For example, returning -1 from an unsigned int function
+produces 0xffffffff, which could also be a valid value
+returned by the function. This makes it difficult to
+handle errors when the full range of unsigned values
+can be used.
 
-This guarantee costs very little now. Under parallel load rbrd matches
-brd: with 16 or more threads, writes run at 98-100% of brd's rate, and
-64k I/O runs at 99-103% (O_DIRECT, 1 GiB device, 24 vCPU KVM guest on
-a Xeon host pinned to one NUMA node, both drivers on the same kernel,
-median of 3 boots, kIOPS):
+The new result structure uses a type field to identify
+what kind of value is stored. It supports error codes,
+signed integers, unsigned integers and pointers. Helper
+functions are provided to create each type of result.
 
-  test                   brd    rbrd   rbrd/brd
-  write 4k, 16 threads  5572    5468     98%
-  write 4k, 48 threads  5444    5333     98%
-  randwrite 4k, 24 thr  5797    5789    100%
-  randwrite 4k, 48 thr  5727    5735    100%
-  read 64k, 24 threads   264     270    102%
-  read 64k, 48 threads   262     266    102%
-  write 64k, 24 threads  258     259    101%
-  randwrite 64k, 24 thr  263     270    103%
+This allows sound APIs to return errors and different
+kinds of values without using special values to indicate
+errors.
 
-rbrd was stress tested with data verification on 4k and 512-byte
-block devices while a third device was created, used and removed in a
-loop, on a normal kernel and on a KASAN, lockdep and kmemleak build:
-no errors, no leaks and a clean dmesg. The Rust doctests, including
-the new `alloc_guarded()` example, pass.
+More result types and their corresponding helper
+functions can be added later as needed by other
+sound APIs.
 
-Changes since v2:
-- The module is built from rbrd.o, so that its name is rbrd, as in
-  module!. v2 built rbrd_mod.o: when built in, modules.builtin listed
-  rbrd_mod.ko while the modinfo strings were prefixed with "rbrd.", so
-  modinfo could not show the module's information under either name. The
-  Makefile also gets its SPDX line.
-- New patch 2 adds GenDiskBuilder::discard_granularity(), and rbrd sets
-  the granularity to PAGE_SIZE, like brd. It defaulted to the physical
-  block size, so a device with 512-byte blocks advertised a 512-byte
-  granularity although rbrd only frees whole pages, and the block layer
-  split discards larger than the maximum discard size at 512-byte
-  boundaries, leaving the page across the split allocated.
-- lookup_page() retries, like brd_lookup_page(), when try_get_raw()
-  finds the page's reference count at zero. A discard has emptied the
-  slot by then, but a writer may have refilled it, and returning None
-  reported that slot as empty: reads returned zeroes, and writes made a
-  needless GFP_NOWAIT allocation, which could fail the write.
-- The size is a usize rather than a u64: core formats a u64 by dividing
-  it, which 32-bit kernels do not provide (on 32-bit ARM,
-  __aeabi_uldivmod is a stub that BUG()s), so reading back a size of
-  1000 MiB or more oopsed, with the device's configuration mutex held.
-  The number of pages of a device has to fit in a usize anyway.
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+ include/sound/snd_result.h | 61 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 include/sound/snd_result.h
 
-Changes since v1:
-- Rebased onto rnull-v7.4-rc2, which provides bio segment iteration
-  and request accessors, so the v1 patch adding them is dropped.
-- The per-page locking of v1 is replaced by a new `Guarded` page kind:
-  a reference counted page whose data is only accessed under a bit
-  spinlock in `page->private`. A `Page<Guarded>` only dereferences to
-  `Page<Base>`, so safe code cannot reach its data in other ways, such
-  as `with_page_as_sysmem_local()` or mapping it with
-  `vm_insert_page()`, and `lock_data()` is safe. The lock guard
-  exposes the page data as `&[u8]` / `&mut [u8]`.
-- rbrd copies with the `Segment` read/write API, reads unwritten
-  sectors from a zeroed page and allocates zeroed pages with
-  `Page::alloc_guarded()`.
-
-The series is based on rnull-v7.4-rc2 from
-https://github.com/metaspace/linux. The patches were written with the
-Claude Code AI coding assistant, which also did the testing.
-
-Igor Belousov (2):
-  rust: page: add guarded pages
-  block: rust: add `discard_granularity` option to `GenDiskBuilder`
-
-Vitaly Wool (2):
-  rust: block: add rbrd, a RAM backed block driver
-
- MAINTAINERS                      |   1 +
- drivers/block/Kconfig            |   1 +
- drivers/block/Makefile           |   1 +
- drivers/block/rbrd/Kconfig       |  17 ++
- drivers/block/rbrd/Makefile      |   3 +
- drivers/block/rbrd/configfs.rs   | 195 +++++++++++++
- drivers/block/rbrd/rbrd.rs       | 483 +++++++++++++++++++++++++++++++
- rust/helpers/bit_spinlock.c      |  13 +
- rust/helpers/helpers.c           |   1 +
- rust/helpers/page.c              |   5 +
- rust/kernel/block/mq/gen_disk.rs |  13 +
- rust/kernel/page.rs              | 235 +++++++++++++++
- 12 files changed, 968 insertions(+)
- create mode 100644 drivers/block/rbrd/Kconfig
- create mode 100644 drivers/block/rbrd/Makefile
- create mode 100644 drivers/block/rbrd/configfs.rs
- create mode 100644 drivers/block/rbrd/rbrd.rs
- create mode 100644 rust/helpers/bit_spinlock.c
-
-
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
+diff --git a/include/sound/snd_result.h b/include/sound/snd_result.h
+new file mode 100644
+index 000000000000..61503675e7fb
+--- /dev/null
++++ b/include/sound/snd_result.h
+@@ -0,0 +1,61 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Generic result type and helpers for sound APIs
++ * that need to return an error code or a value of
++ * a different type.
++ *
++ */
++
++#ifndef __SOUND_RESULT_H
++#define __SOUND_RESULT_H
++
++enum snd_result_type {
++	SND_RESULT_ERR,
++	SND_RESULT_INT,
++	SND_RESULT_UINT,
++	SND_RESULT_PTR,
++};
++
++struct snd_result {
++	enum snd_result_type type;
++	union {
++		int err;
++		int i;
++		unsigned int u;
++		void *ptr;
++	};
++};
++
++static inline struct snd_result snd_result_err(int err)
++{
++	return (struct snd_result) {
++		.type = SND_RESULT_ERR,
++		.err = err,
++	};
++}
++
++static inline struct snd_result snd_result_int(int value)
++{
++	return (struct snd_result) {
++		.type = SND_RESULT_INT,
++		.i = value,
++	};
++}
++
++static inline struct snd_result snd_result_uint(unsigned int value)
++{
++	return (struct snd_result) {
++		.type = SND_RESULT_UINT,
++		.u = value,
++	};
++}
++
++static inline struct snd_result snd_result_ptr(void *value)
++{
++	return (struct snd_result) {
++		.type = SND_RESULT_PTR,
++		.ptr = value,
++	};
++}
++
++#endif
 -- 
-2.39.5
+2.55.0
 
