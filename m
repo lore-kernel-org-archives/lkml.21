@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796385208;
-	b=LvutpSAXpJw0eLlgaroEWhJSmd+wDpizLRaNlQvYhqqCf56Fym30e/W7F4fwQBxCpGAj
-	 JTHz7FwuID0WoaMwxCj/V61xg8g9KOZ5N6hxCgTaXnulO7BICod1lxqzDV6e7SgE/dWrD
-	 weRdw/YFVJD079n7Lcm5eURW5t3VxOwMheVOdi2wCaU/tjZUVUK6vtGDWsgP4vwyQnlwF
-	 tuyTgUWpGZNK60/rS7ibDGxWVMQS4YtH8+FKYFHPIB4OoCN8vksZKrv/aQIoUAfDSn3s0
-	 rL+UTh6EKkBzK/1wREzYRiRV+puyhOM3JtLq06xdOYYkMdAyzDVfrFTrQZtf++pRe8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-	b=cFQ6pzEvgQaJTjyjn9QYd9eRCTIWwfDVFl5i01zh4/WF1+W5uBJ5pL4ef4cCKYaXfpOV
-	 RghkS3iu5eQEM802IRLVZY9LAny7bNlqcgFGb2S3k6Rw2ugLYStsFojRNZODkgnHx44rg
-	 k+UxhAZwWDQjugKspnpNb/GTPoDRaUn+ifvAcK1dktm/EGWMGBGFky9yahY6ORJ1/Et10
-	 XYyda6rxOwBhAX/Fg7kssFgHJEJaVasXiLSh4V4ektcJypP4CakrYCGcUmNc18+sdrXZf
-	 c2vWXYUE6Xj5RlZo8J4XSxgKm4ylsyQGrhqxBO3bbytwVXsCBwTbaRgRuhBNU3Xv5SA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4otmE6V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796385277;
+	b=laj6BtRr7Ie+tZv19n1ilIezMqis1dZBZTqZ3ZRTgdCSG+EmmVqlavsRJgu5oc7iBNyI
+	 BimffpkvgrDTth9BKrO3/+ashqx4BGtTvUwBw/+VKtm0tPnlY8+c95a6w+wRjUFRiOS6a
+	 emg3IMQNu73jhCieXQTvNYxSpg4ib9t93OB6wB/HoHAP3/VsejtsD3nLhPRUx9YhAXufW
+	 hVx+2kLKvCgP7cgODEZN9GdG+YIPMhpDnLHg1tgL+kEDoWDQONjcdLQvh8DNwLoErcQN+
+	 vfvEeGjID0QTMZifpGI6F2QeAqHUSA9sAQ4fo37nE+kyDJtarGFbl3EDZW4uHFWsvfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385277;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	b=eF/jwJ5UrU/jHWRe4qPa5YMTMrl6kpSdyfBP3+AQZ+F05Lz9ygKS9nuC36DLlgKsOe6G
+	 ucItJ8rfQ5zAB6IT/UIEVwQRgGjTF4vQN+zAbvQVn8MfYdoJPUa9W7iBZY2J9oPIU7KA+
+	 proJoGKc/n6fD5erRBYmT5Cfxeg8yQQgltx1znlHtrWnfxwQVw9FBzXHZ4dDTXLYpZyCC
+	 LfuYRZ9LCyv0Xje3v86xN8FMnbZTPdZyu5nN9OBBZFXUYNn3iwvzon+6s6BaykmM3p67k
+	 HlM+OHj9EOpSA5N5VIP3nWdEojLBYWGwLiT7Ki2bl6Av90GE14n4CTHmTOd4aPyo3iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fx3VvDc/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26C8C606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26C8C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC49606A322;
+	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4otmE6V
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so1191199a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:53:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796385207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OPC+At2qcjbCOvOqWKttVFTUmfs2zIz6pGR2j2oKvy/H3+Tznug3hN6ovIxR+ukovR
-         5//ybcxsyjHkR/vpi4nHWzV0xYwNpDrGZvnzBln3BuVa8LfIq32tlswOLzkGMlDkPT6t
-         9DlpZyaoF/jIu8sTlTfGqEjnpK6gQjzK56a84lUJw+SsLOmyVoH2GX+GWRsgmSmjx9u5
-         yjPfZcom1t5WiM0as8SIKiZjyspUVdp/3vDMWCBcTCgpavGlR1J8qIMw58yMig1RNLRf
-         F06ZLS/oh/Ow11dc/rkmboPVTDVjLH4KuUFK3Zfmbeh0+Ikl0rIZopKPCH2naPBhaAc+
-         vXHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-        fh=KoY08r4cl5Dd+9lv4VQ2GCCOcAJEmoGVgPsQNA85W/0=;
-        b=hosOaIXAD7+3UU76NmVo7hzKisw8hXpVlpU2Zbp5UyWQHMq6nlA7P/BCN+WtQh6EkC
-         d+SvrVU5RnYnvWyNBeOXJjw9fPwmE2wgkyUtkt1jSF2NcHy0bP4e9LqoPuOTyljMviMD
-         MonT8O5nWoMJUzCq2V5K5BKYyswpQ27TFcnuPmz71XRNqyWpLDvjEQ2wW6194cCmBGzk
-         rzQdPnBgl+HDFtUiGQtm48wRWQaaqgAtAbgsJRog0U5iWr87kvuYn5EeuCcYx1jJXsH7
-         pcUiKD8A/lDCvY7HqXaIGsLH/M7tNlvMrDp0+Bnx83JBE1O73JrKHT38+DVne04tvsvi
-         hjvQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796385207; x=1796990007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-        b=Q4otmE6VpaqXYH78uiRHs1me7gZQsFudRbog4Cw17plnD8VeWzhotkTAaTEwjQ4e34
-         Bx0nGqYCNST/i3KzCiyXReO97A+CzjX0H6Sg0Mr9PWlnHq6vtuDcQL2/2nr2tc242SzT
-         48n51ydR6Wc7oBKWQx+FLBV69rBWMg7OE71tWSoX9mmVwoT/dors/1wwqG6TsUn+YT69
-         hkUZa7DSlU19v2KJl0GdOoY9GG2dfZXhm4b6NGDxcv8HybNXACdXM4HK5E1NMH/wJlcC
-         9AQQ6yirQbTu1ixmit5C6da1GMu+AF8CSXxz5mbH4A4OzfSddj56Kr5kwHAu1ykFfwOD
-         f30Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385207; x=1796990007;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-        b=XctXr3+h1ZNDNsxlBPfRXOsKQfJOUZu4ng3iEb9URbd4p9q4m8qNsH3ft3Wughztxl
-         dCC/ntxv15kVX4ir+2IkN80VX2S6ZBcBl3SPlAoctkFbxNQsXrQIWeIS7USgzTTXINgT
-         T2vJ/kR8mCtXxjztfl1wXJVhORLc/PnMMlk8Zp9CHO91+sBhH+Povm9jBQzYlBtfO7+p
-         rUiBROxTCm0TCY7+CaMO1esf1cHldqoZhi323MG6+2wsDujkkjSXV2g0MOMvEbHZWin8
-         4rm8ac4iMfdAXEB0W5IujhF8wfYeYCNK54Ajy43PvXi4xg5MKp7S9NqEFFvZ2KLRVa5K
-         N2tw==
-X-Forwarded-Encrypted: i=1; AL+hErGTiRGMkEJGwdCil4OzgN7bAQrisMyTAsJ9US7DE5V8nu6aLVz4aJthWTSYc36LKIiErhwxnORSkX2+QvU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SoBLDZ5A//Kil3vXU/sIParDp+y6n0vC7GsUt2fB/HTZVOw80
-	kyU1XieW1C2k6krMEswZwl26EmqRFdCb2Le2bx+PGKFUHphINAsuCqq4BD04feZ4BRzz1XFLWRh
-	aSGbLDBs3vU8/9RTMBTMkAIeZMki43kY=
-X-Gm-Gg: AZFdTZfSKj0UWRvu+Pdgn+4vvbtz6l5yIZxtP839vx0agms5OTdIGnDJEYaW8eDNUdr
-	FC9j4mUsq6fQk0p654cC/AshRtWwF3SAs8PgllXl4Zf4idPbtmmPdvIQa6Gsn68mEBo+zdWylKu
-	GfABDvABNOVg48Gdjw80C762THPMN33SWn4it0vZwb0kYRLKMvh7tQHXl8krYPWlrz5nx9+OuTD
-	GTCUqjENAWTXlJKalam64vhQoA28oukOaZ0v4P7aCXogLf7bsYevPkXsUEHM2clzHYg1+aJyKR9
-	9ThmfZwCeXcN1b4Be4fr/uxCS3bRwZD34rQk00R+glROBv6LNrKcKaWlt6CiOuRAkc8bD+PFSUB
-	rdz1gmsQ9+oeH+ojSEaCwOCOrGR2jxYePlcKyTyafVY/5NoyQZ513P+cS49mOnwLV/DxQGA==
-X-Received: by 2002:a05:6402:104f:b0:6b8:968e:a07b with SMTP id
- 4fb4d7f45d1cf-6bc9c68ba90mr2409457a12.10.1796385206229; Fri, 04 Dec 2026
- 03:53:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx3VvDc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F5D1F000C2;
+	Fri,  4 Dec 2026 11:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385277;
+	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fx3VvDc/8zeDqVepmWs0WsPUx/J5Qnmqxz2+Wb4h8klHLnGFpSZ0v++G7N5EzCNoB
+	 dL1bpBN23QhDUtmsdUqkB9hRKU1Ku1OAWeeJXC8AhASSkRTl9RRxxLq0dU2pck70my
+	 0zOaiK7MXWEAHeVooMCFl11zmo4M7SomWfsZizwPAyGyCp/Mq1XhJyAF8/yeodRNp7
+	 N3LCmSs3IEDXXHyzVYMBJXwBoQlJ4DiFOd7oZhaOOw4EsPAlpEaGEYZCBC8EiCTWgZ
+	 JiLBpvkSQs5AHJO7P7yMfZVOf8k2Y7fEQAPNWWvfRiNPC/m7bq93lUXL8UP6UxdwvN
+	 +jFs5sbWNffYA==
+Subject:
+ Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+From: netdev-bot+sashiko@kernel.org
+To: herbert@gondor.apana.org.au
+Cc: urezki@gmail.com, netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ torvalds@linux-foundation.org, liam@infradead.org, dave@stgolabs.net,
+ mhocko@suse.com, bhe@redhat.com, glider@google.com, ryabinin.a.a@gmail.com,
+ elver@google.com, mhocko@kernel.org, linux-crypto@vger.kernel.org,
+ akpm@linux-foundation.org, tgraf@suug.ch, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org, ljs@kernel.org,
+ mason@kernel.org, aliceryhl@google.com, andrewjballance@gmail.com,
+ stable@vger.kernel.org, david@kernel.org, jordan@jrife.io,
+ martin.lau@kernel.org, kuba@kernel.org
+Date: Fri, 04 Dec 2026 11:54:35 +0000
+Message-ID: <179638527524.3146.15958336218339553970@kernel.org>
+In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+References: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,108 +69,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
-In-Reply-To: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 12:53:14 +0100
-X-Gm-Features: Aa3M54qyWxjuSlKnDpWFMi8aONryy_cyYPQXGNDNGTgqOx5yRnNbhZf2jKTXwp4
-Message-ID: <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
-Subject: Re: [PATCH] ovl: do not revalidate disconnected real dentries
-To: imeoer@gmail.com
-Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 4:19=E2=80=AFAM Song Yan via B4 Relay
-<devnull+imeoer.gmail.com@kernel.org> wrote:
->
-> From: Song Yan <imeoer@gmail.com>
->
-> When looking up a copied-up non-directory file with a lower origin
-> after dcache eviction (e.g. drop_caches=3D2), ovl_lookup() decodes
-> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-> stores the resulting disconnected dentry (d_parent =3D=3D d, d_name =3D=
-=3D "/")
-> in oe->lowerstack[0].dentry.
->
-> On the next cached lookup, ovl_revalidate_real() invokes
-> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-> dentry, passing d's own non-directory inode as dir and "/" as name.
-> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-> lowerdir this fails persistently with -ESTALE: since 6.16 (commits
-> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-So it is since v7.1 (when both commits exist)
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-> immediately; on older kernels fuse_get_dentry() invalidates the entry
-> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
-> -ESTALE without dropping the overlay dentry, subsequent accesses keep
-> failing until the overlay dentry is evicted.
->
-> Reproducer with a FUSE lowerdir:
->
->   mount -t overlay ovl \
->     -o lowerdir=3Dlower,upperdir=3Dupper,workdir=3Dwork,index=3Don merged
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-index=3Don is not needed for the repro AFAICT
-decoding of origin happens regardless
-(I don't think we have a way to opt-out of it)
+- [High] Incomplete fix: the TCP BPF iterator keeps the same
+  kvmalloc(GFP_NOWAIT)-under-BH-spinlock deadlock that this patch…
 
->   echo copied >> merged/f
->   sync && echo 2 > /proc/sys/vm/drop_caches
->   stat merged/f   # ok
->   cat merged/f    # ESTALE
->
-> Skip ->d_revalidate() in ovl_revalidate_real() when parent =3D=3D d.  The
-> upper dentry is still revalidated as usual, and a disconnected lower
-> origin (or mount root) has no parent-child name binding to revalidate.
->
+--
 
-Thanks for reporting this bug!
+bpf: udp: Do not call kvmalloc while holding BH spin lock
 
-> Fixes: 5be1fa8abd7b ("Pass parent directory inode and expected name to ->=
-d_revalidate()")
+With this patch, bpf_iter_udp_realloc_batch() uses kmalloc instead of
+kvmalloc when it is called with GFP_NOWAIT. That call happens while the
+UDP bucket lock is held with BH disabled. The vmalloc fallback in kvmalloc
+takes plain spinlocks, so it can deadlock against softirq users of the
+same bucket lock.
 
-I think the bug predates this commit, probably:
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index d784faf939c3b..613ea92e95b18 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
+>  {
+>  	union bpf_udp_iter_batch_item *new_batch;
+>  
+> -	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+> -				  flags | __GFP_NOWARN);
+> +	if (flags != GFP_NOWAIT)
+> +		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+> +					  flags | __GFP_NOWARN);
+> +	else
+> +		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
+> +					 flags | __GFP_NOWARN);
 
-   Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle"=
-)
+[Severity: High]
+Does the TCP BPF iterator need the same change? The TCP twin of this
+helper in net/ipv4/tcp_ipv4.c still calls kvmalloc unconditionally:
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Song Yan <imeoer@gmail.com>
-> ---
->  fs/overlayfs/super.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index e61aab199..51150b4e8 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -104,6 +104,15 @@ static int ovl_revalidate_real(struct dentry *d, uns=
-igned int flags, bool weak)
->                         parent =3D dget_parent(d);
->                         dir =3D d_inode(parent);
->                 }
-> +               /*
-> +                * A disconnected lower origin dentry or mount root has n=
-o
-> +                * parent directory or real component name to revalidate.
-> +                */
-> +               if (parent =3D=3D d) {
-> +                       if (!(flags & LOOKUP_RCU))
-> +                               dput(parent);
-> +                       return 1;
-> +               }
+net/ipv4/tcp_ipv4.c:bpf_iter_tcp_realloc_batch() {
+    ...
+	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+				  flags | __GFP_NOWARN);
+    ...
+}
 
-simpler, before dget_parent()
+bpf_iter_tcp_batch() calls it with GFP_NOWAIT while it still holds the
+bucket lock:
 
-        /* Like the VFS, do not revalidate a root or disconnected dentry */
-        if (IS_ROOT(d))
-            return 1;
+net/ipv4/tcp_ipv4.c:bpf_iter_tcp_batch() {
+    ...
+	/* Batch size was still too small. Hold onto the lock while we try
+	 * again with a larger batch to make sure the current bucket's size
+	 * does not change in the meantime.
+	 */
+	err = bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT);
+    ...
+}
 
-Thanks,
-Amir,
+For established and request sockets, that lock is the ehash bucket lock.
+It is taken with BH disabled, as bpf_iter_tcp_unlock_bucket() shows:
+
+	spin_unlock_bh(inet_ehash_lockp(hinfo, st->bucket));
+
+The softirq path takes the same ehash lock with a plain spin_lock(). One
+example is inet_ehash_insert(), which runs from tcp_v4_syn_recv_sock() and
+from request socket hashing.
+
+Suppose the batch is larger than PAGE_SIZE (more than 512 items) and the
+GFP_NOWAIT kmalloc fails. Then __kvmalloc_node_noprof() falls back to
+__vmalloc_node_range_noprof() with the same flags. vmalloc takes plain
+spinlocks such as free_vmap_area_lock without disabling BH.
+
+Could this deadlock the same way as the UDP case described in the commit
+message?
+
+CPU0
+  bpf_iter_tcp_batch()
+    spin_lock_bh(ehash bucket lock)
+    bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT)
+      kvmalloc -> __vmalloc_node_range_noprof()
+        spin_lock(&free_vmap_area_lock)      <- spins
+
+CPU1
+  holds free_vmap_area_lock with BH enabled
+  <irq, softirq runs on irq_exit>
+    tcp_v4_syn_recv_sock()
+      inet_ehash_insert()
+        spin_lock(same ehash bucket lock)    <- spins
+
+As far as I can tell, TCP is the only other caller under net/ that passes
+GFP_NOWAIT to a realloc_batch helper. The Fixes tag points at
+c6307674ed82, which made both iterators reach this path.
+
+Would it make sense to fix bpf_iter_tcp_realloc_batch() in the same patch?
+If not, could the commit message mention TCP, so that backports don't
+treat the regression as fully closed?
+
+> 	if (!new_batch)
+> 		return -ENOMEM;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aw6KwbtmeFFSf_MS%40gondor.apana.org.au
