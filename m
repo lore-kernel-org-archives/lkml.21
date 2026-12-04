@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420440;
-	b=yJTvvbibLqtZfM+X3bbSwdQTVgcw3QUu7M8UsWcSFBDaysJu/D0wu2DU/MszOra3qesG
-	 /18KwmDS4GVWwz24bM7MZ/1X4M3FxtD7qac7nSBf5gLRcq+sCP8gH3tZ7jURWJugQdQXE
-	 syFllrbRxAiKUboI4+Swgsd54GlFsFFf8vjFRTsXC+06LYa16nNniAq7Sps5tGZvLO+lq
-	 HQiFOYWDsQq1+0R/0fHTPJaz74HvAy7Y8v6/2neB4OlmhMNIivbkvDSV6/DzUH/eSjZXh
-	 P0N2vfJGzDjWR/2CEZ4h2Xft+lys/6TmEhBHBOOciLlpWogdrK+fyNBETlvAMYQzeJg==
+	t=1796420441;
+	b=XMPItQJxYpYGGjdtF+Dw5jEoKr1eYTqUCxwP+bpAOF9Ch5PJcjYcm3SjiUmWmTgZayBb
+	 uSC2uP6Rx+gBS0YNKm4WfT94U2JUmPh1Y8KY8LHasAcaTk31sB9xXAmWPT/zbAghxplGH
+	 fgVk/0ryFO62y7FKNtVYU8NDxf6U5rZtPkhZSvy5h1aXbPdXaDY0Z0Rd2YPSqskX7IGj+
+	 +D8Sn+TQ2LpZv6xeZ8DaQuXcW5r4ZfaCsbVooZX5quSkLd7ZOZrojPJjyq2M3pkhzQhfD
+	 /92mP8eicHuTPb9a1UkzHnryTiopP4JdRqyDlzEQ7be4VWfjCDES3+ZCVjYSJ670Wyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420441;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=E+Nrxr8UybpOYwb9obrM95HLgeDYeRR+vdn4waiz1sM=;
-	b=ZXypeFmskI1ssnOfLMB4LVOeAvZckqTFwP/YJb1QHsB6AvZuTzogbpIx5IAgSpF391Kk
-	 NGbP5yX7A7Fny45TxOZYh3wJS7JqPFV4gyl6ey0DQTsiOB+i7Iw3hUHydXkr3Cz1zMxjD
-	 qkO/FoBPDVD9RTilsc/nhPu33Knk8Pld+pReBvcy5GQqJ8B5+PwS9V9LNI8um1aQiC5eP
-	 zJY2Fbsmep302LzPihW0w6+3csrd76NTl43ZdMUjqb3TbnTt65yheMOpa3wqGJNZCkT7j
-	 HWbj12c1A6+tuSKcUI+yclaOIWrmvwouxR+Ew69b73FAndJYfB4XP0SPs4l89ZnbYlw==
+	bh=KpphMUM51/Of6muhdcTkUh/a7TO/Xxo0ApLh+D28pHY=;
+	b=YfpflGWNKNGOlhb5Ra7COBomDIKRSbWiXdvZ4V26lxb/GOpXTtizhJA5kpGAMlx/RdO/
+	 tmGxiWJeB2PjCtYHfjX4BOROON4DjdoVF+jwjynSa4xF0O2MMsQIEdnJ385Djhwv56dQ9
+	 +5HO/JfeM447iCrxMa6U/nFohEH/cTXlCKDr9kuWISYhkKzepQFgFp2i+iQ170469rokk
+	 D8XPSjh1dRLS1ItzbU+Sw/NDVNGdb1gjQlxivn107JQJYIhg9NJo49nnYVxEgIESNvSHx
+	 V7zsfLnko26ozrWlOxylp0Ti5pA0+AT5Etk/jY/8tpHMGrxd9v0ZHKguC5Uw7pWRjTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHGSiDDs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaGcxr7t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95FC260A262E;
-	Fri,  4 Dec 2026 21:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7D8606A33D;
+	Fri,  4 Dec 2026 21:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aHGSiDDs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776C71F00AC6;
-	Fri,  4 Dec 2026 21:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UaGcxr7t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7A11F01813;
+	Fri,  4 Dec 2026 21:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420440;
-	bh=E+Nrxr8UybpOYwb9obrM95HLgeDYeRR+vdn4waiz1sM=;
+	s=k20260515; t=1796420441;
+	bh=KpphMUM51/Of6muhdcTkUh/a7TO/Xxo0ApLh+D28pHY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aHGSiDDsFBdymXgXOzdH9Gk/yxIUJ4nLUmLZIEEAqMBc8DpxLB18nI/7E/zfycB/O
-	 qFWtaL0LAeWjJ9Jq9qggBZJyzn3UQNDtIZpg/bLk/VkxplzH6P5enQQXEiZBIend3n
-	 sxyY+GFLegON+XrlNRdoFkLAdkagXn8D/ud4ZuEMlpjTaE+CqwAxV+Us9QrMkeH+Pu
-	 8UIr/h8tlFXVthclN0awhW5jJ0Y5m54aaV8/0pukz9hS77vTwceiUIzcVq8h2wvFku
-	 r+nnW7kaZk1VhRtciVObu/MzKJONjwkFT3TwV5tBEGE87h7BzWYMlGTKgRhV27wLw5
-	 u6OxCW8e6E6yQ==
+	b=UaGcxr7tGJoTzs4Mo5KuCypapztB8rWMAWUBlBhtrV1jKHT9BFSQmyM3kK4IW4LMy
+	 VNy1//QPhcSYIfUKNU1BoB7FOiKIm46eoC7fzJR2WCLGu50zTxBjCWP360d3GqFrSo
+	 Z6pDw6vqeA7pkjeSub6IjnnE90t9p6iAMA/dI1oUfovZ49f3XB6VsX/TqWMu/ZqO+z
+	 ICzYLszDONuuilOmPuxtCjuVdmjJ/2u8wJGaBSsp8w3OJtni6apz+lyAOjWZ+TATgz
+	 joJJbReNERBVMlKDU84Qhi+4fyxF9ihYVv3cZW1Bg4mhTgg/Hw+I/CVbG1xNPsCDqp
+	 p5tMg5G88s1vA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+To: Maximilian Luz <luzmaximilian@gmail.com>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	tingwei.zhang@oss.qualcomm.com
-Subject: Re: [PATCH] arm64: dts: qcom: hamoa-advantech-som-db5830: Enable DisplayPort
-Date: Fri,  4 Dec 2026 15:40:01 -0600
-Message-ID: <179642032029.1328189.7661772925196560512.b4-ty@b4>
+	Weibin Liu <liuwb@xiaopeng.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] firmware: qcom: uefisecapp: Fix GetNextVariableName overflow
+Date: Fri,  4 Dec 2026 15:40:02 -0600
+Message-ID: <179642032006.1328189.16129183660845468460.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261112-hamoa_come_dp-v1-1-a77597e29e04@oss.qualcomm.com>
-References: <20261112-hamoa_come_dp-v1-1-a77597e29e04@oss.qualcomm.com>
+In-Reply-To: <20261105040140.66496-1-zhugl3@xiaopeng.com>
+References: <20261105040140.66496-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,24 +67,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 12 Nov 2026 13:44:18 +0800, Yuanjie Yang wrote:
-> The Advantech SOM-DB5830 exposes two full-size DisplayPort connectors.
-> Both of them are driven by the DP0 and DP1 controllers, with all four
-> lanes of the USB_1_SS0 and USB_1_SS1 QMP combo PHYs routed to the DP
-> connectors, so these ports are limited to USB 2.0.
+On Thu, 05 Nov 2026 12:01:40 +0800, Guanglei Zhu wrote:
+> qsee_uefi_get_next_variable() checks both variable-sized parameters of
+> the response before using them:
 > 
-> Describe the DP connectors and connect them to the QMP PHY DP output
-> endpoints, enable the MDSS, DP0 and DP1 controllers, and configure the
-> DP hot plug detect pins. Drop the mode-switch and orientation-switch
-> properties from the QMP PHYs since there is no Type-C connector, and
-> switch the corresponding DWC3 controllers to USB 2.0 only.
+> 	if (rsp_data->name_offset + rsp_data->name_size > rsp_data->length)
+> 		return EFI_DEVICE_ERROR;
+> 
+> 	if (rsp_data->guid_offset + rsp_data->guid_size > rsp_data->length)
+> 		return EFI_DEVICE_ERROR;
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: hamoa-advantech-som-db5830: Enable DisplayPort
-      commit: f105660ab4a2db9bd3eb91b5e58ef3f09f5f42dc
+[1/1] firmware: qcom: uefisecapp: Fix GetNextVariableName overflow
+      commit: d3d7131e0638f818f9f8f2ebdcd052d42e33ada0
 
 Best regards,
 -- 
