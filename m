@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366106;
-	b=BjBVIcK3apAIPvJD8+TpgUOxklfISaIewGQBLOkEsOKlfj5wOvHq5LkaF4cGqFO6HBTo
-	 muTI+xcB3DzZ0zMuy5X1W/AZgt1+vIhxSRNZ23CtaDxyNgE8nbbBkcMxfS4coEIgPyJYk
-	 hw21ShX5DF4Vy6Jxvpm5VSTC8/anBkICE8cg3ogWoNE13m1T73lVWoATHD3uYyoBwPC8f
-	 EXwuNh5yiotczggQNEaEJCkiWS9KrFQjD5+5WRpJbFZhYLNbCo8x1JfsSiMfkaVj1YKGh
-	 BcBk0A8HorH5EuV1n6zSVollSE7KXFI2mRWuOGJWcUkHadiZj/AtyWvH44toHX70KLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366106;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mkgchy8nxYJ5ZJUPCKipEP5CHel76XuRtYN8zxJEQ0Y=;
-	b=yrBEqeYThIAzBbLt1y7u7GxgBjEq9vOjQxLdV6XFJcQuTaO2QWJin9c6shPIu2p7a7z8
-	 nRq7CfCPXDHzk4N8C5nlER+6UwIIM5HivoY73/jbp0v5MMs+ji/fdohhfbfyXZgVatGkt
-	 zoBtAMLvJAT7zAnvXBEC41rDyTsHWnpPZUjE8VCiV1U7V91LAMPT4kG/UpguCtImgu+6q
-	 TorS1ATgR34zkSxancBcczY9D7X4ZoC0sBTImR70sQovj39RiWkkxw/tO4WCzF8cTy64Z
-	 Qs1GVXWdO+daVkvS1LwI7eKOs+/WCSVBFIyYbyZL0ChrbIhbtQexxSSplicoMHfmU9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuyKQ1Mg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDCC606A332;
-	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuyKQ1Mg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796366105;
-	b=aDtfSVK4ydqULrtGTbLiig/jzarNrAAAijhveZn1hz/gU3n4bJol4/9KKxG3xtLjRZ3h
-	 1WVtj/KqBzReMhF1GF9iQxH3Go/YuBMJygcV4BIq3wsQzGGXuWwW2hs/5HHa503IR+C/s
-	 BqCv2Quzoz+pzkCzs+ity+zFS28tJbYR8wG9Uk0l8eIXY1LlgN3dBt6wMAe22pM3fOorp
-	 LB8EQkBt4QsFK4C9RkDuDiIGecmz67bnoASHdt9bflV25DwXqz2CyvfuZBwM5IBDY/KLH
-	 pUvhZkQAS46ThXPey44WbwwVyFi++AXobu/XUz0NHTfJegPRAJLDuoy03yLkLil8o8A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796366105;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mkgchy8nxYJ5ZJUPCKipEP5CHel76XuRtYN8zxJEQ0Y=;
-	b=NHtZU365gAAK84uraw3sRl0OOS0cHbO5wailZQs5uW03eGFHn3KIojKFGhD0vKoWXrFO
-	 mpXT/5l7g7tMpSeeBRlfJPN/eLZWq4lvZhFLRqTaMjyktKJy3LmnQYbO2xS7+pLvc9FPR
-	 G9IQZ2izHThtwf1zd4ZJhi8+gxCeX2/Cge4CMwWdHVO96s6OHfLxsJ9smLtDP33uvpadT
-	 SkvUQ+edWYJ1sgYBHLLXsEXFi183dqvZ3gc6Jg9noG4MY++dQzD/+OiifKCHFyZGHzbSJ
-	 w3vLFB33UJ1U8oNkn+1DzqK6ZYTKU4XxU/zjfPsS8P9dR2ir+GP53EnDw8ibmzS4+oA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796366131;
+	b=yFBwem7yiTAmosRJxIDU5CT2M2JWKm1wkKIbJzVqON9WXR8qYuYSSYe/6uyDeNOw9D6i
+	 9HvMCRMQRRp0SnX8rpaTq6dg7l/pOO3o729a/C3Mq8Mw93j6fKdF/TZ2Qhnpa44NQD0Gy
+	 CHfm9/EEsEkuRrkFILi+uT1d3Hy8zqMixA6Uz9SVhqcAXgjfKenytcq4ibXpNnpZRhovU
+	 8cVuxzSwX6zfcvPILuYdW8DLjkQ9JMuAyHedazMPq5Faf+wf9iNkLzUHMYI6HbJkeOy6k
+	 vUX8UYjXMQQxjjn4bvFcRDShX/F/E5ahg99b++LzE50bknhvjIS5AWHxJRRZakf9NhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366131;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=u5LwBNBom2LlTg2T4If99yRwaa1OpmScfNaOmjlnx6M=;
+	b=ZbgKCEgeKIs33DLb96mm13OlS6N4kJwTOgcp/pn7a+blpXksODiS0kxPTLkj2jvVqtRj
+	 nTGtuIfL7YRfPHwZOY/ImNlpt7c/uv/wIxMem9QJsqZHRnpGkpJMvVrN6PP7dS2v/ghST
+	 Iq2IIfDoy848RG57a9Qs9AGKifFSepXC/DyK+JO/gt0PFbobjdcBk9MTsmGRc5c9VkDYW
+	 3gW1SUgTLJW89Qfku/w4VXExeSiZ1QUFLsGBn2BObkZKvmeDtKD1GEWEUNpJwC7rY9Sdd
+	 8dXiacGWnkQFbAcZ6jipJCdXh6tk2YfJ+tE3zUkvefOeDXqtTWYPwAHBlSAIxAaJUHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WGzLM5p5;
+	arc=none smtp.remote-ip=95.215.58.96
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1AA531F000C2;
-	Fri,  4 Dec 2026 06:35:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366105;
-	bh=mkgchy8nxYJ5ZJUPCKipEP5CHel76XuRtYN8zxJEQ0Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TuyKQ1Mgt03wVeFw3j3hwnGYkuSLkqqzEuDTQl47z98kUKYPl1wUKlcoU2roOcyv3
-	 cz2Pj7g6KBwqfu1eUzQS2A0kQaZvVHJl2l1F3rK2HyK1SNNYak36XYKgCa2lp06Zik
-	 kIRAgc/e5ZpaMpjw1PYSqq1gIyWOlIIeamAZSCAIv7BVRIa6QD4qLrXDLavf4DqGkE
-	 pz4VqXCFmCDby1quUL7y7jTmg4NS3goTttMZUGVPAxssL90B0Wtk0KvEX9JPNTWS4J
-	 lUkZVv9zNFzMnimYZbQ+kqqmx7L4LBCzWqXzqmUznxEyxNg2kCoj2nXD51R8YmX12M
-	 Za4EWsmpKt9yA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F5704D969;
-	Fri,  4 Dec 2026 06:35:04 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:35:04 +0000
-Subject: [PATCH v2 1/4] accel/rocket: Wait for in-flight jobs before
- releasing the file's BOs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB42606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB42606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WGzLM5p5
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=o9lC2/RYvOZRb5CQMEzSX9yt7plfru2rPMm8oRq2Qow=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796366128; v=1; x=1796970928;
+ b=WGzLM5p5UgdIyPYEum+7Fdn9rM9igjHBufMPhkxx7Op2ZaHQEyMGqyp8hm6xI7mobhh5oy9b
+ vU6H16Mjvj3Na6GsMbrh3zZPO+3eMZaKb4PyBySFdu4ooaF9BFMMZFpPQ/wGzvR0IXqncPyafp4
+ DwHwPl4d9NM2KuqAja0FSvJQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9e1476ba29b9ed54;
+	Fri, 04 Dec 2026 06:35:19 +0000
+X-Mizu-Trace-ID: 9e1476ba29b9ed54
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,164 +57,107 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-rocket-fixes-v2-1-e9f9bb6f1304@gmail.com>
-References: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
-In-Reply-To: <20261204-rocket-fixes-v2-0-e9f9bb6f1304@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366104; l=4244;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=lKKlWIKLclIq4gYcMwiG/6R6DHfnb2Z9/TmHv3N2/PM=;
- b=oSgNpKUal+eKrXHvdAn9/Uwgu75cRq0RpgGvpUBvz6LVezgBDDiYmlF5puhF+r7m9mgZiNkP3
- VwloLLqio2fCjwNibCNSKW3NvIRH5BcccFEyO+VuNWyQsp433kGHBmt
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 35/35] mm/hugetlb: resolve protnone faults without a
+ uffd bit
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-35-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:34:48 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>
 Content-Transfer-Encoding: 7bit
+Message-Id: <B1D2902F-5A5F-4B1A-BA56-51032ECBD2CF@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-35-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
 
-drm_release() drops the GEM handles before calling postclose, where the
-scheduler entity is torn down. Jobs already on the NPU can use any BO of
-the file by address, not only the ones they list, so a killed process
-gets its BOs unmapped under a running job. The job then times out.
 
-Tear the entity down from the release fop instead, and wait for the
-file's last job to finish there.
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
+> 
+> From: Chris Mason <mason@kernel.org>
+> 
+> hugetlb_fault() only restores the protection of protnone entries that
+> have the uffd bit set, assuming that accessible VMAs cannot have other
+> protnone entries. If such an entry existed nevertheless, any access to
+> it would result in an endless fault loop.
+> 
+> We are not aware of a way to trigger this: paths that drop the uffd bit
+> (fork(), mremap(), unregistering) restore the protection, and
+> remove_migration_pte() only drops the uffd bit for writable migration
+> entries, which cannot be created from protnone entries.
+> 
+> Let's be defensive and make any protnone entry in an accessible VMA
+> accessible again, unless it is an RWP fault that has to be reported to
+> user space, like do_numa_page() does for small folios.
+> 
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comments and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/accel/rocket/rocket_drv.c | 24 ++++++++++++++++++++++--
- drivers/accel/rocket/rocket_drv.h |  2 ++
- drivers/accel/rocket/rocket_job.c | 14 ++++++++++++--
- 3 files changed, 36 insertions(+), 4 deletions(-)
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index e62a20edeca7..e45b3c22b31e 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -3,6 +3,7 @@
- 
- #include <drm/drm_accel.h>
- #include <drm/drm_drv.h>
-+#include <drm/drm_file.h>
- #include <drm/drm_gem.h>
- #include <drm/drm_ioctl.h>
- #include <drm/rocket_accel.h>
-@@ -122,7 +123,6 @@ rocket_postclose(struct drm_device *dev, struct drm_file *file)
- {
- 	struct rocket_file_priv *rocket_priv = file->driver_priv;
- 
--	rocket_job_close(rocket_priv);
- 	rocket_vm_put(rocket_priv->vm);
- 	kfree(rocket_priv);
- 	module_put(THIS_MODULE);
-@@ -138,7 +138,27 @@ static const struct drm_ioctl_desc rocket_drm_driver_ioctls[] = {
- 	ROCKET_IOCTL(FINI_BO, fini_bo),
- };
- 
--DEFINE_DRM_ACCEL_FOPS(rocket_accel_driver_fops);
-+static int rocket_release(struct inode *inode, struct file *filp)
-+{
-+	struct drm_file *file = filp->private_data;
-+
-+	rocket_job_close(file->driver_priv);
-+
-+	return drm_release(inode, filp);
-+}
-+
-+static const struct file_operations rocket_accel_driver_fops = {
-+	.owner		= THIS_MODULE,
-+	.open		= accel_open,
-+	.release	= rocket_release,
-+	.unlocked_ioctl	= drm_ioctl,
-+	.compat_ioctl	= drm_compat_ioctl,
-+	.poll		= drm_poll,
-+	.read		= drm_read,
-+	.llseek		= noop_llseek,
-+	.mmap		= drm_gem_mmap,
-+	.fop_flags	= FOP_UNSIGNED_OFFSET,
-+};
- 
- /*
-  * Rocket driver version:
-diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
-index 7069ececffc4..f7a77ea98467 100644
---- a/drivers/accel/rocket/rocket_drv.h
-+++ b/drivers/accel/rocket/rocket_drv.h
-@@ -26,6 +26,8 @@ struct rocket_file_priv {
- 
- 	struct drm_gpu_scheduler **scheds;
- 	struct drm_sched_entity sched_entity;
-+
-+	struct dma_fence *last_job_fence;
- };
- 
- struct rocket_vm *rocket_vm_get(struct rocket_file_priv *rocket_priv);
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 454d465a39e3..32926afb0144 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -210,7 +210,8 @@ static void rocket_attach_object_fences(struct drm_gem_object **bos,
- 		dma_resv_add_fence(bos[i]->resv, fence, usage);
- }
- 
--static int rocket_job_push(struct rocket_job *job)
-+static int rocket_job_push(struct rocket_file_priv *file_priv,
-+			   struct rocket_job *job)
- {
- 	struct rocket_device *rdev = job->rdev;
- 	struct drm_gem_object **bos;
-@@ -246,6 +247,9 @@ static int rocket_job_push(struct rocket_job *job)
- 
- 		kref_get(&job->refcount); /* put by scheduler job completion */
- 
-+		dma_fence_put(file_priv->last_job_fence);
-+		file_priv->last_job_fence = dma_fence_get(job->inference_done_fence);
-+
- 		drm_sched_entity_push_job(&job->base);
- 	}
- 
-@@ -585,6 +589,12 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
- 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
- 
- 	drm_sched_entity_destroy(entity);
-+
-+	if (rocket_priv->last_job_fence) {
-+		dma_fence_wait(rocket_priv->last_job_fence, false);
-+		dma_fence_put(rocket_priv->last_job_fence);
-+	}
-+
- 	kfree(rocket_priv->scheds);
- }
- 
-@@ -641,7 +651,7 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
- 
- 	rjob->out_bo_count = job->out_bo_handle_count;
- 
--	ret = rocket_job_push(rjob);
-+	ret = rocket_job_push(file_priv, rjob);
- 	if (ret)
- 		goto out_cleanup_job;
- 
-
--- 
-2.55.0
-
+THanks.
 
