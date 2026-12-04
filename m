@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405194;
-	b=N5V5sySrXbzfuQq8fXYjDN0BvlS0FP1FkMIVJUuS0OMVc1IE7iptnsDHZcgpKikt5Hr7
-	 hrj6AxS7QEHwaPqZgAJytrwKpEWROwurvTMhw8AZFD0hKYkXgHjYV0jQofXLHew+hM0RZ
-	 IqXHYaa1LmK+790nlXCkm1npfnT0pGmibYX5z4E26ttXbqExWauD8sRkH7V40Pvh066nI
-	 QjCdCfG4XIExf3+3TuGjevPsZzIav4MQdZdn/nwW7ciAMvQm1JwSvdkhJMDTDbXjgL1Zb
-	 Bveq48Irb32TozuRtTH9KpFongGLpiYdBofuTSDpPboQef4L2d0aWD70JjS03jXfQ2A==
+	t=1796405218;
+	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
+	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
+	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
+	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
+	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405194;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	b=RcwaAlc39/BmfXieP/KShFfhC5cJi7z8eIskOR2G7oKZ7mZcrt17Rn4C/Zwc/iizbtSd
-	 Z2Bv4USqz0BJSM7CHdiTaYXGCATrddzGCBd3TbWiNs5Wv2OeUkiapteD8+wyFJgfdy6Lh
-	 caTONy5tiMQrL6QR/VIKqUEpNNlXh5twvjJXzOQ5KxzCce847lbciUwjZ62kzK0jvAVMC
-	 LxOIPty/YCZG4kPBUfPzJ7nJYfN1u0Xj2fmpUWnxHYtL8KhuWvkKrF5Awwso3gpnQbckh
-	 7X9r7DO83XIJ6hzBKJiZEnp7r0lW0IN5kzEkK2Q2+K4Stu3LVrE8732ronEN/q3JguQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
+	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
+	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
+	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
+	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
+	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1653606A32C;
-	Fri,  4 Dec 2026 17:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
+	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E301F00A14;
-	Fri,  4 Dec 2026 17:26:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405194;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XnEgatiErAYeT1dj2wP/xGqER8jWNJ0ijTQh9FT2OQyN/NNcEfKuHb6bEDSzRvO4k
-	 p3PNPgIEvtKNdoDreYdmbTxDP/1pyw9jrj4rWOa8Och1241atDxmvDajXWIYWxhG0j
-	 YFej0OtOqYXov56bQkIjvOmGXNn0YQSG04iMqS3wdzth65WqG1ZKRp//WHrwNRJ5WI
-	 hlwuL98J3Mw+Z3oVjlo0Z9Ddo7IiuTF8v8611BCaRafCEk3Rena1wIKHOmDnjGJCwq
-	 1lmJVIrxOyOeSOaU2lWku21JdUh/kclZ8olGOZenuCEkdVT9MMqZfdDr9RAkZYgcy0
-	 YuEMXWpxpu1WA==
-Message-ID: <f9811ca2-3d8e-430b-9810-63e600507c36@kernel.org>
-Date: Fri, 4 Dec 2026 18:26:21 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
+	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
+	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
+	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
+	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
+	RRXQAQeQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZX3a-0000000Ed8b-2t2G;
+	Fri, 04 Dec 2026 17:26:50 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:26:48 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,79 +81,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-To: Aditya Garg <aditya.garg@linux.dev>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
- <axLKYu1AxH7NJF1Z@ashevche-desk.local>
- <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 
+On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
 
+> +#ifdef CONFIG_RT_MUTEXES
+> +/*
+> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
+> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
+> + * the old donor.
+> + */
+> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
+> +				    struct sched_dl_entity *pi_se)
+> +{
+> +	struct sched_dl_entity *old = dl_se->pi_se;
+> +
+> +	WRITE_ONCE(dl_se->pi_se, pi_se);
+> +	if (old != dl_se)
+> +		put_task_struct(container_of(old, struct task_struct, dl));
+> +}
+> +
+> +/* Reads of the donor of a waiter before the lookup falls back. */
+> +#define DL_DONOR_TRIES	8
+> +
+> +/*
+> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
+> + * boosted entity holds a reference on the task of its donor. The donor
+> + * is the deadline task at the head of the chain. It can stop waiting
+> + * and exit before the chain walk reaches @dl_se: that walk can be
+> + * preempted.
+> + *
+> + * The donor of @pi_task is read without the locks of @pi_task. Another
+> + * CPU can change it meanwhile, and put the last reference on the old
+> + * donor. That CPU stores the new donor first: read it again then. The
+> + * old task_struct stays readable while the rq lock is held:
+> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
+> + * off the grace period.
+> + *
+> + * Each failed tryget_task_struct() means that another CPU stored a newer
+> + * donor. This holds as long as every writer of pi_se holds a reference
+> + * on the new donor. A writer that breaks this rule could leave a dead
+> + * donor in pi_se, and every read would fail on it. So stop after
+> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
+> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
+> + * cannot exit. If it has no parameters of its own,
+> + * replenish_dl_entity() handles it as a donor that left the class.
+> + *
+> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
+> + */
+> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
+> +				struct task_struct *pi_task)
+> +{
+> +	struct sched_dl_entity *pi_se;
+> +	int tries;
+> +
+> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
+> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
+> +		if (pi_se == dl_se->pi_se)
+> +			return;
+> +		if (pi_se == dl_se ||
+> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
+> +			goto set;
+> +		/* Pairs with the ordering of refcount_dec_and_test(). */
+> +		smp_rmb();
+> +	}
+> +	WARN_ON_ONCE(1);
 
-On 04.12.26 15:48, Aditya Garg wrote:
-> 
-> 
-> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
->> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->>> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
->>> work correctly on T2 Macs, so the clock from the SMC is
->>> used instead.
->>>
->>> On these machines the time offset is kept in the SMC instead
+*groan*, so it feels like this WARN is something that could be
+constructed to trigger, which would be bad.
 
-[...]
+All this takes is for a high frequency pthread_cancel() or somesuch, no?
+Create a ton of high prio tasks, get them involved in a boost chain and
+cancel them.
 
-> 
->  The logical split is good enough IMO. Pretty much same as what Asahi Linux did. 
+Or am I missing soemthing?
 
-Nope, this series here is *very* different. Please take a look at those 
-series again if you truly believe that they are similar. There was no 
-treewide and similar weird things in there. There were at least three 
-separate series for SMC support because a single series would've been 
-much too large.
-
-I've only looked at the first commit which could probably be its own 
-mini series that could land first here but I wouldn't be surprised if 
-the other commits have similar issues and should also be split into 
-smaller logical chunks.
-
-
-Sven
+> +	pi_se = &pi_task->dl;
+> +	if (pi_se == dl_se->pi_se)
+> +		return;
+> +	if (pi_se != dl_se)
+> +		get_task_struct(pi_task);
+> +set:
+> +	dl_replace_donor(dl_se, pi_se);
+> +}
+> +
+> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
+> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
+> +{
+> +	dl_replace_donor(dl_se, dl_se);
+> +}
+> +#endif
