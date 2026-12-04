@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385277;
-	b=laj6BtRr7Ie+tZv19n1ilIezMqis1dZBZTqZ3ZRTgdCSG+EmmVqlavsRJgu5oc7iBNyI
-	 BimffpkvgrDTth9BKrO3/+ashqx4BGtTvUwBw/+VKtm0tPnlY8+c95a6w+wRjUFRiOS6a
-	 emg3IMQNu73jhCieXQTvNYxSpg4ib9t93OB6wB/HoHAP3/VsejtsD3nLhPRUx9YhAXufW
-	 hVx+2kLKvCgP7cgODEZN9GdG+YIPMhpDnLHg1tgL+kEDoWDQONjcdLQvh8DNwLoErcQN+
-	 vfvEeGjID0QTMZifpGI6F2QeAqHUSA9sAQ4fo37nE+kyDJtarGFbl3EDZW4uHFWsvfw==
+	t=1796385279;
+	b=A6qxCG/dYzyrnyaezKpiaRWt5kG7Ua6hSnM+inQl3ZqqrWTA+tE0AAG7/2iMVJBLqVR0
+	 vdiHK6HqLCCSs0PB/jvlgS/jFue3yLs5Fg4W/hB8hg6aFCHBVabgICCWPsMhb9hWJHhXv
+	 KhZ2fs19VhE0U1ZMOJgzsKCYjAoXldluPke7zXAeo2URNloVsocZIbngPGfUgObz+//wC
+	 J4FiZ41poxiW2v1Iualu5le0LPJeHrA61v4QZDTPnxOd5/HIWll5jJjHPZbCxSK7d91z3
+	 gG6y8zmBSHlQMN54UxYgfw8z0CCEy4fHO7MJxr9irQihlip/fZx6tlpd5laB6nzfSAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385279;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
-	b=eF/jwJ5UrU/jHWRe4qPa5YMTMrl6kpSdyfBP3+AQZ+F05Lz9ygKS9nuC36DLlgKsOe6G
-	 ucItJ8rfQ5zAB6IT/UIEVwQRgGjTF4vQN+zAbvQVn8MfYdoJPUa9W7iBZY2J9oPIU7KA+
-	 proJoGKc/n6fD5erRBYmT5Cfxeg8yQQgltx1znlHtrWnfxwQVw9FBzXHZ4dDTXLYpZyCC
-	 LfuYRZ9LCyv0Xje3v86xN8FMnbZTPdZyu5nN9OBBZFXUYNn3iwvzon+6s6BaykmM3p67k
-	 HlM+OHj9EOpSA5N5VIP3nWdEojLBYWGwLiT7Ki2bl6Av90GE14n4CTHmTOd4aPyo3iA==
+	bh=PRqlCQ77hmN2AdNk9dRFFvqMHBhT1IpcpKDEKFl7aTI=;
+	b=GOoMYZv99Z/rx1AXPrY0+4sdvxb+dXTiKXxQzAhYL2LMDht2f5QlixS8Zhwbfvl0ncA2
+	 CA71VMA25BKNJkadbOwEUCojHUrJHUsiHT+JCcFRncCZZPwl4opDDCuSf5ZN+sZN62gE6
+	 4zs3mTVHtnBfpKrpy9+Y+Qn2AJ2QRKb1XPzAZXasNrqZQ3/PUezAGrraMJPdSAYoHP1dX
+	 QGEjgX2aYS8DT2qqyQvozGKIkk7DNzkB6P12L3h2nFceFJV4TFIlSdZ47sKPG7ffsC1Vd
+	 ulApgnIFoQTvvAwsd6cepVuXImM7rjXItLblUxtEM8+JoGwypWnVUyy7cFqcR3CAs+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fx3VvDc/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrbQe7Rt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC49606A322;
-	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2308606A687;
+	Fri,  4 Dec 2026 11:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx3VvDc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F5D1F000C2;
-	Fri,  4 Dec 2026 11:54:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrbQe7Rt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013FF1F0092C;
+	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385277;
-	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	s=k20260515; t=1796385278;
+	bh=PRqlCQ77hmN2AdNk9dRFFvqMHBhT1IpcpKDEKFl7aTI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fx3VvDc/8zeDqVepmWs0WsPUx/J5Qnmqxz2+Wb4h8klHLnGFpSZ0v++G7N5EzCNoB
-	 dL1bpBN23QhDUtmsdUqkB9hRKU1Ku1OAWeeJXC8AhASSkRTl9RRxxLq0dU2pck70my
-	 0zOaiK7MXWEAHeVooMCFl11zmo4M7SomWfsZizwPAyGyCp/Mq1XhJyAF8/yeodRNp7
-	 N3LCmSs3IEDXXHyzVYMBJXwBoQlJ4DiFOd7oZhaOOw4EsPAlpEaGEYZCBC8EiCTWgZ
-	 JiLBpvkSQs5AHJO7P7yMfZVOf8k2Y7fEQAPNWWvfRiNPC/m7bq93lUXL8UP6UxdwvN
-	 +jFs5sbWNffYA==
-Subject:
- Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+	b=RrbQe7Rtzs01Upz9AuSRdb+TcqR6XskNKuYS6+rq7ZvnfHIfH2Xhnh5u/UwX3Wwc2
+	 gR3tzQbM418Qqj3oP4DrEvkivlZflv5fMbl8vvdf9fUEAFLav7TVJCOC0ozgjlv6Y8
+	 EwHkm4Hr1fyM3We4K3KG1t2FI9foF2v/FwEdOfuD7zyMhNub2b65D/HR5DB1x8CnIB
+	 /Ypqep2TqpTYm5iawv56GP6x3GN3LFt+ECjjLljLotsBgoPN0UjziqygXCkXV0hKdA
+	 VqAlAhs5IOkk1Gpl/bMbLIOSTUHIdCjMJOsXu0MV6waj7T0FrWQGNg6c3oTR+BzZj7
+	 djjh4/iI2JXUg==
+Subject: Re: [PATCH net v4] net/sched: cbs: perform rate conversions in signed
+ 64-bit arithmetic
 From: netdev-bot+sashiko@kernel.org
-To: herbert@gondor.apana.org.au
-Cc: urezki@gmail.com, netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- torvalds@linux-foundation.org, liam@infradead.org, dave@stgolabs.net,
- mhocko@suse.com, bhe@redhat.com, glider@google.com, ryabinin.a.a@gmail.com,
- elver@google.com, mhocko@kernel.org, linux-crypto@vger.kernel.org,
- akpm@linux-foundation.org, tgraf@suug.ch, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org, ljs@kernel.org,
- mason@kernel.org, aliceryhl@google.com, andrewjballance@gmail.com,
- stable@vger.kernel.org, david@kernel.org, jordan@jrife.io,
- martin.lau@kernel.org, kuba@kernel.org
-Date: Fri, 04 Dec 2026 11:54:35 +0000
-Message-ID: <179638527524.3146.15958336218339553970@kernel.org>
-In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
-References: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+To: 163wangjack@gmail.com
+Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
+ jiri@resnulli.us, davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, victor@mojatatu.com, mhm.dawod@gmail.com,
+ esalomatkina@ispras.ru, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 11:54:37 +0000
+Message-ID: <179638527754.3146.11550286389900504432@kernel.org>
+In-Reply-To: <20261201085406.228-1-163wangjack@gmail.com>
+References: <20261201085406.228-1-163wangjack@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 2 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,103 +76,237 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Incomplete fix: the TCP BPF iterator keeps the same
-  kvmalloc(GFP_NOWAIT)-under-BH-spinlock deadlock that this patch…
+- [High] The patch title says it makes CBS 'perform rate conversions in
+  signed 64-bit arithmetic', but one rate conversion in…
+- [Low] The commit message does not say what bug this patch fixes or what
+  users see.
+- [Low] The patch bundles two separate fixes under one set of Fixes:
+  tags.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a real
+  local DoS, and the patch widens it on 32-bit.
+- [Medium] This problem wasn't introduced by this patch, and the
+  changelog explicitly defers it.
+- [Low] This problem wasn't introduced by this patch, but cbs_change()
+  publishes hicredit, locredit, idleslope, sendslope and offload as…
 
 --
 
-bpf: udp: Do not call kvmalloc while holding BH spin lock
+net/sched: cbs: perform rate conversions in signed 64-bit arithmetic
 
-With this patch, bpf_iter_udp_realloc_batch() uses kmalloc instead of
-kvmalloc when it is called with GFP_NOWAIT. That call happens while the
-UDP bucket lock is held with BH disabled. The vmalloc fallback in kvmalloc
-takes plain spinlocks, so it can deadlock against softirq users of the
-same bucket lock.
+This patch casts BYTES_PER_KBIT to s64 in the CBS rate conversions, so
+they are done in signed 64-bit arithmetic on 32-bit kernels too. It also
+converts q->idleslope and q->sendslope to atomic64_t, so 64-bit loads and
+stores of them cannot tear on 32-bit kernels.
 
-> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-> index d784faf939c3b..613ea92e95b18 100644
-> --- a/net/ipv4/udp.c
-> +++ b/net/ipv4/udp.c
-> @@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
->  {
->  	union bpf_udp_iter_batch_item *new_batch;
->  
-> -	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-> -				  flags | __GFP_NOWARN);
-> +	if (flags != GFP_NOWAIT)
-> +		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-> +					  flags | __GFP_NOWARN);
-> +	else
-> +		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
-> +					 flags | __GFP_NOWARN);
+> Cast BYTES_PER_KBIT to s64 so conversions use signed 64-bit arithmetic
+> on all architecture. Convert q->idleslope and q->sendslope to atomic64_t
+> to avoid 64-bit tearing on 32-bit kernels.
 
-[Severity: High]
-Does the TCP BPF iterator need the same change? The TCP twin of this
-helper in net/ipv4/tcp_ipv4.c still calls kvmalloc unconditionally:
+[Severity: Low]
+Could the changelog describe the user-visible regression that this fixes?
 
-net/ipv4/tcp_ipv4.c:bpf_iter_tcp_realloc_batch() {
-    ...
-	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-				  flags | __GFP_NOWARN);
-    ...
-}
+Since 000db9e9ad42, BYTES_PER_KBIT comes from include/linux/units.h:
 
-bpf_iter_tcp_batch() calls it with GFP_NOWAIT while it still holds the
-bucket lock:
+#define KILO 1000UL
+#define BYTES_PER_KBIT (KILO / BITS_PER_BYTE)
 
-net/ipv4/tcp_ipv4.c:bpf_iter_tcp_batch() {
-    ...
-	/* Batch size was still too small. Hold onto the lock while we try
-	 * again with a larger batch to make sure the current bucket's size
-	 * does not change in the meantime.
-	 */
-	err = bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT);
-    ...
-}
+This makes it unsigned long. The old local definition was (1000LL / 8).
 
-For established and request sockets, that lock is the ehash bucket lock.
-It is taken with BH disabled, as bpf_iter_tcp_unlock_bucket() shows:
+On ILP32, qopt->sendslope * BYTES_PER_KBIT in cbs_change() is a 32-bit
+unsigned multiply, and the result is zero-extended into the s64 field. A
+negative sendslope such as -900000 kbit/s is stored as about +4.18e9.
+credits_from_len() in cbs_dequeue_soft() then adds credits for every
+packet, so q->credits never goes negative and software CBS never shapes.
+cbs_dump() also reports a positive sendslope to user space.
 
-	spin_unlock_bh(inet_ehash_lockp(hinfo, st->bucket));
+The same 32-bit wrap hits idleslope above about 34.36 Gbit/s. It also hits
+port_rate in cbs_set_port_rate() for speeds above 34359 Mbit/s, which
+397006ba5d91 did not fix on 32-bit.
 
-The softirq path takes the same ehash lock with a plain spin_lock(). One
-example is inet_ehash_insert(), which runs from tcp_v4_syn_recv_sock() and
-from request socket hashing.
+Could the changelog say that LP64 kernels already gave correct results,
+and that since v6.8 software CBS has not shaped at all on 32-bit kernels?
 
-Suppose the batch is larger than PAGE_SIZE (more than 512 items) and the
-GFP_NOWAIT kmalloc fails. Then __kvmalloc_node_noprof() falls back to
-__vmalloc_node_range_noprof() with the same flags. vmalloc takes plain
-spinlocks such as free_vmap_area_lock without disabling BH.
+> Fixes: 000db9e9ad42 ("net/sched: cbs: Use units.h instead of the copy of a definition")
+> Fixes: 397006ba5d91 ("net/sched: cbs: Fix integer overflow in cbs_set_port_rate()")
 
-Could this deadlock the same way as the UDP case described in the commit
-message?
+[Severity: Low]
+Should the atomic64_t conversion be a separate patch with its own Fixes:
+tag?
 
-CPU0
-  bpf_iter_tcp_batch()
-    spin_lock_bh(ehash bucket lock)
-    bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT)
-      kvmalloc -> __vmalloc_node_range_noprof()
-        spin_lock(&free_vmap_area_lock)      <- spins
+The s64 sendslope and idleslope fields come from 585d763af09c (the
+original CBS qdisc). The lockless WRITE_ONCE() stores in cbs_change() came
+from 8eb54a421a625a. Neither cited commit introduced the tearing.
 
-CPU1
-  holds free_vmap_area_lock with BH enabled
-  <irq, softirq runs on irq_exit>
-    tcp_v4_syn_recv_sock()
-      inet_ehash_insert()
-        spin_lock(same ehash bucket lock)    <- spins
+With these tags, stable tooling would apply the tearing fix only to
+kernels that contain 000db9e9ad42 or 397006ba5d91. The v4 notes also say
+the earlier Acked-by was dropped because of the atomic64_t change.
 
-As far as I can tell, TCP is the only other caller under net/ that passes
-GFP_NOWAIT to a realloc_batch helper. The Fixes tag points at
-c6307674ed82, which made both iterators reach this path.
-
-Would it make sense to fix bpf_iter_tcp_realloc_batch() in the same patch?
-If not, could the commit message mention TCP, so that backports don't
-treat the regression as fully closed?
-
-> 	if (!new_batch)
-> 		return -ENOMEM;
+> diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
+> index 1c93469c56e3d..27d08ce07ecf9 100644
+> --- a/net/sched/sch_cbs.c
+> +++ b/net/sched/sch_cbs.c
 
 [ ... ]
 
+> @@ -188,7 +188,9 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+>  		return NULL;
+>  	}
+>  	if (q->credits < 0) {
+> -		credits = timediff_to_credits(now - q->last, q->idleslope);
+> +		s64 idleslope = atomic64_read(&q->idleslope);
+> +
+> +		credits = timediff_to_credits(now - q->last, idleslope);
+
+[Severity: Medium]
+This is a pre-existing issue, and the changelog already defers it, but
+can the multiply in timediff_to_credits() overflow here?
+
+static s64 timediff_to_credits(s64 timediff, s64 slope)
+{
+	return div64_s64(timediff * slope, NSEC_PER_SEC);
+}
+
+idleslope can be as large as about 2^31 * 125 bytes/s. At that maximum,
+timediff * slope wraps once now - q->last exceeds about 34 ms. At an
+idleslope of 1 Gbit/s it wraps after about 74 s.
+
+The watchdog normally keeps this gap small. Dequeue can still run long
+after the watchdog while q->credits < 0, for example when the TX queue
+is stopped or softirqs are delayed. The wrapped product can then make
+q->credits very negative.
+
+delay_from_credits() then computes -credits * NSEC_PER_SEC, which can wrap
+again. The result is either an expiry in the past or a very large delay.
+
+On 32-bit, this patch makes idleslope values above 34.36 Gbit/s take
+effect at full size, which lowers the threshold there. LP64 is unchanged.
+
+>  
+>  		credits = q->credits + credits;
+>  		q->credits = min_t(s64, credits, q->hicredit);
+> @@ -196,7 +198,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+>  		if (q->credits < 0) {
+>  			s64 delay;
+>  
+> -			delay = delay_from_credits(q->credits, q->idleslope);
+> +			delay = delay_from_credits(q->credits, idleslope);
+>  			qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can an idleslope of zero
+or less pin a CPU here?
+
+cbs_change() stores the user-supplied idleslope with no sign or range
+check. cbs_policy only checks the attribute length, and v4 dropped the
+idleslope < 0 check.
+
+Once q->credits < 0, there are two cases:
+
+With idleslope < 0, timediff_to_credits() returns <= 0, so credits stay
+negative. delay_from_credits() returns a negative delay, so now + delay is
+already in the past.
+
+With idleslope == 0, delay_from_credits() returns S64_MAX, and
+now + S64_MAX wraps to a negative value.
+
+qdisc_watchdog_schedule_range_ns() passes this expiry to the hrtimer
+without clamping it:
+
+	hrtimer_start_range_ns(&wd->timer,
+			       ns_to_ktime(expires),
+			       delta_ns,
+			       HRTIMER_MODE_ABS_PINNED);
+
+The timer fires at once and the qdisc is rescheduled. Dequeue finds
+credits still negative and arms the timer in the past again.
+
+That looks like an endless hrtimer and NET_TX softirq loop. It only
+needs CAP_NET_ADMIN, which an unprivileged user can get in a user
+namespace, for example on a veth they own.
+
+idleslope == 0 already triggers this on every architecture, and a
+negative idleslope already did on LP64. On ILP32, the old unsigned
+multiply turned a negative idleslope into a large positive value. With
+the new (s64) cast, 32-bit kernels get this second trigger as well.
+
+The v4 notes say the watchdog busy loop will be fixed separately.
+
+>  
+>  			q->last = now;
+> @@ -213,7 +215,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+>  	/* As sendslope is a negative number, this will decrease the
+>  	 * amount of q->credits.
+>  	 */
+> -	credits = credits_from_len(len, q->sendslope,
+> +	credits = credits_from_len(len, atomic64_read(&q->sendslope),
+>  				   atomic64_read(&q->port_rate));
+>  	credits += q->credits;
+
+[Severity: High]
+Is there one more rate conversion in this function that still uses 32-bit
+arithmetic on ILP32? Just below this hunk:
+
+	if (unlikely(atomic64_read(&q->port_rate) == 0))
+		q->last = now;
+	else
+		q->last = now + div64_s64(len * NSEC_PER_SEC,
+					  atomic64_read(&q->port_rate));
+
+len is an int, and NSEC_PER_SEC is 1000000000L, which is a 32-bit long on
+ILP32. So len * NSEC_PER_SEC overflows for any len >= 3 before it is
+widened for div64_s64().
+
+For a 1500-byte packet the product wraps to 1,056,413,696. At 1 Gbit/s
+that gives q->last = now + 8 ns instead of now + 12 us. For some other
+lengths the product goes negative: len = 64 gives -424,509,440.
+
+As a result, the "previous packet is still being sent" check almost never
+waits:
+
+	if (now < q->last) {
+
+Idle credits also start to accrue from the wrong q->last.
+
+So even with the sendslope sign fixed, software CBS on 32-bit would let
+through idleslope * port_rate / (port_rate - idleslope). That means no
+shaping at all when idleslope is half the line rate, and about 33% of the
+line rate when it is 25%.
+
+Would this need (s64)len * NSEC_PER_SEC to match the subject line?
+
+[ ... ]
+
+> @@ -405,8 +407,8 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
+>  	/* Everything went OK, save the parameters used. */
+>  	WRITE_ONCE(q->hicredit, qopt->hicredit);
+>  	WRITE_ONCE(q->locredit, qopt->locredit);
+> -	WRITE_ONCE(q->idleslope, qopt->idleslope * BYTES_PER_KBIT);
+> -	WRITE_ONCE(q->sendslope, qopt->sendslope * BYTES_PER_KBIT);
+> +	atomic64_set(&q->idleslope, qopt->idleslope * (s64)BYTES_PER_KBIT);
+> +	atomic64_set(&q->sendslope, qopt->sendslope * (s64)BYTES_PER_KBIT);
+>  	WRITE_ONCE(q->offload, qopt->offload);
+
+[Severity: Low]
+This is a pre-existing issue, but can cbs_dequeue_soft() see a mix of old
+and new parameters here?
+
+qdisc_change() calls sch->ops->change() with only RTNL held, and
+cbs_change() does not take sch_tree_lock(). So these five stores are
+published one by one. Meanwhile cbs_dequeue_soft() reads idleslope,
+hicredit, sendslope and locredit at different points under the root lock.
+
+There are also data races KCSAN may report:
+
+  - cbs_dequeue_soft() reads q->hicredit and q->locredit with plain
+    loads, while cbs_change() writes them with WRITE_ONCE().
+  - cbs_disable_offload() does plain stores to q->enqueue and q->dequeue,
+    which race with plain loads in cbs_enqueue() and cbs_dequeue().
+
+The atomic64_t conversion does stop each slope from tearing, which is all
+the changelog claims. Would committing the whole parameter set under
+sch_tree_lock() be a more complete fix?
+
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aw6KwbtmeFFSf_MS%40gondor.apana.org.au
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201085406.228-1-163wangjack%40gmail.com
