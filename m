@@ -1,94 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.190.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422051;
-	b=lJwDdI0gDYzjTyIdot6+PMEKL+48Yhi8f0jDQX5HCK64MdK3cu9k1CTqdH1STpFOn9nO
-	 LbMjF6WlGVW8QwuyweKk1poQj+s4xEX3IqOHQL7ZrzYEYBX7AyZhHEtSE2ThH/P943ea9
-	 T+iiCDnx3PFB+/1XcqyDQ/hkmrXJA+Zxw6z+V+S3ArT/snFsAOM+2StsWoH+RXFmLPl5P
-	 AJ01yAo50tMd+2CpQKS+FgtLFazIuXU/zDa0s34i1rostpz+WZ/b1MbbFsyOXIbs6UNsa
-	 tPhqg1qg4U8TMiZChb1buBH19cGtY2bzntUKbzjld3qq7Rs24IlW8LVkAPtfHECJGZw==
+	t=1796422057;
+	b=HPiQt6hijJG5+76gvauVTaYRsmufTeqrHkC5jz6fq9E9JYhEqnMrg6LnejW57LQSC451
+	 QAbScRoycO+6njZxO6uf7c2KvTw1NR5+di0p4snYntfISrL/WmUk6Dssxr60gzelKO7DP
+	 i5uzfkMZe1CcZtWBNf9lfCn14BMaRMpLjKH0Zf6R4Fr7nnemMTtMlAmlLhtEg1eml8JQa
+	 9QssGD8YnPiA5sk2t7CZFkyC7TpFnhHodjyFB6u1vcMKfTk16KrtEwrzZk0IaNKC59r2x
+	 ZlizxukAM8m3JEN5Nb3FHEMpqjX8wOO/4gfKrA13ohNlntdLHH66DSNZZjRdWZaMgMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422051;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=R1mUlJvWm6A5zj5qvvVKFEQdLiwIsZD6qeDfu1XUZp8=;
-	b=MrGgJ88RRiNC0CmRXiLoBqMboDJwSUzLh7ClTuJ9Pe9kfxc8zqwqXzCKz/ojtKWW+IJ1
-	 oC1rjGG2cHMoXIa0J823i3rgbhh1PeLp0M5JpWZKPkdePYU4U+QxxPsFVYmTdjo8Pa3HP
-	 DnSBCuzbaz6396V6G1jwGQjuV7vv9RqXLLkLvacFKiZAAaCViX1fSXpYoOujrsZ3EttmJ
-	 vISWQ4T/349zp2ii8bO8VUoPpcjubbdYrP4hGeabbrdHJQiy1offUATyfenPmNM5HuA1y
-	 CCVY/v7S4tOT/LeHtrWJfTLkw+JRPWcbNyNnGzmrLJmsBT/TmBYx7mz0afRoYsr7GYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422057;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=ljSvkj3CGsuCVCNXYKDC28loLrSIZZv7ZMmfC0BRbnw=;
+	b=MF7S1apaLVxyT5L8clrCqMrHdnlPNwYdfl4qFw5OQ3fl+U39bneX8qc8MfmL8z6Gyh49
+	 wWuDTiidFx52mtfd19KBcSIWsMstVWe0iEZAMoRqOBYhLQa6J5jO9SDrCTJ+gkzF+jwIh
+	 mLqInWFHEkHm62uQUhMzy0btryao01eH1q9rnXHP30oTLt2sfqzzl6vyHNi+hCQwD3kCf
+	 e/07tTC8vajVlWd/4/xwX94I97vTpULnmZ5q1bB8Yuz/MKU5U5/IkEg6g090SRmLcfAQ2
+	 6+C3DNgMAo8guTDLPwMUrDdikWMVdOudLh1wtL3g/sCUditHfHs5adBiNfvSv6nJ04Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=G79jNi5b;
-	arc=none smtp.remote-ip=66.163.190.33
-Received: from sonic307-10.consmr.mail.ne1.yahoo.com (sonic307-10.consmr.mail.ne1.yahoo.com [66.163.190.33])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=r4SDRqVl;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05DE606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05DE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCBB606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCBB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=G79jNi5b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796422050; bh=R1mUlJvWm6A5zj5qvvVKFEQdLiwIsZD6qeDfu1XUZp8=;
- h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=G79jNi5bhGuW89ZoLUta1bz9XKaAcU2nek+R7SS0AmnPA/HVPiIGaJ26RtJKW7kjnKRIj1MPMss
- KvWMDvJx6635La9tF7SvgpnxFNKOsc/AqGaLuN6ZwEADgEe/aHwqKVPgHuWZ/bxBf/rflPqfnOCsK
- etnyVHVbL4elPqtO6il6x7SQc0YCVXp2AdFFxkB7cFhBv2fZC0HafG6g+GY8vxam76oLy3l6s7c2l
- y1dAz8I2/ZxB4adWSeoQFDzyyDGNaIe9bvVxYpVzdnYPiAH+bdfLwLkZ4E0rRFKLGMmq/NuQHtYcg
- rGm1vQ2l4rBZr45d6DN7qjjpDtl/0EYIMNQg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796422050; bh=fvTLVC8dRi2ZryAvXtKFSJMbpkxTyrLqbUo4+1tfHe9=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=QqyrgeBUn3SIMcipB67a1HWXzd5
- 1xbtQzYNQi6aoYXC5zlmDqXOMHHOIrutuFCECgoQJOmttdRyTyUv7CFNAXM0ASrmMrjYpTPtGds6W
- kB3gQZ5OzA8ROvXW0PhwBszi/VA43EniaSlZiMvWWw5UQKp2uDGougLR3L6/TO2pL8H4GRXo74/eI
- wG6tUTHmhIPslkUuZ3tVwd62qNgvVkhsro9BfSnvpPCv1o1IL3H+aPasyTE5JxSTxZ0MGXlYaEq4p
- DnlT0HqObYvFMHuaynOENsU3XTMrzIDijOvFQhinlZXJcnMkmOBytJR0WhM5T9oQyvOIW6Ij5FX1d
- GDFSk7Q==
-X-YMail-OSG: qGkRcTIVM1lh0BdFjdhScMg0Tt2jFH.5_1ZWh5JhUU8b5w0pSlkbVwgUR1HAzwb
- qD9vcKhcBe153otcpDm36_jOpiQ3NS0FEG7bipAB85c4X.9NaS2ewbFZ4g6oBQZK6ZIKaOI2iU_Q
- KbP_VM3PBVggM4PGLJzYWwKn0TRHAKHbVdiV86Z4qI25k2SZiLRK1.ODzh7pDujpm2E.M.H9khsl
- SXtAZsnMl5yMkdAcHGe3.PKtn7217Gf44QryTamyTq7GN.4b.s9WwieDmlYj1rjyMh9gpts2HoIC
- lZ75V_v.SEkJcOFSXqsDYmvhBjtqwaprE.JpzPISPFx4mbR3OykuP4TMX5elyA3sp6Ung52UdwsF
- WwANxJsTXIGpBTZTJ8.jp_HoTdv.J6xCUT63.3vRc1.Wkva139KdRjSDNd4VgGvpuXHgYrtaWnOy
- .5TYB1zC41OLBj9XNPHPP5EvF8Pl9eIZ_N4rqTr4hLCjPGB2oRnWMgXGYcyAip_1TykbhlLKMWTP
- TU8ax1TdoZ65BoaLEJYBFm48kaGsbWXkYCvpsn5UCwWU64.9rHLfylureAOX4uqwR5AGaBguG_0i
- p_0IT6fNiTyG4kHv7Xo5p1CXhSMNYkSZHpNW2wD9LGGq7nKqrOybyOweILVgtNHeMb1eaYoMdz7V
- oxWVmOAYw4Aam1O93WBvpXJm3D.L6rnWVyw07aAnVbtph4JK0wQZJmBwCdtIrx3_7GdUSMLEXFGk
- h8kDdUhB5FzpDurmjwb.lWUXL9LrUEsc2ZzDT0Tpqm55C9vvfoMgRoZ_MKM1yjQ3KM5oTOf2NvAj
- j7TRry.rRndACffJv1wR6WHoN5m03xogo_s1o1QIg9RBuavMkGtBVSXTzLayrJMg69VU1ZVg1daU
- E2J17Hp83UQgebdsuhGdTUN_wzWvcfSUYwd9wynKyr0xrS4s.8Gh6YA_E0X5S0HaXIwOz.WadR.P
- PmA5nsoIXWRDQgvX9AqPHNU2Z4f4vNHnj7NA7RLyen8Ui9XluCY6l2qBUyU1ZRbveRAemah5QYUL
- PEeKCTSN.UTAv516KgrZN2M0urm5GG_FH7mR_dfyLvNW9cnCG4SWVYuoO4RaDCrHlV2_vVzZEN_Y
- knTNBhwUhgbeqYVRJI517wlQVpoS6Wmh8hox7waORsXbJzGNNL4aqjEFfTgEgpJybmnIrAIbKFAI
- duOp_BMRCtTudcq7m68XL823ODfj72O7BQ0kI.cqwL7XPeCVswphUz_FtQ7xn0AvQE0OwGQ.o5ph
- 25oqaCCDFMXVao6gOdYCxXorEzeMBysWfXpDTfsQwWvZchrI1.dKmecFE5eD5.R_ueTLsMUWfEC9
- ZLhhErt6QkFb7G.VAw7Ss1HLDg5hTFJOeljRmJG0tI2mofGCZTLAcih4CqtUELyUZUMcEl_f3gBN
- ouiNClPuI4IyzrDpfB2yczlP3NwDf5fuKkYJX8Z8.rqpeHrk6KwB52Qv5fRZSNPgb_cJWno6O.hi
- 0I3DGHbyhRpgERjcZhkQucHf1DXRr7nR2Wdk6gPeidT6aDDoaxVcawL09sQKQ4XZTH_jhNn8itOs
- 81xpbGH9w0RvNolCi1kDpjjaYxoTGfFPi7gZScj336S_ZHrWPzpMd9OQs3Euxwm.EybElxnMD19f
- .3NvDIlw5fe5CD8Xog5ZsmVWidRa0Q_j.noapqrp4cgNsilE5SiRrkquk3tJoX3IwxcucnUKZx6y
- cKo1R85urRh0Hc7HFBSUcQfThqiKsEcRg.1YaEN3yWWw3uNbp284XG3IF0rBeuiAv2AXit04hb8d
- fh.RDrhqIYusd972IBoHjR3ttyMlsofvp_SKGKLyEPJTU2L8u4joEaGXh22BezTBO3XVpOhJmW0t
- PNQsgSX5VlHLlOKStfGACBUXTlhuqdwd5_B0EEJ7v8CO.E157wN21gnZzFhrn2Pk0w2GvQlxEGGg
- OaKeqsS7MM3s1neyxo5vE0_6Vm51lfG4QR98I7D0toXQgCpAwd.FtbRUxdnlZNE3SY3FcX4FIaHD
- 4FhKcxHaT3MYQ_fhCHCjbA45gH8bS3RIOztS4sAWh3nIXvHcf5MW3tRtSVTCH91YoIPU4AI9dZkR
- F9UQalhYcwNsaisjdLStPyarnJmYp2wF.h3kQ0hjAbll8Mky5VrtKbPe0sTTYV30Zq..rWm.SXw7
- qQFbnJzxznjkhBUVbXsTYSmtgz073BFsZCVh7pqqoI6dDrXdIX45g2na8CMH.AgNuD2u_brjVDXl
- ACF70vVcWXjT4O1qhLXApRjNZ31MlapquyGxIvcbe44uwJ9ZaVMmRuZUJFVq7aFd_bUhgkcmf0Q0
- 6RdnMewd8y4gNCAc1gupPKbrjzqKz76ods4yYtQsT.wQsg1Hwog--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: fa0e5e68-335d-4ebd-b126-fb37557cd27f
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic307.consmr.mail.ne1.yahoo.com with HTTP; Fri, 4 Dec 2026 22:07:30 +0000
-Received: by hermes--production-ir2-7c4859dc89-4b5bc (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5125743ea3a032e89433a9745372f9a8;
-          Fri, 04 Dec 2026 22:07:26 +0000 (UTC)
-Message-ID: <89d0b901-22c5-4c03-80b0-dc14749b3534@yahoo.com>
-Date: Fri, 4 Dec 2026 23:07:24 +0100
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=r4SDRqVl
+DKIM2-Signature:  i=1; m=1; t=1796422054;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:EZtuFfJKj6G8TOr/BMnDhPVhLre8
+   kLw/NKdD5h692KxyTgq+wF0a8Y43wfAz1XDrqejPgooF57HrgoLAN1mLj5URH9zmxI7LSemgqKh
+   U3R8eHYpzr24LXwwJrnBTJk5I8qGu0I8qUEOMNZ0SDb8aVZ/gRdNOo0YVDqB36A7YcSf5+u814C
+   XWjSI9fXH/Mjgd4xhIcldU0S9Wg94MQjpdrKjoBaUKAFBELK2we+1KqomBu5nDMI4GThG3tloSR
+   FIrxuC90CvsrIikSQp5+wo52YlbvsLvGa6z/AYciWV7/Tw+5yqyz5ZgMby/I7o5QVNtF1QBXVaW
+   79ND/CLcs7Q/YQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   9sCmx3uQEu55pFdXfSGyU1/ZZ79TFccft9Ck4FOymm8=:
+   ljSvkj3CGsuCVCNXYKDC28loLrSIZZv7ZMmfC0BRbnw=,
+  sha512:
+   bvy/RQGhEWC2O+IgABvuG02PyNUefR63DtLOeVSpP0pMLDpWsudt7sSUVKGjuEU8f6LNX2L8Y1nfPX6YC3Rcng==:
+   16WVvU1cEQbZNqRYa335dVmpyl3XNAVg/PW6BYowuETTdwCcAvLAD3TUaBXFdykUs8EfLj359Ydkuvg+fz8iYg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796422048; x=1797026848; i=deller@gmx.de;
+	bh=ljSvkj3CGsuCVCNXYKDC28loLrSIZZv7ZMmfC0BRbnw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=r4SDRqVlwStkzbn4D8LQPoxAaCUtnybkqJEfgO7OGwMdoAxWxmhepXo3AwnDTQTs
+	 AFUX6IlR6JyYZdFufTFFt2JyyRbYudkfaRbL6X5Pba8fQlZPiRxV1Ti1Zz3NVaVOI
+	 b6kVpIPIZ27par91VJ1YrTlfl9VJIRPHy2Xd/4rh0nHNihlz7ANJDdTHEV4krjvXC
+	 2ab0iSQ4hC33YhN+cozhZIWtG4XZuKP7q1jcjBDAyqvbuKxAqcfZGBk0pl8QVdG3q
+	 BtMcJR3DqxdCRIUR4zd9RCNfAhiPEuDQnlsdvHOXRLg4W3FuIoLWw2LCzb3Q/ICUC
+	 sXezVRerLNbmoZjxXQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MRmjq-1y1gAU1ezC-00VX4S; Fri, 04
+ Dec 2026 23:07:28 +0100
+Message-ID: <23ba8aca-d76f-406b-b202-02e623585f28@gmx.de>
+Date: Fri, 4 Dec 2026 23:07:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,341 +82,187 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v20 13/15] net: dsa: realtek: rtl8365mb: refactor QoS
- priority handling
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <9efcb80a-517c-4413-8261-4f9380e0eb83@yahoo.com>
-Content-Language: pl
-In-Reply-To: <9efcb80a-517c-4413-8261-4f9380e0eb83@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH] various fixes for viafb framebuffer
+To: Johann Klammer <klammerj@a1.net>, linux-kernel@vger.kernel.org,
+ linux-fbdev@vger.kernel.org
+References: <3f46d935-231a-412e-b58d-38fa50b6dfdd@a1.net>
+Content-Language: en-US
+From: Helge Deller <deller@gmx.de>
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <3f46d935-231a-412e-b58d-38fa50b6dfdd@a1.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-Provags-ID: V03:K1:p9fOaD9G34ca1MsrnfgL9OQinU7Di98kSorpSPpHhLHZdDZLWo6
+ GRQ4Ujz+Y1cEjU3peS/gH+uBlypHcI7Oy3SPusVi4XkWnEF/tHeY3e/b3uBOd0HEiISJfFI
+ SgE7CHisRWKL/b0RvaiDg94JOSbbUR1juxoP9MJi6NGv3Ybd2pTSQmUYLYGmEIJBPXqjPQ1
+ e7B4aFk2f3AY+azQ8s9DA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:NMWfELO5kiI=;JuPM3Je7fZbqdKCQFM0sRw4j2IX
+ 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
 
-The shared QoS layer hands the backend internal priorities that are
-802.1Q traffic types, and the backend stores them in the chip as they
-are, together with a separate per-port PCP for untagged frames. Family D
-numbers its internal priorities differently and has no separate
-untagged-PCP register, which the next patch adds.
+On 12/4/26 09:26, Johann Klammer wrote:
+> Good morning,
 
-Move the conversion between a traffic type and the chip's priority, and
-the programming of the PCP of untagged frames, behind three new hooks in
-struct rtl8365mb_family_info, as for the VLAN, PVID and L2 helpers:
-qos_iprio_to_hw, qos_hw_to_iprio and qos_set_untag_pcp. The existing
-behaviour becomes the family C implementation: the traffic type is
-stored as it is and the untagged PCP register is written as before.
-rtl8365mb_qos_qmap_init() now iterates over the chip's priorities and
-converts each one back to its traffic type. Name the qmap index
-hw_prio throughout, because it is already in the chip's numbering.
+Hello Johann,
 
-No functional change.
+> This patch adds support for doublescanned modes to IGA1. It also
+> cleans up several typoes in the hardcoded mode list and associated
+> visfb.modes that prevented those from working. The 1024x600 only
+> produced snow on my display, so I had the timing fudged by a chatbot.
+> Chat-GPT6 also claimed there was a off-by one in the timing
+> calculations. I fixed that too.(no idea if that was hallucinated or
+> not.) GPT-6 wrote the code for rescaling the cursor image for the lo-
+> res modes, and a bunch of the modelines, too. Most of the lores ones
+> were lifted from modedb without changes. They seem to work well
+> enough. -- Johann Klammer (with GPT6)
+Thank you for the patch and your efforts to enhance the driver (and
+especially for really testing the changes!).
+But to submit such patches we have some guidelines, as documented here:
+https://docs.kernel.org/process/submitting-patches.html
+In your case, please split the patch up logically into 2-3 patches,
+document what each patch fixes, add signed-off tags and send them inline
+in an email (not as attachment).
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
----
- drivers/net/dsa/realtek/rtl8365mb.h      |  26 +++++
- drivers/net/dsa/realtek/rtl8365mb_main.c |   3 +
- drivers/net/dsa/realtek/rtl8365mb_qos.c  | 119 ++++++++++++++++++-----
- drivers/net/dsa/realtek/rtl8365mb_qos.h  |   8 +-
- 4 files changed, 130 insertions(+), 26 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 9a69e85..b87b7bc 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -16,6 +16,28 @@ struct rtl8365mb_vlan4k;
- struct rtl8365mb_l2_uc;
- struct rtl8365mb_l2_mc;
- 
-+/**
-+ * struct rtl8365mb_family_info - family-specific data and operations
-+ * @family: silicon family identifier
-+ * @jam_table: family-specific initialization jam table, or NULL if the
-+ *	family needs none (family D)
-+ * @jam_size: number of entries in @jam_table, 0 if @jam_table is NULL
-+ * @ext_config_forcemode: program an external interface force-mode register
-+ * @vlan_4k_read: read a 4K VLAN table entry
-+ * @vlan_4k_write: write a 4K VLAN table entry
-+ * @vlan_port_get_pvid: read a port PVID
-+ * @vlan_port_reset_pvid: restore a port PVID to its default
-+ * @vlan_pvid_port_set: add a port to a PVID
-+ * @vlan_pvid_port_clear: remove a port from a PVID
-+ * @l2_entry_size: number of words in an L2 table entry
-+ * @l2_data_to_uc: unpack a unicast L2 table entry
-+ * @l2_uc_to_data: pack a unicast L2 table entry
-+ * @l2_data_to_mc: unpack a multicast L2 table entry
-+ * @l2_mc_to_data: pack a multicast L2 table entry
-+ * @qos_iprio_to_hw: convert a traffic type to a hardware priority
-+ * @qos_hw_to_iprio: convert a hardware priority to a traffic type
-+ * @qos_set_untag_pcp: program the per-port untagged PCP where supported
-+ */
- struct rtl8365mb_family_info {
- 	enum rtl8365mb_family family;
- 	const struct rtl8365mb_jam_tbl_entry *jam_table;
-@@ -38,6 +60,10 @@ struct rtl8365mb_family_info {
- 	void (*l2_uc_to_data)(const struct rtl8365mb_l2_uc *uc, u16 *data);
- 	void (*l2_data_to_mc)(const u16 *data, struct rtl8365mb_l2_mc *mc);
- 	void (*l2_mc_to_data)(const struct rtl8365mb_l2_mc *mc, u16 *data);
-+	int (*qos_iprio_to_hw)(u8 iprio);
-+	int (*qos_hw_to_iprio)(u8 hw);
-+	int (*qos_set_untag_pcp)(struct realtek_priv *priv, int port,
-+				 u8 untag_pcp);
- };
- 
- const struct rtl8365mb_family_info *
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 87ecb0c..57fdee5 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -840,6 +840,9 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.l2_uc_to_data = rtl8365mb_c_l2_uc_to_data,
- 	.l2_data_to_mc = rtl8365mb_c_l2_data_to_mc,
- 	.l2_mc_to_data = rtl8365mb_c_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_c_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_c_qos_hw_to_iprio,
-+	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
- /**
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-index 5b9e1ab..d422955 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-@@ -18,10 +18,12 @@
- #include <net/ieee8021q.h>
- 
- #include "realtek.h"
-+#include "rtl8365mb.h"
- #include "rtl8365mb_qos.h"
- 
--/* The chip's eight internal priorities carry 802.1Q traffic types, one
-- * internal priority per traffic type.
-+/* The shared rtl83xx-qos.c layer hands this backend internal priorities
-+ * that are 802.1Q traffic types. The chip's own priority is derived from
-+ * them through the qos_* hooks of struct rtl8365mb_family_info.
-  */
- static_assert(RTL8365MB_NUM_INTERNAL_PRIOS == IEEE8021Q_TT_MAX);
- 
-@@ -40,12 +42,12 @@ static_assert(RTL8365MB_QOS_SEL_BITS <= RTL8365MB_QOS_SEL_STRIDE);
- static_assert(RTL8365MB_QOS_SEL_STRIDE * RTL8365MB_QOS_SELS_PER_REG <=
- 	      RTL8365MB_QOS_REG_BITS);
- 
--/* qmaps: the queue id of each internal priority, one table per qmap */
-+/* qmaps: the queue id of each hardware priority, one table per qmap */
- #define RTL8365MB_QOS_QMAP_TBL_REGS \
- 	(RTL8365MB_NUM_INTERNAL_PRIOS / RTL8365MB_QOS_SELS_PER_REG)
--#define RTL8365MB_QOS_QMAP_TBL_REG(_m, _iprio) \
-+#define RTL8365MB_QOS_QMAP_TBL_REG(_m, _hw_prio) \
- 	(0x0904 + (_m) * RTL8365MB_QOS_QMAP_TBL_REGS + \
--	 (_iprio) / RTL8365MB_QOS_SELS_PER_REG)
-+	 (_hw_prio) / RTL8365MB_QOS_SELS_PER_REG)
- 
- /* The qmap each port reads, one select per port */
- #define RTL8365MB_QOS_PORT_QMAP_SEL_REG(_p) \
-@@ -218,54 +220,113 @@ static int rtl8365mb_qos_check_port(struct realtek_priv *priv, int port)
- 	return 0;
- }
- 
-+/* Family C stores the traffic type as the chip's priority */
-+int rtl8365mb_c_qos_iprio_to_hw(u8 iprio)
-+{
-+	return iprio;
-+}
-+
-+int rtl8365mb_c_qos_hw_to_iprio(u8 hw)
-+{
-+	return hw;
-+}
-+
-+int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
-+				  u8 untag_pcp)
-+{
-+	return rtl8365mb_qos_regmap_update_field(priv,
-+						 RTL8365MB_QOS_PORT_UNTAG_PCP_REG(port),
-+						 rtl8365mb_qos_sel_mask(port),
-+						 untag_pcp);
-+}
-+
-+/* Convert an internal priority (an 802.1Q traffic type) to the value the
-+ * chip uses. Return the value or a negative errno.
-+ */
-+static int rtl8365mb_qos_iprio_to_hw(struct realtek_priv *priv, u8 iprio)
-+{
-+	return rtl8365mb_get_family_info(priv)->qos_iprio_to_hw(iprio);
-+}
-+
-+/* Convert a chip priority back to an internal priority (a traffic type) */
-+static int rtl8365mb_qos_hw_to_iprio(struct realtek_priv *priv, u8 hw)
-+{
-+	return rtl8365mb_get_family_info(priv)->qos_hw_to_iprio(hw);
-+}
-+
- int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port)
- {
--	return rtl8365mb_qos_regmap_read_field(priv,
--					       RTL8365MB_QOS_PORT_PRI_REG(port),
--					       rtl8365mb_qos_sel_mask(port));
-+	int val;
-+
-+	val = rtl8365mb_qos_regmap_read_field(priv,
-+					      RTL8365MB_QOS_PORT_PRI_REG(port),
-+					      rtl8365mb_qos_sel_mask(port));
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8365mb_qos_hw_to_iprio(priv, val);
- }
- 
- int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
- 				u8 untag_pcp)
- {
--	u32 untag_reg = RTL8365MB_QOS_PORT_UNTAG_PCP_REG(port);
- 	u32 reg = RTL8365MB_QOS_PORT_PRI_REG(port);
- 	u32 mask = rtl8365mb_qos_sel_mask(port);
--	int ret;
-+	int hw, ret;
- 
- 	ret = rtl8365mb_qos_check_port(priv, port);
- 	if (ret)
- 		return ret;
- 
--	ret = rtl8365mb_qos_regmap_update_field(priv, untag_reg, mask,
--						untag_pcp);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	ret = rtl8365mb_get_family_info(priv)->qos_set_untag_pcp(priv, port,
-+								 untag_pcp);
- 	if (ret)
- 		return ret;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- int rtl8365mb_qos_set_pcp_prio(struct realtek_priv *priv, u8 pcp, u8 iprio)
- {
- 	u32 reg = RTL8365MB_QOS_1Q_REMAP_REG(pcp);
- 	u32 mask = rtl8365mb_qos_sel_mask(pcp);
-+	int hw;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- int rtl8365mb_qos_get_dscp_prio(struct realtek_priv *priv, u8 dscp)
- {
--	return rtl8365mb_qos_regmap_read_field(priv,
--					       RTL8365MB_QOS_DSCP_PRI_REG(dscp),
--					       rtl8365mb_qos_sel_mask(dscp));
-+	int val;
-+
-+	val = rtl8365mb_qos_regmap_read_field(priv,
-+					      RTL8365MB_QOS_DSCP_PRI_REG(dscp),
-+					      rtl8365mb_qos_sel_mask(dscp));
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8365mb_qos_hw_to_iprio(priv, val);
- }
- 
- int rtl8365mb_qos_set_dscp_prio(struct realtek_priv *priv, u8 dscp, u8 iprio)
- {
- 	u32 reg = RTL8365MB_QOS_DSCP_PRI_REG(dscp);
- 	u32 mask = rtl8365mb_qos_sel_mask(dscp);
-+	int hw;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- static int rtl8365mb_qos_set_port_qmap(struct realtek_priv *priv, int port,
-@@ -280,10 +341,10 @@ static int rtl8365mb_qos_set_port_qmap(struct realtek_priv *priv, int port,
- }
- 
- static int rtl8365mb_qos_set_qmap_qid(struct realtek_priv *priv, int qmap,
--				      u8 iprio, u8 qid)
-+				      u8 hw_prio, u8 qid)
- {
--	u32 reg = RTL8365MB_QOS_QMAP_TBL_REG(qmap, iprio);
--	u32 mask = rtl8365mb_qos_sel_mask(iprio);
-+	u32 reg = RTL8365MB_QOS_QMAP_TBL_REG(qmap, hw_prio);
-+	u32 mask = rtl8365mb_qos_sel_mask(hw_prio);
- 
- 	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, qid);
- }
-@@ -306,19 +367,27 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
- {
- 	unsigned int nq = priv->ds.num_tx_queues;
- 	struct dsa_port *dp;
--	int iprio, ret;
-+	int hw_prio, ret;
- 
--	for (iprio = 0; iprio < RTL8365MB_NUM_INTERNAL_PRIOS; iprio++) {
--		int tc = ieee8021q_tt_to_tc(iprio, nq);
-+	/* The table is indexed by the chip's priority, not by the traffic
-+	 * type.
-+	 */
-+	for (hw_prio = 0; hw_prio < RTL8365MB_NUM_INTERNAL_PRIOS; hw_prio++) {
-+		int tt = rtl8365mb_qos_hw_to_iprio(priv, hw_prio);
-+		int tc;
- 		u8 qid;
- 
-+		if (tt < 0)
-+			return tt;
-+
-+		tc = ieee8021q_tt_to_tc(tt, nq);
- 		if (tc < 0)
- 			return tc;
- 
- 		qid = rtl8365mb_qos_tc_to_qid(nq, tc);
- 		ret = rtl8365mb_qos_set_qmap_qid(priv,
- 						 RTL8365MB_QOS_QMAP_DEFAULT,
--						 iprio, qid);
-+						 hw_prio, qid);
- 		if (ret)
- 			return ret;
- 	}
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.h b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-index 9602807..70c50ab 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_qos.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-@@ -14,7 +14,7 @@ struct realtek_priv;
- /* Ports the QoS code handles */
- #define RTL8365MB_QOS_MAX_PORTS		8
- 
--/* Internal priority -> queue id tables (qmaps) */
-+/* Hardware priority -> queue id tables (qmaps) */
- #define RTL8365MB_QOS_NUM_QMAPS		8
- 
- int rtl8365mb_qos_pridec_init(struct realtek_priv *priv);
-@@ -30,4 +30,10 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
- int rtl8365mb_qos_get_apptrust(struct realtek_priv *priv, int port, bool *trust,
- 			       unsigned int n);
- 
-+/* Hooks of struct rtl8365mb_family_info, one set per chip family */
-+int rtl8365mb_c_qos_iprio_to_hw(u8 iprio);
-+int rtl8365mb_c_qos_hw_to_iprio(u8 hw);
-+int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
-+				  u8 untag_pcp);
-+
- #endif /* _REALTEK_RTL8365MB_QOS_H */
---
-2.53.0
-
+Thanks!
+Helge
