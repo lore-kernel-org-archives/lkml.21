@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410276;
-	b=iQgu5PR43yAqdg0KZc7Gf4mU8vXKUT8Gf1GQddvK1q0BNLC4/25zynPmt1/H6mXbVMAV
-	 5pyo9NuYr73WIk2wKk68zwzxT9/V/HZe0pcBC0YUR2C0ohAR+TPpL0tT2MMIW28qqbw+H
-	 hGzTZWvdZA81VRjQbU2HLRlbSPDc5ArrFTqhUtyswO4/xXhcFcluK1kMAkuHP7nRvDc16
-	 eeHBJMjbdULYGdw6mofxySZZM2txRO/eyiBucybSh2JlGWlv24Ry13vWl3PWZ0w2pbmwa
-	 f9x2sGk27DGWreznoyOcP0hv0Aq7GkSr+wBtrBIBQnbrqR4opeAzeHXTzNGUxPe2t5w==
+	t=1796410284;
+	b=m4NA79bEL5KWhHKAzCl7nmKs0llsX6JwjIrT64FaZvsxdN2T3SR/s7MeDDIlYpTZuORt
+	 OEh1ur9RaXDuaPplnpMKX31OdiEg0cUmpRpf+hz3Jrj+fB9to8UCYacbj0dZgaU7pkLF7
+	 VtYSmBGNGGCM5va71A6JFZ3yqTjtJZYCQAdBP3tUlj2hNfsxKcSqAdUEdf+ekDmR1Mu2O
+	 sLga/OVQI0yPONTUvMHSBjMKeTCBXD2aRXU/U1S5qBKQ437gk3p64GadeROsqUXPeEGbz
+	 7kR7Xv1VN65pCKzqHMPNQYH7bv1wrEjfjEHFNC9HpAcZ4RVqgYtVwhDKw9nptubNwVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410284;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BHxG5YFNtnid9qIxd8SBhxatlhJP1Rr7jw0lfnb9a5g=;
-	b=kYvf4+ASiby36QIVc2HE9Ccb0QKTlrpXV4h9WF5FFJQRBc1wQ73uagcph45f+CJSw2Mr
-	 vop8pvDdmKxMOJOCASIaL5hgY5pSYJxUR8rO8C8StHuNH0eBnXE6L9lZm1jd9WiRuyT98
-	 Ci7QynxqNRK/78BfG8lCs/hmvImcY5Ii5r//hgjs225f9sev93VA0czwgqgfIzmjjUhWG
-	 q80EgWyp3rSeYfURGQTWkMTd77ldUUaoLU4k8r95OvkmJdKBu2JvT30uvSL+bnYEMLA1Q
-	 lPM9IsB1uofwo7KKMZj8z0dYyxHay1lJ2pqgEwuR7cZ5D4XtHXzDD9dmwe7MXt1aF5Q==
+	bh=k/k6TO+PW87M89qc4/im/+kbSca9GMVJc6Jova6ZzuM=;
+	b=xZIMxokQ15N2nkRhoRPOqYqqXsBVVhzqZ/57nu1E64DNaCo+cgoBVFJkUudDcn2P7uvu
+	 x7KcnsNxbuQM0t6E+tOYC7I1evEfSrVBJtzLrTgdpTa1fidWQmkvzI3ZnGe4et9t0TNMv
+	 penW7Ka5PRmsXLwCf3GNp89QeWOOZohTZu5QvYbHRlcYQaZ6g66jxPP4AP6vus8tU0SfC
+	 Ewv8kzabkVA9HlmpYkefmDQog5dZWZ0XNLjJ30jyNe6beIEQ2Tsks5rPJbUheDTPQh44j
+	 fak40bul+J0cbgxo3dbPK4DfVlY3lywaC8dem9Ay3fH+cfyWEI++bjcnwZ3Po2TZlLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVA6G3wt;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bW7/slir";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57576606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57576606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E51B606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:51:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E51B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVA6G3wt
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so383696eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:51:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bW7/slir
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38747f42472so2081625eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:51:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410275; x=1797015075; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410283; x=1797015083; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BHxG5YFNtnid9qIxd8SBhxatlhJP1Rr7jw0lfnb9a5g=;
-        b=sVA6G3wtdVhks53XDqZloXbIrRv2QirEx3/FYEdmMzykiNyNCQvxSlhdJ3usnBliuZ
-         09UHyxn7YRyiCcMAvJ3jtKvk0iZeLWlVNJxRPj1KhW7qjTvypckTmWE/OYSlTWcO1XdQ
-         bobGhu2qCUXKF0LhoMBgLT4kuUTlX16EsWc81q1V2efZ1Jwand3mQ/8XN40MuKMMRl/x
-         qO4DhdI9Pk1Vbw4viMIWJZpxEmDvsjAgJuxx6BgWhUg+bnXy/LA0ZkPsOUV99IhpICBg
-         MDLzLLeh/epJqLNrzVVdk1FEicZ7MF55hOBMiXpm0fG3u1Rdno3mL38Uw0dG0eYG8fEP
-         XZew==
+        bh=k/k6TO+PW87M89qc4/im/+kbSca9GMVJc6Jova6ZzuM=;
+        b=bW7/slir/Z6PmgM76lnbYAhKlNiyxpWAEkjGdC1oz8k8lbUo7r3Vtj41SUBVsTE3/3
+         GgcnQDvbzayX9d3h1EUEnYZE5bgT5wv7O+mdgSfzvnZdom0Vtv86D6H65aFuSd22G6yF
+         UqDtNPTLeIzH4JrW0nFJuIw1NkwaGmrlKqtYmCbocbZ+VsPgWyIKROq6Yq+CYsus7+tT
+         1TMxkfCzFYpVEgxlLTkia1ICcNMA3qS8UvD2eWanMRISRDpLCdpmittf/VytY9UvZjiQ
+         NcJqJCjMdL0xDeuqIAhaqelxoGUKBt+BrFi9uXkE1N3Css3orLgnWcIEhRTOYHq0Blj4
+         3zhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410275; x=1797015075;
+        d=1e100.net; s=20260707; t=1796410283; x=1797015083;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BHxG5YFNtnid9qIxd8SBhxatlhJP1Rr7jw0lfnb9a5g=;
-        b=x0k3vILMiMm82dZ/7rkB91AFJkiBlfY9mrEA3fz/OvIlnCoU49HJAXTS4uihDSmUap
-         dW2HkPIcHtUAFpTtldTnSufXOtfb5hPwgCU/0xcO3902/2w3wsnIirJc5EqHZmXNVjCq
-         jiakBPQuqELrMgq3K8rKlSOVheJ8nk3Aq6bPghi3qREJLkOMGgE8Epu9ADCWfc0SivUs
-         IxNQbyKL4L6BJyrkvxbryv23RnPi6GoUFyRkazxSZOhRalc+JY+LuzdIkDK4tZ+LHNuk
-         hyPRmM2D5O4h5Vrtgl7ov5f2m+8fQ5TptLftniV4ystHC1hIGZ1ckfq/YjNbwiWmzpnX
-         A9cg==
-X-Forwarded-Encrypted: i=1; AL+hErE0VOeXtKyqDVlJroQ48ZafAFJXUCaUqyZwxrZUHxwGARqy/MnWN2AxPYPVC0I/d5lAk+VmvKMogycH3lI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmN0BZcXS0YLIFC5l1hO1/CsHGEs5pP4+5+9Ocxdq6oQW24yLz
-	NhAV/P6zGIzAzUDpBwriAcRxcl5YQU09z+SPKfVstpYgTgtA/rRMNgqS5SmFw2zq
-X-Gm-Gg: AZFdTZcYFs4kXoVHddEZUdFMoYJW4W8nMX7OPCq/vEsUDTsWjC52kXYKItHJX5dq0oh
-	Ic39jmZUlECPgikfq930aoleGdwmNnxPQg90EPtoGvEan0KyFdhywMLNO2dzFM5yESdyTbQGMJu
-	IfJ3vdgqaXqd+dXleD7e/vDHLqSZ/eB+h/5B3KxMMLd4RnaNmVUxOFFDSaNlP5F6e+do4T51zMb
-	Twbpg3OuOf89WAwgpXmId8lQL/OU6tcy2mSjuVJlAyi4vXlf3CAMRMBPi0GU9H2+5Sex1C0tzSU
-	XfgkpdLl6AmvwExqjtobEH4EjRk5vMFQG570LZeGXXAXNY9qy8yRDmXnviYd3yk0gPPYS9CXApz
-	URdJrKwqjMy61jXwWP2K1AisBRMj7CbCksVtl6SRyK1aT4PmBV5O9RrrZyEEBOftFpKRkabHQAp
-	XZvT7cidlz9xE73jXr/glBIkE7YpACO6RHuJr3lMJvL9OXFD/83NPFQAEKTkSduGY1IdniFMxnQ
-	Jl5Fk5YBPeM3jXLjTdHBH/Eoqo7Exbe74rjchy0m3U+w+moacm2xUzJ6nuUqOuz4LsnA7EuqGGQ
-	jwyHLmqaGn9TdYIVTqPaJexzbhsYEPwjfcbNPGbu1FrdTXDNaHab0xgAzY6Ov2Nr5Fw=
-X-Received: by 2002:a05:693c:63cf:b0:387:4b50:f0e7 with SMTP id 5a478bee46e88-3875217d870mr2527075eec.32.1796410275294;
-        Fri, 04 Dec 2026 10:51:15 -0800 (PST)
+        bh=k/k6TO+PW87M89qc4/im/+kbSca9GMVJc6Jova6ZzuM=;
+        b=jiNKm3Ltgx9+gz1w22cpRNoOloXIM/Evk8UgL3J05jpDcbUo+y/yQnnp/ikTK4SFUR
+         fTCI0WlQsE1XrbKFHwK+k6fR/HuJxFQKGpp7KW5IJbXAtgz0TResRdsipTCg+sJlLu4e
+         nW/8aikDFB1GQh7GqHPDfzO//oTtFyQGkFn08ZNYV7WQnP+kfbW5nxIpAWs4p3twHDXn
+         9G4sVrO26RlD5qGs/iQdtKRrVzYTPSFjXQMRW6qHD2nH/Cjqo2LKh6cdz9GT9rDBUzX7
+         nBqDiFdOykoA0Usc9cuUOfsXOfHPKPkuHRoRC9EQJ0oT0cF7828sX+7x6yJVzJ7eJYi2
+         ki/g==
+X-Forwarded-Encrypted: i=1; AL+hErG8yIwWOw0LTGIGTKhBUey21YkEhK++EQUo/wlIPFK7sS5+p/470+Ce6m9RYWWuTpzzTTNd/tjNPPDkcec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0xntfAIGAByASvSXP5o7htnXYwihh0qNySgoZ/pFaFkpM+jaA
+	/xefj5CLbVZwm51yJIIbcmdUPSDKhVkGRYHoUXNb1lcRvBsR5YkwShUi
+X-Gm-Gg: AZFdTZfgTZgE5Hs3iR8IYVN9QR5gUQHtlTSKaQe1UZLF/Bskq0B3oQSFDh+/E6HpWqR
+	8H/VzJ7JtxDPDx0ElQoE1Llqtzib86g1WUE8t6l9qrcLyP37j0n18p3fQVufL+uAeYSPKwbRQ4r
+	wgegIpSTjvBL21gN2SQb+vmq/BF6jiCIcALwQTtIeJ47vOSqUVTpcgtqkXzw/V0w3iR6DhhBhUQ
+	Rla0Y85qGO3Lytbci7xzrVAo08c3M5PDdnP0IfIWYfwhzbQjuiKRD6bRlZCppIA+x7JejvdepCN
+	PEZ4ndhoZnCDdYCodC47nbdyJ2MSTzkvmEtq+Mgh/rf2tepH+sVHGNf6b8O4ySBbLmNvBU7HnUE
+	sTW1h+cMBsnrBOfb299+ol3cytaeSkuqBZgRspqrOMizT6xZYihxJamC0N3wXiUhfEgzqIj2zex
+	TGnfdrnwJq3kDcIJDro9to1U1PjjUuzCwqKmfibQlCB/W1pi1bLkhaA0aHY+j9UWhMUd+MKYbeM
+	5TF/cADkmUfXhm7qO7mH/cSvtG21U/gImKhR/rxVkj7PLcKyXXFiFsFR823XX/t+GpA2CWN4YcG
+	JYsRbIo17zXJsLrYuOlZfe5Roe9wBpOwvIU+QuCGE0ySoKCKPImu2dF1xocaiwy6kK4=
+X-Received: by 2002:a05:7301:5f8a:b0:387:4e3b:1f69 with SMTP id 5a478bee46e88-38752139c13mr3507412eec.14.1796410283222;
+        Fri, 04 Dec 2026 10:51:23 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm11182413eec.3.2026.12.04.10.51.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm10055587eec.20.2026.12.04.10.51.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:51:14 -0800 (PST)
+        Fri, 04 Dec 2026 10:51:22 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Casey Schaufler <casey@schaufler-ca.com>
-Cc: Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
-	linux-security-module@vger.kernel.org,
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] smack: Hold rcu_read_lock() for the IPv6 host label lookups
-Date: Fri,  4 Dec 2026 10:51:12 -0800
-Message-Id: <20261204185112.1687982-1-praneethb2002@gmail.com>
+Subject: [PATCH ath-next] wifi: ath11k: Hold the ring lock when returning a monitor link descriptor
+Date: Fri,  4 Dec 2026 10:51:20 -0800
+Message-Id: <20261204185120.1688129-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,116 +99,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smack_ipv6host_label() walks smk_net6addr_list with
-list_for_each_entry_rcu(), and its comment says that the caller must
-hold the RCU read lock. The IPv4 lookups do this: smk_ipv4_check() and
-smack_inet_conn_request() take rcu_read_lock() around
-smack_ipv4host_label(). The IPv6 lookups in process context do not:
-smack_socket_connect() and smack_socket_sendmsg() call it directly with
-SMACK_IPV6_SECMARK_LABELING, and smk_ipv6_port_check() calls it from the
-same two hooks with SMACK_IPV6_PORT_LABELING. Only the receive path,
-smack_socket_sock_rcv_skb(), runs inside an RCU read-side section.
+ath11k_dp_rx_monitor_link_desc_return() writes an entry into a source
+ring with ath11k_hal_srng_access_begin(),
+ath11k_hal_srng_src_get_next_entry() and ath11k_hal_srng_access_end().
+All three assert with lockdep_assert_held() that srng->lock is held, but
+this function never takes it. On chips with rxdma1_enable (IPQ8074,
+IPQ6018, QCN9074, IPQ5018) it is called for every link descriptor in
+monitor mode, so a kernel with lockdep warns three times per call.
 
-smk_write_net6addr() adds entries with list_add_rcu() while these
-lookups run. Entries and labels are never freed, so this is not a
-use-after-free. But the walk is outside any reader section, and with
-CONFIG_PROVE_RCU_LIST an IPv6 connect() warns:
+The ring it uses there, rxdma_mon_desc_ring, is only written by the
+monitor path under pmon->mon_lock, so this is not a data race today.
+The function would also pick wbm_desc_rel_ring on chips without
+rxdma1, and that ring is shared with ath11k_dp_rx_link_desc_return(),
+which takes srng->lock. No current caller reaches that branch.
 
-  WARNING: suspicious RCU usage
-  security/smack/smack_lsm.c:2590 RCU-list traversed in non-reader section!!
-  ...
-  Call Trace:
-   lockdep_rcu_suspicious+0x11a/0x160
-   smack_ipv6host_label+0x71/0x110
-   smk_ipv6_port_check+0x63/0x530
-   security_socket_connect+0x27/0x60
-   __sys_connect+0xc0/0x140
+Take srng->lock around the ring access, as
+ath11k_dp_rx_link_desc_return() and ath11k_dp_link_desc_setup() do. Each
+ring has its own lock class, so nesting it under the destination ring
+lock held by the callers does not trigger lockdep.
 
-Take rcu_read_lock() around the lookups. The returned smack_known is
-never freed, so it can be used after the unlock, as
-smack_inet_conn_request() already does.
+The missing lock was found by a static check that turns lockdep
+assertions into Clang context-analysis requirements on the callers.
+Compile tested only.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
-
-Fixes: 21abb1ec414c ("Smack: IPv6 host labeling")
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
 
 Notes:
     This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
+    A lockdep_assert_held() at the start of a function is turned into a Clang
+    context-analysis requirement (__must_hold) on that function, and Clang 23
+    with CONFIG_WARN_CONTEXT_ANALYSIS then checks every caller. No LLM was
+    involved in finding the bug. The patch and changelog were drafted with
+    Claude Opus 5.5. I reviewed the patch and take responsibility for it.
     
     Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). smack_lsm.o builds without warnings in both the
-    SMACK_IPV6_PORT_LABELING and SMACK_IPV6_SECMARK_LABELING variants.
-    Booted next-20261116 in QEMU with CONFIG_PROVE_RCU_LIST and
-    lsm=landlock,lockdown,yama,smack. Without the patch, sshd's IPv6
-    connect() at boot gives the warning above. With the patch, a UDP
-    connect() to 2001:db8::1 gives no warning, and /proc/lockdep_stats
-    still shows debug_locks: 1 afterwards. The SECMARK and sendmsg() paths
-    were compiled but not run.
-    
-    The same kernel also warns at three other Smack list walks that this
-    patch does not touch: smk_copy_rules() from smack_cred_prepare(),
-    smk_access_entry() from smk_tskacc(), and smk_find_entry() from
-    smack_sb_eat_lsm_opts(). Those lists are also never freed. I left them
-    out to keep this patch to the IPv6 lookups that the comment covers.
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not seen the warning myself.
 
- security/smack/smack_lsm.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
-index 2192cdcabfe2..ab124cd3a843 100644
---- a/security/smack/smack_lsm.c
-+++ b/security/smack/smack_lsm.c
-@@ -2861,6 +2861,7 @@ static int smk_ipv6_port_check(struct sock *sk, struct sockaddr_in6 *address,
- 	unsigned short port;
- 	struct smack_known *object;
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b343a5..e3844bfb0dd5 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -4542,7 +4542,7 @@ int ath11k_dp_rx_monitor_link_desc_return(struct ath11k *ar,
+ {
+ 	struct ath11k_pdev_dp *dp = &ar->dp;
+ 	struct dp_srng *dp_srng;
+-	void *hal_srng;
++	struct hal_srng *hal_srng;
+ 	void *src_srng_desc;
+ 	int ret = 0;
  
-+	rcu_read_lock();
- 	if (act == SMK_RECEIVING) {
- 		skp = smack_ipv6host_label(address);
- 		object = ssp->smk_in;
-@@ -2868,6 +2869,7 @@ static int smk_ipv6_port_check(struct sock *sk, struct sockaddr_in6 *address,
- 		skp = ssp->smk_out;
- 		object = smack_ipv6host_label(address);
+@@ -4554,6 +4554,8 @@ int ath11k_dp_rx_monitor_link_desc_return(struct ath11k *ar,
+ 		hal_srng = &ar->ab->hal.srng_list[dp_srng->ring_id];
  	}
-+	rcu_read_unlock();
  
- 	/*
- 	 * The other end is a single label host.
-@@ -3095,8 +3097,11 @@ static int smack_socket_connect(struct socket *sock, struct sockaddr *sap,
++	spin_lock_bh(&hal_srng->lock);
++
+ 	ath11k_hal_srng_access_begin(ar->ab, hal_srng);
  
- 		if (addrlen < SIN6_LEN_RFC2133)
- 			return 0;
--		if (__is_defined(SMACK_IPV6_SECMARK_LABELING))
-+		if (__is_defined(SMACK_IPV6_SECMARK_LABELING)) {
-+			rcu_read_lock();
- 			rsp = smack_ipv6host_label(sip);
-+			rcu_read_unlock();
-+		}
- 		if (rsp != NULL) {
- 			struct socket_smack *ssp = smack_sock(sock->sk);
+ 	src_srng_desc = ath11k_hal_srng_src_get_next_entry(ar->ab, hal_srng);
+@@ -4569,6 +4571,9 @@ int ath11k_dp_rx_monitor_link_desc_return(struct ath11k *ar,
+ 	}
  
-@@ -4078,7 +4083,9 @@ static int smack_socket_sendmsg(struct socket *sock, struct msghdr *msg,
- 		    sap->sin6_family != AF_INET6)
- 			return -EINVAL;
- #ifdef SMACK_IPV6_SECMARK_LABELING
-+		rcu_read_lock();
- 		rsp = smack_ipv6host_label(sap);
-+		rcu_read_unlock();
- 		if (rsp != NULL)
- 			rc = smk_ipv6_check(ssp->smk_out, rsp, sap,
- 						SMK_CONNECTING);
+ 	ath11k_hal_srng_access_end(ar->ab, hal_srng);
++
++	spin_unlock_bh(&hal_srng->lock);
++
+ 	return ret;
+ }
+ 
 -- 
 2.25.1
 
