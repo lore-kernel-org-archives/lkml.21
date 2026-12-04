@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358214;
-	b=uym1tzzMN9giDkDCv70hlG1mmD7pp8Vq9uG38QPWy4kTbKO5kD5PJ0PFIae+BsK5wbCz
-	 cu9B+1uPYPc4WDVuDZlST2swGHFfpBScWHZwBtC18yduATAK2Bl9s5OxjgkaU+9tGMLWl
-	 RqRPBcXSJ75lA8GBmNe72pB+nhv8BZ4go3WpLYTPvaCWU53qpFQsNH+8I1z0fTVNC7UAy
-	 XIFXVsZnDVcB9TwdizZPxtlptVHpxHgIpVg5b2UgM5n42k+m+vNG52e5FNRZizLdVQce2
-	 x56CHyiB4jfDd5GJVQTsVDmmxc+LNRrSihqEesk7Zcd3rhKLzaS0s1KsmWHFPkSTbSg==
+	t=1796358227;
+	b=PBFUzNpfnRtzGhtYMFHw5DucHmGs1g1Wm/a3n0liVAXVulgXha125x3L4ZfADQX0F3Cw
+	 HEfdJKELVj/VTgYdFxIPi7il86Xz7N7PZXjlwptmu1Nbwp1rIDJTWH89oZtc0ORh9ma0N
+	 fiIww1OfCd5kVEwAs4SYmSY+ND76lYEHk/bu9RMYXNKdQYfph/BO7s1ZF6z2kjjd9Ou61
+	 ECDePu5AvCbQrq4xsyedDd5sg9Kd3MQqrEUZCY2I3oC3Yr8fZD0Ame228GH+GNjxB3ifu
+	 hd3tsXQi6We16t9sAoUcok5c+ERLXdMPwoJGFIUWguBbSPcrTe1pt2V7IzUbW+Pz5oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358214;
-	h=DMARC-Filter:DKIM-Signature:Date:X-Mailer:To:From:Subject:Message-Id:
-	 X-Lms-Return-Path:Received:References:Cc:Mime-Version:X-Original-From:
-	 Content-Type:Content-Transfer-Encoding:In-Reply-To;
-	bh=w8crNqIRKtvoENmIsPMHyz3Ar6l9h6sDiBjjG5W6cqQ=;
-	b=Kp8Ryed6g20Xe8ca/2yjdP7DNXULJSlshOz/FAcMH0NTUcRWQS/N5QdD6rcDnKB+fewO
-	 KBaJ1loKTMuoqP1TxIpDTRCVyc2DPleEIWb7666jTswxMSnZ+2oke385UAPQzc51FabtA
-	 Zp7IFX50LBfzVtUS0QL2fhxjc2xbhkwwnyK9OkrsrUtrsoG/kx2kSPeNAVysAwWTnBKoY
-	 c71Rc0CulX1XRat479X1j4cuIsdtn1QYpI8G3u3lOQ0Y/KNuVdGVZgTtdYVpEJUldQ3UJ
-	 z5ROZZoeGwfCxA5e+t9c5KrC64ortFDaMJwrcPRcOoieFaIr2jQ6k72NqQo/hz74ZLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358227;
+	h=DMARC-Filter:DKIM-Signature:X-Original-From:Subject:Date:Message-Id:
+	 X-Mailer:References:Received:To:Mime-Version:In-Reply-To:
+	 X-Lms-Return-Path:Content-Type:Cc:From:Content-Transfer-Encoding;
+	bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
+	b=4Ajjsmq40chT1rJRdLzfpUBmqzRsqVnUaKHTwjjOUsC2O8ZfiYBr/o9Ew115BVrlsElL
+	 YtDjGfBdg+svB0DyqiUHyEMbUapH2CL5Cym9KHn/uLev1YJtZDnOM7aTX+1gbsTeb6WsP
+	 aZ25fXGZnj8YgEMltop7ckl8ax4qew4bo4FzdPo89mopcuX6gsssjHVTSUuFwFwqvrxRH
+	 QmROCsqHtFB3yQWU8jDvxXi9ZdPIjA0w1uj70IW6rWcvM+GJKtt0E6GSkb7eXxnmOnD21
+	 nmzZ4w5tIbDuR27D+Tt1AefggJWFVwAG0embfVD/duP/KLeKy+F06OFeIpeRehIEH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=deepcomputing.io;
 	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=il2v845L;
-	arc=none smtp.remote-ip=209.127.231.36
-Received: from va-2-36.ptr.blmpb.com (va-2-36.ptr.blmpb.com [209.127.231.36])
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2;
+	arc=none smtp.remote-ip=209.127.231.38
+Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEFE606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEFE606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1B7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1B7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=il2v845L
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358209;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358218;
   h=from:subject:mime-version:from:date:message-id:subject:to:cc:
  reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=w8crNqIRKtvoENmIsPMHyz3Ar6l9h6sDiBjjG5W6cqQ=;
- b=il2v845LpjUcDHkrJ0fRuXf+IPiNNSjT617KHxl9xcDp1OMU7K81Uy3UhtxA6FeOuCNQBo
- mxTav+ljfEA6VH+iiPYOG2d3ROS3FUVVLCmrJ2ReqvcDtGDuRqXdWCZkPThERgzKtQXgiq
- fSO4HX6Qu5YvUGRHpU5MC+lqObKnDJpCfKIxLeaslo/Xo0NiMkpT7RjO3lUpm55XfDhKvc
- EDsvxFmT6onEBBfnF0+ZKlO+L6rEgCey++/282enUiR1jPUbw7ba+wS8vSbxD2YCK93uhq
- dp0PbwGSwZFCR2DcHfq44/HTZV++ROA+1i4dC6h/KvW1hKRMzwCAS6ALdEo1YQ==
-Date: Fri,  4 Dec 2026 12:23:18 +0800
+ bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
+ b=kj6wHnL2IpUxzYfryly+audnnbl0KujIvChyFC7LkL21ycUHrxVauQMMTDELu6i7E78p5J
+ fMmrGiNFPxXrlCio557uPfx43Ey9eyuosa1V3SfLE78aUQpl/sT2z2rGWK0nUZ6DtwfAvy
+ W3eagwgCLBAVe6Q5R4lQtBMib2eRcBHrGTz0RUr9MebGdMGi9KpGCxswuScIw6kEMQaCTi
+ TACDrNxMla4OOwjSWIuWUwGR98IhaWBqZueMvvN3au7qtFVDJjADi3GMZtOn/lx0Ugi9ff
+ ew/Ryln0zmoizVc7xjnikrgb9w/dx4/M4LEUCe6hjmrXKioHi9sivPOpiziH9g==
+X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
+Subject: Re: [PATCH 1/9] dt-bindings: bus: Add SpacemiT K3 eSPI controller
+Date: Fri,  4 Dec 2026 12:23:28 +0800
+Message-Id: <20261204042328.2985592-1-yang.wang@deepcomputing.io>
 X-Mailer: git-send-email 2.43.0
-To: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-From: "Wang Yang" <yang.wang@deepcomputing.io>
-Subject: Re: [PATCH 2/9] dt-bindings: embedded-controller: Add SpacemiT K3 EC window
-Message-Id: <20261204042318.2985551-1-yang.wang@deepcomputing.io>
-X-Lms-Return-Path: <lba+26b12403f+5fbd50+vger.kernel.org+yang.wang@deepcomputing.io>
-Received: from ubuntu.. ([218.17.141.187]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:23:26 +0800
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>  <20261118085742.1817536-3-yang.wang@deepcomputing.io>  <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Benson Leung" <bleung@chromium.org>, 
-	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
-	"Guenter Roeck" <groeck@chromium.org>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, 
-	"Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
-	"Sandie Cao" <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>, 
-	<chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>, 
-	<spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>  <20261118085742.1817536-2-yang.wang@deepcomputing.io>  <20261118-backdrop-scrap-1bee34e06336@spud> <av4iWQb33bya48G1@aurel32.net>  <20261119090553.1886090-1-yang.wang@deepcomputing.io>  <20261119-defy-stumbling-72b230220a49@spud>  <20261119-celibacy-parole-87117f5578a9@spud>
+Received: from ubuntu.. ([218.17.141.187]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:23:35 +0800
+To: "Conor Dooley" <conor@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,24 +60,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
+In-Reply-To: <20261119-celibacy-parole-87117f5578a9@spud>
+X-Lms-Return-Path: <lba+26b124048+f321d9+vger.kernel.org+yang.wang@deepcomputing.io>
 Content-Type: text/plain; charset=UTF-8
+Cc: "Aurelien Jarno" <aurelien@aurel32.net>, "Yixun Lan" <dlan@kernel.org>, 
+	"Benson Leung" <bleung@chromium.org>, 
+	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
+	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
+	"Guenter Roeck" <groeck@chromium.org>, "Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, 
+	"Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
+	"Sandie Cao" <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>, 
+	<chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>, 
+	<spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
+	<linux-spi@vger.kernel.org>, <broonie@kernel.org>, 
+	<yh_chung@aspeedtech.co>
+From: "Wang Yang" <yang.wang@deepcomputing.io>
 Content-Transfer-Encoding: 7bit
-In-Reply-To: <DN8EMGRBM0PU.1S1QH1UEKO0O7@linux.spacemit.com>
 
-Hi Troy,
-
+Hi Conor and Aur=C3=A9lien,
 
 
-Thank you for catching the binding order and for asking about
 
-savedefconfig. In v2, patch 5 adds the EC binding before patch 6
+Thank you for clarifying the terminology and for pointing me to the
 
-references it from the controller binding. I also used savedefconfig to
+Aspeed series. I reviewed it alongside the AMD host RFC. The Aspeed
 
-order the five entries in patch 13 and checked that the resulting
+work covers the BMC side. On K3 the host needs a CPU-mapped Peripheral
 
-.config was byte-identical.
+Channel window for EC commands and a way to recover the link. The v2
+
+binding names the Intel eSPI protocol explicitly. I'd welcome your
+
+thoughts on which host-side pieces could be shared.
 
 
 
