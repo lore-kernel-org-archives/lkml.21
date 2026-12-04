@@ -1,82 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422787;
-	b=kgyitUHlpyoApSs+biOtv641gRWqS/lXY/8u+li13sRKA2QhrSByIsTiJ4BpmhcpnvYy
-	 xxWm9Cdrz5yz5Dw2SFna2nMNiY/52x/GEW5EnVTnRf0fkH1oQJjjNZukjan/J4DnLF0a/
-	 F8czljb+P8fMmlBGYdKwz/l7FKBs+6g7AEuWrH4MfOkXN/fZgPd16M8Lygu2PJJPqDIQ3
-	 7bek+C1kIhn9Ifn1Mpg2mMKSBLAlgebPnAefveZ897zjNvuBbZb4JyyNqNRmO4AzNhdh6
-	 kPqFJ1SijF7yhLktSgzh389HI84ADSMD7DW1N2ulahSiRpdwiFO6vu9h2q+imeQ0PTQ==
+	t=1796422820;
+	b=A9AYXbaVoA3FaoYvdtuD/vlwSWUPwmUDTHeIh3FtSbED/dzrjOhALn9Smq+9JZVehKef
+	 /ycCbAM1Aj/d58pJyHJkUEqtRH+B6N8Q+TeKdAKKmhpZgMg8waPtjAWOpWXVtZYqP//k2
+	 2kDhhWEgPZSYbYqrkYINptYT+CDAKXH2VSxPtmxSrbGkvuO5W3gt2HKQxU8OPfnuXJk+r
+	 VJknNSVL1jcZNl6LN+xj8Zz6F5YyQN8X+0KUWxc4wsq3EnWjaarzvlXIA3owo27lY2qf2
+	 kRlboyWhm2F9+hILcS2jrU53XIMekE9KeKo7gDREyuOgZafX2YUjspe6D1SwMkuIF1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422820;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jDx7XW4UEG9QhLadoXZ1GPYgBp1SFg7wKiEXnkCnlbs=;
-	b=nfV680mq4h4ZO5IxMJ1uGt5WHYKgCsbvY0IlwHcVW1GteCVJ2Gm2cW4Ks1Qq77e5Lkhh
-	 qPpIORN0l19fw2LF7cXoNFRZVhOTGNkiv1pECGF01rh+bmne36cdEnXkfOhzx6vusPLEI
-	 JECGunWgs/4SqACpSEwDyJhf8OK8aCF8gDFKRVWambnugRM2ofJQ4QuK8Qs15vKuBAW1g
-	 NHNLDTJ5sKzq4QmDbRcguQzMwSaYTybXdTKZXqrmxINjmSQnCv4DTCY/MDqBzT/n2iHn3
-	 R50RlRcuT1hLh10Bb8t7cM8vxapLwi0nbyS1kdv/rTP2Hc3SIk6vAlYEMYqLaQUvvMQ==
+	bh=E3allDKomp/6Kg9gbYUUut6yiTr7vYCS79sD1XTgJwM=;
+	b=T5bN2Y8tsfsqB5QQpxPUuPRw0XpcX5Cmet8OKCs9adpzQgGFBh6HkcW44erFCavF21rq
+	 kwQttG9q+RjJWZerV0uLhwGGsnnYqL6qO/B3YBjn8eE+bOza8pV/AhokDsZvTEWJr86Bv
+	 R3juXJEfI6Y/mgeQDHqk09X4QSIn0IFpz0GO9UPfLYOOO7EDV2nQ52Vpib6iO7bA+r3Or
+	 rKtpHvdhXxDmTpHGg9I/2ni3dOzeQjamgghHlu19ZwNaOIfe5W9BaTtCJCcdk14TOPpPn
+	 V1Vu3KB3kEwBwp4KSFBHLtp7km5xgqG43tYnR6Rogyzcr6GRfUJXRA7OkD4bXKyA38Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEeD+sYB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7y1EHiG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B2DF2606A322;
-	Fri,  4 Dec 2026 22:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B2D606A322;
+	Fri,  4 Dec 2026 22:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEeD+sYB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8A7E51F00936;
-	Fri,  4 Dec 2026 22:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7y1EHiG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722091F0093B;
+	Fri,  4 Dec 2026 22:20:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422787;
-	bh=jDx7XW4UEG9QhLadoXZ1GPYgBp1SFg7wKiEXnkCnlbs=;
+	s=k20260515; t=1796422820;
+	bh=E3allDKomp/6Kg9gbYUUut6yiTr7vYCS79sD1XTgJwM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MEeD+sYBYFaBmSFl/X60K9A29EN45fwz/XkWIhZk/eGx+9JsGfb4plWANpP0pEEFs
-	 q5CWbaCjnKhkQ5bgJDr0xpZA9JKh/Kj2oBgqx4CRwu+FYrJHDs8fvy5Ob4HWi2Q/c0
-	 YyuFz3iJPLqboRPAsHnzDk5Fpu9o70D9T/bK22r9DqpTWhz+u9AvYAyFRl3nsXG6cE
-	 YY75hLwTSKLT80BdwP/MJzB3WIpreKltiGRO5S3De5CsmcpBXPFlrG3BJRFd1qVJCw
-	 hZOsvYVJMV9hkw9TbAvOTeryUR7AtP0/8fS6ykO5PkklydmAv0nm90i1bS8fLZLGjE
-	 s5JiNW+tmw6QQ==
-Date: Sat, 5 Dec 2026 00:19:43 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <axM8fxalR7EhAnMC@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261129232320.GC2118@sol>
- <axM7v0CW4PfgcrJB@kernel.org>
+	b=N7y1EHiGHhvcwG48+veAam2cziWurMR0b+VLmOGvF5NaSOVzogEGPEe6ryfFVn57R
+	 QQpHVG+i15Qpqco2JrYGHOpuNBp3YVhF5nRBSL53iOzTeqCIhCVaFcMacI5FRkISdy
+	 VE/isADAXzkCF+vLdW+qSRj22L2nlxz+mmUVCmF9uCNmkFftXm//7cq0yOpwpgvXTk
+	 9D5SxgeVtuk0878/mdBV6d5g6doCp2t2soNDxiOxX5hCJ5kNauxBuYAJHBxCbgJZ/c
+	 Ul+7huHt6gfsib2QZy7dAdjNK8BByMY7/oN+cRBswgfp4oGi5J50hE1beR0EUxzpeM
+	 fhsCV/pkx+KHg==
+Date: Fri, 4 Dec 2026 16:20:16 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+Subject: Re: [PATCH 0/4] arm64: dts: qcom: ipq9650: add and enable various
+ devices
+Message-ID: <axM8i9ZuPp2m0Bef@zenbook>
+References: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,56 +62,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axM7v0CW4PfgcrJB@kernel.org>
+In-Reply-To: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
 
-On Sat, Dec 05, 2026 at 12:16:36AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
-> > On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > > key_type_trusted. In addition, extend TPMKey support to derive a
-> > > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > > hierarchy handles (such as TPM2_RH_OWNER).
-> > > 
-> > > This allows provisioning an asymmetric key whose private portion stays
-> > > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > > memory, while letting privileged setup load the blob into a keyring and
-> > > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > > can have its X.509 certificate enrolled into MokList while its private
-> > > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > > network daemons such as iwd can similarly authenticate with TPM-bound
-> > > client keys.
-> > 
-> > Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
-> > unprivileged attack surface.  Unprivileged processes will be able to do
-> > add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
-> > operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
+On Fri, Nov 20, 2026 at 02:29:05PM +0530, Kathiravan Thirumoorthy wrote:
+> This series adds device tree support for various IPQ9650 peripherals
+> and extends the RDP488 board support.
 > 
-> It's good to have this code and this was my annual update. I agree
-> with you on that it could be that there is not enough weight.
+> It adds QUPv3, download mode, QSPI NAND, BAM, CPU idle states, USB,
+> DSU PMU, LLCC, SMMU, and eMMC ICE support. It also introduces a common
+> RDP488 DT file shared by the eMMC and NAND variants and adds the RDP488
+> NAND variant.
 > 
-> However, "KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than
-> MIN_KEY_SIZE" is something that makes using and writing tools more
-> difficult and is not such big deal to begin with.
+> Additionally, fix the incorrect TCSR mutex address range.
 > 
-> Also, one thing that I would like to put in place, and which I've
-> successfully implemented at least in Rust (I've made widely used
-> Rust TPM2 protocol stack in the past), is to extend TPMKey loading
-> to interpret TPM Command blob part.
-> 
-> So what I'm suggesting is that maybe I'll do that and cherry
-> pick those non-asymmetric related patches to that?
-> 
-> It would be nice to be able to anchor keys in a robust manne.
+> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
 
-With this code I wanted to make an "annual update" because even
-nack'd it is good to have it available. If it was needed, this
-is probably how it should be done. This is all mature code.
+This would add a bunch of dt-validation warnings, please check.
 
-Br, Jarkko
+Thanks,
+Bjorn
+
+> ---
+> Kathiravan Thirumoorthy (4):
+>       arm64: dts: qcom: ipq9650: fix the TCSR mutex address range
+>       arm64: dts: qcom: ipq9650: add RDP488 common DT file
+>       arm64: dts: qcom: ipq9650: add and enable various device nodes
+>       arm64: dts: qcom: ipq9650: Add RDP488 NAND variant
+> 
+>  arch/arm64/boot/dts/qcom/Makefile                  |   2 +-
+>  .../arm64/boot/dts/qcom/ipq9650-rdp488-common.dtsi | 376 +++++++++++++++++++
+>  arch/arm64/boot/dts/qcom/ipq9650-rdp488-nand.dts   |  17 +
+>  arch/arm64/boot/dts/qcom/ipq9650-rdp488.dts        | 183 +--------
+>  arch/arm64/boot/dts/qcom/ipq9650.dtsi              | 411 ++++++++++++++++++++-
+>  5 files changed, 806 insertions(+), 183 deletions(-)
+> ---
+> base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
+> change-id: 20261012-ipq9650_various_devices-fcd1e358cd1e
+> prerequisite-change-id: 20260820-ctrl-6015e1503b24:v2
+> prerequisite-patch-id: 648145477ef49e49ea4eac0423acb592882281ce
+> 
+> Best regards,
+> --  
+> Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+> 
