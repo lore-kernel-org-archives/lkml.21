@@ -1,102 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345523;
-	b=hKAaiLVGBMcPm6viv5bgovnHXnj43CJisMrKXRu+gevbPVBwJJI2zkETBB/w8Hk7Bm2Y
-	 8mDSF6n55fMBYqj/RVwoj5DuZLmwrH+hSGciWbTSHMb2ZFb2NOnEUr17M82PrEfrg1tot
-	 cpIHbLGE0h51tkK83z6H/qzbfJ0XO0HiBHTxMw9JGbyqSikO0HGZYRrBVU9oPcaVD7+dj
-	 27IfdvuMYPcfERrALhDrtHJu+Jph3nmGLcA3d+ytOkRSngFodAnO9Cy0WBzWu37zKkuAt
-	 AATh0R0zJdu6LMuaI0zwJqSK9R/GO8JCb+9iHQMUPGyna6K6nRmDYj29cuPwODLB05w==
+	t=1796345530;
+	b=BkJuBf1W0krwU55D1jiiYsddttA0EX1wVCsMB32vJVjvO555sCGs8fN0ESrOXvTZ4elK
+	 T4A7KAKec9biZJ+ZT4I25kQTWrD3PSc01RP35GiM221gCpy49IAwsCPuPMf5NL4lgwHf3
+	 N811SS57LCKPbqFCgbKoDinCtssomgoALfFAv02qtncBsArl3Jsm+LM1A3SQxZC0EbC5N
+	 GFYne6dwO2qOsPLPJucdPnsuEsqrc5LlqoMcpbzwh3na0xXVT+5+iQ3BCUpXuS767safT
+	 I9s3r17bwM52TVx3vD1+kvvgKFYEyConsWfmm0oGDiyurcZwsVdt4WW+zdMulC6gqHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GviT57byWjC7JnRlUVsajpmErVeV1jCtSpEzKGWx15o=;
-	b=VcHUmRbnbfSadqxrWW93ccD27ED1Gz67x2L7JBOYqSWHqzNV0we+0c9eqpXu3Q5FSzlY
-	 pIr4/B4hiC24GIeO/EDiolJt2+788C+kA4OM5hPFAYapvmAvJWdixL1LilizW6IX3kP95
-	 hQsuU+tMJiarV8WioArRMQm+YSRN9Hw+g8ZEs2T5C8VktK9a912gAyznQ8tsx89mZSmo5
-	 NzXTvmKbqVlCdH2NgHPEnFNZrgZihUu8DT3NHlG75adKkeTI0Qqiz366cCy1likQLbnL4
-	 LEGEaSgG4Ki3MdEdSndN/a71VTZRlaDo4KG1SAccESuCFTt1DAv+6nVBYyYGmZ0wFIw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:
+	 References:In-Reply-To;
+	bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
+	b=XAim1EpqhnoiC9lnIXpUw7/qzvDAviB4HFzpupm5mMwIh30rdNQBN4DgkKAItXIkACk6
+	 gnCacO8MA6vjmcTihoci2YKhiFGtT5rE3t9mF2emWmsarWnAf75JKvf1w9JSHmnlAqqz4
+	 YEKF7EVV0P/zXxljJxusDE+khunP3/f6/laMNx/s/7AWWLIhlsnD774AQj8OjDZk9XNVm
+	 wB+4wTgu4eW6gyMYaK+DnGBahqli5PKzDI8llDSsiX9trV1VvsYHDGOVk+kGxaghb3nhD
+	 FXAFy1Y8mUJ6Gtw0re1nyXLpa4ImZyZJ08I6tw2OKPhpYdE4zENMWQHBUrzLF/R1YaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arista.com;
-	spf=pass smtp.mailfrom=arista.com;
-	dkim=pass header.d=arista.com header.i=@arista.com header.a=rsa-sha256 header.s=google header.b=UlauP63N;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE481606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE481606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arista.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arista.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 053E0606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 053E0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arista.com header.i=@arista.com header.a=rsa-sha256 header.s=google header.b=UlauP63N
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-170135e43c7so823674c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:52:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4aim3WR
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso3925085e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=arista.com; s=google; t=1796345522; x=1796950322; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GviT57byWjC7JnRlUVsajpmErVeV1jCtSpEzKGWx15o=;
-        b=UlauP63Nyk1TejSxcfo54a1Pw9z3ZAr1r1vUtXbompXMb/1FfsLPvdVXwL1hOrKg93
-         8bmPwSiG29J27gV23RzSiEdct0orhAj8xQd5Gss+rlB2uxO5xO6U8Bw3DbuQXe1VyJLQ
-         e3bLLD0Lj8KDOABuoytauyLiQeI4qVujWM5lMWi2Dv/w7tJtOmdxiYfbM+26gsC5tGZm
-         vxGnRMs7wOu+SQUyUM7xmp7kOmyYD9USwk+osFXRlWesVy+p+9cfUmdtWLF9D6YemzhT
-         KhK3kYuYOpBIU2bjAG//ZevaYtyFEmVb5AISzxh8f/xILWIoYWzw+5GOfyP2i43GQnik
-         gewg==
+        d=gmail.com; s=20260707; t=1796345528; x=1796950328; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
+        b=u4aim3WROmAOyuIr754992DZ1jST75kWxrWPTFFIRnZh3ilKFSQnOFkglgyrnXnk8f
+         L5pu03jJGAp7Kyh1cIdocFvz7ZvjX3G64542FbI77xb920u45FyuVjvqEv2u+6+He6WX
+         x8BluRnLH7iL8ElMqZSjqY21Ax2mh8xIbj7sgXjPRDUEVQzz68htgTknBPHw4tgW033B
+         d3Shhf/HCraXEMMAIlNX62dCMlaQi2g2QY2AONyy2Q9D248vGZP7pWhduqDstFlNzBSE
+         Ea48vscwr0tcnhvLEMmRuRH2axYQowACBaSs/CBqBevBfzhfgxF+ixAa6LMbAuypf1x4
+         1ZSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796345522; x=1796950322;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GviT57byWjC7JnRlUVsajpmErVeV1jCtSpEzKGWx15o=;
-        b=xlv7nrjim7e+qWR91fC9l6PpZCHWUCVHwoJSkKDFsQKZ4mbeP0/GAObtAldrxtYZdV
-         SN3MLOW9EnzUh3O+T8/R/+hWkI4NjiI5HJdQxxAZQTGq+VJrydK6TpzXxeMLDPUpwjGh
-         2cLavRA20LIqIX6HgjEILGzrQnz/YW8eihFvnTJ0lhis2qmEN2nWSO8W/qWUjyE5Swbx
-         MF+XNFoP7BgQMJelUM6rOXEh0mcztFFbQsOU79MAIa6rRXQ4cEhCoFiWnFKnavEKpLw0
-         pq2Q8sWzFp6MeVj1hfUTFAGukiEPOd1ApdKPM3TYec7HEJSOjquif2utpHisCs0Rl56y
-         aS8Q==
-X-Gm-Message-State: APuU4Z89R92jS0wLfIfauOFRhlg6GiprUNXVvUHRLnkLMLpH9gHn5ZEL
-	Um/4yuO3kjJWCWNxUqa+k07ny4HStbIc8HHQmNYR7ZcuCyC/SC0dfgmQfdBoBDe4+g==
-X-Gm-Gg: AZFdTZd0vOi19sGD59qVZytCZgDDHck4MVx6NgAc2fWwEJwIB/stWkG+sd4JHUMvR7k
-	bzec8e6RuvKd73aeGdHtlH0Q02eafdLZqAmcuv9YwQzpVZqc68KKeyqrA+DlNN16HYOyaHmNWly
-	OpzrkXfeR1U9AdCTsk6XvGWn+t97sSKpkv0qlEgv9B9z55t+7fVc6Yga6LM/LjLvtsDVfQ5ByFN
-	kA/EjB3L6O69Zy9TEXdiiSuF+bxX/v/0c+5i364rI0Lci/LnAWrNWKvXMAL/iRw4F11sMc6btum
-	op86be+FwkYhyPJTfsHMw+DKKqRyWPKuAabLjI3OyTYWyVlY6NzLhMYOoUJaLku9v1GitGz9EWS
-	djHeqq2ezaZjn5nVftowAw34QYqYfIcljpbdiUcIOXofC/8uQfrh7Bgndq/gDZc+KSUXwpYxD5i
-	Q+rbpaQmeqGWkjJ//jM6oJjozR0cdkcb2nNcVGfkntux9LamU0ncPS8ixjfoNigfoXZrmYCt8QZ
-	CTgURkrE7bOI6amOgTKALpuf6jXf2witFQTykXqEUmCbptNdk2SAZvrBP0zGMvdMwm/3vRHu47t
-	pr+c3NWcGpl8EkJtq85620trR8T0WtWD45RxUJRScYI0D5h/3/BHksUEwuLMmX8vr9f2maMq2Ua
-	sA/s=
-X-Received: by 2002:a05:693c:638e:10b0:378:314:4042 with SMTP id 5a478bee46e88-387520d0588mr488319eec.14.1796345521409;
-        Thu, 03 Dec 2026 16:52:01 -0800 (PST)
-Received: from panchaWV6M4Tm.sjc.aristanetworks.com ([74.123.28.13])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm1346894eec.25.2026.12.03.16.52.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 16:52:00 -0800 (PST)
-From: Prasanna Panchamukhi <panchamukhi@arista.com>
-To: x86@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	dave.hansen@linux.intel.com,
-	luto@kernel.org,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	hpa@zytor.com,
-	dan.j.williams@intel.com,
-	nik.borisov@suse.com,
-	gregkh@linuxfoundation.org,
-	venkatesh.pallipadi@intel.com,
-	kiran@scalex86.org,
-	toshi.kani@hpe.com,
-	suresh.b.siddha@intel.com
-Subject: [PATCH] x86/devmem: Honor O_DSYNC when PAT is disabled
-Date: Thu,  3 Dec 2026 16:51:55 -0800
-Message-ID: <20261204005155.3394-1-panchamukhi@arista.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1796345528; x=1796950328;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tjWPrLPLWxsoy5otV6wMQViJSUvhaaTDDTK7L7Cpr7g=;
+        b=gjeus/Fy+Gj2EgLqeLOJ9sZ4ubfrcMJAWLzKW/LeVV6qqtOqqbnZInYdtdnU7qlPrj
+         kCbgl6w5MDYgnOkB7ZVKLQymT+gMBkyGnNNWLE7R2e5CUV/EmWEgV0Juen+BEdSagHWh
+         u6KlYqnjLUYDAqVS0GAhUSZh6h81+LHGCkgAkN73F7Pw8HRcvNE61Yk4lQCzhCfM1qvk
+         Z2df7WnOT8Zn+WVtO2kKBKhzrFLKx5xdX09t21cz1L6ikUPShet8MlzbB7ZSHrxAgF8G
+         oHYHSBXwK834VmC+KmzrvKMqd1LWVD+J2N9APG12w0piL8DZ8OdqTPYAp2v5OazJ+M27
+         ZJCg==
+X-Forwarded-Encrypted: i=1; AL+hErE6Bdfa7HodrEC1Hh1zwINvifcka1ro424+nzywD1zOUSTW6bLz6aPgnDjbF8HzDbKaepsWt4EJu9Fnlgc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CfXVqZxRxhnK8r7OqB3DnAI9LWqJdpeT3iQc8LxSLqfZXvWnt
+	+4KX6erJ3VWXZtDT2CyUWg5OGTyo7C9xwuqiKEQdBmBP+ym3DrtHsKin
+X-Gm-Gg: AZFdTZfHrsroKq2tSsmkz6bwQz0LLutF8d32CRR4CM7D+jdIDuj0czXIpqRAlk+Be2J
+	d1Ui4S915WLHuY+8zspEnz0SNXl9ely4rdm/rOqvEouYwxBRD6YZ7rXvcKKgDk+shz3jpEROgNH
+	8EhyjcaNcwZOm8WUu9e+hxkBAaKSpkbQm1WEXH8HZGZNx/Lkrbk2JGNXJ2PkWGb8oHL7tGhjpW3
+	l3Oc6qhYwaNmog5wNn5uuvyS07t2O7jsqkk0nZ/Ju+1hu+J5DRlE4z/kglp61Mu9um6Di6pF+ZD
+	akmokks2+092NT2I+QoJbdTmdYdgqxNxmFC7G4VJ1te3e5/b5jZw5wAPAIq0W/BTlG+JILA0CWl
+	a9TjxDpSKC/rtUNwwGrtmMwiRA7s+1HUw8OfP0azwTuao+E2VhYL8PkCYX2zIKdf/WQfkByNATo
+	bkO/Yh+xjVVZAwTcrSVKP1dR7Z6cqfWZP35sqOcFq2FFxONjqWT+4sl3HDMsJA3Eh1KrwIqt7gk
+	+FiIWbGWV2hVQg3Bh7o34+iFmb75+93fCzxBT1vHurEEik7YGJMqwHUAGieUvVp0cU1yyT6pJt8
+	UoW0j7U7m/PHiXmQTLeEmkzE1w==
+X-Received: by 2002:a05:600c:1d15:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bbeb8cf94cmr5843575e9.31.1796345528400;
+        Thu, 03 Dec 2026 16:52:08 -0800 (PST)
+Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm28793635e9.1.2026.12.03.16.52.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 16:52:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,71 +86,107 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 01:52:03 +0100
+Message-Id: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+From: "koraynilay" <koray.fra@gmail.com>
+To: "koraynilay" <koray.fra@gmail.com>, "Amir Goldstein"
+ <amir73il@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
+ <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
+ <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+ <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
+ <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
+ <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+ <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
+In-Reply-To: <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
 
-Upstream commit 1b3f2bd04d90
-("x86/devmem: Remove duplicate range_is_allowed() definition") introduced
-a regression by adding a PAT-disabled early return to
-phys_mem_access_prot_allowed(). This skips the O_DSYNC check and
-cache-mode selection. O_SYNC sets the O_DSYNC flag bit, so skipping this
-check also affects /dev/mem mappings opened with O_SYNC.
+--717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Userspace applications may access memory-mapped device registers by
-opening /dev/mem with O_SYNC and mapping the register range with mmap().
-For example, accessing device status and FIFO registers requires
-uncached mappings to avoid stale reads or delayed writes.
+On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
+> On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
+>> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.com>=
+ wrote:
+...
+>>
+>> We are talking past each other.
+>>
+>> I didn't mean to remove any INFORMATION that you included in your
+>> docs, I just proposed a compact format for the same exact
+>> information that was in two bloated tables inside one compat
+>> table, so I ask again: what information is missing in the table
+>> format that I proposed?
+>>
+>>> >  | ``NOCOMP``       |   -   | RW  |  ....
+>>
+>> is a non converted old flag entry
+>>
+>>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+>>
+>> is a readonly converted flag
+>>
+>>> >   | ``BTIME``          | MRW | -  | Birth time.
+>>
+>> a masks only flag
+>>
+>> What information does it not describe that you want another table or mor=
+e
+>> columns to describe?
+>
+> Ah, I'm sorry, yeah I understand now, that makes sense.
+> Basically it's "concept" "xflag support" "flag support" and if someone
+> wants to see the actual macros they can just grep the concept string and
+> find both, right?
 
-Previously, with CONFIG_STRICT_DEVMEM=y, the local range_is_allowed()
-helper returned success unconditionally because drivers/char/mem.c
-already checked access permissions. With CONFIG_STRICT_DEVMEM=n, the
-PAT-disabled early return was confined to that helper. In both cases,
-phys_mem_access_prot_allowed() continued to cache-mode selection.
+Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
 
-Consequently, on systems booted with nopat, these mappings can retain
-write-back protection instead of the requested UC-minus protection.
-Disabling PAT does not disable CPU caches, so selecting the appropriate
-page-table cache attributes remains necessary.
+What do you think?
 
-Gate the range check on pat_enabled() instead of returning early.
-This restores O_DSYNC cache-mode selection when PAT is disabled while
-preserving the behavior with PAT enabled. The separate permission check
-in drivers/char/mem.c remains unchanged.
+Thanks,
+koraynilay
 
-Fixes: 1b3f2bd04d90 ("x86/devmem: Remove duplicate range_is_allowed() definition")
-Signed-off-by: Prasanna S Panchamukhi <panchamukhi@gmail.com>
-Cc: Dan Williams <dan.j.williams@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Nikolay Borisov <nik.borisov@suse.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Venki Pallipadi <venkatesh.pallipadi@intel.com>
-Cc: Ravikiran G Thirumalai <kiran@scalex86.org>
-Cc: Toshi Kani <toshi.kani@hpe.com>
-Cc: Suresh Siddha <suresh.b.siddha@intel.com>
-Cc: stable@vger.kernel.org
----
- arch/x86/mm/pat/memtype.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+>> Thanks,
+>> Amir.
 
-diff --git a/arch/x86/mm/pat/memtype.c b/arch/x86/mm/pat/memtype.c
-index cf94fb561310..15e4df64da71 100644
---- a/arch/x86/mm/pat/memtype.c
-+++ b/arch/x86/mm/pat/memtype.c
-@@ -786,10 +786,8 @@ int phys_mem_access_prot_allowed(struct file *file, unsigned long pfn,
- {
- 	enum page_cache_mode pcm = _PAGE_CACHE_MODE_WB;
- 
--	if (!pat_enabled())
--		return 1;
--
--	if (!range_is_allowed(pfn, size))
-+	/* Honor O_DSYNC cache mode selection even when PAT is disabled. */
-+	if (pat_enabled() && !range_is_allowed(pfn, size))
- 		return 0;
- 
- 	if (file->f_flags & O_DSYNC)
 
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
--- 
-2.50.1 (Apple Git-155)
 
+--717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCaxIOswAKCRDmj22qf5IG
+XBCIAQD5mbQZY3sAxv055Q7JBxvGGg6q+pZAyxbg37Rn1CQ6ewEAqyesgk/WcS8y
+g+vBpo3ZWJqVI5WH3CGhroLJScoTqgk=
+=bNwK
+-----END PGP SIGNATURE-----
+
+--717d9bdb930f87d79b3096bad59598abe53a731d00a887684bf3271b89ff--
