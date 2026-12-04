@@ -1,114 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383435;
-	b=S1jaSqYPZNa7s3KWwQ/WXnQvCp5HgNnKYnDOgUX7Nj6C6cSc2q6rJQRnPBfpfw6D26M3
-	 FNziP4LCWPjYYkouTIkBODYyAfTex89bVd8LiSt3V0ijpov9i+QOZ2UTC4Z7zfO+dIYs1
-	 cSk94z4HdkL8P95VH7bkjD/pkp4pbsuebXrHinXfgw+9uAW8tV28fncbNGu8EQlBwoh7U
-	 N9V47R8jtApyYNENvvbBkwXMe9+fIuN3zVAkEb2+CXVcSuIcbLfqoK9I1ZjEKVeX8ZadA
-	 WcgOHTm03OF25cF8rdUyNk/sEi1GjNVC6aktOtu1Jp5G+zm3MThQccjzZLmnC8pBqCg==
+	t=1796383431;
+	b=FYcyNECbb73j7DQkuH6JFnOgtugytY2TOEuBH+nCVG9tMmLrQor1G71oIZpy9w3TCMzk
+	 44d5vN+pW9f5Gofdld9WgVRuSMCrZ86LKQoYPRc0kF/xBtcLkpFqQJOF8vmNsPLjhZbrB
+	 KTWxXNlod3oxtSklhGGVQSOj1+Ml0pMbKZMI+/kU4t+lZ6luWxVhvsrblKVNDDUcU9Jz+
+	 dK5GIFNkfO2Ze+ieGneQnBh8u8t7yAFHwkoGtGp1XaXrTyh/FSjSO/1LhDs/i4g+p2pOg
+	 NyLyIU1FeGE98fWFRDLNyKy5dmKS9o4gpU0UhORcs2O6v93P3hFU55vUsL0ETSDHakg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uqmD5bN3++vT3vjhgDoVI0UkjUqwsOGMlfRRqL1bZ2I=;
-	b=tBk19PbVwGDhEq4oXmMwgGO6ngqhw1Xz1kquHClG3vrmWKDPVwH2RD3GYr7p+EJsi1J1
-	 eb79bLJix17NIO+xH6VO032JHK3nmvnZqebIeK25PbgwUR7vIiBt79KdB3wWE5bX4/1lz
-	 rQh97c1cUz2+keTVqglN1KnlwS34r0OlkXJgVKDG/KkpQAS4rSe73Dxo9vs6U2lE3iSXC
-	 jGvo3u1mui3ALzu/xm9J6HAHnnH6rQP9774J7McqpMQXtYd7jqhebi//8xcPc2d5gD483
-	 mWb+JrfA8UhFVUTsEcXk8NcqSm0L24iMrUY9cD+Cdh+Z8ZYslRdmZoJLXOKgntqbY/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383431;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=SXaJcCouKqzKszHrd8o+tsRuU9uzV2AgyYr0jaB7tSc=;
+	b=mhRf+kolGUROtjAWG/8WiPmNvd039Z5KHrZzab1qLLYkLX1aUfe2OyQUEsd4jPGtyHyZ
+	 KGG4u2YzAYBurlTjX8ZvGV7JZiXW/Xox0SEZ+uanBdPOJSxyhkKaqGjkU2hyAcYTs6Gej
+	 WSskVTNzr4kThuGSyEMdExbbOuK/5HgvTY8neTngLri90LVSypQrRZbS8eDm5XYAySuIn
+	 iMMoqDvWsHSw/MaO7zMGLggZF6M2XsRx/vWDZI7fDtguM9SnC47IjoEQfs97zubD1rQsD
+	 Z2z0qkPqiWi1AsRVSbpXw03PQ1c7VKuMwSNREo2wSwNTpQA6TOyf5p7oC5CJhffm1ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QJCp1YN;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACA7606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:23:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DACA7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q2Hmi8f7;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EFAF460A2625;
+	Fri,  4 Dec 2026 11:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFAF460A2625
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0QJCp1YN
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso1048681b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:23:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383434; x=1796988234; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uqmD5bN3++vT3vjhgDoVI0UkjUqwsOGMlfRRqL1bZ2I=;
-        b=0QJCp1YNXq5IrtsdEHf9w6jnLVivjjEjsDRWuZcz4984b4Sts2B4b6dD7hLUM7aViy
-         cqpCAKc2TRMcxz0ejzmTUZYLtxnr+HLasYUsCe/s1ioZ+5jVt5Z7A+rdfRDPt0jVKfiN
-         NSgJczX80tGig/BYXnY6mbwR83SNSgOrUDC8yp9bLKT3VL9l5pDGX5+j608BlQuiAqBa
-         vG1bW3vc0K7vttXCnzZPpBLV28zn1ra8BqIAaQPZe37sw8A9sokBw+N7Szbr9qV1vUHw
-         g1pLLH6kkDfL26uMtdNdQpPUjAbsdESWvri9+dsF9QnVK9wnyhtmcSpju0aqhXcCLV/f
-         9yeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383434; x=1796988234;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uqmD5bN3++vT3vjhgDoVI0UkjUqwsOGMlfRRqL1bZ2I=;
-        b=boJOLlDXnS4xME475iyqVcxldpRWPHcfcOWydYnRKKwpf/AZj7t4hC1z3rILCi129R
-         ASi+a/nyu2QEdXtjKfFIRTwJ7l4giCAdliAskNqncHBraV95AvdONnXWXsxzHsLPHix7
-         mNfVnSnacQ7uy7qcX5f6z2whOzj1Vfkzq8a6t4jrUyZgh5hMBdpufoHdO3uNUMr7CdWq
-         FHdBRbpaIztKpgCPgCZpq8wr5IWKWhte7nEqyMmegHUe3iah61YYWfil4NuO3inf7Sr1
-         5S0DZBLoTPvboTsKO6FpTntD/BgWc/fFqEO8zZ3hAl1EJ0ostiq1pbuSSMrqsDMGpevW
-         S3Yg==
-X-Forwarded-Encrypted: i=1; AL+hErGmd7Bg7UxBBAuB0IC28O209CVhszmix1q8fSnLn3DXzLmK+vXj9XQvbX3rOWb898LauBndV+6wZAgKcFI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJYM/H21hIY48TPo2Pinb84rWx/ujQEtZ6xrKo/SB0LpB0DRAi
-	85EwBXkx3RA5Wwvx/Vp2fuszlV9V4lPUsDRuO7KVNAjQ1scIksblPuCK
-X-Gm-Gg: AZFdTZezrzLWgb4nsh1nZPb+7W5nPDP7CY5ckpLoJMCEdj+p8MkOUYp35ZeJm4KGN5R
-	E+cuM6skkxqK8fODdtBqbWKzGD8K6qn1hWcIuDoGeHNX168I5N7O0OUEfpBnIxeW0U2CnYKlzWi
-	QnWbZabgV9M7vYMP+rZmqNnQTVV2Z3Tt6cDV9EOa01VHXDBYaCym5nRWaGayeS/vRvnK3Z2dB5K
-	UczDDo6kL/drf/JM531KzPI+QX3r561a7YkP2FCudBWE+zKAcXd1I9K3h0LdXTk7CRdBVFpkvSW
-	qteFQNGw0fkiGofZujBCH8rXuIcstC7lXqPimkUNfXCQkoLPFdUtLmoctEUCwRxchLEKjgdHrkl
-	xMtKV/oSf0vIK1PAkz59osdwFHD2QnQUALgrOOesIOzVr6H7qDR7Il3gpbfRnDn5ZJ2h0wqAHMg
-	NNEKJwIikMJT4F4qhKhKEB3cjfw0TVNc/CV0cg0pRiZKnwJh61MlLRI63wHlB06NG1G3Uht40pn
-	WEkXGX4drMSKyskuYnPPFqi/f88JW0cSolNQ3I9EfoPQcw+iXq2sO0kMDrGE9ET4H7/KC8XCAEp
-	jxeJnehSzujRdjB7Wt/56mh/A0XOM5KwRfBfNREU4/GrA8f6UFwKG2BG+0JpdjOoERaH8B1K9gz
-	tJXLcz7rDueg4PNHUQSRgKMtSRiKAFkKusv0en9DpYN+e
-X-Received: by 2002:a17:90b:5848:b0:3b5:dd3e:9299 with SMTP id 98e67ed59e1d1-3b5e06194c4mr1005663a91.10.1796383434106;
-        Fri, 04 Dec 2026 03:23:54 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm9273523a91.15.2026.12.04.03.23.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:23:53 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Sheetal <sheetal@nvidia.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Kees Cook <kees+treewide@kernel.org>,
-	u.kleine-koenig@baylibre.com,
-	Danilo Krummrich <dakr@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Piyush Patle <piyushpatle228@gmail.com>,
-	Chen Ni <nichen@iscas.ac.cn>,
-	HyeongJun An <sammiee5311@gmail.com>,
-	Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-tegra@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 08/11] ASoC: tegra: tegra210_mixer: Use devm_pm_runtime_enable()
-Date: Fri,  4 Dec 2026 18:22:17 +0700
-Message-ID: <20261204112220.63695-9-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
-References: <20261204112220.63695-1-phucduc.bui@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q2Hmi8f7
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A1A591655;
+	Fri,  4 Dec 2026 03:23:47 -0800 (PST)
+Received: from e132581.arm.com (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2937E3F632;
+	Fri,  4 Dec 2026 03:23:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796383430; bh=WyLDFiBub11F9lE/N3p/htOBf89UQLWlE3R+XWt46XQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=Q2Hmi8f7krooxq2DC6YBcNXOk6p1vf5oIfeNb/nv/IBV3ErimOpvmn329TKOViTpj
+	 GS38Qw3k+/f929ALs4nfhVZZpyd4MNGM+XrmA3zC4aShKNALy/XWrwQ19b7tiNy0XM
+	 beejNVL6reFy1HeMaK3pZvlsF7F3oG7w55m3RHjY=
+From: Leo Yan <leo.yan@arm.com>
+Date: Fri, 04 Dec 2026 11:23:28 +0000
+Subject: [PATCH v2 6/7] perf test: Cover multi-record thread map synthesis
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,58 +55,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-perf_fix_large_threads-v2-6-a6c077f3037d@arm.com>
+References: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
+In-Reply-To: <20261204-perf_fix_large_threads-v2-0-a6c077f3037d@arm.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, Suyash Mahar <smahar@meta.com>, 
+ Amir Ayupov <aaupov@fb.com>
+Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Leo Yan <leo.yan@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796383419; l=5467;
+ i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
+ bh=WyLDFiBub11F9lE/N3p/htOBf89UQLWlE3R+XWt46XQ=;
+ b=Qg2AixDIxHfYXd1Z7yZXU7wrj5Qp1pp64Yj8XDuzOrzzexdcbUN87wc+5xdPQV12tHjNdr1E8
+ JfuzzWrEVptDCRSUDFELKkZuYGlbWChDeJgxyOmlqJxGkv2ScLUbERN
+X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
+ pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Extend the thread-map synthesis test with empty maps and sizes around
+the one-record and two-record limits.
 
-Replace pm_runtime_enable() with devm_pm_runtime_enable()
-and remove the redundant remove callback.
+Check record sizes, entry counts, continuation flags and entry order.
+Reassemble each map and verify PIDs and command names, including missing
+names and full-width names without a terminating NUL.
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- sound/soc/tegra/tegra210_mixer.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ tools/perf/tests/thread-map.c | 111 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
 
-diff --git a/sound/soc/tegra/tegra210_mixer.c b/sound/soc/tegra/tegra210_mixer.c
-index 1c19c8c35466..c97b8491f661 100644
---- a/sound/soc/tegra/tegra210_mixer.c
-+++ b/sound/soc/tegra/tegra210_mixer.c
-@@ -924,6 +924,10 @@ static int tegra210_mixer_platform_probe(struct platform_device *pdev)
- 
- 	regcache_cache_only(mixer->regmap, true);
- 
-+	err = devm_pm_runtime_enable(dev);
-+	if (err)
-+		return err;
-+
- 	err = devm_snd_soc_register_component(dev, &tegra210_mixer_cmpnt,
- 					      tegra210_mixer_dais,
- 					      ARRAY_SIZE(tegra210_mixer_dais));
-@@ -931,16 +935,9 @@ static int tegra210_mixer_platform_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, err,
- 				     "can't register MIXER component\n");
- 
--	pm_runtime_enable(dev);
--
+diff --git a/tools/perf/tests/thread-map.c b/tools/perf/tests/thread-map.c
+index 877868107455e87e526e2b336ca1ca3c7314033e..ced1a357233d68f5b81d6f2136e8cc0d0a95fc15 100644
+--- a/tools/perf/tests/thread-map.c
++++ b/tools/perf/tests/thread-map.c
+@@ -1,6 +1,9 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <stdlib.h>
+ #include <string.h>
++#include <errno.h>
++#include <stdint.h>
++#include <linux/kernel.h>
+ #include <sys/types.h>
+ #include <unistd.h>
+ #include <sys/prctl.h>
+@@ -8,6 +11,7 @@
+ #include "thread_map.h"
+ #include "debug.h"
+ #include "event.h"
++#include "tool.h"
+ #include "util/synthetic-events.h"
+ #include <perf/event.h>
+ #include <internal/threadmap.h>
+@@ -86,9 +90,110 @@ static int process_event(const struct perf_tool *tool __maybe_unused,
  	return 0;
  }
  
--static void tegra210_mixer_platform_remove(struct platform_device *pdev)
--{
--	pm_runtime_disable(&pdev->dev);
--}
--
- static const struct dev_pm_ops tegra210_mixer_pm_ops = {
- 	RUNTIME_PM_OPS(tegra210_mixer_runtime_suspend,
- 		       tegra210_mixer_runtime_resume, NULL)
-@@ -954,7 +951,6 @@ static struct platform_driver tegra210_mixer_driver = {
- 		.pm = pm_ptr(&tegra210_mixer_pm_ops),
- 	},
- 	.probe = tegra210_mixer_platform_probe,
--	.remove = tegra210_mixer_platform_remove,
- };
- module_platform_driver(tegra210_mixer_driver);
++struct thread_map_synthesize {
++	struct perf_tool tool;
++	struct perf_thread_map *source;
++	struct perf_thread_map *threads;
++	int offset;
++	int calls;
++};
++
++static int process_thread_map_chunk(const struct perf_tool *tool,
++				    union perf_event *event,
++				    struct perf_sample *sample __maybe_unused,
++				    struct machine *machine __maybe_unused)
++{
++	struct thread_map_synthesize *data = container_of(tool, struct thread_map_synthesize, tool);
++	struct perf_record_thread_map *map = &event->thread_map;
++	const int max_nr = (UINT16_MAX - sizeof(*map)) / sizeof(map->entries[0]);
++	int nr = min(data->source->nr - data->offset, max_nr);
++	bool more = data->offset + nr < data->source->nr;
++	int ret;
++
++	data->calls++;
++	TEST_ASSERT_VAL("wrong chunk type", event->header.type == PERF_RECORD_THREAD_MAP);
++	TEST_ASSERT_VAL("wrong chunk nr", map->nr == (u64)nr);
++	TEST_ASSERT_VAL("wrong chunk size",
++			event->header.size == sizeof(*map) + nr * sizeof(map->entries[0]));
++	TEST_ASSERT_VAL("wrong continuation marker",
++			event->header.misc == (more ? PERF_RECORD_MISC_THREAD_MAP_MORE : 0));
++
++	ret = thread_map__append_event(&data->threads, map);
++	if (ret)
++		return ret;
++	data->offset += nr;
++	return 0;
++}
++
++static int check_thread_map_chunks(struct thread_map_synthesize *data)
++{
++	const int max_nr = (UINT16_MAX - sizeof(struct perf_record_thread_map)) /
++			   sizeof(struct perf_record_thread_map_entry);
++	int ret;
++
++	ret = perf_event__synthesize_thread_map2(&data->tool, data->source,
++					       process_thread_map_chunk, NULL);
++	TEST_ASSERT_VAL("failed to synthesize chunks", !ret);
++	TEST_ASSERT_VAL("wrong chunk count",
++			data->calls == max(1, (data->source->nr + max_nr - 1) / max_nr));
++	TEST_ASSERT_VAL("incomplete thread map", data->offset == data->source->nr);
++	TEST_ASSERT_VAL("failed to assemble thread map", data->threads);
++	TEST_ASSERT_VAL("wrong assembled nr", data->threads->nr == data->source->nr);
++	TEST_ASSERT_VAL("wrong assembled refcnt", refcount_read(&data->threads->refcnt) == 1);
++
++	for (int i = 0; i < data->source->nr; i++) {
++		const char *expected = perf_thread_map__comm(data->source, i);
++		const char *comm = perf_thread_map__comm(data->threads, i);
++
++		if (!expected)
++			expected = "";
++		TEST_ASSERT_VAL("wrong assembled pid",
++				perf_thread_map__pid(data->threads, i) ==
++				perf_thread_map__pid(data->source, i));
++		TEST_ASSERT_VAL("wrong assembled comm", comm && !strncmp(comm, expected, 16));
++		TEST_ASSERT_VAL("assembled comm not terminated",
++				strlen(comm) == strnlen(expected, 16));
++	}
++	return 0;
++}
++
++static int test_thread_map_chunks(int nr)
++{
++	struct thread_map_synthesize data = { 0 };
++	int ret = -ENOMEM;
++
++	data.source = perf_thread_map__new_array(nr, NULL);
++	if (!data.source)
++		return ret;
++
++	for (int i = 0; i < nr; i++) {
++		char comm[32];
++
++		/* Include missing comms and full-width, non-NUL-terminated wire comms. */
++		perf_thread_map__set_pid(data.source, i, nr - i);
++		if (i % 3 == 0)
++			continue;
++		if (i % 3 == 1)
++			snprintf(comm, sizeof(comm), "thread-%d", i);
++		else
++			strcpy(comm, "1234567890123456");
++		data.source->map[i].comm = strdup(comm);
++		if (!data.source->map[i].comm)
++			goto out;
++	}
++
++	ret = check_thread_map_chunks(&data);
++out:
++	perf_thread_map__put(data.threads);
++	perf_thread_map__put(data.source);
++	return ret;
++}
++
+ static int test__thread_map_synthesize(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
+ {
+ 	struct perf_thread_map *threads;
++	static const int sizes[] = { 0, 1, 2729, 2730, 3000, 5458, 5459 };
++	int ret;
  
+ 	TEST_ASSERT_VAL("failed to set process name",
+ 			!prctl(PR_SET_NAME, NAMEUL, 0, 0, 0));
+@@ -103,6 +208,12 @@ static int test__thread_map_synthesize(struct test_suite *test __maybe_unused, i
+ 		!perf_event__synthesize_thread_map2(NULL, threads, process_event, NULL));
+ 
+ 	perf_thread_map__put(threads);
++	for (unsigned int i = 0; i < ARRAY_SIZE(sizes); i++) {
++		ret = test_thread_map_chunks(sizes[i]);
++		if (ret)
++			return ret;
++	}
++
+ 	return 0;
+ }
+ 
+
 -- 
-2.43.0
+2.34.1
 
