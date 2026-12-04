@@ -1,62 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370686;
-	b=VJcDkImB7ioErLMnMoJKVUcj9QTZNXq38WxniTVul6I9DXZuQjjb+RD0NEv8G30Hy+xs
-	 BDWmWcKqWIvZtisSOFm6lunp2pPoCbwTZZeTTvlsWAe0J23MA/+iF7hATOoPIDLDjKfyy
-	 4/B432W3Cnw0v5tJdJhSQdcewVqZvXMtk2M3Q+VJLHpGYwLDwQE/1pQvlHv05E0AO8lgm
-	 N5rlUu8HeuycJwvFmkfke+b9CvJ7CaMitzfEEg2ltjcUoPeqpRjyjz2T06txfM59p8RFs
-	 naWqmGXrS/956EeQqvMA1JVLtCcaWJHoZLnYp1vdcQclLLC/I/FggrZwq2NZFpHLDiQ==
+	t=1796370682;
+	b=nAr4bYwiuasUlP+3oIumyFfwA3kJJ20ykupWYmXoLqwVjcQfknmG1bRi2RzPNxghLR85
+	 jCBRa2PboudKm3mO5Ao3r75Q/PmdQRFKrarkMH0GoaLLheGdSyIz6wQX1jEXZHkceN5ZG
+	 iy7UJpoJPdgrK+HZWBvpXQX6c/XJHDrwmjCDUDzkl29SM4RHtjDcESfe+hjS9aj8r4ty4
+	 xSwTBVuJFl115SsBDi8Z65kTi4wCbfni+4MkplXVKMjhx4VrjvcZBnhG2ij9TEKkSW6H+
+	 Tdz+gUTLqQueQrAMH8baKMSqpcJxRa3IlU58nfXjp2/5RDK4Y1C9x4wxfCZetFDFq9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370686;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=iZTrcRU5vLCthCP5DyQHftmtIi29fYL8KZ+ryB1qurY=;
-	b=DAaUAutiont5IIEX5K5Wc2GuBsRaBhQ/OJA6HvOxpD3tcmmdSJnmbpQXFe8N9rTA5qef
-	 8BomDwCHZLGwAsqWySbY4a2bqULFpTpN+DtXdP0DjiiSTxcySPYph+mEMN+DqdI68SfAh
-	 quhaIxNX9Mb2t7KQmgNg103JB7v0Nndf0e4xn9JfYVne8KAVvxYEKcDkzIeQqr3/wC8px
-	 HRivTKSE+6GXhaioZ+w39PCISxOivuKPM00ULek+XI+BG8d/RZvgMEdn1Y02eL6rzpxG2
-	 zFQKvN2Ld97jirhSH6LKsc5nU+ff9IBx5Pbj63jbPpBU5gKVZ9QEoH2vVU91uQ696cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370682;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rCenhAUwOONmonU4zbHeWqdHb/jJgrOo+NjAF0spFM8=;
+	b=E5w5EPZwqGRBuU/eml/F4AfzTjeY2fxtNKshJZiENcB9GUqpaSH+U1vJx1zSl53eLf49
+	 dkNIkwfftveoZZSKJLGK9CNeTx3X/bDuQOmraYP8EDjC5L9X8z9AJwIpWr7dxLK7VfEDM
+	 4UWnde6Nt4BKCVCE48sHFIAkaq5zqDcHQMaWi5EM8bUaX+tziHefRF2OsHWaTH36VvvND
+	 7TqlSIu/Rlu2JY3bKnOV2Vl2jHXV0O34Z5eFCRyqgCY3YbUWuC5J6CIpT40kmYRbmPFoN
+	 Bn/IYO28A1TLz3GskAKWeY6TiWra/ZC+L3k/Nxg5VwnhDesa9j5f5j8tB3VmB0uUhFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="m/oDX4nc";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2105606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2105606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667AC606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667AC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=m/oDX4nc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=iZ
-	TrcRU5vLCthCP5DyQHftmtIi29fYL8KZ+ryB1qurY=; b=m/oDX4nct7I7dhKOQn
-	289YESHNdTJfCmPk7f1IMP9k71cUrh8FFBqHbx6w530VhLFiihbB36dqKNxOzkSC
-	XwXyVVFj5otwd8tTuo7ucM0w8NtR9cg11jPXXZgKWvWUD+CIPVBG31bIq3UsWsPk
-	Cwan+6QpnrIL3SheDerKFSOzg=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S3;
-	Fri, 04 Dec 2026 15:50:49 +0800 (CST)
-From: Xuewen Wang <wangxuewen_ky@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Xuewen Wang <wangxuewen@kylinos.cn>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 09/31] ntfs: report iomap metadata corruption
-Date: Fri,  4 Dec 2026 15:49:02 +0800
-Message-Id: <20261204074924.3927421-10-wangxuewen_ky@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
-References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+	by mail.8bytes.org (Postfix) with ESMTPSA id 867E6245D11;
+	Fri,  4 Dec 2026 08:51:20 +0100 (CET)
+Date: Fri, 4 Dec 2026 08:51:19 +0100
+From: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: aiyengar1990@gmail.com
+Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Jeffy Chen <jeffy.chen@rock-chips.com>, 
+	Tomasz Figa <tfiga@chromium.org>, Simon Xue <xxm@rock-chips.com>, iommu@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] iommu/rockchip: Rate-limit the page fault reports
+Message-ID: <axJwrDF6T4TC04wG@8bytes.org>
+References: <20261203-iommu-rockchip-faults-v2-0-40e11e3132ef@gmail.com>
+ <20261203-iommu-rockchip-faults-v2-1-40e11e3132ef@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,192 +52,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtF1rAF4fWw18urWkJw17trb_yoW7Ar4rpF
-	y3KrZxKr4rXr97Wrn3tFZ0vF1Fv3W8K3yUWw1xt3WxZan0yw47tF109F1Fg3WSqrZ5A3s0
-	qFWUKrW7Cw4UZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zCjywUUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8BmxmmsScNnTegAA37
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-iommu-rockchip-faults-v2-1-40e11e3132ef@gmail.com>
 
-From: Xuewen Wang <wangxuewen@kylinos.cn>
+On Thu, Dec 03, 2026 at 02:38:01AM +0000, Arun Iyengar via B4 Relay wrote:
+> -		if (int_status & RK_MMU_IRQ_BUS_ERROR)
+> +		if ((int_status & RK_MMU_IRQ_BUS_ERROR) &&
+> +		    __ratelimit(&iommu->fault_rs))
+>  			dev_err(iommu->dev, "BUS_ERROR occurred at %pad\n", &iova);
 
-The iomap paths detect missing required attributes and invalid runs
-without reporting them. Report these conditions as EFSCORRUPTED while
-preserving allocation and underlying mapping errors.
+Why are BUS_ERRORs rate-limited as well? A series of page-faults can then hide
+the bus error from being logged. Is that intentional?
 
-Keep sparse holes, ordinary EOF and partial-I/O semantics distinct from
-corruption. The preceding read_folio fix preserves synchronous errors.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
----
-Changes in v7:
-Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
-Preserve the upstream hole mapping at and beyond the runlist end.
-
- fs/ntfs/iomap.c | 56 ++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 44 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 8124c5f62700..dfdac7d5a5a4 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -102,8 +102,13 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 
- 	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
- 			CASE_SENSITIVE, 0, NULL, 0, ctx);
--	if (unlikely(err))
-+	if (unlikely(err)) {
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
-+			ntfs_report_file_metadata_error(inode, -EFSCORRUPTED);
-+		}
- 		goto out;
-+	}
- 
- 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
- 	if (unlikely(attr_len > ni->initialized_size))
-@@ -241,11 +246,12 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 	rl_length = ntfs_cluster_to_bytes(vol, rl->length - (vcn - rl->vcn));
- 
- 	if (rl_length == 0 && rl->lcn > LCN_DELALLOC) {
-+		ntfs_report_file_metadata_error(inode, -EFSCORRUPTED);
- 		ntfs_error(inode->i_sb,
- 				"runlist(vcn : %lld, length : %lld, lcn : %lld) is corrupted\n",
- 				rl->vcn, rl->length, rl->lcn);
- 		up_write(&ni->runlist.lock);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	/*
-@@ -380,6 +386,7 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
- static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
- 						      loff_t length, struct iomap *iomap)
- {
-+	int report_err = 0;
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
- 			ntfs_base_inode(ni) : ni;
-@@ -402,7 +409,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 		err = ntfs_map_runlist(ni, vcn);
- 		if (err) {
- 			mutex_unlock(&mrec_ni->mrec_lock);
--			return -ENOENT;
-+			goto out;
- 		}
- 		down_read(&ni->runlist.lock);
- 		rl = ni->runlist.rl;
-@@ -414,9 +421,18 @@ remap_rl:
- 	/* Seek to element containing target vcn. */
- 	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
- 	if (IS_ERR(rl)) {
-+		unsigned long irqflags;
-+		s64 allocated_size;
-+
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		allocated_size = ni->allocated_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+		if (offset < allocated_size)
-+			report_err = -EFSCORRUPTED;
- 		up_write(&ni->runlist.lock);
- 		mutex_unlock(&mrec_ni->mrec_lock);
--		return -EIO;
-+		err = offset < allocated_size ? -EFSCORRUPTED : -EIO;
-+		goto out;
- 	}
- 	lcn = ntfs_rl_vcn_to_lcn(rl, vcn);
- 
-@@ -435,19 +451,24 @@ remap_rl:
- 	 * extent over clusters that are allocated on disk but unknown to us.
- 	 */
- 	if (lcn == LCN_RL_NOT_MAPPED) {
-+		if (!map_err || map_err == -ENOENT)
-+			report_err = -EFSCORRUPTED;
- 		up_write(&ni->runlist.lock);
- 		mutex_unlock(&mrec_ni->mrec_lock);
--		return map_err == -ENOMEM ? -ENOMEM : -EIO;
-+		err = !map_err || map_err == -ENOENT ? -EFSCORRUPTED : map_err;
-+		goto out;
- 	}
- 
- 	max_clu_count = min(max_clu_count, rl->length - (vcn - rl->vcn));
- 	if (max_clu_count == 0) {
-+		report_err = -EFSCORRUPTED;
- 		ntfs_error(inode->i_sb,
- 				"runlist(vcn : %lld, length : %lld) is corrupted\n",
- 				rl->vcn, rl->length);
- 		up_write(&ni->runlist.lock);
- 		mutex_unlock(&mrec_ni->mrec_lock);
--		return -EIO;
-+		err = -EFSCORRUPTED;
-+		goto out;
- 	}
- 
- 	iomap->bdev = inode->i_sb->s_bdev;
-@@ -461,7 +482,7 @@ remap_rl:
- 				err = max_clu_count;
- 				up_write(&ni->runlist.lock);
- 				mutex_unlock(&mrec_ni->mrec_lock);
--				return err;
-+				goto out;
- 			}
- 		}
- 
-@@ -490,11 +511,16 @@ remap_rl:
- 			rl = ntfs_runlists_merge(&ni->runlist, rlc, 0,
- 					&new_rl_count);
- 			if (IS_ERR(rl)) {
-+				err = PTR_ERR(rl);
-+				if (err != -ENOMEM) {
-+					err = -EFSCORRUPTED;
-+					report_err = err;
-+				}
- 				ntfs_error(vol->sb, "Failed to merge runlists");
- 				up_write(&ni->runlist.lock);
- 				mutex_unlock(&mrec_ni->mrec_lock);
- 				kfree(rlc);
--				return PTR_ERR(rl);
-+				goto out;
- 			}
- 
- 			ni->runlist.rl = rl;
-@@ -549,7 +575,7 @@ remap_rl:
- 				err = 0;
- 			if (err) {
- 				ntfs_release_dirty_clusters(vol, max_clu_count);
--				return err;
-+				goto out;
- 			}
- 		}
- 	} else {
-@@ -566,7 +592,11 @@ remap_rl:
- 			iomap->length = length;
- 	}
- 
--	return 0;
-+	err = 0;
-+out:
-+	if (report_err)
-+		ntfs_report_file_metadata_error(inode, report_err);
-+	return err;
- }
- 
- #define NTFS_IOMAP_FLAGS_BEGIN		BIT(1)
-@@ -682,8 +712,10 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
- 	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
- 			CASE_SENSITIVE, 0, NULL, 0, ctx);
- 	if (err) {
--		if (err == -ENOENT)
--			err = -EIO;
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
-+			ntfs_report_file_metadata_error(inode, -EFSCORRUPTED);
-+		}
- 		goto out;
- 	}
- 
--- 
-2.51.0
-
+-Joerg
