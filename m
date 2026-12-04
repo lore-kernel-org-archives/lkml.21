@@ -1,68 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.9.28.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356873;
-	b=VNoQidDfyLxxKPd7hRiaVXUBe89GdsW0sRZDCvdlkw5R3vyGd8zB9+Nqb0rVBTk58UAK
-	 ldRiMIzv/ZXkvzZCzGt+5u8amtEBcEzK7WKkvfaUj35+SgkgOyaJX4Urn7RC8Ntk7JGL1
-	 kEaVO3dj6gYsHDv1EPx323fuxuiFvZeceIleYQzBjy+d9X94Sgz8d4Icu7r4CAGeWm7Dp
-	 e1OjYxnpqdXzXp4x8iaXhFyWMBHUp1X+mo0QDDh4lHWwTG6pw/Iq1BIKZh94u8VFhtWLB
-	 fOuGwE2ecj+Ax0OZcJPAR9xH/w5R+IuOtt1RNdTWi+GHL1QFOsvuqE3N3RP03Cxx5Kg==
+	t=1796356923;
+	b=LOLer0zNYgZokeWAEg/nKYA30Sg11MEtrisM7YR0UoBRVUL1OvIy6ikXr9CPJaGo2nSw
+	 AdeYHfdO/7dIAxG0u+olWfSYL/Q50v/6RZ2NJFiLoe8OEZQHpHqw045VrqaPNN4e0irrz
+	 lIjeHbR/2PPiQxxSPdLwnq4J5QtP470h3l7prRvTqTxOlgKzCvfWinVgOU8CbVCNHbTLC
+	 qizzAtQWeHTjIhg5L+wSsTG6N4Ld5PM/iCRjMBpNowMRwYgpv/OtA+OyVI55n1rCO0l1U
+	 12RC64eJzBF6xC0cl/RaY9JeHBaPVM2cci3xzCONUE+ea3iC9iCddUeqMdAU39qcFtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356873;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=11ATlGjhSE9GYz8LV79XIUjQJzS4SPxcARj5H3MYmVE=;
-	b=0FEsSk7vSwHiLA4BhXj+qVtWPGbq4+sEMpjbDyhkDxFB6ZkF//9objVTZ0eJ5GTXK0nF
-	 8yZZS5ySSW1ugupmiWWV9P32pjcuopVEyXf7YjQ0dG+ZSOrpc10Uj9ulCj4MkPxHpa5Ue
-	 xSAfldPp+DzI495FThUDXELK5UVB5Zt5Q3dxPcuU5ukeSnN8xbE/rdv409rlwOtujo66x
-	 KF0C2PnmE0s6yh3XSpuFva1Q4sU9TaDA23p4+FfAevjWpqpS5EZu7YNp97hjaH5uZpMDO
-	 +9WPb+rqgnR4oIgyne9CFFOrnmUgIeA7bWTerF9D1+b90g/vRUc24ReamexIIZyYvMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
+	b=gDbSdZouHk+x/a06S4mRcNlMyMf24rVsalJ2wSXPRcLxRVH6f/GXveO3u3RkQGy/kh1W
+	 rclUmA8+bfQnFiK8A5LfteMW0VUnv79UjJEhE19/7Pb4aLZHAuwjUDOunAlXRlQu28o60
+	 ucnhm8EXdYRo2zet3VJbX9fc1gPBCcja1mHiiNTQbKBBpf/6JA/ZT1KkR9+JDJRlwU6Q3
+	 4kpFc8NX/oZLBdrmzVmUxEljLVKctwE01nOb4OT0rPmplz1JvRPR+cSv904dg94mwcyPm
+	 NFv8dh1XROoL1poZYfwsLSOaJWrpL6vI9TjkLmeq+ZGgMx2TVlbG8HmxwLGQ+o8mXhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mit.edu;
-	spf=pass smtp.mailfrom=mit.edu;
-	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=PryOWNuA;
-	arc=none smtp.remote-ip=18.9.28.11
-Received: from outgoing.mit.edu (outgoing-auth-1.mit.edu [18.9.28.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0q5dp3bj;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255AB606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 255AB606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B54606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B54606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=outgoing header.b=PryOWNuA
-Received: from macsyma.thunk.org (pool-108-26-156-184.bstnma.fios.verizon.net [108.26.156.184])
-	(authenticated bits=0)
-        (User authenticated as tytso@ATHENA.MIT.EDU)
-	by outgoing.mit.edu (8.14.7/8.12.4) with ESMTP id 6B440QEA014700
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 3 Dec 2026 23:00:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=outgoing;
-	t=1796356830; bh=11ATlGjhSE9GYz8LV79XIUjQJzS4SPxcARj5H3MYmVE=;
-	h=Date:From:Subject:Message-ID:MIME-Version:Content-Type;
-	b=PryOWNuAz+8EYf888syDS+oHD5QHQocBAN7W6X8m0Pbv6iXG71PF8nRAF2zta04/N
-	 r2TUiA1BMom/bYb2qLxxU+HlctbdcYfAMs/b6OCPaya91X7ni+XNBv2MWre7CD5ct5
-	 t5P7ISc0dWuUYfUMkh1AMtyR46tmIlLZyBYwmOthjL20KJh66kW+9ZMsge7rrXF9ps
-	 Fg/fwIm2GiyHyQjry9SSl+CWc7wk3YqGvPe3iKwxUGcvSFtBf2t5xdn1rabsAzP0xV
-	 iOl/zGdcDmw/D3ApXamUWhe16ZFTJp4hyrlgggNKY4xLE+u27vGCIc1Q4ZKXwXxn/7
-	 EQAf7A8U6CPEA==
-Received: by macsyma.thunk.org (Postfix, from userid 15806)
-	id D14F82AFE677; Thu,  3 Dec 2026 23:00:26 -0500 (EST)
-Date: Thu, 3 Dec 2026 23:00:26 -0500
-From: "Theodore Tso" <tytso@mit.edu>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>,
-        Baokun Li <libaokun@linux.alibaba.com>,
-        Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [BUG] ext4: ext4_htree_fill_tree() reads '..' outside the dx
- root block when '.' has a bad rec_len
-Message-ID: <axI2wCMGZpE0_-nU@mit.edu>
-References: <179485814813.2717208.11773019866458970526@gmail.com>
- <179607220160.564813.1157455530957726584@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0q5dp3bj
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so367461b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:02:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796356922; x=1796961722; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
+        b=0q5dp3bj7kFe60IqDIeRDNGon7prEL+XSEAc0fF2QHY/1rGmKCtWtySS8km+1JHJ71
+         HHuKWq2e/rHBFPfrEX4h8MaVscPrEtZXna8qzbFF5lCdjEo9kh2gGufE4mVzr+XWAW+1
+         VaOb1PyFDArFQD5bEJU0nUdEeZr+h887KkaCLiVyUs8sXIwIVMH15Ojid4SPjSvQOQk1
+         AYv2TokZGw7hrbjCTMYKrnBaGt3JX5tpB2MFCayxi6+JAY9BE/ABWx5pxUB2o4lCl6Ti
+         Fgco3E8YBVIK6OtqcMH/5Tq+HkAd085sNr+UZtNA3HfO6x/rJB7tWyOaI64c85cvJJWm
+         X1qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796356922; x=1796961722;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
+        b=iJ647KWSDlz/FblHMHQgkXgfzp6Y3Sc6MYwB3ZozOVFE6rFGSbZeHsHBccOr6zz55N
+         hXgY6vj10a/7O39mKxL392MpLo+LupgoBk6IT6CGouncPgzW5dFyu/lPGkiP7aym8K7a
+         6UdP7OeXd3EW3yBZuwwXCaOCHZU5XoTb0Adqru4/ucFK0CX5f7Vqywn0PeqbxAotSCAC
+         DkjHpxkLt/ajiqu3jFgaMr1erT2065IXEIc9btCYTpfCrTBGSocrevV8/ghT/HcNAK4L
+         Up06s6BbrJ3KUnyAO/ZDy7K1EQgbRLUm/1+QqmkjN5K3q1sYOh31wcRfVhmbL2N2ePPA
+         neJw==
+X-Forwarded-Encrypted: i=1; AL+hErEVUPJFayrJG4Davj/NuEFxbrUtqn0tAb12FrBKUyJce72BEk3bTMZQwdzifdALWh/MmuJQP0IHxAD/OtM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zvkczQOsCMEPjuth+GTiR5NUwHKS/IT8fbVDzWG8mmLkYo2r4
+	3hcLYXsJgalnTF3Q16of1t9piKSrp2k7qcuHILV5fEvygC3c4mhzQMsf
+X-Gm-Gg: AZFdTZdmtDgnWcLzxtpnuntSXw6rV6E4um6j7swiEwpszEjfvmYOzrQCB6N6cqaTdps
+	VtKjuVvXNp/VLXabbc1fzTxa6lFGQmqmJuyAWnqA3e/FcQqXAUniPpNWVkAo1zL7xGOs2Et1Azi
+	yTX2gelkP+ob4nyjOyVb72b8Y7kZ6t9SlacFk0V0iV89JXjraW3Ho1ScnuG3+8ORpvODIy+Yitk
+	GZK1H1bTkk3l+BP5do3iiESXMlLECQhkqaZxtx6q6qcnL2w8kVRic3DMu9Y/WvzuPPI5mwYtGQn
+	FLeDE+Uf4uZs93Z4gnS+zo9b4JOdtTGRL3dLhT8Fdw30dCsRP92B7SXZyY3P17V3lYscs1dXNLm
+	9CA8iVtw1hZaUvygqiq0v7yZpj6IAly7zb33pf3Gh23Q8rlKmIPuoWKidBUXNP88NXVFejs3mYe
+	pUYa9QQUmP/SUnAqZG52NA3DopnWlTS392zVV4C83am9sV36e/xkD+39eqBIdJKqw99Hkyy+kEh
+	cdjgs4RCuLB/sDbwR+accuBGlNbCzloEkAbcTFCbKGIQia5FrzL+O6pF9cmbljoRuZr52bNL5WT
+	ULGpMZd8kotx2MoOy5JgY2jRvjyXdAcQLJPKgLmUIu98xxJxk55bqbtUpry6+k33wgSBer9IwjY
+	cvWZkCFiuFDiSV/YPSEkJOTrH0nTAhlsU1w==
+X-Received: by 2002:a17:90b:2241:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3b5e067825dmr687212a91.34.1796356921571;
+        Thu, 03 Dec 2026 20:02:01 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm6994057a91.14.2026.12.03.20.02.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 20:02:01 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 04:02:00 +0000
+Message-Id: <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
+ "Steven Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu"
+ <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
+ <mark.rutland@arm.com>, "Alexander Shishkin"
+ <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
+ "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
+ <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
+ <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+References: <20261202153739.57959-1-leon.hwang@linux.dev> <20261202153739.57959-2-leon.hwang@linux.dev> <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com> <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,88 +117,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179607220160.564813.1157455530957726584@gmail.com>
 
-On Thu, Dec 03, 2026 at 08:35:10AM -0500, Kyuwon Cho wrote:
-> Hi Ted, Andreas,
-> 
-> Gentle ping on this report. ext4_htree_fill_tree() is unchanged in v7.4-rc5, so the read outside the dx root
-> block is still there. I am happy to test a fix or to send
-> more details if that helps.
+On Wed, Dec 02, 2026 at 10:20 PM Leon Hwang <leon.hwang@linux.dev> wrote:
+> Perf has no equivalent of netlink extack. I'd like to pass a 'const char
+> **errmsg' to the perf attach helper, so it can return a static error
+> msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
+> errmsg was set.
 
-We are absolutely flooded with AI generated bugs and security bugs.
-Please note from https://docs.kernel.org/process/threat-model.html
-that maliciously crafted file system is not considered a security bug.
-
-   In the Linux kernel’s threat model, the following classes of
-   problems are NOT considered Linux Kernel vulnerabilities. However,
-   when it is believed that the kernel could do better, they should be
-   reported, so that they can be reviewed and fixed where reasonably
-   possible, but they will be handled as any regular bug.
-
-   Some of these bugs may still have a security impact for a few
-   users, for example when their exploitation requires a dedicated
-   network link, a crafted device, or a crafted file system image that
-   only root may mount. For the vast majority of users the impact is
-   null, and such isolated bugs do not represent a target worth
-   writing an exploit for, which is why they are handled publicly (a
-   CVE may still be assigned later by the CVE team). However,
-   publishing a reproducer or an exploit could put the few exposed
-   users at risk. For such bugs, the fix is sent publicly like any
-   regular fix, with a commit message that does not detail how to
-   exploit the bug, while the reproducer and any exploit are only
-   shared privately with the maintainers and are never posted to
-   public lists.
-
-In other words. I consider the storage device to be part of the
-Trusted Computing Base.  Someone who takes a USB device that is
-scattered in the parking lot by a MSS, NSA, or KGB agent and just
-mounts without running fsck first is committing professional
-malpractice.  And their incompetence does not consitute an emergency
-on my part.
-
-The bottom line is that I and many other kernel developers are
-absolutely flooded and overloaded with real security bugs, and helping
-our organizations deal with real bugs.  Bugs that involve crafted file
-systems are simply not a priority.  We get enough noise from these
-from Syzbot.  Additional research prototypes generating more such bug
-reports not really providing much in the way of real world impact,
-because we have to be fairly ruthless in prioritizing what we work on.
-I do file such things as bugs on my bug backlog, but it may be many
-months before I get to it.
-
-If you want to try creating a *fix* for a bug, we'll look at it, but
-if the fix destroys performance or reduces future code maintainability
-in the name of protecting against malicously crafted file systems, we
-reserve the right to reject fixes as Not Being Worth It.
-
-We are working on trying to improve instructions we can give to AI
-agents to better create patches, and to improve our patch review to
-reject terrible patches generated by well-meaning, but ultimately
-misguided security researchers who seem to think that security for
-weird-shit corner cases that aren't even part of our recognized threat
-model is more important than all other considerations, including
-performance and code maintainability.
-
-Many organizations are also looking at tools and have developed tools,
-for triaging the absolute *flood* of AI slop security reports and
-fixes.  Most of those tend to be fairly specific to their company, and
-I'm not aware of anyone being willing to make their full security
-triage pipeline public.  But if you are looking for some research
-directions that will actually help instead of harm upstream kernel
-developers, perhaps this might be an area of fruitful research.
-
-(But if you work for a security company that attempts to inflate the
-severity of security bugs to claim that debugging tools that are being
-insufficiently careful constitute a "one click expoit" because
-obviously a stupid developer will run such commands as root on an
-untrusted file system --- I know that I can't stop search researchers
-from publishing such nonsense claims as part of their business model;
-but I don't have to cooperate with them.)
-
-Cheers,
-
-							- Ted
+It won't help.
