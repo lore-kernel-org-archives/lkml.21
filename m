@@ -1,89 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420928;
-	b=5enqWqwSrbwlRAZs8NZO8SkzBhK9KaldbV5kuS8XUQG6LoktAFJ2XDD2V/A92auHIgwq
-	 eOxzMVocJB2MB0sQFM1vuThU0rH4dsYqPxmtImRPJqIK1aUFH8YlwQ62D/55b5338x1I6
-	 zHQ93JGStT/nGAW5BSdQf8ElVgSsS2ENf7yOVJNWoYJLAy3HQ/jrpwGamZLa6AeIlLi32
-	 t8LZkkrzp1hXfm0PxbizrvzS0OUaidI9AW8g3J6Z6xrmscpDcKdJlxvFS5TOijDUcj3wo
-	 UFnvO/aPMb88YQ3hLGNeepXlOXfT2ehsvh9iJqHjRtcEVCyciFvKQJ7Wl0FTFpCFGkw==
+	t=1796421006;
+	b=0i0Gc5UiEIyHNFu1QNCor1jjol0c5ARj77qrYUBLUHVxnSFVT2bbnNTjLUIbRuOx1QRg
+	 d3L6foACssVnnlyeBOrKsR7A4Z+MVob3RcHZ+i22QtsGsfqVfv/glZsbUrSnLNWeEYpk+
+	 W2tx1vsY0uAuOwoRxwvDDedOEndC+He4XT6YUtsNwXhx9ginnSklPyW+HKn/6rU2arm8E
+	 d1s96l5WjERKy5JtygrkY+pWyBXcAS9jS0OgJOMpcOaegtWbykvNUv+rfsMDDBaITHhho
+	 hhu/WRCgGlfSsmMOXYJL5qC0Lovlww8dkyM1MLVd9ydSu1rQh1tQgdxY+dlyFhq6pVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420928;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
-	b=u4qmFuS7erYOhehm1E0lD3IkPJ0AogyPrMv4QM9WCQmtRJ2ZXr+toywEk+y1jt/nAFpc
-	 VrWWhCBLrUsfx/I+LkJkVReESj/KhQytyXAgH7/V77QGNIiIgaTKUPheoA+OAGFGQDaaz
-	 viDe94Az1Jy1S7sO7rLzn9h/MLdx3u2hxK4Qqj6rThy6BVX4XHVui4MM7FmfldSZav4qZ
-	 19CRFVjxbAIqwi1xs7wxL8NckhtaHYWh89l37R3fQmoto4Mm8allIC8Da2NnxYiCUChIj
-	 mu9bq7jI1S1sDnZxfYgqbAl7uAvewGf7wrAyAlgamBBc64tvo7ZjSZmV1Tjy93muULw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421006;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=GPgSDrC8pSmV75FaGJqKmbpelnb2uQRNMiLy+IeNQS4=;
+	b=Q5bRkuA5CzPxpGRlItGxb58ZcHkIJs2o7Oxw1pwTwUdKqS7lq5R6sUdGHYj5NqGspIph
+	 bVDwDRyS44W9pTpIakvC/M6x2HKWJ+Mlyu9D548WuVR2EDh2MCSq5Ne1pfguDVr2YdoAj
+	 O8REAKLHJM7DmLCBS9j4VJIxHyPmMTAfvWKqTrXifHMkK1aqz4kIOOVRBpWCMn1oACAbv
+	 XqdlN/eMv0+z/ufoUcmV9mnL7Tur+TTcRJ9gdoTVfrimZbEnl/Ubc7yE6hERYh2eyioMy
+	 UzUlC87TQC7nqmhcYBKYjCmOtJA5toiK9ZXvvHZQBqsTepA7WiVD3uMHq4/KZBdlMMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maintainer.cc;
-	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
-	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=iTO5lcyn;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=lXl8JOAo;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gclvJEff;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5988606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5988606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCE1606A322;
+	Fri,  4 Dec 2026 21:50:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCE1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=iTO5lcyn;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=lXl8JOAo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420927;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=iTO5lcynRueFJhhgxYbZWDt+F9GvwAYP3C6HWiTLwgyrMcwvUTNtrL0b0GBlddvpGlswX31QV
- dnTo0QHX9WhOjWAdgF66WxVWH+M5SEmDIOu8ZvZloj46XOlhywm05q69oKwsO5lZcDOKssm1qIP
- OK2ZAN3AEKsvgIUE4IZPuXg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420927;
- bh=OK8Kik2sTAKVdSv7WsIGKBMjtXPhjgQ1nLbFbNTzlM0=;
- b=lXl8JOAoI3NLwssPBE7jNol05ccPq5TiFdefG2sUOLB8Ub/fb7+ND9ez1IZ/Fy0IRKMTCp/wE
- 3a8CzihZvtOeRXEHSaarkxNgnXvrdKMwy8uwoYqJ9dtDvnOT7a0pTMBwnyqJLFJxxxozdahpzcq
- S0kzB0smRdQXN9GLvmhs6aU=
-CFBL-Feedback-ID: 6b13352dbdf6700a868ff8a1:752b450d98e3391abd1de7e206e2ef49
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b13352dbdf6700a868ff8a1
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 149.28.215.223
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <19567e04deaeac6d444ccc9fc0ca61a8dd348d47.camel@maintainer.cc>
-Subject: Re: [PATCH] Revert "nouveau: pci: quiesce GPU on shutdown"
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Thorsten Leemhuis <regressions@leemhuis.info>, David Airlie
-	 <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, Danilo Krummrich <dakr@kernel.org>, 
- Marek Vasut <marex@nabladev.com>, Li Chen <me@linux.beauty>, Maarten
- Lankhorst	 <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Ole Carlsen <ole.carlsen@tutamail.com>, Simona Vetter
- <simona@ffwll.ch>, Thomas Zimmermann	 <tzimmermann@suse.de>, Uwe
- =?ISO-8859-1?Q?Kleine-K=F6nig?= <ukleinek@debian.org>, 
-	linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org, Linux kernel
- regressions list <regressions@lists.linux.dev>
-Date: Fri, 04 Dec 2026 16:48:28 -0500
-In-Reply-To: <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
-References: <20261025213027.842978-1-marex@nabladev.com>
-	 <b27e10f8-840b-47ca-a5e6-50db3a73313d@leemhuis.info>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gclvJEff
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D5A8E4E418A2;
+	Fri,  4 Dec 2026 21:50:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 97F59603C4;
+	Fri,  4 Dec 2026 21:50:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4AB0411EA17C9;
+	Fri, 04 Dec 2026 22:49:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796420999; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=GPgSDrC8pSmV75FaGJqKmbpelnb2uQRNMiLy+IeNQS4=;
+	b=gclvJEff1tYBGI9+yl+mrsUrSSzO6RvwrfYIgGBwI2TJkcT0eggKmST2jZIgcvu9r2cZyD
+	fYNyq55FLxaqrQnfHPca4vXTGOeYa3NtMZpN07F4rmnCeMBfZnYQOiSMe10719cXfNr4JV
+	a6l43aV4mcnlkYZLoqBLbTu4ceB4sFyhSFeMe1W/3PvQnAssQX+NkyINFx5siUVJxM2BAj
+	Q+TmWa+CRjZZvAcXh2c/fy/WkdFQ0X41qXQ1Z6iMxkAcQ13td4HoLyLWyJlE5b7cR+wjlN
+	Es/mAddMe1V7eme6ygdtk2gZ/52bND1GLeawj8ao3TjSq7UF8Y0wuy7k4LJtgA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Christian Marangi <ansuelsmth@gmail.com>, 
+ James Hilliard <james.hilliard1@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261108-submit-mtd-partition-node-reference-v1-v2-1-73e93921db68@gmail.com>
+References: <20261108-submit-mtd-partition-node-reference-v1-v2-1-73e93921db68@gmail.com>
+Subject: Re: [PATCH v2] mtd: retain the partition node reference across
+ device registration
+Message-Id: <179642099697.1389060.12234013744002786195.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:49:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,134 +73,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi - did Dave ever pick this up? I'm back so I can look at this if not
+On Sun, 08 Nov 2026 15:48:16 -0700, James Hilliard wrote:
+> mtd_check_of_node() obtains a child node reference while looking up a
+> partition, stores the node in the MTD device, and drops the reference.
+> add_mtd_device() only takes its own reference after the helper returns.
+> A concurrent dynamic DT removal can release the node in that gap.
+> 
+> Return a referenced node from the lookup helper and transfer that reference
+> to the MTD device. For an already supplied node, acquire the reference in
+> the same helper. The existing registration unwind and device release paths
+> remain responsible for putting it.
+> 
+> [...]
 
-On Thu, 2026-11-26 at 08:58 +0100, Thorsten Leemhuis wrote:
-> On 10/25/26 22:30, Marek Vasut wrote:
-> > This reverts commit 310326bb7df4bba094a3fc60364c641c547fd923.
-> >=20
-> > This breaks shutdown on ThinkPad W510, without the offending commit
-> > the system normally powers off, with the offending commit the
-> > system
-> > ends up spinning indefinitely and the CPU fan goes full throttle on
-> > shutdown.
-> >=20
-> > The behavior was already reported in debian bugtracker multiple
-> > times
-> > for various other computers too, and git bisect lands as this
-> > commit.
-> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1141969
-> > https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D1146033
->=20
-> @airlied: given that you recently applied a few nouveau bugfixes,
-> could
-> you maybe pick this one up, too?
->=20
-> I'd even say it's eligible for -fixes, as I'd say this is still a
-> somewhat recent regressions and the fix hence "should be expedited",
-> as
-> Linus said some time ago[1].
->=20
-> And to make it obvious: this will reintroduce warnings during kexec
-> the
-> commit being reverted tried to fix. YMMV, but that seems like the
-> smaller problem.
->=20
-> Ciao, Thorsten
->=20
-> [1]
-> https://lore.kernel.org/all/CAHk-=3Dwis_qQy4oDNynNKi5b7Qhosmxtoj1jxo5wmB6=
-SRUwQUBQ@mail.gmail.com/
->=20
-> > I tested the revert with Linux 7.2.12 from debian unstable, not
-> > next
-> > or drm trees, mainly because it was easier with debian test-patches
-> > script on that machine.
-> >=20
-> > Signed-off-by: Marek Vasut <marex@nabladev.com>
-> > ---
-> > Cc: Danilo Krummrich <dakr@kernel.org>
-> > Cc: David Airlie <airlied@gmail.com>
-> > Cc: Li Chen <me@linux.beauty>
-> > Cc: Lyude Paul <lyude@redhat.com>
-> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > Cc: Maxime Ripard <mripard@kernel.org>
-> > Cc: Ole Carlsen <ole.carlsen@tutamail.com>
-> > Cc: Simona Vetter <simona@ffwll.ch>
-> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > Cc: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
-> > Cc: dri-devel@lists.freedesktop.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: nouveau@lists.freedesktop.org
-> > ---
-> > NOTE: Maybe the revert is not the ideal solution, but it does fix
-> > my
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 problem, and I think being able to shut =
-computer down is a
-> > good
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 functionality to have.
-> > ---
-> > =C2=A0drivers/gpu/drm/nouveau/nouveau_drm.c | 32 ----------------------=
--
-> > ----
-> > =C2=A01 file changed, 32 deletions(-)
-> >=20
-> > diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > index 5e1336615cf6d..36c74f9edaa83 100644
-> > --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-> > @@ -1090,37 +1090,6 @@ nouveau_pmops_resume(struct device *dev)
-> > =C2=A0	return ret;
-> > =C2=A0}
-> > =C2=A0
-> > -static void
-> > -nouveau_drm_shutdown(struct pci_dev *pdev)
-> > -{
-> > -	struct nouveau_drm *drm =3D pci_get_drvdata(pdev);
-> > -	int ret;
-> > -
-> > -	if (!drm)
-> > -		return;
-> > -
-> > -	if (drm->dev->switch_power_state =3D=3D DRM_SWITCH_POWER_OFF
-> > ||
-> > -	=C2=A0=C2=A0=C2=A0 drm->dev->switch_power_state =3D=3D
-> > DRM_SWITCH_POWER_DYNAMIC_OFF)
-> > -		return;
-> > -
-> > -	ret =3D nouveau_do_suspend(drm, false);
-> > -	if (ret)
-> > -		NV_ERROR(drm, "shutdown suspend failed with:
-> > %d\n", ret);
-> > -
-> > -	pci_save_state(pdev);
-> > -	pci_disable_device(pdev);
-> > -	pci_set_power_state(pdev, PCI_D3hot);
-> > -	/*
-> > -	 *=C2=A0 This is just to give the pci power transition time to
-> > settle
-> > -	 *=C2=A0 before an immediate kexec jump. it=E2=80=99s mirroring the
-> > existing
-> > -	 *=C2=A0 nouveau_pmops_suspend() behavior, which already does
-> > -	 *=C2=A0 udelay(200) right after pci_set_power_state(...,
-> > pci_d3hot). In
-> > -	 *=C2=A0 ->shutdown() we=E2=80=99re allowed to sleep, so I used
-> > usleep_range()
-> > -	 *=C2=A0 instead of a busy-wait udelay().
-> > -	 */
-> > -	usleep_range(200, 400);
-> > -}
-> > -
-> > =C2=A0static int
-> > =C2=A0nouveau_pmops_freeze(struct device *dev)
-> > =C2=A0{
-> > @@ -1480,7 +1449,6 @@ nouveau_drm_pci_driver =3D {
-> > =C2=A0	.id_table =3D nouveau_drm_pci_table,
-> > =C2=A0	.probe =3D nouveau_drm_probe,
-> > =C2=A0	.remove =3D nouveau_drm_remove,
-> > -	.shutdown =3D nouveau_drm_shutdown,
-> > =C2=A0	.driver.pm =3D &nouveau_pm_ops,
-> > =C2=A0};
-> > =C2=A0
+Applied to mtd/next, thanks!
+
+[1/1] mtd: retain the partition node reference across device registration
+      commit: 3b872ebc2939d5d30ef9296b1ca7c449f9b77bea
+
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
+
+Kind regards,
+Miquèl
+
