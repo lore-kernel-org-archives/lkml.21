@@ -1,69 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421065;
-	b=Z2zxvn0gtQyrMMFTZ3tWEZiFRx+ml4Em1rUqh+BWbhgPpGpr0oMjjfWCBpkPgJQpcrXk
-	 G62ZYFaZNFEkeT/TvtHYUJlW9wySxT//W2F0SmywjHcbLUT+ZqhEKoCFBNkNJC8jlO1Kn
-	 SUHgwA7wtZw/pwLN9Y5HYEu3ecHRuJkCnz6QL3busnYgTje5ewb0v+lAHa+jowccyORA1
-	 0lOYMOG0JfuU4gFNw8AY7XGQkf80J1BrRk3A06W76wG5ZizCGfEBWNN2eI9To/X1S39SS
-	 2zbeC2g1R/GtR6WVmPEJNvAuahxM2JkDa8xwT+EwopQ8Q4lU/eIF5dngORtn1ChUg4g==
+	t=1796421069;
+	b=mmTGPiqkyUnwgs1PmE5tx7L08dHQZ0D9UHvzEknqW1l+AQjg71AGAZCRtvTVi1MX9InS
+	 hYQp+pHnw5opG6TPHyAdJEpjHSooa0gRWIDVZ80aWhtBeYWpnDVHzWn8aaUlPjpPH+TxX
+	 oL1Q2AgkVSngEnqTNvyqVGbGyxGRYvTBggRUy62JfaFHp7TaahBj15cooT3bT+pQruAbm
+	 CeQhXlgUz8rdCsFLw2fgC7gGKej/Ouk7JyM0nesQU5UwxltZHqeFCRPXC3mbRyxytq1Jq
+	 zkFxD8b7+lGVFg+3AVAfdU6scQPIFyDWDAAWwJb/pg69GI51kzA1wzOppewn6mvg9eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421065;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=1qiEM+dvZOK4cKjpPtdFBzpcAu96lAGIiFsnlcxkylg=;
-	b=eeUoa2+OJPl8+1LqMzfUTQq6+YU12OKqJNq6dept5PgefMUiz86SWhifBCfCpfnNpmjF
-	 cjJRzWuG4tEHaUvJ3v08MPn/pOzKdtLvVL7mz7Q2Xt+M8Tt0rk0kFz1bPtHDLguo9+f1e
-	 zriyEtZvktY2TS5Vuo0fLh83AFlnUk70/3rMbGM2ewYUaPaCu0K5GqggCXGD4wJyR9E71
-	 iThYeoe7s2KA7M3i82smQ9b18Mhu3n8m0s4F+WFaVdL1aB6ZDBze6eMcpfiP3n69AVeKt
-	 tSbCu8SbF7ATW58z1ZgwGZeFsaFJYEqsr7GtImHHwccRCsnneRnZotrIlk8ITuOahZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421069;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
+	b=xcMw+eIqoNn6UzIMt6DfY65jzEbYQDa1THRgpeDy5aOmgB682WgG7Llw4Ncj24Ao9XOu
+	 3iOdhkLirkRG6UJgw5czmYKHwI2qPRa/fj8b3OtpkUZ1eSUPDyIRocGwERgSNSa8fTBxn
+	 KhoElYS3g4ibR7aSB2l2UK7qXaC7ezVEkrwYjeiybfU15R87JTZA6xqKu1m/14XeWVEvy
+	 BwIzCkhkBcVlkGGvQMz2elesGZSbs+OMcbUsXbb4PxMdrkf67x+KZvKJ1Bt8YXYRvIZvR
+	 SEQ+S8rIw7rTdmzNkhxbpR9HgeZ4mmVm6brguuh92bE+JEcnewIXYLfhwc/vWZfRBwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=25gYxOGL;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=MJklagKj;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=KmFPvLPu;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18047606A337;
-	Fri,  4 Dec 2026 21:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18047606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920E9606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920E9606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=25gYxOGL
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C2B0F4E418A7;
-	Fri,  4 Dec 2026 21:51:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8E09D603C4;
-	Fri,  4 Dec 2026 21:51:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F244311EA17C9;
-	Fri, 04 Dec 2026 22:50:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796421062; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=1qiEM+dvZOK4cKjpPtdFBzpcAu96lAGIiFsnlcxkylg=;
-	b=25gYxOGL5Yq3Pv3IuXZF+pPdfeoJo5KhrXv4Hlu+WEG2WmBF94cOEMws3Vt0y0ndwcrb3W
-	RUlqTurAaDeyGvA8rr7XQonLGF8kqaROc2h/IuZ8tYLARJk9Ao33EkdjwSh8skx1SBm1EF
-	WbN+WGJLIdIiQvw1qCWkdRaHS9HsQNIisBhaa5X8NtPvrQbnf/kuHY8i6WyvzuDSihHu7M
-	5UGbyZPFEkCF3Y/LMlip6Pf9YRfR91tFOCUTBJTZ1N7dqJzu+zD5+l0F3gdwEzGezpYSeY
-	tw1KwWeKpnI9nkPp7J9fLNRtf+0Dtkf/vFhBshyut2gdnWaroiIHquFFlcKzwg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: richard@nod.at, vigneshr@ti.com, tsbogend@alpha.franken.de, 
- Orgad Shaneh <orgads@gmail.com>
-Cc: linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linusw@kernel.org, kaloz@kernel.org, 
- ulli.kroll@googlemail.com, john@phrozen.org, nico@fluxnic.net, 
- dwmw2@infradead.org, corbet@lwn.net, linux-doc@vger.kernel.org
-In-Reply-To: <20261126085906.814373-1-orgads@gmail.com>
-References: <20261126085906.814373-1-orgads@gmail.com>
-Subject: Re: [PATCH v5 0/4] mtd: point() for cfi_cmdset_0002, on simple
- maps only
-Message-Id: <179642105879.1389060.5208384239146225230.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:50:58 +0100
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=MJklagKj;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=KmFPvLPu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796421067;
+ bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
+ b=MJklagKjflYmPAYw4T7w0gbY8CtRfuHqjWoSSW/nV+jPIl8EbMPKz5vdy20g8W6B8RvsW+LJS
+ ZxUw3CihijhjU+rfDwklqsoabu2d5I/MQX2Xjw4kNKZwcv9TmpZ0LH4vB/S544VRG3LDWmuKAPU
+ wr1TRI6LFWned9+fvpCaT2g=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796421067;
+ bh=5Uif40KZjNghxqsrA3Bl0KvFPN0YNUyolGcKf4wU4E8=;
+ b=KmFPvLPuq1lmWNTQBJNlg55gByCibg1kAq/cFeGfz90myvH8lu7wmFf89RG2HTSezkiUzIKJ+
+ R1HK7tlMRtqZzPxSN0eoScoJrYt83YtA1AWjnEy0VtjRhc3qja860cOGCr9B4vj05pwVwfMHiPd
+ J1jC+51txl8Djzg8LAA6doQ=
+CFBL-Feedback-ID: 6b1335c773a2af1dac97f6c1:0bc0fe2524a1ad6e145617189a78540f
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b1335c773a2af1dac97f6c1
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <13c1438d479b292a81db412766a499a771ff7a85.camel@maintainer.cc>
+Subject: Re: [PATCH] drm/nouveau: handle nouveau_hw_get_clock() return value
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: =?UTF-8?Q?=D0=9C=D0=B0=D1=80=D0=BA_=D0=91=D1=83=D0=BB=D0=B0=D1=82?=
+ =?UTF-8?Q?=D0=BE=D0=B2?=
+	 <ms.bulatov7@gmail.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Ben Skeggs	 <bskeggs@redhat.com>, Dave
+ Airlie <airlied@redhat.com>, 	dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 16:51:01 -0500
+In-Reply-To: <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
+References: <20260514174008.4515-1-ms.bulatov7@gmail.com>
+	 <CAEyM3Y1QBGHedKixcW7o+9F=p7wQfDow6p2vzaK3fS4ZWP5Fxg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,43 +92,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 26 Nov 2026 08:59:02 +0000, Orgad Shaneh wrote:
-> jffs2 scans a flash in place through mtd_point() when the chip driver
-> offers it, and copies every used eraseblock otherwise. cfi_cmdset_0002
-> has no point(), so an Octeon CN6635 board with a 100 MB jffs2
-> partition on an 8-bit M29EW spends 15-30 s mounting it at every boot.
-> 
-> 1/4 lets point() through only for maps read through the simple
-> accessors; cfi_cmdset_0001, lpddr, map_ram and map_rom point today at
-> maps whose own accessors swap bytes, switch pins or lock the bus.
-> 2/4 adds point() to cfi_cmdset_0002 behind that gate.
-> 3/4 gives each Octeon flash device its own map.
-> 4/4 lets that map use the simple accessors when no eMMC shares the
-> boot bus. 3/4 and 4/4 build alone, but 4/4 only pays off with 1/4 and
-> 2/4, so taking all four through mtd with an ack from Thomas seems
-> simplest.
-> 
-> [...]
+Sorry about the delay btw! I spent pretty much all of November moving
+into a new house so I'm only just catching up with the huge patch queue
+for nouveau. Will review this in one moment
 
-Applied to mtd/next, thanks!
-
-[1/4] mtd: maps: only point() maps read through the simple accessors
-      commit: 916a23c3ce2d0d1ab48dd57f3c1962600386e752
-[2/4] mtd: cfi_cmdset_0002: implement point() for simple linear maps
-      commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
-[3/4] MIPS: Octeon: flash: allocate the map per device
-      (no commit info)
-[4/4] MIPS: Octeon: flash: use the simple map accessors without a shared eMMC
-      (no commit info)
-
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
-
-Kind regards,
-Miquèl
-
+On Wed, 2026-11-25 at 15:46 +0300, =D0=9C=D0=B0=D1=80=D0=BA =D0=91=D1=83=D0=
+=BB=D0=B0=D1=82=D0=BE=D0=B2 wrote:
+> Hi,
+> Gentle ping on this patch. Please let me know if any changes or
+> further
+> information are needed.
+> Thanks,
+> Mark.
+>=20
+>=20
+> On Thu, 14 May 2026 at 20:41, Bulatov Mark <ms.bulatov7@gmail.com>
+> wrote:
+> >=20
+> > From: Mark Bulatov <ms.bulatov7@gmail.com>
+> >=20
+> > In the nv04_update_arb() function, MClk and NVClk are passed to
+> > nv04_calc_arb() or nv10_calc_arb(), where they are used as
+> > divisors.
+> > MClk and NVClk are calculated using nouveau_hw_get_clock(), which,
+> > via
+> > nouveau_hw_pllvals_to_clk(), can return 0, resulting in division by
+> > 0.
+> >=20
+> > The result of nouveau_hw_get_pllvals() in the
+> > nouveau_hw_get_clock()
+> > function can also return -ENOENT, which is not checked anywhere.
+> >=20
+> > Fix all this by adding a check.
+> >=20
+> > Found by Linux Verification Center (linuxtesting.org) with SVACE.
+> >=20
+> > Fixes: 6ee738610f41 ("drm/nouveau: Add DRM driver for NVIDIA GPUs")
+> > Signed-off-by: Mark Bulatov <ms.bulatov7@gmail.com>
+> > ---
+> > =C2=A0drivers/gpu/drm/nouveau/dispnv04/arb.c | 3 +++
+> > =C2=A01 file changed, 3 insertions(+)
+> >=20
+> > diff --git a/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > b/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > index 1d3542d6006b..2f59b8739fc1 100644
+> > --- a/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > +++ b/drivers/gpu/drm/nouveau/dispnv04/arb.c
+> > @@ -202,6 +202,9 @@ nv04_update_arb(struct drm_device *dev, int
+> > VClk, int bpp,
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 uint32_t cfg1 =3D nvif_rd32(=
+device, NV04_PFB_CFG1);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct pci_dev *pdev =3D to_=
+pci_dev(dev->dev);
+> >=20
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (MClk <=3D 0 || NVClk <=3D 0)
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 return;
+> > +
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.pclk_khz =3D VClk;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.mclk_khz =3D MClk;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sim_data.nvclk_khz =3D NVClk=
+;
+> > --
+> > 2.39.5
+> >=20
