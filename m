@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369532;
-	b=LJlwT7xR8wEo4DZLilDRVQG1g6CZBZjzGOkERDJr1Br+nhFAJ/4Xy8XY6hQvXMlZqfgQ
-	 6ixfVNl3ei4qM8goOMsgtUYyuvJ7MrKV7ghzwzyJzXW95VvIBESau9bkhx7UnSdjsyP7J
-	 kdCDHbJx7VpDrIiU21NdD/PNQimONVMIVPHKpwgaa/5Esgm4nE4adKg5Tro+tWUfYXh4H
-	 kcbpxfw8NC/Qtawr5+NpRg9DPAnwE2MAo5rI/Td8gzh49xMYMkT73QVG+Q8aeuHm35cVA
-	 r3LDd8ZQ/uiXsFBGusyy4nxBUlLOdBjgpGvL9JxjG1ERhY7Ir1irXq6gXvM6l/kXBtA==
+	t=1796369607;
+	b=IehkqqhwV7YYhCpvIwTykNtRJqStm6hqWhaMf5RLUrVVySAKkfGooCSfFlR73pEVpH6i
+	 vxljqzjIb2GE+JPsVOZclGR5eItVhrDUDfr5bArOaL2tnE/ZXdvq0M4Woqbm2Xw2U7Trx
+	 aBbpfM+NZNtTSAesNPNu97ezRvLWzsgaEloTSN+p82857d+TdwKQ1DOq//CigApxNKrr4
+	 FWny76rNnD0BHrAu6XD8eG73uHM+t6HDLnzbRPgWxtiu3sWaVuRa3NM8vlDbBWNRTrLFB
+	 k0758GM7vWWFg66yDYMQzkkoY4lpqaxkA2rZ8+iAsdrXS75+13cGTxUBpit2l+R1qfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369532;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jA2xb5p4Wg7bgMjLSDxbs2GtQRmyq/iXyGLfoixr8l0=;
-	b=wrGZNMfbCnUrNJLkd7b3C4KFiOaU/Ik0C/SRi1NXOHlgxhfPFMhpMnfjCuVrlOh7g3u3
-	 608XN+X9vqZEHUDgtUVNVHFWH02ahoXAMz+VmiDUOFMH2TOLcka+Wi6ww3uDEfNL0Yiy8
-	 tmhxY5Co2w3zo6W3nqzFJlnEXllhCUY8G704nSyq3M2H/F1RKFDA4vhxzi4fRB294ljm9
-	 tGe6ZU/bYv0hiat6w1PbC8JRlWNlF+kpCKXs48VUe/EJ+Fqz36erGj0L3bb7aHn/YVi4N
-	 JfTtnEPyxJkDRcPf1V9PMYZrcJvk/1D37ri2ZZKH47VbDEp7YETXmIKdQosBckvU61A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369607;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VYsm+3SvCezoE4tqN0Vq+GAZfuf6hGmnlWq1UyEkrug=;
+	b=GwSrarlRVBIaBH7KN17Wc7lzKaLXN8YJWp8NxuWizJAzQiG+IwrB7ssZA8wt02jOS0wr
+	 I5yX9EaBI70Mt/2LqSbG7CHi8RijYC8GB6rmn/DoK4VMxGRE6/iFb66+lIYyOYAwwJINF
+	 t/L7qhvo7X7w05gOmVxLVIEcwGJfPAWZnq/nt/IoVwnPj22XW98ohJJuVHHKeRTJfAK9d
+	 uEa1tVF5Sai+NQk6LL05nKVeIXC0HZzlPw0Cnb9KS3+8VUEDbyh6DYKXvGYtOF13aeScB
+	 bfZKHmHs3ZvTFDA6I5vTyhNYhabxAFXMXlTXFr1PQTDb+Qs0pA67hXr/x4ZJhvjx1sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 779B9606A32C;
-	Fri,  4 Dec 2026 07:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 779B9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="eWh5cd/L";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BDD606A32C;
+	Fri,  4 Dec 2026 07:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eWh5cd/L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=jA2xb5p4Wg
-	7bgMjLSDxbs2GtQRmyq/iXyGLfoixr8l0=; b=ySoqGNjFa5wV7DxgHBPdDU16m9
-	oyBEPVhmdCxk1Jisq34wY/7v1LxRC6D/kEETGiNUY4RUdH3hzh2SfUzAMNDXKhi7
-	Dz47gqr/nFylw7p0e4kQ+NPX1w5dHCI0WS4mhY1vHzJqRZzZ4VH8d8S8np3flNgY
-	masy5cXZO4F9mH6Xc=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzQJobBJr82SKAg--.25214S2;
-	Fri, 04 Dec 2026 15:31:53 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Bradford Love <brad@nextdimension.cc>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 0/2] media: fix two DVBSky frontend teardown crashes
-Date: Fri,  4 Dec 2026 15:31:49 +0800
-Message-Id: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796369606; x=1827905606;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=VYsm+3SvCezoE4tqN0Vq+GAZfuf6hGmnlWq1UyEkrug=;
+  b=eWh5cd/LHHDZ0BQhSJWPdQ9E6caV2ZTCLFs10lwkfO9LBRHMhi594qP3
+   rh7Y7AOBvSnC1ouRNac7baSzFyIw2BR8jFo9DvevN3/YGVyrQrZH0D8p4
+   bg2CZ51hTylqJ1lPkJOmJBJWUBFFwW5LONHF38HLYV5QVRB3biscS8DA6
+   dO2cm4f2W/dOE7Yo2M3ZwV3ly4QZ8KsibTpk64Y0ER7J4/os0wkufELev
+   tLAlm4CLgfB0B7fqAIDeZ/e35aYWqhIbVijM7fyLC9XYfZX5fpP0HaybT
+   3QOpJO5NfizW5hJKUivOEYlKQBAfOZU+qJJYWZwqirW7SqXNViT502VCb
+   w==;
+X-CSE-ConnectionGUID: P02Acaq8Qx+XDDvbjrNTuQ==
+X-CSE-MsgGUID: T6ASpoF4QKq/9VfdbUbvhw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5207045"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5207045"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:33:25 -0800
+X-CSE-ConnectionGUID: cxd73/kNRYGb5JvtYeGCtQ==
+X-CSE-MsgGUID: zKOKLsWkSFacyiEYg/d0GQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14272760"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:33:20 -0800
+Message-ID: <7465e210-295a-431e-8621-9a93b22c0a24@linux.intel.com>
+Date: Fri, 4 Dec 2026 15:33:17 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,48 +72,367 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzQJobBJr82SKAg--.25214S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Xr4DJF4fCFW8Cw4ruw13twb_yoWDWwb_u3
-	95Jw1DZw4vqa1aka9FyF4jk3yUJFWDX34ktF1DtF1UArW8XFn8Zr1vvr1rGa4xGFWjkF98
-	K3Z5Xr1ru3W2kjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbV8YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJV
-	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
-	1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
-	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
-	x4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvj
-	DU0xZFpf9x07j5ID7UUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE1fzQACs2
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 14/18] iommu/vt-d: Handle reattach of the restored
+ domain
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+Cc: Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-15-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-15-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-This series fixes two independent crashes that show up on DVBSky S960
-hardware when the frontend is torn down.
+On 11/23/26 12:49, Samiullah Khawaja wrote:
+> Reattach the restored domain to the preserved device using restored
+> domain ID. While reattaching do not setup the context and PASID entries
+> as those are preserved during liveupdate.
+> 
+> Note that in this phase nothing clears IOMMU_SER_FLAG_INCOMING of the
+> restored domain or the restored state of the device, so the restored
+> domain cannot be replaced yet. Replacing it is left to a later phase.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> ---
+>   drivers/iommu/intel/iommu.c      |  36 ++++++-
+>   drivers/iommu/intel/iommu.h      |  20 ++++
+>   drivers/iommu/intel/liveupdate.c | 170 +++++++++++++++++++++++++++++++
+>   3 files changed, 224 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index a487b6ca0415..3b31d0962e33 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -3174,6 +3174,25 @@ intel_iommu_domain_alloc_second_stage(struct device *dev,
+>   	return &dmar_domain->domain;
+>   }
+>   
+> +/*
+> + * A restored device translates through the preserved page table, so use the
+> + * stage of its preserved RID_PASID entry. The stage allocators reject flags
+> + * that the stage doesn't support.
+> + */
+> +static struct iommu_domain *
+> +intel_iommu_domain_alloc_restored(struct device *dev, struct intel_iommu *iommu,
+> +				  u32 flags)
+> +{
+> +	switch (intel_iommu_restored_pgtt(dev)) {
+> +	case PASID_ENTRY_PGTT_FL_ONLY:
+> +		return intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
+> +	case PASID_ENTRY_PGTT_SL_ONLY:
+> +		return intel_iommu_domain_alloc_second_stage(dev, iommu, flags);
+> +	default:
+> +		return ERR_PTR(-EINVAL);
+> +	}
+> +}
+> +
+>   static struct iommu_domain *
+>   intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
+>   				      const struct iommu_user_data *user_data)
+> @@ -3185,6 +3204,9 @@ intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
+>   	if (user_data)
+>   		return ERR_PTR(-EOPNOTSUPP);
+>   
+> +	if (dev_iommu_restored_state(dev))
+> +		return intel_iommu_domain_alloc_restored(dev, iommu, flags);
 
-Patch 1 fixes the dvbsky frontend attach error paths. When the tuner or
-CI attach fails, the driver releases the demodulator i2c client but
-leaves adap->fe[0] and the client pointer in the private data. The
-dvb-usb-v2 core then calls dvb_frontend_detach() on the released
-frontend, and the probe error path releases the same client again from
-dvbsky_frontend_detach().
+Hmm, this check is based on the device's state, not on the caller's
+intent. Could the restore path in iommu core tell the driver explicitly
+(through a @flags bit) that it is allocating the restored domain? Add a
+attribute for this domain, ...
 
-Patch 2 rejects the 3103C chip id unless the device was bound through
-the m88ds3103c id. Other bindings do not create the auxiliary dt i2c
-client that m88ds3103_sleep() uses when it stops the frontend thread.
+> +
+>   	/* Prefer first stage if possible by default. */
+>   	domain = intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
+>   	if (domain != ERR_PTR(-EOPNOTSUPP))
+> @@ -3325,6 +3347,9 @@ static int intel_iommu_attach_device(struct iommu_domain *domain,
+>   {
+>   	int ret;
+>   
+> +	if (dev_iommu_restored_state(dev))
+> +		return intel_iommu_attach_restored_device(domain, dev);
 
-YuanZhe Liu (2):
-  media: dvbsky: fix frontend attach error paths
-  media: m88ds3103: reject 3103C chip id for other bindings
+... and, here check the domain attribute instead.
 
- drivers/media/dvb-frontends/m88ds3103.c |  9 ++++++++-
- drivers/media/usb/dvb-usb-v2/dvbsky.c   | 16 ++++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
+> +
+>   	device_block_translation(dev);
+>   
+>   	ret = paging_domain_compatible(domain, dev);
+> @@ -3568,16 +3593,23 @@ static void intel_iommu_release_device(struct device *dev)
+>   		info->pasid_enabled = 0;
+>   	}
+>   
+> +	if (dev_iommu_restored_state(dev))
+> +		intel_iommu_detach_restored_device(dev);
+ > +>   	mutex_lock(&iommu->iopf_lock);
+>   	if (dev_is_pci(dev) && pci_ats_supported(to_pci_dev(dev)))
+>   		device_rbtree_remove(info);
+>   	mutex_unlock(&iommu->iopf_lock);
+>   
+> -	if (sm_supported(iommu) && !dev_is_real_dma_subdevice(dev) &&
+> +	if (!dev_iommu_restored_state(dev) && sm_supported(iommu) &&
+> +	    !dev_is_real_dma_subdevice(dev) &&
+>   	    !context_copied(iommu, info->bus, info->devfn))
+>   		intel_pasid_teardown_sm_context(dev);
+>   
+> -	intel_pasid_free_table(dev);
+> +	if (!dev_iommu_restored_state(dev))
+> +		intel_pasid_free_table(dev);
+> +	else
+> +		kfree(info->pasid_table);
 
--- 
-2.34.1
+Nit: dev_iommu_restored_state() is now evaluated three times in this
+function. Read it once into a local variable?
 
+>   	intel_iommu_debugfs_remove_dev(info);
+>   	kfree(info);
+>   }
+> diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+> index 633747672c22..7e397eed391a 100644
+> --- a/drivers/iommu/intel/iommu.h
+> +++ b/drivers/iommu/intel/iommu.h
+> @@ -1322,6 +1322,10 @@ void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd);
+>   void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
+>   					       struct iommu_hw_ser *iommu_ser);
+>   void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu);
+> +int intel_iommu_attach_restored_device(struct iommu_domain *domain,
+> +				       struct device *dev);
+> +int intel_iommu_detach_restored_device(struct device *dev);
+> +u16 intel_iommu_restored_pgtt(struct device *dev);
+>   #else
+>   static inline void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd)
+>   {
+> @@ -1335,6 +1339,22 @@ static inline void intel_iommu_liveupdate_restore_root_table(struct intel_iommu
+>   static inline void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
+>   {
+>   }
+> +
+> +static inline int intel_iommu_attach_restored_device(struct iommu_domain *domain,
+> +						     struct device *dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline int intel_iommu_detach_restored_device(struct device *dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline u16 intel_iommu_restored_pgtt(struct device *dev)
+> +{
+> +	return 0;
+> +}
+>   #endif
+>   
+>   #ifdef CONFIG_INTEL_IOMMU_SVM
+> diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
+> index 34651698b8e9..f907e52576e5 100644
+> --- a/drivers/iommu/intel/liveupdate.c
+> +++ b/drivers/iommu/intel/liveupdate.c
+> @@ -444,6 +444,176 @@ void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
+>   		      iommu->name);
+>   }
+>   
+> +static void domain_detach_restored_iommu(struct dmar_domain *domain,
+> +					 struct intel_iommu *iommu)
+> +{
+> +	struct iommu_domain_info *info;
+> +
+> +	/*
+> +	 * Unlike domain_detach_iommu(), the restored domain ID is not freed
+> +	 * here. A restored device can be removed and probed again while its
+> +	 * preserved context and PASID entries still use this domain ID, so it
+> +	 * stays reserved. Once iommufd reclaims the restored domain, the
+> +	 * normal detach path frees it.
+> +	 */
+> +	guard(mutex)(&iommu->did_lock);
+> +	info = xa_load(&domain->iommu_array, iommu->seq_id);
+> +	if (--info->refcnt == 0) {
+> +		xa_erase(&domain->iommu_array, iommu->seq_id);
+> +		kfree(info);
+> +	}
+> +}
+> +
+> +static int domain_attach_restored_iommu(struct dmar_domain *domain,
+> +					struct intel_iommu *iommu,
+> +					struct iommu_device_ser *device_ser)
+> +{
+> +	struct iommu_domain_info *info, *curr;
+> +	struct iommu_domain_ser *domain_ser;
+> +	struct iommu_hw_ser *iommu_hw_ser;
+> +	int restored_did;
+> +	int ret;
+> +
+> +	if (!iommu_domain_restored_state(&domain->domain))
+> +		return -EINVAL;
+> +
+> +	if (!device_ser->attachment.domain_phys ||
+> +	    !device_ser->iommu_phys)
+> +		return -EINVAL;
+> +
+> +	domain_ser = phys_to_virt(device_ser->attachment.domain_phys);
+> +	if (domain_ser->restored_domain != &domain->domain)
+> +		return -EINVAL;
+> +
+> +	iommu_hw_ser = phys_to_virt(device_ser->iommu_phys);
+> +	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL ||
+> +	    iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
+> +		return -EINVAL;
+> +
+> +	restored_did = device_ser->attachment.attachment_id;
+> +	if (!ida_exists(&iommu->domain_ida, restored_did))
+> +		return -EINVAL;
+> +
+> +	info = kzalloc_obj(*info);
+> +	if (!info)
+> +		return -ENOMEM;
+> +
+> +	guard(mutex)(&iommu->did_lock);
+> +	curr = xa_load(&domain->iommu_array, iommu->seq_id);
+> +	if (curr) {
+> +		kfree(info);
+> +		if (WARN_ON(curr->did != restored_did))
+> +			return -EINVAL;
+> +
+> +		curr->refcnt++;
+> +		return 0;
+> +	}
+> +
+> +	info->refcnt	= 1;
+> +	info->did	= restored_did;
+> +	info->iommu	= iommu;
+> +	curr = xa_cmpxchg(&domain->iommu_array, iommu->seq_id,
+> +			  NULL, info, GFP_KERNEL);
+> +	if (curr) {
+> +		ret = xa_err(curr) ? : -EBUSY;
+> +		goto err_unlock;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_unlock:
+> +	kfree(info);
+> +	return ret;
+
+nit: cleanup.h asks no mix of goto-type unwind and guard(). Just kfree()
+and return inline.
+
+> +}
+> +
+> +/**
+> + * intel_iommu_attach_restored_device() - Restore device domain attachment after live update
+> + * @domain: Restored domain
+> + * @dev: Restored device
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int intel_iommu_attach_restored_device(struct iommu_domain *domain,
+> +				       struct device *dev)
+> +{
+> +	struct iommu_device_ser *device_ser = dev_iommu_restored_state(dev);
+> +	struct device_domain_info *info = dev_iommu_priv_get(dev);
+> +	struct dmar_domain *dmar_domain = to_dmar_domain(domain);
+> +	struct intel_iommu *iommu = info->iommu;
+> +	unsigned long flags;
+> +	int ret;
+> +
+> +	if (!device_ser)
+> +		return -EINVAL;
+> +
+> +	ret = domain_attach_restored_iommu(dmar_domain, iommu, device_ser);
+> +	if (ret)
+> +		return ret;
+> +
+> +	info->domain = dmar_domain;
+> +	info->domain_attached = true;
+> +	spin_lock_irqsave(&dmar_domain->lock, flags);
+> +	list_add(&info->link, &dmar_domain->devices);
+> +	spin_unlock_irqrestore(&dmar_domain->lock, flags);
+> +
+> +	return 0;
+> +}
+> +
+> +int intel_iommu_detach_restored_device(struct device *dev)
+> +{
+> +	struct device_domain_info *info = dev_iommu_priv_get(dev);
+> +	struct intel_iommu *iommu = info->iommu;
+> +	struct iommu_domain *domain;
+> +	unsigned long flags;
+> +
+> +	if (!info->domain_attached || !info->domain)
+> +		return -EINVAL;
+> +
+> +	domain = &info->domain->domain;
+> +	if (!iommu_domain_restored_state(domain))
+> +		return -EINVAL;
+> +
+> +	info->domain_attached = false;
+> +
+> +	spin_lock_irqsave(&info->domain->lock, flags);
+> +	list_del(&info->link);
+> +	spin_unlock_irqrestore(&info->domain->lock, flags);
+> +
+> +	domain_detach_restored_iommu(info->domain, iommu);
+> +	info->domain = NULL;
+> +
+> +	return 0;
+> +}
+> +
+> +/**
+> + * intel_iommu_restored_pgtt() - Get the translation type of a restored device
+> + * @dev: Restored device
+> + *
+> + * Return: PGTT of the preserved RID_PASID entry of @dev, or 0 if the entry is
+> + * not present. Without a preserved PASID table the IOMMU is in legacy mode,
+> + * which only supports second stage, so PASID_ENTRY_PGTT_SL_ONLY is returned.
+> + */
+> +u16 intel_iommu_restored_pgtt(struct device *dev)
+> +{
+> +	struct iommu_device_ser *ser = dev_iommu_restored_state(dev);
+> +	struct pasid_entry *table, *pte;
+> +	struct pasid_dir_entry *dir;
+> +
+> +	if (!ser->intel.pasid_table)
+> +		return PASID_ENTRY_PGTT_SL_ONLY;
+
+Legacy vs. scalable mode should be decided with sm_supported(iommu), not
+by whether a PASID table was preserved. In scalable mode, a restored
+device without a preserved PASID table is an error, but here it is
+silently treated as second stage.
+
+The PASID table has already been restored into info->pasid_table in
+intel_iommu_probe_device(). It's simpler to look up the RID_PASID entry
+through that instead of parsing the serialized physical address again.
+
+> +
+> +	dir = phys_to_virt(ser->intel.pasid_table);
+> +	table = get_pasid_table_from_pde(&dir[IOMMU_NO_PASID >> PASID_PDE_SHIFT]);
+> +	if (!table)
+> +		return 0;
+> +
+> +	pte = &table[IOMMU_NO_PASID & PASID_PTE_MASK];
+> +	if (!pasid_pte_is_present(pte))
+> +		return 0;
+> +
+> +	return pasid_pte_get_pgtt(pte);
+> +}
+> +
+>   enum pasid_lu_op {
+>   	PASID_LU_OP_PRESERVE = 1,
+>   	PASID_LU_OP_UNPRESERVE,
+
+Thanks,
+baolu
