@@ -1,111 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405222;
-	b=XcOpuqb6nyyV9ndbBD5Mc8KwHmzRs4Nn/WSjyks46p5hrJeM6LkdSikJaaSHZMm/FIIo
-	 C+5eB2fHuwyqLuy0MGWGQkwJVRkpTNF59Tdr2laW3aBn9uKt92kwyK+9/4kaL+e6iK3Iy
-	 fHLMrc3aij7jEdalugG+bfA3F2P0Sx71G7QbXsPPHkvXLNKdYQXiQMMOz6JFCZD7l96L6
-	 5iAJTpQX9ZfZgJiDkX45lsN1v8Lf2pekCMpcNsRuG/3UPHxOnZu8VERTmna1R/Z//5jr1
-	 Xoq4zEOpC2nzIm2isUhqCm1sCnZp/f4lu7bNv1ffDIukCzeL667T6kKgBl4Aq1zH7HA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405222;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=1uGguzM3xOni2n3xsy16zNV3U2id5+4iLT3VDYQSJE0=;
-	b=qipdOQCrm3bQkGyoxvvkDH4tnan5/R7i0g31IewoftJlTdl+bW6iTWGmymg1d7jF5GjI
-	 /HCzzad+5Y1EkZsboYkCFtXkR9Bf/k9nkMgbbXaKIt8smgrd4s6xyFKjuVcSrpADSzQTb
-	 7DrZ/BJCMbrCP/d3kO6vbWVtixPDiVfERaqLHirn45NS3+ajnimH2Gj39wjk550OkMQkJ
-	 PHW7HmBcP8eeP5xMBlmDsbY0pR82krtVYK4CSOLiRJimwE7eAZp9MKQf0IM4M4iLsyIjE
-	 drfk8YqquW65NVred4Un+ifPek+G8XCdSA2F4StzV2nRZJY2uWfILytYvaBzLFU663g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b="gwU/+EKh";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zIIrSPeV;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796405242;
+	b=LM2jlRes4FD6ogLgU79S1cJOxLAiuaCVORVjigqVc20RrS/5O0RHgzCPm4GSscMNMb0l
+	 6SWpr5qgQf56PQ8abC7yyl3o9hbS77WO4EtSQ4g6YDcK74ehR8/bAqcFycJy5c2nxGFi6
+	 2WgyKkFaM2eOm3GzuHx7NUPhahv+yD9vQAAml5aWaDd4VJ7tUBDa7OHiamgauGuTGHVZR
+	 SwvWs/Gia6qAoaLQx6olkS+/RW+QbYk9AURFL/CwAUKxEme9+z8rQRQibbGKUGJptWko5
+	 P82j9d6bfXEFB5p0qE/e+rOGE/JngCQajFZiszIi0P+ldAHVYddMLycuUipvGO8tF/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405242;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+	b=JykXp21Lbav9BxtcNp1eV2DgkRJ3nK2sdgxlAHpm98ss6IllxchNI1VpaFXiA2KYaRUW
+	 egddXzBqRCl7ksOhOf1t33AMsUBKwW34BmeFCxDyww1fRNSQQCwe5a8hRklF06aZV/J5o
+	 B6jZ5mwIerWgYRHz1imLgBHgaL99B3pcv08hOOgCS3wAOPo2Xq/VZoZEVZ+10Ki+uk/vr
+	 Eushif6qf3WIJYUhh/3iO+0pnpd4n9X+234f1SbNOPxhcXPpI5m6+nwhtQcBieC0PTWPt
+	 pKRl0fQnEIeYbHc+AMqDipuu9lsLCZgg7D60JCjdQ+39wOeTFbx5HZkcWAIgU9g1AsQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.2
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011002.outbound.protection.outlook.com [40.107.130.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FAB6606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FAB6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5F1606A322;
+	Fri,  4 Dec 2026 17:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5F1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=gwU/+EKh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zIIrSPeV
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 060271400157
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:27:00 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 12:27:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796405220;
-	 x=1796491620; bh=1uGguzM3xOni2n3xsy16zNV3U2id5+4iLT3VDYQSJE0=; b=
-	gwU/+EKhDJz3MQOwelF0gXm6nM6sgo0nJ7sbwXk4cTBrTGHrzpG53NJI8rmZ1VsT
-	hcJKF0OUNBQKL8axYxpv2LTSuPqpUo3ct83sLy77jikchf699mhPfNNXR2ordwNL
-	1uPhxc3Q/OperpFbsgMoSwGjAAkyxfgMI/eEwo/9Ef/1dyX+dNTqTr/aEBwD9Bax
-	1lt+qGLL4DbFeyC53Vjbe3Himt72oE/bGqIg2pjUoebg6sUp9OoRa1ecXQYWXrRT
-	Go1nriq8h0vhtOz0EGYfuRwbzsnttmrX8jnyWpKlTy/3GmbIzSyGAHK3adtj0amf
-	BB1nZjM27k54yakmlfjd1A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796405220; x=
-	1796491620; bh=1uGguzM3xOni2n3xsy16zNV3U2id5+4iLT3VDYQSJE0=; b=z
-	IIrSPeVAgmSC7/53oX4w2IXOPLAqlogEsE5PMQYHdPxOUzDtutsvfHxavPIm/aD+
-	wKtuw9F4jNpFg+9JCTD+1zONH7WxCl46+twmbYlv61j98qPcDAr8qIrDq3GOwygO
-	SRCAPP/Nq04wiF2IANN98F+lQjQVP5/HRshQDUEUWgTvexuXrjNpvEJIz7smKkyR
-	V/fakPXjo70Pc0D6vfOm0PxsY8B/cacF3Vc2gcfyHIrEhkoGdnRoEd3689PA9LF/
-	X6OJFhXJTBGsgKlGS+h9x/e7lSC6kt3pjYefZJW2X3ZryuURX5d6UTjx2Hx0gEo0
-	rsvkeW+v0YbrWwVReDcyg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796405220; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:OHsrDaCSJVYCebAOoaFZ8QEIRLbfZHLctJ7duoPRFMZtaj6
-	u2C0gmC1tSamCX+6vcMKgUnF1/MdA3ApSBf2PJ+IEnx/p6tUKCeD7QP03nTTyYq0
-	pTWFtNObNIAp2lFfVO+7a+JFSASOZeCmK3ZVSC395E9tnNShlV5+HGUtr3/dJbyu
-	5jKZ8esK1IRRKFQhUR9p5NyTFLpgEuofZ1I95SzhIMBa9i7XMOqZJPDi/Ku/3ghu
-	gleTOdywDy0eeMRMKLPr+oXMMDg5SVbPmG0onyyo/ELSI1uIn/Ty0aDrdpi7bXSh
-	ad1tWqy8Rq8gSc0f6UA0cVjwp4CY6m7cESGP94g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:N3eISRrettfH5/Kw+zPeW2HdCllkUJA458+Nb8fPbSk=:ONH1mBTjhZzl1fJIuT8pTbRQ3vdaEKYD1f3l1xZm0qQ=;
-X-ME-Sender: <xms:4_cSazw1FQR--79H01eqTJ1AlTu7skbVsezKZ-YREFA4D36z3gkl1w>
-    <xme:4_cSa2FmusGCDA30IzwYB9BntjE2UMmMtjsYX16Hdj0ivUneY4Mj8otQkgn9sRs2H
-    x37KZ9V73zkB1NTOz52XKmfwdL9F4vcwEyHMcDzR-ydXRDqYT2KONYd>
-X-ME-Proxy-Cause: dmFkZTFuFpyJDqS9n39DbnW86K3M1S2bnryeXjoKykkeSvtUf1Jq2A3a0zuglYwQBdkiZ9
-    Wj6KQPA9IA6OB9QytcMjO2DBcacl2a8+KfwTXIx94sdW0C2ZZuXPBvfkhSiTRYwgVpt7s8
-    87B4UwETzo8KHfK5QccMwCAX6Wjb2z/lyf6g8+QaXNwkNWcXvH3Qtwu5S5HzX29VZ3jBDv
-    R9lwOSfWxugZf8jUgYFrwjqWtbhUhH1uZJJl8t+3VvV8yQ+H6nUU/8iOGxYwpPhkLvJM90
-    2mvX1PPBYmGaIUxwAhl+6djWUooiUKSFTHHc2NdMYHnJavkIR+suVmzfBKYrh5FyR2HoYg
-    ZcwT5jbnqC6wWJVce+za4QCMY2FgFu2llt8pMMuNrPoFMhQzH9eLYbLoSUQxSy0nQf5GQe
-    lfWNC5WeEJmlz95UWNZ+8etfssax3a+cz2jERKr4rw7zUOlHYxXBI4wG7ZNKTD7w3NoVsx
-    M5rdL0PFMr7p5ftSnbflBbto9ShEKOFZqVAHT9jK9fQI1Ej3jWuPsBvqSQr/jViUqqvdV1
-    QagffvPXseRyHU7mpWsFXQi9umI+2Q6pHnlMRter7clbAwDbY7iGUifxwSt3o4YPju8L1O
-    jyV1B5rwrmXP36zhSyPDgeunlT6rfKquyh1m5gNiMULhvSq4FWjFlC+s+1sw
-X-ME-Proxy: <xmx:4_cSawWvQMeljzYmYriFMNoZDo4v-frSywWqYVLnzeeDtgyB6OPRiA>
-    <xmx:4_cSa20HM6FIn7uO4ArHCEw9ml-TTQFadwON0coVHUfrWE0y-k94HA>
-    <xmx:4_cSa2rzJcXTKe7XDmgQKYw-xmlDX3QRS736f86fCuXAZ-qWk1AU-w>
-    <xmx:4_cSa1VOQeqx481Yv75quN_3L2CjBj8lgX-NS-hSvrYWt182Gz25kw>
-    <xmx:5PcSa8-j9AcU0Z6J9NN8FbdY-WjaKFxOmfTH5UrYF4-v3Wx_hGcXJxit>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 4A03F2C00085; Fri,  4 Dec 2026 12:26:59 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hrB8BWvWWbXUiWKXwBJQXCLxOXzmqsu9DT9gLL4cHqRX/3Am6tCvgUyyBZyTF+vGyjkVv1ITWI4kgiBUct5yU5vd5nWfJ/cr74ZQu9eHhw+wFPg5ubhXzm+2JxycWYepuRS9dwXEO5sI7garz2NXzlIy8XUNfk7xlm8DBUaWLxeqiA4MEOTpLwaxp3QfuYJ2Kdrhyyxnr+RZenSh9yOdijsrX1rxwyidC7e81l4oiCxJ1UZsnby1VY1LWDnEqRM7H0l0cop/QYdLh73e07SlZrm4cZt6VhWYLVTclMmDLifcjjNBM+XESE+ZHwFe+doDUIiNvLWU5mEmefmV7SM4uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+ b=n5ZTwUQSPKP/yHmKSydlctNVnfGBriQIvohljEtCZlRMisv+FG/wxbiiUPPKn18QxrdTmmoI4AEmGh/dctK5aDClN453t75HUmn3HIOM/Qvx7PSD5NeBN9vaDpNB3Pe7c0w7wejYkN+kGiNDvlfOhA1xeFpzeaL7vWIOeIXztDAjiTIV1JfZuCpV2XhsCz/JCkHr6vZaMJTcUKb1ddzqFno2V+V1htlH5BkjnWY+oshCwYnzgLN8/Erl1qW/9uCPl+U7xa39/iHBL4WP30OCgj/c3K2sZFb/usz0wW5dsAR3Mo+iZZtdQ4dZZi+WguCLEh0vnQ2nS0czS+hbsRUHOQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+ b=qxurMEwxJBIrR0CxjrR7syBLmTTmfcLS4vNa5O2TEamLiSTi7kFk4nR4a1T0RBOOKWCZe1SeX3mm8wUgUEV6yEaE6s+3WmkEknYFYlNOZ7kAd45uHXp6u3tt5JVKU/lSAPP9jojdO5O3p2JcMqJYZoZehkjnqmu99atRZzJOIiyc+y8tspkqIjmsWYspPMx+W+cyH/DLThEASfZIwJNuiO/WIR8rcab5DGT4VhlnBLo3ZVO/Jswskt4HdudwtHQvW5LGpZcqm1kuRh6kkQo4DivF9UaD7I32EkoUQwjHGTtnInpXIxKfVVOgLEu+EzOd1Uf7QDAVnLECAn7JotZmBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB12210.eurprd04.prod.outlook.com (2603:10a6:800:335::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 17:27:15 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 17:27:15 +0000
+Date: Fri, 4 Dec 2026 11:27:02 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@kernel.org>,
+	Hyun Kwon <hyun.kwon@xilinx.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	LKML <linux-kernel@vger.kernel.org>,
+	kernel-janitors@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: Re: [PATCH v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
+Message-ID: <axL35g4qQ5fUxGeO@SMW015318>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+X-ClientProxiedBy: PH8P221CA0060.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:349::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,211 +109,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A5MJ_c4k_tAw
-Date: Fri, 04 Dec 2026 12:26:38 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org
-Message-Id: <19ec58e4-7788-4a11-ab59-64f71d80ef17@app.fastmail.com>
-In-Reply-To: <12652f6165b622ae5fbc5ceb248a273a388b7e44.camel@rong.moe>
-References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-8-mpearson-lenovo@squebb.ca>
- <cc37ea7d89b68c796f00f3520d5101fc2604af86.camel@rong.moe>
- <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
- <12652f6165b622ae5fbc5ceb248a273a388b7e44.camel@rong.moe>
-Subject: Re: [PATCH 07/13] platform/x86: lenovo: tlmi: Retrieve auth information
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12210:EE_
+X-MS-Office365-Filtering-Correlation-Id: a304176d-7efa-44c0-2fb5-08df522bd731
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|376014|7416014|261102123227099003|261021121427099003|261021123027099003|11063799006|56012099006|10067099003|22082099003|18002099003|261009223027099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	YDjD6wbux8s9Gna/YfvdQlW8I1bfirCTfIba7SvvTPWBrfPICKkZYgsWAskeZ4Ecl+/UF1RrDqxVkZgAIIaNncj0JJ8XOL2Cd7Lwch/WHWPs/qvpRtCKD7YJeo4UGFfd4oczWaHcKvNQseEEoaOUcidGd7xQn0eAhHWNgVv7m2BUch/iQCZf9O5NVKCWFjbbB+ISvIfZt0JuZogq+59Cqe9cLjeWsrwj5beENvFBVi5XxI49Wxh/rhNTi886FEl1+2zztdpNJXbmDBjOH/yL4gYAAWkGT0C2NQAA6Agaa189gI7RE2ZAcywJOXbtFWLUyCaiNvQdPsPywZzWcA98nnNe3y5oiQ9CQ5RL20xMLsf/Wxjj/iAMeydiTBCz2wm8QwAynG1GTwR33scq89Z5r5lOX4wuqnU+5CTShdSLr6xI7gos7KO8Clm63AEorHYQzLJ+hXlhVudeGuHDPtkeUkLDCwpBcspoq0drlXw+VJ305dCq/KAV/Hmke+aj+/rB+xxlzM1byuBFs3EnrxGkybeR2NkEQdgqh39fJY32oeViM0FWmkmqc3Fg7iz4GHIKTtLe7dGK5S8XR4dGVk236szuw9TsX6LBGoGCmtQPr2Bqz8n0+r7h9klEFZeG9lpIR2OQHjUWz0KFLZZzhfZiCuVWSKpvCQG4YYrhx3N7kJc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(376014)(7416014)(261102123227099003)(261021121427099003)(261021123027099003)(11063799006)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TXUwVWV2bG5tdDNsdWNsZzBxSC8zK3YvdEJPR2gzaWgvM09tZWZ6UHhYd0Mr?=
+ =?utf-8?B?cm0yRnVYYUx1VHZERGEwQjROZ2ZDcXhhUDlFSUlKZGtGVWg4ZDB3NmJXUnpa?=
+ =?utf-8?B?eTV2RmVadjg1OXRHNFAwT1dGOUg2YWJkZVJsY2xCM2NzTWtMOVJqc2p1VldS?=
+ =?utf-8?B?Ukx3SGNiUWFNRnhCSmxIRFQvYW1Wa2YrbndNNUJHZTVLSHlWNWZXcWt1U0lM?=
+ =?utf-8?B?NHpYOExZdzZBWGU5SWY0V1RHM0FrYlA5VHN1MGUvTGRTR1BsKzZLNDRKV01h?=
+ =?utf-8?B?SnlzQmJndkJ3NnE0K3NoV01ZdlYySE1FV2JvY0p5bTViMVluRGt0dFJHUGZP?=
+ =?utf-8?B?SlRxRCtzdVRrRVo3UUlvaGJXOUUxMXV3R25iK3ZuZTZHTnh6cU14S2xHRmMy?=
+ =?utf-8?B?ZXE1KzUxMXI1ZEVJM0t3Wng4VE1Xa1JRaTJMU05wRTNNVVg1SE9SMEg2SEhL?=
+ =?utf-8?B?dEsvRTZWZURpcjRERzBYcFArclFHRllYZ2duSEU1dlppU3M1d0dYd0s3dlQy?=
+ =?utf-8?B?QnlHTXIwcWlWb0hUQ2pobkZSRXRTMWUwcWUzVktOWlFra2ZCRlBBaUNTYklG?=
+ =?utf-8?B?aTVXaWo0c0FoUXdMYndIeTcyd3loRXZHd1huQVpPbnVtRUl4eFprNTNqSXls?=
+ =?utf-8?B?blZzalcvWTI0eHVYa0lIQ1NERnc5V1ljOVVacWh3ZnFZdk0vN3V4S2hKTU43?=
+ =?utf-8?B?dFE0a2d2cHJpZU9PYXFYM0orU2VtSFJzamdSSG40dVN4WjJrK0ppbWlDa0lF?=
+ =?utf-8?B?TnIvb2taV1J3RUM2NTExU3VUaVVpUGk3bXhtWWl5YzN1c3BpMklYd0YzRnVJ?=
+ =?utf-8?B?V3VXNWxjL2xqY0NRbUZRVnpaQWd1S2tocUE4T0ZqSXRLWG12RXZ2KzJqM3pz?=
+ =?utf-8?B?U0pMOWNFWEN1TmZ0MkVJbTFEcXZPQ29JMjJoblhvWm9PVXRDVTRTamRtUFF0?=
+ =?utf-8?B?bmJJVlJIb1M2RGk1bHJ5TXBkN3YveWdiVys3Z1Fvc2VmeXl2dmc3QlZFMUk4?=
+ =?utf-8?B?QzF4MzBaSHgxNjh2T3lkbHV0aXN0d01RT01GYmsxbzB1cndrb1FFZVl0aitn?=
+ =?utf-8?B?eCtSQllLQ2V0SmNFazk4SG5lZVVMMTJlbU1SOEtFbUMzVkhCakpmY3VYVnFh?=
+ =?utf-8?B?d1dTRlhZREV0TWxYckNJSUJYZmJubGhsQjdVWW5GMVdhaSt1Q3h6S21Cd3VW?=
+ =?utf-8?B?MHkxLzFCSEtKamRlQTZ3eHpHSHdMaU9GbTZwajh3SVpVYnVYQ1diL0JPanV4?=
+ =?utf-8?B?b0h2aWdjbEZNTEhoaHhtYmpLVlUrenFRNTIzUkdDQ3NZTXdJZjhqTHFsTW9R?=
+ =?utf-8?B?RWUxdjRKWVhpT2xvL3Z0VVc5UkJRYWNxaEhVYnI4N0RXRzZFWkRmU2ZlUTBq?=
+ =?utf-8?B?djlETm5DK2tpelpZZDhORWh0ZjRKRVBvYWNUYUpubHRESXd2dk9OYXFWUDhs?=
+ =?utf-8?B?OWlWQ0thcXBQSkFEeGJVOGFVWmFlNGg5ekZmNkpkUEIzMDhOS09VekhRaEIv?=
+ =?utf-8?B?dGFTUHhHSmtwMEtaN3lKTWtUWFgrQUlwUXhUbWJoRW43a2VCS1JhK3NvR0pj?=
+ =?utf-8?B?alEzakFvMGVJU24zZ3hvOTJIblVXTDRMWkZyYjc4SWZ4aDhPL2lmOWpvbEVL?=
+ =?utf-8?B?ZS9mbDg4SDQyU25Ld0ZhSG9sMDVId3VzOVBCNTNReUhIT1Nsenp3a2RVNFNQ?=
+ =?utf-8?B?WmlDNG53b0NUMDl2OXZNZkFUdlorN0ZNY2ZySUd1Y0IzWEFGdUxIaThCZkxU?=
+ =?utf-8?B?Zkozb09qR08yM2Nad0txL2hWR1YvdGxpZ1BkZUVhWWRtb01kZkswd3VLdWpl?=
+ =?utf-8?B?eGh1a0dDYXRHTG9zUDlOQ2dhTU1CVmFNWEFUUUx6RHYwZUFlckZ5Z1FyeC91?=
+ =?utf-8?B?cFVSNGFSbHloeGRYVmZVV2FwWTRYZEE3VHZHKzhtdE5Ydlc2bHc4MU1NaU1s?=
+ =?utf-8?B?OEsyNFI3VkFlUzlxS0JRbGdGa1phZU1uRnh6MmJjQjhGNGxtUDNqcHdvU2hu?=
+ =?utf-8?B?VVd2K3M3NmFjbkhiZ3kvYlA0RUI0cTNORW4xQURxa08xcElSTXdkdnNXK1Q1?=
+ =?utf-8?B?OC9VTlV2ZXpDK3FLZktNTENqMTJ4VkplV25reEF6TmZzZjRJMmVULy9sUk8v?=
+ =?utf-8?B?Y3Z6V296Y2pxb2xLM2NvQitiRUJZUmFnNWR3NWNkK1lwU0JTRXF5TjZjNXZR?=
+ =?utf-8?B?a3BONjJqWThnRUYvL3ZMSDN6dU9EOEZ4dW1qUGZHSk9ncGV2ODhDLzMzY0cz?=
+ =?utf-8?B?SVBzcUhUZlpTOERhV2V1VHRuZzh0RDNQSC9WMmFWWXpHZnkxMDQycjN1cjF4?=
+ =?utf-8?B?QU9qckViQndzN2kyZDd2Ylg1RTJaU2NwT0J5UkpvNWRqOG00R3ZIVlErdDFR?=
+ =?utf-8?Q?BPDLD7FDn3ZRQy6lNuCnaTeYwevFFbxiU9jVF?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a304176d-7efa-44c0-2fb5-08df522bd731
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:27:15.9299
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DDaGh4jwFLukf5Ds/L2MSzW+7NAHYW0546hLLuVIuq3E5/bFuN1CDpCS8Ro5XY85/MxClFQx7uiMGHB9I5+xOHcP8SWfbSqb/9/wEfL7WQXR24+QzKsL2aT3aIuaJa1w
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12210
 
+On Fri, Dec 04, 2026 at 03:22:39PM +0100, Markus Elfring wrote:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Fri, 4 Dec 2026 15:00:34 +0100
+>
+> Replace the combination of devm_clk_get() and clk_prepare_enable()
+> by a devm_clk_get_enabled() call.
 
+Nit: Need a empty line between paragraph.
 
-On Fri, Dec 4, 2026, at 12:14 PM, Rong Zhang wrote:
-> Hi Mark,
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function “nwl_pcie_remove”.
+> Drop the label “err_clk”.
 >
-> On Fri, 2026-12-04 at 10:44 -0500, Mark Pearson wrote:
->> 
->> On Fri, Dec 4, 2026, at 8:48 AM, Rong Zhang wrote:
->> > Hi Mark,
->> > 
->> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
->> > > Add authdata module for reading in the authorisation account
->> > > details from the BIOS.
->> > > 
->> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
->> > > ---
->> > >  drivers/platform/x86/lenovo/Makefile        |   2 +-
->> > >  drivers/platform/x86/lenovo/think-lmi.h     |  13 ++
->> > >  drivers/platform/x86/lenovo/tlmi-authdata.c | 135 ++++++++++++++++++++
->> > >  drivers/platform/x86/lenovo/tlmi-config.c   |  10 +-
->> > >  4 files changed, 156 insertions(+), 4 deletions(-)
->> > >  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
->> > > 
->> > > diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
->> > > index d22b56553297..f1600b562273 100644
->> > > --- a/drivers/platform/x86/lenovo/Makefile
->> > > +++ b/drivers/platform/x86/lenovo/Makefile
->> > > @@ -5,7 +5,7 @@
->> > >  #
->> > >  obj-$(CONFIG_IDEAPAD_LAPTOP)	+= ideapad-laptop.o
->> > >  obj-$(CONFIG_THINKPAD_LMI)	+= think-lmi.o
->> > > -obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o
->> > > +obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o tlmi-authdata.o
->> > >  obj-$(CONFIG_THINKPAD_ACPI)	+= thinkpad_acpi.o
->> > >  
->> > >  lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
->> > > diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
->> > > index 07a235b3a886..75b21dcc2f42 100644
->> > > --- a/drivers/platform/x86/lenovo/think-lmi.h
->> > > +++ b/drivers/platform/x86/lenovo/think-lmi.h
->> > > @@ -13,6 +13,7 @@
->> > >  #define TLMI_INDEX_MAX        32
->> > >  
->> > >  #define TLMI_ATTRIBUTE_GUID "4B79FBA6-FFD4-41B6-8EA8-E81CDA0F5FC3"
->> > > +#define TLMI_AUTHENTICATION_DATA_GUID "1178acfd-78a1-46d8-a8eb-5f7cb74a3b4e"
->> > >  
->> > >  /* Possible error values */
->> > >  struct tlmi_err_codes {
->> > > @@ -75,9 +76,20 @@ struct tlmi_pwdcfg_ext {
->> > >  	uint32_t nvme_master_password;
->> > >  };
->> > >  
->> > > +/* fields specific to tlmi-authdata driver */
->> > > +struct tlmi_pwdcfg_authdata {
->> > > +	bool strong_password;
->> > > +	bool deploy_mode;
->> > > +	bool sys_mgr_pwd_ctrl;
->> > > +	bool power_on_pwd_ctrl;
->> > > +	bool storage_pwd_ctrl;
->> > > +	bool sys_mgr_setup_ctrl;
->> > > +};
->> > > +
->> > >  struct tlmi_pwdcfg {
->> > >  	struct tlmi_pwdcfg_core core;
->> > >  	struct tlmi_pwdcfg_ext ext;
->> > > +	struct tlmi_pwdcfg_authdata authdata;
->> > >  };
->> > >  
->> > >  /* password setting details */
->> > > @@ -149,5 +161,6 @@ struct think_lmi {
->> > >  struct component_match;
->> > >  void tlmi_attr_match_add(struct device *master, struct component_match **matchptr);
->> > >  void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
->> > > +void tlmi_authdata_match_add(struct device *master, struct component_match **matchptr);
->> > >  
->> > >  #endif /* !_THINK_LMI_H_ */
->> > > diff --git a/drivers/platform/x86/lenovo/tlmi-authdata.c b/drivers/platform/x86/lenovo/tlmi-authdata.c
->> > > new file mode 100644
->> > > index 000000000000..668d07029139
->> > > --- /dev/null
->> > > +++ b/drivers/platform/x86/lenovo/tlmi-authdata.c
->> > > @@ -0,0 +1,135 @@
->> > > +// SPDX-License-Identifier: GPL-2.0-or-later
->> > > +/*
->> > > + * Lenovo ThinkLMI authentication data WMI interface driver.
->> > > + *
->> > > + * Read in the WMI authentication settings and their properties.
->> > > + *
->> > > + * This driver supports the "Common WMI" approach implemented on
->> > > + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
->> > > + */
->> > > +
->> > > +#include <linux/cleanup.h>
->> > > +#include <linux/component.h>
->> > > +#include <linux/device.h>
->> > > +#include <linux/module.h>
->> > > +#include <linux/types.h>
->> > > +#include <linux/wmi.h>
->> > > +#include "think-lmi.h"
->> > > +
->> > > +#define AUTHDATA_ENTRIES 15 /*number of entries returned from BIOS */
->> > > +
->> > > +static int tlmi_authdata_sanitize(const union acpi_object *obj)
->> > > +{
->> > > +	int i;
->> > > +
->> > > +	/*Scan through query result and check it's sane*/
->> > > +	if (obj->type != ACPI_TYPE_PACKAGE)
->> > > +		return -EINVAL;
->> > > +
->> > > +	if (obj->package.count < AUTHDATA_ENTRIES)
->> > > +		return -EIO;
->> > > +
->> > > +	for (i = 0; i < AUTHDATA_ENTRIES; i++) {
->> > > +		/* Every entry is an integer which makes this easy */
->> > > +		if (obj->package.elements[i].type != ACPI_TYPE_INTEGER)
->> > > +			return -EIO;
->> > > +	}
->> > > +	return 0;
->> > > +}
->> > > +
->> > > +/* Get password settings from BIOS */
->> > > +static int tlmi_authdata_get(struct wmi_device *wdev, struct think_lmi *td)
->> > > +{
->> > > +	const union acpi_object *obj __free(kfree) = NULL;
->> > > +	int ret;
->> > > +
->> > > +	obj = wmidev_block_query(wdev, 0);
->> > > +	if (!obj)
->> > > +		return -EIO;
->> > 
->> > Use modern WMI APIs and move __free() declaration to wherever the
->> > resource is allocated.
->> > 
->> ack
->> 
->> > > +
->> > > +	ret = tlmi_authdata_sanitize(obj);
->> > > +	if (ret)
->> > > +		return ret;
->> > > +
->> > > +	td->pwdcfg.core.password_state = obj->package.elements[0].integer.value;
->> > > +	td->pwdcfg.core.min_length = obj->package.elements[1].integer.value;
->> > > +	td->pwdcfg.core.max_length = obj->package.elements[2].integer.value;
->> > > +	td->pwdcfg.authdata.strong_password = obj->package.elements[3].integer.value;
->> > > +	td->pwdcfg.core.supported_encodings = obj->package.elements[4].integer.value;
->> > > +	td->pwdcfg.core.supported_keyboard = obj->package.elements[5].integer.value;
->> > > +	td->pwdcfg.ext.hdd_user_password = obj->package.elements[6].integer.value;
->> > > +	td->pwdcfg.ext.hdd_master_password = obj->package.elements[7].integer.value;
->> > > +	td->pwdcfg.ext.nvme_user_password = obj->package.elements[8].integer.value;
->> > > +	td->pwdcfg.ext.nvme_master_password = obj->package.elements[9].integer.value;
->> > > +	td->pwdcfg.authdata.deploy_mode = obj->package.elements[10].integer.value;
->> > > +	td->pwdcfg.authdata.sys_mgr_pwd_ctrl = obj->package.elements[11].integer.value;
->> > > +	td->pwdcfg.authdata.power_on_pwd_ctrl = obj->package.elements[12].integer.value;
->> > > +	td->pwdcfg.authdata.storage_pwd_ctrl = obj->package.elements[13].integer.value;
->> > > +	td->pwdcfg.authdata.sys_mgr_setup_ctrl = obj->package.elements[14].integer.value;
->> > > +
->> > > +	if (WARN_ON(td->pwdcfg.core.max_length >= TLMI_PWD_BUFSIZE))
->> > > +		td->pwdcfg.core.max_length = TLMI_PWD_BUFSIZE - 1;
->> > > +	if (WARN_ON(td->pwdcfg.core.min_length > td->pwdcfg.core.max_length))
->> > > +		td->pwdcfg.core.min_length = td->pwdcfg.core.max_length;
->> > 
->> > Why would you need to WARN_ON() firmware stuff? Usually it's meant for
->> > kernel stuff.
->> > 
->> I've seen warns for FW stuff lots of the time. It handy as when we do Linux enablement we try quite hard to make sure the kernel boot log is clean of errors and warnings. 
->> My goal here is that if a platform BIOS is giving invalid values then I get a nice warning that I can go and beat up a FW team about. I'd like to leave this in.
+> This issue was detected by using the Coccinelle software.
 >
-> WARN_ON() is basically tagging something as "really wrong and shouldn't
-> happen", so the next step is usually to bail out ASAP. OTOH, the fallback
-> paths following WARN_ON() are also indicating the situations as "not that
-> wrong and may happen".
->
-> It's quite inconsistent to have both.
->
->> 
->> > > +
->> > > +	return 0;
->
-> And the function still succeeds after WARN_ON().
->
-> So, for consistency, I'd suggest either demote the WARN_ON() to
-> dev_warn(), or remove the fallback paths and bail out immediately.
->
-fair enough - I can do that.
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+> ---
 
-Mark
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+>
+> V2:
+> Frank Li and Manivannan Sadhasivam requested a different change description.
+>
+>
+>  drivers/pci/controller/pcie-xilinx-nwl.c | 13 ++-----------
+>  1 file changed, 2 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/pci/controller/pcie-xilinx-nwl.c b/drivers/pci/controller/pcie-xilinx-nwl.c
+> index 0dee19fa24ca..fd134317e9c4 100644
+> --- a/drivers/pci/controller/pcie-xilinx-nwl.c
+> +++ b/drivers/pci/controller/pcie-xilinx-nwl.c
+> @@ -844,20 +844,14 @@ static int nwl_pcie_probe(struct platform_device *pdev)
+>  		return err;
+>  	}
+>
+> -	pcie->clk = devm_clk_get(dev, NULL);
+> +	pcie->clk = devm_clk_get_enabled(dev, NULL);
+>  	if (IS_ERR(pcie->clk))
+>  		return PTR_ERR(pcie->clk);
+>
+> -	err = clk_prepare_enable(pcie->clk);
+> -	if (err) {
+> -		dev_err(dev, "can't enable PCIe ref clock\n");
+> -		return err;
+> -	}
+> -
+>  	err = nwl_pcie_phy_enable(pcie);
+>  	if (err) {
+>  		dev_err(dev, "could not enable PHYs\n");
+> -		goto err_clk;
+> +		return err;
+>  	}
+>
+>  	err = nwl_pcie_bridge_init(pcie);
+> @@ -889,8 +883,6 @@ static int nwl_pcie_probe(struct platform_device *pdev)
+>
+>  err_phy:
+>  	nwl_pcie_phy_disable(pcie);
+> -err_clk:
+> -	clk_disable_unprepare(pcie->clk);
+>  	return err;
+>  }
+>
+> @@ -899,7 +891,6 @@ static void nwl_pcie_remove(struct platform_device *pdev)
+>  	struct nwl_pcie *pcie = platform_get_drvdata(pdev);
+>
+>  	nwl_pcie_phy_disable(pcie);
+> -	clk_disable_unprepare(pcie->clk);
+>  }
+>
+>  static struct platform_driver nwl_pcie_driver = {
+> --
+> 2.56.1
+>
