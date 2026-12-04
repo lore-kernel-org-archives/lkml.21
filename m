@@ -1,138 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.42.244.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404879;
-	b=DlOPVY2jxxcq5b0Xop+4+YTj93fd/q+wxQ15Rd6+sMss1q7VPfc6w1snK0HxRJ9IaAd5
-	 aijvAeYyNvIpk96QfDmgKKoyNke7tym00To76aCttvCyc69Wski/1g16Oaum2SNX17EIu
-	 TSIZw6z9rco8q4e8y/UhtX6frohthAb2vf11DusYApx9GedLuBoLqK0+B5ISe+ZZH1sFR
-	 1TUfnJCUi8wHd0yhSQ0E3umNXheYQLkQg06CQ/s4x6kBr6fGCv7p/go8DGEx9NyvlZwTM
-	 efb+24W9cp7hfRjNjg+Fq4oZAjWpspQLG1tmNFxAOAn6QfpR1jjflMcKpC8jFZ50fYQ==
+	t=1796404940;
+	b=S5qlDT1Tsrasda+oNaVbltUX/QOC8cRnhfMe6vtgWPZhfBUaAMbz3LyU56n0o+e2Z/Fa
+	 M6Qwg8igl0hzbcvNQ009Ugok8FSeGCJ/Jgvykd+7K6cPvHpJ0+dAFvbL2oSIQEaMQ5zv4
+	 vatiN6LlaNHsmzjkInTF6Co9l7ZVvUtugyUrItPHWhDrsV34b3q0jOVeJkbTY4TcBJZYo
+	 uqUuqDNoygXNOPsTC2DLB8R05So14T9yq61yJPRBfLH9FW5E51uAs7DOVibEb1AM2uEAV
+	 qqaSxIw5pU6Hf3JtB2/Wdvhmx1gMUgbLuzhSUYoIxsnFIg+6XoYGcli4RDko2Qi2cOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404879;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYiS4Ysxoas=;
-	b=ybLORofydSfuJi+/W2U5s1t0yhqDfcsdJAfSNpuh/m4XZcKCSVVBB2Pu77iytix+oS7b
-	 wHwuScb1+evKdfQ3bRDkKI5eZ+KFUa4Kguuvyrawqazsh3gKqxok8WkngR++TCGcMXT2r
-	 oVfeanwJf8WIwtI1bZbdfDO1NneVI6U/N/TvJDDhtxqrCybbESXf707SWFZK4tadchSM1
-	 pwmXZmhdSXzHpGgtjti5qDs8T2VNBhpyEDSgThvKV+4DgNr+4v2NqU2eLmwEszx8opJ8Z
-	 Id2mImqRSy4rW8V4fHyqHjh25mCDi16bUbMoZifl9L8zXyzgwUspw1aQyMrRRqEVbMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404940;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization:x-ms-reactions:
+	 X-purgate-ID:X-purgate-type:X-purgate-size:X-Notice:X-purgate:
+	 X-purgate:X-pfmilter;
+	bh=ajK2igTDaFE53jbpeG2bKW9+bjX1llKeKstZfWPnNGc=;
+	b=ROsY7AQQBmbgKXRnsJPa9400I1W7gUNPp9HFrhkK9XZSHL2fxqX+6FXcBG0D8BE1qwV8
+	 hOEbeFeW6LyiEU8gjruhxai70yDXXtw5DbZgRxd2E/ATMeFtJQAaoBFXjsgjG7Ui1YAyw
+	 fMDfH5GQvBpbGmlqzZ1RBvAf8leQU8cHb32vTJPgPYBc6lxf5LShbASyFkOnISmu37Jx2
+	 1DM33lMezCNarJaaKr6bEJNFfWAdzbcBG9uAVFQDB2Cx6P4cWzj9Nq1ji1zZUUue+m5J5
+	 gq3WCY08TB5jagCuNQXESLRpRpAfjWsPG42ObcFsDdatTfjsCd2dX4nhxxiNTcvWeyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b="VK/vS0GD";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npuslhQc;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dmarc=pass header.from=fritz.com;
+	spf=pass smtp.mailfrom=fritz.com;
+	dkim=pass header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=C3iniViw;
+	arc=none smtp.remote-ip=212.42.244.94
+Received: from mail.avm.de (mail.avm.de [212.42.244.94])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547FE606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 547FE606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017D6606A32C;
+	Fri,  4 Dec 2026 17:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017D6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fritz.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fritz.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=VK/vS0GD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npuslhQc
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailflow.phl.internal (Postfix) with ESMTP id 763B613802CC
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:21:18 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 12:21:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1796404878; x=
-	1796412078; bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYiS4Ysxoas=; b=V
-	K/vS0GDTEiXRVzHgQOb28LdHhPYlhuWPUuk0QwaKoCvFYGWSXYgEnH3eP48nVbdy
-	uj1CsvzyEKA878KmdY5z1y+5RTlE2INnj2Tu55/RftrgsTvnszmZJ7fHVv8TFZ0C
-	JHewopNPb9CPLu7lYJPnnPjpDIh2Q8Qy9037Us9mjjyg9ukgvU/NOugluTNpBO8V
-	9f3YCXRbKYH48xLJK0fT6Gd04wq8sFybkgX7+gSwNBUbt+hAbmXVJ56Hfic19sd0
-	8zKiEl5Z663af2X51Fbg09lbiK50y7L7iMaq7+iBNd9fpaB3aPaz/GFI0KImLji1
-	V3oLX9jKZzDUnkaF2Yg5Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796404878; x=1796412078; bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYi
-	S4Ysxoas=; b=npuslhQcfAvS1NXP6K6RcGMQ+tbl7+d/3Q6Hl6tJrm71ceqdU30
-	vRBQ0pMlJPdMJvLJKztlBvBYzGDhY4ui5s9iQqxa4ZUdMUbMUXMDxi8PEW9wc779
-	ZVD/fUf7q3/l1hsbXySmTOSJhqsm5pCiteep9PaujT9Y1JKhsDfCOWzAE7fbZdKk
-	vBcH5AV0GasS4NzfUVfrDUPt4AIPdCPiA9EMydzEAJ0u/kXSXf69CZwfyYfrZZ1X
-	VQqtUWUHPIprYWapDCPqHDbt0ohpftla64w7EDTeAmW8S43DVmXw/PUTuv4Na3h6
-	PV5nYHvkhteW/Scnm8U3uVnvDM3C9+0nv9g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796404878; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:iHbGpRVMlqYbk56GR3ywcP4RN1RQI/zDAME8+xXmj9vmOjS
-	kGEeMDaE8V1VW33FSKxsRlVs4gtyfFw2L7YhXUrdlC8qCRpBe6Jr7wfAxeU2cg67
-	2AjvHd2rmWOcStMJ8n+yJ5/r2YDJmPr+R+F5/e5Hm7Q2rEiDn2kIt6Dp5GyfXub5
-	XtgsDiPWrt5s6oxAkEf+rk9Ezby1MOJij1zf348QeZIsSJS1OxqOB648X7oiPDDd
-	RqgEM9KHFBU9pi0LMHmo7v1vUUVR9D69EYTB/weIGWMemQmRRfNLLzw4LzV1wGpA
-	3mVzN4rvfCDSlclLgTK+vUJKcykoN9pEA0WwcOg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:TX0l3H0KPwaaXLyiS22gWYSOVI92lgZDEgD1HeV20kY=:jrsfYCpxkut0FsGBNhgQ0clCiI/48vgC9UtUj0LSc4o=;
-X-ME-Sender: <xms:jfYSa5BVwOXbRHJi3YKN0Sqw-hilRJAmpBmzShhF5KSLQV1_N3ersg>
-    <xme:jfYSa5LVTHYkmZBR2DjC4_FD0bFWVeccfsBunV1yVBfPUV-_f2yRuqYtjU6e899qi
-    LoSSDk8SKv0FmM2ClqvmYOhNY-G9tgvQcZPQkAvZHXK2slqWXjHNxN60g>
-X-ME-Received: <xmr:jfYSa4oA8kvLIgXA6RKQj47oR8nI0UigAO_pPjibeAA2u3eChfQL2Bof-iE>
-X-ME-Proxy-Cause: dmFkZTEozyvHhBdIx0F3bcTR1maZw61sY7fqPbw7pmE151X7MRC2fnMn96N1/CU0ZgGlUo
-    4TiGpTKJX8I0/l5U9eHuu5vUgxph1kpqHLsSzcV4z+h/WrPUQm3dX5k2F59TpyUvW/LRaw
-    4apwOqLvEK+5UT9h9deQJHLJbHwsBaGO7QTqWkoGK03waZ894pTjCK/zyNuL3106UffM55
-    ZuFvInnsVWzgqMo4ATXv8RA5PG/VO6a+PkjN/JfgcjlpGs6BmsRfdihS6W8p42Mcb1l9yT
-    aQ6FLbhNQM/mNknxFGTq0PZpuZUndsCNEYtQrBqwISfG6XCtdhzeH2tc4MkIDltM0QLzTC
-    j8a9NGTIpu74I8RcnPA2V9EVCtw6zzA2MXn05ijeLmEMavX/BpEkhe/kYiUFE5yVgFG2rZ
-    JzLb3HXE44wFgbiHAhRrwbf4kD/YN8n2AdNUBGGEUXH3dsGB48curKLjgHhVSLVlsF0xsw
-    1Srq0IUQcbK8pNmfbudnPF04OIMIhjvamUC36Wph0OsLCw1vMnx49+lP61du4BxxXJ+G4h
-    iX6fxEZ5mqHQn/tooOcIZ5/uROXKVPkqrTh73kYTtiXnTkZqpjTSF3yflzNNnzFfKxqFMJ
-    tvrnhkxyVnvE6Jw+7sInMq1LD0TPF9CTV7m0aFcdNbB6KjQXHtwcKe2yDXBA
-X-ME-Proxy: <xmx:jfYSa6Pdz7M0JxrPdwD7hfnHGuqu-Lc-KbO9xJFtMa9iXx75n1PzJw>
-    <xmx:jfYSa9Ns4Mord6WvbBjL5MLu3aBbg6cgZVacxBzUTCF1jwZgKp6hPA>
-    <xmx:jfYSa03bKFKsSYE1jYxe8ovDT1Mp2W8QyRz1NlJlPuX4NWKaEM5R7g>
-    <xmx:jfYSa52elPmpudGFXNJAIT05cHHxY4EHx2vKDd4j7Z2ZgJRathgCbA>
-    <xmx:jvYSa26gkx4puhsup9WakCR2VGxoYFYin317Zw_-wwuh54oLNNV2SBOk>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 12:21:16 -0500 (EST)
-Date: Fri, 4 Dec 2026 18:21:15 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: Chuck Lever <cel@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Hannes Reinecke <hare@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	linux-nvme@lists.infradead.org,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Martin Belanger <martin.belanger@dell.com>,
-	Daniel Pereira <danielmaraboo@gmail.com>
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-Message-ID: <axL2iyuw7WxHz3Zp@krikkit>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit>
- <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit>
- <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
- <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
- <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fritz.com header.i=@fritz.com header.a=rsa-sha256 header.s=mail header.b=C3iniViw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=fritz.com; s=mail;
+	t=1796404935; bh=JADGCobPqeTq9hFw/hr38Xl4iLNq4hXTGZ2b6wMQ6fA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=C3iniViwcMz80SoKCX5s0VvEWit7VPDqEeDy6KTl106q6rdQqt7Y3bqwpc4G9M3I2
+	 GYqzqTd15FaI91sXKdxg6uqXkc4JQoUMYSf7x3eVqGj4HZ4yUAieu0kY8VYvZIL+Kw
+	 uIR3iS//l9YnmVRin1LRvgM9p+SKjXo3pRT0hkeTo+5suUQ8E5zzCU7bkYCVJQJS3E
+	 DegcEp3bwSmFiq7xGHE2igbbxjAYflIbsaaRzy5tKc4czNOZ37zhnjVeSARyA3eCN2
+	 EKxNFvxQDjjJZiQillzg+zp1EhKX8a19OrJEt2y8pZOpvndYGYQcZzzMDiNe9w65oe
+	 sVO06Pme2KQ8g==
+Received: from [212.42.244.78] (helo=mail.avm.de)
+	by mail.avm.de with ESMTP (eXpurgate 4.57.1)
+	(envelope-from <n.schier@fritz.com>)
+	id 6b12f6c7-072e-7f0000032729-7f000001b6f6-1
+	for <multiple-recipients>; Fri, 04 Dec 2026 18:22:15 +0100
+Received: from mail-auth.fritz.com (unknown [212.42.244.78])
+	by mail.avm.de (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 18:22:15 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:22:14 +0100
+From: Nicolas Schier <n.schier@fritz.com>
+To: pavee.zheng@gmail.com
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] kconfig: tests: avoid mutating extra_env dicts in Conf
+Message-ID: <20261204-warping-denim-axolotl-eec93b@l-nschier-aarch64>
+References: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,28 +72,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
+In-Reply-To: <20261204-patch-kconfig-tests-extra-env-v2-1-fe3787d1b040@gmail.com>
+Organization: FRITZ! Technology GmbH
+x-ms-reactions: disallow
+X-purgate-ID: 149429::1796404935-5ADABA2B-51025937/0/0
+X-purgate-type: clean
+X-purgate-size: 3031
+X-Notice: Whitelisted
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-pfmilter: host: postfix-mx-03  mail-id: 61B0DA03A2  external: no
 
-2026-12-02, 14:12:21 -0500, Martin Belanger wrote:
-> Hi Chuck,
+On Fri, Dec 04, 2026 at 06:26:18PM +0800, Pavee Zheng via B4 Relay wrote:
+> From: Pavee Zheng <pavee.zheng@gmail.com>
 > 
-> On 12/2/26 13:51, Chuck Lever wrote:
-> > Do you have a long-term plan for KeyUpdate for hardware offload?
+> Ruff's B006 (mutable-argument-default) lint flags using mutable data
+> structures such as {} as default argument values because Python
+> evaluates default arguments once at function definition time and shares
+> the same object across all calls, so in-place mutations persist across
+> subsequent calls.
 > 
-> Not yet. Today the device path supports only TLS 1.2
-> (tls_set_device_offload() rejects other versions), so a TLS 1.3
-> socket always uses the software path. KeyUpdate in hardware needs TLS
-> 1.3 offload first.
+> Conf._run_conf() and Conf._allconfig() both declare extra_env={} and
+> mutate extra_env in place:
+> 
+> - Conf._allconfig() assigns extra_env['KCONFIG_ALLCONFIG'] when
+>   all_config is set. No existing test currently passes a non-None
+>   all_config to allyesconfig(), allmodconfig(), allnoconfig(), or
+>   alldefconfig(), so this does not trigger a failure today, but a
+>   future caller doing so would leave a stale KCONFIG_ALLCONFIG entry
+>   in the shared default dictionary for subsequent calls in the same
+>   pytest session.
+> - Conf._run_conf() assigns extra_env['srctree'], mutating both its
+>   default dictionary and caller-owned dictionaries passed via
+>   extra_env (such as warn_changed_input in
+>   scripts/kconfig/tests/warn_changed_input/__init__.py).
+> 
+> As a defensive cleanup and readability improvement, default extra_env
+> to None in both methods. In _run_conf(), merge extra_env into the local
+> env dictionary and set env['srctree'] there instead of mutating
+> extra_env. In _allconfig(), build a fresh local dictionary copy before
+> inserting KCONFIG_ALLCONFIG.
+> 
+> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+> ---
+> Found with ruff (B006) and prepared with AI coding assistant help
+> (Antigravity). Verified on top of kbuild/linux.git (kbuild-for-next,
+> 1b9279a567d0) with ruff 0.17.6 ("ruff check --select B006,F,E,W
+> scripts/kconfig/tests/conftest.py", 2 B006 diagnostics before and 0
+> after), scripts/checkpatch.pl --strict, and in a Linux container
+> (Python 3.11.2, pytest 7.2.1) with "make O=/tmp/build testconfig"
+> (35 passed) plus an end-to-end regression check against the compiled
+> scripts/kconfig/conf binary confirming no KCONFIG_ALLCONFIG leak across
+> allnoconfig() calls and no in-place mutation of caller-owned extra_env
+> dictionaries in _run_conf() or _allconfig().
+> 
+> Changes in v2:
+> - Drop both Fixes: tags since no existing test triggers the all_config
+>   leak, as pointed out by Julian Braha.
+> - Reframe the commit message around Ruff lint B006 and readability /
+>   defensive cleanup.
+> - Move AI assistance and verification details below the '---' cut line.
+> - Rebase onto kbuild/linux.git (kbuild-for-next, 1b9279a567d0) and trim
+>   stale Fixes-derived recipients.
+> - Link to v1: https://patch.msgid.link/20261203-patch-kconfig-tests-extra-env-v1-1-e48cf80d6d59@gmail.com
+> ---
+>  scripts/kconfig/tests/conftest.py | 16 ++++++++++------
+>  1 file changed, 10 insertions(+), 6 deletions(-)
+> 
 
-This is in (slow) progress, and includes KeyUpdate support, which is
-quite complex:
-https://lore.kernel.org/all/20260917224355.2288021-1-rjethwani@purestorage.com/
+Thanks!
 
-Since TLS offload is currently transparent to users, we want it to
-also be transparent for 1.3.
-
-If you have time, you could run some tests using those patches. Maybe
-you'll hit some issues that haven't been seen yet.
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
 
 -- 
-Sabrina
+Nicolas
