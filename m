@@ -1,85 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417074;
-	b=m7sF2E85y0qdk8AfrKMidnlLkpPz4PJSIQYsZDOGbUBDPvo/W5iXJWOfLpuYpZiKhoE4
-	 Uf2ZQiF8IU0UR8ZEULlKrlwbxcuEdrw9OWEoPRwirDVb6DSShP0mxBJ+le8JI2y6vNnQe
-	 u2nvOX3+1KDtv8fXPkfN8cOLW0rb0wX7e5qG3hNnr6BaX1kTR4hDtoY8GHGLg+adld4AO
-	 O8xuQtJWO6BCdwmXEF8ozh69ThhZg5lEB0G6SjXfBIAff6Tyl6+OmF3jvR7im7tbP6NEz
-	 leWb/CyfcaUogUb2+Ll74WAiCj1r4GvPx2W0WLZY7GaN3+GTx5pMxA6rmtUMkSHNguA==
+	t=1796417262;
+	b=EimIlofWyuVWzWxY5nquy3z9+e86VcBKam+2mWpRgUxhhMpPKVQ6Gt5azeq5xA+CgLRh
+	 /7etKg/UBLRiBbuYNA4j2FdbTfL1SsRPj3siB0aR9ewsg3YPDzH+xo/aKVBkA/4jHeRel
+	 lrzSLLttkSGoVxs4BhnycgDUQwW6Qt13+0lcLPK/iow61R522oKvnsb9vGeKzXR/d4S+7
+	 EJQ/Yo0QLH2I2CqE1MoD1VcPIx8JeAgXEDLnyKAyD+bvUFHldOrRW/lhySGf4TI64vWtR
+	 elbFl3noXgG0a+5H4CqWkhXwOdiY+iTrfxYld8+K2JVdpRBo4CkW/2jjC/IYuMkA6MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417074;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=NBipODLpjFZmmlLzZbx6bcHCsZNZSz8OmVmtCWkAfhc=;
-	b=ku2dYdfFkelEpp2hkMP9qeY7ll93VWR73nhKYYCPsd6T9gYgUK674BnwTVDEMy8h5uwO
-	 NAgJnD3HQk0Xzw6jwG067QqLTYRti2yVDtEfbyhOhzX2QJI72paWDRKzlOFQPahowh09m
-	 jWUm2mJa+CI1hUzkIvuY3yLFGky1c+r1Aw8AXEzZgFsFSfP5NqLotZi+aJwDtR+f3+ozD
-	 LfwNezxSo1uajJFMV0FQtwuJ7QLYX7frw37TVvX6qDMywDsPXoRq55jyTaeaINb+frQ/f
-	 KVbyT52CbIDGN3RqaMvs077cBaGaUWu9We0tIFY+8ndYXc1WBpQ11Hav8E/BraCNIOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417262;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PS5jx3omBt79ijOJvhfZc2YH6Os03UrWV8rZlhXmfPs=;
+	b=SMCamau2eUCWSE1bh/hk0SrSqqanXSQeoFWkOToud+Fo0v0boo4FnTNhMPoJUrQqAuaA
+	 6r2oLWgkl5knxZeBgo4lXXkSmn0StNzUaa5iX0siGvmQLcPFThQdTSziU3wuqMIxwuX3U
+	 300JdjuwsobUikpF+cysNxQU5MstqKYzJxjTJfGpCc41Qku0cIDLc1q62LieRyywbgOUJ
+	 NyhvKdBI5JYuz+v9JMFSGJHfFANnvG6lzjmm5VXcro0W1Pe/Jf8t1WBws1t8On2cIZLyo
+	 nMYUPRSksTaLAbjd3qUBS+/R2NuUBF87ZOrTDy5Y4oRfV/Kc6pCd22qABfkHv3nZhkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Igd47uM7;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206A7606A332;
-	Fri,  4 Dec 2026 20:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206A7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FC0606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:47:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FC0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796417074; x=1827953074;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZfqkhERz72J/LnPq/KnLivm5pp9FfBMC1LDyOnBU2Ms=;
-  b=S9SRZNORdP3hcHOShzWluAkFJrskkEz7RUlYXbzH8nsOR7p0j4NnBJSD
-   uyrGtGmIZgySlZgaiMUcNuJb1vCJ1BLxuYaogGnBwIv5W6k0ooFLE7vhY
-   CjR2MUWCNoUGQWnEgBvNXBPS0RrJO3krs/WPAdpP8wi9RO28dQ/65PSfh
-   ctzUcYq02UbQEjiVJCTSR4HfQM4aldmqFDrL8QtvdejNUNN10KvPYUY3d
-   YYvM8KUy5xIHvUes1pr4n9OXTjroGjkSfRYEpf1tqntsc84E12gCQAHD1
-   ukNkJgg8m3zHP6IodjQrnJZKdNiv5m1zeWpx7fY8Ns9kpeocKhwe+8U4u
-   Q==;
-X-CSE-ConnectionGUID: zqw9PwWGQfKaezzLYHHnzg==
-X-CSE-MsgGUID: O1Uxo9hmTA+aD1Go34/skA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="160791"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="160791"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:33 -0800
-X-CSE-ConnectionGUID: KBhiV/sxTviWoWqEGdRCKw==
-X-CSE-MsgGUID: S6HUfg39R/uTxko2sTNJ1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="15921997"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:28 -0800
-Date: Fri, 4 Dec 2026 22:44:26 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, pmladek@suse.com,
-	john.ogness@linutronix.de, printk@lists.linux.dev,
-	kernel-team@meta.com
-Subject: Re: [PATCH 1/2] netconsole: give the console of each target a unique
- name
-Message-ID: <axMmKtBfzEW00KSR@ashevche-desk.local>
-References: <cover.1796410817.git.chris@chrisdown.name>
- <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Igd47uM7
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71aefbef495so1520602eaf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:47:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796417260; x=1797022060; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PS5jx3omBt79ijOJvhfZc2YH6Os03UrWV8rZlhXmfPs=;
+        b=Igd47uM7DxKfACuKi7KpOyrmBHMj7nLmDs6E4XZdBXzhOi7dZzlkf9SPQLotc25pDW
+         LrCq1bx/k7ssDp0c+X21KCc0MOopp6v8Im8sT+OalznghCyj2skvrUl7/dMKdJAKjq0B
+         UNNEUWjCl5/YsUovO8DOJoYYWG06g0tx/+0oDm6kAlFomcT1YY60zZ9s5ZHcTGuC3qnS
+         TAc+vKzmgdA+TntoOyRwphzMG1IoGW4A69Lgkj7TXswK+6luNqrqMYy6Jha3Cl3YCNWK
+         dSyAYRU4Wi46DbN5v9ki8siOKn5qgGDlFtN2nTipidKX0hqj5MkR0Wl51QXiv9Ce6pI9
+         RDOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417260; x=1797022060;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PS5jx3omBt79ijOJvhfZc2YH6Os03UrWV8rZlhXmfPs=;
+        b=kRq7d/vvCCENYguqvCE3PMe6EtaoRMA9Mzz+3aPhpSQjhYS1upA7Fux7uX9sQecB88
+         vvQANB9rDETtN9rsjAVDpldfkwTRa85gCKzDFLAwT2QL3azvzSqBVeW3Y/NjQSyb3zuA
+         Ri9nBOWwqFOv7TztPjA05BX4hSs4jmzU2XEl2O4qDKhBZXtziHIHsFsujATcpW9S8+RS
+         wdqI9hUslaJEnS+9bQ6VacsWmEd0FBFTi6UQCAvozvbkx13W9xcA04+VowBn9mvAA/SM
+         m12n8ByBhgFK9zim8AMsy5qhjLqcf5G0blKtTOk/E1+byaK4b80VCfldAGItU3QymfL9
+         x82A==
+X-Forwarded-Encrypted: i=1; AL+hErHzChQQPTf+/iOTRbvwkUkV15uNZlc/GWYw4cM79UNULzO5stfJSsHntThU+VxIhkH3UDn/YoKsvGYko9A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MlYwkH+JQMpZNBkovNrclVHtVyrFCZREz/8jZroqoM8d+QRJP
+	RGELebkJaJZKW4XCPTeEQsiRygZ4H+VquF4PGv2nToc+Ena7494YhJO0x3xrprLq89q621HEK2M
+	DPVugLg==
+X-Received: from jahp12-n2.prod.google.com ([2002:a05:6638:6c8c:20b0:622:dce6:4c06])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1384:b0:71b:788a:985c
+ with SMTP id 006d021491bc7-71bf18d502cmr2996133eaf.0.1796417260391; Fri, 04
+ Dec 2026 12:47:40 -0800 (PST)
+Date: Fri, 4 Dec 2026 12:47:39 -0800
+In-Reply-To: <axMesjR7Nv0fzcS2@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,117 +79,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+References: <20261013231728.883001-1-yosry@kernel.org> <CAO9r8zOnLJdXtCmMaft40W-RrO9ZrOQmpQEPVUoAjbEDhxAwvg@mail.gmail.com>
+ <axMS4khcuVeWWEAG@seanjc-mac.roam.internal> <axMesjR7Nv0fzcS2@google.com>
+Message-ID: <axMm61b_nvhy5tKk@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 0/4] KVM: x86/mmu: Don't sync cached roots created for a
+ different MMU context
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 12:01:51PM -0800, Chris Down wrote:
-> Since commit 0d97bae9abbe ("netconsole: register one console per
-> target") the console of a target is called netcons_<target name>. Only
-> 15 characters of that fit in the name of a console and a target made
-> through configfs always has index 0, so targets whose names start with
-> the same seven characters get consoles with the same name and index.
-> For example, with targets called target_alpha and target_beta:
-> 
->     # grep netcons /proc/consoles
->     netcons_target_0     -W- (E  N   )
->     netcons_target_0     -W- (E  N   )
-> 
-> The targets which netcons_torture.sh creates all register as
-> netcons_netcons0 in the same way. A target called cmdline5 which was
-> not set up by netconsole= is cut to netcons_cmdline0 as well, and that
-> is already the console of the first target from the command line.
-> 
-> That commit said that names could collide, and on its own all this
-> means is that /proc/consoles can't tell these consoles apart. It
-> becomes a real problem once something is keyed by the name. The
-> per-console loglevel series [0] adds /sys/class/console/<name><index>
-> for each console, which is also where the replay trigger for
-> netconsole is expected to go [1]. With that series applied on top,
-> enabling target_beta above prints a stack trace with
-> 
->     sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
-> 
-> and the target is left without a directory in /sys/class/console, so
-> there is no way to set its loglevel.
-> 
-> To fix this, let's give a new target the lowest index which no other
-> target with the same console name has. The targets above become
-> netcons_target_0 and netcons_target_1. A console name shorter than 15
-> characters, like netcons_foo, can only belong to one target, so target
-> foo keeps index 0 and is still netcons_foo0.
-> 
-> The index is chosen when the target is created, and not when its
-> console is registered, so that the console keeps its name while the
-> target is disabled and enabled again. Choosing it means looking at
-> every other target. A target is on target_list or
-> target_cleanup_list, except while process_resume_target() has taken it
-> off both, which it does with dynamic_netconsole_mutex held.
-> make_netconsole_target() thus takes that mutex and
-> target_cleanup_list_lock as well as target_list_lock.
-> 
-> Numbering all the consoles from one counter would be simpler, but then
-> target foo is no longer always netcons_foo0, and target a with index
-> 10 would show up under the same name as target a1 with index 0.
-> 
-> I ran into this while testing the per-console loglevel series on top
-> of net-next, with the two targets above. With this patch they get
-> different names in /proc/consoles and, with that series applied, a
-> directory each in /sys/class/console. The netconsole selftests still
-> pass.
+On Fri, Dec 04, 2026, Yosry Ahmed wrote:
+> On Fri, Dec 04, 2026 at 11:22:10AM -0800, Sean Christopherson wrote:
+> > On Thu, Dec 03, 2026, Yosry Ahmed wrote:
+> > > On Tue, Oct 13, 2026 at 4:17=E2=80=AFPM Yosry Ahmed <yosry@kernel.org=
+> wrote:
+> > > >
+> > > > When invalidating an address, KVM walks and syncs cached roots usin=
+g the
+> > > > current MMU context, but cached roots may have been created for a
+> > > > different context after a nested transition.  With TDP disabled, th=
+is
+> > > > lets a guest trigger a BUG_ON() and crash the host (see patch 3 for
+> > > > details).
+> > > >
+> > > > Patch 1 downgrades the BUG_ON() to a WARN_ON_ONCE(), patch 2 is pre=
+p
+> > > > work, patch 3 is the fix, and patch 4 drops a TODO that isn't worth
+> > > > pursuing.
+> > > >
+> > > > Sashiko flagged the issue while reviewing the INVLPGA emulation pat=
+ch in
+> > > > my nested SVM TLB series [1].  The host crash is easy to reproduce =
+with an
+> > > > AI-generated repro (with TDP disabled), and no longer triggers with=
+ this
+> > > > series.
+> > > >
+> > > > [1] https://lore.kernel.org/kvm/sashiko-outbox-163479@kernel.org/
+> > > >
+> > > > Yosry Ahmed (4):
+> > > >   KVM: x86/mmu: WARN, don't BUG, when walking a cached root with a =
+PAE
+> > > >     MMU
+> > > >   KVM: x86/mmu: Drop for_each_shadow_entry_using_root()
+> > > >   KVM: x86/mmu: Don't sync cached roots created for a different MMU
+> > > >     context
+> > > >   KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVV=
+PID
+> > >=20
+> > > Do I need to send a new version for this?
+> >=20
+> > No, just give me a comment for patch 1 I can squash.
+>=20
+> This?
+>=20
+> diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+> index 0b78c56f771b7..9289c7cd836b3 100644
+> --- a/arch/x86/kvm/mmu/mmu.c
+> +++ b/arch/x86/kvm/mmu/mmu.c
+> @@ -2576,10 +2576,7 @@ static void shadow_walk_init_using_root(struct kvm=
+_shadow_walk_iterator *iterato
+>                 iterator->level =3D PT32E_ROOT_LEVEL;
+>=20
+>         if (iterator->level =3D=3D PT32E_ROOT_LEVEL) {
+> -               /*
+> -                * prev_root is currently only used for 64-bit hosts. So =
+only
+> -                * the active root_hpa is valid here.
+> -                */
+> +               /* PAE roots aren't cached, so only the active root is va=
+lid here */
+>                 if (WARN_ON_ONCE(root !=3D vcpu->arch.mmu->root.hpa))
+>                         goto error;
 
-> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
-> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
-> 
+LOL, your assertion that I only agree with you when it's other people's cod=
+e is
+holding true.  "valid here" is confusing because I though it was saying the=
+ only
+the current root could be valid (see the out-of-sight VALID_PAGE() checks).
 
-Convert them to Link tags in a form of Link: $URL [0] and so on...
-With that, drop the blank line.
+I'm going with this, unless you hate it:
 
-> Fixes: 0d97bae9abbe ("netconsole: register one console per target")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
-
-...
-
-> +/* Return the lowest index that no target uses together with the console name
-> + * @name. A target is on target_list or on target_cleanup_list, unless
-> + * process_resume_target() is resuming it under dynamic_netconsole_mutex, so
-> + * the caller holds that mutex and the locks of both lists.
-> + */
-
-You should decide consistently which style (network or usual) of multi-line
-comment should this driver use.
-
-...
-
-> +	lockdep_assert_held(&dynamic_netconsole_mutex);
-> +	lockdep_assert_held(&target_cleanup_list_lock);
-> +	lockdep_assert_held(&target_list_lock);
-
-Would __must_hold() also help compiler to catch some problematic cases at
-compile-time?
-
-...
-
->  /*
->   * Group operations and type for netconsole_subsys.
->   */
-
-You see, this is different style.
-
-...
-
-> +	/* netcons_<name> is cut to fit, so targets can share it. printk shows
-> +	 * the index after the name, which is 0 unless the name is taken.
-> +	 */
-
-Same here.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+		/*
+		 * KVM doesn't cache PAE roots, so it should be impossible to
+		 * reach this point with anything other than the current root.
+		 */
