@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390719;
-	b=vT8wMFwaBzhKk4WshKQt8zDq+XxlcG62CZoBckYuEXqEVJsWINAxlOb2ENAEGwioBaql
-	 G8yrCQmR7Ywera3KpGJ0DeItSfGm/XZm0R6ed4yMtcbDRJSIMQo+TII9btdIa7wyZesas
-	 4yiSXJLftofFUzuPZNgjlopcgWWh7HOcchiiT9FvrkIJG/9MCuILlenitVjDlh6oJ13mS
-	 K4RKGlc6VP1CAF0hA25hNe4e3fOG+NY9E849krTRg+T/xQfgI2qTIUmkuNTwEDkbAhGcj
-	 BoaCTx0qQW9rhG89ZiUHzKoWb72T5nbN1sFoNPsZfrlGMYCuQC6wj7GwchHx4fyGvKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390719;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=wei2AoAUF1xricii5h2E1De/UGaQ+qytmgUZDulgpfk=;
-	b=IlvilPmWvp/N735BkN3+ZHWQ+/R1MeXxCYKsFVPN87/bQdfmtyRybcVc9IewCbSWtl2X
-	 3P0QZ9/FImWp77AT/JfmIjsSiRND5r0LyKa0qxs79TymIPVg87JYUoTy9BXEJmiVTbcSd
-	 kl/2mTURAylksFRVxhbLot+PnK1hNyrISXvr2PgAW2c9Znl7DAQ70RiUKCGduTylvjVwO
-	 /947oNfVJt03XuJlNzWF62mcORT2XCnoFoRw6oR+KEkS336H7Ct+3ENRpm0a2edGPGob+
-	 kL4j0ks9AvOQYRwNxVh75inZdNCRMWz61wi5DjVLR383xuM8l0TL0/2ZxC4y83ogO/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796390736;
+	b=NWb9BT5tUOxelmNUhrkxCNSq476HQu06gCsvn4rbSxtrnSzGCT4JWVQaGUd8uWlVTjUN
+	 +niBXmHZOK/JyNXpCzEK8NqI3XPCGG4DAnxfgHSH68zz1wl1h9LdMc8i1KPe0OSKyLNIZ
+	 dGDex7oH6CIymkMlDmDLJDSXoPR+dTRGlswESYqIUITPyj3S64g8SiU0l+L8Oaz7dGC/B
+	 UKN8ACo5yb3JVW81c9WaYav93p/5hl8SZ+GzAFKKnOs73R7pHnXKH+mCe/zx3KZDRDAkf
+	 g2uJMLfuEzpd81umnstj6l9bl4poSxngJKJoiMK2iKu88v4TuR/XGsZ/tKqMlbk5o1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390736;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=;
+	b=n+sEl+5bqo9wtdfFrig9lzGnZ3jurFkwlzCfPhWgagCT60y8Df48XQeMGVAuT/s3wM37
+	 FVczbfjBA/GI61CJhI/zLNHsuJ9Acd/niP7Bo08bnOmflzaNg0LaEBlwt0rtcGM7eYiwI
+	 O74kzReCZG8hAuWrzj5Tkeji83duKw+Z/pcJbp84koETFCLqqcgkarytUfx0EcBFjz4PF
+	 nvlDzv383fZ139at+GBC5BXfAYRrhTzI1IwU5KPnoOug+hZxpsdNz5UIw7rJASFJsuNha
+	 uekqxl8/Sk5ZrMP/I00Ciyghcm+XgSPaGiuq6Lw97/jujnUwsr6MJySykCGRHGLYNIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c4EFgIOl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2101D606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:25:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2101D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86303784a96so971158a34.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:25:18 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390718; x=1796995518;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wei2AoAUF1xricii5h2E1De/UGaQ+qytmgUZDulgpfk=;
-        b=SwvJ80o9ZPIe09VkplE0tLP7YWj3B2xfICFgYcmBYOI5hEHN+g9HADOJvAzd2TbaUw
-         NVHHESFr4chRadobanBdlqf9owf66L90GK6UkhQ3bAhHPJllLghDSCYKY+5PAm6fGrha
-         0esYPw9tZUCJGTejNan77P0Rbh/9BqU45BsD2cS6bJ+EpPpw19o1uxXjloqJ+wEu05np
-         i0qZ5FrX6++p8v2hXc3pJ3+2OJcImIRNn0ppI/LHqOLL5S03H8pBg/KYGvawz68AebrX
-         OqdkSQ5uwk85ZMOxVrFEtBHQLm5TRW4qchRNOc6ruiDFNtjo5aOffmkOtU+nsdVb11g1
-         9ZTQ==
-X-Forwarded-Encrypted: i=1; AL+hErFC+9P0Qth3zUOzETG+SXicXyKZU6gqYrRxGnuZXqxy0g1CRBdD5lA9lxOiKcoCrR0+vmqxkpRh/DhY71s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lW884ylr3neJ9+B+vx8GQ5Mv7zYlVPHLEHzcmUknypTY0Kf7L
-	aTbGWRy70TsEx3wxXQPfntmQ5pKy1yp+I+6+YLbkgXkgjPZX3WDkpWloPQc7emG2D4W85QD1aeL
-	uleofINzNTx1izHPL6gCMRPgo2ruU46UEywmxH+LAlNx5JgOGgA3/PmNhC/U=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF323606A332;
+	Fri,  4 Dec 2026 13:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF323606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c4EFgIOl
+ARC-Seal: i=1; a=rsa-sha256; t=1796390717; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Oam/9EM3tDqs0s9c2Zx/Qp0R/7bNaVv4Lgyl3KhipSjLNPJKLdCi4OZ19LxlvIW6mHJ2cRQTRfEKUp4TGoz4KLhNNAzNJ2My8c3FHmxZaENjKR7PA0uRLbBXczx17iO3Yj+Om7rmxwohU+Y8oQxBHRjHZ9u9EdiLN8RUqo1KOGA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796390717; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=; 
+	b=Rx6jQhK7EEYmMc+hmd4RMVH2x1T14IGqWfZPWh7/rH5fVkZJi8t37/Aj8zE6T/ePXqpg6dyGH1bRji78VauI/ufkppvG28p3jiJnLLn8zu+1Y5i6a7bBlSYOaW2ZjQLiIa1uD0PeOX/xheDFFkgDDwUD2cAax3aubk9jk8NojUo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=c4EFgIOlV8oHFiwsN4kjZ1aasgrByktu2DhrpsGqdrJnj6v2H/iYybd7L+QyDvqhZeAIXJCB3c5401b8Azrmmqe/iwXv8LcuK1sfqLZ/rdg4Um79oLhkZkK5lSBHQiKo8vBktOWkLipK1HUdFXUqUbNYVZOs8PJLa5UB1Xt50AOQKOf8UuAKPPbb+RqtOCrmyLc4MGv+SscpvziSE8CsBC5yGjfse/iz5Oh8GStP0YyWnYzHCq89rbfEmwqFYhid1HGcl43PWdCGLlQcpBFGukTyVfffRojDa8oli51nHdZGV9zYzPWUv2eZZJOnocUGnSIwFJqqwzcxncOVL2SnzQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796390715300385.0604925578115;
+	Fri, 4 Dec 2026 05:25:15 -0800 (PST)
+Message-ID: <43de629a47286b8681658ed4bf0e3cf09a74e3b1.camel@rong.moe>
+Subject: Re: [PATCH 00/13] New Lenovo common WMI driver - tlmi
+From: Rong Zhang <i@rong.moe>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: derekjohn.clark@gmail.com, hansg@kernel.org,
+ ilpo.jarvinen@linux.intel.com, 	platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+References: <mpearson-lenovo@squebb.ca>
+		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 21:19:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,99 +69,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:16a4:b0:71a:e7ba:8ae8 with SMTP id
- 006d021491bc7-71bf1ad563bmr1542773eaf.1.1796390718197; Fri, 04 Dec 2026
- 05:25:18 -0800 (PST)
-Date: Fri, 04 Dec 2026 05:25:18 -0800
-In-Reply-To: <axK_IVn7NOPkxesm@user>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b12bf3e.22b41460.29d412.0209.GAE@google.com>
-Subject: Re: [Intel-wired-lan] [syzbot] [intel-wired-lan?] UBSAN:
- shift-out-of-bounds in e100_eeprom_load
-From: syzbot <syzbot+e0abb1d45ac291ebebeb@syzkaller.appspotmail.com>
-To: pavankumaryalagada@gmail.com
-Cc: pavankumaryalagada@gmail.com, syzkaller-bugs@googlegroups.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+Hi Mark,
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+Thanks for working on this.
 
->
-> diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
-> index 29960762e64a..1f7578fa402f 100644
-> --- a/drivers/net/ethernet/intel/e100.c
-> +++ b/drivers/net/ethernet/intel/e100.c
-> @@ -744,7 +744,14 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
->  		 * complete address.  Use this to adjust addr_len. */
->  		ctrl = ioread8(&nic->csr->eeprom_ctrl_lo);
->  		if (!(ctrl & eedo) && i > 16) {
-> -			*addr_len -= (i - 16);
-> +			u16 len = i - 16;
-> +
-> +			if (len > *addr_len) {
-> +				*addr_len = 0;
-> +				break;
-> +			}
-> +
-> +			*addr_len -= len;
->  			i = 17;
->  		}
->  
-> @@ -761,14 +768,33 @@ static __le16 e100_eeprom_read(struct nic *nic, u16 *addr_len, u16 addr)
->  /* Load entire EEPROM image into driver cache and validate checksum */
->  static int e100_eeprom_load(struct nic *nic)
->  {
-> -	u16 addr, addr_len = 8, checksum = 0;
-> +	u16 addr, addr_len = 8, eeprom_addr_len, checksum = 0;
->  
->  	/* Try reading with an 8-bit addr len to discover actual addr len */
->  	e100_eeprom_read(nic, &addr_len, 0);
-> -	nic->eeprom_wc = 1 << addr_len;
-> +
-> +	if (addr_len != 6 && addr_len != 8) {
-> +		netif_err(nic, probe, nic->netdev,
-> +			  "Invalid EEPROM address length %u\n", addr_len);
-> +		return -EIO;
-> +	}
-> +
-> +	eeprom_addr_len = addr_len;
-> +	nic->eeprom_wc = (u16)BIT(addr_len);
->  
->  	for (addr = 0; addr < nic->eeprom_wc; addr++) {
-> -		nic->eeprom[addr] = e100_eeprom_read(nic, &addr_len, addr);
-> +		__le16 data;
-> +
-> +		data = e100_eeprom_read(nic, &addr_len, addr);
-> +
-> +		if (addr_len != eeprom_addr_len) {
-> +			netif_err(nic, probe, nic->netdev,
-> +				  "Invalid EEPROM address length %u (expected %u)\n",
-> +				  addr_len, eeprom_addr_len);
-> +			return -EIO;
-> +		}
-> +
-> +		nic->eeprom[addr] = data;
->  		if (addr < nic->eeprom_wc - 1)
->  			checksum += le16_to_cpu(nic->eeprom[addr]);
->  	}
-> @@ -791,7 +817,15 @@ static int e100_eeprom_save(struct nic *nic, u16 start, u16 count)
->  
->  	/* Try reading with an 8-bit addr len to discover actual addr len */
->  	e100_eeprom_read(nic, &addr_len, 0);
-> -	nic->eeprom_wc = 1 << addr_len;
-> +
-> +	if (addr_len != 6 && addr_len != 8) {
-> +		netif_err(nic, hw, nic->netdev,
-> +			  "Invalid EEPROM address length %u\n",
-> +			  addr_len);
-> +		return -EIO;
-> +	}
-> +
-> +	nic->eeprom_wc = (u16)BIT(addr_len);
->  
->  	if (start + count >= nic->eeprom_wc)
->  		return -EINVAL;
+On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+> This series introduces support for a new Lenovo 'common WMI'
+> implementation.
+>=20
+> The Thinkpad, Thinkstation and ThinkCenter FW teams have implemented new
+> WMI methods for interfacing with the BIOS settings. This implementation
+> will be available for 2027 platforms and is intended to be common across
+> the business units.
+>=20
+> The new driver is called tlmi and can run alongside the existing
+> think-lmi driver. Initially the BIOS's will support both interfaces.
+>=20
+> The first 5 patches in the series update the existing think-lmi driver
+> with changes that means it can share structures with the new tlmi
+> driver. They also introduce fixes for issues I found when implementing
+> tlmi.
+> The remaining patches introduce the new tlmi functionality. I've tried
+> to break them up into reviewable chunks.
+>=20
+> The tlmi driver for now offers the same functionality as think-lmi -
+> with support for modifying BIOS settings and authentication options.
+> It also introduces 'platform' settings and 'function' settings.
+>=20
+> During implementation I needed some functionality to be common between
+> modules. Using the wmi-helpers module seemed a good place for this, but
+> please let me know if it's not suitable.
+>=20
+> Testing has been done on the X1 Carbon G14, ThinkCenter X Tower and
+> Thinkstation P5 G2.
+>=20
+> Much of this implementation builds on the recommendations from Armin,
+> Derek and Ilpo from the original RFC. Many thanks for the guidance.
+>=20
+> Mark Pearson (13):
+>   platform/x86: lenovo: think-lmi: Convert name arrays to pointers
+>   platform/x86: lenovo: think-lmi: Clean up attributes if not added to
+>     list
+>   platform/x86: lenovo: think-lmi: cache current value at init
+>   platform/x86: lenovo: think-lmi: store attributes as linked list
+>   platform/x86: lenovo: tlmi: New tlmi driver for common WMI
+>     implementation
+>   platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
+>   platform/x86: lenovo: tlmi: Retrieve auth information
+>   platform/x86: lenovo: Move TLMI helper functions into wmi-helpers
+>   platform/x86: lenovo: tlmi: Add authentication sysfs entries
+>   platform/x86: lenovo: tlmi: Add platform attribute support
+>   platform/x86: lenovo: tlmi: Add function attributes support
+>   platform/x86: lenovo: tlmi: Add method identifier
+>   docs: ABI: sysfs-class-firmware-attributes: Update Lenovo sections
+
+Sashiko found quite a lot of issues in the series, so I am not going to
+seriously review this series yet, in case you'd need to change the design
+a lot in the next revision.
+
+That being said, I will glance at each patch and see if I have some
+additional suggestions on the design.
+
+Thanks,
+Rong
+
+>=20
+>  .../testing/sysfs-class-firmware-attributes   |  39 +-
+>  drivers/platform/x86/lenovo/Kconfig           |   1 +
+>  drivers/platform/x86/lenovo/Makefile          |   3 +
+>  drivers/platform/x86/lenovo/think-lmi.c       | 193 ++--
+>  drivers/platform/x86/lenovo/think-lmi.h       |  72 +-
+>  drivers/platform/x86/lenovo/tlmi-attr.c       | 214 ++++
+>  drivers/platform/x86/lenovo/tlmi-auth.c       | 958 ++++++++++++++++++
+>  drivers/platform/x86/lenovo/tlmi-authdata.c   | 135 +++
+>  drivers/platform/x86/lenovo/tlmi-config.c     | 764 ++++++++++++++
+>  drivers/platform/x86/lenovo/tlmi-function.c   | 196 ++++
+>  drivers/platform/x86/lenovo/tlmi-platform.c   | 212 ++++
+>  drivers/platform/x86/lenovo/wmi-helpers.c     |  65 +-
+>  drivers/platform/x86/lenovo/wmi-helpers.h     |   5 +
+>  13 files changed, 2788 insertions(+), 69 deletions(-)
+>  create mode 100644 drivers/platform/x86/lenovo/tlmi-attr.c
+>  create mode 100644 drivers/platform/x86/lenovo/tlmi-auth.c
+>  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
+>  create mode 100644 drivers/platform/x86/lenovo/tlmi-config.c
+>  create mode 100644 drivers/platform/x86/lenovo/tlmi-function.c
+>  create mode 100644 drivers/platform/x86/lenovo/tlmi-platform.c
