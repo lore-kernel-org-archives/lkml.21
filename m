@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359553;
-	b=r5MB+OE2CmD/KOvTj38lgOzpQGE87i4PpPdIPFc4VR44fsOePhZ8L25hf+fs+HvyjWhQ
-	 8uPNVDXl9U0TbCozCwqIoiYYMc/FBjIWOUDpHOKCbJdw6zzwqkNRa2UDVPD4DJKqWimU1
-	 W+5l/L9k+mZvZWpsj+m6Sj1KAql4oJNQxTxkYWtCY18qXLPMtmEFF844DU13UcvLA56bw
-	 59uVLt9VKKXezwB0XzdWCKEXhdABiaiLbVqmsXRFDJWA+8zbIf5wu1In5etOALcKIcBQa
-	 g04CqXDJzk7CLaCiLIR0aKJ/miuQNfxaGxZes0pmkzvUKGcMSfI1CS4uF7QdBJ1Gf0g==
+	t=1796359554;
+	b=dznAQWAmEzDN/RySJZ7BSA4CY3l6d8rd3TJiHOFF/Mvtw5o6WyeltrM+e/90cbMcEYDa
+	 9VGrbAVqKEPPB0vtvRTgZ7+v8YUO3HPYeYjyAcN3B9gWIQaYLx2mHETIZszUaVlB11hgO
+	 kyzcnxkEgVUdIlIAZjtWDEgUN9qg2aA/UxB1V9Xn/Rtllr4XzEZBdzaADujCZmSp1FXXk
+	 nJgFPUv337k+CyOJTXt0VMv0gObDtPohtrCkXrWyJaRDgZIzzLBGVRMPUKzR1gjyCawxl
+	 Ha2PBtlWmnmIs4BWqxhr/1tTcVzOJQ6eoFw6r6NCEvHPl2lBbTphfozWKuqeBlCiIZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359554;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+lOT4cidYCZ2rdd2DWsa0RUlyEvu5TQ8ENj8e9qJquU=;
-	b=vDZ9Kg07lHheLQVOa/7cdm9aBbTXVP8I0N5R9vAqK380h/2ShaHSJBBJ/tDX8QUqTyM1
-	 WsFKQCQTkxWAiP4Ds0j+zAz9M+8KjoKcYyf2L5ZscLNrj4Oq2VIZ5JnoXXybztB4Wi1OF
-	 IEssbhqjx9HPMaUaqrXyubydfFnvFnflOQ3QFlWM0ulusFS4cBEoM3eVMihi1EjDlFEDC
-	 izhrCWzrd7wbHPbU/WCBIcUiHMl1LnQRI6LloM+OzLpyzjpABh+WI1aeLw5TrqCTJViDM
-	 l+wvSXWIkZlAHLvhw1sET4bQumZ0+ZvbaABaDwRsAekAq2wGz3DPE25NOocSumQPhHQ==
+	bh=+V5X5V5T3gTTiTLDkfy6kh+8w6HptDgzTnVxcxBkc4w=;
+	b=qOjXyYmS2jlB0ZsuRpAZbNirX1s3g1NnFrur5918Zvu15GwDxK5sZuDpKxMZxCIAAnil
+	 rarqTppU1zmA18ky0mhl6MWbSv29M6TQySeJjljb8beSahKnqsgshwKH1c5+3JwQKzdt+
+	 yP4+rm7ESkw0VH9inP2JpNql7xSUNSfMur6k67kJ9+kmpMYQMNwcTHYPDR9lArxLAdbfe
+	 9pfaYRW2RON01/RPyyhGZtIQmpHgH08qT3IfEb1BLg649h/5Fh7hXz2nZqQwF4apnA9Zx
+	 smDCdAaUr7fvLpUmtWwYnfUCMuEeaHp3fawkf3nOcYHIqL+c/NgRd9xTvyT4CKpGnTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8yLMxp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC3EV5s5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAB2606A322;
-	Fri,  4 Dec 2026 04:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C84606A682;
+	Fri,  4 Dec 2026 04:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm8yLMxp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92A881F000CE;
-	Fri,  4 Dec 2026 04:45:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC3EV5s5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A019B1F0092C;
+	Fri,  4 Dec 2026 04:45:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796359552;
-	bh=+lOT4cidYCZ2rdd2DWsa0RUlyEvu5TQ8ENj8e9qJquU=;
+	s=k20260515; t=1796359554;
+	bh=+V5X5V5T3gTTiTLDkfy6kh+8w6HptDgzTnVxcxBkc4w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Hm8yLMxp6YFAa7irSjiOoQSjuFLN9hajYy6+M5fEgrOL1AT0WG3sMnnq3NePIQ8l8
-	 x5xEltxFtdfl29u2wk3W+917DTZPCgZEBVd8jry1EN5GZDIXi7Rn7TrPVj44MsUJ5O
-	 1EadkP6LrYBfDhk0pvNBEOZP7OSFq7kbI3LDql3bq119Actz4sGvgHhxpKyO6mXe7Z
-	 kFTwIr4e3lDMnHnQcBIkvLaiLW5d2oOUgSqUVrbw701hrAMqrEih5Fi3EqaMcsVcvc
-	 6gGFtBGQLQ0FyD+1LBYrXEImrL9OucxbFJeMEPo/RULnIH+vnWoIEOnnE/U/o+5bz8
-	 7+NE5SqVJwp+w==
-Subject: Re: [PATCH net-next] net: mana: Clamp the recorded RX queue in
- mana_select_queue()
+	b=CC3EV5s5zK4GBv3KNAwwApS08lkxfYTZjNBAt87wt3Y6qksCpAaafJk89QV96zhqc
+	 jIOESxTLqr1tOP7S9QbNVIalx1lev6SwDmqo4WidRfHE/V9+/0LH4VO+TkOMwtH/D9
+	 UBazosEmextI8/6MaOPV55+7S11pFZmi2NDoPs88Ab2lRWTHwaBJ6/+xgN/4wFQ3oi
+	 rplwfq3zrUxOPDP/bhPlATsxz+UNYLEcpjTnwMklyqSWHDcIZzymhL7JTNM0PKJYRq
+	 juZtKBRcS0RxevqpGd1I4Jb/XkIuPYmjcFAp7MB+BppSRyjIf6KVRdwPMiOaZK9G4O
+	 dPRFhkdzCTijw==
+Subject:
+ Re: [PATCH net-next v2] selftests: net: add tests for the QRTR socket family
 From: netdev-bot+sashiko@kernel.org
-To: jmaxwell37@gmail.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com,
- longli@microsoft.com, gargaditya@linux.microsoft.com,
- hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 04:45:51 +0000
-Message-ID: <179635955108.3146.8320191705505135864@kernel.org>
-In-Reply-To: <20261201044330.3046262-1-jmaxwell37@gmail.com>
-References: <20261201044330.3046262-1-jmaxwell37@gmail.com>
+To: muralikrishna2444b@gmail.com
+Cc: mani@kernel.org, shuah@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 04:45:53 +0000
+Message-ID: <179635955318.3146.18317073987463541646@kernel.org>
+In-Reply-To: <20261201104515.45339-1-muralikrishna2444b@gmail.com>
+References: <20261201104515.45339-1-muralikrishna2444b@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 4 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,146 +76,265 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says mana_get_tx_queue() is already bounded
-  because it "returns an indirection table entry, which is always below…
-- [Low] The commit message's explanation of the trigger does not match
-  the current tree.
+- [Medium] The changelog says "Each rejection test malforms the frame in
+  exactly one way, so a failure names the check that regressed".
+- [Medium] The changelog says qrtr_sock covers "the CAP_NET_ADMIN
+  boundary documented above qrtr_port_assign()".
+- [Medium] tools/testing/selftests/net/qrtr/config sets
+  CONFIG_QRTR_TUN=m, but nothing ever loads the qrtr-tun module.
+- [Medium] Every frame the tun tests send claims src_node_id =
+  TEST_SRC_NODE (5).
+- [Low] data_to_normal_port (qrtr_endpoint.c:282-283) and
+  control_type_to_normal_port (qrtr_endpoint.c:307-308) turn any…
+- [Low] The comment above qrtr_bind_local() (qrtr_endpoint.c:86-87) says
+  it "Returns the fd, or -1 with errno set".
 
 --
 
-net: mana: Clamp the recorded RX queue in mana_select_queue()
+selftests: net: add tests for the QRTR socket family
 
-This commit wraps the recorded RX queue returned by mana_select_queue()
-into the range of real_num_tx_queues with a modulo. Forwarded skbs that
-carry a queue index from a device with more queues then no longer trigger
-the netdev_cap_txqueue() warning. It also reads real_num_tx_queues once
-with READ_ONCE().
+This adds two kselftests for net/qrtr. qrtr_sock checks the AF_QIPCRTR
+bind(), port assignment and local delivery rules. qrtr_endpoint writes
+crafted frames to /dev/qrtr-tun to exercise the validation in
+qrtr_endpoint_post(), and the new directory is added to the default
+selftests TARGETS.
 
-> This is easy to hit on Azure when container traffic is forwarded out of
-> a MANA VF: veth sizes its queues with num_possible_cpus(), while mana
-> sizes them with num_online_cpus().  On a guest with more possible than
-> online CPUs the veth devices end up with more queues than the VF, and
-> the index chosen on the veth survives into the VF transmit path.
+> diff --git a/tools/testing/selftests/net/qrtr/config b/tools/testing/selftests/net/qrtr/config
+> new file mode 100644
+> index 0000000000000..0bdb8a4c52116
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/qrtr/config
+> @@ -0,0 +1,2 @@
+> +CONFIG_QRTR=m
+> +CONFIG_QRTR_TUN=m
 
-[Severity: Low]
-Does this description of the trigger match the current tree?
+[Severity: Medium]
+When the kernel is built from this fragment, does anything load the
+qrtr-tun module?
 
-In veth_init_queues(), the real TX queue count defaults to 1 unless
-IFLA_NUM_TX_QUEUES is given:
+net/qrtr/tun.c registers qrtr_tun_miscdev with MISC_DYNAMIC_MINOR and has
+no MODULE_ALIAS. So /dev/qrtr-tun only appears after an explicit
+modprobe, and opening the path can't trigger a module load.
 
-drivers/net/veth.c:veth_init_queues() {
-    ...
-	if (!tb[IFLA_NUM_TX_QUEUES] && dev->num_tx_queues > 1) {
-		err = netif_set_real_num_tx_queues(dev, 1);
-    ...
-}
+FIXTURE_SETUP(tun) in qrtr_endpoint.c turns the resulting ENOENT into a
+skip:
 
-num_possible_cpus() only sets num_tx_queues, which is the maximum. With
-one real TX queue, queue_mapping stays at 0. veth never calls
-skb_record_rx_queue(), so skb_rx_queue_recorded() is false and
-mana_select_queue() takes the mana_get_tx_queue() path. A default container
-veth would not seem to hit this.
+		if (errno == ENOENT)
+			SKIP(return,
+			     "no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n");
 
-On the mana side, mana_probe_port() sets:
+The patch doesn't add a TEST_PROGS wrapper that runs modprobe either.
 
-	apc->num_queues = min(gc->max_num_queues_vport, MANA_DEF_NUM_QUEUES);
+In CI runs that use this config, wouldn't all 13 qrtr_endpoint tests skip?
+The core qrtr module autoloads through MODULE_ALIAS_NETPROTO(PF_QIPCRTR),
+so qrtr_sock is not affected. The 13/13 result in the changelog was
+obtained with CONFIG_QRTR_TUN=y.
 
-MANA_DEF_NUM_QUEUES is 16, and num_online_cpus() only caps the maximum.
-A port with default settings would not show the quoted "real number of TX
-queues is 32" either.
-
-The real trigger looks wider than described. Any forwarded skb whose
-queue_mapping - 1 is at or above the MANA port's real_num_tx_queues hits
-it, whatever the possible and online CPU counts are. Examples are traffic
-from a multi-queue ingress NIC, or from a veth created with numtxqueues or
-resized with ethtool -L. The code change covers all of these cases.
-
-Could the commit message be updated to describe the actual trigger
-conditions?
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3e1a8..eafba38488e8c 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -684,18 +684,26 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
->  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
->  			     struct net_device *sb_dev)
->  {
-> +	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
->  	int txq;
+> diff --git a/tools/testing/selftests/net/qrtr/qrtr_endpoint.c b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
+> new file mode 100644
+> index 0000000000000..c38bc69cb4ce9
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
+> @@ -0,0 +1,350 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Tests for QRTR frame validation in qrtr_endpoint_post().
 
 [ ... ]
 
-> -	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
-> -		if (skb_rx_queue_recorded(skb))
-> +	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
-> +		if (skb_rx_queue_recorded(skb)) {
-> +			/* The queue was recorded by another device, which may
-> +			 * have many more queues than this port, so wrap it
-> +			 * into range like skb_tx_hash() does.
-> +			 */
->  			txq = skb_get_rx_queue(skb);
-> -		else
-> +			if (unlikely(txq >= num_txq))
-> +				txq %= num_txq;
-> +		} else {
->  			txq = mana_get_tx_queue(ndev, skb, txq);
-> +		}
->  	}
->  
->  	return txq;
+> + * The frames below are deliberately malformed in one way each, so a failure
+> + * names the specific check that regressed.
 
 [Severity: Medium]
-Can mana_get_tx_queue() return an index at or above num_txq here?
+The changelog says "Each rejection test malforms the frame in exactly one
+way, so a failure names the check that regressed", and this comment says
+the same. Is that true for every rejection test?
 
-The commit message says:
+Every check in qrtr_endpoint_post() returns -EINVAL, and the last one is:
 
-    mana_get_tx_queue() returns an indirection table entry, which is
-    always below apc->num_queues.
+net/qrtr/af_qrtr.c:qrtr_endpoint_post() {
+    ...
+	if (!size || size > len || len != ALIGN(size, 4) + hdrlen)
+		goto err;
+    ...
+}
 
-That does not seem to hold while the channel count is shrinking. Take an
-ethtool -L that reduces the queues from 32 to 16:
+The v1 header is 32 bytes, the v2 header is 16 bytes and struct
+qrtr_ctrl_pkt is 20 bytes. With those sizes, several of the frames below
+fail more than one check:
 
-mana_set_channels()
-  apc->num_queues = new_count;
-  mana_attach()
-    mana_alloc_queues()
-      netif_set_real_num_tx_queues(ndev, apc->num_queues);  /* now 16 */
-      ...
-      mana_add_rx_queues() / netif_set_real_num_rx_queues()
-      ...
-      mana_rss_table_init(apc);  /* indir_table rewritten for 16 */
+- unaligned_length writes 51 bytes. That also fails
+  51 != ALIGN(20, 4) + 32.
 
-mana_detach() only calls netif_tx_disable() and netif_device_detach(). So
-__dev_queue_xmit()->netdev_core_pick_tx()->mana_select_queue() can still
-run on other CPUs inside this window. Take a skb with no recorded RX queue
-and no usable socket mapping. mana_get_tx_queue() would read the old
-table:
+- zero_size has size 0 and len 52. That also fails 52 != 0 + 32.
 
-	txq = apc->indir_table[hash & (apc->indir_table_sz - 1)];
+- size_exceeds_frame has size 116. That also fails 52 != 116 + 32. The
+  one case that only size > len catches is an ALIGN() wrap on a 32-bit
+  size_t (for example size 0xfffffffd), and no test covers it.
 
-This can return 16..31, and mana_select_queue() returns it without a check.
-netdev_cap_txqueue() would then print the same "selects TX queue N, but
-real number of TX queues is M" warning and move the packet to queue 0. The
-value is also cached with sk_tx_queue_set(). That cache does recover,
-because the txq >= num_txq check recomputes it later.
+- truncated_v2_header sends an all-zero header, so size is 0 and !size
+  rejects it too.
 
-mana_alloc_queues() can also fail between netif_set_real_num_tx_queues()
-and mana_rss_table_init(). In that case real_num_tx_queues is not rolled
-back, but mana_set_channels() restores apc->num_queues:
+- truncated_v1_header prefixes of 24 and 28 bytes carry size 20, so they
+  also fail the length equality check. If the header length check were
+  removed, the shorter prefixes would read size from beyond the bytes
+  written. They would still be rejected by the same check.
 
-	apc->num_queues = new_count;
-	err = mana_attach(ndev);
-	if (err) {
-		apc->num_queues = old_count;
+Suppose the len & 3, !size, size > len or per-version header length check
+were deleted. Wouldn't the matching test still pass? The mutation test in
+the changelog only removed the control-type check.
 
-indir_table can then keep entries above real_num_tx_queues until the next
-successful attach.
+Could these frames be built so that only the named check fails? If not,
+could the comment and the changelog be reworded?
 
-The patch reads real_num_tx_queues once to cope with concurrent queue
-count changes. Would it make sense to bound the final txq against num_txq
-on every path? Another option is to rewrite indir_table before
-real_num_tx_queues is lowered.
+[ ... ]
+
+> +/* A node id for the test endpoint, distinct from the local node (1). */
+> +#define TEST_SRC_NODE		5
+
+[Severity: Medium]
+On Qualcomm hardware, node 5 can already belong to a real remote
+processor, often the ADSP. What happens then?
+
+This patch puts net/qrtr in the default TARGETS, and arm64 defconfig
+builds CONFIG_QRTR_TUN=m, so CI may run the suite on such boards.
+
+Every frame here claims src_node_id 5. That includes the HELLO frames
+that valid_hello, legacy_control_port and valid_v2_hello expect to be
+accepted. When one of them is accepted, the path is:
+
+qrtr_endpoint_post()
+    qrtr_node_assign(node, 5)
+        radix_tree_insert() fails with -EEXIST, which is ignored
+        node->nid is still set to 5
+    HELLO is delivered to the name service control port
+
+net/qrtr/ns.c:ctrl_cmd_hello()
+    announce_servers(sq)            sq->sq_node == 5
+        qrtr_sendmsg()
+            qrtr_node_lookup(5)     returns the real remote node
+
+Would the test then send unsolicited NEW_SERVER announcements over the
+real transport to a live remote processor?
+
+On close, qrtr_endpoint_unregister() only walks radix slots where
+*slot == node. The tun node doesn't own that slot, so no BYE is sent for
+it.
+
+Neither the comment nor the changelog mentions this. The changelog only
+says the suite is "harmless on non-Qualcomm configurations". Can the test
+choose a source node that can't collide with a registered remote node?
+
+[ ... ]
+
+> +/*
+> + * Bind a fresh socket to a given port on the local node. Returns the fd, or
+> + * -1 with errno set. bind() insists the address name the socket's own node,
+> + * so that is read back from the socket rather than assumed.
+> + */
+> +static int qrtr_bind_local(int *fdp, uint32_t port)
+> +{
+
+[ ... ]
+
+> +	*fdp = fd;
+> +	return 0;
+> +}
+
+[Severity: Low]
+This isn't a bug, but the comment says qrtr_bind_local() "Returns the
+fd", while the function returns 0 on success and passes the fd back
+through *fdp. Both current callers use the 0/-1 convention, which matches
+the code.
+
+[ ... ]
+
+> +TEST_F(tun, data_to_normal_port)
+> +{
+> +	struct v1_frame f;
+> +	int peer;
+> +
+> +	if (qrtr_bind_local(&peer, TEST_NORMAL_PORT))
+> +		SKIP(return, "cannot bind AF_QIPCRTR port (CONFIG_QRTR=n?)");
+
+[Severity: Low]
+Can CONFIG_QRTR=n be the cause at this point?
+
+This body only runs after FIXTURE_SETUP(tun) has opened /dev/qrtr-tun.
+QRTR_TUN sits inside "if QRTR" in net/qrtr/Kconfig.
+
+More likely causes are:
+
+- EADDRINUSE on the fixed port 0x4321.
+- EAFNOSUPPORT from qrtr_create() in a non-init netns. The char device
+  isn't netns-scoped.
+- A regression in qrtr_bind().
+
+In each case this positive control becomes a skip with the wrong reason.
+The control_type_to_normal_port comment relies on this test running: "so
+the EINVAL that test expects can only come from the control-type check".
+
+control_type_to_normal_port uses the same skip. FIXTURE_SETUP(qrtr) in
+qrtr_sock.c also reports EAFNOSUPPORT from a non-init netns as
+"CONFIG_QRTR=n?".
+
+Should a bind failure here fail the test, or at least report the errno?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/qrtr/qrtr_sock.c b/tools/testing/selftests/net/qrtr/qrtr_sock.c
+> new file mode 100644
+> index 0000000000000..592e4e429b975
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/qrtr/qrtr_sock.c
+> @@ -0,0 +1,298 @@
+
+[ ... ]
+
+> +/*
+> + * A port below the ephemeral range requires CAP_NET_ADMIN. As a normal user
+> + * this must fail with EACCES; as root it must succeed. Both directions are
+> + * checked so the test says something either way.
+> + */
+> +TEST_F(qrtr, bind_privileged_port)
+> +{
+> +	int ret = qrtr_bind_port(self->fd, self->node, 0x100);
+> +
+> +	if (geteuid() == 0) {
+> +		EXPECT_EQ(0, ret);
+> +	} else {
+> +		EXPECT_EQ(-1, ret);
+> +		EXPECT_EQ(EACCES, errno);
+> +	}
+> +}
+
+[Severity: Medium]
+The changelog says qrtr_sock covers "the CAP_NET_ADMIN boundary
+documented above qrtr_port_assign()". This test branches on geteuid()
+instead. The kernel checks the capability:
+
+net/qrtr/af_qrtr.c:qrtr_port_assign() {
+    ...
+	} else if (*port < QRTR_MIN_EPH_SOCKET && !capable(CAP_NET_ADMIN)) {
+		rc = -EACCES;
+    ...
+}
+
+Won't this report a failure whenever euid and capability disagree?
+
+Root without CAP_NET_ADMIN in the init user namespace gets -EACCES, but
+the test expects 0. Examples are a container sharing the host network
+namespace with default capabilities, unshare -U with a root mapping, or
+capsh --drop=cap_net_admin.
+
+A non-root process that holds CAP_NET_ADMIN gets 0, but the test expects
+EACCES.
+
+QRTR sockets only work in init_net, but all of these setups can still be
+in init_net.
+
+Would checking the effective CAP_NET_ADMIN capability match the kernel
+behaviour better?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201044330.3046262-1-jmaxwell37%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201104515.45339-1-muralikrishna2444b%40gmail.com
