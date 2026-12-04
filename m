@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380631;
-	b=bGgiCLKa28GtCmarbG+z7/RhrcZY0dyTUOiFBixLPZtKJ1rWwRYIv7Hu/+2Ojicqrt4/
-	 kJfzP8FTZ+B2UkIO/xnNKVizhh5Ne3uD8nN1osfHQEvVyv+TAT0iKAWe1ofzELbkObIlj
-	 1NPpateuC/BcSRtnSt1ncYYMADLHcNZAd25sFEQvzNCzBuN1Cjxji2SrTQW3FEp/VGn9f
-	 gnHQ1iFI+MgvtH2FGnU0q73t8T+Fpz2CEUk9ybblGiYBs8K6n5uJkvdrWe/LxmTvEFVgI
-	 SaBssrqIgme7Lr4Q2zp8L0aInOGL3mNFouIewZM+9wcpo0dg13VOutjFGFlx1ce73AA==
+	t=1796380681;
+	b=JbOB+/9vnrvY/jxysK9X+JPp+HhIFhISRaSNA6PDdZ/sYWX4eQisEHOP99XgowzXdrEL
+	 gCu452eQiE8b+LrQE3QUcPQJocoyClthLg3ej8tOo6tF73lb7RJtGHrjrTDttdODfYlF1
+	 aw+7We+DTXTCDYuBE2RRsgwt7CcDNnkUNWdRg4UosN1/p//cmvuUeMLbQgTdv2bL7ioGm
+	 0EVuWhBl+8re5+R+dYB8VBK0bJ3qlFG2cYqRxad1KEhZri9iGtXrK/Ig5OA2u8rR1iIuo
+	 txjfXjZ56tTGNsapCREpPW2/wanXuooA2zkRgTAENeIS2ibH5dF6n+dbJiBpVG8NLJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380631;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=psp/xiEY6XhyoRvnofX9lVJASdz+oF1twlJn8ceYgS0=;
-	b=x048jyyOONXGUOUvqsDCMIiWxV4iNRt9FU+kPIhju7vFkpArSpUilpYS47AzTTmnRhFW
-	 DD6wXQQhAa4RmTynbH8YkCPWzMzEOvCsVdXvoAyqRE821XC8WFnjsujljzMO3b0z9mHEU
-	 r3HJDN0L/BMdWiXiRw5F5mzfYXAgOk3vYk6eFsR3Ev2EJaD8q+0UnuTgFOMpRlZEjr3Z+
-	 F/wea5Z03lTM5MxE8aKVD+nWiPTaNp1lIxvWhh4g/7cNtFxa4+W+61xaMlsfPHi4rzEfQ
-	 eBVOR9mS9zqhjGXhDD/CftICnCQXasl5r/2DzmMgHsHVP9SJpOk020HCBKVNM71b+3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
+	b=uFN1ptvqnrzKzenDwIuJrse3FQvdubQWQ9pzfLvJfbMu2+f/jkbF58ybgQLcCAPvWxYC
+	 84Sr/hQ9b9uBTOO+g+7JCMxpYlyifja1fvmenSPDtXNV1eJRUlnJd1JmEzT1uxMjlizC/
+	 p4iNKjd5bzqocpLkHXZa+6my9vtbkq6WUnDGB891G9yNKkuAc8U+ydLyWGkfId+wnhEcY
+	 TK7L3efJdA0hNFlYuLy4TnFATx+W+ejIC2i2krl4z07+DiHJl8EzPdHYRueeCSOPA8+AW
+	 PmJIuAI1Q60Gb69fiILKPcYHJaNWc/Na2YCULTlBHBeNFzpGcmX4WevuuiaModty8lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DYrJ2+6C;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Povkbtur;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXBvuosI;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1A4606A33B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1A4606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DC8606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DC8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DYrJ2+6C;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Povkbtur
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 46C6EEC008E
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:37:10 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 05:37:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796380617;
-	 x=1796467017; bh=psp/xiEY6XhyoRvnofX9lVJASdz+oF1twlJn8ceYgS0=; b=
-	DYrJ2+6Cj3izcUwpK+7TyRQlQBC2wPl28sArRHx1nAGNzd4MLCVjGCCtebLnIYRA
-	ge0fIB1uDzQQljMXPipiSFxg1+O4IffT22iryZZUKLIZSvalATrFQmbxhVqI+NPS
-	uanY1pedzVxihVPlea9JJolVY+RAjERNnNlbkmsTMuuAPO7Y/AiSjDMJKWi/XwP7
-	QaaM28ApwZmJBDaDjWO2JrBnwWvLK8Q3sJVipYh7KckbaAyCjya8/5Wx0ZaPoRA5
-	XbPnc+5RMzEE41h15vd045neR5V7480r8FVw/G/ZFC/oSIlnvAGzAxLIHA0RrqLc
-	cGl0WGo2kEJyIuc7xAdgAA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796380617; x=1796467017; bh=p
-	sp/xiEY6XhyoRvnofX9lVJASdz+oF1twlJn8ceYgS0=; b=Povkbtur5FX0C28Jl
-	L/Xx399Z8Vfgxx8FQRaR9ORFeKCi9ri49LBRdl0Q4rRjFignJ2ZgI3NmGtT9y1e/
-	MPlUVK8FO1MMzkm8a5oiQo/WkNQFsr5i+buISu9f7NHcL+hRRbzf7IpRWonv6NFQ
-	Vr96r0MLIRdyV0IKViflEd7xmDPMxF/5a5egUrrA2Q3BSA0x0QGxeT8zSv5YAFjj
-	6DroFnl3H74zSMOz+hh3C+0hBPA9H5sLUinTw505htZrvUyw4RB0AoGhhPnihqtl
-	rUabPVWm0r5nNb5c8T4pVPpIj4dS+F9/OmtpjHxCj5rOqa57cYqHdO718U0lviiO
-	AISbQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796380617; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:IHqU7atFY1DPgHSbPZjWmEJQuROBSO226sHXsobXBntEiuM
-	P2mdktLYznz4DQt7tdN3kzya/PUE0659DSKce9aYVrg0S8iGV6LuOeQ3Zx1bUR6G
-	EnUNISXVUoVLaeMNg1VE01606TqL6hALaa0jJRTAr+Y7dl+suTgU1DVS9IfQ1SKE
-	mZCIYDtBeaZTHvQOw/nm5JTZT30gLG7X5Xe0CGgXG7m9V71Se6ekzsmcu2fbhmoA
-	9b19kA4k8DCNS6QgleLfHeBylMRKPpmtPwnZNwAHkIw8YHi8NhFPNU9EjYd2oHQO
-	Pgosw5ppbkBgtz1IR9hWJqMj1eMoeyZdy8ablWg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Tz7m5jnjOTFKPHqbjBjXWQRWFTDwVn7URQ/XGMAXyJc=:jAFN2qOLFKrXpx4sZXGQ67XN8d6Zw/ilbi+/oQctrtM=;
-X-ME-Sender: <xms:wZcSa_zk-prD7WE1rNBE5y0_Yizv_m0Uj9sidBHYDpHhq2yMBI2osw>
-    <xme:wZcSayG7bOI_rYuIVEmHf4Q6SPq53jO3BoTVxCB-LH0WrZ8SPPeJt5kD8YvsLheD4
-    G2JcChHi3ZmaKjPuTWsUPeUWNxeOXZXgua-MQgh723sFVQvRQOGUW5f>
-X-ME-Proxy-Cause: dmFkZTFfQ3aEa5TPnU5bxjeciLiql91K0MxxK1ft9cKgkt6EPHw2EU1BFgAEgUOhmTfGoZ
-    VDBwxekmL5+pcHvaZlSKx6hTlx7mWDZyACOAe7MqaloWeBLqbkGWKubUkU7zu5vH6riKtw
-    7LaWEt18+47khHnxo3H9UVYcILi+3iGbmnLauvlLp0A7IyedBroY8+PgB7xp228GMRuWat
-    lNPUF8KI51hQ6hBIbR7HVemsGs6qQtUJ0TvOcY2bfDzy+9cGkA8GWGdm3cHqhkhi/XoUoo
-    OdX6Qfacpv1ICA9UD2Wb5A1F3vP5NjrF4IXZBs0q+JZHTjoripwZG3DETLiE9KXdSdd6AF
-    7pl7Mk8L8Cw3w9x1H4ZN7yEelP18d9IV2oWx6RO/BoyxO3JyxTv6NLItDZ1wDJnEuQTvhb
-    do4PX1XJtd1Mt0vbVKD3I8M5iYLzx7mFCgCapX611RtRi79vNdSjWsJRpkytpW0iiRKQpd
-    sPrfYdb9/kkyXkjl+HC/7ObROi3P/NkdHdiKNbvWMv2fQTVu2zBQTn8Hq0zZYpHYloRp0e
-    1nYTWdqWIG5LPmy5sabMZOss6d91EsYp4/SuFRSuv5fcR/ZWM+VLc5aCNKVoSALqlXMudw
-    i2wRDU2nH4sQq4Zsg9/XB1yGUzKPm8e7wkymwl9+1n8CefuG6rBTQNyu1s/Q
-X-ME-Proxy: <xmx:xZcSa_LEUGz8D6cf3VRVOco67McnxAs24MpikSK89DSxaw-8FtwgNQ>
-    <xmx:xZcSa1_yLaZ09dmOJklQNhuO0vn74tuMG549PkhXJ9NCpKzf70tKhw>
-    <xmx:xZcSa6eVWBzXp-Jdu1k8-dAPxB5HRMGrKB1wCGVsfgufCVfIM14mCA>
-    <xmx:xZcSa77x5J0e1JKhOH9Ra7gB4wRMJkQ-cF2nYEdXSq7ATdv9HkqvBA>
-    <xmx:yZcSa5CxXxUhZwuBHhqLkFXtvkrbxuIap7KpMt08R5Z-RRJeNyFfEWSl>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 711F632A009E; Fri,  4 Dec 2026 05:36:49 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iXBvuosI
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so14108185e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796380680; x=1796985480; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
+        b=iXBvuosId6oSDwBWhrnnul58N3IFVe8RrwFE7DZHJB90jAwgJfe0WeBjLgt1vqNVWd
+         vJofvJa3exxgXU8ISm1CzJuuSxhXOvVCtqpeOEYER5ak2FMAUUlJkb/IeBsU5fdtwE7y
+         m97I6rtylWhfmdbK8ATj4NAW6/5CTSp1pfnwykrVBwscFekWMhQPcHtabyVQizLmQPRw
+         zHMDgxMXf1GLowdUCp95oGo0TputKdFr99O7+Kz+UzjLuFnZfPYGF2tVfRyTWwFjanXt
+         nH/qeqyn58fxZFFBYBt+Tn4oLkWXJtyqO7q5PpBL25DCvj6swXbZVHnNK4imS9dAuisE
+         vSjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380680; x=1796985480;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TYpzny5O/2Wg+6RlItAdRD4jM2Y8tH3y8Y7nT+v519Q=;
+        b=G1afyRc4BSPsn0EQv87GRoMBDOetk7/vSFZzY/6Su6O15dWPyUJZWWVOglJgcWj26d
+         j0hNZOlQnDAGaauB5Qoqi+8o/4ADWu4r9LNljVh9rdPvgO6FDEjcZqgBjclVjsrjaMkQ
+         Zeiare8MdHfJAXTKDWVtf40Ttv53MRcLQBBP3ko0TniFR5K7jQSrJWZbb+j5+G1Fgwjx
+         CL2fP5/i3F3cwzH6F/2QSAf2IjKrq4u/qJSvV1KMSFU8y8/97erTXQkI+yrGacjj5GdF
+         hvW2Ho9xCtXVf5UaN/FcwIIZyPNvoqTmti5mzcEVXfzbJUIHeqPT+OQ6pd6/7ikvVoKe
+         Tljw==
+X-Forwarded-Encrypted: i=1; AL+hErGJTkSPq7NXpu5tSEJyV4NNlAUcqOnodef2XBSrp9xNsrjE9+lusU7DnvnYYIPbuMWIP1UPAfquPICulqw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z90szU6onMpd8osrAEERC4w0UitfbGnbNKOhPt5Cxta0kpvbmaA
+	NfQbJVhjp9uMFUe/WiavM5F7sTKH1vzUtUJ9sVYBhj+VTiNog/26OIAv
+X-Gm-Gg: AZFdTZdn7QLkbS8yIHAIZEC4Jjp+KHIgXlce6rfM97C1CGrTCTKdPewURRdhBGPySIa
+	VrVwlnONqRe47cNxTXuCeO+t6/nPCs9PhzojTp3xejK0csRfNtynSoCMlFFOkdtE7YdU4muPjls
+	S0Fd5+sEL1hmjTUGhO+2o9E1kDBU8WfOoZloKseLDfAhToqhSPZPk8KXQelXy5H7ssaJNflVvlo
+	lq7aoFLEpWbEGiiYaV7576M4RPbuM7RQyjSacJDkEGRr1MaceKBAY5XWdbZoLb3aF2BelmK4xio
+	aoedg98VhbJx1Fi7Opau9GkewNrrtDeEMChsRcsYgBKeM7opUjK8MkHsTIB8a0FDH2QkNlpcz9+
+	HmNI3eiyqv0cbAIQ9MwOaWAIgS2w+bDqo6ORhN9kNYJTLD7QUswplyl88+dTC2PA26x+S7YiAG3
+	SyChXI/0yn/uXREwW5qDx7cHSpv26GsFe0hpQZR+GoM3bgFgGj3TIIE426YYF02kwyx6C/z7vyx
+	H8H1G/VDxHK1ku1dCHPi4f1spd3RfEI5TjWhMq4dD+WpKUdjXrVD8/yFnbEeLzG/fIqtWKVuNC8
+	B9kJiNTrUnBrALLMtwtbCnBCE6etreWrymB7qNSMcQmsS6uV3I1P9PeQZJ2ItlG0ZWOQoDODru1
+	ghA==
+X-Received: by 2002:a05:600c:3f10:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bbeb60246fmr32423415e9.0.1796380679893;
+        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435d9e6sm4267071f8f.48.2026.12.04.02.37.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:37:59 -0800 (PST)
+Message-ID: <18d128f6-de1a-49da-8545-f8c8ee6d5818@gmail.com>
+Date: Fri, 4 Dec 2026 11:37:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,67 +93,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AU7bKarcy32Z
-Date: Fri, 04 Dec 2026 11:35:28 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Dave Hansen" <dave.hansen@intel.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Daniel Golle" <daniel@makrotopia.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
- "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
- "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org,
- "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>,
- "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Message-Id: <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
-In-Reply-To: <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
- <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
- <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/35] mm/hugetlb: always mark new page cache folios
+ migratable
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-7-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026, at 16:17, Dave Hansen wrote:
-> On 12/3/26 07:06, Krzysztof Kozlowski wrote:
->>> I honestly don't have a strong feeling about it either way. Grepping
->>> shows only one other existing .dts file in arch/x86 and it's from 2010,
->>> so ancient history:
->>>
->>> 	arch/x86/platform/ce4100/falconfalls.dts
->>
->> Thanks for pointing this - it should be moved to the same place, e.g.
->> arch/x86/boot/dts... or this code here should be moved to
->> arch/x86/platform/. The first option is however more common across
->> entire kernel.
->
-> Are we asking Daniel to move it, and then basically follow the pattern
-> that X86_INTEL_CE uses?
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
+> hugetlb_migratable for a new folio once they installed the PTE.
+> 
+> If they back out after adding the new folio to the page cache, for
+> example because the PTE changed or is no longer empty, the folio will
+> stay in the page cache without the migratable flag set.
+> 
+> Later faults will find it as an existing folio and never reset the flag.
+> Such a folio can never be isolated for migration, which breaks memory
+> offlining, alloc_contig_range(), longterm pinning and memory failure
+> handling.
+> 
+> Worse, if the folio is not longterm pinnable, because it resides in
+> ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
+> forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
+> be fixed independently.
+> 
+> Let's fix it by setting hugetlb folios migratable whenever (1) a new
+> anon folio gets mapped; or (2) a new folio was added to the page cache,
+> like hugetlbfs_fallocate() already does.
+> 
+> This has low urgency.
+> 
+> Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-We could also consider removing Sodaville/CE4100 altogether.
-I looked at the platform a while ago while doing some patches for its
-serial port and noticed that it was never actively maintained after
-the initial merge and support for Groveland/CE4200 follow-up
-never got merged. The later Evansport/CE5300 is a PC-style platform
-rather than using fdt.
+LGTM:
 
-The only references I can find to Sodaville in products are for
-the 2011 Google TV, which predates the upstream fdt port, so it
-appears that neither Google/Sony/Logitech nor the aftermarket
-hacks ever used what we have upstream.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-    Arnd
+-- 
+cheers,
+jose a. p-a
