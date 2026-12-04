@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373314;
-	b=gxzw+ar+vmiT9r8EQOBlsQtHHdoBb9A9AmBKE4krnO13Zf6u68b52JT94t2DMZqX1YFd
-	 nvhV4zDf39n+ExOpg/OUCqerOW0y4ZWWnvS26KYTnDemXaDxPyZ4uGTXcIgshPF6DT83Q
-	 Wqt6D2ExTzgq+Ht6t5QopmBtn557ckht8PdYYxlJVZEEHNH4c/aRc0rQf6encIv6TFQND
-	 p92LMwAE3VSNPopm8arSPEfaVwNVHtD5kXCQDzDW/Fq9rpPr2t26km+I74+VKxByzJ1JM
-	 8q3NJH372wJ7T/xuZzobZGpPf/fWO7GHcgRXQUm98gFXgMn3l1cdS1sFuOPBf46tQuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373314;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=qPODA/6+WPxylJOyjjblZZF9RWYepyxd6DEXSYuRpaQ=;
-	b=Lgw2id43cxROTjTHla7O96kfZ4jUxZQ2vTMcT/hGUhxuE0oa0cQqCN8IC/YCZWz9GMGW
-	 t+ij5SztlhN92+2NFDss+iybdVumdNbfyoHhT0E08Wm36aez2QbLBK7KO6DTBV4Yydd7K
-	 CPQ7ieSX6eVV9BMIRWsc9hbttXpI8rSWrCHU4mlMEK7/J5UB4zy66vOPB0EJBgFLuIKXb
-	 d2lCihLmZcIfQTY+JeCw5ukLO2YHBEErHrtShZ6A+AY76q9QNUWa1WWCOnosTC6Scn35E
-	 LXIdvkhj3Agw9txhqs6m3Iz6gUegAf8+X3rEuCbPMP2lvREObYqjmIPQ3NNJKsFXCBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Grj5Bbo2;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796373345;
+	b=pFhXhwyFhq7hEPxD5JPTPTHjYYCPybuFAKZokFH1LE2hKeUOV/VBjbSgv/W0zII7D7ZU
+	 dv0gFeTx8QLUkcP3nwheraFm9dD2ITZWYxGtFZnODb1xlzU0L0DtKybKhn01CqHjxTbFf
+	 k1NiWLLCcmhMcJ0LiC5jk78EfOxEZD3bxrEooV7pv8WJ3ujn3QrWLqJnQBDnqSbqsdGCW
+	 Rk421/GGuE91W6SctBk2CLMsAs4cJ13SjtyitijHKJrunGCV24Og5Q/002EkOet+rnaBn
+	 7/FTc60fandjegtrka6TwR6aPwDTJQwhK+smNu5rlu5zrsVZOJWEJA8wc7qbDyTFbhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373345;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OC8i8uNprBQPle4qYqwjKVHfV/65+uFjshRFC9uszjo=;
+	b=zg3RqF88sEvhxqVI6+hmRWwqiXVjfTudeHbUkEkb1rtTRm5Fzbya8HZY5s/6ZhgPZEn4
+	 zDs8CfVXRyZ8jF8rjo0SxT1Jd3ya8Wx0aXBG/cJGBYoKuqtCCUdeHT6VIBgcw1gE5jTqn
+	 9Lkmh9ZowIGNU+04razJgLCYv9gBdkdwbMhLu2CORPpyB8jMr8UA0cv602ab0u5qaXuSh
+	 /eBi52+YJxEHPCPbADI/ZN6t5x9qPvw5uTaB+a9VBuqFFLeOyitO5OmGd2euHglO5xeBX
+	 3+pKV0RAsnH+eGUdZMjDrZYIRmr/jS5r+2qk/OlsFekw0FwVOISVtRh0IV5B1BZqbuQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ew5SbFN+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3931B606A334;
+	Fri,  4 Dec 2026 08:35:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ew5SbFN+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796373344;
+	b=2quBSkPBqgz7nYGhfT8WbV4AEjRVCr+sv3cb1KFAE71Lh9mFr9p6ui4ijsTnXCyGw1dB
+	 pmaB6+EtM9uvXSAEQSYhkaKRDLF3KhCg8MEvSYhJ+aVe514Ab2C388JNWfze4TIin+Q0O
+	 vlCkrX3vvZaCbGxbqpWgEDkgHbuUtKHLDg0KtY8Xk+x30FhroTdKy8xrVBXlOF+qYulES
+	 AZukwMUsIuZ/0NaPqAQtN9ubZnOufa/JJc3ZVJGMy2H5c1VismGfL6REt+sobl8aq7vtR
+	 o9oSrwCptvcI88AACAoTxUp54RliSKypVsJatcyozWg0Rm33S2XGztM+4jBbCQdC/QQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796373344;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OC8i8uNprBQPle4qYqwjKVHfV/65+uFjshRFC9uszjo=;
+	b=w+vFTiL5t3fB53fC5F2bD3sT/ssdv7ZV6l3oT4hgUOy63jmINceQ+a4x7XXxzEuHn3Ja
+	 RbdDhqS1c0GDP8cTlCYbyB/kX7C1kHwegjMF70D4o68m5qZJMoEXmw+g7QM3fFWySGTCN
+	 6zEMzgI8wLTruwOOyAtDciPgBHcGaJwDXsFMv7gacrU3ZJdgS9dMhMocauRwdDhO1+6Jg
+	 d9cZ/bBTeaIkLa0B4fEdL6wjKeGcB9UYdBXZQ8GF3TLlLUV6y9Ie4rRMXNPfUGcpllojU
+	 9DB1x9eEAZPGMfsUtTg61Kmq1uJF07MVYuKE0bhSiGE1Rv3/1u0WAnQLP5gSXix575w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D674606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D674606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Grj5Bbo2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796373314; x=1827909314;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=V9Puyy5J7feRPJU0KQpfpRMDF9TksppI8cBcyRTHckc=;
-  b=Grj5Bbo2Bvgt3h1Thc4S4YrxjqR8UHK9rmOnGQYX+pCrWryn1u2ftxrn
-   wRYwa52sittwpCAiwIMhW6bvABmCTO/p0fMXbwi9jd0LNlwAvH6Fr7J3x
-   JPXV9xR5x1IQz1nX59e2AkWSXHlMytbVMfl3sVycPtjZ7i5vpiGb3wclp
-   6Gkr8I99K4iA2kfAUKKeJCqI8w+3uLwZ2KlNdVTl12RS8Vf2zRxcEwO2G
-   W6zpT+39W06hs8brB3dcK+hzz27syt43ENXiNpHn7OCyGDW2WTKN8j/fn
-   IUyxwMlbqcj+H3q7S1M1ZulaFn9Tx7gQqekdHoJOgtafbL8fn5j5k0/E0
-   w==;
-X-CSE-ConnectionGUID: nimRo+n3SzyrKok2i3AEBg==
-X-CSE-MsgGUID: QLhx/D5YRm+5K9NIPOxoJA==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="66461662"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:35:13 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 4 Dec 2026 01:35:13 -0700
-Received: from che-ll-i67131.microchip.com (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 01:35:10 -0700
-From: Manikandan Muralidharan <manikandan.m@microchip.com>
-To: <alexandre.belloni@bootlin.com>, <Frank.Li@nxp.com>,
-	<adrian.hunter@intel.com>, <Jm_Liao@asmedia.com.tw>,
-	<Patrick_Yen@asmedia.com.tw>, <linux-kernel@vger.kernel.org>,
-	<linux-i3c@lists.infradead.org>
-CC: <manikandan.m@microchip.com>
-Subject: [PATCH 3/3] i3c: mipi-i3c-hci: add Microchip quirk to set response buffer threshold
-Date: Fri, 4 Dec 2026 14:04:49 +0530
-Message-ID: <20261204083449.933526-4-manikandan.m@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204083449.933526-1-manikandan.m@microchip.com>
-References: <20261204083449.933526-1-manikandan.m@microchip.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id F32B31F000C2;
+	Fri,  4 Dec 2026 08:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796373344;
+	bh=OC8i8uNprBQPle4qYqwjKVHfV/65+uFjshRFC9uszjo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ew5SbFN+MFvTWe6GmC0SlODau9mTZatPRIBqOGMfR/3RQ2e0pBvBnGqWsdi3E0+XA
+	 JgQC3xtPeWYwjIyvPfVFa26b0sWErpHMQBhpzC+vEkn8JAy1rHxF1AMyT7LP989Xsy
+	 LIqEqUan22sY2FLIqxLcTrAr07GGn1NEN/J8nvCV4aWWbFVHFB2utLtT9efmcHHtI8
+	 T8xmUkwhI45IRwT783kMck3xTVce0gEFSz87AJiVlQriwSvvAUON8ah+CXdIESB4Zx
+	 RRdrQm8v9A2jG4hyrKqmVP6zGLidGN/4R/oY3iXyYb3XwrH8JftIO374ydtr9pB4PZ
+	 x72zDrkIRirFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 542A64D9CF;
+	Fri,  4 Dec 2026 08:35:43 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Fri, 04 Dec 2026 02:35:43 -0600
+Subject: [PATCH] scsi: scsi_debug: Check mode page header length in
+ resp_mode_select()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,79 +83,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-kbug-n025-v1-1-87d584ce6da5@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAF97EmsC/yXMQQqAIBBA0avIrBN0wIiuEi3SxpoCC60Iortnt
+ Xzw+RckikwJanFBpIMTLyFDFwLc2IWBJPfZgApLrbGSs90HGRQa6bV16CyhQQW5XyN5Pr9X0/5
+ Ou53Ibe8A7vsBA7M3lG0AAAA=
+X-Change-ID: 20261128-kbug-n025-f1bc2cbe2520
+To: "Martin K. Petersen" <mkp@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796373343; l=1904;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=4M1tbkondlAhLPfqNdomJ/73vufzbVe17XOzcfVyx7Q=;
+ b=Xk1A+6hgLzJKHRcpd1loRk47CTVkCAwebdAlYsEItCgGDIwnLqvQ8Nt918WkMdV8aUJwcATcZ
+ EtR5q9TgF9ADPKhN0nJp2ad0MfbOCYqPVn6wPGqb0iFA83kKsbp37Qb
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-The SAMA7D65 I3C controller interprets RESP_BUF_THLD in QUEUE_THLD_CTRL
-as N+1 entries, so the default threshold of 1 delays the response
-interrupt until two responses are queued. It must be set to 0 to get an
-interrupt after every transfer completion.
+From: Weidong Wang <weidongw@illinois.edu>
 
-Add HCI_QUIRK_MCHP_RESP_BUF_THLD and select the response threshold
-directly in __hci_pio_init(), so that the register and its cached copy
-stay consistent across IBI threshold updates, runtime resume and
-controller reset and restore.
+resp_mode_select() only checks "off >= res", which covers arr[off].
+The page length is then read from arr[off + 1], or from arr[off + 2]
+and arr[off + 3] with SPF set. For MODE SELECT(10) the block descriptor
+length can place off at 509 to 511, so the read goes 1 to 3 bytes past
+the 512-byte stack array. The command result is not affected: the
+following length check fails in any case.
 
-Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+Check that the 2-byte page header, or 4-byte sub-page header, fits in
+the parameter list before reading the page length.
+
+Found by a static analysis tool.
+
+Fixes: 231839102b54 ("[SCSI] scsi_debug version 1.80")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
- drivers/i3c/master/mipi-i3c-hci/core.c | 2 +-
- drivers/i3c/master/mipi-i3c-hci/hci.h  | 1 +
- drivers/i3c/master/mipi-i3c-hci/pio.c  | 8 ++++++--
- 3 files changed, 8 insertions(+), 3 deletions(-)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index bc71871be2f0..159645b21362 100644
---- a/drivers/i3c/master/mipi-i3c-hci/core.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -1284,7 +1284,7 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
- 	{ .compatible = "mipi-i3c-hci", },
- 	{ .compatible = "microchip,sama7d65-i3c-hci",
- 	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING |
--				  HCI_QUIRK_RESP_BUF_THLD) },
-+				  HCI_QUIRK_MCHP_RESP_BUF_THLD) },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
-diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-index 0137c91e84cf..10015a43cc7e 100644
---- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-+++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-@@ -181,6 +181,7 @@ struct i3c_hci_dev_data {
- #define HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET	BIT(8)  /* Do PIO queue SW resets after DMA abort */
- #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
- #define HCI_QUIRK_MCHP_OD_PP_TIMING	BIT(10) /* Set OD and PP timings from gclk for Microchip */
-+#define HCI_QUIRK_MCHP_RESP_BUF_THLD	BIT(11) /* Set resp buf thld to 0 for Microchip platforms */
- 
- /* Vendor-specific SCL timing registers shared by the quirk files */
- #define HCI_SCL_I3C_OD_TIMING		0x214
-diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-index 439578a6eb54..cf6e97711ea2 100644
---- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-@@ -146,7 +146,7 @@ struct hci_pio_data {
- 
- static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
- {
--	u32 val, size_val, rx_thresh, tx_thresh, ibi_val;
-+	u32 val, size_val, rx_thresh, tx_thresh, resp_thresh, ibi_val;
- 	struct hci_pio_data *pio = hci->io_data;
- 
- 	size_val = pio_reg_read(QUEUE_SIZE);
-@@ -192,9 +192,13 @@ static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/scsi/scsi_debug.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/scsi/scsi_debug.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index c5c4312e23aa..a3af80524ae5 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -3257,6 +3257,12 @@ static int resp_mode_select(struct scsi_cmnd *scp,
+ 		return check_condition_result;
  	}
- 
- 	pio->max_ibi_thresh = clamp_val(ibi_val/2, 1, 63);
-+
-+	/* Microchip encodes RESP_BUF_THLD as N+1, so 0 means one response */
-+	resp_thresh = (hci->quirks & HCI_QUIRK_MCHP_RESP_BUF_THLD) ? 0 : 1;
-+
- 	val = FIELD_PREP(QUEUE_IBI_STATUS_THLD, 1) |
- 	      FIELD_PREP(QUEUE_IBI_DATA_THLD, pio->max_ibi_thresh) |
--	      FIELD_PREP(QUEUE_RESP_BUF_THLD, 1) |
-+	      FIELD_PREP(QUEUE_RESP_BUF_THLD, resp_thresh) |
- 	      FIELD_PREP(QUEUE_CMD_EMPTY_BUF_THLD, 1);
- 	pio_reg_write(QUEUE_THLD_CTRL, val);
- 	pio->reg_queue_thresh = val;
--- 
-2.43.0
+ 	spf = !!(arr[off] & 0x40);
++	/* The page header must fit before the page length is read from it */
++	if ((off + (spf ? 4 : 2)) > param_len) {
++		mk_sense_buffer(scp, ILLEGAL_REQUEST,
++				PARAMETER_LIST_LENGTH_ERROR);
++		return check_condition_result;
++	}
+ 	pg_len = spf ? (get_unaligned_be16(arr + off + 2) + 4) :
+ 		       (arr[off + 1] + 2);
+ 	if ((pg_len + off) > param_len) {
+
+---
+base-commit: efd68f17acca65f581b9f2fa9ba50c8643ab544d
+change-id: 20261128-kbug-n025-f1bc2cbe2520
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
