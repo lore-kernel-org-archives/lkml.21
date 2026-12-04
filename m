@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408104;
-	b=f0S19J3D4jDcsyJYUlwFf3HoCjWjBAXx8NvTXRmkEO+ZzqUEUZuRlMpu/Z3ORzpkVSi7
-	 WwAA6CfsBGpEDBXu+N45zpQyL7JprHDphFBTzSqw7tEUNx0gB6JxxstSe3ajQkz/pvXpZ
-	 59aQL/ChaYEGdGvKImG0hu6d+AttMfW/ak89+tsn3NqgoKhhavaSj2wPZCV+VzEOi1KrG
-	 0lPb3S2BbeqgSlmuvK/gUBsoo+gkN2QabQ8O4RYgmmqqAxlThCf4dDjG6DNK5bFNmyqGL
-	 /zFHg/rPnto9PyQYNb4LW8pY6X9AazvoLMcNpuboyvJTXk0azyNHftPtj/Z41nHv5lQ==
+	t=1796408157;
+	b=kagxF4iQO6kjOXxF1K0EOdFa7B+ZmlPDMKIqnc5cf6MdtESyv30KIJuch87GQZI8jDN9
+	 UmQBCwFe6N3KmdnfBNbkmZoWgzdTwQGNJ9q/mcviwatT4v+6vdQHECoZRIXpaW7zhhBHo
+	 J/BnH6HeNs2ap39ylGN2T645kx24Hb9S4CrDUt+k0muaLRNIpXbDQGLmZyVkdmNqP4KSR
+	 hMwdomNJhoV+wKjHkwQEMhXn5E/ATd3TH8XAPkQdo3D3COk4fOSB6Bl7QAVl8e4cQhPN3
+	 FcUPb5ehJg2MNKhDmZyJriH4Uqepe0dX+1MWfrxM74bobr1yObjcjDYS9gyJvRDIfuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408104;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lXaiSQhZs0mPuZ0f9tV0bpqRa/4+MzxoEnwv59nPvlE=;
-	b=rTmpZ+rGd2ZPUfbEfgHRjI1mekBRp76gg0cIeOCtrsrCaxWgpgSOKIUTGVgdMMyNBVlp
-	 5qwH4Sm0sJvKOjxa1I9xCHjmz+yYKUTS9VEvuCnc8jPYzOn28YSIPdgQfbUxeGvSFdFOz
-	 VYmhEx6A/UcvgO59hMst8QYAdHTmo2VtG8JazfYjh6SFBYp6nj3a9t38SkSRb6qj+9wbs
-	 W9ii/rFdhhTx8AWbMAeYW7fe84jdZYxS/2pCiz+gqPGrlCH0VmoZi8OJXF93ZBYwFosEM
-	 l1mc8b3hnaNnJCPAdQYrrPFhgikdfwcl6YcFxMZHoEJjrTrNypanwhrfv13luc2I03Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408157;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=k8OnSPnn5uPeqgiTp6ehKNaAY/3mT+uJ5AbL/q/L6As=;
+	b=EI0WlIH7D5jtRDh1caVycYys4DGJlYZAOizNU2ykWrIyzm++ELfNEg55mCKlrUoar1Jt
+	 eSlTT5oZHQKcVnnWyQx0z91Lz7Z1aGRaMqEoYyVdoqcbttFF/MJhtBFexASIZwzSDcJuK
+	 ug+3bKOYqX45VqUnQtYPiEoqm9IXvJNjmdrb2Y3C3+ak4znynFFsYCSUTz2aH0oXon1+m
+	 co3Wpc0yJ3AL0EPSrCdA8OBF94Q69MkaLKa+FHlg2+55tSzZ4Inu4tTkquu2kjWzAkBc6
+	 f1NuqwIJ4tNu7P3mDYVvYLJwAb5d336MDjr8jFDz/+4yyHH7U82idk1CFN4okz0LlzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OznwYMiS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=CShbSAxz;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E4D606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB70606A32D;
+	Fri,  4 Dec 2026 18:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB70606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OznwYMiS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 820471F00A14
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:15:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408104;
-	bh=lXaiSQhZs0mPuZ0f9tV0bpqRa/4+MzxoEnwv59nPvlE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OznwYMiSNpOLKN2VLWCwWrYOugJha3obsKMxtAYeSyiVB1ALT7C+2gEOq6g43TD6k
-	 RxMQvRNfypC6U1vtX+geFquXnS2aqedBV5nN1PcME5z8zBZGwjPWDbfQ0I+wZ/H+HR
-	 yw9LvfU1RpJ+BcFmvJrY1t7oJfMiCC0PIc8gBvwUisXSIFLwfkwTKFHoMOFlvg0Nf6
-	 Hl+jDW+8gbssXOIzfsLfil34D8VwnXeGzDbKjppsCW4HdKzW4bznhz/DRYmwmw5HpH
-	 eX4pY8XeHOXaZme5gOF0LvpymUnGCTyQPQk7tHL6M1I6Z3sXFdvYHMip+CaL08yr14
-	 F5Ya4kpLwHPYw==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c31369ae36so805414e87.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:15:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzvrwzQdT072DBAHwOdrcAoMl/IHnVzsYrTBsCu+hOuVKo7IRObVBa+j7L6QA3kBfus7aoF7iLgqvo7d8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KlYLoPAnU8hRZs/sbA2qqJ/Fi7NgueiPt/7+j6fA7wXoBOiJL
-	LjXjYqNTfkZ3PpnxdlqNwz3/rLdzvbwI8w8YZAUmzljDAOK5XAlJg9LZS1SvPZg8XwQ2eI/9pYP
-	745FklCWMnpCcFMjX9PyYtJbXTXInmwU=
-X-Received: by 2002:a05:6512:3b88:b0:5bf:b144:fcbd with SMTP id
- 2adb3069b0e04-5c38617aab3mr824398e87.42.1796408102966; Fri, 04 Dec 2026
- 10:15:02 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=CShbSAxz
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1A94AA0155;
+	Fri,  4 Dec 2026 18:15:55 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 688F020013;
+	Fri,  4 Dec 2026 18:15:53 +0000 (UTC)
+Date: Fri, 4 Dec 2026 13:15:50 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: EisenWalds <aerovynqueque@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] tracing: Clean up find_event_field()
+ assignment-in-if and type truncation
+Message-ID: <20261204131550.70562278@gandalf.local.home>
+In-Reply-To: <20261204163630.17660-1-aerovynqueque@gmail.com>
+References: <20261204163630.17660-1-aerovynqueque@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,54 +60,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
-In-Reply-To: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 19:14:50 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0h2i8-A_mo7ortNsk7NTcmh1Yw=2Uc325GTo1Z7dyA20Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rY1W4hczsnC1WJAA7RBPW0QwkF6WyHl003V4nFKzO-k_Bbswyqwy0Tvyg
-Message-ID: <CAJZ5v0h2i8-A_mo7ortNsk7NTcmh1Yw=2Uc325GTo1Z7dyA20Q@mail.gmail.com>
-Subject: Re: [PATCH 0/2] Documentation: ACPI: Document CP2112 enumeration
-To: Danny Kaehn <danny.kaehn@plexus.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: 688F020013
+X-Stat-Signature: s5w661rrqxjerrgu4dgnc6daupmrr4qd
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19f4V+rEBmBp6MLpqQJsnMvlaQkH71HK/M=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=k8OnSPnn5uPeqgiTp6ehKNaAY/3mT+uJ5AbL/q/L6As=; b=CShbSAxzZzh0PiKeUmgA+uS+ZMX6biXrDUD9s8b+M5x66bQIcj6ACgPMGewPxjQzHyx+xI2uo58k3niFpgvRrYI8UxvZZmwnOCEl8bugMdDCHqxN9TgOtyHuxY5y5VQ4au3OxA004GYMVJvmQy5yqoQTI284vS0uaq+xLKMe0LI=
+X-HE-Tag: 1796408153-456670
+X-HE-Meta: U2FsdGVkX1/BQL/CjDHJRsVqoO4/UqaeqhnSHCnU5GMhUFvFL72l5KQjMlKs0bm9tD5Xu4XQOskEtrNvBL3eEPurc7H+6xxozsG1hFbTgBl9egaxshuo2GPMTEEudFxsZVAnokF5jBQaC7XABR90TTlDzkx0ISycE6eVXZT1qHgkyTcBy1+5rCOdbBX3ifIaJ/YHX86m6GMUkiqSon8ihlFxktJMOX1EC+vFerj+UsgepP8ykTKGqOzNZjh0BcEENyeuc+jnNoGX1kRJGcc1THllGH3thNkxzWwcodMFMDxeFfPsbbtq2egIBKpPZR7zIiA0Ri7Bs+MYHFI5CLgzvVLCa0dyyq8M
 
-On Tue, Dec 1, 2026 at 7:36=E2=80=AFPM Danny Kaehn <danny.kaehn@plexus.com>=
- wrote:
->
-> The hid-cp2112 driver supports describing the CP2112 and its I2C and GPIO
-> functions via ACPI, but there is no documentation of how the device is
-> expected to be described. Andy requested such documentation in [1].
->
-> Following Andy's suggestion in [2], the first patch moves the existing AC=
-PI
-> I2C muxes document into a new i2c/ subdirectory of the ACPI firmware guid=
-e,
-> and the second patch adds the CP2112 document there, named after its
-> DeviceTree compatible string.
->
-> The example ASL in the CP2112 document compiles with iasl without errors
-> or warnings, and the firmware-guide htmldocs build without new warnings.
->
-> [1]: https://lore.kernel.org/linux-input/autpMnQT8t0Ecu-m@ashevche-desk.l=
-ocal/
-> [2]: https://lore.kernel.org/linux-input/avN2zfSvXs3OOFX4@ashevche-desk.l=
-ocal/
->
-> Signed-off-by: Danny Kaehn <danny.kaehn@plexus.com>
-> ---
-> Danny Kaehn (2):
->       Documentation: ACPI: Move i2c-muxes to i2c/ subdirectory
->       Documentation: ACPI: Add Silicon Labs CP2112 enumeration document
->
->  .../firmware-guide/acpi/{ =3D> i2c}/i2c-muxes.rst    |   0
->  .../firmware-guide/acpi/i2c/silabs,cp2112.rst      | 123 +++++++++++++++=
-++++++
->  Documentation/firmware-guide/acpi/index.rst        |   3 +-
->  3 files changed, 125 insertions(+), 1 deletion(-)
-> ---
+On Fri,  4 Dec 2026 23:36:29 +0700
+EisenWalds <aerovynqueque@gmail.com> wrote:
 
-Both patches in the series applied as 7.5 material, thanks!
+> find_event_field() assigns str_has_prefix() to an int and uses the
+> assignment as an if condition. The int type truncates the size_t
+> returned by str_has_prefix(), and checkpatch warns about the
+> assignment-in-if pattern.
+
+Checkpatch should never be used on code in the kernel.
+
+> 
+> Separate the assignment from the condition and use size_t for len.
+> Also drop the redundant initializer of p, which is immediately
+> overwritten by the loop.
+> 
+> No functional change.
+> 
+> Signed-off-by: EisenWalds <aerovynqueque@gmail.com>
+> ---
+>  kernel/trace/trace_events.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index 394d7cde1..b5cbdd31c 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -263,12 +263,14 @@ static struct trace_event_fields *find_event_field(const char *fmt,
+>  						   struct trace_event_call *call)
+>  {
+>  	struct trace_event_fields *field = call->class->fields_array;
+> -	const char *p = fmt;
+> -	int len;
+> +	const char *p;
+> +	size_t len;
+>  
+> -	if (!(len = str_has_prefix(fmt, "REC->")))
+
+NACK!!!
+
+This is exactly the use case I created str_has_prefix() for. It returns 0
+or strlen("REC->") so there is no chance of size_t being truncated when
+compared to int.
+
+-- Steve
+
+
+
+> +	len = str_has_prefix(fmt, "REC->");
+> +	if (!len)
+>  		return NULL;
+>  	fmt += len;
+> +
+>  	for (p = fmt; *p; p++) {
+>  		if (!isalnum(*p) && *p != '_')
+>  			break;
+
