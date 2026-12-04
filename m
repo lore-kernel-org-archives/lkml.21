@@ -1,115 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425652;
-	b=lqa7FNHbiY1zScpVqh4LZvmgh1ki5QjUr0qvLVkAtrJ7M70AdpAF+fMzC96JLPE90n15
-	 FtKNEQBUKSdNVp7xWQYdShvncKqvH5piGCKN36S92ITfGvZ0sTCM6hW2wkrRtL7skoTFO
-	 PWIhWjp4GxE89+s+4GnmWYy3d5EYPA0TYt18WdgPMPav+KMIt8RcH/Ttz8UqBHMp9ZKd6
-	 oBfazWp2z3NQc6geD+KFQVsEKKKU+3vHRfeK5Z0cXTiuhCIu1Sh8WZvyn21VmmTooCpNa
-	 CvVwTwDhWc/XCjQ46NZUCKAps7SjehwPn72o1chgKFF2iicSjzg9Vu/6Ww2tdmgZh9g==
+	t=1796425655;
+	b=U8oDpdiZKxOEJDr0sqH+/YezyINHBBlTAQyn6Pg3TjIzwEVIjT+prsU7Nxd7lCvXbJhl
+	 +ttuKc4oK4mA4xD5oGjhVfYrr+7keMxdXP23OR7kyQ8DX9IWotJz5CObrC+VIj4QgwZ9E
+	 KLvmopbjQu1p0WNh5In4QDBhBZZY4iRvYpGAO/DUGsDA1n0Cv+JU8U+8xeumK1UC4Tepw
+	 uGaq+TuWs1SFjQpf4XG4g5tygs/IRm/8J0HUDF3hzCyjQY49SMaahOfV8QVhdgQJgPnpj
+	 RA63qqH/L9Re1klINaHRQp1s58tP2F32NmGZB4k9H5+7uDfut8YMhFJa9R62cDvIQmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425655;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer;
-	bh=z6i4PJwFvom3O4u0ouWefSH/Xv/YyT3FNAaMVzzQ87w=;
-	b=ZrrBu2zhR2bzzBSJ2TgK930sMcQkPc8He1Biq94ZCwJK3KfZTowvtf/KmcqjPp03mI67
-	 S7imGbsw0dWHgGbLBNItC1IretgWEvNm2OycqX7gw0GZ0we7vAd/IW7oJKR45F6pFheUR
-	 +Hgxv9oUWkQ6HGLux5i5YdNqqyaxh3+q0Dzfv+1xl3OSG6jqrrjMxXfVny/41Kz+XWE0M
-	 Bzj8Xii6WpaBVpffjtTTfVGob9DBWnjpSjChjFqF5hl7XDRKfRwAe9hmwYc52Uk4osE59
-	 A77dMltAQSdtApo/UtAs3NduYOGldgnKzy703javnLTvJn/Dc6Hq7TlGL1E0KsidHFQ==
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=a8Cls81yeOpgiHESqqqxLQ3TuzAkfrT+YufC4LpMnSg=;
+	b=iM2ouSmKXf8QSdGIeHBMEIb+/cM7Pn9S7oEJ5sUc+8TErlsNgzXOURxNbO7O2fsa018s
+	 JjZ7SgjsnqEDXYGwpuKNJ7vOYDUB1KwbD+yv3LS2j6/g3Rj9ZUxFxJkhUQAOgjnctk5vD
+	 x4eP/lHSnEs+oYp40vMo5f1jtBwcgx+hiJuGCtJn+rH364YhAvl9nw80RLrHexVCc3EEy
+	 R/wjQB7qHmc49SuqIf3AEFsFDA8wQnnT6s012yt9n7pPXu1y9M53GAMqEz+/SfZPmana+
+	 oJnyR66ZnXOwIbzhA98h2CZ4jVmOE23QNOFQ0/N0eDTkAYlLMQ/GSGicgICpmt6vKIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fastmail.com;
 	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=OQp496TH;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IPsHuA1E;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=DfDUCVEg;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yPmUzdLw;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB3D606A691
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB3D606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E89C606A690
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E89C606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=OQp496TH;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IPsHuA1E
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 23F0E7A0079
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:07:30 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 04 Dec 2026 18:07:30 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=DfDUCVEg;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yPmUzdLw
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.stl.internal (Postfix) with ESMTP id 8A1E61D000F7
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:07:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Fri, 04 Dec 2026 18:07:34 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796425649; x=1796512049; bh=z6
-	i4PJwFvom3O4u0ouWefSH/Xv/YyT3FNAaMVzzQ87w=; b=OQp496TH2ODBODNg4z
-	/5RZ9FntX6J8cWlLVgrGEZgYPr63RRS/u/zKx299+QWl/+oSRhb+mUHas2RoZNPC
-	KMg3r8gvtSbzUCaCFgBNCmiLDA0x74sjGz+rXjOV4g2eryfWsng3grBoXl8FTCYH
-	278RpjWjZ/+3pFEWVD0DX3OlcZRI2lVu2hlvB2jmF09Ba1hDlEURS1QBRWvy0d/n
-	l/Pja98Ia7aJ/HNpeLZul9H03k1BzwbYHKBK5ZQWhRNqTJCoYZOd59lyRfYszNw5
-	n9au0d6xhF36NerpQpCjirkzodc3l7gXCniQABhvmUg1xekZFSzsHKAEXGrtcrTB
-	FO5g==
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796425654;
+	 x=1796512054; bh=a8Cls81yeOpgiHESqqqxLQ3TuzAkfrT+YufC4LpMnSg=; b=
+	DfDUCVEgJUAqywoUMi/fGNs855fJ0+bPt9iHSpggr4kOKnzKXHVb4GWA0D+9XquN
+	5gqKWRC6zflWFSh7iH28Y70WHW+9hmTM3tW/H5+WS2VDtnmoGG4j3JiW9lDOuU4W
+	EYSehdLVgF7ML4RIbHsgvOOVPBlrvaQkITJQjCiTESvTWfVWywiHNkpbbnOelQbe
+	ntloZZ2SIi1g34lQk36SEYmayWmsi3A7PArh6y5IPIctTh0G5TGa8SHjig344TR5
+	WzmZ9vjlIjlGcL88KJVraUvpMNf27w5nK0ev8xMAMg3Obm9cirKQ6DMFczq8gNiY
+	tFCy4NhinC28DM3WpOkCRg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796425649; x=1796512049; bh=z6i4PJwFvom3O4u0ouWefSH/Xv/Y
-	yT3FNAaMVzzQ87w=; b=IPsHuA1ELND5zuFWXNZpdqMOpHH5DBZpecuYnojF2Sj2
-	xpGMsAc62DALon70aUsTHnpc2mD7RKbPY/3FySpLOWpDb07eGNrjLLOpBVGMdwwX
-	RaPX9BM78rxyOAKrzjS5HfcxQqnjREteuuI0lNYZX4QFiY0Q2EpLepGls4PUOgAB
-	ukAnf7m6byPPjtOlYevE2p845jneatOy8bNKZEJxAqPK7DQDcRPMWSV2W+f702Y1
-	XbzsZd0/nWadUgVdyLqIusYfC1j4l3sP0toGTIPR0fBaQSY1JRRcuWFl8Dv+pl86
-	qTRVz8M+l4fZGFRIARF8Me9GRvH4sk/ewEVHBG1rDg==
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796425654; x=
+	1796512054; bh=a8Cls81yeOpgiHESqqqxLQ3TuzAkfrT+YufC4LpMnSg=; b=y
+	PmUzdLwE4r+qfyE+0MTuoYok/MuXwiU7TjUDaoRIFfBGzHoAuy5eYw6yOmVIDk8j
+	rEzTZDANoGLzIa8ClBryw3IA9xtlEuZ91vlEpHWmDUVSb9ONU6A+31ObZy4EQ79T
+	OtZpX8VD7XQnhFJO7BaD20dUMmjiylwq9mhaijNePc+TOQRwIGnA6h/OX94Vjpe8
+	72ABU01CHzcXbzPmvos2EdCCylFSfBn9wBkaT3FInsg4/ZBO8Cs3LljWJuPTYqYu
+	uLTpmgH+xFcjVssbSl5kahmQNih05foYij44DT1VVKifUJMOv+a76p+wQR/KHtTZ
+	SYxVlXI+ocW/FrtWeAr2g==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796425649; d=fastmail.com;
+DKIM2-Signature: i=1; m=1; t=1796425654; d=fastmail.com;
 	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:J9FUGcwKE98KPg2WqM+rqarMMSbCQxwKfiKtIvJkmTjYE96
-	14zKj/L1ccnTyGIVJYZkMoCfBVJf2RAVN1QzGyVzCYJ4rOiI6OdA5RZJdeFTntsW
-	TU96hUTL9JOYt1bw3HR5QPdMUpYjhcVRyBgE4G7fTaCxl0Zbt/HViHlzKNvCKEdY
-	/nQryf4dPvbjGVJTZ5emB3H2QUEWrK0f2VwA1N4VXeZoeJwqzxUgV3St+umL2+uq
-	jKdupRMcvSVxOByrq4sVAJwFMxAt9Pnin0gGuzfMzFMJjPAjG8yHzwdin1kt4V2D
-	irqVGpHiaXMk8WMjC+BaD8zR6tCA5FoQ3K2Eysg==;
+	s=fm1:rsa-sha256:hHcH5ZqSp2PKcHgZBKftDEHo7T7+q0plS6Kv9NhP1StclaP
+	7F1jpB5uX+vOnpMM0/GMuXs5wvKmDcMC4BdfKtOgR3RUqzwaqq8uwPjJHgzA90Fb
+	zNQBPwjrqryfVse7Dp6a60z3yIDwvAuqFNqP7ivp4d1Lzcr8d4d7GWbbs8u/geYB
+	AUkZi+wlOiXSIqGh1qiw5d9ZuDylcM8RHFHP+0uVYqH0rM0PQ6tS3jwUVZqCaoaw
+	dD5J+DMn6tce2S6ND51an7rk1sGUtd649L2SooisPaNp2TF5y/M/a4J0zyLwcTZ8
+	6RB8ob89dLvu0aQWSHiMg+vVpElX2YI+gvXW3Sw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:cOsBWnyHjtfG4hA6h5/tRErS21X4cnj+FbYMcS8qD4c=:sCv9mKkguRKDun0puupdeSRIDKCycx7r5aNZdEHxv6A=;
-X-ME-Sender: <xms:sUcTa3cEaui3QsE-Vkb2-WmIBo63mZjYnemQpf7X9AiK1MU2t18_8w>
-    <xme:sUcTa-v6ewoHskYPyc0wHy3ubmhhG_A1hCZynta-JNVOg2aywDz5r7DqxIujBWgnS
-    8ZwiEM0WvCFEWPMnfE-8YT-ShC3FyEd-mmaqzNG6mWYhHoCmUGsRCUH>
-X-ME-Received: <xmr:sUcTawm18im452j22r8Sgi2gmvgMPiu2XIzCIw-sW1r6z4I5Ba3UguIlIXbiJei4D35aLCZNeHIPxfr-drI>
-X-ME-Proxy-Cause: dmFkZTGh9M2wTHfsGfz099XVu+RmGbTKeRMkvUmPK1z9lcnf/9vah2uMvkijV/RVYeMRkt
-    6MvrHocBBcju/3hXSdrSYFVb6tgyn7katxexbB2RtNxv4GKPxjObYlnUG4uxSE/IWBoqRB
-    TzXTxUPDKgaMTEx//PnMu7dXo7oqpLTQaytnDyCJDKCSAUOiC3PBYY91pj7GVbCLVzTEQC
-    JFZLRZ2XtjuDnSYVJIxCt6a1JqbdXqUOWAk+VZu3FrznN2j26vlXDTxDamfU4wcySAcANC
-    NodTFsc8IhoPNwxI1TYK6G7UB3WezknZuFhRipgbF+M17uM0JMV7JjbCfo2WP3UB/Q9aK2
-    8oFyj+Yy0jBqK3kAOtZcOTS7VTe/u6uyG6Ry16kamwlAYwDcMurd0uBZqWpinChBAjfO0I
-    nj/YZ8JDh8zJ0CW8HlCWzF6XbI6l1p4Gz9V0SwC1sa4TVH+PozkT6MtMsDFIsHLC4hUXhT
-    Ks+TsNxB9+4wBp4f8rMdhG/5CtZ4CLF+928aGTL57NqROrvbltPMswUsPYmZvp/IDtrNvd
-    /8aEYiMXQckLpEpCVaPRySnsf2Y1nj1YfC92/zg+19vwVgg60B+y9AQ8tj7LfDLVW9O55E
-    Zu7FlH1s7oHvEMe0QEfmDWiyhvmXngYric5v0Nyd4g7jddy2II/v2gp3NaxA
-X-ME-Proxy: <xmx:sUcTa4yERaEeGJhdyZehxPyza_WdlmdqIYkFtzBL9J53Ae8aXq60uw>
-    <xmx:sUcTa6N_-A5JXhl75BuL0dvOOrgPzdWo4hQd7HTWgQvf4QjoS6q4Dw>
-    <xmx:sUcTa8oLMJ7StbpG88Z0eWQ6il89o5O3Ia0KqMxGBjXExlrTU3UZzg>
-    <xmx:sUcTa7HbB9jxGWd-_LSJv8zL-XUL7MaMLWnuivdBPzmf7wsABgBDcA>
-    <xmx:sUcTa9rG2ywiPPRsuGLfRCbBdeUidBlAI1XpFRx5gqNaAK7DFtR3rwFw>
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:qQEuVZHIDoCFkJBm+945iVkhUj4b/1sH3zMDk7jWux4=:h/iTCO30nZAMPY2y5TnNRGFpwCRL5+qVvhdYOiHVNQw=;
+X-ME-Sender: <xms:tkcTayRwjvJubYLScxQuY8WfyOMljRLvCcoeFq2M2x0ZsV8-nqwL4g>
+    <xme:tkcTa5RBN17--425DkdXs3ip6DP_cIaDIxXhbNN2o2syEdrYtXEguAq_nnHXlRGPK
+    l_hDOmpl-hrs07Kgza_nOT7KzWW66_-nlDhpYLYu3lrKBwEGiHmztpe>
+X-ME-Received: <xmr:tkcTa_6g98MxzH61-TYwdEAvb0gcoc_sawlK24u54k10JYh53hlnVdVUMRirogFXxOvtW0TVInn01EGdAbVq>
+X-ME-Proxy-Cause: dmFkZTEDJ48xcOea6SPaN2OwfeOb7olFUCI+UGYCsnLAE19UWdj4/bRey2May0GIhpKLx8
+    LrxxNtN7TZV7C+P9RZD0fMGqQ+ko3h7NdAcJCij2CU+iiRRUalNzx5LeG33I+UuS5OtfIV
+    W8c3NNKTP+2jZzTZ3Mry9o3BFB8Hq5iRUoYZWTXj+tLXqA10l3iPoDf/jXZXqIGv8IosFN
+    Qr2/SJR7aQo5zL0G7KtUPWRuHtSeP5qgteckZZrGOgP/YEFlz5covtXLADrTkW92izeVIC
+    CJlpx6JMAsIKqBSqRiFHbInGvzhPzngX5RgZN5QkXgmYSBHmOM7Qc2BIWU32s+ITVIRgKX
+    PLXIRyqLb+s2kLWAPydApmT/Yk6btn3GpUwl4Wa8zN27YHA8+/PWvBWbXWGdjlEa71fwQ0
+    9nb6zwc7HmKKtPjvIVS647UMEHE852zvZuidWo8FkJJKOCBM+j5ZfC0n/tXcryRNymrJVt
+    8lPJQLsw2H0WLxo6PhA7PquD4thEIaBcK7eo/wjzEAaZhexv7uzjNwrumEej/I9ZuC7V8d
+    vSLHsfb9s+1WUsSTXhLMnbxO8HcHitSExLw+spCPPsSMFE+Lz8F4Sryppt9LPYfcIpEXsi
+    NczNEVe9avK1jOGg9sHCaXwmZCj/vMciJMm2ZbTh2DoNFFHiKILiG2eDg4sg
+X-ME-Proxy: <xmx:tkcTa90ZOJ3rrbexwiAQgpoqNjU473u_FJg9ZLZIilJgl8TxoK6DYA>
+    <xmx:tkcTayDZFCw_ZxCAOUzYskEPALGbqbnjFhMAYytnR4Acz07BRlWZqg>
+    <xmx:tkcTawN05GD99kf7O1snzd4MOzD0QAU7Q8AF3SL-uej6-7AhiwlL_Q>
+    <xmx:tkcTa_ZxB1cMQ4DfJioKVI1iRUdKLqywXxAOGCa15qaptSLCsOC1Iw>
+    <xmx:tkcTa-tuvDCoitShJFJ16d65RU5Joe3oXD3jlkX5Oo8WAfikevn2peRf>
 Feedback-ID: i80b64ba7:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:07:29 -0500 (EST)
+ 4 Dec 2026 18:07:33 -0500 (EST)
 From: Juanlu Herrero <juanlu@fastmail.com>
-Subject: [PATCH v2 0/2] dma-debug: skip irrelevant buckets for partial
- syncs
-Date: Fri, 04 Dec 2026 15:07:17 -0800
-Message-Id: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
+Date: Fri, 04 Dec 2026 15:07:19 -0800
+Subject: [PATCH v2 2/2] dma-debug: test bucket bounds and sync lookup
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,63 +121,289 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKVHE2sC/32NwQ6CMBBEf4X07JpuIcV48j8Mh5UusImA2SJBC
- f9uxbvHN5l5s5rIKhzNOVuN8ixRxiGBO2Sm7mhoGSQkNs46j9aV8K51gdATBL49W1BuJU5KU9q
- BzZ1DbjyVoTDJ8FBuZNnt1ypxl6qjvvazGb/pz4to/3pnBAvFqSxyJo8+x0tDcepJ7sd67E21b
- dsH4DpA68kAAAA=
+Message-Id: <20261204-zcrx-dma-debug-registration-v2-2-d1233d41a58e@fastmail.com>
+References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
+In-Reply-To: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
 To: Marek Szyprowski <m.szyprowski@samsung.com>, 
  Robin Murphy <robin.murphy@arm.com>
 Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
  Juanlu Herrero <juanlu@fastmail.com>
 X-Mailer: b4 0.13.0
 
-Skip buckets that cannot contain a partial sync. Use the full lookup for
-wrapped ranges or a miss after skipping buckets. Add targeted KUnit tests.
-
-On a ConnectX-7 host with IOMMU translation and DMA-debug enabled,
-mean whole-selftest runtimes for 20 runs per kernel and pool size were:
-
-  area pages    before      v2
-       65536   3.094 s   2.223 s
-      131072   3.136 s   2.372 s
-
-These include setup and teardown; registration syscall medians were
-largely unchanged. All 80 runs passed without DMA-debug errors. Thor
-runs were inconclusive and reported existing SG segment-size violations.
-
-The benchmark used iou-zcrx -s -i eth0 -q 1 -a <pages> -d, with the -a
-selftest option from v1. That networking change is excluded here.
-
-Validation: four KUnit tests with KASAN/lockdep, W=1 and checkpatch.
-A/B lookup tests matched the original diagnostics across 1,789 cases.
-
-Codex assisted with implementation, review and validation.
-
-v1: https://lore.kernel.org/r/20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com
+Test conservative bucket bounds and sync lookup across invalid sizes,
+overflowing ranges and hash boundaries. Verify full-search recovery
+when the bound is underestimated.
 
 Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
 ---
-Changes in v2:
-- Retry the full lookup after a miss if any buckets were skipped.
-- Use the full lookup immediately for overflowing sync ranges.
-- Add lookup tests for partial syncs, invalid sizes and overflowing ranges.
-- Shorten the bound comment.
-- Drop the networking selftest change to keep this series in DMA.
-
----
-Juanlu Herrero (2):
-      dma-debug: skip irrelevant buckets for partial syncs
-      dma-debug: test bucket bounds and sync lookup
-
  kernel/dma/Kconfig             |  10 ++
- kernel/dma/debug.c             |  60 +++++++++--
+ kernel/dma/debug.c             |   4 +
  kernel/dma/tests/debug_kunit.c | 223 +++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 284 insertions(+), 9 deletions(-)
----
-base-commit: 310735e3e4cc57f38c739487b5ecbda7fec57d12
-change-id: 20261027-zcrx-dma-debug-registration-03221ef6a7d4
+ 3 files changed, 237 insertions(+)
 
-Best regards,
+diff --git a/kernel/dma/Kconfig b/kernel/dma/Kconfig
+index c73f28073aac0..bbfbbfeef10a3 100644
+--- a/kernel/dma/Kconfig
++++ b/kernel/dma/Kconfig
+@@ -291,6 +291,16 @@ config DMA_API_DEBUG
+ 
+ 	  If unsure, say N.
+ 
++config DMA_API_DEBUG_KUNIT_TEST
++	bool "Tests for DMA API debug" if !KUNIT_ALL_TESTS
++	depends on KUNIT=y && DMA_API_DEBUG
++	default KUNIT_ALL_TESTS
++	help
++	  Enable KUnit coverage for bucket-bound lifetime and partial sync
++	  lookup across invalid sizes, overflowing ranges and hash
++	  boundaries. Check that the full-search fallback recovers a
++	  mapping hidden by an underestimated bound.
++
+ config DMA_MAP_BENCHMARK
+ 	bool "Enable benchmarking of streaming DMA mapping"
+ 	depends on DEBUG_FS
+diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
+index e9d72e7dc5e82..42872285c8321 100644
+--- a/kernel/dma/debug.c
++++ b/kernel/dma/debug.c
+@@ -1681,3 +1681,7 @@ static int __init dma_debug_driver_setup(char *str)
+ 	return 1;
+ }
+ __setup("dma_debug_driver=", dma_debug_driver_setup);
++
++#if IS_ENABLED(CONFIG_DMA_API_DEBUG_KUNIT_TEST)
++#include "tests/debug_kunit.c"
++#endif
+diff --git a/kernel/dma/tests/debug_kunit.c b/kernel/dma/tests/debug_kunit.c
+new file mode 100644
+index 0000000000000..c43c33af45c96
+--- /dev/null
++++ b/kernel/dma/tests/debug_kunit.c
+@@ -0,0 +1,223 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <kunit/test.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++
++struct dma_debug_test_context {
++	struct device dev;
++	struct dma_debug_entry entries[2];
++	bool present[2];
++};
++
++static int dma_debug_test_init(struct kunit *test)
++{
++	struct dma_debug_test_context *ctx;
++
++	KUNIT_ASSERT_FALSE(test, dma_debug_disabled());
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx);
++	test->priv = ctx;
++	return 0;
++}
++
++static void dma_debug_test_remove(struct kunit *test, int index)
++{
++	struct dma_debug_test_context *ctx = test->priv;
++	struct hash_bucket *bucket;
++	unsigned long flags;
++
++	if (!ctx->present[index])
++		return;
++	bucket = get_hash_bucket(&ctx->entries[index], &flags);
++	hash_bucket_del(bucket, &ctx->entries[index]);
++	ctx->present[index] = false;
++	put_hash_bucket(bucket, flags);
++}
++
++static void dma_debug_test_exit(struct kunit *test)
++{
++	dma_debug_test_remove(test, 0);
++	dma_debug_test_remove(test, 1);
++}
++
++static struct dma_debug_entry *dma_debug_test_add(struct kunit *test,
++						  int index, u64 addr, u64 size)
++{
++	struct dma_debug_test_context *ctx = test->priv;
++	struct dma_debug_entry *entry = &ctx->entries[index];
++	struct hash_bucket *bucket;
++	unsigned long flags;
++
++	entry->dev = &ctx->dev;
++	entry->dev_addr = addr;
++	entry->size = size;
++	entry->type = dma_debug_single;
++	entry->direction = DMA_FROM_DEVICE;
++	bucket = get_hash_bucket(entry, &flags);
++	hash_bucket_add(bucket, entry);
++	ctx->present[index] = true;
++	put_hash_bucket(bucket, flags);
++	return entry;
++}
++
++static struct dma_debug_entry *dma_debug_test_find(struct kunit *test,
++						   u64 addr, u64 size)
++{
++	struct dma_debug_test_context *ctx = test->priv;
++	struct dma_debug_entry ref = {
++		.dev = &ctx->dev,
++		.dev_addr = addr,
++		.size = size,
++		.type = dma_debug_single,
++		.direction = DMA_FROM_DEVICE,
++	};
++	struct dma_debug_entry *entry;
++	struct hash_bucket *bucket;
++	unsigned long flags;
++
++	bucket = get_hash_bucket(&ref, &flags);
++	entry = bucket_find_contain(&bucket, &ref, &flags);
++	lockdep_assert_held(&bucket->lock);
++	put_hash_bucket(bucket, flags);
++	return entry;
++}
++
++static void dma_debug_bound_lifetime_test(struct kunit *test)
++{
++	struct dma_debug_entry *entries;
++	struct hash_bucket bucket = {};
++	unsigned long bounds[7];
++
++	entries = kunit_kcalloc(test, 3, sizeof(*entries), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, entries);
++	entries[0].size = SZ_4K;
++	entries[1].size = SZ_64K;
++	entries[2].size = SZ_64K;
++	INIT_LIST_HEAD(&bucket.list);
++	spin_lock_init(&bucket.lock);
++	spin_lock(&bucket.lock);
++	hash_bucket_add(&bucket, &entries[0]);
++	bounds[0] = bucket.max_entry_size;
++	hash_bucket_add(&bucket, &entries[1]);
++	hash_bucket_add(&bucket, &entries[2]);
++	bounds[1] = bucket.max_entry_size;
++	hash_bucket_del(&bucket, &entries[1]);
++	bounds[2] = bucket.max_entry_size;
++	hash_bucket_del(&bucket, &entries[2]);
++	bounds[3] = bucket.max_entry_size;
++	hash_bucket_del(&bucket, &entries[0]);
++	bounds[4] = bucket.max_entry_size;
++	hash_bucket_add(&bucket, &entries[0]);
++	bounds[5] = bucket.max_entry_size;
++	hash_bucket_del(&bucket, &entries[0]);
++	bounds[6] = bucket.max_entry_size;
++	spin_unlock(&bucket.lock);
++
++	KUNIT_EXPECT_GE(test, bounds[0], (unsigned long)SZ_4K);
++	KUNIT_EXPECT_GE(test, bounds[1], (unsigned long)SZ_64K);
++	KUNIT_EXPECT_GE(test, bounds[2], (unsigned long)SZ_64K);
++	KUNIT_EXPECT_GE(test, bounds[3], (unsigned long)SZ_4K);
++	KUNIT_EXPECT_EQ(test, bounds[4], 0UL);
++	KUNIT_EXPECT_GE(test, bounds[5], (unsigned long)SZ_4K);
++	KUNIT_EXPECT_EQ(test, bounds[6], 0UL);
++}
++
++static void dma_debug_sync_range_test(struct kunit *test)
++{
++	const u64 addr = 0x10001ff0;
++	const struct {
++		u64 offset, size;
++		bool match;
++	} cases[] = {
++		{ 0, 64, true }, { 1, 15, true }, { 16, 48, true },
++		{ 63, 1, true }, { 0, 65, false }, { 16, 65, false },
++		{ 16, 49, false }, { 64, 1, false }, { 16, BIT_ULL(63), false },
++	};
++	struct dma_debug_entry *mapping, *entry, *expected;
++	int i;
++
++	mapping = dma_debug_test_add(test, 0, addr, 64);
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		entry = dma_debug_test_find(test, addr + cases[i].offset,
++					    cases[i].size);
++		expected = NULL;
++		if (cases[i].match)
++			expected = mapping;
++		KUNIT_EXPECT_PTR_EQ_MSG(test, entry, expected,
++					"offset=%llu size=%llu",
++					cases[i].offset, cases[i].size);
++	}
++	entry = dma_debug_test_find(test, 0, 64);
++	KUNIT_EXPECT_PTR_EQ(test, entry, NULL);
++	dma_debug_test_remove(test, 0);
++	mapping = dma_debug_test_add(test, 0,
++				     (HASH_SIZE << HASH_FN_SHIFT) - 16, 64);
++	entry = dma_debug_test_find(test, mapping->dev_addr + 16, 48);
++	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
++	entry = dma_debug_test_find(test, mapping->dev_addr + 16, 49);
++	KUNIT_EXPECT_PTR_EQ(test, entry, NULL);
++}
++
++static void dma_debug_sync_overflow_test(struct kunit *test)
++{
++	struct dma_debug_entry *mapping, *entry;
++	u64 addr = 0x10002000;
++	u64 size = U64_MAX - addr + 2;
++
++	mapping = dma_debug_test_add(test, 0, addr - 16, 64);
++	entry = dma_debug_test_find(test, addr, size);
++	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
++	dma_debug_test_add(test, 1, addr - SZ_8K - 1, size + SZ_8K + 2);
++	entry = dma_debug_test_find(test, addr, size);
++	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
++}
++
++static void dma_debug_lookup_retry_test(struct kunit *test)
++{
++	struct dma_debug_test_context *ctx = test->priv;
++	struct dma_debug_entry *mapping = &ctx->entries[0], *entry;
++	struct hash_bucket *bucket;
++	unsigned long flags;
++	int i;
++
++	mapping->dev = &ctx->dev;
++	mapping->size = SZ_16K;
++	mapping->type = dma_debug_single;
++	mapping->direction = DMA_FROM_DEVICE;
++	/* An empty bucket lets us inject a stale hint for only our mapping. */
++	for (i = 0; i < HASH_SIZE; i++) {
++		mapping->dev_addr = (HASH_SIZE + i) << HASH_FN_SHIFT;
++		bucket = get_hash_bucket(mapping, &flags);
++		if (list_empty(&bucket->list))
++			break;
++		put_hash_bucket(bucket, flags);
++	}
++	if (i == HASH_SIZE) {
++		kunit_skip(test, "no empty DMA-debug bucket");
++		return;
++	}
++	hash_bucket_add(bucket, mapping);
++	WRITE_ONCE(bucket->max_entry_size, 0);
++	ctx->present[0] = true;
++	put_hash_bucket(bucket, flags);
++	entry = dma_debug_test_find(test, mapping->dev_addr + SZ_8K, 64);
++	KUNIT_EXPECT_PTR_EQ(test, entry, mapping);
++}
++
++static struct kunit_case dma_debug_cases[] = {
++	KUNIT_CASE(dma_debug_bound_lifetime_test),
++	KUNIT_CASE(dma_debug_sync_range_test),
++	KUNIT_CASE(dma_debug_sync_overflow_test),
++	KUNIT_CASE(dma_debug_lookup_retry_test),
++	{}
++};
++
++static struct kunit_suite dma_debug_suite = {
++	.name = "dma-debug",
++	.init = dma_debug_test_init,
++	.exit = dma_debug_test_exit,
++	.test_cases = dma_debug_cases,
++};
++
++kunit_test_suite(dma_debug_suite);
+
 -- 
-Juanlu Herrero
+2.53.1-Meta
 
