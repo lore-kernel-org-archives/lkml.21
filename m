@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370129;
-	b=L9C3X451uvf88zRl3DHgWsPkVI+6VTu3ZtUsrMMo5wmCHcYz6SLUjS/IgbaVjvv6kMaH
-	 z41Eu0vLy7iM27M4fKaRRvKOQTSYNKOgywHtJLb8E2vX2sqOXVQIsO0GOtK+IX5agyeQv
-	 63eGxeR+vpjTMiB8AnO8WG7HwZds5M/5/emYMHBI2gmJAGFAC0uZuWz833Myg2/tCiG4u
-	 w/qD3AObo12rLclsh5rZ0N/0D+h+GYXhWSamFGMaXhkpBxMra+vBeFwVkE+ywC8Pu6kAq
-	 uXSlE5RKwYQIXqrx64zEZ/2CDMj35IiamEw20tL3KrNQPgkY1HwAGABS8ADjPG8SjbQ==
+	t=1796370159;
+	b=hxy07cuecA3nU+R80MV7TDvHkaPqKNoyPwMAuijYJEmjVhurCp1fmL/Ln8fp7BeIKmzB
+	 rEuJkvi8IlxLYhdXmL8FuyldVPOQ2FSl/hgk+k/Dl2JCApGr+qI/1FOCOe8sVbLi2x0Em
+	 G3+peJKjAmc3302qO8IkrtRyMbO96PSsiCEAg9Eyr6o3ZsB3uNaA9v99Wrk0vinhK5+k8
+	 d4UgHcRPTqf7Kvo9u9dFRvB2rbYyU08Oy3FXjlOBC3R+PppJ5YmTk4VLDAeEGhLbFdtXq
+	 JnHuujB5OiRiAVU9hI+ysU79UZH4jXHuMYisnDLdCHCpCE6uG1rZHL/6ibcbHv4yaqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370129;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Vrg9/QwS7CJwPYKrHVKYtqYe6wm1glqP/mylrHYtgfE=;
-	b=Z5z06XbDGxvpu/Zxp2l2L4iIn+dhp6R2O6gQzqnyaYCh6phw+3jvxfsqIuTvK16sPbTI
-	 JIkTXS7hS3eRAd9yk8hQO1M/zyzhHueG27d/CkMT/64AQfXNkgWUcylTKG8MRal4VmNb4
-	 K4pF5kA8b4PCiw+eNjBr1CNIfMfPIEw8JXi6CLV8catNVruOJOSAHJB5HaqFLTILVWt5M
-	 HpU8m15Sh3oxwgQtzyvIryAWqMnQ/ZZuuUeTSa+hDCwan2pYDW7tbIiHpSzud/FGVljzz
-	 4A7+9nqU1u/iEAoiw7zTKg7K+0LwwsKkjFHvttwOqG9ksAAwOa7k3wJHFTtbj+8mO7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370159;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc;
+	bh=ce5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=;
+	b=o4Vw6xbjxJUndyY0iQ10ywr4NnrJFYlswmcX+zIBl7L4Ees5oQHorB+7nI9UuzGv5SFj
+	 uRbOR47cXpF6rg8ndi0PqBQsb1Ao1Ec0S31ocqAI6yitdU6a4KZDkTK+sLsLBHbrmvTpU
+	 c2RZhvwrde6ZKKFY8Mx80jGdKDeCJBDU7FIp+LDiLbnabWXx4T4PEEFJViX+YuIw/MbmC
+	 JCFD9c9hnSI3/Hr7crQKEvIAIrJjLv5nBGWBn9HvaCYzcCOfHGB6JBdJC5PjicX0Hns8R
+	 6dwfu2TfJ8T4F1jmwN7uBnAJJoZU2WXQvXbzzsGxpsQyMW9JzPTRUoDBjsQ7Gh/+jWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xm9Gy211;
-	arc=none smtp.remote-ip=91.218.175.187
-Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=kWEIPEW7;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02107606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:42:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02107606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B36606A322;
+	Fri,  4 Dec 2026 07:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B36606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xm9Gy211
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0IyJxmWrGXsJYBtn51vQievnvlfZbVrQOCmpGBJp5h4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796370126; v=1; x=1796974926;
- b=Xm9Gy211ImoNceKGz8fZga5pEAlJqwjagawNHlfVF4BL7vRPcP17nzj5JM/JEN5GtO56LyrP
- nGlqqUDeXCJwmSiHfjI6RH27aNqRZ/XlYB98tNMoNx7t0Ai5f6X0CBbWuonkAV/o9dbmi5ZADfz
- W5tnB5bu9ZyyklqYzULv3ILg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b98425db5bd32279;
-	Fri, 04 Dec 2026 07:42:06 +0000
-X-Mizu-Trace-ID: b98425db5bd32279
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 04 Dec 2026 07:42:07 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: hppiscas@163.com
-CC: bsegall@google.com, colyli@fygo.io, david@kernel.org,
- dietmar.eggemann@arm.com, juri.lelli@redhat.com, kees@kernel.org,
- kent.overstreet@linux.dev, kprateek.nayak@amd.com, liam@infradead.org,
- linux-bcache@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, mgorman@suse.de, mhocko@suse.com, mingo@redhat.com,
- peterz@infradead.org, rostedt@goodmis.org, rppt@kernel.org,
- vbabka@kernel.org, vincent.guittot@linaro.org, vschneid@redhat.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_fork=3A_use_IS=5FENABLED=28CONFIG?=
- =?US-ASCII?Q?=5FBCACHE=29_when_initializing_sequential=5Fio?=
-In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
-Message-ID: <1E3AAF9F-466E-46FA-9155-C885BBB81775@linux.dev>
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=kWEIPEW7
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B47WCNr426183;
+	Fri, 4 Dec 2026 07:41:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=c
+	e5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=; b=kWEIPEW75xrE0bPvg
+	39bjWiToGMSfY5iStylKlxR33il51MT6ZBP8SblfmSlmmLs5or+5CbpdMtvnhIO1
+	00XExGiOnKkDN/ktnfzxD5nucY+JDxp6S+RpMY3nHz7EgUFzqUhyEW11US3r8+Y1
+	y2Qo7DT/H0+OMwGOWGV8WM+6Q9zOaRkJJJx3BDuz9YzXLAU6IJAx+jRgS/kSxSPG
+	q7hGGzPSoVgi6EHn7Z5+5FT7o8xjJkq/Xl5spWfPOu+n3mMXiP3bEqyXRhLJcBO0
+	11XpV55tSpFdbRqaUvMTVUTO7j3vKQG6r4iOPKDbrgHwsy3zLit6QJ3sAeKGLaGg
+	xhXwQ==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jaud71195-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Fri, 04 Dec 2026 07:41:51 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 07:41:49 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Fri, 4 Dec 2026 09:41:27 +0200
+Subject: [PATCH v3 1/6] drm/imagination: Remove get_fw_obj_gpu_addr()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,54 +69,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261204-b4-commonize-fw-segment-loading-v3-1-84b4435fb634@imgtec.com>
+References: <20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com>
+In-Reply-To: <20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Kees Cook <kees@kernel.org>,
+        "Gustavo A. R. Silva"
+	<gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-hardening@vger.kernel.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796370107; l=1492;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=8iH000nnA3gLzcQQjDaJ6UCxN6ehPOwjRAQyE4EjKEM=;
+ b=YftpVptLRCe1L5x5vJJNR/4aRHHRlPiLg4jWGkDtut02oKFxJeRcu3YuZrM1mVxsGNI834BTc
+ a1LcfyH7MSCDx3iHXt1jrZfpQ5TMYhC62X79JO2B9UXAmwU/8RJUtB8
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX69h3PHk3ts+J
+ a/qZ+qPFhrvBM95AVOTVsRwvQGUaMJeXLFKT5sKmTN3dk7UP8Nxr5lQ9YcBqvcWWhfegA0ZBqhS
+ VvvGeJP1u/gNFYASGQxi6YHIFlNb0PI=
+X-Proofpoint-GUID: KuD0h364mvrimXD01QpvFMK1ZARHv-Pz
+X-Proofpoint-ORIG-GUID: KuD0h364mvrimXD01QpvFMK1ZARHv-Pz
+X-Authority-Analysis: v=2.4 cv=f8fdl+yM c=1 sm=1 tr=0 ts=6b126ebf cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=IP9JAmHCEJnWvg-4tKgA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfXyw/tT/dW8Fby
+ 4y8HsCObZPY/q7eSlPhNpSqAB7DpCpPwcOyRtAl1kuKfVo5kaX45NYrGgizKLxI2NJN42PZYAWn
+ bLOn5tkhtPf52Dg9kTnl9Uj57yH9wQNonxD0TbcUj7Eb0BeGlN/kb5YUmv2PhjxTNdzMoiITkgX
+ MLxRcoFwVIinH2RVKUQSZfASnpo07DeazS+96EdbhdbESY7NXBOD8fOK4Lg2wmfmIZyNk5JwfIP
+ QzXRa+iE/kP9Pzabjr9NBjdiiWetZfG2fWA7yI4V7sgY/cwhgTs+G8rXjZvYmskUaFoQKANTRtC
+ WurwBIKE6r9SnxPwqRSfez2HIBvfu1EIXP4sOYwBDoQ51XLOIuBsbtSglJiavmYxbdLm6JkOA6p
+ flGSzPclBRhjY9+9936SDBd9ZZlBm8IRfKE9MkM2lP/52DEtgbbhMZWH4eoq+gke8Y6Mf4DD+Ex
+ ccOQT23guOaz/i/4dVg==
 
-On 4 December 2026 02:28:03 GMT, Pengpeng Hou <hppiscas@163.com> wrote:
->When bcache is modular, fork copies the parent's sequential I/O counters
->but skips the code that resets them for the child. On a miss in the
->recent-I/O table, bcache folds the inherited count into the average
->before updating the current count. The average is used to decide whether
->to bypass the cache.
->
->Reset both counters for modular bcache as well as for built-in bcache.
->Leave the bypass algorithm unchanged.
->
->The issue was found by our static-analysis tool and manually reviewed.
->
->Fixes: cafe56359144 ("bcache: A block layer cache")
+From: Matt Coster <matt.coster@imgtec.com>
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+This is just a duplicate of pvr_fw_obj_get_gpu_addr(); use that instead.
 
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+ drivers/gpu/drm/imagination/pvr_fw_meta.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
->Signed-off-by: Pengpeng Hou <hppiscas@163.com>
->---
->The original patch was prepared with Gemini. Codex assisted with this
->review and revision (Assisted-by: gpt 5).
->Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
->runtime or hardware test was performed.
->
-> kernel/fork.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
->
->diff --git a/kernel/fork.c b/kernel/fork.c
->index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
->--- a/kernel/fork.c
->+++ b/kernel/fork.c
->@@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
-> 	p->blocked_on = NULL; /* not blocked yet */
-> 	p->blocked_donor = NULL; /* nobody is boosting p yet */
-> 
->-#ifdef CONFIG_BCACHE
->+#if IS_ENABLED(CONFIG_BCACHE)
-> 	p->sequential_io	= 0;
-> 	p->sequential_io_avg	= 0;
-> #endif
->
->base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
->
->
->
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+index 38a91dcb66cb..74a0e4d255c3 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+@@ -357,14 +357,6 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
+ 	*boot_conf_ptr = boot_conf;
+ }
+ 
+-static u64 get_fw_obj_gpu_addr(struct pvr_fw_object *fw_obj)
+-{
+-	struct pvr_device *pvr_dev = to_pvr_device(gem_from_pvr_gem(fw_obj->gem)->dev);
+-	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
+-
+-	return fw_obj->fw_addr_offset + fw_dev->fw_heap_info.gpu_addr;
+-}
+-
+ static void
+ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ {
+@@ -384,7 +376,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ 		 */
+ 		if (layout_entries[i].type == FW_DATA) {
+ 			u32 seg_id = ROGUE_FW_SEGMMU_DATA_ID;
+-			u64 seg_out_addr = get_fw_obj_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
++			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
+ 
+ 			seg_out_addr += layout_entries[i].alloc_offset;
+ 			seg_out_addr |= seg_out_addr_top;
 
---- Thanks!
+-- 
+2.43.0
+
