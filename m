@@ -1,73 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420425;
-	b=OyoPkRc9/Dx51yMYMI/ZY2aikwzBSDvgIp5HxiATqO5kZRlXK31hx5YZeWNvGkJR9Yom
-	 NW0D6V5wuW1VeozzXaDUTFOIgyzcECtrOIClwOfAGoXocKJphSQwAU/1XU5wDlHMoHzrl
-	 dSNDjAR1o7SwPQayex+xbT1DedyoUoZlW5QhusBahDGd40Dsrxna8OQqVoHsqj9RbIf/V
-	 nJTwiCcunkNTfq/JTr3hnvsrZrEA/hN9ruEFdaExV0jR1NmKNIzocY1N9fvvTZZ7OCvKU
-	 PvTj4CX1+VNri4DX+99Scya6An35pAtaXq0xlZEnv2+d2R8RhBSZvjraqVGUGPM86Mw==
+	t=1796420431;
+	b=PfD7biTWujNmk407ahYx/sNtURdLOO/8+KygKMrE/X+ugMZjx9ZawPRB0h6JF06je9hz
+	 +ATvdgsNO58/RSDpHLznz2leP86Ta+29mmX2CHPj9u3AxrVncqvyHgIOkCo1PJjXIx2oC
+	 fESD5q4cP4VuP5H2+jO9u4YBCB+h51Qi6G9xMnDeFOJGNXwilwp3ZF2FpvOFjawkW+6sE
+	 ynZNa+RG5k6BI8NgEmD/X1qfxj4KWIS3S5WyLGcRmncsU2Ik79ssAdLnIx0QE32Nx5jLe
+	 t9qbY0w3js6ac4dOXHEx0TND+ZK/zqfbV45CB2bShQpVXe3RsUwqDxgXlD0gBemrOtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SerV2p1uZUec8JU+Kb5gHKalkcu7E6oyVUpKA0ATIX0=;
-	b=J/TQOTSCpelkO1jEEbR4LeF7/ticfoCHITO1nc7xq3SiCMZ1BCu3rzoPvw4f59jwXMMR
-	 m8HOHMQgwJwWgQfjPQ4R6FcyM9nuYJAFF5HxWjn4LWlt9PAffROCGLsbXLrEFASdMIe9A
-	 rTDcrF2VsXO76OOledNHWb7bE86rYs4Ebkz4BbBDtrpgWaqJRBNA+1Vc8Fxt0o1cMklro
-	 8rCeuttvv1ahh68cslISEArfB35j032uRUgGBPecG1bfTnvEC2GSDRP25Qn4zzfRBxrRp
-	 g9rX+LCzydGM1+Cx+HQrpxY1xhgdr+mt6c/9jmW6jfQ0F9jVifZKmwMojK/dAzEPGWw==
+	bh=Kdib5ea/ubnaLab9lkNJm9T7zuZRznvnFCyt1MWB0hY=;
+	b=rK2pXZHbQ6eQj0zWvFtOQSfyRmMXXRngXQISVoX3gc63oRFB+NqwnzBWot8ZJXnqf6Kk
+	 /N/XSLbgzn7yc+SNNOVQ/9XYfYY/xR8G4551FcFuj2O5D7YEP/8r4IvMZcVXYVK9bhDot
+	 pi5Ot6rsmCw4IklbuybH84gm6N+/bFhlvwdOLSkjE3gcs3QuxZehxNcdYnma8pQVRADWc
+	 QzrR9uTpvxS2t+qAvMxc3YB5X1nHz8spOQWsBTMIgb9/JsZ8cctx6pu9xnroie4+9PLPF
+	 oEzxRBYUap1LJQ9C7iQbW59M+SAdzKiqo87mq//YP7fX1/ENXRsLS60GmPYBavbR69w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceS9cBFt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGkby0x4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1B260A2617;
-	Fri,  4 Dec 2026 21:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBF260A3819;
+	Fri,  4 Dec 2026 21:40:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceS9cBFt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F121F00A12;
-	Fri,  4 Dec 2026 21:40:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGkby0x4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E79B1F0093B;
+	Fri,  4 Dec 2026 21:40:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420425;
-	bh=SerV2p1uZUec8JU+Kb5gHKalkcu7E6oyVUpKA0ATIX0=;
+	s=k20260515; t=1796420431;
+	bh=Kdib5ea/ubnaLab9lkNJm9T7zuZRznvnFCyt1MWB0hY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ceS9cBFteHc3jk6Yr4Rpm0RHcxi5ELHNwML4a/SAdwRpUujwnz2Vys+4kAkiXN1cM
-	 VT8yv66C9cUsLuLdqQ84Eq4NE5M9dQvqxWCHeKjs+rNTvrqLrTXqFc+YDX32xSUOvn
-	 Y7iN7LmE6DV3YGITO0bt39fFem7REYof8/EDfN5yn4LAPFQb+DCHVcHBH7wVcPymUk
-	 0Y91HE8GMU3RU9mzZX0gk9xujqAHCl82yBFWSfbjHA6G/qefrzujqqaTChC4ivYgJq
-	 Z2YNelunObRQpsXncI+65sL7tAUbYv+2n2tQwrCUqHWv5rsg+Jzt6bMn+LBX4lCCuQ
-	 hi6/HQ0LsLrSw==
+	b=IGkby0x4kQ1cUV39RgUZi136f+IuYDiPIx1xIOh+SiLNJAcAreghgum3u4DTY72YU
+	 tSKlcNY+ld2cab8+esS0MmjSZXsvEPebdWfvzblPhrp/1hClcCINE/UvvTHH9FO8/S
+	 VqF/LhW/BJKf6S+k76eZmPw/s+IMmRhFJ4z3dWMCO2/ZtLphYqHQZZYnHGJvDJFnU9
+	 mEQjLadpZSbEOqndsT+DkUGc+OIKvakef0D6mvPgNrbOzghbJpEUY5RVJVdJGucEZo
+	 EeOPkFcipPjkNnu1phl+A8gjL2jFgKYSRTWWhldmBSfyj1+i1LPKttqgmUjoQyh77i
+	 /sKhnVuoz7TgA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Sean Paul <sean@poorly.run>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Demeter Barna <me@fromdisposition.org>
-Cc: linux-arm-msm@vger.kernel.org,
+	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+	Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org
-Subject: Re: (subset) [PATCH 0/5] SM8350 GPU: memory bandwidth vote and speed bins
-Date: Fri,  4 Dec 2026 15:39:48 -0600
-Message-ID: <179642032011.1328189.16604047526040007146.b4-ty@b4>
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: Add audio support for Nord platform
+Date: Fri,  4 Dec 2026 15:39:53 -0600
+Message-ID: <179642032024.1328189.5485563339807586111.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261105-b4-sm8350-gpu-v1-0-a7175cdd6512@fromdisposition.org>
-References: <20261105-b4-sm8350-gpu-v1-0-a7175cdd6512@fromdisposition.org>
+In-Reply-To: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
+References: <20261111073121.3707030-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,22 +72,33 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 05 Nov 2026 13:29:59 +0000, Demeter Barna wrote:
-> Two things are missing for the SM8350 GPU in mainline.
+On Wed, 11 Nov 2026 15:31:16 +0800, Shawn Guo wrote:
+> This series enables audio playback and capture on the Nord RRD and
+> Nord Ride (nord-ride-embedded) boards.
 > 
-> First, the GPU never votes for DDR bandwidth (patch 1). This fix stands
-> alone and can be taken on its own.
-> 
-> Second, the GPU speed bins are not read, so every part runs up to
-> 840 MHz: parts validated only up to 738 MHz run above their rating, and
-> parts that support 900 MHz never get it (patches 2-5).
+> Changes in v3:
+> - Rebase on next-20261110
+> - Drop RFC tag as dependencies are cleared
+> - pd-mapper: Add adsp2 root PD (instance 124)
+> - pd-mapper: Add missing NULL terminator to nord_domains[]
+> - pd-mapper: Explain ADSP root PD and shared CDSP root PD in commit
+>   message (Konrad, Bjorn)
+> - gpr: s/nord/Nord/ in commit message (Abel)
+> - ride-embedded: Add missing space in vcc-supply (Konrad)
+> - Link to v2: https://lore.kernel.org/all/20261021073633.2163128-1-shengchao.guo@oss.qualcomm.com/
 > 
 > [...]
 
 Applied, thanks!
 
-[1/5] arm64: dts: qcom: sm8350: Vote the GPU memory bandwidth
-      commit: 048a28a68999048482bb6834b61112592c472bfb
+[2/5] arm64: dts: qcom: nord: Add gpr node
+      commit: b8a7c8c8d80b4ced0b5bfb908125f8dd4f3cc749
+[3/5] arm64: dts: qcom: nord-embedded: Raise i2c18 pad drive strength
+      commit: 16769b10934b091529c15c8157f30c79e88f0017
+[4/5] arm64: dts: qcom: nord-ride-embedded: Add sound support
+      commit: df7d97ce02430e3bafe2b6a2bf5c214de22e5859
+[5/5] arm64: dts: qcom: nord-rrd: Add sound support
+      (no commit info)
 
 Best regards,
 -- 
