@@ -1,67 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392918;
-	b=uDDW1DgamobZ4atGdyQgKVo2YJR6F8F0NJZMa3eKXBjkXdJ3B4aesJpCY/uPaszp/YF3
-	 mygsajACvPdOKo0nPt8OesLIgADbleMnE44VUAEhYABYQhIBdHTPoqZtHtnnQcbn3p3Lb
-	 n8+5tv9mbvS5ViH8zqcOHCeus+dv9iV0eSsKKEdaNIV/br59uXJ8yiwFz+vi5M0i4Y4is
-	 eS2d6lsHE/fF41rG4x2bsmiuS+gvn+Hp5LOlQIyykildktxXmYVFyT3yQK1yA7LDWGmBi
-	 Vjwt+S/5YJhoO+WkPzggvWMzP69aeV3pQhMkJQ2kNJa2h8D8odh1x90TMZvzqreh31Q==
+	t=1796392931;
+	b=4GuGFqBEJY7QdLNd2h4433nSsRzQNFJOnKf40YGPqsGZJHqtrca0Qz3rpc9pzumojS6I
+	 XxpwfVFG62K6066wVKTl8RLM/x7N+aWKkSMlKfebM+u2+FNhU388ISemddXFxYgdTYWBl
+	 LrzXWJlPYhbtadOpIQBGQZENl59vxvsaxLSGTPKKYCY5oi1P/h1YKHJQVejpxsFmWeGFK
+	 y3WSTXgTZ1m/3KexZJ9fFxX5U/DFLLTtf+iKG3abCiwghx7kp40sLcHJJl8U15v8P3K/+
+	 h5pajPbYf83jjpCM4e/mMmlppf8142htP6ogoXTG0fTDrZ0eNhyYj6QW4HCndgIvhOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392918;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=5NRx/e/jEI9M91VkK9DHKq6dRG/acnSX9QDFd+dSfoI=;
-	b=iwE7Gv64ZVGlZOY7i35TtAgtJTHEFfcl96bCZoJwYfZ/0oKMMR1zyY/UTcnuM7xQ9yCs
-	 NiLfLKRxROhZ8kbXRlEmsq4H8ap2nSVvwsa+A6jzQ2Z8rZ/ifnrGn+s96COx5dzijDHU5
-	 c5Vw0kpNjyzSLC972TuR+GEgS0sakjSrHoACvVuDH0d99bdSolDQuLtzZDKWpz+WFUXa4
-	 MVvRnBdEaTwo1kGUP6RYEVePm0LYPpkpCZLD5oseW/wJqrTB8XP7dXrsS/OTyLTR0W3si
-	 ogkDsc2j4TKvDLqVeu+QRvyH0/PYJjBAcHs3IP5htNiFH62IKF7Nq5z+9jAMW7+bDgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=oV9sX9EAwCFTq7T1QkW7z3OiOvOnTVm1rzxJFWfdbQs=;
+	b=CEIZf+hDhJUpB2eNN9PceYlix7W35Gfd3zXQ5S5sZuYlioup6LKreergUcYD8j5WbuRz
+	 K+K24PKl/sszvsi/4sz1AGxfiAVucjdzpzRgqem7/zBzdSQRJ0h8q2YPrhs1Ms67292S9
+	 PtJ10TKhUZIrKYB2sPAZqJOJReVnwMlckBJYBxo6U07u/vNOc/xhA3ZqcaGRvH+FagXX7
+	 oY4zSYiYGjPFQ1kzhx4xafhwqCCqK72N+1aEUTu4wjsq+tVB6uZhrDolRvCIeOEfJ92bX
+	 Z770TjmfaiSeHv2FqVuKRaBxlAsgT8CeNKvgf+mEWpVKKFKa+8dA6mq2fahbNtQnUkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gyv6/qcN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cmpxchg.org;
+	spf=pass smtp.mailfrom=cmpxchg.org;
+	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=Cul1RfrX;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96E4606A32C;
-	Fri,  4 Dec 2026 14:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323E2606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323E2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyv6/qcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0D61F000C2;
-	Fri,  4 Dec 2026 14:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392918;
-	bh=5NRx/e/jEI9M91VkK9DHKq6dRG/acnSX9QDFd+dSfoI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gyv6/qcNWQkh4gGHWL0Tf1n6NtObDubIidvBgfVa6VYD7XvfcJZ/kwb8XoUvpbyHa
-	 CjeEc5D8w4o6VXL137FhsCsOY5O/bCgq59slf7kS0Ppxq/j7zlXfrJU2405mY4vwFM
-	 xtT1GH61O6tE2pbaBubQ4SOk97sZ4lXWGDCslvyy4AuzwQk9OPUkm2YApCIPi6XdC5
-	 XJfW8LPjVBweaw1ToRS1++TEx09OuLS2VCDAaeQcPlB5Kp8WWULij5Ez+tmJkCe73D
-	 D7L3zsvdDBq/W3R0tm6zuCwke9aa1+DBVMp6X1BZ3lMQQUhxje7bJfMw0Nh4hyuTlo
-	 /1TuptNBAk7iw==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Vitaly Wool <vitaly.wool@konsulko.se>, Jens Axboe <axboe@kernel.dk>
-Cc: Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno
- Lossin <lossin@kernel.org>, Alice
- Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo
- Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
- Lorenzo Stoakes
- <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, Igor Belousov
- <igor.b@beldev.am>, Vitaly
- Wool <vitaly.wool@konsulko.se>
-Subject: Re: [PATCH v3 2/3] block: rust: add `discard_granularity` option to
- `GenDiskBuilder`
-In-Reply-To: <20261204114322.243697-1-vitaly.wool@konsulko.se>
-References: <FHA1L3XkvQpys1jd3WBYnIx90PNsNAh2SZg5MiiQpj31c5Agu7964PMowq_wrj8ztMcjmpv5E2VYjsx_RK-XVA==@protonmail.internalid>
- <20261204114322.243697-1-vitaly.wool@konsulko.se>
-Date: Fri, 04 Dec 2026 15:01:46 +0100
-Message-ID: <87qzfx5elx.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=Cul1RfrX
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4c685c751so7792597b3.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:02:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cmpxchg.org; s=google; t=1796392929; x=1796997729; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oV9sX9EAwCFTq7T1QkW7z3OiOvOnTVm1rzxJFWfdbQs=;
+        b=Cul1RfrXHkeLb0U4MDQgSC2M0raPT7fSn0o8PTJZw6/Oe9t2lk53lz9LjE/fy1VaSp
+         IsI5VLp+0VPN5Ys3FJ5+vBwi+8KTIjG8gDuHZKPNPIwd/CRFx5TyoNz2fn8tOdxvPbr3
+         2adjbtUVuN30nXkIrKzUIMqANfbxCHL09rB6UGmK4qp0l0YdQGcgR8rKZvLzbOd465VO
+         JYcy+1961191mUsMtAeAg65gyYq1sB29WqtTedUaFWACf6Ys3aqGpqdvtLg9oDvW8xox
+         m5lQNP0asMz0jurQwRF5pi2oFhMsIWiwluOBt3vhd+HGh3pTys38t3pHJTAZhxT1UIs9
+         z6PA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796392929; x=1796997729;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oV9sX9EAwCFTq7T1QkW7z3OiOvOnTVm1rzxJFWfdbQs=;
+        b=2YCbsA3Flcil4kO/5rbyZsGXnTbj1iBJZs7skyOOvTIbGnwar5Sm+CtSCJNZtnuua4
+         enHf/Kgd+kc6BG36xDeL//7eGOF9FnIvRaw0R+9PYXXS/Knuwp4aT7nxH0cOMKMLs5Z1
+         D3ywneBKtO4guFRrqsby/c+aZdS6poVWzX9SYUgC/uBHYpL0kHQmTL/k3EYi9QKEEJgy
+         4Lzdo6BXGhXCgAUvzlJ1cUnwZXIaSXn2gahFEbYsxnPJJViCudNs3lLuWafBN50zlEGv
+         VGfzAqMOPsHJEO6evLvMhsF7UeZ+v4ZvWEHqnuz/aNP/cdU5mQLIdvK8Ckb8D88WM2bq
+         GxYA==
+X-Forwarded-Encrypted: i=1; AL+hErHMH8INscix8OJIZm2KFuwSFAhNiL7IzOYM7i6FevwmTuic+3PPq63ocdtWmW3dzOGSRBFXUP2aRu0z00s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwpVEI+yWkUdXr4p0qyzaR9VlQasIiLmHFReNjZKF2Bx2oxYZ4
+	59iAwgvkdy8/m6tEZLOPOgpDzV5bzoR8qsPlKMLggxSI7rAqpBHb6mI76SCHN7UupnQ=
+X-Gm-Gg: AZFdTZd5DDmjs4jsuAaFspUWuXImoC9rqr4t2FjjZagCSY2eYTDTZ+VTojmMaHuZDp3
+	CPt+K107UeHMZxsL/Z1dZiDVZTh394GRa+BRsDPoll5sSfFUMr+rRbhcqJIXFxbPsUceH/UpM6Y
+	QPYv+BjCBpnHEi4TbmTQ2GaDM44WxF1oNxrUi+He/EAq1vu0ryl6+OISjPoeLez+0IDvOz5RK34
+	QsbhQk7Nc5HPHP21FV+j20OhOfpvnN/L0yDxn3HSniHRiO2kIX449DzCDlvivkgcLmLziYGormZ
+	yEHyhD14/pFDzWOhWPnaPzPmMwMhKr2wZ/ayBeoFMe6eNovDUneW9pBvF90i/KJrWvveuq/SilY
+	VPgsn436ET9prlesfgFCnYdu8NN6aS8GUX7LDyu1D6u+0mg2eI/5Z9tRIZLymAilyNeAuq4TTR5
+	WFsVlGAKitJg6J7FgwZ3k1sFUdh5/YjqUyWyGasOIwECQ8aD1MrjdcIdYVgq4NZYZ67IrHQp8Bv
+	hPSVp8K13xPoVgdYg7DTg2/v6atP6OkNB30TzVmqut1f5Kt89rMeb5e8dhgPkJl0B3ywuB6SNc3
+	d2NM7p8jJnBhwSqDM3qeI0e9DA==
+X-Received: by 2002:a05:690c:4913:b0:8b4:deb1:4aee with SMTP id 00721157ae682-8b659da20a1mr8621907b3.14.1796392928878;
+        Fri, 04 Dec 2026 06:02:08 -0800 (PST)
+Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d8463fsm9970407b3.26.2026.12.04.06.02.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:02:08 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:02:07 -0500
+From: Johannes Weiner <hannes@cmpxchg.org>
+To: Hui Zhu <hui.zhu@linux.dev>
+Cc: Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Down <chris@chrisdown.name>, zhangjiao2@cmss.chinamobile.com,
+	Alireza Asgari <alireza@asgari.net>, cgroups@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] mm: memcg: fix zero throttle delay on 32-bit
+ kernels
+Message-ID: <axLH3-MXFm8MMFLC@cmpxchg.org>
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
+ <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,28 +105,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
 
-"Vitaly Wool" <vitaly.wool@konsulko.se> writes:
+On Fri, Dec 04, 2026 at 03:18:19PM +0800, Hui Zhu wrote:
+> From: Hui Zhu <zhuhui@kylinos.cn>
+> 
+> calculate_high_delay() stores max_overage * max_overage * HZ, computed as
+> u64, into an unsigned long before shifting it right by 34 bits in total.
+> On 32-bit kernels the store truncates the value to its low 32 bits, so the
+> shift always yields zero: memory.high and memory.swap.high throttling is
+> completely inert there. And since the caller reads "penalty_jiffies <=
+> HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
+> skipped as well.
+> 
+> Keep the intermediate in u64 so the shifts see the full width. Also make
+> the function return u64, and the caller's penalty_jiffies u64, so the
+> value is narrowed only after the caller has clamped it to
+> MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
+> unsigned long is already 64 bits wide.
+> 
+> Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 
-> From: Igor Belousov <igor.b@beldev.am>
->
-> Allow Rust block drivers to set the discard granularity of their disks.
-> It defaults to the physical block size, which is too small for drivers
-> that can only deallocate larger units: the block layer splits discards
-> larger than the maximum discard size at multiples of the granularity,
-> so with a granularity smaller than the driver's unit, a split can fall
-> in the middle of a unit that neither part then covers in full.
-
-This change is part of the dependencies for `rufs`[1][2], the Rust UFS
-driver [3].
-
-There might be other things you need in that tree.
-
-Best regards,
-Andreas Hindborg
-
-[1] https://github.com/SamsungDS/rufs/commit/dbdc0839f0e7eb89a6a203703791a6146827fead
-[2] https://github.com/SamsungDS/rufs/commits/rfc/rufs-dependencies
-[3] https://lore.kernel.org/r/20260912-rufs-private-v1-1-716db733e655@samsung.com
-
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
