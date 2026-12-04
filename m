@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363916;
-	b=4/uBfLTseQv0Zc+JGHQL8DVUqE/wdLXRzi/dn39l5+eEwwLDMIy5UhqQcjXO0X9/CjAs
-	 QK43KfS2s4ha4QD3vZLDXFGi1Ugbhv28ycEQyLdYaFsWSXHHTRnoNbVzUQZxdld6HydnG
-	 OmJ/YLUQk2345xREK3Hc1erBZ2vkXpKopAviG2tf/YSdi/jzlE2BIIcMYm4KNHHpaASAw
-	 PA+jNqwcSPYBUPxQrt545sOiMXAjPFKu53XZHJgQkMjzI6l2ABhg2LVoLB2brsvqHvVBY
-	 Q6/fiS2GEPe01bkBY9LC/+NPEHbCSqzu4hzY91N/56czhaUPedTQt1cjuwr169vsopQ==
+	t=1796363968;
+	b=3xGWTef11O4QY+GzhjFXqoZ/tdRBx1bWgTs1qt82xDtiiNk0yvMhJzrN2S5iQcygASXa
+	 +rYWIL6GGZSOf5OxS99pAPw2JDMP8gILET1HACrPC2hHrcQ21a0rI/A+8LNVYJQe94OME
+	 Osqufj0uPw6K+Wim2V0nrqlT4nsyj+D7fYmjiPD1c+0CTF65oBbxvvKg54PVCS9LW0R0p
+	 pW3ViNVzxyC392i81zTtmT74BmMvXU3sUjeOgyImiVUJgSJmvmm/q2aDzoEJVpZFb/bbU
+	 9zlDfSwRII0x3mKz1BQmd/l8slG20W3hjinWpqiwzvMoqK4HdY4/TzgsqyU77eos11w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363916;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=60iDqJyfmcOvT2rglRRRI0RPjqtax3udNgCfrJGnBjs=;
-	b=h+q3F2+mDK3mtpA8zLec0zvMBVWbz5Tp7MgO15JJjjMxzh1owoNo6Sy4q6V00Sg3KfH/
-	 avX4L4migv6SY8LJ9gCKIqc3wQP4s2CJEYkjIe3NlcDMiNFxvnytVLO+G3xrku/OCoKtw
-	 /OVVLW+mXMm+p8wv8/WkmF+NQizsaw+h9yls468thfvjyxZqxzjWtiXHqY+9N2NZhtW4w
-	 YqSzCSN0yg6HhxOCT6K9dJ7hMZFuqmmo1zsM/A2zcPtcKUzROPR471C5/L/R+/Fy0sYPr
-	 ILnyAjAEUFaFbH50TKfvOqLfLjLck3G5fBMfzoBU6ta46khrBMN0ACdgBMUb5MMQS2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363968;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=s8azYgSaUEoDxoqBxPaRZyisapO4bKxMrsKo4mR3SSs=;
+	b=D/9SokMfvfKvUqccV+vVzzBK7QIR3V/tb0AdMMpdqVzcL6yDlTmrVUrPjAH68aBk7F91
+	 IHNhXvRerApWbfYLC2uDTebJAmcSft0fw8IC2FOeRU5qUgR0pDRvIGv5E2ZQCVeKjivMQ
+	 PRvjzG2DnwKwulnG9uObNMrq/12dLb9KSyp9LBJfcNYptbL7vK5Q338EEPqnKrEKLGjTr
+	 s7XDYCKLw/TkFgW8dDowR8YwYCJWOzgGj2MeP4agrE8PIUpmPEVXpfgJpKZxR2tKsQCam
+	 HigZ0SYGep7xP4IuukoNu4nTqUXbH7ssR+f1GsTTudnpB1yChlYHJoQVRUWxKnJsR6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+qdvGEw;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F5A606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F5A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=L1gatg11;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6D57606A32D;
+	Fri,  4 Dec 2026 05:59:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D57606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+qdvGEw
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c1a3374400so258731e87.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796363915; x=1796968715; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=60iDqJyfmcOvT2rglRRRI0RPjqtax3udNgCfrJGnBjs=;
-        b=W+qdvGEwrZ9tU4SakqVGSB+McW/8rJM6J4CR0O84mawIaz0xzZI4XEs2mPrHAyu4UT
-         YjL/00QTnOJ4ATKiaiJj+jj61jpAWDE3k9Vunx88RdASCxBdxuL5I5wNqLma5eUlmsI9
-         8Bm/TjuLvMi0uyDi2ynOe8692JIg45QTNsxY/1SH3KigItFZO55QPTSnRohtZOiGV4NR
-         b3KWfjGNM+qsmZLuBTpVSuej3U+A2wXabRLq7DeAFfoZEQjGGUmaxAnlPKLj7MYpsmb/
-         tN0M1ZDrtAaUz2GuZnyDmcxY7uQN2N+m3TRqM9x9pnU7SYqJDR4krr5MF4jQWbW73Gb+
-         W01g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363915; x=1796968715;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=60iDqJyfmcOvT2rglRRRI0RPjqtax3udNgCfrJGnBjs=;
-        b=DcjwZAX5kmKD8wWhBE3uUIELv30V6IiuLnty9UGsqLhHppA2RRFfmmZsdBWNbppRM5
-         jncHkKeAThlS/C4XNxTmxL2TNHite1YFEY3o8SOZSYX8iZGwTkT9kVMRKofXbfFUgUFY
-         aBrS7QoOBpyPRY8ysDnHtgZi7wZwY1TXpk88PWkWogcYv/VFbz6tJ5RYQ1TinrlKUKvb
-         xHTvfQatDw5JGV9etABm7vZCAjPIFCxgC7ZPjkQ+NslUw2C8Bm4Nv5qWaLAjvZd9xl7o
-         XmJMREOS6dDPvj6Tma4uqHsoCLnIEiKdKb7l209mmt27x3vQejpTtkIEcNW64l6E/fnS
-         CQbA==
-X-Forwarded-Encrypted: i=1; AL+hErGOrcAdm7yPCtB3KzGGfpt/D2f/J7ZOg5EZUQKHtg5Q8lQwJ9WzUKSPvtnD0V87rILqVvDl47b5P+a+hWk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aT+lJdImwFpDvgSrmdQgR9oWer4DVWd096Sn7LXSRDzjWYkqn
-	yMa3OZfqC2Kwoq+AMEHOV/cs79HBVE612zR6s3GfEmnxAJuOLY9hs+ZD
-X-Gm-Gg: AZFdTZc8czY0zdhEkNgIux9TalGOn7xqiQDVWhucZliHGGNGZdIJRt4mgR0QEpZtyVK
-	NTLHyUEh3PdqC14pcH+gVC192wscGBt6TLyAQMtwIC1HWAexK3LfbyJM5rW5D6NVuJ9XIXepUNU
-	vcRvDV1btIgmxXK/ddrXB5SBZeyoJSndY97EFkYFUq/CGBj8UVUGu07EY1WM6QpYwY/eiazNeE6
-	hsqjR4aVL/vy3UJ0EyLRM6RndX9pTfzo8imUcTKivnx+rJQGZGR7FJtF9zWuYQQ5GquuC81XWNg
-	1ah7B5bWjU5HS7smXkQVRv2frS1/xp7qNrXOJ109ken4UtGil+39vN7VxdrJHoPck2kPp45s/Di
-	85Hk9l12EzZq8wfkG75xi+D0KkAHBJPK2H/aV8CflbStLQ9I7j4aZEade6GvV19K2KaQv1iyMsD
-	RmEqNs3WPIxKukyix7WNZqXPB6zhLWuMECAro5ICb4ygu+v6/XrqqTAD6A7FaueqFXZjljfCpKt
-	g6yYwLgZa6cSzp+fNDujPxmWcQMty7imPbBXQCbysjbHDrpXcJa2d4TyjP/fHZy9hdXZl9gTTjx
-	qK2EF3DieZi8ZqhQMyZ7eUJUFdf2XgHoyQC47qVMgtQmMr+ox1Pg4RPGo6hRb5KXJP1+ewKekwz
-	8RKbTnEfh
-X-Received: by 2002:a05:6512:1044:b0:5c0:b5c:4052 with SMTP id 2adb3069b0e04-5c385f420b3mr182906e87.2.1796363914612;
-        Thu, 03 Dec 2026 21:58:34 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037d8608sm3921801fa.30.2026.12.03.21.58.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 21:58:32 -0800 (PST)
-Message-ID: <5a147154-c37e-4438-86b6-2e4639781f4e@gmail.com>
-Date: Fri, 4 Dec 2026 07:58:30 +0200
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=L1gatg11
+Received: from [10.94.176.68] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 65D1720B7167;
+	Thu,  3 Dec 2026 21:59:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 65D1720B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796363966;
+	bh=s8azYgSaUEoDxoqBxPaRZyisapO4bKxMrsKo4mR3SSs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L1gatg11vXYNNb5vXkK+Eun3uTkKy6p1bPPGlV5v3xuGEJ2Btwawwb0idin/jhIAR
+	 PlCcwQYkZb+G68kUaiWf8PgUcpUX3+5c3+5S/TUvtH1qkak3EHevPww02hTKvk7MEx
+	 vW7eYy65dvzITIUh9ygEUxUCeNtH2HreBTiIK1k8=
+Message-ID: <b17d3252-ce8e-4d5b-8b7a-ede04be10e69@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 11:29:02 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,77 +54,127 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
- <axGiSc4pD_tm0lv-@ashevche-desk.local>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <axGiSc4pD_tm0lv-@ashevche-desk.local>
+Subject: Re: [PATCH 02/14] soc/xilinx, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>,
+ Etienne Carriere <etienne.carriere@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Zqiang
+ <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-2-32e62361ce1d@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 03/12/2026 19:09, Andy Shevchenko wrote:
-> On Wed, Dec 02, 2026 at 03:39:21PM +0200, Matti Vaittinen wrote:
-> 
->> The BD7971x are logically similar to BD7970x. Main difference is the
->> amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
->> BD7971x use 10-bit DAC word.
->>
->> The SPI data format differs. The BD7971x requires two least significant
->> bits to be zeroes, and carries the DAC word in following 10 bits. The
->> channel number is in highest 4 bits.
->>
->> Add support for the BD7971x family of DACs.
-> 
-> Subject went wrong (w/o required prefix).
-> 
-> ...
-> 
->> +/* The BD7971X uses 16-bit data transfers. Four high bits define the channel
->> + * and following 10 bits define the DAC word. Two last bits must be zero.
->> + *
->> + * Let's try having the 4 channel-bits as an address and following bits as data
->> + */
-> 
-> /*
->   * The multi-line comment style should follow this
->   * example. It's even inconsistent to the one used
->   * in the driver.
->   */
-> 
-> ...
-> 
->>   	struct bd79703_data *data = iio_priv(idev);
->> +	unsigned int tmp = val;
-> 
-> This signed->unsigned trick begs for a comment. It's quite easy to miss and
-> someone might introduce some issues due to that.
-
-I was a bit unsure whether to do this or not. With the data-sizes these 
-DACs use, this assignment shouldn't really be needed. Still, leaving 
-shifting to be done with signed int felt a bit error prone, in case 
-things change. If you agree the assignment to unsigned makes sense, then 
-I suppose adding a comment is good idea.
 
 
-Very valid points. Thanks Andy!
+On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
+> The event manager registers its SGI callbacks at CPUHP_AP_ONLINE_DYN,
+> but names the state "soc/event:starting". This is misleading because the
+> 'starting' suffix denotes the earlier, interrupts-disabled STARTING
+> section, and not the ONLINE section.
+> 
+> Rename it to "soc/event:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>   drivers/soc/xilinx/xlnx_event_manager.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+> index f733dc42b3b1..41ea6774a851 100644
+> --- a/drivers/soc/xilinx/xlnx_event_manager.c
+> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
+> @@ -550,14 +550,14 @@ static irqreturn_t xlnx_event_handler(int irq, void *dev_id)
+>   	return IRQ_HANDLED;
+>   }
+>   
+> -static int xlnx_event_cpuhp_start(unsigned int cpu)
+> +static int xlnx_event_cpu_online(unsigned int cpu)
+>   {
+>   	enable_percpu_irq(virq_sgi, IRQ_TYPE_NONE);
+>   
+>   	return 0;
+>   }
+>   
+> -static int xlnx_event_cpuhp_down(unsigned int cpu)
+> +static int xlnx_event_cpu_offline(unsigned int cpu)
+>   {
+>   	disable_percpu_irq(virq_sgi);
+>   
+> @@ -660,8 +660,8 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+>   	}
+>   
+>   	/* Setup function for the CPU hot-plug cases */
+> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
+> -			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
+> +	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:online",
+> +			  xlnx_event_cpu_online, xlnx_event_cpu_offline);
+>   
+>   	ret = zynqmp_pm_register_sgi(sgi_num, 0);
+>   	if (ret) {
+> 
 
-Yours,
-	-- Matti
+Looks good to me.
 
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
