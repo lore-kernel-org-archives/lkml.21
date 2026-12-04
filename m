@@ -1,70 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796404802;
-	b=gNTYifG4WOhdCL5L9suRbCmagCPURam+Ptx3fZ0u14Fto7TSI5YfvEe5MqGinrm5GfZG
-	 rMpwd8+mERywDmwYWddoM9fl5fDK2/+OLnUmHcMe9J5t3m5Bk0dHSC+XaAUaYsF8QILW5
-	 QoIbOObkOeRJaJDXZqqcdrd3id6t4Mc5G80DeKGBNl2ljoMELd8i3iJP1ghJeebv8Euun
-	 l6ONo9Z4mVsAV5OC1A51Qba7O/ll3VDgyrXaNPkRWcKMbMZ3uRVjsZF88/dJbvG3hr2o6
-	 fUEovtPQMGK7gx7T8waOmpJQJ3t3fpsprjeRuNa6xM9DT5L/cp9sQIdQd/SxbcHm2YA==
+	t=1796404804;
+	b=T7jvz6KH7gJHEOnqjRC2lrBCSSqOYzjE7Vpz8HoVPhGi9cHLHhA7Z9areC1ZTmBs3SmP
+	 oh99F4gV98jeI8eWW4il6jNLp0fvinPJUaPD9GCoETbtllIOlS/5UzWo4I5IHJ4s8ERcw
+	 /3JN23kAbdrd1OMMzM2AgParpP4JPdhwQuIqCvZx9qw/WFLX4cU1Z7p3mT8N4GAudFWTx
+	 EPqon9GxaKlSOS0enj2TU+sgV5gFCbnQDMEVWugsfvrDKgFp3LB3apr3y8QYx0VsSD/OP
+	 fWqSpnerqtj9vB6ImXWGGflOX6yS9bhc54tmsdoVsc+GJARlKUMZ3ETCtpV8vz3U8Kw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404802;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=eFbwz1GWbjc7WyEOzEz29QgLxzpPpfXI3+hsezkIhPs=;
-	b=kTI1LCOENVc6A1wUx/ggiK7vkSXirDm0FWmZ2Ge/vQhvYmMF6DFt6Emr+P5QZdMlwk5n
-	 Pbv/5FwDpO2mZ7CpC5pL7s4+FQ7TAbchHhGZlYuI4QSQFBFpVGz2aPDCFMctcDysK4zDl
-	 IGnjUD0R3J4Hyqzfy2D7x2mpAWgk9+1dWm+/r8cq0Qzq+tnX/VYYkpFyGMTLD8644/H50
-	 JiBjpz1jMfQOz3FLJsjwLt47w4CrpfaIUIndw8ZyzQapJUTzhcRkgYhzKO8eLVlnovrmW
-	 39SxVMx/u9wUFHS9AQ+l9E0VeooRwdQrkVpe8QTdnAQUQ5NtaDv/IQxM4+Patg/+l+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404804;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+	b=k2ijoW/SVfQLhGSnwT31QC2X56UUoNKYfI3kxiuIpJRTpLkDvN4KfvxmC0HTx00ht7mv
+	 VOXuLeA2eHMww9m6FEB+rGJ2V61Ahe5kXxIdN7QdwbXZxUG0yxo3MUbs1K5yErerLr1TD
+	 Jmf/qnvC5WNr7JfZ8IpavVCSqRSQgYeLTubVcWr20+K5Y2Q6gFRF5aZvhy6T3emY2rIV9
+	 3VQEHlg1lUmsrmAXvABLNyFyET1b82TFgOTJQhQQPNlyH2aW/mMAXffW2HD6+tBypNwq4
+	 Pf7z9jk9dp145vsuNYUMf4X1cOSlI/aAeM67z1JtTxvRGoSYLY5hJaQP7JkWeeywMuQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VK65HABC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PcFHP9CW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D65606A322;
-	Fri,  4 Dec 2026 17:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67D65606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4DD606A339
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D4DD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VK65HABC
-ARC-Seal: i=1; a=rsa-sha256; t=1796404792; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KmTC2o0yE58Gtj6b3b0F5b5nldD3LE5f50JVrAE+Ruk8TAyiy4P7Vs17OkCC5gr16Lmh+AQ9CLNskQtFDpscpJ32WDZFu4gh904x/yMtlqE7U8jQEDRyn3xZWPgajAT5uCXwYccvkCmIrYX58h1UyJ35xRyrgRiRzD7HQRa+B0I=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796404792; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=eFbwz1GWbjc7WyEOzEz29QgLxzpPpfXI3+hsezkIhPs=; 
-	b=KVfKufXeVDKV0R/SCc0WLpoTiDA8IW3frSW9e++dfhQO4B94ulElUGAONgRyCiCkNVeAy62J4lO3Le8HA4hDNaGJoNJS3KPdnKeuQ9fiNgS2/A49sW8L4Ruaw8eCGDUMHbZfzmvnaY6T8ojR3ruNjvtj3U6u6MBqv06cZLqeB6g=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VK65HABCCwEtgH0DbtMR4sQa8MGGHLoY8gINZvEOK+Tg4Z3bMoXAU+asohWdepCL5H2IHw9M4hRcGBnoj9+BGXYgT05BGPmH5rYcJExxSh9+cmkC/6KC4HV/Xo9au989K42tW9QyU6kcdWRv1RVyJDACle7Mw7iXSb77Tvd3e3eHrGI4x2Jv6oeOa5JiuFzrOjeWEaRNwqZ9JQoKe8OMqPwPKpfzr6UZZx+WSvMZ6Ad4tBv4S79AG/NAmq1gzBEC7nZ4dNP0t5dpvg/ArKzZhFYdukmN+bAsVMNPoB/TiVXkWOK49/1lNUOGeY0zxhQTMqbi8x0S2k+IxPC8oKusKA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=eFbwz1GWbjc7WyEOzEz29QgLxzpPpfXI3+hsezkIhPs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796404789152469.36429587841315;
-	Fri, 4 Dec 2026 09:19:49 -0800 (PST)
-Message-ID: <12652f6165b622ae5fbc5ceb248a273a388b7e44.camel@rong.moe>
-Subject: Re: [PATCH 07/13] platform/x86: lenovo: tlmi: Retrieve auth
- information
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
-	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
-	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
-	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
-References: <mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-8-mpearson-lenovo@squebb.ca>
-	 <cc37ea7d89b68c796f00f3520d5101fc2604af86.camel@rong.moe>
-	 <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:14:44 +0800
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PcFHP9CW
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso1492499a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:20:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796404802; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LS7hMuQKR9eV9wYZ/UlYa8rhInQBt6TSGafohXOYMwOhnIzZitP9Ppe3VLPYL+bErS
+         5uitBippYlhWj2m+5SBiLowqcuDjHgDYb2DsZN6juyG9/NujbvNgzYgpCnhFur/Bu65W
+         F2uq00W/Q/1HBz8PK1iV3Pq22V659nMYLbobe/Y4aGIAYmIVFWutvcpDEHQZ0M+97WvT
+         dDwPzUFMlgeUUT9qT/x9m3kWmPsQ+OVWbBB6Av+T7XJE3qpG3IMVgQ1YM4mDS+aBhRnV
+         cbHeTe/v3fkGWLkSRXAAhKe2aH8/RN6UjltkhpYp38DVsJGk67Ubv9wiRX2wAvuvrVTR
+         M0hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+        fh=qvezbowi0QHPc02DJa6ld8qvIzu2Kq4cSAYNo7wOeJU=;
+        b=UGDKiz6+gXXG/ctx2aDotzHphUH/KEGf3Xdc03BDPH1z0F4tWrRDd1mdXL54dDMDhN
+         +SiiD6Eq2QJ2OkvR9O7ue70D5zm5GVDtTrhWJxWPm+Tgj3w2QZ/3wuMSuW5TOJ5yqiD/
+         +hu7cgpUrQzPxfcV8+cciqQTKvYB/uMFcAyYnJWWKurAsnNHR9QT/j3o6F2rsQ/2rB0h
+         7TEkKMgyMIlea5kcHw1mrCibjOKDwcQUiixWJE6nCzgyIZWTygD5YIPjpvlB8DFXmy/k
+         BJpLYeBrasukLHFj8cOj+UXDiX6RISc2XK00aDsZ7eYIqP+4pbiG+W4Z0jTjYEv6xR5a
+         Z1zQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796404802; x=1797009602; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+        b=PcFHP9CWj2NP1iKplgqqmg6tdWOuhxKkvccsQZPVt2flZld7n5DWcViqYpyVx67r6i
+         QxDqZqhhj8AKJfh5T3K1z88nCHAEJkW37wkZJXrDof9X2jXfIQJZIo8XvxJ/gOSeSDcv
+         ZssTFaxURjJf9IHXkBdAvEQd/wqCfazufCv7ynwOI6kwOQCK5Ds4/LJrRtn7dl2YGP8M
+         RzEkjVxh0snsA4IZZGGusN98hePbmo0qDnB/ZnuOm5Zn4A2UfvojXtKva+P6eqfnDbQl
+         wj1E9nkl59NWdGiYoKC2NYp2i8ge9W84CSv1p6uYHzV/tg1lo7IpwQa07P7775GjlEv8
+         lVMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404802; x=1797009602;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3OuBKJJLnv7kGjXXLm+Cz2nK7nCE+EfplO0oRWFRmr0=;
+        b=wgdHNdOCWBW0tjs4kqnLFtdI5yL/LjCSAapFKatyJxB/iaYEDI45SuVnRfoUTQpfIx
+         AO/jAbAgKu6pnK47ZzEkd0NmqOfkZEgOhpgFOhv2ssuqD2ngHl6URZe0tzDDUOxYaafn
+         uc76mpLMePBuhqkyVcEJ4V7K3TFZvCTmXAy8mtCv/0F2IBvib7ZwlJrWjMxmo+3ntPf5
+         tdlcR2lyuUk7rz29Wp4hACgDOIULMv6losGXJJGCyNwnHM+sHE0V5kdE/9BhYroKJGek
+         fmm1fbV+HW7o66YgoyWpjW9cDcoS/vgf7N2+yETH37zrUqbO4xVf5eRjIRBixZRrAe0k
+         CA1w==
+X-Forwarded-Encrypted: i=1; AL+hErGPFVxfA7H/IrBkGxmRTwfX9gICTmP3f4LDbzZVW5pz8Q1r+b64iRN8ZxrpEYf5w0dZq2zPv6oEUrN9GAY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hKW8PVa3HVKeBzHaxGBSSvQYtR9VFE/tiojMOebl3yZNsK1YO
+	U35CxeLCSJlpTBa50XYmIoORu1+LIdBtS7tsvVVYJmYDtyesWY67tdiB7zpnnjfLJAcxwsS6IAn
+	Y7BrhShsFX47TKHsijlpCDPwqjKcMbr9EtEVolC9ksg==
+X-Gm-Gg: AZFdTZf4z5QPoh1xD9Wd3PD1HsKcmHUremKUtYtGCGGFXoxg+IA9LEXa6rpd+zHRvND
+	llfKrKpzTEDAqDwA2tssbB5F07uTGytyfutS+fkuxPFUCa1DVsdnBAvvRmt2/aIj8UaR57Izpjq
+	lcW6Vx5xDJwttxnR6m6fBxD7IRQ6sfesd66HwjnkOtVXrnIjA42yWRneq5cu1cp9q005Z4IiDoY
+	hK2btGvb7OUtFvJfsHG84CUDIWTvLGIJJQnCPX2EoDKdGnOijVaTfobWmlErR08/mz2qlTG6WAN
+	r9o9lip9gjAH/TykZuJEsTREL7t1iCgVOPBRKRTpFcqVnuvUg+F+Ls4eFEIaObrhAbRr5aFh7aF
+	5pS9MwI7E9RfT5PNznfeSmYTw6nvs0dI8eRQdmcD6TCe6wlafFsY30saHqWqGkvsbzABsP2L7
+X-Received: by 2002:a05:6402:5d2:b0:6bb:db98:d963 with SMTP id
+ 4fb4d7f45d1cf-6bcc135670emr1763122a12.7.1796404801861; Fri, 04 Dec 2026
+ 09:20:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,328 +103,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+References: <CGME20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2@epcas5p1.samsung.com>
+ <20261203151046.1562399-1-raghav.s@samsung.com> <20261203151046.1562399-10-raghav.s@samsung.com>
+In-Reply-To: <20261203151046.1562399-10-raghav.s@samsung.com>
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Fri, 4 Dec 2026 17:19:49 +0000
+X-Gm-Features: Aa3M54qIf3opMFUC4rRDRHP3-Ml8ORH5OAmPCN9xbzyzS2Cg7yE2FM6VlA-Qf4I
+Message-ID: <CADrjBPpt+LngE_8VKbHHeGuDi9wQB7tBBfVc7bbUHos=j8fh1w@mail.gmail.com>
+Subject: Re: [PATCH v4 09/14] clk: samsung: exynos8855: add block hsi clock support
+To: Raghav Sharma <raghav.s@samsung.com>
+Cc: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com, 
+	alim.akhtar@samsung.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
+	jbrunet+clk@baylibre.com, robh@kernel.org, conor+dt@kernel.org, 
+	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com, 
+	pokala.reddy@samsung.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Mark,
+Hi Raghav,
 
-On Fri, 2026-12-04 at 10:44 -0500, Mark Pearson wrote:
->=20
-> On Fri, Dec 4, 2026, at 8:48 AM, Rong Zhang wrote:
-> > Hi Mark,
-> >=20
-> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> > > Add authdata module for reading in the authorisation account
-> > > details from the BIOS.
-> > >=20
-> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> > > ---
-> > >  drivers/platform/x86/lenovo/Makefile        |   2 +-
-> > >  drivers/platform/x86/lenovo/think-lmi.h     |  13 ++
-> > >  drivers/platform/x86/lenovo/tlmi-authdata.c | 135 ++++++++++++++++++=
-++
-> > >  drivers/platform/x86/lenovo/tlmi-config.c   |  10 +-
-> > >  4 files changed, 156 insertions(+), 4 deletions(-)
-> > >  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
-> > >=20
-> > > diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/=
-x86/lenovo/Makefile
-> > > index d22b56553297..f1600b562273 100644
-> > > --- a/drivers/platform/x86/lenovo/Makefile
-> > > +++ b/drivers/platform/x86/lenovo/Makefile
-> > > @@ -5,7 +5,7 @@
-> > >  #
-> > >  obj-$(CONFIG_IDEAPAD_LAPTOP)=09+=3D ideapad-laptop.o
-> > >  obj-$(CONFIG_THINKPAD_LMI)=09+=3D think-lmi.o
-> > > -obj-$(CONFIG_THINKPAD_LMI)=09+=3D tlmi-config.o tlmi-attr.o
-> > > +obj-$(CONFIG_THINKPAD_LMI)=09+=3D tlmi-config.o tlmi-attr.o tlmi-aut=
-hdata.o
-> > >  obj-$(CONFIG_THINKPAD_ACPI)=09+=3D thinkpad_acpi.o
-> > > =20
-> > >  lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)=09+=3D wmi-hotke=
-y-utilities.o
-> > > diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platfo=
-rm/x86/lenovo/think-lmi.h
-> > > index 07a235b3a886..75b21dcc2f42 100644
-> > > --- a/drivers/platform/x86/lenovo/think-lmi.h
-> > > +++ b/drivers/platform/x86/lenovo/think-lmi.h
-> > > @@ -13,6 +13,7 @@
-> > >  #define TLMI_INDEX_MAX        32
-> > > =20
-> > >  #define TLMI_ATTRIBUTE_GUID "4B79FBA6-FFD4-41B6-8EA8-E81CDA0F5FC3"
-> > > +#define TLMI_AUTHENTICATION_DATA_GUID "1178acfd-78a1-46d8-a8eb-5f7cb=
-74a3b4e"
-> > > =20
-> > >  /* Possible error values */
-> > >  struct tlmi_err_codes {
-> > > @@ -75,9 +76,20 @@ struct tlmi_pwdcfg_ext {
-> > >  =09uint32_t nvme_master_password;
-> > >  };
-> > > =20
-> > > +/* fields specific to tlmi-authdata driver */
-> > > +struct tlmi_pwdcfg_authdata {
-> > > +=09bool strong_password;
-> > > +=09bool deploy_mode;
-> > > +=09bool sys_mgr_pwd_ctrl;
-> > > +=09bool power_on_pwd_ctrl;
-> > > +=09bool storage_pwd_ctrl;
-> > > +=09bool sys_mgr_setup_ctrl;
-> > > +};
-> > > +
-> > >  struct tlmi_pwdcfg {
-> > >  =09struct tlmi_pwdcfg_core core;
-> > >  =09struct tlmi_pwdcfg_ext ext;
-> > > +=09struct tlmi_pwdcfg_authdata authdata;
-> > >  };
-> > > =20
-> > >  /* password setting details */
-> > > @@ -149,5 +161,6 @@ struct think_lmi {
-> > >  struct component_match;
-> > >  void tlmi_attr_match_add(struct device *master, struct component_mat=
-ch **matchptr);
-> > >  void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
-> > > +void tlmi_authdata_match_add(struct device *master, struct component=
-_match **matchptr);
-> > > =20
-> > >  #endif /* !_THINK_LMI_H_ */
-> > > diff --git a/drivers/platform/x86/lenovo/tlmi-authdata.c b/drivers/pl=
-atform/x86/lenovo/tlmi-authdata.c
-> > > new file mode 100644
-> > > index 000000000000..668d07029139
-> > > --- /dev/null
-> > > +++ b/drivers/platform/x86/lenovo/tlmi-authdata.c
-> > > @@ -0,0 +1,135 @@
-> > > +// SPDX-License-Identifier: GPL-2.0-or-later
-> > > +/*
-> > > + * Lenovo ThinkLMI authentication data WMI interface driver.
-> > > + *
-> > > + * Read in the WMI authentication settings and their properties.
-> > > + *
-> > > + * This driver supports the "Common WMI" approach implemented on
-> > > + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
-> > > + */
-> > > +
-> > > +#include <linux/cleanup.h>
-> > > +#include <linux/component.h>
-> > > +#include <linux/device.h>
-> > > +#include <linux/module.h>
-> > > +#include <linux/types.h>
-> > > +#include <linux/wmi.h>
-> > > +#include "think-lmi.h"
-> > > +
-> > > +#define AUTHDATA_ENTRIES 15 /*number of entries returned from BIOS *=
-/
-> > > +
-> > > +static int tlmi_authdata_sanitize(const union acpi_object *obj)
-> > > +{
-> > > +=09int i;
-> > > +
-> > > +=09/*Scan through query result and check it's sane*/
-> > > +=09if (obj->type !=3D ACPI_TYPE_PACKAGE)
-> > > +=09=09return -EINVAL;
-> > > +
-> > > +=09if (obj->package.count < AUTHDATA_ENTRIES)
-> > > +=09=09return -EIO;
-> > > +
-> > > +=09for (i =3D 0; i < AUTHDATA_ENTRIES; i++) {
-> > > +=09=09/* Every entry is an integer which makes this easy */
-> > > +=09=09if (obj->package.elements[i].type !=3D ACPI_TYPE_INTEGER)
-> > > +=09=09=09return -EIO;
-> > > +=09}
-> > > +=09return 0;
-> > > +}
-> > > +
-> > > +/* Get password settings from BIOS */
-> > > +static int tlmi_authdata_get(struct wmi_device *wdev, struct think_l=
-mi *td)
-> > > +{
-> > > +=09const union acpi_object *obj __free(kfree) =3D NULL;
-> > > +=09int ret;
-> > > +
-> > > +=09obj =3D wmidev_block_query(wdev, 0);
-> > > +=09if (!obj)
-> > > +=09=09return -EIO;
-> >=20
-> > Use modern WMI APIs and move __free() declaration to wherever the
-> > resource is allocated.
-> >=20
-> ack
->=20
-> > > +
-> > > +=09ret =3D tlmi_authdata_sanitize(obj);
-> > > +=09if (ret)
-> > > +=09=09return ret;
-> > > +
-> > > +=09td->pwdcfg.core.password_state =3D obj->package.elements[0].integ=
-er.value;
-> > > +=09td->pwdcfg.core.min_length =3D obj->package.elements[1].integer.v=
-alue;
-> > > +=09td->pwdcfg.core.max_length =3D obj->package.elements[2].integer.v=
-alue;
-> > > +=09td->pwdcfg.authdata.strong_password =3D obj->package.elements[3].=
-integer.value;
-> > > +=09td->pwdcfg.core.supported_encodings =3D obj->package.elements[4].=
-integer.value;
-> > > +=09td->pwdcfg.core.supported_keyboard =3D obj->package.elements[5].i=
-nteger.value;
-> > > +=09td->pwdcfg.ext.hdd_user_password =3D obj->package.elements[6].int=
-eger.value;
-> > > +=09td->pwdcfg.ext.hdd_master_password =3D obj->package.elements[7].i=
-nteger.value;
-> > > +=09td->pwdcfg.ext.nvme_user_password =3D obj->package.elements[8].in=
-teger.value;
-> > > +=09td->pwdcfg.ext.nvme_master_password =3D obj->package.elements[9].=
-integer.value;
-> > > +=09td->pwdcfg.authdata.deploy_mode =3D obj->package.elements[10].int=
-eger.value;
-> > > +=09td->pwdcfg.authdata.sys_mgr_pwd_ctrl =3D obj->package.elements[11=
-].integer.value;
-> > > +=09td->pwdcfg.authdata.power_on_pwd_ctrl =3D obj->package.elements[1=
-2].integer.value;
-> > > +=09td->pwdcfg.authdata.storage_pwd_ctrl =3D obj->package.elements[13=
-].integer.value;
-> > > +=09td->pwdcfg.authdata.sys_mgr_setup_ctrl =3D obj->package.elements[=
-14].integer.value;
-> > > +
-> > > +=09if (WARN_ON(td->pwdcfg.core.max_length >=3D TLMI_PWD_BUFSIZE))
-> > > +=09=09td->pwdcfg.core.max_length =3D TLMI_PWD_BUFSIZE - 1;
-> > > +=09if (WARN_ON(td->pwdcfg.core.min_length > td->pwdcfg.core.max_leng=
-th))
-> > > +=09=09td->pwdcfg.core.min_length =3D td->pwdcfg.core.max_length;
-> >=20
-> > Why would you need to WARN_ON() firmware stuff? Usually it's meant for
-> > kernel stuff.
-> >=20
-> I've seen warns for FW stuff lots of the time. It handy as when we do Lin=
-ux enablement we try quite hard to make sure the kernel boot log is clean o=
-f errors and warnings.=20
-> My goal here is that if a platform BIOS is giving invalid values then I g=
-et a nice warning that I can go and beat up a FW team about. I'd like to le=
-ave this in.
+On Thu, 3 Dec 2026 at 15:12, Raghav Sharma <raghav.s@samsung.com> wrote:
+>
+> Register compatible and cmu_info data to support clocks.
+> CMU_HSI, this provides clocks for HSI
+>
+> Co-developed-by: Alim Akhtar <alim.akhtar@samsung.com>
+> Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
+> Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+> ---
+[..]
 
-WARN_ON() is basically tagging something as "really wrong and shouldn't
-happen", so the next step is usually to bail out ASAP. OTOH, the fallback
-paths following WARN_ON() are also indicating the situations as "not that
-wrong and may happen".
+> +static const struct samsung_gate_clock hsi_gate_clks[] __initconst = {
+> +       GATE(CLK_GOUT_HSI_CMU_HSI_PCLK, "gout_hsi_cmu_hsi_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
 
-It's quite inconsistent to have both.
+This patch doesn't seem to follow consistent name mangling. The above
+gate looks consistent with gs101,  in that "ipclkport" was dropped
+from CLK_GOUT_HSI_CMU_HSI_PCLK and gout_hsi_cmu_hsi_pclk.
 
->=20
-> > > +
-> > > +=09return 0;
+> +       GATE(CLK_GOUT_HSI_SYSREG_HSI_PCLK, "gout_hsi_sysreg_hsi_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_UFS_EMBD_ACLK_HSI, "gout_ufs_embd_aclk_hsi",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_D_TZPC_HSI_IPCLKPORT_PCLK,
+> +            "gout_hsi_d_tzpc_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
 
-And the function still succeeds after WARN_ON().
+However, "ipclkport" is present here and in many of the other gates.
+Can you please make the name mangling consistent throughout the
+driver?
 
-So, for consistency, I'd suggest either demote the WARN_ON() to
-dev_warn(), or remove the fallback paths and bail out immediately.
+I prefer following gs101 and drop ipclkport part (leaving it only for
+the register offset macro).
 
 Thanks,
-Rong
 
-> > > +}
-> > > +
-> > > +static int tlmi_authdata_component_bind(struct device *authdata_dev,=
- struct device *config_dev,
-> > > +=09=09=09=09=09void *d)
-> > > +{
-> > > +=09struct wmi_device *wdev =3D dev_get_drvdata(authdata_dev);
-> > > +=09struct think_lmi *td =3D d;
-> > > +
-> > > +=09return tlmi_authdata_get(wdev, td);
-> > > +}
-> > > +
-> > > +static const struct component_ops tlmi_authdata_component_ops =3D {
-> > > +=09.bind =3D tlmi_authdata_component_bind,
-> > > +};
-> > > +
-> > > +static int tlmi_authdata_probe(struct wmi_device *wdev, const void *=
-context)
-> > > +{
-> > > +=09dev_set_drvdata(&wdev->dev, wdev);
-> > > +
-> > > +=09return component_add(&wdev->dev, &tlmi_authdata_component_ops);
-> > > +}
-> > > +
-> > > +static void tlmi_authdata_remove(struct wmi_device *wdev)
-> > > +{
-> > > +=09component_del(&wdev->dev, &tlmi_authdata_component_ops);
-> > > +}
-> > > +
-> > > +static const struct wmi_device_id tlmi_authdata_id_table[] =3D {
-> > > +=09{ TLMI_AUTHENTICATION_DATA_GUID, NULL },
-> > > +=09{}
-> > > +};
-> > > +
-> > > +static struct wmi_driver tlmi_authdata_driver =3D {
-> > > +=09.driver =3D {
-> > > +=09=09.name =3D "tlmi-authdata",
-> > > +=09=09.probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
-> > > +=09},
-> > > +=09.id_table =3D tlmi_authdata_id_table,
-> > > +=09.probe =3D tlmi_authdata_probe,
-> > > +=09.remove =3D tlmi_authdata_remove,
-> > > +=09.no_singleton =3D true,
-> > > +};
-> > > +
-> > > +static int tlmi_authdata_match(struct device *dev, void *type)
-> > > +{
-> > > +=09return (dev->driver =3D=3D &tlmi_authdata_driver.driver);
-> > > +}
-> > > +
-> > > +void tlmi_authdata_match_add(struct device *master, struct component=
-_match **matchptr)
-> > > +{
-> > > +=09component_match_add(master, matchptr, tlmi_authdata_match, NULL);
-> > > +}
-> > > +EXPORT_SYMBOL_NS_GPL(tlmi_authdata_match_add, "TLMI-AUTHDATA");
-> > > +
-> > > +module_wmi_driver(tlmi_authdata_driver);
-> > > +
-> > > +MODULE_DEVICE_TABLE(wmi, tlmi_authdata_id_table);
-> > > +MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
-> > > +MODULE_DESCRIPTION("ThinkLMI Authentication Data WMI Driver");
-> > > +MODULE_LICENSE("GPL");
-> > > diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/plat=
-form/x86/lenovo/tlmi-config.c
-> > > index ef5efae2e395..ddbf0307f810 100644
-> > > --- a/drivers/platform/x86/lenovo/tlmi-config.c
-> > > +++ b/drivers/platform/x86/lenovo/tlmi-config.c
-> > > @@ -415,14 +415,16 @@ static const struct component_master_ops aggreg=
-ate_ops =3D {
-> > >  static int tlmi_config_probe(struct wmi_device *wdev, const void *co=
-ntext)
-> > >  {
-> > >  =09struct component_match *match =3D NULL;
-> > > -=09guid_t tlmi_attr_guid;
-> > > +=09guid_t tlmi_attr_guid, tlmi_authdata_guid;
-> > >  =09struct think_lmi *td;
-> > >  =09int ret;
-> > > =20
-> > >  =09guid_parse(TLMI_ATTRIBUTE_GUID, &tlmi_attr_guid);
-> > > +=09guid_parse(TLMI_AUTHENTICATION_DATA_GUID, &tlmi_authdata_guid);
-> >=20
-> > ret =3D
-> > if (ret)
-> >=20
-> > > =20
-> > > -=09/* At minimum need to support BIOS settings */
-> > > -=09if (!wmidev_exists(&tlmi_attr_guid))
-> > > +=09/* At minimum need to support BIOS and authentication settings */
-> > > +=09if (!wmidev_exists(&tlmi_attr_guid) ||
-> > > +=09    !wmidev_exists(&tlmi_authdata_guid))
-> > >  =09=09return -EOPNOTSUPP;
-> > > =20
-> > >  =09td =3D devm_kzalloc(&wdev->dev, sizeof(struct think_lmi), GFP_KER=
-NEL);
-> > > @@ -440,6 +442,7 @@ static int tlmi_config_probe(struct wmi_device *w=
-dev, const void *context)
-> > > =20
-> > >  =09/* Register the other components */
-> > >  =09tlmi_attr_match_add(&wdev->dev, &match);
-> > > +=09tlmi_authdata_match_add(&wdev->dev, &match);
-> >=20
-> > Check errors.
-> >=20
-> Ack
->=20
-> Mark
+Peter.
+
+> +       GATE(CLK_GOUT_HSI_ECU_HSI_IPCLKPORT_PCLK, "gout_hsi_ecu_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_GPIO_HSI_UFS_IPCLKPORT_PCLK,
+> +            "gout_hsi_gpio_hsi_ufs_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_ACLK,
+> +            "gout_hsi_ppmu_d_hsi_ipclkport_aclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_PCLK,
+> +            "gout_hsi_ppmu_d_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_S2MPU_S0_HSI_IPCLKPORT_CLK,
+> +            "gout_hsi_s2mpu_s0_hsi_ipclkport_clk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
+> +            "gout_hsi_s2mpu_s0_pmmu0_hsi_ipclkport_clk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_S2PC_HSI_IPCLKPORT_PCLK, "gout_hsi_s2pc_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_SPC_HSI_IPCLKPORT_PCLK, "gout_hsi_spc_hsi_ipclkport_pclk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
+> +            "gout_hsi_ufs_embd_ipclkport_i_fmp_clk",
+> +            "mout_clkcmu_hsi_noc_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
+> +            21, 0, 0),
+> +       GATE(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI, "gout_ufs_embd_unipro_hsi",
+> +            "mout_clkcmu_hsi_ufs_embd_user",
+> +            CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
+> +            21, 0, 0),
+> +};
+> +
+> +static const struct samsung_cmu_info hsi_cmu_info __initconst = {
+> +       .mux_clks               = hsi_mux_clks,
+> +       .nr_mux_clks            = ARRAY_SIZE(hsi_mux_clks),
+> +       .gate_clks              = hsi_gate_clks,
+> +       .nr_gate_clks           = ARRAY_SIZE(hsi_gate_clks),
+> +       .nr_clk_ids             = CLKS_NR_HSI,
+> +       .clk_regs               = hsi_clk_regs,
+> +       .nr_clk_regs            = ARRAY_SIZE(hsi_clk_regs),
+> +       .sysreg_clk_regs        = dcrg_memclk_sysreg,
+> +       .nr_sysreg_clk_regs     = ARRAY_SIZE(dcrg_memclk_sysreg),
+> +       .clk_name               = "bus",
+> +       .auto_clock_gate        = true,
+> +       .gate_dbg_offset        = EXYNOS8855_HSI_GATE_DBG_OFFSET,
+> +       .option_offset          = CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
+> +       .drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
+> +       .memclk_offset          = EXYNOS8855_MEMCLK_OFFSET,
+> +};
+> +
+>  static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+>  {
+>         const struct samsung_cmu_info *info;
+> @@ -2344,6 +2516,9 @@ static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+>
+>  static const struct of_device_id exynos8855_cmu_of_match[] = {
+>         {
+> +               .compatible = "samsung,exynos8855-cmu-hsi",
+> +               .data = &hsi_cmu_info,
+> +       }, {
+>                 .compatible = "samsung,exynos8855-cmu-peric",
+>                 .data = &peric_cmu_info
+>         }, {
+> --
+> 2.34.1
+>
