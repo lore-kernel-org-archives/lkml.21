@@ -1,97 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375660;
-	b=B24T6ew9RdU2Cqb2cVZEGHEx5SQqHhPh/rh0NEe0hKH5tC2VAa/ACh+HzJCogt167leW
-	 PS1ii6AE1HTevA1rTmfYgIuc3juLCdT/ckot9UXm/Ij/TteOszO3PzD47XW0NQowO33QO
-	 YaHZSURNsf3Ff7dDiNiAECI2+ZzpnvD/L8yvTG9kKa0RNq+ZiZumShfNRgdAKq2rxPuvG
-	 aNeqVo8Cq5l8AaHegbj6i8YA5lAl40nHmHRhj+NkVpFK8Cu8vGf9p/QpsaczH46JBwf/Q
-	 wV69o4G74Is7mahxuoGq+qikPM/6cRoC57hW5S3YT3AePk5u68GUJdqyVDjjnxHdklg==
+	t=1796375668;
+	b=CIZkhHqkqk6pIE01ZnQy06EXjwdTMeFFWv076qA1DYGrwMl9/dSMv/rxhpPacg42d2ID
+	 vLURHoARXI+w4Oernwj2tbyrht4vKBuPJeH6KPmY63PQZOvYZMAsurJGboJuXXDNANGoL
+	 +Efo94pdk2++OVHyY9xqJr28fidFH7BFuxnF+DzSYcrwMiu2TVtHAOAx0WEp06qUcPL3O
+	 wycjfIi76i4jLS0qm8m+8Sjk6y3xOhdvqWvYMDFryOk5IbfSb5P9d4gp3kn418BVNKJCV
+	 w8So4AAyiw+6cOAIxBY4QNqXzy4z31GKbW11gXuaTRXLelwYdgNHHlBZ7ROAhtuYnzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=SGRAbY0qtt4B/SIR3p5NB3tb/5wWc8AuGvCJz1fxZM8=;
-	b=GwnBNoyTuiMJb1gzQ2C029+pCxQWBcETlib8P/YWOSY5jSwdSRGeoR5jozFy/+4Texck
-	 sRpYHNa1eYe7iw31cjlKoDdAoLCkjMEtij4vdzMqzjYEuVlQMOMBk5tYH9El79wf3VkX1
-	 OUhtPM5Y0K2spviRq4f1dLaGthEkJob6LCaWvj0VCU+tJ8pvCRfTHDLxV8JbzpxEJFufr
-	 wTnkG3rj9OKY3vbz6be8nNmryrfC/dhbkpnpJQc+/8B1W93sIeM6eLvTCnW88sEI/KgvC
-	 Y56B0/ugQ86CFKd7ORaIdg+VB4tIadpuFVRTjDkCVzFdprunsYYZy5qyddW2ezlfuBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375668;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=m5HN83YvKdm/4vns5YYVJrxvzUJXsXwwA8VZTRoiufY=;
+	b=3XlkyoGUpeWyOwNxv5mPEyyia5cp6TrtlCHmVWaqwPdnKTYls98+yr3F0kLB6Byr2+oR
+	 iL/9HCkN8lfQFnYKLKCPCUCfqkHI72p3KsvGlNfFvhc23dm2/qa3a2PjvNXi0+lfv8ZZl
+	 DyChmwv0r2d4w+5/nA/Qr8bvu6FaUPRO1czLOZAxaHQ7TtnUi7yHQs5WF3ERgO4maufhC
+	 MvOTvKDKBfCvDjdtIgQ+iWf6ksVEG86rtv4mio0oLsD2w1fudAhB0B+S6LXVh29158k3u
+	 W+QrrmjoVXTkgS14TkSsHBQVT3bCmjfpqlfBGGrO98lZ74SMzHO+aEdyGWZtiIrB4Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WP30dgG2;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F8C606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F8C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WP30dgG2
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4259735e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:14:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796375658; x=1796980458; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SGRAbY0qtt4B/SIR3p5NB3tb/5wWc8AuGvCJz1fxZM8=;
-        b=WP30dgG2k9ZGRUMHzMj0SbuFHOHKsF22iedvPPYLJwMKtUVTb57koR/TqAzmgD7/ja
-         OOjCbXrTND2O1fEr5iWnruGo2H90uxPrHsFsXQ9I9enCcjqLLns0YJ6Z6v3gJ8SQHwgW
-         p6RWZeXwuokMr+5Zg0auOUOT1HKmCPFIxchYmJ+sBwGmg557SOoGPZwXBEBN8heJJSx/
-         uaJqkWZ1S2hF4JG5ygk43U5S9Z4Pbr55karhEm5/0oIRgT11gTRh4J7uITnSF6Opz0gm
-         A920VwsI8s9iAiH90zperAmxnnego833jnFEghC6Kl2iYYXyzud6O5YxpCQ1i87APpgJ
-         rZDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796375658; x=1796980458;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SGRAbY0qtt4B/SIR3p5NB3tb/5wWc8AuGvCJz1fxZM8=;
-        b=S7ViQqTcoCh5VIraH5t2k669NJFw1smcP+YtJUlv5MbEUMNIKrGAP7BG9Ys/Mt7kgx
-         XIyugpFWdu5MSb85/Yx60nTQ1UZyTN4j2kdWZll4shCU+qlmu7vxlFFPOjk3cvyTRZSc
-         Ut6FbuTNqxp/zJWRg2jTmRbdl/as6u3ViXrv19Qwu0wAm83Q473gC42kgsRWIyQbSG4n
-         28pLS/aLYSHUt4UGU1LIhvslYDdhQE8c3sc+mNBUMJNb5VuaqQ1kWLLH2jX6bnfWtplv
-         5qE0Nhe7zVkFw45k6/zum5AwdAWe0EVw+q9RYMLVbUrb28n6/U2ARRH5rUO3N/0SGJSg
-         bVKg==
-X-Gm-Message-State: APuU4Z/th0ueEHxhEH8Xx7FFtXQpJhk23o18aHs8C8llPbhWFf5TTTmp
-	UBqb3r4smYZamL6kIWXi0F9DsleFO/WkMTHj+wOSKhtvbyheaSY+CehYdOgpNTT9W24=
-X-Gm-Gg: AZFdTZezR1A4Hf9z6FpgtvbQIHrBO8ceAls0qo2e2mMtq44+3sCALzRcnJsk5MgKAAn
-	ICqLkNv93XhlVPcnD4WSnDrDUrnYsEzId7eTy+TQ0/sZSCxNPoAjHfM7V1K66IUHYluUpLESFlF
-	bTTbBC2DAvvT3YG9tuPfrNVUUwJlwWF4uewUzNoTquehh2T4DWORBxXGAJNyQnBkk44JyG04Pf+
-	Nadk6hFCNj7DVrKxWyAyKYChY8tic1iQntL/TDlmjb5PZlxDZi0RGYWkp4fxxExeth7CdTZtph7
-	/0y9GD2AoOrfuBdCJgTZ/qjqqWh8DxpU4F6Gq/tq1W80PD09SYZ/pxYu/tkNqx+VVJKSNubJo7Q
-	wgCsrDtI7auYIYHI1JgYrDrCB4DR18YgMIEjzv/TVf84nuXEIiIBkp9gRcOCPsQCVspnSebw3bP
-	4Ft29iIZxIvo6fn131ZLtcCqrEQXR1p3tWfjOKeE4XRPliHWcvTdtt6AHfNByHc0aJt3aeD3ToY
-	z9973SgVs7s8nZo7fPP/IAOXiG14TarKXAuZekykOraERCEn9lrAG0TtHykKJwp4oBTt6aQjHES
-	ldBocNedNZiMgQMx5t1K2ve477EzK+N6Vd/hELECcJqk2dAk
-X-Received: by 2002:a05:600c:45c3:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bbeb876ff4mr22482685e9.7.1796375658559;
-        Fri, 04 Dec 2026 01:14:18 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm161182875e9.0.2026.12.04.01.14.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:14:18 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Santosh Shilimkar <ssantosh@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Nishanth Menon <nm@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Andrew Davis <afd@ti.com>
-Cc: linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261203224910.861331-1-afd@ti.com>
-References: <20261203224910.861331-1-afd@ti.com>
-Subject: Re: [PATCH] clk: keystone: sci-clk: Remove firmware based clock ID
- detection
-Message-Id: <179637565302.3916230.17049823675789612274.b4-ty@b4>
-Date: Fri, 04 Dec 2026 10:14:13 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A4E606A32D;
+	Fri,  4 Dec 2026 09:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A4E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 1DE2B68C7B; Fri,  4 Dec 2026 10:14:20 +0100 (CET)
+Date: Fri, 4 Dec 2026 10:14:19 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Alistair Popple <apopple@nvidia.com>,
+	Dave Airlie <airlied@gmail.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dongwon Kim <dongwon.kim@intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261204091419.GA21065@lst.de>
+References: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com> <aw6MunWRlt-_MIke@nvdebian.thelocal> <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com> <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com> <20261202013043.GC351887@ziepe.ca> <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com> <aw-FM7FiJvl3R0El@nvdebian.thelocal> <20261202132810.GE351887@ziepe.ca> <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com> <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,24 +75,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=204; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=9LCZ9maUwG66kjUYhEb3uPGZr+b7e/oFtfFsO2OCU0E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlCLZkXuFb1CRxRztYua1y+9cFrmeKN+sp7ojSdlbm7F
- POP3LnVUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgIn0pDD8z9yx/Vqp7653C04e
- frXZ6tvhFapKfjLrmiVbfl6V2vLex4Lhv7veIvl7CtOSX2+bqmrhcfvz1VKLFTMfLynNTzZS33K
- qnxUA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Applied to clk/linux.git (clk-pile), thanks!
+On Fri, Dec 04, 2026 at 01:09:58AM -0800, Matthew Brost wrote:
+> Yes, but that isn't how it works when exporting hands off a physical
+> address. For example, this is how scale-up fabrics operate unless you
+> want translation on fabric ingress, a TLB miss, and network
+> backpressure, none of which is desirable.
+> 
+> In the case of a physical address, the exporter literally cannot revoke
+> it unless the importer behaves according to our cross-driver contract.
+> 
+> Given that, I'm really unsure what this entire thread has devolved
+> into - I don't have solution but I will say: 
+> 
+> The repeated "I'll nack this" responses, are beyond disappointing and,
+> in my opinion, not how a reasonable maintainer should behave.
 
-[1/1] clk: keystone: sci-clk: Remove firmware based clock ID detection
-      https://git.kernel.org/clk/linux/c/d44c6130fbac
+FYI, the way we solved that for pNFS scsi/block layouts is that the
+exporter-equivalent gets a big hammer to fence the importer-equivalent.
+In the PCIe P2P case this would be using PCIe FLRs or similar
+reset mechanisms to cut the importer off.
 
-Best regards,
---
-Jerome
+I've kinda been out of these, by the whole idea of trying to export
+anything but physical addresses seems pretty bonkers to me.  That
+is literally the only universally understood description of memory
+ranges.  Everything else depends on the access method and can vary
+wildly.
 
