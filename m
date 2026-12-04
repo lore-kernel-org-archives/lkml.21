@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796370736;
-	b=BKdfoTQU7fTShDe5JfaT8OtWoSMNAYuqpQcLFXSM6Qzslox286ji6wxq0+/HFJxtvUW8
-	 ebt7XkfFr6Aeszgj5RiVi8aeSTGDs9smUCIWrC0Y/3FkSuUEoZuMz4gWWYKN3l02AuHY7
-	 mVvG9DckWaKeC2HcCbS+mzR+xb3qecZG6PVPlMNc2bta5YshMJNe64b+s9yiXIJo1ymso
-	 FmMvnwRIfoyP1N/YL2hTe4uwvYa1mtKOZBK0IKGnTq1E+hcWWAwi9sARRezL+/GWjD3uc
-	 sKe8wHhF5hh8TVZUw2lhBPcYFpoPWZecyxDj+pJt6t0vCb0MbWRLkWq2QPD/WZ0v8lA==
+	b=mF6vYp2IoGqldjdkiUblV/vd/OJ2mzMfK8zY2bNLRT8A8rTDvaqMCcj17UTEYx2cHRmS
+	 1PGjBvWbdMkQt8YJ36txfR+OGhgxSn006t7QgpzFEldON7d5evTxiErdCM3MJV/vOKMh+
+	 AoBYltmfKmPLEh5mS99mfQvSiXqflE4pT3zIvqlFkS1a3czA4TLvqZtzpAAzccpb0lxKW
+	 W/9TdvDJxOuXq1M6kbXs1BI1LPdMQJCWOE2p2v/6cToLTkEHSsk9Ahgegmx/ZTkTF+BB9
+	 Gb0DMNAI/I9nF7Wod44Ff209YJjD5iZe1H4MSfkFR8O7qPn82/FyMlT+uSZv5oRI9VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796370736;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=YLt0OiKIeLWIaLppbiYe+xO9sKclCyjtUoF0F/tQN+E=;
-	b=rSFm8JXMYjkuVTM/qz3570So21FLpDyqt2YeBIGKKgvDlh8KqK5uEZQVktOtwqfeH/J1
-	 0c9RpRlp44JWY8FEJ0LvrZ1VbZMCVPlWvjrLc9rtPq59o2b86p++sfTHtQtDf7y1wddsA
-	 CWOgI/hHjWgLtHeFNLOECMJhzmZfjftnfFNGvUlXfykcuWlc4/4KtREHkMBGkC5iNyLnS
-	 8T+JX+X6zEWIbLJxFjwqlT6TC8PB7FxWZLfr5jVYGSOaReXATA9S7F946/pSBWbphyJpG
-	 pBlI6OkrwY5bCiiqjtZLYFGF/+Ix8Ygb4h6E5vT5adI8SdyxMet//MGSm839XPfR4qQ==
+	bh=DWgtbywWSRQKzjYwwDQZT0paqKwJoJxRdqjlcMxXrK4=;
+	b=YYsEgn+vukwyzIp8BhlVfP8q7zbVOyCTxojYvsDvGhDRzKIfVN0HdKj326no+i+CXthg
+	 Xnuo1+MGYkXRKPs5LbGd56ZYPCWZGeh7DzyEfNfZ/Pv/UVJH5RDq+W8mHGg57hsRMgbun
+	 2c+F59MhgETa5y5bwTNeslJVJoR8VqEe9uPV/c1E0xUeaGHdJlEahEfu8YcWaeIacO5On
+	 8n6+y5prBRcJOAb6kMGwWV8EpLRWv11N8Af4O7MvByfHpdy/Bo7ejp7W077X7WpK0Yrf0
+	 qvL75pXi1/M36ePqb9JODD1lJ7AJr4K9abG74B93cAfiJsJk+J78er/jCVIOWDG/J2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FF4SDON9;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IZhqd1rl;
 	arc=none smtp.remote-ip=220.197.31.5
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A893C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60782606A334
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:52:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A893C606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60782606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FF4SDON9
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IZhqd1rl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=YL
-	t0OiKIeLWIaLppbiYe+xO9sKclCyjtUoF0F/tQN+E=; b=FF4SDON9xYyfOkUehY
-	UYToM1vkZkDO4AUN5+jq/t9Irp8nEAulfQrecNe00S1Uz3nf9YTo9mR8G1EB5vxz
-	LagrCG8mija+6gaV16bZGqh/BAT9b0gSQhVdd+2DSxo6T0WQRPszB2QzjH7nXMag
-	9FBIOB2Z0sj8kMUQsKBnUnA04=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=DW
+	gtbywWSRQKzjYwwDQZT0paqKwJoJxRdqjlcMxXrK4=; b=IZhqd1rlGlCCTz/h7N
+	E4NDjmpNrE5BjwXVKmwxrKu16Jiuc+wOOXhzYQgBQp36lVI2Yyrsv5Tl7dOcY2Ut
+	tWwfPN3pr/wt55tBDDcAG2igNp+JzkvJkGwRr2BpzLfj7vFqe2IFtBMcpg4MXlZR
+	o+PcisrXShizJDPmkGxi0jZDI=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV08acRJrRs_IJw--.14810S4;
-	Fri, 04 Dec 2026 15:51:57 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV08acRJrRs_IJw--.14810S8;
+	Fri, 04 Dec 2026 15:52:00 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Dandan Wu <wudandan@kylinos.cn>,
+	Xuewen Wang <wangxuewen@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 18/31] ntfs: report index validation and block I/O errors
-Date: Fri,  4 Dec 2026 15:49:11 +0800
-Message-Id: <20261204074924.3927421-19-wangxuewen_ky@163.com>
+Subject: [PATCH v7 22/31] ntfs: report namespace and file recovery errors
+Date: Fri,  4 Dec 2026 15:49:15 +0800
+Message-Id: <20261204074924.3927421-23-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,418 +67,442 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgCnV08acRJrRs_IJw--.14810S4
-X-Coremail-Antispam: 1Uf129KBjvAXoW3KFW5Xw15Wr4rWry8tw13urg_yoW8Jr4ruo
-	W2vrs0kan7Jw15ua4j9w1aqryUZayvkw4ktw1rJrn7CF9xCa1DG3W7G3WUZay5uw4rKF15
-	Zr1xJ34rJFW8JryDn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RpWlyDUUUU
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8B3Cq2sScR3aZQAA3u
+X-CM-TRANSID:PigvCgCnV08acRJrRs_IJw--.14810S8
+X-Coremail-Antispam: 1Uf129KBjvAXoW3Zr1xWr4rXw48AF1rZw1rtFb_yoW8GFWrGo
+	WSyrW0y3ZY9w1Yk3yj93WDZa4DJanxKrW8JrWrJrsF9F9rXw4Dt3yxKw13JaySgw4Fgrn0
+	qryxJws8AF18try7n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RjNtaDUUUU
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzgDDrGsScSAsdAAA3R
 
-From: Dandan Wu <wudandan@kylinos.cn>
+From: Xuewen Wang <wangxuewen@kylinos.cn>
 
-Index validation and block I/O can detect corrupt entries, MST
-failures and short reads without reporting them. Use EFSCORRUPTED for
-corruption and report failures against the index owner.
+Report stale directory references, missing FILE_NAME counterparts and
+missing index entries during deletion. Return EFSCORRUPTED from the
+affected failing lookups; ordinary missing names remain valid results.
 
-Preserve block-read errors through index lookup and update its handling
-of corrupt search results. Keep underlying I/O errors distinct and
-normalize short index-block writes to EIO.
+Report independent cleanup failures during create, link, rename, file
+size restoration and preallocation trimming. Use directory attribution
+where appropriate and volume reports during failed creation.
+Only negative reparse-index cleanup results are errors; a positive
+returned data length means cleanup succeeded.
 
-Report locally detected block corruption at the common exit, without
-repeating corruption already reported by the attribute-read path.
+Report missing required parents and attributes during file fsync while
+retaining its best-effort lookup handling.
+
+Include failures to clean up EA, reparse and attribute-list metadata
+after creation fails. Report I/O errors while flushing internal attributes
+before unlink, after releasing the inode locks and attribute reference.
+
+Keep the upstream short-write recovery implementation. Report failed size
+restoration after releasing the invalidate lock, without repeating
+corruption already reported by the size setters or truncate path.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 ---
 Changes in v7:
-Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
+Adapt creation cleanup for the new EA, reparse and attribute-list
+paths. Add volume reports after unlocking for these cleanup failures.
+Report EIO from internal-attribute writeback before unlink.
+Adapt EA creation cleanup to the maintainer-merged tri-state lookup;
+keep errno diagnostics and report after cleanup and unlocking.
+Move size-restoration reports into the upstream short-write cleanup path.
+Report after unlocking and avoid repeating lower corruption reports. Keep
+notifications for resource and I/O failures during recovery.
 
- fs/ntfs/index.c | 125 +++++++++++++++++++++++++++++-------------------
- 1 file changed, 77 insertions(+), 48 deletions(-)
+ fs/ntfs/file.c  |  25 ++++++++-
+ fs/ntfs/namei.c | 143 +++++++++++++++++++++++++++++++++---------------
+ 2 files changed, 122 insertions(+), 46 deletions(-)
 
-diff --git a/fs/ntfs/index.c b/fs/ntfs/index.c
-index f80cd42ed0d1..c8630c4ad563 100644
---- a/fs/ntfs/index.c
-+++ b/fs/ntfs/index.c
-@@ -39,7 +39,7 @@ static int ntfs_index_entry_inconsistent(const struct ntfs_volume *vol,
- 	     le16_to_cpu(ie->length))) {
- 		ntfs_error(vol->sb, "Overflow from index entry in inode %lld\n",
- 				(long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 
- 	} else {
- 		if (collation_rule == COLLATION_FILE_NAME) {
-@@ -51,7 +51,7 @@ static int ntfs_index_entry_inconsistent(const struct ntfs_volume *vol,
- 				ntfs_error(vol->sb,
- 					"File name overflow from index entry in inode %lld\n",
- 					(long long)inum);
--				return -EIO;
-+				return -EFSCORRUPTED;
- 			}
- 		} else {
- 			if (ie->data.vi.data_length &&
-@@ -61,7 +61,7 @@ static int ntfs_index_entry_inconsistent(const struct ntfs_volume *vol,
- 				ntfs_error(vol->sb,
- 					"Data overflow from index entry in inode %lld\n",
- 					(long long)inum);
--				return -EIO;
-+				return -EFSCORRUPTED;
- 			}
- 		}
- 	}
-@@ -110,8 +110,11 @@ static int ntfs_icx_ia_ensure(struct ntfs_index_context *icx)
- 			return -EIO;
- 	}
- 	/* Without $INDEX_ALLOCATION the index inode is an empty resident stub. */
--	if (!NInoNonResident(icx->ia_ni))
--		return -EIO;
-+	if (!NInoNonResident(icx->ia_ni)) {
-+		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni),
-+						-EFSCORRUPTED);
-+		return -EFSCORRUPTED;
-+	}
- 	return 0;
- }
- 
-@@ -126,8 +129,10 @@ static int ntfs_ib_write(struct ntfs_index_context *icx, struct index_block *ib)
- 		return ret;
- 
- 	ret = pre_write_mst_fixup((struct ntfs_record *)ib, icx->block_size);
--	if (ret)
--		return -EIO;
-+	if (ret) {
-+		ret = -EFSCORRUPTED;
-+		goto out;
-+	}
- 
- 	ret = ntfs_inode_attr_pwrite(VFS_I(icx->ia_ni),
- 			ntfs_ib_vcn_to_pos(icx, vcn), icx->block_size,
-@@ -137,12 +142,18 @@ static int ntfs_ib_write(struct ntfs_index_context *icx, struct index_block *ib)
- 	post_write_mst_fixup((struct ntfs_record *)ib);
- 
- 	if (ret != icx->block_size) {
-+		if (ret >= 0)
-+			ret = -EIO;
- 		ntfs_debug("Failed to write index block %lld, inode %llu",
- 				vcn, (unsigned long long)icx->idx_ni->mft_no);
--		return ret;
-+		goto out;
- 	}
- 
--	return 0;
-+	ret = 0;
-+out:
-+	if (ret)
-+		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), ret);
-+	return ret;
- }
- 
- static int ntfs_icx_ib_write(struct ntfs_index_context *icx)
-@@ -288,7 +299,7 @@ static int ntfs_index_entry_vcn_inconsistent(const struct ntfs_volume *vol,
- 		ntfs_error(vol->sb,
- 			   "Index entry with node flag has no VCN in inode %llu.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	vcn = ntfs_ie_get_vcn(ie);
-@@ -297,7 +308,7 @@ static int ntfs_index_entry_vcn_inconsistent(const struct ntfs_volume *vol,
- 		ntfs_error(vol->sb,
- 			   "Invalid index entry VCN %lld in inode %llu.",
- 			   vcn, (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	return 0;
-@@ -333,7 +344,7 @@ static int ntfs_index_header_inconsistent(struct ntfs_volume *vol,
- 		ntfs_error(vol->sb,
- 			   "index block in inode %llu is smaller than an index header.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	entries_offset = le32_to_cpu(ih->entries_offset);
-@@ -345,28 +356,28 @@ static int ntfs_index_header_inconsistent(struct ntfs_volume *vol,
- 		ntfs_error(vol->sb,
- 			   "Invalid index entry offset in inode %llu.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (index_length <= entries_offset) {
- 		ntfs_error(vol->sb,
- 			   "No space for index entries in inode %llu.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (allocated_size < index_length) {
- 		ntfs_error(vol->sb,
- 			   "Index entries overflow in inode %llu.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (allocated_size > bytes_available || index_length > bytes_available) {
- 		ntfs_error(vol->sb,
- 			   "Index entries in inode %llu exceed the available buffer.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	return 0;
-@@ -389,30 +400,30 @@ int ntfs_index_entries_inconsistent(const struct ntfs_volume *vol,
- 			ntfs_error(vol->sb,
- 				   "Index entry out of bounds in inode %llu.",
- 				   (unsigned long long)inum);
--			return -EIO;
-+			return -EFSCORRUPTED;
- 		}
- 
- 		if (le16_to_cpu(ie->length) < sizeof(struct index_entry_header)) {
- 			ntfs_error(vol->sb,
- 				   "Index entry too small in inode %llu.",
- 				   inum);
--			return -EIO;
-+			return -EFSCORRUPTED;
- 		}
- 
- 		if ((ie->flags & INDEX_ENTRY_NODE) &&
- 		    ntfs_index_entry_vcn_inconsistent(vol, ie,
- 						      vcn_size_bits, inum))
--			return -EIO;
-+			return -EFSCORRUPTED;
- 
- 		if (ntfs_ie_end(ie))
- 			break;
- 
- 		if (!ie->key_length)
--			return -EIO;
-+			return -EFSCORRUPTED;
- 
- 		if (ntfs_index_entry_inconsistent(vol, ie,
- 						  collation_rule, inum))
--			return -EIO;
-+			return -EFSCORRUPTED;
- 	}
- 
- 	return 0;
-@@ -560,7 +571,7 @@ static u32 ntfs_ib_canonical_entries_offset(u32 block_size)
-  * The size of block is assumed to have been checked to be what is
-  * defined in the index root.
-  *
-- * Returns 0 if no error was found, -EIO otherwise
-+ * Returns 0 if no error was found, -EFSCORRUPTED otherwise
-  *
-  * |<--->|  offsetof(struct index_block, index)
-  * |     |<--->|  sizeof(struct index_header)
-@@ -589,7 +600,7 @@ int ntfs_index_block_inconsistent(struct ntfs_volume *vol,
- 	if (!ntfs_is_indx_record(ib->magic)) {
- 		ntfs_error(sb, "Corrupt index block signature: vcn %lld inode %llu\n",
- 			   vcn, (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (le64_to_cpu(ib->index_block_vcn) != vcn) {
-@@ -597,21 +608,21 @@ int ntfs_index_block_inconsistent(struct ntfs_volume *vol,
- 			"Corrupt index block: s64 (%lld) is different from expected s64 (%lld) in inode %llu\n",
- 			(long long)le64_to_cpu(ib->index_block_vcn),
- 			vcn, inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (ib_size != block_size) {
- 		ntfs_error(sb,
- 			   "Corrupt index block : s64 (%lld) of inode %llu has a size (%u) differing from the index specified size (%u)\n",
- 			   vcn, inum, ib_size, block_size);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (ntfs_index_header_inconsistent(vol, &ib->index,
- 					   block_size -
- 					   offsetof(struct index_block, index),
- 					   inum))
--		return -EIO;
-+		return -EFSCORRUPTED;
- 
- 	if (le32_to_cpu(ib->index.entries_offset) <
- 	    ntfs_ib_canonical_entries_offset(block_size)) {
-@@ -619,12 +630,12 @@ int ntfs_index_block_inconsistent(struct ntfs_volume *vol,
- 			   "Index block: entries offset %u is below the minimum for a %u-byte block: vcn %lld inode %llu\n",
- 			   le32_to_cpu(ib->index.entries_offset), block_size,
- 			   vcn, inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	if (ntfs_index_entries_inconsistent(vol, &ib->index, block_size,
- 					    cr, inum))
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	return 0;
- }
- 
-@@ -637,7 +648,7 @@ int ntfs_index_root_inconsistent(struct ntfs_volume *vol,
- 	if (value_length < offsetof(struct index_root, index)) {
- 		ntfs_error(vol->sb, "$INDEX_ROOT in inode %llu is too small.",
- 			   (unsigned long long)inum);
--		return -EIO;
-+		return -EFSCORRUPTED;
- 	}
- 
- 	return ntfs_index_header_inconsistent(vol, &ir->index,
-@@ -743,7 +754,7 @@ static int ntfs_ie_lookup(const void *key, const u32 key_len,
- 			ntfs_error(icx->idx_ni->vol->sb,
- 					"Index entry out of bounds in inode %llu.\n",
- 					(unsigned long long)icx->idx_ni->mft_no);
--			return -ERANGE;
-+			goto corrupt;
- 		}
- 
- 		/*
-@@ -762,7 +773,7 @@ static int ntfs_ie_lookup(const void *key, const u32 key_len,
- 		if (rc == -EINVAL) {
- 			ntfs_error(icx->idx_ni->vol->sb,
- 				"Collation error. Perhaps a filename contains invalid characters?\n");
--			return -ERANGE;
-+			goto corrupt;
- 		}
- 		/*
- 		 * If @key collates before the key of the current entry, there
-@@ -796,13 +807,17 @@ static int ntfs_ie_lookup(const void *key, const u32 key_len,
- 	if (*vcn < 0) {
- 		ntfs_error(icx->idx_ni->vol->sb, "Negative vcn in inode %llu\n",
- 				(unsigned long long)icx->idx_ni->mft_no);
--		return -EINVAL;
-+		goto corrupt;
- 	}
- 
- 	ntfs_debug("Parent entry number %d\n", item);
- 	icx->parent_pos[icx->pindex] = item;
- 
- 	return -EAGAIN;
-+
-+corrupt:
-+	ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), -EFSCORRUPTED);
-+	return -EFSCORRUPTED;
- }
- 
- struct ntfs_inode *ntfs_ia_open(struct ntfs_index_context *icx, struct ntfs_inode *ni)
-@@ -822,6 +837,7 @@ struct ntfs_inode *ntfs_ia_open(struct ntfs_index_context *icx, struct ntfs_inod
- 
- static int ntfs_ib_read(struct ntfs_index_context *icx, s64 vcn, struct index_block *dst)
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 31ff35176e05..f659af0b4b6e 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -86,6 +86,7 @@ int ntfs_file_open(struct inode *vi, struct file *filp)
+  */
+ static int ntfs_trim_prealloc(struct inode *vi)
  {
 +	int report_err = 0;
- 	s64 pos, ret;
- 
- 	ntfs_debug("vcn: %lld\n", vcn);
-@@ -834,20 +850,31 @@ static int ntfs_ib_read(struct ntfs_index_context *icx, s64 vcn, struct index_bl
- 
- 	ret = ntfs_inode_attr_pread(VFS_I(icx->ia_ni), pos, icx->block_size, (u8 *)dst);
- 	if (ret != icx->block_size) {
-+		if (ret >= 0 || ret == -EINVAL) {
-+			ret = -EFSCORRUPTED;
-+			report_err = ret;
-+		} else if (ret == -EIO) {
-+			report_err = ret;
-+		}
- 		if (ret == -1)
- 			ntfs_error(icx->idx_ni->vol->sb, "Failed to read index block");
- 		else
- 			ntfs_error(icx->idx_ni->vol->sb,
- 				"Failed to read full index block at %lld\n", pos);
--		return -EIO;
-+		goto out;
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+ 	struct ntfs_volume *vol = ni->vol;
+@@ -118,14 +119,17 @@ static int ntfs_trim_prealloc(struct inode *vi)
+ 		if (err) {
+ 			kvfree(ni->runlist.rl);
+ 			ni->runlist.rl = NULL;
++			report_err = err;
+ 			ntfs_error(vol->sb, "Preallocated block rollback failed");
+ 		} else {
+ 			ni->allocated_size = ntfs_cluster_to_bytes(vol, vcn_tr);
+ 			err = ntfs_attr_update_mapping_pairs_locked(
+ 					ni, 0, ni);
+-			if (err)
++			if (err) {
++				report_err = err;
+ 				ntfs_error(vol->sb,
+ 					   "Failed to rollback mapping pairs for prealloc");
++			}
+ 		}
  	}
  
--	post_read_mst_fixup((struct ntfs_record *)((u8 *)dst), icx->block_size);
--	if (ntfs_index_block_inconsistent(icx->idx_ni->vol, dst,
--					  icx->block_size, vcn, icx->cr,
--					  icx->idx_ni->mft_no))
--		return -EIO;
--	return 0;
-+	ret = post_read_mst_fixup((struct ntfs_record *)dst, icx->block_size);
-+	if (ret || ntfs_index_block_inconsistent(icx->idx_ni->vol, dst,
-+						 icx->block_size, vcn, icx->cr,
-+						 icx->idx_ni->mft_no)) {
-+		ret = -EFSCORRUPTED;
-+		report_err = ret;
-+	}
-+out:
+@@ -134,6 +138,8 @@ out_unlock:
+ 	mutex_unlock(&mrec_ni->mrec_lock);
+ 	inode_unlock(vi);
+ 
 +	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni), report_err);
-+	return ret;
++		ntfs_report_file_metadata_error(vi, report_err);
+ 	return err;
  }
  
- static int ntfs_icx_parent_inc(struct ntfs_index_context *icx)
-@@ -864,8 +891,10 @@ static int ntfs_icx_parent_dec(struct ntfs_index_context *icx)
- {
- 	icx->pindex--;
- 	if (icx->pindex < 0) {
-+		ntfs_report_file_metadata_error(VFS_I(icx->idx_ni),
-+						-EFSCORRUPTED);
- 		ntfs_error(icx->idx_ni->vol->sb, "Corrupt index pointer (%d)", icx->pindex);
--		return -EINVAL;
-+		return -EFSCORRUPTED;
+@@ -342,8 +348,13 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 				continue;
+ 
+ 			parent_vi = ntfs_iget(vi->i_sb, MREF_LE(fn->parent_directory));
+-			if (IS_ERR(parent_vi))
++			if (IS_ERR(parent_vi)) {
++				if (PTR_ERR(parent_vi) == -ENOENT &&
++				    !NInoBeingDeleted(ni))
++					ntfs_report_file_metadata_error(vi,
++									-EFSCORRUPTED);
+ 				continue;
++			}
+ 			mutex_lock_nested(&NTFS_I(parent_vi)->mrec_lock, NTFS_INODE_MUTEX_NORMAL);
+ 			ia_vi = ntfs_index_iget(parent_vi, I30, 4);
+ 			mutex_unlock(&NTFS_I(parent_vi)->mrec_lock);
+@@ -374,6 +385,11 @@ int ntfs_file_fsync(struct file *filp, loff_t start, loff_t end,
+ 			attr_vi = ntfs_attr_iget(vi, ctx->attr->type,
+ 						 name, ctx->attr->name_length);
+ 			if (IS_ERR(attr_vi)) {
++				if (PTR_ERR(attr_vi) == -ENOENT) {
++					ntfs_report_file_metadata_error(vi,
++									-EFSCORRUPTED);
++					attr_vi = ERR_PTR(-EFSCORRUPTED);
++				}
+ 				kfree(attr);
+ 				continue;
+ 			}
+@@ -1047,6 +1063,11 @@ static void ntfs_write_rollback(struct kiocb *iocb, ssize_t written,
  	}
- 	return 0;
+ 
+ 	filemap_invalidate_unlock(vi->i_mapping);
++	/* The size setters and truncate path already report corruption. */
++	if (init_err && init_err != -EFSCORRUPTED)
++		ntfs_report_file_metadata_error(vi, init_err);
++	if (data_err && data_err != -EFSCORRUPTED)
++		ntfs_report_file_metadata_error(vi, data_err);
  }
-@@ -947,7 +976,7 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
  
- 	old_vcn = VCN_INDEX_ROOT_PARENT;
- 	err = ntfs_ie_lookup(key, key_len, icx, &ir->index, &vcn, &ie);
--	if (err == -ERANGE || err == -EINVAL)
-+	if (err == -EFSCORRUPTED)
- 		goto err_out;
+ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+diff --git a/fs/ntfs/namei.c b/fs/ntfs/namei.c
+index ca2d3baefcfd..f54c3d0ba2b1 100644
+--- a/fs/ntfs/namei.c
++++ b/fs/ntfs/namei.c
+@@ -236,14 +236,21 @@ static struct dentry *ntfs_lookup(struct inode *dir_ino, struct dentry *dent,
+ 				goto handle_name;
+ 			}
+ 			ntfs_error(vol->sb,
+-				"Found stale reference to inode 0x%lx (reference sequence number = 0x%x, inode sequence number = 0x%x), returning -EIO. Run chkdsk.",
++				"Found stale reference to inode 0x%lx (reference sequence number = 0x%x, inode sequence number = 0x%x), returning -EFSCORRUPTED. Run chkdsk.",
+ 				dent_ino, MSEQNO(mref),
+ 				NTFS_I(dent_inode)->seq_no);
++			ntfs_report_file_metadata_error(dir_ino, -EFSCORRUPTED);
+ 			iput(dent_inode);
+-			dent_inode = ERR_PTR(-EIO);
+-		} else
++			dent_inode = ERR_PTR(-EFSCORRUPTED);
++		} else {
++			if (PTR_ERR(dent_inode) == -ENOENT) {
++				ntfs_report_file_metadata_error(dir_ino,
++								-EFSCORRUPTED);
++				dent_inode = ERR_PTR(-EFSCORRUPTED);
++			}
+ 			ntfs_error(vol->sb, "ntfs_iget(0x%lx) failed with error code %li.",
+ 					dent_ino, PTR_ERR(dent_inode));
++		}
+ 		kfree(name);
+ 		/* Return the error code. */
+ 		return ERR_CAST(dent_inode);
+@@ -303,8 +310,11 @@ handle_name:
+ 				if (unlikely(err)) {
+ 					ntfs_error(vol->sb,
+ 						"Inode corrupt: No WIN32 namespace counterpart to DOS file name. Run chkdsk.");
+-					if (err == -ENOENT)
+-						err = -EIO;
++					if (err == -ENOENT) {
++						err = -EFSCORRUPTED;
++						ntfs_report_file_metadata_error(dent_inode,
++										-EFSCORRUPTED);
++					}
+ 					goto err_out;
+ 				}
+ 				/* Consistency checks. */
+@@ -339,7 +349,8 @@ handle_name:
  
- 	icx->ir = ir;
-@@ -972,21 +1001,19 @@ int ntfs_index_lookup(const void *key, const u32 key_len, struct ntfs_index_cont
- 
- descend_into_child_node:
- 	icx->parent_vcn[icx->pindex] = old_vcn;
--	if (ntfs_icx_parent_inc(icx)) {
+ eio_err_out:
+ 		ntfs_error(vol->sb, "Illegal file name attribute. Run chkdsk.");
 -		err = -EIO;
-+	err = ntfs_icx_parent_inc(icx);
-+	if (err)
- 		goto err_out;
--	}
- 	old_vcn = vcn;
- 
- 	ntfs_debug("Descend into node with s64 %lld.\n", vcn);
- 
--	if (ntfs_ib_read(icx, vcn, ib)) {
--		err = -EIO;
-+	err = ntfs_ib_read(icx, vcn, ib);
-+	if (err)
- 		goto err_out;
--	}
- 	err = ntfs_ie_lookup(key, key_len, icx, &ib->index, &vcn, &ie);
- 	if (err != -EAGAIN) {
--		if (err == -EINVAL || err == -ERANGE)
-+		if (err == -EFSCORRUPTED)
- 			goto err_out;
- 
- 		icx->is_in_root = false;
-@@ -996,6 +1023,8 @@ descend_into_child_node:
- 	}
- 
- 	if ((ib->index.flags & NODE_MASK) == LEAF_NODE) {
 +		err = -EFSCORRUPTED;
-+		ntfs_report_file_metadata_error(VFS_I(ni), -EFSCORRUPTED);
- 		ntfs_error(icx->idx_ni->vol->sb,
- 			"Index entry with child node found in a leaf node in inode 0x%llx.\n",
- 			(unsigned long long)ni->mft_no);
++		ntfs_report_file_metadata_error(dent_inode, -EFSCORRUPTED);
+ err_out:
+ 		if (ctx)
+ 			ntfs_attr_put_search_ctx(ctx);
+@@ -424,6 +435,7 @@ static struct ntfs_inode *__ntfs_create(const struct mnt_idmap *idmap, struct in
+ 	struct ntfs_inode *ni;
+ 	bool rollback_data = false, rollback_sd = false, rollback_reparse = false;
+ 	bool rollback_ea = false;
++	int ea_err = 0, eai_err = 0, rp_err = 0, al_err = 0;
+ 	struct file_name_attr *fn = NULL;
+ 	struct standard_information *si = NULL;
+ 	int err = 0, fn_len, si_len;
+@@ -532,7 +544,7 @@ static struct ntfs_inode *__ntfs_create(const struct mnt_idmap *idmap, struct in
+ 	if (IS_ERR(dni_mrec)) {
+ 		ntfs_error(dir_ni->vol->sb, "failed to map mft record for file 0x%llx.\n",
+ 			   dir_ni->mft_no);
+-		err = -EIO;
++		err = PTR_ERR(dni_mrec);
+ 		goto err_out;
+ 	}
+ 	parent_mft_ref = MK_LE_MREF(dir_ni->mft_no,
+@@ -745,25 +757,22 @@ done:
+ 
+ err_out:
+ 	if (rollback_ea) {
+-		int rollback_err;
+-
+-		rollback_err = ntfs_attr_exist(ni, AT_EA, AT_UNNAMED, 0);
+-		if (rollback_err > 0)
+-			rollback_err = ntfs_attr_remove(ni, AT_EA, AT_UNNAMED, 0,
+-							&rollback_ea_vi);
+-		if (rollback_err < 0)
++		ea_err = ntfs_attr_exist(ni, AT_EA, AT_UNNAMED, 0);
++		if (ea_err > 0)
++			ea_err = ntfs_attr_remove(ni, AT_EA, AT_UNNAMED, 0,
++						  &rollback_ea_vi);
++		if (ea_err < 0)
+ 			ntfs_error(sb, "Failed to roll back EA attribute: %d",
+-				   rollback_err);
+-
+-		rollback_err = ntfs_attr_exist(ni, AT_EA_INFORMATION,
+-					       AT_UNNAMED, 0);
+-		if (rollback_err > 0)
+-			rollback_err = ntfs_attr_remove(ni, AT_EA_INFORMATION,
+-							AT_UNNAMED, 0,
+-							&rollback_eai_vi);
+-		if (rollback_err < 0)
++				   ea_err);
++
++		eai_err = ntfs_attr_exist(ni, AT_EA_INFORMATION,
++					  AT_UNNAMED, 0);
++		if (eai_err > 0)
++			eai_err = ntfs_attr_remove(ni, AT_EA_INFORMATION,
++						   AT_UNNAMED, 0, &rollback_eai_vi);
++		if (eai_err < 0)
+ 			ntfs_error(sb, "Failed to roll back EA_INFORMATION attribute: %d",
+-				   rollback_err);
++				   eai_err);
+ 	}
+ 	if (rollback_sd) {
+ 		int rollback_err;
+@@ -771,9 +780,11 @@ err_out:
+ 		rollback_err = ntfs_attr_remove(ni,
+ 				AT_SECURITY_DESCRIPTOR, AT_UNNAMED, 0,
+ 				&rollback_sd_vi);
+-		if (rollback_err)
++		if (rollback_err) {
++			ntfs_report_metadata_error(ni->vol, rollback_err);
+ 			ntfs_error(sb,
+ 				"Failed to roll back security descriptor.\n");
++		}
+ 	}
+ 
+ 	if (rollback_data) {
+@@ -781,21 +792,30 @@ err_out:
+ 
+ 		rollback_err = ntfs_attr_remove(ni, AT_DATA, AT_UNNAMED,
+ 				0, &rollback_data_vi);
+-		if (rollback_err)
++		if (rollback_err) {
++			ntfs_report_metadata_error(ni->vol, rollback_err);
+ 			ntfs_error(sb, "Failed to roll back DATA attribute.\n");
++		}
+ 	}
+ 
+ 	if (rollback_reparse) {
+-		if (ntfs_delete_reparse_index(ni) < 0)
++		int rollback_err = ntfs_delete_reparse_index(ni);
++
++		if (rollback_err < 0) {
++			ntfs_report_metadata_error(ni->vol, rollback_err);
+ 			ntfs_error(sb, "Failed to roll back reparse index entry.");
+-		if (ntfs_attr_remove(ni, AT_REPARSE_POINT, AT_UNNAMED, 0,
+-				     &rollback_rp_vi))
++		}
++		rp_err = ntfs_attr_remove(ni, AT_REPARSE_POINT, AT_UNNAMED, 0,
++					  &rollback_rp_vi);
++		if (rp_err)
+ 			ntfs_error(sb, "Failed to roll back REPARSE_POINT attribute.");
+ 	}
+-	if (NInoAttrList(ni) &&
+-	    ntfs_attr_remove(ni, AT_ATTRIBUTE_LIST, AT_UNNAMED, 0,
+-			     &rollback_al_vi))
+-		ntfs_error(sb, "Failed to roll back ATTRIBUTE_LIST attribute.");
++	if (NInoAttrList(ni)) {
++		al_err = ntfs_attr_remove(ni, AT_ATTRIBUTE_LIST, AT_UNNAMED, 0,
++					  &rollback_al_vi);
++		if (al_err)
++			ntfs_error(sb, "Failed to roll back ATTRIBUTE_LIST attribute.");
++	}
+ 	/*
+ 	 * Free extent MFT records (should not exist any with current
+ 	 * ntfs_create implementation, but for any case if something will be
+@@ -805,14 +825,22 @@ err_out:
+ 		int err2;
+ 
+ 		err2 = ntfs_mft_record_free(ni->vol, *(ni->ext.extent_ntfs_inos));
+-		if (err2)
++		if (err2) {
++			ntfs_report_metadata_error(ni->vol, err2);
+ 			ntfs_error(sb,
+ 				"Failed to free extent MFT record. Leaving inconsistent metadata.\n");
++		}
+ 		ntfs_inode_close(*(ni->ext.extent_ntfs_inos));
+ 	}
+-	if (ntfs_mft_record_free(ni->vol, ni))
+-		ntfs_error(sb,
+-			"Failed to free MFT record. Leaving inconsistent metadata. Run chkdsk.\n");
++	{
++		int free_err = ntfs_mft_record_free(ni->vol, ni);
++
++		if (free_err) {
++			ntfs_report_metadata_error(ni->vol, free_err);
++			ntfs_error(sb,
++				   "Failed to free MFT record. Leaving inconsistent metadata. Run chkdsk.\n");
++		}
++	}
+ 	unmap_mft_record(ni);
+ 	kfree(fn);
+ 	kfree(si);
+@@ -820,6 +848,16 @@ err_out:
+ 	mutex_unlock(&dir_ni->mrec_lock);
+ 	mutex_unlock(&ni->mrec_lock);
+ 
++	/* These failures leave creation cleanup incomplete. */
++	if (ea_err < 0)
++		ntfs_report_metadata_error(vol, ea_err);
++	if (eai_err < 0)
++		ntfs_report_metadata_error(vol, eai_err);
++	if (rp_err)
++		ntfs_report_metadata_error(vol, rp_err);
++	if (al_err)
++		ntfs_report_metadata_error(vol, al_err);
++
+ 	/* The MFT record has already been freed above. */
+ 	set_nlink(vi, 1);
+ 	if (rollback_ea_vi)
+@@ -1012,6 +1050,8 @@ static int ntfs_lock_unlink_inodes(struct ntfs_inode *ni,
+ 
+ 		err = filemap_write_and_wait(attr_vi->i_mapping);
+ 		iput(attr_vi);
++		if (err == -EIO)
++			ntfs_report_file_metadata_error(VFS_I(ni), err);
+ 		if (err)
+ 			return err;
+ 	}
+@@ -1157,6 +1197,11 @@ search:
+ 			ntfs_attr_reinit_search_ctx(actx);
+ 			goto search;
+ 		}
++		if (err == -ENOENT) {
++			err = -EFSCORRUPTED;
++			ntfs_report_file_metadata_error(VFS_I(ni),
++							-EFSCORRUPTED);
++		}
+ 		goto err_out;
+ 	}
+ 
+@@ -1165,8 +1210,14 @@ search:
+ 		goto err_out;
+ 
+ 	err = ntfs_index_remove(dir_ni, fn, le32_to_cpu(actx->attr->data.resident.value_length));
+-	if (err)
++	if (err) {
++		if (err == -ENOENT) {
++			err = -EFSCORRUPTED;
++			ntfs_report_file_metadata_error(VFS_I(dir_ni),
++							-EFSCORRUPTED);
++		}
+ 		goto err_out;
++	}
+ 
+ 	err = ntfs_attr_record_rm(actx);
+ 	if (err)
+@@ -1379,7 +1430,7 @@ static int __ntfs_link(struct ntfs_inode *ni, struct ntfs_inode *dir_ni,
+ 	struct super_block *sb;
+ 	struct inode *vi = VFS_I(ni);
+ 	struct file_name_attr *fn = NULL;
+-	int fn_len, err = 0;
++	int fn_len, rollback_err, err = 0;
+ 	struct mft_record *dir_mrec = NULL, *ni_mrec = NULL;
+ 
+ 	ntfs_debug("Entering.\n");
+@@ -1390,7 +1441,7 @@ static int __ntfs_link(struct ntfs_inode *ni, struct ntfs_inode *dir_ni,
+ 
+ 	ni_mrec = map_mft_record(ni);
+ 	if (IS_ERR(ni_mrec)) {
+-		err = -EIO;
++		err = PTR_ERR(ni_mrec);
+ 		goto err_out;
+ 	}
+ 
+@@ -1410,7 +1461,7 @@ static int __ntfs_link(struct ntfs_inode *ni, struct ntfs_inode *dir_ni,
+ 
+ 	dir_mrec = map_mft_record(dir_ni);
+ 	if (IS_ERR(dir_mrec)) {
+-		err = -EIO;
++		err = PTR_ERR(dir_mrec);
+ 		goto err_out;
+ 	}
+ 
+@@ -1470,7 +1521,8 @@ static int __ntfs_link(struct ntfs_inode *ni, struct ntfs_inode *dir_ni,
+ 	if (err) {
+ 		ntfs_error(sb, "Failed to add FILE_NAME attribute.\n");
+ 		/* Try to remove just added attribute from index. */
+-		if (ntfs_index_remove(dir_ni, fn, fn_len))
++		rollback_err = ntfs_index_remove(dir_ni, fn, fn_len);
++		if (rollback_err)
+ 			goto rollback_failed;
+ 		goto err_out;
+ 	}
+@@ -1488,6 +1540,7 @@ static int __ntfs_link(struct ntfs_inode *ni, struct ntfs_inode *dir_ni,
+ 
+ 	return 0;
+ rollback_failed:
++	ntfs_report_file_metadata_error(VFS_I(dir_ni), rollback_err);
+ 	ntfs_error(sb, "Rollback failed. Leaving inconsistent metadata.\n");
+ err_out:
+ 	kfree(fn);
+@@ -1595,7 +1648,7 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 			ni_mrec = map_mft_record(NTFS_I(new_inode));
+ 			if (IS_ERR(ni_mrec)) {
+-				err = -EIO;
++				err = PTR_ERR(ni_mrec);
+ 				goto err_out;
+ 			}
+ 			err = ntfs_check_empty_dir(NTFS_I(new_inode), ni_mrec);
+@@ -1621,9 +1674,11 @@ static int ntfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		ntfs_error(sb, "Failed to delete old ntfs inode(%llu) in old dir, err : %d\n",
+ 				old_ni->mft_no, err);
+ 		err2 = ntfs_delete(old_ni, new_dir_ni, uname_new, new_name_len, false);
+-		if (err2)
++		if (err2) {
++			ntfs_report_file_metadata_error(VFS_I(new_dir_ni), err2);
+ 			ntfs_error(sb, "Failed to delete old ntfs inode in new dir, err : %d\n",
+ 					err2);
++		}
+ 		goto err_out;
+ 	}
+ 
 -- 
 2.51.0
 
