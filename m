@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408076;
-	b=UR8ykL3mlQKIhI4nYZ+yBQihxYaQjUfDiL6Fus8i/ICLPBuUp1AFa7YbbzMTr5kTGD/z
-	 vLsv69ilysRroeGcgfzOCiDLE1QBnJvg9aE9p3YUdbN+uwVqQFyXRDz7h2fgBTqXMroU7
-	 XMYvT+NaFJ+khb3KWbABnzF8OwNk9gyD8SzhSRGtzdu5Ele7hhucZJ37D3algM4h4NfvK
-	 T/Y2XSSt8dgLBCxdiQjH5uiTNdx1VDczSMzJh7gkEy2Eumg1eUUvl4KiyGlbmuR3nsUx5
-	 XKRPYaB62B3Y4dm4FS0mvOInDwD/Q5V9W/3ovNt/pARqqQYAOkcD1PjYxvWabpDhRBw==
+	t=1796408104;
+	b=f0S19J3D4jDcsyJYUlwFf3HoCjWjBAXx8NvTXRmkEO+ZzqUEUZuRlMpu/Z3ORzpkVSi7
+	 WwAA6CfsBGpEDBXu+N45zpQyL7JprHDphFBTzSqw7tEUNx0gB6JxxstSe3ajQkz/pvXpZ
+	 59aQL/ChaYEGdGvKImG0hu6d+AttMfW/ak89+tsn3NqgoKhhavaSj2wPZCV+VzEOi1KrG
+	 0lPb3S2BbeqgSlmuvK/gUBsoo+gkN2QabQ8O4RYgmmqqAxlThCf4dDjG6DNK5bFNmyqGL
+	 /zFHg/rPnto9PyQYNb4LW8pY6X9AazvoLMcNpuboyvJTXk0azyNHftPtj/Z41nHv5lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408076;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XLIBCgvnVtRUgHFbY9f6IpaP4e2QNuqs+r5CngnRwo0=;
-	b=F5CtHPMBrJyvQDnStME9JW+wBUJra9urZhcAqA8BzcpxfmGNfA0HY1GNtruboFxddVT6
-	 vjcEXZv2AZKcyv9wsBBgw8oYE4AKxjcb0E0caSwAhEIdlgY2ltr59ubgMk9VJMztTN+AP
-	 5jBCqmieqnWYIPQHIb1yG5z4et49JRU06opVHJtLI5ktG6zOXRCgvSBCUIIBi+Rsvnv1M
-	 29JJGP0Zl5L0Gl4U48NujyMHoOJSPH3yiXjflYAtyVXuKU64rHzvy4WpUGufoafAOqE9Q
-	 G6oHC0/SZTseKiWuJTZ8tYg6x1uAEkkw94RgjgVb0f6DfZAVDNFdVvrSHNZ5GEZVBNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408104;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lXaiSQhZs0mPuZ0f9tV0bpqRa/4+MzxoEnwv59nPvlE=;
+	b=rTmpZ+rGd2ZPUfbEfgHRjI1mekBRp76gg0cIeOCtrsrCaxWgpgSOKIUTGVgdMMyNBVlp
+	 5qwH4Sm0sJvKOjxa1I9xCHjmz+yYKUTS9VEvuCnc8jPYzOn28YSIPdgQfbUxeGvSFdFOz
+	 VYmhEx6A/UcvgO59hMst8QYAdHTmo2VtG8JazfYjh6SFBYp6nj3a9t38SkSRb6qj+9wbs
+	 W9ii/rFdhhTx8AWbMAeYW7fe84jdZYxS/2pCiz+gqPGrlCH0VmoZi8OJXF93ZBYwFosEM
+	 l1mc8b3hnaNnJCPAdQYrrPFhgikdfwcl6YcFxMZHoEJjrTrNypanwhrfv13luc2I03Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=g1r0Unzh;
-	arc=none smtp.remote-ip=109.224.244.31
-Received: from mail-24431.protonmail.ch (mail-24431.protonmail.ch [109.224.244.31])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OznwYMiS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD12F606A32D;
-	Fri,  4 Dec 2026 18:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD12F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E4D606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=g1r0Unzh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796408073; x=1796667273;
-	bh=XLIBCgvnVtRUgHFbY9f6IpaP4e2QNuqs+r5CngnRwo0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=g1r0UnzhNwQNFjo8nxb51mObUasoHtZPvpbH9x7+ALlC9dAnifn2AF695GTbBF9IW
-	 g/PfZAsD78SvEU3tejL1YdmqhPmfc9ZrEdCNm97RRCK3c4k5EIh0CZze5wyxhmwuo+
-	 Ny1dNGwn4ZQ9cyRu9LDUYhawNgD34Hrs0dAHpSbOuggBQB1UwksN5YpuR3VvWYic3K
-	 Pv8k3CH0TawJjbgdFUV8zvmmPEyFbn20VnMYApLCFQNb/LI1iIl8qWAxp216xMHWH5
-	 l3gE3bqe22oyEgb6mIL+fNztjnl7UYDSHBGHEMKs9zuybkb0bZ4gzmKyDb6/7sr+so
-	 T6T0KFpQcEsMw==
-Date: Fri, 04 Dec 2026 18:14:26 +0000
-To: Christoph Hellwig <hch@lst.de>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 00/11] ntfs: delayed allocation accounting and stale data fixes, part 1
-Message-ID: <179640806075.66783.14674036985251620724.b4-reply@b4>
-In-Reply-To: <20261204093514.GA22717@lst.de>
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261204093514.GA22717@lst.de>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: ad054b55cfc9d7f35a393bcb61cf64a964ca2bf7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OznwYMiS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 820471F00A14
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:15:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796408104;
+	bh=lXaiSQhZs0mPuZ0f9tV0bpqRa/4+MzxoEnwv59nPvlE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OznwYMiSNpOLKN2VLWCwWrYOugJha3obsKMxtAYeSyiVB1ALT7C+2gEOq6g43TD6k
+	 RxMQvRNfypC6U1vtX+geFquXnS2aqedBV5nN1PcME5z8zBZGwjPWDbfQ0I+wZ/H+HR
+	 yw9LvfU1RpJ+BcFmvJrY1t7oJfMiCC0PIc8gBvwUisXSIFLwfkwTKFHoMOFlvg0Nf6
+	 Hl+jDW+8gbssXOIzfsLfil34D8VwnXeGzDbKjppsCW4HdKzW4bznhz/DRYmwmw5HpH
+	 eX4pY8XeHOXaZme5gOF0LvpymUnGCTyQPQk7tHL6M1I6Z3sXFdvYHMip+CaL08yr14
+	 F5Ya4kpLwHPYw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c31369ae36so805414e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:15:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHzvrwzQdT072DBAHwOdrcAoMl/IHnVzsYrTBsCu+hOuVKo7IRObVBa+j7L6QA3kBfus7aoF7iLgqvo7d8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KlYLoPAnU8hRZs/sbA2qqJ/Fi7NgueiPt/7+j6fA7wXoBOiJL
+	LjXjYqNTfkZ3PpnxdlqNwz3/rLdzvbwI8w8YZAUmzljDAOK5XAlJg9LZS1SvPZg8XwQ2eI/9pYP
+	745FklCWMnpCcFMjX9PyYtJbXTXInmwU=
+X-Received: by 2002:a05:6512:3b88:b0:5bf:b144:fcbd with SMTP id
+ 2adb3069b0e04-5c38617aab3mr824398e87.42.1796408102966; Fri, 04 Dec 2026
+ 10:15:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,24 +59,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
+In-Reply-To: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 19:14:50 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0h2i8-A_mo7ortNsk7NTcmh1Yw=2Uc325GTo1Z7dyA20Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rY1W4hczsnC1WJAA7RBPW0QwkF6WyHl003V4nFKzO-k_Bbswyqwy0Tvyg
+Message-ID: <CAJZ5v0h2i8-A_mo7ortNsk7NTcmh1Yw=2Uc325GTo1Z7dyA20Q@mail.gmail.com>
+Subject: Re: [PATCH 0/2] Documentation: ACPI: Document CP2112 enumeration
+To: Danny Kaehn <danny.kaehn@plexus.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 10:35:14AM +0100, Christoph Hellwig wrote:
-> Can you please point tot a git tree for review?  I can't get this
-> applied against either master or linux-next.
+On Tue, Dec 1, 2026 at 7:36=E2=80=AFPM Danny Kaehn <danny.kaehn@plexus.com>=
+ wrote:
+>
+> The hid-cp2112 driver supports describing the CP2112 and its I2C and GPIO
+> functions via ACPI, but there is no documentation of how the device is
+> expected to be described. Andy requested such documentation in [1].
+>
+> Following Andy's suggestion in [2], the first patch moves the existing AC=
+PI
+> I2C muxes document into a new i2c/ subdirectory of the ACPI firmware guid=
+e,
+> and the second patch adds the CP2112 document there, named after its
+> DeviceTree compatible string.
+>
+> The example ASL in the CP2112 document compiles with iasl without errors
+> or warnings, and the firmware-guide htmldocs build without new warnings.
+>
+> [1]: https://lore.kernel.org/linux-input/autpMnQT8t0Ecu-m@ashevche-desk.l=
+ocal/
+> [2]: https://lore.kernel.org/linux-input/avN2zfSvXs3OOFX4@ashevche-desk.l=
+ocal/
+>
+> Signed-off-by: Danny Kaehn <danny.kaehn@plexus.com>
+> ---
+> Danny Kaehn (2):
+>       Documentation: ACPI: Move i2c-muxes to i2c/ subdirectory
+>       Documentation: ACPI: Add Silicon Labs CP2112 enumeration document
+>
+>  .../firmware-guide/acpi/{ =3D> i2c}/i2c-muxes.rst    |   0
+>  .../firmware-guide/acpi/i2c/silabs,cp2112.rst      | 123 +++++++++++++++=
+++++++
+>  Documentation/firmware-guide/acpi/index.rst        |   3 +-
+>  3 files changed, 125 insertions(+), 1 deletion(-)
+> ---
 
-Sorry, I should have said where it applies.  The series is based on the
-ntfs-next branch of
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
-
-at 329758f9d73b ("ntfs: trim the sizes after a short write").  ntfs-next
-has been rebased since, so that commit is no longer on the branch.  v4
-with its base is here:
-
-  https://github.com/xerrni/linux.git ntfs-delalloc-fixes-v4
-
-v5 will be based on the current ntfs-next, 94ebffe9b5d7, and its cover
-letter will name the tree and a branch.
-
+Both patches in the series applied as 7.5 material, thanks!
