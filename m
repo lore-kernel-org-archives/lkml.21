@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375613;
-	b=hhH/PTQJckmfaxP/afm5qb6VTvYPoqgxgx61zQ/i7yl9vMmlgol7UOVc6LZOs1LGMYmS
-	 Ng8UilZpfKGrJRC+ov8NhLXS07muP3ImDXdRNdJfnEDBOB4gBkhRjSVPx3SxZtOnzLyCt
-	 SCm8Fdh8D4lG4H7VjDicWVhgPLb+phJ3ow0G5Xqn02tJC3g2WWEwn0IuzKiL0t0m04X65
-	 O1mtwbpr03zW1pYE1J9/Ba09kLLSTIRrjQozh3/QmT+g0DIbRdWH4uYp6yBo/5OBMI61+
-	 AbFQRtvxwOn0EhkH2BmuL0heYYIvoytqXpU6FjBWL5LpHFtQAz1WGXk8/d5YIsDXhvA==
+	t=1796375660;
+	b=B24T6ew9RdU2Cqb2cVZEGHEx5SQqHhPh/rh0NEe0hKH5tC2VAa/ACh+HzJCogt167leW
+	 PS1ii6AE1HTevA1rTmfYgIuc3juLCdT/ckot9UXm/Ij/TteOszO3PzD47XW0NQowO33QO
+	 YaHZSURNsf3Ff7dDiNiAECI2+ZzpnvD/L8yvTG9kKa0RNq+ZiZumShfNRgdAKq2rxPuvG
+	 aNeqVo8Cq5l8AaHegbj6i8YA5lAl40nHmHRhj+NkVpFK8Cu8vGf9p/QpsaczH46JBwf/Q
+	 wV69o4G74Is7mahxuoGq+qikPM/6cRoC57hW5S3YT3AePk5u68GUJdqyVDjjnxHdklg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375613;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=OZPl45lJbfkvra+GgcU9bcH0wGxppHdCb1C83WsB+TY=;
-	b=jm0xNQDEo6zlxsFl9B2jgQ49Ap511hl7iyeKAMJ8pWFilw2c8FuShu7BqatOPFO87qJp
-	 k1ipkFNgnb2JQA2rrXIZNAFiVBDZltNlnGFjMiq5K5VZnSK59atCSjWtkQcCAMtTtibdv
-	 Sng64pBZjKkCjn7tdOOc+MtmhrBTchzXtQnDptDPpTnNtmjb8N5XkrCPj8O8mJeGK+H+4
-	 KI3eYvWa1TXxkRz7ba5m2QkfNPvrNifDz9o+5D29Kj7fnIxmNEsd3qR58eQYNCmfKkMOC
-	 gdx3f3ioHfiQaKkGd3LWBtg62EZDH5YDPfUOCSml+5sHnpArnhZ29l/ZyG0gYHQX0SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375660;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=SGRAbY0qtt4B/SIR3p5NB3tb/5wWc8AuGvCJz1fxZM8=;
+	b=GwnBNoyTuiMJb1gzQ2C029+pCxQWBcETlib8P/YWOSY5jSwdSRGeoR5jozFy/+4Texck
+	 sRpYHNa1eYe7iw31cjlKoDdAoLCkjMEtij4vdzMqzjYEuVlQMOMBk5tYH9El79wf3VkX1
+	 OUhtPM5Y0K2spviRq4f1dLaGthEkJob6LCaWvj0VCU+tJ8pvCRfTHDLxV8JbzpxEJFufr
+	 wTnkG3rj9OKY3vbz6be8nNmryrfC/dhbkpnpJQc+/8B1W93sIeM6eLvTCnW88sEI/KgvC
+	 Y56B0/ugQ86CFKd7ORaIdg+VB4tIadpuFVRTjDkCVzFdprunsYYZy5qyddW2ezlfuBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KolNPkJU;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WP30dgG2;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA6E606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA6E606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F8C606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F8C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KolNPkJU
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WP30dgG2
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4259735e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:14:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796375613; x=1827911613;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OZPl45lJbfkvra+GgcU9bcH0wGxppHdCb1C83WsB+TY=;
-  b=KolNPkJUmfAz6CTzDMTjCB+n9HaucXCihBqDE42BWK1XFq2o09fajSwq
-   qGD/R6DcU75hRCptg4Y0bQE3ebdNbtnCRwdzkjeFLaBjL2mmo0TjeMqX8
-   hhOYUI8XWm2kbmjXitNhx2SI2HcpqLrdKf4PoNnLc7ipdW5OEK6Pk4JFF
-   rXh0dzDQbjK+qUjEz7uHEZu0Tj93MJs+BtXYVTpRLvhKnEFti3FWwrbYm
-   k8F2UCe1ps/28CKf8trLvaU2IyKnWbngVO9IMzGccGlFg1tya1IhouPfN
-   24v6HxjYPQY13/SP7maiA+1W7QnTeMY0cII8BZTSE6StjbalLZaPEGcAT
-   A==;
-X-CSE-ConnectionGUID: 1a+MHE1CTIuigeNJmoeJ/w==
-X-CSE-MsgGUID: 5UcpHrMqS8693OgeiPZN8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5236712"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5236712"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:13:33 -0800
-X-CSE-ConnectionGUID: wKLBip4HTa6vD17p6OlyTg==
-X-CSE-MsgGUID: UMveAFQ+RHmCISTaP8Ob8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14609270"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:13:31 -0800
-Date: Fri, 4 Dec 2026 11:13:28 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] devres: update node debug info on in-place
- devm_krealloc()
-Message-ID: <axKEOJQmHug5dS3I@ashevche-desk.local>
-References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
- <axFVq1Fy8RH4T9wt@ashevche-desk.local>
- <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
+        d=baylibre.com; s=google; t=1796375658; x=1796980458; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SGRAbY0qtt4B/SIR3p5NB3tb/5wWc8AuGvCJz1fxZM8=;
+        b=WP30dgG2k9ZGRUMHzMj0SbuFHOHKsF22iedvPPYLJwMKtUVTb57koR/TqAzmgD7/ja
+         OOjCbXrTND2O1fEr5iWnruGo2H90uxPrHsFsXQ9I9enCcjqLLns0YJ6Z6v3gJ8SQHwgW
+         p6RWZeXwuokMr+5Zg0auOUOT1HKmCPFIxchYmJ+sBwGmg557SOoGPZwXBEBN8heJJSx/
+         uaJqkWZ1S2hF4JG5ygk43U5S9Z4Pbr55karhEm5/0oIRgT11gTRh4J7uITnSF6Opz0gm
+         A920VwsI8s9iAiH90zperAmxnnego833jnFEghC6Kl2iYYXyzud6O5YxpCQ1i87APpgJ
+         rZDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796375658; x=1796980458;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SGRAbY0qtt4B/SIR3p5NB3tb/5wWc8AuGvCJz1fxZM8=;
+        b=S7ViQqTcoCh5VIraH5t2k669NJFw1smcP+YtJUlv5MbEUMNIKrGAP7BG9Ys/Mt7kgx
+         XIyugpFWdu5MSb85/Yx60nTQ1UZyTN4j2kdWZll4shCU+qlmu7vxlFFPOjk3cvyTRZSc
+         Ut6FbuTNqxp/zJWRg2jTmRbdl/as6u3ViXrv19Qwu0wAm83Q473gC42kgsRWIyQbSG4n
+         28pLS/aLYSHUt4UGU1LIhvslYDdhQE8c3sc+mNBUMJNb5VuaqQ1kWLLH2jX6bnfWtplv
+         5qE0Nhe7zVkFw45k6/zum5AwdAWe0EVw+q9RYMLVbUrb28n6/U2ARRH5rUO3N/0SGJSg
+         bVKg==
+X-Gm-Message-State: APuU4Z/th0ueEHxhEH8Xx7FFtXQpJhk23o18aHs8C8llPbhWFf5TTTmp
+	UBqb3r4smYZamL6kIWXi0F9DsleFO/WkMTHj+wOSKhtvbyheaSY+CehYdOgpNTT9W24=
+X-Gm-Gg: AZFdTZezR1A4Hf9z6FpgtvbQIHrBO8ceAls0qo2e2mMtq44+3sCALzRcnJsk5MgKAAn
+	ICqLkNv93XhlVPcnD4WSnDrDUrnYsEzId7eTy+TQ0/sZSCxNPoAjHfM7V1K66IUHYluUpLESFlF
+	bTTbBC2DAvvT3YG9tuPfrNVUUwJlwWF4uewUzNoTquehh2T4DWORBxXGAJNyQnBkk44JyG04Pf+
+	Nadk6hFCNj7DVrKxWyAyKYChY8tic1iQntL/TDlmjb5PZlxDZi0RGYWkp4fxxExeth7CdTZtph7
+	/0y9GD2AoOrfuBdCJgTZ/qjqqWh8DxpU4F6Gq/tq1W80PD09SYZ/pxYu/tkNqx+VVJKSNubJo7Q
+	wgCsrDtI7auYIYHI1JgYrDrCB4DR18YgMIEjzv/TVf84nuXEIiIBkp9gRcOCPsQCVspnSebw3bP
+	4Ft29iIZxIvo6fn131ZLtcCqrEQXR1p3tWfjOKeE4XRPliHWcvTdtt6AHfNByHc0aJt3aeD3ToY
+	z9973SgVs7s8nZo7fPP/IAOXiG14TarKXAuZekykOraERCEn9lrAG0TtHykKJwp4oBTt6aQjHES
+	ldBocNedNZiMgQMx5t1K2ve477EzK+N6Vd/hELECcJqk2dAk
+X-Received: by 2002:a05:600c:45c3:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bbeb876ff4mr22482685e9.7.1796375658559;
+        Fri, 04 Dec 2026 01:14:18 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm161182875e9.0.2026.12.04.01.14.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:14:18 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Santosh Shilimkar <ssantosh@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Nishanth Menon <nm@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Andrew Davis <afd@ti.com>
+Cc: linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261203224910.861331-1-afd@ti.com>
+References: <20261203224910.861331-1-afd@ti.com>
+Subject: Re: [PATCH] clk: keystone: sci-clk: Remove firmware based clock ID
+ detection
+Message-Id: <179637565302.3916230.17049823675789612274.b4-ty@b4>
+Date: Fri, 04 Dec 2026 10:14:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,38 +101,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=204; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=9LCZ9maUwG66kjUYhEb3uPGZr+b7e/oFtfFsO2OCU0E=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlCLZkXuFb1CRxRztYua1y+9cFrmeKN+sp7ojSdlbm7F
+ POP3LnVUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgIn0pDD8z9yx/Vqp7653C04e
+ frXZ6tvhFapKfjLrmiVbfl6V2vLex4Lhv7veIvl7CtOSX2+bqmrhcfvz1VKLFTMfLynNTzZS33K
+ qnxUA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On Fri, Dec 04, 2026 at 08:39:19AM +0800, Eric Yun Lin Chiang wrote:
-> On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
-> > Do we really support shrinking for realloc() in kernel?
-> > I am under the impression that we don't, so in such a case info should
-> > not be updated. Please, check this and confirm.
-> 
-> devm_krealloc() accepts a smaller size and returns the same pointer,
-> like krealloc() does, but no memory is given back. My changelog said
-> "shrunk", which made it sound otherwise.
-> 
-> The patch only changes the size recorded in the node's debug info, so
-> on its own it only changes debug output, which is not much of a reason.
-> I wrote it as groundwork for letting KASAN check devres allocations
-> against the requested size rather than the rounded-up bucket, and I
-> should not have sent it without that context. Please consider this one
-> withdrawn. I will come back with the KASAN part as one RFC series,
-> together with a concrete case it catches.
+Applied to clk/linux.git (clk-pile), thanks!
 
-Doesn't matter. We should not lie to the users of the traces. If size was not
-shrunk, it is not changed based on what the caller of krealloc() asked for.
-If you want to add that to the trace, it should be an additional field or
-so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
-but I have no idea what will be a perception of any of these approaches.
+[1/1] clk: keystone: sci-clk: Remove firmware based clock ID detection
+      https://git.kernel.org/clk/linux/c/d44c6130fbac
 
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+--
+Jerome
 
