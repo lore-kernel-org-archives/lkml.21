@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399622;
-	b=ePdNlr5y+wWBLO0Sx08/UYJoGiz+4wNolIcjInSkjubnjpnqp+uOQclOFLf8fXQ8iJ2M
-	 dOaDo9nmioAHZz4JSo1OQeXa8So64EtL6q3tEXoPyHIGXlgv1OaWGwG08TzQOBkNouhhO
-	 yrZ3t3XKTG41B9xctaO7DwQsDWUSoibUTOaIQkDXgYd+Da82hy6If4vXAuauieTwgaMKb
-	 7h9dvOMFYo5hVA8prP2FJU2FybFAYDsNBaP3r/PmClgsvRo9lSVekn0jNg3a7923V1YFB
-	 vlP0D4Nx8kjCve/TC7DkqtVlz2wCu3UV3UVHHzka5U0Dns3bcVYUmzBp5blWkK5QGPg==
+	t=1796399615;
+	b=C7PKiviAtBVLPRCQW9ET4Lq2AUqQ5+T/6HF8ccwkuNRy2vUvGxU7zC7O1Ug2E7Dp7x61
+	 wKuouGodXqY2DLXczSogWahXALS7auJy36s88dBhTTZnaaP9kuOusC66lJpyYldLdPLcq
+	 whSOauRnhBbs7UBsnSaWdJY2aDRSKkyrixLYSfBbYprLKLdXs17z40MLtBaFWiKd8JM+w
+	 dh7pJ7sx14G/a+SMvopzuUXm1WJRIerkb/ZIeEWx6vO2jyuJcOA6rlyf+3kNk4eXiO1cv
+	 uWWKd2cuRhVXglYiwEsotEzZFbnFJ+JWoI+8pp4Bw/NOO/K6pUc29kk16MbbfW0HiQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=EHJvKIQLqWLk79yNWgc+LZBLLQ5l6Gz9akyPDUp5syc=;
-	b=mRvuYKpBkmwsTeRny6bD4Zte9T5avP5OV8YN1Lc9K39J/ZrC/C/5KBX6MxxYobBV2PHw
-	 CZ66k20PKkU88XMgu9sqCoI7AApT/rkJrX5lOdg3TkE2dP7jAmNv8sFDHUKmXFthAeAmA
-	 iKiNRr18kru9jGMjR5YKtMcMsGqODZLCAVa1SQYy5axFmjP1MpR349sf8Op2cMjwrODJm
-	 8l9XHSCBij246GvjBItU3pagW8c93tzlPLE55T0eQJ0qET9gdKZnLWUlorFIfVlpkGff4
-	 b4/nvllytvvCdvvPfYGNnwl+YZ24+kAhGG2+OYNPj5dO199qSow45Cko/gW9NBFCsvw==
+	bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
+	b=I/U1+bntxu22SGj3kjA9lnaQu5bP4IFy99rITTD5M8iG5x3CXW/GgkuMcTqkpswdrrPz
+	 1XRTTleW4pZC7Fvby98QNDWGlKNP0AiFVE2DBVZm6HcM0VOkaO6b1/NvIk8qJuEfoXnsl
+	 EE+gNw3+FjWj4nSa3zaz+tCeOVQoaMARLnXK3d5GyXD2swDcjLejK7G9Xm+2wGrCjzSLn
+	 iZoAZ8PCQg6Gg3GVDQhbUvPLfciaz9UUCEkd44g3s0z/cNiAWHHzKDdDeeNMTIdux2z7k
+	 f79FbQGd9nnw+Hy9ggmj8Dsa4xOwYyhRex7iB7HuxHEyrj996vnW1dJtXuvc5MB0Ygg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BzAlVU+m;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GYpNNHsh;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31708606A6B6
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31708606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406BE60A5BFE
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406BE60A5BFE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BzAlVU+m
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so656019f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GYpNNHsh
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso760712f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399621; x=1797004421; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796399614; x=1797004414; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EHJvKIQLqWLk79yNWgc+LZBLLQ5l6Gz9akyPDUp5syc=;
-        b=BzAlVU+mGcsDnLSI5f98Rdbuo3FjcGr4+hfr85DlF1XFGLBDGmJfM67Kpt69jjfoKG
-         JoxKjZXIGJD39Xm056HVvP11pi0rpFHJOvNR+3LXSCrW/qMh0sOJJtfJWwl394wF90V4
-         hjQNJRDHpzhSF/wGhKLYslxLn+IKJ4Su4ek2Xtg33kEoGBJG16UmWq4Jsbe7Rx0IWMtR
-         p8fMzyBc6xANzqQSkaaXMrcXqgY/ada30ZQ0arzvWAUDFdAswaEzFl6S5QTKVouac70o
-         Ga58D+jbh+yH+SyC6iESgVWdXKPxHWVwHSJVRgFaq45KTE15gc1hG3ZQ4eQH/FD8bBZ+
-         URkg==
+        bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
+        b=GYpNNHshUqwzbDDJ45HWKIM6wLtKZlTRP6jGEdlO0Ripki1kZwOIQxOE0p5ACwPofq
+         aurIA4KDm3EpSFbvrwT9S3ca1AcDGH28CfCb41WSZeX+7lVMi/lT1TVxE6EoWoMkknP9
+         PlFDbNMXtiDsfpQzqruTMDohw8LARpT8OC1tzGO0jO9Omegrv6qa8x4UfmkUp7u/cGDz
+         wPvJZO+PkO/kKmba9PHQcziVRG2KR2NEB4+MQNQ3bnCWFAqMZdTW6odeaXuyi7dIHUhB
+         9IjQW03T2sGAX+6+acVLyOGgEKd2CQUt79QnIYwsCpVx6haK5cjC1BIIb7hDsAUywMxm
+         e6fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399621; x=1797004421;
+        d=1e100.net; s=20260707; t=1796399614; x=1797004414;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EHJvKIQLqWLk79yNWgc+LZBLLQ5l6Gz9akyPDUp5syc=;
-        b=WIJNB8TKPNqPxL0/ku3P6P3SbWuGm3Z+J1BOeyP0tyDmkj26k+btna/hjNRSamDGBS
-         3CEASlipF5Rq322xhaHNW5sOtCXcIzwr+CTQUxZIp3MazkoQj0DA/6JI9zyUgxX4KA5c
-         LcuQDy6aUa6J4Cyb4lpHSCQPmMfj920LaFFJoEMvWIIjjpQ4x1O/19Ma3L2YWdwu/XGV
-         vbT/qOwaCsfJIeYbexhbBtzeMggHi6cfSF43mIly8U7bXdfLY62phvVPCQ6RYAH/q5+l
-         5XHcZoQ/JEtud79e6uSqOSTHQjAMf1pEgWRhHuSmP6HK9vJNYKTHp0ASni7SzHWIEagi
-         uFdQ==
-X-Forwarded-Encrypted: i=1; AL+hErF7ChUq5ZUjSsMmwQHZUpxm1lrbI9l2F3Zx7uJqsveehvWUGluR8OAd8/8pxeICmUjEomDCAcqPT1g1+LI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdKUiIooCmaq4R6JjxiOyQUURxVouBssLutYmKcWxJspVv79h1
-	m5d6BLX6l3VON6+go7Vh4jxuQ1fuYULcXpAGF1/YmTrbZ6A5rXswbayxQIvd/c1bQKA=
-X-Gm-Gg: AZFdTZeUtf8UYNHPHdffvLOiOR4vZyASf34nbdT3QmQl/RYI0gDzhlxRrOk23eG/HnY
-	fMXgPTJltFKGVgbn1ppId4OC3M8tbNLhV0WiTaRf9gjrD+VMn8Z4a31w7wMawKSWkXp6HfdZ10m
-	7M+NFsNyZIuAGn7Rgo5OHJEo7W0nT9aI8woxn7u+UKS+zg1oLzFhEaAetxqF7nsRw+l1Kc9Vlzy
-	cXCHFpHi8gIh6aGEN0VSeME7Ow1bm9zOqP8cKhSe+hwegdIRQwItF8tbtqOQZ3n5jaNzA+YiPpn
-	CPHo+s/NWIEeUQ4jZtO+aHTRR4q/HodsSCqNhzgFoRvqi1BLEQ+AOqCOOGULxPa6URSlOjqCFSF
-	NB35CleQl6MC1Vr3LDBtGxEFQq2x1sL3eJ/Pnl8ItvROSnZCi9CKhTshCJjF3+0IxEG2f3mQAJK
-	WOmhze8NLx4GUjZbHdgbVrMP5rUnE13Cfc7XqRwusaZNvMu5twIL3VJEqQIAbPIrwaWTt3Vnn7U
-	tO9A2DgJjD7FlUqRSv5tl1urGlInRHbl+lJg8X/J/NtPttdB86o8QgKxU7ReOLU9FT1BsaP81KR
-	yO3yNJOnDAy/MyvXBf5NRwvBcGrjvldONeQ6qqapjUS+TEaXmg==
-X-Received: by 2002:a05:6000:299c:10b0:4d1:73e9:44c2 with SMTP id ffacd0b85a97d-4d1eb8cc8aemr3677725f8f.54.1796399620389;
-        Fri, 04 Dec 2026 07:53:40 -0800 (PST)
+        bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
+        b=RDbcVRRDzCR75tHScCyGtnmQNwhpJRDC6P3XABDexkM02jgwSpYJaMk5vn+Wm1FlgJ
+         wPq3FDza71cIzsb4V8bQRxvgtXN+FskKV/pikWWMz1coftkNaqysHIkQJZCWMotrBT1j
+         H6rB9Hq6ncF/xu2gk8seIHH0KElwAmVELui4A1qbGEU1gYoozUDDnNHzE2yqOcejrg/8
+         dv+6qXmXSUHYIPiSyLBvNBxHfp++1ICpzYjhsmxP9LuUd0W8CstLWtOZEU8IahgiwZvk
+         L6WdOIAQFvsLA0ArSrPhTZtBzXEzW6f2owz2qBQt4flvOCwdT+d770XuKn+UYy7mf1qc
+         kBAg==
+X-Forwarded-Encrypted: i=1; AL+hErFmcKid1YsdIKSeSSlNsdOX9zAuMyvA1v5fSknGl54rvyds7wrXudIB0e5WVqNK2I1lcDUkQEKTZEko65c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3JHQ+vqOyrpHJZ/VFGPZpxsiKVSPlriynwpYYj/MKuQKMVl4q
+	AJB3r0jKHU1sqaYRRKh7DD/w5PjR2pabbrEaslzxdVCAv0q+gS3UuB9VvZ9SriXKEcs=
+X-Gm-Gg: AZFdTZccKgN1Oy7y3xbl8RJu8uqLmqStZU9a5FhoKD4OtvgSac56tCgSs0K+/zJ8sqQ
+	H2spRUBxv3JErGuxjdcS8lXZG6rEcttC+cZtURRTthU3iE7F7riD8SYZThzv92DTJtxKOIw2xfP
+	vOqsR3gQMDtUpKOXTtb1iXj1G1UFuyJqZAi6a1kmhWMmYSoVCAWQRd/hGtkcEo0KTRTYPoh95Iz
+	YWTbC2Oakur7yTu1ODSP5rLAxw8UIV6RmsZ8xGMRFyVxLyggF1XngUU9/P3mkbOC85ZAKsTTIBm
+	KA9FQ+RdxHVEoD8u/2Vejj8zDprLB3kAHUA05ZH3HDDNXEd5SHo7/a91pgCyupfYgwPJZYnvBZO
+	w+8tqsAL9P23LUHkaaXBpgStfczZ0xGtZRpYKW8ZZRjf0gKwAX7Z7nuJ1zJj3XtjAibd2DNHhzv
+	LmnewRA0yYQ1BiRHKzoHBGAM+zTVsNZuo8bL44haVNxg5ULFKms9Q3v+1xM6eM0pFko/5Q1zduF
+	Dx/SEwlJ6sQ/1AWpWXtm10pZOOtEp4hx1ZNqUQ2vs6LW1mHqblUIEK48k54g3jKK+2NTSAaOy2Y
+	wECs8/anX2bHAj6ant4wX2grDglV2ZO8BSoYoUcYB3dHPQf7Eg==
+X-Received: by 2002:a05:6000:4a19:b0:497:9e2a:b1e with SMTP id ffacd0b85a97d-4d1e7999141mr5145342f8f.9.1796399613488;
+        Fri, 04 Dec 2026 07:53:33 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:39 -0800 (PST)
+        Fri, 04 Dec 2026 07:53:33 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:27 +0100
-Subject: [PATCH v3 19/19] ASoC: qcom: sc8280xp: allow using the sc8280xp
- card with lpass-cpu
+Date: Fri, 04 Dec 2026 16:53:20 +0100
+Subject: [PATCH v3 12/19] ASoC: qcom: lpass: add support for MI2S_SENARY &
+ MI2S_SEPTENARY
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-19-8384ef0ac751@linaro.org>
+Message-Id: <20261204-topic-sm8650-el2-v3-12-8384ef0ac751@linaro.org>
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -109,227 +109,149 @@ Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Neil Armstrong <neil.armstrong@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6453;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4946;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=JGw0qD8rGUl5G85DJJqtBkRC8xyKsG6TYJSmel2fP6U=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHxRMfnKsuJ6LNUFuoUFYnrl5Hez5td/6ineeCn
- ysbhS8CJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh8QAKCRB33NvayMhJ0YR3EA
- DBBRw2AyyKmr9r8NU6xL+z4eSTtLGTKp/2ijGIvPDtne4a9CtHh/DmLgO0X5GFCWXGsCwTlEZjCose
- XHRbqrLQOdai+mTPsGJsEOKN3BVguSRIunjfPMGynhrHZFzqfVyZ6yoDbnK4WpZXYcrJl2SoWMMtBh
- mlLHFBHHEgP3dVUHJKQM95XhUhjqM8mdWYHIWNDFuzaPcQL1aRPjiHZEwTH6IC9cpMGV5akLlqQGp3
- CZ8xrlVtM7vBWeghTGol20/Gwbs42+MVgkuuHDYDy3/nOdW/KbukrUBQGHZm1Rykjo08TlkzrE9eRc
- CDymAWw9lnlbbbb6RoqWCQ9o6tZVBXwqm2dVIjChEv3tB50qlZOhw32JDSX7jm5u6oCVULCxq4/HMC
- 7A7ychOHhRWZ+9p7FZUzOUvPuwA3GCHCHnOKL73ojCoBPU8M8ttlgpsSqDGyS4zA3hjYBoPp1ChIKk
- TpMeQMptMSITPM1H2h+FqCGOMXWnIMxS0TMOantDgkNp82XVKgS5Zxk8iEA7q0v3/lyDB+XOXJktrY
- H2gb49hE1haqYx0yGXUh/iEr85vqguD7DHGxH1WiDXwhrcKL4X8ZrnlBH4zBcnVy5k6Bk5ZnFj0bUm
- 9fFYAwv3RhemhDyj0tiE6VVLrv4IuDJ1VvGbE+S2B3X91M0dACA33COq/t7g==
+ bh=yVnb29DE2IGNQ7oDvcYRLuCZxgQifYpU3d0rHMopktY=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHuPJTsVwAst4hmibJ8jJ51i3giHDIx24JIbz+a
+ pUbp7LiJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7gAKCRB33NvayMhJ0REZD/
+ 4+ZZV6kY+z5zJPt+O4zmKE1w/0LOB0LXL8zQsVwTL5dDKVVxIT61OuzqKpVekxvsEuBv4JmfKiPmKj
+ 1CGNQvp+vpoWFY9NicfQ9oUiJZ1jgfS64sq2SO7nfMXG7M90SDcwmpnE82H1uA2sfXvWw5QceYAa/2
+ mLdJB+dg8dnnOsGNAHAAclF09pJqkgVH3vZ3idVfBTcqu1xBc+XCt5UMteP7rLj/P6+NYsdfeTfako
+ T4Bd+KmnkNtNndLwW82gOgGDWvdZGyIn/TiCyEEjKar5mDhZo0e2JwqWwRTJfBdT6YJolqsxJ8TZwf
+ AV+ieM/EdgyNHMbRUGJM+tooiWqsrPbogI3sqO310EwfUaEMxyfRhNi/Vk+8BoYk8Gjg7fhxUUDmfw
+ 1bn6NHYmIhmxH8h4Z4s5tAtX0TH1OEgqSA/BF7FNpss/+c6TaxuvTHzqZyWBdExsfBzfvH8Vcyjck2
+ ledEBT5XoW314096C8hKicieiCjOA8Z84FL4vwGNdcy34rKwoqWE0g50vmaFamBShgpk8NsSMS45J3
+ hMZHL6RdHrPekHE4fFhdoZtgK97yBmYSIe8qHjpqKHvNo9/TgZ0XXZMktXWFjgezu8uzh5T+APq67o
+ 4utrp6UrAramVRhL5/ccbxbc0mFVM1YkVYSD7OmpXAuuwEIFvaDlKaw1mVqw==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-When the ADSP is not used, the sound card links use the LPASS CPU dais
-directly, those links are neither DPCM frontends nor backends.
-
-The LPASS CPU dai ids from qcom,lpass.h overlap with the DSP dai ids
-from qcom,q6dsp-lpass-ports.h, so add separate init and ops callbacks
-for those DSP Bypass links and keep the DSP backends handling unchanged,
-allowing the sm8650 sound card bindings to work with either the
-Audioreach or the lpass-cpu interfaces.
-
-Also attach the WCD jack to the LPASS CPU TX codec DMA dais on the
-DSP Bypass links in qcom_snd_wcd_jack_setup().
+Now we use the helper to translate the DAI id into a proper
+MI2S port index, we can add support for the MI2S_SENARY &
+MI2S_SEPTENARY ports.
 
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- sound/soc/qcom/common.c   | 45 +++++++++++++++---------
- sound/soc/qcom/sc8280xp.c | 88 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 116 insertions(+), 17 deletions(-)
+ sound/soc/qcom/lpass-platform.c | 14 +++++++++++++-
+ sound/soc/qcom/lpass.h          |  3 +++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
-index 77845d43c219..4b7cda8070b3 100644
---- a/sound/soc/qcom/common.c
-+++ b/sound/soc/qcom/common.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2018, Linaro Limited.
- // Copyright (c) 2018, The Linux Foundation. All rights reserved.
+diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
+index 1e4fd1396b40..e2e1a6992871 100644
+--- a/sound/soc/qcom/lpass-platform.c
++++ b/sound/soc/qcom/lpass-platform.c
+@@ -274,6 +274,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
  
-+#include <dt-bindings/sound/qcom,lpass.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
- #include <sound/jack.h>
-@@ -420,26 +421,36 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
- 	if (rval)
- 		return rval;
- 
--	switch (cpu_dai->id) {
--	case LPI_MI2S_RX_0:
--	case TX_CODEC_DMA_TX_0:
--	case TX_CODEC_DMA_TX_1:
--	case TX_CODEC_DMA_TX_2:
--	case TX_CODEC_DMA_TX_3:
--	case VA_CODEC_DMA_TX_1:
--		for_each_rtd_codec_dais(rtd, i, codec_dai) {
--			rval = snd_soc_component_set_jack(codec_dai->component,
--							  jack, NULL);
--			if (rval != 0 && rval != -ENOTSUPP) {
--				dev_warn(card->dev, "Failed to set jack: %d\n", rval);
--				return rval;
--			}
-+	if (qcom_snd_is_dsp_bypass_link(rtd)) {
-+		switch (cpu_dai->id) {
-+		case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX3:
-+			break;
-+		default:
-+			return 0;
-+		}
-+	} else {
-+		switch (cpu_dai->id) {
-+		case LPI_MI2S_RX_0:
-+		case TX_CODEC_DMA_TX_0:
-+		case TX_CODEC_DMA_TX_1:
-+		case TX_CODEC_DMA_TX_2:
-+		case TX_CODEC_DMA_TX_3:
-+		case VA_CODEC_DMA_TX_1:
-+			break;
-+		default:
-+			return 0;
- 		}
-+	}
- 
--		break;
--	default:
--		break;
-+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+		rval = snd_soc_component_set_jack(codec_dai->component,
-+						  jack, NULL);
-+		if (rval != 0 && rval != -ENOTSUPP) {
-+			dev_warn(card->dev, "Failed to set jack: %d\n", rval);
-+			return rval;
-+		}
- 	}
-+
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
-diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
-index f655b3ae1d5b..89f14d435005 100644
---- a/sound/soc/qcom/sc8280xp.c
-+++ b/sound/soc/qcom/sc8280xp.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- // Copyright (c) 2022, Linaro Limited
- 
-+#include <dt-bindings/sound/qcom,lpass.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -385,6 +386,37 @@ static int nord_snd_init(struct snd_soc_pcm_runtime *rtd)
- 	return 0;
- }
- 
-+static int sc8280xp_lpass_snd_init(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct sc8280xp_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct snd_soc_card *card = rtd->card;
-+
-+	switch (cpu_dai->id) {
-+	case LPASS_CDC_DMA_WSA_RX0:
-+	case LPASS_CDC_DMA_WSA_RX1:
-+		/*
-+		 * Set limit of -3 dB on Digital Volume and 0 dB on PA Volume
-+		 * to reduce the risk of speaker damage until we have active
-+		 * speaker protection in place.
-+		 */
-+		snd_soc_limit_volume(card, "WSA_RX0 Digital Volume", 81);
-+		snd_soc_limit_volume(card, "WSA_RX1 Digital Volume", 81);
-+		snd_soc_limit_volume(card, "SpkrLeft PA Volume", 17);
-+		snd_soc_limit_volume(card, "SpkrRight PA Volume", 17);
-+		break;
-+	case LPASS_DP_RX:
-+		return qcom_snd_dp_jack_setup(rtd, &data->dp_jack[0], 0);
-+	default:
-+		break;
-+	}
-+
-+	if (data->priv->wcd_jack)
-+		return qcom_snd_wcd_jack_setup(rtd, &data->jack, &data->jack_setup);
-+
-+	return 0;
-+}
-+
- static int sc8280xp_snd_hw_params(struct snd_pcm_substream *substream,
- 				  struct snd_pcm_hw_params *params)
- {
-@@ -549,6 +581,58 @@ static const struct snd_soc_ops sc8280xp_be_ops = {
- 	.prepare = sc8280xp_snd_prepare,
- };
- 
-+static int sc8280xp_lpass_snd_hw_params(struct snd_pcm_substream *substream,
-+					struct snd_pcm_hw_params *params)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct sc8280xp_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	int mclk_freq = sc8280xp_get_mclk_freq(params);
-+	struct snd_soc_dai *codec_dai;
-+	int ret, i;
-+
-+	switch (cpu_dai->id) {
-+	case MI2S_PRIMARY ... MI2S_QUINARY:
+ 	switch (dai_id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
 +	case MI2S_SENARY ... MI2S_SEPTENARY:
-+		for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+			if (data->priv->codec_dai_fmt) {
-+				ret = snd_soc_dai_set_fmt(codec_dai,
-+							  data->priv->codec_dai_fmt);
-+				if (ret && ret != -ENOTSUPP)
-+					return ret;
-+			}
-+
-+			if (data->priv->codec_sysclk_set) {
-+				ret = snd_soc_dai_set_sysclk(codec_dai, 0, mclk_freq,
-+							     SND_SOC_CLOCK_IN);
-+				if (ret && ret != -ENOTSUPP)
-+					return ret;
-+			}
-+		}
-+
-+		/* The LPASS CPU dai sets its bit clock from the hw params */
-+		if (data->priv->mi2s_mclk_enable) {
-+			ret = snd_soc_dai_set_sysclk(cpu_dai, LPASS_MCLK0, mclk_freq,
-+						     SND_SOC_CLOCK_OUT);
-+			if (ret)
-+				return ret;
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct snd_soc_ops sc8280xp_lpass_ops = {
-+	.startup = qcom_snd_sdw_startup,
-+	.shutdown = qcom_snd_sdw_shutdown,
-+	.hw_params = sc8280xp_lpass_snd_hw_params,
-+	.hw_free = sc8280xp_snd_hw_free,
-+	.prepare = sc8280xp_snd_prepare,
-+};
-+
- static void sc8280xp_add_be_ops(struct snd_soc_card *card)
+ 		port_id = mi2s_port_id(dai_id);
+ 		map = drvdata->mi2s_lpaif[port_id]->map;
+ 		drvdata->mi2s_lpaif[port_id]->substream[dma_ch] = substream;
+@@ -303,6 +304,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
+ 	data->dma_ch = dma_ch;
+ 	switch (dai_id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 	case LPASS_DP_RX:
+ 		ret = regmap_write(map, LPAIF_DMACTL_REG(v, dma_ch, dir, data->i2s_port), 0);
+ 		if (ret) {
+@@ -361,6 +363,7 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
+ 
+ 	switch (dai_id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 		port_id = mi2s_port_id(dai_id);
+ 		drvdata->mi2s_lpaif[port_id]->substream[data->dma_ch] = NULL;
+ 		break;
+@@ -400,6 +403,7 @@ static struct lpaif_dmactl *__lpass_get_dmactl_handle(const struct snd_pcm_subst
+ 
+ 	switch (cpu_dai->driver->id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 		port_id = mi2s_port_id(cpu_dai->driver->id);
+ 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+ 			dmactl = drvdata->mi2s_lpaif[port_id]->rd_dmactl;
+@@ -442,6 +446,7 @@ static int __lpass_get_id(const struct snd_pcm_substream *substream,
+ 
+ 	switch (cpu_dai->driver->id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+ 			id = pcm_data->dma_ch;
+ 		else
+@@ -481,6 +486,7 @@ static struct regmap *__lpass_get_regmap_handle(const struct snd_pcm_substream *
+ 
+ 	switch (cpu_dai->driver->id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 		port_id = mi2s_port_id(cpu_dai->driver->id);
+ 		map = drvdata->mi2s_lpaif[port_id]->map;
+ 		break;
+@@ -518,6 +524,7 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
+ 	int id;
+ 	int bitwidth;
+ 	unsigned int dai_id = cpu_dai->driver->id;
++	unsigned int port_id;
+ 	int ret, dma_port;
+ 
+ 	dmactl = __lpass_get_dmactl_handle(substream, component);
+@@ -568,7 +575,9 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
+ 	case MI2S_TERTIARY:
+ 	case MI2S_QUATERNARY:
+ 	case MI2S_QUINARY:
+-		dma_port = drvdata->mi2s_intf[dai_id] + v->dmactl_audif_start;
++	case MI2S_SENARY ... MI2S_SEPTENARY:
++		port_id = mi2s_port_id(dai_id);
++		dma_port = drvdata->mi2s_intf[port_id] + v->dmactl_audif_start;
+ 		ret = regmap_fields_write(dmactl->intf, id,
+ 						LPAIF_DMACTL_AUDINTF(dma_port));
+ 		if (ret) {
+@@ -811,6 +820,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
+ 		case MI2S_TERTIARY:
+ 		case MI2S_QUATERNARY:
+ 		case MI2S_QUINARY:
++		case MI2S_SENARY ... MI2S_SEPTENARY:
+ 			reg_irqclr = LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
+ 			val_irqclr = LPAIF_IRQ_ALL(ch);
+ 
+@@ -910,6 +920,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
+ 		case MI2S_TERTIARY:
+ 		case MI2S_QUATERNARY:
+ 		case MI2S_QUINARY:
++		case MI2S_SENARY ... MI2S_SEPTENARY:
+ 			reg_irqen = LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST);
+ 			val_mask = LPAIF_IRQ_ALL(ch);
+ 			val_irqen = 0;
+@@ -1064,6 +1075,7 @@ static irqreturn_t lpass_dma_interrupt_handler(
+ 	case MI2S_TERTIARY:
+ 	case MI2S_QUATERNARY:
+ 	case MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 		port_id = mi2s_port_id(dai_id);
+ 		map = drvdata->mi2s_lpaif[port_id]->map;
+ 		reg = LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
+diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
+index 78125048b064..4407996fb145 100644
+--- a/sound/soc/qcom/lpass.h
++++ b/sound/soc/qcom/lpass.h
+@@ -45,6 +45,7 @@ static inline bool is_mi2s_port_id(int dai_id)
  {
- 	struct snd_soc_dai_link *link;
-@@ -570,6 +654,10 @@ static void sc8280xp_add_be_ops(struct snd_soc_card *card)
- 			link->exit = sc8280xp_snd_exit;
- 			link->be_hw_params_fixup = sc8280xp_be_hw_params_fixup;
- 			link->ops = &sc8280xp_be_ops;
-+		} else if (!link->dynamic) {
-+			/* DSP Bypass link, neither a DPCM frontend nor a backend */
-+			link->init = sc8280xp_lpass_snd_init;
-+			link->ops = &sc8280xp_lpass_ops;
- 		}
+ 	switch (dai_id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
++	case MI2S_SENARY ... MI2S_SEPTENARY:
+ 		return true;
+ 	default:
+ 		return false;
+@@ -56,6 +57,8 @@ static inline int mi2s_port_id(int dai_id)
+ 	switch (dai_id) {
+ 	case MI2S_PRIMARY ... MI2S_QUINARY:
+ 		return dai_id;
++	case MI2S_SENARY ... MI2S_SEPTENARY:
++		return MI2S_QUINARY + (dai_id - MI2S_SENARY) + 1;
+ 	default:
+ 		return 0;
  	}
- }
 
 -- 
 2.34.1
