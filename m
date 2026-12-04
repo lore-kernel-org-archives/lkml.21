@@ -1,142 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796425241;
-	b=rxnblGhpYVfDsXJvgEjCpDdamu0wIEfZIPInq92NoCgl7O8K+m7g3YQX+Sjoh4zG0PYP
-	 DgFhsm+GYHu14GnsqYe77z62ALxQimh6g/8hx9EG9ZDxCBHouQcbyNxAjn7d4PFeYfG97
-	 yvmdofI8jkThyBuRyt/iupxN1os2gO63hwfL23Dl6O+ReKtie7f0tIFdzbOh99BEXHulb
-	 J9U9xlqmJfuKeuTRcrgg40533x9V4rD8LmLmNFvXyTJaKrGfde55ScjIGfG/LNr5+3fGv
-	 v7nxwImGO2MMOlrt0cu1JE6xlon+EvUbLgN1r0J0nC3m2TrvDasv4KGNg3ZAS8GqF1g==
+	t=1796425309;
+	b=EC4oOHUPKPb/yg0Ypw0lGR4tO2DZg27smqo809WMNeJXuP2tWqpxRgI2Zr8YxEncB+H4
+	 asAN0HZKBTXtj5G48LFh3wFLNzVzoAqDwi/LblutEBMrekFTeDH+ur1AMZYaJk5iUTVaJ
+	 Ar9HnxT88tmRpD1xGKoI8j8e8OTR2V4lTcok8+z/bqJU8UmMWt8dxMXPrBrT1y0cS6hxu
+	 Rxh1jT1Z3poo2rqpGbosgjq1ktr4TAqN3C73KKovWUojeZnjGIvbeGEouBS0P9/CjSZMw
+	 +Fg16o52o2nP9KnM0pStqWjBz+svHarmhFuJifX55HQfjE5Y6nxzkzE6uhzvKlHsrgQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425241;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=ETKrRNb5rDC6K7IuONIFt0bDeG7FuhpigJ9Usnml1Yw=;
-	b=aNupOTc6A3P2VSPIZZkcpGY7NZYD0N+wtfnZxxgVRu4O6dMcVEe/SgtzMgtYoonj2Jr5
-	 dV9kMyaOVMQQW6JEB2g6a5Y5iDfRYqg2O3tUw2qeUcKFvQHsKN4FbAFG1mTahe0b+6QJO
-	 /gjJd/kUEmwoaiyorY96JkVUdZIpAiSqTBvD7oB97r99FbYp1jKojWthsAZ6fPapHNz55
-	 OvYQYXPDtbuTSJWiVyi29sASZEITib8cKvMQLAvGhAYQZajItQIyiJy+egp4i6gICNs9k
-	 J/7nojXs09uMIypy94rSM15Y4teayk69I1UDpIwNPRRbYeFYetSsDDO/gk3bQQAxKBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425309;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=;
+	b=K9WjcydqbwaQvYhGpuSTDehYDj2cLenhwJrin5eOIC9lCZI9qZAj6IJZ1Kkp/AzD8qgi
+	 xjRzIREpyfUEMumMNLIFPVsBISM8cxMtnkNazwmcvphs2YZqP03NMKkd+5CgpwAjHE3/w
+	 n9djKo72sSvMo5ALRs73JW65O/9pnft0NcI/ZzyAMJ4Fim/KRntz0OTBDCutokAir9KVk
+	 yefXhpGCRACuPZmtnOXDCV2GBZWxgeIK+Zrgiq/3TNoGEl2CALrzDb2xvoErjIxuuNVA3
+	 S654Icn1/A8x1aMFt1q9B7MmMKMu4dSEtJBTnMIJg+TvXMCpZMoq8EazXcvwDA0dLIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N8lleY7r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gttHO4oL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46421606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46421606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D31C606A32D;
+	Fri,  4 Dec 2026 23:01:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D31C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N8lleY7r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796425241; x=1827961241;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ETKrRNb5rDC6K7IuONIFt0bDeG7FuhpigJ9Usnml1Yw=;
-  b=N8lleY7rWyQYOS/v/+4I+lr2v4pNWJ7TPSaqg+HDo0GGK93D6wpYFOK8
-   j4m3KTNoIvtvCWFaG5ZoOmjc9ITWQJ9djiycT+3sriEZJXG/zHRc5Np12
-   5OtoHKr8d1W6uNWYrefSF9DQD8yeFyM5M2bH3+P152dFJ6/WCc46Bbx7n
-   hl/4WRkiI73g9CDugdqFw5mnVc+Cs+4lZj3PYwXYftuI+xSxMuEBimlEB
-   OUqPhV0KgN+j/hYy6Or7Hq7NA1GcyQ4qIfme//9mr6nAeh9aldcucKEn3
-   Hd8kgFfkLNZWXfWF2hk4I1KoOUFB6nNInBma/Lm3suuMsaPH9RwFidAjx
-   g==;
-X-CSE-ConnectionGUID: d9eHT7aWSJeTlH6JOp5UIA==
-X-CSE-MsgGUID: DONMNf4CT22YHTdx29V6YQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5330677"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5330677"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:00:39 -0800
-X-CSE-ConnectionGUID: Wk6iY/JbQpusoYFPDEqbIQ==
-X-CSE-MsgGUID: gMiYUdlgToa+QBntXXG0hg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14054711"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:00:39 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 15:00:39 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 15:00:39 -0800
-Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.68) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 15:00:38 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DOGXUg71rSmi37bCoiHcZI2/yGo9eqOlqHi84T6zUhf2Z7ERxYN4SG3Eqer/g6BZQ1KNr4OQsgFQn/Ss0FwAlE4+pwp54pGd8BTREZnOdHW7FqKjav9my7x39bTDpevqBAs3MCDJBpzyOrfoQdDIwelOeRYB7XGRxXdTNJJn7w9LslBwt/X31sPWGfOdxtszXTInHl1bmEZCTluC6HjH49laLk6bWfbnUkTTZgvGRNRbfJtaOiBlbLLIe/qg/LtHYLzn3jS7wQxGM9ZZqUOsUMM5CQVsVn8G0Ovqbbp8YE5PLI7LnzVYXL8TVe5blveQmOtvT5hZFkjwdjp12LtSNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ETKrRNb5rDC6K7IuONIFt0bDeG7FuhpigJ9Usnml1Yw=;
- b=EjigPmCAH3Lp65jIxDKqZEZvubd/8IN8q4mUg+TmRqVbVg5sErtBDtaHfNRJxGfq+AtU/golAnGJQ8M35nO4XGlHg36lqQn1rWMEMZyDWXwZs96tWG++FHTJJ8bJSU33tZAvIdJ3cfG6RFgEilLyX5Rks5RqyNUGA4LxWlXKHiGD/0IUgO7gTqdrOR0v9aNcCtCH7RoNOomDn0sU/5wWxtLx0d0koBauNqo82rjr/qbpDyEElPuuUrzO/QnQ1wsJlN6iqQypccazff0ggleH/5fyNecoXgNLdtNUzCGDJm+qKu8iYy6ssEK3IECvqeV9gPQHhjEkg0DNHH8ZGt+Nhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by DS4PR11MB331194.namprd11.prod.outlook.com (2603:10b6:8:53e::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 23:00:35 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 23:00:35 +0000
-Message-ID: <f61129d7-5d9e-460c-87f4-d2e09ca024f1@intel.com>
-Date: Fri, 4 Dec 2026 15:00:31 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] fork,arm,x86,fs/resctrl: Fix stale resource group
- assignment on fork
-To: "Luck, Tony" <tony.luck@intel.com>
-CC: <kees@kernel.org>, <mingo@redhat.com>, <peterz@infradead.org>,
-	<juri.lelli@redhat.com>, <vincent.guittot@linaro.org>,
-	<dietmar.eggemann@arm.com>, <rostedt@goodmis.org>, <bsegall@google.com>,
-	<mgorman@suse.de>, <vschneid@redhat.com>, <kprateek.nayak@amd.com>,
-	<david@kernel.org>, <ljs@kernel.org>, <liam@infradead.org>,
-	<vbabka@kernel.org>, <rppt@kernel.org>, <surenb@google.com>,
-	<mhocko@suse.com>, <ben.horgan@arm.com>, <bp@alien8.de>,
-	<tglx@linutronix.de>, <dave.hansen@linux.intel.com>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <babu.moger@amd.com>, <fustini@kernel.org>,
-	<jedrzej.wasiukiewicz@intel.com>, <fenghuay@nvidia.com>,
-	<peternewman@google.com>, <yu.c.chen@intel.com>, <x86@kernel.org>,
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>,
-	<patches@lists.linux.dev>
-References: <cover.1796411500.git.reinette.chatre@intel.com>
- <axMrqfLmLZBfIUuN@agluck-desk3>
-From: Reinette Chatre <reinette.chatre@intel.com>
-Content-Language: en-US
-In-Reply-To: <axMrqfLmLZBfIUuN@agluck-desk3>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0305.namprd04.prod.outlook.com
- (2603:10b6:303:82::10) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gttHO4oL
+ARC-Seal: i=1; a=rsa-sha256; t=1796425280; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Jm7mDuzZTi/Sg5L5oePGrGtWP1lvlw2JspxOWv93U0ajp2PLnvs1FH/XYpk6cx9oz7pVImZarXZg0Rw0YsKT29fZpDb9WEDFfGDkllJ2TiPDordBOqAsRH/XcWADir32E0Q+gvAoQq+wzIHPd6nC0lLKT5oCp1O5U82HP+uRgxo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796425280; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; 
+	b=P2B07g6SAUFSyTGJJ/q+BNIxWFhRqPmWD6WVGOq9L0cyPJS6D0OagOJdYrTfHxsztxDaoL6H/Ll01KYslxqjauMBFfJToJZALOQ1TBpECVE08y7oe+ODA+lsZiIkaBDn8B1B5CltRAKrBXaYVFSU0Htj7nfNqsY+TkpF3YAtYVM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=gttHO4oLzxs0pRBWh9BlhG5gJZd4M2zaRLUxDRU7Dj3/XegCh4gKEk7351xjd2HVorTx7sHpCl9mDMV8o32o6amFxN/nt07FWGoZFao/0tQBaLF6LU5NcJc4bSb0FJZGs75brmLj9n7A0pILDIevzF2OAwiRTimzTHhGR3+tYE0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796425277650312.83747197888715;
+	Fri, 4 Dec 2026 15:01:17 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 5E5AD18205D; Sat, 05 Dec 2026 00:01:12 +0100 (CET)
+Date: Sat, 5 Dec 2026 00:01:12 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Jason Yang <jason98166@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Guochun Huang <hero.huang@rock-chips.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Michael Riesch <michael.riesch@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+Message-ID: <axNDWigNGkmijrtu@venus>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -146,132 +75,277 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|DS4PR11MB331194:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0da8bc71-3386-4a2f-531f-08df525a6799
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|1800799024|23010399003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|10067099003|260925022911599003|56012099006|11063799006|260925021911599003|260925021311599003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|22082099003|18002099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: 9FtPE01I5YxN3p/w7+W/1StOlM3904IuWRkBwRv+sa9IDiwPUofGVqPnVYxKrgFFvcAAJfVKyLVd9fHUr+PVyT1ZYwirwHgxVdnEZvzkBdi/zp91hBzrImCLMQEoAW+5IkSIkZzAYVk4N5yQw2QVY2Kb9cfJVDaANcfTZFOZeDSHnBaFM1fkZQyBkbpYu235ba88S70QWp2QL9P27VrpWdJoeNefmNZ001ufHAHXnQcallTHBrUXg66ytKZ9WJasne5fxWhu3XirrTgDg3BphHGV3EQRlA2AAtojqhmn16usZKDnpGdUhcR3pJQSmEzKsgAlr0o0Brt4dXMAJBpbsgLbWQAZ8cSuHhkSa6FvrXp/whlLknl1Ow79QDVRTOLIjtcwTCp8TwB48l7nuJCKCPc4RbzLFF8/RHYvmSnghETkBkxcWCZE7vWYwcde9qXRrnWjmxh+rGbswp5liKBQWz1CTKBCqxmQ8txo6qaH57e89rBkYCwoLVixm82j4FlxXM5tsPmza8jGUlPnKCHqIbbCtPBFs3z3bGp1uNZn5VYrhOR9DLogBlTz3FmjbCkDlt4tRGtaY/k1k5RRnlj6Yd+V+IKLw19SNEMlJZaAwuaHh9fFjmpBlJX1+i/KSbRp
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(23010399003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(10067099003)(260925022911599003)(56012099006)(11063799006)(260925021911599003)(260925021311599003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(22082099003)(18002099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WWhjRTdWLzcrVWxWd3orWjJkTHJ3N252T2l6TnBadi85c24xcStXRW9QdTZl?=
- =?utf-8?B?MmV1M3hmTTh6dTRkckhtalR1d1pOVGtnUmgwN3J4TTJka1czRmZ2MHdUckt5?=
- =?utf-8?B?WXFTTzBSM3pweFZYZzJTNnZxRGRySTQvTmlHR3YzODJnTmx2NWlmWFhUREtN?=
- =?utf-8?B?bjZNdEtnV2EyVDlhbWJnbklNeHc4amxhRFFJK2V4aEcwMHhGRTNwWlVlekk4?=
- =?utf-8?B?dkN4VFhKMmJPT3Y5akxhNWk0ZDlJa0tLNUtMQTFTdDZiWjFPQ1pvWmVCb0hz?=
- =?utf-8?B?Z2RpcHJ3OWlBdU4yMHZqU0FyTi9sbDBTUWs3Q2tWUzhQS2hkdXNNNnRLZzgz?=
- =?utf-8?B?cUNWVWUyMEF4NHdVR1gzcVN6YmpwVW5FQm5qNFBLSWQva05wZ1JzcHpORHFB?=
- =?utf-8?B?QnhWN0dtcUxFNnRLdkljUGZYMUkybWZtZHRXTGdLWFFON0MvTnNSRy9NT3NY?=
- =?utf-8?B?SU8xUnFPUDY3QWVZaWlnRGYrRytqbjZMMFJlVVVZaEtWbmJhZUJ4dzV6NkZU?=
- =?utf-8?B?aDl0SldOOWRmZG9sRXRZdnYwejVtb3NLdVJGd2pDSEIxc3RhNC9zZHpaZ1dj?=
- =?utf-8?B?c05maTd1UE1FTld0Zld5TlF5eVRCOWJCb3NtTDVZWkdsK0RXK1Vzc2J4Yyty?=
- =?utf-8?B?L3Fla3BBTTB3bmpuaFJEV2hhUHQwY2llVk5FN0N2bE9EVWIrNkpoeTV3MDlj?=
- =?utf-8?B?eStscFN3Q2h6UUZFVkhoMGYxdmdFZk93dVZHMXNWTG96ZlhoYjNjMGxSeHF5?=
- =?utf-8?B?Y1lBNmJDdlpqeGlFRXU4NGpGZFBXcWZuSjZRUm5pNGEyc1k4RlBFVUxqdmEr?=
- =?utf-8?B?S2FFK1VpcGlKd09JNVdWN0tXMnQwWCtXTVJaUWlXYTRBRjZVNmNRbDQ1SXRX?=
- =?utf-8?B?RGRYT0ovZ2N6ZGJidllaUnd0R1FvSTl3K3YwUUxnV3ZvMUFwemFFZjZVZzhJ?=
- =?utf-8?B?cE5meVBtK2lYRW5BeVB2YnJMN3lUcTIycFJ5bzhIOHN4cWtjbnZrR0ZTS0pt?=
- =?utf-8?B?L0lHN0c4QXdTR3BCdGVIZTgyeHVhNWs2a0JpeTVGbDFDMWdjdDFMODUxcTFs?=
- =?utf-8?B?cmpITzhNNGNiQ1RTQWR2YnJpN0ZxNFhISkh6NTUycm1tbUpFYnhtSlNMSHFM?=
- =?utf-8?B?RjEwZXh4bVM0UVFwbWUvcHRSWGV6d1ZLY3ZoUE95N2FzM3RYOXVVRlJDd1RF?=
- =?utf-8?B?RFp2bFlucEhsZVU4VjNkQ2tWc2hRTm5HNTAyWVFTRkpjUm84WGRBR1pPazBC?=
- =?utf-8?B?bXFIY0dxcGhxOWZUUGpXSWk0enhYRnJKeUNPUjA0TDI1NVVGNmk0K2IzalRo?=
- =?utf-8?B?MklXQzNWSTVYbkZMSDkyeG5wVlRodC95L25wU2ZNL01rMHlNdDJmSVUycHpK?=
- =?utf-8?B?UlhLSzBNRjExN0Q1YklPZzBiSkUzaTZCVlVGQzNEZVVVMFhYT3RaTXBVVGZs?=
- =?utf-8?B?aitjU0hvSUh5bzVFclB1QmlUWjVRampDTSs5SEhISkZtSVJPdVVxZDI1OXQv?=
- =?utf-8?B?UGJua0xjNUg4Nmk2b3FKRm5xN3hlZng2TXRiUURCdk9OVDZkNGNZUEEyS25F?=
- =?utf-8?B?N3p1TjVSY2llamZTSmdqTHBlMVNSYlNyaW5kdVljUGIzZzhHUUZyWU03UVYz?=
- =?utf-8?B?b21BS0tjSW9vTUQvYTkyV1JrOWkwc0kyRlBFQ2puM1YwRzhna1hDNEtoS0lC?=
- =?utf-8?B?VXpSeE9DcVB3Y2o3Q3YvdWJhajZDY1lFWWkzbzBLT2JzOWVEVGt6UUdmVVlZ?=
- =?utf-8?B?WVQ2Q20ycW0vZXJueWdkU0ZKV0tOZDZsRVpUV3F1dVNNWjZ0dUVsWTh0VWkz?=
- =?utf-8?B?cjQ5eUVGYkl5cWREMTNsUHIrV29ZY3E5RlM3c1Y3Z1kzQTRXRlVOeWIxeUZQ?=
- =?utf-8?B?QWVjLzNMY2FtTUpxMURRdUY0Z0d6SHJOdGlmblRZNDl2bS9tTkhheXMzVWMz?=
- =?utf-8?B?elZFNUR2SXhOZTI3UEZVY3ZkdlpLTDZTRkRndTE1dE94dGNOUS9acGw4ZVY3?=
- =?utf-8?B?WFRLdEp2ZURaRGJSQ25tYkt2Z3VxNWMzc0E2dHMxUkJscWwrd3pvRHBPYVhq?=
- =?utf-8?B?czVaTVIwbDZJOVcwRG5zQWErd1h0RTRiWkRYdXdvTWZHRFMwd2ZiU1NZVnRX?=
- =?utf-8?B?dGw3T1pueG92aStzTlhhWE8yejBMYk1nVVlIZ2VBbGZqNUpGSVErazdmdUQ3?=
- =?utf-8?B?ZFcrRElLOS9FcS9rbzZPUWV4WDRkMDV6KzZrRzAyTGdjbVhJVi94bW1pMnVX?=
- =?utf-8?B?Mkw0RUZ3MURaQS9seHpvcGdtNVIyeWwrbzVzVDVpUlJ4RDh0Qm84ZDZyVEVm?=
- =?utf-8?B?WGZuYjh5T2pJSGFJZ052RXVtU3NZYjFFeXJFUUwwbktEdmpYMVlpV1lyTXI1?=
- =?utf-8?Q?UKNqd3Ka6ouWNEpo=3D?=
-X-Exchange-RoutingPolicyChecked: fvy9gw9zBYnwagTxhivM66xuR6HeQpBWtEWhhTQxD7MHslD/Xh20gIkw8f31n5a7ww42y+ok3ueTTkm1TUfb+SpFCTD92YB8o6gslxESu2KFX1cFpqwpoRgefV8p2e5Rr3YKfBWkeWIwSqYyLYOL8qUdMCA/1MOW+oKVgaZPE5FC6czpRrHq51YNJ2a4CdcZVSlYYlcVnzHsSFC3irUMulvYUgvS5yajrVnmsTbzfxYLIAgnCfM8icMlq5Gx0NmbUGqtaAQO3UGZ9bXGbLbT1uUxMKtrzbbVYlA8ej7Blx7jamkGiJBW8z1yyz5vtKSjzWxxZ95ohn1jgOSIjj2Oug==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0da8bc71-3386-4a2f-531f-08df525a6799
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:00:35.2079
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gqq1x+rYlqz5pQwxmIqLw8ZQXivZG5/carep8I6Xn3g0JYvBbgfh2a9Dr6hhPYSWJJWmkjxHhKAB3akCKIcSxC9i7aPbuaMP+IYDbfUTFTU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB331194
-X-OriginatorOrg: intel.com
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="a4qqh3ragpqzh5la"
+Content-Disposition: inline
+In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.417.51
+X-ZohoMailClient: External
 
-Hi Tony,
 
-On 12/4/26 1:07 PM, Luck, Tony wrote:
-> On Fri, Dec 04, 2026 at 11:15:12AM -0800, Reinette Chatre wrote:
->> What remains?
->> =============
->> On x86 the CLOSID and RMID are separate values in struct task_struct and
->> __resctrl_sched_in() reads them without a lock, so a task can still be
->> labelled with a mismatched pair for the duration of a move. Unlike the
->> fork case, which is permanent and invisible to every later walk of the
->> task list, that window is transient and the pair is corrected at the next
->> context switch. MPAM stores the two as a single value.
-> 
-> I think the patch below covers this (only atomic on 64-bit CPUs).
+--a4qqh3ragpqzh5la
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+MIME-Version: 1.0
 
-Thank you for taking a look.
+Hi,
 
-If I understand correctly the 64-bit dependency comes from the READ_ONCE()
-and WRITE_ONCE() usage that requires the 64-bit value to be accessed as a
-single value. Since your proposal relies on READ_ONCE() and WRITE_ONCE()
-it requires resctrl to depend on X86_64. As soon as
+On Fri, Dec 04, 2026 at 11:18:50AM +0800, Jason Yang wrote:
+> The Samsung MIPI D-/C-PHY block on RK3588 and RK3576 has a transmitter
+> for DSI and a receiver for CSI-2. Both can be used at the same time.
+>=20
+> Mainline only supports the transmitter and models the block as a single
+> struct phy. The PHY core refcounts power_on() per struct phy, so the
+> receiver cannot be powered independently of it, and the single
+> devicetree cell selects the mode, so the provider cannot tell which of
+> the two a consumer refers to.
+>=20
+> This series registers a struct phy for the PHY transmitter and one for
+> the PHY receiver, and implements the D-PHY receiver. As suggested in
+> the v5 review, the single cell of the binding now selects the PHY
+> transmitter or the PHY receiver. The cell values are the new generic
+> PHY_DIRECTION_TX and PHY_DIRECTION_RX constants. The PHY transmitter
+> and the PHY receiver cannot run in different modes. A phy-type property
+> of the PHY node therefore sets the mode of the whole block, D-PHY by
+> default.
+>=20
+>   1/10  adds PHY_DIRECTION_TX and PHY_DIRECTION_RX to the generic header
+>   2/10  changes the single cell of the rockchip,rk3588-mipi-dcphy binding
+>         to select PHY_DIRECTION_TX or PHY_DIRECTION_RX, adds phy-type for
+>         the mode of the whole block, and keeps PHY_TYPE_DPHY and
+>         PHY_TYPE_CPHY as deprecated values
+>   3/10  unwinds the PHY transmitter power-on when the PLL fails to lock
+>   4/10  always writes the rate-dependent registers of the PHY transmitter
+>   5/10  moves the block-level setup (APB reset, BIAS) to runtime resume
+>   6/10  explicitly requests exclusive reset controls (no functional chang=
+e)
+>   7/10  names the transmitter helpers and ops (no functional change)
+>   8/10  takes the PHY mode from phy-type and the PHY from the cell, and
+>         keeps the deprecated cell values on the PHY transmitter
+>   9/10  registers the receiver's struct phy, takes PHY_DIRECTION_RX in
+>         of_xlate() and implements the D-PHY receiver bring-up
+>   10/10 adds the MIPI CSI-2 receiver nodes on RK3588 and connects them
+>         to VICAP
+>=20
+> 10/10 has to wait for 1/10 to 9/10. It uses PHY_DIRECTION_RX from 1/10,
+> and the csi nodes need a PHY driver with receiver support.
+>=20
+> Compatibility
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> In 2/10 and 8/10, the old cell values PHY_TYPE_DPHY and PHY_TYPE_CPHY
+> remain valid as deprecated values. They select the PHY transmitter, so
+> existing DTs keep working on a newer kernel.
+>=20
+> New DTs following 1/10 and 2/10 are an ABI break on an older kernel. The
+> older kernel ignores phy-type and takes any cell value as the mode of
+> the block. A DSI node with PHY_DIRECTION_TX therefore gets no display,
+> and a CSI-2 node with PHY_DIRECTION_RX gets no camera.
+>=20
+> In 10/10, the dsi nodes keep PHY_TYPE_DPHY, which older and newer kernels
+> both accept. With the csi nodes disabled, the display therefore keeps
+> working on either kernel.
+>=20
+> The csi nodes in 10/10 have no older value to keep and have to use
+> PHY_DIRECTION_RX. Enabling csi0 or csi1 therefore needs a PHY driver
+> with receiver support. Since v7.0, a CSI-2 host driver probes the csi
+> nodes. An older PHY driver then gives the CSI-2 host the PHY transmitter
+> that drives the display. The camera gets no frames, and the display can
+> stop working as well.
+>=20
+> Testing
+> =3D=3D=3D=3D=3D=3D=3D
+>=20
+> Tested on an RK3588 board, with a DSI panel and an IMX219 camera on
+> DCPHY0, and an LVDS panel behind a DSI-to-LVDS bridge on DCPHY1.
+>=20
+>   - The PHY transmitter and the PHY receiver run at the same time: with
+>     9/10 and 10/10, both panels light from boot, and the camera stream is
+>     shown live on the DCPHY0 panel.
+>   - The two can be powered independently: the DCPHY0 panel is turned
+>     off and back on during a 1200-frame capture, and the capture
+>     completes.
+>   - The PHY receiver does not need the PHY transmitter: with dsi0
+>     disabled, the camera alone brings the block up and streams, which
+>     relies on 5/10 moving the block-level setup to runtime resume.
+>   - Existing device trees keep working: with a single PHY_TYPE_DPHY
+>     cell in dsi0 as before this series, the DCPHY0 panel lights.
+>   - The DT of 10/10 keeps the display working on an older kernel: with
+>     the csi nodes disabled and without this series, both panels light.
+>   - The new cell works for the PHY transmitter: with PHY_DIRECTION_TX
+>     in dsi0, with and without phy-type =3D <PHY_TYPE_DPHY>, the DCPHY0
+>     panel lights.
+>=20
+> No WARNING, underflow, "Internal error" or Oops in dmesg in any of
+> these.
+>=20
+> Not covered: the receiver of DCPHY1 (tested by Quentin Schulz on v6),
+> the 3- and 4-lane receiver paths, and RK3576. 3/10 and 4/10 fix states
+> found by reading the code. Those states were not reproduced on
+> hardware.
 
-	https://lore.kernel.org/lkml/39843a4166ca45ac777548eb70e777e2f23c949c.1793864720.git.yu.c.chen@intel.com/
+Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # RK3588 EVB1
 
-lands then we can address this remaining transient issue without needing to
-involve the scheduler and MM maintainers.
+That's DCPHY0 with IMX415 (4 lane mode) with the DCPHY0 also driving
+a DSI panel in parallel.
 
-The fix in this series addresses a different and more severe (permanent instead
-of transient) issue that does not have this dependency.
- 
-> Builds and passes tools/testing/selftests/resctrl/resctrl_tests.
-> 
-> -Tony
-> 
+Greetings,
+
+-- Sebastian
+
+> This series was prepared with Claude through Claude Code:
+>=20
+>   - It checked the driver against the vendor driver and the TRM.
+>   - It drafted the code. I reviewed and reworked it before committing it
+>     to my tree.
+>   - It checked the wording and spelling of the commit messages and this
+>     cover letter.
+>   - After I ran the basic pipeline tests, it generated more test cases
+>     and ran them on my board.
+>=20
 > ---
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index e4f6323d7855..c79ac345136d 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -1364,8 +1364,13 @@ struct task_struct {
->  #endif	/* CONFIG_PREEMPT_RT */
->  #endif	/* CONFIG_CGROUPS */
->  #ifdef CONFIG_X86_CPU_RESCTRL
-> -	u32				closid;
-> -	u32				rmid;
-> +	union x86_pqosid {
-> +		u64			pqosid;
-> +		struct {
-> +			u32		closid;
-> +			u32		rmid;
-> +		};
-> +	};
->  #endif
->  
+> Changes in v9:
+> - New 6/10: use devm_reset_control_get_exclusive() for all four reset
+>   controls instead of devm_reset_control_get(). (Philipp)
+> - Keep the Reviewed-by tags on 7/10 and 9/10, as the changes there only
+>   follow the getter change of 6/10.
+> - Link to v8: https://patch.msgid.link/20261127-dcphy-rx-v1-v8-0-9ddfef99=
+221d@gmail.com
+>=20
+> Changes in v8:
+> - 1/9 and 2/9: drop the Tested-by tag. (Krzysztof)
+> - Link to v7: https://patch.msgid.link/20261118-dcphy-rx-v1-v7-0-8de1adac=
+3a74@gmail.com
+>=20
+> Changes in v7:
+> - Collect the Reviewed-by and Tested-by tags. Keep them on 6/9 and 8/9,
+>   as the changes there only rename and move fields as Michael suggested.
+> - 6/9: also give the PLL helpers the tx_ prefix, and move the master
+>   reset and the PLL state, which only the transmitter uses, into
+>   struct samsung_mipi_phy. (Michael)
+> - 8/9: put the receiver-only and the transmitter-only fields of struct
+>   samsung_mipi_phy in a union, and move the slave reset there as well.
+>   (Michael)
+> - 8/9: use a single space before =3D in the receiver's phy_ops. (Michael)
+> - 9/9: restrict the commit message to what the patch does and how it
+>   affects an older kernel. (Michael)
+> - Thanks to Quentin Schulz for testing v6 and for pointing out that the
+>   U-Boot SPLL fix is merged.
+> - Test with mainline U-Boot v2027.01-rc2 and drop the note about the
+>   SPLL fix.
+> - Link to v6: https://patch.msgid.link/20261110-dcphy-rx-v1-v6-0-d681ba20=
+b36a@gmail.com
+>=20
+> Changes in v6:
+> - Rebase onto phy/next (v7.4-rc1).
+> - Collect the Reviewed-by tags on 1/9 and 6/9.
+> - 2/9: move the mode from the first cell to a phy-type property.
+>   (Michael, Heiko, Rob)
+> - New 3/9: power_on relied on the APB reset, which 5/9 moves to
+>   runtime resume, to clean up after a PLL lock failure. (Sashiko)
+> - New 4/9: power_on also relied on that reset to clear the
+>   rate-dependent registers, found while checking power_on for 3/9.
+> - 5/9: keep BIAS_CON4 with the other BIAS writes. (Michael)
+> - New 7/9: support the new phy-type and direction binding of 2/9.
+> - 8/9: merge v5's 5/8 and 6/8. (Michael)
+> - 8/9: trim the comments and name the magic numbers.
+> - Drop v5's 7/8: the dsi nodes keep PHY_TYPE_DPHY. (Michael, Krzysztof)
+> - 9/9: use a single PHY_DIRECTION_RX cell in the csi nodes.
+> - Describe the ABI break of new DTs in 2/9, 9/9 and the cover letter.
+>   (Rob, Krzysztof)
+> - Drop the Assisted-by tags.
+> - Link to v5: https://patch.msgid.link/20261016-dcphy-rx-v1-v5-0-e63b49ea=
+be2d@gmail.com
+>=20
+> Changes in v5:
+> - Rebase onto phy/next. The runtime PM fix this series applied on top
+>   of is now commit 261e84f9278f ("phy: rockchip-samsung-dcphy: Enable
+>   runtime PM at PHY core level"), so it is no longer carried here.
+> - 1/8: use PHY_DIRECTION_TX and PHY_DIRECTION_RX instead of
+>   PHY_TYPE_DSI and PHY_TYPE_CSI. (Michael)
+> - 2/8: use PHY_DIRECTION_* for the second cell and rewrite the
+>   description.
+> - Drop v4's 5/7: it has no benefit over the switch, and it moved a
+>   DC-PHY shared function into a D-PHY helper. (Michael)
+> - 5/8: rename protocol to direction in of_xlate() to follow 1/8.
+> - 6/8: use a switch in the receiver's power_on() and power_off(), as
+>   the transmitter does.
+> - New patches 7/8 and 8/8: switch the RK3588 DC-PHYs to two cells and
+>   add the MIPI CSI-2 receiver nodes.
+> - Link to v4: https://lore.kernel.org/r/20260821-dcphy-rx-v1-v4-0-f179763=
+4233d@gmail.com
+>=20
+> Changes in v4:
+> - Put the second cell back: the first cell selects the mode, the
+>   second the transmitter or the receiver.
+> - Drop the private use count and mutex; the runtime PM usage count
+>   does the same job.
+> - New patch 3/7: move the block-level setup to runtime resume.
+> - Split v3's 3/5 into 4/7 and 5/7.
+> - of_xlate() rejects a mix of D-PHY and C-PHY consumers.
+> - The runtime PM probe-order fix is now a separate patch [1] that this
+>   series applies on top of.
+> - Bryan O'Donoghue's Reviewed-by from v2 is not carried over; that
+>   patch was rewritten.
+> - Link to v3: https://lore.kernel.org/r/20260810-dcphy-rx-v1-v3-0-a2d25c2=
+9adfc@gmail.com
+>=20
+> ---
+> Jason Yang (10):
+>       dt-bindings: phy: Add PHY_DIRECTION_TX/RX definitions
+>       dt-bindings: phy: rockchip,rk3588-mipi-dcphy: Select TX or RX, add =
+phy-type
+>       phy: rockchip-samsung-dcphy: Unwind power-on on PLL lock failure
+>       phy: rockchip-samsung-dcphy: Always write the rate-dependent regist=
+ers
+>       phy: rockchip-samsung-dcphy: Move block-level setup to runtime resu=
+me
+>       phy: rockchip-samsung-dcphy: Explicitly request exclusive reset con=
+trols
+>       phy: rockchip-samsung-dcphy: Name the transmitter helpers and ops
+>       phy: rockchip-samsung-dcphy: Support the new phy-type and direction=
+ binding
+>       phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
+>       arm64: dts: rockchip: add the dcphy mipi csi-2 receiver nodes to rk=
+3588
+>=20
+>  .../bindings/phy/rockchip,rk3588-mipi-dcphy.yaml   |  18 +-
+>  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |  68 +++
+>  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c  | 663 +++++++++++++++=
+++----
+>  include/dt-bindings/phy/phy.h                      |   3 +
+>  4 files changed, 636 insertions(+), 116 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20260721-dcphy-rx-v1-9af57f3edfd9
+>=20
+> Best regards,
+> -- =20
+> Jason Yang <jason98166@gmail.com>
+>=20
 
-Have you considered Chenyu's proposal?
-	
-	https://lore.kernel.org/lkml/awO3nYazk97csbpO@chenyu-dev/
+--a4qqh3ragpqzh5la
+Content-Type: application/pgp-signature; name="signature.asc"
 
-It matches the MPAM implementation with a single:
+-----BEGIN PGP SIGNATURE-----
 
-	u64                             closid_rmid;
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsTRjQACgkQ2O7X88g7
++ppBahAAoTvFw3NQeJSMT70vY17GfMK1XbvHQSE3V7XpATcLdgySRXB6tbLzBYku
+bqARSk3zv/B7wT8Ekr30YKpHHg3CBkeThS2KRQDZxJDlVy4laVuSV21ccEegNGi/
+ASAnyaFIraN+KCHzduKM8qbpvGVqnzCbRCrYui6bs2PxB3kxejp1FPNYIpSWI0YW
+N62W6NDV2T3OGDnGxWAzdXkYeHPYE4xCj+D7tvlliJeIb27y4uST+iIsGQQkPH3P
+vJ9+uVaTgUCN3gHqEV6FV7nmVjAxw8mPpgn2bb5hLhB3HD8BPVFhzmmrpsspysYA
+rXJGlufTcyZ7uH6kFzOJbGJhdfZ6PyLT+l+z1wpeR0yzsaha+94Wo0C+arYLhHq1
+w7A43boL65fSNgclES8OiCjFkSzxmo0A9dtHCrE4wBEMe87SjrJQ+oe0T9R5K9ic
+lkeEv59BTD3prd+3S0VqWNRVBx50upspme1KBtmTSq85Fa3Uocxh0hlM/jLVR6My
+yoTzsKAILGGPEU9r/ruleDj0WQfwO5Hp4dJtJK25TLsBQXVwUEeLeWofXppPVcWS
+O9il/sVykwMtL0hbH1cE7hEpUuM38LpQi7TlB+0KMCLNm5SldptB46TEvHF/8orF
+MEOVxB30QkG3o7m3SmTFjf9pK9psUiTDaU3lGad0BSY5PJmF3cg=
+=pMQ/
+-----END PGP SIGNATURE-----
 
-I prefer this single value approach since it does not create false
-impression that the closid and rmid members can be written on their own.
-
-Reinette
+--a4qqh3ragpqzh5la--
