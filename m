@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410745;
-	b=toyDhSIRYF2WDwQ2QXdznDZHAp42BsgSylUkidrby7hT6lVUDeDJ746ftfVRNgjuMUd4
-	 VxysX97NTOW+9mJwwGW0CVncn1k11qGafmHrMF/MKTaNAwXpol1ljN56T/YHNy3LMxTSS
-	 53rDTfEKnfHLhNa5+j2uTZe1nBcf8BEgs9BeXLK2jj3vLExPdMMPgNgsz6cT6trO4Hg55
-	 fpjnEHVsoydDyJd4F5jWExMoe8cAdCUYoQ41i8D4E6kOJX4CE2RlmLh/c3SB6xeO1LYkW
-	 DDLvVABNNf2USVi73xxZ5aO+PuWIoR76wOPU4Oek2rGQWIb5PSbEOUUZfCajn6/7nDg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410745;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=M2zrR9e3BAyFMdOOmfCPdyRJjkYC6EuTohhmZFeYyiw=;
-	b=k7UMecGiFzIvsel+WqF9EJhKz8s8aC8E1fnVzwp/Fm9HJCwo/LBKUa4yqDN954wtJgdb
-	 MSu2lttq3e8oezwf9108ZLdBzsLJ+nTqj0G8vIDbbh+uxd0BMJN9lLpthi4421kT3vGXU
-	 xKkVeEIgCzw8KWlyLspaCMQC8fJDAGqEwCiT6lfMllvL5OrV8Nv4lzmHn0QrhCGCFcP1c
-	 SF5KNS1jWOcguuSQAQ0jWh1mxwdoq7g9VxQlw2fjRPUnwlYPTwPXw8OHR9r5D9LrR+Mo3
-	 mYu9esURoFl+lM+P+/4smYygGBm68dV0dnCxZi5HJjYBTURJ9Ni1/hjMvI8QFdCSwSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+B2OurA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796410754;
+	b=oIMzZOMLaaE+s+C1CdM35RvWDheDBw2zuW1Da2TIArKZ/zE+u02191rFuXD/jRqUz3QO
+	 QxNPyiiT9KGAUzPxq8oJ3dcST8ibLx2Tcj65dcWB5Rcfo1/q2lzdHjVw+K3Jgay6jiS5Y
+	 OBDEkBJjC8O11UJduFOolPQo/tZK4lWAmcK9KlDria+VaiF1cX1xbamC6AHC2c3PUfym6
+	 73ZmPVwJG5NPeapRnhis3Sam3axNRSJFB3c350BveVokCuZzWPLNdv/RUdctqIvg7ha43
+	 FeCC40yqO6g8lfdBuuSIy1TXeIz2F17J9w+UCg2g6mKwiJYyUshM1gKfDTn6ceeKquA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410754;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
+	b=E8/Oa2LZnivtQQ2+bTshiL52R9n6yZlPqlgP7vApttdY8f3BR9bh8QjKLUznlQM9leI2
+	 gR+6H9B3Ns6k/g3FW+QylIB3JcoaysQcJ/paMP1HBDGC7nXVl6kEgnwo3cyraL+4WWYw8
+	 CsHhCmkzi/dyCzyyO4Paj8odsS+xGZHZrDEvW3KFYN97NVvTLTGDLC3rX4rhVJo2OaeOe
+	 OdykwBqX/FZsUxUjL4zXsRMMUffFMiAd0LXM0hFEH+Y7CWqhcngM4p89f/RbOeloG4yTG
+	 54B1BWc9msohtFqG4yuZStKudZpYqRmoe9CMYVib+DQUc6I94lRh+tykYeqnYVwpY/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iBc0x9m2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.67
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010067.outbound.protection.outlook.com [52.101.193.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A84606A32C;
-	Fri,  4 Dec 2026 18:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F17606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F17606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+B2OurA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D231F00936;
-	Fri,  4 Dec 2026 18:59:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410745;
-	bh=M2zrR9e3BAyFMdOOmfCPdyRJjkYC6EuTohhmZFeYyiw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F+B2OurAxET+r6gwQsQGJHOr+cer3u4vV4RcAzApp0ZscW215BH8BlaC90AKjGRwr
-	 bQ2G2yf6W1Mw1ZoN5yM4ior4clUroaHHGsxI0hatEj25jxEoZZz4WHS8rQ/CgJAcsU
-	 iIMmjLgcBgGld4R0jMUq4Go7Txw0xVqFncvZ04aivVpDKvNitpBvXDt7Ct1P1fEG6Y
-	 HThDV1A/i5Nm5r+UdMXgEPEdj5x8wiGACvXQ3jcjSXY/apQG8SzU+TFZUgM7TLIDOk
-	 9HlvIMtVbVzdbzrayyUUrLReLpZ/vqQlB1jSsx1qZiYXRI0GsfB5o0co2k1IpfUq7u
-	 yNu4iDOm/WBoA==
-Date: Fri, 4 Dec 2026 12:59:01 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] arm64: dts: qcom: qcs6490-rb3gen2: Add WCD headset
- playback and record for qcs6490-rb3gen2 industrial mezzanine
-Message-ID: <axMNHL2nK7x3aWlt@zenbook>
-References: <20261022125503.1231758-1-karthik.s@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iBc0x9m2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BHGAaUk4zujB9WCvqNXVK5GNo1826WD5s0Tq9bMX6NMC8B3IBT8DRE/Yg3OxE8TIaafcotbS5rEGVa8NlGe/p75HCwyqoDjG9ML+rGpSSwBH/aTwje13DP6oc3kMEFb5+Acpf7CpERWJ5lIWZSThaT24A4x1HYyeBjL1kNjSINzxhHrEEA7e1pVBxXcw2U6QN895iK9AXMQLtT/w1TKuj2e/6xFlI7/VT/kGNStuIBI8ekpE36VOFpcPrk0L9wJ7to9rxI8cBCxppnO2vwkIpKDhfY3dLpalUKZp3Pc1LYZw1D8ucGbtVduT6Irs3u8zdPdpw6sGPcPx4FGaa6+6iw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
+ b=opwTLaGsewNIEphcSySeEOt782vK0dUtnR2hvwQeJBrMVTYl34ovthTkYYYmOKgOwgmLaCV9tgU/qiQrP13ms67DlClWY/JV1lB2P+mK4Sv4/aCYz2BSaKxIKrJk0NC1Yi8eVIwIzHawtpgxBezcicu5U7sFPRnj/KVCLhrrHQ2uQysIloNq9OQDNu0R3uulYBIiP/MH45iH1MhVLSio3yRnN7iPT++4dLpR8Zd06TsTBf2nObS9JhBB/ZcexhUQsDHJLim+hHAroNhR/dc5vXE4gzO5IuoznrD9UG2XyNqG+fl6FuoyM0kzVVUzqcQhPmSCezuhMTGOrJAYdqwLIQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
+ b=iBc0x9m2w1iqHh7LqGUul5NDvAMnBEdUzGPvym3Tfmr73bIw1RLRP3nDyPS5JjJ7b1Nr9XTR2JrvuOnd0mONfgFHY1qzwQDRYHlF7EWgpUGOC8sIhe/SuNx2U2px9AYmmsS6eDbo6XtnWhBzIjFN3ocSJ1EOz8sXZq9ro+xoBWw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CC6PR12MB857392.namprd12.prod.outlook.com
+ (2603:10b6:170:204::17) by SJ0PR12MB6808.namprd12.prod.outlook.com
+ (2603:10b6:a03:47a::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 18:59:09 +0000
+Received: from CC6PR12MB857392.namprd12.prod.outlook.com
+ ([fe80::9e09:3754:6864:b256]) by CC6PR12MB857392.namprd12.prod.outlook.com
+ ([fe80::9e09:3754:6864:b256%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:59:09 +0000
+Message-ID: <775d5ddc-a797-4963-a40e-4a52374766dd@amd.com>
+Date: Fri, 4 Dec 2026 13:59:07 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amd/display: Fix spelling mistake "pre-definied" ->
+ "pre-defined"
+To: TAKANO Mitsuhiro <takano32@gmail.com>, amd-gfx@lists.freedesktop.org,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261121052444.1797470-1-takano32@gmail.com>
+Content-Language: en-US
+From: George Zhang <george.zhang@amd.com>
+In-Reply-To: <20261121052444.1797470-1-takano32@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4P288CA0094.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d0::22) To CC6PR12MB857392.namprd12.prod.outlook.com
+ (2603:10b6:170:204::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,213 +101,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261022125503.1231758-1-karthik.s@oss.qualcomm.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CC6PR12MB857392:EE_|SJ0PR12MB6808:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3ecd3358-05e5-4b33-20e5-08df5238ad32
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|261009223027099003|18002099003|22082099003|3023799007|261021121427099003|10067099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	uw7i6aX2v+5xq9q228GFMhaE+C0GsI/n+fRmPl7JW8AAqxgeC45Y8d7ngJNqzzphDSLcnQiHUx3Z+GD69KkncPshJnW9wZ/TBAT+zi2/hvoH3lmhXdaC/nvmEtJRrY13EVPWdr3T5UmxpzcISJJKQkJo8tKi7cqLwrPXxymlozAPl8lBajjNxt5UuAWzX5Pl51FFo4OY2m1KcvZ0Tu0k+3jjPf/nec5Gku+G5z3ryZuMhnhhidlNAMuCtY4Pt3r3H8n0iHGcsq+8B0c9X4ghtTZlC0fOXs2zlTq7mlAlnuh45n5qUXOfyo/L1aIEI4avhavAVFPAZRCRSawUCvLnwb7l1LIR+cYqiK5wsNPjBh1q2t6qEdGdBiR4nOKj3c6WgRDCcda4sWJkPjWVs51g2goatjhYQcjvkZc+FW4l4zuIFWSg1qYZMrDT+sMh10zuZ3CjtaR38nksrJb7GqkpVgi9ox340rXkocFCHtjIVDsUEe5zTmeP+pr7sODfgslHo6jjd/c0SFrSI6Hji4luB1Foa9/IhxygWDvFHA4wZYpZ9AVwGjahtw5iGiTUZCXzOjbIRieM4088Nrp31Rw/xmBY/GaH9cR+RC0216XwyUhzlzwy2o/MjbYW2uEnmMy+ihJqv4Z10gquKSyJE1sqqcs7lUgbv4lHCVY8fICxs98=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CC6PR12MB857392.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dkxnRVJ4SjJ5cUlSTEg3dUNFSTdMLzIvYVd4L0x2dFpSU3NOU0xYNFJudmw4?=
+ =?utf-8?B?T0hHVzJyN05sMDhjZVorc29EVjZQNGlYRXkyYy9ZL0Q1dHViSmhlV3IrcTZv?=
+ =?utf-8?B?SVFjbVFId0lOYnpyYWFpK0tDTTREWmQ3djVzdWJ4Z3laeTdqUlN0QWROdEV2?=
+ =?utf-8?B?dVNGcWdJOWpNRnFzcnNsVXJ5S2lGRjViVElXcHBoZFlNZkZWeG9MNWVPWjl2?=
+ =?utf-8?B?ZlZEbE5kTkRFb0VsRHNYTCtIR0kzY3pjN3RpRWhMazNTT0RFVlhyY1lqTXNB?=
+ =?utf-8?B?TWppTDhWa3pEcVJsSFVlTy9NNEdxSEY1QmZaUzd6NXdQT08ySzdRWG5CUG1q?=
+ =?utf-8?B?VmJrQjdaL2NoaGJjMndUMEJLZWxzVWlSSW5neUxUWENQR2Vudkg4bEhmTUZ2?=
+ =?utf-8?B?TGFRRVpPVGhNRFpLck0rZ2RlTS9Jd20rbWl2OUdDOGI5TGowZW5id1hnMW0v?=
+ =?utf-8?B?S1BpMG8zRWdxeFExbUROVklHeGtCUjZ5eWlsOUd5cHRycHBOckttS1l3UlRD?=
+ =?utf-8?B?V3Y4ME9UMFgvbzMvYVJQQzlTcGV4VDlJYnJ3RDVQSFdwc290YzNLYzk3elBB?=
+ =?utf-8?B?SnA2UWZjbDcwdFRTWmVGai82Tk81aWVOd2xobXNSR3k0MHJGVzdWOFkycDla?=
+ =?utf-8?B?c1ZSTnQ3WlZlVjVVOFFnR1krR3diSktJUTdqM0xTcEJUZFhtQzJ6SmxtQWhx?=
+ =?utf-8?B?U1Rnb2ZXSHF1UGdaZ1FZZE9aQTJMdXF0TEdVVEhGOVJGQ3NtRGRXR3dmdWgv?=
+ =?utf-8?B?WTRzeklUN2M1ZzB3ZitxaEVZcWhaV202RnlDRjBraW9UbnJMcTUzRGFXdDdt?=
+ =?utf-8?B?T09McWtISEN1LzBuYWt0NXNFdUhCVC9kdTRTanpUNjZNRVBnek5jWWV5MUsx?=
+ =?utf-8?B?Y0xuTTBhT29lUndSN0sySGEraTU1Qm5ISmtmR0plb3FxRVI3NnFFeGNvWXU3?=
+ =?utf-8?B?TTd6NTZ5Z1gzbXdsRE5HMkQrbEg5ZjlRUUZBaitpNnNuZFBVbnhQSktQWEhD?=
+ =?utf-8?B?Smh2aXJlZkZsMGtKNU02L1pKOFRSckdvd3poVEF0NXNxOXU0ejZTSHJiMW9R?=
+ =?utf-8?B?TERBSE1wOCt0cFNHYmV6OE12MGN4dnZIdjZMWmFqNWlnUE1CVWt2MWlGQlNW?=
+ =?utf-8?B?amw2Q1NYaGp4QStEUnkvbE5KUzQzdzdxMkxack16TElxc1hRQnJ6WGZEY1gr?=
+ =?utf-8?B?OURvdWF3WHUySnpwZ2tzbk8zMDI3N2ZjWkVLdU94eVlkUDAzemhES1NHeTBz?=
+ =?utf-8?B?QXZ4dEVibHVMMUxvc1NkNkMzTmt2UGdyR0VWb0h5VXFUK29sMW5JS0U4NU13?=
+ =?utf-8?B?OWg1a0FWVVlkWlNNRFBXbWp6MTJNQmZlb3RZdTJPaDlvUGhyejhYMVcxVXBn?=
+ =?utf-8?B?WU5BaEVXTGgzLzRYbUtDS29HMWtOVXBETDA3Uk5LUkVVNWdoazdLa05sZlNz?=
+ =?utf-8?B?WFRnTFl3cC94d0E3OVBwQVE3Rmc0c3pvTHZ4Qnk4VkRvOWpCL25Uemd6Wmlv?=
+ =?utf-8?B?d3hCRHBCcWxPbGtJUkNTd3p1QlhaaXR0KzVQbVRHTWJGdG0xbm1EbTh4WlFQ?=
+ =?utf-8?B?elZVdXdzeFFwdUREenhmaEFjRHptNTRLN1pzSnNEN1NtcnlhVTNqNmdlWTNn?=
+ =?utf-8?B?SUhlaXJJKzZ0UTEySzU5SEY5amtGUDRXOG5EczErT0hPNHFrL0d6WjdvaTBa?=
+ =?utf-8?B?c05IWDNwU05TejhIRVpBTnpoYndzalNEOVdkRytYbStUSGVJdHVkMVNXSU1Y?=
+ =?utf-8?B?Q0lqQXgwbXpWbURaRVlXNG5oeVVvdmw5OVhmalZPcXQxeWpzUzBYRTdNUmZK?=
+ =?utf-8?B?YjVtTHhRREh0Y3MrWjAvdWM5dy9BWncvSzErRzNTMXBhTW5VUmlMaTl6U3BB?=
+ =?utf-8?B?U2N1YllyMXVxamlmdFJFYUFLNnZVa2MzNXZDMDg4c09IenlSbnIxNCtrRWpN?=
+ =?utf-8?B?eGRPRXB6ZnMvQkk2Z2txYjh5UGl1L3ZzcU92U2FJdXJUcWZmc1RiKzF6czAr?=
+ =?utf-8?B?Y21sWm5hMWIwK245VlBMc0hrbHA5NDhLWlhWWlFYL0x1OE5LdWhDTEJBNWdG?=
+ =?utf-8?B?RTFnRGtKMkNUN08vaVYxQ3VFMmNhaHFSUUFTRndNRXo3QWFJcGs1VmVjYXAz?=
+ =?utf-8?B?djI4SHhxYmdkd2h1RG0xNGdBcko4M3hPbm5Bd0NpL0wzNFMzYlBUMlM2L0xo?=
+ =?utf-8?B?TTF5VlVaK2ZIa0t2RTNKWXdWeThzR1NkUXRRcS8zTWhZWXJYVmQxSUpWL1Yy?=
+ =?utf-8?B?Vm15R3ZhbjJWd1JXWGxWdGtEK1F6WVZEZ0lhRFNicU9JYVY1QWtrN1NCZlFp?=
+ =?utf-8?B?bGVzdEhYbkxrakpEN0RFWEMwUzB0SE92aVFxZVJXa3p1WmZlNFR3UT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3ecd3358-05e5-4b33-20e5-08df5238ad32
+X-MS-Exchange-CrossTenant-AuthSource: CC6PR12MB857392.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:59:08.8880
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 72ZtBVsBZsz4fQ/V5FvvsW+Uu6Wlkv7ERbaMxkKkdff7BHh/TvmeqeFaJlrsye486aLVt/46baGfvw/N7ovXYQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6808
 
-On Thu, Oct 22, 2026 at 06:25:03PM +0530, Karthik S wrote:
-> Add WCD playback and capture DAI link to sound node. Add WCD
-> codec node and corresponding soundwire nodes to perform
-> headset playback and record.
+
+
+On 11/21/26 00:24, TAKANO Mitsuhiro wrote:
+> [Some people who received this message don't often get email from takano32@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 > 
+> Three kernel-doc lines in dc.h spell the word with an extra "i": the
+> @dgam_rom_caps and @ogam_rom_caps entries of dpp_color_caps, and the
+> @ogam_rom_caps entry of mpc_color_caps.  No other file in the tree has
+> this spelling.  The @dgam_rom_for_yuv entry above them already uses the
+> hyphenated form, so fix the three lines to match.
+> 
+> No functional change.
+> 
+> Written with Hermes Agent, an LLM assistant; the author reviewed it and
+> checked that the change touches comments only.
+> 
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
-Doesn't pass dt-validate, please try again.
+Reviewed-by: George Zhang <george.zhang@amd.com>
 
 > ---
-> Changes since v2:
->     - Updated sound card model name to "QCS6490-RB3Gen2-Industrial-Mezz".
->     - Fixed changelog placement (moved to below ---).
+>   drivers/gpu/drm/amd/display/dc/dc.h | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> Changes since v1:
->     - "audio-codec" node moved before "regulator".
->     - renaming node from "audio-codec-0" to "audio-codec".
->     - dt-nodes sorted alphabetically.
->     - patchwise run on the patch and indentation errors fixed.
+> diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
+> index d3c484f45333..3492ff0af1ab 100644
+> --- a/drivers/gpu/drm/amd/display/dc/dc.h
+> +++ b/drivers/gpu/drm/amd/display/dc/dc.h
+> @@ -250,8 +250,8 @@ struct rom_curve_caps {
+>    * @ocsc: output color space conversion
+>    * @dgam_rom_for_yuv: pre-defined degamma LUT for YUV planes
+>    * @upsp_pre_scaler: Ability to upsample 420/422 before scaling
+> - * @dgam_rom_caps: pre-definied curve caps for degamma 1D LUT
+> - * @ogam_rom_caps: pre-definied curve caps for regamma 1D LUT
+> + * @dgam_rom_caps: pre-defined curve caps for degamma 1D LUT
+> + * @ogam_rom_caps: pre-defined curve caps for regamma 1D LUT
+>    *
+>    * Note: hdr_mult and gamut remap (CTM) are always available in DPP (in that order)
+>    */
+> @@ -310,7 +310,7 @@ struct lut3d_caps {
+>    * @num_rmcm_3dluts: number of RMCM 3D LUTS; always assumes a preceding shaper LUT
+>    * @shared_3d_lut: shared 3D LUT flag. Can be either DPP or MPC, but single
+>    * instance
+> - * @ogam_rom_caps: pre-definied curve caps for regamma 1D LUT
+> + * @ogam_rom_caps: pre-defined curve caps for regamma 1D LUT
+>    * @mcm_3d_lut_caps: HW support cap for MCM LUT memory
+>    * @rmcm_3d_lut_caps: HW support cap for RMCM LUT memory
+>    * @preblend: whether color manager supports preblend with MPC
 > 
-> Link: https://lore.kernel.org/all/eab2d0b8-a949-47d8-b953-fe34bd2fd869@kernel.org/ [v2]
-> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
+> base-commit: d0f871bfb831705d9f55479f5b2b40f636ea7b16
+> --
+> 2.53.0
 
-Look at other patches on the list, none of them has this here. In fact,
-use b4 to prepare and send you patches instead of making these kind of
-manual mistakes.
-
-Thanks,
-Bjorn
-
-> ---
->  .../qcs6490-rb3gen2-industrial-mezzanine.dtso | 133 ++++++++++++++++++
->  1 file changed, 133 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
-> index 46bb52c667a4..e9713ec71dbf 100644
-> --- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
-> +++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2-industrial-mezzanine.dtso
-> @@ -6,11 +6,35 @@
->  /dts-v1/;
->  /plugin/;
->  #include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/sound/qcom,q6afe.h>
->  #include <dt-bindings/clock/qcom,gcc-sc7280.h>
->  #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
->  
->  &{/} {
->  
-> +	wcd9370: audio-codec {
-> +		compatible = "qcom,wcd9370-codec";
-> +
-> +		pinctrl-0 = <&wcd_default>;
-> +		pinctrl-names = "default";
-> +
-> +		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
-> +		vdd-buck-supply = <&vph_pwr>;
-> +		vdd-rxtx-supply = <&vph_pwr>;
-> +		vdd-px-supply = <&vph_pwr>;
-> +		vdd-mic-bias-supply = <&vph_pwr>;
-> +		qcom,micbias1-microvolt = <1800000>;
-> +		qcom,micbias2-microvolt = <1800000>;
-> +		qcom,micbias3-microvolt = <1800000>;
-> +		qcom,micbias4-microvolt = <1800000>;
-> +		qcom,hphl-jack-type-normally-closed = <1>;
-> +		qcom,ground-jack-type-normally-closed = <1>;
-> +		qcom,rx-device = <&wcd937x_rx>;
-> +		qcom,tx-device = <&wcd937x_tx>;
-> +
-> +		#sound-dai-cells = <1>;
-> +	};
-> +
->  	vreg_0p9: regulator-0v9 {
->  		compatible = "regulator-fixed";
->  		regulator-name = "VREG_0P9";
-> @@ -48,6 +72,14 @@ st33htpm0: tpm@0 {
->  	};
->  };
->  
-> +&lpass_rx_macro {
-> +	status = "okay";
-> +};
-> +
-> +&lpass_tx_macro {
-> +	status = "okay";
-> +};
-> +
->  &pcie0 {
->  	perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>;
->  
-> @@ -244,6 +276,101 @@ pcie@0,1 {
->  	};
->  };
->  
-> +&sound {
-> +	model = "QCS6490-RB3Gen2-Industrial-Mezz";
-> +	audio-routing = "SpkrLeft IN", "WSA_SPK1 OUT",
-> +		"SpkrRight IN", "WSA_SPK2 OUT",
-> +		"IN1_HPHL", "HPHL_OUT",
-> +		"IN2_HPHR", "HPHR_OUT",
-> +		"AMIC2", "MIC BIAS2",
-> +		"TX SWR_ADC1", "ADC2_OUTPUT",
-> +		"VA DMIC0", "vdd-micb",
-> +		"VA DMIC1", "vdd-micb",
-> +		"VA DMIC2", "vdd-micb",
-> +		"VA DMIC3", "vdd-micb";
-> +
-> +	wcd-capture-dai-link {
-> +		link-name = "WCD Capture";
-> +
-> +		codec {
-> +			sound-dai = <&wcd9370 1>, <&swr1 0>, <&lpass_tx_macro 0>;
-> +		};
-> +
-> +		cpu {
-> +			sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
-> +		};
-> +
-> +		platform {
-> +			sound-dai = <&q6apm>;
-> +		};
-> +	};
-> +
-> +	wcd-playback-dai-link {
-> +		link-name = "WCD Playback";
-> +
-> +		codec {
-> +			sound-dai = <&wcd9370 0>, <&swr0 0>, <&lpass_rx_macro 0>;
-> +		};
-> +
-> +		cpu {
-> +			sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
-> +		};
-> +
-> +		platform {
-> +			sound-dai = <&q6apm>;
-> +		};
-> +	};
-> +};
-> +
-> +&swr0 {
-> +	status = "okay";
-> +
-> +	wcd937x_rx: codec@0,4 {
-> +		compatible = "sdw20217010a00";
-> +		reg = <0 4>;
-> +
-> +		/*
-> +		 * WCD9370 RX Port 1 (HPH_L/R)       <==>    SWR1 Port 1 (HPH_L/R)
-> +		 * WCD9370 RX Port 2 (CLSH)          <==>    SWR1 Port 2 (CLSH)
-> +		 * WCD9370 RX Port 3 (COMP_L/R)      <==>    SWR1 Port 3 (COMP_L/R)
-> +		 * WCD9370 RX Port 4 (LO)            <==>    SWR1 Port 4 (LO)
-> +		 * WCD9370 RX Port 5 (DSD_L/R)       <==>    SWR1 Port 5 (DSD)
-> +		 */
-> +		qcom,rx-port-mapping = <1 2 3 4 5>;
-> +
-> +		/*
-> +		 * Static channels mapping between slave and master rx port channels.
-> +		 * In the order of slave port channels, which is
-> +		 * hph_l, hph_r, clsh, comp_l, comp_r, lo, dsd_r, dsd_l.
-> +		 */
-> +		qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
-> +	};
-> +};
-> +
-> +&swr1 {
-> +	status = "okay";
-> +
-> +	wcd937x_tx: codec@0,3 {
-> +		compatible = "sdw20217010a00";
-> +		reg = <0 3>;
-> +
-> +		/*
-> +		 * WCD9370 TX Port 1 (ADC1)               <=> SWR2 Port 2
-> +		 * WCD9370 TX Port 2 (ADC2, 3)            <=> SWR2 Port 2
-> +		 * WCD9370 TX Port 3 (DMIC0,1,2,3 & MBHC) <=> SWR2 Port 3
-> +		 * WCD9370 TX Port 4 (DMIC4,5,6,7)        <=> SWR2 Port 4
-> +		 */
-> +		qcom,tx-port-mapping = <1 1 2 3>;
-> +
-> +		/*
-> +		 * Static channel mapping between slave and master tx port channels.
-> +		 * In the order of slave port channels which is adc1, adc2, adc3,
-> +		 * mic0, dmic1, mbhc, dmic2, dmic3, dmci4, dmic5, dmic6, dmic7.
-> +		 */
-> +		qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
-> +	};
-> +};
-> +
->  &tlmm {
->  	pcie0_tc9563_resx_n: pcie0-tc9563-resx-state {
->  		pins = "gpio78";
-> @@ -283,6 +410,12 @@ pcie1_tc9563_resx_n: pcie1-tc9563-resx-state {
->  		output-enable;
->  	};
->  
-> +	wcd_default: wcd-reset-n-active-state {
-> +		pins = "gpio83";
-> +		function = "gpio";
-> +		drive-strength = <16>;
-> +		bias-disable;
-> +	};
->  };
->  
->  &wifi {
-> -- 
-> 2.34.1
-> 
