@@ -1,65 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370185;
-	b=TPikDMXepvIKsnbLvGgV9lSBLWBUagyHHB8ehXJ4DEMHV3VvqBMqEQdNqvk7z9QLgsOg
-	 VuLAIQ7ybMsb1+8m69O/+PZg8MpBMY4tIWTSjN429gWi6BJOoULuEM4Flxy1R4wfmGX/o
-	 JbPwbT6d8mod2IZIwXhXPA6G2PkQKpyR316r1QHlNxwz8LAXRncnwFOjM1hLaktxnvqF9
-	 H4US4YqKcCOFrt18WsTOTReqviXXCFrD9SCW/c9NlHIsBFA9d8E/sAv1IU9B9wDSkGxyu
-	 A6btzUCWXhDh6QcYkOHtBOAKEnr7xy9PdFnjupKVCmeFmYWjehT14qP0aA4nC16o92w==
+	t=1796370213;
+	b=BUmhbFpG8++CJ1jnq8EuR1uY5A8gCAtEzbUvbd405tb2I+UvgSrAQYKNoLHJyR79gMep
+	 rP/qgfY6VFdNwJTnMpxGMfN9LNIbmTjQFBDDowvgT1q+7l/1w5uPIv/0lXyPsat/fR066
+	 Zg6bioA6OHi9oF99i2LSKeOfo97RCjMsVBPSGw9jgQoImsvA0dikW72I83Fuq1apteFYr
+	 q3bJw/bRWalgHBki+XcQRK7/5fUebqk/n8xCiGq+gTggfsjWt7LxrOS1OF0iFw3+cKGKY
+	 gde521p6V8XSUK5iNDuuxifkhggMw6hp+s60CPfTKlamEdmPl477p+gssN8kFmY1pkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370185;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc;
-	bh=XP3vHlLMKnJ9BwlNRsQKN6dvDJ5XXc4W4CC9uIk+R7s=;
-	b=cjnmXEt9d90o/pjrAwh0iq02F4UHNG46+UFYbdIdQlnnuyiV06zR7i57xH81hRO1ari+
-	 iQo99ZLi9JPwMGOZqdYz5ALhsMGnqxf8qTDh4Rn6Es+MsrvN7WAWZ4Tgtf2E8KByzNfsJ
-	 1Rkx2vE6ISJf/8h39si16Bb9pj+EqMOzu8xSMCBuApRCNjElLsDViwBMhcSMCcetcKDai
-	 s9gkokOW3O7SGTgRzjZJHe9xFOB02hjJqW2CmubtWv9KAJMbTp3Xrm/7w9IdWfOC1zKtO
-	 qwYzFfexhuyyAcBS9v9F7QsviZQV4hB/X8KFLAq20BPUGtnnj9Gtpvo0nR9VOqPH18w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+	b=yeHZK2lC149Udl5ROZzh2DAR6EKq5I3j+wd8/1iEVaPkTcphoDmA+DkN7js4MzXmMPuz
+	 dnCJj4ov0Xf+zmlKeBcCburVg1Rm8NSB6iDaoHzfH/WyciJ5ElQYIUdhbBkuSh7OmmhgH
+	 JN9KQLmG2f7ODSRRII0lHwWpk/s93KMI4LciActB2afFz6iBRXaccrgdaQKFupUIf1Jol
+	 bn/BEl2F4Mf40ib7gkxZZXaBVmy700nb1oYxPn1jw7QW0SBGUXB1K/7R8J0FNF9LKxEE0
+	 yBQFEJEeTW9dGlLlC1Pr9o7FA0XxZODnzh5qEicOh4khn8Osl+HDCiltWZfpIxLkjbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=eazcSJXN;
-	arc=none smtp.remote-ip=185.132.180.163
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWnj2UGb;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86036606A32D;
-	Fri,  4 Dec 2026 07:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86036606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD582606A682
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD582606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=eazcSJXN
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B47YMfJ515055;
-	Fri, 4 Dec 2026 07:41:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=X
-	P3vHlLMKnJ9BwlNRsQKN6dvDJ5XXc4W4CC9uIk+R7s=; b=eazcSJXNz8nyjSehI
-	WY7guRnq6HLSSUvEujx5AIwEcUnZiIFwSezaQejfOhcDcmMqfLDznLce0XhZoXzh
-	BENFe3l+ezDv3w73PvvEihaNhGG++o1eTnezFdXoTGmzYfcCZE0iF8e7dInPC8M8
-	9DQodgoBAUlDsCCQCrP+/E5/WU+ucEUFoor7wrqdxuWXGiT5CMTW2WXdfhdHrOCQ
-	ZlXDZoQ5TMPzdrgrZK3TjnE3j7ptw+P3XkRrzksmnKzeuwteG9GngChpb9TgHItI
-	T6X0YTgB2wpKQJ4CRJMV0aJfE4hBVu36/3OidVmN30WMqIHjYk63dO8IugWgdS2E
-	v6SCQ==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jaud3h5rw-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Fri, 04 Dec 2026 07:41:56 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 07:41:54 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Fri, 4 Dec 2026 09:41:30 +0200
-Subject: [PATCH v3 4/6] drm/imagination: Release firmware after init
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWnj2UGb
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so5714985e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:43:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796370211; x=1796975011; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+        b=ZWnj2UGbTNNv+ygvWSZiUX6LDWfUA/T5PTnIogL55Kt1e1+2yAJWC//nQAUiYKh/6W
+         rbgtjgKotiBDlqd+ckW10ORLmT3UVc+tUxLEps2FpuSAoZFOAiNUXoCnlU0VQZRJMQbU
+         IUiOrxQTte1xtH0vQLg16FNsa5jio1Ye9pK3GYBUWxmFgZmenQhPtYnrZj1kWpw+4S94
+         p3ZLKIkYkthfgzhvZkpoC57DK2/WGxhSDQ3NX6DLWaqF92DT0dG65xZSQVfmlzpiY2GN
+         uTkuQXpepTSuuezTnU7Ag/eZEAz5r05TRPVaIzdGyWQGb5mEgpaISJtvJ00Mo+TI7eua
+         vEJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370211; x=1796975011;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2LyOnJtTRyZrW1XA+WsGzz98ClmnRlzQRPMbLLkNDmM=;
+        b=DY6t5w19E+WH8NaIXavtDxpn0uDQhYeBWCaZ10MwaQS3UJKzvCFAYsUO2dZ4dp5KsA
+         izjkL8HIF1CYlss+oZyZ6Ug6opqLT0yBFqWCOZoaqHTptjC5C3jmPd7nbHk1d6eFkXzm
+         r2dYC6/me5y0cwrtq1T+ufqy/LSHODPsjlgvOTPC15xa5Uy4o3jgoIYtrH6KuMZt+rmf
+         pI2q8sIYMZ2n6+rpdfFYj/7LOb6o0FWfcit89urrs4NJ0h0d/2EmW2zS2afz5zeCI2HH
+         OZTDzlCkx/v5uSPdD7hpXEnVmcIlMyQLs2300Z654PTjV6TLYSnPhwAqZGO/Dz5nPWD6
+         /YAg==
+X-Forwarded-Encrypted: i=1; AL+hErH0OnOMbnvDT5TlB/XdbwbC2Cjr6HUwEUqx65lxFCQ9Qs3shOs/ZlWatn/c9cT0YFQkkvJMQdEf+MHrYn0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SqUDwa6t5QL/pQOaZufa8eIQkfk6EPDBoTF54CoLka1/91Tkj
+	9+jbKZflBUPuYHNRKRxojeVEiXHqt/zsbsOYXFB6i7SnIyT/rdBSdbz+
+X-Gm-Gg: AZFdTZctzHgkH6DuCEGuoMiJP26AnG0XvdG2nd7XeKlAn2SM565A7benhvqYTyRq2Gi
+	Fp2KRq9b3ges8bSEfXI4GDteXVGjVK5/CtBh18qL0Gay47hQRxyQXlCQbsgwhrFGrOqoReskLrs
+	eGMpz3Q61JoJjalo6jiKyP9zH6CdnBmY951tURZBSSXf12cWglrM76ADR6Fu6KqmuZwZlbGrVu5
+	2hvJ09aNKWXhkKsB5zkvzKsaeC+kIiliDKipRhPScrglbfH28FTBCEmXCgugpDAdaAovlMTiWnq
+	nwG9FnuHbohHjfmENYYOzaNHaNZgLXr+F/3fKZOwihPyHbRiwjmZ07MJUAv3+p4eCUdr5tlX/tg
+	W65NHCKcEFvtrtMRTm1daJ5jemG0APSiYnQkopiunAljugMPNiHm1M5iEoWZrADCdwuKZv5ZnWj
+	H+E6BkT82HZe1PStRjmsVjdx9Y1i6D5GTCFqzPseEQOEPV6mxnoLmlIqli78SAbMliTg5rAvG1U
+	FOi8n9Cy6BEyn7Qx6TGqntFhzcoIRw8RaNyCbx++RBuS05gHN7j3kdjniPQNxJhCXHd2Z8LVYvn
+	GOER+MX2Y5WLbAwE1Pj6hNpKWENkKlRVuCHfMXWHJQDIEohVIFmF6j/BjPIPwbz516oJNnHS03W
+	kNKELa3UsGuzSbAG0Nx0ZKS7j2ztqu8VO6X1gc39qrU6a
+X-Received: by 2002:a05:600c:8b33:b0:49f:e8bf:8f9b with SMTP id 5b1f17b1804b1-4bbeb6ec9c5mr17768435e9.4.1796370211022;
+        Thu, 03 Dec 2026 23:43:31 -0800 (PST)
+Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm129692405e9.1.2026.12.03.23.43.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:43:30 -0800 (PST)
+From: Jeroen Trappers <jeroen.trappers@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	sven@kernel.org,
+	j@jannau.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	neal@gompa.dev,
+	towinchenmi@gmail.com,
+	konradybcio@kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jeroen Trappers <jeroen.trappers@gmail.com>
+Subject: [PATCH v2 0/3] Apple T7000 (A8) die temperature sensors and thermal zones
+Date: Fri,  4 Dec 2026 08:43:25 +0100
+Message-ID: <20261204074328.3741080-1-jeroen.trappers@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,474 +111,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-b4-commonize-fw-segment-loading-v3-4-84b4435fb634@imgtec.com>
-References: <20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com>
-In-Reply-To: <20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Paul Walmsley <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>,
-        Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva"
-	<gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-        <linux-hardening@vger.kernel.org>,
-        Alexandru Dadu
-	<alexandru.dadu@imgtec.com>,
-        Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796370107; l=15719;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=yoYh5AVWWBNNNmgt9oNgEPEY6jAY7RALXqCFOhJlaLE=;
- b=HWyn3Ria1cgSYiLg9Ixzf8eMa6O8C1u71LSFupEBpFZihqcYfBgLG9rfVavq3eduRb9q0dFUC
- 1F+Xcjwepo6BChXEefTq4N+2Mv10DgYhOoT25/r4Xjage9ZnyQXno38
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX9drblmgRsfK2
- 6BrFVPhCZgmSchRzr1nbBwrydvIZ+O70QU4heSYdPWhKQk2D4KwmhOlFa/Pel4zwU4/CD21tgVR
- qU4WJOboXubSGFV09HzOfSZI5Bv7Xds=
-X-Proofpoint-GUID: b5B_6_6qBUDmjIIVgI-XHSA57lDXLiU6
-X-Proofpoint-ORIG-GUID: b5B_6_6qBUDmjIIVgI-XHSA57lDXLiU6
-X-Authority-Analysis: v=2.4 cv=B8csQ+tM c=1 sm=1 tr=0 ts=6b126ec4 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=lS121WGtQZ6s-174XoMA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX32rTXvTfji3B
- x5H+1tEy6YwGIuDMI885jbBZQzhJ56DY6JQLqyVWj/+lmx7xmAXNmBZlk1cOPBJ1GAY3QhekKJO
- Vc8lRMN0WMh70qHCPjblO220cB41D5Z7mR8728uIe41Iwk9hlSaEt1s9X73licRHGtChoURURbE
- vLPbjHC94WTRLpw+scGJyTkUkpRS6HXMzIwK0EB8WYj1VR7WWyMSRtigxp6VXE30avcgGtA493F
- g8kgNPMRqjMGR6EDouah1IsY4CA+KjwyIIxBUE5CPZt3XSrG06zAIS3iC8TF4XuynOV2lpEPgNH
- cOp0/S0ItsoPzbA78F86RRmPMEZ/i9UNA3LT8crCGl/X5X/Y2yYMwIl33HkxCKce1Xje1xMaKYT
- yBD/1abWr2oanaK6qZ+HIw/dTYVpbsA75m4s6M7xsCn0Lf4gQmf8lXMyjkw5xWcwQyS47ig6qEY
- x3wW4nwsJyU0yYz+M9g==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Matt Coster <matt.coster@imgtec.com>
+The Apple A8 has no thermal zones in Linux today. Unlike Apple Silicon
+Macs, it has no SMC doing thermal management in firmware; on iOS the
+kernel reads the die sensors itself. With nothing reading them, the
+only protection is the hardware failsafe (SoCHOT) at 120 C.
 
-There's no need to keep a struct firmware instance around after the
-initial firmware load, as we've already copied everything we need out of
-there during processing.
+This series adds a binding and a driver for the A8's five die
+temperature sensors, in two blocks: two sensors in the power manager
+(PMGR) and three in the CPU complex (TCC). It also adds thermal zones
+in t7000.dtsi on three of the sensors. The zones throttle the CPUs
+from 70 C, with 90 C hot and 100 C critical.
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_device.c   | 61 ++++++++++++++++--------------
- drivers/gpu/drm/imagination/pvr_fw.c       | 11 +++---
- drivers/gpu/drm/imagination/pvr_fw.h       | 15 ++++----
- drivers/gpu/drm/imagination/pvr_fw_info.c  | 11 +++---
- drivers/gpu/drm/imagination/pvr_fw_meta.c  | 13 ++++---
- drivers/gpu/drm/imagination/pvr_fw_mips.c  |  5 ++-
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |  4 +-
- 7 files changed, 66 insertions(+), 54 deletions(-)
+The register interface is the one iOS drives (AppleT700XTempSensor):
+ - only 32-bit accesses;
+ - a freeze / read / restart of each sensor's accumulator;
+ - no writes to calibration, alarm or SoCHOT registers;
+ - the per-sensor offsets from the tempsensor0..4 nodes of the iPhone 6
+   device tree.
+The driver is adapted from Berkay Kösebay's out-of-tree A9 (S8003)
+driver for the same block.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
-index 0c4832d2cce1..aa9a117c0038 100644
---- a/drivers/gpu/drm/imagination/pvr_device.c
-+++ b/drivers/gpu/drm/imagination/pvr_device.c
-@@ -350,14 +350,6 @@ pvr_build_firmware_filename(struct pvr_device *pvr_dev, const char *base,
- 			 gpu_id->v, gpu_id->n, gpu_id->c, major);
- }
- 
--static void
--pvr_release_firmware(void *data)
--{
--	struct pvr_device *pvr_dev = data;
--
--	release_firmware(pvr_dev->fw_dev.firmware);
--}
--
- /**
-  * pvr_request_firmware() - Load firmware for a PowerVR device
-  * @pvr_dev: Target PowerVR device.
-@@ -365,11 +357,11 @@ pvr_release_firmware(void *data)
-  * See pvr_build_firmware_filename() for details on firmware file naming.
-  *
-  * Return:
-- *  * 0 on success,
-+ *  * A pointer to the loaded firmware on success,
-  *  * Any error returned by pvr_build_firmware_filename(), or
-  *  * Any error returned by request_firmware().
-  */
--static int
-+static const struct firmware *
- pvr_request_firmware(struct pvr_device *pvr_dev)
- {
- 	struct drm_device *drm_dev = &pvr_dev->base;
-@@ -380,7 +372,7 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
- 	filename = pvr_build_firmware_filename(pvr_dev, "powervr/rogue",
- 					       PVR_FW_VERSION_MAJOR);
- 	if (!filename)
--		return -ENOMEM;
-+		return ERR_PTR(-ENOMEM);
- 
- 	/*
- 	 * This function takes a copy of &filename, meaning we can free our
-@@ -396,14 +388,12 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
- 	drm_info(drm_dev, "loaded firmware %s\n", filename);
- 	kfree(filename);
- 
--	pvr_dev->fw_dev.firmware = fw;
--
--	return devm_add_action_or_reset(drm_dev->dev, pvr_release_firmware, pvr_dev);
-+	return fw;
- 
- err_free_filename:
- 	kfree(filename);
- 
--	return err;
-+	return ERR_PTR(err);
- }
- 
- /**
-@@ -701,40 +691,55 @@ pvr_device_info_validate(struct pvr_device *pvr_dev)
- static int
- pvr_device_gpu_init(struct pvr_device *pvr_dev)
- {
-+	const struct firmware *firmware;
- 	int err;
- 
- 	err = pvr_load_gpu_id(pvr_dev);
- 	if (err)
- 		return err;
- 
--	err = pvr_request_firmware(pvr_dev);
--	if (err)
--		return err;
-+	firmware = pvr_request_firmware(pvr_dev);
-+	if (IS_ERR(firmware))
-+		return PTR_ERR(firmware);
- 
--	err = pvr_fw_load_metadata_and_device_info(pvr_dev);
-+	err = pvr_fw_load_metadata_and_device_info(pvr_dev, firmware);
- 	if (err)
--		return err;
-+		goto out_release_firmware;
- 
--	if (PVR_HAS_FEATURE(pvr_dev, meta))
-+	if (PVR_HAS_FEATURE(pvr_dev, meta)) {
- 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_META;
--	else if (PVR_HAS_FEATURE(pvr_dev, mips))
-+	} else if (PVR_HAS_FEATURE(pvr_dev, mips)) {
- 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_MIPS;
--	else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor))
-+	} else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor)) {
- 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_RISCV;
--	else
--		return -EINVAL;
-+	} else {
-+		err = -EINVAL;
-+		goto out_release_firmware;
-+	}
- 
- 	err = pvr_device_info_validate(pvr_dev);
- 	if (err)
--		return err;
-+		goto out_release_firmware;
- 
- 	pvr_stream_create_musthave_masks(pvr_dev);
- 
- 	err = pvr_set_dma_info(pvr_dev);
- 	if (err)
--		return err;
-+		goto out_release_firmware;
-+
-+	err = pvr_fw_init(pvr_dev, firmware);
-+	if (err)
-+		goto out_release_firmware;
-+
-+	err = 0;
-+
-+out_release_firmware:
-+	if (err)
-+		pvr_fw_free_metadata_and_device_info(pvr_dev);
-+
-+	release_firmware(firmware);
- 
--	return pvr_fw_init(pvr_dev);
-+	return err;
- }
- 
- /**
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index 2a5dcd9aeed7..4e082f83cff0 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -466,6 +466,7 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
-  * pvr_fw_process() - Process firmware image, allocate FW memory and create boot
-  *                    arguments
-  * @pvr_dev: Device pointer.
-+ * @firmware: Firmware to process
-  *
-  * Returns:
-  *  * 0 on success, or
-@@ -473,11 +474,10 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
-  *  * Any error returned by pvr_fw_object_create_and_map().
-  */
- static int
--pvr_fw_process(struct pvr_device *pvr_dev)
-+pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
--	const u8 *fw = pvr_dev->fw_dev.firmware->data;
- 	const struct pvr_fw_section_desc *private_data;
- 	u8 *fw_code_ptr;
- 	u8 *fw_data_ptr;
-@@ -572,7 +572,7 @@ pvr_fw_process(struct pvr_device *pvr_dev)
- 		goto err_free_kdata;
- 	}
- 
--	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, fw,
-+	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware,
- 					       fw_mem->code, fw_mem->data, fw_mem->core_code,
- 					       fw_mem->core_data, fw_mem->core_code_alloc_size);
- 
-@@ -743,6 +743,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
- /**
-  * pvr_fw_init() - Initialise and boot firmware
-  * @pvr_dev: Target PowerVR device
-+ * @firmware: Firmware to load
-  *
-  * On successful completion of the function the PowerVR device will be
-  * initialised and ready to use.
-@@ -754,7 +755,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
-  *  * -%ETIMEDOUT if firmware processor fails to boot or on register poll timeout.
-  */
- int
--pvr_fw_init(struct pvr_device *pvr_dev)
-+pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware)
- {
- 	static const struct pvr_fw_defs *fw_defs[PVR_FW_PROCESSOR_TYPE_COUNT] = {
- 		[PVR_FW_PROCESSOR_TYPE_META] = &pvr_fw_defs_meta,
-@@ -783,7 +784,7 @@ pvr_fw_init(struct pvr_device *pvr_dev)
- 	if (err)
- 		goto err_mm_takedown;
- 
--	err = pvr_fw_process(pvr_dev);
-+	err = pvr_fw_process(pvr_dev, firmware);
- 	if (err)
- 		goto err_mm_takedown;
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index 51acefde73ee..45b38d9072a1 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -18,6 +18,9 @@ struct pvr_file;
- /* Forward declaration from "pvr_vm.h". */
- struct pvr_vm_context;
- 
-+/* Forward declaration from <linux/firmware.h> */
-+struct firmware;
-+
- #define ROGUE_FWIF_FWCCB_NUMCMDS_LOG2 5
- 
- #define ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
-@@ -169,7 +172,7 @@ struct pvr_fw_defs {
- 	 *
- 	 * Load and process firmware image.
- 	 * @pvr_dev: Target PowerVR device.
--	 * @fw: Pointer to firmware image.
-+	 * @firmware: Pointer to firmware image.
- 	 * @fw_code_ptr: Pointer to firmware code section.
- 	 * @fw_data_ptr: Pointer to firmware data section.
- 	 * @fw_core_code_ptr: Pointer to firmware core code section. May be %NULL.
-@@ -182,7 +185,7 @@ struct pvr_fw_defs {
- 	 *  * 0 on success, or
- 	 *  * Any appropriate error on failure.
- 	 */
--	int (*fw_process)(struct pvr_device *pvr_dev, const u8 *fw,
-+	int (*fw_process)(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 			  u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr,
- 			  u8 *fw_core_data_ptr, u32 core_code_alloc_size);
- 
-@@ -357,9 +360,6 @@ struct pvr_fw_mem {
- };
- 
- struct pvr_fw_device {
--	/** @firmware: Handle to the firmware loaded into the device. */
--	const struct firmware *firmware;
--
- 	/** @metadata: Metadata loaded from firmware headers. */
- 	const struct pvr_fw_metadata *metadata;
- 
-@@ -456,7 +456,7 @@ extern const struct pvr_fw_defs pvr_fw_defs_meta;
- extern const struct pvr_fw_defs pvr_fw_defs_mips;
- extern const struct pvr_fw_defs pvr_fw_defs_riscv;
- 
--int pvr_fw_init(struct pvr_device *pvr_dev);
-+int pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware);
- void pvr_fw_fini(struct pvr_device *pvr_dev);
- 
- int pvr_wait_for_fw_boot(struct pvr_device *pvr_dev);
-@@ -560,7 +560,8 @@ pvr_fw_obj_get_object_size(struct pvr_fw_object *fw_obj)
-  * between the types defined above (and in pvr_device_info.h) and the ABI types
-  * defined in pvr_fw_info.h.
-  */
--int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev);
-+int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
-+					 const struct firmware *firmware);
- void pvr_fw_free_metadata_and_device_info(struct pvr_device *pvr_dev);
- 
- /* Util functions defined in pvr_fw_util.c. These are intended for use in pvr_fw_<arch>.c files. */
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/imagination/pvr_fw_info.c
-index b0f2dad91fc3..06e175779436 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_info.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
-@@ -229,9 +229,9 @@ pvr_fw_info_header_validate(struct pvr_device *pvr_dev,
- }
- 
- static const struct pvr_fw_metadata *
--pvr_fw_load_metadata(struct pvr_device *pvr_dev, size_t *device_info_offset_out)
-+pvr_fw_load_metadata(struct pvr_device *pvr_dev, const struct firmware *firmware,
-+		     size_t *device_info_offset_out)
- {
--	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
- 	const struct pvr_fw_layout_entry *layout_entries;
- 	const struct pvr_fw_info_header *header;
-@@ -314,6 +314,7 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
-  * pvr_fw_load_metadata_and_device_info() - Load firmware metadata and
-  * initialise device information
-  * @pvr_dev: Target PowerVR device.
-+ * @firmware: Firmware to load from.
-  *
-  * This function must be called before querying device information.
-  *
-@@ -322,13 +323,13 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
-  *  * -%EINVAL if firmware validation fails.
-  */
- int
--pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev)
-+pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
-+				     const struct firmware *firmware)
- {
--	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
- 	const struct pvr_fw_metadata *metadata;
- 	size_t device_info_offset = 0;
- 
--	metadata = pvr_fw_load_metadata(pvr_dev, &device_info_offset);
-+	metadata = pvr_fw_load_metadata(pvr_dev, firmware, &device_info_offset);
- 	if (IS_ERR(metadata))
- 		return PTR_ERR(metadata);
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 9cbeb226527a..8b231df27a60 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -239,7 +239,7 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  * process_ldr_command_stream() - Process LDR firmware image and populate
-  *                                firmware sections
-  * @pvr_dev: Device pointer.
-- * @fw: Pointer to firmware image.
-+ * @firmware: Pointer to firmware image.
-  * @fw_code_ptr: Pointer to FW code section.
-  * @fw_data_ptr: Pointer to FW data section.
-  * @fw_core_code_ptr: Pointer to FW coremem code section.
-@@ -251,16 +251,18 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
-  *  * -EINVAL on any error in LDR command stream.
-  */
- static int
--process_ldr_command_stream(struct pvr_device *pvr_dev, const u8 *fw, u8 *fw_code_ptr,
-+process_ldr_command_stream(struct pvr_device *pvr_dev,
-+			   const struct firmware *firmware, u8 *fw_code_ptr,
- 			   u8 *fw_data_ptr, u8 *fw_core_code_ptr,
- 			   u8 *fw_core_data_ptr, u32 **boot_conf_ptr)
- {
- 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
-+	const u8 *fw = firmware->data;
- 	struct rogue_meta_ldr_block_hdr *ldr_header =
- 		(struct rogue_meta_ldr_block_hdr *)fw;
- 	struct rogue_meta_ldr_l1_data_blk *l1_data =
- 		(struct rogue_meta_ldr_l1_data_blk *)(fw + ldr_header->sl_data);
--	const u32 fw_size = pvr_dev->fw_dev.firmware->size;
-+	const u32 fw_size = firmware->size;
- 	int err;
- 
- 	u32 *boot_conf = boot_conf_ptr ? *boot_conf_ptr : NULL;
-@@ -438,7 +440,7 @@ configure_meta_caches(u32 **boot_conf_ptr)
- }
- 
- static int
--pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
-+pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
- 		    u32 core_code_alloc_size)
- {
-@@ -455,7 +457,8 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 	configure_seg_mmu(pvr_dev, &boot_conf);
- 
- 	/* Populate FW sections from LDR image. */
--	err = process_ldr_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr, fw_core_code_ptr,
-+	err = process_ldr_command_stream(pvr_dev, firmware, fw_code_ptr,
-+					 fw_data_ptr, fw_core_code_ptr,
- 					 fw_core_data_ptr, &boot_conf);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-index 619bc844447b..db89a9bc50a9 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-@@ -9,6 +9,7 @@
- #include "pvr_vm_mips.h"
- 
- #include <linux/err.h>
-+#include <linux/firmware.h>
- #include <linux/types.h>
- 
- #define ROGUE_FW_HEAP_MIPS_BASE 0xC0000000
-@@ -30,7 +31,7 @@ pvr_mips_fini(struct pvr_device *pvr_dev)
- }
- 
- static int
--pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
-+pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
- 		    u32 core_code_alloc_size)
- {
-@@ -44,7 +45,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 	dma_addr_t dma_addr;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
- 						fw_core_code_ptr, fw_core_data_ptr);
- 	if (err)
- 		return err;
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index c59716870677..a88a2b87f61e 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -69,7 +69,7 @@ struct rogue_riscv_fw_boot_data {
- };
- 
- static int
--pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
-+pvr_riscv_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
- 		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
- 		     u32 core_code_alloc_size)
- {
-@@ -78,7 +78,7 @@ pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 	struct rogue_riscv_fw_boot_data *boot_data;
- 	int err;
- 
--	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
-+	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
- 						fw_core_code_ptr, fw_core_data_ptr);
- 	if (err)
- 		goto err_out;
+Changes in v2 (all from the Sashiko review of v1):
+ - Binding: each block is its own node, with its own compatible
+   (apple,t7000-pmgr-thermal and apple,t7000-tcc-thermal) and the
+   sensor index within the block as the cell. This replaces one node
+   with two reg pages, where the TCC page was optional.
+ - Driver: an accumulation interval is never cut shorter than 100 ms,
+   so fast polling cannot starve the accumulator. In v1, a read that
+   found no sample still restarted the interval.
+ - Driver: a sensor without a valid sample for 5 s reads -EIO, and one
+   disabled since probe reads -ENODEV without being restarted. v1 kept
+   returning the last sample forever.
+ - Driver: a sensor is only started once a zone using it is
+   registered. Sensors no zone uses are not written at all; v1 started
+   and then stopped them.
+ - DTS: both CPUs are in the cooling maps.
+ - DTS: the commit message explains why TCC sensors 0 and 1 get no zone
+   yet.
 
--- 
-2.43.0
+Testing on v2, on an iPhone 6 (N61): the driver is byte-identical on a
+7.3-rc1 based kernel, the iPhone 6 port this work comes from. That
+kernel's n61 device tree has the same two sensor nodes and zones, plus
+a GPU cooling map for a GPU driver that is not upstream. The v7.4-rc5
+tree itself was not booted.
+ - Both nodes bind after a cold boot. The zones read 31.5 / 29.0 /
+   29.8 C idle (CPU complex / SOC0 / SOC1).
+ - 2000 back-to-back reads of the CPU zone return no errors.
+ - The unused TCC sensors 0 and 1 keep the CTL0 value the boot chain
+   left. The three used sensors accumulate while bound, stop on unbind,
+   and start again on rebind.
+ - Two busy cores take the CPU complex sensor from 33 to 62 C in 5 s.
+   It is back at 34 C seconds after the load stops.
+The 70 C throttling step was tested on v1, with the same zones and
+trips: the CPUs stepped to 1128 MHz and held 67-74 C. It was not
+repeated on v2.
+
+On v7.4-rc5, all of these are clean:
+ - a W=1 arm64 build;
+ - checkpatch --strict;
+ - dt_binding_check;
+ - CHECK_DTBS for every t7000 board.
+
+v1: https://lore.kernel.org/r/20261203155600.3911447-1-jeroen.trappers@gmail.com
+
+Tool use (Documentation/process/generated-content.rst): the series was
+written with an LLM coding assistant over a longer working session. The
+assistant drafted:
+ - the driver, adapting the A9 driver to the A8 offsets and the iOS
+   register sequence;
+ - the binding;
+ - the device tree nodes;
+ - the changelogs.
+Under my direction, it also ran the on-device tests and the build and
+schema checks, and made the v2 changes. A separate LLM review pass, with
+the review prompts Sashiko uses, found an issue that was fixed before
+posting. I have reviewed the series and can answer for it.
+
+Jeroen Trappers (3):
+  dt-bindings: thermal: Add Apple T7000 die temperature sensors
+  thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+  arm64: dts: apple: t7000: Add die temperature sensors and thermal
+    zones
+
+ .../bindings/thermal/apple,t7000-thermal.yaml |  57 ++++
+ MAINTAINERS                                   |   8 +
+ arch/arm64/boot/dts/apple/t7000.dtsi          | 130 ++++++++
+ drivers/thermal/Kconfig                       |  13 +
+ drivers/thermal/Makefile                      |   1 +
+ drivers/thermal/apple_t7000_thermal.c         | 295 ++++++++++++++++++
+ 6 files changed, 504 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+ create mode 100644 drivers/thermal/apple_t7000_thermal.c
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+--
+2.47.3
 
