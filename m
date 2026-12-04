@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398855;
-	b=kI9kgkMIFe3qMn7nP4jcoPbaZi1OWssVfAC7dMiWWG4J/lnIqgblBevbHIXNIgRG46zj
-	 KrLt6bEvbx/EkI+gesiUId8FaZmsk7E2Zg9HZUZW4kskWopejeWr950jYzEV33Iiw0PjH
-	 O3qCY9qVmoi4ZQNopC692NWlfLpmL0UFlohGgj3NcIW8AIIb9nNqtyOWMuvEmtQ1Dx+w1
-	 jnw3ffCu0VJnMHSqnxhFJAwjs5DZ6PfX8lNY3TIxA0L0iuOI7kSolQLo5hBX5PAC62ePF
-	 0+ofPeixGbHz1LlBkTNlyr2HRlOM+qPoRzi6xNq55e25PcYH6H9b88WpbP43i/QTdUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398855;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=vjNPtYn8u/7tMGB87vubScWfgt/C2DXWSIwJ5V5JnUI=;
-	b=IG+befIQ8uGZZO6beldJXMX0Te0s3PO9ZkEXT/8qeN+wbtaIi+u2/Ctm0X0+LARMAEHQ
-	 3qwPFAA1l4KAkVDrq7IszKhftmVCR7aAxaY610GflHAVMHAPKEf8dPOzrED5apc955P2h
-	 9hrspWlqY0ACY2JV5tRWZWpvYfb41+1q0AZJ6d3i8tosHx2MHZABGeS2QMWQrs9FjIg1S
-	 vm4gnKLhelEkPWiVS0dGElrbqIdA720NwHaMnVQCDomECEkWyrhxvksrbZz/EPSxNmRjs
-	 ip0HFy73hC7aqDvmbHTUrAzP1V9fRxc/LrAoOZOsvXx4PpKPlqtRl4GbdWD06EJS8jA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nxy5WbhO;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796398863;
+	b=28MdIvjl3uCDQ5aVihA+inrOJahQRpdGxaEPwExxCQXV+lw2dMvq4WtPWm6MANnB6vtm
+	 6uls1X7V1piMoSkFDm3H261rq0BTu6SpA+XLY7oFkgadXdDreaS/8lRW09VzPWwaCC+LW
+	 ZxVPkes7IUL9+Gob7nzgqmzutL8GvmqZotNm30phrWrwlgFomYzUwfNhzbieZrZkQzITb
+	 RMZeVFeOGKYGROJMqK+Ai+uPZ1wf3L55CWFqZsrPt9DQvubv1eFXuRtuxilD/7xDKVDNK
+	 XpVpQ3bVrMQIo+gSxOXdVqF6RTOYA1GBg4mJMMi04pyhhmR+We+jaLuWZUn+L7erMuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398863;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hMoPYKldJ1xbTW8hK1NIypPQs+ZXJGi8vA2eCsbMNnM=;
+	b=mBLVgaj5DoPSuPljPP+ohq1wcQXdoxrr9k4QS4Fot+EYZuEDZIQ54lzBVGRwNEbquohq
+	 +hy/qePwkuIp156Al/R4OP5kGAI1nr51zSO4jcrz9zGfCfIp8/b2I+T9BHRTslUMzvZrR
+	 hMzL5ei2PBJOpjrQucpIRvpFHI8d5fryZY/yymDW/FIh97V0yAuw1Vtkc58UwsCQ5HOUB
+	 vkQMt0gWk74Oh2l/s1l/lIy/kvMniuePghvIuO3httiL/YAkqweUEjc8JyvT3PpMXadn8
+	 sGasFZCSepOx1fGWVPkLVeZwjVKbLHFD032Z+ncPlWBsjQpc7dReB/XvAfnuJnE0DQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=flgJXXrZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012010.outbound.protection.outlook.com [40.107.200.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A225606A322;
-	Fri,  4 Dec 2026 15:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A225606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5532E606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5532E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nxy5WbhO
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A0BC51A02E9;
-	Fri,  4 Dec 2026 15:40:52 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id A0FD120015;
-	Fri,  4 Dec 2026 15:40:50 +0000 (UTC)
-Date: Fri, 4 Dec 2026 10:40:49 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, sashiko-reviews@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] tracing: compare named histogram expressions
- recursively
-Message-ID: <20261204104049.1216a2b7@gandalf.local.home>
-In-Reply-To: <179633347054.69950.8886355849048927258@skku.edu>
-References: <179633347054.69950.8886355849048927258@skku.edu>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=flgJXXrZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ecnNUEgBOsODU7Xq+5dYi3/qgWObGHCCltS59AhKDX/htHuZ5qK6o6cE4v2r09aI520+HC8GWMMgqQu6Ekj8m8yrbNC3oAD+GZwallYGlZSwRmHw2KXhgES6YaSDnMOZOlPbNWti4bnr+ivugLfNc7E4Uale5agv8pmDkBuWsM3thF4b6H7PEzEIigJ3q4NEwl5VA1j+i7X2xxekoxlXOiihXMquuUQDg3NxsyNvNQFnA5K8tc3bMVCizRc7GCRVS8FLcZX16H5rQfOL20Tewem51UrS5C+jRgKQNzTTbqZXGgOxgUr/ZIQSTHXkB3rKlQwBQumDA9TFS3EEwuTWvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hMoPYKldJ1xbTW8hK1NIypPQs+ZXJGi8vA2eCsbMNnM=;
+ b=Rqd31+fOU/0Fox0CMaBMPfmE4gE7Bw2r++9yhBiRDDuv7l0peH32G/J+jE9UU0r8JitdKNnYX+VQs+vTR+n27JrznErQa3gXiX7oVOEKbVbluiWZq2gH1kP7MOq8+R1jC5icxkB9avP18+3C+2ELPI+L0ssHaeDt7RlWX+GPTn+7KZQTOYVcqLZ+p9yPp/YfSJ7gax85GDtIHvL5VhxzJTHm0Cj9GPmOKClyGBVv0g5nj891rGixS0goSva0IWwlBvrzTiJNMx7BqcM+1nB2n5eKiK/7LUFnscPTDbWtmSnCZCkaldk+d8cr3VqwzSqep9QTgN0WYSk0r5b2drIhkg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hMoPYKldJ1xbTW8hK1NIypPQs+ZXJGi8vA2eCsbMNnM=;
+ b=flgJXXrZo0SOJa27ydIWQEOXD0AWlup6i7q+LhCFUQa4RCUUtgIKRb7Cp9gQHjNsvdt53cqXUYs6+djHkeAWNayhRsEKZuV6njH6KPOkrBcX1f31ipvpqYiACNup0XTtBll3M9SWTjIJETT9Qptrshzdg1VFJjrdgtz3rBP/5ma+e1LcjSnMZUd9g7nSsfsDRqQeTZpQgstlH4eFAYHe+yBsmbvM5yNOutTl61S8T1r+FFnLQymCPmK/qg1tc2WYLibv/IHwCwRzbhVZ5zQbCA/xP8E3rhKp6/M75DqFPL8ZXMvCxYxH27YvqM4YxxH1V2NUUukSpWJ060Iq26eekg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by LV2PR12MB5917.namprd12.prod.outlook.com (2603:10b6:408:175::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 15:40:35 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 15:40:34 +0000
+Date: Fri, 4 Dec 2026 16:40:23 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>, Zicheng Qu <quzicheng@huawei.com>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after renice
+ under SCX
+Message-ID: <axLe54vTUeRzDJdk@gpd4>
+References: <20261204093507.424049cf@gandalf.local.home>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204093507.424049cf@gandalf.local.home>
+X-ClientProxiedBy: MI3PEPF0000753C.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4d8) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,166 +104,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: A0FD120015
-X-Stat-Signature: iz9bafjaxyyfj3ci1hi1pr6wyhqmk5rt
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19zQvWyvcMNxElUlJCelA0nDCkWLHw3GYQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=vjNPtYn8u/7tMGB87vubScWfgt/C2DXWSIwJ5V5JnUI=; b=nxy5WbhObNXgHprWciKcJz1GRY/XmfF38Zs2fGS8b2eqbKIrI9FygC5ha9uLt6Sc69d1q6ia1ib5VTWixmzvimXsucBKUkpPkL7OyPGEKjDcnJC6DRQytKelyniCsNs4ZsIqZ/lff/Fx7bwskpU6Kjy3n9foNA5KkF904ntSTlY=
-X-HE-Tag: 1796398850-796119
-X-HE-Meta: U2FsdGVkX19FzhIfDGh3K+fQrUoJT0ZC61BUFf+DTF8o18+L5mo+dYKx0x6g5FMu3vDzeFJUL+C0k3wsF5m5lwsXAa3vVDrdT3A3oTGiGfhW7muMkbj+5mHnVRvJYCYucrLplsaBrIwGXQDpxUkiKWSVPzQwQA6OThhGN865wgKMJ0C2Bhs2sOSFKLBCZVp0Cx5SR8wB77f3satDaIKA9x2tqVtjEKu3BsTqNFRw6Oc5phvtlljMkSccu/5osEpIRf1KdsDaG/BLUIQnkVZB8pSQQsFVHZNU/dPvFYH85CcEmCvSQfaE9Rm0oaIouwqo1jcbb5tO03OYUUj3RJ0Uo2zYlNTEgkiv
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|LV2PR12MB5917:EE_
+X-MS-Office365-Filtering-Correlation-Id: ab1f0b71-ddfe-4c47-0553-08df521cef9a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|11063799006|5023799004|18002099003|22082099003|56012099006|261026121527099003|261102123227099003|10067099003|261021121427099003|261028144727099003|261026140227099003|261021135927099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	PyVb/Y9N9I/oZFyZsDlYJOJC9tw3o80822f1DqNFhSFmoaa9LI5/IvdH9gCGHJu9cLGTCPvwgudGd8uP+M1QMACEY7CfQZt1ASLJAYRsKWt2JC6RpR+9e05dpTofU0gRjZ7b/iXsg2QLSL8P3PE6QMHtkL8SsRRB9GE8EE7oBek6/7JRiB4R7fbu7kM9MbyFJAP1yWDz57YPu9kO6TKNrT4ZRh0o8j+9Ww5ER1VZJ/AJL5AngsH+on6gLEYAlITSQni95nnP4yQvozD5EykgRKNZBc5hnTh2pJb2uJ2TEVyDAXrOCruIEYLrK5ZvKLa2R+UVr6DynUeOVEpVBfagAlh2TLm254VVag4SVgVsjtWhJZbRUTQbK1fUZMu/w6nOwhjRz3vk0DSMzMgGC5DmlpEnvq1EewpklPH3yj/abaqtb+IYNyhYHkuEioKds/RezjcqKIHu3h8kVovokxXjU81J90zRNmowq9Ulkxt0cPWvuag1UrpPmd4fS7SpsVASLZUi0gc0BwZ5MxH4nxxSWAq1h7/ehhZPyawLYY8Rq5x5JYwCE4I9rauRM+vcMq+0t8GjLR+cW132tFezVFoHBnbTjbZeg2D6uEinJK5wCKNJNU7m63CHRTOceRuez0hZa9jVD4ByWrlgaksYPT5WmkZK/swBy6Vd4mmVfp/X01M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(5023799004)(18002099003)(22082099003)(56012099006)(261026121527099003)(261102123227099003)(10067099003)(261021121427099003)(261028144727099003)(261026140227099003)(261021135927099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?2utp+9PtH9qTriyhjuvmOA+Npnp8O4hq3+CawKotm34NKOblv6y1racK+Q1l?=
+ =?us-ascii?Q?ZYLdewt8F6upUeGox6Zl9++c0/rAhYzgpHIbFODpN16/saB4NTvJ8K2uquQD?=
+ =?us-ascii?Q?7DGWaa6Epe5XpvIg39zSRBToMuEpzTPpcIcV/IMWrpsDdJqXZBZP0QKcTxw1?=
+ =?us-ascii?Q?zSJul/+80VIA+YFkMlMTev/eyqVIjZC+KmrvnFlK8wByPQTibhKz3GZHYMvz?=
+ =?us-ascii?Q?5jcfKeThEQ26+L/7xQAemN70IBrVB0ZMGTDWrKdT3fbWJt7O/nD0AgXNCwlW?=
+ =?us-ascii?Q?Fc0B5ZD1C3GpCiYSTSuIGoypQvSpwLgjlsN2rETW9OB5CyY/gkQo3nAr0Cj2?=
+ =?us-ascii?Q?aKl0Ad2zDC09ETU+7nJPh6O83gKHrLJPFczk00K6La1ZeD0x49HwhhpKxeRO?=
+ =?us-ascii?Q?gvxk9YdFMnjd5zubORxysiP2OKxFoxo/8zX5P5bS0R+JqEyhRwHoIPaaFy3r?=
+ =?us-ascii?Q?iF5no850W/lkIvD6a0jUpAZdTuyEh6wgosPz0bQfkcMr9bMvepObcNNntj1i?=
+ =?us-ascii?Q?iql4uxBv3ppRq2y012/IDcfyEtmehzZi+KUPRz2Cd3TIINHFeZmujzQQGNWn?=
+ =?us-ascii?Q?WpVRHvAFqJqnYLUqK2MEmf89eCM2nK43tyPUoah1iTgSqLpjAV7J5A6kq0lz?=
+ =?us-ascii?Q?RR3Qp4Zw5n4E406LaQa3JOGLUT4UZ3ElxwB0tvwOYT7TqlmBfMCEJphfUC94?=
+ =?us-ascii?Q?NTbCQM/wv+QjH41pGswRzPeSrukuFCENQ+icsgxdshqGpIIhB9/F8Kvsu7gJ?=
+ =?us-ascii?Q?joKAOnUCxtEhybc7s4ZLO2XJjss8XDUc8mycf3XuSoEcWy4eOUKDdfZ8hxpX?=
+ =?us-ascii?Q?3D/Ia3eOGP6xGKdGiFLxNmkX1orvbSVR1xLtLdzb1hdSuojgFvL0P1voZIw/?=
+ =?us-ascii?Q?wKfuWSC4Ia9bqWZ1s7sGkjeqnlp+iTXx6T5NLfXOYhdckvh4TvhmxCyPais/?=
+ =?us-ascii?Q?InDSH2kFal2teIUyHe38fnajVzfSOJcW8P01GWI3QY/BocJPy4ge45CHNzv5?=
+ =?us-ascii?Q?z7cD228U1KS+9z0uXycd6AVmX9sjOCbpvs5ymbv3Q3GevNBDNta2umT8vun+?=
+ =?us-ascii?Q?dyuD48cbGAjOi9KLHFaHdW48pKHD2h4qShwnw5iV2n2xl1g+Y7O9nRdmCFhu?=
+ =?us-ascii?Q?htRotPH7lQOIr4O+uWCrKN2N9W8UX8t/xey5dRZQ+g+MhRNbebUqtH18MK2m?=
+ =?us-ascii?Q?5LSN1gsmi4dVE1X0AEuIMk2r47VNBrhXRuZX6KZ1pYsSr4ZDYNn1Hv69G0Qp?=
+ =?us-ascii?Q?rT5RNkMDlS0J9B0c1XFgkqLkVKI1IwojRB0ATu0qc8b2n8Vec9KA6EWfJP+U?=
+ =?us-ascii?Q?h3dFBLCm+J5ylxkcbeT9e2RyxLKKxQX4vzul1oAIDYUcJtDfbkLrxfyJydYH?=
+ =?us-ascii?Q?qx+e0n7F2n/ALEQe3t68LNUwKCrC13UqW0CrLDdpRUqqqXLLijVMSL1SqOIt?=
+ =?us-ascii?Q?R10pFbNoG4JJmngrd/L08D9cKkxV9vJ+ySuGx7wKqjysJL3sKU1AGgKDSxkX?=
+ =?us-ascii?Q?r9bWti4lBszEbIKHlKJ8PC2iDSR86lCm6jIjihRxMlYFAHnLqUPjAlgv1djC?=
+ =?us-ascii?Q?daZsez2W/urmYAEKDq+b5B2cpIudidI2t0NBT9x24fdfsUIr38iZLDjzv+IY?=
+ =?us-ascii?Q?8J0sd6EGwrfYHN91t5HQwu+mD+GueU81YiEd77tAEPscOQSH9JPh+0cS9s8R?=
+ =?us-ascii?Q?g+RH7r/+CfFfjkkyfHYZx9NhnGybrZq4c7tC2bEoBHymJTywdKyeKlPAsaId?=
+ =?us-ascii?Q?me9XCvAa4g=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab1f0b71-ddfe-4c47-0553-08df521cef9a
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:40:34.5964
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7X96HDmw920lWDkVnggziQqnL001qEmZhD/9XJ1ei/WF/GTuvLJkunNV4PnY2r6zqGTN5FdeKij50eNcs7u/Ag==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5917
 
-On Fri,  4 Dec 2026 14:07:43 +0900
-Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
+Hi Steven,
 
-> Named histogram matching checks only the outer hist_field properties.
-> Different expressions with compatible wrapper fields can therefore share
-> the first trigger expression tree, which can read beyond records of the
-> second event.
+On Fri, Dec 04, 2026 at 09:35:07AM -0500, Steven Rostedt wrote:
+> From: Steven Rostedt (LLM) <rostedt@goodmis.org>
 > 
-> Compare the complete operand trees before sharing named histogram data.
+> While working on my scheduler governors using Claude, it discovered a bug
+> with the sched_ext reweight_task_scx() function. It wrote up the change
+> log and created a patch. The change log is below which is mostly from
+> Claude, but I did tweak it a little.
 > 
-> Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v3:
-> - Ignore the presentation-only field name when comparing constant fields,
->   as identified by the Sashiko review. A folded constant is printed as a
->   literal and reparsed without a name.
-> - Rebase onto trace/for-next.
+> set_load_weight() hands a changed weight to the class's ->reweight_task
+> and only writes p->se.load itself when the class has no such hook:
 > 
-> v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
-> v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+> 	if (update_load && p->sched_class->reweight_task)
+> 		p->sched_class->reweight_task(task_rq(p), p, &lw);
+> 	else
+> 		p->se.load = lw;
 > 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> A reproducer is available on request.
+> reweight_task_fair() updates se.load as part of reweighting, but
+> reweight_task_scx() only updates p->scx.weight. So a task whose nice
+> value changes while it is in the ext class keeps the fair load weight it
+> had before, and nothing refreshes it when the task goes back to fair:
+> neither switched_from_scx() nor scx_disable_task() does, and fair never
+> recomputes a task's weight when it switches in. Forks copy the stale
+> se.load too.
 
-Yes please.
+We already discussed this with Zicheng and Peter [1]. The approach we
+settled on was to rebuild the load weight in switching_to_fair(), so
+fair prepares its own state before enqueue, rather than having sched_ext
+maintain fair's inactive state.
 
-> 
->  kernel/trace/trace_events_hist.c | 66 +++++++++++++++++++++++---------
->  1 file changed, 48 insertions(+), 18 deletions(-)
-> 
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-> index d4702ad4e003..67cdf64f06c2 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
-> @@ -6474,6 +6474,52 @@ static bool compatible_field(struct ftrace_event_field *field,
->  	return true;
->  }
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
+> @@ -5019,6 +5019,15 @@ static void reweight_task_scx(struct rq *rq, struct task_struct *p,
 >  
-> +static bool compatible_optional_string(const char *str, const char *test_str)
-> +{
-> +	if (!str || !test_str)
-> +		return str == test_str;
-> +
-> +	return strcmp(str, test_str) == 0;
-> +}
-> +
-> +static bool compatible_hist_field(struct hist_field *field,
-> +				  struct hist_field *test_field)
-
-Kernel stack size is a fixed limit and recursive functions must have a
-limiting field to make sure it can never exceed the expect call depth.
-
-Add a level field:
-
-static bool compatible_hist_field(struct hist_field *field,
-				  struct hist_field *test_field, int level)
-
-> +{
-> +	unsigned int i;
-
-How deep do you expect this to go? 2?
-
-	if (level > 2)
-		return false;
-
-
-> +
-> +	if (field->flags != test_field->flags ||
-> +	    field->fn_num != test_field->fn_num ||
-> +	    !compatible_field(field->field, test_field->field) ||
-> +	    field->offset != test_field->offset ||
-> +	    field->size != test_field->size ||
-> +	    field->is_signed != test_field->is_signed ||
-> +	    field->buckets != test_field->buckets ||
-> +	    field->operator != test_field->operator ||
-> +	    field->constant != test_field->constant ||
-> +	    !compatible_optional_string(field->type, test_field->type) ||
-> +	    (!(field->flags & HIST_FIELD_FL_CONST) &&
-> +	     !compatible_optional_string(field->name, test_field->name)) ||
-> +	    !compatible_optional_string(field->var.name,
-> +					test_field->var.name) ||
-> +	    !compatible_optional_string(field->system, test_field->system) ||
-> +	    !compatible_optional_string(field->event_name,
-> +					test_field->event_name))
-> +		return false;
-> +
-> +	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-> +		if (!field->operands[i] || !test_field->operands[i]) {
-> +			if (field->operands[i] != test_field->operands[i])
-> +				return false;
-> +			continue;
-> +		}
-> +		if (!compatible_hist_field(field->operands[i],
-> +					   test_field->operands[i]))
-
-		if (!compatible_hist_field(field->operands[i],
-					   test_field->operands[i], level + 1))
-
-
-> +			return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
->  static bool hist_trigger_match(struct event_trigger_data *data,
->  			       struct event_trigger_data *data_test,
->  			       struct event_trigger_data *named_data,
-> @@ -6481,7 +6527,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
->  {
->  	struct tracing_map_sort_key *sort_key, *sort_key_test;
->  	struct hist_trigger_data *hist_data, *hist_data_test;
-> -	struct hist_field *key_field, *key_field_test;
->  	unsigned int i;
+>  	lockdep_assert_rq_held(task_rq(p));
 >  
->  	if (named_data && (named_data != data_test) &&
-> @@ -6506,23 +6551,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
->  	}
->  
->  	for_each_hist_field(i, hist_data) {
-> -		key_field = hist_data->fields[i];
-> -		key_field_test = hist_data_test->fields[i];
-> -
-> -		if (key_field->flags != key_field_test->flags)
-> -			return false;
-> -		if (!compatible_field(key_field->field, key_field_test->field))
-> -			return false;
-> -		if (key_field->offset != key_field_test->offset)
-> -			return false;
-> -		if (key_field->size != key_field_test->size)
-> -			return false;
-> -		if (key_field->is_signed != key_field_test->is_signed)
-> -			return false;
-> -		if (!!key_field->var.name != !!key_field_test->var.name)
-> -			return false;
-> -		if (key_field->var.name &&
-> -		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-> +		if (!compatible_hist_field(hist_data->fields[i],
-> +					   hist_data_test->fields[i]))
+> +	/*
+> +	 * set_load_weight() leaves se.load to the class when it has
+> +	 * ->reweight_task. Keep it current: it is the weight the task takes
+> +	 * back to the fair class. This must come before the early returns
+> +	 * below, as a task switching from SCX to fair through
+> +	 * sched_setscheduler() is reweighted here after scx_disable_task().
+> +	 */
+> +	p->se.load = *lw;
+> +
 
-		if (!compatible_hist_field(hist_data->fields[i],
-					   hist_data_test->fields[i], 0))
+There is also the associated PELT state to consider here,
+se->avg.load_avg depends on the load weight, so updating se.load alone
+can leave them inconsistent when the task returns to fair.
 
--- Steve
+Zicheng's v4 series [2] addressed both pieces: rebuilding the weight
+in switching_to_fair() and recalculating load_avg before attaching the
+entity back to fair.
 
->  			return false;
->  	}
->  
+Peter, Zicheng, do you remember why that series did not land upstream?
+Was there any open issue to address, or did the series simply fall
+through the cracks?
 
+Could we revisit that approach before adding the fair-state update
+to reweight_task_scx()?
+
+[1] https://lore.kernel.org/r/20260527112624.GT3126523@noisy.programming.kicks-ass.net
+[2] https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com
+[3] https://lore.kernel.org/r/ajvGJ4Uui745fbBA@gpd4
+
+Thanks,
+-Andrea
