@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354004;
-	b=sPMZNOg8EYa7nGQSmhIAiAoAeGBCIuXdwWkpH5l96WrpTIR6g85Zp7qWCw/3dUI6qgNh
-	 fkaLDuBoqKM3EziahixSSogjnTWTkT7HZpXM1Bzjf61WQL8YLIe5zB30BvYCN1NYfmz3Q
-	 SEuQGTHE8imSgoe+pMY0miTPRiemqUSiXhz7jQkQbT+xWuq2OjuN3JFLoQJwzd7i0MdG8
-	 9kYZ+qy+aTtbQZEuKbb8anEJ4ETeBCWSm7EmnzlldWL+qHAyHY1HbIhybuHhkzKHXBn9P
-	 NzDXxPsdr3uUjlO500TJmME/XGptCDhaLIpdCf2UEF4cbtWYcNlUIqTTgoHgAZUcJwg==
+	t=1796354001;
+	b=hdB5JBeT/7akZngytyzmPxmk73EbzUJO/qWDH5SOn7RHvY2zCraF3fKDFueD97p6cRPu
+	 LtxzDW+teTIsHG2aLDNv80KzNTUxCShIJiIDm9eT9eQYDlEU+aRCIL5V8xbme58eVSkGN
+	 JtBVZ0nlq+U/68O15lACpWn9OwK6slKXP56P3UkKfeoIOZy0H+23I4RT1rFAB9LpcwIsw
+	 RJiqAyGiXYKgRPWGCctDeyeSDUQO706LMu+Ng8VK3uVWoGiuEXaprjSxCiOFxu27ec5Bu
+	 viom0eKVU6Kgh3AXoWeWWfYv91ajsRE26ZxjZrcam3hbrP9ruvf5ms+qV/jdbTYK1Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354001;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZsR9Rhy+Fnl4tof8hyWWNSbJly9MpbZEwF4kFGAHca8=;
-	b=vZqkCJ9PqflF/1NFLl5YOWyONa7JU0sZNXT2j2e9zzRbgpGKosKLFa4eOqIEce3kn0Q5
-	 GazLYb69jdiPhEAwR3JN7htCHqShTi+Qxh4ZfsfLBh/TonJjOBmpakxXJx6BbUWF9dRmP
-	 /h/raPc7YwsOPVpxLb8Lxb1YXVw4SabiIMnPjA29Y6XWZG/RWsQUpe9cBPO1MV2imghLM
-	 EhQZnW12WL6MTH6c5m7OUruZk+AFZdAwt9a2edLH935vErcmoAq7l+DBjsK7QRWR6eF4q
-	 IjSZ/GN9K24Lf+QEX20TU6AFOWfeTsIs7ttC8p43R2vXYeCsaE2Jw/eWcaN6jJJYpqw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=97LY6S9Ky8lmPIzSIuRdJUZW5O58a0h5dPkW68AUrhs=;
+	b=ujVJY5d1rYrz8qgb6wP7rQarH7xg4P88X9ihiHCr9Mt91Lf9AHplzivwDSZi0qRdYu0P
+	 WZfji1wujEO9MQvFeH2z6t/Lkt++NvnFen6tqKr7jCY7dNAikw3msXhr6b+Aob1Unkanm
+	 zX7MDqjyRIIvqN9HaZb9hAILSmDUz4hudaSzfjGPAQlF1NjqgZ9l+z0iTYYy8vc6AkZZ8
+	 jn5qx97pYom8vniup+Y6CHWCp7JdDgp90M2FosgGiWyoGgj6Z13nMpR+yp9VCuzCdSkI/
+	 qsM/D3BBrs3C8uS2w946YVnNN+oNQVRkxjXQkNiXnt+PhWWgvzUdrrW2uAa2z5jXA0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	arc=none smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0307B606A33B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0307B606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D93606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D93606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67da3d03263so491368d50.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:13:22 -0800 (PST)
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67c24619b19so444116d50.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:13:20 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796354002; x=1796958802;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZsR9Rhy+Fnl4tof8hyWWNSbJly9MpbZEwF4kFGAHca8=;
-        b=RxRRRX9r22Hw3LaFtWQUyE3XO201SEuOIJhGlO5jfNQrIh1aFJSjhtVIMsDCCiH1k8
-         FFM/UZemdnzbM3dkhFGSMyRcB12xeqSuRRu7O45oUaQRN8CHVhjW6EyCKGQA++RWwiqQ
-         TjFMsjvkV1BJuYAgMEcC62Bk1vrhhr1QpVo6+4rwt9hwTxD9klp63hF8rgfPdW9RQg1P
-         BUCBJcFyC8c9caD/gH0QZfkDsa+UA3DpDXEBnBPkEmf10XY4Qog54OspdqNr/b7ToQXF
-         SiVDCdnLNpbkdNXdVfB78PFxYg+WnrGj9znbsMb4nm05SV1UcQYs36cC+JjQAMLDQ4fu
-         1S/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGaEdJjsccmJQYs9/6xt58Ol32Hs2GCKe2+YxxfQMS1XTqpqYXfmYKnhC1jylGXnI3JjDllcs+4wkCsyoo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Qz19IAC5hPH6MKizIT+huABpSuwA4VlOEZxPnxUa0y896yZaQ
-	WQoofITzsFsUKxLX+QRmuPIV18xlk8zZHgnJKxk/CYNoVPTXdOqVwv1cTXrN009MYwo=
-X-Gm-Gg: AZFdTZdE+UggjyNVCEia/Q6kniqHKvQPW6aCTop6Sgb8QkWJJm7Abgc1zL3vtDAmC+f
-	MUpkG8tt1sWPXfpsohwseRA5KSkrgVbPdH87eBVADMo5UFBsIbuw8w3pnkJmUBEkp8gS0aZ7SxL
-	gQb6zYsCSd75IfdGTw2iberhjN9VnrMIVvCnh2mkPzrm5zjVPbQDDIGcRWlkfgE0L8wInV/9EIt
-	ZgPHeBo/gQq6gm1IdEWMkDkWfmhTKZRYzdQkUdOv1PD9jLYTOJGc9yNGDIu/yE6Xp3naXgc1Bhb
-	fijS39qFhTVYubKvZXMfoyXgHt3e33QGVjUzoV+wGGr3JqYX+9bwov5KYvtM9I9v5LgsQ+Udu+j
-	SOFWBgKrcLOrou51RNJPpV9rgxSKddRm+UzGdOWkzweIZdN4WTIVMiNCMIJ0zu1DRev0aZ6jT9J
-	02qFIR++88FC+h/r6TbSWFQxxJISrF52wQWllSGgRZulOjuKFWVHZUv2AoZb/SsuYit9yBCE2PZ
-	EvvbVCVgZ+aElLqbkQDG5X+hFFrCrWal128ThrSJTpgQx6jOHRnKrRW7soMMiaZAbBnJXKic6K/
-	KIElNMo1HTac4HnEWa4Zmo9boM5JA5jZw7jX+1RyerqlbRev8BgLOUtoomYkLE+rvpQhhA1tgLV
-	epaK9OIayO6r5JPUYgUnZnlBKuCeN5TI75qowndVjUy/07O2UGv7IMWZRbeRl6nQ/Qq65LmgGgP
-	QwcA45YNux0MKCu5phJXErJEw=
-X-Received: by 2002:a05:690e:144c:b0:67d:bf51:7016 with SMTP id 956f58d0204a3-67f6ec5e2e2mr412007d50.45.1796354001989;
-        Thu, 03 Dec 2026 19:13:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796354000; x=1796958800;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=97LY6S9Ky8lmPIzSIuRdJUZW5O58a0h5dPkW68AUrhs=;
+        b=x5O7f3sFGbhOvfMiyn8lbm2LmtgI6QB/Cj/kHDl2iwUBc9Ga/DVaGVRWLSWdH8fAOd
+         TmXdmu/wpGsx3wmwfSbjrdXsrvV4csJKNsDBcOUTjx+x3tAXUki6sK595BpWvN8YGsuG
+         s8MPxdqUOZTu4jnq6D9uv5eEuNgxPoa4OToiFS9Yz33xVda6IMLscVrecYkx/xFsfAbA
+         fa6Fu6tdSfRyYC/E4ymGMb3wqVLkPXi6DVnHSyeS4oAT05BwLprWJN3tT5gBOuizgNnm
+         8MiYz7iQymqysZJPLNdkS5aBoPUPiqfedFueKMCFbUfJp1YohR4XGMK81y5PYw6m8fw/
+         1PuA==
+X-Forwarded-Encrypted: i=1; AL+hErGNWxVTdA61oqAuz6449/PiF5QE8GEvKYZk/RPtT9ify2wtC4780UaZR6A+Fkx4HBvCpYmhCMXnrZlmjts=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/J+ekBMnJajeXkaqC828tVvoku+2aUWlmhifORzdz5bIMnz3Pq
+	SwoEJP/iaBylMmPEOp9whb0CL3hNhlUkQQpDLTvZXSETxwyXZqXOjmo0OW0hUg/b9p0=
+X-Gm-Gg: AZFdTZerY+A42th26cG+iPB4aHcJdY2sJfHMzuGcPPUq69sGk0p/cRRUFmdZ4jYydk5
+	loNlwzbYwWXNDYfnvfyjplxgZytzVC2j5wDxLQNKrLJrg7jJtskVDiQnQHLyF40PrevpUeYqCY0
+	QEhfQc1VIb20xTeJA4PQRx7Bj8CjtwA/tWd/97SfGgnE1WT2WGLKvWzM5Gssc9y/vli0La6F4xe
+	gC0V0p3MTSWb6txcrxGwKPK9AYsSLIPxVukipIyHhEYh0ynsdDeezsBuXUmuOYO1eyOpyWUAlmj
+	C0sTrvl/7lc9F0Gtqt6TIGvyEy7IzDGNo201zWf6M8p4XFyRbscQXJBEliF2ipLmyuTImsGjr88
+	bkYwwH4mZaWEsLRYgyrtAqwydr+uKbgS3GtW+v4YEpROY7PbA9EcjtNwEf1RQqTnY+yBOi28Zig
+	LNAa7Z/sZ5XRrOV+W71rIQAhdrBElz6oxLVGyMaCQsqgM8uOVm3mpRRhrZwegS2jNcK8Qle9j+R
+	VfaEk9E2cj+fYkplqld9Cy3hEL5NWdi84ejm4c09lDCarUFimTcAEqy+DhltIomZ8+4FEbbEWe7
+	aElfAtvS1wlgIrA6PF8R0tgsvCHjg4F62wFaSdMfutyZKGPdgC3khYjA/ZPZw8rq6YAL0+2zh58
+	KwV14Kl7IFOMLPxr5K4YOrQst9IANeoKKmneCtHoB/Ezi1wwMauAeEKODODRug9CJ79ci5HMrup
+	8D0+sN8XvK8b6fEGtE1eU360A=
+X-Received: by 2002:a05:690e:118f:b0:67d:a798:40b9 with SMTP id 956f58d0204a3-67f7242ce80mr419794d50.16.1796354000011;
+        Thu, 03 Dec 2026 19:13:20 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm502685d50.14.2026.12.03.19.13.21
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm502685d50.14.2026.12.03.19.13.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:13:21 -0800 (PST)
+        Thu, 03 Dec 2026 19:13:19 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Date: Thu, 03 Dec 2026 22:13:17 -0500
-Subject: [PATCH v4 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+Subject: [PATCH v4 0/2] ASoC: ti: omap-mcbsp: TDM slots for generic cards
+Date: Thu, 03 Dec 2026 22:13:15 -0500
+Message-Id: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,9 +80,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-omap-mcbsp-tdm-slot-v4-2-08985f4284f9@telaak.dev>
-References: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
-In-Reply-To: <20261203-omap-mcbsp-tdm-slot-v4-0-08985f4284f9@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NTQ6CMBCG4auYrq2hU1rElfcwLqYwaFV+QmujI
+ dzdgjHRyPJLZp53YI56S47tVgPrKVhn2yaOdL1ixRmbE3Fbxs0gAS2EULytseN1YVzHfVlzd2s
+ 9z4i0kOkWQBsWP7ueKvuY1cPxvd3dXKjwEzVdnK3zbf+cs0FMd5+CXiwEwROui7zKEFOFkO893
+ RCvm5ICmxIBvhCQywhERJJEJBAqV/CHyC9EJsuIjEgFaNJMQWUS+YOM4/gCqjct+VMBAAA=
+X-Change-ID: 20261115-omap-mcbsp-tdm-slot-7ee61348226b
 To: Jarkko Nikula <jarkko.nikula@bitmer.com>, Sen Wang <sen@ti.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
@@ -90,526 +92,75 @@ Cc: linux-sound@vger.kernel.org, linux-omap@vger.kernel.org,
  linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
 
-As bit clock and frame provider, McBSP sizes the frame from the SRG
-input, the set_clkdiv() divider and the rate. Only a machine driver can
-call set_clkdiv(), so with simple-audio-card or audio-graph-card the
-divider stays 1 and the bit clock runs at the full SRG input: 96 MHz on
-OMAP3, a 2000-bit frame at 48 kHz.
+With simple-audio-card or audio-graph-card, McBSP as clock provider runs
+its bit clock at the full SRG input, since only a machine driver can set
+its divider. Patch 2 adds set_tdm_slot() so these cards can ask for a
+frame of slots x slot_width bit clocks; patch 1 lets the divider use all
+8 bits of CLKGDV.
 
-Implement set_tdm_slot() so these cards can ask for a frame of slots x
-slot_width bit clocks with dai-tdm-slot-num and dai-tdm-slot-width.
-hw_params() then picks the divider for the rate. McBSP sends a frame's
-words back to back, so a sample must fill its slot and the channels fill
-the active slots, which must be the low ones. Both directions share the
-frame, so non-empty TX and RX masks need the same number of slots, and
-I2S or left-justified need two slots. Slots McBSP can't do are refused
-when they are set, and a slot count I2S can't use at open. As clock
-consumer, the slots are checked but have no effect.
+The ADV7513 in the test takes S32_LE only with a companion adv7511
+patch:
+https://lore.kernel.org/r/20261116-adv7511-s32-v1-1-40ae8228db42@telaak.dev
 
-startup() pins the channels and sample width to the slots. If the sysclk
-was set outside a stream, as simple-audio-card does at init, it also
-limits the rates to those the sysclk divides to within 0.1%, the IEC
-60958 level II clock tolerance. hw_params() checks the stream against
-the slots and the sysclk, including one a card sets in hw_params(). With
-the SRG on the internal fclk, the sysclk must be that clock's rate:
-McBSP has no MCLK output, so simple-card's mclk-fs, which passes rate x
-fs, is refused instead of giving a wrong bit clock. This is checked in
-hw_params(), not in set_dai_sysclk(): simple-audio-card sets the sysclk
-before the format and the slots.
-
-Both directions share the sample rate generator: once a stream is
-configured, until its hw_free(), the other direction must use the same
-rate and the sysclk can't change, not even for that stream's next
-hw_params(). Otherwise a stream on its own reprograms McBSP on each
-hw_params(). The slots can't change while McBSP is configured. This
-applies only when McBSP provides both clocks from the SRG, which is why
-the core's symmetric_rate isn't used: as clock consumer, the directions
-can run at different rates. Without slots nothing changes.
-
-Tested on an OMAP3630 board whose McBSP4 drives the I2S input of an
-ADV7513 with no MCLK, with 2 x 32-bit slots and adv7511 taking S32_LE: a
-left-only and a right-only 44.1 kHz tone each play on their own side (96
-MHz / 34 gives 44117.6 Hz). 48 kHz (0.8% off), S16_LE and mono are
-refused, and plughw converts them. With simple-audio-card,mclk-fs set to
-256, hw_params() refuses the 11.2896 and 12.288 MHz sysclks.
-
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
- sound/soc/ti/omap-mcbsp-priv.h |  12 ++
+Changes in v4:
+- 2/2: the SRG source comes from the clk_id set_dai_sysclk() stored,
+  not the register cache (Jarkko). Only OMAP_MCBSP_SYSCLK_CLKS_FCLK is
+  checked against the fclk rate, which set_dai_sysclk() already refuses
+  on OMAP1, and slots are off with a reference clock on CLKX or CLKR.
+- Tested again on the same board, including mclk-fs being refused.
+- Link to v3: https://patch.msgid.link/20261130-omap-mcbsp-tdm-slot-v3-0-f2ab4752fb03@telaak.dev
+
+Changes in v3:
+- Rebased onto asoc for-next 8cb402ec2c74.
+- 2/2: dropped slot_sysclk: with slots, set_dai_sysclk() refuses a new
+  frequency while a stream is configured, until its hw_free() (Jarkko).
+  Only with slots: McBSP stays configured until the last close, and
+  omap3pandora sets 256 x rate in each hw_params(), so a rate change on
+  one open would fail.
+- 2/2: dropped sysclk_fclk: the SRG source comes from the register
+  cache, and from CLKS the sysclk must be the fclk rate (Jarkko). The
+  check is in hw_params(), not set_dai_sysclk(): simple-audio-card sets
+  the sysclk at init, before the format and the slots.
+- 2/2: slots apply only when McBSP drives both bit clock pins from the
+  SRG, and the fclk check is skipped on OMAP1, where CLKS is the pin.
+- 2/2: the DAI's remove() clears the slots, so they don't outlive the
+  card that set them.
+- Tested again on the same board, including mclk-fs being refused.
+- Link to v2: https://patch.msgid.link/20261123-omap-mcbsp-tdm-slot-v2-0-3e3aae215952@telaak.dev
+
+Changes in v2:
+- 2/2: hw_params() checks the stream against the slots and the sysclk
+  (Mark).
+- 2/2: rates are limited at open only for a sysclk set outside a stream,
+  as simple-audio-card does at init; a sysclk a card sets in hw_params()
+  is checked there (Mark).
+- 2/2: both directions share the SRG, so the second is held to the
+  first's rate and sysclk until the first's hw_free().
+- 2/2: channels are pinned to the active slots, non-empty TX and RX masks
+  need the same weight, and unsupported slots are reported.
+- 2/2: a sysclk from the internal fclk must be that clock's rate, so
+  simple-card's mclk-fs (rate x fs) is refused instead of misprogrammed.
+- 2/2: dropped Jarkko's Acked-by since the patch changed.
+- 1/2: commit message wording only; keeps Jarkko's Acked-by.
+- Not supported: dai-tdm-slot-width-map switching.
+- Not tested on hardware: full duplex and a sysclk set in hw_params();
+  the test board has playback only.
+- Link to v1: https://patch.msgid.link/20261116-omap-mcbsp-tdm-slot-v1-0-6c9f7aa45a29@telaak.dev
+
+---
+Joseph Telaak (2):
+      ASoC: ti: omap-mcbsp: Use all 8 bits of CLKGDV
+      ASoC: ti: omap-mcbsp: Implement set_tdm_slot
+
+ sound/soc/ti/omap-mcbsp-priv.h |  14 +-
  sound/soc/ti/omap-mcbsp.c      | 351 ++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 359 insertions(+), 4 deletions(-)
+ 2 files changed, 360 insertions(+), 5 deletions(-)
+---
+base-commit: 92c8b08bb15f44e23aa616700a380293a3eb0c35
+change-id: 20261115-omap-mcbsp-tdm-slot-7ee61348226b
 
-diff --git a/sound/soc/ti/omap-mcbsp-priv.h b/sound/soc/ti/omap-mcbsp-priv.h
-index 324c5d7d431d..9c49acfc8507 100644
---- a/sound/soc/ti/omap-mcbsp-priv.h
-+++ b/sound/soc/ti/omap-mcbsp-priv.h
-@@ -275,6 +275,18 @@ struct omap_mcbsp {
- 	unsigned int latency[2];
- 	int clk_div;
- 	int wlen;
-+	unsigned int slots;
-+	unsigned int slot_width;
-+	unsigned int tx_slots;
-+	unsigned int rx_slots;
-+	/* Rate the slots were configured for */
-+	unsigned int slot_rate;
-+	/* Directions configured with slots, BIT(stream) */
-+	unsigned int slot_streams;
-+	/* in_freq was set outside a stream */
-+	bool sysclk_static;
-+	/* clk_id of the last successful set_dai_sysclk() */
-+	int sysclk_id;
- 
- 	struct pm_qos_request pm_qos_req;
- };
-diff --git a/sound/soc/ti/omap-mcbsp.c b/sound/soc/ti/omap-mcbsp.c
-index 6e0c7d7359f4..0f3925622106 100644
---- a/sound/soc/ti/omap-mcbsp.c
-+++ b/sound/soc/ti/omap-mcbsp.c
-@@ -759,12 +759,242 @@ static int omap_mcbsp_hwrule_min_buffersize(struct snd_pcm_hw_params *params,
- 	return snd_interval_refine(buffer_size, &frames);
- }
- 
-+static const unsigned int omap_mcbsp_slot_rates[] = {
-+	8000, 11025, 16000, 22050, 32000, 44100, 48000, 64000, 88200, 96000,
-+};
-+
-+/*
-+ * The SRG divider that runs a frame of slots x slot_width bit clocks at
-+ * @rate, or 0 if none gets within 0.1% (IEC 60958 level II).
-+ */
-+static unsigned int omap_mcbsp_slot_div(struct omap_mcbsp *mcbsp,
-+					unsigned int rate)
-+{
-+	unsigned int bclk = rate * mcbsp->slots * mcbsp->slot_width;
-+	unsigned int div;
-+
-+	if (!bclk || !mcbsp->in_freq)
-+		return 0;
-+
-+	div = DIV_ROUND_CLOSEST(mcbsp->in_freq, bclk);
-+	if (!div || div > 256)
-+		return 0;
-+	if (abs_diff(mcbsp->in_freq / div, bclk) > bclk / 1000)
-+		return 0;
-+
-+	return div;
-+}
-+
-+static unsigned int omap_mcbsp_slot_rate_list(struct omap_mcbsp *mcbsp,
-+					      unsigned int *list)
-+{
-+	unsigned int i, n = 0;
-+
-+	for (i = 0; i < ARRAY_SIZE(omap_mcbsp_slot_rates); i++)
-+		if (omap_mcbsp_slot_div(mcbsp, omap_mcbsp_slot_rates[i]))
-+			list[n++] = omap_mcbsp_slot_rates[i];
-+
-+	return n;
-+}
-+
-+/*
-+ * The sysclk the SRG divides, or 0 if it isn't usable. From the internal
-+ * fclk it must be that clock's rate: McBSP has no MCLK output, and
-+ * simple-card's mclk-fs passes rate x fs. Other SRG inputs are taken as set.
-+ */
-+static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
-+{
-+	unsigned long fclk = clk_get_rate(mcbsp->fclk);
-+
-+	if (mcbsp->sysclk_id == OMAP_MCBSP_SYSCLK_CLKS_FCLK && fclk &&
-+	    mcbsp->in_freq != fclk)
-+		return 0;
-+
-+	return mcbsp->in_freq;
-+}
-+
-+/*
-+ * Slots only apply when McBSP provides the bit clock and the frame from the
-+ * SRG. With a reference clock in on CLKX or CLKR, that pin clocks its
-+ * direction instead.
-+ */
-+static bool omap_mcbsp_slots_on(struct omap_mcbsp *mcbsp)
-+{
-+	return mcbsp->slot_width &&
-+	       (mcbsp->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) ==
-+	       SND_SOC_DAIFMT_BP_FP &&
-+	       mcbsp->sysclk_id != OMAP_MCBSP_SYSCLK_CLKX_EXT &&
-+	       mcbsp->sysclk_id != OMAP_MCBSP_SYSCLK_CLKR_EXT;
-+}
-+
-+/* Whether the other direction has a stream configured with slots */
-+static bool omap_mcbsp_slot_other(struct omap_mcbsp *mcbsp, int stream)
-+{
-+	return mcbsp->slot_streams & ~BIT(stream);
-+}
-+
-+static int omap_mcbsp_slot_rate_refine(struct snd_pcm_hw_params *params,
-+				       struct omap_mcbsp *mcbsp, int stream)
-+{
-+	struct snd_interval *rate = hw_param_interval(params,
-+						      SNDRV_PCM_HW_PARAM_RATE);
-+	unsigned int list[ARRAY_SIZE(omap_mcbsp_slot_rates)];
-+	unsigned int n;
-+
-+	/* Slots cleared since open: no rates to compute */
-+	if (!omap_mcbsp_slots_on(mcbsp))
-+		return 0;
-+	/* Both directions share the sample rate generator */
-+	if (omap_mcbsp_slot_other(mcbsp, stream))
-+		return snd_interval_list(rate, 1, &mcbsp->slot_rate, 0);
-+	/* A sysclk a card sets in hw_params() is checked there */
-+	if (!mcbsp->sysclk_static || !omap_mcbsp_slot_sysclk(mcbsp))
-+		return 0;
-+
-+	n = omap_mcbsp_slot_rate_list(mcbsp, list);
-+	return snd_interval_list(rate, n, list, 0);
-+}
-+
-+static int omap_mcbsp_hwrule_tx_rate(struct snd_pcm_hw_params *params,
-+				     struct snd_pcm_hw_rule *rule)
-+{
-+	return omap_mcbsp_slot_rate_refine(params, rule->private,
-+					   SNDRV_PCM_STREAM_PLAYBACK);
-+}
-+
-+static int omap_mcbsp_hwrule_rx_rate(struct snd_pcm_hw_params *params,
-+				     struct snd_pcm_hw_rule *rule)
-+{
-+	return omap_mcbsp_slot_rate_refine(params, rule->private,
-+					   SNDRV_PCM_STREAM_CAPTURE);
-+}
-+
-+static unsigned int omap_mcbsp_slots_active(struct omap_mcbsp *mcbsp,
-+					    int stream)
-+{
-+	if (stream == SNDRV_PCM_STREAM_PLAYBACK)
-+		return mcbsp->tx_slots;
-+	return mcbsp->rx_slots;
-+}
-+
-+/* Checks that don't depend on the stream's params */
-+static int omap_mcbsp_slot_check(struct omap_mcbsp *mcbsp, int stream)
-+{
-+	unsigned int format = mcbsp->fmt & SND_SOC_DAIFMT_FORMAT_MASK;
-+
-+	if ((format == SND_SOC_DAIFMT_I2S || format == SND_SOC_DAIFMT_LEFT_J) &&
-+	    mcbsp->slots != 2) {
-+		dev_err(mcbsp->dev, "I2S/LEFT_J needs 2 slots, not %u\n",
-+			mcbsp->slots);
-+		return -EINVAL;
-+	}
-+	if (!omap_mcbsp_slots_active(mcbsp, stream)) {
-+		dev_dbg(mcbsp->dev, "no %s slots in the TDM mask\n",
-+			stream == SNDRV_PCM_STREAM_PLAYBACK ? "TX" : "RX");
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+/* The params against the slots, the sysclk and the other direction */
-+static int omap_mcbsp_slot_params_check(struct omap_mcbsp *mcbsp, int stream,
-+					struct snd_pcm_hw_params *params)
-+{
-+	unsigned int active = omap_mcbsp_slots_active(mcbsp, stream);
-+	unsigned int rate = params_rate(params);
-+	int ret;
-+
-+	ret = omap_mcbsp_slot_check(mcbsp, stream);
-+	if (ret)
-+		return ret;
-+	if (params_channels(params) != active ||
-+	    params_physical_width(params) != mcbsp->slot_width) {
-+		dev_dbg(mcbsp->dev,
-+			"%u x %u-bit samples do not fill %u x %u-bit slots\n",
-+			params_channels(params), params_physical_width(params),
-+			active, mcbsp->slot_width);
-+		return -EINVAL;
-+	}
-+	if (!mcbsp->in_freq) {
-+		dev_err(mcbsp->dev, "no sysclk set\n");
-+		return -EINVAL;
-+	}
-+	if (!omap_mcbsp_slot_sysclk(mcbsp)) {
-+		dev_err(mcbsp->dev, "sysclk %u Hz is not the %lu Hz fclk\n",
-+			mcbsp->in_freq, clk_get_rate(mcbsp->fclk));
-+		return -EINVAL;
-+	}
-+	if (omap_mcbsp_slot_other(mcbsp, stream) && rate != mcbsp->slot_rate) {
-+		dev_dbg(mcbsp->dev, "%u Hz: other direction at %u Hz\n",
-+			rate, mcbsp->slot_rate);
-+		return -EINVAL;
-+	}
-+	if (!omap_mcbsp_slot_div(mcbsp, rate)) {
-+		dev_dbg(mcbsp->dev, "no divider for %u Hz from sysclk %u Hz\n",
-+			rate, mcbsp->in_freq);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * With TDM slots the frame is slots x slot_width bit clocks. McBSP sends its
-+ * words back to back, so a sample must fill its slot, the channels fill the
-+ * active slots, and I2S/left-justified (one word per phase) need two slots.
-+ */
-+static int omap_mcbsp_slot_constraints(struct snd_pcm_substream *substream,
-+				       struct omap_mcbsp *mcbsp)
-+{
-+	struct snd_pcm_runtime *runtime = substream->runtime;
-+	unsigned int active = omap_mcbsp_slots_active(mcbsp, substream->stream);
-+	unsigned int list[ARRAY_SIZE(omap_mcbsp_slot_rates)];
-+	snd_pcm_hw_rule_func_t rule;
-+	int ret;
-+
-+	ret = omap_mcbsp_slot_check(mcbsp, substream->stream);
-+	if (ret)
-+		return ret;
-+	if (mcbsp->sysclk_static && omap_mcbsp_slot_sysclk(mcbsp) &&
-+	    !mcbsp->slot_streams &&
-+	    !omap_mcbsp_slot_rate_list(mcbsp, list)) {
-+		dev_err(mcbsp->dev, "no rate for %ux%u-bit slots from %u Hz\n",
-+			mcbsp->slots, mcbsp->slot_width, mcbsp->in_freq);
-+		return -EINVAL;
-+	}
-+
-+	ret = snd_pcm_hw_constraint_single(runtime, SNDRV_PCM_HW_PARAM_CHANNELS,
-+					   active);
-+	if (ret < 0)
-+		return ret;
-+	ret = snd_pcm_hw_constraint_single(runtime,
-+					   SNDRV_PCM_HW_PARAM_SAMPLE_BITS,
-+					   mcbsp->slot_width);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* Rates follow the slots, the sysclk and the other direction */
-+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
-+		rule = omap_mcbsp_hwrule_tx_rate;
-+	else
-+		rule = omap_mcbsp_hwrule_rx_rate;
-+	return snd_pcm_hw_rule_add(runtime, 0, SNDRV_PCM_HW_PARAM_RATE, rule,
-+				   mcbsp, SNDRV_PCM_HW_PARAM_RATE, -1);
-+}
-+
- static int omap_mcbsp_dai_startup(struct snd_pcm_substream *substream,
- 				  struct snd_soc_dai *cpu_dai)
- {
- 	struct omap_mcbsp *mcbsp = snd_soc_dai_get_drvdata(cpu_dai);
- 	int err = 0;
- 
-+	if (omap_mcbsp_slots_on(mcbsp)) {
-+		err = omap_mcbsp_slot_constraints(substream, mcbsp);
-+		if (err)
-+			return err;
-+	}
-+
- 	if (!snd_soc_dai_active(cpu_dai))
- 		err = omap_mcbsp_request(mcbsp);
- 
-@@ -914,6 +1144,7 @@ static int omap_mcbsp_dai_hw_params(struct snd_pcm_substream *substream,
- 	int pkt_size = 0;
- 	unsigned int format, div, framesize, master;
- 	unsigned int buffer_size = mcbsp->pdata->buffer_size;
-+	bool slots = omap_mcbsp_slots_on(mcbsp);
- 
- 	dma_data = snd_soc_dai_get_dma_data(cpu_dai, substream);
- 	channels = params_channels(params);
-@@ -928,6 +1159,15 @@ static int omap_mcbsp_dai_hw_params(struct snd_pcm_substream *substream,
- 	default:
- 		return -EINVAL;
- 	}
-+
-+	if (slots) {
-+		int ret = omap_mcbsp_slot_params_check(mcbsp, substream->stream,
-+						       params);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (buffer_size) {
- 		int latency;
- 
-@@ -972,8 +1212,14 @@ static int omap_mcbsp_dai_hw_params(struct snd_pcm_substream *substream,
- 
- 	dma_data->maxburst = pkt_size;
- 
--	if (mcbsp->configured) {
--		/* McBSP already configured by another stream */
-+	/*
-+	 * McBSP already configured by another stream. With slots, that must be
-+	 * the other direction: a stream on its own reprograms for its rate.
-+	 */
-+	if (mcbsp->configured &&
-+	    (!slots || omap_mcbsp_slot_other(mcbsp, substream->stream))) {
-+		if (slots)
-+			mcbsp->slot_streams |= BIT(substream->stream);
- 		return 0;
- 	}
- 
-@@ -1020,7 +1266,14 @@ static int omap_mcbsp_dai_hw_params(struct snd_pcm_substream *substream,
- 	/* In McBSP master modes, FRAME (i.e. sample rate) is generated
- 	 * by _counting_ BCLKs. Calculate frame size in BCLKs */
- 	master = mcbsp->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK;
--	if (master == SND_SOC_DAIFMT_BP_FP) {
-+	if (slots) {
-+		/* Checked against the slots above */
-+		div = omap_mcbsp_slot_div(mcbsp, params_rate(params));
-+		mcbsp->slot_rate = params_rate(params);
-+		regs->srgr1	&= ~CLKGDV(0xff);
-+		regs->srgr1	|= CLKGDV(div - 1);
-+		framesize = mcbsp->slots * mcbsp->slot_width;
-+	} else if (master == SND_SOC_DAIFMT_BP_FP) {
- 		div = mcbsp->clk_div ? mcbsp->clk_div : 1;
- 		framesize = (mcbsp->in_freq / div) / params_rate(params);
- 
-@@ -1051,6 +1304,18 @@ static int omap_mcbsp_dai_hw_params(struct snd_pcm_substream *substream,
- 	omap_mcbsp_config(mcbsp, &mcbsp->cfg_regs);
- 	mcbsp->wlen = wlen;
- 	mcbsp->configured = 1;
-+	if (slots)
-+		mcbsp->slot_streams |= BIT(substream->stream);
-+
-+	return 0;
-+}
-+
-+static int omap_mcbsp_dai_hw_free(struct snd_pcm_substream *substream,
-+				  struct snd_soc_dai *cpu_dai)
-+{
-+	struct omap_mcbsp *mcbsp = snd_soc_dai_get_drvdata(cpu_dai);
-+
-+	mcbsp->slot_streams &= ~BIT(substream->stream);
- 
- 	return 0;
- }
-@@ -1184,6 +1449,67 @@ static int omap_mcbsp_dai_set_clkdiv(struct snd_soc_dai *cpu_dai,
- 	return 0;
- }
- 
-+/*
-+ * With slots set, McBSP as bit clock and frame provider runs a frame of
-+ * slots x slot_width bit clocks and picks the divider per rate instead of
-+ * using set_clkdiv(). It sends a frame's words in order, so only masks of
-+ * the low slots work, and both directions use the same number of them.
-+ */
-+static int omap_mcbsp_dai_set_tdm_slot(struct snd_soc_dai *cpu_dai,
-+				       unsigned int tx_mask,
-+				       unsigned int rx_mask,
-+				       int slots, int slot_width)
-+{
-+	struct omap_mcbsp *mcbsp = snd_soc_dai_get_drvdata(cpu_dai);
-+	unsigned int max_width = mcbsp->pdata->reg_size == 2 ? 16 : 32;
-+	unsigned int tx = 0, rx = 0;
-+
-+	if (slots) {
-+		tx = hweight32(tx_mask);
-+		rx = hweight32(rx_mask);
-+		/*
-+		 * Up to 16 slots (channels_max), masks contiguous from slot 0
-+		 * and, as both directions share the frame, of the same weight
-+		 */
-+		if (slots < 0 || slots > 16 ||
-+		    (slot_width != 16 && slot_width != max_width) ||
-+		    (tx_mask & ~GENMASK(slots - 1, 0)) ||
-+		    (tx_mask & (tx_mask + 1)) ||
-+		    (rx_mask & ~GENMASK(slots - 1, 0)) ||
-+		    (rx_mask & (rx_mask + 1)) ||
-+		    (!tx && !rx) || (tx && rx && tx != rx)) {
-+			dev_err(mcbsp->dev,
-+				"unsupported TDM slots %dx%d, masks %#x/%#x\n",
-+				slots, slot_width, tx_mask, rx_mask);
-+			return -EINVAL;
-+		}
-+	} else {
-+		slot_width = 0;
-+	}
-+
-+	/* The other direction may already run with the current slots */
-+	if (mcbsp->configured) {
-+		if (slots == mcbsp->slots && slot_width == mcbsp->slot_width &&
-+		    tx == mcbsp->tx_slots && rx == mcbsp->rx_slots)
-+			return 0;
-+		return -EBUSY;
-+	}
-+
-+	/* Back to the set_clkdiv() divider */
-+	if (mcbsp->slot_width && !slot_width) {
-+		mcbsp->cfg_regs.srgr1 &= ~CLKGDV(0xff);
-+		mcbsp->cfg_regs.srgr1 |=
-+			CLKGDV((mcbsp->clk_div ? mcbsp->clk_div : 1) - 1);
-+	}
-+
-+	mcbsp->slots = slots;
-+	mcbsp->slot_width = slot_width;
-+	mcbsp->tx_slots = tx;
-+	mcbsp->rx_slots = rx;
-+
-+	return 0;
-+}
-+
- static int omap_mcbsp_dai_set_dai_sysclk(struct snd_soc_dai *cpu_dai,
- 					 int clk_id, unsigned int freq,
- 					 int dir)
-@@ -1192,13 +1518,19 @@ static int omap_mcbsp_dai_set_dai_sysclk(struct snd_soc_dai *cpu_dai,
- 	struct omap_mcbsp_reg_cfg *regs = &mcbsp->cfg_regs;
- 	int err = 0;
- 
--	if (mcbsp->active) {
-+	/* With slots, a configured stream holds the sysclk until hw_free() */
-+	if (mcbsp->active || mcbsp->slot_streams) {
- 		if (freq == mcbsp->in_freq)
- 			return 0;
- 		else
- 			return -EBUSY;
- 	}
- 
-+	/* Set outside a stream, it holds for the next open */
-+	if (!snd_soc_dai_active(cpu_dai))
-+		mcbsp->sysclk_static = true;
-+	else if (freq != mcbsp->in_freq)
-+		mcbsp->sysclk_static = false;
- 	mcbsp->in_freq = freq;
- 	regs->srgr2 &= ~CLKSM;
- 	regs->pcr0 &= ~SCLKME;
-@@ -1243,6 +1575,8 @@ static int omap_mcbsp_dai_set_dai_sysclk(struct snd_soc_dai *cpu_dai,
- 	default:
- 		err = -ENODEV;
- 	}
-+	if (!err)
-+		mcbsp->sysclk_id = clk_id;
- 
- 	return err;
- }
-@@ -1266,6 +1600,13 @@ static int omap_mcbsp_remove(struct snd_soc_dai *dai)
- 
- 	pm_runtime_disable(mcbsp->dev);
- 
-+	/* The slots belong to the card that set them */
-+	mcbsp->slots = 0;
-+	mcbsp->slot_width = 0;
-+	mcbsp->tx_slots = 0;
-+	mcbsp->rx_slots = 0;
-+	mcbsp->sysclk_static = false;
-+
- 	return 0;
- }
- 
-@@ -1288,9 +1629,11 @@ static const struct snd_soc_dai_ops mcbsp_dai_ops = {
- 	.trigger	= omap_mcbsp_dai_trigger,
- 	.delay		= omap_mcbsp_dai_delay,
- 	.hw_params	= omap_mcbsp_dai_hw_params,
-+	.hw_free	= omap_mcbsp_dai_hw_free,
- 	.set_fmt	= omap_mcbsp_dai_set_dai_fmt,
- 	.set_clkdiv	= omap_mcbsp_dai_set_clkdiv,
- 	.set_sysclk	= omap_mcbsp_dai_set_dai_sysclk,
-+	.set_tdm_slot	= omap_mcbsp_dai_set_tdm_slot,
- 	.auto_selectable_formats	= &mcbsp_mcbsp_selectable_formats,
- 	.num_auto_selectable_formats	= 1,
- };
-
--- 
-Git-155)
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
 
