@@ -1,96 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382503;
-	b=zO4WRB9MjSeC/LQI8v86/vkvbnlVXDsKGYGOg/PnmJiqteYTGoj/nZCnFZdjWYr9ttF+
-	 RFlAlGS6GqEaLvNmLPZ0ZGEcOIzcn8muIoGtkqrU6qSVQZbg61NMWrSDsAmSCQMnxlqGj
-	 mLichzc0oEcMPtlr/1sRd0AN2wkhyn/QuJdSXoHLfmzgi+ABIaeCQm7adAnKE1bzBCRax
-	 hsPaD/VjUqwFM0IXP7QKh+jbTuqg7Ltfia9fu3V+AB/sPjpo90Jo1DhSQ2+PibKKyaiFb
-	 7AiANzq/0qOIxjD+HNkcWZ6/e5Cf9Qpy5bKHliIPeBZnlQ/QDpuGr3pseszJGHwz4tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382503;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=wCsy0Yyu4UPDssEaRPz625yoPhKHJoib15Axlfjm8HI=;
-	b=csJG8heqCuTKswTcoKQdMGNL69TrS67T24ytqqU/B9TQyxT/sX0S830yEQ+vF723sYkF
-	 dzakMbFNQ7rtJhxNO2zDU1mPirBvPFX5c8NRfjLdfqqQJ8lh2G29zGgFtq+zo7qfBjlVR
-	 oB/C8IUeiPL3GHbypgNADjMtqoIp2EpmKMA8RkwN41ZguT9ceX/efuOyUyauQZcUjansZ
-	 F2zrShOKyjpNUuSocBi5lROc3kxX8V7PogWSd6QqmbKVYu4sqbS8ia3w2mezmlEeXq0Be
-	 VypQjdruq/crBYzbTiYku08nXsTy9ogFiwIqebhajt8F/QHYH3p7nZqPOyzz80137hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Et/3MeY8";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796382497;
+	b=hEJs9BDFFdwuDisHWCgsOIUxFQIRHJLWD/ySDIu3cUV11B4RwAFoSvuAupGpyFHhoL8b
+	 4iO378vnSptFCktNIkt6pk2UIgsFWQLL6MMOV7DOm+1PIXi+2bxQHkDykQqSzO8w7vn60
+	 ZDFsAbOUH6uY3whtxoMNPH9lpA0BNbtc36qDrjKMpfMfkbNjqlF5mt0E4Ah23bes/tZGa
+	 k99d3rDGN8FONL4ezDUINjjwiZ7lbXF6KSHheW7B00GGvKXrHyikDHd3WYx6kaVu4ZbI3
+	 /OGVL6Xu30kqRyMvfVXODLfeTaVFYYiPTGxjmUlU6QwBDqgFQ/9wryyWlA9vIc5eoFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382497;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+RdPjMTDf2rnsRmQ/YOqkDGudO7q1mEdHMqCBC1kLPc=;
+	b=dYmvXsc7Qz4B/4gLd4TIh+Vpjm0/8FQy5/XkCXQGpJcC4YcQWXCqCED11hL48e2bhsT6
+	 PHWfhHwnFLzRO8pReNzBiRXHYLtKvLWN089PmZNJqMqmZWmMCKVcKRAnier/qawfmkBu9
+	 4hECnn39T0YT8ejoZ0ljiFB2khuluvJeqBQJiE2RRvaAp7u12cWv3CdNN1ipqh6Xi9VhO
+	 PDd++vYCwXTIJtr6jnVK3tAGwdivldan0z9GtZgNUuWgLyzP3ao0LTFpH6F4/tB5YMJgh
+	 XYBD4a5ACRw6+czzpjC8FGnevLxMlInkXWGfLJSGKk+uK44J/xFuNuSt8dVDWVzzYxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iwkiO3vo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.20
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012020.outbound.protection.outlook.com [40.107.209.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC74E606A338
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC74E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CDC606A33A;
+	Fri,  4 Dec 2026 11:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6CDC606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Et/3MeY8
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 543A1C026D7;
-	Fri,  4 Dec 2026 11:08:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 81667603C4;
-	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C747411EA193F;
-	Fri, 04 Dec 2026 12:08:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382498; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wCsy0Yyu4UPDssEaRPz625yoPhKHJoib15Axlfjm8HI=;
-	b=Et/3MeY8QqRaYzGAAgUMPEqkuGvYdVFlJ2wAfXIheuLi+Pjb6ehrzAHOa/z/+jqCqMo+uC
-	Y044nUdeOSstwlD1F/XPsbQ72tgiM2QvK5HVg8t32de4VOwXa667zOdGVWioyLHG2urIIz
-	UH0SJTpwYl/z9WEhh98f00EeVsNaZPfnggQntacVC2umxfLjdMPozJB9C5vFizy1srFo3H
-	3BOtmD8M4GF3XGcds1yeBBpF5TO/Qp4QwMhyimqfgFR13lZWujMoAydZCNgM49xX0YIa6N
-	WGUTn+jTAlpqlQJR8sEJiCs672HF5w6HwKZlVCzLIVzA94U8B8AAzdQOXb8Sdg==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: davem@davemloft.net,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	thomas.petazzoni@bootlin.com,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Christophe Leroy <christophe.leroy@csgroup.eu>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	marcin.s.wojtas@gmail.com,
-	Daniel Golle <daniel@makrotopia.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Frank Wunderlich <frank.wunderlich@linux.dev>,
-	Pietro Ameruoso <p.ameruoso@live.it>,
-	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 11/12] net: phy: mux: Add the mii-mux-auto driver
-Date: Fri,  4 Dec 2026 12:06:20 +0100
-Message-ID: <20261204110622.1106492-12-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iwkiO3vo
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tKyAD+Po4CDQZa5ykPTKkXdeqbgwzwbDaEW4mJEpC752LBlohxR7ow7ewQhNlajs/iu/cNPu03xwjXdaJC6GIrS++fyfpqERB5q20DR2RR90ip/SBrbKxb6bsuydmVjCwZFrOVYHoJI2Q/S6aSj9RZ4Wp5v/ohrIpHuFt5HRrXlyBkynY4Kf4ojSN8GY8QQhI4Bx53zlsPFZsp6DxyaVEDT6QalfHGizo/ilwlmCFI5tFM7k92vu7G0XHCcUM4NTl73GuH95aGjrAAB3HM0KX7L8KA3diInGsfGncJ1aIkAc5XERiZyplSS2jkrd2upcnZCfAZ3/PYb34JKR0GIqgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+RdPjMTDf2rnsRmQ/YOqkDGudO7q1mEdHMqCBC1kLPc=;
+ b=A+mgat2+cNzuMKHdJvar1cMiVGIgRCERctzfJCf0JuSlXgNARFd4W8ZA6R5WnnKjJb4xtQGUOiKCl0gu6j0s1VsK7ZTJCm6r2BVts+NRzzy6aJoaWfMu6GH/0oj+7uDaaUnYbYdN79RJIQ+94C2pm8lVnRh/NjMCl0gJgfkowur07GqfMcrvZg8wbIUDdKv7sc6r+jLJShN5pPPTX1Hwc+RagFmLKgXMupITRAfvfDoCBaVonjbY9dKuuNAclkqUSkIjnT8LDLqdNhGG95EkCwAU8FynzmfonTVf6l1SI+HmjcPSKSF7ZNngTgkBuZ7HDsXhX6oAwBRaip6gMqWyoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+RdPjMTDf2rnsRmQ/YOqkDGudO7q1mEdHMqCBC1kLPc=;
+ b=iwkiO3vo+nZQ40VLZ37XGrsp07fd+eBq6SGvdeKc8Ct8cS/36ZUlmMsY2l63iNQ3iT1f6fX52huMav+bT+MgQefUcItouiZk4YektbnRyQOL4sxdwm9zZtI/Y2Z5aB9x2mbhERqJWXK2bFS4AE0upSBEu9jGFmQSYBneAGTc+Gw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
+ (2603:10b6:208:715::11) by SJ0PR12MB8165.namprd12.prod.outlook.com
+ (2603:10b6:a03:4e4::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 11:08:13 +0000
+Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
+ ([fe80::9da8:db43:9b9c:5aab]) by IA3SPR01MB72172.namprd12.prod.outlook.com
+ ([fe80::9da8:db43:9b9c:5aab%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 11:08:11 +0000
+Message-ID: <f4497352-9cfc-4f0e-9be1-0b7cfa8e3082@amd.com>
+Date: Fri, 4 Dec 2026 12:08:05 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
+ linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+ Dapeng Mi <dapeng1.mi@linux.intel.com>, Marco Elver <elver@google.com>,
+ "H . Peter Anvin" <hpa@zytor.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-efi@vger.kernel.org,
+ Pankaj.gupta.linux@gmail.com, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>
+References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+ <axFxTGjnrzmpWVLx@kernel.org>
+Content-Language: en-US
+From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
+In-Reply-To: <axFxTGjnrzmpWVLx@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0406.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:d0::11) To IA3SPR01MB72172.namprd12.prod.outlook.com
+ (2603:10b6:208:715::11)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,208 +108,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA3SPR01MB72172:EE_|SJ0PR12MB8165:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4bea7c0b-5804-4ed1-2813-08df51f6e248
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	laRRCSYH4lf3MNMdcwXZ01Ocm0FI6GzwbhupIhLdol1qMTR9cBirscTkIW/K6YbSOnerwrm8oBhy2cqlaR84U5GOgPt+h59tDMrCCWQWI5VudyTzNIClTiLYw7xG11Vvk3XJ27izFzSjhDkQoVbXa7oakqGxbJVAWDsoCNeZ2uMnwVzgAF3drtpyuu1YoOR16E2Gjlt4IJTAkrWU8xK2OmCSf30wOAxEnZmiHnf7+v0D8dYs40rFumsa6cRuIPbApofXMujJFPquDBXaLuGre13wz3Dt2FhVll9cvBYzPsPasUM/9MNxEvbmmEXbiEwbu4bvbCzmiA6XpsHYCnvQpqMDbeAXj41I9CupAaQz0xFv2mmEreC6tvtrrLMuytplaHyqIk/J/y00a9yTdik/2bC/ZyKI8N5RT/bMM9ovkIJhR8SX9vdqo28Evs+LdXxSQhCPwqR/d+x4egHumFb+Y+f05ZDfljMgQaxvT/iA6k/TxTNmf2aICjMnDK6aZsTnRUGAyn0omI/Sp07/mUU2MyFr6wvHgei9FdVsO9hvxvIOnffvUVvWwMRnZ6Zh5nKWDKF6h0OKC1KTup0k4H7QUcBtP5H+HNgYvF4Zk2bCOOc/sT99QlOmGYQSZXQIOPCN4BuuIvofeZNGpeLOkFf3881YDmjG8/99ZNuLmYKrR14=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3SPR01MB72172.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?S1J3NmlmZDNSK0ZwQWk1OXBFT3JzK3hQQUt1cHNES3c0d0lRTmhLM3R6M0NC?=
+ =?utf-8?B?a1hqWjlNbmhhenk1YVNEeGNsOXcveFBOdnhlRzl2dE5ocXlqR2M4SllTRE83?=
+ =?utf-8?B?NFNWaE5NdjUzSWxtQXlaN0JHUG5MMFFBR2FpOGhvU1ErbnVDR3pzWFFHTzZF?=
+ =?utf-8?B?QzZvY0tmZUdyelh5UFJwc2Ywb29hbVZVdEhTWjdzSldOSFV4ZTRIOVNxdnhj?=
+ =?utf-8?B?Q3JRNUg2VVh1OHhOUHg4MVJoVjZWWHRFUkNhMWplN1l3SVBJYm9LQXBwQ0ky?=
+ =?utf-8?B?UXhJWHV6NzFIWHY0R1dSUnN4RmhPSjhCcUcraXNCWW9LUGhiYnlDbFA3ak9s?=
+ =?utf-8?B?OU5RaVZlRHhPNmZZWkN5N2lObnNobkcydlVjR2M5dW1IUXlnYzllWFRqTFov?=
+ =?utf-8?B?MFRweEYrbUJYQk5XMi9CRC96VjljeWJGT1lmS0NkMVEwenZZYTVnRGFKMW9u?=
+ =?utf-8?B?dWc0WUFMeUg3L2I4QlJVRmUvcE1ZVU5BeVZZeFJQdmVud1lxeUd3TXBodnBt?=
+ =?utf-8?B?K2Y5NDU3YWZ5T2hBNUNWL1JDaWJXMFBjTFk5dXRsYUNWU2tHVGdsTWNHVmJy?=
+ =?utf-8?B?QTliUWV6bVBnYkJHNG9oQTVLdGdsYUdlUDdVVnVqNkN1VzZ0WVNNUVVDOHhU?=
+ =?utf-8?B?cU1MMlRpMTJaUUt0WStqMy9JeHUyd3JnN3o3Zkt3SUExazM4VWhCdjJJcnVZ?=
+ =?utf-8?B?Y0pUMTZKTlFzdERzTDZkaDFURUdPTE4wWkdaQ3NzaisrdWgrVy9Kb2RwOEdm?=
+ =?utf-8?B?SGxJT0RvdTF6MmdHYThrLzJxc0c4am55KzFNQmRleEJhWWpRMCtVMHJGcWI4?=
+ =?utf-8?B?MS93TzRHWC9oMURzc2RnOWRtdHJPNEtSSjBENFZjNTUyVnZjTTYwYzU3eENh?=
+ =?utf-8?B?VG9SY25qdVFaK3ArWFh4N2xVenBxOGtLdE1iSlNEWVhhblFRZXZycGYvWEZP?=
+ =?utf-8?B?ZEVzc1p2NDVibFJ6TGVVaTBEa1dPTGpSSThUMzNpbXZZQXdmbjJXWm9DcVkr?=
+ =?utf-8?B?aHIrNHM1aVZabU0xWDRBSW15MFZNRTdhanhjK1h2RkNYQ1NVUEJLM1JFSXVi?=
+ =?utf-8?B?dnk1L1FEekJ5RmNoWm9LOU5iSmovWiswYVdpTGhKQTVIeElzaUlPWWVhUkJN?=
+ =?utf-8?B?ZWE4b1VJa2hESGVYeFFqbkVTR3VLR1JEOG84Y1JtcTR0TVIwak9nZlhHUjFJ?=
+ =?utf-8?B?M0hZRVM2YUdibXJ0WVRCMEZnQTNmbUJCWVVlcUlySG14SGlIOERuVWhtL3dv?=
+ =?utf-8?B?S0l5ajdoeXdRbUNlV2JXZ296eEhtZmRXQjhSMkNFejlKQUo1MHYwTlB2dW1L?=
+ =?utf-8?B?RDY4RVNrVHpySEp2NllXbnlZbU80RFF4WUFWOVowVjFiWnNPNzFrK2wzQ1Fk?=
+ =?utf-8?B?SFNHVUpTSVhFMUhiNkQ0dnBhSWQwZE9RbEJUeVN1SDNYUnl4SXVvbkZtTzBz?=
+ =?utf-8?B?UVhrLzAySjZUN3UxZktTOWtRRmRFSlUrR1FnMGJzMDRQbTBSNXE3L1lmbzRp?=
+ =?utf-8?B?UVk0dWRDaXB4Q2V5V29LMmgvYTJ6OS9HMTBla2xLNjlDc21RRFRLWlFXNG1h?=
+ =?utf-8?B?NUtyR1lXUDNxam9XTUNvSlZsTTNKVWpjdElyL0NaUXFGWXBOanJVUjlTU3J2?=
+ =?utf-8?B?UWR2dzBSTkFRaFRyd2tvbnlKWUwwNFhMNXVGQlYvV012QytkbCtxNWNZNjJx?=
+ =?utf-8?B?U2l3NE9MRlZkMFFmVnkxMmxsYjh0d0ZuQ0ZjZ0Qxak92dEc1VWNGQjRYS1M5?=
+ =?utf-8?B?M1drdjJiV3NaNXphS0RwTXVwMWRJMEttVXhHR212dzdpTFZwUVpLZmJlWkd0?=
+ =?utf-8?B?WGhISWMwK1hxY3FvUVNaVDRIa2Fqb2RmWFZ3RjRYUnZ3VE5RU2ZERXBrbmtn?=
+ =?utf-8?B?N01TMkhQcVFjK1FDSjcwY0h1em1CWm1MNlNjdERpcEw5QWNPMThON2dMdkpN?=
+ =?utf-8?B?MXVMOEZ0UnJGU2h4V2lFbTlVdWV4L0h0L1BJK0t3ZzlGNytycjV4NFpkQndj?=
+ =?utf-8?B?WHNsSVBUVUluMjZCUC9jQTVuVFI3dlIybTJlam1Jc05pSEYwem9IUmI0SVk4?=
+ =?utf-8?B?bjc4V090NGJ5bVZJT3dSMUh3MzJvK0daekFvUmgxVlJ6RjI2aUxBbVBQT0JF?=
+ =?utf-8?B?aUgzaTRvNTh2NVlNdnRFM3hnM2pJekxGSUFSd1lsV1FBeXpneTJBZk1FVjdm?=
+ =?utf-8?B?WkhCQ2wxT2xVMUk2UC9rdmFEaGk1NG5MeTFUWDB0amNHdGRod0ZqbmllakI0?=
+ =?utf-8?B?MGlnRDg2Q1VWdmtnZmQ4UTJqUTNwZitLd0JQaEo4eEFqQmovWEZLdjFxUjYr?=
+ =?utf-8?Q?dAXxYRzuKI2qBC6QVN?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4bea7c0b-5804-4ed1-2813-08df51f6e248
+X-MS-Exchange-CrossTenant-AuthSource: IA3SPR01MB72172.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:08:11.0993
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Sc3MgMjVAlCboXCuSv2s/YeAQ9VtGIwZZ+zTLXsER5QbksS3fZInh+lBy6fmSepxw+bS53nB989MekIE10h6uQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8165
 
-Add a driver for the simplest kind of mux, the ones that are switched by
-the hardware without any control from software, described with the
-mii-mux-auto binding.
+>>
+>> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+>> index dce9b8f3ae98..9636e662fed1 100644
+>> --- a/Documentation/admin-guide/kernel-parameters.txt
+>> +++ b/Documentation/admin-guide/kernel-parameters.txt
+>> @@ -3930,6 +3930,10 @@ Kernel parameters
+>>   			in above case 3, memory may need be hot added after boot
+>>   			if system memory of hypervisor is not sufficient.
+>>   
+>> +			This option is best effort and may break the mutual
+>> +			consistency of the various memory descriptions provided
+>> +			by the platform firmware.
+>> +
+> I'd move it out of x86 part to [KNL,BOOT,EARLY].
+>
+>>   	mem=nn[KMG]@ss[KMG]
+>>   			[ARM,MIPS,EARLY] - override the memory layout
+>>   			reported by firmware.
+>> @@ -3971,6 +3975,10 @@ Kernel parameters
+>>   			Example:
+>>   				memmap=100M@2G,100M#3G,1G!1024G
+>>   
+>> +			This option is best effort and may break the mutual
+>> +			consistency of the various memory descriptions provided
+>> +			by the platform firmware.
+>> +
+> And here I'd mention that other memmap= variants are treated the same.
 
-That's what we have on the Turris Omnia's WAN port, where the mux's
-select line is tied to the SFP cage's mod_def0 signal.
+Addressed both suggestions in v3.
 
-There's not much to do in the driver: it registers the ports, and looks
-for the takes-precedence property to tell the core which port the
-hardware is going to switch to.
+Thanks,
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- MAINTAINERS                        |  1 +
- drivers/net/phy/Kconfig            |  2 +
- drivers/net/phy/Makefile           |  1 +
- drivers/net/phy/mux/Kconfig        | 18 ++++++
- drivers/net/phy/mux/Makefile       |  3 +
- drivers/net/phy/mux/mii_mux_auto.c | 99 ++++++++++++++++++++++++++++++
- 6 files changed, 124 insertions(+)
- create mode 100644 drivers/net/phy/mux/Kconfig
- create mode 100644 drivers/net/phy/mux/Makefile
- create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b2b02a1dbd3a..59017b0f9f86 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -10086,6 +10086,7 @@ M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
-+F:	drivers/net/phy/mux/
- F:	drivers/net/phy/phy_mux.c
- F:	include/linux/phy_mux.h
- 
-diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
-index d8a0131d2aa2..f6397dab2304 100644
---- a/drivers/net/phy/Kconfig
-+++ b/drivers/net/phy/Kconfig
-@@ -29,6 +29,8 @@ config PHY_MUX
- 	  time. This adds the infrastructure to represent such multiplexers
- 	  and to select which port carries the link.
- 
-+source "drivers/net/phy/mux/Kconfig"
-+
- config SWPHY
- 	bool
- 
-diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
-index b3ec2933fec4..b26b34c93dbc 100644
---- a/drivers/net/phy/Makefile
-+++ b/drivers/net/phy/Makefile
-@@ -21,6 +21,7 @@ obj-$(CONFIG_PHYLINK)		+= phylink.o
- obj-$(CONFIG_PHYLIB)		+= libphy.o
- obj-$(CONFIG_PHYLIB)		+= mdio_devres.o
- obj-$(CONFIG_PHY_PACKAGE)	+= phy_package.o
-+obj-$(CONFIG_PHY_MUX)		+= mux/
- 
- obj-$(CONFIG_NETWORK_PHY_TIMESTAMPING) += mii_timestamper.o
- 
-diff --git a/drivers/net/phy/mux/Kconfig b/drivers/net/phy/mux/Kconfig
-new file mode 100644
-index 000000000000..cbfd49fab2ea
---- /dev/null
-+++ b/drivers/net/phy/mux/Kconfig
-@@ -0,0 +1,18 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+if PHY_MUX
-+
-+config MII_MUX_AUTO
-+	tristate "MII multiplexer switched by the hardware"
-+	help
-+	  Support for the two-port MII multiplexers that the hardware
-+	  switches by itself, without any software control.
-+
-+	  This is typically found on combo ports, where a MAC is wired to
-+	  either a PHY or an SFP cage depending on whether a module is
-+	  plugged in the cage.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called mii_mux_auto.
-+
-+endif # PHY_MUX
-diff --git a/drivers/net/phy/mux/Makefile b/drivers/net/phy/mux/Makefile
-new file mode 100644
-index 000000000000..23e8c5029507
---- /dev/null
-+++ b/drivers/net/phy/mux/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+obj-$(CONFIG_MII_MUX_AUTO)	+= mii_mux_auto.o
-diff --git a/drivers/net/phy/mux/mii_mux_auto.c b/drivers/net/phy/mux/mii_mux_auto.c
-new file mode 100644
-index 000000000000..980cc2c242ba
---- /dev/null
-+++ b/drivers/net/phy/mux/mii_mux_auto.c
-@@ -0,0 +1,99 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+#include <linux/module.h>
-+#include <linux/phy_mux.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+
-+static int mii_mux_auto_init_port(struct phy_mux_port *port,
-+				  struct fwnode_handle *child)
-+{
-+	port->has_precedence = fwnode_property_read_bool(child,
-+							 "takes-precedence");
-+
-+	return 0;
-+}
-+
-+static int mii_mux_auto_check_ports(struct fwnode_handle *fwnode)
-+{
-+	struct fwnode_handle *child;
-+	int n_sfp = 0, n_phy = 0, n_prec = 0, n_sfp_prec = 0;
-+
-+	fwnode_for_each_available_child_node(fwnode, child) {
-+		if (fwnode_property_read_bool(child, "takes-precedence"))
-+			n_prec++;
-+
-+		if (!fwnode_property_present(child, "sfp")) {
-+			n_phy++;
-+			continue;
-+		}
-+
-+		n_sfp++;
-+		if (fwnode_property_read_bool(child, "takes-precedence"))
-+			n_sfp_prec++;
-+	}
-+
-+	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
-+		return -EOPNOTSUPP;
-+
-+	return 0;
-+}
-+
-+static int mii_mux_auto_probe(struct platform_device *pdev)
-+{
-+	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
-+	struct phy_mux *mux;
-+	int ret;
-+
-+	ret = mii_mux_auto_check_ports(fwnode);
-+	if (ret)
-+		return ret;
-+
-+	mux = phy_mux_alloc(&pdev->dev, 2);
-+	if (IS_ERR(mux))
-+		return PTR_ERR(mux);
-+
-+	ret = phy_mux_fwnode_add_ports(mux, fwnode, mii_mux_auto_init_port);
-+	if (ret)
-+		goto err_free;
-+
-+	ret = phy_mux_register(mux);
-+	if (ret)
-+		goto err_free;
-+
-+	platform_set_drvdata(pdev, mux);
-+
-+	return 0;
-+
-+err_free:
-+	phy_mux_free(mux);
-+	return ret;
-+}
-+
-+static void mii_mux_auto_remove(struct platform_device *pdev)
-+{
-+	struct phy_mux *mux = platform_get_drvdata(pdev);
-+
-+	phy_mux_unregister(mux);
-+	phy_mux_free(mux);
-+}
-+
-+static const struct of_device_id mii_mux_auto_of_match[] = {
-+	{ .compatible = "mii-mux-auto" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mii_mux_auto_of_match);
-+
-+static struct platform_driver mii_mux_auto_driver = {
-+	.probe = mii_mux_auto_probe,
-+	.remove = mii_mux_auto_remove,
-+	.driver = {
-+		.name = "mii-mux-auto",
-+		.of_match_table = mii_mux_auto_of_match,
-+	},
-+};
-+module_platform_driver(mii_mux_auto_driver);
-+
-+MODULE_DESCRIPTION("Ethernet MII multiplexer switched by the hardware");
-+MODULE_AUTHOR("Maxime Chevallier <maxime.chevallier@bootlin.com>");
-+MODULE_LICENSE("GPL");
--- 
-2.56.1
+Pankaj
 
