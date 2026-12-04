@@ -1,111 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393237;
-	b=AvXakmZa2iWD7UB02lNpSsYj6W3FsYHv9zsB1iuQ6ZbztZkZu9YsncVhJIN36sFPa4x8
-	 MpatUildQ6JpYCf8oYpbonY9ZZPjeFDaDJpccoA0JJ6qBvxrcEasXwMjqrd8Hb/T3G5LX
-	 eGAazWx/4YrUNKTbBSknxFpmQJc2DsgNhNysrwy3PR71r8Ai+uJNv721bmPZZwwaZS8S3
-	 MWCOKwfhUD1pM0mRot2knOfAox/HtqxvYv6F2j7MREJJX50nJ6VskyLWkI3+OqL1G3bjg
-	 BxfWorRYocimnfmszWrpfYe1u1vjh0C2S5qU0hRMcSBFovsUcNDbJhLsaUc6k8Rz1/A==
+	t=1796393266;
+	b=VzgSRcvDqfrPUnfdwxpVXQ5dn/8pr1mSsBcpcBd6IbQsmjktTD2gbUvjzw87IaxA+LKY
+	 ygoQ/bnFarcMmpU/ShgE2TrRJbayUNmVecg9CSBiSBOBZcCGCZKk6ew8+4SXzWG7HEbax
+	 nAyMm028/ki2frArdYbDjsf6g32ezx01WeMolwmopn92XMLTOLqXSmeC/Su3Jx/3BGknh
+	 lhglQrKHCOGtQoRMPGW+KvkQHXeQsDfo4EHsdqIQ0WK+Q6qE+/tQvcHuySuoDBVeHcHUx
+	 IWmlw3oJBD0r+89zjU+x01jmFG43Vv/A+NVMR9mEeXtYcsA40G83kfQ+Dl9p47AOhRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393237;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=HtngpH+4ON0vBVyAThZ/0S6Ez8lPJkSd9io1n1tF4Zk=;
-	b=UoKYMfEPmEYxaUYuyPnRUDrmZgrNiGzNdvfsM7/NX2Ex9YXT+wZmwlTyCqxyCpbCv7r5
-	 aIaSga2rBBtoajTCYor5PdBKOl1C5l54f+vfoZssKSePTXPVCR+HoajwKPoR8CB6vHeKR
-	 QnbXRFViLCbs0lRQiCkYGWaTe0P9WDROCmdOY/2/H74tXCQs9rJgGDfcVcc+cmaPBEDBi
-	 dba3tpvUDil5jdmm52huOCGrlIRoeQrAJX8QxV/tjoKnpdq9MLsHsjmwxfSvd8lJeE4UZ
-	 1tsXAgxnw9oCZW2VVOXWxnbXPGE4LPCHGzHZRTEluIXOkGVOvsg3EfnZQUUXj/tsrTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393266;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lYrrFgVgKX2s4qWQkkKO4nvbT7FKSBztWMd8N8bPvJE=;
+	b=c4779qGgiCkko0tzHDsiaBAhErlCuOUeFKpTGqrFjCKhxkkSvC/KS1S0iEqBMI1N6USb
+	 i3XGHSoWt/wvvFWfr+WZuHrlVE7WdRVjR2WJNVGuA2QLRfACCfUl4ghcUqoj+dMP3KW+c
+	 OVeDT1HyUvyEFaYlbPMVAQrSkhIAu3dtvIdUmKkOivv+QUakrm9R2RKTuXKiPlEw6+Ckh
+	 Dm9NlRedLg5xc7G6+ZLCDipf4yZpvvi1tx93+glV79YATRXz0HXL0OrrZKDkX6/FsWCUj
+	 aneMq1D5qKrokz3i5bhKEvC/A09PlzBTdnCLrR8Oz1jXDCJPL27/JB5+yIjgOxxmoCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eIklsWmP;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mio1yMq0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66222606A322;
-	Fri,  4 Dec 2026 14:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66222606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15254606A32C;
+	Fri,  4 Dec 2026 14:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eIklsWmP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796393236; x=1827929236;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=pyRU5RqF4g1Fim/C5ESG7IfBrMRcpOUNmNwRBKgEszA=;
-  b=eIklsWmPqFE1zKfELRLTZNHQd/wsyhYheXNZ8OatHy9vW687K+nCBa56
-   MDuTpYCYNsrKQuPzqA8MSCZdFQdg7y1WLLlrXL94TfY7JJ9XmkULKoRzX
-   407Ep9ExFnYnKzHd7yLgeRjsTIeILap28TSwil7U2ZCOnOsYaFR0e9LJs
-   DUSzGTBGoE4kiF+qgnTqa2LpVQEpOSoof/dAvvNl7rV1tN1CIY78V2W2t
-   y2nXb5D+41Xzt5tmWzvpGeLm250sUjA9aGf7v/sBN7c1NU2TB7m02xFB8
-   9MrHQS84uN2B2GQJdsKD6RBH6yTtyMigi4972KOA/NizEJrYevc802UDb
-   Q==;
-X-CSE-ConnectionGUID: 9bRiiGs4T3yOZ2kUIyUsrA==
-X-CSE-MsgGUID: tOtcyAX/QwuqtajXVklYtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14518"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14518"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:07:15 -0800
-X-CSE-ConnectionGUID: gkCGnvNeRX2X7Y+3/aSshw==
-X-CSE-MsgGUID: UvHjM7gAQLWEeBIbMffioQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13903746"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:07:03 -0800
-Date: Fri, 4 Dec 2026 16:07:01 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
-Message-ID: <axLJBSJv7RSgAprE@ashevche-desk.local>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mio1yMq0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFD61F00931;
+	Fri,  4 Dec 2026 14:07:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393265;
+	bh=lYrrFgVgKX2s4qWQkkKO4nvbT7FKSBztWMd8N8bPvJE=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Mio1yMq0zl9dgcOzrEoOU7PokYX4zakS33CLZSZlKKglD4pqCigIhndH/NpZP4vrW
+	 sjY/DesjpjTRWVo1i2cLxNaamS2+25RtlXVUcW+f2kyCV2Y+J5vDKHgKv/JrsVypwi
+	 4yMOU32+QwayrWpA5HRXCgkGRjUtype7cW4j5VqY3xev477ub6O6GUMMrxzAtC1WS0
+	 OeVUWudY7gpye1TAosGHH4QNVxQ+McXvPaesp5SnTKCGcEKIchBFn2ri8gLhEsEteR
+	 zI/VmmWEwJLSNctwEYSo+T7rftdiVJeH8NX7aW9TpJc8W3yfe5LM/q7XSYEXAKukWP
+	 DmNBZhP8+venA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,77 +49,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 00/19] arm64: qcom: enable SM8650 audio without ADSP
+ firmware
+From: Mark Brown <broonie@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
+ Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>, 
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261124-topic-sm8650-el2-v2-0-174e159f0f69@linaro.org>
+References: <20261124-topic-sm8650-el2-v2-0-174e159f0f69@linaro.org>
+Date: Fri, 04 Dec 2026 14:07:39 +0000
+Message-Id: <179639325962.164407.8875875032589211197.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=429; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=0Bri17rkYa9A5vvU01UqeaAZSZp2mW9TxxbDwRwKTVY=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKFTup4aiTFzT92522FgiD32oQ1btueHpy1hCHh8huGp
+ 7xB4e/FOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjAR8UJGhomTJXc1O0i+intS
+ 4PMse3NyTg2LT3uTvW30sv3ntme22DH8L87WXMSWo/v66wwB3w25ZveMMzSWLxbN9ug73bmkSHE
+ RKwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, Dec 04, 2026 at 08:12:41AM -0500, Atharva Tiwari wrote:
-> Split the Apple SMC driver into a common core and a backend
-> that handles the actual communication. The existing RTKit
-> code moves to its own backend, and nothing changes for
-> Apple Silicon.
-> 
-> This lets the same SMC drivers run on other kinds of
-> hardware, starting with Intel Macs, as a replacement for
-> applesmc.
+> This patchset is part of a serie adding the necessary plumbing to
+> drive the SM8650 audio interfaces directly from Linux.
+> This is required for boards like the Valve Deckard that boot Linux at EL2
+> without the ADSP audio firmware, meaning the audio interfaces must be driven
+> directly by the application processor through lpass-cpu.
 
-There are plenty of style related issues in this code, besides the fact
-that it begs for a split. Read mailing list archives to understand what
-the problems are.
-
-...
-
-> +#include <linux/bitfield.h>
-> +#include <linux/device.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/mfd/macsmc.h>
-> +#include <linux/mutex.h>
-> +#include <linux/spinlock.h>
-
-Does it follow IWYU?
-
-...
-
-> +EXPORT_SYMBOL(apple_smc_enter_atomic);
-
-Why no namespace is used?
-
-...
-
-> +int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-> +{
-> +	guard(spinlock_irqsave)(&smc->lock);
-
-Delimit guard()() with blank line(s) so it will be easier to catch when reading
-the code.
-
-> +	return smc->be->write_atomic(smc->be_cookie, key, buf, size);
-> +}
-
-...
-
-> +int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
-> +{
-> +	guard(mutex)(&smc->mutex);
-> +	int ret;
-
-No, we define variables at the top (yes, still).
-
-> +	ret = smc->be->get_key_by_index(smc->be_cookie, index, key);
-> +	*key = swab32(*key);
-> +
-> +	return ret;
-> +}
-
-...
-
-The above just something that I see briefly. But you need to revisit the whole
-code base.
+This needs a rebase against current code.
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Mark Brown <broonie@kernel.org>
