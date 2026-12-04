@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796357903;
-	b=v6vXEAOhBIeBfv/i8jw3qf1VylCCAAhnPJuTOtcaEjiqVDTkR4YV9W/MjBlo4EdSe7hx
-	 tBMNQ1vQL0j9Fu8JFes8FHg3onmHvuOa+zOANAOz0MTT6ZP8+p9BHqKYkgGi/R97fKwc7
-	 pL64Ue9pJtacT5aPz8XRXu7rvjuh5IxGv/1RnxOigJx8kEYak62VZxWurRiRzWPWD16qC
-	 TG4GKaJ+b+ok79grokJuGIKSKNOsL/oFcbrzr/qm5JgaG15jPpg8HfEu0WadIEcuQaFej
-	 GgDKlRybx74OhssktzYWc05U4COvlGVhSWpoexO7t6SUJ4HRv4VZCDNnsWmI7hwlgoQ==
+	t=1796357915;
+	b=xmZLwOWDEGzjx85V8qusTv8x29avih79MHAQGV09WGQv1DQ2IiiqJ66J58cC/7Ifv2lF
+	 pEOYZaYReqFXmvAetDwOC26SJBhfrSG3bT89CyCCj1t1mAp+LN8bq2PQpXjvVmUTM5bIS
+	 rDAPNFVx8G7uynXAXeEDKU8//vtEWoWF3pzmg+fS+ZBnHO0FceGbVdkVz+amX2UTTW0Ns
+	 Np3PzBJmlj8F71T1GJB6BglzECHkfF7t8/M+6xFMN6g+A0ofXkWzlxEl53moJjvRI/wJM
+	 uGnTjcExuZCGfHeRidPwgvklmCKQJzytf5AKzS/l6yq4L8Z+3Zoi3YkE83TPWzMKRdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357915;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -24,61 +24,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nzuDar2pZXdd0N7V5iDIp5Teg/Ylf6KVGWNaNKO7iEI=;
-	b=vciCFaOTwOzYg+GuHvsRMOJSkOr//U2tmGOfpuFxLdskH/YDtsPSJ2D9a5+8kwcKV+yl
-	 jMVIoduvh7R6KOkkcZ5PDD+7eZUeQtFjoGj0hgdZQPFa4l/F96/Ify5T4pNRW9miAkk4L
-	 zB1fYJWxM0A0zWeWsQFWf6sxEswb8mPdEhwQdlYRFJaoEsgr5Eq8XzJmsXduMC1DGHuYw
-	 dfcYCIBkMo2qROd2qemP5P57XGYKY6YblkbLlXkJnap7jWO8pCSx0hDqELXLw9YAIl2QQ
-	 tXDZFCAhwIccKV2HYMSSsie5zevhnzBllPXMFIEj9B5GMIFOYwcJWyj1JAUGGmmEw9A==
+	bh=yW/f18zHncxHN2GrdFwe6Brakr/LC8G1MRlFTdmDwp8=;
+	b=etkmMvnH50kPuzHEbA6Jz9Yq3lUtDhj0hI08TxTd7LUSoZBaRRizOnetk6AqjLey7eBM
+	 n4pcZUqKzji2bZ7KVh9mTvkQoxMr2a8tupTE/sKtVTVRe/DqDwwl1fEyTThKf9IZt1nUK
+	 rLPOt/WGzpDGRbsag/INKtqneOd4Zg29hPAdN38g2vwIjVPwH3LPXBUWTJR6J1TUdd8C8
+	 FgV70UaIUlowEMJmgvaNZLPD8QfxMtJyHihIMk8v1YpgU8oymkyD1HvWNyoD4oVcbkuEj
+	 kh6Qpt1SUqO18jS6tud5FhBN3yIQfOWcX+3QrK1W1N+nqrjngYRP1c7ql16pbOywzqw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PVMPz2DR;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZriOny94;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.15
 Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010015.outbound.protection.outlook.com [52.101.46.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BC606A6BA;
-	Fri,  4 Dec 2026 04:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA5BC606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5600F606A68C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5600F606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PVMPz2DR
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZriOny94
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iGN7QVjq3dYnb8bSCYhVtYVLQCUEkcGNB0kDbU4vkOexl0cbCRUbA7h7rYg+UbGVggFCJSS6Q6hGW5J66txsXdtShXtuzVnhMyITeiiaBwT7u5hpsMsD3CoPV1zMkszFT/w0pYsXEq79EfVCK/kNoHBNTgVl5bl9FCVsspMp8A/bo3fWo7Jbvisj1Yqdgf5HvHmabBHAGmh5EmnlLs9ejiWl28ry/FQ7X43wro/yZaXr47o9B2YI3cJzHqgua/5NypmV/F6sg61VD9Z53aA29fGmRsD+v7fOKbVRNYlZYaeDvc2U2xeVv9K65C5+AD3yrLHcFq3UVQ977CeuN0N/LQ==
+ b=zSBdGo3eEzy32PriqxiQIwo/mlD6mh8SOY1zuHMh8BB5ztxBxwZTRWKE5mX5rJHekhHRC5T2MCVuFLSUX5p+mXICDRymyr/5vWGwIB+4Fz+aJWpQFpJDSebapsi3nHn2ugYZdYQI/sfN64ct8tJYPAiMEIcTlkS845lQzmFxbfczFIp7VfaNUKV41JMFo2ycLmkE6LRr03d17+giLs7JpbCWmSZC2m88rpmT3pE0ODZE2AFcB3UaFsJ8Lxvy7XgupN85Wn4+fM6bGqEbdzRo1VCMoLiQObEgx9Zslf8l3eASyaG+I9fSOXuUp4RWb20tH6gavEta5KlJIwofrdoRiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nzuDar2pZXdd0N7V5iDIp5Teg/Ylf6KVGWNaNKO7iEI=;
- b=D0J4E9w7sphSvIwERrTPenMJmjhskHqKCeKZfHHwxLDAqnV8IOTr/1DgwGTxaTfc5uoBPhEJQC7Hp511IRY+R8+Jh3asKSaGWLdzaeRPMrB6NUGBK9Sy54AJGjtHAlq3mRdv9T7+YF8r7RTQEDKAwIq0AmJdHZOghtRx1wyGzBdxrJuY8iqjhdHMErrEeKLFNg/FFQHysKshJx98XCDoPFSYj/fedpO1y+Qkl5KutdCdijxfy7E1HcaRpNY/cJL0YeTrwua+MeCGeZanEp8zJ7noyXaaQA+MVRqPWPLobalyZ6yZxB+e8WcjwKC3K1azmxDvb/bJ3unrCQdepUobiA==
+ bh=yW/f18zHncxHN2GrdFwe6Brakr/LC8G1MRlFTdmDwp8=;
+ b=CrD8yZdfyWwEpCSDdhUz64X40M8iIOZwPIREtxOw+d2elkc966smco5wJ58vXlSjNRefcLd8lWTgPk0NO5oecZZhAeVBAI3DmFNAqwwjildvmZ7CC/O0Fin2bXz9qs7M7+xsFuXbaSdQt0xqEqGfpne2pkeLKmEDzuypUXyeS26pemcEHsa/+RjOcPRl9XTx2H9QnEtinjtIey1HbUQzHTAbY+6AAN7vbyujIEvqw3UnEMyVRxR3Z1nWfjQfLmWiGguxWS7eal69VL1AlHPDvfjQEFSQ07iuO5Jwnh0D1nbxLhlXUsQC8CN90JQhJ9XPZrmeisRc90NhF5CKiDOD4Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nzuDar2pZXdd0N7V5iDIp5Teg/Ylf6KVGWNaNKO7iEI=;
- b=PVMPz2DR10fd1jlwkf5FgzZsAS4K5BhjTdzTpq1CHGPf7HPPQBShLHR/ZhXgwTcW6AsmRJ6gTD4zpEx1QD55RyJm+Skd8/dvUtjXUtIfA+5Qux2BUxQlrhYujmF6a+cmnAt6IC55tEku1xyz29UNhni6jLG+ZoD9kAgzga5ojCG2FOMtcbcb1W1U9aOw7EDQN0qYUoKz+rV3CZnFznf5Dodb6qmQowp1j4Q+EmaX+SJ0ap+n1mV1nupEFoxFwO+uN4bI7uTLjr1mgKLvSlPlVDXDtfSzlnR/XPQsXsmXM9yBlVymH/vVHCqexLBEo/PZWCKSlJkkQA8N8aQtK4ryVA==
+ bh=yW/f18zHncxHN2GrdFwe6Brakr/LC8G1MRlFTdmDwp8=;
+ b=ZriOny94hkMWKzDP8VeD56xBXjDwn1hahWt6mCP16/oz6apjZqguRVl5O2oSaHhaSrwL/irO+fqb5+v7crjEXlwfeddGCIYR8ggm3plcIes9csAW9LK1zWqDT9Lq3uaff+YRXDrC4b0KkPro7QfgOJaCyjbjtnjlgoY0t1yRHSANIEddM2QyAKF1m4SFmf1Mu1M47VMkDIi++TlEhK0wu3hQcKgaWi6G86QqGJSZ4Kgp8EAnA0IwUNKj+snf4GIZeayVfhQiUPEDP9MXIzu9IdTufjXMEG7G0UeWC4RBFOEkWvo1YniGn6w/DYbEy4Ez1jRtzC3GzaVzq+rqvNkhuw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
  by SJ5PPF0AEDE5C3D.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::989) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 04:18:15 +0000
+ 2026 04:18:23 +0000
 Received: from IA0PR12MB8374.namprd12.prod.outlook.com
  ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
  ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 04:18:15 +0000
+ 04:18:23 +0000
 From: Zi Yan <ziy@nvidia.com>
-Date: Thu, 03 Dec 2026 23:17:50 -0500
-Subject: [PATCH v2 2/9] powerpc/book3s64/mm: don't count invalidated PMDs
- in page table check
+Date: Thu, 03 Dec 2026 23:17:55 -0500
+Subject: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
+ lazyfree reclaim
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-anon_vma_uaf_fix-v2-2-3d4c746e8839@nvidia.com>
+Message-Id: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
 References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
 In-Reply-To: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
 To: David Hildenbrand <david@kernel.org>, 
@@ -92,18 +92,11 @@ To: David Hildenbrand <david@kernel.org>,
  Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
  Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>, stable@vger.kernel.org, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Andrew Donnellan <andrew+kernel@donnellan.id.au>, 
- Rohan McLure <rmclure@linux.ibm.com>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+ Zi Yan <ziy@nvidia.com>, John Hubbard <jhubbard@nvidia.com>, 
+ Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQBPR0101CA0176.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:f::19) To IA0PR12MB8374.namprd12.prod.outlook.com
+X-ClientProxiedBy: MN2PR03CA0030.namprd03.prod.outlook.com
+ (2603:10b6:208:23a::35) To IA0PR12MB8374.namprd12.prod.outlook.com
  (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -116,138 +109,143 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SJ5PPF0AEDE5C3D:EE_
-X-MS-Office365-Filtering-Correlation-Id: f3821bd3-658c-4f57-b779-08df51bd9e18
+X-MS-Office365-Filtering-Correlation-Id: c84292c8-0d9c-4b51-1e3a-08df51bda2ed
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
 	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|22082099003|18002099003|921020|261026140227099003|261021135927099003|56012099006|10067099003|261028144727099003|261009223027099003|11063799006|261021123027099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	dlmoYP1aIRJVPzZDpcyorLTnvgPUebA4jY9d3CFC097RjqFhmPs1hc8BtLmb8uDfFTs1mr/LTWN/HJdVH9od/t9Q2BBGnXykpLWc/UMMKQTUfgG0J3ahFM4LTUV/K4sORq2Yc5KTt0fSQ9XtM07wok7IRkjAe9AzSO/qRCZMBeBmP1TNI9MyJLISt7IFQkitT2QgmNT8evaAwczLUVKHdd2QYFQdKCxnFgEZz+9N3u27KiqGQXNDdgK62aIdJOg75nIGe9ZjYQIZDuBUnkpjMvTbxEM/hyQTI/RkMhug3zWJnYKZuvB6PzrR3piuaS/aUC077r1mIs3CIJ27Y6PsYFAfBiZ2EfhWN/uJWm8LE4yiQD3hjCT2xjv+lEFN0pz4xQprLMeE0IY1dTVFexSOKOzwOGFjXNte0KfzXFyT2TPkCo0gUaDmodzthBLqjqLxVtyWV0z7MZ0pEU6w4osnoyxleO3G0i6iCfDA2My8Tvyh/4eg/2gnaX4h1IsGMRwqqA44DQ0v0neLdI8Zl5mWz1/3j2jljSCxm3PvsFvW3HpJIwzWzsx3NlzvawHHKmA3QhKfINwHTYfYiN7ImwV3hevxwoMSgzefRjDu2FOmmusblv/bHfhr0tjYuJ3EVy1+o4LvsFQulC+wcWJ3Y7PrCxQhSF9h6JtiHylA0FjY58PeRYWBJFnubFzCnXaEODSkCAsP2GxyxMjgrc5UWcp8zA==
+	BfDEeBKy3aOZNExbm/qSWo3Z8eiA8sIzaV5x7HMT1xYNAuEm92u34KF2hexVZx+ZIOmhtPNoWkjxzCpeVfi5FBVh3sSi4onRV2PJNstSNXr/8tXkW9AslYwe94Qzjo1OZnROXZD76RkcGHG2Bj2Bi9+sL8vc/vicgQdNhgJCN6Oh4z9VGS46Wx3SvwCLgvveSL97+j2itnRanylKu/L2RFHm7icLdPcIflp+kSSvKqW+4/AyOIA5vBu2bZbIJY+SCq2cvSfwPRtAIUukIz2uGaEobrcghzUfwnOdPWwCPzBy9kVi5zhSexESgw38ASgnkRNEpHKvd+N9rkaxZ3vkrLRKuivE5wKXvc2zNATtTMktsMKKpI1BsjIQseSE60+d+HyP4f0V9ih4259K0V5avODemAD8dTzBh5BBlT6SP6cueu8QZ2OwgpVvvAaqlvuAs6mZxAKXMy2FDcQ/tpFXz9j7/AW7WYK5/TL9tz0irlMTgb1Hbf7vm/hwiSgq/s7yDLbfWEgWqLaqHmPZLvyqELE3lHkVDWsAvmvWuodnx7yaI0QOX2rYmgzOgqrLkNltIZdBR9DUW6oLTE1xrWpqV7Cai9Vm9sMXTkLvVFpfGgA9rEfriGXom2HQw4xxRvIlVhF6YrEIQtBpyql3TcKjgnDJldLoatmL9lnGxh+i6K5GhpzrEQ6o/gih1LR2/M2H3mPZ5ijLPgaC20L30oCTNw==
 X-Forefront-Antispam-Report:
 	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(22082099003)(18002099003)(921020)(261026140227099003)(261021135927099003)(56012099006)(10067099003)(261028144727099003)(261009223027099003)(11063799006)(261021123027099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bWNrcmQySldHekVTQ2Z5Wm40SjUwdHY0Z0NBYkRDdDNzNnhSVGVTTGdmNnho?=
- =?utf-8?B?aUZBeDY4VytySTZubm0zU0cwZDBmM2VDNWVCSkhrUXJrWXJMUGRRWWRsYmVk?=
- =?utf-8?B?bHNQN2NURGs5dk5tcU5aaGMrbG5qbGk2eS9xR0FPTU41WDYxZVVTVHA0ZGlF?=
- =?utf-8?B?YUZTMk1WZTlpQUd5QkhDTy9QT1dZWTNGc3JBUS9BRjJFUTY4VTBGY2xhaElL?=
- =?utf-8?B?dldBSTgyVEt2eEJvWlRCelZRTWVZUHhOOUF6d0RIM21NN0xBeGx2S3lWbEpx?=
- =?utf-8?B?bWFVbXVTNURMQ3VDcDlmeTJHbDMrZGFpbzFQTk5xRVczUDFvMDdTU281bmVq?=
- =?utf-8?B?U3ZKakJoL3dqTUR6MjFMZzlSOVE3NkRrSkNLV3A0ZmFHdWNOaU40RVd2eUl1?=
- =?utf-8?B?SUhiZ2g1UDBjdlZyVTFsSjM3bTd2allYakZyRkp3R1JtQmUzeHhEZUtYa2VL?=
- =?utf-8?B?TU9mNFRjN3RlRFNFYWxUWmtMNy9MZEtlU0lYR0g4b0xabXVzek9JZ2F3dHQy?=
- =?utf-8?B?TFlDTis5US9vUi8vSFEyVFlBRTFPYWEyNTE4UnNKR3Zhendpd21CZkhVL3RZ?=
- =?utf-8?B?MVFFcGNVZHJRdWl5MmFjSmR5VEtEcGNPVlZYdVROUi81UlAvR3BZUEYwL3Bq?=
- =?utf-8?B?THM3SmZabmNLQ0Q3Tzl4R1psMmszUis3aURVa04zUnZvRzBzR3hYS0h3NVdD?=
- =?utf-8?B?V3ZEcjJSNUZTMTYzanNkMEhDLzZYYis2SThNYlMvVDBPUTNPckZYUU5yZElp?=
- =?utf-8?B?RUFCbklrdnJUQ0NrTVJBVHlaZUU5K2hwZ1l1VjkvRjZHY1FrWUI3SVZhL2ZW?=
- =?utf-8?B?SGk5Q0dyTXhINktrdCtmWS9jWFNZLzM4b3FWT1ZYamRvdXMyaXZMVFU1cHVr?=
- =?utf-8?B?T0c4NytQamdaYzc1cXdvREwyTU9EVUhiYTNpS3ZYTUpkTUtkNkdyVWkyMWxt?=
- =?utf-8?B?LzA3QUx0ei9tbXNqOW5iSVFPcFhscVRRZTNWUW85WFYrTWpERzBpR1BZNExM?=
- =?utf-8?B?cDliZ1p0QlVMWFpmQ1FNZFVaK25YSlJWMFg2dWZIMHF4SDkzUnJtb2hOTDBE?=
- =?utf-8?B?UnNKZXkvWWZuY0paTjRINktJVTVvUVJiYzYrNVdWbkxUakkwZ0VRUmNzVTVW?=
- =?utf-8?B?NVptU3pqeDVIdWlrcmU0bGljbitsbGREU0JSc1ZJZzdOQU40RkdLRGoybHF4?=
- =?utf-8?B?ajFxN29vT3Y5ME0vcGI2ZzRrM2tGbFBFTElwL0dXOGpjdjZnVzRRUFhLZDhV?=
- =?utf-8?B?Yk5KenBpYW1RbmMrUmdOWE5EOG11SDZRQVc0U3p3WjN4dUxkRUlEYk1tT0Vq?=
- =?utf-8?B?MXZ2RVQvNjUrejZnU2VHSlpESXdRa3JQNnNXNXFScC9hVVhETDNvdTROam5I?=
- =?utf-8?B?R0RvVjRFQ05BZXVEQ25nQjJOTHNIb1RzeldieEZabEtZQXY1NlJGbGlMZjBX?=
- =?utf-8?B?WlZOYzVwWlU5TnFxQnRuQWRYaXZSMG5JcnN5WjZWMkZGSUlDa0grOXEzQUlZ?=
- =?utf-8?B?bDZqT3kyQXNGNERFVzZIRzJkd0pEVTl4YzVxL0hFUWU3bkgrRm93eExNMHpu?=
- =?utf-8?B?VXRFK1FiNFkvRlFabTF4WUZQaWdzS3Z0V2lrVU1PUmVEV3JyRHRWV0xyZUhj?=
- =?utf-8?B?bjliWGZuRHJnNWF4OVkzZ3pJNStBTjBmUHVsdFdtNjNMV0lmM2xtekJESG5C?=
- =?utf-8?B?TnhtSEtoZDlSTm1uZVNQbFBmb2xTelh2b3RlQmpjZjdPeUM5MzliMlpWMkUr?=
- =?utf-8?B?a0JZZVNLMXNGSGtMVmdCNXMwL0xvY0xyakQ2MWlTNnVTdG5mUFBBbFYxeDVG?=
- =?utf-8?B?SUlCQlA5M0NrMTQxTGtRRUM1TlpqSXJzRmJiYTJ2RmtUM1NJcGtUTG9uOFBV?=
- =?utf-8?B?b2tPc1hUYTlqVGVydjQ0QTV3azFuNWpUTW0rV0V3U2krTHJzUDQrMlgwU1k0?=
- =?utf-8?B?VWI3U1FTMFh5VUcyQ0RnNzVFSnJPRFpFMXRKb0ZId0lmdVJRQmxaeUI0QS9x?=
- =?utf-8?B?T1l2SnFMbG81K1AvaG5sQ3V1ak8yZlRZek8xNnd1ZmVpZlJpUGk4SitrNGdV?=
- =?utf-8?B?WVZpR0g2ZzFzeVh1UENRR0VxRHZtbFZxSFdaV0ZBQTd2NGdJTTc1RXZwd1Yy?=
- =?utf-8?B?TTYzM1BZR1BVK1VTU2dYTjNLd255M0grdHowTjRESmlaMWh4MHY0VHd4Z25x?=
- =?utf-8?B?Q3pxN21ZWDlSWTJ2cmdOZVJ5aHdUeDJ2djMwQ3ZRdWM2MWthU01yZXZtbmlm?=
- =?utf-8?B?MzFNY2dZNFM4ajlZcHl6alFMZ0JqQ1BrWDZTK3Y3andpallCeExCNzlyajZn?=
- =?utf-8?Q?ID+ApfBugXYSdXzzSy?=
+	=?utf-8?B?c2RCTjdrdFN2U1BjV1NqUEloSzZsam5OMmJ2RHRTazRKRWFzU3d3QzJpSlFF?=
+ =?utf-8?B?bzZzWm5YVG5aZTdZb0wwNC9mNnhKRm96N3BWOW04U2x4MHpqWXdLQ0szTTRq?=
+ =?utf-8?B?Vis0M2NGclAzRGx4bGo0eXJhdnBwcjhxL2VDQjRsam1DcjZnUFZWSzNGY3NT?=
+ =?utf-8?B?N2d6eUU3TzVJcXhFMXEvOGJ4MmRUN1RYQTFVUDBkNGdEWVhNYjZaMkozME92?=
+ =?utf-8?B?SlI2RWJQK0poNm51VFlTbVJoNkI5b1M0NGd1aE92YjIvbnhUNHFpOHV2VjVh?=
+ =?utf-8?B?MGplUUQxMkhCalV6UzBXVUIzb1RLSXI1OERnYWlFd1NXQ0c2WFJDYVBkVjJn?=
+ =?utf-8?B?OEg3NUpUZzNVM0NaczNkZ0hUc0xWYzdaTi8ydXlNQ1U0WmhSbUMwalRzSlNV?=
+ =?utf-8?B?a0hrQkFkVXZJbnJFWk1FZStjV01YRFR2YUR4RjBGN1p4QlM2MzJPcmtVaXMx?=
+ =?utf-8?B?a09lT1FJQmhSd1RlNVlyeDBZZmt1VkFnV2hweXFZZkEzUjZDZE92N1VrMHRX?=
+ =?utf-8?B?anBkMFNmTDZFbldFZHFIMitId0hlbkswNG1JNE5DUXpUQzh0RitoQkUzYUJY?=
+ =?utf-8?B?cnVyQ0h5S0J4MmxyU0EzL05NRGp2b1p2b1R2U3ZaUUYxSWhjTHoyZGUzMHBo?=
+ =?utf-8?B?WVh1eUVSTkxYaWEyTXVQMVlJZmtLVnZYeU5QcHJRY09aOWpTbzRUakIrSWtK?=
+ =?utf-8?B?c2lYT1VYYm0wRWsyaktIQitsV29UWjRYOHAvc1hmaWk2TmVHZEo4S1o2MCti?=
+ =?utf-8?B?Qzhqbzc0TFBuSTIybExyZlJibU5Ub2ZmK1BIWVd3M21jZ0w2RXZtOWlQenFo?=
+ =?utf-8?B?ZTJyTXpVRkVXeXRsNEJBcSswNW5HdDczYUVVS2pnLzZvSnJXbHdDc0s2Y2VY?=
+ =?utf-8?B?T2FSRjNZVVQrc1V3RkNnVVpaclYwazU3WE16bXFMdC9ISlExUGFPSlM2blRZ?=
+ =?utf-8?B?UWxzSzJYaDZjU0RDejFDRTRqUjZFc0w1amVNaDVvRmFFSlVmZXNpZVBaYlBm?=
+ =?utf-8?B?YllUQ3pnRStDaGxYcVRmZktWS1VkbThmT2FvM2ZCT2hZVnJOTmJINVlIWm83?=
+ =?utf-8?B?SW9OSHBWdjZYdndWYURBSHJkZzNnYVUybWRRVzM1Rm45a0lsa2NaWWx4eGlv?=
+ =?utf-8?B?Nk5hTlpVT0pBT3c5TjU4QVBIN3ZpWW1VNlpSZWNjTys2UGlobCtzYk53a2lq?=
+ =?utf-8?B?U0dUZlFMTlo0SXhsbHd6VWlucUR0bU4vWGV1bm9wNm4xNXZ0aS93d04wcUg0?=
+ =?utf-8?B?S1dTeTFYY09LMGE2UHZFZTRlckJTdEFCcndNL3EwY2dJWEZKQmtuRFY2TzFT?=
+ =?utf-8?B?WTFlNndYRjIxcWNlbUZDc1VBV0hyeG1SRGRxbm5hVkovelNvNzVtUDBxN242?=
+ =?utf-8?B?VFBMYWc1UnNSUTl0dE1jbUNWKzN5NVFEOE44c29Ha3Q0c2JVV3RuandtTy9l?=
+ =?utf-8?B?MWVyYkhaMHNVT3ZBbnVXVWhXeVBRTG8rLzlhTC9nUTZmYUM0OVFXL2xPVk8x?=
+ =?utf-8?B?S0FYYXowTTd0VFJlWld0WEpYbFQvSy9KZ0U3TmdhcE5Ld3NIK1plTS9sWTA3?=
+ =?utf-8?B?dFgvQUdIL2lobzRBdFIwN3I3YTRUV1NzMnU0NGFqUXVQakVES0RKOStrdEt5?=
+ =?utf-8?B?Ylc5YnFwL3pwUE8rYnFjbEt6ZlJNbUJQdWxzM2FSMTNqWk13OGpRaDNtUXZX?=
+ =?utf-8?B?b1dCblYrSzVjT2xZK2RTWlNDQk1yNE13SVNLM05NelRtUXpmU2FGYm84MHQ0?=
+ =?utf-8?B?ay9jclNXYkQvbWVmQVpGbGI4ZEswRWN1SXhab3pCa2huWVNvb0prb25KaEs2?=
+ =?utf-8?B?d3llUzI3SzEwaWNCUk1DQ3Q3UFJDWlhCcThEM2dZUlZuRjd2N2NOL0xrYldx?=
+ =?utf-8?B?SzBvWFBVTmUxVzViUkRhRE1rRkNncnQ1SEdhNWpBY1NUSlJyYytZclBoRmVu?=
+ =?utf-8?B?TlJSbmxPbG1kTENVNlhleC9sZXIxZGt4a01Mc25SYkgrK1lUelpQUDN4bmho?=
+ =?utf-8?B?emN0VG05L3dPMy8reHBaa0YvdkYybGRsSXd3YTErOTFrbXVEVzB5QkVSV3dM?=
+ =?utf-8?B?TDMvT2RvUC96dlJ4VWpUb0E4QUlLcWVnMk5jSWFWZDhZSU1tcVFuRHpINVV4?=
+ =?utf-8?B?dVlaeUhicXRuR2pNb25wMXpoQ3BQM2lHTG1uNFlJWEFtdnhXbGFBZUQ5RytD?=
+ =?utf-8?B?eCszWFNTdGhFTnNkdVRDaVlXQ3ZwVlVEUGtUUC9wMXBCQkZEZGEzcENPc0NU?=
+ =?utf-8?B?ZUc0VXVpVmxLdHkxNlk5bkQzMmtVMlpyUWZNelZwZFNBZHdTYXQ2YjhpcGVs?=
+ =?utf-8?Q?rvceVhGp6Y2yz/Pcue?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f3821bd3-658c-4f57-b779-08df51bd9e18
+X-MS-Exchange-CrossTenant-Network-Message-Id: c84292c8-0d9c-4b51-1e3a-08df51bda2ed
 X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:18:15.4286
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:18:23.6078
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QshJmQdovB3+FoJEw/DUHC7GS7uxidVVwDlGRWN4wJlKv9dKyOyZVtDlDV9btFJr
+X-MS-Exchange-CrossTenant-UserPrincipalName: qq7l994aygPPpxivIXjp6k4o0EA5tmLlu1uLI9N5b0npxTJVjJ02ONShV8rmKlMC
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF0AEDE5C3D
 
-pmdp_invalidate() replaces a huge PMD with an invalidated one
-(_PAGE_PRESENT cleared and _PAGE_INVALID set) and calls
-page_table_check_pmd_clear() on the old entry. This decreases the page
-table check map count. When the invalidated entry is later replaced with
-set_pmd_at(), page_table_check_pmds_set() in set_pmd_at() decreases the map
-count again because pmd_user_accessible_page() still counts it as a live
-user mapping. The same happens when it is cleared with
-pmdp_huge_get_and_clear(). Then the map count underflows and hits BUG_ON()
-in page_table_check_clear().
+From: Kyle Zeng <kylebot@openai.com>
 
-Found by code inspection and confirmed in QEMU (pseries, POWER9, 64K
-pages, CONFIG_PAGE_TABLE_CHECK_ENFORCED=y): MADV_COLD (before v7.4) or
-mprotect() on an anonymous THP hits the BUG_ON() with both the radix and
-the hash MMU.
+__discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
+checking whether the folio can be discarded. If the folio was redirtied
+or has unexpected references, it restores the original PMD. Reclaim holds
+the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
 
-Fix it by only counting entries that are hardware valid, so an
-invalidated entry is skipped, as commit bdda2887cbf39 ("riscv: mm: exclude
-invalid THP PMDs from page table check") did for riscv.
+Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
+without taking its lock. A concurrent munmap() or whole-VMA
+MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
+VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
+write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
+does not repeat the skipped page-table walk. Once the remaining VMA
+links are removed, the folio's positive mapcount no longer guarantees a
+live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
+unprivileged user reproduces a KASAN use-after-free in
+folio_lock_anon_vma_read().
 
-While at it, remove the migrate_vma_collect_huge_pmd() item from the
-comment in pmdp_huge_get_and_clear(): set_pmd_migration_entry() no longer
-clears device private PMDs.
+Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
+the discard can still fail. Concurrent unmap and move operations then
+have to synchronize on the PMD lock instead of skipping the mapping.
+Clear the invalidated PMD only after the dirty and reference checks have
+succeeded, before removing the rmap and withdrawing the deposited page
+table. The full invalidation retains the TLB flush required for the
+dirty and GUP-fast checks.
 
-Fixes: 641d47d4c963 ("powerpc/mm: support page table check")
-Cc: stable@vger.kernel.org
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Andrew Donnellan <andrew+kernel@donnellan.id.au>
-To: Rohan McLure <rmclure@linux.ibm.com>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: linux-kernel@vger.kernel.org
-Acked-by: Usama Arif <usama.arif@linux.dev>
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
 Signed-off-by: Zi Yan <ziy@nvidia.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: David Hildenbrand <david@kernel.org>
+To: Lance Yang <lance.yang@linux.dev>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>
+Cc: John Hubbard <jhubbard@nvidia.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org
 ---
- arch/powerpc/include/asm/book3s/64/pgtable.h | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ mm/huge_memory.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/book3s/64/pgtable.h b/arch/powerpc/include/asm/book3s/64/pgtable.h
-index dff8790a047db..d3808c3560703 100644
---- a/arch/powerpc/include/asm/book3s/64/pgtable.h
-+++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
-@@ -1091,7 +1091,8 @@ static inline bool pmd_access_permitted(pmd_t pmd, bool write)
- #define pmd_user_accessible_page pmd_user_accessible_page
- static inline bool pmd_user_accessible_page(struct mm_struct *mm, unsigned long addr, pmd_t pmd)
- {
--	return pmd_leaf(pmd) && pte_user_accessible_page(mm, addr, pmd_pte(pmd));
-+	return pmd_leaf(pmd) && pte_hw_valid(pmd_pte(pmd)) &&
-+	       pte_user_accessible_page(mm, addr, pmd_pte(pmd));
- }
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 716bcf6873656..72322bb86ff4f 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
+ 		return false;
+ 	}
  
- #ifdef CONFIG_TRANSPARENT_HUGEPAGE
-@@ -1331,11 +1332,9 @@ static inline pmd_t pmdp_huge_get_and_clear(struct mm_struct *mm,
+-	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
++	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
  
  	/*
- 	 * Non-present PMDs can be migration entries or device-private THP
--	 * entries. This can happen at 2 places:
-+	 * entries. This can happen at:
- 	 * - When the address space is being unmapped zap_huge_pmd(), and we
- 	 *   encounter non-present pmds.
--	 * - migrate_vma_collect_huge_pmd() could calls this during migration
--	 *   of device-private pmd entries.
+ 	 * Syncing against concurrent GUP-fast:
+-	 * - clear PMD; barrier; read refcount
++	 * - invalidate PMD; barrier; read refcount
+ 	 * - inc refcount; barrier; read PMD
  	 */
- 	if (!pmd_present(*pmdp)) {
- 		old_pmd = READ_ONCE(*pmdp);
+ 	smp_mb();
+@@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
+ 		return false;
+ 	}
+ 
++	pmdp_huge_get_and_clear(mm, addr, pmdp);
+ 	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
+ 	zap_deposited_table(mm, pmdp);
+ 	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
 
 -- 
 2.53.0
