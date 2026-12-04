@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796416284;
-	b=ixsoznP7cdQG98gXrqoxU7L140aUtkO/UTV31oQYQETl/AiQfTD6zr8IlB6ilz9FWJrx
-	 iSCVQWUh2srnymNn4vzFCEALj5dXCDLfMN2tNBGBEvDNeSnDogkRtbyAEdxwlYXEqx4ca
-	 OAbR6TNMQayM60/Rqt3xsM5iEIobXLZnuPu+sbNizWEqAM6Js39ac6m50RoDcmne8US0Z
-	 gAMjFASdDEZBUoaNZkmJpJa29K0eaFMl5D8dblbaIXy237CJ91/sALJuuP6isR4torjbY
-	 Sixpg0CwtM+IKtOKeZr4h2GVJS0V3gqAoKtv1Ph1bwSllraYwG/UYbIu+6+VDFm0RBA==
+	t=1796416290;
+	b=qfgPSxZZKUUQx2IUBEQfasmr7XT7hGR0nbqyllxwlZ2VxEpnQG1HjZMHpep3IpRyNRGw
+	 zwT44re1cdfXJv0/MLtdhJDCYN4RFF2hmGzTbVmNZKncLhKROUaTkPLEXDoIvk8DNJfqN
+	 bOXNfCphAfsTFqsZWKX01QQ6SQt+NAj0w+gi7GUg4G0+NB/O9WAAYij45t0eW8pT+3mdf
+	 /Vi/C/UkxYpP7cBQbq6KRmjo2pXioOKGrC55GuTqlObA/jzstekTCtpyqGjs+AhTc0hFT
+	 35s0bsjnbK7UXq0b7wnpPhQMcLS6R3ZVIrQFQKxu58g/ItAeqA1NkDfwYJUY7OtOpug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416284;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4RMod6AXFnD0izU0DN3QSu1u0f3K8w+/eDHxbcmSH9c=;
-	b=pmZ8ypMt8e0w+r64agjbHnB+kP1JpcqAGGoj+4G+dEngvsYVHhpfXnAongqj+58nLhdh
-	 xJ0/T5N4VYvo79WgMb+3PQj3e102lIjFM5vPr8wG/ZVV2N8LGOemHHmxPIGJxTZ80Pvxz
-	 bK5n6hw256i+pLgJesMlUss4sojVC6Ix8rEIjAfHjDfxs2h+vNMFNI14IUwu7EIZmsFTL
-	 kT9AFVHH08uPmdOjs1p6ent2OZvRV+m87OSH0gEKKd2/r2gEUyqefmb7T8cIsKX4khKBC
-	 CrSJqh6mvuwxvr3lIpRo55HilvwNO3nDm35CHHPP5zgn20Fb6z5R1vwB4ZIBHk7lXEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=sLSf4p7wjjIL6oI4mw3GTsmVIk9G+0orwjkC4hkyRAI=;
+	b=Q8/wdHYqrJSTq49oNQLInHwp/SlEhjZpitO//wnMcwUUJr+8tnw6f47cixwC9qTONwO6
+	 vDm5qJwSqrU2+youXK91DL50+mYEatTbeDE69JcoWuUGHhUV4KTpdPEpx7Tdkdy/qnYCL
+	 3/0xFiRhU6offX7/JZSgrz7vo+J+dpy13w7WH+aTfpJmEb6p6JdTa5vaO1nkukUWlILAq
+	 QWl5gJDOiaeKQqtMtJJrNT2pbGgACWNQrOzfQZvM5NpgLONTNaZOJUPz68h6fYsD7gHh4
+	 zZYpwBDB/7F0bVKuMWXUVHWKmzZvEj8zO4dQuadE41AJit7CJFEMz8C4by9GOb/T74w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfZ3k8wc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19BC606A322;
-	Fri,  4 Dec 2026 20:31:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfZ3k8wc
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796416283;
-	b=so4lJ8LCx2Bkx+g+NQAioN6NNk1Q3tQ7lUAKwWOKDHD7xsf6mVqtdcSEVETWqZtTKmAH
-	 aSYGFUAPyzZhNUbMh2mHvbTNdct3lfRKF6+2dl8O8LX2wsd7iqeL3xwHwlf/HMwZnkWkQ
-	 geAw0Sn3aDmQxw44OFKsppnfAHsd8r+TGAVPDdIZyX+FDtdKfMJNm6LHYi6hT5hFH6wVz
-	 4RtUG8XgUwYPPeEQ2M7gtRj+vkadnQD0K28HeljD6gBjIiQSP5FGDBbtDIYshDa3t1+pD
-	 1uXfu+hhRWJDeExor3ksM65QeuldwmKCL6pSDNnPb7sDON2y70ZuJAZxSmoTcjZe+HA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796416283;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4RMod6AXFnD0izU0DN3QSu1u0f3K8w+/eDHxbcmSH9c=;
-	b=elqcYe+TMITLZhrhVF7ATBOBWj685CuTe74J3McMKZVmXs9Ew2jAuJ2NQscNntGLfe1X
-	 CaoNhpwiljwHhYLLlkUOtJVlU8AHb5r5j/R8dr4KLZbxMWUAQANmZOwsHngsWXhO1nVXk
-	 Mk3Z0D6pXuY2m7NoAe4WmUce740H/AEPZxuw71pmPjlsHnUt9YOOLS8NC70VjERQ655HJ
-	 B3OCO0Q9PsN2Y9K6bfavzxHeLs9OfYEqPcRC7ZrtT1xZmpJ3Kay/WnC3WUaT/0wggcc3L
-	 fi2pn72Pjl3g2UmUvdbUiagnmQbHuLHRlzDVkDMPX/ZJk4Pb8T3G9s2CuvsDgO3gkzQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Yl/dgBOz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 390771F00936;
-	Fri,  4 Dec 2026 20:31:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416283;
-	bh=4RMod6AXFnD0izU0DN3QSu1u0f3K8w+/eDHxbcmSH9c=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LfZ3k8wcMPCLX4xO/kMBojX0Gdg/IutDOEgA891DQc6RZL3O5j4MflQJX5bPfDmbD
-	 xZNidmuwPrMraNK62YQ6cqBYxyQHREMi9G/3yA2CNMMD9NRIcR8nutzwQw2jja6hgm
-	 Q5AYvl6VTn8Q8KH8iettcYaRIGWWwgsHwBdn/hG4n+nyi6eZbOhofcWQOfotnoDdO0
-	 DBKlyUQlffgwZPE9i00EnnNotSkVFqUFJd4s1aFv2tefZOxxMYbSq4ZMtoxnSbhKwO
-	 VpIcY15y+69E9vGZOYWf4QqigB/ghVW0WOFgC3NUFSxgISH5Jx8urpQpJ1F7wsMaY6
-	 r8H/zxZ1xpF+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 995BB50014;
-	Fri,  4 Dec 2026 20:31:22 +0000 (UTC)
-From: GitMcSwig via B4 Relay <devnull+GitMcSwig.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 20:31:06 +0000
-Subject: [PATCH] ALSA: hda/realtek: Fix woofers on Dell Inspiron 16 7640
- 2-in-1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F02606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:31:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F02606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yl/dgBOz
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so792388fac.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:31:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796416289; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jvREzJbcBauK3oEfkkfoY5Pqi6aiUrwO3Q7nrQRUh8X82l6VnUVwJcHM5bfPVnK9e8
+         nN9eBb/27Z/o578KWjbayXYLbmabLBLjNQfN8QknK1CfCtFJJZWciMiGbMCsqBtuQyfy
+         34Vr5BUtxwh7TRnKUwO0TOZAnJscrAG+PO1O9grT2aai/IFnLUOJTwgFr31Y0YWP7MVj
+         yKckcYIKMpa/j98md1CS91ptHEnAxiQBmLPibe00oAuXh3nYDRmqTkZGxbr90ZqQIYau
+         wpJJ5Q/kyauJuzx504csEpKziHay+NkivnLgr54G8ed3bmoypCFOqaQtHgULXd2qP1uK
+         lWBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=sLSf4p7wjjIL6oI4mw3GTsmVIk9G+0orwjkC4hkyRAI=;
+        fh=M2pREO4ZB7YhfvUZYi4/XeHMLwpCnFdPwKbSrVX7EkQ=;
+        b=OVP2oQW1sSNGTEc3qDgWrRGaEgtlOYL6aqZ2kb6Xo+Aek3UDKS0Ik0C5p4shieeojX
+         Jjm3mqcnyLGlB6V/J1VIdj6EcCKecdVYMDKqWyZ+9pIfzWMhK2UO19wWQVRtY+KERpfS
+         JgoO3mg83XKkMqvHNClgRAJjFKz6D5ToRt2rvm31yCOemawdT+MIZU6WtwfZdmdXgJEg
+         oCg0WPlw1HcLJQMpY6I18p0bR7U9FuY7i4xNk6HFz/y+I7fJYjL5uI4kjSvYOyuw27jo
+         nqriNGF/K/zMTag2JVy1bT1oqmOa+j8MvZzNyCz5Qyv0OEhgmFiG/5/+H69Uk1pq53JN
+         WSaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796416289; x=1797021089; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sLSf4p7wjjIL6oI4mw3GTsmVIk9G+0orwjkC4hkyRAI=;
+        b=Yl/dgBOzgKYwZS+7IuEabiP3sqHsmYDzjnZlYQFYxaKxo75hN2Pi2l0+5854aqbFSd
+         /gsoEB7r6qYSGWwV2KPrlweOajrGy/2VKicymbCr+BdFtS1Ya1wuna1fVUA3G/VM4yEl
+         pgFsSHUkEAmWuO/8xqZUo8FF2S/mHS8Oe/n+CK40y39id9FI0Sd+x/iTjMv8bpdZWCll
+         2M9Fa5n196UbA7pZCeEEiJsbFnFszF7Oj9YL/49MnEnjuOWcp/q3c0quwqAI1vXUXQy9
+         aW62VGvqSTeJn/krrhguWlFnOWGWEVika445HWQZSvnySW+QFWPMMIfJ2xw2DcWzwJvK
+         xfgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416289; x=1797021089;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sLSf4p7wjjIL6oI4mw3GTsmVIk9G+0orwjkC4hkyRAI=;
+        b=VpnxvXGmhJ4ybHmK399lqSx5glYb93e0yptKs4VY3fCIARFXB6ooA6giqMIac1r2yt
+         48xscYUQmOXUPuklzLh2Znj+siXbhXelR3litxpaWuitn6aDyN0ZzQq8EAhM1eIAbSLO
+         5oen7T5xD0RiSQzyDF8dWjUEZwUuiUL0pXIu+jC/6Erfyw4Vky9t3oEQAwKxzdMfSyEC
+         tOdYW4gw5RJwu0rsGjE4bOtOqk0IGQw3ViYx5BGZwDhW6exBbmT81uKOtgQP/CEtIHTM
+         xC9mbzUBFDsCRa/5K43j8Fz80sIhIF3HktCr3hGh8WgA3wDO+HhmcvGCYlwiica7DpJF
+         cxJA==
+X-Forwarded-Encrypted: i=1; AL+hErF9hDC53XRI8HVM8lcoYOZ888zaxuDJfChsAvK9Z9XQZPdK9+fSDWnZK3rFVbMJCqia0rxWssNFWd2YosQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VionbpS99N69IITYCuWJ/H+SEv4PbgkFqNkxsip2TcqW8yAYt
+	1uK6Vyc1cVKKtazKEdY6WYTSTSu1diCozepvDbysW5JTOUoOmV93w11euSmkEV7cKN4wd/4rIuZ
+	nfvrhua72ZEnaTaKo4BbmhuK1xf28q3I=
+X-Gm-Gg: AZFdTZfRnuJ7Rm6Wc1208d8pa961o+BITdocRChysnLM1Sijg2HTrdiLalxT1e4P/gk
+	mygrNgdoRUnDj328kIQuejitg5aZd+JAddyoBVDXBNOwc2ri8EG2lhcBGxVOjIkoXyWTbWkfXF5
+	6R/spHUzLddhjKs6usDn25H7VHmxJVPDAeUo5FDiO4BEgtoVdvKaD14Ij5g9lqfTtVxuattUNMn
+	GGInfr1yo4lIH8RGqHmBBRUp9k+mxWabsdmIPn1KMb0ybCh0/iQ/3eIjh7ROARFVSz0Z+gBKsi+
+	19jIycX+z4VterKqStb8J5uDCUDfSAwzYONS8WuCXDwqnkAlVENxeIeYFO0M6tS0Oaq2XMMyjOn
+	QPFqSiUb5EClKkreF9vIsCthA7Xoxk4cIMVFYHoeCh3gVPADpdl0cvLytNkR114caaaOhQ8daSn
+	rGkSCj88OxGMj3TLmDjW2Qw8jqx9COu6FsT1RbRkUnIbtHeqZOvc6N
+X-Received: by 2002:a05:6820:1c92:b0:715:10ef:578b with SMTP id
+ 006d021491bc7-71bf21ac234mr2756281eaf.62.1796416289126; Fri, 04 Dec 2026
+ 12:31:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,99 +104,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-dell-7640-woofers-v1-1-4366d1074041@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBtQk4SuEi38mWogNBQqkO6et
- PwW71UolJkKTF2FTBcXTrFB9h343caNkEMzKKFGqYTGQMeBZtQC75RWygXlYJ2WyhvvDLTuzLT
- y8z/n5X0/K5XWUWMAAAA=
-X-Change-ID: 20261204-dell-7640-woofers-13ab412c7cb7
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, GitMcSwig <GitMcSwig@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416282; l=3125;
- i=GitMcSwig@gmail.com; s=20261204; h=from:subject:message-id;
- bh=eyhsehoyjpdGtDfJKHqR0/d+XRiAmFuLFrxHd5AmjD0=;
- b=Klosd4ALsp9+GQQz0G9TQS2eJ/D0W9cx378JMa1UDM3UiJ54s4kOUM5DWuVuG1BTd6ftL1xM/
- xjXkWjt6uAND3AhoJmXNaMxfdjxjeobkMvxF3fDNxp3fk48LH8M+shC
-X-Developer-Key: i=GitMcSwig@gmail.com; a=ed25519;
- pk=jlzhjRcoT66PkdXooHn7jApHBhMrIYPnioybYJ7wup4=
-X-Endpoint-Received: by B4 Relay for GitMcSwig@gmail.com/20261204 with
- auth_id=1745
-X-Original-From: GitMcSwig <GitMcSwig@gmail.com>
-Reply-To: GitMcSwig@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261120090022.44526-1-dennylin0707@gmail.com>
+In-Reply-To: <20261120090022.44526-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 4 Dec 2026 12:31:18 -0800
+X-Gm-Features: Aa3M54okLixln3VzqT14IFXv-UgbOhdVdudzpD8A1wZIEa4eUPBXxLFTJH6nK5A
+Message-ID: <CAGEkeHcFgMC52C6JTvFNvf764u1Ywk=4wRF8+CX4nhLwEkO5_g@mail.gmail.com>
+Subject: Re: [PATCH v2] fs/resctrl: Use open-time credentials for task move
+ permission checks
+To: tony.luck@intel.com, reinette.chatre@intel.com
+Cc: x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com, 
+	babu.moger@amd.com, ben.horgan@arm.com, fustini@kernel.org, tglx@kernel.org, 
+	josef@toxicpanda.com, linux-kernel@vger.kernel.org, 
+	"fenghuay@nvidia.com" <fenghuay@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: GitMcSwig <GitMcSwig@gmail.com>
+On Fri, Nov 20, 2026 at 1:00 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> Writing a PID to a resctrl group's "tasks" file moves that task into the
+> group. Whether the move is allowed depends on the PID written, so
+> rdtgroup_task_write_permission() checks it at write time, applying the
+> same cred_ids_allow_move() rule as __cgroup1_procs_write().
+>
+> It checks current's credentials. That may allow a less privileged
+> process to trick a more privileged one into writing into a fd that it
+> opened. Commit 1756d7994ad8 ("cgroup: Use open-time credentials for
+> process migraton perm checks") closed the same hole in cgroup by using
+> the credentials saved at open time. rdtgroup_task_write_permission()
+> still uses current_cred().
 
-The Dell Inspiron 16 7640 2-in-1 (SSID 1028:0c96) drives its woofers
-from pin 0x17 through two TAS2781 amps. ALC295_FIXUP_DELL_TAS2781_I2C
-chains to ALC289_FIXUP_DUAL_SPK, which ties pin 0x17 to DAC 0x02, and
-the woofers stay silent.
+Tony, Reinette, gentle ping. This still applies cleanly to tip/master
+and linux-next. Could you take a look?
 
-Keep the TAS2781 binding but chain to
-ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS, which puts pin 0x17 on DAC 0x03
-as on the earlier Inspiron 16 Plus 7620/7630. All four speakers then
-play. Also replace the "Dell Polaris 2in1" codename with the model name.
-
-Fixes: ec8f26092e52 ("ALSA: hda/realtek: Add ALC295 Dell TAS2781 I2C fixup")
-Cc: stable@vger.kernel.org
-Signed-off-by: GitMcSwig <GitMcSwig@gmail.com>
----
-Tested on the 7640 2-in-1 with 7.3.4 and 7.3.6: all four speakers,
-volume, mute and headphone auto-mute work. 1028:0c94 ("Dell Polaris 3
-metal") uses the same fixup and may need this too, but I have no way to
-test it.
-
-With this routing the generic parser exposes the woofers as "Front"
-(volume) / "Speaker" (switch) and the main speakers as "Bass Speaker".
-Master drives both, so it works as is, but I can rework it with a
-dedicated fixup if you'd prefer clearer names.
----
- sound/hda/codecs/realtek/alc269.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a4b433387..f2d6fdd64 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4594,6 +4594,7 @@ enum {
- 	ALC287_FIXUP_ASUS_ALLY_X_SPEAKER,
- 	ALC287_FIXUP_ASUS_ALLY_X_I2C,
- 	ALC295_FIXUP_DELL_TAS2781_I2C,
-+	ALC295_FIXUP_DELL_TAS2781_I2C_TOP_SPK,
- 	ALC245_FIXUP_TAS2781_SPI_2,
- 	ALC287_FIXUP_TXNW2781_I2C,
- 	ALC287_FIXUP_TXNW2781_I2C_ASUS,
-@@ -6312,6 +6313,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC289_FIXUP_DUAL_SPK
- 	},
-+	[ALC295_FIXUP_DELL_TAS2781_I2C_TOP_SPK] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = tas2781_fixup_tias_i2c,
-+		.chained = true,
-+		.chain_id = ALC295_FIXUP_DELL_INSPIRON_TOP_SPEAKERS
-+	},
- 	[ALC294_FIXUP_ASUS_GU502_PINS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -7769,7 +7776,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1028, 0x0c4d, "Dell", ALC287_FIXUP_CS35L41_I2C_4),
- 	SND_PCI_QUIRK(0x1028, 0x0c90, "Alienware x16 R2", ALC289_FIXUP_DUAL_SPK),
- 	SND_PCI_QUIRK(0x1028, 0x0c94, "Dell Polaris 3 metal", ALC295_FIXUP_DELL_TAS2781_I2C),
--	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Polaris 2in1", ALC295_FIXUP_DELL_TAS2781_I2C),
-+	SND_PCI_QUIRK(0x1028, 0x0c96, "Dell Inspiron 16 7640 2-in-1", ALC295_FIXUP_DELL_TAS2781_I2C_TOP_SPK),
- 	SND_PCI_QUIRK(0x1028, 0x0cbd, "Dell Oasis 13 CS MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1028, 0x0cbe, "Dell Oasis 13 2-IN-1 MTL-U", ALC289_FIXUP_DELL_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1028, 0x0cbf, "Dell Oasis 13 Low Weight MTU-L", ALC289_FIXUP_DELL_CS35L41_SPI_2),
-
----
-base-commit: 9cef9067672e1bdd71b397264d03515ffed099f7
-change-id: 20261204-dell-7640-woofers-13ab412c7cb7
-
-Best regards,
--- 
-GitMcSwig <GitMcSwig@gmail.com>
-
-
+Thanks,
+Hungyu
