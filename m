@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376974;
-	b=TH9SfFS6seiDg0aCGxW3DqDYOdmhiFVj5qD8EGry7EkM8bZahl4ljNBzMY84dyo4H7Gr
-	 j9zFOdbImABFYYtgAMRm4SWf3DBQ+rhgzp7xNfgT+jhC9gt7eYotWshEDjFX6PO/tS63h
-	 OY8CER1sOl+r3ARnx4qyc+JWsq/93a0v1PM13xD6yDSp48c3x5mvau48k6sdpQxFfPobI
-	 P8S4i4AEFQobDuVhiPpY6zlTyJHvb1DgFhDKximyVFRw5PFme2iVi1ieFXeEcY+aglW3h
-	 eA9W/3kvsyLEggy6gxmgAFRgzUTtSX/ZBZC9UgEk+mpqjStPt/Kv/qodCqkVuKnuMng==
+	t=1796376996;
+	b=DzTvbPN90+fFGLqvWZJzSujyPlE7QBOmeu1J25/L3t2cmGIYjhMGaFQ4VRh0ZAL2NGqu
+	 LLbs40c+h/0U8pjlGwMfCHGGcwo8AkEjilqxJzN0/PKb7M10/vXTF7gk1T5ZtFH2CpuV8
+	 BL4VYx/SSowXOTSdQwNp4Y7atfNl9BKP+3itDwZNSdjMYGjnFIRVQTp5e2Xx7f0LDogTX
+	 LdMjbFYoexs92sHJDTUGrXFFaDSRzGduTHKCl/o+pqXGV9/td6fGdSg+931VfJSyM3V4h
+	 qiVjusADsXgjIRFNlZIcPNhHBB/EfcPMBz20UzUEzqBMeHgE8qbWjzvR/okfhiatNhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376974;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3fMRxyUcAmed9zU3lc6tvVjmc+X2M7uyqXGo0pFR9BA=;
-	b=SwstBHBKoT+uqEsrIqbgYZGdQmM8yKSDj2AnjYu4DBDMsgictUgq8LpKnHKY68LFuxBz
-	 HnwaNHod0EK4GfrNAXOlcAIQou8/+mOps8hH4oQOAXtTtfe0TWovU3JaQMR2xsVKFT2LU
-	 p4D0fGPq930Ngt8Nvw8mr6nLlUng71d//3h+jFucMveJktM07QIomCK3oBLi71fjUp1on
-	 Pqgcj886QCZllXAz4Dw4ZeMI59OKFlFsr89Pv3BgHeTXfO/lEzM33urZbtYJDLJWUHb6D
-	 vPbjD1ojupvap21NaNJ+nQJOL7kshROOZC7tS+GrTjevFwvEDi3iQTrtduj9+FTiYCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376996;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=mXr55p/uAUB9E6wMzJXITg80dvTBSIxeyn+NUzMKnUQ=;
+	b=njTMevcudixB2DxxIfk+gPG/2cQ3k+n0oVHSFWTqZc+SIrfr7GOBUA3VUsC51YTdGhpj
+	 6knlUG1K5mgpcBqV7OjJYwtv4XZTGz8pHeif7TAjx5HdzvxF+URpKIst+ifh5DLfUrIkE
+	 Bufzj4/hip5ZLs+jTqaORiFjEB5KvJ+REl5fwlSZvX4B1Q6IguOPy5hjWixbZrkogU75x
+	 Orf2UUzRZNXhs8LRTiibkXDDRxWrW2VEVF6qFezCvuHK0t14IVVv87q1ppdD9lvgL/psN
+	 aDC85hDilVDJ9fRO3m3EI5+2mxdt9XhsVSaFEgkWWQHwz2zlWgicSUmJ2hooqyJaDxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78982606A682;
-	Fri,  4 Dec 2026 09:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78982606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3fMRxyUcAm
-	ed9zU3lc6tvVjmc+X2M7uyqXGo0pFR9BA=; b=F4zSB/i0AzCmRkeJNILUhxQSJC
-	DkhUrj6LHu61fugFDbxtOTUVhDElmcLs6TUE/knPiV/4EBiEmcpEGY4EIQq/1nYP
-	PfjYcaccy2gDwtoTdKRphPev1oGz9j+NPWUnRpVRfG3B00Up/e5uuJbQeSG6pXZl
-	ssC50x8KCa6fzULiA=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkC2+v+CiRJrxg2LAg--.14895S2;
-	Fri, 04 Dec 2026 17:36:03 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
-Date: Fri,  4 Dec 2026 17:35:59 +0800
-Message-Id: <20261204093601.9900-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nKrGXqfT;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8094606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8094606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nKrGXqfT
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E85F14E41881;
+	Fri,  4 Dec 2026 09:36:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B5528603C4;
+	Fri,  4 Dec 2026 09:36:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D22111EA187F;
+	Fri, 04 Dec 2026 10:36:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796376993; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=mXr55p/uAUB9E6wMzJXITg80dvTBSIxeyn+NUzMKnUQ=;
+	b=nKrGXqfT1gMFUViNDYhkN5SwYDtV6E7GkB4sV0P2jpD/8Y4ysIwAVbdmv2xK+wLnysZPEb
+	LlaCydhQQKxUZBr5Jh44KJsaqsMekjsG4QBCsPR+J/ZstmOYrRhkh0zdGfPfa3ezKaKPlE
+	2t7ngJbIbK6U46aBN9zAjfnRASGoAMtSjM45ss4eEcxCNCFTwXDiuw4GPqjftRdTYODGzJ
+	FzFoI8IKtkgN0cyak6F++2cND3qRVyiuBQIGmCGbz71bPINzpsuGP4cLPv3zqViVIjEWHL
+	aVLUja3LvUOA7hcvDrBm/09hOGooAl7q534pMqympTzCMEbmCBP9+z5C8ClBMw==
+Message-ID: <5044bc7b-5e72-4a64-8ad3-ecbb78dcb875@bootlin.com>
+Date: Fri, 4 Dec 2026 10:36:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,59 +62,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkC2+v+CiRJrxg2LAg--.14895S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF4DAr4DCw1UJr18XF17GFg_yoW8Gw4xpF
-	ZxKay5tr4DGr42vF43CF48tFyrCan7GFyUKFW7tr15tr15ur1jgr1xKryUWFyIkrn7Xr1j
-	9r1Y9F48GF4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
-	4fMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
-	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
-	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5v-e3UUUUU=
-	=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE2DaAADsO
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 05/11] i2c: cgbc: Use plateform data to get bus ID and
+ adapter name
+To: Peter Korsgaard <peter@korsgaard.com>, Andi Shyti <andi.shyti@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+ <20261130-cgbc-i2c-storage-devices-support-v8-5-83734a668a98@bootlin.com>
+ <axAkO0pVqJYOlm5x@zenone.zhora.eu> <87ld67v1mv.fsf@dell.be.48ers.dk>
+Content-Language: en-US
+From: Thomas Richard <thomas.richard@bootlin.com>
+In-Reply-To: <87ld67v1mv.fsf@dell.be.48ers.dk>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-This series fixes two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
+On 12/2/26 10:00 PM, Peter Korsgaard wrote:
+>>>>>> "Andi" == Andi Shyti <andi.shyti@kernel.org> writes:
+> 
+>  > Hi Thomas,
+>  > On Mon, Nov 30, 2026 at 03:28:13PM +0100, Thomas Richard (congatec GmbH) wrote:
+>  >> Obtain the bus ID (from the BC point of view) and adapter name from
+>  >> platform data. This allows the specific definitions to be removed, leaving
+>  >> only a generic adapter definition.
+>  >> 
+>  >> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+> 
+> NIT: s/plateform/platform/ in the title.
 
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
+Oh nice catch. It was not found by 'checkpatch --codespell' nor Sashiko.
+Lee, should I send a new version, or can you fix it while applying it?
 
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
-
-Changes in v2:
-  - Patch 1: publish the new buffers and geometry under
-    dlfb->render_mutex, free the stale shadow buffer directly, and
-    validate damage requests against the installed framebuffer.
-    Patch 2 is unchanged.
-
-Based on v7.3.5.
-
-YuanZhe Liu (2):
-  fbdev: udlfb: fix shadow buffer handling when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
-
- drivers/video/fbdev/core/fbmem.c |  8 +++++-
- drivers/video/fbdev/udlfb.c      | 45 +++++++++++++++++++++++++-------
- 2 files changed, 43 insertions(+), 10 deletions(-)
-
--- 
-2.34.1
+Best Regards,
+Thomas Richard
 
