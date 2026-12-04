@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384593;
-	b=d/6GwiTQqwaTqV3VcTkO8Gt8sKaK0SoopMO0qBBzq+BKO3OcPl+mGXdOgsB6yd3lTdqG
-	 1jtoxQ5UeN6WcDZfBXuQ+mLU1uzbwVUkE723wXSo9ng8b3GfVBJFIrRDTS4BnnisS5dPI
-	 QQ2+a8w/oC3vF13GcDehHGIE5V5c7KFlqfLyVCfqF9sZZ4cUPGLNsw3093LSOyYGdaFUN
-	 63tVTZUc5IYWdLDAcndgW8/gEfitjVYfMeCXlWL7//8HwRIEEydoqeJ22UVt4m11ftWj+
-	 IA585yrKPyO5Km1FVU9N5QLSWqHlZbYg2jkH43gYFxpgeF097YipS+unu0gD0v+LyFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384593;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+dvOMN7/1x7H3mXptIwNA2qZe/3rfFD6HJcVgqdu23c=;
-	b=2YTi6c1cNtGdVKUL7TusOholHWR9A66V8HSMRa76pU77RcjkaFsWOENWF8j/InjseD9b
-	 oL9Xuq2VRr0+Whp1VzwShaMBCIf7nx09mHwMHk2Eogacw3KiynE1SXu51Q8D0aPiiiWYg
-	 MmNi/PwOsngJkg4fuNOxV6ykT+L4C2IOzjhhPfGECC3O7YbMRgoietyCqX7IXB3Ong0iD
-	 0SCR0ssDXh6zE/BIU54pJcq/qeCnIiOKQ/4LJfcyq9r6b6tF1KtmQ96mF6lFmPiUe8rHO
-	 vFP+5T144jh3xoz2GPhZ/2hQNjpleV95eUAaeMO/sPqGaoAl/mwc5J4iQTZlob6eqUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796384607;
+	b=qfPE+CPBIsl2taZBQPfcwYm4IBKvRBVCw0jOWS14hpL88y+Jcgt10t9XAqtXXLRuiCkM
+	 1ye+5tHxfTmIAOS/4XD1vycI1Zrv6g9Evu0rMO0hHu1HhVa+VEZ2755ipAeCgjV3afDCJ
+	 9xh7inoIpdTaZW2UBUCtmuYFvVT/Q8BW35jvRObhL1RY7ARDaCDF0nCtWVvJCiUPsgGsy
+	 xv+YnoI5H8EDQeBOsXcomYBUbnSUkX4aZPDkEapBSsF/d0ovynAYO771T4ylqJdhzd3qU
+	 VrCwVmrTz1KeMk7fXp6e+Qi7VK84PhTgioQkS0fR5zWsS/+iqNg0IwK1UdjlMzFRNBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QWtCkcfeR3gFV+s5MatZEQqrscH1+YsOQamzjb9yn+E=;
+	b=X0O5dEOb5VdPWTUR2Jt8pFNWMx8naye69mzUTbsSBhbKpUgo1YhhMfALCg36iDa9V0A/
+	 tFjTjdnacb+z2yZC6RERZUQrKTHRB67CWAoPZTvEd2c9b6OC9V8WgdSdkl+PT2jWUQfsN
+	 ea1IcFblFbtk19J5j6PekT1vSPwT2abNNg8TbY/STYqQbdElPd96DnyuWP0FDeHw5SEU8
+	 K0ePcc39Wwq91sYtvoXpsSJNmaPqpB7BwxgfEUqG2tw76BplDTszau5tIbzwq1a4Q1CAG
+	 TMoUNqkveq9yK24Fiw5YxxjR7JSttbJgcEjN1kjRH9R5z+0ijnMLHolreq1G3RjUBJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V1lrvrPU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22BC606A322;
-	Fri,  4 Dec 2026 11:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22BC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id D31953A4;
-	Fri, 04 Dec 2026 12:43:10 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id BD45E60CF5CC; Fri,  4 Dec 2026 12:43:10 +0100 (CET)
-Date: Fri, 4 Dec 2026 12:43:10 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-Message-ID: <axKnTqO7TXbMx43H@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0647606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0647606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V1lrvrPU
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso4610455e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:43:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796384605; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WVZ3n67iITys1MKFa0frwnCLoV9518w07E/IMJJ86Y8i7LugO8Cpa7w/BlNfacD5Wh
+         C1S5hgc8r1bC0WHwnp64iy3MqQtrWlkL27eU1IT/pOGsvbT97frz5/3UUZOXlcEyJeMg
+         nuPfO169X8xoOLxuwvZAQf1fbnOQM3tnjFNHDdlUhn4iIr8mNeyECKEgSjDzRt2b1ggh
+         lxO++NBPf/fb0BwqPsQk8b559MXT53D7yDxQfhAPgXDGYCC39RdudV4RD7bnzZO22sa8
+         7sdIQuPz+OR5y5eyGbX9N/8knSk731qPJeG+c1yPTJ/Vw6mwzCumjs+Q/AUD6WO5Kg9E
+         icbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QWtCkcfeR3gFV+s5MatZEQqrscH1+YsOQamzjb9yn+E=;
+        fh=ZVaL0aW/SzFWVkef7AO0GHqg8pz1KCrt73C5cWAsoLs=;
+        b=P2X10r6v3MNuzmOr1+XEOxF/4K25EGBskX/DxrHp6s5kgT/J9YM8lN0HJu3bC+j6KF
+         cAC8Dm5aSjUNxfoCzrTc3+KA+H/BwSoxopThfNJvO4f+9dh5V18iJv+UcDHkkwIuW+nM
+         Mhd70FdCP9z82CoP52TmVkZoifgXJslebP/2DQvXYUPJduYRMMoQb01d9Xf9PIEQwX1X
+         Vi0Ho13jLMB/VnpEU2fsNHjimYZNnte9q+1CL8a0Veb9mbUOmUHq/zjEHnMWGExxYT8O
+         XDYSP12c1Mnqmlu+OzWFzrDs/UQSzLvr7WvkLioa21ak5N62EAtJxfu/R1cNz2irE8G8
+         Azzw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796384605; x=1796989405; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QWtCkcfeR3gFV+s5MatZEQqrscH1+YsOQamzjb9yn+E=;
+        b=V1lrvrPUdADI1HGVaBXddpq4xKLfJRW+c8szaqoyf75DTf1/N+hgyRofCRNm3iV2Qz
+         HRtskD0vGj+ROiT23Ns8zchhz/upsCwhKN19IQOdzNdzk7aE/qrw80Cv1bYu9Zo7vZxv
+         GcNym7cCHRnvFwTD36YBW0QWVk4e/vZxvflmFkLfxtURYUBBe3IxITzaaiWRO7FMUN2V
+         yqHyYPOGPf4E0zNNsn1pinVaS64VxRbGYWidnGDA+vkWAtyWMf7ZVzlFyBSGD6yMzjmP
+         +/05JvdvtPnJwgW2Pigd0LcknhpbgiY5QeJlgEtQOSeXumMr/b6VYDBjbtm7X9fKKSWs
+         SR9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796384605; x=1796989405;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QWtCkcfeR3gFV+s5MatZEQqrscH1+YsOQamzjb9yn+E=;
+        b=TJDG/CSHxZyEMNxBiyaS/NtFDixf+I3JbE18/16Z/5zrmkN6EkacpIXri4ubIMwfeT
+         qaq0e4V3hYO3x47DTuadHPdkhx7zmozKbK9T3K/OFI0PEXFSO6A7LjSfgQ7GljUSi3Sg
+         fMYYxVwzlb66Fz7+wBuovmL2fNgNn1Z7sHduPyh709lhHJXnP8L0gqCf1PGG5BRM/Cnn
+         WxFn313BNA89G6R80fkp1XLwjBrE9/5wUhYS6sJBRZwLAUsXJTe3sJl082MAvDBY/ak8
+         xwp2eGFmReErM0a1ZIwizH+0LFoMoxaHhdr9+4hYJnQP9F72F+ymcXJSrSQmsbIsMakQ
+         X70w==
+X-Forwarded-Encrypted: i=1; AL+hErHfgm34095V0BooeHrbfLNadcU5VhZwZFYjItze60Zy+ycq4rOIiLs6PEaCjQGGHob6969YRHaLST88mTE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9w3DMP7oOKkSjZrBduejG84WE044+ZQMQJzXD6rCZMOGGIMkoa
+	GVTVKpSAhjUgahiAcEGX6gX5FQySCsb4iOjhcVR8Hy44ddMjkhST/zMxJWhBgsH/ALXE/tErJwa
+	pJ8Dyj6m3ya3Qx9LB8sBvxdu15XYlO6SrS5lWaG2v
+X-Gm-Gg: AZFdTZeEFP9m+8sI56PQC4PfxI7dzb+PfNVAmvD1JPCp/qzwie4IS3EJGO1hty4eJGZ
+	EQMh3mykl2RRgL7f1yvMumZYmRd7Xpk10oE1cgybQiG4N433pg2Rl2kbA57owWZbqFmjcGwWtKT
+	lPG6d5u9AjCPzeAu3Glrnpav3cR9RVMGN17SpyuZt3Aed4EdbcTWEONrX0NsXVQyg5tEwhTbN7x
+	xhtnqlivG52hCj6UIo7SoE9VHoDS69XGOevcnzOVo8jnpa8j2MmN9gDG8aQuYhIxd8IYTZCGE0/
+	esDNTaqkxB3KB3egPTScHWMgFR9V7NMd/aa11+qkw/v+n+1WrIvSHZnOY2X7GZBrDApCCXzXMif
+	95BMOq3BethGqKAtoueBX3Olk6IDiQMMVtBhDwvcKuS5zDKXlgU8wtjNqEBpDV2eSHheRADAW08
+	MaP5anGEnHeHpCQ2fQRC5oTOVkNxE/9hCHeT6+kKPt+zLY
+X-Received: by 2002:a05:600c:c08b:b0:4bb:7033:de79 with SMTP id
+ 5b1f17b1804b1-4bbeb8d11b9mr21268165e9.35.1796384604636; Fri, 04 Dec 2026
+ 03:43:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,50 +105,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-2-dmatlack@google.com>
+References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
+ <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
+In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Fri, 4 Dec 2026 12:43:12 +0100
+X-Gm-Features: Aa3M54oqfQdsw2ZS4sEcrCRr0IeVP3OgDpC9EKWU7CJ3Jz75yYjZS69MzhaMB9M
+Message-ID: <CAH5fLgisvG2_yS5yf5msA3x3+cg7PBmNuthQ5AL7Ke7XAE58+A@mail.gmail.com>
+Subject: Re: [PATCH v3 3/5] rust: drm: gem: shmem: Implement
+ prime_import_sg_table callback
+To: Janne Grunau <j@jannau.net>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	nova-gpu@lists.linux.dev, stable+noautosel@kernel.org, 
+	Deborah Brouwer <deborah.brouwer@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
-> Allocate the DPC capability's save buffer in pci_dpc_init() rather than
-> in dpc_probe(), and report an allocation failure, which dpc_probe()
-> ignored.
+On Thu, Dec 3, 2026 at 11:14=E2=80=AFAM Janne Grunau <j@jannau.net> wrote:
+>
+> The C drm_gem_shmem_prime_import_sg_table() helper function uses
+> `__drm_gem_shmem_create()` to create shmem objects. In the absence of a
+> `gem_create_object` callback this allocates just a `struct
+> drm_gem_shmem_object` resulting in buffer overflows when using it as
+> Rust `Object<t>`.
+> Implementing the `gem_create_object` callback for RUST DRM drivers is
+> not sufficient as `__drm_gem_shmem_create()` uses `kfree(obj)` in error
+> paths. This is unsound if the DriverObject contains fields with
+> non-trivial `Drop` implementations as noted in [1].
+>
+> Imported BOs have no userspace creation arguments, so extend
+> `DriverObject` with a `create_imported(dev, size)` constructor and
+> implement it for Tyr's `BoData`, Nova, and the in-tree KUnit driver.
+>
+> Tested with the asahi downstream driver.
+>
+> Link: https://lore.kernel.org/rust-for-linux/20261118114102.490384-1-alic=
+eryhl@google.com/ [1]
+> Fixes: 80df573af9ef ("rust: drm: gem: shmem: Add DRM shmem helper abstrac=
+tion")
+> Cc: stable+noautosel@kernel.org # no in tree users
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Co-developed-by: Sami Tolvanen <samitolvanen@google.com>
+> Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
+> Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+> Signed-off-by: Janne Grunau <j@jannau.net>
 
-Good catch, could you amend dpc_probe() to handle the allocation failure?
-
-> 
-> dpc_probe() runs when the portdrv DPC service binds to a port, which is
-> long after the device has been added, and does not happen at all if the
-> service is not enabled. Until then pci_save_dpc_state() silently saves
-> nothing, so a reset in that window loses the DPC Control register.
-
-That shouldn't hurt.  I think the expectation is that until the
-DPC port service driver binds, the DPC Extended Capability is in
-power-on reset state and it's not managed by the kernel.  So the
-kernel doesn't have to care about restoring it.
-
-Moreover according to PCI Firmware Spec r3.3 table 4-6 bit 7,
-the kernel is not supposed to modify the DPC Extended Capability
-unless it has been granted control by platform firmware.
-It seems this is violated by moving the allocation to pci_dpc_init().
-
-Note that dpc_probe() is gated by the rules applied in
-get_port_device_capability(), which checks whether DPC control
-was granted by the platform.  pci_dpc_init() doesn't perform those
-checks.
-
-> Allocating during device setup makes buffer existence depend only on the
-> capability being present, which is what the save and restore paths
-> already assume. It also puts every capability save buffer in one phase
-> of a device's life, which a later patch relies on.
-
-pci_save_dpc_state() and pci_restore_dpc_state() become no-ops if
-no saved_state has been allocated, which never happens if platform
-firmware hasn't granted control.
-
-So my impression is that this patch isn't needed, but a fixup to
-handle the allocation failure in dpc_probe() is.
-
-Thanks,
-
-Lukas
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
