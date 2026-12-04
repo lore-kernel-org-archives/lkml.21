@@ -1,69 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420044;
-	b=xPR19s7WKm2vlHfHmZHi2EWseyU8yfeVNMkg4v9j4WTe8L58RNB02dC/KPu9f9SgztL5
-	 pkYtyvVTEOq0+t1yQE8zu9qinuHUJWMsduqiWnjAG1CeEidS1d0Hk+16BIL1ic32hKX28
-	 zEar49LMlmT6k/O+RCf64YDB1AOiph641YlfgAl+/o5NJbxkk99R6EhRUGfLCNcrSq8k/
-	 fyJA6MRZSv0cvbA0H1V/ImF+tC6rp/BjqsfQGqUjo9Ny9q/do5GCYnlYovmenSwU5Gg3f
-	 ErYDkNXJQZYj8/2fv5hwxn91vRtTyXIlpAFw2+SqsK06H+d1WKmPPYT5rRrWZESfzDQ==
+	t=1796420045;
+	b=YSRKlj0cf6y0/ZsYOVyBrhTW4Jmimky5vy9cdDo2xWqSsIe+7Psr4r2cp8d6phM2k37v
+	 bkIdtt6RXnha9g/JbJIBrw8YwUl5dIzSr96Oc2zJe1mh5RwpxEfmfl62a72aumxFS/r45
+	 /FMwN9mtWacOYqnnA9lzdzfFhbvhjaeLuxZ92mrtMWzVUZIp7TAlmLXEofkdxPWUvU7oo
+	 3I7ADBtsJRv4dIHLlhU+UIH+0WCRNgAbInDJQl3O2oyCwJCT5OnDtYCZTOC7eOBl1szuB
+	 kEekN0fm4MJxY5+O13tbbM4swpSNb/eHo15cnpEV3xVmgU1qhhsdbBCDX0fghj0PDWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420045;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=AOldTVCTi8tmHYp5fGPy4UqIflLijCnOdmAk7lywvlk=;
-	b=tsJPx1CJMrk0vYz0nqTYs7c73Vvp77WvWuPU1XFCUWYFBPYsTtlvTJjrlE5uN2wgnFCY
-	 sgkuczzX9GkD/SyeXJatIsVtZa/wJzZlKkhHqYVCDaqfvWMjT9gGQry3BjdhvyPRbseb5
-	 5CJ5LznAs3vAPc04cz7YbgfjscLnLJnQam3pcdKBM4J+aGjgcqri0Y4fTFs0ITYbUbj+S
-	 8VPdVl1K9EEXc4dJtP0SiKNTLN2mL9KwDTAwDO4TpxLi1smqI/B6aosLhSgEZZDszPrm0
-	 tAtt4ZuRiNtwTzVjPqzbsIfNrnb720pENQDusAzT/16cbdbUnf4iJrvm0RX45GAx62Q==
+	bh=q5Oukr9e/g7HbBBTLRahl/hef+ZA5U1UJlTvZX9CRUo=;
+	b=I8qX0yjICvHseolKqM+hxggPQpi3/4UBIQ8y7h0FjTooiz2rkBo2UImFQ7942A3o+2qX
+	 q+66/mlowsmKgdtXNnuzRh/FgupcqZDU8QmjdcEVUhCvfoxU8gNUqn6yDwF8dzMd9k8E6
+	 +XWMloOWvzrh5nd4iS9X5N7SfW30UWYv4R089+TQ65g9AU0Tgt4l2A3tpXCC/TS6N8lNw
+	 F1CvHjDYmw01preEtPctrcTz/oPKmEVZofZkHNVfpyo9WT3TQBVjmQJ6gLdkrctfry3WP
+	 A9JK0fof0s/JH1HJ4NDHXSGkeagsIiPKuXQX/nE6CG+TONb1ae683IgGQ71g9WNIKGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VjeI2ocG;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="xOEM/ajU";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC569606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC569606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D48606A33C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D48606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VjeI2ocG
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xOEM/ajU
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 712024E418A0
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:02 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 2C98D1A18F5;
+	Fri,  4 Dec 2026 21:34:04 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45DE5603C4;
-	Fri,  4 Dec 2026 21:34:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E03FC11EA1870;
-	Fri, 04 Dec 2026 22:33:59 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 016A4603C4;
+	Fri,  4 Dec 2026 21:34:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 46E3111EA0CC9;
+	Fri, 04 Dec 2026 22:34:01 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420041; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796420043; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=AOldTVCTi8tmHYp5fGPy4UqIflLijCnOdmAk7lywvlk=;
-	b=VjeI2ocGzwwEDrXlQkXPCuSvpslj53ZXlcs5NBZ7HfGxXOUQx8TlnuRDfmbD+WPO3kUQAQ
-	+K6FGeYVo9urLlX6SSk0dtnUQuHyLJBDpkITAmo9cBTr3tSRNz3/bUQQR1uz3o09k8sjnc
-	XnkTyxH0CAb7fSeED/fmH6aHgdAdMfknkFfRzWzlGLvwO8fg4kDcBbiOFWE5OsJ7Ab66k+
-	xM2EqMR9E73Wj3ZNUJcOxADZOa21b/OWraK27+/7qRj7BH0xwkA8M8aWY2lFiAH/CfCvSS
-	TFFseQKTVmqVah6Phx1sEDtQeVowsf3reOJiKc9CHDJb6E/lq2fMKbMA/gBK9w==
+	bh=q5Oukr9e/g7HbBBTLRahl/hef+ZA5U1UJlTvZX9CRUo=;
+	b=xOEM/ajUtyeYJkw4ie5XA51KfLLxYq9bwuGrBNQ8J/ixzEtbw6cLDg5DOGAnwqx1t/mwXy
+	pUCWHcogRvhNAMJs1NGmAlpI4I8wslckC+RVL3Zw4yjGOP+QwD3OjQH86y5/jvf79YAUz3
+	34Xiw5k0b60N4lUIXjzf+Z73xgsE9fcp20gLtlTmTp5Ez18Ep4WMxhcI/LKWmdAoY2rZdI
+	z3wJKYANJM81YPBfkRxt/5RMmVgtzK7BV34RSrdSL+QnKExuxDqBrZarMJiu3pO7CU/8iY
+	bpMrpeWb4vCAhcq90c4GZOp64pwiMLki4ilgZBr/p4dH7tcUv3SthbcmIOD5ew==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Han Xu <han.xu@nxp.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Yige Jiang <yigejiang86@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>, 
- Maarten Zanders <maarten@zanders.be>, imx@lists.linux.dev, 
- linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <rc-b1-20261110-vc-170-6561daaaf6bd@gmail.com>
-References: <rc-b1-20261110-vc-170-6561daaaf6bd@gmail.com>
-Subject: Re: [PATCH] mtd: rawnand: gpmi: fix probe error path when
- CONFIG_PM=N
-Message-Id: <179642003977.1379194.1003164695227509827.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:59 +0100
+To: richard@nod.at, vigneshr@ti.com, 
+ =?utf-8?q?V=C3=ADt_Kaz=C3=ADk?= <vitkazik@vitkazik.cz>
+Cc: tudor.ambarus@linaro.org, m.felsch@pengutronix.de, 
+ linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261127234301.262679-1-vitkazik@vitkazik.cz>
+References: <20261127234301.262679-1-vitkazik@vitkazik.cz>
+Subject: Re: [PATCH v2] mtd: spinand: micron: add support for
+ MT29F1G01AAADD
+Message-Id: <179642004192.1379194.17389260163686699425.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:34:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,24 +76,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 26 Nov 2026 21:32:39 +0800, Yige Jiang wrote:
-> With CONFIG_PM disabled, gpmi_nand_probe() enables the clocks by hand
-> and gpmi_nand_remove() disables them again, but the probe error path
-> was not updated to match:
+On Sat, 28 Nov 2026 00:43:01 +0100, Vít Kazík wrote:
+> Add support for the Micron MT29F1G01AAADD (M68A), a 1Gb 3.3V SPI NAND
+> with 2048+64 byte pages, 64 pages per block, two planes and 4-bit
+> on-die ECC.
 > 
-> - if gpmi_init() or gpmi_nand_init() fails, exit_nfc_init releases the
->   DMA channel but leaves the clocks prepared and enabled, so every
->   failed probe attempt adds another enable count;
-> - if gpmi_enable_clk() fails, the jump to exit_acquire_resources skips
->   release_resources(), so the DMA channel taken by acquire_resources()
->   is never released.
+> The 64 spare bytes are split into four 16-byte sections, each with
+> 2 reserved bytes, 2 bytes of unprotected metadata, 4 bytes of
+> ECC protected metadata and 8 ECC bytes. Add a layout that exposes
+> only the ECC protected bytes 4-7 of each section as free OOB space.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: gpmi: fix probe error path when CONFIG_PM=N
-      commit: 04b9a8f1a110fc5043d19ac15cfac90f6d3bd9b2
+[1/1] mtd: spinand: micron: add support for MT29F1G01AAADD
+      commit: 698c62afba5833a3ae20860fce0b22242de658d6
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
