@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409662;
-	b=mbn7rjghnN4SbmrZ1LLCsp990uHQo6MLdFEvCf6+B3Jd2zjqgjPSb6tRrXl43G5MpZk1
-	 xvtwCv9lB74GBwvQfwGjYJCZoZzuEobdL7UVjwqhvkKQpxCpyi5v5HGOVMmQXAPTLSt//
-	 SYakp1k+j1asi7KCfpeduX8GwF0k5QSpItIxOA5q5PwWMjUK5Tuvhs+vvieMR0szfPyh3
-	 1EDjkgQdbVOw3bA8aYUJvGuZ3L2AM2LjunGEOQs4afnHx097t442zZdqi9yk1qKBgHMhL
-	 G6iJatFdpoAHzVB3x0Te9zYe+XpYq6MvjKmJn2j0FbEP1HCDkwVD+B7SKsLk9qt3z4A==
+	t=1796409666;
+	b=pm04jHoip2AlpnW1SZdlYXjKX0lXCtjVtHiPSy4ToQ4vw5LhAXg9j4GATOqCaF/OiQG3
+	 rxVKDw5DRH7AGjMytF2ptbKk4nGr2QPx6tCGF8GANW79dLtz0iSJbxwRtM6gAcTewzaTg
+	 5h9H9XI7Edhv8vAFsDyOoihPTiCDTtqeOagBJUjUkHC8YsOtULhBHZwY0bNvMoF+YTQZi
+	 JA1pP4hWNH0lJGUTlMgLAB9fphv10efqEr+muNYX1fe125t298LSVqRMWoCKB1sML877Z
+	 Rk3S//LIw1hR7PDz0J/htVM8Shzg7LOdbL+wm88MbfMfXwUbKL7ppCOQ1L9BqtT0YFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409666;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=T4UihkWZaDcs+U906egwtP3WYwuzK697wuTSbAu8lvk=;
-	b=hKc22WoOz5B1z8naiiJiAJ3ZyeBJAJ3jZ7kT1mp9HWl9DCRuy/knoeCiG8n0XMB+OdOa
-	 Ec37fyr5tjTt5Kq7seNMJgJ+X+5L67oR0A/bS/IEUPBpQrHwGuqElWZjgy444mhLzjahl
-	 onReBLCsj4l3cGkNEcDs+R4nr9VcjgYZWk7rYSH6o+cks0JrrihFBKdbirZEuTAAhQjqj
-	 NmOV2aGtDr4S1CLZk0OmS3uKegCajck6acOmGw0G9ipNRY2rWQo533QVGUMc1heeHylvQ
-	 +LPXHqKCe0saAcIEk2c72o8bcr3sX4LZwZOQqFfBLirrXuf3kWZfBG0q2JkwDqPQ5iA==
+	bh=Pa6Ohlnp/j5Gesj0L5RmjWBSkwnLYI9te2ILRQZOceQ=;
+	b=F5PyGMTk/Vzc0+Bx+VAtjR80NGdBmIh8/v0Gjcp243MyRD5K4EwVyDppSKqDKVw3hQzU
+	 bjWn3O9n8X8l3EXE9jmUcKPsTL/kmukdXRd6iRKHLXrzyGs1oGVF3gsma5zZDHktMt8wV
+	 zZVGwrEfbpEoTxieFJwjqggcRICzPixi6yQTFgV6UIKDTKEXz0VKdb+JdzIwd81pL1+Ly
+	 nMkYgszXo7DQvVNTwKa1nyrGT+eEqa4M6LuHrHBWTBOV/FkOcl+Fu74W8DOxSJjc+T8Ag
+	 Q3/BiWsSXPGRB4zHnzAjQRgci+0gscxgNVPsewx04ke3bmw2UHixN9Y0RF7kBcKxmSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wRPXnmuS;
-	arc=none smtp.remote-ip=95.215.58.190
-Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FaV9PKZu;
+	arc=none smtp.remote-ip=95.215.58.202
+Received: from mta1.migadu.com (out-202.mta1.migadu.com [95.215.58.202])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E101606A69A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E101606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A1C60A263A
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A1C60A263A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wRPXnmuS
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FaV9PKZu
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LxH173pq4dXpbXBbiY5zy9sXzRH2WBngH7lOBvQ/NJM=;
+DKIM-Signature: a=rsa-sha256; bh=RVV0+CcHZGtvsXnBtCqEo7PUOINhasWcS7LG/YoD2bU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409660; v=1; x=1797014460;
- b=wRPXnmuSv+AL1CEig7FnpY+Y4MBhDIse/jzuLFpdAPukr2IiPYzMFD9ng9NEn8tQAqhIbICq
- ZYUIPA3SuiBCadB/sy3S7pqG1ZCkLhViQjm71IsMHh8Hn9rttXePwkZTOk4h6uABXk8TDQ2iehE
- CzCsKlSt4OuKuA2SCRKcapkc=
+ t=1796409663; v=1; x=1797014463;
+ b=FaV9PKZuhWvqc9UACnhUqfBYgY3XeDhlPEBQvHHxYl1doGwBdcPKC/ewXXg5gQT2/RGh4GlH
+ GLsxnq2cxkFOZkpJQ4+Nw7r6jPuPdeKf/OFBKWXxGDn2kY19yNje+sAnfRGzOdwCJKaf8x3FjeO
+ hrCSspIxq9eIlLmU3C8ni/3c=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2c4c30dd6063a274;
-	Fri, 04 Dec 2026 18:40:59 +0000
-X-Mizu-Trace-ID: 2c4c30dd6063a274
+Received: by smtp.migadu.com with ESMTPS id 4ee773bd2950fb97;
+	Fri, 04 Dec 2026 18:41:03 +0000
+X-Mizu-Trace-ID: 4ee773bd2950fb97
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -65,11 +65,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Sashiko <sashiko-bot@kernel.org>,
-	Qingye Zhao <zhaoqingye@honor.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 01/12] cgroup: don't lose a task in css_task_iter when a migration fails
-Date: Fri,  4 Dec 2026 10:40:30 -0800
-Message-ID: <20261204184041.1489976-2-shakeel.butt@linux.dev>
+Subject: [PATCH v3 03/12] cgroup: refuse cgroup.kill below a threaded cgroup
+Date: Fri,  4 Dec 2026 10:40:32 -0800
+Message-ID: <20261204184041.1489976-4-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204184041.1489976-1-shakeel.butt@linux.dev>
 References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
@@ -84,93 +83,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A cgroup.procs reader can miss a process that never left the cgroup.
-With processes 148, 150 and 151 in src:
+cgroup.kill refuses threaded cgroups, because killing is a process
+directed operation: killing one thread takes down its whole process.
+But it accepts a cgroup below a threaded cgroup, which can hold threads
+of processes that live outside of it:
 
-  read one byte of src/cgroup.procs
-  echo 151 > empty/cgroup.procs        fails with ENOSPC
-  read the rest                        "148 150", 151 is missing
+  mkdir -p A/B/C
+  echo threaded > A/B/C/cgroup.type    B becomes a thread root
+  echo threaded > A/cgroup.type        C joins the root's domain, and B
+                                       becomes "domain invalid"
+  echo <tid> > A/B/C/cgroup.threads    a thread of a process in the root
+  echo 1 > A/B/cgroup.kill             succeeds and kills that process
 
-Since commit 5ee01f1a7343 ("cgroup: fix race between task migration and
-iteration"), cgroup_migrate_add_task() skips an iterator past a task
-before it moves the task to mg_tasks. If the task was the last one on
-->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks
-next. If the migration then fails, out_release_tset splices mg_tasks
-back onto the tail of ->tasks. The iterator finds mg_tasks empty and
-moves on to the next css_set, so it never returns the task.
+When a cgroup turns threaded, the threaded cgroups below it join its new
+domain, also those below a thread root such as B. Every cgroup below a
+threaded cgroup is threaded or an invalid domain, so refuse cgroup.kill
+for all of them, as it is refused for threaded cgroups.
 
-Any task walk that doesn't hold cgroup_mutex can miss a task this way.
-cgroup.procs reads are the easiest case, because they keep the iterator
-between reads. A ->can_attach() callback can fail the migration, for
-example cpuset's for a cgroup without CPUs.
+Reproduced in a VM. A selftest follows later in this series.
 
-Point such an iterator at the first task that is moved back. The
-iterator can then return a task twice, which a migration to a css_set
-it hasn't walked yet can already cause.
-
-The selftest added later in this series fails without this patch.
-
-Fixes: 5ee01f1a7343 ("cgroup: fix race between task migration and iteration")
-Reported-by: Tejun Heo <tj@kernel.org>
-Closes: https://lore.kernel.org/r/a6553d7921f3f47b7b890bfd232de644@kernel.org
+Fixes: 661ee6280931 ("cgroup: introduce cgroup.kill")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Closes: https://lore.kernel.org/r/sashiko-outbox-241838@kernel.org
-Cc: Qingye Zhao <zhaoqingye@honor.com>
-Cc: stable@vger.kernel.org
+Cc: stable@vger.kernel.org # v5.14+
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- kernel/cgroup/cgroup.c | 31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ Documentation/admin-guide/cgroup-v2.rst |  6 +++---
+ kernel/cgroup/cgroup.c                  | 19 +++++++++++++++++--
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 2f792ff29425..9539f3a99a2f 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -1059,9 +1059,9 @@ All cgroup core files are prefixed with "cgroup."
+ 	Killing a cgroup tree will deal with concurrent forks appropriately and
+ 	is protected against migrations.
+ 
+-	In a threaded cgroup, writing this file fails with EOPNOTSUPP as
+-	killing cgroups is a process directed operation, i.e. it affects
+-	the whole thread-group.
++	In a threaded cgroup, or a cgroup below one, writing this file fails
++	with EOPNOTSUPP as killing cgroups is a process directed operation,
++	i.e. it affects the whole thread-group.
+ 
+   cgroup.pressure
+ 	A read-write single value file that allowed values are "0" and "1".
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index f6df19241772..a5a7395dc5b8 100644
+index 0fcd2c1b0da9..f38da8b810f1 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -865,6 +865,35 @@ static void css_set_skip_task_iters(struct css_set *cset,
- 		css_task_iter_skip(it, task);
+@@ -4322,6 +4322,20 @@ static ssize_t cgroup_freeze_write(struct kernfs_open_file *of,
+ 	return nbytes;
  }
  
-+/**
-+ * css_set_splice_mg_tasks - move the tasks on a css_set's mg_tasks to its tasks
-+ * @cset: css_set of interest
-+ *
-+ * The tasks go to the tail of @cset->tasks.  An iterator that is done with
-+ * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
-+ * This happens when cgroup_migrate_add_task() skipped the iterator past the
-+ * last task on @cset->tasks and the migration then failed.  Point such an
-+ * iterator at the first task that is moved.  It may return tasks that it
-+ * returned before, as it may when a task migrates to a css_set it hasn't
-+ * walked yet.
++/*
++ * Is @cgrp threaded, or below a threaded cgroup?  When a cgroup turns threaded,
++ * the threaded cgroups below it join its new domain, also those below a thread
++ * root.  So a cgroup below a threaded cgroup can hold threads of processes that
++ * live outside of it.
 + */
-+static void css_set_splice_mg_tasks(struct css_set *cset)
++static bool cgroup_in_threaded_subtree(struct cgroup *cgrp)
 +{
-+	struct css_task_iter *it;
-+
-+	lockdep_assert_held(&css_set_lock);
-+
-+	if (list_empty(&cset->mg_tasks))
-+		return;
-+
-+	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
-+	list_for_each_entry(it, &cset->task_iters, iters_node)
-+		if (it->task_pos == &cset->tasks)
-+			it->task_pos = cset->mg_tasks.next;
-+
-+	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++	for (; cgrp; cgrp = cgroup_parent(cgrp))
++		if (cgroup_is_threaded(cgrp))
++			return true;
++	return false;
 +}
 +
- /**
-  * css_set_move_task - move a task from one css_set to another
-  * @task: task being moved
-@@ -2851,7 +2880,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
- 	spin_lock_irq(&css_set_lock);
- 	list_splice_init(&tset->dst_csets, &tset->src_csets);
- 	list_for_each_entry_safe(cset, tmp_cset, &tset->src_csets, mg_node) {
--		list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
-+		css_set_splice_mg_tasks(cset);
- 		list_del_init(&cset->mg_node);
- 	}
- 	spin_unlock_irq(&css_set_lock);
+ static void __cgroup_kill(struct cgroup *cgrp)
+ {
+ 	struct css_task_iter it;
+@@ -4392,9 +4406,10 @@ static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
+ 	/*
+ 	 * Killing is a process directed operation, i.e. the whole thread-group
+ 	 * is taken down so act like we do for cgroup.procs and only make this
+-	 * writable in non-threaded cgroups.
++	 * writable in non-threaded cgroups.  The cgroups below a threaded cgroup
++	 * can hold threads of processes outside of them, so refuse those too.
+ 	 */
+-	if (cgroup_is_threaded(cgrp))
++	if (cgroup_in_threaded_subtree(cgrp))
+ 		ret = -EOPNOTSUPP;
+ 	else
+ 		cgroup_kill(cgrp);
 -- 
 2.53.1-Meta
 
