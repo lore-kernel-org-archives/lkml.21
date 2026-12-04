@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417746;
-	b=CCIxG9qITEbswKc904bEpETv5wGV/pmDdxTdtHv/NIdwgbkPqhGoGgxLKaKX5ILmcvML
-	 uoKrpkILCVt42HzF4dTxXD4IKjB2gSE7YeYcXnEldF7AD1LLQBZNlVOzA92E/MX/9v8GX
-	 mHE4I/YTQaCRUcTy1MiIqeFqcoLxmiIbcU1qzlECDho93fVKi3YfAmCEpqD3L+oLzw3PY
-	 ijnWpeb3gStJMHgfU4aP1wEbxk8/AhcgoUc9XAqelZsY+HhUUo6SQ7/OjLSU9qEjjNvEB
-	 Tq60R9JO/skbmr1IsIUgUAupfe5EAeZCLjNwbo/o12c5JWT4LD1ZocXA8WkU98Y9ocQ==
+	t=1796417940;
+	b=pz9rCBVffvTiHVEfC9KpQk/gKFsJ2shkcbA74Yyn3yINatjQqXorAsUFI+hGVthXBQYS
+	 +ZIZErQ4tJNR5C2mZxB7SfibW+1ALshxXFlh5KT61ju9s9/FCaLgm2UfgaHOGJRSS9LP4
+	 VWbqyoT+PPALI7TZH1YOJdIOdoJ96OYGWfl9CFQ7TgOxGKswIssa/eBSYW9fr7Y7yBejf
+	 +r3KgD1duyaOOwvb91dxPqto7bEyp9wkN55OW9fVaVxLw0LAZpux/iKl3tuboqP+j6z20
+	 PgcuGffloIeLNAv59eJHTV/OrZamqMILz4AhguQgvSLxqWoD21G3PpMqdDbHUiZfd1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417746;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=x4uW8Ogj2zWKRM0omRiAIkvV08ZTIBlurYkO9E/lbCg=;
-	b=Je2HzW6EfkGi2iamqPg0nax0LJ9jtLLwbnk8yW/gw5ILOGZ880rMnrFFW5Nl7TD02SUs
-	 0IepH1Je0FYV6MXjOZifGpLFdZ76tBnH+iQf9Dh6kWkpmfSH6d6soYcB442F2aEeyb1vH
-	 EEAs2jqeKoLTaR1gX7VNJhjpw6no6xc2JzgXmcdUfvUpfJcpIOnNzL079YeA22fXrdxBN
-	 9nyRRYSGMOByx0d8Dicq8Zzsyw1FnkyERnfBBfibH8ZLZ1h+/oCJ3eS+IZimX3zrx0m6J
-	 TvROw40w/2ItWrxDCXnICLzuwDre4h8dFCniLa3PmsEAhu34FjuKPp03XC7LphNEVPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=zCB2Kz3hfK8kZjITkKACoL5P1yIX1lEIBRfJ9IzBcKg=;
+	b=LcwvDBAUZB3CQC5EVHgCf5KlfD2iijmHQgPk6sK63ZU0zxJ6hfd+qoKnftGQ7vgUkW6/
+	 NPksiS7+WTb2N3AewkkEdfraLLlvdmGdZ5Skda+vdSNavbX9yMmSctBUZdwulMhUW9noO
+	 eOSFEDcx4ytXKZWZMOoF5lo6vNBNvpQZoB+NosQry7A9ExUy1pH9hFwDKDRGoJ5f+szni
+	 eVsbaHjedJwYbbunVYKwrxZ3Qwp0ZZ05yT4Fth5EJFd1DbwXS9sRp4YDQH8o7s0JGDBwz
+	 z5Hn/tdZyszDk067jty5PLakaCs0gxsFL3E0SX0WuPmYgT4oRa00STScHDn3yajo4Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AY+XesSo;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="AB+XP/+7";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7309C606A322;
-	Fri,  4 Dec 2026 20:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7309C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C220606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C220606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AY+XesSo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 045EF4E418A0;
-	Fri,  4 Dec 2026 20:55:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CC85C603C4;
-	Fri,  4 Dec 2026 20:55:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7B59911EA1779;
-	Fri, 04 Dec 2026 21:55:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796417742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=x4uW8Ogj2zWKRM0omRiAIkvV08ZTIBlurYkO9E/lbCg=;
-	b=AY+XesSoTQVQfopPsxTfnbTnBf2gW4vS8MFK+kHoquVe2VrFHUW9XFKnxrpKfr2mbADIsI
-	sfY7HZ4MZ/cd/Zn+jeF43kZGGA7ra3EJmz9pG5Ccd+bid811pzlWqgBTbXrandigMW10j/
-	xAdOLpDA7eEW5cMz+ZG3MvFXs5HW3uYjxRSCIMDFuPAeirzOlHNBSgcBVPQw5MgMQRaYin
-	v+l7KAyyYutTy+IW9d4QB6H3euxwADZ6OwE5yYJn66O4DQTx48qd1hOpqTKtudYG2ZeaA7
-	e4tuCIMVBpqPqBEFFodmK1oztFV3pJ4MrsQGCkIldjbn6q/r54EvcofgQUnQug==
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB+XP/+7
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so4188995eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:58:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796417939; x=1797022739; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zCB2Kz3hfK8kZjITkKACoL5P1yIX1lEIBRfJ9IzBcKg=;
+        b=AB+XP/+7kB3dLlqZ0t5CpEVAJqJWKwzqq59ckk8Q2cVo27hlBZu2N/iGTRUiL7a3n7
+         TkkV/x+ha0Bkwwgo5mR+2dkshcw/AIBXoHsdjNd2+1QffTWl7ngPeFyShBSLlZUp6xkY
+         swG8Jx3gBT5Lmml44jHqjq3CfqdBjyfr9lQpJPHJK56AaG8Xo2AipRvyI7MY/3N74UKb
+         OxyNVQeQRcQmvHeNBs8AVNTTMtSXfdpKw8HNYmFI7Tvx5TotUlRGJCdOMV87R3lfvUFS
+         dxvAkyWprQ3a7XfAnNwqmplNAny/9e4JmBf9ipAvnBL8EY4AifbiuA790fPb9aElJk0Y
+         mFDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417939; x=1797022739;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zCB2Kz3hfK8kZjITkKACoL5P1yIX1lEIBRfJ9IzBcKg=;
+        b=uCAxBIZSIll0sxJMe4lF9katEI53otH0VdM40vJZgdFrb6ElAIqneIQngBFN4IrUVi
+         CbNysKmszDRo+tnORs5ZJ0fNDhs5bFS+e80psoagcyeOQv0jEC5YUmzAD147054BXmti
+         1a8ctLXjkgkE/QFbN+DT2HRI7fGuqPMnjiekYQ6K6xWdPoITjo1ouPfj0PO2+1G5ddMn
+         sHYaF7KIrKCUkuvRLTPbEFI8hogrUUep7fcKvA7tHJFcjRXTp9rE6gtDyLGrIyfF4MjZ
+         Rqc4F3BgdRHjm0ywG5mXWDCeXSdqvyP/EAbctG0Oq0duGZxdzKIxSC5BO9FZN9vZ6Ctk
+         QCdQ==
+X-Gm-Message-State: AB4q+uFHwGw1HyUP5lXxTRj60/RjagOFMNbI5n/p9PLvn5iDI9AxQ/kj
+	yCfNgLdeODstKI8XiXO+XfBDBOgn6RNBS/B2I7VAhCUCxVbxgeB90UBiPR4etdIXR4U4KaSJyYs
+	1gjIImHtzdg==
+X-Received: from dyu28.prod.google.com ([2002:a05:693c:811c:b0:386:9d73:d06d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:41d8:b0:387:4d80:eebf
+ with SMTP id 5a478bee46e88-38751fc92a7mr3057837eec.5.1796417938275; Fri, 04
+ Dec 2026 12:58:58 -0800 (PST)
+Date: Fri,  4 Dec 2026 12:58:46 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,85 +75,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 21:55:35 +0100
-Message-Id: <DNC8XUY06H32.1FVCWPSZ55X40@bootlin.com>
-Cc: "Francesco Dolcini" <francesco@dolcini.it>, "Marek Vasut"
- <marex@nabladev.com>, "Alexander Stein" <alexander.stein@ew.tq-group.com>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <regressions@lists.linux.dev>, "Ernest Van Hoecke"
- <ernest.vanhoecke@toradex.com>, <stable@vger.kernel.org>
-To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Sudarshan Shetty"
- <tessolveupstream@gmail.com>, "Andrej Picej" <andrej.picej@norik.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH] Revert "drm: bridge: ti-sn65dsi83: Remove NO_HFP and
- NO_HBP mode flags for LVDS stability"
-X-Mailer: aerc 0.22.0
-References: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
-In-Reply-To: <20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com>
-X-Last-TLS-Session-Version: TLSv1.3
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204205854.3973609-1-irogers@google.com>
+Subject: [PATCH v4 0/7] perf synthetic-events: Use PROCMAP_QUERY for mmap synthesis
+From: Ian Rogers <irogers@google.com>
+To: linux-perf-users@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
+	acme@kernel.org, namhyung@kernel.org, jolsa@kernel.org, 
+	adrian.hunter@intel.com, james.clark@linaro.org, dsahern@gmail.com, 
+	andrii@kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri Dec 4, 2026 at 4:24 PM CET, Ernest Van Hoecke wrote:
-> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
->
-> This reverts commit 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove
-> NO_HFP and NO_HBP mode flags for LVDS stability").
->
-> Since that commit, the DSI host sends HFP and HBP blanking packets (mode
-> flags 0x2e3 become 0x283). On a Toradex Verdin iMX8M Plus (LCDIF ->
-> samsung-dsim, 4 lanes, burst -> SN65DSI83 -> Riverdi RVT101HVLNWC00
-> 1280x800 LVDS panel) this makes the image unstable. Andrej Picej sees
-> the same on a PHYTEC phyBOARD-Polis i.MX8MM with another panel [1].
->
-> Results on drm-misc-fixes (4d6d0a4639a3 ("gpio: tc358762: fix reset gpio
-> handling")):
->
->   pixel clock  hfp/hsync/hbp  vfp/vsync/vbp  before  reverted
->   71.1 MHz     36/24/64       8/8/24         broken  OK
->   69.3 MHz     72/32/64       15/8/15        broken  OK
->
-> Pixel and DSI clocks are exact, with DSI at 6 x the pixel clock, as read
-> from the registers. For 71.1 MHz, the video PLL is preset to 1066.5 MHz.
-> Without that, clk-pll14xx picks a 4.55 GHz VCO, which adds occasional
-> glitches of its own. The SN65DSI83 reports no errors (0xe5 stays 0). A
-> longer HSYNC hides the problem. Dropping NO_HSA or zeroing HFP in
-> samsung-dsim does not fix it, and dropping BURST does not fix Andrej's
-> board [1].
->
-> The root cause is unknown. Andrej found that a faster DSI link works
-> with the commit applied [1]. Luca noted that the commit did not fix his
-> or the author's panel either [2]. Restore the previous mode flags until
-> then.
->
-> Fixes: 4af021a97773 ("drm: bridge: ti-sn65dsi83: Remove NO_HFP and NO_HBP=
- mode flags for LVDS stability")
-> Closes: https://lore.kernel.org/all/3hfae2i2i2toxbo7hg2if6pztaswgnfj65xfm=
-2c4ofljc6jhua@slaqoewn4mxq/
-> Reported-by: Andrej Picej <andrej.picej@norik.com>
-> Closes: https://lore.kernel.org/all/20261127124012.3664549-1-andrej.picej=
-@norik.com/ [1]
-> Link: https://lore.kernel.org/all/DINH3J2SM26P.3KE6GE9VPB1OC@bootlin.com/=
- [2]
-> Cc: stable@vger.kernel.org # v7.3+
-> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+Today perf parses the text of /proc/<pid>/task/<pid>/maps and, for
+each file backed mapping missing from the DSO cache, opens and parses
+the ELF file, within the process' mount namespace, for its build ID.
+PROCMAP_QUERY (Linux 6.11+, used here on Linux 6.19+) returns each VMA
+in binary form, can filter VMAs by permission in the kernel, and
+returns the build ID read by the kernel from the mapped file. This
+works for deleted binaries and binaries in other mount namespaces,
+where perf currently gets no build ID.
 
-Thanks for all the analysis, and for the links to previous discussion, they
-will be useful when someone will try to tackle this issue again.
+While PROCMAP_QUERY was being developed, Andrii Nakryiko prototyped
+using it for perf's mmap synthesis and measured it with 'perf bench
+internals synthesize', finding it slightly faster than parsing the
+text, but the perf change wasn't posted for inclusion [1][2]. This
+series differs in letting the kernel filter VMAs, in getting build IDs
+from the kernel, as build IDs in synthesized MMAP2 events have since
+become the default, and in fixing the benchmark, which was failing to
+read build IDs (patch 3).
 
-I still don't see any obvious way to have code that works for every case,
-not at the moment at least, so I'm afraid we'll have to revert.
+[1] https://lore.kernel.org/all/CAEf4BzbdGJzMuRgGJE72VFquXL37rS9Ti__wx4f_+kt3yetkEg@mail.gmail.com/
+[2] https://github.com/anakryiko/linux/commit/0841fe675ed30f5605c5b228e18f5612ea253b35
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+The series is based on perf-tools-next.
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Patches 1 and 2 fix pre-existing bugs found by the Sashiko AI review
+tool when reviewing an earlier version of this series. Patch 1 fixes a
+leak in __machine__new_host() when creating the kernel maps fails.
+Patch 2 fixes a data race on DSO build IDs when several threads
+synthesize events, by reading and setting the build ID with the dsos
+lock held, as lookups that compare DSO ids already do. ThreadSanitizer
+reported 8 races on the build ID in 'perf bench internals synthesize
+-t -m 8 -M 8' before the fix and none after it.
+
+Patch 3 fixes 'perf bench internals synthesize', which never called
+symbol__init() so every build ID read failed and the DSO cache never
+worked, making the benchmark ~15x slower than real synthesis.
+
+Patch 4 synchronizes tools/include/uapi/linux/fs.h with
+include/uapi/linux/fs.h and tracks it in tools/perf/check-headers.sh.
+
+Patch 5 adds the PROCMAP_QUERY path, gated on Linux 6.19+ so both
+per-VMA locks (6.18) and safe __kernel_read() build ID reads (6.19)
+are present. Without data mmaps the kernel returns only executable
+VMAs. With data mmaps (readable or executable VMAs are wanted) a first
+pass gets readable VMAs, skipping guard pages, and a second pass gets
+executable VMAs that aren't readable, such as execute-only memory. The
+DSO cache is consulted first (keyed by device/inode as before), and
+only on a miss is the VMA queried again for the kernel to read the
+build ID, so each file's build ID is read once. If the kernel can't
+give a build ID, the file is read as before, with the existing nsinfo
+handling; no nsinfo or mount namespace work is done when the kernel or
+DSO cache provides the build ID. The text parser remains as a fallback
+on kernels older than 6.19, when the ioctl isn't supported (probed
+once with pthread_once()), or when the first query fails. Shared code
+is in a helper so both paths emit identical events.
+
+Patch 6 adds a 'perf bench internals synthesize --[no-]procmap-query'
+option, a core.procmap-query config option to allow comparison, and
+exports perf_event__procmap_query_supported().
+
+Patch 7 adds a perf test that synthesizes the test process' mmaps both
+ways and checks the MMAP2 events are byte for byte identical, with and
+without build IDs and data mmaps, including an execute-only mapping.
+
+Results on an Intel Core i7-14700, 7.1 kernel (usec, lower is better).
+
+ Single threaded, perf process, warm DSO cache, pinned to a P-core CPU,
+ min / median of 10 interleaved runs:
+                        text              PROCMAP_QUERY
+   exec mmaps only    254.1 /  256.9      171.1 /  173.5   (-32%)
+   with data mmaps   1513.4 / 1618.1     1667.8 / 1749.1   (+8%)
+
+ System wide ('-t -m 1 -M 4', ~24,000 events, unprivileged), cold
+ DSO cache as at the start of 'perf record -a', min / median of 5
+ interleaved runs:
+   threads              text              PROCMAP_QUERY
+     1               243754 / 246155     124929 / 126336   (-49%)
+     2               139272 / 143913      79233 /  80165   (-44%)
+     3               207429 / 209567      93290 /  94799   (-55%)
+     4               123863 / 123989      59701 /  62360   (-50%)
+
+PROCMAP_QUERY is not a win everywhere: with data mmaps and a warm DSO
+cache, one ioctl per readable VMA is slightly slower than formatting
+and parsing the text. Splitting data mmap synthesis into the readable
+and execute-only passes avoids querying the ~22% of VMAs that are
+inaccessible guards, cutting the ioctls when walking every process on
+the test machine by 13%, but the time only improved by about 1% as
+those VMAs have no name and are cheap to query. The benefit for
+executable mmaps, the default for 'perf record', comes from the kernel
+filtering VMAs and from not opening ELF files.
+
+Recording with and without core.procmap-query on 'sleep' and a
+python3 process with many libraries, with and without -d, gave
+identical mmap events in 'perf script --show-mmap-events'. For a
+process running a deleted binary, PROCMAP_QUERY gave the build ID
+where the text path only had the device/inode.
+
+Known difference: the gate VMA ([vsyscall] on x86-64, [vectors] on
+32-bit ARM) isn't in the VMA tree, so no map is synthesized for it.
+No symbols were ever resolved for it, as it has no backing file, and
+samples there are now shown as [unknown] rather than [vsyscall] or
+[vectors]. The kernel never emits an MMAP2 event for the gate VMA, so
+processes started during recording already lacked it; PROCMAP_QUERY
+makes pre-existing processes consistent with them.
+
+Tools used: the code, tests and changelogs in this series were
+initially written by an AI coding assistant (Gemini in Antigravity)
+from prompts describing the goal above, and were then reviewed,
+built (GCC and clang), tested ('perf test', the new equivalence
+test, 'perf record'/'perf script' comparisons) and benchmarked by
+me.
+
+v4:
+- Address Sashiko AI review feedback on v3 [5]:
+  - Gate all PROCMAP_QUERY synthesis (not just build ID queries) on
+    Linux 6.19+ in procmap_query__probe(), avoiding both the
+    data-mmap regression without kernel build IDs on 6.11-6.18 and
+    the mmap_lock contention regression on 6.17 (where text maps had
+    per-VMA locks via commit 5631da56c9a8 before PROCMAP_QUERY gained
+    them in 6.18 via commit d9d1c2d81797).
+  - Export perf_event__procmap_query_supported() in patch 6 so
+    'perf bench internals synthesize' prints the actual mode and
+    patch 7's test reuses the same probe rather than duplicating it.
+
+v3:
+- Address Sashiko AI review feedback on v2 [4]:
+  - Add patch 4 synchronizing tools/include/uapi/linux/fs.h with
+    include/uapi/linux/fs.h and tracking it in
+    tools/perf/check-headers.sh; fix the <linux/fs.h> include comment
+    and commit message in patch 5.
+  - Gate kernel PROCMAP_QUERY build ID queries on Linux 6.19+ (checked
+    via uname() in procmap_query__probe()) so perf never triggers a
+    kernel NULL pointer dereference in filemap_read_folio() on
+    6.11-6.18 kernels lacking commit 777a8560fd29 for mappings without
+    ->read_folio (such as tmpfs, shmem, hugetlbfs, dma-buf, or devices).
+  - Tighten procmap_query__skip_build_id() to also skip /dev/shm/,
+    /memfd:, /dmabuf:, /anon_hugepage, /SYSV, and /[ pseudo-paths on
+    6.19+ kernels.
+
+v2:
+- Address Sashiko AI review feedback on patch 4 [3]:
+  - Skip device nodes (except /dev/shm), pseudo-filesystems (/sys,
+    /proc), and other visible non-regular files before asking the kernel
+    for a build ID, avoiding __kernel_read() warnings on device files
+    and a kernel NULL pointer dereference on 6.11-6.18 kernels lacking
+    commit 777a8560fd29.
+  - Keep addr non-decreasing when retrying Pass 2 queries for VMA names
+    (and guard against non-advancing vma_end) to prevent an infinite
+    loop if a target concurrently mprotect()s a VMA prefix.
+  - Check --proc-map-timeout while skipping readable VMAs in Pass 2 so
+    timeout warnings and PERF_RECORD_MISC_PROC_MAP_PARSE_TIMEOUT are
+    still emitted.
+
+[3] https://lore.kernel.org/linux-perf-users/20261204010452.1937224-1-irogers@google.com/
+[4] https://lore.kernel.org/linux-perf-users/20261204045948.2254888-1-irogers@google.com/
+[5] https://lore.kernel.org/linux-perf-users/20261204062328.2508164-1-irogers@google.com/
+
+Ian Rogers (7):
+  perf machine: Fix leak when creating host kernel maps fails
+  perf synthetic-events: Fix race on DSO build IDs when synthesizing
+  perf bench synthesize: Initialize symbols so build IDs can be read
+  tools headers UAPI: Synchronize linux/fs.h with the kernel sources
+  perf synthetic-events: Use PROCMAP_QUERY to synthesize mmap events
+  perf bench synthesize: Add --procmap-query option
+  perf test: Add test comparing PROCMAP_QUERY and /proc/pid/maps
+    synthesis
+
+ tools/include/uapi/linux/fs.h            | 137 ++++-
+ tools/perf/Documentation/perf-bench.txt  |   4 +-
+ tools/perf/Documentation/perf-config.txt |   6 +
+ tools/perf/bench/synthesize.c            |  59 ++-
+ tools/perf/check-headers.sh              |   1 +
+ tools/perf/tests/Build                   |   1 +
+ tools/perf/tests/builtin-test.c          |   1 +
+ tools/perf/tests/synthesize-mmap.c       | 257 ++++++++++
+ tools/perf/tests/tests.h                 |   1 +
+ tools/perf/util/config.c                 |   4 +
+ tools/perf/util/dsos.c                   |  38 +-
+ tools/perf/util/dsos.h                   |   4 +
+ tools/perf/util/machine.c                |   2 +-
+ tools/perf/util/synthetic-events.c       | 610 +++++++++++++++++++----
+ tools/perf/util/synthetic-events.h       |   7 +
+ 15 files changed, 993 insertions(+), 139 deletions(-)
+ create mode 100644 tools/perf/tests/synthesize-mmap.c
+
+
+base-commit: 22f7d78dc87e43ff4f7c03d23f46f49692c41ad0
+-- 
+2.56.1.915.g69d5ec7298-goog
