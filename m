@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345978;
-	b=2E4ly2GN1jsgSRxd8FnasxNP26StmuO2/Q0yUOordXma7UVDj0sBfytRSWu345IvwLRj
-	 cnhel3SjrK6xP6pAdKAi4vQMnPuwgKOnMnTV16yrawWQulPTzhMa6+dQ8KbLZ+w3NMLlX
-	 i+sDaxevJU7Pea9j290/9Z9k1QrM0NOWXhyH/U6Bj2KmNL5Iy19kmF1X9PLnkaaucdm9D
-	 Qnji18wd/3BFQmgjg8g7FJdg8Uinrn5bXvxPvES8SXkWdHK3oYZla3e6eUKOGwZZ7I0v3
-	 unLlKzVh1jSDv2VJCqPIIdbL/2QoBgRu8lAD+bVFs/JX1IGnRJvQaQBvsEzjqHJA39A==
+	t=1796345973;
+	b=f9PKKIczklw1ctd+86dAa3OEJjPEH044nh10WoQdpoZ4a49rcvi+4o8NQLUrgbRwCGtu
+	 JK7T2sYDnPPBP+VQu/uIT1iW73sQ5TKR0t2KaT0kHlOrGG73yL8FAgPEvoIjPGMYcD0BD
+	 2o4vYjx1NxJAVvNYfIBw/mFq5+WlkHTXd+t5XfmJG09on454iVHBdiBNXo/8DXeg9CC+B
+	 i4ALQWlhjOMsO+KB1NOPTLULw/mG3Ms7OkbXUGN5ARt0YFQzG5KmUTHdS3lEYMsUbNszh
+	 gMn7nTGju/obXv5tHs4ssdT2JC/DPW7GeCA1JrFIrRLQSCl0pp+3lL91R3S5zTLaUzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345978;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kxSEf5q/wvrfsdTUykFkDGm7ei34NXGM1U8X2TkikD8=;
-	b=YIvnoGgdip/k5rXYd0qii7wOa4BXc3JzeF9SOSZMzvTDlpqh6zgFm4VoUlEKOvYNbrxE
-	 Ua3vo0qtbS3vUut292SpSB3GbiJRLd5uUl2C3MeSl2C3u6kIHqg+9HPZjZsDN5xOU91FY
-	 egBgkwbtv1AucvEHu55gSyWRuy5lQq8BbSg2Bn8HRjDgpu24u30pRFKYC2Gk6GGpdYxRY
-	 dTWJ9fubwtcz0gpCEYY2lQe9JmBf6oIuLY3LsIP5h0jBwvwPpksQUhHoVgxS2zOyRUD67
-	 xR7vrb40FO3+6TMP7SGcQI6BSK/ckC63JhZfQVFc9N59dAeoFoHUvX+Jk17MZbA906A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345973;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=QeaULdi+XUP3AI7NzpJpd5n6FMCkNtYe8vKpsMsMhQs=;
+	b=eKoSC0Anx+/BwZ8Yn8lajx9s56HqyrBL6GjLT0mjqx5WUABJrW1IDDolzszow/SRNUhM
+	 mHwG9G9pxgpTu8/vbnlY4IfbLKR6wM8z1Hh5PSzE9x9Gas5w+27ulPHGS7FTFxIbe95BV
+	 wPvAQMAYf5KQt5d13VT8RZriPvv+lvL2uMpmS8tSJkK114x1HQPKlSrPZiVhtsgwx8ijM
+	 RLo3uNbqEnxvL73SP3w+0AWQJMz6l/E8I1lXD1cjEZy7amcxhC2dFgrqDKjA5TpwfH26i
+	 dh1sjgXZn9c5ZCWDUL2maB/62AmvVQJ9IARsyjFIzn+IPKs3UrRJGR8SzX7fdUngM7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+SNt5mn;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBpGXQh0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D54606A680;
-	Fri,  4 Dec 2026 00:59:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D54606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55521606A322;
+	Fri,  4 Dec 2026 00:59:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+SNt5mn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=kxSEf5q/wvrfsdTUykFkDGm7ei34NXGM1U8X2TkikD8=; b=V+SNt5mnjkE+ybLMbM29YMs6m1
-	Y6b1Px/1eZVlVF925WvEi6uSw2HrOas/ut2fHlvK8iNlG356gBhDcR1N2e+TMMcEI9WzFa5E+bmP7
-	LBHrh01Dul1X/LClBD+Nr7I15/Bcv5cCBqMtJWFBeqg0ETfM1AfELAnsQgyWZ/qr34QN5jA+8upcq
-	RRcp6+YFDAWeczRgw9WO7VFTtS2ammW1g2v7ZOOmgKhkPKGT4EsE744c6JC3biu4BqAN1aGVi06V0
-	Pcy4fjAr/YDcGrzbEJGW9lcwcObXmBmkp3f24f7/AZsXRCm2qWBiZJ9t6Mz91WypbKVvuphcIfoAd
-	I+2iGASA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZHeD-0000000GI3G-1xnR;
-	Fri, 04 Dec 2026 00:59:37 +0000
-Message-ID: <613ae587-d842-46cf-a5d7-3ad4d91857f2@infradead.org>
-Date: Thu, 3 Dec 2026 16:59:37 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBpGXQh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519DB1F000CE;
+	Fri,  4 Dec 2026 00:59:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796345972;
+	bh=QeaULdi+XUP3AI7NzpJpd5n6FMCkNtYe8vKpsMsMhQs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TBpGXQh0CZ+wocqPHC2qBrMZiDn5XZzws22eJZwlKf188zivOmnSI1eKzpt8P+7zc
+	 y9kaKtG3rofRGi+Z+jVTwoIQEMwiGzfU2keCqDE9kiq0hv+dPFPFfivJ3mvEKmfbBE
+	 yMwSnRCSSYf+3BDZaTCyBqSKkzFJCW79aJRJTtVZCanJyC5Wz+wuTR3NflbFq5KRIs
+	 tUJMoV4b1Pek1sq3qJhCYVi090CauR0pecnrCMXxjtroJCA77WBCzWXLCXkNnOjWaW
+	 NDTfZScEz7PDwjrmdL8x2bcom7TPwS0yMN1FBvh1i9I+M3EZKEUzyovoC5EVhlxKor
+	 956mzt2SCAiqg==
+Message-ID: <5acbd3b6c34460f180cd793d0d27d64f330a55a4.camel@kernel.org>
+Subject: Re: [PATCH net v3] net/rds: tcp: bound the memory held for an
+ incoming message
+From: Allison Henderson <achender@kernel.org>
+To: weidongw@illinois.edu, Andy Grover <andy.grover@oracle.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
+ rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org,  Zijie Zhao <zijie4@illinois.edu>
+Date: Thu, 03 Dec 2026 17:59:31 -0700
+In-Reply-To: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
+References: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,91 +66,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] docs: ABI: hid-lenovo-go: Point one entry at the
- top-level attribute
-To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261125221758.2535044-1-takano32@gmail.com>
- <20261125221758.2535044-3-takano32@gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261125221758.2535044-3-takano32@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+On Tue, 2026-12-01 at 23:23 -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+>=20
+> rds_tcp_data_recv() queues pskb_extract() clones on the incoming
+> message until h_len bytes, taken from the peer's header, have arrived.
+> The clones are not charged to the socket, so a peer can make the
+> receiver hold up to 4 GiB by announcing a large h_len, or over 1 GiB
+> for a 1 MiB message sent one byte per segment, as each clone keeps the
+> truesize of the skb it was cut from.
+>=20
+> Drop the connection when h_len exceeds RDS_MAX_MSG_SIZE, the limit
+> rds_sendmsg() enforces since v4.11, and discard the rest of the stream
+> until shutdown. Copy, rather than clone, pieces smaller than a quarter
+> of their skb's truesize, appending to a linear skb until it is full, so
+> that a message holds at most about four times its size.
+>=20
+> Found by an AI code review agent and reproduced under QEMU. The fix and
+> changelog were drafted with AI assistance (Claude), then reviewed and
+> tested by the submitter.
+>=20
+> Fixes: 70041088e3b9 ("RDS: Add TCP transport to RDS")
+> Cc: stable@vger.kernel.org
+> Cc: Zijie Zhao <zijie4@illinois.edu>
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 
-
-On 11/25/26 2:17 PM, TAKANO Mitsuhiro wrote:
-> The protocol_version entry at line 389 describes the internal MCU, but
-> its path carries a right_handle/ prefix, which is the group the
-> removable right controller lives in.  The entry at line 566 already
-> uses right_handle/protocol_version for that controller's own attribute,
-> so two entries claim the same file and abi_parser reports the symbol as
-> repeated.
-> 
-> The internal MCU attribute is not under a group directory.
-> LEGO_DEVICE_ATTR_RO() takes its fourth argument as the prefix of the
-> _show() callback, not as a sysfs group name, and mcu_attr_group has no
-> .name:
-> 
->   LEGO_DEVICE_ATTR_RO(version_protocol_mcu, "protocol_version",
->                       USB_MCU, version);
-> 
->   static struct attribute *mcu_attrs[] = {
->           ...
->           &dev_attr_version_product_mcu.attr,
->           &dev_attr_version_protocol_mcu.attr,
->           NULL,
->   };
-> 
->   static const struct attribute_group mcu_attr_group = {
->           .attrs = mcu_attrs,
->   };
-> 
-> So the attribute appears directly under the HID device, beside
-> product_version, and the path loses the prefix.
-> 
-> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Thanks.
+I think this version looks good.  Thanks Weidong!
+Reviewed-by: Allison Henderson <achender@kernel.org>
 
 > ---
+> Tested under QEMU with KASAN: a 1 MiB message sent one byte per segment
+> held 1239 MiB with v2; with v3 it is delivered intact at normal memory
+> use. The RDS selftests (-T tcp) pass. The reproducer can be shared on
+> request (AI-found issue).
+>=20
+> Changes in v3:
+> - Also copy small pieces instead of cloning them (reported by Sashiko).
+>   A truesize limit that drops the connection would also drop valid
+>   messages, e.g. with a small MSS or 64 KiB pages. New subject.
+> - Link to v2: https://patch.msgid.link/20261125-h047-send-v2-1-b29031cf6b=
+93@illinois.edu
+>=20
 > Changes in v2:
-> - The documents are fixed before the checker is added, so the tree
->   does not gain warnings in the middle of the series.
-> - The internal MCU protocol_version entry points at the top-level
->   attribute; v1 gave it the prefix of the removable controller's
->   group, which made it name the same file as that entry.
-> - The checker keeps its warning for an entry without a file, counts
->   lines rather than occurrences, and drops an unused loop key.
-> 
->  Documentation/ABI/testing/sysfs-driver-hid-lenovo-go | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go b/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
-> index c8221373ef76..6ba874913c1e 100644
-> --- a/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
-> +++ b/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
-> @@ -386,7 +386,7 @@ Description:	This displays the product version of the internal MCU.
->  
->  		Applies to Lenovo Legion Go and Go 2 line of handheld devices.
->  
-> -What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/right_handle/protocol_version
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/protocol_version
->  Date:		April 2026
->  Contact:	linux-input@vger.kernel.org
->  Description:	This displays the protocol version of the internal MCU.
-
--- 
-~Randy
+> - Drop the connection once, then discard the rest of the stream, so
+>   that the shutdown is not held up (reported by Sashiko). Allison's
+>   Reviewed-by is not carried over.
+> - Link to v1: https://patch.msgid.link/20261111-h047-send-v1-1-2727a38dbf=
+cd@illinois.edu
+> ---
+>  net/rds/tcp.h      |  1 +
+>  net/rds/tcp_recv.c | 66 ++++++++++++++++++++++++++++++++++++++++++++++++=
++-----
+>  2 files changed, 61 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/net/rds/tcp.h b/net/rds/tcp.h
+> index 39c86347188c..2bdff97c815b 100644
+> --- a/net/rds/tcp.h
+> +++ b/net/rds/tcp.h
+> @@ -22,6 +22,7 @@ struct rds_tcp_net {
+>  struct rds_tcp_incoming {
+>  	struct rds_incoming	ti_inc;
+>  	struct sk_buff_head	ti_skb_list;
+> +	bool			ti_tail_copy;	/* last skb is a copy, can be appended to */
+>  };
+> =20
+>  struct rds_tcp_connection {
+> diff --git a/net/rds/tcp_recv.c b/net/rds/tcp_recv.c
+> index ffe843ca219c..372218e5ab76 100644
+> --- a/net/rds/tcp_recv.c
+> +++ b/net/rds/tcp_recv.c
+> @@ -147,6 +147,15 @@ static void rds_tcp_cong_recv(struct rds_connection =
+*conn,
+>  	rds_cong_map_updated(map, ~(u64) 0);
+>  }
+> =20
+> +/*
+> + * A clone made by pskb_extract() keeps the truesize of the skb it is cu=
+t
+> + * from, however few bytes it holds, and none of it is charged to a sock=
+et.
+> + * Pieces smaller than a quarter of that are copied instead, and once a
+> + * copy has started, data is appended to it until it is full. A message
+> + * then holds at most about four times its size.
+> + */
+> +#define RDS_TCP_MAX_CLONE_RATIO	4
+> +
+>  struct rds_tcp_desc_arg {
+>  	struct rds_conn_path *conn_path;
+>  	gfp_t gfp;
+> @@ -189,6 +198,7 @@ static int rds_tcp_data_recv(read_descriptor_t *desc,=
+ struct sk_buff *skb,
+>  			 * we've already serialized at a higher level.
+>  			 */
+>  			skb_queue_head_init(&tinc->ti_skb_list);
+> +			tinc->ti_tail_copy =3D false;
+>  		}
+> =20
+>  		if (left && tc->t_tinc_hdr_rem) {
+> @@ -210,20 +220,64 @@ static int rds_tcp_data_recv(read_descriptor_t *des=
+c, struct sk_buff *skb,
+>  					be32_to_cpu(tinc->ti_inc.i_hdr.h_len);
+>  				tinc->ti_inc.i_rx_lat_trace[RDS_MSG_RX_START] =3D
+>  					local_clock();
+> +				/*
+> +				 * The payload is queued on tinc until the
+> +				 * whole message has arrived, so a peer must
+> +				 * not announce more than a sender is allowed
+> +				 * to send.
+> +				 */
+> +				if (tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE)
+> +					rds_conn_path_drop(cp, false);
+>  			}
+>  		}
+> =20
+> +		/*
+> +		 * After an oversized header the connection is being dropped:
+> +		 * consume and discard the rest of the stream until it is shut
+> +		 * down, so that the receive queue drains and the shutdown is
+> +		 * not held up.
+> +		 */
+> +		if (!tc->t_tinc_hdr_rem &&
+> +		    tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE) {
+> +			left =3D 0;
+> +			break;
+> +		}
+> +
+>  		if (left && tc->t_tinc_data_rem) {
+>  			to_copy =3D min(tc->t_tinc_data_rem, left);
+> =20
+> -			clone =3D pskb_extract(skb, offset, to_copy, arg->gfp);
+> -			if (!clone) {
+> -				desc->error =3D -ENOMEM;
+> -				goto out;
+> +			/* unreadable (devmem) frags can only be cloned */
+> +			clone =3D skb_peek_tail(&tinc->ti_skb_list);
+> +			if (skb_frags_readable(skb) &&
+> +			    ((tinc->ti_tail_copy && skb_tailroom(clone)) ||
+> +			     skb->truesize > RDS_TCP_MAX_CLONE_RATIO * to_copy)) {
+> +				if (!tinc->ti_tail_copy || !skb_tailroom(clone)) {
+> +					clone =3D alloc_skb(min_t(size_t,
+> +								tc->t_tinc_data_rem,
+> +								SKB_MAX_ORDER(0, 0)),
+> +							  arg->gfp);
+> +					if (!clone) {
+> +						desc->error =3D -ENOMEM;
+> +						goto out;
+> +					}
+> +					skb_queue_tail(&tinc->ti_skb_list, clone);
+> +					tinc->ti_tail_copy =3D true;
+> +				}
+> +				to_copy =3D min_t(size_t, to_copy,
+> +						skb_tailroom(clone));
+> +				skb_copy_bits(skb, offset,
+> +					      skb_put(clone, to_copy), to_copy);
+> +			} else {
+> +				clone =3D pskb_extract(skb, offset, to_copy,
+> +						     arg->gfp);
+> +				if (!clone) {
+> +					desc->error =3D -ENOMEM;
+> +					goto out;
+> +				}
+> +				skb_queue_tail(&tinc->ti_skb_list, clone);
+> +				tinc->ti_tail_copy =3D false;
+>  			}
+> =20
+> -			skb_queue_tail(&tinc->ti_skb_list, clone);
+> -
+>  			rdsdebug("skb %p data %p len %d off %u to_copy %zu -> "
+>  				 "clone %p data %p len %d\n",
+>  				 skb, skb->data, skb->len, offset, to_copy,
+>=20
+> ---
+> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+> change-id: 20261110-h047-send-52025d442823
+>=20
+> Best regards,
+> -- =20
+> Weidong Wang <weidongw@illinois.edu>
+>=20
+>=20
 
