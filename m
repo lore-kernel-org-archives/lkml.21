@@ -1,64 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796348623;
-	b=0juEkH50PahmmcKAEELxo6cZ83OWkl93Rwzo8wdTYMHPpoG81WPxkpYG+Yxx8rJtivsL
-	 3MKTDimDq+jCb0GRJJQMd7tO87MReSio751LloLO2ECxYtJ2ZyBgHqrXSHRdVBENIH1VJ
-	 3ATu6//I7t/fvbzKwuUdjdDIM4HPEKf+yZ688vJtjuZdBo/3Ukf/Q/dh4/FacnOWpWeqL
-	 bmt3mDk7QeK+419bbm3skLoL8fD7P1364XHvJbQHv7CZ5bdXSZkKUoy1ERZgcyyvOBgNH
-	 JHkG55IQVTj/WxLNu+shBPr8in9u+0oLa06Zlc6Gd1numVmGeKmG0su+0PFrA/rIm4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348623;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=AbK2vyYHTiZgh0saIUn17WGctHy78hxx/JEbFD432CE=;
-	b=Z6kBLt9h3metZUhlofece79AXj1g1xitZclId5iW/DzqhPtF5TlT5fT0H0Y61NUh/sDz
-	 knaSCNE5OV2rVwd/5IZC3NiAeoUnKDSQIuYcmmgg2sEvapgHwXWfK+2Ye48as1eHYCzJn
-	 VZG6+TX8F9JwbzCVamkH5AnKNeCbHM3s1ucqn431t/i0ozNJm+de1HWs/ydDv/wLRIson
-	 D6YMnsyLXn9xvAfuEtW7T5Z/IkyRGxvrnGhgIb4bT1STU8UN5wDSmWM2xG0l+0tuP8NcL
-	 DUI1DWrtx/2VNRmstRyhG1CzVYG4CBPhVGyAWQZE/y3zIieygGpwRyZOLRINZ2N3Vbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=NbLsTyOC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA537606A322;
-	Fri,  4 Dec 2026 01:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA537606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=NbLsTyOC
-ARC-Seal: i=1; a=rsa-sha256; t=1796348613; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GEh0vBTWSjc6uUzCJOz8LV5vSwk6OJBFSxSsdZpv0qGSovvshFTrjgj9wMjnp+CXTfIZ1TU0MV9fK6WpdkFvHCH7rxlkwhRGtz9qnu6fDXpJKrF2ByVQcArZuv3I5gmH/GpJPsnrL1Og4qSjberTcLN/ReEiIeToizcIj9CtaUs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796348613; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AbK2vyYHTiZgh0saIUn17WGctHy78hxx/JEbFD432CE=; 
-	b=oJG0KppojZKMITB3/8nS9iHRtl+IsAyGuTDCWMwxTwgtZO1/4v/n82DGCAHEhR3SsWqSC6ym5nFlKcLQHlRzxej3YA9bSCqr0hZqdJPFl//sXxl5nBkF48Gxvyi9IV+j7SnSnG3fdk1yDni2BkRlzvtyKC+5Pf+INub0BK0yMyY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=NbLsTyOC+i4Oi2Q+OBOIwuYde/Euefx+WFS/Iqq6XLhGqxg5jJta99lXY9bntnVV2/AZgpZG1mtgwU1l5ah/OJc1ZSDricLdd3jaaGJnK181Kgmhdk1PwKl9EU2bGYQQmjFJwyOKaNhDzwFueLRoaBwpfSbcpnZtWsQShHwynjY=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=AbK2vyYHTiZgh0saIUn17WGctHy78hxx/JEbFD432CE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17963486120181013.684359004431;
-	Thu, 3 Dec 2026 17:43:32 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Eric Biggers <ebiggers@kernel.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] crypto: chacha - Consolidate XChaCha initialization
-Date: Thu,  3 Dec 2026 17:43:28 -0800
-Message-ID: <20261204014328.89592-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796348685;
+	b=ywuCdS1UxjS5WLLugTEOunLDO8mCOkdA4Ae8597k92Ec0QAWTfzt0uuiK/bRPe54936K
+	 qlfxLLLUBOVEU1NxYZIuYnbFUzryU4hdeaCihJHgB957Ao856ctxaUepD4Xw5PaGtCRk+
+	 wZSWaZa2cxJi8Y6zD5K8zYSsEa1mYqAfZQdQEXISUJvvgqiARMWuJQrqrVfXE3ysCk4P/
+	 cZPW+FS9gycmPRvqeNrPoO+YFeS8FiHX2FIeGgVfl12GOrGmsit3rngHKSlBdYXBux93E
+	 FQKSiKr5PAM6JGNznJ0q3G2s9AoEEXVT+wqOiOIqj5zKpTNFZVcbZ1nKAWYWe0v5GGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348685;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Content-Language:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=ATrwpzaSFVxk7aRFryY3zpOCf+KWR7TTt0s0TZIT4xc=;
+	b=GWKMe+JoLPQVgBpobO3eo0ajzB4TghUrwlAba9s5AuLuV1jbW6rvZHxpNKPM8f8iT1jy
+	 bH3qglDg9+2C0a7drtPugzDUaYRHLjlF/9oAW1LvjfnzzkVXdvn5u69GaPEfzHBjye9dI
+	 xALU2N4nfXBnA/rMmfwOyVgAk8LkhTYUhGdULJY8/shrpjLrZbNNHsJcGg8qVfIiVHATV
+	 /FDXU3fSJ2FiPihI55Pf6pMEg3ZMWzV581b3Q2cq7XPTFT0lMmXdljc3zW2xU01LUjCXC
+	 gLuWgViVZmR74U+acG2BmBNsd5cpUTD0hq+XGPLFF5Mb30xAgNPX+fE70EVGpUn6B+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07F9D606A334;
+	Fri,  4 Dec 2026 01:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07F9D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.36])
+	by gateway (Coremail) with SMTP id _____8AxX9MJGxJrupclAA--.39513S3;
+	Fri, 04 Dec 2026 09:44:41 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAx2c0EGxJr40U5AA--.47058S2;
+	Fri, 04 Dec 2026 09:44:36 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: Detect WriteCombine (WUC) instead of config
+To: Huacai Chen <chenhuacai@kernel.org>, Xi Ruoyao <xry111@xry111.site>
+Cc: Huacai Chen <chenhuacai@loongson.cn>, loongarch@lists.linux.dev,
+ Xuefeng Li <lixuefeng@loongson.cn>, Guo Ren <guoren@kernel.org>,
+ Xuerui Wang <kernel@xen0n.name>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203025641.2002830-1-chenhuacai@loongson.cn>
+ <77279163261f17aff1ced93152c4ca5d68102c85.camel@xry111.site>
+ <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+From: zhangtianyang <zhangtianyang@loongson.cn>
+Message-ID: <cd076e4f-5bdf-98ee-3074-3c0f51d1dd64@loongson.cn>
+Date: Fri, 4 Dec 2026 09:42:32 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,272 +57,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <CAAhV-H6=h-7bi=t9AqOyVK0xbuOY66qXYazWiPqWLpnc-S_6Eg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Language: en-US
+X-CM-TRANSID:qMiowJAx2c0EGxJr40U5AA--.47058S2
+X-CM-SenderInfo: x2kd0wxwld05hdqjqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxWrWDZryrWr1rCr1kXF43urX_yoWrGrykpF
+	ZxKrsxAF4kuF4093Z7uw1S9F1Svrsag3yUGwn5Gry7uFs8Kr1F93y2vrWUuFsrXws5Gr1F
+	qF1fu3s2kF1DtacCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8zwZ7UU
+	UUU==
 
-XChaCha initialization is repeated in three places. Each one derives a
-subkey with HChaCha from the key and the first 16 bytes of the nonce,
-then builds the ChaCha state from that subkey and the last 8 bytes of
-the nonce.
+HI, Ruoyao
 
-Add xchacha_init() to <crypto/chacha.h> and use it in all three. No
-functional change.
+在 2026/12/3 上午11:09, Huacai Chen 写道:
+> On Thu, Dec 3, 2026 at 11:08 AM Xi Ruoyao <xry111@xry111.site> wrote:
+>> On Thu, 2026-12-03 at 10:56 +0800, Huacai Chen wrote:
+>>> PCIe host controller from Loongson-3B6000/3C6000 and newer revisions
+>>> of LS7A2000 supports WriteCombine (WUC) now.
+>> We've accidentally enabled WriteCombine in AOSC OS kernel configuration
+>> and we still observed display artifacts with AMD GPUs and crashes with
+>> Intel GPUs on 3B6000/3C6000.  I don't think this is real.
+Thanks for the report. The symptoms you observed with WriteCombine enabled
+are real — but they are not evidence that WC is broken on LoongArch. We have
+root-caused this class of issues on 3C/D6000.
 
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
+x86 write-combining (PAT WC type) comes with architecturally documented
+drain events (Intel SDM vol.3A §11.3.1): LOCK-prefixed instructions, reads/
+writes to uncached memory, interrupts, SFENCE/MFENCE — all flush the core's
+WC buffers. Note that every atomic RMW on x86 is LOCK-prefixed (lock xadd/
+cmpxchg, or implicitly-locked xchg) — there is no un-locked atomic RMW on
+x86 at all. So every mutex/atomic handoff in userspace incidentally drains
+WC buffers, and the kernel doorbell MMIO write (a UC access) drains the
+submitting core before ringing. Mesa therefore never needed explicit fences
+except in tight same-function windows (e.g. the mfence in the amdgpu
+user-queue submit path).
 
-Notes:
+LoongArch expresses WC via the page-table MAT field as WUC (weakly-ordered
+uncached). Now, the hardware implements the fine-grained dbar
+hints, so ordering-class barriers do what they say — and nothing more:
 
-Changes in v2:
-Addressed v1 feedback:
-https://lore.kernel.org/all/20261203183340.GB2267@sol/
-I set the state words directly in xchacha_init() instead of going
-through a second chacha_init(). This drops the 'iv' buffer.
+   - C11 release/acquire compile to ordering-class "dbar 0x12/0x14";
+   - atomic RMW lowers to amadd_db / LL·SC with "dbar 0x700" (LL/SC
+     same-address barrier);
+   - none of these drain the WUC write-merge buffers;
+   - completion-class barriers (like dbar 0, i.e. kernel mb(); or wmb() =
+     dbar 0x0a) guarantee the buffered writes are pushed out.
 
-1. This depends on the adiantum patches. I am sending it now so it can
-   be reviewed while they wait. I can resend once they are applied.
+For the issue you observed, the cause is that CPU writes to WC-mapped
+VRAM/GTT (command buffers, shader code, batch buffers) may still be sitting
+in the core's WUC merge buffer when the GPU is signalled — either by a
+doorbell/userq ring, or by another CPU whose release/acquire handoff does
+not drain the writer's buffer. The GPU then reads stale data: exactly the
+display corruption you saw on AMD, and the same structural failure applies
+to the Intel driver stack. (Kernel-side LoongArch is mostly fine because
+device-facing wmb()/mb() are completion-class on LoongArch; the risk
+concentrates in userspace UMDs.)
 
-2. I tested on arm64, x86_64 and s390x (all under QEMU).
-   The selftests and KUnit pass. The output of chacha20,
-   xchacha20 and xchacha12 is the same as before.
+We prepared Mesa patches that add a completion barrier ("dbar 0", guarded
+by DETECT_ARCH_LOONGARCH64) at every CPU→GPU-visibility boundary.
 
-I used an LLM for research, the initial code, tests and a review
-pass. I made the final code changes and went through them myself.
+This kernel change is a forerunner and does not force WC on. The platform
+will carry one firmware bit indicating whether WC is supported/validated on
+that machine; actual enablement is deferred until the ecosystem 
+(userspace fixes
+like the above, validation on 3B6000/3C6000) is mature; and it remains 
+user-tunable
+— LoongArch already supports the "writecombine=" kernel command-line option
+and CONFIG_ARCH_WRITECOMBINE, so distros and end users keep final say.
 
- crypto/adiantum.c             | 25 +++----------------------
- crypto/chacha.c               | 30 +++++++++++-------------------
- include/crypto/chacha.h       | 25 +++++++++++++++++++++++++
- lib/crypto/chacha20poly1305.c | 21 +++++----------------
- 4 files changed, 44 insertions(+), 57 deletions(-)
+So there is no forced behaviour change: default stays conservative, the
+firmware bit only opens the door when the platform is ready, and anyone can
+override it locally.
 
-diff --git a/crypto/adiantum.c b/crypto/adiantum.c
-index 5ee65c8ae1fdb..93abfe32e913c 100644
---- a/crypto/adiantum.c
-+++ b/crypto/adiantum.c
-@@ -40,7 +40,6 @@
-  * needing to derive per-file keys.  So instead we use two blocks, or 32 bytes.
-  */
- #define TWEAK_SIZE		32
--#define XCHACHA_NONCE_SIZE	24
- 
- struct adiantum_tfm_ctx {
- 	struct aes_key aes;
-@@ -74,24 +73,6 @@ struct nhpoly1305_ctx {
- 	__le64 nh_hash[NH_NUM_PASSES];
- };
- 
--/* Initialize @state for XChaCha, starting at stream position 0. */
--static void adiantum_xchacha_init(struct chacha_state *state,
--				  const u32 key[CHACHA_KEY_WORDS], int nrounds,
--				  const u8 nonce[XCHACHA_NONCE_SIZE])
--{
--	u32 subkey[HCHACHA_OUT_WORDS];
--	u8 real_iv[CHACHA_IV_SIZE] = {};
--
--	chacha_init(state, key, nonce);
--	hchacha_block(state, subkey, nrounds);
--
--	memcpy(&real_iv[8], nonce + 16, 8);
--
--	chacha_init(state, subkey, real_iv);
--
--	memzero_explicit(subkey, sizeof(subkey));
--}
--
- /*
-  * Given the XChaCha stream key K_S, derive the block cipher key K_E and the
-  * hash key K_H as follows:
-@@ -118,7 +99,7 @@ static int adiantum_setkey(struct crypto_skcipher *tfm,
- 
- 	/* Derive the subkeys */
- 	memset(tctx->derived_keys, 0, sizeof(tctx->derived_keys));
--	adiantum_xchacha_init(&state, tctx->stream_key, nrounds, nonce);
-+	xchacha_init(&state, tctx->stream_key, nonce, nrounds);
- 	chacha_crypt(&state, tctx->derived_keys, tctx->derived_keys,
- 		     sizeof(tctx->derived_keys), nrounds);
- 	chacha_zeroize_state(&state);
-@@ -488,8 +469,8 @@ static int adiantum_crypt(struct skcipher_request *req, bool enc)
- 		if (round_up(stream_len, CHACHA_BLOCK_SIZE) <= req->cryptlen)
- 			stream_len = round_up(stream_len, CHACHA_BLOCK_SIZE);
- 
--		adiantum_xchacha_init(&state, tctx->stream_key, tctx->nrounds,
--				      rbuf.bytes);
-+		xchacha_init(&state, tctx->stream_key, rbuf.bytes,
-+			     tctx->nrounds);
- 		adiantum_stream_xor(&state, tctx->nrounds, src, dst,
- 				    stream_len);
- 		chacha_zeroize_state(&state);
-diff --git a/crypto/chacha.c b/crypto/chacha.c
-index ec16d5a33f3cd..de6c991c3c7e4 100644
---- a/crypto/chacha.c
-+++ b/crypto/chacha.c
-@@ -46,25 +46,21 @@ static int chacha12_setkey(struct crypto_skcipher *tfm,
- }
- 
- static int chacha_stream_xor(struct skcipher_request *req,
--			     const struct chacha_ctx *ctx,
--			     const u8 iv[CHACHA_IV_SIZE])
-+			     struct chacha_state *state, int nrounds)
- {
- 	struct skcipher_walk walk;
--	struct chacha_state state;
- 	int err;
- 
- 	err = skcipher_walk_virt(&walk, req, false);
- 
--	chacha_init(&state, ctx->key, iv);
--
- 	while (walk.nbytes > 0) {
- 		unsigned int nbytes = walk.nbytes;
- 
- 		if (nbytes < walk.total)
- 			nbytes = round_down(nbytes, CHACHA_BLOCK_SIZE);
- 
--		chacha_crypt(&state, walk.dst.virt.addr, walk.src.virt.addr,
--			     nbytes, ctx->nrounds);
-+		chacha_crypt(state, walk.dst.virt.addr, walk.src.virt.addr,
-+			     nbytes, nrounds);
- 		err = skcipher_walk_done(&walk, walk.nbytes - nbytes);
- 	}
- 
-@@ -75,29 +71,25 @@ static int crypto_chacha_crypt(struct skcipher_request *req)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
- 	const struct chacha_ctx *ctx = crypto_skcipher_ctx(tfm);
-+	struct chacha_state state;
- 
--	return chacha_stream_xor(req, ctx, req->iv);
-+	chacha_init(&state, ctx->key, req->iv);
-+	return chacha_stream_xor(req, &state, ctx->nrounds);
- }
- 
- static int crypto_xchacha_crypt(struct skcipher_request *req)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
- 	const struct chacha_ctx *ctx = crypto_skcipher_ctx(tfm);
--	struct chacha_ctx subctx;
- 	struct chacha_state state;
--	u8 real_iv[16];
- 
--	/* Compute the subkey given the original key and first 128 nonce bits */
--	chacha_init(&state, ctx->key, req->iv);
--	hchacha_block(&state, subctx.key, ctx->nrounds);
--	subctx.nrounds = ctx->nrounds;
-+	xchacha_init(&state, ctx->key, req->iv, ctx->nrounds);
- 
--	/* Build the real IV */
--	memcpy(&real_iv[0], req->iv + 24, 8); /* stream position */
--	memcpy(&real_iv[8], req->iv + 16, 8); /* remaining 64 nonce bits */
-+	/* The stream position comes after the 192-bit nonce in the IV */
-+	state.x[12] = get_unaligned_le32(req->iv + 24);
-+	state.x[13] = get_unaligned_le32(req->iv + 28);
- 
--	/* Generate the stream and XOR it with the data */
--	return chacha_stream_xor(req, &subctx, real_iv);
-+	return chacha_stream_xor(req, &state, ctx->nrounds);
- }
- 
- static struct skcipher_alg algs[] = {
-diff --git a/include/crypto/chacha.h b/include/crypto/chacha.h
-index bacf253781d52..80b0c337b99e7 100644
---- a/include/crypto/chacha.h
-+++ b/include/crypto/chacha.h
-@@ -32,6 +32,7 @@
- 
- /* 192-bit nonce, then 64-bit stream position */
- #define XCHACHA_IV_SIZE		32
-+#define XCHACHA_NONCE_SIZE	24
- 
- struct chacha_state {
- 	u32 x[CHACHA_STATE_WORDS];
-@@ -85,6 +86,30 @@ static inline void chacha_init(struct chacha_state *state,
- 	state->x[15] = get_unaligned_le32(iv + 12);
- }
- 
-+/*
-+ * Initialize @state for XChaCha with the given key and 192-bit nonce,
-+ * starting at stream position 0.
-+ */
-+static inline void xchacha_init(struct chacha_state *state,
-+				const u32 key[at_least CHACHA_KEY_WORDS],
-+				const u8 nonce[at_least XCHACHA_NONCE_SIZE],
-+				int nrounds)
-+{
-+	u32 subkey[HCHACHA_OUT_WORDS];
-+
-+	/* Compute the subkey given the original key and first 128 nonce bits */
-+	chacha_init(state, key, nonce);
-+	hchacha_block(state, subkey, nrounds);
-+
-+	memcpy(&state->x[4], subkey, sizeof(subkey));
-+	state->x[12] = 0;
-+	state->x[13] = 0;
-+	state->x[14] = get_unaligned_le32(nonce + 16);
-+	state->x[15] = get_unaligned_le32(nonce + 20);
-+
-+	memzero_explicit(subkey, sizeof(subkey));
-+}
-+
- void chacha_crypt(struct chacha_state *state, u8 *dst, const u8 *src,
- 		  size_t bytes, int nrounds);
- 
-diff --git a/lib/crypto/chacha20poly1305.c b/lib/crypto/chacha20poly1305.c
-index c3995ac8acb7c..20b6eadcda996 100644
---- a/lib/crypto/chacha20poly1305.c
-+++ b/lib/crypto/chacha20poly1305.c
-@@ -30,25 +30,14 @@ static void chacha_load_key(u32 *k, const u8 *in)
- 	k[7] = get_unaligned_le32(in + 28);
- }
- 
--static void xchacha_init(struct chacha_state *chacha_state,
--			 const u8 *key, const u8 *nonce)
-+static void xchacha20_init(struct chacha_state *chacha_state,
-+			   const u8 *key, const u8 *nonce)
- {
- 	u32 k[CHACHA_KEY_WORDS];
--	u8 iv[CHACHA_IV_SIZE];
--
--	memset(iv, 0, 8);
--	memcpy(iv + 8, nonce + 16, 8);
- 
- 	chacha_load_key(k, key);
--
--	/* Compute the subkey given the original key and first 128 nonce bits */
--	chacha_init(chacha_state, k, nonce);
--	hchacha_block(chacha_state, k, 20);
--
--	chacha_init(chacha_state, k, iv);
--
-+	xchacha_init(chacha_state, k, nonce, 20);
- 	memzero_explicit(k, sizeof(k));
--	memzero_explicit(iv, sizeof(iv));
- }
- 
- static void
-@@ -116,7 +105,7 @@ void xchacha20poly1305_encrypt(u8 *dst, const u8 *src, const size_t src_len,
- {
- 	struct chacha_state chacha_state;
- 
--	xchacha_init(&chacha_state, key, nonce);
-+	xchacha20_init(&chacha_state, key, nonce);
- 	__chacha20poly1305_encrypt(dst, src, src_len, ad, ad_len,
- 				   &chacha_state);
- }
-@@ -203,7 +192,7 @@ bool xchacha20poly1305_decrypt(u8 *dst, const u8 *src, const size_t src_len,
- 	if (unlikely(src_len < POLY1305_DIGEST_SIZE))
- 		return false;
- 
--	xchacha_init(&chacha_state, key, nonce);
-+	xchacha20_init(&chacha_state, key, nonce);
- 	return __chacha20poly1305_decrypt(dst, src, src_len, ad, ad_len,
- 					  &chacha_state);
- }
+We believe WC is worth having on LoongArch — the GPU performance gap
+between cached-UC and WC mappings is significant — and the right path is
+to fix userspace, not to keep WC off forever. Other feedback and testing
+is very welcome.
 
-base-commit: e1ec0b1e859b0f2261d64b3db95991c2da627af4
-prerequisite-patch-id: 5268ec1436ad909487f950765a39a0cc6eac0c6a
-prerequisite-patch-id: 0edefdce5d51065803ab84e3492634dcb9e0e53e
-prerequisite-patch-id: 3b15e1e9837e10fe9a471cb5ef16e9f1d9d2f022
-prerequisite-patch-id: c8aef1697a5fb33adb332f5a8fb27e6ee538969d
--- 
-2.43.0
+Thanks
+
+> Cc + Tianyang.
+>
+> Huacai
+>
+>> --
+>> Xi Ruoyao <xry111@xry111.site>
+>>
 
