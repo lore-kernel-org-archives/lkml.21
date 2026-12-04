@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393156;
-	b=HRI9TsgQy+rtIz0NN6hv6xJhXATvdSrgu84uwYoYuLcraOhDIHpk5NjGrm1HoGRnrkOc
-	 ipOR+bwCQ5u3cSK7XhR2yurPiZ+54EG/POniR5TpSynSsHv6qflyuEq7b9n4VF/PHuOoa
-	 KmPFty0zFy9rr81HIIvS0NZ2OLPHdEJpere+FqcOfvEvgBhSylH+o2BXrmynM2Bthjd3r
-	 3vDKQ2x6vnxq2l7rUnRX9vVXmueYb75UJLeVvAGNohxEJZCqelGwwuWRPUsd6Ha/0oNZu
-	 P+sFC7ym2spiBpO/WOA6K8CL21Pflt3dUPwJ8OtRPDyZarKEvr1jkqDM6wEZgAZ3LAQ==
+	t=1796393193;
+	b=ziObnuTQN8yvlijRS1R+sdcQ22bztuUk9sJas9SIcHz18eC/9oNiorkc1axia2OrKjAz
+	 7E6nbojIXgLd/JoLmq7vhnOFLfMzQWkfL7BbmxxtGBfINzJtoPDF9wxW64H6u6hJUO8yl
+	 M3B33YbMWSbHUGhDsdpU4EJXTazQ1Onj/gPYJ+/ybYdtKieP0GICLfDdGCROP2a72hOSk
+	 ERpT+D7EzPXlDlEHgMHKcX/Zeu4XD+Di8icI8asBZ3zWFC8hAP4O/V2lIdUC+FDQuiAqW
+	 u9OZmcVjEyNvQJG5enYmOCLqIRhfb6JRmxmPccEMbeCd63g5jfSWkCUGFSviK0cC+yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393156;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
-	b=Iw2605diQHC0fSvtfdt8aDcU83U/9w4r2A6afdZSg0Wslv8cqlT/9VrtmGKGsq/BoGhf
-	 h+U3xEKMHyBoCUazWpTNvoaUZmKM3Jb2IXCfQkMfFFqtG1EaK9BS0gHepTSLXEcw8wCTb
-	 x+MbsouzuaBlFsg/8v+HIyMkqtMYAUDwP5zgqcGU/3/crhdJreRPB1J3BBtXE85gc4vIp
-	 NCt27RYYq2P3+ylOXGgWEH3F6+V/GsoBMdrlcBwhtJJ7VM9cfSrLje1cZ5QPrvHY3/3SF
-	 JmU/F25sOLEd7/yVsuHhol6WRUw25ILPnqe8YpHUWujUyu3UmcBhe3+XwOzw8cXdRnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393193;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Do6gG54j6PhEzerBDO/uYsPYX/FUkOd7EHwL6vwtBWY=;
+	b=INdqLVxu0k5hwdU8zVk+RD2kdxDUDBolbiDmhoLgskGH4SxtH0p4CBl9231xBFBV+Z8q
+	 l+Lm7V+OXt37rMpkoyhFtybN4sjzqXZMYKJjENIwKT5Zoww2q4QJbHhhUnY0YzpNPb/+T
+	 r5FaahNN+F4mgBqbOhJpl5v9k+XvTbdXO1L+3KQoTNyafI86qZTaGWo9dKbocF/fFCkwn
+	 5LHzKxBpwjUUSg6pmeC8gr1qjAVIgL7lAjM1AU62FD/UEdr3WDnyccm8fUS/Koruvz1xT
+	 K7OoLXp4gCcDpQi3kVW+KTNWdn85ODyFcpMzupebXJyYOtggpEsNLrbEeiqAD6UTPgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlTX+v2l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA883606A333;
-	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41677606A322;
+	Fri,  4 Dec 2026 14:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrPmgfmd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7932E1F00931;
-	Fri,  4 Dec 2026 14:05:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlTX+v2l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776FC1F000C2;
+	Fri,  4 Dec 2026 14:06:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393156;
-	bh=gyQ01an3MhMjYXICpdmD1PTiIoILGjgdOqRXCbTjYA0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JrPmgfmdLTNE+PvFcuAqVWhP7HWyXNAmfAu+W5PFOv4TnwY5grlSgjrzbtJAVtut0
-	 vfsS7C4z33qSyZniK57d3MorelgX0ERa9tUKi7DNa0voIeWFaqdgsQkidj7nGCtOyS
-	 R08Q0Uy5EwiSgHXUZntBRoH/aNmnh4IIUX18uWpgZMejSKwgGFW+dM7jKb3MAW2oFV
-	 d24WHJgPkf6jKcmqha84OsOp8rTHw7/n2fxbZIawmB7f+EOUFXkI4a5kvpE8Jbxyd3
-	 zsmigPDHGRHeJpJNoUwT5mAsR3MWm9S4vEM4BI/kvjPt04a56baW2dlY05Wq/V7se6
-	 w4s0+giF8wiKw==
-Date: Fri, 4 Dec 2026 08:05:55 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: David Virag <virag.david003@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH v3 2/5] dt-bindings: usb: samsung,exynos-dwc3: Add
- Exynos7885 support
-Message-ID: <179639315477.2795845.674689062692338961.robh@kernel.org>
-References: <20261125145458.2594179-1-virag.david003@gmail.com>
- <20261125145458.2594179-3-virag.david003@gmail.com>
+	s=k20260515; t=1796393193;
+	bh=Do6gG54j6PhEzerBDO/uYsPYX/FUkOd7EHwL6vwtBWY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=UlTX+v2lfB+6Q7BiHXglSMWrzH7lX80ogUDRVUEsJryg6f73fr+5wvCRu+7dD8CIZ
+	 bWZ2fqScCO0JHiGKJBDfZOyeubF4xMgp19PYt1JL/hGOVmd2eJDRnSgSMCY4fdDy65
+	 oMVQJh5yvs6wWzrS1jSBRHdizBZLHhshkzRqWXUBPfPGdxWjSquUneBYb4NKl1D3Kp
+	 gSuLlu8bpWsdlPuu+Msx2K1IYEtCMSUPJYx6hJuv2Yj5jjbdaXN0w5dHEPBfQBcjPy
+	 Y/60u9Chp5USs1KpOKSUsqWMcYwLJmJLPaqxGWi3NqEXgp9BapiE5DKMH3udcJIlT2
+	 eZoFjVw1Fo98A==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: phasta@kernel.org, Vitaly Wool <vitaly.wool@konsulko.se>
+Cc: Boqun Feng <boqun@kernel.org>, Jens Axboe <axboe@kernel.dk>, Miguel
+ Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, Bjorn Roy Baron
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Alice
+ Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo
+ Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur Ozkan <work@onurozkan.dev>,
+ linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rnull: do not zero past the backing page
+In-Reply-To: <b3ecf7048bdd29f9719222da0566dcff97fa9aeb.camel@mailbox.org>
+References: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+ <EB9FVZHuE55QDP5OixYCQpXY3P0jPfU5CcokPie28gxMZCSBokZiBECH0SwxZnyy6hg87azFrV2Fj2zkwzQNFg==@protonmail.internalid>
+ <b3ecf7048bdd29f9719222da0566dcff97fa9aeb.camel@mailbox.org>
+Date: Fri, 04 Dec 2026 15:06:17 +0100
+Message-ID: <87ld655eee.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,28 +66,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125145458.2594179-3-virag.david003@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+"Philipp Stanner" <phasta@mailbox.org> writes:
 
-On Wed, 25 Nov 2026 15:54:53 +0100, David Virag wrote:
-> Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
-> existing Exynos glue layer. It is also compatible with the Exynos850
-> variant. Document Exynos7885 compatible.
-> 
-> Signed-off-by: David Virag <virag.david003@gmail.com>
-> ---
-> Changes in v2:
->  - Use samsung,exynos850-dwusb3 fallback compatible
-> 
-> Changes in v3:
->  - Use an enum with the exynos990 entry to keep the exynos850-compatible
->    entries together and keep code clean.
-> 
->  .../devicetree/bindings/usb/samsung,exynos-dwc3.yaml          | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+> On Fri, 2026-12-04 at 11:44 +0100, Vitaly Wool wrote:
+>> When a read hits a backing page that was never written, rnull fills the
+>> segment with zeroes up to the end of the segment's current page, which
+>> is a page of the bio, not of the backing store. If the read does not
+>> start at the beginning of the backing page, the zeroes run on into the
+>> next backing page, which may hold data, and the read returns zeroes for
+>> it. For instance, with 512 byte blocks, a direct read of 4K at sector 7
+>> into a page aligned buffer, where only sector 8 was written, returns
+>> zeroes for sector 8. Fix this.
+>>
+>> Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+>> Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+>
+> So does it need Fixes: ?
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+No, the code it fixes is not merged yet.
+
+>
+>>
+>
+> [=E2=80=A6]
+>
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // C=
+AST: Casting from `usize` to `u64` never overflows.
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 sect=
+or +=3D copied as u64 >> block::SECTOR_SHIFT;
+>
+> If it always works, can't it be written as u64::from(copied)?
+>
+>> =C2=A0=C2=A0=C2=A0=C2=A0 /// Copy zeroes to the current page of this seg=
+ment.
+>> =C2=A0=C2=A0=C2=A0=C2=A0 ///
+>> -=C2=A0=C2=A0=C2=A0 /// Copies=C2=A0 `PAGE_SIZE - (self.offset() % PAGE_=
+SIZE` bytes of data to this
+>> -=C2=A0=C2=A0=C2=A0 /// segment starting at `self.offset()`. This call w=
+ill advance offset and reduce length of
+>> -=C2=A0=C2=A0=C2=A0 /// `self`.
+>> +=C2=A0=C2=A0=C2=A0 /// Copies at most `max_len` zero bytes to this segm=
+ent starting at `self.offset()`, and never
+>> +=C2=A0=C2=A0=C2=A0 /// past the end of the current page, i.e. at most `=
+PAGE_SIZE - (self.offset() % PAGE_SIZE)`
+>> +=C2=A0=C2=A0=C2=A0 /// bytes. This call will advance offset and reduce =
+length of `self`.
+>> =C2=A0=C2=A0=C2=A0=C2=A0 ///
+>> =C2=A0=C2=A0=C2=A0=C2=A0 /// Returns the number of bytes written to this=
+ segment.
+>> =C2=A0=C2=A0=C2=A0=C2=A0 #[inline]
+>> -=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self) -> usize {
+>> +=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self, max_len: usize) -> usize=
+ {
+>
+> The function name would make me think that this zeros the entire page.
+> Maybe a different name might make sense?
+>
+> And what about max_len =3D=3D 0? Often API functions use that for "write
+> till the end"
+
+I'm going to rename it, it is not a good name after the change.
+
+Best regards,
+Andreas Hindborg
+
 
