@@ -1,100 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796414381;
-	b=m2R/hpRb8sb0qfhpPM+XVt7kjAoMUFgYQmDtTLyORwdG2aTzMmaKHwoqEnjsCoxCwFC2
-	 LobMExb7i4sahrLGHIbo2kfgcMeNTTmiAHW9qH1Mgsg1mNYZMJL08lzhvVayRIJx8hKT4
-	 qI+PVo4+RTWKb7qNFGRLjm7P1oWBbyNMexdI9V208cXYyDJ/3/LBQAI7lPY1ebWgUv0DG
-	 Ck2ZwGIOw0hRDwJ4CtL58XLCQRpyY4QFlCCHGSeBKNDUSV1316QRTtkJU80kQHu1IlbUM
-	 wfryDm3BiNbNWF9sWUQYqiOWyE93oDTjqcg3BMM421W0XDzcKK2njROxZe541hzJbJA==
+	t=1796414411;
+	b=jX7HP59gXHnBkTMnGkgujdZt7pTUQ+zmklDdLaqQdfGbGM3pkjJSf2SgRHpRQd7leso2
+	 Buq7GX9NxVpnQ8Xw6yHbOT04jj6zxoPvMDZu4zV7u7WgYcyoPMufRp+RHB9UmVIrYDe33
+	 4W5CQqsILBk0dz8tjpjqCXD/jjRsJf5/9Naiuat+vvDFqhkq5UN37A4CijP2apVYHmlEu
+	 3f05yvPEAU6S4GaQhXpeqtfUS8fAXmssRdDkg9j79nA+VG+0W50Z2ezWQJPGCBuysJTwP
+	 BUoGC24cjNAoEBHuqUJAS+5P2jmOkCc1CV1zdy3AXY7Fp8VV4VYVJRjLkn0XTXvH/hQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-	b=WwbEyux/ekraItj3AvG/or9L3i4SEOxxFYlJaNRAbOxiZkfUPZ0C2NbJlL20nmuxmC+9
-	 nZYSA0jCsXwO2cK5mm4pdnC2wV1Tcsp3ZLQDOL18WztP1QGafK6B4jikUkLBdNAg9MmcF
-	 oQsxf+mVV9+daUTnri8FyVOX6MyGXJIB1NYsEKrcftr5kjlLnPquT3e/9IzMdPzDKJiIZ
-	 2qM2K2GAkZa7bhvsmnqaqnEuXlFfR4oxPpn8gT8KPAaYVL7dhKg0yJkIYmWoEjqTXR7TF
-	 7xjE4SPNG2XORD4BJTYDsgmzUTY3ZMgSs9SGWzPLbaD0zgb/fgQBhCZEl9J8KqgMhGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414411;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=/jq+sO7eInMw36pVWOgdfyd5WGq2kqvhf5c5YhPM2DY=;
+	b=LxBsf0s74ZuRoTUJegKSmoJADMjumtY2OQiL/L/wIv/3dPT6eGVJvqcA+islUsrsJBbx
+	 ynCqtKiJcrFmOKxjoYtfJlzpMWxL1FSV2JP4cj7Gg3/LrqxuTn+X8rEet0qpK0rG5CF/7
+	 aZd4A0EvSqcK+UhdsWw9I7/vMUlKV9OJRnu1VaEA4EmSg7Vkp+j4oEaEsRkWT3Z8Q8+Ja
+	 NTjrEAwSenkxYc1TzOfRDHj8jiz1kJa73e1Sie7+6Jql6a0h1tbGLqAgDDyqQNWr7DwGI
+	 VBIn9Dx4aYGOhZAXyHTvhmCDXusa+bHKfHqMnHSoYgTchYKnz+HT3HJhwjX/mr6uX6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHacypC;
-	arc=fail smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L5ZmgfCz;
+	arc=fail smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA289606A696
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA289606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3421606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3421606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHacypC
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4e18369c8so9391057b3.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:59:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796414380; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TxuPtfIRGzaT/R8VRZHCscJaaVYTzN/vzBHc1/ZeQ6TmEK/fbjJsMo4G+mcCEAwOj7
-         KrpCDEnaDQxDVJry9UAaMdS5ubIdR6dYOXPMCBf8yx7q9FNPvOSNwXJeC949lrCn4I7p
-         d7jjHl/xoGibRiPqgq4KiXiuw4Nn05wf1YkX6V/uZ1kXBx0s+aamNh4Gx72bvg2WoJcq
-         7ZWfAk9Zx7jD5Ot6ejReCFNfNvZk1QUDQzZN4kvyH5nMLBrrCZm5+EBIufuVQAnuQcAb
-         /aEdtuY5LV9hyndRaZ65FaiIRZfvHZyjh06baPzA8vBO0UTsdYmJdNFgP7xOUENMSK9F
-         +e3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-        fh=nZ6FyYW2xPk/hpt3f1pi96Z07wpj2kjutm2aPvsiMe4=;
-        b=E8o2KAXHITGZMIXHe9JEs14E/a+/lu1BzrC6n8Ua+he3KCmh4iwMHjWCY7T2AYDQfQ
-         obR+YjUW1wJ3XgsSZkeRbFSPDKmqFdlbQYR3AkPK1dw9EkaPp9DXiVRKVvdndvzIFv93
-         NudfG7fwiLoFR1tQtGsdOQwzeq7fv++INqB+a4G+7yw4B5otVWrazx1DtAooRp4RIWn7
-         +vcx+9jBLnaQuExdWXXxKsfYwY3VXeySt2aA1VvxuF+d1cOz2lmMXkXZJpqRlo83/9xW
-         fhfDjruR0NwY4CXilEbtsebkBxdcq5AHdEEtbk7Gdu2dV9zKmNdR61ImBaXQ6BwTNPNT
-         46SQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L5ZmgfCz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796414380; x=1797019180; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-        b=LhHacypCVZPWDPRjWbpMnENGHj/EFkZ15qjmZF+vrc7SbW+l0yHrKLNpAeyNiYTOjs
-         u7I1EEh6DX0pp/Ul1Ogbhj9Z+rnYGZ/NdcLrcfJutzYaEYGRQ/aNK3W5R2pbwwXmQoxT
-         eGsh8NWek6EQooGLAYu4rJfGd6Fyh56J860FWktfGy+VjEXVY2UC3OoTUAxFgI0cF1DQ
-         Kp01dwj2TEvX6vHnS+W5uHQRaXkbQNkPii3vI6dIQrLT8r/KBBC7Dk46ftrwQSbhMxTv
-         F0Vbfp9HtG2Ui7hyNPEutDeCCtUmfDdf8RUcFPKoDSZ/VDkVuSxGL3oVoUCyAEQJuMTB
-         ps1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414380; x=1797019180;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
-        b=UdELgBM4pOHlbkRn/GKqvfU5azFEPYQGaikvlCGePay6jhyz00l84j5OeL8vUv0e01
-         TpcD1pVJVRmd0/mqsSQodJIVeOXD5Bjw2TdPv9KNq3r77Lu2ZVPRNXE+sPUr3Z5ugMMb
-         /6Eh55oqOy/o9634rwG6ptD6dhv5Qv4wyL9q0bfCEFms5JFlqVbcHnq7QYtlFjwgKNfX
-         r+SYhr+bClLc3d99HoYgGCz30fHjoq7RGnesCSXc2/DHBwnyO4JZytSd6m2owv5Span0
-         +h/AwRneO5ztTkx6MTxLUk4GwMCwM0gcFotBQ5Vr1nQSNuwyMZuWV7fCS9iskNV2D5GY
-         +Vsw==
-X-Forwarded-Encrypted: i=1; AL+hErFV2SJ8fPu0kRWs6wqC2RLRWGvrMa6oLIb+QIe0Br5bytdMsPtg1pwKCJ+uHI/7TX1zFNDn8tp4Xta4FFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3sIN6vro/bxbiloy5Z9CtmBy5qMjU8Uos9fk9Yc/G0oOhQYBB
-	Nt2kQ7XBQmOPAOm/l2l6uvpFZsBGZG2ucGqfhMrj24kHpfT2PT9rsR9oLbwHYx6Zltu2Dhsk/0Q
-	bt/uSn/BhKgOXEu77VKEibISyEGaPeOA=
-X-Gm-Gg: AZFdTZdICrJDir5oZ2QG/kH8aKHhLG3mo31R/eqoylDvQFW0P/Nd5KNz9BNxW4Wnvpo
-	JUkI9XwPBcAfvvawykheewb2nSykcHuVoG1NevWHlOT5M9SEGZZHQan5CwoFFiG1duJ6dvHwYBT
-	yOKwRFwHZy2SFfJ5YuTHcGfF8GG3jnIw4naFbHxmitVi4GJIVuDEpLq2lzBKJBuQkwfbFwFULlY
-	EU/mb1IcmL0oZU3ZNMYaYHxuRKM4EHtGzdGcKCXHBiqA8cVlWPkzzUcvJQ/kZWFI73ePYxizoBB
-	puwsQogBQ1QPlCSSNEoujpGM1LV/DzMgMwyWByIaARcbfhqzXODC2kuwmfTDswVFwjYFHcik0fx
-	C5nqqNfL6RhsBui93O25bWtn+FD4UW63IRuriTg==
-X-Received: by 2002:a05:690c:60c1:b0:8b4:e2be:7a6c with SMTP id
- 00721157ae682-8b660d39e42mr13684887b3.32.1796414379735; Fri, 04 Dec 2026
- 11:59:39 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796414410; x=1827950410;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=/jq+sO7eInMw36pVWOgdfyd5WGq2kqvhf5c5YhPM2DY=;
+  b=L5ZmgfCzEl4vW51XgB61mjYt92oPHvsf1iBTllAaYlNS3Q3LxM+clnlJ
+   V0LH9v4v+H54R4jO7Pd8+8I5ve5r3yenSVYX8r4+Hol8smkqIM5feuzQD
+   labwhtRQX/8mCNONT/GY8OiJFmBlCO40/Jre1ANpMN5PvrQf6JXb5Lvyd
+   pBV0vYHWpQ4/imny961FljqNxzsHzWoGiaNIasLMruplu6Q69PlbyVgqK
+   4bNGymNBcfQag1cqgxuu8p2JPoTFhswlLjJeKIMt8g6lQAdDfzS4zS7+W
+   SvtB+NK36NqUJjoJHjmCPgXkMdrVodNYDfRNfK0D4FY+8HDqHHSTd+c8C
+   A==;
+X-CSE-ConnectionGUID: DzFrzDlLT0uMDQQQvUmPnA==
+X-CSE-MsgGUID: OCgTQVb2QBiVahhCl+HkvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5416222"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5416222"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:00:09 -0800
+X-CSE-ConnectionGUID: /NF07HbSSC6H6OqXybCj/Q==
+X-CSE-MsgGUID: fUt08tCwTcS3+6xWl7GPeg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14209898"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:00:09 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 12:00:08 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 12:00:08 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.0) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 12:00:07 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ok4v+p3itUfuIsRPF0cJY1JtRvXOsTCEl7/WugYGVT/5/jzs/irsPSwBkVU+DtN9ORmbivr5WErszCH9tP7esE3r6usg5hFf09Bs0QYoZ5rQF+JyDqLAOAAbWAsbjWuh4/RtZ2LFP1FCzqIho1e4Ha2ktL+cicolWTXbHt+6Vm+hFOHcpyebFRA8ErIZvUG787GlssQ2vjBjcJh4neGVty+pIjsGTE8RyY795mEDp2vi3vHJIDqRoAiZBgegpiDpBRQ/BmhelAV8HJu5i5QtruuhuRm0cwaTQXbPInnOQqBnOVILkXFxFk6bBOqPnGp5LemLnu6AD2tsDRVww+cFDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=g7CXjt4g6MZQvJcHM7hIhBZ9F1bVGHaI3/POFI9UQJ4=;
+ b=tL0hxr3baJ/Cauz420gDP7zyM9PbhJK4lJucg+fFZfLbrAtZxvML+PEC0DzNeEDUcZXHXcCeD7tXAXtxbV8VbRLL1Kq9sQPtfrdEHFdYb5VxXbeNjoJRV922wAf5k56Z9/OwQ1GqD8tu+cKjX/K1wmlugLrmQxYi8VCe+tEsVNYOMRoVndvHZXmIpNGv5sCmhfskGLnhNiyu0dsFbyyVEgqBvNuKjWBayczlEalCrtgKe+mEpS5OKbyeNzHh2ALfU4lf10dGyqt8WL+tJsREcTwaalPBSfEQCfnuilytslgGQMVp8XntZiTll0VaDccPr/qD7zzPQOacllVn2rA1gg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
+ by SA1PR11MB8573.namprd11.prod.outlook.com (2603:10b6:806:3ab::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 20:00:04 +0000
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 20:00:04 +0000
+Date: Fri, 4 Dec 2026 12:00:02 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+	Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+	<arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	<linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+	<thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v6 14/35] drm/xe: Track BOs backed at a sub-optimal page
+ order
+Message-ID: <axMbwsLNkWr70XF5@nvishwa1-desk>
+References: <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-15-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203202352.4153159-15-matthew.brost@intel.com>
+X-ClientProxiedBy: BY3PR04CA0016.namprd04.prod.outlook.com
+ (2603:10b6:a03:217::21) To MW3PR11MB4684.namprd11.prod.outlook.com
+ (2603:10b6:303:5d::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,37 +141,478 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204155438.1413411-1-a.s.protopopov@gmail.com> <DNC7I5Q38GDO.3OL0XC66PVI5U@gmail.com>
-In-Reply-To: <DNC7I5Q38GDO.3OL0XC66PVI5U@gmail.com>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Fri, 4 Dec 2026 20:59:28 +0100
-X-Gm-Features: Aa3M54qMXqN5uKKXqAqg0zv7x9U-qB_gOckYrJw2J_BfBdoYIXyvzgBYL-0867M
-Message-ID: <CAGn_ityzrRzgYShoaHiUUn_2X3sryVaZ9w8NqukfcWKBD41MfQ@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/6] bpf: Use the xattr kfuncs on six more
- inode hooks
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, bpf@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|SA1PR11MB8573:EE_
+X-MS-Office365-Filtering-Correlation-Id: 450a5daa-c159-49c9-f621-08df52413045
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|4143699003|18002099003|22082099003|56012099006|261022105027099003|10067099003|11063799006|261021123027099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261022075727099003|261021121427099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: j/7EqUyfraeaQ0JnCEazDVG/AZQIQXX92sXwyqdg6+nTbtbsOjuS1WhsedsMSyuax6c7CtwFX/Q6lD+CzrBpLT3rFeaQG1ka7lDJExkrLMPphzet0q9BF/bJgjnww+gZS9Q7KVBy4PqdXAzIBTl0+vwk6on+cO+gPpTx+fYBwZWu6GV4J7qUDOL7Dbo6LVUR4AaNiUZOzleXNG7wo5r9pv0LSvfDK00bzgWMRuZXVI/y/vMkag6/ezlgq5eFEQ+JaI2ejaZ3x1vVtxO4FsaHHz8Rd7kWUkXEkvqkV7AVhK/CqFt4BDxM205Wto4Nx7k56L6xCdTrFo29fb4nFXCvI6dKIj6JyrOoifIYyNch5/5PxC4qXN3kagPPkVffTRROcpiKHLpFET/cHqe7QkY9rWJdXYd03glkRlKTXL43bOpEX5vv+xwPZSenn66s6tUhj0zT+6P6XwHpAqi+wtCiYGsz6DB8uZ+ws5t45jKyO+c0nuGlqHSMqduklBdUOfNODBLT2ZTl1kRG7vxm42ASDs3zNBvp4NjMWCpV7+pjB4mKa+JeFnVVXqiVIECMWm02uPueCtd8yu0MjDltR7YYPudgZQKrQBRuUhQdV/kYNUclDiL8xrA4LEr4DRGIVLIittm9UIQzyltxauP0YWiTFOSgEObrgSdDApQk4KO5eko=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW3PR11MB4684.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(4143699003)(18002099003)(22082099003)(56012099006)(261022105027099003)(10067099003)(11063799006)(261021123027099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261022075727099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?ZkSOqE5/GqCg5uDCvyLoaeeHy0KxD56qNmcmlwgOjPi4vXGYX+tprQkc22?=
+ =?iso-8859-1?Q?wb4ZgOFLdmjs/NUJo6dsJ5c+qgpKOJsac4wl2r1x2RadUOKJv/ogtq9t4+?=
+ =?iso-8859-1?Q?5kIuTuXrX2yc6SGqVAB5zeBFsnusP/3tgPHxyIZKvyGaArCVO0yd/E2J+8?=
+ =?iso-8859-1?Q?CBeGPRWfLIySPtuHPUmST/IicHDgkvoqJBBS6EU7aq5JEeAo5C+H8omTkR?=
+ =?iso-8859-1?Q?slhRu8CDsWK/YPQax0bpQGJuFPMzylco7+PPzMVTWdXBYftziPAEBM4cA+?=
+ =?iso-8859-1?Q?TEr8M160D0YSiLsFR43jGqhXonQRDhOyLwdXblFfEAS+JhuSectr/gV5Fu?=
+ =?iso-8859-1?Q?wAIEK3hhkIkD8yl7ew7z9wZ/PGtxS880MMorpMrB8jOKGjn+M1qjLmkHVF?=
+ =?iso-8859-1?Q?1no8Y35ykgCMNQsuNP0kE8H2lnEK356Vjz3T4QFJj31ZQEZuB5O1sZdRGS?=
+ =?iso-8859-1?Q?2dIlLkLeQckJhEinyMaJ/dgSlgLhTrUx6AAedi1f6Ma5eaAtNlGI7AbD/E?=
+ =?iso-8859-1?Q?+Z6wN/XP/TcA8lIpWh/jERg8QvlSqGVwaLn7vosfInsGJrZ8GrDTaVjhMV?=
+ =?iso-8859-1?Q?ZOzpZcuLe/IR8se+qEgb9GIbgaanl68Rom8b2b1pWwoL2zts4zrO8lv/50?=
+ =?iso-8859-1?Q?MUMtbYbqSbJcF/mbWwfvY7PV1pTPL+GP06lt9QCACnMbEvkAZOUZv4gAE8?=
+ =?iso-8859-1?Q?P0PkFEu+EuWFZSP3aTTPd0YtCHHBXCruoJohKsJIOe+AqCYvRVZ+pUOwgZ?=
+ =?iso-8859-1?Q?Ua8cnTXvKl6kATDmvAocW8Ya8DG65EMtWrkqrv5qd3AItPI65uQ2Xf7k2i?=
+ =?iso-8859-1?Q?6c9hZut6x99Sft0X04Phlc8VswFp25vmCpmPH8x3O/EdYpNNqrr9ilz62e?=
+ =?iso-8859-1?Q?VU1Cg4hGbVJe4oZUC2uEzPXag6LIKPT601BFYjPU37UymxMDT9XexP+0Yc?=
+ =?iso-8859-1?Q?rCFDZJWhIuAaMjowc3b8Wn0IMsyLZxTD+goxn+vkSiMWJvG2GBfibcbo8A?=
+ =?iso-8859-1?Q?Qr34ZJ5dlQXc/W32H+7iyUuLFt7RvPhSedr+wIvH5XD3+F6Cn7UcTcm/W5?=
+ =?iso-8859-1?Q?yw6FJlXsmzw3wpf+GGpI4yFGEGaH/chGcNrjNCzskY8Kt0DomBV9VgbglO?=
+ =?iso-8859-1?Q?+U8sghQfHYzOlBqqG9chwwaj+2vYB6e+ONpa5w/yTna4fmZfjBp3TCOaHi?=
+ =?iso-8859-1?Q?ZW+LP7ffitYQpffEagylM9ZbbE3F32bI6pGz2hORFt4gaWyB0FhyC8aT5I?=
+ =?iso-8859-1?Q?1qTyXmUrxmYXLwvBw9IH2rYDEUwBuNXxahTCN8l8rnDSWxYQs9RmIPSaCa?=
+ =?iso-8859-1?Q?6Mx5S1vHjXS8yZn/ruG3kHzMSr5GX4tVnReikWG0ae7zng0exODoaG9qFv?=
+ =?iso-8859-1?Q?ic1HuYVgSs97OWCjpXbgIbNbMSmIDxPQI6XQZUIhW5A6xOpY4f5OjLeKz9?=
+ =?iso-8859-1?Q?EYOmYUa9kcm16IlrqkyVxhvzOOgOgPH0rChueU0kOPc4E+RPcxDPH/d/IL?=
+ =?iso-8859-1?Q?9PIACxSp2+AesCWraLnyvhHZpcivS8ed+1KPz1OlzXNEWrsEwKEUtnv8nc?=
+ =?iso-8859-1?Q?5+9yeaHg/uAYsIjHGJ2C8Fq/GEKwnS0mpdR9YYn0dJ+gEiTq+vtYQQPslv?=
+ =?iso-8859-1?Q?bkaX/5LnoWEVZ+HNL/rzUiWCmjyUExfbONorDDcS21IH9HATLh/+0b68Uw?=
+ =?iso-8859-1?Q?+t9q+94NtpLWShgwrWfiMIHVcDQUFw7r4AVnQ8x3JENbJNoqOy928sHxRG?=
+ =?iso-8859-1?Q?zuuAxYbTYmErcpaTbGTSAbLJEneBSdW0RyK05vBaYa2MzvrwxAjV9lm2EH?=
+ =?iso-8859-1?Q?hTre/G6vKFlYrBv4dmpA6wS8xSTvL1TA8Jlx8hW7dLRw9ZJua/s1?=
+X-Exchange-RoutingPolicyChecked: eCG8zWeMGxAwvKsQy+kUROfn9MANOON2J9s2suxz6VU2ZtM8ijJmZLCZtEW7boMaVMGi0+o5M1rKjs/NDNLZfGAtMnX4R1Leei2mrX42T/hcjTG9/s4mco8tLKI7Y0GwYSeuoPDCpMeh05FY/zTnxs3H+QNBJheQL8E7KMOf1Gug3MVlRpmiEZ2xl3JaIFU4GKDsY4kgNKYMpZl5PAyDaobXC3VJISbSlOy0fD/0+bkYha0XQwHX/s17SWRpStB85EUb0FtdhuwsZL4x25+uNtOYFXLAXc9k4HJdHj4CkULGP9ZaRmXNOn8x8+92Lpfo6YwH92UJZqmW3jHdI7+0NQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 450a5daa-c159-49c9-f621-08df52413045
+X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 20:00:04.7309
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8o+usXsjSRH/fcR4Mm5fVGr5YnWMmr6czDzA2IvIbC4K1CiDhaYScONUlbjLKvp6hWZvZFXoOVo/h22tYG2py7he2uI3wf+ekFDEnghis/uBi0LBPJq9QDWTBWgaE6VO
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB8573
+X-OriginatorOrg: intel.com
 
-On Fri, Dec 4, 2026 at 8:48=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
+On Thu, Dec 03, 2026 at 12:23:31PM -0800, Matthew Brost wrote:
+>Add per-device tracking of BOs whose backing TT pages were allocated
+>below the pool's beneficial order, as reported by the
+>TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag (read via
+>ttm_tt_is_beneficial_order_failed()). These BOs are future candidates for
+>a defragmentation pass that reallocates their pages at the beneficial
+>order.
 >
-> On Fri Dec 4, 2026 at 3:54 PM UTC, Anton Protopopov wrote:
-> >  fs/bpf_fs_kfuncs.c                            |  55 ++++++++-
+>Add a mem.defrag sub-struct (lock, list) to struct
+>xe_device and a defrag_link to struct xe_bo, initialised at BO create
+>and device init. Membership is updated from xe_bo_move() via
+>xe_bo_defrag_update(): a BO is added when it is a populated, needed,
+>non-pinned ttm_bo_type_device object flagged
+>TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, and removed otherwise. BOs are also
+>removed on pin, on purge, moved to dontneed, and at destroy.
 >
-> Pls do not respin due to bot findings until you get an ok from Christian.
+>Only ttm_bo_type_device BOs are tracked.
+>
+>Defragmentation is disabled on VF platforms requiring CCS save/restore
+>(IS_VF_CCS_NEEDED, a static platform check that, unlike IS_VF_CCS_READY,
+>does not change during probe), where reallocating BO backing would
+>interfere with CCS metadata migration (currently broken for VF
+>migration);
+>xe_bo_defrag_supported() gates such BOs out of the tracking list.
+>
+>v4:
+> - Drop defrag count in favor of only defrag sets reclaim bits
+> - Call xe_bo_defrag_update on CPU fault (Niranjana)
+> - Add comment about dma-resv to __xe_bo_defrag_remove (Niranjana)
+> - Hook pin/unpin tracking into xe_bo_(un)pin_account() so display fb
+>   pins are covered (Sashiko)
+> - Leave list membership untouched on a failed move (Sashiko)
+> - Only update on CPU fault when the fault populated the tt, and skip the
+>   lock for already-linked BOs (Sashiko)
+> - Gate on static IS_VF_CCS_NEEDED rather than IS_VF_CCS_READY
+>v5:
+> - Drop mention of count in commit message (Sashiko)
+> - Try not to contend on defrag list lock on CPU faults (Sashiko)
+> - Make sure FB pin works with defrag (Sashiko)
+> - Only update defrag list on successful move (Sashiko)
+>v6:
+> - Drop no-op xe_bo_defrag_update() on CPU fault, a populated BO is in
+>   SYSTEM and gets tracked on its SYSTEM->TT move (Sashiko)
+> - Only track BOs with system placement, excludes DG2 FlatCCS TT pages
+>   (Sashiko)
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-Ok, got it, thanks.
+LGTM.
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
+>---
+> drivers/gpu/drm/xe/xe_bo.c           | 143 +++++++++++++++++++++++++++
+> drivers/gpu/drm/xe/xe_bo.h           |   1 +
+> drivers/gpu/drm/xe/xe_bo_types.h     |   6 ++
+> drivers/gpu/drm/xe/xe_device.c       |   2 +
+> drivers/gpu/drm/xe/xe_device_types.h |  14 +++
+> drivers/gpu/drm/xe/xe_sriov_vf_ccs.c |  17 +---
+> drivers/gpu/drm/xe/xe_sriov_vf_ccs.h |  23 +++++
+> 7 files changed, 190 insertions(+), 16 deletions(-)
 >
-> pw-bot: cr
+>diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+>index ff5610ba4b74..382f4664287c 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.c
+>+++ b/drivers/gpu/drm/xe/xe_bo.c
+>@@ -585,6 +585,9 @@ static void xe_bo_account_unpin(struct xe_bo *bo)
+> 		xe_ttm_tt_account_add(xe, bo->ttm.ttm);
+> }
+>
+>+static void xe_bo_defrag_update(struct xe_bo *bo);
+>+static void xe_bo_defrag_remove(struct xe_bo *bo);
+>+
+> /**
+>  * xe_bo_pin_account() - Pin a bo and account its pages for the shrinker
+>  * @bo: The buffer object to pin.
+>@@ -598,6 +601,7 @@ void xe_bo_pin_account(struct xe_bo *bo)
+> {
+> 	ttm_bo_pin(&bo->ttm);
+> 	xe_bo_account_pin(bo);
+>+	xe_bo_defrag_remove(bo);
+> }
+>
+> /**
+>@@ -612,6 +616,7 @@ void xe_bo_unpin_account(struct xe_bo *bo)
+> {
+> 	xe_bo_account_unpin(bo);
+> 	ttm_bo_unpin(&bo->ttm);
+>+	xe_bo_defrag_update(bo);
+> }
+>
+> static void update_global_total_pages(struct ttm_device *ttm_dev,
+>@@ -1112,6 +1117,7 @@ void xe_bo_set_purgeable_state(struct xe_bo *bo,
+>
+> 	bo->purgeable.state = new_state;
+> 	xe_bo_set_purgeable_shrinker(bo, new_state);
+>+	xe_bo_defrag_update(bo);
+> }
+>
+> /**
+>@@ -1161,6 +1167,123 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
+> 	return 0;
+> }
+>
+>+/**
+>+ * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
+>+ * @xe: The xe device
+>+ *
+>+ * Initialize the list and lock used to track BOs whose backing TT
+>+ * pages were allocated at a sub-optimal order.
+>+ */
+>+void xe_bo_defrag_init_early(struct xe_device *xe)
+>+{
+>+	spin_lock_init(&xe->mem.defrag.lock);
+>+	INIT_LIST_HEAD(&xe->mem.defrag.list);
+>+}
+>+
+>+/*
+>+ * xe_bo_defrag_supported() - Whether background defragmentation is usable
+>+ * @xe: xe device instance
+>+ *
+>+ * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+>+ * platform that requires CCS save/restore this interacts badly with CCS
+>+ * metadata migration (which is currently broken for VF migration), so disable
+>+ * it there: gate BOs out of the defrag list and skip the up-front reclaim
+>+ * backoff that assumes a later in-place upgrade. This is a static platform
+>+ * check so the answer can't change during probe, after BOs have been
+>+ * allocated or tracked.
+>+ */
+>+static bool xe_bo_defrag_supported(struct xe_device *xe)
+>+{
+>+	return !IS_VF_CCS_NEEDED(xe);
+>+}
+>+
+>+static bool xe_bo_needs_defrag(struct xe_bo *bo)
+>+{
+>+	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+>+	struct ttm_tt *tt = ttm_bo->ttm;
+>+
+>+	xe_bo_assert_held(bo);
+>+
+>+	/*
+>+	 * Only BOs that may live in system memory: a BO without system
+>+	 * placement in TT is merely evicted and will return to VRAM, so
+>+	 * defragging its backing is wasted work. On pre-Xe2 DGFX this also
+>+	 * excludes the BOs whose tt carries trailing FlatCCS backup pages,
+>+	 * which the defrag copy does not preserve.
+>+	 */
+>+	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
+>+		ttm_bo->type == ttm_bo_type_device && tt &&
+>+		(bo->flags & XE_BO_FLAG_SYSTEM) &&
+>+		!xe_bo_madv_is_dontneed(bo) &&
+>+		ttm_tt_is_populated(tt) &&
+>+		ttm_tt_is_beneficial_order_failed(tt) &&
+>+		ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT &&
+>+		!xe_bo_is_pinned(bo);
+>+}
+>+
+>+static void xe_bo_defrag_add(struct xe_bo *bo)
+>+{
+>+	struct xe_device *xe = xe_bo_device(bo);
+>+
+>+	xe_bo_assert_held(bo);
+>+	xe_assert(xe, xe_bo_needs_defrag(bo));
+>+
+>+	/*
+>+	 * Under the dma-resv lock only the dying-BO path in the worker can
+>+	 * unlink @bo without it, so an already-linked BO needs no locking.
+>+	 */
+>+	if (!list_empty(&bo->defrag_link))
+>+		return;
+>+
+>+	scoped_guard(spinlock, &xe->mem.defrag.lock) {
+>+		if (list_empty(&bo->defrag_link))
+>+			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
+>+	}
+>+}
+>+
+>+static void __xe_bo_defrag_remove(struct xe_bo *bo)
+>+{
+>+	struct xe_device *xe = xe_bo_device(bo);
+>+
+>+	/*
+>+	 * dma-resv optional version, should only be directly when BO being
+>+	 * destroyed
+>+	 */
+>+
+>+	guard(spinlock)(&xe->mem.defrag.lock);
+>+	if (!list_empty(&bo->defrag_link))
+>+		list_del_init(&bo->defrag_link);
+>+}
+>+
+>+static void xe_bo_defrag_remove(struct xe_bo *bo)
+>+{
+>+	xe_bo_assert_held(bo);
+>+
+>+	if (list_empty(&bo->defrag_link))
+>+		return;
+>+
+>+	__xe_bo_defrag_remove(bo);
+>+}
+>+
+>+/**
+>+ * xe_bo_defrag_update() - Update defrag list membership for a BO
+>+ * @bo: The buffer object
+>+ *
+>+ * Add @bo to the device defrag list when it is a ttm_bo_type_device BO resident
+>+ * in XE_PL_TT with a populated TT whose pages were allocated at a sub-optimal
+>+ * order (ttm_tt_is_beneficial_order_failed()) and it isn't pinned. Otherwise
+>+ * ensure it is removed from the list.
+>+ */
+>+static void xe_bo_defrag_update(struct xe_bo *bo)
+>+{
+>+	xe_bo_assert_held(bo);
+>+
+>+	if (xe_bo_needs_defrag(bo))
+>+		xe_bo_defrag_add(bo);
+>+	else
+>+		xe_bo_defrag_remove(bo);
+>+}
+>+
+> static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> 		      struct ttm_operation_ctx *ctx,
+> 		      struct ttm_resource *new_mem,
+>@@ -1413,6 +1536,14 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
+> 		bo->lru_stamp = jiffies;
+>
+>+	/*
+>+	 * On failure TTM restores the BO's previous backing (for a defrag move
+>+	 * only after we return, while bo->ttm is still the new tt), so leave
+>+	 * the defrag list membership untouched.
+>+	 */
+>+	if (!ret)
+>+		xe_bo_defrag_update(bo);
+>+
+> 	return ret;
+> }
+>
+>@@ -1529,6 +1660,15 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
+> 	if (lret > 0) {
+> 		xe_ttm_tt_account_subtract(xe, bo->ttm);
+> 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
+>+
+>+		/*
+>+		 * The pages are gone, so a tracked BO no longer needs defrag.
+>+		 * This shrinker purge path frees pages without going through
+>+		 * xe_bo_move(), so drop any stale defrag list entry here. Ghost
+>+		 * bos are never tracked, so guard for real xe bos.
+>+		 */
+>+		if (xe_bo_is_xe_bo(bo))
+>+			xe_bo_defrag_remove(ttm_to_xe_bo(bo));
+> 	}
+>
+> 	return lret;
+>@@ -2171,6 +2311,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
+> 		list_del(&bo->vram_userfault_link);
+> 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
+>
+>+	__xe_bo_defrag_remove(bo);
+>+
+> 	kfree(bo);
+> }
+>
+>@@ -2689,6 +2831,7 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+> 	bo->ttm.base.funcs = &xe_gem_object_funcs;
+> 	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
+> 	INIT_LIST_HEAD(&bo->pinned_link);
+>+	INIT_LIST_HEAD(&bo->defrag_link);
+> #ifdef CONFIG_PROC_FS
+> 	INIT_LIST_HEAD(&bo->client_link);
+> #endif
+>diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+>index 6a1ae07d2904..4ec3a2dbaf68 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.h
+>+++ b/drivers/gpu/drm/xe/xe_bo.h
+>@@ -231,6 +231,7 @@ void xe_bo_unpin_external(struct xe_bo *bo);
+> void xe_bo_unpin(struct xe_bo *bo);
+> void xe_bo_pin_account(struct xe_bo *bo);
+> void xe_bo_unpin_account(struct xe_bo *bo);
+>+void xe_bo_defrag_init_early(struct xe_device *xe);
+> int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+> 		   struct drm_exec *exec);
+>
+>diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+>index beae25d3ad4b..dc5b12316bf0 100644
+>--- a/drivers/gpu/drm/xe/xe_bo_types.h
+>+++ b/drivers/gpu/drm/xe/xe_bo_types.h
+>@@ -78,6 +78,12 @@ struct xe_bo {
+> 	struct ttm_bo_kmap_obj kmap;
+> 	/** @pinned_link: link to present / evicted list of pinned BO */
+> 	struct list_head pinned_link;
+>+	/**
+>+	 * @defrag_link: link into @xe_device.mem.defrag.list for BOs whose
+>+	 * backing TT pages were allocated at a sub-optimal order. Protected by
+>+	 * @xe_device.mem.defrag.lock.
+>+	 */
+>+	struct list_head defrag_link;
+> #ifdef CONFIG_PROC_FS
+> 	/**
+> 	 * @client: @xe_drm_client which created the bo
+>diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+>index ebdeb47a9584..081a34425181 100644
+>--- a/drivers/gpu/drm/xe/xe_device.c
+>+++ b/drivers/gpu/drm/xe/xe_device.c
+>@@ -549,6 +549,8 @@ int xe_device_init_early(struct xe_device *xe)
+> 	if (err)
+> 		return err;
+>
+>+	xe_bo_defrag_init_early(xe);
+>+
+> 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
+> 						       WQ_MEM_RECLAIM);
+> 	xe->rebind_wq = alloc_workqueue("xe-rebind-wq", WQ_UNBOUND, 0);
+>diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+>index 654cfea9abd6..5273d5663570 100644
+>--- a/drivers/gpu/drm/xe/xe_device_types.h
+>+++ b/drivers/gpu/drm/xe/xe_device_types.h
+>@@ -326,6 +326,20 @@ struct xe_device {
+> 		 */
+> 		atomic_long_t dma_mapped_pages_svm[NR_PAGE_ORDERS];
+> #endif
+>+		/**
+>+		 * @mem.defrag: Tracking of BOs whose backing TT pages were
+>+		 * allocated at a sub-optimal (smaller than beneficial) order.
+>+		 *
+>+		 * Such BOs are candidates for a future defragmentation pass that
+>+		 * tries to reallocate their pages at the device's beneficial
+>+		 * order. Only ttm_bo_type_device BOs are tracked.
+>+		 */
+>+		struct {
+>+			/** @mem.defrag.lock: Protects @mem.defrag.list. */
+>+			spinlock_t lock;
+>+			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
+>+			struct list_head list;
+>+		} defrag;
+> 	} mem;
+>
+> 	/** @sriov: device level virtualization data */
+>diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+>index a54138461f44..40ede31107dc 100644
+>--- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+>+++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+>@@ -272,21 +272,6 @@ int xe_sriov_vf_ccs_register_context(struct xe_device *xe)
+> 	return err;
+> }
+>
+>-/*
+>- * Whether GuC requires CCS copy BBs for VF migration.
+>- * @xe: the &xe_device instance.
+>- *
+>- * Only selected platforms require VF KMD to maintain CCS copy BBs and linked LRCAs.
+>- *
+>- * Return: true if VF driver must participate in the CCS migration, false otherwise.
+>- */
+>-static bool vf_migration_ccs_bb_needed(struct xe_device *xe)
+>-{
+>-	xe_assert(xe, IS_SRIOV_VF(xe));
+>-
+>-	return !IS_DGFX(xe) && xe_device_has_flat_ccs(xe);
+>-}
+>-
+> /*
+>  * Check for disable migration due to no CCS BBs support in GuC FW.
+>  * @xe: the &xe_device instance.
+>@@ -345,7 +330,7 @@ int xe_sriov_vf_ccs_init(struct xe_device *xe)
+> 	xe_assert(xe, IS_SRIOV_VF(xe));
+>
+> 	if (!xe_sriov_vf_migration_supported(xe) ||
+>-	    !vf_migration_ccs_bb_needed(xe) ||
+>+	    !xe_sriov_vf_ccs_needed(xe) ||
+> 	    !vf_migration_ccs_bb_support_check(xe))
+> 		return 0;
+>
+>diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+>index e1034d852104..572cd2c42702 100644
+>--- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+>+++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+>@@ -34,4 +34,27 @@ static inline bool xe_sriov_vf_ccs_ready(struct xe_device *xe)
+> 	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_ready(xe__); \
+> 	})
+>
+>+/**
+>+ * xe_sriov_vf_ccs_needed() - Whether GuC requires CCS copy BBs for VF migration
+>+ * @xe: the &xe_device instance.
+>+ *
+>+ * Only selected platforms require VF KMD to maintain CCS copy BBs and linked
+>+ * LRCAs. Unlike xe_sriov_vf_ccs_ready(), this is a static platform property,
+>+ * valid from probe onwards and independent of whether CCS save/restore was
+>+ * actually set up.
+>+ *
+>+ * Return: true if VF driver must participate in the CCS migration, false
+>+ * otherwise.
+>+ */
+>+static inline bool xe_sriov_vf_ccs_needed(struct xe_device *xe)
+>+{
+>+	xe_assert(xe, IS_SRIOV_VF(xe));
+>+	return !IS_DGFX(xe) && xe->info.has_flat_ccs;
+>+}
+>+
+>+#define IS_VF_CCS_NEEDED(xe) ({ \
+>+	struct xe_device *xe__ = (xe); \
+>+	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_needed(xe__); \
+>+	})
+>+
+> #endif
+>-- 
+>2.34.1
+>
