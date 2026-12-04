@@ -1,86 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394638;
-	b=bjYPvF0xyhCAzX1uYI1sDaUQRxwVmEuDQX1pbVM/OLq9bNVnGo3VNEeK38PCFmP9Hvfd
-	 7zERaErV0urY3yx8eLnKM10pyUgu5FVIHaZoFzgVnfj2UxUfMzonQDDCz/SW4QmSSizQh
-	 xVYqylIIy3ZbW5+fSgAWG7a3T7aukJkCdKX+AW7HTPY+uz7pDGkvXs+zZ4AjEGR7SqklR
-	 CYamuuT3SCQWCPZqQ9AG3e0npzbkpCJIxcbgvChKNwIL3UTyT7y4iUuJKJdEGn8RqKKDq
-	 w52fA2iWaFY90RpumG/FyDlHT4/M1EGbSIh+9LOarrN+JSvSi9rLzsbMs616x2fH1Nw==
+	t=1796394691;
+	b=YrHMDDBkwAvv+qeA1ZTh8blFs6eWxkjN3Hrn+8GoKW8yR+gl9B0tQqIxppA5QWLYeu31
+	 MhE1JPzxvX+LwcxDASWIhcAzRTeurtUl4ti38zLaz8vgrjTOtMqXwMb1Bvf4cSetxz6i/
+	 Ku1N/wnwUSs4cDMlCWdMDqkvQF1pHH5e8ghbgtSWOEO3kZgn7VysbkGZZB1BZls8TM09v
+	 hFPDKtWLyLnGpc8Ys+8KIu/IW8RMdNEr+LjgBhmQhiPUJ3GoWC0vRz9EcqqIHxnT0S63P
+	 TbDnx59CGGNuHcGmF5L0fZMXmIrdLHRAGPqji4vLOTRCsv4smMgCrsEeZOWnbjosDUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=nwzRZopQjNcnrsxUU3v27bo2BGFRqUXQTTifaVVwk5s=;
-	b=pMEbx+5b4h9/SqV1GdNTb0iujRbXhChZcwD5inahy+csgcyS3EgmbWsU+4wW/oPeFslx
-	 8R6JgFHMkqJhiLcpmifI/L1iS4OFxGC9P3kNwwXw4KaQZHwuiyWTAqmdYORIaP1Tq1Doi
-	 SJqaTe8c8O9Ayy5FNyihmfh0hb6eUp+HdR9XIyQsbOjLdtEpwKzF0zpP9crm9qihy69mu
-	 xG+6FMfheWIhPX5bDxxCTllIAvZv7g4k+4rV+4C9zfR8GhIQbCjyENvn9Dy2LLnkX8xwA
-	 8mdiOj9GgTDFV/dmMDzlQoK0Xu87aKeS+mq3oFj+0mx59zz1thxpRdPukofGw8Xz3hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394691;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Ier+rMfvj2ZqpeO6iToOjT4TaLcWYhjEP5jwpeeM3wc=;
+	b=iWn0C+mD0f2kGkpnkSc10P7N5afR0V5esPUTEJZBx2yndh8oIBvHEqzTPIbFCKQVO+F3
+	 ChnDj1oeg70r8LZLGQnkK8khNkNN8BQGx/HXPlfhlnxsMWpJxMtfhdpd8FcTKaDMG4ctK
+	 yLtJmo9eZxhOW469briQeBBWNSnjK/3rKadOmqdFdNpFiEdvw1dGj6dfCAKyR9ofRsVtY
+	 PyKURhZ2SUS0wQ8TUCP8u8uAosinqriRsS1//C8YjwMhcezIjUXLGOgFy0sF0gCAlHUUA
+	 9y28miI3fT2Y1Ve9BGOUVDbnoObZND5qZMavc766EUnPgEYvkSeCJM1dwQhnHDnxVJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cYFZmq9w;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btG1ekCP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6779606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6779606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA27606A322;
+	Fri,  4 Dec 2026 14:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cYFZmq9w
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso18085405e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:30:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796394636; x=1796999436; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nwzRZopQjNcnrsxUU3v27bo2BGFRqUXQTTifaVVwk5s=;
-        b=cYFZmq9w1INQCwdMvkeTeqXADxw2wGiITsv98ck9oBLcfFCs/c6UwseUlSFrQWSStj
-         UvNtNhysoIsMy8lYeZEvQe6KV5DqDx2i1+T/hjBi2rmo92Yclcs4pbjUkwTlmXHZs3mN
-         Se0fgx3uMEuA3AtyTTsu88JZwiY85oHb9eH85Zh9v9SVSlTYMYeguAS+RXlq+dGtj2bh
-         iqdLrkaitMZfatLUq5jDa00vuQ80FtyXPN7cuBhKpkTel92oxTZixZls2q+0Me1a52ED
-         7aai73xqtWxVNYdMzNfqC0klGI/LU5T6msZIlpsAwNiikNLnfUWJFKr+LvoYy/iixKzt
-         rhOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394636; x=1796999436;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nwzRZopQjNcnrsxUU3v27bo2BGFRqUXQTTifaVVwk5s=;
-        b=HMyiVQr/wkbIC3sLmJi8IN9SJ8tPOpZtK9BGHzcPvNVAFl+/I3V9E+g2bdhM9SlqP4
-         bJc+0Pd/QMPmy2HvvvsWHJ4XjTaYEOPbkXdJXUWD37EumQxuNYREo71jNFcrD3cP4Gh5
-         udpGOx950dpFmrmhSwKJJbOE8KvIYPmB0CJxrjyLUc6fZvKbIhlrkgPx0qR0DA3fzUvf
-         2Wnwqn9Q1dyhigkS/uLFHayhDHn9HySVjZAJlE7G0cIHZghO7pstSHWbWN4e2t+1SK1H
-         Lg4cm1b19v+AfGGHJGjjKOpUq0ylINzZ8Myz1Wnk+zLbmYcKNRHfwnBLR4Chzybzqlrh
-         uKUw==
-X-Forwarded-Encrypted: i=1; AL+hErHj9PbVCFc4lhiwxZrMQOOxMYk/QyFHkyQwNrRrwaCjDoA+sicv4lgmclLyZ7EGOOQngcZpQ+H4No2xHs4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/G5GfcgatWDZbqMo/nraozGQ3gSV1z5clU+8YlLNLMFJyQmJV9
-	8CPbG60JOUwpRqMxyLatmg/UqGad8HKGkOKKj2k0D0O75b5fXNQq6qd8VGIcYyhqR/jN7RQmku8
-	9MHXz
-X-Gm-Gg: AZFdTZdJugZF+zUZE6l1k5ch26PC+HGsMAXnKdHA6X+Qx+WBGcFJwSejiblvLPLnbU2
-	DJsscBD5VjVVaG8gbUifIjz6AX0/R/NBGKSH9OmH/BDmq7wiqBbYTD++zx8BAnqE9mI4oIF1PSX
-	wO1TB3YNtaHjvBTcgxiqC/q56k3D7Ycw7GLX52aO0nqd/ohtg0UV5J1VlZPE90VQkeYNOkKO4m8
-	6SC8H9qpKFeTnqEgWumCBP1QPSFou2fUxuvxIurJ5XZ9Q2mzThYXOnRLkyFRazk6pHFV4jkUu1f
-	njttnqH8ZwBR7T4mFaEASfUF1zAaeyLhl9mvdhAG49YsLkhgR+AtXENTWEdvHJMyzuJlfM22EmW
-	oKn9/zDsLxsUL8TfMG8Nh26dxNnQWHHyqaAtIcOhD4VSn3RLndKkj6KECtVwS4tCXY9iMAyPPEq
-	YItEU5J3EGhD1fM9b8rijaxDGkSdj7epQ3v0X5yCz8H0byjAJkq+MJzuC90p5sBmOYoymPA6fJt
-	x7+/1hllh6dJFLNbVgkq7H+oZ2WU73kZz58i2ZC0tbQLS0mbLBK7IUitM9f6/1IkH7GmXmZgLy4
-	LU0sgzjUyrMgpzHtOtlxoR94zgwXxO5gmgFZfYA3+IWEw0KT+Q==
-X-Received: by 2002:a05:600c:c4a8:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bbeb897287mr47963035e9.10.1796394636158;
-        Fri, 04 Dec 2026 06:30:36 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm152800635e9.15.2026.12.04.06.30.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:30:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btG1ekCP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60A51F0093A;
+	Fri,  4 Dec 2026 14:31:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796394690;
+	bh=Ier+rMfvj2ZqpeO6iToOjT4TaLcWYhjEP5jwpeeM3wc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=btG1ekCP9nlhIR2hglEOd1aly/D68JL+rtzlJA9Z6lp5MEJPLlnhBaGsanItyCDAr
+	 ndgjL2WqKdchCg2hGhtCxe+i0oJ8L2hDLO76eS0zNEMwqaN9efRmEwAaq9CzfVljuY
+	 8hO84YWrVvEO6eSB/3H1+URygWHv/W/kK7oZ9+IjiId80LYc4W3/q23S28yFMViQUf
+	 zrSdMwPFaBNrr3aVc4QqSDdx69H0vqMPhEA9fmtuQmgkINtjGmOkSqnXC2zT1TV47t
+	 TQfSWTM7FuhVk6H2LcxEOs/hgJslFYb9yoe4DQ0A0ImyRsOQuMSSU1UvWw4ZJ3RDOw
+	 et3zjyn2sle2Q==
+Date: Fri, 4 Dec 2026 22:11:03 +0800
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Richard GENOUD <richard.genoud@posteo.net>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v3 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
+Message-ID: <axLJ94ma1h7MOgx4@xhacker>
+References: <20261130170352.12853-1-jszhang@kernel.org>
+ <7e0b5ab7-8422-4953-90de-6e70a1f05f70@posteo.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,64 +68,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister
- on provider failure
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Thierry Reding <thierry.reding@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Prashant Gaikwad <pgaikwad@nvidia.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Rosen Penev <rosenp@gmail.com>, 
- linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <axK0ZvI1fnH-XuBL@orome>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-3-lee@kernel.org> <axK0ZvI1fnH-XuBL@orome>
-Date: Fri, 04 Dec 2026 15:30:34 +0100
-Message-Id: <179639463448.3916230.786064231456402771.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1397; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=tkwp4Qic/ZQCAg9aNkqmuMgteLajRnB5AwWqCdn4Srg=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlC57oMXO4uu2V59++cs+nW+7d9PvLHTGvmrImp/MY1z
- 4/N+Kw1paOUhUGMi0FWTJGlhrta/J2k1pdZ03Vuw8xhZQIZwsDFKQAT2ZrK8M/c6XjKqXMu6S1/
- s91W70n5UmEz59JVZSV/ueMbE/nW8yxg+Mm46fiRN3UhHIc/z14m1fNC7uGO5KUX2HcqVp6deUb
- f7zQ3AA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7e0b5ab7-8422-4953-90de-6e70a1f05f70@posteo.net>
 
-On 2026-12-04 13:41 +0100, Thierry Reding wrote:
-> On Fri, Nov 27, 2026 at 07:25:26PM +0000, Lee Jones wrote:
-> > tegra_bpmp_clk_register() registers every clock with
-> > devm_clk_hw_register(), and tegra_bpmp_register_clocks_one() records
-> > ERR_PTR values in bpmp->clocks[i] whenever an individual clock fails to
-> > register.  If of_clk_add_hw_provider() fails,
-> > tegra_bpmp_unregister_clocks() unconditionally dereferences
-> > bpmp->clocks[i] and calls clk_hw_unregister(), crashing on any error
-> > pointer and double-unregistering clocks when devres subsequently unwinds
-> > on probe failure.
-> > 
-> > Remove tegra_bpmp_unregister_clocks() and rely on devres to unregister
-> > the clocks cleanly.
-> > 
-> > Fixes: ca6f2796eef7 ("clk: tegra: Add BPMP clock driver")
+On Wed, Dec 02, 2026 at 02:20:30PM +0000, Richard GENOUD wrote:
+> Hi Jisheng,
 > 
-> Not sure it's really worth porting this back to 10 years worth of stable
-> trees since there's not been a single report of this ever happening. But
-> it's also not a very big patch, so might as well leave it here.
+> Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+> > Add initial support for the Synaptics SL261X SoCs and corresponding
+> > RDK boards.
+> > 
+> > The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
+> > SL2615, SL2617, and SL2619.
+> > 
+> > Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
+> > this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
+> > be submitted after this series is merged.
+> > 
+> > Since this series may be split once got acks from maintainers. So a
+> > consolidated MAINTAINERS update will follow once the subsystem series
+> > have merged, avoiding overlapping changes to the Synaptics entry.
+> > 
+> > Hi Linus Walleij, Conor,
+> > 
+> > I didn't split the series in this version, because the same syscon node
+> > exports reset, pinctl and clk, so I want to collect some acks before
+> > split.
+> > 
+> > And query one question: the reset IDs, clk IDs header files are
+> > needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
+> > how to split the series, any suggestion is appreciated.
+> > 
+> > Thanks
+> > 
+> > since v2:
+> >   - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
+> >   - adopt Philipp suggestions into reset-sl2610.c
+> >   - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
+> >   - dt coding style fixes
+> >   - Drop bootargs
+> >   - Split the binding file
+> >   - move i2c timing properties to board dts
+> > 
+> > since v1:
+> >   - rebase on latest rcN
+> >   - drop some patches which have been merged
+> >   - let the "gbl" node export pinctrl/reset/clk devices with
+> >     MFD_CELL_NAME()
+> >   - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
+> >   - adopt some coding suggestions from Uwe
+> >   - Use 0 and 1 to select normal and strong pull-up on 10-bit pads
+> >   - collect Acked-by tag
+> > 
+> > 
+> > Jisheng Zhang (13):
+> >    arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+> >    pinctrl: berlin: use u16 instead of u8 for the offset
+> >    pinctrl: berlin: enable module build support
+> >    pinctrl: berlin: add optional pinconf support
+> >    dt-bindings: soc: synaptics: add SL2610 system controllers
+> >    soc: synaptics: add SL2610 system controller support
+> >    reset: add Synaptics SL2610 reset controller support
+> >    pinctrl: berlin: add Synaptics SL2610 pin controller support
+> >    clk: berlin: add Synaptics clock controller helpers
+> >    clk: berlin: add Synaptics SL2610 clocks and PLLs
+> >    dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
+> >    arm64: dts: synaptics: add SL2610 family SoCs
+> >    arm64: dts: synaptics: add SL2610 family RDK boards
+> > 
+> >   .../bindings/arm/marvell,berlin.yaml          |  20 +
+> >   .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
+> >   .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
+> >   .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
+> >   .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
+> >   arch/arm64/Kconfig.platforms                  |   4 +-
+> >   arch/arm64/boot/dts/synaptics/Makefile        |   5 +
+> >   arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
+> >   arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 476 +++++++++++
+> >   arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
+> >   arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
+> >   arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
+> >   arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
+> >   arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
+> >   arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
+> >   arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
+> >   arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
+> >   .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 137 ++++
 > 
-> Brian, do you want me to take this via the Tegra tree? I already have
-> that "clk: tegra: bpmp: Do not cache the EMC clock rate" patch in that
-> tree, and while I don't think it's going to cause any conflicts, seems
-> reasonable to keep them all together.
+> I don't see those files in the series.
+> https://lore.kernel.org/lkml/20261130170352.12853-1-jszhang@kernel.org/
+> It seems it stops at patch 10/13
+> 
+> Is it just me?
+> 
 
-Hi Thierry,
+I checked the mailist, it did stop at patch 10/13, I'm not sure what
+happened, I just used git send-email. v4 is out however.
 
-I already applied it. Send what you have. I'd deal with the conflict if
-there is one.
-
--- 
-Jerome
-
+Thanks
