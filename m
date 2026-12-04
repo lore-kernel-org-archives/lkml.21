@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398719;
-	b=imCJIdaIIEaMVyQImzFH8wZf7/Ay7wOmVeRRH58oFcvUY1WhLLAFGdFDSjpOmLYDFz7i
-	 Ik0kLSBl0UFjVN8rBtokFxg34zgSRHZJFA841HnWo6QBP8+c3MX8vfsog3AwoDk4sF8lM
-	 C/EG0eDZpl/qf+GJrPycDy5BDK2+ih/mMPy28E0W3JmkyyExqyOlnlGGtRpjr/2OQ9hSJ
-	 9/PdCOeZNZgd+j6KLUengV+aX8J3nFcjKBaEWEGn6gZ0o7/fBvoBKTIoaoDS88U/eN4Y8
-	 KvKZ2Vzb4qjcuAg6A8NUg2xNb/LhDoQnTBoscqy56fg2XrptzP7KuM1MHJw0WLkEUBA==
+	t=1796398721;
+	b=0xtE83+J5VbhIWAwLdYvifI6N3auzzKa2bntNeFdCNlznboijkayEWv6po+uhw9W1bkC
+	 xja4LnM5zQXvHCf7R3uuicnQm1GOfJ4ylw8dtbHQZbhZYiJYeZVQjR2Jnuv8lQApBVKex
+	 oK4pqQ/aAelDBeRXnrCgNFKJTRdrvOFs4XtP+KrjDb/2Wpr7ABVcqtnQladMHrXr2bF2w
+	 OChkfCWRm5idObPkEKZtPycIDY3mSOeYwrWMJJMoOCPZ/ZP2AffWkaBkFychZ5R9GljAh
+	 YV5gvqc2944OQtnyXaaOrnF6usioRggAZAC29DiRuOAm0aiZd+RnNGCxQJyvIEUZvxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398721;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MxofkkNnQ00zjxFzf7Kuf/mEe6hxv2E7ue38tUZw0O8=;
-	b=uJT4cl0pfsa1y/mrMT+HYTNNSG6abZx6EJJ9q19BH08QqaTSkdzEJR/uSfwikUdKpS5v
-	 X47wPqKgK6jgkGe/IQ8xwRSjJ5kSIpPEigAtFPQZdc61TmI36gobtQOak8sR8lBuoUxcV
-	 m0Lc2NAz1uSIduXp3888+p+M2YixuphNCFw1Boo/qXWLJZPwn4sYnUYJ7JKLGTNrAMP3u
-	 cCWVi2RS6UynkGE6RnRCBTKY5Oc96cq+ZA98KxNFp+EhLyQVqmKGQieoSFj62zPMX+xnN
-	 wcovUj5MjXvXUyp43i72Jqm3ZwMkZA6MSwmFSjFC/OpQ5yXZoD5/AaySGmb4TKNyFMQ==
+	bh=MdorGc4BTz3ZUyBfzqgRtqHGA3wOgHlposdXWztpy5A=;
+	b=Qyjllt88GP7HIgzKA3U8wcfonFPVYGXM9iPbJxVjreMjRN0yeTByhgY7aepIKJRQaNUq
+	 H30wk6uslhqcFnWyX5xGVqGi3QqPEYHoXYHLlCdIhDiIhd61PrJA8zIpJ3D34lFy5cbDJ
+	 Zq90d5cfwdkfQIHuS6axDIHNJ1M70Rc9sZZ+dv8yIc0bWNuw9vojquwqFiz+kRL6f3p4O
+	 HNnTB8m9Ys20Qwt8k9BNCxvqUks08GmFPc1ZjFQGbyYvcqZ1/RDmP3YA9pkWqOUgmZvn4
+	 wTXSH07N+nwiqi9sdvUATqzuc70d7yR03HcLP7SMK/dM2AR29LO/1Kg+UA45XWJOtCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=BtxQ50Zs;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="YiRqB/b1";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F004606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F004606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C8D606A699
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:38:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03C8D606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=BtxQ50Zs
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso1365410eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:38:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=YiRqB/b1
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38431138772so1503189eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:38:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796398717; x=1797003517; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796398720; x=1797003520; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MxofkkNnQ00zjxFzf7Kuf/mEe6hxv2E7ue38tUZw0O8=;
-        b=BtxQ50ZsyCs0B9v8FEj16WMaKOL/T+8gx+PofT8bbPvTvHWBdE8irCQbqYqA+ZqeCI
-         dsIPv/0hUrpWq0AIly8YnHgeOIZrvikrcKeZTbpXIvvqa/rzn+pdv93oMSX9QQhjjHOq
-         ze1+JPLvDg7G+F6uauKPoBndyJeZLVz/JUwys=
+        bh=MdorGc4BTz3ZUyBfzqgRtqHGA3wOgHlposdXWztpy5A=;
+        b=YiRqB/b1IAOpK8Kk1Mwx0Azg6/FitH/ccjDKpXoMMjZLJ+R446AGKhZVm+RqcN0m/G
+         B2DBlUWJcwlDEKjnoN4ddqZC0bIFyrSJNV2SgyZsw3FVVnPYqeaZS3gz4tj7a2Vnv2JV
+         fqqLe2Wcr5lm8N2sNcRs3wdBCBKg8ucAvk/P4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398717; x=1797003517;
+        d=1e100.net; s=20260707; t=1796398720; x=1797003520;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MxofkkNnQ00zjxFzf7Kuf/mEe6hxv2E7ue38tUZw0O8=;
-        b=BLwJXrQFoMvbJOLXHkze7xLNM4yqTAbffHoxD35LIVqLRSt9z8Jlx8BZ4jYRcjpQax
-         I/9TNIQXVnAqwzR4REvH5Qt8y3s4TmPW+ImEzzdEbptQSLoZs4GaslhQtn40j7ZWO+nS
-         GKcdh/5gdH6IO3zv4it8wtXko5xTNV9ydfGaNPlKA2MCED/98GidtMQr7Xl/1FdXc8sT
-         uvNdhoi0m2Xuq8BjI/Me1s6Fi6IkwNuCIfZAtHB/1svYZNSAriFN5Kg4ijFOUcNe0ODN
-         f5FpBXSJROjNeTZ6Xm240ViJe1Lu2Hat/4IsXpwSmqRn6HzXjnkSXdOq2h4fQ4N30UwU
-         brNw==
-X-Forwarded-Encrypted: i=1; AL+hErG2NFa3ULrFd6XxiD7jdmbqHsDLUymyD9AcWSrpq2mWRuXWF5ksPcBIofJDrBH41+Nz0D39yXBl9Zkw3NI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYHfFmIP+U7p4rW41RkgvvX4oXVj1jexiHHuEP6+jfTiYdowoG
-	BI0IIoywkxNrLN0otLvltsbWQPuN6eDitshn/3FssLFbHPkfPU32fTJoirgA50pu5Q==
-X-Gm-Gg: AZFdTZdND5HdmNiprT4FuG20HZ3lUVOAThKJSUQEs4XFNR3bhIMFpgKeB3KUdAODCiv
-	db3UYNLrfxYzzIoJc/jg6PS3A9qMhYpHSdloey74M7UgNE9Q2kzNjJ8V2wZxwxoPfkR9/Rh3DA7
-	takw2tLLrYOQB1852kd/Ez8U3jqLXR/9MldteRXYbb4imm+fzKCy/C/jFX/D6UdaATq5UFEt8/A
-	Vh+Zua/x092AzGwGEXwKjfFHHvc4Pd9LbThgP0NMHyNdzkJQEPOhlBVhyhKj6WgA3NjQWRgXICL
-	4w10EoGP8lzj5TU2bkw4XGEEa5IxyD73eNG2dRWQnvLFhSLaytuqMNn6K07LeLogyS570dwVOPy
-	e2eh8IBXzMb99E0BFdTdfMW23+/m4RYzlpE9w0Ph+qBIbDdkIyAR/BY7V9ns7mJ/Ah+bCqGjF1R
-	3QY8mxYQsCe3PLIh4pmn7N6CIAjiyhQzG5RnfJATAW3dq317oz+Vs/atp5sgY+oyTVUTscmvX8X
-	k29bQWKKgDtzCwJkPvuBCKw6tfTttkqkclLtzw5CxmWyP2Etu7OA9s+y+YHxg6Sr9FjMQw2qVDw
-	e7flkCM4Owk9tiF9PXZIvB0gaAXn2IJYybPjhgf12NEmQhGDzlv0R7PZPr9pPZH+tQg2/EU/hJs
-	sqja2bNNch/1e
-X-Received: by 2002:a05:693c:8202:b0:387:44b1:3b3a with SMTP id 5a478bee46e88-3875219a78amr2279789eec.14.1796398717227;
-        Fri, 04 Dec 2026 07:38:37 -0800 (PST)
+        bh=MdorGc4BTz3ZUyBfzqgRtqHGA3wOgHlposdXWztpy5A=;
+        b=00zF0B134veBlfQeoQZwt5mywfWSCxunCX2PltViFTRPjs1h5KY3zMI+pZ6ZDKq75h
+         2dVs/eONpXDF3IVy/qsWfHUjXdWpTxu9QfaE/LL5SQTf/xtLzY9x7QHfcOrfS1ySxOFn
+         o4AIBOlCL99CCfWDl/SeW4G+y5OwhUk4W62VbG0MavPyQZUmQVZ6MdHqyySyRed1iYOF
+         2cC+1I/lEqfRcv9tVfcdahKDV+KgUBTHIw80tjAgbddWiEb3riXnaks3LdRahxyBz8e+
+         NbuTbk0LOFY7AM7oUy5xiQV/LWGGjxbpQAj8QYhHS9RdOwFD3QenApyVERBLgIjPUtDl
+         SNaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgzkEpbp5Hke7xFJWk1RcwW+ABgVZbrCzIbu1GrSnF3R5Vg2Wn2uvCHs15MwIw/BWE4X0fyYZ1a/+6bKk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFORiQcjD/X44TBkQuZFQclpCqgL0h58dxSTXnTb43aAyKlerom
+	VXLH8V5Vr4FQHG+l6ksU+TIW0NlTGw7li4c6OVYzfbEqO+Fi5oLpkIaI3VKo+3UcXQ==
+X-Gm-Gg: AZFdTZcP8csHYFsHD/mMCy8+TAwkDt+c26W5dy5R1JvUSyyDmrQKgyFldiI7U8XTkAr
+	KB8SN098Qiul8ArsFwxtdL6t9F+6Taps0FNk/Tad73lv3sZEnDX2k5RJeOWQf90Noix5EBaMkuO
+	0wTdtrw1ZL++t6Va31VZ6AeX1qi1qNx60GPCcidvroBvZfKcSOnJCm/ICMKwBSbulTJ391B+p+j
+	ppcHe+M7EYwWTVrZ/dfTPhTLM9eXIS17wf8IpzRGiCIxKNYhcRulWBy+PA6voQnqwbmWGlVtSbS
+	JUfC63+7wjRA41vxmiKjIxFV8DEAFQB8clp0pXaxrOd3yHAd6+7NfFv+wCtb/EUj0wGOAv3PLHD
+	E6muTwby9W53GoOQqcMV7q8oYCEh5qvage2oMCv2a4ClUHvdBSCmEHfzR6sTek1peehRnWhbbmX
+	P3tpwcORKZEHtGFp7txJAyeXvzCnUtP285mDDB+hvuMsMS9sIbk9PlF00i7z3NY9SIpSPWf076Z
+	QtwwQyEla/tEdqy+FKIgbXjrhai/C/kD2beR3sTSgxWwFze7SomMUqRwQMWEiL/8C+DYktcGKXF
+	jc6p0GdwLmk6PxR3YRmSg1zp1ZEBb5w/ogMqtX4OejjkJ0uigxjuz5ygm00lOFJA6XvP91JuGdI
+	2m3RSgvn4dC0=
+X-Received: by 2002:a05:7301:4307:b0:387:4b48:637c with SMTP id 5a478bee46e88-387521556fdmr2325166eec.8.1796398719952;
+        Fri, 04 Dec 2026 07:38:39 -0800 (PST)
 Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:fba:375a:d40:ff68])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9518875eec.8.2026.12.04.07.38.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9518875eec.8.2026.12.04.07.38.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:38:36 -0800 (PST)
+        Fri, 04 Dec 2026 07:38:38 -0800 (PST)
 From: Douglas Anderson <dianders@chromium.org>
 To: Devicetree-compiler@vger.kernel.org,
 	David Gibson <david@gibson.dropbear.id.au>,
@@ -95,9 +95,9 @@ Cc: Conor Dooley <conor+dt@kernel.org>,
 	Chen-Yu Tsai <wenst@chromium.org>,
 	linux-kernel@vger.kernel.org,
 	Douglas Anderson <dianders@chromium.org>
-Subject: [PATCH v5 5/8] fdtfactor: Add -S/--strip-local-fixups option
-Date: Fri,  4 Dec 2026 07:36:42 -0800
-Message-ID: <20261204153756.1926794-6-dianders@chromium.org>
+Subject: [PATCH v5 6/8] fdtfactor: Support compressed DTB inputs and outputs
+Date: Fri,  4 Dec 2026 07:36:43 -0800
+Message-ID: <20261204153756.1926794-7-dianders@chromium.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261204153756.1926794-1-dianders@chromium.org>
 References: <20261204153756.1926794-1-dianders@chromium.org>
@@ -112,30 +112,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-By default, `fdtfactor` preserves `/__local_fixups__` on `base.dtb` so
-that when `fdt_overlay_apply()` merges a `.dtbo` overlay, the
-reconstructed device tree retains full `/__local_fixups__` information
-(for instance, if an OS kernel wants to know which property cells
-contain phandles at runtime).
+Firmware and FIT build pipelines frequently store device tree blobs
+compressed with LZ4, LZMA/XZ, or gzip (e.g., `.dtb.lz4`).
 
-When `-L` was passed to `dtc` solely to help `fdtfactor` locate phandle
-cells at build time and `/__local_fixups__` is not needed at runtime,
-retaining `/__local_fixups__` in `base.dtb` wastes space.
+Add `-C` / `--compression` (`none`, `lz4`, `lz4_legacy`, `lzma`, `xz`,
+`gzip`; default `none`) to `fdtfactor` to decompress compressed input
+DTBs before factoring and compress the resulting `base.dtb` and `.dtbo`
+outputs with the same algorithm:
 
-Add `-S` / `--strip-local-fixups` to omit `/__local_fixups__` from
-`base.dtb` (and therefore from the merged device trees produced by
-`fdt_overlay_apply()`). On a set of 47 Qualcomm SC7180 Trogdor
-Chromebook board DTBs, `fdtfactor` without `-S` reduces total
-uncompressed size from 7.69 MB to 932 KB (88.2% savings), while
-`fdtfactor -S` reduces it to 634 KB (91.8% savings, saving an additional
-298 KB by omitting `/__local_fixups__` from `base.dtb`).
+- Support `lz4` and `lz4_legacy` (via the `lz4` CLI), `lzma` and `xz`
+  (via Python's `lzma` module, using `CHECK_CRC32` for XZ compatibility
+  with kernel/bootloader decompressors), and `gzip` (via Python's `gzip`
+  module).
+- Default `--output-base-dtb` to `base.dtb.<ext>` matching `-C` /
+  `--compression` (e.g., `base.dtb.lz4` when `-C lz4` is passed), and
+  emit `.dtbo.<ext>` overlays.
+- Report compressed size savings alongside uncompressed savings when
+  `-s` / `--stats` is specified with compression enabled.
 
-Add a test case in `tests/run_tests.sh` verifying that `fdtfactor -S`
-followed by `fdtoverlay` reproduces DTBs compiled with `-@` (without
-`-L`) via `dtbs_equal_unordered`.
+On the 47 Qualcomm SC7180 Trogdor Chromebook `.dtb.lz4` files,
+`fdtfactor -S -C lz4` reduces total LZ4-compressed size from 1.08 MB
+(built without `-@ -L`) to 214 KB (80.2% savings).
 
 Reviewed-by: Simon Glass <sjg@chromium.org>
-Reviewed-by: David Gibson <david@gibson.dropbear.id.au>
 Assisted-by: Gemini:gemini-pro-prerelease
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 ---
@@ -143,132 +142,482 @@ Signed-off-by: Douglas Anderson <dianders@chromium.org>
 (no changes since v4)
 
 Changes in v4:
-- Use 4-space indentation instead of mixed tabs and spaces in
-  tests/run_tests.sh, and update context for -o/--output (David Gibson)
+- Replace magic-byte/extension auto-detection and --base-compression
+  with a single explicit -C/--compression option controlling both input
+  and output compression (David Gibson)
+- Drop unnecessary --stats documentation/help changes and use 4-space
+  indentation in tests/run_tests.sh (David Gibson)
+- Use check_factored_dtb in fdtfactor_tests so tests pass when
+  OVERLAY_LOCAL_FIXUPS != 2 (Simon Glass)
 
 Changes in v3:
-- Include both non--S (932 KB) and -S (634 KB) Trogdor size numbers in
-  the commit message to show the savings of -S itself (Simon Glass)
-- Pass -S to the negative test verifying that inputs lacking
-  /__local_fixups__ are still rejected when -S is used, and move the
-  non--S rejection test to the base fdtfactor patch (Simon Glass)
+- Update for -b/--base-dtb rename to --output-base-dtb (David Gibson)
 
 Changes in v2:
-- Split -S/--strip-local-fixups into a separate opt-in patch (David
-  Gibson)
+- Add --base-compression to explicitly control base.dtb compression
+  while documenting auto-detection from --base-dtb's filename suffix
+  (David Gibson)
+- Support legacy LZ4 frames (lz4 -l) and use CRC32 check for XZ outputs
+  (Simon Glass)
 
- README.md          |  9 +++++++++
- fdtfactor          | 21 ++++++++++++++++++---
- tests/run_tests.sh | 19 +++++++++++++++++++
- 3 files changed, 46 insertions(+), 3 deletions(-)
+ README.md            |  11 ++-
+ fdtfactor            | 208 ++++++++++++++++++++++++++++++++++++++-----
+ tests/Makefile.tests |   5 +-
+ tests/run_tests.sh   |  51 ++++++++++-
+ 4 files changed, 248 insertions(+), 27 deletions(-)
 
 diff --git a/README.md b/README.md
-index 9a8be74d47fe..198384cd8456 100644
+index 198384cd8456..ac571384d421 100644
 --- a/README.md
 +++ b/README.md
-@@ -228,6 +228,15 @@ Options:
+@@ -204,7 +204,8 @@ $ fdtoverlay -i base.dtb -o merged.dtb overlay1.dtbo overlay2.dtbo
+ ## fdtfactor
+ 
+ `fdtfactor` is a Python tool built on `pylibfdt` that takes a set of
+-compiled device tree blobs (`.dtb`) and splits them into a single common
++compiled device tree blobs (`.dtb`, or compressed `.dtb.lz4`, `.dtb.xz`,
++`.dtb.lzma`, `.dtb.gz` with `-C`) and splits them into a single common
+ `base.dtb` and per-board `.dtbo` overlays so that applying a board's
+ `.dtbo` to `base.dtb` recreates the original board device tree while
+ reducing total storage size.
+@@ -223,8 +224,12 @@ $ fdtfactor -o out_dir board1.dtb board2.dtb board3.dtb
+ Options:
+ 
+ * `--output-base-dtb`: Output filename for the common base `.dtb`
+-  (default: `base.dtb`; placed in `--output` if specified, or the current
+-  directory otherwise).
++  (default: `base.dtb`, or `base.dtb.<ext>` when `-C` / `--compression` is
++  used; placed in `--output` if specified, or the current directory
++  otherwise).
++* `-C`, `--compression`: Compression format for both input `.dtb` files and
++  generated `base.dtb` / `.dtbo` outputs: `none`, `lz4`, `lz4_legacy`, `lzma`,
++  `xz`, or `gzip` (default: `none`).
  * `-o`, `--output`: Output directory for generated `.dtbo` files and
    `--output-base-dtb` (default: alongside each input `.dtb` for `.dtbo` files,
    current directory for `--output-base-dtb`).
-+* `-S`, `--strip-local-fixups`: Omit `/__local_fixups__` from the generated
-+  `base.dtb` and final reconstructed device trees. By default, `fdtfactor`
-+  preserves `/__local_fixups__` on `base.dtb` so that when `fdt_overlay_apply()`
-+  merges a `.dtbo` overlay, the reconstructed device tree retains full
-+  `/__local_fixups__` information (e.g., for an OS kernel that wants to
-+  know which property cells contain phandles at runtime). When `-L` was
-+  passed to `dtc` solely to help `fdtfactor` locate phandles at build time
-+  and `/__local_fixups__` is not needed at runtime, passing `-S` strips it
-+  from `base.dtb` to save space.
- * `-s`, `--stats`: Print size savings summary.
- 
- ### TODO
 diff --git a/fdtfactor b/fdtfactor
-index dfbee0aea2d6..a083a8c380a0 100755
+index a083a8c380a0..beeeff231ba6 100755
 --- a/fdtfactor
 +++ b/fdtfactor
-@@ -675,11 +675,13 @@ def _build_board_dtbo(dtb, base_nodes, base_dtb_symbols,
-     return bytes(dtbo_root.flatten().as_bytearray())
+@@ -12,14 +12,125 @@ original board DTB.
+ 
+ import argparse
+ from collections import Counter
++import gzip
++import lzma
+ import os
+ import struct
++import subprocess
+ import sys
+ 
+ import libfdt
+ import libpydt
  
  
--def create_base_dtb_and_overlays(dtbs):
-+def create_base_dtb_and_overlays(dtbs, strip_local_fixups=False):
-     """Compute the base DTB and per-board DTBO blobs from parsed DTBs.
++COMP_TO_EXT = {
++    'none': '',
++    'lz4': '.lz4',
++    'lz4_legacy': '.lz4',
++    'lzma': '.lzma',
++    'xz': '.xz',
++    'gzip': '.gz',
++}
++
++
++def _run_lz4(args, input_bytes, action):
++    """Run the `lz4` CLI with `args` on `input_bytes` and return stdout.
++
++    Args:
++        args: List of command-line arguments to pass to `lz4`.
++        input_bytes: Bytes to feed to `lz4` standard input.
++        action: Human-readable action description for error messages.
++
++    Returns:
++        Output `bytes` written to `lz4` standard output.
++    """
++    try:
++        res = subprocess.run(
++            ['lz4', *args],
++            input=input_bytes,
++            capture_output=True,
++            check=False,
++        )
++    except FileNotFoundError as exc:
++        raise RuntimeError(
++            'lz4 command not found; install lz4 to process .lz4 files'
++        ) from exc
++    if res.returncode != 0:
++        err = res.stderr.decode('utf-8', errors='replace').strip()
++        raise RuntimeError(f'Failed to {action} with lz4: {err}')
++    return res.stdout
++
++
++def decompress_blob(data, comp, filename=''):
++    """Decompress a DTB blob according to `comp`.
++
++    Args:
++        data: Input file or property `bytes` (compressed or uncompressed).
++        comp: Compression format (`'none'`, `'lz4'`, `'lz4_legacy'`, `'lzma'`,
++            `'xz'`, or `'gzip'`).
++        filename: Optional filename or node description for error reporting.
++
++    Returns:
++        Uncompressed FDT `bytes`.
++    """
++    if comp in ('none', '', None):
++        return data
++    target = filename or 'blob'
++    if comp in ('lz4', 'lz4_legacy'):
++        return _run_lz4(['-d', '-q', '-c'], data, f'decompress {target}')
++    if comp == 'gzip':
++        try:
++            return gzip.decompress(data)
++        except Exception as exc:
++            raise RuntimeError(
++                f'Failed to decompress {target} with gzip: {exc}'
++            ) from exc
++    if comp in ('lzma', 'xz'):
++        try:
++            return lzma.decompress(data)
++        except Exception as exc:
++            raise RuntimeError(
++                f'Failed to decompress {target} with {comp}: {exc}'
++            ) from exc
++    prefix = f'{filename}: ' if filename else ''
++    raise ValueError(f'{prefix}Unsupported compression type: {comp}')
++
++
++def compress_blob(raw_bytes, comp, filename=''):
++    """Compress an FDT blob using the specified compression algorithm.
++
++    Args:
++        raw_bytes: Uncompressed FDT `bytes`.
++        comp: Compression format (`'none'`, `'lz4'`, `'lz4_legacy'`, `'lzma'`,
++            `'xz'`, or `'gzip'`).
++        filename: Optional filename for error messages.
++
++    Returns:
++        Compressed (or uncompressed if `comp` is `'none'`) `bytes`.
++    """
++    if comp in ('none', '', None):
++        return raw_bytes
++    target = filename or 'blob'
++    if comp == 'lz4':
++        return _run_lz4(
++            ['-12', '-z', '-q', '-c'], raw_bytes, f'compress {target}'
++        )
++    if comp == 'lz4_legacy':
++        return _run_lz4(
++            ['-l', '-12', '-q', '-c'], raw_bytes, f'compress {target}'
++        )
++    if comp == 'gzip':
++        return gzip.compress(raw_bytes, mtime=0)
++    if comp == 'lzma':
++        return lzma.compress(raw_bytes, format=lzma.FORMAT_ALONE)
++    if comp == 'xz':
++        return lzma.compress(
++            raw_bytes, format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC32
++        )
++    prefix = f'{filename}: ' if filename else ''
++    raise ValueError(f'{prefix}Unsupported compression type: {comp}')
++
++
+ def _is_dtbo_overlay(root):
+     """Return True if `root` is a `.dtbo` overlay tree rather than a base DTB.
+ 
+@@ -64,7 +175,7 @@ class ParsedDtb:
+ 
+     - Stores FDT header, memory reservation, and file-level metadata that live
+       outside the root node tree (`boot_cpuid_phys`, `mem_rsv`, `filename`,
+-      `uncompressed_size`).
++      `compression`, `compressed_size`, `uncompressed_size`).
+     - Pops `/__symbols__` (parsed into `self.symbols`) and `/__local_fixups__`
+       out of `self.root`, and indexes the remaining tree in pre-order in
+       `self.nodes` (`path -> FactoredTree`).
+@@ -75,15 +186,19 @@ class ParsedDtb:
+       independent of numeric phandle numbering.
+     """
+ 
+-    def __init__(self, filename):
++    def __init__(self, filename, comp='none'):
+         """Parse an input FDT file into a normalized FactoredTree.
+ 
+         Args:
+-            filename: File path of the `.dtb` file to read.
++            filename: File path of the `.dtb` (or compressed `.dtb.*`) file.
++            comp: Compression format string (default: `'none'`).
+         """
+         self.filename = filename
++        self.compression = comp
+         with open(filename, 'rb') as f:
+-            raw_bytes = f.read()
++            file_bytes = f.read()
++        self.compressed_size = len(file_bytes)
++        raw_bytes = decompress_blob(file_bytes, comp, filename=filename)
+         self.uncompressed_size = len(raw_bytes)
+ 
+         try:
+@@ -709,21 +824,26 @@ def create_base_dtb_and_overlays(dtbs, strip_local_fixups=False):
+     return base_dtb_blob, dtbo_blobs
+ 
+ 
+-def get_dtbo_output_path(dtb_path, outdir):
+-    """Determine the output `.dtbo` file path for an input `.dtb` path.
++def get_dtbo_output_path(dtb_path, outdir, comp='none'):
++    """Determine the output `.dtbo[.comp]` file path for an input `.dtb` path.
  
      Args:
-         dtbs: Sequence of `ParsedDtb` instances (at least two).
-+        strip_local_fixups: If True, omit `/__local_fixups__` from the
-+            generated `base.dtb`.
+-        dtb_path: Path to the input `.dtb` file.
++        dtb_path: Path to the input `.dtb` (or `.dtb.*`) file.
+         outdir: Output directory path, or `None` to place the `.dtbo` alongside
+             `dtb_path`.
++        comp: Compression format string for the output `.dtbo` (default:
++            `'none'`).
  
      Returns:
-         Tuple of `(base_dtb_blob, dtbo_blobs)` where `base_dtb_blob` is the
-@@ -694,7 +696,9 @@ def create_base_dtb_and_overlays(dtbs):
-     base_dtb_blob = _serialize_base_dtb(
-         base_nodes, base_dtb_symbols,
-         dtbs[0].mem_rsv, dtbs[0].boot_cpuid_phys,
--        emit_local_fixups=any(d.has_local_fixups for d in dtbs),
-+        emit_local_fixups=(
-+            not strip_local_fixups and any(d.has_local_fixups for d in dtbs)
-+        ),
+-        Output `.dtbo` file path string.
++        Output `.dtbo` (or compressed `.dtbo.*`) file path string.
+     """
+     dtb_dir, filename = os.path.split(dtb_path)
++    ext = COMP_TO_EXT[comp]
++    if ext and filename.endswith(ext):
++        filename = filename[:-len(ext)]
+     stem = filename[:-4] if filename.endswith('.dtb') else filename
+     target_dir = outdir if outdir is not None else dtb_dir
+-    return os.path.join(target_dir, f'{stem}.dtbo')
++    return os.path.join(target_dir, f'{stem}.dtbo{ext}')
+ 
+ 
+ def parse_args(argv=None):
+@@ -738,17 +858,28 @@ def parse_args(argv=None):
+     """
+     parser = argparse.ArgumentParser(
+         description=(
+-            'Split a set of compiled device tree blobs (.dtb) into a single '
+-            'common base .dtb and per-board overlay blobs (.dtbo).'
++            'Split a set of compiled device tree blobs (.dtb, or compressed '
++            '.dtb.lz4/.xz/.lzma/.gz with -C) into a single common base .dtb '
++            'and per-board overlay blobs (.dtbo).'
+         )
      )
-     dtbo_blobs = [
-         _build_board_dtbo(
-@@ -757,6 +761,14 @@ def parse_args(argv=None):
-             'current directory for --output-base-dtb)'
+     parser.add_argument(
+         '--output-base-dtb',
+-        default='base.dtb',
++        default=None,
+         metavar='FILENAME',
+         help=(
+-            'Output common base .dtb filename (default: base.dtb; placed in '
+-            '--output if specified, or current directory otherwise)'
++            'Output common base .dtb filename (default: base.dtb, or '
++            'base.dtb.<ext> when -C/--compression is used; placed in --output '
++            'if specified, or current directory otherwise)'
++        ),
++    )
++    parser.add_argument(
++        '-C', '--compression',
++        choices=tuple(COMP_TO_EXT),
++        default='none',
++        help=(
++            'Compression format for both input DTBs and output base.dtb/.dtbo '
++            'files (default: none)'
          ),
      )
-+    parser.add_argument(
-+        '-S', '--strip-local-fixups',
-+        action='store_true',
-+        help=(
-+            'Omit /__local_fixups__ from the generated base .dtb and '
-+            'reconstructed device trees'
-+        ),
-+    )
      parser.add_argument(
-         '-s', '--stats',
-         action='store_true',
-@@ -841,7 +853,10 @@ def factor_dtb_files(args):
-         seen_paths.add(abs_out)
-         dtbo_paths.append(out_path)
+@@ -778,9 +909,14 @@ def parse_args(argv=None):
+         'dtbs',
+         nargs='+',
+         metavar='DTB',
+-        help='Input .dtb files (at least two required)',
++        help=(
++            'Input .dtb (or compressed .dtb.lz4/.xz/.lzma/.gz with -C) files '
++            '(at least two required)'
++        ),
+     )
+     args = parser.parse_args(argv)
++    if args.output_base_dtb is None:
++        args.output_base_dtb = f'base.dtb{COMP_TO_EXT[args.compression]}'
+     if not args.output_base_dtb or os.path.dirname(args.output_base_dtb):
+         parser.error(
+             '--output-base-dtb must be a non-empty filename without directory '
+@@ -791,13 +927,17 @@ def parse_args(argv=None):
+     return args
  
--    base_dtb_blob, dtbo_blobs = create_base_dtb_and_overlays(dtbs)
-+    base_dtb_blob, dtbo_blobs = create_base_dtb_and_overlays(
-+        dtbs,
-+        strip_local_fixups=args.strip_local_fixups,
+ 
+-def _print_dtb_stats(dtbs, base_dtb_blob, dtbo_blobs):
+-    """Print uncompressed size savings summary.
++def _print_dtb_stats(dtbs, base_dtb_blob, dtbo_blobs, comp, base_dtb_csize,
++                     dtbo_csizes):
++    """Print uncompressed and compressed size savings summary.
+ 
+     Args:
+         dtbs: Sequence of input `ParsedDtb` instances.
+         base_dtb_blob: Uncompressed base DTB `bytes`.
+         dtbo_blobs: Sequence of uncompressed `.dtbo` overlay `bytes`.
++        comp: Compression format of the inputs and outputs.
++        base_dtb_csize: Byte size of the compressed base DTB output.
++        dtbo_csizes: Sequence of byte sizes of the compressed `.dtbo` outputs.
+     """
+     orig_uncomp = sum(d.uncompressed_size for d in dtbs)
+     base_dtb_uncomp = len(base_dtb_blob)
+@@ -811,6 +951,18 @@ def _print_dtb_stats(dtbs, base_dtb_blob, dtbo_blobs):
+         f'{dtbo_uncomp:,} B = {new_uncomp:,} B '
+         f'(saved {saved_uncomp:,} B / {pct_uncomp:.1f}%)'
+     )
++    if comp != 'none':
++        orig_comp = sum(d.compressed_size for d in dtbs)
++        dtbo_csize = sum(dtbo_csizes)
++        new_comp = base_dtb_csize + dtbo_csize
++        saved_comp = orig_comp - new_comp
++        pct_comp = (saved_comp / orig_comp * 100.0) if orig_comp else 0.0
++        print(
++            f'Compressed ({comp}): {len(dtbs)} files ({orig_comp:,} B) -> '
++            f'base {base_dtb_csize:,} B + {len(dtbo_blobs)} overlays '
++            f'{dtbo_csize:,} B (avg {dtbo_csize // len(dtbo_blobs):,} B) = '
++            f'{new_comp:,} B (saved {saved_comp:,} B / {pct_comp:.1f}%)'
++        )
+ 
+ 
+ def factor_dtb_files(args):
+@@ -819,8 +971,9 @@ def factor_dtb_files(args):
+     Args:
+         args: Parsed `argparse.Namespace` from `parse_args()`.
+     """
++    comp = args.compression
+     input_dtb_paths = args.dtbs
+-    dtbs = [ParsedDtb(p) for p in input_dtb_paths]
++    dtbs = [ParsedDtb(p, comp=comp) for p in input_dtb_paths]
+ 
+     base_dtb_path = (
+         os.path.join(args.output, args.output_base_dtb)
+@@ -839,7 +992,7 @@ def factor_dtb_files(args):
+     dtbo_paths = []
+     seen_paths = {base_abs_path}
+     for dtb_path in input_dtb_paths:
+-        out_path = get_dtbo_output_path(dtb_path, args.output)
++        out_path = get_dtbo_output_path(dtb_path, args.output, comp=comp)
+         abs_out = os.path.abspath(out_path)
+         if abs_out in input_abs_paths:
+             raise ValueError(
+@@ -858,20 +1011,31 @@ def factor_dtb_files(args):
+         strip_local_fixups=args.strip_local_fixups,
+     )
+ 
++    base_dtb_file_bytes = compress_blob(
++        base_dtb_blob, comp, filename=base_dtb_path
 +    )
- 
      if args.output:
          os.makedirs(args.output, exist_ok=True)
+     with open(base_dtb_path, 'wb') as f:
+-        f.write(base_dtb_blob)
++        f.write(base_dtb_file_bytes)
+ 
++    dtbo_file_sizes = []
+     for out_path, dtbo_blob in zip(dtbo_paths, dtbo_blobs):
+         out_dir = os.path.dirname(out_path)
+         if out_dir:
+             os.makedirs(out_dir, exist_ok=True)
++        out_bytes = compress_blob(dtbo_blob, comp, filename=out_path)
++        dtbo_file_sizes.append(len(out_bytes))
+         with open(out_path, 'wb') as f:
+-            f.write(dtbo_blob)
++            f.write(out_bytes)
+ 
+     if args.stats:
+-        _print_dtb_stats(dtbs, base_dtb_blob, dtbo_blobs)
++        _print_dtb_stats(
++            dtbs, base_dtb_blob, dtbo_blobs,
++            comp=comp,
++            base_dtb_csize=len(base_dtb_file_bytes),
++            dtbo_csizes=dtbo_file_sizes,
++        )
+ 
+ 
+ def main(argv=None):
+diff --git a/tests/Makefile.tests b/tests/Makefile.tests
+index 6c03a26e11bd..5c7279f5cdf2 100644
+--- a/tests/Makefile.tests
++++ b/tests/Makefile.tests
+@@ -53,7 +53,10 @@ TESTS_DEPFILES = $(TESTS:%=%.d) \
+ 	$(addprefix $(TESTS_PREFIX),testutils.d)
+ 
+ TESTS_CLEANFILES_L = $(STD_CLEANFILES) \
+-	*.dtb *.test.dtbo *.test.dts *.test.dt.yaml *.dtsv1 tmp.* *.bak \
++	*.dtb *.test.dtbo *.test.dts *.test.dt.yaml *.dtsv1 \
++	*.test.dtb.gz *.test.dtbo.gz *.test.dtb.xz *.test.dtbo.xz \
++	*.test.dtb.lzma *.test.dtbo.lzma *.test.dtb.lz4 *.test.dtbo.lz4 \
++	tmp.* *.bak \
+ 	treegen
+ TESTS_CLEANFILES = $(TESTS) $(TESTS_CLEANFILES_L:%=$(TESTS_PREFIX)%)
+ TESTS_CLEANDIRS_L = fs *.test.dir
 diff --git a/tests/run_tests.sh b/tests/run_tests.sh
-index 6e36ff1719f8..646a0ed7095f 100755
+index 646a0ed7095f..092d3b6c69ac 100755
 --- a/tests/run_tests.sh
 +++ b/tests/run_tests.sh
-@@ -1372,6 +1372,25 @@ fdtfactor_tests () {
+@@ -1391,6 +1391,53 @@ fdtfactor_tests () {
+         run_test dtbs_equal_unordered fdtfactor_board${i}.nolf.test.dtb \
+             fdtfactor_strip.test.dir/merged${i}.test.dtb
      done
-     run_wrap_error_test $PYTHON $FDTFACTOR -o fdtfactor_legacy.test.dir \
-         fdtfactor_board1.nolf.test.dtb fdtfactor_board2.test.dtb
 +
-+    # Strip local fixups (-S): verify that merged DTBs match DTBs compiled
-+    # with -@ (without -L), and that inputs lacking /__local_fixups__ are
-+    # still rejected even when -S is passed.
-+    run_wrap_error_test $PYTHON $FDTFACTOR -S -o fdtfactor_strip.test.dir \
-+        fdtfactor_board1.nolf.test.dtb fdtfactor_board2.test.dtb
-+    rm -rf fdtfactor_strip.test.dir
-+    run_wrap_test $PYTHON $FDTFACTOR -S --output-base-dtb base_strip.test.dtb \
-+        -o fdtfactor_strip.test.dir \
-+        fdtfactor_board1.test.dtb fdtfactor_board2.test.dtb \
-+        fdtfactor_board3.test.dtb
-+    for i in 1 2 3; do
++    # Compressed (.dtb.gz / .dtb.xz / .dtb.lzma / .dtb.lz4) modes via -C
++    for comp_spec in "gzip:gz:gzip -9 -k -f:gzip -d -f" \
++                     "xz:xz:xz -k -f:xz -d -f" \
++                     "lzma:lzma:xz --format=lzma -k -f:xz -d -f" \
++                     "lz4:lz4:lz4 -12 -q -f -m:lz4 -d -q -f --rm" \
++                     "lz4_legacy:lz4:lz4 -l -12 -q -f -m:lz4 -d -q -f --rm"; do
++        algo="${comp_spec%%:*}"
++        rest="${comp_spec#*:}"
++        ext="${rest%%:*}"
++        rest="${rest#*:}"
++        comp_cmd="${rest%%:*}"
++        decomp_cmd="${rest#*:}"
++        if ! command -v "${comp_cmd%% *}" >/dev/null 2>&1; then
++            continue
++        fi
++        run_wrap_test $comp_cmd \
++            fdtfactor_board1.test.dtb fdtfactor_board2.test.dtb \
++            fdtfactor_board3.test.dtb
++        rm -rf fdtfactor_comp.test.dir
++        run_wrap_test $PYTHON $FDTFACTOR -s -C "$algo" \
++            -o fdtfactor_comp.test.dir \
++            "fdtfactor_board1.test.dtb.$ext" \
++            "fdtfactor_board2.test.dtb.$ext" \
++            "fdtfactor_board3.test.dtb.$ext"
++        run_wrap_test $decomp_cmd "fdtfactor_comp.test.dir/base.dtb.$ext"
++        run_wrap_test $decomp_cmd \
++            "fdtfactor_comp.test.dir/fdtfactor_board1.test.dtbo.$ext"
 +        run_wrap_test $FDTOVERLAY \
-+            -i fdtfactor_strip.test.dir/base_strip.test.dtb \
-+            -o fdtfactor_strip.test.dir/merged${i}.test.dtb \
-+            fdtfactor_strip.test.dir/fdtfactor_board${i}.test.dtbo
-+        run_test dtbs_equal_unordered fdtfactor_board${i}.nolf.test.dtb \
-+            fdtfactor_strip.test.dir/merged${i}.test.dtb
++            -i fdtfactor_comp.test.dir/base.dtb \
++            -o fdtfactor_comp.test.dir/merged1.test.dtb \
++            fdtfactor_comp.test.dir/fdtfactor_board1.test.dtbo
++        check_factored_dtb fdtfactor_board1.test.dtb \
++            fdtfactor_comp.test.dir/merged1.test.dtb
 +    done
++
++    # Verify that mismatched compression (compressed inputs without -C, or
++    # uncompressed inputs with -C) fails rather than guessing.
++    if command -v gzip >/dev/null 2>&1; then
++        run_wrap_test gzip -9 -k -f \
++            fdtfactor_board1.test.dtb fdtfactor_board2.test.dtb
++        run_wrap_error_test $PYTHON $FDTFACTOR -o fdtfactor_comp_err.test.dir \
++            fdtfactor_board1.test.dtb.gz fdtfactor_board2.test.dtb.gz
++        run_wrap_error_test $PYTHON $FDTFACTOR -C gzip \
++            -o fdtfactor_comp_err.test.dir \
++            fdtfactor_board1.test.dtb fdtfactor_board2.test.dtb
++    fi
  }
  
  while getopts "vt:me" ARG ; do
+@@ -1420,7 +1467,9 @@ if [ -z "$TESTSETS" ]; then
+ fi
+ 
+ # Make sure we don't have stale blobs lying around
+-rm -f *.test.dtb *.test.dtbo *.test.dts
++rm -f *.test.dtb *.test.dtbo *.test.dts *.test.dtb.gz *.test.dtbo.gz \
++    *.test.dtb.xz *.test.dtbo.xz *.test.dtb.lzma *.test.dtbo.lzma \
++    *.test.dtb.lz4 *.test.dtbo.lz4
+ rm -rf *.test.dir
+ 
+ for set in $TESTSETS; do
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
