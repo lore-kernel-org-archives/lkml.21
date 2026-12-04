@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364164;
-	b=vo55nQZ0/32BNmDSzX3wEjDTCQBw69TqesrBDw1NQHRRvHPOYgp3wZI4InUxD3mP7m/v
-	 7g1w2udT5556OxBzKPkUrrkhetYKwpxPOl5BAiuIFHNWe/D+FhSGN5S4f6CAAr5I75nEg
-	 KKTN1KRszqFg8IgzqDGh5BThd2/cEXWgSxwWn6WCdiUnmajBTPrshBn5UCThbAIR87y4U
-	 pVrqQBnX7fyCqO/HVETSS5D+j+/kDtyj24QIV9mSXU7Xbp78hoqot8fB7oo7I99875tqK
-	 ko8CSOfL4rKPS8DiMtO3lc+tT/G9NOr/oAL3Y8SyTwUo4tTu8Kvwvb06SDf+8bZ1rFQ==
+	t=1796364171;
+	b=V2ahmy84lP4/tAHlGaHToh5rjmqrvHDATQWnZCIymfVMu6bqbHresxwA5C07EO5/wTIG
+	 RRIMWDgBEbbqr3Umz93LpuY9C5REwG7BtxxZjtfVTjAj7pAN2lwlXWLNy8OjH7qaBhuow
+	 LxGLvT+ZoHNuaC0KG5mT8jboXJtCgZJcAUTrmQdpA7kLJPXILxHAdYP2L22EKapB5spY0
+	 Gs0gHG6pJkI3ryv7p92KEtg30v702h1/vpHaN5jqgafav1lUCUDQ/a5oplTZa4Unzfwi9
+	 hmbeS6Otcm6dsfU/iQ/6c2H/umjrDqP9v2uX5z/nYKmEyqy5lUc93LAuGQZ5seyerXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364171;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=sp+QtlPQ5KvPoGDEP8tES3eC0oWKRI1k3mfa9XRlqTw=;
-	b=GHLRDOXrVqiMEjb18jhZl7zVJZudjd9oAYZUCC3Q5tZ46h5sS38bwG2V6gEWyLmzGA31
-	 Gr3joJ6NM/k6YzFx6me6kalRihhbwmEy7TQFYqnphCAzYk+Afq57MlUTpOEg25CAIOlzM
-	 eKX7B/o7OMUdsGWeQxKKgidCmZ61sHDtz/Qj8nSjMy8I/l2ZVS/hfgQB1iZm+eK8oLcK2
-	 oaplyWLeKN3PVAuZv/IeyBZCgW1gfc/yPjLKXYQ4DFHWYe8xsr8p/Z1CcsYNWz8MaCC/5
-	 yh0fu8iiUMquWswi0xSuB7vYXlQ12gVedPbKOZysfO+Go611/7KrQOpW/cQngCMbGgw==
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=HSTkpch0JhiEXC4WcLEXBa3WsIzw4H5UVfFpQhplGDU=;
+	b=JSJFaIXbuSr8pAnYswwRVcuV+/iAnzq1r8tLD2gfFe+DK+Sh2T55ZvlcTA5z/dTlv833
+	 O7u6MyO/5ps/lajyl5ILrwr/KLWFajr646RHHV+2hdJYJL7cKxNevtBoVolIuqXFuiLrb
+	 bDwM6DwRB9lIXE0NXfMdhtWG+HixJNcC9ZhM10kyalKCUKTx+eH7G4gpwIeJGiGL5H784
+	 33r/6LosqkpFO0M5T/BrHV/6qP/RFtOJ8ruuWT1/Yjo+DJHJ9bi+jSur/3kRu1aWhRxo4
+	 gfQD+Rv3wTKqiPZL9ekthwasIc7gr8HW1ejo30myN9DcRkUdI8KiWX8/IuJK9aAeOUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=linux.spacemit.com;
 	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Bx9YCkkr;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Fa2qviH0;
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F022606A32F;
-	Fri,  4 Dec 2026 06:02:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F022606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D414606A32D;
+	Fri,  4 Dec 2026 06:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D414606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Bx9YCkkr
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Fa2qviH0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796364104;
-	bh=sp+QtlPQ5KvPoGDEP8tES3eC0oWKRI1k3mfa9XRlqTw=;
-	h=From:Subject:Date:Message-Id:MIME-Version:To;
-	b=Bx9YCkkrJ13EUY8ei4JovUVKUWYwZ/FaL2rHNtANrZtqOQrqFWYat8k6c7nJiWTvu
-	 k2cUCFVhJdyMZj3MxVM8j1qqbgxi2jgdmrsAwXok3DPbsm1UF48Sg7zDQ8k0lY8bCO
-	 TEDpz7Xhw3LH9LwyzsVKRZAUZyvbelAvi1eW5Kvw=
-X-QQ-mid: zesmtpgz5t1796364097t98b43d28
-X-QQ-Originating-IP: xWb/fAQ7k72+MBHNipP1nTTfIzaeLcadzZUMsUJKrEI=
-Received: from = ( [120.237.158.181])
+	s=mxsw2412; t=1796364113;
+	bh=HSTkpch0JhiEXC4WcLEXBa3WsIzw4H5UVfFpQhplGDU=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=Fa2qviH0stLABasx3adS8Vb1iuWFl4fJJvA4lRMpVH+HMVHMSs+fizKUL86j2JF5q
+	 JFGYUnvtPGfV+OyL7gLJEXEAgzpb0fkmPtwtlHVjykjqBEB9de6+t4E4muu8koO8tT
+	 w3IIOT3R14zmmtEO9XOgAz3LN1ayrz3ZsAtBgxjg=
+X-QQ-mid: zesmtpgz7t1796364106t4c31c89a
+X-QQ-Originating-IP: iE3+h97gFOmq3o/mU5k+ekA2crpOso5m/OOuM9UypuU=
+Received: from = ( [183.48.244.222])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 04 Dec 2026 14:01:33 +0800 (CST)
+	id ; Fri, 04 Dec 2026 14:01:43 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 11728135844146701181
+X-BIZMAIL-ID: 8624375084747024401
 EX-QQ-RecipientCnt: 19
 From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: [PATCH v5 0/5] Add SpacemiT K1/K3 SoC timer support
-Date: Fri, 04 Dec 2026 06:01:30 +0000
-Message-Id: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
+Date: Fri, 04 Dec 2026 06:01:32 +0000
+Subject: [PATCH v5 2/5] clocksource/drivers/spacemit: Add K1 timer support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,13 +64,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNTW7CMBQE4KsgrzGyn3/TVe9RdeHYL2BEEmSHC
- IRydxxQVRZmOdLMN3eSMUXM5GtzJwnnmOM4lKC2G+IPbtgjjaFkAgw0Z7yh+ew89nGiefR0ij0
- m6l3oBLM2gNWkDM8Ju3h9oj+/r5wv7RH9tEpr4xDzNKbb83Xma+91wJmoHcycMiq0AZDAQ6vx+
- xSHy3X3V935sSfr0wxvFjdVC4rVgJaBoTNGqY+WeLNAVS1RLNSiYZ1wKJ3+aMl/CxivWrJYRtg
- 2KMc7i75qLcvyAFji6zWzAQAA
-X-Change-ID: 20261019-spacemit-soc-timer-cadf3088d286
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-spacemit-soc-timer-v5-2-c863b6ffc645@linux.spacemit.com>
+References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
+In-Reply-To: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
 To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, 
  Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -82,112 +78,425 @@ To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
  Alexandre Ghiti <alex@ghiti.fr>
 Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>, 
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3120;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12237;
  i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
- bh=0/Vm09bzo+n4cbXF+/sJDz58gEqB77mfc/BSLO6jWc0=;
- b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4TYM7IelmXd9uRG2RqK9W+3XuoKcnwq+Z05faFvL8
- eTSvNb/HaUsDGJcDLJiiizdD3i2FfhE2RYIFPrCzGFlAhvCxSkAE/m3juEPr42E+/sg9cr18kcl
- vtlNFzkrfWjOJdXdF7It+Z02H186keF/ZvbuX3Vh9TLvVze8v7b8elNKxY2eygcNVcbCjx5JCC7
- kBgA=
+ bh=qEpYFNEd6VOqnzGZ90T7Pegn92ZzJqkgxZ5ldvKxGjE=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4bZaSRsfvL2ZEDlHepfy3qdfOf/9CYnw+s8h4vj1k
+ K9oE3drRykLgxgXg6yYIkv3A55tBT5RtgUChb4wc1iZQIYwcHEKwEQkYhj++2m0nEhZrFt1SPN/
+ TWHsxP2eJb6Zl2dI71qfuON/2bfDFxkZ7jlzarVOX3mAZb7uf9s7TTMnRR8NnRyqdnV/nof9E/Z
+ lXAA=
 X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
  fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: Oe8h3eEiaLAOBo+Ad/eEa9BH0gzF2DbsMk8osZDsy5HAc7gvD6hn0rDJ
-	jxH3puenjqnrsaKtL54bsbZnoZs+I5t13edt5aOtP+P+nFfP9Xp/S09+qb2GY/mJhcsZlaq
-	KI2Bf8Iko9GFIt4BDcEFxIfnealdrFEXUS1LnTuinpkeZGM1P6/mKChlHbJ8Y3qaYinu0UC
-	Aj0cMgXHsnSzErcCy03NOlIvmVf8fBICXCFJur+OAbvdm033JEOpjcM3R9Ff7ZSAST/NQeT
-	cuKKWnweKRpdiaSFSnANH1LaEPXfKU/KKyOag/S3aS/U80yGNGw6LGEfUqAjTa0Nbsr0X7q
-	UjRzhTkRA+ba9vIkcD4ByslZeAa1dzCJBI0rxYjehYqi828hHGl9iL/ANqha/aQiwrHmgPI
-	QX8kLgSaiaOCjw1KlRl+44rTe+EGtpsg2t5Ji6VU0E2/TMjG4yv9lShrEMu6Ad/qbVWHInr
-	rFk9jPRk/KwQaa0CT7crtlEgJutmyr4A3raydZUVSQi6KKsdKvDY4Y3CivisvEVqKGjwLef
-	N65Vho/Jj7kgWLn67n5W0PY7SNwZRBBPvpAQZwTt9J6BLep/EPCHvQUhI7I7kT/eDNUs4q/
-	iKEIt6X3MKUXDPmPaUSXcIgJ/PTyN5p9mGjRQyI5hIh4MTOJ2mfgeC/0Y43IFplXaj4dVPq
-	T8BcpQRXlqqCS0z7pEQVrx/jhDAKmdBmU0umLXB4zhATksK5mA/0wRr2C+FZdJBPrL449gW
-	9MlXCjuEGS/bRmdyzrCrgb/NFuQHxZr3RtaxhKQoTt1BD8aimts56p60M1zijQFNXFcZeVj
-	fzNkRKsoY73QG4mc4CE3FR4AY3TFLiAvkQiEM/sdgaHuo7wQcX+ZMCFwgVfglWHjHJrOY+M
-	9ctwcEqkYERCsnVkWlrX14rvIspmMBpra+1FCti0YEMYdsrmmxineptd0BTu5t+LqQxO6Cj
-	LnXqqXxx/SEsblm0S+dytJLOh8PbJCb8ESM0dfRZ/obI3Aupt7wiIWzISDeEyrC/IB+/MoV
-	urhvdAYcmm9nDDk3krc49H9YyD0wl18rXRlqHG1A+GIKoQhJ2xeNpyFJWC9+2/KZEPFh6q/
-	bfCPGRHVa4Tl6iu/7l5b8xy0L+YEvyTfjqPfNV7dIX3tKjv+BvSl/4=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-XMAILINFO: OAj1qrjhA85Amr1vDAtM/YgwcRZSwOPyPl5IaRtf9LyCEBEA9qEj3L3W
+	TeE6qS4HMTCLwqhXwVoFvRgxF9nqM8Dpd5Eyo43W+RX258n5VZBXCVdo6XmiU04Rj1IYun1
+	8y9IaKiSyBYEcOAsB/Yn8PabsxL0ntvtjCg6FzeWCddUU3gCt1sANUs1LU2hrGm5L40IBRr
+	1sWiaAGpF0e62BDA6ZAQ8M2CGeHQllDDHTg7aMKizUVvyDPxEo7KXSjjtzkl6LKsiEcLz8r
+	3ySggqK9vfmJuRKRrHndFvogKoIeO349+LmS8WilNMabRtTkJrAxcbjywBDE5+23KfpKYuu
+	23ID+euDgwYttSM+OqeTs7VSi5AoSRP2Xbdmi2xtiiDf0NH5NfU+adWXPcR64s21zTe3gdb
+	NfL4pF4Yb2iPhfAOgHqFWfwaXEj4JjQMMvcu5MitnbXIk7hKK/bYWlgzqdBPAyNSGbzr0HT
+	77n7f0vLqYfg+QcUB3Ppn3vLgwcMJd5SSlVUFY5VG75L77zuNyJWpqrqhluZUOXxBSYPsBZ
+	dsnAJ9SFE6gv5RgeAMalalqALAkMxj73HGnlaoRNUlsv3fKYXRYD5Jnksu/pe8NQWAxubh2
+	hb0B/OkCPxEs+hGIsl7fCJ0dAjrg0FAvqLkM09nIiK7gsYXPC274u/ymdvTxdleJ0NOLbum
+	bhwtoKqYnun5i1+7dLrCKGboZFt5Pcsfqg+qn28+cUS7zaqc048+rWecSPZbv2PjshDjkYm
+	srDtA609EcqMv+QV4aNbTHpUd87pYSYnHzS2Hu3qjCsgmKtRwbJciiACigmEgg8pk6Kh21z
+	SI7VpYcnNRp0+CMRE/BezIoJ9R4JPE/uPrXAN82LhCym4tIWSv39JK/YzLQYVkeQXprdSNg
+	YLZjO7WiMHL2Pobm9naqA2ZZV6qG6rd02JeUD2kBUy+HaNg+B3MBytaJ4ygRhlItvVUt2F5
+	pHi4KpOjJRoFH3aydWpsTXN1E8PynjcYWpZgkbH7YwGedJFJcyzfFRSwq1eYduIYcBwqMg1
+	olhvHSZV8r3UQ3Mn+r3BHrZ2pRyT6dRirZ0HK4imq6qfsTzL/3iTUxxKfRMUTJO9kRPN0bg
+	1BPOZ4pnW7xi96ehJTrUGE=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 X-QQ-RECHKSPAM: 0
 
-The SpacemiT K1 and K3 SoCs have APB timers that run independently of
-the CPU cores. Each timer block has three 32-bit up counters, and each
-counter has three match comparators and its own interrupt. A counter
-can be clocked from the functional clock or from the 32.768 kHz clock,
-and can run in free-running or periodic mode.
+SpacemiT K1 and K3 have APB timers that can provide a shared clockevent
+alongside the per-CPU RISC-V timer. Use counter 0 and its first match
+comparator as a oneshot device available to the tick broadcast framework.
 
-This series uses counter 0 as a oneshot clockevent. It is registered
-for tick broadcast, so it can wake up CPUs whose local RISC-V timer
-stops in idle.
+Counter enable changes cross clock domains. Wait for the synchronized
+counter value to stop changing before reprogramming the match register,
+and check interrupt acknowledgment through the status register rather
+than reading the write-only clear register. Bound all synchronization
+waits and propagate programming failures to the clockevent core.
 
-K3 uses the same register interface as K1 and falls back to the K1
-compatible. Both SoCs run the timer from a 1 MHz functional clock.
+Obtain the counter rate from the functional clock and protect it against
+rate changes. Keep the clocks enabled for the clockevent lifetime and
+restore counter configuration through the tick resume callback without
+sleeping clock operations. Use a platform driver so clock and reset
+providers can probe before the timer is registered.
 
+Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
+Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+Tested-by: Anand Moon <linux.amoon@gmail.com>
+Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 ---
-Changes in v5:
-- Drop the Tested-by tags from the binding and MAINTAINERS patches
-  (Krzysztof), and from the K3 DTS patch, which was only tested on K1
-- Link to v4: https://patch.msgid.link/20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com
+ drivers/clocksource/Kconfig          |  11 ++
+ drivers/clocksource/Makefile         |   1 +
+ drivers/clocksource/timer-spacemit.c | 317 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 329 insertions(+)
 
-Changes in v4:
-- List clocks and clock-names before interrupts in the binding and
-  DT nodes (Sashiko)
-- Collect tags
-- Link to v3: https://patch.msgid.link/20261125-spacemit-soc-timer-v3-0-e6390f3ae4a6@linux.spacemit.com
+diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
+index da83483296d5..e14bb40f9a31 100644
+--- a/drivers/clocksource/Kconfig
++++ b/drivers/clocksource/Kconfig
+@@ -163,6 +163,17 @@ config RZN1_TIMER
+ 	    - 2 32-bit timers
+ 	  Two timers blocks are available in RZ/N1 SoCs.
+ 
++config SPACEMIT_TIMER
++	bool "SpacemiT K1/K3 timer"
++	depends on ARCH_SPACEMIT || COMPILE_TEST
++	depends on OF && COMMON_CLK && HAS_IOMEM
++	default y if ARCH_SPACEMIT
++	help
++	  Enable the SoC timer clockevent device on SpacemiT K1 and K3.
++	  It provides a shared oneshot timer for tick broadcast, alongside
++	  the per-CPU RISC-V timer. The RISC-V clocksource continues to
++	  provide timekeeping.
++
+ config SUN4I_TIMER
+ 	bool "Sun4i timer driver" if COMPILE_TEST
+ 	depends on HAS_IOMEM
+diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
+index 464ec6690ab6..dadf9bc77dee 100644
+--- a/drivers/clocksource/Makefile
++++ b/drivers/clocksource/Makefile
+@@ -33,6 +33,7 @@ obj-$(CONFIG_BCM2835_TIMER)	+= bcm2835_timer.o
+ obj-$(CONFIG_CLPS711X_TIMER)	+= clps711x-timer.o
+ obj-$(CONFIG_MXS_TIMER)		+= mxs_timer.o
+ obj-$(CONFIG_CLKSRC_PXA)	+= timer-pxa.o
++obj-$(CONFIG_SPACEMIT_TIMER)	+= timer-spacemit.o
+ obj-$(CONFIG_SUN4I_TIMER)	+= timer-sun4i.o
+ obj-$(CONFIG_SUN5I_HSTIMER)	+= timer-sun5i.o
+ obj-$(CONFIG_MESON6_TIMER)	+= timer-meson6.o
+diff --git a/drivers/clocksource/timer-spacemit.c b/drivers/clocksource/timer-spacemit.c
+new file mode 100644
+index 000000000000..e0f24b133a21
+--- /dev/null
++++ b/drivers/clocksource/timer-spacemit.c
+@@ -0,0 +1,317 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * SpacemiT K1/K3 timer clockevent driver
++ *
++ * Copyright (C) 2026 SpacemiT
++ */
++
++#include <linux/bitops.h>
++#include <linux/clk.h>
++#include <linux/clockchips.h>
++#include <linux/delay.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/limits.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++
++/* Use counter 0 and its first match comparator. */
++#define TMR_CER			0x00
++#define TMR_CMR			0x04
++#define TMR_CCR			0x0c
++#define TMR_MATCH		0x10
++#define TMR_PRELOAD		0x40
++#define TMR_PRELOAD_CTRL		0x50
++#define TMR_IER			0x60
++#define TMR_ICR			0x70
++#define TMR_SR			0x80
++#define TMR_COUNT		0x90
++
++#define TMR_COUNTER_EN		BIT(0)
++#define TMR_FREE_RUNNING		BIT(0)
++#define TMR_CLOCK_MASK		GENMASK(1, 0)
++#define TMR_MATCH0		BIT(0)
++#define TMR_MATCH_MASK		GENMASK(2, 0)
++/* Leave room for match and enable synchronization. */
++#define TMR_MIN_DELTA		16
++/* COUNT reaches the APB domain up to three counter clocks late. */
++#define TMR_SYNC_CYCLES		3
++/* The slowest counter clock is the 32.768 kHz clock. */
++#define TMR_MIN_RATE		32768
++
++struct spacemit_timer {
++	void __iomem *base;
++	struct device *dev;
++	struct clock_event_device clkevt;
++	raw_spinlock_t lock;
++	unsigned int sync_us;
++};
++
++static struct spacemit_timer *to_spacemit_timer(struct clock_event_device *evt)
++{
++	return container_of(evt, struct spacemit_timer, clkevt);
++}
++
++static int spacemit_timer_write(struct spacemit_timer *timer, u32 reg, u32 val,
++				u32 mask)
++{
++	u32 tmp;
++
++	writel(val, timer->base + reg);
++	return readl_poll_timeout_atomic(timer->base + reg, tmp,
++					(tmp & mask) == (val & mask), 1,
++					10 * timer->sync_us);
++}
++
++static int spacemit_timer_stop(struct spacemit_timer *timer)
++{
++	u32 val, prev;
++	int ret, i;
++
++	val = readl(timer->base + TMR_CER) & ~TMR_COUNTER_EN;
++	ret = spacemit_timer_write(timer, TMR_CER, val, TMR_COUNTER_EN);
++	if (ret)
++		return ret;
++
++	/*
++	 * CER crosses into the counter clock domain. Its readback alone does
++	 * not show that counting has stopped. COUNT is synchronized back to
++	 * APB with a latency of TMR_SYNC_CYCLES. Wait for a stable count
++	 * before changing the match or preload registers.
++	 */
++	prev = readl(timer->base + TMR_COUNT);
++	for (i = 0; i < 10; i++) {
++		udelay(timer->sync_us);
++		val = readl(timer->base + TMR_COUNT);
++		if (val == prev)
++			return 0;
++		prev = val;
++	}
++
++	return -ETIMEDOUT;
++}
++
++static int spacemit_timer_clear(struct spacemit_timer *timer)
++{
++	u32 val;
++
++	/* ICR is write-only; completion is observed through SR. */
++	writel(TMR_MATCH_MASK, timer->base + TMR_ICR);
++	return readl_poll_timeout_atomic(timer->base + TMR_SR, val,
++					!(val & TMR_MATCH_MASK), 1,
++					10 * timer->sync_us);
++}
++
++static int spacemit_timer_quiesce(struct spacemit_timer *timer)
++{
++	int ret, err;
++
++	ret = spacemit_timer_write(timer, TMR_IER, 0, TMR_MATCH_MASK);
++	/* Still try to stop and acknowledge the timer after a failed write. */
++	err = spacemit_timer_stop(timer);
++	if (!ret)
++		ret = err;
++	err = spacemit_timer_clear(timer);
++
++	return ret ?: err;
++}
++
++static int spacemit_timer_shutdown(struct clock_event_device *evt)
++{
++	struct spacemit_timer *timer = to_spacemit_timer(evt);
++	unsigned long flags;
++	int ret;
++
++	raw_spin_lock_irqsave(&timer->lock, flags);
++	ret = spacemit_timer_quiesce(timer);
++	raw_spin_unlock_irqrestore(&timer->lock, flags);
++
++	return ret;
++}
++
++static int spacemit_timer_next_event(unsigned long delta,
++				     struct clock_event_device *evt)
++{
++	struct spacemit_timer *timer = to_spacemit_timer(evt);
++	unsigned long flags;
++	u32 val;
++	int ret;
++
++	raw_spin_lock_irqsave(&timer->lock, flags);
++
++	ret = spacemit_timer_quiesce(timer);
++	if (ret)
++		goto out;
++
++	ret = spacemit_timer_write(timer, TMR_MATCH, delta - 1, U32_MAX);
++	if (ret)
++		goto out;
++
++	ret = spacemit_timer_write(timer, TMR_IER, TMR_MATCH0, TMR_MATCH_MASK);
++	if (ret)
++		goto out;
++
++	/* Enabling the counter reloads the zero preload value. */
++	val = readl(timer->base + TMR_CER) | TMR_COUNTER_EN;
++	ret = spacemit_timer_write(timer, TMR_CER, val, TMR_COUNTER_EN);
++out:
++	if (ret) {
++		/* Leave a failed programming attempt with interrupts masked. */
++		writel(0, timer->base + TMR_IER);
++		val = readl(timer->base + TMR_CER) & ~TMR_COUNTER_EN;
++		writel(val, timer->base + TMR_CER);
++	}
++	raw_spin_unlock_irqrestore(&timer->lock, flags);
++
++	return ret;
++}
++
++static irqreturn_t spacemit_timer_interrupt(int irq, void *data)
++{
++	struct spacemit_timer *timer = data;
++	unsigned long flags;
++	int ret;
++
++	raw_spin_lock_irqsave(&timer->lock, flags);
++	if (!(readl(timer->base + TMR_SR) & TMR_MATCH0)) {
++		raw_spin_unlock_irqrestore(&timer->lock, flags);
++		return IRQ_NONE;
++	}
++
++	ret = spacemit_timer_quiesce(timer);
++	raw_spin_unlock_irqrestore(&timer->lock, flags);
++	if (ret)
++		dev_err_ratelimited(timer->dev, "Failed to acknowledge timer: %d\n", ret);
++
++	timer->clkevt.event_handler(&timer->clkevt);
++	return IRQ_HANDLED;
++}
++
++static int spacemit_timer_resume(struct clock_event_device *evt)
++{
++	struct spacemit_timer *timer = to_spacemit_timer(evt);
++	unsigned long flags;
++	u32 val;
++	int ret;
++
++	raw_spin_lock_irqsave(&timer->lock, flags);
++	ret = spacemit_timer_quiesce(timer);
++	if (ret)
++		goto out;
++
++	/* Select the functional clock and disable automatic match reload. */
++	val = readl(timer->base + TMR_CCR) & ~TMR_CLOCK_MASK;
++	ret = spacemit_timer_write(timer, TMR_CCR, val, TMR_CLOCK_MASK);
++	if (ret)
++		goto out;
++
++	val = readl(timer->base + TMR_CMR) | TMR_FREE_RUNNING;
++	ret = spacemit_timer_write(timer, TMR_CMR, val, TMR_FREE_RUNNING);
++	if (ret)
++		goto out;
++
++	ret = spacemit_timer_write(timer, TMR_PRELOAD_CTRL, 0, GENMASK(2, 0));
++	if (ret)
++		goto out;
++
++	ret = spacemit_timer_write(timer, TMR_PRELOAD, 0, U32_MAX);
++out:
++	raw_spin_unlock_irqrestore(&timer->lock, flags);
++	return ret;
++}
++
++static int spacemit_timer_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct reset_control *reset;
++	struct spacemit_timer *timer;
++	struct clk *func, *bus;
++	unsigned long rate;
++	int irq, ret;
++
++	timer = devm_kzalloc(dev, sizeof(*timer), GFP_KERNEL);
++	if (!timer)
++		return -ENOMEM;
++
++	timer->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(timer->base))
++		return PTR_ERR(timer->base);
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return irq;
++
++	/* Keep both clocks enabled for the lifetime of the clockevent. */
++	bus = devm_clk_get_enabled(dev, "bus");
++	if (IS_ERR(bus))
++		return dev_err_probe(dev, PTR_ERR(bus), "Failed to enable bus clock\n");
++
++	func = devm_clk_get_enabled(dev, "func");
++	if (IS_ERR(func))
++		return dev_err_probe(dev, PTR_ERR(func), "Failed to enable functional clock\n");
++
++	ret = devm_clk_rate_exclusive_get(dev, func);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to protect timer rate\n");
++
++	/* The clockevent core takes the rate as a u32. */
++	rate = clk_get_rate(func);
++	if (rate < TMR_MIN_RATE || rate > U32_MAX)
++		return dev_err_probe(dev, -EINVAL, "Invalid timer rate: %lu\n", rate);
++
++	reset = devm_reset_control_get_exclusive(dev, NULL);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "Failed to get reset\n");
++
++	ret = reset_control_assert(reset);
++	if (ret)
++		return ret;
++	ret = reset_control_deassert(reset);
++	if (ret)
++		return ret;
++
++	timer->dev = dev;
++	timer->sync_us = DIV_ROUND_UP(TMR_SYNC_CYCLES * USEC_PER_SEC, rate);
++	raw_spin_lock_init(&timer->lock);
++	timer->clkevt.name = dev_name(dev);
++	timer->clkevt.rating = 200;
++	timer->clkevt.features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
++	timer->clkevt.cpumask = cpu_possible_mask;
++	timer->clkevt.irq = irq;
++	timer->clkevt.set_next_event = spacemit_timer_next_event;
++	timer->clkevt.set_state_shutdown = spacemit_timer_shutdown;
++	timer->clkevt.set_state_oneshot = spacemit_timer_shutdown;
++	timer->clkevt.tick_resume = spacemit_timer_resume;
++
++	ret = spacemit_timer_resume(&timer->clkevt);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to initialize timer\n");
++
++	ret = devm_request_irq(dev, irq, spacemit_timer_interrupt, IRQF_TIMER,
++			       dev_name(dev), timer);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to request timer interrupt\n");
++
++	clockevents_config_and_register(&timer->clkevt, rate, TMR_MIN_DELTA,
++					U32_MAX - 1);
++	return 0;
++}
++
++static const struct of_device_id spacemit_timer_match[] = {
++	{ .compatible = "spacemit,k1-timer" },
++	{ }
++};
++
++static struct platform_driver spacemit_timer_driver = {
++	.probe = spacemit_timer_probe,
++	.driver = {
++		.name = "spacemit-timer",
++		.of_match_table = spacemit_timer_match,
++		.suppress_bind_attrs = true,
++	},
++};
++builtin_platform_driver(spacemit_timer_driver);
 
-Changes in v3:
-- Drop the unnecessary RESET_CONTROLLER dependency (Philipp)
-- Link to v2: https://patch.msgid.link/20261117-spacemit-soc-timer-v2-0-9264d0ea7755@linux.spacemit.com
-
-Changes in v2:
-- Use named constants with comments for the counter sync latency and
-  the minimum clock rate (Iker)
-- Link to v1: https://patch.msgid.link/20261103-spacemit-soc-timer-v1-0-36722421db6e@linux.spacemit.com
-
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Yixun Lan <dlan@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Paul Walmsley <pjw@kernel.org>
-To: Palmer Dabbelt <palmer@dabbelt.com>
-To: Albert Ou <aou@eecs.berkeley.edu>
-To: Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-riscv@lists.infradead.org
-Cc: spacemit@lists.linux.dev
-
----
-Troy Mitchell (5):
-      dt-bindings: timer: Add SpacemiT K1 timer
-      clocksource/drivers/spacemit: Add K1 timer support
-      riscv: dts: spacemit: Add the K1 APB timer
-      riscv: dts: spacemit: Add the K3 APB timer
-      MAINTAINERS: Add entry for SpacemiT timer
-
- .../bindings/timer/spacemit,k1-timer.yaml          |  71 +++++
- MAINTAINERS                                        |   6 +
- arch/riscv/boot/dts/spacemit/k1.dtsi               |  12 +
- arch/riscv/boot/dts/spacemit/k3.dtsi               |  12 +
- drivers/clocksource/Kconfig                        |  11 +
- drivers/clocksource/Makefile                       |   1 +
- drivers/clocksource/timer-spacemit.c               | 317 +++++++++++++++++++++
- 7 files changed, 430 insertions(+)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261019-spacemit-soc-timer-cadf3088d286
-
-Best regards,
---  
-Troy Mitchell <troy.mitchell@linux.spacemit.com>
+-- 
+2.56.0
 
