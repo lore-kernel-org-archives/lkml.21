@@ -1,62 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411222;
-	b=UKog7Rz8UDn6Uw1bSsw+VlwVOZyt/x5cVelUm/s+SxDR7qQAma9ndNrBXfmogzHwBZfS
-	 4TzDNmFPzLgZqIEorDbalxbcJKyCGHPxCX0pZJlCC66zRIQey6YPQphsIuiwEU7xk0RIN
-	 FcgjaScXx4wkHT6BBXjq+Y97WRUuiEf5jf45MuVn9N9/73Hpd9+uBjOH50gNWzeHUNEEC
-	 LAfzrxa1e0zkD1JYoqZ6e4kPEmI7C7YfS5W0HB0xKKSk1/c/4GRCFkGp4yJHT5MCz9XQf
-	 xew2M17XlsFCK9I/QTeYitCGKsIHM+mCxOS4WLbj6FOpq7uWtSzw6Bds4O8uZqdNWuA==
+	t=1796411225;
+	b=2MhWe11fLLJTkJzIUXyCRpDBpIu/3SCn1G/Wq+x15eUfHrl/oF/hTCMAUiF4NqzEidjo
+	 Wg3KhzagNVe+3EkUzdTWH23AFBkpT6bUPqzS1G2M5QAjzCcH041aOZT/hph3x3CqKPEDJ
+	 fLD7KCDURmfITEhfZWkjTmz6pK6rv33bf5kMQR1oV2w2nojkpZB1fFuie58b++YVPHCvr
+	 Tpnwvb7Sm2RlQD7V0UFYs9Ai85Y6F6edEEYVp8FRxsLZrf/n370sBkq2U/cg5Z2rCndiR
+	 hvDbMY8SxuXSgHOY8wuj41RFb8sgYZESX1F/N4RzTivUq2P9qOR1WtWL5o1l+xKSVug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411222;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=;
-	b=KeGWfIf8E44dMPMjn+a57MWMd+EDu+lvnSpz3no0pmGK/QnaeQSgJnclM5sOoaL3sm35
-	 tWMObkTEAqp2npSU28TSimW42+X+fNqDdG0bLlum5QnfI1st1IImJfAiXd6+AU976KelB
-	 SUhKSJCznXZYVeJNrQtwR5+CCJpDelwfpK3Qo9EySzN6tWX4ZSVq2A1EdMgX4vkndK5Mx
-	 dRWSbtgEszV3ihaKVfCNhlTwlpwg7lMaLdP814G2iUm+Vj5xJmMIrDCLJeroO0RFl+7c/
-	 L92uxPvsPwhV85zhCrk2HPCRSAjkgi9JIOucpttlvLoxJTuuc+oLqiABqBNLeqkZPtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411225;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=vqNZit8+VCmhDdopUAReNVG7xrPUHiyrztyG+LTzhfk=;
+	b=yEq/tdGZ2GV0JwbOVjI9gYpi2w02v2x2HnWKwygZuoxEOBIMhUuV0y6+Wigq234FBkUi
+	 PbXhiz/CtnTiCLqXg8egtNtprZzUinl9GWJavFkr3IMahD7CE8OPijWe8zW6iNynOX5zy
+	 BrEpbYD66P0R0+1w9f0Mq2mSHnL/WO1jSkHGF96qUkY+aWjtweFQNa3400xKHx1zYletj
+	 B43hr7RmkkWs29nJ7z7Wd7oWoHzHsXvo/VLoY6knII+KJtFJoO9CQGcIsHlQCmPh2h2tS
+	 C7wukHttaGOSbXtJGslrVNOrYU3fW0WwJd9TPUaXTPnInbDiHw6n6Y1+BeScekeURmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlDRkNA2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E2E606A32D;
-	Fri,  4 Dec 2026 19:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E2E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7353F606A68D;
+	Fri,  4 Dec 2026 19:07:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZYcL-004wOn-LI; Fri, 04 Dec 2026 20:06:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=; b=M7NFtcnX5zRechfJrQg6ORNk9q
-	A7ktlJTXR6pjzXyw/Qfebq0YceaiAzDpGD4DJ/BiL10Ls/GaKlyZ3lz/w66mfLhTjMsA9/Nf528Ye
-	cEZzFwRTdrLyTeTQSSZtdHmRHW6K9Kn7KoPIV13C+YvC/qO+pw1M+OkAal+ZqAVhKeLDTwKR7bwxH
-	CO2dgspRw9p+va692MAWWb+LOd9JwV8Ne9vbEpnBABsxvXel3kIoAIz7s1xaYMp/Vlx4TlprTQo2y
-	wu+lM+l8f5bH1pt+8rcIAKr91/7o+lAk6LwhzHAq14x8Tx+gwld8Y0tIy7a0exwXHYWZ0TKD3zrTh
-	Yf5YIeqQ==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZYcA-0008FK-Kc; Fri, 04 Dec 2026 20:06:38 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xZYc9-0044Vm-TQ;
-	Fri, 04 Dec 2026 20:06:38 +0100
-Message-ID: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
-Date: Fri, 4 Dec 2026 20:06:36 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlDRkNA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47421F00936;
+	Fri,  4 Dec 2026 19:07:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796411225;
+	bh=vqNZit8+VCmhDdopUAReNVG7xrPUHiyrztyG+LTzhfk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KlDRkNA2Hp4lkwiGvyohh0XNb4WQuy5ne+4p9dwj4zaiiONqZaLmjMT408j4cQer6
+	 auK+dMiR/gZVHVIjPJzcfNgiZUtYYSXYVnulpu9YB1zVLT7sJzu//hxgyYJY/wCOrM
+	 jmA9xnG94fES0bRoFU+BY6hDvohM2yYTMIgTkh78wPZCwaJenxu+fdho/FfjoK41zM
+	 0g9J/I00cOdqDWl6c+41FnO9GiDKIsFDCI5nnk2OJXPGjHtFEuLmYsJMAjo9j8YSdS
+	 ovMF+K8qx3HAs0yYrGUMFQf/5Y8lMVzTj7Y0EiTXGq1Uaa9mMDXPdgpcRGOMdkPPhX
+	 w+Q27ZLcDmdyA==
+Date: Fri, 4 Dec 2026 19:07:01 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Shuai Liu <847807867@qq.com>
+Cc: linux-spi@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	ojeda@kernel.org, dakr@kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 0/3] rust: spi: add SPI driver abstractions
+Message-ID: <50ec630e-68c1-401d-b0a7-565c0c313ffc@sirena.org.uk>
+References: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,66 +57,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="I8T0UrFnSzYJnR0x"
+Content-Disposition: inline
+In-Reply-To: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com>
+X-Cookie: Function reject.
 
-On 12/1/26 02:06, Bobby Eshleman wrote:
 
->  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
->  {
-> -	return vsock_net_mode_global(vsk);
-> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
->  }
+--I8T0UrFnSzYJnR0x
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->  	struct virtio_vsock *vsock;
->  	bool seqpacket_allow;
->  
-> -	if (!vsock_net_mode_global(vsk))
-> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
->  		return false;
+On Sat, Nov 14, 2026 at 09:05:04AM +0800, Shuai Liu wrote:
+> Add the Rust abstractions for the SPI driver subsystem, allowing SPI
+> drivers to be written in Rust.
 
-I was comparing this with other transports and noticed
+Are there any thoughts on this from the Rust side?
 
-static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
-					u32 port)
-{
-	return true;
-}
+--I8T0UrFnSzYJnR0x
+Content-Type: application/pgp-signature; name="signature.asc"
 
-static bool
-vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-{
-	return vsock_net_mode_global(vsk);
-}
+-----BEGIN PGP SIGNATURE-----
 
-If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
-seqpacket is not. Just checking, was this the intention?
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsTD1QACgkQJNaLcl1U
+h9CCFQf+N4QiJ4Sp0mwUUQsunK3BLb0eXBA0wz2bgP2B3FAEtriumt9zcfwZYR9F
+u2m+/i+DaBhMiStOVbCXPArn5KZZvHqDECq1KFwma1fofG8ImMH51UE7Qti2mk15
+ZfyP+sLYmCaFZ9dJHyuTdlshzREVS5F9AmbiFIDX0lC1V1ckiptyBwqC4cped/VM
+R0b/abunzY8Wt9dV5bvLEK1Z9rU7o8pZivMEOQQB+8hXA35CwIyz8unYs7arfWHI
+rWQh1oMwVSxL6/4Ka8uiQCmbX3JCxJdtOqS0YouBsSluyyJr20NL8RFZMhHsFmIE
+65FPephbp/zJGPW7NIKrsHV10H5R5w==
+=QtBn
+-----END PGP SIGNATURE-----
 
-thanks,
-Michal
+--I8T0UrFnSzYJnR0x--
