@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351866;
-	b=AICBfDJY1oT6OJulWFa85Y5S3XReZ0JlcLxtDwXStBsh+rFowD0EapPNDjx34Unpwz9O
-	 CaVNvl03ev8C4artStwHN/Zdt5JNVQ0WDMt6rVoLpNy70kcdO+6l+BSsYWBYu6pI8IsFt
-	 qS3NbiQQHAoN23F3Iui981J5BaE0/smYKczpN6eZu7x+zVLbcZHOi+55q5XB/tCuxhi12
-	 8aesmoVBqqc4ZTySMlWdq2ONMok7b3azy0PvQGXZZaUa9dGBSD0S/tIsi0kN9+9QilFHL
-	 EKqoB6zmcgMpsdKdjOVCAtjb6PYFJxbnElJG0kEeh1AKrb6yfmQ1gfpzrX42cqimy/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351866;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zdJc8HxwCE840QhRPSqpM1rXMRWSeJpeVCKgEt1za7M=;
-	b=SpCyQe8ij+0T4ZMm4lmMLesIqGSF5amhRy0tTILjydfhWOPTiz3gr+k/bgCCWoxtvOcJ
-	 vBu5Tls97edH0URBKxR9UA8AdZx7RQC6rzfYartJaazHOPWYBf7E2kxXPKGxeVcBusCpA
-	 eEICngT6WFhglrZm7Ax3LxAoJajeq9+RQZFbl5ZJ77e3jc33H/+ZgYfOFQD2qBKuEYssG
-	 90YW6YIjWqGb29ELZ+hDPMBGP7LITCInvhuNxq7+51UC+GBWCqX/n9d3IOI0Cwcmfno4g
-	 rGN6j3eEET6aa3vg8KYZYoIrDM/Zy58/1OpJ69vjTrfIJlpHCvrDv8eCwLLjZ5q88WA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6UmOgDG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796352002;
+	b=CKNh5t1tltyu6rIg3F9QbugHTW8KDRGnztARpODycEJawW9VtZhDSdcNK1c+Fj7pQf4Q
+	 9HkGQA3xb1CUQUytFYOkl6u1N0qjW2y71JkyKCrZHgR72j+XcQm1IqM9L/XbJ8q9v9xyn
+	 JxRsiJIsQmxJxktHus7J2Y49xyYnbSRoN98ZrMcIteE97VrzmWVygQryblLtwDJ8tPv+5
+	 K5kGTr63gXU0mV40Zndm8F4SqlkGisWVRuhhKASXxI3CvsGlMz7ys1NkIMAPHehE9s4Za
+	 jOMzpA7Jge6Yazpu3yNoTiz9GVhrbOqhI7NEZNHII3DbGJdmgd9Sp9aquP0RiivXK+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=4IlDLZKe5j9UKDkR07gkGmm6sZfC9+t2RPjZOcSy1cQ=;
+	b=YYeieiF1qw0nfNiQQtXRdsQHx6LsO3HfQX4qcwTgKxRxpW8kqo7DiopiivkeTj9jWDum
+	 tRP4rMRxJU7P2jO0cA3xC52iJq4czY9W/4Uh7/oSretqW/OcO77hOG9cVXmNJ5XarqFgz
+	 d0SynMI1YkqADD3p3D4rVecfYEUsNKee6FtD52/KJZb9hCw+rmL0EedQyXpRd7poWH9wf
+	 hk6hwloO/48V7t8CFjcnExsUyG/H/3g4LGa7VJheMvrpN7qja0TVyueMvIdAk2MQuUfrX
+	 zm7KX2XPLL13h5JbGUyv3B70GqlAKk1/6htQpGnEOoeqtddIskigf7agBjDOAksbt4g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ffsYIzZe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62044606A686
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DF2606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:40:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DF2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6UmOgDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B591F00937
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:37:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351866;
-	bh=zdJc8HxwCE840QhRPSqpM1rXMRWSeJpeVCKgEt1za7M=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=G6UmOgDGOTgmvq1/LaUMddLSCtlDnoHjar/P1mIe7+66mRg/uAFV7FlyMMh3HIBbv
-	 yps85YCdZiRzmlYj8a1DKnHayGeU+pnlzx79IdJvNzSo7Xk1Jm8Rqxidh8uQs1wKQa
-	 HNisdMbmzZ4s+NvtQKywcCNASBX4vBKC5l5jzGZZbmzHFw0wy0B26MhhVc2SOiewft
-	 1YL0iQvuRs4mvnsYwi2K3yX90kxDhQC89KPRJVXa6E1JTMRl6Tl2rQAA5zUY2Wr0r+
-	 cQr6L/UL9hN1K1fROLIlS/LBtY0iAGfmr848rjobwsIL9r+mu8D8mkAplltPZIIbf/
-	 77Ygku50DYN9A==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3affe51d18aso3989561fa.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:37:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGY2SAk0rHdX1T0Ubkh5mNrBBbvioXyUbzOLWQsTz6lwrMh81DSLKqrNX6Pep6OVWcFy8YIr/u9zZtEJWU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UAPctaCCmm9lg20gH6A/QESBab1PWLTNsXLH95fymifC/I81z
-	QNRs5Acoenfb6owOsGjkTPZgTWrdiYL7S8bOlNfsdc+u8WsyaD7Gwcy+X7EsS7lZJ+t6eZd1677
-	BGWXH6pnljVWj0J6Ck07MzPRMGUd2OrM=
-X-Received: by 2002:a05:6512:b90:b0:5c1:5715:bd00 with SMTP id
- 2adb3069b0e04-5c38619da6bmr111205e87.18.1796351864724; Thu, 03 Dec 2026
- 18:37:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ffsYIzZe
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-4adade2ee63so53789fac.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:40:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796352001; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iFqoWcRYeXl9buzqJvX4CwbbX5+69mykJ9dsgZot4Z0PxrJUKqht6wVCBLWmAjN1hh
+         LAxSB1GquYksGfWrHMHoH0kzwdHAQNnxH7XBz1TszyTrTDZVNSqDDlfQuu87WLgrA+jT
+         AE07IM8go4/LVUlNv5deUl8WAmoe8LhBtjQva29k6OHaEQRR+f+tULy6EOd6DD8j7Y1m
+         oUx6Q1OjbVnGsMmQ2fgOMViGeUX8IH/wt8ni+PTTDp0DOli7WSWVEPMz1C5d2syk7Qnm
+         uNpIighYpy6V6A38/b3hQnnuw8/8sIG+4NVgha4/ueYDJ5cNa4YW05sZl6T8BgFwZWQF
+         AWog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4IlDLZKe5j9UKDkR07gkGmm6sZfC9+t2RPjZOcSy1cQ=;
+        fh=0+a7H3fZkC9sfXSJUc1MicMt9I6NoOPwpzkVh3rJz/Y=;
+        b=oh7l7/vm4DDpoFL1Par4sx2SzKrlLLY27I0MkjY65G2tKE5MYVa+xF+ydk7SsBKogI
+         oN0o1ktHImdBaBKfJBOk9fgy21YmJzKVUGoTX0hHr0lQD8V9ZtoJepxGE+P7yrxYL3FZ
+         H9TfvwFn4RITpoF9R0BleheEUVj3q2Lfd1fGnLGyJmp3oz5SqLObA3dsvsCQgdyYV31p
+         OCwGxFsSNeblMoZFrwuS0I2rDsMjiiYVgWjBzlt2cgvXoBel0zzzxyEp6dbkCNDS+AEf
+         8d3vjTvBgbzjwbpS+UgtfqQ5k3NBSTVd9ujZLjk5Hs32nZSFD1v8cJO85MmNjt91gGgq
+         z5Jg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796352001; x=1796956801; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4IlDLZKe5j9UKDkR07gkGmm6sZfC9+t2RPjZOcSy1cQ=;
+        b=ffsYIzZeF2BTq1rpklLJZOWPKawANFQZYJSqZG5xlV5GSGH1A/GyEH6cFHG0ISA44D
+         20iO9GhdKC5M+kPyT4NT6ER2xP2PJgKumEyNjRoVmkiBbMJPt+ij+4pC0ZcAdh0Xmihh
+         O03lJU2qFgn72QdWh5uqEk1Jp9y09aps2BuMoz/23N+121zBc4zH8CQxW8egnmeR1VFm
+         n4UIUzQFcZuBjHoGREMIoYlk/gIVnq669H3Cl5ZbUG0eDhvlCLSwUnTGeHc7YESY3ems
+         cLr464Ue+TRCdnFN495Slpy9Et2OqN/JQw1H6ho3wqMC7ymqbuZFDx3gN/BgshHy1Y1g
+         0KaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796352001; x=1796956801;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4IlDLZKe5j9UKDkR07gkGmm6sZfC9+t2RPjZOcSy1cQ=;
+        b=Z4Wx+fTpXdNObYjqRuf0RTJHlmsAoKn0NNNuYy+EnnJX5gUZ9pEE+IDzYo4zNTFbBO
+         GChy/Ihg7AV/t/PdsCpD/a/Gn8pBiRpdjRxUc6FsKUnou4dmf//Y7Vph2z/Mwj9BSfs0
+         +7Iggyn9iuPmL7r0ux3ArYlnbG+IvKDUhkpexSHGE9qk31YjU/gDG6wahqU+nADNDIRS
+         ObKn1SB8fI4h2ar0OmKx1CGyBvyfN0v0RkgMmNP2JQPhMzfXXE3dIGDE71Hz2eVxM3Kk
+         XoYkZmgUFEiQ4NLC/Eo+2T9OFMLDVvTzRmZxQrWKstTs/n215AcFMKgxyBkzer5Y5C4p
+         Xwrg==
+X-Forwarded-Encrypted: i=1; AL+hErH0MzgI5S1vqym23cLRgUjRZOtm4HuR50mK/6l9hEMWQ+FQsAefrdJn5VfSJJn5CFhCt07aMLHFmrMT4cY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SYi9KBtBrRtUc2DvromjKf/T1Xl+2x/K/3XO/jcEejwI/lwsX
+	EC6hXjsDGgFJNwF7K5AcBIWJtHPbGHcodexoUAj/W6lbcN2LtO7QqbIMh2tlyeoT3eKfmGfc7ZG
+	R1syg455/aqWINxYNKJdYX0Ad3KCGels=
+X-Gm-Gg: AZFdTZeBOAeZR9jYle+kjHwETjkc0Qt7lFmhsjcIBFhu6mIMkxUwND0QUgscmldRdr8
+	kYyTRtbS+uKCZ5TiTji0QIfkXL3WjzwkNxjpikmJGDB11XooJf7XvXBvyRRBnx1KfOzJX8PEWbV
+	rW+aGiR143EQ3WXC1My81062amxPQ86RsrSi6/d70LAP/E9nhVm/YqHtfT6IEwimDcvNhERLAxG
+	pGMPDS2hgR1/J6ahzDSKszTaNpT7Z1xW0SN8OQv8pj5YJQegedYR+Djy8k2en4KbxR4KaH8NBFg
+	lto2x/MvkmuSQUQh2uN1mYAgxvsoAguKXjSOJWzKN8LE9W1GXOTTpiGD7kTm1yionZSgYlPDVd2
+	CdFBs3DurgnzUy3JWS6+0EG+8MHsKoDop5BsEJJH3I/eefdPbVsHjLTRDut8UhHsOx49WQb7Wz2
+	v9483X13FNm6t+pOO+R5iTRWZOyd7TMduTWhmgUT16mg/hqd+q4ZeJ
+X-Received: by 2002:a05:6820:55d0:20b0:6cd:3fdc:a932 with SMTP id
+ 006d021491bc7-71bf22d1495mr357790eaf.79.1796352001457; Thu, 03 Dec 2026
+ 18:40:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,103 +104,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203031823.1474870-1-dlzhangak@isoftstone.com> <1796267904.6B10DF80.000.4jg0FX4g0sz30hc6@fangwg01>
-In-Reply-To: <1796267904.6B10DF80.000.4jg0FX4g0sz30hc6@fangwg01>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Fri, 4 Dec 2026 03:37:33 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzzGCTsxuAJ9NxKQX-8p9YFbojHVjjtyNE0KOaVoPKRTUQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oxnEMKXd_-KmMfVbL3YuwPV-KBUsI3qIkWhit57nM86md9N6VxicddWBA
-Message-ID: <CAOuZWzzGCTsxuAJ9NxKQX-8p9YFbojHVjjtyNE0KOaVoPKRTUQ@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] libceph: zero r_ops slots on request allocation
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+References: <20261117173757.15066-1-dennylin0707@gmail.com>
+In-Reply-To: <20261117173757.15066-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Thu, 3 Dec 2026 18:39:50 -0800
+X-Gm-Features: Aa3M54rTh3ym4SGNXsZxMb8WvW12Ufm0eeIIGOqZqji9h61IACSLtqTaMi8082s
+Message-ID: <CAGEkeHcjO5mr91FSQcskTD0yaVHdCiP3C1Pgh1GwhmejjwoxCA@mail.gmail.com>
+Subject: Re: [PATCH] f2fs: reject immutable and append-only files in move range
+To: jaegeuk@kernel.org, chao@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Daolong
+Hi Jaegeuk, Chao,
 
-Thanks for the patch.
+Gentle ping on this patch. Please let me know if anything needs to change.
 
-Reproduced the double free on the base tree (KASAN, init_on_alloc=3D0): an
-early ceph_osdc_new_request() failure released a slot still holding a
-stale SPARSE_READ op and freed its sparse_ext again.  With this patch the
-same test is clean.
-
-This deserves
-
-Fixes: f628d7999727 ("libceph: add sparse read support to OSD client")
-Cc: stable@vger.kernel.org
-
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-
-BRs
-Xiubo
-
-Daolong Zhang <dlzhangak@isoftstone.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=883=
-=E6=97=A5=E5=91=A8=E5=9B=9B 04:19=E5=86=99=E9=81=93=EF=BC=9A
->
-> ceph_osdc_alloc_request() allocates requests from req_mempool,
-> ceph_osd_request_cache, or kmalloc_flex() without zeroing the trailing
-> r_ops[] flexible array, relying on callers to initialize every op slot
-> via osd_req_op_init().
->
-> However, ceph_osdc_release_request() iterates over all r_num_ops slots
-> and calls osd_req_op_data_release() on each one. If a multi-op
-> ceph_osdc_new_request() fails in calc_layout() or
-> __ceph_osdc_alloc_messages() (or a caller drops the request before
-> initializing all slots), any uninitialized slot can retain stale
-> contents from slab reuse or uninitialized heap memory. In particular, a
-> slot reused from a prior sparse read can still hold
-> CEPH_OSD_OP_SPARSE_READ and its already-freed extent.sparse_ext pointer,
-> leading to a double-free.
->
-> Zero req->r_ops in ceph_osdc_alloc_request() right after setting
-> req->r_num_ops so every op slot starts with opcode 0 and is safe to
-> release on any early error path. Also clear op->extent.sparse_ext after
-> freeing it in osd_req_op_data_release().
->
-> Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
-> ---
->  net/ceph/osd_client.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-> index 22a793a4bdc8..b01edcb72c5a 100644
-> --- a/net/ceph/osd_client.c
-> +++ b/net/ceph/osd_client.c
-> @@ -384,6 +384,7 @@ static void osd_req_op_data_release(struct ceph_osd_r=
-equest *osd_req,
->         case CEPH_OSD_OP_WRITE:
->         case CEPH_OSD_OP_WRITEFULL:
->                 kfree(op->extent.sparse_ext);
-> +               op->extent.sparse_ext =3D NULL;
->                 ceph_osd_data_release(&op->extent.osd_data);
->                 break;
->         case CEPH_OSD_OP_CALL:
-> @@ -531,7 +532,7 @@ EXPORT_SYMBOL(ceph_osdc_put_request);
->
->  static void request_init(struct ceph_osd_request *req)
->  {
-> -       /* req only, each op is zeroed in osd_req_op_init() */
-> +       /* fixed header only; r_ops is zeroed in ceph_osdc_alloc_request(=
-) */
->         memset(req, 0, sizeof(*req));
->
->         kref_init(&req->r_kref);
-> @@ -567,6 +568,7 @@ struct ceph_osd_request *ceph_osdc_alloc_request(stru=
-ct ceph_osd_client *osdc,
->         req->r_osdc =3D osdc;
->         req->r_mempool =3D use_mempool;
->         req->r_num_ops =3D num_ops;
-> +       memset(req->r_ops, 0, flex_array_size(req, r_ops, num_ops));
->         req->r_snapid =3D CEPH_NOSNAP;
->         req->r_snapc =3D ceph_get_snap_context(snapc);
->
-> --
-> 2.48.1
->
->
+Thanks,
+Hungyu
