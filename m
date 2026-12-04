@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424879;
-	b=lOA41k4C+BvnJuA66mZJ4azoGgBxN9D5nLPT/C/0enyNKggxcXFqvAUZ6HuAVcfc+wMr
-	 rF1WnyYQhLEYlGj8sUomnXocPSFrrjt6dWPTfk7ODG9smE11tYOz2cBoKMxgUcd554bDc
-	 yjJzRF56Oa3r9d/caZCXPjWDCijR4Ei8/w43yOXTJG+ts1Mq7nc3Npw2bSGRSy6B5ytBW
-	 j739iUxmcXGh+J/t60tC+J32l8IxHAxd0zMxdffEdqGH6h0hzJaqIYWkq4BDjy6lvqNgf
-	 Byea110bqw/qmT2I/7NL9u66sQcqKgMSuNWS1tNg1K75G2/G0iFqz08NGulNn6Zb3vg==
+	t=1796424884;
+	b=XQCAODuNSZ3MFfinAnUKiNcSewbPAH3RQN9bfi3WLy3dDlDaJSLcKIYxclmpphxeLJ4M
+	 O5IvJBrEF6mLETYjn/7x4M+9V2n5ZCosovcKwgDLI/sqp+YzBdXkeH8FkkAMGpXUzCTDn
+	 IeSAqmh2oe+oakUvxEBkkL1EeZBtspqfRXzX30Pe8ux1c6EA8490qp07olaExexPLwxXF
+	 U3bYs7fLILZVoncPcRFE5/u4XABwMwq6SpSE/yYE8KgadkHW/nje1erm62I/sR5XXTOC7
+	 5O4wJnzA546LHGx28cRkMizYzxUvi2EQaqLrN1aUA72QE0Uj0spzxjhq65i3eYhu80g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424884;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
-	b=URlRixE+l/2r/3mKPqSf0quONUuNk6hXCQ3d4cTdGSn1rJn47xYtUHkfoHbLnLNcBkrc
-	 0+p1O6uQ10sGkeK2k3ldMpXiYY6qoMAQ09B4pFnq74O8AQzatQdE/V78tcGysuBuLlLDe
-	 oZwgZvVj+RQzV9XHanWUldbEXheuCu7ZkawT1qh1ErztZDwfnz0Ytev5aXtc8lt9r2DlK
-	 pBhdVP9RaJ+w70d6bammuvZ9nrMpZY6qOTDM39Y7wsWOUzHn+xaq0It+IYFzl+M88X/Hu
-	 2sqC+9+F/yByuBWVw+BaZTBLRP8KhEpcSdMchRgX0iwuDNDlYKRh9dtoX4cH9YVBG7Q==
+	bh=iEyri1YBg2pGwHNVgElEiF3rleYtFNC7J3e+YHMjzp4=;
+	b=u7F1v7TqdLyvG5RfL/zqbuaFpSvvqUuL6t18uImgoyknJjCYFAzKcM53X0A17YYuxxAJ
+	 3RcBs/M0wb1YS+X0q5ijzMOFUNi25Td7p5nqREmFJiDKvzp5m6B+45rsdINvp/rwh64WZ
+	 DjHS+Zf3grsIfQ2wVn2UfDqCt1WoD08bFERZ0IQzrdvZUq5Sm+q3Fa0F5/b2oeI2G8cHl
+	 7eFLd+a8lYModBCbj6lDufpCmLaPSDnakkALu8XMBATjJAec6owvJUHVl4livc9x880m9
+	 nbMUKxlxSvuuiyna/4gHQCL6uh4vTbp/RJIsphuTqNbyhYkvK/sqdNDI7RS34fWiCzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ieee.org;
 	spf=pass smtp.mailfrom=ieee.org;
-	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R6ssUCk0;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=f9B+xCZg;
 	arc=none smtp.remote-ip=209.85.219.51
 Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B79606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B79606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367D8606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367D8606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R6ssUCk0
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-91f0274f88cso21756706d6.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:54:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=f9B+xCZg
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-91f0274f88cso21757426d6.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:54:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ieee.org; s=google; t=1796424877; x=1797029677; darn=vger.kernel.org;
+        d=ieee.org; s=google; t=1796424882; x=1797029682; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
-        b=R6ssUCk0UhQi0nfMtYlDdzTcvhf5qi7Ls7NLaELul9xmqeOTyO5Fe4GP6zTt4AZBF0
-         1hACFLA3bhUDnBhAJMCcGA9xRhaq+SPmGRwW4H//15rCARxoqhhAjO3NhX4f7kA589wr
-         kBsXpadgHR1Tc3ZgSCo67msYuiZQMDNEIt8+k=
+        bh=iEyri1YBg2pGwHNVgElEiF3rleYtFNC7J3e+YHMjzp4=;
+        b=f9B+xCZg4cfo2L1/lnrhj0uH306jbxDXwwRfYNcDTCAvetuSIQFNt3fJY7cVK3YMjR
+         rglcf75hSzzwU35rlr9t68xgI18Ner5MOmF61YyMpJ/CB8yeuYQSaWljf3w5W0UmvRpK
+         v7hRdRRxsqX4NmdQPkv0RGfAj1p6xUKD6HN0Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424877; x=1797029677;
+        d=1e100.net; s=20260707; t=1796424882; x=1797029682;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+/GFTgTACE4qvKF4sWjOGt2V2zv1B9GJqd0es8LrULY=;
-        b=y+jV5m4C1mNFyHir/+K3XUVppAf2jsUkkbkCKBYY1R0HicnEua8fN3hmyZT7uOxsq9
-         Wd1WYIZCrCe738xFaBiApBYZnlWH0Sg9ielflEg4e5YByDupSdPvolyVdn5eVQRLskR+
-         eKZztmnguAd2K1SnfC1tDgrrCnexvh6snGaoSqkj97fEHLYhV9ZoTZr4I+SZI2zCOsLX
-         Ua573YiScMoLdWsbv0pNjL/vyVMtquab8KXtc1ycsXGql0ZgN+pzBePnD/2AJ65RoePq
-         lYIsJcZ2kH81qMzO4KAMO+uRNcqWKRhcQ1xpJmb16T2dMkZD866ijAm9s+6KXBdOgUfR
-         up+g==
-X-Forwarded-Encrypted: i=1; AL+hErGzulOzSuBkWlIFnO2ROaBjtX48HSEiiTwjAqvzgX/mx0zHNkZVF6MXPcgRRFSsXQ+TRv4rh245HhDWLH4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoI5ZktzPg8nSHHoGYcDWeVSp+qhhHFhIdarepyKRLXpEHuMck
-	lDhpGomaXrxExyHCUP1OY+PaMjllViOUvRRC1GaCxSTMQwCfYq3/odn5+dt/8OK1+g==
-X-Gm-Gg: AZFdTZfy3GSGycEjO/BuBbRenU9E+nIAGnrjKoAu+lwYlPuTbmDjCDnawDH7r/jrFrb
-	6pGE5UFO7rOLy05cx/yqmeuOGSlx6Cdx1YvaB+ko98Hl4V/3aa3+JqsKOclJWVFehdh71En8H0m
-	myeWsCLuZqNn0F/TvkxevhJHlqd/58gCs88bJ2hcL0c3+pjMZ4p6RZ6PPI2b1KRLB5l/KRg1hok
-	wlDdLF7mXZe4wIz2o2H44/8uKYs4V8kIlG8WghXZkmiuX+XpGiiqNck0D6P85YfenkLxZOYBRHn
-	rGVEK9QTrYSzyGaewpWpCTbe5hLCXJQXke0/ngtGJk9mY+knImJoH5khwBEq98/FxOV+2LBV73F
-	Pi00DxImU5TuV12uONziQbgX/8z0AtFU4VcndPTlWqFqnyAeHOVIzkb9cRp0YxnnTeAHvVGkP3t
-	5mhmyXL+F5g/6R6cXEZgHaN2A4zd3i9/mXqzc46Wy5P2v+oTl2H8AKR6/NU5a2QJ97R91lxyFvd
-	gtMGcmTzfUnPb5CtOTUlIX7R8H/FIZtMb6rqybT1v1gownmPBqpJIDsuIZaqF8qxnxJMlUPcD2E
-	uhCTLsI9EdsQ2acwjEpe71J4EHY=
-X-Received: by 2002:a05:6214:f22:b0:921:2245:73c2 with SMTP id 6a1803df08f44-921e267e9cfmr55970596d6.20.1796424876847;
-        Fri, 04 Dec 2026 14:54:36 -0800 (PST)
+        bh=iEyri1YBg2pGwHNVgElEiF3rleYtFNC7J3e+YHMjzp4=;
+        b=CMS/ft0gj7wZTZAbu4cXRhaH3fffqgnPNTGf8l32/ANr/c5sdFA+wBj7txXJ7NSOrA
+         4MGEt/4MKASwySYM+Ozy3956gIfPppDZU59+GsvzsReFAH/iJi+L7WFAu98FKj1kjXc+
+         W0EIPuPIkXjeq7NPuE0upgo+wwXF05Gt7I+x0r/anef56gNYKCgvSWpzyI0EhYclCWog
+         HsWikK7AQfqudKCHbRDp49vko24YDKON6xZCVx9pvQgdcYg1t8gT7noqO1MSPoMtWA28
+         mkRCm2bhDqd0i4YRuF3mc8fBb1DfvsBHQE6k0DtIM+FkS8m7isEc64sRdLl1cdRJ2wsf
+         k+fQ==
+X-Forwarded-Encrypted: i=1; AL+hErGgIsuFIq6td2Rp/6A21SekI4UHaXb1oEnKcTDFmSSMH3TNBeR91dlq8hHOWolxkF57WksA4JyWgyNKnAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+NbRGkCCjVYrRiCJFZ+2J4Z+W9MQ7aWfxe7gWAXX2sLNPSpXy
+	qV0QndF3nlHA1CXg6JIbhrDccD7LyaKTNpuKjESBlD9X+RuZao5I4G2+LlwseKSm+w==
+X-Gm-Gg: AZFdTZfAKiUF1RZpYXebHZP2WP4U84bejbBUoWJIo37QRrMgrAWc2pCvhYCwgfM8GVY
+	Y4lZfLLxmPwHxCmW6K0AnxZpqdX+KujLEg3DNMSa13ErDXPrOHAMoGkkMq98Q2pmlSbkTK4KSA0
+	DONVYcw21+J9OJHe2tVkff1veVCO2gSHsVVv6ZOAFTOxSlKJA25lDeuC+V3tv+erxNm3hy3Oadw
+	1l8Qd5xD2tgsIa8+y6mRc8OEvhAnal7o+2D5XZi/mwfyYZo8TbIOiO/+PHRfR7EtX/kGH6IiqbZ
+	d3TIAvsDwi1wyj/nhMKGv87/zIGlLdPQEp8KWTh5IHKBw94KFVt0AxwYeOpfZm5e1HAjiJYgvgB
+	Bar6LHp31aUq70lxRXWo1FqeH87mQIKOyCvrCysauqaNftAQwdWXSFnMRpHylOFL0HUgX5087QX
+	4IBl1OciI38jz3eBTc1m1GDUIYMF1NZwi5lrGSB2WDYLECNxobUAAr8iifclaL4wEbXr0JGvNQN
+	pFplYPYvMFvY9hX0eFLkKQYGDPfwVr5k7idAiVQfwJGstYDEmiKe2jiWplHlMyxI72rhwDCtfzB
+	fjpyUc9gmkz14kSYM7ecRwyjUg==
+X-Received: by 2002:ad4:5dce:0:b0:90e:96a9:4c5d with SMTP id 6a1803df08f44-921e26809d6mr59239956d6.15.1796424881918;
+        Fri, 04 Dec 2026 14:54:41 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.googlemail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm17869196d6.16.2026.12.04.14.54.35
+        by smtp.googlemail.com with ESMTPSA id 6a1803df08f44-921e8d35af6sm17869196d6.16.2026.12.04.14.54.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 14:54:36 -0800 (PST)
-Message-ID: <6bb44016-c84c-473f-89db-ff296241a0b3@ieee.org>
-Date: Fri, 4 Dec 2026 16:54:34 -0600
+        Fri, 04 Dec 2026 14:54:38 -0800 (PST)
+Message-ID: <548011b3-cfe5-4b04-8b50-4c859f8e2cd7@ieee.org>
+Date: Fri, 4 Dec 2026 16:54:37 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,7 +90,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/3] net: ipa: add IPA v4.1 register definitions
+Subject: Re: [PATCH net-next 3/3] net: ipa: add SC8180X (IPA v4.1)
+ configuration data
 To: robertijtsma@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
@@ -99,301 +100,521 @@ To: robertijtsma@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261125-qcom-ipa-sc8180x-v1-0-48a889acbe6b@gmail.com>
- <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
+ <20261125-qcom-ipa-sc8180x-v1-3-48a889acbe6b@gmail.com>
 Content-Language: en-US
 From: Alex Elder <elder@ieee.org>
-In-Reply-To: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
+In-Reply-To: <20261125-qcom-ipa-sc8180x-v1-3-48a889acbe6b@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 11/24/26 5:01 PM, Robert Ijtsma via B4 Relay wrote:
 > From: Robert Ijtsma <robertijtsma@gmail.com>
 > 
-> Add the IPA v4.1 register table (ipa_regs_v4_1) and map IPA_VERSION_4_1
-> to gsi_regs_v4_0 so SC8180X IPA v4.1 hardware can be driven by the
-> Qualcomm IPA driver.
+> Add the SC8180X (IPA v4.1) endpoint, resource group, shared memory,
+> IMEM (0x146bd000, 8 KiB), and backward-compatibility configuration table
+> (ipa_data_v4_1) and bind it to the qcom,sc8180x-ipa compatible.
+> 
+> Register offsets and endpoint/resource limits are derived from the
+> downstream Qualcomm msm-4.14 poipu/sm8150 IPA v4.1 driver and SC8180X
+> devicetree tables, adapted to the upstream ipa_mem_data layout.
+> 
+> Tested on Microsoft Surface Pro X SQ2 (SC8180X, Snapdragon X24 LTE
+> modem) with rmnet_ipa0 MAPv4 and ModemManager qcom-soc QMAP bearers.
 > 
 > Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 
-Sashiko did a really nice job doing comparisons and asking
-about certain differences.  I haven't looked very closely
-at what it asks about/comments on, but they seem like the
-kind of thing I'd want to know.
-
-I don't have access to the Qualcomm documentation that
-would allow me to verify that you got all the right
-register offsets and bit positions and field widths.
-
-But of course you can find your way through these downstream:
-     drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.c
-     drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg_i.h
-I don't verify all your bit positions and field widths, but
-I have confirmed all the register offsets you use and they
-match the downstream code.
-
-It would be very helpful if you would refer in your patches,
-somewhere (maybe in the cover page?) the downstream source
-code you used as a basis for what you do here.
-
-Overall this looks good, but there are a few formatting
-issues I point out.
+It looks to me like you got all the numbers right (though it's
+hard work to methodically check all this stuff).  However you
+need to rework this to match the existing coding style in
+several places.
 
 > ---
->   drivers/net/ipa/Makefile           |   2 +-
->   drivers/net/ipa/gsi_reg.c          |   1 +
->   drivers/net/ipa/ipa_reg.c          |   2 +
->   drivers/net/ipa/ipa_reg.h          |   1 +
->   drivers/net/ipa/reg/ipa_reg-v4.1.c | 475 +++++++++++++++++++++++++++++++++++++
->   5 files changed, 480 insertions(+), 1 deletion(-)
+>   drivers/net/ipa/Makefile             |   2 +-
+>   drivers/net/ipa/data/ipa_data-v4.1.c | 319 +++++++++++++++++++++++++++++++++++
+>   drivers/net/ipa/ipa_data.h           |   1 +
+>   drivers/net/ipa/ipa_main.c           |   4 +
+>   4 files changed, 325 insertions(+), 1 deletion(-)
 > 
 > diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-> index e148ec3..2420af0 100644
+> index 2420af0..025a313 100644
 > --- a/drivers/net/ipa/Makefile
 > +++ b/drivers/net/ipa/Makefile
-> @@ -2,7 +2,7 @@
->   #
->   # Makefile for the Qualcomm IPA driver.
->   
-> -IPA_REG_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
-> +IPA_REG_VERSIONS	:=	3.1 3.5.1 4.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
->   
+> @@ -7,7 +7,7 @@ IPA_REG_VERSIONS	:=	3.1 3.5.1 4.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
 >   # Some IPA versions can reuse another set of GSI register definitions.
 >   GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
-> diff --git a/drivers/net/ipa/gsi_reg.c b/drivers/net/ipa/gsi_reg.c
-> index e13cf83..bad9fc8 100644
-> --- a/drivers/net/ipa/gsi_reg.c
-> +++ b/drivers/net/ipa/gsi_reg.c
-> @@ -96,6 +96,7 @@ static const struct regs *gsi_regs(struct gsi *gsi)
->   	case IPA_VERSION_3_5_1:
->   		return &gsi_regs_v3_5_1;
 >   
-> +	case IPA_VERSION_4_1:
->   	case IPA_VERSION_4_2:
->   		return &gsi_regs_v4_0;
-
-It's nice that the GSI registers are the same.
-
+> -IPA_DATA_VERSIONS	:=	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
+> +IPA_DATA_VERSIONS	:=	3.1 3.5.1 4.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
 >   
-> diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
-> index 30bd69f..06dffc0 100644
-> --- a/drivers/net/ipa/ipa_reg.c
-> +++ b/drivers/net/ipa/ipa_reg.c
-> @@ -114,6 +114,8 @@ static const struct regs *ipa_regs(enum ipa_version version)
->   		return &ipa_regs_v3_1;
->   	case IPA_VERSION_3_5_1:
->   		return &ipa_regs_v3_5_1;
-> +	case IPA_VERSION_4_1:
-> +		return &ipa_regs_v4_1;
->   	case IPA_VERSION_4_2:
->   		return &ipa_regs_v4_2;
->   	case IPA_VERSION_4_5:
-> diff --git a/drivers/net/ipa/ipa_reg.h b/drivers/net/ipa/ipa_reg.h
-> index 61b7c44..8bf908e 100644
-> --- a/drivers/net/ipa/ipa_reg.h
-> +++ b/drivers/net/ipa/ipa_reg.h
-> @@ -631,6 +631,7 @@ enum ipa_reg_ipa_irq_uc_field_id {
+>   obj-$(CONFIG_QCOM_IPA)	+=	ipa.o
 >   
->   extern const struct regs ipa_regs_v3_1;
->   extern const struct regs ipa_regs_v3_5_1;
-> +extern const struct regs ipa_regs_v4_1;
->   extern const struct regs ipa_regs_v4_2;
->   extern const struct regs ipa_regs_v4_5;
->   extern const struct regs ipa_regs_v4_7;
-> diff --git a/drivers/net/ipa/reg/ipa_reg-v4.1.c b/drivers/net/ipa/reg/ipa_reg-v4.1.c
+> diff --git a/drivers/net/ipa/data/ipa_data-v4.1.c b/drivers/net/ipa/data/ipa_data-v4.1.c
 > new file mode 100644
-> index 0000000..75f47b2
+> index 0000000..9b52c60
 > --- /dev/null
-> +++ b/drivers/net/ipa/reg/ipa_reg-v4.1.c
-> @@ -0,0 +1,475 @@
+> +++ b/drivers/net/ipa/data/ipa_data-v4.1.c
+> @@ -0,0 +1,319 @@
 > +// SPDX-License-Identifier: GPL-2.0
 > +
-> +/* Copyright (C) 2022 Linaro Ltd. */
-
-You should probably update at least the date on this copyright.
-
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/types.h>
+> +/* Copyright (c) 2012-2018, The Linux Foundation. All rights reserved.
+> + * Copyright (C) 2026 Robin Snyders
+> + */
 > +
-> +#include "../ipa_reg.h"
+> +#include <linux/array_size.h>
+> +#include <linux/log2.h>
+> +
+> +#include "../ipa_data.h"
+> +#include "../ipa_endpoint.h"
+> +#include "../ipa_mem.h"
 > +#include "../ipa_version.h"
 > +
+> +/** enum ipa_resource_type - IPA resource types for an SoC having IPA v4.1 */
+> +enum ipa_resource_type {
+> +	/* Source resource types; first must have value 0 */
+> +	IPA_RESOURCE_TYPE_SRC_PKT_CONTEXTS		= 0,
+> +	IPA_RESOURCE_TYPE_SRC_DESCRIPTOR_LISTS,
+> +	IPA_RESOURCE_TYPE_SRC_DESCRIPTOR_BUFF,
+> +	IPA_RESOURCE_TYPE_SRC_HPS_DMARS,
+> +	IPA_RESOURCE_TYPE_SRC_ACK_ENTRIES,
+> +
+> +	/* Destination resource types; first must have value 0 */
+> +	IPA_RESOURCE_TYPE_DST_DATA_SECTORS		= 0,
+> +	IPA_RESOURCE_TYPE_DST_DPS_DMARS,
+> +};
 
-In the downstream code, if a version of IPA does not define
-entries in an array (such as in the ipahal_reg_objs[][] array),
-the definitions should use the ones for the immediately *lower*
-version number.  So for IPA_4_1, the values in IPA_4_0 should
-be used.  (I think you know this, but I'm stating it for the
-benefit of anyone who doesn't know.)
-
-> +static const u32 reg_comp_cfg_fmask[] = {
-. . .
-
-All the same as IPA v4.2 here.
+The above look good.
 
 > +
-> +REG_FIELDS(QSB_MAX_READS, qsb_max_reads, 0x00000078);
+> +/* Resource groups used for an SoC having IPA v4.1 */
+> +enum ipa_rsrc_group_id {
+> +	/* Source resource group identifiers */
+> +	IPA_RSRC_GROUP_SRC_LWA_DL	= 0,
+> +	IPA_RSRC_GROUP_SRC_UL_DL,
+> +	IPA_RSRC_GROUP_SRC_UNUSED_2,
+> +	IPA_RSRC_GROUP_SRC_UC_RX_Q,
+> +	IPA_RSRC_GROUP_SRC_COUNT,	/* Last in set; not a source group */
 > +
+> +	/* Destination resource group identifiers */
+> +	IPA_RSRC_GROUP_DST_LWA_DL	= 0,
+> +	IPA_RSRC_GROUP_DST_UL_DL_DPL,
+> +	IPA_RSRC_GROUP_DST_UNUSED_2,
+> +	IPA_RSRC_GROUP_DST_UC_RX_Q,
 
-I'm pretty sure IPA v4.2 is the only one that defines the
-FILT_ROUT_HASH_EN register.
+In "ipa_utils.c" I see this for IPA_4_1:
 
-> +static const u32 reg_filt_rout_hash_flush_fmask[] = {
-> +	[IPV6_ROUTER_HASH]				= BIT(0),
-> +						/* Bits 1-3 reserved */
-> +	[IPV6_FILTER_HASH]				= BIT(4),
-> +						/* Bits 5-7 reserved */
-> +	[IPV4_ROUTER_HASH]				= BIT(8),
-> +						/* Bits 9-11 reserved */
-> +	[IPV4_FILTER_HASH]				= BIT(12),
-> +						/* Bits 13-31 reserved */
+                 /* LWA_DL UL/DL/DPL uC, other are invalid */
+
+But then they seem to describe four sets of resource ranges
+or something.  Maybe someone from Qualcomm understands.  It's
+hard to know how to interpret their comment, but their
+numbers appear to allocate DST resources to four things.
+
+> +	IPA_RSRC_GROUP_DST_COUNT,	/* Last; not a destination group */
 > +};
 > +
-> +REG_FIELDS(FILT_ROUT_HASH_FLUSH, filt_rout_hash_flush, 0x000014c);
-> +
+> +/* QSB configuration data for an SoC having IPA v4.1 */
+> +static const struct ipa_qsb_data ipa_qsb_data[] = {
+> +	[IPA_QSB_MASTER_DDR] = {
+> +		.max_writes	= 8,
+> +		.max_reads	= 12,
 
-. . .
+You are missing max_reads_beats = 120 here.
 
-> +static const u32 reg_flavor_0_fmask[] = {
-> +	[MAX_PIPES]					= GENMASK(3, 0),
-> +						/* Bits 4-7 reserved */
-> +	[MAX_CONS_PIPES]				= GENMASK(12, 8),
-> +						/* Bits 13-15 reserved */
-> +	[MAX_PROD_PIPES]				= GENMASK(20, 16),
-> +						/* Bits 21-23 reserved */
-> +	[PROD_LOWEST]					= GENMASK(27, 24),
-> +						/* Bits 28-31 reserved */
+> +	},
+> +	[IPA_QSB_MASTER_PCIE] = {
+> +		.max_writes	= 4,
+> +		.max_reads	= 12,
+> +	},
 > +};
 > +
-> +REG_FIELDS(FLAVOR_0, flavor_0, 0x00000210);
+> +/* Endpoint data for an SoC having IPA v4.1 */
+> +static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
+> +	[IPA_ENDPOINT_AP_COMMAND_TX] = {
+> +		.ee_id		= GSI_EE_AP,
+> +		.channel_id	= 4,
+> +		.endpoint_id	= 5,
+> +		.toward_ipa	= true,
+> +		.channel = {
+> +			.tre_count	= 512,
+> +			.event_count	= 256,
+> +			.tlv_count	= 20,
+> +		},
+> +		.endpoint = {
+> +			.config = {
+> +				.resource_group	= IPA_RSRC_GROUP_SRC_UL_DL,
+> +				.dma_mode	= true,
+> +				.dma_endpoint	= IPA_ENDPOINT_AP_LAN_RX,
+> +				.tx = {
+> +					.seq_type = IPA_SEQ_DMA,
+> +				},
+> +			},
+> +		},
+> +	},
 
-Are you sure IPA v4.1 has this register?  I don't see it in
-the downstream code, and I can't check the documentation.
-(If you read it and it reports sensible values, I'd trust
-that it's there.)
+The above endpoint looks good.  You probably get this message:
 
-> +
-> +static const u32 reg_idle_indication_cfg_fmask[] = {
-> +	[ENTER_IDLE_DEBOUNCE_THRESH]			= GENMASK(15, 0),
-> +	[CONST_NON_IDLE_ENABLE]				= BIT(16),
-> +						/* Bits 17-31 reserved */
+   channel 4 limited to 256 TREs
+
+It's always tough tracking down the number of TREs and events.
+I'm pretty sure the ring buffer size downstream is:
+   #define IPA_SYS_DESC_FIFO_SZ 0x800
+And that gets doubled somewhere, and you divide that by
+the size of a TRE (16 bytes) and you end up with 256.
+
+So I *think* the tre_count and event_count should both
+be 256 (also on IPA v3.5.1 but I'm not going to mess
+with that).
+
+
+> +	[IPA_ENDPOINT_AP_LAN_RX] = {
+> +		.ee_id		= GSI_EE_AP,
+> +		.channel_id	= 5,
+> +		.endpoint_id	= 10,
+> +		.toward_ipa	= false,
+> +		.channel = {
+> +			.tre_count	= 256,
+> +			.event_count	= 256,
+> +			.tlv_count	= 9,
+> +		},
+> +		.endpoint = {
+> +			.config = {
+> +				.resource_group	= IPA_RSRC_GROUP_DST_UL_DL_DPL,
+> +				.aggregation	= true,
+> +				.status_enable	= true,
+> +				.rx = {
+> +					.buffer_size	= 8192,
+> +					.pad_align	= ilog2(sizeof(u32)),
+> +					.aggr_time_limit = 500,
+> +				},
+> +			},
+> +		},
+> +	},
+
+The above endpoint looks good.
+
+> +	[IPA_ENDPOINT_AP_MODEM_TX] = {
+> +		.ee_id		= GSI_EE_AP,
+> +		.channel_id	= 3,
+> +		.endpoint_id	= 2,
+> +		.toward_ipa	= true,
+> +		.channel = {
+> +			.tre_count	= 512,
+> +			.event_count	= 512,
+> +			.tlv_count	= 16,
+> +		},
+> +		.endpoint = {
+> +			.filter_support	= true,
+> +			.config = {
+> +				.resource_group	= IPA_RSRC_GROUP_SRC_UL_DL,
+> +				.checksum	= true,
+> +				.qmap		= true,
+> +				.status_enable	= true,
+> +				.tx = {
+> +					.seq_type = IPA_SEQ_2_PASS_SKIP_LAST_UC,
+> +					.seq_rep_type = IPA_SEQ_REP_DMA_PARSER,
+> +					.status_endpoint =
+> +						IPA_ENDPOINT_MODEM_AP_RX,
+> +				},
+> +			},
+> +		},
+> +	},
+
+Downstream is this:
+
+#define IPA_SYS_TX_DATA_DESC_FIFO_SZ 0x1000
+
+Which I think translates to 512 TREs.
+
+> +	[IPA_ENDPOINT_AP_MODEM_RX] = {
+> +		.ee_id		= GSI_EE_AP,
+> +		.channel_id	= 6,
+> +		.endpoint_id	= 11,
+> +		.toward_ipa	= false,
+> +		.channel = {
+> +			.tre_count	= 256,
+> +			.event_count	= 256,
+> +			.tlv_count	= 9,
+> +		},
+> +		.endpoint = {
+> +			.config = {
+> +				.resource_group	= IPA_RSRC_GROUP_DST_UL_DL_DPL,
+> +				.checksum	= true,
+> +				.qmap		= true,
+> +				.aggregation	= true,
+> +				.rx = {
+> +					.buffer_size	= 8192,
+> +					.aggr_time_limit = 500,
+> +					.aggr_close_eof	= true,
+> +				},
+> +			},
+> +		},
+> +	},
+> +	[IPA_ENDPOINT_MODEM_COMMAND_TX] = {
+> +		.ee_id		= GSI_EE_MODEM,
+> +		.channel_id	= 1,
+> +		.endpoint_id	= 4,
+> +		.toward_ipa	= true,
+> +	},
+> +	[IPA_ENDPOINT_MODEM_LAN_RX] = {
+> +		.ee_id		= GSI_EE_MODEM,
+> +		.channel_id	= 4,
+> +		.endpoint_id	= 14,
+> +		.toward_ipa	= false,
+> +	},
+> +	[IPA_ENDPOINT_MODEM_AP_TX] = {
+> +		.ee_id		= GSI_EE_MODEM,
+> +		.channel_id	= 0,
+> +		.endpoint_id	= 3,
+> +		.toward_ipa	= true,
+> +		.endpoint = {
+> +			.filter_support	= true,
+> +		},
+> +	},
+> +	[IPA_ENDPOINT_MODEM_AP_RX] = {
+> +		.ee_id		= GSI_EE_MODEM,
+> +		.channel_id	= 3,
+> +		.endpoint_id	= 13,
+> +		.toward_ipa	= false,
+> +	},
+
+The modem endpoint definitions look good.
+
 > +};
 > +
-> +REG_FIELDS(IDLE_INDICATION_CFG, idle_indication_cfg, 0x00000220);
+> +/* Source resource configuration data for an SoC having IPA v4.1 */
 
-I concur, 0x220 for the IDLE_INDICATION_CFG register is
-correct for IPA v4.1, while 0x240 is correct for IPA v4.2.
 
-. . .
+> +static const struct ipa_resource ipa_resource_src[] = {
 
-> +static const u32 reg_endp_init_hol_block_en_fmask[] = {
-> +	[HOL_BLOCK_EN]					= BIT(0),
-> +						/* Bits 1-31 reserved */
+Please add the index in these initializers, for example:
+         [IPA_RESOURCE_TYPE_SRC_PKT_CONTEXTS] = {
+
+You should see that all of the ipa_data files follow a
+very consistent format, and therefore you should not
+deviate for that without a very good reason.
+
+> +	{
+> +		.limits[0] = { .min = 1, .max = 63 },
+
+Please use symbolic values, for example:
+
+                 .limits[IPA_RSRC_GROUP_SRC_LWA_DL] = {
+
+> +		.limits[1] = { .min = 1, .max = 63 },
+> +		.limits[2] = { .min = 0, .max = 0 },
+
+If limits min/max are both 0 you can just omit it.
+
+> +		.limits[3] = { .min = 1, .max = 63 },
+> +	},
+> +	{
+> +		.limits[0] = { .min = 10, .max = 10 },
+> +		.limits[1] = { .min = 10, .max = 10 },
+> +		.limits[2] = { .min = 0, .max = 0 },
+> +		.limits[3] = { .min = 8, .max = 8 },
+> +	},
+> +	{
+> +		.limits[0] = { .min = 12, .max = 12 },
+> +		.limits[1] = { .min = 14, .max = 14 },
+> +		.limits[2] = { .min = 0, .max = 0 },
+> +		.limits[3] = { .min = 8, .max = 8 },
+> +	},
+> +	{
+> +		.limits[0] = { .min = 0, .max = 63 },
+> +		.limits[1] = { .min = 0, .max = 63 },
+> +		.limits[2] = { .min = 0, .max = 63 },
+
+I'm pretty sure the above line is an error in the downstream
+code (this is almost certainly { 0, 0 }).
+
+> +		.limits[3] = { .min = 0, .max = 63 },
+> +	},
+> +	{
+> +		.limits[0] = { .min = 14, .max = 14 },
+> +		.limits[1] = { .min = 20, .max = 20 },
+> +		.limits[2] = { .min = 0, .max = 0 },
+> +		.limits[3] = { .min = 14, .max = 14 },
+> +	},
+> +};
+
+Other than the comments above, the numbers assigned here look
+correct.
+
+> +
+> +/* Destination resource configuration data for an SoC having IPA v4.1 */
+> +static const struct ipa_resource ipa_resource_dst[] = {
+> +	{
+> +		.limits[0] = { .min = 4, .max = 4 },
+> +		.limits[1] = { .min = 4, .max = 4 },
+> +		.limits[2] = { .min = 3, .max = 3 },
+> +		.limits[3] = { .min = 2, .max = 2 },
+> +	},
+> +	{
+> +		.limits[0] = { .min = 2, .max = 63 },
+> +		.limits[1] = { .min = 1, .max = 63 },
+> +		.limits[2] = { .min = 1, .max = 2 },
+> +		.limits[3] = { .min = 0, .max = 2 },
+> +	},
+> +};
+
+The numbers above look correct, but please initialize them
+following the pattern used elsewhere (with explicit
+symbols indicating which array entry is initialized).
+
+> +
+> +/* Resource configuration data for an SoC having IPA v4.1 */
+> +static const struct ipa_resource_data ipa_resource_data = {
+> +	.rsrc_group_src_count	= IPA_RSRC_GROUP_SRC_COUNT,
+> +	.rsrc_group_dst_count	= IPA_RSRC_GROUP_DST_COUNT,
+> +	.resource_src_count	= ARRAY_SIZE(ipa_resource_src),
+> +	.resource_src		= ipa_resource_src,
+> +	.resource_dst_count	= ARRAY_SIZE(ipa_resource_dst),
+> +	.resource_dst		= ipa_resource_dst,
 > +};
 > +
-> +REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_EN, endp_init_hol_block_en,
-> +		  0x0000082c, 0x0070);
-> +
-> +static const u32 reg_endp_init_hol_block_timer_fmask[] = {
-> +	[TIMER_BASE_VALUE] = GENMASK(31, 0),
+> +/* IPA-resident memory region data for an SoC having IPA v4.1 */
+> +static const struct ipa_mem ipa_mem_local_data[] = {
 
-Please align "= GENMASK..." the above with all the others.
-IPA v3.5.1 included this comment too, which might be appropriate:
-/* Entire register is a tick count */
+Please don't combine these (below) into one line.  Follow
+the coding style used in *all* other similar source files.
 
+> +	{ .id = IPA_MEM_UC_SHARED,         .offset = 0x0000, .size = 0x0080, .canary_count = 0, },
+> +	{ .id = IPA_MEM_UC_INFO,           .offset = 0x0080, .size = 0x0200, .canary_count = 0, },
+> +	{ .id = IPA_MEM_V4_FILTER_HASHED,  .offset = 0x0288, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V4_FILTER,         .offset = 0x0308, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V6_FILTER_HASHED,  .offset = 0x0388, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V6_FILTER,         .offset = 0x0408, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V4_ROUTE_HASHED,   .offset = 0x0488, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V4_ROUTE,          .offset = 0x0508, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V6_ROUTE_HASHED,   .offset = 0x0588, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_V6_ROUTE,          .offset = 0x0608, .size = 0x0078, .canary_count = 2, },
+> +	{ .id = IPA_MEM_MODEM_HEADER,      .offset = 0x0688, .size = 0x0140, .canary_count = 2, },
+> +	/* No AP_HEADER: original size0, omitted for6.3.8 zero-region validation. */
 
+What does "for6.3.8 zero-region validation" mean?
+
+You don't need to have a comment here saying something
+is missing.  Just define what is present.
+
+> +	{ .id = IPA_MEM_MODEM_PROC_CTX,    .offset = 0x07d0, .size = 0x0200, .canary_count = 2, },
+> +	{ .id = IPA_MEM_AP_PROC_CTX,       .offset = 0x09d0, .size = 0x0200, .canary_count = 0, },
+> +	{ .id = IPA_MEM_PDN_CONFIG,        .offset = 0x0bd8, .size = 0x0050, .canary_count = 2, },
+> +	{ .id = IPA_MEM_STATS_QUOTA_MODEM, .offset = 0x0c30, .size = 0x0060, .canary_count = 2, },
+> +	{ .id = IPA_MEM_STATS_TETHERING,   .offset = 0x0c90, .size = 0x0140, .canary_count = 0, },
+> +	{ .id = IPA_MEM_STATS_V4_FILTER,   .offset = 0x0dd0, .size = 0x0180, .canary_count = 0, },
+> +	{ .id = IPA_MEM_STATS_V6_FILTER,   .offset = 0x0f50, .size = 0x0180, .canary_count = 0, },
+> +	{ .id = IPA_MEM_STATS_V4_ROUTE,    .offset = 0x10d0, .size = 0x0180, .canary_count = 0, },
+> +	{ .id = IPA_MEM_STATS_V6_ROUTE,    .offset = 0x1250, .size = 0x0180, .canary_count = 0, },
+> +	{ .id = IPA_MEM_STATS_DROP,        .offset = 0x13d0, .size = 0x0020, .canary_count = 0, },
+> +	{ .id = IPA_MEM_MODEM,             .offset = 0x13f0, .size = 0x100c, .canary_count = 0, },
+> +	{ .id = IPA_MEM_UC_EVENT_RING,     .offset = 0x2400, .size = 0x0400, .canary_count = 1, },
 > +};
 > +
-> +REG_STRIDE_FIELDS(ENDP_INIT_HOL_BLOCK_TIMER, endp_init_hol_block_timer,
-> +		  0x00000830, 0x0070);
-> +
-> +static const u32 reg_endp_init_deaggr_fmask[] = {
-> +	[DEAGGR_HDR_LEN]				= GENMASK(5, 0),
-> +	[SYSPIPE_ERR_DETECTION]				= BIT(6),
-> +	[PACKET_OFFSET_VALID]				= BIT(7),
-> +	[PACKET_OFFSET_LOCATION]			= GENMASK(13, 8),
-> +	[IGNORE_MIN_PKT_ERR]				= BIT(14),
-> +						/* Bit 15 reserved */
-> +	[MAX_PACKET_LEN]				= GENMASK(31, 16),
+> +/* Memory configuration data for an SoC having IPA v4.1 */
+> +static const struct ipa_mem_data ipa_mem_data = {
+> +	.local_count	= ARRAY_SIZE(ipa_mem_local_data),
+> +	.local		= ipa_mem_local_data,
+> +	.imem_addr	= 0x146bd000,
+> +	.imem_size	= 0x00002000,
+
+The imem information I *think* needs to come from
+devicetree now (ask Konrad for confirmation).
+
+There's a property "sram" that takes a phandle
+which specifies its offset and size, so I think
+you'd do this:
+
+	sram@146b8000 {	/* XXX guessing on address */
+		ipa_modem_tables: modem-tables@5000 {
+			reg = <0x5000 0x2000>
+		};
+	};
+
+         ipa: ipa@... {
+		. . .
+		sram = <&ipa_modem_tables>;
+	};
+
+> +	.smem_size	= 0x00002000,
 > +};
 > +
-> +REG_STRIDE_FIELDS(ENDP_INIT_DEAGGR, endp_init_deaggr, 0x00000834, 0x0070);
-> +
-> +static const u32 reg_endp_init_rsrc_grp_fmask[] = {
-> +	[ENDP_RSRC_GRP] = GENMASK(1, 0),
-
-Please align "= GENMASK..." the above with all the others.
-Also add this, as is done in *all* other definitions:
-			/* Bits 1-31 reserved */
-
+> +/* Interconnect bandwidths are in 1000 byte/second units */
+> +static const struct ipa_interconnect_data ipa_interconnect_data[] = {
+> +	{
+> +		.name			= "memory",
+> +		.peak_bandwidth		= 600000,	/* 600 MBps */
+> +		.average_bandwidth	= 80000,	/* 80 MBps */
+> +	},
+> +	/* Average bandwidth is unused for the next two interconnects */
+> +	{
+> +		.name			= "imem",
+> +		.peak_bandwidth		= 350000,	/* 350 MBps */
+> +		.average_bandwidth	= 0,		/* unused */
+> +	},
+> +	{
+> +		.name			= "config",
+> +		.peak_bandwidth		= 40000,	/* 40 MBps */
+> +		.average_bandwidth	= 0,		/* unused */
+> +	},
 > +};
 > +
-> +REG_STRIDE_FIELDS(ENDP_INIT_RSRC_GRP, endp_init_rsrc_grp, 0x00000838, 0x0070);
-> +
-> +static const u32 reg_endp_init_seq_fmask[] = {
-> +	[SEQ_TYPE]					= GENMASK(7, 0),
-> +	[SEQ_REP_TYPE]					= GENMASK(15, 8),
-> +						/* Bits 16-31 reserved */
+> +/* Clock and interconnect configuration data for an SoC having IPA v4.1 */
+> +static const struct ipa_power_data ipa_power_data = {
+> +	.core_clock_rate	= 100 * 1000 * 1000,	/* Hz */
+> +	.interconnect_count	= ARRAY_SIZE(ipa_interconnect_data),
+> +	.interconnect_data	= ipa_interconnect_data,
 > +};
 > +
-> +REG_STRIDE_FIELDS(ENDP_INIT_SEQ, endp_init_seq, 0x0000083c, 0x0070);
+> +/* Configuration data for an SoC having IPA v4.1 */
+> +const struct ipa_data ipa_data_v4_1 = {
+> +	.version		= IPA_VERSION_4_1,
+> +	.backward_compat	= 0x39,
 
-. . .
+You should define this using the ipa_bcr_compat enumerated type.
+Please follow the coding style used in "ipa_data-v3.5.1.c":
 
-> +
-> +static const struct reg *reg_array[] = {
-> +	[ENDP_INIT_CTRL] = &reg_endp_init_ctrl,
-> +	[ENDP_FILTER_ROUTER_HSH_CFG] = &reg_endp_filter_router_hsh_cfg,
-> +	[COMP_CFG]			= &reg_comp_cfg,
-> +	[CLKON_CFG]			= &reg_clkon_cfg,
-> +	[ROUTE]				= &reg_route,
-> +	[SHARED_MEM_SIZE]		= &reg_shared_mem_size,
-> +	[QSB_MAX_WRITES]		= &reg_qsb_max_writes,
-> +	[QSB_MAX_READS]			= &reg_qsb_max_reads,
-> +
-
-Why a blank line here?
+         .backward_compat        = BIT(BCR_CMDQ_L_LACK_ONE_ENTRY) |
+                                   BIT(BCR_SUSPEND_L2_IRQ) |
+                                   BIT(BCR_HOLB_DROP_L2_IRQ) |
+                                   BIT(BCR_DUAL_TX),
 
 					-Alex
 
-> +	[FILT_ROUT_HASH_FLUSH]		= &reg_filt_rout_hash_flush,
-> +	[STATE_AGGR_ACTIVE]		= &reg_state_aggr_active,
-> +	[IPA_BCR]			= &reg_ipa_bcr,
-> +	[LOCAL_PKT_PROC_CNTXT]		= &reg_local_pkt_proc_cntxt,
-> +	[AGGR_FORCE_CLOSE]		= &reg_aggr_force_close,
-> +	[COUNTER_CFG]			= &reg_counter_cfg,
-> +	[IPA_TX_CFG]			= &reg_ipa_tx_cfg,
-> +	[FLAVOR_0]			= &reg_flavor_0,
-> +	[IDLE_INDICATION_CFG]		= &reg_idle_indication_cfg,
-> +	[SRC_RSRC_GRP_01_RSRC_TYPE]	= &reg_src_rsrc_grp_01_rsrc_type,
-> +	[SRC_RSRC_GRP_23_RSRC_TYPE]	= &reg_src_rsrc_grp_23_rsrc_type,
-> +	[DST_RSRC_GRP_01_RSRC_TYPE]	= &reg_dst_rsrc_grp_01_rsrc_type,
-> +	[DST_RSRC_GRP_23_RSRC_TYPE]	= &reg_dst_rsrc_grp_23_rsrc_type,
-> +	[ENDP_INIT_CFG]			= &reg_endp_init_cfg,
-> +	[ENDP_INIT_NAT]			= &reg_endp_init_nat,
-> +	[ENDP_INIT_HDR]			= &reg_endp_init_hdr,
-> +	[ENDP_INIT_HDR_EXT]		= &reg_endp_init_hdr_ext,
-> +	[ENDP_INIT_HDR_METADATA_MASK]	= &reg_endp_init_hdr_metadata_mask,
-> +	[ENDP_INIT_MODE]		= &reg_endp_init_mode,
-> +	[ENDP_INIT_AGGR]		= &reg_endp_init_aggr,
-> +	[ENDP_INIT_HOL_BLOCK_EN]	= &reg_endp_init_hol_block_en,
-> +	[ENDP_INIT_HOL_BLOCK_TIMER]	= &reg_endp_init_hol_block_timer,
-> +	[ENDP_INIT_DEAGGR]		= &reg_endp_init_deaggr,
-> +	[ENDP_INIT_RSRC_GRP]		= &reg_endp_init_rsrc_grp,
-> +	[ENDP_INIT_SEQ]			= &reg_endp_init_seq,
-> +	[ENDP_STATUS]			= &reg_endp_status,
-> +	[IPA_IRQ_STTS]			= &reg_ipa_irq_stts,
-> +	[IPA_IRQ_EN]			= &reg_ipa_irq_en,
-> +	[IPA_IRQ_CLR]			= &reg_ipa_irq_clr,
-> +	[IPA_IRQ_UC]			= &reg_ipa_irq_uc,
-> +	[IRQ_SUSPEND_INFO]		= &reg_irq_suspend_info,
-> +	[IRQ_SUSPEND_EN]		= &reg_irq_suspend_en,
-> +	[IRQ_SUSPEND_CLR]		= &reg_irq_suspend_clr,
+> +	.qsb_count		= ARRAY_SIZE(ipa_qsb_data),
+> +	.qsb_data		= ipa_qsb_data,
+> +	.modem_route_count	= 8,
+> +	.endpoint_count		= ARRAY_SIZE(ipa_gsi_endpoint_data),
+> +	.endpoint_data		= ipa_gsi_endpoint_data,
+> +	.resource_data		= &ipa_resource_data,
+> +	.mem_data		= &ipa_mem_data,
+> +	.power_data		= &ipa_power_data,
 > +};
-> +
-> +const struct regs ipa_regs_v4_1 = {
-> +	.reg_count	= ARRAY_SIZE(reg_array),
-> +	.reg		= reg_array,
-> +};
+> diff --git a/drivers/net/ipa/ipa_data.h b/drivers/net/ipa/ipa_data.h
+> index 3eb9dc2..20da242 100644
+> --- a/drivers/net/ipa/ipa_data.h
+> +++ b/drivers/net/ipa/ipa_data.h
+> @@ -247,6 +247,7 @@ struct ipa_data {
+>   
+>   extern const struct ipa_data ipa_data_v3_1;
+>   extern const struct ipa_data ipa_data_v3_5_1;
+> +extern const struct ipa_data ipa_data_v4_1;
+>   extern const struct ipa_data ipa_data_v4_2;
+>   extern const struct ipa_data ipa_data_v4_5;
+>   extern const struct ipa_data ipa_data_v4_7;
+> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+> index 14ac2d2..fa26f36 100644
+> --- a/drivers/net/ipa/ipa_main.c
+> +++ b/drivers/net/ipa/ipa_main.c
+> @@ -648,6 +648,10 @@ static const struct of_device_id ipa_match[] = {
+>   		.compatible	= "qcom,sdm845-ipa",
+>   		.data		= &ipa_data_v3_5_1,
+>   	},
+> +	{
+> +		.compatible	= "qcom,sc8180x-ipa",
+> +		.data		= &ipa_data_v4_1,
+> +	},
+>   	{
+>   		.compatible	= "qcom,sc7180-ipa",
+>   		.data		= &ipa_data_v4_2,
 > 
 
