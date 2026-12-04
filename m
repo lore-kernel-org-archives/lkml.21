@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400814;
-	b=eYkv/4ejNokwfOYthpw1nz2BAUF8Eido/ZJsXmxDjmubHC2d25G+FtGMuBIMcjGArORR
-	 Ep4UC7Y/5z5AS9PY0JU8v2OGXIjCXwOtlBktyY/hP+mtwSiGAYG84+wA8lgBHIohyFDkm
-	 +ugCCcx9bo5sLKH1ZSHq1arY4wH2lpbWcwn7RAk7twCLi2cNyA9GrJdNkIugPUx1S1lnF
-	 MPczXu7eSdP1Gv456xkk97r0Ziu1rxcjnK1aHQaArLZ5YPiabEzPmt+8+DbUI1ppDM7Xl
-	 QyWio3l7xJz1IWLkeWJ/3IHcVDShBr2Tdql5xy3WlqC3RdGNueE+chm/Qyiv9aA4b5Q==
+	t=1796400851;
+	b=xvADRk+IWD31PHgEHkzo6HmiQ45yverm7i0mBDcybxcINu52xGJYJkQHOtCkz7ZVFp6W
+	 SOZZhhoDmlrESpGWiJ+jYQ3O9xS6tVqmLyQiaKwSDLfAH+JJtq/AR7p/gJPTFP3CSz1wA
+	 mEM1Xkdru1pH+jIUJxrmj/039kvGhnVJJ/gFiWjVD1TLjl9NPyPp8AhX4qgYVmfWVs5NA
+	 YApY0g1RmVm3+k5Qe+9J9Ioo0TiPuZpOAMGlFR8rCiGpj83Jwe/8HSnz2WvsZygplI0/7
+	 xxtkrMoSznvgFpRe19Yhs1HXoHUDlhH75BizZs1PWl7v5Gl3gOdeyD9Ikh36guV0e4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400814;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CJQbzePNDCWbGjXLyGhkJShyLUPs33KTwgNwyZ/cIE4=;
-	b=pJjaobrkgOljUTLkjeJEcyVQXCtN+lW85WV5J2DxdSMTfSasbwpa2cNKWFqbORHch6cL
-	 AkqLz0H8E3ldHSlmdjHYVZV4jJce3n2Gr37QbUYuxE4ug4fA36qBc6xU7tpbQ50Z/YqbL
-	 p5JHHkCFBOrYe5dZW4Mg/Oz/xDF/Gc57uj9lIRfUQn2RGdTNcFbkOaflWfC9XNgvhZmlH
-	 1Wcknv/Wdj/U3k+yNpmJKPL65feZn0P9ZM78/ULsclXcqcJY/o4lV5X9pbpaus1lHni96
-	 8DzhrfXqwSxLHfZ8HNuhavnvizK8Or6iL0DyBAyh9eoLHyKSec6rNrz2BHQTWtNOAMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400851;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=59Fg9iQtCj0dDjyPr1mm9m1gVc+ZeaFOqCn7VU0Oack=;
+	b=M0mor4rlZdZRMaJGHCWv2D0JZGVOg2al0HBBY0rzjh6VZmXtLAYUEDOF1Dbm2xX0goon
+	 lYAgFCOoa693xYxfxpsOc6yF6Bk9QDTU4Jwgj2b16TtHI3yKa6bpb2EEHdI/nijlxgy/x
+	 CQrGbhDz9jEqC4tOsZzcs3LzqUZqAh6lz93wjK0ormfWObeGGfSR4QZahMqGD25AUQHqC
+	 YmqH6xQrjrRMvdG0LuZBcrGH/KB+0xqzdsZdscQQrb83xzmqlfYeQzIKcsFBt19TdPBgi
+	 NYhd4mxi7PhY+V1ZxTqXU8gaAC50UyxVKYBfWpP271C54pIaTBKclFbtBK1v2Au431A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08A9D606A32F;
-	Fri,  4 Dec 2026 16:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A9D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=CJQbzePNDC
-	WbGjXLyGhkJShyLUPs33KTwgNwyZ/cIE4=; b=KgSUNTPSl/cT01xsW5RNujNKXf
-	6Hi4YX/yPkO1mA6204OzNiDEAycppaymWqaR6y0L0aow3cs4dlSVbgC4Zuzvlf4d
-	P5Hv/VpnBp3DV8R7fhxHUJEFU3jr98WBNFprlkfl3pVUJgLlnjwVT2khif/uNDmD
-	JzubgL3OIlCZilh+0=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmLwKn5hJrcTeNAg--.43756S2;
-	Sat, 05 Dec 2026 00:13:27 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Takashi Iwai <tiwai@suse.de>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: line6: Fix endless MIDI transmit loop on closed substream
-Date: Sat,  5 Dec 2026 00:13:27 +0800
-Message-Id: <20261204161327.16858-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T3+nS59f;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28125606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:14:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28125606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T3+nS59f
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A9EA914BF;
+	Fri,  4 Dec 2026 08:14:06 -0800 (PST)
+Received: from [10.57.33.215] (unknown [10.57.33.215])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 394283F632;
+	Fri,  4 Dec 2026 08:14:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796400849; bh=up2LwmC+kbc0RMX3F9F5Mgqlr6/3U2c4eeInFvCZZ2w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=T3+nS59fUO5/l0prg5emTj09FQy5wUdJM1zfLkREnBW847Qdn+J945jIy2oWMuKlt
+	 7Mqj1DsvKSUyq6ci7yJkmC+czWce1Wgvhkn0z0er5UejiVM1GFCxJ7PVGYg25vk/pG
+	 Y9aPsr0kNr6jND9Cc04fPf91Rs2CYbSzx69H7HVc=
+Message-ID: <74a2d187-d5e2-4721-8dc5-6b529de12733@arm.com>
+Date: Fri, 4 Dec 2026 16:14:05 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,80 +53,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAmLwKn5hJrcTeNAg--.43756S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7AFWxKFyDKF4UZF4xKr4UArb_yoW8tF1xpF
-	WrKry5KFyDtrn8uayDtanagr17Za18t3srKryUJwn0vF15X3ZakF40q3WY9rWakFW09r9F
-	vayqyr9xGayjkw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
-	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUssjjUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sS2c0JAwAAs+
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
+ sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org,
+ gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev,
+ oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com,
+ sdonthineni@nvidia.com, lpieralisi@kernel.org
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-line6_midi_transmit() moves data from the rawmidi output buffer into the
-driver's MIDI buffer in a loop:
+On 04/12/2026 09:57, Steven Price wrote:
+> On 03/12/2026 19:05, Suzuki K Poulose wrote:
+>> Right now, we configure and activate the RMM at boot. This is not ideal
+>> if there are no users for it (e.g, KVM is not enabled in CCA mode with
+>> kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+>> hibernation. Delay the RMM activation and leave it to a user (KVM or
+>> PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
+>> to serialize the activation requests.
+>>
+>> Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> ---
+>>   drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+>>   include/linux/arm-rmi-cmds.h   |  1 +
+>>   2 files changed, 54 insertions(+), 15 deletions(-)
+>>
+>> diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+>> index 77255a90e0a6..8e53d4ff9ade 100644
+>> --- a/drivers/firmware/arm_rmm/rmi.c
+>> +++ b/drivers/firmware/arm_rmm/rmi.c
+>> @@ -15,9 +15,12 @@
+>>   
+>>   /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+>>   static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+>> +static bool rmm_ready_for_activation;
+>>   static bool arm64_rmm_active;
+>>   static bool arm64_rmi_is_available;
+>>   
+>> +static DEFINE_MUTEX(rmm_mutex);
+>> +
+>>   /* is_rmm_active: Returns if the RMM is ACTIVE */
+>>   bool is_rmm_active(void)
+>>   {
+>> @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
+>>   	return regs.a0;
+>>   }
+>>   
+>> -static int rmi_configure(void)
+>> +static int __init rmi_configure(void)
+>>   {
+>>   	unsigned long granule_feature;
+>>   	unsigned long granule_size;
+>> @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+>>   	return register_memory_notifier(&rmi_memory_nb);
+>>   }
+>>   
+>> -static int __init arm64_init_rmi(void)
+>> +static int rmm_do_activate(void)
+>>   {
+>>   	int ret;
+>>   
+>> -	/* If we can't agree on the RMI ABI version, don't proceed further */
+>> -	ret = rmi_check_version();
+>> -	if (ret)
+>> -		return ret;
+>> -
+>> -	ret = rmi_read_features();
+>> -	if (ret)
+>> -		return ret;
+>> -
+>> -	ret = rmi_configure();
+>> -	if (ret)
+>> -		return ret;
+>> -
+>>   	/* Activate the RMM */
+>>   	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+>>   	if (!sro)
+>> @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+>>   	/* Mark the RMM is usable */
+>>   	WRITE_ONCE(arm64_rmi_is_available, true);
+>>   	pr_info("RMI configured\n");
+>> +	return 0;
+>> +}
+>> +
+>> +
+>> +/*
+>> + * rmm_activate - Activate the RMM if it is usable.
+>> + *
+>> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+>> + * ACTIVE).
+>> + */
+>> +int rmm_activate(void)
+>> +{
+>> +	int ret;
+>> +
+>> +	guard(mutex)(&rmm_mutex);
+>> +
+>> +	if (!READ_ONCE(rmm_ready_for_activation))
+>> +		return -ENXIO;
+>> +	if (READ_ONCE(arm64_rmi_is_available))
+>> +		return 0;
+>> +	if (READ_ONCE(arm64_rmm_active))
+>> +		return -ENXIO;
+> 
+> Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
+> 
+>   * rmm_ready_for_activation is used only in this function and
+> arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
+> use WRITE_ONCE() which makes this look extra dodgy.
+> 
+>   * The other two have some minor justification because we have the
+> functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
+> hence pair with WRITE_ONCE() when setting. Although AFAICT those
+> WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
+> rmm_do_active() call below), so there's no actual need for the
+> READ_ONCE() here. My preference would be to switch to the helpers rather
+> than encode the READ_ONCE here.
 
-	for (;;) {
-		...
-		done = snd_rawmidi_transmit_peek(substream, chunk, req);
-		if (done == 0)
-			break;
-		line6_midibuf_write(mb, chunk, done);
-		snd_rawmidi_transmit_ack(substream, done);
-	}
+Good suggestion, I will switch to using the helpers.
 
-snd_rawmidi_transmit_peek() returns -EBADFD when the substream has been
-closed or its runtime released, but the loop exits only on a zero return.
-line6_midibuf_write() turns the negative length into a no-op and
-snd_rawmidi_transmit_ack() fails without advancing the buffer pointers,
-so the loop spins forever.
+Cheers
+Suzuki
 
-That state is reachable when userspace closes the rawmidi output while a
-MIDI URB is still in flight.  snd_rawmidi_drain_output() skips the
-driver's drain callback when the wait is interrupted by a signal, and
-line6_midi_output_close() does not stop pending URBs.  When such an URB
-completes, midi_sent() calls line6_midi_transmit() for the already closed
-substream, and the CPU stays in the URB completion softirq without ever
-reporting a quiescent state.
-
-Break out of the loop on any non-positive return, treating a negative
-error as "no data left", as was already done for the receive path in
-commit d683469b3c93 ("ALSA: line6: Fix endless MIDI read loop").
-
-Fixes: 463a20fd3481 ("ALSA: rawmidi: Check stream state at exported functions")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- sound/usb/line6/midi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/usb/line6/midi.c b/sound/usb/line6/midi.c
-index af01b649393c..9a0234834eaa 100644
---- a/sound/usb/line6/midi.c
-+++ b/sound/usb/line6/midi.c
-@@ -48,7 +48,7 @@ static void line6_midi_transmit(struct snd_rawmidi_substream *substream)
- 			   LINE6_FALLBACK_MAXPACKETSIZE);
- 		done = snd_rawmidi_transmit_peek(substream, chunk, req);
- 
--		if (done == 0)
-+		if (done <= 0)
- 			break;
- 
- 		line6_midibuf_write(mb, chunk, done);
--- 
-2.34.1
+> 
+> Thanks,
+> Steve
+> 
+>> +	ret = rmm_do_activate();
+>> +	if (ret)
+>> +		rmm_ready_for_activation = false;
+>> +	return ret;
+>> +}
+>> +EXPORT_SYMBOL_GPL(rmm_activate);
+>> +
+>> +static int __init arm64_init_rmi(void)
+>> +{
+>> +	int ret;
+>> +
+>> +	guard(mutex)(&rmm_mutex);
+>> +	/* If we can't agree on the RMI ABI version, don't proceed further */
+>> +	ret = rmi_check_version();
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = rmi_read_features();
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = rmi_configure();
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	rmm_ready_for_activation = true;
+>>   
+>>   	return 0;
+>>   }
+>> diff --git a/include/linux/arm-rmi-cmds.h b/include/linux/arm-rmi-cmds.h
+>> index a84e50ac851c..1aa3a293af11 100644
+>> --- a/include/linux/arm-rmi-cmds.h
+>> +++ b/include/linux/arm-rmi-cmds.h
+>> @@ -65,6 +65,7 @@ static __always_inline void rmi_smccc_invoke_once(struct arm_smccc_1_2_regs *reg
+>>   	arm_smccc_1_2_smc(regs, regs);
+>>   }
+>>   
+>> +int rmm_activate(void);
+>>   unsigned long rmi_feat_reg(unsigned int index);
+>>   
+>>   int rmi_delegate_range(phys_addr_t phys, unsigned long size,
+> 
 
