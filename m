@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366854;
-	b=2dNvHTlrmfGUoAqd00/yk1RsouplcccmAY1np3irpR2KF/ZhTjJrn+ddISDmjPGWZ0+e
-	 cjOqth5vfTg8ej2uncpHMR+TteqoI4BvFcvdUD7Omqsj/JkwF0A6y4F74zWLVMedRBxJA
-	 cIkcw6Gtaar7bycWk3heGfi0qXMmhlj5bfkXMucVKbDN9ucR2QyaLHNXtqoa42rbZXf1a
-	 oJOQJ1UqUuTV920QFf5ne3VmLHG/PBfGtRMxNeWYSWa3sOgFA5Bt1tAL/2G930LG1yiHk
-	 ubjMmBXZ+d9Ku14sDt9Adk0DqdHqol8tY/fmnsJF2RGNy33ikxituyQ75a6S+u6lulA==
+	t=1796366879;
+	b=mwDYGNT/r86qR1NVuMne7f+F98bggtAQV8IIdohwW2D00YbReDSsoVBDaMqIjuRfohHt
+	 sE/k4yqYmR6I1r7xyLatzHW9FFcrSNOiGZ/Pqhd/YLpMr/sM6arT2xLsHCLGX9tacLOTc
+	 ZM+DQoZIyTVMYUA9eGz167z7ZMuS4SoZFHD1+MF9rsEmt0kMQ1qW80wPt4m0WB8QfS9Q0
+	 Nn7KhbmMgGZgfEZ20BxN5S/Tq1CvUZ10ebUkK/LpimMC3liGndtALSdTbD3WOkAyZIkHe
+	 dnKdvyhS5nTBrTju6IfhS+22qLVcJKT9ubSo5BYHuiG4FOnvGm6e7XIP9CNxowNvzUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7v6lrVb9q8Y4IRLG92sfoTZjz2AQiXvErjF8UcL2j18=;
-	b=XYD+eHDvISQelQvi0xSR81SE9jpD5fR0ke4o0bPwCZOvaLFNEbjZCv5pqR4LXpBLH6Qz
-	 lahCT0meKnvmMsBBRTKQT6nL4jguOGsnJX/RmzoZWCG6FRVGXyLvjNL5eoUjw5psPpt5F
-	 zZLJv8njBdjUoeEVEWM7yPwrwY1f90k2Vsxb2dtgl1TtsDBxmCMhxfOhG18CVeyNbIBbe
-	 11TpwdxUwqDjJTECPIU11wemqNvNqy6rAuyySgxEtlJ0PPQeIWjp7DiWqohNECKbXuSyM
-	 LoqIGeiiUZnZjGDgWtGyzKzOvq7tKFz+gSWgZF+17amSePRnj6iyDMnjafKlnJG+qtA==
+	bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
+	b=WB5W5gd24G3xO0R35hiTG+qez//w4Q2mQf5PcTUr7p7o4RZGBuHQv0FAz0HvaXp3807H
+	 rQTYHKvABxqK1cgo8kowgAhlY0vf8tlls4RUpKDgUVm5zdLHh5+Pzkvve8MY8dQ5wOwB1
+	 bX84TtdAj2639PbgcS7gpZzPMmL67IMpzoaawRY+crt+Rc3vxT1MH7foRSlujHV1B2AKq
+	 9hwZyFXc6VW+93oSTGMum2apbe2E3FvDyRkAmS8RKS0r3eJnvIMh+eMcLgu0fGRX1ggGm
+	 EtSiLmJSQ21ymf+YK4byoX2L7TZb67mHomC7P3Gqc58WEGT/qOqGGmILg49WdhUY6Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHeI1cMh;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ftzBLd/G";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A41606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A41606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA58606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA58606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHeI1cMh
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f11330e550so4049545ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:47:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftzBLd/G
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b904d10882so305823b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:47:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366853; x=1796971653; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796366878; x=1796971678; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7v6lrVb9q8Y4IRLG92sfoTZjz2AQiXvErjF8UcL2j18=;
-        b=ZHeI1cMhMtYfrysfaprR3wxWMdAfcIux6yoDVDwrcEpRqgRFIGjloYT74ePc2soCiB
-         Nhb+rmSXW2bFj8lvMBxg+z7VoHjbSxE5JLuNN84B3EMu+sD4SGsTWxroPgwBHLRX8hmY
-         uJ6TICNEqlSvXqhwljvGoLz54ZqEXFw29mjMzG4Y0cm999Nyy+wMPGSGCzWPidMtPAiq
-         6VIrDeA8oLWgucYMRwMc5TRBvRmMZC1askCjfb24OFt9OMnH+ULa08pgLtXNWkwqbAdG
-         Ur0K1rj6VKoYM1kqUqNrZ4ixVcADISHLfxv3+xfqXtr5mN/q22dr2dDObd42ZyLPaojZ
-         gpNw==
+        bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
+        b=ftzBLd/Gq3WcnQpjx2+RCesVgb3v3QUyctN6/Q+996PWqCBNJdcMsBOywEztanhKUK
+         6VnbeJwvkUfvByw2K2F9LePwS8FiCFhPU0+JDyAGKVMRLO+rUVoy9++l0riYD77eQDPk
+         w9UyqeMgXzi4xoFJZ4f/1axaCOsVaqC+lBUn1Q8B8bo35bwWhkTfmh2BKisO99tkYgkb
+         ANvixyfK/t1yR6NWNW341oPouwBnDbx0LIZki5RpLbBhtIJBA4XOLh3aeBSkAuxB95X5
+         avvvWssl1TuVNWiUywchSVOEY9+7KIrSPeRAWOeTfahwnQrlBpT0YkrZg0bTEjzREYi1
+         YAyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366853; x=1796971653;
+        d=1e100.net; s=20260707; t=1796366878; x=1796971678;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7v6lrVb9q8Y4IRLG92sfoTZjz2AQiXvErjF8UcL2j18=;
-        b=TKbewfF5m5eVp5NUjqlgBQndiaXuWhrOMV1X+XPJ6KpjGgaoVPBDV2zPxOzBpXqIu6
-         HOH1JLf85S3iK5aakvDzhnNX/1moY3ApvrL9cpmXuEj7TWgjmYTfXVafpuXcjPZdbF6v
-         zJvacH5X7BoEymyf3xMsJKeWd+Kt7wtZVewp6xwSl8WY6iOyIHazawiegB72viOn/Vij
-         XcQmyQO8R0LxPsCUGRzacpwsbSODTVA1INS/LEStq7+KVyfS8GUBfDD7XmLP6ixV5xgi
-         IfaUriLUntl+COLMy0gH8Xd/i1On+pHk7WC2uJF9sl71+txVHjbYmTRmZT5O+RRY6t1l
-         SY8A==
-X-Forwarded-Encrypted: i=1; AL+hErHZLxOgpcdDo0PGm0JqEkHNC+1nm2CbWUaZx5B2pkVh3na1R2Wo28xD0pdL8OW2DGpKyCllHe9cCFIkgnA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vDOvwpADOK8yvl4tcJ4s6ttzjcHiH0LaEE0jCm13+ry5+simh
-	LibjEc6xTEFStICdGZ8Goh0NhoYd0OVr4fr+2xCP5Hxyk49zqa8Unn1j
-X-Gm-Gg: AZFdTZfmQEh29JEIMNLpfj8C6spTeQOWvq6qlmQcmQZFnaJHKAz/bG95jzblaaQ4VHA
-	PI/1vMzEBo+aqfbuYHTuX2y86Cc8hLUDsoIIcAEgp6Wn3ab3c7X9COnW22/7OuCuGLQNX0E19Zc
-	nQgU7gpPME3pURc4h2t/kSraav0Su66P2Zng/n2Ec0qnaCrFEE4p2zOS88gCq1BSmdfNp6ZE2BC
-	08a1CnGBXU4c4G8bOAu5ko75OHsWr1O4DHtAUO4gkbY+gHusFZUxS8Hs5nwZFHSDB7qWWc2s6QT
-	YnOs5l+uDtb5WtzmyOXhJmaDlCpF/cydHIAN+sKG01ZqOWJkjkqd1uJGZtIVue0YkYwr980jTKO
-	FSyTdpK8yIFYIQFAVt62V//f6Q2Q1b7+s5kxfVhPIcsS0AxCeaP0WaL3Hnab0tEFdWmJ4pbwiPv
-	u36rR6C24ueox0ONBtKFkvtltA4YmUskfn7nIRKFbVjuv6x8fMfd+KSTjFZFwU7BJLTgyC++S2c
-	FfnPA51ws5XviRl/V7JLLVmNKPDUtjWQIE+IgehmcTuqQAxObLC47itrdKAOzGuZrONyEGA0LRc
-	tKOe4r9MeCOXAkE=
-X-Received: by 2002:a17:903:1904:b0:2f0:3c38:9133 with SMTP id d9443c01a7336-2f1ba1ca3c9mr8970895ad.43.1796366853235;
-        Thu, 03 Dec 2026 22:47:33 -0800 (PST)
+        bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
+        b=h9PbzyQwfRuundRsXOvXx8ONwFT6QcsyzSUIc62scHDU/EUB1/Negl2iyY0/lcXrsb
+         zxnE7uZAQ9+UCHYqLf7UaZwxxM4fcUNtzimmQ1kYsb0O90Btp77cNl2aJWKPSW+0p0Oy
+         LEp4/vVHsJRbgmWrkkcwcVQi84BVn8UbM/hTrvlVD2oB7nsNDZD8mpwN+PorE8HkxdQ8
+         8t+Jd/GuQZ/6BCcDqgUg4ry1O/g5J8uj3v7C8wYPZx0nWj91MrOTS0u5hcFtBhwKhPQ4
+         iFEdcDM7xI3w61OuBuaKnlZC/7kX6TFHelIMX0iTR+Fiuwhct0JPON6pNct9qKXgvoSc
+         JKhA==
+X-Forwarded-Encrypted: i=1; AL+hErGDSHF045SH4Jgh1qGMooCoDsc4ku7wR0GByB4yY+Fd+EkYY0TXr5eKcRn1FcfmrDN+0VH+tbU5hePOJd8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/LVsMgwBFDSbAnUqwd7WVolXZwP++hSRvxDe+VzxC6hK/wSD8U
+	BkAUI1kYmeOZ7INC3LWccEfKUwPWj/3gcl9zZP3AJzaEPW0Yb6BV6EYK
+X-Gm-Gg: AZFdTZduoNVJOCFhumrGVSKrowTdPkW2bXNeJcqvWjmOSejJJ7xMO+boulvLB37Qp9y
+	B+BI0nfjOz5uIa/wVEgLbGyOKYzTU35BRBlxmPrzT1ya6k2Du0QRGxL6/yhJVBHwbgjVtxt17nx
+	5gIUcuSrSZsblF8S+6EODi+r5xA5RbbFzYRFXiv9ZxJnFdH1s36Up+p3cT0qA2eAH2s/nCayFsY
+	61k2diuF3gMgfwiuyHbG26NUv1/Kj5UfSSFjaC6uGudO7lImWtC9XVLx4KyBGf2T/HxdfxO+gSf
+	rQwHkRMJMrLoDemSyx9Do71hp+pYTs3kR5aEvPVuyH7YVmwxLVqJx/oPrwBQlvVzu5Cu5whR4iF
+	zqljEBJCBWrcOvUqMlAiWAmYYNprJh/ApJw6a1FS5UG586zEMMhyqtiNIl8t/uHYQfL5VEHRscM
+	ZZqAWg5+7bs5EpndG6MhW7hWfXaYknJAT4jquB4eeNZA94kMMw+paPIvIPVOAGSgB2LpG8iKcwb
+	of22Q0+Zu6EF1CWyFii6vifOfxbOls4bxj0Zal/BzlaavfWjs2dgqELMcS+R6MssfNo9G8ORK36
+	PFjD3nLa86XxJuE=
+X-Received: by 2002:a17:90b:5904:b0:3ab:1b1c:8a70 with SMTP id 98e67ed59e1d1-3b5e06bbad5mr903332a91.38.1796366878079;
+        Thu, 03 Dec 2026 22:47:58 -0800 (PST)
 Received: from dell ([58.246.183.50])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa54sm5893565ad.24.2026.12.03.22.47.23
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355f3f4sm727078a12.7.2026.12.03.22.47.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:47:32 -0800 (PST)
+        Thu, 03 Dec 2026 22:47:57 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Sean Paul <sean@poorly.run>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] ASoC: SOF: Intel: hda-codec: fix double put_device() on registration error
-Date: Fri,  4 Dec 2026 14:47:17 +0800
-Message-ID: <20261204064717.851431-1-0xbeac@gmail.com>
+Subject: [PATCH] drm/msm: fix double put of memptrs_bo on msm_gpu_init() failure
+Date: Fri,  4 Dec 2026 14:47:42 +0800
+Message-ID: <20261204064742.851564-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -107,80 +108,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When probing an HD-audio codec, hda_codec_probe() allocates the codec
-via hda_codec_device_init() -> snd_hda_codec_device_init() ->
-snd_hdac_device_init(), which initializes the embedded device reference
-count (kref == 1) and inserts the codec into bus->codec_list and
-bus->caddr_tbl[] without taking an additional device reference.
+In msm_gpu_init(), gpu->memptrs_bo is allocated with
+msm_gem_kernel_new(), which maps vaddr, pins the IOVA, and returns a GEM
+object with a single reference (refcount == 1).
 
-hda_codec_probe() then calls hda_codec_load_module(), which calls
-snd_hdac_device_register(&codec->core).  If snd_hdac_device_register()
-fails (either device_add() fails or hda_widget_sysfs_init() fails and
-rolls back via device_del()), hda_codec_load_module() calls
-put_device(&codec->core.dev) and returns the negative error code.  That
-put_device() drops the sole reference and frees codec via
-snd_hda_codec_dev_release().
+If creating a ringbuffer (msm_ringbuffer_new()) or initializing
+performance counters (msm_perfcntr_init()) subsequently fails and jumps
+to `fail:`, msm_gpu_init() destroys gpu->rb[i] and clears each slot to
+NULL, then calls msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm) -- dropping
+the sole reference and freeing the GEM object -- without clearing
+gpu->memptrs_bo to NULL.
 
-Back in hda_codec_probe() -- the sole caller of hda_codec_load_module()
--- any negative return value enters the `out:` error path, which calls
-snd_hdac_device_unregister(&codec->core) and put_device(&codec->core.dev)
-a second time on the already-freed codec structure.
+All Adreno callers (a2xx_gpu_init(), a3xx_gpu_init(), a4xx_gpu_init(),
+a5xx_gpu_init(), and a6xx_gpu_init()) respond to a non-zero return from
+msm_gpu_init() by calling <gen>_destroy() -> adreno_gpu_cleanup() ->
+msm_gpu_cleanup(), which unconditionally calls
+msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm) a second time on the
+already-freed object.
 
-Exercising hda_codec_probe_bus() in an x86_64 KASAN QEMU guest when
-snd_hdac_device_register() fails with -EEXIST reproduces the
-use-after-free and refcount underflow:
+Exercising msm_gpu_init() followed by msm_gpu_cleanup() in an x86_64
+KASAN QEMU guest when msm_ringbuffer_new() fails with -ENOSPC triggers a
+use-after-free in msm_gem_kernel_put():
 
-  hdaudio ehdaudio0D0: failed to register hdac device
-  BUG: KASAN: slab-use-after-free in snd_hdac_device_unregister
+  [drm:msm_gpu_init] *ERROR* could not create ringbuffer 0: -28
+  BUG: KASAN: slab-use-after-free in msm_gem_kernel_put
   Call Trace:
-   snd_hdac_device_unregister
-   hda_codec_probe_bus
+   msm_gem_kernel_put
+   msm_gpu_cleanup
 
-followed immediately by:
+Set gpu->memptrs_bo = NULL after msm_gem_kernel_put() in msm_gpu_init()'s
+`fail:` path so the subsequent msm_gem_kernel_put(gpu->memptrs_bo, ...)
+in msm_gpu_cleanup() returns early on IS_ERR_OR_NULL(bo).
 
-  BUG: KASAN: slab-use-after-free in kobject_put
-  refcount_t: underflow; use-after-free.
-
-Remove the redundant put_device(&codec->core.dev) call from
-hda_codec_load_module() so hda_codec_probe()'s `out:` handler owns
-device unregistration and the final put_device() uniformly across all
-error paths, matching how snd_hda_codec_configure() handles
-snd_hdac_device_register() failures.
-
-Fixes: c344ef36dbc2 ("ASoC: SOF: Intel: hda-codec: Delay the codec device registration")
+Fixes: cd414f3d9316 ("drm/msm: Move memptrs to msm_gpu")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Changes in v2:
-- Update Fixes tag from 9c25af250214 to c344ef36dbc2 ("ASoC: SOF: Intel:
-  hda-codec: Delay the codec device registration"), which moved
-  snd_hdac_device_register() and put_device() into hda_codec_load_module().
-- Trim the KASAN backtrace in the commit message (drop hex offsets,
-  addresses, PIDs, and Allocated/Freed sections).
-
 Testing:
-- Compiled sound/soc/sof/intel/hda-codec.o with W=1 on x86_64
-  (CONFIG_SND_SOC_SOF_HDA_AUDIO_CODEC=y, CONFIG_KASAN=y) with 0 warnings
-  and 0 errors.
+- Compiled drivers/gpu/drm/msm/msm_gpu.o with W=1 on x86_64
+  (CONFIG_DRM_MSM=y, CONFIG_COMPILE_TEST=y, CONFIG_KASAN=y) with 0
+  warnings and 0 errors.
 - Verified in an x86_64 KASAN QEMU guest using a reproducer module that
-  triggers hda_codec_probe_bus() when snd_hdac_device_register() fails
-  with -EEXIST: before this fix it reliably triggered KASAN
-  slab-use-after-free and refcount_t underflow; with this fix, 10
-  consecutive iterations returned -EEXIST cleanly with 0 KASAN, BUG, or
-  WARNING messages and clean bus teardown on unload.
+  triggers msm_ringbuffer_new() failure (-ENOSPC) in msm_gpu_init()
+  followed by msm_gpu_cleanup(): before this fix it reliably triggered
+  KASAN slab-use-after-free in msm_gem_kernel_put() and a fatal wild
+  memory access panic; with this fix, 10 consecutive iterations returned
+  -ENOSPC cleanly with gpu->memptrs_bo == NULL and 0 KASAN, BUG, or
+  WARNING messages on unload.
 
- sound/soc/sof/intel/hda-codec.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/gpu/drm/msm/msm_gpu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/sof/intel/hda-codec.c b/sound/soc/sof/intel/hda-codec.c
-index a2b2ecf1e..a0d97f4d5 100644
---- a/sound/soc/sof/intel/hda-codec.c
-+++ b/sound/soc/sof/intel/hda-codec.c
-@@ -57,7 +57,6 @@ static int hda_codec_load_module(struct hda_codec *codec)
- 	ret = snd_hdac_device_register(&codec->core);
- 	if (ret) {
- 		dev_err(&codec->core.dev, "failed to register hdac device\n");
--		put_device(&codec->core.dev);
- 		return ret;
+diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
+index 831911904..6d95d8cfd 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -1034,6 +1034,7 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
  	}
  
+ 	msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm);
++	gpu->memptrs_bo = NULL;
+ 
+ 	platform_set_drvdata(pdev, NULL);
+ 	return ret;
+-- 
+2.53.0
