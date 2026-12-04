@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415116;
-	b=rb51+KNLyUIRdjF9bdNOGvX0Jk6eLSuMnk8w8DMBw0wndkkJJH4bh85ltlRaus3TPdrF
-	 E7JL1hWCx+EyLgg4EWVHHxw8Gg0Go3AblIGWb7oOHbJTJ33YvjW9ORef1GkwnnNHBhQVt
-	 99iQT9MCvZ/JkGre9CamYPWe5LNEnTotq5C8jO8GYeSjDKpSdmqyYeylEJnFkoDUTbaqH
-	 zSr9b+pdBBxaN0SmaX/7RNd5znhummjiIGsroNormb6Jfbfsa/JBZaZHIgJttMTXWkwke
-	 XlxlFg/ogmSsFPdH8zNS6l7tSGJ7NzBH19lCvRKOM1IX9E62hnIaOr3GADOpNHB0eFQ==
+	t=1796415117;
+	b=f8GThrQKyfRf4I9ecXAxykuSXb97cV25pPgP6XpsXE5E6OlMzf/czSBRAk8G/MFrK/y5
+	 E9pY0dpteb4ReeoaBWc7K650HTEycgZvCyqeg0sN0BiW7K076wq/7O3awsGqQ4b2qQreP
+	 5cGu4y3Vj+3/hfdrpDDRNHB2nXD/YjVDnRfSs6ysxKeComjMjCkCfTWvFlURqdpEmMH9p
+	 1s+2ELHYVieMpQyoN8ty1fkHcH5yOMq+BO++A9AeXk2S/1ErtIa8mlO/YEPQhUExK9sVd
+	 qISE+YzbK9QJ2j9mGmnvoDLMbDGHouz5V9f+zIpLvv+UenxX1LS6WlA6lGVoABBdkaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415116;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=kOvMoOKu/Dso8as/p2eR+gGxowQUko1ScG1BciShOas=;
-	b=O/0I/SrIb+jBaevac9aVPQyS1vkBMhzUXlRKqlAHTH6ZmM8PuBu11/y9RrMhDAer76aL
-	 vCSJkTkFZ0PMjt/JEWQyCrBhFFKKOeAY0E9RSKKkOT96fiEjVTpB6G7x6bq5ngQ+MvIKu
-	 J+hdiRnpigA7oIG9jZ+6loQdafmyO9nrJs0U7EFW/kwikHny/1123waYCrRx+BO1a8i51
-	 D3JaXF80XTNy7o/YFkCCCEWb2PIRJSJoHMRcUp5muqZKG2L/9eDNMzOQpSuNIzpiZIrwT
-	 kZcNgTapgZ2vZ4WjRdUuqY5ooZ5bxL6jLQAxpQcuJMRNDOceaGcGIC2J9SlfD+yNR4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415117;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=X8JBRbZIM1QN41RUf+TkRjR5CDWxYclHtZx36x/49xY=;
+	b=vmJAINOL6ZnCCbJsuAEsg+X70qXSOelQHPRZKboYTQfMcCKRtPmkTMZbR/lVLt5dUnLv
+	 l2dM5zNw5oU4fbGAhxirXFDW/CYH+jVvh+aRBp2Z+7Vbix4EUxinB/+UBz8DQiceHhB7M
+	 1PkTr2bGjjIslbdZBh3Ix8uxQkj4dZaKcUZtO6MfeKxl2q/troaDFp2QC2Zbz7FyEHHYU
+	 JKoUHn5T5FO2FnWq3u3Sn0M5uFfSKrCOnFzBKacTPKbA4LzR0MadLXdW7J6R3xEcnpS9L
+	 mXhh6GGDpmEOx9+xjUGF+ppQufSrsiFpPnZ6d7opeoqlrVkYT3+aX4B3eAtadGeGSaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tZcdxPga;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nN4xrLiR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC91606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC91606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A864606A334;
+	Fri,  4 Dec 2026 20:11:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tZcdxPga
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 421C04E418A2;
-	Fri,  4 Dec 2026 20:11:54 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F2C40603C4;
-	Fri,  4 Dec 2026 20:11:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6F23611EA0773;
-	Fri, 04 Dec 2026 21:11:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796415109; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=kOvMoOKu/Dso8as/p2eR+gGxowQUko1ScG1BciShOas=;
-	b=tZcdxPgaWE0tAMV1WJnTpoKfhv73JX3KNvIfyZwv5HfWRZ0mORW07KSVv3yXAmBAUORwIa
-	y6t3vCwEjCthpVfPOa3nBgqcSU6uRIyOD1NpwSlADYqUDPI1JzWTSxffxnLsJxGakRvhi8
-	JD2xUszeiJJd2Fc4kTK0cynN0Xsk+ALX5HtoacjJ4GaJ+ssfDwajkFQK4oAZyUzTPgG6nN
-	LW/ZBQxM421VkPdDAmLA7GkpyXj4OIYjC54oNAT5pqRtIstG9gn9dblUH/wcVlDixSnJWW
-	FmlJ4oARarsSDF7KLzeIW9NkJgQqDJWtf5miRma8J+TJI59uvNbHQ5orr/txKg==
-Message-ID: <a002abc9-1c63-420d-ac61-9a3ee05b8f3e@bootlin.com>
-Date: Fri, 4 Dec 2026 21:11:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nN4xrLiR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459CD1F0093B;
+	Fri,  4 Dec 2026 20:11:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415116;
+	bh=X8JBRbZIM1QN41RUf+TkRjR5CDWxYclHtZx36x/49xY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nN4xrLiRXGpTZWUsRhhaJ8wWoYEGXy1zTeZAZouO84jrVc4YrrDShurbOKps4KC+z
+	 H4QHfnRpvqqzvN5QCP+08Xb3U3RNWi3VC5pSf0Y2STezhAh5wGD7ny4Ctjd5mbbOz9
+	 mc+2zBXwGS2y5WP0m67SpAqe28Ch42Rnwtkdtaydllb4Iphk/kHWN5OGY96OMSN3xJ
+	 Dz0MG7eQgxq1gxh/w2U0G7Mc51SLtfTIxsaEQoPnfMNOmdCR2HaVraNJBudgJfKSNP
+	 c3dAFtmCygWSU+Xs1XtxHVNm9bBTJH2H2K8utkCurROLfrWRBX5NXcw79r1z06mFH5
+	 rQmDaCobgazoA==
+Date: Fri, 4 Dec 2026 20:11:52 +0000
+From: Simon Horman <horms@kernel.org>
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	linux-afs@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kapil@presceralabs.ai
+Subject: Re: [PATCH net] rxrpc: fix the test for a sequence number being in a
+ Tx queue
+Message-ID: <20261204201152.GG192805@horms.kernel.org>
+References: <20261127032448.2631400-1-piyus@iiitd.ac.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,64 +59,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net] net: pse-pd: pd692x0: Return fw_upload_err codes from
- firmware upload ops
-To: Ian Rogers <irogers@google.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- Elkin Cruz <elkin@google.com>
-References: <20261119171014.1534691-1-irogers@google.com>
- <f712f16f-dd35-4afc-81db-4e93232846aa@bootlin.com>
- <CAP-5=fUPWc5GH6BQsN-+Di=LVb=dYcUu5Mo04Rp2ugsMzjYFEg@mail.gmail.com>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <CAP-5=fUPWc5GH6BQsN-+Di=LVb=dYcUu5Mo04Rp2ugsMzjYFEg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127032448.2631400-1-piyus@iiitd.ac.in>
 
-
-
-On 11/20/26 18:35, Ian Rogers wrote:
-> On Thu, Nov 19, 2026 at 9:26 AM Kory Maincent <kory.maincent@bootlin.com> wrote:
->>
->>
->>
->> On 11/19/26 18:10, Ian Rogers wrote:
->>> pd692x0_fw_reset() and pd692x0_fw_write() return negative errno values
->>> from i2c_master_send() directly as enum fw_upload_err instead of
->>> FW_UPLOAD_ERR_RW_ERROR, and pd692x0_fw_recv_resp() ignores negative
->>> errors from its trailing i2c_master_recv(). When a negative errno is
->>> propagated to the firmware upload core, fw_upload_error() rejects it
->>> as >= FW_UPLOAD_ERR_MAX, logs an invalid error code message, and
->>> reports "unknown-error" instead of "read-write-error" via sysfs.
-
-...
-
+On Fri, Nov 27, 2026 at 08:54:48AM +0530, Piyus Kedia wrote:
+> rxrpc_seq_in_txq() masks the sequence number down to the queue size and
+> compares the result with tq->qbase, but qbase is a whole sequence number,
+> not an index.  A new queue is only allocated when send_top + 1 is a
+> multiple of RXRPC_NR_TXQUEUE, so qbase is 0, 64, 128 and so on.  That makes
+> the test wrong in both directions: for the first queue it is true for every
+> sequence that is a multiple of 64, and for every later queue it can never
+> be true at all.
 > 
-> Sorry for the noisy diff and dense commit message - you are right that
-> pd692x0_fw_recv_resp() (where fw_msg_buf is zero-initialized) and
-> pd692x0_fw_write_line() didn't need touching, and all that type churn
-> buried the actual change.
+> rxrpc_input_soft_ack_tq() uses it to decide whether the tail loss probe is
+> in the queue it is looking at:
 > 
-> The only two lines that return a negative errno (-EIO) as an enum
-> fw_upload_err instead of FW_UPLOAD_ERR_RW_ERROR are:
->    1. pd692x0_fw_reset(): 'return ret;' when sending "RST" fails
->    2. pd692x0_fw_write(): 'return ret;' when sending 'P' fails (whereas
-> sending 'E' right above it already returns FW_UPLOAD_ERR_RW_ERROR)
+> 	if (call->tlp_serial &&
+> 	    rxrpc_seq_in_txq(tq, call->tlp_seq) &&
+> 	    test_bit(call->tlp_seq - tq->qbase, &new_acks))
 > 
-> Would you welcome a minimal 2-line patch for net-next (without Fixes:)
-> just changing those two returns to FW_UPLOAD_ERR_RW_ERROR, or would
-> you prefer leaving it as-is?
+> new_acks is a single unsigned long, so when the probe is at sequence 64 and
+> qbase is 0 the test_bit() reads the word past it.  A peer that soft-acks
+> without ever advancing firstPacket keeps the first queue alive while the
+> call goes past sequence 64, and KASAN then reports:
+> 
+>   BUG: KASAN: stack-out-of-bounds in rxrpc_input_soft_ack_tq+0x467/0x530
+>   Read of size 8 at addr ffffc9001363f848 by task krxrpcio/0/9662
+>    rxrpc_input_soft_ack_tq+0x467/0x530 net/rxrpc/input.c:959
+>    rxrpc_input_soft_acks+0x2f0/0x4d0 net/rxrpc/input.c:1014
+>    rxrpc_input_ack+0x6c5/0x910 net/rxrpc/input.c:1199
+>    rxrpc_input_call_packet+0x1db/0x250 net/rxrpc/input.c:1290
+>    rxrpc_input_call_event+0x16d/0xc30 net/rxrpc/call_event.c:338
+>    rxrpc_io_thread+0x534/0x860 net/rxrpc/io_thread.c:531
+>   The buggy address belongs to stack of task krxrpcio/0/9662
+>    and is located at offset 40 in frame:
+>    rxrpc_input_soft_ack_tq+0x0/0x530
+>   This frame has 1 object:
+>    [32, 40) 'new_acks'
+> 
+> Compare the base of the queue instead of a masked sequence.  The probe
+> detection also starts working for queues other than the first.
+> 
+> We found this with a syzkaller-based fuzzing harness driven by an AI tool.
+> 
+> Fixes: 7c482665931b ("rxrpc: Implement RACK/TLP to deal with transmission stalls [RFC8985]")
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+> ---
+> Tested on 7.4.0-rc1 (63fe746a609a) with KASAN, same config and image before
+> and after, with only net/rxrpc rebuilt between the two.  The fault needs the
+> tail loss probe to land on a multiple of 64, so the reproducer walks the
+> transfer size until it does and the rxrpc_tlp_probe tracepoint says where it
+> landed:
+> 
+>   before   pq=0x40 (sequence 64)   KASAN: stack-out-of-bounds
+>   after    pq=0x40                 no report
 
-Yes I would accept it. Thanks.
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Reviewed-by: Simon Horman <horms@kernel.org>
 
