@@ -1,62 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364344;
-	b=Y60m2w0SRm7nuFlyQ10YCoNtdKZfjHxQicUMCFMqXnF/fXy4sY9DJbtHIlOQ62UglKMI
-	 dxzX+mwkcrNVck3aN2hISMX8r6ySkoAK4sAnU1P2otfk1SpwYPEYKb5iqsL0Iqt9GcfCU
-	 u38i0IlropTy9LlFTxLGIfjNztkvFd3/gAk+GdgBNrFTFb+mqr2bqZMV+zFiOG8mdf6kK
-	 ugvRM0q06TnQLa5ssy2XV5nbTHR9p1fHJugvq3FH4sYxwIfWVOKIHeDo4cgrI+NSbRlfg
-	 wCwFbae7jDVi9xMfvpm1upNFaoPtQHmPYN/+DhZ96k2h81yJsi9fcu4wBZ3Av5kastQ==
+	t=1796364389;
+	b=0bKUW2RLiWueTW+S8KLR7iwGOgPu1LjuqirDQpGiG/4WmQecDmTEsX27ORzj6w/GbQzm
+	 xqGLZEIFaQ9QWLkEYItCRCjAtMxyCiltSuEFu5kbZ9ay4tXMLmWx4uSQXn7EQ+xMB5VYP
+	 EH1XhJ7zqpYjcUWsu4Z5o4lIf9Xn54SKGzs+jEfpl5Z9VjI0YPq1aOrf2nL+J2ITea8Qx
+	 63Fv06DmG9sxvoRawVIfq3Ld2IUECj/zo88l9BHis5IFmAsFL201VdAz4lPSd7ZPJMktb
+	 xAObVSNBmg8Q/Wqlzne6T7ck2ep2o21P7imNkDGDrOzx1hMRzP6hTvic+3lzLCudkbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364344;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Newsgroups;
-	bh=EqTAg1SqggMjCAYKzPf8bbXYRQXhvlTxdmQ3eRKNwak=;
-	b=Q/dFXfYxmEcPbcwnQoPTPFuTnzlHKtebKRkToLZo85wNzY8MoHiO3g88vsUqTUDCmkNO
-	 gC+Gu57BKFwpWQ04oDZO50lwPFACQkLftO5RbZFJkyKLcjV1PToQSRAV0QjajxSk2AQh5
-	 McgG33TslCUKrocfP3Cu/ATNfuVEFWsCUKAAor6rk9D3fc/n6FrkBRZobyn3mNr6x3sRf
-	 RAvSHaVdDwbnnpnGyjNWUWN3Ajg2t9alrxWRcmMfzXG5PP9InqAqdd1HUsMAI2u3Cy+S3
-	 qXFVL+vklOpHyVIWw0/zBq6esAQtw0gRnXAmrGiwHIdT9OIPHUahOUUdcBz0qDb3ujg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mTOsy4eZlBWwASL42QAqLXlsd9Rb887ffp7FN2DUMMA=;
+	b=uMGqjU0f0vvKF5EcktvmP3GXeDYT3sB8ZKdkus3IcIWDD4AD9mDSsuDxBjIFH0Ghflcj
+	 kx4WaUVy7qBxXYnYnHw6hWFDA3RR1MUuiESYOl5UDDs8ZnsYARuiEm2Uh149KIVnRE+Df
+	 aOWpawLUyEM3Sy1KYwpY2VLV8Ic7FtPz3o2cxElkyUydEmoW34qTdhv4Wf8cWKzvLlydP
+	 aQKKWO7SX9cdFFNc758SrSY7MxpoZ2mA2BHhOrS3oZOHuRiCQm4iPXTsdaFHadda+xWqk
+	 CPSO5TOIMQUKrbRLF3WAU+9X7GDZeIUdSajGT+R3OKojXSYo+UgXThl7fjF/ioJna7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Vw8R+pNK;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b/qzJjVo";
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1D2606A322;
-	Fri,  4 Dec 2026 06:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F1D2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B777606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B777606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Vw8R+pNK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
-	content-type:references:reply-to;
-	bh=EqTAg1SqggMjCAYKzPf8bbXYRQXhvlTxdmQ3eRKNwak=; b=Vw8R+pNKx+4Zx3sVswkhHwrv36
-	SMb8clW/Yzg5qDGPlBNvafPeWoGiG4FIvZExE1gkP+WNEeABSUUBp5jTAwHAFJFD5DFXzshPd6dBT
-	9kU5ybJ169dQlIRC9Sz5hTlZN7XKovLIUK33TPOiOQoU6dBb+UXB6VACJI3hAT8TVF/eL4RRh+EAA
-	6hsrdYJR6UYlXjktHe2R4IslXwy8oIcKZgUcUVI8//do7lD09jH20XbiBS47cTfQ1ZdcRAUAPMWQl
-	ay7NIk9tQ4fkx2gLuARZmfqf8LeKqOaiOp1SyhPyMSLAnlqhrsuSC/A2G3o3jp80FeEkPv815+hMC
-	qlQgw87g==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMQO-00000005FBg-0KP9;
-	Fri, 04 Dec 2026 14:05:41 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:05:40 +0800
-Date: Fri, 4 Dec 2026 14:05:40 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: shyckless@gmail.com
-Cc: clabbe@baylibre.com, heiko@sntech.de, davem@davemloft.net,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-crypto@vger.kernel.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] crypto: rockchip - Drop the runtime PM reference on DMA
- mapping errors
-Message-ID: <axJYNOru3FostXVK@gondor.apana.org.au>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b/qzJjVo
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c10dc41270so547379e87.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:06:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796364386; x=1796969186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mTOsy4eZlBWwASL42QAqLXlsd9Rb887ffp7FN2DUMMA=;
+        b=b/qzJjVo26U8WGc5E9WJkA6OcU0pByhDmGiTBKG1EvhrLr4ALmtRsJlw5qiBYrLhbE
+         3MFvRl2B+xgU+5MF3q+m8h/d1gRlHgfWsGjcybpptMmvrieFeONf8d9xot5nPGTO23eT
+         6QsXnIliy6okMTnudMpIuHKXm3iJzir0WIezoygRxL5JPni8UzqB19v2R77D4pRac5Si
+         h26bvgd16BkIoa5rGPRHJFgasmLEP8ZvTa+F5uDbXRH0ntv5AgTpdVjh8JiyDADHhysK
+         RYuCYk+Wwt874U/D08aPgNMCR2lLkfex8ZCRN1w/FRybdp7HUW5hKGb/aIGj5kTt+6Zz
+         EvGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364386; x=1796969186;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mTOsy4eZlBWwASL42QAqLXlsd9Rb887ffp7FN2DUMMA=;
+        b=GEfht8GL3qqZHuPdS83VU8D5jmFPZaOCApKU6h/R8NUE58NLp8lT1zupw02yfDiw5Q
+         DVaKzdmrwHv/qAlavB/nVyNjeuiYGU9prJxJmKbFGOgHW5GIy1fhrbMfUZRRTHJxRLCi
+         Unf7EmM90uXuwMq8pnAWOsPcxTTfStLzmiyYOPvckJpGPumNWMjHILJ5IkIfiUzrBzwk
+         K9+TaHA+FyGBjvQN8AamZCU/P7fpF8OYGiVe/jdUq1xI/0kbyTb8DEcboZhGnW1Ivtpo
+         C8hpivl6JjxKwxgD1AGTxa+AMuTzLMk5JONXej1719kmpCc3q/olNSu45DKS+bQfcmhh
+         4PRQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0677Az4a537DrZ4NBFy50eeVybEIJvpscW7deA+KQXz06+mBNzgnCZbTrJSfezy5Y/h9XRBtmPK2hK/0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iXlRSiiXVv2I1e+CChrUfm/4ZWAgX03KILFkINkRiFIPyYhWB
+	bksRgeMcgRUwM/pb0zpniZ23d46DEVY9KUWLI3zQsBRYHrE4cO3ZwNVA
+X-Gm-Gg: AZFdTZevrKs+RqyVPRqxHUniyNe9aKZjnExUt+PN6dKyglt8LV1oJ+Lsicy3Or9uEwz
+	7/6QixHkSYjMhKjlfEAQ00dR8ehsTh48TQPI/7s27JNRHYuGx5DGvZsQiQSVLM8e6SbCplncirs
+	JZJphLMLDG1oKFBL0GDiKUs8GlE4NTedZzANkjrYElszg+03L5Gq8unfQDrTkbJn/UOYQtcwMt5
+	TlWr1+ixPCKpl4DbTC+LWSEdtd7mAmSaZhUAGdN8TqARlpZ87KUiY/mp+BIl503H7NxQ1NI2oDP
+	PCJ8XycwAfP6EIa6ceeOeTo4iv4UJZ7Z64dxlogycS1afbEbMVdonUUz9R+C/D7xLVVmCsDAi87
+	J2E7vmt9INEknGxOlbz7+z2uhFnoy8o7wVUB2jYLnlH2QlGpZrVvkgCK87xgcJkgnxytwewjeyC
+	gvxp5P7XbIUgHrj5cdKpakOoFcctFIsLUEHh+jNYjfV8dzsAJ3LrKyeaJrGn9mLR2Su2eWw8Jgl
+	bu2eeaIrEnnv2D75yYITXWB/+UvpbJ+H6hwQe9aVSbYsSm8wFBLMg/q8mf5rolHzaPQxdoLmGSj
+	BfZWxlWMy+rNk586eWRVVPiyNGURyo2Z8CChgJd8ZK/7vNIPWbaKh6f8LG6Gn4GdB5xg+qY7DMG
+	FvjOLeU4Y0g==
+X-Received: by 2002:a05:6512:b9a:b0:5c3:3776:a345 with SMTP id 2adb3069b0e04-5c3861cd7eamr212788e87.61.1796364386084;
+        Thu, 03 Dec 2026 22:06:26 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm340857e87.69.2026.12.03.22.06.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:06:24 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH v8 0/4] mfd: aat2870: Convert to use OF bindings
+Date: Fri,  4 Dec 2026 08:06:01 +0200
+Message-ID: <20261204060605.20688-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,40 +108,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-rk-crypto-v1-1-8fb89152fac0@gmail.com>
-X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
+Content-Transfer-Encoding: 8bit
 
-Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> rk_cipher_run() takes a runtime PM reference with
-> pm_runtime_resume_and_get() at the start of every request. The normal
-> exit path drops it again at the theend label.
-> 
-> If dma_map_sg() fails, the function jumps to theend_sgs or theend_iv
-> and returns the error without calling pm_runtime_put_autosuspend().
-> Each such request leaves one usage count behind, so the device can no
-> longer runtime suspend.
-> 
-> Drop the reference on this error path too.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: 9dcd71c863a6 ("crypto: rockchip - Add support for RK3399")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Compile tested on arm64 (W=1). I don't have the hardware.
-> ---
-> drivers/crypto/rockchip/rk3288_crypto_skcipher.c | 1 +
-> 1 file changed, 1 insertion(+)
+Document Skyworks AAT2870 into schema, convert existing driver to
+use OF bindings and remove platform data, add support for
+in-supplies.
 
-Patch applied.  Thanks.
+---
+Changes in v2:
+- fixed led-max-microamp scaling
+- fixed max_brightness parsing
+- fixed regulator init_data and of_node passing
+- of_platform_populate > devm_of_platform_populate
+
+Changes in v3:
+- removed max-brightness property
+- switched from dedicated max_brightness property to dynamically
+  calculating brightness steps
+- update regulator registration to use mostly core regulator framework
+
+Changes in v4:
+- set max_brightness form aat2870_bl->max_current instead pdata->max_current
+- switch gpiod_set_value() > gpiod_set_value_cansleep()
+- constify aat2870_regulators
+- max_current in bl switched from int to u32
+
+Changes in v5:
+- drop max_current from aat2870_bl_driver_data entirely
+- remove legacy gpio and mfd core headers
+- headers in aat2870 sorted alphabetically
+
+Changes in v6:
+- led current set to default matching driver behavior
+- max_current initialized with same default value as pre conversion
+
+Changes in v7:
+- rebased to be applicable on top of devm_kzalloc_obj conversion
+
+Changes in v8:
+- removed GPIOLIB_LEGACY dependency
+---
+
+Svyatoslav Ryhel (4):
+  dt-bindings: leds: Document Skyworks AAT2870
+  backlight: aat2870: Derive brightness steps from max current
+  mfd: aat2870: Convert to use OF bindings
+  mfd: aat2870: Add support for VIN and IN-LDO power supplies
+
+ .../bindings/leds/skyworks,aat2870.yaml       | 124 ++++++++++++++
+ drivers/mfd/Kconfig                           |   1 -
+ drivers/mfd/aat2870-core.c                    | 133 ++++-----------
+ drivers/regulator/aat2870-regulator.c         | 160 ++++++++----------
+ drivers/video/backlight/aat2870_bl.c          |  78 ++++-----
+ include/linux/mfd/aat2870.h                   |  95 +----------
+ 6 files changed, 264 insertions(+), 327 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.53.0
+
