@@ -1,60 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385847;
-	b=tXOyqqbp+PG1fyJwHT6xi1Dkmq4XsfcWNLjNGoMtP6SY6vZTEZj4T4EzQQTaU9stYA1b
-	 BvAuu+BXuVMPBJSWN05iaF2LNLynbWTw/R3dDrbCsT2Hqc3W/YzNITB3LY3OmKDRuOYfi
-	 zn2lwbq2aPPcDbXtIvHFXAX8dQ772NWRliCObRlhYZHS5RIIJNUFxid4dSAqYt+pkwGaH
-	 WT5VDz0z7EX+c0piJF3JObEwuYfzk7FxWl0JloVIxrjTTw4YNmQB6WuKKQwRNsPUaKWIm
-	 yRGK8Ta3V5bIG6FjYOrf6N49XMoP9iUcRtkgnpMx2kSQjpoqKPhTNiEY8KKyBs2rWNw==
+	t=1796385904;
+	b=nNZscl3e26+ej6JADCcYPJCSUArOZXOQR0bK6GFD/6SSv9HuWUVrcAbIoX6lKECPJFWi
+	 7f9awCVaBx8K6mkaNWWSR+z+r6J3KV5PqC5uIyrydR+L6dhA3xBi/Tj1ZipHlfVR0kJc3
+	 YafkINeBnu+L2hwcORZ1NSgQm6MrerLdPFD4BvjQcj7uqui+biseAXWnyjqKSBlqpiH9V
+	 OTuPIkq44HmMf7B0zWqAlbRVnv5TYc+lxXezwRioGMKVlUKU5OrMWVVebt1rHaUxsEdjC
+	 1ezzwzAHzblD0VxzYAxKhdjHctQkWGUGkryqACB27hD8a/4dUcbuNq7gXZ3IneUzlVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385847;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QO4ewMu2n3CwVTwPPjp30zfCxPgKcw1eFegbJ81Nrbc=;
-	b=nNyanI9EwJzpnbaRs3EvOnoqskStPbh7f1kVJsQz91x70AgMFes7OyfZXBq7BZuuRmY7
-	 Jnf9f5knwDxH6ZMhmA7gxGjNaGpONoBQBs0d195M6oWy2+ifjLRvc7sbb8Gl/Rj8hUMem
-	 oWXy37Xx7GajYDWSiJBMtptain5WAWv366rCRcDpL8Pk/vXs2xcnQ16LWd9DSMbJZtcH+
-	 lBR1gOj/7mqDsU6uE6/xZPigx9fPZlGrNr7wasCvISj4lSIVmoIBQs1KvNJz6P6Ai5fWD
-	 Yaqgby9eaMWfP6NlczDFeQOD3cWNmMmGA66/dkGaEICB9XeP3DtRc2aStYwRcc/C67g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385904;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=luTwmA+Z9Z1L8tL3NMTlo3YGKqvb8ySFVH/J7u/PAgU=;
+	b=HMbHX6naJh0BxpuSYo4i95u2WaJ9e6UpcQzNHUF6rZABJmbagBpSCqgIRt49WEqb5KJ+
+	 nd70M+BpVPpc7iiYJGbDXqUgrP3ChGDuDBPZ7ZiVbXHALUZjdK9Lei17qJb75wwbtBLMo
+	 ReDTryJswnMjC77iDVdSDmehNopdRnthyfhNfUcmg1IcChX+CuSXKHqG36898Rb9XrQMa
+	 ooJtHcgUm1Ee3G1SUeIIv0exffNke3dPraGCQWdZQig7pvMlwmeJWWbJJZv5qKH3XAQN9
+	 JOfyRMKYrbnLnjCGoc+EMdr/hcLPbyjR9SpZzrq+0txJFAcxuHfbMyIIRU/pAYeZRtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B7bCyCF9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1HPnUca;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989BB606A333;
-	Fri,  4 Dec 2026 12:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB8A606A322;
+	Fri,  4 Dec 2026 12:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B7bCyCF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163B61F000C2;
-	Fri,  4 Dec 2026 12:04:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385847;
-	bh=QO4ewMu2n3CwVTwPPjp30zfCxPgKcw1eFegbJ81Nrbc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B7bCyCF9eBjcW0CWTJ9oVOYZi5tXpKe+QaXKVaAoW0erO3pltyntScBToqoPHGXiT
-	 Yl3jZD8ydMRMTekNaSeQoLM4+i9SmvJzDtmHsGd8iwE+MqBBijQ0gd2ZJxFZeVEhrZ
-	 VFVMNJh5SENE71qIFRbtb+35Y2my22k5/YAlXPWY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Ingo Molnar <mingo@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kyle Huey <khuey@kylehuey.com>,
-	Luo Gengkun <luogengkun@huaweicloud.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0715/1167] perf/bpf: Mark perf_event_set_bpf_handler() and perf_event_free_bpf_handler() as inline too
-Date: Fri,  4 Dec 2026 19:02:22 +0900
-Message-ID: <20261204100720.692792260@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1HPnUca
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66371F0092C;
+	Fri,  4 Dec 2026 12:04:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385903;
+	bh=luTwmA+Z9Z1L8tL3NMTlo3YGKqvb8ySFVH/J7u/PAgU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m1HPnUcaDpl/u7kgTSjZGAY9djMixdZiJdHDikg5sLYjygkCR5xi8bZW75w3nv3G6
+	 jxpKHLPnrJJt4em+uRWzxW0fmW1kcMdSwRz8IN+V9hmuQsWA5p8nvop1z7kYtA2DdL
+	 pi0X3m5O1HJJ7tDiiA9EA/YvJZBJU8HN2HnuDDo46MZeGTPcZWw0uw0BnamyeoFQ2S
+	 9psmlVqNbfgCSD1wOPtDr00xtl1us0vTaq08jgm1UVSvOvfuc4VrbJijjWvyCSevD7
+	 SL/9A+zcBEq5sW+ffcIMc1Mh51G/Y/K3b/BCUYfmLfQoFq8AdYn9wf/NLFTr57ufBK
+	 qvCflCq5IL4DQ==
+Date: Fri, 4 Dec 2026 12:04:43 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 26/32] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
+Message-ID: <axKsVUeksV8TnfCO@gremlin>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,61 +92,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-fixes_core_3-v1-26-f66094116801@kernel.org>
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On Sun, Nov 29, 2026 at 11:06:57AM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>
+> try_to_merge_two_pages() gets a page (not a folio) passed and can end
+> up splitting a large folio in try_to_merge_one_page().
+>
+> However, cmp_and_merge_page() does not look up the page's folio again
+> after possibly splitting it, but compares the stale folio against
+> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
+>
+> Consequently, we can end up locking a folio we hold no reference on and
+> never unlocking it, but unlocking another folio that someone else might
+> have locked instead.
+>
+> Let's fix it by looking up the folio after calling
+> try_to_merge_two_pages().
+>
+> This has medium urgency, as ksmd can leave a folio locked.
+>
+> Fixes: a35d8872dae7 ("mm: remove PageTransCompound()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: simplify comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-------------------
+LGTM
 
-From: Ingo Molnar <mingo@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-[ Upstream commit 854dd99b5ddc9d90e31e5f112462a5994dd31810 ]
+> ---
+>  mm/ksm.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index 444bb7bb62cfe..90cc83275764d 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -2361,6 +2361,8 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
+>
+>  		kfolio = try_to_merge_two_pages(rmap_item, page,
+>  						tree_rmap_item, tree_page);
+> +		/* We might have split the folio. */
+> +		folio = page_folio(page);
+>  		tree_folio = page_folio(tree_page);
+>  		/*
+>  		 * If both pages we tried to merge belong to the same (large)
+>
+> --
+> 2.56.1
+>
 
-They can be unused with certain Kconfig variations:
-
-  kernel/events/core.c:9622:13: warning: ‘perf_event_free_bpf_handler’ defined but not used [-Wunused-function]
-  kernel/events/core.c:9586:12: warning: ‘perf_event_set_bpf_handler’ defined but not used [-Wunused-function]
-
-Since they are both single-use, mark them inline.
-
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Cc: Kyle Huey <khuey@kylehuey.com>
-Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/events/core.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index dd7397a162f1a..fd71555ccc48b 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9632,9 +9632,9 @@ static int bpf_overflow_handler(struct perf_event *event,
- 	return ret;
- }
- 
--static int perf_event_set_bpf_handler(struct perf_event *event,
--				      struct bpf_prog *prog,
--				      u64 bpf_cookie)
-+static inline int perf_event_set_bpf_handler(struct perf_event *event,
-+					     struct bpf_prog *prog,
-+					     u64 bpf_cookie)
- {
- 	if (event->overflow_handler_context)
- 		/* hw breakpoint or kernel counter */
-@@ -9668,7 +9668,7 @@ static int perf_event_set_bpf_handler(struct perf_event *event,
- 	return 0;
- }
- 
--static void perf_event_free_bpf_handler(struct perf_event *event)
-+static inline void perf_event_free_bpf_handler(struct perf_event *event)
- {
- 	struct bpf_prog *prog = event->prog;
- 
--- 
-2.53.0
-
-
-
+--
+Cheers, Lorenzo
