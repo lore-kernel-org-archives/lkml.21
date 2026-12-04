@@ -1,97 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420841;
-	b=K4DOcDohpqpeICzXZLWmmsr/pAgJ+WrbKT0cU9GIO0J9MtbaoZitsC0yuTJKumlIjo49
-	 nYatiAwynetZw05/GOoaP14UM3dnst/XL8WLKiSfW1yRJsoeC9yOTk/Eci0ag8WqkmCVD
-	 /CnUtwtBZT63luFWtlNN7XKdcXDGYYHYR2McOeEYVbo/u8Z78wCejoUGuG7VZ8MCN2tfS
-	 UU2I5SpNugX/Hgu+bimMHZLetbUblcpcaQXXDKYYbUeMzA3OPcvUxRhnw1c31f/lDYMes
-	 syky+WWdRZxr4JaganfDaNPiDI/YO12jI1NuHAzHjmywJ/sqRzyCgFCsTSd02jNGMMQ==
+	t=1796420857;
+	b=bYxfqH/Zl6calymCjZDII7BFrsKhV5SVSVGibJwKK5wA0vWK2qVUd1Q28g1rcSVCsCNo
+	 zwo2waBwJJmTHc13UQYtBCAu0a5sSoc1dz6kIUo0E7sEGgZNZiQ9VfxHPVjyJF0WyNq71
+	 MrCK6xZ1f29OySswfw6TixFeIa/UecMlDfFhN86/GYV7x5P0lu8E9rYIThv7k/8gdxK7W
+	 8zBtBWZzawJkJVhujlHA27u4EvWpmMDwSIiICI3FJRoC6DPiXvgSqWkDoAUw4p5jd/aio
+	 IijkFPjVba4nSUWhF1CBOa2Vhwg8Wb9ykfy6YQoT5T4EOyIZPFNt1JlfXZPqg9XJItg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lNHTTsztRWoO1bB2feUsDBvTzU8Y/3VYNCJkZ44mLHI=;
-	b=ABAKeH1fuy1vhT3RSLDOecCjtbPJS8ox7xKZAelyTiNUzVSXqJQEXRlQWDNFXH27/luk
-	 1QrfYOs8/k+jUa5ef9EwIIHo0AwJWnPz7bapBgvuB818TmspMm/zy/JdY639+LBf+oN8L
-	 B9rZDiAzs6ldOAtCcK+NO79vd6y2v4c+65SrJQYOQmWeeJpShAV9Zq4ZuVLbKwli6VSxO
-	 8a42Jw48d2KUqWFojwYuySLmonAGG5/jl1OHz6lofvtNZdKBpb+kEDJmvbBl2TjpuuUSn
-	 tavt7cHB9AHlwddADkFbfQyP/VG9OpVh2/1M2+ciZxx87eExci1O16v+d4zkRklsAcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420857;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Zz/a9Sjg46t4bwC71T5AUscWepW5rrNL+E8PeLUekUk=;
+	b=GxJZT7OCaRipXQGM+l7AEE5VWVCQO+mOBlovOXUBYbj9SmAE41T7/NPm2ICvcNXmfHRe
+	 W6rie1aw76mek6GYB3Y4ZZD5KHb4kuHzjSFgbYXHxFTb5S/y/TNrNufld6OnzHWU/6Jsl
+	 3DMKp3QVaM95aAc7ctXWQVQ23JjGRocpA30Vf7s8gQAQmSl7tdplh29zGFUbDHwD/2Foy
+	 bKqFA1AZ9oID5opBTmpQNVHcJojt2X+tt3utwXWoFxF+/UuwEWmDbOsgEQJJxzDTpxf/U
+	 TFUsjVRVnWIfvT29AJ7tlLt+hgMBT4IzCb2lEWdx/cXbBpAjes7WkI0DuROF7GWT0pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ta/0Ml/l";
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=JMHtsOUB;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA70606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:47:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA70606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C871606A322;
+	Fri,  4 Dec 2026 21:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C871606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ta/0Ml/l
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-15ea896ddc8so1891860c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:47:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796420840; x=1797025640; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lNHTTsztRWoO1bB2feUsDBvTzU8Y/3VYNCJkZ44mLHI=;
-        b=ta/0Ml/lJ4qdOfTer9dhs4aeD/Ov17x+j90L6yCVOujlSSY28mI2UDW0mOQpL1PkmR
-         zVk6cz9nSt366bmdC6WpZ6X5wipkWMbe+wxDsyFJS1cnS51uIK37m7eDKIPAMZtNNL1T
-         vLvhy/Hye/czM+RX6OdSePlxmDe2EOXnM90i4+bVaqP21CFH4Wa1sJV3pL53Tx9wFm7c
-         XFQLKsHfXzkQNjPdCB0LkfjpxGmcFVqRpNQxk/xiILWr0YM4Be31dkaZ3CV4pM+9bsgr
-         AjMGE0GOIZ2vX5PlUwqixzBeewjlsTHGRf2WN6FTS3Bfs/6+rxWMMfrR2skik6oYQZoV
-         Hrrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796420840; x=1797025640;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lNHTTsztRWoO1bB2feUsDBvTzU8Y/3VYNCJkZ44mLHI=;
-        b=m4kvwIJ0SmGT/zgOZZhcBdyiQ4iIE+LcHwH8LCSE7cmWgP9M1oigvL/2fuyaEU0UWU
-         FUxeyoRkTGG3HQDzrzceifIKYTaQOslM8O47dGeWVu+uU1hNAjZ1AFHo7QZwC2SmOrbT
-         4KpW0pH7cAlby6yBgD7cVUp9lgoVQdvp6FKTBZ3QTofby3AxVAtcJsNVdFrJUX9qKSjo
-         HMLWT+i6MHSZzjYqcoRhIdKOrqG8GrhLwXfI3Kio3kenyD5PbefxvW4a47woj9pNV/Bt
-         HgYAeO+OyCji/SSrSc+yZL+zY9jDh6nsSyk19XH/BDvEZy7yiBDXaguEBhomkxWJNq+g
-         JATw==
-X-Forwarded-Encrypted: i=1; AL+hErHM7zf0gpN1sWIENAiHDtUiWzbh3f/UQPLOyntjuRZ2TD3eKmtT/WiY1+Yb9koaaTqcQsMcTjyyqeHJpUk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Tt4T5EYfKFKRPCGohd5A1rI0Ke18U+AZwOUL4olASzDYhEVAF
-	1g3s7DTqKnHWNs/Bf9MxBfv2MnCBlrP7JA7XJBBB8BeYLPCLnxxzdQ+c
-X-Gm-Gg: AZFdTZfms0zh1QD5eu1aHxLCGusbn3XOueL6EhHbKx3BPIqRQeoWBZJHnMk40rUIN1Z
-	cKRYXFlExQgSJdMwrcLH5/EK1GSNQ9nl8fro6Lg61AOCOfQdIGe34fpIgv47l4vVM8t0EU+3RAP
-	7KqjxbFMWlgt/CFXh2gX4akaKWY4yku56y233AS8J+VMAYUcmHl443yjWLlRLcISdkCrx23XKrS
-	1donruunxtIEfSjVYGZy762kwuzj4ewPH0r0l4tDLfZjztou7JLT5eEnZQliCSk9U797paxUh1D
-	2lQpx8EFOcuZRx/oqyUfrb5yQBekcsbepkQR+E4OeBkkWXws/cWcHT/72oDPZG03b/TccyhX8Io
-	ysHP97K/XL0sx6V76tqhcIX5CQbykJX5V+rqPaDp9qVpLNAIV1RBj16VsskZQNNNQLJTm/v43oj
-	3yVZEVjK9ZxtAzz5GELUbde3s0sSqQjPkFSf6N15eJfzCDgyRM8vYRlU8nYfEFHJmWEcn4FPwZ7
-	tzW4RAxxWE93dsClRwCsoEfCQ4Nc5DwHV2AxSDLIi7+AubVudZY9/ZAzVV16Dla4rpHLOLXeHna
-	sBZt5AfMZX0oEgpiimmA+FsYgPU2Kbw=
-X-Received: by 2002:a05:693c:65d0:b0:387:43db:4d5 with SMTP id 5a478bee46e88-38751fc0860mr3203957eec.2.1796420839347;
-        Fri, 04 Dec 2026 13:47:19 -0800 (PST)
-Received: from ubuntu ([2804:2728:23b3:7b01:d70d:b61c:7225:876b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm9868998eec.17.2026.12.04.13.47.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 13:47:19 -0800 (PST)
-From: =?UTF-8?q?Vin=C3=ADcius=20Bruno?= <vinibruno.dev@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Vaibhav Agarwal <vaibhav.sr@gmail.com>,
-	Mark Greer <mgreer@animalcreek.com>,
-	Johan Hovold <johan@kernel.org>,
-	Alex Elder <elder@kernel.org>,
-	greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Vin=C3=ADcius=20Bruno?= <vinibruno.dev@gmail.com>
-Subject: [PATCH] staging: greybus: audio_manager_module: make module attributes read-only
-Date: Fri,  4 Dec 2026 18:47:07 -0300
-Message-ID: <20261204214707.152059-1-vinibruno.dev@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=JMHtsOUB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Zz/a9Sjg46t4bwC71T5AUscWepW5rrNL+E8PeLUekUk=; t=1796420857; x=1797630457; 
+	b=JMHtsOUBkLwo0b1eSMkh5g0h9lup6GTLPOiFa2VdRcwGhjE2w9uVQmMVOhxUHGx9PFu85RTnJrU
+	Dvmn2r6LawOVvg+oG8/Erftluly8PTixDyhtWf7g8raptkIjiN8YRNiPk4KCAYCR/TjMn2Dskl6zS
+	8hql21Jt6ANh8wh6fpc7Q/w07cuaJLYseWxiXdzAYZb5RkTMyJbnM/flC/M0KoCE7E2DDOG0tNBU1
+	QfukN5QOQKK4UjVI4IXVFHWKgyv0s0zyX9bWsmwPkWJD1azQWPx6EfGtfejNjUBvsmLHNxcSA+Lja
+	NXiefXf3aqPF1298pgGH8ytJHejld6vAT7hg==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Fri, 04 Dec 2026 22:44:06 +0100
+Subject: [PATCH v3 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,90 +55,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-bl-aw99703-upstr-v3-1-b98b78720ac2@kemnade.info>
+References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+In-Reply-To: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
+ Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2872; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=QveGzfjvIOxl2gg3Kb+HilqU1Q7iDkHJ+vwRR4PDvog=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEzSNfF6p92M/Zx6Mq9xTr+9vE/xm93RpLCEee
+ WvhiOtl2yaJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxM0jQAKCRCEYUX6QCjc
+ 8UWVD/9FGQw/JpnarPI9kJzhWwJTu+6tZ8/+UIyUHSXiK6wInn4uY1x438tsdw9n3628FffpHsy
+ P7Y7rTAH8ZB+UpcmMuFRXo4Fy9Pb00dvqJfWsIZLVRX3XKbfAcFAB4BHGkMOGUE+JtO6MfJ+FMB
+ 2DDzxu/WbbvgC/K6ufITuvjrcBmyIMrASTgvGy6Yf+asLBtXN+h67s+EdGctD1hAUdemwSJ4q8J
+ Eb82P/9CNF1O3u+d7FcrZBxbEVsHmmEJFMrFNGC9nJmJOvmc+vl7g5PMXR8CHNuKI7J+5vNhD6/
+ 2f+OKGY8asZz5BUJ31uofsXLxhih5eSj/teUDaTgMluyK3ZNMNZwZVjG4OQsay97cXEh2JDf8Kx
+ sWMRNdFTkbPSvF74ELXifwI73zkdodgIcPEJ8CMY9YCDVZbAl+1nyWquaIqroPvzwRE7gsCpLHi
+ 667q/O932pkG/6oIaQ4NOoyp4g2YBxRDMMxeQFO+wxy6VTTIURciYF5RSNdmh9YJKWSuD6Cw+0u
+ 0cVLHzVueQ4xCbd4phRrFhM+8bwVaZAXvrrHpskAV7sXu3avXpTWlbLn2kJhuQglBkQLQllEQyY
+ rOpwE10OAGa4LtjLsHHWPdCgH+TNxgDbxY/0aYWzXwP8yKYq2EPcTWKZfMFJgpoQUPZNBdBjHKU
+ KWfnq1EOvA6OuUg==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-The name, vid, pid, intf_id, ip_devices and op_devices attributes are
-declared with mode 0664, but none of them provides a store() callback.
+Add Awinic AW99703 backlight binding documentation.
 
-As a result, the files appear writable to their owner and group, and a
-write passes the permission check only to fail with -EIO in
-gb_audio_module_attr_store(), since attribute->store is NULL.
-
-Set the mode to 0444 so the permissions reflect that these attributes
-are read-only, and writes are rejected up front with -EACCES.
-
-This changes the file mode shown for these attributes, but no attribute
-was writable before, so no working userspace interface is lost.
-
-Compile-tested only with W=1; not tested on Greybus hardware.
-
-The commit message was drafted with the help of an AI assistant
-(Claude) and reviewed by the author.
-
-Signed-off-by: Vinícius Bruno <vinibruno.dev@gmail.com>
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/staging/greybus/audio_manager_module.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../bindings/leds/backlight/awinic,aw99703.yaml    | 94 ++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
 
-diff --git a/drivers/staging/greybus/audio_manager_module.c b/drivers/staging/greybus/audio_manager_module.c
-index dc90cc2d2308..ccd8f0bb84fb 100644
---- a/drivers/staging/greybus/audio_manager_module.c
-+++ b/drivers/staging/greybus/audio_manager_module.c
-@@ -79,7 +79,7 @@ static ssize_t gb_audio_module_name_show(struct gb_audio_manager_module *module,
- }
- 
- static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
--	__ATTR(name, 0664, gb_audio_module_name_show, NULL);
-+	__ATTR(name, 0444, gb_audio_module_name_show, NULL);
- 
- static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
- 					struct gb_audio_manager_module_attribute *attr, char *buf)
-@@ -88,7 +88,7 @@ static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
- }
- 
- static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
--	__ATTR(vid, 0664, gb_audio_module_vid_show, NULL);
-+	__ATTR(vid, 0444, gb_audio_module_vid_show, NULL);
- 
- static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
- 					struct gb_audio_manager_module_attribute *attr, char *buf)
-@@ -97,7 +97,7 @@ static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
- }
- 
- static struct gb_audio_manager_module_attribute gb_audio_module_pid_attribute =
--	__ATTR(pid, 0664, gb_audio_module_pid_show, NULL);
-+	__ATTR(pid, 0444, gb_audio_module_pid_show, NULL);
- 
- static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *module,
- 					    struct gb_audio_manager_module_attribute *attr,
-@@ -108,7 +108,7 @@ static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *modu
- 
- static struct gb_audio_manager_module_attribute
- 					gb_audio_module_intf_id_attribute =
--	__ATTR(intf_id, 0664, gb_audio_module_intf_id_show, NULL);
-+	__ATTR(intf_id, 0444, gb_audio_module_intf_id_show, NULL);
- 
- static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *module,
- 					       struct gb_audio_manager_module_attribute *attr,
-@@ -119,7 +119,7 @@ static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *m
- 
- static struct gb_audio_manager_module_attribute
- 					gb_audio_module_ip_devices_attribute =
--	__ATTR(ip_devices, 0664, gb_audio_module_ip_devices_show, NULL);
-+	__ATTR(ip_devices, 0444, gb_audio_module_ip_devices_show, NULL);
- 
- static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *module,
- 					       struct gb_audio_manager_module_attribute *attr,
-@@ -130,7 +130,7 @@ static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *m
- 
- static struct gb_audio_manager_module_attribute
- 					gb_audio_module_op_devices_attribute =
--	__ATTR(op_devices, 0664, gb_audio_module_op_devices_show, NULL);
-+	__ATTR(op_devices, 0444, gb_audio_module_op_devices_show, NULL);
- 
- static struct attribute *gb_audio_module_default_attrs[] = {
- 	&gb_audio_module_name_attribute.attr,
+diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+new file mode 100644
+index 0000000000000..ae2820f7c6040
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+@@ -0,0 +1,94 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Awinic AW99703 3-channel WLED Backlight Driver
++
++maintainers:
++  - Andreas Kemnade <andreas@kemnade.info>
++
++properties:
++  compatible:
++    const: awinic,aw99703
++
++  reg:
++    maxItems: 1
++
++  label:
++    maxItems: 1
++
++  enable-gpios:
++    description: GPIO to use to enable/disable the backlight (HWEN pin).
++    maxItems: 1
++
++  vin-supply: true
++
++  awinic,ovp-microvolt:
++    description: Overvoltage protection
++    enum: [ 17500000, 24000000, 31000000, 38000000, 41500000 ]
++    default: 38000000
++
++  awinic,ocp-microamp:
++    description: Overcurrent protection
++    enum: [ 900000, 1800000, 2700000, 3400000 ]
++    default: 2700000
++
++  awinic,inductor-nanohenry:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Inductor used in nH
++    enum: [ 4700, 10000 ]
++    default: 4700
++
++  awinic,iled-max-microamp:
++    description: Maximum LED current setting in uA.
++    minimum: 4800
++    maximum: 29600
++    multipleOf: 800
++    default: 20000
++
++  awinic,channel-mask:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Mask of channels to use
++    minimum: 0
++    maximum: 7
++    default: 7
++
++  awinic,map-type:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Map type 0 = exponential, 1 = linear
++    enum: [ 0, 1 ]
++    default: 0
++
++required:
++  - compatible
++  - reg
++  - vin-supply
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        backlight@36 {
++            compatible = "awinic,aw99703";
++            reg = <0x36>;
++            enable-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;
++            vin-supply = <&vin>;
++            label = "backlight_cold";
++            awinic,map-type = <1>;
++            awinic,ocp-microamp = <1800000>;
++            awinic,ovp-microvolt = <31000000>;
++
++            awinic,iled-max-microamp = <20000>;
++            awinic,channel-mask = <5>;
++        };
++    };
++
++...
+
 -- 
-2.53.0
+2.47.3
 
