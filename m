@@ -1,55 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402706;
-	b=tRtNVwf7Lc5l5umRN3/cr82kTmgTIGdGpFFAqgJML8z+9F0wWdCEif8/vVRYdDw5wnVF
-	 kOszsx0WnAnfRrUJGlqszMraI3Q2vk+7RQfXKWMkYeeFEhAhDsy5hRgvLk46IyVo5Ixtw
-	 hSFgVZI+rOyHkCKzdS/YjeTsS+SiBsncHmjDwHk32tW8gfEbCMNIBdlvujpq08y7pGcX5
-	 IjwTGk2DPn1AKnrxgb/pn3OK44r0Nh7gLlFdlUxsWgI37TBU3gDIKYHAnV+hQpQ3fYM42
-	 Cvn7QV8F133ZDml/nCAndB0hBjIebHafQFlkTu0HHDSbFP4VEVHx92We8eLRaKey+fQ==
+	t=1796402750;
+	b=CJnjMzB3vs5ClekrMirkL8xH1zoYXyocI6O+yDVM3m4baFzb3LuHjkC0rzk+nIJQnVXO
+	 13VzzT3Y37Zw1p1d6qr+Unz1Q3Y3C68MbQfXCE4qIVuPYhRUhnho/DvmPO/udUgrTsfr5
+	 6zcSHLZJLvtEk/inonC2KI2vMWHexgNmhwJJqhHHM0Y0Bby5cB/0u3Mh88mQKZMI3gFZf
+	 wm0nse99lOCIbjYcdXTslAAPGXrvfwUn7I+HRbsS9savgtqAk8N/npyd+Nw7G3ItxqW6g
+	 qleP79i994WCEkWnT09WOd5h3qGy5kMGyUXx69ullo/ux9BoHmKl4gZOy24TzDrxzmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402706;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=QiMsyPufjpyJA96/V6s8no9APbzYM5Qz88e9Gp65pQM=;
-	b=bUfCEeg2ma0aCgc0d6m1k00wA8/BNa9/7bx+nB7qDsmhxDko3Zgm2rq+xxVq8EX4j2AD
-	 fPeOORfkEcKW/2T2ZuFckEaEP4j3ahlP18L+6SSDWbuHj2yFrBf4Vkkfuzx0hQvQDtFVI
-	 FFTCUqgFyYe3zmolCIgwoJjGxKHJFok3JRG6GKmkkSMB0N9yktZgGvfZwJmWnAyDZm9oo
-	 HnSPo8jfBOpY6XA0gOTbigVH7za702jQT6N69l+WEmnb4lHJfcta40GeNynRABRtWAqBf
-	 TEJ/YE+GINh5cZh8ymt7/MtOs/rpVA4KGDu9Q8DUIDivvLUl8pldU0UYt2EVGEUoEEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402750;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=4UOcJehuORTPscHa+mkkRbQ/WyBU0hYOSgujpTN2XgARX9ky4Hm1PLBqHKZadSDJUA8t
+	 M1sJbT1TFUBfUY9/ETPlURN38ZBRFh9YBL4UCVfwDtWbaNkTBQnBajOPzhDQ4oIdIO3mF
+	 0b+jn3Uq6aJFLeoFZTjrCrYAqJNRzDcNufF2eI7VkKNbuy1AZjmAKYeSiSuzabB8rT+Vm
+	 vWsTx9/LBBOPa7DQRE3tOnHxuUavwERxi7rEYiNad2BkwDqbiAE+NXqUaxc7YzWgA0ulo
+	 tq2Z8qrNS44hWwoYPpqWGjcLPfvOTKlE3uOFdiIhe0vn/TA0iHaYEm8nL+lwWeSQ+BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7953606A322;
-	Fri,  4 Dec 2026 16:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7953606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=QiMsyPufjp
-	yJA96/V6s8no9APbzYM5Qz88e9Gp65pQM=; b=hRCT5m9uVa05dgM6vmtKMRXK5M
-	FA53WV6Ki8sx34jsfa81N3p7g0oCS6+5PVrUCq9wlDJqMi1vHaM/dyqHBV23W52H
-	85DyQoAqs/1HRs31UmW0QdmQxf+zqtPpN/kO4xGLBxDCBIMMqpX2oTYcwx4z8C65
-	VqxHSrBRb+VJjMVzA=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkD2+_4J7hJrVmSNAg--.16158S2;
-	Sat, 05 Dec 2026 00:44:58 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-media@vger.kernel.org,
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D646606A322;
+	Fri,  4 Dec 2026 16:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D646606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=irwivej5;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=sJlNzH8M
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B01BD5D35C;
+	Fri,  4 Dec 2026 16:45:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796402747; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=irwivej5mkC7+GOmBeGichTXOY8lW6ElLl6Ytb76TlZxBdYBRWwxn0wNGMxCKR+XzwJGjJ
+	2iq1RMu6b2rD6eSJ8R7x1uBPL+X/WZFKikOC4T853kypM6cFb7s1gmhRVNRNsiOkoLS+i/
+	8VK19keuB2X/WyNm1s5A1ZHcByzDQgU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796402747;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=sJlNzH8MMNsPN3wkOlCSo7zY7Z1B5/UxkO5yKoTHDnEgu7Af3X9KXl8nnKjSEtxmSpnM/T
+	YtaeFd5HEKgYS+AA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796402747; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=irwivej5mkC7+GOmBeGichTXOY8lW6ElLl6Ytb76TlZxBdYBRWwxn0wNGMxCKR+XzwJGjJ
+	2iq1RMu6b2rD6eSJ8R7x1uBPL+X/WZFKikOC4T853kypM6cFb7s1gmhRVNRNsiOkoLS+i/
+	8VK19keuB2X/WyNm1s5A1ZHcByzDQgU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796402747;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zn2TC9q3/r5/MMxLB2oLSNSzskJbPebyCkTIXX7SrfE=;
+	b=sJlNzH8MMNsPN3wkOlCSo7zY7Z1B5/UxkO5yKoTHDnEgu7Af3X9KXl8nnKjSEtxmSpnM/T
+	YtaeFd5HEKgYS+AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 67C941342D;
+	Fri,  4 Dec 2026 16:45:47 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id fRNjEDvuEmttUgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 16:45:47 +0000
+Date: Fri, 04 Dec 2026 17:45:46 +0100
+Message-ID: <87y0a5ro3p.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Cc: perex@perex.cz,
+	tiwai@suse.de,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-core: do not touch a removed adapter at frontend release
-Date: Sat,  5 Dec 2026 00:44:57 +0800
-Message-Id: <20261204170000.kern178-v5@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH] sound: Add a generic result header
+In-Reply-To: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
+References: <20261204114122.4465-1-sreekuttan2156239@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,111 +110,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkD2+_4J7hJrVmSNAg--.16158S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWrWxJF47WFWkJry5CFyrtFb_yoW5trW5pa
-	93JFW5KayUtw4kur1Dta17Zrn0vw48tay5Ga43Xa4Yyw4rJr97Kry8t34DWr1fGr97Ar42
-	qwn2qFW3C3y7ZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxU3nNVDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sS11oNdgABsU
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-A frontend file descriptor that stays open across USB disconnect is
-released after the driver has freed the adapter.  dvb_frontend_release()
-then dereferences fe->dvb unconditionally:
+On Fri, 04 Dec 2026 12:41:22 +0100,
+Sreeraj S Kurup wrote:
+> 
+> Add include/sound/snd_result.h to provide a common result
+> structure for sound APIs.
+> 
+> Some sound APIs return unsigned int values but also use
+> negative error codes to report failures. Since the return
+> type is unsigned int, negative error codes are converted
+> to unsigned values. This makes it hard to tell whether
+> the returned value is an error or a valid result.
+> 
+> For example, returning -1 from an unsigned int function
+> produces 0xffffffff, which could also be a valid value
+> returned by the function. This makes it difficult to
+> handle errors when the full range of unsigned values
+> can be used.
 
-  KASAN: slab-use-after-free in mutex_lock
-  Write of size 8 at addr ffff88800aa30690
-  ...
-  dvb_frontend_release (dvb_frontend.c:2942)
-  __fput (fs/file_table.c:512)
-  ...
-  kfree (mm/slub.c:6802)
-  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
+I guess this is specific to HD-audio verbs, no?
+Do we have multiple such cases?
 
-dvb_frontend_stop() already records that the frontend was removed in
-fe->exit before the driver releases the adapter.  Serialize the release
-path with frontend_mutex and skip the media source teardown when
-fe->exit is set: the media device has been unregistered by then, and
-fe->dvb must not be dereferenced.
+> The new result structure uses a type field to identify
+> what kind of value is stored. It supports error codes,
+> signed integers, unsigned integers and pointers. Helper
+> functions are provided to create each type of result.
+> 
+> This allows sound APIs to return errors and different
+> kinds of values without using special values to indicate
+> errors.
+> 
+> More result types and their corresponding helper
+> functions can be added later as needed by other
+> sound APIs.
 
-The debug statement at the top of the function is the other
-unconditional user of fe->dvb; remove it, as this path can run after
-the adapter is gone.
+I'd like to avoid this kind of things.  First off, having a union of a
+pointer and integers can be dangerous, as they can be different sizes.
+And, for a pointer, we have already solid macros to deal with the
+special pointer values indicating errors.
 
-This replaces the earlier attempt to keep the whole dvb_usb_device and
-its I2C adapter alive past disconnect; the release path only needs to
-stop touching the adapter.
+Then the rest is signed/unsigned integer, and we need no special
+macro.
 
-Fixes: 68ff5767ddc4 ("[media] media: dvb-frontend invoke enable/disable_source handlers")
-Cc: stable@vger.kernel.org
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/media/dvb-core/dvb_frontend.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+thanks,
 
-diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
-index 0286da57f382..bdedf6cc8a25 100644
---- a/drivers/media/dvb-core/dvb_frontend.c
-+++ b/drivers/media/dvb-core/dvb_frontend.c
-@@ -2927,8 +2927,6 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
- 	int ret;
- 
--	dev_dbg(fe->dvb->device, "%s:\n", __func__);
--
- 	if ((file->f_flags & O_ACCMODE) != O_RDONLY) {
- 		fepriv->release_jiffies = jiffies;
- 		mb();
-@@ -2939,14 +2937,24 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 	if (dvbdev->users == -1) {
- 		wake_up(&fepriv->wait_queue);
- #ifdef CONFIG_MEDIA_CONTROLLER_DVB
--		mutex_lock(&fe->dvb->mdev_lock);
--		if (fe->dvb->mdev) {
--			mutex_lock(&fe->dvb->mdev->graph_mutex);
--			if (fe->dvb->mdev->disable_source)
--				fe->dvb->mdev->disable_source(dvbdev->entity);
--			mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+		/*
-+		 * dvb_frontend_stop() sets fe->exit before the driver frees
-+		 * the adapter.  If the frontend was removed while this file
-+		 * was open, the media device has been unregistered already
-+		 * and fe->dvb is gone; do not touch it.
-+		 */
-+		mutex_lock(&frontend_mutex);
-+		if (fe->exit == DVB_FE_NO_EXIT) {
-+			mutex_lock(&fe->dvb->mdev_lock);
-+			if (fe->dvb->mdev) {
-+				mutex_lock(&fe->dvb->mdev->graph_mutex);
-+				if (fe->dvb->mdev->disable_source)
-+					fe->dvb->mdev->disable_source(dvbdev->entity);
-+				mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+			}
-+			mutex_unlock(&fe->dvb->mdev_lock);
- 		}
--		mutex_unlock(&fe->dvb->mdev_lock);
-+		mutex_unlock(&frontend_mutex);
- #endif
- 		if (fe->exit != DVB_FE_NO_EXIT)
- 			wake_up(&dvbdev->wait_queue);
--- 
-2.34.1
-
+Takashi
