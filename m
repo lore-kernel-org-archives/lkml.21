@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366303;
-	b=BeRAd9WYw/xqBPsrThPGX2YUfACrgj/tiHVOh6hNCMyT8DjqRo7yYF67GyoNp6KVPumP
-	 8H67Mhck0QUC67Po3OllOAmYjt0ITFGnYyxukZU/1XLmEASeoAELDBE7yWzQ08ScDTG9b
-	 BSWQY2eX2G4U6fL9HZfPURmizecy3h3zlJQ0Bzjo340OYO+DbVzG1eCC1qFzlQeOJoqGg
-	 JO/SMIYy/2A4mlyqHV28KYN0SOIM8+++ecXvFvAwpjL/NdmHMAi/80llbRl557nfGIF5w
-	 RGDNnUb4nlnee1a1bLZeKvcInwhbWU52C7Oaq+esRUXuqm7dN6tKwie6AL6TrtwnLow==
+	t=1796366315;
+	b=m3E9JVJaUGLDuunKfgZ2fQX7wfRGh73DT9bA+rxOQZpORrxkeLc1RVsm/Jyg1urw4h6D
+	 hhX5vbkco72wogXbeZAbfS2hUR+uop8HjUoT714M3AqdxE/YcK0sFpRPpmCnAtcyNs6uc
+	 ZomTh8axcQTrhg90auFHer8hNLR2gr/zrkJ9iWrWGQXWGainyyH2MtjMHbMcZoTq3OzNQ
+	 tnF+WsuQzGFOwVUkCXlLmCTCyUL5HVo35gk+HlBoa5CTHIbfHqwaE3Diz/pwvXpBybrjt
+	 oFFhBbem7bDgsNUa4p5vkoDAeiZkjsQJUZ7Ljxz953hoYIgPBaD64iqsJzoK+NxRjWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366315;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=htIqN8IeARquuGE/ZSuwPEbvuL31ZeLfWdSyn4YSaQo=;
-	b=KxvDz8V10xjuF3wL906bAJ9/QNYyLMX7RuWJXSrnCJ/WdE0w4hA2BO+OXgB4ZUbV48Vi
-	 SBtIgYUF0Vy8rQN7bWLxFUs/JXaFjFVPIBuW1DW1w2+yQ/vnnJgpAmoyyUZypnqXG9sT1
-	 FcBy4e6t5oCemFbI3fZ+Mi+JYRT3Kors4lzIxY4k3YCVWDH88cYUMd3ziNrHTm3Z4mpaE
-	 P/xYbcve5j2ENmRWZSP+Rquh7sbNRrTph2mK8IWE3RS8vXFKLFc3cb719PXxmL9ENH2uh
-	 /zQLlok5xcmnHUqMrziP0MaxnPrCvny+58nDncp6OmCCFejjYCdMr1RFV2y6MlISUtw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HFyiS/rz0OPLFjeawl68HeDWFiOa2NOC5c0NKMe6KU0=;
+	b=UwJkvHUVM8fN14366XeaM2wf2m+6Bz2Wvxl0v3kZ5GT6wHI2Gz5b+yrfOFHsZxTyu+q0
+	 ccgZ/CGR8X5f3bEBLvr0suWUNpTJhKOGRWfgKCP/zfudCQMTV7yc6lljOPqP/5qKl564V
+	 MQPxQ2KfrRIybtojRe8BRywYNDuk/1pAOCNiGCc04M2PiJDuPnj+f4JLnf8E0u56mbZ5B
+	 8eeUBAV1b4kd3Y2FSBEDXvTDIKI15JKR4fEv6pVEZmFFGoxiRFOYdeF4Zrxa5d0wJCP+A
+	 ekXLGASwVycWOLNU8lNxMEmYoDq1B7/RSpzQfH+56B3vl2THea209kjAF2xWPkTChhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kI/l+Ftk";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uIWZ/2Na";
+	arc=none smtp.remote-ip=74.125.231.198
+Received: from mail-oi2-f6.google.com (mail-oi2-f6.google.com [74.125.231.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8227F606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8227F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13244606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13244606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kI/l+Ftk
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so2695805e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:38:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uIWZ/2Na
+Received: by mail-oi2-f6.google.com with SMTP id 5614622812f47-550f311b527so309069b6e.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:38:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366302; x=1796971102; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=htIqN8IeARquuGE/ZSuwPEbvuL31ZeLfWdSyn4YSaQo=;
-        b=kI/l+FtkkkPJuGKRneApZ62g//Lle2oEjkSey14qnbBVVN+8i081J92ua6HlcyP9Vm
-         dMHNbzkUdPWxWTeLjIumZS79CldBDZvd+h6FSo+5VejMJ/rdkQlFBxujixJIak2cQTqN
-         SnAACtKCKBnyexVKdmK9ZufEC6zaX6YGPAtFRsjvIF7IzcteB0s8TwDXKe+Xv8w1R4aS
-         B9kONjc9ekbG/DY74+PiDXeQXuDO5sTeQ1D9qnaA8JFO2Dz3d8WVS/sa6y1ybF6yeONk
-         Dwg1VHeWOkWGlhR+HUtzSgnzir9agfW7dYXKpdWDXhP0qqZEJ+35JFKrZLkWKWnFtO+X
-         2N+g==
+        d=gmail.com; s=20260707; t=1796366314; x=1796971114; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HFyiS/rz0OPLFjeawl68HeDWFiOa2NOC5c0NKMe6KU0=;
+        b=uIWZ/2NaTSoqBycD/KeMkFSVxad4e5dMciOrqekMXfTLWg2x67v/WWf1HP/cvgOmdC
+         dy36ngEODCSdJuHMwLWo9DvqrTtvPGYHV88baIO3segTbbd414WpLjDE39jBxU5xOQxZ
+         KSwJWZTFvYMguiDMUdNSrWcUMg+BrR34XLzBsPzJvBbByJTgD1jkGMPQswom/+Jm8ico
+         QvMXiD9ardfS1OQZl4GDVsq4jT6Ii3QVvyiy7XymM+PzF5wBGGoF16LsC+wnqcpRXBmF
+         po0ooJk0KURv/lemFXEs+fw5DPDXXdylv3RPSGVPdkt84PP6nstcPmkzQs5uvtF5aqcH
+         0a4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366302; x=1796971102;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=htIqN8IeARquuGE/ZSuwPEbvuL31ZeLfWdSyn4YSaQo=;
-        b=cKddR+EDsEQTf3pG/bthSpCkaBVrD6Lo5F3Ks8Ir7RDRGPgiSulZX1YiiNZvBLzXhs
-         wrW7XCcExDqDzdt00c9BwSl69ij6dOrkS/zWf27eslrrs8K35DB8YPSf1SSwTG7LT3Zm
-         7mUDz2jdZCFrH6Wex887P/32rj2swBMf2ybHFtoZPpJ01ng4OM4+8y3WvHWRKSB1h5FR
-         5wzKjiAxOyTfJpe0dRxr0q3fdZcsmkqFaalPLjKADXN5WWHedjc1tT8nPbONctdKxjsO
-         xVe7zWburC8Ur5WqbPw9zNQgnP0oUFE5RzNu09UCZpgUt8hBbATfBFfbDDKmSmO+kENC
-         RJrw==
-X-Forwarded-Encrypted: i=1; AL+hErH01xc0C15wqfMqEgG/DQHspygzX1kvQ6/k/JOKk67H0OzzDQr+cv5Y//8qzIArweCIEbf6g+lmleKwXIo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/InLAR9x/us+1GPpZcFxj4aVIDepjWu6btNK8gXKbSkwMEcFHR
-	l/YnzmP966KbP2T6l40xTTDeqjs7pUEHKtCeeU8j+ZR+ejXOW7e50khA
-X-Gm-Gg: AZFdTZdHbO7KZMzlpjExKbbSOWVC4N8Il8TiMyJUbVuL+D0VmUD5xeTMtgtzG6lBICX
-	x4XVaKf2CBShlb8jjKYLVBexcRZcC6VDfuqj0X9qYN71Ze2pRNaSPafTxSZTnTEao4dWxvsBZgb
-	Q4Pqj3kPJROzZlCCtOxJFcgXJpaahi31u0wBZq8lc/40dMSM1V1wMEXaNlUe8OnzsLB0x9nAYde
-	j0cG5wIxZKvdsm/8TOUNRNiDhQQdSX8bWiLqk4S9X3nZKVP7H5uEbOhN6dbzfBQmhIVYzcT10j7
-	lBfVANKRsuhqv5+g3AkxD0Wn0U8TORnhPFYjf1MUAeAWqS8RDaUz6uHtxhXi6DZxKmbatyBRCw9
-	4OuNtzovIJppRFDGXkZQd+u1FT26cypo/gOp/5S7bijUTZpsr7X2dnWe3j/lspGsmlw3Re1Td6i
-	uSoZ7hAzl7+24Um61CxCDS2RevQuJsN/JwyBKrWL2mLsFM3lNwGnE/9hzHgDJZ8KHdEfwGVxToh
-	uVWGFkBziuOJkLyYKXuFyHp/O18RTiJ18HJuSP/pAZ2bfbVCkEM77wV8bv+IW3E+mUKGAM8pQgG
-	7u4E/f5ArqmDPHqKinIVLgklzX+Um3Qwk8Q=
-X-Received: by 2002:a05:600c:500f:b0:4ba:59fa:510e with SMTP id 5b1f17b1804b1-4bbeb8edbd7mr14740335e9.23.1796366301884;
-        Thu, 03 Dec 2026 22:38:21 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm126296045e9.1.2026.12.03.22.38.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:38:21 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Luka Gejak <luka.gejak@linux.dev>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next v17 2/3] wifi: rtw88: support channel switch in AP mode
-Date: Fri,  4 Dec 2026 07:38:20 +0100
-Message-ID: <20261204063820.3896551-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <a43675cf3d7241948fd04e9ec1259d8f@realtek.com>
-References: 
+        d=1e100.net; s=20260707; t=1796366314; x=1796971114;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HFyiS/rz0OPLFjeawl68HeDWFiOa2NOC5c0NKMe6KU0=;
+        b=LmnKRuWWvsVyVcXFD9dEyqVpkjlojgyQ+bElY2s728GsESg/OhvgGQobSR8LSXRwrb
+         vKtTBeQQl7r4E9UzpQeU/4AB2ocMXjxqeD78ctS0ZNnMdOxC+64VLpLtIZfRHnM8yuQ7
+         kvmlm+iZpW8UbBI10ncAaiP6UWAP0/RbgqIzZischYvLoT4W7gAepyC5tSsBHcGMK4LS
+         CrDyfZLZG7jkUGl6FFYzy18WXL6VaSKBJePNCgKxJ5efyF/FVsjwRD4VEY/mjj4FXwon
+         zBYypkwd7g5j93YFGkbQnt/w9+3KxaP9s/JK4zRS2kmassLvtAWL1YPIR9y4cMNj2GVF
+         xlJw==
+X-Forwarded-Encrypted: i=1; AL+hErEZsa37zGdLKxozunZx/DCxCZVV70KaHoJuaSejRPJM5/avGllRUIul01kmk0ZTT47X6LXhhCJbMJR4yTk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8TbLNKYbc0kiHQZ1YCc1/nnJNxHxzf6xWBxkN4PG20UxewgA9
+	jtBFy7EdCPf28F3xLlcmXlIsD8p3+/12Mc5pYlPmMF8WidX3LdDppfO0
+X-Gm-Gg: AZFdTZf+mzESnNhnNRE7zvhTsuNZWX2oN3vVMeVPrfx0tRI8eU1KkQJUnNFJDpTIjVd
+	7UXv3MYB2boWjOJ77J2JqxHjbxX4N6DaLvi8d7+AmRdgP2X0hVR+uMmqEf+Pov1rQjaNMRlG7fa
+	PyUwagMjUFLq5I2kTxfB2LDgRQJZ0VnTy6bfwmEUXcuafQ6vNt702RonNypblnT9CCZ3vn+1oQb
+	khKjstq1oaYazZzpCnhoeYlalWS0qfhs8dVgbQLfmMgsevA9dPZ2jaapUpcov4LgixPdiL1GOOC
+	CvefmSKRRrx5ZW6g5uzb8ILWd7km3lx26LYYXJwC/JnCGA8CJAXYxrrblvODcytMGgl5WVZMwiP
+	EbjLPtUMbLxMKKrP6ar44PB0sb9F3YqrvXjRhCSJIk6pWS7W2JJl5Hkb+aAacFoc/bY9KkU4GW7
+	jS9EQZuUbOhUMIxIcPIgcUcgfhWMqDxvaLtHyjCMBnZmDaFgrGhD3bQMKLGfyR8oXuL01SpJWna
+	lH79I5m6LM1F4xwuUd6YL9EvuB1NPOHv1GV1ow6bf+x3GDInBRqQOd/x3v3393sXBdRvZTHw1cA
+	eJyemzCG6QJRetypOODO6khl2lE7Gtr/
+X-Received: by 2002:a05:6808:4f65:b0:503:8f9d:f11b with SMTP id 5614622812f47-57f20831665mr1159128b6e.43.1796366313866;
+        Thu, 03 Dec 2026 22:38:33 -0800 (PST)
+Received: from [198.18.0.1] ([2604:a00:101:c:216:3eff:fe2e:ad51])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6ae158sm966683b6e.10.2026.12.03.22.38.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 22:38:33 -0800 (PST)
+Message-ID: <e9786434-4f92-47ae-9bc1-9575c41cc7d2@gmail.com>
+Date: Fri, 4 Dec 2026 14:38:27 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,19 +92,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/nouveau/intr: do not unmask hardware interrupts while
+ unarmed
+To: Lyude Paul <lyude.paul@maintainer.cc>, Danilo Krummrich
+ <dakr@kernel.org>, David Airlie <airlied@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>,
+ Thomas Zimmermann <tzimmermann@suse.de>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ nouveau@lists.freedesktop.org
+References: <20261129053008.70733-1-cyan2254650260@gmail.com>
+ <b59b4034927ee1a67529b4f952e0e9fb3b66a9e6.camel@maintainer.cc>
+Content-Language: en-US
+From: Pufan Jin <cyan2254650260@gmail.com>
+In-Reply-To: <b59b4034927ee1a67529b4f952e0e9fb3b66a9e6.camel@maintainer.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Ping-Ke,
+Hi Lyude,
 
-> Prefer positive list.
+Thanks for taking a look! If you haven't pushed this yet, could you hold
+off on v1 for a moment?
+
+After sending it, it turned out that the two extra changes in nvkm_intr()
+actually have some issues (flagged by the Sashiko bot): calling
+nvkm_intr_unarm_locked() when !device->intr.armed can hit BAR0 MMIO on
+a shared IRQ while the GPU is suspended in D3, and can also race with
+nvkm_intr_dtor(). And returning IRQ_HANDLED in the storm path would
+defeat spurious IRQ detection on older cards that don't have a .block
+callback.
+
+Neither of those two hunks is actually needed to fix the TX2 IRQ storm
+anyway. Only guarding the allow/block register writes on
+device->intr.armed is enough, and I should add a Fixes tag too.
+
+I'll test the trimmed-down v2 on my TX2 and send it out soon. If v1
+already went in, no problem at all, I can just send a follow-up patch
+to revert those two bits.
+
+Thanks,
+Pufan
+
+
+On 12/4/26 10:05 AM, Lyude Paul wrote:
+> Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
 >
-> vif->type == NL80211_IFTYPE_AP?
-
-Will do in v18.
-
-> As Luka's comment, please conder shrinking your commit message.
-> (you can make a decision yourself)
-
-Will shorten it in v18.
-
-Mehmet
+> Will push to drm-misc-fixes in a bit
+>
+> On Sun, 2026-11-29 at 13:30 +0800, Pufan Jin wrote:
+>> During device initialization in nvkm_device_init(), nvkm_intr_rearm()
+>> iterates through all legacy subdevices and calls
+>> nvkm_intr_subdev_add(),
+>> which in turn calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
+>>
+>> nvkm_intr_allow_locked() directly writes to the hardware interrupt
+>> enable registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask
+>> the
+>> subdevice's interrupt, and nvkm_inth_allow() then restores local CPU
+>> interrupts via spin_unlock_irqrestore().
+>>
+>> However, at this point, device->intr.armed is still false because
+>> arming
+>> is performed only at the end of nvkm_intr_rearm(). On platforms where
+>> the GPU interrupt is level-triggered and directly wired to an
+>> interrupt
+>> controller (such as Tegra GP10B using GIC SPI 70), any pending
+>> interrupt
+>> assertion immediately triggers the top-level interrupt handler
+>> nvkm_intr().
+>>
+>> In nvkm_intr(), because device->intr.armed is false, the handler
+>> bails
+>> out early and returns IRQ_NONE without reading, acknowledging, or
+>> masking the interrupt source:
+>>
+>>    spin_lock(&device->intr.lock);
+>>    if (!device->intr.armed)
+>>        goto done_unlock;
+>>
+>> Because the interrupt line remains continuously asserted, this causes
+>> an
+>> immediate, tight interrupt storm (100,000 unhandled interrupts),
+>> leading
+>> the kernel to disable the IRQ line with "nobody cared":
+>>
+>>    irq 142: nobody cared (try booting with the "irqpoll" option)
+>>    CPU: 0 UID: 0 PID: 361 Comm: (udev-worker)
+>>    Hardware name: NVIDIA Jetson TX2 Developer Kit (DT)
+>>    Call trace:
+>>     ...
+>>     handle_fasteoi_irq+0xe0/0x180
+>>     gic_handle_irq+0x3c/0xc0
+>>     _raw_spin_unlock_irqrestore+0x18/0x40 (P)
+>>     nvkm_intr_subdev_add_dev+0x6c/0x88 [nouveau]
+>>     nvkm_intr_rearm+0x138/0x1f8 [nouveau]
+>>     nvkm_device_init+0x118/0x290 [nouveau]
+>>    handlers:
+>>    [<...>] nvkm_intr [nouveau]
+>>    Disabling IRQ #142
+>>
+>> Fix this issue by:
+>> 1. Only writing to the hardware allow/block registers in
+>>     nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
+>>     device->intr.armed is true. While unarmed, only the software
+>> interest
+>>     mask (intr->mask) is updated, and nvkm_intr_rearm() will program
+>> the
+>>     accumulated mask under spin_lock_irq() when arming the device.
+>>     
+>> 2. If an unexpected interrupt arrives while unarmed, explicitly
+>> calling
+>>     nvkm_intr_unarm_locked() in nvkm_intr() to silence top-level
+>>     interrupt generation immediately.
+>> 3. Marking ret = IRQ_HANDLED when unhandled interrupts are blocked by
+>> the
+>>     IRQ storm mitigation logic in nvkm_intr().
+>>
+>> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+>> ---
+>>   drivers/gpu/drm/nouveau/nvkm/core/intr.c | 9 ++++++---
+>>   1 file changed, 6 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+>> b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+>> index f31aca949..0397a630a 100644
+>> --- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+>> +++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+>> @@ -91,7 +91,7 @@ static void
+>>   nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+>>   {
+>>   	intr->mask[leaf] |= mask;
+>> -	if (intr->func->allow) {
+>> +	if (intr->subdev->device->intr.armed && intr->func->allow) {
+>>   		if (intr->func->reset)
+>>   			intr->func->reset(intr, leaf, mask);
+>>   		intr->func->allow(intr, leaf, mask);
+>> @@ -120,7 +120,7 @@ static void
+>>   nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+>>   {
+>>   	intr->mask[leaf] &= ~mask;
+>> -	if (intr->func->block)
+>> +	if (intr->subdev->device->intr.armed && intr->func->block)
+>>   		intr->func->block(intr, leaf, mask);
+>>   }
+>>   
+>> @@ -172,8 +172,10 @@ nvkm_intr(int irq, void *arg)
+>>   
+>>   	/* Disable all top-level interrupt sources, and re-arm MSI
+>> interrupts. */
+>>   	spin_lock(&device->intr.lock);
+>> -	if (!device->intr.armed)
+>> +	if (!device->intr.armed) {
+>> +		nvkm_intr_unarm_locked(device);
+>>   		goto done_unlock;
+>> +	}
+>>   
+>>   	nvkm_intr_unarm_locked(device);
+>>   	nvkm_pci_msi_rearm(device);
+>> @@ -215,6 +217,7 @@ nvkm_intr(int irq, void *arg)
+>>   					nvkm_debug(intr->subdev,
+>> "intr%d: %08x\n",
+>>   						   leaf, intr-
+>>> stat[leaf]);
+>>   					nvkm_intr_block_locked(intr,
+>> leaf, intr->stat[leaf]);
+>> +					ret = IRQ_HANDLED;
+>>   				}
+>>   			}
+>>   		}
