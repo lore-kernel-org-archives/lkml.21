@@ -1,54 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396229;
-	b=n4uQNYOMQKHHmMgmyKHW82ux822ReP5/L0OCdH4ipcnbOcDtO3gGw4wOpLDepsB7VFXp
-	 YgKqk9rXUPqea2BDrWHOPWkFu6I8fZS7zJbY9Q2Ejb2JwlyMUIue/AU5hhLIwXH3lENQ1
-	 Mxma606szrJ1rc9DuAOQOz3d3/prkdzLJ9U+nYNa3I0cavD2wjVuIc8iTvdexKoUjpVmH
-	 RVjURgy2Se6cxyWXJqI+NiIyDGeOYSfEuJfpGuT2z6Gd0OutZxXXRMmZOeR4vMdaLKI02
-	 PC1WUlOck3zrLPrvi3dcNyrl5ZJJeVCG/M+YicUKgEadqbiS2BS7TRLI9kbdyNPp1Fg==
+	t=1796396247;
+	b=OA8H9bU94JvetJzQnEbZI3dp8gzLZqBbm7p1oq9EOQmn0TJWs6lgN9FA1ndMYIHcJJ40
+	 Tr3lWY2lYjoyJ0xQ8MDBedU+MVNdK+rdbBKTU6bL69k+Rxxgl1XBfxqBw7vhQngDrxT5n
+	 Qt0XxJoxb0WOFRmbgJYFqTosST8bZtc6LBosIn7EH5sQVe1+NKdnnElI4MD3JW8xJOQIS
+	 pbOrG3snChPxZqMuS+KFmEBN3dZrnOMDbhJjyJfUmpJ+A0nPbt0p70fIm9oFFShpf69jb
+	 qlNxD97MZmAHTqJd463bHtuQEmBZU9RyMxDFoRv0BPU5cwiURNiZ4qNtmG7GE7h+M5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396229;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
-	b=LWu4v7VcF8RAZiCew4GTcZUDR0CcvAobljG2UN18UIR1IXehZxXJJH11N56hIVB94+Dl
-	 33hJZYmOxIUsQTyPLOOVe8XZLhYIaS739nuadCJV0ZsTsJVcwR0+XFIsr63fNgpMWgAa+
-	 RhivVJovQp5wb+VNzkvHLqhf2xfLzMoa481kllS2Ceh/WxR9M7+U/q9VyqqxTZv0/6vzo
-	 aDwliFMSNvBCBmwEbCSN8hck6aVWXjQo1PCexM9dMBGwcOFTUGFyEX327pBAzgl7AqiG4
-	 jUy3hW+hUUXhSoYdtnYlTYM2IrZDLiTVg3por6LpO4iff95v5dTDmEaJCiocgm4E1oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
+	b=VZjRcSwFOzZ16L4ZwP0uJPkVicDpssG/K/JHwZ4/U75MUPsjqV4XppMXranCp5vxJYGc
+	 8PJWbGfl0uZMEODh9qaxGhAhEiDwyKfktj7+NnUBNcjryV7yyEbvY6fQh+Uh/WAkWO0U6
+	 ra34bZuJZNOdw7ZhB3eC1Zh8Yfkl47hZzFscXkjgYIh3yUMfKB1P20QT4tpyUONMZYkkN
+	 CHRNKRAwGWnmIEVh5mrLXZdxogxYJsW68aQDsmg3xirSYvqbJ28YPwtBlaAYgovVfYhhj
+	 KVtq1HDAJl2rAxHEjC+N3t8ZHCM2ENp2VFYbsZl/6t4/xlJRJ0LVZCksA/hULJJbNWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
-	arc=none smtp.remote-ip=91.218.175.71
-Received: from mta0.migadu.com (out-71.mta0.migadu.com [91.218.175.71])
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Hly0+ZD3;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58433606A692
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58433606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C901606A33B
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C901606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796396224; v=1; x=1797001024;
- b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
- BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
- MznQDLtvD4Ph8c+Fl80Yq9pA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
-	Fri, 04 Dec 2026 14:57:04 +0000
-X-Mizu-Trace-ID: fb8099c699a7548d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
-Date: Fri, 4 Dec 2026 20:26:48 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Hly0+ZD3
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921df18a675so7980256d6.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:57:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rowland.harvard.edu; s=google; t=1796396246; x=1797001046; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
+        b=Hly0+ZD3LLuvV27z4N+KER6vqdPelVqNBD34lIH2M1BweNOE0ZmtcIK9nxPwwrBaxq
+         AHpn5iIaiL8DxWAQ+OfTdcCVPG5nO9y89qjYePKX4BDhKmVKMReez44l2ktxro8dtCd4
+         5UeXSoNa0ia7v0HHdBEjb0X835YOTKFdowe/8TX/OKwuuu6DrETqG0vh/DXSlZrnJDoa
+         Da6rgqKOHq58YkHfwtnNxjMqtywhVhWNHW5OAEiHOcAgJBbEjTVE+nFDWNIaDuLL0HLD
+         aXbgiz1ldNLxuUPNsGPD5mcK04e+JePsJrXf4v3RZ9BBXBoNXBlq3qSRfCs3QEc2bVdN
+         Qv2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796396246; x=1797001046;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
+        b=GfmLnqeG6dE2cLrbIRgAAG9C2Gc927YYu5iJXGPTW/pjPxCci0pAViQor5smGfvZqc
+         MSn+NSsBD3KmUPB1BW0OBNq3X1pAr7llZ5i0iIVKSpCSMXW59djCuu2BlgYrfh9Jkec0
+         LdCSM05AOT+rR9wDJSVB9HMzIjpY4BjIzInFb3m+Vm4igvJbQ4NRAOhIB/tJGvqmPgFL
+         xWnApJF58UnJo54M+6UxdvfXGQJUHfBZlkmhGQzV628xYccjjQb7WCRtAVUj7ovMz794
+         RjxlKEKAlCXfiK4wlT4XcOm1lfyO5px9uLzWuliw+PpZFjyUrOPkO802GllapWrHlukl
+         BCpw==
+X-Forwarded-Encrypted: i=1; AL+hErHtjH8JbzRDr0N0c7vppc/Wr6PwdcBB4bjyGsU638WnPG0VhuFbEyr1rIlwh88AhO4b4/Vn9tfZXcnpfn4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDoxnaPlOMyzqC4/ssv0Qv2KtSoiYl+a6+IZth1ybeXLFmlRyS
+	pm5sHzh8BbU4I9Je1uM2zZErik3Y9S2miA9pIf33yyyov/XDxDJi5itKpn99exmQJar2mawg+HP
+	1fecTLA==
+X-Gm-Gg: AZFdTZff7UchukmUUs23RB82Bt/nY8B0t7dISTW+6VDY2p8X/H4jOIy8VODGyvjsmGG
+	i7ubzdvjuWQUuamLWJ9FUbzd79W33G2I41KuiRAqAnWKmxCiF2inDSAZabJkpdrmzdftlzfApNn
+	LQ7PMnUGFFQe4mb2TavtaVYDygVEqYGjICjtv5IdnGR5uNJ/KYyHZ2DCVpchoBF9lP81Q6v3cPD
+	BlEYcFrQdCpUSXLwDqcJHkFe2yw25mAG0rSoSe7AcRqH0rFBGUk1yme3XODWuzqQNWbElCB1xsx
+	/LGyQPQ0C67WYoF273Rgyw9Nj+0ascW071oWBahY2Jp0f+wI9zVJyWpFxIZrY9hg9O0NFcglx+R
+	DnGTnlIiJryDdY/talI8FdPBVUsGffbXtRZmN1kvEfPoq+7l4ENhf48hRAB+9k0bnt8knkn+8BZ
+	mPiulXpNDfGeiMhQsOA8EEW+sZ3PooUm1DA3kmTFxPywuGhBRgpqJ/gqnmSyvlUDW7ld7k4yiSO
+	pvEreTl33nomwmTbHyQXHms4uDNBPSD6V38Vq0niz9SrrySd0EQcoR2F2qoRWzUQWpBb7hPf0xa
+	7ecV8JYEmY05iXj8Ia3R3j/aMzWQ
+X-Received: by 2002:a05:6214:5989:b0:921:d2af:b99e with SMTP id 6a1803df08f44-921e2471180mr31550316d6.34.1796396245933;
+        Fri, 04 Dec 2026 06:57:25 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e3354sm25199306d6.2.2026.12.04.06.57.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:57:25 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:57:22 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: uhci: fix CONFIG_HAS_IOPORT guard in uhci-hcd.h
+Message-ID: <a9d840f1-cf3d-472b-8466-f2b1bc84ea4f@rowland.harvard.edu>
+References: <179634977291.74470.11965497793381468974@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,84 +98,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
- <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179634977291.74470.11965497793381468974@163.com>
 
+On Fri, Dec 04, 2026 at 10:02:53AM +0800, Pengpeng Hou wrote:
+> In a UHCI build supporting both PCI and non-PCI host controllers, the
+> register-access helper tests HAS_IOPORT instead of CONFIG_HAS_IOPORT.
+> This prevents selection of the port-I/O path even for a PCI controller
+> with an I/O base.
+> 
+> Use the actual configuration symbol, as the companion code already does.
+> Keep MMIO for the non-PCI case.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: dc54ce3e603b ("usb: uhci: handle HAS_IOPORT dependencies")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
 
+Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
 
-On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
->> and the ACPI battery and adapter drivers, since macsmc-power
->> now provides them. This avoids duplicate devices.
-> 
-> ...
-> 
->> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->> +		return -ENODEV;
-> 
-> 
-> This is a hack. And it's even indented wrongly.
+We rely so heavily on the compiler to warn about misspelled names, we 
+forget that the preprocessor doesn't always do it.  Thanks for fixing 
+this.
 
-Do you have a better idea to avoid using duplicate devices?
-> 
-> ...
-> 
->> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
->>  					acpi_battery_add(sbs, id);
->>  		}
->>  	}
->> -
->>  	if (!sbs->manager_present)
->>  		acpi_battery_add(sbs, 0);
-> 
-> What the heck is this?
-> 
-> ...
-> 
-> Please, read what you is about to send,
-> 
+Alan Stern
 
+> The original patch was prepared with Gemini. Codex assisted with this
+> review and revision (Assisted-by: gpt 5).
+> Built uhci-hcd.o for ARM with Clang 18 and W=1 using the same mixed PCI
+> and non-PCI configuration before and after the change. The preprocessed
+> UHCI code gained the runtime PCI I/O-address check. No controller was
+> exercised.
+> 
+>  drivers/usb/host/uhci-hcd.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/usb/host/uhci-hcd.h b/drivers/usb/host/uhci-hcd.h
+> index 4326d1f3ca768d02cf241f5c1275a840f504b711..f66bd22638dac06cacc684f5d2f7bcbf0fa5deb3 100644
+> --- a/drivers/usb/host/uhci-hcd.h
+> +++ b/drivers/usb/host/uhci-hcd.h
+> @@ -548,7 +548,7 @@ static inline void uhci_writeb(const struct uhci_hcd *uhci, u8 val, int reg)
+>  
+>  #else
+>  /* Support non-PCI host controllers */
+> -#if defined(CONFIG_USB_PCI) && defined(HAS_IOPORT)
+> +#if defined(CONFIG_USB_PCI) && defined(CONFIG_HAS_IOPORT)
+>  /* Support PCI and non-PCI host controllers */
+>  #define uhci_has_pci_registers(u)	((u)->io_addr != 0)
+>  #else
+> 
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> 
