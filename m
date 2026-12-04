@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384340;
-	b=BHmiGW/mW4X6hqPrsAo3cCwkhmT9li2q/vTWark9xOgzVNthwLcy88Upk9Y7M2vgF0zy
-	 Ob29r6ahdMnVm3G7LBHeE/ugpph4FTqkzfiI/7QxC0iFnasz48GAiS3IyaGzFEZwwaHbc
-	 qOpgUt+ldfK0ZXcHTLglX+C4co5gAlXeKiQJVNxlg9bPAPPuBPmxbGyYWlquF8bMGrm9Y
-	 Sqf8iSn6Wl7i+OLzBO0+15812LqevshTqjuevIct/EaoqXaSiYSlivbkCL0FXVq/BvGol
-	 yKxomr6yytLamxHSRBTL+w6kjasQrgeH6wJU32XndFA8wLCDxi78ZAP3jdbRlELCNWQ==
+	t=1796384355;
+	b=ce8i0V9BKC3FBliWpev97yMN/W+KJLRLrR7NGEDCxR0taJ/QkUFX94/hfEcLVhyXYpc8
+	 5D5jOFILj5EU7CuZBtiR983YiKAD8XSZbMIWOyVOXtJ0rc9SM08VyOW6pQAVuScXMyzjX
+	 4s8qNuS+s3WPCkmnUlYy30KC2PmxVuwbV5yDpstwzC2hITPP36kHjVqMmLc0982Usd7nt
+	 0JzGh1YbJYyOTyCMnb1NFcqCS5dCPp277evUgW+rXoE7oLhKbaL3Yqh4u5/nDlKgXtGSr
+	 KcWikS6rb/ytrb/pr6YCsIAkQZJWbokPf4KSSEPZhL9mVrPvibLhvArfkhbEqXvnXGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384340;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ebqavk1VZMWoX4gBCvAuoG4GP+rJAyfklSKvXGWamBw=;
-	b=4i0TaVUlHZYMEwpP1h1jR1QIaxCgyMoXuE+Zv7t3tksiruGm1TyOkWRN0vSyshiBzrKL
-	 bDCvbdQr+ZLRnE157XNFBX/oM010/se3c3Wx9aqyDr2qVevGCQvrddoFfOigAluvSryVJ
-	 91ptzTC3r2dVn+nbTdxv0xG3fQtYDiaaI/1N35jW1FQH9vQBILrfdpz8PrQQX/rZCjWFi
-	 bEtLHrc7jHD9A27l2C6TeojjWAqck+OBKLW7OOmgph3+T+babJ6zyo3GHapyuIDtxFMTg
-	 wm7LwFV2w4RZjnDy8qsJgTjIl7PFTIlDfXeyYsfIfdMUfUVKUqcNYGHRn9x/YTLl4wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384355;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=MsHjeFFW+WXlRs20bKe554Yw7qWEeQFptE4/wgLeUSk=;
+	b=ygyhhVMktA7khzwgnhrEjjOQ9LaIHrC+N71FuaOAfymv4O0v7zcVPPUbdCPTgbFuaf/a
+	 f00uwBvuRwGHyMZ0Qup9fNd5b9k6QwkdpH4iAgl+xmXTikuilv2dDIQFGWZDzOwpl91CQ
+	 1FV862PDHbBTMdmet3YlqTzpwwed1u9CFqG6KyGFCQ2FkzK3y6TMFklrQ00q6EgXbxO+r
+	 Veh0H+U2yBCJrUNtxjCDYxRRbCHpWpaf6a4SyZ/l7bfnA9CR4jdR7EREN4BBSgQdiUEAB
+	 Orp8ZmfD5yBM5wqfN8rwmn14QmD+h5Xj84meCYko5h0JOH55cid3XGLdD+B9ktdfWxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykmCZduu;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C92606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C92606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="i/NJnFfU";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE0A5606A32C;
+	Fri,  4 Dec 2026 11:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0A5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykmCZduu
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso679318f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:38:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796384338; x=1796989138; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ebqavk1VZMWoX4gBCvAuoG4GP+rJAyfklSKvXGWamBw=;
-        b=ykmCZduuyk0UOpGjm0ISNGTCtUoGuCO+11Sml2InAasTdt715vlxkwoktLKTjx94vy
-         3OYV7flAwr4K4//HV+kjqRdkNg6cQFiEwif96LjKzL7hkR6+AWezpWdaUrAyLtSPi11T
-         HNNXPJ9J1KwGhNZ5vg9c4JEd5HM+BVYys5VK0uWyVrB/2UX42/3PlT0TjYZ3/IvQON8s
-         opXh/CoTcZOxuk0OisFNNlLMQpkoBHHELXV2jBsebg1KrMmEYGN3nhYqF63x0UR/B0SV
-         PwBGbhQmf3973yT8yuUa7VekMYoATCOQQqBht/44TzHMv4wkMaedz22n1uSkM/OfTTTu
-         e3eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384338; x=1796989138;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ebqavk1VZMWoX4gBCvAuoG4GP+rJAyfklSKvXGWamBw=;
-        b=b5F+k1y5VI/KJyeDshPPNWCqDsoP3Xts39np1Z7Qndrir+Eq7p0SOGuN77HHGBCSa6
-         Gx89VvVVYaWOlSRahcp8kOCzVrlIUElB65nayulmF1DCwRDXL6lRir+MlBn6KnOvzjok
-         kfrjM0L/jdL+KgBZtsDVCpNLC2BIc4BoUy8scNRqv8+ntpmzS79wBGSVYU9I0UtyCpEF
-         MQdZFjjwCb6JwGcZAtxbWU0BDqdasxdmUSaR8OaSXluHAW+/ctLyuKTMDVvKepSzcbvx
-         xBbRfm69KKw2R7QUSEUl5jM5RUmxqC8Rp9yj2VPYS8qfTJbiJELtJR7UvfnnkQKJlCp8
-         QEkw==
-X-Forwarded-Encrypted: i=1; AL+hErHHTzxnQW4oHPHX/NO1/+jXsn40OyDdZXF1q5e7Ii/b6FUbtcfCmtWD5xGRhBhDTRFzjsUhJU6vcYkhlwE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9C2/HnBpUjLh8XCvY5bLPNifp/yRWFXqIiwADaNPKbYTF7rhrv
-	ZxN6ncI9Q2PbEGECTmVGrZHVz44PaXYA9bcR8l5vOsQilT+Zufznr72X
-X-Gm-Gg: AZFdTZeUi/AY4b0jlstS9bdMtHbOaZex4sl0pPWCCOPxamenydYostzED++2TLYSQEp
-	469jgVY6YeLXPBYXvXS+oHIsLzU7ja1eLx9MFcb6oiKAqcZe5whFqTeaM15cQT1KSDFWg2XYLXe
-	R8G2HKNkOY/Z1F2FyDGmI2GQasv1fFSzE9amjfBod5XMPp+jE3RUzavYjDtvEGflmkgWbfbEKsf
-	FnjiO7Sosb/+tTCEovwcb3JmkcE3gucAJHI4vRM35rEY63bXzRE+0eB1fJNXE1ojuigLBzO8a1z
-	aDb6GqYz0D5+x9Exhkneq/ikt9E0M3ic4NHOtxsxf5P1E51r4kFgiuQYlLsrisuJf5nWwarRBiB
-	CBhfAUWJF87zsAGrYLEzZaIpJyWGULkBWZLnCIY48dXbq3h1CoxRUFtT2xsTVArGRCywURysH0O
-	ggfaWRUeYsPle27BzL2zOTJyJYulB0IqLWVfdEwNWwK3CeuhV7yp+Ym6rZ+JXoy7iCcFQ/X2NP1
-	/6WTuml8MGTT7HstbGHOzftQSN4DUPygR9YSA4x0W7bW15o/soEppnGP4keuHvVjvY56agXv1cc
-	RV02HUnnq3sgoP0mr4+qr9YW+z8MR44/VDXdX4lCkp7S1uLBvqVCClc=
-X-Received: by 2002:a05:600c:a085:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbeb6eeddbmr35149925e9.2.1796384337949;
-        Fri, 04 Dec 2026 03:38:57 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm161983035e9.14.2026.12.04.03.38.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:38:57 -0800 (PST)
-Message-ID: <1a321e6c-eda2-422e-9396-7360cdfb70f2@gmail.com>
-Date: Fri, 4 Dec 2026 12:38:54 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=i/NJnFfU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 782D114BF;
+	Fri,  4 Dec 2026 03:39:11 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 969533F632;
+	Fri,  4 Dec 2026 03:39:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796384354; bh=DElwPcJKvxXXBxs7aWozu4uy1kQUyzC6opb75sLI2JU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=i/NJnFfURZgg0WTz0VZYldQvgN2nOYbDhyk19B0NCbOP4aQmYH3DLaLCmH9IeR4Mk
+	 F/GvD3ueuFSVzQTTGBO6vUpCOYU0P6yl1MJRz79hscb9KZ+DA0dIzmeVwhyHBb4WSm
+	 WIJQ8F1u8JNZXHw7Kr+GL7D4sxIEOf0u6vGr7SVs=
+Date: Fri, 4 Dec 2026 11:39:09 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Philip Radford <philip.radford@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	arm-scmi@vger.kernel.org, sudeep.holla@arm.com,
+	cristian.marussi@arm.com
+Subject: Re: [PATCH v1 0/1] firmware: arm_scmi: Lock powercap state updates
+Message-ID: <axKmXaNYFeFEFmyS@pluto>
+References: <20261204111428.1004885-1-philip.radford@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,84 +60,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 28/35] mm/migrate: check hugetlb PMD sharing in
- move_pages()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-28-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-28-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204111428.1004885-1-philip.radford@arm.com>
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> Without MPOL_MF_MOVE_ALL, which requires CAP_SYS_NICE, move_pages(2)
-> refuses to migrate folios that might be mapped by other processes.
+On Fri, Dec 04, 2026 at 11:14:27AM +0000, Philip Radford wrote:
+> Hi,
 > 
-> However, folio_maybe_mapped_shared() does not check for page table
-> sharing. So move_pages(2) with MPOL_MF_MOVE can migrate hugetlb
-> folios that other processes map.
-> 
-> mbind(2) and migrate_pages(2) already handle PMD table sharing since
-> commit 73bdf65ea748 ("migrate: hugetlb: check for hugetlb shared PMD in
-> node migration"), but we missed move_pages(2).
-> 
-> Let's fix it by using hugetlb_folio_maybe_mapped_shared() for hugetlb
-> folios in move_pages(2). Such folios are now reported with -EACCES in
-> the status array.
-> 
-> Rework the code to have separate checks for hugetlb vs. !hugetlb.
-> 
-> This has low urgency.
-> 
-> Fixes: e632a938d914 ("mm: migrate: add hugepage migration code to move_pages()")
-> Cc: <stable@vger.kernel.org>
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-LGTM:
+Hi,
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+a quick one Philip, no need usually to add a cover-letter for a single
+series patch, unless you want to communicate something really verbose
+or, say, test results...if it can fit within the patch commit message
+and eventually the offline comments under the --- area a cover-letter
+can be avoided.
 
--- 
-cheers,
-jose a. p-a
+Thanks,
+Cristian
