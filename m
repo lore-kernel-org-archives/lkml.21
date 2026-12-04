@@ -1,47 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389323;
-	b=ZbbPggld/FVrno02RMhx1w5/C8EVPNfzpQkUrXcZd4bOP9RDFdWHUVteE9mtT+FEl6k5
-	 G9bQZ2gpZYeb7CN5kNvsccyVBuyRw4aocc2sp0u53UXfWL/BWi01JxPZi2M1Eu2rtUxKD
-	 4miYLJ8+ik2RGMsrPqqkycQUBxWvo7whbIRLFqtZ00rSE2GXgcgSlLDw2oXZAQn07yBDm
-	 CrT+WQIlnWjKcrzGFvtsJdQtQdEWuaMMQw09ebpZLqIRTLT4dRxD3TTijR3duyuZboSWW
-	 OqKdoYDokFXXtVQvUSabv88Ve7J2GQrNYZ3ZgtEGtzfdJfGEoQvS4M8k17lMP5rA2nQ==
+	t=1796389332;
+	b=ZKXA8WVeuPjMPb/9/vnoZeJ8FTqApN09xgYoMhrgynO47/vcxq6NhbQeRu9dNfVu/01C
+	 d0kokrM5gJlLKZVbYC38itgczA6zyJkWg0dvFJ6uxDatGN8oisRBy0qFORDRNTCLopHOU
+	 TwyJi+FMzJh9v2B7IBresXcG1wNfFirIWVNhI217ZkzLi+1lz0EqWcg1CnuVx/4x/OU9J
+	 0zd1AMeNsgrpBI+N56qOCiXnbq2s9eW3ODCde+93ukokCVhFwmFU1lYriypvBTcYjw4R5
+	 sFqUhLyvZk3l/UoFTS08XjwdAQI0QLXbdw2dCZX97QSp2hIX+ORhUEqbX+OE33lq99Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389323;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eqzOF040bBoDF388Yns7C2JKH2vToCCddYj2revtCrI=;
-	b=wruicRcyL5bMd+qoKxzqk3+mzbDzIjWA2WwW50bWZiQCXrcT1UIP/5c+U0ndqTTHSCD0
-	 7LYbW62KuDTqU/FvO97Hl8pk8CO7rubOK90nsW4QpSUMJXZWH0iTMCKaSeX1q58nank/1
-	 Spt1Ne15lH2D7zBcNQYD7P99vVwCV+9A+JKgw121ToLLB4VN9kDsRioffKwrTKBaFkhpt
-	 VVnMiCDZeoROXpo16B+H+laf5r59cqmQhmNGRK8fzPDYBkzkihYL+Gd6I9Vzez2Kl/E8s
-	 Mz4/a1NvhOoIrG8MANavYB2F7oCQCnBcBUSk8Uyma2TWf0dFStbJh8lkse+KaHKh+cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389332;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
+	b=nZvNdb1Ghi3QfeRuHJVUu5mhk0a3J5pc/2z6eB1r9ffAiHKSOn+PJ38s+eiXTd9BrdZa
+	 QxwVjzqacjii2OzJgSorORh7q3CEtWq6+g4vdr6ruuLt81EJ0c3ttxRHKk6ENgCnjqpBH
+	 xXrRObfwhi6ei0wLJZMSBVSvGSwq2jyJccZtJKJh/1Ojy3ntHRX6g1XqAi61WU12d1Xfd
+	 MwThf5oa1N5MeN9Gb3whebNM08J3qgtaQPYKKj/OW+2OgoR8gmT542BInj+MjD2EDLBWr
+	 0fwh+uWyBg1QYvsEWjDwLEMODNJ2bSNu/1PkArT98ui/nj+viQEbER9bpmQqSwZ94qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2rKpGAr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=jZrUI7zT;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D5F606A32F;
-	Fri,  4 Dec 2026 13:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C28606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C28606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2rKpGAr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710811F000CE;
-	Fri,  4 Dec 2026 13:01:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389323;
-	bh=eqzOF040bBoDF388Yns7C2JKH2vToCCddYj2revtCrI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c2rKpGArp6DqO5awIxog6QkurcTlZYt6VNkvRcqZ+SiactRqW7pGGWGbTHBT8790R
-	 dILMOhQ77LdR+qJN/ezWNOsFeXDgWYMtrQUsvU5FiwYByc05f0e3qpQL2j1ygRJIhA
-	 Ys7fgA/5xrc1DU9Zpwuqqdthcxm3trfB/hjzkmlq/Y/Hk8vYH6liI5dshYldUFyW+V
-	 TvKjOIYj8KnmPQwLECGNoEq1Kpym/aujOvMz0AnK26vkTH4hnmEx8j/K22g7w7Ro3h
-	 Hyq0mY8ZsDiehwD/nTMPhI+iOK+2wdeHA3kwIiY2/jRVEJNh0ST2Zp36vU8m+9MEQz
-	 nY6kvJASP8U9A==
-Message-ID: <03bdc019-a952-43d9-94e3-1a31d746e765@kernel.org>
-Date: Fri, 4 Dec 2026 14:01:42 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=jZrUI7zT
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-5725b4210ffso246637b6e.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:02:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796389331; x=1796994131; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
+        b=jZrUI7zTzvOShEMKlqGi+ap9wrmcO98J3fjPVNn9XEhpKfkVq8nAX7oX+Jn7xuxmEG
+         B+utpwhf5xvT/lITOyERchmtr2Xp2OzF//cYy4tmW6FWYqHmNoGXbGwCz7cAc2QqkQne
+         zBFDxwzYJy7atGTl0/6tc0nUfoqQgghCQqDnddJ8d0UJRCj5Y+Ie237WgBmne2VpBKwv
+         YFGHjv+tRdvWLPgYgBhIGvrQAB6D4YMmjV3SX69e06l9KjGiLmw8YJVfoIsT+HW1e6rR
+         OurN8sTERqhKVlCSNDn7d+Z49fe4R/q63USJH+zDidXJytJbTDeF9dF6nS4tanoA47yP
+         5vWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796389331; x=1796994131;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
+        b=AbMdmn2SXXsM3Ywiq0vgEo+XCIjjSrhjqGniwUGEgt08k/S99n8s+mXdfMwRwoXrZI
+         y/0QQ7xsWSmyWvgLuuH5CPhn3255Utt81eIYGT4gz+/0kn2neQv9zWkqapQhjVsmz03m
+         np+lQVMbabXY5l2gEsSw6YK8tYXinUfFopUJA61IOewYXl8VRTY+LstGBaJGc36M8SiX
+         kK6OqljXEgiwCfu3ZPei+nrVEkzbCC7PgwloG89gMF1j+Hhm923i4je5+WcElO3frOlI
+         GkB0/L7i7e1hdHm4B9RNV90VVhIcCGokL8Vnz+hwzA42SJE1QpAgnsCBil5PDwXZ8N9W
+         Z7IA==
+X-Forwarded-Encrypted: i=1; AL+hErGIQKsgNQwb9ut9fCiAHd/wRYLZ7MqtTOiIp2W9wBImqVYd0vF8YfMT9aMp+JquzUMyvuUwn5mLiuWhc68=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/a+ahebd5YAEhTh8PFes/Pt1KcNR0krIz0Dk+T4OwfmRXtezZK
+	gIh1Vb+NfvtqsYtTWPW2O79zSoQgwK9v0+PQpHeaDuU3rGxothnyH1aevFQjDXHWRlE=
+X-Gm-Gg: AZFdTZdEdYvymBXYvHgVtqaiPHUArVh9dd3VmySYI6tHRi/XL7OGvlvnuaZD6o0RUkk
+	ciVDiZxeRTBJ2O9NZCLBjAa0qUgoDC6b1ugLk40ch1uIXUWXACysatnLhWAVNayop6c8iBRKZB4
+	DG4NfD9HOESeqgCG3/+p2LRblw1yg/cLNgdAP1MxDRBEwjt3PlhDR02SAY1ft6JtwBPEAzRcbHK
+	CLguSV19ivREDqsUNBlHREsMAkJdPR5GrLXxjK1uG8tEzK0ctvM/F54f/+84Xw0yivhKAb99wRA
+	x6ydbTUFfu/4tRi6HQt4eLrcaSE/9/S0n/4mJoNpi3jY8XNJcv8cTp/i0CtD9ZI8EbhAng+M47E
+	hSux/IMP6wh8mPGAZBHqsqF4/7TRVb8cF4WuzYqDrSWTyTD+EMTpbdKkfIEu0wYz4kAsed6nl+2
+	4SvGot6qG+LNAXo3q77Wbn6dOVt+jjjdSgn1eVVTfGQV5P/r06xsmUn1tU+xfA+QVIXBb6CMxBQ
+	Pqvs7VpxSMhQCT9CZ23gaYH4C+k78LdUcXvtpAch6YlluERPPainc9zGYVmUiWKBZiQ+G6XO0Fj
+	NIiPhKOv+ZpuC6y8+RwGDuoNWeF4cdcaTsbS/sZII2Yj9TNganYZ
+X-Received: by 2002:a05:6808:1207:b0:4f4:813c:6a21 with SMTP id 5614622812f47-57f205c3680mr1483593b6e.20.1796389330829;
+        Fri, 04 Dec 2026 05:02:10 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f16740bsm1558479b6e.0.2026.12.04.05.02.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:02:10 -0800 (PST)
+Message-ID: <178d9cfb-9078-420b-ac88-c06bdaa78d3a@riscstar.com>
+Date: Fri, 4 Dec 2026 07:02:09 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,163 +93,119 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 26/31] mm/ksm: copy KSM folios at swap-in without
- VM_MERGEABLE
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
- <20261204-fixes_core_3-v2-26-9aad65727632@kernel.org>
- <axK5PqxT4KRUbpG8@gremlin>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+To: Alexander Stein <alexander.stein@ew.tq-group.com>, bhelgaas@google.com,
+ robh@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux-pci@vger.kernel.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <5372347.31r3eYUQgx@steina-w>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axK5PqxT4KRUbpG8@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <5372347.31r3eYUQgx@steina-w>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/4/26 14:00, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Dec 04, 2026 at 01:50:17PM +0100, David Hildenbrand (Arm) wrote:
->> From: Chris Mason <mason@kernel.org>
->>
->> So far we were under the assumption that only VM_MERGEABLE VMAs may
->> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
->> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
->> rmap walks) relies on related properties: for example that a KSM folio
->> is always mapped at rmap_item->address, also in child processes.
->>
->> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
->> If the KSM folio is still in the swap cache, swapping it in after
->> clearing VM_MERGEABLE will map the KSM folio in a VMA without
->> VM_MERGEABLE.
->>
->> Consequently, rmap walks can miss such folio mappings, resulting in
->> the KSM folio no longer being reclaimable or migratable.
->>
->> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
->> rmap_item of the process, rmap walks still look for the KSM folio at the
->> old address. If the rmap_item belongs to the parent process instead,
->> that will never happen. If the process calls mremap() while the kernel
->> is migrating the KSM folio, mremap() moves the migration entry that
->> try_to_migrate() installed, and remove_migration_ptes() will not find it
->> at its new address. Once migration frees the source folio, the moved PTE
->> still holds a migration entry that refers to the freed, and possibly
->> already reused, folio: the next access through that PTE will hang, or
->> worse.
->>
->> Let's fix it by copying KSM folios during swap-in if the VMA lacks
->> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
->>
->> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
->> of a KSM folio, as break_ksm() skips swap entries. But in that case,
->> rmap walks will find the KSM folio again once ksmd scanned the new
->> address, and we cannot end up with a stale migration entry, so we'll
->> leave that for another day.
->>
->> This has medium urgency, as an unprivileged process can trigger a
->> use-after-free if KSM is enabled.
->>
->> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> [ david: code cleanups; clarify comment and description ]
->> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
->> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 12/4/26 4:58 AM, Alexander Stein wrote:
+> Hi Alex,
 > 
-> Oops send the tag while you were respinning I think, so:
+> Am Donnerstag, 5. November 2026, 22:24:10 Mitteleuropäische Normalzeit schrieb Alex Elder:
+>> This series fixes a bug in PCI devicetree handling code.
+>>
+>> If a PCI endpoint function is represented in devicetree, and it
+>> implements a PCI endpoint bus, its ranges property must be created
+>> dynamically.  This is because the PCI function's BAR addresses are
+>> assigned during PCI enumeration, and a static ranges property cannot
+>> assume a particular static BAR address matches what was assigned.
+>>
+>> The solution is to dynamically generate a ranges property for PCI
+>> functions defined in devicetree that implement a PCI endpoint bus.
 > 
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Thanks for the series. I've picked your dynamic_ranges-v4 branch and
+> managed to create DT devices for BARs on a FPGA attached to
+> an imx8mp, including the dynamic ranges.
+> But I noticed I had to add my own PCIe fixup regarding
+> of_pci_make_dev_node for it to take effect. Is this really necessary
+> or can it be done automatically?
 
-Thanks! :)
+It is necessary.  A few months ago we talked about using a
+different mechanism than the PCI quirks to handle this.
+I offered to help on that, but I won't until I've got my
+current work (including this series) accepted.
 
--- 
-Cheers,
+   https://lore.kernel.org/all/20260918173003.GA1166280@bhelgaas/
 
-David
+
+> FWIW:
+> Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+
+I think this is extremely helpful and I really appreciate it.
+
+					-Alex
+
+> Best regards,
+> Alexander
+> 
+>>
+>> 					-Alex
+>>
+>> Note: this series depends on the patch "PCI: of: drop the reg_num
+>> argument to of_pci_set_address()" found in this series:
+>>    https://lore.kernel.org/lkml/20261105153801.435566-5-elder@riscstar.com/
+>>
+>> The entire series (based on v7.4-rc1 and including that series as
+>> prerequisite) is available here:
+>>    https://github.com/riscstar/linux/tree/outgoing/dynamic_ranges-v4
+>>
+>> Version 3 is available here:
+>>    https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.com/
+>>
+>> Between version 3 and version 4:
+>> - Dramatically simplified the description in this cover letter.  See
+>>    earlier versions for a more lengthy explanation.
+>> - Dropped the first patch, which allowed a null pointer for the flags
+>>    argument to of_pci_get_addr_flags().  This wasn't really necessary
+>>    and didn't really add value.
+>> - Indicated clearly that Andrea della Porta has tested this series on
+>>    the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
+>>    The current statically-defined ranges property works for this system,
+>>    and when the necessary PCI quirk is enabled, the dynamically generated
+>>    ranges property works correctly as well.
+>>
+>> Between version 2 and version 3:
+>> - The ranges property for a PCI endpoint with an existing devicetree node
+>>    is only updated if its ranges property has an empty value (i.e., it is
+>>    "ranges;", or is not defined)
+>>
+>> Version 2 is available here:
+>>    https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.com/
+>>
+>> Between version 1 and version 2:
+>> - Included the first patch (which was previously posted in a different
+>>    series)
+>> - Modified the last patch so the ranges property is updated only for
+>>    PCI endpoints having at least one "pci-ep-bus" node
+>> - Rebased on v7.3-rc2 (and the prerequisite series)
+>>
+>> Version 1 is available here:
+>>    https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.com/
+>>
+>>
+>>
+>> Alex Elder (2):
+>>    PCI: of: introduce of_pci_build_prop_ranges()
+>>    PCI: of: introduce of_pci_update_endpoint_node_ranges()
+>>
+>>   drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
+>>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+>>   drivers/pci/pci.h         |   1 +
+>>   3 files changed, 173 insertions(+), 51 deletions(-)
+>>
+>>
+>> base-commit: 8c786803613eb0d3352417509611d1db877c65af
+>>
+> 
+> 
+
