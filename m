@@ -1,63 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364593;
-	b=ErMQZ8afKJ+UrzZ90tbRHKWm7oT7tv2GzIXb/UCNi/E3eDsPliuQYCDtDKnUz1uUzk7l
-	 uiTdPf6TOnrTX9bagjXA4UIwki/2oCMrcv68+4j4RVnVa+tyDPDJzcV1JHrVlW0bZFi9q
-	 MIznF/1Q+q8YjKwdpVFfHewjifVvhj8wVBp9xlOLyk7SihJF08a8xerIi+v+oqMM9lSrU
-	 /Gd+xh7JySyVo93x0bVeLagkbGQP04mxXJHfCqXyv/V2vHGB3Ytlb06HDOaD79QCEKbLz
-	 S2616x3DQOwnujyRW88lT8gnmDR8WmPpPUcOtEe60LVMRGbdUzeJarNuBb8hB4JmuGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364593;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364620;
+	b=lFUn63TMvWWQfCrgFAKMT8y0wJSfMFLPKiN5vmVyjt18Ss02lPdZPPWRjYDNEGRuEbdX
+	 oxchkSgHJgKzgDNjfYE1eDYWy5N8DiUYOpg/iXW7zV7ODIrQtG+updrRSk588XLfhdQ+G
+	 ImpjsDSg8xsvfJBllSV5D6jbsF/JEIeXYXiJ39gGA7XxGpZrCkTSctwuisFLtenGton+q
+	 8kU08Xa3IXAA1sZ/mplU01MfJPY9vUEFJe+NpjeR25RMqFlFWccRXJ4wsRqd7gLC6vqkF
+	 TqiuD3X9p91tSjdG+gQJmzNYn9li7qWO30t50Rnz4lXaU6ROuBIRPr3H0YZubDKe/fQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364620;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DFoLUPf/6/4gve80bhZgZd/DNgpFmDh4DzN7hmTs7tQ=;
-	b=sjEFXtmsRu1t6ZoWN0gvwPup+ccHsw040caWHWq0xV4evZSGkMDV4xJkQ5Vq6LnVbx6f
-	 ocbJcKqj5ayIM6IDBgf69uiUHeGSW+Mg98wmgWpsq4sbHqKJ7+H7ecaWR8NWEOQra91b+
-	 rNuBcHfx0u5/Ld0+CZ5dksqSVi8K5OiN/mFMGyHt32A+/kTd5dpVFiCGatI3iWEKEeagd
-	 GYOhq691qn7vDF8Wkmf0J0Zf/P+HtVhHchcD6coNG5kwD43NMn98DrCuQQJAxuloiUfjS
-	 eIo8oQLtanx7DNmMt9n/xCl9zAWzO2TsYUonRm9ro82lMzMixoUBHKpLhS1z3ECiEVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=OllzNr4i;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6OapOLbYyABJqXDl2Qh2Lmgq/lt2In6KmcRjSLeWZw4=;
+	b=hXrc9XIKa/nARL6wc5MeO6h9xyFNJ98NWWkIZLYQmT6xgGoZvoFK9H4s9ilFUZz60e52
+	 hsUZeecdAVWB8MkL92kBN3roH3kCZeeF3G/6GKU6TRsJ+YTsIOQxb8KE8JsgHLBo8ET4K
+	 +9DgGllTNf598ND9A+A3prZ2wwpJVVVAnq4SYPp7yLOZjLMNLbN6yLbtKqgK4MHsvQL9m
+	 w13XSo7Eu1omNzGbvwtY+B8zWy1QYq+h0uOGRzkGVqhFaGVqGM04WDaicdC9SBLE93ppn
+	 xjSR0oWxPORFHLRhTMP4M7rOJjelQPJwdELisVxFD8TWoj8C5vU7vFEJRr1CrJR/l0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sllQTKxE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.60
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011060.outbound.protection.outlook.com [52.101.57.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396F9606A32C;
-	Fri,  4 Dec 2026 06:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396F9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A47606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A47606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=OllzNr4i
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=DFoLUPf/6/4gve80bhZgZd/DNgpFmDh4DzN7hmTs7tQ=; 
-	b=OllzNr4iSd7Uj0HHQIaRtYBqYcY5Vi7m0nYW+/Zjs+Hfghc6RJmWYK348ROkhAGdWPLUivKTN0i
-	egQTckMsj9xH7F7bO+wt9VcEzV8bdo8uX1yKgfz0yOxoazD4NHvd2LiVtecgMtVJJZW/P7EJWnspI
-	Lda9Rx5sq8XbdjsHrzFfuTRrA2SrhNd3mC7oWNS291n3oLiHfQMTd4O9NooMuzdvDIKDY8gSXRUj8
-	bAFqNi56mjHggUW1/ReY0EHuCk/KVst3rI/Z88h+HO6XiIfRyxOZ9Zz3pAzQhsB0fTiNWTdLhL37l
-	0AAo9STg2qcfzO2xa4NVk5/ToBr1OuqJB5Hg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMUN-00000005FKo-32R1;
-	Fri, 04 Dec 2026 14:09:48 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:09:47 +0800
-Date: Fri, 4 Dec 2026 14:09:47 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Zhiqi Song <songzhiqi1@huawei.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: hisilicon/hpre - fix ECDH
- compute_shared_secret dst_len requirement
-Message-ID: <axJZK7b1kzyIJOWg@gondor.apana.org.au>
-References: <20261124130105.1735019-1-rc4d5a@protonmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sllQTKxE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ota6BpXKpfy3QxJJ1ytnZ5W7N7wzuxXmYsU3AMJWnCwBouZRwwPXBkWc92r08yTh234ayGaa0YRQh3X8v2l0A8sW8JDBYo6RkYt3WRTiytygUi/iKbvWq0MqBIDPxYUvY+n2Dx5kq6MlM8jGjY71o8TAD4BR9l1kE0cBIuEvXDNPnUIRt2vm4oPGbDm9VbvrkZBw6Kydn3/Sc5d6xt+CoDeUjYLWsKbhNv/bJY/C0SwQHBunZZomNTJSLi8gMUi7icTug11SwPYMAiObCVmhzeLDzhZ50K9ShFU335o959vaZrkU181IQloCDwvFQg6uaXuwDWR2eRIv79gGnIieiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6OapOLbYyABJqXDl2Qh2Lmgq/lt2In6KmcRjSLeWZw4=;
+ b=e+BHmdGS5qg1vQyqjdItjd/BfkFxp82L+3EWRNR8+dfkxD+xJZArh4V7FdoKwnKEU2dSqBMw51ZNzSqJwS4yovEW7uGE5lfloHJKNu95QXl/moo9GtZ667gsPvqKt6i2EW41vST+0AqkZf0XebcFTtyQNLmDRw6TmC8q8HM8he8e24djrwANN2fxfo8E6l0DfYumuZTELSVLVpYFMoKd1nDMXf2FpOzuvi8e+5itP+zlUSIXlUzgFfFDcVUn139My9fNbJAU8KgGBh3sdrrcqbnUp5xw9aPHKkm1YlBjnHjByeWw4Qyw0C0DOVYVT86iJH1Q62/YX6iPAs+rMwxNLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6OapOLbYyABJqXDl2Qh2Lmgq/lt2In6KmcRjSLeWZw4=;
+ b=sllQTKxE/STj/0eLlPnyav2OffDNLcCTS1DEkhDQ/k5MzCU1imUiIR+n2ZptSGIga1E2ouYCMKrEMC2XqlQqJJbUuzDVU3cl7lEcpwY6re3+pE/guwkeNf8QXmOak3Pj0ntWxwiXukKPHR7anNpcI7g7eR+QGk7YrtxUYFfL3ioM3uGAip+MlBk1jZpYk48nY9HlK6zVdpflF/Wzec/a0n8g9Txzt8d9R+9KC9GKsBoaz34BiTLJ1oDLi8JoSySRCJQMjqCvOiyjjbWRypa+NBu49E19vP5yAPWno6TZDiYSIZWjPWkT8X6y3hGBP9KaK4++BGy6WmshFTUeMNTmSw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by SJ2PR12MB7895.namprd12.prod.outlook.com (2603:10b6:a03:4c6::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 06:10:15 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 06:10:15 +0000
+Date: Fri, 4 Dec 2026 07:10:04 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Changwoo Min <changwoo@igalia.com>
+Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/8] sched_ext: Reset task fields after ops.exit_task()
+Message-ID: <axJZPM1_l-dJRqId@gpd4>
+References: <20261203045618.982539-1-changwoo@igalia.com>
+ <20261203045618.982539-2-changwoo@igalia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203045618.982539-2-changwoo@igalia.com>
+X-ClientProxiedBy: MI2PEPF00001698.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::4e6) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,87 +97,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124130105.1735019-1-rc4d5a@protonmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|SJ2PR12MB7895:EE_
+X-MS-Office365-Filtering-Correlation-Id: f4ed543c-cb52-40e9-c838-08df51cd4370
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|4143699003|22082099003|18002099003|261009223027099003|56012099006|11063799006|10067099003|261021121427099003|261102123227099003|261021123027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	cbxEk4TW5YK3oq0x8Vk1OnTgmRcNVf5ZuckV0H9qDHwBfALYBSCqKe/kCRDPyKvWq5tB54c0e8QoKoJ213LBUbZ4WhQAckpBN/FtR3xRFg1WWzmdAEXF/wTq25seQryYJaNvxb9IGpBNRQnYzOvNmNAgeETltHrTJEpvzDx1aDpWihSFfPm9k9WTsYBkia8j05iuLt+wgPfDdwk11Z+hKsezQjgCPMmgtEYnglE8myhkh6XLXlUdBgI3K5FtjidzN16uogSlafzqQ2nafFtlV/5grSaAQaWGFAEAKl9LbEeL3Dx/NGAjFab+z+xCKakMgKe1iu3WR2mCNcbTHNZ1MY8Ohut4Jn721t0JLOL6PwP07IzhsJ/GMohHRyOBNrmlg3qwTAeuUhK/WPli6XmrFESG+ZbIUSswUteCs71HBKZ5LuoJyV7+fMoFc+874TDgnPiikFQqbczK/au59m8t2FeaiS728s1+eehArN2w1ymdt2cTWUlK2rDSTIWHG3n5EOEGvg1hgtdnOr22agHBdpyVSVX+RNnEzh00c+/LZ38Yx3OZz4acA3gfLqJBTBkx5rstvsMu5/NlIkb+X59WXJm9hLLE4CLlBbWLoiYGgzAebCQ/pToPWJU0RLTSbXWq/fd6WGuyDGuFplIlaNQP5yvXlwOq2yL8kQQ1o43JmmQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(4143699003)(22082099003)(18002099003)(261009223027099003)(56012099006)(11063799006)(10067099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?mv80t2Tjgeu0fBRS98gZcEmx4C5vaBxdX/MC83eYrqUa7SFmbbf+o+DPhKOf?=
+ =?us-ascii?Q?YrHDNAXDNdprG/VGB0IDTR8q8orJf+KHhBVguLilpn5mwTQivPG20VoRPH5I?=
+ =?us-ascii?Q?9K22ESYyFbV7mlY8e47TK/O84xPXqti+ULQ1iLoT1MJ6rfn3TMbCEmdx82o5?=
+ =?us-ascii?Q?yp4+y1ucXzVE2IFhfFz098r3ih8Qq+iQMl5SEfCbbLXe4uBg2XlCzdU2CZkH?=
+ =?us-ascii?Q?sHD0Q+UgyoDMt5jwHIcAKX8vcW6A1yJ0dzn1ROZoCSyVVWnGksGy1x9Iyep2?=
+ =?us-ascii?Q?tD0dlLTkVaSrI/6GBzCMze6GgNUIQ9lrC19flHGe491dpSslVHviAvScIuPb?=
+ =?us-ascii?Q?1vsT7Pg/9PUgGMMJlQffqwmKUrSAULG3Fly06DI1PKdtJvhp+L5AUReyXMas?=
+ =?us-ascii?Q?V9Ox+IQ/yPmec9Jdv9a9Ju422Un4Tt4sYSqSCZMQdRVqJLD+JDXAmJO3eNcQ?=
+ =?us-ascii?Q?vcXvRffGBNHXpWbvxk64gePoTGIJmUGo4pzQ1tK3Bp6h7X7cyQgL0nz/Ymhz?=
+ =?us-ascii?Q?6maJI2yY+ublZ585fL/DlyVOhc2st0+LZpy/G4fILjuADaA4eJx9kUfUlz88?=
+ =?us-ascii?Q?aPtFArQq5Ki30YLhF8ktG7UsVz2kg3blTdiFkLsuiOIHT2oTQoMrxlaUTC2W?=
+ =?us-ascii?Q?goz58PxP9vEjgMLE6ORztpsh2937zLXBadtHofWZPy85C9aCf5d5NUqNvET7?=
+ =?us-ascii?Q?xu7oSOn0kbwf0SDwZ9QmNjjyRqiUKJpfBjK4o/mMnA3/5tyOtt4BI9YxXv2r?=
+ =?us-ascii?Q?FKYxcIasLQ8y3BJOYyBhd9iw1RcQvp2yNce0eTNwQ/RWqOibFaHJQoYeNWtg?=
+ =?us-ascii?Q?/KwIEXZsTNu4vNcjLrxQ9lddMWvNDsuXpaGDdMKOn8+M+CvrovuOvZupBnBG?=
+ =?us-ascii?Q?fCdIuiFp80hWY1nPJSXjzgkGResHSHG7WIVneEpWl9cr14PihoyWT6Tx8WsL?=
+ =?us-ascii?Q?GSAQbnGFdAGsDTHeJMf8d5Tc5Zk/AFAKUQFh2JkB9jMCd3Rk7Bw2FOJ7aZps?=
+ =?us-ascii?Q?JPK7bFTpQVR3+vLOujVoTihit8mDo13hQSIOv5pO6qdvSbaklNJmrlFJDQZv?=
+ =?us-ascii?Q?5fC+lPWqKeDKx1hD9tXGDm/0zMfD7KMIgJwxyTIoaExaCCOq+wDuQzPEoJTB?=
+ =?us-ascii?Q?UQO3J1ex2UOmQplIK1iEd1ymsXyaERRtvrE/I/50wMvUM0ysVgQlI6LLGLeG?=
+ =?us-ascii?Q?NN4snu02Zmb7kPbMPeJhh6tzpRy1oxRCkt1SRrYONIU9WzQ9bMCKJUgH2GgO?=
+ =?us-ascii?Q?Bry800/R8xt6yi6rxQ1NaceBZ/yYdIcZMfw5roURWte7RUI/Pxoyuc0CHcdT?=
+ =?us-ascii?Q?MlWbjrco2E83FAwJ2qSMt+Sl9+j6MYblMWNzWS/0Kmnw31gEKZBYsxF3AAGd?=
+ =?us-ascii?Q?WnqOuj0w6G4iAoHiwj4aD6Nq5YrK3/3l4LRbcCWhFGK9OxZnxOdI/Rs7FZfY?=
+ =?us-ascii?Q?7ByghDNwvDHCxcIs06+ewWlWJj+748EII4rHxkqZ6OB/gW+bh/tC3/mtcwE8?=
+ =?us-ascii?Q?kjOZRCiL1JYmW8jyZeVd9g44B8/ZXKJi4KBL6Wl9lljUhEkHr+26gHnjvZ7G?=
+ =?us-ascii?Q?HcVflGJpnWMhusZhDRSMBqXKWlC6gIu2IEW6bLaD4/FJuuNlwMUhwJfMr5DT?=
+ =?us-ascii?Q?X3bURB04O3FxlPtfANcynXHj1rfCSzZ2uH96zIt+EYTdMmqHOBgOqBFgApT5?=
+ =?us-ascii?Q?++ZB86+MMPdu8ukDTqPMrQcWxhy//S2uqrFrxJAc1+2OubYvsgSaZliZFSgn?=
+ =?us-ascii?Q?vmCQyRuT+w=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f4ed543c-cb52-40e9-c838-08df51cd4370
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 06:10:15.3665
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WhwaRGzpZPNRKDISzZRZOmSwJWNI3rVqQPES4iO4Srm7H2RX+7spjMTReIem7Wn6mCZf8OeopcAqjP1T26Xt/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7895
 
-On Tue, Nov 24, 2026 at 01:01:27PM +0000, Ryan Prinz wrote:
-> hpre_ecdh_msg_request_set() requires req->dst_len to be at least
-> 2 * ctx->key_sz, regardless of which operation is being performed.
-> The generic KPP convention only needs that much for
-> generate_public_key(); a shared secret is conventionally just the X
-> coordinate, ctx->key_sz bytes.
+On Thu, Dec 03, 2026 at 01:56:11PM +0900, Changwoo Min wrote:
+> __scx_disable_and_exit_task() resets the task fields before
+> ops.exit_task(). ops.exit_task() runs while @p is still on the scheduler,
+> so scx_bpf_task_set_dsq_vtime() accepts its writes, and they outlive the
+> reset. When @p moves between a parent scheduler and a sub-scheduler, the
+> next scheduler's ops.enable() then finds the vtime the previous one left.
 > 
-> Both in-tree callers of the generic ecdh-nist-pNNN names call
-> compute_shared_secret() with a buffer sized for just the X
-> coordinate: net/bluetooth/ecdh_helper.c's compute_ecdh_secret()
-> allocates secret[32] for P-256, and drivers/char/tpm/tpm2-sessions.c's
-> session salt derivation does kpp_request_set_output(req, d, EC_PT_SZ).
+> Reset after ops.exit_task() instead. ops.disable() and ops.exit_task()
+> still see the final values, and a cancelled init now gets the reset too.
 > 
-> Bluetooth reaches this unconditionally and fails with -EOVERFLOW on
-> HPRE hardware before the peer's public key is looked at. TPM2's
-> session code would hit the same failure, but on HPRE hardware it
-> never gets that far: the same session's earlier generate_public_key()
-> call uses a 2-entry destination scatterlist for its own public key,
-> which hpre_ecdh_dst_data_init()'s existing sg_is_last() check
-> rejects, for a reason unrelated to this patch.
-> 
-> Found by Sashiko's automated review of a related patch, as a
-> pre-existing issue that patch doesn't introduce.
-> 
-> Fixed by requiring the curve's own coordinate size for
-> compute_shared_secret(), and using a bounce buffer for that case:
-> hpre_ecdh_dst_data_init() DMA-maps an internal 2 * key_sz buffer
-> instead of the caller's, and hpre_ecdh_hw_data_clr_all() copies the
-> X coordinate to the caller's destination. generate_public_key() is
-> unaffected; it still requires, and writes directly into, a
-> 2 * key_sz-sized caller buffer. areq->dst_len is also now set to
-> what was written (curve_sz or 2 * curve_sz) instead of reporting
-> 2 * key_sz.
-> 
-> Fixes: 05e7b906aa7c ("crypto: hisilicon/hpre - add 'ECDH' algorithm")
-> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> Fixes: 5771e79e461e ("sched_ext: Reset dsq_vtime and slice when a task leaves SCX")
+> Reported-by: Andrea Righi <arighi@nvidia.com>
+> Link: https://lore.kernel.org/r/aw57uMvkiKrLBBBI@gpd4
+> Signed-off-by: Changwoo Min <changwoo@igalia.com>
+
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+
+Thanks,
+-Andrea
+
 > ---
-> v2:
->  - Fixed a bug Sashiko's automated review found: moving the dst
->    compaction/copy-out into hpre_ecdh_hw_data_clr_all() made it run
->    from the clear_all error path too, where hpre_send() failed
->    before reaching hardware. That path now only frees/unmaps;
->    a new copy_out argument, true only from the real completion
->    callback, gates the data-touching steps.
->  - Fixed a second bug Sashiko's review found: areq->dst_len for
->    generate_public_key() still reported ctx->key_sz << 1, which is
->    wrong for P-192, where ctx->key_sz is the 32-byte P-256 hardware
->    slot width but the compaction only produces 2 * curve_sz = 48
->    valid bytes. Both branches are now curve_sz-based.
+>  kernel/sched/ext/ext.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
 > 
-> No HiSilicon HPRE hardware was available to reproduce this. Verified
-> by building the modified driver against an unmodified kernel tree,
-> confirming the module compiles and links cleanly with no new
-> warnings. Verified the first fix above by enumerating every path
-> that reaches the clear_all label and confirming copy_out is false
-> for all of them, while remaining true only on the hardware-completion
-> callback path. Verified the sizing and offset arithmetic in a standalone
-> test across all three supported curves (P-192, P-256, P-384): the
-> compute_shared_secret() minimum (curve_sz) and generate_public_key()
-> minimum (2 * key_sz) come out distinct and correct; every
-> read/write offset used by both the bounce-buffer copy-out and the
-> direct-buffer compaction stays inside its respective buffer; and
-> the corrected generate_public_key() dst_len now matches the
-> number of valid bytes the compaction produces for all three curves
-> (48/64/96), rather than always reporting key_sz << 1 (64/64/96,
-> wrong for P-192).
+> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+> index a3cf580b0333..eaa68a1e9198 100644
+> --- a/kernel/sched/ext/ext.c
+> +++ b/kernel/sched/ext/ext.c
+> @@ -4814,12 +4814,9 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+>  		args.cancelled = true;
+>  		break;
+>  	case SCX_TASK_READY:
+> -		scx_reset_task_fields(task_rq(p), p);
+>  		break;
+>  	case SCX_TASK_ENABLED:
+>  		scx_disable_task(sch, p);
+> -		/* after ops.disable() has seen the final values */
+> -		scx_reset_task_fields(task_rq(p), p);
+>  		break;
+>  	default:
+>  		WARN_ON_ONCE(true);
+> @@ -4828,6 +4825,12 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+>  
+>  	if (SCX_HAS_OP(sch, exit_task))
+>  		SCX_CALL_OP_TASK(sch, exit_task, task_rq(p), p, &args);
+> +
+> +	/*
+> +	 * After ops.disable() and ops.exit_task() have seen the final values.
+> +	 * ops.exit_task() can still write them while @p is on @sch.
+> +	 */
+> +	scx_reset_task_fields(task_rq(p), p);
+>  }
+>  
+>  /*
+> -- 
+> 2.56.1
 > 
-> AI Disclosure: An AI assistant was used to assist with the
-> analysis and testing. I have verified the vulnerability, the fix, and
-> the test results myself and take responsibility for this contribution,
-> per Documentation/process/coding-assistants.rst.
-> 
->  drivers/crypto/hisilicon/hpre/hpre_crypto.c | 82 +++++++++++++++++++++++------
->  1 file changed, 65 insertions(+), 17 deletions(-)
-
-Patch applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
