@@ -1,145 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390506;
-	b=xY9WTgz1bKVCJNf0c1tkZFXKv1RuoIZAEBf9SbIYSqo2Q+XkIDy/mBcb7x7Dkm/pPVEQ
-	 AZ6sRHZpnmrXcuzprzRVaO4Kw6KSrYrP8CdjO7VZWcOo2EOjz1Y6cflb13e3NaQnfuVsr
-	 QiimI2EKUO4Ee9hCHMKlwTX+rRdFt8n+w3j14BGbfxyk7+qXtJ/nwBI7eTZ8iHjp+EjML
-	 LQ0ly7Xr9FNpZJoIGTKnJwy24IfOLLW0Gt959UKS8Hsw8hvFTydFwzKDWHqaCpi08f6qO
-	 SjDQrE7iMzXxXrpnW/2VPp8DtzH6LXwRFuIoftNmmz3K5X9sqtpHYWhluAyirScXJ8g==
+	t=1796390526;
+	b=Q0Grj0xl0DtPMpoLKbzfxZriwS/t9cgWsmQd9sE6vppjXbo1jkdksnZ6zyRoQCXGYWIZ
+	 A51IgSSkciu9PdhTyfbXQGhxtF7l7aU4nOysXTCgNhfvmzQLjzLl2fIPuEQDhsmFPLpyX
+	 TWdKlYN040Wtk5xk0h49rZiaBwelZd//DOnY0zOPYv5bacu1tS5NOSXXnOvoF5ejczuTt
+	 TL3EFs/fnKYxLxjFG7xyy2VZfV098bBKiL4EDEJpHuqH6RJuJQ17+kQ81O8UXr3OWxmEU
+	 xjWrsyoEjvClBVHnxjUkq3U6PRu7ZSo4kDWoOUb5GY6jyBgtQcfuDAknWnPq+cDOKQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390506;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G3cpqWZBTQkVWJ+fJR6W5AupbiDI8+QP4sAHxP+MAHI=;
-	b=pt9CIaVpwPMknHENvC22bMvFIzhRLzeY+/Mjz0OPKrIA2hzmEN9m1rm75DkauMLYBuoE
-	 5igvYZo+FUY3CEIOKu4KKFvChJ/tUfTLmBkgEjd+5W+J+C31qJ+qWZpay1AOiy0kZlYCM
-	 GoGy5aDBDjKcEc19klOVFtLT2ns7h9Newrb7Yplc0AZURgdQNeUWkOTgAldFzw4MMR87a
-	 yww2YWMxMVId2zBMNHuKjJpLYmjnXlbiMDMfgypiEReXSf22qiRXOclwWblNKjIiP99DU
-	 xCizAE/NVCDKgMTOrHx6TtboQxWoLo5ZYH7fetLKej1+zpKrd8ZiTeRR6CHiCMbr/Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390526;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=djRi90zJqrTpE1/kmuMRgpynykkKAh9kcb12wouX6yQ=;
+	b=2285UG2x/pwKWSX0Pi5iPgZWrJR08VV434GdHRtg+XMf9GDeI4IUmbQPUehB80b0xbkx
+	 eCvfCwErfbtp6iAyL0H+x3cWyTLh95LysXZB1B1vY1v/oWZL/pIgoM5jbvv/l9RodkvVr
+	 gshoymrWXc/wYZvNAe+esp5wZRLy1rREaGCnYo0fJH9FZRhAztXMDeK+o6TQSAONx6pp2
+	 ceSZkKDHgRHwfeBUfkZ3BZd1fJl06mxwsY9Y/V0uzV0rT1m6gNqoqqx65MkCKcfe7JTcQ
+	 JzXagH0s/nC73hhkTlgyiVdmCLv1CfkmgY8cOR1uEC0D8RgC95+ZHL24NxsiVCd70ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLJ5hLk9;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="qQC/J9IY";
+	arc=none smtp.remote-ip=91.218.175.27
+Received: from mta0.migadu.com (out-27.mta0.migadu.com [91.218.175.27])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0CC1606A334
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0CC1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFF7606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFF7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLJ5hLk9
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso1281935eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:21:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390505; x=1796995305; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G3cpqWZBTQkVWJ+fJR6W5AupbiDI8+QP4sAHxP+MAHI=;
-        b=VLJ5hLk9dBke1FyEKQ29hl8VysB7nfwqC7tYJ/kUSATSqFHIipJjBijheGMpHQhkWl
-         IMCIQdOzIYhKrrud9JoCqTPQW5JCbeNuT13fTg9QGHautugE3X7IWW5936484kvV+hob
-         KwtqQkqaop6W2zsHzUy26n8BY9xeRqpIdTX3+8xK1QctDIvAa6cMg7mCswMcYYzurppA
-         uB7CNmDzHjPrszsZHS/eUHE2CM4oeBDOpCe7GK/kMOVwcOLjQQS3Pfc9HanXyR+A7GrG
-         rJJvkzGbh/gJvA2t1GFxySAd4LUL8Xkmnlh/NeaJTeKvHR5fO7FiU1xEaq7QyUEllDUV
-         0FRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390505; x=1796995305;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G3cpqWZBTQkVWJ+fJR6W5AupbiDI8+QP4sAHxP+MAHI=;
-        b=RHwrfFRPlmWrKpg8AKQFZaEiCOxZepK2Zs95WuoGfBNJCta62J5h8avVL9daTiI1Wg
-         iQX0YKuHSJ20QTvnRIcNRfzkN9kvbOgbYq+NjJ4MMXArSVClp2w1SwgWCW5nUfz0Bufd
-         uLL5GJgfurgXAkXvRbO8Gk+HUuWIQBXW47Eoh0idpXr5lppIVXOonk1IgFFcLNhpqHhV
-         WDtikp1vDpOxrFRCnv9U3Y3X85tBCRlVQK4K5dZ5eimFBVqSbHBJbjY8ENn08W4CDAB8
-         JVy/WNSFc8Hk4wriljNUj0CLaMCNZtfZrgzs0oncCrClgW+WD5d8RjWiXySOvijhN19r
-         Yx+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGAAqwQ8/mFzm++pjSei9WGEoQkUFdKFj/7/YnlgZf8yi0IevnZSs8A28oF2f7K4HL1yM1yB7Uzenhqm+E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESa/9yK6f7O13rqZoJsFuOejkh0zPk4f1HtjmdO7T3V03pPRa/
-	IzjxD5xve2o/v6FWZSqnEWy4c2X/PXTuEIt/F2dNu1fUMMFmHp9pQgg=
-X-Gm-Gg: AZFdTZeAUtPd1eRVPo+gJnI2q/wZSeV7sLfnHsOxv8GRt9eaaVozef0dzsVRwLjiAXo
-	FErSKr5Z44d6epYL4pMcTXuNT0KQPmRn/Xt+k35bMGnLnle/Wmkan+cv1XxlUFUHogePHnCVzTE
-	ZkZJu5a2Yi4F0LCNR20RPyr2QfhkT255i9jYLfoBpe4vJ7jfGcWbeNQH4VNn7DNyB+MAJs9SJMW
-	K8wxDtkZJdi93U1VqsBN3ZmMMJHWFiRTgsEh1ZnApVsvd/PqOyb0BNXpo3bBQ/uuP1YTHRv7Lq0
-	zT965Ig2jc5sqCMGAPY/kxTG5AVWVbg51eFHRH1aoKsyoerliF8V1pEeZuC3WhYG+FWcDu2bS10
-	BHIEKtyb9puBMgidDPS+ekCNWpFschK6anEr1ZNFHYlMBT4xFQs/9KzDXGSskFVqGEEZ+jZoset
-	lsmL+LNJIT5OaKSBEJmQQojjsMQngdsUzDOVAkdnu3xN1sV7mWWVy0Q+tpyF425MF94PE33C4uG
-	g5ZpJMVVxKOLjQpf64Hs0xFJVWhdwjLIEkjbfFOvOxwcsdVohFuRy7yalFOHKcee7+ZBIC5I9nZ
-	M7IQPX5vSsdkZKQCrYkt9nbs00NlJqX7FcL4aBxu287qq/zzYp3HJOECa0FXvQ==
-X-Received: by 2002:a05:693c:61cb:b0:387:4726:abb3 with SMTP id 5a478bee46e88-387521ceceamr2398906eec.29.1796390504789;
-        Fri, 04 Dec 2026 05:21:44 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.21.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:21:44 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: 
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Date: Fri,  4 Dec 2026 08:12:47 -0500
-Message-ID: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qQC/J9IY
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=djRi90zJqrTpE1/kmuMRgpynykkKAh9kcb12wouX6yQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796390523; v=1; x=1796995323;
+ b=qQC/J9IYLiRaKH4uPnEWeeDECir8pV1axzuucaER5nQLErfz321vw2zA6Z9ywCxDSjBRM1Y7
+ tJ3nIbCpQQ460aJRsFOG3aRKhvJqogy3g7pi04qRX0UtNWylIjw9L3xAwHVZSoUrvIRiNRC8Ier
+ NGWVjcBvWl94BtBAva5Oc/R8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7ad766ea22320c42;
+	Fri, 04 Dec 2026 13:22:03 +0000
+X-Mizu-Trace-ID: 7ad766ea22320c42
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c144eb2f43so6193e87.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:22:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEEdC7sLz7Wi+IanG41blTvxWkt9WarSq42wboT7teZt5scFNP5ay53Hd9TmPxiDbgcJRFznkGgn2bWxzY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OTqXw0HGAF65OF3sLoYg5OjYXGjjvdf6ln1cv6t8+cDjDVb8C
+	mrcItPyxM6pveEKMKiGj/TQvRt1bPf8+qOwnF7WwYjguaMyaTOYHx1uM7Zmao4MZXE/gCNjXs+c
+	NwKRLZ+Ecn5bVd1WtKX3pqg/JTZqbwHy81nz/2mg9
+X-Received: by 2002:a05:6512:39d4:b0:5c3:6c15:d7b3 with SMTP id
+ 2adb3069b0e04-5c38536ac5dmr46010e87.7.1796390522128; Fri, 04 Dec 2026
+ 05:22:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,239 +66,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204115725.45272-1-steven.price@arm.com> <20261204115725.45272-10-steven.price@arm.com>
+In-Reply-To: <20261204115725.45272-10-steven.price@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Fri, 4 Dec 2026 13:21:25 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwcm66yCAQW5OX0af+kVX9Nt_g1G7s17k81yDtp5i5e1g@mail.gmail.com>
+X-Gm-Features: Aa3M54oH8VtvBwKQZcvEzvgndMYxUCYPMNjP6GMoYf7GuRTt2RujEIOe_OfRxpA
+Message-ID: <CA+EHjTwcm66yCAQW5OX0af+kVX9Nt_g1G7s17k81yDtp5i5e1g@mail.gmail.com>
+Subject: Re: [PATCH v6 09/11] KVM: arm64: Select protected VM behaviour by VM flavour
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
+	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-work correctly on T2 Macs, so the clock from the SMC is
-used instead.
+On Fri, 4 Dec 2026 at 11:58, Steven Price <steven.price@arm.com> wrote:
+>
+> Use the VM flavour when choosing the stage-2 fault lock, fault memory
+> cache, pre-fault policy and ptdump visibility. This prepares these paths
+> for Realm VMs, whose stage-2 tables are managed outside the host.
+>
+> Move the VM flavour helper outside the nVHE guard so the shared
+> fault-lock helpers can use it.
+>
+> Signed-off-by: Steven Price <steven.price@arm.com>
 
-On these machines the time offset is kept in the SMC instead
-of NVMEM, and the clock rate is read from the SMC too.
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Tested-by: Aditya Garg <aditya.garg@linux.dev>
-Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
----
- drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
- 1 file changed, 112 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
-index 8fe883066..900a46339 100644
---- a/drivers/rtc/rtc-macsmc.c
-+++ b/drivers/rtc/rtc-macsmc.c
-@@ -2,9 +2,12 @@
- /*
-  * Apple SMC RTC driver
-  * Copyright The Asahi Linux Contributors
-+ *
-+ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-  */
- 
- #include <linux/bitops.h>
-+#include <linux/delay.h>
- #include <linux/mfd/macsmc.h>
- #include <linux/module.h>
- #include <linux/nvmem-consumer.h>
-@@ -20,13 +23,54 @@
- /* 32768 Hz clock */
- #define RTC_SEC_SHIFT 15
- 
-+static bool force_clkm;
-+module_param(force_clkm, bool, 0644);
-+MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
-+
- struct macsmc_rtc {
- 	struct device *dev;
- 	struct apple_smc *smc;
- 	struct rtc_device *rtc_dev;
- 	struct nvmem_cell *rtc_offset;
-+	uint8_t shift;
-+	bool async_rtc;
- };
- 
-+static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
-+{
-+	u64 request = 0xffffffffffffULL;
-+	u64 response = 0;
-+	int i, j, ret;
-+
-+	for (i = 0; i < 4; i++) {
-+		for (j = 0; j < 40; j++) {
-+			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-+			if (ret == RTC_BYTES)
-+				break;
-+		}
-+		if (ret != RTC_BYTES)
-+			continue;
-+
-+		msleep(20);
-+
-+		for (j = 0; j < 20; j++) {
-+			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-+			if (ret == RTC_BYTES) {
-+				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-+					return -EAGAIN;
-+
-+				if (response != 0xffffffffffffULL) {
-+					*ctr = response;
-+					return RTC_BYTES;
-+				}
-+			}
-+			fsleep(1000);
-+		}
-+	}
-+
-+	return -EIO;
-+}
-+
- static int macsmc_rtc_get_time(struct device *dev, struct rtc_time *tm)
- {
- 	struct macsmc_rtc *rtc = dev_get_drvdata(dev);
-@@ -36,25 +80,36 @@ static int macsmc_rtc_get_time(struct device *dev, struct rtc_time *tm)
- 	size_t len;
- 	int ret;
- 
--	ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
-+	if (rtc->async_rtc && !force_clkm)
-+		ret = macsmc_rtc_read_clkl(rtc, &ctr);
-+	else
-+		ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
-+
- 	if (ret < 0)
- 		return ret;
- 	if (ret != RTC_BYTES)
- 		return -EIO;
- 
--	p_off = nvmem_cell_read(rtc->rtc_offset, &len);
--	if (IS_ERR(p_off))
--		return PTR_ERR(p_off);
--	if (len < RTC_BYTES) {
-+	if (rtc->smc->is_acpi) {
-+		ret = apple_smc_read(rtc->smc, SMC_KEY(CLKO), &off, RTC_BYTES);
-+		if (ret < 0)
-+			return ret;
-+		if (ret != RTC_BYTES)
-+			return -EIO;
-+	} else {
-+		p_off = nvmem_cell_read(rtc->rtc_offset, &len);
-+		if (IS_ERR(p_off))
-+			return PTR_ERR(p_off);
-+		if (len < RTC_BYTES) {
-+			kfree(p_off);
-+			return -EIO;
-+		}
-+
-+		memcpy(&off, p_off, RTC_BYTES);
- 		kfree(p_off);
--		return -EIO;
- 	}
--
--	memcpy(&off, p_off, RTC_BYTES);
--	kfree(p_off);
--
- 	/* Sign extend from 48 to 64 bits, then arithmetic shift right 15 bits to get seconds */
--	now = sign_extend64(ctr + off, RTC_BITS - 1) >> RTC_SEC_SHIFT;
-+	now = sign_extend64(ctr + off, RTC_BITS - 1) >> rtc->shift;
- 	rtc_time64_to_tm(now, tm);
- 
- 	return ret;
-@@ -66,14 +121,26 @@ static int macsmc_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	u64 ctr = 0, off = 0;
- 	int ret;
- 
--	ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
-+	if (rtc->async_rtc && !force_clkm)
-+		ret = macsmc_rtc_read_clkl(rtc, &ctr);
-+	else
-+		ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
- 	if (ret < 0)
- 		return ret;
- 	if (ret != RTC_BYTES)
- 		return -EIO;
- 
- 	/* This sets the offset such that the set second begins now */
--	off = (rtc_tm_to_time64(tm) << RTC_SEC_SHIFT) - ctr;
-+	off = (rtc_tm_to_time64(tm) << rtc->shift) - ctr;
-+	if (rtc->smc->is_acpi) {
-+		ret = apple_smc_write(rtc->smc, SMC_KEY(CLKO), &off, RTC_BYTES);
-+		if (ret < 0)
-+			return ret;
-+		if (ret != RTC_BYTES)
-+			return -EIO;
-+
-+		return 0;
-+	}
- 	return nvmem_cell_write(rtc->rtc_offset, &off, RTC_BYTES);
- }
- 
-@@ -86,13 +153,15 @@ static int macsmc_rtc_probe(struct platform_device *pdev)
- {
- 	struct apple_smc *smc = dev_get_drvdata(pdev->dev.parent);
- 	struct macsmc_rtc *rtc;
-+	int ret;
-+	u32 clkr = 0xFFFFFFFF;
- 
- 	/*
- 	 * MFD will probe this device even without a node in the device tree,
- 	 * thus bail out early if the SMC on the current machines does not
- 	 * support RTC and has no node in the device tree.
- 	 */
--	if (!pdev->dev.of_node)
-+	if (!pdev->dev.of_node && !smc->is_acpi)
- 		return -ENODEV;
- 
- 	rtc = devm_kzalloc(&pdev->dev, sizeof(*rtc), GFP_KERNEL);
-@@ -102,18 +171,40 @@ static int macsmc_rtc_probe(struct platform_device *pdev)
- 	rtc->dev = &pdev->dev;
- 	rtc->smc = smc;
- 
--	rtc->rtc_offset = devm_nvmem_cell_get(&pdev->dev, "rtc_offset");
--	if (IS_ERR(rtc->rtc_offset))
--		return dev_err_probe(&pdev->dev, PTR_ERR(rtc->rtc_offset),
--				     "Failed to get rtc_offset NVMEM cell\n");
-+	if (!rtc->smc->is_acpi) {
-+		rtc->rtc_offset = devm_nvmem_cell_get(&pdev->dev, "rtc_offset");
-+		if (IS_ERR(rtc->rtc_offset))
-+			return dev_err_probe(&pdev->dev, PTR_ERR(rtc->rtc_offset),
-+					     "Failed to get rtc_offset NVMEM cell\n");
-+	}
-+
-+	if (rtc->smc->is_acpi) {
-+		ret = apple_smc_read_u32(rtc->smc, SMC_KEY(CLKR), &clkr);
-+		if (ret < 0 || clkr == 0xFFFFFFFF)
-+			rtc->shift = RTC_SEC_SHIFT;
-+		else
-+			rtc->shift = ffs(clkr) - 1;
-+
-+		if (apple_smc_key_exists(rtc->smc, SMC_KEY(CLKL))) {
-+			u64 clkl = 0xffffffffffffULL;
-+
-+			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &clkl, RTC_BYTES);
-+			if (ret == RTC_BYTES && clkl != 0xffffffffffffULL)
-+				rtc->async_rtc = true;
-+		}
-+	} else
-+		rtc->shift = RTC_SEC_SHIFT;
-+
-+	dev_info(&pdev->dev, "%u clock, using %s key\n", (clkr != 0xFFFFFFFF) ? clkr : 32768,
-+				rtc->async_rtc ? "CLKL" : "CLKM");
- 
- 	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
- 	if (IS_ERR(rtc->rtc_dev))
- 		return PTR_ERR(rtc->rtc_dev);
- 
- 	rtc->rtc_dev->ops = &macsmc_rtc_ops;
--	rtc->rtc_dev->range_min = S64_MIN >> (RTC_SEC_SHIFT + (64 - RTC_BITS));
--	rtc->rtc_dev->range_max = S64_MAX >> (RTC_SEC_SHIFT + (64 - RTC_BITS));
-+	rtc->rtc_dev->range_min = S64_MIN >> (rtc->shift + (64 - RTC_BITS));
-+	rtc->rtc_dev->range_max = S64_MAX >> (rtc->shift + (64 - RTC_BITS));
- 
- 	platform_set_drvdata(pdev, rtc);
- 
-@@ -138,3 +229,4 @@ module_platform_driver(macsmc_rtc_driver);
- MODULE_LICENSE("Dual MIT/GPL");
- MODULE_DESCRIPTION("Apple SMC RTC driver");
- MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
-+MODULE_ALIAS("platform:macsmc-rtc");
--- 
-2.55.0
-
+Cheers,
+/fuad
