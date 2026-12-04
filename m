@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398591;
-	b=LDdLo5FDuoMYp9PT8P2Txad2UWzund6Cm8SU55y/D51wc5YO2MnnYSLa24LMJnEZiDBw
-	 fSfR+QZnqa6juJpQh+ajeve9prWmOyy0oN8iJQtRJhhvNK+CFQBT9FeY8vDRdjGupY4zM
-	 LlupuIO2LDdzhjP2FT8jHK8dnPfZOfnRvt5irYmMnyu7sa1DUNfgMUMSNKslKve1Xhylt
-	 33MDSMUBuuzg58gJfVyHAuqaG9+kmv22pRLBJi4U6PiSDUsfK9AVWQ+93FwIf3ro8zfvh
-	 s6PNQPYF5w64U2hdfH/VuPsPC/XzQIxsd+sXq0JxBkeeXWXPyC3cRkNURE8CxRZtjBA==
+	t=1796398618;
+	b=MDsXYa2Bh7RGy/e3dPpYN5FVzDfWqB7ekLN9pECz5h6PdHDNZhEC+pmC1qyUV4tb/8Ru
+	 TquYaldxl1rChMCA2Nyk3GZeoKrKumZG3fbzhxBOmufSXYWwW8FNCvUjKyx0ccqzcnLA6
+	 useEj6Rmv/Z4xiPNBcc5PuuzBR867mSxkCQNAcMi4w6bZYFN64ae4WImRAH7c6cnqZe6L
+	 CwQPvRhIeFiDe1+24SToIErsTjzoCDHg8Ify8rLkDOWKnm0inv9B3YcHaeFtZKheWfaw/
+	 ey0g7OzYHQvfqPUlc7mbsDI+Xb7R9hI4OHjCB5ZNtkJDmtS1vXCqegDw4pb4nF3UlSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398591;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
-	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=T8C4kVrYCcP6Oss1YMeSzuYjaer/KT1AeLr6moWmp4E=;
-	b=tU4q9dZe3DKGERWWPBJIoHUpcdDgTE8gA8N9BBA5WL4ZGklGoQ/0bqhqpMYVwm8zapoW
-	 UStZiVTpj0HmDtqHJc4YSD6H8e6Na95uTACga3+9vLM5AI1SX5d+qYp2q3cAI/IoDaOXZ
-	 5j0QRWN2SW7XVBHNWA5gw5Zsn8QiWZp/f2+v82dgkA1i2Q6zcpBw+OEgh//L5wsvofE/I
-	 0gmTlj1Ekye1tQix0Z2awxCKQfwwAThgJNKQzeLQtQEf1i0JyHqrRe2sLYV99NksuY5k+
-	 sMDnXnsYObJUwPI/dlqQwyjPgwaj65zCDoR/odHe5XptRoV4e7HEDaF7cwS4OcMqd/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398618;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=k85bk5xkY//2PzDIknD/7d2ZP0GtUO5ithjnoaHpjw0=;
+	b=VCtWfrKBo9YRKHrEnoqIF9az5ew403PRRk1qiN5xJrOupDz9G/dQMDsep7LKi9HZGkn1
+	 srY0xj5AX+xr/Vu0SS4jQLWIpgD2ff9gWUVegS4PkE85/guhpgHXZ6crssAcjYtBZloIX
+	 HoHGuciI7LG+m0BKa1TpCByPgJRkLlXVYrKWZrJySBCfuHolq/HFIaZDh0+emy6t8+w7P
+	 tvkJ4nvHd7Cy0rf03dpdJSF+QO+dyqmKKa8YYXr5Nrao0B+2iaaepkU0k+vOOOJF8PAPt
+	 84piO8OFAMhaB0P91EaJYOKJTMDMQXKAGIBVdScJ8qW9B3mKNOe5WBbnbCNvilbgMYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=meta.com;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGRi1L3g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189DC606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189DC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FVZOE1049202
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 07:36:30 -0800
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7gu0bk-9
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:36:30 -0800 (PST)
-Received: from twshared9449.02.snb2.facebook.com (2620:10d:c085:208::f) by
- mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 4 Dec 2026 15:36:26 +0000
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 51F9B300D15B9;
-	Fri,  4 Dec 2026 07:36:04 -0800 (PST)
-From: Keith Busch <kbusch@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-        Sagi
- Grimberg <sagi@grimberg.me>, Pengpeng Hou <hppiscas@163.com>
-CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <179635028452.74470.12081064276340771080@163.com>
-References: <179635028452.74470.12081064276340771080@163.com>
-Subject: Re: [PATCH] nvme: handle the compat submit-I/O command without
- copying tail padding
-Message-ID: <179639856433.1243276.15120418978643974450.b4-ty@kernel.org>
-Date: Fri, 4 Dec 2026 07:36:04 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188DD606A32C;
+	Fri,  4 Dec 2026 15:36:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGRi1L3g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273DE1F000CE;
+	Fri,  4 Dec 2026 15:36:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796398617;
+	bh=k85bk5xkY//2PzDIknD/7d2ZP0GtUO5ithjnoaHpjw0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=UGRi1L3gTsfVcA7spZMyBcVxL+Up/UOZ2Gk9ldBxFxv2nAeAG+v1m3yi8he1ADEDy
+	 /Nf1oBWd+G6Porew+KjrSCYcmWY0Aia3NXK3VTdrEundzaKG8s7k0ESfbFsOUGnWDM
+	 iDF3XvG59rBJumW70t1MYTXpZKyaKFyJnVu1WbrV7YkDwn+36+6FKjWO1OtaqF905t
+	 Xscpdw1R8GC7rnphN9gPN7Uz/A9764O1UUnuhAA+p9jStr/XVzkE7Fy6J2VeS9ecBf
+	 PkVlXdvtzTPlI2IthTkgbt1yCGeHZkAU4OtJJ02UCahdJW4kThNURr8EG8tO/MuTPJ
+	 cniAm/WY487pA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 9D39F780043;
+	Fri,  4 Dec 2026 10:36:56 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:36:56 -0500
+X-ME-Sender: <xms:GN4Sa36AySC7i0v4tCKvVrf2mfS_L-q13jfPTvt3t9NQ94o_Skprag>
+    <xme:GN4Sa3u985IIhmS3IJnO5JY0nxYeAN39mchwDWQuyLbgC38JXQa-NQwyi4kz1bO96
+    OXddKusiOdU1pA9xD8QYAuS3HDkYBm94p9FAdVTFvgAt3XaZ4g1VPCX>
+X-ME-Proxy-Cause: dmFkZTGQ6OVTl6MTTP3e0R88tWtMLt/uq1duEs/yPwOhLkGeL3Yn6XH9JAAeDASaHGcLeL
+    UBEDGI++d5D3coAitNI2Wp8pVTemODKcYxtxpFJA6FjN8zNSS7kIs9bmur5UNdX1GPLGVS
+    nnURdFzeBJ8XthnPB3xQBgp0bBfF9g8UA5QFVOBgFxM91yf6VdjQdTiFFf6YZ/ff8068cW
+    yoxNlI9Nm1tA/xF7yx268DCbbZN/HHHXid66GoPMsgZwXA8cZV28YLITunackLZoqhCDUZ
+    GrVtqiP32TNPAmS/cHofyd+FQXiLee2wxF88B63+REEVfEObMoRAa8dnzSRxqvep8Q7cQY
+    trJW64YTLecsy3SkIlz+QK6IZBFuZeneA4gfjTX043ysMYYmaaoc+OPDVN9Ynh+HbQ89Zx
+    BhZnf28/53yRJ0/6fGQ0xZCpeuo8rZ88XgBD5Bx9BJ0hmBx4lCLkwdn7M5wX6D8z2opAMC
+    yp5BdAALps/iAfGudYHF+sVKGcyiycpI+ya8a5JcaVc+KCaSSKUE4icFK74U+Mq0NWjqRS
+    ZOTJVunI/lA1vPsVR5FfnCAkHvC0Eg7b7/oxxwIPDIrnTmyjFik5yRyOw6fWM9AJQcW4hk
+    vTb1UHzQ6LLLrlNtaQMw8CczawAy77UIuU2cmImbe5Y5q81YEizvGNM09tIg
+X-ME-Proxy: <xmx:GN4Sa7xOrjyWEfc5vCCDu52iQyYmQDCI-lvL2CGq3SMtwyvYnP1-jQ>
+    <xmx:GN4SazoiU9jGOwgGq05WLHkyy14gWK0kL1PRTn_UZHAf_XxNiAXZIA>
+    <xmx:GN4Sa2e8VyRRfwr3vt-enKvMZVaij5UGfB-SE77ZOavPbzVewnXy5A>
+    <xmx:GN4SaxhzZetuy5GCyncDHwpDCyGAXe60qlvb3RvFovRrC6kJ3pZVCA>
+    <xmx:GN4Sa8KV6OT_slQarOZmf81haoDlEh0cdgoBA7reCGocEqYHKTF15ZTT>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 58B21F60088; Fri,  4 Dec 2026 10:36:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,46 +77,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AE_VKM6hn_FN
+Date: Fri, 04 Dec 2026 10:36:36 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+Cc: brauner@kernel.org, oleg@redhat.com, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ sched-ext@lists.linux.dev
+Message-Id: <1796379632.2.26376.0@kernel.org>
+In-Reply-To: <DNBLK9RDUGDB.9IRD3EGPT1GZ@gmail.com>
+References: <20261203200612.26376-1-mason@kernel.org>
+ <DNBLK9RDUGDB.9IRD3EGPT1GZ@gmail.com>
+Subject: Re: [PATCH 0/3] fork, exit: fix BPF use-after-frees on task pointers
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-FB-Internal: Safe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX+ED0Rg35cf6d
- xoBm7xOmyLWESGgUwf7C/q7/mC9VOzjd+owRny+b7qL7TiwqFYcp7R0Abqyejxa9sjxwTTzidde
- HbjqZf3Dndwr//CnLg5LJwU15I4bXymtZ0omHUlqN0uG7fpBHHV86qpHeaY/Ks67SeLkObSwyhv
- 17B113h7J0AkncDU/fZsaTzaeDy7YIiU8+KBeV8ZvCh57aTWcEAUWDglwRnBrDvqzt2oD7sJIkB
- T362yj4ZTM4c/t+xpaWNmW+SdvbtNEUpQgX7onijhccV04I/A7WyQhLwiXNep6HgCVPADEtEZoY
- W9f7Q2mC2xH9afSJZqaiuNjnh/ojSOsdlxxUCgYSVkgapHTUjIlm34PbsGU5PjgkemcHdw04JXp
- sa1XlwyFEZeowfd4VrGo/+QoTFlsiPi0I8hVBB6X7n0zyCQgZRQ6DINo0SD8ADrMyVdPm+mDP6W
- uLcq2qAbVfy59zTtdUg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX3WDGB3rlI6cv
- vSR11X8G9bNrwYOMfLm3K8aHnevmx7/8eVmugLOy38zdFojRNbXeu/ABfqTmW26noExqMw2/3bu
- oXqrUHNpGDVeKBo3KGwP2moJOxmrKLg=
-X-Proofpoint-ORIG-GUID: A92IlzQuvpTuke-dbv407KiAJTw6vqvN
-X-Proofpoint-GUID: A92IlzQuvpTuke-dbv407KiAJTw6vqvN
-X-Authority-Analysis: v=2.4 cv=AYUkjHXG c=1 sm=1 tr=0 ts=6b12ddfe cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
- a=VwQbUJbxAAAA:8 a=lFzLRiqfNha0hBEpJn4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
 
-On Fri, 4 Dec 2026 10:11:24 +0800, Pengpeng Hou wrote:
-> On ABIs with less trailing padding in the compat submit-I/O request,
-> the encoded command number differs from the native one. The old compat
-> translation handled that command separately. Commit 89b3d6e60550
-> ("nvme: simplify the compat ioctl handling") folded the paths together
-> but guarded the compat case with the bare COMPAT_FOR_U64_ALIGNMENT
-> name, so dispatch misses the request on those ABIs.
-> 
-> [...]
+On Fri, 04 Dec 2026 02:36:25 +0000, Alexei Starovoitov wrote:
+> On Thu, Dec 03, 2026 at 12:06 PM Chris Mason <mason@kernel.org> wrote:
+>> These are AI generated fixes for a few ways that BPF programs can follow
+>> task_struct pointers into freed memory.
+>
+> The bugs look real. fork and exit are the right place to fix them imo.
+> The verifier can't tell a released task from a live one.
+>
+> BUT the title is misleading.
+> The kernel has the same bug without bpf. fill_stats_for_pid() holds
+> a reference on tsk and nothing else. Then bacct_add_tsk() reads
+> tsk->group_leader->start_time.
+>
+>> Patch 2 makes a released thread hold a reference on its group leader,
+>> which I don't love.  If there are better ideas, I'm happy to get
+>> the bots cranking on them.
+>
+> I don't see a different option.
+>
+> Oleg,
+> pls review.
+>
+> Christian,
+> if it looks good to folks, could you take patches 1-2 via your tree?
+> I'll take patch 3.
 
-Thanks, applied to nvme-7.5.
+Please hold off on patches 1-2, it looks like patch 2 leaks.  A BPF program can
+keep a thread in its leader's task storage, and then neither of them is freed.
+The bots are working on v2, and I'll have them try Oleg's suggestion as well.
 
-[1/1] nvme: handle the compat submit-I/O command without copying tail padding
-      commit: 9355a9275ffd32eb8a445b1c4741950563d0cbf2
---
-Keith Busch <kbusch@kernel.org>
+You're right about bacct_add_tsk(), claude reproduced that one with KASAN.
+
+-chris
 
