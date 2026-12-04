@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376286;
-	b=OD51QTBpSvBa+6T63FeiiouW+5L7iZ20RjONJj0Ga+Ig/yB8gILJepiRWfeRz30kP2JM
-	 8zpC+4o/s2QNroakjZGszuIZvnYM/1mo5xgYnUqbKwu3mKPFlVoalIUB4zdYtI0a/xStk
-	 /Jdi8yQjg5cKBJMZ6Tbgwfa71ST84jWOxiQbXET9x8v+HoCa3vnLrZiuKx6EjHb2Ujszd
-	 RMavePLqbhPYZ+MED/u/jj7p9n9q/f4LHzPYW/4yMbBONw/hzOkH2fVN4Hge7hSQpVUM8
-	 haX6nozFhKr12DZQQWQNM5PSSoXTuQ84DpJAAB04UiAV10uLKZK5VB27zd+tpow9tcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376286;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=oe5129/WFKywKVJrAWgSeKwY9y05K6B1M7k1P+F5tFs=;
-	b=ZxqTi/vIyfZLcfT89XJ812tjkd5CyqIdht0If1EojQ71KBs1DnsrZ2EJOU3/N7lq+WEy
-	 UxyvrKsIN80BrchPztEdV82/MFE3JN++LbewKesDufA2Y80ilbsIAJzScVNvlIdRlqKj1
-	 w0RFH10uGeNM0NzDQdyLmfreOLQzM1kn32YVTyZnnetEdwHtQnrdOiPM+IqZuPhdGRROq
-	 l+sZM2Iap99AYgwZa5BVBCjSFqpreL6gl+D4t8Sa1zOAwmKcwzRBFFZ8M4fR2ySBdViSP
-	 95Iia3Hsbi3Jknj0DPRr2KrHNVpBq2Rp5fE9pvlRUURqG6FAMHGQ/kBkaQTaeLvRxhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sMudIifR;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796376365;
+	b=AGw1BZzA2hNboWZWpBAsmWQ/9bkiuWdz8BwFeOWHK8mM4h94lCT9/li+zIB+gO4Ne81N
+	 vP/g/A3yAjxJO2KBz9fUMi68xhTJlSFI4m4M0S+G5zzMa+XUTRWe3mrSBca3AncQaj7C0
+	 z0LqFfxpTxxW8r41JYXbZGQfI38PEnCPNq7k42nu1N7Z0KDyi0m9yNyWfebogwdM/k/lq
+	 Q0vPxIG1Nc4kgmxxSgGylW+ZmAKaAZMPPHjgBTv3HXavaBKC5/Zfw+ukmndhUHMpMUnqM
+	 XBZXvor/1UIP1kCbQhm6wmCBcAnDSoLoU5XAzEYNA3uIPl6q5avb3+I5fuUeSe8sNjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=E7ElazFIUZAVDcdRY8grL18/Kuuspdnlmvb6MBdrYAo=;
+	b=b3MyYBb7eBvlrV0Ndoln86BZg7B3W691ziYfECEebANXlegXzF/lD6AjilTKymOtOYPL
+	 kd42gS+6RorEK54kdSKzZHH09UuGDgjcYkeKfpp5S0K/6gjfVkfbrit/WBdC1ZwzzTxyE
+	 CA3cWe8bHm7YuNGrvFOwUEbyB8XL4oDiJmLEX+Shg0v3jYNijRD6aAfKrDysHxpsZVmvi
+	 ekQCXFj7Rx/35HHvVln+d6sUeLvAwqK6n9PoCwk8bvhv4bZzpllE9UpKQ/NSCYYzFSl5z
+	 ol5XSPewYPCgp9LQru/NgKmJc/bDempfdtIxlsKuAh0Aub4Im6IFK3nmGNTv4+WAcOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufsaoO7l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.66
+Received: from mail-ot1-f66.google.com (mail-ot1-f66.google.com [209.85.210.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED61606A322;
-	Fri,  4 Dec 2026 09:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED61606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290AE606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 290AE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sMudIifR
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45YxHU1281463;
-	Fri, 4 Dec 2026 09:24:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=oe5129/WFKywKVJrAWgSeKwY9y05K6
-	B1M7k1P+F5tFs=; b=sMudIifRQljvRiHh7YnQvqwutHtQyA3mFa5Zc0toQmGW/5
-	F4mCbgc79PauFNmHbcx+cScFaXk1yFDOEVwDFVgxy+iG8CYv/oxUHXA4ekzq5yt1
-	KMkqFo9L1qqzEtJ+nE5YZO6i20E4NeAInLAu2H3klUNYAHZ087pmdBNDC3gXHPvU
-	8N6LvdhBvDsEFDw8hfcA26bYaMLM70D33tUMEnsMUBcWsZJVn4+j50kyraQsdWoN
-	4BbLE5CWY7hsSv8kTkLfKcR3t/GoQij/TmMo7szFJpiBcdlnP1pMc+g1D2LLdt+R
-	goGuGyPKw8KuNU+wlkoBfRjXOfWhap5HBUcJgyZA==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgerqj2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 09:24:09 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46OuAH1249736;
-	Fri, 4 Dec 2026 09:24:08 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1mk3r-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 09:24:08 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B49O6Kc49086810
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 09:24:06 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6F9CE20043;
-	Fri,  4 Dec 2026 09:24:06 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A6F7020040;
-	Fri,  4 Dec 2026 09:24:05 +0000 (GMT)
-Received: from osiris (unknown [9.87.139.90])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 09:24:05 +0000 (GMT)
-Date: Fri, 4 Dec 2026 10:24:04 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        Rusty Russell <rusty@rustcorp.com.au>,
-        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
-        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-        Karthik Bhargavan <karthik@pereq.eu>,
-        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/9] KVM: arm64: Drop an incomplete MMIO access when
- resetting a vcpu
-Message-ID: <20261204092404.159657-C-seiden@linux.ibm.com>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-2-523921511673@pereq.eu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufsaoO7l
+Received: by mail-ot1-f66.google.com with SMTP id 46e09a7af769-86103aaac12so1100304a34.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:26:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796376364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cQc4L2F8E63IT2/md/r5JnjfvM1784BxB+tc5fdZemWgNI/ka+2zS5NAHMbt9bSO4q
+         850DpvVPMCACVtnak3nLf/pxIFzLZcGcMThZpfGW9fPWfebY427v4fY9q6lpX6Bh99j8
+         YoLLBjBlizC1qI3EC9ed/Ajk9NOgr2LC+sbQFheLVaqqqbF957kPwWsvrnNqV1EpgUFi
+         jVscovzcTWEkv+G5f/xFOWPrXPLp2j5IwYzpeCE/IulP69x2ITQbDOLSpyb7nF3q735Y
+         ztbPp1bdT5+n5st4Pc4zUNbnWNC4Z+10LE8SHy8GG2KDuo0xoGvIWNB8JMPktfX94+5A
+         q7BQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=E7ElazFIUZAVDcdRY8grL18/Kuuspdnlmvb6MBdrYAo=;
+        fh=p/FhFu70J4i68UfgALaxZ1XyLJCV6tnihcQXFmXaCoA=;
+        b=lYHZNuLLE/R+5hf0Jyku0KYt1Y2jKvUCSFg7VtM1FTlC+OMXV80G4ZydEQnmOnJ06v
+         7EgJnyvwTsUCSP9DichNnsRIhReBsAUV2jrARhMC2H2OMbghgMjnlGsJKGux5QT3Z8GI
+         fqdTGWkytvtLXeEoz7GhSBqo4uZsUT2PXoV3Nx1ukvqYMp3bUy/aUm7s7ie5RW+6FrRr
+         LULtNkLaEHyLxnKI+4ThW/DBM6Qq4eK8TWnwOGDjC1jaAE+kAD+2LkkJe25ZJweJ1F8t
+         0IcQICuv/B45EKyPxce6LSTUxEs1KWMfZSM4rdOki4HKaADNt06EKQc95kcsfCWy+zNE
+         Xbsw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796376364; x=1796981164; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E7ElazFIUZAVDcdRY8grL18/Kuuspdnlmvb6MBdrYAo=;
+        b=ufsaoO7lo1UQEmHv4koB9+hJUgAafzShrntbWW+5xvnogosb4r+dri6GHlUVJr87rc
+         ty0C+6ji7/yIgdKO8lxO05Eyl+a9vF4RA1iDaCnQdVejhdOrLxzoGjq5+2hv8YHnRGrB
+         RrYCZqT+GbakEdBNZDQRNXNrY9bjAol671nAChgWBOeVLCB5+ppSlh/TYGa8FAw7Byco
+         vd8jmz4tcnPiLFZZ51UE0xpbRhRjhj2FXns8ldch8KNubotPFmldm19BqPoQgRqanubL
+         TIjgSlwnTLr8KMw8r6V5ewwowVrdP67qk1/Hhpbjurhye7OiAmYpJDDO3DEyBitCnEw9
+         OjGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796376364; x=1796981164;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E7ElazFIUZAVDcdRY8grL18/Kuuspdnlmvb6MBdrYAo=;
+        b=b8Gy1hAX+aUTdVjax20qm/jJFPH6JI+G9v+PkTsJD251TgZZJEkd623td5T/nFCFPT
+         zfJqpIw28LSqa2xnzaeXUY3KcNHKe0j9Jhd9tlQu48JP6fitiy4+2Bm9HuSUDVH/kqcL
+         LOtsR0noOoXHH7HLNB6y6FCfK2NOgk2VqEWfV5fhIuBwEz3o9Yy3aU+UjwEJkoYDmaqE
+         0r/dWqXzq1/gZG8v3ShFsw1cCe5TVRXqTQGlxywzyt3LhjhwxbVV91DO/fvJMTne5ViP
+         GjsyJJSSmJZH5vV5BAsnmn/xKnMsXgkjxWb52zZuwb7EjU+w8JME4MgeUIDGxAxFsHQU
+         hixw==
+X-Forwarded-Encrypted: i=1; AL+hErEG7+ZvDqujGVm1RG5S/cyH+fpHYMFIiBe3e0/xQm7ENZEOtauatNOPu3z9uXVLC3nAlRQ5o2olYgEpWVQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jzv3Ns2eZCPqCh6giO84zAbu+gNI+awoxEiaPdKaQvQMdTnnD
+	R08KzTIIyYmdeC4NQe08cGkMRxhmxTMfUPAkRW9+xrjewJwVPvD0jPNYpkIqqCQB8WMc2dMd53L
+	UjC/m1WNBpdHoh5yb0CtuIKQP7HCqeT8=
+X-Gm-Gg: AZFdTZd01LzP0PENtfyqdKrBe6bN+r+clrq5Nw0VJLYD+1AlTMPzvMrFsP9Dz6j/52U
+	6nw5gu6kzr03GvaByF4zedpQk54qybvKh/U0Dejl3w7l0Q/7C8FPZrZvPlNANyCEw2jV6dx46Nx
+	HBgSMvjS4Zrx8DS6//mBdh4pxita5FYTu1r2+u0h88YQ3AVO43AejIQPwfxZhVJL9MUHgEE1Zd6
+	+34FhDWVYRW2coXqZcgkQbd1MFp9Kq5vRarS4WVXabzDwWfTfnSa2s5LMAVwik/pqpbmoyEjtjY
+	K18OZ2APMB/x3yKlbLqZwj/zR7tGuBD9SAVbWWNh5l/OLYfa4lbClAfCdUnGRrmUVRGd0HTO8jg
+	JcBtUm5EZRhthBYyoRDh39RI80yD6zny2S+xhe/elRW+sZxZesTEG2MpaSF2dQFDclin6jbYJDh
+	UyHej/yZB5uCyaDWFu2jK1WnbJng/bZzu36F+US18fTm647tdnWIY6
+X-Received: by 2002:a05:6820:8118:b0:71b:22a7:b096 with SMTP id
+ 006d021491bc7-71bdf683e24mr3622234eaf.24.1796376363812; Fri, 04 Dec 2026
+ 01:26:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,54 +104,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-double_exception_v4-v4-2-523921511673@pereq.eu>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX1i4mTWiyXRBt
- B7FspPX7FbiLvev+/QYFz5wAgfCefTC4eImFlToaMQex/cGrobfB2IAt8hK2R2jPzfps+bmKRBv
- 8mqFtmITbbVnKvCI7ivXVy+XvhwX/DytTU896mFmhXoqs+aW25NFTJ5699ro6RfStkgkY8o077C
- ZknWFWvrK6SYRd7I07JdIWG7EJ+8PRo1Btrxcr0YJUXvXU4tbnI/GneF9ojYDE+0mWL1dqm2DzW
- CatZ27EuBxtx7wsx1qjzAlMNljNolV5oXDSzZ6xWmuZGkJ+6WK8m2GnHm1+m7gGzwPsk6G59nep
- kOn5+aGC5N0+FipUumyoF1aFJsLsP/ueZCCfAA0oiuTdRNANvw/Dztf/wsIXwl9F41Qp88EbIxH
- 5T5UtNb+v2dSMC3sD6XzHjtCP52P1dXUTqgtntva0yGX9jYyDRji5Pz0G3wGNhBCUiQj7RSD3fN
- G+oVRk/ieAxttHUzIjQ==
-X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b1286b9 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=RuaHH4ram7Em_mJBMukA:9 a=CjuIK1q_8ugA:10
- a=zZCYzV9kfG8A:10 a=PONNgiUjRR_v8ZwuZ4b9:22
-X-Proofpoint-GUID: rpzCgF75G5cA0IOjJzBqqjoNEoHvPNzn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzNiBTYWx0ZWRfX43lryH4QaVuw
- enyVb264TQhvWeKCiDhihOV9SE9v9J48XsO/T4kIcT64/1Q7nPRa66u6Q06lF4eminw1D8oBYIW
- MEhWQfp1ch2GfIdv7iLzb5uuCozfc10=
-X-Proofpoint-ORIG-GUID: lMvjkwTR2xxCe1wCTvmIgjDxa6IJfLHn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040036
+References: <20261112214303.16198-1-dennylin0707@gmail.com> <CAGEkeHe7Vsqrze1oxA-L0urvOwAx0w-FVsAJ__LMRBJbujwmSQ@mail.gmail.com>
+In-Reply-To: <CAGEkeHe7Vsqrze1oxA-L0urvOwAx0w-FVsAJ__LMRBJbujwmSQ@mail.gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 4 Dec 2026 01:25:51 -0800
+X-Gm-Features: Aa3M54ozSY45d0Dv6wf4DFfPs9JKka1pVFXw8S0FSEy5tcxOVTqNFLHCGPzxM6Y
+Message-ID: <CAGEkeHfVDCNoQh9TGPDMryY6Jd_wwMk11APekR1iWBCGEwT-PQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] f2fs: require write permission for ioctls that
+ change per-file state
+To: jaegeuk@kernel.org, chao@kernel.org
+Cc: daehojeong@google.com, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 11:48:06AM +0300, Dan Carpenter wrote:
-> When a vcpu exits to userspace for an MMIO access, the next KVM_RUN
-> completes it.  So for a read, the next run increments the PC counter
-> and copies data from userspace to the destination vcpu register.
-> 
-> A reset should cancel the MMIO read/write access.  Otherwise the next
-> run will copy memory from userspace to the vcpu and increment the PC
-> which skips the first instruction.
-> 
-> Clear vcpu->mmio_needed in kvm_reset_vcpu().
-> 
-> Fixes: 45e96ea6b369 ("KVM: ARM: Handle I/O aborts")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+On Thu, Nov 12, 2026 at 1:42 PM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> F2FS_IOC_SET_PIN_FILE, F2FS_IOC_RELEASE_COMPRESS_BLOCKS,
+> F2FS_IOC_RESERVE_COMPRESS_BLOCKS and F2FS_IOC_IO_PRIO change the state
+> of the inode behind the file descriptor without checking who the
+> caller is, so any user who can open a file read-only can change that
+> state. Each patch requires write permission on the inode in one of
+> these ioctls.
 
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
- 
+Chao, gentle ping. v2 uses the inode_permission(..., MAY_WRITE) check
+you suggested on v1 and splits the fix into one patch per ioctl. Could
+you take a look?
+
+Thanks,
+Hungyu
