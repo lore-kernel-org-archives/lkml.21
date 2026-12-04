@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356473;
-	b=qo31vYl2igdXpuE1LVjfcxK6ubT3OCB5vIpa3wkUcnQR43wrqYbYa1Y9u8P+E1k1awCi
-	 9C4xb9RbVzp80nYlyNssM84j973XO9O25nRP3LhBkxhCovPuF870nDC58eufi7CuA1mjo
-	 LAbWu51Sw6XC+lEgljwMJgXIWP00ZcphT24E0nskU5t+tTjjuV7E68iG0SauLqOOtXMvg
-	 WE8a4LvRw7vDQtQPQlSajQAbKioLcdlxo6mUqjh6d8lKTULwKqx7r4IaWzailFt665YqP
-	 MIzwToQliILrqmlKnNk8EML3P+ZAxMbAqlJyck2FVEezVTb1TZx5JkP87mceMuJbn3A==
+	t=1796356538;
+	b=ofy0JhZ1XQw+K1xpCmkURXQqPWbeG2xld2IxMhvkhO2sauQqbkHqyInTtS8CtOWCegAO
+	 Ej82mfe4RrdBpoOIf+cFezcrNl/DSmnDgsu1jmhAC99kBvqIotbwEgvsibhJw7kLnQOZu
+	 DJsbfZeZ06xURtiRultaWZ/u+htVo9xMeOFnJSsAn1PKGZ65pCqtYL+PPlvnh1JjEBU5Y
+	 eJvJJVoznNGMy6oRZRiIhhed/yTP3j15DwzzV9gupY1huTfX95juEWdchGl7lFyV7sxfB
+	 m7frjcj125Ot8WN34YIj5l7dmUhzVc/g9BYbK0h0PPJ8KxOt82NZxfypIh40bBYvWVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356473;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=4SgN7Klf9haW3j1qKwnkpnlCIedH735PCBHxdhFOP1A=;
-	b=hkpnltNvCWqlvrbIIDuIRK2VCkxeA7Zxj199YstolBU5XwnsG2zKz+5wzkVzCTjL8nei
-	 gxoGri4gshOW7AQeHlW+fLLtWbLaI2Jp5zLPhTI6kWLNpVHU8j/60uOZnO6re52FePoIs
-	 YoRdEmhFXzGnW5kl+2ATPY0Enr6Nkd1odg9qpdBQiqgrHVI2ZdX2CwKsEe+oVCb/ErcB2
-	 tFlJyR6GXS6NQR8Ivy/FKIF93NTojL6TxhIvV4FnwNZ6Gtg3OOSFWgQwY/nCQC9N7jVR9
-	 lM7fLmqZu8mTam25YIXzKfNKJVPuC/i3++/tOZaixll/R2hqC9qMhSjtlHGa8CZYcnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356538;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=lIXV8gzKLJr9d+Vgsu7C9ESGcQRJk+DppZTwixcHlXg=;
+	b=W4rPi8Lwh1BrdzKrkVCvsjdy7FAqYEEWffDpIQ4FkCrRbTHRT8wLnJ2KMyXAHJyCNnKG
+	 sMrdXdJ8uZFBbCw0S9KRplOmkJeXpSGRTujmwtLxKXI/436L2a8fvjkjgGIyQHY87P4HZ
+	 SMN9QU0lHMPCeKgVoYnrdiqRaHa3PNwXppaDiy1qMhnSDLMzse1SdDlgX6oePIg+T+QPw
+	 vhAgaMrQnFsAAkzLaHXCncjvwr6pyGz0giB+imhlHbSSUx0QUKUcuuTlt70+1IMkr2TTx
+	 U7oP8ki5YeWxvY9oPUJ50/J4fqX1MompoOnCYw6LeZnpEfJ6azKrqzJ28mVFGRKcKmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PEJKMMbg;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFD3606A322;
-	Fri,  4 Dec 2026 03:54:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFD3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PEJKMMbg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4S
-	gN7Klf9haW3j1qKwnkpnlCIedH735PCBHxdhFOP1A=; b=PEJKMMbgzH6F65y2ID
-	b4Ir+YhOZrCLRqXrpycE5gPaTuQwHnF/QINO2L6wnz+WK6UGSEy5i0MEvIwOdXam
-	grw5E+tQUtMuYfPwDYMUMVtwVPskeItNFTb8yvE6QUTaQqdoXu1fEOmNa5Qjrpuf
-	eE+orh/n4OZxATPnzUD90pqwE=
-Received: from SYPC (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgBHxi9FORJrGPCiJw--.8808S2;
-	Fri, 04 Dec 2026 11:53:42 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: Lee Jones <lee@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A8C1606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8C1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8CxfdC1ORJrEZ8lAA--.11924S3;
+	Fri, 04 Dec 2026 11:55:33 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAxlMyzORJr3Vw5AA--.19828S2;
+	Fri, 04 Dec 2026 11:55:32 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>,
+	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 10/12] pinctrl: sunxi: Serialise per-bank regulator request and free
-Date: Fri,  4 Dec 2026 11:53:27 +0800
-Message-ID: <20261204035327.482831-1-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <9d72e998077256a13f53fa28658a7bc7f6afa84b.1796203691.git.lee@kernel.org>
-References: <9d72e998077256a13f53fa28658a7bc7f6afa84b.1796203691.git.lee@kernel.org>
+Subject: [PATCH v1] LoongArch: Only send SIGTRAP for ptrace in do_watch()
+Date: Fri,  4 Dec 2026 11:55:31 +0800
+Message-ID: <20261204035531.10133-1-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,46 +52,168 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgBHxi9FORJrGPCiJw--.8808S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1UGw13tw4rXrykAr18Zrb_yoW8GrW8pF
-	4YgrWjyr4ktr9agan7Cw1SqryFgw43Aan8CrykCryfGFnIgFsavw1Y9r1YqFyfGFWkGryF
-	vrWqq3Z5ZF1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uov3nUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7ge+8msSOUf4wwAA3Z
+X-CM-TRANSID:qMiowJAxlMyzORJr3Vw5AA--.19828S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoWxGr4kCw1DZw4UJFykZF4UKFX_yoWruF48pF
+	ZrZFn7KrWkGr1DW3W3Cw1Dua1ayrn5uw47X3yIy34FvrsFgrWrXrn7AwnIqFW5t3s8Xa4S
+	qr1FqF1S9F45JwbCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
+	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8zwZ7UUUUU==
 
-Hi Lee,
+A previous fix introduced attr.sigtrap checks in breakpoint_handler()
+and watchpoint_handler(). At that time, the aim was to avoid forcing
+SIGTRAP when attr.sigtrap is 0, but this caused do_watch() to force
+SIGTRAP when attr.sigtrap is 1.
 
-On Wed, Dec 02, 2026 at 09:30:04AM +0000, Lee Jones wrote:
-> The pinmux core invokes pmxops->request() and pmxops->free() without
-> holding a controller-wide lock.  When two pins in the same 32-pin bank
-> are requested or freed concurrently, sunxi_pmx_request() and
-> sunxi_pmx_free() race on s_reg->regulator and s_reg->refcount, which can
-> result in duplicate regulator_get()/regulator_enable() calls or
-> addition-on-zero refcount warnings.
->
-> Serialise per-bank regulator acquisition and release in
-> sunxi_pmx_request() and sunxi_pmx_free() with a mutex.
+Given that the generic perf subsystem already handles attr.sigtrap via
+perf_bp_event() and send_sig_perf(), the extra SIGTRAP in do_watch()
+breaks perf_event semantics, delivering SI_KERNEL instead of TRAP_PERF,
+causing BPF selftests "perf_skip" to fail.
 
-The race is real and serialising the two callbacks looks right to me.
+Fix this by removing the redundant attr.sigtrap checks, and only force
+SIGTRAP if current->ptrace is set in do_watch().
 
-One note on merge order: there is an in-flight patch making the per-bank
-supply optional:
+Before:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  handle_sigtrap:FAIL:si_code unexpected si_code: actual 128 != expected 6
+  ...
+  Summary: 0/0 PASSED, 0 SKIPPED, 1/0 FAILED
 
-  https://lore.kernel.org/linux-gpio/20261117231807.264348-1-hsyysy@163.com/
+After:
+  $ sudo ./test_progs -t perf_skip
+  ...
+  Summary: 1/0 PASSED, 0 SKIPPED, 0/0 FAILED
 
-With that patch sunxi_pmx_request() can return without taking a reference
-when vcc-pX-supply is absent, so sunxi_pmx_free() must not call
-refcount_dec_and_test() for such a bank, or the refcount underflows.  That
-check has to sit inside reg_lock, after the guard, so it cannot race with
-a concurrent acquisition:
+Cc: stable@vger.kernel.org
+Fixes: f087903018e3 ("LoongArch: Only send SIGTRAP signal if necessary in do_watch()")
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+---
+ arch/loongarch/include/asm/hw_breakpoint.h |  4 ++--
+ arch/loongarch/kernel/hw_breakpoint.c      | 18 ++----------------
+ arch/loongarch/kernel/traps.c              |  8 +++-----
+ 3 files changed, 7 insertions(+), 23 deletions(-)
 
-	guard(mutex)(&pctl->reg_lock);
-	if (!s_reg->regulator)
-		return 0;
-
-If this series lands first, I'll rebase the optional-supply patch on top
-of pinctrl/for-next and keep that ordering.
-
-Thanks,
-Yang
+diff --git a/arch/loongarch/include/asm/hw_breakpoint.h b/arch/loongarch/include/asm/hw_breakpoint.h
+index f4478936787d..c8a9aa264080 100644
+--- a/arch/loongarch/include/asm/hw_breakpoint.h
++++ b/arch/loongarch/include/asm/hw_breakpoint.h
+@@ -116,8 +116,8 @@ extern void arch_uninstall_hw_breakpoint(struct perf_event *bp);
+ extern int hw_breakpoint_slots(int type);
+ extern void hw_breakpoint_pmu_read(struct perf_event *bp);
+ 
+-bool breakpoint_handler(struct pt_regs *regs);
+-bool watchpoint_handler(struct pt_regs *regs);
++void breakpoint_handler(struct pt_regs *regs);
++void watchpoint_handler(struct pt_regs *regs);
+ 
+ #ifdef CONFIG_HAVE_HW_BREAKPOINT
+ extern void ptrace_hw_copy_thread(struct task_struct *task);
+diff --git a/arch/loongarch/kernel/hw_breakpoint.c b/arch/loongarch/kernel/hw_breakpoint.c
+index df149ff06dd5..ad677c985a38 100644
+--- a/arch/loongarch/kernel/hw_breakpoint.c
++++ b/arch/loongarch/kernel/hw_breakpoint.c
+@@ -485,11 +485,10 @@ NOKPROBE_SYMBOL(update_bp_registers);
+ /*
+  * Debug exception handlers.
+  */
+-bool breakpoint_handler(struct pt_regs *regs)
++void breakpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *bp, **slots;
+ 
+ 	slots = this_cpu_ptr(bp_on_reg);
+@@ -499,27 +498,20 @@ bool breakpoint_handler(struct pt_regs *regs)
+ 			bp = slots[i];
+ 			if (bp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(bp, regs);
+-			if (bp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_FWPS_SKIP, LOONGARCH_CSR_FWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(breakpoint_handler);
+ 
+-bool watchpoint_handler(struct pt_regs *regs)
++void watchpoint_handler(struct pt_regs *regs)
+ {
+ 	int i;
+ 	unsigned int clear_mask = 0;
+-	bool need_sigtrap = false;
+ 	struct perf_event *wp, **slots;
+ 
+ 	slots = this_cpu_ptr(wp_on_reg);
+@@ -529,19 +521,13 @@ bool watchpoint_handler(struct pt_regs *regs)
+ 			wp = slots[i];
+ 			if (wp == NULL)
+ 				continue;
+-
+ 			perf_bp_event(wp, regs);
+-			if (wp->attr.sigtrap)
+-				need_sigtrap = true;
+-
+ 			clear_mask |= (0x1 << i);
+ 		}
+ 	}
+ 
+ 	if (clear_mask)
+ 		csr_write32(clear_mask | CSR_MWPS_SKIP, LOONGARCH_CSR_MWPS);
+-
+-	return need_sigtrap;
+ }
+ NOKPROBE_SYMBOL(watchpoint_handler);
+ 
+diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
+index 790db6c1926e..bef02ca90429 100644
+--- a/arch/loongarch/kernel/traps.c
++++ b/arch/loongarch/kernel/traps.c
+@@ -821,8 +821,6 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ #ifndef CONFIG_HAVE_HW_BREAKPOINT
+ 	pr_warn("Hardware watch point handler not implemented!\n");
+ #else
+-	bool need_sigtrap = !!current->ptrace;
+-
+ 	if (kgdb_breakpoint_handler(regs))
+ 		goto out;
+ 
+@@ -859,11 +857,11 @@ asmlinkage void noinstr do_watch(struct pt_regs *regs)
+ 			}
+ 		}
+ 	} else {
+-		need_sigtrap |= breakpoint_handler(regs);
+-		need_sigtrap |= watchpoint_handler(regs);
++		breakpoint_handler(regs);
++		watchpoint_handler(regs);
+ 	}
+ 
+-	if (need_sigtrap)
++	if (current->ptrace)
+ 		force_sig(SIGTRAP);
+ out:
+ #endif
+-- 
+2.42.0
 
