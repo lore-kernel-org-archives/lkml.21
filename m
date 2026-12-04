@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377263;
-	b=3xwbkJCI+RNpoS8Yy/5w5Ou6FMS3rpjFFZaQJWsHnzkUzIFansLJbhSj1G2TYyyWXhvT
-	 lbPGF01xPLxUIi6+i9ouNWipNmYeFYR/xlpZBSnwNSWK9Q9Y+NIE7/YG5kS61OrU/1yZT
-	 GtqxDlJNb7XVtsCBJoXiB2UppwqYH0D7LA/LmtcHp5T8spRIE3DG8YQuJYBqRw5Q0F2vB
-	 UkWRYpythjfxwcFS3IA/TBAqeOzjRkpqMY3f+zccSYDw5KAInjrK3BQZfexJDrNd5rL8I
-	 LbdAU28Y2TX/Emcum2LmJ3OO3fliO2XXQrGfSewL1F62/w6MRLbpGFiz6KjL0gNDoUg==
+	t=1796377269;
+	b=te3xoHF/htnMIjmzIxkxYgFJOyvPcxW2/0jqeksjgKrZgDjry0KKc7qrECktPuU1D75g
+	 VaYAgS/JPFmLh2W0lM1HBLA/Jc89iKD4eTyj84QBK7u5AwFJo2eHEzCm1OSN21rwG2+u9
+	 FUO2qtCRHEP+DG72zGjm13+FidudgMIlFzGe6Rv5m/CPni5dCC79Kr2HJJGUvqORZGKHD
+	 /o2XvPYFe1Nu+no4fefQLfZLcwYkKsuZ/ZB0/pGO93ux3OV22NakQ77A6EsPeJHzBIli2
+	 Fi2AexOXEgDs7DtJ8sKsH5XvosPtyzrVlSN2r2JyaoTTQBjc9LGlKZ9VbxduDj4q1Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377263;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g0EEP2kNoJqab0Kbu4ApVqanKdEZy2Z0o4UnbsJNMHM=;
-	b=tH7ZJFotKrcaChoEx2YF594pEikmZel7aC5ftTTKt2YmQZdNUzTubQlQoxQf0k7nY/26
-	 hbTeSw287AEBrFTN7LnIt1lNwrnzyT+neMHpUzYm//HbhwV7IqdfYLASHrOtn5EZNJtO9
-	 jjXFDL/a7DKD+aOknxdyhb2IA1Wc2KXNSxD+WJ4YgPmKl1AUBeHfbQRx5euGSxl3M/Hi8
-	 SS0NVa6h1fsuWxL6NadtIPOXtJ9H1f13TtjTwShpMHfSpU3xO5S+Gd9gbT9ib3fwHr/T6
-	 COWzZgzzfFIpnLmA/fNOstHQX6RjIaTjAx0s2OGHn0AY37tUKPzTPsY9mNBxx4DO+iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377269;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
+	b=s65Kw8a6SLNNmNpUot5F9yaMc/IPg+TN50KEGBixlsBt05LLCuoDSFQ7tXVpkKD9ljgM
+	 Xv6I4jAlkRtGnwKx9ni86p0ENHd6ZjUps/3TkY22aHAr6dLu72LQtCAVAhdxCz6DdlEIw
+	 oc7+08vkhsJB0hliyPlBg7XR4Gz5CM1dKMv5Kvm7ADmIS07X293vISeBsWhxQmH6NWkvI
+	 QHKM5Ct/fWkOsV8k/fyWLdbAYvBcCqMAPAJOeIZMt4hrNhp916WmVEyFchbM6pIBhgLMV
+	 J4DYYQNnGKu56buxtxJAgq89qJ/NQREBiR5agzeADUDVQl6MApiX0Vw0uz/kRN2EvjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=hgN25Ovt;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F6A2606A32C;
-	Fri,  4 Dec 2026 09:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6A2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FB2606A32F;
+	Fri,  4 Dec 2026 09:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=hgN25Ovt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=hgN25OvtYhq5G6BcJTE48rYE+aTHd7D/3ImMXLQ1Tv3yxOKTShvi0cigC8bJNIkTuGGvY1UQY+hKk
-	 e0C/P0kb+w5kZRICwTyWH/NR33XWPP4DTUYdTuO+zKs+dcDQY4s19BsGUsOLwOgOe5ESYZk75sKMCV
-	 ZGaBnXbMIsF/pE4o=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b128aa90fb-a25f4;
-	Fri, 04 Dec 2026 17:40:57 +0800 (CST)
-X-RM-TRANSID:2ee56b128aa90fb-a25f4
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from Z04181454368174 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b128aa2fdf-94338;
-	Fri, 04 Dec 2026 17:40:57 +0800 (CST)
-X-RM-TRANSID:2ee16b128aa2fdf-94338
-From: zhangjiao2 <zhangjiao2@cmss.chinamobile.com>
-To: deller@gmx.de
-Cc: James.Bottomley@HansenPartnership.com,
-	linux-parisc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	trivial@kernel.org,
-	zhang jiao <zhangjiao2@cmss.chinamobile.com>
-Subject: [PATCH] parisc: fix incorrect resource flags assignment in eisa_probe()
-Date: Fri,  4 Dec 2026 17:40:44 +0800
-Message-ID: <20261204094045.1766-1-zhangjiao2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60F81F000C2;
+	Fri,  4 Dec 2026 09:41:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796377269;
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LU7nF7JBpyj01lraF4xUTq0JhPQaYVATObGnT/QL3N5hw1J975FgQhnKLNAKWFXt8
+	 o6vH/IS9s9up5CzFnQ3yYdDKTUlV+1AR3T5sIbxE9iTd6js2pYSFa9/n3tnfEJuu1y
+	 wxGbFcnpzZwZb5R/WbtB3ImvmSbRzJeSs42yI98fQBJotaeWnSYPfhRR/OG/n26qza
+	 LyJhXdyektUEgEEsXokUTxblwQDga1UXgkedVMy2zuMJ++Ssxg+7+rk+yCLHBWraow
+	 YwOOFQukjd0WFxZArLvps78078bzPY0GGnBiiWHQdPvDwpp0R7ZnplCkBPij0Y5uh9
+	 jnz5XtnYGVnTQ==
+Message-ID: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+Date: Fri, 4 Dec 2026 10:40:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,42 +51,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>, Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axF9BESVLl_aMnLm@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: zhang jiao <zhangjiao2@cmss.chinamobile.com>
-
-The eisa_probe() function has a copy-paste error on line 318 where
-lmmio_space.flags is incorrectly set to IORESOURCE_IO instead of
-io_space.flags. This results in:
-
-1. lmmio_space.flags being overwritten from the correct
-   IORESOURCE_MEM to IORESOURCE_IO.
-2. io_space.flags remaining uninitialized (0), causing the
-   request_resource(&ioport_resource, ...) call to operate on an
-   io_space resource with incorrect flags.
-
-Fix by assigning IORESOURCE_IO to the correct io_space.flags field.
-
-Signed-off-by: zhang jiao <zhangjiao2@cmss.chinamobile.com>
----
- drivers/parisc/eisa.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/parisc/eisa.c b/drivers/parisc/eisa.c
-index b5b5413bfd1e..ce0c75dbf2d2 100644
---- a/drivers/parisc/eisa.c
-+++ b/drivers/parisc/eisa.c
-@@ -315,7 +315,7 @@ static int __init eisa_probe(struct parisc_device *dev)
- 	eisa_dev.hba.io_space.name = "EISA";
- 	eisa_dev.hba.io_space.start = 0;
- 	eisa_dev.hba.io_space.end = 0xffff;
--	eisa_dev.hba.lmmio_space.flags = IORESOURCE_IO;
-+	eisa_dev.hba.io_space.flags = IORESOURCE_IO;
- 	result = request_resource(&ioport_resource, &eisa_dev.hba.io_space);
- 	if (result < 0) {
- 		printk(KERN_ERR "EISA: failed to claim EISA Bus port space!\n");
--- 
-2.33.0
 
 
+Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>> inittext section writable").
+>>>
+>>> Remove it.
+>>>
+>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>> ---
+>>>   arch/s390/include/asm/set_memory.h | 1 -
+>>>   1 file changed, 1 deletion(-)
+>>
+>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>> set_memory_rwnx().
+>>
+>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>> architectures). Collapsing calls doesn't seem to be the worst idea.
+> 
+> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+> added on x86 and maybe others as well.
+> 
+> Since the rework is going to be slow, I can take it from here and post
+> a more general patch that updates other architectures too.
 
+RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+
+>   
+>> Something like the below maybe?
+
+Yes would be nice to just do like for set_memory_rox(), with a fallback 
+in include/linux/set_memory.h
+
+Christophe
