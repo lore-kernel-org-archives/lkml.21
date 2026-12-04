@@ -1,80 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388485;
-	b=KOAs3SYxKMuODeUcyH9NecVdw/nwxX8N3VFnhmx653ULSFoyPry00cmRGT2lscZysC6v
-	 200h26vjvItUZjyadnxsdX/1ydtYGz2asACMmB3GcwEkNdQTAEptxA2Qj33JaeQ70w3KT
-	 /5PvVJvHkNuVTofYJ49qtBhqIxFkNMTz0Q5GpOUEl8ErOtcep43oauN1D9AUSJc+ljBMo
-	 yG8YUs/4/A0rqyGN5ttonklrJsx1bfYVOrB43Ud6HAOKdfb9nggCNPrZvZjQe1SAessrf
-	 gvUDMgfVOuciKyk316IsgGKXs2Jo41mh5yXOJjxMvdfWpcPlQOdlls+fvfwQ3EC8J/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388485;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796388514;
+	b=Rg84Kl5hlTzaySHc8PLwSZw4T6aDuHmQd+7o8f4dTftJIb8OJ1gf840ISGt0PmK66PcR
+	 47wHyyvBmcXjfsPdnCSlUhAwq9qM6iOwIEfDry0bw5tNwQtysGBK03pnysVUiehMmEbk5
+	 Uyqdr9tz9Bn9MYsDKv+OOxNI2RWngSCC0zGu4K70Bg9PbfiF4LB+j0WHREgnsx3+CCmZP
+	 DEelmMBCqaqJ3aBM0FyfwT5WWQ1hMwMWTbWqhvFdTHloA2ZBzweEJlfzbkVJ3Ty+7Nfkt
+	 MawcNTo28C3Q8a1UaEQFJjHifBa+cLQ0Z2hVsQlgKHIxsa4/SbYM6zx/53CYn0wiGww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388514;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=Z2c3+UHn8bwKCxfj5BnB6VF26dvu5f+hJWzRWEeoVYs=;
-	b=fGupm3NP/pZM/hjf7YmF1C6TfUI6HwEgW0JwF4vBlqtRKpteho6liEgBHGGYR/p4+9cd
-	 rz0CznzUTmWPhmCb7Y6uuYZrgIucF/rfrWFDHeMgWT3U7GAF52UiZAvJLHZAY8OQLbq5f
-	 FKMHBjVnyIikk9vCQ69tmUSLyITcQ9Lnlfh4ZAfqLXZ/EBuaZRlk3p1jLjKGKuc/D8k+X
-	 NcgIebaJ2MaDHok6gDWGFL2tZQEh7l1Cb4uRLzyGPXKJhvCzfcFVclKKDwV1F5hufz0XQ
-	 cE3j9TfAcSVmw3iXtLxghBnciX+SkbsAbHHuVqpRvCJlyPK7UEtU6JpgaJ0YaeL5X9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QiltyJR3;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ngbzTbraR6KesRo8HPASIfEbVdfLOxnoTN4zGJovLpM=;
+	b=i+KDEQ1Yekp5pwynY/2st3ffD0dlhH4A0TckVdltjI83eDi7LSF3Yr8dcdVw8JYqTCxZ
+	 GS74T6+Yfd+/NF8z8ha9R2e8TmHRdMYXmyUK096v5iTc7ULNcw7eMA2Vl5Owj62HmnueD
+	 YOEGIEVrcXnm27hNzhoYBpZpccKga6d7KXivssh9plp4LfabubA7vhuN+vE2ruvAlxNqL
+	 mskV8oCrWlbcTxJHBbrQUnG4rvulNYokWtFcA8xtl8j8ad/MpIyuiICjTPtZsn5mxnlDZ
+	 8/o+A9m4U1iGcv+o0ZGs0r1CZ+UIPmvJMVPUov5NI8ZDlyp8fnRTG+TSLqZ2gNkfuLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nqw7DeLz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0892B606A322;
-	Fri,  4 Dec 2026 12:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0892B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47521606A322;
+	Fri,  4 Dec 2026 12:48:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47521606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QiltyJR3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nqw7DeLz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796388485; x=1827924485;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Z2c3+UHn8bwKCxfj5BnB6VF26dvu5f+hJWzRWEeoVYs=;
-  b=QiltyJR31IGdxB84aJ40kVr21Wub7Vlj1ca5rscPnAvsNgpU6uz8DW7c
-   oKkje4wIOPyQHUnhFR+XplTdKlZYqy1lWH0gg3N1F/6zY/TdigUn5YgEV
-   HHzvV6q1bgN+OHFAitnF7BCahiDQM94wyMYgYvd4tmNRNXaufqdLdE/Vh
-   ktTb+18hKNgQJ/Z5MPEbhXc1yH613ONm4UzmvaVcAQSN2OTFMO0e+mfhG
-   O3zlzHqr+v+AouReOJtbHGHAGBH/k/7vl+AOvBTEc5P7lBGDqrPbqQk3o
-   IMU+hEebm/EmdQJO8+OBAGc0wlHcTOsICyQKG9/YI4MqLiuEh1xOvInFm
-   g==;
-X-CSE-ConnectionGUID: oCjeJuViRTe4lNI/8v0FRA==
-X-CSE-MsgGUID: tAvjk3PCQJ6nO5oUjlbXvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5445679"
+  t=1796388515; x=1827924515;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=ngbzTbraR6KesRo8HPASIfEbVdfLOxnoTN4zGJovLpM=;
+  b=Nqw7DeLzstGPUSwrOAkWKg/6BXxqYhS0qCctfmmSXy1DkGtyHcgKq9Ee
+   6BsH293xvAbucDH9qqA7ANC1Y7l2jsBW5l0TQB44u1qryQ/OmAJQeAnEa
+   5FXHtdsIC1uUJ+lHtLkt0iSMVT6v2+rSymygnLKHUt61yaeJZJPvrpIU6
+   BED5B+IZum6yh0f/qeSWftG/TSgBH7YFJKeoIotEGII/vRRQhziMlIxuH
+   65dR8a6D76JGbdIx8/QVjH0Ay5HLjKq45RncTbkrgVy3AenCbt/VZegB8
+   +crWx95g5gvilZTWiGAaYvtlrYm2lSPNe1WLHhrf/k4hOnM97tlUugzwz
+   w==;
+X-CSE-ConnectionGUID: Dc9kK1KPTRyIJCysL5g1WQ==
+X-CSE-MsgGUID: j6Bt/7n5Q+6bAOFrshopuQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5306397"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5445679"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:48:04 -0800
-X-CSE-ConnectionGUID: GqnivU4NS5GWSuf3+0+iVA==
-X-CSE-MsgGUID: 3OzuktRmTgmJQl/zahT73Q==
+   d="scan'208";a="5306397"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:48:03 -0800
+X-CSE-ConnectionGUID: wyae5lVTQZacsjkDI2nZqA==
+X-CSE-MsgGUID: jMKZ7TunTQKvklDF9swg9Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15723780"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa012.fm.intel.com with ESMTP; 04 Dec 2026 04:48:02 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 9B4BE98; Fri, 04 Dec 2026 13:48:01 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:48:01 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Saranya Gopal <saranya.gopal@intel.com>,
-	Rajaram Regupathy <rajaram.regupathy@intel.com>,
-	Dell.Client.Kernel@dell.com, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: typec: ucsi: Ignore PD capabilities not starting
- with vSafe5V
-Message-ID: <axK2gc9Eit5Vbcry@black.igk.intel.com>
-References: <20261201210400.229743-2-pmenzel@molgen.mpg.de>
+   d="scan'208";a="13890214"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:48:03 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 04:47:27 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 04:47:27 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.50) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 04:47:18 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Br8Ggd2jAFMk/jGQGN6X5FYMPoWUvP9N43Ljw3nHdTb70cNqC8n3j3Tpgqjj/mpxo12+/V7s/l1n1vsL/2wcOHknel6Y1HLHdSZ6aAzsIlFJB7gxzZxnOi4Eu0Y7eyv8uCH8/m1IfdW8hTdl80CW135uFWpoqUMa0o7BFUo1Px/EiNay+xnjV6K04IYCCBS2Gh0cmSG5pBBzCTx/P7e0zpA2T0yCDkkyWmsDbiu5KXNcUVvImjKMmxm1GNAyB+nJ6SJwqc+ufKtmn/qx8UY3uC1LgSKbi2UVOaEvF+caA8iNeUQiyjERA9ER4mS1O8Phza8JNLTwfz3EkapWxFbydg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ngbzTbraR6KesRo8HPASIfEbVdfLOxnoTN4zGJovLpM=;
+ b=zTT9z8twWoKSHKxfA4Zg+rjhlSJsG5Prr5n0UlPkxbNn6r1NBPvuGx+jTZkIuc6kARl1F34SjieStsRkYCCn1t0+RkwtepgXMqAxjD+BhhoLAiwPhKJ7GLgo8RyuKlWxUxJoDAAxYUGyFYdQa/JyuEMpJgJ/X4qS99gY45MRA5WAWRmL+Bxpvi8CPBL3npq+RQ8r9jjKhzRvmB5j2luwZZhH8dOHKCO4dxuPYha4bj/6AwwkTmsVqbfmrTTBKDnEEmn9VWkVIIKyH8mtO7SeADs/m8Uo6DVpNWBK/cZOwx/MJdmigKhqG69G9f70uu1n6DZ12B05xFX4o7eDJO3JNA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
+ by IA1PR11MB7774.namprd11.prod.outlook.com (2603:10b6:208:3f2::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 12:47:10 +0000
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 12:47:10 +0000
+Message-ID: <2320f3f7-9da8-4f6f-8141-b54b235ca315@intel.com>
+Date: Fri, 4 Dec 2026 14:47:05 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf intel-pt: Save the reference window used to detect
+ snapshot wraps
+To: lirongqing <lirongqing@baidu.com>, Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
+	<jolsa@kernel.org>, Ian Rogers <irogers@google.com>, James Clark
+	<james.clark@linaro.org>, <linux-perf-users@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261116092650.1714-1-lirongqing@baidu.com>
+Content-Language: en-US
+From: Adrian Hunter <adrian.hunter@intel.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
+ Domiciled in Helsinki
+In-Reply-To: <20261116092650.1714-1-lirongqing@baidu.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DU7P189CA0028.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:10:552::33) To IA1PR11MB7198.namprd11.prod.outlook.com
+ (2603:10b6:208:419::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,88 +142,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201210400.229743-2-pmenzel@molgen.mpg.de>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|IA1PR11MB7774:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7dd2a7e7-3799-4da1-3d5e-08df5204b675
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|11063799006|6133799003|261009223027099003|22082099003|18002099003|921020|10067099003|56012099006|261021121427099003|261102123227099003|261022105027099003|261026140227099003|261022075727099003|261021123027099003|261026121527099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: xMp/ecitwZcJWePIE9zJbGeM6VoGLuwV0Oqun7ItiB8WFVHhgvP1PQ20eD5lsntdnXtLw1/G9Gg2SNja+ZGCv+/079nGQslzZPPoScNFvARmfPq/Q9hl9HcfTv/kj3cRVvRC7lkGc+PyVsqjG/knDR46i1dWUEWzxhOsj6Cx2yujjrqTfCd8LQeTTOGwE3wrg2IhYEEy//vclxIJ8cf5X2Sr4gbABxXP0MKB/3Y19Yw+dZtgqMTW5s7dSbOUJOlSeMV7olgv+kylEk8Vq6fUgqC9ZrX4D1N0R2qSElqbev4X5EtZssnJYS6bTbbsN8vSGRj7P2dnIUgS7qeesdDey8u9agg8DyPjP4U2QMgkXV1qi2mTIjhwqV0AKWbblaMcY82Sx6v+JhueydimLURJx+747YGJiciREwkBa/G+VqANKujOE2dm907A/e9O/9k+6z1g0RR+JAiHpZdZskLmIjwSy4K8kWvoTcX/HmsUawgopEo7b3NVDQgW323XV0ivUU0yFTS7DB9NlVKRtUgx7Mbt6ChUthwANu3s50JThTYclV4gv43FNlbL6aYbfbDc3UBk2Lj5+VSTckQqW27PjZwdC97Wk0369JOLDduMdTVmybuLR+jTTUmRJRTB4E54fpmkY79aUsYdPJ4+xgc0AXsgaqN89Zw6HIJe0i/jt3oiLgcnS369DlwS4S76THkNFaWdIX/UT1ofkzG7vn/snw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bTVuZFQ0Sm9Oa1pmeVB3T0REcEVXci9Bbk5ReFVoZEN6UmRNaUVKcWJXQkF2?=
+ =?utf-8?B?ZnNCMEZxN1hDSDJYU3lRc2x0eTR0b1lPSHJLVXhhdVNqMnVZamFLRXdJU1di?=
+ =?utf-8?B?SHdGbWd6SGt3dXNOdEpCTi8zL05rTU9IL0wvYVgrL3BiRDErdCtFeEhUemJx?=
+ =?utf-8?B?Z2ZXZjNKVUwxM3k1Lys5MDhvc2dpeldhaThxcjJ1U1U5YkhFdnVuZ1VNZXAx?=
+ =?utf-8?B?NEJHQW1VNldJUVVTQlVCNHRyTmt6SndramVSamlvcjNMZFR3R0xvQmpVaFZN?=
+ =?utf-8?B?cHhjZUkwTzJ0ZlhQNVRYK2pKbk9UVGhkZzMwSzZqMFpYQnIvdVREMk9RR1c4?=
+ =?utf-8?B?MW9EVDdLbzN6WXdzR2I2ay84SGs4b25oMW5NRTZmYkx4YzRjcVdHMFptc1Za?=
+ =?utf-8?B?a1doMEQ2TXhMc3B5Tk9pQm5FZmpCU2FUQS9xQXJsUVhuNnA5SnpVVEhqY0xF?=
+ =?utf-8?B?VjhCU25RTjRZZjkwWmhia2lydzJsd0RHMm9zUTltZUVBQjRkOWZqUncxZ0Zq?=
+ =?utf-8?B?NEFGcWdiNHBjTXVnVm5hcmxUczVML3hEcGFMN1d1SThtV0tYekViNlQ4K1Nu?=
+ =?utf-8?B?eFVoQXB5dVA0cDVZL0x6ckppR2VwQXZhV3JLdURnWnQrOUlROU93UFdNaFIv?=
+ =?utf-8?B?ZzZxVHFYZUxLa2JQc1Jhc0x3cTA3eWxoRHFJd0Y3a3JuaWo2dlVWSzFqazha?=
+ =?utf-8?B?OXpPdVlOT3RyTnVnOWo3ZHRnZFc3Z2cvOXY1STZzVUxsS0w4Wk9oQmJpZktk?=
+ =?utf-8?B?eTFLTVM2VmN6ZW1aV2ZGV1JQVE5tTG1UMUV0eml4UzZyb2hueFowZFVteXJt?=
+ =?utf-8?B?ZlVDZTczT1lQMGVGa3FOUGRBQURVd2thdmpyVjRIWTJIZ21nVkNxZGxNZm10?=
+ =?utf-8?B?Sy9lcHg4NmVHZktVelVxamYzZkxyOUhrbGpGUzZTZ1VkeHpPS2dWcXo0ekUv?=
+ =?utf-8?B?QmtFOFJrWjVuSWpZV3dPR1pXcGExV0VYN2hCRFlHSU9vUW14dWs2eWtpbThM?=
+ =?utf-8?B?cEZGZlcraUhvbHZBWURkQVhGZXFsUEhkTWxESS9IUzlMTVk3bXFuSCt1bGZr?=
+ =?utf-8?B?b1Fua2dUUk5QclBCdzdDWVc3WmYxR0FYdzFxbXJrUklSeXRtTW9adDdEUlQr?=
+ =?utf-8?B?V29VWVNLZ0JMNzN2eHJVdjRxQndMTk4vQzFXY0c0Nmc5dEtaVk1zN0RhWFdn?=
+ =?utf-8?B?TmlablJPYlhnMHBYbEZEdnZDMlZRdXYrTVJtSHZjMTNRNEpsbFdhdmdONXI2?=
+ =?utf-8?B?dFAyNXJiU0YybXhId0Fyc2ZLQ1ZENmEwdFUxcXhsK0lYNCtZaktscDRERm1V?=
+ =?utf-8?B?MEQwQWNCeXlnNW5wYW41cjJKSzFCQUNNRTY0VURVKzV1WjN0NnpscmJjejhW?=
+ =?utf-8?B?cXg1NzZ2OUY4NVVqaVhVVi9pRmVNNmNwZTh4TWFSMHpFUGdPakUyQjl0TjVI?=
+ =?utf-8?B?dVNCS3FqWDFhL0c5djYwUldIQ0krbmFnL1FyLzVDQS9JeHQzNTlhTEhUYmhr?=
+ =?utf-8?B?UlhJN3NQSXJ3UEU3aVppd2FBVjdUVHhNRW9vK3ZpT1BRZW5VSi9POFNhOUVI?=
+ =?utf-8?B?QXZjRlo2Zy8veHBlYUlIWFdNU1R5cElDc1lOSG1pVjJuaW1xc3hNVG9CdSsv?=
+ =?utf-8?B?d21ERUIzSXl3K3NUOGhvYkMwcG1KdUZWSC80VS9sdjJEbHY5ZHJpUlRPYi9K?=
+ =?utf-8?B?S01Mcm1uQTBJdVp5NkNRTVJ5YmQ3SHJ0UTdjSlhrZGhGa0o5Zk8rbk1FYkNL?=
+ =?utf-8?B?ZTN3WjF6WXk5MHlHY215TFhRRDhNSkxTZmJhclY3a1Njck83bHpVQ3daTkhj?=
+ =?utf-8?B?NWR5Rm8xc3dud296TStFOWhKeUV2NFJZTGRtUnRlbXdMa1BONDBnZkpKYnJW?=
+ =?utf-8?B?KzUvYzFzYVRNUllCa2JId3IrR3hsWkFRY3dIdmFCVWpKcjE5WE00bUQydWpj?=
+ =?utf-8?B?b3VkR2lPYzc4TCtnZUxxU3JBS2xHZC9YMC8yZGRIMnF6Y3VqcmV6WVllNC9z?=
+ =?utf-8?B?ZHhLOXVyL2tVYkh4eXhpRHNKM0ZMbW9TUE5SQmpwa0oxOVI3UlEzZVBpeEdE?=
+ =?utf-8?B?c1VjRTVtZ3RGRWFxZzZiMm43cWFqVjJNcmdUSHV3a2pPYWNLZGF5M1czeGIx?=
+ =?utf-8?B?TTgxOEk1QWxSQVMxVnZYWVI1MXdmc1N0V3NydGFMRzhlS0xrK291dk0zZisr?=
+ =?utf-8?B?UFdRS3IyK3h6MkVVcGxWWUpUbUxRV3pCOXoyMGpTdlhxWUErYlNLOU9CeDNU?=
+ =?utf-8?B?YUR6Vk91UHhtSFB0L21zSC9FM0Q3TWx1TEtZQ0tRYmM2emN2bmRjUTZiVERN?=
+ =?utf-8?B?VjFIa2QxenJqSUFXY3ZYZmMzQWg3MWFNR1hFSGlNMm9KaUFwVzluQT09?=
+X-Exchange-RoutingPolicyChecked: AZgBGuzDD9y9sI05/clLdGjKVFtQ0idEMwODIlwJ0X+oTf1y5BMIML/nQPsp53ZbZKiE2YkY3rx+t5S71idSFuumeMASssnOJ20YaKUPyBMG+GqqOCu7h8r6jVJUz7t1U06N87yKKEQh6aQRC99FmwX5Rp0qGyKc7nPL7BYbLuygTAkhhwrH7YO22/IBBBUZUzZwiNvxC+NXk1cf0STFsWuyu95N043Y4Y4LKDW90pGkcQPsx2Kedv5Q4mRo9n/2QDpIcpIIL/daqjSKWJkXGN5V6oRC8gx0AgHUhq2POkTJUiM9Tj9qtKQFFZrCeH1t91y+8fX3Ez4ATpxxVI4kCQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7dd2a7e7-3799-4da1-3d5e-08df5204b675
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:47:10.6481
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GZUKLHluqT/WMTItqu6IT2OhnehZWyhMsvyHWLg27yuFTDYsXnXkaNay/WvUh4A3rqSIpd2NnVuBXP+nxVfjsQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7774
+X-OriginatorOrg: intel.com
 
-On Tue, Dec 01, 2026 at 10:04:00PM +0100, Paul Menzel wrote:
-> On the Dell XPS 13 9310 (system firmware/BIOS 3.17.0, 3.37.0) and the Dell
-> XPS 9315 (BIOS 1.26.0), the PPM answers GET_PDOS for the connectors’ own
-> Source Capabilities on both ports with a single, invalid PDO 0x912c2aa8,
-> independent of whether a partner is attached. It decodes as a Variable
-> Supply with a minimum voltage above its maximum, which is exported
-> unchanged:
+On 16/11/2026 11:26, lirongqing wrote:
+> From: Li RongQing <lirongqing@baidu.com>
 > 
->     $ grep -r . /sys/class/usb_power_delivery/pd0/source-capabilities/1:variable_supply/
->     …/maximum_current:6800mA
->     …/maximum_voltage:13700mV
->     …/minimum_voltage:38900mV
+> The snapshot reference offset is initialized to the end of the AUX
+> buffer and does not change. The comparison checks that fixed window,
+> but the reference update copies bytes immediately before the current
+> head instead.
 > 
-> The ports actually offer 5 V at 3 A. A Samsung Galaxy Tab A requested
-> 3 A from PDO 1 (RDO 0x1304b12c in GET_CONNECTOR_STATUS), and the PDO’s
-> upper half 0x912c equals the lower half of a 5 V/3 A Fixed Supply PDO.
-> The ACPI _DSM only copies the EC’s message bytes 0x90–0x9f, so the
-> value comes from the embedded controller firmware.
+> Two snapshots before the trace reaches the buffer end can consequently
+> compare trace bytes against an untouched tail and falsely report a wrap.
+> The reader then treats the buffer as full and emits stale or unwritten
+> bytes in addition to the new trace.
 > 
-> The USB PD specification requires the first PDO of Source and Sink
-> Capabilities to be a vSafe5V Fixed Supply PDO, which tcpm also checks
-> in tcpm_caps_err(). Apply that check in ucsi_get_pd_caps(), and report
-> the firmware bug instead of registering such capabilities. All-zero
-> responses are left alone, as before.
+> Copy the window ending at ref_offset plus its size, matching the window
+> used by the comparison.
 > 
-> With the change, on the Dell XPS 13 9310:
-> 
->     ucsi_acpi USBC000:00: [Firmware Bug]: con1: port source PDO 1 is not vSafe5V (0x912c2aa8), ignoring
->     ucsi_acpi USBC000:00: [Firmware Bug]: con2: port source PDO 1 is not vSafe5V (0x912c2aa8), ignoring
-> 
-> The port’s sink capabilities and the partner capabilities of the
-> attached 45 W Dell adapter are registered as before.
-> 
-> Fixes: b04e1747fbcc ("usb: typec: ucsi: Register USB Power Delivery Capabilities")
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-
-LGTM, but please Cc stable.
-
-Thanks,
-
+> Fixes: 90e457f7be08 ("perf tools: Add Intel PT support")
+> Signed-off-by: Li RongQing <lirongqing@baidu.com>
 > ---
+>  tools/perf/arch/x86/util/intel-pt.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Notes:
-> 
->     Detected by and analyzed with claude-opus-5.5.
-> 
->  drivers/usb/typec/ucsi/ucsi.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 9e453d216c169..def62cd981624 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -937,6 +937,20 @@ static struct usb_power_delivery_capabilities *ucsi_get_pd_caps(struct ucsi_conn
->  	if (ret <= 0)
->  		return ERR_PTR(ret);
+> diff --git a/tools/perf/arch/x86/util/intel-pt.c b/tools/perf/arch/x86/util/intel-pt.c
+> index a533114..5e38b9c 100644
+> --- a/tools/perf/arch/x86/util/intel-pt.c
+> +++ b/tools/perf/arch/x86/util/intel-pt.c
+> @@ -1091,7 +1091,7 @@ static bool intel_pt_wrapped(struct intel_pt_recording *ptr, int idx,
+>  				       data, head);
 >  
-> +	/*
-> +	 * USB PD requires Source and Sink Capabilities to start with a vSafe5V
-> +	 * Fixed Supply PDO. Do not expose a list that does not.
-> +	 */
-> +	if (pd_caps.pdo[0] &&
-> +	    (pdo_type(pd_caps.pdo[0]) != PDO_TYPE_FIXED ||
-> +	     pdo_fixed_voltage(pd_caps.pdo[0]) != VSAFE5V)) {
-> +		dev_warn(con->ucsi->dev,
-> +			 FW_BUG "con%d: %s %s PDO 1 is not vSafe5V (0x%08x), ignoring\n",
-> +			 con->num, is_partner ? "partner" : "port",
-> +			 is_source(role) ? "source" : "sink", pd_caps.pdo[0]);
-> +		return NULL;
-> +	}
-> +
->  	if (ret < PDO_MAX_OBJECTS)
->  		pd_caps.pdo[ret] = 0;
->  
-> -- 
-> 2.54.0
-> 
+>  	intel_pt_copy_ref(ref->ref_buf, ptr->snapshot_ref_buf_size, mm->len,
+> -			  data, head);
+> +			  data, ref->ref_offset + ptr->snapshot_ref_buf_size);
 
--- 
-heikki
+'head' is correct.  The problem seems to be that ref_offset
+needs to be moved to match i.e.
+
+	ref->ref_offset = (head + mm->len - ptr->snapshot_ref_buf_size) % mm->len;
+
+Does that work?
+
+>  
+>  	return wrapped;
+>  }
+
