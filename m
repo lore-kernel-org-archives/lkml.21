@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403002;
-	b=JQAR+xw5IJyBXZAJ6c//U2GvwRNkYSRxZaKOl0/SeGw5mtwKNw+CGsZSe6tVOzXHowuM
-	 Mwzdj0TRhwb57FE9/TiPHgKXlS2+R0HY/q3q5srbD4g+caybacuTDYSWFk9DBaRCrGdtB
-	 K1/meeu/0ORXJAfajaOeyUy2iAMAn7zlP3qtCSjUsh8glOxioJPOLc9jN9X5Mzz37j1UE
-	 asAEKZc4JFxtf4uBZDBi3cPrF5Go81FAD2MBp4wqk+BfcJ1Q70HSg625KI9eX+7prDbiE
-	 cVJIKfQ1hrmml4R0wn4kBr4K3syM18s786zmDPVyfyN8zNo2lnesB6RiIsPCU5ho3Tg==
+	t=1796403025;
+	b=j0BxRlQDUj4FxLUe64B362+1UV4yHH74bzRwK1iZs9cNmLUa/iGCqNi5QQw5qt/jCIHY
+	 3rDDBBrmf26MefYP2+TODD7O8205C75kOB3q2cAFOu42XxtRMDd9rLEcP8wFiOKC4mh0s
+	 +YUSr+MMW8uyvsvHKCT5bOSZBvWcMAWXufE4RIzr1Jp9VbTRVxXvkAZCmhbgaPmLIVbcu
+	 mmReHs32thmtIqY5nm56zfLSpUGtnx245wEKRHVx0L/evq4aRzbx+QpVg3FCujgmrkTu8
+	 smoxIaM3b1BgwCnP+BDO/BPIrfO2E+i2Y9LOyCtR2QcGai+jjKTRzhVGLt3WK2h2Reg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403002;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PGodqRLL3xY7W7vKuqsGFWk1F2JHCV0c5ncpT1MIY0w=;
-	b=JTpatHF7ECvBsHsAxj9sHCAIUgYP/MyU+sDHzhaO4E53ydfyTScURpp58glfaI+K0jCw
-	 Sa7AeJzb3WNll9zjJV/+oFbFFqdPrAdB/D9nOnT5jLVNWoy0qLyoix0bag4sRkm6t7rSX
-	 sCT9j/zUlJDRQ+sUZNUcl9L6bxvyexwT2d2/GrgM4w4mIdBTyygrv9LDoSuB3YrrGGNKL
-	 kuNPQozJmzDpQdnj0551WwpE71TP7RaH6+UF9MuUVdiVpCvSImSmcs0Vi5/EMgV8b1woS
-	 hYmdqXiwBYLeL/j8LlDPfWvwaMP2W3m18c58ob4buuShWHSJMPURl3tXgEIZtDNP02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403025;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=rQopyY7jG3wdbFKjNlPXvlRxN3mQIoU8gXQaJ3fLASg=;
+	b=tt74NYpgn65cqoagVRtm0vdWm5QvUQU6MnVmXSbN/kWGoAmBMieah8zN8lAFl8Os1f3k
+	 84Hcy2wrurk2HFQIMFzJl3Pknfkv7YuvuXSNqCcCpau5yn/grIA2zZaOtKnH19DPLbtM+
+	 lRYgL+06WUiQDulDyZMYFnH6qeP8sl2wmmKwAV/XkVjuL3oSoDLMLlYdV9uNMT+3nxWq1
+	 kK2ax2zQY6SOGuKyjYA7wKAn3LjJmR50cZr1x5NFjYDW4airB76d/3JaC6x103I6DnPV+
+	 KigfHajq6dK+J8Ymlz85ZSoDUYEoSGiskV/Imni35KBGwGASsRVeOHYyupqnw8usg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iI/WvLc6";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m8BKAtDA;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F513606A322;
-	Fri,  4 Dec 2026 16:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05213606A335;
+	Fri,  4 Dec 2026 16:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05213606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI/WvLc6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC711F000C2;
-	Fri,  4 Dec 2026 16:50:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403001;
-	bh=PGodqRLL3xY7W7vKuqsGFWk1F2JHCV0c5ncpT1MIY0w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iI/WvLc65+Cy7+ofbNn7A5suTrvrnGFMWAqDNgo764zAIVL8ad/+oCht/rlXJUdjn
-	 1rYZqlsXdPtEsnXWEAXfB6eq6ZCq5vjmCi7gJFm4OlzeV4/krGNxfWQtuHJNblcfDa
-	 FG+CEcnbzJ+HpnkkhSZ8bolngJXPZ7u/fnU4HEFV5MMuTq2NHROc3Wt3xhHFyueYJ3
-	 YGKd5uWgjXXLCp7IZR9tyGc3eBnIRk/G+2Y9ZT+MgAHjWALSriQUUtmaApb6GTeCh0
-	 6sbTKmnMVLdkzlHqK0F2dNp4HVBCz2SekljvtNbTbcNxZaNBuvTdUd6LQotj3fNVnn
-	 e/q8bLSaM0pwg==
-Date: Fri, 4 Dec 2026 10:49:58 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Bharath Kumar <bkumar@qti.qualcomm.com>, 
-	Chenna Kesava Raju <chennak@qti.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: glymur: add CDSP FastRPC
- extended context bank
-Message-ID: <axLuwlMiojVSph_q@zenbook>
-References: <20261007-extended-mapping-dts-v2-0-fa9e14900313@oss.qualcomm.com>
- <20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m8BKAtDA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796403025; x=1827939025;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=PAEtcbgd/hJzA/Ve0Ho/09Z0O8BvuHs1rtNDo3r4h3c=;
+  b=m8BKAtDAPfOHDooVnFxGe2C6c1QzFvP4Yewy3oCb6culs5Mrvod/L51w
+   u4vany8MJdx7nLVsC8tqt/SL89votThjWfsa0/uByOmhaZL+JQM77knAr
+   +DWSr3Sl8GO09/43NWENHRWp4XssocjYT13bWu5Dv2AP1rvckT6v/G8ae
+   /2edZS7UZiSJGB3QukwWQwbogM3punVEsb6BJRJvBZXWljrVydzHxl+WI
+   uHqYrMbuYZ4Q7ZPpl3fgz3g9s+yonDnXpL2lPgxW0GKK9sxayGjMYdaJg
+   LnNj6RhZgor8r4NUEFCHtF7QLBGmcEpoHW/a63Mxt0ErQ59z5XP0370XL
+   A==;
+X-CSE-ConnectionGUID: 7BjchlRRRPWL+vU7Ltrd/A==
+X-CSE-MsgGUID: PrNvmpDLQq2iWOK3IswGvg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="18305"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="18305"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:50:25 -0800
+X-CSE-ConnectionGUID: ckkNFZnMSaCDWLNOGqZ+CQ==
+X-CSE-MsgGUID: gfUG7RicRrKM1/F9IZbtCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13907339"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:50:22 -0800
+Date: Fri, 4 Dec 2026 18:50:20 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: trigger: loop: fix use-after-free on configfs
+ removal
+Message-ID: <axLvTO2L7V8OmA7V@ashevche-desk.local>
+References: <20261203193202.550807-1-0xbeac@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,166 +84,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261007-extended-mapping-dts-v2-2-fa9e14900313@oss.qualcomm.com>
+In-Reply-To: <20261203193202.550807-1-0xbeac@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Oct 07, 2026 at 10:43:20PM +0530, Vinayak Katoch wrote:
-> Wire up compute-cb@12 as the dedicated extended IOVA context bank by
-> adding iommu-ranges = <0x4 0x0 0xfc 0x0>, restricting allocations to
-> the [16 GiB, ~1 TiB) window. This allows large CDSP buffers to be
-> mapped beyond the standard 34-bit limit.
+On Fri, Dec 04, 2026 at 03:32:02AM +0800, Yuansheng Yang wrote:
+> Removing a loop trigger via configfs frees struct iio_loop_info in
+> iio_loop_release() while the trigger is still referenced by an IIO
+> device, and leaves any running loop kthread behind. Later disabling or
+> re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+> the freed iio_loop_info via iio_trigger_get_drvdata():
 > 
-> Bump #address-cells and #size-cells to <2> on the fastrpc and glink
-> ancestor nodes to accommodate 64-bit iommu-ranges values, and update
-> all compute-cb reg entries to the four-cell format accordingly.
+>   BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+>   Call Trace:
+>    iio_loop_trigger_set_state
+>    iio_trigger_detach_poll_func
+>    iio_disable_buffers
+>    __iio_update_buffers
+>    enable_store
 > 
+> Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+> a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+> the trigger's drvdata to NULL before calling iio_trigger_free(). In
+> iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+> when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+> if kthread_run() fails.
 
-This no longer applies, can you please rebase and resubmit it?
+> Gemini was used to assist with code path verification, QEMU KASAN
+> reproduction, and drafting the initial patch; the final code and this
+> changelog were reviewed and edited by me.
 
-Also while you're at it, can you please update the commit message to
-start with a clear problem statement. I would like it to make it clear
-that this allow you to map larger buffers, but also why cb@12 is
-special.
+This should be moved to the comment block.
 
-Thanks,
-Bjorn
+...
 
-> Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/glymur.dtsi | 31 ++++++++++++++++++-------------
->  1 file changed, 18 insertions(+), 13 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-> index 65a398c0a992..556867fbf197 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-> @@ -8462,6 +8462,8 @@ remoteproc_cdsp: remoteproc@32300000 {
->  			qcom,qmp = <&aoss_qmp>;
->  			qcom,smem-states = <&smp2p_cdsp_out 0>;
->  			qcom,smem-state-names = "stop";
-> +			#address-cells = <2>;
-> +			#size-cells = <2>;
->  
->  			status = "disabled";
->  
-> @@ -8473,17 +8475,19 @@ IPCC_MPROC_SIGNAL_GLINK_QMP
->  						IPCC_MPROC_SIGNAL_GLINK_QMP>;
->  				qcom,remote-pid = <5>;
->  				label = "cdsp";
-> +				#address-cells = <2>;
-> +				#size-cells = <2>;
->  
->  				fastrpc {
->  					compatible = "qcom,glymur-fastrpc", "qcom,kaanapali-fastrpc";
->  					qcom,glink-channels = "fastrpcglink-apps-dsp";
->  					label = "cdsp";
-> -					#address-cells = <1>;
-> -					#size-cells = <0>;
-> +					#address-cells = <2>;
-> +					#size-cells = <2>;
->  
->  					compute-cb@1 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <1>;
-> +						reg = <0x0 0x1 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2401 0x440>,
->  							 <&apps_smmu 0x1961 0x0>,
-> @@ -8493,7 +8497,7 @@ compute-cb@1 {
->  
->  					compute-cb@2 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <2>;
-> +						reg = <0x0 0x2 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2402 0x440>,
->  							 <&apps_smmu 0x1962 0x0>,
-> @@ -8503,7 +8507,7 @@ compute-cb@2 {
->  
->  					compute-cb@3 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <3>;
-> +						reg = <0x0 0x3 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2403 0x440>,
->  							 <&apps_smmu 0x1963 0x0>,
-> @@ -8513,7 +8517,7 @@ compute-cb@3 {
->  
->  					compute-cb@4 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <4>;
-> +						reg = <0x0 0x4 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2404 0x440>,
->  							 <&apps_smmu 0x1964 0x0>,
-> @@ -8523,7 +8527,7 @@ compute-cb@4 {
->  
->  					compute-cb@5 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <5>;
-> +						reg = <0x0 0x5 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2405 0x440>,
->  							 <&apps_smmu 0x1965 0x0>,
-> @@ -8533,7 +8537,7 @@ compute-cb@5 {
->  
->  					compute-cb@6 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <6>;
-> +						reg = <0x0 0x6 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2406 0x440>,
->  							 <&apps_smmu 0x1966 0x0>,
-> @@ -8543,7 +8547,7 @@ compute-cb@6 {
->  
->  					compute-cb@7 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <7>;
-> +						reg = <0x0 0x7 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2407 0x440>,
->  							 <&apps_smmu 0x1967 0x0>,
-> @@ -8553,7 +8557,7 @@ compute-cb@7 {
->  
->  					compute-cb@8 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <8>;
-> +						reg = <0x0 0x8 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x2408 0x440>,
->  							 <&apps_smmu 0x1968 0x0>,
-> @@ -8565,7 +8569,7 @@ compute-cb@8 {
->  
->  					compute-cb@10 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <10>;
-> +						reg = <0x0 0xa 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x240c 0x440>,
->  							 <&apps_smmu 0x196c 0x0>,
-> @@ -8575,7 +8579,7 @@ compute-cb@10 {
->  
->  					compute-cb@11 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <11>;
-> +						reg = <0x0 0xb 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x240d 0x440>,
->  							 <&apps_smmu 0x196d 0x0>,
-> @@ -8585,11 +8589,12 @@ compute-cb@11 {
->  
->  					compute-cb@12 {
->  						compatible = "qcom,fastrpc-compute-cb";
-> -						reg = <12>;
-> +						reg = <0x0 0xc 0x0 0x0>;
->  
->  						iommus = <&apps_smmu 0x240e 0x440>,
->  							 <&apps_smmu 0x196e 0x0>,
->  							 <&apps_smmu 0x19ce 0x0>;
-> +						iommu-ranges = <0x4 0x0 0xfc 0x0>;
->  						dma-coherent;
->  					};
->  				};
-> 
-> -- 
-> 2.34.1
-> 
+>  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+>  {
+> -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
+> +	struct iio_loop_info *loop_trig;
+> +	struct task_struct *task;
+> +
+> +	guard(mutex)(&iio_loop_lock);
+
+> +	loop_trig = iio_trigger_get_drvdata(trig);
+
+Leave this line as it was before...
+
+> +	if (!loop_trig)
+> +		return state ? -ENODEV : 0;
+
+...and just add two conditionals to each of the existing if (state) branches
+below.
+
+>  	if (state) {
+> -		loop_trig->task = kthread_run(iio_loop_thread,
+> -					      trig, trig->name);
+> -		if (IS_ERR(loop_trig->task)) {
+> +		if (loop_trig->task)
+> +			return -EBUSY;
+> +
+> +		task = kthread_run(iio_loop_thread, trig, trig->name);
+> +		if (IS_ERR(task)) {
+>  			dev_err(&trig->dev,
+>  				"failed to create trigger loop thread\n");
+> -			return PTR_ERR(loop_trig->task);
+> +			return PTR_ERR(task);
+>  		}
+> -	} else {
+> +		loop_trig->task = task;
+> +	} else if (loop_trig->task) {
+>  		kthread_stop(loop_trig->task);
+> +		loop_trig->task = NULL;
+>  	}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
