@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360823;
-	b=vtmXAnYlL1fEgu7BrcOUZ8i5iyq94uKeZcIWKY+SEXsL+hz5oj9qKXRUcAIlaX9+2F4l
-	 x0KlirggTgB0TAGIs6hhLCQ99ckOQP3WkKTWDkgPCygbyPYutByGFe63F1GCeUTBhtATs
-	 ojZUFDYAPQ1FqpupORIj8AjxFLpQtDH5n8JcYCuAnqjSN5uyTo9BwqPAmknosows0xnri
-	 Gg0BIKl8PjTNz9fGGDTIX3uMc4/PADCsElAjVuDpHmNUVR359jb55TrdAX6ulDX3H52pR
-	 aXcAk6o+uTMhK/YsYu/Ifj+a+BwQYfuCTnQDNhkX6LPdoYqeZ3NdZz360B46gzjHEng==
+	t=1796360831;
+	b=SIV2cIX2zUcYM9mdEm/UEAWYVi65ZzbyNARH6DbKEwNyVjdV8EjX9Ojr5euzbjU2GS7K
+	 dwZh65+fyhKQb/gml4YQWk6RmZkGrwnYJbJujYsFzr11Z3H2yqVjBQo3iEu7JnY1nY42a
+	 kc5s73b8sB+YKKyL8mZd+0wzVQLnHN7bb4MZSXhUluhY5fqlZIpnBkw7Kos67xk2DfSZ4
+	 N8NYGLf/ZoPHfjnTTTF2KISVqJOh0J2P3VkRnG78hu/fDvcgaOthLyatpwZ4Qwknt9JP1
+	 7OLPV+3HESF3w70Anzd8zb2ea7NSEL4FqSEFHCuBVCeVQHXmFGD8R5F+SEa3vrgZ8/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360823;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ciYIhaj4sikU5Jv3fpdw29FUkl2ajKWSvUhcWouT228=;
-	b=A0C5zBbEDmJpmc8zy4QDtLWyPUCL0Ib5xpHkijXUKguMvPLuT6ODHbkn7JtUzemdut8u
-	 Y0kP9Btmil2uBxGHFGol+k7AtRENdCrfUlV2VdnTcw/m53bAOb4CC2ncSuwVMHtNZWEc4
-	 vnDlcLyjcCTiNbpRaxLV0z3ys6q3wCPFOhQ8GjM8sBiooA8GtLIIB2aHkkpnM5iIchqAU
-	 ZARO9R0X30oSTDTieCbevp9wNgnZ7JYraOXsYOcN4RRbm7xAATEDoeTtPiBSvCnn9oHyL
-	 7o6jyUWD/jyUbXK1Hry1HyqdoCRXyqevtzoN2H6Ez78/LVAesiINdVru4nuOx/oudTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360831;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BYWgdB5inZJrGjD5Gr5FNWwSJy1g/JPmvzssq/QfoGk=;
+	b=OcdWmGKQ5mEG+JCLwJcjdfobVuuak/zbFLlQ/NH9TUNu1fcrhHTdrMaa53nqOB1LPUL0
+	 dZHbtQq3cMokmr1wG35Zxck+Gt2AO0/1wfhGWQeHzO63NuDO5gXV4RKPUa44YmKIbJHTO
+	 0soMNUnMM7LlLTq+Mw46le6X6S4puWfs7FUbdduCqBHv7tmxTej64SOA5ppfYyBvuL5T+
+	 z4mEz2ipbzYsUxqIFbp309Nl6y0Nd7iWHHI8l9Ye68v1rdr2C4WAEXh6ZOn0ORKAAvczy
+	 14q82v/3YQXh2VZcBLqyh8c1lX6b/ib9bWu1VOm1NvJyhwfdPmFs3E2HMlO58yCjbbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="ZnKUGQE/";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Hy6jSLWX;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=MHaGO+mh;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1457A606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1457A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EBC606A32C;
+	Fri,  4 Dec 2026 05:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23EBC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=ZnKUGQE/;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Hy6jSLWX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796360821;
-	bh=CdZqb9FtUb/cxX7xo0I9SASS/f8dJK34+Nuz4vDJb5s=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=ZnKUGQE/8Pu5/lY8U0dS6Xr26LT2goAAoeQ2s/bAQ4vISpvOA/Y/0MJ6aH4zACcV7
-	 o+SkwEPOe0cMfxKY3ljSVeuYcoGLlJxA27pxu+vOEoxeT73rdW5trx24wJUgf00M1u
-	 Svrdijl7/QlLaocF+ty6RpsnilQh/RYKUdIzTKLd5sdwuxVyBn7fsli5iby5RHQj7S
-	 4NBUaEf/TcWR8L1lCaxR6TTh3kzEdCKrfR5rb2RIqSuAU4DZKoMwGFK1mlSQIevjXO
-	 QDpmzMV13WdWCuajz+QjodrLOmbF/nrXLrVdEZ46sAWIby4XjYP2Y2h3fnVpfrhrTg
-	 SBSzi+XlCH49g==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id -yfG55JfQ729yLB5MZ-ICw
-  for <linux-kernel@vger.kernel.org>;
-  Fri, 04 Dec 2026 05:07:01 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796360821; bh=CdZqb9FtUb/cxX7xo0I9SASS/f8dJK34+Nuz4vDJb5s=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=Hy6jSLWXdDfwpCWPVTFsTGFta34/rwpUGDyi/Z3RP6wsDH1YcHTwh59NIZg+pS38A
-	 QHErOGl8q8Hdn3dlitSm6/m+5gmStoXJldt9Y6vLlBbBtFHMEJmVdtAGKTzS12Rdz5
-	 aib+8Kw/yxBbjkhe41hMt4XoBmepEzZ3UW0nAR7XhT9u2EFzFRiM3gnc1eYi+ClESm
-	 CpMFDvj+dCPAPZFc3GHxkJ+OViFv4WYTJRXM/nM2qUGEGReyEYSgBluakcuHISW7BB
-	 hW+ixRVFCS0O7KqqHJHH4fHqyhdefvcgRCu70rGC9+IOIJbGEuLNeJdnK0j4altG5s
-	 xs78vO4wLo7Hw==
-X-Session-ID: T-yW33QwTZqBaJeMHSfi9Q
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YZnZKqMlFqJZ+HmmKot/+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id T-yW33QwTZqBaJeMHSfi9Q
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 05:07:00 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v3] tracing: unwind trigger state when event enable fails
-Date: Fri,  4 Dec 2026 14:07:00 +0900
-Message-ID: <179633353385.76038.9601717840954822239@skku.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=MHaGO+mh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=BYWgdB5inZJrGjD5Gr5FNWwSJy1g/JPmvzssq/QfoGk=; 
+	b=MHaGO+mhmfu0EF7XDw10tn07XAmFrsODD0Q44ZKjgTN2u9ekECqiRwLYl+quaMg6SuT1tsDHOZO
+	GZPqiZyGc9QYTN+/vMmlTXSLS0UUFd+VeMLC5W+1Ns4jbxwVPerI0FqVp4cwM1mlaDMJbSgabgD3H
+	iH4Sdhc53DdooJCQyHymqenAFb/Ox1z1Iav4fBroNsB99YSLcmkYhG2RVjYbqbpkCeWkk1pRG2iPn
+	XRdlAGwfe6pIIjM1hU+Atjsp48gjLYn5gle2rrFx1ueD2PuvtSpVFvSnwbpFlGsbw1FjSmH0ojVLQ
+	u6wi5z2QBxZuDZc8yPHmr7WA8EX7bbNF8VVg==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZLVi-00000005EMp-12x8;
+	Fri, 04 Dec 2026 13:07:07 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:07:06 +0800
+Date: Fri, 4 Dec 2026 13:07:06 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	"David S . Miller" <davem@davemloft.net>, qat-linux@intel.com,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] crypto: qat - fix missing DH public key validation
+Message-ID: <axJKevov3FCeYWtT@gondor.apana.org.au>
+References: <20261125231859.1857450-1-rc4d5a@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,221 +65,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125231859.1857450-1-rc4d5a@protonmail.com>
 
-trace_event_trigger_enable_disable() increments the trigger and soft-mode
-references before enabling the event. If event registration fails, it
-returns the error while leaving those references and the corresponding
-flags set.
+On Wed, Nov 25, 2026 at 11:19:18PM +0000, Ryan Prinz wrote:
+> qat_dh_compute_value() passes the peer's DH public value into the
+> hardware queue without checking it. The only checks on req->src are
+> on length (req->src_len > ctx->p_size); never on the value itself.
+> 
+> crypto/dh.c's dh_is_pubkey_valid() is the generic software check for
+> this: it rejects a value outside [2, p-2], but only when FIPS mode
+> is enabled, and only for callers using the software implementation.
+> QAT's hardware path has no equivalent check in either mode.
+> 
+> QAT registers "dh" at cra_priority 1000, versus the generic software
+> implementation's 100, so any caller requesting "dh" gets this
+> unvalidated path whenever a QAT device is present and the requested
+> modulus size (1536/2048/3072/4096 bits) is one QAT supports;
+> qat_dh_set_secret() only falls back to software for sizes outside
+> that set.
+> 
+> drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
+> in-band DH-HMAC-CHAP authentication. Three of its five supported
+> group sizes, 2048, 3072 and 4096 bits, match QAT's hardware sizes.
+> Forcing the derived session key Ks to a known value lets an
+> attacker who holds a handshake transcript perform an offline
+> brute-force attack against the pre-shared key, which is what the DH
+> exchange is documented to protect against on top of plain CHAP.
+> 
+> Fixed by validating the peer-supplied value before it reaches the
+> hardware queue, rejecting any value outside [2, p-2].
+> 
+> Fixes: c9839143ebbf ("crypto: qat - Add DH support")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> ---
+> v3:
+>  - Giovanni pointed out that this range check was about to exist
+>    twice, byte-for-byte identical, once here and once in the
+>    HiSilicon HPRE fix for the same bug. Moved the comparison itself
+>    into crypto_dh_pubkey_in_range() in crypto/dh_helper.c, exported
+>    via dh.h, so this and the HPRE fix (and the generic software path,
+>    if that's wired up too) share one implementation instead of each
+>    carrying a private copy. This driver's own zero-padding and (p - 1)
+>    computation are unchanged; only the final comparison call moved.
+>    Depends on the separate "crypto: dh - add shared DH public key
+>    range check" patch.
 
-Trigger registration callers remove the failed trigger from their lists,
-so later cleanup cannot balance the leaked state. A callback can remain
-registered after its trace instance and event file are freed.
+This needs to go into a patch series.  Otherwise it's impossible
+for Sashiko to review this.
 
-Undo the soft enable, clear the recorded and trigger-mode flags, and drop
-the trigger reference before returning an enable error. Have histogram
-and event-probe registration remove failed triggers without disabling the
-already unwound state.
-
-Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v3:
-- Move the soft-mode rollback into __ftrace_event_enable_disable(), as
-  identified by the Sashiko review, so direct callers also balance sm_ref,
-  trace_buffered_event_ref, and the recorded flags on registration failure.
-- Leave trace_event_trigger_enable_disable() to unwind only its trigger-mode
-  bit and tm_ref.
-- Rebase onto trace/for-next.
-
-v2: https://lore.kernel.org/all/179632407670.3855722.18244996359414774386@skku.edu/
-v1: https://lore.kernel.org/all/179620737571.2194197.8563884881260690416@skku.edu/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-A reproducer is available on request.
-
- kernel/trace/trace_eprobe.c         | 36 +++++++++++++++++++----------
- kernel/trace/trace_events.c         | 16 +++++++++++--
- kernel/trace/trace_events_hist.c    | 25 ++++++++++----------
- kernel/trace/trace_events_trigger.c |  4 ++++
- 4 files changed, 55 insertions(+), 26 deletions(-)
-
-diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-index f65393fb1c10..6f1b5bef0427 100644
---- a/kernel/trace/trace_eprobe.c
-+++ b/kernel/trace/trace_eprobe.c
-@@ -575,12 +575,27 @@ new_eprobe_trigger(struct trace_eprobe *ep, struct trace_event_file *file)
- 	return ERR_PTR(ret);
- }
- 
-+static void free_eprobe_trigger(struct event_trigger_data *trigger)
-+{
-+	struct event_filter *filter;
-+
-+	/* Make sure nothing is using the trigger or its private data. */
-+	tracepoint_synchronize_unregister();
-+
-+	filter = rcu_access_pointer(trigger->filter);
-+	if (filter)
-+		free_event_filter(filter);
-+	kfree(trigger->private_data);
-+	kfree(trigger);
-+}
-+
- static int enable_eprobe(struct trace_eprobe *ep,
- 			 struct trace_event_file *eprobe_file)
- {
- 	struct event_trigger_data *trigger;
- 	struct trace_event_file *file;
- 	struct trace_array *tr = eprobe_file->tr;
-+	int ret;
- 
- 	file = find_event_file(tr, ep->event_system, ep->event_name);
- 	if (!file)
-@@ -591,9 +606,15 @@ static int enable_eprobe(struct trace_eprobe *ep,
- 
- 	list_add_tail_rcu(&trigger->list, &file->triggers);
- 
--	trace_event_trigger_enable_disable(file, 1);
--	update_cond_flag(file);
-+	ret = trace_event_trigger_enable_disable(file, 1);
-+	if (ret) {
-+		list_del_rcu(&trigger->list);
-+		update_cond_flag(file);
-+		free_eprobe_trigger(trigger);
-+		return ret;
-+	}
- 
-+	update_cond_flag(file);
- 	return 0;
- }
- 
-@@ -606,7 +627,6 @@ static int disable_eprobe(struct trace_eprobe *ep,
- {
- 	struct event_trigger_data *trigger = NULL, *iter;
- 	struct trace_event_file *file;
--	struct event_filter *filter;
- 	struct eprobe_data *edata;
- 
- 	file = find_event_file(tr, ep->event_system, ep->event_name);
-@@ -630,15 +650,7 @@ static int disable_eprobe(struct trace_eprobe *ep,
- 	trace_event_trigger_enable_disable(file, 0);
- 	update_cond_flag(file);
- 
--	/* Make sure nothing is using the edata or trigger */
--	tracepoint_synchronize_unregister();
--
--	filter = rcu_access_pointer(trigger->filter);
--
--	if (filter)
--		free_event_filter(filter);
--	kfree(edata);
--	kfree(trigger);
-+	free_eprobe_trigger(trigger);
- 
- 	return 0;
- }
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 4722d9a8b222..efa9641dd6cb 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -912,10 +912,22 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 
- 			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
- 			if (ret) {
--				if (cmd)
-+				if (cmd) {
- 					tracing_stop_cmdline_record();
--				if (tgid)
-+					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
-+						  &file->flags);
-+				}
-+				if (tgid) {
- 					tracing_stop_tgid_record();
-+					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
-+						  &file->flags);
-+				}
-+				if (soft_disable) {
-+					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+						  &file->flags);
-+					trace_buffered_event_disable();
-+					atomic_dec(&file->sm_ref);
-+				}
- 				pr_info("event trace: Could not enable event "
- 					"%s\n", trace_event_name(call));
- 				break;
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..0fe78eda3f45 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6701,18 +6701,23 @@ static int hist_register_trigger(char *glob,
- static int hist_trigger_enable(struct event_trigger_data *data,
- 			       struct trace_event_file *file)
- {
--	int ret = 0;
-+	struct hist_trigger_data *hist_data = data->private_data;
-+	int ret;
- 
- 	list_add_tail_rcu(&data->list, &file->triggers);
- 
- 	update_cond_flag(file);
- 
--	/*
--	 * On failure the caller undoes the registration, and
--	 * hist_unregister_trigger() can only find the trigger here.
--	 */
--	if (trace_event_trigger_enable_disable(file, 1) < 0)
--		ret--;
-+	ret = trace_event_trigger_enable_disable(file, 1);
-+	if (ret >= 0)
-+		return ret;
-+
-+	list_del_rcu(&data->list);
-+	update_cond_flag(file);
-+	if (hist_data->enable_timestamps)
-+		tracing_set_filter_buffering(file->tr, false);
-+	if (data->cmd_ops->free)
-+		data->cmd_ops->free(data);
- 
- 	return ret;
- }
-@@ -6990,7 +6995,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 
- 	ret = hist_trigger_enable(trigger_data, file);
- 	if (ret)
--		goto out_unreg;
-+		goto out;
- 
- 	se = find_synth_event_call(file->event_call);
- 	if (se)
-@@ -7000,10 +7005,6 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
- 		hist_err_clear();
- 
- 	return ret;
-- out_unreg:
--	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
--	/* The unregister frees trigger_data, skip out_free */
--	goto out;
-  out_free:
- 	remove_hist_vars(hist_data);
- 
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index a2487ad7fef8..bb917fb0df56 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
- 			return ret;
- 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
- 		ret = trace_event_enable_disable(file, 1, 1);
-+		if (ret) {
-+			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-+			atomic_dec(&file->tm_ref);
-+		}
- 	} else {
- 		if (atomic_dec_return(&file->tm_ref) > 0)
- 			return ret;
+Thanks,
 -- 
-2.43.0
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
