@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365837;
-	b=3bcJXCGy9b+JRw0f0PsICYSAK52jVoaAoI4ULX0wLcEdPXdCm+myasMh2sUYPSAav1Ig
-	 5CnG7vwF3JkWu9iSJPeof8YKnpubl70950X0G1Mc0Yid/2ejJVvzHsoLAptCwx+QJ68eS
-	 TMwmRiEESwy5HPTuNV51vgoVMl8xbWWQl5bSTnt9RPmPFTqspz/dZawRRFFRBJAS9ouzv
-	 bf61hWu19ElJNAbYJKE/TRPXCMkPfeadN6YdCDsyCB5gJXr0x0wNpJ8NSbNSwEUgnbjIE
-	 v6hAIqJrLqwAn+essbH21P/pjyY1OQUZtoKJW3PuTcXazP7DuHRZAVb1w3w3hR8nh+w==
+	t=1796365883;
+	b=OSSC8Mt50GBhCqDGDXBmHzHfCpCKWOvdw25X+EhCw7Wcs2wdTSq+FnGeSqWWN8rbPARw
+	 WxZIoJ9+HnCb6Hqbuh77G2Vk89dT0GNvboXlReN0nlkLwsshuCTRmvsznIV7chDLDqfBn
+	 G4ijpQ4CvnOmTYZt0wKa6fdW1EA8dRm2SKG/l5eLoKuDiXYvafLOFww8AHglNv9Np3ekn
+	 EOzCoTEvwmtYdsZdzg+U9wY5PnrNcyMbN3EOrTIJEYzk93aXBYgu89HSCIH7EMEeI3dtu
+	 uZdjzczuL47NVYy3Iau83obSMBSGQZ/rEaX3EWQKsCGEdAMMBYVAz7m002QSqmtg+Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365837;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=tUfTpx21fHcJSUk7g83c0wpOaaTaFlbSgbNzPos5eAM=;
-	b=Ja6bSqbva1bfOu6NjE1m/0Et92CwoplB2zFXgv4l+zqaTONZ5hGRMKD7Fa64s9o/WQYA
-	 9jA+TodjJ+HyS0+RGUpVMtlsRBVyptOJ//nvi8eoejzdyyNEacrGT70K+vtUnx2UEZUuv
-	 h1y4ccdvhkItqWZFAvGrMQj2EoEKbVY7rBBUuK0fasu2CA9njg06FeFShUq0ahDbKp63/
-	 YKsqegKkudDszGCgKCQTzqX9IngjJ/eFuAV1Fsbp1YrYK+bDE+BShYoV9dXV1ACNPnAIO
-	 zE5dOSgRdzN1ElELf+JEraMiYqOLgSgXM0S2FxO2lD6dslDTUxqo2MzfY2czMIVyXcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365883;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=QtkIaUH1PEVHMCHE8+MVOXk85k6Fky9YmPA1QH8CokA=;
+	b=rbbbnBD6qAQsOy+HCcSfpg0oPFxr01Hfi3wv4dLbetNfVTNnJI0gh/zIRcfwQOFA02+b
+	 IVJPSYnhacD6G5Q9x4u6vIdn2h9ai886VZ14EDInMIfL5CLEHh40LL3YXXxPOMF6mohZy
+	 ugq3PjwjidGAibQF/slWlKEOiei4vUj22t2CBJL42MRLhaGsiccrYayFIwkF2wSK2CD3K
+	 DnLclNKdzrOKoHmr7tsEtfwLIXn+DBbSA8+e32Oq8yrdX4+THhuoXy7gkg0iC1crPbU3y
+	 1MLb75re2P4Sa8Gr5g3ib4YbYYZw13PReS5r3owDzhOdzptPq5H7o3McYwYqWYp9e2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EC12606A32F;
-	Fri,  4 Dec 2026 06:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC12606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G4h1PCVV;
+	arc=none smtp.remote-ip=95.215.58.239
+Received: from mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CC6606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CC6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LeLjUP1o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:In-Reply-To:
-	References:Subject:Date:Message-ID:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=tUfTpx21fHcJSUk7g83c0
-	wpOaaTaFlbSgbNzPos5eAM=; b=LeLjUP1of+INGSN999sS0sv7ReVaYbwQg8Pwh
-	XuY4KTNXziV02zTlJAplkXUCcGOc61yzwq5eIV6t962LRt5pSZELgYzXL/vO/XzT
-	wtSRKc76Vx/iIGLrhIdAtEaQawo47Rim/feFFJ/cmQ6uHLv1qmJMYvfANngue9O2
-	GX3sG8=
-Received: from [127.0.1.1] (unknown [114.214.180.187])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2;
-	Fri, 04 Dec 2026 14:30:24 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-remoteproc@vger.kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261027132944.242550-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>
-Subject: Re: [PATCH] remoteproc: qcom_q6v5_pas: release the DTB firmware after
- loading it
-Date: Fri, 04 Dec 2026 14:30:24 +0800
-Message-ID: <179636582424.1319810.274845245692270149@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G4h1PCVV
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vyK6OsINFQZkVXC8MII905Z9fjG+qs/TNcbT2hDweH8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796365879; v=1; x=1796970679;
+ b=G4h1PCVVHIjVmlu3i7j3Pz4sqg9fL+a5/zSQ5DWlV4f8z9WP2XgM0ZDjrne4iEWkegOF3gon
+ vRGYbDvLFgWgrF+9sfL3C5AZ4cNGTubE3fXXxVAq55rFjX0DxnFDx7jL13RP2WKBroG5jg6dxZX
+ PvSLAHhtbhEmlF8r8O5dh5nA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ef0d66ff424df810;
+	Fri, 04 Dec 2026 06:31:19 +0000
+X-Mizu-Trace-ID: ef0d66ff424df810
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,37 +57,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgD3ZSoAXhJr6K8nAQ--.1721S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
-	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r
-	xl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv
-	0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z2
-	80aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVAF
-	wVW8AwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4
-	IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1r
-	MI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJV
-	WUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
-	6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYx
-	BIdaVFxhVjvjDU0xZFpf9x07j7J5rUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA3sP
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 26/35] mm/rmap: don't fail unmapping hugetlb folios
+ from private VMAs
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-26-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:30:55 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <C0F99ECF-2DFE-4090-9A59-70A3521E26BB@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-26-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Please drop this patch.
 
-Gopikrishna Garmidi posted the same change on 2026-11-27
-(<20261127064025.1948456-1-gopikrishna.garmidi@oss.qualcomm.com>):
-qcom_pas_load() releases the DTB firmware once it is copied into the
-carveout. Mine only differs by dropping the pas->dtb_firmware member
-instead of leaving it NULL, which is not worth a second series on the
-same hunk.
 
-I will review his version instead.
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
+> 
+> Before unmapping a hugetlb page cache folio, try_to_migrate_one() and
+> try_to_unmap_poisoned_hugetlb_one() try to unshare the PMD table, which
+> requires the hugetlb VMA lock in write mode.
+> 
+> As we already hold the i_mmap_rwsem, we can only trylock it, and give up
+> if that fails.
+> 
+> Since private hugetlb VMAs have a VMA lock as well, the trylock can also
+> fail on private VMAs, for example while another thread is faulting in
+> that VMA. PMD table sharing does not apply in private VMAs, so there is
+> nothing to unshare and we fail for no reason: migration fails more
+> often, and memory failure might leave a poisoned folio mapped.
+> 
+> Let's fix it by only taking the VMA lock and trying to unshare if PMD
+> tables can be shared.
+> 
+> Fortunately, we can drop the anon folio checks now.
+> 
+> This has low urgency, as it requires racing with, for example, a page
+> fault in the private VMA, and migration is usually retried.
+> 
+> Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Regards,
-Qianhui
----
-Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
 
