@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370642;
-	b=nPlXJxBjbMYY/dAXzI/5Z4GPalNOmvnF95/CwmbxDaJo1fIWrNtVRTnzzSLFrkQY0vAy
-	 uJzZX2Oq3swH/oMDBMRnvAfJVyBAncl46Z7MDC/YbnbdF9TabK3l+/TueeKEbr7Llq36x
-	 7M2Wb8bAcn3wgSnKs+PTRAG1xwV6mhBmYSvWik1oHv9cOZKQUFEUYm20dBz+ggQB3jA5z
-	 toFgXjqJa/VbdtCZpCCvN0cwijt/jt63OKNr/7R/CFv+rxz06dbDI+lGYosx649JzewHA
-	 ezQedKk/GKBHXdOr+vHAwdzZiBewPbZLgIqGVbZ8bRo3j83GgjESTLfnDkASvP0GJLA==
+	t=1796370644;
+	b=FwERlTYMUfdZH/xoT8XGI/j0ptLqxyZc5dgmKjCSVq5jmJ+MFRSmthiLhSpJpzvOXJR6
+	 +IAC/3xq2wC1nnmKs0iQE+9aWUJ5hhFFOvVPk0wR8QVAatpKwoBaTOe2dDT984q95hQm9
+	 mFLc9lh4Hh5r9rL6Wy3HprIQ2X8P7h+kQWIUPcDnslLdFZosCG7Cs3BTFL2N4tY/XBrrW
+	 yRzsIyiGyyMpgKvSY6+Q8URBx4R8Rf4sWVKpYqC2CFKzqceN/3Jcs6zUy5LibLSX2aFRl
+	 4AhgJgg5CGMZfEE2ob72opkarMCmJyALaQVBtw0z3TVNj52BuOpXYM8tarp/EfWZxsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RoaNveaYwfLlA5utZUVKcJgzJqrMXbgohNccpkxpvP4=;
-	b=153/x2VRyrB+yL3h1NwFIJE4qLa59kwTBiVNgHecDDWuWawiAOUFoybGSCAqq0h76QIz
-	 fqSRyFCjAyY8pIcU3vXcmAO5rTnttqX7swbNr7VuxByvgMdGQXRoDKiW9v4NoUPF3azQw
-	 JMnqFeAKV1FkOp7pTyJBfC3Jz4vHWultRBrYBNFcscsVFxbfyKSkgVjkkAhPpaWUdN9eJ
-	 9oG9o7gAsZaQz0lJthcyZ0HoGW359NhLWzQxS1znBhZ1xDdeiTfw7wAZoGyoSEwkBIGJQ
-	 YKhIcQmxITymCw3gxGc1YE/HbDTw4UIdDDYRGKQe0QXwnI+lWGep8MmKVBGvUqwcvCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370644;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=ggOSs4bef794j2DpdwoW4wB1lZ4hFjAjEnIWYtrSOs0=;
+	b=ZU4p1G71M3e/dPEAdpHzhzlg70Uhfshz6WMVaaPaPRX6a5d8CV4BQa517ymS+IY4QzBf
+	 pTbkyywdsZC7eUM4OeZ1rQ99qFkogrDV5LKNaMB7vx/ZTvApJWQunbId9XybsOa91BBZJ
+	 petwx2m5s4Aup2chEzHsQ8egiKtJJCnCln8vEc7e3YEQ9quT0zzy9VT6y5ZwLPg+zBjdd
+	 Ium1/VsxRsT9bTP4vjuMGjDT9ltvj8i8aD6wvhyKTuUfzdG6U/JPXjtqgk7WQpOOPMUQ+
+	 56Xrb17Ec9lHgKgrkzrGWFSVu4nZpssjUrB3wZhWVufU5ITz/AegbpPxAxZsrZuE2gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyR0Qqaj;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qehi2XDw;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E75606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0E75606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA518606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:50:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA518606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uyR0Qqaj
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387504e1934so689660eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:50:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796370641; x=1796975441; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RoaNveaYwfLlA5utZUVKcJgzJqrMXbgohNccpkxpvP4=;
-        b=uyR0QqajeMDMFvIBXMAm6LTgFm2MXH30q6M2FTLDOIuMxPoRAtxVXSHKvtZ6A+RmFk
-         SvylJAQrqScmr/pFsREh//P4YzesswK431m9u3vgWY9h83MWGLS3tx2rjMUIn+xvML0U
-         8WsrjWDUbSIj1+DcZjlhqTxvBnpuWKBOnN4xGFWuqTY0GvY5oTq0kl/SQX37T0jx5ue6
-         /pJazIyzEXHVI4VIAJK0DTgHcDpeRAm0JFAaDGgSejG0RiZb6VSSXglaBZNGg0Lsed5z
-         IwMuop1uXrKjBLvj/32pAW29OAuZg5zx2TwBOMMYQtvNl6HwRZP/OotQi6YSE58GczJe
-         yN3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370641; x=1796975441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RoaNveaYwfLlA5utZUVKcJgzJqrMXbgohNccpkxpvP4=;
-        b=Ty2DMT7oUtwfstklzhx+nhiXdmYCg0Qhq7EDXA24QFwA/9B/vpsW1AflwaQqGV4wQP
-         Qrd+xsE/eKSsWR5UEggxKg4qmV8Yte4+uQLlQAYNhtXWPwqC0dL+8KjeD5m5fR1rwUHQ
-         Sjcncyc812dJbn2+udhPvW4EZq7O8s1Rb1oE0gfUVP42GQuMRifZVv7miuyp7u6gPDPr
-         8tFjB3J3iWRwrrTPZYFDy35EKS2iCW2Zl2dpHfm6QbUpujHQ4nND/alSvJhuK2ESDHX1
-         Vt1uaTWZtvzjD5pg600FAPJ0dC9BZxxsqZY7PphOcC4lItEra5yxDjDC7m1cuTs5Nv2i
-         /QdA==
-X-Forwarded-Encrypted: i=1; AL+hErEmOXw+b7JkCTJbLV0A6Uq4OGcFgqpQxvz7Ii2HSMIQ5GhaUzs8oANMgy7C4GPQ04clcy9XvpyMpCqrVzQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OJe+7tBeXnC+UX8pLUXOueWl0ue8P0tiidGyuUaMMWRayFPqU
-	8FuG4PoBKMhF/PJwVrvuDjA1iv1+gm6WW/1m4uB4rJu6dxRh+rCj9I+JFdC11g==
-X-Gm-Gg: AZFdTZetrYD0G+SzKhxRN30eMrfVwbpo2Xa14WHEX6QK3qKd6Ft9tiN5n6X8FeJ5mbq
-	ELxF3xaUVeZw5jOmfyY1JHWQVd9OJZXoDst0op9r/ZqrmIrIs9EmmO9f3xWkk2A/6BMGxNinTxC
-	0Rm/yEFb55VvaUCLnyYgz9DCiruK9Evk4WXHV3RblmVSUDkV4In/re+48TiAZKpj5Oh46iBhOkm
-	ePOu9Hr34CV30Y9ZE7+nc+k7TEdZ0+aajaSUFp+RJqLZd2QMbt5jH6ekcdBqdJ99t+tNe2eLabN
-	hrDIPnRC0L9mcGWBNVx+IfogB/kq+4En4YFMB3hqd0McQQK66eoNv+JQ4KeZWj3gRCIORGu39yJ
-	BVrdI5vvz7m8hxbj5N1YkV6JzCwuC7Gc4Xl1FU+4So0m2trE2LeP4rApGqPLG3WrZie1LL1gdV5
-	RyMGAmqhom+aS2kJfy5uZq0elIN3KIJyEiB9ym9gTlPGmbqDhDJF8VLIizrZ1EL8VN1b83pflqz
-	FnClANWGwz1L003yBz4LrML0t27S9uUf7BDaw/VTMHJnOI+1LAx31YWyCPVxw4k584F/eGgUfEZ
-	nITwXUICdLFF9G7WELWKKnznFGb3xGkJFYTfZVWEyzzjRlmDQ7i6
-X-Received: by 2002:a05:693c:41d6:20b0:387:2d4d:596e with SMTP id 5a478bee46e88-387521e1bbamr1377925eec.38.1796370640834;
-        Thu, 03 Dec 2026 23:50:40 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm7402992eec.7.2026.12.03.23.50.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:50:40 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-sound@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qehi2XDw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=gg
+	OSs4bef794j2DpdwoW4wB1lZ4hFjAjEnIWYtrSOs0=; b=Qehi2XDwZQPgNkcXPs
+	b2KgaomysBm9J08aQ+t0fo3GbsaP1KiUARlnzeXt0leT/Gd4xBjGtQvjmaiHai6A
+	fRfmQUl3LRloy7vWwN8dJh0fPn7PhyhUlhBwumbY/DOCPXsINvhqHpd/Zqr+fluT
+	8krs/4oT6stX+jdoBhRW2ePd8=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHQ4GUcBJrYj1wJw--.8797S9;
+	Fri, 04 Dec 2026 15:49:46 +0800 (CST)
+From: Xuewen Wang <wangxuewen_ky@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] ALSA: hda: Reset jack_detect on failure
-Date: Fri,  4 Dec 2026 07:49:22 +0000
-Message-ID: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	Dandan Wu <wudandan@kylinos.cn>,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v7 07/31] ntfs: report logfile metadata and emptying errors
+Date: Fri,  4 Dec 2026 15:49:00 +0800
+Message-Id: <20261204074924.3927421-8-wangxuewen_ky@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,34 +67,253 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDHQ4GUcBJrYj1wJw--.8797S9
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Xw4UKw15Ww4UWw47tw45trb_yoW3uw1Dp3
+	WrGrn8K39Yk3W3WrsrtFyDZ3Wayw1ftay2qry3A3WIvwnYgr4ktFy5KF909Fy8KryrG34U
+	uF4YyrZrCFsxZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_F4i7UUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7xqhimsScJq-vgAA3M
 
-Reset jack_detect to 0 when enabling jack
-detection fails.
+From: Dandan Wu <wudandan@kylinos.cn>
 
-This allows a later call to try enabling
-jack detection again.
+Logfile validation and emptying can detect corruption or I/O failures
+without recording them. Report an unusable nonempty log after trying
+alternate restart pages, keeping unsupported versions distinct from
+corrupt restart metadata.
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Report a missing required logfile, read failures, and write failures or
+corrupt runlists when emptying it, including on remount. Retain the
+existing read-only fallback.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 ---
- sound/hda/common/jack.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes in v7:
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
-diff --git a/sound/hda/common/jack.c b/sound/hda/common/jack.c
-index 6b8aa1a6c008..9fda0bdd97e9 100644
---- a/sound/hda/common/jack.c
-+++ b/sound/hda/common/jack.c
-@@ -364,8 +364,10 @@ snd_hda_jack_detect_enable_callback_mst(struct hda_codec *codec, hda_nid_t nid,
- 	err = snd_hda_codec_write_cache(codec, nid, 0,
- 					 AC_VERB_SET_UNSOLICITED_ENABLE,
- 					 AC_USRSP_EN | jack->tag);
--	if (err < 0)
-+	if (err < 0) {
-+		jack->jack_detect = 0;
- 		return ERR_PTR(err);
-+	}
- 	return callback;
+ fs/ntfs/logfile.c | 58 +++++++++++++++++++++++++++--------------------
+ fs/ntfs/super.c   |  2 +-
+ 2 files changed, 35 insertions(+), 25 deletions(-)
+
+diff --git a/fs/ntfs/logfile.c b/fs/ntfs/logfile.c
+index cdc951309d0c..5fb7e3864521 100644
+--- a/fs/ntfs/logfile.c
++++ b/fs/ntfs/logfile.c
+@@ -17,14 +17,14 @@
+  * @rp:		restart page header to check
+  * @pos:	position in @vi at which the restart page header resides
+  *
+- * Check the restart page header @rp for consistency and return 'true' if it is
+- * consistent and 'false' otherwise.
++ * Check the restart page header @rp for consistency. Return 0 on success,
++ * -EOPNOTSUPP for an unsupported version, or -EINVAL for corruption.
+  *
+  * This function only needs NTFS_BLOCK_SIZE bytes in @rp, i.e. it does not
+  * require the full restart page.
+  */
+-static bool ntfs_check_restart_page_header(struct inode *vi,
+-		struct restart_page_header *rp, s64 pos)
++static int ntfs_check_restart_page_header(struct inode *vi,
++					  struct restart_page_header *rp, s64 pos)
+ {
+ 	u32 logfile_system_page_size, logfile_log_page_size;
+ 	u32 ra_ofs, usa_count, usa_ofs, usa_end = 0;
+@@ -43,7 +43,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
+ 			(logfile_system_page_size - 1) ||
+ 			!is_power_of_2(logfile_log_page_size)) {
+ 		ntfs_error(vi->i_sb, "LogFile uses unsupported page size.");
+-		return false;
++		return -EINVAL;
+ 	}
+ 	/*
+ 	 * We must be either at !pos (1st restart page) or at pos = system page
+@@ -51,7 +51,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
+ 	 */
+ 	if (pos && pos != logfile_system_page_size) {
+ 		ntfs_error(vi->i_sb, "Found restart area in incorrect position in LogFile.");
+-		return false;
++		return -EINVAL;
+ 	}
+ 	/* We only know how to handle version 1.1. */
+ 	if (le16_to_cpu(rp->major_ver) != 1 ||
+@@ -60,7 +60,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
+ 			"LogFile version %i.%i is not supported.  (This driver supports version 1.1 only.)",
+ 			(int)le16_to_cpu(rp->major_ver),
+ 			(int)le16_to_cpu(rp->minor_ver));
+-		return false;
++		return -EOPNOTSUPP;
+ 	}
+ 	/*
+ 	 * If chkdsk has been run the restart page may not be protected by an
+@@ -75,7 +75,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
+ 	if (usa_count != le16_to_cpu(rp->usa_count)) {
+ 		ntfs_error(vi->i_sb,
+ 			"LogFile restart page specifies inconsistent update sequence array count.");
+-		return false;
++		return -EINVAL;
+ 	}
+ 	/* Verify the position of the update sequence array. */
+ 	usa_ofs = le16_to_cpu(rp->usa_ofs);
+@@ -84,7 +84,7 @@ static bool ntfs_check_restart_page_header(struct inode *vi,
+ 			usa_end > NTFS_BLOCK_SIZE - sizeof(u16)) {
+ 		ntfs_error(vi->i_sb,
+ 			"LogFile restart page specifies inconsistent update sequence array offset.");
+-		return false;
++		return -EINVAL;
+ 	}
+ skip_usa_checks:
+ 	/*
+@@ -99,7 +99,7 @@ skip_usa_checks:
+ 			ra_ofs > logfile_system_page_size) {
+ 		ntfs_error(vi->i_sb,
+ 			"LogFile restart page specifies inconsistent restart area offset.");
+-		return false;
++		return -EINVAL;
+ 	}
+ 	/*
+ 	 * Only restart pages modified by chkdsk are allowed to have chkdsk_lsn
+@@ -108,10 +108,10 @@ skip_usa_checks:
+ 	if (!ntfs_is_chkd_record(rp->magic) && le64_to_cpu(rp->chkdsk_lsn)) {
+ 		ntfs_error(vi->i_sb,
+ 			"LogFile restart page is not modified by chkdsk but a chkdsk LSN is specified.");
+-		return false;
++		return -EINVAL;
+ 	}
+ 	ntfs_debug("Done.");
+-	return true;
++	return 0;
  }
- EXPORT_SYMBOL_GPL(snd_hda_jack_detect_enable_callback_mst);
+ 
+ /*
+@@ -315,6 +315,7 @@ err_out:
+  *
+  * The following error codes are defined:
+  *	-EINVAL	- The restart page is inconsistent.
++ *	-EOPNOTSUPP - The logfile version is unsupported.
+  *	-ENOMEM	- Not enough memory to load the restart page.
+  *	-EIO	- Failed to reading from LogFile.
+  */
+@@ -328,10 +329,9 @@ static int ntfs_check_and_load_restart_page(struct inode *vi,
+ 
+ 	ntfs_debug("Entering.");
+ 	/* Check the restart page header for consistency. */
+-	if (!ntfs_check_restart_page_header(vi, rp, pos)) {
+-		/* Error output already done inside the function. */
+-		return -EINVAL;
+-	}
++	err = ntfs_check_restart_page_header(vi, rp, pos);
++	if (err)
++		return err;
+ 	/* Check the restart area for consistency. */
+ 	if (!ntfs_check_restart_area(vi, rp)) {
+ 		/* Error output already done inside the function. */
+@@ -372,8 +372,6 @@ static int ntfs_check_and_load_restart_page(struct inode *vi,
+ 				ntfs_error(vi->i_sb, "Error mapping LogFile page (index %lu).",
+ 						idx);
+ 				err = PTR_ERR(folio);
+-				if (err != -EIO && err != -ENOMEM)
+-					err = -EIO;
+ 				goto err_out;
+ 			}
+ 			size = min_t(int, to_read, PAGE_SIZE);
+@@ -452,6 +450,7 @@ err_out:
+  */
+ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
+ {
++	int report_err = 0;
+ 	s64 size, pos;
+ 	s64 rstr1_lsn, rstr2_lsn;
+ 	struct ntfs_volume *vol = NTFS_SB(log_vi->i_sb);
+@@ -461,7 +460,7 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
+ 	struct restart_page_header *rstr1_ph = NULL;
+ 	struct restart_page_header *rstr2_ph = NULL;
+ 	int log_page_size, err;
+-	bool logfile_is_empty = true;
++	bool logfile_is_empty = true, unsupported_version = false;
+ 	u8 log_page_bits;
+ 
+ 	ntfs_debug("Entering.");
+@@ -495,8 +494,9 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
+ 	 */
+ 	if (size < log_page_size * 2 || (size - log_page_size * 2) >>
+ 			log_page_bits < MinLogRecordPages) {
++		report_err = -EFSCORRUPTED;
+ 		ntfs_error(vol->sb, "LogFile is too small.");
+-		return false;
++		goto err_out;
+ 	}
+ 	/*
+ 	 * Read through the file looking for a restart page.  Since the restart
+@@ -516,6 +516,8 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
+ 			}
+ 			folio = ntfs_read_metadata_folio(mapping, idx);
+ 			if (IS_ERR(folio)) {
++				if (PTR_ERR(folio) == -EIO)
++					report_err = -EIO;
+ 				ntfs_error(vol->sb, "Error mapping LogFile page (index %lu).",
+ 						idx);
+ 				goto err_out;
+@@ -574,7 +576,11 @@ bool ntfs_check_logfile(struct inode *log_vi, struct restart_page_header **rp)
+ 		 * not abort if the restart page was invalid as we might still
+ 		 * find a valid one further in the file.
+ 		 */
+-		if (err != -EINVAL) {
++		if (err == -EOPNOTSUPP)
++			unsupported_version = true;
++		else if (err != -EINVAL) {
++			if (err == -EIO)
++				report_err = err;
+ 			kunmap_local(kbase);
+ 			folio_put(folio);
+ 			goto err_out;
+@@ -594,9 +600,11 @@ is_empty:
+ 		return true;
+ 	}
+ 	if (!rstr1_ph) {
++		if (!unsupported_version)
++			report_err = -EFSCORRUPTED;
+ 		ntfs_error(vol->sb,
+ 			"Did not find any restart pages in LogFile and it was not empty.");
+-		return false;
++		goto err_out;
+ 	}
+ 	/* If both restart pages were found, use the more recent one. */
+ 	if (rstr2_ph) {
+@@ -624,6 +632,8 @@ is_empty:
+ 	return true;
+ err_out:
+ 	kvfree(rstr1_ph);
++	if (report_err)
++		ntfs_report_file_metadata_error(log_vi, report_err);
+ 	return false;
+ }
+ 
+@@ -767,10 +777,10 @@ io_err:
+ 	ntfs_error(sb, "Failed to write buffer.  Unmount and run chkdsk.");
+ 	goto dirty_err;
+ rl_err:
++	err = -EFSCORRUPTED;
+ 	ntfs_error(sb, "Runlist is corrupt.  Unmount and run chkdsk.");
+ dirty_err:
+-	NVolSetErrors(vol);
+-	err = -EIO;
++	ntfs_report_file_metadata_error(log_vi, err);
+ err:
+ 	kvfree(empty_buf);
+ 	kfree(ra);
+diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+index d975effb9558..92761243b204 100644
+--- a/fs/ntfs/super.c
++++ b/fs/ntfs/super.c
+@@ -1374,7 +1374,7 @@ static int load_and_check_logfile(struct ntfs_volume *vol,
+ 	int err = 0;
+ 
+ 	ntfs_debug("Entering.");
+-	tmp_ino = ntfs_iget(vol->sb, FILE_LogFile);
++	tmp_ino = ntfs_system_iget(vol, FILE_LogFile);
+ 	if (IS_ERR(tmp_ino)) {
+ 		if (!IS_ERR(tmp_ino))
+ 			iput(tmp_ino);
 -- 
-2.55.0
+2.51.0
 
