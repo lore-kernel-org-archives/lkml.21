@@ -1,123 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.70.13.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796404450;
-	b=aCLjEMdwWXkhNcaJpI3EbQ1lKQTzPZikMv8MQmI3tNOAP+YaWETqIY8U8IPrgwhGDFgx
-	 4uGgxthysSPLd4aNnDcPPWSOvf7yEKsbBOpr35bRvsbyiK4ko5p+T8+8aBnr50BH0BER0
-	 WkMndxSziFRRM7qJ0py1XIQw0uGcQwgaTJN1PQSvynzUG8xa8MXnZrbRRI9lOMvmWlKah
-	 hTNLRL0eyHUU/wM+MiHs9gagf9OPfIg1DIhD0M2XauarhpK8gUZVlyDe00U4qrqnp+DOp
-	 VJpLqQvDTFsrBjSyA2Cl/Q6k7hdWKowXHYiz/tSp6n96UB0Y7gI81rFeKBl2fP5LnpA==
+	b=sDQqFVKeoU5/HPEpFNwxC12kxcZplKlcAou7gnd7qovfkJd9V7VTyl73xy12vOyMrDGo
+	 vovbaCsS5Thw70IRAZMH+VMHAkhRbvOAWCBCZ626OmsxEePtV7mkXc9ldwTaxBxG4jTVb
+	 /+ZtSDLJ6+KZoxW6H1IcIO0o9CQoVMMxqj3FQxT18WAqGfTPiLeZ6KRTdZbb65MSMFjJB
+	 pVu6yMd2ApAHYYyxIney7dqc5hzwnyUPozI5h6Beqss/yMuTqYrfFZOHYdbGI6zqZMuIM
+	 XemMlwGpJnw51mVqk3Kd2p3TzsR6nGlq9URKuUDVhw+oP6n9zmuJHFhm8f2vJpzlfPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796404450;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xwjURuJRzDSfaNR3nyo8LIobEkA35XDfntyi6/ZIHZw=;
-	b=LlTxn+QNNlz+t3VQHvLT3mATsnmUl0KRX0RE7z7gsQxK/TyvSXB6dpawLRb/LCnyAj0P
-	 FxVP/DHuEn7aOgijx7BJze4SWpa79QIuFre66mRh1eEEGsQ+hu1feGNHqpt2MhFUKoZdP
-	 6W+DD+JLHV4/7vMm7oZbZGcNwu+L9P98fn9Pt+Z4jMn1j/KTYAFFFmT00eUJNvBNAV2nC
-	 uqeE/8Q5TJ9BWxwG4QLVORHXmYd2VZrd0Yjcycug0SqeU9jkX2lSgk8UG2a9gYaLAxYGc
-	 HDa2zq+pYZKIraze/QejoxJza73lTaqbbL/0V/m5MA/2lbTPfY6x+uGO8AAyV2/x06Q==
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-XM-SPF:X-XM-AID:X-Spam-Checker-Version:X-Spam-Level:X-Spam-Status:
+	 X-Spam-Report:X-Spam-DCC:X-Spam-Combo:X-Spam-Relay-Country:
+	 X-Spam-Timing:Subject:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=hbRhfADEps+vSSrpdLvyPOGzZMmE6CFw4TWBskedTKo=;
+	b=j+n/w9PM/ZAmB0ql4I/grvcFmYhPc25jRN+BS03pKuKjGx2dKN5Cqsm3JaS01rMS2kMx
+	 cVW8x6t3E0vfYhX3NsfO9Y9iUnLH6l/0SgHKrJpxqiW+T11C6BWtg0FhXk7qcfF1CUDej
+	 Aw6umaEXXhSTjQ63Msg/Roh9MiUUhYktYMsAViM4tiasr03f7UTg3ybj6mG7NTfMRShN6
+	 NcZqiiEjc9cNnvnBmWDoGQviND8Ng5cXZG7xBMe+tBGR9P7EalcQhgkUiq9aZ19TL0T1q
+	 kGmQXUugzp0ef75I/+R1hAfUXNWcOujhjO0o2Gnn/kAas64I+1ECSc4gxTasNDpVyqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=K7gxk+lb;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CRySBF0K;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	dmarc=pass header.from=xmission.com;
+	spf=pass smtp.mailfrom=xmission.com;
+	dkim=pass header.d=xmission.com header.i=@xmission.com header.a=rsa-sha256 header.s=xmission header.b=caBgNGZk;
+	arc=none smtp.remote-ip=166.70.13.231
+Received: from out01.mta.xmission.com (out01.mta.xmission.com [166.70.13.231])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0349B606A337
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0349B606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D8C606A338;
+	Fri,  4 Dec 2026 17:14:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D8C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xmission.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xmission.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=K7gxk+lb;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CRySBF0K
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 608ED7A010C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:14:08 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 12:14:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796404447;
-	 x=1796490847; bh=xwjURuJRzDSfaNR3nyo8LIobEkA35XDfntyi6/ZIHZw=; b=
-	K7gxk+lb/Ahuhzm4B0MLCbUbMhqDYYo6TG7Ps9cKs9AU/lGwhmrS7iASKayHRjiA
-	ZEWkboaEFvL3zEQyKjNaSVdIaUBEzyKeSTttUV7PiKHtfI/Kg80hlcDF4/BY6ZIn
-	mRN2jQ7gqK342DR8sd5sFbpNV+ys6bEzt6mu884rVyqHmUjUOLvr2AuH+HMHV/uh
-	UAp9tEZRttEaCToaIzfce0x6yroKkAuehhCVMKhEFR8R21sEqWWvSavOLzdjUeJl
-	RTbTOHqmoLgEvwl05ptluszpuN1o/0Gxq5IpmHGWHKbt0fKj74bUW8e3I8YIXFpN
-	haCRSJ6naZ7DsdaAlk44dw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796404447; x=
-	1796490847; bh=xwjURuJRzDSfaNR3nyo8LIobEkA35XDfntyi6/ZIHZw=; b=C
-	RySBF0KGLrvLFN34+Bo+ymQLwXwM05GQosPxOzKt7po8MBKc7YupcUd3Apsn7hSF
-	jBJZ+xjMjVInyFA63MYl+VAwYcV0Wmbnaubgr6vD4CBoqFEFlXYJZKhmewHkOPaG
-	qG4RANRnU4uGba7M8mgvZUpjhAHbDcbe6pIvdTPVir4NrvRafUJa+5ZPZscxScrX
-	Pcdt/xgsAQzmrgI9jbhfgExhvUZleoif+RrzoIyR9KJD4tvROxu8yPFKIiGEAIoC
-	HgKIr88Km3MCqaIGqvFk0/DS9VxqrU4l+fY2s+ptXYuWUlaXxL0QYrSWsSxyaXSI
-	SJABghMkEUmrAN3xq4/VA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796404447; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Nmek1XBTDJSVEI7w7gpG51eOxhiFL2wViwSN4c1NFByNI6X
-	AQjjlCsT9WghWqoPU1NbcqoPTzLPBoEAUzbVsruL0JE5KHJQ9cC2OZyc8ygXgPv+
-	OTGuDltysa5amPjzgmWRkf/LUQbpK49QT4KEvsvPChVoKweZbmCCSpaykMJRuZWw
-	NVvQ19G5vdaklwDuZ2ppCSCEcHgRugpAa0Csr3shCTrTz8yfn+wMJnzLg0UnKn4D
-	4szpQVNSWEJqz8modXjO13CMvRkfAYcSwJ30IC0gFk/qMd892DYBuTQHuBQHRr0v
-	8a0VUuhpVtLuegjJ8xbFsK7cYJ32tkE4x/gY4SQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:E+dxJruvJSHyJ/33JKB2Oc2j8AfKzLgUfKJa2vG6yD8=:50aX+NTneBBM4A465qHlnRhbqGvkqjxDfkz8Ht7GRvg=;
-X-ME-Sender: <xms:3vQSazY5wsbJUblppm9KnwD9ZCTFECYxEiUQD75fL9hUDMkGriNuQw>
-    <xme:3vQSa4ZX44qnPUGhdj6OS9CXZFQ1t1DOGu7qY2wukd9peqwWuESb-oiDVgUvPyvQW
-    wR9R8U25nUPLY1lV7ZmvIZ07DJuBgB157T6AsBm27h_9czeo6fJ6HQ>
-X-ME-Received: <xmr:3vQSawwRt9rz1CiWUC7GhmlCHJoUHOcbhMsyT5tOsicKOrsON6BobJaItrr0Vw>
-X-ME-Proxy-Cause: dmFkZTE8XhQQHu2knbaHjxXcs4jS+3Kg7fW5yNrXr8HjeE8uMC6D7YuZEbhgF0F9EpwDzY
-    hmJrcvnSWUKzq36ADFdX0CeYsIC9JqqZhEkWkAErmOkTy4+rVN7OEpjIRaFQwq6NSIfewo
-    OQa9bt7PA7yG4yb0ICDjrvVVQY/3yp78TPopN2Ww2+32yLhaAMn/ElceQr1J39PBFbI8Tx
-    IfyG0bhCiCACKnNi6R0luKTVo+8BZr7zU6PemhC1/Kl4r2lbIUpnOFkF+fk29fqR6+NANv
-    4kciumHEEtGkx1FMjZJF0WoWBsOdhzfCaYM5yTkDkot0tRNDQVTUVKJn+IDosqJakoc9KL
-    latQSD3HrAVfTJlUX7RqoM0IeRzG5hKKLCG0Dr6+gwVJilhWneBdDg6x8vPuizIOl8bJBF
-    jywLZHOH3+EbRAD6jr/sbYIQSM3UjwhSNxC5WffZppu6QUn5hl29frVbxBa4Y7dcXTJTog
-    RnYQ63Du2IBlgkCKmxN2h8hTwaT5eXVRo2CIZBa/r8yryPwh4MyJ4MtZZ2vPwSb61T3Fqk
-    eUMSxmwUbnsF4fsYzyNdP2Xu3tctSagauK/yIw329cZSGEImPhzzdb0rTVfuvRpjxdzVMS
-    +Bv3BHJNVJy9w958MnHbWYJ1iLv54BWi7b5tuCs7PqaBQQqaH88+Nyl3MOGQ
-X-ME-Proxy: <xmx:3vQSa8caxXpustIlxST1uWtDJH8uC2ZRcFoX6bDUL-Bck42ojXRVJw>
-    <xmx:3vQSa97y6SanveWdbi4jmKuWnp7aSXhXi9HZ9KNm5YdFtqbNWnDJDg>
-    <xmx:3vQSa5Ji8IxE6V_YNwrP8YBZKXctr8Lgr_wpRA-BlwiZa1MY-eMTcQ>
-    <xmx:3vQSa9xnz2y_J4VXCSvKtSHVY0mV1lZUSfIc9Up15xjwF7NIhz5vsQ>
-    <xmx:3_QSa_mOMJ8-VjIFjm9TGEn6VwP-7b4ODHmkg2j4PYCjVETmx2l_8y7p>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 12:14:05 -0500 (EST)
-Date: Fri, 4 Dec 2026 10:14:03 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Suyuan Wang <shyckless@gmail.com>
-Cc: tpearson@raptorengineering.com, maddy@linux.ibm.com, mpe@ellerman.id.au,
- linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, alex@shazbot.org, maddy@linux.ibm.com
-Subject: Re: [PATCH v2] vfio/spapr: Check the whole IOVA range in
- VFIO_IOMMU_MAP_DMA
-Message-ID: <20261204101403.6ab8973b@shazbot.org>
-In-Reply-To: <20261201205558.1318-1-shyckless@gmail.com>
-References: <20261201205558.1318-1-shyckless@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=xmission.com header.i=@xmission.com header.a=rsa-sha256 header.s=xmission header.b=caBgNGZk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=simple/simple; d=xmission.com;
+	 s=xmission; h=Subject:Content-Type:MIME-Version:Message-ID:Date:References:
+	In-Reply-To:Cc:To:From:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=fIrtKH4FyNzgnLS3GHqtb/ZSwB4uG4Ae1VrybeuLoqs=; b=caBgNGZkE9z9qrHENdERSqWZD6
+	CVQYREZGc/1eeuVrxUcmQp//Q5V3bFyMjML3qEMM6wrXJTuHXXAZqDRq7KOu5ZUOsXjznESPtnXgM
+	ADu2332m+WAlyEj6d8MAF+xlWXqni1kN/j/qrCzMM2Fbb9QCMOFGdwdsJZTknyiSyRPs=;
+Received: from in01.mta.xmission.com ([166.70.13.51]:53586)
+	by out01.mta.xmission.com with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <ebiederm@xmission.com>)
+	id 1xZWrD-00DHTW-2v; Fri, 04 Dec 2026 10:14:03 -0700
+Received: from ip72-198-196-98.om.om.cox.net ([72.198.196.98]:33476 helo=email.froward.int.ebiederm.org.xmission.com)
+	by in01.mta.xmission.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.93)
+	(envelope-from <ebiederm@xmission.com>)
+	id 1xZWrB-00FKif-VK; Fri, 04 Dec 2026 10:14:02 -0700
+From: "Eric W. Biederman" <ebiederm@xmission.com>
+To: Alejandro Colomar <alx+linux-man@kernel.org>
+Cc: Raphael Bauer <raphael.bauer@atsec.com>,  linux-man@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  Oleg Nesterov <oleg@redhat.com>,  Tejun
+ Heo <tj@kernel.org>,  Matt Fleming <matt.fleming@linux.intel.com>,  Arnd
+ Bergmann <arnd@arndb.de>,  Thomas Gleixner <tglx@kernel.org>,  Peter
+ Zijlstra <peterz@infradead.org>
+In-Reply-To: <aw9WCJ0-HQBfwM_c@devuan> (Alejandro Colomar's message of "Wed, 2
+	Dec 2026 00:26:30 +0100")
+References: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
+	<aw9WCJ0-HQBfwM_c@devuan>
+Date: Fri, 04 Dec 2026 11:13:55 -0600
+Message-ID: <87a4mlezos.fsf@email.froward.int.ebiederm.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,119 +78,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-XM-SPF: eid=1xZWrB-00FKif-VK;;;mid=<87a4mlezos.fsf@email.froward.int.ebiederm.org>;;;hst=in01.mta.xmission.com;;;ip=72.198.196.98;;;frm=ebiederm@xmission.com;;;spfnum=0;;;sPf=pass
+X-XM-AID: U2FsdGVkX19PDR+zZmEWViD1aEJUi7Ob1cJSry5+Nr0=
+X-Spam-Level: 
+X-Spam-Report: 
+	* -1.0 ALL_TRUSTED Passed through trusted hosts only via SMTP
+	* -0.5 BAYES_40 BODY: Bayes spam probability is 20 to 40%
+	*      [score: 0.3864]
+	*  0.7 XMSubLong Long Subject
+	*  0.0 T_TM2_M_HEADER_IN_MSG BODY: No description available.
+	* -0.0 DCC_CHECK_NEGATIVE Not listed in DCC
+	*      [sa07 1397; Body=1 Fuz1=1 Fuz2=1]
+	*  0.0 T_TooManySym_02 5+ unique symbols in subject
+	*  0.4 XMBrknScrpt_02 Possible Broken Spam Script
+	*  0.0 T_TooManySym_01 4+ unique symbols in subject
+	*  0.0 XM_B_AI_SPAM_COMBINATION Email matches multiple AI-related
+	*      patterns
+X-Spam-DCC: XMission; sa07 1397; Body=1 Fuz1=1 Fuz2=1 
+X-Spam-Combo: ;Alejandro Colomar <alx+linux-man@kernel.org>
+X-Spam-Relay-Country: 
+X-Spam-Timing: total 547 ms - load_scoreonly_sql: 0.04 (0.0%),
+	signal_user_changed: 8 (1.4%), b_tie_ro: 7 (1.2%), parse: 0.86 (0.2%),
+	extract_message_metadata: 11 (2.1%), get_uri_detail_list: 2.3 (0.4%),
+	tests_pri_-2000: 5 (0.9%), tests_pri_-1000: 2.5 (0.5%),
+	tests_pri_-950: 1.13 (0.2%), tests_pri_-900: 0.80 (0.1%),
+	tests_pri_-90: 88 (16.2%), check_bayes: 87 (15.8%), b_tokenize: 10
+	(1.8%), b_tok_get_all: 8 (1.5%), b_comp_prob: 4.1 (0.7%),
+	b_tok_touch_all: 60 (10.9%), b_finish: 1.16 (0.2%), tests_pri_0: 409
+	(74.8%), check_dkim_signature: 0.73 (0.1%), check_dkim_adsp: 3.8
+	(0.7%), poll_dns_idle: 1.04 (0.2%), tests_pri_10: 3.2 (0.6%),
+	tests_pri_500: 13 (2.4%), rewrite_mail: 0.00 (0.0%)
+Subject: Re: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a
+ signal handler, when another thread accepts a process-directed signal
+X-SA-Exim-Connect-IP: 166.70.13.51
+X-SA-Exim-Rcpt-To: peterz@infradead.org, tglx@kernel.org, arnd@arndb.de, matt.fleming@linux.intel.com, tj@kernel.org, oleg@redhat.com, linux-kernel@vger.kernel.org, linux-man@vger.kernel.org, raphael.bauer@atsec.com, alx+linux-man@kernel.org
+X-SA-Exim-Mail-From: ebiederm@xmission.com
+X-SA-Exim-Scanned: No (on out01.mta.xmission.com); SAEximRunCond expanded to false
 
+Alejandro Colomar <alx+linux-man@kernel.org> writes:
 
-LGTM.
+> Hi Raphael,
+>
+>> Date: 2026-12-01 14:05:28+0100
+>> From: Raphael Bauer <raphael.bauer@atsec.com>
+>>
+>> Hi Alejandro,
+>> 
+>> When two threads of a process wait in sigtimedwait() for the same signal and
+>> that signal is sent to the process (here by alarm()), one thread accepts it,
+>> and the other fails with EINTR at that same moment instead of failing with
+>> EAGAIN at its timeout. No signal handler is installed. The EINTR entry in
+>> sigwaitinfo.2 (the page for sigtimedwait(2)) names only a signal handler as
+>> the cause, and I found nothing else in that page or in signal(7) that covers
+>> this case. I read this in man-pages 6.13 as installed; the current page in
+>> man-pages.git has the same wording.
+>> 
+>> I can't tell whether the page or the kernel should change, so I'm copying
+>> LKML.
+>
+> I have CCd a few people that have been involved in implementing
+> sigtimedwait(2) --according to git-blame(1)--.
+>
+>> Could you, or someone on LKML, say which it is?
+>
+> I don't know much about this API, so can't answer.  But unless someone
+> considers this a bug, I guess we should document what happens at the
+> moment (it's good to CC them just in case).
 
-PowerPC folks, please ack the macro change.
+There is an issue with the test program.  It only blocks SIG_ALARM.
 
-Timothy, please review.  Thanks,
+Any other signal can come in and cause the other thread to say -EINTR.
 
-Alex
+So this looks like it could be exactly the documented behavior in the
+manpage.
 
-On Wed,  2 Dec 2026 04:55:58 +0800
-Suyuan Wang <shyckless@gmail.com> wrote:
+I don't see anything obvious that would generate another signal, but
+some more sleuthing needs to be done to rule out another signal before
+we can say anything.
 
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> VFIO_IOMMU_MAP_DMA checks the request with iommu_tce_put_param_check(),
-> which only checks one page against the DMA window:
-> 
->     #define iommu_tce_put_param_check(tbl, ioba, gpa)          \
->             (iommu_tce_check_ioba((tbl)->it_page_shift,        \
->                             (tbl)->it_offset, (tbl)->it_size,  \
->                             (ioba), 1) ||                      \
-> 
-> tce_iommu_ioctl() then maps the whole size:
-> 
->     ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
->     ...
->     ret = tce_iommu_build(container, tbl,
->                     param.iova >> tbl->it_page_shift,
->                     param.vaddr,
->                     param.size >> tbl->it_page_shift,
->                     direction);
-> 
-> tce_iommu_build() and tce_iommu_build_v2() write one TCE per page,
-> entry + i for i up to the page count, and nothing below them checks the
-> index. On PowerNV, iommu_tce_xchg_no_kill() goes through pnv_tce_xchg()
-> to pnv_tce(), which for a single level table ends with
-> 
->     return tmp + idx;
-> 
-> where tmp is it_base. So a mapping that starts inside the window and
-> runs past its end writes TCEs past the end of the table. Each of them
-> holds the host physical address of one of the caller's pages plus
-> permission bits. v2 also stores the caller's userspace addresses past
-> the end of it_userspace, through the same pnv_tce() lookup.
-> 
-> To get there the caller needs an enabled SPAPR TCE container with a
-> group attached and valid memory behind the whole range (preregistered
-> for v2), which is what QEMU sets up for device passthrough.
-> 
-> VFIO_IOMMU_UNMAP_DMA already checks the whole range, as
-> iommu_tce_clear_param_check() takes a page count. Give
-> iommu_tce_put_param_check() an npages argument too, and pass the number
-> of pages being mapped. tce_iommu_ioctl() is its only caller.
-> 
-> This relies on commit 0b271f7d7f5e ("powerpc/iommu: Fix the overflow
-> validation in iommu_tce_check_ioba"), before which
-> iommu_tce_check_ioba() ignored npages, so stable trees need that commit
-> too.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: 5ffd229c0273 ("powerpc/vfio: Implement IOMMU driver for VFIO")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Compile tested only (powerpc64le, powernv_defconfig, W=1), I don't
-> have a PowerNV machine to try passthrough.
-> 
-> Changes in v2:
-> - Extend iommu_tce_put_param_check() with an npages argument instead
->   of adding a second iommu_tce_check_ioba() call (Alex).
-> - Cc powerpc folks, the macro is in arch/powerpc/include/asm/iommu.h.
-> 
-> v1: https://lore.kernel.org/all/20261113-vfio-spapr-v1-1-e3107da71f5c@gmail.com/
-> ---
->  arch/powerpc/include/asm/iommu.h    | 4 ++--
->  drivers/vfio/vfio_iommu_spapr_tce.c | 3 ++-
->  2 files changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/powerpc/include/asm/iommu.h b/arch/powerpc/include/asm/iommu.h
-> index eafdd63cd6c4..33583dfca9e8 100644
-> --- a/arch/powerpc/include/asm/iommu.h
-> +++ b/arch/powerpc/include/asm/iommu.h
-> @@ -306,10 +306,10 @@ extern int iommu_tce_check_gpa(unsigned long page_shift,
->  		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
->  				(tbl)->it_offset, (tbl)->it_size, \
->  				(ioba), (npages)) || (tce_value))
-> -#define iommu_tce_put_param_check(tbl, ioba, gpa)                 \
-> +#define iommu_tce_put_param_check(tbl, ioba, gpa, npages)         \
->  		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
->  				(tbl)->it_offset, (tbl)->it_size, \
-> -				(ioba), 1) ||                     \
-> +				(ioba), (npages)) ||              \
->  		iommu_tce_check_gpa((tbl)->it_page_shift, (gpa)))
->  
->  extern void iommu_flush_tce(struct iommu_table *tbl);
-> diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
-> index 1c0eec228cc6..f92db3c2f02d 100644
-> --- a/drivers/vfio/vfio_iommu_spapr_tce.c
-> +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
-> @@ -948,7 +948,8 @@ static long tce_iommu_ioctl(void *iommu_data,
->  				return -EINVAL;
->  		}
->  
-> -		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
-> +		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr,
-> +				param.size >> tbl->it_page_shift);
->  		if (ret)
->  			return ret;
->  
+If there is no other signal then it is likely a bug in the kernel as all
+of the wakeups I see only wake up a single thread.
 
+I suspect a quick run of the test program under gdb or strace (following
+all of the threads) would show what is going on.
+
+Eric
+
+>> Reproducer: both threads block SIGALRM and wait for it with a timeout of 2.5s;
+>> main calls alarm(1).
+>> 
+>> #define _GNU_SOURCE
+>> #include <errno.h>
+>> #include <pthread.h>
+>> #include <signal.h>
+>> #include <stdio.h>
+>> #include <string.h>
+>> #include <time.h>
+>> #include <unistd.h>
+>> 
+>> static pthread_barrier_t barrier;
+>> 
+>> static void *waiter(void *name)
+>> {
+>>         sigset_t set;
+>>         struct timespec timeout = { 2, 500000000 };     /* 2.5 s */
+>>         int sig;
+>> 
+>>         sigemptyset(&set);
+>>         sigaddset(&set, SIGALRM);
+>>         pthread_barrier_wait(&barrier);
+>>         sig = sigtimedwait(&set, NULL, &timeout);
+>>         printf("%-6s: sigtimedwait() = %d%s%s\n", (char *) name, sig,
+>>                sig == -1 ? ", errno " : "", sig == -1 ?
+>> strerrorname_np(errno) : "");
+>>         return NULL;
+>> }
+>> 
+>> int main(void)
+>> {
+>>         sigset_t set;
+>>         pthread_t thread;
+>> 
+>>         sigemptyset(&set);
+>>         sigaddset(&set, SIGALRM);
+>>         sigprocmask(SIG_BLOCK, &set, NULL);     /* inherited by the thread
+>> */
+>> 
+>>         pthread_barrier_init(&barrier, NULL, 2);
+>>         pthread_create(&thread, NULL, waiter, "thread");
+>>         alarm(1);
+>>         waiter("main");
+>>         pthread_join(thread, NULL);
+>>         return 0;
+>> }
+>> 
+>> Output on SUSE Linux Enterprise Server 16.0 (kernel
+>> 6.12.0-160000.5-default), the same in each of 10 runs; both lines appear
+>> after 1.0 s, and 14 is SIGALRM:
+>> 
+>> main  : sigtimedwait() = 14
+>> thread: sigtimedwait() = -1, errno EINTR
+>
+> Thanks!  Please keep this reproducer in the commit message of the patch,
+> if you send one.  (Indent it so that git(1) doesn't consider the
+> '#include' lines to be comments.)
+>
+>
+> Have a lovely night!
+> Alex
+>
+>> 
+>> Without the alarm(1), both threads fail with EAGAIN after 2.5 s. I have not
+>> tried other kernels.
+>> 
+>> Thanks,
+>> Raphael Bauer
+
+Eric
