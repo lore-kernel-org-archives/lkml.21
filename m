@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360696;
-	b=bpTiYAI0MZu59Ptn/LNH+CaIDxw0Zt7JRCFoibI97KUxqfxLgmV740oc8PPmqkFvQ3dT
-	 hqIKgFrzDGM3Z9rtF3AhPqVD+ovCdIRRmomvkELGFHQfUV7zGQ9KtslkSMTCYcDhINjzV
-	 lKdjGlFN3SgEyX9pI1VYx5FOZhzum3PENFaNccI5dM/+21WSeVqihKvkyVrMisWcsU2sF
-	 iGpYAix3hViLUCEG5VWAiPCxTNEqYgG092BmSkTwSEqac0wFfx+VYq+4b6B0iAnoYzM/N
-	 +OnjK2+2lZ1+Ef/htSaagagH1s1nCfRJ+QG0bmW1m3zPq/JVPc0JzfKUo9cz7tKX1DA==
+	t=1796360697;
+	b=JlohHAuTB27vLl305SUx4wf5QOAXZ7eZk2CFfTW9lGwrwRhVxXrv6ai6qPriVKmqasaY
+	 UDe3YuUUSl8MxzlA3WCH/ApV9qG31oEAhA+FO/Xv64ncnfoNDyQnAoGIEOjg8sb17X+Ae
+	 n6+72LH6IyuL3lQrV8dAoUgr4o3mkByaG48jgKlbP2q/bQrFX4IHWRX9BDy0aIdph0j42
+	 YWADhuFovWhx+qHCkyTsWNY7Cx02wSjqmzvOlfwrKxbzZa8UWq1teHSkzZNlfUxfSl1XI
+	 0huZiciiau5GPgrBdc3qJlBQwp/51AZg0ZvQ8AvKC9mqnC8tinwRDxmb9dfY/Z3ltgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360697;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=frQ4YRD6CJvjvSCxrqII34ae7a2dfbpZcIZzXTU6cLA=;
-	b=CQ1K52/LEQd7HkgHT9f654BWA3gS+yeVB0FwTlFkyshkHnFPVti/zCwc2qjZ/8Ot+bey
-	 N56mONiGdSXwyzrsNr7GSSLY3jwZsMbkIY96rPC2uGs1PXyZc0neBNl0idRyJCfLC6fGh
-	 l2zNRTQxIvdG7BolSgPzZeUbDa5cLvMNEqAz/uug2L4wR1LkkJetMJxsaXRZ4nrFpTWrj
-	 27wPthkBWXCyejjukE1qtPrmtMiD1XOc5txzCIXoQF+UAmjgGT1xz/3FEJ2k2DP8kQYSO
-	 QF7aCgj7MW/ve2buu03dlD7J26DJkR+/FUcUDtIhEGVFrlskqLU0QQBUuEbZrMoJlcg==
+	bh=5WjiVL3tK6JUI//qUyoqb++GS/UIuQ/Jfj8AFlVaV8s=;
+	b=OYDyTJvbOHFifXHzhgJAgjFjzg+QgIcQruzLB/TCACQybsKozKNzQag4yS9HIXRIc0S0
+	 IQ02WLZ5JIo222NTNsdbPR5Wk/1p/NPWNyTmkesaHNqzHUxnVvA20TZRtUPDoytjR2tOK
+	 eEdhJg+HeEX8hs8lOpAC2x5KrZRcMsGQTsj2j6EwALhIWyzTqv4hIr2ld6EPef+ChCoXD
+	 txpGaXQruforQox8/93oTjABXxHDGdBJ83DUHv19UdZIyPNb+1zbE/jtRuBmAiVLxvWGX
+	 VIl/mJdLRo8cTE35DO7ENdpaVZQAZvmbTeyfacx7yNgECTX1Nzd+5Ew7dMm4vQcchBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MKzV1GX8;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=pvkpaNfA;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2678B606A689
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2678B606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58C4B606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C4B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=MKzV1GX8
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=pvkpaNfA
 Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7D8B720B716C;
-	Thu,  3 Dec 2026 21:04:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7D8B720B716C
+	by linux.microsoft.com (Postfix) with ESMTPSA id D3AFF20B716E;
+	Thu,  3 Dec 2026 21:04:56 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D3AFF20B716E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796360695;
-	bh=frQ4YRD6CJvjvSCxrqII34ae7a2dfbpZcIZzXTU6cLA=;
+	s=default; t=1796360696;
+	bh=5WjiVL3tK6JUI//qUyoqb++GS/UIuQ/Jfj8AFlVaV8s=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=MKzV1GX8VJ2LCyzoqLI82OlVIYji9swhrEJpOV/KkUZwVvEb14wVZwJi6eRPhQ0Mc
-	 kUnWYvr1xB1JVhc83ZD88/xFX528SnezdANrHKAROFUxeif2+FMo5y3Z+8xIRMVSTW
-	 JK1MuFAQ2+uFJOP+yzOGPH9HW9CeRs5iQn39yKMo=
+	b=pvkpaNfAFmmfNRVaWje17pk5X+auh06GparXn6uWmDOzYwReyHSPhqllvPrvfaTf2
+	 USwlH6lVkC6lj5f0rFoyamuk525F4DvxIcZCdki2UkuhwAEe6ypHvf1EqO1uKCaGOG
+	 0B5buTaNvQJsXzvwj6mAEnsHg+3HCGogg8rcGjvo=
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 To: ptsm@linux.microsoft.com,
 	jassisinghbrar@gmail.com,
@@ -55,9 +55,9 @@ To: ptsm@linux.microsoft.com,
 	jay.buddhabhatti@amd.com,
 	gregkh@linuxfoundation.org,
 	radheys@amd.com
-Subject: [PATCH v3 3/5] mailbox: zynqmp-ipi: Remove redundant percpu IRQ disable
-Date: Thu,  3 Dec 2026 21:04:51 -0800
-Message-ID: <20261204050453.18005-4-ptsm@linux.microsoft.com>
+Subject: [PATCH v3 5/5] soc: xilinx: Remove redundant percpu IRQ disable
+Date: Thu,  3 Dec 2026 21:04:53 -0800
+Message-ID: <20261204050453.18005-6-ptsm@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261204050453.18005-1-ptsm@linux.microsoft.com>
 References: <20261204050453.18005-1-ptsm@linux.microsoft.com>
@@ -74,45 +74,40 @@ Content-Transfer-Encoding: 8bit
 
 Removing the registered CPU hotplug state already invokes the teardown
 callback on every online CPU disabling the SGI percpu interrupt. The
-additional on_each_cpu() is redundant, and on hotplug registration
-failure it disables an interrupt that was never enabled.
+additional on_each_cpu() is redundant.
 
 Remove xlnx_disable_percpu_irq() and its on_each_cpu() call.
 
 Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 ---
- drivers/mailbox/zynqmp-ipi-mailbox.c | 11 -----------
- 1 file changed, 11 deletions(-)
+ drivers/soc/xilinx/xlnx_event_manager.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
-index b978f4e9f830..ccc1d2233cbe 100644
---- a/drivers/mailbox/zynqmp-ipi-mailbox.c
-+++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
-@@ -799,15 +799,6 @@ static int xlnx_mbox_cpuhp_down(unsigned int cpu)
+diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+index e09a315b65a6..42ec6149d870 100644
+--- a/drivers/soc/xilinx/xlnx_event_manager.c
++++ b/drivers/soc/xilinx/xlnx_event_manager.c
+@@ -565,11 +565,6 @@ static int xlnx_event_cpuhp_down(unsigned int cpu)
  	return 0;
  }
  
 -static void xlnx_disable_percpu_irq(void *data)
 -{
--	struct zynqmp_ipi_pdata *pdata;
--
--	pdata = *this_cpu_ptr(&per_cpu_pdata);
--
--	disable_percpu_irq(pdata->virq_sgi);
+-	disable_percpu_irq(virq_sgi);
 -}
 -
- static int xlnx_mbox_init_sgi(struct platform_device *pdev,
- 			      int sgi_num,
- 			      struct zynqmp_ipi_pdata *pdata)
-@@ -882,8 +873,6 @@ static void xlnx_mbox_cleanup_sgi(struct zynqmp_ipi_pdata *pdata)
- 		cpuhp_remove_state(pdata->hp_state);
+ static int xlnx_event_init_sgi(struct platform_device *pdev)
+ {
+ 	int ret = 0;
+@@ -626,8 +621,6 @@ static int xlnx_event_init_sgi(struct platform_device *pdev)
  
- 	if (pdata->virq_sgi) {
--		on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
+ static void xlnx_event_cleanup_sgi(struct platform_device *pdev)
+ {
+-	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
 -
- 		irq_clear_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
- 		free_percpu_irq(pdata->virq_sgi, &per_cpu_pdata);
- 		irq_dispose_mapping(pdata->virq_sgi);
+ 	irq_clear_status_flags(virq_sgi, IRQ_PER_CPU);
+ 	free_percpu_irq(virq_sgi, &dummy_cpu_number);
+ 	irq_dispose_mapping(virq_sgi);
 -- 
 2.49.0
 
