@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401726;
-	b=j/hMvW0U5r+rvQqa//ed/dAgDzS8jLqzwMd7A/eOPCcrjXtOSMrhoJ0vNnUC2YTYK/A7
-	 3fcYPd1ES38MjhjRiZ4wTSA9Z4A/nAYa4yRhXUXBVBG0++G8wQmNHzJkXlFqQ+xUGOer1
-	 ImEmbe2cJ6olIkY0X2vrey5TuSPquyvWCa/OJQDWfaTczcSN9KPdU89J4Tpsj5kOuADei
-	 VJmjxPF03WjJjeIU1N7v5waDAB+NgWk/JToqWeX1hmf4Btmycw10q98k/HhxiHicTSiMj
-	 pVRmFcMF61bP+t5tf3jo13CuS26lQBwPieZ/TNxq7eyUURy2GGlyt8v+yPuDxDWgE6g==
+	t=1796401728;
+	b=CPzGwno5MnvHbXeWS68OzY4q9AyiSxDTy+91EVx7jikeTJ5Bta/mqmPgXX3PVDYw6xBx
+	 wMYjxdW8F0AiTlVMBt1WO4SzS5JxJRmUjfx2dHVoVJbbndROHoZg7ILu03W1jHTQuRXaZ
+	 xIWkGjI3Bv6FJSgRLVY3jveyV95SENL8raJjNcGF6X4rJ++N43iICCp1nNC6MSO/dF1jU
+	 l4CGsuFlTe33QKv3v4U6LNb4JY4cD6lAN69UvtxUXLIR/Vh1DhnL+mGzZtYHVAZG+jOor
+	 H8r3fgLFY62Zt3GroqaPQhXWVKom4pODWLxXQfLwZtvQjEZ37u6Ey++a1MPTTHjHIxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7yZzFO1suMwCRZSDcBGn2tA2uLoRRvDWMvd3TZ3UwxA=;
-	b=voY4e8LjUhyDYtx0GuLkZxuSoa9GP4LyJFUfdDrisN3d6HkjDAgR/2Q1YUE01qTSbXrn
-	 clgVblZThSMwMf9SIKgieKq1ELReZUrTa9+0DRwdZO21oFnnZ3rrxWKGoWQxFFmlprGV0
-	 Vsa9QBhwZ62dtbFdQhtumZDeEq1M5M0Zz+7zf1R7dqwdzUAsjUK0NxyygTNs00d6cab7K
-	 bWkKaCunYBN60In1bn0/KRX5vc2vKHBAcV8TY65m9ady4lGTtfb6vK+NHYsT5CXWFSB6Q
-	 dBTHTZBq5UnzlvqCXb/mKfgftbMPdhNfUlplQSffps2TuRTk25HlpC8LvZ3lUIL4ubw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=onfyINBL+FoFVCJuPyqOYgi7pCTnoRLa6y7S4Y/hEaE=;
+	b=MwRh3YLzgulxMmWL/KoiORUCWCMBpcKpEukR6qYpL8v3xX1YqB55sjrrdQC1y5Y+aDHe
+	 OkQlt6gihFPUj+P5jSahgPdnG3k5vi0JaGeGpy8eoHxMEgJUHkGCCKBq7vT61zBE52bBF
+	 3/BNzcFi0550LecLzgZMkhVMuKgLo/VWTHeTK6/V65ch8W9BdKCsdlEbKmoxQn35K+kl9
+	 hrP7GN2q4HSJ3VzP/vgoyM5Y7xueFPGHx9GU67q2XkMFQcy1zFy4eFqCUFwLZXlA1OGXz
+	 SyZQFaNlEiBDfe32Jq/GBTTDMYLu6At9pT6+YXStCboobpzHixH4X5fLMDzqV+RRCuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wndws/IA";
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=JhgDve+T;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB999606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB999606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE2A606A338
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE2A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wndws/IA
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-18818daa3e7so1334534c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:28:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=JhgDve+T
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-4b94bb43008so150978b6e.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:28:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401724; x=1797006524; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7yZzFO1suMwCRZSDcBGn2tA2uLoRRvDWMvd3TZ3UwxA=;
-        b=Wndws/IANPrk0FZ4iHBdUmQRk6IagQTO94bAbAzJLvwG8zGZD91VIKP7nvaJnBZUEZ
-         CiUx9BR5XH7PpLYlrnwcdL3LLVRko2ztZHKREI2ZBPLRVnGlyS7pj1Rw0t05MHAYUgq2
-         wN4c1IyXrS1GbDdTyGHVoFrjYPjvE6CNRTDduSgfEk9/92jYflXWwQMNWu8nTccdfebm
-         q/Vu3OzHkff4aRd1fayXt+x28BEuaAtwy3qYcvQicUTbNFP58vC1cwN4JNK/CW+1XzRj
-         oLBnUmpv7WOAtKdlFzJKx0r76il4gBkhXsVWwPCmcH4BwLM/rR8RW5mR2uai5SpMH1BL
-         guZg==
+        d=riscstar.com; s=google; t=1796401726; x=1797006526; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=onfyINBL+FoFVCJuPyqOYgi7pCTnoRLa6y7S4Y/hEaE=;
+        b=JhgDve+T09ZtXbiNsJ1gUe3fovf19CaXrOmElka46fxFpQnqNClX8hPsy5zQ+LeqFh
+         GoqCgF3xvA6EK1PMZiPotsDJRXOlutT2AhlYrzejlrKhGjGEduGP6k34Jvbk2jB4rdGC
+         mqX9sfMwI+fHFvaNtfNQ7+QScIMPR5mNFYHQ/GjsN5Qr1tqaLcyYpf57Q20yO/tb7SzQ
+         /54tqn3Lp3YCg82pOSBgQnYdGDTD1U1ujCRsUkM3EPfAaHRsXVJ+s7uDNwbkR8DZDp8z
+         M/nGcUFqYx6GVDW41gLr8lbWvMLJtItv1Peu/n9WAmv9MMnkVx6RlFQZ4N9uwH+lAPA3
+         ERPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401724; x=1797006524;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7yZzFO1suMwCRZSDcBGn2tA2uLoRRvDWMvd3TZ3UwxA=;
-        b=D24NgxQDvT1gKMO2oJt8SQ4C0qzEuKka8tAA2rx0X0CIk+9NQK7bIjQ/6YrnMwzFij
-         qg/8jprzRiMOh7+I6uf93SfJ5q3WF3hNa/owYgDRViVWc1EDd/rnehhu9mPIBBNY5IdX
-         a4Uin+zAs5YN9kbB32VwhNLRU2qpuPzqQKU/RC8/ldFj1fgRZRK2eNpPQWSxaYR6f7wH
-         f93eL94sOoid1Ox4NW/uypyOrewtXgnywSkYd23HuHDTd/ijB/swdWZ7DtXKL0mXsfol
-         A86y+5jM4LTCa3GXqGZW3EZBKEg0SO9dTmK1fgFhj+Gw9kta3OANK+DowK36Yv+Qlxvf
-         v+yw==
-X-Forwarded-Encrypted: i=1; AL+hErETx5hRPqZpaQEj14m1FHAn86KicwHqDxYIYzE15hORS9weAsAx6WuAbg5qlneIEin4qAiKP1yVHOga4PM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGcG+DhhcJUW7NzHb3sI4OAoXCdQs1putmxeQFSDfLRpNIP9hQ
-	e1C9pktiDzGHK2nulNqcFMv4mG1tGayvR71PJFXpqmhIUJfzyoptsAti
-X-Gm-Gg: AZFdTZdLf28JJDSA7IkTaX9BNbdtnsTq06qkoSLQg0XqqFJjTGDJtYksnHywYIy8BIT
-	u0DNFz6L8hsxxAEpkjAax+C+uf95WPRX9bg1C3e9IHTOiJh5JDapCvNAcvRDtzsRgy7W+gReeja
-	kODIdM735jCmXMktfl8t+gfNk2JAQCglWHi8uBf7F04i3FYKDK/sL/gxEVyccmQ5WUow2ytxjDr
-	9OaC17iG/pMqfOc6Y6liiN0YGb0+suRjpPjXnqbNUh9WrG7p2nhDVi6tVRlANnPIKj+PO45k3Ta
-	EhycA+nXYcrAPn6z5fDQ7kUcah412M5ZsSKEGCBbphWgXo56Ic43d/zLGwTITnWWEJMJXxqecyR
-	IQ3YubMuo29zeVPtBgrlT+JoxAadcjiyTZE8EcYsiP+GwhpkAb8t3FhBcJo7Cwod3Oga955hCV3
-	EgEmyxcWj5VCSHm+npBD/OBQKbiRDjukIT7d5yMFcL3KZ/TQRrdj6tsazY1szwQpdjAvhZwrIDo
-	zlrYzUyHzHNY1UhSi3ZvfBVe0NxDzTGpKZ/B9LNf6VY+3RIPwttQ3H1x+khXqAWjG8kSHuIQ2bN
-	4dihgHN18J8DbvID1CdbMEJs5mv4A3ioWpXLGKpFHgNm5YfOZT0I3fsRp7qvuQtBj26HP+TpA8K
-	yXqLUsfo0SZ3z1eCDxFirfmeBjU/LBAV1I9jkV33XmLwH3fsaYXBMfxBfT9iuDVf2azg+0HSnxc
-	4wwJcfK8hrBHxHLZiKGXQxQjQIJWCOnR3U/DRkef+8wg==
-X-Received: by 2002:a05:693c:65d2:b0:386:a416:6c91 with SMTP id 5a478bee46e88-38742db4726mr5344430eec.20.1796401723789;
-        Fri, 04 Dec 2026 08:28:43 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9815193eec.8.2026.12.04.08.28.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:28:43 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Yasin Lee <yasin.lee.x@gmail.com>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v3 5/6] iio: proximity: hx9023s: reject out-of-range debounce values
-Date: Fri,  4 Dec 2026 21:58:02 +0530
-Message-ID: <20261204162808.923774-6-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204162808.923774-1-kapoorarnav43@gmail.com>
-References: <20261204162808.923774-1-kapoorarnav43@gmail.com>
+        d=1e100.net; s=20260707; t=1796401726; x=1797006526;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=onfyINBL+FoFVCJuPyqOYgi7pCTnoRLa6y7S4Y/hEaE=;
+        b=jm5BFHD1z28DjN780+u7L/V+9S/Y5xZgoumbUC9zCB2gkAhKBnGWopqvqc6FL3ba5l
+         8yfolvB1ePI4jhzl861a84LVyd10fy4Um6lmlliDhXHyAznmSekTVCDw9rW6uvUgW3R8
+         ycGYajgVaZ+IOx+ylsyHZl9o7Q42rYxFSVD3O9LMsF5bVCEHWVi3tMM3kynOcEKb39VJ
+         jL4RbHL1c3N/b/oN/Kbl9ZRQn0jvFyg1Kb78Epjd+TXU+I5ACePhiTKJ67jC8+ZYkbB4
+         wxYaK/RqeCl+vUtUOW+zelmAd654FgVhx0sXHUZvC5YLK8elpnJebFzoxgq/ZRZiVdJ+
+         Dkeg==
+X-Forwarded-Encrypted: i=1; AL+hErHxRzh9yOqLYsOpVT3HvuV757LDWDhtDCxHy03sanYD7OBHeSyzsJtU7cIfcOMcrUeyugOi2lmqrEcOJJE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ubxotVEKYhTpW9bLjzYXTYhEqLofnRWMa2KjZvwMKwBWg0nla
+	MFaSWiR7Gzl5dYx4OX/VApGffd4xz/WXd8pz4Zgz+Jj38yB3Sq+7/1OLN14V0SDisdpTcm9C+XY
+	VyOIdolBe0tGy
+X-Gm-Gg: AZFdTZc3YXpmxde1kxPIgRlt6BAtPg26jXgBZvAzHnYR8377GfRPdTeWXSWdqSgWFzK
+	RKWaFAfHOPGgi3ki05lA4Jh6g3t3OFS5y/3BiLdwOc+km8JV+t5tW4QiFmXHc6CdUBBIJar+rJ+
+	t2b4ymBvxJ/6KOjwFU6PCAuBtZYB49SoVi0gAuHebuwbmkUHUrDNPtKprMVnNn/97J1AXj4twUa
+	OJ8CPifGoG3LPqV66Zhzr4t+cvQRjmwNqFNCtQ853Okg7AKxqh6x4lDInSf3q+Lvc4SKzKeHViW
+	QRrJ6dSn03yjnp1JHCoIwR41LP71JulHxwvdE5JprBZKSo9Rk2JGwbwS6FmhwTp6alnsDsMeg3d
+	b8n4MAM/V4wzxNNJMf2WXI9Y82Aecgm0oLuWaJBv6Jc/NzbJvarzYXzVpw2tLCDPVQ7qDNyioDG
+	1sBTzXbUyGZWUpKCWSyGrwmjWFc1Q+qSxiYG2/opacpUx4XwlTJR2bwGU7kADTcH1l/PXrLQic8
+	oFVO6F6sS4t49e/AvMIGgWIlKvYVQahft76s2Xi3WIRyRZwJri1JcbEraVDIqs/v5ismWbVqb9/
+	aWER67fjvhScgRU+EU11oPgFe7WFEvk=
+X-Received: by 2002:a05:6808:5396:b0:4e5:2f2e:45b4 with SMTP id 5614622812f47-57f20740688mr2514489b6e.21.1796401726082;
+        Fri, 04 Dec 2026 08:28:46 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3bea3f11csm1799336fac.4.2026.12.04.08.28.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 08:28:45 -0800 (PST)
+Message-ID: <55bd0749-28ac-4dc8-8cd1-ccdc954001a7@riscstar.com>
+Date: Fri, 4 Dec 2026 10:28:44 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,54 +93,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/4] dt-bindings: toshiba: introduce
+ toshiba,tc9564-clock.yaml
+To: Rob Herring <robh@kernel.org>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de,
+ andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+ arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
+ marex@nabladev.com, changhuang.liang@starfivetech.com,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-2-elder@riscstar.com>
+ <20261204131625.GA2353294-robh@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <20261204131625.GA2353294-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The near and far debounce counts are 4-bit fields.
-hx9023s_write_far_debounce() and hx9023s_write_near_debounce() pass the
-value through FIELD_GET(), which only masks it here because the field
-starts at bit 0, so an out-of-range value is silently written as a
-different one: 16 becomes 0 (no debounce) and -1 becomes 15.
+On 12/4/26 7:16 AM, Rob Herring wrote:
+> On Tue, Dec 01, 2026 at 10:08:06AM -0600, Alex Elder wrote:
+>> Define the binding for the clock and reset controller present in the
+>> Toshiba TC9564 SoC.
+>>
+>> Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>> Signed-off-by: Alex Elder <elder@riscstar.com>
+>> ---
+>> v4: - Reset IDs are now defined in a separate header file
+>>      - Clock and reset ID symbols now have a "TC9564_" prefix.
+>>      - A missing space in a guard #endif has been added
+>>
+>>   .../bindings/clock/toshiba,tc9564-clock.yaml  | 74 +++++++++++++++++++
+>>   MAINTAINERS                                   | 15 ++++
+>>   include/dt-bindings/clock/toshiba,tc9564.h    | 26 +++++++
+>>   include/dt-bindings/reset/toshiba,tc9564.h    | 24 ++++++
+>>   4 files changed, 139 insertions(+)
+>>   create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>>   create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+>>   create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
+>>
+>> diff --git a/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> new file mode 100644
+>> index 0000000000000..0f55d18c61193
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+>> @@ -0,0 +1,74 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/clock/toshiba,tc9564-clock.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Toshiba TC9564 Clock and Reset Controllers
+>> +
+>> +maintainers:
+>> +  - Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>> +  - Alex Elder <elder@kernel.org>
+>> +  - Daniel Thompson <danielt@kernel.org>
+>> +
+>> +description:
+> 
+> Paragraphs need '>' modifier to be preserved.
 
-Return -EINVAL for values outside 0..15, and use FIELD_PREP(), which is
-the right helper for building a register value.
+I will add that.
 
-Fixes: 60df548277b7 ("iio: proximity: Add driver support for TYHX's HX9023S capacitive proximity sensor")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
----
- drivers/iio/proximity/hx9023s.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
-index b534d3c9f10b..e10463359522 100644
---- a/drivers/iio/proximity/hx9023s.c
-+++ b/drivers/iio/proximity/hx9023s.c
-@@ -360,18 +360,24 @@ static int hx9023s_ch_cfg(struct hx9023s_data *data)
- 
- static int hx9023s_write_far_debounce(struct hx9023s_data *data, int val)
- {
-+	if (val < 0 || val > FIELD_MAX(HX9023S_PROX_DEBOUNCE_MASK))
-+		return -EINVAL;
-+
- 	guard(mutex)(&data->mutex);
- 	return regmap_update_bits(data->regmap, HX9023S_PROX_INT_LOW_CFG,
- 				HX9023S_PROX_DEBOUNCE_MASK,
--				FIELD_GET(HX9023S_PROX_DEBOUNCE_MASK, val));
-+				FIELD_PREP(HX9023S_PROX_DEBOUNCE_MASK, val));
- }
- 
- static int hx9023s_write_near_debounce(struct hx9023s_data *data, int val)
- {
-+	if (val < 0 || val > FIELD_MAX(HX9023S_PROX_DEBOUNCE_MASK))
-+		return -EINVAL;
-+
- 	guard(mutex)(&data->mutex);
- 	return regmap_update_bits(data->regmap, HX9023S_PROX_INT_HIGH_CFG,
- 				HX9023S_PROX_DEBOUNCE_MASK,
--				FIELD_GET(HX9023S_PROX_DEBOUNCE_MASK, val));
-+				FIELD_PREP(HX9023S_PROX_DEBOUNCE_MASK, val));
- }
- 
- static int hx9023s_read_far_debounce(struct hx9023s_data *data, int *val)
--- 
-2.53.0
+Thank you very much.
 
+					-Alex
