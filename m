@@ -1,115 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411537;
-	b=I76A4LRerJKe4sWuJaBtlWOk43vCOHN1Dvkl7HBtHORrM1NeiWjaLaedXNz4u7Y2Y06G
-	 6MUfDQPbwleEU8BylxVBOFB5R3PKzPFq6PieLF4SN3GtTro9STZo8fmlNH0oih2s/8FbK
-	 /Z5kFYuIq1REqB4nZvzi95T22W+QRm+srRfACoXGUmwmxlWeFyXU8pV8lf9CA3hZz0ziw
-	 ziJ2sn69OBpHBQgwxQxsDIUdi/prS1PzveefurMtte1ABvX2meobBGRHIwjrrw3Ix0voh
-	 y8IhXAA/qfkJlXS2KY0B6aQ5lxXUsvT8l6vpbPxc8JdupleiDjW296b6RceOgKnWmKw==
+	t=1796411579;
+	b=45Wwd3UEXfP2nbvN9q95Af4D6j97cnodK03vHM2Ew4kKJ2ZvTIqTBbvXYkBDHkl+8izJ
+	 4dU0GX39BER1NTQCh31IeQHjOsf5UWv1codIwF3X0838NOmBANuGEv9+UFk5GnHKt7kTE
+	 6WlVPqJJUpNPu5hklSEdb2qq7d9Mb3gfc6i3+YMaaKrDD2G53tMHbT0PKl1VVDXJSuOVg
+	 zAjSB0XQ0dA3xJty38EHPXO9AnR4fGSeq31/QZQlkjVxKKhpM498j/YuITM6wUVlOiSHO
+	 CttSHx8yM0LbWys/ZypuohoZA3N1LWEGHwTHeTJh7sXgEv5nDkKeCPeyuvmQ9nC4WsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411537;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sl+GjOr74mNDrB1zHGhYC2gijJOeXUtE8WyvE091uQA=;
-	b=JoTB+UjYZ7sL0B2ahIMqZqtwCjJ6wk57qNEr24/MMVnScTJDfRThq72fvOKTW1HP78ZP
-	 uyKycV5YIqLmjwAMOBP3SbHlYlP0tmw863N5Kcaz3t0LWbeVm60zn+M5Ty9Oh9Iegw4T+
-	 NcXqKjRcpbIujetfB3URPZVlLDFDVHn9RwFUhBWDAZyii2iJRxjGyhWhhJgNCS8Sav5vW
-	 hS0LBNip5x0wZEDqGKHuaEAsC301nLku07eT08JkUmAkMAgS8CkojqQsBpseeYsZumCMb
-	 gc9+BcqREWmKB+/cBp5jTBfFcMZOpGfpVZh7R9SUmoK9e4iz2A6oN4yJdn9OETrFC6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411579;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9q6TbgKsXL5muV/+EWhaTJ9G/HL0Ss61WNzBa5LKUgs=;
+	b=OknoTKwHA+gAfXQva5Fl8BKTzuiAG8b5uRb3vrTpi0oYH1rlnPqeYLHzZ9WOaDw/A06w
+	 WVstystMIyn/+Gpfmz5w95NxaEeMRSThVvc/VCj3v62Q4fix6zxPq1jl/ZBKWJNjj9VOV
+	 JupWjkHGISQf79NsEoN+AYgqWc+02E+ymdGOGXkItKTndVX4WtYJGvRcQiqoc7dVzJyah
+	 2HCH+RS+AInv8OzOZzAPIdZWdzpJTHK8FQ3MY4EkNbjVxhP6IkLMk/fDzlCHqHQKZ/maT
+	 ZqYTSPFF48SVTGt0F+9PBZEe7S4A/XH+W+w5BiASjv8ogZ4BDHkuhP7enUk3/m3ZH/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MTgy6OI1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jwcUysZs;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDoCJI00;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95849606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95849606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA1C606A322;
+	Fri,  4 Dec 2026 19:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=MTgy6OI1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jwcUysZs
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 8AD37140016A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:12:15 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Fri, 04 Dec 2026 14:12:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796411535;
-	 x=1796497935; bh=sl+GjOr74mNDrB1zHGhYC2gijJOeXUtE8WyvE091uQA=; b=
-	MTgy6OI17x6ttcJkVPGSw7AinO7b8yAT9IPWujfc7j41Pd9pqZZuRItlQNeINfVV
-	zH+hW64NCnZ/pgh6cH+sz7yYNGYHvdhQpp/w9rxCe/trnu8KkscVc+c2517tQftD
-	whUR4ECBUdRRa902t98MXPirNXQYkSatb16XIFpO7//GX0xwS/N47RgfWZNQVytr
-	tRp8ZJDXZtpbVop77Y9RnsNHcFLD6JuG9GvkjVK37a4qaF8Sr454GdEptYDFD6mt
-	akGUOZsPnEJpMj7jJQhzUDG/hQC+c1pKF1v5f8L+zcSTIq0vhratuXo25FLe23EI
-	+hWj9RS7tMkNQ2HDWie12Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796411535; x=
-	1796497935; bh=sl+GjOr74mNDrB1zHGhYC2gijJOeXUtE8WyvE091uQA=; b=j
-	wcUysZslYSGp6yx6HvRHYC+xpb+XgIIY5oWBScqG3wZ8RCETkrv8z6L+kekCif7M
-	LsaCxCxU27zkUrZ3KtHYAVF2gRCyutgG97a8yMmTBt2dbw5UtvlP43R1+v30ssIY
-	hVPBnkY9yuoZ0f6s4Ry76fMCkNaYsIhFCeRvil2R5TvSuNc4olSErnYg9svsaFey
-	uXzprW3Ea8N1PMgJnl/SSz5sYO17xLVycJKwJKtbmRoNySVZjvGjoauVpy08VE2d
-	woZBIwxr+MPfl/lqH1XPBpTQFgIueTdBZQm+3515LiTobgpXaACmGhE2aLCIdInv
-	Tj6nBIvz3xC5fvsqOFNrw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796411535; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:jUbOHdl6dk1PbXmNbECf8XzA55NRgPFRS15jWgqVLRi3kme
-	I8G+IC4VlziXs7nauXL/wT9/Ex3jJuubHUtjr6ACp39qTNcd7pzUWXbr2TIDzdfR
-	fpeaqrvhDhqCL5RirXEg1x3SOe5PCJsR7b92N+V1J5GMHiTzK7bmH0WZ/oNuVvbg
-	56PXj0IJqoNixMJDbNgNuyCEWOixy6GMI98JGB3IofN2M7JmS9Ab1cpY+V2fHRCY
-	Eut/NNzffZb11uM7Yt9D98cLLND8XZn1nyM6gpa/ZWPbPdHD1WNcYBMk4aTybzIY
-	dlQ7rWzNm1++r3jasU6yOTHFrJGA3BEHJH2oiJg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:oE0H+6HwCIVnwmEyHYJ83/4UVuiYAdHslZp1xOXh/co=:+wtpen+Y99pbFENJ/90sqmnF1gE9yd3rqRvoy5p4h7Q=;
-X-ME-Sender: <xms:jhATaygpj_XaU6QAIm-rJQcvcath0-BDbrOLVaMGYvNG32EYO4P6bQ>
-    <xme:jhATaxZgQSH0QCjVKz17nedQhS8u9-rHfi1D9npVKy7rY_hF_CIyb58ds89bBKvMN
-    Z6sajoFDwb-ZkvGmp82QFWeegz6VBsfWiVwa4W6WA-w6ke9UujR>
-X-ME-Received: <xmr:jhATa2Fm3Qgo8vNjnFR4yXhvWMtLyWzYg2qY3QfAtOL7ZJhv-zjrUTSj3mIQoYrnmq7w-m4q6v8PJ_VOpFOd_za2uQBIMQaQ>
-X-ME-Proxy-Cause: dmFkZTESNwm0ZvHvh5DJ965bJXdkxLTc670il18QyNSDFUuixKuOfql9oh3HCcBoIlyGaQ
-    7A/s6msHeF57qfI3FRq+uUm0vilUjoFEzsrWxB2V1h97NIkZTJB3wlrrcbjjq4YZlhUIPq
-    qXc2flzwjfBz/rPHW81PqzTH6P8UzI0Vx1X2lA+lfk0pC9pvjuehiTIkt2mVAX3EnUtrcL
-    A1L8yKscPfqv4/aOHzWc8f0xoNYmWA4mE0iow+UnaQMXhIqlz2F+ic2sZAB5CUtZnkmnfI
-    36tVSL8HR6maxIvrNcQrVcqkHy2UyLpwQ71fhCH/rsQ+CbZNCsQt2JrJjutsz9S1In5ioU
-    YfYwb+Nr/HpEAvCH2ASjqBLohILKeNcRMSlcTUPv1ptPtXefx8TlRXotkLjD1/772PMK5l
-    uTtIThLkAQKjAqmSHgEKcJpkTy+MaNNIn9InjqLW2i73CB6ovyEUhTeDVwFJn1SJ7MYnxS
-    MR83HtDO4wzT6r+rOQ2SENYI90i4nN2fV1DO7hBDytq8Sehh8XkgCqfmbTw0J3EdjsyU+/
-    j4R3Y590vm9oaW5Tkt4ALifgcIoaSktv3PPE6/HpKfKiuzHu23phYyOHZZDJpJbgGlNE9x
-    UShTRWLsdZxgwnMKr2eOSdoYn44ubQY6XFGQrU2HyzxMhXu/mmEnhyjv2ngw
-X-ME-Proxy: <xmx:jhATa-ZTB_B78J0Z2aSMJSvbBPwj6YXwxeB1dPZMvt_K4IbWPP27uw>
-    <xmx:jhATa31-UZ7CBVvKnVjrI9px1E1XsgbwznmL7WRXzfRGt0rHOy9FZQ>
-    <xmx:jhATa2fdoWtNGN23bi4DzwPhLTeGqRV0LTvowNvfHxJPCpMeDWh3iw>
-    <xmx:jhATa5DcgyyPBVnVPcBeegOGmBW2hKlh205JN-yT5elJxpPSAqeNiw>
-    <xmx:jxATa_cRu9FSHjEGv4Ww594cihE0h8WxRZY9JKv-L528NcIE_i12IR_R>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 14:12:12 -0500 (EST)
-Message-ID: <96711338-452f-4d8e-abdd-58af8fa47558@pobox.com>
-Date: Fri, 4 Dec 2026 11:12:11 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDoCJI00
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CFC1F0093B;
+	Fri,  4 Dec 2026 19:12:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796411579;
+	bh=9q6TbgKsXL5muV/+EWhaTJ9G/HL0Ss61WNzBa5LKUgs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YDoCJI00zKt+A2ltID0sEzOuEI9Z43mfZmOtXNRqGAwfRJahXFL6kPwIxsRp843BV
+	 qqjGOhUvO8V4cj/sTdoCzsod4D//XHQmQlUodbaExQo5+zfVWSmj+5RR0cNNNZ/Xw2
+	 n1UP6wQ8RKIIaJnHzjVRbChCK/SN1EvwNJfI/QKV1OLzqYGA62xmXY1/fEs4mHqFjJ
+	 s+XejpKYMbHOAlkblNd4KoLfm35itLz7tGV5ZucUZTd3eawXDpRuLmmPgUePARBQJ6
+	 Yg6AgbfdgHhsmFvwJcgK+hyWefYxR5nvoqW16RfoLUl07gx5FBfNmZPtastm7iaOtq
+	 034F5GfrLP2tw==
+Date: Fri, 4 Dec 2026 13:12:56 -0600
+From: Bjorn Andersson <andersson@kernel.org>
+To: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	mukesh.savaliya@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2: Add SPI3 QUP core
+ bandwidth OPP
+Message-ID: <axMQPgprfD2-xKIT@zenbook>
+References: <20261025-qcs6490-spi3-opp-table-v1-1-d0e0be6ed1b7@oss.qualcomm.com>
+ <2e928aaf-0659-4bc2-b6f7-e2a0a5e8d3f1@oss.qualcomm.com>
+ <b1097812-c7e8-4c02-9fbe-f95890425917@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,46 +62,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/555] 6.12.121-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261204100603.988357525@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b1097812-c7e8-4c02-9fbe-f95890425917@oss.qualcomm.com>
 
-On 12/4/26 2:00 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.121 release.
-> There are 555 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Tue, Oct 27, 2026 at 06:18:50PM +0530, Viken Dadhaniya wrote:
 > 
-> Responses should be made by Sun, 06 Dec 2026 10:04:57 +0000.
-> Anything received after that time might be too late.
 > 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.121-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
+> On 10/26/2026 6:19 PM, Konrad Dybcio wrote:
+> > On 10/25/26 2:43 PM, Viken Dadhaniya wrote:
+> >> Short SPI transfers are sensitive to the bandwidth available on the QUP
+> >> core interconnect path. An insufficient vote delays Serial Engine
+> >> register and FIFO accesses, increasing command-dispatch latency.
+> >>
+> >> Add a dedicated SPI3 OPP table with the valid 75 MHz and 100 MHz
+> >> source-clock and RPMh power-domain OPPs. Add a 100000 kBps average and
+> >> peak vote for the QUP core interconnect path. This improves MCP2518FD CAN
+> >> payload throughput by approximately 38%.
+> >>
+> >> Limit the vote to SPI3 on RB3Gen2, where it serves the MCP2518FD CAN
+> >> controller and its frequent short SPI transfers. Other QUP/SPI instances
+> >> do not require this vote, so avoid raising their interconnect bandwidth
+> >> unnecessarily.
+> > 
+> > You can solve the general problem OR you can do what this and
+> > create more work down the line. What if I connect a MCP2518FD
+> > on SPI4? SPI5? SPI6?
+> > 
+> > Konrad
 > 
-> thanks,
-> 
-> greg k-h
+> I understand the concern about supporting this on other SPI instances.
+> Moving the MCP2518FD would require a board wiring change and corresponding
+> DT updates, which could include its bandwidth requirement. On RB3Gen2,
+> it is connected to SPI3, so this patch scopes the vote to that instance.
+> Other tested SPI clients do not have KPI issues, which is why I kept
+> this change specific to the current board configuration.
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+But the opp-table defines the acceptable frequencies on the bus and map
+these to bandwidth and rail requirements.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+Is this really a property of the particular PCB? Isn't this a property
+of kodiak itself - while the selection of which frequency to operate on
+is board specific.
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+Regards,
+Bjorn
