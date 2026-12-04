@@ -1,111 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365478;
-	b=WrV2iKlVc/EfA+cIPX9b9i4ECebXTiGfYEBpqz57KAkXb8EfiWv4n5G/w9+yfqHczgBO
-	 LCncQaGtiWADzVDhKO77MD84yqKJPxBw3WxnNn7twxIqpiQMOPERGa1vCLYHckFLwBIo6
-	 3zfNWxI0Vf04zErR/P5Y86yFBZSZIRPTsm1c74wgH1J4bzgZEwN0vGLyAszJvrzEtHQ8T
-	 ibytrOHB0z+oN7RMRss8qDDjpqiVL4oXnfhrhBn5qkzugRJdMf4aRmtFQZaSL08dY3fQ+
-	 B3otKL8RHmFhs+3FvDzJLi1/HFEynscPaCvt3nRuKqs8Oh5gQ8nPmXTx9+ov7qpBk5w==
+	t=1796365542;
+	b=seZy72AySqpX+3UX5Ye6ru2g8SZc6TW4pdxd633dceGU761ILwObBZvSp4qBIE/lJVMF
+	 /YrT+L7b6MdUv90l+HJ7DfY9jWqSMqZKsfIPpUA5b31rA27CTmrNXlblqvwbybEmCX6oN
+	 YYolXfKKaLz9a2+S/0lEe/cCy4JaO4h/8XLmvpBvryA42nms5N4ruDzXYo6i3wINTWAnc
+	 uWUpAlEcZKtuSi9G6k/ayM1AjX4UN72S1cn8Ornoeag17vVahb3GrihfN4YYNKpgyorhi
+	 ivj05smWXh3goIdlWTmQRhTP6CcsQau48ym7MepE09rvMT0MhgzV9G68WvMHUEOUGRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365478;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=rAQa5MLR9z2QNjrIeg8jeheyZPZhKa6rMq5HHhNFKLk=;
-	b=ShQfdDQXr0098WU2qqNr7TLO1VnL96dxwX/WDKccByUOJGVb98qu1u9U/10vH9anRbQi
-	 MFS9CjYB4HuIxVgaWSyrJAc4KsCszKFWNomAI5oN3zzXRoh36Ep5agCoFL0TKEB8CHq4W
-	 +iN+hS20aKhLnWd8nR82G+BkTJtsl3DVsCsh5JdfW9RIgzf+bFEbUATWUUtmwefekGnGB
-	 8vnA5hSfSQc15kYHE02v139SRoY7+tKYdL6FuoQMjt0J0tNoJwvSbYzkd5U9ARGJitsgN
-	 C9FOBgmvKuMC6ApWg5tIBU5FeVPYLYHtr5eQ1PyUfDtKGvkoK50jFsgdRwa6yyVIXMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365542;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
+	 Message-ID:Date:MIME-Version:Content-Type;
+	bh=RA5CXOSNJtN2RgKlYZQ04RnAw1TFQ2WUnc08EZhgZaY=;
+	b=FwW+rCN9QQ3QTNuZfMzxXzhpdk0/1HETlNiqiO44rFavbub62i+hNPishxGLeLM1Os+p
+	 rkxHQQcg55MI+yODuysq5q3hwz6I3ZQhnARIaoCLuPx2efWbzR4iFtkH+hr0LjVfv6gjN
+	 7hizaejwwhY303ilkuBZ7aytMAQRhjTmL1GQE8RfIIJfVxHDXDvnCftt7MaVXMkt/En1B
+	 jc8JxFkDwvRWhi9HFqhgDu43FKRChMPGxvhHwQZsQAmGTuZ2TJpzWEHURpCWZH2ayHPis
+	 QrsE0k6bso0r4O4Ne18upOEuSxbbYDwzo1wsoJi9WrJodHNSVRX+4iR1u6o4AfJbqLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WHdyyxoC;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ToZ4Yl8u;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36969606A322;
-	Fri,  4 Dec 2026 06:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36969606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D8E606A322;
+	Fri,  4 Dec 2026 06:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46D8E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WHdyyxoC
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Z4UJ1246866;
-	Fri, 4 Dec 2026 06:24:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=rAQa5MLR9z2QNjrIeg8jeheyZPZhKa
-	6rMq5HHhNFKLk=; b=WHdyyxoCGQ9hlBaMeLNNyt+fc+TklQyKB85eAHK8rHILxa
-	MLw/jzlelyhdq+9AkQELl87E10sdyny2DZkA8Cl1iAGetu8e16iiLsEnXswZMtkr
-	h0xYwb5usJX0e2bd5v/P5lriI56PoexNevD65Eru0oJNjKxh1SKPCho6k0skFjtg
-	pG8jF90nvkikfdvKaq23Z6m/eOSrRsBsqRS3eGh3uyLa/hEAGQuW+p+pI9+Ae31L
-	E7GwUu4h+Bi4WSUZWqYIwulPWHcaNz9Uc35jG0NrQbeA7Xck99qTjFKI7BmVD8L/
-	tQP7l68AeSf2ANrzzL5MBycQ46q1CXh8I3QkMfnQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghg48m-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 06:24:11 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B43IWrP2589264;
-	Fri, 4 Dec 2026 06:24:10 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbngggg1h-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 06:24:10 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B46O2ie13107600
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 06:24:02 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 15BD62004F;
-	Fri,  4 Dec 2026 06:24:02 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 203D52004D;
-	Fri,  4 Dec 2026 06:24:01 +0000 (GMT)
-Received: from osiris (unknown [9.87.139.90])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 06:24:01 +0000 (GMT)
-Date: Fri, 4 Dec 2026 07:23:59 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-        Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org,
-        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-        Jens Remus <jremus@linux.ibm.com>
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-Message-ID: <20261204062359.159657-A-seiden@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ToZ4Yl8u
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B46PboL62582976, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796365537; bh=RA5CXOSNJtN2RgKlYZQ04RnAw1TFQ2WUnc08EZhgZaY=;
+	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
+	 MIME-Version:Content-Type;
+	b=ToZ4Yl8u0c7pkJmRGGXemSSSdK245DbA62xoMfIhhEkOnM9P1ihftNbtpf/YSe41B
+	 ojE71klRI2uSQ7vq44s1j0EAVjKqkUsEeQVWZGNoKPFnwO5Iv8o7iyQqLWrIWyxXyl
+	 zP+1I3ltt3YEUZ/lexxv37Y+tiZubtK3OPP/PkuTm1YXfjW0Lazq/pR44TTg1btMeq
+	 KMmuR+wIoiCvmiQuGhaHTCNfdsETk0gAFQGnfPEzgr2xM/1a9VBTg8ZweAS1g1Pq8q
+	 8Jr+xPjbwwjdK6JutX1qfrzLE2nnytjmYxv4W8CeU882UskrrTitQ7e/1YEb/9dKCz
+	 zOpHX6G+/7lFg==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B46PboL62582976
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 4 Dec 2026 14:25:37 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 14:25:37 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 14:25:37 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
+ (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
+ Transport; Fri, 4 Dec 2026 14:25:32 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Julian Braha <julianbraha@gmail.com>, <pkshih@realtek.com>
+CC: <linux-kernel@vger.kernel.org>, <linux-wireless@vger.kernel.org>, "Julian
+ Braha" <julianbraha@gmail.com>
+Subject: Re: [PATCH] rtlwifi: rtlwifi: remove dead halbtc8822bwifionly.c and header
+In-Reply-To: <20261203182922.2544575-1-julianbraha@gmail.com>
+References: <20261203182922.2544575-1-julianbraha@gmail.com>
+Message-ID: <c12a34e0-f695-40a1-bba8-81176ae5c72f@RTKEXHMBS06.realtek.com.tw>
+Date: Fri, 4 Dec 2026 14:25:32 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,91 +78,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: uyNVYI6C7GAY6FgL6S9kJHC3naDaNCSp
-X-Proofpoint-GUID: uyNVYI6C7GAY6FgL6S9kJHC3naDaNCSp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX1R8u6KvByvOZ
- ldgq4eX5dGrN+hwbl7Ojj+63TjQvmd2d7+rlCONXRtm/oHRhkchDNO0Po0RXuPubi6FLZcYpIvU
- dDOE5drmAqI0vIx2jtTHtiXhw9YwzMF1YjNOKnC+otJPzZwq3cuqhiU0SzEgcG85INaxZXtiHzi
- wKHbjcAiQZxINW6nR3iqo1+8MiOtE4TBrLwVop+lEN5IDBcq6c4ZjTWBHkNRxsdO6t2KFFrszfE
- Ox9jEqOJhJEz5Qxrji7GNzKCSQoFcV2f5Shk+PRwTS6EBL4od/vBzR4vBxscdIzqV9lI3jgJFVY
- zOWsNhe/wuhsobMLEK4rAusi/GoeAxyMaJmn2ACbenJAmXNt5l5dHYVcS+QZiUIxG7AwOgjN+tK
- iTSUsn3Q8fE9WKpQAFwb9TOnW35P5ViWbpA1pcpyF5XCoObS20xiW6HGVK5++V2raNwxkibxWeg
- GjVQgu5GKzKpoeOkSmg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX0xmi0+Zq5/C4
- wstiZGzhLc/RfLHPNvzVcJcxE2C/CgYU4VeJM4a7mizkOpqi5d/Vfp3RXFl/+z9dRJno95g7rJz
- X8H9w9ADKQgqIZ/XCGlqgwFqsiqye1E=
-X-Authority-Analysis: v=2.4 cv=Uc7E26SN c=1 sm=1 tr=0 ts=6b125c8b cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=PS25ATMmJli0tdyJ33oA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- phishscore=0 malwarescore=0 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040024
+Content-Type: text/plain
 
-On Thu, Dec 03, 2026 at 03:05:53PM -0800, Oliver Upton wrote:
-> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
-> > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
-> > code, introduce ARM guest management functions for s390 hosts, and
-> > implement host system register & exception handling.
-> > 
-> > This is the second series on the way to arm64 guests on s390. The first
-> > series laid the KVM foundation (basic module, vCPU run, simple page
-> > faults) and is included in v7.4. This series builds the system register
-> > layer on top and closes the biggest of the remaining gaps towards a
-> > functional guest support.
-> > 
-> > [...]
-> 
-> Next time around, can you please base your patches an rc tag? That's
-> usually how we handle patches in the kvmarm tree.
+Julian Braha <julianbraha@gmail.com> wrote:
 
-Sorry. Won't happen again.
+> halbtc8822bwifionly.c and header halbtc8822bwifionly.h are completely dead
+> code. No Makefile builds the C file and no C file includes the header.
+> 
+> It seems these two files have never actually been in use, because they
+> were originally created by commit 94907e8d135b ("rtlwifi: btcoex: Add
+> 8822be btcoex supported files for wifi only") with the intent that the
+> r8822be driver in staging/ would use it for antenna control, once the
+> driver moved out of staging.
+> 
+> However, the staging driver (and staging copies of these files) were later
+> removed completely in commit ef4a0c317373 ("staging: rtlwifi: delete the
+> staging driver") without these two files being removed with it, leaving
+> them as lingering dead code.
+> 
+> Let's remove them.
+> 
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
-> 
-> Christian, I've pushed a topic branch out for everything going
-> through kvmarm for you to take into s390. Let me know if you need
-> anything else from my end.
-> 
-> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
-> 
-> Applied to next, thanks!
+1 patch(es) applied to rtw-next branch of rtw.git, thanks.
 
-Thank you!
+51e4ff5efba0 wifi: rtlwifi: remove dead halbtc8822bwifionly.c and header
 
-	Steffen
+---
+https://github.com/pkshih/rtw.git
 
-> 
-> [01/25] KVM: arm64: Route VM ID register accesses through helpers
->         https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
->         https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
->         https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
->         https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
->         https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> [06/25] arm64: Prepare headers for sysreg sharing with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-> [07/25] arm64: Share system register related headers and functions with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
-> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
->         https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
-> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
-> [10/25] KVM: arm64: Share system register code with s390
->         https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
-> 
-> --
-> Best,
-> Oliver
