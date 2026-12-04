@@ -1,135 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393143;
-	b=qEdWowCzNOXxYnshYG53QvTX+aHKT6kty0Zcnyq2rLzJpd+QHj5RJlqpiGWK5S7zSsR4
-	 jgRkbc5oF081ubX/Op07hG+85RX+95JvcUZl4UhlnpHB+Kmqu1XTpt/H0ht9298fNWZ+6
-	 FG7zLERw0MiGyyBb1hZVV1mHWGZs7Z0d1XHHMlnlr8zf3qwhCpXnr1+JoRySC1GbJA74N
-	 V1Ur1FHZuX16FjiY5ig6N+SiSS23mSOpVT67PRyy1sqdCJhB686EAettDnX4HKdlRxjk7
-	 nHvxp/8IXuQ0TeFK9w3I4acWmPxM8xFevp1Q79AO6NjRY1UDOP+iUSh7l/e6bd1GXcw==
+	t=1796393153;
+	b=rnWbcwGxgP4uZKZHubpH+Mp0m7QjL1Xr1chlvrb2z25pQP87AgiiPDIQmGLPWEKoW0+L
+	 iDh9ZoUWpUk+yO/ytkpIgO9rqOcXuuovvhuDD1fJLe9qHUs/qoJTpx13P0oTYgZW4ryHs
+	 4geLfzg4wsWJxUGfAUrst+StyNaeck4W6CIpMKWpjFVBW/OebhV6Qr0DjIvOe/gQbBxl/
+	 AQr60WGgfkdcSQNt1zxYFjaQxmSv5zHhFh9+orCZ6azg3VwFwlgLG/JXs0g8nP2YX341Y
+	 Ym1K0amKORA08RbbqqF5U5EUkF7rV2ihaocDbNyFF3ea0sF3/bjq7mbcADfclEszREQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393143;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=/dZzOZZHXjgpm/NxX/vth0jWmDCwcNIlvOcen25n0h4=;
-	b=f7OepcHcBr9v1OBFxzC/dfrqrDrHVYYuPfPPHQnXHfL+bRqHw608h32UJUznyiLuf1uB
-	 09i3uMdEOKdRBjSl409m7RKrgbZGXDxs6+ry5S6QNeCVFg4xgm13Yzr87xU8fIcOO4I5w
-	 4Z7TIGb/WkvCRJE2ttS5PSu1NsqaouIE+e1hvqEdwdpAzxU8N9t4MksRjckCkXflWk3+a
-	 rCnR1KK6EXkb5vF9yhb/QWPiOiF5JF11iY7rJBbOpN17dqTFwQNO0CjQOOvrs7WTbWiAs
-	 f4QsO2bAuw9w64dCYSKW2XM7vomrWQOeNjBj7jZ3VdRoExRVX7hDoWD+9eC/sdWLKBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393153;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+	b=ifI5/bTnZIZeUpZYC6qwjETG16YOaLz3O/UaQ/CrpOB5nH5LfMXHDqmz0+eZOWk0aXT1
+	 GkOYUH9XbSXqPiIXtDVD8rbErpzWbsf8TjimtAe1cEvA+fMiLEQo6uAIyNF9OvUHlw1QG
+	 klZZVE+To/M3JwdMgoD2ZxMrJCuaRVCxHIyEQaqiEsYxvS4QImocMvItMtSAHTGRgOOnu
+	 pSI0YNWPyFAr8ahRCRewi3UhMxZYXOEA9qXnF37FDCTWEB9i/YCANKN3/hOcsetpaOfm3
+	 3a80w2hfz7IgfZCTL96uPDdftk/wUjb0bCCk4dI6bwMbTybqe+8g+/fqdUFkKkdADgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eWNIQJ3z;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HzbCf4NM;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40096606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40096606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1901606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1901606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eWNIQJ3z;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HzbCf4NM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796393142;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/dZzOZZHXjgpm/NxX/vth0jWmDCwcNIlvOcen25n0h4=;
-	b=eWNIQJ3z1SfN1u8XRE1SXXrHe4qU3i8EiCF/gFCIYE9wltgW3cTgNQF8fyViEafxv/4mRL
-	GwUfOSlEJqw9tPc3rCHD3vaJzux4VeN1PhTqKs17oAw2IimtA0yi1nBaPNFXbP+5jQoNYc
-	A83re5JL1gHSyXH8ZpokYm/kMgmCwsk=
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-81-4u-fO1CSOlqQ6xpqh_oHWA-1; Fri, 4 Dec 2026 14:05:38 +0000
-X-MC-Unique: 4u-fO1CSOlqQ6xpqh_oHWA-1
-X-Mimecast-MFC-AGG-ID: 4u-fO1CSOlqQ6xpqh_oHWA_1796393137
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0717e54b0so10164415ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:05:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491846221ffso852334f8f.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:05:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796393137; x=1796997937; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/dZzOZZHXjgpm/NxX/vth0jWmDCwcNIlvOcen25n0h4=;
-        b=HzbCf4NMUEx7dO1G+yWezY/0ns28Yzg7Eic4wHJogaoYns+1B0Z3Dyq2rQMm0vuEsB
-         Sczzv3l2rMSP/yOEAKhMhc8avpGhXMnmwdAgmyZfTsAJIkgd9oSpsaRttX7GSSGf65xM
-         GcDcLbaIHTaONQNakQECt3aliG6pXGMeggEJf7pLxN+RBJphHIiAx40PrdU03piUoUcb
-         /zMZOV6Ss3WPnaUzlo7hEIfNcQfkK5eAE2vkd9uZ0L9HKdm+syQ61jaeiJdzYGJl0i95
-         mgHkBPTGdpoZLlYy0cmqzAy/tP3mOB6TwNF9AHAbOejH/NYurPkKg4D4OJDKMOCcwxXM
-         ol0A==
+        d=gmail.com; s=20260707; t=1796393151; x=1796997951; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+        b=LItddZzQZsyAS46C1kpMkpniyHK11lxrVoYe2okhpSTQJFipsJp8Vxp898K6QB9OY8
+         DewQgSp5dYKdPHqLNJooVJSYFbAECR8XzSs3Nc+MW+jRz1eukFa950mYp/x4hEC9nUI+
+         lStXjh70Bry20YRLib7nH1T0iV1b0NrGPRbhvGZppPD/kV6HIa2TWDKvZOqjNZ5R/GGP
+         A0p6Q4udTGnXxAZ319KTMCm2vQE98cWHXIFwOcfLtULjBGIL6md/6XvBmNqXbi/Wg0ok
+         tUdZcViFDlu1Hbrvy3iuNKRVqLyOLRSCbsi4dPK+oBPAlYqfEd8H1HiMdaqoRFWRUpt1
+         sAMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393137; x=1796997937;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/dZzOZZHXjgpm/NxX/vth0jWmDCwcNIlvOcen25n0h4=;
-        b=uwdKOqGSLOclzlJMUoBW4epDbOxa6ud8QILUqHGmzYkkELlDqyrJDYw7w6bDNUI3Ls
-         i4Vh+dGUMQDDp2mSpRzM3KJucrVbnyfNq/r0qAIsWEXHsQ5g+4RjRK38qKEDZkwK7dIu
-         LVeoM8TxI8vt5dSqj4QR/6baWEPV4UdUJNGefrIO3R6ZudtJhxDXct9bsfL0EaVvv4yj
-         Oj5WfKRbxFt1GKqJ91x4tPujehKgRlOt4MpC1Xiyz8zzYrj72nbmu6kgaw7aJZ8HETFD
-         pYbtLE7cTat2NniaZtb+9+9bkU+azTV6TGUWexGTX56iaGowVMF6msRCN7Z3/1Q1924G
-         gc2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEnCsTo7OMP3jfzyZ/3eo0jaAeCzEgun2oAM1sPv0wmcvIIIdmZhuasH+9PjleYxYwSDNmCW5v2ZrLFc48=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjuALU7EDekFCVt3seNi3lSf0TiGi49PsTQToCFVK4Z7mBMDqc
-	aTBk7b62s4VeDY2b+mm5H/HHQjFb46jz9CeFHuTYbzuKXxLWtLQ71ZZhgqe98cQLByCY5papCNO
-	74L2EnZ95DQuYtaxGQUIbtWPizP0UtAfrAV5tV2r8E/uCTk0miTWddf8tfF4w7TyJwA==
-X-Gm-Gg: AZFdTZfm1UROcAqomVxy32SwoenCwvyDPh5/WzMaDstKJ6D88buMvZNCqsqvEkhXOJG
-	dr1qI8pCG6WU0wk+qdDnTJp7J8Gv7K01S8DCjKDuhGus9QQGdfnvdng7cYNWkXLpYeTfRD45DYw
-	iAYtyMgEfeXWW8S6KGiRPUAvnfpozxdQ5ehOQa6WO6D3BwqyrMihiztHn6tqwz4co+yS9Rzw7Tq
-	ZATN1mEuLb2HaKct5gby+T+T0chXmS8Ky/QUlwEMOdRJtAqX77NEGmSaRMBptEux2DG2xuH8lWT
-	JLyeWhnmT4j3aUKo57i6R22FlMHrsA2zY4kuvotQWJQHcWCewtoRyPjbo0V0lvCVXQq/gAUcOAH
-	UPxtLz6aWyBUCv1yjM5eqyrVcNTKwSPXtcKNQA+rLgCZZxPriIDGlPN+6NgUFnRH8TOcfLYkPwW
-	UCC5H/V59D4HVgWoz6JSGGJDDn/6RvlNj620bsZWoSfYIrxF2lgWzBMicasrx5tivvTLmYHH4=
-X-Received: by 2002:a17:902:c409:b0:2f1:70a4:7ce with SMTP id d9443c01a7336-2f1ba1f17a9mr20134425ad.48.1796393137265;
-        Fri, 04 Dec 2026 06:05:37 -0800 (PST)
-X-Received: by 2002:a17:902:c409:b0:2f1:70a4:7ce with SMTP id d9443c01a7336-2f1ba1f17a9mr20133985ad.48.1796393136701;
-        Fri, 04 Dec 2026 06:05:36 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d292sm12396255ad.38.2026.12.04.06.05.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:05:35 -0800 (PST)
-Message-ID: <988593f8f1fd0936d145895ed06b2de34f63225c.camel@redhat.com>
-Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
- "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
-From: Laurence Oberman <loberman@redhat.com>
-To: Bart Van Assche <bvanassche@acm.org>, 70sp <70sp@protonmail.com>
-Cc: Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis
- <regressions@leemhuis.info>, Tobias Laas	 <tobias.laas@posteo.de>, Damien
- Le Moal <dlemoal@kernel.org>, Jens Axboe	 <axboe@kernel.dk>,
- regressions@lists.linux.dev, linux-block@vger.kernel.org, 
-	linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org,  David Woodhouse <dwmw2@infradead.org>, Will
- Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Date: Fri, 04 Dec 2026 09:05:28 -0500
-In-Reply-To: <0318408a-20b8-4237-85b2-e522883f5436@acm.org>
-References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
-	 <awSs5Cw3hFkf4O4T@ryzen>
-	 <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
-	 <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
-	 <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
-	 <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
-	 <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
-	 <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
-	 <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com>
-	 <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com>
-	 <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
-	 <0318408a-20b8-4237-85b2-e522883f5436@acm.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        d=1e100.net; s=20260707; t=1796393151; x=1796997951;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+        b=ICjFWRSxWu/zqEXuvS1H02stuEEYT2nYfVTCCcoMqV1rXhHmEOlf3Lh+fWijTGNCz5
+         gx9oMAAbBPzu4sueLyb4+4R4xXbv41DB1GOOXJYF5PkWja8lPloQox26kaOKpXBtCM2Q
+         +h1NieyD6BzXK0sqpNeCCqLwxJaWVNJcXQNEn/X8Wd5HcN152qC96wah3ylPtdiRiBTt
+         wAih6N2tMLI0GvRmcjGZFh+xfK1KcdYX/fNoq71wHWrUP7v+5xs16UO0o4i2pfQac099
+         Xnz7HL0kXKJDiILCZn1CqtYMgszEC/skZCoCRIEgUnTCG+mDTfu034qCmQ+b/k+Cp/JL
+         05zA==
+X-Forwarded-Encrypted: i=1; AL+hErHzQN04G5sDmS+1dbh7g2qIeuOJXG5Vl5KMuMOmIsU8tSfhQLIbCcmVOCRL9vIL5jQrVvUV7SywdkO4sc8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1CKo4OqlzuMlLMES+qrdvif30SItaNmglsx0g0U1S/fMG3oYb
+	2cZ3Tg7w81yQspsSjcvrBJswtoXWlNdY3R4XbC3BskQDeE9WtvcSw6B8
+X-Gm-Gg: AZFdTZcIsHBATWRszf4ebi/1fpZfTzb3VVmMG9K8YMW8s2pgJ2S3EdQTalQ4vXGi+kk
+	GgJSTJu5ICWH+3y3zfe3HPHYAf4alBF0P8pRoCK4EPGEntqzg+0EhdF16BbGpdDQR5iF4PGPsD3
+	HyAbUQWReZuaKFJvwHDPgYzdaXF16E6+Gwz78SG4wbThJNBUW+Ma5a5qcaNV0JL69vOh8UTkSyr
+	LdxFh2zvuNjoNyQV1qBuDHwjNLxbl1HT7D0AyXgcU8766rY3TNcFmqaXb9iyglVLRaE3Vu7EHzc
+	P9uzhpNxiWrHXIltOxySJi/+rF4sm2GiCvy5XrJnnBMXQNS5Hmhfu6BBRrAFuFO1MV/sizk+/ig
+	q0rvntAi9LxZwF1eGzT+Xlo90AN/+heS0JMJ/OxbuqpSTLfEjHHI6Sh/hr/V3oSMlEJpRQPS7dY
+	TKyumnmMRCqXN+hBlUsUJ8Tw7CXq2JK9xEbo+peJjVtAmJqZcdow5sDuA9CQOSr1kAi4PxB3xqs
+	ryLr87xvbdUxir+rN0vAJZ0c5Oduh0mtOJdsX1wVwMhcI1RJJeh1qIEF8SuzI23ALf3FXCegZd+
+	yfSqNaHj+VMTryrh3aHYzxcQIC6afQIBBCTjK1vcYED/zdYl
+X-Received: by 2002:a05:6000:1a8c:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4d1ea69e301mr4586671f8f.31.1796393150290;
+        Fri, 04 Dec 2026 06:05:50 -0800 (PST)
+Received: from localhost ([130.192.98.149])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm5951124f8f.22.2026.12.04.06.05.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:05:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,211 +86,160 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 15:05:38 +0100
+Message-Id: <DNC07ZA7HW2M.1DBPWZ3RCS4M1@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
+ <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
+ <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+ <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
+ <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
+ <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+ <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
+ <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+ <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
+In-Reply-To: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
 
-On Fri, 2026-11-27 at 07:56 -0800, Bart Van Assche wrote:
-> On 11/27/26 5:57 AM, 70sp wrote:
-> > I have taken a look at the patches and the entire problem much more
-> > in depth, and there probably isn't a significantly better variant
-> > to
-> > do this.
-> >=20
-> > In the state before the regression, the kernel was assigning
-> > smaller
-> > page sizes for some cases, so it wasn't ideal as I thought. I also
-> > haven't found a better place for the quirk to belong as there are
-> > already exemptions for specific platforms in the code (I thought
-> > there weren't). This one is probably fine.
-> >=20
-> > I am sorry to Bart and Laurence who had to handle this. I thought
-> > my
-> > patch was bad, so I thought the same about Barts, but it looks like
-> > it's the correct way to approach it.
-> >=20
-> > I was told to repost my patch formally by Lu Baolu ( https://
-> > lore.kernel.org/regressions/d931a389-c143-4a6a-931c-
-> > bc7025bcefb9@linux.intel.com/ ), probably because it fixes at least
-> > my case.
-> >=20
-> > I think we should wait for confirmation from Tobias and if it's
-> > positive, we can send out the final patch closing both cases.
-> My LLM came up with the (entirely untested) patch below after I asked
-> it to generalize an earlier patch:
->=20
-> Subject: [PATCH] iommu/vt-d: Disable superpages when legacy IGD
-> engine=20
-> lacks them
->=20
-> Disable Intel VT-d superpages on bare-metal systems when the Intel
-> integrated graphics device (0000:00:02.0) is behind a dedicated
-> legacy
-> (non-scalable-mode) VT-d engine that reports CAP.SLLPS =3D=3D 0 while an
-> active remapping unit advertises superpage support.
->=20
-> Per Intel Core processor datasheets (e.g. document 328897, section
-> 3.1.2
-> for 4th Generation Core / Haswell), the integrated graphics VT-d
-> engine
-> does not support super-pages and BIOS must disable super-pages in the
-> default VT-d engine while integrated graphics is enabled. Several
-> BIOSes
-> leave CAP.SLLPS set on the default engine (dmar1). Whenever Linux
-> installs
-> a 2 MiB or 1 GiB leaf entry (PS=3D1) on dmar1, hardware aborts DMA with
-> fault reason 0x0c ("non-zero reserved fields in PTE"), breaking VFIO
-> passthrough, discrete GPUs, audio, and AHCI storage (exposed by
-> default
-> once BLK_DEF_MAX_SECTORS_CAP increased to 4 MiB in v6.17).
->=20
-> Prior to commit c376a3456d8b ("iommu/vt-d: Remove
-> domain_update_iommu_cap()"), domain_update_iommu_superpage()
-> intersected
-> superpage support across all active IOMMUs, so the IGD unit (SLLPS=3D0)
-> masked off superpages on dmar1. After that commit, dmar1 domains
-> started
-> honoring dmar1's advertised CAP.SLLPS.
->=20
-> Check the hardware capability directly instead of matching hardcoded
-> CPU
-> model IDs. During intel_iommu_init(), look up the Intel integrated
-> graphics device at 0000:00:02.0, find its matched non-INCLUDE_ALL
-> DRHD
-> unit, and clear intel_iommu_superpage before allocating any paging
-> domains if that unit is a legacy engine (ECAP.SMTS =3D=3D 0) without
-> superpage support (CAP.SLLPS =3D=3D 0) while an active IOMMU advertises
-> CAP.SLLPS. Skip virtualized guests, untrusted PCI devices, systems
-> without integrated graphics, and newer generations whose IGD VT-d
-> engine
-> supports superpages or scalable mode.
->=20
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Reported-by: Tobias Laas <tobias.laas@posteo.de>
-> Closes:=20
-> https://lore.kernel.org/linux-block/5ad27a97aafbc08a8702d5b90d09cd59@post=
-eo.de/
-> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Closes:=20
-> https://lore.kernel.org/r/HYhMd0Klo0XE_yiVY7XmsgyKKFDwKHfKRy22KrycLcYd0V_=
-ykA4xdbBMJXkA07YX3os6qK-NhMIVi6ITo-CkNIIF0e-GcI0UwwZmdDhAJ0I=3D@protonmail.=
-com
-> Cc: stable@vger.kernel.org
-> ---
-> =C2=A0 drivers/iommu/intel/iommu.c | 48
-> +++++++++++++++++++++++++++++++++++++
-> =C2=A0 1 file changed, 48 insertions(+)
->=20
-> diff --git a/drivers/iommu/intel/iommu.c
-> b/drivers/iommu/intel/iommu.c
-> index 5a2e705a2f2e..d2c03bec22e9 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -43,6 +43,7 @@
->=20
-> =C2=A0 #define DEFAULT_DOMAIN_ADDRESS_WIDTH 57
->=20
-> +static void __init check_igfx_superpage(void);
-> =C2=A0 static void __init check_tylersburg_isoch(void);
-> =C2=A0 static int intel_iommu_set_dirty_tracking(struct iommu_domain
-> *domain,
-> =C2=A0=C2=A0					=C2=A0 bool enable);
-> @@ -2762,6 +2763,7 @@ int __init intel_iommu_init(void)
-> =C2=A0=C2=A0		pr_info("No SATC found\n");
->=20
-> =C2=A0=C2=A0	init_no_remapping_devices();
-> +	check_igfx_superpage();
->=20
-> =C2=A0=C2=A0	ret =3D init_dmars();
-> =C2=A0=C2=A0	if (ret) {
-> @@ -4266,6 +4268,52 @@ static void __init
-> check_tylersburg_isoch(void)
-> =C2=A0=C2=A0	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 vtisochctrl);
-> =C2=A0 }
->=20
-> +/*
-> + * Per Intel Core processor datasheets (e.g. document 328897,
-> section=20
-> 3.1.2),
-> + * when the integrated graphics VT-d engine does not support super-
-> pages
-> + * (CAP.SLLPS =3D=3D 0), BIOS must disable super-pages in the default
-> VT-d=20
-> engine
-> + * while integrated graphics is enabled. Some BIOSes leave CAP.SLLPS
-> set on
-> + * the default engine, causing fault reason 0x0c (non-zero reserved=20
-> fields in
-> + * PTE) when a 2 MiB or 1 GiB superpage mapping is used.
-> + */
-> +static void __init check_igfx_superpage(void)
-> +{
-> +	struct dmar_drhd_unit *drhd, *igfx_drhd;
-> +	struct intel_iommu *iommu;
-> +	struct pci_dev *pdev;
-> +
-> +	if (!intel_iommu_superpage ||
-> +	=C2=A0=C2=A0=C2=A0 cpu_feature_enabled(X86_FEATURE_HYPERVISOR))
-> +		return;
-> +
-> +	pdev =3D pci_get_domain_bus_and_slot(0, 0, PCI_DEVFN(2, 0));
-> +	if (!pdev)
-> +		return;
-> +
-> +	if (pdev->vendor !=3D PCI_VENDOR_ID_INTEL ||
-> !IS_GFX_DEVICE(pdev) ||
-> +	=C2=A0=C2=A0=C2=A0 risky_device(pdev)) {
-> +		pci_dev_put(pdev);
-> +		return;
-> +	}
-> +
-> +	igfx_drhd =3D dmar_find_matched_drhd_unit(pdev);
-> +	pci_dev_put(pdev);
-> +	if (!igfx_drhd || !igfx_drhd->iommu || igfx_drhd-
-> >include_all)
-> +		return;
-> +
-> +	if (ecap_smts(igfx_drhd->iommu->ecap) ||
-> +	=C2=A0=C2=A0=C2=A0 cap_super_page_val(igfx_drhd->iommu->cap))
-> +		return;
-> +
-> +	for_each_active_iommu(iommu, drhd) {
-> +		if (cap_super_page_val(iommu->cap)) {
-> +			intel_iommu_superpage =3D 0;
-> +			pr_info("Disabling superpages because
-> integrated graphics VT-d=20
-> engine lacks superpage support\n");
-> +			break;
-> +		}
-> +	}
-> +}
-> +
-> =C2=A0 /*
-> =C2=A0=C2=A0 * Here we deal with a device TLB defect where device may=20
-> inadvertently issue ATS
-> =C2=A0=C2=A0 * invalidation completion before posted writes initiated wit=
-h=20
-> translated address
->=20
->=20
->=20
-Hi Bart,
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Tested-by: Laurence Oberman <loberman@redhat.com>
+On Fri Dec 4, 2026 at 10:18 AM CET, Amir Goldstein wrote:
+> On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> w=
+rote:
+>>
+>> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
+>> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
+>> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.c=
+om> wrote:
+>> ...
+>> >>
+>> >> We are talking past each other.
+>> >>
+>> >> I didn't mean to remove any INFORMATION that you included in your
+>> >> docs, I just proposed a compact format for the same exact
+>> >> information that was in two bloated tables inside one compat
+>> >> table, so I ask again: what information is missing in the table
+>> >> format that I proposed?
+>> >>
+>> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
+>> >>
+>> >> is a non converted old flag entry
+>> >>
+>> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+>> >>
+>> >> is a readonly converted flag
+>> >>
+>> >>> >   | ``BTIME``          | MRW | -  | Birth time.
+>> >>
+>> >> a masks only flag
+>> >>
+>> >> What information does it not describe that you want another table or =
+more
+>> >> columns to describe?
+>> >
+>> > Ah, I'm sorry, yeah I understand now, that makes sense.
+>> > Basically it's "concept" "xflag support" "flag support" and if someone
+>> > wants to see the actual macros they can just grep the concept string a=
+nd
+>> > find both, right?
+>>
+>> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+>>
+>> What do you think?
+>>
+>
+> Awsome!
+>
+> Things to improve:
 
-Tested your generalized version (check_igfx_superpage) on v7.4-rc5 on
-a non-affected platform, to check it does not misfire: Coffee Lake
-i7-8700, Cannon Lake PCH AHCI, intel_iommu=3Don.
+Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+>
+> 1. The order (by bit order) makes no sense.
+>    I suggest to order similar to your seconds table:
+>    Start with BOTH, which are likely the most important,
+>    followed by XFLAGS only, followed by FLAGS only.
+>    Those are arguably the legacy least important and when
+>    a legacy flag is converted to an XFLAGS it goes up the
+>    list because it is obviously important.
 
-  dmar0 (igfx): cap 1c0000c40660462 ecap 19e2ff0505e  (SLLPS =3D 2M|1G)
-  dmar1:        cap d2008c40660462  ecap f050da       (SLLPS =3D 2M|1G)
+Added the requirement to move the line up in the "Adding new flags"
+section.
 
-As expected, the quirk does not trigger (the igfx DRHD reports
-superpage support, so it returns early). Superpages remain in use:
-domain_translation_struct shows 2 MiB leaf PDEs (e.g.
-0x0000000136a00082) during 2M O_DIRECT reads from hugepage-backed
-buffers against a SATA SSD, with no DMAR or ATA errors.
+> 2. MRW: Read-write only with masks.
+>    I know I suggested the name, but now it looks a bit like RMW...
+>    It would read better as RWM (Read-Write only with Masks)
+>    and would look better in the legend.
+>    I am indecisive about the desired internal order in the table for
+>    XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
+>    being the last in the BOTH group, this order also happens to
+>    place PROJID just below PROJINHERIT which is a nice outcome
 
-I don't have affected hardware, so Tobias's results (iGPU enabled and
-disabled) are what confirm the fix itself.
+I used RW/M since IMO RWM reads even more like RMW than MRW.
 
-Regards,
-Laurence
+> 3. Some flags are implemented by a single filesystem, e.g. most of the
+>    XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
+>    ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
+>    please do that consistently for all single-fs flags, so readers know
+>    which flags are generic and which are fs-specific.
+
+Added the (filesystem).
+
+> 4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
+>    attribute and has no place in this table.
+>    The "Reserved for ext3/ext4" comments in uapi fs.h are historical
+>    bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
+>    JOURNAL_DATA are real attributes, describe what they mean.
+>    EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
+
+Removed these.
+
+Thanks,
+koraynilay
+
+> Thanks,
+> Amir.
+
+
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRJ2XvJtXGwULYEerQ0bnTtJTDoOAUCaxLIswAKCRA0bnTtJTDo
+OJtRAP9XbZjGAPFn5XGS5wRcIVm1Yl+wSwraGLxoKivpov7IFgD/UxDY/Z95lKUE
+gToRcZylpsCkSPCvrzEHSOD4tSVgBQ0=
+=xF7/
+-----END PGP SIGNATURE-----
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c--
