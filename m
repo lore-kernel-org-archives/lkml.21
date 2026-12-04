@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386886;
-	b=AQEPMh7gsUJlatoDF8MW2UjfvE7OUH+HKfUsxrG2DtKNLTTMbo/73/wcZIqc9/swQYOp
-	 Pz3MozlE4F6s+kewUqAVaIXEvL0UCEMQqsSP47zr2097cDNCrwC1dcsHG5WUHnBZ4BYEf
-	 4ir5+ibcZFr3xvF53egRUfEk5uwugxXN0S4AHbksrJRmsd06Oy3jqyk1jw9kyc/BvKRY4
-	 pBy6WOVJcmHRnDVL80wDlw1AB6ebSFT7hBUM4D+wcSzrS7VS+yhVlbkRXYgr4kgwFh96d
-	 ZBJR+CUTtBEOt2x0uc0UIPwMWq2NP5+QqHo9WwgaaKyYGcKVanyuqoUiZncX/E+LuWw==
+	t=1796386923;
+	b=JCFHtASyXPdAsxIWQy1f3jNVuosMtOrTtPciiO4L4ardFPTQTcFYpR2C1Xukkr+7pTch
+	 diCogko6lIJ1YC522IyVGoucSvqBJfWp88q3bBFWN3yjtAcxjj5fRwcFsox+6XvksoUug
+	 6tDiTweqNSEctC8b9ZAb5asddCrvC6+bOmI+AL9MH0F7fE3++RhAl5LX6cvzgLT2RAMIo
+	 hI7CCU9OOCEeqi+1kfSR+ZakkRNBEgr5JZebq8Gp+7DjkLMYVKm+bgfTXCZFUOZOsBF9K
+	 mEijHytNTScTg+yCd+RitCnGuCiWHOCzS6RjyMTqYTrNHkCDGFTdxt3svKcc92mSOZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386886;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/2oUwYxXhsW7iAAfSgqDzb1KyFMmNPfsuXHADtQ/zhM=;
-	b=TpOKTpWMZEJjZWTnAtheyV4R843mdF3kXiUIj0ng8+mSGoDA/X7GY0XYSVEsNEr6u/tU
-	 53amH41Z9BaWERUFYaEawmB8LaFLCbWNpJ/cQ26p68Cnc1GWmrx3ULZdTTueGWfDO/kjm
-	 cLaSwV4AGu5sur/72K28kweXgrKI2oSdD99UZz0rgRnxYuGNAwZy0jQxQmQMeXs8tEw9F
-	 dq4c0GBtw3a7tb3QJILQLYj3pciWqrF6B8037FrbhQp/Dpub5Qhlxi7WkzSdKHYMTwdRg
-	 17YhN9ZzRhpZiPapO/gZ5xAAkB3+D6Ta613DarLPCvjlLo/uQd8m1VnR3G1kwi2PqqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386923;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 Autocrypt:OpenPGP;
+	bh=9gFtoiTyiRI7Ahfj5i1vk573yP3HgDuOsNmksTO51jg=;
+	b=k0PVx4/I1jFn0hWZG3LJAWhhrVDsidklAXaxW0itKispT3XKu7btaJUCopJ6+yuIw5AX
+	 tYyZRnCzICZFAMguomPjKYt1qlbQsQZWNoa/yUsNAarJilqMFMDQNooX0W/rowA39WOpz
+	 0An8IysFFsElvl8+7Uo5yLxHXWZ6eIr1PMFIohz0Pq4+1xebVIp7WNvDkT1zNLzWG3oqv
+	 YzZchAoB2wVKa8+6GKJKecOqEDcuoy9uPpIRt3w0pGm0JT72s7AoG/d2yL335SImr6tU+
+	 lFjRtWR4HiTOSrfLf0T6yUKXnqgldHwYs9LzEHE6KHe7XWXOz3gMuZNUgfEC47KJwYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k5kL73ib;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=frlwHidj;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0158D606A32D;
-	Fri,  4 Dec 2026 12:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0158D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD1C606A33E
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD1C606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k5kL73ib
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796386886; x=1827922886;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=/2oUwYxXhsW7iAAfSgqDzb1KyFMmNPfsuXHADtQ/zhM=;
-  b=k5kL73ibgaMyhgDTxSuWQNU7+8yLfaclmWoxiP12crrNFiONHKBKrXr1
-   OnIceZRpMHfNdQoRZYiZvOFJx/h7Wauus5iEHjmWdChblPPadbuYnvNMm
-   MjS1j2eADta2RwFQpHdv4ZsUgqJJUdFV9FSojpLVHKFzXNw++hWQ/ia6h
-   WNyRyJMR6Z3CS7ZJbOdGTsCDCppFL5P45t0OPCis4VLNFAq2h6GFDlrFF
-   JI2Raiv9pSw6HBen9qhBEhoRlh95GgtR9aZJq8l85bZqta/NBLS/Sagx0
-   3dgH7b4gkas+f+oq66agmaHxzN+Ea/wPwaPK1TLbH4A7tgZTjZwupxZcR
-   A==;
-X-CSE-ConnectionGUID: qz1wohg+R9Oe5XITc2fOjg==
-X-CSE-MsgGUID: uuDspC0STGa0gN8+k8DhEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5345971"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5345971"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:25 -0800
-X-CSE-ConnectionGUID: mmjdR0I8QwCTplS2ijeEgw==
-X-CSE-MsgGUID: 4u5Xpo1pQiG0DKR+2UQNgg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13973686"
-Received: from unknown (HELO pepper.iind.intel.com) ([10.223.20.54])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:22 -0800
-From: manik.bajpai@intel.com
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Antti Laakso <antti.laakso@linux.intel.com>
-Cc: Sarang Sapre <sarang.sapre@intel.com>,
-	Divyamani Tripathi <divyamani.tripathi@intel.com>,
-	Bingbu Cao <bingbu.cao@intel.com>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	manik.bajpai@intel.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: intel/ipu6: serialize vma_list accesses in the DMA ops
-Date: Fri,  4 Dec 2026 17:51:09 +0530
-Message-ID: <20261204122109.1778840-1-manik.bajpai@intel.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=frlwHidj
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 936DC240104
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:21:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796386915;
+	bh=9gFtoiTyiRI7Ahfj5i1vk573yP3HgDuOsNmksTO51jg=;
+	h=From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
+	b=frlwHidjKcbfXB11FJOD41MmofS1TarSr+t8sm825W+w0CQykYyttwX/Ze3yS2Dli
+	 gLLMx2BTUJcculdha2j8HToxboVTXp5mdc2mqow8rsBv/Zu1BuwkGO1ELiCdmZTAF7
+	 UiQ1wYQwtdrbunq+kFS4Ckflps7wq8+s855OdhPqXAfqtDTTqJSPCmdBy7mxVij9OW
+	 PN4RkYE0Yh9ussRc1LcpxrbHmAsGE1LsBMUkT7731Drt6N0JdalDKUP9qMiyq1zXAy
+	 lKNTH8LDEwB5j2yUSOGX/XPjSmu66vjHImu052Br8oFQ5tWCB5GAcntDBq2+s6me6m
+	 izkMfk4vzt2zw==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgrG82TTqz9rxD;
+	Fri,  4 Dec 2026 13:21:52 +0100 (CET)
+From: Markus Probst <markus.probst@posteo.de>
+Date: Fri, 04 Dec 2026 12:21:54 +0000
+Subject: [PATCH v2 1/4] dt-bindings: leds: Add synology disk led controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,152 +63,257 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-synology_disk_leds-v2-1-12815785ff8b@posteo.de>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+In-Reply-To: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4612;
+ i=markus.probst@posteo.de; h=from:subject:message-id;
+ bh=VZN2qVI6ut3LvVIvuKC/Jxy00DtGjIDifcAuBvV9ZCA=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBcMtyfzz68CFyA6EuBpeSrTLJBt0J8m3f8I
+ tGQTf+fHg+JAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9JElhAArrRMdJ/TtLYtps4CFfDoHa1p5AEw20M
+ ukeNaWt8Dy8aqNUYWTsxiHBtGmRCbCQ7Wx+rcVEo0gkCrPa96TTMqFBOqEpDBplPYOTKvv4kX5C
+ jmX1dVW4YZNTRRmw0yvHspLxZL+8VQ9dlZhJhOwIqR5OIadeNxYEsqlOKBWyAnWvpVMbUZxZEsL
+ Xy/Y/pNRUwvnb63jMbrpeqT+ABa+NfyXnr1xXSLwxE2gTqSX4srbv1lBlZAT52q8DkMSzDNOkZz
+ G4k/mtmznCa8/Ulfu6pPhbNAKndnA33eQGchU7SiDrmSFd+lruYT6QTY0CiUB7jFLWT6eX4dF+J
+ 6V12VOfP1zEmI7xWPtgw/YUOrRlLO0Az2nAQMriqVJrBaAPjMEwIcJb0ruKC4T4tIEtQuJWoHA9
+ 2eyRIxbQHwNMEOz5OevPr3x7eCmnIDwDawHhO0TgQLJLHGguJYl9qx9Z2BbcvayWiny1wxRDEDf
+ 2PYf11u4uJlT+9rCn6dgAHrn1yL8Hmbc+XdXYsTiXSDH7C/ekaHAHcFJj1Zjg9M6gmZ/tRy6LWT
+ PrWOBubZrBsboUBOydNKGBp9RcKNo30STtzv5RBUqJx+8C2HroLOkgBZuLtfUnwKrQMelQuVy5T
+ hRa4u01v1QryLW62AfNsXrUhoKI62yaoSFsIlg+PcxirMIAWRWy8=
+X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
+ fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+  keydata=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
+  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-From: Manik Bajpai <manik.bajpai@intel.com>
+Add devicetree bindings for the synology disk led controller. It uses
+the Atmega1608 microcontroller with I2C interface.
 
-Serialise access to vma_list in struct ipu6_mmu.
+The led controller supports up to 24 leds. It is common that multiple leds
+in Synology devices share the same slot and thus are grouped as multicolor
+led.
 
-Fixes: 9163d83573e4 ("media: intel/ipu6: add IPU6 DMA mapping API and MMU table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Manik Bajpai <manik.bajpai@intel.com>
+Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
-Changes since v1:
-- Simplify the commit message.
-- Drop the Assisted-by: tag and add Cc: stable.
-- Unlock vma_lock before the cache flush in ipu6_dma_sync_single().
-- Use guard() and scoped_guard() instead of explicit mutex_lock()/mutex_unlock().
+ .../bindings/leds/synology,disk-leds.yaml          | 151 +++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
 
- drivers/media/pci/intel/ipu6/ipu6-dma.c | 44 +++++++++++++++----------
- drivers/media/pci/intel/ipu6/ipu6-mmu.c |  1 +
- drivers/media/pci/intel/ipu6/ipu6-mmu.h |  2 ++
- 3 files changed, 29 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-dma.c b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-index 91c3c978387c..e45fd5e10f18 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <linux/cacheflush.h>
-+#include <linux/cleanup.h>
- #include <linux/dma-mapping.h>
- #include <linux/iova.h>
- #include <linux/list.h>
-@@ -119,15 +120,18 @@ void ipu6_dma_sync_single(struct ipu6_bus_device *sys, dma_addr_t dma_handle,
- 	struct vm_info *info;
- 	struct ipu6_mmu *mmu = sys->mmu;
- 
--	info = get_vm_info(mmu, dma_handle);
--	if (WARN_ON(!info))
--		return;
-+	scoped_guard(mutex, &mmu->vma_lock) {
-+		info = get_vm_info(mmu, dma_handle);
-+		if (WARN_ON(!info))
-+			return;
- 
--	offset = dma_handle - info->ipu6_iova;
--	if (WARN_ON(size > (info->size - offset)))
--		return;
-+		offset = dma_handle - info->ipu6_iova;
-+		if (WARN_ON(size > (info->size - offset)))
-+			return;
+diff --git a/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+new file mode 100644
+index 000000000000..2c2e1e35c265
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+@@ -0,0 +1,151 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/synology,disk-leds.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+		vaddr = info->vaddr + offset;
-+	}
- 
--	vaddr = info->vaddr + offset;
- 	clflush_cache_range(vaddr, size);
- }
- EXPORT_SYMBOL_NS_GPL(ipu6_dma_sync_single, "INTEL_IPU6");
-@@ -215,7 +219,8 @@ void *ipu6_dma_alloc(struct ipu6_bus_device *sys, size_t size,
- 	info->pages = pages;
- 	info->ipu6_iova = *dma_handle;
- 	info->size = size;
--	list_add(&info->list, &mmu->vma_list);
-+	scoped_guard(mutex, &mmu->vma_lock)
-+		list_add(&info->list, &mmu->vma_list);
- 
- 	return info->vaddr;
- 
-@@ -255,22 +260,23 @@ void ipu6_dma_free(struct ipu6_bus_device *sys, size_t size, void *vaddr,
- 	if (WARN_ON(!iova))
- 		return;
- 
--	info = get_vm_info(mmu, dma_handle);
--	if (WARN_ON(!info))
--		return;
-+	scoped_guard(mutex, &mmu->vma_lock) {
-+		info = get_vm_info(mmu, dma_handle);
-+		if (WARN_ON(!info))
-+			return;
- 
--	if (WARN_ON(!info->vaddr))
--		return;
-+		if (WARN_ON(!info->vaddr))
-+			return;
- 
--	if (WARN_ON(!info->pages))
--		return;
-+		if (WARN_ON(!info->pages))
-+			return;
- 
--	list_del(&info->list);
-+		list_del(&info->list);
-+		pages = info->pages;
-+	}
- 
- 	size = PAGE_ALIGN(size);
- 
--	pages = info->pages;
--
- 	vunmap(vaddr);
- 
- 	for (i = 0; i < PHYS_PFN(size); i++) {
-@@ -304,6 +310,8 @@ int ipu6_dma_mmap(struct ipu6_bus_device *sys, struct vm_area_struct *vma,
- 	size_t i;
- 	int ret;
- 
-+	guard(mutex)(&mmu->vma_lock);
++title: Synology disk led controller
 +
- 	info = get_vm_info(mmu, iova);
- 	if (!info)
- 		return -EFAULT;
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-mmu.c b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-index f21f3a1e5356..c1c1bd3079dd 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-@@ -689,6 +689,7 @@ struct ipu6_mmu *ipu6_mmu_init(struct device *dev,
- 	mmu->mmid = mmid;
- 	mmu->ready = false;
- 	INIT_LIST_HEAD(&mmu->vma_list);
-+	mutex_init(&mmu->vma_lock);
- 	spin_lock_init(&mmu->ready_lock);
- 
- 	ret = mmu->ops->init_hw_data(mmu, dev, base);
-diff --git a/drivers/media/pci/intel/ipu6/ipu6-mmu.h b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-index ff113384c126..1db67f131fba 100644
---- a/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-+++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-@@ -5,6 +5,7 @@
- #define IPU6_MMU_H
- 
- #include <linux/list.h>
-+#include <linux/mutex.h>
- #include <linux/spinlock_types.h>
- #include <linux/types.h>
- 
-@@ -186,6 +187,7 @@ struct ipu6_mmu {
- 
- 	struct ipu6_dma_mapping *dmap;
- 	struct list_head vma_list;
-+	struct mutex vma_lock; /* Serialize vma_list add/del/lookup */
- 
- 	struct page *trash_page;
- 	dma_addr_t pci_trash_page; /* IOVA from PCI DMA services (parent) */
++maintainers:
++  - Markus Probst <markus.probst@posteo.de>
++
++description: |
++  Led controller used for disk leds in Synology devices. It uses the
++  Atmega1608 microcontroller with I2C interface.
++
++properties:
++  compatible:
++    const: synology,disk-leds
++
++  reg:
++    maxItems: 1
++
++patternProperties:
++  "^disk-[0-9]+$":
++    type: object
++    $ref: leds-class-multicolor.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      "#address-cells":
++        const: 1
++
++      "#size-cells":
++        const: 0
++
++    patternProperties:
++      "^led@[0-9a-f]+$":
++        type: object
++        additionalProperties: false
++
++        properties:
++          reg:
++            description: Index of the LED.
++            minimum: 0
++            maximum: 23
++
++          color:
++            description: Color of the LED.
++            $ref: /schemas/types.yaml#/definitions/uint32
++            minimum: 0
++            maximum: 14
++
++        required:
++          - reg
++          - color
++
++    required:
++      - "#address-cells"
++      - "#size-cells"
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        led-controller@60 {
++            compatible = "synology,disk-leds";
++            reg = <0x60>;
++
++            disk-1 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <1>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@0 {
++                    reg = <0>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@1 {
++                    reg = <1>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++
++            disk-2 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <2>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@2 {
++                    reg = <2>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@3 {
++                    reg = <3>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++
++            disk-3 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <3>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@4 {
++                    reg = <4>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@5 {
++                    reg = <5>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++
++            disk-4 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <4>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@6 {
++                    reg = <6>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@7 {
++                    reg = <7>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++        };
++    };
 
-base-commit: 04b69b3a8acc04460cebf03820e2ee1ec77b549b
 -- 
-2.53.0
+2.56.1
 
