@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387143;
-	b=1br3SfuMdWSkLFldT1inLBN/0lhcgCree+6qaeIIc0NifFRpkDhSho8XYkxgXK87OZvb
-	 03oZ6X5mKURBwWKfc9lrQxmbRWK3bBSgWV1dhyO0Z7Lt8IIcWX9dKvfGsTha4kd2OHQtf
-	 CeiN/EO3uhGUz6KpW6teu5o/aQIUvPNAqu4VgQ1gSDJ/uufyL8iIIrw3mg2v15ojxm7Cb
-	 uB3gNHtqGnIMsCTBuytNIJCV7Tm+j/DJHwRsGyIqrFEeoSD4eo4jjo20R9BLrxKC/PPSu
-	 E9Mz2b0SPo3l1gnZqb6rinzhqo3MgDnW4Y+H1ZsJCeLB1cEtJxGmLQC9pPx6hNLEkuA==
+	t=1796387138;
+	b=zhs1IqjcbZum7Dph8BHlsoapI8rbjYQa8xMm1s0dCG9YibQCXIBKCMdLSbrqbxWFjCxR
+	 Z3j2cDbi0nNAYbzX9rU0mZB+sjfh7iGmcY25oizd9xSJ5+QRoKfbm/WWY/lFZNX4yw7oY
+	 lAHvoqX9b+rb3PZ9FsYsN7PpPHnaRbMglxQl9uUHA1be24BYVeu3bHcbzFEr8iuCGXBYj
+	 EM0rSJ0GXt4dHHfFqf730SVCVFvnPl6VitnnZ1F0mUxI+UNE2rJghN5qO64bqQqfeoFEK
+	 Q33kf/6NYUpZBrO01kIYnGduqpFkj492RNUzL6b6Ll9ly9ny6EO/y8KARV/qREJf6QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387138;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=CzUT8MILrMo7SLfsm+r/YP6OIRy5vh3JaSX8ZJr1R9s=;
-	b=vn36DLHP5tbsiLtweBY8P2ue0OjvEcmkz+V7Hz2lT84KEaU4qlEmx8h3p632pvix49Yy
-	 YuA8N9H0AM784ywO5Q1cvVEbkpR9g25KExZNrdMBXuO007A+5pDfadQUxfe4hnSWuI18E
-	 sY9joF0ABAQHcCRl4pK+hpJshe/Glt9MVzL7b09PJj3fJbJvHJOCCTOs9jcON0qgJwF7B
-	 u2Y9WpqouwB2izz1iVzUr+WFKeQAJC8jPuvlK86IpUknVSDWy5njXmX6hS9l+MJEqVnVh
-	 y3Y1Zo39nkvwbHDu2gMrEFr+vOvX+Xl93wkuoIJpA0ezMbnhjhgzHbxoF47c65oDaFw==
+	bh=azK9zB3TdNNcU/YQ/hoT7X8ocPoBFCXDNBNW32rEhEg=;
+	b=ioOcswehvXsrpYIEvjaGYIdthqVYENx1Qr1mnqeG/ucsgLo6IJPooUhHn/7CgNrfu7ZE
+	 LcGwrnfuY9f4hqE6dOD2J3IrkLoMIojDn180Vu8LFzgSFJZCaTpNVmu/q6m7j+McuaG5Q
+	 4EPHeQgLAMNqgHKRH6KbCpyUvVr0qtfvBJSGKtrEKE03w4ecXyE5wg/oTmJK3UgMJ6+CD
+	 KgPDVt2FId6MhIuXJVtarVxxXjPweQ04E16hhSkiKcgvxnjFLiKOUAvIVEttht4ULKoin
+	 Ivq7BjBr7Tseu4znG/GFcp3aXF+SLMnEgi5/KZPbQ0Ed72IoeesWJoHkhGGQV185AUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIO0MzfE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBnna+J9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A81B606A334
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:25:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIO0MzfE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDE11F00897;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE0B606A322;
 	Fri,  4 Dec 2026 12:25:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBnna+J9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0571F000CE;
+	Fri,  4 Dec 2026 12:25:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387143;
-	bh=CzUT8MILrMo7SLfsm+r/YP6OIRy5vh3JaSX8ZJr1R9s=;
+	s=k20260515; t=1796387138;
+	bh=azK9zB3TdNNcU/YQ/hoT7X8ocPoBFCXDNBNW32rEhEg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XIO0MzfEHdtzC5Jh7Hwvp42P5xxdtFQzTOsAbCN91NdnqboK5677k4KpfVD/pq3nX
-	 F/1RxHkCF3IrWY/MctNWm/gOSNcFOGZkNqbjcXw3GRL8fN752ki31Npi4X34XbhOOk
-	 Xd2NQvM05LjSjDDyufPqes4ckV72rxGIgN2XaZYfEBV2He7/O357aFVXQ0B1srgvGC
-	 ID8ifDNT9smc7XDUYWPbyvLlVyFNNvh4PZaE7vgO3CerVPJiN8RjsBHyg+zkZ31smd
-	 WcvirisG6l6efHTK092HbDYrbAEdkkpvJtY91yeu7zqQOk+fyvpDl4SZWIwwsKnE/a
-	 NR/k69a2YBDaw==
-Message-ID: <786ba304-29b6-43ed-8bcf-aefcbaa001a9@kernel.org>
-Date: Fri, 4 Dec 2026 13:25:34 +0100
+	b=mBnna+J9LkY9FWMvEc6WczG2Y5G03C/Hl/of8vhaJI/LNBYy3tfTc4BfeMetl8IoF
+	 FHhbEdhywsukRpHSyz4BBU5noFzovnwDomMRx/kWF7/+uMYZH3jhPzmmU0iuGSKJeD
+	 cLKC1kWUv+XJNqvsF1so4kCcf0LSYxiNyqVGeAlvqwvQIPL7zfemwOmpoXIfMVLIzy
+	 0N9T43JgzQSOg+Rolm+CheaDKluO3XyTnBS0BQiJ+YWfJkiOEj3JLr9cG6CxuL8nDl
+	 P0b4lpUpNtNOe/BC6ud3+N65X9N9rryuZQUcta6s+0WWz85qyJ0gEvJyV3LTnqUBnm
+	 xqJXZ/RINdg0g==
+Message-ID: <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
+Date: Fri, 4 Dec 2026 14:25:27 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,291 +52,982 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] mm/migrate: don't batch the TLB flush when there is
- nothing to batch
-To: Zhiteng Qiu <qiuzhiteng@hygon.cn>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>,
- Xin Hao <xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>,
- Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>,
- Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>,
- Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261203181741.2318590-1-qiuzhiteng@hygon.cn>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
+ driver
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, bod@kernel.org,
+ linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+ abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+ Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+ Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
+From: Georgi Djakov <djakov@kernel.org>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261203181741.2318590-1-qiuzhiteng@hygon.cn>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 19:17, Zhiteng Qiu wrote:
-> NUMA balancing migrates one folio at a time, but since commit
-> 7e12beb8ca2a ("migrate_pages: batch flushing TLB") it still unmaps with
-> TTU_BATCH_FLUSH like any other MIGRATE_ASYNC migration.  When the batch
-> holds one small folio mapped only once, there is nothing to batch, and
-> the batched unmap can leave mm->tlb_flush_batched pending, so the NUMA
-> scanner's next change_pte_range() can call flush_tlb_mm() before
-> changing the PTE table.  With migrations running concurrently, that
-> state keeps being refilled, and on this workload the scanner often
-> flushes the whole mm as it walks the PTE tables.
+Hi Atanas,
+
+On 12/4/26 9:53 AM, Atanas Filipov wrote:
+> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
+> vote bandwidth on their camera NoC port to DDR and on the camera AHB
+> path. The driver sets the camera NoC AXI and AHB clock rates from the
+> aggregated votes, and the rail level through an OPP table.
 > 
-> This slows scanning and keeps mm->tlb_flush_pending raised longer.  On
-> x86, a migration that unmaps a PROT_NONE PTE while mm->tlb_flush_pending
-> is set gets true from pte_accessible() and needs a flush too.  Without
-> INVLPGB, the resulting arch_tlbbatch_flush() is a full flush.  The two
-> feed each other.  In one run, 33% of the migrations overlapped a scan
-> pass, although passes covered only 9% of the time.
+> On every runtime resume the driver writes the static QoS settings and
+> enables the camera NoC error interrupt.
 > 
-> On a two-socket Hygon 7447V (384 logical CPUs, 12 NUMA nodes), both
-> kernels used the same v7.4-rc4-based mm-unstable tree and the same two
-> Hygon die and LLC topology fixes.  The benchmark combined pointer
-> chasing and allocations across 384 threads on a 120 GiB anonymous
-> working set backed by 4 KiB pages.  For each seed, both kernels ran
-> for 180 seconds with NUMA balancing on and 180 seconds with it off.
-> 
->              Throughput (million operations/s)       TLB IRQs/migrated page
->              balancing on       balancing off           balancing on
->   seed       base   patched      base   patched          base   patched
->   1013      17.41     27.88     26.85     26.98         207.5      29.8
->   1019      18.46     29.12     26.60     27.08         199.7      26.1
->   1021      25.57     28.33     27.08     26.85         181.0      29.1
-> 
-> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-> across the three seeds.  With balancing off, the changes were +0.5%,
-> +1.8% and -0.8%.  The last two columns divide the system-wide increase
-> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-> in numa_pages_migrated in /proc/vmstat over the same run.
-> 
-> Let migrate_pages_batch() choose the unmap flags for asynchronous
-> migration.  If a mapped folio is selected for a batched flush, set
-> flush_deferred and keep it set across retry passes.  This lets the tail
-> share any flush already queued.  Otherwise, when only one small folio
-> remains and folio_maybe_mapped_shared() is false, omit TTU_BATCH_FLUSH
-> so try_to_migrate_one() uses ptep_clear_flush().  Large folios keep
-> their existing behavior.  For PMD-mapped THPs, set_pmd_migration_entry()
-> flushes regardless of TTU_BATCH_FLUSH.
-> 
-> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 > ---
-> Changes in v5:
->  - Incorporated Andrew Morton's fix to v4, following David
->    Hildenbrand's review. Pass the current list to folio_migrate_ttu_flags()
->    and explain each batching condition next to its check.
->  - Rebased on mm-unstable e685fdf67323. migrate_pages_batch() now moves
->    source folios from the input list to pending_folios as it allocates
->    destinations. The unmap loop walks new_folios, so check that list
->    when deciding whether the current folio is the last one.
->  - Track flush_deferred throughout the batch, including retry passes.
->    A singular new_folios list says nothing about earlier folios. If a
->    mapped folio was selected for a batched flush, keep batching the
->    tail so it can share any flush the earlier unmap queued. Unmapped
->    folios do not set the flag, so the sole mapped tail of a split THP
->    can still take the direct path.
->  - The batching decision changed since v4, so please review it afresh.
+>   drivers/media/platform/qcom/Kconfig           |   1 +
+>   drivers/media/platform/qcom/Makefile          |   1 +
+>   drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
+>   drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
+>   .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 670 ++++++++++++++++++
+>   .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 127 ++++
+>   include/media/qcom-cam-icc.h                  |  26 +
+>   7 files changed, 843 insertions(+)
+>   create mode 100644 drivers/media/platform/qcom/cam-icc/Kconfig
+>   create mode 100644 drivers/media/platform/qcom/cam-icc/Makefile
+>   create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c
+>   create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h
+>   create mode 100644 include/media/qcom-cam-icc.h
 > 
-> Changes in v4:
->  - Compute the try_to_migrate() flags in migrate_pages_batch() with a
->    helper and pass them to migrate_folio_unmap() instead of a bool, as
->    suggested by David.
->  - Go back to v2's check, limited to small folios, using
->    folio_maybe_mapped_shared() as Zi suggested.  folio_mapcount() would
->    stop being a good hint for large folios once try_to_unmap() batches
->    them better (David).
->  - Shorter comment (Zi).
-> 
-> Changes in v3:
->  - Use folio_mapcount() for the check, as Ying suggested.
->  - Cut the changelog down.
-> 
-> Changes in v2:
->  - Pass the try_to_migrate() flags directly and use single_folio in
->    the VM_WARN_ON_ONCE(), as suggested by Ying.
->  - Rewrote the changelog after looking into why b99a342d4f11 does not
->    avoid the flush here.
-> 
-> v4: https://lore.kernel.org/r/20261112010357.2739389-1-qiuzhiteng@hygon.cn
-> v3: https://lore.kernel.org/r/20261109122915.2150586-1-qiuzhiteng@hygon.cn
-> v2: https://lore.kernel.org/r/20261107143456.1590658-1-qiuzhiteng@hygon.cn
-> v1: https://lore.kernel.org/r/20261106041628.1177963-1-qiuzhiteng@hygon.cn
-> 
-> Earlier measurements on v7.3, on x86 without INVLPGB, used the v4 check:
-> 
->                                      v7.3          patched
->   throughput loss from balancing     13.0-16.5%    0.5-6.3%
->   TLB interrupts per migrated page   202-210       12.7-13.6
->   average scanner mmu_gather time    ~90 ms        ~6.7 ms
-> 
-> The mmu_gather times were measured in separate instrumented runs.
-> 
-> On mm-new with v4, three balancing on/off pairs gave a 1.9-2.9%
-> loss and 13.2-14.6 TLB interrupts per migrated page.
-> 
-> In a KVM guest with 192 vCPUs and a 60 GiB working set, throughput
-> with balancing on changed by -6.6%, -0.1% and +5.5% for the same
-> three seeds.  The median change was -0.1%.  In the baseline pilot,
-> the two runs with balancing on differed by 4.5% of their mean.
-> 
-> Both kernels were also tested with identical instrumentation in an
-> 8-vCPU, 8 GiB KVM guest with two NUMA nodes.
-> 
->  - When move_pages() migrated one private 4 KiB page, the baseline
->    deferred the PTE flush.  Later, flush_tlb_batched_pending() flushed
->    the whole mm.  The trace identified the mm but did not record the
->    caller.  The patched kernel used ptep_clear_flush() on that PTE.
->  - After a forced 2 MiB THP split, only the last of 512 sub-folios was
->    still mapped.  The baseline deferred its PTE flush, while the
->    patched kernel flushed it directly.
->  - Both kernels selected TTU_BATCH_FLUSH for all eight privately
->    mapped folios in one batch, including the last folio.
->  - Both kernels selected TTU_BATCH_FLUSH for an intact 2 MiB THP.
->    The PTE-level probe did not fire in this test.
-> 
-> A 60-second CONFIG_DEBUG_VM stress test raced NUMA balancing with
-> fork(), MADV_DONTNEED and move_pages().  Its data checks passed on
-> both kernels.
-> 
-> In separate two-node guest tests, all six mm migration selftests
-> passed on both kernels. All 14 available LTP move_pages and
-> migrate_pages test programs also passed on both kernels.
-> 
-> No Fixes: tag, as this is a performance trade-off that has been there
-> since v6.3 and nobody has reported it as a regression.  Happy to add
-> one if you think it should have one.
-> 
->  mm/migrate.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
->  1 file changed, 43 insertions(+), 3 deletions(-)
-> 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 96b66a272..731d66110 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -1229,9 +1229,37 @@ static void migrate_folio_done(struct folio *src,
->  		folio_put(src);
->  }
->  
-> +static enum ttu_flags folio_migrate_ttu_flags(struct folio *folio,
-> +					      enum migrate_mode mode,
-> +					      struct list_head *new_folios,
-> +					      bool flush_deferred)
 
-Two tabs please.
+This is an interconnect provider with bindings under bindings/interconnect/, but
+you put it in drivers/media/platform/qcom/, why? Maybe you should move it to
+drivers/interconnect/qcom/
 
+> diff --git a/drivers/media/platform/qcom/Kconfig b/drivers/media/platform/qcom/Kconfig
+> index 4f4d3a68e6e5..95ea812c4996 100644
+> --- a/drivers/media/platform/qcom/Kconfig
+> +++ b/drivers/media/platform/qcom/Kconfig
+> @@ -4,4 +4,5 @@ comment "Qualcomm media platform drivers"
+>   
+>   source "drivers/media/platform/qcom/camss/Kconfig"
+>   source "drivers/media/platform/qcom/iris/Kconfig"
+> +source "drivers/media/platform/qcom/cam-icc/Kconfig"
+>   source "drivers/media/platform/qcom/venus/Kconfig"
+> diff --git a/drivers/media/platform/qcom/Makefile b/drivers/media/platform/qcom/Makefile
+> index ea2221a202c0..f5b95ba6dd98 100644
+> --- a/drivers/media/platform/qcom/Makefile
+> +++ b/drivers/media/platform/qcom/Makefile
+> @@ -1,4 +1,5 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   obj-y += camss/
+>   obj-y += iris/
+> +obj-y += cam-icc/
+>   obj-y += venus/
+> diff --git a/drivers/media/platform/qcom/cam-icc/Kconfig b/drivers/media/platform/qcom/cam-icc/Kconfig
+> new file mode 100644
+> index 000000000000..8fae973ce1b0
+> --- /dev/null
+> +++ b/drivers/media/platform/qcom/cam-icc/Kconfig
+> @@ -0,0 +1,14 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +config QCOM_CAM_ICC
+> +	tristate "Qualcomm Titan camera NoC core driver"
+> +	depends on ARCH_QCOM || COMPILE_TEST
+> +	depends on COMMON_CLK && PM
+> +	depends on INTERCONNECT
+> +	select PM_OPP
+> +	default ARCH_QCOM
+> +	help
+> +	  Core driver for the camera NoC of Qualcomm SoCs. It manages the
+> +	  camera NoC resources shared by the camera drivers (CAMSS).
+> +
+> +	  To compile this driver as a module, choose M here: the module
+> +	  will be called qcom-cam-icc.
+> diff --git a/drivers/media/platform/qcom/cam-icc/Makefile b/drivers/media/platform/qcom/cam-icc/Makefile
+[..]
+> +++ b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.c
+> @@ -0,0 +1,670 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/interconnect-provider.h>
+> +#include <linux/interconnect.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+> +#include <linux/math64.h>
+> +#include <linux/minmax.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/of_platform.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm_domain.h>
+> +#include <linux/pm_opp.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/property.h>
+> +#include <linux/slab.h>
+> +
+> +#include <media/qcom-cam-icc.h>
+> +
+> +#include "qcom-cam-icc-core.h"
+> +
+> +#define QCOM_CAM_ICC_MIN_BW_KBPS	3000000
+
+Why is this 3GB/s floor? Why not use kBps_to_icc() or MBps_to_icc() etc?
+
+> +#define QCOM_CAM_ICC_BUS_WIDTH		32
+> +#define QCOM_CAM_ICC_MARGIN_PCT		20
+
+Please explain this 20% margin? Is it an arbitrary number?
+
+> +#define QCOM_CAM_ICC_CFG_KBPS		76800
+> +#define QCOM_CAM_ICC_AHB_RATE		80000000
+> +/* Set minimum bandwidth required to keep data path functional */
+> +#define QCOM_CAM_ICC_HF_MIN_KBPS	1
+
+What actually needs the MM NoC up while the camera NoC is resumed - maybe the
+QoS writes? The "SF" path gets no such vote?
+
+> +
+> +#define QCOM_CAM_ICC_ERL_MAINCTL		0x08
+> +#define QCOM_CAM_ICC_ERL_MAINCTL_STALL_EN	BIT(0)
+> +#define QCOM_CAM_ICC_ERL_MAINCTL_FAULT_EN	BIT(1)
+> +#define QCOM_CAM_ICC_ERL_ERRCLR			0x18
+> +#define QCOM_CAM_ICC_ERL_ERRLOG0		0x20
+> +#define QCOM_CAM_ICC_ERL_ERRLOG0_CODE		GENMASK(10, 8)
+> +#define QCOM_CAM_ICC_ERL_ERRLOG1		0x28
+> +
+> +struct qcom_cam_icc {
+> +	struct device *dev;
+> +	const struct qcom_cam_icc_data *data;
+> +	void __iomem *base;
+> +	int irq;
+> +	u32 irq_mask;
+> +	struct clk_bulk_data *clks;
+> +	int num_clks;
+> +	struct clk *axi_clk;
+> +	struct clk *ahb_clk;
+> +	struct icc_provider provider;
+> +	struct icc_onecell_data *icc_data;
+> +	u64 axi_rate;
+> +	unsigned long ahb_rate;
+> +	struct dev_pm_domain_list *pd_list;
+> +	struct dev_pm_domain_list *rail_pd_list;
+> +	struct icc_path *cfg_path;
+> +	struct icc_path *hf_path;
+> +};
+> +
+> +static int qcom_cam_icc_icc_aggregate(struct icc_node *node, u32 tag, u32 avg_bw,
+> +				      u32 peak_bw, u32 *agg_avg, u32 *agg_peak)
 > +{
-> +	if (mode != MIGRATE_ASYNC)
-> +		return 0;
+> +	const struct qcom_cam_icc_node *desc = node->data;
 > +
-> +	/* Merge with the flush an earlier folio of this batch queued. */
-> +	if (flush_deferred)
-> +		return TTU_BATCH_FLUSH;
+> +	if (desc->merge == QCOM_CAM_ICC_MERGE_SUM_INTERLEAVE) {
+> +		avg_bw /= 2;
+> +		peak_bw /= 2;
+> +	}
+
+Please explain this aggregation policy. With one or two equal clients behind an
+internal node, the un-halved port value wins. Looks like halving only matters from
+three clients up. Is that the intended behavior?
+
 > +
-> +	/* A batch with multiple folios can benefit from a batched flush. */
-> +	if (!list_is_singular(new_folios))
-> +		return TTU_BATCH_FLUSH;
-> +
-> +	/* Keep the existing flush behavior for large folios. */
-> +	if (folio_test_large(folio))
-> +		return TTU_BATCH_FLUSH;
-> +
-> +	/* A shared mapping can have more than one PTE to flush. */
-> +	if (folio_maybe_mapped_shared(folio))
-> +		return TTU_BATCH_FLUSH;
+> +	*agg_avg += avg_bw;
+> +	*agg_peak = max(*agg_peak, peak_bw);
 > +
 > +	return 0;
 > +}
 > +
->  /* Obtain the lock on page, remove all ptes. */
->  static int migrate_folio_unmap(struct folio *src, struct folio *dst,
-> -		enum migrate_mode mode, struct list_head *ret)
-> +		enum migrate_mode mode, enum ttu_flags ttu,
-> +		struct list_head *ret)
->  {
->  	int rc = -EAGAIN;
->  	int old_folio_state = 0;
-> @@ -1345,7 +1373,7 @@ static int migrate_folio_unmap(struct folio *src, struct folio *dst,
->  		/* Establish migration ptes */
->  		VM_BUG_ON_FOLIO(folio_test_anon(src) &&
->  			       !folio_test_ksm(src) && !anon_vma, src);
-> -		try_to_migrate(src, mode == MIGRATE_ASYNC ? TTU_BATCH_FLUSH : 0);
-> +		try_to_migrate(src, ttu);
->  		old_folio_state |= FOLIO_WAS_MAPPED;
->  	}
->  
-> @@ -1858,6 +1886,8 @@ static int migrate_pages_batch(struct list_head *from,
->  	LIST_HEAD(unmap_folios);
->  	LIST_HEAD(dst_folios);
->  	bool nosplit = (reason == MR_NUMA_MISPLACED);
-> +	bool flush_deferred = false;
-> +	enum ttu_flags ttu;
->  
->  	VM_WARN_ON_ONCE(mode != MIGRATE_ASYNC &&
->  			!list_empty(from) && !list_is_singular(from));
-> @@ -2020,7 +2050,17 @@ static int migrate_pages_batch(struct list_head *from,
->  
->  			cond_resched_tasks_rcu_qs();
->  
-> -			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
-> +			ttu = folio_migrate_ttu_flags(folio, mode,
-> +						      &new_folios, flush_deferred);
-> +			/*
-> +			 * A folio that looks mapped here may leave a flush
-> +			 * queued, which the rest of the batch can merge with.
-> +			 */
-> +			if (ttu == TTU_BATCH_FLUSH && folio_mapped(folio))
-> +				flush_deferred = true;
+> +static u64 qcom_cam_icc_axi_rate(struct qcom_cam_icc *camnoc)
+> +{
+> +	const struct qcom_cam_icc_data *data = camnoc->data;
+> +	u64 bw = 0;
+> +	size_t i;
+> +
+> +	for (i = 0; i < data->num_nodes; i++) {
+> +		const struct qcom_cam_icc_node *desc = &data->nodes[i];
+> +		struct icc_node *node = camnoc->icc_data->nodes[desc->id];
+> +
+> +		if (!desc->rate_node || !node)
+> +			continue;
+> +
+> +		bw = max_t(u64, bw, max(node->avg_bw, node->peak_bw));
+> +	}
+> +
+> +	if (!bw)
+> +		return 0;
+> +
+> +	bw += div_u64(bw * QCOM_CAM_ICC_MARGIN_PCT, 100);
+> +	bw = max_t(u64, bw, QCOM_CAM_ICC_MIN_BW_KBPS);
+> +
+> +	return div_u64(bw * 1000, QCOM_CAM_ICC_BUS_WIDTH);
+> +}
+> +
+> +static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, u64 rate)
+> +{
+> +	unsigned long freq = min_t(u64, rate, ULONG_MAX);
+> +	struct dev_pm_opp *opp;
+> +	int ret;
+> +
+> +	if (!rate) {
+> +		ret = clk_set_min_rate(camnoc->axi_clk, 0);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = clk_set_rate(camnoc->axi_clk, 0);
+> +		if (ret)
+> +			return ret;
+> +
+> +		return dev_pm_opp_set_opp(camnoc->dev, NULL);
+> +	}
+> +
+> +	opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
+> +	if (IS_ERR(opp))
+> +		opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
+> +	if (IS_ERR(opp))
+> +		return PTR_ERR(opp);
+> +
+> +	ret = dev_pm_opp_set_opp(camnoc->dev, opp);
+> +	dev_pm_opp_put(opp);
+> +
+> +	return ret;
+> +}
 
-Curious ... why do we even have to unmap if ... already unmapped? :)
+Have you tried to run this with a real client and PROVE_LOCKING enabled?
 
+> +
+> +static int qcom_cam_icc_update(struct qcom_cam_icc *camnoc)
+> +{
+> +	struct icc_node *ahb = camnoc->icc_data->nodes[camnoc->data->ahb_id];
+> +	unsigned long ahb_rate;
+> +	u64 rate;
+> +	int ret;
+> +
+> +	rate = qcom_cam_icc_axi_rate(camnoc);
+> +	ahb_rate = (ahb && (ahb->avg_bw || ahb->peak_bw)) ? QCOM_CAM_ICC_AHB_RATE : 0;
+> +	if (rate == camnoc->axi_rate && ahb_rate == camnoc->ahb_rate)
+> +		return 0;
+> +
+> +	if (rate != camnoc->axi_rate) {
+> +		ret = qcom_cam_icc_set_axi_rate(camnoc, rate);
+> +		if (ret)
+> +			return ret;
+> +
+> +		camnoc->axi_rate = rate;
+> +	}
+> +
+> +	if (ahb_rate != camnoc->ahb_rate) {
+> +		ret = clk_set_min_rate(camnoc->ahb_clk, ahb_rate);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = clk_set_rate(camnoc->ahb_clk, ahb_rate);
+> +		if (ret)
+> +			return ret;
 
+This will leave the AXI rate applied and cached if the AHB step fails?
 
--- 
-Cheers,
+> +
+> +		camnoc->ahb_rate = ahb_rate;
+> +	}
+> +
+> +	dev_dbg(camnoc->dev, "axi %llu Hz, cpas_ahb %lu Hz\n", rate, ahb_rate);
+> +
+> +	return 0;
+> +}
+> +
+> +static int qcom_cam_icc_icc_set(struct icc_node *src, struct icc_node *dst)
+> +{
+> +	struct qcom_cam_icc *camnoc = container_of(src->provider, struct qcom_cam_icc, provider);
+> +
+> +	return qcom_cam_icc_update(camnoc);
+> +}
+> +
+> +static int qcom_cam_icc_icc_get_bw(struct icc_node *node, u32 *avg, u32 *peak)
+> +{
+> +	*avg = 0;
+> +	*peak = 0;
+> +
+> +	return 0;
+> +}
+> +
+> +static int qcom_cam_icc_icc_link_path(struct qcom_cam_icc *camnoc,
+> +				      struct icc_node *node, const char *path)
+> +{
+> +	struct device_node *np = camnoc->dev->of_node;
+> +	struct icc_node_data *link_data;
+> +	struct of_phandle_args args;
+> +	struct icc_node *link;
+> +	int idx, ret;
+> +
+> +	idx = of_property_match_string(np, "interconnect-names", path);
+> +	if (idx < 0)
+> +		return idx;
+> +
+> +	ret = of_parse_phandle_with_args(np, "interconnects", "#interconnect-cells", idx * 2,
+> +					 &args);
+> +	if (ret)
+> +		return ret;
+> +
+> +	link_data = of_icc_get_from_provider(&args);
+> +	of_node_put(args.np);
+> +	if (IS_ERR(link_data))
+> +		return PTR_ERR(link_data);
+> +
+> +	link = link_data->node;
+> +	kfree(link_data);
+> +
+> +	return icc_link_nodes(node, &link);
+> +}
+> +
+> +static struct icc_node_data *qcom_cam_icc_xlate(const struct of_phandle_args *spec, void *data)
+> +{
+> +	struct icc_node_data *ndata;
+> +	struct icc_node *node;
+> +
+> +	node = of_icc_xlate_onecell(spec, data);
+> +	if (IS_ERR(node))
+> +		return ERR_CAST(node);
+> +
+> +	ndata = kzalloc_obj(*ndata);
+> +	if (!ndata)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	ndata->node = node;
+> +	ndata->tag = spec->args[1];
+> +
+> +	return ndata;
+> +}
 
-David
+Looks like a copy of the existing qcom_icc_xlate_extended()
+
+> +
+> +static int qcom_cam_icc_icc_init(struct qcom_cam_icc *camnoc)
+> +{
+> +	const struct qcom_cam_icc_data *data = camnoc->data;
+> +	struct icc_provider *provider = &camnoc->provider;
+> +	struct icc_onecell_data *icc_data;
+> +	size_t i;
+> +	int ret;
+> +
+> +	icc_data = devm_kzalloc(camnoc->dev, struct_size(icc_data, nodes, data->num_ids),
+> +				GFP_KERNEL);
+> +	if (!icc_data)
+> +		return -ENOMEM;
+> +
+> +	icc_data->num_nodes = data->num_ids;
+> +	camnoc->icc_data = icc_data;
+> +
+> +	provider->dev = camnoc->dev;
+> +	provider->set = qcom_cam_icc_icc_set;
+> +	provider->aggregate = qcom_cam_icc_icc_aggregate;
+> +	provider->get_bw = qcom_cam_icc_icc_get_bw;
+> +	provider->xlate_extended = qcom_cam_icc_xlate;
+
+Why not use qcom_icc_xlate_extended() ?
+
+> +	provider->data = icc_data;
+> +	icc_provider_init(provider);
+> +
+> +	for (i = 0; i < data->num_nodes; i++) {
+> +		const struct qcom_cam_icc_node *desc = &data->nodes[i];
+> +		struct icc_node *node;
+> +
+> +		node = icc_node_create_dyn();
+> +		if (IS_ERR(node)) {
+> +			ret = PTR_ERR(node);
+> +			goto err_remove_nodes;
+> +		}
+> +
+> +		ret = icc_node_set_name(node, provider, desc->name);
+> +		if (ret) {
+> +			icc_node_destroy(node->id);
+> +			goto err_remove_nodes;
+> +		}
+> +
+> +		node->data = (void *)desc;
+> +		icc_data->nodes[desc->id] = node;
+> +		icc_node_add(node, provider);
+> +	}
+> +
+> +	for (i = 0; i < data->num_nodes; i++) {
+> +		const struct qcom_cam_icc_node *desc = &data->nodes[i];
+> +
+> +		if (desc->link_path)
+> +			ret = qcom_cam_icc_icc_link_path(camnoc, icc_data->nodes[desc->id],
+> +							 desc->link_path);
+> +		else
+> +			ret = icc_link_nodes(icc_data->nodes[desc->id],
+> +					     &icc_data->nodes[desc->link]);
+> +		if (ret)
+> +			goto err_remove_nodes;
+> +	}
+> +
+> +	ret = icc_provider_register(provider);
+> +	if (ret)
+> +		goto err_remove_nodes;
+> +
+> +	return 0;
+> +
+> +err_remove_nodes:
+> +	icc_nodes_remove(provider);
+> +
+> +	return ret;
+> +}
+> +
+> +static void qcom_cam_icc_qos_init(struct qcom_cam_icc *camnoc)
+> +{
+> +	const struct qcom_cam_icc_data *data = camnoc->data;
+> +	size_t i;
+> +
+> +	for (i = 0; i < data->num_qos; i++)
+> +		writel(data->qos[i].value, camnoc->base + data->qos[i].offset);
+> +}
+> +
+> +static void qcom_cam_icc_irq_init(struct qcom_cam_icc *camnoc)
+> +{
+> +	const struct qcom_cam_icc_data *data = camnoc->data;
+> +	size_t i;
+> +
+> +	writel(data->sbm->clear_val, camnoc->base + data->sbm->clear_reg);
+> +
+
+We dereference data->sbm unconditionally while err_logger is optional. Maybe make it
+consistent?
+
+> +	for (i = 0; i < data->num_irq_errs; i++) {
+> +		const struct qcom_cam_icc_irq_err *err = &data->irq_errs[i];
+> +
+> +		writel(1, camnoc->base + err->base + err->clear_off);
+> +		writel(err->enable_val, camnoc->base + err->base + err->enable_off);
+> +	}
+> +
+> +	if (data->err_logger) {
+> +		writel(1, camnoc->base + data->err_logger->base + QCOM_CAM_ICC_ERL_ERRCLR);
+> +		writel(QCOM_CAM_ICC_ERL_MAINCTL_STALL_EN | QCOM_CAM_ICC_ERL_MAINCTL_FAULT_EN,
+> +		       camnoc->base + data->err_logger->base + QCOM_CAM_ICC_ERL_MAINCTL);
+> +	}
+> +
+> +	writel(camnoc->irq_mask, camnoc->base + data->sbm->enable_reg);
+> +}
+> +
+> +static void qcom_cam_icc_erl_handle(struct qcom_cam_icc *camnoc)
+> +{
+> +	void __iomem *erl = camnoc->base + camnoc->data->err_logger->base;
+> +	u32 log0 = readl(erl + QCOM_CAM_ICC_ERL_ERRLOG0);
+> +
+> +	dev_err_ratelimited(camnoc->dev, "slave error, code %lu, errlog0 %#x, errlog1 %#x\n",
+> +			    FIELD_GET(QCOM_CAM_ICC_ERL_ERRLOG0_CODE, log0), log0,
+> +			    readl(erl + QCOM_CAM_ICC_ERL_ERRLOG1));
+> +	writel(1, erl + QCOM_CAM_ICC_ERL_ERRCLR);
+> +}
+> +
+> +static irqreturn_t qcom_cam_icc_irq(int irq, void *dev_id)
+> +{
+> +	struct qcom_cam_icc *camnoc = dev_id;
+> +	const struct qcom_cam_icc_data *data = camnoc->data;
+> +	u32 status, pending;
+> +	size_t i;
+> +
+> +	if (pm_runtime_get_if_active(camnoc->dev) <= 0)
+> +		return IRQ_NONE;
+> +
+> +	status = readl(camnoc->base + data->sbm->status_reg);
+> +	pending = status & camnoc->irq_mask;
+> +	if (!pending) {
+> +		pm_runtime_put(camnoc->dev);
+> +		return IRQ_NONE;
+> +	}
+> +
+> +	if (data->err_logger && (pending & data->err_logger->sbm_mask))
+> +		qcom_cam_icc_erl_handle(camnoc);
+> +
+> +	for (i = 0; i < data->num_irq_errs; i++) {
+> +		const struct qcom_cam_icc_irq_err *err = &data->irq_errs[i];
+> +
+> +		if (!(pending & err->sbm_mask))
+> +			continue;
+> +
+> +		dev_err_ratelimited(camnoc->dev, "%s error, status %#x\n", err->name,
+> +				    readl(camnoc->base + err->base + err->status_off));
+> +		writel(1, camnoc->base + err->base + err->clear_off);
+> +	}
+> +
+> +	writel(data->sbm->clear_val, camnoc->base + data->sbm->clear_reg);
+> +
+> +	pm_runtime_put(camnoc->dev);
+> +
+> +	return IRQ_HANDLED;
+> +}
+> +
+> +static int qcom_cam_icc_irq_request(struct platform_device *pdev, struct qcom_cam_icc *camnoc)
+> +{
+> +	const struct qcom_cam_icc_data *data = camnoc->data;
+> +	size_t i;
+> +	int irq;
+> +
+> +	for (i = 0; i < data->num_irq_errs; i++)
+> +		camnoc->irq_mask |= data->irq_errs[i].sbm_mask;
+> +
+> +	if (data->err_logger)
+> +		camnoc->irq_mask |= data->err_logger->sbm_mask;
+> +
+> +	irq = platform_get_irq(pdev, 0);
+> +	if (irq < 0)
+> +		return irq;
+> +
+> +	camnoc->irq = irq;
+> +
+> +	return devm_request_threaded_irq(camnoc->dev, irq, NULL, qcom_cam_icc_irq, IRQF_ONESHOT,
+> +					 dev_name(camnoc->dev), camnoc);
+> +}
+> +
+> +static int qcom_cam_icc_runtime_suspend(struct device *dev)
+> +{
+> +	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
+> +
+> +	clk_bulk_disable_unprepare(camnoc->num_clks, camnoc->clks);
+> +	icc_set_bw(camnoc->hf_path, 0, 0);
+> +	icc_set_bw(camnoc->cfg_path, 0, 0);
+> +
+> +	return 0;
+> +}
+> +
+> +static int qcom_cam_icc_runtime_resume(struct device *dev)
+> +{
+> +	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = icc_set_bw(camnoc->cfg_path, 0, QCOM_CAM_ICC_CFG_KBPS);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = icc_set_bw(camnoc->hf_path, 0, QCOM_CAM_ICC_HF_MIN_KBPS);
+> +	if (ret)
+> +		goto err_cfg;
+> +
+> +	ret = clk_bulk_prepare_enable(camnoc->num_clks, camnoc->clks);
+> +	if (ret)
+> +		goto err_cfg;
+> +
+> +	qcom_cam_icc_qos_init(camnoc);
+> +	qcom_cam_icc_irq_init(camnoc);
+> +
+> +	return 0;
+> +
+> +err_cfg:
+> +	icc_set_bw(camnoc->hf_path, 0, 0);
+> +	icc_set_bw(camnoc->cfg_path, 0, 0);
+> +
+> +	return ret;
+> +}
+> +
+> +static int qcom_cam_icc_suspend(struct device *dev)
+> +{
+> +	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	disable_irq(camnoc->irq);
+> +
+> +	ret = pm_runtime_force_suspend(dev);
+> +	if (ret)
+> +		enable_irq(camnoc->irq);
+> +
+> +	return ret;
+> +}
+> +
+> +static int qcom_cam_icc_resume(struct device *dev)
+> +{
+> +	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = pm_runtime_force_resume(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	enable_irq(camnoc->irq);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct dev_pm_ops qcom_cam_icc_pm_ops = {
+> +	SYSTEM_SLEEP_PM_OPS(qcom_cam_icc_suspend, qcom_cam_icc_resume)
+> +	RUNTIME_PM_OPS(qcom_cam_icc_runtime_suspend, qcom_cam_icc_runtime_resume, NULL)
+> +};
+> +
+> +static const char * const qcom_cam_icc_pd_names[] = { "top" };
+> +
+> +static const struct dev_pm_domain_attach_data qcom_cam_icc_pd_data = {
+> +	.pd_names = qcom_cam_icc_pd_names,
+> +	.num_pd_names = ARRAY_SIZE(qcom_cam_icc_pd_names),
+> +};
+> +
+> +static int qcom_cam_icc_pd_init(struct qcom_cam_icc *camnoc)
+> +{
+> +	int ret;
+> +
+> +	ret = devm_pm_domain_attach_list(camnoc->dev, &qcom_cam_icc_pd_data, &camnoc->pd_list);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = devm_pm_domain_attach_list(camnoc->dev, camnoc->data->rail_pd_data,
+> +					 &camnoc->rail_pd_list);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static int qcom_cam_icc_config_clks(struct device *dev, struct opp_table *opp_table,
+> +				    struct dev_pm_opp *opp, void *data, bool scaling_down)
+> +{
+> +	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
+> +	unsigned long freq = dev_pm_opp_get_freq(opp);
+> +	int ret;
+> +
+> +	ret = clk_set_min_rate(camnoc->axi_clk, freq);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return clk_set_rate(camnoc->axi_clk, freq);
+> +}
+> +
+> +static int qcom_cam_icc_opp_init(struct qcom_cam_icc *camnoc)
+> +{
+> +	struct dev_pm_opp_config config = {
+> +		.clk_names = (const char *[]){ camnoc->data->rate_clk, NULL },
+> +		.config_clks = qcom_cam_icc_config_clks,
+> +	};
+> +	int ret;
+> +
+> +	ret = devm_pm_opp_set_config(camnoc->dev, &config);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_pm_opp_of_add_table(camnoc->dev);
+> +}
+> +
+> +static const struct of_device_id qcom_cam_icc_of_match[] = {
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, qcom_cam_icc_of_match);
+> +
+> +/**
+> + * qcom_cam_icc_link() - link a camera NoC client to the camera NoC
+> + * @client: client device with a camera NoC path in its "interconnects"
+> + *
+> + * Add a runtime PM device link from @client to the camera NoC, so that a
+> + * runtime resume of @client resumes the camera NoC first. @client must get
+> + * its camera NoC interconnect path before this call.
+> + *
+> + * Return: 0 on success, -ENODEV if @client has no camera NoC path,
+> + * -EPROBE_DEFER if the camera NoC device is not created yet, or another
+> + * negative error code.
+> + */
+> +int qcom_cam_icc_link(struct device *client)
+> +{
+> +	struct platform_device *pdev;
+> +	struct of_phandle_args args;
+> +	struct device_link *link;
+> +	int i;
+> +
+> +	for (i = 0; ; i++) {
+> +		if (of_parse_phandle_with_args(client->of_node, "interconnects",
+> +					       "#interconnect-cells", i, &args))
+> +			return -ENODEV;
+> +
+> +		if (of_match_node(qcom_cam_icc_of_match, args.np))
+> +			break;
+> +
+> +		of_node_put(args.np);
+> +	}
+> +
+> +	pdev = of_find_device_by_node(args.np);
+> +	of_node_put(args.np);
+> +	if (!pdev)
+> +		return -EPROBE_DEFER;
+> +
+> +	link = device_link_add(client, &pdev->dev,
+> +			       DL_FLAG_PM_RUNTIME | DL_FLAG_AUTOREMOVE_CONSUMER);
+> +	put_device(&pdev->dev);
+> +
+> +	return link ? 0 : -EINVAL;
+> +}
+> +EXPORT_SYMBOL_GPL(qcom_cam_icc_link);
+
+This is exported, but i see no user?
+
+> +
+> +static int qcom_cam_icc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct qcom_cam_icc *camnoc;
+> +	int ret;
+> +
+> +	camnoc = devm_kzalloc(dev, sizeof(*camnoc), GFP_KERNEL);
+> +	if (!camnoc)
+> +		return -ENOMEM;
+> +
+> +	camnoc->dev = dev;
+> +	camnoc->data = device_get_match_data(dev);
+
+Should we check for NULL here?
+
+> +
+> +	camnoc->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(camnoc->base))
+> +		return PTR_ERR(camnoc->base);
+> +
+> +	camnoc->num_clks = devm_clk_bulk_get_all(dev, &camnoc->clks);
+> +	if (camnoc->num_clks < 0)
+> +		return dev_err_probe(dev, camnoc->num_clks, "failed to get clocks\n");
+> +
+> +	camnoc->axi_clk = devm_clk_get(dev, camnoc->data->rate_clk);
+> +	if (IS_ERR(camnoc->axi_clk))
+> +		return dev_err_probe(dev, PTR_ERR(camnoc->axi_clk), "no %s clock\n",
+> +				     camnoc->data->rate_clk);
+> +
+> +	camnoc->ahb_clk = devm_clk_get(dev, "cpas_ahb");
+> +	if (IS_ERR(camnoc->ahb_clk))
+> +		return dev_err_probe(dev, PTR_ERR(camnoc->ahb_clk), "no cpas_ahb clock\n");
+> +
+> +	camnoc->cfg_path = devm_of_icc_get(dev, "cfg");
+> +	if (IS_ERR(camnoc->cfg_path))
+> +		return dev_err_probe(dev, PTR_ERR(camnoc->cfg_path),
+> +				     "failed to get the cfg path\n");
+> +
+> +	camnoc->hf_path = devm_of_icc_get(dev, "hf");
+> +	if (IS_ERR(camnoc->hf_path))
+> +		return dev_err_probe(dev, PTR_ERR(camnoc->hf_path),
+> +				     "failed to get the hf path\n");
+> +
+> +	platform_set_drvdata(pdev, camnoc);
+> +
+> +	ret = qcom_cam_icc_pd_init(camnoc);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to attach the power domains\n");
+> +
+> +	ret = qcom_cam_icc_opp_init(camnoc);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to add the OPP table\n");
+> +
+> +	ret = qcom_cam_icc_irq_request(pdev, camnoc);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to request the interrupt\n");
+> +
+> +	ret = devm_pm_runtime_enable(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = qcom_cam_icc_icc_init(camnoc);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to register the interconnect provider\n");
+> +
+> +	return 0;
+> +}
+> +
+> +static void qcom_cam_icc_remove(struct platform_device *pdev)
+> +{
+> +	struct qcom_cam_icc *camnoc = platform_get_drvdata(pdev);
+> +
+> +	icc_provider_deregister(&camnoc->provider);
+> +	icc_nodes_remove(&camnoc->provider);
+> +}
+> +
+> +static struct platform_driver qcom_cam_icc_driver = {
+> +	.probe = qcom_cam_icc_probe,
+> +	.remove = qcom_cam_icc_remove,
+> +	.driver = {
+> +		.name = "qcom-cam-icc",
+> +		.of_match_table = qcom_cam_icc_of_match,
+> +		.pm = pm_ptr(&qcom_cam_icc_pm_ops),
+> +		.sync_state = icc_sync_state,
+> +	},
+> +};
+> +module_platform_driver(qcom_cam_icc_driver);
+> +
+> +MODULE_DESCRIPTION("Qualcomm Titan camera NoC core driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h
+> new file mode 100644
+> index 000000000000..eee7eb9c4c2d
+> --- /dev/null
+> +++ b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-core.h
+> @@ -0,0 +1,127 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#ifndef __QCOM_CAM_ICC_CORE_H__
+> +#define __QCOM_CAM_ICC_CORE_H__
+> +
+> +#include <linux/types.h>
+> +
+> +struct dev_pm_domain_attach_data;
+> +
+> +#define QCOM_CAM_ICC_PRIORITYLUT_LOW	0x30
+> +#define QCOM_CAM_ICC_PRIORITYLUT_HIGH	0x34
+> +#define QCOM_CAM_ICC_URGENCY_LOW	0x38
+> +#define QCOM_CAM_ICC_DANGERLUT_LOW	0x40
+> +#define QCOM_CAM_ICC_SAFELUT_LOW	0x48
+> +#define QCOM_CAM_ICC_MAINCTL_LOW	0x08
+> +#define QCOM_CAM_ICC_SHAPING_LOW	0x20
+> +#define QCOM_CAM_ICC_SHAPING_HIGH	0x24
+> +#define QCOM_CAM_ICC_DECERRSTATUS_LOW	0x110
+> +#define QCOM_CAM_ICC_DECERRCLR_LOW	0x118
+> +#define QCOM_CAM_ICC_DECERREN_LOW	0x120
+> +#define QCOM_CAM_ICC_ENCCTL_LOW		0x188
+> +#define QCOM_CAM_ICC_ENCERRSTATUS_LOW	0x190
+> +#define QCOM_CAM_ICC_ENCERRCLR_LOW	0x198
+> +#define QCOM_CAM_ICC_ENCERREN_LOW	0x1a0
+
+I don't see where all these are used? Please remove what is unused.
+
+> +
+> +enum qcom_cam_icc_merge {
+> +	QCOM_CAM_ICC_MERGE_SUM,
+> +	QCOM_CAM_ICC_MERGE_SUM_INTERLEAVE,
+> +};
+> +
+> +struct qcom_cam_icc_node {
+> +	const char *name;
+> +	u16 id;
+> +	u16 link;
+> +	enum qcom_cam_icc_merge merge;
+> +	bool rate_node;
+> +	const char *link_path;
+> +};
+> +
+> +struct qcom_cam_icc_qos {
+> +	u32 offset;
+> +	u32 value;
+> +};
+> +
+> +struct qcom_cam_icc_sbm {
+> +	u32 enable_reg;
+> +	u32 status_reg;
+> +	u32 clear_reg;
+> +	u32 clear_val;
+> +};
+> +
+> +struct qcom_cam_icc_irq_err {
+> +	const char *name;
+> +	u32 sbm_mask;
+> +	u32 base;
+> +	u32 enable_off;
+> +	u32 enable_val;
+> +	u32 status_off;
+> +	u32 clear_off;
+> +};
+> +
+> +struct qcom_cam_icc_erl {
+> +	u32 base;
+> +	u32 sbm_mask;
+> +};
+> +
+> +struct qcom_cam_icc_data {
+> +	const char *rate_clk;
+> +	const struct qcom_cam_icc_node *nodes;
+> +	size_t num_nodes;
+> +	size_t num_ids;
+> +	u16 ahb_id;
+> +	const struct dev_pm_domain_attach_data *rail_pd_data;
+> +	const struct qcom_cam_icc_qos *qos;
+> +	size_t num_qos;
+> +	const struct qcom_cam_icc_sbm *sbm;
+> +	const struct qcom_cam_icc_irq_err *irq_errs;
+> +	size_t num_irq_errs;
+> +	const struct qcom_cam_icc_erl *err_logger;
+> +};
+> +
+> +#define CAMNOC_PORT(_id, _name, _link)			\
+> +	{						\
+> +		.name = _name,				\
+> +		.id = _id,				\
+> +		.link = _link,				\
+> +		.merge = QCOM_CAM_ICC_MERGE_SUM,	\
+> +		.rate_node = true,			\
+> +	}
+> +
+> +#define CAMNOC_INTERNAL(_id, _name, _link, _merge)	\
+> +	{						\
+> +		.name = _name,				\
+> +		.id = _id,				\
+> +		.link = _link,				\
+> +		.merge = _merge,			\
+> +		.rate_node = true,			\
+> +	}
+> +
+> +#define CAMNOC_LINK_SLAVE(_id, _name, _link_path)	\
+> +	{						\
+> +		.name = _name,				\
+> +		.id = _id,				\
+> +		.link_path = _link_path,		\
+> +	}
+> +
+> +#define CAMNOC_QOS(_base, _reg, _value)				\
+> +	{							\
+> +		.offset = (_base) + QCOM_CAM_ICC_##_reg,	\
+> +		.value = _value,				\
+> +	}
+> +
+> +#define CAMNOC_IRQ_ERR(_name, _mask, _base, _type, _enable_val)		\
+> +	{								\
+> +		.name = _name,						\
+> +		.sbm_mask = _mask,					\
+> +		.base = _base,						\
+> +		.enable_off = QCOM_CAM_ICC_##_type##ERREN_LOW,		\
+> +		.enable_val = _enable_val,				\
+> +		.status_off = QCOM_CAM_ICC_##_type##ERRSTATUS_LOW,	\
+> +		.clear_off = QCOM_CAM_ICC_##_type##ERRCLR_LOW,		\
+> +	}
+> +
+> +#endif
+> diff --git a/include/media/qcom-cam-icc.h b/include/media/qcom-cam-icc.h
+> new file mode 100644
+> index 000000000000..68c230687377
+> --- /dev/null
+> +++ b/include/media/qcom-cam-icc.h
+> @@ -0,0 +1,26 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#ifndef __MEDIA_QCOM_CAM_ICC_H__
+> +#define __MEDIA_QCOM_CAM_ICC_H__
+> +
+> +#include <linux/errno.h>
+> +
+> +struct device;
+> +
+> +#if IS_ENABLED(CONFIG_QCOM_CAM_ICC)
+
+I would expect that with a tristate and an IS_ENABLED() stub, a built-in client
+against a modular provider will fail to link. Is this a possible scenario?
+
+> +
+> +int qcom_cam_icc_link(struct device *client);
+> +
+> +#else
+> +
+> +static inline int qcom_cam_icc_link(struct device *client)
+> +{
+> +	return -ENODEV;
+> +}
+> +
+> +#endif
+> +
+> +#endif
+
+Thanks,
+Georgi
