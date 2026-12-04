@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796389918;
-	b=T/Gw1+84wtsq7kKRVe/DEedC/8dELju61KY5WsREt2QSc8TQhF9/CuZZhmeaSA8H5ki4
-	 26Ow/jlB1eNfagyDZSJvPZS8W0d7ujV1LvgPTrD0x3GfHiR09YaoM6RXWnMys6UNra25a
-	 +jxcqkTyWN/lByHShAdBOeCJFwdp17xZm6Jco9ny/3BCbXnc7uYVLUqfgkl2xcaml7lrT
-	 ym/mAzp9IgHPDl3BMjRqpf40n3mObZRwGgSeZitQwkEWLpkxwP3a22gJQJPNy/5ngdhVz
-	 7UAlsly2mg1E+P52BhraFtaa4YrARuNrSxsWhq+4k9A8EiuaxAFoO099mkCkhJ0iOEQ==
+	t=1796389949;
+	b=ycfiT9yKRg61eQQnGbXJRS6TS8UgJt+vWhvslUND+tTkzV3zXa/yX+5HrBv0P0otE7TN
+	 07KfLB047D/Ku6mumMhVHzCrNgSRBbJl4Ztn9xf9bdI+I9MfoElrvXdxJ3VTi6lgYApkv
+	 yJ6SY6IZQqsiKLfdLaZBKwyq9HdxglTjxaNfRVyP/8oCISTA/LEwWEte22zuDfZH/+rMd
+	 m3S/WHMnhXtH3evU/rG/6jwvrzYlU4hfqcnRFrhXozXh7l8HIimGuTFuL45rs4rXDNpb8
+	 ciWO3saFFHJV0fnX3RCYdR8mQx58//J5/LD7uQ8f9kpZzEXARv/3PQxrVGMJFXHvI2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RbYtFBE1sB3knQPI3MA88d7A0hqhWnWID7+ZpwtIuYE=;
-	b=V+WyST1wnlWmpjKZN5NPZAPYROgcG2B3cRxG5ALilXge5vrErC+mXLj/YgE2W0syvgew
-	 Zejecsm3JWoGjX9NaLZ4qiRWeaiHjFSYnkBjxiib9yclg3GO7ab+ouVtwSSCowfAIu49p
-	 6uaU0UaZspl13HSn+26UiPMbOY8oORy17TGeNw4Vf6uxVxlob705P0fnJEFK8H4UMP1As
-	 hD5AfNkzrsuI3+ZitHx9FZvu79BsGAjAOKHWu4J1pd5xUhIUq22ETK/mTM3xgunwqwoA9
-	 va3v/BsLupMORD+v45ILCEbAlCCCG53bkfClQk/4ODJJWwyRyuYnPWBbcZynSSocWww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389949;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=;
+	b=GxujMe+68ZBQdtaYb1J47lnAGh0ohJ2cvIBzk4XrEHX9B8JAC8vYNrqgL+DFwJTIWILF
+	 mnyO0nGpj5t1DstJql28SSV2dGHSpCKxLLXjiSW1oVw1vMWe7r/enVSiWLefTZBZ1ii+u
+	 nMFd/PjjVcyKku31k/XEXzE7dW9rvYauVtQwp7EMNiKbhGlN8Ys8if0s0q9yEiEGpSZwC
+	 +flLqHKpp3c4fNBAGkV3IOy/BVH1Eui84/J2ghZTuQwtYfc1splsPiviP7Zh3O9AwK/0U
+	 C419r9PJTXKcznElqfvIFICZ8xsw+LGQzSsWUhfORHkLuN/CQXopByK4NrL94yh3jGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sThhCK+M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965F3606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 965F3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F6B606A322;
+	Fri,  4 Dec 2026 13:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F6B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sThhCK+M
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so377415666b.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:11:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796389916; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nms/lCRNg7gXvxoRAXM0LVQKGRMb4tnmcyDaASzu65EpHDnB365NZvQsMKOVHT5wMo
-         sSxII0FIu6a5rlTaYPCkFY0GZjCDKn0bGngY5vXuIQR4mpD9/MAfMN5OMvxxGoCpS+HJ
-         vttAIYlexWwQBv0FyZX7lYFCYbpZDjIzB1Tcs9G2D9PWI8zHAZ/NP0Rd0u7h0RMyyYck
-         S3HIc9DW9WTGJWGjJOGMQFi7BHrVJa6ewm2Ax4T7W+zcG/caOdG9Xx3QHNh9rstWpHCV
-         lOvZPu4BGZEQXvbzE/UjwCGGWOK2GsuV47+XRck58aOc74ZhHVaM9FPBleYS/TeWQH2k
-         FlzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RbYtFBE1sB3knQPI3MA88d7A0hqhWnWID7+ZpwtIuYE=;
-        fh=rlEzOpWQcbV+KPSuCPfbCDYyq5ZfUEQJWJJojxBRpIg=;
-        b=Vb6SPO0bT6rZvwqz9ngHOfM2i92MIAkxjsamK17RgWN7KzhvLdnQnbH40P9ZBSLdhM
-         hQj7LIJqBOt6HW7tWT2E5APYylby713Ad9J+RTDjcePdYfBny1y3ZZ3zqbPfvzoo/BGI
-         6MQQZYHotfjAX0mHbbPStikC/A/yae6YzmNHBcYDEjBas8zxaMAq7sJ6flVCmVwjjxyf
-         5+Cjks91W/wCWWijPA664/RgLtbaV/AMt/HVxiEuLBPEbesg9rrGmgJe2mde98jkW5i9
-         jmztgyKL5VLdY3Q4PuOANspUKyKUr8sEsE2n8lLNKJw5wwAlIsU1qD0ZRb0qpH3mUCJa
-         Thdg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796389916; x=1796994716; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RbYtFBE1sB3knQPI3MA88d7A0hqhWnWID7+ZpwtIuYE=;
-        b=sThhCK+MWZs1rqS45kDr5AZV8Ddw3bPXxcuVS4QPLsvQ0KsRqscssKtkvtH3EK9ZMQ
-         8Am84vHsMMWsubnJy1YKCh+ObkaCucGJvkQb02JQqe1wsul5tZchcSw6i0QcWKImN7Wl
-         gaWWRQrF12PNiDpL1jhrSR5DFdV++aAiK0JOTv7eohw0cz4LH7w9Nr835XgrSO2hYvt9
-         cvl5IwvF/6orQnMBf4q4unDEScX7kgk1brpMd+JstCUx4Mr5nJF1FVC6gMLha7Ka4IQq
-         qeqF0F4S68TBPrhq3jnA4H6FpoVjmksgOzj7f7N/s7oxGAZ19diQsRCkkiF8OqCUr6Na
-         wokg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796389916; x=1796994716;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RbYtFBE1sB3knQPI3MA88d7A0hqhWnWID7+ZpwtIuYE=;
-        b=mV04Q1fg43fNFy2+keejuNveUgx/PnRnU8t/TYArlFk56YqT3LwuVqiigdlLyDhsCg
-         fog/RrxE52EW7xdtFX0NXzgi9afLMDX1XbwqhYkPOqzqv0ax50680AiADsjkWv5hYlVG
-         RJZxnfizVHo7oCvTCndr+FEzg18LP5IpZwcMzvkaQLrrx2fc4VOo90ZNlDQ340TYEGF0
-         HaUupnsTp7fg7aHTFxC02Z89J+VQZhBTL5HK/PMBKA8kfBQHWKMuboxDuLPlXWJhl62W
-         p80KYIijo8/GmpuifRQOCZ+I40LpAfmo8/FaccuL9w2UbK+lvheWObv+j8VTYB+/HKVt
-         hz9w==
-X-Forwarded-Encrypted: i=1; AL+hErH9wpoWpsW2SbBIJv3V3Mw15o0A6L0DHXaqkUD2pZRSaq2m0O49Kg80CLivuKEIsm2l8JaeXwgAVwdpqkQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8A4peXv6CZ4bjGpp/oVvOYn41xtjvYp9SR6sPL4f3P394eJn39
-	gfWJlHpIfr7LPRCnlpOV1rzOAIeoj+HKtn42CUCkisv2GObudpY5zAAe6ATfby7Rmz70XlvnXlE
-	dAFLkxjqEe70sHuYRjwly3AcMtpHZXuE=
-X-Gm-Gg: AZFdTZfnP7RhjewPYgzmPSi5bmFdQaGjAz4qCZ2XRrESJGUlLPk/wyK3Bgy7QxSCKzG
-	mg2UYYYteRmBPE0caGE/k9gOVziOY1DRDWqDrWLOyDtYMums9iuq4invmy65xjbdwNBCQeXHrN8
-	DOe6QrfI5daBUQrr9XJVTJ4HGKqBkzrPBMQXFsCzzRxt0BWv80Ivl2ni39J9boUByzTh18HsH45
-	P18A1piUJxnZ3mfTCqvGJkNjZ6jgZrm3cTgt+F6SYzxMCLUZh2G/CK16GtVTUpQ7ql1/P/ixr+O
-	5wDg/GdL97HQX1kaPLai9helN013oF3nSZmxRsebcE2nqpOVraKE+Ydy9HXRlBUuYPT2XLxBe4g
-	7u7dNgTR1650z3yqN0E9Vd0ptaD52v5IXIgB4cqeO28hS7f27IggbylukQR1VnMN7iFG9Hy8=
-X-Received: by 2002:a17:906:4fd3:b0:c51:9b3f:454 with SMTP id
- a640c23a62f3a-c52624a4bf3mr135822166b.18.1796389915760; Fri, 04 Dec 2026
- 05:11:55 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H
+ARC-Seal: i=1; a=rsa-sha256; t=1796389929; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=YBfwB9xiGt2LpiXtaRGLXsqqgM97lLz/5ChHH9Oa6bEFGured5ejG0ze6MO+BzkwhWUnaOxheGHyX2E+4sNkA5/hLgBh9jh4bQxZFFMEAR7Vc+ic+EMwooTjN0LKqcAyajcEvTKJ8KG85iAy5PMeqAIpbddDqo1+Bo5myeu6rFI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796389929; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; 
+	b=FEqDX5gKR8F28SVBOSLPA2Mh6RCztmXxHiEQ2zXWAljmFvfzzLMgT3LXCzxOS126K/t5XdzGHM2XFcHnYqOhBdfAOusRmPHTq4nKE3npuCprTajbkXaKKePDLmjtM4SKhlGVAAJxsUaDcuMsLR2yLumN6Z+5BK84js9BCC+/7FY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
+	dmarc=pass header.from=<michael.riesch@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=GdanrM+HTuHxMZJp78wqLtveJTum8nrA2hZVjDJoF4fOyGcK8OoKsPxuBy80AHElKIYr+3tBUWekeA//9r856U90KM+mlG4mMwUaTg8Bsp8GnFV7kE9KJ5ogy7Suc9caWAFikTJ7gOX6tSut+Wpclrw7VKEJEZa2zkCZzsRJMkw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796389926100918.541904905727;
+	Fri, 4 Dec 2026 05:12:06 -0800 (PST)
+Message-ID: <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
+Date: Fri, 4 Dec 2026 14:12:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,96 +58,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com> <axKudfuJamQd_i0G@gremlin>
-In-Reply-To: <axKudfuJamQd_i0G@gremlin>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Fri, 4 Dec 2026 21:11:19 +0800
-X-Gm-Features: Aa3M54pR5pfgRMySiedf1Px3VZKM0TAYxcYquQCrfsEIjrxldzlHG5L2JDRXuLE
-Message-ID: <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Gregory Price <gourry@gourry.net>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
+To: Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Mattijs Korpershoek <mkorpershoek@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Kieran Bingham <kieran.bingham@ideasonboard.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
+ Hans de Goede <hansg@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
+ Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
+ <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+Content-Language: en-US
+From: Michael Riesch <michael.riesch@collabora.com>
+In-Reply-To: <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-On Fri, Dec 4, 2026 at 8:19=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kernel.or=
-g> wrote:
->
-> On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
-> > From: Kairui Song <kasong@tencent.com>
-> >
-> > For the active/inactive LRU, madvise clears PG_referenced so that one m=
-ore
-> > access is not enough to reactivate a folio, and keeps PG_workingset on =
-a
-> > folio demoted out of the active list so its refault is still accounted =
-as
-> > a workingset refault (PSI).
-> >
-> > MGLRU keeps that history in the folio's refs count instead, which now
-> > lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-> > those bits directly corrupts the count. The two hints want different
-> > things:
-> >
-> > - MADV_COLD resets the count in folio_deactivate(), which also requests
-> >   deactivation.
-> > - MADV_PAGEOUT clears non-workingset refs and caps the rest at
-> >   LRU_REFS_WORKINGSET after isolation, before handing the folio to
-> >   reclaim_pages(). The hint marks the folio as cold, so the
-> >   eviction shadow records the capped count and does not inflate the
-> >   eviction/refault counters of the hot tiers that drive aging, while
-> >   folios at or above the workingset threshold keep their PSI
-> >   classification.
-> >
-> > PG_young is cleared for both LRUs as before, so the referenced walk doe=
-s
-> > not count stale history as a recent access.
-> >
-> > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> > Signed-off-by: Kairui Song <kasong@tencent.com>
->
-> It'd be nice for us to figure out a way eventually to make this modular r=
-e:
-> reclaim backends.
+Hi Mattijs and Hans,
 
-Don't worry, anything that looks not so nice here won't stay for too long :=
--D
+Thanks for this interesting work.
 
-> The implementation looks sensible and you're breaking things out sensibly=
- also
-> so not objecting to it though :)
->
-> Also hopefully Gregory's rework of the cold/pageout bits can make this ev=
-en
-> nicer (I realise I owe review on that, swamped etc. :)
+If I may chime in here:
 
-Totally understandable :), BTW, any spoiler available for that rework?
-I have quite a few ambitious plans for maybe related parts, mostly
-included in the cover letter and previous discussions, hopefully,
-there won't be too many conflicts.
+On 12/3/26 11:36, Hans Verkuil wrote:
+> [...]
+>> This has been tested on a SK-AM69 board on top of the following series:
+>> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
+>> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
+> 
+> Sorry for the late reply, I was ill for a bit, then very busy.
+> 
+> So what I really want to see is an RFC post explaining the outlines of how this
+> feature is designed.
+> 
+> So not a patch series, that comes next. Just a high-level design document. And not
+> just explaining the design, but also the reasons for making the choices that went
+> into that design. I.e.: 'I decided to choose this method, because...'.
+> 
+> The cover letter goes some way into that direction, but it is lacking the reasoning
+> behind the choices. It also seems geared towards failing sensors. But what if a CSI
+> bridge fails? A camera flash chip? A lens driver?
+> 
+> A practical real-life example is also with FPGA devices where part of the video pipeline
+> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
+> save power when the device goes into standby? Can this uAPI be used to signal that it is
+> gone, and when the FPGA is reloaded later, that it is back?
+> 
+> In other words, think big. And it is fine if we decide not to support certain use-cases,
+> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
+> 
+> I have loads of questions: what about critical devices that must be present for the
+> device to work? Who decides what is critical and what failures can be tolerated? If a
+> device does not come up, how long do you wait before deciding it is broken? Can that
+> be implemented in the media core or is that userspace that decides?
+
+With any recent camera/video capture hardware there are several
+different use cases with different hardware requirements. To make this
+future proof, we need to accept that only the user space knows which
+devices are relevant and what (if any) the plan B is when plan A does
+not have all the hardware it requires.
+
+If we accept the above, we don't have to try to be super smart about
+which device is relevant in the kernel. All the kernel can do (and
+should do) is offer the available hardware (where the availability
+status may be distinguished, e.g., "present in DT + module loaded",
+"hardware actually present", ...) and notify the user space about any
+changes. Anything hardware related is still the kernel's job.
+
+With this in mind, the answers to your questions are
+ - The kernel does not distinguish between critical and uncritical
+   devices.
+ - User space.
+ - This likely depends on the hardware and thus is up to the device
+   driver.
+ - User space.
+
+> What happens when a device breaks after bring up: who decides when it is broken? And
+> what can be tolerated and what failure is critical?
+
+ - The device driver.
+ - This likely depends on the use case and thus is up to the user space.
+
+> And of course how to enable this mechanism. You chose a module parameter for the
+> mc module, but that will enable it for all drivers that use the mc. I don't think
+> that's right. It should be specific to the top-level bridge driver. A module parameter
+> for that driver makes sense, and it can pass that on to the media device when it is
+> created.
+
+Looking at the current situation, I would agree that this should be
+something specific to the media device. Which AFAIK corresponds to the
+"top-level bridge driver".
+
+However, please let us stop thinking about such a top-level bridge. The
+assumption that there is always a thing like that in any recent hardware
+does not hold. What entity would be the top-level bridge driver in e.g.
+the RK3588 VICAP/ISP hardware? See the shared media controller
+discussion that we had in Nice earlier this year. Let's expect e.g. the
+rkcif driver and the rkisp2 driver to share a media device in the
+future. Which module param would win in this case?
+
+Let us hide this behind a module parameter for MC, or a kernel config
+option, or both. Default to non-tolerant behavior, naturally. And if
+someone enables the fault tolerant magic, trust them to handle it
+properly in user space.
+
+> 
+> I wonder if it has to be even more granular, i.e. select it for a specific instance
+> of a bridge driver device. That might be overkill.
+> 
+> Regards,
+> 
+> 	Hans
+> 
+>>
+>> Thanks,
+>> Mattijs
+>>[...]
+
+Best regards,
+Michael
+
