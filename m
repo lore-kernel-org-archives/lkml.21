@@ -1,105 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368765;
-	b=HB1PSVm9ozveVs3EBO2EKXNqWd7jzQCbcMVZlxqGYE3gDEIUhEph5SE7WtjBmZMggIMJ
-	 JKmZScNgixfERq3i8v0LQLwoTiDxqdsGt8nytJ7LJeZTk0A3GD/J4YS3NWYiGDNwsD0sc
-	 yY/cdjOjbRkV0/QzP2b58+u/h+calPBo+gRBtOx4e5CM+6ajYGoLX+scEgB3oJIp66POm
-	 CgFrxQWAFxe3BhHOvrJggNSn2E0o5WhP2F5xnzHVdSSmqLYMLvQeD+Br+SucaQF0mwTlb
-	 o3sw7RSkbMPkYRz66O+0k/G6m8NSXbFhXSWBCoPZjQdfOpDlC9fmzF/obHwHMl7eGUw==
+	t=1796368803;
+	b=uC63KUYdz+KudTbJcxHCJVQDV5kGa7WGJ+SY1S+I3FBBET4p9qydrlDmbiTAwhVcu7id
+	 9TgAKnhaQEHm3yZ9eV3B0/Byg0hFZfNL0w3VtWZ0pHK6n9hHRnjQqlsRosUvhoEXlHysv
+	 RlKuHzilwGVN8fd+IbsNozeT6/nR324MwGFpoPK87njijtnVFpBxSbq56iAPBrRjN+I8X
+	 Fzu5x1Y6b074cHjhAcp/4MkoXB9w99/xGaQYUr8JGYHNRU6JjePOlePJe5Xkc8PtVnqAp
+	 VIiHVXCGPLZYCX2TFzgXPbbKTIhY1YgL1vHviID11Ff5bIWrj3+18O8SSDMvdrfnGFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368765;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=aE0lTcuvVzxMpDnmczJzSZxcjVvf4Jz0hwj8v9EWDFk=;
-	b=eduEClMfWdlhUKITU1imCRuAYz/txmzlptBw98C12JmMN8pgdavZBLqEsHBgnzcsMWWf
-	 m/yAWPGJrQ+nDV1307QW+/GKnd+iZdzE/Ug2rFzqIsuPUvYkrovCJ2d1+RYvvhLKMS5YW
-	 3VuG8SXbGbGR5zp0jxjy36oFOxHEdc5Q0YuwTw1vS8VILCS7r6Xaa9LU8e7JD4S4pSbW7
-	 5EqNmz6Jwb7ruBYsqmamVedqZbfHaSS2th6QxsAK0/9vn0L7nLt62xOTT5Psmaz1aaXLV
-	 8Yc8E+tP1s7diby4eZlKYpomG8xu9AJKowoSbbk0cHXVYExuzzaXQuNezErUR91L6fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368803;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=QH/5I4ZpoB6pBhN6zPqvMropJCwGqLe3LbgZK3SzStM=;
+	b=Joibr6LpkrFTkiYDW55qzY3joETz6rt5NwPetavkkOPLryttctypFJfy4O7dhOnCyu+/
+	 yfjUs2/xd3Nvf5L/U0GtWbo8JVwh0zfDl5Veg/zjtTu1f59VHnCU9lBXicpLZWBse0jq5
+	 eGSyiKm1hqOR4iyR2z8CyA7lm5kDxyGuiFR+W0rn4wCjI6pKOx/i1g6YAt52bjEiSib4E
+	 xAE7XIGtHcfSTP3mCrWWQfzl4EnWdSD1dmTxvQtkafGlryDAJrJlb/Gy/ICxp6TNZfIi3
+	 am5y1hPPVLhDY4pacVS2XNlvZ9F9Z03IDGCSQ/JqsFjt0Msadug2Zkg8zmmyIOWQwuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uI1vil8+;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ivdd6OYd;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108EB606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108EB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E73606A322;
+	Fri,  4 Dec 2026 07:20:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E73606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uI1vil8+
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so456454b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:19:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796368764; x=1796973564; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aE0lTcuvVzxMpDnmczJzSZxcjVvf4Jz0hwj8v9EWDFk=;
-        b=uI1vil8+61yjV3WFUPbTBxV2WMFXcDfwlcBvzLDp2mYOGWF3pMyy9zU8hZJxY7qPqJ
-         2UaNSmY3R+UltunYUS0DMyLJ8jyF41DfO5T+xKa8xQPUQ0Fs8rRgXlBCrdcyq+c3VqNA
-         iK40aTReJXyl7go0ThoMKzdTE22Hca1Qh6wozoTwsw2jj0M+6hfq+Yc8mfxqQ8JJKI5K
-         /st6rrss3osghsTYXyTUaUtpMbIZnZQSD+qsityZqS3Vq4D+VABDCZxtWpUVUeShQ3gE
-         UJX8APo+NnpRzo0DuM65mlKL+nz8+DtptsG66Uk2gSbziM+LKjY/DYZlyZLCdJgJhKxq
-         ZYrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796368764; x=1796973564;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aE0lTcuvVzxMpDnmczJzSZxcjVvf4Jz0hwj8v9EWDFk=;
-        b=pVReg7bOMUVs75UOXrFpvBH6kVcu4t33lGpfh6lZaP6yogIlQpUc8oeZHVeCpjoFR/
-         svv0jSfvk53cy0v9e61YQq5RibcnUWlYFYm8Ba6RhWTTd728bgWIA0ZtVaTlrTbqf/SR
-         4xycP796f8YEoumIwBFbtXYTn2SpnSngtMY6y71FHbSj8q+jzqqvDKR04xZ4FKJWFwwB
-         H3GILOm3JEL7GKpyr/28WVSCjKiQB/ki9SlgG6+3iH+RNjcsV/jAMjJDK1dL/C5+h4MM
-         bToZNDlvKMxWEh4XlRy5YiCzXa1YI4trYFDFnNuSlCc5B6ysyKoHFIS4xhsKKrhkmQcJ
-         CW5g==
-X-Forwarded-Encrypted: i=1; AL+hErEQsvHl5peA9hEbfM5dU9TrRep9MnRkIEV4Fs/KgMrOAVUDMWX9LS/UMtVq3CcSaBKE30nSpoe9XGLg91w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mepqeqo7J0eZPHtlykADrjMafB2kV3tU0WXUtC1yB8sz5if0y
-	VEtyy+ZPi36bG5Fds9ZtDkWH8ghfnJI6nhxrYuRhwHA6MAC5fNfIMfc8
-X-Gm-Gg: AZFdTZds3HnvRj/TwI7m565hHRHIovMn/z3sq6oKFaDSMKZf79asKAItwZ+VruVrU38
-	4yOpDcgRXxZLS3sDQFafvl7kS3eMFlthJbeE7KY0LCtznCq8pH1OKQNqM0JGxd7Piz/6HJNDgE0
-	hGmrlbXUeaICHhZNhS4A97YJhb3vEymyyy6JPWa34BXbiXXqPXyuupv68pHRBAZpexa17o4qti9
-	PAZtMsTFqHk1X7J3cQdRt7Gsw9WU+2vtGirroSeqquYbF3D4jZVLUGM7UO5Tf/v7SHEgDnZT6Qg
-	9a64EbDBbho2lwZRyDTeS5/XlFoRznXUllgTju+Ss59dwNLF0W94t5vX4gEsJ5djm6MmseUC5Bp
-	bHMBwYiuC40Wizhdem0Fy/6C8nyCzCTQt/HXf3lkWfvY6RXMl74Wq3SUgzBhPMRQ6uyGfuNVRhz
-	JY0gmt5PhaGXHasIACiHn3yFgL/uYdAJLaoBVyYYYGbjoyAyDe6GrUyj2H0M37Kx+7c1rOm22R7
-	LttregD8i2ypB0M1v1yWvaksPc0jw1yj16d3Jn9UtT7/I36bOd7vlHYPtYvP4IghtT8BVDyjOyO
-	hJtoX2Xk5CawQevdlauC6Po2AkD9mNxY7GAdUCBjotowsDa6BSjcqVTlymO5
-X-Received: by 2002:a05:6a00:148a:b0:8b5:c1f1:e947 with SMTP id d2e1a72fcca58-8de2dfede06mr1356000b3a.50.1796368764180;
-        Thu, 03 Dec 2026 23:19:24 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.5])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de13391da3sm908529b3a.43.2026.12.03.23.19.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 23:19:23 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Youngjun Park <youngjun.park@lge.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yosry Ahmed <yosry.ahmed@linux.dev>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 0/3] mm/swap: swap tier phase 1: priority as tier, per-cgroup via debugfs
-Date: Fri,  4 Dec 2026 15:19:13 +0800
-Message-ID: <179636774764.87499.10640834415902060703@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202084826.2131931-1-youngjun.park@lge.com>
-References: <20261202084826.2131931-1-youngjun.park@lge.com>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ivdd6OYd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=QH/5I4ZpoB6pBhN6zPqvMropJCwGqLe3LbgZK3SzStM=;
+	b=ivdd6OYdjAPfladJb7CrBQ6xu1vx/soiXa0sEPEDMleE/2TSe7o4eOnvRdbC8F
+	NCTb7Cz+Usk/w4SaPjd8sTuwfRul/FsEuO8BhEzxt8c8Oe8LdW9g9W7jgv0XysPa
+	oXmnC/YxMsBdwXslZ3KSoCgxgIyDeI51TFwPQ5Czfj4u0=
+Received: from [IPV6:2409:8900:1fc7:c434:7504:5cc7:aed1:e845] (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wCXcyB3aRJrR2BdMQ--.56383S2;
+	Fri, 04 Dec 2026 15:19:21 +0800 (CST)
+Message-ID: <e48e1d4b-4606-44c4-bd59-8fa1955b8115@163.com>
+Date: Fri, 4 Dec 2026 15:19:19 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,21 +54,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] ntfs: zero up to a page that a shared mapping makes
+ writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, zhanxusheng@xiaomi.com
+References: <20261204035543.2835520-1-zhanxusheng1024@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261204035543.2835520-1-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCXcyB3aRJrR2BdMQ--.56383S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jw13CFW5KFWxZryDJFWDJwb_yoWxJr1Upr
+	Zag3ZxGrZ2q3yUCwnIg3ZYqF1F9w1fGF4UCry5C3W7ZwnYkrnYgFWDKFs5Wr4ktrsYv3WU
+	tF40v3y7GF1UZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U3xhJUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RvXomsSaXveZQAA3X
 
-Hi Youngjun,
 
-> Interactive groups should get the fast tiers, and batch groups should be
-> kept off them.
 
-This would be useful for us. When batch jobs share a host with
-latency-sensitive services, a burst of reclaim from a batch job can
-consume fast swap space that a latency-sensitive service may need later.
-A per-cgroup priority ceiling would let us keep batch swap on a slower
-device and leave the fast tier available to those services.
+在 2026/12/4 11:55, Zhan Xusheng 写道:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> 
+> A page fault that makes a page of a shared mapping writable moves the
+> initialized size to the end of that page.  If the page starts past the
+> initialized size, nothing zeroes the range in between, and the
+> allocated tail of the cluster holding the old initialized size becomes
+> readable with whatever the disk held before.  This needs clusters larger
+> than a page.
+> 
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+> through the mapping.  After msync() and a remount, [4K, 64K) reads back
+> the old contents of the cluster.
+> 
+> Zero the gap with ntfs_extend_initialized_size() before the fault takes
+> the invalidate lock, as a write past the initialized size does, and
+> write the zeroes back before the initialized size covers them, or an
+> O_DIRECT read that has already flushed the page cache reads the gap
+> from disk.  A truncate can shrink the file between the fault and the
+> zeroing, so have ntfs_extend_initialized_size() check the file size
+> under that lock, or the initialized size ends up past the end of the
+> file.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> ---
+> v3:
+> - Write the zeroes back before the initialized size covers them; a
+>    direct read that flushed the page cache before the zeroing read the
+>    gap from disk (Namjae).
+> - Fail the fault on a shut-down volume before zeroing (Sashiko).
+> - Not changed: truncate_pagecache_range() in
+>    __ntfs_extend_initialized_size() drops the faulting folio, so the
+>    fault is retried once (Sashiko).  The retry reads the page again and
+>    finds the initialized size at the page, so it does not extend again.
+> - Not changed either: a direct read of the faulting page itself can
+>    still see disk contents, as iomap_page_mkwrite() moves the
+>    initialized size to the end of the page in ->iomap_begin() before it
+>    dirties the folio.  This is the same without the patch.
+> - Baolin's Reviewed-by on v2 is dropped, as the code changed.
+> 
+> v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
+> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+> 
+> Tested in a VM on ntfs-next 660cb7022966 with 64K clusters, all free
+> space filled with a known pattern first.  Bytes of old data read:
+> 
+>                                              ntfs-next  v3
+>    the example above, [0, 64K) after remount  61440      0
+>    direct read of [4K, 64K) racing the store  61440      0
+>    direct read of [2M, 2M + 4K) racing it     4096       4096
+> 
+> The races use a test-only 300ms sleep in ->iomap_begin() of the direct
+> read, 3 runs each; v2 reads the same 61440 bytes as ntfs-next from
+> [4K, 64K).  With 4K clusters the example reads 0 in both.  The
+> truncate race of v2 still leaves 65536 for both sizes.  mmap, fsx
+> (buffered and O_DIRECT), insert/collapse range, aio, partial O_DIRECT
+> and the short write cases give the same results with and without the
+> patch.  No lockdep or KASAN reports.
+> 
+>   fs/ntfs/file.c  | 17 +++++++++++++++++
+>   fs/ntfs/inode.c | 19 +++++++++++++++++--
+>   2 files changed, 34 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e05..1289fc9a18e2 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   	struct inode *inode = file_inode(vmf->vma->vm_file);
+>   	struct address_space *mapping = inode->i_mapping;
+>   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
+> +	loff_t pos;
+>   	int err;
+>   	vm_fault_t ret;
+>   
+> @@ -1195,6 +1196,22 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   		file_update_time(vmf->vma->vm_file);
+>   	}
+>   
+> +	/*
+> +	 * Making the page writable moves the initialized size up to its end.
+> +	 * If the page starts past the initialized size, zero what lies between
+> +	 * first, as a write there would, or the tail of the last initialized
+> +	 * cluster becomes readable with whatever the disk held.
+> +	 */
+> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +	if (NInoNonResident(NTFS_I(inode)) &&
+> +	    pos > NTFS_I(inode)->initialized_size) {
+> +		err = -EIO;
+> +		if (!NVolShutdown(NTFS_I(inode)->vol))
+> +			err = ntfs_extend_initialized_size(inode, pos, pos);
+> +		if (err)
+> +			goto out_error;
+> +	}
+> +
+>   	/*
+>   	 * Serialize against truncate/fallocate which hold the lock
+>   	 * exclusively while invalidating pagecache and changing extents.
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 3aac1d7d310f..209f340f6dfb 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -2634,6 +2634,16 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+>   					       &ntfs_iomap_folio_ops, NULL);
+>   			if (err)
+>   				goto out;
+> +			/*
+> +			 * A direct read that has already flushed the page cache
+> +			 * would read the gap from disk once the initialized size
+> +			 * covers it: write the zeroes back first.
+> +			 */
+> +			err = filemap_write_and_wait_range(vi->i_mapping,
+> +							   old_init_size,
+> +							   offset - 1);
+> +			if (err)
+> +				goto out;
 
-Using the existing swap priorities for this makes sense to me. I'll
-follow up on the individual patches with implementation comments.
+Hi,
+    Thanks for the update.
+    This looks like it addresses the gap race discussed on v2 when 
+writeback succeeds.
 
 Thanks,
-Lian
+Baolin.
+
+>   		}
+>   	}
+>   
+> @@ -2647,10 +2657,15 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+>   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+>   				 const loff_t new_size)
+>   {
+> -	int err;
+> +	int err = 0;
+>   
+>   	filemap_invalidate_lock(vi->i_mapping);
+> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
+> +	/*
+> +	 * A page fault or mmap() looks at the file size without the lock, so
+> +	 * a truncate may have shrunk the file since: don't initialize past it.
+> +	 */
+> +	if (new_size <= i_size_read(vi))
+> +		err = __ntfs_extend_initialized_size(vi, offset, new_size);
+>   	filemap_invalidate_unlock(vi->i_mapping);
+>   	return err;
+>   }
+> 
+> base-commit: 660cb70229665c241b4ea5537491d7cd01c25ad8
+
