@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.92
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796364407;
-	b=jvq51OIw4//KKs963u+NYXiV8bpJMaI3r63AI6Fj0HS/m/SOMSFWwWQpbIMMu6JxDSfL
-	 r/WMdRBJjp6xKY9M04FdDvgJ8YJjrJYdKcnbYiKgS5LuXExnRH9Wkn5zgrbRTQkYpt3a2
-	 kCA6sSlCKlKtUb4GzOd9U6OwZErQUVWvqvh9V1icln8+AuiGAFfASHG6xQiIwMKP86AUH
-	 pACwbPtMBl0SZlAVGJaRX40SnY4Tp0p/kg7AMiicfw/SrgPBfWsrBazOtObIQycxpfnoG
-	 YXRrwJZg/SVPJi/VOfk64I64ubTcvu4U1FNnAVWotefJ/pE9upNoI34J6t2Y1vttYbQ==
+	t=1796364413;
+	b=P06SOCQqmPxkPBTUjtzxVpA8kij5xGVzJvme/h9GrX1oqnGq//57TB4FZMZI8DHWR9l6
+	 3lUxJZorODz9r/muPVZrWVzzCAd5lyLGoD32ZYXJfJng1r+QH3WA4a3K4rf4FfqoR3/SL
+	 8wFIgPsDCIVxQoa2FBVbYhdKIY82awuTCYsEXLTfOOKYlG4rlJaubZEznTL/7uPBNORT5
+	 ZUAJphLTtUjaPvcQf2RehVYlpcfSq7xBRjLpztCkzHdYzMZ1RTDmhQRWkW1aybLfLZt2W
+	 FQK/qE8MfCStlaoZKhpQBIe+6H37svnSxPdE2tvFZsEVU2FuNm3JA6Kuxk7SDhkzA8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364407;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NxBlilN//8UJFUVHDyEOchJkkglgT2qkQi3qpgHxDbM=;
-	b=L/Uzh2M5gUPa17Ozqc5s9aadwu5J9mSDI61G7C4hiqcQs6h2GHIl7zIb7JIHMVBJhM1Y
-	 UOPHCs4i1TVRt/jYQjRNjTP6lmSw2hZqCLLdH3klqdcVnM3bNn5BnPIXza6rV1rIwjD1o
-	 O7AdFSMfyGvaZF+1yzxFwJ0yPu4yK0rEVkSxV5O8622EiKSsXbZrXsNMQz6MsTby5IS6o
-	 dL1ezvSrzNXOLOqmF4j7WpiOfXBppTX7pTLkOMw8wVlvKVLf7UG+HmshdeOIqGPZ3VmSG
-	 eUVFcRFUG2ND8mPxRDRDUJ5g1PNt7xuoqE1UZ/eWwm0L+8EQYzckG3oCl023E8HiiIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364413;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vOsDn9ermaQDAtB5QJF8lJDSYunWKodwhQbMz0WfKs4=;
+	b=rSHKhE89R3rsA3f70Sq1dUSblTg/RlM0rsJVGIagep514OycNR+XHCjBk8MGBf/LyqbF
+	 TxqjtXhXPCMS510zN36vMRKz8WnboucP5soTnvUTDRra6muCJn6v9nt/UebFDUrHqabby
+	 TnVcBd2NDJC5igxGxrL7lddwan29i83Rjx0f7BlDLSFK2fmuJF0ldMQ0Np8+/uyEDStTt
+	 GyysZVcz7ncWaVJX/BaMrO0/10Gi+xITkoGIB5qmJ6IBvJUtUTSIUIhY7CPtzsek5iK7X
+	 O6VqXVlN7oOpplOAO/DQLa6fICZl0EfRDGFtnTquIoi3/X8f3D0xOBByo/TdH4NPC4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.92
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2092.outbound.protection.partner.outlook.cn [139.219.17.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzwK3MZE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2398A606A330;
-	Fri,  4 Dec 2026 06:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2398A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=SDeTnZFxzCoPnxPqpkgdx+JKbjB5ONaxlc60ldrKt7CIY2TN+P0EYUpXWS3FuY7ltpvbXFCj/FTpHUPYpCEXswfFIdZ4EZeG3p81kvtPBSmNNL0PwAnKU8I6U4eG8hejoCx7ZbAQpaG59lt+DWDN7C7Y/ogKJMJtKFfEiEKa5OikIzEbrSUhCi39X/R51X2Mzbq766NQ+n/441Z14OW8Mi1qt3nOUpWbTJzGbDBkCqrM596J/x8DJgaGWAK9ubMy9gbOtcAdBeippvd7JP2RmtCntsyMM94frKrtPXhE5hOIF5QMzu8YVYn5Kz+zO42W1ndwHdp9kWmpl0Sp8UKbaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NxBlilN//8UJFUVHDyEOchJkkglgT2qkQi3qpgHxDbM=;
- b=XsyvUXRLm3+Na+T2kax4TN3YHKg1JL9WsMS0sUU0x/f9AsAs4dh4obWkPIYHQUBri+FmxGbJuKOJmBC7812W6WtDDWRF2WuvALy4HFUzXL2FqF8D1zilt9q838Dr+Jfb0ZKnajc3rpZOlVI3vrXklkIh0ScjoaitdVcwjNmiZPVRVr95HCFHV6zGJzZFBpImHRbFZ16crbjzldPjP5dyeBC0+czQ4WRwFFfKrF03dcRxCC2HPyxy9LQiylSmC6cgup8ckeGBkCMpjRc6kEabB2TdrdZ8wq35QDGkI3El18JDkiLAapttydLGol283zzken1kzzlONzM03HpOg7dlKw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0881.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:f::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.18; Fri, 4 Dec
- 2026 06:06:35 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0639.015; Fri, 4 Dec 2026 06:06:35 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v2 0/3] Add StarFive JHB100 SuperIO and KCS BMC drivers
-Date: Fri,  4 Dec 2026 14:06:20 +0800
-Message-ID: <20261204060623.2994008-1-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ZQ0PR01CA0006.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:5::16) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A0F606A6BF;
+	Fri,  4 Dec 2026 06:06:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzwK3MZE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796364412;
+	b=eNnYNq+4w0vtL77eHrIgxt+mrmxg//t37qm+Qp1PLzeQ3T+R5POcVZ39ESLsbaxVgIJs
+	 4K27TIFC9qgYFTUe5v32mUtnRcnTvnTAYsQFccPzE5QP3c1SvLpJ9Be59/FOzUjs+RoEu
+	 YmYEuWyuurLzaayg7AUY6PTqY5hDKWpqyFsoHIgu36Tj4wpnLPQkF+Keus/T1WwMBFdRc
+	 EVH2YCgRhZ+oBzo8qspY8gSPPefzOd2n/KRGu+gkd3kj3NE7TlUNp1KQjBuGvzANMHHbP
+	 s9Hh30MKyXOYSf0x81ME4ivfTsT1j6ELImYfw6JZFZ4HIksjzR2PmVDTJ7evM9w4eaA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796364412;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vOsDn9ermaQDAtB5QJF8lJDSYunWKodwhQbMz0WfKs4=;
+	b=YNaAo5L8fomwx93GRLZ/8RlYoQL0bb38wL38swGFVe7zDwJ8ML2ReNwtvlFIQG0mG7Gk
+	 WzRiovCX+xWkv12t0TzVLGQKeLmk6XZwyDSXoehzKapMvqUabHe965CPTyOKJMY+KoH6a
+	 gUw7lpKXnaiO30YXGXqqlc52wjNo2af1XKQpkANO9z0QRXuXuXtkTAZ7PU3RcktLL4Nno
+	 ps5agckkUc0LPSjCZrYwRI+oW/R+q6jtgo4Aw8g9WT2XgKMg5Gj2YhHrIp0taSa4JLiWH
+	 4M7k3c/JySjSopE+d8qdMaCTIqFfCDvS+SJtOolnq3XHpOoGPWUSGY3jgjR4oW/rjQg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 59EB51F00A0C;
+	Fri,  4 Dec 2026 06:06:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796364412;
+	bh=vOsDn9ermaQDAtB5QJF8lJDSYunWKodwhQbMz0WfKs4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=QzwK3MZE23MIAFMM5CCC1bgd3rvRQ8yqQP4gmhTEubXYcw1+KTOP8HaOvHl+zHZ8u
+	 Gb+7FS3IijQkphDO526IqyXdrDvO3jwaMRBm4WW/kJ+1XTy6BmPApZQVPu4P+KGtU7
+	 YZEdJOM2+IXG53r+R+jDLtMOYH9p6/yPVigSaph1exY353qtevg22eNXuUD3kIg6aw
+	 kqKKSog00FeJA/YYba2xsY9HdCSch6ZZpjuIyWMWFwTpwkvePlAyqWJD/ozqbHBfRH
+	 FC0Mh+kVz2HaYasylezq62jXjiewr9hlCqzf9lq+iuWJ34zDLpG7Mx9yTWG3uvZEOH
+	 +N05OOHDvLHeA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D73EF4D932;
+	Fri,  4 Dec 2026 06:06:49 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH wireless v3 1/2] wifi: rt2x00: set DEVICE_STATE_FLUSHING in
+ rt2x00queue_flush_queues()
+Date: Fri, 04 Dec 2026 14:06:48 +0800
+Message-ID: <20261204060647.476-2-luob87709@gmail.com>
+In-Reply-To: <20261204060647.476-1-luob87709@gmail.com>
+References: <20261204060647.476-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,95 +90,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0881:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8deb73c0-e3a4-41c2-a147-08df51ccc065
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|376014|366016|23010399003|1800799024|6133799003|261009223027099003|18002099003|56012099006|261026121527099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|10067099003|261021135927099003|38350700014;
-X-Microsoft-Antispam-Message-Info:
-	gc2od+rIXnZRULwLi1PUraqf4frh0OUQZod6I1xgQiJP7Mc/4WTctJrlIPmhLM40jHBfX70TD2CzF0jwho4ZRaXlXGp0ARRrIrixo9N9KZd7hAPGNyIS5G+bbAgO5DyaHS4XABmxjW5oEs3QlfXCZWbY/eEcLuhEkQorUrUimomNvGLpiY+VEuX1nBPctuKTe58AojDMBqfEsaa2kTskzkcGzT0+oaU0HfUu6Pkn8Q9p/80AXj0sgXpom5sZBI5QGtidLau7LAc4GF9d8Ih0yFAtMOSYYugntGmLng5A+5wY6CSYdBUk0TBf6XSv5XU18UByrDfYXXJFo6l0g/uwLkHpwJsHvKNXQdh0KHjXTu76y9MC1c/8NpXBdqMZcyWp5Oop85YBqQJCB+Pj6fynDHV/1oyWKSem2cLZDZQB/GwxNz7et9ZndAAuyzNcf3Rh+zGKxGUp98VSh2ZOf9mMi/c/Dsz0q20+ScTyhEb/mNchu2sVIfmAeYCd5q8zrTf8GShDRW/0D+3SeLV/UIK/3ewwKE7WNe7bNcgtFbwJY0+HNgOgRKS/mpFQ1iXRsVaj
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(366016)(23010399003)(1800799024)(6133799003)(261009223027099003)(18002099003)(56012099006)(261026121527099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(10067099003)(261021135927099003)(38350700014);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?DrcxE7pMkS8RwuYBfD6tg1VfvlTqFU7M7//H8IYf9nOTOlCb7eVlbAbS5STe?=
- =?us-ascii?Q?FLwIB6LMfwXESMLbOqI9iZbrQGqGHCUa7snmlx0v31pjLhxhuF+IrpoWauRp?=
- =?us-ascii?Q?hpS2zgxzMBMEJoNRje8YrngmkUyywh/A09bvZHXdrr2S4rJYGhh4ukNafc2g?=
- =?us-ascii?Q?Zawl3ztQm/17PbRERJaq9nIOGqtWGvywOt50NW4+76wc4scF2/LmBR77NmAf?=
- =?us-ascii?Q?IPoMgnUsKk3JyTOLaKX4BZot03KM6HVYMTsGyhcpARnEIMQQHvQoQW9scnLT?=
- =?us-ascii?Q?2/n8xZ4dK9X5xD0M7vSWaU7LvqSCA6KNBDK1KagjsJV2H1FEqwc3IhwXQ1d2?=
- =?us-ascii?Q?GrbUxixoUHRnSXHyQGY7eKr4yxoapkiyQHT7w2Lp38NUfBMkpk/U7iABCCtu?=
- =?us-ascii?Q?6BCbcVPdVmNPA6X0rNbeZ+kxYKRkNdeWPi2oROGvE0nB4Ltjnu/U9EnrrIUl?=
- =?us-ascii?Q?LJFk3MO3kBTMUdRugQX8dCcT1PglngbFSF+BzwcPvgRRGRLiL0NRu41JlsfQ?=
- =?us-ascii?Q?PG81dQCoIHVKXGbQh6kJ/TVOe0P6+Xrtya+qrDXZsfeCAwZ1yUdOa1cYmD03?=
- =?us-ascii?Q?udKkpRPIBUJssa3p5WowwJsJoD5BLr6CW0jCetIhq0B/gr7GdD+ZHYBUyQuC?=
- =?us-ascii?Q?icXMsLixqI+zZC1tvGW2RAZr3LznIME7LnmqYQqeWHR6qaZ/Rb4/I50YkieI?=
- =?us-ascii?Q?S4Tr39w2BqaHwKUKBjKz88FpamoTEn7J5+TbM6G5AolXbWxLtVtZYNHbOhln?=
- =?us-ascii?Q?Ds6VdVOsC0mNusMWUDNHpGbrtIOgNfrE1jk3duPocbk0MtOMvfMIziHxpvwQ?=
- =?us-ascii?Q?WpO5oe00/AuDVsa/6nXtNTSqXyH7eWYio8CmzgPC/XMCbpxMKrojEud6dsck?=
- =?us-ascii?Q?EHomm0Cu1y1+MFEAjMF7Q5iDW7T6eumCnHrseMTO3mGenhuFnvYi0pRARfar?=
- =?us-ascii?Q?kqzK3cDC+isSmLTbJcTo9giaMrdQ8QeaTOq7shuj4tPFme44rWJtgtEegHdU?=
- =?us-ascii?Q?Ge9o76VY/Jxb/000CjxC2JKHJ4riTpfAp3MArndeV8G2jEdKw7Lei/2/jpvz?=
- =?us-ascii?Q?4WhnosKWgrroZseRb8vAxOVGwONhjARuGi0y3RWXUB7xsL52J1qju2X0OoGv?=
- =?us-ascii?Q?QPmWRSG1vpSvSCdilcYQ9+WCs4DsmVbocrLEKLJ+nQbM1ucK8yvb+N/1/dyL?=
- =?us-ascii?Q?WJ1ggvvEKbsRpA3yThyJTpAjdp+t6FPoI9+Z36GYy1c2jd8zsCxxIEDTYHud?=
- =?us-ascii?Q?Kz7nGgqJh4NWCle0os8JvsATEq05vqHp0Auji7Qt/R8zklDOOwnQy4r5sgHl?=
- =?us-ascii?Q?Ie2kN96c7d0afkBj3ygfc1EQdlNslVPcmmG4rvdr+ku654qaL+6ku/q+Iydj?=
- =?us-ascii?Q?0sQ8265VXesI+q4isOwbrRVWVqTwclB9fqxe4b8GI70AlW2N8qgUovH519o/?=
- =?us-ascii?Q?wL4bFa6ttCFJDe9NyEyDYol4nQTdhKixXPE//DPnTVBXIAJ+to7WMkl1rKMH?=
- =?us-ascii?Q?cBkJ14mi1eIv0TpZX5U/FrkzgUaZx/nwU7LJL18dwS6uqZKl3wK6cN2zRk1t?=
- =?us-ascii?Q?HG4hBXjPGTwmbzH1KZOyGEsd7zSVgalaCNL/EvgkCTKY4haBeTV1MUvUDOOn?=
- =?us-ascii?Q?R+SXOMKZaco4GIsUSL+Ye4FxnJ26/w0tdbYoFwZfw3HyHQoZB/GERy92aq89?=
- =?us-ascii?Q?+snFAChQc7cSg28i9fmUenCL4YkCkf5auqDbdFHQQ3EJnezq2Mw7wFcdJ6fp?=
- =?us-ascii?Q?fB7JN7bVcA7aHgFpJdCNGLsPzsCOIBc=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8deb73c0-e3a4-41c2-a147-08df51ccc065
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 06:06:35.4367
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7Rev+vnTZcRcSK+OzpaTtsMK7vm28G/1KWRCD6fczpyyfDNmi01FaDcZ6TEM4ejPmm4lr0ihWEGbCU6OD+Hb46FuKlCZtiGl0Y83CCwW1pE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0881
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364407; l=2684;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=fB4eH7YcN3WVvDD3OPIKKBW4RatMsleyV0ak/E5F+6Q=;
+ b=pexdeFB/gbYiDRtx56zQSDk1PQ3vVRRgPvIClNk0C25eoj0c7lhJMnLXsBrzBmcyWzOMYTnrD
+ GEfId+fRRnmC5ExLxRRZyMqwfpSAVa3bmNkwFTgKSY1fmeKOx0uZoQb
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds support for the KCS (Keyboard Controller Style) interface
-of the StarFive JHB100 SoC, a RISC-V SoC used as a BMC on server boards.
-KCS is used for in-band IPMI communication between the host and the BMC.
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
 
-The KCS channels are functions of the SuperIO (SIO) blocks of the SoC,
-which the host accesses over the eSPI bus. The layout of an SIO block is
-fixed, so v2 describes it as a single devicetree node and adds an MFD
-driver which registers the KCS channels. The KCS driver is a backend of
-the KCS BMC core.
+rt2x00lib_disable_radio() flushes all queues via rt2x00queue_flush_queues()
+before teardown and uninitialization, but unlike rt2x00mac_flush() it does
+not set DEVICE_STATE_FLUSHING.
+
+Without DEVICE_STATE_FLUSHING, rt2800_entry_txstatus_timeout() uses the
+2000 ms timeout while rt2x00usb_flush_queue() only waits 10 * 50 ms
+(500 ms).  As a result, any TX entry whose bulk-OUT URB completed without
+a TX_STA_FIFO report (or was cancelled by rt2x00usb_flush_entry(), since
+rt2800_txstatus_timeout() gates entry into rt2800_txdone_nostatus()) is
+not drained during disable_radio(), printing "Queue 0 failed to flush"
+and leaving rt2800_txstatus_pending() true when rt2x00usb_uninitialize()
+runs.
+
+Set DEVICE_STATE_FLUSHING around the TX queue flush loop in
+rt2x00queue_flush_queues() so pending TX entries time out after 50 ms and
+are drained before work and timers are cancelled.
+
+Fixes: adf26a356f13 ("rt2x00: use different txstatus timeouts when flushing")
+Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+---
+Changes in v3:
+- Resend cleanly via b4 web relay (v2 was line-wrapped by Gmail);
+  no code changes from v2.
 
 Changes in v2:
-- Describe an SIO block as a single node, add its binding and an MFD driver
-- Drop the binding of a single KCS channel and the "starfive,sio-id"
-- ipmi: Rename the "espi_rst" interrupt to "espi"
+- Per Stanislaw Gruszka's review, fix the original issue by setting
+  DEVICE_STATE_FLUSHING in rt2x00queue_flush_queues() so TX queues drain
+  before teardown cancels work/timers, and move the separate TX_STA_FIFO
+  URB error/teardown handling fix into patch 2/2.
 
-v1: https://lore.kernel.org/lkml/20261118062526.1436893-3-mason.huo@starfivetech.com/
+Validation:
+- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
+- W=1 KASAN+LOCKDEP build of rt2x00queue.o: 0 warnings, 0 errors
+- QEMU KVM (v7.4-rc4, KASAN+LOCKDEP) with dummy_hcd + raw_gadget
+  emulating an RT2872 USB device: both sysfs unbind and physical USB
+  disconnect drain Queue 0 within ~50 ms (rt2800_txstatus_pending() == 0)
+  with 0 "Queue 0 failed to flush" warnings.
 
-Mason Huo (3):
-  dt-bindings: mfd: Add StarFive JHB100 SuperIO
-  mfd: Add StarFive JHB100 SuperIO driver
-  ipmi: Add StarFive KCS BMC driver
+ drivers/net/wireless/ralink/rt2x00/rt2x00queue.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
- .../bindings/mfd/starfive,jhb100-sio.yaml     |  75 +++++
- MAINTAINERS                                   |  11 +
- drivers/char/ipmi/Kconfig                     |  16 +
- drivers/char/ipmi/Makefile                    |   1 +
- drivers/char/ipmi/kcs_bmc_starfive.c          | 273 ++++++++++++++++++
- drivers/mfd/Kconfig                           |  13 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/starfive-jhb100-sio.c             | 188 ++++++++++++
- 8 files changed, 578 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
- create mode 100644 drivers/char/ipmi/kcs_bmc_starfive.c
- create mode 100644 drivers/mfd/starfive-jhb100-sio.c
-
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c b/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
+index 4b84249..3900ef3 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
+@@ -1058,9 +1058,13 @@ void rt2x00queue_flush_queues(struct rt2x00_dev *rt2x00dev, bool drop)
+ {
+ 	struct data_queue *queue;
+ 
++	set_bit(DEVICE_STATE_FLUSHING, &rt2x00dev->flags);
++
+ 	tx_queue_for_each(rt2x00dev, queue)
+ 		rt2x00queue_flush_queue(queue, drop);
+ 
++	clear_bit(DEVICE_STATE_FLUSHING, &rt2x00dev->flags);
++
+ 	rt2x00queue_flush_queue(rt2x00dev->rx, drop);
+ }
+ EXPORT_SYMBOL_GPL(rt2x00queue_flush_queues);
 -- 
-2.50.1
+2.43.0
+
+
 
