@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355334;
-	b=ni354V59vY/5rH29d2Lr2RZoMrItvSAcOHd1/cIgYcP+wSf4R6eqYkOLiz7mNU57KhKY
-	 7KqyBEmlq1PKJmRzMl7jTMTnMcXEsYfVy1VtOXzWhujDIUxHoVlkfQN64tW8EqcUHHz6R
-	 TCoBO0sie3W5wgTPPIXW9IpbFAK5oVi+s3mTYOk5hU/ItPo5QHt45nUhi59NsY7L7IkjH
-	 Gjttc/Ew6y8/Sh7lr9a8x5+m3synf2T2OWjSIm8J0ywz6EiT0Mv2cOJr5+0FtPqMwlVMO
-	 WsfL6bsarsbYdqcU/m3rNzklD6Z0+qhaIPtciFu4dYf+o7DB5RjNSgPP6dIJjYOd72g==
+	t=1796355347;
+	b=gYT8MFqQ7AicmivfWfBS1xCKGHTaI1ZFip0LcgV4N+V4jc3WvwKBNbTpbNQJddLttUD2
+	 Wd/dEQnnpM/4fU/Xq5gdyeKtsdGMpXDJdQaJFHiciqjhlM4v6wukd99RlqZmNU6DQQh1/
+	 1vy4O44QoRtnuGaWUyM3EDv1cK/lynOhK+ENXBOTjLKJmoJ84fbasBBW+NpFGNI4G1isk
+	 0iDOMKJ+p4UgbeWbZw33dPfy5mfF0Q8hs/Jyp0ngTJHq6j82WWvnJmG+B1eWSBELt65eP
+	 KrcD2vILcxEpB5/xJNXT68XYJUp0bA2HhxqTZVPeJM464bPFXu7oIw80wRCuZyrftuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355334;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MF1ZJxuPPg8L6L6+IFzCx8EqLaejgNow6QHbqHN3Ymo=;
-	b=UCI+Wr8fsvRBHJKpWLGRPaiU02P2e/eMq7/DjgeC5m5Z+xbnNwU+dz46LlgxrDi5UJHA
-	 xiiRTZyY6jOHRJb98Ya10YtPlJt/tFUlKKj2u6Q1xY6XpHMx8yWkOa5HJtIXnwIMIaFcv
-	 FzPTbuIXK9ZZbmLx9IlIxUWFPbbyg/wgTHxonogled1cRJ/xttgRiAPbr+QtdImhR0HW5
-	 Dqp+BdvC6TpD8fru8XZc2VtP1tJD02NnemfcidxBA3bhZG+S6fNw1OU1i9pDQNxSUi1m6
-	 XYpSEw2gf3nEt0XUz2oaFESTxI2B8ExfmZcSzCCEd9vOSakeZgnGyCPyl257XmOz+tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355347;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
+	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
+	b=K3dLA0n75FDGFu4d9yX4hd5N3lH8ZFKhKbEvklu5vgdZYKiCwneTAU1NSLZOkraBxMEq
+	 KsAy2YKgbaHj9TlZw49SvRBq9FeQmvDqkLcptwOfquqcBEi0ub9yZHMvQ+rw0ISbB7FRS
+	 jM7QidmSHCj0q/nQvfHer8M/I8ThKhlbLrssX/BQVUq1d3kpKrS76j243P4Fz4SPyIUyf
+	 v/enAFudPKPSm8VjeEvLEJZTfoDF+dJxsVcSaIm+ekixXSHbS/X22jVsrzoOi4/z3Eowh
+	 RwL4Rc3vo7OdQDMuzFf8wvmxY9lMorb9cvmNImDX3UCzdIEATTjMp8tpfxj6VfIoeJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pLVhISuQ;
-	arc=none smtp.remote-ip=91.218.175.126
-Received: from mta0.migadu.com (out-126.mta0.migadu.com [91.218.175.126])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA01606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CA01606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8426606A322;
+	Fri,  4 Dec 2026 03:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8426606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pLVhISuQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HcbLsosqpGgdGxY2NPxf0p/ngXUOO9mGIS0veFcwImY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796355331; v=1; x=1796960131;
- b=pLVhISuQjhq7I7PjCH6fUXPImZbqonY8l+Vz4J7VtF+K+DAsmLLbYkAREyWeAIUlmgqsK0sC
- DO5xtKDnTTURaLKGQCQBh01vZ36qPYpcRUdUsYooOXAHeJ/nsBdbNGaZKLcmNRnRVD+flHVmOYR
- 1w31YnsZEe30/0RDQRcdzjJ0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9d2e481c69df70e0;
-	Fri, 04 Dec 2026 03:35:29 +0000
-X-Mizu-Trace-ID: 9d2e481c69df70e0
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f8bc8937-46d8-4f20-9c1b-460f579a5c6c@linux.dev>
-Date: Fri, 4 Dec 2026 11:35:23 +0800
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=oc60WW3Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796355294;
+	bh=7btlTHEvxSIaINcedsse8aYuOpMelHg1vm3/6BK6Q/4=;
+	h=Mime-Version:Date:Message-Id:To:Subject:From;
+	b=oc60WW3ZxTU77ckZBbDuA2NVEJcUiTv2p2u89aeaRzLyXktH1T8QMuPCuuWY9+Tkr
+	 90RuKUELl1Fj03qtPf5fM4cAitELVodON1TEG9frqPTCY6LILvQRYmd/OTRJ2YcJvW
+	 r91iDCNgGglAclJUhh/KlbOUrsCPnJXp1lj0qI9U=
+X-QQ-mid: zesmtpsz8t1796355287tc1c5fcd9
+X-QQ-Originating-IP: sZrMZKAyMyC6p06yo4b2IFDAAwDVXuSWWiV43etwP/U=
+Received: from = ( [183.48.244.222])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 11:34:45 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2147504190371659535
+EX-QQ-RecipientCnt: 20
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,169 +58,98 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] cgroup/cpuset: Update the parent when a partition
- switch adds CPUs
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>, Shuah Khan <shuah@kernel.org>, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261203195843.187930-1-hang.zhengyang1010@gmail.com>
- <20261203195843.187930-2-hang.zhengyang1010@gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261203195843.187930-2-hang.zhengyang1010@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 03:34:44 +0000
+Message-Id: <DNBMSX1298IG.189SASQWTB5M0@linux.spacemit.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>
+Cc: "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Thomas Gleixner"
+ <tglx@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
+ <dlan@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, "Iker
+ Pedrosa" <ikerpedrosam@gmail.com>, "Anand Moon" <linux.amoon@gmail.com>
+Subject: Re: [PATCH v4 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+X-Mailer: aerc 0.21.0-reader-ipc6
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com> <20261201-spacemit-soc-timer-v4-1-738bd5a1f8ec@linux.spacemit.com> <54842438-6569-4144-a63a-ba6ee04d3dfd@kernel.org> <DNA0STECN4Y5.333G3CELZSPL2@linux.spacemit.com> <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+In-Reply-To: <ff361636-cb9f-44ad-801b-ee129cf4bba1@kernel.org>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MMnP0fEUKo/hGfH3U42gIzlower6mBUXvlRrY2ayz66F+GS3H0ruhsKM
+	OMOE+iQSUpgtHdQwpHt8znGUyDvN3ihR16XFCtTvvL+KDoGUkqrCrmfkx5Nu8XiUslt2RWK
+	iUVuTW+QaCMpAt/LBjHHBhbkAedDVEtXvWxSM1AUinHIlW0sN+QEm8trzRGptkO82FE5I3G
+	gll7mN62tHcGCrst3rHC/QEner9p1Ke4nzx4yfBj1rgw4lSxYnZo2BRG5t2dPWa3XJOaaCV
+	NbgaTuZ2ZmoTL5Zz1ZcP+m96KFsCyNT1LBnI5DuLSIyYiIOH0wboLBcZzBRjFQeBMQybptV
+	pX3PtAtXN4+lpopfPM7xz0GJv6FRCTd2sVzST/SXoKULalp7hLe07EPrGCuHxQv9nPA4ele
+	MEweFHnYl3dcNKRMWc9ZKWoTAhpCyn8qVebySWLny7Bh5KlGe8QrxjBeE93eVAp2DJAk8hg
+	EIoEIYWlVB0L+1ogMsYHN+sEbLhTtODQSnEKm5Ow7NI9RE39WCq8x5OpP91+TpvJ3Moqmkl
+	QN2C3MjOQqjsq32xG0yxuFv0E3a4f2/anFOKG6yhmTzfuWeouM9SHysBDMZmxBGgvQJOAoz
+	0HdFq3pHrAjP+iARQmIhASNExyQs3046ZaPJ+8PXINgUr9yRII2agv0ZBSlnV17OApebI8A
+	yytUyfopIN40r6FcGHcm2J6IJRiJeXLap+5P1btNjRr8qFRdNOBnNnl+V770hj+qKHgO5m3
+	eXjoR/eB9jrNqXoChphsONPjbrgE2S24tigFUjNvG0A3UQT5lTNgaAA6Q6Lv2qhgklxJwtR
+	M6bHb91wnMrAEp01XaInhWgyWaC0Bam0ICmd5fqmPKjoAFwhlrt8vHMOBtmXHpRGiJmuAeR
+	QCPqPQHsinTrpt3i4RIf/tFLt1avkS6UUQ30xcbfLNT0jK1OihltqxjX7jhzkzSCtpWviLf
+	ZEyxcOIx22kD5npYZF87esVj4PfnW3KRkA0zXqVoaPp4tzV0QE+iwx5BEIwaFMtaCy7UXW+
+	Vyw57GtQ0hZYgLVgeZ/zWLu82zW6GpxN9JHM3oxnMwewNrkbVYKna7aIS/5vW4+g6Anu79h
+	DEDomPvx9EH
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
+
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+Hi Krzysztof,
+
+On Wed Dec 2, 2026 at 10:48 AM GMT, Krzysztof Kozlowski wrote:
+> On 02/12/2026 07:07, Troy Mitchell wrote:
+>> On Tue, 1 Dec 2026 10:50:16 +0100, Krzysztof Kozlowski wrote:
+>>> On 01/12/2026 07:01, Troy Mitchell wrote:
+>>>> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI=
+-F3
+>>>> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+>>>> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+>>>> Tested-by: Anand Moon <linux.amoon@gmail.com>
+>>>
+>>> Drop Tested-by tags, not applicable.
+>>>
+>>> Please do not add them blindly, when they make no sense.
+>>=20
+>> Sorry, will do. I'll drop them from the binding, the K3 DTS and the
+>> MAINTAINERS patches, and keep them only on the driver and the K1 DTS,
+>> which is what was tested on the BPI-F3.
+>
+> For the DTS they should stay - the are valid. Only the bindings and
+> maintainers file are non-testable on hardware.
+
+Both Tested-by tags are from testing on the BPI-F3, which is a K1 board.
+Since the K3 DTS patch only gets compiled into the K3 DTBs, that code
+was never actually executed on hardware, so I'll drop the tags from
+the K3 patch as well.
 
 
+--=20
+Troy Mitchell
 
-On 12/4/2026 3:58 AM, Hang Zhengyang wrote:
-> When a valid partition is switched between "root" and "isolated",
-> update_prstate() updates isolated_cpus with the CPUs the partition has
-> and then calls update_cpumasks_hier(). That recomputes the exclusive
-> CPUs of the partition with compute_excpus(), which leaves out the
-> exclusive CPUs of its siblings. If the partition has no
-> cpuset.cpus.exclusive and a sibling has released exclusive CPUs since
-> the partition was created, the partition gets them, but they are not
-> taken from the parent, or from the top cpuset for a remote partition.
-> update_cpumasks_hier() does that for child partitions, but not for the
-> cpuset it starts from.
-> 
-> Example on an 8-CPU system:
-> 
->    cd /sys/fs/cgroup
->    echo +cpuset > cgroup.subtree_control
->    mkdir A1 B1
->    echo 3-4 > A1/cpuset.cpus.exclusive
->    echo 2-5 > B1/cpuset.cpus
->    echo root > B1/cpuset.cpus.partition	# B1: 2,5, root: 0-1,3-4,6-7
->    echo > A1/cpuset.cpus.exclusive	# B1 is still 2,5
->    echo isolated > B1/cpuset.cpus.partition
-> 
-> B1 now has CPUs 2-5, the root cpuset still has 0-1,3-4,6-7, and
-> cpuset.cpus.isolated shows only 2,5. Switching from isolated to root
-> instead makes two load balancing partitions overlap:
-> 
->    WARNING: kernel/cgroup/cpuset.c:919 at rebuild_sched_domains_locked+0x4f8/0x890
-> 
-> The same happens when the sibling was a partition root that became a
-> member or was removed. A remote partition also triggers a warning in
-> remote_partition_disable() when it becomes a member later.
-> 
-> Take the new CPUs after the new state is set, as update_cpumasks_hier()
-> does for child partitions: with update_parent_effective_cpumask() for a
-> local partition and with remote_cpus_update() for a remote one. If the
-> parent can't give them up, for example because it has tasks and no
-> other CPUs, the partition becomes invalid.
-> 
-> With this patch, B1 gets CPUs 2-5 in both directions, the root cpuset
-> keeps 0-1,6-7, and cpuset.cpus.isolated shows 2-5 when B1 is isolated.
-> 
-> Fixes: 2a3602030d80 ("cgroup/cpuset: Don't invalidate sibling partitions on cpuset.cpus conflict")
-> Cc: stable@vger.kernel.org # v7.0+
-> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> ---
->   kernel/cgroup/cpuset.c | 41 +++++++++++++++++++++++++++++++----------
->   1 file changed, 31 insertions(+), 10 deletions(-)
-> 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index aa82080dd1fa..bc5b0fa5199b 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -1909,11 +1909,11 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
->    * update_prstate(). An error code may be returned and the caller will check
->    * for error.
->    *
-> - * The partcmd_update command is used by update_cpumasks_hier() with newmask
-> - * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
-> - * by update_cpumask() with NULL newmask. In both cases, the callers won't
-> - * check for error and so partition_root_state and prs_err will be updated
-> - * directly.
-> + * The partcmd_update command is used by update_cpumasks_hier() and
-> + * update_prstate() with newmask NULL and update_cpumask() with newmask set.
-> + * The partcmd_invalidate is used by update_cpumask() with NULL newmask. In
-> + * both cases, the callers won't check for error and so partition_root_state
-> + * and prs_err will be updated directly.
->    */
->   static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   					   struct cpumask *newmask,
-> @@ -2081,6 +2081,7 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   		 * This can be called from:
->   		 * 1) update_cpumasks_hier()
->   		 * 2) cpuset_hotplug_update_tasks()
-> +		 * 3) update_prstate()
->   		 *
->   		 * Check to see if it can be transitioned from valid to
->   		 * invalid partition or vice versa.
-> @@ -2213,9 +2214,8 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   	}
->   
->   	/*
-> -	 * For partcmd_update without newmask, it is being called from
-> -	 * cpuset_handle_hotplug(). Update the load balance flag and
-> -	 * scheduling domain accordingly.
-> +	 * For partcmd_update without newmask, update the load balance flag
-> +	 * and scheduling domain accordingly.
->   	 */
->   	if ((cmd == partcmd_update) && !newmask)
->   		update_partition_sd_lb(cs, old_prs);
-> @@ -3008,8 +3008,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
->   				 ? PRS_ROOT : parent->partition_root_state;
->   
->   		/*
-> -		 * A change in load balance state only, no change in cpumasks.
-> -		 * Need to update isolated_cpus.
-> +		 * A change in load balance state. Need to update isolated_cpus.
-> +		 * The cpumasks change only if a sibling has released exclusive
-> +		 * CPUs, see below.
->   		 */
->   		if (prstate_housekeeping_conflict(new_prs, parent_prs,
->   						  cs->effective_xcpus, NULL))
-> @@ -3077,6 +3078,26 @@ static int update_prstate(struct cpuset *cs, int new_prs)
->   		isolated_cpus_update(new_prs, tmpmask.new_cpus);
->   	spin_unlock_irq(&callback_lock);
->   
-> +	/*
-> +	 * A sibling may have released exclusive CPUs since cs became a
-> +	 * partition. update_cpumasks_hier() recomputes the effective CPUs of
-> +	 * cs and would include them, so take them from the parent, or from
-> +	 * the top cpuset for a remote partition, first. This has to come
-> +	 * after the new partition state is set so that the new CPUs are
-> +	 * accounted with it. If the CPUs can't be given, cs becomes invalid.
-> +	 */
-> +	if (isolcpus_updated) {
-> +		if (is_remote_partition(cs)) {
-> +			compute_excpus(cs, tmpmask.new_cpus);
-> +			if (!cpumask_equal(cs->effective_xcpus, tmpmask.new_cpus))
-> +				remote_cpus_update(cs, NULL, tmpmask.new_cpus,
-> +						   &tmpmask);
-> +		} else {
-> +			update_parent_effective_cpumask(cs, partcmd_update,
-> +							NULL, &tmpmask);
-> +		}
-> +	}
-> +
->   	/* Force update if partition is disabled & update effective_xcpus */
->   	update_cpumasks_hier(cs, &tmpmask, disable_partition);
->   
 
-The fix looks correct to me, but it also makes the code more
-complex. update_prstate() now needs separate local and remote handling
-for the switch, and update_parent_effective_cpumask() gets one more
-caller with special cases to document.
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b
+Content-Type: application/pgp-signature; name="signature.asc"
 
-This would be much simpler to fix on top of my rework series [1]. There
-the switch is done in partition_switch(), and the fix is just calling
-local_partition_update(), or remote_cpus_update() for a remote
-partition, at its beginning. Those helpers already take the new CPUs
-from the parent and invalidate the partition on failure.
+-----BEGIN PGP SIGNATURE-----
 
-[1] https://lore.kernel.org/cgroups/20261101114206.2434398-1-ridong.chen@linux.dev/
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxI01CEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC/+twD/RmRBoW4fSG+1
+/GScJnQNXsbTRNqLrO8orm9Mia3V/04A/iDlC1JHZ4BJ96UokGCzfIwIc4plmCRP
+QEt4QcdVq1AJ
+=lwhP
+-----END PGP SIGNATURE-----
 
--- 
-Best regards
-Ridong
-
+--35490be90802654274da067ea4fdb2b6f4b14f19f7c05d46ac5658d2666b--
