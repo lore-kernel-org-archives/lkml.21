@@ -1,73 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365427;
-	b=krnKsRuV9f6tbpbvO2AyC2tocNZd2B3U5qeQHZcKjQ9XZYpwqC5rZVS1xD0pBl5tIIDf
-	 UURlxxeIPgPNsJ19NeXmf4VFYwtZ4bwMKJ9kYAbKZH3STzBUqur/kxu/YEadteK43DjeP
-	 3c4oNaUWl13sRExZE0w2t4bYpvKj3e1QQ7IqQcJ3W+Bis0b0dH4ZymWvBXaGwuJPxk5eZ
-	 RHMESk5AMUxPG/Ny4r28B2c7TOgjttnT9vd5rvVBZs3aB3Fl5svgjai5BxgN40T7uE71G
-	 fN4dxcQ0pKcCR2tfAmxsKE20pRYw6GJpMdAuH7p8e2MTyJRUSJWEaC5TlzMWxGW8JJw==
+	t=1796365478;
+	b=WrV2iKlVc/EfA+cIPX9b9i4ECebXTiGfYEBpqz57KAkXb8EfiWv4n5G/w9+yfqHczgBO
+	 LCncQaGtiWADzVDhKO77MD84yqKJPxBw3WxnNn7twxIqpiQMOPERGa1vCLYHckFLwBIo6
+	 3zfNWxI0Vf04zErR/P5Y86yFBZSZIRPTsm1c74wgH1J4bzgZEwN0vGLyAszJvrzEtHQ8T
+	 ibytrOHB0z+oN7RMRss8qDDjpqiVL4oXnfhrhBn5qkzugRJdMf4aRmtFQZaSL08dY3fQ+
+	 B3otKL8RHmFhs+3FvDzJLi1/HFEynscPaCvt3nRuKqs8Oh5gQ8nPmXTx9+ov7qpBk5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OvO3wNT8w0S2B58hqOAT6YoXfIlpKllo5MZQKFi/+HA=;
-	b=Fnyc+aeiKe2xQmuyE2Dk3fnMP6OTNYv33qWujGrT2X00En8uicik0JBd9UasGdDr3rPS
-	 CDlZRpK4Vtx/flM3vrzEzQZrXcrdV+cF2NlxWPBBNeszf7ozRNp5iXr5GRN+t4Ta1I/oI
-	 acAbLUcR9b1ajHaHAbYIzYBKNvgIvAiZNxVDXv/0nToSQzlH/gkJGRTLVRDMSx7n5bPzZ
-	 m/a42Y1IfvB+cf0fjTnUhZ5RnMjEh0X7PR+Vd6RiACMi+AEhAReEUbFI79rZB/3dPJJbB
-	 NupPaCXnmP5rhxhsFSmXyVmX+mBEQ/seN7u7qP4ODjAl+bc1SmbRPyKBg5vRxvsDDPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365478;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=rAQa5MLR9z2QNjrIeg8jeheyZPZhKa6rMq5HHhNFKLk=;
+	b=ShQfdDQXr0098WU2qqNr7TLO1VnL96dxwX/WDKccByUOJGVb98qu1u9U/10vH9anRbQi
+	 MFS9CjYB4HuIxVgaWSyrJAc4KsCszKFWNomAI5oN3zzXRoh36Ep5agCoFL0TKEB8CHq4W
+	 +iN+hS20aKhLnWd8nR82G+BkTJtsl3DVsCsh5JdfW9RIgzf+bFEbUATWUUtmwefekGnGB
+	 8vnA5hSfSQc15kYHE02v139SRoY7+tKYdL6FuoQMjt0J0tNoJwvSbYzkd5U9ARGJitsgN
+	 C9FOBgmvKuMC6ApWg5tIBU5FeVPYLYHtr5eQ1PyUfDtKGvkoK50jFsgdRwa6yyVIXMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gabaWriZ;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WHdyyxoC;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC42D606A33E
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC42D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36969606A322;
+	Fri,  4 Dec 2026 06:24:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36969606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gabaWriZ
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862ad1e3959so459984a34.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:23:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796365426; x=1796970226; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OvO3wNT8w0S2B58hqOAT6YoXfIlpKllo5MZQKFi/+HA=;
-        b=gabaWriZPCFTQNjjCZ+8/tOJu86KzJukeP3tQQdY7xdPkamCPYNaaJxri9SxOk5Dzk
-         zy/xDlUzFwzFvIZvTWtUjBgZWHa0Fb/NnX9a3c9QVV5/ntseIA/Mbx9GEPmH02pY+Fil
-         GSDhbym6RDGVcjHS8LhBiHEJpB91ocwMy4DPb1kyIfumR2t4IFARiP68ojXi9WCMzf1F
-         crq2Fa2rQBm0fDWGcAq8jsfMthxZGJnXKL7QGhNkJB3TcruM2fqDy8IoryZ6NDhPcp+4
-         LFBM8QYLuN5Lx2c2qEctCm/mxOrmEPLBgE6o0ovVSlo+1gVLX8PXjWuSDo2fCyPaMKNJ
-         e1mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365426; x=1796970226;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OvO3wNT8w0S2B58hqOAT6YoXfIlpKllo5MZQKFi/+HA=;
-        b=cOF+i4Hbrv0t7wGbBiHiaO/MBj3eQeaQJyVrAJUX9jpmA7GbWWsOKk9R73rYl1pAuz
-         Bh5VZeeUEPadHe8eCxG+DEfsJ++BWKE/49TeW8x/l/s9IZCXwwdsCuBKRH6gAumZOe/P
-         bQeidQmutXEALUqaidjvSV+hRuIBAZhpdxTQ9bT5ies8l5CN4y2n4WbwuxQDsojeHkNq
-         OsgpaD6hWi/O3FhYBp0sNQHAEopZMggnXlzt3RG0TCPIBnR8K2t6mI9KVkXBjPh0/sYL
-         a6IIF0VTS9+wTtqr4Sw0t47zcROmoYFtxfhM5pNKiW68+F54yhRy41Yho/Nv7oRXeU6J
-         giEQ==
-X-Gm-Message-State: APuU4Z+ofNyrYhEUSnaj15t/mnNH+FncI87pW0VY/8lp/gmqErhpd3mb
-	KJt+8YAuIofZxb56gR2iWQWQJrRWAD4pdLIINUHpSM4QctqTIE6CDEQW3gFjtlfEcaqNaujzVWg
-	zxR4PNmRW6Q==
-X-Received: from oobby26.prod.google.com ([2002:a05:6820:201a:b0:71a:ef5f:73d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:617:b0:6d7:a13d:fd7b
- with SMTP id 006d021491bc7-71bf2073678mr778309eaf.28.1796365425709; Thu, 03
- Dec 2026 22:23:45 -0800 (PST)
-Date: Thu,  3 Dec 2026 22:23:28 -0800
-In-Reply-To: <20261204062328.2508164-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WHdyyxoC
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Z4UJ1246866;
+	Fri, 4 Dec 2026 06:24:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=rAQa5MLR9z2QNjrIeg8jeheyZPZhKa
+	6rMq5HHhNFKLk=; b=WHdyyxoCGQ9hlBaMeLNNyt+fc+TklQyKB85eAHK8rHILxa
+	MLw/jzlelyhdq+9AkQELl87E10sdyny2DZkA8Cl1iAGetu8e16iiLsEnXswZMtkr
+	h0xYwb5usJX0e2bd5v/P5lriI56PoexNevD65Eru0oJNjKxh1SKPCho6k0skFjtg
+	pG8jF90nvkikfdvKaq23Z6m/eOSrRsBsqRS3eGh3uyLa/hEAGQuW+p+pI9+Ae31L
+	E7GwUu4h+Bi4WSUZWqYIwulPWHcaNz9Uc35jG0NrQbeA7Xck99qTjFKI7BmVD8L/
+	tQP7l68AeSf2ANrzzL5MBycQ46q1CXh8I3QkMfnQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghg48m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 06:24:11 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B43IWrP2589264;
+	Fri, 4 Dec 2026 06:24:10 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbngggg1h-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 06:24:10 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B46O2ie13107600
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 06:24:02 GMT
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 15BD62004F;
+	Fri,  4 Dec 2026 06:24:02 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 203D52004D;
+	Fri,  4 Dec 2026 06:24:01 +0000 (GMT)
+Received: from osiris (unknown [9.87.139.90])
+	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 06:24:01 +0000 (GMT)
+Date: Fri, 4 Dec 2026 07:23:59 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+        Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org,
+        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+        Jens Remus <jremus@linux.ibm.com>
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+Message-ID: <20261204062359.159657-A-seiden@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,378 +114,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204062328.2508164-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204062328.2508164-8-irogers@google.com>
-Subject: [PATCH v3 7/7] perf test: Add test comparing PROCMAP_QUERY and
- /proc/pid/maps synthesis
-From: Ian Rogers <irogers@google.com>
-To: linux-perf-users@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
-	acme@kernel.org, namhyung@kernel.org, jolsa@kernel.org, 
-	adrian.hunter@intel.com, james.clark@linaro.org, dsahern@gmail.com, 
-	andrii@kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: uyNVYI6C7GAY6FgL6S9kJHC3naDaNCSp
+X-Proofpoint-GUID: uyNVYI6C7GAY6FgL6S9kJHC3naDaNCSp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX1R8u6KvByvOZ
+ ldgq4eX5dGrN+hwbl7Ojj+63TjQvmd2d7+rlCONXRtm/oHRhkchDNO0Po0RXuPubi6FLZcYpIvU
+ dDOE5drmAqI0vIx2jtTHtiXhw9YwzMF1YjNOKnC+otJPzZwq3cuqhiU0SzEgcG85INaxZXtiHzi
+ wKHbjcAiQZxINW6nR3iqo1+8MiOtE4TBrLwVop+lEN5IDBcq6c4ZjTWBHkNRxsdO6t2KFFrszfE
+ Ox9jEqOJhJEz5Qxrji7GNzKCSQoFcV2f5Shk+PRwTS6EBL4od/vBzR4vBxscdIzqV9lI3jgJFVY
+ zOWsNhe/wuhsobMLEK4rAusi/GoeAxyMaJmn2ACbenJAmXNt5l5dHYVcS+QZiUIxG7AwOgjN+tK
+ iTSUsn3Q8fE9WKpQAFwb9TOnW35P5ViWbpA1pcpyF5XCoObS20xiW6HGVK5++V2raNwxkibxWeg
+ GjVQgu5GKzKpoeOkSmg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNCBTYWx0ZWRfX0xmi0+Zq5/C4
+ wstiZGzhLc/RfLHPNvzVcJcxE2C/CgYU4VeJM4a7mizkOpqi5d/Vfp3RXFl/+z9dRJno95g7rJz
+ X8H9w9ADKQgqIZ/XCGlqgwFqsiqye1E=
+X-Authority-Analysis: v=2.4 cv=Uc7E26SN c=1 sm=1 tr=0 ts=6b125c8b cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=PS25ATMmJli0tdyJ33oA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
+ phishscore=0 malwarescore=0 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040024
 
-Synthesize the MMAP2 events of the perf test process both by parsing
-/proc/<pid>/maps and with the PROCMAP_QUERY ioctl, and check the events
-are byte for byte identical, including the build ID or device/inode
-fields, the filename padding and a 3 u64 id header trailer. The event
-buffer is filled with a different byte pattern for each synthesis, so
-any byte not written by synthesis causes a mismatch. Each synthesis uses
-a new machine so that the DSO build ID cache isn't shared. The
-comparison is done with and without build IDs and with and without data
-mmaps. The events are sorted by address before being compared, as with
-data mmaps PROCMAP_QUERY finds execute-only VMAs after the readable
-ones. With data mmaps only file backed mappings are compared, not
-"//anon" ones, as anonymous mappings like the heap may change between
-the two synthesis runs. The gate VMA, such as [vsyscall], is only in
-the maps file and so it is ignored. To cover the execute-only case, a
-page of the perf binary is mapped with only PROT_EXEC and the test
-checks both paths have an event for it. The test is skipped if the
-kernel doesn't support PROCMAP_QUERY.
+On Thu, Dec 03, 2026 at 03:05:53PM -0800, Oliver Upton wrote:
+> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+> > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> > code, introduce ARM guest management functions for s390 hosts, and
+> > implement host system register & exception handling.
+> > 
+> > This is the second series on the way to arm64 guests on s390. The first
+> > series laid the KVM foundation (basic module, vCPU run, simple page
+> > faults) and is included in v7.4. This series builds the system register
+> > layer on top and closes the biggest of the remaining gaps towards a
+> > functional guest support.
+> > 
+> > [...]
+> 
+> Next time around, can you please base your patches an rc tag? That's
+> usually how we handle patches in the kvmarm tree.
 
-  $ perf test -vv PROCMAP 2>&1 | grep -E 'Compared|PROCMAP'
-   30: Synthesize MMAP2 events with PROCMAP_QUERY:
-  Compared 62 MMAP2 events (mmap_data=0, build IDs=1)
-  Compared 300 MMAP2 events (mmap_data=1, build IDs=1)
-  Compared 62 MMAP2 events (mmap_data=0, build IDs=0)
-  Compared 300 MMAP2 events (mmap_data=1, build IDs=0)
-   30: Synthesize MMAP2 events with PROCMAP_QUERY                : Ok
+Sorry. Won't happen again.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+> 
+> Christian, I've pushed a topic branch out for everything going
+> through kvmarm for you to take into s390. Let me know if you need
+> anything else from my end.
+> 
+> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+> 
+> Applied to next, thanks!
 
-Notes:
-    This change was developed with the help of an AI coding assistant
-    (Gemini in Jetski), which wrote the initial code, tests and
-    changelog; it was reviewed, built and tested by the author.
+Thank you!
 
- tools/perf/tests/Build             |   1 +
- tools/perf/tests/builtin-test.c    |   1 +
- tools/perf/tests/synthesize-mmap.c | 275 +++++++++++++++++++++++++++++
- tools/perf/tests/tests.h           |   1 +
- 4 files changed, 278 insertions(+)
- create mode 100644 tools/perf/tests/synthesize-mmap.c
+	Steffen
 
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index a95ca6cbcb6d..ce36ee23a5e9 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -29,6 +29,7 @@ perf-test-y += wp.o
- perf-test-y += task-exit.o
- perf-test-y += sw-clock.o
- perf-test-y += mmap-thread-lookup.o
-+perf-test-y += synthesize-mmap.o
- perf-test-y += thread-maps-share.o
- perf-test-y += thread-stack.o
- perf-test-$(CONFIG_LIBTRACEEVENT) += switch-tracking.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index f88e4ad8a319..859b2b70b768 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -145,6 +145,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__parse_no_sample_id_all,
- 	&suite__hists_filter,
- 	&suite__mmap_thread_lookup,
-+	&suite__synthesize_procmap_query,
- 	&suite__thread_maps_share,
- 	&suite__thread_stack,
- 	&suite__hists_output,
-diff --git a/tools/perf/tests/synthesize-mmap.c b/tools/perf/tests/synthesize-mmap.c
-new file mode 100644
-index 000000000000..53c6f2b0eeb4
---- /dev/null
-+++ b/tools/perf/tests/synthesize-mmap.c
-@@ -0,0 +1,275 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Check that synthesizing MMAP2 events using the PROCMAP_QUERY ioctl gives the
-+ * same events as parsing the text of /proc/<pid>/maps.
-+ */
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+#include <linux/fs.h>
-+#include <linux/kernel.h>
-+#include <linux/string.h>
-+#include <linux/zalloc.h>
-+#include "debug.h"
-+#include "env.h"
-+#include "event.h"
-+#include "machine.h"
-+#include "symbol_conf.h"
-+#include "synthetic-events.h"
-+#include "tests.h"
-+#include "tool.h"
-+
-+struct synth_events {
-+	struct perf_tool tool;
-+	union perf_event **events;
-+	size_t nr;
-+	size_t alloc;
-+};
-+
-+static int process_event(const struct perf_tool *tool, union perf_event *event,
-+			 struct perf_sample *sample __maybe_unused,
-+			 struct machine *machine __maybe_unused)
-+{
-+	struct synth_events *se = container_of(tool, struct synth_events, tool);
-+	union perf_event *copy;
-+
-+	if (se->nr == se->alloc) {
-+		size_t alloc = se->alloc ? se->alloc * 2 : 64;
-+		union perf_event **events = realloc(se->events, alloc * sizeof(*events));
-+
-+		if (!events)
-+			return -ENOMEM;
-+		se->events = events;
-+		se->alloc = alloc;
-+	}
-+	copy = memdup(event, event->header.size);
-+	if (!copy)
-+		return -ENOMEM;
-+	se->events[se->nr++] = copy;
-+	return 0;
-+}
-+
-+static void synth_events__exit(struct synth_events *se)
-+{
-+	for (size_t i = 0; i < se->nr; i++)
-+		free(se->events[i]);
-+	zfree(&se->events);
-+	se->nr = 0;
-+	se->alloc = 0;
-+}
-+
-+/*
-+ * An id header trailer as when sample_id_all is set, so that its zeroing is
-+ * compared too.
-+ */
-+#define TEST_ID_HDR_SIZE (3 * sizeof(u64))
-+
-+/*
-+ * Synthesize the process' MMAP2 events. The event buffer is filled with fill
-+ * first so that any byte of an event not written by synthesis, such as
-+ * padding, differs between the two synthesis runs and fails the comparison.
-+ */
-+static int synthesize(struct synth_events *se, bool procmap_query, bool mmap_data,
-+		      int fill)
-+{
-+	bool saved_procmap_query = synthesize_procmap_query;
-+	struct perf_env host_env;
-+	struct machine *machine;
-+	union perf_event *event;
-+	int err = -1;
-+
-+	perf_tool__init(&se->tool, /*ordered_events=*/false);
-+	/* Use a new machine so DSO build ID caches aren't shared. */
-+	perf_env__init(&host_env);
-+	machine = machine__new_host(&host_env);
-+	if (!machine)
-+		goto out_env;
-+	machine->id_hdr_size = TEST_ID_HDR_SIZE;
-+
-+	event = malloc(sizeof(event->mmap2) + machine->id_hdr_size);
-+	if (!event)
-+		goto out_machine;
-+	memset(event, fill, sizeof(event->mmap2) + machine->id_hdr_size);
-+
-+	synthesize_procmap_query = procmap_query;
-+	err = perf_event__synthesize_mmap_events(&se->tool, event, getpid(), getpid(),
-+						 process_event, machine, mmap_data);
-+	synthesize_procmap_query = saved_procmap_query;
-+
-+	free(event);
-+out_machine:
-+	machine__delete(machine);
-+out_env:
-+	perf_env__exit(&host_env);
-+	return err;
-+}
-+
-+static void print_event(const char *prefix, union perf_event *event)
-+{
-+	pr_debug("%s: ", prefix);
-+	if (verbose > 0)
-+		perf_event__fprintf_mmap2(event, debug_file());
-+}
-+
-+/*
-+ * When synthesizing data mmaps, anonymous memory like the heap may change
-+ * between the two synthesis runs due to allocations. Only compare file backed
-+ * mappings that should be stable, not "//anon" ones. The gate VMA, such as
-+ * [vsyscall] on x86-64, isn't in the process' VMA tree, it is shown in
-+ * /proc/<pid>/maps but not reported by PROCMAP_QUERY, so it is ignored.
-+ */
-+static bool is_stable(union perf_event *event, bool mmap_data)
-+{
-+	const char *name = event->mmap2.filename;
-+
-+	if (!strcmp(name, "[vsyscall]") || !strcmp(name, "[vectors]"))
-+		return false;
-+
-+	return !mmap_data || (name[0] == '/' && name[1] != '/');
-+}
-+
-+static int cmp_event(const void *a, const void *b)
-+{
-+	const union perf_event *ea = *(const union perf_event * const *)a;
-+	const union perf_event *eb = *(const union perf_event * const *)b;
-+
-+	if (ea->mmap2.start != eb->mmap2.start)
-+		return ea->mmap2.start < eb->mmap2.start ? -1 : 1;
-+	if (ea->header.size != eb->header.size)
-+		return ea->header.size < eb->header.size ? -1 : 1;
-+	return memcmp(ea, eb, ea->header.size);
-+}
-+
-+/* Is there an event for a mapping at addr? */
-+static bool has_mapping(const struct synth_events *se, u64 addr)
-+{
-+	for (size_t i = 0; i < se->nr; i++) {
-+		if (se->events[i]->mmap2.start == addr)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static int compare(struct synth_events *text, struct synth_events *query, bool mmap_data)
-+{
-+	size_t i = 0, j = 0, compared = 0;
-+	int ret = TEST_OK;
-+
-+	/*
-+	 * With data mmaps PROCMAP_QUERY finds the readable VMAs before the
-+	 * execute-only ones, so order the events by address.
-+	 */
-+	qsort(text->events, text->nr, sizeof(*text->events), cmp_event);
-+	qsort(query->events, query->nr, sizeof(*query->events), cmp_event);
-+
-+	while (true) {
-+		while (i < text->nr && !is_stable(text->events[i], mmap_data))
-+			i++;
-+		while (j < query->nr && !is_stable(query->events[j], mmap_data))
-+			j++;
-+		if (i == text->nr || j == query->nr)
-+			break;
-+
-+		if (text->events[i]->header.size != query->events[j]->header.size ||
-+		    memcmp(text->events[i], query->events[j], text->events[i]->header.size)) {
-+			pr_debug("MMAP2 event mismatch\n");
-+			print_event("text", text->events[i]);
-+			print_event("procmap_query", query->events[j]);
-+			ret = TEST_FAIL;
-+		}
-+		compared++;
-+		i++;
-+		j++;
-+	}
-+	if (i != text->nr || j != query->nr) {
-+		pr_debug("Number of MMAP2 events differs: text %zu procmap_query %zu\n",
-+			 text->nr, query->nr);
-+		ret = TEST_FAIL;
-+	}
-+	if (compared == 0) {
-+		pr_debug("No MMAP2 events compared\n");
-+		ret = TEST_FAIL;
-+	}
-+	pr_debug("Compared %zu MMAP2 events (mmap_data=%d, build IDs=%d)\n",
-+		 compared, mmap_data, !symbol_conf.no_buildid_mmap2);
-+	return ret;
-+}
-+
-+static bool procmap_query_supported(void)
-+{
-+	struct procmap_query q = {
-+		.size = sizeof(q),
-+		.query_flags = PROCMAP_QUERY_COVERING_OR_NEXT_VMA,
-+	};
-+	int fd = open("/proc/self/maps", O_RDONLY);
-+	bool ret;
-+
-+	if (fd < 0)
-+		return false;
-+	ret = ioctl(fd, PROCMAP_QUERY, &q) == 0;
-+	close(fd);
-+	return ret;
-+}
-+
-+static int test__synthesize_procmap_query(struct test_suite *test __maybe_unused,
-+					  int subtest __maybe_unused)
-+{
-+	bool saved_no_buildid_mmap2 = symbol_conf.no_buildid_mmap2;
-+	long page_size = sysconf(_SC_PAGESIZE);
-+	int ret = TEST_OK;
-+	void *xonly;
-+	int fd;
-+
-+	if (!procmap_query_supported()) {
-+		pr_debug("PROCMAP_QUERY not supported\n");
-+		return TEST_SKIP;
-+	}
-+
-+	/*
-+	 * Add an execute-only file mapping, that is found by a second
-+	 * PROCMAP_QUERY pass when synthesizing data mmaps. Some
-+	 * architectures may still report it as readable.
-+	 */
-+	fd = open("/proc/self/exe", O_RDONLY);
-+	if (fd < 0) {
-+		pr_debug("Failed to open /proc/self/exe\n");
-+		return TEST_FAIL;
-+	}
-+	xonly = mmap(NULL, page_size, PROT_EXEC, MAP_PRIVATE, fd, 0);
-+	close(fd);
-+	if (xonly == MAP_FAILED) {
-+		pr_debug("Failed to mmap an execute-only page\n");
-+		return TEST_FAIL;
-+	}
-+
-+	for (int i = 0; i < 4 && ret == TEST_OK; i++) {
-+		bool mmap_data = i & 1;
-+		struct synth_events text = {}, query = {};
-+
-+		symbol_conf.no_buildid_mmap2 = i & 2;
-+		if (synthesize(&text, /*procmap_query=*/false, mmap_data, /*fill=*/0xaa) ||
-+		    synthesize(&query, /*procmap_query=*/true, mmap_data, /*fill=*/0x55)) {
-+			pr_debug("Synthesizing MMAP2 events failed\n");
-+			ret = TEST_FAIL;
-+		} else if (!has_mapping(&text, (u64)(uintptr_t)xonly) ||
-+			   !has_mapping(&query, (u64)(uintptr_t)xonly)) {
-+			pr_debug("Missing execute-only mapping at %p\n", xonly);
-+			ret = TEST_FAIL;
-+		} else {
-+			ret = compare(&text, &query, mmap_data);
-+		}
-+		synth_events__exit(&text);
-+		synth_events__exit(&query);
-+	}
-+	symbol_conf.no_buildid_mmap2 = saved_no_buildid_mmap2;
-+	munmap(xonly, page_size);
-+	return ret;
-+}
-+
-+DEFINE_SUITE("Synthesize MMAP2 events with PROCMAP_QUERY", synthesize_procmap_query);
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index c0fb260d3f2f..7d259c24a917 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -156,6 +156,7 @@ DECLARE_SUITE(dwarf_unwind);
- DECLARE_SUITE(expr);
- DECLARE_SUITE(hists_filter);
- DECLARE_SUITE(mmap_thread_lookup);
-+DECLARE_SUITE(synthesize_procmap_query);
- DECLARE_SUITE(thread_maps_share);
- DECLARE_SUITE(thread_stack);
- DECLARE_SUITE(hists_output);
--- 
-2.56.1.915.g69d5ec7298-goog
-
+> 
+> [01/25] KVM: arm64: Route VM ID register accesses through helpers
+>         https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+>         https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+>         https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+>         https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+>         https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+> [06/25] arm64: Prepare headers for sysreg sharing with s390
+>         https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
+> [07/25] arm64: Share system register related headers and functions with s390
+>         https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
+> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+>         https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
+> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
+>         https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
+> [10/25] KVM: arm64: Share system register code with s390
+>         https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
+> 
+> --
+> Best,
+> Oliver
