@@ -1,77 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417054;
-	b=GtCU8CP8a0ZOdyNwSRpzOxj4m6neh1G7xgAAkYU8xj5kxgCwqffU8u1+RkuF0RXm/PJi
-	 V1JUAk1YdJoTnjWIQdTS3rz+lpsjAralI7VFfvR8jIEAi6VKWsiM06Idc9+BTM9KvXU8s
-	 aX6fU1qofVaW+cUb407gfHQ2CzPLr+c5Gw+G37GUTf0ANwss1bTJXe6BMboXgCEYbu2JX
-	 L8or27q9ITMbCTvAf2fngdnrr7q3nJvle5Oh4qruSv6bbtHRPb7JSEoR2se5CZpS81pBh
-	 wcarcXf8tisQEtNzw9JjWnNk9HWU3pZZPRHTd0vw03oWN7zYbSuQPIBJC+NpEwZ2BLw==
+	t=1796417056;
+	b=Zh7W3bfMqTCFEWsf0YSKb7Y8SjhZ1w2lBSu1xYgJ8Od9Zp10dYWQ19AddEaxQue27WeN
+	 9cxxXJe4rS9Z5Ayc9WxIrAk6Dgj/5Q9jHj1QnUgaE3ww30INOawDqpou9kHQrCSTtf4bQ
+	 2NWlvlrHNdBoLPYkWRWuPjR+Ky6fx0qUX7A44dJ2DkhrE8sSAkWTJJzPb93nLmhFkz6v2
+	 rcPvAp1xfuSAhmrTlDfWlVITBt14VHX61gIWqaWPFrKB1r1mmFQuZfRh5lxyhzeeLpkVp
+	 gQaeqEp5ZcUraEbnJ8HrkEImims14E8qQyBCF6jFqumrvIvEh2Gd3HLiPSDBi0fwMkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417054;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=gTZr1E+DoKPb3IUBK5j65NUJYB9U0DdfOem/FeP1eBU=;
-	b=jr0pi0az6n1FBMU+ZJYfAeJbGpEcbPQDPt0EI0L65bF5hpFOj1GePyloK5GUraCBKmVF
-	 muUt4TeSwMHMgQAjAxZoiYAuoK5Uyfut+KUYP7+zc5Ya1zFiUNGk8JsmaI31t9mVZKKwq
-	 lqxlAgHz4N+mp1xP6ezMvu4QA/qNsPySMkd9h5KCzvpnc04tpPK00VrGeMvZrwOFFDC/B
-	 Ii9pYv01i2IpLfQzZaDHZr9nlLL4zgGIxzYfBst9WPXPiZdXEqxkEkGzNXxA1YBYZV077
-	 GhbnIvlzkg9ABRoWQ59CinuXRDX4eKQWUT8y/o2A2Q3lJjpnT2BumugA6x/FCXpiWQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=33W79eZLBesPdTSzxJIrjwMmy72Q8Hv+SWIymRVNmhM=;
+	b=E3coqn1yXWv5bCSdXrGsKLnj6Fey/LoYvrprOO/PflW4aja4T+mx2a1FXnLzD1SO7+hx
+	 Ek6o2wV0byp4V6Kx4cov3+GBKrBO/B8agudnV180+uS2fnqUToHi+f/o5f7797XcReRhZ
+	 zMDHHu3U0iFXVxNfZv7txpC38q2zlajYA0ikMAQYKmaxnGGRCAkkaHRH6NHSbgXQugmZg
+	 y66QIv5w6AL6ze7dKMpxpQB7336TUAliU97EXnTbU9YkKkDeDkj1jVzLBvgAKxnR4ObIc
+	 Mj8gd9tju+fHgtsa/ONW2AyjhGDqEb+pl2bgTxpv+/b6WadMc3AYJA/T4ezlhiW5tZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nbqPg8Cl;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaXsJiG9;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795F2606A6AA
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 795F2606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF3660A2603
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF3660A2603
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nbqPg8Cl
-DKIM2-Signature:  i=1; m=1; t=1796417051;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:BCBsM+GsDQh2LVonP7Sg9k5iproO
-   XxaL+dWsyBbIYvXFRHoSbtL3I9o5wOz1OwvqOUk3NCXXsi5vpVhH1Cc44aBToqRCKBw6jzCjBDw
-   CG+MzxrzdoRPaDSQ72UGXTLecVYd2M7LDF4QngFnlZgW803zuv6VtPqw542ZihaTo9EvlYBDZxU
-   ImPygE02VKxpoSfY2RynWsz8YN/NBo4MvPWq1ALY1Wul9r7i/5VbWTqJmUnprhVeZowN0t1YMQQ
-   Nl0C1N92D4qxuZyxa8clw1vS+z0tP91Ehvb0qyRglGoLqOYnHptairi5TYkfrmKeVBvButhSxvU
-   hsgF6ZQHBEvpuA==;
-Message-Instance:  m=1;
- h=sha256:
-   16zz6ExbJ5Q1ZlS6y+ZkXOwfp/80yZZlhRPjRX97iy0=:
-   zMN53cuWsFOsplks2dlQN/KXYcTKABli5gLDi8ghJEk=,
-  sha512:
-   t3Uqb7zjmF8PDI/sC8UQylfOveVTrrflPn1EgOvpyU9VLkwHhEge03BwmpYmDddrlE+Po49WE7iIUepXJ8bIuw==:
-   VcXkUkZ+GSItf1nb3+YJ6R7qK4CAk/P0WkrNslvLnWNd2W1ndAUyWQULD9XIvLdCRTJ8La6I5iB/ULmV5QPhxQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796417043; x=1797021843; i=w_armin@gmx.de;
-	bh=gTZr1E+DoKPb3IUBK5j65NUJYB9U0DdfOem/FeP1eBU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=nbqPg8Cl01UGDum+innrbrk6D26mKVGeocF2ksBJO2eHu8nuX/PLWKU3lnh02xHj
-	 jODlpn22uP+y6aWwjKEW/LMdNrLhJHCNh7KiarIfU+so4pPCDw6KnijiQAoWpW64R
-	 SaMbpF+NYxoMflmWcQBFIermIgKvZ95olt1NvANliQJcl8SS5ARX6ivnXOqdxMmm7
-	 SI8w61URXYZNA32JVgdXI4PFdTU0HO9QJhwpZ5NlFB2ToGF9G+yMlnAarQiG7mAb+
-	 6sBWSdkj+3vV0DOGF65RJzRNuYTV1Fb/TJowLXG7kDuhxjZCi8RYZRkYCs9Wf/VoN
-	 dnrcSZopQvUiBqIqNg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MirjY-1y5dA70TPI-00aTwC; Fri, 04
- Dec 2026 21:44:03 +0100
-Message-ID: <0ea7f228-9668-46e4-93b3-30b895cf08e9@gmx.de>
-Date: Fri, 4 Dec 2026 21:44:01 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TaXsJiG9
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so718187f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:44:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796417053; x=1797021853; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=33W79eZLBesPdTSzxJIrjwMmy72Q8Hv+SWIymRVNmhM=;
+        b=TaXsJiG9HeKV18o/rLFwoFg0jlfr/yDWcmWAOTnUy4jQPLhAEU7/oVmPmPyLm5PvBA
+         uAmgio/eYzqlS3W9EM1dEGAyQ7EIdBc9VkC7DGRUPyR0QCvRVPF1z4AvXuknskUmOSou
+         mIiIp8cYxSimunl/2L32mSoiXLjGfBzAcmYltJkRcsLEbKsJW60oQLksgLPj03Vc+scc
+         nx2Z0eTV8XDMu8c5kTvoZqVylczo1ako+B4wt2HHDf62tuDDvK7vYw6ak/Cs3L3ejWX3
+         56OHvnf20d+Zsys37VG4Wll2FRYBqMiQYgpoQfznybC0L+9MTPfDb8vMHxuqKv+iTVRJ
+         DaIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417053; x=1797021853;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=33W79eZLBesPdTSzxJIrjwMmy72Q8Hv+SWIymRVNmhM=;
+        b=v1up2znTvqew63qiZkQYs0GjfcaC0n0gxouSXaEEF/aPvVKcyboALBgqXQK0MCpfiQ
+         nEN1V4jpXHQhn3tuguxGDtFNJTbxZ9btKym2PtWHcdqH7xKHD31459gAbSowvwyz1mSK
+         hfFQ4o93tYaSCZwHKK1JvAXzA+25Y2aVTTpf7DUmQcWXi40B7jq3w2m4ge2WpmEeKGlQ
+         feoLWMq4vQNporjyax3Q95jD4NHCHlGyno77zOZwXVQwe6DqRxOPrspOZE4dajC866xi
+         p5iEa2u8LipWZ35KXSIrBH4uNapn0JJ8UG+mu+k6lpXJSq9IkQFsTuDwShNQLngRnbEJ
+         jl1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHo0Bp1zbUNpAP6T/VAuLckcf+5XIuabXIRohylx67A1Q585zgp2lJ+hqGYCTy3MYDUU4tpgTQyFbLmLqM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhAdCxue94jQkkoPAde5fcNAghKxH/aHGrP2RbTU+FemoX0DaW
+	jRutqwDn/YBRfv2e+E9E2AIht+H5C4NwrI/8vPCjdiXh+SXNDChBj7EL
+X-Gm-Gg: AZFdTZe/RPH/5+T0cAQpmWhYgN1ngOVSQ4R0s+Ij6dqku414PXUBN+YnHHO/KDZb/0S
+	69tSt6N1AnKucTq+A/xJS32zpQTO3PPt1eVHvRFjxolusZ8Ag0ErkYr4WP8IANW4tRL+ru8H+ad
+	mZmSEEr4/WM+kG9hza60Owx9nqKWj03/wcK17pqIntiCqCOVVWoyQaaSOe8B1tzUw/2ac2iY1Mw
+	V2dhHHlTCiEPnjAv7FIEYSoWfNNbKLKDT3gv3L7l9BT8NazF8Ba4BGEh5HqyhxxHupbaAUA1Bdl
+	pwOnQ5+XngAmrwT6NxqYjihFkN7aFrfShLxC7DdSkX7FE1/X6NCm8A9rcc+yIMMdrsbxQOEU4PG
+	CIiNtKIgNknsh75s3E3c60EsRM5cBaU0jAU/0Mwvkt+BTEyp+ku6+vlVDYYS6FDUSKGXHe90P0v
+	GQcE3xwERs/yQpXgqtYUvlJiCDEMG0n9nPPlmKakbL5LXZ9srGta8qNtucHxYccCPFGjyAoMbQa
+	mZOxNKsdnkVM8bxvnTUmRGP7WMrdYQz1uut3zfB/yriKu1olmcF6eVR/dANrBhN8BNMmr719ynR
+	Vh3KittBoDTixOqQY3rltVZhunBjjz4sbgi9kEixTAEM
+X-Received: by 2002:a05:6000:4311:b0:4aa:5396:a7ad with SMTP id ffacd0b85a97d-4d1ea1d3e04mr5536105f8f.31.1796417052969;
+        Fri, 04 Dec 2026 12:44:12 -0800 (PST)
+Received: from turbo.teknoraver.net ([195.182.211.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:44:12 -0800 (PST)
+From: Matteo Croce <technoboy85@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>,
+	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 4/6] e1000e: use libeth for Rx buffer management
+Date: Fri,  4 Dec 2026 21:43:58 +0100
+Message-ID: <20261204204400.87468-5-technoboy85@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204204400.87468-1-technoboy85@gmail.com>
+References: <20261204204400.87468-1-technoboy85@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,219 +111,1260 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] rust: wmi: add Buffer and Device::invoke_method()
-To: Nick Dowsett <nick42d@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- platform-driver-x86@vger.kernel.org
-References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
- <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
- <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
- <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:wQfxIlwdSVKVPGpCglQXxMC4pCKXKcV/YRfA6Iar1+RZhfoBuIB
- 96Hp/c35CPJaApVCohLt9SxfPo5qEa0bV61NiMu/M0dUDIg6yVAzL1XxwtDCEsrEuNkq6Wz
- 2iTf+PjE5laS1IfD8a4iY0Z5UxbzwDiRljIc/faysROsoODoN7njot4GXpeN3L41Hl4jVBB
- EODzsKgrm/9a90blU7e1g==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:BtExe82Abx4=;knFuhJwjoyK2XGQuq7cAU/BS0gB
- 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
- FIANKt1dZT4Ou/KDTj6vJ03I
+Content-Transfer-Encoding: 8bit
 
-Am 29.11.26 um 04:08 schrieb Nick Dowsett:
-> Hi Armin,
->=20
->>> +impl Deref for Buffer {
->>> +    type Target =3D [u8];
->>> +    #[inline]
->>> +    fn deref(&self) -> &[u8] {
->>> +        if self.0.length =3D=3D 0 {
->>> +            return &[];
->>> +        }
->>
->> Hi,
->>
->> this might not be necessary, because an empty WMI buffer from the subsy=
-stem will
->> never contain NULL for .data, instead said field will be set to ZERO_SI=
-ZE_PTR.
->=20
-> Good to know - thanks! Would you be open to me adding a doc comment in C
-> as part of this series to reflect this - or is it kind of implied alread=
-y?
-> I'm not super experienced in C.
+The driver has two Rx routines, selected at configuration time via
+function pointers: one for the standard MTU, which receives into linear
+skbs and drops frames spanning more than one descriptor, and one for
+jumbo frames, which receives into pages and chains them into skb frags.
 
-Hi,
+Replace both with a single Rx routine, using the libeth helpers to
+manage the buffers:
+- the Rx buffers are allocated from a page_pool created by libeth when
+  the interface is brought up, and destroyed when it goes down;
+- the received buffers are assembled into an xdp_buff, which can span
+  multiple descriptors and NAPI polls, and then converted into an skb;
+- the hardware is always programmed for 2 KB buffers, as it only
+  supports buffer sizes which are powers of two, and frames which don't
+  fit in a single buffer span multiple descriptors. When long packet
+  reception is disabled, frames are never bigger than a VLAN tagged
+  frame, so the buffers are allocated just big enough to fit them,
+  allowing two buffers per 4 KB page.
 
-of course you can add a doc comment to document this, i didnt do it at=20
-the start because i initial did not consider this a important detail.
+The adapter->clean_rx and adapter->alloc_rx_buf function pointers are
+removed, together with rx_buffer_len, as the buffer size no longer
+depends on the MTU.
 
->>> +impl Drop for Buffer {
->>> +    #[inline]
->>> +    fn drop(&mut self) {
->>> +        // SAFETY: By the type invariant, `self.0.data` is exclusivel=
-y owned and
->>> +        // freeable with `kfree()`.
->>> +        unsafe { bindings::kfree(self.0.data) };
->>> +    }
->>
->> This is wrong for WMI buffers used as input for wmidev_invoke_method(),=
- because the data
->> might be statically allocated. I suggest that you keep struct wmi_buffe=
-r internal and
->> instead return a KBox<[u8]> from invoke_method().
->>
->> IMHO struct wmi_buffer only exists because C does not define a standard=
- slice type,
->> so there is no reason for exposing struct wmi_buffer as a separate publ=
-ic rust type.
->>
->> Thanks,
->> Armin Wolf
->=20
-> Note that the Rust implementation of `invoke_method()` actually takes a =
-Rust
-> byte slice as input and converts it to a `struct wmi_buffer` internally,
-> so the `wmi::Buffer` type here was just to be used for the allocated ret=
-urn
-> type case.
->=20
-> It was my initial thinking to use KBox here, but some warnings from an L=
-LM
-> steered me away from this. From my own research, for regular Rust Box ty=
-pes
-> it can be a bit of a safety minefield to convert from C types (see
-> https://doc.rust-lang.org/std/boxed/index.html#memory-layout) and I am
-> unsure if KBox is in the same boat. I also couldn't see anywhere else in=
- the
-> kernel where we construct a KBox from a C type either. So my preference
-> for now is to keep this unless someone from R4L is able to advise otherw=
-ise.
-> If the naming is confusing because wmi_buffer is also used as input on C
-> side - would you prefer this to be named BufferOwned?
->=20
-> I agree that looked to be your intent so it would be very nice to return
-> KBox in future if possible! I was a bit surpised there isn't a generic C
-> slice type in the kernel btw and wmi has needed to define it itself.
->=20
-> Cheers Nick
->=20
+As the buffers are recycled by the page_pool, copying small frames into
+a new skb is no longer useful, so remove the copybreak module parameter.
 
-You are right, calling the type "Buffer" is fine. I agree that the R4L=20
-guys should decide whether or not KBox is suitable here.
+Signed-off-by: Matteo Croce <technoboy85@gmail.com>
+---
+ .../device_drivers/ethernet/intel/e1000e.rst  |  15 -
+ drivers/net/ethernet/intel/Kconfig            |   1 +
+ drivers/net/ethernet/intel/e1000e/e1000.h     |  46 +-
+ drivers/net/ethernet/intel/e1000e/netdev.c    | 789 ++++++------------
+ drivers/net/ethernet/intel/e1000e/param.c     |   6 -
+ 5 files changed, 261 insertions(+), 596 deletions(-)
 
-Thanks,
-Armin Wolf
+diff --git a/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst b/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst
+index d8f810afdd49..fab6ebc0cf95 100644
+--- a/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst
++++ b/Documentation/networking/device_drivers/ethernet/intel/e1000e.rst
+@@ -163,21 +163,6 @@ It ensures that an interrupt is generated after the initial Packet is sent on
+ the wire within the set amount of time. Proper tuning, along with TxIntDelay,
+ may improve traffic throughput in specific network conditions.
+ 
+-copybreak
+----------
+-:Valid Range: 0-xxxxxxx (0=off)
+-:Default Value: 256
+-
+-The driver copies all packets below or equaling this size to a fresh receive
+-buffer before handing it up the stack.
+-This parameter differs from other parameters because it is a single (not 1,1,1
+-etc.) parameter applied to all driver instances and it is also available
+-during runtime at /sys/module/e1000e/parameters/copybreak.
+-
+-To use copybreak, type::
+-
+-    modprobe e1000e.ko copybreak=128
+-
+ SmartPowerDownEnable
+ --------------------
+ :Valid Range: 0,1
+diff --git a/drivers/net/ethernet/intel/Kconfig b/drivers/net/ethernet/intel/Kconfig
+index 780f113986ea..786237a093c7 100644
+--- a/drivers/net/ethernet/intel/Kconfig
++++ b/drivers/net/ethernet/intel/Kconfig
+@@ -63,6 +63,7 @@ config E1000E
+ 	depends on PCI && (!SPARC32 || BROKEN)
+ 	depends on PTP_1588_CLOCK_OPTIONAL
+ 	select CRC32
++	select LIBETH_XDP
+ 	help
+ 	  This driver supports the PCI-Express Intel(R) PRO/1000 gigabit
+ 	  ethernet family of adapters. For PCI or PCI-X e1000 adapters,
+diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
+index 533d1981eb5e..41c96edf1a9c 100644
+--- a/drivers/net/ethernet/intel/e1000e/e1000.h
++++ b/drivers/net/ethernet/intel/e1000e/e1000.h
+@@ -23,6 +23,8 @@
+ #include <linux/mdio.h>
+ #include <linux/mutex.h>
+ #include <linux/pm_qos.h>
++#include <net/libeth/types.h>
++#include <net/xdp.h>
+ #include "hw.h"
+ 
+ struct e1000_info;
+@@ -61,6 +63,9 @@ struct e1000_info;
+ /* How many Rx Buffers do we bundle into one write to the hardware ? */
+ #define E1000_RX_BUFFER_WRITE		16 /* Must be power of 2 */
+ 
++/* Rx buffer size programmed into the hardware */
++#define E1000_RX_BUFFER_LEN		2048
++
+ #define AUTO_ALL_MODES			0
+ #define E1000_EEPROM_APME		0x0400
+ 
+@@ -127,19 +132,12 @@ enum e1000_boards {
+ struct e1000_buffer {
+ 	dma_addr_t dma;
+ 	struct sk_buff *skb;
+-	union {
+-		/* Tx */
+-		struct {
+-			unsigned long time_stamp;
+-			u16 length;
+-			u16 next_to_watch;
+-			unsigned int segs;
+-			unsigned int bytecount;
+-			u16 mapped_as_page;
+-		};
+-		/* Rx */
+-		struct page *page;
+-	};
++	unsigned long time_stamp;
++	u16 length;
++	u16 next_to_watch;
++	unsigned int segs;
++	unsigned int bytecount;
++	u16 mapped_as_page;
+ };
+ 
+ struct e1000_ring {
+@@ -155,16 +153,22 @@ struct e1000_ring {
+ 	void __iomem *head;
+ 	void __iomem *tail;
+ 
+-	/* array of buffer information structs */
++	/* array of buffer information structs, Tx only */
+ 	struct e1000_buffer *buffer_info;
+ 
++	/* Rx buffers and the page_pool they are allocated from */
++	struct libeth_fqe *rx_fqes;
++	struct page_pool *pp;
++	u32 truesize;
++	/* frame spanning multiple NAPI polls */
++	struct libeth_xdp_buff_stash xdp;
++	struct xdp_rxq_info xdp_rxq;
++
+ 	char name[IFNAMSIZ + 5];
+ 	u32 ims_val;
+ 	u32 itr_val;
+ 	void __iomem *itr_register;
+ 	int set_itr;
+-
+-	struct sk_buff *rx_skb_top;
+ };
+ 
+ /* PHY register snapshot values */
+@@ -192,7 +196,6 @@ struct e1000_adapter {
+ 
+ 	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
+ 	u32 bd_number;
+-	u32 rx_buffer_len;
+ 	u16 mng_vlan_id;
+ 	u16 link_speed;
+ 	u16 link_duplex;
+@@ -244,11 +247,7 @@ struct e1000_adapter {
+ 	u32 tx_hwtstamp_skipped;
+ 
+ 	/* Rx */
+-	bool (*clean_rx)(struct e1000_ring *ring, int *work_done,
+-			 int work_to_do) ____cacheline_aligned_in_smp;
+-	void (*alloc_rx_buf)(struct e1000_ring *ring, int cleaned_count,
+-			     gfp_t gfp);
+-	struct e1000_ring *rx_ring;
++	struct e1000_ring *rx_ring ____cacheline_aligned_in_smp;
+ 
+ 	u32 rx_int_delay;
+ 	u32 rx_abs_int_delay;
+@@ -436,7 +435,6 @@ s32 e1000e_get_base_timinca(struct e1000_adapter *adapter, u32 *timinca);
+ 
+ #define FLAG2_CRC_STRIPPING               BIT(0)
+ #define FLAG2_HAS_PHY_WAKEUP              BIT(1)
+-#define FLAG2_IS_DISCARDING               BIT(2)
+ #define FLAG2_DISABLE_ASPM_L1             BIT(3)
+ #define FLAG2_HAS_PHY_STATS               BIT(4)
+ #define FLAG2_HAS_EEE                     BIT(5)
+@@ -496,8 +494,6 @@ void e1000e_get_hw_control(struct e1000_adapter *adapter);
+ void e1000e_release_hw_control(struct e1000_adapter *adapter);
+ void e1000e_write_itr(struct e1000_adapter *adapter, u32 itr);
+ 
+-extern unsigned int copybreak;
+-
+ extern const struct e1000_info e1000_82571_info;
+ extern const struct e1000_info e1000_82572_info;
+ extern const struct e1000_info e1000_82573_info;
+diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+index 391ff8f91ab5..155dc8d32348 100644
+--- a/drivers/net/ethernet/intel/e1000e/netdev.c
++++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+@@ -26,6 +26,7 @@
+ #include <linux/prefetch.h>
+ #include <linux/suspend.h>
+ #include <linux/dmi.h>
++#include <net/libeth/xdp.h>
+ 
+ #include "e1000.h"
+ #define CREATE_TRACE_POINTS
+@@ -334,7 +335,7 @@ static void e1000e_dump(struct e1000_adapter *adapter)
+ 	 * 8 |                      Reserved                       |
+ 	 *   +-----------------------------------------------------+
+ 	 */
+-	pr_info("R  [desc]      [buf addr 63:0 ] [reserved 63:0 ] [bi->dma       ] [bi->skb] <-- Ext (Read) format\n");
++	pr_info("R  [desc]      [buf addr 63:0 ] [reserved 63:0 ] [netmem        ] <-- Ext (Read) format\n");
+ 	/* Extended Receive Descriptor (Write-Back) Format
+ 	 *
+ 	 *   63       48 47    32 31    24 23            4 3        0
+@@ -348,12 +349,14 @@ static void e1000e_dump(struct e1000_adapter *adapter)
+ 	 *   +------------------------------------------------------+
+ 	 *   63       48 47    32 31            20 19               0
+ 	 */
+-	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] [bi->skb] <-- Ext (Write-Back) format\n");
++	pr_info("RWB[desc]      [cs ipid    mrq] [vt   ln xe  xs] <-- Ext (Write-Back) format\n");
+ 
+ 	for (i = 0; i < rx_ring->count; i++) {
++		unsigned long netmem = 0;
+ 		const char *next_desc;
+ 
+-		buffer_info = &rx_ring->buffer_info[i];
++		if (rx_ring->rx_fqes)
++			netmem = (__force unsigned long)rx_ring->rx_fqes[i].netmem;
+ 		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+ 		u1 = (struct my_u1 *)rx_desc;
+ 		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+@@ -367,27 +370,17 @@ static void e1000e_dump(struct e1000_adapter *adapter)
+ 
+ 		if (staterr & E1000_RXD_STAT_DD) {
+ 			/* Descriptor Done */
+-			pr_info("%s[0x%03X]     %016llX %016llX ---------------- %p%s\n",
++			pr_info("%s[0x%03X]     %016llX %016llX%s\n",
+ 				"RWB", i,
+ 				(unsigned long long)le64_to_cpu(u1->a),
+ 				(unsigned long long)le64_to_cpu(u1->b),
+-				buffer_info->skb, next_desc);
++				next_desc);
+ 		} else {
+-			pr_info("%s[0x%03X]     %016llX %016llX %016llX %p%s\n",
++			pr_info("%s[0x%03X]     %016llX %016llX %016lX%s\n",
+ 				"R  ", i,
+ 				(unsigned long long)le64_to_cpu(u1->a),
+ 				(unsigned long long)le64_to_cpu(u1->b),
+-				(unsigned long long)buffer_info->dma,
+-				buffer_info->skb, next_desc);
+-
+-			if (netif_msg_pktdata(adapter) &&
+-			    buffer_info->skb)
+-				print_hex_dump(KERN_INFO, "",
+-					       DUMP_PREFIX_ADDRESS, 16,
+-					       1,
+-					       buffer_info->skb->data,
+-					       adapter->rx_buffer_len,
+-					       true);
++				netmem, next_desc);
+ 		}
+ 	}
+ }
+@@ -468,30 +461,6 @@ static void e1000e_rx_hwtstamp(struct e1000_adapter *adapter, u32 status,
+ 	adapter->flags2 &= ~FLAG2_CHECK_RX_HWTSTAMP;
+ }
+ 
+-/**
+- * e1000_receive_skb - helper function to handle Rx indications
+- * @adapter: board private structure
+- * @netdev: pointer to netdev struct
+- * @staterr: descriptor extended error and status field as written by hardware
+- * @vlan: descriptor vlan field as written by hardware (no le/be conversion)
+- * @skb: pointer to sk_buff to be indicated to stack
+- **/
+-static void e1000_receive_skb(struct e1000_adapter *adapter,
+-			      struct net_device *netdev, struct sk_buff *skb,
+-			      u32 staterr, __le16 vlan)
+-{
+-	u16 tag = le16_to_cpu(vlan);
+-
+-	e1000e_rx_hwtstamp(adapter, staterr, skb);
+-
+-	skb->protocol = eth_type_trans(skb, netdev);
+-
+-	if (staterr & E1000_RXD_STAT_VP)
+-		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q), tag);
+-
+-	napi_gro_receive(&adapter->napi, skb);
+-}
+-
+ /**
+  * e1000_rx_checksum - Receive Checksum Offload
+  * @adapter: board private structure
+@@ -567,143 +536,45 @@ static void e1000e_update_tdt_wa(struct e1000_ring *tx_ring, unsigned int i)
+ /**
+  * e1000_alloc_rx_buffers - Replace used receive buffers
+  * @rx_ring: Rx descriptor ring
+- * @cleaned_count: number to reallocate
+- * @gfp: flags for allocation
+- **/
+-static void e1000_alloc_rx_buffers(struct e1000_ring *rx_ring,
+-				   int cleaned_count, gfp_t gfp)
+-{
+-	struct e1000_adapter *adapter = rx_ring->adapter;
+-	struct net_device *netdev = adapter->netdev;
+-	struct pci_dev *pdev = adapter->pdev;
+-	union e1000_rx_desc_extended *rx_desc;
+-	struct e1000_buffer *buffer_info;
+-	struct sk_buff *skb;
+-	unsigned int i;
+-	unsigned int bufsz = adapter->rx_buffer_len;
+-
+-	i = rx_ring->next_to_use;
+-	buffer_info = &rx_ring->buffer_info[i];
+-
+-	while (cleaned_count--) {
+-		skb = buffer_info->skb;
+-		if (skb) {
+-			skb_trim(skb, 0);
+-			goto map_skb;
+-		}
+-
+-		skb = __netdev_alloc_skb_ip_align(netdev, bufsz, gfp);
+-		if (!skb) {
+-			/* Better luck next round */
+-			adapter->alloc_rx_buff_failed++;
+-			break;
+-		}
+-
+-		buffer_info->skb = skb;
+-map_skb:
+-		buffer_info->dma = dma_map_single(&pdev->dev, skb->data,
+-						  adapter->rx_buffer_len,
+-						  DMA_FROM_DEVICE);
+-		if (dma_mapping_error(&pdev->dev, buffer_info->dma)) {
+-			dev_err(&pdev->dev, "Rx DMA map failed\n");
+-			adapter->rx_dma_failed++;
+-			break;
+-		}
+-
+-		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-		rx_desc->read.buffer_addr = cpu_to_le64(buffer_info->dma);
+-
+-		if (unlikely(!(i & (E1000_RX_BUFFER_WRITE - 1)))) {
+-			/* Force memory writes to complete before letting h/w
+-			 * know there are new descriptors to fetch.  (Only
+-			 * applicable for weak-ordered memory model archs,
+-			 * such as IA-64).
+-			 */
+-			wmb();
+-			if (adapter->flags2 & FLAG2_PCIM2PCI_ARBITER_WA)
+-				e1000e_update_rdt_wa(rx_ring, i);
+-			else
+-				writel(i, rx_ring->tail);
+-		}
+-		i++;
+-		if (i == rx_ring->count)
+-			i = 0;
+-		buffer_info = &rx_ring->buffer_info[i];
+-	}
+-
+-	rx_ring->next_to_use = i;
+-}
+-
+-/**
+- * e1000_alloc_jumbo_rx_buffers - Replace used jumbo receive buffers
+- * @rx_ring: Rx descriptor ring
+- * @cleaned_count: number of buffers to allocate this pass
+- * @gfp: flags for allocation
++ * @count: number of buffers to allocate
+  **/
+-
+-static void e1000_alloc_jumbo_rx_buffers(struct e1000_ring *rx_ring,
+-					 int cleaned_count, gfp_t gfp)
+-{
++static void e1000_alloc_rx_buffers(struct e1000_ring *rx_ring, u32 count)
++{
++	const struct libeth_fq_fp fq = {
++		.pp		= rx_ring->pp,
++		.fqes		= rx_ring->rx_fqes,
++		.truesize	= rx_ring->truesize,
++		.count		= rx_ring->count,
++	};
+ 	struct e1000_adapter *adapter = rx_ring->adapter;
+-	struct net_device *netdev = adapter->netdev;
+-	struct pci_dev *pdev = adapter->pdev;
+-	union e1000_rx_desc_extended *rx_desc;
+-	struct e1000_buffer *buffer_info;
+-	struct sk_buff *skb;
+-	unsigned int i;
+-	unsigned int bufsz = 256 - 16;	/* for skb_reserve */
++	u32 ntu = rx_ring->next_to_use;
+ 
+-	i = rx_ring->next_to_use;
+-	buffer_info = &rx_ring->buffer_info[i];
++	/* the buffer queue may be missing if the interface failed to go up */
++	if (unlikely(!count || !fq.fqes))
++		return;
+ 
+-	while (cleaned_count--) {
+-		skb = buffer_info->skb;
+-		if (skb) {
+-			skb_trim(skb, 0);
+-			goto check_page;
+-		}
++	do {
++		union e1000_rx_desc_extended *rx_desc;
++		dma_addr_t addr;
+ 
+-		skb = __netdev_alloc_skb_ip_align(netdev, bufsz, gfp);
+-		if (unlikely(!skb)) {
++		addr = libeth_rx_alloc(&fq, ntu);
++		if (addr == DMA_MAPPING_ERROR) {
+ 			/* Better luck next round */
+ 			adapter->alloc_rx_buff_failed++;
+ 			break;
+ 		}
+ 
+-		buffer_info->skb = skb;
+-check_page:
+-		/* allocate a new page if necessary */
+-		if (!buffer_info->page) {
+-			buffer_info->page = alloc_page(gfp);
+-			if (unlikely(!buffer_info->page)) {
+-				adapter->alloc_rx_buff_failed++;
+-				break;
+-			}
+-		}
+-
+-		if (!buffer_info->dma) {
+-			buffer_info->dma = dma_map_page(&pdev->dev,
+-							buffer_info->page, 0,
+-							PAGE_SIZE,
+-							DMA_FROM_DEVICE);
+-			if (dma_mapping_error(&pdev->dev, buffer_info->dma)) {
+-				adapter->alloc_rx_buff_failed++;
+-				break;
+-			}
+-		}
++		rx_desc = E1000_RX_DESC_EXT(*rx_ring, ntu);
++		rx_desc->read.buffer_addr = cpu_to_le64(addr);
+ 
+-		rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-		rx_desc->read.buffer_addr = cpu_to_le64(buffer_info->dma);
+-
+-		if (unlikely(++i == rx_ring->count))
+-			i = 0;
+-		buffer_info = &rx_ring->buffer_info[i];
+-	}
++		if (unlikely(++ntu == rx_ring->count))
++			ntu = 0;
++	} while (--count);
+ 
+-	if (likely(rx_ring->next_to_use != i)) {
+-		rx_ring->next_to_use = i;
+-		if (unlikely(i-- == 0))
+-			i = (rx_ring->count - 1);
++	if (likely(rx_ring->next_to_use != ntu)) {
++		rx_ring->next_to_use = ntu;
++		if (unlikely(ntu-- == 0))
++			ntu = rx_ring->count - 1;
+ 
+ 		/* Force memory writes to complete before letting h/w
+ 		 * know there are new descriptors to fetch.  (Only
+@@ -712,9 +583,9 @@ static void e1000_alloc_jumbo_rx_buffers(struct e1000_ring *rx_ring,
+ 		 */
+ 		wmb();
+ 		if (adapter->flags2 & FLAG2_PCIM2PCI_ARBITER_WA)
+-			e1000e_update_rdt_wa(rx_ring, i);
++			e1000e_update_rdt_wa(rx_ring, ntu);
+ 		else
+-			writel(i, rx_ring->tail);
++			writel(ntu, rx_ring->tail);
+ 	}
+ }
+ 
+@@ -726,160 +597,148 @@ static inline void e1000_rx_hash(struct net_device *netdev, __le32 rss,
+ }
+ 
+ /**
+- * e1000_clean_rx_irq - Send received data up the network stack
+- * @rx_ring: Rx descriptor ring
+- * @work_done: output parameter for indicating completed work
+- * @work_to_do: how many packets we can clean
++ * e1000_rx_strip_fcs - remove the Ethernet FCS from a received frame
++ * @xdp: buffer holding the frame received so far
++ * @len: length of the last buffer of the frame, as written by the hardware
+  *
+- * the return value indicates whether actual cleaning was done, there
+- * is no guarantee that everything was cleaned
++ * Used when the hardware is not stripping the FCS. As the frame can span
++ * multiple buffers, the FCS can be split between the last two of them.
++ *
++ * Return: the length of the last buffer without the FCS.
+  **/
+-static bool e1000_clean_rx_irq(struct e1000_ring *rx_ring, int *work_done,
+-			       int work_to_do)
++static u32 e1000_rx_strip_fcs(struct libeth_xdp_buff *xdp, u32 len)
+ {
+-	struct e1000_adapter *adapter = rx_ring->adapter;
+-	struct net_device *netdev = adapter->netdev;
+-	struct pci_dev *pdev = adapter->pdev;
+-	struct e1000_hw *hw = &adapter->hw;
+-	union e1000_rx_desc_extended *rx_desc, *next_rxd;
+-	struct e1000_buffer *buffer_info, *next_buffer;
+-	u32 length, staterr;
+-	unsigned int i;
+-	int cleaned_count = 0;
+-	bool cleaned = false;
+-	unsigned int total_rx_bytes = 0, total_rx_packets = 0;
++	struct skb_shared_info *sinfo;
++	u32 trim;
+ 
+-	i = rx_ring->next_to_clean;
+-	rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-	staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+-	buffer_info = &rx_ring->buffer_info[i];
++	if (likely(len >= ETH_FCS_LEN))
++		return len - ETH_FCS_LEN;
+ 
+-	while (staterr & E1000_RXD_STAT_DD) {
+-		struct sk_buff *skb;
++	/* part of the FCS is at the end of the previous buffer */
++	trim = ETH_FCS_LEN - len;
+ 
+-		if (*work_done >= work_to_do)
+-			break;
+-		(*work_done)++;
+-		dma_rmb();	/* read descriptor and rx_buffer_info after status DD */
++	if (!xdp->data)
++		return 0;
+ 
+-		skb = buffer_info->skb;
+-		buffer_info->skb = NULL;
++	if (!xdp_buff_has_frags(&xdp->base)) {
++		xdp->base.data_end -= trim;
++		return 0;
++	}
+ 
+-		prefetch(skb->data - NET_IP_ALIGN);
++	sinfo = xdp_get_shared_info_from_buff(&xdp->base);
++	skb_frag_size_sub(&sinfo->frags[sinfo->nr_frags - 1], trim);
++	sinfo->xdp_frags_size -= trim;
+ 
+-		i++;
+-		if (i == rx_ring->count)
+-			i = 0;
+-		next_rxd = E1000_RX_DESC_EXT(*rx_ring, i);
+-		prefetch(next_rxd);
++	return 0;
++}
+ 
+-		next_buffer = &rx_ring->buffer_info[i];
++/**
++ * e1000_rx_populate_skb - fill an skb with the Rx descriptor information
++ * @skb: skb built from the received frame
++ * @xdp: buffer holding the received frame
++ * @rs: Rx NAPI statistics
++ *
++ * Return: always true, the skb is passed up the stack.
++ **/
++static bool e1000_rx_populate_skb(struct sk_buff *skb,
++				  const struct libeth_xdp_buff *xdp,
++				  struct libeth_rq_napi_stats *rs)
++{
++	const union e1000_rx_desc_extended *rx_desc = xdp->desc;
++	const struct e1000_ring *rx_ring;
++	struct e1000_adapter *adapter;
++	u32 staterr;
+ 
+-		cleaned = true;
+-		cleaned_count++;
+-		dma_unmap_single(&pdev->dev, buffer_info->dma,
+-				 adapter->rx_buffer_len, DMA_FROM_DEVICE);
+-		buffer_info->dma = 0;
++	rx_ring = libeth_xdp_buff_to_rq(xdp, typeof(*rx_ring), xdp_rxq);
++	adapter = rx_ring->adapter;
++	staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+ 
+-		length = le16_to_cpu(rx_desc->wb.upper.length);
++	e1000_rx_checksum(adapter, staterr, skb);
++	e1000_rx_hash(adapter->netdev, rx_desc->wb.lower.hi_dword.rss, skb);
++	e1000e_rx_hwtstamp(adapter, staterr, skb);
+ 
+-		/* !EOP means multiple descriptors were used to store a single
+-		 * packet, if that's the case we need to toss it.  In fact, we
+-		 * need to toss every packet with the EOP bit clear and the
+-		 * next frame that _does_ have the EOP bit set, as it is by
+-		 * definition only a frame fragment
+-		 */
+-		if (unlikely(!(staterr & E1000_RXD_STAT_EOP)))
+-			adapter->flags2 |= FLAG2_IS_DISCARDING;
+-
+-		if (adapter->flags2 & FLAG2_IS_DISCARDING) {
+-			/* All receives must fit into a single buffer */
+-			e_dbg("Receive packet consumed multiple buffers\n");
+-			/* recycle */
+-			buffer_info->skb = skb;
+-			if (staterr & E1000_RXD_STAT_EOP)
+-				adapter->flags2 &= ~FLAG2_IS_DISCARDING;
+-			goto next_desc;
+-		}
++	if (staterr & E1000_RXD_STAT_VP)
++		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q),
++				       le16_to_cpu(rx_desc->wb.upper.vlan));
+ 
+-		if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
+-			     !(netdev->features & NETIF_F_RXALL))) {
+-			/* recycle */
+-			buffer_info->skb = skb;
+-			goto next_desc;
+-		}
++	return true;
++}
+ 
+-		/* adjust length to remove Ethernet CRC */
+-		if (!(adapter->flags2 & FLAG2_CRC_STRIPPING)) {
+-			/* If configured to store CRC, don't subtract FCS,
+-			 * but keep the FCS bytes out of the total_rx_bytes
+-			 * counter
+-			 */
+-			if (netdev->features & NETIF_F_RXFCS)
+-				total_rx_bytes -= 4;
+-			else
+-				length -= 4;
+-		}
++/**
++ * e1000_clean_rx_irq - Send received data up the network stack
++ * @rx_ring: Rx descriptor ring
++ * @budget: maximum number of frames to process
++ *
++ * Return: the number of frames processed.
++ **/
++static int e1000_clean_rx_irq(struct e1000_ring *rx_ring, int budget)
++{
++	LIBETH_XDP_ONSTACK_BUFF(xdp);
++	struct e1000_adapter *adapter = rx_ring->adapter;
++	struct net_device *netdev = adapter->netdev;
++	struct libeth_rq_napi_stats rs = { };
++	u32 ntc = rx_ring->next_to_clean;
++	u32 cleaned_count = 0;
++	bool strip_fcs;
+ 
+-		total_rx_bytes += length;
+-		total_rx_packets++;
++	strip_fcs = !(adapter->flags2 & FLAG2_CRC_STRIPPING) &&
++		    !(netdev->features & NETIF_F_RXFCS);
+ 
+-		/* code added for copybreak, this should improve
+-		 * performance for small packets with large amounts
+-		 * of reassembly being done in the stack
+-		 */
+-		if (length < copybreak) {
+-			struct sk_buff *new_skb =
+-				napi_alloc_skb(&adapter->napi, length);
+-			if (new_skb) {
+-				skb_copy_to_linear_data_offset(new_skb,
+-							       -NET_IP_ALIGN,
+-							       (skb->data -
+-								NET_IP_ALIGN),
+-							       (length +
+-								NET_IP_ALIGN));
+-				/* save the skb in buffer_info as good */
+-				buffer_info->skb = skb;
+-				skb = new_skb;
+-			}
+-			/* else just continue with the old one */
+-		}
+-		/* end copybreak code */
+-		skb_put(skb, length);
++	libeth_xdp_init_buff(xdp, &rx_ring->xdp, &rx_ring->xdp_rxq);
++
++	while (likely(rs.packets < budget)) {
++		union e1000_rx_desc_extended *rx_desc;
++		u32 staterr, len;
++
++		rx_desc = E1000_RX_DESC_EXT(*rx_ring, ntc);
++		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
++		if (!(staterr & E1000_RXD_STAT_DD))
++			break;
+ 
+-		/* Receive Checksum Offload */
+-		e1000_rx_checksum(adapter, staterr, skb);
++		/* read descriptor and rx buffer after status DD */
++		dma_rmb();
+ 
+-		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
++		len = le16_to_cpu(rx_desc->wb.upper.length);
++		if (unlikely(strip_fcs) && (staterr & E1000_RXD_STAT_EOP))
++			len = e1000_rx_strip_fcs(xdp, len);
+ 
+-		e1000_receive_skb(adapter, netdev, skb, staterr,
+-				  rx_desc->wb.upper.vlan);
++		libeth_xdp_process_buff(xdp, &rx_ring->rx_fqes[ntc], len);
++
++		if (unlikely(++ntc == rx_ring->count))
++			ntc = 0;
++		cleaned_count++;
++
++		/* errors are only valid for DD + EOP descriptors */
++		if ((staterr & E1000_RXD_STAT_EOP) && likely(xdp->data)) {
++			if (unlikely((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
++				     !(netdev->features & NETIF_F_RXALL)))
++				libeth_xdp_return_buff_slow(xdp);
++			else
++				libeth_xdp_run_pass(xdp, NULL, &adapter->napi,
++						    &rs, rx_desc, NULL,
++						    e1000_rx_populate_skb);
++		}
+ 
+-next_desc:
+ 		rx_desc->wb.upper.status_error &= cpu_to_le32(~0xFF);
+ 
+ 		/* return some buffers to hardware, one at a time is too slow */
+ 		if (cleaned_count >= E1000_RX_BUFFER_WRITE) {
+-			adapter->alloc_rx_buf(rx_ring, cleaned_count,
+-					      GFP_ATOMIC);
++			e1000_alloc_rx_buffers(rx_ring, cleaned_count);
+ 			cleaned_count = 0;
+ 		}
+-
+-		/* use prefetched values */
+-		rx_desc = next_rxd;
+-		buffer_info = next_buffer;
+-
+-		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+ 	}
+-	rx_ring->next_to_clean = i;
++
++	rx_ring->next_to_clean = ntc;
++	libeth_xdp_save_buff(&rx_ring->xdp, xdp);
+ 
+ 	cleaned_count = e1000_desc_unused(rx_ring);
+ 	if (cleaned_count)
+-		adapter->alloc_rx_buf(rx_ring, cleaned_count, GFP_ATOMIC);
++		e1000_alloc_rx_buffers(rx_ring, cleaned_count);
+ 
+-	adapter->total_rx_bytes += total_rx_bytes;
+-	adapter->total_rx_packets += total_rx_packets;
+-	return cleaned;
++	adapter->total_rx_bytes += rs.bytes;
++	adapter->total_rx_packets += rs.packets;
++
++	return rs.packets;
+ }
+ 
+ static void e1000_put_txbuf(struct e1000_ring *tx_ring,
+@@ -1121,183 +980,65 @@ static bool e1000_clean_tx_irq(struct e1000_ring *tx_ring)
+ 	return count < tx_ring->count;
+ }
+ 
+-static void e1000_consume_page(struct e1000_buffer *bi, struct sk_buff *skb,
+-			       u16 length)
+-{
+-	bi->page = NULL;
+-	skb->len += length;
+-	skb->data_len += length;
+-	skb->truesize += PAGE_SIZE;
+-}
+-
+ /**
+- * e1000_clean_jumbo_rx_irq - Send received data up the network stack; legacy
++ * e1000_rx_fq_create - create the Rx buffer queue
+  * @rx_ring: Rx descriptor ring
+- * @work_done: output parameter for indicating completed work
+- * @work_to_do: how many packets we can clean
+  *
+- * the return value indicates whether actual cleaning was done, there
+- * is no guarantee that everything was cleaned
++ * The hardware can only use Rx buffers with a size which is a power of two
++ * (see e1000_setup_rctl()), so use 2 KB buffers and let it chain multiple
++ * descriptors for bigger frames. When long packet reception is disabled,
++ * received frames are never bigger than a VLAN tagged frame, so smaller
++ * buffers are enough even if the hardware is set to 2 KB.
++ *
++ * Return: 0 on success, negative on failure
+  **/
+-static bool e1000_clean_jumbo_rx_irq(struct e1000_ring *rx_ring, int *work_done,
+-				     int work_to_do)
++static int e1000_rx_fq_create(struct e1000_ring *rx_ring)
+ {
+ 	struct e1000_adapter *adapter = rx_ring->adapter;
+ 	struct net_device *netdev = adapter->netdev;
+-	struct pci_dev *pdev = adapter->pdev;
+-	union e1000_rx_desc_extended *rx_desc, *next_rxd;
+-	struct e1000_buffer *buffer_info, *next_buffer;
+-	u32 length, staterr;
+-	unsigned int i;
+-	int cleaned_count = 0;
+-	bool cleaned = false;
+-	unsigned int total_rx_bytes = 0, total_rx_packets = 0;
+-	struct skb_shared_info *shinfo;
+-
+-	i = rx_ring->next_to_clean;
+-	rx_desc = E1000_RX_DESC_EXT(*rx_ring, i);
+-	staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+-	buffer_info = &rx_ring->buffer_info[i];
+-
+-	while (staterr & E1000_RXD_STAT_DD) {
+-		struct sk_buff *skb;
+-
+-		if (*work_done >= work_to_do)
+-			break;
+-		(*work_done)++;
+-		dma_rmb();	/* read descriptor and rx_buffer_info after status DD */
+-
+-		skb = buffer_info->skb;
+-		buffer_info->skb = NULL;
+-
+-		++i;
+-		if (i == rx_ring->count)
+-			i = 0;
+-		next_rxd = E1000_RX_DESC_EXT(*rx_ring, i);
+-		prefetch(next_rxd);
+-
+-		next_buffer = &rx_ring->buffer_info[i];
+-
+-		cleaned = true;
+-		cleaned_count++;
+-		dma_unmap_page(&pdev->dev, buffer_info->dma, PAGE_SIZE,
+-			       DMA_FROM_DEVICE);
+-		buffer_info->dma = 0;
+-
+-		length = le16_to_cpu(rx_desc->wb.upper.length);
+-
+-		/* errors is only valid for DD + EOP descriptors */
+-		if (unlikely((staterr & E1000_RXD_STAT_EOP) &&
+-			     ((staterr & E1000_RXDEXT_ERR_FRAME_ERR_MASK) &&
+-			      !(netdev->features & NETIF_F_RXALL)))) {
+-			/* recycle both page and skb */
+-			buffer_info->skb = skb;
+-			/* an error means any chain goes out the window too */
+-			if (rx_ring->rx_skb_top)
+-				dev_kfree_skb_irq(rx_ring->rx_skb_top);
+-			rx_ring->rx_skb_top = NULL;
+-			goto next_desc;
+-		}
+-#define rxtop (rx_ring->rx_skb_top)
+-		if (!(staterr & E1000_RXD_STAT_EOP)) {
+-			/* this descriptor is only the beginning (or middle) */
+-			if (!rxtop) {
+-				/* this is the beginning of a chain */
+-				rxtop = skb;
+-				skb_fill_page_desc(rxtop, 0, buffer_info->page,
+-						   0, length);
+-			} else {
+-				/* this is the middle of a chain */
+-				shinfo = skb_shinfo(rxtop);
+-				skb_fill_page_desc(rxtop, shinfo->nr_frags,
+-						   buffer_info->page, 0,
+-						   length);
+-				/* re-use the skb, only consumed the page */
+-				buffer_info->skb = skb;
+-			}
+-			e1000_consume_page(buffer_info, rxtop, length);
+-			goto next_desc;
+-		} else {
+-			if (rxtop) {
+-				/* end of the chain */
+-				shinfo = skb_shinfo(rxtop);
+-				skb_fill_page_desc(rxtop, shinfo->nr_frags,
+-						   buffer_info->page, 0,
+-						   length);
+-				/* re-use the current skb, we only consumed the
+-				 * page
+-				 */
+-				buffer_info->skb = skb;
+-				skb = rxtop;
+-				rxtop = NULL;
+-				e1000_consume_page(buffer_info, skb, length);
+-			} else {
+-				/* no chain, got EOP, this buf is the packet
+-				 * copybreak to save the put_page/alloc_page
+-				 */
+-				if (length <= copybreak &&
+-				    skb_tailroom(skb) >= length) {
+-					memcpy(skb_tail_pointer(skb),
+-					       page_address(buffer_info->page),
+-					       length);
+-					/* re-use the page, so don't erase
+-					 * buffer_info->page
+-					 */
+-					skb_put(skb, length);
+-				} else {
+-					skb_fill_page_desc(skb, 0,
+-							   buffer_info->page, 0,
+-							   length);
+-					e1000_consume_page(buffer_info, skb,
+-							   length);
+-				}
+-			}
+-		}
+-
+-		/* Receive Checksum Offload */
+-		e1000_rx_checksum(adapter, staterr, skb);
++	struct libeth_fq fq = {
++		.count		= rx_ring->count,
++		.type		= LIBETH_FQE_SHORT,
++		.truesize	= PAGE_SIZE,
++		.nid		= NUMA_NO_NODE,
++	};
++	u32 len;
++	int err;
+ 
+-		e1000_rx_hash(netdev, rx_desc->wb.lower.hi_dword.rss, skb);
++	if (netdev->mtu > ETH_DATA_LEN)
++		len = E1000_RX_BUFFER_LEN;
++	else
++		len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
+ 
+-		/* probably a little skewed due to removing CRC */
+-		total_rx_bytes += skb->len;
+-		total_rx_packets++;
++	/* the smallest buffer able to hold len bytes, up to a page */
++	fq.buf_len = ALIGN(len, LIBETH_RX_BUF_STRIDE);
+ 
+-		/* eth type trans needs skb->data to point to something */
+-		if (!pskb_may_pull(skb, ETH_HLEN)) {
+-			e_err("pskb_may_pull failed.\n");
+-			dev_kfree_skb_irq(skb);
+-			goto next_desc;
+-		}
++	err = libeth_rx_fq_create(&fq, &adapter->napi);
++	if (err)
++		return err;
+ 
+-		e1000_receive_skb(adapter, netdev, skb, staterr,
+-				  rx_desc->wb.upper.vlan);
++	if (WARN_ON_ONCE(fq.buf_len < len)) {
++		err = -EINVAL;
++		goto err_destroy;
++	}
+ 
+-next_desc:
+-		rx_desc->wb.upper.status_error &= cpu_to_le32(~0xFF);
++	err = __xdp_rxq_info_reg(&rx_ring->xdp_rxq, netdev, 0,
++				 adapter->napi.napi_id, fq.truesize);
++	if (err)
++		goto err_destroy;
+ 
+-		/* return some buffers to hardware, one at a time is too slow */
+-		if (unlikely(cleaned_count >= E1000_RX_BUFFER_WRITE)) {
+-			adapter->alloc_rx_buf(rx_ring, cleaned_count,
+-					      GFP_ATOMIC);
+-			cleaned_count = 0;
+-		}
++	xdp_rxq_info_attach_page_pool(&rx_ring->xdp_rxq, fq.pp);
+ 
+-		/* use prefetched values */
+-		rx_desc = next_rxd;
+-		buffer_info = next_buffer;
++	rx_ring->pp = fq.pp;
++	rx_ring->rx_fqes = fq.fqes;
++	rx_ring->truesize = fq.truesize;
+ 
+-		staterr = le32_to_cpu(rx_desc->wb.upper.status_error);
+-	}
+-	rx_ring->next_to_clean = i;
++	return 0;
+ 
+-	cleaned_count = e1000_desc_unused(rx_ring);
+-	if (cleaned_count)
+-		adapter->alloc_rx_buf(rx_ring, cleaned_count, GFP_ATOMIC);
++err_destroy:
++	libeth_rx_fq_destroy(&fq);
+ 
+-	adapter->total_rx_bytes += total_rx_bytes;
+-	adapter->total_rx_packets += total_rx_packets;
+-	return cleaned;
++	return err;
+ }
+ 
+ /**
+@@ -1306,40 +1047,30 @@ static bool e1000_clean_jumbo_rx_irq(struct e1000_ring *rx_ring, int *work_done,
+  **/
+ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
+ {
+-	struct e1000_adapter *adapter = rx_ring->adapter;
+-	struct e1000_buffer *buffer_info;
+-	struct pci_dev *pdev = adapter->pdev;
+-	unsigned int i;
++	struct libeth_fq fq = {
++		.fqes	= rx_ring->rx_fqes,
++		.pp	= rx_ring->pp,
++	};
+ 
+-	/* Free all the Rx ring sk_buffs */
+-	for (i = 0; i < rx_ring->count; i++) {
+-		buffer_info = &rx_ring->buffer_info[i];
+-		if (buffer_info->dma) {
+-			if (adapter->clean_rx == e1000_clean_rx_irq)
+-				dma_unmap_single(&pdev->dev, buffer_info->dma,
+-						 adapter->rx_buffer_len,
+-						 DMA_FROM_DEVICE);
+-			else if (adapter->clean_rx == e1000_clean_jumbo_rx_irq)
+-				dma_unmap_page(&pdev->dev, buffer_info->dma,
+-					       PAGE_SIZE, DMA_FROM_DEVICE);
+-			buffer_info->dma = 0;
+-		}
++	if (rx_ring->rx_fqes) {
++		u32 i = rx_ring->next_to_clean;
+ 
+-		if (buffer_info->page) {
+-			put_page(buffer_info->page);
+-			buffer_info->page = NULL;
+-		}
++		libeth_xdp_return_stash(&rx_ring->xdp);
+ 
+-		if (buffer_info->skb) {
+-			dev_kfree_skb(buffer_info->skb);
+-			buffer_info->skb = NULL;
++		/* Free all the buffers owned by the hardware */
++		while (i != rx_ring->next_to_use) {
++			libeth_rx_recycle_slow(rx_ring->rx_fqes[i].netmem);
++
++			if (unlikely(++i == rx_ring->count))
++				i = 0;
+ 		}
+-	}
+ 
+-	/* there also may be some cached data from a chained receive */
+-	if (rx_ring->rx_skb_top) {
+-		dev_kfree_skb(rx_ring->rx_skb_top);
+-		rx_ring->rx_skb_top = NULL;
++		xdp_rxq_info_detach_mem_model(&rx_ring->xdp_rxq);
++		xdp_rxq_info_unreg(&rx_ring->xdp_rxq);
++
++		libeth_rx_fq_destroy(&fq);
++		rx_ring->rx_fqes = NULL;
++		rx_ring->pp = NULL;
+ 	}
+ 
+ 	/* Zero out the descriptor ring */
+@@ -1347,7 +1078,6 @@ static void e1000_clean_rx_ring(struct e1000_ring *rx_ring)
+ 
+ 	rx_ring->next_to_clean = 0;
+ 	rx_ring->next_to_use = 0;
+-	adapter->flags2 &= ~FLAG2_IS_DISCARDING;
+ }
+ 
+ static void e1000e_downshift_workaround(struct work_struct *work)
+@@ -1984,31 +1714,22 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
+ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+ {
+ 	struct e1000_adapter *adapter = rx_ring->adapter;
+-	int size, err = -ENOMEM;
+-
+-	size = sizeof(struct e1000_buffer) * rx_ring->count;
+-	rx_ring->buffer_info = vzalloc(size);
+-	if (!rx_ring->buffer_info)
+-		goto err;
++	int err;
+ 
+ 	/* Round up to nearest 4K */
+ 	rx_ring->size = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+ 	rx_ring->size = ALIGN(rx_ring->size, 4096);
+ 
+ 	err = e1000_alloc_ring_dma(adapter, rx_ring);
+-	if (err)
+-		goto err;
++	if (err) {
++		e_err("Unable to allocate memory for the receive descriptor ring\n");
++		return err;
++	}
+ 
+ 	rx_ring->next_to_clean = 0;
+ 	rx_ring->next_to_use = 0;
+-	rx_ring->rx_skb_top = NULL;
+ 
+ 	return 0;
+-
+-err:
+-	vfree(rx_ring->buffer_info);
+-	e_err("Unable to allocate memory for the receive descriptor ring\n");
+-	return err;
+ }
+ 
+ /**
+@@ -2071,9 +1792,6 @@ void e1000e_free_rx_resources(struct e1000_ring *rx_ring)
+ 
+ 	e1000_clean_rx_ring(rx_ring);
+ 
+-	vfree(rx_ring->buffer_info);
+-	rx_ring->buffer_info = NULL;
+-
+ 	dma_free_coherent(&pdev->dev, rx_ring->size, rx_ring->desc,
+ 			  rx_ring->dma);
+ 	rx_ring->desc = NULL;
+@@ -2264,13 +1982,13 @@ static int e1000e_poll(struct napi_struct *napi, int budget)
+ 						     napi);
+ 	struct e1000_hw *hw = &adapter->hw;
+ 	struct net_device *poll_dev = adapter->netdev;
+-	int tx_cleaned, work_done = 0;
++	int tx_cleaned, work_done;
+ 
+ 	adapter = netdev_priv(poll_dev);
+ 
+ 	tx_cleaned = e1000_clean_tx_irq(adapter->tx_ring);
+ 
+-	adapter->clean_rx(adapter->rx_ring, &work_done, budget);
++	work_done = e1000_clean_rx_irq(adapter->rx_ring, budget);
+ 
+ 	if (!tx_cleaned || work_done == budget)
+ 		return budget;
+@@ -2682,25 +2400,9 @@ static void e1000_setup_rctl(struct e1000_adapter *adapter)
+ 		e1e_wphy(hw, 22, phy_data);
+ 	}
+ 
+-	/* Setup buffer sizes */
+-	rctl &= ~E1000_RCTL_SZ_4096;
+-	rctl |= E1000_RCTL_BSEX;
+-	switch (adapter->rx_buffer_len) {
+-	case 2048:
+-	default:
+-		rctl |= E1000_RCTL_SZ_2048;
+-		rctl &= ~E1000_RCTL_BSEX;
+-		break;
+-	case 4096:
+-		rctl |= E1000_RCTL_SZ_4096;
+-		break;
+-	case 8192:
+-		rctl |= E1000_RCTL_SZ_8192;
+-		break;
+-	case 16384:
+-		rctl |= E1000_RCTL_SZ_16384;
+-		break;
+-	}
++	/* Setup buffer sizes, bigger frames span multiple descriptors */
++	rctl &= ~(E1000_RCTL_SZ_4096 | E1000_RCTL_BSEX);
++	rctl |= E1000_RCTL_SZ_2048;
+ 
+ 	/* Enable Extended Status in all Receive Descriptors */
+ 	rfctl = er32(RFCTL);
+@@ -2745,15 +2447,7 @@ static void e1000_configure_rx(struct e1000_adapter *adapter)
+ 	u64 rdba;
+ 	u32 rdlen, rctl, rxcsum, ctrl_ext;
+ 
+-	if (adapter->netdev->mtu > ETH_FRAME_LEN + ETH_FCS_LEN) {
+-		rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+-		adapter->clean_rx = e1000_clean_jumbo_rx_irq;
+-		adapter->alloc_rx_buf = e1000_alloc_jumbo_rx_buffers;
+-	} else {
+-		rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+-		adapter->clean_rx = e1000_clean_rx_irq;
+-		adapter->alloc_rx_buf = e1000_alloc_rx_buffers;
+-	}
++	rdlen = rx_ring->count * sizeof(union e1000_rx_desc_extended);
+ 
+ 	/* disable receives while setting up the descriptors */
+ 	rctl = er32(RCTL);
+@@ -3305,9 +2999,10 @@ static int e1000e_config_hwtstamp(struct e1000_adapter *adapter,
+  * e1000_configure - configure the hardware for Rx and Tx
+  * @adapter: private board structure
+  **/
+-static void e1000_configure(struct e1000_adapter *adapter)
++static int e1000_configure(struct e1000_adapter *adapter)
+ {
+ 	struct e1000_ring *rx_ring = adapter->rx_ring;
++	int err;
+ 
+ 	e1000e_set_rx_mode(adapter->netdev);
+ 
+@@ -3320,7 +3015,14 @@ static void e1000_configure(struct e1000_adapter *adapter)
+ 		e1000e_setup_rss_hash(adapter);
+ 	e1000_setup_rctl(adapter);
+ 	e1000_configure_rx(adapter);
+-	adapter->alloc_rx_buf(rx_ring, e1000_desc_unused(rx_ring), GFP_KERNEL);
++
++	err = e1000_rx_fq_create(rx_ring);
++	if (err)
++		return err;
++
++	e1000_alloc_rx_buffers(rx_ring, e1000_desc_unused(rx_ring));
++
++	return 0;
+ }
+ 
+ /**
+@@ -3783,7 +3485,8 @@ static void e1000e_trigger_lsc(struct e1000_adapter *adapter)
+ void e1000e_up(struct e1000_adapter *adapter)
+ {
+ 	/* hardware has been reset, we need to reload some things */
+-	e1000_configure(adapter);
++	if (e1000_configure(adapter))
++		e_err("Unable to allocate the Rx buffers\n");
+ 
+ 	clear_bit(__E1000_DOWN, &adapter->state);
+ 
+@@ -4010,7 +3713,6 @@ static int e1000_sw_init(struct e1000_adapter *adapter)
+ {
+ 	struct net_device *netdev = adapter->netdev;
+ 
+-	adapter->rx_buffer_len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
+ 	adapter->max_frame_size = netdev->mtu + VLAN_ETH_HLEN + ETH_FCS_LEN;
+ 	adapter->min_frame_size = ETH_ZLEN + ETH_FCS_LEN;
+ 	adapter->tx_ring_count = E1000_DEFAULT_TXD;
+@@ -4223,9 +3925,11 @@ int e1000e_open(struct net_device *netdev)
+ 	/* before we allocate an interrupt, we must be ready to handle it.
+ 	 * Setting DEBUG_SHIRQ in the kernel makes it fire an interrupt
+ 	 * as soon as we call pci_request_irq, so we have to setup our
+-	 * clean_rx handler before we do so.
++	 * Rx buffers before we do so.
+ 	 */
+-	e1000_configure(adapter);
++	err = e1000_configure(adapter);
++	if (err)
++		goto err_req_irq;
+ 
+ 	err = e1000_request_irq(adapter);
+ 	if (err)
+@@ -5627,23 +5331,6 @@ static int e1000_change_mtu(struct net_device *netdev, int new_mtu)
+ 	if (netif_running(netdev))
+ 		e1000e_down(adapter, true);
+ 
+-	/* NOTE: netdev_alloc_skb reserves 16 bytes, and typically NET_IP_ALIGN
+-	 * means we reserve 2 more, this pushes us to allocate from the next
+-	 * larger slab size.
+-	 * i.e. RXBUFFER_2048 --> size-4096 slab
+-	 * However with the new *_jumbo_rx* routines, jumbo receives will use
+-	 * fragmented skbs
+-	 */
+-
+-	if (max_frame <= 2048)
+-		adapter->rx_buffer_len = 2048;
+-	else
+-		adapter->rx_buffer_len = 4096;
+-
+-	/* adjust allocation if LPE protects us, and we aren't using SBP */
+-	if (max_frame <= (VLAN_ETH_FRAME_LEN + ETH_FCS_LEN))
+-		adapter->rx_buffer_len = VLAN_ETH_FRAME_LEN + ETH_FCS_LEN;
+-
+ 	if (netif_running(netdev))
+ 		e1000e_up(adapter);
+ 	else
+@@ -7782,5 +7469,7 @@ module_exit(e1000_exit_module);
+ 
+ MODULE_DESCRIPTION("Intel(R) PRO/1000 Network Driver");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("LIBETH");
++MODULE_IMPORT_NS("LIBETH_XDP");
+ 
+ /* netdev.c */
+diff --git a/drivers/net/ethernet/intel/e1000e/param.c b/drivers/net/ethernet/intel/e1000e/param.c
+index c6f400e6cdea..548e34b9ecfd 100644
+--- a/drivers/net/ethernet/intel/e1000e/param.c
++++ b/drivers/net/ethernet/intel/e1000e/param.c
+@@ -17,12 +17,6 @@
+ #define OPTION_DISABLED 0
+ #define OPTION_ENABLED  1
+ 
+-#define COPYBREAK_DEFAULT 256
+-unsigned int copybreak = COPYBREAK_DEFAULT;
+-module_param(copybreak, uint, 0644);
+-MODULE_PARM_DESC(copybreak,
+-		 "Maximum size of packet that is copied to a new buffer on receive");
+-
+ /* All parameters are treated the same, as an integer array of values.
+  * This macro just reduces the need to repeat the same declaration code
+  * over and over (plus this helps to avoid typo bugs).
+-- 
+2.56.1
 
