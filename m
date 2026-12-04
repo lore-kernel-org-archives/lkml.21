@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382510;
-	b=eu52acDiPhfFEpFwapM3S6AQkqSBGID/N9Enh+xPUe7N23agRCCeDh0vtbu1CDRbalpa
-	 /f4TPU9Ogy7ZdHt/iFjNmMqEknv9rxKMLxOJrsQf5zuf0mK3UOG1ZVkImeVk1SbtRsJfL
-	 g9vdeHxq25Yo9o9LN1BKRcwkpu9vXp3pI6JQLv/zcya79obJC5w9jdBcSoPO4bXARcomp
-	 v/pJq7CkOfSx6+6Xz/y/7CHyt2dXUUB+XnJ0pZUOCEzk1Sht70rDRmDi4zVulaURUQWps
-	 Qn7t/7yPC1UARaHXKQMJRBnPQ7JzQG6jQkbcGdSDLuqeOO2smBDuvP67t+RO4JEh+cQ==
+	t=1796382511;
+	b=p9dcJcsGvzxtAlIpxPNI+cTEnKs31qY2TRgRgOGCDfPWzsUW2mfgjEJAPeZSf9C+/QIt
+	 cY1ctz01WvYSp96mWvmbvaXzeOOB43GLZhT/Ejxkmjpgz9JCIRd84kA3mwRwrywd5XeIz
+	 tEJeGcDcO+ZET/XINRNWScwMYoKA7CpLjqG+pDAWvAmE2Jnd527zd2/N+JtaCCquLEqga
+	 S8JmujUzlwVn+CknkBlyt+T2Y98acR6Zw58yqYRIEwcLJRIxK3AiXsOrLqVYKjFwvtrDQ
+	 j+EytO+LTRmpHPavQLcyVyMtxTgYGAZI54qbIAKSqPP1LiPY/fgboNJGXonkbyfEd8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382510;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=lLJJ34wLquS3T96Btk/kSGddvx3HD6+XdM7D6jM5qho=;
-	b=dw+wGBV9mufGaa90s25ROne0kkzHkKtefudjdysSXw/jvlE15eqE5TZDL7+Oar1MdyP4
-	 1UWNegRLp+1lzjIM5OGsnJurBH9r+CNROagc6IXimuN5yAcb2PvZlIMOjKLuN4YBf4Es8
-	 hIp/ldwRVxDGRTxhVMI3iqLKeySjmPTKqxFgoz+tO3/U+N/J+RCMu64h0dVBgfWDswZHb
-	 YRyWF2gEgzQqhIqdXZFcOq743NmYtHT5G+FTmgZT4QGl1MkVpyI6tQn6ykQc6Q9Z/nO7k
-	 Ed8XQlid7PBq9KTfsGuY+aSuAMChTXTh+z2iQEnyndy4h4Odjz9UEa21HgYffp/RyYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382511;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=NLaeuegwO3iSY/B+ZCGK2WbzAZDIvp3xI1OnzU25t8U=;
+	b=ygAaoN6H6tdlbyfZV3hahwqoUuwyQM6IzOj4aVBL5htcBZDah96IAhPhVtarphuczKHG
+	 vGnEo/CD5BKirXCNIDygzkr6F4Jkgd9zNOrY9cNQejQXC3DVzjjWLQ35gjyf89R4wJvyK
+	 bPyrtWbVIKrax40HhMVDo1JeHc8Haz4nLsW9jbqBD2gopQB2rRSpiLp4NuvdX0u5Dxb05
+	 imTj/nXvSPGAW7CTE983vBbv/rBGM+oObB9XII35ncJ8bJuGJJkGRiUeoKugYD30fsaKo
+	 YSO7m2RDc2t316t2TMrlTtJ7w+/VpkqEZqkK94b9p0wzM3hwjZwT/5elfISzky5woDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ubcOQLWQ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jCYBlXJx;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2C6606A33B;
-	Fri,  4 Dec 2026 11:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B2C6606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC11606A683;
+	Fri,  4 Dec 2026 11:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC11606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ubcOQLWQ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jCYBlXJx
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C5F331A1947;
-	Fri,  4 Dec 2026 11:08:28 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 06FD3C026D8;
+	Fri,  4 Dec 2026 11:08:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 99B6F603C4;
-	Fri,  4 Dec 2026 11:08:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4E5B811EA18F6;
-	Fri, 04 Dec 2026 12:08:19 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2AC26603C4;
+	Fri,  4 Dec 2026 11:08:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E8AA11EA1964;
+	Fri, 04 Dec 2026 12:08:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382506; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=lLJJ34wLquS3T96Btk/kSGddvx3HD6+XdM7D6jM5qho=;
-	b=ubcOQLWQHydp76Ddg2PSCWYuaCIm+ziWBlM404AsSk/tc5VDivhVz7BViV4Tf5NUO5Fk2t
-	coBI+F5TSTI/srdd/WOl9olG9S/59SRPmddaQtmwxaNGnzSbkdKJ5qfmLOS1lM3X6IjF0A
-	Or5s3MMaYBKtyHteK4IqhucMjLfOEzXTC6CFxDMLTJ8MOwPPA+9q+MLKdIrMHltDqwOVX8
-	kOlSO4LztvCgRZ/jHKIiECaaNl78LuwnlZOdx014wZw/Cve158EFnGNCjKbclT/NjbPYrA
-	CxXSON78/N2Y3VlcleX8ct8juMYeL2VTBKfNg0Og2JjQAUK+X27gGgBKvjpeiw==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: davem@davemloft.net,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	thomas.petazzoni@bootlin.com,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Christophe Leroy <christophe.leroy@csgroup.eu>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	marcin.s.wojtas@gmail.com,
-	Daniel Golle <daniel@makrotopia.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Frank Wunderlich <frank.wunderlich@linux.dev>,
-	Pietro Ameruoso <p.ameruoso@live.it>,
-	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN port multiplexer
-Date: Fri,  4 Dec 2026 12:06:21 +0100
-Message-ID: <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+	t=1796382507; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=NLaeuegwO3iSY/B+ZCGK2WbzAZDIvp3xI1OnzU25t8U=;
+	b=jCYBlXJx0qCgwxKdRvxLDsKUIqDzosOr7qtI3rz3Ni0j+roNH54axl3qU0ylbxZQzV62lV
+	8WwpZvXNfFN8EYqHq0shTFRuTHISvsIEi48BuqN9ATyCU8/287XncelVzy5spqDAaLZwu5
+	ytBtZWM4moOFhRjHAr28lxeCSoWRog7ZjGp4v4iDRMqTSdZBlmhVF4650O5PLdlAhKstk4
+	7sHjrNZC7zhPsd0EZ7UD8ZJ/uVN67uJBisA36FpP7a9qVXOsspQRbL1Ec2ljTEWDG3wjXq
+	Hc9ozhEDnHneUZchgJrigKZAM2OnS1MPDip1u0HzbkkJES0kHbnGpngE/2zIgA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Date: Fri, 04 Dec 2026 12:08:13 +0100
+Subject: [PATCH] mtd: spi-nor: Report missing SR2 support as -EOPNOTSUPP
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,80 +62,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-winbond-upstreaming-fix-sr2-einval-v1-1-ab136bfb2129@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2NQQqDQAwAvyI5G9gNpWK/UnrY1agBGyWxtiD+v
+ YvHgWHmAGcTdnhUBxjv4rJogVhX0E1JR0bpCwMFukcKN/yK5kV7/Ky+Gae36IiD/NCNkEX3NGP
+ bUGhjzqGLA5TQalyMa/J8necfX3CFJ3QAAAA=
+X-Change-ID: 20261204-winbond-upstreaming-fix-sr2-einval-972091bb0c1f
+To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Miquel Raynal <miquel.raynal@bootlin.com>
+X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-The Turris Omnia's WAN port has a mux between the MAC and both an SFP
-cage and a 88E1514 PHY. The mux is a high-speed analog switch (NXP
-CBTL02042A), whose select line is driven by the cage's mod_def0 signal:
-it switches to the cage as soon as a module is plugged.
+Commit 63489002d397 ("mtd: spi-nor: Refactor Read Status/Write Status
+support") made spi_nor_read_sr2() return -EINVAL when opcodes.read_sr2
+is unset. This does not only happen with flashes lacking SR2, but also
+when the controller cannot issue the read opcode.
 
-We couldn't deal with that so far. The devicetree only describes the
-PHY, and relies on the bootloader to enable the sfp node and drop the
-phy-handle when a module is found at boot. Modules plugged or removed
-later on aren't taken into account.
+The OTP NVMEM registration path treats -EOPNOTSUPP as "OTP unsupported"
+and ignores it, but not -EINVAL. Probe may therefore fail on Intel SPI
+platforms with chips featuring an OTP region.
 
-Now that we have a binding for these muxes, let's describe that one. The
-sfp node is always enabled, and we follow the module at runtime.
+Return -EOPNOTSUPP instead, restoring the v7.3 behaviour for
+spi_nor_otp_is_locked_sr2().
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Fixes: 63489002d397 ("mtd: spi-nor: Refactor Read Status/Write Status support")
+Cc: stable@vger.kernel.org
+Reported-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+Closes: https://lore.kernel.org/linux-mtd/111cfeb5ffc603883b6573c62e49675bc3924b0a.camel@linux.intel.com/
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- .../dts/marvell/armada-385-turris-omnia.dts   | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+Build tested only.
+---
+ drivers/mtd/spi-nor/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-index 83fe00abd652..0501686e2642 100644
---- a/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-+++ b/arch/arm/boot/dts/marvell/armada-385-turris-omnia.dts
-@@ -103,13 +103,24 @@ sfp: sfp {
- 		los-gpios = <&pcawan 3 GPIO_ACTIVE_HIGH>;
- 		mod-def0-gpios = <&pcawan 4 GPIO_ACTIVE_LOW>;
- 		maximum-power-milliwatt = <3000>;
-+	};
+diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
+index a04d22d2e2e1..2374e1f5fadb 100644
+--- a/drivers/mtd/spi-nor/core.c
++++ b/drivers/mtd/spi-nor/core.c
+@@ -842,7 +842,7 @@ int spi_nor_read_sr2(struct spi_nor *nor, u8 *sr2)
+ 	struct spi_nor_flash_parameter *params = nor->params;
  
--		/*
--		 * For now this has to be enabled at boot time by U-Boot when
--		 * a SFP module is present. Read more in the comment in the
--		 * eth2 node below.
--		 */
--		status = "disabled";
-+	wan_mux: mii-mux {
-+		compatible = "mii-mux-auto";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+			sfp = <&sfp>;
-+			takes-precedence;
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+			phy-handle = <&phy1>;
-+			phy-mode = "sgmii";
-+		};
- 	};
+ 	if (!params->opcodes.read_sr2)
+-		return -EINVAL;
++		return -EOPNOTSUPP;
  
- 	gpio-keys {
-@@ -199,16 +210,12 @@ &eth2 {
- 	 * eth2 is connected via a multiplexor to both the SFP cage and to
- 	 * ethernet-phy@1. The multiplexor switches the signal to SFP cage when
- 	 * a SFP module is present, as determined by the mode-def0 GPIO.
--	 *
--	 * Until kernel supports this configuration properly, in case SFP module
--	 * is present, U-Boot has to enable the sfp node above, remove phy
--	 * handle and add managed = "in-band-status" property.
- 	 */
- 	status = "okay";
- 	phy-mode = "sgmii";
- 	phy-handle = <&phy1>;
-+	mii-mux-handle = <&wan_mux>;
- 	phys = <&comphy5 2>;
--	sfp = <&sfp>;
- 	buffer-manager = <&bm>;
- 	bm,pool-long = <2>;
- 	bm,pool-short = <3>;
+ 	return spi_nor_read_sr_ll(nor, params->opcodes.read_sr2, sr2, 1);
+ }
+
+---
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+change-id: 20261204-winbond-upstreaming-fix-sr2-einval-972091bb0c1f
+
+Best regards,
 -- 
-2.56.1
+Miquel Raynal <miquel.raynal@bootlin.com>
 
