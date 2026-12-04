@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408485;
-	b=Pr+tTtvN+T0wScYA0dvOu9RTr52/nrrNa8Z8Y4LP431MpIleO4TFlkOAFwjHKUfSMZkA
-	 24zpY/EG8A7IwHb5R5tDHRoa1G7b3BYckafbobLHRYvs8qXrIWeDa1szbEQyX1xEq50ND
-	 qx51P+sv9w14pxKAscEyO0F6ntsTCAObemydqhwvHCkmdJf1NeG4gt6VfN+mQn9tvBFSS
-	 meGw7a06tqRm8znIhE56gIBbaSs/si6aU8PmipbciS+Ib6yeBrsk7UT7odmkYzlfrWZrk
-	 QaoENaPNiWeZZLY3wc1wuppelUqwLDOLL6gNaiDK96PS27YCwnUw2c0NgFPMEGcQAKA==
+	t=1796408500;
+	b=hckXa+qDH+htp+12DjW/8HgTRUTMMHrYqw1HhrWk/T9V1eVDdlGOyBJ+A9Dn92V9Sz4V
+	 frKaky8QRXQVGpKLiSy0njqEnsExr9B0RUO4hS6tRUugs+EMABqcnW+Kc7WF2pGbP9SsP
+	 H99NURzEVvSKpmVDV4Nk8X8L0WuV2jaq5UwPELEWESrcYjzHvSNYpg3fM9igfnv4umfX/
+	 MKpFBNhQOFDjk0s/k1cdrYFN5rYUl9fA4CT6GouUyr2ihlm8YgxEl8uzXuLiiR2tdKEK2
+	 vloaZOLUYSVB55K1i8tmbY00EeHa9O51Emvmj8RlnIymZdLsLCM6he6aM4a8BvhgAaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408485;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=XZQaGrw4njhmLVEL5oDNoWSUeDzRCOO6LsO2nrpWQuc=;
-	b=X7oYnxfYsOAiuTZvJtM3IkSkxP/Xku46W4Lp56JuckmasVAbU10QOR49iuxrJ6bHPVdV
-	 TOmE/UBYNcuFTyXMENmqzhYS0NhOtmstdVO3sp1whD4oO/PhgcsH1LLOzdsCvQCncmhFi
-	 o5awbeWZruBwyynzcV3y5m+asyCS4X1TbkN4sd8vnp2dWlgdzEhnOmP/WJQzLz2Plv11l
-	 WJPi2fu4o+tdmYFnhZt036Rl0n5urkULPLHe6g4H66Yh4LovmihwJH6MndSOMOb+XKR2O
-	 cdf3ApOuMdvTQr5OsntABlSdSLT6kUmLg4SqZB8e/iOGKC/QDc2B2LR2Us5cJv0ww4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408500;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=gLjjdsEdv0Pbm4XVEchsCcS33KJOkMYFO99PXOHQR40=;
+	b=IQF7P1Mkec8XzS6/v9OtBVPCtePtLJIgBSTFMDaHN1Vhk72EPUmnuiwQh/qa1D1fOmOf
+	 nTv0lyKFTRVpK/y2TJrTBhiYEmJ3wEqTJZCaeDZlFEW+FBIHrPa5rFB3Ym8f631qnJk7V
+	 j4qjVITs42oleYMtEsE8SbdBOd335Blye8+pXWkpRriSagYnoCf8qBLZtm/9s4nBXWvCR
+	 F0Cxdvb9TEYpVXjC1G+sOtsr/71YG7ZI4JWgkuUscVSytRqyJk16HhNm8hqYq/LtrTiYG
+	 5CiikR9KrWw4RJTEI6c81tMUc9EK+/l5BhlUWBseDWHirwGyZa7ryC89kOtjzjxfDNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rqc+m+O8;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=NC4WEK61;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1382606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1382606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B13C606A322;
+	Fri,  4 Dec 2026 18:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B13C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rqc+m+O8
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1666806eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:21:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796408484; x=1797013284; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZQaGrw4njhmLVEL5oDNoWSUeDzRCOO6LsO2nrpWQuc=;
-        b=Rqc+m+O8T5zv0E1O3jvafG0fESPBVUwPs+XuxWfH0VU8mdTDBjLFOJyk8OCtN+Btiy
-         xtuwKLpFlCGg+Pe84DCjQpZWhk++wULjUW3ei+bzHtJoTjMidIamSqV52hogPU9FnLZ5
-         J1iHsLWLaVGnMj1oP2IHwG7M0pUiuQ04LMApiBWG/lngiab6fG+SFsTAfsu/Eq3pYo29
-         e3t8Ju4kwb4JSc383QGeokt4/SZCTc1ZAiKKWvmf5TviPJf1BBG7iBb/eUdwfYYKOLQs
-         Jf1ujnG6j8UANINQw/Dkyt/RP/bjvxj3aTE+JEc6lz546+7wHjNL7T3sYxZYiTXEUK+D
-         c38g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796408484; x=1797013284;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XZQaGrw4njhmLVEL5oDNoWSUeDzRCOO6LsO2nrpWQuc=;
-        b=MWP6JIJRX0AU+XaL7WPac9RvFLpsWTZMlLg1aBohXG38+WRiT7NNDQWJJc60k5e17H
-         +allfC5ic0/e8JyxtK28pJbuM7FFgI33h+VFkQftui/xshgSe9oxuByZFr1fT0aQ2IOp
-         fi9RX2RLR8Kc81lhosXbdy9QZ9f6KuZ2PSAvwVvAB3YbXA5mYHf2cA3meCogCvmTNgDF
-         xF5Jgnb9A+3hKnRfK4Fs/6iqe8hLgsfgZcbSdN8pmnphOXty+sEPnp3ImF8qcLxjs12C
-         2fg8tEgwuFtwTcNidPFteKrYYf9IGzwjdi/5DiWtZwP97iJjb7mfz2AMgs2Doa3c15Xn
-         hqZg==
-X-Forwarded-Encrypted: i=1; AL+hErHxI8ou5eRK2vXrepCfhV+esBnOMPsfaeWl64dvqD2Mcq6cpjTUpHfxnNMp0gPA35YiUGdFR+45UifKZNo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOq/dHz5fe6mf4CQGjjeNz3ByD8Kpv28h8HY7wUimB/01/Iboa
-	Umhk1VxreptbROFwLNb/6QE5aUsmAiQkaQMNTXAxuixstDpJSrg6/gQIlnOKpywOntrZ15EK75n
-	vng==
-X-Received: from dydl6.prod.google.com ([2002:a05:7300:7486:b0:342:c2e6:20f7])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69d9:b0:387:3b28:1b4d
- with SMTP id 5a478bee46e88-387521619f6mr2259407eec.9.1796408483482; Fri, 04
- Dec 2026 10:21:23 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:20:33 +0000
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=NC4WEK61
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3F43E1403CC;
+	Fri,  4 Dec 2026 18:21:32 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 905102000F;
+	Fri,  4 Dec 2026 18:21:30 +0000 (UTC)
+Date: Fri, 4 Dec 2026 13:21:29 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: EisenWalds <aerovynqueque@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] tracing: Fix sanitize_field_type() overlapping
+ strcpy() and word boundary check
+Message-ID: <20261204132129.2fa853a5@gandalf.local.home>
+In-Reply-To: <20261204163630.17660-2-aerovynqueque@gmail.com>
+References: <20261204163630.17660-1-aerovynqueque@gmail.com>
+	<20261204163630.17660-2-aerovynqueque@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,51 +60,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204182035.364657-1-elkin@google.com>
-Subject: [PATCH net v2 0/2] nfp: fix double-free and UAF in CCM mailbox error paths
-From: Elkin Cruz <elkin@google.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
-	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	irogers@google.com, Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: t5w7qcf4wt3tzndne9ajdfii5hxd43yz
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 905102000F
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18LmcvnDYfh9WYn71KaTPiFb/qr/h3quTA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=gLjjdsEdv0Pbm4XVEchsCcS33KJOkMYFO99PXOHQR40=; b=NC4WEK61oQM/KhghGNKUNk2xjZOKrjnbnurvBrttUVvsg1iNKvusto8lelrZNNPU/cJ6/TxktxAzdmVaR5xD1/vK4YCXXv6GQw2jgL+zdi6NKwdsajQxK7+8qo9lAtjBanXYgnYkNV7PMsUfAf/Cgg53pZzvkOojbTwgtrR9ak8=
+X-HE-Tag: 1796408490-833022
+X-HE-Meta: U2FsdGVkX1+OBu9bIodQqH/j1iQ7dO/mNk1qaTg4Emq/wBlvTaDfb1FXmA/C50wCEWRDLuUm9fz5GYkAUQcnDKlLDI56cFrorp87wvL+F5QkCamT7qzspXn5Ps4HTK3NM+d9e2vTQ22j6TxA7Siqw7WB1JeW7Df0QZ8HF3Aq8L35MTYetqlHHcE+DT3y30B4ChZfFSYv2v5/S8ebo8/EuX+JJGoqqOEyh0sNnLS3+bShRQv+kpyiTCrQEY5lesV2PHXcyG67Wtzo7B6z9bMu/huAIEimpogdPFTkFhTZRw+8lPInG6yxrjtDYQAvOTm/ZBAXMOGce5YhGdCrrjvIdjGnspmQXfs8
 
-This series fixes two skb lifetime bugs in the nfp CCM mailbox error
-paths (both introduced in d3e4dfe060cc):
+On Fri,  4 Dec 2026 23:36:30 +0700
+EisenWalds <aerovynqueque@gmail.com> wrote:
 
-1. A double-free on timeout in __nfp_ccm_mbox_communicate() when an
-   in-progress skb completes with a non-zero cb->err, already freed by
-   nfp_ccm_mbox_skb_return().
-2. A use-after-free in nfp_ccm_mbox_skb_return() where cb->err is read
-   after dev_kfree_skb_any(skb).
+> sanitize_field_type() removes __attribute__((...)) from a type
+> string. It has two issues:
+> 
+> 1. strcpy(attr, next) is called with overlapping source and
+>    destination in the same buffer. Overlapping strcpy() is undefined
+>    behavior per the C standard; use memmove() instead.
+> 
+> 2. The word boundary check used isspace(attr[-1]), which skipped
+>    attributes that follow punctuation such as "*__attribute__((...))"
+>    or "(__attribute__((...))". Check for identifier characters
+>    (alnum or '_') instead, so those forms are sanitized correctly.
+> 
+> While here, compare against the buffer start (ret) instead of the
+> moving search position (next), so the previous-character check is
+> skipped only when attr is at the very beginning of the buffer.
+> Also cast to unsigned char before isalnum() to avoid undefined
+> behavior on signed char.
 
-Changes in v2:
-- Add patch 1/2 fixing the pre-existing double-free, flagged by netdev's
-  Sashiko.
-- Patch 2/2 is unchanged from v1.
+Ug, more AI slop :-p
 
-v1: https://lore.kernel.org/r/20261125221658.1420387-1-elkin@google.com
+Is there an event with a field that requires this change?
 
-Both findings were triaged/fixed and commit descriptions were drafted
-with the help of AI, then verified by code inspection and compile-tested
-(W=1) against linux-next (not reproduced and not runtime-tested on
-hardware).
+> 
+> Signed-off-by: EisenWalds <aerovynqueque@gmail.com>
+> ---
+>  kernel/trace/trace_events.c | 27 ++++++++++++++++++++++-----
+>  1 file changed, 22 insertions(+), 5 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index b5cbdd31c..d7637eb08 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -3605,8 +3605,19 @@ static char *sanitize_field_type(const char *type)
+>  
+>  	next = (char *)type;
+>  	while ((attr = strstr(next, ATTRIBUTE_STR))) {
+> -		/* Retry if "__attribute__(" is a part of another word. */
+> -		if (attr != next && !isspace(attr[-1])) {
+> +		/*
+> +		 * Reject if "__attribute__(" is part of another identifier,
+> +		 * e.g. "my__attribute__(" or "_foo__attribute__(".
+> +		 * Checking the previous character is enough: alnum or '_'
+> +		 * means it is still part of an identifier. Other characters
+> +		 * (space, '*', '(', etc.) are valid because C allows an
+> +		 * attribute to follow punctuation, e.g. "*__attribute__((...))".
+> +		 *
 
-Thanks,
-Elkin
+Do you even understand what the above says?
 
-Elkin Cruz (2):
-  nfp: fix double-free on timeout in __nfp_ccm_mbox_communicate()
-  nfp: fix use-after-free in nfp_ccm_mbox_skb_return()
+> +		 * Cast to unsigned char to avoid UB when char is signed and
+> +		 * the byte is non-ASCII.
+> +		 */
+> +		if (attr != ret &&
+> +		    (isalnum((unsigned char)attr[-1]) || attr[-1] == '_')) {
+>  			next = attr + ATTRIBUTE_STR_LEN;
+>  			continue;
+>  		}
+> @@ -3618,12 +3629,12 @@ static char *sanitize_field_type(const char *type)
+>  			attr = ret + (attr - type);
+>  		}
+>  
+> -		/* the ATTRIBUTE_STR already has the first '(' */
+> +		/* ATTRIBUTE_STR already contains the first '('. */
 
- drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Useless change.
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+>  		depth = 1;
+>  		next = attr + ATTRIBUTE_STR_LEN;
+>  		do {
+>  			tmp = strpbrk(next, "()");
+> -			/* There is unbalanced parentheses */
+> +			/* Unbalanced parentheses. */
+
+Another useless change.
+
+>  			if (WARN_ON_ONCE(!tmp)) {
+>  				kfree(ret);
+>  				return (char *)type;
+> @@ -3636,7 +3647,13 @@ static char *sanitize_field_type(const char *type)
+>  			next = tmp + 1;
+>  		} while (depth > 0);
+>  		next = skip_spaces(next);
+> -		strcpy(attr, next);
+> +		/*
+> +		 * Use memmove(), not strcpy():
+> +		 * source (next) and destination (attr) are in the same buffer
+> +		 * and overlap. strcpy() with overlapping objects is undefined
+> +		 * behavior according to the C standard.
+> +		 */
+> +		memmove(attr, next, strlen(next) + 1);
+
+This is probably the only part that I may take, but unless you do this
+yourself with NO HELP FROM AI, I'm not taking it from you.
+
+-- Steve
+
+
+>  		next = attr;
+>  	}
+>  	return ret;
 
