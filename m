@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342499;
-	b=wzsUy0WIxPFmPn42ia47xeJd6WpzzfIA7yp+GWgJzUCdbPOgAWDb68nzQ7+8uBVJ8xel
-	 AkjRCEW/d3rv5FAnIkORcNkjhcv22A6buGGCvLBMwWhEWQoAZSaRDg2FeGmnT8TOefevC
-	 n/YIgNq333EzvlGQtnT1c28G3IXOMDOhL5HpM+dlSd1WerFpI7K0PvbcFtTFYoy8zQhFB
-	 +EIDssaW6BmhutKoQkeEQgkwQ7VaPYvEgx0kIUWf463XF1/kePELVLdW8oNz0McBwcDui
-	 qsFXVU4mrpRn3+BI3i5ZXle/hHZ2tb7nD3uxY7vcNXBUOAbTjQxmZuHU+HpJWXDVMWQ==
+	t=1796342551;
+	b=emPLfx2HUKY+ve9zAviKfs4+6kigwG+k/hrn2ndZr8Dt8m9m9HGUaUwUz3c5t80v9pr7
+	 bff2Zzf8G2RJ73BmxPdNVrQFff5aHeYzYO/LiTwRItiU41tU/goRReu0kbMlbcbDquvxK
+	 zor2+DvBg6Qf0+Asum6JqeFNbtaNH4Vu5NPAB8bnrTaT00WpfWtWimiJ9MLCzY15VTovF
+	 b8GFt6uF1WJoe1oT2n2ZAVYbzJVFtObqJsBwU6Qhkhs1SjOF7/gRMJaKuZOEoo1RtJfBq
+	 2ea+w71nU4Gw9s3CPuizMh06pkHYD5yV+PUc7mePcM37N5bl2R8oIbzh0j1TY/fkv3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342499;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=adDoBtInp0AosEDoTt96Ae3G7Xs4sMIjyIwAqDFYJNM=;
-	b=Ho9Lg/Lim5ou9rsEdEKH5SuACbvRCX3pcKVx6gOAx2lhGXC+tjjKWSw5wTcuCNM3D/fY
-	 d3mP4igFwkFtg7aTlkNzY3Wx2OJRXjK3iP06d/STdfAM+Brga+rpgGDJYus0ArPzub85W
-	 bQcFR/IFW6Ei84pJW657GnEINsIefOmnZ9kcRLk97GMU1uaJGk+78VdTIA6F0Kfb8XERX
-	 7UwMiXlJLqrfvG2qVCKLg0EHyzIK3vcAZ9/xBu4rbOnrJ11C7EBfi6QqD2VG4INLlCjH3
-	 viHN8j2ZKQp5ulwZ9kGfeV9gK9I2O5QpjzxLhOls3cy/YibKa5gpO+f/Y+oS6DaITKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342551;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ:X-Apple-Category-Label;
+	bh=ARL1lscOIKWTnsnNiu6yOcTxJ6Q/Iw6zYcJWPoYJmIM=;
+	b=m+AwyE/ANW7ndl2xt3liCulAaldy3gWTmKYIiPUqq0qCR+ARVHCVdSmGOoB/pP76T86q
+	 hHKwgyZ6uQJbfeT0wruZYPb2yIy2CbA8xKccn67o4WPqIeCc8cNunOosWlK4bb4Tms0Zj
+	 bCsEd5ccTRonCZFRyDM3P+8nhF4gsPtXW9QivaURPLqC4RjRZ8Yd1z668l7Oj6PPm1B30
+	 rls/e5wxj7E/C1v/EgZQrH8LaTvwMHr2Ex8OoXinp80Awxzt3dynwiJlBjgqVEaKqti1F
+	 veNUf0rC4IL8V8iN+cr+zStLap2oO1ZnqsSLU0ueZ6vHglPNdT50i6GqXras4cI4O+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFS0leRY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NYaQ4Mcm;
+	arc=none smtp.remote-ip=57.103.64.145
+Received: from outbound.pv.icloud.com (pv-2002j-snip4-4.eps.apple.com [57.103.64.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6768606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F675606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F675606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFS0leRY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64C651F000CE
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:01:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796342499;
-	bh=adDoBtInp0AosEDoTt96Ae3G7Xs4sMIjyIwAqDFYJNM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fFS0leRY1iQ1zkugVL3DwcWxfpCIWaJn9rNs5Bqj2QwwzfJdLFfrY2m/fewtbLCi/
-	 QLPthkM5VpfdVh7ujIuUWXYVJpjkMFNDUaz+jd2LEHkpBM2Uxuc5WrOJKSGWMkmsnY
-	 Z0WQhDY8CapNqj5b78dNENpUoX9Ur0zrBK3nQd5tkyjJxFP+5MGVep/waSSt0f3uWt
-	 euXIp4OFGR+ZY2AIpliSt8Q4a/pE6Y3YU6jvmM87R+u75GPHNbh9B50ES4ds++cgFU
-	 zDrTBNpcRgsFoId0k4HjpMdqKUvafPi3z1JCDTyuUozGg3U9qbA6aaTBPJUezxVCXG
-	 a+kMDqT8vV4ww==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c51a14bd405so57831766b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:01:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGD4vWO65ZW07QXbKvwH6hcFP1EY19NbXlxyKa9ejBsI2fXDcdvMgyKGLbGIbOxUXze+zpDYkdToigO4LE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dlEw59FPeKuGdCOzyRAbNYqke/XB+Gpk5qUCI/CYZMgY9J81Z
-	REspxljXXlHXU+cmuygfcqNnkWYsk/KQB83bJXSr72m6e+xjxEfJULalfp5dx/pTDylHL3G7tLE
-	wWNCJTuhUQpBcsUYF+pbFsx4r34Ze0w4=
-X-Received: by 2002:a17:907:3c82:b0:c52:4c56:bb56 with SMTP id
- a640c23a62f3a-c5262242d39mr11843966b.29.1796342498326; Thu, 03 Dec 2026
- 16:01:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NYaQ4Mcm
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPS id AE4871800571;
+	Fri, 04 Dec 2026 00:02:17 +0000 (UTC)
+X-ICL-RepId: 01a23e5b-e00b-7372-8e57-d1982eed3c6e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796342550; x=1827878550; bh=ARL1lscOIKWTnsnNiu6yOcTxJ6Q/Iw6zYcJWPoYJmIM=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=NYaQ4McmRe7qytvhX6jyV7W7n+hFkbTkrIkMpYDYPr/Iax6VL3cAu3mufL0Ib4Mp51C5fqFoEGNPu2K8bXoXp2q7hb0g7+kDV7KGeDTAbjsmz+EK5OAXg8ywASHCwckA6BtpIxuPwDsLLGl/BY5Rn4VnPNGX1okR8dtjjrcrMAV+JlrsZdxoczdcdPZ8FOs6FBEsAhZQLkSp0iPLDhxfdQu3G/yTFSdnTEjEUt+raZqnYUwxMtGP6sS9AcY7L04qp1KE6l8RZxqm9jniCgoc7vP8RR3v45mlBDTZsVeh503RRqyOuABXaq3ALhYQOo1wgrA1IDafBI0mqg1XogsDbQ==
+Received: from 252-PC-L.device.rit.edu (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPSA id B848C18005C0;
+	Fri, 04 Dec 2026 00:02:15 +0000 (UTC)
+From: Finn Zeruhn <fzeruhn@icloud.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Finn Zeruhn <fzeruhn@icloud.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: quirks: add ALWAYS_POLL quirk for Pimax P3C headsets
+Date: Thu,  3 Dec 2026 19:01:51 -0500
+Message-ID: <20261204000151.13000-1-fzeruhn@icloud.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,59 +63,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261013231728.883001-1-yosry@kernel.org>
-In-Reply-To: <20261013231728.883001-1-yosry@kernel.org>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 16:01:27 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOnLJdXtCmMaft40W-RrO9ZrOQmpQEPVUoAjbEDhxAwvg@mail.gmail.com>
-X-Gm-Features: Aa3M54pQFycAsJppJe4M7YlfGtxVbpCim59GAaZSUZQsGOm1HWVs9rqPommFZvo
-Message-ID: <CAO9r8zOnLJdXtCmMaft40W-RrO9ZrOQmpQEPVUoAjbEDhxAwvg@mail.gmail.com>
-Subject: Re: [PATCH 0/4] KVM: x86/mmu: Don't sync cached roots created for a
- different MMU context
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 2M0R0OcU9Bocd_WQZD1f3icfmXoA_kuG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX9o7jBYhE8wQz
+ 4CAHRGMc1o6zbIjC4t/L5YYojZR2TNHYQ5sGPKPVqukL4FmQ1nY5DreObQ1/Q6j2GinklAa8Mpy
+ rjfbiDmF8wc26RDf+xYD/7kRa4A4K88=
+X-Proofpoint-GUID: 2M0R0OcU9Bocd_WQZD1f3icfmXoA_kuG
+X-Authority-Info-Out: v=2.4 cv=FqWQbGrq c=1 sm=1 tr=0 ts=6b12030c
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=UWokjQvqbcQA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
+ a=beLEQGMwZPMEN1sKVEDc:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
+ a=rNSSJbFUstGvOrKbeuwA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA5NSBTYWx0ZWRfX5WyrynsOL2SX
+ 7ZNLlmYA9bfuRJ7ji2t3P5VpSsO/czubUo6+EZ2mU7Mlhkn8iLRVvLKSKboVYSxAg2z79yDSUpk
+ mvUm8kWt2pBCDpTVYm4paJpfKjFMM3mfBZ5y3n0t7nVaPrbS44zg1RCylZTooLyci9fKYvptmH/
+ ZHQKZYpui9F2CEnjAFebV0Pw2dTxr3/I112QdnuW8svibHSjFjmS7tSPoA5wsH1viq3AePFHGOw
+ lHR5yONg6o9pu0wjhrv1VghyoJIPdTLx5zTfMKVHBbm8pNJcYFFE3waXTLFglXEmfrs1XyfoCmL
+ ANRUvPBPdHCXiI/NUgx2/klpnNO/qOOd2Ly3LRw9VXRbG0S8/ZKEoet3TZI/AE=
+X-JNJ: AAAAAAABWUWYJ9YbLTfx/PWYZg+gnQ+zbN0Sv0QKjjbNOU71ZiseMb5GjCuu/gM8a544MN
+ Gf8xv3GHOlzBrfE/rrqmX6KEl/GC/QTYtQC4kwydEEk9jUj5oAIJYq0VG8a24F+EeeQI9N
+ aBnoDptaIO9rX7ayjvqDTeh+FMUxGzNhkfFXzPyTJMBqza5s77omZteXNw0jCvGOnVpAjR
+ CoSsHxtAbBGNYl87J8YmqiKFYGl4Eety/kEqO46T7f38PXnYyZHcLagsjGRxmqNGLDx5pf
+ pbP+0BYiZqosBfwSzcD0YYyvTxjto+nMhLWrrli2z4WmCgCuLNKQv0GRaRRoMO7jXqjAOo
+ LshoIj6Ww8S3nhwYNe+kA6Udkhyf7EIcbnG+6Z2K160DppGAK4C7bwVA1J30d9E+G3Ec5O
+ 2wc0RWo9JbDmVEyrzFnyBh1fa7jwMnhlx2om5UjS3G5XN+PJA5DbP422nyzbrcur5srszm
+ ZBAihZt7HBfnrfimDktLN6d1/Si45sMXxjdM74JXZb2qJ0c4hPgi2IarYzQyjtf0Gwi64q
+ 0bJ++lylucT1ooVDaBrsDycl5KsfqvJTxSKC1KOlCa3SSpbMe7LA1IXBvpXyXe0taMi1qT
+ OtA+Vl3JW3ZMwxMQ/D+nfx5j99A1QTbhSqW5KAY7LIvP7fMaT+7t56/yIWbSkSQi8cXEv0
+ ZFfOzLhIucpQiHiC3xTz5kOJi3w0SuAjDigs7PiOfJ7y7muVdVjqRN3Vkvy3behReUClzL
+ PkrX6wKQJJknxRgOFec4mhlCsTbARYp7m2nCWI4nXd1SW676lBLa8HDifUqAbh6GJSHGuy
+ oT1Zt51aruyMqrNXZEjUHAn4QBuNi1RK/gpDhgWKTU3ZtgJyfFwR5V1F8Wamwf5S96uaZy
+ 78M4FOwBr4XdYJDKDbHo2n+DH4xcrp44vc5QxJ3SB/U48u2ipPlIllqJBI90b6HOI9HGwV
+ ETbVoaCq4EwXWI6dauq5f7zrWuuB4ZTZecKUY5vCBMTy9i94I8JvTMSISKq1UvMFuUMCgb
+ qNktmy/7NUA1ImDk5MpnUFoMtSaTHDyKfknpdW/4Ww2IPHHiuiDN8EcseeACWees1SnD1G
+ ikf2UCcFfOumX2WwwWkMzo4zx3YdxR7SGKdnKRo+e8zXuu+n59T4G1G8Arm2voV/SlfHeq
+ qLpfJRiDA1aOLr2fyuSnmQNZTlwu1wKPOML9neNfTkksZPh57CCOzE9r/JtYD0IY7P4TP7
+ iQDuODStoE5g
+X-Apple-Category-Label: MTE1NzgzMjUxMzU6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-On Tue, Oct 13, 2026 at 4:17=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> When invalidating an address, KVM walks and syncs cached roots using the
-> current MMU context, but cached roots may have been created for a
-> different context after a nested transition.  With TDP disabled, this
-> lets a guest trigger a BUG_ON() and crash the host (see patch 3 for
-> details).
->
-> Patch 1 downgrades the BUG_ON() to a WARN_ON_ONCE(), patch 2 is prep
-> work, patch 3 is the fix, and patch 4 drops a TODO that isn't worth
-> pursuing.
->
-> Sashiko flagged the issue while reviewing the INVLPGA emulation patch in
-> my nested SVM TLB series [1].  The host crash is easy to reproduce with a=
-n
-> AI-generated repro (with TDP disabled), and no longer triggers with this
-> series.
->
-> [1] https://lore.kernel.org/kvm/sashiko-outbox-163479@kernel.org/
->
-> Yosry Ahmed (4):
->   KVM: x86/mmu: WARN, don't BUG, when walking a cached root with a PAE
->     MMU
->   KVM: x86/mmu: Drop for_each_shadow_entry_using_root()
->   KVM: x86/mmu: Don't sync cached roots created for a different MMU
->     context
->   KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVVPID
+The main board of the Pimax Dream Air (34a4:0044) streams an IMU report
+on HID interface 2 at about 496 Hz from power-on. usbhid only polls the
+interrupt IN endpoint while the device is open, so otherwise nothing
+reads it. The firmware's queue fills up, its USB stack soft-detaches,
+and the device re-enumerates every 5.1 s for as long as it is plugged in
+and unused, including after a VR runtime that had it open exits. On the
+desktop this shows up as constant stuttering. dmesg shows the
+disconnects without any error, and the board itself does not reset. The
+Dream Air SE (0042), Crystal Light (0018) and Crystal Super (0040) are
+the same platform and get the same quirk.
 
-Do I need to send a new version for this?
+Set HID_QUIRK_ALWAYS_POLL so that usbhid polls from usbhid_start(). The
+reports are dropped in the kernel while nothing has the device open. On
+a Dream Air with usbhid.quirks=0x34a4:0x0044:0x400 and nothing opening
+the device, there was no disconnect in 10.5 minutes, against 40 in the
+first 4 minutes without it, and the board stayed on the bus across
+multiple starts and stops of a VR runtime. With the quirk built into the
+kernel, the board also stayed on the bus after a replug. The cost is
+about 494 interrupts/s while the headset is plugged in.
 
->
->  arch/x86/kvm/mmu/mmu.c    | 76 ++++++++++++++++++++++++++++-----------
->  arch/x86/kvm/vmx/nested.c |  2 --
->  2 files changed, 55 insertions(+), 23 deletions(-)
->
->
-> base-commit: 6bd2905303c58679e303941b7d8ae8c074cd95ce
-> --
-> 2.56.0.385.gd3acb90ef8-goog
->
+This patch and idea were proposed by ultradev in the Linux VR
+Adventures Discord.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Finn Zeruhn <fzeruhn@icloud.com>
+---
+
+Notes:
+    usbhid.quirks=0x34a4:0x0044:0x400 works around it on current kernels.
+
+ drivers/hid/hid-ids.h    | 6 ++++++
+ drivers/hid/hid-quirks.c | 4 ++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index f841667078..60148de2e9 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -1242,6 +1242,12 @@
+ #define USB_VENDOR_ID_PI_ENGINEERING	0x05f3
+ #define USB_DEVICE_ID_PI_ENGINEERING_VEC_USB_FOOTPEDAL	0xff
+ 
++#define USB_VENDOR_ID_PIMAX			0x34a4
++#define USB_DEVICE_ID_PIMAX_CRYSTAL_LIGHT	0x0018
++#define USB_DEVICE_ID_PIMAX_CRYSTAL_SUPER	0x0040
++#define USB_DEVICE_ID_PIMAX_DREAM_AIR_SE	0x0042
++#define USB_DEVICE_ID_PIMAX_DREAM_AIR		0x0044
++
+ #define USB_VENDOR_ID_PIXART				0x093a
+ #define USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2	0x0137
+ #define USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE		0x2510
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index b4de1a6de2..9edb92ab1d 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -172,6 +172,10 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PENMOUNT, USB_DEVICE_ID_PENMOUNT_1610), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PENMOUNT, USB_DEVICE_ID_PENMOUNT_1640), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PI_ENGINEERING, USB_DEVICE_ID_PI_ENGINEERING_VEC_USB_FOOTPEDAL), HID_QUIRK_HIDINPUT_FORCE },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_CRYSTAL_LIGHT), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_CRYSTAL_SUPER), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_DREAM_AIR_SE), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_PIMAX, USB_DEVICE_ID_PIMAX_DREAM_AIR), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN1), HID_QUIRK_NO_INIT_REPORTS },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN2), HID_QUIRK_NO_INIT_REPORTS },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN), HID_QUIRK_NO_INIT_REPORTS },
+
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+-- 
+2.43.0
+
