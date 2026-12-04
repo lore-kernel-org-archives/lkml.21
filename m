@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796384972;
-	b=YjJqjOlz6FxFuMs93mfFCZHoRupW5X7HDTw631hz4eiR7mNxGBmRGSiPqtIX61ekuu6r
-	 emaOAFPyFrh6N+lqp3lU808ArJa6kNu4mlnFuq/zQ19rE85Sm3AHxW8YWJ5bVQ0Bpo+pT
-	 PJhA5ztyIVWGX5SVoQt1QHjhxIUq/scOyWlGCaPUrTZw1Vg1taJ05uhRP60xP2/AGtoU3
-	 ORJR7lXNxrblCyMTt2318pMmxTlNoj/VDlopIE/ioJRac22h14hPwj/DSl1ugGr5HU23N
-	 Il/kFrXCKbKAzEhZZxbWoRlMrt24oxjtttphFFQEXR/39r1/3OXTGpW+cpN4F8Lu76A==
+	t=1796384971;
+	b=ZxT+CDenHzskl284dK7Klz+IVOUEDsalqjkcsBz/1dR2cNZ1Q6PcrfCyEKXUa+ayi75O
+	 zxvdU/k9kE3SLRrhkypFxSCOZWSLDkpF+HxMeLvHlWfMsfw60SCZtb/ygZ9yI4914lBDZ
+	 LdGigV0rZgAIbxnz8wOgiVNDyk8BOJNWr79mAseVf9HBHckAS4DMPhOvWUutMK+PgoKZn
+	 WABbbf3deo723PiUQoaUmU6ISA1sOUk6ys4L8Vhc6jTJ57j+l0pjRB03gbkALqjW0LoBU
+	 7EAvtjjhnL9ctLpuCuPVx8RemPxTmLDK1Iboy5QfjQFQOOBoAz6jIsKGzSdiNIZ47GA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384972;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	b=E2hYiHGEvztaQwdbZWXSKnBiiwoyfrhKLgcORjQAOd/M9E2/ZdN34mtruf72W4m56j0b
-	 jF+yLGISPLEmFVWwRMBqvR1cOEesNO2qbZ91cfN+ryJCu1w0s2bWrf60Wu1eAuHSCLmv2
-	 cbY8AzLuZyxLEGgo7dX2K5oY1yQwllpFAfyihTfrsP/gx5o3C3zbcol8CRcbglODoX9SU
-	 Tjm8m6EUQEjCfx+C8ci9LMltO4EfHE1UhCiRMgIRgWCttK2f+5iuYBSsKTbodgEa7ny7S
-	 yQkTZ0lFcGXgXXMDCYp4eX9G//R3TxV0F2yAFUBlK+Wd79ZLHH0wd8Ls9c/IL7MNo1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384971;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lEiPyz7/nzPDc72FoHe+qzMMwISbw8P+Qxk7bdQGMGo=;
+	b=jzBIE6c3MMU+3DhXUueAlALZi28isqSFAWA0oRrz6O16nWvvTeMj6LdClMf9+361nJOl
+	 ravNy9O0zsu3tZWHvV7EBz+IvJ7zCoVHLaHwz015DpeJVEcLCjNKN6wG+KCp6rKao22cv
+	 U8PU2gp7iTT73v8HGVSxmW79vA0hyOoXqzpk2461HH6JfykiKiRUJokJBTmVvWWfRmCua
+	 95sDRCIKM7JK6P9W5cfjfl/NB8ndVK2hBUWaE/ReQxuQdgDMHt1Q1Nqf/F0E2nNpe/cNf
+	 GHmWPSoWeuon3G0D2ENn0X9wwacWTH3X5lT3gccDWnVJQpuICwFrb1miNkn/8j37W2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsECmizs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ud++Kq4A;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88ADE606A339;
-	Fri,  4 Dec 2026 11:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6635606A330;
+	Fri,  4 Dec 2026 11:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsECmizs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ud++Kq4A
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796384972;
-	b=3PKmc82yj5RWG3dlzB9wsxe7kcEnTVjAluX4PRvADcOwFwVYuBHY6c0boGpmG4AS5StI
-	 +KOl9hOXGn5VSpVdiAa4gURwqmVyBsPiyQiZFzkz3DQvaTIhInGFHSbhSKyjnCQ0RBuGX
-	 T6ZQ8XpVMNlrt961vrFizqNTOWnTd9LufcBihJjgpvDUcKeb2Hfp3h+D1OHrnjT8MRWgq
-	 5kN4UcFYmTrqHo6GmRWkYVZnaVIViLLVFAkPveupTb4GmJJ2txXF3LD5C3rKVlFzgX5iH
-	 hgj/M+Y4i/CzbygJVe3lmrd/OkJKcnidXqvvtIxz5I6243MXiH4CS6TiTvcR0Q/tEwA==
+	t=1796384971;
+	b=dTnRB/vjrQWhNjpd1VjG38vfVmarOQm/S3D9cCqQF8Yu2Pmvy1c9hc/tmU4/wD36tlfQ
+	 LXDaLlmCF+WxomBeicdAZq/SyDgG7B8+78T71MVds+plD2Me9Xy19Z+Bqi7Fqr5yTYY3r
+	 dyaFMsGBw0LQlkYptDf1xn4Z/sKT6U0rDVMZG8yKk7MdrsBoAJcswFroQ7NxFq/QJ1qEV
+	 KuAvz93emBa9jedo47K2PJJ5WejuJk9Yf4GdkTPWiEMH9rckIfRoeZkQvyrZcNWrpHa/z
+	 fXWoku25Yb/geQmup6nzXzBC4sCB0ZT8tv5a574Dpqf9f5qxPFWOQXLxiiNm9cD120w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796384972;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	b=iq4LcOQ5tCr6pdKToFJ9ZDZe755/QLxIEmyyu6/hcpB0s353Us75nzh/JQbpiniJGO//
-	 W7daAvRyuSCvSFjxztOXW+5IjYZxFcZ/3TorGQPQrTyLJZO/SdrD+1WOPovZYQgCgeGIj
-	 xZ3HauYYkxPOjBQYonLE6iSTIpWohREcCQucYbXnnrRHyyGmn9lpqQX98CAK7o8HsDssi
-	 sZuF0ZMQAuuen/FMEs43UaxsxRD2LqKvc1sMriT+JlS3gJ2dyRjKMiCH/lq5NBz1frSjr
-	 19PmamkAmeM3kOXBPrIssGyOTNI6StNoVqJE8trr6H31jpxYeYVrnvJILLGFGzsFtbw==
+	c=relaxed/relaxed; t=1796384971;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lEiPyz7/nzPDc72FoHe+qzMMwISbw8P+Qxk7bdQGMGo=;
+	b=UeKe0hhAAIBZVQM/XFcZuzi+BmhxG6+0RGQ/fSWEL+/c0WzjKyg/SquKsApXe3y1Ocph
+	 /PlBPRrz8gLanZj605H10pfkgyRSBITucQmaxiYxATnuiEhnA48jJYF7jXV29/6mAA0uZ
+	 HeP5zCqvtETJ1EdGSp9vzKHULSIDjzsEKfA7K/kD/L/DB+uQNS03AP7Ni5gwE7P85DLNO
+	 ur/a3Nhs07pBNoHl6sdpT5FaKtRZRBkz3YCQis1VXLZV1/wJFrP8NeYiajDUNHh9mixpZ
+	 +aYkGpj175Q37LrJfu+aBvCYnR8GUeaU3UV+sSPOrlw38eEGNw8//bcdmrqRBdh9k3Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8AD391F00A0C;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8976F1F00A0B;
 	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796384972;
-	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SsECmizsIa/9Xhbq2DdrJ63Nc/r/VYFUijrf34OTTB0XoRmevRxOg7beNytVT7nDR
-	 kNXlDc2JrO3qfDi0WpjLJJKkKOzPoG8Wd+ngL0zCJgSeDVgghQ2/YNJ3QVb/nNMyup
-	 ryLrH2+IV9cbmibaf2PTf+9k0coi7s8yevC796d5uJnvINrGisAXNJXBI5utJmwi+3
-	 PplFefKtQ105tT+V+L6ubF/WxnQmAlewl9C+zQz1GMVPm1b34nBY2sAag210oo0tYI
-	 nm9viM8/nKMqo0XIQy+g2TNS8koqYotB+NwHMpXWh6P4ud348f3dAejp7JHyqp4sJ3
-	 9C0tq4M6u1/gQ==
+	s=k20260515; t=1796384971;
+	bh=lEiPyz7/nzPDc72FoHe+qzMMwISbw8P+Qxk7bdQGMGo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ud++Kq4Ab6scNMEp3JhZgRnzXPHy4xsxzhCG0eyucfyY9kj2F2znsHbX9xaw37Su0
+	 Ho9UNR/rrk5gshsm4tsZc35TYsAhja6tnY9cSz/PJmBq8hPGGRyFSI1BeO/W9JZi6M
+	 +RtgtCXmldMt4+Pva1tLOrWdtiUqtIPQSdWBfYa8OQoQ/bmvHbOu6n/HCkiIRBapDh
+	 h6jpasL+bRBBIII5zP/ArdpxkAOGsVCtRkEQXjxxoAmT8dXPNfYJP02nC4NrtL0E9+
+	 trsobiUUx/caVVXLDmS6dJZHfbodmeGGvRcEf0Hb9J10jdT8gkJmVPU8HQRt+JXe6D
+	 +P/5HBIYywJpA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 174DE4DA9F;
-	Fri,  4 Dec 2026 11:49:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DD1804DA9B;
+	Fri,  4 Dec 2026 11:49:10 +0000 (UTC)
 From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Date: Fri, 04 Dec 2026 12:49:09 +0100
-Subject: [PATCH v2 1/2] dt-bindings: arm: rockchip: Add Seeed Studio
- reComputer RK3576 Dev Kit
+Subject: [PATCH v2 0/2] arm64: dts: rockchip: Add Seeed Studio reComputer
+ RK3576 Dev Kit
+Date: Fri, 04 Dec 2026 12:49:08 +0100
+Message-Id: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,61 +85,90 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-rk3576-recomputer-devkit-v2-1-d44d449c100e@pardini.net>
-References: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
-In-Reply-To: <20261204-rk3576-recomputer-devkit-v2-0-d44d449c100e@pardini.net>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALSoEmsC/3WNyw6CMBBFf4V0bU1bpCgr/8OwgHYqI7GQaWk0h
+ H+Xx9rlSe49Z2YBCCGwKpsZQcKAg19BnTJmusY/gaNdmSmhtJQq59TnRak5gRne4xSBuIXUY+S
+ 60M4400pRSLbeRwKHn139qA8OU/sCEzfftugwxIG+ezvJbXdklJD/M0lywRtnr6692dJe7H1sy
+ KLHs4fI6mVZfsUXLWbUAAAA
+X-Change-ID: 20261123-rk3576-recomputer-devkit-656fcfcb1051
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1003;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2611;
  i=ricardo@pardini.net; h=from:subject:message-id;
- bh=cFgv5d2r8WC1J0/sB1273VvTgO3lOmzQAs1/bhhbRdw=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrEqi1WLUpLqy3pGc6m4ilP4EuxAX9J/lvLAgBL
- fmuY8/KH2CJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxKotQAKCRA7Xj/jnsft
- 6Rv3B/9E3GgJKjIK8WFHZHlozXHM2ub4QnIBhG8K7KyIp0sCS+XZTi8Nqges7PN6gSO0wcmuPpv
- 9EreAnMG4WOw3hMMPtIRgYoCEeIaaSwkzc8NdYQAPlU7Eco1lp4OFzbnsC4KwLN7YmnWf6Jzdsz
- Ob+Cn4x1bEEZ+nEMK1WMnISeiNnunQI31rhzgd7G20oZrCkQTm2zErdn+wXRwEaONu2zDu8KGPC
- jl4Szf7hE2aYILlWQeo0KqLa5MBWSwpqDkJBieCGjh6kxmaUevxGOtO8EZU0BD0DrpNdrwHgPoI
- yHdrinZIi8SJKGlM30Kpn9WL9VjxcKyabWMirRlkQorfweAl
+ bh=kq/ICAlmXSgOOyMAR8D2CWEExDtm1sSezAUmxv/Jup8=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrEqi1ND7fhMCu06iLC1rdOsW9A1Nxt2FdArn/4
+ vQ4YU2wkPGJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaxKotQAKCRA7Xj/jnsft
+ 6eS3B/9Bgh5W3SL/b07YojUuow8UrluXE7tLT6XGbYBzIxyCdInC4WLwgfu/4LiPhOFURcjU2ZV
+ QMEfh5jyOChN4lKf3Fpo5jCyg1Bxjcn5ichdlOYz0AnnxiJD+tLb7wb708+fkRzv8toDSTK+XhM
+ +RBi1Iop1FHCdrZ7q8e1VVTeQKUZa4InUj25X42foFrwT6WtV6ornIwHf6DE058PMlNMJXZHQc2
+ 6zUqR0itL7DyCznl0+uIg9+rVFDcuL3Z9pxyqToKsnxPNqUjzYQPpv11F8Xy6znYdSuSgEVTuri
+ 8r+TZmJU1njJLPU8ixUP6HN/W0LtNgh4W7MKWMR7a7wA4ag/
 X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
  fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
 X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
  auth_id=588
 X-Original-From: Ricardo Pardini <ricardo@pardini.net>
 Reply-To: ricardo@pardini.net
-Content-Transfer-Encoding: 7bit
 
-From: Ricardo Pardini <ricardo@pardini.net>
+The Seeed Studio reComputer RK3576 Dev Kit is a single board computer
+built around the Rockchip RK3576.
 
-Add the board compatible for the Seeed Studio reComputer RK3576 Dev Kit,
-a development kit based on the Rockchip RK3576 SoC.
+The DT follows Seeed's public schematic [1].
+
+The USB-C CC controller is an Awinic AW35615, a FUSB302-compatible part,
+described as fcs,fusb302 (as in the vendor DT). The port is source only.
+The USB-C port uses the same graph as the RK3576 EVB1: usbdp_phy with
+mode-switch/orientation-switch, DP0 on VP1. DP alt mode was tested with
+an Apple USB-C to HDMI adapter in both orientations, including hot
+flips, with USB 3.0 on the adapter at the same time, and together with
+HDMI. That needs Sebastian's pending dwc3 glue [2], usbdp part3 [3] and
+dw-dp [4] series.
+
+scripts/dtc/dt-check-style --mode=strict reports only the usual Rockchip
+exceptions.
+
+Tested on the board: boot from NVMe through U-Boot in SPI NOR, both
+Gigabit Ethernet ports, HDMI with audio, USB 3.0 and USB 2.0 Type-A,
+USB 3.0 on the Type-C port in both orientations, DP alt mode as above,
+microSD, headphone audio with jack detection, RTC, EEPROM, keys, LEDs,
+GPU (Panfrost) and the 40-pin header I2C.
+
+The series is based on linux-next (next-20261130) for pd_gpu.
+
+Cleanups, ordering and naming were done with Claude's help, based on
+review feedback on recent series.
+
+[1] https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3576/RECOMPUTER%20RK3576_V1.0_SCH_2026.pdf
+[2] https://lore.kernel.org/all/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
+[3] https://lore.kernel.org/all/20261119-b4-rockchip-usbdp-cleanup-part3-v18-0-fb325e336494@collabora.com/
+[4] https://lore.kernel.org/all/20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com/
 
 Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
 ---
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+Changes in v2:
+- sdmmc: add cd-gpios for card detect, so hot-plug works while the
+  controller is runtime suspended (Shawn Lin)
+- Link to v1: https://patch.msgid.link/20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index 887b0ca640af..124819b94263 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -1332,6 +1332,11 @@ properties:
-           - const: sakurapi,rk3308-sakurapi-rk3308b
-           - const: rockchip,rk3308
- 
-+      - description: Seeed Studio reComputer RK3576 Dev Kit
-+        items:
-+          - const: seeed,recomputer-rk3576-devkit
-+          - const: rockchip,rk3576
-+
-       - description: Sinovoip RK3308 Banana Pi P2 Pro
-         items:
-           - const: sinovoip,rk3308-bpi-p2pro
+---
+Ricardo Pardini (2):
+      dt-bindings: arm: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
+      arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
 
--- 
-2.47.3
+ .../devicetree/bindings/arm/rockchip.yaml          |    5 +
+ arch/arm64/boot/dts/rockchip/Makefile              |    1 +
+ .../boot/dts/rockchip/rk3576-recomputer-devkit.dts | 1181 ++++++++++++++++++++
+ 3 files changed, 1187 insertions(+)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261123-rk3576-recomputer-devkit-656fcfcb1051
+
+Best regards,
+--  
+Ricardo Pardini <ricardo@pardini.net>
 
 
