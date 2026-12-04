@@ -1,88 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383522;
-	b=SUsDV22dJeAR+jLNlj0V3kub+hqI5b310N90WOk4eTNKfxO+xGTVxJ5koC7fKS42b+U8
-	 inPpdKJUXeRv7IyJbRoXbXsaUEz9kzb5Tgw3B1ecXlOAPvmx1ZNqyW+48KKVWwLJbzRmk
-	 S95lpDoq/S7iKtd0zaEV5gUTnB1gHLqXx1YNDWv5ycUH14MxGnZvrdcKsHDj4rZoZ/rVB
-	 C7JNq9m/QhAv/sFw0XPNFPADR0CSxIm4uBNdkCseV4VyhAUNIKNKiP7gDdMaQpz8j7QTa
-	 a8mcmzjyYstWpoMcy0GjUty2f4brXgjhlr4j7AW2bOkUgFNxcqhwvhZVft/+jNtXDxA==
+	t=1796383583;
+	b=ottpkxE3AY7HVJrwA03N10fVGFFNX4Nf+siYf+2LqT62BNgqclgHlJwiJnxMBjfpCTCR
+	 /6jDNygnhAgEGRY9EfsyKzIoAJxq/1B/5QtJnkCCPEoEvPwtRBCS8IbJZylpvfHLjvD02
+	 kIRG2JwKUWYMqrKA5M/vSZQbCijYC4GLPLcMTs5B4JviV/eGrmD0oUUjF6y4l6tpaE/16
+	 zfVYV2JL6H3Z0Co62VvKm3y1MiD1x//24bIr7Qcc0tNth0Zj1O+8RhVxxd+s5cUUaak5q
+	 EkexP8R1Da8F76mjlpO/1Zc+qJCnZOo1FzV3rT6uUq4uMVvZpLUnWkQJg9FNHOuXjVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
-	b=daAn6pUCOliT9leTWERHfctJ8ms2iifhuZE5L6VfVj6tWBEsOl86tv3YNl+ut5jMUU1w
-	 CAwq46RrFF+6FSMq97nSe5pGr+/oadrT9rLSyRph7qbZ1RJ7EwFv/+Bzu1RgSfMRFzVgP
-	 oByxYycus7pyaHVDzfmDlc9JHS+uKu2dmi9PGonQLdkjAlPfDxuJ3na+wfPl4AaHf68Fu
-	 YI76tnYxZ1FAadG9P+dbEaEUXTD1POy2I77mvSZTptI3gdPzumgXtHs2iXyUougjm0epD
-	 Aa7s3pHlylWZUVS7c4XjAHgr1bYNvsNgsAhM9KbJBomNG/uPcrJ1xHcmy/9DaEXUmgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383583;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Content-Language:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-PPP-Message-ID:X-Rspamd-Server:X-Rspamd-Queue-Id:X-NC-CID;
+	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
+	b=GXV37qFT/oMyWxbrprgSDjT5l4mx6DZIRwY4dyuKxnzjUPkjo4Aelam3Br4zOKpylXiQ
+	 QbTApU5b/YF5WG7h77tcK4dLkuXwzXFxGQ0AV+a6BtBABs18R7zXTMI7wq50H6GCgPqKM
+	 ubIgul00RxYnPnt6TzjxkkQ0YzXb4mhQT2SSI/ME/T1MHnlgA9T20wjm33W9ih3FK41pG
+	 e1Yw1KWGD9nk7XXQN3MhORNOo5wCBz09nBdEPQ34+Lues4HwMMJqVfhavlI8Koi8cgpEt
+	 ElQCQsSmys6j+3xFYxub9ucfpUdO2+XRd99e3Y5IyEqu8AeZebVRdzZZE4V/Wmgw0Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FA9606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28FA9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9184606A32F;
+	Fri,  4 Dec 2026 11:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9184606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491971ac844so746574f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:25:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383521; x=1796988321; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
-        b=ddk3fZD2g1hUyK8ARb7V0HOlC/4lUCFaimpMS5l8FnHbwAB6MmoMoLKkUn7I5I3PCL
-         0lfXbbkdf1fdKm1LTNzJ21OG/oI2R7miO1NNXspO+5DSBjM8uZIF5xhlvcWgSa1nC9dA
-         CWED30KtxwTNioWhHs6Z4v1WG/zFmyDt239MknOvm/oAOpYuI7UWDlQVm+C6Q5/raaUn
-         Aq7e0JP6yhfsiHiTdCzici4rtuZpVKrvgdlByZXXudB5FpNib3V3Ya3M9yPOYnexQbZ0
-         Ly/iZa8re52O69B6Btsh7IIE/vhsaPXnAVzpMC74zDDY7/W0M/aHUQ6rNokkV8lNt7a8
-         qmmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383521; x=1796988321;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
-        b=l01D82oqCjybuVDdhsUFxcbl3TyOa/nb0nsT+8mfBULsG1uNCpJrxVIOCY43t1sAIx
-         FmKYYXXlMZlkDzum0KOmFn0dfrZKYFpQ/P9BCJEt9c856KkGbGFuOeIQbDNc6hMqHAge
-         zn96XcigxWWHC93hvAH4gRym9jlQFH8tZ4OV34rXHNPsN7+6zBwVzbf2oNjyiYrblpEu
-         4dpM3EpEPMLuSkzwCzI0lf5PNjlL1WFvknnppf2KwDVdxroIoIVoWfh9x1PRwfoi49B3
-         Ue4dn4Rx9acW9ySKk+qiUuPmLts+c7b2HoQQN6snQFQT0Jpe0lOX807Wwe0E0Mvsd+ra
-         HiZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFrXSr00PMwrzNVdNAUc50ug126ml9YbQsFlutzczsR4nzorpgygpe6FQLBO50TAF66A1IPrx+B2FGANZk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8U0toLLjc//Sgv/51MTsU1paMBwEhgnNAy0anyMDwmGzOUZbnX
-	hQZZm+DnZeza+9B27QVLQinBGYf5O65HzBa9b5Z0WXD8w3wqeiL9eeB4
-X-Gm-Gg: AZFdTZcPJgQS/O6rW7gdQw3s7t9Ij1D3YjhJgZCAtK/32D93thukieJPoVE9aGFaR8G
-	mO7r/qA75FPDh7t19NthiXUzw37tCluhKevH9q8AEEnhV2ArYCALzyP2kgyqZsKH4ciHvawh9Fs
-	uB+m7fUHa/6r4wdJ/XsQHSGJZY6b2v41mJvba/1hDI2uV3r8t1gmo5GspTP8N0BqdYn9FbJdNAv
-	z8Hfw+MpzybZFvRVTaClwN05kunCIkAFnjsmGz/ZAQjMcjjSucLSr1fZX5AkLHrVCyRAWgioY43
-	Jn2kq11ktJx+Z5DGSb+oMaZl1n9i9yNKExKvt/TJsXXeqMvLX1M+ZhUmqzJG2IV9mUJ/V9vm3J/
-	yc3NATn0L8sKND/XJgdy6Dsfp2GPulki+gy6mPxtANMmQ3aaB+fscUi/EuI3wc3nNy+FvUbzQgR
-	ZtscQkIygyM+ciOl7deXCCDFaIemYYw7L4Njxl0LTbLmKy2Y525ki1lDpMZYUAymRtKLf68cd8p
-	BaL8Lt5lC3eETOWR3Y0tjFlBioFsASUP/UUI2niwidokV3+0ejXqo5EAOXtaXebOZd+L4nwwdtT
-	Sy3vRpWezZ1AafRU3Mu1KTA7zFMMF2xbY9AzycsxrxrQ8Uj2l0nCjls=
-X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr32560875e9.27.1796383520553;
-        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm4738037f8f.28.2026.12.04.03.25.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
-Message-ID: <e47a9751-8950-4c0d-9eff-6de24d1a0b1e@gmail.com>
-Date: Fri, 4 Dec 2026 12:25:16 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=AlxAun3Q
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k3BbSz47WT;
+	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796383510;
+	bh=vP8MZAQfuYsh7SJq5Eo4m9OoyoeZLD7X7KbM0Go6wt0=;
+	h=Date:From:Subject:To:Cc:From;
+	b=AlxAun3Qdir++3BumHcA/dve4XuEcHu8DcIgXpJf/NNmBzqIwv4HoBaZwbviM/6Z8
+	 dr/A0+mAwZYKF1cm8Fv/Age3noKbK82wuDmuR5DgCImBssZR1yytRk8QGU62x6R6nj
+	 zeRVJJ0FiL+Df32lw235bREWUrGnLVakk3nsC6pdTttTFp/DImUnlQeKw3tFFT3iuM
+	 lu2F1CPEaWyGRG7yRnNQ7dGlAehJAfJANPdzFgIF+Rqh4xfX3oZ70hFmvt6yla840l
+	 8erkt6lW/ax13XL0dpA2OCBFyvlFizjpobvSoKsrlTzBqUiFMDOsWKth4L2LHXr5gc
+	 4vUOj2qs0hvgw==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jgq0k2JLlz44Bp;
+	Fri,  4 Dec 2026 12:25:10 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgq0j2dGYz8sZd;
+	Fri,  4 Dec 2026 12:25:09 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2C35D5FBAF;
+	Fri,  4 Dec 2026 12:24:29 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <43983966-5807-4267-a81d-02e9fea2d7fc@leemhuis.info>
+Date: Fri, 4 Dec 2026 12:24:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,94 +74,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 23/35] mm/hugetlb: check EOF for UFFDIO_COPY and
- UFFDIO_POISON
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+Subject: [regression] WOF compressed files broken in ntfs3 since 7.0-rc1;
+ fixes exists, but are ignored
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ Linus Torvalds <torvalds@linux-foundation.org>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Marcin Mennemann <marcin@mennemann.net>,
+ Linux-fsdevel <linux-fsdevel@vger.kernel.org>,
+ Linux kernel regressions list <regressions@lists.linux.dev>,
+ Christian Brauner <brauner@kernel.org>, Senjin <senjin@hatchling.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179638346964.1296748.9907760202132058737@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 2C35D5FBAF
+X-NC-CID: 887GUvVTrKLOSeqttzcns/YSmgFwGNd5xYwE0Z9tvqFeYKEKC3E=
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> When UFFDIO_COPY places a new folio into a MAP_SHARED hugetlb mapping,
-> hugetlb_mfill_atomic_pte() checks EOF under
-> filemap_invalidate_lock_shared() and holds it until the folio is mapped,
-> such that a concurrent truncation either unmaps the new folio, or we see
-> the new i_size. For other file-backed mappings, mfill_file_over_size()
-> checks EOF for all userfaultfd operations.
-> 
-> However, we don't check EOF for UFFDIO_COPY into MAP_PRIVATE mappings,
-> where the new folio does not go into the page cache, and we don't check
-> it for UFFDIO_POISON at all.
-> 
-> Consequently, both can install an anonymous folio or a poison marker
-> beyond EOF, even without racing with truncation. Accessing that range
-> then maps the stale folio or reports memory poison instead of raising
-> SIGBUS, and once the file is extended again, the stale folio or poison
-> marker remains instead of a fresh folio getting faulted in.
-> 
-> Reproduced by truncating a file and using UFFDIO_COPY in a private
-> mapping or UFFDIO_POISON on the truncated range: both succeed, and after
-> extending the file again, accessing the page returns the copied data or
-> raises SIGBUS. Further, artificially delaying hugetlb_mfill_atomic_pte()
-> before allocating the folio, while another thread truncates the file,
-> leaves the page beyond EOF mapped.
-> 
-> Let's fix it by checking EOF under the invalidate lock for all
-> UFFDIO_COPY and UFFDIO_POISON, and holding it until we installed the PTE.
-> UFFDIO_CONTINUE maps an existing page cache folio under the fault
-> mutex, which serializes against its removal on truncation.
-> 
-> This has low urgency, as it requires UFFDIO_COPY into a private mapping
-> or UFFDIO_POISON beyond EOF. No need to CC stable.
-> 
-> Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
-> Fixes: 8a13897fb0da ("mm: userfaultfd: support UFFDIO_POISON for hugetlbfs")
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Hi Linus!
 
-LGTM:
+SEEK_DATA/SEEK_HOLE is apparently broken in ntfs3 for WOF compressed and
+dedup files since c6132696772839 ("fs/ntfs3: implement llseek
+SEEK_DATA/SEEK_HOLE by scanning data runs") [v7.0-rc1]. Marcin Mennemann
+and Senjin (both CCed) both reported this in October and provided fixes:
+https://lore.kernel.org/all/20261005223318.19303-1-marcin@mennemann.net/
+https://lore.kernel.org/ntfs3/6adc95fc26efdd1658b01fc5@mailersend.net/
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Neither afaics got a reply from the maintainer Konstantin Komarov -- who
+should have seen it, as Konstantin added a bunch of changes to next
+during November. A prodding from Marcin didn't help either:
+https://lore.kernel.org/ntfs3/20261122144302.32486-1-marcin@mennemann.net/
 
--- 
-cheers,
-jose a. p-a
+It's been broken a few months now, so it's not totally urgent; but OTOH
+it's not an ancient regression, and users tend to be somewhat upset when
+a file they expect to find data in is shown as empty. So I thought I'd
+at least tell you about this, maybe some prodding from your side might
+help -- or maybe you (or Christian, who's CCed) might know somebody who
+can evaluate if those changes are safe to merge.
+
+Ciao, Thorsten
