@@ -1,86 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427831;
-	b=Bw6M1IZAuzcTLbMXqiJXzmHCcCrSalycqhSExdtdelIsRrIUSoqX35uJYYSayufFjqPK
-	 Jwi3cjTFU6VBD/Lmd3HfCi8hD2RNju3A6OqMXYIkS0GAKwBRvOIfM+uaaL2BIqUw+nrSr
-	 nStV97O5D80zyeB/J+k2ykNU6Q29cdgolcosrUqv3dbmWVDuEfkVniKEGNADlN9dslGL7
-	 YIba8xzRIHkzYqiTzIUoFItQeNlqbIQGvJFiZNNbZA7tdYo2O4nBWJqvpTxrTFFIndPOC
-	 BB+jBgZ17emMxGcU1V1WIhSiYTVcXcYuAdn0sTvSj4VDjxFabEaEhC+nL2GYRsL0zXg==
+	t=1796427941;
+	b=EJbnJOwO/Ntm/AtV6+L3nKCZkoJaneK0+PH7Y3k53fqISe7FMc+H1gdAvKoCg5sYfYIo
+	 nnTC4xpm5MlT9IPmao3TIbK8mbGjEJyHfL78JPf6QgobYClqthlaZrQdLhI+8nJYEcpFd
+	 dYt48t2twjvmGtbnyBKzwBr6sXITX///nqH8lcpLhS2YXcdrGrsb5Iw1dPuGJhzcMCabZ
+	 RQwgZy45APhtV82B7RGjIq4pt78VH2wguWwdSxuZ82U8WajCUVyCuK71HnBl4XUifBlAL
+	 6qG2lGxo7Y+bG9z2/XI3VLuZBIgPwx4u0JUI/O5GMSXAucor1qfHxeHgKb/10jjWVmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427831;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yPzgusQjVzta0dRqhbbcS1XjdXnerpIlSQSct1M4Bbk=;
-	b=R16GlsNZEri3s2q0vPjXikcD5lo30QaeWjZp755+s/hA2hb7KNVKXLBe6Qafcs9e7mXj
-	 pCAvvz3IkYTibwgbEyas5++IMMbqJXdrB0qJYiWuSD6fKcvRUX2+RS9jY8cAx5KkxpWIU
-	 faaaVBx9XsInXQ9M6gvelXCgDeTbZVqn5o9sUTbITvhS/66/7mGxXOtJDlgMJH2PzDEWi
-	 NIP+Dock8LkHe0yV8OdTO8a90wUUGjwejFbpdy5T13VE05azF0gN6+gz0UBel0TqfX4HN
-	 UC49biFc6L+RJBA/sOpOf9twgowx9AjWw+7lPdkM3QM9qE8m11VL4cA8X5NNNJK7EGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427941;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=p34lKhr7De6yO+1DAeG6RzL93qqkqxQ1e2SL2o1ilTU=;
+	b=DQ4nZMWl5Z6f+3Iyj8VK50KOCF6sjNfnI9zXtAB8iocJPUERC2LJ528SDL/vRXb+f9Nd
+	 /p3+rRlqYyvCMOuYZ+ZdX7iwCt8VLeDr/vWA0YtQ2uRmK+4KPxkWnvIa9E1XFQdUWnZ78
+	 b9K393Zlf/2Y3gWXpDTkRFnSCT4M6YUKe0AJJVS6OnhGgtyrEWt32Pn53jIWdVdZt4Sfo
+	 KrSQCJJUC18bV98ZrclAud+nMQTyYE34PtbPY3VMAkxkssbSGCB5A/PVoI2Djfc4qeKeo
+	 i9kWwhNwQTsWT7/nyxdHBMLTzjnm45/R/2FuZgJMpNL7EDxgEtcAlqvleilmDzWEMVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clJZ9fSp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIUF5u1J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9B8606A322;
-	Fri,  4 Dec 2026 23:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B64D606A32C;
+	Fri,  4 Dec 2026 23:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clJZ9fSp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 333AC1F00A07;
-	Fri,  4 Dec 2026 23:43:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIUF5u1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD221F00936;
+	Fri,  4 Dec 2026 23:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427830;
-	bh=yPzgusQjVzta0dRqhbbcS1XjdXnerpIlSQSct1M4Bbk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=clJZ9fSpLw4G+4+CySai7m6dUOVVG/7ERf/3jc7YIFzOhV9lODdvcrPjoj+PRHb+D
-	 o1hJoSRwGadoreumY0YirXpp+S2AsW3HCrh6QDibSWPXRYEt5gnIVQ/qcClZABLdGm
-	 rT0tlRjIrsQL5K0tdolG98A0iBAZRoETcF0w3OjebGhl2cd1GsOUr5xfbB57QkTqlq
-	 BazKTRYoPwdiB0z7q1SvdFDy4b1l0/myD8h4lp61MY1TVi4ZZKSakGONX93xlgXrPG
-	 xClFOww/ZTmLIdIpMrjzklPnckpPKLpDjJXROx1eGsfUD/TxwoQw8OvjCtbc7OZek9
-	 XshdsbNkyIXxw==
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 75DF2198003A;
-	Fri,  4 Dec 2026 18:43:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 18:43:47 -0500
-X-ME-Sender: <xms:MFATax7LVmSxQujIq7conQsTV7K_QjnT_4gL9P4qMdOHqnNuBGe9DA>
-    <xme:MFATa2bHEK9OhhMSifwvJl6-FZU4un_IMjNBOc6E8zaAscqbNCuk4hTTPvP1829kT
-    sQZqvDEIf82ZxFuW2Jw5z-Y1hliy1NDNa6ThKelmX1tZo4VFmRskXp3>
-X-ME-Received: <xmr:MFATa-ig9mwdXL-ifvFVZ7jIh4yRww0_OM4aeiadOeBA1gXT4rw68o9jv44>
-X-ME-Proxy-Cause: dmFkZTFR+DrRz9SNbG47QEaCbskSLlLvwpFfzEjp5dnirigkeEQ04QFynNmk+gym2s797Z
-    36ubvwNvuf9Q3oVRW2PvPt4mkNQmHBW0CnJSMg3CCSRzQA4Si0IeeOFKyOFzykGC2hnN7k
-    USgajxd4P/zlqJAsm1490pa5jc39hJJzfhjCgaZFMwtT4dlENrK6WRbgeSPvBlaOrhGYsI
-    RIAp7mxR67Y1haQdE+goDdm5iv1SWsb8K0Apl80uqKrfoIhBD9b6tQNedX0lO9XrFuIdLr
-    vAwoXvrbjXYwxIFVH86O1nG+D0bQChYOLj/LoYvPGsSJs3XYeYXUZfQ17jEcrUENWRbCkK
-    Oo5LDvF8q5Rw/SwBi9M/FYzAiR4XzXFQY8SMwgE0d8u6ArOgrOfSkuDcCXVs31Jx1/mZ21
-    7h5r6p5wS74XADEQhNNjMeZNU+Y3LSdW3r6vPj4pNlQ2pZLNJ4J+lDwkh+0MVcc9RHb8C0
-    UEDjOixwIqAm/wwhNntiqoc6Irpps06IlIBxZXebZ3dZ4GIU+wQ/53T3MI/0huXBroDnqq
-    l5PAmFIiLUJ2O2rn6NaAZ63TkI8m+JeQnWMS6jlSDRDE/yNKNm9LPzdlyPAHrpEsaJaTGB
-    JnYTZezwdxlo4iI5z+y6tRM4pnuuVURuGntWdYpITrrdMpG6A4s0CPjef54A
-X-ME-Proxy: <xmx:MFATa4P8I8_9HlwvAgxqsp-MYVhp_KOPZ3mjYmwQ8wWSiFamfWophw>
-    <xmx:MFATawMXoudGNIb5s4Fp8JxXQNav-3-WlGc_ZxaubixKQTHnZx_9CQ>
-    <xmx:MFATa4LRl06JJWKaW75x3lvcqfT9Js0U3zCs4idPo-v9mqWSGikqgA>
-    <xmx:MFATa3vqcaGn42EEwFQAsILeBuVRHzU5AGT3Oyq3vmYlC1KyW46V6A>
-    <xmx:MVATayHc2mXk8YG4ftK2LgzlVVdpSXKhv02InNuS4L1iloXK_ndbEyEs>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:43:44 -0500 (EST)
-Date: Fri, 4 Dec 2026 15:43:42 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Moe Mahhouk <moe@flashbots.net>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Erdem Aktas <erdemaktas@google.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Dan Williams <djbw@kernel.org>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, 
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] virt: tdx-guest: Poll Quote status every 10 ms
-Message-ID: <axNQHWNIVO4Xe8Eh@shutemov.name>
-References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
- <20261125-tdx-guest-quote-poll-v4-2-d89f26854b88@flashbots.net>
+	s=k20260515; t=1796427941;
+	bh=p34lKhr7De6yO+1DAeG6RzL93qqkqxQ1e2SL2o1ilTU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KIUF5u1JBYfJ/EnNzm6hmHptG1s0l0a8xYCfbhA4nyPE9BxXx5NIw8eDls0SNTW5u
+	 bCm/3RQlLUD8adp25to2Krm7mCBx+lPf9k0FohUm2V78Cadr9onrBwBAUsm64X5Fx8
+	 a/rm4DmkD3ru/lYLC29NPVqY9AiQDcc6PLORB4JpJUR5dE3FXSqqpEgIiKRlTetmXZ
+	 Z+sOgl+H/mWAEH5hEmI0PC7tojt+HzaZP962aKP5HE30ckGtqFEilpB9TE1ZJ+LofB
+	 nTVJ2qeyVrKX1UJXj2k2EyTZXWmIugLJBOf23ekoWhk8pTg6CkkwF51kZTNwFnQNCx
+	 xCAu2l3pu0acg==
+Date: Fri, 4 Dec 2026 23:45:34 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Arnav Kapoor <kapoorarnav43@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] iio: proximity: aw96103: fix diff sign, missing
+ config, async config lifetime and event values
+Message-ID: <20261204234534.2216a1d4@jic23-hlaptop>
+In-Reply-To: <aw2LhoyHkIwbU3nO@ashevche-desk.local>
+References: <20261128115144.557411-1-kapoorarnav43@gmail.com>
+	<20261130003429.56d9f42f@jic23-hlaptop>
+	<aw2LhoyHkIwbU3nO@ashevche-desk.local>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,33 +64,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-tdx-guest-quote-poll-v4-2-d89f26854b88@flashbots.net>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 25, 2026 at 02:11:51PM +0000, Moe Mahhouk wrote:
-> wait_for_quote_completion() checks the status of a GetQuote request
-> once and then sleeps for a full second before each further check. The
-> VMM has rarely completed the request at the first check, so every Quote
-> request takes at least one second, however quickly the host answers.
-> 
-> With a local Quote Generation Service the VMM completes the request in
-> a few milliseconds. On an Emerald Rapids host (KVM, QEMU 11.1, Intel
-> QGS), back-to-back Quote requests through configfs-tsm took 1021-1024 ms
-> each; with this change they take 14-21 ms (median 16 ms) at HZ=250.
-> Since quote_lock serializes requests, the one-second floor also caps a
-> TD at about one Quote per second, which hurts users that bind a fresh
-> Quote to every connection, such as attested TLS.
-> 
-> Recheck the status every 10 ms instead. msleep_interruptible() rounds
-> up to whole jiffies and adds one, so at HZ=250 a step takes 16 ms. The
-> sleep stays interruptible, and the timeout becomes a deadline in
-> jiffies.
-> 
-> Suggested-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-> Signed-off-by: Moe Mahhouk <moe@flashbots.net>
+On Mon, 30 Nov 2026 16:43:18 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> On Mon, Nov 30, 2026 at 12:34:29AM +0000, Jonathan Cameron wrote:
+> >   
+> > > - 4: kept the explicit range check rather than FIELD_FIT() (Jonathan):
+> > >   on 32-bit, FIELD_FIT() shifts the value in a 32-bit unsigned long, so
+> > >   high bits fall off and e.g. 16777216 or INT_MIN pass as fitting the
+> > >   OUTDEB field and are written as 0 (1020 such int values for
+> > >   GENMASK(9, 8), 16380 for GENMASK(13, 12)); on 64-bit it is exact.  
+> > 
+> > Interesting point. I'd never looked at it closely.
+> > 
+> > I wonder if their is appetite to fix that?
+> > Would simply shifting the the mask right instead of the value left when checking
+> > the fit do the job?  That might end up more expensive if the aim is simply to
+> > avoid overwriting other fields as the compiler might figure out how to combine
+> > the guts of FIELD_FIT with other necessary steps.  Perhaps have a play around
+> > and see if it manages that or not?
+> > 
+> > What do others think?  
+> 
+> Sounds like a bug in FIELD_FIT() to me that calls to be fixed.
+> 
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Great to see a proposed fix for FIELD_FIT() on the list.
+I don't want to potentially block these fixes as a result
+(or keep track of them just for this!) so I'll apply these
+now. Perhaps Arnav can circle back and switch to the 'fixed'
+FIELD_FIT() as a follow up cleanup next cycle.
+
+Applied to the testing branch of iio.git and marked for stable.
+The fixes-togreg tree is now more or less closed for this cycle
+just due to timing and my likely availability over next few weeks.
+
+Thanks,
+
+Jonathan
