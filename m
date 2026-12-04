@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796344500;
-	b=E6JygGaBj0vE+S+sULVZye3i4i/FOqk0sPVIl4x/Y6P79AuWn9JAneNacW62imRZWtJ/
-	 mlUkAchxrOxrBGqypejbVzkRbfqMPYjCFAj/tihSr1exHvKP0X4qaNB/hleuRTjdknJbp
-	 EnjbLPCjnfNUBs5EjWDk0k7HdQeCMDO71irBE8+jcuTBhySTDgtBDxOg0YHRwWNP2E5aa
-	 gfOBStWMmpCUzW0P6heeyp72Y5L7t9r1zpYlpBlSZ4vAUdKSVRNCJYYPPXFimZuf7oIf8
-	 PiQgd2WHOS0uS/PptmwCVsXQDOAGbpd3wiVenVekoLoIEZTNUOYpV/yT9NZcM82f2Og==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344500;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rAen5xwRdw0JpG55afWdVba+6kzh88Pkhw17CUwdVME=;
-	b=VFyvjXHY6xT433eaLG22HvVuI0NjMqyoSgdChLZ+kxlNhn1gWSox1yqJUzKqSeqHNH+N
-	 mZfMuhepH5br6oz9Wuo2pAkzcLeFLG2TKcQ7dg8BaNedU48L/HRsPdZwzzsuuEQzoBjql
-	 O5Nr3VU08DvhxbKejk7SHMivKbW9fu2Yti4htdcBMMEWnDX5hy94xHG4cf8KHitFGIMBc
-	 nKcp1E9Ucgzr+mDVLhg2eFl0cxgKZB6vz2euhe6/p+C0zhCEg7s9EbyncqqdwaFY9RO7V
-	 VfGWDkZIo9BgzOoxWm9AhZzU6VVtkoPOp0ytJLdtoCJnGRPI/RNU58Z2/1FroKc+C0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beleaKYi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7AA606A322;
-	Fri,  4 Dec 2026 00:35:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beleaKYi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796344500;
-	b=KSe8csufJGlm7PdTSyipsf4eRNiAIcYFW+AHTz9UFHsODBEwnU4yab0yNVxS+79KRhEN
-	 H3os793i/DhUeWMjIFkOW3q0VTBVbvbYZqMiwSOqr0QNqpJs1jNzBK4RnTaz4g+ryYf/Y
-	 e8u3S9Tpeu9AjVGcY5o7ZFMZEKKW5xTijUTaJ1FS/GCoLiqrxlv7P5RdCQgvZeVUQQ5q8
-	 VOiwF+4nuzKKaZBOV0R5sOdp5ccVZgLSVPGBFP96xzA2Zf7HWdY3mqRG5j5PE/Hhq0G3G
-	 7JAg4pPuap1K/kjlJAPNAYZvjT6wwc6DPTAFxJn5YbNQ5VDU3at/TybZGAe2TY+fd/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796344500;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rAen5xwRdw0JpG55afWdVba+6kzh88Pkhw17CUwdVME=;
-	b=BCMWF5p8JrTfYlN0W3kIyVMvbJaB0aRN2c/TZ2qwYcHB+UMv6ogz9ty+ps8llIQdyuX6
-	 4jpaVZBXhPWACwnQQX4VOk1I2oa2W2CBE0pOtnDh7CQpXI1UlVN9mhnYtPVdXocWp3Rb7
-	 P+TmkGb5HwEpHg+PIpOiwCH89f8yB/AufaYaVtWqUJNE6Xsg9ZfTORk/s34yRZyQTRszi
-	 H41sWfo//aoPglqJumyB/YfZpFjnQBR4u7OaB4voqlGSFm6xvGpklWPIhJCLheHfyn7KG
-	 LWM96zdpWCPDL+Enzv5vBsCyjtOraS4htNv7D41jdYxQxmBnyGXlhFszFN2G0f4z6bg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796344509;
+	b=LVOC7B4A4Tgc2b75lxwUrKx/vhz2EXsc6RGdR+DwNUNEyR+BKaYcMl1lH0WiIDXu2mZZ
+	 2lKahoYrupyOaeB4j+Y2PyP4ZWQ4+al3cWMdFfNEtAkRVQRweu/nCutdm++dkpQHpKGtt
+	 8mK+o4+fomb0a9HFybqM/HSDKDD3ju+SmTYnGSdOeCubp3A9OMQuUTUAi4DL8TtKY+6zY
+	 5e3Kp8QyJ8peS7G73C7HWbFgUDS9N2UzKkS9G0PhoihlCK9ZLQbCOf6w0BmBbQaZDWiv0
+	 /511G1CNqwyuNX7rkkMPiK4/WOtin/YLJZMlgW3pewDxutr6WJYonIO78Drh/b9SUsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344509;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
+	b=EjAFV9ObzfBMsAvLU2GXEZqDRjiM5AmkwK6rjAqBohH5SZEQaOmhE5+Bpxmg8p0Sp5fo
+	 meXktlt1A2L+ii/fqRHR3VrFYK87yCeEpMO/sZO/hnDHKUmue9f9rSmP59oR6i8ipTsLr
+	 r3s6C6/K8lWajvSndZoUTd5yDV1lLbb2TrI3FvJkBaCJkq8pKlWnhGvSJtxMEhYHZjtZG
+	 7tGT/faLwcvjLb6VRTKIKEsDEFk+kCk8RVYV7LAy6BF1eHmU8CaT6cmiK3US5+5/NM9tx
+	 sRQAgFzAVFvhc740T8b7y5ev7thPvlliox/jy3SXSu9qYp4wEtfeerPG+n9NG5Kk6NQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VCwl0hu1;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5C2561F00897;
-	Fri,  4 Dec 2026 00:34:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344500;
-	bh=rAen5xwRdw0JpG55afWdVba+6kzh88Pkhw17CUwdVME=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=beleaKYiLja8r6R82fpegepOqC05lA5T88CpPGo9JEQiOunKiPRU7GppRFJIQrPgE
-	 nIXZpQgF/Uj4TJxlF3z0Nr9oJ11dYav6J1M3oWUFDacF5QbokQeO/8OXPNWPFOLZAG
-	 gDgbAKCMPyiHvhjmLz2Lccaha21hjQ4Oxmt/S0ZMe/9v9v+pZtNq6rh0vqd4gcjwYe
-	 B2hsw6Cmmv83CbPBvnO6y2QVfHDGehnBhyMlp0dRf/mOnzmGoXpABXYKsieGGNMhVq
-	 T07eG3ZOR7b7iXHFvoAXUG8+YzIxe4N8JjiCTXug+paqpQqZ9cq21ZBPQBSpwR1vuc
-	 46r+9mDILW7FA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DBA48417E3;
-	Fri,  4 Dec 2026 00:34:58 +0000 (UTC)
-From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 16:34:47 -0800
-Subject: [PATCH v4 1/3] dt-bindings: leds: ti,lp5860: Document I2C
- interface
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391BA606A336
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391BA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VCwl0hu1
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so609335eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:35:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796344508; x=1796949308; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
+        b=VCwl0hu1LtP4p69X4JUl4PfUSv4u71V2uc8Nxa+ZHKz+5pt7+2Ci3MMV3NaWkJhmTC
+         AMnn2XQiqwerBuX7TvwvwCCSc0oXD6NCXk046pTwZJE0HnOBrZmwjn2X6oN+LH6F7byt
+         eICMtF6qFjX3F5I2XdsWUjROhLIGTd7ynkvaFvyLB1dxntdgc3A1+KKYr+DxYgOYudw4
+         wkU4q5pYAQZxF+wF7J/Vpc9VaKREsZNvKAILcVvS+HZGJAx0+Z1ByqJ4zYzv3+QN9VTV
+         TCyijWTrRfwjMD5V5dk0S79icoUp/nMiU8BSzPtlbesHZhZhANHEydXSSSHlnauF8A+8
+         eTAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344508; x=1796949308;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mrq3BlMmBnCP/MyqatlGA2Ou1rbErp1DEUmILY5Sctg=;
+        b=T+us0shnw4VXF+9ITjHG/PUYyJaHxeX1K/jvPEwNLEuPC0tZrmQ6PKciYeao47G8Hp
+         sN4vaac39g5gxMtMT4tMm8+tfg2zOgx7ZV2M1QTkCKUXdpONMfafOPpulGR6VnYmwN2M
+         mhA7w3KWwn8e8BG4S0JaEfN+/wvynYtUrewb6/JAOhx1nNqRhy/GTMrk2a+/oqVwcROo
+         QOAJiHs/42T9jMve/HnXaD98qPud2dwfpxJlppTJPuYhIKXkbOw6xNK7CC2UfM93zDpv
+         AYk7KRktQFV2ImORtkouGXyuokwiO+qmVrfYS9P9fvzjVyixxC//Ig4Wq+4PxyjvScV7
+         XdRA==
+X-Forwarded-Encrypted: i=1; AL+hErHvJZrm77YAsBWzMahn/9GPjsps+niL2aJ3wUK2tKqKSZxK/ZUBe1CQV8JTTo/X3RlrC6qu6ebFi9pYvpw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jaMKdqF0d2gKPf7S1AcYYD+kaiCqTgI+7BqqKd4Ov93kBE1oZ
+	OTUPIJMszbv7WqCPaM47lWKBcmoBEBHF6b849jBZB1B3bt6UqUr69tY6X5V/xN0skC6uLNTeRDO
+	otXfihQ==
+X-Received: from dylq9.prod.google.com ([2002:a05:7300:5989:b0:387:4468:72c7])
+ (user=chuyee job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1a83:b0:387:4916:5f2c
+ with SMTP id 5a478bee46e88-38752153968mr439380eec.31.1796344507930; Thu, 03
+ Dec 2026 16:35:07 -0800 (PST)
+Date: Fri,  4 Dec 2026 00:35:05 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,107 +75,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-i2c-support-for-lp5860-v4-1-dd84962336b1@gmail.com>
-References: <20261203-add-i2c-support-for-lp5860-v4-0-dd84962336b1@gmail.com>
-In-Reply-To: <20261203-add-i2c-support-for-lp5860-v4-0-dd84962336b1@gmail.com>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Steffen Trumtrar <kernel@pengutronix.de>, Nam Tran <trannamatk@gmail.com>
-Cc: Peter LaDow <pladow@gmail.com>, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344498; l=2354;
- i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
- bh=fVLEUdVNFEC2aZv9Ut7BOIFpb15zDg3FI5ozaL788eQ=;
- b=sIcv/dgsnv74SBVvHb/ao+Celx+u4RlIZAMbhgvG5GON9SeUiLYK969XeaZ9EpaOgbOhygnDa
- PsoFDSJ7N4QBvG9O5mew1ll4SR6p0XfGiqGMI0EAzy0sqX8KkKZcvyM
-X-Developer-Key: i=pladow@gmail.com; a=ed25519;
- pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
-X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
- auth_id=1585
-X-Original-From: Peter LaDow <pladow@gmail.com>
-Reply-To: pladow@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <cover.1796344045.git.chuyee@google.com>
+Subject: [PATCH 0/2] livepatch: make the transition stack check scale with
+ patch size
+From: "Zhu, Yi" <chuyee@google.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Wilson Felipe Pereira <wfelipe@google.com>, Dylan Hatch <dylanbhatch@google.com>
+Cc: live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Peter LaDow <pladow@gmail.com>
+During a patching transition, every task's stack is checked against
+every patched function. Two things make that expensive for large
+cumulative livepatches:
 
-Document the I2C 7-bit page-zero base address convention (0x40, 0x44,
-0x48, or 0x4c) and add an I2C example node to the TI LP5860 binding.
+- klp_check_stack_func() calls klp_find_ops(), a walk of a global list
+  with one entry per patched function, for every patched function.
+  The per-task check is therefore O(N^2) in the number of patched
+  functions N.
+- Even without that lookup, each task repeats the same O(N * D) scan
+  (D = stack depth), although the forbidden address ranges are the
+  same for all tasks.
 
-Signed-off-by: Peter LaDow <pladow@gmail.com>
----
- .../devicetree/bindings/leds/leds-lp5860.yaml      | 45 ++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+The first transition pass runs under read_lock(&tasklist_lock), so on
+large patches this stalls fork() and exit() machine-wide for seconds to
+minutes.
 
-diff --git a/Documentation/devicetree/bindings/leds/leds-lp5860.yaml b/Documentation/devicetree/bindings/leds/leds-lp5860.yaml
-index 710fec3738ed..8a204c4717af 100644
---- a/Documentation/devicetree/bindings/leds/leds-lp5860.yaml
-+++ b/Documentation/devicetree/bindings/leds/leds-lp5860.yaml
-@@ -26,6 +26,11 @@ properties:
- 
-   reg:
-     maxItems: 1
-+    description: |
-+      For SPI, the chip select number.
-+      For I2C, the 7-bit page-zero base address (0x40, 0x44, 0x48, or 0x4c)
-+      selected by ADDR1 and ADDR0. The device consumes four consecutive 7-bit
-+      addresses (base through base + 3) to access its 10-bit register space.
- 
-   '#address-cells':
-     const: 1
-@@ -89,6 +94,46 @@ examples:
-         led-controller@0 {
-             compatible = "ti,lp5860";
-             reg = <0x0>;
-+            spi-max-frequency = <12000000>;
-+            enable-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            multi-led@0 {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+                reg = <0x0>;
-+                color = <LED_COLOR_ID_RGB>;
-+
-+                led@0 {
-+                    reg = <0x0>;
-+                    color = <LED_COLOR_ID_RED>;
-+                };
-+
-+                led@1 {
-+                    reg = <0x1>;
-+                    color = <LED_COLOR_ID_GREEN>;
-+                };
-+
-+                led@2 {
-+                    reg = <0x2>;
-+                    color = <LED_COLOR_ID_BLUE>;
-+                };
-+            };
-+        };
-+    };
-+
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/leds/common.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        led-controller@40 {
-+            compatible = "ti,lp5860";
-+            reg = <0x40>;
-             enable-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
-             #address-cells = <1>;
-             #size-cells = <0>;
+Patch 1 keys klp_ops on the patched function in an RCU hash table.
+Patch 2 builds a sorted, RCU-published table of the patched address
+ranges once per transition state change, and looks up each stack entry
+with bsearch(). The per-task cost drops to O(D log N). If the table
+can't be built, the existing per-function check is used.
 
+Testing, on livepatching/for-next (2c3787447317) with and without the
+series, in a 32-vCPU QEMU/KVM guest (Intel Xeon @ 2.60GHz host,
+CONFIG_PREEMPT_LAZY):
+
+- livepatch kselftests, with lockdep, PROVE_RCU and DEBUG_LIST: 39
+  passed, 4 skipped (legacy replace attribute not present), 0 failed on
+  both kernels; no lockdep, RCU or WARN splats.
+- A synthetic target module with N noinline functions and a livepatch
+  replacing all of them; idle threads added to reach the task counts
+  below. The first klp_try_complete_transition() pass, timed with a
+  kprobe, and the time from insmod until the transition completes:
+
+                      first pass               insmod -> patched
+    N       tasks     base         patched     base        patched
+    100     ~1.9k     19.6 ms      1.7 ms      1.9 s       1.9 s
+    1,000   ~1.9k     3.41 s       1.9 ms      4.9 s       2.9 s
+    2,000   ~1.9k     14.5 s       1.7 ms      17.9 s      4.8 s
+    3,000   ~1.9k     30.7 s       2.2 ms      36.1 s      6.9 s
+    5,000   ~1.9k     156 s        1.8 ms      167 s       11.8 s
+    10,000  ~1.9k     1,069 s      1.8 ms      1,096 s     27.2 s
+    2,000   ~3.4k     25.9 s       3.0 ms      29.3 s      5.0 s
+    2,000   ~50.4k    -            35.5 ms     -           5.5 s
+    10,000  ~50.4k    -            37.5 ms     -           27.8 s
+
+  On base, the first pass triggers soft lockups from 3,000 functions
+  on; with ~3.4k tasks, udev-worker tasks on other CPUs report soft
+  lockups too. The patched kernel shows no soft lockups or RCU stalls
+  in any run. Its remaining insmod time is module loading, symbol
+  resolution and ftrace registration, which this series does not
+  change.
+
+Disabling a large patch has a separate cost: two synchronize_rcu()
+calls per function in the ftrace unregister path. That will be
+addressed separately.
+
+Zhu, Yi (2):
+  livepatch: look up klp_ops in a hash table
+  livepatch: check task stacks against a sorted range table
+
+ kernel/livepatch/core.c       |  10 ++
+ kernel/livepatch/patch.c      |  38 ++++---
+ kernel/livepatch/patch.h      |   8 +-
+ kernel/livepatch/transition.c | 190 +++++++++++++++++++++++++++++++---
+ kernel/livepatch/transition.h |   1 +
+ 5 files changed, 221 insertions(+), 26 deletions(-)
+
+
+base-commit: 2c37874473176739f4107c70739a930501d619c8
 -- 
-2.43.0
-
+2.56.1.987.g2ec0ab4260-goog
 
