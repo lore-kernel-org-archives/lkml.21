@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366879;
-	b=mwDYGNT/r86qR1NVuMne7f+F98bggtAQV8IIdohwW2D00YbReDSsoVBDaMqIjuRfohHt
-	 sE/k4yqYmR6I1r7xyLatzHW9FFcrSNOiGZ/Pqhd/YLpMr/sM6arT2xLsHCLGX9tacLOTc
-	 ZM+DQoZIyTVMYUA9eGz167z7ZMuS4SoZFHD1+MF9rsEmt0kMQ1qW80wPt4m0WB8QfS9Q0
-	 Nn7KhbmMgGZgfEZ20BxN5S/Tq1CvUZ10ebUkK/LpimMC3liGndtALSdTbD3WOkAyZIkHe
-	 dnKdvyhS5nTBrTju6IfhS+22qLVcJKT9ubSo5BYHuiG4FOnvGm6e7XIP9CNxowNvzUg==
+	t=1796366911;
+	b=x1Noa1tMQBKplDqDYJ0XckSFjXtDH/m0ES909dw1Pl481dNIZxgtp0azY/msjNTWZrtb
+	 1hF/Rcz0T3OHPJunjgDWbzGoeJ7739508VZbX/LenP90Enc4aIXfphN8ur1UJinkVDlc2
+	 4mSKezefYmzRd6yuOzK1yy0lSJRN64KaMbvZzHkmrqNo8Aqmsygo45J2V+Uf5+4gjFYEV
+	 WfNd0KevZTYR/WC9pXmudonFTNpFhHwQH+aquL7KE7cg7kmp7cjSiqP5YvMZDcijAhVsg
+	 1CEkr//MefKJhs48v0uptmgflKZlozT2T/XsvOnNiSP0G9/IFLcYRhUn94J/T6tKe7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366879;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366911;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
-	b=WB5W5gd24G3xO0R35hiTG+qez//w4Q2mQf5PcTUr7p7o4RZGBuHQv0FAz0HvaXp3807H
-	 rQTYHKvABxqK1cgo8kowgAhlY0vf8tlls4RUpKDgUVm5zdLHh5+Pzkvve8MY8dQ5wOwB1
-	 bX84TtdAj2639PbgcS7gpZzPMmL67IMpzoaawRY+crt+Rc3vxT1MH7foRSlujHV1B2AKq
-	 9hwZyFXc6VW+93oSTGMum2apbe2E3FvDyRkAmS8RKS0r3eJnvIMh+eMcLgu0fGRX1ggGm
-	 EtSiLmJSQ21ymf+YK4byoX2L7TZb67mHomC7P3Gqc58WEGT/qOqGGmILg49WdhUY6Gg==
+	bh=BRycKtwZMWJ8AsJCuDxWa5qohmibVdmGcrFqwkVzC7U=;
+	b=OTPraOTrKZStbNWn0h66OOhDPHzdz5cFobQeJOjDfjJlV+CVggNr1ePiJWQFDmXi1yWQ
+	 KRedmdKq7tvgAK//6z/TpzuVN/wwv3f1D29WAMqIF0TnNBwj6arC/VDF5Ra6ZPCdwWCPc
+	 tgyjYizA4xnSeWC2/95fPo3ZDIvxkzNWt1DalbceJv43wtwtfosPbjwInT5uNKLJwpcn7
+	 G1G5V2Dyz0Lvl2xhdX+kEpUqTD4OmgdR1b1f6yMjxF39eG85B0o6XyS3rwzLgzdnEByTg
+	 wrvpBvAOiNgV89lKPaIwmLMtReZ4+CH8vzkCv22234J8J9oP6f2L0Yova5Ge6sZMWZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ftzBLd/G";
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA58606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA58606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ftzBLd/G
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b904d10882so305823b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:47:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796366878; x=1796971678; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
-        b=ftzBLd/Gq3WcnQpjx2+RCesVgb3v3QUyctN6/Q+996PWqCBNJdcMsBOywEztanhKUK
-         6VnbeJwvkUfvByw2K2F9LePwS8FiCFhPU0+JDyAGKVMRLO+rUVoy9++l0riYD77eQDPk
-         w9UyqeMgXzi4xoFJZ4f/1axaCOsVaqC+lBUn1Q8B8bo35bwWhkTfmh2BKisO99tkYgkb
-         ANvixyfK/t1yR6NWNW341oPouwBnDbx0LIZki5RpLbBhtIJBA4XOLh3aeBSkAuxB95X5
-         avvvWssl1TuVNWiUywchSVOEY9+7KIrSPeRAWOeTfahwnQrlBpT0YkrZg0bTEjzREYi1
-         YAyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796366878; x=1796971678;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kgB8/nrAtjnR1M/LLpkH9tcflwA+zBW237XfaJLN9Hk=;
-        b=h9PbzyQwfRuundRsXOvXx8ONwFT6QcsyzSUIc62scHDU/EUB1/Negl2iyY0/lcXrsb
-         zxnE7uZAQ9+UCHYqLf7UaZwxxM4fcUNtzimmQ1kYsb0O90Btp77cNl2aJWKPSW+0p0Oy
-         LEp4/vVHsJRbgmWrkkcwcVQi84BVn8UbM/hTrvlVD2oB7nsNDZD8mpwN+PorE8HkxdQ8
-         8t+Jd/GuQZ/6BCcDqgUg4ry1O/g5J8uj3v7C8wYPZx0nWj91MrOTS0u5hcFtBhwKhPQ4
-         iFEdcDM7xI3w61OuBuaKnlZC/7kX6TFHelIMX0iTR+Fiuwhct0JPON6pNct9qKXgvoSc
-         JKhA==
-X-Forwarded-Encrypted: i=1; AL+hErGDSHF045SH4Jgh1qGMooCoDsc4ku7wR0GByB4yY+Fd+EkYY0TXr5eKcRn1FcfmrDN+0VH+tbU5hePOJd8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LVsMgwBFDSbAnUqwd7WVolXZwP++hSRvxDe+VzxC6hK/wSD8U
-	BkAUI1kYmeOZ7INC3LWccEfKUwPWj/3gcl9zZP3AJzaEPW0Yb6BV6EYK
-X-Gm-Gg: AZFdTZduoNVJOCFhumrGVSKrowTdPkW2bXNeJcqvWjmOSejJJ7xMO+boulvLB37Qp9y
-	B+BI0nfjOz5uIa/wVEgLbGyOKYzTU35BRBlxmPrzT1ya6k2Du0QRGxL6/yhJVBHwbgjVtxt17nx
-	5gIUcuSrSZsblF8S+6EODi+r5xA5RbbFzYRFXiv9ZxJnFdH1s36Up+p3cT0qA2eAH2s/nCayFsY
-	61k2diuF3gMgfwiuyHbG26NUv1/Kj5UfSSFjaC6uGudO7lImWtC9XVLx4KyBGf2T/HxdfxO+gSf
-	rQwHkRMJMrLoDemSyx9Do71hp+pYTs3kR5aEvPVuyH7YVmwxLVqJx/oPrwBQlvVzu5Cu5whR4iF
-	zqljEBJCBWrcOvUqMlAiWAmYYNprJh/ApJw6a1FS5UG586zEMMhyqtiNIl8t/uHYQfL5VEHRscM
-	ZZqAWg5+7bs5EpndG6MhW7hWfXaYknJAT4jquB4eeNZA94kMMw+paPIvIPVOAGSgB2LpG8iKcwb
-	of22Q0+Zu6EF1CWyFii6vifOfxbOls4bxj0Zal/BzlaavfWjs2dgqELMcS+R6MssfNo9G8ORK36
-	PFjD3nLa86XxJuE=
-X-Received: by 2002:a17:90b:5904:b0:3ab:1b1c:8a70 with SMTP id 98e67ed59e1d1-3b5e06bbad5mr903332a91.38.1796366878079;
-        Thu, 03 Dec 2026 22:47:58 -0800 (PST)
-Received: from dell ([58.246.183.50])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12355f3f4sm727078a12.7.2026.12.03.22.47.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:47:57 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Sean Paul <sean@poorly.run>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6DDA606A32C;
+	Fri,  4 Dec 2026 06:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6DDA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: ad784b48efae11f19a56ed5b684f684d-20261204
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN
+	HR_FROM_NAME, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
+	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
+	HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
+	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
+	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
+	AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:53616cd1-d1ba-4b24-bb3e-086e8ca3e918,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:53616cd1-d1ba-4b24-bb3e-086e8ca3e918,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:1a835b0f1dcdc322086e5307dfa432bf,BulkI
+	D:2612041448212TZS2EZT,BulkQuantity:0,SF:10|66|78|102|127|153|865|898,TC:n
+	il,Content:0|15|50|99,EDM:5,IP:-2|1,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,
+	BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_IBB
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ad784b48efae11f19a56ed5b684f684d-20261204
+X-User: liqiang01@kylinos.cn
+Received: from cvdaxia.localdomain [(116.128.244.169)] by mailgw.kylinos.cn
+	(envelope-from <liqiang01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1007661074; Fri, 04 Dec 2026 14:48:13 +0800
+From: Li Qiang <liqiang01@kylinos.cn>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Seth Forshee <sforshee@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	linux-fsdevel@vger.kernel.org,
+	containers@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/msm: fix double put of memptrs_bo on msm_gpu_init() failure
-Date: Fri,  4 Dec 2026 14:47:42 +0800
-Message-ID: <20261204064742.851564-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Li Qiang <liqiang01@kylinos.cn>
+Subject: [PATCH] userns: skip id map lookup for init_user_ns
+Date: Fri,  4 Dec 2026 14:47:59 +0800
+Message-ID: <20261204064759.49001-1-liqiang01@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,68 +86,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In msm_gpu_init(), gpu->memptrs_bo is allocated with
-msm_gem_kernel_new(), which maps vaddr, pins the IOVA, and returns a GEM
-object with a single reference (refcount == 1).
+init_user_ns has an immutable [0, (u32)-2] identity map, so every u32 id
+(including (u32)-1) maps to itself.  Return id directly when
+ns == &init_user_ns, matching initial_idmapping(), to avoid smp_rmb()
+and the map_id_down()/map_id_up() call.
 
-If creating a ringbuffer (msm_ringbuffer_new()) or initializing
-performance counters (msm_perfcntr_init()) subsequently fails and jumps
-to `fail:`, msm_gpu_init() destroys gpu->rb[i] and clears each slot to
-NULL, then calls msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm) -- dropping
-the sole reference and freeing the GEM object -- without clearing
-gpu->memptrs_bo to NULL.
+Results on 256-CPU Hygon C86-4G (CONFIG_USER_NS=y,
+CONFIG_MITIGATION_RETHUNK=y):
 
-All Adreno callers (a2xx_gpu_init(), a3xx_gpu_init(), a4xx_gpu_init(),
-a5xx_gpu_init(), and a6xx_gpu_init()) respond to a non-zero return from
-msm_gpu_init() by calling <gen>_destroy() -> adreno_gpu_cleanup() ->
-msm_gpu_cleanup(), which unconditionally calls
-msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm) a second time on the
-already-freed object.
+  getuid()                141.8 -> 128.5 ns    (-9.4%)
+  getresuid()             366.1 -> 326.6 ns   (-10.8%)
+  setfsuid(-1)            167.1 -> 141.6 ns   (-15.2%)
+  fstat() (tmpfs)         437.4 -> 413.0 ns    (-5.6%)
+  fstat() (256 threads)   447.3 -> 485.3 Mop/s (+8.5%)
+  fstat() (CLONE_NEWUSER) 437.6 -> 437.6 ns    (-0.0%)
 
-Exercising msm_gpu_init() followed by msm_gpu_cleanup() in an x86_64
-KASAN QEMU guest when msm_ringbuffer_new() fails with -ENOSPC triggers a
-use-after-free in msm_gem_kernel_put():
-
-  [drm:msm_gpu_init] *ERROR* could not create ringbuffer 0: -28
-  BUG: KASAN: slab-use-after-free in msm_gem_kernel_put
-  Call Trace:
-   msm_gem_kernel_put
-   msm_gpu_cleanup
-
-Set gpu->memptrs_bo = NULL after msm_gem_kernel_put() in msm_gpu_init()'s
-`fail:` path so the subsequent msm_gem_kernel_put(gpu->memptrs_bo, ...)
-in msm_gpu_cleanup() returns early on IS_ERR_OR_NULL(bo).
-
-Fixes: cd414f3d9316 ("drm/msm: Move memptrs to msm_gpu")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
 ---
-Testing:
-- Compiled drivers/gpu/drm/msm/msm_gpu.o with W=1 on x86_64
-  (CONFIG_DRM_MSM=y, CONFIG_COMPILE_TEST=y, CONFIG_KASAN=y) with 0
-  warnings and 0 errors.
-- Verified in an x86_64 KASAN QEMU guest using a reproducer module that
-  triggers msm_ringbuffer_new() failure (-ENOSPC) in msm_gpu_init()
-  followed by msm_gpu_cleanup(): before this fix it reliably triggered
-  KASAN slab-use-after-free in msm_gem_kernel_put() and a fatal wild
-  memory access panic; with this fix, 10 consecutive iterations returned
-  -ENOSPC cleanly with gpu->memptrs_bo == NULL and 0 KASAN, BUG, or
-  WARNING messages on unload.
+ kernel/user_namespace.c | 38 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 6 deletions(-)
 
- drivers/gpu/drm/msm/msm_gpu.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
-index 831911904..6d95d8cfd 100644
---- a/drivers/gpu/drm/msm/msm_gpu.c
-+++ b/drivers/gpu/drm/msm/msm_gpu.c
-@@ -1034,6 +1034,7 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
- 	}
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index cd748e1..dbdf827 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -407,6 +407,31 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+ 	return map_id_range_up(map, id, 1);
+ }
  
- 	msm_gem_kernel_put(gpu->memptrs_bo, gpu->vm);
-+	gpu->memptrs_bo = NULL;
++/*
++ * The uid, gid and projid maps of init_user_ns are statically initialized
++ * to a single identity extent covering [0, (u32)-2] and can never be
++ * written (proc_*_map_write() rejects namespaces without a parent).  A
++ * lookup in them therefore returns its input unchanged: every valid id maps
++ * to itself and (u32)-1, the only unmapped id, is returned as (u32)-1 which
++ * is exactly the lookup failure value.  As the maps never change, the
++ * smp_rmb() pairing with map_write() is not needed either.
++ */
++static inline u32 userns_map_id_down(const struct user_namespace *ns,
++				     const struct uid_gid_map *map, u32 id)
++{
++	if (ns == &init_user_ns)
++		return id;
++	return map_id_down(map, id);
++}
++
++static inline u32 userns_map_id_up(const struct user_namespace *ns,
++				   const struct uid_gid_map *map, u32 id)
++{
++	if (ns == &init_user_ns)
++		return id;
++	return map_id_up(map, id);
++}
++
+ /**
+  *	make_kuid - Map a user-namespace uid pair into a kuid.
+  *	@ns:  User namespace that the uid is in
+@@ -423,7 +448,7 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+ kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+ {
+ 	/* Map the uid to a global kernel uid */
+-	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
++	return KUIDT_INIT(userns_map_id_down(ns, &ns->uid_map, uid));
+ }
+ EXPORT_SYMBOL(make_kuid);
  
- 	platform_set_drvdata(pdev, NULL);
- 	return ret;
+@@ -442,7 +467,7 @@ EXPORT_SYMBOL(make_kuid);
+ uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+ {
+ 	/* Map the uid from a global kernel uid */
+-	return map_id_up(&targ->uid_map, __kuid_val(kuid));
++	return userns_map_id_up(targ, &targ->uid_map, __kuid_val(kuid));
+ }
+ EXPORT_SYMBOL(from_kuid);
+ 
+@@ -491,7 +516,7 @@ EXPORT_SYMBOL(from_kuid_munged);
+ kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+ {
+ 	/* Map the gid to a global kernel gid */
+-	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
++	return KGIDT_INIT(userns_map_id_down(ns, &ns->gid_map, gid));
+ }
+ EXPORT_SYMBOL(make_kgid);
+ 
+@@ -510,7 +535,7 @@ EXPORT_SYMBOL(make_kgid);
+ gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+ {
+ 	/* Map the gid from a global kernel gid */
+-	return map_id_up(&targ->gid_map, __kgid_val(kgid));
++	return userns_map_id_up(targ, &targ->gid_map, __kgid_val(kgid));
+ }
+ EXPORT_SYMBOL(from_kgid);
+ 
+@@ -558,7 +583,7 @@ EXPORT_SYMBOL(from_kgid_munged);
+ kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+ {
+ 	/* Map the uid to a global kernel uid */
+-	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
++	return KPROJIDT_INIT(userns_map_id_down(ns, &ns->projid_map, projid));
+ }
+ EXPORT_SYMBOL(make_kprojid);
+ 
+@@ -577,7 +602,8 @@ EXPORT_SYMBOL(make_kprojid);
+ projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+ {
+ 	/* Map the uid from a global kernel uid */
+-	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
++	return userns_map_id_up(targ, &targ->projid_map,
++				__kprojid_val(kprojid));
+ }
+ EXPORT_SYMBOL(from_kprojid);
+ 
 -- 
-2.53.0
+2.43.0
+
