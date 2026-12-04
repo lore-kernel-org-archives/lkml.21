@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409875;
-	b=kaC5rzfSQGP2rlF67ySiF5uo8Ci0kAaQLe5+82GQGi/NDKTW2BL4OSC+/dAHgP9F7kHq
-	 XHqp/IGXYWTaf167qVqHzVtitF/JaSDR0oXEZH9wBXHqpPubRsGK5uNfym2Zu7EQYKHji
-	 4sHF/EKBE0S+uxrb2NyTx9QBHjZStJf/283Jov5XafRWuY2nPrPY8dCN1h0zHhPdkUeYP
-	 Elt6IC6hfKb7OGJKw3+bETH27+Ija7aYaUyM9ndUdFHKusE2qKKKQgxGhOKEz5RdExIyH
-	 241zl4iVnlEoZUDRhAn3kovt+qXwjuJxjF3LVcoNfxwl0FfsxbiD4wvI1p6gCavKyUw==
+	t=1796409882;
+	b=b9IVVxyfoJBo688TwBzUBRtyDQsVx+ZqyRL+ZsBg7P2UXsee/+v8yxjuno3Yfce5VYh4
+	 vTx5PxKp8uWvtmy8vS9vhXmIkjOS1S9DU7QUFC7aF5Id2peRSCZ+dJjK+mMc2OPadN4Jd
+	 M/lL+fwo5O2szgTs+uRq0OS2gxL7VMTtzwkEnR0lxt1UadynyBjTSYGOORHrjzg30gond
+	 G/N7PD8NI/7/VZCMZq+b3XuDJ4x6G5PsaI6v4VTtuFK5ogpMSUXee9DUH4l13TKWyu9eu
+	 ot05Y6LgySy5qFDLt0VCDskVnEtQzg/eq2T7pmE8DrSmwMvTn7+sSKx0xvFCJko+URw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409875;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=LOq75JnRcahA/41HKMLUIMAS67aTJ+opT0Ue5KGZrRE=;
-	b=oSV6QMn+WMSS8gNI9HrnOLkDtlZiHhyW8V0K9Jo+uJlXwUUFhoZt06KKChXjWMkKQ5lH
-	 Lo2hz3Yv2hQaVaz1VZN+Xv9WrVy8lV8MFllv5KcbuaN2tAKNYwaqmC5ye0CjzIjngdDsm
-	 oam2bCAmmmwS3yP5OgKSlxhlqYcKTU//iFq/bT9z0bvlCeMiTFk+OY6LOzXxhE23gTOBG
-	 8Ux3ws3pYCgK2YkkQndmO/F7Z/chHCZ71nKgeBUY8S5qj4MVVvqDMxtKw1jCFXmMf62YK
-	 iNHcAkxxB2UWjWDKf2NP6NHHry4BjhjttnAW3GHR3izKxBr+j5QFWYwcQJPsGeDwCDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409882;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3w+o2zYFy5t1WDZYzn5odXDnevBBA2F9O6pbvKmvchY=;
+	b=oiJIKU9lm+zdYeJC8L3phoyIrfw1L8RVMOQ2iFdufDkCdb76Dw4Uu396VNSstxLgz3ha
+	 ccWM8AwRDsnoxusi6AnvzkEdq4cdW84K8X0UbsiJ8WnuqNVP5MP45jfgHcrvMGn5k/vFW
+	 8t3AjQLOwoXiC26qOWIz2sL90JnkiK+nQ5jV5HXvM80fGcF6/YcO4Twedb3Co9UGyqwVp
+	 aEEMX9I4U08Kti8Sn6DCx+p4S4m7P3j3bu+iErT2YgfvjweMADzvBeqB5ZFj7XmasDdCJ
+	 kHYHd0ib9zHsmfoFqzRZkrBrXvbpen4w1hShjSAtzOZ1xdj46+Xyh11ShvrsxhEJnUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k30DN78p;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q7e6+0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F99F606A338;
-	Fri,  4 Dec 2026 18:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F99F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0D84F606A335;
+	Fri,  4 Dec 2026 18:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k30DN78p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796409876; x=1827945876;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=vdiO55OttCrtOZ1dSpb3yidv3FHeMQ1FS+LkTmmkjMs=;
-  b=k30DN78pEIvS6vxfGX/on0f3hIp0RJZ0+cT2svLe+SRFRymHInSDbhzj
-   4FJrDdUUD0AHf74z+FZABtIkODWnJr7Ht4SzFOF6opdyzM9F768+zu1lt
-   jnTPxakiNE/KnpJpGkyXh77D+avs1qyQ1+E5MwiKg/8tWMUoxJhIkWgt5
-   I4byVEKUlZk1By2ADE1RFXYZCclVq0xLqjzqf3WWlZuW2MsnbYvXvOtHB
-   6IchsC2/00TDr9SIQllOwMwiBeRtA1g+DVzD1q/+WwiXCj5m189flYs9I
-   dcjEUIBB1pQSDYmPjs4d68YcRUrsZOp3mRH6QA6e6sFhDKTOPsL8UYIlq
-   g==;
-X-CSE-ConnectionGUID: 6TEje/ZBRGG3Ol06Vw1k7A==
-X-CSE-MsgGUID: H0NwxL8TQ9mxZd1N5NLYwA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="19874"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="19874"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:35 -0800
-X-CSE-ConnectionGUID: MvKqQ2O4SP2atBgC6G+vcg==
-X-CSE-MsgGUID: RwyaD2vTQiG/x7sC9tQBRQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14554831"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:44:31 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: HyeongJun An <sammiee5311@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, 
- Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, 
- "David E . Box" <david.e.box@linux.intel.com>, 
- Xi Pardee <xi.pardee@linux.intel.com>, 
- Mario Limonciello <mario.limonciello@amd.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261117012906.1637402-1-sammiee5311@gmail.com>
-References: <20261117012906.1637402-1-sammiee5311@gmail.com>
-Subject: Re: [PATCH] platform/x86/intel/pmc: Don't truncate HW sleep time
- to 32 bits
-Message-Id: <179640986632.24655.13937746123411908451.b4-ty@b4>
-Date: Fri, 04 Dec 2026 20:44:26 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1q7e6+0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 287E61F00A1A;
+	Fri,  4 Dec 2026 18:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796409881;
+	bh=3w+o2zYFy5t1WDZYzn5odXDnevBBA2F9O6pbvKmvchY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=K1q7e6+0/icm8JCMs7/jOK8G09F8jh2/5mI3VlRkrWoVdAZiEnURx3u7X7ck0I7fA
+	 UgvXGlATGqQIUyKr0Dfa+5OAbhwlI0AMc2yurXanhSfvOopx4P3LGNlNX7tR+LvR/v
+	 3LuDLHXgeOEMQTkguLwxtXYwtDm0IQkNNX8FPWWA9wqZ43S/MBooPxZH+rIwLvy8fq
+	 MVLCyCM7+O7LC5FuAPC9kX3MIV61CXbN0BdR1Ceq52r8BNvAK2zbgnixNvys/NyskB
+	 a9rSHiYRp1vKz986BGWq5XRU667UpvR53UXdFw4CzGS5Cj4o1rbSZBRJd2dqo1YG+Y
+	 SXskXuuyNO5kg==
+From: Nicolas Schier <nsc@kernel.org>
+To: nathan@kernel.org, Hamdy Abou El Anein <info@daylightlinux.ch>
+Cc: julianbraha@gmail.com, linux-kbuild@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, ue081723@gmail.com, 
+ valentinrothberg@gmail.com, stefan.hengelein@fau.de
+In-Reply-To: <20261202131558.6820-1-info@daylightlinux.ch>
+References: <20261202131558.6820-1-info@daylightlinux.ch>
+Subject: Re: [PATCH v2] scripts: checkkconfigsymbols: detect references in
+ visible if statements
+Message-Id: <179640372706.630805.9610941837997661630.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:02:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,36 +62,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=797; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=N8JIaUZW2OZ4UmG6mr/PuFFDUcZba0R0umdZmYt0uIA=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrEvR82W2Gq1+Srd/pPOWd8/qDmr5E3BizhkT5w
+ a/S5zX+dWGJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCaxL0fAAKCRAHUgpwFiYS
+ aQ+REACAucXamOP/XJa2PnXhVKbQIG1zvwn5F30tnAu6H7fmetVC7Nb1kjgtxNyk9g9gffnY9+w
+ WRNfTz3npMHpKo3+DlK1x/+jc6UoaEyposvKMjgRNNtc2l4qy3Vyh1+GfOz298GBsI6meVj9JUi
+ B7wKVJo4de9fQUmmD9IwgDZ82PzNiz0mUmpz3phR30uorHGa5oeJwV9azxxAA8ajwPT0y0n/3G4
+ SBxlvcJTxDKAoSNd7DKSzSCkuRvLY3fyGYyQ4vncPR4TAb3nV8AnFAQmMeyi54Luzv0Rf6Q3A0G
+ 6vgHwLacuuWMm2rVC1wDgp6t2gtlfcr+Y5A0FvqKSMs9FGgUrs1dLMsfaOj/xE6whY7yoOKMhmu
+ 41LIGHk4EMXrm4h7nImkTbfjNgmE0ecQ8P8sw+Mbq+qqR+dmQE/uLmfVX/pfRgBFdbcEV7L4tQy
+ 2bBoCl+ohzl+zapz2YSwqsCFtOCY3ecxZpMZRmN+qQ1nTgGQHdhGU0y31qWGnTl+geDYNK17SCd
+ f8rFWMw7gnL8YL7h3tvoHxuRRrKq0kku/CYveEf8P8P/gzTE4I4iVBdb7KJ/aVc6oOqJ5pgJ5Zd
+ BbjbwLoAcxPguw6blNKzX60cruohj1GfVrX6GQYgidtt1Du6rSZCsf3taSZwy45cMWYZWx1ZCQH
+ kwsGCEKL9q2AM9Q==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
 
-On Tue, 17 Nov 2026 10:29:06 +0900, HyeongJun An wrote:
+On Wed, 02 Dec 2026 14:15:58 +0100, Hamdy Abou El Anein wrote:
+> scripts: checkkconfigsymbols: detect references in visible if statements
 
-> The pmc_core_is_s0ix_failed() casts the S0ix residency delta to u32
-> before it calls pm_report_hw_sleep_time(). The delta is already in
-> microseconds, so any suspend longer than 71.6 minutes is reported
-> modulo 2^32 us. But the limit set by pm_report_max_hw_sleep() is 2^32
-> counter ticks, which is 145.6 hours with the 122 us step.
-> 
-> On a Tiger Lake laptop, one suspend raised the LPIT S0ix residency by
-> 22559 s, but last_hw_sleep reads 1085 s. The LPIT value modulo 2^32 us
-> is 1084 s.
-> 
-> [...]
+Applied w/o the explicit AI naming to kbuild/linux.git
+(kbuild-next-unstable), thanks!
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+[1/1] scripts: checkkconfigsymbols: detect references in visible if statements
+      https://git.kernel.org/kbuild/c/9bf2ea8b
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
 
-The list of commits applied:
-[1/1] platform/x86/intel/pmc: Don't truncate HW sleep time to 32 bits
-      commit: a3418c3fe52e16f25953e63524bf63df3f98809e
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
 
---
- i.
+Best regards,
+-- 
+Nicolas
+
 
