@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406518;
-	b=rsL+VY9RvQ2qmbGpTLy3Rna1u9YAEPuKAOZD3VTkS+VsPLbwSt1GObFcmhlLHW6ux4m2
-	 A//kE6EHfLqqOSNpib9f7nhaQkV4AJ3WiNVflhrPe8cwLk051pP9wi2DMx7bx3JrkOPRV
-	 M1EVNH2R0zPeeoRGZ/EIeQUr5qmKm05SwDAGftXBT41vg+Vtfx7BOMXIIYrAuBqGRz9FS
-	 63MO3T8jjgguX/nzdq7T6pAbkHAGUCEFRb9FnNl+Qy5dxQZTHBU0zxuP4NrF2hBV4iwuD
-	 pKUvqWbj4rlH1nVKyZ2PItzprXClEBDp4PlEcvtwN2Z8876lLubNnKQIzZOk03liPVQ==
+	t=1796406550;
+	b=kd42OOlgbhG8Z8PCDT+FrXEeKRPPK9WR0XF42SzNRbIz5805+1n0GyvNKgWupgkTH9Mb
+	 njT+/pckKQUnMfueor5mKMMYQ5c7lUjvvbTvFZpC1nU96SB4gtWv9eXrc+ABU+YKrkRiT
+	 c5k+SRyD6dEnTXgs1dF2NPzkPySiJXXFFoBW6DOM79sRPViTp5Bhd0oRExQmCBaevP60s
+	 oVQOFWEnf9kmjqiqbgbb2s/ITwfpU779vS1dIOGT1C7kfdKzEP4EOcHW/g0dGVYNfKUlH
+	 Sty2zUlg18XSWhDbSoOxo1ZIEKIlcfWvNYYgMy3PgyjMQJLqJADZ7LzBdJtAChcQXfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406518;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=YtHGuCMVfclWC1yfFvW0WBM/LL4ac2SDDB1BI/rabus=;
-	b=rcv8rI8Niod4PPd7Mb8w3I3SwGpDTOJHdZ6RS9YwLYt05YBz+DwQEOv1UBkfV3zx2I/n
-	 ca4DWKInv4v6t6L2EoXCvbAL1reEo/t+Vi0RK142H6GDrtTHpluXhDitVxpIgr+lY+/N0
-	 XrWbzwKLbgPhJ44cBJE0M9a9vyDdjn1JadDhBK2fwU8U2gDQHGWwZWpKrFSaU09d7Bt+0
-	 Ty1VAGg7Q5jkx8NjWQbXm4yns5zroj9CuhaLD+df8m4QtN45DUqmb4ygulUP3yuQnGTmY
-	 IrvVmZp1L9BENkUQ0Zu/JarNFvY1PUuzgaSbi6+gO30ThGSC0AXxWdl65ERddRFb2Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406550;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZUwbaG9ZgR+ssYVNsxnVtoHUsFkyZst3w0ofQpR3MpY=;
+	b=TJPXzWGrM50RYzM5Lryy1X0GlWoGIBhzVR+UKw5hE4X6CJB5524E+CMDUzZPStjlbLck
+	 dJHwJNPktcc8WxQkgDwsrHyX0hUvv7j7h93BRVF9ZlBAQ/1GMyR+kIRfFEtig6ZKVBFCl
+	 qMa9676xoRD3WLzwj62D8ECt5J3tXsQrKQ87gAvT0FliLz9FMyTmHTlqA0m7ym1OrVouw
+	 WXnqz7K1vzlDsUN4To2av3WCtn3zVyrLyyvLVHH2HknHeexXYEjP85QS6+ByREn4bR3Ck
+	 OPodOywAmXR/ZcarXNPxX5dVLUM0ZBwP3SrIIbSnTw2jgWMZDoYTDgKQ/25nNdRWYwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ak0iYR98;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B7A606A322;
-	Fri,  4 Dec 2026 17:48:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B7A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=F3mAKCVp;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8937A606A32C;
+	Fri,  4 Dec 2026 17:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8937A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ak0iYR98
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796406518; x=1827942518;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=YtHGuCMVfclWC1yfFvW0WBM/LL4ac2SDDB1BI/rabus=;
-  b=Ak0iYR98SvYkCpRmJyvEY5+pwShXWjynb7cTRklbYwuTcawNxfA0fhCX
-   7aApPQqsoV+2YhuI+cwG+Oxmo1FfT74vbr17I8C2V0g0ldApwzYB8PQeX
-   weoE+Dclc9LTN+4oZ3pjHCeFoRqKngH1CObRtR7eJtHK1ajBTdT8nzHBQ
-   W0yTpXm9fRHOs0Rziinpxs/CTubZyn4rGK794cVnHplWu+I3ey5tbFR/4
-   HqaxDieBDTMID9Ta37LFmT+ihr1SGeqwNSFJY9tNtqCL4TasTnDeCObPt
-   ngdvYbSB8o68zySnuBLMzWETPA0Z0Ws+Tr0GiHFFg1MQo8KwLD5oaaiFc
-   g==;
-X-CSE-ConnectionGUID: 1lSoK6JeR6C0SblvoeKA2g==
-X-CSE-MsgGUID: 0oLopfv9QqeC7DdwBnwXfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5314756"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5314756"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:48:38 -0800
-X-CSE-ConnectionGUID: tSIV7bb+T221jccwArClMw==
-X-CSE-MsgGUID: OdaMGCfdRGmYxt5XdDWtZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14295857"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:48:34 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 19:48:31 +0200 (EET)
-To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-cc: Maximilian Luz <luzmaximilian@gmail.com>, Hans de Goede <hansg@kernel.org>, 
-    Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH] platform/surface: aggregator_registry: Fix Surface Laptop
- 8th Edition compatible
-In-Reply-To: <dcdc15d1-4e67-4e39-ba9c-9b20a547e795@oss.qualcomm.com>
-Message-ID: <54ac68b9-d435-4fcb-d059-430a9a36c289@linux.intel.com>
-References: <20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com> <dcdc15d1-4e67-4e39-ba9c-9b20a547e795@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=F3mAKCVp
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CEE7914BF;
+	Fri,  4 Dec 2026 09:49:05 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3FD423F86F;
+	Fri,  4 Dec 2026 09:49:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796406548; bh=DatLDmctcHlBCrjZba+EN83sy7+Fj2Me4hUAT9zCyKU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=F3mAKCVpSBlDXbyA4e0ohd4c7FJec6Nkidbx+8ECOx7+zq0BDe1IqkGehK92bH97Y
+	 1IiAMbTMsaDlgjZsVVQgKPxRZKTw5mFAdN8eN6L1mZuZNk6iChTUZbtRHiEdvmJaav
+	 PuVd78Qit50+2l24oiwy42bF+7IEQcWmQrX4zbss=
+Message-ID: <74c86391-9eaf-41d7-9ac4-aedaa4de23fd@arm.com>
+Date: Fri, 4 Dec 2026 18:49:05 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,32 +53,498 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: add Teclast P85T tablet
+To: Mikhail Kalashnikov <iuncuim@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <cover.1796399781.git.iuncuim@gmail.com>
+ <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, 30 Nov 2026, Gopikrishna Garmidi wrote:
+Hi,
 
+On 12/4/26 17:01, Mikhail Kalashnikov wrote:
+> The Teclast P85T is an 8-inch tablet that was announced in 2023
+> based on the Allwinner A523 (sun55i) SoC.
 > 
-> Hi Maximilian, Hans, Ilpo,
+> Hardware summary:
+>    - Allwinner A523, 8x Cortex-A55 (2 clusters)
+>    - 4 GiB LPDDR3 DRAM
+>    - 64 GiB eMMC
+>    - microSD card slot
+>    - AXP717 main PMIC (battery/charger, USB-C power) and AXP323
+>      companion PMIC
+>    - USB-C port wired to the USB2 OTG controller (also used for charging)
+>    - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
+>    - 800x1280 MIPI-DSI panel; the tablet is known to ship with at least
+>      two panels: JLT080QI26184P31_21D18 and SQ0801_Q4EI317_37A503
+>    - front camera: GalaxyCore GC030A, 640x480
+>    - rear camera: GalaxyCore GC02M1, 2 MP
+>    - Silead GSL1680 touchscreen
+>    - MiraMEMS DA280 accelerometer
+>    - secure boot, but takes any key
 > 
-> A gentle ping on this patch. It only fixes the compatible string, so the SAM
-> client devices (keyboard, fan, platform profile) are registered on the Surface
-> Laptop 8th Edition (13.8"). The board does not work without it, as the DT
-> compatible was renamed to microsoft,surface-laptop-8-13p8 during review.
+> This initial submission enables only what mainline supports today:
+> both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
+> SDIO WiFi (can be used with out of tree driver), USB device (without
+> otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
+> accelerometer and the RTC with the external 32 kHz oscillator.
 > 
-> Please let me know if anything is needed from my side.
+> Display (DE/TCON/DSI), PWM backlight, audio codec, cameras (CSI/VIN)
+> and LRADC keys are deliberately left out, as those blocks don't have a
+> binding yet.
+> 
+> The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
+> boot, but it has no key hash burnt into the efuses, so it accepts an
+> image signed with any key. U-Boot support in progress.
+> 
+> Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
+> released under the same name. This version is not supported by mainline.
+> 
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
 
-I've not forgotten this, just haven't acted yet as nobody has acked this.
+So I went over the nodes, and compared them to what I looked at before. 
+To me it looks like all comments from previous posts have been 
+addressed, and the other nodes look alright. The voltage rails are hard 
+to get right without a schematic or reliable data from the BSP. If it 
+works this way, we leave it like it is, and can fix things later when we 
+learned more.
 
-So this is now the right form?
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
-I'm sorry about the mess with the initial version. I think I only 
-quickly looked that the 4 patches that looked so trivial I didn't expect 
-any problem with them and missed the replies (and Konrad's warning mail 
-too went unnoticed). It might be useful to mark a patch RFC if you know 
-when sending it might not be fine as is (but admittedly, I should have 
-paid more attention to thread so this is not meant to assign blame on 
-you).
+Cheers,
+Andre
 
--- 
- i.
+> ---
+>   arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>   .../allwinner/sun55i-a523-teclast-p85t.dts    | 400 ++++++++++++++++++
+>   2 files changed, 401 insertions(+)
+>   create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> 
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+> index d1f768dd6..f297bf77d 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -64,6 +64,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-2024.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-h.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-plus.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-sp.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a523-teclast-p85t.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> new file mode 100644
+> index 000000000..ff3cf7e0f
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> @@ -0,0 +1,400 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun55i-a523.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +	model = "Teclast P85T";
+> +	compatible = "teclast,p85t", "allwinner,sun55i-a523";
+> +	chassis-type = "tablet";
+> +
+> +	aliases {
+> +		serial0 = &uart0;
+> +	};
+> +
+> +	battery: battery {
+> +		compatible = "simple-battery";
+> +		constant-charge-current-max-microamp = <800000>;
+> +		voltage-max-design-microvolt = <4400000>;
+> +		charge-full-design-microamp-hours = <5000000>;
+> +		energy-full-design-microwatt-hours = <19250000>;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path = "serial0:115200n8";
+> +	};
+> +
+> +	ext_osc32k: ext-osc32k-clk {
+> +		#clock-cells = <0>;
+> +		compatible = "fixed-clock";
+> +		clock-frequency = <32768>;
+> +		clock-output-names = "ext_osc32k";
+> +	};
+> +
+> +	wifi_pwrseq: pwrseq {
+> +		compatible = "mmc-pwrseq-simple";
+> +		reset-gpios = <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
+> +		post-power-on-delay-ms = <200>;
+> +	};
+> +
+> +	reg_vcc5v: vcc5v {
+> +		/* board wide 5V supply from the USB-C connector */
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc-5v";
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		regulator-always-on;
+> +	};
+> +
+> +	reg_vmmc1: vmmc1 {
+> +		compatible = "regulator-fixed";
+> +		regulator-name = "vcc-wifi";
+> +		regulator-min-microvolt = <3300000>;
+> +		regulator-max-microvolt = <3300000>;
+> +		vin-supply = <&reg_aldo3>;
+> +		gpio = <&r_pio 0 7 GPIO_ACTIVE_HIGH>;	/* PL7 */
+> +		enable-active-high;
+> +	};
+> +};
+> +
+> +&gpu {
+> +	mali-supply = <&reg_dcdc2>;
+> +	status = "okay";
+> +};
+> +
+> +&i2c0 {
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&i2c0_pins>;
+> +	clock-frequency = <400000>;
+> +	status = "okay";
+> +
+> +	touchscreen@40 {
+> +		compatible = "silead,gsl1680";
+> +		reg = <0x40>;
+> +		interrupt-parent = <&pio>;
+> +		interrupts = <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
+> +		power-gpios = <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
+> +		firmware-name = "gsl1680-teclast-p85t.fw";
+> +		touchscreen-size-x = <1792>;
+> +		touchscreen-size-y = <1152>;
+> +		touchscreen-inverted-y;
+> +		touchscreen-swapped-x-y;
+> +		silead,max-fingers = <5>;
+> +		avdd-supply = <&reg_cldo2>;
+> +	};
+> +};
+> +
+> +&i2c0_pins {
+> +	drive-strength = <10>;
+> +	bias-pull-up;
+> +};
+> +
+> +&i2c1 {
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&i2c1_pins>;
+> +	status = "okay";
+> +
+> +	accelerometer@26 {
+> +		compatible = "miramems,da280";
+> +		reg = <0x26>;
+> +		interrupt-parent = <&pio>;
+> +		interrupts = <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
+> +	};
+> +};
+> +
+> +&i2c1_pins {
+> +	drive-strength = <10>;
+> +	bias-pull-up;
+> +};
+> +
+> +&mmc0 {
+> +	vmmc-supply = <&reg_cldo3>;
+> +	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
+> +	bus-width = <4>;
+> +	status = "okay";
+> +};
+> +
+> +&mmc1 {
+> +	vmmc-supply = <&reg_vmmc1>;
+> +	vqmmc-supply = <&reg_bldo1>;
+> +	mmc-pwrseq = <&wifi_pwrseq>;
+> +	bus-width = <4>;
+> +	non-removable;
+> +	status = "okay";
+> +
+> +	wifi@1 {
+> +		reg = <1>;
+> +		interrupt-parent = <&r_pio>;
+> +		interrupts = <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
+> +		interrupt-names = "host-wake";
+> +	};
+> +};
+> +
+> +&mmc2 {
+> +	vmmc-supply = <&reg_cldo3>;
+> +	vqmmc-supply = <&reg_cldo1>;
+> +	bus-width = <8>;
+> +	non-removable;
+> +	cap-mmc-hw-reset;
+> +	mmc-ddr-1_8v;
+> +	mmc-hs200-1_8v;
+> +	status = "okay";
+> +};
+> +
+> +&mmc2_pins {
+> +	drive-strength = <40>;
+> +};
+> +
+> +&pio {
+> +	vcc-pb-supply = <&reg_cldo3>;
+> +	vcc-pc-supply = <&reg_cldo1>;
+> +	vcc-pf-supply = <&reg_cldo3>;
+> +	vcc-pg-supply = <&reg_bldo1>;
+> +	vcc-ph-supply = <&reg_cldo3>;
+> +};
+> +
+> +&r_i2c0 {
+> +	status = "okay";
+> +
+> +	axp717: pmic@34 {
+> +		compatible = "x-powers,axp717";
+> +		reg = <0x34>;
+> +		interrupt-controller;
+> +		#interrupt-cells = <1>;
+> +		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
+> +		vin1-supply = <&reg_vcc5v>;
+> +		vin2-supply = <&reg_vcc5v>;
+> +		vin3-supply = <&reg_vcc5v>;
+> +		vin4-supply = <&reg_vcc5v>;
+> +		aldoin-supply = <&reg_vcc5v>;
+> +		bldoin-supply = <&reg_vcc5v>;
+> +		cldoin-supply = <&reg_vcc5v>;
+> +
+> +		adc {
+> +			compatible = "x-powers,axp717-adc";
+> +			#io-channel-cells = <1>;
+> +		};
+> +
+> +		battery-power {
+> +			compatible = "x-powers,axp717-battery-power-supply";
+> +			monitored-battery = <&battery>;
+> +		};
+> +
+> +		regulators {
+> +			/* Supplies the "little" cluster (1.4 GHz cores) */
+> +			reg_dcdc1: dcdc1 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <1160000>;
+> +				regulator-name = "vdd-cpul";
+> +			};
+> +
+> +			reg_dcdc2: dcdc2 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <920000>;
+> +				regulator-max-microvolt = <920000>;
+> +				regulator-name = "vdd-gpu-sys";
+> +			};
+> +
+> +			reg_dcdc3: dcdc3 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <1260000>;
+> +				regulator-max-microvolt = <1260000>;
+> +				regulator-name = "vdd-dram";
+> +			};
+> +
+> +			reg_aldo1: aldo1 {
+> +				/* camera sensor AVDD */
+> +				regulator-min-microvolt = <2800000>;
+> +				regulator-max-microvolt = <2800000>;
+> +				regulator-name = "avdd-csi";
+> +			};
+> +
+> +			reg_aldo2: aldo2 {
+> +				/* camera sensor IOVDD */
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "iovdd-csi";
+> +			};
+> +
+> +			reg_aldo3: aldo3 {
+> +				/*
+> +				 * supplies the I2C pins for this PMIC
+> +				 * and the WiFi module
+> +				 */
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-pl-pm";
+> +			};
+> +
+> +			reg_aldo4: aldo4 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-pll-dxco-avcc";
+> +			};
+> +
+> +			reg_bldo1: bldo1 {
+> +				/* WiFi module 1.8V */
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-wifi-1v8";
+> +			};
+> +
+> +			reg_bldo2: bldo2 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-dram-1v8";
+> +			};
+> +
+> +			reg_bldo3: bldo3 {
+> +				/* camera sensor DVDD/cameravdd */
+> +				regulator-min-microvolt = <2800000>;
+> +				regulator-max-microvolt = <2800000>;
+> +				regulator-name = "vcc-csi";
+> +			};
+> +
+> +			reg_bldo4: bldo4 {
+> +				/* camera sensor DVDD */
+> +				regulator-min-microvolt = <1200000>;
+> +				regulator-max-microvolt = <1200000>;
+> +				regulator-name = "dvdd-csi";
+> +			};
+> +
+> +			reg_cldo1: cldo1 {
+> +				/* codec CPVIN, SD/eMMC 1.8V IO */
+> +				regulator-min-microvolt = <1800000>;
+> +				regulator-max-microvolt = <1800000>;
+> +				regulator-name = "vcc-codec-mmc";
+> +			};
+> +
+> +			reg_cldo2: cldo2 {
+> +				/* touch panel supply */
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-ctp";
+> +			};
+> +
+> +			reg_cldo3: cldo3 {
+> +				/* SD/eMMC VMMC, codec VDD, UART0, g-sensor */
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-io-mmc";
+> +			};
+> +
+> +			reg_cldo4: cldo4 {
+> +				/* LCD panel supply */
+> +				regulator-min-microvolt = <3300000>;
+> +				regulator-max-microvolt = <3300000>;
+> +				regulator-name = "vcc-lcd";
+> +			};
+> +
+> +			reg_cpusldo: cpusldo {
+> +				/* supplies the management core */
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdd-cpus";
+> +			};
+> +		};
+> +
+> +		usb-power {
+> +			compatible = "x-powers,axp717-usb-power-supply";
+> +			input-current-limit-microamp = <1750000>;
+> +		};
+> +	};
+> +
+> +	axp323: pmic@36 {
+> +		compatible = "x-powers,axp323";
+> +		reg = <0x36>;
+> +		#interrupt-cells = <1>;
+> +		interrupt-controller;
+> +		vin1-supply = <&reg_vcc5v>;
+> +		vin2-supply = <&reg_vcc5v>;
+> +		vin3-supply = <&reg_vcc5v>;
+> +
+> +		regulators {
+> +			aldo1 {
+> +				/* not connected */
+> +			};
+> +
+> +			dldo1 {
+> +				/* not connected */
+> +			};
+> +
+> +			/* Supplies the "big" cluster (1.8 GHz cores) */
+> +			reg_dcdc1_323: dcdc1 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <1160000>;
+> +				regulator-name = "vdd-cpub";
+> +			};
+> +
+> +			/* DCDC2 is polyphased with DCDC1 */
+> +
+> +			/* Some RISC-V management core related voltage */
+> +			reg_dcdc3_323: dcdc3 {
+> +				regulator-always-on;
+> +				regulator-min-microvolt = <900000>;
+> +				regulator-max-microvolt = <900000>;
+> +				regulator-name = "vdd-dnr";
+> +			};
+> +		};
+> +	};
+> +};
+> +
+> +&r_pio {
+> +/*
+> + * Specifying the supply would create a circular dependency.
+> + *
+> + *	vcc-pl-supply = <&reg_aldo3>;
+> + */
+> +	vcc-pm-supply = <&reg_aldo3>;
+> +};
+> +
+> +&rtc {
+> +	clocks = <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
+> +		 <&r_ccu CLK_R_AHB>, <&ext_osc32k>;
+> +	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
+> +	assigned-clocks = <&rtc CLK_OSC32K>;
+> +	assigned-clock-rates = <32768>;
+> +};
+> +
+> +&uart0 {
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&uart0_pb_pins>;
+> +	status = "okay";
+> +};
+> +
+> +&uart1 {
+> +	/* Bluetooth HCI, 4-wire with RTS/CTS */
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+> +	uart-has-rtscts;
+> +	status = "okay";
+> +};
+> +
+> +&usb_otg {
+> +	/*
+> +	 * The USB-C port is the primary power supply; VBUS control is not
+> +	 * wired in mainline (AXP717 has no drivevbus), so the port can only
+> +	 * act as a USB device powered from the host side.
+> +	 */
+> +	dr_mode = "peripheral";
+> +	status = "okay";
+> +};
+> +
+> +&usbphy {
+> +	usb0_vbus_det-gpios = <&pio 7 13 GPIO_ACTIVE_HIGH>;	/* PH13 */
+> +	status = "okay";
+> +};
 
