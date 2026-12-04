@@ -1,75 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359903;
-	b=lvXWoRKfv4lf8JAOuT4UnPpThGj4jowRjVtrEAq4Gwe+PC1w4awqJEd+TsC8+Oc/aIxB
-	 aBk51yq1EKS+1/fyVRVsKHhsw+Q6e+dMQlyjysWx08PRwLdKN4CFYDyPwCh+xFKPVzG5n
-	 ESSb6lZ9Ter6ATqE29MeyzV8wfDhvoFSYxuebyxo6q5Gratqx9YWPzm4jxAneCYz46vZv
-	 Ot7L8Rrce+0Gma924vTai09vS4OYADYR6FBrncA2wwBRgAjf92GDGvHrikUNHw/r1Msfq
-	 rSILudSFw7k3MlJpDiKK7/uPVbxWsYnLZvSkDWd3xdUCSS4cZ+siYZQVXM8sho5iEfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359903;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ljTO/bNrSyBjmAnORIkLUMYRFLNtvB7Lyg3KYpuNWug=;
-	b=dIT4M2FhBYY5j0WZ1h0gNknrdQym6eG75j+L7BY+vzri1FT66C5Eo+bB8HRD3Kl0bn9y
-	 z8K7x+hrz8oxDaDKz5hempfbSuFSak7ruJgNHnmErR/+yzbSXWB6D8gpDjuJ+1XNNLY+J
-	 lNIN5WTlNRGbeDkR5VQaRRX5bBw4a8DCplmPArjqpo6RmN21DqCpeFcKSwMJif5G1PK2C
-	 CkPUohMQ/g/uAX132AKO3UAaocVOh1GP8/81gchBjav58XPUMv8EJLVoajEfngviSjl82
-	 DjPb9eCKUwexORr6iufrhui2msST4kQbrQ+9vdsDSNavUV3GGz0X5+Lsjcx8KBkaFBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lx8kCSEr;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796359920;
+	b=ITulw5eIjrkPypgJRIVwvsvZWhoJt+o9dZDSV1hR01pun41kdKz5u2wbJ8Sf6aaKw7TR
+	 Z+pC1kMrf5TfGhVZEMThTXa2XHf0eOHaChGK2jP/PwjziQpmIaFxUPXgIQyWpDuwmTiuP
+	 uouBqp+RIBDstUD2DSBjVy2pjwCUs0UGmo7r6Io7XY5bIiI+spvKIcoHB7RVjLKuu/Ohz
+	 eQm9lGNXSAzleYC6HO5P0EozRWlapfrNCjWfJyH3jgva/pRILZmoT+9wQeyaf1rpvQuJO
+	 a7r4IU6QXCXiMEz0fM2S6dm5qQPBJfvqhA50ht6STXamUcwVPF9BJbuz9A5mNWnYGdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359920;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LCEWQ6r5XukvxiADiinE9EbBirQtlDa9mJTBtkxGZWE=;
+	b=rwyTdo6ACBK5UoxfAJrv8eHvfsnxosPZdFEgsN67bXxII4SaXG4sM3UYO3GOkZxT+Cqp
+	 j0d+7+umBhT2HH6hHOoL+Ts47gmFHdci+FOgmKbCYfXjXbr3X5j0ycVruH46AOaBSUIH7
+	 UXgC0Npqot1uQ+wNlYlL5inXngI7riwYdYT1qLo6QSm1X2TfkJJr+RbmozkEJHqhx4Ogn
+	 ykhWnqmicWzzIm+0pBq7g4dpaNdV2niCnXeyxhNmw4GcJgvGykKtOZpknfmp72JhN3kzq
+	 9Ltw46KVJUrO0EcYv5HVfMsE22JC/RyScy93WyLDjHYrBWKc3xAx0S+POHhaVU6D8SA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=duinSYcS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.48
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010048.outbound.protection.outlook.com [52.101.69.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881FD606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881FD606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC81606A32C;
+	Fri,  4 Dec 2026 04:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC81606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lx8kCSEr
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f81059so478000c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:51:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796359903; x=1796964703; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ljTO/bNrSyBjmAnORIkLUMYRFLNtvB7Lyg3KYpuNWug=;
-        b=Lx8kCSErEOlI87uXTYASrQF8GoaVr/4YnkY+wGzS+iQJfB9jjaZJtlSViYrM0+6tE+
-         Vo+6uonVrpIR98bFNQ58fYtdOcixjCsJARKAQZP0Dz8d0ql+7JRs1SXLEDxtpxbHObvq
-         SAiFftV8UOkdVLnygK1sAzz94t6mxz8DpgYnwmqDjmDU7MhY239R+qAiF9UBNfi3Hkif
-         Kt3pzv5xajwZiLzt0r+ci6AxWQD+kHq77J/SSC527MUN8lUVpufrng5fr/+kPKU5X+W7
-         CPjth8a+/xkjH/4zLTTh/mo6jHuthX7cRDjH/qJVdlXt2VnC1Di3J0U4RIbY+1EoVmyf
-         UFvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796359903; x=1796964703;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ljTO/bNrSyBjmAnORIkLUMYRFLNtvB7Lyg3KYpuNWug=;
-        b=xHDKhPqea/6qhlV2Fk6RxH+ik8m+BXUha7VZK760IiY7HSDMPxw4P9PDCWZQp2CgBS
-         OEzjmMo4o0PKqv0EnZPIkd7XC5c/+6XpiTIT79q7C1fN1n2EhomAA7uq3NV7+sb2TNPb
-         gU1auydb6SSyL/NRbxkx7a5Bdclu2NZCRIAMOrstABamvP4TkcBcGQHGYWcND8pknQrz
-         LsqNwIbZfLqJxdeut2ZdA/dxUuyskqaytzYxcRmhScA/CBrkrz0tc9dwrzYqW33B03BI
-         zXrTimgRcrb3nDUle9DRI0uKF/RrG2FDN119NVB9M4eeewwYKpMt6aqXsxtNCSCNCyAI
-         KITQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOQIg70EXf4kRk3zgLAHTJfiLRjMpPzxVFK+HxlJFHRlpNxtCWpwrm9kDTb68YEhZIEyL5bA15YG7zLBg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Bk1lMXLbKAXiEehtzUjfU3UXAK6/2WuoufG3VpspABX2MEjO/
-	Cl3ANUq/3j/sSEN9Gw18kQ1+kl/iGVE+5Os9muPPcekuZpMHdf9yFs5UnUduxPoHV1zvPkNHs4Y
-	yacmbxg==
-X-Received: from dlfz4-n2.prod.google.com ([2002:a05:701a:8444:20b0:1b5:aa96:54c7])
- (user=chuyee job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:150a:b0:1b0:430d:d81c
- with SMTP id a92af1059eb24-1b5d7139cc3mr1141519c88.25.1796359902405; Thu, 03
- Dec 2026 20:51:42 -0800 (PST)
-Date: Fri,  4 Dec 2026 04:51:38 +0000
-In-Reply-To: <cover.1796344045.git.chuyee@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=duinSYcS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LG45xlUigQX8Pfu6uhBmAtkw3L5iiCQEHMxUIBC9Cl0ORmEg3b/mNJsa0uclXY76zqO4vlkMhOw3c3NlZ95T3NjO0eE9m25pAbkZlfwT3E9eQRq20O8KJFIzHdiam2RvxcdUyio37Ixp/J/NJDBmzzP/NJm1HJQY99v0SlyUQHmcHcm9rZh8zEjBLDxJUbnzBz5+r1qIs3yxG6hDBBDjbapxmL/mCUr6qXSGK9ciB4bx44iSKgQ+510SPSYQ6r1CoG/7rj0BhC/YxccCztd8axkNss3Rto8Rb0QBroNY4cOoY0wIdhPCByYY6s9yn8xGmmWBNvYKA5e+eEa8D5BbjQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LCEWQ6r5XukvxiADiinE9EbBirQtlDa9mJTBtkxGZWE=;
+ b=nyc2/huA45OyI6EW0vfbjGoHxN9suSs/RkeeeH4PCbmeM/fZxQ2GhFiZRci8W6bg9o8yirvIlgpPJUGLowIeOwgH7wI9UaLYuRaDpk6cW6+p1Yg0ZgSpeiiPKW5jyqfgSw18FhkBfnNxB9u2J17AxW9rrUhePuY+hQwIX3HVLjY1q/grbByi6WmrSZFspafTWJsLJnWOPcXm8Unfvy8OnhBkZF/7r0Y/LYKOht6y7b0CFqwy7b8P9ZCGVPf1ZnkdtmFRY59Y0CapifLAP+SINweSY8NGURo2IrqRdpxE7GbS2FGhUTf0FMqa80ulRtYTyqIhFEpZzGtZbNY7dLiZaw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LCEWQ6r5XukvxiADiinE9EbBirQtlDa9mJTBtkxGZWE=;
+ b=duinSYcSmFRjDI2NOrdh34+64D4SVqa9MG5kRijcX+oD72II4pNB89T2T8ijZwh1CPP96U8q4rZPF2PRdUJ6OhabPzBGZn8bxH0C5KRKKvHsX6+dhizrOXSRsn3m5fwqJTbEZF9/cIPjDqKgV5AxMIqYWoXYoZcuRdQ90896ft5JNjX9pNuHTclUK/1yofnR4USy/ZFN0qbSjkalUYKvgs2plqBEr/Em51r10zr+sOWq1Hb1/ROKmKPR9lurWakx82aH6PcX3I07JBfqQw2XAd6XRbesI/F1s90GgvpjiRP1gtr6Da1PI7v1YoSjoeZSDWXAWDJujrWfB9OaNsmf9A==
+Received: from AS4PR04MB9362.eurprd04.prod.outlook.com (2603:10a6:20b:4e7::9)
+ by BR2PR04MB612324.eurprd04.prod.outlook.com (2603:10a6:2c8:5::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 04:51:56 +0000
+Received: from AS4PR04MB9362.eurprd04.prod.outlook.com
+ ([fe80::abe7:4a6e:a51:baf0]) by AS4PR04MB9362.eurprd04.prod.outlook.com
+ ([fe80::abe7:4a6e:a51:baf0%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 04:51:56 +0000
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: Potin Lai <potin.lai.pt@gmail.com>
+CC: "alexandre.belloni@bootlin.com" <alexandre.belloni@bootlin.com>,
+	"linux-rtc@vger.kernel.org" <linux-rtc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
+	<krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, Pankit Garg
+	<pankit.garg@nxp.com>, Vikash Bansal <vikash.bansal@nxp.com>, Priyanka Jain
+	<priyanka.jain@nxp.com>, Daniel Aguirre <daniel.aguirre@nxp.com>
+Subject: RE: [EXT] Re: [PATCH v11 2/2] rtc: Add NXP PCF85053 driver support
+Thread-Topic: [EXT] Re: [PATCH v11 2/2] rtc: Add NXP PCF85053 driver support
+Thread-Index: AQHdY6d/97QUVuD570ayX1Pj//AL2LdLfMKAgAERKyA=
+Date: Fri, 4 Dec 2026 04:51:56 +0000
+Message-ID:
+ <AS4PR04MB93628A847F8537387996DA33FB4A2@AS4PR04MB9362.eurprd04.prod.outlook.com>
+References: <20261024110437.2851275-1-lakshay.piplani@nxp.com>
+ <20261024110437.2851275-2-lakshay.piplani@nxp.com>
+ <CAGfYmwU85o1JWUKujGzCNDonv55w+5a6O9Y_QLarAzVWaz5WRg@mail.gmail.com>
+In-Reply-To:
+ <CAGfYmwU85o1JWUKujGzCNDonv55w+5a6O9Y_QLarAzVWaz5WRg@mail.gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Enabled=True;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SetDate=2026-12-04T04:48:20.0000000Z;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Name=NXP
+ Public;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_ContentBits=3;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS4PR04MB9362:EE_|BR2PR04MB612324:EE_
+x-ms-office365-filtering-correlation-id: ed1820dc-e2db-43f3-f971-08df51c252a2
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|1800799024|366016|23010399003|376014|4143699003|22082099003|18002099003|261022113327099003|56012099006|11063799006|261022105027099003|10067099003|261028144727099003|261026121527099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info:
+ kxB3KW97I+XnMW0C6xBwN4uKwi+5LYpgYpITlykYW2V89TVNDPm0zJrKUjfZpOWCmIZTRxMt6lpqwAn/71pG091EMepug7aIVgq1c7IPtFhJit0wwGZUNUzM3W0PbHL4AY7JM8BBRZ+XCaDx0MxJOzBqkHhfKqWXq2KZygCm1zs5cUwJkzizRwsBd9JYTtWu/fHa85ykho9yqAzGvbiAtAPPo+0F0uPnIvVHGnudkOOb5h8fxNdoOkuD/SCt+nfqlcbglikFNJA7sr1su058GTOReSRL8JavQDDlzu1sAak2EasXTc4rBKFX5SmaNkj8wfriaHoinefxMZOPjpt2pIzfgTsmHHEccFw0Bwpn5Cn8I+6G4mu4TPIN6ON05dVq6tjRdnRya8cLgLDBovzE4TOVrYG1kfi6J7T+Aij4xDVYQFLL4EvkLcaDGxJahSwFEQmt9rTsxPwyVyAWv0iS38/dmBBcTZ1Se1C2NUi83yvrso6p0ZmoZGmzFWZhy2+5zbndO3Q2EfAYN+5eXAHrSP4CnuTQBURy3bIdlzVus0/zvrDDuiDsY680zBCoWGOxVRKNJj/cnQJOZh74OCms2oK57kbC3Vs8aNNl0kUv3uWR/TTNz4y9XaBfKUy42oubBIpLdh//P/t1Y6Bzzemh1R8rAfNg2SQSOKNZDBOXn+OZAizpe84gLRPpss11jd115KCyYInE7Oj/hrvUPYjToOT5S7K7fb4ZKFRH2Rz9tX0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS4PR04MB9362.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(366016)(23010399003)(376014)(4143699003)(22082099003)(18002099003)(261022113327099003)(56012099006)(11063799006)(261022105027099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?THlDT2pEa1hyMUVCaXcvSThwN3ZydFNMZUhqbkU0SEQ0N3ZUbkZISjBIUEN1?=
+ =?utf-8?B?Y0RhUFdWdXp0d3g0OS9xY0YzOWx3SUFlUVpoUUhwMGxxS0dJbHNNWUgyMXdu?=
+ =?utf-8?B?UUNYY0NOWEtPdXF2Rzlnd2gxMU1ZY1ErdC9henlTY2RVSDhWbjdPUTNPeU5Y?=
+ =?utf-8?B?UkozeUNDTXN4Z1k3TnZyYUc2MTQxaXYzQ0JZUzhmYjhtWlpUbFJHNGxoazRq?=
+ =?utf-8?B?VFF6SjVydFNUWE9SVG91ZnltVmYvVXVHWUpUTTRuWWJ2cnorSlJpeGRzbXJ3?=
+ =?utf-8?B?TTVuSU44OU01NUNESVdyUnNMOVNrc3BsSUVsM0tya2VSN1Y5MnN1bTRDb2d1?=
+ =?utf-8?B?RFlyVHNnOHNyekcxaFU1amgwQktVRCtQOHk4aklGTW0vaWd4OUwrd0NZRGtw?=
+ =?utf-8?B?V01TZWpLSlB5L2RjWDR1WUJOcWRGU25kcGZGdXh4aUpmVFdSUVpjSFlBV0xQ?=
+ =?utf-8?B?TnBjR3ZTNDI2aTFWd0NFamo3L2E0U3NLWDkrd2YzSUJkaWJ5ZzdFeXJrVG5C?=
+ =?utf-8?B?SnlPaVBIWUt1dnN3cmpRcW5Gbkk3OTl0QmlBcEdSbCsrZ3NPVkNxVCtXRitM?=
+ =?utf-8?B?aVRwV0lJaGFPNTZ2MGdqd2RaaFI0S1JETEdCWmNXbXdKYjY2WW9TcVZqUFBo?=
+ =?utf-8?B?VGVnU0FDblppRVBsa0RKZEtLL3ZLbVlxTG01WDlBdzdIWmdRMkp6S2tNMi9r?=
+ =?utf-8?B?N1lLV2NmTEhkNHZSMzZrdE1MbEd3VkdFV2FCZHJEMnpBQVVhakpEblZYdU5H?=
+ =?utf-8?B?Z25sSDhyWi80Ulp2c05ZOFIrbFI0azdISW9WUGtJWThndmxvcHlTWFgrcEhC?=
+ =?utf-8?B?Z05wRGp3aExqTWRHbFB2dEJtZlRnMVEzQlhiYTBJVDVQTEhOemdWVjcwUnNL?=
+ =?utf-8?B?bDFtVTM2aTNIdUZ3OFVyV0E4blNWSnVubGI1NDVkbmdmTFNaNFNGWkVWeUtm?=
+ =?utf-8?B?TGtMVXMxc2JKK3E4QmVSNzRNMEVVMjBaYVd2cFNiZVRlWjJTcHlybVlRSk9G?=
+ =?utf-8?B?TlBsUCtiT293NzB5bWNvVG1sZFU1dlJISEVDSGRwMHBTVkE2VFFkT0o1em1q?=
+ =?utf-8?B?WWR1SEFKdmxCaTZZSlhiSDJpQ1pwTmJwUzB0T1RCODF6ZFAzcDdPRVZWNFM3?=
+ =?utf-8?B?QU5zSEhISHF3Qko0bHRwbVAyWDZFSGUxVWlTYnFpZVBWQ0RYOGdaamg0Yzdp?=
+ =?utf-8?B?Q1lTL3ZSdjgwS2JSUkhqMWFmNWNBYTNvcmdadWdod2pGdTNBdFByQXIvU3Zj?=
+ =?utf-8?B?c05MUm9vYkJSd2xHOFdRTm03bG1HVmR3dGoxdUNlV1J3M3dwb0JrazBXaUVY?=
+ =?utf-8?B?Z3JoSEc1SVFvbXd2dXZvd2VmYXVwYWJNQ3kvWTgvMGZVOUJsQThQbVRvaVZ2?=
+ =?utf-8?B?Tlp0SDZXSUxkbkpxcUkyNSsyK21kZDlnY0VnYzRhRmxScWRsZUJVQ0VyQjQv?=
+ =?utf-8?B?MjhORDFOMlFaR1V2RzQ4MzRUeUNWZmtRUUdaVmtFaG9XMVNkNWo1VGdQaThh?=
+ =?utf-8?B?RGl2aiszRkh4dGtLSks5OVRMbmtVeU9kUjE2M3ZXZ3NVN2pNQjN3VjVVTnV2?=
+ =?utf-8?B?ek1DdU45VGllZm5mY1lYQ1g5V0hTWm5HSXpPMVgwZWhobis4UzdQaFNvRnBw?=
+ =?utf-8?B?RUd6dmpheUV4R2NwN1hCa1BIelgvbGRwRGhtaWhyVGhIOE9HWDJkQ0JYd1Ft?=
+ =?utf-8?B?NGorR2orc29FRmNiTERDanNPc1FLU1l5NmZxZS84aEVCNFMyZWhMUXNlK016?=
+ =?utf-8?B?QUtvNVZhZ25SMFZOWjZGblQ2VldNRTV4TDZPRkRiVFgwOGF2Y014Mm5wM2l3?=
+ =?utf-8?B?YUxSc2FHOERKQWxlWWgzcEsydmZCN2JwNlFHTkE1WnE2MUxpVGh2ZnNJaGVE?=
+ =?utf-8?B?MXlhaEdiRXA1aXFLUWRjb1MyQ0JxSldHNG1iUi9zY0hWZXJYTVdCNkJHUEJT?=
+ =?utf-8?B?VUNpcmpBa2t3TEZ0OThvSW0wMklZTmdMT3FXaDZWTlUyVTVHS2xza1FzVnpl?=
+ =?utf-8?B?RlJ5amRnSm51Yi9VSnJ3eWgxRGMvazRabGNrcWcycU9iUFg1dkM3SjJCMG1x?=
+ =?utf-8?B?dFBON1FUUjEvaC9HSUZzazFSZUszMXhIRXRBNzhGS05jck9WZEhZSTlOV2xE?=
+ =?utf-8?B?cVlBQkhhWXBuZVMzZU9wWi94eGd1R1MxSlJ4bTRiNUplaVUvVXZEdUwrL1lN?=
+ =?utf-8?B?bXpGdXpsdkp0K3JCMmNsWEZNZGQrNGhLLzZQbDNxVHZRaXhBMW54NXR6S0dC?=
+ =?utf-8?B?d1NXQ1FLLzVkRE9zcEdoSlgxNllocXJvdjVnZENHcElEYThpN1IyOHJpZFlC?=
+ =?utf-8?B?b2JnSndaMnJOR3I3TmQwN3N3Wi8za2Z2RUpyYlkvUTlJVVNRZ0xJZz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,123 +162,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1796344045.git.chuyee@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <cover.1796357900.git.chuyee@google.com>
-Subject: [PATCH v2 0/3] livepatch: make the transition stack check scale with
- patch size
-From: "Zhu, Yi" <chuyee@google.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Wilson Felipe Pereira <wfelipe@google.com>, Dylan Hatch <dylanbhatch@google.com>
-Cc: live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9362.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed1820dc-e2db-43f3-f971-08df51c252a2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 04:51:56.1193
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: BBIypBr3aWTEua/yq0zqqPtfOvJYm1u/lRznSgiUyvxMd3rdAn/dllh+P5zbygBsQEMOefkKJGn801OLAF4baQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2PR04MB612324
 
-During a patching transition, every task's stack is checked against
-every patched function. Two things make that expensive for large
-cumulative livepatches:
-
-- klp_check_stack_func() calls klp_find_ops(), a walk of a global list
-  with one entry per patched function, for every patched function.
-  The per-task check is therefore O(N^2) in the number of patched
-  functions N.
-- Even without that lookup, each task repeats the same O(N * D) scan
-  (D = stack depth), although the forbidden address ranges are the
-  same for all tasks.
-
-The first transition pass runs under read_lock(&tasklist_lock), so on
-large patches this stalls fork() and exit() machine-wide for seconds to
-minutes.
-
-Patch 1 fixes an existing race: since klp_check_stack() can run from
-__klp_sched_try_switch() without klp_mutex, its klp_ops lookup can race
-with klp_module_coming() and klp_module_going() patching and unpatching
-an object of the transition patch, and dereference a NULL or freed
-klp_ops or an emptied func_stack. It makes klp_ops RCU-managed and the
-lookup tolerate a missing klp_ops. Patches 2 and 3 build on it.
-
-Patch 2 keys klp_ops on the patched function in an RCU hash table.
-Patch 3 builds a sorted, RCU-published table of the patched address
-ranges once per transition state change, and looks up each stack entry
-with bsearch(). The per-task cost drops to O(D log N). If the table
-can't be built, the existing per-function check is used.
-
-Testing, on livepatching/for-next (2c3787447317) with and without the
-series, in a 32-vCPU QEMU/KVM guest (Intel Xeon @ 2.60GHz host,
-CONFIG_PREEMPT_LAZY):
-
-- livepatch kselftests, with lockdep, PROVE_RCU and DEBUG_LIST: 39
-  passed, 4 skipped (legacy replace attribute not present), 0 failed on
-  both kernels; no lockdep, RCU or WARN splats.
-- With the same debug options, 300 load/unload cycles of a target module
-  while a transition is held pending by test_klp_callbacks_busy, with 32
-  extra tasks scheduling continuously: no splats.
-- A synthetic target module with N noinline functions and a livepatch
-  replacing all of them; idle threads added to reach the task counts
-  below (v1 numbers; a v2 rerun at 1,000, 5,000 and 10,000 functions
-  matched them). The first klp_try_complete_transition() pass, timed
-  with a kprobe, and the time from insmod until the transition
-  completes:
-
-                      first pass               insmod -> patched
-    N       tasks     base         patched     base        patched
-    100     ~1.9k     19.6 ms      1.7 ms      1.9 s       1.9 s
-    1,000   ~1.9k     3.41 s       1.9 ms      4.9 s       2.9 s
-    2,000   ~1.9k     14.5 s       1.7 ms      17.9 s      4.8 s
-    3,000   ~1.9k     30.7 s       2.2 ms      36.1 s      6.9 s
-    5,000   ~1.9k     156 s        1.8 ms      167 s       11.8 s
-    10,000  ~1.9k     1,069 s      1.8 ms      1,096 s     27.2 s
-    2,000   ~3.4k     25.9 s       3.0 ms      29.3 s      5.0 s
-    2,000   ~50.4k    -            35.5 ms     -           5.5 s
-    10,000  ~50.4k    -            37.5 ms     -           27.8 s
-
-  On base, the first pass triggers soft lockups from 3,000 functions
-  on; with ~3.4k tasks, udev-worker tasks on other CPUs report soft
-  lockups too. The patched kernel shows no soft lockups or RCU stalls
-  in any run. Its remaining insmod time is module loading, symbol
-  resolution and ftrace registration, which this series does not
-  change.
-
-Disabling a large patch has a separate cost: two synchronize_rcu()
-calls per function in the ftrace unregister path. That will be
-addressed separately.
-
-Changes in v2:
-- New patch 1, fixing the klp_ops lookup race above. It predates this
-  series, but v1 patch 1 widened the window by unpublishing a klp_ops
-  before its sleeping ftrace unregistration (Sashiko).
-- Patch 2: keep the unregister-then-unpublish order; the RCU conversion
-  and old_func now come from patch 1.
-- Patch 3: add smp_wmb() between the range table update and the
-  TIF_PATCH_PENDING writes, for reversed transitions (Sashiko).
-- Patch 3: rebuild the table on module load/unload only if the
-  transition patch applies to the module, and not on the
-  klp_module_coming() error path, where it never changed (Sashiko).
-- Patch 3: use rcu_dereference_check() with klp_mutex or a sched RCU
-  read-side section as the condition (Sashiko).
-- Patch 1: set obj->patched with smp_store_release() and read it with
-  smp_load_acquire() in the stack check (Sashiko).
-- Patch 1: mark the lockless func->old_func/new_func accesses against
-  klp_free_object_loaded() with READ_ONCE()/WRITE_ONCE(), and use the
-  immutable ops->old_func after the lookup.
-
-v1: https://lore.kernel.org/all/cover.1796344045.git.chuyee@google.com/
-
-Zhu, Yi (3):
-  livepatch: fix racy klp_ops lookup in klp_check_stack_func()
-  livepatch: look up klp_ops in a hash table
-  livepatch: check task stacks against a sorted range table
-
- kernel/livepatch/core.c       |  29 +++-
- kernel/livepatch/patch.c      |  47 +++++--
- kernel/livepatch/patch.h      |   8 +-
- kernel/livepatch/transition.c | 240 +++++++++++++++++++++++++++++++---
- kernel/livepatch/transition.h |   1 +
- 5 files changed, 288 insertions(+), 37 deletions(-)
-
-
-base-commit: 2c37874473176739f4107c70739a930501d619c8
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+PiBTcGVjaWZpY2FsbHk6DQo+IC0gTGVhdmUgd3JpdGUgb3duZXJzaGlwIHRvIHRoZSBzZWNvbmRh
+cnkgYnVzIChUV08gPSAwKSBieSBkZWZhdWx0Lg0KPiAtIFdoZW4gdGhlIHByaW1hcnkgYnVzIG5l
+ZWRzIHRvIHVwZGF0ZSB0aGUgdGltZSBpbiBzZXRfdGltZSgpLCB0ZW1wb3JhcmlseQ0KPiBjbGFp
+bSBvd25lcnNoaXAgKFRXTyA9IDEpLCB3cml0ZSB0aGUgdGltZSByZWdpc3RlcnMsIGFuZCByZXN0
+b3JlIGl0IGJhY2sgdG8NCj4gVFdPID0gMCBvbmNlIHRoZSB1cGRhdGUgaXMgZmluaXNoZWQuDQo+
+DQo+IFRoaXMgd2F5LCB0aGUgc2Vjb25kYXJ5IGJ1cyBjYW4gdXBkYXRlIHRoZSBSVEMgdGltZSBi
+eSBkZWZhdWx0LCBhbmQgdGhlDQo+IHByaW1hcnkgYnVzIGNhbiBzdGlsbCB1cGRhdGUgaXQgd2hl
+bmV2ZXIgbmVlZGVkIHdpdGhvdXQgcGVybWFuZW50bHkgYmxvY2tpbmcNCj4gdGhlIHNlY29uZGFy
+eSBidXMuDQoNCkhpIFBvdGluLA0KDQpUaGFua3MgZm9yIHRoZSByZXZpZXcgYW5kIGZvciBleHBs
+YWluaW5nIHlvdXIgdXNlIGNhc2UuDQoNCkkgYWdyZWUgdGhhdCBkeW5hbWljIHdyaXRlIG93bmVy
+c2hpcCB3b3VsZCBhbGxvdyBib3RoIGludGVyZmFjZXMgdG8gdXBkYXRlIHRoZSBSVEMgdGltZSB3
+aXRob3V0IHBlcm1hbmVudGx5IGJsb2NraW5nIHRoZSBzZWNvbmRhcnkgaW50ZXJmYWNlLg0KDQpJ
+J2xsIGZvbGxvdyB0aGUgYXBwcm9hY2ggdXNlZCBpbiBydGMtbmN0MzAxOHkuYywga2VlcGluZyBU
+V08gY2xlYXJlZCBieSBkZWZhdWx0IGFuZCB0ZW1wb3JhcmlseSBjbGFpbWluZyB3cml0ZSBvd25l
+cnNoaXAgd2hlbiBzZXR0aW5nIHRoZSB0aW1lIHRocm91Z2ggdGhlIHByaW1hcnkgaW50ZXJmYWNl
+LiBJJ2xsIGFsc28gZW5zdXJlIHRoYXQgb3duZXJzaGlwIGlzIHJlc3RvcmVkIG9uIGVycm9yIHBh
+dGhzLg0KDQpJJ2xsIGluY29ycG9yYXRlIHRoZXNlIGNoYW5nZXMgaW4gdjEyLg0KDQpUaGFua3Ms
+DQpMYWtzaGF5DQoNCk5YUCBQdWJsaWMNCg==
