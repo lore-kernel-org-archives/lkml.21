@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353404;
-	b=XEkc1MfCnE4d5xGt9zzCIgXdFa7xyD/LlzwKThdsBDsuNsvBlkoG+cKA5lS2QnBAPk85
-	 dUBZ3ijuH23Lc4EbOVyDSNjBrIkQysNpiuUnpwifqINWb9WqtU6A/tVqz6OZzO4AQ7CPp
-	 WDn3WqD5RbnocwsqRmW9gPtfhg32rZonF4AjWfb6r1Iz8b84mSFziu4i006/TaasgjXfw
-	 5ZF2+1s88zN+9L+0zX3G4ZL+nkZxmZWcDc6TO7zwSroi6ywoxMMymJk31dpxDhzxfrXS7
-	 h8o6KwvND89m3e09Lv4oZhwV1jqoAPtWhke/S4gN9UhzZIh/q87+4rBgrYodtW2Tt+A==
+	t=1796353472;
+	b=htn7HQtHBI06gTSBK3xLEdOsTlO8H88QKJJor3+D30VUktLKJYd/PDTrJ2E5OZ0wXv5c
+	 mJKwsLAbijD+obXd56I270CrYDxGfk4bDqcQmtZuIn7Rj5KfqPi8Sq94IE6Yhbm5kO4Jw
+	 rOkJqVCWLB0qW+XED6/K/lCBPFpMP2Y+W/cGHLEajEYGbdCXoUyHaQnKinIf12rLlOOG4
+	 0QIsKkNhd9xj+/XIC0igS1g71okdXDba0bZD1njkL92f/6hLSRalw4FbNrendk60nYkpo
+	 k88QXt73UPryM5NuRZr57jPg2AN2f5h+fgi9oWH+R1D+mvDCikMB4FEDVUcpcHtkLFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353404;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8lzKYbO5BQFkulsK2xjo9AvBNW8heBnDf8vueFxQ/xM=;
-	b=CRbY5N2vuI2uDqVYwrBDI512sKcV7AxXXRrvqR3VFrKPYzIMeuh1vuAlhVAJKKPq5E84
-	 zixIG/TvQdH8+llvTEX2XCTd0wAleztKLnxZp353/wq7Sw6EoSHyqKI7GAVMmQgQaAx+O
-	 6LnNoemZyqc4YDGv3YkeWykTFopwifMejNw6pK8o/JNkKjaxabRSGmi1EI4AWpihZ2r62
-	 J1rqUSIjpe6bBjSExJkIJ2/ndmUaWG4n8E+m9we7uT5WmMVBWbJN7npRF+ZJGGJ4bwWgC
-	 JQrJXPHDiQW5GJhrnOuwg87sWKk6Syx0BvdSmjbce7/c4NXMrENMfEQ1uat8VmFHf3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353472;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eZcvnGlgW3QFQbCoXeAjDAEZXlDTCSxMkcwl8DAImms=;
+	b=vCiPgHo+m3kocBQy8xWpupz0KVBZcnoZgJUSXb1OiXBHJFy3I75+zv/sNZHBJhaPtb+I
+	 CFkXULGqZzz/8IyBLLcqsp/PMJGETZOduVx57UoqKn256vULPX9G5acwhjkkrDHDJAOmz
+	 CVmjTE+BZ+r9U7n5aDooU4DDwN2nL7hdm9ojekdlG8KHOLvTpg10s82jzK436truum/yd
+	 lAZApfw3qyfIObVDW5MCg/1NGYXCCkmPiBOunMAYOneb/+tYJm3cWIlxC1X/rEb1z8Efy
+	 RbObMzknxyk4swXs7nKWlcnuRWiyEu09c7TsUTHA9pKtkRCnItYGtKQbrI9u15kBXug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i571Ci1u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OiTXfduT;
+	arc=none smtp.remote-ip=185.70.43.101
+Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A7C606A32D;
-	Fri,  4 Dec 2026 03:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C31606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C31606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i571Ci1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49D81F0092C;
-	Fri,  4 Dec 2026 03:03:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796353404;
-	bh=8lzKYbO5BQFkulsK2xjo9AvBNW8heBnDf8vueFxQ/xM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i571Ci1u2S+m5xv5iuaDRcJ8k7WxP5Ju21cuQFun5yzmWEIqskt1f4vaS5aOCLF07
-	 FlNEvL5WzjcmfDll2npekmIAYCiRN8zZAlnIt5QmoW29tT7nzeTBvlWILip9GEcoC/
-	 xfxH0xTFGLHOt5TotEqyDxYDM5EYm0CaZ8iP5Tw6zwykmcorHbd7utRG0toIOk4rKT
-	 kftFjZqI0bS6BU7p5Ry6Dor/AVSJkndzDv74l0N6/J7AGyQkk6PA4lusmCpj6Y1FVL
-	 Dl94p9vYUjkUJl1dF16Gi3ALiJQqol6gAq87m91daLxxAoCCIJ81Rn6KIZo2cE4mxo
-	 E3r63/jMDnnHQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: rostedt@goodmis.org
-Cc: Shuah Khan <shuah@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 11/15] tracing/filters: Fix error positions in filter parser
-Date: Fri, 04 Dec 2026 12:03:21 +0900
-Message-ID: <undine-1796353401246583418-db928bcff9756d98@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261125205602.3699ba86@robin>
-References: <179323784538.740114.15323117974242744566.stgit@devnote2> <179323794702.740114.679129900715570251.stgit@devnote2> <20261125205602.3699ba86@robin>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=OiTXfduT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796353469; x=1796612669;
+	bh=eZcvnGlgW3QFQbCoXeAjDAEZXlDTCSxMkcwl8DAImms=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=OiTXfduTg96JaSdicg7DHFvLToqmvGqpMtRSYA4k8XD2wpG0lDkNh17MbSVMKlA2w
+	 Y6hskFMCg2Yqz7CH9WhLcehPseF79+vo4w62ke4J/IPi7r9pUZlyNf0/SIBLbDdlx6
+	 mRYHHSyGs1svyow0GJVNM4WIihFuG/WaDf8397Fgo6n2WW5oyEwx01WqbIK+h9mTj1
+	 9nDhJG0q3A17Fp1dK/qyayST3Qy2mHyR96XEsKDI5ndx5J6XDyld0I7i9SrBruP6gM
+	 x5HgGVga5FctHfZHfop0j3UFCmb7tW0Qyf/Y/Zs7zQCTjn4tYZYrSaVzpnRRWPVTqR
+	 IJ4fCGLN+/Pig==
+Date: Fri, 04 Dec 2026 03:04:22 +0000
+To: Hidayath Khan <hidayath@linux.ibm.com>
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Jakub Kicinski <kuba@kernel.org>, Alexandra Winter <wintera@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org
+Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets receive path with the socket lock
+Message-ID: <20261204030412.1230827-1-hexlabsecurity@proton.me>
+In-Reply-To: <05057376-2f04-4643-b8f5-d33f6b273211@linux.ibm.com>
+References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me> <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com> <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com> <05057376-2f04-4643-b8f5-d33f6b273211@linux.ibm.com>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: fb655bd2b7d97b4d0fc776c726aeb6f52c4f50e7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,37 +65,53 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 25 Nov 2026 20:56:02 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu, 29 Oct 2026 10:39:07 +0900
-> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> 
-> > diff --git a/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc b/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc
-> > index 6c190620db47..2c900873ce3c 100644
-> > --- a/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc
-> > +++ b/tools/testing/selftests/ftrace/test.d/ftrace/tracing-error-log.tc
-> > @@ -10,6 +10,6 @@ fail() { #msg
-> >      exit_fail
-> >  }
-> >  
-> > -ftrace_errlog_check 'event filter parse error' '((sig >= 10 && sig < 15) || dsig ^== 17) && comm != bash' 'events/signal/signal_generate/filter'
-> > +ftrace_errlog_check 'event filter parse error' '((sig >= 10 && sig < 15) || ^dsig == 17) && comm != bash' 'events/signal/signal_generate/filter'
-> >  
-> >  exit 0
-> 
-> This causes older kernels to fail.
-> 
-> Is there a way to have it check both?
+On 30/11/26 2:04 pm, Hidayath Khan wrote:
+> Here are the Stage 1 v4 patch series results from the z/VM machine.
 
-Yes, I made a patch [1] to support multiple carets.
+Thanks for the run, and for the three 300 s runs of msglimit_bound.
+v5 cites it: https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-0-=
+0bce531e20d0@proton.me/
 
-[1] https://lore.kernel.org/all/179622480672.618733.5201288220652463257.stgit@devnote2/
+> In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL an=
+d
+> tracker is never set, and the netdev_put() at the end still runs. Harmles=
+s,
+> since netdev_put() tests dev first, but should it be under if (dev) rathe=
+r
+> than passing the address of an uninitialised local?
 
-Let me update remaining patches with this test updates.
+Yes. It is under if (dev) in v5.
 
-Thank you,
+> afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in softirq,
+> while iucv_sock_listen() writes it plainly under lock_sock().
+[...]
+> Should both be marked again?
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Both are marked in v5: READ_ONCE() in afiucv_hs_backlog_add() and
+WRITE_ONCE() in iucv_sock_listen(). The object code of the KCSAN
+build changes with either one, and the object code of the KASAN build
+changes with neither, so it is annotation only, as you say.
+
+On 30/11/26 9:14 pm, Hidayath Khan wrote:
+> The series should go to stable as a unit. Could you say in each
+> changelog why the patch is needed in stable ? Is 5/8 included as a
+> prerequisite ?
+
+I added no sentence on stable to the changelogs in v5: all but 5/10 and
+10/10 say what a user of a released kernel sees without the patch, and I
+write the series for mainline. What goes to stable, and when, is yours
+and the stable maintainers' call. 5/10 (v4's 5/8) is a prerequisite of
+6/10 and nothing else: it moves code and changes no behaviour, and its
+stable tag says so.
+
+On 01/12/26 11:15 am, Hidayath Khan wrote:
+> The msglimit_bound bracket, 1 lost in 6297 cycles, is from v1 of the
+> series, not from net-next.
+
+Noted. v5 does not use that number.
+
+Thanks,
+Bryam
 
