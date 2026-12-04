@@ -1,86 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424169;
-	b=k9UQfQllK7FU7iDpUbK/bm8hveBt5rIXgkaxDZkJVs2aqBpDiSB+UAvAE7x/tR8AbuxA
-	 uwb6GBP+CyUgdbtWvPosWSi5DywFy+HGkD6jPkcHQmPZjzDY7cK6C4frvK4BoZ4avPu0/
-	 l2aCSppVdO2x0fIuYLROren1cmJ0CfetQaXkD2W7Fgs4Y3WRVEjqOmeqCvhf9K+T5g5tY
-	 j5M1eu/feL/meza05PGkPKm2x7+ry193Ah5kt5n2kNZPjLCXGz7hP2aHxjJnfB/TmdPqZ
-	 1LWLk6lH4JDi263nAeBf8cfC5doUUqN7SAUfRQqkVQOZCoany+v52jo4GNEjCgQXUCg==
+	t=1796424206;
+	b=bkgja4Z/Lg/EJ9cvEsFEOaY6yz17XRyQmy/zAL32mblstRrbGOYyVEfhhxa8FPRLoGde
+	 jtokS384Vj4ICvISwZ3qmLa8LJj0GKcf8kGm7SCLUSvcBsSq7qmjY+mUBdItC0wxqRTkm
+	 dw3b9fNZC3FXGrBSKCVWdkLu6qhR7E0628okomZ6KgZNMn00J5yxMzP4MDqnX1UcOg1Hw
+	 EA3162VrI72q76TRlyHHwKuxTStCGuIm5iveNWgVyiJMbba+kj7h1NMqpJDY0cOdw38pn
+	 VoVLr0mzA37BKz6Lw0BY70WSGxB/tQ29TQWkXw+Y2BxYYxC46gV6xdpzKHAdMCb/amQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-	b=FXcW8HUPJRYwtBuxlrfQfxQkbKs24SjaOmW5akHTReOu19Ozqizo8WM+mHiD7oqTJNrO
-	 pDD4t8EyeT9/uI2gjlHAdauz8mrNi2nNnQ9RT0KgpCqtDvl8a7PsnyUGvnpBMANvR5zVK
-	 RQ5dFTvm64d+3XWTGFPXKvNREH4EpR9870Rec1pJL5fA0NuoLU+40CqZwU6fc3qomi06O
-	 CMtXy6klhjxe3SShREVOaViLeCWxQ5YAAH2fqz/iyW+M83l9cMRiOFynpav7j/ziZUFFT
-	 tT37Q2CxxzEuf1VYIvf09Z67autcynYLrEVunAvZWnE+TfRQFiwF0eatDCJugUJRrBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424206;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9vlpOU2oUgmcTueue7ZmXNtmXvW+lsf6uocZvn+rSsM=;
+	b=oqha0rRFtWOVtxJQrvKfA+elooK+TQlUkU3pGbJvFVtjMQVMd23BmbL5ChsxC7+6YD3N
+	 BvA4QInKd5VNbqblOacv9LR/4FHmCL23W16Sx7RYCfM+llbzw9A+4i4D01VTcu1/kEk/D
+	 oMiOa2lGrClgjvWjwrmHYpx5vJkm4oUQ54z1FSq54wJGW4o71ywsn9LQ5OzWm/JOaTKTS
+	 evtiSTyQdwIWYiurnoxKCL/AUU6RBHTJGdGzDIleBS6EFYAa89X2vHfSjsEuZd14FCA/O
+	 n+S2CdKjEfArrYdsvuh/tcnZ7rFJY7MjpxMulbZHtd/J3B1bFYcstLTS2seaYv+1X3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9MpnVdT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1111C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1111C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5FCC606A322;
+	Fri,  4 Dec 2026 22:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u+Oag4YA
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so10273725e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:42:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796424167; x=1797028967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-        b=u+Oag4YAkcr18XF0BaFWeYTpY/3IWAq4DmjRvjuREEvCAoqiu3adyYmK0pDvgc80EX
-         WMsYOWdC6Bk5F7fZ3FSaCt0VIOQUg5CkSLg82Rnnn1j2WlWnV67vaGlUHhh0uUEpYKwd
-         lq0IcZ8eXtkQmz6mxHIrOP8J2lzXupv1NtfqoCMNdKdS9HvFtohJsCg33c7/Z7GP9/8l
-         UPE7ZEXMcUK3zstKh0SD7BJN1r2kV+FRhmdOaCvOxwONqpioaSVXZEuo95n8htKPC9Ox
-         rj1hZDS58Z3q+QRGrEiBIssRDB75k+4kxgGJD8HA+cwUzRyGulzbUoWPsPtc9osnVK2X
-         nfSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424167; x=1797028967;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=48GkOHqexmMHYRBFQDSPm111I1QJcIH96x2+dGq/G0c=;
-        b=c5Pj/IRKzshcQH3mzs8p5GYEqEz1jiB4nqFU85zpbmQsGS0iiog9fPlxe6U/UOcAG2
-         q5qCkrcSIqSlSFid06rBgANDsUjFwGWBBisfILUzlWsva6O7bBApPZFLD9m/d8eMSOR+
-         Y0TPrTVjr24iETlXBJDhoSNy4PNCRRxNuj5Mq4d6rQ2M5dmh8LQY4vQbJxNDdwoQNEXL
-         SE8OzBE851AOkTd65mywB6LJ+P8bUIHmx+Juwp8bdOicI1DqCb+hLgrMJCpOZS268LMN
-         RAgiapea1RRDwhS6C+lT/R6+xZ72mXSEDjWmKPfSFcRIHWUMovF225e7nC2dM7FJzc6W
-         yI1g==
-X-Forwarded-Encrypted: i=1; AL+hErHRejWdNvBqXvrwwAkmrzCnuBJllR44yFr7TocyPpdH9mS0UqDAffb9xW15PNuXmFW1t7mpziBPgh8uUOw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//GD0iy0481Z10TpgB7+EcKw0hwvjmw1yty8dwGnEZCajt9jow
-	8c9aQDJBeWCO2oxZ0hJaXWLnc47RXoV2iX9jFDq5f/EUQSDYvYD9NQCAKazHZmWSZQM=
-X-Gm-Gg: AZFdTZcQD8JIJN+LTadDFpuYjzfsYENIrma3dwPzDGHxUmbESoTzVV5jgV9mL+h1d/L
-	qlfZ8g8gKmYVR+H0M8P9iHKK7RMaQP+aqAGsaSbCh+Y4qe342PtfiyFH/mAc7QCkClvhf+htXj4
-	OSBJeIefcxNkkNchOeeoCLuQDflLNCwuM9JA0UD6rKrFDOZdabSsrnje4dkrK//6DQkDuUIrqsX
-	T6OkwiK7Yy53c5hhRLydmqOUXZCKkbbIImPR6qO0ApEScPJAex/3E5TtBfVJS7SrhwZi+7/4H1o
-	AY6YWygr3T5LrY66n098YI0k4DOiE9d0XjObYC9olAHYM2O9TIYfgN0+4pCsmxcOtrtuJrUU738
-	BwNU2Jvo41Kz13R5iz5JujwamrKIwvhmUD6swjlA/D9qxb5tPJEOUhU9fo1iUbDldm8vyMBPItc
-	3ES0YjYfXBk5uWy9nRC37lgq8Q+s0KjicPLFt7la+Ul9PhkB8x8OmGcUzZuV6gTo0fc0Sm6RgSK
-	PIENg2Ej4YOOWvkjuP3vUAfvLVq5c4gajaYH5GaRMz+0yX1moR2gLlIB3pJ56fn8NaBPZxa7UBJ
-	0f+2fBjnveetYtIq11hUqjeBrKxO10RmZdNQS4Y9
-X-Received: by 2002:a05:600c:a0c:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bbeb8c97camr67023875e9.16.1796424167408;
-        Fri, 04 Dec 2026 14:42:47 -0800 (PST)
-Received: from [192.168.0.167] ([51.37.247.239])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm180852025e9.15.2026.12.04.14.42.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 14:42:46 -0800 (PST)
-Message-ID: <ab5b9790-26f7-4cb5-a278-5f54657e36b9@linaro.org>
-Date: Fri, 4 Dec 2026 22:42:44 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9MpnVdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375E61F00936;
+	Fri,  4 Dec 2026 22:43:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796424206;
+	bh=9vlpOU2oUgmcTueue7ZmXNtmXvW+lsf6uocZvn+rSsM=;
+	h=From:To:Cc:Subject:Date;
+	b=d9MpnVdThMc+QfNq71QWMS4m4rPdNBPCbyTrI1Y/UHDdcf+wJ/If9D8A9SlONlh+l
+	 bLKLbg5XqcAQPOsNTgOi6vGdVp4DvP5imIszfKWLvgLepGccLdk30PcOV2F2yijFUd
+	 eF2bn2X+FqToitwG4gABDRokPNL13Yw6ItfM1wyHb7y/za1T4782N6GWxCk6sTRXXV
+	 N6m2w6PHFcVPmogp1IgmSYIYFtFxWMrzr/sDtZMlEomt00B8YlimbURFTzRoYL5BVP
+	 i0/FC53QztoJQ6O5tN4nqlMNhSIvw4hHEeMXa2o4brlRvgqS6BAirhaCHJoNGqdDZo
+	 f/yKlSuoKxRiA==
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] MAINTAINERS: Add Marek Szyprowski as DT reserved-memory reviewer
+Date: Fri,  4 Dec 2026 16:43:11 -0600
+Message-ID: <20261204224311.1662421-1-robh@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,54 +56,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] clk: qcom: gcc-msm8953: fix csi_phytimer_clk_src
- 100MHz parent
-To: Hikmah Gumelar <hikmahgumelar@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
- Tuan Kiet Huynh <huynhtuankiet33@gmail.com>, linux-arm-msm@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261204-xiaomi-tissot-lkml-v6-v6-0-385bf76f42d5@gmail.com>
- <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261204-xiaomi-tissot-lkml-v6-v6-1-385bf76f42d5@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 04/12/2026 13:49, Hikmah Gumelar wrote:
-> The 100 MHz entry in ftbl_csi_phytimer_clk_src selects P_GPLL0_DIV2
-> with a divider of 4, leaving gcc_camss_csi0phytimer_clk stuck off on
-> MSM8953 platforms.
-> 
-> Switch the 100 MHz parent to P_GPLL0 with a divider of 8 (800 MHz / 8 =
-> 100 MHz), matching the downstream MSM8953 GCC clock table and verified
-> on MSM8953 hardware with CAMSS CSIPHY enabled.
-> 
-> Fixes: 9bb6cfc3c77e ("clk: qcom: Add Global Clock Controller driver for MSM8953")
-> Signed-off-by: Hikmah Gumelar <hikmahgumelar@gmail.com>
-> ---
->   drivers/clk/qcom/gcc-msm8953.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/clk/qcom/gcc-msm8953.c b/drivers/clk/qcom/gcc-msm8953.c
-> index 8fe1d3e421440c42e50fdee1ccfc8cc91794707e..8aec5600e8375752a7882f15fb978bad5309da28 100644
-> --- a/drivers/clk/qcom/gcc-msm8953.c
-> +++ b/drivers/clk/qcom/gcc-msm8953.c
-> @@ -964,7 +964,7 @@ static struct clk_rcg2 csi2p_clk_src = {
->   };
->   
->   static const struct freq_tbl ftbl_csi_phytimer_clk_src[] = {
-> -	F(100000000, P_GPLL0_DIV2, 4, 0, 0),
-> +	F(100000000, P_GPLL0, 8, 0, 0),
->   	F(200000000, P_GPLL0, 4, 0, 0),
->   	F(266670000, P_GPLL0, 3, 0, 0),
->   	{ }
-> 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Marek Szyprowski wrote and now re-wrote most of the DT reserved-memory
+handling code and agreed to be a reviewer for it.
+
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+---
+I meant to add this when applying the series[1] discussing it.
+
+[1] https://lore.kernel.org/all/e42637d0-c800-48fe-b943-4ec6ac540d82@samsung.com/
+---
+ MAINTAINERS | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 56844fb31dab..61518183ab35 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20940,6 +20940,7 @@ F:	include/linux/oa_tc6.h
+ OPEN FIRMWARE AND FLATTENED DEVICE TREE
+ M:	Rob Herring <robh@kernel.org>
+ M:	Saravana Kannan <saravanak@kernel.org>
++R:	Marek Szyprowski <m.szyprowski@samsung.com>
+ L:	devicetree@vger.kernel.org
+ S:	Maintained
+ Q:	http://patchwork.kernel.org/project/devicetree/list/
+-- 
+2.53.0
+
