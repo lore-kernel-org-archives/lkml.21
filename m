@@ -1,88 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413643;
-	b=JsWP0zQZB197j24aExaUGVy9O8EjW7r5pF8IokMZ8S4oXLZBhDNiim5Q4LECPTBJHR0o
-	 JXhqId3WyI+6ywnDZ92Faz6tOcjA5MO2mqBKB4XFdD7o4HaRiEh1ZX1bl0zffOds5ElaB
-	 VtpLCe2Ee5YRuQtUfJHwIQD1Fy7Rj/He2alSl0DQuuWXHDLNFpxwDYD/IIvjzBW1N81Sv
-	 q3ob7KrTDOdHgeB4YzKlPPKxSTrxJrSoH5H8leRGGgu3M10a2OE0Kh43yBKi+HMwhLiHO
-	 tcHm3dkdl0rMRvH2cQ7CDCjDrn0sYMOYRqTQ2SSy4xyAbG2BrWh+kJsZZZETK2APEhw==
+	t=1796413648;
+	b=PpUkEMNWHB0rS9Sby83SK8CeSddGiCtW3ADfd2+ykgUXEAFJ/yqPniHaLFpb8+oFhU/x
+	 WZ+ZlxOUhpA+GMrF7Ju5Hf59bc/QE0csjGXGaaX5AWtJkMx3J8J2+MOkE02v7qeHU4jEf
+	 /t298Wh/3gYodXgdUrsD7WbRHEPgGUYfonO8Q2nhsCDWl4Tn9EsmqZ07uLQIhYkq3sQMM
+	 87uZEbxRCZfOUepv05JMt+QtskaN3IVDDs4d1IjOLUJnNIH22PEkDh/i01rQmQir9obPU
+	 uRM8UkZGzhEIqGT5qUYU7meqfi2AVUQ6Rx7kpzedwJIdqKQykZ+4NNImSkfBAibSfgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413643;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=D+sNniMbpApwM3kpcLgb9YzE/k/BVvS8ojR2pQfAN8s=;
-	b=0GxrMQkKSvhA1t35E42DAFlNvbZs0U0BEX5NmzPmkkcr32392gNGl2GQHnSTYMU0mIiP
-	 /09IXu5l7nM2abL8O+2b0SUAgoOBqttSycumTQX8QviLb2l1KJhL+rtvNMoPRJ792MyUY
-	 Mnal7MmjhzJduPqmaYXF5DXZWnmzMQTaLgaGm8nAGEF+n832bC6ntPWQyJqglGJJx7ZHm
-	 4F5r03L6fW6JK4dteQOR+Nqmj2e7n98jUIGKzsNPwokGr18DQ8NAn4Mk8DElJymc32QIa
-	 jTd1qDo9XA4vb1ofm2fF12qpdgw5MkN3ULxq9uQamzP9WDChG085u3Hd7Iiztd+bAQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413648;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
+	b=mjGnoqBlZzB/0z3PAr6U7263QV+sZ1Qi8bf3pi4T1lXhOzuIFnOf1/BXNNdVgkoiqb9m
+	 BDOVp8NHEu95elDmCLluFjXs6JrpvtmvLSM/NMuC85OHAcM8ITpLkVABTXAK1fO+HhTwb
+	 FrMYl7XFdqsO6xCCnxwrYIWw/VIersi1w4sds0X4DzrlJKCWF2AjvAuTQvEMa+9XOLA3i
+	 FoSAKJNOKMshNWu/A6Or5Z/rwb5xxS+CYKuVTTZPd+hgX+O1if4Co5+RRozKdXzitDYtn
+	 WL0M5koP2tlwa2fvwxcRf7sSrrmyjkAAAdJEJv7emB3hEI61WMSevrQbIHouZ+KHc4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K/eI6QvC";
-	arc=none smtp.remote-ip=209.85.160.194
-Received: from mail-qt1-f194.google.com (mail-qt1-f194.google.com [209.85.160.194])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79716606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79716606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC23606A336;
+	Fri,  4 Dec 2026 19:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC23606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K/eI6QvC
-Received: by mail-qt1-f194.google.com with SMTP id d75a77b69052e-55db674106fso13215391cf.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:47:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796413642; x=1797018442; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D+sNniMbpApwM3kpcLgb9YzE/k/BVvS8ojR2pQfAN8s=;
-        b=K/eI6QvCyunVPNnfqJpynJah9A9W/QsCuZMXSt2hVpZx0wFv88QVSP42Z80synhM2r
-         /bch55Dmz7ImLTJh4jys6sXaQuyoYRISlEVUj4pcNZHNHrvzSrkTs2bYbwcy3/r6BxQi
-         lQf8wzTfz3aJACyFVyQsNLb1EVdDNqd8loBut15d+ScagWZZ4Lp1erH5IvdafDFK+//A
-         aYEh7NVBns5zQTqb46NwVFdd3zsut8YlrbyLYuyyjtMZiS0z5nto7BYPpReSXdcKu34J
-         6+7K/S+hsGNClkRTSYIwtuYJnFf+oEAOOtQ1t0CMs6cXmWaDe3+pIdwBNu8LVFO6MqZq
-         QzOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796413642; x=1797018442;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D+sNniMbpApwM3kpcLgb9YzE/k/BVvS8ojR2pQfAN8s=;
-        b=BC+bRzAwCimnZILEIvqM6T6q6Vi/rb/jijThQFBpr9ezWPZyLLPh4VxEY6i8mCXG9K
-         Kmwtp+03H3ZeCEcweUatiEQzvEE0wMhN2u+nSFYEWm7jJ8SwiKKCC8MBaNYiHseNEfcw
-         JhfKVNweY4EPAg0oyDbdGsRyY0kED5pPqsvVC5colmuoTMyNlp41ah/LVuNRJg2egd3d
-         nH6Pr9teVEAL8dQvyQzU+O8CMJJMKu5OpMKVvZ4fDF242lc/A5Q4tdX6MOCCAsc0jMGW
-         SpggSUC0r3dSx6aT1cW504ME8tcgviHS2GhnSXJHEshWjrZ7JPwlc4wNyJE92ewlxK8Z
-         YlaQ==
-X-Forwarded-Encrypted: i=1; AL+hErERk17HveMMcSq4TEftqNIcF5OWWcJa5NK6uMGCseGxd+JutwFSwGbipz8CmOnZn3PNWGvA2zYppHLsNFY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81beKmJv/+YPikyCoHcnppXCSF1NAJbZfntkfaDDUrbmfk4oC0
-	pNOuvQ1AUR9ULOs/buEWS2cDTbb88v+0KVP+A1QB142p8ZPYF/kHA35u
-X-Gm-Gg: AZFdTZc5es+RqCGdnUTKJFApciJy4amA89rKkDKhG/wuLccrH0oBhuzOIH/z7N601j8
-	gdVvYqPW23jbU43KfvNLG4Twvpb+q2KFCWi8yuwi9fPP8/fRSea9MAngfaoi20ua9dlTyqsgPOG
-	vslvYX7WoU1tCqKhwZ2vO7gO3NazKE0btaZkthubmUt/NWyigVidyzB5UcAB+yt2ou629aRiw5P
-	B8Ag/HOzWvZuT+rh7OxJkeI8DoJArfEpfyXHijZjo1ZMsJk6CUqSa1YVUZ3M9+7X/ZTMKVAj7f0
-	K/g5QyI87JAF0INDS6NpmpS12sNcV1XZTQ3zN2CRKWctZLemzixbrQfM1f50Du0Wx0oj3IWBDNY
-	jBckU6fZgoKpgtrR/K8Lnup+Rj5V5wn1xdkmxLXNS4IXxTdq6jB8+2VccYbHe5OuRxwgtALN8+q
-	+FwsOvwY7fV0Gl9ce5HVVsch4K++LfGP990/xXHMDc1+HWyaji6XD6Oq0U8/FIuStVxznmQTVkI
-	pCcA5ftAs+XVatc+E18o9yu/nEkFOeMDvqYA99Umgphd79EsqxvsXVqseIJhe0jInk2u5zy2bTq
-	XnDOTk0+lkbt19hpSq+o6gjmM9ES7caNEFA=
-X-Received: by 2002:a05:622a:c01:b0:547:9b43:b1b1 with SMTP id d75a77b69052e-55e28256518mr101596481cf.12.1796413642257;
-        Fri, 04 Dec 2026 11:47:22 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e366710d8sm27347851cf.21.2026.12.04.11.47.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 11:47:21 -0800 (PST)
-Message-ID: <53800e01-0902-4dd2-b609-12e797734c55@gmail.com>
-Date: Fri, 4 Dec 2026 14:47:20 -0500
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796413648; x=1827949648;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
+  b=nxvc7uKGGjDTe5FNsj0ZNVnb+g0aQFOidy7JLwlELK2QFMp+bqfbagzm
+   XsG/a3bOdVXd7Y1tXBFaYigt/a1wL+AgahFUdY7VMU2yZirkTUn3STiAi
+   KOY7ZhE4zsSgsw4tr1xJsz+oUjy4bFBUTu7N9qoG1nbWp19+pypfSOp65
+   7QB25XDUuOxX8CN3w8S0TW0w7HDozi1grt/+hUXLcdRR40gzDcngSJT/6
+   yAQTKk/jQozTzR5Zuw5yF1wP8s1KG4KRbIqEve1A6LbItylclRcJfFbUW
+   HImRj3fx0FJO3S4NbQQ8nj1410sM6lVFD1VW2x1TXP3K3lnlzfHQPIDOk
+   g==;
+X-CSE-ConnectionGUID: ZnPIqfeURriDWNMDOHpS9w==
+X-CSE-MsgGUID: 9gEjTlKtRYi+pNRSIXmp0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5411996"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5411996"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:21 -0800
+X-CSE-ConnectionGUID: QYswNzctQougC5NKled7Iw==
+X-CSE-MsgGUID: oKW2u2rKQvyHswl9qTW3xw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14722378"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:17 -0800
+Date: Fri, 4 Dec 2026 21:47:14 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axMYwoqm-MtmhL6_@ashevche-desk.local>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,57 +84,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: Chuck Lever <cel@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
- linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
- Martin Belanger <martin.belanger@dell.com>,
- Daniel Pereira <danielmaraboo@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
- <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
- <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com> <axL2iyuw7WxHz3Zp@krikkit>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <axL2iyuw7WxHz3Zp@krikkit>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Sabrina,
+On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
+> 
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
+> 
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> 
+> Move device_remove_software_node() after platform_device_unregister()
+> (device_for_each_child_reverse() holds a reference on dev throughout
+> mfd_remove_devices_fn()). Because acpi_unbind_one() calls
+> set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
+> when fn == dev->parent->fwnode, also clear the parent's secondary
+> fwnode when the child shared its parent's fwnode so rebinding does
+> not fail with -EBUSY.
 
-On 12/4/26 12:21, Sabrina Dubroca wrote:
-> This is in (slow) progress, and includes KeyUpdate support, which is
-> quite complex:
->
-https://lore.kernel.org/all/20260917224355.2288021-1-rjethwani@purestorage.com/
->
-> Since TLS offload is currently transparent to users, we want it to
-> also be transparent for 1.3.
+I believe it's a local hack against bigger issue which is discussed here
+https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
 
-Thank you, I had missed this series. It corrects what I wrote to
-Chuck: the device path does not need a new driver op. In v17 the
-rekey goes through the TLS_TX/TLS_RX setsockopt update, and the
-device code installs the key.
+I Cc'ed people from that thread. Meanwhile, can you test the proposed series
+and confirm if it fixes your issue or not?
 
-The in-kernel KeyUpdate will install its keys through the same path
-as that update, instead of calling tls_set_sw_offload() directly.
-Then an offloaded socket gets KeyUpdate without extra code, and
-offload stays transparent.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-> If you have time, you could run some tests using those patches.
 
-I do not have a NIC with TLS offload at the moment. If I get access
-to one, I will test the series.
-
-Martin
