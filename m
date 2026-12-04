@@ -1,80 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365319;
-	b=btPP/mvFFPQye6sCMFsVSQkKCx6BJHtwS9zmLEmWiPis7pwFTb173uBwwx8sXmabgUok
-	 Y/Obt4IDrl4MN3twMquW3GGJ9zpiBK7ezgvX/xzi8Y9yk+mCjz+B6WZpB6rIgllqxJrwP
-	 BqO2JMEmA5rBpCB0uJMV/JXufbizjC7vjsGCNmmn9PARJDYlz7//+aqsT1CLup2x5Khk7
-	 88FgbXCsE6G9vGVV3Fg3CAbnIodbvjGrMGNB6THzjsuYhl9CG62hXLIIPfVBj6Mo44d6y
-	 6YDaLkKnDkbbXUCU+nkfWe6jx1iW1qAagQG8pPqWC4mPvc25OnXqvNCJ2gHxGi6MXcg==
+	t=1796365353;
+	b=GeyPn/kj/J7QNvsa6JEeL31Dskbpw3vJCWzmjhYlZXul0jasYv/N/6SQ8Bvu1ed3MJEV
+	 EBvnsftG6PXLivQyGqeqrhUErKAKHYW7h6nrFVWjYgzsovwm0cu0puLQ2ATMlQ+D6pqWk
+	 ui5+fyGLdMvn6hGjKPW5R+X6/ICIbipCSFadLf6m2ZUWdXrILFsaif/eZ7zIF/KXwc5L7
+	 6M4d7RH/juiXaKgGBU4DOFNeswXRM9wOv0/rd7LNhzMfHFEAV6Scuv8USBPLj12Cdp4sO
+	 KyBjBPIwl5DMM8tRZyEUcestuf/vtsy3DJNQG/92RjlutYiloljhz6v0DXfvQc8+cWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365319;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=3/Lf2dCkx43KXlLSSzlyC5Xi+D42rzLrH842wdkTgLk=;
-	b=g7eK1jon0nGu8R+hSTK8p15XQ9yWfT5/gr95+klRq+yQkgeSiFNTUcj32fIeRTEwjWrj
-	 CKPFwuxVZizpdvjKcyCCq+SNshHVqYvqbja+YCoL4bK/Ct1dXX21M6rDvduE1mrMWDjAF
-	 ivKSfXgXRbdevLEqQBiiKHYYeuNtCEkQzY41Hssh8chrI4FO1ey5ee4HV7ENt9uTqq6XZ
-	 XxKdOmRrWJSDN6UjTmY/J4shY+cGJmu+c5pikHrlIbYbbMcmTmo1zvako5VNjrlRfb+YV
-	 Z9htIDYaLb0rcnVZYWi00dcXKyNo4TpF6ULAe10e4rO9MXhReY+gyzWOjWkUfj2VVrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365353;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=OovYQsjqKaBgaLwm7xz3uA/zSlTnuAdaOqAcxFs1eEY=;
+	b=HpAqHyDfClby2lw4Xb97GO1Pf5Yb3/dZ1SyJpLyTaQjzbRYiputVLvTpzHboCGPgzwGK
+	 ne9raBYxaKe7DKwdJ+WrHOTHZO/k0iPkE5Nq/vpG7Hwz5zZUZDF6BkcWtkhkcRK9g8NNW
+	 04UgNd64/tNI6dC6HuEVRushbFb+ze4eP6muG25bjS+ZC8tnBfhwA15T+QzLAqS30NoIU
+	 1xuLrzwqzyQb1cO/60CZgX7VjL3hkeIKqdka/SACWCN56ZUmFk5HRBcHE+9RwdczdoPIQ
+	 3JOiiJNh0m1dfrwTuP41SnllAMDps3UOOoxi/zAEwZzZ2OM/Nd/ayVaThkuThMrqJMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="PCg/ucVx";
-	arc=none smtp.remote-ip=66.163.184.199
-Received: from sonic301-30.consmr.mail.ne1.yahoo.com (sonic301-30.consmr.mail.ne1.yahoo.com [66.163.184.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ci6i8uR6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eShjKNs7;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC47606A689
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC47606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4398E606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4398E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=PCg/ucVx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796365317; bh=3/Lf2dCkx43KXlLSSzlyC5Xi+D42rzLrH842wdkTgLk=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=PCg/ucVxjKSf5TLo4NA/tHKYYV8wwPhZoT25+lXqp8N0umrsEPwYm417VeWrnXspPoax1J8BGVqPSQ1lNST8L+Gfdo9KeDZ5qZFhwfLEaJL3O5EC72K8FtQ41q833sbr+CbR70kUMM/w+6w2S41toPX3NPU+WvIxum2N9N1wyOkbbvOXJS4pPGXeEbS6Z7QEye51d9rOIUSFrPMjHduo0XbjiHLbK+iCSOap4idAMBnQjBfueRkewjpl6pkt+mhFSnvMfQdwvyYufGKmTwY6KUBxWdr2t0SMgSZXpwp7gXsFkMOxh+I70rgc3EtpzS0hgvnaDhfV/zgAlV4sSk9FCQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796365317; bh=8mn7v/UIzymo8CRGo2tW2pYg5oSWmV2UHgRRpoM+82C=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=NXsRWw8WrVE1xc69JmHFeWUwTKD7E0Pa6d8Kix3jY5lGoA/Z7ImXFGDwupctmrGyOYa6f3t91ObyELvjqFoaM2FERUWdishLUzy+8wtoJ40NA4E2q/3F2k67ROxNoCgPdz4EM6ofnKDXw48NYtKMeLL3xcRIGJ2pIkSX9H4ByyD0tBuKKQvp6mHMBP3K5Zg3ynNk1p888UbZ0rYjxX2w+iCixs4xPBwAB0BiVcZrv8lscBXRpRQXzdco5bnxhnTfrImPe5eS5zmwnKu99SPkzSx5S4tA4rJ8NtajmOuK1pjawsoUmtqeiCbp0ZKdykoBZzOLWXa5bt2uLMdKQGvxqw==
-X-YMail-OSG: HeFuUeYVM1kqqGhkIVkKA.JSOWyamWBO4AA9O6tpLTScTG2NBBNmZwJtl1Cyr4i
- DbjkbQCIM8zucyDa6MzvYFLc9i1b5ieoYifg9be5Oim4FoWS1u0cdSwWxsri7yZW3ufMgVroLPuD
- FF3Czly8XllrRcG4HSlrK9ETnePMFf0tCnSErt4Wlz8wYBEyTiz2daakT3dHfYiDp0U4BMSNhkjw
- NO00nnD5.n4Y9grodcC5OFeoXp.uBZ188rpgs.RzGCPkMu9FVpp6DjTBVGk0Vc4XhZ7YDsBARMAy
- ZuNdcJcGVRuq_wZ5trzZhFz_WAQBnKUa7iR47T2BSjIp2wdxAiHMIzOXIob6Odzp7GpkLZ8MS_vy
- _TtqzpMTUJZRWHH2DFmdcCWV4LTrMc_HP6Mvgq0Ko2eGM_P0jQSlHwYpfgeA9thpPfQR.KP8pKxe
- BwfqPg2pxNelEfhGV4FwSPJtJm6.__ASqCEbWv2f3Kw3dk1uisW4cE8AvkE1Nu9w6hkUhwUkALnw
- 3mm.7u582MO.NCa7MFRGel7wPhI00UA4NverxC1EzVD.dvAvH7q.zWZGEtIbxt_yXIGBwK.kXqqF
- _bh2FlJNUGaelhbtOP0jsJn60RRJcorEgqRArDLrsbpBzhGpMj.0PAJ_7SXRnH.cys5_2KDD3d_T
- vJQs8PrT2hKk96nn8QCGA8wBgL09bdH.XebyprEo8sCXwdcjhbT_6lnHH7AMoeOv1rbNc9sDXGsy
- VBN2Us98_PHmmSk9oi7R2GhsEgR_yDFP22d8oMMYrB1mWzu_S0oqlypcUUNErw4lLC65ucty7ynG
- QVgC85Hw2zE.S_ilgV5Hi4NuATuRxwcRrK_ChNKpCavaup5zr26OWX8hEyY6cVzTGoKnKWQDWhXs
- WhQ3tlXldUP1EIELNHFEk3LmELX2Nw8mHfNLqaqK6pElmojm5yKnqFKdBp8pC19kjLr4HXxg0kKY
- SS9XdODalprohepvGd1QK_B4v.DN2gwsJBSkwwpgSCL6WO69cOuD092KJ4ydPBIKaCJI0Yw5ADaF
- A8sXe1LFCw44jYJD4fMkU7_W8dVq0jE6l0_ihPyS1ytVByoiilXia3D96CenDhlTpgkChXqvagmM
- D8tzAtSLPHUVrW1xJdYyl5T7FVKbItNw.UlJ7zwB3ST3l5T_OCSkSC9W.JajfEVce5YC12QBl7c.
- ODTykbXkioadAqUV8LBDXej0r.lXgr15dPAFu1ZqOG0Bzaot1TH5kZ0gHZaAUgI7sScl.gRrwwTD
- iEql5_xn6OaYA7uCfTc.kRyx.VUFs7FJuDoiW2M9eIBjT4w6285jqqxaoI4nssNq71yHjPQ2JEvA
- 3eZ2VlI0.HYeyGH1DbzjNiebCCnQzWE3kCxzbsa8ApreeK56EjWCiK042w6s7X5YdQVTxyhCmGXA
- 47DUpqNeRlZN5Qi58FOaH.Xg72OSRQVsla0_Fw6kfuiIiGMOGlCtrevYE8iw.nsmxU0ukgdkHlJj
- RSXn07Ps78H3tSXaflrfSwhCYvw84.wVGCDRNpS6LLNfbw3P_6fHgvPiL2FxypoNXkpgKgufyN24
- mYys2FcdqeBs2t6gCasMnCX32u3Y7n38b_HuiZ1cotS4dE434THzHtjJRJ_Qgym3GUH8lUHuS0Id
- 5hsMw.oZxDhO66_M7JevxFV6Db64xJO8_TAjSnrlR2kUfjf6YXnIf8eEXtSRyl9xNyOkpqgtIzJE
- nkyRxHNoKViJMxD0Ty9vcBpEbBsfAo2D9EqwEvAJXnMaKVLLEnRqfCCqTx1DFM3TFOzhzc_FfetL
- FUgiEwiUOGsSxuIUM9MlnX.TKiUWoRqs6KkRGpLq9liJJJTfrLFrFrWtqpIhICGuJJT97Yu_PDQr
- DIjW4V1lnciaWoCrSE6xXaGeQL7eLNNiWS8YOfoDMGRFgbpOZi7pawxUxxkWIvRI79q4YVNRolAI
- AMqWhmINOqgsR0U5fKwngN_tjI8iiDzO0KAP26wfhtwXa5NoFIKip3qocob0oyqG1fyzb3om1mVz
- MH9Tp7HNSGaxTFa635Jx9gi.vgZIYHQVRLyriVX.fhOT3.QtySBT0KrMOmgXKkaJfkOLX0NzjHWN
- s8xfelotMILJbmJySsjwTcskVWM_vaHYsqOeXM8ZHbP.7qRKvMIA1dF3vuhw8spTmFO2IsmViup6
- LG40g7YDV0_nfhT.INHCmu1xyKSAA2KTs4D9T7y3jjzAjFvLt6WADOUhfBHhZUfxcgNhNDl_KMLj
- uwS4ErG1FNcp8mkGSQAQJe.nyUB_KnHgI.6kIYd78LU1pHjwjPVb195wmSKfNnFUkbCO_GVbXXVj
- sN7a9yd6KsuznFI0-
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: a1dfa957-0947-41f0-9ec7-b7e884abc2b5
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic301.consmr.mail.ne1.yahoo.com with HTTP; Fri, 4 Dec 2026 06:21:57 +0000
-Received: by hermes--production-ir2-7c4859dc89-v5pln (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID f1302f5557738d10beed073379693a10;
-          Fri, 04 Dec 2026 06:21:53 +0000 (UTC)
-Message-ID: <760ac1bf-a52c-4710-b3d6-090a5e1edc64@yahoo.com>
-Date: Fri, 4 Dec 2026 07:21:46 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ci6i8uR6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eShjKNs7
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45IYjR1689949
+	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 06:22:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=OovYQsjqKaBgaLwm7xz3uA
+	/zSlTnuAdaOqAcxFs1eEY=; b=Ci6i8uR6Gh2GCdWxuqZ+/Cdq3JYoKCvQYPIFwM
+	LOwDEf7p9nfDK2jZlBoVKYqo+KXaO4BwAG4pB2k3/k1VviTwd1HtTYwk8Cbv2VLn
+	DislhXl1oSQsd1a8Zo6G2j//9hP8kpJiced6NussjXKovB8AtEsnoFgzTLx2lElD
+	I6LNzKC+3CmKMPpChWKmrQ83e7x5mh1NMIoUCgDo4eTQR1JfRH2cIbrsAODzcrEk
+	ebX/X5N9lsfVrhhK9VJYVwrDJf5dhAY5ZN1W58mm2M+QhM7FOmhdD7MNaKLNOlE1
+	8u+rfakkkw/xEYsV4+xUiheDfJhzHJlaHXbrOxIm2GsURivg==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7xr6fx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:22:31 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8a59717b0c0so415333b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:22:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796365351; x=1796970151; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OovYQsjqKaBgaLwm7xz3uA/zSlTnuAdaOqAcxFs1eEY=;
+        b=eShjKNs7ADUiFY0ta1Uz8HYjJ5J2vYAI2RQz5UfGRIEfuFspKeMoR1AMjo0LLcYBk6
+         4eIxlPmd37H5KviCP7NGCEDkK91cRE1FRH57UqtKUqPazRywhXl1cGEIspqZpW0A3WfN
+         AYbFtncGZOwICHcVY2aDM7HFaHmEUeZYgsX5e3KAMuJNKRG/60RP+lG2rnWUlOXSx6kw
+         hQd5wAyLIO0FaZYTvyrG2QDl5miSTqxYXTVijk9FpHDwT9iEMf/CMl12omYoZhGrGgm2
+         +DlhJM59Za0aahEcMEpTZsIeucHU9yqkrtdaYQb+7C/UT61D9Gr6oY5VK5rkTexjH8k9
+         FhEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365351; x=1796970151;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OovYQsjqKaBgaLwm7xz3uA/zSlTnuAdaOqAcxFs1eEY=;
+        b=xUTngSIw+dm6SeFdUoSElAuRxx/JwDtfEMSilbBujlgHJJgP3lcWK6H8EAIOlfibO9
+         kkXcY873cx3U+JWjjK6K6KLliLjfFgTsWfVJIPF9t6SxvVfRJvM2gd5GqJj8HJroqE/K
+         fMd7T/qssfzdxysbYkdPqSbNFbn/fKSGr7A8zDfDL91fUCsBvw5bLCoVYWrW9eeT/48L
+         DoHySy6zSTJXAQ5o8jLz7Wu5pxEBq2S1Cvap9AZqNe4Hlz1jsuTbT4VSYKeYIHAQ3DD+
+         9pjtBBcxqdBBS6ipzBAq3zjtQc1BLBlbg3BqFNdb9wpq/+KWaXz8XMr4yFCKhFpKVG8S
+         Wv4A==
+X-Forwarded-Encrypted: i=1; AL+hErEW8UCnoGuNI5gbwqq+FJtaX83T/OuQSTRJOQK9sIxRwLTY9cnaqqL/Fn+P4umPsduv77i9EW1xLVEFfhA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/U+v95OPJRSWW/MB+2jETuu0NQLGeVEHVLCSsZvPgzzL5pT2Aa
+	GdhycO7qTK2JMKmPn7SYbT1P7wSMSVWbqzA1QrnEdO4geF63iHeYe2eQiiBrTBYIjt3qYRzcdPs
+	FGkz8NZNA7626vIzcorhTUfm+AIOt0xNqlpfoEyyssrgJgZn5taC2zGX44X94CwFbTEk=
+X-Gm-Gg: AZFdTZe0Ge3L1jqkKubLqcpL8SLeDUSwwde4Pd8vy/ffLF4J/2U0xXGBxH5k2PtFE+I
+	PCOkJV3XMoBAHDaS1IVv8NoaTmozuuRvXGMNEGfRmEn9Xgh9tsRNUPjn+9z7FPtI/LnrNFNnaig
+	FbHCZ2ZUYAzTDYXuS6VCAVchxDv0CXvKjbWl/903N9KXwRd4qneGzsHztX7tGbEudrI6DYxuZQA
+	/OQlKq/KIRTtwlpqjeXi5y8C5CjdZ2xqrHaEih6QAaR+p/2il6ZqQJ/T7dZlZx+cfKCbXnJW6nw
+	vpXzq3kqFWBhJDluOQfbuLhiym6Ui9hhEHmO7axmai8zRueZ24TCxsICRoa3MAxBfjgsN+tTfoK
+	nh56g/2yjBA+JHQeNRHA8bAJg3EJ5xn2ytjyyF9BuXL+8VA/3QCLzdE1a0/j8rrLxLveg2f/r0r
+	h3zghdEZYwn2t90Q83oTDQpW+1SHlIZK2g
+X-Received: by 2002:a05:6a00:4c91:b0:89e:8242:f35f with SMTP id d2e1a72fcca58-8de2cd41141mr1207350b3a.13.1796365350812;
+        Thu, 03 Dec 2026 22:22:30 -0800 (PST)
+X-Received: by 2002:a05:6a00:4c91:b0:89e:8242:f35f with SMTP id d2e1a72fcca58-8de2cd41141mr1207330b3a.13.1796365350277;
+        Thu, 03 Dec 2026 22:22:30 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1397d865sm806197b3a.56.2026.12.03.22.22.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:22:29 -0800 (PST)
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Subject: [PATCH v5 0/5] nvmem: add Qualcomm eFuse Ethernet MAC address
+ layout driver
+Date: Fri, 04 Dec 2026 14:22:24 +0800
+Message-Id: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,144 +116,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 15/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
-To: netdev-bot+sashiko@kernel.org
-Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
- <179635073149.3146.8834479666757845007@kernel.org>
-Content-Language: pl
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-In-Reply-To: <179635073149.3146.8834479666757845007@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-B4-Tracking: v=1; b=H4sIACBcEmsC/43OwY7CIBQF0F8xrAfDAwrUlf9hXFAKI44UhUrGm
+ P77UCeTcaFJNze5ycu5746yTd5mtFndUbLFZx+HWpqPFTIHPXxa7PvaESVUAADBQwk24O42Whx
+ 0/sIuJpzPJz/WanTfJ6y5aJUGqkgjUXXOyTr//djY7X97vnZHa8YZni8OPo8x3R5PFJjv/vbYg
+ r0CmGBgykloHCgD25jz+nLVJxNDWNdA82yhz7BYAtMKt8JxTQxRVPA3MHuG5RKYVdgQClKKRjk
+ h3sD8H66xBOYVJqx10BHtrNEv4GmafgCfMgvi9gEAAA==
+X-Change-ID: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
+To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796365347; l=5532;
+ i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
+ bh=xTHVGcDpXPcqih9pML8e90aib2KDPKif84W4wu/SyvU=;
+ b=iEf2CmzrGOVK+aAVuaX/ksXkLnItRm2GuFcQHBU5l8YB9c6GMYWg4a6nmoOZbfU0PctIX9gRt
+ KMWws+1LmHuAYiki9jjgHjqjtq37+N8KL1PV9mVbotZfsLgU5p/XFX8
+X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
+ pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
+X-Authority-Analysis: v=2.4 cv=Jv1kP84C c=1 sm=1 tr=0 ts=6b125c27 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=D4hZTbpjKzgbeJz4Ar8A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: SgdAW4BwydoAVL3pbBhytdEp96IYfNmV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX3+e2Osrnudu9
+ AyK9FjC06LXc464r1qA1o4EHaeFbaDgoUMDP+DLKq1UNboPuBr93FXsKWuY07ZopZgEm/ZDOWp4
+ qHMn2zrigidQzHcJmrkP+VqSgY04JL3oPLFB2LTwwtmobEzbBcKq0b7QhirMGScyYHj43w0D3FD
+ pDfUTww1mPokQv8cWl6OwE5dmIS9OlHnSqTZiGOKaxZ8oSOcMaIxmFbBTjUI3mhkb4hi3ND3B18
+ Jbt3k8z/mi91i0wQMYw/JNuD1dr8e1GgZIKJAd83x2H2PMEwj0siy6fqmgu/rg3GjUNj208uJb8
+ agltixJorkNCP56kFez/MZW3fvBJ0qXORr3oDt1xWdCpZWdC4uNFOEzm1L1q/LEjjIGa0YSZnN2
+ t4poLl6VbEeFMQGIKTCy4/4IA2BcVJ39rLPDr3bdqC8gGJ0EnSxeUD1zz5D+8SQCM9ZADKRtN+V
+ TwjDbj1Zhp2/w/EIQRQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX8IpwHpw7XdlG
+ TGfCUM6e6XGarrEnh208cMPDxl6YTpyAMZUZTteNST6H9o0oUsl1ehmuFEDN9WDTwi7tolwmKrA
+ 2KGBR1fxre5BpBSHV4h15lE8Fty4skw=
+X-Proofpoint-GUID: SgdAW4BwydoAVL3pbBhytdEp96IYfNmV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040025
 
-On 12/4/2026 3:18 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In rtl8365mb_pcs_config()
->   (drivers/net/dsa/realtek/rtl8365mb_main.c), DIGITAL_INTERFACE_SELECT…
-> 
-> --
-> 
-> net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
-> 
-> This patch adds the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the
-> chip table as the first family D chip. That makes the family D code paths
-> from the earlier patches reachable. The new rtl8365mb_family_d leaves
-> jam_table unset and maps the SerDes to port 6 / EXT0 and the RGMII
-> interface to port 7 / EXT1.
-> 
->> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
->> index b3fc6fbfac7c8..2b7b364542a6c 100644
->> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
->> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> 
-> [ ... ]
-> 
->> @@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
->>  	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
->>  };
->>  
->> +static const struct rtl8365mb_family_info rtl8365mb_family_d = {
->> +	.family = RTL8365MB_FAMILY_D,
->> +	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-> 
-> [ ... ]
-> 
->> @@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
->>  		},
->>  		.num_tx_queues = 8,
->>  	},
->> +	{
->> +		.name = "RTL8367S-VB",
->> +		.chip_id = 0x6642,
->> +		.chip_ver = 0x0010,
->> +		.family_info = &rtl8365mb_family_d,
->> +		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
->> +		.extints = {
->> +			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
->> +			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
->> +				PHY_INTF(RMII) | PHY_INTF(RGMII) },
->> +		},
->> +		.num_tx_queues = 8,
->> +	},
->>  };
-> 
-> [Severity: Medium]
-> This entry puts the SerDes on EXT0, and rtl8365mb_family_d has no
-> jam_table. On family D, does anything ever program the EXT0 mode field
-> (bits[3:0]) of DIGITAL_INTERFACE_SELECT (0x1305)?
-> 
-> In rtl8365mb_pcs_config(), the only write to that register is skipped on
-> family D:
-> 
-> drivers/net/dsa/realtek/rtl8365mb_main.c:rtl8365mb_pcs_config() {
->     ...
-> 	/* On family D, SDS_MISC selects the SerDes mode. id (1) refers to
-> 	 * RGMII port 7 on RTL8367S-VB and must not be overwritten. The EXT0
-> 	 * field of DIGITAL_INTERFACE_SELECT is not programmed here and keeps
-> 	 * its power-on or strap default; whether the vendor sequence sets it
-> 	 * for the SerDes was not verified, but the link came up on all tested
-> 	 * boards.
-> 	 */
-> 	if (!is_d) {
-> 		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
-> 		ret = regmap_update_bits(priv->map,
-> 					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
->     ...
-> }
-> 
-> On family C, the jam table in rtl8365mb_setup() also writes
-> { 0x1305, 0xC000 }. Here fi->jam_table is NULL, so that write is skipped
-> as well. On family D, rtl8365mb_ext_config_rgmii() only writes the EXT1
-> nibble (bits[7:4]) for port 7.
-> 
-> That leaves the EXT0 field and bits[15:14] at whatever value they have
-> after rtl8365mb_reset_chip(), which is the power-on or strap value.
-> 
-> What happens on a board where that default leaves EXT0 in a non-SerDes
-> or disabled mode? rtl8365mb_d_ext_config_forcemode() would still force
-> MAC6 up from mac_link_up(), and pcs_get_state() only reads the SerDes
-> link bit. Could the CPU port then report link up but pass no traffic,
-> with no error logged?
-> 
-> If the hardware ignores the EXT0 nibble once SDS_MISC selects
-> RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0, there is no problem. Can that be
-> checked against the vendor RTL8367D sequence? If not, should the EXT0
-> field be programmed explicitly for the SerDes on family D?
-> 
+Qualcomm QFPROM stores Ethernet MAC address bytes contiguously, but a
+given MAC address may be formed by selecting a non-consecutive subset
+of bytes from a larger eFuse span — for example, bytes 0–4 and 6 of a
+7-byte region, skipping byte 5 which belongs to a different MAC.
 
-Thanks for the review.
+This series adds an nvmem layout driver (qcom,efuse-eth-mac) to handle
+this. Each cell node in the device tree specifies its physical eFuse
+offset via reg, and an optional byte-mask property selects which bytes
+within the span contribute to the 6-byte output MAC address. Selected
+bytes are compacted in ascending bit-index order; unset positions are
+zero-filled. Without byte-mask the cell is read as a plain contiguous
+6-byte block.
 
-I checked this against the vendor RTL8367D port API. In
-dal_rtl8367d_port_extMode_set() the SerDes path for MAC6 (id == 1) does not
-touch DIGITAL_INTERFACE_SELECT (0x1305) at all. It sets MAC6_SEL_SDS0, loads
-the SGCfg/HSGCfg tuning table through the SDS indirect window, sets the
-FIBER_CFG_2 RX disable field, and then programs PA12PC_EN, PA33PC_EN and the
-mode field in SDS_MISC.
+An example: assume a MAC address is assembled from efuse registers
+0xFFFF4320[31:0] (bytes 0-3), 0xFFFF4324[7:0] (byte 4), and
+0xFFFF4324[23:16] (byte 6), with 0xFFFF4324[15:8] unused (byte 5).
+Map the efuse region as an 8-byte nvmem device and define the cell
+skipping byte 5:
 
-The EXT0 field (SELECT_GMII_0, bits 3:0) is defined in the vendor register
-header but is not used anywhere in the vendor code. Every write to 0x1305 there
-is to SELECT_GMII_1 (EXT1, RGMII on port 7). So on this family the SerDes mode
-is selected by SDS_MISC alone, and the driver matches the vendor sequence by not
-writing EXT0.
+  efuse: efuse@ffff4320 {
+    compatible = "qcom,nord-qfprom", "qcom,qfprom";
+    reg = <0x0 0xffff4320 0x0 0x8>;
+    #address-cells = <1>;
+    #size-cells = <1>;
 
-No code change is needed.
+    nvmem-layout {
+      compatible = "qcom,efuse-eth-mac";
+      #address-cells = <1>;
+      #size-cells = <1>;
+
+      eth0_mac: eth0-mac@0 {
+        reg = <0x0 0x7>;
+        byte-mask = <0x5f>;
+      };
+    };
+  };
+
+  ethernet0: ethernet@1a00000 {
+    nvmem-cells = <&eth0_mac>;
+    nvmem-cell-names = "mac-address";
+  }
+
+  With byte-mask = 0x5f (0101_1111), bytes 0-4 and 6 are selected
+  (byte 5 is skipped), forming the 6-byte MAC address output.
+
+Patches:
+  1/5  dt-bindings: document the qcom,efuse-eth-mac nvmem layout
+  2/5  nvmem: layouts: add the Qualcomm eFuse Ethernet MAC layout driver
+  3/5  MAINTAINERS: add entry for the new driver and binding
+  4/5  arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
+  5/5  arm64: dts: qcom: add eFuse nvmem cells for Ethernet MAC addresses
+
+Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+---
+Changes in v5:
+- Moved byte-mask handling out of the nvmem core and into a standalone
+  nvmem layout driver (qcom,efuse-eth-mac) instead.
+- Dropped the nvmem core byte-mask patches; the layout driver is
+  self-contained and requires no core changes.
+- Updated dt-binding to describe the layout node and its properties.
+- Link to v4: https://patch.msgid.link/20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com
+
+Changes in v4:
+- Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
+  MAC address cells using the new byte-mask property
+- Update cover letter usage example to use nvmem-layout style
+- Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-split-macaddr-v3-0-c02177658f66@oss.qualcomm.com
+
+Changes in v3:
+- Align cell->raw_len to word_size in byte-mask branch to avoid false
+  unaligned error log
+- Remove redundant nvmem_validate_byte_mask() call from
+  nvmem_add_cells_from_dt(); validation already happens inside
+  nvmem_cell_info_to_nvmem_cell_entry_nodup()
+- Fix DT binding commit message: remove misleading "multiple reg
+  entries" comparison
+- Update cover letter description for bits property limitation
+- Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-split-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
+
+Changes in v2:
+- Move nvmem_validate_byte_mask() before the nbits block so byte_mask+nbits
+   is rejected even when nbits is set (mutual exclusion bypass fix).
+ - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT path
+   so the provider callback can adjust cell info before validation.
+ - Set cell->raw_len = fls(byte_mask) instead of nvmem->size - cell->offset,
+   limiting the physical read to only the bytes needed; avoids large
+   allocations and read failures on providers with protected trailing regions
+   (e.g. sec-qfprom).
+ - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
+   word-alignment cannot push the read past the device end.
+ - Zero-fill output bytes beyond the last selected byte with memset.
+ - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw_len
+   since raw_len is now bounded by fls(byte_mask) <= 32.
+- Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-split-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
+
+---
+Hongmei Xu (5):
+      dt-bindings: nvmem: layouts: add Qualcomm eFuse Ethernet MAC layout
+      nvmem: layouts: add Qualcomm eFuse Ethernet MAC address layout driver
+      MAINTAINERS: add entry for Qualcomm Ethernet MAC nvmem layout driver
+      arm64: defconfig: enable NVMEM_LAYOUT_QCOM_ETH_MAC
+      arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
+
+ .../bindings/nvmem/layouts/qcom,efuse-eth-mac.yaml |  87 +++++++++
+ .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |   1 +
+ MAINTAINERS                                        |   6 +
+ arch/arm64/boot/dts/qcom/nord.dtsi                 |  20 ++
+ arch/arm64/configs/defconfig                       |   1 +
+ drivers/nvmem/layouts/Kconfig                      |  11 ++
+ drivers/nvmem/layouts/Makefile                     |   1 +
+ drivers/nvmem/layouts/qcom-eth-mac.c               | 203 +++++++++++++++++++++
+ 8 files changed, 330 insertions(+)
+---
+base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
+change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
+
+Best regards,
+--  
+Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+
