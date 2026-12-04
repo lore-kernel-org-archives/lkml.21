@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351395;
-	b=ef1UPt0VsDDub+6ZwsPvLGE0CQ2eFdTDGIILm6qsK7VnsUT26nekXtSWM/TgMOvbCfTz
-	 kVeeHGGhlP5q2gw4W7mlPpntZm5tX6wGsKbfy5BfMKluER9WEp1/ce6X3hiTfg87nZKrD
-	 NijBbTUm0xOePXVwDclS2Nz03fcpVUo46PDc8yhHoZnr8zzSIDTfHI8IsMthxnzTEyM7x
-	 JA1OuXWEknqL/MvSFOsQI4LlXlcmF9lTnPIUZEL8pWoRAUKw3aW5fOTxaoIvGVc6EYc5G
-	 eyrl3m+LqMbhZBDwZI7plkZJlUOqzV0fNr9NmJwFkOXgT59uthKXRmaVi5gLJCpvddA==
+	t=1796351410;
+	b=Acdqk2f5QTkM2BRtZ/oga5M+OQTB/U2isH8mEfsSwjpTDZoli7Zxs8EJPBPgTw0ITQ8l
+	 Q272Df5BTtQRaV0yrE4o02JqfYAyyZATtGvbTSgQN4d0tUmK/TByz8AgOkC8UHyvqoGwx
+	 YdoVZvlIeYMjjXD7YN8uKesOMJYPVN/trASP4c00Wo7840Z4m+hapVnBu8CXrIC+Sp7fK
+	 sjny8FHZ+30VyjwudJgQLiczhehDWaYxRi7puOcAcMt+BuSRXhONOQaNEgajoSIMG+f4n
+	 UX+3HHwU9SnzQ23qZmU/G5qBMhrhK5qAg7/rpNfDKlFxxZkLgmaXXp4rkOaCVciGbKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351395;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+cLktvH4NE7ji3KBo4+1im1UKXGlPcPRKdOxEL42OPg=;
-	b=oEcS8V3KAa2QNLvhD7zfHRdIO5jLDUBL4UE0cbk58i4rNEa5q1yj3N/ToTpusmPvbcKP
-	 OhlMfY/44VTA6pP5NuVkL1AddRqjV0liL3BYOmexD1fPkcxFzreNEcS2iok6HAcnJoRsR
-	 UuWaupVitFia6eLwfv3GOWrLGXuu2CB5KX2EW+jxMIpqG/ykNYlI6t7UIkVLSx2/VsdpZ
-	 46DBgdbZOssHcYgC8DzywJscYLs1inFINrsGMxm1jtip9mVejHCBJDRlZ98bWE07u/DhY
-	 X4boQSiraBzleQ/X3USk+tFspOb62yFi3V17wztJN7U4OaCAQ3WfEgUuzlRXpk0Iugw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351410;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Vjvs41D6Uh1s7/BtYBaWMiD03bXA3N6TbW1+1tKQrmI=;
+	b=u9EAetohEWWDBYecAq2gq/vd2dRcp626HMkpo30pa2vdhYLNYdVYveVYkE4W5h1CC0jr
+	 pxqmz6cUPdK8BiY2DGkk9fh07ZAZbwtpwt3KwHW6oeGV8J9W59iMBjk7k16qwnlnJjQzy
+	 UBJAe3hbyN2uJzLjIhTpvCDzQjob5FVsURR9LgiHL2bVUOnT+bY+MhmZsWRAc4feVGsiR
+	 qShTcXOMTA037AmRjtFs2HaI8R8S8ekJPHU6NkF8Y86cJDfHSU4UaGv18/nZNR0FgfWmv
+	 3JBZMbjBLD9jDxxZ352OdiLMnYsap2LvYtWYIntGRPV8GXU0p2REquON6stln4Piqsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="P/5na4W7";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUIQjrFb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFD9606A322;
-	Fri,  4 Dec 2026 02:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EFD9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D83C606A32F;
+	Fri,  4 Dec 2026 02:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P/5na4W7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+c
-	LktvH4NE7ji3KBo4+1im1UKXGlPcPRKdOxEL42OPg=; b=P/5na4W75mCOJrape6
-	5cbeckHeGx6euz87W3z9amlb9JxLvoDVMZwnyCkdL8FAesDDxW6W9Dx+BR9XmoQS
-	1bR5wDegDn2pcwwSzkcEy663kPZpMr+EHw5eUbDr+DIEVPAODY/ppBp/MlHdZ2IX
-	EEcRFkpeiu8VN/eNLPKCioe5Y=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgBXMio1JRJrhzaVJw--.8693S2;
-	Fri, 04 Dec 2026 10:28:06 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Kees Cook <kees@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>,
-	Coly Li <colyli@fygo.io>,
-	Kent Overstreet <kent.overstreet@linux.dev>,
-	linux-bcache@vger.kernel.org
-Subject: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing sequential_io
-Date: Fri,  4 Dec 2026 10:28:03 +0800
-Message-ID: <179635128328.74470.8992894868872270442@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUIQjrFb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C9F1F000CE;
+	Fri,  4 Dec 2026 02:30:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351410;
+	bh=Vjvs41D6Uh1s7/BtYBaWMiD03bXA3N6TbW1+1tKQrmI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=bUIQjrFbTodbloNvqsHrFh0RDVS3r2tlWpJeWyC3eAo+rwRBS3liRq6zwHfyNjjt2
+	 k8WMYhW6WtmcMLJjlEjQb0z2FzjK77b3LK3+2fbNaFh5yhsYQ1LFGGEMtNJD6ohxOv
+	 JXuo+MG8E8cLKyOzYPhNSdJpIEpl5ta3oLC9YZ64GGUhWM8oc3YuB1CdiNTAewUwdc
+	 fu5FaLVFwquxk5aqX5ecpuiWESDx3chSGaFfvzfz0QofavgdG/SCwPO2RbMSGyF3Cr
+	 xHaeyam+S97jfgYlsJypUmYFBIui8cYkkjUidzuRnyieVdgruZTO09lro3Ml7RVggG
+	 EG6cJQzGn3zLQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F2A2A3924A6F;
+	Fri,  4 Dec 2026 02:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,48 +54,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgBXMio1JRJrhzaVJw--.8693S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF4UWr4ktry8Kw1kGw18AFb_yoW8Gw4kpr
-	Z3Ka43G3ykW3WDZ3ZrJanakry8C39xXa43KF4DKF4xurWYqr4xXw4akF1YyF1Sqr4ftF4Y
-	qF42939IvFWUZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEq2NNUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7ha1fmsSJTamwgAA39
+Subject: Re: [PATCH bpf 0/2] bpf: don't attach links to modules that are still
+ loading
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179635140864.775403.16752471492133126425.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 02:30:08 +0000
+References: <20261203202617.31741-1-mason@kernel.org>
+In-Reply-To: <20261203202617.31741-1-mason@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, jolsa@kernel.org, song@kernel.org, eddyz87@gmail.com,
+ memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, rostedt@goodmis.org,
+ mhiramat@kernel.org, mathieu.desnoyers@efficios.com, mjambigi@linux.ibm.com,
+ petr.pavlu@suse.com, linux-trace-kernel@vger.kernel.org,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org
 
-When bcache is modular, fork copies the parent's sequential I/O counters
-but skips the code that resets them for the child. On a miss in the
-recent-I/O table, bcache folds the inherited count into the average
-before updating the current count. The average is used to decide whether
-to bypass the cache.
+Hello:
 
-Reset both counters for modular bcache as well as for built-in bcache.
-Leave the bypass algorithm unchanged.
+This series was applied to bpf/bpf.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-The issue was found by our static-analysis tool and manually reviewed.
+On Thu,  3 Dec 2026 15:26:15 -0500 you wrote:
+> Hi everyone,
+> 
+> These are AI generated fixes for two use-after-frees in BPF links.
+> 
+> When a module fails to load, we free it without checking for references.
+> If somebody creates a link while it's still loading, the link is left
+> pointing at freed memory.  With these applied, the link fails until the
+> module is live.
+> 
+> [...]
 
-Fixes: cafe56359144 ("bcache: A block layer cache")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built fork.o on x86-64 with GCC 11.4 and W=1 (CONFIG_BCACHE=m). No
-runtime or hardware test was performed.
+Here is the summary with links:
+  - [bpf,1/2] bpf: Reject raw tracepoint links on coming modules
+    https://git.kernel.org/bpf/bpf/c/fd535e97a1f3
+  - [bpf,2/2] bpf: Reject kprobe_multi links on coming modules
+    https://git.kernel.org/bpf/bpf/c/3d6bc938760f
 
- kernel/fork.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
- 	p->blocked_on = NULL; /* not blocked yet */
- 	p->blocked_donor = NULL; /* nobody is boosting p yet */
- 
--#ifdef CONFIG_BCACHE
-+#if IS_ENABLED(CONFIG_BCACHE)
- 	p->sequential_io	= 0;
- 	p->sequential_io_avg	= 0;
- #endif
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
