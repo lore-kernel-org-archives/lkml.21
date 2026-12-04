@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418384;
-	b=QT+lFxPw2TiZQMmYhixlWbXtQxDn8fTc+MSEQ4+zzXGnwuDnjwomu0pi4+Ovf4YJp/6Z
-	 CUtxirtUr+onVarQ+vLGP4VatjUyfkw7PnZWannW0D4kp5IGJx9TVtrxXRRsriGb28cs1
-	 4bPduJstLO840yjZ7gIHBU0e7puvMmsV1SrKG2IRs6QeLDeXbTGdkZYvLmTpK62PdQ+CO
-	 u8cloj96ALzqzOD9sBKQDhdoEVfwIkg3hjm88S90MaaZyB1YEoVnhCz2T8XmjEapp47OG
-	 FRYqQXASE5/Ct5KA6K6NAF1i4OocLQKvkSyVR8jnuBCk9sprZpqyz+yG1JHNR5zYzTA==
+	t=1796418470;
+	b=Waadpw28AFLvFF+JkpMaNimuHsfiK2KTzQ39h2KFYuuiR+6hlZIV/DSpSp6fppfK9gru
+	 RqDqTErso/vdX7uebV6wN66u4/6w2cVExpdT4IffMuxVDppVWARmaIrzQxoPEndsDG11h
+	 StuP4VZqehHVOIYlhLpGps9go/NH5qS4Oud5mkiXgeeYOwGxzDgdskRvV71xVMb1HqIgW
+	 VRj4umkgBBnj/n8FQ6DsYOPr0TtqywkEcm4C4oSu7t1v6DQaYrrc/jGlYtoIFMVMGaSsh
+	 hsNM2DGQKOg1Pz+kMLbyg4txj79kAkJyRvx79HWOKQg7Ga2f5dbzyQCZrB/RK1rGLfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418384;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fpjOpSrS6vHOqpcl//QOsSDWu+5uWEIAv5jRVBJF+NI=;
-	b=WfAiZlPKCMHe8tA62FefqCJZtUyECihvo3xl64taGxhTPQD+5fS/iqWooLG7zWpuOjtX
-	 WTXD2TVOSnkmpyIMLzd3/+8Q5fFfUSb6SOOeeRtg/XyHPnTirPv54hT1NkVz8Qn/JKt++
-	 m8OJf5GcrrWbXmLi0xXKkUFkTuEUR7eisI0fFR9mSu/UtIGzOzpCRlkOSnjbLHu/d6GG7
-	 fjGe4d0u6VYDaNSAhr4e3Gopg2ktMZID/Emlxg88yXwwun5h5iv85I34TxvHTaQRkDRx9
-	 wvJqmvldO4qM6vUXJDrqazVmtjE2uJU71I4jOSH/xakegWP/yrL7ugZ0JMJH5z6NDjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+	b=u23l/dWELJSvndu8Si5evgNgb8Ki2YuDT25vTFSoLtBHpKnHHC3stoRDUwqK0nFq0lwp
+	 MacIWPPLSJXC11jGQR59iufHVoFrII1s9kJ3fzIWcpHZFiJ+/YBsDp2ghai/9hpsYT+l+
+	 MCe+pQ5VQXUtgpTGvsy/PbT6C2NcH7uLStRLm5pITwFrfO85s8oCsu9hZxy6qp4HzMaMX
+	 4YjFqCENB1M368sGnsKfS/+Ibq13oBUOIKHCbPVSLo1qhAOb9lMO9vo/3jtNRhBo4SyTf
+	 Nt0tLG4J9P+98yWfW0WAO1uMfqLZDwDQXEJNd6XOcNKsUc628K1cuLuzwTE2ScoE5aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuc30HcN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xEXmuT1Q;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2048606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4D9606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:07:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4D9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tuc30HcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E9C1F00A06
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:06:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796418384;
-	bh=fpjOpSrS6vHOqpcl//QOsSDWu+5uWEIAv5jRVBJF+NI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Tuc30HcNrSx8uFGc4SkbyV0kXBGi3pG58MqjkDcmen1oiumis4HeLaT8399PiB4DZ
-	 EDoZNAdf3sKIln0WZyDgzoL/yFnhv8BkL1V2ktL1xtDnBeVfSRhycIrFdzaZoOpvcO
-	 gCHsExk6PuycjlaneM4njaHv/WnjIYXmwN/aN1sMPlAlhpbx4VZqP0sG4Fr92N8RJ0
-	 IqCUCMI2hLcnacUyp4siAckb6kq34FsmPaGeP9QU/INFGaKjE8vehrohr0l+StCn5R
-	 NVEWm8FyYwURfzLiDovhMT06S1JWTm+6nJpxGwnDPTikmLCKUkYJzRt0mkliObRFoP
-	 f7fu873Acy+uw==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c26207ee6eso827232e87.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:06:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFQMQbBuyZgRbHhzl2zRUy8AqEK0igH4t49wEOn9lJig9f82Z2nEruqh+ztm8rgkd9y3q/6uucK28YLoDE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tj/Y8BvlueFmeoJCV4Dt/vdte0iAIWUmGWQWZk1uYL7MKprJ6
-	WFMRdckjKf4+ghPu7IFxlZTAyfBw0Pe1VxRkWFWrgejB+gSN/64PHhlYqgwAxNXiDeKP6cP/Xv2
-	XPFMjfc02Obqi1fAFvvU/xFVhuhsDY78=
-X-Received: by 2002:a05:6512:6d4:b0:5c3:3e13:22dc with SMTP id
- 2adb3069b0e04-5c3861c9d64mr823958e87.31.1796418382847; Fri, 04 Dec 2026
- 13:06:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xEXmuT1Q
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b402824d07so837220a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:07:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796418469; x=1797023269; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+        b=xEXmuT1QeHNV0c1HoxCUi40OLX9ubquKtA98/AlHp+5eQjkeqB29D40aLsu+x6wyYD
+         kfnNPrvHDJPxgQ+Eg3wiQOzRl7qWtT5+yPJAKDsQPGl9h8BxemhBOw9iqcrArVF3P5tF
+         VtBJ+UyMbOUREOtWKN39NoZPAmvbuFQ/2by/mq46oA+Ftrb3zDKpQ12aiMj8qNp6numo
+         jstBSELDWUSwjtzaKiVIb8lHfsYogdK6vPy1gp2TWE38s4k+9qwLWuxjvDslBtJ7Dry6
+         QT30rojwhkmHfhUTmtXSjYxLGHh1pdXEvgramquX2VJhBEwuOILytoiOZAbBg8mRCwKG
+         EVMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796418469; x=1797023269;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7W3rAHJEsS/5rAyB5OkFWxHPIVGDXzLcXtZD90gV8VQ=;
+        b=RpLM9CnrxMn12UWZmzSp9JM2f/qCnMHS0y7Hlt/vdZZsOrpaHd9dB4xZmcBsq52r/v
+         Gd2IANuBjqHMAhHiQgsHZZhZxmRNyp+6PJMSzykAB88VQuIQCL6/wjprQlGQoLzj3dx6
+         6vPur9tfmFSPx/F47wL6ZAWgYjgj5t0nwHF66z97zRBBGCS33pjbYDUVu8Xtlo9rt+4J
+         dKPQHUQh5sxKzsKr/wsGhjSpsSAMvhPkt2j3x1QCBvupNZKH+BamfwihTsr3IedtJ5hA
+         KcIa62/rL7U/qSlasqlW+52aS1IaqchrjSCIutpp66LKIBYuVGxlBIhXPS7Q97YfNSmN
+         sE3A==
+X-Forwarded-Encrypted: i=1; AL+hErFKFMCFKdjJMtP4RMopxwvgQIh7MY1/qj9qEM3Y6vIXjfxuXUeAe3wPCzl4UPhNCst/Njl6FxKBxG+tDzY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWUmkCmIGA+8E7aG6PlvrC+Y3NEh3x3AYlEjP3L2mZk3aEPa2l
+	6ZDOjkN+gJBKUACR6hZl2nx9UaYvugj1H8PUTCxqc+5pZPP/XgbkZvFtJe6mXQ==
+X-Gm-Gg: AZFdTZfhVjtoU0WQnZSo/xC9ThWSNus3+Go3FrPdIDLDVjWKhAN5/3Ns02QKPng5QRo
+	EE0/AnDY7xLD2NdeG4NiJK7GkzKM/IA9aRjslyDYotXeB24j+JQVwpgxAyxViAdUnE5NoJJDyap
+	G7odiQFDGDj0Fudt+9GNZVmgvpUPzdY77E7kaOVs8Zs9Y+gZfPaCzxRrovH04V8RS16xuUckkeY
+	t5py/1u+o2meVOVBYPVcdwKOpnR5cg8pjz3sjDBWsa86v91ZZL+3023rf6wW20PVWqaEF9ll3Zl
+	XEZ3owni1pkp3eUk1L9wo4aWAO4JZ5NScekNTtKMMMGU6CFpHlCmgSOUGs5mVZyOYChIjt8YScX
+	KrZwu6Xz1g+PMti1bEH6iNIkAfBG7EtL/uf9Z9YC8kEeElz7obTqNzvO+GKUXNGCztNHi/qVI1e
+	y8IpURKTVdXaPcQGWJ8Er4fXCkGGCnp146hFJVdWUzaOwnaByLXpw5yzpUbMff/wgLlmkQrtWje
+	N9i1PPGVuPYbebZ004QdV0xCj7WDELf75lwmrVjPHh3Ogwis8o1BAXFJpNio2m88ocDLQS7Wb6z
+	qAgcb/HMK2k7tMjDVOimW712eSjZQB0+SdVNc5NErBLilCttbNKhzRUSK59XSLi3B3VSByCgeYx
+	5ulOIICe+vNBuBwL6U5xu8itPH5O/wrjhMro=
+X-Received: by 2002:a17:90b:3d4d:b0:3b4:1aec:3a43 with SMTP id 98e67ed59e1d1-3b5e06628e7mr2672453a91.25.1796418469228;
+        Fri, 04 Dec 2026 13:07:49 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de134963easm2267834b3a.48.2026.12.04.13.07.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 13:07:48 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:07:48 +0000
+Message-Id: <DNC977G2R8GY.14RSSH4WFQYS6@gmail.com>
+Cc: <dennis@kernel.org>, <tj@kernel.org>, <cl@gentwo.org>,
+ <chris@chrisdown.name>, <linux-mm@kvack.org>,
+ <linux-kernel@vger.kernel.org>, <bpf@vger.kernel.org>, <andrii@kernel.org>,
+ <daniel@iogearbox.net>, <acme@kernel.org>, <yonghong.song@linux.dev>,
+ <eddyz87@gmail.com>, <martin.lau@linux.dev>, <nathan@kernel.org>,
+ <ndesaulniers@google.com>, <morbo@google.com>, <justinstitt@google.com>,
+ <llvm@lists.linux.dev>
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Vineet Gupta" <vineet.gupta@linux.dev>, "Andrew Morton"
+ <akpm@linux-foundation.org>
+In-Reply-To: <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev> <20261202110336.89af512bf2a336c18e11556c@linux-foundation.org> <DNAI9O880A4Z.3AT1X3EJ6KHCM@gmail.com> <71419c88-4411-4962-946e-d01968e44cfe@linux.dev> <DNAPMU4HJ0JT.2GRZYJ1G9KU29@gmail.com> <c9a5f5ba-fa01-4dbb-a60c-f93abc5da909@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,91 +107,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <axLgHiAOH-r9fH39@sirena.org.uk> <CAJZ5v0ja63SWfLB1zTS0RT4zKiBecJXkmwd37zRjF=n7y2HgYg@mail.gmail.com>
- <df41c6a2-4c09-4582-80a7-5880b183a743@gmx.de>
-In-Reply-To: <df41c6a2-4c09-4582-80a7-5880b183a743@gmx.de>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 22:06:10 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gCS=U9BsZ7+9hhm_60e7db5z88eP8GG=bt1+Y9G5JdUg@mail.gmail.com>
-X-Gm-Features: Aa3M54p-LXMRfjtDDDRbamarPpU-zXOMBl7zSsrk21hCDG35ZjY2QSTTHXf5zn0
-Message-ID: <CAJZ5v0gCS=U9BsZ7+9hhm_60e7db5z88eP8GG=bt1+Y9G5JdUg@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the drivers-x86 tree with the pm tree
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Mark Brown <broonie@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Hans de Goede <hansg@kernel.org>, Mark Gross <markgross@kernel.org>, 
-	Jordan Brough <jordan@brough.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 9:52=E2=80=AFPM Armin Wolf <W_Armin@gmx.de> wrote:
+On Thu, Dec 03, 2026 at 04:00 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
+> The verifier would not use them anyway. It finds a per-cpu variable
+> through the .data..percpu DATASEC, not through a tag, and it reads the
+> percpu tag only on attach function arguments and struct members.
 >
-> Am 04.12.26 um 16:50 schrieb Rafael J. Wysocki (Intel):
-> > On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Mark Brown <broonie@kernel.org> =
-wrote:
-> >>
-> >> Hi all,
-> >>
-> >> Today's linux-next merge of the drivers-x86 tree got a conflict in:
-> >>
-> >>    drivers/platform/x86/uniwill/uniwill-acpi.c
-> >>
-> >> between commit:
-> >>
-> >>    e8303c339ce44 ("ACPI: battery: add acpi_ prefix to the battery hook=
- API")
-> >>
-> >> from the pm tree and commit:
-> >>
-> >>    006fc2bb612d6 ("platform/x86: uniwill-laptop: Expose raw battery ca=
-pacity to userspace")
-> >>
-> >> from the drivers-x86 tree.
-> >>
-> >> I fixed it up (see below) and can carry the fix as necessary. This
-> >> is now fixed as far as linux-next is concerned, but any non trivial
-> >> conflicts should be mentioned to your upstream maintainer when your tr=
-ee
-> >> is submitted for merging.  You may also want to consider cooperating
-> >> with the maintainer of the conflicting tree to minimise any particular=
-ly
-> >> complex conflicts.
-> >>
-> >> diff --cc drivers/platform/x86/uniwill/uniwill-acpi.c
-> >> index 0aee0219cf0e1,e2a6a704e942e..0000000000000
-> >> --- a/drivers/platform/x86/uniwill/uniwill-acpi.c
-> >> +++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
-> >> @@@ -2224,7 -2269,12 +2269,12 @@@ static int uniwill_battery_init(stru=
-ct
-> >>          data->hook.add_battery =3D uniwill_add_battery;
-> >>          data->hook.remove_battery =3D uniwill_remove_battery;
-> >>
-> >> +       sysfs_attr_init(&data->charge_full_raw_attr.attr);
-> >> +       data->charge_full_raw_attr.attr.name =3D "charge_full_raw";
-> >> +       data->charge_full_raw_attr.attr.mode =3D 0444;
-> >> +       data->charge_full_raw_attr.show_const =3D charge_full_raw_show=
-;
-> >> +
-> >>   -      return devm_battery_hook_register(data->dev, &data->hook);
-> >>   +      return devm_acpi_battery_hook_register(data->dev, &data->hook=
-);
-> >>    }
-> >>
-> >>    static int uniwill_notifier_call(struct notifier_block *nb, unsigne=
-d long action, void *dummy)
-> >
-> > Thanks for taking care of this, the conflict resolution looks good to m=
-e.
+> They come from typecasts: the accessor macros cast to the type of &var
+> in __verify_pcpu_ptr():
 >
-> Why does the rename operation add partial support for charge_full_raw?
+>      const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
 
-It doesn't, the other one does though:
+I see.
+Pls explain that bit in commit log.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/=
-?id=3D006fc2bb612d6265eecc704b4c57d6a1242ada63
+> So it would have to wrap each per-cpu declaration of a struct or union
+> type, about 650 of them, at which point we might as well do
+> -Wno-attributes for the whole kernel.
 
-And now it depends on which way you do the merge.  Or have I missed anythin=
-g?
+fair. No pragmas then.
+
+Pls respin as [PATCH bpf-next v3] and cc build folks.
+
+pw-bot: cr
