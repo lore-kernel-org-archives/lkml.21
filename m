@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350694;
-	b=wfMVUxDpcG0csTR+Vp1AOVq5LJilIf5fGvje6mp0BHswkCh90Af/poac06JhnTQHU27y
-	 pKWZc1PLJgrAutYWwNcSCUvCxgKTqVOrwZec7TdJsMVhMu9YulI7kaSTyLbh2YMy/oLls
-	 FUPOgeSqCa1DvEpthZAIGJLF9jM1w5u7YjfmTe5DYSiRBNkKww49WT8rgEnjKsiNdh7ya
-	 fy3uhFlC1BAa7X+5vyW0drigqGmokAYK/vKJin+NyuZ07/A61cGBNZfaCnLvfVtocnyf3
-	 akyXe/aK3wjoHCICME2StKcYkDLMqM7L29ubgtguD/4O/ueWqC5P8bknzKGdae8f49A==
+	t=1796350733;
+	b=DQHB1IKyVnkjKR/x8Euo10Puk/pFifbgG6o57nHNeBi6W2Mc4CaSjzQJpXaYzZhVlSUi
+	 L6K3EE6v9t85fl8Lz3JUaIeHAb6BAzyG5T3dNjgtFiaRQhbvegYmUU/beCT876Y0JRg/r
+	 ET+2NxP8n5ZTYbJC0Lyvi+2/uxqM1tteV/fMo1jNwgc3Y+pxyVvc+qTd+y+VTJBAuBBlZ
+	 eXMOwxXPbThRXDuvT+2qOn4FlpQ2Ss2HDqD44/Ht6Q64XZRbjVbRVU7vkwJ0sDk5iWWJy
+	 k8M272WzIO19cHacuIwrhLMENDvi5qk3qCHGEOq0t69B2ipwoPMSNAtzCyZirHRJDdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350694;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=9dg/DgqgGFu+Yc2CuhRCEIshNQR2Eon+OOAcafhUH+U=;
-	b=aFnQPnsbFXk+v1aarzCe0QmadppdZmnyoBFHwr8QpSteMjOSPfJQrVPwM8GtTQjyFUBU
-	 +tGTORsxtNboOkfaa7uOHQRD7sbbzCovVJiXx+uuakTFpoF/0gd9KX2cdMHExGndgNr4a
-	 eApvv1bzbi9zCPxlAfO7Eh1Z78yu6tVYIeiSj7qBcj7t9XaAFVN6YoupgOTpyL2rBn5MC
-	 UAsDsOqy/G12hadiImjBwJl5WIu4WRhLqjaVU8iiWXzhgftlG3MwZBpXzO2X5lfaE4Aei
-	 +uBUX5XHrvugEjbFJCf5Efddb8c/NQZX4LEim2yjy/AseEWz5O5xxy1mari1IHpJ/4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350733;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XzTzpBbNEhPeAzYCshXceyNxApMoToCSf3cYlR5aaFE=;
+	b=IFEfSK/nu3IxMhl/O4tcPYc8t04PAltuh82RQhYtB3pGklTWFkdh+rumoKA2u/c+hOXP
+	 M8y5wT1NsVkWMocj8cZSKlSCCd+bS0GueTxs7h9Be50YOIR2S8ijbNwU3JEgfWL8Qy2j4
+	 JIRhmljHCTH03m1e653na8DM2XNjzAQUSBKZTdk4S2qNDEqNavyORGosnu4f1iQ+Qk8gi
+	 GGp1r8529Xi1t9EMdmSDrDonIUwsxro0BpdiDDLBWS1Xmg/wb/uAC7JX0tHBmKur1MuWt
+	 Dq0couDBKrszCXvDph3n5LCeUFHg4KLzhmMrgmY/A5KtpgwiqrrCk44JuWIgXJuzUJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="dE/i6S1q";
-	arc=none smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek2JhzhB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4259E606A33C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4259E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598E7606A334;
+	Fri,  4 Dec 2026 02:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dE/i6S1q
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso527581d50.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:18:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796350693; x=1796955493; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9dg/DgqgGFu+Yc2CuhRCEIshNQR2Eon+OOAcafhUH+U=;
-        b=dE/i6S1qgO+n4+iRjKk41hMBmuwnO5vJRgEgSxbx1WyhLNk48KnLLuOCcqaFMInepD
-         ax+ClzLsrK7obVC8irrXzCQ+A4/TDf/DVbjVsy/hickA6kxDBBM7w8MEK4htc2hW/YdR
-         SLDuxlFmLb/8oUjGx/GoBCC3kANhsa5huTGEo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350693; x=1796955493;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9dg/DgqgGFu+Yc2CuhRCEIshNQR2Eon+OOAcafhUH+U=;
-        b=FrG6Myqhk1LbfJSVm5rCOSQJQxm9KEd0TZ39UEZoei7Dz8wy5h4evpU8nXpzRESlDX
-         LELirZ+GptecdHh81NsvpayeAOOXY58Xl70wMG6GmmkyCE20eHcuJlQAnH4cUvVvOMQL
-         l80fnir5p9sX20y+PhxDbDds2IS5feMoBzjHakRip9dbhU3rFh3gBfcBaOisMkWQMlUM
-         oJBlEkt9NvB8J09C0UrUirKA36QkbxKbJ17ZZJQhV8rPB9e0nRIj2iFMt1TJ3N01xO1Q
-         C0s2f3+ZrHTDQuCfzlxlTmxtuTgP3CwMBdcKE2jHv83RKtPZP73sEvZo+TZC7GDWHyJH
-         UwEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFl6YiSRa5ZZv1Z9dRwT6sUAWuRPSeEDa5NlRgrWEj3wkOH1oNSgrUIBuoJZ3Um/L65+EX+7XYEe1kX+G8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YAB7/IACKBWJIYmWXVv7/qXFcpyAceqYBMmO8soUhmnLwKd1Z
-	Q2YjJtR7u4E6+RqrlD6tHqQK/tIrqNbqfWg9XKkvzQlaPJ06k6/pnIfr6GhzX+3DOs0=
-X-Gm-Gg: AZFdTZdJJfgtkx+hPVFc6Fy7h9UN0Z5xbDEJG5x7fNDYxzSxZ4rWsJ8Jp5l6KBQpyTN
-	Fl5AH8FuCH0V3PtwmOR8sc0jbAcjAXADwU5PZl+lJXCJit2mHhtH1549rL1hPeUcM0dfay9CpjY
-	6s/Xz+0ZzXBAeoddTPXoyD6orfkFBSndiUrZ+IF0FuwdSFfd+1u8nK4/HZkkolGcSEoyHY4gBAs
-	WUnXoNyfVhGbt99exH0tnplQfXFcGz7/qWSnAX9f0ANVZvrT9yUWvKVyeMfhFpYkBfrPZMPg4Od
-	1jsFJZRRjkZefgcNQfPwI0YqiEf06oOmTmIjYgtxzEe2JvjxAPM265Iho+0Wh62PxVc3T95yDWq
-	6SyMUa+vtZJQSmg1gPtZKdT68SX5xXJ/3EZG/Zd7Xwe8wgQ3+cppP0WyIISlcspgjS/C7dk1BRD
-	zvjUbOETkM8P3I/dZa1DRRDwRDX+frqQOpT9hmRiuMsEONRkXnKvC/7OkWQSZrEjRaxFJzqZQzI
-	qz0hnNrUYs5kZg36SQGirSb/poBtb4Uyj63W7++I55bz/PqNdBRyj1iRyXdceE6RV/HLCIMHNdR
-	VtZ+H2XT0WqN3AVwG06IYFpmBZm8YaPDER50FWyEuUCeq0afDgt35vlC3eeqvXYkqwmOZ4tcKRV
-	ck4KUfsGLZ3bJmqEedXl1rghfDi8pBdQIDS49RbH3LER7yTFaQqzo9uXm5EnSo3O/CzksR3+yLC
-	hmW7EQeiqS0OtFAIHlEG9/hMgQVfpIgvdEVcgcXIpiey6BwE1LfDwmjWb74zdxg0XXI1tIeKw35
-	dGMHpXv1PnpGHrMJkA5rmAH6QdICK0Bp1vLT7Dag/uU
-X-Received: by 2002:a05:690e:bcf:b0:67c:70cf:c90e with SMTP id 956f58d0204a3-67f6ec8d9a6mr272143d50.39.1796350693224;
-        Thu, 03 Dec 2026 18:18:13 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c087d4bsm459656d50.4.2026.12.03.18.18.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:18:12 -0800 (PST)
-Date: Thu, 03 Dec 2026 18:18:09 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/util: don't let get_cmdline() stall on file-backed
-	arguments
-In-Reply-To: <c182f78c-49b7-4526-a3ef-fd56c1b12c0e@kernel.org>
-References: <cover.1795891579.git.chris@chrisdown.name>
-	<3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
-	<c182f78c-49b7-4526-a3ef-fd56c1b12c0e@kernel.org>
-Message-ID: <axIi4bmIfw6VkxNa@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek2JhzhB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2C81F000C2;
+	Fri,  4 Dec 2026 02:18:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796350732;
+	bh=XzTzpBbNEhPeAzYCshXceyNxApMoToCSf3cYlR5aaFE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ek2JhzhBpi51rQL3ZZ98bPSDm00AGdCNheB9xu8+gakJoBQ79ETQANA6154zpATCa
+	 UV9gH6mxH3dGngWSFYSwxfZwCunW988gIkxbPfb4RQlzW8WLJeeHockxt6RUUWaGJz
+	 zYsR6l3aud6+tMJ9C9pn6BwxwAzBZtP/uGXDAf0zN5biyGxfLFSBCB+gI0YTbFiJAp
+	 PVeN9Obv2XEqM7ETRviKbfNQIF3tBfy22/nqixNtWPDBnedKK2h7mlWgkcZJbX2Wsl
+	 K/1lw1ZkEpNd6VIUPcOYTl/YXGjF4vrkZNBY8bauLRzbPe9SmTz4DyyStL1WMm+XMd
+	 382M9Pzdbn1Ug==
+Subject: Re: [PATCH net-next v19 15/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Fri, 04 Dec 2026 02:18:51 +0000
+Message-ID: <179635073149.3146.8834479666757845007@kernel.org>
+In-Reply-To: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
+References: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,19 +67,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi David,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-David Hildenbrand (Arm) writes:
->Guess which commit description I prefer ;)
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Well, now I'm not actually sure! :-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Either way, please feel free to take either patch for the first commit.
+- [Medium] In rtl8365mb_pcs_config()
+  (drivers/net/dsa/realtek/rtl8365mb_main.c), DIGITAL_INTERFACE_SELECT…
 
-Thanks!
+--
 
-Chris
+net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
+
+This patch adds the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the
+chip table as the first family D chip. That makes the family D code paths
+from the earlier patches reachable. The new rtl8365mb_family_d leaves
+jam_table unset and maps the SerDes to port 6 / EXT0 and the RGMII
+interface to port 7 / EXT1.
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index b3fc6fbfac7c8..2b7b364542a6c 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+
+[ ... ]
+
+> @@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+>  	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
+>  };
+>  
+> +static const struct rtl8365mb_family_info rtl8365mb_family_d = {
+> +	.family = RTL8365MB_FAMILY_D,
+> +	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
+
+[ ... ]
+
+> @@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
+>  		},
+>  		.num_tx_queues = 8,
+>  	},
+> +	{
+> +		.name = "RTL8367S-VB",
+> +		.chip_id = 0x6642,
+> +		.chip_ver = 0x0010,
+> +		.family_info = &rtl8365mb_family_d,
+> +		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
+> +		.extints = {
+> +			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
+> +			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
+> +				PHY_INTF(RMII) | PHY_INTF(RGMII) },
+> +		},
+> +		.num_tx_queues = 8,
+> +	},
+>  };
+
+[Severity: Medium]
+This entry puts the SerDes on EXT0, and rtl8365mb_family_d has no
+jam_table. On family D, does anything ever program the EXT0 mode field
+(bits[3:0]) of DIGITAL_INTERFACE_SELECT (0x1305)?
+
+In rtl8365mb_pcs_config(), the only write to that register is skipped on
+family D:
+
+drivers/net/dsa/realtek/rtl8365mb_main.c:rtl8365mb_pcs_config() {
+    ...
+	/* On family D, SDS_MISC selects the SerDes mode. id (1) refers to
+	 * RGMII port 7 on RTL8367S-VB and must not be overwritten. The EXT0
+	 * field of DIGITAL_INTERFACE_SELECT is not programmed here and keeps
+	 * its power-on or strap default; whether the vendor sequence sets it
+	 * for the SerDes was not verified, but the link came up on all tested
+	 * boards.
+	 */
+	if (!is_d) {
+		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+		ret = regmap_update_bits(priv->map,
+					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+    ...
+}
+
+On family C, the jam table in rtl8365mb_setup() also writes
+{ 0x1305, 0xC000 }. Here fi->jam_table is NULL, so that write is skipped
+as well. On family D, rtl8365mb_ext_config_rgmii() only writes the EXT1
+nibble (bits[7:4]) for port 7.
+
+That leaves the EXT0 field and bits[15:14] at whatever value they have
+after rtl8365mb_reset_chip(), which is the power-on or strap value.
+
+What happens on a board where that default leaves EXT0 in a non-SerDes
+or disabled mode? rtl8365mb_d_ext_config_forcemode() would still force
+MAC6 up from mac_link_up(), and pcs_get_state() only reads the SerDes
+link bit. Could the CPU port then report link up but pass no traffic,
+with no error logged?
+
+If the hardware ignores the EXT0 nibble once SDS_MISC selects
+RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0, there is no problem. Can that be
+checked against the vendor RTL8367D sequence? If not, should the EXT0
+field be programmed explicitly for the SerDes on family D?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/59c7992d-1c83-4bf1-a2f4-c853d4777190%40yahoo.com
