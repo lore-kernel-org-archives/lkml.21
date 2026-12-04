@@ -1,147 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390336;
-	b=pei0lMwb2KcyGVuaXe2h93+rzFCkVBbajRt9M+dZDUDLnb1RRc6fxiiUMveqkYkTTzNO
-	 GVxfXd7lG3rrATkjkLLEV1c9EAIr0F8MS4ip2Y1spR6wtwb5mFnlcAHo7m1dl5GVS+F0T
-	 XTi/bE/qk/scgXgv6RL9piS6h++7AugN1X1MQnENnCrxGwy2nGvstHxUt1EiWD1BgNUo6
-	 7dfJsy7Y6qmKrUzbBwyBC61fKQPk0hcpzOdoZkeKb/GRXCb0L2GAb4qqsgL4m6VlE9sbY
-	 EzK9/LZEs1pbTYjAL3U3gkosuuqUaB1ucH4EWDHKUNb4qrrUpdTw9xw0t+uAoqiBS6A==
+	t=1796390339;
+	b=qEsmgMy1WO6PA9f1B/tI0V3okQYrcLzejb5Vv1Ha3nikjbpoiLQJp6wvaHRXwApn6nRg
+	 +3PhPgmF4dHaXo2lIEX2lFkP9DJ4QUU1CHGFZKANGsgmoA8yOzshwWMI5kHbHuhdPK231
+	 mn1kGTkPVT/DWQH2Ja/dt5jI9XYDBWIT5rSAo7Td9QQLSyHMkTP0Qg/qnz0lhb4f94GlA
+	 bpWnr6BdxiTAKknqMQql3hpGW3rwFBVw4tsf5WCsluacXQYOJJUvUy4q8wvEHU5vm5IQ3
+	 PBO8pN99a56+wD7AuXSu/KMBGddSI3X4TKp7VguQAnh8f2slIeY3HSttFVbcNJ+Qcug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390336;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
-	b=zFr6xoZJYGxfPt3KHHmqnU7LS/8alKd+HN668+sKv6ViX+uN8fcFz7g/ku0eBdyRiyhj
-	 DiBKhP56IRLxMwYZ+huuCcSmCKFqUzUUjDMN/DLywNXXT9kovH6Zooxg4qowlvj4p3kFP
-	 EnblKZ0345K+sBHiqvw7QSmj9+nBE/J6XC/TKurA6be34v3G+8ro5KGsXYCfdFPJr7ToJ
-	 wSg8xqPwouPA3CBzoeYuhmoQWpTkROtiAckLoX5plicBMSA6XzcnVeds5hfgNdd6XUSbh
-	 Abz7LJ+mQv02gO0GKJ1pZ+nT66gBoOIn2mq8jVnt7MNcsbYzhgGGk3NRFaywhJVpYsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390339;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1is7HGJ+ilb2k56x6fmsoOSz0XWqU8ZAfTugyX+FweE=;
+	b=dZSrsw3e4zJnTbkGz4Z1Lm6WlHceujmPds1rCVeJxBvyZ57ld6eug5saMfKPIQXfLYfp
+	 RLa7in9i0ezyW2vESJnsVzaj+Z5ZM8iaI9gcFRHo/bVVZ6RrwO5TdztH/x4XdJ646yWPe
+	 aiju/OzMBYhN1aJ3orep4tzLGJDW5WknhgPak+Dkik5k5hrJgcp9imnb667Jze+uv0IDH
+	 8+8GzDGrTmE4Pukn+JNdrZifAGplmXT1OTWM1tOMVW2kAiiUcb3KnT9raoXGJHiWkO2le
+	 k2m8gLFaAcQN1iL/nH4TssKPQ00rPb4JAhPyFG0R7pC0wYBxJnPS/mVMb9cjOoHb6wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hALsXuEz;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E56R4Poj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2971606A691
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2971606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C0C606A32C;
+	Fri,  4 Dec 2026 13:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hALsXuEz
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so1945137eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:18:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390335; x=1796995135; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
-        b=hALsXuEzrTF+re9rVopc/dTSTNHsOG6rp2m2FWVNkzU0fqTHVFajYPmHYrlB2sZs1S
-         SO3TLfQ+w53675l7RRLBWkDExSw0mxruz0snoTfg3XdmPNbLvuzCHzQMLUXoWvmXcYPY
-         UG3F6x5IZxzEl7toM/V5ke6xMZZa+xO2HA9BnjJWifqPZr4taVhLsMhFrZT3EC3CacTX
-         9vLbDD9rxleDolmn99b1LEhyCq/ljZiyYhO5/osAFGHq6YGPjcayIERceUFJ2z3U95Br
-         1kTJkLzZDGa3ZmmIgu4KWwSz0/6paD4necBpLobJanGZu0e8fBS4D53pGkAvhXcQ/ME/
-         bmSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390335; x=1796995135;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
-        b=li1j11vGaHwmwP5kOnZytyhBj730aJS8iuyR0N9Nj6ahSPDnW7tcCfo1rCFpCTC31z
-         WE+6Ne2Uvm6Jh1uXpeT5JANiOyba1iZwLSCElhNS9l/uWgQCV0qJKZwM1n+DyAlDLqQw
-         q7B/am7lSnn66cSL10xIkNJensD31J1X8oq0Qw4ZnJp1y0LYvdmacRe8f1lCcw1CVFzj
-         hM5xIO9x9FovhAZeOY6RoHbfSfpWV5K4fh5KokfiqDaCsQsjn5jcERt3mDRr1/7+mcDL
-         z8X9alGfSSlmy7/TOvwcCIsvRYMKxH/9ySmeyeAzg7G8l7lpmNqdv9d5JzY9eYNGXYAz
-         8tpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFoWCyObk9FOhJ2GjtXp1qcecjO9Gv+quRXffjlDwZQ/S18smlXPt8V6GYI9QNZNJssKOXP1SyaujQQoLk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEaMsScoc4jalO+IMTzJF6L0k0E4Cr1L5L05C+mINbVBywCaaf
-	W/C4BwRSzKdSXGuG27iBpYUQ5367JAC5pEEP8Tzbw8gO2SkPIv7TkOs=
-X-Gm-Gg: AZFdTZeL9hUOv8EvZ056iGnqL/z9vmO91qFXBV1G03JI6kgDz/8Czi48IKf4tR2C+qr
-	D0qE8h5NuLsKQW1edAezx6JqqN/GG0HlJYrpwOi31NztGkK6w1L6q/reNRZixEGa84RtpJqxjy4
-	nnVHNzlRAHj/3sR0jOMWziqZ2AjfwdlUTwZobgdo08KfnEJLsh1OPo8owf5njfGvUn3pgOFtCGE
-	q5BnMgJsJDR95a9U/KW5T34v0WYONtkiFdLXa47F0r/GkStmouWHeCwWRvObsjFaaAoW+STrjn3
-	EafWJFWR2wKT1PQm3IcRAE/HJUaJbVrZCcKcAw2WA4QezYwBxuwO9KMxFwCDEeuycyaavq3LYcs
-	jvKphG3ORowoLq7MNLEd9CJz7b4ONwsf7P2SEOW2E+twnzePRYu+F5qJGrDUGeNTj7VqAvxEvwB
-	xEytT9/axQP7SPTMpmXLuKe97XSUtwDziw4h04QZtfsgUyQYSwa7L5KjND8U2ioWHE+UQ68Fwcs
-	MTdukIPYOIWPmZG+1p3UxyLmG5ZqUBGlckd56EOwShb5tdz8GMCF/GOQqDaUnv6zPxkg4D2ulHX
-	0/5OHbtn1exrsLUxKBGgNcE/p3qdJCHjT/PCX6gqqs0vkQ126espTS5US4pyTQ==
-X-Received: by 2002:a05:693c:63d4:b0:386:e392:5031 with SMTP id 5a478bee46e88-387520db8fcmr1858519eec.14.1796390334240;
-        Fri, 04 Dec 2026 05:18:54 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:18:53 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: 
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 01/14] treewide: Add backend for macsmc
-Date: Fri,  4 Dec 2026 08:12:41 -0500
-Message-ID: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E56R4Poj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D80A1F00897;
+	Fri,  4 Dec 2026 13:18:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796390339;
+	bh=1is7HGJ+ilb2k56x6fmsoOSz0XWqU8ZAfTugyX+FweE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=E56R4PojRw1D1wHDTDup4FquAYNBa3G8gHDD5Mk6hCuEJ6SWmgJICUqBembwa1NvH
+	 LgqElsDbyIBUh/XRI9fkx6ihtNH05HtDjiCS5nOeWM6BzchCM4o2ePRgolF16Fc0Hw
+	 A73EhR5rhwlLZ0BtY2CbApE9xGZ5nsp2FE3zm4XybSnetXnA084bmR5JFnBtaKxfTx
+	 ggc9+Y5ZP/tzYvLCCHKCVMlgVNyfUX11VanKuIy+REWy04TjJlFEdoCS8s7jgG9LGL
+	 3H8fg4z0fnJvtUePB+kK+5E425JXkqehL6jbHum3yrXVLzn4Rs+4RZKoGFSwPHnxt8
+	 rsMgtvVVhuTXQ==
+Subject:
+ Re: [PATCH net-next v4] selftests: net: add tests for the QRTR socket family
+From: netdev-bot+sashiko@kernel.org
+To: muralikrishna2444b@gmail.com
+Cc: mani@kernel.org, shuah@kernel.org, hangbin.liu@linux.dev,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, liuhangbin@kylinos.cn
+Date: Fri, 04 Dec 2026 13:18:58 +0000
+Message-ID: <179639033817.3146.2489983699723365871@kernel.org>
+In-Reply-To: <20261203122145.144381-1-muralikrishna2444b@gmail.com>
+References: <20261203122145.144381-1-muralikrishna2444b@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,917 +65,671 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Split the Apple SMC driver into a common core and a backend
-that handles the actual communication. The existing RTKit
-code moves to its own backend, and nothing changes for
-Apple Silicon.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-This lets the same SMC drivers run on other kinds of
-hardware, starting with Intel Macs, as a replacement for
-applesmc.
+Critical: 0 · High: 0 · Medium: 4 · Low: 2
 
-Tested-by: Ihor Odainyi <pv4k@odayny.com>
-Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-Tested-by: Aditya Garg <aditya.garg@linux.dev>
-Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
----
- MAINTAINERS                                   |   2 +-
- drivers/gpio/Kconfig                          |   2 +-
- drivers/gpio/gpio-macsmc.c                    |  13 +-
- drivers/hwmon/Kconfig                         |   2 +-
- drivers/mfd/Kconfig                           |  15 +-
- drivers/mfd/Makefile                          |   2 +-
- drivers/mfd/macsmc-core.c                     | 164 ++++++++++++++++
- drivers/power/reset/Kconfig                   |   2 +-
- drivers/power/supply/Kconfig                  |   2 +-
- drivers/power/supply/macsmc-power.c           |   4 +-
- drivers/rtc/Kconfig                           |   2 +-
- drivers/soc/apple/Kconfig                     |  14 ++
- drivers/soc/apple/Makefile                    |   2 +
- .../macsmc.c => soc/apple/macsmc-rtkit.c}     | 185 ++++++++----------
- include/linux/mfd/macsmc.h                    |  92 ++++++---
- 15 files changed, 337 insertions(+), 166 deletions(-)
- create mode 100644 drivers/mfd/macsmc-core.c
- rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 03649f08c..1e5ae12ce 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2727,7 +2727,7 @@ F:	drivers/input/touchscreen/apple_z2.c
- F:	drivers/iommu/apple-dart.c
- F:	drivers/iommu/io-pgtable-dart.c
- F:	drivers/irqchip/irq-apple-aic.c
--F:	drivers/mfd/macsmc.c
-+F:	drivers/mfd/macsmc-core.c
- F:	drivers/nvme/host/apple.c
- F:	drivers/nvmem/apple-efuses.c
- F:	drivers/nvmem/apple-spmi-nvmem.c
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 55e428002..63a2b1e2e 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -1582,7 +1582,7 @@ config GPIO_LP87565
- 
- config GPIO_MACSMC
- 	tristate "Apple Mac SMC GPIO"
--	depends on MFD_MACSMC
-+	depends on MACSMC_RTKIT
- 	help
- 	  Support for GPIOs controlled by the SMC microcontroller on Apple Mac
- 	  systems.
-diff --git a/drivers/gpio/gpio-macsmc.c b/drivers/gpio/gpio-macsmc.c
-index b0952d066..8c7a942ad 100644
---- a/drivers/gpio/gpio-macsmc.c
-+++ b/drivers/gpio/gpio-macsmc.c
-@@ -97,20 +97,9 @@ static int macsmc_gpio_find_first_gpio_index(struct macsmc_gpio *smcgp)
- {
- 	struct apple_smc *smc = smcgp->smc;
- 	smc_key key = macsmc_gpio_key(0);
--	smc_key first_key, last_key;
- 	int start, count, ret;
- 
--	/* Return early if the key is out of bounds */
--	ret = apple_smc_get_key_by_index(smc, 0, &first_key);
--	if (ret)
--		return ret;
--	if (key <= first_key)
--		return -ENODEV;
--
--	ret = apple_smc_get_key_by_index(smc, smc->key_count - 1, &last_key);
--	if (ret)
--		return ret;
--	if (key > last_key)
-+	if (key <= smc->first_key || key > smc->last_key)
- 		return -ENODEV;
- 
- 	/* Binary search to find index of first SMC key bigger or equal to key */
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..91ca7031c 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -1245,7 +1245,7 @@ config SENSORS_LTQ_CPUTEMP
- 
- config SENSORS_MACSMC_HWMON
- 	tristate "Apple SMC (Apple Silicon)"
--	depends on MFD_MACSMC && OF
-+	depends on MFD_MACSMC_CORE
- 	help
- 	  This driver enables hwmon support for current, power, temperature,
- 	  and voltage sensors, as well as fan speed reporting and control
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c15..c58cc3315 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -339,24 +339,15 @@ config MFD_LOCHNAGAR
- 	help
- 	  Support for Cirrus Logic Lochnagar audio development board.
- 
--config MFD_MACSMC
--	tristate "Apple Silicon System Management Controller (SMC)"
--	depends on ARCH_APPLE || COMPILE_TEST
--	depends on OF
--	depends on APPLE_RTKIT
-+config MFD_MACSMC_CORE
-+	tristate "Apple System Management Controller (SMC) Core"
- 	select MFD_CORE
- 	help
--	  The System Management Controller (SMC) on Apple Silicon machines is a
-+	  The System Management Controller (SMC) on Apple machines is a
- 	  piece of hardware that exposes various functionalities such as
- 	  temperature sensors, voltage/power meters, shutdown/reboot handling,
- 	  GPIOs and more.
- 
--	  Communication happens via a shared mailbox using the RTKit protocol
--	  which is also used for other co-processors. The SMC protocol then
--	  allows reading and writing many different keys which implement the
--	  various features. The MFD core device handles this protocol and
--	  exposes it to the sub-devices.
--
- config MFD_MADERA
- 	tristate "Cirrus Logic Madera codecs"
- 	select MFD_CORE
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9..0b0ccf91e 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -22,7 +22,7 @@ obj-$(CONFIG_MFD_CS42L43_SDW)	+= cs42l43-sdw.o
- obj-$(CONFIG_MFD_ENE_KB3930)	+= ene-kb3930.o
- obj-$(CONFIG_MFD_EXYNOS_LPASS)	+= exynos-lpass.o
- obj-$(CONFIG_MFD_GATEWORKS_GSC)	+= gateworks-gsc.o
--obj-$(CONFIG_MFD_MACSMC)	+= macsmc.o
-+obj-$(CONFIG_MFD_MACSMC_CORE)	+= macsmc-core.o
- 
- obj-$(CONFIG_MFD_TI_LP873X)	+= lp873x.o
- obj-$(CONFIG_MFD_TI_LP87565)	+= lp87565.o
-diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-new file mode 100644
-index 000000000..b8905c834
---- /dev/null
-+++ b/drivers/mfd/macsmc-core.c
-@@ -0,0 +1,164 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR MIT
-+/*
-+ * Apple SMC core framework
-+ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/device.h>
-+#include <linux/mfd/core.h>
-+#include <linux/mfd/macsmc.h>
-+#include <linux/mutex.h>
-+#include <linux/spinlock.h>
-+
-+static const struct mfd_cell apple_smc_rtkit_devs[] = {
-+	MFD_CELL_NAME("macsmc-input"),
-+	MFD_CELL_NAME("macsmc-power"),
-+	MFD_CELL_OF("macsmc-gpio", NULL, NULL, 0, 0, "apple,smc-gpio"),
-+	MFD_CELL_OF("macsmc-hwmon", NULL, NULL, 0, 0, "apple,smc-hwmon"),
-+	MFD_CELL_OF("macsmc-reboot", NULL, NULL, 0, 0, "apple,smc-reboot"),
-+	MFD_CELL_OF("macsmc-rtc", NULL, NULL, 0, 0, "apple,smc-rtc"),
-+};
-+
-+/*
-+ * There isn't device tree on acpi backend, so we need to use
-+ * apple_smc_key_exists to register mfd devs
-+ */
-+static const struct mfd_cell apple_smc_acpi_common[] = {
-+	MFD_CELL_NAME("macsmc-hwmon"),
-+	MFD_CELL_NAME("macsmc-power"),
-+};
-+
-+static const struct mfd_cell apple_smc_acpi_rtc[] = {
-+	MFD_CELL_NAME("macsmc-rtc"),
-+};
-+
-+int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->read(smc->be_cookie, key, buf, size);
-+}
-+EXPORT_SYMBOL(apple_smc_read);
-+
-+int apple_smc_write(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->write(smc->be_cookie, key, buf, size);
-+}
-+EXPORT_SYMBOL(apple_smc_write);
-+
-+int apple_smc_enter_atomic(struct apple_smc *smc)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->enter_atomic(smc->be_cookie);
-+}
-+EXPORT_SYMBOL(apple_smc_enter_atomic);
-+
-+int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+{
-+	guard(spinlock_irqsave)(&smc->lock);
-+	return smc->be->write_atomic(smc->be_cookie, key, buf, size);
-+}
-+EXPORT_SYMBOL(apple_smc_write_atomic);
-+
-+int apple_smc_rw(struct apple_smc *smc, smc_key key, const void *wbuf, size_t wsize,
-+		void *rbuf, size_t rsize)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->rw(smc->be_cookie, key, wbuf, wsize, rbuf, rsize);
-+}
-+EXPORT_SYMBOL(apple_smc_rw);
-+
-+int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
-+{
-+	guard(mutex)(&smc->mutex);
-+	int ret;
-+
-+	ret = smc->be->get_key_by_index(smc->be_cookie, index, key);
-+	*key = swab32(*key);
-+
-+	return ret;
-+}
-+EXPORT_SYMBOL(apple_smc_get_key_by_index);
-+
-+int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_key_info *info)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->get_key_info(smc->be_cookie, key, info);
-+}
-+EXPORT_SYMBOL(apple_smc_get_key_info);
-+
-+static void apple_smc_disable_notifications(void *data)
-+{
-+	struct apple_smc *smc = data;
-+
-+	guard(mutex)(&smc->mutex);
-+	smc->be->disable_notifications(smc->be_cookie);
-+}
-+
-+int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
-+		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi)
-+{
-+	struct apple_smc *smc;
-+	__be32 count;
-+	int ret;
-+
-+	smc = devm_kzalloc(dev, sizeof(*smc), GFP_KERNEL);
-+	if (!smc)
-+		return -ENOMEM;
-+
-+	smc->dev = dev;
-+	smc->be_cookie = cookie;
-+	smc->be = ops;
-+	smc->is_acpi = is_acpi;
-+	smc->event_handlers = event_handlers;
-+	mutex_init(&smc->mutex);
-+	spin_lock_init(&smc->lock);
-+
-+	ret = apple_smc_read_u32(smc, SMC_KEY(#KEY), &count);
-+	if (ret < 0)
-+		return ret;
-+	smc->key_count = be32_to_cpu(count);
-+
-+	ret = apple_smc_get_key_by_index(smc, 0, &smc->first_key);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = apple_smc_get_key_by_index(smc, smc->key_count - 1, &smc->last_key);
-+	if (ret < 0)
-+		return ret;
-+
-+	dev_set_drvdata(dev, smc);
-+
-+	ret = devm_add_action_or_reset(dev, apple_smc_disable_notifications, smc);
-+	if (ret)
-+		return ret;
-+
-+	if (smc->is_acpi) {
-+		ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
-+			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (apple_smc_key_exists(smc, SMC_KEY(CLKO))) {
-+			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_rtc,
-+				ARRAY_SIZE(apple_smc_acpi_rtc), NULL, 0, NULL);
-+			if (ret < 0)
-+				return ret;
-+		}
-+
-+	} else
-+		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
-+			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
-+	if (ret < 0)
-+		return ret;
-+
-+	dev_info(dev, "Successfully Initialized (%d keys First key: %p4ch Last key: %p4ch)\n",
-+			smc->key_count, &smc->first_key, &smc->last_key);
-+	return 0;
-+}
-+EXPORT_SYMBOL(apple_smc_probe);
-+
-+MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
-+MODULE_LICENSE("Dual MIT/GPL");
-+MODULE_DESCRIPTION("Apple SMC core");
-diff --git a/drivers/power/reset/Kconfig b/drivers/power/reset/Kconfig
-index bce996bbe..14d62afc1 100644
---- a/drivers/power/reset/Kconfig
-+++ b/drivers/power/reset/Kconfig
-@@ -142,7 +142,7 @@ config POWER_RESET_MCF_RCM
- 
- config POWER_RESET_MACSMC
- 	tristate "Apple SMC reset/power-off driver"
--	depends on MFD_MACSMC
-+	depends on MACSMC_RTKIT
- 	help
- 	  This driver supports reset and power-off on Apple Mac machines
- 	  that implement this functionality via the SMC.
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index b89ef40df..6e944cc59 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -1193,7 +1193,7 @@ config FUEL_GAUGE_MM8013
- 
- config MACSMC_POWER
- 	tristate "Apple SMC Battery and Power Driver"
--	depends on MFD_MACSMC
-+	depends on MFD_MACSMC_CORE
- 	help
- 	  This driver provides support for the battery and AC adapter on
- 	  Apple Silicon machines. It exposes battery telemetry (voltage,
-diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ef735f863..ced37a701 100644
---- a/drivers/power/supply/macsmc-power.c
-+++ b/drivers/power/supply/macsmc-power.c
-@@ -859,7 +859,7 @@ static int macsmc_power_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 
- 	power->nb.notifier_call = macsmc_power_event;
--	blocking_notifier_chain_register(&smc->event_handlers, &power->nb);
-+	blocking_notifier_chain_register(smc->event_handlers, &power->nb);
- 
- 	return 0;
- }
-@@ -868,7 +868,7 @@ static void macsmc_power_remove(struct platform_device *pdev)
- {
- 	struct macsmc_power *power = dev_get_drvdata(&pdev->dev);
- 
--	blocking_notifier_chain_unregister(&power->smc->event_handlers, &power->nb);
-+	blocking_notifier_chain_unregister(power->smc->event_handlers, &power->nb);
- }
- 
- static const struct platform_device_id macsmc_power_id[] = {
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 05b9233b9..8cc27891b 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -2096,7 +2096,7 @@ config RTC_DRV_WILCO_EC
- 
- config RTC_DRV_MACSMC
- 	tristate "Apple Mac System Management Controller RTC"
--	depends on MFD_MACSMC
-+	depends on MFD_MACSMC_CORE
- 	help
- 	  If you say yes here you get support for RTC functions
- 	  inside Apple SPMI PMUs accessed through the SoC's
-diff --git a/drivers/soc/apple/Kconfig b/drivers/soc/apple/Kconfig
-index db30c0ade..e89bc9cb4 100644
---- a/drivers/soc/apple/Kconfig
-+++ b/drivers/soc/apple/Kconfig
-@@ -52,6 +52,20 @@ config APPLE_TUNABLE
- 	tristate
- 	depends on ARCH_APPLE || COMPILE_TEST
- 
-+config MACSMC_RTKIT
-+	tristate "Apple Silicon System Management Controller (SMC) Backend"
-+	depends on ARCH_APPLE || COMPILE_TEST
-+	depends on OF
-+	depends on APPLE_RTKIT
-+	depends on MFD_MACSMC_CORE
-+	help
-+	  MACSMC RTKIT allows communicatation with the System Management
-+	  Controller on M-series Macs. It is required to use GPIO, control fans
-+	  and to control battery start and end threshold.
-+
-+	  Say 'y' here if you have an Apple Soc
-+
-+
- endmenu
- 
- endif
-diff --git a/drivers/soc/apple/Makefile b/drivers/soc/apple/Makefile
-index 0481f7f43..7227cf69e 100644
---- a/drivers/soc/apple/Makefile
-+++ b/drivers/soc/apple/Makefile
-@@ -13,3 +13,5 @@ apple-sart-y = sart.o
- 
- obj-$(CONFIG_APPLE_TUNABLE) += apple-tunable.o
- apple-tunable-y = tunable.o
-+
-+obj-$(CONFIG_MACSMC_RTKIT) += macsmc-rtkit.o
-diff --git a/drivers/mfd/macsmc.c b/drivers/soc/apple/macsmc-rtkit.c
-similarity index 70%
-rename from drivers/mfd/macsmc.c
-rename to drivers/soc/apple/macsmc-rtkit.c
-index 514cba7dc..eaebeb1be 100644
---- a/drivers/mfd/macsmc.c
-+++ b/drivers/soc/apple/macsmc-rtkit.c
-@@ -11,7 +11,6 @@
- #include <linux/io.h>
- #include <linux/ioport.h>
- #include <linux/math.h>
--#include <linux/mfd/core.h>
- #include <linux/mfd/macsmc.h>
- #include <linux/notifier.h>
- #include <linux/of.h>
-@@ -27,14 +26,6 @@
- #define SMC_SHMEM_SIZE			0x1000
- #define SMC_MAX_SIZE			255
- 
--#define SMC_MSG_READ_KEY		0x10
--#define SMC_MSG_WRITE_KEY		0x11
--#define SMC_MSG_GET_KEY_BY_INDEX	0x12
--#define SMC_MSG_GET_KEY_INFO		0x13
--#define SMC_MSG_INITIALIZE		0x17
--#define SMC_MSG_NOTIFICATION		0x18
--#define SMC_MSG_RW_KEY			0x20
--
- #define SMC_DATA			GENMASK_ULL(63, 32)
- #define SMC_WSIZE			GENMASK_ULL(31, 24)
- #define SMC_SIZE			GENMASK_ULL(23, 16)
-@@ -44,24 +35,35 @@
- 
- #define SMC_TIMEOUT_MS		500
- 
--static const struct mfd_cell apple_smc_devs[] = {
--	MFD_CELL_NAME("macsmc-input"),
--	MFD_CELL_NAME("macsmc-power"),
--	MFD_CELL_OF("macsmc-gpio", NULL, NULL, 0, 0, "apple,smc-gpio"),
--	MFD_CELL_OF("macsmc-hwmon", NULL, NULL, 0, 0, "apple,smc-hwmon"),
--	MFD_CELL_OF("macsmc-reboot", NULL, NULL, 0, 0, "apple,smc-reboot"),
--	MFD_CELL_OF("macsmc-rtc", NULL, NULL, 0, 0, "apple,smc-rtc"),
-+struct apple_smc_rtkit {
-+	struct device *dev;
-+
-+	struct blocking_notifier_head event_handlers;
-+
-+	struct apple_rtkit *rtk;
-+
-+	struct completion init_done;
-+	enum apple_smc_boot_stage boot_stage;
-+
-+	struct resource *sram;
-+	void __iomem *sram_base;
-+	struct apple_rtkit_shmem shmem;
-+
-+	unsigned int msg_id;
-+
-+	bool atomic_mode;
-+	bool atomic_pending;
-+	struct completion cmd_done;
-+	u64 cmd_ret;
- };
- 
--static int apple_smc_cmd_locked(struct apple_smc *smc, u64 cmd, u64 arg,
-+static int apple_smc_rtkit_cmd_locked(struct apple_smc_rtkit *smc, u64 cmd, u64 arg,
- 				  u64 size, u64 wsize, u32 *ret_data)
- {
- 	u8 result;
- 	int ret;
- 	u64 msg;
- 
--	lockdep_assert_held(&smc->mutex);
--
- 	if (smc->boot_stage != APPLE_SMC_INITIALIZED)
- 		return -EIO;
- 	if (smc->atomic_mode)
-@@ -103,15 +105,7 @@ static int apple_smc_cmd_locked(struct apple_smc *smc, u64 cmd, u64 arg,
- 	return FIELD_GET(SMC_SIZE, smc->cmd_ret);
- }
- 
--static int apple_smc_cmd(struct apple_smc *smc, u64 cmd, u64 arg,
--			 u64 size, u64 wsize, u32 *ret_data)
--{
--	guard(mutex)(&smc->mutex);
--
--	return apple_smc_cmd_locked(smc, cmd, arg, size, wsize, ret_data);
--}
--
--static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
-+static int apple_smc_rtkit_rw_locked(struct apple_smc_rtkit *smc, smc_key key,
- 				const void *wbuf, size_t wsize,
- 				void *rbuf, size_t rsize)
- {
-@@ -120,8 +114,6 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
- 	int ret;
- 	u64 cmd;
- 
--	lockdep_assert_held(&smc->mutex);
--
- 	if (rsize > SMC_MAX_SIZE)
- 		return -EINVAL;
- 	if (wsize > SMC_MAX_SIZE)
-@@ -149,7 +141,7 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
- 		return -EINVAL;
- 	}
- 
--	ret = apple_smc_cmd_locked(smc, cmd, key, smc_size, smc_wsize, &rdata);
-+	ret = apple_smc_rtkit_cmd_locked(smc, cmd, key, smc_size, smc_wsize, &rdata);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -169,48 +161,42 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
- 	return ret;
- }
- 
--int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
-+static int apple_smc_rtkit_read(void *cookie, smc_key key, void *buf, size_t size)
- {
--	guard(mutex)(&smc->mutex);
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	return apple_smc_rw_locked(smc, key, NULL, 0, buf, size);
-+	return apple_smc_rtkit_rw_locked(smc, key, NULL, 0, buf, size);
- }
--EXPORT_SYMBOL(apple_smc_read);
- 
--int apple_smc_write(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+static int apple_smc_rtkit_write(void *cookie, smc_key key, const void *buf, size_t size)
- {
--	guard(mutex)(&smc->mutex);
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	return apple_smc_rw_locked(smc, key, buf, size, NULL, 0);
-+	return apple_smc_rtkit_rw_locked(smc, key, buf, size, NULL, 0);
- }
--EXPORT_SYMBOL(apple_smc_write);
- 
--int apple_smc_rw(struct apple_smc *smc, smc_key key, const void *wbuf, size_t wsize,
-+static int apple_smc_rtkit_rw(void *cookie, smc_key key, const void *wbuf, size_t wsize,
- 		 void *rbuf, size_t rsize)
- {
--	guard(mutex)(&smc->mutex);
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	return apple_smc_rw_locked(smc, key, wbuf, wsize, rbuf, rsize);
-+	return apple_smc_rtkit_rw_locked(smc, key, wbuf, wsize, rbuf, rsize);
- }
--EXPORT_SYMBOL(apple_smc_rw);
- 
--int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
-+static int apple_smc_rtkit_get_key_by_index(void *cookie, int index, smc_key *key)
- {
--	int ret;
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	ret = apple_smc_cmd(smc, SMC_MSG_GET_KEY_BY_INDEX, index, 0, 0, key);
--
--	*key = swab32(*key);
--	return ret;
-+	return apple_smc_rtkit_cmd_locked(smc, SMC_MSG_GET_KEY_BY_INDEX, index, 0, 0, key);
- }
--EXPORT_SYMBOL(apple_smc_get_key_by_index);
- 
--int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_key_info *info)
-+static int apple_smc_rtkit_get_key_info(void *cookie, smc_key key, struct apple_smc_key_info *info)
- {
-+	struct apple_smc_rtkit *smc = cookie;
- 	u8 key_info[6];
- 	int ret;
- 
--	ret = apple_smc_cmd(smc, SMC_MSG_GET_KEY_INFO, key, 0, 0, NULL);
-+	ret = apple_smc_rtkit_cmd_locked(smc, SMC_MSG_GET_KEY_INFO, key, 0, 0, NULL);
- 	if (ret >= 0 && info) {
- 		memcpy_fromio(key_info, smc->shmem.iomem, sizeof(key_info));
- 		info->size = key_info[0];
-@@ -219,12 +205,9 @@ int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_
- 	}
- 	return ret;
- }
--EXPORT_SYMBOL(apple_smc_get_key_info);
- 
--int apple_smc_enter_atomic(struct apple_smc *smc)
-+static int apple_smc_rtkit_enter_atomic(void *cookie)
- {
--	guard(mutex)(&smc->mutex);
--
- 	/*
- 	 * Disable notifications since this is called before shutdown and no
- 	 * notification handler will be able to handle the notification
-@@ -233,19 +216,19 @@ int apple_smc_enter_atomic(struct apple_smc *smc)
- 	 * We can't use apple_smc_write_flag here since that would try to lock
- 	 * smc->mutex again.
- 	 */
-+	struct apple_smc_rtkit *smc = cookie;
- 	const u8 flag = 0;
- 
--	apple_smc_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
-+	apple_smc_rtkit_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
- 
- 	smc->atomic_mode = true;
- 
- 	return 0;
- }
--EXPORT_SYMBOL(apple_smc_enter_atomic);
- 
--int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+static int apple_smc_rtkit_write_atomic(void *cookie, smc_key key, const void *buf, size_t size)
- {
--	guard(spinlock_irqsave)(&smc->lock);
-+	struct apple_smc_rtkit *smc = cookie;
- 	u8 result;
- 	int ret;
- 	u64 msg;
-@@ -293,11 +276,28 @@ int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf,
- 
- 	return FIELD_GET(SMC_SIZE, smc->cmd_ret);
- }
--EXPORT_SYMBOL(apple_smc_write_atomic);
-+
-+static void apple_smc_rtkit_disable_notifications(void *cookie)
-+{
-+	const u8 flag = 0;
-+
-+	apple_smc_rtkit_write(cookie, SMC_KEY(NTAP), &flag, sizeof(flag));
-+}
-+
-+static const struct apple_smc_backend_ops apple_smc_rtkit_backend_ops = {
-+	.read = apple_smc_rtkit_read,
-+	.write = apple_smc_rtkit_write,
-+	.enter_atomic = apple_smc_rtkit_enter_atomic,
-+	.write_atomic = apple_smc_rtkit_write_atomic,
-+	.rw = apple_smc_rtkit_rw,
-+	.get_key_by_index = apple_smc_rtkit_get_key_by_index,
-+	.get_key_info = apple_smc_rtkit_get_key_info,
-+	.disable_notifications = apple_smc_rtkit_disable_notifications,
-+};
- 
- static void apple_smc_rtkit_crashed(void *cookie, const void *bfr, size_t bfr_len)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 
- 	smc->boot_stage = APPLE_SMC_ERROR_CRASHED;
- 	dev_err(smc->dev, "SMC crashed! Your system will reboot in a few seconds...\n");
-@@ -305,7 +305,7 @@ static void apple_smc_rtkit_crashed(void *cookie, const void *bfr, size_t bfr_le
- 
- static int apple_smc_rtkit_shmem_setup(void *cookie, struct apple_rtkit_shmem *bfr)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 	size_t bfr_end;
- 
- 	if (!bfr->iova) {
-@@ -332,7 +332,7 @@ static int apple_smc_rtkit_shmem_setup(void *cookie, struct apple_rtkit_shmem *b
- 
- static bool apple_smc_rtkit_recv_early(void *cookie, u8 endpoint, u64 message)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 
- 	if (endpoint != SMC_ENDPOINT) {
- 		dev_warn(smc->dev, "Received message for unknown endpoint 0x%x\n", endpoint);
-@@ -368,7 +368,7 @@ static bool apple_smc_rtkit_recv_early(void *cookie, u8 endpoint, u64 message)
- 
- static void apple_smc_rtkit_recv(void *cookie, u8 endpoint, u64 message)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 
- 	if (endpoint != SMC_ENDPOINT) {
- 		dev_warn(smc->dev, "Received message for unknown endpoint 0x%x\n", endpoint);
-@@ -392,32 +392,24 @@ static const struct apple_rtkit_ops apple_smc_rtkit_ops = {
- 
- static void apple_smc_rtkit_shutdown(void *data)
- {
--	struct apple_smc *smc = data;
-+	struct apple_smc_rtkit *smc = data;
- 
- 	/* Shut down SMC firmware, if it's not completely wedged */
- 	if (apple_rtkit_is_running(smc->rtk))
- 		apple_rtkit_quiesce(smc->rtk);
- }
- 
--static void apple_smc_disable_notifications(void *data)
--{
--	struct apple_smc *smc = data;
--
--	apple_smc_write_flag(smc, SMC_KEY(NTAP), false);
--}
--
--static int apple_smc_probe(struct platform_device *pdev)
-+static int apple_smc_rtkit_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
--	struct apple_smc *smc;
--	__be32 count;
-+	struct apple_smc_rtkit *smc;
-+	const u8 flag = 1;
- 	int ret;
- 
- 	smc = devm_kzalloc(dev, sizeof(*smc), GFP_KERNEL);
- 	if (!smc)
- 		return -ENOMEM;
- 
--	mutex_init(&smc->mutex);
- 	smc->dev = &pdev->dev;
- 	smc->sram_base = devm_platform_get_and_ioremap_resource(pdev, 1, &smc->sram);
- 	if (IS_ERR(smc->sram_base))
-@@ -458,49 +450,32 @@ static int apple_smc_probe(struct platform_device *pdev)
- 		return -EIO;
- 	}
- 
--	dev_set_drvdata(&pdev->dev, smc);
- 	BLOCKING_INIT_NOTIFIER_HEAD(&smc->event_handlers);
- 
--	ret = apple_smc_read(smc, SMC_KEY(#KEY), &count, sizeof(count));
--	if (ret >= 0 && ret != sizeof(count))
--		ret = -EINVAL;
--	if (ret < 0)
--		return dev_err_probe(smc->dev, ret, "Failed to get key count");
--	smc->key_count = be32_to_cpu(count);
--
- 	/* Enable notifications */
--	apple_smc_write_flag(smc, SMC_KEY(NTAP), true);
--	ret = devm_add_action_or_reset(dev, apple_smc_disable_notifications, smc);
--	if (ret)
--		return ret;
-+	apple_smc_rtkit_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
- 
--	ret = devm_mfd_add_devices(smc->dev, PLATFORM_DEVID_NONE,
--				   apple_smc_devs, ARRAY_SIZE(apple_smc_devs),
--				   NULL, 0, NULL);
--	if (ret)
--		return dev_err_probe(smc->dev, ret, "Failed to register sub-devices");
--
--
--	return 0;
-+	return apple_smc_probe(dev, &apple_smc_rtkit_backend_ops, smc,
-+			&smc->event_handlers, false);
- }
- 
--static const struct of_device_id apple_smc_of_match[] = {
-+static const struct of_device_id apple_smc_rtkit_of_match[] = {
- 	{ .compatible = "apple,t8103-smc" },
- 	{ .compatible = "apple,smc" },
- 	{},
- };
--MODULE_DEVICE_TABLE(of, apple_smc_of_match);
-+MODULE_DEVICE_TABLE(of, apple_smc_rtkit_of_match);
- 
--static struct platform_driver apple_smc_driver = {
-+static struct platform_driver apple_smc_rtkit_driver = {
- 	.driver = {
--		.name = "macsmc",
--		.of_match_table = apple_smc_of_match,
-+		.name = "macsmc-rtkit",
-+		.of_match_table = apple_smc_rtkit_of_match,
- 	},
--	.probe = apple_smc_probe,
-+	.probe = apple_smc_rtkit_probe,
- };
--module_platform_driver(apple_smc_driver);
-+module_platform_driver(apple_smc_rtkit_driver);
- 
- MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
- MODULE_AUTHOR("Sven Peter <sven@kernel.org>");
- MODULE_LICENSE("Dual MIT/GPL");
--MODULE_DESCRIPTION("Apple SMC driver");
-+MODULE_DESCRIPTION("Apple SMC RTKIT Backend driver");
-diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
-index cc09ecce0..cdd040f0c 100644
---- a/include/linux/mfd/macsmc.h
-+++ b/include/linux/mfd/macsmc.h
-@@ -47,6 +47,25 @@ typedef u32 smc_key;
- #define APPLE_SMC_WRITABLE BIT(6)
- #define APPLE_SMC_FUNCTION BIT(4)
- 
-+#define SMC_MSG_READ_KEY                0x10
-+#define SMC_MSG_WRITE_KEY               0x11
-+#define SMC_MSG_GET_KEY_BY_INDEX        0x12
-+#define SMC_MSG_GET_KEY_INFO            0x13
-+#define SMC_MSG_INITIALIZE              0x17
-+#define SMC_MSG_NOTIFICATION            0x18
-+#define SMC_MSG_RW_KEY                  0x20
-+
-+#define SMC_INT_SHUTDOWN                0x40
-+#define SMC_INT_BRIDGEOS_CRASH          0x41
-+#define SMC_INT_ALS_CHANGE              0x2A
-+#define SMC_INT_CMD_DONE                0x4B
-+#define SMC_INT_THERMAL_LEVEL           0x54
-+#define SMC_INT_PLATFORM_FUNCTION       0x55
-+#define SMC_INT_SMS_DROP                0x60
-+#define SMC_INT_SMS_ORIENTATION 0x69
-+#define SMC_INT_SMS_SHOCK               0x6F
-+#define SMC_INT_PLIMIT_CHANGED          0x80
-+
- /**
-  * struct apple_smc_key_info - Information for a SMC key as returned by SMC
-  * @type_code: FourCC code indicating the type for this key.
-@@ -80,24 +99,41 @@ enum apple_smc_boot_stage {
- 	APPLE_SMC_ERROR_CRASHED
- };
- 
-+/**
-+ * struct apple_smc_backend_ops - SMC backend interface
-+ * @read: Read SMC key data
-+ * @write: Write SMC key data
-+ * @enter_atomic: Enter atomic access mode
-+ * @write_atomic: Atomic write to SMC key
-+ * @rw: Combined write/read transaction
-+ * @get_key_by_index: Resolve key by index
-+ * @get_key_info: Get metadata for key
-+ * @disable_notifications: Disable notfications on removal
-+ */
-+struct apple_smc_backend_ops {
-+	int (*read)(void *cookie, smc_key key, void *buf, size_t size);
-+	int (*write)(void *cookie, smc_key key, const void *buf, size_t size);
-+	int (*enter_atomic)(void *cookie);
-+	int (*write_atomic)(void *cookie, smc_key key, const void *buf, size_t size);
-+	int (*rw)(void *cookie, smc_key key, const void *wbuf, size_t wsize,
-+		  void *rbuf, size_t rsize);
-+	int (*get_key_by_index)(void *cookie, int index, smc_key *key);
-+	int (*get_key_info)(void *cookie, smc_key key,
-+			    struct apple_smc_key_info *info);
-+	void (*disable_notifications)(void *cookie);
-+};
-+
-+
- /**
-  * struct apple_smc
-  * @dev: Underlying device struct for the physical backend device
-  * @key_count: Number of available SMC keys
-  * @first_key: First valid SMC key
-  * @last_key: Last valid SMC key
-- * @event_handlers: Notifier call chain for events received from SMC
-- * @rtk: Pointer to Apple RTKit instance
-- * @init_done: Completion for initialization
-- * @boot_stage: Current boot stage of SMC
-- * @sram: Pointer to SRAM resource
-- * @sram_base: SRAM base address
-- * @shmem: RTKit shared memory structure for SRAM
-- * @msg_id: Current message id for commands, will be incremented for each command
-- * @atomic_mode: Flag set when atomic mode is entered
-- * @atomic_pending: Flag indicating pending atomic command
-- * @cmd_done: Completion for command execution in non-atomic mode
-- * @cmd_ret: Return value from SMC for last command
-+ * @event_handlers: Pointer to Notifier call chain from the backend
-+ * @be: Backend operations for SMC access
-+ * @be_cookie: Backend context passed to ops callbacks
-+ * @is_acpi: Is the backend ACPI based
-  * @mutex: Mutex for non-atomic mode
-  * @lock: Spinlock for atomic mode
-  */
-@@ -108,23 +144,11 @@ struct apple_smc {
- 	smc_key first_key;
- 	smc_key last_key;
- 
--	struct blocking_notifier_head event_handlers;
--
--	struct apple_rtkit *rtk;
-+	struct blocking_notifier_head *event_handlers;
-+	const struct apple_smc_backend_ops *be;
-+	void *be_cookie;
- 
--	struct completion init_done;
--	enum apple_smc_boot_stage boot_stage;
--
--	struct resource *sram;
--	void __iomem *sram_base;
--	struct apple_rtkit_shmem shmem;
--
--	unsigned int msg_id;
--
--	bool atomic_mode;
--	bool atomic_pending;
--	struct completion cmd_done;
--	u64 cmd_ret;
-+	bool is_acpi;
- 
- 	struct mutex mutex;
- 	spinlock_t lock;
-@@ -225,6 +249,18 @@ static inline bool apple_smc_key_exists(struct apple_smc *smc, smc_key key)
- 	return apple_smc_get_key_info(smc, key, NULL) >= 0;
- }
- 
-+/**
-+ * apple_smc_probe - Initialize Apple SMC device
-+ * @dev: Device for the SMC instance
-+ * @ops: Backend operations for SMC access
-+ * @cookie: Opaque backend context
-+ * @event_handlers: Pointer to Notifier call chain from backend
-+ * @is_acpi: Is the backend ACPI based.
-+ * Return: Zero on success, negative errno on error
-+ */
-+int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
-+		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi);
-+
- #define APPLE_SMC_TYPE_OPS(type) \
- 	static inline int apple_smc_read_##type(struct apple_smc *smc, smc_key key, type *p) \
- 	{ \
+- [Medium] qrtr_endpoint.c hard-codes TEST_SRC_NODE to 5, and every frame
+  it writes to /dev/qrtr-tun (through v1_init() and the v2 tests) uses…
+- [Medium] size_exceeds_frame (qrtr_endpoint.c:264) only sends a 52-byte
+  frame with size = sizeof(f) + 64 = 116.
+- [Medium] bind_privileged_port() (qrtr_sock.c:201-202) uses
+  has_net_admin() to decide whether binding port 0x100 must succeed.
+- [Medium] selftests: qrtr: qrtr_endpoint masks bind errors as SKIP on
+  hardcoded port
+- [Low] Hangbin Liu's Tested-by from v3 is kept even though the v4
+  changelog says the test changes came after his run.
+- [Low] The commit says the tests cover 'the CAP_NET_ADMIN boundary
+  documented above qrtr_port_assign()'.
+
+--
+
+selftests: net: add tests for the QRTR socket family
+
+This adds tools/testing/selftests/net/qrtr with two kselftest programs.
+qrtr_sock checks the AF_QIPCRTR bind, port assignment and local delivery
+rules. qrtr_endpoint writes crafted frames to /dev/qrtr-tun to exercise
+the validation in qrtr_endpoint_post(), and a qrtr.sh wrapper loads the
+modules, runs both programs and exits with the skip code if nothing
+passed.
+
+Link: https://lore.kernel.org/r/20261202120303.257866-1-muralikrishna2444b@gmail.com [v3]
+Link: https://lore.kernel.org/r/20261201104515.45339-1-muralikrishna2444b@gmail.com [v2]
+Link: https://lore.kernel.org/r/20261124150753.115914-1-muralikrishna2444b@gmail.com [v1]
+
+> Tested-by: Hangbin Liu <liuhangbin@kylinos.cn>
+
+[Severity: Low]
+The v4 notes say "keep Hangbin's Tested-by from v3; the test changes above
+came after his run". Those changes are not small:
+
+- unaligned_length and zero_size were rewritten
+- capability dropping was added to bind_privileged_port and
+  bind_unprivileged_port
+- getsockname_unbound gained a node check
+- the KSFT_SKIP logic in qrtr.sh is new
+
+The explanation is below the --- line, so it will not reach git history.
+Should the Tested-by be dropped, or re-confirmed against v4?
+Documentation/process/submitting-patches.rst says Tested-by tags may no
+longer apply once a patch has changed substantially.
+
+> diff --git a/tools/testing/selftests/net/qrtr/qrtr_endpoint.c b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
+> new file mode 100644
+> index 0000000000000..e24650c1d0a39
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
+> @@ -0,0 +1,394 @@
+
+[ ... ]
+
+> +/* A node id for the test endpoint, distinct from the local node (1). */
+> +#define TEST_SRC_NODE		5
+
+[Severity: Medium]
+Can this fixed node id collide with a real remote node?
+
+This patch adds net/qrtr to the default TARGETS, and qrtr.sh loads
+qrtr-tun itself. So the suite will also run as root on Qualcomm boards
+with live remote processors, where node 5 is commonly the id the ADSP
+firmware uses.
+
+Every frame written to /dev/qrtr-tun claims src_node_id 5.
+qrtr_endpoint_post() then calls qrtr_node_assign(), which ignores the
+result of the insert:
+
+net/qrtr/af_qrtr.c:qrtr_node_assign() {
+    ...
+	spin_lock_irqsave(&qrtr_nodes_lock, flags);
+	radix_tree_insert(&qrtr_nodes, nid, node);
+    ...
+}
+
+If the real node 5 is already registered, the insert fails silently. The
+HELLOs from valid_hello, legacy_control_port and valid_v2_hello still reach
+the name service with sq_node = 5. ctrl_cmd_hello()->announce_servers()
+then sends NEW_SERVER for every local service to node 5, which is the real
+firmware.
+
+If the remote processor is not up yet, or is restarting, the tun node takes
+slot 5 instead. When the fd is closed, qrtr_endpoint_unregister() queues a
+QRTR_TYPE_BYE with src.sq_node = 5. ctrl_cmd_bye() then deletes every
+server recorded for node 5, including any the firmware announced in that
+window.
+
+The comment only rules out the local node, and the commit message only
+claims the suite is harmless on non-Qualcomm configs. Could a node id be
+chosen that firmware will not use? Alternatively, could these tests skip
+when other QRTR endpoints are registered?
+
+[ ... ]
+
+> +/*
+> + * A declared size larger than the frame is rejected: it would over-read. The
+> + * frame length check rejects this frame as well, so this test cannot tell the
+> + * two checks apart; on 64-bit no frame can.
+> + */
+> +TEST_F(tun, size_exceeds_frame)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.size = htole32(sizeof(f) + 64);
+
+[Severity: Medium]
+Would this test notice the size > len check being removed on a 32-bit
+kernel?
+
+The check in qrtr_endpoint_post() is:
+
+	if (!size || size > len || len != ALIGN(size, 4) + hdrlen)
+		goto err;
+
+This frame is 52 bytes with size = 116, so the length comparison also
+rejects it. That means the test passes on every architecture even with
+size > len removed.
+
+On 32-bit, size_t is 32 bits and ALIGN(0xffffffff, 4) wraps to 0. A bare
+32-byte v1 header with size = 0xffffffff passes the alignment, zero-size
+and length checks (32 == 0 + 32). Only size > len stops skb_put_data()
+being called with 0xffffffff bytes.
+
+The file comment says isolation is impossible only on 64-bit. Should this
+test also write that 32-byte frame? It is still rejected on 64-bit.
+
+> +
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/qrtr/qrtr_sock.c b/tools/testing/selftests/net/qrtr/qrtr_sock.c
+> new file mode 100644
+> index 0000000000000..96ff91f21d766
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/qrtr/qrtr_sock.c
+> @@ -0,0 +1,356 @@
+
+[ ... ]
+
+> +static bool has_net_admin(void)
+> +{
+> +	struct __user_cap_data_struct data[_LINUX_CAPABILITY_U32S_3] = {};
+> +
+> +	return !net_admin_caps(data) &&
+> +	       (data[0].effective & (1u << CAP_NET_ADMIN));
+> +}
+
+[ ... ]
+
+> +/*
+> + * A port at or above the ephemeral range may be claimed by any user, so the
+> + * bind must succeed even with CAP_NET_ADMIN dropped.
+> + */
+> +TEST_F(qrtr, bind_unprivileged_port)
+> +{
+> +	const __u32 want = QRTR_MIN_EPH_SOCKET + 0x1000;
+
+[Severity: Low]
+The commit message says qrtr_sock covers "the CAP_NET_ADMIN boundary
+documented above qrtr_port_assign()". That comment reads:
+
+ *   <QRTR_MIN_EPH_SOCKET: Specified; requires CAP_NET_ADMIN
+ *   >QRTR_MIN_EPH_SOCKET: Specified; available to all
+
+This leaves 0x4000 itself unspecified. The code uses
+*port < QRTR_MIN_EPH_SOCKET, which makes 0x4000 unprivileged.
+
+bind_privileged_port probes 0x3fff and this test probes 0x5000, so neither
+one checks 0x4000. Suppose the check were changed to <= to match the
+comment: would any test here fail?
+
+The stale comment in af_qrtr.c was already there before this patch.
+
+> +
+> +	ASSERT_EQ(0, drop_net_admin());
+> +	ASSERT_EQ(0, qrtr_bind_port(self->fd, self->node, want));
+> +	EXPECT_EQ(want, qrtr_port(_metadata, self->fd));
+> +}
+> +
+> +/*
+> + * A port below the ephemeral range requires CAP_NET_ADMIN. With the
+> + * capability the bind succeeds; after dropping it, a bind just below the
+> + * range must fail with EACCES. Run as root, both sides are checked.
+> + */
+> +TEST_F(qrtr, bind_privileged_port)
+> +{
+> +	int other;
+> +
+> +	if (has_net_admin()) {
+> +		EXPECT_EQ(0, qrtr_bind_port(self->fd, self->node, 0x100));
+
+[Severity: Medium]
+Can this report a failure on a correct kernel when the test runs as uid 0
+in a child user namespace that still shares init_net?
+
+has_net_admin() reads the effective set with capget(), and that set is
+relative to the caller's own user namespace. qrtr_port_assign() checks
+against init_user_ns instead:
+
+	} else if (*port < QRTR_MIN_EPH_SOCKET && !capable(CAP_NET_ADMIN)) {
+		rc = -EACCES;
+
+qrtr_create() only rejects network namespaces other than init_net. Under
+"unshare -Ur ./qrtr.sh" (no -n), or a rootless container on host
+networking, the fixture therefore does not skip:
+
+- has_net_admin() returns true
+- the bind to 0x100 returns EACCES
+- this EXPECT_EQ fails, and qrtr.sh reports a failure
+
+Should success only be expected when running in the initial user
+namespace?
+
+> +		ASSERT_EQ(0, drop_net_admin());
+> +	}
+
+[ ... ]
+
+> @@ -0,0 +1,394 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Tests for QRTR frame validation in qrtr_endpoint_post().
+> + *
+> + * /dev/qrtr-tun (CONFIG_QRTR_TUN) lets userspace act as a QRTR endpoint:
+> + * a write() is copied and handed to qrtr_endpoint_post(), so its length and
+> + * header checks (apart from len == 0, which qrtr-tun rejects itself) are
+> + * reachable from here with no Qualcomm hardware. A rejected frame makes
+> + * write() fail with EINVAL; an accepted one returns the full length.
+> + *
+> + * Where possible, each rejected frame below fails only the check its test is
+> + * named for, so removing that check makes the test fail. That is not possible
+> + * for the version 1 and version 2 header length checks, nor on 64-bit for the
+> + * size-larger-than-frame check: other length checks reject the same frames,
+> + * so removing one of them does not change what write() returns. Those tests
+> + * still check that such frames are refused.
+> + *
+> + * On-wire header fields are little endian, and qrtr_endpoint_post() reads the
+> + * version from the first byte of the frame and decodes the rest with
+> + * le32_to_cpu()/le16_to_cpu(), so every multi-byte field is built with
+> + * htole32()/htole16() rather than in host order.
+> + */
+> +
+> +#include <endian.h>
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <stdint.h>
+> +#include <string.h>
+> +#include <unistd.h>
+> +
+> +#include <linux/qrtr.h>
+> +#include <sys/socket.h>
+> +
+> +#include "../../kselftest_harness.h"
+> +
+> +/* From net/qrtr/af_qrtr.c */
+> +#define QRTR_PROTO_VER_1	1
+> +#define QRTR_PROTO_VER_2	3
+> +#define QRTR_PORT_CTRL_LEGACY	0xffff
+> +
+> +/* A node id for the test endpoint, distinct from the local node (1). */
+> +#define TEST_SRC_NODE		5
+> +
+> +/* An ordinary (non-control) port, inside the unprivileged ephemeral range. */
+> +#define TEST_NORMAL_PORT	0x4321
+> +
+> +struct qrtr_hdr_v1 {
+> +	__le32 version;
+> +	__le32 type;
+> +	__le32 src_node_id;
+> +	__le32 src_port_id;
+> +	__le32 confirm_rx;
+> +	__le32 size;
+> +	__le32 dst_node_id;
+> +	__le32 dst_port_id;
+> +} __attribute__((packed));
+> +
+> +struct qrtr_hdr_v2 {
+> +	uint8_t version;
+> +	uint8_t type;
+> +	uint8_t flags;
+> +	uint8_t optlen;
+> +	__le32 size;
+> +	__le16 src_node_id;
+> +	__le16 src_port_id;
+> +	__le16 dst_node_id;
+> +	__le16 dst_port_id;
+> +};
+> +
+> +/* One header plus one control packet: the smallest realistic valid frame. */
+> +struct v1_frame {
+> +	struct qrtr_hdr_v1 hdr;
+> +	struct qrtr_ctrl_pkt pkt;
+> +} __attribute__((packed));
+> +
+> +static void v1_init(struct v1_frame *f, uint32_t type)
+> +{
+> +	memset(f, 0, sizeof(*f));
+> +	f->hdr.version = htole32(QRTR_PROTO_VER_1);
+> +	f->hdr.type = htole32(type);
+> +	f->hdr.src_node_id = htole32(TEST_SRC_NODE);
+> +	f->hdr.src_port_id = htole32(QRTR_PORT_CTRL);
+> +	f->hdr.size = htole32(sizeof(f->pkt));
+> +	f->hdr.dst_node_id = htole32(0);
+> +	f->hdr.dst_port_id = htole32(QRTR_PORT_CTRL);
+> +	f->pkt.cmd = htole32(type);
+> +}
+> +
+> +/*
+> + * Bind a fresh socket to a given port on the local node. Returns the fd, or
+> + * -1 with errno set. bind() insists the address name the socket's own node,
+> + * so that is read back from the socket rather than assumed.
+> + */
+> +static int qrtr_bind_local(int *fdp, uint32_t port)
+> +{
+> +	struct sockaddr_qrtr sq = {};
+> +	socklen_t len = sizeof(sq);
+> +	int fd;
+> +
+> +	fd = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
+> +	if (fd < 0)
+> +		return -1;
+> +
+> +	if (getsockname(fd, (struct sockaddr *)&sq, &len)) {
+> +		close(fd);
+> +		return -1;
+> +	}
+> +
+> +	sq.sq_family = AF_QIPCRTR;
+> +	sq.sq_port = port;
+> +
+> +	if (bind(fd, (struct sockaddr *)&sq, sizeof(sq))) {
+> +		close(fd);
+> +		return -1;
+> +	}
+> +
+> +	*fdp = fd;
+> +	return 0;
+> +}
+> +
+> +FIXTURE(tun)
+> +{
+> +	int fd;
+> +};
+> +
+> +FIXTURE_SETUP(tun)
+> +{
+> +	self->fd = open("/dev/qrtr-tun", O_RDWR | O_NONBLOCK);
+> +	if (self->fd < 0) {
+> +		if (errno == ENOENT)
+> +			SKIP(return,
+> +			     "no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n");
+> +		if (errno == EACCES || errno == EPERM)
+> +			SKIP(return, "/dev/qrtr-tun needs root");
+> +		ASSERT_LE(0, self->fd);
+> +	}
+> +}
+> +
+> +FIXTURE_TEARDOWN(tun)
+> +{
+> +	if (self->fd >= 0)
+> +		close(self->fd);
+> +}
+> +
+> +/* Baseline: a well formed HELLO to the control port is accepted. */
+> +TEST_F(tun, valid_hello)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +
+> +	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
+> +}
+> +
+> +/*
+> + * A length that is not a multiple of four is rejected before anything else.
+> + * A version 1 frame cannot isolate that check, because its header is 32 bytes
+> + * and the length must equal the padded payload plus the header. A version 2
+> + * header with three option bytes can: the frame below is 16 + 3 + 20 bytes,
+> + * consistent with its declared size and addressed to the control port, so the
+> + * alignment check is the only thing that rejects it.
+> + */
+> +TEST_F(tun, unaligned_length)
+> +{
+> +	uint8_t buf[sizeof(struct qrtr_hdr_v2) + 3 +
+> +		    sizeof(struct qrtr_ctrl_pkt)] = {};
+> +	struct qrtr_ctrl_pkt pkt = {};
+> +	struct qrtr_hdr_v2 hdr = {};
+> +
+> +	hdr.version = QRTR_PROTO_VER_2;
+> +	hdr.type = QRTR_TYPE_HELLO;
+> +	hdr.optlen = 3;
+> +	hdr.size = htole32(sizeof(pkt));
+> +	hdr.src_node_id = htole16(TEST_SRC_NODE);
+> +	hdr.src_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
+> +	hdr.dst_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
+> +	pkt.cmd = htole32(QRTR_TYPE_HELLO);
+> +
+> +	memcpy(buf, &hdr, sizeof(hdr));
+> +	memcpy(buf + sizeof(hdr) + 3, &pkt, sizeof(pkt));
+> +
+> +	EXPECT_EQ(-1, write(self->fd, buf, sizeof(buf)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+> +
+> +/*
+> + * Only protocol versions 1 and 3 exist. Apart from the version byte both
+> + * frames are valid version 1 HELLOs, so an unknown version parsed as
+> + * version 1 would be accepted.
+> + */
+> +TEST_F(tun, bad_version)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.version = htole32(2);
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.version = htole32(0xff);
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+> +
+> +/*
+> + * A frame shorter than the version 1 header cannot carry one. The size checks
+> + * reject these too, so without this check write() still fails, but the
+> + * header is read past the end of the frame (KASAN reports it).
+> + */
+> +TEST_F(tun, truncated_v1_header)
+> +{
+> +	struct v1_frame f;
+> +	size_t len;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +
+> +	for (len = 4; len < sizeof(struct qrtr_hdr_v1); len += 4) {
+> +		EXPECT_EQ(-1, write(self->fd, &f, len));
+> +		EXPECT_EQ(EINVAL, errno);
+> +	}
+> +}
+> +
+> +/*
+> + * A frame shorter than the version 2 header cannot carry one. As above, the
+> + * size checks also reject these; this check is what stops the header being
+> + * read past the end of the frame.
+> + */
+> +TEST_F(tun, truncated_v2_header)
+> +{
+> +	struct qrtr_hdr_v2 hdr = {};
+> +	size_t len;
+> +
+> +	hdr.version = QRTR_PROTO_VER_2;
+> +	hdr.type = QRTR_TYPE_HELLO;
+> +
+> +	for (len = 4; len < sizeof(hdr); len += 4) {
+> +		EXPECT_EQ(-1, write(self->fd, &hdr, len));
+> +		EXPECT_EQ(EINVAL, errno);
+> +	}
+> +}
+> +
+> +/*
+> + * A declared payload size of zero is rejected. Only the header is written, so
+> + * the frame length equals the header length plus the (empty) padded payload
+> + * and the zero-size check is the only thing that rejects it.
+> + */
+> +TEST_F(tun, zero_size)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.size = htole32(0);
+> +
+> +	EXPECT_EQ(-1, write(self->fd, &f.hdr, sizeof(f.hdr)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+> +
+> +/*
+> + * A declared size larger than the frame is rejected: it would over-read. The
+> + * frame length check rejects this frame as well, so this test cannot tell the
+> + * two checks apart; on 64-bit no frame can.
+> + */
+> +TEST_F(tun, size_exceeds_frame)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.size = htole32(sizeof(f) + 64);
+> +
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+> +
+> +/* The frame length must be exactly the header plus the padded payload. */
+> +TEST_F(tun, size_does_not_match_length)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	/* Fits in the frame, but leaves four unaccounted trailing bytes. */
+> +	f.hdr.size = htole32(sizeof(f.pkt) - 4);
+> +
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+> +
+> +/*
+> + * NEW_SERVER and RESUME_TX are parsed as a struct qrtr_ctrl_pkt, so a
+> + * payload too small to hold one must be rejected rather than read past.
+> + */
+> +TEST_F(tun, control_payload_too_small)
+> +{
+> +	struct {
+> +		struct qrtr_hdr_v1 hdr;
+> +		uint32_t body;
+> +	} __attribute__((packed)) f;
+> +
+> +	memset(&f, 0, sizeof(f));
+> +	f.hdr.version = htole32(QRTR_PROTO_VER_1);
+> +	f.hdr.src_node_id = htole32(TEST_SRC_NODE);
+> +	f.hdr.src_port_id = htole32(QRTR_PORT_CTRL);
+> +	f.hdr.size = htole32(sizeof(f.body));
+> +	f.hdr.dst_port_id = htole32(QRTR_PORT_CTRL);
+> +
+> +	f.hdr.type = htole32(QRTR_TYPE_NEW_SERVER);
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +
+> +	f.hdr.type = htole32(QRTR_TYPE_RESUME_TX);
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +}
+> +
+> +/*
+> + * DATA addressed to an ordinary port is accepted and delivered. This is the
+> + * positive half of control_type_to_normal_port below: it shows that a frame
+> + * to TEST_NORMAL_PORT does reach qrtr_port_lookup() and succeeds, so the
+> + * EINVAL that test expects can only come from the control-type check.
+> + */
+> +TEST_F(tun, data_to_normal_port)
+> +{
+> +	struct v1_frame f;
+> +	int peer;
+> +
+> +	if (qrtr_bind_local(&peer, TEST_NORMAL_PORT))
+> +		SKIP(return, "cannot bind AF_QIPCRTR port (CONFIG_QRTR=n?)");
+> +
+> +	v1_init(&f, QRTR_TYPE_DATA);
+> +	f.hdr.dst_port_id = htole32(TEST_NORMAL_PORT);
+> +
+> +	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
+> +
+> +	close(peer);
+> +}
+> +
+> +/*
+> + * Only DATA and RESUME_TX may be addressed to an ordinary port. A control
+> + * message aimed at a normal port is rejected.
+> + *
+> + * A socket must be bound to the destination port for this to mean anything:
+> + * with nothing bound, qrtr_port_lookup() fails and qrtr_endpoint_post()
+> + * returns -EINVAL from there instead, so the test would still pass if the
+> + * control-type check were removed.
+> + */
+> +TEST_F(tun, control_type_to_normal_port)
+> +{
+> +	struct v1_frame f;
+> +	int peer;
+> +
+> +	if (qrtr_bind_local(&peer, TEST_NORMAL_PORT))
+> +		SKIP(return, "cannot bind AF_QIPCRTR port (CONFIG_QRTR=n?)");
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.dst_port_id = htole32(TEST_NORMAL_PORT);
+> +
+> +	EXPECT_EQ(-1, write(self->fd, &f, sizeof(f)));
+> +	EXPECT_EQ(EINVAL, errno);
+> +
+> +	close(peer);
+> +}
+> +
+> +/* The legacy 16-bit control port number is still understood. */
+> +TEST_F(tun, legacy_control_port)
+> +{
+> +	struct v1_frame f;
+> +
+> +	v1_init(&f, QRTR_TYPE_HELLO);
+> +	f.hdr.dst_port_id = htole32(QRTR_PORT_CTRL_LEGACY);
+> +
+> +	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
+> +}
+> +
+> +/* A version 2 header is accepted on its own terms. */
+> +TEST_F(tun, valid_v2_hello)
+> +{
+> +	struct {
+> +		struct qrtr_hdr_v2 hdr;
+> +		struct qrtr_ctrl_pkt pkt;
+> +	} f;
+> +
+> +	memset(&f, 0, sizeof(f));
+> +	f.hdr.version = QRTR_PROTO_VER_2;
+> +	f.hdr.type = QRTR_TYPE_HELLO;
+> +	f.hdr.size = htole32(sizeof(f.pkt));
+> +	f.hdr.src_node_id = htole16(TEST_SRC_NODE);
+> +	f.hdr.src_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
+> +	f.hdr.dst_port_id = htole16((uint16_t)QRTR_PORT_CTRL);
+> +	f.pkt.cmd = htole32(QRTR_TYPE_HELLO);
+> +
+> +	EXPECT_EQ((ssize_t)sizeof(f), write(self->fd, &f, sizeof(f)));
+> +}
+> +
+> +TEST_HARNESS_MAIN
+
+[Severity: Medium]
+Should a bind() failure here really be reported as a skip?
+
+qrtr_bind_local() returns the same -1 whether socket(), getsockname()
+or bind() failed. Both data_to_normal_port and
+control_type_to_normal_port turn that -1 into SKIP with the hint
+"CONFIG_QRTR=n?".
+
+That hint cannot be right here. By the time these tests run,
+FIXTURE_SETUP(tun) has already opened /dev/qrtr-tun. QRTR_TUN sits
+inside "if QRTR" in net/qrtr/Kconfig, so QRTR is enabled.
+
+Only one of these failures looks like a missing prerequisite: socket()
+returning EAFNOSUPPORT. qrtr_create() does that outside init_net, and
+/dev/qrtr-tun can still be opened there.
+
+A getsockname() or bind() failure means something else. Either the
+kernel has regressed, or TEST_NORMAL_PORT is already taken. The
+qrtr_ports table is global, so any other AF_QIPCRTR user on the system
+may already hold 0x4321, and bind() then returns EADDRINUSE.
+
+In every one of these cases both tests skip while the rest of
+qrtr_endpoint passes. qrtr.sh then reports ok, and the check that
+rejects control types sent to a normal port loses its only coverage
+without anyone noticing.
+
+Could the helper bind port 0 instead, read the assigned port back with
+getsockname(), and put that port in dst_port_id? That avoids the
+collision, and the port is still an ordinary one in the ephemeral
+range. Then only socket() failing with EAFNOSUPPORT would skip, and
+getsockname() or bind() failures would go through ASSERT.
+
+A smaller point: the comment above the helper says it returns the fd.
+It actually returns 0 and stores the fd in *fdp.
+
 -- 
-2.55.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203122145.144381-1-muralikrishna2444b%40gmail.com
