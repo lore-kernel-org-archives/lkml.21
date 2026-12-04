@@ -1,85 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375315;
-	b=JHqDGbQliURYVscV9RGO8SSf/mPya/PDKnKJwaveDL5k4jxK6zz70m2t5RrXapcot3ls
-	 E9gf4fvB6c1gToT8pBRUZvpCyAv/ZltCoeyooBloE3IhEFxF4pZlYYkQsvlJeMfBLmKDT
-	 0ST2Wc2YPwowgKkYvt8gT70Of9jHxMWDE9nvSgahy1mz3laNlnf/ZI/WgSgJcPEzCU4jg
-	 fGtpqoegtDO/KsXNcYAwdkvOomAD1xVeeeGOpFqmR6ZHPg7DHvvfH25FYsDSPRr/b/Obn
-	 GJzW1EBxm/j7lbRrTav1g2xh4lOv6FTqI3IPrZcDoyLWsRzGUnnWWxalQ88CGxLHaKw==
+	t=1796375357;
+	b=YNugRTbQZsHGe7b1Ol/I191uB4OndV0VgJGSdR9j7iwLCQQ4Lvdt3LnYL8K8JrVL1J+L
+	 KRRpIS9dZG+9MTUCtpeFYaKJ3sTruCgA6F9aG1CcU5mDUBYVqdCsRvvOJgvylwg4ewKfw
+	 J5HPJkXnvfXX4LCdyCTGonffmcNupKVsEkhBHiSF5E/5isNYORHYsMOybOGfTzugGfLbT
+	 Bnl3IaLTHo9mqOQmt7chGaS39A99Fc803yChX6t7r7qh4XTai6RVFQBoi+wQecW2IctF3
+	 JDX6g9zU/+T6xqpJiJa7nSAUUCw5K6gtQrOVNpxLX1hgxBG+sgMOhV5cn4NL9ku/M2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375315;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rlBzcLOp7FHeMbTymY91qEjEE4TcEz443FB7G8FGsq0=;
-	b=mE2p0kUxLmH6+bG21V31sIBq7q8eitN59NOY90i0h90mQKgVw1tlNi3t7AN1E/QUWStx
-	 q8ZfTXrGBVyrjv1G/0l7FY7HQApfK3bKJcOE/GD3v8qKUnb2Dtn1nAMo9EoEanvsgG9Rx
-	 Z/v0BLFDaL+2107dxEmhjOhDd2Py5VKw+86rXilJHbK8bO9mrsloX8VTy1NywSoxD8jyI
-	 9VNUe/6Sbyg9Edv4wKldxA0c3kISk5ewn2U4n5Fy0wxRZW83qA4oJsrRO7Az8AI3G67xq
-	 6YgOolFYWBpkMO8SnLvc/vo8Y7/Qs5E4FZVzXf5uw3UgIIzQXeKY8DYVXLRxgj5QYEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375357;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
+	 Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=RN++GGuhTAnbm/yUOi1aRjuAYmPlmpSIGUhseItIdCs=;
+	b=OA70vnqipRjDZosJ71sjAUvYjT2yN9/3pbRmBqA6zJY9tVx5s6pYtuH36At7y52uhDpP
+	 TIsuZ86PUZme8VAtYV57d5wrYLUcXEfeiUV0OhunRoDsehiErZsJJnw/9Cx+Lob68/O7A
+	 WhD6y5wYmfkC9tjwVN2v1sdmGZ9GkrFXbpPorajLU1QLQ2So2K2dJmjRNgCF7QmBgBPxI
+	 X8Lnm0exftvQ/uyByTdORFOVaVEO3VuIHaLaYGkxIy996r8TqoL7nIqLmuscU1b03OHU6
+	 dn++UB/dFmExVZWhj98Xao8L04a8tSefiPETwPM9nIr0JIf/36PDA1cC2tUOYB4bVAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=sFTrytB4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=agaSwSBg;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB1B606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:08:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB1B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso4337115e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:08:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796375313; x=1796980113;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rlBzcLOp7FHeMbTymY91qEjEE4TcEz443FB7G8FGsq0=;
-        b=zfSE9BjRbOh23gZD+OkOErVZY2YLR+sz1sqOa28z0bhmDIIINXRILG9L99Cd+gzJVM
-         rNrUsuTm4Jp267mexG9VmTsHkmuf+YoVlov4d3szXai2ldJYx2IcxzMjNm6niAvH7IDp
-         yQ4pTAFgUaBsuna5O8AKQgV+f/kPLKjNbMAPbsOsOhtlLffb9Y7HwXz2jBs5TBda9XRY
-         /HUFFlqgT5sFIE6/Y7Ip4K6pvkfDQdLEaxZsRJ2fp0mNBzZny+/mq9vuE/EcVlbv6H16
-         t+0SF0mnQQ3gPDqBypHppAgIzQBbrDZcrbixaWvPEDbrqLdV7bNP/SteQ+PP3rxJg5R9
-         bDqw==
-X-Forwarded-Encrypted: i=1; AL+hErHRcOHbXJhRuUbQ0MNYXe9BOJbKqVvKMGyfIw/PAJVwDFmP3MaU6uKpuFtfCWKO06lNfV4xX6c5GoRsxBs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TBW/ej/Goa31N6D0b9MWkAfDBTgeHMSveM/8Arz0p2AvJmFby
-	peSJvfGZI/xq3tTEWQ+bAhMuNHZQIomGOSeAZLLjB9J76pnk7MjizSzt
-X-Gm-Gg: AZFdTZct7+6YE5WeTwvp6U28oy5xpw7vBKznRjt+7vcXVvuPN8XRMEEEEpHFiN7y4cs
-	5dAgAQ/T3kKbjmjd+FVKOxp1/QBMdeb2r0YuVM7GOGgWWATZcy0kG64tgdk5LYkrmfQD2lyuHyj
-	5CJ+mDZ5IIjv+5sRpaIRU5WjL2GW1lfdpY7ZLvqb05NB/UC3C5GPVjhGbQNCsfV6EUM+3GZTMTC
-	U9Z4Ar0H+WbyzVEbKWonGyFVYDd7rsFfiowTP9ryfnmh/Dy/Ez4HLF4PuvrSJCZvVBewG63KZI1
-	7zrkCglQIj5GgSmx92Eav6pkb4IQvkFf5cnzsCe7uvwddxdac2rl7s6daw0YoiJfPYiaQCQwilR
-	dAlLn9Jk8Zl8BpsYYXGaOaJCh5xbM3T0D5KQi/4FfdSjsFpgSJIF1kqwupgbsb58uAwwnAE6Scl
-	vCyqQ0wa4jslW4FPIlxiolGslxSBrp3j/ouMCauFETS7EROqXdLjm1muby+HSX3JGx6l20nKjI1
-	5NcdTRS1C0JSTiUWYwL0zFHtrI8M9ie/XYEY5lUWHQzaNhjn8E8emMFLr96FsDFX7A6PuCIj0QB
-	/Jee/LuXlDGsvtEJCe4fWhSBR9rZMvmu/kZS7K0dKsU5ng==
-X-Received: by 2002:a05:600c:19d0:b0:4bb:a9f7:681 with SMTP id 5b1f17b1804b1-4bbeb6fce55mr22139025e9.3.1796375312872;
-        Fri, 04 Dec 2026 01:08:32 -0800 (PST)
-Received: from tiehlicka (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm4260573f8f.39.2026.12.04.01.08.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:08:32 -0800 (PST)
-From: Michal Hocko <mhocko@kernel.org>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	<linux-mm@kvack.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Chris Mason <mason@kernel.org>
-Subject: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
-Date: Fri,  4 Dec 2026 10:08:27 +0100
-Message-ID: <20261204090827.568530-1-mhocko@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202212147.379270-1-mhocko@kernel.org>
-References: <20261202212147.379270-1-mhocko@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87E5606A322;
+	Fri,  4 Dec 2026 09:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E87E5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=sFTrytB4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=agaSwSBg
+Date: Fri, 04 Dec 2026 08:59:09 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796374750;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=RN++GGuhTAnbm/yUOi1aRjuAYmPlmpSIGUhseItIdCs=;
+	b=sFTrytB46RxlwlfV0UrxwofLcH23OEIi1kWV2Sb82IBS4jW5UBcaEgPOyjmDcYlOnMlf7P
+	4Perm+K3FgwGp3p9WF44a2IhMPGbiA0D3xrFIWN6ACKZ68XcNLHNG6uNhCmXc29lJRo/IR
+	3IpxTpGhxR8ixyA6E+IPa5Jf0r78LcJ+tZrWZ1u7wqW4FoWgKq8HXOsGVneVaalV+WVJps
+	lYYQJnOvDltNpDrC+UD3wCJsOcf373TQA1lwNw2f12rpaGOFun4KNOh4MIxqZBAb6l2YXY
+	D6XnpoYnfEnz/sFBhLwl68s1TdiHmDaOvyBVCSOM+i5FWJFCniNtjnhpeFaqCQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796374750;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=RN++GGuhTAnbm/yUOi1aRjuAYmPlmpSIGUhseItIdCs=;
+	b=agaSwSBgmDR3LTaz75fJG6RPsQWo/BeM0e2ZUWD7/isl6WRznZ3aan43vXF6lMl7X4YLlR
+	bCVt75uJxF/U9FCw==
+From: "tip-bot2 for Peter Zijlstra" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: sched/urgent] sched/core: Absorb pi->lock into set_cpus_allowed_force()
+Cc: "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, x86@kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,94 +72,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <179637474931.2082270.3821281806391612401.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Michal Hocko <mhocko@suse.com>
+The following commit has been merged into the sched/urgent branch of tip:
 
-OOM victim could have consumed quite a lot of memory through page tables
-and those are currently released after we set MMF_OOM_SKIP in the
-exit_mmap path. If the memory consumed through the address space is not
-sufficient to recover from the OOM (e.g. most of it is shared memory
-etc.) then we could go after another oom victim even though page tables
-could have released enough memory to prevent from that.
+Commit-ID:     47578f68a641a62f304fdbc8d50efadfb2b20fb6
+Gitweb:        https://git.kernel.org/tip/47578f68a641a62f304fdbc8d50efadfb2b=
+20fb6
+Author:        Peter Zijlstra <peterz@infradead.org>
+AuthorDate:    Thu, 03 Dec 2026 15:45:09 +01:00
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Fri, 04 Dec 2026 09:39:16 +01:00
 
-Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
-as much memory as possible to be released. We need to wait for RCU
-callbacks to see that memory freed.
+sched/core: Absorb pi->lock into set_cpus_allowed_force()
 
-In order to prevent oom reaper or process_mrelease to stumble over freed
-page tables they are checking MMF_OOM_SKIP under mmap_lock for read
-which is synchronized with MMF_OOM_SKIP set under exclusive lock after
-page tables are freed.
+All remaining callers of set_cpus_allowed_force() wrap it in p->pi_lock.
+Absorb that lock into the function.
 
-The move is safe from the forward progress POV too because oom_reaper
-will run concurrently in case the exit path gets stuck and also if RCU
-callbacks are not making forward progress for whatever reason and it
-will bail out by setting MMF_OOM_SKIP. Up until exit_mmap takes the
-exclusive mmap_lock they will cooperate in releasing the address space.
-We are going to see less memory freed by the oom reaper because it
-cannot tear down page tables directly but that should be acceptable.
-Please note that the reaper execution is delayed so the freeing should
-be typically done the exit path.
-
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Michal Hocko <mhocko@suse.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: linux-kernel@vger.kernel.org
 ---
- mm/mmap.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ kernel/kthread.c    | 6 ++----
+ kernel/sched/core.c | 2 +-
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-Changes
-since v1
-	- restore tlb_flush_mmu after unmap_vmas
-since v2
-	- dropped rcu_barrier from the oom_reaper path as there might be
-	  an obscure case when RCU grace period might allocate
-	  https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
-	- set MMF_OOM_SKIP unconditionally in exit_mmap path
-	- reworded the changelog to better describe the actual problem
-	  and explain the coordination and synchronization between exit,
-	  process_mrelease and oom_reaper
-
-diff --git a/mm/mmap.c b/mm/mmap.c
-index 4cb18b217048..eeb39eaeb23a 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
- 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
- 	unmap_vmas(&tlb, &unmap);
- 
--	/*
--	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
--	 * killer will only skip this mm if it's already freed all it can.
--	 */
-+	/* Free batched pages during unmap_vmas ASAP for oom victims */
- 	if (mm_is_oom_victim(mm))
- 		tlb_flush_mmu(&tlb);
- 	mmap_read_unlock(mm);
- 
--	/*
--	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
--	 * because the memory has been already unmapped.
--	 */
--	mm_flags_set(MMF_OOM_SKIP, mm);
- 	mmap_write_lock(mm);
- 	unmap.mm_wr_locked = true;
- 	mt_clear_in_rcu(&mm->mm_mt);
-@@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
- 	free_pgtables(&tlb, &unmap);
- 	tlb_finish_mmu(&tlb);
- 
-+	/*
-+	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-+	 * killer will only skip this mm if it's already freed all it can.
-+	 */
-+	if (mm_is_oom_victim(mm))
-+		rcu_barrier();
-+	mm_flags_set(MMF_OOM_SKIP, mm);
-+
- 	/*
- 	 * Walk the list again, actually closing and freeing it, with preemption
- 	 * enabled, without holding any MM locks besides the unreachable
--- 
-2.56.1
-
+diff --git a/kernel/kthread.c b/kernel/kthread.c
+index fdb8fb0..f8a7df2 100644
+--- a/kernel/kthread.c
++++ b/kernel/kthread.c
+@@ -570,8 +570,7 @@ static void __kthread_bind_mask(struct task_struct *p, co=
+nst struct cpumask *mas
+ 		return;
+ 	}
+=20
+-	scoped_guard (raw_spinlock_irqsave, &p->pi_lock)
+-		set_cpus_allowed_force(p, mask);
++	set_cpus_allowed_force(p, mask);
+=20
+ 	/* It's safe because the task is inactive. */
+ 	p->flags |=3D PF_NO_SETAFFINITY;
+@@ -864,8 +863,7 @@ int kthread_affine_preferred(struct task_struct *p, const=
+ struct cpumask *mask)
+ 	list_add_tail(&kthread->affinity_node, &kthread_affinity_list);
+ 	kthread_fetch_affinity(kthread, affinity);
+=20
+-	scoped_guard (raw_spinlock_irqsave, &p->pi_lock)
+-		set_cpus_allowed_force(p, affinity);
++	set_cpus_allowed_force(p, affinity);
+=20
+ 	mutex_unlock(&kthread_affinity_lock);
+ out:
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index c379642..e089ccc 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -2901,7 +2901,7 @@ void __set_cpus_allowed_force(struct task_struct *p, co=
+nst struct cpumask *new_m
+=20
+ void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *new=
+_mask)
+ {
+-	guard(__task_rq_lock)(p);
++	guard(task_rq_lock)(p);
+ 	__set_cpus_allowed_force(p, new_mask);
+ }
+=20
