@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373103;
-	b=motcHxw+aXyXKXYeON8VfmzV/z0WXyldl48POY79U4IW4pm/DVUEblcKeen2QG4jCWyC
-	 RFclraUexc0VMY0oc/l+BhrV7eej20lVjSQ34bL9iQJaNpTIqNqlhUtpoT/xdodZ7y/VC
-	 XjDmll+YcvFRjepntkvvBP9a9Q+hhhSlJQ5of9WPtJ+hGb3mCl1Am1Au8bfk0fpnbqD+8
-	 8hZsh5b4evkj+hRNKZWURm5u+zZoSy98bxUkxIggsUG4Xl6NLCH7IDZtH31CXOhGYtE+Z
-	 QKaSnNevEsFWaFJ4G0FPLBuEDiTcXwIXbnhHpp2eoumig7CclMv9MZUYBPmOMxrTwjg==
+	t=1796373105;
+	b=tPhQOIqnOZDLiBhv9497ZgPyUqDGe4LgBn+WkXUFZ5PG+WtBWELEp485eWtbxLl81Mvr
+	 GRUEE6J8gI4P9xX4uRIEouXJrVf/8ACrMdPwNDtU2cvpGjxjHktecdhv5+zuJUJXTrmdw
+	 KIZ8+6QcR+Whl+ciKN0cJ36Sgl1CZUj5VUcdrbNcNM0fIOm1L0D7cBdl5u1TsN9qOjB04
+	 lRiINLV0lUATEVqVU/Y+0/MeQRPjzfBOS/bnf+n1l9D/qhPzPEiRLMhMuCP+6xL2RWnUi
+	 Ii3Zp/1psFFHgXLNNuVbV4p4Jtm8nw5JRhrQfLoFtBkzfsXHiwG3ujQQ05BZxIGl+Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373105;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dGnsUdPlXCovpvvRAbUSKoMzaQrcy7ro8TwKTeumKD4=;
-	b=x8vFwNv3ppUsqpQuVLUXsmis/tA1t42ZGooYMGa2HNFjFVVfJf6zRiJSP4KexZa5NLLc
-	 8G/pBEu6TVXrhRbCTZv7IdHWe3O9hzY1pgr31+g1NWx7Wnj6bhjVwFHW19x6y71s3S8fy
-	 1ginRk5z3oEmN6wC4+o25tprWv9NgjNow5nbn5cPBi+nFKY9li3+cr7L/EcybgCrn/JSB
-	 Ou5eItR0HAsts1WkK9OWmqo4+XmxJVknjUQq7V12RtBGp3OlsdQv6QptWm+2boG/6K84U
-	 r1bWzDDwWSx7b8B4XpFwYDHP4gd9Bu/EPdjnVd0K8uWSbP67ZUhBgXoAT38rtYJeJYw==
+	bh=HT62Km4Rh0keo8CRmcPinKznvlQ7fnZaHANnZaVueHw=;
+	b=glc04p5X2ReEq67eFDG4kbUEr7G3San4AjPWtXy676Bb8XNLfjQfvpve0lyNwIZZVPa4
+	 bbyao0oRyLVW8bO1H9EjlOxtTueS67BevF+45XjzdKxwSu8YLJOBvR6aWlbGB6Nycxr9z
+	 GIinWdmP1BHQeT+l9KzkmzGIAmiU1Cr9ei0ZYlEkaPYY4eQSXlnz1ooBs3puvlAQ1dEhk
+	 y2Bwu787jU8E/srnz9dovKStt5D7nKN50jLmK5vYgcZP82ZENq/Ir6nFoomwkCvEmE8eY
+	 7ro287aUcXLpw6V7SwbdXfTfQn/0VBmLf2JnZVzPLlYgmd7gEQJd2a194zQwamx2oLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tlbHHxjo;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUc66eYh;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BDF606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BDF606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9726606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9726606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tlbHHxjo
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso7046825e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:31:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUc66eYh
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso5173705e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:31:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373101; x=1796977901; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796373103; x=1796977903; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dGnsUdPlXCovpvvRAbUSKoMzaQrcy7ro8TwKTeumKD4=;
-        b=tlbHHxjoeiFXT1D8F0FrpTJ8weXzHn0Qb6vrCKE3uFumm8wqvozki8JP9Mxkxue/+6
-         iOYQhONV7hKqwOTnf1P9ALmf75FdpU2GqN+a4Y2USD7YRuluEu6itmU8llwlVFsRa1bK
-         zzu8hnBjzBv9XTYxr5vf6l5rgL10uxVnMePtXVYegJj5C2URnfvmybAOhYpc7iXynwW+
-         it9r7I+F4jgarakS59globFe5TB/lsquiqQKw4xs5XXZH6Z2iC3IRCDQGIdgsKde8mJp
-         tNiAfJpN4Swfs3u3VqGEmBotFkIf5FGaFVvIROiYk87YHo+0Ky9HYfFDQjs5eN6fkBjA
-         Wmzg==
+        bh=HT62Km4Rh0keo8CRmcPinKznvlQ7fnZaHANnZaVueHw=;
+        b=gUc66eYh2FdY/1vnEMe75HbUvBjT1HA85vOxOK+QNsPoKAmvTmCMTiZtKH1Jeyvjpt
+         mUNMmKpq7PmVEMzPtq+VQGx4MCKIEqqv6XM79UElCViaCWUQidZOKr1ff3Muz+egrrbJ
+         VFlg+bjm45U9yNBnrZ8Mv+LE64IXXQSgxX+iWAFiEsUPR5+fWp0cp0j0Vnqd6wj5U30Q
+         MKt2+zy8RaeOA7l5cJNoI+vd0XZW2sT5DGQJe9PKjV3ZWwbIo96+TPwDH3FSqqxNDUur
+         gPjsB/TW8obP775Q52z7RL0VU+RvzXp+Uc4ZmGX+L2L6ID/tt1rK86gHbySlJ1yndAWA
+         TiYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373101; x=1796977901;
+        d=1e100.net; s=20260707; t=1796373103; x=1796977903;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dGnsUdPlXCovpvvRAbUSKoMzaQrcy7ro8TwKTeumKD4=;
-        b=c/BkTGawxb4553upWnZ4gnQxZVPGZt1HmprAJ9YvyYOn6V8DunHspXDn6S7RZmtqTc
-         ye3tKbyBj+SpNkSHwp6Eh1zWn+zUgMOa0d5sWqah7VReW6Gmpt+/3U88/qoL8Wes6UGG
-         tR5/Q1L3HdxvfMMkNwv/ABGRbfOrt7gmBIBV+x7j9wT/Tr8ABubJfi1PUIclgmcOGeZU
-         6hqKovLBpBN7T48HmowOHMuFpwbaUx7u3PbDvf2Cn7q+PSwqZigorOLFwX9aRqyBLhRQ
-         3/aPB5GXIp3srT/seCGVyvaNF2xaFuwdRCv7DzzZgoq1Fmy0jH2X817hfy74Jk7llEL5
-         6bPw==
-X-Forwarded-Encrypted: i=1; AL+hErH+r+q/tTqE1zk/3Y8VddoDRwspcAOoNtcYKAYuD9xFH2c8TW5w6rS5A48ESUFKO3EQFQCYbaVxKUxefXw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lbZVCjbWgbkwR869Ob7VIU4eqdLkH2ZnTR+D28QtdXKMn7UXc
-	T3pPwGuYSenGoC8Cz8+8On8AeijwlgUBPSgoSNzEzFwCoEgBzJJGzbs=
-X-Gm-Gg: AZFdTZe7tmHotG+kW+wcUaHAjYCn9HdOYfSc9yXILlfwJkrDm0dTFR9gnHraAoj+oE8
-	ghscVwWeMOV0//jMCUxCWz+oIXhPzNw5LEOipm+xGopVfCIdmlwlr/+gHqGvQZmY1N6gFKgO95b
-	YaXpFvvid8nVc4Vxdy9vxpoMNFYmBzxin6zFSD/Wxh89iSB/iBJYtN8BGeL1K9Fh3qeJ4EOPQeU
-	cs0kq8yXVzckNA6nE9tSaItNOIfwIvRoOIxk3uxhusueUMxpx0ZsO5QoJ70Ji8qB4KUqFGkYjjS
-	jK86/RoksFZU12sWTlkZxJTiHXTz9FxC3L4Rw69/G2X+Mua6gaiQFtbtOmefVXqM23B/p4Infav
-	lGQJfZN+Vv1m8vwBuKuEhIkQdXA5bNRsa4dSVZzl0GT76jAmgG7w8x0PGru2t0OrPXbAUYd3WQ6
-	jFcCRPIDWqId1Oe5Qepyz2haUZ2764ZCvx6DNteTsWz+wWCwvtmnsb+xhLaWZp77MIKoLyZTecC
-	WhSd+OBtWQAh3m3tc5Ruq4p+bRQmsHxkaylwPiWitli3/zCgE1HWB4EkJxmoMu7weJTRsYedKMt
-	xT+EhBbrnkqGL6ZmTgEzb9+Z2q+Ru1Wztd+3P9BLr7M/1cXv7slA0zJaltoCrEAqTKUsu9CQ1Xl
-	BsIxGODh7WDT+KVXh
-X-Received: by 2002:a05:600c:1d15:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bbeb8cfb96mr22392825e9.32.1796373100770;
-        Fri, 04 Dec 2026 00:31:40 -0800 (PST)
+        bh=HT62Km4Rh0keo8CRmcPinKznvlQ7fnZaHANnZaVueHw=;
+        b=tDbhZGjBhJdk2Hjev9NWvWHsjCOixl+fsfdgC0VaES6Is9hxtjGhi6Llng23ZcILEm
+         sm1KiesEbB2JBkmDDBvJDmk0Ay+dO8RAU1pRhL8eD1QFIfuZSMKnfx59Y1fiB/LSaUIt
+         EcKkPcGcM2Wjy+H2fdMGIc7d+ArM10eHJgeXcn1VYig3SHowA+oVQS1xypTQnxEN1qDP
+         WyVCKAvoASJS4YA1/8CrLRkFBHyBi28SfmqpMNs4MY/ZCmN0MiIUB3xsdQRIrn4PPzpt
+         jKjQ+G7XclwXZ90Dmv0nsofBAvVdbo+GkE8DRJCr1UOdBbVRgZ7HyY42Y53CUFI7ad+3
+         LhcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdedJH9yW+lppqWNtnQ6qvxodTr+84XnJv5eOt7cse4j6eg5keOcZxZpYyNRRQx3kP/Ke0Q5G08CgEsPU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PVFUuhmzfQpW60W2MxNVUSW3yJZokbmAqk3yOZueIHRlf11Pl
+	aht2urB6WN+///A7F0xTtRiX9uBMvhC46s8GCvGOuHqOYyFW3WR7uiU=
+X-Gm-Gg: AZFdTZcIinmyvV/XgvF37inydOj7T5/4cpn/KtSiqMdUL1JlrSbdIQpkqMmEqh5Kff6
+	TDqE2flM8+/rVPlJ166tsVgtFDL4beWHqVeDhUEww9zzpSHWZ8cK3LgeiJQt7cSRnNLKj+EiHiR
+	JKKccAQoAs7gmzyQPUapLD1AMZXev1f9sK7zGBqWtXdvIBZXaVRDw31lPuHtGG5kqxMLarith2k
+	SW9su9QZotEePH6WhWp1DDLgz268UMaOkbdOvE8EHCdhyzZ/zefWb/4g9PKmPmiGxcKCq5s0efg
+	ddHOkbuTTgiEgICwzzEnd+8Iz7kmkbl281Pwr2bA7ncIXGmUAVYUCLQy228u4lNlnCTovVmV5Yb
+	9cqJAO4nschJXN/SYzNJZNQFJAweCWAAwKXQpdRm/yI3kzLHY5oxaeKrWzlj5z5/q3R0vOrJY6t
+	6RaUzqYRdi+sYNg8/qjxFR8hrXsP8j/fRj29kQbxRIF71xa5ELcu7JT54VtrBVXYnljUG+fy8HY
+	vpdXjcJcVoJ4dC/7a2d4IqgPN45uFm1/1ujxo4fTp3xVlJXHZyS/doXxLkawg9Ot0jR58tJIipa
+	hZwGcJvnl8E5G1w7QEKUu7J5cQBwZ/u8tEgTFMP/sn7ALMKazjZmFE6JTKOX4VCZGCoCvwb6tda
+	zGpzVizdMSri660J7
+X-Received: by 2002:a05:600c:354b:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bbeb8d48dcmr19806075e9.18.1796373103323;
+        Fri, 04 Dec 2026 00:31:43 -0800 (PST)
 Received: from localhost.localdomain ([151.57.87.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm144669115e9.3.2026.12.04.00.31.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm144669115e9.3.2026.12.04.00.31.41
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 00:31:40 -0800 (PST)
+        Fri, 04 Dec 2026 00:31:42 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 To: Jonas Karlman <jonas@kwiboo.se>,
 	Detlev Casanova <detlev.casanova@collabora.com>,
@@ -91,9 +91,9 @@ Cc: Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/3] media: rkvdec: fix clk reference leak on unbind
-Date: Fri,  4 Dec 2026 09:31:21 +0100
-Message-ID: <20261204083123.30740-3-pavone.lawyer@gmail.com>
+Subject: [PATCH v5 3/3] media: rkvdec: suspend the device in remove when a usage count is held
+Date: Fri,  4 Dec 2026 09:31:22 +0100
+Message-ID: <20261204083123.30740-4-pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204083123.30740-1-pavone.lawyer@gmail.com>
 References: <20261204083123.30740-1-pavone.lawyer@gmail.com>
@@ -108,56 +108,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jonas Karlman <jonas@kwiboo.se>
+rkvdec_remove() counts on pm_runtime_dont_use_autosuspend() to suspend
+the device before runtime PM is disabled. That works only when the
+usage count is zero. If something still holds a count, for example
+power/control set to "on", the device stays active, the driver core
+marks it suspended without calling the callback, and the clocks
+enabled in rkvdec_runtime_resume() are never disabled. Each unbind in
+that state leaves the enable count of the five clocks one higher.
 
-remove() calls pm_runtime_disable() before
-pm_runtime_dont_use_autosuspend(), so the second call can never suspend
-the device: it reaches rpm_idle(), which returns -EACCES once PM runtime
-is disabled. The probe error path has had the two the other way round
-since the driver was merged.
+Use pm_runtime_force_suspend() instead of pm_runtime_disable(). It
+disables runtime PM and runs the suspend callback if the device is
+still active.
 
-This shows up when the device is unbound while the 100ms autosuspend
-window is still open, which is what an rmmod right after a decode does.
-device_release_driver() calls pm_runtime_put_sync() before .remove(),
-and rpm_idle() adds RPM_AUTO on its own, so that put only arms the
-autosuspend timer. pm_runtime_disable() then cancels the timer, and
-pm_runtime_reinit() relabels the device suspended without calling the
-driver back. The clk_bulk reference taken by rkvdec_runtime_resume() is
-never dropped, and a later probe does not reclaim it, so every such
-unbind leaks one enable count.
-
-Drop autosuspend first, so the callback still runs and drops the
-reference rkvdec_runtime_resume() took.
-
-The callback needs the driver data, which v4l2_device_unregister()
-clears. The previous patch moved that call to the end of remove(), so
-the callback can run here. Swapping the two PM calls without it oopses
-whenever the device is still active at unbind.
+The probe error path keeps pm_runtime_disable(): the driver has not
+resumed the device at that point.
 
 Fixes: cd33c830448b ("media: rkvdec: Add the rkvdec driver")
-Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
-[fsp: moved pm_runtime_disable() below iommu_domain_free() to fit the
- teardown split, wrote the commit message]
 Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
 ---
  drivers/media/platform/rockchip/rkvdec/rkvdec.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-index 262ff6a407986..8a0967f6f6895 100644
+index 8a0967f6f6895..476b545c89db2 100644
 --- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
 +++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
-@@ -1903,12 +1903,12 @@ static void rkvdec_remove(struct platform_device *pdev)
- 
- 	rkvdec_v4l2_unregister(rkvdec);
- 
--	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
- 
+@@ -1908,7 +1908,7 @@ static void rkvdec_remove(struct platform_device *pdev)
  	if (rkvdec->empty_domain)
  		iommu_domain_free(rkvdec->empty_domain);
  
-+	pm_runtime_disable(&pdev->dev);
+-	pm_runtime_disable(&pdev->dev);
++	pm_runtime_force_suspend(&pdev->dev);
  	rkvdec_v4l2_release(rkvdec);
  }
  
