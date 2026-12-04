@@ -1,34 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344404;
-	b=3f0TRi1ckgB4IB26lcSBEsoRBIYJRck+XKQcy01bb29jdKaBJ3gHf6Mm7wz9i/dx23vW
-	 +lEB+VjebCmZ/l3tZh3LaIL1OF5E/+pyjTxVIqoClhs4iiVPXgxKneirCVCO1eX2q3DV9
-	 Daabz0A3FKXVt+3FuNOYMwE2e4vXirXL+VSTVWq+Tnw7mtBmLHMiRlkXaTQznIIdXOjXz
-	 dOsmefRPGmyfPxEleUsAsP3zTI7vzyyDAQEKjJ5+d7Wpxf/Mbw6SeNCJ+31zfu1Z1IdHQ
-	 vR/mh5hUUx0axrcn7kIwdOn1dQnksRIJk+9PzxJc5UkGMCwC0pM31I7lTFHKV4V8kNQ==
+	t=1796344440;
+	b=eKlyCTNCP2JLb3Pcc7J+e45+uKkmA1jkUBwRkyhHjTJoDZZbmau/bM6HfqHXIccgp81f
+	 J/NyUMIBYidndy3wfB4P39nJcHTDPGm8HA3QIOo9Ff50h/efD+plGPx8iLhlltCedALI2
+	 k+JFLILc27l6ne9TOv2rMqO2337PNeg+tfIzm+m/qndQYNjYUX3o9FEGlU69Oaa0nP6Yv
+	 OcvFaFAjFE7DAfspidukshXQgMxlaBIQpI4z2vzOKh935aFlt4BmqlpnGwVnz0/RrX+ok
+	 T8GfMQRev9UE2C3mHdRZ0ByWy8MCnSSVsGBrIzxXq5FAJcxJ0EywSspxx86r4QYDmFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344404;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CN4pl3Vr9/FdGv7ePlXdsFFEyPgUYfyOTPniNQOBvpA=;
-	b=VZ8PTiA4v8X7nX/j4QMDT8vtG59Mzcaz4SPMtQ0STCgOXICxdHpsP2BVmMl1lSy4RvbG
-	 9ZtipSoQg44GvsutYQsjieBI53ep2178uoPKcC0cxhNpNbKq6KyxZW+kviied7b5Gimiw
-	 OfbRMXkFWWU6wJmkA0wZTSSnxcANYKbUEHU1FZdt4gXL2X2eeDnlreKybsh9YVh/TRASo
-	 sdOT+Y5c0jYtzjyDu5TX8JtY5OlNH/Kf6yuq1M5vAmAitSqj4lopg2dJBwGgc8tUhY9Sk
-	 7uMq49lIzSFrRXyq3hPaseLcdpzt9lTq58nP75hdHyuv+X5wyZa3sF3S5Ntgik0jPzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344440;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=elRqQ77XBroXQcwgqE/kF0kcP2dq8c323Tbzp8SAUiQ=;
+	b=CUL1tJJmLSoFWvjPAToKbMPqfczAGanI604o6kLayPcuyETMxvz7vYXbosZKtM3cB97n
+	 zcrJwYKuI/iBZRQLWr+vMsvFMZTxzkS/KE7KvfdNfoXNzqGAdR+dHjuqvNYGoe6+lsY4D
+	 UozKRy+ojnRMDRnlKlTPU3DP65bC4dpkoXNGaUZkbFww6Yryb6tbXZC4yTVlBgKhkRehb
+	 rVW94rrfO5nk6GsXqJBCq98RqwfEGh90sqUv7uwM75Xp8fFM7DYwRtWBjRa8Re72qbC2O
+	 EJqhzQPsrz9wBKGwobOO32SRXWhgEWIo9JO1lgrlr2vlQHYGsp0NGQ3pgzm+T705pJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=qIMgeQb+;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD3606A32C;
-	Fri,  4 Dec 2026 00:33:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15721F00A1F;
-	Fri,  4 Dec 2026 00:33:21 +0000 (UTC)
-Message-ID: <cd49bd7a-e76a-4e3f-a4c7-3610cfdb5887@linux-m68k.org>
-Date: Fri, 4 Dec 2026 10:33:17 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B37606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:33:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B37606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=qIMgeQb+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1796344435; x=1796603635;
+	bh=elRqQ77XBroXQcwgqE/kF0kcP2dq8c323Tbzp8SAUiQ=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=qIMgeQb+6WjGTOLRtqzE11EPQyQNGdtV3G3ULJN63pjrmULm86UClL1mdf+QL+JL/
+	 m959tTzBdtmJIkz5vqFIOCsw1WQDUHxP2GoJx2YkGAF3dwJA0QEEKWtgVm9t8s6Jsv
+	 onjn9N08e+7A0i8EzF/r2qAam3rdrmaiqh3etMWqg9l8fAU0Sqq5KBpoaWuH/RJINj
+	 ElBabQ+fUDtqF1sd4zjBvZI2DhmY7CMbcfrVX2sAxBHxg5eF0JCjG674YIIYmj3mZ5
+	 uO3Y2HAOnhsonIzB0pkwF1azrH4XDITtYlZecP2yYi6+b2nM2S3OgZoMoIKMo2UoyM
+	 CARQW0VrF1cfg==
+X-Pm-Submission-Id: 4jgXYD5Q2xz1DDL5
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] md/raid10: wait for the devices of the write in wait_blocked_dev()
+Date: Fri,  4 Dec 2026 00:33:48 +0000
+Message-ID: <20261204003348.1219170-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -38,96 +64,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
- Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Angelo,
+wait_blocked_dev() checks conf->mirrors[i] for copy i of the write, but
+copy i is on device r10_bio->devs[i].devnum. With more devices than
+copies, a write to other devices does not wait for a blocked device or
+for an unacknowledged bad block on them. With a far or offset layout,
+the bad block check uses the address of a copy on another device. The
+write can then complete before md records the failure or the bad block.
 
-On 2/12/26 22:12, Angelo Dureghello wrote:
-> Hi Jean-Michel,
-> 
-> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-> the m68k list, with no answers, was not clear if you wanted to go on with
-> this. I was anyway blocked so had someway to go on to fix edma and dspi,
-> depending on global pool.
-> 
-> Just to be clear, DMA pool and all that is in this patchset is
-> written from scratch, not looking on your job at all.
-> I did it from scratch to understand this global pool area and being able to
-> fix edma, i can keep it locally.
-> 
-> About edma, i missed there was something ongoiung on edma too from your
-> side, sorry for that.
-> 
-> I have no much time now a day except late evening for some development
-> so cannot guarantee any collaboration. Also losing some enthusiasm to be
-> honest.
-> 
-> @Frank Li,
-> edma driver is actually broken due mainly to the issue i pointed in patch 
-> 10/10. Please have a look, an endian swap was missing there. 
-> Please disregard all the rest since there are some overlappings with Jean
-> patches that i missed.
-> You can keep patch 10/10 if you want.
-> 
-> To Greg: please disregard the patchset fully, don't want to overlap on any
-> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-> did on dspi and edma are working,
-> but the fix in 10/10 is needed in edma, unless i missed any recent fix
-> (not rebased from some days). 
+Check the device of each copy. raid10_handle_discard() does not set
+devs[].devnum, so discards still check the first conf->copies devices,
+as before.
 
-Thanks for your efforts on this. Follow up seems to be that if
-you can you should move forward with this. Maybe a v2 to address
-Frank's comments.
+Fixes: f2e7e269a752 ("md/raid10: pull the code that wait for blocked dev into one function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+v2: sent on its own, v1 was 2/8 of
+https://lore.kernel.org/linux-raid/20261127003231.1180197-1-mc@raidlab.org/
 
-High level it looks like patches 1 through 6 are m68k specific,
-so would go through the m68knommu git tree. Patches 7 through 10
-should go via the dma maintainers.
+Found by code reading, not reproduced.
 
-Regards
-Greg
+Prepared with help from an LLM.
 
+ drivers/md/raid10.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 68f42cad32a5..c4f44b14fe10 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -1273,9 +1273,11 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ retry_wait:
+ 	blocked_rdev = NULL;
+ 	for (i = 0; i < conf->copies; i++) {
++		/* A discard (sectors == 0) does not use devs[].devnum. */
++		int d = r10_bio->sectors ? r10_bio->devs[i].devnum : i;
+ 		struct md_rdev *rdev, *rrdev;
+ 
+-		rdev = conf->mirrors[i].rdev;
++		rdev = conf->mirrors[d].rdev;
+ 		if (rdev) {
+ 			sector_t dev_sector = r10_bio->devs[i].addr;
+ 
+@@ -1300,7 +1302,7 @@ static void wait_blocked_dev(struct mddev *mddev, struct r10bio *r10_bio)
+ 			}
+ 		}
+ 
+-		rrdev = conf->mirrors[i].replacement;
++		rrdev = conf->mirrors[d].replacement;
+ 		if (rrdev && rdev_blocked(rrdev)) {
+ 			atomic_inc(&rrdev->nr_pending);
+ 			blocked_rdev = rrdev;
 
-> Regards,
-> angelo 
-> 
-> 
-> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->> Hi Angelo,
->>
->> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
->>
->> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
->>
->> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
->>
->> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>
->> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>
->> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>
->> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>
->> Thanks,
->> JM
-> 
-> -- Angelo
-> 
+base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+-- 
+2.53.0
 
