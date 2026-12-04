@@ -1,81 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386830;
-	b=yetWzJ2oVgx8681y3bq2zK5J5pvpcEw67CRUOSUFlWOJyQMlSBMaklR4dpFA3gAMXe7E
-	 FY80pow/Ix6XmsY3eOxqbTr2Lb//5QNInUVT0sigFkxkK53vWRJJAz1jiFVsXEMvRPA75
-	 LvZ5hwnBEiKfcP5REJivn1XdGtUVoSKQqcU78nqpp9KD3pK9Fr9T303+j9Zoe5purc1Ei
-	 Z4aYQnBQOzedOUhDDbAedARENIaX8zz+9PuqucO6VOv0izQK6XtMjCXqOqDUVj5uCJL/Y
-	 MY6gjwlhOYybxFmYipxoNwWn3tp0bXAd21qhyIOCC9V+vXk+1f2+Mjt5So1ou+TYThg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386830;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=;
-	b=Hm/PPfvwC4VD61tv06yZJNDEU179FsKQ0EV4vCs4mQLY7uhwrQ1kFMalQL0FfVPx8/Ml
-	 wIFdkUIeiPFV5CCY2PQEGdNQoF2g483ltXqAxbs+7A2gKeAO1LAKjFjLLZowRCIxv4zBN
-	 8beQIrXp9LkPSuWfsREX/HvxH7tsI7Jdt6rGiEtMigYib0rjGkuqs4Lp2vH7u9Vmc/T/k
-	 LLXwgLj3DyuDEVTgyhfa2WovSv7rEs6PHDAn09p/AsvtsQ++5SJQx70FOMTLWMsSkuYfR
-	 GWoxGLhkrBpB7SnwkVe6sV391xfV8gmdS5aTkS9mIN+1BujOcRtF6UWlmJoxnQsHaog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESbj7kV6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796386831;
+	b=Ayy+WF0GtPBYSKGwf63Xv3QmRWc6hqYm3itatQg6QrsN9fTywT1E+M2cOvxRxDyfnQj/
+	 bVEZUIWFhWd8TrDqAlz7jqbrzXASMcf5HlH+RlVX02ywETI3C0t2vgrrKmi0THLUqOmiO
+	 jp/54ZWqLHvpXIcbLS7pExqRu1mwWYTBwptcAAFclUgc65kuF55q0mv2yesA/59JXYoKR
+	 PcZHXF/vpY2dgLxgLxcWtEwpbQCKa6O3W+AqFwP6FjRDvqspcj5fgzgcm/Cgbup+vgCpT
+	 OP6993Mf/TMueCiqkmhdYA9w4iMXPI3Fqb3R9CeUDX+i+Z7EKWjKRP4e56Fr11TVWeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386831;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=WYZOLoMs5qM+8BMnriahxHkf6yWc4L15otlRcAaOpLE=;
+	b=V8ks9iEsgvy3+dO1UZXr6FMwMUAh+oxVhRxBWhkBUgPcivY8rONNVSVcsqR+D726qTYQ
+	 4F91WGPdQXrtNSVZ8yntEsjmEqWqDBeJMW5L2BPg/9W19dAH2PkoRumOIv7++gR6JunR7
+	 NuyOEiKj2Aaeo84R5XkZGHBeksghPMwTtGw6xSJzCBMA7Q67PMCzJdgc/AHXwOBsp17UI
+	 vOLfpXs6FuSN+4rCEuwmYPzrQ27uh0FkovaUrsHlI1p+e89qEyyAYab0Epx+TxOVtaqhu
+	 MzD/EGTxSlXWVwrAcjVm/E9MXodb7D0RWIDTXNYNRpnT17EU23A3T8pMKuWF3nf/WeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=G7w2OoBk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC2E606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0E4606A337;
 	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0E4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESbj7kV6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76191F000CE;
-	Fri,  4 Dec 2026 12:20:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386829;
-	bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ESbj7kV675TxKduaazMubeEhx1DhIDgoXfXMDDS1+oXJndHV4uE038n4aH04Zhs5C
-	 ifDhq4nqbxjKjZjo9E/RJuBREQ/IBVa95AaEIukcOGE9+ju1cYk7bZr53rNMjSpQSE
-	 B4FK2OKvwU1tqvAN9OGXu3HPDKccqNTkCveh/oP5DSQvFxHCHmcq2kLtzJNhUVja/e
-	 BDLl2b4lPMBmm1oP1nm1F0vgE0JnnxkmRahM9WEJCzwfU6BC8bAeZdRPf/7Xab5fCI
-	 a7HGX3olI8tr7+qB3442/qXnusXwGh+wY9hroTDX11Y2/huN8ELQpqKFIzbhTwTTrW
-	 S0y9q2Z1iSjpg==
-From: Mark Brown <broonie@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Anton Vorontsov <avorontsov@ru.mvista.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Chris Boot <bootc@bootc.net>, Chunyan Zhang <zhang.lyra@gmail.com>, 
- Dhruva Gole <d-gole@ti.com>, Felix Gu <ustc.gu@gmail.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Foon Tan <lftan@altera.com>, Frieder Schrempf <frieder.schrempf@kontron.de>, 
- Gabor Juhos <juhosg@openwrt.org>, 
- Giulio Benetti <giulio.benetti@benettiengineering.com>, 
- Graham Moore <grmoore@opensource.altera.com>, 
- Grant Likely <grant.likely@secretlab.ca>, Han Xu <han.xu@nxp.com>, 
- imx@lists.linux.dev, Jayshri Pawar <jpawar@cadence.com>, 
- Jisheng Zhang <jszhang@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Johannes Thumshirn <jth@kernel.org>, Konrad Kociolek <konrad@cadence.com>, 
- Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-rpi-kernel@lists.infradead.org, linux-spi@vger.kernel.org, 
- Murugan R <vadivel.muruganx.ramuthevar@intel.com>, 
- Orson Zhai <orsonzhai@gmail.com>, Parshuram Thombare <pthombar@cadence.com>, 
- Pratyush Yadav <p.yadav@ti.com>, Ray Jui <rjui@broadcom.com>, 
- Scott Branden <sbranden@broadcom.com>, Suresh Gupta <suresh.gupta@nxp.com>, 
- Tomoya MORINAGA <tomoya.rohm@gmail.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Witold Sadowski <wsadowski@marvell.com>, 
- Yogesh Gaur <yogeshnarayan.gaur@nxp.com>
-In-Reply-To: <20261127153158.2969573-1-lee@kernel.org>
-References: <20261127153158.2969573-1-lee@kernel.org>
-Subject: Re: [PATCH v2 00/10] spi: Fix DMA, bounds, clock, and chip-select
- bugs
-Message-Id: <179632041483.72655.9340505845712827654.b4-ty@b4>
-Date: Thu, 03 Dec 2026 17:53:34 +0000
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=G7w2OoBk
+ARC-Seal: i=1; a=rsa-sha256; t=1796386808; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=UEVF5HGcrmCfjtyWgjtL3dt12IrX9FURoEkNK6fE5ISTqlLf90aEu1aCxMPBb7upiUbu3GNhGGta0iFW2lf4kxhVI6pCoqHYOO6EFh5+aJoGjyYqq0VfUfHw1YWykS3zIghT7GmXbIQztIL0vXlOyrpBgmQ4tXoRGZv3hFGcuT8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796386808; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WYZOLoMs5qM+8BMnriahxHkf6yWc4L15otlRcAaOpLE=; 
+	b=n5rR+qNlOjoH1vMaQZQ9Qahx2DJWCC9fm90zXyMm0duf60RGmcWnY7+pq7cuyt+O6jAbtqV2iHZtjVuw43KGGDpBm+bCJ5YCI0C4z2wRO3bVn+FJgt5wWCWI3KqegOvKezHBDsQD1+pk4L4aPp7KM+Rt7wcWpkzmiQPXpkQLyVQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=G7w2OoBkCG6iOzYQ13YEzFWjb4ddv57hjpdIIkKDaQyJPgr29Sht44Gmyhz65B3BeWd6KOF4ItgIHJNQha2MR65sP9ZPuJn9UQe+SGASZgLJp2CPFjgGptgNSUrvrnHDmgSkFS3hGvZSQfHo8Fjr3VDpH74mcIECuGNUWAkLWQ0+WQF0ljVHjS22JDPTTcGv214rSys/FaIFBwq8zlzGZ0pjNLOYaU/Syj72LN1bAvgl72bHfIo4bqqBaIS/gmR9PTlXe3dIBW7QwlF+SkLtO6C7/1gX0Q6V1xek5ijZPcv3hOreWPCEpHx83ZArRFFonHc9cnajG69p/M2tUQQNxg==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=WYZOLoMs5qM+8BMnriahxHkf6yWc4L15otlRcAaOpLE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796386805259996.112613074846;
+	Fri, 4 Dec 2026 04:20:05 -0800 (PST)
+Message-ID: <d9c0291e65d4d058314b638e3fbfac26115ee909.camel@icenowy.me>
+Subject: Re: [PATCH] dt-bindings: mailbox: th1520: add compatibles for other
+ mboxes
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Kanak Shilledar <kanak.shilledar@axis.com>
+Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei
+	 <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
+	 <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	 <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
+Date: Fri, 04 Dec 2026 20:19:57 +0800
+In-Reply-To: <179638554165.2008714.5002067533963413739.b4-review@b4>
+References: 
+	<20261204-th1520-mbox-binding-other-mboxes-v1-1-4781f2658f52@iscas.ac.cn>
+	 <179638554165.2008714.5002067533963413739.b4-review@b4>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,63 +75,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+X-ZohoMailClient: External
 
-On Fri, 27 Nov 2026 15:31:03 +0000, Lee Jones wrote:
-> spi: Fix DMA, bounds, clock, and chip-select bugs
-> 
-> These issues were reported by Sashiko.
-> 
-> This v2 series addresses Theo Lebrun's review feedback on
-> cadence-quadspi (patch 06) and rebases onto spi/for-next.
-> 
-> [...]
+=E5=9C=A8 2026-12-04=E4=BA=94=E7=9A=84 12:59 +0100=EF=BC=8CKanak Shilledar=
+=E5=86=99=E9=81=93=EF=BC=9A
+> Hi,
+> Thanks for the patch!
+>=20
+> > The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
+> > interrupt control registers is in the Nth 4K page, and the other 4K
+> > pages are 3 individual channels, so mailboxes with different ID behave
+> > differently.
+> >=20
+> > As the user manual assigned names for all individual mailboxes, add
+> > compatible strings for the previously unsupported mailbox with their
+> > name at the end of the compatible string. The currently supported first
+> > mailbox, called C910T, has its compatible string kept unchanged for
+> > compatibility.
+>=20
+> I think it will be a good idea to provide a link to the user manual if
+> it is publicly accessible.
 
-Applied to
+Well it's available at [1].
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
-
-Thanks!
-
-[01/10] spi: fsl-cpm: Map the zero page's address, not its struct page
-        https://git.kernel.org/broonie/spi/c/52a59f65a90e
-[02/10] spi: bcm2835: Store native chip-select GPIO descriptor per device
-        https://git.kernel.org/broonie/spi/c/f3ca646dc670
-[03/10] spi: ch341: Limit transfers to the hardware packet size
-        https://git.kernel.org/broonie/spi/c/8bde9cf59840
-[04/10] spi: sprd-adi: Do not copy uninitialised data to rx_buf on read failure
-        https://git.kernel.org/broonie/spi/c/f2302b1e9112
-[05/10] spi: topcliff-pch: Advance tx_buf between DMA chunks
-        https://git.kernel.org/broonie/spi/c/0accb66ebf97
-[06/10] spi: cadence-quadspi: Validate num-cs against CQSPI_MAX_CHIPSELECT
-        https://git.kernel.org/broonie/spi/c/c72b22856d2a
-[07/10] spi: cadence-xspi: Zero the tail word in m_iowriteq()
-        https://git.kernel.org/broonie/spi/c/706029b34742
-[08/10] spi: fsl-qspi: Propagate clock errors from fsl_qspi_select_mem()
-        https://git.kernel.org/broonie/spi/c/9d00ac50ec8c
-[09/10] spi: cadence-xspi: Advance tx pointer between Marvell b0 chunks
-        https://git.kernel.org/broonie/spi/c/59c0deee0a5c
-[10/10] spi: cadence-xspi: Skip tail read for qword-aligned Marvell b0 receives
-        https://git.kernel.org/broonie/spi/c/a43aa75bda32
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Should I add this to the commit message in the next revision?
 
 Thanks,
-Mark
+Icenowy
 
+[1]
+https://git.beagleboard.org/beaglev-ahead/beaglev-ahead/-/raw/main/docs/TH1=
+520%20System%20User%20Manual.pdf
+
+>=20
+> Thanks and Regards,
+> Kanak Shilledar
