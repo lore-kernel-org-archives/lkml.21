@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796383522;
-	b=MHXnfGgw6y9ux6JArjlhEACpy6YRTEE4OUzTKYJIFvvY0sYEnyd0nf46MLU1Ux9Z+hmD
-	 usNQWWVIdm8Oa553s2mL24aKsMOE4glWCR3YYopQCjqCaDjhjl+3vRbOTDU+jlZtet1SD
-	 G7EUvom9qqI3DSrsae1w4JdpMp/3HnrW7FvrkS5D1uTA0TIRAJsEi9DazTtarft1L+5X9
-	 WXSnpkV+7iduIE3ym5mbYyisWPVvVzgWmpt9aezg1rFp5qXdCwnmYe3k/rkWMp4Yc2UxR
-	 hl3qWDbcKy+H1pY4sFliZ3OvsgKRFUqwaQkbFgarGfAKwaDzChdcoKGpC638/I452qA==
+	b=SUsDV22dJeAR+jLNlj0V3kub+hqI5b310N90WOk4eTNKfxO+xGTVxJ5koC7fKS42b+U8
+	 inPpdKJUXeRv7IyJbRoXbXsaUEz9kzb5Tgw3B1ecXlOAPvmx1ZNqyW+48KKVWwLJbzRmk
+	 S95lpDoq/S7iKtd0zaEV5gUTnB1gHLqXx1YNDWv5ycUH14MxGnZvrdcKsHDj4rZoZ/rVB
+	 C7JNq9m/QhAv/sFw0XPNFPADR0CSxIm4uBNdkCseV4VyhAUNIKNKiP7gDdMaQpz8j7QTa
+	 a8mcmzjyYstWpoMcy0GjUty2f4brXgjhlr4j7AW2bOkUgFNxcqhwvhZVft/+jNtXDxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TCep6vRdhBauonk+acS32ihYZ53/qIj5yx2NKBJ3WQY=;
-	b=Nf3t7QNAqRIEvwrU6T3YDffEwaWoKiRRMZ2KJfPyzvJq1OJ/u1ScQ7fXvPWHQjUO4Y1r
-	 2kuBB47EJS87lDwbzWsMhhYNdTO8uziu+u4xOCHu30OL0fIyou+aqN4P+K5nVGu9SJkK4
-	 ftLMAj/jAxYMx7mg+YhXcaxgU2AW6lESS83e4JdoAij/Bghv4XImmIYTsAp52OlfS/Ts0
-	 ERE+HVCfMLCmRBSAFU2mw47ctEFjk6rO7s7xmspzAy/Po2wZC01+ynMFRT1kuBx9RplZ0
-	 1+qDbQHo9xNrktT2lKHmFBIWf6V0aHvXnnJBxWhB2QQZ4onMdfgJ1AetQfyHIqtGkKg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+	b=daAn6pUCOliT9leTWERHfctJ8ms2iifhuZE5L6VfVj6tWBEsOl86tv3YNl+ut5jMUU1w
+	 CAwq46RrFF+6FSMq97nSe5pGr+/oadrT9rLSyRph7qbZ1RJ7EwFv/+Bzu1RgSfMRFzVgP
+	 oByxYycus7pyaHVDzfmDlc9JHS+uKu2dmi9PGonQLdkjAlPfDxuJ3na+wfPl4AaHf68Fu
+	 YI76tnYxZ1FAadG9P+dbEaEUXTD1POy2I77mvSZTptI3gdPzumgXtHs2iXyUougjm0epD
+	 Aa7s3pHlylWZUVS7c4XjAHgr1bYNvsNgsAhM9KbJBomNG/uPcrJ1xHcmy/9DaEXUmgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="eBUaE/By";
-	arc=none smtp.remote-ip=207.54.90.48
-Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E997606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E997606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FA9606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28FA9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eBUaE/By
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796383521; x=1827919521;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=n413w2omktDViKeuzwtx1oPXZgW4DN8U8VXQvt4xBkg=;
-  b=eBUaE/Byl5Ng6fQFTAVw0RkKGqBPonmATJ9sUhPG9eg0fuzYlCUr4dpl
-   /qIZaA8NrUCBECbWBYLp3kvX2o71atHU7+HLRXWieytaVNwFmPwPHxpF6
-   4ZEmIyv/Gl2Fb6t5QeqtkHI8SrcIAUNWhdpF8Y2EMygol28HFdkV57SIc
-   1JS5JxV8OctROqQF2e50QMTzSOjknqTaeeGBcklVaarQMsHd54vnq9TYV
-   DwsPoroqGWlWKn0MuHmR3N+9/9Oc/QHCsXB1rEeVarWCyOvorCw2LWbVl
-   XY9QFOm2DTBSTRpIKBmnbpeBRxZfiFABO4LbudX1MWQ5tuJAbviBHUn9X
-   A==;
-X-CSE-ConnectionGUID: jcNWpL8ERU2LDfiRgrrzaQ==
-X-CSE-MsgGUID: eBU+A944ReG03ysm7lCHSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="264249304"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
-   d="scan'208";a="264249304"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:25:14 +0900
-Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 0EBE41C1C701
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:14 +0000 (UTC)
-Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id C45748D82A5
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:13 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.40.253])
-	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 4DA6D1800656;
-	Fri,  4 Dec 2026 11:25:08 +0000 (UTC)
-Date: Fri, 4 Dec 2026 20:25:05 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, catalin.marinas@arm.com, 
-	will@kernel.org, sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org, 
-	gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev, 
-	oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com, 
-	sdonthineni@nvidia.com, lpieralisi@kernel.org
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Message-ID: <axKhzXOwZKl_hnwM@FCCLS0092175.localdomain>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
- <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ddk3fZD2
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491971ac844so746574f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:25:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796383521; x=1796988321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+        b=ddk3fZD2g1hUyK8ARb7V0HOlC/4lUCFaimpMS5l8FnHbwAB6MmoMoLKkUn7I5I3PCL
+         0lfXbbkdf1fdKm1LTNzJ21OG/oI2R7miO1NNXspO+5DSBjM8uZIF5xhlvcWgSa1nC9dA
+         CWED30KtxwTNioWhHs6Z4v1WG/zFmyDt239MknOvm/oAOpYuI7UWDlQVm+C6Q5/raaUn
+         Aq7e0JP6yhfsiHiTdCzici4rtuZpVKrvgdlByZXXudB5FpNib3V3Ya3M9yPOYnexQbZ0
+         Ly/iZa8re52O69B6Btsh7IIE/vhsaPXnAVzpMC74zDDY7/W0M/aHUQ6rNokkV8lNt7a8
+         qmmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383521; x=1796988321;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M1RMcdDVxTJgNAd3V4MccfdAXnKtuOYMzDItBrbNVUc=;
+        b=l01D82oqCjybuVDdhsUFxcbl3TyOa/nb0nsT+8mfBULsG1uNCpJrxVIOCY43t1sAIx
+         FmKYYXXlMZlkDzum0KOmFn0dfrZKYFpQ/P9BCJEt9c856KkGbGFuOeIQbDNc6hMqHAge
+         zn96XcigxWWHC93hvAH4gRym9jlQFH8tZ4OV34rXHNPsN7+6zBwVzbf2oNjyiYrblpEu
+         4dpM3EpEPMLuSkzwCzI0lf5PNjlL1WFvknnppf2KwDVdxroIoIVoWfh9x1PRwfoi49B3
+         Ue4dn4Rx9acW9ySKk+qiUuPmLts+c7b2HoQQN6snQFQT0Jpe0lOX807Wwe0E0Mvsd+ra
+         HiZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrXSr00PMwrzNVdNAUc50ug126ml9YbQsFlutzczsR4nzorpgygpe6FQLBO50TAF66A1IPrx+B2FGANZk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8U0toLLjc//Sgv/51MTsU1paMBwEhgnNAy0anyMDwmGzOUZbnX
+	hQZZm+DnZeza+9B27QVLQinBGYf5O65HzBa9b5Z0WXD8w3wqeiL9eeB4
+X-Gm-Gg: AZFdTZcPJgQS/O6rW7gdQw3s7t9Ij1D3YjhJgZCAtK/32D93thukieJPoVE9aGFaR8G
+	mO7r/qA75FPDh7t19NthiXUzw37tCluhKevH9q8AEEnhV2ArYCALzyP2kgyqZsKH4ciHvawh9Fs
+	uB+m7fUHa/6r4wdJ/XsQHSGJZY6b2v41mJvba/1hDI2uV3r8t1gmo5GspTP8N0BqdYn9FbJdNAv
+	z8Hfw+MpzybZFvRVTaClwN05kunCIkAFnjsmGz/ZAQjMcjjSucLSr1fZX5AkLHrVCyRAWgioY43
+	Jn2kq11ktJx+Z5DGSb+oMaZl1n9i9yNKExKvt/TJsXXeqMvLX1M+ZhUmqzJG2IV9mUJ/V9vm3J/
+	yc3NATn0L8sKND/XJgdy6Dsfp2GPulki+gy6mPxtANMmQ3aaB+fscUi/EuI3wc3nNy+FvUbzQgR
+	ZtscQkIygyM+ciOl7deXCCDFaIemYYw7L4Njxl0LTbLmKy2Y525ki1lDpMZYUAymRtKLf68cd8p
+	BaL8Lt5lC3eETOWR3Y0tjFlBioFsASUP/UUI2niwidokV3+0ejXqo5EAOXtaXebOZd+L4nwwdtT
+	Sy3vRpWezZ1AafRU3Mu1KTA7zFMMF2xbY9AzycsxrxrQ8Uj2l0nCjls=
+X-Received: by 2002:a05:600c:4514:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bbeb8bf3a0mr32560875e9.27.1796383520553;
+        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm4738037f8f.28.2026.12.04.03.25.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:25:20 -0800 (PST)
+Message-ID: <e47a9751-8950-4c0d-9eff-6de24d1a0b1e@gmail.com>
+Date: Fri, 4 Dec 2026 12:25:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,122 +92,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 23/35] mm/hugetlb: check EOF for UFFDIO_COPY and
+ UFFDIO_POISON
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/04 09:57, Steven Price wrote:
-> On 03/12/2026 19:05, Suzuki K Poulose wrote:
-> > Right now, we configure and activate the RMM at boot. This is not ideal
-> > if there are no users for it (e.g, KVM is not enabled in CCA mode with
-> > kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
-> > hibernation. Delay the RMM activation and leave it to a user (KVM or
-> > PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
-> > to serialize the activation requests.
-> > 
-> > Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
-> > Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> > ---
-> >  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
-> >  include/linux/arm-rmi-cmds.h   |  1 +
-> >  2 files changed, 54 insertions(+), 15 deletions(-)
-> > 
-> > diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
-> > index 77255a90e0a6..8e53d4ff9ade 100644
-> > --- a/drivers/firmware/arm_rmm/rmi.c
-> > +++ b/drivers/firmware/arm_rmm/rmi.c
-> > @@ -15,9 +15,12 @@
-> >  
-> >  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
-> >  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
-> > +static bool rmm_ready_for_activation;
-> >  static bool arm64_rmm_active;
-> >  static bool arm64_rmi_is_available;
-> >  
-> > +static DEFINE_MUTEX(rmm_mutex);
-> > +
-> >  /* is_rmm_active: Returns if the RMM is ACTIVE */
-> >  bool is_rmm_active(void)
-> >  {
-> > @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
-> >  	return regs.a0;
-> >  }
-> >  
-> > -static int rmi_configure(void)
-> > +static int __init rmi_configure(void)
-> >  {
-> >  	unsigned long granule_feature;
-> >  	unsigned long granule_size;
-> > @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
-> >  	return register_memory_notifier(&rmi_memory_nb);
-> >  }
-> >  
-> > -static int __init arm64_init_rmi(void)
-> > +static int rmm_do_activate(void)
-> >  {
-> >  	int ret;
-> >  
-> > -	/* If we can't agree on the RMI ABI version, don't proceed further */
-> > -	ret = rmi_check_version();
-> > -	if (ret)
-> > -		return ret;
-> > -
-> > -	ret = rmi_read_features();
-> > -	if (ret)
-> > -		return ret;
-> > -
-> > -	ret = rmi_configure();
-> > -	if (ret)
-> > -		return ret;
-> > -
-> >  	/* Activate the RMM */
-> >  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
-> >  	if (!sro)
-> > @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
-> >  	/* Mark the RMM is usable */
-> >  	WRITE_ONCE(arm64_rmi_is_available, true);
-> >  	pr_info("RMI configured\n");
-> > +	return 0;
-> > +}
-> > +
-> > +
-> > +/*
-> > + * rmm_activate - Activate the RMM if it is usable.
-> > + *
-> > + * Returns 0 on success. i.e., when the RMM has been activated (or is already
-> > + * ACTIVE).
-> > + */
-> > +int rmm_activate(void)
-> > +{
-> > +	int ret;
-> > +
-> > +	guard(mutex)(&rmm_mutex);
-> > +
-> > +	if (!READ_ONCE(rmm_ready_for_activation))
-> > +		return -ENXIO;
-> > +	if (READ_ONCE(arm64_rmi_is_available))
-> > +		return 0;
-> > +	if (READ_ONCE(arm64_rmm_active))
-> > +		return -ENXIO;
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> When UFFDIO_COPY places a new folio into a MAP_SHARED hugetlb mapping,
+> hugetlb_mfill_atomic_pte() checks EOF under
+> filemap_invalidate_lock_shared() and holds it until the folio is mapped,
+> such that a concurrent truncation either unmaps the new folio, or we see
+> the new i_size. For other file-backed mappings, mfill_file_over_size()
+> checks EOF for all userfaultfd operations.
 > 
-> Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
+> However, we don't check EOF for UFFDIO_COPY into MAP_PRIVATE mappings,
+> where the new folio does not go into the page cache, and we don't check
+> it for UFFDIO_POISON at all.
 > 
->  * rmm_ready_for_activation is used only in this function and
-> arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
-> use WRITE_ONCE() which makes this look extra dodgy.
+> Consequently, both can install an anonymous folio or a poison marker
+> beyond EOF, even without racing with truncation. Accessing that range
+> then maps the stale folio or reports memory poison instead of raising
+> SIGBUS, and once the file is extended again, the stale folio or poison
+> marker remains instead of a fresh folio getting faulted in.
 > 
->  * The other two have some minor justification because we have the
-> functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
-> hence pair with WRITE_ONCE() when setting. Although AFAICT those
-> WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
-> rmm_do_active() call below), so there's no actual need for the
-> READ_ONCE() here. My preference would be to switch to the helpers rather
-> than encode the READ_ONCE here.
+> Reproduced by truncating a file and using UFFDIO_COPY in a private
+> mapping or UFFDIO_POISON on the truncated range: both succeed, and after
+> extending the file again, accessing the page returns the copied data or
+> raises SIGBUS. Further, artificially delaying hugetlb_mfill_atomic_pte()
+> before allocating the folio, while another thread truncates the file,
+> leaves the page beyond EOF mapped.
+> 
+> Let's fix it by checking EOF under the invalidate lock for all
+> UFFDIO_COPY and UFFDIO_POISON, and holding it until we installed the PTE.
+> UFFDIO_CONTINUE maps an existing page cache folio under the fault
+> mutex, which serializes against its removal on truncation.
+> 
+> This has low urgency, as it requires UFFDIO_COPY into a private mapping
+> or UFFDIO_POISON beyond EOF. No need to CC stable.
+> 
+> Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
+> Fixes: 8a13897fb0da ("mm: userfaultfd: support UFFDIO_POISON for hugetlbfs")
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-nit:
-KVM now checks the return value of rmm_activate() rather than calling
-is_rmi_available(). Are there any other callers planned? If not, could
-we drop the exported accessor?
+LGTM:
 
-Thanks,
-Kohei
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+-- 
+cheers,
+jose a. p-a
