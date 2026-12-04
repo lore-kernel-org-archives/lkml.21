@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369858;
-	b=fp/6qdw+ChyZPEYc9APTRxJ/gsH4MzIBBl5qJDD+MQW+Wo4TH2cN0UtkZMCB+MWxEUtu
-	 Zyta/VGPCK0Kqqt9o8uOMgKZzFcwFulNSb8DQwu1sANmfbRhtXAtKxzCDNDFtRTVIqHMP
-	 9jjpLmBKAsiDsGk/CwLN3bvljnJBmp35C1PiYlp82clRvZE//mQqBc18dSWEJ6a51tQcM
-	 GGVma0X3N7x3m+ErfrqHCf9Q/7OUCEn4H1gkGDLf16efq4p70cvxlClcx/lojK4BkFOZz
-	 9/evVbFVfrKR9KfQNIr4MjdPpGQCU9KuI03YRrOviVtQ2Vhrtrg8zeNmYlwTD3fIpvA==
+	t=1796369861;
+	b=Oy9k3Rxyw4sTNcGzg0trOxiQjhXgNCJPeYJrPK+ckYMy3AnYN0MDpixCLJjlH109jwgS
+	 bTCEV8EVuJ+2MN2RwAfH+JUdcUZdtk8nwMx5qkjwVIXU6eoE5EYaE9m9CUIQwMAfpWFBz
+	 dWHQ/aUWpOCqIga3qVip0jDmSPPszLNjNGKXklNncj8ArCQw/T+6bv0h8BT26vHFzCFPQ
+	 Zpvjn3HqgHIOA+D2+MxmqyCfpugmKQPB5D3Ep2BG6PUVgGi8lIUNoGdMMSw+XA3lXtQl5
+	 sobtNlb4py0vcDT7mkmg58G2s9s4dMDnnHyKpsd1ku3zwnvZKnOVsFKdqkJXE6FKPWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369861;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6kkwrWHV1a9fm2mknJv/WVGgJw9dKuw2A0T8h6A/q1s=;
-	b=vx/Ln4EefLnSc+9zusokEvehoYG8nchgm9W0ZCSL6/oxoGpDHvSssyS0qf08UdCKDrrs
-	 t+NgcuBdPBqknnqSIQtafFkooWCV++LETtK2u9Baw2OFPnTXN0TBy3eorNWHOtxKneavo
-	 mnZGYlq+ZHvgPu4x/9QVDJUCrogvtF6eGZZ5qpd/SeR1Cam1uY0p6mJ3t2t67A18A//CX
-	 3CCjNM8+nqLTAAZ0qi0K1rRxw6DhFVL2z2fFey0m46s9P2Pv2VTyLotYKIhT3Y/JC1x9N
-	 DFsqwQOZ0VV45QYnhnwgCWehQv9pc5Qmbhz8IKFsGkgdQJOc0C4LHmi/xapVIgAeW/w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
+	 References;
+	bh=wlEHX+LdpREKx4sqiU/NB5alosOZD9a9+3n3/iLRvGQ=;
+	b=qSMW7kV1i9uJBz3wzbfECpN34f5AM2NdOUCB7icLa1HHEcEDqTfnP6Idxd0JYd+Y4FBx
+	 MLCJc+usEBQckOWDSZgdvXWJZYvvCzJJoRclCWyWc1ZuZVGPpUtQs7yZXQIQ8MbctMKxW
+	 yVcAAQ/TT7MjsQwpooNyPVPiaMifBPAgdgJ3uLFAlfXJUByitjOQVxuspr6wPx/nbCiSn
+	 ly/yOp4Mok9digcQhvDOVpDFk4F1UwHt0tQDuHcwG8mSELXXmLDxdHfF8PrOSDx6nuTKU
+	 CmhWO7Xs88JNyp+Hlwp3WJ0ZBlSfqJn1y+IxpAf3/5CchRmgaxnDnpVb91YdnHGrJAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zRY3t+Js;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="z3/NXY/a";
+	arc=none smtp.remote-ip=203.205.221.153
+Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E31606A322;
-	Fri,  4 Dec 2026 07:37:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E31606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5461606A332;
+	Fri,  4 Dec 2026 07:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5461606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zRY3t+Js
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=z3/NXY/a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796369847; bh=6kkwrWHV1a9fm2mknJv/WVGgJw9dKuw2A0T8h6A/q1s=;
-	h=From:To:Cc:Subject:Date;
-	b=zRY3t+JsRnHz9BB/jDQMiQe3QsyUs7PUDnnFNOXjWskDWlnQw0/2VzKNN2mBQzao3
-	 IBLh7wvVz39mwWUI8k9engZO0r90/mCx2AFVxdUMXBY/bNHscnUKFZUllOaDeOOTdd
-	 ZgAsFvDtd/vp4oStJ4xJrUxqkeOXosFFdWeIyxjE=
+	t=1796369851; bh=wlEHX+LdpREKx4sqiU/NB5alosOZD9a9+3n3/iLRvGQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=z3/NXY/ar5TOJuJYWQouLPl7IQfDCxn6fRcvwS5RdhFB4SqJrdXbB5Yw/aL9hftCk
+	 4363ZSQonziiZK+UUBnxYkH+dAdofxfMyTvk5pa6lNmQCWFSYVQqrJz4B88DXHaw6c
+	 RSQlbFZQZUDiyeRgQSTnhM01/7XIpbCj66rAV6tA=
 Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
 	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
 	id 959BD491; Fri, 04 Dec 2026 15:37:25 +0800
-X-QQ-mid: xmsmtpt1796369845tidnxlpei
-Message-ID: <tencent_FF59822FDEB6E7DB1248F73F57D304626A08@qq.com>
-X-QQ-XMAILINFO: MiyqkkalqRRFh7Dhd8mAqrd6qKdpDCeEb6j6b+9RDJDghEMxmEVr6qFrATmSGl
-	 CRrWmn9xOhbl1uBtjZJ90ua1x9m0eu7lMJRwguseSiAq/VDk3d58x9bAljKfeg/JEfeOkYC8B/3t
-	 rqSlR9hro4Dql1Acf65BdOp/w+wA7G05qWkgIvboLQhkRuXhAuEIsFnbdDB49Q0Aa+RuPpeWHxGe
-	 teqUJqIu9EkuO81lSxFsKwnaJzs7aAQzFvb6Bq2s1dyfS4suUIDSWyT88bg0h2rc/llvi1crHdu9
-	 0dn37LFXGyChRvZjO21bNY+uMj3OuI91uUA0Ldt1+ZKmqIGQyCbddlWmmWhvPgHYMkc+xyCCwqHB
-	 0v2pG+M4b5vozrnxUjJR44k5pa0YKoU14bbe4JJUfihalPnjlMxpK++MEI1ehm1pMwkkhExxp2ug
-	 ePivIk9v1agFgRLQqvuYllhQuA1cjto85okZEabsqqckPnoBIVwui0+4rEmqj2vC6zSshe1tPJzh
-	 OFruh64CCVfT/iXhimyiBBegaW/lXg9tS/SHKuN7zTmQ3oc3inXILoTAqndJwXenbrgnvEeo6MGY
-	 GSftU+mkbHkHBiNNPnEF5C6l+i1fhJ9Gac3+xBJTx0kQFkkqvll7G7R3IAtrArKi7weqYbpc3W9v
-	 yOmS9+u6cA6U7TVLyxL4KvE5uFuK1FRrKlLqtqqnx9N4ttjP1F+2TsXV9NFNaIjgncD6hIOKqKEC
-	 KVCWq0b9cHl7P9FPp3zLUhuXLaBJ0gUyGyxQt0QByIRgR1Rz2lc5MSBqb+Njxpzy8n1Mp3qFGyTJ
-	 vnJsCABK7X1XqqcdX6zQWSYliEzzHF1jRLghvpesU2TFdowEvr/p8QI9BSpjiMVBu+EEOH4mjJGh
-	 IRvmjSvYA7ICoUQYhLN/icEWHZfcRE6hfSw+g7oij4lY+Q+Y4Zmn3e1eKOn7g45jGBdMQhByHuZW
-	 9ZlzkGMiEqtVntRP0j1sTBLsLdB93sdLWKdhAaVcVAyW2K3TPfaeBRFo0LRQJ8KG4WucEwA9/zmR
-	 wdLCHWFs9sWrgTbng0SmeYMS4AOfcRxSAYrGbPBQ==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1796369846tvccdadi0
+Message-ID: <tencent_24E2E7771214F73657B404816A24822DDE08@qq.com>
+X-QQ-XMAILINFO: NcJw5CIirWgGWlhFSP5u2SuvjSiKGZwLL27tgqLUMFi5cVEg5fJfNyRCm4oDwr
+	 77AKqdSjTGC+5ngMWTaVKNQHHLscrWEID6osF/j/xcXFz59x1g245JKUOq4ldJJKAiSu98ZyldBY
+	 4TJdskp7NpvmOGtcpqBMja4lE9XoEXK3+aK+tqs6iQvf9KaAJZ3YFtP8/Qtbwn4Lfq8li2uGeLog
+	 AxAAd9QFHNIqrQMHMAnZzw/UbRYUQBPw288Lieq8MfQ++jC9FfgI8g93FYZo46s9MbXa1/v/YFYf
+	 iz9YAcfZCuYHlC6mOemQN3ckjU6JGQVg7SWRQFVXgSZodC82PdHgXmgXwq9H+OiYAEbZgNKWl6nv
+	 3HWoqB0p4z/XBhIqF1N9NvbQjTnJnBSkLwleBDLiXXK+gtOfxNjt2e3tVIdQpQttiZdtNWop1VDI
+	 sRwGHPhFUFohulZkD9NyyMOBrXmrlCI1uwoPrUFrqLwG2QOiYzU8Eborkvtp6yK8jCyaEdEk1NPA
+	 gk5NMV/6qukxWQZKKczBHzGNjqpz181FZ7dwz0rr0YuNMEQhGPw85lw0URWiccK9lFsYgD/Ai2R+
+	 3eN8Yz17aH7kjgdUQhWW58Q3djgI5qqXnYCKHDe1IYjABFUfHO9Cys7me1dJIbZ1jzCnKMxL/6Xv
+	 HKBBE+DVkMSffhT7lU+gOcQR8m8qhAXafwAJAGXrFAPQCmuPdJtof7dZXWSgn5RKudaNA8YWbJoa
+	 Gx5QMJygqaP/IvqaFUCKZkIzqIx2TbfTeqTY9k89Oc+GWNeD9DI6kjykRSymtGSFds5fQH7tXuZH
+	 9R59NIYnc+kbIFrziUhVbN4jyZ3N0qpM5QpEPWumBbk2ern2xPqttA260IEITgIPWBa2DqH7ysjL
+	 F2d2CUjljaguMEGs8lNPrmTZzB7C+RxoTA7cV9TYtfVc77nV1QwBlWFFB3Gp25hVnFopTb7HzBlS
+	 kT8EkBXxdnlnzmSOxh/lzFTU5MvZ8V/DZHiNTt/oZrs+grkJI3YNawd09OKBbEpMLhIqDCCVZOQ1
+	 oMU5jqTSGHpb+JI0ztv4i0hR3lknQ=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: sthho law <17236081@qq.com>
 To: 17236081@qq.com
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Acayan <mailingradian@gmail.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] Input: add STMicroelectronics FTM5 touchscreen support
+Subject: [PATCH 1/2] dt-bindings: input: touchscreen: st,stmfts: add st,fts
 Date: Fri, 04 Dec 2026 15:35:55 +0800
-X-OQ-MSGID: <1796369755.32249.0@17236081.qq.com>
+X-OQ-MSGID: <1796369755.32249.1@17236081.qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,58 +77,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <1796369755.32249.0@17236081.qq.com>
+References: <1796369755.32249.0@17236081.qq.com>
 
-Hi,
+The STMicroelectronics FingerTip controllers exist in two firmware
+generations.  Panels running the FTM4 firmware report "st,stmfts",
+panels running the FTM5 firmware report "st,fts" and answer a different
+command set.  The wiring, the supplies and the interrupt are the same,
+so both generations belong in this binding.
 
-This series adds support for the FTM5 generation of the STMicroelectronics
-FingerTip touchscreen controllers, tested on a Meizu 16X (Snapdragon 670).
-
-The existing stmfts driver speaks the FTM4 command set.  FTM5 controllers
-answer a different one: the hardware register window is accessed through
-command 0xFA, scanning is enabled with 0xA0 <mode> <settings>, and events
-are read as 8 byte records with 0x86, the last byte carrying how many
-records are still pending in the FIFO.  The chip ID, 0x3936 on this panel,
-comes from register 0x20000000 instead of the FTM4 system information
-command.  Against an FTM5 controller the FTM4 probe path never observes the
-status event it waits for and fails with -ETIMEDOUT, which is what
-motivated this driver.
-
-The driver is intentionally small: it checks the chip ID, issues the soft
-reset (register 0x20000024, value 0x81), waits for the controller ready
-event, enables the active scan mode and drains the event FIFO into the
-input subsystem from a threaded interrupt handler.  Suspend and resume
-re-run the same initialisation.
-
-It does not download firmware: these controllers boot their own firmware
-from flash and announce themselves with a controller ready event, so the
-download protocol is out of scope.  Gestures, the touch keys and switching
-between AP and SLPI mode are not implemented either.
-
-Patch 1 adds "st,fts" to the st,stmfts binding, so FTM5 panels can be
-described without abusing the FTM4 compatible; the wiring, the supplies and
-the interrupt are the same.  Patch 2 adds the driver.
-
-I am aware of the in-progress FTM5 work on stmfts.c by David Heidelberg and
-Petr Hodina.  If a single driver selecting the protocol by chip ID is
-preferred, I am happy to fold this into stmfts.c instead; I kept it apart
-first so that the register protocol can be reviewed on its own.
-
-Testing was done on the Meizu 16X: SDM670, controller on an i2c-gpio bus
-(the GENI controller of this board returns zeros for register reads),
-level-low interrupt on a GPIO, 1080x2160 panel.  Touch reporting, tracking
-IDs and s2idle suspend/resume were exercised through evdev with a
-framebuffer test overlay.
+Allow "st,fts" next to "st,stmfts".
 
 Signed-off-by: sthho law <17236081@qq.com>
+---
+ .../devicetree/bindings/input/touchscreen/st,stmfts.yaml  | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-sthho law (2):
-  dt-bindings: input: touchscreen: st,stmfts: add st,fts
-  Input: add STMicroelectronics FTM5 touchscreen driver
-
- .../bindings/input/touchscreen/st,stmfts.yaml |   8 +-
- drivers/input/touchscreen/Kconfig             |  10 +
- drivers/input/touchscreen/Makefile            |   1 +
- drivers/input/touchscreen/fts5_touch.c        | 478 ++++++++++++++++++
- 4 files changed, 496 insertions(+), 1 deletion(-)
- create mode 100644 drivers/input/touchscreen/fts5_touch.c
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/st,stmfts.yaml b/Documentation/devicetree/bindings/input/touchscreen/st,stmfts.yaml
+index 64c4f24..c0fd879 100644
+--- a/Documentation/devicetree/bindings/input/touchscreen/st,stmfts.yaml
++++ b/Documentation/devicetree/bindings/input/touchscreen/st,stmfts.yaml
+@@ -19,7 +19,13 @@ allOf:
+ 
+ properties:
+   compatible:
+-    const: st,stmfts
++    enum:
++      - st,stmfts
++      - st,fts
++    description: |
++      Panels running the FTM4 firmware use "st,stmfts", panels running the
++      FTM5 firmware use "st,fts".  Both are FingerTip controllers with the
++      same wiring.
+ 
+   reg:
+     maxItems: 1
 
