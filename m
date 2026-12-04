@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648150;
-	b=dkjOK9jA0A/lzQPNP1Gvvjm0ezL41Tf4wy0+Lh2d88lGwbOx9MWMc00mMIUfyVOtKCsS
-	 Zz5qvEQIr+vH7fYrlCqgWHBKMtaDaa+u2jZ/Y/qApfplyFt2c3mnsWy+Kt5aWrxKAYUot
-	 h84+iOtMeyWB/DjxDz5ZMSkPE/ylzscOEhVFHWdLVVTZSOeY7YP+6WxSrVlnBZ9AowLbs
-	 Mw80ubkgMy+scWD0TY+mk0j4BUHr4vhEiNwxa9BTZUQtjN9iF4kUdlEfYXnwud2jOIMkw
-	 6kn7l3RGyyVDHmm9h4bvTx44Rl/uUf9dTXoym8OfUWVGJzej4zDq6iaLYit1j4scbAA==
+	t=1796648169;
+	b=PHGIJ0zY9o7KEPeTl2clJs3/kowXKLv5yO/RXeH7aTDWN7cdJesKKrkHjGKzOPWYcGNe
+	 i9sAELwm/O6lyLLnDtLpYKHfce0w/hnzsH/2vM1APIhO7OUJiYUnoEIf0seq3lNCTFI9X
+	 3kZne1dS2LAr0gZk194PCoSetSTjtExbMHUkGOS2lnuFnoLC5ik2osnrtzCWPIyQCNIi4
+	 mIrQGO0EI4ie8ws6gN5waa+9sjhzaOXYJE3QKXQJxnduwa2dam1a6NS5H1wzG8u3AQrXh
+	 rA+dPgodP7AB+3042FNvdMKk8SbDExbVjtsftnr6bSyjlHXMj9Q/CcMTVNbuFVzV8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648169;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
-	b=UQvV5lsOUS4vdShxm3JzLJ85Wsvd6JcPe6lTE7yf/goG0tzRZYTOMRl90d7aGQGYjk9W
-	 ZwRiIXR5+2JY4SEvSr1aYp8E2Ok+9AQHOYuXt8+fgu2wiAa5oKulMUR6UmswcuodjD0Ms
-	 yVG8keffhCDK/zhlg/PyJ4kIAu2nL3Vj2vQlGdVc+Z4JAvm0qiEgeqYwFutb82I7DL9ao
-	 eWcsIJD77RMAxh/VZoWqN5SSqRRPZlBtf/XMrfLYIVpGsxwFwxG6VwoZ32ZOvIJVIHAOt
-	 uXn0U6mF0gOHyWY79MXdSC95WImKSRitwQBCP8JxNyrzIpK4dRMaxOdDfdaqrz6DBJw==
+	bh=T0I+NndsflyD3lW5fbMnYnq8oT2Ljit7sjbG8ixhDqw=;
+	b=sm0/Yuxp9JBobw67HTehqn7KgXwORmGXuhheRS/4fhoPoTD7YLdFvI4kb0rpBBWwsnBa
+	 fWCiix4O/2C4IWLHd/i5ZvXYVKPLAzC7OevMIxFQbc7+IyuvZGIBLfNM4SzdL7TSI0QyD
+	 qTKnwWZEWsHzm7iMslfjGXND6L1d1GsNI6bVHQLWliNBCpeFNqPPDcFgvjUYHZ1Znw6Ta
+	 sQ+aXK+EdTLQuAVfERXgfb9LLeZJdvN3whTyni2m795F/RB5HdhzqTXeQetJ8eNvcncQ4
+	 QlFSl4F/gegGgpnDFG9t6nII4F+1NG3g1GbOln19quhfTOD+KfJuxHzrS9RDT+G46dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBwHGw0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F45606A332;
-	Mon,  7 Dec 2026 12:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132AC606A31D;
+	Mon,  7 Dec 2026 12:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLy2FeK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FFC61F0093B;
-	Mon,  7 Dec 2026 12:55:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBwHGw0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61201F00936;
+	Mon,  7 Dec 2026 12:56:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648150;
-	bh=BpAdgxpeThdMPvk2/bX7j06+fO/PjTT7O0iKq9WhBP0=;
+	s=k20260515; t=1796648168;
+	bh=T0I+NndsflyD3lW5fbMnYnq8oT2Ljit7sjbG8ixhDqw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=CLy2FeK4/AYhYOeWu7SckOhNTAYvcoAT4Eb6ATc8B9PU2cCDHSHPOZQCQ0DjqnmFs
-	 NUsCuM+ocQRegQoHjNmqSB4MaMIS0kIjxyII2R26dJDbeHIjCThNrfQ7OtV38W31ut
-	 8mfcmCFaOdu03anveMD+5tBs87pDHfU+83fD+DfdiCaSfxYHAHFucMExPRukc2cC5g
-	 pcX9YIiaGgh8L9zu2BDsqKS8wtJvJvPP4lUTSQeclpoqoqXUhlQkhS6HaoQFjF30JN
-	 yOJKo8tombkVYFm0BJk6WdS08oCNSmAJ4znemRcbzC/VbvGigs4e1tRRTNjbEdf3Cp
-	 LQFDbiru03EKg==
+	b=WQBwHGw0vRbAs49J3pWB5GaI+4kCa+CmyYsIA0dGTkWaKLDnYxEdZ1sCbxEmCphvM
+	 NRtJ4XvLHgLIsvBO94W+3pJ9MF2Sk57kdBXXTDuaGIQNjkcbKmAXg6Vw8B2s1Z24ob
+	 hIzymiJd3+6up63zAV7B+49Uz9dRdR6uXW7FlJFlZb9Ax2GMckAjQP4BRN/K8YoQRW
+	 FyT+KbeM5uHpRwsChhKAnV3MM2wcGkyohwQWxQgu7SJ7Qebp2iDxLNoZVoIE+KGG0N
+	 WZMGh9D5QQ+al1CMehbdvqxfvU9Ke4kCqdfldSObHwiDCS0skHekmuUzTu2Jd6RY+M
+	 /7xknEkCb1r/w==
 From: Mark Brown <broonie@kernel.org>
-To: shengjiu.wang@gmail.com, HyeongJun An <sammiee5311@gmail.com>
-Cc: Xiubo.Lee@gmail.com, festevam@gmail.com, nicoleotsuka@gmail.com, 
- lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261201143357.2034973-1-sammiee5311@gmail.com>
-References: <20261201143357.2034973-1-sammiee5311@gmail.com>
-Subject: Re: [PATCH] ASoC: fsl_easrc: Set firmware_loaded only after a
- successful resume
-Message-Id: <179640766196.164407.4605590004601320199.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:07:41 +0000
+To: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, John Crispin <john@phrozen.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, 
+ lei.dong@airoha.com, Linqi.zhang@airoha.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
+ Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+In-Reply-To: <20261204185823.3797250-1-john@phrozen.org>
+References: <20261204185823.3797250-1-john@phrozen.org>
+Subject: Re: [PATCH v2 0/2] spi: airoha: add AN7589 support
+Message-Id: <179641153876.1226717.5137700284214277053.b4-ty@b4>
+Date: Fri, 04 Dec 2026 19:12:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,26 +66,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
- h=from:subject:message-id; bh=OaUD2mg9yskVzVKh0eNSAkYgeSGA0O4Bl0HhLRMPK5E=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1lz6yLvXR3BGC8vLc6l7LLTlUpZrXBbKYtq08rH8t
- 2XBHLOfdZSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAihzoZ/sqs4Vyjs60mRe7T
- X94ZeptX/khvX6qntvW/4Yfjq7TU1q9n+O/0KT6wIPzEc6s5Hfv3HQlYo2Ns8XHSjusv5ly03W7
- jz8AEAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1602; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=5aSb2Rg0jjec7Vn/HN/TaAEiMs1cRWVCDtHxrhcqN1g=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1jxpPvRr57/e89PL7tyqeGj1JfvhjN8/Of//ezct5
+ uscrwzOho5SFgYxLgZZMUWWuCzul/Ulr9fwHVzYBjOHlQlkCAMXpwBMJNuXkeHCRY1bHhe/bvc/
+ UVG21lH8dNy7kD3PWRLOFhuw7pzYybaUkeGv8KKO9dMq3nNeEX/0+Efs0iLHhYt/VP6Yl/q5cPd
+ JiwUMAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, 01 Dec 2026 23:33:57 +0900, HyeongJun An wrote:
-> ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
+On Fri, 04 Dec 2026 19:58:21 +0100, John Crispin wrote:
+> spi: airoha: add AN7589 support
+> 
+> The Airoha AN7589 carries the SPI-NAND controller of the EN7581. The
+> one difference is the DMA address: the AN7589 takes 36 bits, with the
+> upper 4 bits in a second register.
+> 
+> Patch 1 adds the compatible, with airoha,en7581-snand as the fallback.
+> Patch 2 adds match data with the width of the DMA address, sets a 36
+> bit DMA mask on the AN7589 and writes the upper address bits there.
+> 
+> [...]
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: fsl_easrc: Set firmware_loaded only after a successful resume
-      https://git.kernel.org/broonie/sound/c/4a1aba941003
+[1/2] spi: dt-bindings: airoha: add AN7589
+      https://git.kernel.org/broonie/spi/c/274c076f1b41
+[2/2] spi: airoha: add support for AN7589
+      https://git.kernel.org/broonie/spi/c/87992caa3f3b
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
