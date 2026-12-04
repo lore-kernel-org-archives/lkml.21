@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406469;
-	b=sx/Jm4XvyW05+9akxhllsuu/9k/jDchgCtH5o7Oc3y9DBlz76hbgpFqRpNRN4WJkNRew
-	 +HzUEp+UgXIcoe4cSg0x0SbJHqkClEG+0DO8Sf7skZybULG4ZFC9tCIxkXm6TNJQMJL4x
-	 YYJ+gHcUHWl4YWC5WhZWIPo//RoP/smunkB0iZaOGRpGZTf2UgeoAjKHgspEhbPWKKmjm
-	 OYW29NQ0SWVYU4Vatvj/Y7T+PPPmNZNgklO3fjsAMPk7PYrzedVdrJFVS82r5jf6FB2i5
-	 pGw1FcJrB9zMj1Hud5wzOd8TNuM3cDxSA54k5A0295xzrAbcZNbdttU22szHCSV2HKA==
+	t=1796406518;
+	b=rsL+VY9RvQ2qmbGpTLy3Rna1u9YAEPuKAOZD3VTkS+VsPLbwSt1GObFcmhlLHW6ux4m2
+	 A//kE6EHfLqqOSNpib9f7nhaQkV4AJ3WiNVflhrPe8cwLk051pP9wi2DMx7bx3JrkOPRV
+	 M1EVNH2R0zPeeoRGZ/EIeQUr5qmKm05SwDAGftXBT41vg+Vtfx7BOMXIIYrAuBqGRz9FS
+	 63MO3T8jjgguX/nzdq7T6pAbkHAGUCEFRb9FnNl+Qy5dxQZTHBU0zxuP4NrF2hBV4iwuD
+	 pKUvqWbj4rlH1nVKyZ2PItzprXClEBDp4PlEcvtwN2Z8876lLubNnKQIzZOk03liPVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406469;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3o1QbxD3nRbt6hI3s0FxLkaO4e4BAL0FRGd6aJHwPEA=;
-	b=gm5SUfvpLefqaHCzZ8B5FRX7bMG4Liz2cdoj/jX3vWki5AXR0em4Nc9/cg2IUwVdK5U+
-	 8QKRAKIQZGoGypq9FAsEnn8nSL/n20WqEWXxRGo/UtFLGQ5OWC1plL73rGppJ9VzS50rG
-	 RSLiOlb1ahPBB40KUvglZ4NScjcQPy4CxV43bQq6+kTD9feat7J3R+KzI64vNbu1naXRJ
-	 lh2W0V/37I38bArOVirr+/2y0KeK5C6dtgDVSZt7o3qIKlN9/0oMJ25CkREkfbF1GSQof
-	 jsG6XudgCA0k++oJ5Umzv0Plb63DLBRSF5vkL+YETgEaXcrUHlbt9nzYV0wHZZb+Kgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406518;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=YtHGuCMVfclWC1yfFvW0WBM/LL4ac2SDDB1BI/rabus=;
+	b=rcv8rI8Niod4PPd7Mb8w3I3SwGpDTOJHdZ6RS9YwLYt05YBz+DwQEOv1UBkfV3zx2I/n
+	 ca4DWKInv4v6t6L2EoXCvbAL1reEo/t+Vi0RK142H6GDrtTHpluXhDitVxpIgr+lY+/N0
+	 XrWbzwKLbgPhJ44cBJE0M9a9vyDdjn1JadDhBK2fwU8U2gDQHGWwZWpKrFSaU09d7Bt+0
+	 Ty1VAGg7Q5jkx8NjWQbXm4yns5zroj9CuhaLD+df8m4QtN45DUqmb4ygulUP3yuQnGTmY
+	 IrvVmZp1L9BENkUQ0Zu/JarNFvY1PUuzgaSbi6+gO30ThGSC0AXxWdl65ERddRFb2Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxtx.org;
-	spf=pass smtp.mailfrom=linuxtx.org;
-	dkim=pass header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=wBeg9IN3;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ak0iYR98;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2EF606A332;
-	Fri,  4 Dec 2026 17:47:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2EF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxtx.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxtx.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B7A606A322;
+	Fri,  4 Dec 2026 17:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17B7A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linuxtx.org header.i=@linuxtx.org header.a=rsa-sha256 header.s=protonmail header.b=wBeg9IN3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxtx.org;
-	s=protonmail; t=1796406462; x=1796665662;
-	bh=3o1QbxD3nRbt6hI3s0FxLkaO4e4BAL0FRGd6aJHwPEA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=wBeg9IN3QACe/d+uY8Pal95qWgrDTdg6RGLWgM6IQZjLGCAzMwgZKfnek4O2QSh2Q
-	 YyPRi8sDiWkwrzAszjq9LJbsBUK8xkmfupHIzOK+59MlMiWLP98bzSihE+CNQnrzyG
-	 jtxdc/kFcxn+i78Kmo2mkBhuz7Lj4FPGAFWMUJklVdTlU/pr/k3NrGS5cTlTvcUBQT
-	 yVJ3fSh99zxnbrGItbp8kjVkeucjM/Gh6fLEYClC9zZyPUzt3nSZ4ED/2B+TLvudHw
-	 ZAFtvFbPAyWqqnPVmtAtUCUNRjjjQhBEQMeiOo6i8iuCdnEg6R+immz1qlTDv/JpWZ
-	 7H2fl9ZcpV52Q==
-Date: Fri, 04 Dec 2026 17:47:37 +0000
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-From: Justin Forbes <jmforbes@linuxtx.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
-Message-ID: <axL8s8nVzChIDCGc@fedora64.linuxtx.org>
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: <20261204100635.034361255@linuxfoundation.org>
-Feedback-ID: 225434474:user:proton
-X-Pm-Message-ID: f5f7387fc5fee572ac00e39d3f438e73ddd67cb3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ak0iYR98
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796406518; x=1827942518;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=YtHGuCMVfclWC1yfFvW0WBM/LL4ac2SDDB1BI/rabus=;
+  b=Ak0iYR98SvYkCpRmJyvEY5+pwShXWjynb7cTRklbYwuTcawNxfA0fhCX
+   7aApPQqsoV+2YhuI+cwG+Oxmo1FfT74vbr17I8C2V0g0ldApwzYB8PQeX
+   weoE+Dclc9LTN+4oZ3pjHCeFoRqKngH1CObRtR7eJtHK1ajBTdT8nzHBQ
+   W0yTpXm9fRHOs0Rziinpxs/CTubZyn4rGK794cVnHplWu+I3ey5tbFR/4
+   HqaxDieBDTMID9Ta37LFmT+ihr1SGeqwNSFJY9tNtqCL4TasTnDeCObPt
+   ngdvYbSB8o68zySnuBLMzWETPA0Z0Ws+Tr0GiHFFg1MQo8KwLD5oaaiFc
+   g==;
+X-CSE-ConnectionGUID: 1lSoK6JeR6C0SblvoeKA2g==
+X-CSE-MsgGUID: 0oLopfv9QqeC7DdwBnwXfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5314756"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5314756"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:48:38 -0800
+X-CSE-ConnectionGUID: tSIV7bb+T221jccwArClMw==
+X-CSE-MsgGUID: OdaMGCfdRGmYxt5XdDWtZQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14295857"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:48:34 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 4 Dec 2026 19:48:31 +0200 (EET)
+To: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+cc: Maximilian Luz <luzmaximilian@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+    Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH] platform/surface: aggregator_registry: Fix Surface Laptop
+ 8th Edition compatible
+In-Reply-To: <dcdc15d1-4e67-4e39-ba9c-9b20a547e795@oss.qualcomm.com>
+Message-ID: <54ac68b9-d435-4fcb-d059-430a9a36c289@linux.intel.com>
+References: <20261027-surface-laptop-8-sam-compatible-v1-1-022cc782b0f4@oss.qualcomm.com> <dcdc15d1-4e67-4e39-ba9c-9b20a547e795@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +81,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, Dec 04, 2026 at 06:57:44PM +0900, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.8 release.
-> There are 742 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->=20
-> Responses should be made by Sun, 06 Dec 2026 10:05:01 +0000.
-> Anything received after that time might be too late.
->=20
-> The whole patch series can be found in one patch at:
-> =09https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.8=
--rc1.gz
-> or in the git tree and branch at:
-> =09git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.g=
-it linux-7.3.y
-> and the diffstat can be found below.
->=20
-> thanks,
->=20
-> greg k-h
+On Mon, 30 Nov 2026, Gopikrishna Garmidi wrote:
 
-Tested rc1 against the Fedora build system (aarch64, ppc64le, s390x,
-x86_64), and boot tested x86_64. No regressions noted.
+> 
+> Hi Maximilian, Hans, Ilpo,
+> 
+> A gentle ping on this patch. It only fixes the compatible string, so the SAM
+> client devices (keyboard, fan, platform profile) are registered on the Surface
+> Laptop 8th Edition (13.8"). The board does not work without it, as the DT
+> compatible was renamed to microsoft,surface-laptop-8-13p8 during review.
+> 
+> Please let me know if anything is needed from my side.
 
-Tested-by: Justin M. Forbes <jforbes@fedoraproject.org>
+I've not forgotten this, just haven't acted yet as nobody has acked this.
+
+So this is now the right form?
+
+I'm sorry about the mess with the initial version. I think I only 
+quickly looked that the 4 patches that looked so trivial I didn't expect 
+any problem with them and missed the replies (and Konrad's warning mail 
+too went unnoticed). It might be useful to mark a patch RFC if you know 
+when sending it might not be fine as is (but admittedly, I should have 
+paid more attention to thread so this is not meant to assign blame on 
+you).
+
+-- 
+ i.
 
