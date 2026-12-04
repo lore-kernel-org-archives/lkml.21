@@ -1,80 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796407071;
-	b=WJPgxMTj3Ab8cEKIxMoipXqFF/qjh9xwcUceLAYW3CdssMZt4o8BjiR2/eP4kOJ9uNMH
-	 TPJaKpvn4TsqF6EI4oW44Aeo2BNOIGQb5xeE/2K9PwCHqyWhQuJaF0ZlLDKoMKdwx76bc
-	 Bf1xShdpATJ1IELpNEM1FL8iJmEQxyncu5DU+VoFdAvlbrOlZrqqwDmN2Wi9rUBQl60aN
-	 kJZPgR4dNYIvM+fmte2WTwninQsdEJQXGkUQ35eITStwwcDL/9TlwrhBDonjOZyn2xuJL
-	 3NUYLN2y0SY5uIp5iJEHoOVkmr2PnGFo5fp1HqFHtvaAoDzVrl08ay4p2ccx1Gr3C/Q==
+	b=i4Jj2Hm3sGjAkZy1Z2Ib+d5xbavyXascnB3PFLN1qVqlQ9/ftsu8COFnJIEMzrrv2pZ4
+	 3knMCS4WJHowlELqYsgturaYxwJCbpveVR0hBIE1BwaMdgjj/dTDtg5RnKFWdphVxwITA
+	 Jn6KzyAsOWRFpSp8NChGnlZi4/Zo6CAhbyFBloviIHh5o0cPopVe85Dx+F3krSTXGNvX5
+	 DRyxgXeAOnq1FBgyISl+x3yvMtg9JIOqkf6lEtnodc2ldR/r7wIadsS8NHdxqix8l7pB2
+	 OdofRSUYGiBPzmGGyAm0vrTH3teogmWXouQIlHcx6n0CFpvQbvQXkd3OggZz1FKm6iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796407071;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=kodkBmQ+i5oNFBDPqxdPH5UHLkN4U+BMg2YHYudhaIY=;
-	b=r+zSF0AKv8fhbMbebi9bIFogUthOShI9WbXABF4H4jAljWm4uikRgAOI325KThpVqYIA
-	 4IbgBNCOnyDy7FE9gGzUkDR8xSWt+s6Y/b5+iwLXU4y/lgcNzXC1q7GL40R64HBFRy+dH
-	 Li0VfGtUM71kmv6qY7GzWTWuhNnwT+Mgp2yZzYEIZDZWNdQ2+rids8uMZVQ3/9xyiVMDb
-	 7JgH33MbRDWMYIcdZxSt+k2VRnYTijMpfGnZOt6FNTQiZdHVNYUmc0UIw6A6iCA3O9jwS
-	 V6e9R9KtGUgYm/76W7a2ru91fjdLs0iGyK4eDO6qx10fIzgmLOosfff2v/6VL+D9lDg==
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=tHf8lZeUQYAx4LApC/yaszJw8HjkEdIL+qXPos5LS3o=;
+	b=aakqRexaA+PwudQTXNX0daGc/V9JenxC/CvCZv6KgtwLrc8YSAx5YxGWoKOO+WK+9sDA
+	 bXfZSfTkmcJmK1dL5pRO/QbMibS+kqf4DDYPrwmUbVH4qWRcwe4FyRHxzIgK/JOmCVwAB
+	 gBQJhPpmHlj3hEp0Kbvddu9nGxQx8I3fveeKYjBqOi90YApFrgo04s+zVsBLLhRWBdhEM
+	 g2HKjgjVa/324aORYRn4NLac0QSrEYVuUc4HirGeiHALk+OjoPod0wPgJAm9FbothvM5v
+	 /Bseef6+qJ1XFLB9vya51cpd+caIN98G3Lfg2W8nHr1KESrn8LrfuES+S22pH6DDkPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G2KpYBDX;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HCqK4AGR;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC12606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AC12606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34848606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:57:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34848606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G2KpYBDX
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HCqK4AGR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407070;
+	s=mimecast20190719; t=1796407071;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kodkBmQ+i5oNFBDPqxdPH5UHLkN4U+BMg2YHYudhaIY=;
-	b=G2KpYBDXMzrzsPScipwjnYHzg/A0XPlGaBCBawxRM+GhbWlYjL+Jjd0hEPq3tqd2v9e+VT
-	lWc3vCul3Bg2DPkUaPva/zdFMzWhAkCu6PUbGLGAFCmXVQpJ6swrkpNqQPVCRPmZWQWhas
-	srkx7gsMBeYo2X0XIzAoHk6yMDCFp54=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=tHf8lZeUQYAx4LApC/yaszJw8HjkEdIL+qXPos5LS3o=;
+	b=HCqK4AGRx332sVhvt1rXS0OxJ8xmD9rFhK/kexJ+o7pREywyZ5cQVksl8RlvV+dHB6+dNd
+	E75uB24vcyP0vvcWrwEkZQ+Bff0g3my8FCaiLCIJqsndBg22di8TknNydIw+LEyjv2LZkI
+	dUilTybztMa9kMTyZX8cDMTurMvSX+Q=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-711-Rl-mxGYnP_y5ZweKHJK-xA-1; Fri,
- 4 Dec 2026 17:57:47 +0000
-X-MC-Unique: Rl-mxGYnP_y5ZweKHJK-xA-1
-X-Mimecast-MFC-AGG-ID: Rl-mxGYnP_y5ZweKHJK-xA_1796407066
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-615-ESxtHZOePmGKUrzGwZWeBA-1; Fri,
+ 4 Dec 2026 17:57:44 +0000
+X-MC-Unique: ESxtHZOePmGKUrzGwZWeBA-1
+X-Mimecast-MFC-AGG-ID: ESxtHZOePmGKUrzGwZWeBA_1796407063
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E9C9018C0D98;
-	Fri,  4 Dec 2026 17:57:45 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7E70618019EC;
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1D06018F5F0B;
 	Fri,  4 Dec 2026 17:57:43 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5FE6618019CD;
+	Fri,  4 Dec 2026 17:57:41 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: maz@kernel.org,
 	oupton@kernel.org,
-	kvmarm@lists.linux.dev,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	stable@vger.kernel.org,
-	Damiano Melotti <melotti@google.com>
-Subject: [PATCH 1/4] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
-Date: Fri,  4 Dec 2026 18:57:37 +0100
-Message-ID: <20261204175740.2153746-2-pbonzini@redhat.com>
-In-Reply-To: <20261204175740.2153746-1-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
+	kvmarm@lists.linux.dev
+Subject: [PATCH 0/4] Fixes for various kvm-arm vulnerabilities
+Date: Fri,  4 Dec 2026 18:57:36 +0100
+Message-ID: <20261204175740.2153746-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,67 +79,39 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-From: Raghavendra Rao Ananta <rananta@google.com>
+- Bound PINTID during ITE table restore, avoiding the possibility that the
+  guest plants an out-of-range LPI INTID in its own in-memory ITS tables
+  prior to restore.
 
-During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite()
-validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI`
-(8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).
+- Do not blindly trust the vINTID field coming from KVM, and reject
+  anything that is out of the boundaries that the hardware ITS is
+  configured to support.
 
-Since the ITE PINTID field is 32-bit (bits 47:16), a guest can plant an
-out-of-range LPI INTID in its own in-memory ITS tables prior to restore.
-When direct MSI forwarding attaches (via kvm_vgic_v4_set_forwarding()), this
-unchecked intid causes two severe consequences:
+- Add signal_pending checks to the scan_its_table() loop; device table
+  entries with num_eventid_bits = 16 (or 65536 EventIDs per device) are
+  valid but takes a long time to restore.
 
-1. Out-of-Bounds Memory Write:
-   In its_vlpi_map(), lpi_write_config() calculates the configuration byte
-   target address as `page_address(map->vm->vprop_page) + hwirq - 8192`.
-   Since vprop_page is a 64KB page-granular host allocation and hwirq is
-   unbounded, this causes a 1-byte read-modify-write up to 4GB past the
-   allocation into neighboring memory, with both the offset and written value
-   controlled by the guest.
+- Remove quadratic complexity from the algorithm used to prune IRQs sitting
+  in the AP list has a quadratic complexity, and simplify the locking while
+  at that.
 
-2. Hardware Command Queue Wedge (Host MSI/IRQ DoS):
-   Immediately following the write, its_vlpi_map() issues a physical VMAPTI
-   command with `virt_id = map->vintid`. Because virt_id exceeds the hardware's
-   architected ID limits, the physical GICv4.1 ITS command queue halts on the
-   malformed descriptor. The hardware read pointer becomes stuck, causing all
-   subsequent ITS commands to time out and permanently breaking host-wide MSI
-   handling until reboot:
+Thanks,
 
-     ITS cmd its_build_discard_cmd failed
-     ITS queue timeout (24768 24481)
-     ITS cmd its_build_mapd_cmd failed
-     ITS queue timeout (24800 24481)
-     ITS cmd its_build_vmapp_cmd failed
+Paolo
 
-Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
-in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
+Marc Zyngier (2):
+  irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
+  KVM: arm64: vgic: Linearise AP list pruning process
 
-Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
-Signed-off-by: Damiano Melotti <melotti@google.com>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
----
- arch/arm64/kvm/vgic/vgic-its.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Raghavendra Rao Ananta (2):
+  KVM: arm64: vgic-its: Bound PINTID during ITE table restore
+  KVM: arm64: vgic-its: Add signal checks in scan_its_table()
 
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index 7e9b265b1f52..82f7d052efcb 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -2248,7 +2248,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
- 	if (!lpi_id)
- 		return 1; /* invalid entry, no choice but to scan next entry */
- 
--	if (lpi_id < VGIC_MIN_LPI)
-+	if (lpi_id < VGIC_MIN_LPI ||
-+	    lpi_id >= max_lpis_propbaser(kvm->arch.vgic.propbaser))
- 		return -EINVAL;
- 
- 	offset = val >> KVM_ITS_ITE_NEXT_SHIFT;
+ arch/arm64/kvm/vgic/vgic-its.c   |   6 +-
+ arch/arm64/kvm/vgic/vgic.c       | 175 +++++++++++++++----------------
+ drivers/irqchip/irq-gic-v3-its.c |   3 +-
+ 3 files changed, 94 insertions(+), 90 deletions(-)
+
 -- 
 2.56.1
-
 
