@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368714;
-	b=d7tq6/AxruxJ1S/uMIWipzewZ7CbbY0Hw3TP23HBjuaWVBWerqopSxe6CHtT2AC92lbk
-	 QV6vd5dkh2TFzvRG/kWwpoHOdlw4xbMPifVaVjCW82CyWJ5SPSoXif7YjQtQ8wq1N/x41
-	 yXPZyhZdIVAFR8xPcGDNUd1Qb1ZcfLid3/NALsNA61ZpfMjKUxh8XlKgUmOzGdAyf8We9
-	 +gAkACvtLyIbVl95PaKkLIxhZRVSY40AC76BZLT1yky1LKBZ81DkndcILgLbBlS/fOvoe
-	 mWNXr28Ghz6xCa6Uztlmogfg/zikPJ39n5I3WSIEyW6NvxUgcEylGGfFd/3EkUfCtHA==
+	t=1796368721;
+	b=0PYiAU/mmcMp8E8Pu6X9h75s7lIdeJoLHdoQPzrdpKkXUJJA6AS+5z3pc+P0GB+2AhsC
+	 U4qdL+RQzGieJUCs/pXkdNQCK73L1XpbzbF+09kMGGRQ7DtUia3FaoSYPd1h5T1LHiTeT
+	 Phe5FPD4iyvcWe1LTxvPDuNe72gGy8BnUFMIQEu4GTN1wUVmp9Y3LLJdQLeMpckZ1o6Pr
+	 6UMeEhbh+es8lX/BcuEiWIIg/hZ2ml1ps/KhjaIcaCe70JxLu0/2OZF5umGjJzW1oLEhE
+	 booe9m0X2Fr8VYY3jkz+yCtAcQk4//b6nm4VduNjcobIAYFvzYu3KJCbnKM+V9wEkaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368721;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NG/lCyPS2SdyPa7jUI15lXmRSNg2iYggRdG6fliqSHI=;
-	b=sTQsJseLbjknICJghPK4JQgBpXyzKMerP6H1NDaXxQk7T6DkRZpx9VMJ47tKeHmmbR4T
-	 nn2mkBPy4zlLSGzJCKUHDq3dhFY3FI7VEr7bRqv+SuXdlRTlpTWBFhDrDOy1JlgiPaLSH
-	 vsVoszn4OhWX/wFiVHd4Mf/8q/imbyW+PecIwevWve0kP6OmStmB+fySJPBwogpRREDtw
-	 Bd2jyzwBeEgJgGZ1P9CUKwl0m5Xdy0f/EEkQYgfNsbMAmNFrGSWjzl/kGKPeYUyASZq8c
-	 nUWn10+OAK/UKLnzPTC/j+Sgivr9yZtGx48YGJi5hFuZXE+4aEHxbzkTZ47oseqD0eQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dqbJ0CR1vs11rb9GYYLr0AryAalAflrmNVEOlL+CAqA=;
+	b=I47m4C9d+5uTJkUkf9N9tX+rubA2fMcsMqKMxaOp60ZHyVJhNSQlRuOmgyvwGJofvqSB
+	 vsfW0XL+YeC90sfSh4T63UEC3Xj2JdrAMZj1DBG/5BzL/16SoZrwtw5kp45+z1AFAv0Rd
+	 GdY/F/citE3MWFVh25beZmgkxCOQGk0eUItODsV9mtrwIgLyRvDCsFklxL+94+4MBvQTz
+	 5i+8rM7pq9GQIfTt2EccQsfSxj0+tvyWvn3iD8T0OINS1DcpLhn/5hYySruDhDce/IWL5
+	 RkFDED9QaPoD1nVl12iQW7+4gDCiig52bWgwTN903IXT2UPIct6bybevFCM26z8OlQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="t/HCF6qJ";
-	arc=none smtp.remote-ip=91.218.175.114
-Received: from mta0.migadu.com (out-114.mta0.migadu.com [91.218.175.114])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AoA0OJfS;
+	arc=none smtp.remote-ip=91.218.175.118
+Received: from mta0.migadu.com (out-118.mta0.migadu.com [91.218.175.118])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3147C606A33E
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3147C606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54733606A33F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54733606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t/HCF6qJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AoA0OJfS
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ULPS2nREZt+obO051zjaGVuMaYjI0qBUFnEcFenBQdY=;
+DKIM-Signature: a=rsa-sha256; bh=mzdhJ9qum5/bwSN/dmDvc16AmyMWBohL93qA28+pXuE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796368711; v=1; x=1796973511;
- b=t/HCF6qJ7Q2kJ9we2x9ubKWXtx8s4LzpPbsWNuQ5fVfCXDYfu7WnTE+k4Yo0ioNYdEyi9J/9
- qN7wlI3BdhJvTh/24y0pEwCByPk4CXJnatZoyqZ2nLVMDbakErYcMJQ6TRQY238laoK+ekpY1Z7
- jsA1fFqqNF7Hp9eBCB1n/J5s=
+ t=1796368714; v=1; x=1796973514;
+ b=AoA0OJfSelqUgfWYAOFDNgDXcDB7f1R75gp390NfdgOruYRwgz112pZi/h8XqvwNdKsC2Fb5
+ R/7Q/4fuYPUFmfOjLoTScsbP1TWzluwI8OlW/G19eU+X/veDfliiZ/E5jWpPcD6g5mp6Y89SwzF
+ 8TcEl3RxHOWdfC3Gj3hPRanM=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4ef55a4993031340;
-	Fri, 04 Dec 2026 07:18:31 +0000
-X-Mizu-Trace-ID: 4ef55a4993031340
+Received: by smtp.migadu.com with ESMTPS id cdb65f14498677c1;
+	Fri, 04 Dec 2026 07:18:34 +0000
+X-Mizu-Trace-ID: cdb65f14498677c1
 X-Migadu-Flow: FLOW_OUT
 From: "Hui Zhu" <hui.zhu@linux.dev>
 To: Johannes Weiner <hannes@cmpxchg.org>,
@@ -59,11 +60,14 @@ To: Johannes Weiner <hannes@cmpxchg.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [PATCH v2 0/2] mm: memcg: fix memory.high allocator throttling
-Date: Fri,  4 Dec 2026 15:18:18 +0800
-Message-ID: <cover.1796367145.git.zhuhui@kylinos.cn>
+Cc: Hui Zhu <zhuhui@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] mm: memcg: fix zero throttle delay on 32-bit kernels
+Date: Fri,  4 Dec 2026 15:18:19 +0800
+Message-ID: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796367145.git.zhuhui@kylinos.cn>
+References: <cover.1796367145.git.zhuhui@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,55 +81,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Hui Zhu <zhuhui@kylinos.cn>
 
-calculate_high_delay() turns how far a cgroup is over memory.high or
-memory.swap.high into a sleep penalty. Two independent defects corrupt
-that penalty, and since the caller treats "penalty_jiffies <= HZ / 100"
-as "nothing to do", a small result silently skips both the throttle and
-the MAX_RECLAIM_RETRIES reclaim loop.
+calculate_high_delay() stores max_overage * max_overage * HZ, computed as
+u64, into an unsigned long before shifting it right by 34 bits in total.
+On 32-bit kernels the store truncates the value to its low 32 bits, so the
+shift always yields zero: memory.high and memory.swap.high throttling is
+completely inert there. And since the caller reads "penalty_jiffies <=
+HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
+skipped as well.
 
-1/2: the u64 product is stored into an unsigned long before being shifted
-right 34 bits, so on 32-bit kernels it truncates to zero and throttling is
-completely inert there. Broken since v5.6.
+Keep the intermediate in u64 so the shifts see the full width. Also make
+the function return u64, and the caller's penalty_jiffies u64, so the
+value is narrowed only after the caller has clamped it to
+MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
+unsigned long is already 64 bits wide.
 
-2/2: the u64 product itself wraps once a cgroup is about 130x over its
-limit (at HZ=1000), leaving an arbitrary result that can be exactly zero.
-memory.high has no lower bound, so a one-page limit with a few MB of usage
-gets there. Affects 64-bit kernels too. Broken since v5.4.
+Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+---
+ mm/memcontrol.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-v2 reworks both per Johannes Weiner's review [3] of Zhang Jiao's earlier
-patch [1]: the v1 overage cap is replaced by check_mul_overflow(), and
-calculate_high_delay() and the caller's penalty_jiffies are now u64, so
-the value is narrowed only after the caller's clamp. That also drops v1's
-in-function min(), which was undoing commit ff144e69f733 ("mm/memcg: move
-penalty delay clamping out of calculate_high_delay()"). The series is now
-9 insertions and 5 deletions instead of 19 and 2.
-
-The two problems stay separate patches: different regressions with
-different Fixes tags and stable lifetimes (e26733e0d0ec, v5.6, for the
-32-bit truncation; 0e4b01df8659, v5.4, for the overflow). Both are Cc'd to
-stable.
-
-This series consolidates the earlier duplicate work: Song Hu reported the
-overflow, proposed check_mul_overflow() [2] and co-developed the fix, and
-Zhang Jiao posted the first fix [1]. I offered Zhang Jiao a combined series
-with the overflow fix under his name and followed up a week later, but had
-no reply, so I am carrying it forward under my own name with credit to
-both.
-
-Verified: built for arm64 and for arm (multi_v7_defconfig plus MEMCG) with
-W=1, no warnings; checkpatch --strict is clean. The arithmetic matches
-exact 128-bit results across the whole tuning table and a 28M-case sweep:
-the reworked version is correct on every case, while the current code is
-wrong on 1439 of them at 64-bit and on all of them at 32-bit. Neither
-patch was run on real 32-bit hardware.
-
-Hui Zhu (2):
-  mm: memcg: fix zero throttle delay on 32-bit kernels
-  mm: memcg: fix memory.high throttle lost to u64 overflow
-
- mm/memcontrol.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 84f4a8fd4d16..2625107a1096 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2573,10 +2573,10 @@ static u64 swap_find_max_overage(struct mem_cgroup *memcg)
+  * Get the number of jiffies that we should penalise a mischievous cgroup which
+  * is exceeding its memory.high by checking both it and its ancestors.
+  */
+-static unsigned long calculate_high_delay(unsigned int nr_pages,
+-					  u64 max_overage)
++static u64 calculate_high_delay(unsigned int nr_pages,
++				u64 max_overage)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 
+ 	if (!max_overage)
+ 		return 0;
+@@ -2611,7 +2611,7 @@ static unsigned long calculate_high_delay(unsigned int nr_pages,
+  */
+ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 	unsigned long pflags;
+ 	unsigned long nr_reclaimed;
+ 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
 -- 
 2.53.0
 
