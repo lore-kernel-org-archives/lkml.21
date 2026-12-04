@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796400952;
-	b=zd/HsSFjnkSYkZKSrmbaei1PZts3kwlUkz8sRUc8AoUS70AzqETYiOvuApruGxTY7eu2
-	 QcaRoeDv2Sk+YzgwghTy2jIy/lTb322cEs1BzxMDku4YMIDyk3o+YHGYCDQsdt1J5qQj+
-	 T1ZqNOXTTecCz78KyG+1ddXlUG30/HQimYYG3t/HSm3MpWhm57iH0ywSdvyT0KlC5SInb
-	 GsV0THqZInz51SeXgVKU3/h4B51enKAQoRclbRaoDFUH8D1uyX2dsJIxEcU0+SJARFMQU
-	 SAkLTMsdQNJb3pVsxKnN3jLeuJg5qYaQI/AOOe+xROgWB1mo9Yefetho8feV9r/ZNMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400952;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=KERyEWOyfxd5b6ujeX4JNC8k8NidJX90fQmTUoDt/Yw=;
-	b=4RtNhtakiEdkLPh1svsKTLSS395eJY182pAOzMmSXDJv8XIpD5/3Zbt/PYa/CM+VTPDi
-	 XD/g5F1yslzc4CElrJzrYj3yuw7fnSgdfUaLeDooP3siO4M/eSLC21IUKbIcKk33WEmJH
-	 WhFUw1gMZpcqfiSDQRk7EDgjyZdjG8YfeZtl2gDejbkLZvmXBzvI6vSDHdz4KRNp6pNxU
-	 0+rEPtGBn4mWIJh6w1kMWwK1HEpP5RY3X0w2OHLl7FwgBW4IiQ4JUgWqqEXT2JbAZRMpC
-	 ClSYJg6HZL+aw08iUJ3ziwd/fNJMjMH8SgUJf5o5XZPb+etJnaf7M+7P8Ijis3zNAwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZS3dXt2O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796400953;
+	b=Hn/GShFIQuGorKeF4mg591qFhiC0lWjJq8gWV+HUJ3ZVgHD2r0V1qFf4F0NTyZE8r4Ex
+	 55IqkIFwK2gya76sB/2OjXgOV719fmHk6oDzNWXc03PhbRABouXTpBNizHvGRyYpQ8P5t
+	 8CAKgl5UPUgtRyvWDiJH6tx4R3NDv60IwqlePldsz0uNR5KKBZZAir25lH8KBDe2pXHAb
+	 kdE4I3viPabbJUZjTpeKd3QvfLaz2wOXMvOjX0mbkfP+yGCY1oWTvqYxS1ERqFhf4LPYt
+	 zFsGNMzaZnTMDSYnhw3QviTOrCsaZdFlOJyP+HOmk5Ih05bD5QyNcjI2YOQekQsrzzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400953;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=5riYDExMegTH+t0MiAO6CuHqouTs9KiIAmRR9BJcoGQ=;
+	b=v6QNKKwgg10PY95hrpkvftpFm3q2UaVykYgmXmM3+JFdD6b024W1qhGVMYlMB6b+td/e
+	 scgJ2W2xyy3b2+jLmFJB9+kDYxbtWvczN0vIg3r389cAm7zdXqYDIHj5/kk+mmk8vbAvZ
+	 bCwZl7LuV+AcTK3M4Yq4cCTfEO4vwS5BgMWmFBn247oJj2P1RHYAurC9H5AeH39pm5lcD
+	 H43CtsX8g4TbH8wGFfh3QR43IhhxSihgutg/FW5QL/z86Qo7D0p4ZYJAt7Xeu6jUXCzZq
+	 xE6uGjtwcuDWXL/BiUP2ORB/JVLKEUNLpKnIOvsLigup+LNCkkarqffW1K1qWtnDyvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=m0okPQCE;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A666606A6B9;
-	Fri,  4 Dec 2026 16:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A666606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81B660A2610;
+	Fri,  4 Dec 2026 16:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81B660A2610
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZS3dXt2O
-ARC-Seal: i=1; a=rsa-sha256; t=1796400937; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=XFJ573hroH55rahErMyzOUB7gYaZndZ7xE/bJe+lh2qKgTzlKBTCaIpoZ2+KbWAxOKQ24zHDWdQ0DmXvN9nY4K575Hmob7gdsrIxcnugYSbkaHR9B/17aP7Ac/Z1oP+HBidEiMbh5r2zXLN6Pp4jYerkRSmwXJlvGyLHSKpEMB0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796400937; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=KERyEWOyfxd5b6ujeX4JNC8k8NidJX90fQmTUoDt/Yw=; 
-	b=WVv4H+0sUCBpLyeJC+g7Qufc0vFhRhotnGp4To+gwRPJ2j1c7PI715L4yaX9XgLmayKMuaJkokkvwZFZo7m60Kc+GNA0G//fmORAonVkFpLzg3fglVWlPAZLZv6uMmb4mRX/8iGdA6S10bT7/PMtb/2iu9QBcoz45BWXq8KAOlQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=ZS3dXt2O6UGwc8VkO1tH/HL2McWLfaYpON+HQJTBapQCCC18Pmm/QyXo7W/DhFI+RuNYmfYRISynncZmEj41BHdMU8r30pB7dKlmdHUbJgs8H+B3+iHlkmscoHsbllSfdYhHq5xbWPLPQAeBcfyRhtYVDhwqf6UiHJPq5cQdW43HgIcWax7T7JLuWh+9PFCDvclOdsTvkCT0uGMn4QCJ39uye8IGwPiJYvreTUgdUZhx1vzbkqcikxIxzaDv5/b3XNS/NVXJVLuB17C8jVnKS+hU0Vxk7EArN+MOrfM2srp1wT9COn4wqzF4JA7WFShI158IkozEFLxSFikHgozfjw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=KERyEWOyfxd5b6ujeX4JNC8k8NidJX90fQmTUoDt/Yw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17964009358074.251924276618297;
-	Fri, 4 Dec 2026 08:15:35 -0800 (PST)
-Message-ID: <4d29fd62daeafb6f357d0d7db79bd3b3ba5634f7.camel@rong.moe>
-Subject: Re: [PATCH 04/13] platform/x86: lenovo: think-lmi: store
- attributes as linked list
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
-	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
-	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
-	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <4a5b3ae5-bbe9-42c1-baaa-c28f037b357e@app.fastmail.com>
-References: <mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-	 <20261204022032.3074618-5-mpearson-lenovo@squebb.ca>
-	 <4f7aa869e791ec25a223a4aa8df028ddbb0f63aa.camel@rong.moe>
-	 <4a5b3ae5-bbe9-42c1-baaa-c28f037b357e@app.fastmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 00:10:30 +0800
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=m0okPQCE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Subject:Date:From:From:Reply-To;
+	bh=5riYDExMegTH+t0MiAO6CuHqouTs9KiIAmRR9BJcoGQ=; t=1796400952; x=2111760952; 
+	b=m0okPQCEinvYbgagwQUgnfPYV0UDp1FVObdikDe5eC8QhK+Z/5+BdC4QjefxQgJ8DNtFF6VOBlz
+	sC5EmjTMH4uzHvtkyDoXmG3nCNfyrJI3tRYEGyuyxaBNrz984pMZ+36WuGpYol3gtGRBghBicvKME
+	tzLyfw6fiRpFwUWeSDcwsWcY4kwlaA21dVR3/LlL0GmH2f+1P4QJAsDLBm0Y/wuYgmH33CFs98LdE
+	RSGFEqg5Ag/BKgFxj+8cQVCJ+iztddpvOaEmjOC4mwXcoh9S0835q3VmheokUfJy3SW19s14UlFbZ
+	ouJI3AFN1AD/D3ajtev/78qSk5NyAMn4XmuQ==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xZVws-000000029WT-3HGn;
+	Fri, 04 Dec 2026 17:15:50 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Date: Fri, 04 Dec 2026 13:15:22 -0300
+Subject: [PATCH v9 06/14] futex: Use the multi-robust list infrastructure
+ for current syscalls
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,66 +61,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-tonyk-robust_futex-v9-6-743d68d488b5@igalia.com>
+References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+In-Reply-To: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
+ Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-dev@igalia.com, 
+ libc-coord@lists.openwall.com, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-Hi Mark,
+Use the multi-robust list infrastructure for the current system calls and
+drop robust_list and robust_list32 from struct futex_sched_data, relying
+solely on the robust_lists member. Make use of the reserved array positions
+for the current system call and the compat entry point.
 
-On Fri, 2026-12-04 at 10:21 -0500, Mark Pearson wrote:
->=20
-> On Fri, Dec 4, 2026, at 8:30 AM, Rong Zhang wrote:
-> > Hi Mark,
-> >=20
-> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> > > Use a linked list for storing attributes instead of a fixed array.
-> > >=20
-> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> > > ---
-> > >  drivers/platform/x86/lenovo/think-lmi.c | 55 +++++++++++------------=
---
-> > >  drivers/platform/x86/lenovo/think-lmi.h |  3 +-
-> > >  2 files changed, 25 insertions(+), 33 deletions(-)
-> > >=20
-> > > diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platfo=
-rm/x86/lenovo/think-lmi.c
-> > > index 6580b1401f01..7a24985882ea 100644
-> > > --- a/drivers/platform/x86/lenovo/think-lmi.c
-> > > +++ b/drivers/platform/x86/lenovo/think-lmi.c
-> > > @@ -1249,6 +1249,7 @@ static void tlmi_attr_setting_release(struct ko=
-bject *kobj)
-> > >  {
-> > >  =09struct tlmi_attr_setting *setting =3D to_tlmi_attr_setting(kobj);
-> > > =20
-> > > +=09list_del(&setting->node);
-> >=20
-> > I guess you need a scoped_guard() or lockdep_assert_held() for it, but =
-is
-> > it useful to keep the list in the first place? It seems that no one
-> > touches it once probe finishes.
-> >=20
->=20
-> Let me know if you mean something different than the below
->=20
-> The only reason for the list is because I use it in tlmi - and then I can=
- keep the same structure for both drivers. It's a weak reason.
->=20
-> In tlmi I need it as there are settings, platform settings and functions =
-- and a list works out quite nicely there, instead of maintaining three arr=
-ays. I thought I could use it here too, but it's not a requirement and admi=
-ttedly not really beneficial. If I should just leave it unchanged I'm fine =
-with that.
+For the robust_list_clear_pending() functions, walk the array of robust
+list heads checking which one, if any, matches the pop address.
 
-IMO using a list to arrange the probe sequence is OK as long as it makes
-things tidier, but touching it in the kobj's release callback could be
-too tricky like what Sashiko has raised.
+Syscall set_robust_list() now can return -ENOMEM in case the allocation
+fails.
 
-If you don't need the list at runtime (I assume this is the case as I
-didn't notice any runtime path relying on it), removing a node from the
-list is quite unnecessary. So I think you can simply drop the list_del()
-and add a comment to the list head stating the intentional behavior.
+Signed-off-by: André Almeida <andrealmeid@igalia.com>
+---
+ include/linux/futex.h       |  4 ----
+ include/linux/futex_types.h |  4 ----
+ kernel/futex/core.c         | 58 +++++++++++++++++++++++++++++++--------------
+ kernel/futex/syscalls.c     | 24 +++++++++++++++----
+ 4 files changed, 59 insertions(+), 31 deletions(-)
 
-Thanks,
-Rong
+diff --git a/include/linux/futex.h b/include/linux/futex.h
+index 0da95f94cfe9..75a83f262d1c 100644
+--- a/include/linux/futex.h
++++ b/include/linux/futex.h
+@@ -72,10 +72,6 @@ static inline void futex_init_task(struct task_struct *tsk)
+ 	INIT_LIST_HEAD(&tsk->futex.pi_state_list);
+ 	tsk->futex.state = FUTEX_STATE_OK;
+ 	mutex_init(&tsk->futex.exit_mutex);
+-	tsk->futex.robust_list = NULL;
+-#ifdef CONFIG_COMPAT
+-	tsk->futex.robust_list32 = NULL;
+-#endif
+ 	tsk->futex.robust_lists = NULL;
+ }
+ 
+diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
+index 20123110c80d..a2b4ec0cb125 100644
+--- a/include/linux/futex_types.h
++++ b/include/linux/futex_types.h
+@@ -21,10 +21,6 @@ struct robust_list_head;
+  * @state:		Futex handling state to handle exit races correctly
+  */
+ struct futex_sched_data {
+-	struct robust_list_head __user		*robust_list;
+-#ifdef CONFIG_COMPAT
+-	struct robust_list_head32 __user *robust_list32;
+-#endif
+ 	uintptr_t				*robust_lists;
+ 	struct list_head			pi_state_list;
+ 	struct futex_pi_state			*pi_state_cache;
+diff --git a/kernel/futex/core.c b/kernel/futex/core.c
+index d15906f3c80c..a0a391330408 100644
+--- a/kernel/futex/core.c
++++ b/kernel/futex/core.c
+@@ -1223,7 +1223,8 @@ static void exit_robust_list(struct task_struct *curr,
+ 
+ static bool robust_list_clear_pending(unsigned long __user *pop)
+ {
+-	struct robust_list_head __user *head = current->futex.robust_list;
++	uintptr_t *rl = current->futex.robust_lists;
++	unsigned int i;
+ 
+ 	if (!put_user(0UL, pop))
+ 		return true;
+@@ -1237,8 +1238,24 @@ static bool robust_list_clear_pending(unsigned long __user *pop)
+ 	 * task exits.  Better a few stale futexes than corrupted memory. But
+ 	 * that's mostly an academic exercise.
+ 	 */
+-	if (pop == (unsigned long __user *)&head->list_op_pending)
+-		current->futex.robust_list = NULL;
++	if (!rl)
++		return false;
++
++	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
++		struct robust_list_head __user *head;
++
++		if (!rl[i] || rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT)
++			continue;
++
++		head = (struct robust_list_head __user *)
++		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
++
++		if (pop == (unsigned long __user *)&head->list_op_pending) {
++			rl[i] = (uintptr_t) NULL;
++			break;
++		}
++	}
++
+ 	return false;
+ }
+ 
+@@ -1342,14 +1359,31 @@ static void exit_robust_list32(struct task_struct *curr,
+ 
+ static bool robust_list_clear_pending32(u32 __user *pop)
+ {
+-	struct robust_list_head32 __user *head = current->futex.robust_list32;
++	uintptr_t *rl = current->futex.robust_lists;
++	unsigned int i;
+ 
+ 	if (!put_user(0U, pop))
+ 		return true;
+ 
+ 	/* See comment in robust_list_clear_pending(). */
+-	if (pop == &head->list_op_pending)
+-		current->futex.robust_list32 = NULL;
++	if (!rl)
++		return false;
++
++	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
++		struct robust_list_head32 __user *head;
++
++		if (!rl[i] || !(rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT))
++			continue;
++
++		head = (struct robust_list_head32 __user *)
++		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
++
++		if (pop == (unsigned __user *)&head->list_op_pending) {
++			rl[i] = (uintptr_t) NULL;
++			break;
++		}
++	}
++
+ 	return false;
+ }
+ #else
+@@ -1514,18 +1548,6 @@ static void futex_cleanup(struct task_struct *tsk)
+ 	if (unlikely(tsk->futex.robust_lists))
+ 		exit_robust_lists(tsk);
+ 
+-	if (unlikely(tsk->futex.robust_list)) {
+-		exit_robust_list(tsk, tsk->futex.robust_list);
+-		tsk->futex.robust_list = NULL;
+-	}
+-
+-#ifdef CONFIG_64BIT
+-	if (unlikely(tsk->futex.robust_list32)) {
+-		exit_robust_list32(tsk, tsk->futex.robust_list32);
+-		tsk->futex.robust_list32 = NULL;
+-	}
+-#endif
+-
+ 	if (unlikely(!list_empty(&tsk->futex.pi_state_list)))
+ 		exit_pi_state_list(tsk);
+ }
+diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
+index 4a45bace75fc..8e7aec8fe03b 100644
+--- a/kernel/futex/syscalls.c
++++ b/kernel/futex/syscalls.c
+@@ -27,21 +27,31 @@
+  */
+ SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+ {
++	uintptr_t *rl = futex_get_robust_lists();
++
+ 	/* The kernel knows only one size for now. */
+ 	if (unlikely(len != sizeof(*head)))
+ 		return -EINVAL;
+ 
+-	current->futex.robust_list = head;
++	if (!rl)
++		return -ENOMEM;
++
++	rl[FUTEX_ROBUST_LIST2_NATIVE_IDX] = (uintptr_t)head;
+ 	return 0;
+ }
+ 
+ static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
+ {
++	uintptr_t *rl = p->futex.robust_lists;
++
++	if (!rl)
++		return NULL;
++
+ #ifdef CONFIG_COMPAT
+ 	if (compat)
+-		return p->futex.robust_list32;
++		return (void __user *)rl[FUTEX_ROBUST_LIST2_COMPAT_IDX];
+ #endif
+-	return p->futex.robust_list;
++	return (void __user *)rl[FUTEX_ROBUST_LIST2_NATIVE_IDX];
+ }
+ 
+ static void __user *futex_get_robust_list_common(int pid, bool compat)
+@@ -76,7 +86,7 @@ static void __user *futex_get_robust_list_common(int pid, bool compat)
+ 	up_read(&p->signal->exec_update_lock);
+ 	put_task_struct(p);
+ 
+-	return head;
++	return (void __user *)((uintptr_t) head & FUTEX_ROBUST_LIST2_ENTRY_MASK);
+ 
+ err_unlock:
+ 	up_read(&p->signal->exec_update_lock);
+@@ -481,11 +491,15 @@ SYSCALL_DEFINE4(futex_requeue,
+ COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
+ 		       compat_size_t, len)
+ {
++	uintptr_t *rl = futex_get_robust_lists();
++
+ 	if (unlikely(len != sizeof(*head)))
+ 		return -EINVAL;
+ 
+-	current->futex.robust_list32 = head;
++	if (!rl)
++		return -ENOMEM;
+ 
++	rl[FUTEX_ROBUST_LIST2_COMPAT_IDX] = (uintptr_t)head | FUTEX_ROBUST_LIST2_ENTRY_32BIT;
+ 	return 0;
+ }
+ 
 
->=20
-> Mark
+-- 
+2.56.1
+
