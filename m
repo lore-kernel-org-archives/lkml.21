@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392782;
-	b=bcBXF0iH6DIQgYA1Dbj4w3eNpWHnsftQhBEv0W82RQvwBh9AkWn0pk+xG/FRamWxBEfU
-	 qB5Uup80eCG7VF5DTz/Z88AzS+FXt89x6AIw5fO87pRsZfBRFkX4jR9dq0jzSw5JIgfpQ
-	 loS4k1sONfA1h25PRHUVW4LUr/NKjY3Y9dK/M8R6juZUajUVeJdHn9ouz6KXyWPRidOva
-	 Xo56W7fx/NNHbceWDpP7P/ScgyrhuxrLUmR9+u2k9gOp13OIzaQrHylnGjXsvbkI2Lvp6
-	 RAOm+V2aPOGGTA/4B3j0lx4U6QWfFcTfAmV8yZAp9qu40x2+bYyDGU34oZgHmCnLErA==
+	t=1796392805;
+	b=N7oc1kRzwHd9VzJ3pLcnPSJIye+35rDIHbACHPaMNA1AqcuBj1VgjnADMcRhfgtIwdyA
+	 RlFDmGdjfviQNpNGuONP5HBFrGKf/o5EQ5ceFu4XK1kcAp/WUxM1nYmCh4Lu4xzJh87RW
+	 QosRgcveiMFEh9THVAm7WMkqXrJhxAcLE79c/HoouLn4rhiLB8kO8inqgJBoPzfXDSCGG
+	 4cGnV+WrhKf9t2Fh1ts3sq3CTVyMGft5X1UdsBXPTl0tYFxPOsR3O3zTvXqRXzaYwTVtZ
+	 E+DRt2Mnq0NSRGzZjY3ZIS3gtJhX5ak5n8ZEH7McnqbdrSxEiGadRQN/3mX75EsW9IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392782;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8QuyeiVIsC4b9AmhMQp529cbbDbTzsXMpB1Ua0/IGdc=;
-	b=11OK3vUFyLBAy2QTmEHmv/y9zmE4QLCrz7Ql6apR+MpuwrtYc3/L52O0kjaN1iNQZ4L8
-	 Jamqhi0t/bXDkEublng256lJdbXdq+8owsiFpw3b0NygrXNTU6U6J3sP8I8TRpSNa0gRA
-	 Fpubb5dRFC+hDbmsbqatXZV9JSfDKUpNj0XGUXzXkGIgUXd2h9QWDoK5C3wdoNko02Xc0
-	 uX0+BZtR0sx25c/7O/HT5oku0F/QEoXco1FKuc/XUc7QsejOc7Fz3Oh+vbi7FQgWUk+J0
-	 IgYeqAZ1+r1yIpc7ORerq8kBr7hjnxWvHkLW58By8UV3AF4DQX2hIbJ+hsf9uvPtA0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392805;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vLLTkl5BNT1EWjBgi8nIenoLVT71xvCIYTCpUt/PA74=;
+	b=sfqkTJfIZXhB//IGzcoONpCtU5Twi8mROWGlEsfD6vpw2w4on9u5nz/M1eFe4a5A5/s4
+	 t5a/NeU7rWduiFsEmn48s/di152DKwziW3GigFNgYJAli5pIs9hBlT0Sg2TAnEkDL5ktS
+	 jqQ2o0/SG/w2+liV3/VUjV+sS//cWNN6EqkknZtUH+KmDv4OecTOVPCwsoAChTFgLbQGh
+	 uyjCEj8iKh3MFxIo3huwgG/cwbrdoPrLHgK5gBWX1NQbamGJVjLFxiVptQ0ZHA0JFPZFC
+	 QcSz4c7rPMDNePUtJF1xO/XdficJmg2YKw16Ll/xeGVkGH6ipYP5qhvxy1crg+6ucLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vlvykbgx;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RkBR6wg3;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZnsvnCC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B74D606A680
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:59:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B74D606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE62606A688;
+	Fri,  4 Dec 2026 14:00:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vlvykbgx;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RkBR6wg3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796392777;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8QuyeiVIsC4b9AmhMQp529cbbDbTzsXMpB1Ua0/IGdc=;
-	b=VlvykbgxcdGJTr5CC3CzK7sE3lDE4q3n6pBQEbQ/Bzf+1j/7eDeb2g7enKJ/gRuzQ1fceA
-	a/NsppbD6AWBQESQJlYdUxYgPAJkIh/4UlwGhrqVv8/7HGTy9jFWZGTPNJjqN0RumllbLC
-	YnNHMNWsctFAoCIT/zKGGBDlpWU/i0Q=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-67-LbgevyVfPA2NdufrAHXl9g-1; Fri, 4 Dec 2026 13:59:36 +0000
-X-MC-Unique: LbgevyVfPA2NdufrAHXl9g-1
-X-Mimecast-MFC-AGG-ID: LbgevyVfPA2NdufrAHXl9g_1796392775
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso586304f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:59:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796392775; x=1796997575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8QuyeiVIsC4b9AmhMQp529cbbDbTzsXMpB1Ua0/IGdc=;
-        b=RkBR6wg3EOJXRiWs+q72lz4zuLf/2wDJXNrs1fWfoPTM/Y+JcDlWlKzuO3GqONhEto
-         3bnQbw9mqAXzAtXzfH5amnwfuwrDLjM5eIzCUg6HuSMROXVjsWzZy5PjvOjsAw6d2mTP
-         9Fq4SK3nvV9+GMK0BK7Qa4C41dfPic2qXvS2FaqVCtDTWszZjQ42EP58RI5iOfSvb3p/
-         /ttW4UmonVP8g1bfS3iS01cmeTOmM+juCsdZm4FXfQ22EMtQmM1iFmAyra+fVfQTrqqm
-         Pn03wXbVLIgVsUone/AII0aZUyohom9x30P2MDZ6XJkxyCLkmEw0O7ZTBrxP2rCbs4gM
-         zosw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796392775; x=1796997575;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8QuyeiVIsC4b9AmhMQp529cbbDbTzsXMpB1Ua0/IGdc=;
-        b=zTx3M2qoLNzyjho/B61cC8ntPOnYq/hWOVRBTAJdeGiNZzNnTPvUf65zW+dj0j+gIc
-         WMckMG6pskUmhIvCI6Kda1wESUu557iHKqCooLzd0Kn5EdvGIehl+eqDbIld4m9BrxgA
-         eUiB3rPhAjkHO79Cghnlv2492oqMW7VebTdVjJ3sDXxg0k85UNOTazHeIPh/BrW9HFGF
-         x9FSInckW3LPe1GfMbngUQDlIXz5idlJR5RuO9Vajv4ELtDXwyX2AeG+8Qy+4TWPOdhv
-         dIUfvghKh26pjqu/QAXhlegc/qp3k55zRVOA9J12EBDG5UygvYOqpY7piz7bJ02smdHm
-         Bbfg==
-X-Forwarded-Encrypted: i=1; AL+hErG6/oliPh38cSLiZL2nN5F1n1lakSIXt2s1BtpRKGVRiJVOEigsNfXfw5LkMxgdP1CBQVbhioTCuSlObVw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtb6dwVR/AIltjK1rMhFHlWHZ6M7rl/OpX9/YRoDQzJsm57KG8
-	cF4J9HipRvU640c7dQhtCTctBjaZ+JjY85aD2wdrA0Z2rrVeuKFtTB6stsJ+JWfMtpS/VIRiTDC
-	6k/GkeBv/GlDVekLiKJQ/eRmXU6SiXdF5TAnTaAkrHcGrEhqhImDQIWAEL2mn9Z5V9CyAovELsQ
-	==
-X-Gm-Gg: AZFdTZdKWt6KPwPy9+KL+Qfn+Of/L50H9ZQFXGw7iQti9WuZLie73hTYl14eGnsNzff
-	XpIBUndkx11C4Q1tpWTDnaBoqQ9YLRctkZczRl1Dft2xLEojn2foyCJACfs5JM6+svLmkwEyiAt
-	+NoM6nM39XBDVte3hplo2VfdQ0ymhlnHiKLfD4uaJGbEkEzZzc/LFyNaGmiUlZTS0u+9L7FmADm
-	cLH0DYnV5v3VbshR5huoT9AIrMhhhHmhpo1lfci3FqRRYdHMQFZQ07aE7q1xtnOgdtqWLqlyztU
-	RctZZwedtGidJdWhLft52BpNcDhS9lvxxAQ4RAop2Tz+k64eb5wfwuQ4P992rX7Jv0+Db/hI1Rz
-	X93cp6wHGUB4TEfJsGLrrAmL69jb01Mhd4KPWlTODc8vmjNZGjyD+/FKE4tASqCZouQkI8CSRyB
-	F+iY2r2MMYpiukDQlBUY2FTdggPqLq+O7ELfwHqLZAnNM=
-X-Received: by 2002:a05:6000:29d4:b0:4d1:90cd:c422 with SMTP id ffacd0b85a97d-4d1e2a1348amr3149220f8f.3.1796392774807;
-        Fri, 04 Dec 2026 05:59:34 -0800 (PST)
-X-Received: by 2002:a05:6000:29d4:b0:4d1:90cd:c422 with SMTP id ffacd0b85a97d-4d1e2a1348amr3149186f8f.3.1796392774428;
-        Fri, 04 Dec 2026 05:59:34 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0d4sm5763841f8f.29.2026.12.04.05.59.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:59:34 -0800 (PST)
-Message-ID: <b3425eb8-c4a7-4dda-8e9b-38aa9c978477@redhat.com>
-Date: Fri, 4 Dec 2026 14:59:32 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZnsvnCC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF7B1F0092C;
+	Fri,  4 Dec 2026 14:00:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392804;
+	bh=vLLTkl5BNT1EWjBgi8nIenoLVT71xvCIYTCpUt/PA74=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CZnsvnCC3+LtbGA9IjofD5sLtiiLeQ2peRURv/BIjZt1bcbdj+sTa8Bw4r64NvaMo
+	 87Pk54/wDEO31uemVsqM52Fw5qRq99nb50iQfjZUQ1sSVqns3fd/uEwhODrGhx+Q75
+	 QDpFW7REyK6j/SloZFD1bxsb0EqaGXqh7miIGPumUIFAsgVKBeEJP5izmdqsRK3vi4
+	 OVP2CI01ZLu9wN5P80Xb5J62n0dj4sUHygWPj6VqTXh4ZSHW3rLqluQi7LILWyAO0a
+	 XjmkwvKd8+TCqKrXiYpcSdNSbgqzKg2+r4k6B+xzI8wF3X/2BdCGypFGzEpzB4o8qg
+	 AuUtsk8qygMGw==
+Date: Fri, 4 Dec 2026 08:00:01 -0600
+From: Rob Herring <robh@kernel.org>
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor@kernel.org>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Message-ID: <20261204140001.GA2776069-robh@kernel.org>
+References: <20261125083736.50606-1-minda.chen@starfivetech.com>
+ <20261125083736.50606-2-minda.chen@starfivetech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,37 +61,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: pse-pd: tps23881: fix the disconnect event
- decode
-To: Carlo Szelinsky <github@szelinsky.de>,
- Kory Maincent <kory.maincent@bootlin.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261128100648.3237097-1-github@szelinsky.de>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261128100648.3237097-1-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125083736.50606-2-minda.chen@starfivetech.com>
 
-On 11/28/26 11:06, Carlo Szelinsky wrote:
-> tps23881_irq_event_handler() reads the fault register into ret, and
-> then overwrites ret with the return value of
-> tps23881_irq_event_over_current(). That value is 0 when
-> tps23881_irq_event_disconnection() runs, so the disconnect bits of the
-> fault register are never decoded, and no disconnect event is reported
-> from them. The read clears the register, so these bits are lost.
+On Wed, Nov 25, 2026 at 04:37:34PM +0800, Minda Chen wrote:
+> Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
+> controllers which are not connected to a USB PHY. Each of them is
+> connected through a PHY adapter to a port of an xHCI controller that
+> is exported to the server host over PCIe. The adapter has its own
+> register region that software has to program.
 > 
-> Keep the register value in val, as the detection block below already
-> does.
+> Describe the adapter register region as an optional second "reg"
+> entry and add "reg-names". The DRD controllers keep a single
+> register region.
 > 
-> Fixes: 56cfc97635e9 ("net: pse-pd: tps23881: Add support for static port priority feature")
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-Broken from day 1, low impact: this is net-next material at this point
-of the cycle.
+> The adapter is only present on the device-only controllers, so
+> restrict dr_mode to "peripheral" when the adapter region is described.
+> 
+> Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
+> ---
+>  .../bindings/usb/starfive,jhb100-dwc3.yaml    | 37 ++++++++++++++++++-
+>  1 file changed, 35 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> index fbabe99e9d5c..3ebf39616bd1 100644
+> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> @@ -10,17 +10,50 @@ maintainers:
+>    - Minda Chen <minda.chen@starfivetech.com>
+>  
+>  description:
+> -  The USB DRD controller on JHB100 BMC SoC.
+> +  The USB DRD controllers and the USB device-only controllers on the
+> +  JHB100 BMC SoC. The device-only controllers are not connected to a USB
+> +  PHY. Each one is connected through a PHY adapter to an xHCI port that
+> +  is exported to the server host.
+>  
+>  allOf:
+>    - $ref: snps,dwc3-common.yaml#
+> +  - if:
+> +      required:
+> +        - reg-names
+> +      properties:
+> +        reg-names:
+> +          contains:
+> +            const: adapter
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +        dr_mode:
+> +          const: peripheral
+> +    else:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +        reg-names:
+> +          maxItems: 1
 
-/P
+Most of this isn't needed. If reg-names doesn't contain adapter, then 
+the size can only be 1 entry. If it does, then the size can only be 2 
+entries. So the only part of the then/else needed is 'dr_mode'.
+
+Rob
