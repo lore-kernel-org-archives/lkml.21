@@ -1,92 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400492;
-	b=N64CX/YfgQZ4x+UxtG6zKL7DUEOm8f8DqIhPM1XihTEVyaHJFuqamtpPJU6Jtn6gzN9m
-	 RYJbSenm+5CS3sINnTWSv9yyJbdEZYpSgGCWtnLNsUy6J6wWqQPpaht/XKMvQNqhAkZpy
-	 zYIUrsfZhlr71+Xw/rtZ0sSJ+gZLtsH3XW6oxEVXi+xUyCukhbHEKGYhEEZWR0TmgqNCS
-	 K/ZiF126ARahkz1DrH0l0DXudNRywSLLphroRqVGCc91N/pK5JVTTwe8RsGBJ9u+E9AVA
-	 +sdimTWKBXaneSwXXIF/Uzr6UA9BYjfCVKas3UN1HHb18n+wZW1ClqOkLhbpXI265hw==
+	t=1796400504;
+	b=huRpx1xiWvG0AUIuhqHatvA7S04mJ6i1qvkKFCKgHPrWRgGnPIR4+lhCKDbMn9nmNaDP
+	 StVCNzuKM0pWftHS6JKb4gI5wVtKj9Npa5Z7an5aHtT6/b+7EYcnSg7bEaIdaE8LNkVMO
+	 KL+gKwY8Qsa5I0bOfLlAb8NwkGPmXFmAo1FJWHhclXkgq9HXdFg3IUy2bmgwUmpueMjxw
+	 b8hPoNHIe4HO+dpImFP3/CwTjmQ9jKtFczLnr7jpsJA308/OzXX6ZUYALv0z6mJCo7XJV
+	 FlhO3tqrpc2ei/DqEmYqyIAgdbss/YN50/yXBVri8dkzcBNHGLYcy3KBBSdK0FxIGbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400492;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=38tZl8RXd3UDPFTo0g4IG2l+/+x+N6G9T2O1/cmPqkE=;
-	b=fwMds2IwMyTdqG8H6zny5iKNF2hC2zXv7eBVgThs4RWmvahoiJvC/DKpM3IHsT5lYqsu
-	 nKdSDkDskJLB1buw7zeQk6iIV+Vw22o34r/gReOWqS/Qh9pskpAZ/Z3ro7WEjpMHZsIO1
-	 I0hgpyzL0/ixa0X5d1nLkgfB/QUTi84YUSSFe9RmnUAG0MCghsTiBQEkhjIfFIP1lhe8F
-	 kgvK1SvcoMr7BX/mqyZLbDqlh+Qe7nmnflHRBZFfXFqBme0ER1W0jw9yilX1+xjI+pbwx
-	 IfofXOx8uKAVUonvB72+Zdxbcdr/HfBi1J1n3IjURanTg3Simm2JKWvbuQFUbohtIMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400504;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=9JXAUCZfQcaNGQYzQOWoTFjkXhzWyeiAsRprPphrL+U=;
+	b=mlI50ACyJQnmCSHI+8oa7MLf6rCALv6xu255RmG2DvllXfJ5Z09R9iNR1sFWEzMzcmUW
+	 k5Cr5DYhr8rA+GQz9q5Rbscr//Emd9e0ulIa/TJdVjFtcUhB3yQbAy/o8C4uUkqWEdwt1
+	 NfL+N3T98CnQcxHI9jK9BRrIiW04INQjGnzBQl27K0Z4pPtvxOa+nTxEA83gpdEmhEh3q
+	 gbmDme3yMKT6d7hLuf806dy1Cij+e3sh8xSs65Mdsuc3dVv3nkcAjlqPNogsqbQHmL9dE
+	 ingXuqcLmbFqNsZ6DD9HewVcJiJVqkrc+RQuNi0N+Pcw8LnF+DWHkQe+RtaOo5dDFEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NBpYtMv3;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LvzOQnLe;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C112D606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C112D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB2D606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB2D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NBpYtMv3
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so6335175e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:08:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400490; x=1797005290; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=38tZl8RXd3UDPFTo0g4IG2l+/+x+N6G9T2O1/cmPqkE=;
-        b=NBpYtMv3ScNm15ZlABMXG6rxSIEaoFJ0pHFh6SCOauo30yAY0TJIGJ/DTHDBd1JmEl
-         g+g4BjEsvmLfp1kXPAXOigQt98BNQN3iU9hEOzOEexhqDoaSdXqh6lTvpgYwlMEO3dva
-         /5KnxbrLh6MjLcFmtDgBrAqxh9iG1IczRB0QzPutrevDXWhyjpghqYGX5/8VzXnR07sr
-         8IDlLdggl0hPyLVonu7HNIkjPtdHhxkArXb04D5aNfv0GJ3u/yj+9DZ14OHD4MiQR444
-         wgHXFQe/3cfnBmMASGE1uKq1Wk3pXmi87UGqMU6gbHvAAbvuCQvruDwn7slCcqaxqnI/
-         dOpw==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LvzOQnLe
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso642013a91.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:08:23 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400490; x=1797005290;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=38tZl8RXd3UDPFTo0g4IG2l+/+x+N6G9T2O1/cmPqkE=;
-        b=WfiVcgSZSYjGQg4lCbcUkbvzJW+KoHuU6VUus4Rcx29zWvoq2OTAAF74aKNS0om7Nk
-         zoc11Iv0FgOhCbbJg+vYprV5i6C9DcV55Pwuc5w71KJ0WR/onbphfWtPBw52IIboGwbn
-         VYgy2KG/iRsf/fAZfIjHIKo9QL8Z8wBDvz1q01YE+IUTBgfz3ec7Sj5BZ7PLXovXkt2y
-         4YFja0vbOfj0xSYr2wwtm6Ts0WEmUXx/j9A178lwEO7aH+UOzgbM2EXa9iuUi7shHZds
-         RvDJQzk0N+Ghvyodbu7OG58VLY6yerMlgrr25dPXI6iRwksDeGbsI4s7Ctow+LHSySl+
-         I46w==
-X-Forwarded-Encrypted: i=1; AL+hErEF+lelEn+Kum9ZGIg/Wgugiucr3d3uu6oDcRrtvNqE92x51xGGJToGVkJxuT34eIwr2lEYtGjM9D9a+8M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/873HOirwMGjlkeXylMyaxP/xNc9WgDaIipEALDS5wZsRWp7FN
-	d2LA2fXlf+ohERAKzqbp4bXS3yB7awr/nxe6tAA7F0W1BvfsD+/55ceKP8WoWXqc
-X-Gm-Gg: AZFdTZdl8VkwuWqsxfASiU310tBmPUJXBy3G+pg9EDB7b4lvvxJ24PHmonnt+g9L8kc
-	Yg3kg6kWM+AMf2PTuOADJe5xZiddJ44jEejsDdbXXOGd7P/I2H0g4EgMMrboQ4Z2XKLED993+0W
-	7/KQtRdfvSYbwQ1+reAAPBaVPKqOWAJ2I/euwl+N4PJqsKPQ75GRSDHzWRKZ58V2OVG93RirlTx
-	4FymqQaqWInMZfWpKp7u3j+i+LZ3kUdsAOxfpHtQxwkvEE7VNp/LVZ3mdTw64zwcVxxRM3zSXy/
-	G69+5ncdhV/TPWNlsg/zA9+xi6karrUSAEW+AttM/ThnxDqYMXSCgwTye/yrVngIxV/dzAnnkkc
-	4k3y/g2yv1BFqPZotnaLCAQy1/ZhpW+xrSnxo33VazUZ4xQd+UIIgYlocPC0bVj7G5R2THQyv80
-	kcbkfDJQZBXg+jLxCdbKdTChwLrc+SyNtpfrIZB25wRvXUB6L2kBVm3VvRHBoWSol3pZLlaQ2z/
-	OuhlCkUhojUif99i25wMnd+pQJ7LWMA8m7XM0ELyDuQli0JqQhCCaZU9aQ8kEnMlrAY6NgbDQIS
-	f6Ngs1HxztDpkgwnT2FR2y4yTTDsk3jV37XcZv5Th6ExmT1/iFJJ
-X-Received: by 2002:a05:600c:3acd:b0:4b2:61e5:b2f4 with SMTP id 5b1f17b1804b1-4bbeb8be3e7mr46865205e9.11.1796400489908;
-        Fri, 04 Dec 2026 08:08:09 -0800 (PST)
-Received: from ubuntu-4gb-nbg1-1.. ([2a01:4f8:1c19:b0ad::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2886f6sm69543675e9.8.2026.12.04.08.08.09
+        d=1e100.net; s=20260707; t=1796400503; x=1797005303;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9JXAUCZfQcaNGQYzQOWoTFjkXhzWyeiAsRprPphrL+U=;
+        b=eQSuEDpu1xBVIZQqKzS/Bakt9w8bohJqc7qS+7Bd+r5AN6Dp44bGT9jrWIjRTHkUdF
+         IKW4Xvbaqff4Pu+W477JutVIBhRbz86kepMm06EnvRrR7Uimg6Jsic7dhnV54+AsRz14
+         WaB41VXaTtV57cKK7hd/kBQzCsBULUaG7RNnC/z9+Ve6jQuOnMDLm84jRFuZV32hQx6V
+         Edss7XHY5p4roGXpSB3vSgt1fJ6EphsIStye7hN8GR1MtjRnAZCcvNKjnXy9FEzQ6AgN
+         4FOF3bNgdPx7MFG31nZZhMkEn5BVldslBgvb9tG/MQh56B3QHWrqwC8CzjmjRVHOfew5
+         n2mw==
+X-Forwarded-Encrypted: i=1; AL+hErGEJjUaad7S9+SmzfW94El36DNeWTCemcdW97KgAh0wL3Z8fJqIV0v1fHTsANfrFGnOqQAHTFj6A8kdYe0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5ru69g/8auFgnZvMaUuYmFW2dUHFOclsnd13uoKLe8NO1lFVX
+	9yvtB1YnD79JqyxaKfkEzaZLnqVqLNQ+mCO0IM1tVk6g+DdigFaozwbf3UzXLJBgWrlC8a2cgi1
+	QC0gbXXUZwoEM/fh+WF9JPY26yQsqUCbEmfgyOP6SqstDXqlCoTuRwK/YY4Jd6XGVKLPNJhfdNp
+	FzQ8rcwtlJRZ4/f/MyGyVv3fqvPH53QcJf2yLmC9dOf0RE+R6BgGdTHE2GCSDncibHlVTaJ5DaN
+	06rt+SYjN7LtNcRQYYF
+X-Gm-Gg: AZFdTZd7LCMtHrKuviSKl2zvmX0T0uxtDVEWhYM/G2QDZlLdjVzGafKt2cAX2oHt0xr
+	UOu7jPRX4afOsbVxzQMP4uaLf+JBvcrzPtuVKlfEbk0jXF6LmMNm/DeavoEws9+je6GRRZp6xWx
+	JnvZkS2eu2pTeDRuf4Dp13KalmxDvaW/lva8zRbPI3X44936dn34gmrkYS42o8+6BlLUuQHOD9e
+	VyrebwIhCikDONPu8alR5N8RUYnSfz72BY4Db4IDavx3R3Mp7AbPE9WYql5oranTEzG8yIenhsz
+	HIO9gsJu8Og9WJTJA16aLic5r00Uf5SPOnSFVa732RvKifPRwY1kxNuUROXwlSbPUhI6X6elI2s
+	D5YiKLbscizNoBw5YJtyWWuzSnHst5kyYwjjUkzsrJ/OwGQBny2J16A/oOksakl0Z9NdRHN0FF0
+	tN3u4BjoZvYOmWlTjUBdxr+iko01p8KRXeYkDb
+X-Received: by 2002:a17:90b:2647:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b5e06ddcd8mr2004749a91.51.1796400503048;
+        Fri, 04 Dec 2026 08:08:23 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5ddc55a3bsm1742048a91.8.2026.12.04.08.08.22
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 08:08:23 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55ba5fccc4aso22825671cf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:08:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796400502; x=1797005302; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9JXAUCZfQcaNGQYzQOWoTFjkXhzWyeiAsRprPphrL+U=;
+        b=LvzOQnLe0Kslod54Givokcz/MJtquKIOhHOoHe2NDmR2vu3B6Bh5P2DuL69+EtJzSH
+         7HChVk0gBq4NBISy6B2QEZOi++FcSH8WLDY8HKOUwDEWpFyUcEMc6qe/6o8f1SWeAMXD
+         zAav/UadeAzCEdrvnssfLBrYMQ0w84J/BH59s=
+X-Forwarded-Encrypted: i=1; AL+hErGCo6YbzpVtP9MKI335Pum1RqMc0MMI4GE4Y9vQimrD39kdTKUY9KUUv4pE3vHGE4sNrkYb1ydzebn6WGY=@vger.kernel.org
+X-Received: by 2002:a05:690e:bc1:b0:679:a42b:f0dd with SMTP id 956f58d0204a3-67f6a41b3a4mr1371137d50.14.1796400081126;
+        Fri, 04 Dec 2026 08:01:21 -0800 (PST)
+X-Received: by 2002:a05:690e:bc1:b0:679:a42b:f0dd with SMTP id 956f58d0204a3-67f6a41b3a4mr1371098d50.14.1796400080531;
+        Fri, 04 Dec 2026 08:01:20 -0800 (PST)
+Received: from mgmt5.dhcp.broadcom.net ([192.19.222.250])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05633dfsm25686976d6.11.2026.12.04.08.01.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:08:09 -0800 (PST)
-From: =?UTF-8?q?Rare=C8=99-Mihai=20Vladu?= <vladurares@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-staging@lists.linux.dev,
+        Fri, 04 Dec 2026 08:01:19 -0800 (PST)
+From: Siva Reddy Kallam <siva.kallam@broadcom.com>
+To: leonro@nvidia.com,
+	jgg@nvidia.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Rare=C8=99-Mihai=20Vladu?= <vladurares@gmail.com>
-Subject: [PATCH] staging: octeon: replace printk_ratelimited() with net_ratelimit() helpers
-Date: Fri,  4 Dec 2026 16:07:22 +0000
-Message-ID: <20261204160722.3749740-1-vladurares@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-rdma@vger.kernel.org,
+	vikas.gupta@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	dharmender.garg@broadcom.com,
+	sachin.holla@broadcom.com,
+	Siva Reddy Kallam <siva.kallam@broadcom.com>
+Subject: [RDMA v2 01/13] bnge: Keep the RoCE MSI-X minimum for the MPC vector
+Date: Fri,  4 Dec 2026 07:47:53 -0800
+Message-ID: <20261204155249.1002019-2-siva.kallam@broadcom.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <20261204155249.1002019-1-siva.kallam@broadcom.com>
+References: <20261204155249.1002019-1-siva.kallam@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,143 +125,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The rx, tx and rgmii code use printk_ratelimited() without a log
-level, so these messages are printed at the default level.
+The RoCE driver needs three MSI-X vectors at minimum: one for the AEQ
+(CREQ), one for the MPC channel and at least one completion vector.
+BNGE_MIN_ROCE_CP_RINGS still assumes two, and the default RoCE MSI-X
+count is num_online_cpus() + 1 with no lower bound. A 1-CPU function
+therefore gets two vectors and bng_re fails to probe.
 
-In tx and rgmii a net_device is available, so use netdev_err() and
-netdev_info() guarded by net_ratelimit(). This also prints the
-interface name, so the "%s: " prefix with dev->name is dropped. In rx
-there is no net_device at these points, so use net_warn_ratelimited().
+Raise BNGE_MIN_ROCE_CP_RINGS to 3, and use it as the lower bound of
+the default RoCE MSI-X count.
 
-Note that net_ratelimit() uses one shared ratelimit state for
-networking, instead of a separate state for each call site.
-
-linux/ratelimit.h is no longer used in these files, so remove it.
-
-Found by grepping the driver for printk_ratelimited(). Compile tested
-with COMPILE_TEST on x86_64, with W=1 and sparse.
-
-Signed-off-by: Rareș-Mihai Vladu <vladurares@gmail.com>
+Signed-off-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
+Reviewed-by: Vikas Gupta <vikas.gupta@broadcom.com>
+Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
 ---
- drivers/staging/octeon/ethernet-rgmii.c |  5 ++---
- drivers/staging/octeon/ethernet-rx.c    | 13 ++++++-------
- drivers/staging/octeon/ethernet-tx.c    | 13 ++++++-------
- 3 files changed, 14 insertions(+), 17 deletions(-)
+ drivers/net/ethernet/broadcom/bnge/bnge_auxr.h |  2 +-
+ drivers/net/ethernet/broadcom/bnge/bnge_resc.c | 11 ++++++++++-
+ drivers/net/ethernet/broadcom/bnge/bnge_resc.h |  2 +-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/staging/octeon/ethernet-rgmii.c b/drivers/staging/octeon/ethernet-rgmii.c
-index 0c4fac31540a..9360715bc24f 100644
---- a/drivers/staging/octeon/ethernet-rgmii.c
-+++ b/drivers/staging/octeon/ethernet-rgmii.c
-@@ -9,7 +9,6 @@
- #include <linux/netdevice.h>
- #include <linux/interrupt.h>
- #include <linux/phy.h>
--#include <linux/ratelimit.h>
- #include <net/dst.h>
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+index 13cb9289f5b8..c05782c2c79a 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.h
+@@ -6,7 +6,7 @@
  
- #include "octeon-ethernet.h"
-@@ -83,8 +82,8 @@ static void cvm_oct_check_preamble_errors(struct net_device *dev)
- 			 * disable preamble checking and do it in software.
- 			 */
- 			cvm_oct_set_hw_preamble(priv, false);
--			printk_ratelimited("%s: Using 10Mbps with software preamble removal\n",
--					   dev->name);
-+			if (net_ratelimit())
-+				netdev_info(dev, "Using 10Mbps with software preamble removal\n");
- 		}
- 	} else {
- 		/*
-diff --git a/drivers/staging/octeon/ethernet-rx.c b/drivers/staging/octeon/ethernet-rx.c
-index 5ca30f5b046d..ddd8361236da 100644
---- a/drivers/staging/octeon/ethernet-rx.c
-+++ b/drivers/staging/octeon/ethernet-rx.c
-@@ -17,7 +17,6 @@
- #include <linux/ip.h>
- #include <linux/string.h>
- #include <linux/prefetch.h>
--#include <linux/ratelimit.h>
- #include <linux/smp.h>
- #include <linux/interrupt.h>
- #include <net/dst.h>
-@@ -124,15 +123,15 @@ static inline int cvm_oct_check_rcv_error(struct cvmx_wqe *work)
- 				return 0;
- 			}
+ #include <linux/auxiliary_bus.h>
  
--			printk_ratelimited("Port %d unknown preamble, packet dropped\n",
--					   port);
-+			net_warn_ratelimited("Port %d unknown preamble, packet dropped\n",
-+					     port);
- 			cvm_oct_free_work(work);
- 			return 1;
- 		}
- 	}
+-#define BNGE_MIN_ROCE_CP_RINGS	2
++#define BNGE_MIN_ROCE_CP_RINGS	3
+ #define BNGE_MIN_ROCE_STAT_CTXS	1
  
--	printk_ratelimited("Port %d receive error code %d, packet dropped\n",
--			   port, work->word2.snoip.err_code);
-+	net_warn_ratelimited("Port %d receive error code %d, packet dropped\n",
-+			     port, work->word2.snoip.err_code);
- 	cvm_oct_free_work(work);
- 	return 1;
+ #define BNGE_MAX_ROCE_MSIX	64
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+index 82895c236ff6..7efff2740012 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+@@ -54,8 +54,17 @@ static unsigned int bnge_get_max_func_cp_rings(struct bnge_dev *bd)
+ static int bnge_aux_get_dflt_msix(struct bnge_dev *bd)
+ {
+ 	int roce_msix = BNGE_MAX_ROCE_MSIX;
++	int roce_msix_min;
+ 
+-	return min_t(int, roce_msix, num_online_cpus() + 1);
++	/*
++	 * One vector per CPU plus one for the CREQ, but never fewer than
++	 * the RoCE minimum, which also covers the MPC vector and one
++	 * completion vector.
++	 */
++	roce_msix_min = max_t(int, BNGE_MIN_ROCE_CP_RINGS,
++			      num_online_cpus() + 1);
++
++	return min_t(int, roce_msix, roce_msix_min);
  }
-@@ -361,8 +360,8 @@ static int cvm_oct_poll(struct oct_rx_group *rx_group, int budget)
- 			 * Drop any packet received for a device that
- 			 * doesn't exist.
- 			 */
--			printk_ratelimited("Port %d not controlled by Linux, packet dropped\n",
--					   port);
-+			net_warn_ratelimited("Port %d not controlled by Linux, packet dropped\n",
-+					     port);
- 			dev_kfree_skb_irq(skb);
- 		}
- 		/*
-diff --git a/drivers/staging/octeon/ethernet-tx.c b/drivers/staging/octeon/ethernet-tx.c
-index 44534b94aec2..fbddaa4f6aab 100644
---- a/drivers/staging/octeon/ethernet-tx.c
-+++ b/drivers/staging/octeon/ethernet-tx.c
-@@ -11,7 +11,6 @@
- #include <linux/netdevice.h>
- #include <linux/etherdevice.h>
- #include <linux/ip.h>
--#include <linux/ratelimit.h>
- #include <linux/string.h>
- #include <linux/interrupt.h>
- #include <net/dst.h>
-@@ -431,8 +430,8 @@ netdev_tx_t cvm_oct_xmit(struct sk_buff *skb, struct net_device *dev)
- 						 priv->queue + qos,
- 						 pko_command, hw_buffer,
- 						 CVMX_PKO_LOCK_NONE))) {
--		printk_ratelimited("%s: Failed to send the packet\n",
--				   dev->name);
-+		if (net_ratelimit())
-+			netdev_err(dev, "Failed to send the packet\n");
- 		queue_type = QUEUE_DROP;
- 	}
- skip_xmit:
-@@ -512,8 +511,8 @@ netdev_tx_t cvm_oct_xmit_pow(struct sk_buff *skb, struct net_device *dev)
- 	struct cvmx_wqe *work = cvmx_fpa_alloc(CVMX_FPA_WQE_POOL);
  
- 	if (unlikely(!work)) {
--		printk_ratelimited("%s: Failed to allocate a work queue entry\n",
--				   dev->name);
-+		if (net_ratelimit())
-+			netdev_err(dev, "Failed to allocate a work queue entry\n");
- 		dev->stats.tx_dropped++;
- 		dev_kfree_skb_any(skb);
- 		return 0;
-@@ -522,8 +521,8 @@ netdev_tx_t cvm_oct_xmit_pow(struct sk_buff *skb, struct net_device *dev)
- 	/* Get a packet buffer */
- 	packet_buffer = cvmx_fpa_alloc(CVMX_FPA_PACKET_POOL);
- 	if (unlikely(!packet_buffer)) {
--		printk_ratelimited("%s: Failed to allocate a packet buffer\n",
--				   dev->name);
-+		if (net_ratelimit())
-+			netdev_err(dev, "Failed to allocate a packet buffer\n");
- 		cvmx_fpa_free(work, CVMX_FPA_WQE_POOL, 1);
- 		dev->stats.tx_dropped++;
- 		dev_kfree_skb_any(skb);
+ u16 bnge_aux_get_msix(struct bnge_dev *bd)
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
+index c0b6992d7f82..03caff0a8bc7 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
+@@ -88,7 +88,7 @@ bnge_adjust_pow_two(u32 total_ent, u16 ent_per_blk)
+ }
+ 
+ #define BNGE_MAX_ROCE_MSIX		64
+-#define BNGE_MIN_ROCE_CP_RINGS		2
++#define BNGE_MIN_ROCE_CP_RINGS		3
+ #define BNGE_MIN_ROCE_STAT_CTXS		1
+ 
+ #endif /* _BNGE_RESC_H_ */
 -- 
-2.43.0
+2.43.5
 
