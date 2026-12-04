@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796407343;
-	b=mweghMVE18BLrfrkzU5gqugCdN2KqpqZR6ra0iDD5m+OPm7jNUV/25HWZf5J5pwfLb4b
-	 +c/PUvYN8X3gS0iJ/btASk2J+lkqFNp/suuMpEU1euyEdRCn8Z7sT1nSW/xWqSjfRvxUa
-	 nxpzVg21iVvD9qVH8pKbFpLeNvqxj/S8BMTl2lm3DOg1YFTu5NmOqaVaUGQ3aOglURf2N
-	 k18zxAtn+dV/qHp8sKi9jhOw1qx7XN6FzSzdT6Y1nu0qGaDWlUftnOeEHLVrJPZA7cymS
-	 B1JrsraB6RRJ3Yub3MuovYjzMvlA/UluHrwF8+pO7hHvFVybC60a3hjo+qhZzykOqog==
+	b=JJP5VnTLckxd21u5lP95FI7NAAHrKvnnvzHtC5rOf50LYvByfCbtDREhciZ2v8q2uuHC
+	 qZw3I3tTQiSBvfmqRbsSsPAwYEqpTKdmgpaSbwPKxC0s7NpN3QF8xJue7lNwaottmQ/oL
+	 iEHRayIJsVzLgHHl2QEEa3Gmp6H5lzIm1tTHZfjzFH/Zu6tW+vwbfxSzwuLunkcawjmw7
+	 uaMYs4tMB7KNCR/Py4zMMOI8/tm7LF+Bti2kV8RAMz2+quo069QWBkYl3tYzoBcyh1JC3
+	 T2GOwLHRbCFaXUNKmrx99F4OJJkljA2zPBOJXPPM2wCZdw308YDEMXTeNUX0Oub5Gcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796407343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=yMf/SnZybGHUx54zVpw61vn9afMssTN6/20iKgIOxGM=;
-	b=phJRMG6h+dA0AznI3TstdffFsh2HFStsu9ou4l1aiKcLLo8xhqPKNtmVZZKX6XPBTsNB
-	 DjdJ3F4HGCrW/PsRynamkzc4cwmumdEIXyDx3obdXJBw3wN/btV4xornFv/7zyrZbW9RV
-	 L5+are5y8UpoGrHXxP7ByikfzGzHYo+SQdoRblhDk04dzxYzF+Oy1ECf/DSGWAw6QcUNS
-	 zX80+SIlBIalnzbswnwCi4PcbmjNmtWPbmc59nlXGm6hm22LDOpHHhogmtIMEnVTyVqPO
-	 GIbpsjWuDjwGSKPG83nuxGZFgT+/mnEayV1hSo7E3IMmGaUaKBUcz13q1cWa9v6yGxQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=K23tZ1bGCWWpYzKpcX9NEOB5gdNp3GGVrDUROI1zWaU=;
+	b=SjpodEZWUAMnBokt7yNXLK/5YJZlTGg102nvTXrkA/9BNLxwlU4xRVBxBIJq1Ed9j78Q
+	 upSuiGOMvpakAhfFLgdTDPrgjOLrPZYOh8EzQ7qQ3JECgCRBtdXdrzxQo7X8y4SXwQdwm
+	 AqYQFUkJekzRvMDdMIl5HYbWhNoPZpghHX633mRtqH3WloV664TqvEp3E2FvuF5tnr40P
+	 ax2isuJYkwyKzrelzw5P2emc4YMOReOgRRTxCTe7mwgGZNpmzEayKqaFCXAcHa+453XWl
+	 JJuvFOEMJlm/b0bQ/cV/yT0OP/+fcdM+1vSUj/AGb8KBZJAzV3CjlKfoS7FyuCNTfrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="K/wyLJRe";
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQf6LLZB;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C612606A33D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C612606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--chuyee.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70D4606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:02:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70D4606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K/wyLJRe
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f27b91so1890517c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:02:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQf6LLZB
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48ff6bd58b8so81408f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:02:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796407342; x=1797012142; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yMf/SnZybGHUx54zVpw61vn9afMssTN6/20iKgIOxGM=;
-        b=K/wyLJRe5vm6SK6TgQwYWdWjrDr7g6zbkGtJohBCs4Vcl3NASuipyw1mXsv4Wx1KCi
-         fNV89oCNtEqGhwzTC7LMzISyuF+oyH18gINXx2Ufq2xX+iRwLrnjyv/UNK8fyg8SSbJJ
-         GlusVlU+09DNxOaU+2rx87N3M5O6NJn3O3uKQjpYlxoq1qE4fYpoeJ/RsT9ivn+gB8FR
-         O67HMHx7a5u4HjoioeSlu5COTKo9MRdWCvzIPasNbwcImvnpIzFXLUBdySA7cqO+0R+D
-         YXHCzKUPOrkIyZCaZRng8vADYqdcbgQxDNpk9oGFbexrEcb8PlJquM5X1CRH+Yo4dauy
-         WjLw==
+        d=gmail.com; s=20260707; t=1796407341; x=1797012141; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=K23tZ1bGCWWpYzKpcX9NEOB5gdNp3GGVrDUROI1zWaU=;
+        b=jQf6LLZBCDas5LsbSNVC1VAKC7CQ2mnOLUTojq/NIpuTmpubwBtoOx94iznwokEolL
+         F7QJEV3poLmVJlIoJHhjnVNyHv4cuSNyNvy8KTDLJYKa/1rgRFS6vE0YF/zIhzUuUw7g
+         atShE8ZjLSJ6GbHDm1qvLuIly8FeB7LxRhFfeZjGKFmPfe+s2W1UNi5m2uVLei9QfVX9
+         Cj86MRx4lj9U+GKELtrvkh8dSx2l2fURYG1uf9qNbAjMhcAHO9lw4LhH2I5uhVO3LJhL
+         /vCBpf8+GZnt3sXPboyIDFe2CGIhdUjAGwwrriOl0OCX/Q747VFTGNFpOmfn26bT/lVP
+         tKxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796407342; x=1797012142;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yMf/SnZybGHUx54zVpw61vn9afMssTN6/20iKgIOxGM=;
-        b=jMa9RCmRmwkM8kcjfuoIPBslUfFcmKPXrg+RvIrGYGmDR9W0zeqGP6wuDxu+YEXItv
-         vpJ52+fq9q+E4AuF6kKN4o4TVYIc9Onwf/uhhw08JUjRcEaM4yJM6GI5Ajpu4TMcmAKW
-         XKRLbEV6DW+/1uvmp6YGyXSOYlE+idd5cs6GZhu64WFQ1rXj/bL21oLmPPY16lbw29W2
-         G4V16K6ufTTOxf7wgM1sul/EMApGMR023U9B+pHfgGh0lwFMUFv7fJG1oJtReo8DBZFh
-         Uv4cMU8qOM1fD+VRKwscJmarpcekCqWw8FuM2IC7Dxs2qDBs26eBkavXGl5vb6sOVAV2
-         S9qQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1AVAPewg6GIwwga2UYygpal/pjE08SkvsjAJpveXJjtDivWh5dFxR3DhpuUBXH1BX2UKlJ060Y9xAa4s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86CvjZbta6IqwCIpEh1D1LhFP4pB99hqsXiFsk+7D5q68bLfM6
-	quMrwvVoGCQI8HcwMduQjY/lscv5AxKLmb9/7XzuTv+DjDXemBqysb39ARKPMjSs0Wa9jPUmE5z
-	0PZPNgQ==
-X-Received: from dlbps10.prod.google.com ([2002:a05:7023:88a:b0:1a4:c892:b166])
- (user=chuyee job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:270e:b0:1b3:b53e:b4cd
- with SMTP id a92af1059eb24-1b5d70f488bmr2617202c88.21.1796407342159; Fri, 04
- Dec 2026 10:02:22 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:02:21 +0000
-In-Reply-To: <sashiko-outbox-249141@kernel.org>
+        d=1e100.net; s=20260707; t=1796407341; x=1797012141;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K23tZ1bGCWWpYzKpcX9NEOB5gdNp3GGVrDUROI1zWaU=;
+        b=UzVm/aB2nvJEbVafjl+sZzhtSSrXy+5GGgtxldtYklWBPS1FzXiHkVjuXmx7BwMJQS
+         PvUGYd48vyW6/E2Y72YD6sUq+JOKlnh5gXqZqd3+6yJaou/rpvTjL1t4MEQAxrV5ZL2X
+         APUSrxzNi3vwZYwhtYOrx1TRwa9UEuXvwVmbtZGWip/wTYq8LzOGJlJjMB3eoziDBX6w
+         rc3/+mOKwkDz9M+cd0B+Rej+ixsOfSBSS8eP/yX0PAxVwJ5TNBe/A1MCA0dJN+SiajPi
+         pJRrwFaw4HLv/GBXFHXYgws5I4KlGs1Hjb+FeVBykEiV4qzcIibA/Wr5oU0Z6KWrmpXE
+         Xxuw==
+X-Forwarded-Encrypted: i=1; AL+hErGPSvB4RKsez208mFpw+kQfgE3J4l80+FRDIz/gNm9BiV1kFIwjjIwurvOyubVtH3mMmEHMTX54wof9/Y8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+lY/Zw0vvE2evfY3GmspGh66C2RxOjUFHSQRqs/mnVv1kGRMk
+	UdG/cGUgcP0DLh4KsngYuX+c3vvVZPUFb7fB4orqh8prIGomsR8Yl587
+X-Gm-Gg: AZFdTZeI/grgjHl7etg2ynwZHXxk3TkIAtMSbYMZcQF2VmT0T8UnDQ2ihSH5sYLy65T
+	ZbfQkVXdW2hsWeIUlXx/+1mLnNqNgrjOWW9YJibqGll9eRZnopWSBsUzACn+wvhnbHXu7DakvWl
+	PFqnWIQwCVV7oO6IO3/JV1r94wMfTcmmbS3HIairp9x0wmfcYF2oxIASG7KHYwKHtSJB91dULfA
+	D78C/pdhsBLCsWtVRraHd3bKHqHX0oxqDaUCWHBxA/oWcbVC+ZRYvZayM4nT7/6+OB0V5bTZ76Q
+	AcwQRRjL/A1sLva+WNTiTDbiOSsHKvVSe3RCu5JwXV4GDzVVC3xb3o/YpBi+HlbU971nQbiTlIC
+	6gjAjGNSBJDpOomdoJhgMm3L0RmC6AsCimQHrdnH4YQG4BKt1LXZF1i14jFZ6X3rcQeeLdeYrgF
+	nnEnuPpGgioLYVPKkEB2lpAXge2nKV3wlV28mPZbzP1yLRFiOo56vLSPRU+c6akOGWchQauLzAH
+	pj9rrsk5Hbv72cgnOR753tEY7H3tgEF0ZRT3QxieVJ/45uvwnNZlC/TY0MjbfJ7aTbnPdSWWNuA
+	iR3SxqZoynWaxbL1h3ZeOhG8iyRHQ71krcGcD9OZUYVdDIlTnrxYEZ+LHhHDFuLyJqFSqHIs
+X-Received: by 2002:adf:e189:0:b0:490:6e0f:a01d with SMTP id ffacd0b85a97d-4d4286102d0mr425401f8f.1.1796407341047;
+        Fri, 04 Dec 2026 10:02:21 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0d4sm7031616f8f.29.2026.12.04.10.02.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:02:20 -0800 (PST)
+Date: Fri, 4 Dec 2026 21:02:17 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Chuyi Zhou <zhouchuyi@bytedance.com>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] sched/fair: Use the task's cfs_rq for PELT on delayed
+ wakeup
+Message-ID: <axK7kZVYLh2o7mrL@scheduler.schedules>
+References: <20261204122046.2745532-1-zhouchuyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,54 +98,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1796344045.git.chuyee@google.com> <cover.1796357900.git.chuyee@google.com>
- <370addaa39777621da6828eea8e1d0b17bc26b2e.1796357900.git.chuyee@google.com> <sashiko-outbox-249141@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261204180221.1862093-1-chuyee@google.com>
-Subject: Re: [PATCH v2 3/3] livepatch: check task stacks against a sorted
- range table
-From: "Zhu, Yi" <chuyee@google.com>
-To: sashiko-bot@kernel.org
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Wilson Felipe Pereira <wfelipe@google.com>, Dylan Hatch <dylanbhatch@google.com>, 
-	live-patching@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204122046.2745532-1-zhouchuyi@bytedance.com>
 
-On Fri, Dec 04, 2026 at 05:25:38AM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can range->name become a dangling pointer to a freed func->old_name while a
-> reader still uses an older klp_stack_ranges table?
->
-> For a dynamic NOP in a replacing patch, func->old_name is freed synchronously
-> with kfree() in klp_free_func_nop(), whereas klp_stack_ranges is freed with
-> kvfree_rcu().  In klp_complete_transition(), klp_discard_nops() runs before
-> klp_synchronize_transition() and before clearing klp_stack_ranges.
+Hi Chuyi,
 
-[ ... ]
+On Fri, Dec 04, 2026 at 08:20:46PM +0800, Chuyi Zhou wrote:
+> A task's PELT averages are tracked on its group's cfs_rq. With CFS
+> bandwidth control, that runqueue's PELT clock excludes time spent
+> throttled.
+> 
+> When a task marked for delayed dequeue wakes up, requeue_delayed_entity()
+> uses the root cfs_rq for EEVDF placement and also passes it to
+> update_load_avg(). If the group was previously throttled, the root clock
+> can advance the task's last_update_time past the group clock. The next
+> update on the group clock can then see a negative delta and reset the
+> timestamp without accumulating load.
+> 
+> Pass the task's cfs_rq to update_load_avg() on delayed wakeup.
+> 
+> Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
+> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+> ---
+>  kernel/sched/fair.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 2d9d3d686261..40b8f96b6b4a 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -8142,7 +8142,7 @@ requeue_delayed_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+>  		cfs_rq->h_nr_queued++;
+>  	}
+>  
+> -	update_load_avg(cfs_rq, se, 0);
+> +	update_load_avg(cfs_rq_of(se), se, 0);
+>  	clear_delayed(se);
+>  }
+>  
+> -- 
+> 2.20.1
 
-> Because obj->patched is already false and klp_resched_disable() does not wait
-> for preemption-disabled readers already in __klp_sched_try_switch(),
-> klp_discard_nops() can free func->old_name with no RCU grace period.  If
-> CPU1's stack matches the stale range, pr_debug() reads freed memory.
+:-)
 
-This can only happen with a forced transition, and it isn't new with
-this patch.
+Makes sense.
 
-Without force, the transition can't complete while a task is still
-failing its own check in __klp_sched_try_switch(): it hasn't switched,
-and other CPUs get -EBUSY trying to switch it while it runs.
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
 
-With klp_force_transition(), the existing per-function check has the
-same window and is worse off: it walks the NOP funcs that
-klp_discard_nops() frees, not just their names. Like the race fixed by
-patch 1, this dates from e3ff7c609f39 ("livepatch,sched: Add livepatch
-task switching to cond_resched()").
 
-A klp_synchronize_transition() before klp_discard_nops() in
-klp_complete_transition() would fix both. I can send that as a
-separate fix.
+Thanks!
 
-Thanks,
--yi
+Kayra
+
+
