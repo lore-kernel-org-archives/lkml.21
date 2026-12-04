@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388266;
-	b=Bg15f2zPEZAY19EAQFXSCFywZ/04CMkk27R/v5vuQ44i90GtDAtiqw11qiy27CzAuqh3
-	 xiqrazrXrUgnmGQJqytgN18TcynGeVYtzJeDHznbrsSHuyeI7Ye+7/1RRJSafNIlGa2u/
-	 WHww7OO4IbcT/X0UJn2TURFQPG2z8FQGRSlxuIYooEQAW5/PgyelDmOufnWqecy5ufe3m
-	 wXtySWHLEoSUMInRPckRKO9E8Yr2FRakQZWTO7zSpm8SLHfN+HjXLAMNTWpHw6cTqlpEA
-	 PW53V28/vB8Ov+uTfGtXLXRoLA7FZjeg6IOO2k6vwITjgQioRkVnfufvGgbu9thvGQw==
+	t=1796388284;
+	b=Ywo8z2TE8nzHt9x3gbFXqdpJQKLRurs1nSBJCZ8ptrkVM1dTsRi5dee2iFHkcn2rwdFV
+	 C3jjk3Kh+L2KVNArJFLmgXg5FfZ6vnonQDoNt3+iU/kQ2NBaijqDXeFrkoeW4l9Eb/pTy
+	 rGdqnAShX5tREvIr//L4rfci0wQvIrtKEvAXt3ellswrmJSuffHUe4F8nfuV1O96l5Ptq
+	 xEU2qDMgN+z6haEKwIF5UxFqrVraidvI6v/LirQFvOzLPK4LndmQSoV6bmr+sylr3laAu
+	 0wADFlqY6ht/Bjd3jeEgDLbZOj3Fr/21sOOlrp31PPWHPKbN0+hLpmqUpbtjjyhKjFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388266;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3Mr86YiMbn4CxC+ZFAJAmhBn7Tj4BhEIMas68K0YmN0=;
-	b=j4+tSaW2qjGr7VwSYpR3IEdorWZGYzaBUgIREqNBaR72cg4RiWJLQ++YfaFBNp6HMi5p
-	 FsCOW/Kka+QcpQoIT8ckj6KQUqv7zNp+aTmt+bGOtzWtXVBvvCy+BJMrfuqnAhkndWp8m
-	 eV411zB5JzBWhfh1lFTH2Icqo3PnptzzTTKjjqrBAsarZagqyEccyBW1Z56BTI3DetKxl
-	 sdpysU05s1NvuSuS+q4999Os5Va48VP+RWH/mCVSaObKczvuPVui3sSS97TXOpZlIWe3b
-	 omksUPAu+/8jgyn4cAOJ6U0ioTEUZJgPt2G8DThf3foXiD8I97BSPx0Oa1lndi+Bm+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388284;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wx/LC2Thzi1bgqy2X64lGF+DfzJj5+fZEg3tE2CB/bs=;
+	b=YSqf9TIJXmmNaXVTTz3eNGKGUH+p2thD/QM1HpT3354gDrebmesWDO8dT/6sTCK5wU47
+	 bMsXb4sJ/UjCkHbeDFMR+lxqJ86/ac3OAj9KhHrmULQPukpddnSggbbUf7sNTPhGHLStk
+	 3VJScPFMgN2Pd25JWPJ5St3oyEe/Cl9gTjgrJ6ocaOqiVFvDNhj2AH9GsWJgAnhk/JWj4
+	 81a/wuv+xvOFVLkyfdFxvExyi6d3Q+VsLlb4Y/K13p7e0zwgPvYWRyOSkMgj0SsRw76/Q
+	 WO8USdla6e81uiT4dnXG5WqQLxDovFH53j60G4Jc22tkVsiCCJhpsXo9Nl7eDqlzJCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK0Sl+0Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=JRx8e1aB;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29474606A32C;
-	Fri,  4 Dec 2026 12:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26919606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26919606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dK0Sl+0Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D13251F000C2;
-	Fri,  4 Dec 2026 12:44:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388266;
-	bh=3Mr86YiMbn4CxC+ZFAJAmhBn7Tj4BhEIMas68K0YmN0=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=dK0Sl+0Qz4b+j/YP1MNuLbIVD4KVWfx4xEIX9nfWx6YT2o22w58auH9URQyJGvSaA
-	 +eazcOX+7EZ0mNVuzeD6uhG64JBA9wF8jQ6NmWLfc0Ot8XTx4ww1UV89W6w2xa5mSH
-	 Nd4C/QRyGOFZTDrHMQhBg69OTcVR8Td/CECU0M+PNmhk/elXbirM0RDwxqxohnhBHz
-	 nU0IQywR1awalfxacgv4f4etdXAUybOJ5FIKGFURMkWiRrPWsyz6Fto1RnCbltEJsV
-	 MjRkhrvxEQO/hqsyBMeM8KRZO5KCLzWFfx1B5mJHf3lnEqaHZ2FX2BXaZAj0N4uBRB
-	 Pu0B/IpmQh2Jw==
-Message-ID: <d39209f4-7a58-41d4-aa15-9871d58f91fd@kernel.org>
-Date: Fri, 4 Dec 2026 13:44:04 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=JRx8e1aB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=wx/LC2Thzi1bgqy2X64lGF+DfzJj5+fZEg3tE2CB/bs=; b=JRx8e1aBhjaztUYGvwfub3DLDq
+	U3kkFv1IwM/XxuwrWE2kCV65/DH03cLOQCTw4YzhMAwTI2ODG99qBE8XBqwFhXPFsBGlDb2nZuobH
+	TGH5IQ6qax5FxQ/kSJgalIV+ZRj2STHtqtOUXSxvFGeqD4wgcpiy1w8NBoUCycT0qNONRKpQqWQOt
+	81Reg1SBaLZ43atEmPAr/MxHMMSTbU3FvbO53iCB/ntD6YkcQVgoR3eaJx+YwfT2Fm63gG/27DkIX
+	paP9rF3Yi1DwbTRiBkL/ghIe38lZGuUhBK2A5hY6F0T3QeLF3/i/X6elbOhD3x/P5PQGm/Spsy+JQ
+	GSbaS9vQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZSeS-0000000EOXh-2Hoa;
+	Fri, 04 Dec 2026 12:44:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 301E53006DD; Fri, 04 Dec 2026 13:44:34 +0100 (CET)
+Date: Fri, 4 Dec 2026 13:44:34 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org,
+	syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
+ migration_cpu_stop()
+Message-ID: <20261204124434.GT2668804@noisy.programming.kicks-ass.net>
+References: <20261120171658.Cf9qIU-Y@linutronix.de>
+ <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
+ <20261125193735.qrxCdHTx@linutronix.de>
+ <20261126104049.GC49833@noisy.programming.kicks-ass.net>
+ <20261128172430.69629-1-kmehltretter@gmail.com>
+ <20261202144240.GG2668564@noisy.programming.kicks-ass.net>
+ <axDIghJxSZK_eoV2@gmail.com>
+ <20261203130519.GC677025@noisy.programming.kicks-ass.net>
+ <axIZyLafxYayeTnY@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,184 +84,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a
- KSM folio
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: xu.xin@linux.dev
-Cc: Felix.Kuehling@amd.com, James.Bottomley@HansenPartnership.com,
- airlied@redhat.com, akpm@linux-foundation.org, alex.sierra@amd.com,
- alex@shazbot.org, apopple@nvidia.com, ast@kernel.org,
- axelrasmussen@google.com, balbirs@nvidia.com, baohua@kernel.org,
- baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, bigeasy@linutronix.de,
- byungchul@sk.com, chengming.zhou@linux.dev, cl@gentwo.org,
- clrkwllms@kernel.org, dave.jiang@intel.com, dave@stgolabs.net,
- dev.jain@arm.com, djbw@kernel.org, gorcunov@gmail.com, gourry@gourry.net,
- hagen@jauu.net, hao.li@linux.dev, harry@kernel.org, hughd@google.com,
- jack@suse.cz, jannh@google.com, jgg@ziepe.ca, jhubbard@nvidia.com,
- joshua.hahnjy@gmail.com, kas@kernel.org, kasong@tencent.com,
- kraxel@redhat.com, lance.yang@linux.dev, liam@infradead.org,
- linmiaohe@huawei.com, linux-cxl@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, ljs@kernel.org,
- manfred@colorfullife.com, mason@kernel.org, matthew.brost@intel.com,
- mgorman@suse.de, mhocko@suse.com, muchun.song@linux.dev,
- nico.pache@linux.dev, osalvador@suse.de, peterx@redhat.com,
- qi.zheng@linux.dev, rakie.kim@sk.com, riel@surriel.com, rientjes@google.com,
- roman.gushchin@linux.dev, rostedt@goodmis.org, rppt@kernel.org,
- ryan.roberts@arm.com, shakeel.butt@linux.dev, shivankg@amd.com,
- shy828301@gmail.com, sj@kernel.org, song@kernel.org, stable@vger.kernel.org,
- stevensd@chromium.org, surenb@google.com, usama.arif@linux.dev,
- vbabka@kernel.org, vivek.kasireddy@intel.com, wangkefeng.wang@huawei.com,
- weixugc@google.com, willy@infradead.org, ying.huang@linux.alibaba.com,
- yuanchu@google.com, ziy@nvidia.com, zokeefe@google.com
-References: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
- <20261204063227.646753-1-xu.xin@linux.dev>
- <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <3234ff7c-e264-44c5-bd4f-14f8604e0cd8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axIZyLafxYayeTnY@gmail.com>
 
-On 12/4/26 12:06, David Hildenbrand (Arm) wrote:
-> On 12/4/26 07:32, xu.xin@linux.dev wrote:
->>> So far we were under the assumption that only VM_MERGEABLE VMAs may
->>> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
->>> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
->>> rmap walks) relies on related properties: for example that a KSM folio
->>> is always mapped at rmap_item->address, also in child processes.
->>>
->>> We ignored one scenario: turning a COW-shared folio into a KSM folio in
->>> one process will make all processes mapping it suddenly see a KSM
->>> folio, even if VM_MERGEABLE is not set for them.
->>>
->>> Consequently, rmap walks can miss such folio mappings, resulting in
->>> the KSM folio no longer being reclaimable or migratable.
->>>
->>> Worse, if such a process calls mremap() while the kernel is migrating a
->>> KSM folio, mremap() moves the migration entry that try_to_migrate()
->>> installed, and remove_migration_ptes() will not find it at its new
->>> address. Once migration frees the source folio, the moved PTE still
->>> holds a migration entry that refers to the freed, and possibly already
->>> reused, folio: the next access through that PTE will hang, or worse.
->>>
->>> Further, if ksmd scans the child, rmap walks will not even find the
->>> parent's VMA: the child's rmap_item references the child's anon_vma,
->>> which the parent's VMA is not linked into.
->>>
->>> Let's fix it all by refusing to convert a folio into a KSM folio if it
->>> might be shared with another mm. When merging two folios that are not
->>> KSM folios yet, try both directions: as long as one folio is not shared,
->>> we can merge.
->>
->> Hi David, two quick thoughts:
+On Fri, Dec 04, 2026 at 02:44:55AM +0100, Karl Mehltretter wrote:
+> On Thu, Dec 03, 2026 at 02:05:19PM +0100, Peter Zijlstra wrote:
+> > On Thu, Dec 03, 2026 at 02:50:42AM +0100, Karl Mehltretter wrote:
+> > > I'm still wondering about migrate_disable().
+> > > 
+> > > Unlike try_to_wake_up(), the push stoppers call select_fallback_rq()
+> > > before taking rq->lock. If p is running on another CPU with migration
+> > > disabled at that point, is_cpu_allowed() only checks cpu_online().
+> > > 
+> > > Could p then re-enable migration and move back to rq before
+> > > rq_lock() in sched_non_preferred_cpu_push_stop()?
+> > 
+> > I am not quite seeing the race; everything is serialized by p->pi_lock,
+> > no?
+> > 
+> > Draw me a picture?
+> > 
 > 
-> Hi,
-> 
-> thanks for taking a look!
-> 
->>
->> 1. Dose refusing to merge two CoW-shared folios might reduce merging
->> efficiency in some workloads (e.g., QEMU)? 
-> 
-> At least not for QEMU. QEMU doesn't really share its guest memory with any
-> children, and fork() is pretty rare in QEMU nowadays.
-> 
-> QEMU sets QEMU_MADV_DONTFORK, unless for qtest (which KSM doesn't really apply to).
-> 
->> I' wondering if we have another
->> approach instead of blocking it, could we store the original folio's
->> folio_anon_vma() (and linear_page_index) in rmap_item under the folio lock
->> and drop the addr check in rmap_walk_ksm()? That would allow rmap_walk_ksm()
->> to find the parent's VMA even without VM_MERGEABLE or after mremap().
-> 
-> No, having KSM folios in processes without VM_MERGABLE is the real violation,
-> and we shouldn't hack around that.
-> 
-> In this fix I keep it working as long as you don't have two pairs of COW-shared
-> pages. If something is already COW-shared, it's effectively deduplicated already
-> using a different mechanism.
-> 
-> So really only what's disallowed is converting a COW-shared page into a KSM page.
-> 
->>
->> Or does exposing KSM folios to non-VM_MERGEABLE VMAs still break too many
->> other mm assumptions?
->>
->> 2. If blocking two CoW-shared merges is the only viable option, it's deserved to
->> explicitly document this limitation in Documentation/admin-guide/mm/ksm.rst.
-> 
-> I think this was just one (of multiple, I'm afraid) major oversights by the
-> authors of KVM.
-> 
-> Let me see if I can come up with something for the documentation that doesn't
-> sound too specialized.
-> 
+> Here's one from a TLA+ model of your sched/urgent branch. Very
+> unlikely in practice, but rc5 doesn't have it.
 
-I ended up with:
+Ooh, you created a TLA+ model for this? Valentin was looking to update
+his old one. Can you share?
 
-diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
-index 8968ae3f55c0a..079db28bfc5b4 100644
---- a/Documentation/admin-guide/mm/ksm.rst
-+++ b/Documentation/admin-guide/mm/ksm.rst
-@@ -27,6 +27,9 @@ KSM's merged pages were originally locked into kernel memory, but can now
- be swapped out just like other user pages (but sharing is broken when they
- are swapped back in: ksmd must rediscover their identity and merge again).
+Christian is keeping a git tree:
 
-+Note that KSM might not merge identical pages if each of them is already
-+shared between processes as a result of fork().
-+
- Controlling KSM with madvise
- ============================
+  https://github.com/brauner/linux-formal
+
+with various validation bits in; we should get this there.
+
+> Four CPUs, !PREEMPT_RT. A is non-preferred, B is going offline, C and D
+> are in softirq balance passes that started while A was still preferred,
+> and A has queued active balance work on C.
+> 
+>    1. B: sched_cpu_deactivate(), synchronize_rcu() starts
+>    2. A: npc stopper preempts p, takes p->pi_lock
+>    3. D: balance pass pulls p from A
+>    4. D: p runs, migrate_disable()
+>    5. A: select_fallback_rq() returns B; p is migration-disabled,
+>          so is_cpu_allowed() only checks p->cpus_ptr and cpu_online(B)
+>    6. D: p does migrate_enable(), gets preempted
+>    7. C: balance pass pulls p from D
+>    8. B: grace period ends, sched_cpu_wait_empty(),
+>          stop_machine() queues multi_cpu_stop
+>    9. C: active balance moves p back to A
+>   10. A: rq_lock(); p is on A with migration enabled,
+>          move_queued_task(rq, &rf, p, B)
+>   11. B: sched_cpu_dying(): "Dying CPU not properly vacated!"
+> 
+> p->pi_lock doesn't cover the migrate_disable()/migrate_enable() fast
+> paths (4, 6), nor the load balancing (3, 7, 9). D can pull from A
+> because its pass computed env->cpus while A was still preferred. C's
+> queued work can't run before its pass returns.
+
+*groan* quite so. Although I had to draw me a picture while working
+through this.
 
 
-As announced, I'll resend this series in a bit.
+CPU-A		CPU-B		CPU-C		CPU-D
 
--- 
-Cheers,
+<p>
 
-David
+		sched_cpu_deactivate()
+		  synchronize_rcu()
+
+<p -> stopper>
+  sched_non_preferred_cpu_push_stop()
+    lock (p->pi_lock)
+  						<softirq>
+						  sched_balance_rq(A)
+						    detach_tasks()
+						    attach_tasks() // p -> D
+						    
+						<-> p>
+						  migrate_disable()
+    cpu = select_fallback_rq(); // B
+						  migrate_enable();
+						<<- p>
+				<softirq>
+				  sched_balance_rq(D)
+				    detach_tasks()
+				    attach_tasks() // p -> C
+		  <GP complete>
+		sched_cpu_wait_empty()
+		stop_machine()
+
+				  active_balance()
+				<-> stopper>
+				  __active_load_balance_cpu_stop()
+				    // p -> A
+
+    rq_lock();
+    move_queue_task(rq, &rf, p, B);
+    rq_unlock()
+
+    		  sched_cpu_dying()
+		    WARN!!
+		  
+
+> The grace period waits for both passes, but not for A, which has already
+> reported a quiescent state for it.
+> 
+> The !is_migration_disabled(p) check Sebastian pointed out passes in
+> step 10, since p is no longer migration-disabled. rc5's __migrate_task()
+> would have refused B; commit 22bdf9cf90ec ("sched: Plug hole in
+> set_cpus_allowed_ptr()") drops that recheck.
+> 
+> For this you need:
+> 
+>  - A's stopper delayed between steps 2 and 10, past the end of the
+>    grace period;
+>  - C and D to stay in their passes until steps 3 and 7;
+>  - B's cpus_write_lock() to not wait for a grace period. It comes after
+>    the governor cleared A from cpu_preferred_mask, so the previous
+>    hotplug operation's rcu_sync grace period must still be running, not
+>    wait for the passes, and be followed directly by B's.
+> 
+> I also reproduced it in QEMU on sched/urgent, with debug hooks that
+> busy-wait at those points, pick the CPUs to pull from and force the
+> active balance. Apart from the waits, the migration, locking, RCU and
+> hotplug code is unchanged. All five runs hit the warning and left p
+> running on the offline B; my test task never blocks, so _cpu_down()
+> never returns.
+> 
+> Doing __select_fallback_rq() under rq_lock(), after the existing checks,
+> should fix it. I ran the same test three times with that change: p goes
+> to C and the offline completes each time.
+
+You mean something like so, right?
+
+---
+ kernel/sched/core.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 514c4b529024..22f61b76b70e 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -8452,9 +8452,8 @@ static int __balance_push_cpu_stop(void *arg)
+ 		 */
+ 		context_unsafe_alias(rq);
+ 
+-		cpu = select_fallback_rq(rq->cpu, p);
+-
+ 		rq_lock(rq, &rf);
++		cpu = __select_fallback_rq(rq->cpu, p);
+ 		update_rq_clock(rq);
+ 		if (task_rq(p) == rq && task_on_rq_queued(p))
+ 			rq = move_queued_task(rq, &rf, p, cpu);
+@@ -11361,9 +11360,9 @@ static int sched_non_preferred_cpu_push_stop(void *arg)
+ 		 * subsequent validation of task's current rq will help to
+ 		 * safely bail out.
+ 		 */
+-		cpu = select_fallback_rq(rq->cpu, p);
+ 		context_unsafe_alias(rq);
+ 		rq_lock(rq, &rf);
++		cpu = __select_fallback_rq(rq->cpu, p);
+ 		rq->npc_push_work_pending = false;
+ 		update_rq_clock(rq);
+ 
