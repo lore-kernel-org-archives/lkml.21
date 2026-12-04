@@ -1,56 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413352;
-	b=4+UQMe7YRC6hbKxHgXAqGoKw3/6O/PKcrB5YEZ0+iltGOCBUjPtyMjkY8+9yKXxvBtf8
-	 9uTZ68N5qRCxRUdWqW21jhd2EMCtc0q8QXMIuQvGR4NPjASYj7mn0MclNZfN1BrGwovmm
-	 OhEDANM+7BWYC/rfxCTGAr/JAISB5eUhUTpue9gPP1r6oDeEgBp0c9GerJgRElT/ofowp
-	 HrmQiUo3Lu2nKwZWwU441QHyU1WnCjySTUmom11bgbKXBwadL6UP2QhM5jujuQutA5CEk
-	 iChGMI58UL+Ur05RMXUo+a+YBWMlDnhL4XUnVpO3MyBAEpu0YeoW8IBcBdI/9zvZk3g==
+	t=1796413353;
+	b=ILNhhx3j4tAdrktoUyUOZQPSkW+8JCD3ftAhztY1DrgPFG/9EXC3OJuXuenSsupzKPwy
+	 9cDF09M32gLiXRC3GnQBwIywkhMmPL77Kzz37w6bfdM5DJ9QuSaPqhPQLZcp215rLNS5S
+	 dTD0uYljtAOspZ6+/ZauFV8o1qu4gost3r4hi82vJ9WZWkP7C7y5L96WjS1cBRB4tGkeX
+	 nYKhv0Liir1l5jcDyQ6rCtef0D+VVnLL9e29Cx0/m0imoNeIZEtUVVu3izyJIIQXNbfAG
+	 CauNl2og7aRu7gT+7jDnjjJpgkOVxgG2Bb+UVq5tqbiZaNiA/pRGGQAuUqQhyBqgfvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UST8+d099RiSGGiIWUunVJ34SyJ6V5Pm78iGlgnAAR4=;
-	b=x/xbuV24xjXdM7vw+GtU8FU6wK4tRzuZYukeME0F1eNhU9BbYgxhg5Am0eDbNdE7Z8hP
-	 qwg1VsJXwkOR3pxGusHvSP9JmfgdUXjXsbsqBBhrmLPlwpzkzQN7tpr56U83hPa9IKsqO
-	 nZA1ogGJ2e+tFSJha8xGCteYY7+txxI8Nq9i6gCQ1s45QpgOs1Zhg/N0wO73jjUO0M7+a
-	 r0eSQx5b0rueyJ61EIi0Mp5U+SV+CIBhWDyMAesbznMdc81oNL6VXMQH9jf1eQ7vbGjQ0
-	 sMwGiaU+iJW3gjUyGPy6dRPZ2vE+n4oG2+0f4h4Ckwm0IYkQ5/dC4c9EeENuUo+q62Q==
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
+	b=VIVAajRuarSFnHpm4qThi9cQNk9rtmjWioobWs0DP5I9Uu2iIOy2pBOHTHj/EMo/utn/
+	 c51QDJ0BOWeAKid2XWFTb5a/XOtQ/sl23OYT0ui0PRwvjhsDkfHxiOlUM9hkMRIp5RMke
+	 bAP12L9rzsq+lJuuhnkEm2qoBctLLcXQDc+XWhvelXbTzLp7XYCC3L6etdC+7uah6GW0w
+	 GnPRrGiL1M+J2vm+Ya3QOWlwN83CrMnFFv0gp38WypH2zOKokQPhD2DSChMTc4dF6uuzP
+	 uAOn37lZOeNiqBBo7bXoTGRzXTBuypwHlTYDbWkAh2kOMfLadVtblZlDKc+96PGvQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RGeExY/f";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A63D606A683;
-	Fri,  4 Dec 2026 19:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A6B6;
+	Fri,  4 Dec 2026 19:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGeExY/f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFF241F00A13;
-	Fri,  4 Dec 2026 19:42:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61C711F00A17;
+	Fri,  4 Dec 2026 19:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413352;
-	bh=UST8+d099RiSGGiIWUunVJ34SyJ6V5Pm78iGlgnAAR4=;
+	s=k20260515; t=1796413353;
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RGeExY/f0r9ySmgw6vMNwYN2v/DXJAMOWGJu+MTiLKxCcU6+v+6l27qpdeURwuMuR
-	 J3uJ9KcVzNhfcw135OsjWX8O9/X2M1l/DOB7myh5Y8p3DuYAo8/PCJAjpculkhxjxm
-	 KlJ3S5haiQaH66LXGHOe6Adat7OsYYW6bdFBCUeftuySGqX3VqJcTKK5FfrpLyqank
-	 JYDuA44UJzvFPzKlxRw75ExzHHDOC409H1giCCy0Njlt5idEEZRx2sSJA3btwRwWHX
-	 x7cJBSgBcs1Jw9h5JEXLCDZq5XE6zUKGlRgxxsF6wJf0QjJr9jViKO5mM7ovo5bY5q
-	 S3hjYYQxbQJBg==
+	b=N8gP3jtAHTR5pYE3krJVh/CNMjrOfpvYpP9dzqqK3VZ4Tk3NTzdK2DT+wL+/FW2fN
+	 Zvcg0bgWZHn+3E3PpDkqIisNk6roI5yBDCS6PA2DKvKlXnxgQzdT2Wpq6NjiztpQPz
+	 OOwYln6DUiCF3nocJs9R9gZnSEZnYPdFmXshwoAogGg7s2+MUkUBnGDK1xqx3YrjND
+	 bWXkh+vec1uRlKncOBH4/rIkUiQjm1kEDKSTTo++qEhihw0q4EZH7LYXYH9y9zJJYM
+	 ycBZewmiA4cwfRtHJW9ZY4RfeCeN1UvEmwQoj0rdNW0S2bN8bjOhwP+NUyPnB4fLFf
+	 +w063NO2pxsCA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Oleksandr Suvorov <cryosay@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2] soc: qcom: cmd-db: bound database walks to the mapped region
-Date: Fri,  4 Dec 2026 13:42:07 -0600
-Message-ID: <179641334351.1124094.7881771314712623096.b4-ty@b4>
+To: Casey Connolly <casey.connolly@linaro.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Fabricio Akio <fabricioakio@gmail.com>
+Cc: Robin Snyders <robin@snyders.xyz>,
+	David Heidelberg <david@ixit.cz>,
+	phone-devel@vger.kernel.org,
+	Richard Acayan <mailingradian@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger state changes
+Date: Fri,  4 Dec 2026 13:42:08 -0600
+Message-ID: <179641334329.1124094.1272201683424242276.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261014182121.3624604-1-cryosay@gmail.com>
-References: <20261014182121.3624604-1-cryosay@gmail.com>
+In-Reply-To: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
+References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,23 +77,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Wed, 14 Oct 2026 21:21:16 +0300, Oleksandr Suvorov wrote:
-> The command DB is read from a reserved memory region mapped with the
-> size given in the device tree. The per-slave entry count and header
-> offset, and each entry's data offset and length, are taken from the
-> blob and used without checking them against the size of that mapping.
+On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
+> qcom_smbx does not handle the charger's chg-state-change interrupt, so
+> a charge completing is not notified and consumers can keep a stale
+> status. Allow the interrupt in the binding, handle it in the driver,
+> and describe it for PM660 and PMI8998.
 > 
-> cmd_db_get_header() walks rsc_hdr->cnt entries for every slave when an
-> ID is not found, and cmd_db_read_aux_data() and the debugfs dump return
-> or print len bytes at a blob-supplied offset. A count or offset that
-> reaches beyond the mapping makes these read outside it.
+> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
+> tree: each charging-state change is notified and the battery status
+> follows. The PMI8998 patch is untested on hardware.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: qcom: cmd-db: bound database walks to the mapped region
-      commit: 64f8b77e81c23b2f8cea10e8e71a44c87e05a929
+[3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
+      commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
+[4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
+      commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
 
 Best regards,
 -- 
