@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399613;
-	b=LjciEcsHS8D+dtarw0ba+PBtAdkVTJtEMYfpbKgRljd8gtvP+JIN2HTTzHfZ/LeJKEfU
-	 rBl/Ivos7myd58mSJSB6HVd18Hbosj+YPHfcvcHi9/B5cCb+UZxCM+wiYkCUOAgO2zT1N
-	 Gi4xhVV7Cq2E2YEtbRnVUbMf/bMzVRFILdKlroCZHbyrkNCpUb0SRqYH+kn3RKA1d6OY3
-	 TX4LozYCYbtMK4BZdYAGvKVlsKnyJILNslLUJUijc2vasI2bVQye8jtaLmrDCmmsy4SVh
-	 hOv/eQa6kuSySH9raNbgtKB04cXKEhGlh5J8bPx4OKXFzVm9IrurxETBbQLd9GqAWRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399613;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796399610;
+	b=5U1xbQo5tRiHhIq2VArLYF+Ga0DxKsZGHGq+dm4qutSexnuSqQkytoAEXsvov4MLz9/Z
+	 RFJbrXXwPz5+k3pHw9R803+hqGFXke5ZLL5kVRMFUmksHcVITvL13OUbMECawB+SE0KHE
+	 URKdIJlKknWGhxZFgbO9ltD+LyBnfKlgcD3EXo/4SK6kPGktKgPT+hiECeeultyeDGaKV
+	 uSqjJ5eYgpzqpQ1nu16Rdp4V4F9trjlLFunTIWqZVvHWOzNRTXWZ/W+vayPAG/rjmvGpt
+	 mE3+Fjv0qYSVIVyejLd7G2tK4UDi3DeEJDiLBVnDeJfLwig33ERqAX7EglYIdWsd6Xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=RVl74utLkIz8HBULC+SN5XmaoV4KzVDy4KhovstXKDs=;
-	b=ZWgOTkDHOLSQ3cKooTTTEq4Rsv4PqdsSA3FLNsGo1TM5vTnAN1n+syUWsbhuLjgQgosP
-	 djDo6GIlWU3fw/Yf7lJicyZ/TzkAFYSBXwN73OBKIOhCssV4bpf3zAb8O4cI7BN2FKxWF
-	 V7ZMVQ3f/guzJqUsbXBxk5mU44oIpuzTraltqowpnu0RMuxtr/UzdTP0mVa7U6phfUWSc
-	 dJjvPGcOu8/exqVEwHHd/SDXPimyOiClvCzrPgtlyfLNKkYCu0QC0FOPsZ5iqQpz/HP37
-	 J3jA3P7p9qfLhGBI93DZjnsfefQwcWYyoW9huOVEK9rBMDnAGGQiHOUotOtygJQqGOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N9iJnTen;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+	b=Zook1pPxIEXBRZ0hDf7Uhp6I2NaWPmpLDGWFWkBtKK0P0uwgHpLvMC8AglY1Uf6eZ/wQ
+	 OTpM6oPsMA0KM6zI1ldLiFNk1kR73I+TZjRcu2wT+ErwW2Aj3wGrUdja9W9YC3drLLuK4
+	 lw1Os/7A6vYTI5VjUFM8k4slpwFQ/Ylemyr4j6EfJ0UF7z+Q+eLQSG2Vko5SsyZlgc/1r
+	 vw+CfrfIK94TnfzXaR/69ebidV/NmxRv81bxFgFNED8pcQny/kiWFvSfmHUZ0o/kTIlx6
+	 4A13id4IAiAKyHp1ZiNu0JKAC2qBoHBC6UCvfYNf34mdRyJiYOTN3d/LoI219F7THYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8nzdIei;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18A760A3822
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B18A760A3822
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D68A60A2610
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D68A60A2610
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N9iJnTen
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-49d05d51553so7923415e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8nzdIei
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4d26094beso9490977b3.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796399608; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rVU1/i+Upfb1jPOkRHiWo7wSRoFijniH7NxiYbSQmDLmZ+v0BFxnd6zbaXkOwks7XD
+         7NUv+laiVUoj4W3I/GgKCULtHRlM62XH5KSmNi8Xu3v421ibq34OnSxIJzHsHrMB+OJ7
+         j+Jcg6l8edQdm9N1BpLdK3HiVwrC4J/rrz5eIoJxtS7JuUZiKk5zcfkQOpLeWz+gWtTk
+         tXl/cbdWJxP+/NNUci+zbAuAeEEHivRyPzD9EyC/1b4xE4vppYaj0jwjycJZmedmZiUp
+         OJ81YOUVAMB/8ByP+b5FLVFVpwSr/cNZfeqmcsHkMYhPRp2TuwCVeUCiQR+qQE3sAc+4
+         RPyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+        fh=dgdj/cUcNC2RVCuTKPa00MyT0ySPYsLIPSA/xq4i+wg=;
+        b=GH0CrJho9v2gtt+NS4zN/woeQ/IzozY0PBFxhBuL5Fz+l2tM/z2LzjolgRnlCqu2Yp
+         NJ8Ow+LwcsNRuDaRW+FpbhwHhVkgybdp9+spmOPosR9TL5ac45nVQM7q/aHe+LvHqDNi
+         bauX+oGHKM/712ViH5jvA1ATbktjm+Gq+GmQXGS1/9L849Es/MupY7HJUb5c4r91eYJE
+         iNpDg9b9+JfV4U7+7T9rLSlqynVA0mmMUY5lQNAmGsjapXMB1/sOb/b6/DGVQp1LKl7G
+         twqehJLw3G1lZsXHIHsWDv6qDaXnAu53OE1SUcGTcjNjWD8gRbG48YDQ/7qkMcOKD1ac
+         Qv0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399611; x=1797004411; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RVl74utLkIz8HBULC+SN5XmaoV4KzVDy4KhovstXKDs=;
-        b=N9iJnTenJd1S2Gsuzv8yBxywHzckj6qSZ/bac9gNanuZyJGVuYzgDqPZ01h3i8n7mp
-         vzsBuXMHLAGU+jJDkd5jUlan2wN22XQyxxR3qQXsfzxAVzOKeXlODZrqASjEzLTW94Hr
-         sLoIAF4G1BJB7LmM4bgROd60p73X/KWl9EBP5Nth/aww6FD03YxtEnf0o7swttuQOQFD
-         gbTGzezNijKmKqg8Blsc+kZWp6mZ0hgLTX7U2EeFY6Y/LJKsF9stFSmFVYMPbJWzbjBV
-         1a913G6ai58M5RMZKLdwcBy02YOni07dW0fG73YsuIlBMraE4GdnFpQlSIkts0X1CMgp
-         cCdg==
+        d=gmail.com; s=20260707; t=1796399608; x=1797004408; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+        b=i8nzdIeiNXFvzy1A5qgj5NKPp/YG7jszE6egca7z1pWnWsjWHN+fmoXIlFPhh1ESao
+         hzr6iJhbGVJtOxFCx704pTcztPXbKs9wL0EYTehWihPLVbeCrupYducaH/1rfgMk2rP7
+         QSYUs7QppW0aOuASlrLaPAkVe5/OX/U01xyVKCEY6nxZ52VZkWDQfFl4h636sqfKfQO2
+         UUhriHhwq6hNS+XsDAtzH+wxQInfSnupb4nIIKoC/cs08foaWk2hfEa9UIstArxsM4/H
+         0+vAXtv/11jvjSYLzfN+SJnZ4jNtRM762h7R/D2PlwgZJ0ITHmh7RA2GVK3GmkpubxdM
+         cI7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399611; x=1797004411;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796399608; x=1797004408;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RVl74utLkIz8HBULC+SN5XmaoV4KzVDy4KhovstXKDs=;
-        b=ew6ho4LFFRiJWsnPtLp1x/EeVtDP3E5DhGSxegvCJHu7kBv0H0MJm2NMfkhZjxAVgo
-         CV2ZcjZGdv2Cc5DkHwxH4Gr4rYH/zpFicw8OUWJF7hk8W+y0Dskhr/AegU4LbqFvt4ZW
-         H2MD937mQvX5A1hQ8ikpe1TbZ9d3Q3KSG+u779hFmTV26v4Ngb73adao96xeaUFJXloO
-         hmSyU0ibD0aIeoV8XHrJbEbN61hn0PzuoapaC4Yu8OoALucWW0mOuw5mk8K8nVhInIeQ
-         FF8O1NeExW/sS0sM3Mf3ll8oxMiunW+AYN1TTiX/zPH+Pk3xubZOkSgtkwQJDN5B186o
-         x1og==
-X-Forwarded-Encrypted: i=1; AL+hErH0MTMUNwYgsZft2VyZXd5OqUdNPwRqtOp1TDqKsK9iHgBswp8PKhd4N6vwwt3TGB/z5N35oxJFplXkNtY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YAaSRv4X8AMoWOWubqz52AQvSk/jwAd8WGwv7KvsnnuanPvxQ
-	je/Te5xuxqaP2lYkpHqLWgC3hrZM57oEZDv9kAXVplfqVPcYumD70wowPSUr7MucjBY=
-X-Gm-Gg: AZFdTZfgyd/HD437KWhFSsI7gBgenMqw8/IJrf2GY3RfVU9JQPHU3xu+z7SSfg0scc9
-	RwEmXv3gAR18fWnPNBOiFlJzcQaydEfueEj43CsHrPfhHn1QnfEY6cv0QpoIM8wpRTQ/EybTtIR
-	/0AWeAgCD8bZ27hPnz4W92pCt+0F9raaOMOlqA8aNSH9gJUWWXOCCsUsRsF+ZAckhFk+ikdxzd9
-	UW4sXCOJCSxEZ31D5MemXWTB/P1RrmyiaKpVbj1DlKqXt0f8BZwUSulZ12KXZfNHMHs6LyVBIuL
-	fkXcXc3R7JSAkSezUvQZfG5ap7BS2FsT49IJRjWMJnp0sTTamUeVZxuBQRPSQOFMTMI830BbM2d
-	qx69PGL25oOz9RmxN+GwLXrf0Nk7sMDkE34e7edEI/H77MyWlsRdKZ8NzKLNhOzSaEwRqSxAU/R
-	EKShcem1pOOQk+yIK4B9xhPVfg4FiL5rSLU7A8tnHPOFxcd6P7Bxv4ujkr4apWuzNy6dM3NLALN
-	6XVtgbfzaIXCCeb1gnAwHHeStjScsYmRhcqpzM9rVAssS5Ik2HLaRqEAdZ6pHiNJw1cHeAGB3d7
-	R+5I9M7cnjp+F6AY7Y46K8FYtb9TmCwobdIZAxKJQQaxUZuH5uED26jk/XDRnBgvBfcp0mZW
-X-Received: by 2002:a05:600c:1d05:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bbeb8d2315mr50209375e9.20.1796399610921;
-        Fri, 04 Dec 2026 07:53:30 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:30 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:17 +0100
-Subject: [PATCH v3 09/19] ASoC: qcom: lpass: add support for optional WSA
- interface
+        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
+        b=MfbGA8BmZsNe7wdt8sZG9JgR0lVCPh8yOdaZ9kLrLA6Oh0NbSPkz6qcu8JJYI4iVAy
+         274PLFg/+I2MEC/Bk3Bu2fu2kc/BFq2Ov1UIcTG+OF9lHGB6N2VwoVxKsTMffWbCXc7t
+         lFDceAif0uQHiQB61+3KB1Fv0wGVRAauMyqSe1E51VAp3FV8NuUnNiVssHwElI3g4EWo
+         aVWJiFk+ysy24Bhxx7zkb5w6Br3A6Me3Fx2Wrxdr4XCONJI7jjtx/8eA5PrITjs5E9Fu
+         bK7QgQWxMdhyDc+yAMSKu7g91IUL0rMPYrFV4jKOGX9PAexENuHXskfx61wDGukmXu4W
+         Tnng==
+X-Forwarded-Encrypted: i=1; AL+hErG8r8M81ueIAlREjvGtRPnAhSiBGMH83OvP3kIq93Jn331i55fGhsoplnXbLLWoGxsVILTj3B99aOfBtqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCWw7nq5Lr+DryDUufkDyE8hk3OGID3XG5qpiAqK1t8+pEx+U+
+	xlG7Ds/8nZCFi+dUvPQfizJokazt5pKjM8NiULdOp8JjtkmqhG+sSBhDbW6E0Rf82uWCMhqchWy
+	75X32Co/1tXmaMLHbq9BXYa6w1vDtzqA=
+X-Gm-Gg: AZFdTZed2qeV3xKHea3v7+A+u4SxQKvSRuEG7jvA7MSBTJvuznCuXiosSH+Z55BP2KV
+	qzVPci++ny7lY4zUYuie2hLDZRsAlm8wxCaU0tGTtCoJOTLW5zgUYxp9VhH6tVmPdiJUgdpsibL
+	3mmygcZ2suCAzAAAedEXxU7zixlVSFw7uF30qV0q12tDW1mFT+c8EB5SjLdhdXnK0tCU6oFUxQj
+	wCrDFcGyf0hZD26ed4lMvJE2M898bYCOcGoL+YKPvoPZVqE7ff7M7pbpbbACmFtLN+hEsn+R0AK
+	GgDiY9489vhaOjN31PliAVMEAVL2x/1CWm7NfrdWVmCcN2gH093WMrbt/RcTzOq9UC0KqySg3KW
+	+qvWg/oBAoQ3gWj5vMb4kDdg+TqMzWZkgCOz7tJMaI0efOt7LiIB8fK1hvtYVKsR3MAhx3H5N01
+	rvD/jx5WxML7rWniJfIt7SLpzygYDR4qAmFMbl6CCtjUGNZoqpDnJOONiP6DViV182B2PZ5PYFZ
+	DbYwsOp
+X-Received: by 2002:a05:690c:3510:b0:8b1:f47:9c07 with SMTP id
+ 00721157ae682-8b660d4724fmr13560907b3.25.1796399608451; Fri, 04 Dec 2026
+ 07:53:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,749 +106,300 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-9-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
- Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=26210;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=p5/vwpX8rwJqzDvi7V9uvSf+ZrRq1E9QBWZJvQBIrUg=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHteZeh1zemcJL5MIcH1onnG9G39HAq+stQTqzY
- 63e1EFmJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7QAKCRB33NvayMhJ0YH5D/
- 962JgtOuZvBBq2oFHngE0J/ZzplgZBkprcPQlmqX6q6lied6c/0wdJmcIVTD1BI+n5vGXanQ6bGp5P
- dFwCducjL7E8oykq2ilJXUcjil1pG2r+apyMur4fApyGoGQFlX3oDlxSD48SY3MA0fCopDX3mqcnGa
- voGfp/fn2nWRZgU8RNHjFgTWIe/3CmMyEtsc6Jw1co8K/vnmcnFKnzKpUnRd7evYOFoPldcBQYes8z
- VHD2fOurH6W4Oj6YGissBDBfYR5/dA6jj6RBLMyPl0jOsmNjuJvuKsI7bGw3t9sb8zJiZR+BNUJgHq
- /2jpadhw2NLO1qlpuwidbHfYLNKSaNVc1S9j2wzlf6St4LUpRClXia0DVJ5evrsnMebiuHIHgkOYqS
- 2ukUr4aV/xiV7lGEmltAunXrMecXG05kz1EuwBDlPUPw9mvlso86xZVq9hopcEe1GAmZaKJbO1Nzv9
- p6wV8TBW4VpsweU8qUP9+WhUc7frWUbvxIaXciAiIlxRDNhb3uMTiZHKbfsHFHH7yGjZBT7t4Hq5xA
- K83FTO4WQNWBxI3ouwJRewlhXd3divkWJFeW6F8yXvfWsVCbcW8f109COpUdKAsLzvbILBpnqYPDV8
- k48XE1KEGk6oB4BvC1Vda3Q0MPrzVIwYB9DrpVttuxu14Jf72CAkwxJ0ZsVQ==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com> <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
+In-Reply-To: <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Fri, 4 Dec 2026 10:53:17 -0500
+X-Gm-Features: Aa3M54rc1EQFYyAxM5JwsOS1uomEKEUarhnZKurOBoDTSwDICueLvz3xF0TD0KA
+Message-ID: <CABBYNZ+FRuQ8Yw7ZNFZ17nra6h8XNne+xLsmKqkm=CUorqbe8w@mail.gmail.com>
+Subject: Re: [PATCH v2 1/5] Bluetooth: hci_qca: Add auxiliary driver for PCIe
+ M.2 modules
+To: manivannan.sadhasivam@oss.qualcomm.com
+Cc: Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, Alex Zhou <alex.zhou@nxp.com>, 
+	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
+	linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	Wei Deng <wei.deng@oss.qualcomm.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Rahul Samana <rahul.samana@oss.qualcomm.com>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Newer SoCs have an additional WSA LPAIF used to driver and
-additional soundwire bus dedicated to Speakers.
+Hi,
 
-Add the necessary plumbing which is very similar to the
-RXTX support used to driver the WCD soundwire bus.
+On Mon, Nov 30, 2026 at 7:20=E2=80=AFAM Manivannan Sadhasivam via B4 Relay
+<devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
+>
+> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+>
+> The QCA2066, WCN6855 and WCN7850 combo modules expose Bluetooth over
+> UART. Since these modules are attached over PCIe, these are not described
+> in firmware like devicetree. So these modules are discovered at runtime
+> over PCIe by the power sequencing driver, which allocates the UART serdev
+> and creates an auxiliary device carrying that transport and the power
+> sequencing target to power up the Bluetooth function.
+>
+> Add an auxiliary driver that binds to this device. It reuses the serdev
+> provided by the producer, brings up the controller through the existing
+> UART transport with hci_uart_register_device() and drives power through
+> the sequencer obtained with devm_pwrseq_get().
+>
+> Add a shared header describing the auxiliary device so that the power
+> sequencing driver and hci_qca agree on its layout.
+>
+> Tested-by: Wei Deng <wei.deng@oss.qualcomm.com> # QCC2072 over UART
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
+com>
+> ---
+>  MAINTAINERS                       |   1 +
+>  drivers/bluetooth/Kconfig         |   1 +
+>  drivers/bluetooth/hci_qca.c       | 105 ++++++++++++++++++++++++++++++++=
+++++++
+>  include/linux/pwrseq/pcie-m2-bt.h |  38 ++++++++++++++
+>  4 files changed, 145 insertions(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 09713dc4c6a7..d670f691b6da 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -22219,6 +22219,7 @@ S:      Maintained
+>  F:     Documentation/devicetree/bindings/connector/pcie-m2-e-connector.y=
+aml
+>  F:     Documentation/devicetree/bindings/connector/pcie-m2-m-connector.y=
+aml
+>  F:     drivers/power/sequencing/pwrseq-pcie-m2.c
+> +F:     include/linux/pwrseq/pcie-m2-bt.h
+>
+>  POWER STATE COORDINATION INTERFACE (PSCI)
+>  M:     Mark Rutland <mark.rutland@arm.com>
+> diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
+> index b18482b5677f..c77f526495e5 100644
+> --- a/drivers/bluetooth/Kconfig
+> +++ b/drivers/bluetooth/Kconfig
+> @@ -258,6 +258,7 @@ config BT_HCIUART_QCA
+>         depends on BT_HCIUART_SERDEV
+>         select BT_HCIUART_H4
+>         select BT_QCA
+> +       select AUXILIARY_BUS
+>         help
+>           The Qualcomm Atheros protocol supports HCI In-Band Sleep featur=
+e
+>           over serial port interface(H4) between controller and host.
+> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+> index d51db761f5a6..1212520ab6f0 100644
+> --- a/drivers/bluetooth/hci_qca.c
+> +++ b/drivers/bluetooth/hci_qca.c
+> @@ -16,6 +16,7 @@
+>   */
+>
+>  #include <linux/kernel.h>
+> +#include <linux/auxiliary_bus.h>
+>  #include <linux/clk.h>
+>  #include <linux/completion.h>
+>  #include <linux/debugfs.h>
+> @@ -29,6 +30,7 @@
+>  #include <linux/acpi.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pwrseq/consumer.h>
+> +#include <linux/pwrseq/pcie-m2-bt.h>
+>  #include <linux/regulator/consumer.h>
+>  #include <linux/serdev.h>
+>  #include <linux/string_choices.h>
+> @@ -2920,15 +2922,118 @@ static struct serdev_device_driver qca_serdev_dr=
+iver =3D {
+>         },
+>  };
+>
+> +static int qca_bt_aux_probe(struct auxiliary_device *adev,
+> +                           const struct auxiliary_device_id *id)
+> +{
+> +       struct pcie_m2_bt_auxdev *bt_auxdev =3D to_pcie_m2_bt_auxdev(adev=
+);
+> +       struct serdev_device *serdev =3D bt_auxdev->serdev;
+> +       const struct qca_device_data *data;
+> +       struct device *dev =3D &adev->dev;
+> +       struct qca_serdev *qcadev;
+> +       struct hci_dev *hdev;
+> +       bool controllable;
+> +       int err;
+> +
+> +       data =3D (const struct qca_device_data *)id->driver_data;
+> +       if (!data)
+> +               return -ENODATA;
+> +
+> +       qcadev =3D devm_kzalloc_obj(dev, *qcadev);
+> +       if (!qcadev)
+> +               return -ENOMEM;
+> +
+> +       qcadev->serdev_hu.serdev =3D serdev;
+> +       qcadev->btsoc_type =3D data->soc_type;
+> +       serdev_device_set_drvdata(serdev, qcadev);
+> +
+> +       qcadev->pwrseq =3D devm_pwrseq_get(dev, bt_auxdev->pwrseq_target)=
+;
+> +       if (IS_ERR(qcadev->pwrseq))
+> +               return dev_err_probe(dev, PTR_ERR(qcadev->pwrseq),
+> +                                    "failed to acquire power sequencer\n=
+");
+> +
+> +       /*
+> +        * When the host cannot gate the BT power individually, treat it =
+as
+> +        * always-on.
+> +        */
+> +       controllable =3D pwrseq_is_controllable(qcadev->pwrseq);
+> +       if (!controllable) {
+> +               err =3D pwrseq_enable(qcadev->pwrseq);
+> +               if (err)
+> +                       return dev_err_probe(dev, err,
+> +                                            "failed to power on BT devic=
+e\n");
+> +               qcadev->pwrseq =3D NULL;
+> +       }
+> +
+> +       err =3D hci_uart_register_device(&qcadev->serdev_hu, &qca_proto);
+> +       if (err)
+> +               return dev_err_probe(dev, err,
+> +                                    "failed to register hci_uart device\=
+n");
+> +
+> +       hdev =3D qcadev->serdev_hu.hdev;
+> +
+> +       if (controllable) {
+> +               hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
+> +               hdev->shutdown =3D qca_hci_shutdown;
+> +       }
+> +
+> +       if (data->capabilities & QCA_CAP_WIDEBAND_SPEECH)
+> +               hci_set_quirk(hdev, HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED);
+> +
+> +       if (!(data->capabilities & QCA_CAP_VALID_LE_STATES))
+> +               hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_STATES);
+> +
+> +       if (data->capabilities & QCA_CAP_HFP_HW_OFFLOAD)
+> +               qcadev->support_hfp_hw_offload =3D true;
+> +
+> +       auxiliary_set_drvdata(adev, qcadev);
+> +
+> +       return 0;
+> +}
+> +
+> +static void qca_bt_aux_remove(struct auxiliary_device *adev)
+> +{
+> +       struct qca_serdev *qcadev =3D auxiliary_get_drvdata(adev);
+> +
+> +       hci_uart_unregister_device(&qcadev->serdev_hu);
+> +}
+> +
+> +static const struct auxiliary_device_id qca_bt_aux_id_table[] =3D {
+> +       {
+> +               .name =3D "pwrseq_pcie_m2.qca2066-bt",
+> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_qca2066,
+> +       },
+> +       {
+> +               .name =3D "pwrseq_pcie_m2.wcn6855-bt",
+> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_wcn6855,
+> +       },
+> +       {
+> +               .name =3D "pwrseq_pcie_m2.wcn7850-bt",
+> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_wcn7850,
+> +       },
+> +       { }
+> +};
+> +MODULE_DEVICE_TABLE(auxiliary, qca_bt_aux_id_table);
+> +
+> +static struct auxiliary_driver qca_bt_aux_driver =3D {
+> +       .name =3D "qca_bt",
+> +       .probe =3D qca_bt_aux_probe,
+> +       .remove =3D qca_bt_aux_remove,
+> +       .id_table =3D qca_bt_aux_id_table,
+> +};
+> +
+>  int __init qca_init(void)
+>  {
+>         serdev_device_driver_register(&qca_serdev_driver);
+>
+> +       auxiliary_driver_register(&qca_bt_aux_driver);
+> +
+>         return hci_uart_register_proto(&qca_proto);
+>  }
+>
+>  int __exit qca_deinit(void)
+>  {
+> +       auxiliary_driver_unregister(&qca_bt_aux_driver);
+> +
+>         serdev_device_driver_unregister(&qca_serdev_driver);
+>
+>         return hci_uart_unregister_proto(&qca_proto);
+> diff --git a/include/linux/pwrseq/pcie-m2-bt.h b/include/linux/pwrseq/pci=
+e-m2-bt.h
+> new file mode 100644
+> index 000000000000..39e7475d7962
+> --- /dev/null
+> +++ b/include/linux/pwrseq/pcie-m2-bt.h
+> @@ -0,0 +1,38 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + * Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com=
+>
+> + */
+> +
+> +#ifndef __POWER_SEQUENCING_PCIE_M2_BT_H__
+> +#define __POWER_SEQUENCING_PCIE_M2_BT_H__
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/container_of.h>
+> +
+> +struct serdev_device;
+> +
+> +/**
+> + * struct pcie_m2_bt_auxdev - Auxiliary device for the Bluetooth functio=
+n of a
+> + *                            PCIe M.2 module.
+> + * @adev: Auxiliary device.
+> + * @serdev: Serdev device representing the UART transport. Allocated and=
+ owned
+> + *          by the producer (power sequencing driver).
+> + * @pwrseq_target: Power sequencing target the consumer requests to powe=
+r up the
+> + *                 Bluetooth function.
+> + *
+> + * On M.2 modules exposing Bluetooth over UART, the controller is not de=
+scribed
+> + * in firmware. The power sequencing driver detects the module over PCIe=
+ and
+> + * publishes this auxiliary device so that the Bluetooth driver can bind=
+ to the
+> + * pre-allocated serdev transport and drive power sequencing.
+> + */
+> +struct pcie_m2_bt_auxdev {
+> +       struct auxiliary_device adev;
+> +       struct serdev_device *serdev;
+> +       const char *pwrseq_target;
+> +};
+> +
+> +#define to_pcie_m2_bt_auxdev(_adev) \
+> +       container_of(_adev, struct pcie_m2_bt_auxdev, adev)
+> +
+> +#endif /* __POWER_SEQUENCING_PCIE_M2_BT_H__ */
+>
+> --
+> 2.53.0
+>
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- sound/soc/qcom/lpass-cpu.c       | 123 ++++++++++++++++++++++++++
- sound/soc/qcom/lpass-lpaif-reg.h |  51 +++++++++--
- sound/soc/qcom/lpass-platform.c  | 183 +++++++++++++++++++++++++++++++++++++++
- sound/soc/qcom/lpass.h           |  64 ++++++++++++++
- 4 files changed, 416 insertions(+), 5 deletions(-)
+Netdev sashiko flagged quite a few problems with these changes:
 
-diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-index 308910744223..db7a0752edb2 100644
---- a/sound/soc/qcom/lpass-cpu.c
-+++ b/sound/soc/qcom/lpass-cpu.c
-@@ -964,6 +964,98 @@ static bool lpass_va_regmap_volatile(struct device *dev, unsigned int reg)
- 	return false;
- }
- 
-+static bool __lpass_wsa_regmap_accessible(struct device *dev, unsigned int reg, bool rw)
-+{
-+	struct lpass_data *drvdata = dev_get_drvdata(dev);
-+	const struct lpass_variant *v = drvdata->variant;
-+	int i;
-+
-+	for (i = 0; i < v->wsa_irq_ports; ++i) {
-+		if (reg == LPAIF_WSA_IRQCLEAR_REG(v, i))
-+			return true;
-+		if (reg == LPAIF_WSA_IRQEN_REG(v, i))
-+			return true;
-+		if (reg == LPAIF_WSA_IRQSTAT_REG(v, i))
-+			return true;
-+	}
-+
-+	for (i = 0; i < v->wsa_rdma_channels; ++i) {
-+		if (reg == LPAIF_CDC_WSA_RDMACTL_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+			return true;
-+		if (reg == LPAIF_CDC_WSA_RDMABASE_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+			return true;
-+		if (reg == LPAIF_CDC_WSA_RDMABUFF_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+			return true;
-+		if (rw == LPASS_REG_READ) {
-+			if (reg == LPAIF_CDC_WSA_RDMACURR_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+				return true;
-+		}
-+		if (reg == LPAIF_CDC_WSA_RDMAPER_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+			return true;
-+		if (reg == LPAIF_CDC_WSA_RDMA_INTF_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+			return true;
-+	}
-+
-+	for (i = 0; i < v->wsa_wrdma_channels; ++i) {
-+		if (reg == LPAIF_CDC_WSA_WRDMACTL_REG(v, i + v->wsa_wrdma_channel_start,
-+						      LPASS_CDC_DMA_WSA_TX0))
-+			return true;
-+		if (reg == LPAIF_CDC_WSA_WRDMABASE_REG(v, i + v->wsa_wrdma_channel_start,
-+						       LPASS_CDC_DMA_WSA_TX0))
-+			return true;
-+		if (reg == LPAIF_CDC_WSA_WRDMABUFF_REG(v, i + v->wsa_wrdma_channel_start,
-+						       LPASS_CDC_DMA_WSA_TX0))
-+			return true;
-+		if (rw == LPASS_REG_READ) {
-+			if (reg == LPAIF_CDC_WSA_WRDMACURR_REG(v, i + v->wsa_wrdma_channel_start,
-+							       LPASS_CDC_DMA_WSA_TX0))
-+				return true;
-+		}
-+		if (reg == LPAIF_CDC_WSA_WRDMAPER_REG(v, i + v->wsa_wrdma_channel_start,
-+						      LPASS_CDC_DMA_WSA_TX0))
-+			return true;
-+		if (reg == LPAIF_CDC_WSA_WRDMA_INTF_REG(v, i + v->wsa_wrdma_channel_start,
-+							LPASS_CDC_DMA_WSA_TX0))
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static bool lpass_wsa_regmap_writeable(struct device *dev, unsigned int reg)
-+{
-+	return __lpass_wsa_regmap_accessible(dev, reg, LPASS_REG_WRITE);
-+}
-+
-+static bool lpass_wsa_regmap_readable(struct device *dev, unsigned int reg)
-+{
-+	return __lpass_wsa_regmap_accessible(dev, reg, LPASS_REG_READ);
-+}
-+
-+static bool lpass_wsa_regmap_volatile(struct device *dev, unsigned int reg)
-+{
-+	struct lpass_data *drvdata = dev_get_drvdata(dev);
-+	const struct lpass_variant *v = drvdata->variant;
-+	int i;
-+
-+	for (i = 0; i < v->wsa_irq_ports; ++i) {
-+		if (reg == LPAIF_WSA_IRQCLEAR_REG(v, i))
-+			return true;
-+		if (reg == LPAIF_WSA_IRQSTAT_REG(v, i))
-+			return true;
-+	}
-+
-+	for (i = 0; i < v->wsa_rdma_channels; ++i)
-+		if (reg == LPAIF_CDC_WSA_RDMACURR_REG(v, i, LPASS_CDC_DMA_WSA_RX0))
-+			return true;
-+
-+	for (i = 0; i < v->wsa_wrdma_channels; ++i)
-+		if (reg == LPAIF_CDC_WSA_WRDMACURR_REG(v, i + v->wsa_wrdma_channel_start,
-+						       LPASS_CDC_DMA_WSA_TX0))
-+			return true;
-+
-+	return false;
-+}
-+
- static struct regmap_config lpass_rxtx_regmap_config = {
- 	.reg_bits = 32,
- 	.reg_stride = 4,
-@@ -984,6 +1076,16 @@ static struct regmap_config lpass_va_regmap_config = {
- 	.cache_type = REGCACHE_FLAT,
- };
- 
-+static struct regmap_config lpass_wsa_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.writeable_reg = lpass_wsa_regmap_writeable,
-+	.readable_reg = lpass_wsa_regmap_readable,
-+	.volatile_reg = lpass_wsa_regmap_volatile,
-+	.cache_type = REGCACHE_FLAT,
-+};
-+
- static unsigned int of_lpass_cpu_parse_sd_lines(struct device *dev,
- 						struct device_node *node,
- 						const char *name)
-@@ -1046,6 +1148,8 @@ static void of_lpass_cpu_parse_dai_data(struct device *dev,
- 			data->hdmi_port_enable = 1;
- 		} else if (is_cdc_dma_port(id)) {
- 			data->codec_dma_enable = 1;
-+			if (is_wsa_cdc_dma_port(id))
-+				data->wsa_enable = 1;
- 		} else {
- 			data->mi2s_playback_sd_mode[id] =
- 				of_lpass_cpu_parse_sd_lines(dev, node,
-@@ -1125,6 +1229,13 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
- 		if (IS_ERR(drvdata->va_lpaif))
- 			return PTR_ERR(drvdata->va_lpaif);
- 
-+		if (drvdata->wsa_enable) {
-+			drvdata->wsa_lpaif =
-+				devm_platform_ioremap_resource_byname(pdev, "lpass-wsa-lpaif");
-+			if (IS_ERR(drvdata->wsa_lpaif))
-+				return PTR_ERR(drvdata->wsa_lpaif);
-+		}
-+
- 		lpass_rxtx_regmap_config.max_register = LPAIF_CDC_RXTX_WRDMAPER_REG(variant,
- 					variant->rxtx_wrdma_channels +
- 					variant->rxtx_wrdma_channel_start, LPASS_CDC_DMA_TX3);
-@@ -1143,6 +1254,18 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
- 		if (IS_ERR(drvdata->va_lpaif_map))
- 			return PTR_ERR(drvdata->va_lpaif_map);
- 
-+		if (drvdata->wsa_enable) {
-+			lpass_wsa_regmap_config.max_register = LPAIF_CDC_WSA_WRDMAPER_REG(variant,
-+						variant->wsa_wrdma_channels +
-+						variant->wsa_wrdma_channel_start,
-+						LPASS_CDC_DMA_WSA_TX0);
-+
-+			drvdata->wsa_lpaif_map = devm_regmap_init_mmio(dev, drvdata->wsa_lpaif,
-+								       &lpass_wsa_regmap_config);
-+			if (IS_ERR(drvdata->wsa_lpaif_map))
-+				return PTR_ERR(drvdata->wsa_lpaif_map);
-+		}
-+
- 		ret = of_lpass_cdc_dma_clks_parse(dev, drvdata);
- 		if (ret) {
- 			dev_err(dev, "failed to get cdc dma clocks %d\n", ret);
-diff --git a/sound/soc/qcom/lpass-lpaif-reg.h b/sound/soc/qcom/lpass-lpaif-reg.h
-index 6d9d9d1f6a4d..faea5a0ce5ea 100644
---- a/sound/soc/qcom/lpass-lpaif-reg.h
-+++ b/sound/soc/qcom/lpass-lpaif-reg.h
-@@ -82,6 +82,14 @@
- #define LPAIF_RXTX_IRQSTAT_REG(v, port) LPAIF_RXTX_IRQ_REG_ADDR(v, 0x4, port)
- #define LPAIF_RXTX_IRQCLEAR_REG(v, port) LPAIF_RXTX_IRQ_REG_ADDR(v, 0xC, port)
- 
-+/* LPAIF WSA IRQ */
-+#define LPAIF_WSA_IRQ_REG_ADDR(v, addr, port) \
-+		(v->wsa_irq_reg_base + (addr) + v->wsa_irq_reg_stride * (port))
-+
-+#define LPAIF_WSA_IRQEN_REG(v, port) LPAIF_WSA_IRQ_REG_ADDR(v, 0x0, port)
-+#define LPAIF_WSA_IRQSTAT_REG(v, port) LPAIF_WSA_IRQ_REG_ADDR(v, 0x4, port)
-+#define LPAIF_WSA_IRQCLEAR_REG(v, port) LPAIF_WSA_IRQ_REG_ADDR(v, 0xC, port)
-+
- /* LPAIF VA IRQ */
- #define LPAIF_VA_IRQ_REG_ADDR(v, addr, port) \
- 		(v->va_irq_reg_base + (addr) + v->va_irq_reg_stride * (port))
-@@ -182,7 +190,9 @@
- #define LPAIF_CDC_RDMA_REG_ADDR(v, addr, chan, dai_id) \
- 	(is_rxtx_cdc_dma_port(dai_id) ? \
- 	(v->rxtx_rdma_reg_base + (addr) + v->rxtx_rdma_reg_stride * (chan)) : \
--	(v->va_rdma_reg_base + (addr) + v->va_rdma_reg_stride * (chan)))
-+	(is_wsa_cdc_dma_port(dai_id) ? \
-+	 (v->wsa_rdma_reg_base + (addr) + v->wsa_rdma_reg_stride * (chan)) : \
-+	 (v->va_rdma_reg_base + (addr) + v->va_rdma_reg_stride * (chan))))
- 
- #define LPAIF_CDC_RXTX_RDMACTL_REG(v, chan, dai_id) \
- 		LPAIF_CDC_RDMA_REG_ADDR(v, 0x00, (chan), dai_id)
-@@ -205,12 +215,28 @@
- #define LPAIF_CDC_VA_RDMA_INTF_REG(v, chan, dai_id) \
- 	LPAIF_CDC_RDMA_REG_ADDR(v, 0x50, (chan), dai_id)
- 
-+#define LPAIF_CDC_WSA_RDMACTL_REG(v, chan, dai_id) \
-+		LPAIF_CDC_RDMA_REG_ADDR(v, 0x00, (chan), dai_id)
-+#define LPAIF_CDC_WSA_RDMABASE_REG(v, chan, dai_id) \
-+		LPAIF_CDC_RDMA_REG_ADDR(v, 0x04, (chan), dai_id)
-+#define LPAIF_CDC_WSA_RDMABUFF_REG(v, chan, dai_id) \
-+		LPAIF_CDC_RDMA_REG_ADDR(v, 0x08, (chan), dai_id)
-+#define LPAIF_CDC_WSA_RDMACURR_REG(v, chan, dai_id) \
-+		LPAIF_CDC_RDMA_REG_ADDR(v, 0x0C, (chan), dai_id)
-+#define LPAIF_CDC_WSA_RDMAPER_REG(v, chan, dai_id) \
-+		LPAIF_CDC_RDMA_REG_ADDR(v, 0x10, (chan), dai_id)
-+#define LPAIF_CDC_WSA_RDMA_INTF_REG(v, chan, dai_id) \
-+	LPAIF_CDC_RDMA_REG_ADDR(v, 0x50, (chan), dai_id)
-+
- #define LPAIF_CDC_WRDMA_REG_ADDR(v, addr, chan, dai_id) \
- 	(is_rxtx_cdc_dma_port(dai_id) ? \
- 	(v->rxtx_wrdma_reg_base + (addr) + \
- 		v->rxtx_wrdma_reg_stride * (chan - v->rxtx_wrdma_channel_start)) : \
--	(v->va_wrdma_reg_base + (addr) + \
--		v->va_wrdma_reg_stride * (chan - v->va_wrdma_channel_start)))
-+	(is_wsa_cdc_dma_port(dai_id) ? \
-+	 (v->wsa_wrdma_reg_base + (addr) + \
-+		v->wsa_wrdma_reg_stride * (chan - v->wsa_wrdma_channel_start)) : \
-+	 (v->va_wrdma_reg_base + (addr) + \
-+		v->va_wrdma_reg_stride * (chan - v->va_wrdma_channel_start))))
- 
- #define LPAIF_CDC_RXTX_WRDMACTL_REG(v, chan, dai_id) \
- 	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x00, (chan), dai_id)
-@@ -238,13 +264,28 @@
- #define LPAIF_CDC_VA_WRDMA_INTF_REG(v, chan, dai_id) \
- 	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x50, (chan), dai_id)
- 
-+#define LPAIF_CDC_WSA_WRDMACTL_REG(v, chan, dai_id) \
-+	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x00, (chan), dai_id)
-+#define LPAIF_CDC_WSA_WRDMABASE_REG(v, chan, dai_id) \
-+	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x04, (chan), dai_id)
-+#define LPAIF_CDC_WSA_WRDMABUFF_REG(v, chan, dai_id) \
-+	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x08, (chan), dai_id)
-+#define LPAIF_CDC_WSA_WRDMACURR_REG(v, chan, dai_id) \
-+	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x0C, (chan), dai_id)
-+#define LPAIF_CDC_WSA_WRDMAPER_REG(v, chan, dai_id) \
-+	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x10, (chan), dai_id)
-+#define LPAIF_CDC_WSA_WRDMA_INTF_REG(v, chan, dai_id) \
-+	LPAIF_CDC_WRDMA_REG_ADDR(v, 0x50, (chan), dai_id)
-+
- #define __LPAIF_CDC_RDDMA_REG(v, chan, dir, reg, dai_id) \
- 		(is_rxtx_cdc_dma_port(dai_id) ? LPAIF_CDC_RXTX_RDMA##reg##_REG(v, chan, dai_id) : \
--			LPAIF_CDC_VA_RDMA##reg##_REG(v, chan, dai_id))
-+		 (is_wsa_cdc_dma_port(dai_id) ? LPAIF_CDC_WSA_RDMA##reg##_REG(v, chan, dai_id) : \
-+			LPAIF_CDC_VA_RDMA##reg##_REG(v, chan, dai_id)))
- 
- #define __LPAIF_CDC_WRDMA_REG(v, chan, dir, reg, dai_id) \
- 		(is_rxtx_cdc_dma_port(dai_id) ? LPAIF_CDC_RXTX_WRDMA##reg##_REG(v, chan, dai_id) : \
--			LPAIF_CDC_VA_WRDMA##reg##_REG(v, chan, dai_id))
-+		 (is_wsa_cdc_dma_port(dai_id) ? LPAIF_CDC_WSA_WRDMA##reg##_REG(v, chan, dai_id) : \
-+			LPAIF_CDC_VA_WRDMA##reg##_REG(v, chan, dai_id)))
- 
- #define __LPAIF_CDC_DMA_REG(v, chan, dir, reg, dai_id) \
- 		((dir ==  SNDRV_PCM_STREAM_PLAYBACK) ? \
-diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
-index 7dfcae4e6fda..902c13c6f2e6 100644
---- a/sound/soc/qcom/lpass-platform.c
-+++ b/sound/soc/qcom/lpass-platform.c
-@@ -97,6 +97,30 @@ static const struct snd_pcm_hardware lpass_platform_va_hardware = {
- 	.fifo_size		=	0,
- };
- 
-+static const struct snd_pcm_hardware lpass_platform_wsa_hardware = {
-+	.info			=	SNDRV_PCM_INFO_MMAP |
-+					SNDRV_PCM_INFO_MMAP_VALID |
-+					SNDRV_PCM_INFO_INTERLEAVED |
-+					SNDRV_PCM_INFO_PAUSE |
-+					SNDRV_PCM_INFO_RESUME,
-+	.formats		=	SNDRV_PCM_FMTBIT_S16 |
-+					SNDRV_PCM_FMTBIT_S24 |
-+					SNDRV_PCM_FMTBIT_S32,
-+	.rates			=	SNDRV_PCM_RATE_8000_192000,
-+	.rate_min		=	8000,
-+	.rate_max		=	192000,
-+	.channels_min		=	1,
-+	.channels_max		=	8,
-+	.buffer_bytes_max	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE,
-+	.period_bytes_max	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
-+						LPASS_PLATFORM_PERIODS,
-+	.period_bytes_min	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
-+						LPASS_PLATFORM_PERIODS,
-+	.periods_min		=	LPASS_PLATFORM_PERIODS,
-+	.periods_max		=	LPASS_PLATFORM_PERIODS,
-+	.fifo_size		=	0,
-+};
-+
- static int lpass_platform_alloc_rxtx_dmactl_fields(struct device *dev,
- 					 struct regmap *map)
- {
-@@ -141,6 +165,33 @@ static int lpass_platform_alloc_va_dmactl_fields(struct device *dev,
- 					    &v->va_wrdma_intf, LPASS_CDC_DMA_REGISTER_FIELDS_MAX);
- }
- 
-+static int lpass_platform_alloc_wsa_dmactl_fields(struct device *dev,
-+						  struct regmap *map)
-+{
-+	struct lpass_data *drvdata = dev_get_drvdata(dev);
-+	const struct lpass_variant *v = drvdata->variant;
-+	struct lpaif_dmactl *rd_dmactl, *wr_dmactl;
-+	int rval;
-+
-+	rd_dmactl = devm_kzalloc(dev, sizeof(*rd_dmactl), GFP_KERNEL);
-+	if (!rd_dmactl)
-+		return -ENOMEM;
-+
-+	wr_dmactl = devm_kzalloc(dev, sizeof(*wr_dmactl), GFP_KERNEL);
-+	if (!wr_dmactl)
-+		return -ENOMEM;
-+
-+	drvdata->wsa_rd_dmactl = rd_dmactl;
-+	drvdata->wsa_wr_dmactl = wr_dmactl;
-+
-+	rval = devm_regmap_field_bulk_alloc(dev, map, &rd_dmactl->intf,
-+					    &v->wsa_rdma_intf, LPASS_CDC_DMA_REGISTER_FIELDS_MAX);
-+	if (rval)
-+		return rval;
-+
-+	return devm_regmap_field_bulk_alloc(dev, map, &wr_dmactl->intf,
-+					    &v->wsa_wrdma_intf, LPASS_CDC_DMA_REGISTER_FIELDS_MAX);
-+}
- 
- static int lpass_platform_alloc_dmactl_fields(struct device *dev,
- 					 struct regmap *map)
-@@ -235,6 +286,11 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 		map = drvdata->va_lpaif_map;
- 		drvdata->va_substream[dma_ch] = substream;
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		map = drvdata->wsa_lpaif_map;
-+		drvdata->wsa_substream[dma_ch] = substream;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -263,6 +319,12 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 		runtime->dma_bytes = lpass_platform_va_hardware.buffer_bytes_max;
- 		snd_pcm_set_runtime_buffer(substream, &substream->dma_buffer);
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		snd_soc_set_runtime_hwparams(substream, &lpass_platform_wsa_hardware);
-+		runtime->dma_bytes = lpass_platform_wsa_hardware.buffer_bytes_max;
-+		snd_pcm_set_runtime_buffer(substream, &substream->dma_buffer);
-+		break;
- 	default:
- 		break;
- 	}
-@@ -305,6 +367,10 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX8:
- 		drvdata->va_substream[data->dma_ch] = NULL;
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		drvdata->wsa_substream[data->dma_ch] = NULL;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -343,6 +409,12 @@ static struct lpaif_dmactl *__lpass_get_dmactl_handle(const struct snd_pcm_subst
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX8:
- 		dmactl = drvdata->va_wr_dmactl;
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+		dmactl = drvdata->wsa_rd_dmactl;
-+		break;
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		dmactl = drvdata->wsa_wr_dmactl;
-+		break;
- 	}
- 
- 	return dmactl;
-@@ -378,6 +450,12 @@ static int __lpass_get_id(const struct snd_pcm_substream *substream,
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX8:
- 		id = pcm_data->dma_ch - v->va_wrdma_channel_start;
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+		id = pcm_data->dma_ch;
-+		break;
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		id = pcm_data->dma_ch - v->wsa_wrdma_channel_start;
-+		break;
- 	}
- 
- 	return id;
-@@ -405,6 +483,10 @@ static struct regmap *__lpass_get_regmap_handle(const struct snd_pcm_substream *
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX8:
- 		map = drvdata->va_lpaif_map;
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		map = drvdata->wsa_lpaif_map;
-+		break;
- 	}
- 
- 	return map;
-@@ -489,6 +571,8 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
- 	case LPASS_CDC_DMA_RX0 ... LPASS_CDC_DMA_RX9:
- 	case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX8:
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX0:
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
- 		break;
- 	default:
- 		dev_err(soc_runtime->dev, "%s: invalid  interface: %d\n", __func__, dai_id);
-@@ -754,6 +838,21 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
- 			val_mask = LPAIF_IRQ_ALL(ch);
- 			val_irqen = LPAIF_IRQ_ALL(ch);
- 			break;
-+		case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+		case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+			ret = regmap_fields_write(dmactl->dyncclk, id, LPAIF_DMACTL_DYNCLK_ON);
-+			if (ret) {
-+				dev_err(soc_runtime->dev,
-+					"error writing to rdmactl reg field: %d\n", ret);
-+				return ret;
-+			}
-+			reg_irqclr = LPAIF_WSA_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
-+			val_irqclr = LPAIF_IRQ_ALL(ch);
-+
-+			reg_irqen = LPAIF_WSA_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST);
-+			val_mask = LPAIF_IRQ_ALL(ch);
-+			val_irqen = LPAIF_IRQ_ALL(ch);
-+			break;
- 		default:
- 			dev_err(soc_runtime->dev, "%s: invalid %d interface\n", __func__, dai_id);
- 			return -EINVAL;
-@@ -830,6 +929,19 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
- 			val_mask = LPAIF_IRQ_ALL(ch);
- 			val_irqen = 0;
- 			break;
-+		case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+		case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+			ret = regmap_fields_write(dmactl->dyncclk, id, LPAIF_DMACTL_DYNCLK_OFF);
-+			if (ret) {
-+				dev_err(soc_runtime->dev,
-+					"error writing to rdmactl reg field: %d\n", ret);
-+				return ret;
-+			}
-+
-+			reg_irqen = LPAIF_WSA_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST);
-+			val_mask = LPAIF_IRQ_ALL(ch);
-+			val_irqen = 0;
-+			break;
- 		default:
- 			dev_err(soc_runtime->dev, "%s: invalid %d interface\n", __func__, dai_id);
- 			return -EINVAL;
-@@ -956,6 +1068,12 @@ static irqreturn_t lpass_dma_interrupt_handler(
- 		reg = LPAIF_VA_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
- 		val = 0;
- 	break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		map = drvdata->wsa_lpaif_map;
-+		reg = LPAIF_WSA_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
-+		val = 0;
-+	break;
- 	default:
- 		dev_err(soc_runtime->dev, "%s: invalid %d interface\n",
- 			__func__, dai_id);
-@@ -1117,6 +1235,35 @@ static irqreturn_t lpass_platform_vaif_irq(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+static irqreturn_t lpass_platform_wsaif_irq(int irq, void *data)
-+{
-+	struct lpass_data *drvdata = data;
-+	const struct lpass_variant *v = drvdata->variant;
-+	unsigned int irqs;
-+	irqreturn_t rv;
-+	int chan;
-+
-+	rv = regmap_read(drvdata->wsa_lpaif_map,
-+			 LPAIF_WSA_IRQSTAT_REG(v, LPAIF_IRQ_PORT_HOST), &irqs);
-+	if (rv) {
-+		pr_err("error reading from wsa irqstat reg: %d\n", rv);
-+		return IRQ_NONE;
-+	}
-+
-+	/* Handle per channel interrupts */
-+	for (chan = 0; chan < LPASS_MAX_CDC_DMA_CHANNELS; chan++) {
-+		if (irqs & LPAIF_IRQ_ALL(chan) && drvdata->wsa_substream[chan]) {
-+			rv = lpass_dma_interrupt_handler(
-+						drvdata->wsa_substream[chan],
-+						drvdata, chan, irqs);
-+			if (rv != IRQ_HANDLED)
-+				return rv;
-+		}
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
- static int lpass_platform_prealloc_cdc_dma_buffer(struct snd_soc_component *component,
- 						  struct snd_pcm *pcm, int dai_id)
- {
-@@ -1149,6 +1296,14 @@ static int lpass_platform_prealloc_cdc_dma_buffer(struct snd_soc_component *comp
- 		buf->bytes = lpass_platform_va_hardware.buffer_bytes_max;
- 		buf->addr = drvdata->va_cdc_dma_lpm_buf;
- 		break;
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+		buf->bytes = lpass_platform_wsa_hardware.buffer_bytes_max;
-+		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+		break;
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		buf->bytes = lpass_platform_wsa_hardware.buffer_bytes_max;
-+		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 3;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -1352,6 +1507,34 @@ int asoc_qcom_lpass_platform_register(struct platform_device *pdev)
- 				"error initializing va dmactl fields: %d\n", ret);
- 			return ret;
- 		}
-+
-+		if (drvdata->wsa_enable) {
-+			ret = regmap_write(drvdata->wsa_lpaif_map,
-+				LPAIF_WSA_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST), 0x0);
-+			if (ret) {
-+				dev_err(&pdev->dev, "error writing to wsa irqen reg: %d\n", ret);
-+				return ret;
-+			}
-+			drvdata->wsaif_irq = platform_get_irq_byname(pdev, "lpass-irq-wsaif");
-+			if (drvdata->wsaif_irq < 0)
-+				return drvdata->wsaif_irq;
-+
-+			ret = devm_request_irq(&pdev->dev, drvdata->wsaif_irq,
-+					       lpass_platform_wsaif_irq, 0,
-+					       "lpass-irq-wsaif", drvdata);
-+			if (ret) {
-+				dev_err(&pdev->dev, "wsa irq request failed: %d\n", ret);
-+				return ret;
-+			}
-+
-+			ret = lpass_platform_alloc_wsa_dmactl_fields(&pdev->dev,
-+								     drvdata->wsa_lpaif_map);
-+			if (ret) {
-+				dev_err(&pdev->dev,
-+					"error initializing wsa dmactl fields: %d\n", ret);
-+				return ret;
-+			}
-+		}
- 	}
- 
- 	if (drvdata->hdmi_port_enable) {
-diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
-index 4231466928d4..46ae02e67403 100644
---- a/sound/soc/qcom/lpass.h
-+++ b/sound/soc/qcom/lpass.h
-@@ -46,6 +46,8 @@ static inline bool is_cdc_dma_port(int dai_id)
- 	case LPASS_CDC_DMA_RX0 ... LPASS_CDC_DMA_RX9:
- 	case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX8:
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX8:
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
- 		return true;
- 	}
- 	return false;
-@@ -61,6 +63,16 @@ static inline bool is_rxtx_cdc_dma_port(int dai_id)
- 	return false;
- }
- 
-+static inline bool is_wsa_cdc_dma_port(int dai_id)
-+{
-+	switch (dai_id) {
-+	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
-+	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
-+		return true;
-+	}
-+	return false;
-+}
-+
- struct lpaif_i2sctl {
- 	struct regmap_field *loopback;
- 	struct regmap_field *spken;
-@@ -119,12 +131,14 @@ struct lpass_data {
- 
- 	int hdmi_port_enable;
- 	int codec_dma_enable;
-+	int wsa_enable;
- 
- 	/* low-power audio interface (LPAIF) registers */
- 	void __iomem *lpaif;
- 	void __iomem *hdmiif;
- 	void __iomem *rxtx_lpaif;
- 	void __iomem *va_lpaif;
-+	void __iomem *wsa_lpaif;
- 
- 	u32 rxtx_cdc_dma_lpm_buf;
- 	u32 va_cdc_dma_lpm_buf;
-@@ -134,12 +148,14 @@ struct lpass_data {
- 	struct regmap *hdmiif_map;
- 	struct regmap *rxtx_lpaif_map;
- 	struct regmap *va_lpaif_map;
-+	struct regmap *wsa_lpaif_map;
- 
- 	/* interrupts from the low-power audio interface (LPAIF) */
- 	int lpaif_irq;
- 	int hdmiif_irq;
- 	int rxtxif_irq;
- 	int vaif_irq;
-+	int wsaif_irq;
- 
- 	/* SOC specific variations in the LPASS IP integration */
- 	const struct lpass_variant *variant;
-@@ -149,12 +165,14 @@ struct lpass_data {
- 	unsigned long hdmi_dma_ch_bit_map;
- 	unsigned long rxtx_dma_ch_bit_map;
- 	unsigned long va_dma_ch_bit_map;
-+	unsigned long wsa_dma_ch_bit_map;
- 
- 	/* used it for handling interrupt per dma channel */
- 	struct snd_pcm_substream *substream[LPASS_MAX_DMA_CHANNELS];
- 	struct snd_pcm_substream *hdmi_substream[LPASS_MAX_HDMI_DMA_CHANNELS];
- 	struct snd_pcm_substream *rxtx_substream[LPASS_MAX_CDC_DMA_CHANNELS];
- 	struct snd_pcm_substream *va_substream[LPASS_MAX_CDC_DMA_CHANNELS];
-+	struct snd_pcm_substream *wsa_substream[LPASS_MAX_CDC_DMA_CHANNELS];
- 
- 	/* SOC specific clock list */
- 	struct clk_bulk_data *clks;
-@@ -170,6 +188,8 @@ struct lpass_data {
- 	struct lpaif_dmactl *rxtx_rd_dmactl;
- 	struct lpaif_dmactl *rxtx_wr_dmactl;
- 	struct lpaif_dmactl *va_wr_dmactl;
-+	struct lpaif_dmactl *wsa_rd_dmactl;
-+	struct lpaif_dmactl *wsa_wr_dmactl;
- 
- 	/* Regmap fields of HDMI_CTRL registers*/
- 	struct regmap_field *hdmitx_legacy_en;
-@@ -215,6 +235,15 @@ struct lpass_variant {
- 	u32	va_wrdma_reg_base;
- 	u32	va_wrdma_reg_stride;
- 	u32	va_wrdma_channels;
-+	u32	wsa_irq_reg_base;
-+	u32	wsa_irq_reg_stride;
-+	u32	wsa_irq_ports;
-+	u32	wsa_rdma_reg_base;
-+	u32	wsa_rdma_reg_stride;
-+	u32	wsa_rdma_channels;
-+	u32	wsa_wrdma_reg_base;
-+	u32	wsa_wrdma_reg_stride;
-+	u32	wsa_wrdma_channels;
- 	u32	i2sctrl_reg_base;
- 	u32	i2sctrl_reg_stride;
- 	u32	i2s_ports;
-@@ -369,6 +398,40 @@ struct lpass_variant {
- 	struct reg_field va_wrdma_codec_ch;
- 	struct reg_field va_wrdma_codec_fs_delay;
- 
-+	/* CDC WSA RD_DMA */
-+	struct reg_field wsa_rdma_intf;
-+	struct reg_field wsa_rdma_bursten;
-+	struct reg_field wsa_rdma_wpscnt;
-+	struct reg_field wsa_rdma_fifowm;
-+	struct reg_field wsa_rdma_enable;
-+	struct reg_field wsa_rdma_dyncclk;
-+	struct reg_field wsa_rdma_burst8;
-+	struct reg_field wsa_rdma_burst16;
-+	struct reg_field wsa_rdma_dynburst;
-+	struct reg_field wsa_rdma_codec_enable;
-+	struct reg_field wsa_rdma_codec_pack;
-+	struct reg_field wsa_rdma_codec_intf;
-+	struct reg_field wsa_rdma_codec_fs_sel;
-+	struct reg_field wsa_rdma_codec_ch;
-+	struct reg_field wsa_rdma_codec_fs_delay;
-+
-+	/* CDC WSA WR_DMA */
-+	struct reg_field wsa_wrdma_intf;
-+	struct reg_field wsa_wrdma_bursten;
-+	struct reg_field wsa_wrdma_wpscnt;
-+	struct reg_field wsa_wrdma_fifowm;
-+	struct reg_field wsa_wrdma_enable;
-+	struct reg_field wsa_wrdma_dyncclk;
-+	struct reg_field wsa_wrdma_burst8;
-+	struct reg_field wsa_wrdma_burst16;
-+	struct reg_field wsa_wrdma_dynburst;
-+	struct reg_field wsa_wrdma_codec_enable;
-+	struct reg_field wsa_wrdma_codec_pack;
-+	struct reg_field wsa_wrdma_codec_intf;
-+	struct reg_field wsa_wrdma_codec_fs_sel;
-+	struct reg_field wsa_wrdma_codec_ch;
-+	struct reg_field wsa_wrdma_codec_fs_delay;
-+
- 	/**
- 	 * on SOCs like APQ8016 the channel control bits start
- 	 * at different offset to ipq806x
-@@ -377,6 +440,7 @@ struct lpass_variant {
- 	u32	wrdma_channel_start;
- 	u32	rxtx_wrdma_channel_start;
- 	u32	va_wrdma_channel_start;
-+	u32	wsa_wrdma_channel_start;
- 
- 	/* SOC specific initialization like clocks */
- 	int (*init)(struct platform_device *pdev);
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-pci-m2-bt-rewo=
+rk-v2-0-922fcad88987%40oss.qualcomm.com
 
--- 
-2.34.1
+Please watch over these reviews, I won't merge until it is all green
+with sashiko.
 
+--=20
+Luiz Augusto von Dentz
