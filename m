@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398134;
-	b=TpTNmP4f3fLWs5V/6FtvKWRN18A89dRYwuJ0+q4J7mR7MN+QjcCuttf7rcPmfHui+vxX
-	 HWEKDEsobQfWXQ6W9KKh7G3guqVMcLTF003ivJc9p2HTPInY4WN8w3ZE9SQBjzZBWIazm
-	 +3qONJuN6myG81BR31U9SPxnckbzjUyfP5p5N+RrRsioLIOY8I+pKdEVlF0bkfC2Da64e
-	 csivla+RQS5R4qFDIqDt5yEHEAFdcqM9zLpoT7roRXUfs0ydxt7o8p36dzXzBO1aBmi6E
-	 ItijqYF2tGwm9UiYMgNTJog85STBLzes6HSjsK+LKzftY1PcShnu2pRLygjdFeqncTQ==
+	t=1796398164;
+	b=o5hYwG6vDQ8NKA4a2O6TtaTY5P3tHpTb/tC6KnAxTYT6l9UBHDgrfanPf+T1opuSMfTd
+	 0eZBT026XzrfEInYXXwZqUT3SVPkl0RxBG0pTPbTGnlEhiCCAJ2vKtKIjmrh/ZEc9oneT
+	 mLfdZgtgMA6tJX71jkQA2jXIVUPN79taqTMfNYolEnQ3DXT/fOf4/+de6/sxliaJSZnvx
+	 +iqCAdOzvHX+e69K4o43YiecRzEBNmHcvGuXbFSa4SoJ80otWFyGkmRqdWQ1yzHURKSUS
+	 O761CW/tn/+5yn/w8xGgD66bsYFEAHn6hdKVhOxc3JnIcO+DgkraAZbzk7I5mQglIBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398134;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QNEsynuQDH04POZfVU7tNMhcRptx91w/Oak8ouJcOVU=;
-	b=fKKQzsQmWGa6KIv/DWocez79gsg3FuZG1iCz/In8K+XQeSafOEePDa+HDQlOWv3HaUzT
-	 aVlKs/pO4tJGYzhM1lDyLVX+gtS0jvCu2HsxEAGJEE0g+N4AQ/+Bw2XQUkhlyKfQYlvjr
-	 AA0RLEmoHGO5GeXDjoT0Wmob/BDBu7uddLX8ZZgqlwO6tsGKKrdQ1oayxW5tO93O7C3EL
-	 FmINiP/Tjjdq252O7y6FS65cVigAstk1cdGMJx71SCv4T0IeWl3q3a9ffSukdw1jAW/ES
-	 Dh9YZiUpMfioiRCvQP0eHS6Ff5F5Aa422elZJ2wW22qEHMURoV+beabp22w5emm+BWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398164;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=a7uxaNWy+eOP2ip/k35DvpPmovY252MxGfku3elxnSI=;
+	b=SNM9lfqQ2l/EAgdIkElTK6sWYluRCd/1JTDY6CA285cHJsMzki+5hmKxIlifCm8KZuG9
+	 kO4338RGlYephx6Hr3g9ZFxNxJ1Xwveu53qqOHxrppfaEyaBBVuD7+OA0HqbHl8O8XN8a
+	 lKVzjMzunKmVhFDlQIM1WFHgqhbHW1sHGVpney5k24lQlORxppiHOezgwV9rAXD9IV8TG
+	 LYRndv1akrWgI5zriC4QDn2eWBaLBc8c7OoAQgWyPhP8FobWULvED5iodc8H+gHZdYx9C
+	 3I34RJLKuPwRuUD7iYlHRpjJ2/FBhiAntfnuNNYDsDrE67mBN+B16zm23pCnakdTT9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtvfq4G;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f2P6zHz2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA6d1V5B;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EFA606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EFA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D7C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D7C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtvfq4G
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb606491faso5237445e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:28:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796398133; x=1797002933; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QNEsynuQDH04POZfVU7tNMhcRptx91w/Oak8ouJcOVU=;
-        b=CUtvfq4GVozlUbFynJWYjBVTziVfq5To4PjB799vgLi+Bk5pw1yKdQ1viKtBWBm0Ee
-         aNbmHP+Eyu6AVeu1fQ6IBYwCuAwznRNhNdraCd19Qkm5TXlZg6b69+zA+YpXOoWbYUJn
-         A20MOIqZemtv93yehzh8NHVaCvQuugnwOmz0TH5IhBnihjGaqii+LlzyA4HZRvU7gMz/
-         dOLkni6UzlAS8l+pyQI9vUSfXNiHu0sHRzfvvu7LqlEhfwhj+58tDYQVnhh1QbI3XEa1
-         /zeWdx8rvYgDWKYnejlkzyhUWLqfbadn2567rFREkgtyMSTgnvJ+RkRXrHfbfnDohZMu
-         F+3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398133; x=1797002933;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QNEsynuQDH04POZfVU7tNMhcRptx91w/Oak8ouJcOVU=;
-        b=sh4EoNIoyL/tJUG6+pLggO7jmGHwx1Qet/0UOIYyuXqdYsLfDeCJcYfOKEpYWIIyZh
-         QBFzruGLmEQFUgAmiXKa3jmg1wfrVkNU0WQpap7YJDLUmIoSTAU9KVl0GscEw7Fd6vHd
-         Xqsdyp4VezrAwSi7rPbA0FVFAwmczkQyzuvhIWmSRdpQnSPCQTBIhCoDDAb7SZ+f4P7i
-         iEMCHaPBNx8bDokmtAMZJxubtO9FQPiCFpGavFTeAZ9SJIRYx5vjl5OOXpopbVNSs3vC
-         0fNFcPAnmk2YkUHFmNl9/uBDD1z6dRFkIbCysDDygXpaHGGEliwIgmGl4YEawb1Qs+ff
-         sXLg==
-X-Forwarded-Encrypted: i=1; AL+hErFXDeQD3m0nJf5QvZYTif1BHNnWtLFvOEavgAIGs5xrwoOU/60Z3dWbEEtbZFZS57ruyQPp0FwIXWnNcRc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RFs5YbUYy8X/pL+1jsgwtHvnRg6Kmym+l5WkZhSRJSBSawsKX
-	WgWhiCsHKfSfg/rjldSA+dGNqIOerVv641kkcLrzRMgVoqk3L1BdW1LG
-X-Gm-Gg: AZFdTZedbU8ZJFOjx+J+oOjxQUyLjlGnaQXMEL+svMwJjBLaxWQ9X2SI1AzO8dYis0K
-	6IEeug5ta3aSb2dsDwetpKP30kESJuiBxDxqMC7vTF7dXYRhQfHKYGJkZsFicQLhRYeF8yvpZ/0
-	XQW4S51LQgEb5Yeg5/CsRXmjkzf1+RIJsdu0qiN8HY8NgKQCEkOMW52NU1gMi9gecxg5Y4dL+1b
-	mTOpXt+el2Blk143hFcifgLR8fCWCnOXyzIR4R6Due2sF+1hsguBnTNCBCUWojBX0t4GcTEvz4O
-	EohawQ89q+FZLUwW1fW4Ph9JyZxkbbI8v/MMPlHyt2Znb/up6mq1J3pVVuHc/xcHnE8lRXg1FnZ
-	fVMJCwaarMSd5U+eZq3TBTWsLXKoQVtt6pZzp8Itw3mRDJaPLvtsIAzta3eAM7bTujGhSRdPJPI
-	NKkTRHQwVPtCD9V06UkJCQlqXKN1I92hVuvMFVw7TheLwKGyn2S7P9b42NwxC5Z7G/uiUPeopmM
-	GgAq+cLzubpnd1mkXqm3DiruIxIKtyPP+lqmonvwP0wjmkGSGExoVsTTl8OEptYylK4qBsCNcyX
-	3eCjob81bOxdrX3nm9732nW1S4lNew5g6IKph2fi2CXnidMeB6hX9FSBt+s6TsGNfKXAEOMAidO
-	zDI8Mg3UAOSFEB8ILX9XdTbPJf5E=
-X-Received: by 2002:a05:600c:4f4d:b0:4a5:e6fd:65e5 with SMTP id 5b1f17b1804b1-4bbeb8f5d66mr56907225e9.31.1796398132538;
-        Fri, 04 Dec 2026 07:28:52 -0800 (PST)
-Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm5663010f8f.54.2026.12.04.07.28.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:28:52 -0800 (PST)
-Date: Fri, 4 Dec 2026 16:28:51 +0100
-From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-To: Andrej Picej <andrej.picej@norik.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Francesco Dolcini <francesco@dolcini.it>, regressions@lists.linux.dev, tessolveupstream@gmail.com, 
-	andrzej.hajda@intel.com, neil.armstrong@linaro.org, rfoss@kernel.org, 
-	Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se, jernej.skrabec@gmail.com, 
-	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
-	simona@ffwll.ch, marex@denx.de, valentin@compulab.co.il, 
-	philippe.schenker@toradex.com, alexander.stein@ew.tq-group.com, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Teresa Remmet <t.remmet@phytec.de>, upstream@lists.phytec.de
-Subject: Re: [PATCH v3 1/1] drm: bridge: ti-sn65dsi83: Fix DSI mode flags for
- stable LVDS output
-Message-ID: <3upzghkw3iuxw4xxwdhoiwrb4kzcrtsoneqv5o52stl6u6nwfz@y5ozjdsjskh3>
-References: <DMTXMG427D7Z.MVUAQQE9B08W@bootlin.com>
- <20261127124012.3664549-1-andrej.picej@norik.com>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f2P6zHz2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FA6d1V5B
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A54317A0150
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:29:23 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 10:29:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796398153;
+	 x=1796484553; bh=a7uxaNWy+eOP2ip/k35DvpPmovY252MxGfku3elxnSI=; b=
+	f2P6zHz2Ff93DAJfJMdqAxJVNTYmCB798I+M+Yq6MydhzTr7jskpkQbLW02KiGfv
+	jLzdq+Bb8lElP5Mj80xoHLWCILWMYdUuTw1lt/H1FDyTSsVrqXFk+3j3sckEDT4r
+	5EwTpnu1A9obKAV7PPnHGb+xwQ6UCgURN0X7xdQObY8ZY1y55+HD2w5XsT6MhOCd
+	dvVhi3R6wzs4ewxU/qLOAu+ndzT2/HMNKPfkAV3zU92jBopoccUoauN4imw9lIKT
+	mDmnbSsIddB9yzcki07/2FOCpa3CW2lOBXm18NOxTWSHZcJ2z8BI4JOdgx3Fv263
+	ejcegBiDqJpcDaMcdwlSKg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796398153; x=
+	1796484553; bh=a7uxaNWy+eOP2ip/k35DvpPmovY252MxGfku3elxnSI=; b=F
+	A6d1V5BkCLSUd4mHFyW5XXO/SbQBuna0Hfier51Q++AzEL6Rp1/tWocA5371ZqJQ
+	yshl0rVD+2MtCGm4T7Mcn4oYR/3n99bF3Gbnmq8LxF4n3VuBmXyPsQ8iZRrJy6fa
+	PlctLy9i+1dhTlMZ231IaViEph+H6NwXw86kXmBf4ISH9RqMeXB5MLHqbbmFU7Qx
+	G499dXgFudBermJc5Rr91nhxVrqTYjvheK7fT2qYYsEXFHs+svpCnON0j3ipTnM+
+	fnPNIGnDec2iP1B3UgNZCb43piNyDmo8+7i0h6LgacuiuIawx7YKWkyEb3aHjZ4c
+	3WJ0z16SpwbiYWiWiHXNA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796398153; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:pxwxtD+uW5o60yd8SOYsCBWbAokyDcAGJlOKUo+YMrFNaOa
+	F7i2J4drsJdY+QzPYRvBN3fpLXwfPKwfA/wilBT/vTohd6boiNvkkluHqvZNBjJ8
+	YavUBWsrs5Ah5FBdwcJKG1n98oAqhMUZiaa/63VSfYlXz7sdHz4aNomJFU44Dwxz
+	nh5V5Dcs7t23vTly/uC2jdDBBU21gbfB2E0kJWhaMk6Km9hlwAo+fWcQJ9eLUWw0
+	a7gWpNibiJDNJRwEXp+Qrs/9TZKPfOQivYZCPYBe5k5D1+QYlpi/dMRX2C6S9RkH
+	W6oPuM1oLem0fhAf0lwqTvNAEgX/pA01zSYXRcA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:m8yOqn6whhiwuffxuO9252Jdl+Rc+/GFJIvJLXC3pcM=:qrRIUelZv5JjtcBLGC2Av5g31T44+JmXs0FVqH6tM+8=;
+X-ME-Sender: <xms:RNwSa_8qWhapkZHSZXz242BFJM6ZTqKXKxjb-MhajhNrnTh9VjVzlw>
+    <xme:RNwSa2g8qCdhp5SVbsJouqvJUcM3QDczgvSTw29dTISt-_dkcO64Rv3wKktr3jSvH
+    3HR-3h8y-C_VlMSMZReJPfXSxl_NhQ2x3bhmogvApijyWD4gMcVK-O7>
+X-ME-Proxy-Cause: dmFkZTG4Aalr/FPjehTOrA/JJ05kUizlbZrUTttsjtyycusOWozqUaSUwDyc2kayHOMAYo
+    gtYmF1mVelH6GVL7qeS+HGR/QH9x5AueCOdEuhIXQCpcfbfs1Jfdj/D1r61nfBSc3MXYql
+    gT7YU2cPAjHtKpCc+sg+73o+WPdFCyJH7bkQP6yfUI0uUTz6wxpskWEvAxhEPjdVUiNcDw
+    7nZNIwvNN3hU/qiq6xZJoWsoGPeuwI7gLcqMWENCXDC6nbqb8thuWbshyxxmQXkwa46R1h
+    I4Z7fpRzJgFyCpdgi72TlTd2cINyo/FvEB+nXI1s2enDfN7OPB+tT8YdwC2iu1YBHR+SLq
+    3HOvlpIQO+zi+7b6LeK5I4ljGgkTVvGK+R7GWUFXAZz0ha+Z2Axytf8kdKqNNmzLjfge2D
+    2NtCAn+VgdsegQHEpZuB0FDKmjvx2pfQQjDvbOiDKqh4D5tdSxTDqYJxPW2hUdZpv9QFS0
+    16+hEJcF7ry3BiUNVim0O/NJsysytDkw4JorXDftdrT/H79ZW8OYB/mlWYbtKqpfhavDhf
+    QocPVv9ClPmNk3ndGgirtrCb1txWNWPG89XcCq+P/zdRicvGiXELV9TLUXM8/lDYZfE7iC
+    bI3c4pvO3TWD1BexDAI4Fl4ImE6NGK4U2GNytEcnbjct4JAmclGW2CHSLmdQ
+X-ME-Proxy: <xmx:RtwSa-0ftArz2qwPkWQ41HjhwD1bVvjelF8wlK2XcVR2UJUHZxmsaw>
+    <xmx:RtwSa7xegnqYtJGgjPEBOl8u84DNiZmsxOqbKrlc93di9fdzUS1lnQ>
+    <xmx:RtwSa9jwrrQfJQRw5qcIWa8p5Mn0LGWzfydioiaYoaat988A0X28ng>
+    <xmx:RtwSa6w3Jw9GoNvAgp8gEZLdbBJOLMMO5xM0AjHYHBMj_PZPepuRMw>
+    <xmx:SdwSa2ow2U525wpQojIsZKUuA0XeLy87s1bjJD-2szJoBeWjdKtK2BHi>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 257E732A0099; Fri,  4 Dec 2026 10:29:08 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,100 +115,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127124012.3664549-1-andrej.picej@norik.com>
+X-ThreadId: AIl51u1AkR0c
+Date: Fri, 04 Dec 2026 16:28:27 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Robin Murphy" <robin.murphy@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <bd827cbb-534a-4c5a-b4da-d6e126510700@app.fastmail.com>
+In-Reply-To: <20261204144529.960326-4-svens@linux.ibm.com>
+References: <20261204144529.960326-1-svens@linux.ibm.com>
+ <20261204144529.960326-4-svens@linux.ibm.com>
+Subject: Re: [PATCH 3/3] drivers: firmware: add ARM on s390 accelerator driver
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 01:40:12PM +0100, Andrej Picej wrote:
-> Hello Luca, Francesco, Ernest,
-> 
-> On Fri Nov 13, 2026 at 9:15 AM CET, Luca Ceresoli wrote:
-> > I hoped to get better info from Ernest. The commit looks correct so chances
-> > are that regression is caused but other bugs (incorrect timings, inaccurate
-> > clocks, etc).
-> 
-> I see the same regression on another board, the PHYTEC phyBOARD-Polis
-> i.MX8MM with the PEB-AV-10 adapter. This board also had a clock problem,
-> but with that fixed, the display is clean without
-> 4af021a97773 and glitches constantly with it. Details below, following
-> your list.
-> 
-> > * accurate description of what hardware breaks, with pipeline components
-> 
-> i.MX8MM LCDIF (mxsfb) -> samsung-dsim (4 lanes, video burst mode) ->
-> SN65DSI83 (single-link LVDS, LVDS clock taken from the DSI clock) ->
-> EDT ETML1010G3DRA panel, DT overlay
-> imx8mm-phyboard-polis-peb-av-10-etml1010g3dra.dtso.
-> 
-> > * panel timings (or, better, panel datasheet URL with that info)
-> 
-> panel-simple edt_etml1010g3dra, typical values: 72.4 MHz, 1280x800,
-> hfp 72, hbp 86, hsync 2, vfp 15, vbp 21, vsync 2.
-> 
-> > * exact kernel version (upstream kernel tag or SHA-1)
-> 
-> v7.4-rc2 (9d66f26fefac), and Frank Li's imx/fixes (acba37c2e2df, based
-> on v7.4-rc1).
-> 
-> > * clocks used and measured on the lines
-> 
-> Clocks read from the registers, not measured on the lines:
-> - LCDIF pixel clock: 72.375 MHz (video_pll1 144.75 MHz / 2, set by the
->   DT fix [1])
-> - DSI: 434.4 Mbit/s per lane (samsung,burst-clock-frequency = <434400000>,
->   DSIM PLLCTRL 0x0155541F), so the SN65DSI83 runs its LVDS clock at
->   434.4 / 2 / 3 = 72.4 MHz
-> 
-> Without [1], the pixel clock is exactly 72.4 MHz, and the panel shows
-> line glitches even with 4af021a97773 reverted (about 12 per minute).
-> That is a separate, older problem of this board, which [1] fixes.
-> 
-> > * difference observed before/after the patch on the cables and in software
-> 
->                          4af021a97773 applied   reverted
->   without [1]            constant glitches      ~12 glitches/min
->   with [1]               constant glitches      clean (50 display starts)
-> 
-> The glitch is a missing line for one frame. The SN65DSI83 does not
-> report an error (register 0xE5 stays 0). In software, 4af021a97773
-> changes the DSI mode flags from 0x2e3 to 0x283, and DSIM_CONFIG from
-> 0x1670707F to 0x1610707F, so the HFP and HBP blanking packets are
-> sent.
-> 
-> > * any other detail of your investigation
-> 
-> I think, but I'm not sure, that the HFP/HBP packets don't fit into the
-> line time, because the DSI link runs at exactly 72.4 MHz * 24 / 4 =
-> 434.4 Mbit/s per lane and has no headroom. As a quick test, a 724 Mbit/s
-> link with the SN65DSI83 DSI clock divider changed to 5 by hand was clean
-> with 4af021a97773 applied. That can't be set up properly without the DSI
-> link-rate negotiation discussed for patch 2/2.
-> 
-> Unlike on Ernest's board, disabling burst mode does not help here: with
-> patch 2/2 applied on top (DSIM_CONFIG 0x1210707F), the SN65DSI83
-> reports CHA_SYNCH_ERR (0xE5 = 0x80) and the driver resets the pipe
-> about once per second.
-> 
-> [1] https://lore.kernel.org/all/20261127093953.3541816-1-andrej.picej@norik.com/
-> 
-> Best regards,
-> Andrej
+On Fri, Dec 4, 2026, at 15:45, Sven Schnelle wrote:
+> s390 support for ARM guests supports hardware acceleration for
+> crypto and other functions. This is implemented by providing a special
+> memory region that can be accessed via st64bv0. To allow userspace to
+> utilize this functionality, add a driver to map the accelerator memory
+> region into the userspace process. Note that the misc device files
+> are created with permission 0666 so all userspace processes can use
+> the driver without additional configuration.
+>
+> Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
 
-Hi Andrej,
-Hi Luca,
+Hi Sven,
 
-Thank you for your detailed report and investigation.
+I noticed a few details:
 
-I finally did some more testing on my side as well, and without a revert
-could not get past this issue, exept for hiding it with a longer HSYNC
-period. I could of course increase HSYNC but in that case I would expect
-other panels to be affected as well.
+> +config PLATFORM_ACCEL
+> +	tristate "Acceleration driver for arm64"
+> +	depends on ARM64
+> +	select IOMMU_SVA
 
-Therefore I sent a revert patch with all the details Luca asked for and
-some more investigating:
-https://lore.kernel.org/all/20261204-sn65dsi83-revert-v1-1-8c20f86fa254@toradex.com/T/#u
+CONFIG_IOMMU_SVA depends on CONFIG_IOMMU_SUPPORT, so you need to
+make this
 
-I'm still not sure what the root cause is though.
+      depends on IOMMU_SUPPORT
 
-Kind regards,
-Ernest
+Ideally it would also be 'depends on ARM64 || COMPILE_TEST' to
+give it build test coverage on other architectures, but only
+if you can easily make it compile portably.
+
+> +static int platform_accel_mmap(struct file *filep, struct 
+> vm_area_struct *vma)
+
+Lorenzo has been going through device drivers to convert the .mmap()
+callback to .mmap_prepare(), see https://lore.kernel.org/all/?q=mmap_prepare
+for recent patches. It's probably best to do the same thing here.
+
+> +static int platform_accel_probe(struct platform_device *pdev)
+> +{
+> +	struct platform_accel *dev;
+> +	int err;
+> +
+> +	if (!system_supports_ls64_accdata())
+> +		return -ENODEV;
+
+I think the system_supports_ls64_accdata() call is the only compile time
+dependency on my "arm64: dynamically enable st64bv0 for SVA" patch,  but it's
+not actually a runtime dependency as the hypervisor platform should
+only provide the device if it can be used, and the failure mode should
+still be fine, as userspace should probably check the hwcap as well.
+
+If you take out this call or open-code the check for ARM64_HAS_LS64_ACCDATA,
+the series can be merged independently through another tree.
+
+> +      dev_info(&pdev->dev, "mmio at %pR\n", r);
+
+I'd drop this from the production version, as working drivers are
+supposed to be quiet.
+
+> +#if IS_ENABLED(CONFIG_ACPI)
+> +static const struct acpi_device_id platform_accel_acpi_match[] = {
+> +	{ "IBM077A", (kernel_ulong_t)&platform_accel_dev_cpacf },
+> +	{ "IBM077B", (kernel_ulong_t)&platform_accel_dev_dfltcc },
+> +	{},
+> +};
+> +MODULE_DEVICE_TABLE(acpi, platform_accel_acpi_match);
+> +#endif
+
+No need for the #if check here
+
+> +#if IS_ENABLED(CONFIG_ACPI)
+> +		.acpi_match_table = ACPI_PTR(platform_accel_acpi_match),
+> +#endif
+
+or the ACPI_PTR() here, which just duplicates the #if check.
+I would just always leave the .acpi_match_table entry and waste
+a few bytes of .rodata in favor of readability.
+
+      Arnd
