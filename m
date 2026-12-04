@@ -1,126 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350852;
-	b=lS337gRxdani0egkru7gVym3dm5kiJob9wyu8fYzb3+GjTPXfWUX5FdPKj1U2Js5ufwH
-	 JGecbbZ69sy9NEG3bEVbhatIw2SEvwluMVOni7rvkiMpjZrdmOUf4FI3NfsnFhv5OiuDp
-	 rrrZ3usH/WJbjep1mHQ/FJiOjBZhNl3HbYlpJ7IeevMIyQYSk+mw7/xQ2RjsEpbpRKeTJ
-	 UB1mR/ERYv4x4fUvWLscu5juQW9i+BNJ274eMo9G/BPqwFglttgL3zbLI5C3IB667YidM
-	 USk8zDmhc7BCiQW8Ms4egW4y3DGwsazw80x5y43ilaBiTWi5KgcelNmrNKFmKuRuvUQ==
+	t=1796350899;
+	b=G3F98yZPYD7gvQyqzNbZHTKHHWMz4tviObK5j6qX6rQwsZ4plG/urZtpTBb7LRU9MR78
+	 IkwIjxqbM1TVmPDGyp4xWjzFv0xa+AVmoLXnQCI+AAfLNgu5A29ZJ8y5oPSfNqA4MvTdV
+	 VDYC/WzPH9kA55stS8MZjSV1QuGBdfWVLhFzWJj2z8f3BZOKp07tMtYxTWqx0nQSNxa0T
+	 8/SjOMc3j5L1lOIJNHGEHIXsTOuaJUBTUffh72HngEZ2w2sYSdkfFlrZ3XcacdcqbmWwX
+	 pm8X43iIyU8ZaKZicacSAt/6JvfSFm66qO3tY6lIlcCntmklmeUahtXiZijh5BSWpFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350852;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=IBV6DbxSmYblwLcsow/4q/M5VJEsL4DTRrHo+54eZSM=;
-	b=kQE+H5JS1ZgUkX+xbF60OEgPeBsxPWdSzArJimKlkNjOqv5Y7hqh4AHz1zvc4Zydg3yu
-	 dGlgjLCjxiBwbaccl5Zuv81VVdhiHFHFPKJDFhCaW36y/XFGKdoAxq0kVDshYnD+RChYU
-	 HJmuo7VnHGEF8HCYc6TdiNK7iTFbKDHiKW9imLWXUcS29t6w1Y2zXyyg2u8fXDiIAUwe9
-	 vMCWHfcbRn47c6mVrjntYsWR2h/nfQzQJqgmviPlrcGjsIEEdfJCE+cIqxobmv3izv1ZR
-	 ohIv22FYORChtKxeNiacqcuvDh4YW3pAwZFirY6kxta/ScOYSD872PncA0nc9tlPIjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350899;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ZsbYpcoSqYN0iFW4ol3c4nNg1SKjc6dSPHYns6RxtUg=;
+	b=zcgfSi/hb7IMeFvrPsk65P4PvKpnXxeiPMrwjecAXGlvSCPObiLCYEh0/KxQ4dNVGoXm
+	 9OzCooKVWTxwYksoBA4kAWEVeieqRARJGpQ0PQ6N0QUQoR4X2m3+p2+ij8dyRVkk+NdzW
+	 s14PBG0OE0SgjI0i9w5zRukyNmQ+Ec6X2OP4Mwl0TCTRY1P7OTJxoNFEoxqArlVUI4qYW
+	 riCVg4dQT9cySOsASO/wLmlx2PvissB1c//NncXlXGiXQWJQML+B+0cMQbOO3K9jqNIBr
+	 lw04vcWtc+QMsuThWz1ihqWOiL9leAOamwVBOOJIjytniUFGLUI1Wsf0qHYaGjRwFsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=gLjR9yhv;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NQIXMXyG;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kuDq7Bgx;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FB360A382D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FB360A382D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F6C606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3F6C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=gLjR9yhv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NQIXMXyG
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 81691140017D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:50 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 21:20:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796350850; x=
-	1796437250; bh=IBV6DbxSmYblwLcsow/4q/M5VJEsL4DTRrHo+54eZSM=; b=g
-	LjR9yhvQNEL6MrRRfGfGJgwsQM0SNyREPlvsUHu4krKLWtdimJEUUTrEAQ9IICHs
-	4d7gk8Kej9nexPRJW4tWkqnWDPeb9XZy7Dkk38N7oZTlp54ZP3vXMZhT11qtJ2Ry
-	a4MTQs30LFXWSsCBNpYKDAZgNY+YQYk1vdvoNly51cOUg9qSEaReXQi/Rf0zNwmx
-	cxsoTOSqpTIxsxM3E/bg5R7w4QEqw8dSNJUJjcFIGyae8tLjsS6SQOfdtJA8MNer
-	TjPs5D6K7/ByiE74NTslImvj2EkS1KlS/F9wLYz27N2gZ22e7oTRdTCO+PULyfcs
-	VXB+TFRpKL4liDyjeC85Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796350850; x=1796437250; bh=I
-	BV6DbxSmYblwLcsow/4q/M5VJEsL4DTRrHo+54eZSM=; b=NQIXMXyGfxYh6dscG
-	QPUbnn5ExS5QU1njd1JuAB+5WI9eLcPU5G4Y6TuusB//lNLomS/MXkI0gcckWBLr
-	IJxufYKanFeGYOkm3A+sGIraVzS1VFGjxhiwGzPWqekmfA2XwDdD+2XjnvXnWYjG
-	j7MnXQGPGcsg4zjjsGmnP6hUaFLabZtzrGtVH1wHvB8v/Kkq5OF2bRlyeJkMrHC3
-	FkwpTS7zEykxm9AcXyIW44vl0BQiKDuq5QUqk3j5gVz7dC34WxENYEqV+fQwLnxV
-	ITIT0USXYiE3AosGxBfPbVag/DSn7/AhTAfxU7Jx24uwKdfGQQVD9HrWD2rasIc1
-	piZ/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796350850; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:je6xnS5sCh3nMD1OyplJKa+ccEukjGcpNWqKaw+A8dYowP7
-	bapF5lJDRsqfe+q6YI6MX49gchK1VsI8yfx2mRiwHD6O78OXTGOcy/054FC9ufs9
-	b2Z4N3H8+450ZFUYIMkhP2/bOkWONtylPcFrV5l0+VVWFoQheT/IP+Xe0zla2Tvm
-	I22zAs2uGr4hiHhz+BSdDwiu6ohyUuuQSek6tdtTRqTiU6TQEs1myhuHa+fzo2Wp
-	3XFOeEkaCow68v4A0iKkI5GrsGimXjLPz2/IEcSYfKIApqF0zS5fooF7DyaT+ECT
-	IH29u09U5chnsXnT1KZWE2D69zPZERnFw1VcdEQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:pEEOtjqdQyRxzUEYTH7ifrwTGSmGBVS7ZnXdlo2MvUw=:TMYWE6L806iK3XvScVxatD0X57UZxdk0yYbRvUXvZJA=;
-X-ME-Sender: <xms:giMSa5Epk0NKLlSINDNDrem2JMfNAZ-ADU_Mg25To9uVjnLNzlXH0g>
-    <xme:giMSa4ZY-l6Ctx83brALc-qJcXegoG-mc5ZXh7RAJpyZWf-A2GH1ncZQi1_yw-dHL
-    8TDQ-FVVFuDrO_snWz6Gmt-2fJPeyt-dZJMcIb-0vV9bjDM7JofMkOu>
-X-ME-Received: <xmr:giMSa7Bwgp8HdYJ3ylXhJPQZdLWpupoDWWmTB_KY5nB0DfZH0axOfHWOoJNy9U1Ob-CFoRVlyI8fdV7dU-V9Gdb9fX4>
-X-ME-Proxy-Cause: dmFkZTEeetbhshT0vWPKeKcbbhd9DynQH8Joatt/8UON7szSo1lMs1AhI+AyW0tmsqNgmK
-    Lp7DbI/yyQCPW3bwrJBbFgfdLu3gA3QXKMAA07/hQ7raNa3dscy80dsARzZT7wYvAXFuZx
-    tajwTrOo8kzoOrO1CrDV/2MTHy9fzwHcWARnvK9lrarp2NECr44z8qIeke9ndmbr/+D92d
-    M0c2U1ptLzSJA30Kcf9quqkj+KnMs6ISzoSy4SkQFFmN2Cv6B4kgHZEuvl1fiXqneofXjY
-    zweuLpYpVLc2dHPDAGWX91JQR0EH2LklM40OI20qIlfmTEvNkjxAUimbkFwR371KzVPGb0
-    gwp//fLr0k8AqaswRYr7ODZ8OPlxu3mexqFy+zX2F48eYIBr3cH7W0X4E6ddAKeEUQCVyZ
-    cPkewDBwUc8Z9/3Uo+EEA1lhuI2BfL3jYTDjAuYRH+iDfk7PhG979fyqvxcGlzZwRaoYaP
-    /6nYZhHHCg9uwj6I7Z/OomkE3bU/D4NcskBqxbJ3dmXGelg4ndF3BqQGCTRTqJd5yjZa2+
-    iwgEBepg/zlTaU+8O0NW1MqKEEvpfitI55QtdF82DpjYnAjDLBPd9q6KYMHx/GOSP5rfBe
-    rhJ2eNMiVkJ9b6bsA1upUer6iSwVlXJhfBQOM8sBE6KlcjrEUROqNw84bCwg
-X-ME-Proxy: <xmx:giMSawkWcSxIsSM8dKjMVMofmLZrCAvZngx5ySZmxjSmJjfDOUtlRg>
-    <xmx:giMSa8w1yze0PXtti8Z77EZMTeEupkIlNw2u--8N8jOZfpRATzJvmA>
-    <xmx:giMSa6RN1Ei0_73aR5rONUJp88r4ttJewwh68I5N8aYs42QmgpvuvQ>
-    <xmx:giMSa0_1lLNmxNVvP9P1nWTIVqictp3PbjrOhXdB4AAakZe-wo9IhQ>
-    <xmx:giMSa_pXVdhPcOmz-CnRBPDisnz73V72tqQG1j-PUFyykb_teU3q9byY>
-Feedback-ID: ibe194615:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 21:20:49 -0500 (EST)
-From: Mark Pearson <mpearson-lenovo@squebb.ca>
-To: mpearson-lenovo@squebb.ca
-Cc: derekjohn.clark@gmail.com,
-	i@rong.moe,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 11/13] platform/x86: lenovo: tlmi: Add function attributes support
-Date: Thu,  3 Dec 2026 21:20:20 -0500
-Message-ID: <20261204022032.3074618-12-mpearson-lenovo@squebb.ca>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kuDq7Bgx
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso321426a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:21:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796350898; x=1796955698; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZsbYpcoSqYN0iFW4ol3c4nNg1SKjc6dSPHYns6RxtUg=;
+        b=kuDq7BgxwoGYOmGRRnXP8ck5PAok1YnqFiF4Yqr/gqx+DvK82iA2j/7nI5iOcCGnWX
+         d81Qn5ghIm2c7Il+rLXL0RFBU/egteLFq+lockk47Yb5Pn7PGyEIwDhdUqCAywW+YHEu
+         c//g6EOyONZlOYej0ZR69SntwDyeA78O2RxAVeluRUSvtN8jnOvWtgk4ojLPqMxhsvFw
+         8alhkJKNk4pMJj8RAXnkuKKrBV+iWTAgc9VKz5/vCbXJEFzOtaA4seHMAa6+Q6RY9OD+
+         GOP+8Gx5VXRSJJNLPHdQWTnpWcvb729WgsHz5SU+5KcwHs3d5YTSGK0ShvQHZEIM0Jfa
+         pNlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796350898; x=1796955698;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZsbYpcoSqYN0iFW4ol3c4nNg1SKjc6dSPHYns6RxtUg=;
+        b=Hs8sfzEVGr+vViqhcD3z6RTDYKnSlf4wp6N7dnzBt4nv7nAsVJcTx5QtQz0Nw+JmaS
+         adBM3jUEt5x3yJChBEka5Qp3uwZe9bj1JWlA1GywhvAdx8qPSU4F6pD+w7GWQuDYcc3x
+         VmVjuafKlwVb6y9/b6ZcnuJ/oeMNlUWotZ/NrskWq8t2lngOBJNS40JvsI7xE078NEv9
+         TYBqv0JWsgesO9zsWWQpTc4lZiOr8CeaMtueuqCSJyJ7knfNuK1lIODI/D5Fzb+iQM9l
+         Fs0oSof1EfQ5yvBmQFpQ4uZHJitZ2PCLMI4SJ55arBJX5Olc9TM8MDPKcCFN3m20WctO
+         tgEA==
+X-Forwarded-Encrypted: i=1; AL+hErG7bBLj9o7vOQ7KJjecIA+6QzJV30lMnqFuMJm51/kuUeuqoOCrHA87UD8E9vdwYm3qmYCLtVs9MsyEM+c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+34JAEMz07j1e+4ifOl5DK4zIcS2qVcfVuL7f1sG13oL/nwXAn
+	PBzNeF1pGvXXIyY+XYFU9DYDkJvPfth2X1tH0sEe+25Wllkb+FwHCEWyGmwFbalGeb4=
+X-Gm-Gg: AZFdTZfa/08bJBU/U4TLRueHWZ0hGqgjqiq/RHVBtqtWu2EzU1JvqbX4wOikWwsSwGx
+	PC/NmajhPmEalZRw+c112KlUuPQtJUC8GTW/A2PhtRMMd+BpIUgYQh2+NhFOtFO87Ztat0QLuRy
+	Eg6cWxa5NEd6oJbkasmB8KLsFnqK9TicrwDsfJJvPmel/+9JAJd/pU+MUnbhoIm7ciyzCH9VRoL
+	qoh2vSXGUedoBzvTQ/DzkZakiNsmiybDLP+VBoNpWmOElXQb47MpSeWVHrhlXQieVltce4RRzMd
+	+nvCVL9PhsdDQt8ImN5bUOLJNTGdjDGnxOVagZtWD/HuVwT3+oxAovMgFJ+W0tyDw4Bcicu7ku2
+	r5xH8Qqt7nyj732lb+1G22CiI13GXV/ZrwEicnHB8m6BoQ+DMg0fxarCWnu4knCR4Vn0PkkHN2B
+	YchPfaJXVA6XznA5YaLnJoZmy6R0YE87ybkH/eHiPeKcIW8tFnUsavumv3KYsg3wfY9Bj45JJtA
+	4bJrOm9C9DOMJrMpxC0WP0zZI6nfFWn74EFHduSMpqsLtNw9cmsMzqrGiEhW4j8qNeqHHm2RfzN
+	2GseUry3MwcZInzefxeyqU4rbdPdshcM5DCM4ydz
+X-Received: by 2002:a17:90b:4b8f:b0:3b4:1714:5bfc with SMTP id 98e67ed59e1d1-3b5e06aae54mr428658a91.61.1796350897787;
+        Thu, 03 Dec 2026 18:21:37 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:2::])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm7011392a91.0.2026.12.03.18.21.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 18:21:37 -0800 (PST)
+Date: Thu, 3 Dec 2026 18:21:36 -0800
+From: Joe Damato <joe@dama.to>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, prashant@broadcom.com,
+	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
+	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v7 3/4] bnxt_en: stop DMA before releasing rings the
+ firmware did not free
+Message-ID: <axIjsMtWTUfIg4ts@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
+	netdev@vger.kernel.org, michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, prashant@broadcom.com,
+	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
+	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
+References: <20261202185628.847699-4-joe@dama.to>
+ <179632543268.3146.6290940877356562929@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,476 +111,244 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179632543268.3146.6290940877356562929@kernel.org>
 
-Add support for function attributes.
+On Thu, Dec 03, 2026 at 07:17:12PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 2 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] bnxt_en: bnxt_stop_dma() leaves DMA enabled on reset and fatal
+>   error paths
+> - [Medium] In bnxt_hwrm_ring_free()
+>   (drivers/net/ethernet/broadcom/bnxt/bnxt.c), a TX, RX or AGG ring is…
+> - [Medium] bnxt_en: unbind/rebind and resume re-enable DMA to unreset FW
+>   after stop
+> 
+> --
+> 
+> bnxt_en: stop DMA before releasing rings the firmware did not free
+> 
+> This commit makes bnxt_hwrm_ring_free() count the TX, RX and AGG rings
+> whose HWRM_RING_FREE got no response (-EBUSY) and return an error in that
+> case. The close, half-close and bnxt_init_chip() error paths then call
+> bnxt_stop_dma(), which clears bus mastering before the ring memory is
+> released.
+> 
+> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> > index c3777e85a6d98..c1c58f5c930a0 100644
+> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+> > @@ -7775,21 +7775,31 @@ static void bnxt_clear_one_cp_ring(struct bnxt *bp, struct bnxt_cp_ring_info *cp
+> >  			memset(cpr->cp_desc_ring[i], 0, size);
+> >  }
+> >  
+> > -static void bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
+> > +static int bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
+> >  {
+> > +	int stuck = 0;
+> >  	u32 type;
+> >  	int i;
+> >  
+> >  	if (!bp->bnapi)
+> > -		return;
+> > +		return 0;
+> >  
+> > +	/* -EBUSY means the firmware never answered, so it may still own
+> > +	 * the ring.
+> > +	 */
+> >  	for (i = 0; i < bp->tx_nr_rings; i++)
+> > -		bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i], close_path);
+> > +		if (bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i],
+> > +					   close_path) == -EBUSY)
+> > +			stuck++;
+> >  
+> >  	bnxt_cancel_dim(bp);
+> >  	for (i = 0; i < bp->rx_nr_rings; i++) {
+> > -		bnxt_hwrm_rx_ring_free(bp, &bp->rx_ring[i], close_path);
+> > -		bnxt_hwrm_rx_agg_ring_free(bp, &bp->rx_ring[i], close_path);
+> > +		struct bnxt_rx_ring_info *rxr = &bp->rx_ring[i];
+> > +
+> > +		if (bnxt_hwrm_rx_ring_free(bp, rxr, close_path) == -EBUSY)
+> > +			stuck++;
+> > +		if (bnxt_hwrm_rx_agg_ring_free(bp, rxr, close_path) == -EBUSY)
+> > +			stuck++;
+> 
+> [Severity: High]
+> The comment here says a firmware reset resets the device and the fatal
+> error path already disables it. Are there cases where neither happens
+> after this early return? I can see three.
+> 
+> The first is a non-fatal firmware reset. bnxt_fw_reset_close() only
+> calls bnxt_fw_fatal_close() when BNXT_STATE_FW_FATAL_COND is set.
+> Otherwise it calls __bnxt_close_nic(bp, true, false) with bus mastering
+> still enabled. If a RING_FREE times out there, bnxt_stop_dma() returns
+> because BNXT_STATE_IN_FW_RESET is set. bnxt_free_skbs() and
+> bnxt_free_mem() then release the rings while the device can still DMA.
+> Bus mastering is not cleared until pci_disable_device(), which only
+> runs after bnxt_vf_reps_free(), bnxt_clear_int_mode() and a blocking
+> bnxt_hwrm_func_drv_unrgtr().
+> 
+> The second is a firmware reset that gets aborted. With active VFs,
+> bnxt_fw_reset() sets BNXT_STATE_IN_FW_RESET and moves to
+> BNXT_FW_RESET_STATE_POLL_VF while the device is still open. If
+> bnxt_close_nic() runs in that window (ndo_stop, or bnxt_reset_task()
+> after a TX timeout), it sets BNXT_STATE_ABORT_ERR and calls
+> __bnxt_close_nic(). A -EBUSY ring free then skips pci_clear_master().
+> bnxt_fw_reset_task() sees BNXT_STATE_ABORT_ERR and gives up without
+> calling bnxt_fw_reset_close() or resetting anything.
+> 
+> The same happens when bnxt_init_chip() fails during
+> BNXT_FW_RESET_STATE_OPENING. By then the reset task has already called
+> pci_set_master() again, and the failure ends in bnxt_fw_reset_abort()
+> with bus mastering left on.
+> 
+> The third is BNXT_STATE_FW_FATAL_COND getting set while
+> bnxt_hwrm_ring_free() is running, for example from
+> bnxt_async_event_process() or bnxt_fw_exception(). __hwrm_send() then
+> abandons the in-flight HWRM_RING_FREE with -EBUSY, so this path is
+> taken. But __bnxt_close_nic() has already cleared BNXT_STATE_OPEN, and
+> it is also clear in bnxt_half_close_nic() and the bnxt_init_chip()
+> error path. bnxt_sp_task(), bnxt_force_fw_reset() and bnxt_fw_reset()
+> all return early when BNXT_STATE_OPEN is clear. As a result
+> bnxt_fw_fatal_close() is never called, and nothing clears bus mastering
+> before the ring memory is freed.
+> 
+> I see the cover notes list this early return as out of scope. Still,
+> these are the same -EBUSY condition the patch is fixing, and they end
+> in the same DMA into freed memory. pci_clear_master() is cheap. When a
+> reset does go ahead, the reset task calls pci_set_master() again in
+> BNXT_FW_RESET_STATE_ENABLE_DEV.
+> 
+> Would it work to clear bus mastering unconditionally here, and only
+> skip the "must be rebound" message when a reset is expected to bring
+> the device back? Or is there a reason clearing it in the middle of a
+> reset is harmful?
 
-These are settings that take effect immediately. They do not require a save
-and reboot.
+These are the cases the early return gives up, which is why it is in the
+notes. I answered the same point on v6; all three need a FW reset or a fatal
+event to overlap a RING_FREE timeout during close.
 
-Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
----
- drivers/platform/x86/lenovo/Makefile        |   1 +
- drivers/platform/x86/lenovo/think-lmi.h     |  16 ++
- drivers/platform/x86/lenovo/tlmi-config.c   | 129 +++++++++++++
- drivers/platform/x86/lenovo/tlmi-function.c | 196 ++++++++++++++++++++
- 4 files changed, 342 insertions(+)
- create mode 100644 drivers/platform/x86/lenovo/tlmi-function.c
+I haven't seen that and in each case the ring memory is freed with DMA on,
+which is what happens today without this code, so I think this makes it better
+even if there is still a small race window.
 
-diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
-index f5618078224b..dd6f873519c2 100644
---- a/drivers/platform/x86/lenovo/Makefile
-+++ b/drivers/platform/x86/lenovo/Makefile
-@@ -7,6 +7,7 @@ obj-$(CONFIG_IDEAPAD_LAPTOP)	+= ideapad-laptop.o
- obj-$(CONFIG_THINKPAD_LMI)	+= think-lmi.o
- obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o tlmi-authdata.o tlmi-auth.o
- obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-platform.o
-+obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-function.o
- obj-$(CONFIG_THINKPAD_ACPI)	+= thinkpad_acpi.o
- 
- lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
-diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
-index 620dbdb5b768..49816678033c 100644
---- a/drivers/platform/x86/lenovo/think-lmi.h
-+++ b/drivers/platform/x86/lenovo/think-lmi.h
-@@ -16,6 +16,7 @@
- #define TLMI_AUTHENTICATION_GUID "5cb5f556-30ce-40d3-a135-7ca0648a5a52"
- #define TLMI_AUTHENTICATION_DATA_GUID "1178acfd-78a1-46d8-a8eb-5f7cb74a3b4e"
- #define TLMI_PLATFORM_GUID "FC1678AB-DD14-432A-BBFA-621DF8D5AE51"
-+#define TLMI_FUNCTION_GUID "B8FD1C30-EEC5-4037-87D2-CF513A92BB23"
- 
- /* Possible error values */
- struct tlmi_err_codes {
-@@ -141,6 +142,17 @@ struct tlmi_platform_setting {
- 	struct list_head node;
- };
- 
-+/* Function setting details */
-+struct tlmi_function_setting {
-+	struct kobject kobj;
-+	struct wmi_device *wdev;
-+	int index;
-+	char *name;
-+	char *possible_values;
-+	char *current_value;
-+	struct list_head node;
-+};
-+
- struct think_lmi {
- 	struct wmi_device *wmi_device;
- 
-@@ -157,9 +169,11 @@ struct think_lmi {
- 	bool reboot_required;
- 	bool thinkcenter_mode;
- 	bool platform_settings_support;
-+	bool function_settings_support;
- 
- 	struct list_head settings;
- 	struct list_head platform_settings;
-+	struct list_head function_settings;
- 	struct device *class_dev;
- 	struct kset *attribute_kset;
- 	struct kset *authentication_kset;
-@@ -185,6 +199,8 @@ void tlmi_authdata_match_add(struct device *master, struct component_match **mat
- void tlmi_auth_match_add(struct device *master, struct component_match **matchptr);
- void tlmi_platform_match_add(struct device *master, struct component_match **matchptr);
- void tlmi_platform_release_setting(struct tlmi_platform_setting *setting);
-+void tlmi_function_match_add(struct device *master, struct component_match **matchptr);
-+void tlmi_function_release_setting(struct tlmi_function_setting *setting);
- int tlmi_auth_authenticate_user(struct think_lmi *td);
- 
- #endif /* !_THINK_LMI_H_ */
-diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/platform/x86/lenovo/tlmi-config.c
-index 7670107942d8..76cf86ee4907 100644
---- a/drivers/platform/x86/lenovo/tlmi-config.c
-+++ b/drivers/platform/x86/lenovo/tlmi-config.c
-@@ -30,6 +30,7 @@
- #define SET_ID          1
- #define SAVE_ID         2
- #define SET_PLATFORM_ID 7
-+#define SET_FUNCTION_ID 8
- 
- static DEFINE_MUTEX(tlmi_config_lock);
- 
-@@ -103,6 +104,110 @@ static ssize_t common_current_value_store(char *name, const char *buf, int wmi_i
- 	return tlmi_request(td->config_wdev, 0, wmi_id, &wmibuf);
- }
- 
-+/* ---- Function settings sysfs ---- */
-+static inline struct tlmi_function_setting *to_tlmi_function_setting(struct kobject *kobj)
-+{
-+	return container_of(kobj, struct tlmi_function_setting, kobj);
-+}
-+
-+static ssize_t function_display_name_show(struct kobject *kobj, struct kobj_attribute *f,
-+					  char *buf)
-+{
-+	struct tlmi_function_setting *setting = to_tlmi_function_setting(kobj);
-+
-+	return sysfs_emit(buf, "%s\n", setting->name);
-+}
-+
-+static ssize_t function_current_value_show(struct kobject *kobj, struct kobj_attribute *f,
-+					   char *buf)
-+{
-+	struct tlmi_function_setting *setting = to_tlmi_function_setting(kobj);
-+
-+	guard(mutex)(&tlmi_config_lock);
-+
-+	if (!setting->current_value)
-+		return sysfs_emit(buf, "unknown\n");
-+	return sysfs_emit(buf, "%s\n", setting->current_value);
-+}
-+
-+static ssize_t function_possible_values_show(struct kobject *kobj, struct kobj_attribute *f,
-+					     char *buf)
-+{
-+	struct tlmi_function_setting *setting = to_tlmi_function_setting(kobj);
-+
-+	return sysfs_emit(buf, "%s\n", setting->possible_values);
-+}
-+
-+static ssize_t function_type_show(struct kobject *kobj, struct kobj_attribute *attr,
-+				  char *buf)
-+{
-+	struct tlmi_function_setting *setting = to_tlmi_function_setting(kobj);
-+
-+	return common_type_show(setting->possible_values, buf);
-+}
-+
-+static ssize_t function_current_value_store(struct kobject *kobj,
-+					    struct kobj_attribute *f,
-+					    const char *buf, size_t count)
-+{
-+	struct tlmi_function_setting *setting = to_tlmi_function_setting(kobj);
-+	struct think_lmi *td = dev_get_drvdata(&setting->wdev->dev);
-+	int ret;
-+
-+	guard(mutex)(&tlmi_config_lock);
-+
-+	ret = common_current_value_store(setting->name, buf, SET_FUNCTION_ID, td);
-+	if (!ret) {
-+		char *s;
-+
-+		/* Update setting so read back shows correctly */
-+		s = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
-+		kfree(setting->current_value);
-+		/* if kstrdup fails, we'll handle it in the show */
-+		setting->current_value = s;
-+		return count;
-+	}
-+	return ret;
-+}
-+
-+static struct kobj_attribute function_display_name = __ATTR(display_name, 0444,
-+							    function_display_name_show, NULL);
-+
-+static struct kobj_attribute function_possible_values = __ATTR(possible_values, 0444,
-+							       function_possible_values_show,
-+							       NULL);
-+
-+static struct kobj_attribute function_current_val = __ATTR(current_value, 0600,
-+							   function_current_value_show,
-+							   function_current_value_store);
-+static struct kobj_attribute function_type = __ATTR(type, 0444, function_type_show, NULL);
-+
-+static struct attribute *tlmi_function[] = {
-+	&function_display_name.attr,
-+	&function_current_val.attr,
-+	&function_possible_values.attr,
-+	&function_type.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group tlmi_function_group = {
-+	.attrs = tlmi_function,
-+};
-+__ATTRIBUTE_GROUPS(tlmi_function);
-+
-+static void tlmi_function_setting_release(struct kobject *kobj)
-+{
-+	struct tlmi_function_setting *setting = to_tlmi_function_setting(kobj);
-+
-+	tlmi_function_release_setting(setting);
-+}
-+
-+static const struct kobj_type tlmi_function_setting_ktype = {
-+	.release        = &tlmi_function_setting_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = tlmi_function_groups,
-+};
-+
- /* ---- Platform settings sysfs ---- */
- static inline struct tlmi_platform_setting *to_tlmi_platform_setting(struct kobject *kobj)
- {
-@@ -442,6 +547,7 @@ static int tlmi_config_sysfs_init(struct think_lmi *td)
- {
- 	struct tlmi_attr_setting *attr, *na;
- 	struct tlmi_platform_setting *p, *np;
-+	struct tlmi_function_setting *f, *nf;
- 	int ret;
- 
- 	/* Create sysfs entries */
-@@ -484,6 +590,24 @@ static int tlmi_config_sysfs_init(struct think_lmi *td)
- 		}
- 	}
- 
-+	if (td->function_settings_support) {
-+		list_for_each_entry_safe(f, nf, &td->function_settings, node) {
-+			/* check for duplicate or reserved values */
-+			if (tlmi_validate_setting_name(td->attribute_kset,
-+						       f->name) < 0)
-+				continue;
-+
-+			/* Build function setting */
-+			f->kobj.kset = td->attribute_kset;
-+			ret = kobject_init_and_add(&f->kobj, &tlmi_function_setting_ktype,
-+						   NULL, "%s", f->name);
-+			if (ret) {
-+				kobject_put(&f->kobj);
-+				goto out;
-+			}
-+		}
-+	}
-+
- 	ret = sysfs_create_file(&td->attribute_kset->kobj, &pending_reboot.attr);
- 	if (ret)
- 		goto out;
-@@ -531,6 +655,7 @@ static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
- 	struct component_match *match = NULL;
- 	guid_t tlmi_attr_guid, tlmi_authdata_guid, tlmi_auth_guid;
- 	guid_t tlmi_platform_guid;
-+	guid_t tlmi_function_guid;
- 	struct think_lmi *td;
- 	int ret;
- 
-@@ -538,6 +663,7 @@ static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
- 	guid_parse(TLMI_AUTHENTICATION_DATA_GUID, &tlmi_authdata_guid);
- 	guid_parse(TLMI_AUTHENTICATION_GUID, &tlmi_auth_guid);
- 	guid_parse(TLMI_PLATFORM_GUID, &tlmi_platform_guid);
-+	guid_parse(TLMI_FUNCTION_GUID, &tlmi_function_guid);
- 
- 	/* At minimum need to support BIOS and authentication settings */
- 	if (!wmidev_exists(&tlmi_attr_guid) ||
-@@ -564,6 +690,8 @@ static int tlmi_config_probe(struct wmi_device *wdev, const void *context)
- 	tlmi_auth_match_add(&wdev->dev, &match);
- 	if (wmidev_exists(&tlmi_platform_guid))
- 		tlmi_platform_match_add(&wdev->dev, &match);
-+	if (wmidev_exists(&tlmi_function_guid))
-+		tlmi_function_match_add(&wdev->dev, &match);
- 
- 	ret = component_master_add_with_match(&wdev->dev, &aggregate_ops, match);
- 	if (ret)
-@@ -603,6 +731,7 @@ MODULE_IMPORT_NS("TLMI-ATTR");
- MODULE_IMPORT_NS("TLMI-AUTHDATA");
- MODULE_IMPORT_NS("TLMI-AUTH");
- MODULE_IMPORT_NS("TLMI-PLATFORM");
-+MODULE_IMPORT_NS("TLMI-FUNCTION");
- MODULE_DEVICE_TABLE(wmi, tlmi_config_id_table);
- MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
- MODULE_DESCRIPTION("TLMI Config WMI Driver");
-diff --git a/drivers/platform/x86/lenovo/tlmi-function.c b/drivers/platform/x86/lenovo/tlmi-function.c
-new file mode 100644
-index 000000000000..e99d7ee62e88
---- /dev/null
-+++ b/drivers/platform/x86/lenovo/tlmi-function.c
-@@ -0,0 +1,196 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Lenovo TLMI function settings WMI interface driver.
-+ *
-+ * Read in the WMI function settings and their properties.
-+ * Function settings are attributes that take effect immediately
-+ *
-+ * This driver supports the "Common WMI" approach implemented on
-+ * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
-+ */
-+
-+#include <linux/acpi.h>
-+#include <linux/cleanup.h>
-+#include <linux/component.h>
-+#include <linux/container_of.h>
-+#include <linux/device.h>
-+#include <linux/kdev_t.h>
-+#include <linux/kobject.h>
-+#include <linux/limits.h>
-+#include <linux/module.h>
-+#include <linux/string_helpers.h>
-+#include <linux/types.h>
-+#include <linux/wmi.h>
-+#include "think-lmi.h"
-+
-+#define TLMI_FUNCTION_SETTINGS_COUNT 32
-+#define FUNCTION_ENTRIES 3
-+
-+void tlmi_function_release_setting(struct tlmi_function_setting *setting)
-+{
-+	if (setting) {
-+		list_del(&setting->node);
-+		kfree(setting->name);
-+		kfree(setting->possible_values);
-+		kfree(setting->current_value);
-+		kfree(setting);
-+	}
-+}
-+EXPORT_SYMBOL_NS_GPL(tlmi_function_release_setting, "TLMI-FUNCTION");
-+
-+static int tlmi_function_sanitize(const union acpi_object *obj, bool *valid)
-+{
-+	int i;
-+
-+	if (obj->type != ACPI_TYPE_PACKAGE)
-+		return -EINVAL;
-+
-+	if (obj->package.count < FUNCTION_ENTRIES)
-+		return -EIO;
-+
-+	/* All entries are strings */
-+	for (i = 0; i < FUNCTION_ENTRIES; i++) {
-+		if (obj->package.elements[i].type != ACPI_TYPE_STRING)
-+			return -EIO;
-+		if (!obj->package.elements[i].string.pointer[0]) {
-+			/* first entry means empty slot. Later is invalid data */
-+			return i == 0 ? 0 : -EIO;
-+		}
-+	}
-+
-+	*valid = true;
-+	return 0;
-+}
-+
-+static int tlmi_function_create_setting(int item, struct think_lmi *td,
-+					struct wmi_device *wdev)
-+{
-+	struct tlmi_function_setting *setting;
-+	union acpi_object *obj __free(kfree) = NULL;
-+	bool valid = false;
-+	int ret;
-+
-+	obj = wmidev_block_query(wdev, item);
-+	if (!obj)
-+		return 0; /* ignore invalid entries */
-+
-+	/* Confirm we have a valid item */
-+	ret = tlmi_function_sanitize(obj, &valid);
-+	if (!valid) {
-+		if (ret)
-+			pr_info("tlmi-function: Incorrectly formatted function entry %d\n", item);
-+		return 0; /* ignore malformed entries */
-+	}
-+
-+	char *name __free(kfree) = kstrdup(obj->package.elements[0].string.pointer, GFP_KERNEL);
-+	if (!name)
-+		return -ENOMEM;
-+
-+	char *current_value __free(kfree) = kstrdup(obj->package.elements[1].string.pointer,
-+						    GFP_KERNEL);
-+	if (!current_value)
-+		return -ENOMEM;
-+
-+	char *possible_values __free(kfree) = kstrdup(obj->package.elements[2].string.pointer,
-+						      GFP_KERNEL);
-+	if (!possible_values)
-+		return -ENOMEM;
-+
-+	setting = kzalloc_obj(*setting);
-+	if (!setting)
-+		return -ENOMEM;
-+
-+	setting->index = item;
-+	setting->name = no_free_ptr(name);
-+	setting->current_value = no_free_ptr(current_value);
-+	setting->possible_values = no_free_ptr(possible_values);
-+	setting->wdev = td->config_wdev;
-+
-+	list_add(&setting->node, &td->function_settings);
-+	return 0;
-+}
-+
-+static int tlmi_function_component_bind(struct device *function_dev, struct device *config_dev,
-+					void *d)
-+{
-+	struct wmi_device *wdev = to_wmi_device(function_dev);
-+	struct tlmi_function_setting *f, *nf;
-+	struct think_lmi *td = d;
-+	int i, ret = 0;
-+
-+	td->function_settings_support = true;
-+	INIT_LIST_HEAD(&td->function_settings);
-+
-+	/* Probe for function settings */
-+	for (i = 0; i < TLMI_FUNCTION_SETTINGS_COUNT; ++i) {
-+		ret = tlmi_function_create_setting(i, td, wdev);
-+		if (ret)
-+			break;
-+	}
-+	if (ret) { /* Clean up after any failures */
-+		list_for_each_entry_safe(f, nf, &td->function_settings, node)
-+			tlmi_function_release_setting(f);
-+	}
-+	return ret;
-+}
-+
-+static void tlmi_function_component_unbind(struct device *function_dev, struct device *config_dev,
-+					   void *d)
-+{
-+	struct tlmi_function_setting *f, *nf;
-+	struct think_lmi *td = d;
-+
-+	/* This should not be needed - but make sure settings list is clear */
-+	list_for_each_entry_safe(f, nf, &td->function_settings, node)
-+		tlmi_function_release_setting(f);
-+}
-+
-+static const struct component_ops tlmi_function_component_ops = {
-+	.bind = tlmi_function_component_bind,
-+	.unbind = tlmi_function_component_unbind,
-+};
-+
-+static int tlmi_function_probe(struct wmi_device *wdev, const void *context)
-+{
-+	return component_add(&wdev->dev, &tlmi_function_component_ops);
-+}
-+
-+static void tlmi_function_remove(struct wmi_device *wdev)
-+{
-+	component_del(&wdev->dev, &tlmi_function_component_ops);
-+}
-+
-+static const struct wmi_device_id tlmi_function_id_table[] = {
-+	{ TLMI_FUNCTION_GUID, NULL },
-+	{}
-+};
-+
-+static struct wmi_driver tlmi_function_driver = {
-+	.driver = {
-+		.name = "tlmi-function",
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+	.id_table = tlmi_function_id_table,
-+	.probe = tlmi_function_probe,
-+	.remove = tlmi_function_remove,
-+	.no_singleton = true,
-+};
-+
-+static int tlmi_function_match(struct device *dev, void *type)
-+{
-+	return (dev->driver == &tlmi_function_driver.driver);
-+}
-+
-+void tlmi_function_match_add(struct device *master, struct component_match **matchptr)
-+{
-+	component_match_add(master, matchptr, tlmi_function_match, NULL);
-+}
-+EXPORT_SYMBOL_NS_GPL(tlmi_function_match_add, "TLMI-FUNCTION");
-+
-+module_wmi_driver(tlmi_function_driver);
-+
-+MODULE_DEVICE_TABLE(wmi, tlmi_function_id_table);
-+MODULE_AUTHOR("Mark Pearson <mpearson-lenovo@squebb.ca>");
-+MODULE_DESCRIPTION("ThinkLMI Function settings WMI Driver");
-+MODULE_LICENSE("GPL");
-+
--- 
-2.43.0
+In the non-fatal case the reset task calls pci_set_master again even when
+bnxt_reset_all fails. In the aborted cases nothing turns DMA back on so the
+next open would run with it off.
 
+Fixing that means changing the reset task, which I think is net-next material
+and not part of this series, IMHO (but Broadcom can feel free to correct me on
+this).
+
+> [Severity: Medium]
+> The log message tells the administrator to rebind the driver to
+> recover, but does the unbind/rebind cycle actually leave the device in
+> a safe state?
+> 
+> After bnxt_stop_dma() the firmware has not been reset and may still
+> hold the DMA addresses of the stuck TX/RX/AGG rings. On unbind,
+> bnxt_remove_one() calls bnxt_hwrm_func_drv_unrgtr(). That call cannot
+> complete once bus mastering is off, because the HWRM response is DMA'd
+> into host memory. The next patch in the series also makes __hwrm_send()
+> refuse it up front through BNXT_NO_FW_ACCESS(). The return value is
+> ignored, and bnxt_remove_one() goes on through bnxt_cleanup_pci() to
+> bnxt_free_ctx_mem(bp, true). That releases the backing-store context
+> memory, which the firmware also still references.
+> 
+> bnxt_shutdown() handles the same failure by falling back to pcie_flr()
+> when bnxt_hwrm_func_drv_unrgtr() fails. Nothing on the remove side
+> resets the function.
+> 
+> On rebind, bnxt_init_one() -> bnxt_init_board() calls pci_set_master()
+> before bnxt_fw_init_one_p1() reaches bnxt_hwrm_func_reset(). During
+> bnxt_hwrm_ver_get() and the other early HWRM calls, an unreset function
+> therefore has bus mastering back. The ring and backing-store pages it
+> was given have been freed and possibly reused by then. Isn't that the
+> same IO_PAGE_FAULT or memory corruption this patch is trying to
+> prevent, just moved to the recovery step?
+> 
+> bnxt_resume() has a similar shape. It calls pci_set_master() before
+> bnxt_hwrm_ver_get() and bnxt_hwrm_func_reset(), and returns with bus
+> mastering enabled if either of them fails.
+> 
+> I see the cover notes defer the pci_set_master() callers and the probe
+> ordering. But rebinding is the recovery this patch documents. Should
+> bnxt_remove_one() at least do a pcie_flr(), as bnxt_shutdown() does,
+> when DMA was stopped or the unregister fails? That would quiesce the
+> function before its memory is freed and before the next probe turns
+> bus mastering back on.
+
+Same answer as on v6: not completely. Probe turns DMA on before
+HWRM_FUNC_RESET, which is in the notes. On unbind, DMA is already off and
+bnxt_cleanup_pci() disables the device before bnxt_free_ctx_mem(), so the
+firmware can't reach that memory then.
+
+An FLR in bnxt_remove_one() when DMA was stopped looks like a reasonable
+way to close the probe window, but it's not clear to me if that's a net or
+net-next thing. It feels like a net-next followup, IMHO.
+
+> [Severity: Medium]
+> What happens when HWRM_RING_FREE is never sent to the firmware at all?
+> 
+> hwrm_ring_free_send_msg() passes through errors that occur before the
+> request reaches the firmware:
+> 
+> drivers/net/ethernet/broadcom/bnxt/bnxt.c:hwrm_ring_free_send_msg() {
+>     ...
+> 	rc = hwrm_req_init(bp, req, HWRM_RING_FREE);
+> 	if (rc)
+> 		goto exit;
+>     ...
+> exit:
+> 	if (rc || error_code) {
+> 		...
+> 		if (rc)
+> 			return rc;
+>     ...
+> }
+> 
+> __hwrm_req_init() can return -ENOMEM when its DMA pool allocation fails:
+> 
+> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_req_init() {
+>     ...
+> 	req_addr = dma_pool_alloc(bp->hwrm_dma_pool, GFP_KERNEL | __GFP_ZERO,
+> 				  &dma_handle);
+> 	if (!req_addr)
+> 		return -ENOMEM;
+>     ...
+> }
+> 
+> __hwrm_send() can also return -ENOMEM before it writes the request to BAR0
+> and rings the doorbell:
+> 
+> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
+>     ...
+> 	token = __hwrm_acquire_token(bp, dst);
+> 	if (!token) {
+> 		rc = -ENOMEM;
+> 		goto exit;
+> 	}
+>     ...
+> }
+> 
+> In either case the firmware never sees the request, so it definitely still
+> owns the ring. Even so, bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free()
+> and bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id to
+> INVALID_HW_RING_ID without checking rc. The -ENOMEM also fails the
+> == -EBUSY check, so stuck is not incremented.
+
+This is in the notes on patch 1 and was discussed on v6. As you say, these
+allocations only fail under OOM, and I haven't seen it in production.
+
+I think this is also part of the net-next followup to improve this all (?).
