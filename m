@@ -1,69 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411724;
-	b=m+VJoO9aVbj1bxyGadmXy5JsVgUu77lyi4Ge3EO95qrMmjLbILgY7PS6b/D5M1pyahTf
-	 mVnvMdraTyI0qHQER/1uaoHnbtwQRgzMfPOUOcXt9bYyMItDUt5+5KKapx5AVztwOwqay
-	 qPmfMQ9qM24pOTEdvOrB1Uk2i75gTIjtmkzG6387jnaQmcsR2zlylts1SM59nrAmZZFov
-	 jj5gdwxpo21UoybpVpx7nHrwuiYN83DQ44Ozh9Eh2FeOJz3HApcNbSDOEBFig0bUunjPN
-	 x2+Y2vvkRnJNgVltX1BSrr6tWZ4vbqu0HmgYSkbufDMrF/mQMFrunPRYkJdEudCsw2w==
+	t=1796411735;
+	b=oQsTTF8jWJIFB71iuPyBn+oePgxBrTG7DDG8R3q2P+Oej9oveg/v4AgSYXersI8ucAFm
+	 QKwSufwNHoBevQhj4pL5stCX3/ihMBdAZH5SuPMYDudo/KLdqa3I9+vMkjqznX2LYP55W
+	 VgJj5MSyl3YHXt5hSJw0emuthz2p4wG3GHQypaSZr3NzddIXoU1amJ5659vEvZHAlpL5V
+	 AqvdrdluxsvkFjxtkoHdR1Y4nW3sdg8NcKSwot6YJdScJvXqVFH/0NSKFYLJbiNvdcxB1
+	 nxi4ABo6yW2Qll/R0hfv2JJu4KrtcI2AKhFze4FeA5o+Lxnz6U04TLZOl9geGvLkc8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411735;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=B1MBaFoZicKMiS/lmGmicXTSZ6nDy7ZjCNMxARAZB0g=;
-	b=hfUxbFHerKt1vKauV8uets43AywGWmY0j+V/9zbyit0uYOf8RmtlqRjZw+rFnHNC/A10
-	 T35Fi7KxRaViz6yeXX49wcktQVwDjJTP+5pYPbsjLDkATY5+3fZohdc+KCwuzMSpnMOdh
-	 wrutQAnkqohiq/Hdw4aw9QaK683kssU5PkEFsZK7eyT0P0EzE88UCaLLAcyVg7D0xuHLn
-	 aRE4Fk5vGPQ8N7mcRnrULibZ2Y1hw8NqtM58LzdUNbjdJhJV72O7XrfxNRwJ5LSKUxubz
-	 vnps9F5DylL7mb7RbsH+imawWMVo28gnyIfwk6G2C3lm8BKsn52CK/8RhFJCdl563Ng==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tsn/s1AL0q8n+PBK+IlKZP34RGNi3sBnoK8GZLH1w88=;
+	b=vEQjgpaUWNT7kUoss1Fm9Dpp12eQNQQOfRca+vnHbC3bt1jNzEO8RXSBkjh98JMOkrxs
+	 vNnFtI5bIXNBrKCqZU95Rb0nDlJI+gHqv71DVBT7ckCHyUEXNfkWwP6fSCtyGnwRtWZcr
+	 alxRtfm0xc1lkAW18Ol3VUp39LTpSXDsM2/WZXim2pPaFQ18CVxqQiDnsikyNOIaLqzpP
+	 hCk6N72KYbU5SQIwxP08mznSWkJTIto7N/9+Mq4/U1268xjZ+XG5kVNB7WOXAYKEtCBAN
+	 xWtJSL4G4mJDC8kPsSsw55El+vC1Ni+d7C5OnwnbxjRyLRBdzbBAU6AUEPykYkYVseg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LxnQlWvO;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kSq4gMuv;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2773606A330;
-	Fri,  4 Dec 2026 19:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2773606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6DB606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D6DB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LxnQlWvO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kSq4gMuv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796411724; x=1827947724;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=B1MBaFoZicKMiS/lmGmicXTSZ6nDy7ZjCNMxARAZB0g=;
-  b=LxnQlWvOH9YIYHEYqg5QTwV9ReYhAZXa181YjI+XS9O9vUAQFMEjrm8k
-   lrictL/wP4wDj4wxR4xoRYUyTIZ7ilUlfhU+UT7JuJCyWMHWAWhN+YZMk
-   ufluVQa8bOTDPdQD8bB8bXCCpQSXt/Z2k++43X+4wGC9zkJD5j3O/vl5F
-   ChdF3Bxh4QQJczC+LCAJ1fiEkgEEiiJtJa9B6ke1/i16S6uYA73nFiKjf
-   5tNjPtrUZZwro7zDU8+8/Y6A9UzNWbJahAXrBc3pK/lcO2PTMGoZNTeoi
-   9I4atEW+AxEAusxDso9G9S3pRjZXYtAMsJNzvGIEMXOSjNJlQnQ+iT1v5
-   Q==;
-X-CSE-ConnectionGUID: NPVUjUKTQW6QaR7zuAJCBA==
-X-CSE-MsgGUID: idwhSR2OTSOzLJb46UKlKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5410826"
+  t=1796411735; x=1827947735;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=tsn/s1AL0q8n+PBK+IlKZP34RGNi3sBnoK8GZLH1w88=;
+  b=kSq4gMuvOFXsV2WLjlcjWVmDdrF0QqAr/u8mFWgHBJPLkFkoJzmDHzon
+   66QBVZfCL2k5RSFcWRq2xCM97DMXV3yDc2mtFi+a7W11fw2z8j4ueHIUk
+   YUG3ZoR8pTvn6P+0k6mmujtN2jNS+zUSUzPsN8WZbVaKoqMPWN7iQSx13
+   OEQvKBqY4LDXDeSSUKSDOFQFzqBj9+bJnZTyljEf7jeHVBoBu1gMe9rRT
+   Waw2dw0ESJigYf1J1IAyIEh/BM3mT8xMYP+qK1F93lzc/GzTAIAdC5qcv
+   K2YIWOKQOPA812KXv1xS3xRLYrho5JR5/nvJWCpoQxg32GOsfT9V4YlWN
+   g==;
+X-CSE-ConnectionGUID: dDYPOAe3Q2GXdpElTf8M2g==
+X-CSE-MsgGUID: hKTkO/0IQaGfbpqtIgqPQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5410854"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5410826"
+   d="scan'208";a="5410854"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:15:23 -0800
-X-CSE-ConnectionGUID: q2N/C6+9R+ePvOqLy27YUA==
-X-CSE-MsgGUID: 1u6e4r6pQPuQVgWRnLTMoQ==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:15:34 -0800
+X-CSE-ConnectionGUID: CSr6jtQjT56rO9lulKxA3A==
+X-CSE-MsgGUID: eLHjUaoiQ+msdtVgIU+k2g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15793048"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.12]) ([10.125.108.12])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:15:21 -0800
-Message-ID: <59e339fc-c9b9-41a3-a03e-24e3f4a35482@intel.com>
-Date: Fri, 4 Dec 2026 11:15:19 -0800
+   d="scan'208";a="15793133"
+Received: from rchatre-desk1.jf.intel.com ([10.165.154.99])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:15:34 -0800
+From: Reinette Chatre <reinette.chatre@intel.com>
+To: kees@kernel.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	david@kernel.org,
+	ljs@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	surenb@google.com,
+	mhocko@suse.com,
+	tony.luck@intel.com,
+	ben.horgan@arm.com,
+	bp@alien8.de,
+	tglx@linutronix.de,
+	dave.hansen@linux.intel.com,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	jedrzej.wasiukiewicz@intel.com
+Cc: fenghuay@nvidia.com,
+	peternewman@google.com,
+	yu.c.chen@intel.com,
+	x86@kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev,
+	reinette.chatre@intel.com
+Subject: [PATCH v2 0/4] fork,arm,x86,fs/resctrl: Fix stale resource group assignment on fork
+Date: Fri,  4 Dec 2026 11:15:12 -0800
+Message-ID: <cover.1796411500.git.reinette.chatre@intel.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,82 +110,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
-To: Peter Fang <peter.fang@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
- <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Kishen Maloor <kishen.maloor@intel.com>,
- Nikolay Borisov <nik.borisov@suse.com>,
- Elena Reshetova <elena.reshetova@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-2-peter.fang@intel.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261204182022.324230-2-peter.fang@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/4/26 10:18, Peter Fang wrote:
-> +	/* Populate the linked list. Allocate new nodes as needed. */
-> +	for (int i = 0, pages = 0; pages < num_quote_pages;
-> +	     i = (i + 1) % HPAS_PER_NODE) {
-> +		if (i == HPAS_PER_NODE - 1) {
-> +			u64 *new_node = kmalloc(PAGE_SIZE, GFP_KERNEL);
+Changes since RFC:
+- RFC: https://lore.kernel.org/all/cover.1795197419.git.reinette.chatre@intel.com/
+- Rebase on v7.4-rc5.
+- Add Chenyu's Tested-by to fix patch.
+- Add new patch to remove unneeded include of linux/arm_mpam.h. (Ben)
+- Make MPAM resctrl_arch_copy_closid_rmid() a static inline. (Ben)
+- Add note to reproducer about the sashiko reports.
 
-Did a human write this code?
+Hi Everybody,
 
-Do the humans on cc like this code?
+Jedrzej reported that a newly created resource group can start out with tasks
+in it, before any task has been assigned to it. He created the reproducer in
+patch 4 to demonstrate this.
+
+Hitting this needs a fork() to overlap the removal of the resource group the
+forking task belongs to. A system that forks heavily while monitor groups are
+created and removed around it will eventually do both at once.
+
+Removing a resctrl resource group moves the group's tasks to another group by
+walking the task list, and then frees the group's CLOSID and RMID. A task
+created while that walk runs escapes it: fork() copies the parent's CLOSID
+and RMID early in copy_process(), before the new task is linked onto the task
+list, and the walk holds tasklist_lock for read so the new task cannot join
+the list until the walk has finished.
+
+The new task is thus left with the CLOSID and RMID of a resource group that no
+longer exists, and passes them on to every task it creates.
+
+Once the freed CLOSID and RMID are handed to a resource group created later,
+the strays appear in that group's tasks file, their memory accesses are
+counted in its monitoring data, and they are subject to its allocation policy,
+while the group intended for them does not control or monitor them.
+
+Series layout
+=============
+
+Patch 2 depicts the race.
+
+resctrl has no fork() hook today. Patch 2 adds one, resctrl_copy_process(),
+called from copy_process() while tasklist_lock is held for write, which is the
+lock the task list walk is serialized against. Considering klp_copy_process(),
+this seems to match the convention used to address an issue with this shape.
+
+  1   Remove unneeded include of linux/arm_mpam.h so that linux/arm_mpam.h
+      can include asm/mpam.h
+  2   Add resctrl_copy_process() and assign a task's CLOSID and RMID
+      with tasklist_lock held
+  3   Record the new tasklist_lock requirement with lockdep
+  4   Reproducer, not for inclusion
+
+Transition from RFC to PATCH
+============================
+
+This version implements the MPAM maintainer's guidance on the shape of the MPAM
+implementation.
+
+There was no feedback on the kernel/fork.c change. Since it is modelled on
+klp_copy_process(), dropping the RFC seems reasonable, but review of that
+change remains very welcome.
+
+How was this tested?
+====================
+The issue can be reproduced using Jedrzej's script found in patch 4, which
+on x86 needs a system booted with "rdt=!cmt". On my test system the issue
+reproduces on the first run. With these fixes the reproducer did not
+encounter the issue in 100 runs. The MPAM changes are compile tested only.
+
+What remains?
+=============
+On x86 the CLOSID and RMID are separate values in struct task_struct and
+__resctrl_sched_in() reads them without a lock, so a task can still be
+labelled with a mismatched pair for the duration of a move. Unlike the
+fork case, which is permanent and invisible to every later walk of the
+task list, that window is transient and the pair is corrected at the next
+context switch. MPAM stores the two as a single value.
+
+The series is based on v7.4-rc5.
+
+Any feedback is appreciated.
+
+Thank you.
+
+Reinette
+
+Jedrzej Wasiukiewicz (1):
+  NOT_FOR_INCLUSION: selftests/resctrl: Tasks keep using removed RMID
+    after fork() reproducer
+
+Reinette Chatre (3):
+  arm64: mpam: Remove unneeded include of linux/arm_mpam.h
+  fork,arm,x86,fs/resctrl: Fix stale resource group assignment vs
+    copy_process()
+  arm,x86/resctrl: Assert tasklist_lock is held when setting CLOSID and
+    RMID
+
+ arch/arm64/include/asm/mpam.h                 |   7 +-
+ arch/x86/include/asm/resctrl.h                |  11 ++
+ drivers/resctrl/mpam_resctrl.c                |   2 +
+ fs/resctrl/rdtgroup.c                         |  21 +++
+ include/linux/arm_mpam.h                      |   8 ++
+ include/linux/resctrl.h                       |  28 ++++
+ kernel/fork.c                                 |   3 +
+ .../selftests/resctrl/stray_tasks_repro.sh    | 122 ++++++++++++++++++
+ 8 files changed, 201 insertions(+), 1 deletion(-)
+ create mode 100755 tools/testing/selftests/resctrl/stray_tasks_repro.sh
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.0
+
