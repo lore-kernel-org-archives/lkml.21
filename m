@@ -1,100 +1,184 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796403350;
-	b=j0Lc1QrSUnXV19viOcMwNi6B9BI3YoO2Q0REhIoONn6/9BWwteeqmsbHP0lMmsCu5QuM
-	 g8Fp4SyT8mz8MHzbFZKX6bhxiETQWWDwJGO+ZMN1Ze63QDR/7Wj81qVMD6E3zEUwLDVbw
-	 IjXvLPaBZTlADt54qOEtkU3qpIDZfcXeH+aZcNRn95I1W6628wrq+6+/1kMLQrV8ebsMR
-	 /RbyyIAxK0Ig+owzjuOeoBJiSY0TT3ZMMow/LNNHS2XAXKZLpBhAtr+mfqsY0y/qF2Zuw
-	 obrlAJFLH/cqnFyM6dM4L2dmqper2oQzqQa9m8Fwtu2wHsFhAKHSgUIEkBu+EVmKUOA==
+	t=1796403420;
+	b=qOq4EO5sDb3Wpch+wbNIJHcV/djDkLExO/KbqtUEpaDerFFfsUguC+sfCrH1dMmYn4v2
+	 QlKwW9Q4yVMvUxzuy1sFKe339y3JU53fb71+Ndcyq3rf7m72z5/XQ1QkaXSVInaWRaFpj
+	 /pSliUm+rCfV2cR+yMLu/MdZ9qu5W17lfpvppx23JiuhYzFlbgQ3OFZZWHyuV0R+Nm5DO
+	 g70UtBr/qaCVtNl4FbSzGK9dUnqLrgQ3Q2BoF0YCnIQ6AQojaKpLa1vicKF4ve/sIzV1b
+	 NEXvg7WWg2RXInv4XnFtaUe7lqLcA9pTwhElIdDA77Wm54Lq7EAcTBBFmi8p6TNOv0Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1DeAaJQI1P5ky655IFw8cgID6fCJWrrexZC3088NbrI=;
-	b=MRAZWCtdIIoghx1DF5fkkmhJL6ql0uzMitsXJXI/U/sdrEbGr9G5tQIQD+g8l9yXNCDy
-	 gHKde9jbOcJTJrB9BQnv62nul9buxFTqBWPRYcX/SDqjgUmrOiDlUCFfd0RFlsFV8Cf7c
-	 5btDp0WcfVIUNDsQ7dRXLnUsHFKSie/m1M8A+/0u+0Km29ae7/fIPfVhsdGYFF5bA+/PI
-	 +jLEoZUAxN6y5Kw1U6LtjW/PkSQU9TkwZr4iZYgKnuJ2q4cY/N1CbBv5ADaRmSCE8bkw1
-	 YnT4/P4Uu2GTatHVZODfMr3hXQc69q0Agv4weHY81Ou2Ucqqekog6Q5T6UK54g4pXew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403420;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=EQnf3VdoOyXEEKSvgyaYLw2rPNIpHxGowm/i7bJfeYM=;
+	b=C2Cw+SOSSrYndp5HNScoyc2unLpAAXVBobVopRZwWd2aY6C/irTp39BEpNgwk2im5UA5
+	 FvYADMDtHlvyZbrzsX61XhXERYWTwla8M6sm0vh2eVPiJ41qnEiuFwGa4Ylb5iF5YxITG
+	 +Eo/aE24Occ1Kbj6yIv8bdI6uFR5b4h6gm6x9y1qQNBF20C3SfahSr+hucvGAk8hB9qTC
+	 BxQjLeksA8lusmvBtLIlAu9wiOHj9XLh7dBTdh0t4w4Fnxwe5rMC7TYQW7AFbx1rkwieE
+	 J3CbcWqNYofZkJmEZqY0/ceqZ+8a/4qntcvS2axVv+BKEpeRTUixSQICem6FKVboJRg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qm1ZhksX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxunk4n6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEAA606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AEAA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C00606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59C00606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qm1ZhksX
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c09dbe96b1so104771e87.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:55:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796403348; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I8Bjnd4lmjtZuJDH7WHDWBt8RonECEU9/z72lMB7j58hBzxkwzWOW/rW29BKv01toh
-         yaXTVLC+loz5w0fDrah71sBi27B9X8j/U8V5u42B0U3F8UORrVoJM+B+7lKwxGhqEKsa
-         DQiC/LbKJ/d/bVF5Eh9MIc/QqqlWJjkmqrWF4sUM4/iYVczDSvi6Fbsc89NA/YYpPg4E
-         E7e0InzLT4syf3Tq65RZ9uKojPXCsBm1oxI4NgS7lvC5FG2Bb8JXJs8etzYMLe88GpNA
-         qAvacAyfjLCsyGPaJA9JCf1etcORlgiE6N1pBkmXkjwnfBtHwuW4vVzFIYWMf0Ohvqgf
-         bJrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1DeAaJQI1P5ky655IFw8cgID6fCJWrrexZC3088NbrI=;
-        fh=Gz9yO0ZmWr66UCl8XOEmRC0JTDRQILIJf+iKg57in1g=;
-        b=R76RsHwGbYikrmO2j9vC82KhIBFYdtByO0bR3I9D35bwhCTwtBL8q19lZydmmRkeDQ
-         jJ9ZPSnyMraoDoZ5r+RCZrGZ5XzUm4oEhDvbJ3vIrDJbb7JkUFBsCr7Dy6npTKmGmHFe
-         ZS50qTOcmLW1sgeW+H3BeLxU+ugMWVy8Kn1whEnZBWjYt28ogXMKIkoePybiKeDW5AFp
-         F22ipv+ryPKRMEmZdjuGubsi5whFs087yMrbjUKJi/nZxyNiluAtgHV2u2fJxUDJLw5r
-         pnF1DwQ3IOrT5vh9s+VSvBNhtwVrzqVxivspebdy3got3PIHao0BFUm8vdXcHmVt9T7D
-         VCuQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxunk4n6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796403348; x=1797008148; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1DeAaJQI1P5ky655IFw8cgID6fCJWrrexZC3088NbrI=;
-        b=Qm1ZhksXCyT+ILAx4lKZxBPsr1+OYNlEovG3n5nuPpnZ7lqi5YcHkM7OgVK3zSLNJr
-         51D9jwuQxgAU/UmOWDBkg577GM3/gcXmAAXDgcZBd4Bc8RP1EGK9bGz6asyX+T4CqOKz
-         Z5tafZAXtPEDsMOCNF2MMvx68ewQ00c0UuIdDfXpsPr7h5IsY3wsR04nVYtXGpPr9Dnr
-         D+QOGy9o10aTwWGaD9UNJHaT+O+N9XCp35ZVl0v58qalQgYA/6BWyqsKW3K+9MFYOSTC
-         u6wogythafwsuYgyVErQ/kXB8rZSfISJpWTM0vlmTnbP4ZRTnSu/71uuFCLqk55HXEVk
-         oMpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403348; x=1797008148;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1DeAaJQI1P5ky655IFw8cgID6fCJWrrexZC3088NbrI=;
-        b=C6HUiEZbBH0ud//MJrsFPHYi4mVOjii7+tIRetS4oV6IOOdnBsyh0Yf4QxrngCDap3
-         KAUHIzppjzqKawtXb1P/xZiHF4M8ZojNvWoRj2doRFEJKlY/EjKfRtZQWD+fQbSgJnTD
-         NVRZ4VxMsHRdmxVbUema1O+SZSdDWrC+B+xfRc5RkYBXXd3d6KxxSAY338VNdZD9p+Q2
-         Lv6U7gd0FCdF2JWADEUdMU9dzlxFnv0BN0NyC1OBqtWQjdwuGrA7j7oMFlE6f1EqO8gC
-         jDe4HCQYWalGmP2YQfCL3YIw5dL2h8DvLN0YBB3iNlRbsVNiKzpD7COdCFYxBuLXg5FI
-         Kzlg==
-X-Forwarded-Encrypted: i=1; AL+hErGFzs+iGEGoz5pQueEXoF4dz1ATuv00e8sdMGggzzVVpOBoinreIOBYmRhoX7ebK8PA+soQjHu3AGExqYc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8LMxinU/FSVvWtR8OSVYVzcEdY2AA8BZoCeTTAQNB7pbupkZz2
-	zSf6xdJMRhV5xSZZICJ8KxUvBtEISG8rWzXa+wzt9to5rl0gQZRJQB0nchR0kdMHXCM5LIcSrSI
-	YGEZ42KNyva78XK4C1u0Q68FtdLEe1EIPc5CAMxU=
-X-Gm-Gg: AZFdTZcH4D6yS2ZuSpntjDEH+eWR2g/ZRHgIB9jpuLtgI9jGu5nh/CnIrIxDqHLQmj/
-	b0Nm1Yv1AyGv/BsjYQvmPlfcuH0ZNb6DAlVsIa6u4gUEIRHAvCQNrzkRiY4igmMICfHTl+o42o6
-	Eq27DrUSsN4jENA870S6onOJGv78vyo6BFHhc3ZxIQLY6bI1sOkeVn8Q2ZttUdyxZTn0w/qpDbb
-	oqZpKYCu4kjH+dAqrTzxeEIo678jt/XJAKcRi8l1OocaLL/Uu93Idxj9A7UsJS51Bk/KgrQD8k2
-	S6Zv3tcgbIVPcS0uf2ng8/X9Nor313L3Fvewq9tCAPNjdktzL2FeYsXLYBj9v0dTPgh2oiMviul
-	by6msvcqimAvtvD+B0wPDRBaLaeoe2oQ7YNwR3Cuzv9DjzVaX3Vd6EixCFbs=
-X-Received: by 2002:a05:6512:671c:b0:5c0:b5c:4084 with SMTP id
- 2adb3069b0e04-5c38ba11e8cmr95049e87.1.1796403348063; Fri, 04 Dec 2026
- 08:55:48 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796403420; x=1827939420;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=EQnf3VdoOyXEEKSvgyaYLw2rPNIpHxGowm/i7bJfeYM=;
+  b=nxunk4n6d6ywbCAOy6Bb/8nphiRWzvjEg1q38/sx2KpFVg7VfwBEmWs/
+   9pWb7vSpdzH1whG7dkIyyzyx5CxzCnlZOnvPv/EhM50IZwGsKR9tm+66N
+   YsVPZPqvqJd95yPvZ85QYY18bBBRhWlVX3OGVK0mCXJ1Bo/urSZQMF1XS
+   /emKiuJpx0VeEMa6/NYvJKrlVT1o0fwSXvPnNNetfPZvxETu4dQXDuFmG
+   9GOcryEj43rWQe8M9iqKok9ctJeJMXRh9KJYtzLROAzliCp2+7nvgSRfc
+   4vJBS2H7jYf6386Hy6zsTBc522oH9tv6VQ57YRoWtccVaTGZYlfktT3fc
+   Q==;
+X-CSE-ConnectionGUID: UzPyyTiMQ7OZ7QuWNO0T+A==
+X-CSE-MsgGUID: Fh8xHcyOSMC80zf3cGwg+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5276225"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5276225"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:56:59 -0800
+X-CSE-ConnectionGUID: HeRFbWt5RmCIqwXXJQWPFQ==
+X-CSE-MsgGUID: SdjYIEc8Qhq1WD4itDWJww==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14326921"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:56:59 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 08:56:58 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 08:56:58 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.53) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 08:56:56 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FtNbFQixM0Cli6DD1T/C7JZSxSrTFeNx/sbjqEQm+Z+4Fk6aJTsYnDfji297TuRh+Vxggq7jGqc4wp8zVCH8X/4bDjddT79FQI+IFw9qodQmo3OvfDJBVDVDZWz2T2zKJePWax87iVYXRjBuwdWzKN8GYvpzsG3rfZy6n3QESAnc/IVVXqt8p9LA558nkzIAmlTMi41JJfyDJHYK8Vg7BMOJmNT1YbCicn/Kgii1Ws3+wXz3ySlSQpbgKsArTu1WfvEiISGQMkdoNCGoVXSIOrCklKa10lxoupWLxLzny4TYnCqLMgii8osRcHjL6iKEOASvHKWGfw3Nrx0f1HrMJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EQnf3VdoOyXEEKSvgyaYLw2rPNIpHxGowm/i7bJfeYM=;
+ b=pu4M9Kp8PHs9y8090CMVx1mtzdexfPwqKXzBYY/ad9voYeZmWezlOxo0ZInSdtGb/+C0mC7XaTaoEZPetj6IDcle1f4CtMd6aSFosqZD08+ADbiQxuVpicbiAPLDhfV/xyz3llkPW0euUxyObYQExXgR47tcON4T7OexI9EjICKPq4RJb/wKQnZuCwx/twgPIWUy2gUEGR6+crn2sDnuWcY5/a/YpqWDlGkNTFjnuN9utS/iwf5Afu/N0wHhA6zJa6sAUEjFnqVZDb7L7Bih47izgKlzVSpdvBydGdatt3VOtS9mOP9i1CBq5Ys1YzAPtJS8LYx//uwna1g+kiODQQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from BL1PR11MB5383.namprd11.prod.outlook.com (2603:10b6:208:318::20)
+ by IA3PR11MB9181.namprd11.prod.outlook.com (2603:10b6:208:571::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 16:56:55 +0000
+Received: from BL1PR11MB5383.namprd11.prod.outlook.com
+ ([fe80::4277:f517:aed1:ff1]) by BL1PR11MB5383.namprd11.prod.outlook.com
+ ([fe80::4277:f517:aed1:ff1%7]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 16:56:54 +0000
+From: "Shankar, Uma" <uma.shankar@intel.com>
+To: Maxime Ripard <mripard@kernel.org>, "Nikula, Jani" <jani.nikula@intel.com>
+CC: "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Linus Torvalds
+	<torvalds@linux-foundation.org>, Dave Airlie <airlied@redhat.com>, "Simona
+ Vetter" <simona.vetter@ffwll.ch>, Joonas Lahtinen
+	<joonas.lahtinen@linux.intel.com>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, "Brost, Matthew"
+	<matthew.brost@intel.com>, =?iso-8859-1?Q?Thomas_Hellstr=F6m?=
+	<thomas.hellstrom@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>
+Subject: RE: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
+ maintainership
+Thread-Topic: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
+ maintainership
+Thread-Index: AQHdg2abhFvTnPOUK0yhzJNr6C8vpbdMntOAgAB49sA=
+Date: Fri, 4 Dec 2026 16:56:54 +0000
+Message-ID: <BL1PR11MB5383F9E2BF567352B89B8005F44A2@BL1PR11MB5383.namprd11.prod.outlook.com>
+References: <20261203204011.28738-1-jani.nikula@intel.com>
+ <axKJOZiBEbKyIBIO@houat>
+In-Reply-To: <axKJOZiBEbKyIBIO@houat>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL1PR11MB5383:EE_|IA3PR11MB9181:EE_
+x-ms-office365-filtering-correlation-id: f995d066-94c5-4ca7-a8ce-08df522799e9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|11063799006|4143699003|261009221227099003|261009223027099003|22082099003|18002099003|261021123027099003|10067099003|56012099006|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|38070700021;
+x-microsoft-antispam-message-info: FbWN7lgakHvQij+RsGRi9aUR+oZs5xokb3DbWIgzdtT+BXSQGlffZNM30e2dqk5Usi21KJQJteIRDeILlI2JOP63E2drA/uOXe9eZvvnNiNu+mUPA58reyfzoy6U0fV6+NHwi34W49oltB7QPg95kH31VKwnKKEuuuTGzfMmz1B0XPhyBwaQyPXt4x2c6V0+FuBhjOsKCeq2uGokgcvGqObwohfJMwfjJgSXLEyyWGCfBmqnalrygaXBWAU2R4kZIwG+IpI3OXVRJlczL1Qd+4qgvKwXz12UWChbV9awPNPjptZr38sJQc2jC8p4LeaUyle3XSimVN0lwauJnoDjJFnEqMRXLtnS6UjbkwYG78PcxvhPd4S0JeC0GbvLqqQv2MtbG+9DS0n7Co3EIC1EGLo9pcpg9K2KdmzfqXMNCsddREz5CtpK5VQIrZqmkg7pqC6ZeAHmQkxKHg71v7Mh/WHL/2lw4DrPv5aZt9WwuJ7G8peNgBI8L/M/dlyi65uF48YwwiJ17JuxLOJuu1Om1jmUqHFtuM4kcbVvv+JSDrl/G62MwUd6sXCcJu6aourgLDDhokCxtHDb7wBmQ6SanMpWtYv9k8UUx0brkrIdJR9lGbYeNNRDcULWn6pSRXI/L6ob/OH19BCu4mYNB2cFxLg1PaL2JTsLaeQkM2mPjmQmif4rEYlhz9EZC2KfPOn0
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR11MB5383.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(11063799006)(4143699003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(261021123027099003)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?Z7PgZJuinK+4gXuXrAa6okypTRNkmJa46uTirh90Q8W0oV9HGa1p0V/2aO?=
+ =?iso-8859-1?Q?vB3LoodqMOpCUdjNCiTqlew7EsiPN06X8aIDPgEK939R7Pw/vxYo2wW1ms?=
+ =?iso-8859-1?Q?R6J0sZMZlwMBfZg6cf3JE/7pex20MGSHSwIk4P/F+8IVE5McA4gqfp2Vhf?=
+ =?iso-8859-1?Q?O/vxyIup406DsNq/RODIegmh58P7ci21N8kfESO8xI56oiKSJ7XF7VhoF+?=
+ =?iso-8859-1?Q?DYo7AcMg3Lp1nrfZWtHpUmNHzknAeQ+Zprvso//EUAZuYViuFXvJo1fosk?=
+ =?iso-8859-1?Q?swll9wFYZkbHHOSnDU0J3tVdQYvWs7rHpBs1B4hhz9vRNID4snp4Nd6Dsa?=
+ =?iso-8859-1?Q?H9C3W4PA5vzqj6J2gcMXPsC0Kx+6P9V57QP3F3PdqyIyixWLeoCkdJAH8U?=
+ =?iso-8859-1?Q?rvLTHB7rfV3uVk4l57naBCcXSzr+9ta2s/Vapk6cBGBTF6alNaYaaA4xF/?=
+ =?iso-8859-1?Q?oBqrkJ3dNScYM1GBx6vDd/QofXkcGdanvS8Sg+ZeDtVDCvM1gNZACNlcrf?=
+ =?iso-8859-1?Q?33yZfwTgL5SeBAjrJEiEPSPSeV9297tYkbcfohR0rldqmc69ld78bneMAk?=
+ =?iso-8859-1?Q?Be3OlFF3YSQ09fDngvFzPKv0wDNCJ4fCSaoAzjtB0KSLuvv0PC5Pdsv+FL?=
+ =?iso-8859-1?Q?FI3MIsDdf5/87ohWS3DDkXrmydTtAiVC2HPREMDfRBQGJzZFdyMDEleBo6?=
+ =?iso-8859-1?Q?McmALLfA5LukxaPx9+hefbEYl6cEMtnV8HUQLptOyTp9A32DVR3SWBWUto?=
+ =?iso-8859-1?Q?g5dUHHomVDyyuNCVzwLTg9KPMvG1v/TZ+kFVAOuXUEn964PT8lTpoHhOhY?=
+ =?iso-8859-1?Q?7+AkJEPtp2rDfnvHdm8+6YGSko2yk+84yjvDjwzlubKZtsQpN+fgns1qV/?=
+ =?iso-8859-1?Q?RNaJFnGvJ/+UUnZClCnvWHb0r1/xilGXiOtyj2tBCfEnvsi1fLq8jB7TUl?=
+ =?iso-8859-1?Q?ikWpSDbHuLIwtURRB0cx7QB2oExqEjPD2P1+KiPqTJiMf9YQsITPCoxzFW?=
+ =?iso-8859-1?Q?Lm6GV8g2hLiopnGH9yzDGM06tkDFvisBLjlrrY+6zOaHxDXSzRKSgRmGzK?=
+ =?iso-8859-1?Q?foLZGoXmM6PCpRr/jQYLYBelU9RdwT5jIXsVTpgsAhms5a+YBsIpQzGmsU?=
+ =?iso-8859-1?Q?ukuk4iyyoOJ6fN4DDVzDtjWx+x45qm2k40p8WnbBsX48w855cgqe8MY/sI?=
+ =?iso-8859-1?Q?LO7HkcG2F/3TOKLKknUxRRC45M2IHGyc5nfWenaOGua+R8szO9TB5TFC0v?=
+ =?iso-8859-1?Q?PTlyyufaVvh/ZnH3Sr46zEwU/Nl7r7Sslga9AoLsdzRcuOkmvycXMZpBp/?=
+ =?iso-8859-1?Q?i+6ZCBplhEWSOC9gSvx0kegqaiPoJNY9OAeddHY8+yQwhDa0i2/WV3b5RX?=
+ =?iso-8859-1?Q?e+f/j5gzOPMXu31lrulqP5KlAgE2CIXZ/5puEPYA1sn/XQQY08e0wEYp4Q?=
+ =?iso-8859-1?Q?xT9B/XjZyCMe8a9LInrHIonrkUvdaBgBhC2PcW47Zge+QcwSsSTcYzVMZC?=
+ =?iso-8859-1?Q?qQG8lrgTCsS/4vbn9wgiUE4KtNZjBimgirYnkz0zjy5R6B3JJJRVjvVBVm?=
+ =?iso-8859-1?Q?PgMcyoQJ59/Xwtmfyvfq/Dm9Hws6xmUpy1QQk+4qUnBbIma0FK6HDFlSpE?=
+ =?iso-8859-1?Q?YSVqe6z8pviKWgAqanzWnaSazByR8JzMQNi5lf+qC55svjIgnNUETPRfzs?=
+ =?iso-8859-1?Q?lTUX/xrfMx9evW7BHJH5VorFctaqMYa9AzO71yCpXTDT8NQGuDZ+qH4cLr?=
+ =?iso-8859-1?Q?lEU+VOQWJbi3vAw2ooIb+5h3vvzwo2epy/vTSG+bUkSBKlgOm8Y3UnwS+z?=
+ =?iso-8859-1?Q?f1AuttyYHg=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,149 +188,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
- <20261204103856.71027-1-wangzicheng@honor.com> <CAGsJ_4xbvgmZ-prxJh7ejnPw1CuCpEMNE6FBD6_DV4DJyMRWng@mail.gmail.com>
- <axKhUdzhlqgs4DNY@gremlin>
-In-Reply-To: <axKhUdzhlqgs4DNY@gremlin>
-From: chuanhua han <hanchuanhua802@gmail.com>
-Date: Sat, 5 Dec 2026 00:55:36 +0800
-X-Gm-Features: Aa3M54pahp-597xAqJmdz7o1RsRLyqJKjM1XlcR5Ly9j98ETF6qktN9PdK-rQjA
-Message-ID: <CAD0eUrYw41M5q_qhZVVftTcdb1siae+LXv27U8jHUmtw=fLsNg@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/5] mm/mglru: walk page tables under per-VMA locks
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Barry Song <baohua@kernel.org>, Zicheng Wang <wangzicheng@honor.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	tao.wangtao@honor.com, zhangji1@honor.com, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, liam@infradead.org, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org, Matthew Wilcox <willy@infradead.org>, 
-	Hugh Dickins <hughd@google.com>, Ridong Chen <ridong.chen@linux.dev>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Exchange-RoutingPolicyChecked: CJTP9oXoH/9kNXoS6SNzSsMgH+PSAjgXIFlfWtiTVFljfkc+oNjDyEkQbUjFipTTbm8t/keBHvcBuDgOiFbmz9H5eg7CxVdL1BL1Y+eWwr/WW6ccLJ6pyErdargze8KZmFxraw3aPdPpNKlfHVoUNrODBeugW6dOcNXCEB4oZoKav9YXyysG1k8daaqVMBtbZ0TPKGHuYn+PZp+yRAxmYUA91T4UGi705xq/62gzzjKxmRz/YzZWDQfkp8Gscy0l2CO3pI5C3AKglkOR+7ceJpdpHGf8qUztw2h5Gc7IMMMC40EXsfsnvNg/nD6iMfIOEyACjjVisdxoL63Vi4KqiQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR11MB5383.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f995d066-94c5-4ca7-a8ce-08df522799e9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 16:56:54.9200
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: e/KNBaB4WW//sWDrzUVUoCdW+oY29LVmCNp7pv1K6JhgTn3u5bnY2HsLhKAfrbT4GDS40oj2g1gxOpinVoeNag==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB9181
+X-OriginatorOrg: intel.com
 
-Hi Lorenzo, Suren,
 
-On Fri, Dec 4, 2026 at 7:22=E2=80=AFPM Lorenzo Stoakes (ARM) <ljs@kernel.or=
-g> wrote:
->
-> On Fri, Dec 04, 2026 at 06:43:33PM +0800, Barry Song wrote:
-> > On Fri, Dec 4, 2026 at 6:39=E2=80=AFPM Zicheng Wang <wangzicheng@honor.=
-com> wrote:
-> > >
-> > > Hi Suren, Chuanhua, Lorenzo,
-> > >
-> > > We hit the same stalls (140-250ms mmap/munmap/mprotect waits on
-> > > SurfaceFlinger and Launcher) and have a measurement that may be
-> > > relevant to the try_lock_next_vma() direction.
-> > >
-> > > In 3 dogfood user traces we picked for this problem, each with janky
-> > > frames over 500ms, a direct reclaim task doing the aging walk holds
-> > > mmap_lock for 140-250ms. Over 99% of that hold is spent runnable,
-> > > waiting to be scheduled; the aging walk itself runs for less than 1ms=
-.
-> > > Each trace has thousands of direct reclaim events inside the jank win=
-dow.
-> > >
-> > > A finer lock narrows who waits, but not how long. The walker runs wit=
-h
-> > > preemption enabled while holding the lock, so a round can be preempte=
-d
-> > > mid-way and the lock is then held for the whole scheduling delay.
-> > >
-> > > Since the aging walk itself is already fast (<1ms), could we simply
-> > > disable preemption during the walk's lock-hold window instead of
-> > > changing the lock? We are testing a ~60-line prototype (no new lock o=
-r API)
-> > > and will send the patch and data separately=E2=80=94mainly wondering =
-whether
-> > > you would prefer bounding that non-preemptible window at PUD or PMD
-> > > granularity.
+
+> -----Original Message-----
+> From: Maxime Ripard <mripard@kernel.org>
+> Sent: Friday, December 4, 2026 3:06 PM
+> To: Nikula, Jani <jani.nikula@intel.com>
+> Cc: intel-gfx@lists.freedesktop.org; intel-xe@lists.freedesktop.org; dri-
+> devel@lists.freedesktop.org; linux-kernel@vger.kernel.org; Linus Torvalds
+> <torvalds@linux-foundation.org>; Shankar, Uma <uma.shankar@intel.com>; Da=
+ve
+> Airlie <airlied@redhat.com>; Simona Vetter <simona.vetter@ffwll.ch>; Joon=
+as
+> Lahtinen <joonas.lahtinen@linux.intel.com>; Vivi, Rodrigo
+> <rodrigo.vivi@intel.com>; Tvrtko Ursulin <tursulin@ursulin.net>; Maarten
+> Lankhorst <maarten.lankhorst@linux.intel.com>; Brost, Matthew
+> <matthew.brost@intel.com>; Thomas Hellstr=F6m
+> <thomas.hellstrom@linux.intel.com>; Thomas Zimmermann
+> <tzimmermann@suse.de>
+> Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
+> maintainership
+>=20
+> On Thu, Dec 03, 2026 at 10:40:10PM +0200, Jani Nikula wrote:
+> > To break patterns, you have to break patterns.
 > >
-> > Hi Zicheng,
+> > After 12+ years of drm/i915 maintainership, it's time to move on.
 > >
-> > Disabling preemption for 1 ms is unlikely to fly upstream, as
-> > that's simply too long. Now imagine 200 threads doing direct
-> > reclaim, each in a different memcg. That could result in a
-> > cumulative preemption-disabled time of 200 ms.
->
-> Yup :) In general we don't disable preemption unless we have to, and in g=
-eneral
-> I think when you look to a solution like this it's typically indicative t=
-hat the
-> abstraction level of the proposed fix is wrong, i.e. you're asking the wr=
-ong
-> question :)
->
-> IOW this suggests that holding the VMA lock is the right solution.
->
-> Since (as I gather) Suren is looking to provide try_lock_next_vma() and u=
-pdate
-> the BPF code to reflect this (Suren - let me know if this is accurate), I
-> suggest you wait for this work.
+> > Jani out, Uma in.
+>=20
+> Thanks a lot for all the work you've been doing over the years, and good =
+luck
+> wherever you go next.
+>=20
+> And congrats Uma :)
 
-Suren, are you already working on this? I'd rather not duplicate it.
-If you are, I'll wait and build on yours, and I'm happy to test it :)
+Thanks Maxime !
 
-If you haven't started yet, I have a version I've been testing. It is
-modelled on the BPF task_vma iterator, takes the caller's vma_iterator
-and an end address, and never falls back to mmap_lock. It is called
-under rcu_read_lock() and never drops it, so the iterator stays valid
-across calls. The VMA the iterator found is locked directly with
-vma_start_read() instead of being looked up again from the root, and a
-VMA that cannot be locked is skipped.
+Regards,
+Uma Shankar
 
-Once locked, the VMA is checked again. If it was detached, or no
-longer covers the lowest address of interest (e.g. it was split), that
-range is looked up again. If only its end moved, the iterator is moved
-to the new end. So only a VMA that cannot be locked, or one mapped into
-a range already searched, is missed.
-
-vma_start_read() still leaves RCU on failure, so it takes a nested
-rcu_read_lock() around it. Since Lorenzo's mmdrop_async() change, the
-failure path only queues the mmdrop, so nothing heavy runs inside the
-caller's RCU section. If vma_start_read() later stops dropping RCU on
-failure, the nested rcu_read_lock() is no longer needed.
-
-Converting bpf_iter_task_vma_find_next() to it removes the open-coded
-retry loop. A debugfs microbenchmark of just the lookup and locking,
-locking every VMA of a process in turn (one-page VMAs, so the worst
-case), on an i7-14700, median of 5 runs:
-
- VMAs     before     after
-  523      31 us     17 us
- 5023     343 us    197 us
-50023    3740 us   2272 us
-
-That is 68 -> 39 ns per VMA at 5023 VMAs.
-
-I could send just those two patches (mm + bpf), with no MGLRU changes.
-
->
-> Another point to be cautious of here is that a pure-VMA lock walk of VMAs=
- is
-> very fiddly - you control nothing about what the _other_ VMAs are doing
-> i.e. have no stability on that, so you may observe unexpected things in a
-> traversal.
->
-> Suren has written a lot about this into the VMA lock work around /proc/$p=
-id/maps
-> (in both comments and commit msgs and what is asserted in self tests) so =
-I
-> suggest having a look at that code in the meantime to assess what would n=
-eed to
-> be taken into account in this approach.
-
-Understood. I'll go through the /proc/$pid/maps work and its selftests
-first. Before posting anything for MGLRU again, I'll write down which
-concurrent VMA changes the walk can see and how it handles each one.
-
---=20
-Thanks,
-Chuanhua
+> Acked-by: Maxime Ripard <mripard@kernel.org>
+>=20
+> > Fixes: 47f956477dc6 ("MAINTAINERS: Updates for drm/i915")
+> > Cc: Linus Torvalds <torvalds@linux-foundation.org>
+> > Cc: Uma Shankar <uma.shankar@intel.com>
+> > Acked-by: Dave Airlie <airlied@redhat.com>
+> > Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
+> > Acked-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+> > Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> > Acked-by: Tvrtko Ursulin <tursulin@ursulin.net>
+> > Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+> >
+> > ---
+> >
+> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > Cc: Matthew Brost <matthew.brost@intel.com>
+> > Cc: Maxime Ripard <mripard@kernel.org>
+> > Cc: Thomas Hellstr=F6m <thomas.hellstrom@linux.intel.com>
+> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > ---
+> >  MAINTAINERS | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/MAINTAINERS b/MAINTAINERS index
+> > eb441f2a371a..941e64018d3b 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -13381,8 +13381,8 @@ F:	drivers/mtd/devices/mtd_intel_dg.c
+> >  F:	include/linux/intel_dg_nvm_aux.h
+> >
+> >  INTEL DRM DISPLAY FOR XE AND I915 DRIVERS
+> > -M:	Jani Nikula <jani.nikula@linux.intel.com>
+> >  M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
+> > +M:	Uma Shankar <uma.shankar@intel.com>
+> >  L:	intel-gfx@lists.freedesktop.org
+> >  L:	intel-xe@lists.freedesktop.org
+> >  S:	Supported
+> > @@ -13392,10 +13392,10 @@ F:	drivers/gpu/drm/xe/compat-i915-headers
+> >  F:	include/drm/intel/
+> >
+> >  INTEL DRM I915 DRIVER (Meteor Lake, DG2 and older excluding Poulsbo,
+> Moorestown and derivative)
+> > -M:	Jani Nikula <jani.nikula@linux.intel.com>
+> >  M:	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+> >  M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
+> >  M:	Tvrtko Ursulin <tursulin@ursulin.net>
+> > +M:	Uma Shankar <uma.shankar@intel.com>
+> >  L:	intel-gfx@lists.freedesktop.org
+> >  S:	Supported
+> >  W:	https://drm.pages.freedesktop.org/intel-docs/
+> > --
+> > 2.47.3
+> >
