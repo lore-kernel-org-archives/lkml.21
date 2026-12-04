@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410203;
-	b=hEqeRl4aERAW0K7Yr0cXZr50DXz/0xV5mVQsrBWmsK+1P/iNKqt2ofWz3VBc3hspQ/ar
-	 THicTRsH9Iqrb1NRYyv6KaNyck8ZriQTTPAersnbRAq0SkRGipXWjDP4Ez2fyPgB4XHua
-	 /+ggPVDYREdRLNKuzBw9CNLmpPb40YOJL4J29TnhoYIT/PaoGtflHDKF08hsAhFCHqYPw
-	 ovcuLH5GzdHg2nvmnY18vSRvJ+ATmRoKzfO+fz8TpVO+tnCzZOb9xsYVWaGJkyCRX2nY5
-	 xIyfbhI8+n+5b1WwY3oseW1/rN+TL/+cQNdAB1AwFkAasFQrQyvdQrENy0sHT38RtKg==
+	t=1796410214;
+	b=UhA27qwv2lSrRp4gQ4hzQTnNkij4l9FcfAwl/8ykxvoWo77QDqFYXM7PgyKdLCTYzCC3
+	 2Syu1H6Nzu9Q6oUUKMxKlUkuus7FEA51itwYVMKZAszDNkwdnJhQcIJsEspDnzmIEsZat
+	 rUZ/oY81eMoBWYLZPqEN++ikLWJu6F5sGCaJ6GkpAEC3S3XiktTGQ8x2S7xqUvguApjQM
+	 HhAyAdxce2Uw2g4C3hhDV4wvNo2rnkYIpp8QSsh4ziMYBJcQALFLdiS/z1l4axBpBx23G
+	 7gDqVS8u8VOIup1UyG29BO6ym/aagcokkuheKQj9/5jF8d8cviZON+NJpgVYmDYnJZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZXNB91nBToHflRV0P5lKg+EB8dFaExCIcRvsumZCoUE=;
-	b=uh1pqrmZ9bpE8aIBacRaJFY0Hy1DycQC25ofQgixH3PwxP0g7iq7vKUmEfwQ/DqB9dNm
-	 FiImMQyHPira2/hLvjUwBOYAY3wOq3TLDdM9JCuQua47hj9HjnBchCPIoHkZegyz6KbFE
-	 sfsKjZlxkTY++r93bUupIGWiSnla8qI5rCJgaBSP21cX0l+7Mt+FdKflq2V46mE3CIcyi
-	 s05i+a5GMY54Ip+Lcv65SMQdhsvsCtDp3r0zmdaGV8cfvZ2JyDSA4GljTKX7gRpYougAL
-	 CbD1aOHWDJQaJ0ZTWode4vjaul+lqJzc8js0jpzy6lrm6SqJ2Ozb+akSZ9s0QnLZVTA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vyPHiQ7cAPiiOLkFkxaEwM4NKC2d7VCOnb3h/HFuAF8=;
+	b=vAzLnB9AmYwqle2tH3iTXaYRRnIJTK1nWVA0IQtKACWydyvIq4yOOIB98GC2u2Xl7/ex
+	 wLCf+gCyXpoxKosfdCFgfGZ1V1ewErzNZod4OCG3Z6mENYdlcjDNywzfOkaqrwp1UPsbO
+	 ubpdsgK0Mi+NsgUgCt16T3cOZR028U8r6Hu6TRtMEPyWGBqy37ZAhFPYOO6lqf8XvydA5
+	 q5Fjj8lo4Wvgl4GGGpJbZrPwgsnAhk2o+HYEBfWw5Okc5t8CTMQznbYTt6yLKyMVoHNBJ
+	 T68NZUjL+8oO2RrGylLr7VrP/ES/0C9o1DGQy3M4cmczYJswh4yu6eXHm/c7FybThqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM1103Ac;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0M38+OyW;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A63606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A63606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEEC606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:50:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEEC606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM1103Ac
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1393118c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:50:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0M38+OyW
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so2608648c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:50:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410202; x=1797015002; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZXNB91nBToHflRV0P5lKg+EB8dFaExCIcRvsumZCoUE=;
-        b=wM1103AcTs4WOnnIymrdYQGdiF3VKvvWExWD+1zd7C2TFZI/dgrBmp2NYt/I26d1zu
-         9ClihOl5SwrP/4Cfa5xcgZR0pgbqiMvT3f2njrYKmRb+WR6skWD65+jp4gcPSZ15SxjY
-         SBk1cyVow45A4d6t1/BInckUGLA3dHVbVJN+hx4XweGmPigE0SIYdJRNlUDyWC9cCxpN
-         GgrftZZzF7nKpNuxJkFR49X51YiHAGBvLG3RC/qgE4AskyFceo/9wKM2z0vhEI6eaNkT
-         Pe4c4wbhPjSCuILqY0WOYAk5VTRP2048SDyJt8G11eyJMF22LPdOTg8Q90bh2G+oCV8V
-         ZUqg==
+        d=gmail.com; s=20260707; t=1796410213; x=1797015013; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vyPHiQ7cAPiiOLkFkxaEwM4NKC2d7VCOnb3h/HFuAF8=;
+        b=0M38+OyW6YWyYhdf8G34F50eKyyBFkO1RftPYS0UbZEgG2PSbt3Uqk8yyxtoh+upvq
+         yiGjsI/XagH8h8FGPqYxyWTRAcnwDzmNVpVOrjAttRhl7JIjiia+NeZfW3JfqgBuVpC8
+         vn9QRf16vkG8rr3NPzx6UGbF8QD9h1jovDq65P48cuL57S9aU/RgXiN6M6SAjCBZYfUy
+         04Iy02Y6fo/DDk08mVZgyi3KtPS73yCDEUHIPU59awPddBZsQev+CQ4OWYaiSa6zOG+6
+         sdmYQFSwRz8QlairvuqBApa7JwHPmo3l8MIfwAgNr1Bl6NGr13+VjgRejGfuQCmRkpGE
+         hkvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410202; x=1797015002;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZXNB91nBToHflRV0P5lKg+EB8dFaExCIcRvsumZCoUE=;
-        b=J/+QL/BfB2fI78vJB+WTUCjSzCJ6IQCRk9t13iFU6RFVxFXZBTnueznYiIUvOc8PvJ
-         MbtPkyllEjzAWHNROu3fetdlcF39xCHy5c+eSb7RrtTEtHMLtOvIyJj1q1aza8M69vSZ
-         7Boal3w55+qzRdf14zZhqcHewDqb7RGv1rCsQobt2p7VsNM5/wtC2ZyBmWi3tzCGBOOk
-         0fhwGchp0xclOZMbaKufVR61+n2S1DTN0D6S3wd75TTf1NHDN1k9x0pYB0MXLhlci4td
-         yNsuTKlCG6aXmVlr0CpmzuVmH91kXUwIjVUlsvytDNyarrR5WV7CgD/Py/ZLWYbFQ4ud
-         vujg==
-X-Forwarded-Encrypted: i=1; AL+hErGYUEYpZsFCVDKvMK6HKwHZ2F2LaBVEcK/igsla1ts9voYti098Ihp5mx6G4fnNCXS2L/Cc6QXtnnne7nM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JArJFIPS3gsQOthioFqtNgi7ikLsAgIMBH29SiYk3aAWnUToF
-	bZWj5SvhBCcF9MXtIY5zjgaQwfRVM+Pfv+xQX1SxnCn8V74le2elVpPb
-X-Gm-Gg: AZFdTZe5AU6zeu3B3oHd4t+4xtCizd7d3kIr+4E0qMoXIHwWhTfkf/eK1c6EVfdUcxk
-	OybPLXJ8iW55RX4bpHyyS+G/pRFnX4M6zeDPZrqlJmtfIlMthGeBLtAxFeq+e7oHCtmbSPqYgvC
-	CQIf66OvbziNbvdRgPvVVXxXueP2AVR7Mplp8FILOmlEcKFzGXds7KEEf0utj5itm+yhaJq7EIs
-	TeysjQgEzYLTZXv+8VawvJBxUgOgWcRRn9QZOoKtCp/v0ontiUh1HpPonnUbBUW/4DxP2zP+lir
-	GI33B91/I3cTfDpbfXNXBekYs2e8T+qNzd4b5ahvU0e32lYqKtLHYy+7yqGEPvcV7dsGFw2cd+T
-	Q2Cvoi21WxYScq/WcwyxoT7zBh+P//lDi3XxVzfm+ePYdyOqNEEZ/ZGZVB96A5saxR9labKzV+D
-	gcY5JuqEOqgIfCXPJ+N8Cpiy/uBbSqwatqAFqRZjV6aWycv00Wb4O8XsQcqfS6C5eubsL7thZdx
-	xmqHWlFZDKjIvlsh1gdcKHYl3w2n7ykPBhQgwAgU4TEDYWP2UF/eCTuZejcKi1X8JwiiGCqVgl0
-	xIOGnd8Y/GZiPLm2Rji0vOyQJx7aWq2mSQKE41PWxYvqrRUWCL7B6dKErI3aG5xpidU=
-X-Received: by 2002:a05:701a:cc95:20b0:1b5:8672:bf99 with SMTP id a92af1059eb24-1b5d7115deemr2478678c88.19.1796410202095;
-        Fri, 04 Dec 2026 10:50:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796410213; x=1797015013;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vyPHiQ7cAPiiOLkFkxaEwM4NKC2d7VCOnb3h/HFuAF8=;
+        b=nxrMmtDGEOK9SYs1AvjaUQXT/H7OfvFqDFAnKHP73/Nhpa2CZIfZ4ZbjHRus9cnmgn
+         p1g/xMUpKBm2Rn/ETavnPTpcxkh7zpPr+mS/EPHaTRP1iTN0skZh7osrrgGBniixzIev
+         ibYlakx95/CAlqU4u6LQF+5BIk297qJxRDUWj3BOqyLN8sZkQChH4MYS64pm2KMYpZYZ
+         vSQutiILzW9jUMzVmt1T149tvlOd0ZY2fcp9UIS8PzHohIY8PH21UDTNVis/31y7ZJne
+         F+/hNbtRnoOTlRgYNvnkluCXvUuzYO0atNktBnWRO0hdoxGJrZmkvukf2bRIt0xWfRHj
+         3kpA==
+X-Forwarded-Encrypted: i=1; AL+hErGfwiv3p7TjzZHQBbZI/3xxqqGmsCswq4azfiZ9/NVxERNMAlcJUZUV+aKXv7FA/oOiCPEfJPI/UlR4/RA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vverqzs82BEQAgIXztjJTBaEYrEOOkenh9uOkt7uDI6x4S4pj
+	EaawJh3GmW631Fw7fnjtgLS6VyYthPQFtCGdauxYE1xWrPhF7AlF5Wlph4RzmWJG
+X-Gm-Gg: AZFdTZcgxC9qB4dO8iXvTDQlp6gmIwBEFRJFgN9llBT3mxjIRunlktJSEx4lxEZ57AU
+	9D2zLkqFs0Ai23MwsjMTbrxiAnoCAkdC1Dybcm6ny3FyyrCCTeB/6Nw8FyvFUq7eE/UUQDe+/nH
+	boJ/RAA4f686E9YjxgDiXmH5lT6FmbAgn8OmwAL+Jb/qHC75V2y4A96S58Bgq4TFyXoAX59q0Kl
+	lIC1MKzqO1dlW+IflPj5JP6ERZqY7gnJMV7yFEEc3AenqC6f+tXoJRXajkC29Ijry3Ar8MCyQm7
+	Tza4iwG9sJSk7gqHUYy9AEOEkeby59x8crtoQXueJT0rBPvm0FQm99+QBWcq30LBEw7HtJzMoKW
+	+1DoisdLFqkB+LSEw8iUN36i0W/xqqqhTAiYVzijsc1ynuDE3KRUdPZITc9PcY1stLeHmWRdOJt
+	gO1C8mujim2MeeSdvXgiHF07UwRb1GjJGVBDYPiz67ru6Ubmz01q9F9QKtDXpvtiDFutixDmNLx
+	uiyjfNSWggQofwMmjN4yqFaJtCg92muvGDvzoO/Gt/0+4nwGnOCCw8TjjmfJLdY+aAgFaH4YYD6
+	3/JH1FqubzuyuEKCLmhmWO+yGlSgtzeo4RIUaoXDByj5JoKoH/Yj9C83bdOss5gPFAY=
+X-Received: by 2002:a05:701a:c9db:20b0:1b5:c305:2f6d with SMTP id a92af1059eb24-1b5d70cc875mr2728947c88.7.1796410213069;
+        Fri, 04 Dec 2026 10:50:13 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm8412279c88.3.2026.12.04.10.50.01
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm9316253c88.4.2026.12.04.10.50.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:50:01 -0800 (PST)
+        Fri, 04 Dec 2026 10:50:12 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] tracing: Hold trace_event_read_lock() in ftrace_dump() when possible
-Date: Fri,  4 Dec 2026 10:49:58 -0800
-Message-Id: <20261204184958.1687218-2-praneethb2002@gmail.com>
+Subject: [RFC PATCH] Bluetooth: btusb: Try the device lock when the CSR quirk re-enables autosuspend
+Date: Fri,  4 Dec 2026 10:50:10 -0800
+Message-Id: <20261204185010.1687331-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204184958.1687218-1-praneethb2002@gmail.com>
-References: <20261204184958.1687218-1-praneethb2002@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,26 +100,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ftrace_dump_one() formats each entry with print_trace_line(), which
-looks up the entry's event with ftrace_find_event(). The comment above
-ftrace_find_event() says that it must be called with
-trace_event_read_lock() held, and the trace and trace_pipe readers take
-it, but the dump does not. If a dynamic event is removed during a dump,
-for example by writing "-:group/event" to kprobe_events, the event is
-unregistered under trace_event_sem and then freed while the dump may
-still be using it.
+btusb_setup_csr() ends its workaround for fake CSR controllers by
+calling usb_enable_autosuspend() when btusb was loaded with
+enable_autosuspend. usb_enable_autosuspend() changes the policy that
+user space sets through power/control, and its kernel-doc says that the
+caller must hold the udev device lock, which serializes it with writes
+to power/control. btusb_setup_csr() runs from the HCI power-on work
+without that lock.
 
-ftrace_dump() runs from the oops, panic and SysRq paths and must not
-sleep; SysRq handlers even run under rcu_read_lock(). So add
-trace_event_read_trylock(), take the lock with it in task context only,
-and dump without it, as before, when it is not available, for example
-in NMI context or when the crashing task holds trace_event_sem.
+A plain usb_lock_device() would deadlock: USB interface drivers are
+unbound with the parent device locked, and btusb_disconnect() ->
+hci_unregister_dev() waits for the power-on work with
+disable_work_sync(). So take the lock with usb_trylock_device(). If it
+is busy, which mostly means that the device is going away, leave
+autosuspend off and warn; it can still be enabled through power/control.
+
+pm_runtime_allow() and pm_runtime_forbid(), which the workaround calls
+before, have no such requirement and are left as they are.
 
 The missing lock was found by a static check that turns the locking rule
 in a function's comment into a Clang context-analysis requirement on its
 callers.
 
-Fixes: 4f5359685af6 ("tracing: add trace_event_read_lock()")
+Fixes: 0671c0662383 ("Bluetooth: btusb: Add workaround for remote-wakeup issues with Barrot 8041a02 fake CSR controllers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
@@ -138,81 +138,39 @@ Notes:
     responsibility for it.
     
     Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested, and I have not observed the race
-    myself.
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
 
- kernel/trace/trace.c        | 13 +++++++++++++
- kernel/trace/trace_output.c |  6 ++++++
- kernel/trace/trace_output.h |  1 +
- 3 files changed, 20 insertions(+)
+ drivers/bluetooth/btusb_main.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index faa17589df70..754bbe55666f 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -9495,6 +9495,7 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
- 	static struct trace_iterator iter;
- 	unsigned int old_userobj;
- 	unsigned long flags;
-+	bool event_locked;
- 	int cnt = 0;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 95398e2ca098..d1d4b9a70606 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -2838,9 +2838,19 @@ static int btusb_setup_csr(struct hci_dev *hdev)
  
- 	/*
-@@ -9507,6 +9508,15 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
- 	 */
- 	tracer_tracing_off(tr);
+ 		device_set_wakeup_capable(&data->udev->dev, false);
  
-+	/*
-+	 * print_trace_line() looks up the event of each entry, which needs
-+	 * trace_event_read_lock() so that the event is not unregistered and
-+	 * freed meanwhile. A dump must not sleep and can run in any context,
-+	 * so only try the lock, and only in task context. If it is not
-+	 * available, dump without it as before.
-+	 */
-+	event_locked = in_task() && trace_event_read_trylock();
-+
- 	local_irq_save(flags);
+-		/* Re-enable autosuspend if this was requested */
+-		if (enable_autosuspend)
+-			usb_enable_autosuspend(data->udev);
++		/*
++		 * Re-enable autosuspend if this was requested. This needs the
++		 * device lock, but btusb_disconnect() holds it while it waits
++		 * for the power-on work that runs this setup, so only try it.
++		 */
++		if (enable_autosuspend) {
++			if (usb_trylock_device(data->udev)) {
++				usb_enable_autosuspend(data->udev);
++				usb_unlock_device(data->udev);
++			} else {
++				bt_dev_warn(hdev, "CSR: Couldn't re-enable autosuspend");
++			}
++		}
+ 	}
  
- 	/* Simulate the iterator */
-@@ -9574,6 +9584,9 @@ static void ftrace_dump_one(struct trace_array *tr, enum ftrace_dump_mode dump_m
- 
- 	tracer_tracing_enable(tr);
- 	local_irq_restore(flags);
-+
-+	if (event_locked)
-+		trace_event_read_unlock();
- }
- 
- /*
-diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
-index a5ad76175d10..c9118f6d7be0 100644
---- a/kernel/trace/trace_output.c
-+++ b/kernel/trace/trace_output.c
-@@ -864,6 +864,12 @@ void trace_event_read_unlock(void)
- 	up_read(&trace_event_sem);
- }
- 
-+/* Returns true if the lock was taken; release it with trace_event_read_unlock() */
-+bool trace_event_read_trylock(void)
-+{
-+	return down_read_trylock(&trace_event_sem);
-+}
-+
- /**
-  * register_trace_event - register output for an event type
-  * @event: the event type to register
-diff --git a/kernel/trace/trace_output.h b/kernel/trace/trace_output.h
-index 99b676733d46..620c6d8f5015 100644
---- a/kernel/trace/trace_output.h
-+++ b/kernel/trace/trace_output.h
-@@ -35,6 +35,7 @@ extern enum print_line_t print_event_fields(struct trace_iterator *iter,
- 
- extern void trace_event_read_lock(void);
- extern void trace_event_read_unlock(void);
-+extern bool trace_event_read_trylock(void);
- extern struct trace_event *ftrace_find_event(int type);
- 
- extern enum print_line_t trace_nop_print(struct trace_iterator *iter,
+ 	kfree_skb(skb);
 -- 
 2.25.1
 
