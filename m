@@ -1,85 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420172;
-	b=Dl+5n+eSJAYDGKT53gFjYTn7fFNBhQR+scdUtfS7pJWJCuSMXbch2bu4PRhrA64jYN8I
-	 TV8OCIOClXeXMlCTeH/1mbVeIGMXdVCSejNv+L+TaaGmroYQ4KmA50Sjw8BlBRr8IDVXY
-	 yg//ovn5/nWZEQ+DOoBgwX/dpdEzeJC3Nkpcq9eSPiQMbmhHKP2txbAoem4EzRCzvQJ7e
-	 4eDks5QqBQlZ04/1HIpELcga1OH8NQDllvckyw+B+s4xNK7U182YssGjqm6fA7rs7oWLM
-	 OWjFqWyMu3XVq/itV2B10ybyf5bnLTHieCe/phqZHHQ0pY5XxIVDXYHybkbLFp/yKMg==
+	t=1796420227;
+	b=k7fZssZ2AASQaU+GjlZtoLMXc1lnTzd8VnCmrkuOxLa9a94du8LLA0Z3jD2zOdpAb+g6
+	 y5oKWVZ1ArOj27VH1v8HH5xemT016vi06k9O6QPbhH2fCxUMiu8GOHEOvSNBBwNLn6jMK
+	 kdEXl5PfV9wAOrd7iHBXygpt8UsOf2awUrrCTJb5U1MUifg0pxEzasXZhdL8v4JNMsLwm
+	 JLj7Tj8qyCGeuHrtk5gnyqHGiXju2I0tVjez24yQvQ+QQX4SfgYa77OYy+oF6SHQubqb8
+	 eXjY32UYlM2SgFIrt0JO41xwmkscs0581VdsDhyjayxaW5HTDwMOCgHKyYZtAwVoNWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420172;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
-	b=lKJkW9jue+RfIfivC3RRuL87e3WcPpeJWoMbaGD1MfubQf6nPJMSyOyh9Zteb39TbrKR
-	 L8TTPoC8r19M+7uhxDGk0HbYfmZFpGmr2uIxy0IFfjrShKHGvE0Am6JLsY5n0VIuh/63u
-	 EuiQUFviK/LaFR07La1zzlOCe5jQeXJw8vEyLTM4HcKzMQN0z4aQ0Yy/MkkmrzMsyNA6U
-	 Us7oB8IZhoX2zR6LCTwhSFBTyPdb+9+EOBc0abAy5wBiJ4Am54w23qXEsHX352iztyD4X
-	 sNIf6FI1q4falVbPSja/s84jB/V6xPuD3UFgD/E0DwM0FVdv6jyDquUjhYUnFFgckLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420227;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=mBrbMXPQfERVhMQpOgCSFe+HerOPAkePUm+4M4BNie4=;
+	b=jd/IVodyO3enqEfjEteLMnJSS7DQg26k2FE224BCWevm6fmk/BhSvOrWL7xLoObKGHC5
+	 LrH7sNkAfTWWZP23FL9Y7qMjRJjLOwlWqptfgSEdfEC4Xij2Hiu6P25P6sJub2kcvyMon
+	 SnoehDQwW+W+QAMdLme/kAnLrEz3nrQ2AjdBlg9iB5DTjvRGtPuGo0l0T5v/aWwDrS3XL
+	 XLE7OZcufVGSL0Woqhrw2exB98dq0rMBpmNgKtfFiwrZI4Yi1Vy6oCWjWJM6+qbsNocgq
+	 6sXPesMtkDaCg1dY9y2SXAjJ7VrhxAnivFVceDcRm5cLTgXIO0cTJ6kQ101sEsHRIYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maintainer.cc;
-	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
-	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=hs20+1iH;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=oOxpQ+87;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1q74iyQe;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F38606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:36:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F38606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB5C606A322;
+	Fri,  4 Dec 2026 21:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB5C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=hs20+1iH;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=oOxpQ+87
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420171;
- bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
- b=hs20+1iHvf9zoEjpZ+ZwMWrl8v9YwEME09unhNQ9XIC8thi8QmgIBWxx1Av4rBvEckNk2Y6ur
- o4u8tPv7XgEGdGfPkFzVrLSD2RN/uFuHlDvOb4IxYwGlhK8AlhPRuOl6DsB9IDyo5fzXQ2U1rMN
- 5yjpPy/r33g/VtWJC7t7kGw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420171;
- bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
- b=oOxpQ+87ibkk6fQwI9IWSADLBAeYs9S87x1l0Vv0YJrrcc6/8RQXq8dUGin6YiPsJ1fDBaUrH
- 6eRgWpcUux4bXK9LOgKtZV9xVWHeoXPDTPh/tpGeSaSGYdqUlO6pr47pYTVYNsNz5EPVHO9YQNB
- +XsSgxct8ZkEaftn6V/Ll84=
-CFBL-Feedback-ID: 6b133246b6ab394d097fd262:8538425a2ac88e9f36f3775fd88c7417
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b133246b6ab394d097fd262
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 149.28.215.223
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <31134d457b20a014ab833c6bb17f9560d0bf4def.camel@maintainer.cc>
-Subject: Re: [PATCH v2 0/3] drm/nouveau: Three fixes from Clang warning audit
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, Elkin Cruz
- <elkin@google.com>
-Date: Fri, 04 Dec 2026 16:36:05 -0500
-In-Reply-To: <20261203172742.470932-1-irogers@google.com>
-References: <20261203172742.470932-1-irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1q74iyQe
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 5F2B9C026DC;
+	Fri,  4 Dec 2026 21:37:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 37ED0603C4;
+	Fri,  4 Dec 2026 21:37:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1029511EA0CC9;
+	Fri, 04 Dec 2026 22:36:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796420220; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=mBrbMXPQfERVhMQpOgCSFe+HerOPAkePUm+4M4BNie4=;
+	b=1q74iyQemFK60fF2maM+BTXCTmB2lvDpqv+QOYdqd7im73+UUUVGPnSudtPDHB946slnZz
+	vcidKCeXqe+hEWYBeE9fmgEIlSLpGmK2udxqAivsSWhSg0LLEMyiD1aB5PdNiPw3Xofik3
+	Yl2uSXTWY6ettERvbN0cTTKmhvYHZhbZzsOglf8Boeo6I/OH5wCjTvZORm2NoJZ/b+pbwb
+	TG332V52t1novAi9PQarE4N/1oHjH5VNca6IdgBYqcbZRjIhWfR1OIPqycHn3rbCK8tdfR
+	WJi5Cn6qHtPGbtDFbsQlPdhLph9JYr/YKSYRtYwWPCOWwduIMnqZI5cYylyaaA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  Jens Axboe <axboe@kernel.dk>,  Jan Kara
+ <jack@suse.cz>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,  Edward Adam Davis
+ <eadavis@qq.com>
+Subject: Re: [PATCH v2] mtd: leave the device type unset when naming fails
+In-Reply-To: <20261108-submit-mtd-devname-retry-v1-v2-1-09f576bcc51f@gmail.com>
+	(James Hilliard's message of "Sun, 08 Nov 2026 15:48:48 -0700")
+References: <20261108-submit-mtd-devname-retry-v1-v2-1-09f576bcc51f@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 04 Dec 2026 22:36:55 +0100
+Message-ID: <874ics683s.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,44 +72,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-For the whole series:
+On 08/11/2026 at 15:48:48 -07, James Hilliard <james.hilliard1@gmail.com> wrote:
 
-Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
+> add_mtd_device() uses dev.type to reject a second registration of the
+> same MTD. It sets that field before dev_set_name(), but the failure path
+> for the name allocation leaves it set even though no device was
+> registered. Retrying registration then warns and fails with -EEXIST.
+>
+> Set the type only after naming succeeds. The later registration error
+> paths already clear it before releasing the device.
+>
+> Fixes: 6697dae1e2da ("mtd: capture device name setting failure when adding mtd")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-Will push to drm-misc-next in just a moment
-
-On Thu, 2026-12-03 at 09:27 -0800, Ian Rogers wrote:
-> Three fixes in drm/nouveau found while auditing Clang warnings
-> (-Wswitch-enum and -Wconditional-uninitialized) on an x86_64
-> allyesconfig build:
->=20
-> 1. Map NVIF_CONN_TV to DCB_CONNECTOR_TV_0 in
-> nouveau_connector_create().
-> 2. Clean up nv_connector and return ERR_PTR(-EINVAL) instead of NULL
-> on
-> =C2=A0=C2=A0 the default branch in nouveau_connector_create().
-> 3. Initialize primary_crc in crcca7d_set_src() for GB20x RG CRC
-> capture.
->=20
-> Changes in v2:
-> - Split v1 patch 1/2 into two patches (NVIF_CONN_TV mapping and
-> default
-> =C2=A0 error-path cleanup) and aligned the NVIF_CONN_TV case with the
-> =C2=A0 surrounding switch formatting (Lyude Paul).
-> - Carried Reviewed-by from Lyude Paul on patch 3/3 (unchanged from v1
-> =C2=A0 patch 2/2).
->=20
-> v1: https://lore.kernel.org/r/cover.1795106937.git.irogers@google.com
->=20
-> Ian Rogers (3):
-> =C2=A0 drm/nouveau: Handle NVIF_CONN_TV in nouveau_connector_create()
-> =C2=A0 drm/nouveau: Fix error cleanup in nouveau_connector_create()
-> default
-> =C2=A0=C2=A0=C2=A0 case
-> =C2=A0 drm/nouveau/kms: Initialize primary_crc for RG CRC capture on GB20=
-x
->=20
-> =C2=A0drivers/gpu/drm/nouveau/dispnv50/crcca7d.c=C2=A0 | 1 +
-> =C2=A0drivers/gpu/drm/nouveau/nouveau_connector.c | 5 ++++-
-> =C2=A02 files changed, 5 insertions(+), 1 deletion(-)
+No longer applies, please rebase.
