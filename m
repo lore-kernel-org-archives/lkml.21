@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389485;
-	b=Cj0AmsVmnTePSi4JqlXqErQqaLOrFD0ieylxVjrHQvm/XDGCRVvPruqVVPnBkcOdZ6Ot
-	 UMjfQjxgEyw4lLXaeqcj1n7KpEiFIYx2tT/wf4ZiCIrLo15q87lAjxTbyS+Qc4ABVQfbx
-	 ay5x1+Slng5COX0ZneNJyOHBxRSu7oGEDEiFotlJw67alhI7Jk3MQb9XF8lppkWhYFPI3
-	 nkG77uq+rQrMVDc2UuR/aj2LQWcM1dqPF+bldxiroGJS3W6q3N/DD6xWoXYvvagqeJ2wU
-	 x0nFfVoihky6Mbeliw1cVT9x6pL2ccbcMFQffrSlRw+x7b2kDF3YdIwttfKIG7DggMQ==
+	t=1796389500;
+	b=IoOffO1acROQiI7ZAD6tvdBtI9aICFcigtRatm/9FQLui19ctK7eJBbd/FOM2U5HeRUc
+	 mFsX4FewpTqRzXBnCAju+Dusq7P8O/limeT8bb5kdVx8jHbiFgC+85n69R6qxeBzUTEwV
+	 FqYPG3oAezKtNe4/CcA5Kj1ePSt5GKoDczO4ILwkgg4TMvG6QlYGGuvJYJGJrE9ivQJo7
+	 Kp4dJc98BVcSdRGyQshfTj8PZhzCVofGzlEBL/I/v2GTXqhWqJ+inicTtht7OPkNigNQJ
+	 U5dKq+wtnej0yZwL466qi0BX6rtQDn6kNXpDJcQxi4SMlSwwACHUb9jsE20xPFZhNLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389485;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=psDK/e5SOhHJirAU7kO5xrbB19S9rQ8RuHWfpcs3Azk=;
-	b=Q9/iHXUlYPFik3R2o48H869RSqraTsseQZ7qoN3F8J9BhUm9Mmqdmmp+LkYz8PxZkcTR
-	 LJZJb+lN09F70Y+3kwdGbt6iD52CFFqEe9rIvlmdwgYOzB6Bjm/v2cYIiBEkXGPmqZKbF
-	 xsOpdarpz02qOoO1qOYL2vPm46pELg43r98L8WifTH8T+5K6/t5G8K8nsn75EuFfWMHKx
-	 Gqvc2PJjqEk6A6QELDv+MirlA54vVR4YfWeUAnFPB+9Q5mPUOQLCLpQLeFcnuvhIzwWbj
-	 +oYVa694Unmwl99hVUekDirz4aHxXaVBpIWmqgU/AulAC7wHdADZ0bk0Po1IB23U9yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389500;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=OcH6yCosXwJWvpw3d/iqXQ/1cUU4XqscvJzHHXa8p4U=;
+	b=Rk/9eZEh3qY0k+b+lcOu7iyJhNvl4JyrF3jfz3KfXjK9N75uX+bzxmXWvH2ZqvRGOWR0
+	 nro/k17NggyyrbciFiLp1TlytSfNZ5mjvz7CIXDguwq3vK/x7V6mn0LE1HBdV5rpDj3sd
+	 C1VCVDr5ugaADCl+OBWUyviydiiKfGZtPTJXaqJU3wa9j7kEj+qWLrv8ccW7/iuhAwCJ4
+	 1Ej6U3C9gSMZNS+L3iPaYzWjhdDBNkG9gQgk23bvKrfUp7hv1jSLKKqIhdB4HBFSbUaOm
+	 MMOLrRWuQV4G+IZnEuBB0h3Y5X0vuHeNFjr2JTaoWsAArJtfuhS4YIZTuEUCVq5q4mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKwVIrpo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="MNCB3/2E";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84D0606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080CC606A322;
+	Fri,  4 Dec 2026 13:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080CC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKwVIrpo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CF381F000CE;
-	Fri,  4 Dec 2026 13:04:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389484;
-	bh=psDK/e5SOhHJirAU7kO5xrbB19S9rQ8RuHWfpcs3Azk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PKwVIrpoNTz4d9HGLjS9oaX9CgGo2PXRsHKEuiT9HNwi4/FM2MNCuUPfJ7cR1Owd0
-	 WkEc/S+XOjDy5GJAvHsh6N6nQPAQmoqXBzwhmx3Lwmp69vMaxI108Wyxr0XShGAOP+
-	 ZDzsHbrRTGekHYOYu/hSOHbUpEeDI57amEB5XXrvvyFTwQJkWJodxibtSSwCZveoCL
-	 KbxSH7BbtZcZye27D/UQBhf2kAhfuf60SDReVe9YNmHwMe0RuBuF0N4QEqS9MYsJ4p
-	 TEcVXZ6hNnXnTcX9+C93KxlU3V1jX1zBT/3hULd5lcPwp7OuarzettX93VbCleRztO
-	 SmgY07JfivBzQ==
-Date: Fri, 4 Dec 2026 13:04:42 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	syzbot+527fed49e5b988882c9a@syzkaller.appspotmail.com, Breno Leitao <leitao@debian.org>
-Subject: Re: [PATCH] mm/slub: don't let kmemleak report rcu sheaves
-Message-ID: <axKxt_M_jhbaj5Eq@thinkstation>
-References: <20261113151837.123795-1-ngocthang2710.1999@gmail.com>
- <0e626675-c6f9-40d7-a4ae-de069154ada2@kernel.org>
- <avzduIJralOKBgxK@arm.com>
- <av3NBYxYXyYk_tjS@arm.com>
- <awbq19zVSt5cqM2V@thinkstation>
- <axKZT5kyaNJW56yb@arm.com>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=MNCB3/2E
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc25b0a6;
+	Fri, 4 Dec 2026 21:04:55 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: andrew@lunn.ch
+Cc: olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: dsa: mv88e6xxx: Fix potential IRQ domain leak in polling setup
+Date: Fri,  4 Dec 2026 21:04:54 +0800
+Message-ID: <20261204130454.2418852-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,66 +58,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKZT5kyaNJW56yb@arm.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2412862af03a1kunm6e8f59b64d71f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGk8aVk0ZGhpOQ0pNTkhPSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MNCB3/2EqW1v6kzxg+fYWar5u1y0DYjwQqQMz/K1g4tdQ/D8FNwFqtHmtc8FqaBcG+k7TVD9ouMNOnPq0IAhGqFS4ZKne/XZACL9FYr4742Aa5fZW0PK1RC5xk9kHWyu4kfusckBOTm3I73UWRhjHW0DHbqy/dvS9ZQvzQRqEqM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=OcH6yCosXwJWvpw3d/iqXQ/1cUU4XqscvJzHHXa8p4U=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 04, 2026 at 10:43:27AM +0000, Catalin Marinas wrote:
-> On Wed, Nov 25, 2026 at 02:10:45PM +0000, Harry Yoo wrote:
-> > On Wed, Nov 18, 2026 at 04:06:29PM +0000, Catalin Marinas wrote:
-> > > On Tue, Nov 17, 2026 at 11:05:28PM +0000, Catalin Marinas wrote:
-> > > > diff --git a/mm/slub.c b/mm/slub.c
-> > > > index 45e077c7526c..13b8e57d6dae 100644
-> > > > --- a/mm/slub.c
-> > > > +++ b/mm/slub.c
-> > > > @@ -6278,6 +6278,14 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj, unsigned int free_flags)
-> > > > 
-> > > >  		local_unlock(&s->cpu_sheaves->lock);
-> > > > 
-> > > > +		/*
-> > > > +		 * A sheaf allocated with kmalloc_nolock() is not tracked by
-> > > > +		 * kmemleak, so neither its objects nor the rcu callback queued
-> > > > +		 * after it would be scanned. Fall back to defer_kfree_rcu().
-> > > > +		 */
-> > > > +		if (IS_ENABLED(CONFIG_DEBUG_KMEMLEAK) && !allow_spin)
-> > > > +			goto fail;
-> > > > +
-> > > >  		/* Don't wake up kswapd, it will cause deadlock under pi_lock */
-> > > >  		empty = alloc_empty_sheaf(s, __GFP_NOWARN, alloc_flags);
-> > > >  
-> > > 
-> > > For the objects queued in a sheaf, rather than the !allow_spin fallback
-> > > above, it's simpler to move the kmemleak_ignore() call in
-> > > kvfree_call_rcu() before kfree_rcu_sheaf(), so they are treated the same
-> > > as on the non-sheaf path.
-> > 
-> > No strong opinion on this but kmemleak_not_leak() would let kmemleak
-> > track objects queued in a sheaf?
-> > 
-> > Wondering it'd make sense to mark bnodes with kmemleak_not_leak() as
-> > well instead of calling kmemleak_ignore() on all objects.
-> 
-> bnodes are allocated with __get_free_page() and these objects are not
-> tracked by kmemleak.
+Polling setup creates the common IRQ resources before starting its
+worker. If worker creation fails, probe skips the IRQ cleanup path.
 
-Ouch, right :)
+Release the common IRQ resources before returning the worker error.
 
-> Instead we'd need kmalloc_alloc/free() on bnodes
-> but I think the existing kmemleak_ignore() is simpler, it covers other
-> cases as well.
+This issue was found by our static analysis tool under development.
 
-Agreed.
+Fixes: 294d711ee8c0 ("net: dsa: mv88e6xxx: Poll when no interrupt defined")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/net/dsa/mv88e6xxx/chip.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-I'm kinda debating whether v2 is ready to be queued to slab tree as
-it doesn't handle a sheaf allocated with !allow_spin and you suggested:
-> For the objects queued in a sheaf, rather than the !allow_spin
-> fallback above, it's simpler to move the kmemleak_ignore() call in
-> kvfree_call_rcu() before kfree_rcu_sheaf(), so they are treated the
-> same as on the non-sheaf path.
-https://lore.kernel.org/linux-mm/av3NBYxYXyYk_tjS@arm.com
+diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
+index a4a8c7e11bf4..8e3785ae590c 100644
+--- a/drivers/net/dsa/mv88e6xxx/chip.c
++++ b/drivers/net/dsa/mv88e6xxx/chip.c
+@@ -397,8 +397,10 @@ static int mv88e6xxx_irq_poll_setup(struct mv88e6xxx_chip *chip)
+ 				  mv88e6xxx_irq_poll);
+ 
+ 	chip->kworker = kthread_run_worker(0, "%s", dev_name(chip->dev));
+-	if (IS_ERR(chip->kworker))
++	if (IS_ERR(chip->kworker)) {
++		mv88e6xxx_g1_irq_free_common(chip);
+ 		return PTR_ERR(chip->kworker);
++	}
+ 
+ 	kthread_queue_delayed_work(chip->kworker, &chip->irq_poll_work,
+ 				   msecs_to_jiffies(100));
 
-Thoughts?
-
--- 
-Cheers,
-Harry / Hyeonggon
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
