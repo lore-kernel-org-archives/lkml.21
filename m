@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364423;
-	b=ss9Y73GWE643IQo5SRyX+8aG/R90HPO4z8iUxg64fTqp5CNAv5D505fB1jz567d5VlBP
-	 nITanLX9jusjZagDUzQr6ASwd0SFXFOsoXtTNo2vFW+d9q3qSFW3d5LA/4q6csyojxZfN
-	 EYubOxEKJATUci5cvMBWW+dvIKjGb705Fl9y8uIsWL9SUE2MzBRxY3GFWbx6AmKEo3tkr
-	 M+5eel6tEPrb+dp0B+EgEpdfr9gybAGtCd8qn89TRC9awwzcrfF/fxxNeQK8bJ3QsMcD4
-	 np1QDJvlt97awcfwf3JsuUVRHMY5nELT7sNgd0uRq6KPyJ74YlkI1FbNi/vEfi4fDKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364423;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vZFenIM3ts5D6UxflvFm+CL6H4cqRd9NAyQxksDGb6U=;
-	b=eUnYq8/qvFTJoD7AKDebmo2DBGsDU/3x6Rx6JTBn7H9dGk/tHoO6As/BIDf3jyd+Avc1
-	 +WH3CM95LsBhN0UHUki9suDpmlnnxOCjfVuYHsWE+KTte74+sxd/Et3926MUou3O8a2hj
-	 HtdgQ4EnUSu4J3EHGRZ0eind2QcTU+vX1uuN9YG1VGcu0wwlGVF21fRBYkK5/gQKJiBVP
-	 qaMLAogs8OF8AdYyKi5keSIkCQFR/hSvuN89DOc+meD0tq9cpuSI/73ShevWylueIKA7e
-	 om9MjfcNtn+gjGNC5H2p6xIXa9Gdz602zpcLLomLXnx4MFK6DJSrOKb4qp+F31GGspg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f2mzheO/";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364420;
+	b=A0pYLvA8xcc9nZH/vfawFfrl7BIBZFVnVt91yvPjWHMC69maFmstDJ5Ugk1bfOJVb3YI
+	 ofB3iMidI7ICIYrhuFoYVKUciDfLsMR5Q79vG/wSFIVUmaALI8+apssA0LaJsp1AR937L
+	 cYUpHlSuKDT6bAQWAJmw8LPJC9bIecS5VtuFLiCRXh1C4qbTBxVAz/GehkfO/gVAdkZnS
+	 u/bA1+CY2I/eZUbhFJRjGywuwcNAPxZ93kdzYUlMRHM1gPwhbOuM5xOz9HxIbQNVt5g/o
+	 3f2WrQcwLoDxSGQ2zWvqu199fKIj2U0F/s7zt40n5YiEhL2w5J+ri1hQVqa9V1iX4Sw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364420;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=AvkcFBUuxhXaaGy8KoWpR/P2gorMeEVciChacbPg5cc=;
+	b=kpnbLKE2Mgv4g23CqXmqwae9BQae+xFGIYl1+Okj90bHQ2Y0IcH1EpYJwcy/1jqqAm5I
+	 DVI0JHu1yooTgEKcFkJkMiKjhUM0U8g63kE9E3mdlZKknx7DQ/h0X2G1rtTLBOCWIXPkb
+	 N+ANtV0Y6e+nErZfWYO3+jP/7x9odrpe6Mwfri7ZTzuJMIVFWSymN8TQW1ql78N/g9hjI
+	 BBr+3cZrWT+U+tK9n6MZwk/gnBRf6b8lLlZZTh7+edvllp0Q44m1qrXzMjCjV5fiTqNDk
+	 iGSTQ0jWTFyq25LcvWNbhxQOJ/PyevqwtXAMt9Jc2+/4NNg6+pt0Skd2h4YT4xIpdNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWapoNiW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A73606A6BE;
-	Fri,  4 Dec 2026 06:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3767D60A3833;
+	Fri,  4 Dec 2026 06:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2mzheO/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A871F000CE;
-	Fri,  4 Dec 2026 06:07:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWapoNiW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796364420;
+	b=yCu66Lj3+s6BMtbfPYDNpkbDyP/gQubu4qn3k7M3lYkG4b4tEWMwKd0PSHZWLcFF9z1Z
+	 V/9+CbJReaaozRfySGPvLfC9xM8yxB/RCv8VO9jwHJlbx8HnQjtpePOyLJNyLWRa9Nmyj
+	 nDtQi2393JXQ3GhTw6i/kAud+KozQM3Ifq7PGvV4DE0t9gYfHASAI7udnRHgrB6CUcNmj
+	 6LgK52lnxvGCqZg2ajOOxU7VcYjWS1AGpJLmQoraL4drjUuyCC7Q0b5PE9rUvZZz1Rk8I
+	 lA/yqnT07JxOmQs0Rvqe9gyn56RDntD2KI9wv6OGa2Ri4cqJr9LuyFARb7ndE84NVWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796364420;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=AvkcFBUuxhXaaGy8KoWpR/P2gorMeEVciChacbPg5cc=;
+	b=itvl/pvQ24Uc1cyPtuDPtBEHg6rW9OZzPdsheNSzDfqyu+Ly0nj5tZkxcMJg/F6Vgs42
+	 PCX9tcalsFdo2Mfyj3Kx1L0RHk2WjX9+dIjy9OM9+H037mK3jIid4n3DuoR0Q8IbO4SSd
+	 Q3jhVbkWi49pdEvR6XjieSEIJl0W6DpR2kTKUuve/+tB1w0bQbhSdzR0hoMu1OMmgXT3w
+	 benGnEwRnrQuj1+XzTh5qiNsp3IXcyIVeQIshK0GdjmK8ODjA+BNfIu/fHL6YFmDt+YB2
+	 QMawpKUSkkURVojGV0ugVZBfzOcOitj8VL0VJdrvg7yNa+WCwsSwsIdtSrRtByMHzfw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 748821F00A11;
+	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364423;
-	bh=vZFenIM3ts5D6UxflvFm+CL6H4cqRd9NAyQxksDGb6U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f2mzheO/dLDpHOb/8iRyvsd4K7JmAnyVeUGk0uoFqUR8ri/MPCU0j+Fvg/vHPXc1K
-	 Vz16BWAetLG0mDVuKP/4v/98rzN4FISDsMmubfAORAjWALzMMonm25XdcLdS7/FD9p
-	 Jjb2P2MGtOvlqiersxGHpgFYnu0WYApNdSlY8M/a0rPrqGl6TVrn/tW5/q6eAMS9TG
-	 U6DHfrF8g/VfMglsGWzwsO5lAymI4kH/RiR1XsPmrpSU+gMIhCv2d2LXid1CePsnV4
-	 UQiSo9eJqlzP3/nW6Ld+LX70BXNaLfUIxJ/2MEJPJT2sh9e5zVL2h+O8KJ+e5xcXpv
-	 JGaD4Bmk84xJw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v3 2/3] tracing: Return EOF on empty readonly instances
-Date: Fri,  4 Dec 2026 15:07:00 +0900
-Message-ID:  <179636442070.1289712.13693367599119586413.stgit@mhiramat.c.googlers.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To:  <179636440238.1289712.8372580891085333773.stgit@mhiramat.c.googlers.com>
-References:  <179636440238.1289712.8372580891085333773.stgit@mhiramat.c.googlers.com>
-User-Agent: StGit/0.19
+	s=k20260515; t=1796364420;
+	bh=AvkcFBUuxhXaaGy8KoWpR/P2gorMeEVciChacbPg5cc=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=WWapoNiWpb+AXE/wZ4ZIVu8UDsnCStUgFNUv4nWD68r2nOE1ITQWifpTHCcIUxsWh
+	 NO9Rm9u+uzdhWDoH40LQrF6U+cZIfCa2oNL+tlWgaaY4hBVY4t7VkzYHI6U7vZMI//
+	 Phv/9vpfMgMryXWCVeFGzSJPW7/tTmMh2LMRb7Y6SDimtV6+E5V87ehfgNZ/jUAykL
+	 TArPjpcU/RTp37A9RS3qVv5+GUfrsAs9MtRHXSm2w1bwbhqKUDSanrMEc9kqMQCMXh
+	 x7tb1suta3DyHQj+GWEeSr+vurI8ptCWvjde5lfRlHe8N55H7ZIVbUIo1VZYxWhez4
+	 viuCip/J43+Cw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 09DDE4D932;
+	Fri,  4 Dec 2026 06:06:59 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: David Heidelberg <david@ixit.cz>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/3] nfc: fix LLCP, nfcsim, and digital device
+ teardown ordering
+Date: Fri, 04 Dec 2026 14:06:56 +0800
+Message-ID: <20261204060656.503-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,128 +92,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364416; l=1926;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=twPyy6AXrP9ZyzJcvw3Cc9XaEOo3O650le4VR5hAArg=;
+ b=dVwY1CHX9Fjz70PiRKIWbTXuxfkU05xdrhpQqmX5q14jEoydHi34dCEhPEtTNFAjmFVCSVlJr
+ dWVU/L0q/kGArY7FLKos2EeFYexi6iMJzsh527jpV8b9poaEseZf8FL
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+This series fixes three teardown ordering issues across LLCP, nfcsim,
+and the NFC Digital stack:
 
-Commit 2c79da099aac ("tracing: Make the backup instance non-reusable")
-marked backup instances with TRACE_ARRAY_FL_RDONLY so that no new events
-can ever be written to them.
+1. Patch 1/3 fixes local_cleanup() in net/nfc/llcp_core.c so work items
+   and timers are shut down in producer-to-consumer order using
+   disable_work_sync() and timer_shutdown_sync(), and purges tx_queue
+   after tx_work is disabled so an skb put back via skb_queue_head() is
+   not leaked.
 
-However, when no data is available and update_last_data_if_empty()
-returns false, blocking pipe readers still hang indefinitely in
-wait_on_pipe() / ring_buffer_wait(), non-blocking readers return -EAGAIN
-as if more events might arrive later, and poll() waits indefinitely (or
-fails to report readable when unread data is below buffer_percent). This
-happens in several cases:
+2. Patch 2/3 completes commit 5e7b30d24a5b ("nfc: nfcsim: fix use after
+   free during module unload") by marking dev->up = false, shutting
+   down link_in, and disabling send_work/recv_work before calling
+   nfc_digital_unregister_device(), fixing a KASAN slab-use-after-free
+   write in digital_send_cmd_complete() triggered during nfcsim unload.
 
-- Reading a per-CPU trace_pipe or trace_pipe_raw on a CPU whose buffer
-  is empty while another CPU still holds previous-boot data.
-- Calling splice() on trace_pipe or trace_pipe_raw when the CPU buffer
-  is empty or only contains a partial commit page (which cannot be
-  spliced as a full sub-buffer).
-- Reading an empty readonly instance after TRACE_ARRAY_FL_LAST_BOOT has
-  already been cleared (for example, while another file descriptor still
-  keeps the backup instance alive).
-- Issuing a blocking TRACE_MMAP_IOCTL_GET_READER ioctl on a readonly
-  trace_pipe_raw file.
-
-Check trace_array_is_readonly() before the non-blocking checks and
-blocking waits in the pipe read, splice, and mmap reader ioctl paths so
-they return EOF (or -ENODEV for the ioctl) instead of blocking or
-returning -EAGAIN. Also call update_last_data_if_empty() on the splice
-EOF paths so draining a backup instance via splice() schedules
-autoremove, and return EPOLLIN | EPOLLRDNORM in trace_poll() for
-readonly instances since their buffers are static.
-
-Fixes: 2c79da099aac ("tracing: Make the backup instance non-reusable")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v3:
- - Move update_last_data_if_empty() into tracing_wait_pipe() and call it
-   in tracing_buffers_splice_read() so draining via splice() schedules
-   backup autoremove (reported by Sashiko).
+3. Patch 3/3 aligns nfc_digital_unregister_device() with
+   nci_unregister_device() by calling nfc_unregister_rfkill() first,
+   disabling poll_work/cmd_work/cmd_complete_work, draining cmd_queue
+   while struct nfc_llcp_local is still registered, and calling
+   nfc_remove_device() last.
 
 Changes in v2:
- - Check trace_array_is_readonly() before O_NONBLOCK / SPLICE_F_NONBLOCK
-   so non-blocking reads and splices also return EOF instead of -EAGAIN.
- - Return EPOLLIN | EPOLLRDNORM in trace_poll() for readonly instances
-   since their buffers are static.
----
- kernel/trace/trace.c |   25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+- Resend via b4 web relay (v1 had broken diff lines from Gmail wrapping)
+  and send all three teardown fixes together as a threaded series.
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index e657b01fca37..918cc463b23f 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -5346,8 +5346,8 @@ trace_poll(struct trace_iterator *iter, struct file *filp, poll_table *poll_tabl
- {
- 	struct trace_array *tr = iter->tr;
- 
--	/* Iterators are static, they should be filled or empty */
--	if (trace_buffer_iter(iter, iter->cpu_file))
-+	/* Iterators and readonly instances are static, they are filled or empty */
-+	if (trace_buffer_iter(iter, iter->cpu_file) || trace_array_is_readonly(tr))
- 		return EPOLLIN | EPOLLRDNORM;
- 
- 	if (tr->trace_flags & TRACE_ITER(BLOCK))
-@@ -5376,6 +5376,13 @@ static int tracing_wait_pipe(struct file *filp)
- 
- 	while (trace_empty(iter)) {
- 
-+		if (update_last_data_if_empty(iter->tr))
-+			return 0;
-+
-+		/* Readonly instances can never receive new events. */
-+		if (trace_array_is_readonly(iter->tr))
-+			return 0;
-+
- 		if ((filp->f_flags & O_NONBLOCK)) {
- 			return -EAGAIN;
- 		}
-@@ -5464,9 +5471,6 @@ tracing_read_pipe(struct file *filp, char __user *ubuf,
- 	}
- 
- waitagain:
--	if (update_last_data_if_empty(iter->tr))
--		return 0;
--
- 	sret = tracing_wait_pipe(filp);
- 	if (sret <= 0)
- 		return sret;
-@@ -7166,6 +7170,9 @@ ssize_t tracing_buffers_read(struct file *filp, char __user *ubuf,
- 			if (update_last_data_if_empty(iter->tr))
- 				return 0;
- 
-+			if (trace_array_is_readonly(iter->tr))
-+				return 0;
-+
- 			if ((filp->f_flags & O_NONBLOCK))
- 				return -EAGAIN;
- 
-@@ -7385,6 +7392,12 @@ ssize_t tracing_buffers_splice_read(struct file *file, loff_t *ppos,
- 		if (woken)
- 			goto out;
- 
-+		if (!iter->snapshot && update_last_data_if_empty(iter->tr))
-+			goto out;
-+
-+		if (trace_array_is_readonly(iter->tr))
-+			goto out;
-+
- 		ret = -EAGAIN;
- 		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
- 			goto out;
-@@ -7417,7 +7430,7 @@ static long tracing_buffers_ioctl(struct file *file, unsigned int cmd, unsigned
- 	int err;
- 
- 	if (cmd == TRACE_MMAP_IOCTL_GET_READER) {
--		if (!(file->f_flags & O_NONBLOCK)) {
-+		if (!(file->f_flags & O_NONBLOCK) && !trace_array_is_readonly(iter->tr)) {
- 			err = ring_buffer_wait(iter->array_buffer->buffer,
- 					       iter->cpu_file,
- 					       iter->tr->buffer_percent,
+Tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS_TIMERS,
+DEBUG_OBJECTS_WORK) across 200 nfcsim load/unload cycles with 32
+concurrent raw LLCP sockets and active LLCP traffic, and passed
+tools/testing/selftests/nci/nci_dev (8/8).
+
+Bin Luo (University of Electronic Science and Technology of China) (3):
+  nfc: llcp: fix work and timer teardown order in local_cleanup()
+  nfc: nfcsim: stop link and works before unregistering digital device
+  nfc: digital: stop works and drain commands before nfc_remove_device()
+
+ drivers/nfc/nfcsim.c   |  8 ++++----
+ net/nfc/digital_core.c | 10 ++++++----
+ net/nfc/llcp_core.c    | 12 ++++++------
+ 3 files changed, 16 insertions(+), 14 deletions(-)
+-- 
+2.43.0
+
 
