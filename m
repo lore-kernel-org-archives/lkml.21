@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351092;
-	b=LPyp9vow9z/AR7YXKLKixOO3uFZfeOtcKzyfXt73qDpl9FU1FD3lXox3SvyGy3PYgqha
-	 K3E32vVaFRsHmznUJ8DZjW99VE7o/2QBfFBVwABziuGKZhSXyaCvxq+n3AB8gNcIcg4N8
-	 MGXlcZyIt942f6y+EZo2rn4ExqdAaIhsCdMCwzPA2CAOJIR65DmJ2epf7tEiGTFdfi/XD
-	 Pmezc6L2XlKBWnPTsVVejiurALE8elbb8hWpthmHk85V34Bm32fjfJ1xbEm2GfcngwWiE
-	 CJMeKGh6XMjciOLh4oh6Tpv3izGULOX0NT5Hywthvpy1iRBpOeq5F4sujvtpiLJArKg==
+	t=1796351121;
+	b=xay6YqOpr5zVwQACuRpWkHLtcpdKIrLT3bZ2EU2ki/e6HIcvnfTOl6qIcfSzJOJPRXGu
+	 SROMeItrqIZpsDNAxM0OPLCR705s8BdpwI6T5KSABh2THeoWIzpBnnFkFxMkOmXXgSBCf
+	 RdSgWKchJRq+nkhBhMNQOEUsVKn09DGNdxDbsekL7EReIhs7CWWhmrlGyvd43VjKYN7w4
+	 DpDKtAE84dvZ8EKypvkI54p64XX7BeCHHna8b1cssqdv7chM7gjfBjzF6KN1MZvCBNii6
+	 oPIDse64L7NCaViKQ4BXu3nNWD2Xl5PmrLkgabmfbq3h2z57NZ3P3UlSDFjX5cmzaEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351092;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zB0gTHPgVvjK3MThZnthbqDZyceyGgeix0jryoUmpkQ=;
-	b=jtaf2SSWG+NS9p46WuvXK/2zyZpLvfNXLddt/NKvA8QN9kY8ZTfoTjk6PKGt7EfuYJVJ
-	 1H0rplhA1JiciQcDhDgOcbZNTf5HKEDr8/okyQuSV9AEWO4mV7xbrJmP3MGYlWpmeeZpp
-	 Y07UQPzmRUegOvFEw8/12fU2ZtbQMF5B46HMNYELSQ0Rw3vH08gBvs2V886E1PFZL59Cd
-	 cyUq5BqPcH6JYU/1Vm6J+OklKFi7VjJYsaN7GtHFchgwBz4GZiDmJ9QKMM90f/LwdwKNB
-	 WeP4dDTsx47ZSCPiPt28WWbzdWQoBy4B3ijPkMtWRH/fW3Z5B0Lh38KJNequPOKUatg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351121;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=AAoJf3WukRpUOsxWKtkShmE3Enk/xSUD7/A7GHG6XYw=;
+	b=WvLpRD+5K3VBvK/wNSnRw9jHfOydD6r3bdvxudCtYry/9eJrkQedeg8QavT9oGHCBH3S
+	 xxJDBbWweceBMapBySKicBLCUkzmi0LF8fDBnmB8OmqN1pjIKtJhkgUfXfzQ6pSJ9oPG2
+	 g2lGHwnaUDg//wvPV5Hwivmn/c+bMbbHpnKfwg332tNQnUjEdgEXAvjjQgmcK+5fHLgh7
+	 9YeE9XBXRZu4j/J667Ds1YuBg1hHcsfXuEDEJ8sYdv7Gty0+pOjKvp8PZup64CO4Kn96P
+	 trw4Vz31F2ZrGOOEibJjl0IfeQk0ZtqGAPHe17JymT3AKvH2sio4yfy/UDvQFN10tOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="pIOzY/Sr";
-	arc=none smtp.remote-ip=91.218.175.155
-Received: from mta0.migadu.com (out-155.mta0.migadu.com [91.218.175.155])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=IHk26c+n;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=pZj9oaxZ;
+	arc=none smtp.remote-ip=121.127.44.66
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B09606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B09606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4EE606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B4EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pIOzY/Sr
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Pno5GvE0CgR7F/1ECALxHTMCJ6+2o9xcqEGifsW5/hk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796351089; v=1; x=1796955889;
- b=pIOzY/Sr61MyGreSMbIXQk7MYur5dxHqkKyGmfsO6pIBwkAbF8/GCwIzc3sUVD8u3GJRGP4d
- swvLvo72DZGeYMp/9lRzKalXn4z4HHZ3K759wYvhao1WoJR7MKOiHu+7QeoSDdhcdu2a8r4+lba
- iSfRJSkBc1yB5dJpC4qcap18=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 845f900b1ee6a8ea;
-	Fri, 04 Dec 2026 02:24:49 +0000
-X-Mizu-Trace-ID: 845f900b1ee6a8ea
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <311db065-5f72-4f8a-9db0-341aea19fa28@linux.dev>
-Date: Fri, 4 Dec 2026 10:24:45 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=IHk26c+n;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=pZj9oaxZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796351120;
+ bh=AAoJf3WukRpUOsxWKtkShmE3Enk/xSUD7/A7GHG6XYw=;
+ b=IHk26c+nPcgMv+utPORowHFJJ9RwsBfkZOje6hkEYvqXko31IVlqklSBzvflEUJq9Q9/m/doo
+ mtTELN6hdQ9x8hkf84ySOr/tte2gbK6Bn7KnpYiU9Ot66I0vEPYHDHRmDmiPw5FVNcSIeT5Y3VH
+ XY1GF4k0aOTurCm24U5pPHc=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796351120;
+ bh=AAoJf3WukRpUOsxWKtkShmE3Enk/xSUD7/A7GHG6XYw=;
+ b=pZj9oaxZlLpYZ0PYecW7goDp5HVQ2hSown7pgGtkCxTlBY2/rKt6ruheQTc/U1MjNpxBdaagd
+ ZBeK3ULAp5tFv5EYGHKdkUiKjWIiB8Lde+9N9ZHrA++w004Ft6o4IPCiebfkYTyPfOvPVD1ruUx
+ 9kfcxOngAzv3kqgB0YbteHM=
+CFBL-Feedback-ID: 6b12248cd6840ded548fe179:55efa50fc61df0c01fb12cf095aa6ece
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b12248cd6840ded548fe179
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.66
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <df416c87b5ccf1d4bb8c55d019de53a7bc9a3289.camel@maintainer.cc>
+Subject: Re: [PATCH 0/2] drm/nouveau: fix GK107 VDPAU regressions
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: Youssef Mahmoud <youssefma255681@gmail.com>, or.pajula@gmail.com
+Cc: dakr@kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, nouveau@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 21:25:15 -0500
+In-Reply-To: <8b360042593f7efa4f7891ba81c3735b4aabb329.camel@gmail.com>
+References: <8b360042593f7efa4f7891ba81c3735b4aabb329.camel@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,111 +85,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cgroup/cpuset: reject local partitions that overlap
- remote CPUs
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, Waiman Long <longman@redhat.com>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <179611520879.292090.13931935686523381061@skku.edu>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <179611520879.292090.13931935686523381061@skku.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Thank you for taking the time to test this properly :)
 
-
-On 12/4/2026 12:45 AM, Kyuwon Cho wrote:
-> An invalid local partition can have a remote descendant whose CPUs come
-> from the top cpuset.  When the local partition is made valid again,
-> update_parent_effective_cpumask() derives its CPUs from the parent's
-> effective_xcpus.  That mask includes CPUs assigned to remote partitions,
-> unlike the parent's effective_cpus mask.
-> 
-
-Thanks for the report. I agree the overlap is real, but I think the fix
-belongs in validate_partition() rather than in
-update_parent_effective_cpumask().
-
-The root cause is a missing check in partition validation: active CPUs
-newly taken by a partition must come from the effective_cpus of its
-parent (top_cpuset for a remote partition), i.e. they must not be owned
-by another partition. The remote side already enforces this in
-remote_partition_enable() via the subpartitions_cpus check, but the local
-side does not, and only has the WARN_ON_ONCE() as a safety net.
-
-> The code warns when the active CPUs are not available from the parent,
-> but then continues and marks the local partition valid.  This lets the
-> local partition and its remote descendant own the same CPU:
-> 
->    WARNING: kernel/cgroup/cpuset.c:2057 at update_parent_effective_cpumask
->    RIP: update_parent_effective_cpumask (kernel/cgroup/cpuset.c:2057)
->    Call Trace:
->     cpuset_write_resmask (kernel/cgroup/cpuset.c:2622)
->     cgroup_file_write (kernel/cgroup/cgroup.c:4426)
->     kernfs_fop_write_iter (fs/kernfs/file.c:345)
->     vfs_write (fs/read_write.c:575)
-> 
-> The same condition is possible when a member cpuset containing a remote
-> partition is enabled as a local partition.  Reject both operations with
-> PERR_NOCPUS instead of installing overlapping partition ownership.
-> 
-> Fixes: 181c8e091aae ("cgroup/cpuset: Introduce remote partition")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.  The reproducer creates a cgroup2
-> local partition and a remote descendant, invalidates the local
-> partition, lets the remote partition take its CPU, and then attempts to
-> recover the local partition through cpuset.cpus.exclusive.  Without the
-> patch both partitions become owners of the CPU and the kernel warns.
-> With the patch recovery remains invalid with PERR_NOCPUS and no warning
-> occurs.
-> 
-> Found and tested on mainline fe6ff8d5d675 (v7.4-rc5); the patch is
-> against the cgroup for-next tree at 7e16ab5a117a.
-> 
->   kernel/cgroup/cpuset.c | 9 +++++++--
->   1 file changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 3e0ed61f3a88..236bb8f47bc1 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -2016,7 +2016,8 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   		 * Warn if it is not the case.
->   		 */
->   		cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
-> -		WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
-> +		if (!cpumask_subset(tmp->new_cpus, parent->effective_cpus))
-> +			return PERR_NOCPUS;
->   		deleting = true;
->   	} else if (cmd == partcmd_disable) {
->   		/*
-> @@ -2082,7 +2083,11 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   		 */
->   		if (deleting) {
->   			cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
-> -			WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
-> +			if (!cpumask_subset(tmp->new_cpus,
-> +					    parent->effective_cpus)) {
-> +				part_error = PERR_NOCPUS;
-> +				deleting = false;
-> +			}
-
-This one is not right for a valid partition. In the partcmd_update with
-newmask case, addmask has already been computed at this point. Clearing
-only deleting leaves adding set, and write_error then turns the partition
-invalid while partition_xcpus_del() gives back only addmask. The rest of
-cs->effective_xcpus stays in subpartitions_cpus and out of the parent's
-effective_cpus, owned by an invalid partition.
-
->   		}
->   	} else {
->   		/*
-
--- 
-Best regards
-Ridong
-
+On Sat, 2026-11-14 at 10:40 +0200, Youssef Mahmoud wrote:
+> I have tested the patch series on NVIDIA GK104 (Kepler) using a Linux
+> 7.2 based
+> drm-misc tree:
+> =C2=A0 drm/nouveau/fifo/gk104: fix legacy video engine context mappings
+> =C2=A0 drm/nouveau/fifo: use global nonstall event on legacy FIFO
+>=20
+> =C2=A0drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c | 14 +++++++++++++=
++
+> =C2=A0drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c | 3 ++-
+> =C2=A02 files changed, 16 insertions(+), 1 deletion(-)
+>=20
+> Tested with Mesa (including patches from
+> https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45340), mpv
+> (with
+> VA-API), and Clapper.
+>=20
+> With both patches applied:
+> - H.264 1920x1080: PASS
+>=20
+> Tested-by: Youssef Mahmoud <youssefma255681@gmail.com>
+>=20
+> Thanks,
+> Youssef
