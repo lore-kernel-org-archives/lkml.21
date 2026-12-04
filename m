@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406340;
-	b=TzWQA0ItzqiNF8+FeMcxAnNtIDkckHGgRMGnvXAZZLQrrig3vDsnjb0pIuKhAYkXPFrN
-	 IxjGhWPUphTU4Vyo38tqjiM93qN90bzQuennQ4mWf0Gwy7k8tViDY+r7y3tzbasxccRP8
-	 N4wYKRpuLyOvjZBkDYeIoDaB8NWTvt7oyP+8zDprKd7Zsyp6EmMCmAPyOMmhWJKA7i6AD
-	 cDjAxwBJbygazzqceavSxA5+zynFjSumIUzbFM51IZpmDISE+Cakkfyjfx/j7aNxu1/su
-	 42HQ+5NUoB5bv6tWBp49/cOFOMNgYnRePmLgLjc/M0itNwqqAU3wDhlhQNbFJRykwog==
+	t=1796406389;
+	b=kuEWxKPqtyCLIa8DwN6QcrOsRIcV9MkVO6onGPBFhSTl4QtttEWZPbTMu5d6FCVcZYBl
+	 4b+j6btQyrX4JmjDs9gM+xWcDSTTocT5rhVrJ3QNZKdvFLGep7iPXybzJj80vp2uZ2v4/
+	 6kMToYLmSBdfMlQ+yMdmQL90H1ZALlzlXTz7I1LYvj5gcmhL5P79Cn6H5l1zT77LdIilJ
+	 qyGgeiKjxFrqYo2zEf0YwwjZHprd5gL5ijrc8a6EEGTM5WzoNj0i6zSlz0KfEMQMoYLsm
+	 6IBrM56gltLMIIs/RGDR/T2JUCoR+tmwRbSTAMICVGp2SC5jrzj+X1B31NEA4Mgp7Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406340;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=aQt5abgyH8WNnDVUlusZCDqKTF9fIIRMqDOH5nNhUV8=;
-	b=XaTlaE/GSJA5Fny92h8LwqJgCUPXsxozbWpIAa4+Lmxwu/Y+0wDNfRTSRXgroUXiWI6C
-	 evkJmDwVOt3Xmr3V8SSuSBW67Ha3ZE001U8nSLN1M07942r00XRvh9UzPPMMwqhkD8eEB
-	 wsGvTk72IbQ68ozl6xIou+rSEHdpKTis6YHkmVcfMEimsP3CM/qNR8FcqprjuEyC07UUY
-	 T4D4tXvdtd3K1cz1L/niCF3RPyI6vEF7HGgb1ehPYUG5OKsuTk+r9o0pQFRZWnSVBXbpf
-	 /LEk5zmcRqcuxGSxngCgYRRADHvNHWDc+q8p2gbSkZHoyHSetfR/5K2/EREY9S2IJMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406389;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=as+VssU3VKaE/QcRGjt1/vTRN1SyvSefLJ7VeCIkduY=;
+	b=NCxkO+fSXWLNz7Tnv8n5/qKz/aoTJuINYUfmgfFoxmwo6m2iGIMPJ9KUgNPBD+3G1Xro
+	 0tjqEeQHddOeultkBZm5PNTcDbM95B7gYWipzitx425MX8Dy/Y3AGYSWGdivsqSdkT9bs
+	 SzgXsitoTDVqo+TBHfuYBAcPkyCB4oTH7pbhr2aQApF9M45OuUM2B91LyACzGEXEj9WHX
+	 IyHO+dWmqSO7eg+0jz3xdL2lhlWx6HBdDrRMgzkHqGcJmDgRjs7SD5w52Srp04O1wihhy
+	 kbMPqKB2+C6M0tjgMcTCyNwtjFhPmmVkowaKSz5/lOXdhOcZn+6gqgcWjWTcpNyfrtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am6OQl0j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b="yy2Cmc/X";
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA66606A338;
-	Fri,  4 Dec 2026 17:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281B9606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281B9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am6OQl0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71DDF1F00936;
-	Fri,  4 Dec 2026 17:45:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406340;
-	bh=aQt5abgyH8WNnDVUlusZCDqKTF9fIIRMqDOH5nNhUV8=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=Am6OQl0jcH8AXDE0g9PM4SwBppPspKh9FaRGmcqtZL0O1z96LZd6zlG5i7MzZ8kDK
-	 ReCc2iVj33KHSo+KGNkWk3ZAcBLrL2C7C7475G/rtbVhDJOVk9WA6q+X1NK1sTXfND
-	 9UXElm3AP52fXwZR1Fn185GwJmYeP5vdS1XzuLqEG6VchkqW/VJc+Rmu3M2Ki/+m71
-	 iPl7uOG0lfCDveUt7sFMw/AXnqLBlBvtiDkvZzMFLPiIkCjQdRsF5UjsYDZqPMEJqN
-	 ER5cN8NiQVyIOPXBCUje4o6DZsWkQCDgzVM1StPUqE1p1/qGC7XP4YbDWAb71V4vwx
-	 xKMxXcJTJYYlw==
+	dkim=pass (2048-bit key, unprotected) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=yy2Cmc/X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1796406382;
+  bh=as+VssU3VKaE/QcRGjt1/vTRN1SyvSefLJ7VeCIkduY=;
+  h=From:To:Cc:Subject:Date:In-Reply-To:References;
+  b=yy2Cmc/XHeepXU7lmP0W7E3e19yEOIyNe+4TENlP8cjW31mzVp/5VBF1n/0JTE16T
+  K3mIqtDU/cau5tn2dfsMRdg/SNTWPoVuVrNzDOSinqlWjJASgTvTREGdxgLCGXVXBZ
+  JTlfnDZqNm28MfM3uMVIA4BTaf9dBgArcx+ZMTHRwY03+hi1gOU4JbeJlBr0kVrIog
+  QUBkxca9TexCGi8mTVQ7KdFbX2IOZZzlb7clrzRgBaysSkHCD78F5oDnYofPfKXhto
+  cgjq7FFRJJc7BCu6Abs3DNj2PUE0HdCpk7ixAl1swraOiHcFQbakIOvJg6ngFhnCig
+  Kx4Mw0ENzDZkQ==
+From: Eric Hagberg <ehagberg@janestreet.com>
+To: Song Liu <song@kernel.org>,
+ 	Yu Kuai <yukuai@fygo.io>
+Cc: Jason Chu <jaschu@janestreet.com>,
+ 	Li Nan <magiclinan@didiglobal.com>,
+ 	Xiao Ni <xiao@kernel.org>,
+ 	linux-raid@vger.kernel.org,
+ 	linux-kernel@vger.kernel.org,
+ 	Eric Hagberg <ehagberg@janestreet.com>
+Subject: [PATCH RESEND 1/3] md/raid10: do not skip past the range that sync_request examined
+Date: Fri,  4 Dec 2026 12:46:18 -0500
+Message-ID: <20261204174621.3475573-2-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261204174621.3475573-1-ehagberg@janestreet.com>
+References: <20261130193139.1401044-1-ehagberg@janestreet.com>
+  <20261204174621.3475573-1-ehagberg@janestreet.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,51 +67,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:45:30 +0100
-Message-Id: <DNC4WB7EUNA0.NHDQS5U5LL9N@kernel.org>
-Subject: Re: [PATCH v6 14/34] gpu: nova-core: mm: add SharedGpuMm
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <d0fb0f3963b9987c8634b2ada210a8413ff1d824.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <d0fb0f3963b9987c8634b2ada210a8413ff1d824.1796191007.git.alkumar@nvidia.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> +/// A [`GpuMm`] shared between several users, serialized by a mutex.
-> +#[pin_data]
-> +pub(crate) struct SharedGpuMm<'gpu>
-> +where
-> +    // Hide the mutex's invariant resource lifetime so `SharedGpuMm` rem=
-ains covariant.
-> +    exists<'res>: 'gpu,
-> +{
-> +    #[pin]
-> +    #[uses('res: invariant)]
-> +    inner: Mutex<GpuMm<'res>>,
-> +}
+From: Jason Chu <jaschu@janestreet.com>
 
-As mentioned previously this will eventually violated DMA fence rules.
+When a range needs no I/O, raid10_sync_request() returns the number of
+sectors that md may skip. Before it looks at a range it lowers max_sector
+to resync_max and, if near_copies < raid_disks, to the end of the current
+chunk, because the mapping between member sectors and array sectors
+changes at every chunk boundary. The bitmap and the bad block lists are
+then consulted for that range only.
 
-Rebasing on latest drm-rust-next, this shouldn't be needed anymore, as I ad=
-ded
-more granular locking to the inner fields of GpuMm.
+Since commit 7435b73f05fb ("md/raid10: cleanup skip handling in
+raid10_sync_request") the two "nothing to do here" paths return max_sync.
+max_sync is limited by what the bitmap says about the array sector that
+sector_nr maps to, and by bad blocks, but not by max_sector. It can be as
+large as RESYNC_BLOCK_SIZE, which is 64KiB.
+
+During recovery of an array with near_copies < raid_disks and a chunk
+size below 64KiB, one clean chunk therefore makes md advance over the
+following chunks of the same member. Those chunks hold other array
+sectors, and the bitmap is never asked about them. If they are dirty
+their copies are not rebuilt, the member is still marked In_sync, and
+reads from it return old data.
+
+Before that commit the giveup path limited the skip to the examined
+range:
+
+	if (sector_nr + max_sync < max_sector)
+		max_sector = sector_nr + max_sync;
+
+	sectors_skipped += (max_sector - sector_nr);
+
+Reproduced on v7.4-rc5 in a KVM guest with the "recovery-small-chunk" test
+of the script in the cover letter: 3 members, near=2, 4KiB chunks, 64KiB
+bitmap chunks; member 1 is removed, eight 64KiB regions are written, and
+member 1 is re-added. Recovery is not interrupted.
+
+  before: verdict=FAIL stale_regions_read_without_member0=8/8
+          mismatch_cnt=320
+  after:  verdict=PASS stale_regions_read_without_member0=0/8
+          mismatch_cnt=0
+
+The same test passes on 6.12.117, which does not have 7435b73f05fb.
+
+Return the smaller of max_sync and the examined range from the recovery
+path. Do the same in the resync path that is taken when fewer than two
+copies are readable: its bad block lookups are for the member addresses of
+the current chunk, and it must not pass resync_max either. The resync
+path was changed by reading the code; the reproducer covers the recovery
+path only.
+
+Two other returns are not changed. The clean-bitmap return in the resync
+path ("We can skip this block") can still move the cursor past
+resync_max, without doing I/O there. The return after a failed
+bio_add_page() still returns max_sync.
+
+Fixes: 7435b73f05fb ("md/raid10: cleanup skip handling in raid10_sync_request")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jason Chu <jaschu@janestreet.com>
+Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
+---
+ drivers/md/raid10.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
+index 066c431..3ef0143 100644
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -3457,8 +3457,14 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 				rb2->master_bio = NULL;
+ 				put_buf(rb2);
+ 			}
++			/*
++			 * Only this range was examined: it ends at
++			 * resync_max and at the chunk boundary where the
++			 * mapping changes.
++			 */
+ 			*skipped = 1;
+-			return max_sync;
++			return min_t(sector_t, max_sync,
++				     max_sector - sector_nr);
+ 		}
+ 	} else {
+ 		/* resync. Schedule a read for every block at this virt offset */
+@@ -3575,7 +3581,8 @@ static sector_t raid10_sync_request(struct mddev *mddev, sector_t sector_nr,
+ 			}
+ 			put_buf(r10_bio);
+ 			*skipped = 1;
+-			return max_sync;
++			return min_t(sector_t, max_sync,
++				     max_sector - sector_nr);
+ 		}
+ 	}
+ 
+-- 
+2.43.7
+
