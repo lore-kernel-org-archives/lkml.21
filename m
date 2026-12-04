@@ -1,98 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358094;
-	b=zTEp3BSjf7rgBTjVDkU99jep6UU49rUNsdODcTtq2j8HAy4mPM4aPzLoMt/Dey+Tr9I5
-	 95JZD7W0t5tPHxB0KqCsYjv1hgEwUQOcRH9Pi3jURX9z9esQwISUu079pPzIMx2T2/sdw
-	 hgtL0ss+LiflaH6sh0sJtbIZH90N7khwTTHRDmVqwNWMobWeEVgaGv6M0KwTLkp0T45pR
-	 1ne95FVzGhOt2Eq4t09YDmvsV3unS5ngZffm45tTl+M5JrVjvKQBrwTQnymzEcCZ+iNl/
-	 GbcLZbJ3N8spDjefHgoGXJbBbDVhlQOkk2jT/gHeD7kHsChrMsE58IKYqtVzlBvEi8g==
+	t=1796358089;
+	b=1uZjYVk3VfT9IWrAaeBoSBGSTfSIV4qWCuWzFdlfbZ+LkYvy8Snt5T2n6wroAY6xnfkV
+	 3BAmpy1hwDpj1L6/t6I5UdXDx71mHyZMzrPImJTIaZUSQgZ3WFCGGPfeO95raCBaXBjvh
+	 uMnNTAniDgFQ7ki8F3EDk4GuZ3aqW/dr+4OF2J8Oaazvs+VSeH/9uhEqERypcUYTBlFfl
+	 dcI3n4pJJL4OJGoYWqbAxzc9wzpIkiipV5wHaW3YN54b9u8H6fcP8PIjYpL7Cn733ixYh
+	 xijWy3ko+I8/1GHmLpCtRWTxfyBaVjqp15ExSudIUtyUlQ31DGEueRYn/wG2aWmnEcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
-	b=b2pkUVv2WA/11q0UaSdo1rMW3Yr9CR/sS/ADUowSYnPfwf298FNWmtxFDq9jfDv68xPT
-	 zeYN+pvR2/7QuZ6upD/wx8Eic7ODGEQ76mDzeS0z0yAianVZkOz0Q6v16i+lFlHyZufWz
-	 AOcn4KTEIsaij9afBZ5IaVmpHDEp5v+WTKAYBIYAWsd+KutJR3y8xvfUi7s1fT+X2hH3x
-	 9tyNI15Bi4j3aXDD6QdSzb2+S9GSDhO6mb4M3ik1W1+mUnVAGXb76bsMM1Xn3KkXvlQeN
-	 Lnu+NsUf0VikB23R8RLaxIGoce/qRrBdFImj740Rgmw9tAAjXdW5wkiNNrq00XFXPqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358089;
+	h=DMARC-Filter:DKIM-Signature:X-Original-From:Received:To:From:
+	 Content-Transfer-Encoding:In-Reply-To:X-Mailer:Cc:Date:Mime-Version:
+	 References:Subject:Content-Type:Message-Id:X-Lms-Return-Path;
+	bh=NdwjPWpn4BXG8MnCjtKlzvuSUqne8dg0gYpIbZWu0uc=;
+	b=D8gluEsQC4eHNlxZzDL8avtjRthAyKCVNC6mXXCc3jcpyJdPzIiZ6y16il7zx3SHvEkF
+	 JkHDMtBadKL8ojdq0Vq5gw928FkVM95hb9Gsn0ITTc0uk2oGswcj3hT5n0QdYRgxjy1UT
+	 vevaUqCaJuXjeMwa68lMrXsybzyKx/Fo7ErsRVjSr+E3XHRhNL7elywzI4ZHTSkYujy4c
+	 WPl6Fmw9cKT0D7rfSZDCFveSEdqL4y/BbIDkb9T4el8zyWnYVSs4IBhGsomFTYDX3lYcn
+	 GJBmrmRFFThjRR6CSs5E5B6eY1nIAPcOygutHjrdKM/pdkA2AKr7XxW1UDhwCz9LpeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WR7z9l9c;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dmarc=pass header.from=deepcomputing.io;
+	spf=pass smtp.mailfrom=deepcomputing.io;
+	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=TpzE3pV1;
+	arc=none smtp.remote-ip=209.127.231.38
+Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C91606A681
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:21:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C91606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0E3606A33C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF0E3606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WR7z9l9c
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso208876b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:21:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796358092; x=1796962892; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
-        b=WR7z9l9cS0HhNFVGHfZ3EmF+Ma7RwLDWlpgrQOaKUKVFBDwdfTlXasPIfDK8L56cLP
-         mBqtdAXtG9SSbQ4Zqfrzt4Wa+3sdO86u4hB2jfTqEeoXittwUdWrrRpu3eJikNfZarYt
-         Qc941/+syVTKiml1Gp9bAXHw6kSeoTDIRdZgbcG5fev5lyiFyYbPeeDqwGMSU2eRqBaY
-         vaMfGlFVkuOKH4oRGK5/iP09hMN97yNt2k0Yset3VZCzDNEOpW0HEPMVHx53j4iOo2VA
-         qeNWBRX+waa2gwtIeTuHHhIe8mST5aQRdDM09DUnUKWf6S72lbJ+pNl2fY9UYg00Dv3D
-         qvNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796358092; x=1796962892;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
-        b=WQoDCx4JR8rCBMM8nO0a/wXxnTmhi9ea6cTTsmHpT2ItrSip4YL41bNOGNLyfwRsZM
-         cmBmfgwe0/dLFuR3ahdR+UzMHoFG3B9BiPhQxMLgREH66t21q0/SVWZ4iuw7tNOnVk5Q
-         JoIPNsPUEG7U5KB+nKakXi7ZBkIjdjp7s9nGb0EdFrI/482uWElDGGpDBPH01XL0hZ/G
-         n90vKnYbRtxf+OdnMs6I9Ry01oCtbcozIBfD/6jrdHJyttzbIh3nCsJ0FYaz5+Wj/lBc
-         YTYzmk+tpwzBZwR9FoXczijmTz/Y8LeghEjcQUWmYSsnH0uSrUnBOSjYYHv/9lZNob7y
-         /sYg==
-X-Forwarded-Encrypted: i=1; AL+hErGewJ1RoV8WoYjuUPXbaB9UGR7opUHaPA8rUnTM4MjCC9ZvcjkFjm8NOOwXUUAMFzFgCY8BmlBssfsnRh0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/57/Ilq31OLq+AfPaJ6Au/2KStFGRHPykscVFPXYyEMTfDK/XI
-	03Yf7e1o5iIH4kOMvFBxMZW4byPBWfOTEKmNCwOuHxM0bNTg4XRbVGxX
-X-Gm-Gg: AZFdTZdG1fO2gXTHrlZVlnzb2mteB3WYvfLRslqLDVofsx3KDkX+46mo1ArM8i3m8+x
-	pF+6Jflajso2on16k0ykqOLsLsv+GpzJNltBDtup7pO7dSh1+4DW9f/vkNKOnrAt4+JFJFoGM4v
-	teipHqB0A4DJDqwPbBWLRabprd9VjMcTZ21fx1KfOk+9ICsqmAJ3zim65kyBfivYOm5wAvaQDfT
-	TWYSb4YkEcwG1Rp8N+g/NrMrFwIYt9GLzH+n+77OjLfpRjGe8nCVG3TJj7lker90cZixYiUU8Hm
-	W1LeVBfL+CKxDrP4va7WoxibgE+5pMDjnb2p8BlDqNa+FBYzvW680FiiEShImreL+DD0UdjrZnt
-	0/QlnbDOpn3ai9+3Cy4yvG6f70Ze/czoh0yquyd62PMraty08gJyaJjamNd9/HeKEOc1k1AlYJ+
-	XdKuuBgH9Q840CbMJKvqTW2X1kx85gYX90zlDt1R7vF+Jz2dJRrdHbIBSRbz0SRnPb5ObCLejbH
-	EpR89ew3yzl909MqUMFGVg7oYUc159EcFrWyD7m31o3s38qOhDm98BFz7hUztcRuHQWhDIiugx7
-	VHV92BSC4/rQAxTXLKwidfoPc4VH4VQs9tlDtbM+hzs9OnA5JKr9EZlpTD/o77HBWW06+du8xE8
-	UEsEeZTERu5XyaQbj3uNx84ONdGkZ6o1R2Nv/ybKuRM42HBP5
-X-Received: by 2002:a17:90b:2710:b0:3b4:1982:473b with SMTP id 98e67ed59e1d1-3b5e0600de4mr562833a91.18.1796358092001;
-        Thu, 03 Dec 2026 20:21:32 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm628326b3a.15.2026.12.03.20.21.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 20:21:31 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Oder Chiou <oder_chiou@realtek.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: rt5645: stop jack detection on component remove
-Date: Fri,  4 Dec 2026 12:21:25 +0800
-Message-Id: <20261204042125.412564-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203085309.2392653-1-shunsheng1218@gmail.com>
-References: <20261203085309.2392653-1-shunsheng1218@gmail.com>
+	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=TpzE3pV1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358084;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=NdwjPWpn4BXG8MnCjtKlzvuSUqne8dg0gYpIbZWu0uc=;
+ b=TpzE3pV1myWV1YZfCz8uWFj9TehHM9TS0WWe4gToxgasFSVbtaihPIKM1u6XH3YXqQPXrg
+ 6TFo6gLvDkxefHH68oaE173uL7Nri3st+Q7PH4Jm1y2IZ+oqgaxQUZGgslu3Gdb74THxL2
+ zcTFiOV2xwbtNY61VzFaAaGHVo0iunzft4AF+iv3cENoYZtUykY0IbCTFNfwHoff/HK3Ov
+ vW80Vn3QLobsCZ6NC7am1kOjhtAjApG7PimjQgksgwZJ1yVTFTngqVn99Vy5pUkT+nW/9F
+ dRw2rCHMAxkm/EKa+HD+3C+GfU8G2wIvozgUVytGI18OtU827rtphKKrTeueOQ==
+X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
+Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:21 +0800
+To: <linux-kernel@vger.kernel.org>
+From: "Wang Yang" <yang.wang@deepcomputing.io>
+Content-Transfer-Encoding: 7bit
+In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+X-Mailer: git-send-email 2.43.0
+Cc: "Benson Leung" <bleung@chromium.org>, 
+	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
+	"Guenter Roeck" <groeck@chromium.org>, <chrome-platform@lists.linux.dev>
+Date: Fri,  4 Dec 2026 12:20:59 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,277 +62,36 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
+Subject: [PATCH v2 01/13] platform/chrome: Correct LPC EC readmem bounds
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <20261204042112.2985112-2-yang.wang@deepcomputing.io>
+X-Lms-Return-Path: <lba+26b123fc2+28d9a4+vger.kernel.org+yang.wang@deepcomputing.io>
 
-rt5645_i2c_probe() requests the codec IRQ and initializes
-btn_check_timer and jack_detect_work, but rt5645->component and the
-card-owned snd_soc_jack pointers are only valid while the ASoC
-component is bound.  If the sound card is unbound while the I2C device
-stays bound, rt5645_remove() leaves rt5645->component, the jack
-pointers, btn_check_timer, and jack_detect_work active.  A pending or
-IRQ-triggered rt5645_jack_detect_work() can then dereference freed card
-or jack state.
+Reject offsets outside the EC memory map before calculating the
+remaining space. Allow fixed-length reads ending exactly at the
+end of the map and reject oversized reads without underflow.
 
-A few paths also touch this state without consistent locking:
-- rt5645_probe() publishes rt5645->component before eq_param is
-  allocated.
-- rt5645_set_jack_detect() updates the jack pointers without holding
-  jd_mutex or checking rt5645->component.
-- rt5645_jack_detect_work() checks rt5645->component and reads the jack
-  pointers outside jd_mutex, while holding jd_mutex across
-  snd_soc_jack_report() in the jd_mode == 0 path.
-- rt5645_sys_resume() calls rt5645_jack_detect_work() directly instead
-  of queuing it, so cancel_delayed_work_sync() cannot wait for it.
+Prepared with OpenAI Codex assistance.
 
-Protect rt5645->component and the jack pointers with jd_mutex across
-probe, remove, rt5645_set_jack_detect(), and rt5645_jack_detect_work().
-In rt5645_jack_detect_work(), snapshot the jack pointers under jd_mutex
-and call snd_soc_jack_report() after dropping the lock in all jd_mode
-paths so a jack notifier re-entering rt5645_set_jack_detect() cannot
-deadlock.  Pair WRITE_ONCE()/READ_ONCE() on rt5645->en_button_func
-between the jd_mutex writers and rt5645_set_bias_level(), which runs
-under card->dapm_mutex and cannot take jd_mutex without inverting the
-lock order.  In rt5645_sys_resume(), queue jack_detect_work under
-jd_mutex and flush it outside the lock to keep the synchronous
-post-resume CBJ detection from commit aa98697c7dbd ("ASoC: rt5645:
-improve the depop sequences of CBJ detection") while letting
-rt5645_remove() drain it along with btn_check_timer.
-
-Fixes: f3fa1bbd836a ("ASoC: rt5645: Add headset detect function")
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
 ---
-Changes in v2:
-- Use WRITE_ONCE()/READ_ONCE() on rt5645->en_button_func between the
-  jd_mutex writers (rt5645_set_jack_detect(), rt5645_remove()) and
-  rt5645_set_bias_level() under card->dapm_mutex to avoid a data race
-  without inverting the jd_mutex -> dapm_mutex lock order.
-- Keep calling rt5645_irq(0, rt5645) unconditionally in
-  rt5645_set_jack_detect() so clearing all jack pointers preserves the
-  existing behavior.
-- v1: https://lore.kernel.org/r/20261203085309.2392653-1-shunsheng1218@gmail.com/
+ drivers/platform/chrome/cros_ec_lpc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on broonie/sound.git
-for-linus and for-next, and does not conflict with my separate I2C
-probe-error patch ("ASoC: rt5645: stop timer and delayed works on probe
-error").
-
-I don't have physical rt5645/rt5650 hardware, so I tested this in QEMU
-(x86_64, KASAN + PROVE_LOCKING) using the in-tree snd-soc-rt5645.ko
-with a virtual I2C bus, virtual IRQ, and virtual ASoC card:
-- card unbind with I2C still bound (jd_mode 0 and 1), mid-work I2C
-  stall during RT5650 button polling, and rt5645_sys_resume() racing
-  with rt5645_remove() all hit KASAN slab-UAF on the unmodified driver
-  and pass cleanly with this patch;
-- also checked post-resume synchronous CBJ completion, concurrent
-  rt5645_set_jack_detect() (both set and clear-all-NULL) vs
-  rt5645_remove(), jack notifier re-entry into rt5645_set_jack_detect(),
-  card rebind, both card/I2C teardown orders, and concurrent
-  rt5645_set_bias_level() vs rt5645_set_jack_detect() (0 KASAN or
-  lockdep warnings).
-Calling snd_soc_jack_report() on the snapshotted pointers after
-dropping jd_mutex relies on the ASoC card keeping snd_soc_jack alive
-until component remove finishes, which matches the in-tree rt5645
-machine drivers and soc_cleanup_card_resources().  Build-tested on
-x86_64 and arm64 with W=1 (0 warnings).
-
-AI assistance: Claude and Gemini helped trace the component, resume,
-and bias-level races, extend the QEMU test module, and draft the v2
-changelog.  I reviewed the locking, test logs, and final diff myself.
- sound/soc/codecs/rt5645.c | 103 ++++++++++++++++++++++++++------------
- 1 file changed, 70 insertions(+), 33 deletions(-)
-
-diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
-index e14b66d3118da..f0ee6fc0d78cb 100644
---- a/sound/soc/codecs/rt5645.c
-+++ b/sound/soc/codecs/rt5645.c
-@@ -3103,7 +3103,7 @@ static int rt5645_set_bias_level(struct snd_soc_component *component,
- 		if (snd_soc_dapm_get_bias_level(dapm) == SND_SOC_BIAS_OFF) {
- 			snd_soc_component_write(component, RT5645_DEPOP_M2, 0x1140);
- 			msleep(40);
--			if (rt5645->en_button_func)
-+			if (READ_ONCE(rt5645->en_button_func))
- 				queue_delayed_work(system_power_efficient_wq,
- 					&rt5645->jack_detect_work,
- 					msecs_to_jiffies(0));
-@@ -3112,7 +3112,7 @@ static int rt5645_set_bias_level(struct snd_soc_component *component,
- 
- 	case SND_SOC_BIAS_OFF:
- 		snd_soc_component_write(component, RT5645_DEPOP_M2, 0x1100);
--		if (!rt5645->en_button_func)
-+		if (!READ_ONCE(rt5645->en_button_func))
- 			snd_soc_component_update_bits(component, RT5645_GEN_CTRL1,
- 					RT5645_DIG_GATE_CTRL, 0);
- 		snd_soc_component_update_bits(component, RT5645_PWR_ANLG1,
-@@ -3278,19 +3278,27 @@ int rt5645_set_jack_detect(struct snd_soc_component *component,
- {
- 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
- 
--	rt5645->hp_jack = hp_jack;
--	rt5645->mic_jack = mic_jack;
--	rt5645->btn_jack = btn_jack;
--	if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
--		rt5645->en_button_func = true;
--		regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
--				RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
--		regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
--				RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
--		regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
--				RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
-+	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		if (!rt5645->component)
-+			return -ENODEV;
-+
-+		rt5645->hp_jack = hp_jack;
-+		rt5645->mic_jack = mic_jack;
-+		rt5645->btn_jack = btn_jack;
-+		if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
-+			WRITE_ONCE(rt5645->en_button_func, true);
-+			regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
-+					   RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
-+			regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
-+					   RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
-+			regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
-+					   RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
-+		} else {
-+			WRITE_ONCE(rt5645->en_button_func, false);
-+		}
-+
-+		rt5645_irq(0, rt5645);
- 	}
--	rt5645_irq(0, rt5645);
- 
- 	return 0;
- }
-@@ -3320,12 +3328,13 @@ static void rt5645_jack_detect_work(struct work_struct *work)
- {
- 	struct rt5645_priv *rt5645 =
- 		container_of(work, struct rt5645_priv, jack_detect_work.work);
-+	struct snd_soc_jack *hp_jack, *mic_jack, *btn_jack = NULL;
- 	int val, btn_type, gpio_state = 0, report = 0;
- 
--	if (!rt5645->component)
--		return;
--
- 	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		if (!rt5645->component)
-+			return;
-+
- 		switch (rt5645->pdata.jd_mode) {
- 		case 0: /* Not using rt5645 JD */
- 			if (rt5645->gpiod_hp_det) {
-@@ -3336,11 +3345,7 @@ static void rt5645_jack_detect_work(struct work_struct *work)
- 					gpio_state);
- 				report = rt5645_jack_detect(rt5645->component, gpio_state);
- 			}
--			snd_soc_jack_report(rt5645->hp_jack,
--					    report, SND_JACK_HEADPHONE);
--			snd_soc_jack_report(rt5645->mic_jack,
--					    report, SND_JACK_MICROPHONE);
--			return;
-+			goto report_jack;
- 		case 4:
- 			val = snd_soc_component_read(rt5645->component, RT5645_A_JD_CTRL1) & 0x0020;
- 			break;
-@@ -3407,14 +3412,20 @@ static void rt5645_jack_detect_work(struct work_struct *work)
- 						      RT5645_INT_IRQ_ST, 0x1, 0x0);
- 			rt5645_jack_detect(rt5645->component, 0);
- 		}
-+
-+		if (rt5645->en_button_func)
-+			btn_jack = rt5645->btn_jack;
-+report_jack:
-+		hp_jack = rt5645->hp_jack;
-+		mic_jack = rt5645->mic_jack;
- 	}
- 
--	snd_soc_jack_report(rt5645->hp_jack, report, SND_JACK_HEADPHONE);
--	snd_soc_jack_report(rt5645->mic_jack, report, SND_JACK_MICROPHONE);
--	if (rt5645->en_button_func)
--		snd_soc_jack_report(rt5645->btn_jack,
--			report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
--				SND_JACK_BTN_2 | SND_JACK_BTN_3);
-+	snd_soc_jack_report(hp_jack, report, SND_JACK_HEADPHONE);
-+	snd_soc_jack_report(mic_jack, report, SND_JACK_MICROPHONE);
-+	if (btn_jack)
-+		snd_soc_jack_report(btn_jack,
-+				    report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-+				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
- }
- 
- static void rt5645_rcclock_work(struct work_struct *work)
-@@ -3450,8 +3461,6 @@ static int rt5645_probe(struct snd_soc_component *component)
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
- 
--	rt5645->component = component;
--
- 	switch (rt5645->codec_type) {
- 	case CODEC_TYPE_RT5645:
- 		snd_soc_dapm_new_controls(dapm,
-@@ -3493,6 +3502,9 @@ static int rt5645_probe(struct snd_soc_component *component)
- 	if (!rt5645->eq_param)
- 		return -ENOMEM;
- 
-+	scoped_guard(mutex, &rt5645->jd_mutex)
-+		rt5645->component = component;
-+
- 	/* no machine driver to call rt5645_set_jack_detect(), so detect here */
- 	if (!rt5645->pdata.jd_mode && rt5645->gpiod_hp_det)
- 		rt5645_irq(0, rt5645);
-@@ -3504,6 +3516,23 @@ static void rt5645_remove(struct snd_soc_component *component)
- {
- 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
- 
-+	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		rt5645->component = NULL;
-+		rt5645->hp_jack = NULL;
-+		rt5645->mic_jack = NULL;
-+		rt5645->btn_jack = NULL;
-+		WRITE_ONCE(rt5645->en_button_func, false);
-+		rt5645->jack_type = 0;
-+	}
-+
-+	/*
-+	 * Clearing rt5645->component under jd_mutex prevents jack_detect_work
-+	 * from rearming btn_check_timer. Use timer_delete_sync() rather than
-+	 * timer_shutdown_sync() so a subsequent component rebind can reuse it.
-+	 */
-+	timer_delete_sync(&rt5645->btn_check_timer);
-+	cancel_delayed_work_sync(&rt5645->jack_detect_work);
-+
- 	rt5645_reset(component);
- 
- 	kfree(rt5645->eq_param);
-@@ -4342,6 +4371,7 @@ static int rt5645_sys_suspend(struct device *dev)
- static int rt5645_sys_resume(struct device *dev)
- {
- 	struct rt5645_priv *rt5645 = dev_get_drvdata(dev);
-+	bool detect = false;
+diff --git a/drivers/platform/chrome/cros_ec_lpc.c b/drivers/platform/chrome/cros_ec_lpc.c
+index 1e683e90a9df..4ddd3ca0effa 100644
+--- a/drivers/platform/chrome/cros_ec_lpc.c
++++ b/drivers/platform/chrome/cros_ec_lpc.c
+@@ -417,7 +417,7 @@ static int cros_ec_lpc_readmem(struct cros_ec_device *ec, unsigned int offset,
+ 	int cnt = 0;
  	int ret;
  
- 	regcache_cache_only(rt5645->regmap, false);
-@@ -4352,10 +4382,17 @@ static int rt5645_sys_resume(struct device *dev)
- 		return ret;
- 	}
+-	if (offset >= EC_MEMMAP_SIZE - bytes)
++	if (offset >= EC_MEMMAP_SIZE || bytes > EC_MEMMAP_SIZE - offset)
+ 		return -EINVAL;
  
--	if (rt5645->hp_jack) {
--		rt5645->jack_type = 0;
--		rt5645_jack_detect_work(&rt5645->jack_detect_work.work);
-+	scoped_guard(mutex, &rt5645->jd_mutex) {
-+		if (rt5645->component && rt5645->hp_jack) {
-+			rt5645->jack_type = 0;
-+			mod_delayed_work(system_power_efficient_wq,
-+					 &rt5645->jack_detect_work, 0);
-+			detect = true;
-+		}
- 	}
-+	if (detect)
-+		flush_delayed_work(&rt5645->jack_detect_work);
-+
- 	return 0;
- }
- 
+ 	/* fixed length */
 -- 
-2.34.1
-
+2.43.0
