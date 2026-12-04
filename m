@@ -1,79 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382659;
-	b=K+vUmEcyaA7PXBFQN46eWAs9UPZLUPVdBc+OIcgF22XbxHXM9Tn3NuptEJrLmNb0ltX+
-	 dz9siwtC/1HQKfYhPQnOrH4PcHMdwie7Kg6xWfAIFJG5OwyrD+09ZLYMnNmLLh9Yih98u
-	 MVPeX4oEtbWtH+XkemOWHxf/4/gqcj4Xc7o2t6eC75GdYwvsUOV6XQte8xl1SPrKgUmnQ
-	 Dp6plHD0vtymXU+2+UhmTzxwdxTiumQ7ijol8EMJjrmgRRHfJ1sl5DSFqtwqRidd5Ku1E
-	 AH3DPmEuXA2sY0m6yI9SHMVU4+ermm57Mc3BuBNjKQSzMCTPuuE8yIQFEQu250W5R6g==
+	t=1796382667;
+	b=2uapgEbghFNOv+gPosoNxtzO0wqerJh6BuF7mZaif5gSk1kZ+/0ywheJvppAE3TF+oJ4
+	 9260LgIq1uCXdZcUGFXi3YcQiUIQVxvWI2A3phTXuyfAwJZcGj07ozSJkAjN+fDMJJo/R
+	 fmD9HNQl+JgPYNChJdj4ZbxRCDkSTDGU6m8kEA2BHW7S2ykTUWF3eLbw/lPoAp/sJt0m6
+	 3XTY5kzinrb13B2tkqbmOEca6PXBCY+TcvwT/DFaXLv3i9hciDCCK9+5jG0xXEgqHhRnU
+	 Es1kOUMld5bWthNCQFfQmKS4h+xYfy52E33mfmvcwN8SO5GhvhT6AxBlGCaMkUgf+hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382659;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=FYnPGdo7L7meh0u+QPBrIayk4Hq8xmJHYK7xIwvNFW4=;
-	b=VoI/IqjPV+odLP9Akt+tazBSeRgcougT9cZe+SPA9Yt1sbjuP0zFslFqRQciwSJB7HWN
-	 e6Qr4Ja0kGLJQBmkpwM+JAkOAaEhdsx8JvvlcUYHlfFnmzcNqT+2WsXqgD5gBlAOilGcg
-	 xOuLrWpG7GoIPIFolOTtRASMIanMZb4+hAi71E9iUq93cSQAJ7rnIir2q0kxXGAu1VrHY
-	 WKBXnwyLdDPGvpWJjoh3SgRVkiqj66b1nkpg254Lggg3jWvgJS4FA9p++PhlYSsbM3lWH
-	 /8mAcLVWWbLyJfI5ANLE/HYQozuD1TzTARhlY9SxVymJ+bl+7kPNGx/rB0+dON3zn/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382667;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
+	 Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=FYJ44QJ3/jU5HwA0bMTFkkHaM5Y43GaMQ0N5PJ0yLMY=;
+	b=19VqSpqR7yUJgwI1C+7jhLNGqF6bzdyHm4Y6q0i9wdbWIybFtZEi7eUaLWBWwl9oYZKj
+	 E36tod60fR/QgMTMgZQ5bmpHOAaKC01dUb3JcaUBKfa7ZOSKLPZesTcqtq9cvNBCGEFT+
+	 rQODQioWKmMZ9avjWnk3EF1qXZqdURt+i7MS6LpdYwqsEBEwr3CNFC/aDf1UJy8pb0QEG
+	 1eR6qhAPI/cFP8nv/jPSJ19DfHFTUxUIhk4WDZ6l05a8p0FcrfQYZhEfyGb0hy5DXjzBt
+	 g1RqjlMXIEoM+vgQ/BEK2IasROnRbFFrH/xmkXyFxjnng7hu+APFjrMya0QHnm78OXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HpTRCqTc;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kjeuD36Z;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=z7s4SxNP;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jnCpuDvh;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B70606A322;
-	Fri,  4 Dec 2026 11:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B70606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FFE606A33B;
+	Fri,  4 Dec 2026 11:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7FFE606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HpTRCqTc;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kjeuD36Z
-Date: Fri, 4 Dec 2026 12:10:54 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=z7s4SxNP;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jnCpuDvh
+Date: Fri, 04 Dec 2026 11:11:03 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796382656;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FYnPGdo7L7meh0u+QPBrIayk4Hq8xmJHYK7xIwvNFW4=;
-	b=HpTRCqTcs114P5g8HLMtvvgNM23lLKMfrS8bnDL1iGxH/HX820mbTAtwtSO4s81OcxcjPO
-	yqnYQ59R2DNWRFjr0lZC26Rd8LfYl97cj6y4bnysEEk1uYJmtCrNmdwhYI9sQgLjAaD8qz
-	UByurKHhxQn4Y204n+E6OWiDfFPpQqpq/pTzb0DD14fJoERVbGDT4PHWJXhyyYrlj857dk
-	5yxN1NPX37+ic9iXW++DAIo9z7ybJ3xnffHC8xJtfM743Lp07F6+FE8ieM9y34zhgaaAxP
-	BpMroujm7+Juwq0+lEAtSd8gZMNJz9q27NKzYmp3+vzcGta1UAH9nVOihoynsQ==
+	s=2020; t=1796382665;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=FYJ44QJ3/jU5HwA0bMTFkkHaM5Y43GaMQ0N5PJ0yLMY=;
+	b=z7s4SxNPjbrNRHLt+FeJErDB4KHVQkjm8dGZ7gjzzu+Q8fTQZb0Axxj2Gl1/rcpfDxKTBk
+	BvV3bjQ1o93dN1Cmd6MWzLdHgNQ89wkxI4zSxpliOJTm1VjKPbie40DyZf4oaXBm6ztoMT
+	5oDBUILdVVoO6Jb2njW34mMya76lVWh8ryytYZoUpxS7fz0Mojf1DuTpsXWoKTQi5DExqj
+	2IAWsAxA3K7vqUpuNYCPGBAvVQaQ1qvGY9oGhi9JiBYTogZsyjWtBPlaUTwdKgXYTkEJEZ
+	d3+kbWyh3GhEnsxcbMJIk8M+eqoyZTaSulffsxW70x9T2geFLRtgASsMRQ8c9A==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796382656;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FYnPGdo7L7meh0u+QPBrIayk4Hq8xmJHYK7xIwvNFW4=;
-	b=kjeuD36ZEUJS1VJqQOiU34MBEHvjvCZyKwiSwNo1UFXBDftFfar/UtrTvZP4cXSMkyEiQQ
-	/yaDhjshUfSkG/Bg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Yuri Andriaccio <yurand2000@gmail.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>, Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Luca Abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>
-Subject: Re: [RFC PATCH v7 15/29] sched/rt: Remove support for cgroups-v1
-Message-ID: <20261204111054.KSCmkOFO@linutronix.de>
-References: <20261109163616.195264-1-yurand2000@gmail.com>
- <20261109163616.195264-16-yurand2000@gmail.com>
+	s=2020e; t=1796382665;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=FYJ44QJ3/jU5HwA0bMTFkkHaM5Y43GaMQ0N5PJ0yLMY=;
+	b=jnCpuDvhQfnsuDJvsLtwvvdYa4fc1oxafEl9LLDYTxC36QH29rBkxs0p/atxq/hdOd6Sb2
+	2V0YoVdMNtRRB+AQ==
+From: "tip-bot2 for Peter Zijlstra (Intel)" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: sched/urgent] sched/core: Fix race between
+ set_cpus_allowed_ptr() and CPU hot-plug
+Cc: syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, x86@kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,21 +73,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261109163616.195264-16-yurand2000@gmail.com>
+Message-ID: <179638266345.2082270.12299856026120564057.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-09 17:36:01 [+0100], Yuri Andriaccio wrote:
-> Disable control files for cgroups-v1.
-> 
-> Remove cpu_rt_group_init function and functions related to the
-> cgroup-v1 control files 'rt_runtime_us' and 'rt_period_us'.
+The following commit has been merged into the sched/urgent branch of tip:
 
-I tried to remove the who thing and it was said that there might be
-users of this which is essentially cgroup-v1. Now you remove the config
-files.
-I fully support the removal, I am just confused.
+Commit-ID:     6b4390894767a016dc9187b83de280e9b7021630
+Gitweb:        https://git.kernel.org/tip/6b4390894767a016dc9187b83de280e9b70=
+21630
+Author:        Peter Zijlstra (Intel) <peterz@infradead.org>
+AuthorDate:    Thu, 03 Dec 2026 15:46:08 +01:00
+Committer:     Peter Zijlstra <peterz@infradead.org>
+CommitterDate: Fri, 04 Dec 2026 12:03:18 +01:00
 
-> Signed-off-by: Yuri Andriaccio <yurand2000@gmail.com>
+sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
 
-Sebastian
+Sebastian decoded a syzbot report that can reliably trigger
+affine_move_task()'s WARN_ON_ONCE(!pending):
+
+ "After the affinity of an IRQ has been changed, the
+  IRQ-core sets IRQTF_AFFINITY and wakes the relevant
+  interrupt threads which need to adjust their affinity mask.
+  The thread will then invoke set_cpus_allowed_ptr() to update
+  the mask. Based on the new mask a CPU is chosen on which the
+  thread should run.
+
+  It is verified that this CPU is online however there is no
+  guarantee that this CPU remains online while
+  affine_move_task() is moving _this_ task. Since the current
+  task requests the migration the stopper/
+  migration_cpu_stop() is involved at which point the task
+  pauses for a while. If the CPU goes offline (or is no longer
+  cpu_online_mask) then __migrate_task() (due to
+  is_cpu_allowed() reject) will return the rq of the CPU on
+  which the task is currently running (which does not match
+  it's task_struct::cpus_mask).
+
+  The aftermath: The IRQ-thread's CPU and task's cpus_mask
+  do not match. A migrate_disable()-> schedule() will change
+  task_struct::cpus_ptr ensuring that the following
+  migrate_enable() will update the task to the requested
+  affinity mask. At this point, affine_move_task() expects
+  task_struct::migration_pending set but it is NULL because
+  noone requested an affinity change while the task was in
+  migrate-disable section.
+
+  There are a few spots where set_cpus_allowed_ptr() does
+  not use cpus_read_lock(). In the IRQ thread case, there will
+  be an update following if the CPU goes offline so it is not
+  really needed to block CPU hotplug during the update."
+
+That is:
+
+  CPU-A					CPU-B
+  irq_thread()
+    irq_thread_check_affinity()
+      set_cpus_allowed_ptr(B)
+        __set_cpus_allowed_ptr_locked()
+	  affine_move_task()
+	    stop_one_cpu_nowait(..., migration_cpu_stop);
+
+					<cpu-hot-unplug> // bye-bye!
+
+  </switch-to: stopper-thread>
+    migration_cpu_stop()
+      __migrate_task()
+        is_cpu_allowed() // false! XXX case
+	complete()
+
+ </switch-to: irq_thread>
+   // now running with cpus_mask =3D B, on CPU-A
+   migrate_disable()
+
+   schedule()
+     migrate_disable_switch()
+
+					<cpu-hot-plug> // we're back!
+
+   migrate_enable()
+     __set_cpus_allowed_ptr_locked()
+       dest_cpu =3D cpumask_any_and_distribute(, &p->cpus_mask); // B
+       affine_move_task()
+         if (cpumask_test_cpu(task_cpu(), &p->cpus_mask)) // false!
+	 if (!(flags & SCA_MIGRATE_ENABLE)) // false; this is in fact migrate_enable
+	 WARN_ON_ONCE(!pending) // BOOM!
+
+Cure this by making migration_cpu_stop() call select_fallback_rq() in
+case of !is_cpu_allowed() and force the cpumask to something possible.
+This avoids getting into the situation where we run on a CPU outside of
+our allowed mask.
+
+Since the return value of select_fallback_rq() must, per construction,
+be is_cpu_allowed(), there is no point in checking that again, so remove
+the __migrate_task() helper and directly call move_queued_task().
+
+Reported-by: syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6a9919ac.94649fcc.25487e.0005.GAE@google.=
+com/
+Debugged-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Fixes: af449901b84c9 ("sched: Add migrate_disable()")
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+---
+ kernel/sched/core.c | 49 +++++++++++---------------------------------
+ 1 file changed, 13 insertions(+), 36 deletions(-)
+
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index e089ccc..514c4b5 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -2655,27 +2655,7 @@ struct set_affinity_pending {
+ 	struct migration_arg	arg;
+ };
+=20
+-/*
+- * Move (not current) task off this CPU, onto the destination CPU. We're doi=
+ng
+- * this because either it can't run here any more (set_cpus_allowed()
+- * away from this CPU, or CPU going down), or because we're
+- * attempting to rebalance this task on exec (sched_exec).
+- *
+- * So we race with normal scheduler movements, but that's OK, as long
+- * as the task is no longer on this CPU.
+- */
+-static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
+-				 struct task_struct *p, int dest_cpu)
+-	__must_hold(__rq_lockp(rq))
+-{
+-	/* Affinity changed (again). */
+-	if (!is_cpu_allowed(p, dest_cpu))
+-		return rq;
+-
+-	rq =3D move_queued_task(rq, rf, p, dest_cpu);
+-
+-	return rq;
+-}
++static int __select_fallback_rq(int cpu, struct task_struct *p);
+=20
+ /*
+  * migration_cpu_stop - this will be executed by a high-prio stopper thread
+@@ -2698,7 +2678,7 @@ static int migration_cpu_stop(void *data)
+ 	local_irq_save(rf.flags);
+ 	/*
+ 	 * We need to explicitly wake pending tasks before running
+-	 * __migrate_task() such that we will not miss enforcing cpus_ptr
++	 * move_queued_task() such that we will not miss enforcing cpus_ptr
+ 	 * during wakeups, see set_cpus_allowed_ptr()'s TASK_WAKING test.
+ 	 */
+ 	flush_smp_call_function_queue();
+@@ -2736,19 +2716,16 @@ static int migration_cpu_stop(void *data)
+ 		}
+=20
+ 		if (task_on_rq_queued(p)) {
++			int cpu =3D arg->dest_cpu;
++
++			if (!is_cpu_allowed(p, cpu))
++				cpu =3D __select_fallback_rq(rq->cpu, p);
++
+ 			update_rq_clock(rq);
+-			rq =3D __migrate_task(rq, &rf, p, arg->dest_cpu);
++			rq =3D move_queued_task(rq, &rf, p, cpu);
+ 		} else {
+ 			p->wake_cpu =3D arg->dest_cpu;
+ 		}
+-
+-		/*
+-		 * XXX __migrate_task() can fail, at which point we might end
+-		 * up running on a dodgy CPU, AFAICT this can only happen
+-		 * during CPU hotplug, at which point we'll get pushed out
+-		 * anyway, so it's probably not a big deal.
+-		 */
+-
+ 	} else if (pending) {
+ 		/*
+ 		 * This happens when we get migrated between migrate_enable()'s
+@@ -3364,9 +3341,9 @@ void force_compatible_cpus_allowed_ptr(struct task_stru=
+ct *p)
+ 	alloc_cpumask_var(&new_mask, GFP_KERNEL);
+=20
+ 	/*
+-	 * __migrate_task() can fail silently in the face of concurrent
+-	 * offlining of the chosen destination CPU, so take the hotplug
+-	 * lock to ensure that the migration succeeds.
++	 * migration_cpu_stop() can silently choose a different CPU in the face
++	 * of concurrent offlining of the chosen destination CPU, so take the
++	 * hotplug lock to ensure that the migration succeeds.
+ 	 */
+ 	cpus_read_lock();
+ 	if (!cpumask_available(new_mask))
+@@ -8480,7 +8457,7 @@ static int __balance_push_cpu_stop(void *arg)
+ 		rq_lock(rq, &rf);
+ 		update_rq_clock(rq);
+ 		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p))
+-			rq =3D __migrate_task(rq, &rf, p, cpu);
++			rq =3D move_queued_task(rq, &rf, p, cpu);
+ 		rq_unlock(rq, &rf);
+ 	}
+=20
+@@ -11392,7 +11369,7 @@ static int sched_non_preferred_cpu_push_stop(void *ar=
+g)
+=20
+ 		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p) &&
+ 		    !is_migration_disabled(p)) {
+-			struct rq *dest_rq =3D __migrate_task(rq, &rf, p, cpu);
++			struct rq *dest_rq =3D move_queued_task(rq, &rf, p, cpu);
+=20
+ 			if (rq !=3D dest_rq)
+ 				schedstat_inc(p->stats.nr_migrations_cpu_non_preferred);
