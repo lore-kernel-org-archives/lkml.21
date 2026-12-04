@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366263;
-	b=eLc81cTXRxFmGtwf/In/LJhvRTnOzgKJkroVuKifRsiSBC24Ky44CY8viCwXa3EHRWw4
-	 3IaPXCpPI67gsSB2PH0NUjiuEIiV3UqMB7NItLzSlCSKWlw0BkWs56w3tTb47TcZ24VAY
-	 FBQKG0D2sgf5tuJLv3MsgTO1kLyvSok+7o7m9kdiBZE6KjQdciNpatOhrefd1N1yz5pJQ
-	 gjKORxlja1Rwgdao5j+njR18CAOk884MTXdt3V3kmplxxrsP0QtOSHsMneaacRD9H6AQ7
-	 8l2Q3n4fT5Tb2qW40QJZP1O6IEj3WhR//ji+HF/w9kokVOVtgpPFCIb/BmZ6iCr+sVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366263;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MRxvF+jCHGy48vn9S5QmIcVH6cwClp1ANIvt9EiWHas=;
-	b=TIjrMM//Su3Llf/FucIWKcackuA5rvVlT0U7FoZteLQZ/x42eNvOM5N5Q/GUuTSwSRnV
-	 e6hGch5PQrpFYiXQ70xCtc1SXfSBKJ4WKCrYw3v9rmqOBRuBMbVhfgOu/3vM9h2z6U69V
-	 CHNPC5pFPprs4xHIO4yGUh5bYYJh3qou086OLsSAN+4OSRa1rCyber3qvin89isDFfc0k
-	 EaDWpU8t+01jWnXhl9/bnxmiA4YMYlB4Cl9NHUqMbmCfxOo4lSopUVMe3bx6uIRGKw2zn
-	 hMjbOkEz6Yo6625ilOFUF2iequRPOaWvdhBPfGokEhulqyHOmplMfvqSRlkZ2sXebAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADFLH3If;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A4F606A330;
-	Fri,  4 Dec 2026 06:37:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADFLH3If
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796366263;
-	b=fvpEQE7Yj0gXcRULqpbMOXHrnjxzCqtJ4khPF28EfLrqGE2Z9dKhVeL4XMIp73xeEyoA
-	 bAzwHGki8KoStCtpYBPMcL57TysRXp4Ep8LLX4SIsfpCRx7fxU15ScAYlLVwJelsxIa9g
-	 9IwhNCWYgkH79g4YhCjmWLrjO4Lg63E4fJjEc+lUYKBtb8Xty5d8Y6Ey3t+gaAJwTdfF6
-	 U8mpMc4KQ7V/MyoBmjDL7NQKygIauFF6ymigE2S4PECF8NsPFBmg/epKC5XMOOujogqsc
-	 6PgQuz9a18yM+MuH38dOl0n6S0TaecYezKnTCRCGN6LzNFOgwOcNUtvhF3OChQdj9dw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796366263;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MRxvF+jCHGy48vn9S5QmIcVH6cwClp1ANIvt9EiWHas=;
-	b=xdne6bAz+iAXWDQJ3iC6OJeG+mNFh39yMFrf4lz5Z0yUl0ZO2Jr6iIXfup0c4PP74KL/
-	 kj1XQBwYSDympJh13+R4G+PyERv2gE4GmJwdGh49mfHPCysBAURLzTUpI5Mf1FHKx3P6N
-	 prlQC1V8YyNoZLk3iw0pttdb3s2mCEmDDKicBUmu1EIiVMgEihegyDQI39WzQY8mOp57G
-	 DLundxd+fnoLG8rdvDo/oPQoce2PO2IvMs+hspOTfBnm2011rFUHZxqp3aNj3XaUckwl2
-	 YFEUGJXJX+fV3xEfh8ojCM+V9dkK8CMcZtpCjZpcFwYVZIOnf7iPcc6Ecv25aveEP9Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796366273;
+	b=0E+nHEfDiNUNbkgGUmU11qUKwzdJiNAXZMCyssr5beNZdQtmS/XZz2jVI0apNmZ/mXYN
+	 /B4SpmyZh/6sT6QQhFLHjqeYX+u9wKJhtsH/qdAAZII4xOzshWPHLY16WEmddPOvRVNYr
+	 jyjJvYbp0tizMNsgpeY0t1yzMvtiKxjYix3oBD4RjGpX0igGvu4FKDXlAJR2h+GfF0sXf
+	 m4ZfMGRHu5irnENg1/wriGvpSGqrl8vsM63gTf4Y4pfaIwIuvYdse5CsRIlbFUNa9NhPR
+	 dZOFqC7GxlmHjsZ80r5wzYZEvmqpjDPe7ckaXRaEOUplC9ARXTEtQ67A1StezmA39Ng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366273;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ie6Dy1Dqc4hZ32XVbQrFyfNyUmSIR2tvrGP1a+R/f6o=;
+	b=NX+jCUnpbYolOWqWdB9ddLGeHTauIpNY0hBJY7WwRVGSFPVj64EsWNZLE2zED+MOlQBq
+	 fwWcrY39L5P9VAeIVZ7PDz/9ITaBnJsn+GmgpBAdi7Ybxs5qlzl1HpCdb/gPVpNt+D9uE
+	 3KZbTTVl66AaXzl329brjuxe4KgDmGRX9DaN43Daj0BDRjGiatyBEXcqmOfRLXibWfHES
+	 7d+Y2A7ZrrvYpl2yunsVh2ii1zfCTodW5oZG6Dmue1S6lW7FD3in5slAtV6WEdT5B82df
+	 GTALmggwASxSDPkr4j2H6sFDrBtMKkBm0PsH/Ds3mLYGKzIFE5PP7NtrlLTWHbjoAhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=FUXebgAs;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bzVYWJwD;
+	arc=none smtp.remote-ip=125.209.209.39
+Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E5C81F00897;
-	Fri,  4 Dec 2026 06:37:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366263;
-	bh=MRxvF+jCHGy48vn9S5QmIcVH6cwClp1ANIvt9EiWHas=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ADFLH3IfakNfI4NmvoLl1VSonTVjaj7i+9zdAgjmPprAHqDPLYwHVvq5qOXE3M1k5
-	 4KU9wPI3jVfqoSd2L3XICYheyC9qrJ5VAO/d6YgxpqN85TSi6OC1E3als6U38a6oQY
-	 kVAHYSv/HaCE5M7WoQ/skEYMkzKETTHHqBbX6f9sp0131O7dF5XwTX57H3LqoNeaen
-	 Wtgu1Bd9oMFqVRKxCoGYB9+8eDo/+KP0cfWI5iupkHAMGUckfcXlHsUQFRnJu/fV2i
-	 +q/TbcSpTnDiRhvjeZVq0GOcy00sQddqyB7OLh00LxfP4dDCckFquOHaeuDo0QHsHZ
-	 u3WNytsyllG3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE55A4D97B;
-	Fri,  4 Dec 2026 06:37:41 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:37:41 +0000
-Subject: [PATCH v3 1/4] media: verisilicon: Check the CAPTURE buffer size
- when a decode job starts
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D26606A689
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D26606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=FUXebgAs;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=bzVYWJwD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796366270;
+	bh=6J2FwqNYCN0E4CMvrFfO8lELVC6wUyzlbnpLHgzBaIE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=FUXebgAsOD8lAlSngMh4hg26mD6stZa/zLAAbJSYDNNoW0c07KHJUSsrfU6x08KIP
+	 zAigmLsty9zpSAPhNKZEyWFxWP2JPucYlYwd0V/sT8yZD/O9uvxXKpbLdktpwtDY9f
+	 ROFuG5gGtBw2Vl4fCGXzoB8a5vxPQhUQBb8gLcfETVPJGiwkl2hBMx4udGWlJq1lfe
+	 NlmcifK57shEMn9LrEqVESuECiSTwpOG3RjYrALlrLDHtgnC5zBk8jT1vqDVwGGdHA
+	 63mPDfcd3o8RBqAo7C6caxCdAmzpODnt9ayxkiRM+QY/5RDAXJCEADY/K/PtXvH+Lh
+	 oROIsFhmGznHQ==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 6ALi1730Q+qqNE+2MCcdGA
+  for <linux-kernel@vger.kernel.org>;
+  Fri, 04 Dec 2026 06:37:50 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796366270; bh=6J2FwqNYCN0E4CMvrFfO8lELVC6wUyzlbnpLHgzBaIE=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=bzVYWJwDq2qgy4gLyMCAI9FWf7yPOanvjzAbF9kYVGPTYO4EX5umdQK0GxVTD2AyG
+	 8layUPEsb5+4qt73hhAVRXn+fv+Deoo1fukG+683Rjl9oAL2BEtvY8uF+Ds+UU1hf6
+	 sViZZjxIKg+t6AikBl53uL8slY+Wa9ckuUTYZPI3yFFa+Da6iroaCMgXFg2Thea2I3
+	 p+Ieu0ZdkcluLvwAHD3loj2Ymm9EU0FoOcoH8LVGF0gfDTpZlxLI3xNSOAsAjFn0pz
+	 94eaxlgrutywv4sqgCwx2y2DviTJVyrqrCbi+CGuYVfOjOeefPLbPx0CHdPRoUmn7o
+	 OSwZer98Jls9g==
+X-Session-ID: piwigNZTQ-K+esYQLL0iKA
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: e9nqKqMlFqJZ+HmlFo2q+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id piwigNZTQ-K+esYQLL0iKA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 06:37:49 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] cgroup/cpuset: reject partition CPUs unavailable from parent
+Date: Fri,  4 Dec 2026 15:37:49 +0900
+Message-ID: <179636379461.1106205.6195514289695211397@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,303 +89,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-hantro-dec-size-check-v3-1-06a758c784e7@gmail.com>
-References: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
-In-Reply-To: <20261204-hantro-dec-size-check-v3-0-06a758c784e7@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Andrzej Pietrasiewicz <andrzej.p@collabora.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>, 
- Tharit Tangkijwanichakul <tharitt97@gmail.com>, linux-media@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366261; l=10441;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=9IwzP5InMHyh2WDNhvG+l0yokaUWov7h3uJnDdqnRPw=;
- b=XztWK1eFFysFwnu21ML+wjrFqbFU7J0Dcf30tz3NHDoUSBmgET0d8NY1ilU115ioWq9BVDod0
- i/LlDQDW1/9CTNdRL/0k5bfx+8al/YekaF3f2CYopCilN04pV3iYjgf
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+An invalid local partition can have a remote descendant whose CPUs come
+from the top cpuset. When the local partition becomes valid again, its
+effective exclusive mask can include a CPU that the remote partition
+already removed from the parent's effective_cpus. The two partitions then
+own the same CPU.
 
-Since commit bbd267daf4fc ("media: verisilicon: vp9: Allow to change
-resolution while streaming") the CAPTURE format of a decoder can grow
-while CAPTURE buffers are queued: by S_FMT on either queue, or when the
-HEVC, VP9 or AV1 controls of a request change the bit depth (AV1: also
-film grain). hantro_buf_prepare() checked those buffers against the old
-format, so the decoder or the post-processor is started on a buffer that
-is too small.
+During partition validation, require each active CPU newly taken by the
+partition to be available in the parent's effective_cpus. Keep allowing a
+valid partition's existing effective exclusive CPUs, since those have
+already been removed from the parent.
 
-Check the CAPTURE buffer against the format again in
-hantro_start_prepare_run(), after the request controls are applied, and
-fail the job if it does not fit. The VP8 decoders read the picture
-size before that call; read it after.
-
-Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution while streaming")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Fixes: 181c8e091aae ("cgroup/cpuset: Introduce remote partition")
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- drivers/media/platform/verisilicon/hantro_drv.c    | 28 +++++++++++++++++++++-
- .../platform/verisilicon/hantro_g1_mpeg2_dec.c     |  7 +++++-
- .../media/platform/verisilicon/hantro_g1_vp8_dec.c | 13 +++++++---
- .../media/platform/verisilicon/hantro_g2_vp9_dec.c |  5 +++-
- drivers/media/platform/verisilicon/hantro_h264.c   |  5 +++-
- drivers/media/platform/verisilicon/hantro_hevc.c   |  4 +++-
- drivers/media/platform/verisilicon/hantro_hw.h     |  2 +-
- .../verisilicon/rockchip_vpu2_hw_mpeg2_dec.c       |  7 +++++-
- .../verisilicon/rockchip_vpu2_hw_vp8_dec.c         | 13 +++++++---
- .../verisilicon/rockchip_vpu981_hw_av1_dec.c       |  4 +++-
- 10 files changed, 74 insertions(+), 14 deletions(-)
+Changes in v2:
+- Move the overlap rejection from update_parent_effective_cpumask() into
+  validate_partition(), as suggested by Ridong Chen.
+- Require newly acquired active CPUs to be present in the parent's
+  effective_cpus while allowing a valid partition's existing ownership.
 
-diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/media/platform/verisilicon/hantro_drv.c
-index 5c962847fdf5..6e2a90dfc639 100644
---- a/drivers/media/platform/verisilicon/hantro_drv.c
-+++ b/drivers/media/platform/verisilicon/hantro_drv.c
-@@ -44,6 +44,22 @@ void *hantro_get_ctrl(struct hantro_ctx *ctx, u32 id)
- 	return ctrl ? ctrl->p_cur.p : NULL;
- }
- 
-+/*
-+ * The CAPTURE buffers of a decoder are checked against the CAPTURE format when
-+ * they are queued, but the format can change while they are queued.
-+ */
-+static bool hantro_dec_buf_fits(struct hantro_ctx *ctx, struct vb2_buffer *buf)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ctx->dst_fmt.num_planes; i++) {
-+		if (vb2_plane_size(buf, i) < ctx->dst_fmt.plane_fmt[i].sizeimage)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- dma_addr_t hantro_get_ref(struct hantro_ctx *ctx, u64 ts)
- {
- 	struct vb2_queue *q = v4l2_m2m_get_dst_vq(ctx->fh.m2m_ctx);
-@@ -128,7 +144,11 @@ void hantro_watchdog(struct work_struct *work)
- 	}
- }
- 
--void hantro_start_prepare_run(struct hantro_ctx *ctx)
-+/*
-+ * Fails when the CAPTURE buffer is too small for the format that the controls
-+ * of the request set; the caller then calls hantro_abort_prepare_run().
-+ */
-+int hantro_start_prepare_run(struct hantro_ctx *ctx)
- {
- 	struct vb2_v4l2_buffer *src_buf;
- 
-@@ -136,12 +156,18 @@ void hantro_start_prepare_run(struct hantro_ctx *ctx)
- 	v4l2_ctrl_request_setup(src_buf->vb2_buf.req_obj.req,
- 				&ctx->ctrl_handler);
- 
-+	if (!ctx->is_encoder &&
-+	    !hantro_dec_buf_fits(ctx, &hantro_get_dst_buf(ctx)->vb2_buf))
-+		return -EINVAL;
-+
- 	if (!ctx->is_encoder && !ctx->dev->variant->late_postproc) {
- 		if (hantro_needs_postproc(ctx, ctx->vpu_dst_fmt))
- 			hantro_postproc_enable(ctx);
- 		else
- 			hantro_postproc_disable(ctx);
- 	}
-+
-+	return 0;
- }
- 
- /**
-diff --git a/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c b/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c
-index 5f1ce21fa6e3..0f4724c6dee7 100644
---- a/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c
-+++ b/drivers/media/platform/verisilicon/hantro_g1_mpeg2_dec.c
-@@ -152,12 +152,17 @@ int hantro_g1_mpeg2_dec_run(struct hantro_ctx *ctx)
- 	const struct v4l2_ctrl_mpeg2_sequence *seq;
- 	const struct v4l2_ctrl_mpeg2_picture *pic;
- 	u32 reg;
-+	int ret;
- 
- 	src_buf = hantro_get_src_buf(ctx);
- 	dst_buf = hantro_get_dst_buf(ctx);
- 
- 	/* Apply request controls if any */
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret) {
-+		hantro_abort_prepare_run(ctx);
-+		return ret;
-+	}
- 
- 	seq = hantro_get_ctrl(ctx,
- 			      V4L2_CID_STATELESS_MPEG2_SEQUENCE);
-diff --git a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
-index e866ff86019a..6db06aca4511 100644
---- a/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
-+++ b/drivers/media/platform/verisilicon/hantro_g1_vp8_dec.c
-@@ -434,12 +434,19 @@ int hantro_g1_vp8_dec_run(struct hantro_ctx *ctx)
- 	const struct v4l2_ctrl_vp8_frame *hdr;
- 	struct hantro_dev *vpu = ctx->dev;
- 	struct vb2_v4l2_buffer *vb2_dst;
--	size_t height = ctx->dst_fmt.height;
--	size_t width = ctx->dst_fmt.width;
-+	size_t height, width;
- 	u32 mb_width, mb_height;
- 	u32 reg;
-+	int ret;
- 
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret) {
-+		hantro_abort_prepare_run(ctx);
-+		return ret;
-+	}
-+
-+	height = ctx->dst_fmt.height;
-+	width = ctx->dst_fmt.width;
- 
- 	hdr = hantro_get_ctrl(ctx, V4L2_CID_STATELESS_VP8_FRAME);
- 	if (WARN_ON(!hdr)) {
-diff --git a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-index 78100d1c7e85..f161fd0c626d 100644
---- a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-+++ b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-@@ -30,9 +30,12 @@ static int start_prepare_run(struct hantro_ctx *ctx, const struct v4l2_ctrl_vp9_
- 	struct hantro_vp9_dec_hw_ctx *vp9_ctx = &ctx->vp9_dec;
- 	struct v4l2_ctrl *ctrl;
- 	unsigned int fctx_idx;
-+	int ret;
- 
- 	/* v4l2-specific stuff */
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret)
-+		return ret;
- 
- 	ctrl = v4l2_ctrl_find(&ctx->ctrl_handler, V4L2_CID_STATELESS_VP9_FRAME);
- 	if (WARN_ON(!ctrl))
-diff --git a/drivers/media/platform/verisilicon/hantro_h264.c b/drivers/media/platform/verisilicon/hantro_h264.c
-index 3da3083182fb..2c37d32addc6 100644
---- a/drivers/media/platform/verisilicon/hantro_h264.c
-+++ b/drivers/media/platform/verisilicon/hantro_h264.c
-@@ -440,8 +440,11 @@ int hantro_h264_dec_prepare_run(struct hantro_ctx *ctx)
- 	struct hantro_h264_dec_hw_ctx *h264_ctx = &ctx->h264_dec;
- 	struct hantro_h264_dec_ctrls *ctrls = &h264_ctx->ctrls;
- 	struct v4l2_h264_reflist_builder reflist_builder;
-+	int ret;
- 
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret)
-+		return ret;
- 
- 	ctrls->scaling =
- 		hantro_get_ctrl(ctx, V4L2_CID_STATELESS_H264_SCALING_MATRIX);
-diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
-index 951ecc27ca0f..ef39d42cef1e 100644
---- a/drivers/media/platform/verisilicon/hantro_hevc.c
-+++ b/drivers/media/platform/verisilicon/hantro_hevc.c
-@@ -147,7 +147,9 @@ int hantro_hevc_dec_prepare_run(struct hantro_ctx *ctx)
- 	struct hantro_hevc_dec_ctrls *ctrls = &hevc_ctx->ctrls;
- 	int ret;
- 
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret)
-+		return ret;
- 
- 	ctrls->decode_params =
- 		hantro_get_ctrl(ctx, V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
-diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
-index 2d12e605cb55..38a9d38af134 100644
---- a/drivers/media/platform/verisilicon/hantro_hw.h
-+++ b/drivers/media/platform/verisilicon/hantro_hw.h
-@@ -433,7 +433,7 @@ extern const u32 hantro_vp8_dec_mc_filter[8][6];
- void hantro_watchdog(struct work_struct *work);
- void hantro_irq_done(struct hantro_dev *vpu,
- 		     enum vb2_buffer_state result);
--void hantro_start_prepare_run(struct hantro_ctx *ctx);
-+int hantro_start_prepare_run(struct hantro_ctx *ctx);
- void hantro_end_prepare_run(struct hantro_ctx *ctx);
- void hantro_abort_prepare_run(struct hantro_ctx *ctx);
- 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c
-index 57907dd5ea9c..1799f84b6519 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_mpeg2_dec.c
-@@ -155,11 +155,16 @@ int rockchip_vpu2_mpeg2_dec_run(struct hantro_ctx *ctx)
- 	const struct v4l2_ctrl_mpeg2_sequence *seq;
- 	const struct v4l2_ctrl_mpeg2_picture *pic;
- 	u32 reg;
-+	int ret;
- 
- 	src_buf = hantro_get_src_buf(ctx);
- 	dst_buf = hantro_get_dst_buf(ctx);
- 
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret) {
-+		hantro_abort_prepare_run(ctx);
-+		return ret;
-+	}
- 
- 	seq = hantro_get_ctrl(ctx,
- 			      V4L2_CID_STATELESS_MPEG2_SEQUENCE);
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c
-index 15f4872dd2bd..60bff3ff8cd1 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu2_hw_vp8_dec.c
-@@ -511,12 +511,19 @@ int rockchip_vpu2_vp8_dec_run(struct hantro_ctx *ctx)
- 	const struct v4l2_ctrl_vp8_frame *hdr;
- 	struct hantro_dev *vpu = ctx->dev;
- 	struct vb2_v4l2_buffer *vb2_dst;
--	size_t height = ctx->dst_fmt.height;
--	size_t width = ctx->dst_fmt.width;
-+	size_t height, width;
- 	u32 mb_width, mb_height;
- 	u32 reg;
-+	int ret;
- 
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret) {
-+		hantro_abort_prepare_run(ctx);
-+		return ret;
-+	}
-+
-+	height = ctx->dst_fmt.height;
-+	width = ctx->dst_fmt.width;
- 
- 	hdr = hantro_get_ctrl(ctx, V4L2_CID_STATELESS_VP8_FRAME);
- 	if (WARN_ON(!hdr)) {
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb5..8c5c2418de17 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -1379,7 +1379,9 @@ int rockchip_vpu981_av1_dec_run(struct hantro_ctx *ctx)
- 	struct vb2_v4l2_buffer *vb2_src;
- 	int ret;
- 
--	hantro_start_prepare_run(ctx);
-+	ret = hantro_start_prepare_run(ctx);
-+	if (ret)
-+		goto prepare_error;
- 
- 	ret = hantro_av1_prepare_run(ctx);
- 	if (ret)
+v1: https://lore.kernel.org/all/179611520879.292090.13931935686523381061@skku.edu/
 
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The complete tools/testing/selftests/cgroup/test_cpuset_prs.sh test passes
+before and after this change.
+
+A reproducer is available on request.
+
+ kernel/cgroup/cpuset.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 3e0ed61f3a88..89505551e94e 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1449,7 +1449,7 @@ static enum prs_errcode validate_partition(struct cpuset *cs,
+ 					   struct cpumask *new_excpus,
+ 					   struct cpumask *del)
+ {
+-	int parent_prs;
++	int cpu, parent_prs;
+ 
+ 	if (new_prs == PRS_MEMBER)
+ 		return PERR_NONE;
+@@ -1459,6 +1459,14 @@ static enum prs_errcode validate_partition(struct cpuset *cs,
+ 
+ 	if (!parent)
+ 		parent = &top_cpuset;
++	for_each_cpu_and(cpu, new_excpus, cpu_active_mask) {
++		if (cpumask_test_cpu(cpu, parent->effective_cpus))
++			continue;
++		if (is_partition_valid(cs) &&
++		    cpumask_test_cpu(cpu, cs->effective_xcpus))
++			continue;
++		return PERR_NOCPUS;
++	}
+ 	parent_prs = parent->partition_root_state;
+ 	if (parent_prs > 0) {
+ 		enum prs_errcode err = prstate_housekeeping_conflict(new_prs, parent_prs,
 -- 
-2.55.0
-
+2.43.0
 
