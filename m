@@ -1,71 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419967;
-	b=2V+HPYLp4A8zAGFPPAXncgxJgnj5L27lF3cmTZHs/CHs51+lmT0j8zs6CGsF/sjw1fDc
-	 N4QgFFBpi/Z2AfSNhW0X+/0l8GtdL1OfbmsxQolk17E9jQ1Vyg2pdsOGzFI5jQoy3QwK6
-	 LYQjRDwr+DkbiRKUN/h7gEyTWciq+GJwllrWLkGnA+MWORZMR2bkHR6nK1/tB4732CiYj
-	 MsE9BeD38xAiD6zOZ25fAb7gcNeBWwaF9HPuj5/iRf8bO2b8SCn3V164zR421y3KjwXhs
-	 HpAmHJl74IXtX8XL0XnHoITP079r2DugiM204vZUXhL5NIBE0/Apvzp6NiDCbVwNpDQ==
+	t=1796419996;
+	b=HuPeGu164jRSrhsX4EFrxvpT4EKS3UClxbUw1yUon+xy3Ka6aKSxmQ/5jE++EUgPnC0G
+	 Rb4sOX1TKVsO7y7yxb2msMB0xppln30K4mXzVKGTQCwMMFeyEePuI2RXGl/lxZjzLrpwq
+	 EIqclVH5pJ0yuSClVnTAcCsNmw8/2Q2ZNiPEwyis3sgSHGtUL+J+xJEfaR/qOvxtKWZ6a
+	 +kzms4BXAeX3qMDed28r4Ivfs1JxHz5WV+vbww8EhHMoDYpNzUBSM9qrvnhKTVOWhXB5U
+	 R59ofEdL51pzPc/jinH7f+rW5aX4Kj4ipdg1egU/vi9VkHzv1cDFc1LKpjsfBJH7B9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419996;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=z6BmbOpDQcwLYY2/49ddf+ctl9pCYU7VTrpL+F6zGzk=;
-	b=ZGZNsd3Zq2rXf5a2T1Am+YTBsSchHM+rxs6djZ2MRt4g/lqTJ6GP/ikx+gHwZF0XgFmi
-	 s8AmrT7UV/qwsMySf6EOOqewpKv9Vzn6xleg98MCTNSHEZEVA7goweDtpIqOn5psxX/x3
-	 qbCGQTabY7YvYcJNIOor3YyxqC6MIWtqEx4kuadJ+B6ijdGwbECcuuvXrZw6r8XAiEOyd
-	 9SUfRQwa3NQ9aHlZim4CpZmY4oIWOdLlg/0ZuM42qkMsB0hu1hI70gPeG/Uwi1z00zBhv
-	 CAHVU1mkMQc3IJdTngeouTlVI+QQUvep83899Mz8NTuMKtO/inBZwrGLeliWEASsbww==
+	bh=xxq4b3OZEkzXQuLnq7zkKVTf6YxmcCoh0BTJ2//UCpc=;
+	b=lZlsDij+f6xhqWQdjQi4H82/BP3Ll4Qy3heK3HAw8rgjnBs8rROLTh3BNC2pT59g87AC
+	 dRW0ObD+cRTj4Spm/gi6AZqjMjk/fM7LVvb8RwkO3dH0uBf0QJfdostd9mvUemniPsvUo
+	 SUfoeFgy5EeEPWmackuafot1s+Ka6LV2zWi1kWcuK4krupuLtxZ9NA2vktaZ/cqd/3COK
+	 iRtbBOqLiG8xzF/adHUrNYQCe1or0Ckwq6pfJhL0Nmd+RShBq5Li8a0VLUs8pk1PsfLWL
+	 5zjy3Y/Ezd5xd/FdiR261hncIhLkzIuPvyAwsvTP7z6yiFxIbqMQRhgbnwdn4M+m4Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=08cE7kb0;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0Me7EAwz;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC84D606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC84D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6778E606A322;
+	Fri,  4 Dec 2026 21:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6778E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=08cE7kb0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0Me7EAwz
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E2748C026DC
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:32:56 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B236B4E418A0;
+	Fri,  4 Dec 2026 21:33:14 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BB941603C4;
-	Fri,  4 Dec 2026 21:32:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8E55B11EA0CC9;
-	Fri, 04 Dec 2026 22:32:42 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 87579603C4;
+	Fri,  4 Dec 2026 21:33:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9FDA811EA0CC9;
+	Fri, 04 Dec 2026 22:33:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796419964; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796419990; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=z6BmbOpDQcwLYY2/49ddf+ctl9pCYU7VTrpL+F6zGzk=;
-	b=08cE7kb0PasC4KY5BJ6B+sq+xx6NqjgYSX7O4x4/Iw7Gyfb/Ku/5gfIXoaIVHblX03sY/Y
-	JuLdXRr8D/4HsOzokB2KmX+1atI6eJeppI8BBA69EpQWZbGt4mRVz0GDP5smr9evNTYh3N
-	3U8xgL0tBLKj3pCzxTxuOo49v+/VhbYyXQ+qhY4ApcmuM7MCCP5JlJBUj0+Y+ImSvkk70y
-	hxwUV8HgslVTjmmr/UEDsm7ChXrULS4D3EmCWqW2DrS5UpjHkO7P0r5nEen9s4aHt2oKka
-	+jsPLzowa5QZDgnLKZJZWicf7tW5oBRX2IiGdmedLd7m9epCq4kAWYIFLmvErg==
+	bh=xxq4b3OZEkzXQuLnq7zkKVTf6YxmcCoh0BTJ2//UCpc=;
+	b=0Me7EAwzw4SSYyySgznl1xLTwIW5Dl/RYNHkaxMka4W7u5xP9BkiCSBZ6W5Xq0wivHAYsi
+	vedlMfnPbQU4iKLJC2NKFcG8O6g2VM4xdKss1+SBTKrFPKzEd1pFCMtH9sgnCUPFAh9KJQ
+	hdXr31Dy6euuRbQg1cvsRHSWVxWwZQ5tf1NplwXCqxU/oTVJoi52S9O+RfBmE0Djg2n1Z2
+	ij0Eb1KVEDUFwr6lDtYCKDZPZhi0N4eO9yxHw8f86LtRLdKmmRxU+l3lmrnbjwcDoVpD2N
+	tq+va5pwQnBY9oH7hm/N94qfTQJ3VxlS1W8k4IsjNb/RuAuGkY+NV5Q0hmfKlQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-  linux-mtd@lists.infradead.org,  bcm-kernel-feedback-list@broadcom.com,
-  David Regan <david.regan@broadcom.com>,  Richard Weinberger
- <richard@nod.at>,  Vignesh Raghavendra <vigneshr@ti.com>,  open list
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] mtd: nand: spi: fmsh: add FM25S01 support
-In-Reply-To: <CABOQOSVB6gDDLMfp8nyYpZjyib+ZtnBwKYZewX1OhD0H=OY4qQ@mail.gmail.com>
-	(Jie Feng's message of "Wed, 2 Dec 2026 17:39:16 +0800")
-References: <20261201175120.3131416-1-florian.fainelli@broadcom.com>
-	<CABOQOSVB6gDDLMfp8nyYpZjyib+ZtnBwKYZewX1OhD0H=OY4qQ@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 04 Dec 2026 22:32:41 +0100
-Message-ID: <87a4mk68au.fsf@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ David Woodhouse <dwmw2@infradead.org>, 
+ James Hilliard <james.hilliard1@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261108-submit-nandsim-page-count-v1-v1-1-63e961cc1dcf@gmail.com>
+References: <20261108-submit-nandsim-page-count-v1-v1-1-63e961cc1dcf@gmail.com>
+Subject: Re: [PATCH] mtd: rawnand: nandsim: reject unrepresentable page
+ counts
+Message-Id: <179641998838.1379194.108439945639181004.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:33:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,17 +73,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
+On Sun, 08 Nov 2026 15:39:52 -0700, James Hilliard wrote:
+> The simulator stores its total page count in an unsigned int and uses
+> signed int indices to initialize and free the page array. A device size
+> accepted by overridesize can exceed both limits even when the eraseblock
+> count is representable. In particular, a power-of-two page count above
+> UINT_MAX truncates to zero and reaches a zero-sized allocation.
+> 
+> Reject page counts above INT_MAX before allocating wear counters or page
+> storage. This preserves the full page count and keeps the page-array
+> indices representable, while reporting invalid geometry as -EINVAL.
+> 
+> [...]
 
-> Interesting, I have the same patch, byte for byte at:
-> https://lore.kernel.org/linux-mtd/20261123165702.641230-1-hjf3108@gmail.c=
-om/
+Applied to nand/next, thanks!
 
-Since I was happy with the patch from Jie Feng that was earlier in my
-list (in order), I took his, but thanks a lot for the contribution!
+[1/1] mtd: rawnand: nandsim: reject unrepresentable page counts
+      commit: b1d7586014476ee02fbb2677d75c378eb60b045a
 
-Cheers,
-Miqu=C3=A8l
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
+
+Kind regards,
+Miquèl
+
