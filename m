@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356994;
-	b=iB+09hAnWU4vSK7spKLjbUWCTk5Y0q7aL6hJ5QyB66gghJinbS/nE6AFuqk7dGPyCkBO
-	 Cm6aEIUt10d/NejKiz0d+2IPiVrOHTp8SA1ACXcKRYyxRq0094/v3/XR1lxGdtLkLFble
-	 idcUgy2p6s/UyKE0hbIZIFahfSp/0ip8bN6J62Bi24qQAKFqIpwzKEEPzSSIolTfDN7EH
-	 +qkmyFWuxKrEqYNwcg8ysyrrbQRWMhr2jmoTVSryuqr/wda4HdMzACPdG09Ek6KxnRBgh
-	 OAc5fkX9dwr1pGWfGydq3oZbO5vQoGRNgEsfxsQrV8ccyybHyecPOMI9ZB3t5fOC6gQ==
+	t=1796357033;
+	b=bXCM4/+Cls9q331a1XJf20ndTJm8VTeHbF2H1YoCE2iUiHadhGWbRM/PEAFVoyGb9Em+
+	 Zqp1D/agq9YUbN+Z9AHiKot3lsK9Rv8KdjLGYKvz4wqmNqlO1qgIvhwfBZ003SECweYXq
+	 QwlI5EKxznv7Ys34BFqv7ycm42+oqNPLP0Ia5DAcUOrJE6gjNMquAFLjM1mpdTAk88M2a
+	 V3wMAMBAvHioSNkjnpxE7psFnAazBELZYWVDgF34HpPm7HvfxkWjj/e+JhvsXe6mJtyTD
+	 R99ZlXPcAjCEz4tog0fWO30phoOpmrHOT3ZbVguLW42+Z2HP2bho52Vo5lrUcrLQaoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356994;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=DTAH3Lckwgp3giAF12zYKAhaX6nOfFOLPijqlv7FSUc=;
-	b=RisXGuCbhiRQjhjryrggkky7/lAk+6jcTSASZs314v7xXXfVjwD4h3WTcg/QUb79++T3
-	 AcWzCKLT0AGlr2xB2VMwNSIdlyT7PLm9l0DVd+CLz/9FY+3eDc1Pzay+BpYShet6Z4s7j
-	 Sov0NuM1mLWYZWaVBmyW3qLyTHFydUglONJV0TE48x7/AwZq4MA7rxDPk6H8+tR5FJwlR
-	 TvSQmj6GtjS7NNFCPy6tsEFCQZeI7AQvxHHtuAT3nOQxMfYuU/aMLyN7TAs2xBhmp99R6
-	 YJcUFeyj5/6+YmdGuYYHjT79ujfn2xlIixH7J0CnsYAzv1uetzXaljo+w+sLEcxzx+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357033;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=0BUuBzPGjvGOWwILGwtjmfaljIMqUzN8m2KvjiKP5RQ=;
+	b=s9M3gLHYRnNJsUYStPoLRCJ8mbJws2nvLCvfbJ6NDi55rTflvrY6hFXUegjUeT7/0scV
+	 +SWZ7c811vFVa5LW/NYeV70wccb7OGPRsx9v4gTElyyPlC9wRwbZWAEQaebkPaw3bIzDe
+	 I4vT+lhJ3OyrkP8W2rmWzsdm9aoGP2yUfESOJfq+zEPJqHSWcoEui7lZOEVzfDiXkLitU
+	 ymwb0yT1lq78BV5q7LJ7i/CeajOfOA0KoDsa89w5i7zV0DI7uJoEj184nSD4AbsprgcLW
+	 HC2nMANMPWWKg02y9njeLGxqwqLhfr4V7u0RhQhfB/x+KK2dTfKwu8CTSxxhA36AQCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZ9kdKcH;
-	arc=none smtp.remote-ip=209.85.219.71
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E931606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E931606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kxUcPEVO;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B468606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:03:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B468606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZ9kdKcH
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921db6a9009so6078376d6.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:03:14 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kxUcPEVO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796356993; x=1796961793; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DTAH3Lckwgp3giAF12zYKAhaX6nOfFOLPijqlv7FSUc=;
-        b=iZ9kdKcH5NgtNDikFgktWn2r5qdAQXiKMScfCsVbovkmH8xjCUeor2v+y54JKuW9lX
-         WlogVQd2rhB8WpjlYUKoRwTLL+mT9tE0UvYGBnPXgPAa1Nqvq/Z4qBRgbX0Cy1Nmz7fr
-         ku3mmL6tGbHSBR9uN96kx45WWcCNQm9wF3BHp0+PFDRBVuJRFpJGrouYURoqPTxtf/Mm
-         XNjAMWmAWGrhuJQ64QRy4gPzAQd1WnsBnQjXrt6AOoXfo4PhLtBfZm3GqkzHgHIEfb8s
-         GWghJorOZ/n+8VdNoTCAxxST0McAuAaqrG0zvsw56RkHav/MXA9ztl6kaDkkcle9YJlU
-         Q+LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356993; x=1796961793;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DTAH3Lckwgp3giAF12zYKAhaX6nOfFOLPijqlv7FSUc=;
-        b=o6oBChoTKUAozVWWbr2BKmc9kKmXoDP7hLk0zST4pVVp/W3QkVeIST8yO3QOKqm8YM
-         zJj2YgIGdKOm2xCayHu374x0QTstpMO7y3zKH+20WBQ6wHeOm4n5Ygdtkh22zdrz+TQY
-         w4k1tzIQGK+flfo4V7cgkacNCwv7PgZGg93jKWISc8ErHZkwFBE2kjAwEFNYL8B2L1d0
-         UdzZ7PM3Dho24WGHt1PieY/eXF8xHcYo8HKBgrdPhN+kmOHhlppITju7P6Y6aB/5sh2M
-         9qwKEIzzeQbmiVzo6acBOWmPBpH8XHfMM16wQLghEpa+4SXSEpy0tT9LPFOJHeo1QJRw
-         7Wag==
-X-Forwarded-Encrypted: i=1; AL+hErFLcW84fzqsLF5PF4emd/rRRigimbqocCpba2aiu3qQaQ3IzupIJi5x39Q5g31XvclosEvstkkK5sEYgxI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AXQIANELgFt6aBb9U480wxTYgaVqv9xkiITvUsd4G6LSJ8NbG
-	KC4GSsg8O4wbcC3Gm/rJNRHoLhE3c0Tb35xkV/KGsSgdQbbPo1DOYbH9kvLSWSls9HMaYxPqjG2
-	Ixlw7yFg5eA==
-X-Received: from qvqd2.prod.google.com ([2002:ad4:50a2:0:b0:921:6405:b9a0])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5989:b0:921:d2af:b99e
- with SMTP id 6a1803df08f44-921e2471180mr11915436d6.34.1796356992893; Thu, 03
- Dec 2026 20:03:12 -0800 (PST)
-Date: Thu, 03 Dec 2026 23:03:12 -0500
-In-Reply-To: <20261127-tcp-l3mdev-exempt-ports-v3-1-f875b1184f26@nexthop.ai>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=0BUuBzPGjv
+	GOWwILGwtjmfaljIMqUzN8m2KvjiKP5RQ=; b=kxUcPEVOyO9EFOaBBDxoUU/jrk
+	Jr2Xe4m6zPB4rwe100tt6IlRsC6InYb69R1gSsnTXUiaidJRT+71NdHayZiBgwt6
+	1uNJ+IPnLcYgihcV4m7bQnJW3tgCIm45PL6HHcGFtzwGsf4hRYzcWplVrBviQANB
+	PlAwHqvsf07Sngd38=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.180.187])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3ZSqVOxJrfhwnAQ--.1565S2;
+	Fri, 04 Dec 2026 12:03:33 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] drm/panel: skip enable after a failed prepare
+Date: Fri,  4 Dec 2026 12:03:32 +0800
+Message-ID: <20261204040332.175830-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,87 +62,182 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261127-tcp-l3mdev-exempt-ports-v3-0-f875b1184f26@nexthop.ai> <20261127-tcp-l3mdev-exempt-ports-v3-1-f875b1184f26@nexthop.ai>
-Message-ID: <willemb.ddd823353b4f@google.com>
-Subject: Re: [PATCH net-next v3 1/2] tcp: add net.ipv4.tcp_l3mdev_exempt_ports sysctl
-From: willemb@google.com
-To: Kalash Nainwal via B4 Relay <devnull+kalash.nexthop.ai@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Shuah Khan <shuah@kernel.org>, Joel Granados <joel.granados@kernel.org>, netdev@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Kalash Nainwal <kalash@nexthop.ai>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgD3ZSqVOxJrfhwnAQ--.1565S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3AF17ZF47GFyxXF4fJrW3trb_yoW7GrWxpF
+	ZxJryayrWrXr1Skw12yF4DA3W5tws7KF1xtF95G3W5Zw13AFnFk3ykG397ZFWfJr18AF45
+	tr13XFn3Ww4DurJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
+	c2xSY4AK67AK6r45MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
+	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
+	tVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
+	CY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
+	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa
+	7IU5pMNUUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AA0sM
 
-Kalash Nainwal via B4 Relay wrote:
-> From: Kalash Nainwal <kalash@nexthop.ai>
+drm_panel_prepare() cannot report a failure to its caller, so a panel
+whose prepare callback failed is left unprepared while the bridge enable
+chain still calls drm_panel_enable(). enable() cannot rely on the
+prepared flag for this, as some drivers call it without preparing first
+(sti_dvo_pre_enable()), so record the failure separately.
 
-> With tcp_l3mdev_accept=1, an unbound listener also matches connections
-> that arrive in a VRF. If a VRF-bound listener exists on the same port
-> and both use SO_REUSEPORT, the lookup returns whichever is first in the
-> listen bucket, not the VRF-bound one. Since AF_INET and AF_INET6
-> reuseport sockets are inserted at opposite ends of the bucket, the same
-> setup can pick the VRF-bound listener for IPv4 and the unbound one for
-> IPv6.
+Set prepare_failed when the callback fails and skip the enable callback,
+its backlight and the followers while it is set. unprepare() clears it,
+as none of them ran, and disable() only uses it to stay quiet about
+disabling a panel that was never enabled: a panel that was enabled before
+the failed prepare is still disabled.
 
-> This breaks, for example, a BGP daemon with a TCP-MD5 key only on its
-> VRF-bound listener: IPv6 peers in the VRF reach the unbound listener
-> and the session comes up without MD5.
+All reads and writes of prepared, enabled and the flag happen with
+follower_lock held, which all four helpers now take before looking at
+the panel state. This keeps a concurrent prepare() from leaving the
+panel both prepared and marked as failed, which would make unprepare()
+skip the whole unprepare chain and leak the prepared state.
 
-> Add net.ipv4.tcp_l3mdev_exempt_ports, a per-netns port list in the
-> same format as ip_local_reserved_ports. For a listed port, an unbound
-> listener does not match connections that arrive in a VRF, so only a
-> listener bound to the VRF or to the receiving device can take them.
-> Only listener lookup changes. Other ports and default-VRF traffic are
-> not affected. The default is empty.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+---
+ drivers/gpu/drm/drm_panel.c | 49 +++++++++++++++++++++++++++----------
+ include/drm/drm_panel.h     |  8 ++++++
+ 2 files changed, 44 insertions(+), 13 deletions(-)
 
-> This is opt-in rather than a change to the lookup itself. With both
-> listeners present, existing setups get a stable result that depends on
-> creation order and address family; making the bound listener always
-> win would change that for every tcp_l3mdev_accept user.
+diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
+index 26d937856..1e1d9e5ed 100644
+--- a/drivers/gpu/drm/drm_panel.c
++++ b/drivers/gpu/drm/drm_panel.c
+@@ -581,17 +581,20 @@ void drm_panel_prepare(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
+ 	if (panel->prepared) {
+ 		dev_warn(panel->dev, "Skipping prepare of already prepared panel\n");
+-		return;
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
+-
++	panel->prepare_failed = false;
+ 	if (panel->funcs && panel->funcs->prepare) {
+ 		ret = panel->funcs->prepare(panel);
+-		if (ret < 0)
++		if (ret < 0) {
++			panel->prepare_failed = true;
+ 			goto exit;
++		}
+ 	}
+ 	panel->prepared = true;
+ 
+@@ -627,6 +630,18 @@ void drm_panel_unprepare(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
++	/*
++	 * A failed prepare() returned before the panel callbacks and the
++	 * followers ran, so there is nothing to undo here. Drop the failure
++	 * so that the check below does not report it as a driver bug.
++	 */
++	if (panel->prepare_failed) {
++		panel->prepare_failed = false;
++		goto exit;
++	}
++
+ 	/*
+ 	 * If you are seeing the warning below it likely means one of two things:
+ 	 * - Your panel driver incorrectly calls drm_panel_unprepare() in its
+@@ -638,11 +653,9 @@ void drm_panel_unprepare(struct drm_panel *panel)
+ 	 */
+ 	if (!panel->prepared) {
+ 		dev_warn(panel->dev, "Skipping unprepare of already unprepared panel\n");
+-		return;
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
+-
+ 	list_for_each_entry(follower, &panel->followers, list) {
+ 		if (!follower->funcs->panel_unpreparing)
+ 			continue;
+@@ -683,12 +696,17 @@ void drm_panel_enable(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
+ 	if (panel->enabled) {
+ 		dev_warn(panel->dev, "Skipping enable of already enabled panel\n");
+-		return;
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
++	if (panel->prepare_failed) {
++		dev_warn(panel->dev, "Skipping enable of panel that failed to prepare\n");
++		goto exit;
++	}
+ 
+ 	if (panel->funcs && panel->funcs->enable) {
+ 		ret = panel->funcs->enable(panel);
+@@ -733,6 +751,8 @@ void drm_panel_disable(struct drm_panel *panel)
+ 	if (!panel)
+ 		return;
+ 
++	mutex_lock(&panel->follower_lock);
++
+ 	/*
+ 	 * If you are seeing the warning below it likely means one of two things:
+ 	 * - Your panel driver incorrectly calls drm_panel_disable() in its
+@@ -743,12 +763,15 @@ void drm_panel_disable(struct drm_panel *panel)
+ 	 *   figure out how to reverse the order of the shutdown() callbacks.
+ 	 */
+ 	if (!panel->enabled) {
+-		dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
+-		return;
++		/*
++		 * A failed prepare() is an expected reason for getting here,
++		 * so only the warning is dropped.
++		 */
++		if (!panel->prepare_failed)
++			dev_warn(panel->dev, "Skipping disable of already disabled panel\n");
++		goto exit;
+ 	}
+ 
+-	mutex_lock(&panel->follower_lock);
+-
+ 	list_for_each_entry(follower, &panel->followers, list) {
+ 		if (!follower->funcs->panel_disabling)
+ 			continue;
+diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
+index d9059a960..f21845257 100644
+--- a/include/drm/drm_panel.h
++++ b/include/drm/drm_panel.h
+@@ -280,6 +280,14 @@ struct drm_panel {
+ 	 * If true then the panel has been enabled.
+ 	 */
+ 	bool enabled;
++
++	/**
++	 * @prepare_failed:
++	 *
++	 * Set when the panel's prepare() callback failed. enable() is skipped
++	 * while it is set. A later prepare() or unprepare() clears it.
++	 */
++	bool prepare_failed;
+ };
+ 
+ void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
+-- 
+2.53.0
 
-     This compatibility argument does not justify adding a permanent  
-65536-bit
-     port bitmap sysctl (and 8 KiB per network namespace) instead of fixing
-     listener lookup:
-
-     1. The current behavior is explicitly documented as unspecified, not a
-        UAPI contract. Documentation/networking/vrf.rst (commit b1165777fe0b)
-        already warns that with tcp_l3mdev_accept=1 "it is unspecified which
-        listening socket will be selected to handle connections for VRF
-        traffic" and calls out this exact TCP-MD5 failure mode.
-
-     2. No deployment can meaningfully rely on the current behavior. Because
-        inet_hash() prepends AF_INET sockets (LIFO) and appends AF_INET6
-        SO_REUSEPORT sockets (FIFO), the same startup order selects opposite
-        listeners for IPv4 vs IPv6, and any daemon/VRF restart flips the
-        winner. Worse, whenever the unbound listener sits ahead in the  
-bucket,
-        the VRF-bound listener is completely unreachable (it cannot match
-        non-VRF traffic and its own VRF traffic is stolen). For non-reuseport
-        listeners, compute_score() already prefers sk_bound_dev_if != 0.
-
-     3. Netdev precedent is to fix SO_REUSEPORT short-circuit shadowing in  
-the
-        lookup without a sysctl:
-        - d894ba18d4e4 ("soreuseport: fix ordering for mixed v4/v6 sockets")
-        - d9fbc7f6431f / 0ee58dad5b06 ("net: tcp[6]: prefer listeners bound  
-to
-          an address")
-        - 8d6c414cd2fb ("net: prefer socket bound to interface when not in  
-VRF")
-
-     4. The bitmap sysctl leaves the real bug unfixed everywhere else: every
-        unlisted port keeps the IPv4/IPv6 divergence and MD5/AO bypass,
-        non-VRF SO_BINDTODEVICE + unbound SO_REUSEPORT (sdif == 0) remains
-        broken regardless of the sysctl, and UDP (udp_l3mdev_accept=1,
-        udp[46]_lib_lookup2() when !reuseport_has_conns()) has the same early
-        return.
-
-     Please drop the sysctl and rework the series to fix device-bound
-     listener preference in inet_lhash2_lookup() / inet6_lhash2_lookup()
