@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382417;
-	b=UtZd5yflGeTswGhLximxXE6GE8+c5WP8R3Gh1mbb5fuS+YLT5sB6N2jT4ak8it/p+dfw
-	 U4a5Ti7CKktOgpbIae4tNQNgh6JQ+6S+sKmsz1WjqpqyaEneXBconw6F5Ds35OypJV5fP
-	 Bck15RZboIv6XiWTPyxMpq34Jc3dRD/FL1d27Lec8fB3JvcD1TY025Aa6KQfi+yKPvB4r
-	 Pitcy9xy0hbcCgdLLgOoDStqWPu1rVPipRVB0oKhKwHFP4FaHZZZfyGwnWw3T2Zkce8pN
-	 a1fGBvsvr0BIW8e/J1DH0Vs63cFvjGUrcXjAyTGnUdk8aTaVDLkoW+2iNi9r+gfMkbg==
+	t=1796382425;
+	b=JHrGnL7UQQm2cWiB03o/eDl5K/iUUV2VXTRL9nDnmwTbT5o3w+uBdZIe9ZFfgXdvK9Gu
+	 HbEhQD4bS+5n3+QpVJ517o5pJpd5vOuRShvAhnwv7fs1A+X1OJKZFSkuMesn/s5FPcHkW
+	 u+n5U7rAxIDhjtVDiyroYIWcNTpFtoxzEMAgS/OWDCbfid00AHI9wDv3fKtPtdqqPbEGd
+	 fTKkQl7cDoqNvqPNHVEPWKgPsm3QxWxLlDpMLlxXjBi++pq4OI56uppAjaBqhjVyLppLB
+	 sbkToH8SIx9T1+AwavrD+ioTC969ISNm8ynXmNSZVum1jlxmh/IFxUU9zSOhLaoXIRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382425;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=4v77PpMHNu8ey0T6UM8aK6oo6Od9m9h6DniRCHvxLXQ=;
-	b=XLeZpZ7ivtsKw3qLfjS76KeVkUGQhOUZ7gKfi59RAn90SB5B/G0BiPsmU1xtv2Bmd6hA
-	 QhDBTZJwBywxRyxWs+o7pqqH7Hpwrob3TG0Ey67gY+IKay/WaoTBXfoIiEt5WQNWFqxmO
-	 ZT4juGTuOa2DiEb9ASZWJ7s/6OOxtBBPG1z2XBsnO3YjZaocmxRkK6Szht56jKwk06Wg9
-	 fD0K/4Xx4xTt+qwVpdqEcLgJs9C2+rjV39WV2AetqRbBdFQUxHSiSRggpU1j1wJ8JuDsz
-	 h3s6ePIfNi/m8TjH+phv6a+N3AwE24nkNgWj+Gavp330Rx8PSQIIATSivi4GKBMwTuw==
+	bh=uG0iiwzVBc8cBg4Lc7arl6djnP6qGY7pNO7sn0/p+zY=;
+	b=I2UketizEqyjpvPj3AM37xGk61oN1J5HtSmI5Lf+q5085OD+pOwZ8tymHg7E6s0PmRnt
+	 jkRTRgNthgM1dDehWgCQ0q1yHrJnCNgNIaQinT8cRcywwoRYuV2QNlKr4+QCKcUCm2U+q
+	 hYZHoAfIGLUd29Wx0iPogdeIcN07KwX95bCk3mWN7hY0nSY9ChYahrl5PZMMwtNvcZnem
+	 C3dRbHISNZgH/7gMA0VurEGqtW/FOLEFPkocGafOUO6tvnrM3hJRMErh8fRDGWqCh3u59
+	 DVtHKiHAmxj/J9L00dRXuSy4xdTeNqCZXIhIe0rUuTUIrPEciw6g3A4vVzoWKr6TP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UnGDnKBu;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="jQiO9/7j";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EE8606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EE8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB0D606A32D;
+	Fri,  4 Dec 2026 11:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB0D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UnGDnKBu
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jQiO9/7j
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 589131A1947;
-	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id C189E4E4185D;
+	Fri,  4 Dec 2026 11:07:03 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1D474603C4;
-	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 488CC11EA18ED;
-	Fri, 04 Dec 2026 12:06:42 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8EDFD603C4;
+	Fri,  4 Dec 2026 11:07:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5CE4311EA193F;
+	Fri, 04 Dec 2026 12:06:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382411; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796382420; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=4v77PpMHNu8ey0T6UM8aK6oo6Od9m9h6DniRCHvxLXQ=;
-	b=UnGDnKBuKGrL95AxrjGYPC96wEyo6BiRR1tb63YJZv8XyExQjCIC2sNcnoEvNT6bPejAE4
-	d8UZiuEUq0BFpAJ/oBZofk0i25Qz2rG9bRFNsUMGrguVC0zFEYaUbQoxgpqOHmkUUD35rg
-	ywf7yq7kFU6jZ9gGf6eBBvqe+4okv6vcknGhZWA1DAjiAw6hL29WjACEUCQ/9qzAFO0liM
-	ICPPWZLP765qF+xCraLp0b1Q382iCHxlyyFb3+l8UGTxi+6kK1n5OcKpbbyJfN7sgZzsTy
-	FxCpTXzE8rJKswX8u8ZCgbgcVPAPV3UjBkn8tfHiH7iU+ZJcFb8SUTT5X8Dyvg==
+	bh=uG0iiwzVBc8cBg4Lc7arl6djnP6qGY7pNO7sn0/p+zY=;
+	b=jQiO9/7jBhHJxcBO81q+vZ/yXbe6YNgkWIlAjbO84YB3s6Tt3e9oNpfldyLtuCPwFt0KK3
+	2iM8wIlaWef190PdgRMgwfg2DB06WE8EEosbeDDUmagt4pCOj8PUGuCW5ecOT53zyk+8Ai
+	/8JFj1YfVpoF5TK1yk7C/LZgl55Hb/nS/DsSOxuTg47Y5JHxlRJIqKUYCwtRg1HUMfm3Yg
+	gPQxvmkr8URk3j5Iu4VGOHkLSNABKWmArXIlf4jbeP+6EJLnc0vrK5kbgWSjfqnBGaaYCl
+	kC6GE2lFSdBooKY0zOcLfm4ZQSG6KUq6BBeW4plZ2t7KYPQz/wJg+VffCKad1g==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: davem@davemloft.net,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -85,9 +85,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Frank Wunderlich <frank.wunderlich@linux.dev>,
 	Pietro Ameruoso <p.ameruoso@live.it>,
 	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 01/12] dt-bindings: net: Add Ethernet MII multiplexers
-Date: Fri,  4 Dec 2026 12:06:10 +0100
-Message-ID: <20261204110622.1106492-2-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 02/12] net: phy: Introduce phy_mux, a MII multiplexer representation
+Date: Fri,  4 Dec 2026 12:06:11 +0100
+Message-ID: <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
@@ -103,249 +103,338 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-It's not unusual for network equipment to have some flavors of "combo
-ports", where multiple physical connectors are available for one single
-network interface.
+The implementation of combo-port and multi-PHY interfaces can be done
+either by having the MAC's MII interface muxed to 2 different
+destinations, or by having a PHY with 2 outputs.
 
-Usually it's for SFP and RJ45 ports and in such a case, only one port
-can be used at any point in time.
+Let's introduce a framework to deal with the first case: muxing the MII
+bus. Here again, we can mux it with different techniques:
 
-There are numerous ways to implement this in hardware. It can be a
-gpio-driven multiplexer, a small glue in the SoC, inside an ethernet
-PHY, etc.
+ - A Mux block in the SoC, after the MAC, MMIO-mapped like we have on
+   banana Pi R4 for example
 
-The simplest form of that multiplexer lets the hardware select the
-port in use, without any software way to control it. This is the case
-on the Turris Omnia, where the mux is controlled by a GPIO directly
-connected to the SFP cage's mod_def0 signal. When a module is inserted,
-the mux automatically switches to the SFP cage.
+ - A gpio-driven Mux, can be some high speed analog switch for example.
+   Here again, we have 2 options:
+    - The switch can be controlled by Linux
+    - The switch is controlled through another means, that's the case
+      for Turris Omnia for example, the control pin is tied to the SFP
+      cage's mod_def0 pin that indicates if a module is present
 
-Introduce a binding for MII muxes, for now only for the automatic
-muxes. The Ethernet controller has a mii-mux-handle property, pointing
-to the new mux node.
+ - No mux at all, the mux is just the MII going to 2 PHYs, one of them
+   needing to isolate its MII.
 
-This node has a compatible, as it may use dedicated drivers to control
-it, and lists all the ports of the mux.
+The plan is to support all these cases, with the uAPI interface being
+phy_port as it'll also allow supporting phy-driven muxes.
+
+Introduce the framework for the muxes, named phy_mux, for now without
+users, they'll be added in the next commits.
+
+The mux is represented in DT, and is parsed using the fwnode logic.
+
+A mux has multiple "ports" represented by "struct phy_mux_port", that
+correspond to the PHY-side MII busses, only one of these can be active
+at any given time.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- .../bindings/net/ethernet-controller.yaml     |  6 ++
- .../devicetree/bindings/net/mii-mux-auto.yaml | 89 +++++++++++++++++++
- .../devicetree/bindings/net/mii-mux.yaml      | 74 +++++++++++++++
- MAINTAINERS                                   |  6 ++
- 4 files changed, 175 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/mii-mux-auto.yaml
- create mode 100644 Documentation/devicetree/bindings/net/mii-mux.yaml
+ MAINTAINERS               |   2 +
+ drivers/net/phy/Kconfig   |   8 ++
+ drivers/net/phy/Makefile  |   1 +
+ drivers/net/phy/phy_mux.c | 189 ++++++++++++++++++++++++++++++++++++++
+ include/linux/phy_mux.h   |  44 +++++++++
+ 5 files changed, 244 insertions(+)
+ create mode 100644 drivers/net/phy/phy_mux.c
+ create mode 100644 include/linux/phy_mux.h
 
-diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-index 30b2a335116e..e2836351cd7a 100644
---- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-+++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-@@ -100,6 +100,12 @@ properties:
-     description:
-       Specifies a reference to a node representing a PHY device.
- 
-+  mii-mux-handle:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Specifies a reference to a node representing an Ethernet MII
-+      multiplexer.
-+
-   phy:
-     $ref: "#/properties/phy-handle"
-     deprecated: true
-diff --git a/Documentation/devicetree/bindings/net/mii-mux-auto.yaml b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
-new file mode 100644
-index 000000000000..7a965f6e8dcc
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/mii-mux-auto.yaml
-@@ -0,0 +1,89 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/mii-mux-auto.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Ethernet MII multiplexer switched by the hardware
-+
-+maintainers:
-+  - Maxime Chevallier <maxime.chevallier@bootlin.com>
-+
-+description:
-+  A two-port Ethernet MII multiplexer that the hardware switches by itself,
-+  without any software control.
-+
-+allOf:
-+  - $ref: mii-mux.yaml#
-+
-+properties:
-+  compatible:
-+    const: mii-mux-auto
-+
-+patternProperties:
-+  "^port@[0-9a-f]+$":
-+    $ref: mii-mux.yaml#/$defs/port
-+    unevaluatedProperties: false
-+
-+    properties:
-+      takes-precedence:
-+        type: boolean
-+        description:
-+          The multiplexer switches to this port by itself as soon as the
-+          port gets active, whatever the state of the other port.
-+
-+required:
-+  - compatible
-+  - port@0
-+  - port@1
-+
-+oneOf:
-+  - properties:
-+      port@0:
-+        required:
-+          - takes-precedence
-+  - properties:
-+      port@1:
-+        required:
-+          - takes-precedence
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    ethernet {
-+        phy-mode = "sgmii";
-+        mii-mux-handle = <&mii_mux>;
-+
-+        mdio {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            phy0: ethernet-phy@0 {
-+                reg = <0>;
-+            };
-+        };
-+    };
-+
-+    mii_mux: mii-mux {
-+        compatible = "mii-mux-auto";
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        port@0 {
-+            reg = <0>;
-+            sfp = <&sfp0>;
-+            takes-precedence;
-+        };
-+
-+        port@1 {
-+            reg = <1>;
-+            phy-handle = <&phy0>;
-+            phy-mode = "sgmii";
-+        };
-+    };
-+
-+    sfp0: sfp {
-+        compatible = "sff,sfp";
-+        i2c-bus = <&i2c0>;
-+    };
-diff --git a/Documentation/devicetree/bindings/net/mii-mux.yaml b/Documentation/devicetree/bindings/net/mii-mux.yaml
-new file mode 100644
-index 000000000000..cbd99251f460
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/mii-mux.yaml
-@@ -0,0 +1,74 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/mii-mux.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Ethernet MII multiplexer
-+
-+maintainers:
-+  - Maxime Chevallier <maxime.chevallier@bootlin.com>
-+
-+description: |
-+  An Ethernet MII multiplexer sits between one Ethernet MAC and several
-+  Ethernet PHYs or SFP cages that share the MAC's MII, only one of them
-+  being usable at a time.
-+
-+select: false
-+
-+properties:
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+patternProperties:
-+  "^port@[0-9a-f]+$":
-+    $ref: "#/$defs/port"
-+
-+required:
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: true
-+
-+$defs:
-+  port:
-+    type: object
-+
-+    properties:
-+      reg:
-+        maxItems: 1
-+        description:
-+          The port number.
-+
-+      phy-handle:
-+        $ref: /schemas/types.yaml#/definitions/phandle
-+        description:
-+          The Ethernet PHY reached through this port.
-+
-+      phy-mode:
-+        $ref: ethernet-controller.yaml#/properties/phy-connection-type
-+        description:
-+          The MII mode used between the MAC and this PHY.
-+
-+      sfp:
-+        $ref: /schemas/types.yaml#/definitions/phandle
-+        description:
-+          The SFP cage reached through this port.
-+
-+    required:
-+      - reg
-+
-+    oneOf:
-+      - required:
-+          - phy-handle
-+          - phy-mode
-+        properties:
-+          sfp: false
-+      - required:
-+          - sfp
-+        properties:
-+          phy-handle: false
-+          phy-mode: false
 diff --git a/MAINTAINERS b/MAINTAINERS
-index bfa5a7248973..8685ed44840a 100644
+index 8685ed44840a..b2b02a1dbd3a 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -10081,6 +10081,12 @@ S:	Maintained
- F:	rust/kernel/net/phy.rs
- F:	rust/kernel/net/phy/reg.rs
+@@ -10086,6 +10086,8 @@ M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
++F:	drivers/net/phy/phy_mux.c
++F:	include/linux/phy_mux.h
  
-+ETHERNET PHY MUX
-+M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
-+
  EXEC & BINFMT API, ELF
  M:	Kees Cook <kees@kernel.org>
- L:	linux-mm@kvack.org
+diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+index 30e9d22c8d1a..d8a0131d2aa2 100644
+--- a/drivers/net/phy/Kconfig
++++ b/drivers/net/phy/Kconfig
+@@ -21,6 +21,14 @@ menuconfig PHYLIB
+ 
+ if PHYLIB
+ 
++config PHY_MUX
++	bool "PHY multiplexing support"
++	help
++	  Some boards route several PHYs or SFP cages to the same MAC
++	  through a multiplexer, only one of them being usable at a
++	  time. This adds the infrastructure to represent such multiplexers
++	  and to select which port carries the link.
++
+ config SWPHY
+ 	bool
+ 
+diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
+index 579066a638f0..b3ec2933fec4 100644
+--- a/drivers/net/phy/Makefile
++++ b/drivers/net/phy/Makefile
+@@ -5,6 +5,7 @@ libphy-y			:= phy.o phy-c45.o phy-core.o phy_device.o \
+ 				   linkmode.o phy_link_topology.o \
+ 				   phy_caps.o mdio_bus_provider.o phy_port.o \
+ 				   mdio_device.o
++libphy-$(CONFIG_PHY_MUX)	+= phy_mux.o
+ 
+ ifdef CONFIG_PHYLIB
+ # built-in whenever PHYLIB is built-in or module
+diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
+new file mode 100644
+index 000000000000..e259eb4e271a
+--- /dev/null
++++ b/drivers/net/phy/phy_mux.c
+@@ -0,0 +1,189 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <linux/device.h>
++#include <linux/list.h>
++#include <linux/mutex.h>
++#include <linux/phy.h>
++#include <linux/phy_mux.h>
++#include <linux/property.h>
++#include <linux/slab.h>
++#include <linux/xarray.h>
++
++static LIST_HEAD(phy_muxes);
++static DEFINE_MUTEX(phy_mux_mutex);
++
++struct phy_mux {
++	struct list_head node;
++	struct device *dev;
++
++	struct xarray ports;
++	int n_ports;
++	int max_n_ports;
++
++};
++
++/**
++ * phy_mux_alloc() - Allocate a mux
++ * @dev: The mux device
++ * @max_n_ports: How many ports the mux accepts
++ *
++ * The mux is freed with phy_mux_free().
++ *
++ * Returns: the mux, or an ERR_PTR.
++ */
++struct phy_mux *phy_mux_alloc(struct device *dev, int max_n_ports)
++{
++	struct phy_mux *mux;
++
++	mux = kzalloc_obj(*mux);
++	if (!mux)
++		return ERR_PTR(-ENOMEM);
++
++	xa_init_flags(&mux->ports, XA_FLAGS_ALLOC1);
++
++	mux->dev = dev;
++	mux->max_n_ports = max_n_ports;
++
++	return mux;
++}
++EXPORT_SYMBOL_GPL(phy_mux_alloc);
++
++static void phy_mux_port_destroy(struct phy_mux_port *mux_port)
++{
++	switch (mux_port->type) {
++	case PHY_MUX_PORT_PHY:
++		fwnode_handle_put(mux_port->fwnode);
++		break;
++	}
++
++	kfree(mux_port);
++}
++
++/**
++ * phy_mux_register_port() - Add a port to a mux
++ * @mux: The mux, not registered yet
++ * @port: The port, allocated with kzalloc(). The mux owns it from then on
++ *	  and frees it in phy_mux_free().
++ *
++ * Returns: 0 on success, -EBUSY if the mux is full, or a negative error.
++ */
++static int phy_mux_register_port(struct phy_mux *mux,
++				 struct phy_mux_port *port)
++{
++	int ret;
++
++	if (mux->n_ports >= mux->max_n_ports)
++		return -EBUSY;
++
++	ret = xa_alloc(&mux->ports, &port->id, port, xa_limit_16b, GFP_KERNEL);
++	if (ret)
++		return ret;
++
++	mux->n_ports++;
++
++	return 0;
++}
++
++/**
++ * phy_mux_fwnode_add_ports() - Create the ports described under a fwnode
++ * @mux: The mux
++ * @fwnode: The mux device's fwnode, each child being a port with a
++ *	    phy-handle and a phy-mode
++ *
++ * The PHYs themselves are only looked up when the mux gets attached.
++ *
++ * Returns: 0 on success or a negative error.
++ */
++int phy_mux_fwnode_add_ports(struct phy_mux *mux,
++			     const struct fwnode_handle *fwnode)
++{
++	struct fwnode_handle *child, *phy_fwnode;
++	struct phy_mux_port *port;
++	int ret;
++
++	fwnode_for_each_available_child_node(fwnode, child) {
++		phy_fwnode = fwnode_get_phy_node(child);
++		if (IS_ERR(phy_fwnode)) {
++			ret = PTR_ERR(phy_fwnode);
++			goto err;
++		}
++
++		port = kzalloc_obj(*port);
++		if (!port) {
++			fwnode_handle_put(phy_fwnode);
++			ret = -ENOMEM;
++			goto err;
++		}
++
++		port->type = PHY_MUX_PORT_PHY;
++		port->fwnode = phy_fwnode;
++		port->mux = mux;
++
++		ret = fwnode_get_phy_mode(child);
++		if (ret < 0) {
++			phy_mux_port_destroy(port);
++			goto err;
++		}
++		port->interface = ret;
++
++		ret = phy_mux_register_port(mux, port);
++		if (ret) {
++			phy_mux_port_destroy(port);
++			goto err;
++		}
++	}
++
++	return 0;
++
++err:
++	fwnode_handle_put(child);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_mux_fwnode_add_ports);
++
++/**
++ * phy_mux_register() - Make the mux available to its parent
++ * @mux: The mux, with all its ports added
++ *
++ * Returns: 0 on success or a negative error.
++ */
++int phy_mux_register(struct phy_mux *mux)
++{
++	mutex_lock(&phy_mux_mutex);
++	list_add(&mux->node, &phy_muxes);
++	mutex_unlock(&phy_mux_mutex);
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(phy_mux_register);
++
++/**
++ * phy_mux_unregister() - Make the mux unavailable to its parent
++ * @mux: The mux, registered
++ *
++ * The mux still has to be freed with phy_mux_free().
++ */
++void phy_mux_unregister(struct phy_mux *mux)
++{
++	mutex_lock(&phy_mux_mutex);
++	list_del(&mux->node);
++	mutex_unlock(&phy_mux_mutex);
++}
++EXPORT_SYMBOL_GPL(phy_mux_unregister);
++
++/**
++ * phy_mux_free() - Free a mux and its ports
++ * @mux: The mux, not registered
++ */
++void phy_mux_free(struct phy_mux *mux)
++{
++	struct phy_mux_port *port;
++	unsigned long id;
++
++	xa_for_each(&mux->ports, id, port)
++		phy_mux_port_destroy(port);
++
++	xa_destroy(&mux->ports);
++	kfree(mux);
++}
++EXPORT_SYMBOL_GPL(phy_mux_free);
+diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
+new file mode 100644
+index 000000000000..3dde6dd57faf
+--- /dev/null
++++ b/include/linux/phy_mux.h
+@@ -0,0 +1,44 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++
++#ifndef __PHY_MUX_H
++#define __PHY_MUX_H
++
++#include <linux/phy.h>
++
++struct device;
++struct fwnode_handle;
++struct phy_mux;
++struct phy_mux_port;
++
++enum phy_mux_port_type {
++	PHY_MUX_PORT_PHY,
++};
++
++/**
++ * struct phy_mux_port - One of the multiplexed channels of a MII multiplexer
++ * @id: Identifier of the port, unique within the mux
++ * @mux: The mux this port belongs to
++ * @type: What sits behind that port
++ * @phydev: For PHY_MUX_PORT_PHY, the PHY device behind the port, while the
++ *	    mux is attached
++ * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY
++ * @interface: The MII mode the link runs in when this port is selected
++ */
++struct phy_mux_port {
++	u32 id;
++	struct phy_mux *mux;
++	enum phy_mux_port_type type;
++	struct phy_device *phydev;
++	struct fwnode_handle *fwnode;
++
++	phy_interface_t interface;
++};
++
++struct phy_mux *phy_mux_alloc(struct device *dev, int max_n_ports);
++int phy_mux_fwnode_add_ports(struct phy_mux *mux,
++			     const struct fwnode_handle *fwnode);
++int phy_mux_register(struct phy_mux *mux);
++void phy_mux_unregister(struct phy_mux *mux);
++void phy_mux_free(struct phy_mux *mux);
++
++#endif /* __PHY_MUX_H */
 -- 
 2.56.1
 
