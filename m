@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350845;
-	b=iTFmOpoPPV+J6zg4caU5/9+H9novLKJFDOod2yAw476+cIm3ldXCUsrlJa+zgLokB/h1
-	 wA3LzYs2YxwKqLPg8diPOwuTTB3rWanEU6NGyEcn2MCyD3yJIC9QquFNaLPfjXR2iR0pb
-	 cp65q3NdcvJkkdQ5iPDxa0F0YUXcBFRU2+btXrTEzkL5NZdEqI2ZThu0Or19xosRMLCKb
-	 UkF67hTmNTL2F/q1FW4tqKF26nR3oeFWt0CXs5Od+3bI8fhvLW+2tzG0ex7fWhpBItEim
-	 1ics+XY8bKnbKrNSgmgq/0WgjB/8z2CMEMf6k5G9qfjdS+jfUHyXm0rtJV4WyeIFnDg==
+	t=1796350846;
+	b=MAO1c9zbhI+d5abckSSP3LJNESugaiOQd2ZfTiPebQwhqiuHNlK0RgRIgUa8e3VGvF6G
+	 byR314cyHHZvukPDnIl1BkDCnE8NeZ2C+n1ufEt1xt0ONp8Md97vmk/dwwhOeVEUvBYQ3
+	 Jph9+68WDtUNoOEejudGfFeX1D8sjWVNIgKI2ZNYs1YkxvkHHBb9k8YUe5MLIecmQV0xT
+	 +R+1zGk7N0F4L+aJu1uTKlP/nC+V5DaKPKQ2kD+zN3i1KGc42a12ucoGsjQxvNjoCNHn/
+	 ig5kgm2wiCA9x14pcxqz7b7+YDa9uLGKkLQQirfvAuWwKBZASqrmFPz4oLvVHEMVCoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350846;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=WQ6jS+3H70qU2BtA9YIJZwkQclJk1sJrf6Rm/DVGj8s=;
-	b=4TD/hp0Xh95wP9tL11m72xni7R9w5E7giL+xbMW3Oc+cqa6LUPvPHVhaqiI2FJSTbsJp
-	 z75u9NuF+FYpwNENauNwsXVxdrQnjemjBVejqa/0LFgHNWKYVqcQGKXlzFkQwT9NmBn98
-	 XpHUArPJRQDD8L9uH562fshDrrht9W8opxuMlpQHJqk6KP9fGQJ1qi9POE7qVDD7KAmgI
-	 jiudtDqwrRH/Bq94hUVLOp/v98BaWhigu4JqL4G+znDngXLk1OfUaeylUftTCtshR5mqX
-	 HE4DJdUzMaNJCQi7WCrbPLTzCmn3G2Av5L8UUbFQZISFS5ALp9J9LlWd+e/46AbT8Dg==
+	bh=OOjezjbAiYMkvhLQhF+xTwVIUt7+MFZXaudBduF7nBw=;
+	b=bbqdndmLYzn1wt/U6ENE0H8xOofLW1ZtWZCvXr3/L9XtOcNbCdXPruU/vUc48BE64fB/
+	 dNZsYVIi9+pSJkewnSXEcTSmkagSIYPhi7F5NDBGUNVXPvF9GP9UW9dvD3TIcg0qF4cKA
+	 Yv0zk1EZ8xAUM6AFe8zy87SPLV6U2CfNyGrmydGonnAQ3wuTkfkcX1dSZooutVpMBEv4p
+	 Nan/nOipSr+WpMpTrosn5iHCoZh+ojHcA8kIjQK4O74A7bn9hj8mkDPulG3EViYzMvvmQ
+	 PSeiCKjeWZU/TrazKBtC/yBM6UunptXUs+CFqoxYB8paO5ArBk2KWl9oqQHWuu5P9uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squebb.ca;
 	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=Jb1mTvUF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2LZgi8X4;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=A8aTB9Nr;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="D2Qu/okl";
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE30D606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE30D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BA6606A696
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BA6606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=Jb1mTvUF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2LZgi8X4
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 91A48EC02B0
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:43 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=A8aTB9Nr;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=D2Qu/okl
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 349951400123
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:44 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Thu, 03 Dec 2026 21:20:43 -0500
+  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 21:20:44 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796350843; x=
-	1796437243; bh=WQ6jS+3H70qU2BtA9YIJZwkQclJk1sJrf6Rm/DVGj8s=; b=J
-	b1mTvUF8ai4ZY1oQ2+MiD6AuyxxdJZpUme1hb0k/CrKF/eUXtFIF0n3JP3KyUNLT
-	TOK1tm3zcSZr2x3G6FrXw63OwtzcI5f1d+ikZFKL2IZWfQDQZgskrCdCqP6HsDU7
-	xjPpFEohPDf97n/a7l7mXkB50F6Lra4yucBhx26LlF8IYMPO9Z0O7cBlSDmywdP/
-	v1tTIrtCpdsH5FuInRKMIl6qdlnQGVb4r1TJJnW9Vh/7qxbbpcGxj4Wu+A6GN2O6
-	9sDTY7JvmzB407l+3FpcM9lasa6ril9vlNyhpokQBeIojL9X02hyFM6oKisFwX4L
-	X6p7SDBIfFXTz1NiJg8/Q==
+	:reply-to:subject:subject:to:to; s=fm1; t=1796350844; x=
+	1796437244; bh=OOjezjbAiYMkvhLQhF+xTwVIUt7+MFZXaudBduF7nBw=; b=A
+	8aTB9NrX51L9qfG/2eDEVVzAqP3tQPgjW7WvyQJr/UwP9atB3F1DAYVYxKnKpSi1
+	QktwBeDX7fet5y+LC/kG1pO1Eow3KNmJZKRBKpxXnZfmb4NDj8ad+qeDVBFqKwrJ
+	F5hn1VKnnXWQ16xougpwWHUMKFCxIoNYl5ukiYQFu8SXioKHsGuC8GeBQTSXBxwX
+	Ws6WTjljlkcKUSPAaLjc68S6yHsRdWNB98JoGXgjDt9BApTISujAKpskfsCfo+mO
+	8zougjDLHGlpXdJbMJm7HBbIZHYPso0zfUMonhUhzpd0Hcr+ZZmhOUwzDeVGubCn
+	utGf0qbNVpInXyzJmg6cg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796350843; x=1796437243; bh=W
-	Q6jS+3H70qU2BtA9YIJZwkQclJk1sJrf6Rm/DVGj8s=; b=2LZgi8X42AhBuxHBX
-	6g+SizYsXEOEbTv8cXvye5+2suthILdIIDB94QYA+y/+PlaFTMrumIA5iROf4U3a
-	+OKPJJlBTWQP83HlmZxwh/KfmybsYEOXwTsqJDGnMDn/HDN8nHoPU6gdEwHXDUtk
-	JAL5fzS3y1M6SUv38DFk2xpCQVC/pkZizxskINCF/8gx5f3fQ5KuscgMyqMuZRyo
-	tlbjbg573l8GYqciAPABFp3EHqaN/ZamdKIeF1oGP6lkU11rMan6X0qB7v72llA8
-	wRtjv5LzkuEqxYEFHx9gEOcwFbbLIS5qngrqszZAmTu8DWbYojuP50r3v9yP3t7f
-	PWOug==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796350844; x=1796437244; bh=O
+	OjezjbAiYMkvhLQhF+xTwVIUt7+MFZXaudBduF7nBw=; b=D2Qu/okl4os1+dgGi
+	qYfTxmMvYIKv9m9rKa1MGEQ9WSuUlpkBbmhDauhoTvYnOWAo7Hj7sx8XRF1X9fTw
+	WAQ+Gecdc8+enHRtvEJb/bFhx8xqv38PR6tyzl7hJuwVIwj0KHVXXgpoOLzhvkN6
+	5zFhxp0ZbtavlNGqdDqbT9lmWy7OWt5bTmtR8JhzkQtx12fs2ySkh30zLos0r9mb
+	8ftcYhrBQNLu1icCUDpS2QhBhREGpvU/2kpkn6MW4IR7cfJg+OD7MAvcRIldkXQ/
+	qTZX/TjmlrqDAiICkTNHlaK+NUd9jzUKZaze8B4/0BuBxCZUrhATxJjTnXsJwk1X
+	ZqcqA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796350843; d=squebb.ca;
+DKIM2-Signature: i=1; m=1; t=1796350844; d=squebb.ca;
 	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:NO/sdYPBwcY9LlmJRS2HUu67Cd0BRhBaNf1aJ4YHmvXlsdK
-	47f+v3ewsXyJgIgL1vemTT3SzK6XYlpdr/umjwPxFIV2x9rlwh5hqQitEzUE84+2
-	DwLMLnNstpCeKjlNBXGnPXRwEukZSw5Npls8hxGkfQo9xczzS3AZ6zvIF67FW+vr
-	FFrk/YNJEn34lXUQfq6R7qJ+69HQrAS5V+w7SZcD/8rCAoroMQldTS3GqVYwfgoY
-	6ArJvaT6FhtdICBYoCP39fvSngPHp/ZW+NweYQs7rrlzwsQIl25FnF52K49ECikp
-	91MjvYG4uo93TJ/rXmOgGJ/fgmvjT8VveqWRTYg==;
+	s=fm1:rsa-sha256:U4ely3V3Wirce4gm7DKTtffcDMsnCKzW+uFpQR1bWcMmIRa
+	tlasJom1/dFE9y3OD0MbHm2uBc8618uhXQbgMXlpZR5wVII4Ia5PeEV9kXShTuNI
+	ozvFGvhE0bo+H0HkvcHgAesnOkV5PphxJFOPif0XB/APpuM5gYeZIU8Ci0IqS4eV
+	hKnCoKrFdJ2lYe6XuecSS7N81R7TKIHZhbi4U0vlNP9Rt1OWBliymesAfvfQK7Dw
+	p7kCbEIcdQymL+BHxQmhgvRR5YUeWlBhtnQgw8PFX8fSPa4726p1KKxAj4aKfQXx
+	cK6CoBMoHDW/kjpH/0CCUKKL8wQlguOzs/LtlJw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:gpOhciRRMkdzWFCiY0SYmgvDJFHbHLYkGmxJKxuHJFA=:vPu7myTrlQTeLkvj3YWV7c1mcjtVATeFcriYJO1Iz6A=;
-X-ME-Sender: <xms:eyMSa3LztV-t2HWrTfgRbGSLjqD25tr3B0W4EXotn9-oJv3CQGSO3w>
-    <xme:eyMSa1NzltTVJvz-jrM8PU7XaRkqbaBbLmiHAfaCq2ES6NPzmHZsFrVnAXF1X0Mu_
-    1fgp5xm63CBIOiqhfCcA0l2WUMM2_nTcr8ivbkn1l--UcPWY8C2CsM>
-X-ME-Received: <xmr:eyMSa_kHCm6apwCa0cqwM_WseloM7d3OhKJt8J3FxqvrdGvAk3odobd8HFaFyNGu-sDA_SVVsPeN_J-3A4jkDHZwfM0>
+Message-Instance: m=1; h=sha256:1wu2qyH3DGyoyngSotWGyCSObFhBC3hcG/YCDF0O8J4=:/Xn6TnXlYmUfftQs88bSzosxsviUV+vL7oBHyMKgw34=;
+X-ME-Sender: <xms:fCMSa3WZfnM9E2uGVcWild0sISuVJdGZC0PDlpcG4KArKjKP6e4B8Q>
+    <xme:fCMSa5rU7yrboH0fHyUHnq0wbk9oG-DcvtbLIbBnED_2mPBwYiROxOJciU4eJDfxE
+    X7pBk-Dzj7D4BzF8l5C62k8bGnREXdjDPLoHEvENSBjV9kbEEWKyPXX_g>
+X-ME-Received: <xmr:fCMSazQ98r4t8ciMboauX3YCl1353vFuKn_Y49pVFveb7mhhKNFU4glRCUlWIEWHvqC-EkuEAdvFCzhW-ni5HeW9yP8>
 X-ME-Proxy-Cause: dmFkZTFcxepBDbwXJiGX+tH7WvdqfdTwIUZOowWXvSCko0n3eZnQmF8+APQ8IxtNA8LfeS
     hbCTGE5zBR6Xw7Q3uOYFHVNJT7VRxDqBux5thNm2hFR9ACmPHNFf1pEUuxBTfJbdCWeZHH
     3PMsX+cQ6DRLpggETRxrQe4B7L1yYPTOBbjTTzM/EGm9rlMMHyhupsZpIk6RVhseAu/i6i
     ffuUAX7yi++XycNXtVPLmGsKjyxhao4OxKb+v8FmrEGndalcvI/FG5ziG5ZuTnfIsNi01a
-    F5hQ5/QG/PYOrun3VMMTkEHr9jQGJzUE+N9vTKHdqBC6mjEkGdi73tzsXhFc94OVtdjLWp
-    DUTtUSpRQXLfW0pIE7Xpb3pIKpM0pEVgWH3ZOTj7Jat8h3y6rhAN63oupWH4xcU+wmC/Vw
-    SH/yfWrZDT8x6QIGV6j4+GYYWABz3Q8yXtOf1r3L7Zw7GbxcvX6rbguYcZmaGJCQxleqTS
-    oxEg8pDBmSWULfYp5JNeTRRtRFDBUdO3VYpIzwmc5wy/1yx+dgMgIekURX8rKWKPgmAK06
-    czEuLUGKj7CxTsBMQfA4KIhPyVDVM8OKwnHMsfdGK1LWLwgIE1EPVCnVia3IwqlcUrK9Z0
-    E4bnJrL91PQNu8srNB7yeDTIKhYauCBfnP2TCocqLlS4eGsxpVBHglrgB6+g
-X-ME-Proxy: <xmx:eyMSax4WZLOiyKMl2iPNGmchIQXYg65OTDUHCMJf5UkUBmr41iwg8w>
-    <xmx:eyMSa70csUhyX6h5_p53UMvyIuu7JoXhp7Eo5e3CmEACxbcH45UsTA>
-    <xmx:eyMSa0EoYOx7J5ObbBNdmpaRCyCF7q5cdkefyx6KqrpUZISao3fPpw>
-    <xmx:eyMSaygYRqucqnkiev8n7fmzFJ0yUT8-Nw_vO3UE7BWxGgCwzmDkFw>
-    <xmx:eyMSa10X9dk4aDiHumWoXOkGdblrblVRXyQHoEU1jeZZrS3Yu3W6Af72>
+    F5hQ5/QG/PYOrun3VMMTkEHr9jQGJzUE+N9vTKHdqBC6mjEkGdi73tzsXhFc94OVtdjLSh
+    JQH5oy3RFjsFFabqpUglHNGKZNxRYDnFvie04Fggi74d2wNGRmHvUwPibd+Vu537mrxBkS
+    1DNsriwZ86iDQphxIgnXk8ycDiHICwq4kfRr9dYMmpXNzZDpkor2ashvR190mEAP8wrVtQ
+    msWErEpk2lH1JEZ7sfDUEQPOkmfqPPZV4C9cdVEa5ADv/ecSGbMCy062rOSV/KE9D7/4sA
+    oZFpAyI4ZIiVL+J15Dn753z99cb6wmzk82FNry+zN4DlmFZOg+clG6B3+yBYulZoQGmVGW
+    nadCxplaKv8h3uatPHfCHSlPvOclnvFS7pkKiyrwkNs7bvgjebmddFaDSr2Q
+X-ME-Proxy: <xmx:fCMSaz3CeQL81TbDIyHedbt5ePsp9rr78js7-21z8jVdoVbYQWr07A>
+    <xmx:fCMSa_A_I_xxtWwO9tftQDHSHGythUu5a59Fh_m_1YP4eGFv5AYpWA>
+    <xmx:fCMSa_j2nIzQpILq3LhRFlR78kh487T3cpc8O4AB621BLYu-R62Rvg>
+    <xmx:fCMSaxOGlsktcw_nWIptm2fUnptGGp4Hj5YRPq5NghYO2FeNIJx07Q>
+    <xmx:fCMSa-6QnvMWisCImasodCcO-FMC0hPHeEsPVArI4nOPP2CluZGkET-6>
 Feedback-ID: ibe194615:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 21:20:42 -0500 (EST)
+ 3 Dec 2026 21:20:43 -0500 (EST)
 From: Mark Pearson <mpearson-lenovo@squebb.ca>
 To: mpearson-lenovo@squebb.ca
 Cc: derekjohn.clark@gmail.com,
@@ -114,9 +114,9 @@ Cc: derekjohn.clark@gmail.com,
 	ilpo.jarvinen@linux.intel.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 02/13] platform/x86: lenovo: think-lmi: Clean up attributes if not added to list
-Date: Thu,  3 Dec 2026 21:20:11 -0500
-Message-ID: <20261204022032.3074618-3-mpearson-lenovo@squebb.ca>
+Subject: [PATCH 03/13] platform/x86: lenovo: think-lmi: cache current value at init
+Date: Thu,  3 Dec 2026 21:20:12 -0500
+Message-ID: <20261204022032.3074618-4-mpearson-lenovo@squebb.ca>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
 References: <mpearson-lenovo@squebb.ca>
@@ -132,175 +132,187 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If we fail to add an attribute to the attribute_kset list then it will not
-get freed during the subsequent kobject_put.
-Make sure to free resources before going ahead with the rest of the
-cleanup.
+When we read in current BIOS setting at init, cache it then to avoid
+having to process it later, as it doesn't change.
+
+This does introduce a couple of changes in behaviour:
+
+ - If the attribute value is changed we modify the cached value to show
+what was set. Previously this would have read back the value - which
+would have been wrong, so this should be an improvement.
+
+ - Previously a malformed attribute (invalid name or value) would have
+been registered, whereas now it is skipped. It is better not to show
+invalid entries
+
+During code review it picked up that if attributes are cleared the
+setting pointer could be leaked with a driver re-probe.
 
 Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 ---
- drivers/platform/x86/lenovo/think-lmi.c | 87 ++++++++++++++++++-------
- 1 file changed, 65 insertions(+), 22 deletions(-)
+ drivers/platform/x86/lenovo/think-lmi.c | 67 ++++++++++++++++---------
+ drivers/platform/x86/lenovo/think-lmi.h |  1 +
+ 2 files changed, 43 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
-index c060a0a360ca..63ea212b4bda 100644
+index 63ea212b4bda..6580b1401f01 100644
 --- a/drivers/platform/x86/lenovo/think-lmi.c
 +++ b/drivers/platform/x86/lenovo/think-lmi.c
-@@ -1444,6 +1444,16 @@ static ssize_t debug_cmd_store(struct kobject *kobj, struct kobj_attribute *attr
- static struct kobj_attribute debug_cmd = __ATTR_WO(debug_cmd);
- 
- /* ---- Initialisation --------------------------------------------------------- */
-+/* Utility function to free record when not in the attribute_kset list */
-+static void tlmi_free_attr_record(int i)
-+{
-+	kfree(tlmi_priv.setting[i]->name);
-+	kfree(tlmi_priv.setting[i]->display_name);
-+	kfree(tlmi_priv.setting[i]->possible_values);
-+	kfree(tlmi_priv.setting[i]);
-+	tlmi_priv.setting[i] = NULL;
-+}
-+
- static void tlmi_release_attr(void)
+@@ -1047,25 +1047,11 @@ static ssize_t display_name_show(struct kobject *kobj, struct kobj_attribute *at
+ static ssize_t current_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
  {
- 	struct kobject *pos, *n;
-@@ -1461,8 +1471,10 @@ static void tlmi_release_attr(void)
+ 	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
+-	char *item, *value;
+-	int ret;
+-
+-	ret = tlmi_setting(setting->wdev, setting->index, &item);
+-	if (ret)
+-		return ret;
+ 
+-	/* validate and split from `item,value` -> `value` */
+-	value = strpbrk(item, ",");
+-	if (!value || value == item || !strlen(value + 1))
+-		ret = -EINVAL;
+-	else {
+-		/* On Workstations remove the Options part after the value */
+-		strreplace(value, ';', '\0');
+-		ret = sysfs_emit(buf, "%s\n", value + 1);
+-	}
+-	kfree(item);
+-
+-	return ret;
++	guard(mutex)(&tlmi_mutex);
++	if (!setting->current_value)
++		return sysfs_emit(buf, "unknown\n");
++	return sysfs_emit(buf, "%s\n", setting->current_value);
+ }
+ 
+ static ssize_t possible_values_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
+@@ -1204,8 +1190,16 @@ static ssize_t current_value_store(struct kobject *kobj,
+ 				ret = tlmi_save_bios_settings("");
+ 		}
+ 	}
+-	if (!ret && !tlmi_priv.pending_changes) {
+-		tlmi_priv.pending_changes = true;
++	if (!ret) {
++		char *s;
++
++		if (!tlmi_priv.pending_changes)
++			tlmi_priv.pending_changes = true;
++		/* Update setting so read back shows correctly */
++		s = kstrdup(new_setting, GFP_KERNEL);
++		kfree(setting->current_value);
++		/* if kstrdup fails, show will handle null value */
++		setting->current_value = s;
+ 		/* let userland know it may need to check reboot pending again */
+ 		kobject_uevent(&tlmi_priv.class_dev->kobj, KOBJ_CHANGE);
+ 	}
+@@ -1258,6 +1252,7 @@ static void tlmi_attr_setting_release(struct kobject *kobj)
+ 	kfree(setting->name);
+ 	kfree(setting->display_name);
+ 	kfree(setting->possible_values);
++	kfree(setting->current_value);
+ 	kfree(setting);
+ }
+ 
+@@ -1450,6 +1445,7 @@ static void tlmi_free_attr_record(int i)
+ 	kfree(tlmi_priv.setting[i]->name);
+ 	kfree(tlmi_priv.setting[i]->display_name);
+ 	kfree(tlmi_priv.setting[i]->possible_values);
++	kfree(tlmi_priv.setting[i]->current_value);
+ 	kfree(tlmi_priv.setting[i]);
+ 	tlmi_priv.setting[i] = NULL;
+ }
+@@ -1469,6 +1465,8 @@ static void tlmi_release_attr(void)
+ 		kobject_put(pos);
+ 
  	kset_unregister(tlmi_priv.attribute_kset);
++	/* Clear up settings array */
++	memset(tlmi_priv.setting, 0, sizeof(tlmi_priv.setting));
  
  	/* Free up any saved signatures */
--	kfree(tlmi_priv.pwd_admin->signature);
--	kfree(tlmi_priv.pwd_admin->save_signature);
-+	if (tlmi_priv.pwd_admin) {
-+		kfree(tlmi_priv.pwd_admin->signature);
-+		kfree(tlmi_priv.pwd_admin->save_signature);
-+	}
- 	if (tlmi_priv.pwd_system) {
- 		kfree(tlmi_priv.pwd_system->signature);
- 		kfree(tlmi_priv.pwd_system->save_signature);
-@@ -1495,8 +1507,9 @@ static int tlmi_validate_setting_name(struct kset *attribute_kset, char *name)
+ 	if (tlmi_priv.pwd_admin) {
+@@ -1707,9 +1705,8 @@ static int tlmi_analyze(struct wmi_device *wdev)
+ 	 */
+ 	for (i = 0; i < TLMI_SETTINGS_COUNT; ++i) {
+ 		struct tlmi_attr_setting *setting;
+-		char *item = NULL;
++		char *item = NULL, *value;
  
- static int tlmi_sysfs_init(void)
- {
--	int i, ret;
-+	int i, ret = 0, auth_ret = 0;
- 
-+	guard(mutex)(&tlmi_mutex);
- 	tlmi_priv.class_dev = device_create(&firmware_attributes_class, NULL, MKDEV(0, 0),
- 			NULL, "%s", "thinklmi");
- 	if (IS_ERR(tlmi_priv.class_dev)) {
-@@ -1524,14 +1537,15 @@ static int tlmi_sysfs_init(void)
- 		if (!tlmi_priv.setting[i])
- 			continue;
- 
-+		if (ret) { /* We had a critical failure. Just clean up */
-+			tlmi_free_attr_record(i);
-+			continue;
-+		}
-+
- 		/* check for duplicate or reserved values */
- 		if (tlmi_validate_setting_name(tlmi_priv.attribute_kset,
- 					       tlmi_priv.setting[i]->display_name) < 0) {
--			kfree(tlmi_priv.setting[i]->name);
--			kfree(tlmi_priv.setting[i]->display_name);
--			kfree(tlmi_priv.setting[i]->possible_values);
--			kfree(tlmi_priv.setting[i]);
--			tlmi_priv.setting[i] = NULL;
-+			tlmi_free_attr_record(i);
+-		tlmi_priv.setting[i] = NULL;
+ 		ret = tlmi_setting(wdev, i, &item);
+ 		if (ret)
+ 			break;
+@@ -1720,9 +1717,6 @@ static int tlmi_analyze(struct wmi_device *wdev)
  			continue;
  		}
  
-@@ -1539,9 +1553,14 @@ static int tlmi_sysfs_init(void)
- 		tlmi_priv.setting[i]->kobj.kset = tlmi_priv.attribute_kset;
- 		ret = kobject_init_and_add(&tlmi_priv.setting[i]->kobj, &tlmi_attr_setting_ktype,
- 					   NULL, "%s", tlmi_priv.setting[i]->display_name);
--		if (ret)
--			goto fail_create_attr;
-+		if (ret) {
-+			kobject_put(&tlmi_priv.setting[i]->kobj);
-+			continue; /* use loop to clear remaining items */
-+		}
- 	}
-+	/* Check if we had an error during the attribute creations */
-+	if (ret)
-+		goto fail_create_attr;
- 
- 	ret = sysfs_create_file(&tlmi_priv.attribute_kset->kobj, &pending_reboot.attr);
- 	if (ret)
-@@ -1561,39 +1580,63 @@ static int tlmi_sysfs_init(void)
- 	tlmi_priv.pwd_admin->kobj.kset = tlmi_priv.authentication_kset;
- 	ret = kobject_init_and_add(&tlmi_priv.pwd_admin->kobj, &tlmi_pwd_setting_ktype,
- 				   NULL, "%s", "Admin");
--	if (ret)
--		goto fail_create_attr;
+-		/* Remove the value part */
+-		strreplace(item, ',', '\0');
 -
-+	if (ret) {
-+		kobject_put(&tlmi_priv.pwd_admin->kobj);
-+		tlmi_priv.pwd_admin = NULL;
-+		auth_ret = ret;
-+	}
- 	tlmi_priv.pwd_power->kobj.kset = tlmi_priv.authentication_kset;
- 	ret = kobject_init_and_add(&tlmi_priv.pwd_power->kobj, &tlmi_pwd_setting_ktype,
- 				   NULL, "%s", "Power-on");
--	if (ret)
--		goto fail_create_attr;
-+	if (ret) {
-+		kobject_put(&tlmi_priv.pwd_power->kobj);
-+		tlmi_priv.pwd_power = NULL;
-+		auth_ret = ret;
-+	}
+ 		/* Create a setting entry */
+ 		setting = kzalloc_obj(*setting);
+ 		if (!setting) {
+@@ -1733,10 +1727,31 @@ static int tlmi_analyze(struct wmi_device *wdev)
+ 		setting->wdev = wdev;
+ 		setting->index = i;
  
- 	if (tlmi_priv.opcode_support) {
- 		tlmi_priv.pwd_system->kobj.kset = tlmi_priv.authentication_kset;
- 		ret = kobject_init_and_add(&tlmi_priv.pwd_system->kobj, &tlmi_pwd_setting_ktype,
- 					   NULL, "%s", "System");
--		if (ret)
--			goto fail_create_attr;
-+		if (ret) {
-+			kobject_put(&tlmi_priv.pwd_system->kobj);
-+			tlmi_priv.pwd_system = NULL;
-+			auth_ret = ret;
++		/* validate and split from `item,value` -> `value` */
++		value = strpbrk(item, ",");
++		if (!value || value == item || !strlen(value + 1)) {
++			pr_info("Incorrectly formed attribute %s\n", item);
++			kfree(item);
++			kfree(setting);
++			continue;
 +		}
- 
- 		tlmi_priv.pwd_hdd->kobj.kset = tlmi_priv.authentication_kset;
- 		ret = kobject_init_and_add(&tlmi_priv.pwd_hdd->kobj, &tlmi_pwd_setting_ktype,
- 					   NULL, "%s", "HDD");
--		if (ret)
--			goto fail_create_attr;
-+		if (ret) {
-+			kobject_put(&tlmi_priv.pwd_hdd->kobj);
-+			tlmi_priv.pwd_hdd = NULL;
-+			auth_ret = ret;
++
++		/* On Workstations remove the Options part after the value */
++		strreplace(value, ';', '\0');
++		setting->current_value = kstrdup(value + 1, GFP_KERNEL);
++		if (!setting->current_value) {
++			ret = -ENOMEM;
++			kfree(item);
++			kfree(setting);
++			goto fail_clear_attr;
 +		}
- 
- 		tlmi_priv.pwd_nvme->kobj.kset = tlmi_priv.authentication_kset;
- 		ret = kobject_init_and_add(&tlmi_priv.pwd_nvme->kobj, &tlmi_pwd_setting_ktype,
- 					   NULL, "%s", "NVMe");
--		if (ret)
--			goto fail_create_attr;
-+		if (ret) {
-+			kobject_put(&tlmi_priv.pwd_nvme->kobj);
-+			tlmi_priv.pwd_nvme = NULL;
-+			auth_ret = ret;
-+		}
-+	}
-+	/* If one of the auth entries fail, we'd best go and clean up */
-+	if (auth_ret) {
-+		ret = auth_ret;
-+		goto fail_create_attr;
++
++		strreplace(item, ',', '\0'); /* Remove the value part */
+ 		setting->name = kstrdup(item, GFP_KERNEL);
+ 		if (!setting->name) {
+ 			ret = -ENOMEM;
+ 			kfree(item);
++			kfree(setting->current_value);
+ 			kfree(setting);
+ 			goto fail_clear_attr;
+ 		}
+@@ -1748,6 +1763,7 @@ static int tlmi_analyze(struct wmi_device *wdev)
+ 			ret = -ENOMEM;
+ 			kfree(item);
+ 			kfree(setting->name);
++			kfree(setting->current_value);
+ 			kfree(setting);
+ 			goto fail_clear_attr;
+ 		}
+@@ -1879,6 +1895,7 @@ static int tlmi_analyze(struct wmi_device *wdev)
+ 			kfree(tlmi_priv.setting[i]->name);
+ 			kfree(tlmi_priv.setting[i]->display_name);
+ 			kfree(tlmi_priv.setting[i]->possible_values);
++			kfree(tlmi_priv.setting[i]->current_value);
+ 			kfree(tlmi_priv.setting[i]);
+ 		}
  	}
--
- 	return ret;
+diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
+index 8ced29253f40..54d5c3b8233e 100644
+--- a/drivers/platform/x86/lenovo/think-lmi.h
++++ b/drivers/platform/x86/lenovo/think-lmi.h
+@@ -104,6 +104,7 @@ struct tlmi_attr_setting {
+ 	char *name;
+ 	char *display_name;
+ 	char *possible_values;
++	char *current_value;
+ };
  
- fail_create_attr:
-+	/* Release any kobject items */
- 	tlmi_release_attr();
-+	kfree(tlmi_priv.pwd_admin);
-+	kfree(tlmi_priv.pwd_power);
-+	kfree(tlmi_priv.pwd_system);
-+	kfree(tlmi_priv.pwd_hdd);
-+	kfree(tlmi_priv.pwd_nvme);
- fail_device_created:
- 	device_unregister(tlmi_priv.class_dev);
- fail_class_created:
+ struct think_lmi {
 -- 
 2.43.0
 
