@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364389;
-	b=2O90vrNP/pNTWkXFVKnnRYE3GfzJOXJa7I9NUHUHcRhMGyftIExob7O7lyI9CVf3g5O+
-	 xrvp+hNtQpZfUM0csCwRt/GAZPpC+HSz/L8v1en6imcAvfU1xQpTOrGLkb8rri/eiAWXx
-	 SnQNk/Ju5ErwhKdwRbtJcvJvYSNBvYZGo10uGpyjyhMEFDtW74x2fh6Qn126wuqfrjMDz
-	 v/gwsKi2xOVwQ0q8GxR5hh8ivsruRi0+sm0VIzBFmJIk2jAfU3TvB7gv9agMg3FN7z15H
-	 FYFUYHYHawleXUkkrcU+AWkwj6khUdEqi6PwwPH/UBQXjGpm7ozhQ+4kuURzQAvSu/w==
+	t=1796364392;
+	b=x6rczE8c+jPnV6x87Ipw2BT07n40TiufD9gNu8qqacj7aPzg7yvlct7wlqhbD7CvV5P0
+	 l/xYMTR4sdWtIrO8na4+4Wnup3Lji50kuuh9Solx0p8Pw63pPvsHa6LJ6UeQxUjLfll6p
+	 tL+qEHq5RYAoSibhwIrSgOjlVCII8TtFqwFBzLPR5FDT8qtA77tfXhEj2EamHCQuycgTg
+	 VRybbolG21f43w+J494ReukdHAjJaMyA7NwEJlSIKhrjEd0iSBNTCWET6cRqGaumPTtrn
+	 BXp9tXvDjhH3AUadGk1m7ClXhsGLfYviSBkuuxRB208FbcUR9Qd+uvbuB1tSqaztkkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364392;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o49Az/X7nnRMbCTvuIgrTpIjxf+w39CY1NNO3CjBfDA=;
-	b=dnT7Uxa4symLW2himGgRKdSpgu2skeTT6YV3EYpGVgOGxRAbUYdleo7PbybngY9m9j1+
-	 K5Biw41svsr3YYy/1VT0a1xGcIllI27wcHEUcYvw9yO77aiJpfFSVrd17+fY0UddMsIFi
-	 o/VMHX8Ceu9mUm9S2wu7n4q35FASzS89bQ0h0WPDL8xabCuwnjDWgGKJEFXqU0IucKx3w
-	 sA0zKmjjy3XXuBo1Cx/AxtL41/ykcORpM2r+VNljY0E/gXiQtZABEtuUAPdcp2o5rjgOH
-	 PbhlbDrqMItyQUfYhZ0SEXlS+1MOdEbehE8g2gvkgiCEcizvWI8DBBuAyS9B5spVY3Q==
+	bh=lX4a0Ka8ixKkPEy+ySSNBY0xRQ2Dwb5GC2sClh81gUM=;
+	b=LRpvjK8dI3XrJ4XB34w/QcfMGhWyAalXEFz2fZfBgh48Frc/nvt4WbOqvWWpfcMyMKWO
+	 VeKoGuWmT/syLwI5S8h5PqfZ17WrEhNsAym3MBGzyQyQUh1X8s2sRHCUr57FLBYWWAYOM
+	 lsT06olPM2uRrNCbZVIp+V48SWL7QgKyO5QH41n6wH0EUSND+Hg5ElrvuAJwAq2GbhSb9
+	 7dmYeK6HoCj+M8QWaiPadfnn9U28YISoCO8JSh9X0QeJORmRrPvCJ9VuR0Veb8YbrGZEu
+	 WHkghzmcpBfilGb3nuBqoWLM4/QXPqmm6l/JDzqmWYrLxo7C2qbAB6vba3t6druiNhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+CSUroV;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CmkpbggV;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5996B606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5996B606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068ED606A693
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 068ED606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K+CSUroV
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c37d986d43so344979e87.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:06:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CmkpbggV
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so489661e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:06:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796364387; x=1796969187; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796364390; x=1796969190; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=o49Az/X7nnRMbCTvuIgrTpIjxf+w39CY1NNO3CjBfDA=;
-        b=K+CSUroV5l9v2puknTQt4w8pbFtMPmR9kj5WbIxT5iiwGQCmrGOnIUaZV5MsJWh0AX
-         EZGcdte8I2W5euDLvRFWk3VhB3RrrPqk1UVDjNFoVqsVfWfuIUOiGqV9VJ++bE9rMJ7Z
-         K8869jpPrOhI3n3NEI1RfxhGXdYOTZVaWJAG9KCHC9jybxvew6/m5l1CR2HV/v9V31P9
-         wRRRqWI9zRnMtSjtGBvzzsGiAKohs5w0gk1qA9mO4G4L09hPHV4bGr6WqjHy749rDYxt
-         tnnOel+Yj0zT4fNBgMb2en/iUtP8MBJSHKLAcrIzSPlFaBZ5JMSu1GbiGIhxp9dD/HWE
-         /OvQ==
+        bh=lX4a0Ka8ixKkPEy+ySSNBY0xRQ2Dwb5GC2sClh81gUM=;
+        b=CmkpbggVYGDDtTW6gaTCs2W7Sy+OsnCazU94uJHACa5lux9s5vLYPrzCAUNJWz/366
+         nd8Te+tW7Dn/BoEI71zkX0exlm5jYdA7xLydKxc2+kbTNN0PYWygIxbi5zgHtD6Zjz/u
+         S7AHRWLxyYemqG6XwgGH7kFsfF2Zxd2YOuiNrbhPd50+Rh7FdlZocHzgvEWp2xBCfV9g
+         kWLWQ9XJ6P57Sy+us04L0p/TMptO5i5T9RnuDLs069O5cE85Ug4hVXPwr7CZoPD9LV74
+         hGRa7/ZN9lRjHKMs/zqa0HQJufz+hDeFwjmH2Xjzi1zQ2P+GFrZPnCY095l1uSokTzgQ
+         /RmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364387; x=1796969187;
+        d=1e100.net; s=20260707; t=1796364390; x=1796969190;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o49Az/X7nnRMbCTvuIgrTpIjxf+w39CY1NNO3CjBfDA=;
-        b=LZZ1ihhxk3kLIhimncrqPgFuJUcHqnUo7bT855Gwuqngxjw4WVC8VSe2o8Pi4ohNuj
-         9KqRoiKoQufFLB2KyMu9ELCjVEQxJdgQ0x+R1gusIYJd/fgd4UXE/Bd9attf6PPixIuq
-         8BEwatrbzRhquNc8/Sck0GYNwsU9QmasWs94n3xSnE8UlICCvKV0+4DUXnvJwxyLBojo
-         PL9W7WeDL2kA9ZEAjWmDq4a9QhoN2459KszTq8P/bCbK+WEl2x9rB3WSGs9XV3KhkCda
-         9uyIdyH5OvO23HN43en+523Xp/ue9D0lijCF5QUbVbN3aK9VFO4PLw8xV/mpohoQSefN
-         61pw==
-X-Forwarded-Encrypted: i=1; AL+hErGq7IbEPguJhiN4Ax/FI8fvlX2XylKHLgDlvTFXofN4uTHlus2rAjY0Ex6qmxMdBTT3nnSGV8SlAi8JxkU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/+C6zSy3l4grruQj8xiK6m2ZHcC46iga1ybycXMNyO+eFtCWp
-	aUTBECyyEobqPUZrGbshVQnVHcUPxwSrMJVfWB684Gw6MHa5yaW25F5w
-X-Gm-Gg: AZFdTZe8kua1G/9BH9tbd2wWIZWlZy7CY6OId6XATl/4m5sY3wT7nFqVfckmylFP32i
-	uMOl+yAajhDmvdI9c2qEEvWI6J5wevn+XLKB//Ig4dFhVqzPLsFyY525FTiZURsuiQHaUiPhb5J
-	weFs9PalAfDX+mbh3npmoP9+wam9arrs2H22JUE5/y4rIyom+vTZqLLyktCI2zCgKTdrwB0kwNi
-	nsFF/ri+ldK1aBlrjkaROCtNeLpBibHY/Z7NLDAtsdSSblx4r42NjzQ41mKPjebPRcIl0ecD7Vs
-	Xod2KcY6lHHD2+YH7Te2B09Z+AFEzGWu0qGkJa4QwoKUjobWp3Whd1Qq6fG+LKdqpUq/TEoqjnf
-	4Wyy3m729UgJGfXrhSDlq/0h52AWMBKwAYonq/HX0hMPqLTo6ZXtNqTwAjC5ECLgAjKexuFEvZm
-	yW1cuJSVDrmknFXFvGuqE8uaRItoPqX6IALGZWoTXCGN156lOZ4DwkZktj7sEHh0P9gq42oxCO0
-	qg0JsGM7PyyiS4bB6K8uW1lOVL3W4u6X72UCjrQHbqssGBh/9pgTqKE1mJlG+WJG4Rxa8nY12aD
-	p3dpLZIvkK7meN3h0H+K8DK7BPGUAIwrdjq2LSZxPuc+8WH1tZjQOUrO0whkIneVpkgI+kvLSpz
-	NZAmNp6ySkg==
-X-Received: by 2002:a05:6512:b0b:b0:5c0:d7c:7a1 with SMTP id 2adb3069b0e04-5c386168e53mr234768e87.25.1796364387464;
-        Thu, 03 Dec 2026 22:06:27 -0800 (PST)
+        bh=lX4a0Ka8ixKkPEy+ySSNBY0xRQ2Dwb5GC2sClh81gUM=;
+        b=JOEY3pQRENzrKpc1ZfQ8fThu87tmy8Y6x/UrOrepBsKZb3hIrwZF0Jqu5OWuvZAOlE
+         s7a6IpcEyKLZ1RQJyaNWzlRIWaWvdbvLZkqPrEju5fMkQrcDQG+hUwwJiRlqVdua5slf
+         YdC+z5ne3cQly1gcTDlxIetgyfVfvrB3StG6ofT7/JehKam2ETmQIcOWc2AjOXbv1gw8
+         gWDSMqkMWl9mdRaBYHYMCbrmGneKVu7GQ4lLu+zkSa69nKGDoHKPqY+swKPbKudXv8ME
+         FrngA8ZH+uSZkDsGsMcWKJGkdqSo4admgs1EE8+4eEQ3QY6cVIOQTOAW5eGJpNRG6Ko0
+         305w==
+X-Forwarded-Encrypted: i=1; AL+hErEifPM/OKo8YOpNKtyWTD35nF0w9wjIzrfgWZMr0q/WJq8Pkc/CaiBwUm/1AqyndlfhmBh5OX0AKyNuIrw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tZTp58QKB0627scVhBQuNxQkEFBQ/ETARo0uD1HjHL8b2yRCV
+	uO8Pr9ri2eYv+kcVBa6Rn2+/zgTYgWliMFptxE6JkmSPaPMNItuUEq2R
+X-Gm-Gg: AZFdTZf/MOhfd/BMr0OUXru18S6D8WBMYi+DhtcmtoGvWQfuAbF0jKKfhwLuFcwSKSb
+	0k6uWS6VsdJ8MwtBm2fcMtLKgOxYBpcnZFHja0/AbUUdvcDCTmeIuioSKQ36RqVorlLHIdzV4Tg
+	+I6LYJrz/PzExjwnfXWz+OB9dSe64QqslfLgSJLhvSmSC2rNgh/bN5glYrd8UYLqAB7teluR23k
+	C20geft6kOxigQH3DFwJmT4bfSfDHTbOXd6fVmv0lDmnItv9GJ0/JOPg+FXIlNVeb7wIqas3g3L
+	80SQ/8wKzdmDWFEvLNh4P2f+exmpU8A+aqpu6qq4O/4OBvZV2n8oSJ5H5v8r8tCKGcUgmwa4eXT
+	EazgIwMFYBu6APIcXzP/20ni/qF7W68wfXOy0WntjeXHlGuuKw1vTOP2ktqH71aeLOMDIpM7bE1
+	O77Pgw94rTE64uiuhk+pfEK+OOFWrRRu5uE2sP0plAbv30rQEChpoW5M7ZiwriHKTo/i4O1LhKL
+	XfydDzuuKwk4tBbzmaNI4NnwATZiR8gmH/UvObqJjmr2WZy/EYicHxW/H9ptMrsjColZmIT4p2j
+	OG0sMRDJhaN6J/76jycfKImuUFADlX1olNfO7pxSBMBoFkpsSa3882P675oF7P5WiNGnqBXE9TG
+	MUXIbcx5COw==
+X-Received: by 2002:a05:6512:3f05:b0:5c1:49fa:a741 with SMTP id 2adb3069b0e04-5c3861f4118mr167260e87.51.1796364390158;
+        Thu, 03 Dec 2026 22:06:30 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm340857e87.69.2026.12.03.22.06.26
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm340857e87.69.2026.12.03.22.06.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:06:26 -0800 (PST)
+        Thu, 03 Dec 2026 22:06:28 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>,
@@ -96,9 +96,9 @@ Cc: linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	mfd@lists.linux.dev,
 	dri-devel@lists.freedesktop.org
-Subject: [PATCH v8 1/4] dt-bindings: leds: Document Skyworks AAT2870
-Date: Fri,  4 Dec 2026 08:06:02 +0200
-Message-ID: <20261204060605.20688-2-clamor95@gmail.com>
+Subject: [PATCH v8 2/4] backlight: aat2870: Derive brightness steps from max current
+Date: Fri,  4 Dec 2026 08:06:03 +0200
+Message-ID: <20261204060605.20688-3-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204060605.20688-1-clamor95@gmail.com>
 References: <20261204060605.20688-1-clamor95@gmail.com>
@@ -113,147 +113,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document Skyworks AAT2870 LED Backlight Driver and Multiple LDO Lighting
-Management Unit.
+The AAT2870 allows only 32 steps of brightness, with this amount defined
+by the maximum supported current. Remove the need for max_brightness by
+calculating the allowed number of steps from the maximum current.
 
-Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org> # for backlight
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org>
+Reviewed-by: Griffin Kroah-Hartman <griffin@kroah.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../bindings/leds/skyworks,aat2870.yaml       | 124 ++++++++++++++++++
- 1 file changed, 124 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
+ drivers/video/backlight/aat2870_bl.c | 35 +++++++++-------------------
+ 1 file changed, 11 insertions(+), 24 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
-new file mode 100644
-index 0000000000000..3f3f3058af52d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
-@@ -0,0 +1,124 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/leds/skyworks,aat2870.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: AAT2870 LED Backlight Driver and Multiple LDO Lighting Management Unit
-+
-+maintainers:
-+  - Svyatoslav Ryhel <clamor95@gmail.com>
-+
-+properties:
-+  compatible:
-+    const: skyworks,aat2870
-+
-+  reg:
-+    maxItems: 1
-+
-+  enable-gpios:
-+    description: GPIO connected to EN pin.
-+    maxItems: 1
-+
-+  vin-supply:
-+    description: Regulator providing power to the "IN" pin.
-+
-+  backlight:
-+    $ref: /schemas/leds/backlight/common.yaml#
-+    unevaluatedProperties: false
-+
-+    properties:
-+      compatible:
-+        const: skyworks,aat2870-backlight
-+
-+      led-max-microamp:
-+        minimum: 450
-+        maximum: 27900
-+        default: 27900
-+
-+      skyworks,channels:
-+        description: layout of active channels, where each bit represents
-+          one of 8 channels.
-+        $ref: /schemas/types.yaml#/definitions/uint8
-+        default: 0xff
-+
-+    required:
-+      - compatible
-+
-+  regulators:
-+    type: object
-+    additionalProperties: false
-+
-+    properties:
-+      compatible:
-+        const: skyworks,aat2870-regulator
-+
-+      in-ldo-supply:
-+        description: Phandle to parent supply of regulators populated under
-+          regulators node. They all share same parent.
-+
-+    patternProperties:
-+      "^ldo-(a|b|c|d)$":
-+        $ref: /schemas/regulator/regulator.yaml#
-+        unevaluatedProperties: false
-+
-+    required:
-+      - compatible
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        led-controller@60 {
-+            compatible = "skyworks,aat2870";
-+            reg = <0x60>;
-+
-+            enable-gpios = <&gpio 139 GPIO_ACTIVE_HIGH>;
-+            vin-supply = <&vdd_3v3_vbat>;
-+
-+            backlight {
-+                compatible = "skyworks,aat2870-backlight";
-+
-+                skyworks,channels = /bits/ 8 <0xff>;
-+                led-max-microamp = <27900>;
-+            };
-+
-+            regulators {
-+                compatible = "skyworks,aat2870-regulator";
-+
-+                in-ldo-supply = <&vdd_3v3_vbat>;
-+
-+                ldo-a {
-+                    regulator-min-microvolt = <1200000>;
-+                    regulator-max-microvolt = <1200000>;
-+                };
-+
-+                ldo-b {
-+                    regulator-min-microvolt = <3300000>;
-+                    regulator-max-microvolt = <3300000>;
-+                    regulator-always-on;
-+                };
-+
-+                ldo-c {
-+                    regulator-min-microvolt = <1800000>;
-+                    regulator-max-microvolt = <3300000>;
-+                    regulator-boot-on;
-+                };
-+
-+                ldo-d {
-+                    regulator-min-microvolt = <2700000>;
-+                    regulator-max-microvolt = <2800000>;
-+                };
-+            };
-+        };
-+    };
+diff --git a/drivers/video/backlight/aat2870_bl.c b/drivers/video/backlight/aat2870_bl.c
+index 5af36d3784f11..ea955b55bca18 100644
+--- a/drivers/video/backlight/aat2870_bl.c
++++ b/drivers/video/backlight/aat2870_bl.c
+@@ -20,22 +20,9 @@ struct aat2870_bl_driver_data {
+ 	struct backlight_device *bd;
+ 
+ 	int channels;
+-	int max_current;
+ 	int brightness; /* current brightness */
+ };
+ 
+-static inline int aat2870_brightness(struct aat2870_bl_driver_data *aat2870_bl,
+-				     int brightness)
+-{
+-	struct backlight_device *bd = aat2870_bl->bd;
+-	int val;
+-
+-	val = brightness * (aat2870_bl->max_current - 1);
+-	val /= bd->props.max_brightness;
+-
+-	return val;
+-}
+-
+ static inline int aat2870_bl_enable(struct aat2870_bl_driver_data *aat2870_bl)
+ {
+ 	struct aat2870_data *aat2870
+@@ -69,10 +56,11 @@ static int aat2870_bl_update_status(struct backlight_device *bd)
+ 	dev_dbg(&bd->dev, "brightness=%d, power=%d, state=%d\n",
+ 		 bd->props.brightness, bd->props.power, bd->props.state);
+ 
+-	ret = aat2870->write(aat2870, AAT2870_BLM,
+-			     (u8)aat2870_brightness(aat2870_bl, brightness));
+-	if (ret < 0)
+-		return ret;
++	if (brightness) {
++		ret = aat2870->write(aat2870, AAT2870_BLM, (u8)brightness - 1);
++		if (ret < 0)
++			return ret;
++	}
+ 
+ 	if (brightness == 0) {
+ 		ret = aat2870_bl_disable(aat2870_bl);
+@@ -143,15 +131,14 @@ static int aat2870_bl_probe(struct platform_device *pdev)
+ 	else
+ 		aat2870_bl->channels = AAT2870_BL_CH_ALL;
+ 
++	/*
++	 * The maximum number of brightness steps is determined by the max current.
++	 * The aat2870_current enum maps directly to the allowed brightness steps.
++	 */
+ 	if (pdata->max_current > 0)
+-		aat2870_bl->max_current = pdata->max_current;
+-	else
+-		aat2870_bl->max_current = AAT2870_CURRENT_27_9;
+-
+-	if (pdata->max_brightness > 0)
+-		bd->props.max_brightness = pdata->max_brightness;
++		bd->props.max_brightness = pdata->max_current;
+ 	else
+-		bd->props.max_brightness = 255;
++		bd->props.max_brightness = AAT2870_CURRENT_27_9;
+ 
+ 	aat2870_bl->brightness = 0;
+ 	bd->props.power = BACKLIGHT_POWER_ON;
 -- 
 2.53.0
 
