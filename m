@@ -1,49 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383603;
-	b=0tXoRl04SqP8jZo7K6fktTvCFbj7IIxBwI4up0Ck3N0sdNQyWrnR0+ml9RiVVg7ZhEZg
-	 3Mm2tl7FTyGyGZgEJU5t/Pu+Vxgynocwj/5FMTEOhtgY/0WfD8hC1HuVHMu/uFr/plF6K
-	 0ypBB//OAzayHqdIzYxdBXoajrbTZ0lkIoNU7IjS9QP1EzI3jqgFram0e4+MhEEm8ZUOj
-	 KX7urpL2U37v6X0ADASU35lJxOVkiJhd7mjPTr0o8gLPIqfmUw85ZdPNHcrcHy8iMxDWC
-	 jx/iB+KmT4ZcsWhqZncTdp1VPMirS2CAEWF7OPGshPksAMh8/iebhEzhvwyifAKKpjg==
+	t=1796383613;
+	b=debpz8LuhZM0wnbVHkhirVlSu1I1jrVcIw7AaBpZeFhIQv9uZLBTO53H2ykApowCi8Q3
+	 ODFKNJnlakFz1HLm7sO69wcvm3e8CFtA9pVko9a4wjJ8vMqo/cSDdIY/cbvpbSJAn9LBm
+	 WcJtzyqoY4rt4KPfJxx3MDMKH1Wbr93YreQpzzflTsXfCvxBDJ+TqmHsJbrx5XjhA/W02
+	 L748w60E3KEXETwIjd3BG3r1KeRutbX6u08yymcM7o90hbYX5w2LaBZJZjjcBv62ZBK7W
+	 XMi+sFLMwj9WUU38YA7z8/TZo8pA3MfA+xVp2sM0MipeJpMIdZqFZs7CUi/UlsZqxNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383603;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7hIS+ItrFHN1D+u+cGtlUJG8Fy3MwNt0YiT6d0qN4V0=;
-	b=hpFned1/IsMuGNceoxg6iFccIG19M/ydej6Zihhx7iBHlVmYjqE3hKMc2CwZDevaAaMS
-	 FjuQV5QWtgJ1wUfm0Pze42P5FJVHF2kOBxqQ4JGXrpEbapKUGN2cLBQ2BnqnVPH7rRuzy
-	 2dWJnLejA4HFYLjvLmremGMtlB/kzX6rWp3DF9Vqspm7CZp65pMumZWNk6/wurcS/93Ta
-	 y7hRPb+ngZDQl4iYPgqKu8XKacbXIuXLyDnETADLqsbmwE/DECXawSyIIFJmtQdu82CqH
-	 EcatNFpsGIE8Q/YQ7WWXpguANINYvr82/5SJ98/uCMlmf4RQUvqqMqZwUmaeuhgZT+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DtGGJVDALbCmDaB65pzfSP4sh2ZreLJxPZV0Xth656g=;
+	b=UYPmUdcyQvy0P2C1dG4KZXvF2YAnbVv2mirRzpYPMkJ2+CWOCedjlgJwbhltvLX2wbr2
+	 wPlETv4UF9/RKZmVMpKoVJpNgxCIszHl6ACJwedItDTfYg/JMkiPlihZSTzNO0+Mc6SsB
+	 ln7ssGtAimpK3ma0QKcvAOpsikwhJK5H+FkCyW3ARaAo5Lu0vh744v1hrc/NnjhQDDHGq
+	 f4IZoV8Q2hjlPOgebqBZuU8AoimjXXz9CapqyA5icGAeeJd/3/3gk+7byoooxNNMLOn1g
+	 4oPSYaM8V7gg6DKOOtFjR3pXceLtukrrkLVnrsWrKiTzuP5DRFXAMIuwHU6jZiXad9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kV4hfs3N;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70BA3606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BA3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V27Sz4Yo;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7203606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7203606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kV4hfs3N
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C2B3614BF;
-	Fri,  4 Dec 2026 03:26:39 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9032B3F632;
-	Fri,  4 Dec 2026 03:26:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796383602; bh=THwWKcQceXFRVUAuklR4X7qoQ4pVOODi0RQb6Qcy4KU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kV4hfs3NJfisAG88ypPC/i46Pf+/NkP547mHZK18aQJko5vYfJfkA0p8CJ+sUbuhK
-	 bXfdUlWNJwrSOI7Kuur2fFddpfnXjpgOXNU0KrjDodr/VTHNCm8wwq+pKjNWm7IYxm
-	 IPBjjYT42CihEtIHRnFgwBQw2IcyYr5qXI1EsP7k=
-Message-ID: <9d2bf68d-5855-457c-bd61-fc8e72d4c7fe@arm.com>
-Date: Fri, 4 Dec 2026 11:26:36 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V27Sz4Yo
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f05bc71e01so5812235ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:26:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796383612; x=1796988412; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DtGGJVDALbCmDaB65pzfSP4sh2ZreLJxPZV0Xth656g=;
+        b=V27Sz4Yo0+IMUGFSpUeue6QDM1pXkXdONAj/BKnnbD3bzLbEkzEQNCTBgxdak9yepO
+         3OW49/iJQ6jYsTOpehPr2zuL2hnLatc5mnuQFSQ5yVasCqgEBE5E6pHTU2iK2nxTLW8u
+         X06Js2i2vr8wugut9u/jY76VXoGXXtNZDZb4XBW/111irs1mtskyHjZIZrn5KrI7Uo6n
+         4SL6wcg7600jBU9yx036DUkJpj8Ek+reCiDdfSj07pFJ7y1WCBpb0m2PVOrghmONJL+J
+         kQQYZ1Pj+bUMB0jYV0UKNhqlFrg/3rS/sUGMG2CN/odG32CJqoKXa7gAe69WtikRVKsA
+         UqYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383612; x=1796988412;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DtGGJVDALbCmDaB65pzfSP4sh2ZreLJxPZV0Xth656g=;
+        b=lveMO5RXhFguoaSwCjkskSQjcMZ+05n4c+lKtH/T41jWZU5vQQT3WHy/gxoBTHswPx
+         D5aocg3FNyjm3NicNdXCPqoNH8UgvHYILrIEWvdH5fldfyR0G7JeOSL49HAmiMdwOi8j
+         qkhGwC6Ido/2wHADyJKH/XET82vsIW19E6MOWOErJ3N4A7YiJ+MtnTGzh4ooo09WDJ5L
+         O5LrSue+F49pDbLy7fG6QW9BQbOH3/sAWMSo0XJusMZFPjJSM4ArbBjDRG6q2OBvGSnk
+         D4PY9hJbTmXitMBux73whMX1Q5OTvbbN2O6ucqRM5PmD08cCfPKQr9PNv0MIIlKEIaAy
+         bmmQ==
+X-Forwarded-Encrypted: i=1; AL+hErEbjeoQZFbaN7OQZ1yRsvrTUF8yP8Rv16oGzU1C44rvsDY6q1T7G/0dEPwsHBTXhPohMpzarr6sbx0e7Ok=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YAPmq/FVsSS4U2YTPTOEPJBInWiXToDxQ1ZLXTb68We2/CBsm
+	/E6dRxMxJelTp8B+OxPHxcZ4XuycR1KtVuxzAfaPrGHs6NbMN7Bnu1g3
+X-Gm-Gg: AZFdTZfbRuDWmrvKgUxu6rMhAJ8lhenduG2R3wAXlRYE2Ip/imLSVjXlze1GExQxlyY
+	gdyWfV9P9FnWdE6mbTVq5+Uum5xMzYAucsEIRecQB1pjuK1BI1HGJxb9/0OBOwclYkGm7txbHMD
+	8eplrDXudoVFIgK96KIWX9Yjs21GxqzzoloIVekMWWL3+Ks/8ovyp5MCJv7tT9j0UOfDnZrnXXe
+	OoKoMZlb4slAhGkAEeHHwlpmcUw+QkjiFhzHHTtDBkTC038RRUget6V4fI5CSsATRaUvwr4Dn/s
+	LoPA5NynnpPfv+y5yYszii35B8oX1rv7ut4FIYe6+wbWk56s8v8K/Rzby6NAH9OBQYgNBONe19G
+	Ik7gmHmfJWmgGvFcMU7WCjVhQ24Atkv4vSuYDoKzzz4TMwwNyNooTdubJ7hfsdFVo1L0gETcWOq
+	M6+lTKqUUwG+ud2JPpA+fnnGJFnR4pfefQoSJLK/vOgogBqM0GLg1iXul954fqE5igzPxHvN4py
+	PdWFzk/uhuJzYBUVpVMdVfFVjh0Pv6sQuV1KFDeIYNqLaVPqHRZ1U+xvsNkbVycTusYawZodPrW
+	cTggjJSIwngbo9ocu/icKy5irJCK7hRazfb8ElZccYUfL1Wo3XwVdvzlkhbRh5SLGryEESw7OQw
+	P0NiCNc/k0IiMk+EB693wUOyiu/Ofg6kmIo6xZD8S/1p2
+X-Received: by 2002:a17:903:3886:b0:2ed:18cc:d3ac with SMTP id d9443c01a7336-2f1ba13c21amr15860845ad.16.1796383611879;
+        Fri, 04 Dec 2026 03:26:51 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa36fsm10124665ad.25.2026.12.04.03.26.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:26:51 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 0/2] ASoC: codecs: ak4xxx: Use devm_pm_runtime_enable()
+Date: Fri,  4 Dec 2026 18:26:24 +0700
+Message-ID: <20261204112626.63927-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,76 +102,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/panfrost: Unmask the interrupts of a re-enabled
- address space
-To: aiyengar1990@gmail.com, Boris Brezillon <boris.brezillon@collabora.com>,
- Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
- <adrian.larumbe@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261121-panfrost-mmu-as-mask-v1-1-13ffb84d5562@gmail.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261121-panfrost-mmu-as-mask-v1-1-13ffb84d5562@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 21/11/2026 19:05, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
-> 
-> Sashiko reported this in a review of an unrelated patch.
-> 
-> After an unhandled fault the AS is in as_faulty_mask and its interrupts
-> are masked. panfrost_mmu_as_get() re-enables the AS but writes
-> MMU_INT_MASK before it clears the AS from as_faulty_mask, so the
-> interrupts stay masked and the next fault on the AS hangs the job until
-> the scheduler timeout. Clear the bit first.
-> 
-> Fixes: ed7a34c57def ("drm/panfrost: Disable the AS on unhandled page faults")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/20260811215454.A1C8D1F000E9@smtp.kernel.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Reviewed-by: Steven Price <steven.price@arm.com>
+Hi all,
 
-> ---
-> Tested on a Mali-G31 (H616), 7.3.5 with 8a597d099b8b and e9672bf9382f:
-> a heap fault after an unhandled fault got no MMU interrupt and the job
-> timed out; with this patch as the only change it is handled at once.
-> 
-> Claude (Anthropic) wrote the patch and the commit message; I reviewed
-> them and tested as above.
-> ---
->  drivers/gpu/drm/panfrost/panfrost_mmu.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
-> index faa62643c..98d52aca4 100644
-> --- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
-> +++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
-> @@ -283,9 +283,9 @@ int panfrost_mmu_as_get(struct panfrost_device *pfdev, struct panfrost_mmu *mmu)
->  			 * disabled. We need to re-enable the MMU after
->  			 * clearing+unmasking the AS interrupts.
->  			 */
-> +			pfdev->as_faulty_mask &= ~mask;
->  			mmu_write(pfdev, MMU_INT_CLEAR, mask);
->  			mmu_write(pfdev, MMU_INT_MASK, ~pfdev->as_faulty_mask);
-> -			pfdev->as_faulty_mask &= ~mask;
->  			panfrost_mmu_enable(pfdev, mmu);
->  		}
->  
-> 
-> ---
-> base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-> change-id: 20261121-panfrost-mmu-as-mask-f5e7ba0994b9
-> 
-> Best regards,
-> --  
-> Arun Iyengar <aiyengar1990@gmail.com>
-> 
-> 
+This series converts the AK4458 and AK5558 drivers to use
+devm_pm_runtime_enable() and removes their redundant remove
+callbacks.
+
+Compile-tested only.
+
+Best regards,
+Phuc
+
+bui duc phuc (2):
+  ASoC: codecs: ak4458: Use devm_pm_runtime_enable()
+  ASoC: codecs: ak5558: Use devm_pm_runtime_enable()
+
+ sound/soc/codecs/ak4458.c | 14 +++++---------
+ sound/soc/codecs/ak5558.c | 14 +++++---------
+ 2 files changed, 10 insertions(+), 18 deletions(-)
+
+-- 
+2.43.0
 
