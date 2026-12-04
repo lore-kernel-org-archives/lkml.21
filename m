@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410116;
-	b=f1gCI6OJB6y2IKEshfwao7lY7ArRIgZ95v2xHLwt6l34YJf3lu75LwKGpE69sdL/K4EJ
-	 EzoAt5Q9F21UYJJQVgW1MWlc/D54hkUlRb71NHmXMR2DybktzrmnLt93r+g0zQSbbt/0S
-	 FRRGgVo9Nmg+Y+RL7iM09uBvVsnmD6E7hARRucfAZSSpPZaL2DMcnr8LiMa67klN3bk8r
-	 2h1eruh9jH+mhIM7wNwmkcYWMNg+IFENdYQd62CfgWFiX5/4p1z+er0Xa1DYVCNS1LSrY
-	 ALqWKywmF5gpOb5jMmxTZP1g/a/LF6bOg6uHxs7BN4xdHTWngb3n1lK5irQL5mHlBTQ==
+	t=1796410129;
+	b=2ny7fkGR0a7VQU7KVAZcdmKz5twIuv4rhuUDGQ3235xU5L70NWn4u+CTmOPoJuz+au7G
+	 cLowea+0UIJOKJht32OrmMsgIugFMLVWLXgfXqltq1DyQRZ7xCe0VFea4ZWTIf+tDJsjM
+	 voZHRKArb7uW7I5pbgdfBxQYHtsnZtrjTG/w068Sj+BZooApUCEoTI8fkXKTfJ3L8bxZr
+	 PBw1hfVlpzBCFnE1Vm3oaqmq4byO9fLp8sJg00JIz0JrAi8ay8vv8BoZATGVdlEBdlRrI
+	 NEoz3PxRYb39CoFX6+1QnuRmQVB6/qXHlnNxdos4jUFyVgCL83+UpBCBXlkw25WyRUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410129;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+nHUqN1mKsxEjRxg9p0xZBPBEXPTFPoca6qT8Uuh/UY=;
-	b=w4tgRQzjBe7P31pEHoOVeZLvt4ZFd0CRUlRltkdre4EiYZDi0CpDZPkvKTU6EzwqTHCU
-	 gwwTDnp9bjW3kcM6bxBIM5phCvG2JV4avsDkeMaVXtFNvYwVFfW+QrTD88CZTUBlyr+Vn
-	 ZTIrDsQfvbRv7wOZCiyyHkRaqOkS7870fIqHualaee/EqrD68RdNMZ9ObYN/9Vh0IhRby
-	 rD/y/w/W59Ln3WOmeVcbeR6QIbH6IlOMcOFbInUsN637wXjwzD5XYgjF+Yo6X+Woa78YC
-	 TfOKmlB5q8mN6D4tgf0zGS1te1S5W55bkox9GUuNkfbeH7HEQCAsDam/WWY3Lddplfw==
+	bh=/b9VwRZxocbFG/2EOKNYJDNcjjzwA9GZv9HZLh6DCCQ=;
+	b=w/vc+p9OdSaie2IOAfrqT+b564ve/5kj9hM+8ExXh2H+yz1djvgNBA6/RgvS/E/XtbC3
+	 ucPIRkd8HKv0G2OHYmRW6n889vjd+ISY6F3umCh8h3NmJW3WaDQsfaLeJBGLH95axzu75
+	 plpHgLRMzcll+r5GNkJv6m0HISlsG3529qzumt4aegdu+IDmUrNYoMQBYyPjwGJkgH02u
+	 irIzEOxYH1IeKb5aJKS/AyDk2EM+4X+shaLqALbaxlh92qglQTzAtsZB33C1mw/Jq80jN
+	 mOxmqGmkQRQizBhQ/RKMWbwmvGXt5Cb2zyjPs9zFH6vt6odZYok7KEDaYG2Vmx9qNRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5sKbry8;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yavgeVzU;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30578606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30578606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1F7606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:48:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1F7606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5sKbry8
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2247698c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:48:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yavgeVzU
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2309029c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:48:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410115; x=1797014915; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796410128; x=1797014928; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+nHUqN1mKsxEjRxg9p0xZBPBEXPTFPoca6qT8Uuh/UY=;
-        b=J5sKbry8CjYTot3xCvSCB2mhJkMAYUrFMuWW4US6ZIhaYDxYhx0R5eIYB7WaebjYvI
-         iBH0NgkYJrImbpp/Lx9IO6tWCGAN4bzlwveNoGX+PhrMnrC/D4Q1d61G43ylzf7+t6Hi
-         srCjYvHlAtGdcF/PCXuuF7xC4VpzyFQFmneR2Z+BTtMiahlN3FUFFkfTJM8LB+JYE6mM
-         MLFFdece/kpNrbwRZzb50a/NaAtEJJlNvOcE6lf43nw8Co2jn0TjMs+lNzFZvRaHV/my
-         kH250rng5oby66g2gEysgNQueftkveqrlRvOVhUXRG2q8N2E/ibiH+o5VfhpO4gFfbdB
-         F2TA==
+        bh=/b9VwRZxocbFG/2EOKNYJDNcjjzwA9GZv9HZLh6DCCQ=;
+        b=yavgeVzU0zkx9gATHfHUTMsDeIUGCvfqiYoUPDV4LkJ1c7M0nz28kCBlesa7bBANhA
+         Ok8n39xThyBu1PFafYjbf6W6oU7EWad2qSdTBQ420PK28+bGIdsWMVg34PYhvxLHrlwK
+         Yas3b8kfO/g/AbwwbE1rpdzwb+KNELtrpTgJmlBZ43kZFt3HI/hi0yL1B2vFCSNZck40
+         GNARRQBJ4FmIDoMkSptpg3O5vzZcVwmgzoMdNS5LpEL487CcS3Napgn/99S5gwh5Ruvz
+         dsMOI3bfGsx5doBoWGFyNRa9aGUHz/cUZimg7EyS48CQu5Pm/AbrnSnsi2su2S9pszlV
+         umew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410115; x=1797014915;
+        d=1e100.net; s=20260707; t=1796410128; x=1797014928;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+nHUqN1mKsxEjRxg9p0xZBPBEXPTFPoca6qT8Uuh/UY=;
-        b=svP4hztWJlYolVf+kwTQSBh0mj5LUk+pnQDCq2GDfvh1fCogiQkXVcZMwCRGR2Wrp5
-         eRS9ySPhNdYPyznkQGZ/FoOwr7p6g/ZeaAGUlV2HHUyKNfvrj4AmLspLMeAseteEF6e5
-         zXvKXq7oG/lDahuG0UFgpszQPzLn2iIqC8KLZMuIGilpkhwOIDkT8O89UV3OsAbYWg7V
-         ukKr+JFnl0x8gVCIKypYW/RNo1xe3IAF6ov8j35m3ki+bbdpH12M2+obiJidhsl2kS7m
-         yRMx7tfKBBkNtgoJVokNLCczB9nzbqSmZTx5H3ZamiWE3Be09omD1OvWoSmWqAVQdYzK
-         cwTA==
-X-Forwarded-Encrypted: i=1; AL+hErFcU4d6VYH4gdc4FNmJK/2yeMVimdRVD7Xp9TETQ482uMveT0WNvj0kDqCQtCU5gmElqHeVXIqYyv8rImI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/absHkR/kTWTpesq1DXxeNEagxTBQs2oCnEKu0dbahjpFkpDpj
-	SGCNfH7UZD+394RnuC4N4vH8Dx9IdpQvBgUZrohMGwLXLIxzeyNiO7zVYX7zmRIN
-X-Gm-Gg: AZFdTZd9hs7GC4UsBDN2Ygi6IdzDhAIpyWegV7DbQvEqX+mdaGHose39fvlsszYPIYw
-	zo5MFnFAknsXPQKMsYHXNvYg7jw9k/Ie0pyNUZ7C9Qp2PvKT6vxC8irnjUdkYXHp4HljXP+zxld
-	jrOi6l0OTw/MjIpST44rLgA5s2kgv/kGzNEvPqkdGMlk7PULSt5+/njEB7n7hBdqpEsZJzdJgWG
-	9gNr1USlgp8zCYBL9Zb2RCWkSy1WjKcBOgEJEO0SS9MxEakBoYun9jwR7x6ssbQnKfAG1N4CCSY
-	tPGH1gEZlgXDAKw8WgCxAtWnTnF1Hu0chx/+hj5ANMtrrLgvcTiKsZ2cn+CTQTWDkXv1beEZ7jQ
-	BWDd4jOujkd4BvBqi/y67uI+ZDZlOMzkqpUFXYzXYyPxxS/QWwwLQDb6KlZb5xYKqRfAS3BEWBc
-	hYDGcfoTiHZkEv+IfXZnjK0752VVPKMX2rtprHgipRGS9957D0eEqMSSD4TsbJvu1IkwcinVJv6
-	Vmvrc2IqyOzdLgGmee3ui4BDKIdlaG2SLkE7OEgVFp9/wItHjHuToTRwimnqvpmMu8ZJ48lTSpp
-	I9rj9o3LFGlkBC26yRqoLdmf3vja95gbM1xQdKb5Pdv1BDD5f8z+uXB5TVUg6MiFc5M=
-X-Received: by 2002:a05:7022:b191:10b0:19a:20d3:a3d6 with SMTP id a92af1059eb24-1b5d70640fbmr2321429c88.1.1796410115117;
-        Fri, 04 Dec 2026 10:48:35 -0800 (PST)
+        bh=/b9VwRZxocbFG/2EOKNYJDNcjjzwA9GZv9HZLh6DCCQ=;
+        b=nc+E4cVvkNAmKdKnSpqzNxmr1W/baogx+mxMGxMxDE+Kn01mg3NTTOPnwdl+rU/sqt
+         +5RweWY3GieLkQ0yNtpBG9ZHtNpghBniU2K8f6qaE50IxQE7CLsORWQyUiOLQMqkYjSy
+         o7dvYFwbYiRgudj752oZOihe08AhDVfTQFHjcpEWJ9AZkLuxHqLMiis8SLJkmX3iiSFc
+         8t9k6ZSynBX4vtIUEfX9izptYzIPyXri1xAjMTe9d5B9WO+KDBbjTVb8LUFxcjNBvhlD
+         QGKQGKldNU9A9USUhMqSdEYnrTdVej118soijQqRIdHIfNfXrh/aGZEQjx+HI5HpQ7LD
+         dzjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGm5H68p3NdVLxpycg7+AmWGD264byYpPLNrQIWWxLCuj0pkCP2Q65ovLKh+Vu6GhLQm/EqtR0kFgYT/qI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94pNIKLpVHqHYU/NmbOzZ+FaAvWCj72iE2zCiJfF1oYFJWnfcM
+	r8q5QPrI0z9mGCndG3Ybh+CuoIvzhNOT8vQgyD1wj9U2N4bKvC6Q7VYS
+X-Gm-Gg: AZFdTZczXoHNInPxVjjPMsqNQTqGECoI7dYgrygCZ1+mI3iPsCFWNbtFsb5v+/Whr65
+	XBJLXk8TCzFB2ymLQyxPcbKL7WdVXaa9CrEC0alVVQprR1e2ogw0hkTNWBDfIAM7F3uQkf3JmJN
+	5Fu8wcHhe7GGOzUvj7+1BfgXagn8AhPCv6Z6HewF12ojfy+uIkKUDzdZoLmyhpIkuPspQox08Ab
+	XpsNheKDkZEyrT2GHeXI9tyXPrjAhfrmcwYMlWpVH6FIxdDTXMO8eAWEcTuE++X4Yk/S0YjZzgu
+	QqEQz3T1n/N+o92QfogOR5JAaTM7wbN+CFw9A2FKA5E0zKbWHfy0VyPWqnicf+FCjPvkK119tjc
+	2+XEAd8XL90lKYNnWfCLnq7e5+Dinw8rptnH93L05RDkidgDoTnB/eVLexH486hqS8grgsK1TII
+	BwaRKxjlR2HT0jzeEVNZiYr2bRjkwQJLuQSTZx54YbFglU1ys0si8J/MrKNRu3YEpFvDTwfqPLn
+	/clHlTGMvACyoIIjnGcUGwhsha7lK0whhgxwe9/bMDj6nhfkoPa7Xuqc/T2+mjeHq2nzxB+yQq8
+	9DD/qkyDJ0gMchV/ZHq2Ot9fTJ17pSCqv8qJ+heIv2fNRrYJmAI4aNwwYNB3sBR83eo=
+X-Received: by 2002:a05:7022:b1e2:10b0:1b4:fa58:9d8 with SMTP id a92af1059eb24-1b5d70e3712mr2535127c88.20.1796410128433;
+        Fri, 04 Dec 2026 10:48:48 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm9090811c88.1.2026.12.04.10.48.34
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm10166434c88.0.2026.12.04.10.48.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:48:34 -0800 (PST)
+        Fri, 04 Dec 2026 10:48:47 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Frank Seidel <frank@f-seidel.de>,
-	platform-driver-x86@vger.kernel.org,
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the axis inversion
-Date: Fri,  4 Dec 2026 10:48:25 -0800
-Message-Id: <20261204184825.1686301-1-praneethb2002@gmail.com>
+	Praneeth Balasubramanian <praneethb2002@gmail.com>
+Subject: [PATCH net 0/2] ipmr, ip6mr: Take mrt_lock when filling the output list of a new MFC entry
+Date: Fri,  4 Dec 2026 10:48:39 -0800
+Message-Id: <20261204184841.1686426-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -100,62 +104,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hdaps_invert_store() sets hdaps_invert and calls hdaps_calibrate()
-without hdaps_mtx. The comment above hdaps_calibrate() says that callers
-must hold the mutex, and hdaps_calibrate_store() and
-hdaps_mousedev_poll() do. hdaps_calibrate() reads the axes with
-__hdaps_read_pair(), which runs a refresh/read/complete sequence on the
-embedded controller's I/O ports and then applies hdaps_invert.
+ipmr_update_thresholds() and ip6mr_update_thresholds() read the VIF/MIF
+table and are documented to run under mrt_lock. Both MFC add functions
+take the lock for an existing entry but not for a new one. That was fine
+while MFC and VIF/MIF updates were all serialized by RTNL. The MFC paths
+now use dedicated mutexes: IPv4 rtnetlink since commit bddafc06ca5e
+("ipmr: Don't hold RTNL for ipmr_rtm_route().") and IPv6 setsockopt
+since commit a4c98421720a ("ip6mr: Replace RTNL with a dedicated mutex
+for MFC."). So a new entry can be filled from a table that changes
+during the scan.
 
-A write to the invert attribute can therefore interleave its port
-accesses with those of the input poller. The poller can also use
-rest_x/rest_y while they are being recalibrated, or together with an
-hdaps_invert value they were not measured with. Both lead to wrong
-position reports.
+Patch 1 fixes IPv4 and patch 2 IPv6. They are split because the Fixes
+commits landed in different releases (v7.1 and v7.2).
 
-Take hdaps_mtx around the update, as hdaps_calibrate_store() does.
+Found by a static analysis tool (Clang context analysis on the locking
+rule in the comment); the IPv6 twin was then found by inspection. Not
+triggered; build-tested only.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+Praneeth Balasubramanian (2):
+  ipmr: Take mrt_lock when filling the output list of a new MFC entry
+  ip6mr: Take mrt_lock when filling the output list of a new MFC entry
 
-Fixes: 860e1d6b46bd ("[PATCH] updated hdaps driver.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+ net/ipv4/ipmr.c  | 2 ++
+ net/ipv6/ip6mr.c | 2 ++
+ 2 files changed, 4 insertions(+)
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested; I do not have this hardware, and I
-    have not observed the race myself.
-
- drivers/platform/x86/hdaps.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/platform/x86/hdaps.c b/drivers/platform/x86/hdaps.c
-index f11f726d2062..993d9889fbf9 100644
---- a/drivers/platform/x86/hdaps.c
-+++ b/drivers/platform/x86/hdaps.c
-@@ -435,8 +435,10 @@ static ssize_t hdaps_invert_store(struct device *dev,
- 	    invert < 0 || invert > HDAPS_BOTH_AXES)
- 		return -EINVAL;
- 
-+	mutex_lock(&hdaps_mtx);
- 	hdaps_invert = invert;
- 	hdaps_calibrate();
-+	mutex_unlock(&hdaps_mtx);
- 
- 	return count;
- }
 -- 
 2.25.1
 
