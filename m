@@ -1,114 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380446;
-	b=PEIfqp+M6iKDy2zTwKWEaSBGFq6Q8b/cfSyI4hJna5mYSTRMwE5jzb1r5rNqVBHdHeY+
-	 FGrFaSoMv0tByr4NWdwlS01JXCjZnyzNZvu4RCz10zZJCi1Pmzc+1tFJQBoXRvZLszEgL
-	 lR8WaurKkfZFNh7AwTJ7+RouMsOZx5OMDuxzNv/MGdXhC/AxrEkx6aqhg3yrmYv80xR+z
-	 9mbGM5JuMf0+BQiNaka8nWoHHtQxcs1TX8g5lqYaS7GE2V0RJQ+yYgZueaTZCvQoOukb8
-	 h/IBnswMmDABNlVmP7UQVwqR4wiw+fyL+h2NPGgHgrpC5/gI2AuKGsIfPVcxaNyKeyg==
+	t=1796380449;
+	b=0DpRVFtX0tk9RNGekuLm7gw/GTrnSwO2wZDAJL8owb8vsJbutf7r23SaDiEHK5GdAqq2
+	 acE+TrRH285L0QbvLO8FHEHEN6JiCMcMbvnBAWJwm+xPBo26IMfwze7qnC9NpW6eCK8xU
+	 s/jXxQAhTxbKVuG9g4b5Gce2E8lNtwrJHbuyB4/UJUhDwxBTwADA73iu6EapZu97RDDn9
+	 vH+6zfG+j6PaUlUQuYFdslQcZDs1rsQ0uTs3xgr1tssLnDHRCMC3Sajimy01H1l1nKp5C
+	 6V710Z577xb7W/mCWUn/gNc6hCOW73M4lcJ1g6RY0J6HdBI0ifwHhU5dlN9f5m8Bc5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380446;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mKI4TBpX8agAC1wddFaLahwCvih282+YzK7SGW5i3WU=;
-	b=F497Yj3AOJ3QDN3eQ2YuVuBffvZOm21f69/MT5bWdbkSSowqgUxoeA1+MERNPHCPIhsm
-	 N8jq15yHZsIkvHLAD2vc2u+1UDyiFqb8NguWwoV4YVQk+yWQlLaJkQRA3J+dyanbbTEQM
-	 Yq9hFhAVRYVqrQWO+k5wr6T7mjDDL6MECfHQV54nYfl3A6vW7wQUdF0Rnyacv6M7Yuf+S
-	 urqcZyXpVc+EUcsuD3HRX8V+AXPzXmTSonQ8Fe84tqiZc7X2IYDKWmdIbEz/ghSy/8y1P
-	 GjX3vU5Q3BA6B3ApiVKxa5CJA918CEqTa1QDyX95PonG+vi5fbLYtVSfQaA1mRj9CPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380449;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=HG+nTxsGGOlGVg96usBWZq0WgJmFaB3hahGnCY3Ci6E=;
+	b=r5uqeCCK5kj060R2FCbgXyKstVhWHQ/v2dO61tWKCGxwwNr2CbWjwl8eQhPHmfmucSug
+	 psXAMuSZ1tRpTplEi1GSJKy/FVJDRihumdmJIm8umLWDPLYDBmt1m7PTLf2n3jpNGm9pe
+	 lUXhM1hFzw+e7sXKmW+cHL8FkZ0B5XBQx/+tadArTiB5mgAoh/eRFzcVE5HH1safD96mF
+	 Nb5J6Q7uJVVhY6Z2ARyWBDV0JJCm2yNIaX4olJTIpCmhj9AJpQSA85/gHrWpS37Q8kIH+
+	 up7XjA8Z0M8Rk8tGGknkq0mvjyUo/jG0MbxfmqM5dmTRxL5gavOLTn3/5ZpFxcQT4vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uty3kgOy;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=chaosmail.tech;
+	spf=pass smtp.mailfrom=chaosmail.tech;
+	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=TwoL9BdY;
+	arc=none smtp.remote-ip=77.81.229.115
+Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B754606A68C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:34:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B754606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AF2606A691;
+	Fri,  4 Dec 2026 10:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10AF2606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uty3kgOy
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso1815206eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:34:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380445; x=1796985245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mKI4TBpX8agAC1wddFaLahwCvih282+YzK7SGW5i3WU=;
-        b=uty3kgOyc0EcoMQRNhrrWdQ/yd3yldC2ThOBuCsSvxZBWOgX6ddJaOXUnJa5AtBy3I
-         q5Z364ZUftWaiF9t4NJQq6W68PPINoajvIOUs7/cwgAYv0L35F2dZWWZBIPnKzBiEWqS
-         6p0vafji3Z6t+A4wBIxIAvrObn8HoaM3imjE6rBYgpQCVhxVLgAmovtL/EQYqDW53Ml/
-         MSq4vr0MZmO1praT41rlHGvG7u02qYwFpcOSHCLu+Z1JeuPelxjr2NZZiMA2eanP3L0u
-         LXcfoLqI4vC4PC1hV/MACxeeYOU03dylGUC6qcEBE1VhML3U4pwe5uFZcpIrGxyh3XEU
-         BhbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380445; x=1796985245;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mKI4TBpX8agAC1wddFaLahwCvih282+YzK7SGW5i3WU=;
-        b=q6gvzhG1/ygYwdTsJWiHorAe54xxbXosIucl6wxnkBVrfTryaZW57N7Q1sHwDPxBdh
-         yiLnO2jBYEGQut4Nc64HHcgDeTQwT4DTWgNjzvDoqbVzhm2Yn6O59H4ZuxauVRlUdfVn
-         Avpb09SrLKoc1uizo7JTQNOvOoALVHgX/zFHD7fJmHIhxNe0imKZr+lF/mFC9MQguWfQ
-         K4Wvi5vS9TyQ2D4sEt3mz2QLMIWvSfPJ1+NRJgMpKzCTXxRNMcOwugNGYbV8/GFxJmYG
-         YhpTCz0IHEJkJFao45SOK1leImsoZLcDkhRjv19AfDad+2cuaCF6KA6zgNwjxm2TBN+l
-         /p1g==
-X-Forwarded-Encrypted: i=1; AL+hErG2LSMzBCLAPhGtHyNE/ECbjcdGnk757ItFg1O84aT3kJrELhiDdhcfN1EWP40I9xrEak3daJvNM5jo+e8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85qmpkZAONdMG6/MRhN2Pj1NOwN8j9nxhnifnhev+6oZoZFKO5
-	gAE5dAu4pDFuUsf/HjUIBtatZRpHCXFBxSmiSxlGbR9LAS0MRjYBvHpA
-X-Gm-Gg: AZFdTZc6qBu3iP6fLa6SF2jziBC5WnsqayVsu4QsAJiIGbo4J9NHzLNUIBjxFUvcoB1
-	pp6zEh49XSLahRnydLInSDKksc5gOYUO/BDR3dcrsYWkTyusLCEz+OjJM7TFmMNxAlVAOHASirn
-	OsDrX06nyo6TC7PSTYTQq2NWVsF5ywtKcn62BiHHgTkTbm47+jizzTHdKTJnDvc8KCw0BgMIeNW
-	yKFFQNAy2/Sid+5qa7tiP5Ms4JvQBkOV1vi/qrtZgwF9eKXUE6JJ8JVuAXkqWI+S3tD2HASCxZ2
-	jf7+pmE6x/wy2+PU6DWTFXRilqzhOE6U+b4x1uZee2umIcGgLmmsgvFXi/Qpz04skNV9Eji1X67
-	Bgh1Krwvdd9PBIvDtsTeO/bvlCMI/oFzH0DlS7xW0px5OeeiHFmpwnCz3FVfJgDpTJv8PCZsVZU
-	KSA0MKnSZMvq7LQ/gUHEdoIV29p8J9umpqv8tV3a09YwRuLhyek5vpIhhlDGkawZgBv3OmPP6ja
-	RwEJbD9PIHh0Q9mnaBCz5pqUNb6KkdTl4Brh03/Rtb+C7LB/5xhmGUnoK87yqgFO4m6MIsBebGq
-	rNas9uXYzqEeLDPmFYjmjvAfRHUPvZSB6NtqjjIxnP6OU/vrvsBeYpFvvR218mw5m3At1dBvCUX
-	HZtqGCHeQYb2zC/bAamvc86+lwED73SJoUenB7/7SmWfwozIG
-X-Received: by 2002:a05:7301:4717:b0:387:7d6:a91e with SMTP id 5a478bee46e88-387520d06e3mr1576082eec.6.1796380445317;
-        Fri, 04 Dec 2026 02:34:05 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:8d94:d81a:c8e8:49d9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm6995265eec.22.2026.12.04.02.33.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:34:04 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v7 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-Date: Fri,  4 Dec 2026 07:33:42 -0300
-Message-ID: <20261204103348.59056-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-4@gmail.com>
-References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com> <20261203-a733-cubie-a7s-dt-v7-4@gmail.com>
+	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=TwoL9BdY
+Received: by chaosmail.tech (Postfix) id 230281C312E;
+	Fri, 04 Dec 2026 10:33:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
+	s=mail; t=1796380438;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=HG+nTxsGGOlGVg96usBWZq0WgJmFaB3hahGnCY3Ci6E=;
+	b=TwoL9BdYW9CVZIgXHAgKtH5ocfG2QBKD/EuTJ28sDF5PEaOAa3QwIVDBlpXNsyIZLm1xRP
+	KM+Nj7nG4jNV8eNc2RKEyA5cOXUQKrhWDrtai+A9Z5i7DbH2o4XcyEgR6dPZtoT9VlXv3w
+	JmEFByk9Ihg8oXYRLBY1E7Z631vDZ9A=
+From: Sasha Finkelstein <k@chaosmail.tech>
+Subject: [PATCH v10 0/2] usb: typec: tipd: Add sn201202x (ACE3) support
+Date: Fri, 04 Dec 2026 11:33:56 +0100
+Message-Id: <20261204-tipd-ace3-v10-0-1b85a2c8501d@chaosmail.tech>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,37 +57,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23PzU7DMAwH8FdBOVMU2/moOfEeiEOaOiwItqktF
+ Wjau5MOiWUiRyf+/W2f1CxTllk93p3UJGue82FfCtD3dyruwv5VujyWB4UanfZouyUfxy5EoU6
+ zHpL1WpJlVfqPk6T8dQl7fvmt58/hTeKyBWwduzwvh+n7Mm2Fra+Vu0KnO0/lZyQH1Iensslh/
+ gj5/WGRuFNb+Io19zXHwoGMZeuH0ZFtcrryXkPNy2FdT4QJJQaTYpObmruam2157q0dwGoG0+S
+ 24ngz3RZOaIyMNIyRUpO7mt9Md4ULAyfiwBSwyf2VM+ia+8JddDIIAlNq8/6PA2iqeb/d7nUya
+ BC8pSbnit/ezoVzwASEPhDpf/x8Pv8AsTmgWrICAAA=
+X-Change-ID: 20260725-tipd-ace3-090bf570ef59
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sasha Finkelstein <k@chaosmail.tech>, 
+ Alyssa Milburn <amilburn@zall.org>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380438; l=2757;
+ i=k@chaosmail.tech; s=20241124; h=from:subject:message-id;
+ bh=eosTcE6rdqKjLPDMhz/my6K7YaAJ2G5i3+8c6oYLy7M=;
+ b=HljTdX4Fduo5xN2owJkboL/hqmp/3k7nxjpSfoXrKjyDKU3++sIFKTlYY2qKYSow+3uov9//+
+ jNzXA3RZX1zCp6rOZ3zxSSF7H+cbbTyWvSBazoRVq8bY53hHilQz6sH
+X-Developer-Key: i=k@chaosmail.tech; a=ed25519;
+ pk=aSkp1PdZ+eF4jpMO6oLvz/YfT5XkBUneWwyhQrOgmsU=
 
-Hi Enzo,
+Add support for sn201202x (a.k.a ACE3), an Apple-specific tps6598x
+variant that wraps the tps6598x core register set with a SPMI based
+regmap-like protocol, first appearing in Apple M3 devices. This series
+first makes the core parts bus-agnostic, and then adds the new SPMI
+interface as a custom regmap implementation.
 
-On Thu, 3 Dec 2026 11:31:25 -0500, Enzo Adriano <enzo.adriano.code@gmail.com> wrote:
-> - Drop regulator-always-on from the fixed regulators and SWOUT2, add
->   the PF6 comment, use interrupts-extended and drop unused labels.
+To simplify the merge strategy, the device tree entries will be sent
+in a future patch series.
 
-I booted the v7 A7Z DTB on my Cubie A7Z v1.11. The five patches applied
-on sunxi/for-next e100b2aed274 and the DTB built with W=1 without
-warnings.
+Signed-off-by: Sasha Finkelstein <k@chaosmail.tech>
+---
+Changes in v10:
+- Rebase on usb-testing
+- Link to v9: https://patch.msgid.link/20261121-tipd-ace3-v9-0-9a2f1327a330@chaosmail.tech
 
-The kernel was my lab one, v7.4-rc1 plus some of the A733
-prerequisites and the EINT-mux fix, not the full dependency list from
-the cover. The DTB also had a local 16 MiB BL31 reservation that isn't
-in the patch.
+Changes in v9:
+- Add the new no_mode_control = true
+- Improve some error handling
+- Link to v8: https://patch.msgid.link/20261103-tipd-ace3-v8-0-770f42421753@chaosmail.tech
 
-- 8 CPUs up, AXP318W detected.
-- PMU counting and overflow interrupts work on both core types: 200
-  interrupts on A55 CPU0 and 276 on A76 CPU6.
-- mmc0 at 50 MHz, 3.3 V, 4-bit. The partition sha256 matches my lab
-  reference.
-- SWOUT2 stays on through its consumers without always-on, and the
-  unused rails get disabled in the regulator cleanup.
-- The heartbeat LED blinks.
+Changes in v8:
+- Rebase on latest
+- Link to v7: https://patch.msgid.link/20260910-tipd-ace3-v7-0-6c6ebe2193f2@chaosmail.tech
 
-dtbs_check is clean with the bindings from AXP318W v9 3/5, IRQ-bank v4
-2/3 and my UART v3 applied. I didn't repeat card hotplug or SD 1.8 V
-switching on this version.
+Changes in v7:
+- Rebase on usb-testing
+- Link to v6: https://patch.msgid.link/20260826-tipd-ace3-v6-0-e919f39a93a2@chaosmail.tech
 
-Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Changes in v6:
+- Fix rebase issues
+- Link to v5: https://patch.msgid.link/20260821-tipd-ace3-v5-0-3244ed3bdc3f@chaosmail.tech
 
-Thanks,
-Vinicius
+Changes in v5:
+- Rebase on usb-next
+- Link to v4: https://patch.msgid.link/20260806-tipd-ace3-v4-0-79855b150914@chaosmail.tech
+
+Changes in v4:
+- Unexport variant data
+- One more debugfs-safety fix
+- Link to v3: https://patch.msgid.link/20260801-tipd-ace3-v3-0-8332f2eca4fc@chaosmail.tech
+
+Changes in v3:
+- Restore accidentally deleted static
+- Fix building with tracepoints
+- Sleep the device on failed probe
+- Link to v2: https://patch.msgid.link/20260727-tipd-ace3-v2-0-1345957bd635@chaosmail.tech
+
+Changes in v2:
+- Use a -core module instead of building everything twice
+- Fix completion handling
+- Make regmaps debugfs-safe
+- Link to v1: https://patch.msgid.link/20260725-tipd-ace3-v1-0-73202d36138a@chaosmail.tech
+
+---
+Alyssa Milburn (1):
+      usb: typec: tipd: Factor out i2c specifics
+
+Sasha Finkelstein (1):
+      usb: typec: tipd: Add sn201202x support
+
+ MAINTAINERS                       |   1 +
+ drivers/usb/typec/Makefile        |   1 +
+ drivers/usb/typec/tipd/Kconfig    |  21 ++-
+ drivers/usb/typec/tipd/Makefile   |  14 +-
+ drivers/usb/typec/tipd/core.c     | 252 ++++++++-----------------------
+ drivers/usb/typec/tipd/i2c.c      | 107 ++++++++++++++
+ drivers/usb/typec/tipd/spmi.c     | 303 ++++++++++++++++++++++++++++++++++++++
+ drivers/usb/typec/tipd/tps6598x.h | 132 +++++++++++++++++
+ 8 files changed, 633 insertions(+), 198 deletions(-)
+---
+base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
+change-id: 20260725-tipd-ace3-090bf570ef59
+
+Best regards,
+--  
+Sasha Finkelstein <k@chaosmail.tech>
+
