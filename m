@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363265;
-	b=uVw/NpqKyAG3/ulHiELzitOI+MUL20WYA+CsSkwVK9G0awgSWjXMBH2TruHsqkn56cZ5
-	 X/y3xMrX43tLDtwi3jXdDC4RNIspJyKuM7mr57wgkRTf374diFIjTOUHUSS3LfnHZ6w4W
-	 LoLTHdp3ugYtGtLoy5i4+DjZ1TbAlTJ+DwZFGBSctMtTM9Os84I5Hs4KPJiGBU/xyrv1D
-	 GKN5golg0K8PHNc8mFa8UgtA2PZ35EWZesQzel3+SCyVm/gCasBlt+H0PgnhfNEhHLAYV
-	 VmLAb4h/hXx7yD+NPGGrz5jEq8e4jNjeimwk1k4mU/fVhJVYAlazutAxtn5eAn/7QaA==
+	t=1796363424;
+	b=NgTkpDDIGUxXatih8gu/W0DyTONx1waoYmfuCmJwaDc8I5Pf8BYg6Rg83vU/i4jH672r
+	 skOkKXyhOATVNryezoforo4vCMYxAET2zmpxZ9s6y5x23TM5utnrLwkCXQHlLMLwmUiDQ
+	 fASMqzx1eXVbRhKv4V1Aqd1Z+cQJKpvixp014df7ryReb006TNjWKWkUUnecr/bXS6Sz8
+	 qapGXUaFNU5gVuaKWiMgzL78SmZTJIUDssi+NEk5YKKkiO+3Um4s8PzCXV/BZYPpphiyT
+	 FLD1v+AfMhus7FwLaD1XBPAHEXCsZeJJyB7w+kVZuxnh221gcgwAcDXwdpaaSyvDhVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363265;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=mdbuIjzCvvIAntL70ZHDEI6N/lKSGVii734EXnKBdWg=;
-	b=EhjfFEmd1DUgiKQx3ikeFKJZjOnrlfEmHMD8QgcGEksV+W5u2a6vet6Ms+Qi19L15Dqs
-	 xc2FEFR8et6Unc/LwuWxRD9msW9EBkivgxj5I+6zMwhFx98gQztqmI08Ot9P5FzI5BsTn
-	 /OOd+xj2UKM0vwZ83UKjqL349rZOsHLxE6SgaQ/SUP8M+r3MVGAkuWKK0GBfslouRvdP9
-	 6GE2etJFGfw0hz2b9/kknc9NWvfujfFikIdy4HncGXtkNO4h0smt9U4zxeDw/0ezkYeDo
-	 UIuvczaLvC2g3Ce0+E2ZszQaV686Hsn3ufmfvbu8oUgiMuswLwG7CoohJPE6O62YwvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363424;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Newsgroups;
+	bh=T+Kc2EbtEBmm4L6qRfrlzE9JigbiSXidGNsKo5qI6gg=;
+	b=fQPR6coDd/ar2h0DGffUZlo8GVaGmIRHQDME0X24ZKnoGlhdnxAEPPM4s/YY//dIY3OB
+	 4yiHC+ISTd5FEl9wBfp8jGLsqakjWfTwI3BlTefocylzL92mvoSQAkjYUEfI3E89hCnsR
+	 GqCSto+JFCorPAlTWfYoIotyekPepGFXdo6Aeruy0WEnJRxYRJ+oaZfxrlB3nhpVzOz5y
+	 UmMOcZ604/U9VeQiWBojr5URJfWZ6f1YDk4QeUTbW4PyVKStAnsHmQ3JRisUYoyuO4QHH
+	 vQgH7d14qTdrPSvCa+V3cYvPDm9HlfuiOfM6S2NEevjcbJxjhBOVrbK5MpPPPYYCICA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m54nmdF+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IMrZNI0f;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D251606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115C606A322;
+	Fri,  4 Dec 2026 05:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1115C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m54nmdF+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E181F000CE;
-	Fri,  4 Dec 2026 05:47:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796363265;
-	bh=mdbuIjzCvvIAntL70ZHDEI6N/lKSGVii734EXnKBdWg=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=m54nmdF+z7JB0mOcno9jEQKjWhdykOWDbXa2SofJrnu/isAuMF9vRGc/aXnNVuAdt
-	 LTnYhz4ol06yI/sBnIHBiERTIvcBmzWRbpN9LM0nTzJCqOdJV4TxQMIVuOm0AXynPG
-	 YuKAB0EcKgEKDffdCJMejKkRYZxUwfrzZ9Y6Ibq4KekDBIsbsd8pXeiaU+9i3R3B5h
-	 obrvIn/hbQ1ZWqEMk3P0ZDkN/mK+kH2F6CMHmB21Esws7rU+lLnWl5ies9LrE3aSH+
-	 kxXeWpPzXrF55qt+xzWp1jn/UafvlLBaaJ83Z1Lv2rZ93LZb5sFJ6Q5/EksyZPi/jh
-	 CBMcRO9d9NY8Q==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.phl.internal (Postfix) with ESMTP id C6166F40066;
-	Fri,  4 Dec 2026 00:47:43 -0500 (EST)
-Received: from phl-imap-02 ([10.202.2.81])
-  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 00:47:43 -0500
-X-ME-Sender: <xms:_1MSa9k9r3oIhr5QPxwbgsbNZuZdwqZLOA4huvV5B06UWZe1Nrp8AA>
-    <xme:_1MSazofybstWyx179MdyJsSfWjIufbODV2XMe6lpKuVwnF0JImTSN2itaDN5TPHV
-    gt3C4wdq-Xcd3XOE_-ClDPXUAiklDoeTIc65_2LmAfHIutNfZHIjf6q>
-X-ME-Proxy-Cause: dmFkZTGnUH8yzAMMT7mIACO1QuKuWz45uhEj1dFT7Dy6D2nRLwVGZlfhzBiG76IRYzyzA0
-    3+SmKQ/KVyu8RWDwnbsJpS3iFZnffo8mbp8SwXH5nEVmic7GcN84/p3chNgk+mHQQ2Aklj
-    zGfRcKtAE5Qh96VJs++fWHtGZv4+8zKTnCHz19L4N8bzCeznY91TiK8aGLARYYYQPmPN5u
-    IGJ+PSEpaDfovKSfoVyqbeA2dOtp92igF1gHbmLUtSoWfwuP3CAEi3/PPLG8b9MsiaeKhh
-    44pTZh3RUTtVpdRO7QTiI8Ta8ag4YVNqTWikO5Yke3BmQhJHcKWb4gmuh1cknan0jSwCUZ
-    iWVgRFL9EfrEQ50QMl5M7zlk8ZQe0Gncs434xqYcEHmSlCOSoZIU2oYMroLiIO51hMcHtx
-    6pze22x6HHjnibynNuiZCZLpX25/4h9GTwnwYLZ8mOOHrkw05xt1tChN4Yhz43dzTi5I1k
-    scVLKTxxdQ9BSd/DITJMADWfYpv0njb/LjTf7AM9JCJ27PMgP4I8Mhke877rKyDxHCupQv
-    lmVmSCGdchtsj4MlZIl3m7RHDlQ3lm38N2jAIEPKKEoqigPeOIlwqa2sXAqaWLnGkjRt5p
-    jqBuw8agC/dqhmU09j+j4vHs5zTlffGTwqo9OoUTRAUaWRbQJczTWfEsCruA
-X-ME-Proxy: <xmx:_1MSa1iYdHgOL5mdV3vF-5rjul0jkxvTV8nQeoeKPm6annTxL0NNow>
-    <xmx:_1MSawZsDh4WFreTYinE2LBwyXuhLifLopYEdlVyQc3Tr-fxj-o0BA>
-    <xmx:_1MSaxWEqQe5uiuK7W6kQ8SbNhxV2_UYULFxADTQ7cgSJbd5QQ-0Xg>
-    <xmx:_1MSa4G6oe7BfkZPGXw1QwWBdT6-09K7QsUcz7LiCkQULe0FvcuP-w>
-    <xmx:_1MSa7ZZQk5_FQ1ni9yclR4iJmAKwFmyqcX97lHwVAvpEeKcF0kd8qkh>
-Feedback-ID: ieff94742:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 989C2700069; Fri,  4 Dec 2026 00:47:43 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IMrZNI0f
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=T+Kc2EbtEBmm4L6qRfrlzE9JigbiSXidGNsKo5qI6gg=; b=IMrZNI0fLEan8GFX5JjGuTmggZ
+	EJDXMnvgrk4GT5FUKwuXOTj6hsWr7r/w7eq7KUeBVO7CgZZsykM8gI3wU+ePb6Ln9vWOisc4/zprE
+	q/gQCbfT6gffLG7asdGtu+usVV6b4TAJWbjwoCrKDttP0Hl1gU2awQNxRZlFVoSPLJBM8P/WhWzLJ
+	1GVNvnLlQZWVJuNxik29EiZRrccaWo4LStcS1vlqZ4DxaW1AojBN6pYV2CixalmoO6k46v6CFs7Iv
+	nBmF+Ozj1gR607rjua8+2Yb5WkbMFt3z7QBjjP5/ovNXuBrvhM8aseTX3H5Q3zrmcQiIqk/uIilN5
+	L5uu50nw==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZMBX-00000005EoO-4Ar9;
+	Fri, 04 Dec 2026 13:50:21 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:50:19 +0800
+Date: Fri, 4 Dec 2026 13:50:19 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: kees@kernel.org, linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org, davem@davemloft.net,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH 1/8] crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV
+ from the request context
+Message-ID: <axJUm6FG_lJS4voP@gondor.apana.org.au>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,81 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AoHIqsiCY7sV
-Date: Thu, 03 Dec 2026 21:47:23 -0800
-From: "Andy Lutomirski" <luto@kernel.org>
-To: "K Prateek Nayak" <kprateek.nayak@amd.com>,
- "Dave Hansen" <dave.hansen@linux.intel.com>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "the arch/x86 maintainers" <x86@kernel.org>,
- "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>
-Cc: "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- "Rick P Edgecombe" <rick.p.edgecombe@intel.com>,
- "Andrew Cooper" <andrew.cooper3@citrix.com>, "Kees Cook" <kees@kernel.org>,
- "Pawan Gupta" <pawan.kumar.gupta@linux.intel.com>
-Message-Id: <c6eab4fb-4288-4a33-ad71-d4af8bc99ca2@app.fastmail.com>
-In-Reply-To: <8de181b8-ac8e-4195-aa80-4bd5252523f1@amd.com>
-References: <20261129222953.9124-1-kprateek.nayak@amd.com>
- <20261129222953.9124-5-kprateek.nayak@amd.com>
- <9f3adeab-5fe8-4100-be62-60fd112a807a@app.fastmail.com>
- <905695ec-4d07-4243-8455-41b53cb00022@app.fastmail.com>
- <8de181b8-ac8e-4195-aa80-4bd5252523f1@amd.com>
-Subject: Re: [RFC PATCH 04/27] x86/cet: Make kernel shadow stack #CP fatal instead of
- livelocking
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129085612.22266-2-jackwallner@gmail.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
 
+Jack Wallner <jackwallner@gmail.com> wrote:
+> crypto_rfc4106_crypt() and crypto_rfc4309_crypt() keep the IV for the
+> child request in the space that follows the child's request context.
+> They find that space by starting from "subreq + 1", where subreq points
+> to the subreq member of the request context structure.
+> 
+> "subreq + 1" is one past the end of that member, so as far as the
+> compiler can tell, everything stored through a pointer derived from it
+> lies outside the member: with GCC,
+> __builtin_dynamic_object_size(iv, 1) is 0. The memcpy() calls that fill
+> in the IV are spared a FORTIFY_SOURCE "field-spanning write" warning
+> only because PTR_ALIGN() casts the pointer to an integer and back, which
+> makes the compiler forget where it came from.
+> 
+> A later patch in this series makes PTR_ALIGN() keep the object size.
+> With it, a kernel built with GCC 13.3 reports this from the crypto
+> self-tests, which is how I found these two callers:
+> 
+>  memcpy: detected field-spanning write (size 4) of single field "iv" at crypto/gcm.c:483 (size 0)
+>  memcpy: detected field-spanning write (size 8) of single field "iv + 4" at crypto/gcm.c:484 (size 0)
+> 
+> Start from "rctx + 1" instead, as crypto_rfc4543_crypt() in gcm.c already
+> does. crypto_rfc4106_init_tfm() and crypto_rfc4309_init_tfm() size the
+> request from sizeof() of the request context structure, so "rctx + 1"
+> is also the address that calculation is based on. subreq is the last
+> member of both structures and nothing follows it, so the address does
+> not change. I checked that with a temporary build-time assertion of
+> sizeof() against offsetofend() of subreq, on x86-64, i386, arm, arm64,
+> riscv and powerpc.
+> 
+> No functional change. With this patch and the PTR_ALIGN() one applied,
+> the self-tests run without the warning. Nothing in my test boot
+> instantiates rfc4309, so for ccm.c I have no runtime report, only the
+> same construct and the same compile-time finding.
+> 
+> The change and this changelog were written by an AI coding assistant
+> (Claude, run in Claude Code) at my direction. See the cover letter for
+> how it was used and tested.
+> 
+> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
+> ---
+> crypto/ccm.c | 2 +-
+> crypto/gcm.c | 2 +-
+> 2 files changed, 2 insertions(+), 2 deletions(-)
 
-
-On Thu, Dec 3, 2026, at 7:39 PM, K Prateek Nayak wrote:
-> Hello Andy,
->
-
->>> All of these should result in cleanly killing the offending task,
->>> printing a log, *and still working correctly if it happens multiple
->>> times*, which means we need to be able to escape from #DF context and
->>> survive the do_exit experience.  Which will be great fun.
->>>
->>> Maybe this series already handles all of this.  Does it?
->
-> I'm not sure what the right call is for a #CP in kernel mode - that
-> really means someone has messed up the stack / has redirected regs->ip
-> to redirect execution without relying on the CET aware helpers.
->
-> Since a return address in kernel has been hijacked, I don't think it
-> can be considered safe to allow program to return to the hijacked
-> address and eventually kill the task on exit to usermode right?
-
-...
-
-
-> For #CP in kernel mode, I'm not too sure - I'll love to hear more form
-> the folks who have dealt with security aspects if the fault handler
-> should attempt some form of recovery - we can match the return address
-> on stack to that on the shadow stack but the integrity of the stack
-> at that point is questionable.
-
-
-I think a decent heuristic should be to handle it like kernel stack overflow -- don't return per se but instead kill the offending task.
-
-However, we have a bitrot situation here.  When I wrote the vmap stack code, I made a point of designing it to recover (so we could get logs!) from a stack overflow that got promoted to a double fault.  But I just read the code again and it's clearly broken.  I asked my friendly LLM to trace the bitrot, and it found:
-
-commit 0d00449c7a28a1514595630735df383dec606812
-Author: Peter Zijlstra <peterz@infradead.org>
-Date:   Wed Feb 19 09:46:43 2020 +0100
-
-    x86: Replace ist_enter() with nmi_enter()
-    
-    A few exceptions (like #DB and #BP) can happen at any location in the code,
-    this then means that tracers should treat events from these exceptions as
-    NMI-like. The interrupted context could be holding locks with interrupts
-    disabled for instance.
-
-which caused in_interrupt() to return true in the #DF code, which broke recovery -- we'll kit panic("Fatal exception in interrupt").  And then FRED broke it more because rewind_stack_and_make_dead() never got FRED-ified.
-
-I think we want this to get fixed for CET-SS.  CET-SS is new and, if something goes wrong, we're going to want to see the logs.  I'm inclined to think that any series that enables CET-SS should actually have the property that a #CP that gets promoted to #DF should successfully kill the task and leave the kernel working (unless locks were held, etc, obviously) and allow the log message to be seen.
-
-Paranoid users can turn this off with kernel.panic_on_oops.
-
---Andy
+Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
