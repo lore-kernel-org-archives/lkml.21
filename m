@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350977;
-	b=mY/lA18MSjZb5CkUO52533GWyOY6j+vly5ErvxG5BJ0EhN11P4cYakEnadlogIDzogrN
-	 X5UqrQMfsD+uiKnpFm7Nbuf+ird7HcNNGwpxdoZQkYXwNWRhMaRyZWldOSLgTdu/xmIk0
-	 RmIaS2JkXZawMzOqVfSHp2K5zu1/4EV660UjqitozgBtowzMqBnb/W4o8GW6DwKXJdG29
-	 XK4GFMAa63pwbcnj1vRfTtePUQI6aVKlaLOSx4davPe8wr1wRgkinwq0oqXjSS9ygn3Uf
-	 hE8z/lnomMk5GDSinTaujaKykcNpzE+1iyIEnnQaQ2ugLLkTJKI6gWJUywHK1qbQqYw==
+	t=1796351092;
+	b=LPyp9vow9z/AR7YXKLKixOO3uFZfeOtcKzyfXt73qDpl9FU1FD3lXox3SvyGy3PYgqha
+	 K3E32vVaFRsHmznUJ8DZjW99VE7o/2QBfFBVwABziuGKZhSXyaCvxq+n3AB8gNcIcg4N8
+	 MGXlcZyIt942f6y+EZo2rn4ExqdAaIhsCdMCwzPA2CAOJIR65DmJ2epf7tEiGTFdfi/XD
+	 Pmezc6L2XlKBWnPTsVVejiurALE8elbb8hWpthmHk85V34Bm32fjfJ1xbEm2GfcngwWiE
+	 CJMeKGh6XMjciOLh4oh6Tpv3izGULOX0NT5Hywthvpy1iRBpOeq5F4sujvtpiLJArKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350977;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=U6GZmFEn4oyh70wICvRcUIZN9DAss06Av8zV8sO+CLE=;
-	b=gtvUHO4We03Kx1Gy6qSVrPG6Gcbx5sZHDNH6uHq+juPuB89wqZEgNtKVz85UajvcvrJ6
-	 9dYzLTHHpqEYri4BIU7kpvrzUjLu3l0ucA/glnjGXZSWw54f8ejI6c/5bCTzTLMK73id7
-	 WfClNy88q0JTH7YEf1nqM0gRzwPiBrqIWZWDCDoTYDkh2LTj3Yy7GZSUFzWlwR4M8sgnH
-	 82Fayb8JTdOqMQdBuEnrXT5W44/khx/y66g4Jzk028M5i0uErJ70KLciBodLHY0vA58Dv
-	 fk6DB5w0u8a5qejJY4qdI4FBaZ44vl5cHAzOhTBcW4OxLb+qQ6wcWrrpiy3ERLwJvqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351092;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zB0gTHPgVvjK3MThZnthbqDZyceyGgeix0jryoUmpkQ=;
+	b=jtaf2SSWG+NS9p46WuvXK/2zyZpLvfNXLddt/NKvA8QN9kY8ZTfoTjk6PKGt7EfuYJVJ
+	 1H0rplhA1JiciQcDhDgOcbZNTf5HKEDr8/okyQuSV9AEWO4mV7xbrJmP3MGYlWpmeeZpp
+	 Y07UQPzmRUegOvFEw8/12fU2ZtbQMF5B46HMNYELSQ0Rw3vH08gBvs2V886E1PFZL59Cd
+	 cyUq5BqPcH6JYU/1Vm6J+OklKFi7VjJYsaN7GtHFchgwBz4GZiDmJ9QKMM90f/LwdwKNB
+	 WeP4dDTsx47ZSCPiPt28WWbzdWQoBy4B3ijPkMtWRH/fW3Z5B0Lh38KJNequPOKUatg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=xK0UHgac;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EBF0606A33D;
-	Fri,  4 Dec 2026 02:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EBF0606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="pIOzY/Sr";
+	arc=none smtp.remote-ip=91.218.175.155
+Received: from mta0.migadu.com (out-155.mta0.migadu.com [91.218.175.155])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B09606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B09606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=xK0UHgac
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=xK0UHgacYP2esmn8yPt64h1shpkmcdpLQ6EYoc+zyzuXTRXPYfAwBalpwaDvq/LrboeFAGFMqUWCe
-	 dua/DYfyO0ORMxF22abadPgQ9qhTpTkJxqiJaROfYt2yfx1iEYtF7XXuE7Y+JtZA5Go1nlW+0G+Iso
-	 X/dpVgbrjiqTH1r4=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b1223f8c45-3fc50;
-	Fri, 04 Dec 2026 10:22:49 +0800 (CST)
-X-RM-TRANSID:2ee86b1223f8c45-3fc50
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b1223f64fe-846cc;
-	Fri, 04 Dec 2026 10:22:49 +0800 (CST)
-X-RM-TRANSID:2ee16b1223f64fe-846cc
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v7 1/3] net/rds: register the IB transport last
-Date: Fri,  4 Dec 2026 10:22:42 +0800
-Message-ID: <20261204022245.381-2-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261204022245.381-1-chenaibing@cmss.chinamobile.com>
-References: <20261204022245.381-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pIOzY/Sr
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Pno5GvE0CgR7F/1ECALxHTMCJ6+2o9xcqEGifsW5/hk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796351089; v=1; x=1796955889;
+ b=pIOzY/Sr61MyGreSMbIXQk7MYur5dxHqkKyGmfsO6pIBwkAbF8/GCwIzc3sUVD8u3GJRGP4d
+ swvLvo72DZGeYMp/9lRzKalXn4z4HHZ3K759wYvhao1WoJR7MKOiHu+7QeoSDdhcdu2a8r4+lba
+ iSfRJSkBc1yB5dJpC4qcap18=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 845f900b1ee6a8ea;
+	Fri, 04 Dec 2026 02:24:49 +0000
+X-Mizu-Trace-ID: 845f900b1ee6a8ea
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <311db065-5f72-4f8a-9db0-341aea19fa28@linux.dev>
+Date: Fri, 4 Dec 2026 10:24:45 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,72 +58,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cgroup/cpuset: reject local partitions that overlap
+ remote CPUs
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179611520879.292090.13931935686523381061@skku.edu>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <179611520879.292090.13931935686523381061@skku.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-rds_rdma_init() calls rds_ib_init(), which registers rds_ib_transport,
-and only then creates the RDMA CM listener.  If the listener setup fails,
-rds_ib_exit() unregisters the transport again.  Between the two calls the
-transport is visible to rds_trans_get_preferred() while the module is
-still being initialized, and try_module_get() succeeds for a module in
-MODULE_STATE_COMING.  A bind() that races with a failed initialization
-can then run ->laddr_check() after do_init_module() freed the module.
 
-Register the transport only once the listener is up, so that it is never
-reachable from a module that can still fail to initialize, and unregister
-it in rds_rdma_exit() before the transport is torn down.
 
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- net/rds/ib.c             | 3 ---
- net/rds/rdma_transport.c | 7 ++++++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+On 12/4/2026 12:45 AM, Kyuwon Cho wrote:
+> An invalid local partition can have a remote descendant whose CPUs come
+> from the top cpuset.  When the local partition is made valid again,
+> update_parent_effective_cpumask() derives its CPUs from the parent's
+> effective_xcpus.  That mask includes CPUs assigned to remote partitions,
+> unlike the parent's effective_cpus mask.
+> 
 
-diff --git a/net/rds/ib.c b/net/rds/ib.c
-index 4ea9838d0..784d358fe 100644
---- a/net/rds/ib.c
-+++ b/net/rds/ib.c
-@@ -541,7 +541,6 @@ void rds_ib_exit(void)
- 	rds_ib_destroy_nodev_conns();
- 	rds_ib_sysctl_exit();
- 	rds_ib_recv_exit();
--	rds_trans_unregister(&rds_ib_transport);
- 	rds_ib_mr_exit();
- }
- 
-@@ -605,8 +604,6 @@ int rds_ib_init(void)
- 	if (ret)
- 		goto out_sysctl;
- 
--	rds_trans_register(&rds_ib_transport);
--
- 	rds_info_register_func(RDS_INFO_IB_CONNECTIONS, rds_ib_ic_info);
- #if IS_ENABLED(CONFIG_IPV6)
- 	rds_info_register_func(RDS6_INFO_IB_CONNECTIONS, rds6_ib_ic_info);
-diff --git a/net/rds/rdma_transport.c b/net/rds/rdma_transport.c
-index 75532734c..690b8a211 100644
---- a/net/rds/rdma_transport.c
-+++ b/net/rds/rdma_transport.c
-@@ -344,8 +344,12 @@ static int __init rds_rdma_init(void)
- 		goto out;
- 
- 	ret = rds_rdma_listen_init();
--	if (ret)
-+	if (ret) {
- 		rds_ib_exit();
-+		goto out;
-+	}
-+
-+	rds_trans_register(&rds_ib_transport);
- out:
- 	return ret;
- }
-@@ -355,6 +359,7 @@ static void __exit rds_rdma_exit(void)
- {
- 	/* stop listening first to ensure no new connections are attempted */
- 	rds_rdma_listen_stop();
-+	rds_trans_unregister(&rds_ib_transport);
- 	rds_ib_exit();
- }
- module_exit(rds_rdma_exit);
+Thanks for the report. I agree the overlap is real, but I think the fix
+belongs in validate_partition() rather than in
+update_parent_effective_cpumask().
 
+The root cause is a missing check in partition validation: active CPUs
+newly taken by a partition must come from the effective_cpus of its
+parent (top_cpuset for a remote partition), i.e. they must not be owned
+by another partition. The remote side already enforces this in
+remote_partition_enable() via the subpartitions_cpus check, but the local
+side does not, and only has the WARN_ON_ONCE() as a safety net.
+
+> The code warns when the active CPUs are not available from the parent,
+> but then continues and marks the local partition valid.  This lets the
+> local partition and its remote descendant own the same CPU:
+> 
+>    WARNING: kernel/cgroup/cpuset.c:2057 at update_parent_effective_cpumask
+>    RIP: update_parent_effective_cpumask (kernel/cgroup/cpuset.c:2057)
+>    Call Trace:
+>     cpuset_write_resmask (kernel/cgroup/cpuset.c:2622)
+>     cgroup_file_write (kernel/cgroup/cgroup.c:4426)
+>     kernfs_fop_write_iter (fs/kernfs/file.c:345)
+>     vfs_write (fs/read_write.c:575)
+> 
+> The same condition is possible when a member cpuset containing a remote
+> partition is enabled as a local partition.  Reject both operations with
+> PERR_NOCPUS instead of installing overlapping partition ownership.
+> 
+> Fixes: 181c8e091aae ("cgroup/cpuset: Introduce remote partition")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.  The reproducer creates a cgroup2
+> local partition and a remote descendant, invalidates the local
+> partition, lets the remote partition take its CPU, and then attempts to
+> recover the local partition through cpuset.cpus.exclusive.  Without the
+> patch both partitions become owners of the CPU and the kernel warns.
+> With the patch recovery remains invalid with PERR_NOCPUS and no warning
+> occurs.
+> 
+> Found and tested on mainline fe6ff8d5d675 (v7.4-rc5); the patch is
+> against the cgroup for-next tree at 7e16ab5a117a.
+> 
+>   kernel/cgroup/cpuset.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 3e0ed61f3a88..236bb8f47bc1 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -2016,7 +2016,8 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>   		 * Warn if it is not the case.
+>   		 */
+>   		cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
+> -		WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
+> +		if (!cpumask_subset(tmp->new_cpus, parent->effective_cpus))
+> +			return PERR_NOCPUS;
+>   		deleting = true;
+>   	} else if (cmd == partcmd_disable) {
+>   		/*
+> @@ -2082,7 +2083,11 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+>   		 */
+>   		if (deleting) {
+>   			cpumask_and(tmp->new_cpus, tmp->delmask, cpu_active_mask);
+> -			WARN_ON_ONCE(!cpumask_subset(tmp->new_cpus, parent->effective_cpus));
+> +			if (!cpumask_subset(tmp->new_cpus,
+> +					    parent->effective_cpus)) {
+> +				part_error = PERR_NOCPUS;
+> +				deleting = false;
+> +			}
+
+This one is not right for a valid partition. In the partcmd_update with
+newmask case, addmask has already been computed at this point. Clearing
+only deleting leaves adding set, and write_error then turns the partition
+invalid while partition_xcpus_del() gives back only addmask. The rest of
+cs->effective_xcpus stays in subpartitions_cpus and out of the parent's
+effective_cpus, owned by an invalid partition.
+
+>   		}
+>   	} else {
+>   		/*
+
+-- 
+Best regards
+Ridong
 
