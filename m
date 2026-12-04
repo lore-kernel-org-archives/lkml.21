@@ -1,111 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399468;
-	b=PZWn3js9+Tbua2z2jnLMjhbyShZ01W08rheYl4OShKQZBhDR5RFdITs3iLet2BIrgin6
-	 NXmgEhHyI8ziFIWQDJdLBfF11hgWGnd4N56LG7INExNZUFqSB6cB2DfkmTlyG1ODvhA6R
-	 E4j2Td1UhlpdKN/1e/MDFVkaH6dTDIVAcqcl/EFLf1sAenLCm+rSLjK37QJKZcGCiWW/l
-	 LvZOrfTtmmlFAhpftBArqBugpUnSGIbldIJ5kwPiJthWlgqzQu5NnS2s5TpfZ1TYBqHvJ
-	 /tqrzyQit7jETagWFuzcdR+Ehz2+BLX6oExK1y5fr5ffhfEPPBAXaVdHumqXZEIPJGQ==
+	t=1796399508;
+	b=GxtknonFZGYp+4QRkjZwNAETvHI9qBCXKoisuapceDzItPjJqsAR9o8eE2Str5QpFOOs
+	 dBBgox7eR3rzh90w2YhzFV90fV6cpbm/ikdQPKKvUOK2xCp528w90uRb+d+Jkb93eqgiF
+	 7G1I8UGKLIosCPpevzBC5rp1ZxuHiY4fzPPbhi4NI3uqupd3eTs7hufpDL9vXC2kqdw6G
+	 WB1IS62sHcQKKdOG2S+eeGf1+qsw/ewltdd/Y+/q0ofmb46I6pbuL1QH786t2nfz5HSw6
+	 8MQt0kv8r+9wOBmDn89gV6tfh0XLpW1kgQHznp2Wvk3usVJ0tR+ho+ckGzcJ09TMf9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399468;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Axmjt/P0C/Vgz8xJD/hlZwGDrY2QopIdaNTs7C4KUkg=;
-	b=if0yY/8RAkPxTNLNQ8Xkc3dXdSoLbrb1d2dv5gLatm9jHx8CphXNh8Ktl/U3LhBpg435
-	 /1pi9DAJRn5dHhe1unsM5JxVuo6ugGolyfwGoDHsPcjx26zrQlXO2FHc5gmVM5Bbfw4b6
-	 YBRvryJ43aeHytZrnYLrk1zNKa/HMthrXXtQDdfyUeKHYWQ/0aEbYgIUv7UquazgOW8Pu
-	 cx3XuAazZd19tf9WUEwpuOHOE1uckfKaV7RxdgRddyqGuuRJ65fn2d/bDGzHgyFZnqHmv
-	 SOFwyfxlZMDnbZ967Qxf45ly/TJX4Z35c0Jxq9wDzFAAbaLUnAf5DdGxos45ylePTTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sXUOA0qyB1Zo7PYKrgfh77cbqCaXZz2488xGtyAxRbw=;
+	b=qNARq80DzHvc8NjJN8Rh2dtoEwppDsydf88aPIrHySosVk39ObHTTHFzJV4aMScR+sLg
+	 nPlqDWXBgsc34Hus/IVPm4b+7WJNXBmfP69N+Hze9F4LLDmiAmQDsQVBdeTK3wqjGf59S
+	 0HrvsEgp/s+X8HQ1UEUWg9gEVNlqparki83xEsgxyRf1b0ucZbqIgXYMKlAMX+VhZ+02t
+	 8tC+UlJ04WCsvOfrIRKVRR52PknjpB+D1ZiKLS/Yp0U5xcv7bBV56qrifo9tJrRALTtcL
+	 BhumwrsIjKDRtr7eSeRi1kZQBMSlXXNweIv9se/MGs4WoCnoO1uF3Vc6Kv83Apx0gXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=e0HrFa4w;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K4ybXZp1;
-	arc=none smtp.remote-ip=103.168.172.151
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="x/mB8Is0";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0C9606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D0C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DAF606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DAF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=e0HrFa4w;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K4ybXZp1
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfout.phl.internal (Postfix) with ESMTP id 277A4EC2AFF
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:51:07 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:51:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796399466;
-	 x=1796485866; bh=Axmjt/P0C/Vgz8xJD/hlZwGDrY2QopIdaNTs7C4KUkg=; b=
-	e0HrFa4wouzvnMB7Y3pQQjVRR8QLwoDcuYnF9VmeAdypNf+xTWNy2qoKau3PXyUw
-	9iv2ZQVn3VqjKBPWkWhz5rufXX4p0D4ai0tugwocvQeHf5RC335s2VO+KqIDItsl
-	Fpi/9eGu8J7h4WZedaBq/Sx+v3m1ugKcPppbz/C1QeafcuR5DfYvP+IQuCVU4hJU
-	RUPHQhwcPbKjz6w/gEWEOm+/WbMymwS9ZZv5neyUFVbMoEsy2Gyx5N7eCUJll1wh
-	McFWi11kOrvOnGD4fsYPJY8wy2QyDLabYSYcGKiefZg4iK93ppN/OckHh2+XEeon
-	RR3VHkLktHkTNHOczV/3dg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796399466; x=
-	1796485866; bh=Axmjt/P0C/Vgz8xJD/hlZwGDrY2QopIdaNTs7C4KUkg=; b=K
-	4ybXZp15ANsHTaZMA28J3SQTYgFux/9M2vCHO1iDkmmzopRG+9NaolZzgASY1Dcp
-	eYz+W+URnu5RQUdCKYjRPzQw+cPTI7IUEIBYNjbJJyJzrxRK/61baXMzwe9yvvKQ
-	dewi5cyXWtpWpKRtKQAYiSbRYnOIXakUQs8EhpxltzUS1ar1r8MNSkFhRewPKebg
-	+avsOXIbGxWb9GTUen7YWGUDklqZSn/ClC6mYupaZESLdl6s3ZQfM31ipULNn7OE
-	ATDT+wIanyaFXCA20NrVuk2SqnjDl7TVd4/wRRyWFyLkvP3HLNfhmDiBoF7GXNWR
-	cfbE0KiYsVdxmWazlUuCA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796399466; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:iKn03S1hTf3vPBkX0wLNa6uty7/Hbm+NFWxfCj+yvougF8C
-	L0BXecx6AJweBAGNO5Eht1MeV0sMnqPlyDy1xC4jy04Zi42bKqPypQ+uFGoJZfc6
-	QRmFUp8VuGwBAm2NP9pcp9JOblQtfB2w61maX9D1oVb2Qy8NO3gRMxUliEN2DikW
-	sBH0UaqTGdarzLkzlUvrt4uSgEnJL1VAwvGVWSZ8lRqRwVGN4JiFichP37ZZWIXS
-	Zl+ZZPS/Cf1+qn7IVCNHR4z1SLJVZL3wEMalS85UCt5QBYUSDsJm9NT4QbK14zu6
-	ci2HrVHeFQa8S0ghnHPLQ/2yzo6UoGzDqPa9U5w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mAclfWWrCKOnUiG3yPyjQxpcct+h6b7QGdzb43Y32nc=:w9iqL4z7dk9ahqB/aLgbiNC8TnKsF/I2QRSh8HyipmM=;
-X-ME-Sender: <xms:auESazziSU8NN0gNebuuHPdRICiO0oC88etpPXt5bOMl_1ERbQiNQQ>
-    <xme:auESa2EPlpasmZjTwnb5ifsNqnPUTg_mKmHU4t_v7ra7YL65O-GlIFKKpnULa4ypB
-    pTkrAlxK3PGgCzb8f-6FvtHFod5-hzNvDDLR6NO4m3V4YK0rufWVtCH>
-X-ME-Proxy-Cause: dmFkZTFw0cvRCAPCRhuC4iobsRIhOeRrPA9J0aXEA0BAvsSxrcgzBOXV0N3ZdCbL4NQstH
-    Lri1o/jgSX2gaYOy1Ue8xHNqoi1yZgOj3DCJnM7eKqc7UAsZEBxvMTdWwNoPohxsYQsiTl
-    h9OYzl9Z74otPTEvxj3Pq8CN79tVDAJwDZYobSv3h6Gh9UGdqYwNe8RrQQDt3rZvi3gGDm
-    Lq5/4/mIlplIXrrgBwsZ6zNfss9bY+8J29FQ27TY2mTrAYKpTKdDusipl9bOhQWWHrcJoK
-    yShkfANW5pXY7/jdm74ESef3Z2LgmNFhInL2l1h/qJNluUNmdXtTiKSnCn8MmeUE7Ulwd9
-    jEkrdkEm+dNmu18uRl8NMqFg3yFf9GssIrEpHsk9/awZB//XSFugHg/Kmv/TQqRA0It3v7
-    HNMSXNg2csevGshDWLRyY92ej4W3XrHkwEzSZZ0Mba4ptV1nBBcx+N3CJeV5T5d2ITzdpY
-    6E6wk/j1sARN7gRC8xPpqoPDBSTCUSmy/XZHMJAeHLimNbOjJOhSllp9WxvFR28+XMUw1U
-    GSu00z79/j2tsszjVq+ISlFNz7e/G+CbXDHcTYEe4L4MaQ8iVnQNMDri+B7dTMQD5iE4hF
-    wFNVgAyI3Fp9Ajrg6LysgiD4lv1cwWsusaqOVqNc9uQ0xji951ARtkF3Mx5A
-X-ME-Proxy: <xmx:auESawVMuGIzyKHsZnhuLBB8k-2PFmQEecVQQGuNqPSCKAaA5dbMLQ>
-    <xmx:auESa23gLgZt4CdE_DoAwze6wUt66wx8on873cPTo0nfqZ-kw-AVhw>
-    <xmx:auESa2pYVxULE8AIOOzGnsZqrQl6k5vv9VCsqMVqbFA3hBdqn1MX0g>
-    <xmx:auESa1VPB4zT3Zogktyeku9shBTf5_eDqNQkJGNqbzVSBN7JmDNJSQ>
-    <xmx:auESa85oYpQI38wfdt2tZPnkGtEXALRnoAw7Vg_fmAe0mSSF08dFb20y>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 1874B2C00085; Fri,  4 Dec 2026 10:51:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x/mB8Is0
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso6818275e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:51:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796399506; x=1797004306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sXUOA0qyB1Zo7PYKrgfh77cbqCaXZz2488xGtyAxRbw=;
+        b=x/mB8Is0Qhtu4sbsIrM3hOw0Dva2EjAmraTcuEdrsmsrzI9T92l8ynTfFm3dApxJDK
+         WBOhhrwtY3+IvA9xdPjRHWzNSMVLEN+qG5E343d4eGXTW3qHcl8gzkbjTo64bfZDPfuh
+         RD4+/3zwIxf1C4SEEZk7hoIgGGYGhU4LJ2YDIl9EeLArjcYhXw/9VUJGtDph2OZFpJng
+         loENhblFOpHTd6Uf+6S9OGAL4KmJgNQ6AZh9DlhzvZ/xSq97TrrBXs0NFy6KdbnMxuV0
+         ak+tX8qfo6fP923CLQdBxA9zjxEfZz9ZdtoIqNwegiXOHxffQHg3JwlufEgdSxdpbrF8
+         v9qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796399506; x=1797004306;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sXUOA0qyB1Zo7PYKrgfh77cbqCaXZz2488xGtyAxRbw=;
+        b=vaJMrXeuT5htpTCWiwvJeDCR0G8dugcwvoTBCxTomKNRhjVqLp4Ws6x6AzMd1LVeZE
+         3yhk3mBJ4HOPCrU/aK3E7drbhjoR6Ku8C/5Q0iHPNb5N85S8pKs5+ppOce5H/LrhQnHh
+         7uClEyDOVFz9gyie2ZiNuMDlAPBTyuJjHkKAfYQ1k4vq4O7R1V1dmUAo3DBORrzaQS9O
+         PpuLGpR7x4Mrb/YvQctpVvxbmeRvIc7n9VkxSuFbxvhEp+HHHZyecjYiPp3+d65andQ3
+         Ivz//gDO1xL4H8H4VNjzWclTM/hu1v+GsfFso+dJDgr9kt942G/pZRdTlBIZ6Y4fU+7y
+         rpFw==
+X-Forwarded-Encrypted: i=1; AL+hErED8fSqXGUePc2iQ2LkBxcRcQrwua46zCqHxW++11RVb/VsJcp6YBgCAj57cIoBmsA1K4gqXQGXCvCfyVE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qAuiGAMHAQFKg+JyHOs4DAhg4+hml87TPlGrrPne87y/IoOEG
+	g80q7OeYYHHjhoG1ATKTNZuRoioJvhJPY5bY3qZfLW2xgHgGK6QppYae
+X-Gm-Gg: AZFdTZdT4dmxdwRLzrAtAmhTkze/75VzcghUznDZ4DBlJK2FrAiFoD7BhunaIp2JxHH
+	7yvD4UwLbCOKhTzOOHbKqFFcHfrXHIRD2glDiTuID3/ACY/JLkTzOB7kdV3DXegLNaYyDcYvKHF
+	T7JrI0OZfNI4Kshf4Vv9tRPVKDB4j835IqCJc6hJIigUWO/Rs84fhskGg4RASHVDtFNMpcPA29I
+	1Vt/q1Rd9ujR8nMjxWDw4cp/WPKx94W3V8t3mzpeM0ETyOMkI+zswc09wwlYTA99ayCctJzGFEW
+	BnaNFWdE/drWltpFx9G1BnFMH8jUXO5rDTpVlnipCjsprnofmuSal1L4MilzpHE0EH1FfSontqH
+	G0Fx+BK0vb2N5GPERzzLu+p0lQ4IZ+E2aGGGujHH1ZImPFhqDPgvI3mGFQJfMSjD/G1qOPFGJhJ
+	8Vn/9kJGUB0DqmvrFwpicp89N5RF68SWelNTIN4iSSY3Jp91x6rv6GowG3O4RhBDa0lGj0bazSi
+	5y1r4AXyXSF+XLzFaEKRxqhBqdg+ot5InGk7DjqAfkBdOnIqbBAUNpPg54E11iDaftlySTsIqfY
+	jUBv155HLuOLTtkv8xvQrPFmLIcNkI0HlN1ATGEorHfzVRzqwSy1F+4yjgB4J8Q8hqXvaVTrw90
+	V
+X-Received: by 2002:a05:600c:1d0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bbeb8e0cb7mr52511615e9.24.1796399505833;
+        Fri, 04 Dec 2026 07:51:45 -0800 (PST)
+Received: from andreayoga.wind3.hub ([31.189.39.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6fb7casm39406875e9.4.2026.12.04.07.51.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:51:45 -0800 (PST)
+From: Andrea Parri <parri.andrea@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH 0/2] tracepoint: Fix stale probe data in system call tracepoints
+Date: Fri,  4 Dec 2026 16:51:29 +0100
+Message-ID: <20261204155131.24670-1-parri.andrea@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com>
+References: <20261204153452.17096-1-parri.andrea@gmail.com> <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,222 +101,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUK7wyvxIXg-
-Date: Fri, 04 Dec 2026 10:50:45 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org
-Message-Id: <9ee2aa49-ca99-4508-b016-6af733930682@app.fastmail.com>
-In-Reply-To: <88914ac8c8bd4469ab2e1f13205c62d969dc26b8.camel@rong.moe>
-References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-9-mpearson-lenovo@squebb.ca>
- <88914ac8c8bd4469ab2e1f13205c62d969dc26b8.camel@rong.moe>
-Subject: Re: [PATCH 08/13] platform/x86: lenovo: Move TLMI helper functions into
- wmi-helpers
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On Fri, Dec 04, 2026 at 10:41:13AM -0500, Mathieu Desnoyers wrote:
+> Why not just fix tp_rcu_cond_sync() to handle the rcu tasks trace
+> sychronization which seems to be missing ?
 
+That was my first version: tp_rcu_get_state() also took a polled
+snapshot of rcu_tasks_trace_srcu_struct for faultable tracepoints, and
+tp_rcu_cond_sync() waited for it if it had not elapsed yet.  It closes
+the race, but the wait runs under tracepoints_mutex, and the read-side
+sections of the system call tracepoints are not bounded: their probes
+can fault in user memory, and sleepable BPF programs can attach there
+too.  How long a fault takes is up to whoever backs the memory, a
+userfaultfd handler for example.
 
-On Fri, Dec 4, 2026, at 8:49 AM, Rong Zhang wrote:
-> Hi Mark,
->
-> On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
->> The tlmi_populate_string_buffer and tlmi_request are going to be
->> needed in the upcoming tlmi-auth module, as well as the current
->> tlmi-config module.
->> 
->> As we can't have circular dependencies they need to move out of
->> tlmi-config.
->> 
->> The wmi-helpers module already provides helper functions for the
->> Lenovo Legion platforms, and seems a logical place for these to
->> move too.
->> 
->> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
->> ---
->>  drivers/platform/x86/lenovo/Kconfig       |  1 +
->>  drivers/platform/x86/lenovo/tlmi-config.c | 59 +-------------------
->>  drivers/platform/x86/lenovo/wmi-helpers.c | 65 ++++++++++++++++++++++-
->>  drivers/platform/x86/lenovo/wmi-helpers.h |  5 ++
->>  4 files changed, 72 insertions(+), 58 deletions(-)
->> 
->> diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/lenovo/Kconfig
->> index 16569406c946..c59461cf5f4a 100644
->> --- a/drivers/platform/x86/lenovo/Kconfig
->> +++ b/drivers/platform/x86/lenovo/Kconfig
->> @@ -218,6 +218,7 @@ config THINKPAD_LMI
->>  	depends on ACPI_WMI
->>  	depends on DMI
->>  	select FW_ATTR_CLASS
->> +	select LENOVO_WMI_HELPERS
->
-> Ba aware of
-> https://msgid.link/f8815e94ddc161495ca80b04d7e3388549edafeb.camel@rong.moe
-> if you'd need to rebase on top of David's series.
->
-Ack - I figured the review process was going to be a rough ride for this series. I'm sure I'll be rebasing a few times before we're done.
-I actually wonder if I'll need to move this whole driver....
+With a sys_enter_write probe parked in a userfaultfd fault, I disabled
+that event and then attached a BPF raw tracepoint to sched_switch.  The
+attach blocked until the fault was resolved (it was still blocked after
+3 s, on v7.4-rc4):
 
->>  	help
->>  	  This driver allows changing BIOS settings on Lenovo machines whose
->>  	  BIOS support the WMI interface.
->> diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/platform/x86/lenovo/tlmi-config.c
->> index ddbf0307f810..bb9c5f720c24 100644
->> --- a/drivers/platform/x86/lenovo/tlmi-config.c
->> +++ b/drivers/platform/x86/lenovo/tlmi-config.c
->> @@ -22,6 +22,7 @@
->>  #include <linux/types.h>
->>  #include <linux/wmi.h>
->>  #include "think-lmi.h"
->> +#include "wmi-helpers.h"
->>  
->>  #define TLMI_CONFIG_GUID "816E5C9E-3E99-4385-AA5A-7353E14B781B"
->>  
->> @@ -33,63 +34,6 @@ static DEFINE_MUTEX(tlmi_config_lock);
->>  
->>  /* ---- Helper functions---- */
->>  
->> -static ssize_t tlmi_populate_string_buffer(char *buffer, size_t buffer_len, const char *str)
->> -{
->> -	struct wmi_string *wmistr = (struct wmi_string *)buffer;
->> -	u16 len;
->> -	int ret;
->> -
->> -	if (!str || !buffer)
->> -		return -EINVAL;
->> -
->> -	ret = wmi_string_from_utf8s((struct wmi_string *)buffer, buffer_len, str, strlen(str));
->> -	if (ret < 0)
->> -		return ret;
->> -
->> -	len = le16_to_cpu(wmistr->length);
->> -	wmistr->length = cpu_to_le16(len - 2); /* Remove the extra null added */
->> -	return len; /* minus extra null and + the length field */
->> -}
->> -
->> -/* Send request to BIOS and scan return buffer for error codes */
->> -static int tlmi_request(struct wmi_device *wdev, u8 instance, u32 method_id,
->> -			struct wmi_buffer *wmibuf)
->> -{
->> -	struct wmi_buffer wmibuf_return = {0, NULL};
->> -	char errstr[32];
->> -	int ret;
->> -
->> -	ret = wmidev_invoke_method(wdev, instance, method_id, wmibuf, &wmibuf_return,
->> -				   sizeof(struct wmi_string));
->> -	if (!ret && wmibuf_return.data) {
->> -		/* extract error string */
->> -		if (wmibuf_return.length < 2 || wmibuf_return.length > sizeof(errstr) * 2)
->> -			ret = -EINVAL;
->> -		else
->> -			ret = wmi_string_to_utf8s((struct wmi_string *)wmibuf_return.data, errstr,
->> -						  sizeof(errstr));
->> -		kfree(wmibuf_return.data);
->> -		if (ret < 0)
->> -			return ret;
->> -
->> -		if (!strcmp("Success", errstr))
->> -			return 0;
->> -		else if (!strcmp("Not Supported", errstr))
->> -			return -EOPNOTSUPP;
->> -		else if (!strcmp("Invalid Parameter", errstr))
->> -			return -EINVAL;
->> -		else if (!strcmp("Access Denied", errstr))
->> -			return -EACCES;
->> -		else if (!strcmp("System Busy", errstr))
->> -			return -EBUSY;
->> -		else if (!strcmp("System Locked", errstr))
->> -			return -EACCES;
->> -		dev_warn(&wdev->dev, "Unknown error condition %s\n", errstr);
->> -		return -EIO;
->> -	}
->> -	return ret;
->> -}
->> -
->
-> What? Wasn't these just introduced before? Could you add them to the
-> right place from the beginning?
->
-Probably a bad call on my part - a little bit part of how I went about developing the driver and building up the patchset.
-I'll move this up much earlier in the series and get rid of the move if that helps.
+  __synchronize_srcu+0x92/0xd0
+  tracepoint_add_func+0x2b5/0x480
+  tracepoint_probe_register_prio_may_exist+0x6d/0xa0
+  bpf_raw_tp_link_attach+0x1c2/0x2a0
 
->>  static ssize_t common_type_show(char *possible_values, char *buf)
->>  {
->>  	if (possible_values) {
->> @@ -477,6 +421,7 @@ static struct wmi_driver tlmi_config_driver = {
->>  
->>  module_wmi_driver(tlmi_config_driver);
->>  
->> +MODULE_IMPORT_NS("LENOVO_WMI_HELPERS");
->>  MODULE_IMPORT_NS("TLMI-ATTR");
->>  MODULE_IMPORT_NS("TLMI-AUTHDATA");
->>  MODULE_DEVICE_TABLE(wmi, tlmi_config_id_table);
->> diff --git a/drivers/platform/x86/lenovo/wmi-helpers.c b/drivers/platform/x86/lenovo/wmi-helpers.c
->> index 687caa226263..e735771bb8d7 100644
->> --- a/drivers/platform/x86/lenovo/wmi-helpers.c
->> +++ b/drivers/platform/x86/lenovo/wmi-helpers.c
->> @@ -1,6 +1,6 @@
->>  // SPDX-License-Identifier: GPL-2.0-or-later
->>  /*
->> - * Lenovo Legion WMI helpers driver.
->> + * Lenovo Legion and TLMI WMI helpers driver.
->>   *
->>   * The Lenovo Legion WMI interface is broken up into multiple GUID interfaces
->>   * that require cross-references between GUID's for some functionality. The
->> @@ -13,6 +13,10 @@
->>   * drivers uses a common procedure to get data from the WMI interface,
->>   * enumerated here.
->>   *
->> + * TLMI interface uses multiple GUID interfaces for BIOS settings and
->> + * authentication settings. A common procedure is used to get data from the
->> + * WMI interface and check for return error strings.
->> + *
->>   * Copyright (C) 2025 Derek J. Clark <derekjohn.clark@gmail.com>
->>   */
->>  
->> @@ -33,6 +37,65 @@
->>  /* Thermal mode notifier chain. */
->>  static BLOCKING_NOTIFIER_HEAD(tm_chain_head);
->>  
->> +ssize_t tlmi_populate_string_buffer(char *buffer, size_t buffer_len, const char *str)
->
-> Why not void *buffer?
->
->> +{
->> +	struct wmi_string *wmistr = (struct wmi_string *)buffer;
->> +	u16 len;
->> +	int ret;
->> +
->> +	if (!str || !buffer)
->> +		return -EINVAL;
->> +
->> +	ret = wmi_string_from_utf8s((struct wmi_string *)buffer, buffer_len, str, strlen(str));
->> +	if (ret < 0)
->> +		return ret;
->> +
->> +	len = le16_to_cpu(wmistr->length);
->> +	wmistr->length = cpu_to_le16(len - 2); /* Remove the extra null added */
->> +	return len; /* minus extra null and + the length field */
->> +}
->> +EXPORT_SYMBOL_NS_GPL(tlmi_populate_string_buffer, "LENOVO_WMI_HELPERS");
->
-> I believe this helper can be named lwmi_* as it's not coupled with
-> thinklmi...
->
-Sure
+The snapshots are shared by all tracepoints, so the wait also hits
+registrations on unrelated tracepoints such as sched_switch.  Keeping
+the Tasks Trace snapshot per tracepoint would avoid that, but a
+sys_enter or sys_exit registration could still sleep on the fault with
+tracepoints_mutex held, and every other probe registration and
+unregistration would queue behind it.
 
->> +
->> +/* Send request to BIOS and scan return buffer for error codes */
->> +int tlmi_request(struct wmi_device *wdev, u8 instance, u32 method_id,
->> +		 struct wmi_buffer *wmibuf)
->
-> ...while this is coupled with thinklmi, so this can be named tlmi_*.
->
-Thanks
-Mark
+Keeping the iterator for faultable tracepoints removes the need for
+that wait, at the cost of an indirect call while the tracepoint has a
+single probe.
+
+Thanks,
+Andrea
