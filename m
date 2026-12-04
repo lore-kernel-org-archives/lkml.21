@@ -1,98 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403204;
-	b=uELUlJEQGeOQ86/AnYWGuW6igHjkWHs4yZaxoL7CtUQeocQmCtMb6cQcPHdINBCC8iWm
-	 W+nM4Opna+lh+h3T211SdhL/LIt2tAsREWqdv/42013cxGjm2UmcgyabjEfjITv1ZYHhv
-	 iddLLNgoNqz7nQGgxXGQZEIJJmB3vJ2qNSam7IrMy/rfnbdTgxKkxy2D6V9A0Jec0e5gQ
-	 M4lpHVRSteSsjrlQw+mZZIdYel3BOBMPzfm2npV+F91zVhTvO/mGYtUqwRkmnpZSe/OjA
-	 qAkzLHs2njVzkCog5yXMJtGCSuL0kQ2l0PrguTnHwLib69/AIo5YdVkfJLUHa1aaP4A==
+	t=1796403228;
+	b=5ie+ZWq0y2XrMXh2Y3mQ0BxlJcEVTc6y638C/Vuls2dWuWaSqkb9tsvvThLwjCApnUTI
+	 HlctO0fYHxaZwtWGEXb5xwEs5Lm8Wt40l/o/Qp+SUFzsLyyYC91BuDKMuH4Z/DPE7FGou
+	 uMNmADdPzuxj5QaibSOU5k458SsKQHGe7Xgbe4HQ9bV0rwxRkVqk7ayMyEJ8yEK4rNpki
+	 2jECck4Us3H5VC2DhnWhPLdHHu+b1fSP8qx2wBT/gDvnjoDMhcluk8J1pzU0sLpBaD4x6
+	 3DilEnEhGp23A9yHcVulMYTtQnVZBMGvWpQCZc6/KqtB4CAy0hJ80NCli9fOPgjQWOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AuRQJbM9uEtCmqqmtlrQi3VlXqtlB6CeADDM05aNV9A=;
-	b=JyXYh9mms+YqUKSAtNpVZgRSfxXok+0CLH8NIKJ4sxdAG35VE5Pgi9v0eXyU4iej/hTX
-	 xsqWM2cvxvHYmWbwtxTSqS2lc8XRBWEM582rV2c6ulKCC6lmxuM8e0kqMnDwOLDyfXFF9
-	 PHUNA3wtfGS5fCxZqRgjCR8UIu4N6Iofib0nO4AO7M4wM4G4jjKgq5Tvdr2wHTkuCDjPV
-	 0Gua8s5GJ25Yb8nOFhUpgj1ZQKlLbu08SQwC3ysqKUheBGabcB1AfKiomDnIQJRwRBC8n
-	 javrrs4KJV9PGuvhuh9+paIiXTQ/fUFs9X7KXrMvYYGmT/0Va+IMFg4fWlFraPXkinw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403228;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=2BdS4tXOUY2i1U4Eiz/xVzu7HTPceXKeb5lcfbXcs5Y=;
+	b=0+XVPgFpvG7HeZoupQW4e+uZ29KYLe5KXxx9thttGU3WaRNu7v9rjRyUsvKyrp28KsYL
+	 WGC34jz6Ftnty0hDrisdObZAUWDSg1cxQRn1jLv+CQK9tlCSn1glkNF66TTYo7k/agxAs
+	 4zEVkrb/1Av0b3YwdaHCRildpXeJJ7BOKRsZGS/d21Dh7FOD6qe7GO2OUPGilRZshc0IK
+	 iwMEtuI7oMN1pvY25KnPZFKmlVgHkifedGZtAoOb5Qlw8v+m7cfCaOnV24vpEjHsCcfib
+	 GllTFKMsx44mH9KsS2BKtCM4gAxAtZKLfYHvLNoO1LJxd8aLBEwSzZZRSOZUKYF42IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=furiosa.ai;
-	spf=none smtp.mailfrom=furiosa.ai;
-	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=bLJiVHkj;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rjypql8Q;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68B3606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68B3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2741606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2741606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=bLJiVHkj
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385c497bf94so2572787eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:53:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1796403199; x=1797007999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AuRQJbM9uEtCmqqmtlrQi3VlXqtlB6CeADDM05aNV9A=;
-        b=bLJiVHkjDhRuLoHkVZ0Y/KqIUgZBx3dVjTay2GIs4sbl7mCp7xKoPUdfCCYE/Xkk8e
-         p7o3qqrxAVWGx5DYj0P/I/CgbvCHjrcVxd0DG7xxUkvEdAoYTz7sCrm4nGZmw0ayEu1g
-         IzTxS0f2gXrSIoIQ/lQi96TRzhpjpQWg+agr4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403199; x=1797007999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuRQJbM9uEtCmqqmtlrQi3VlXqtlB6CeADDM05aNV9A=;
-        b=DkUgFO1kLLxulDXmKq3BoOQ5DJ+aFDUPwG87GuTs4gkrjoV7e92vBSp/CvWIfX3WYX
-         IC+rZsI9EzLE596Ls0j4utsN4lhd6loU8NOXAfvbTemjPDG/4dRN77SVvC2Sr9cwSYCl
-         CePDxYTMIi7HtTqvs5TMVaFEVuLyO94f4rO1lT2i00QySxyxqAiU1+6+SKLQzs7rk2Om
-         do2H49DrjC0J02g964yipRtGj+iE1mo0TLxprbIgdB9qB0ozX3DD+spGc78N8sKgNvuT
-         qK/6h2TOHa7UqsmayyuVwWcQWoyMBQVr1O/9zBQ3ItMaFeh/RG7jDzJ4zs7G6zhCuSur
-         DBdA==
-X-Forwarded-Encrypted: i=1; AL+hErFL39qAI1lMztEaApdJ8Bbm1HwN2V/ArJu9+zPiFWjzD4qrpehIL9CbKfgczXX1A2IHVLaYNqbOJjvVG2I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTkQ8+s1N/KNMB5u6BQ2dvzwl8Uk7ckEvd6p2HOVV7VHdmppDq
-	NkwttFLuU1PVUD8JZ0LFu1TZT7hMH7jRL+eO4VOXexi3gWGjqROXkbIUiPbPe0enQVU=
-X-Gm-Gg: AZFdTZc1+0K5fsTnW3Fn5hB6rchwXCr5Ae+k0RoJOzO6HiMK9JwmglQjPmN54VahJLg
-	KOln4qKEbmZK8jnGz1c850ev3ttC5PkJ4pFnmlc2I+QdD6/+HLROvcWKn5yUmXCDInuUj8RRgUP
-	IdZwD8lhLAeXqpTvBJVgtmMPgCuEjeI8A41Qlj4SzATaUhEpgDiXmFNLjl/VgLZx6VAL1OhdNLf
-	Bqw6z1NgNcH4SGza4EHapPWxtK88HgK45GqI1dIZoVi6e9au3orFshx0cq4o9QeoMDb3womkbAQ
-	I0ohXaINl9iUXWexnOqpmb8o+84H3nc918ZVgueQzQpcxeXNcGrKTwo49tefUwQahOERm1LxEb2
-	uPM1o/fXTUN5gqPJzDIhpVKwuHq3zbEDCqRoZDTCedlG0TdbtN7pcLQuuhaayqz+ZAD9dgc5TCw
-	HYEAobvfjxihNmCT/tz4zDRP1saLHHN358ukLhgRt4e4rwq66jD2yU6kdeT8O5VKJzNgR7ytzmt
-	wAlNQnrR/XCjghrcLgyhfP7RPzs7ydrZsJLfP5FGURLeR8HrxQGLAwWdXkOkXXygds7iF/ji6YI
-	QgYCxzolYliRzsM/cvMR4DjU8mnwEDkbCwYpae1de483esEOysTVB9Sa7mbtydso+ArwRQhfnQA
-	w9nWTFpB0wJcd
-X-Received: by 2002:a05:7301:2b5:b0:387:46bf:8df4 with SMTP id 5a478bee46e88-387521d41b5mr2153514eec.28.1796403198887;
-        Fri, 04 Dec 2026 08:53:18 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm9116848eec.1.2026.12.04.08.53.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:53:18 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Haoming Gao <Naixumogu@whut.edu.cn>,
-	Hu Xinyao <huxinyao@kylinsec.com.cn>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] accel/rocket: Reject zero-sized BO creation
-Date: Sat,  5 Dec 2026 01:53:03 +0900
-Message-ID: <20261204165303.262993-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128063844.1537615-2-sidong.yang@furiosa.ai>
-References: <20261128063844.1537615-1-sidong.yang@furiosa.ai> <20261128063844.1537615-2-sidong.yang@furiosa.ai>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Rjypql8Q
+Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 693A5404A1;
+	Fri,  4 Dec 2026 16:53:40 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id 905B130;
+	Fri,  4 Dec 2026 16:53:37 +0000 (UTC)
+Date: Fri, 4 Dec 2026 11:53:36 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun
+ Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Changwoo Min
+ <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
+ <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Linus Torvalds
+ <torvalds@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin
+ <sashal@kernel.org>, Zicheng Qu <quzicheng@huawei.com>
+Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
+ renice under SCX
+Message-ID: <20261204115331.01dcd127@gandalf.local.home>
+In-Reply-To: <axLrTuS-7A1nfa3_@gpd4>
+References: <20261204093507.424049cf@gandalf.local.home>
+	<axLe54vTUeRzDJdk@gpd4>
+	<20261204105914.51a4c499@gandalf.local.home>
+	<axLrTuS-7A1nfa3_@gpd4>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,26 +68,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: 905B130
+X-Stat-Signature: 4dif9soimf8owhue1cspe89yjm1sigz4
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18fC57lDDGLKXjRwVlNYxtcHId/WOm/OYk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2BdS4tXOUY2i1U4Eiz/xVzu7HTPceXKeb5lcfbXcs5Y=; b=Rjypql8Qff1wR661DANdmQa3IyLDJFTUrAEG1SjIGEoIWQqFHKOpKypjgp/ylA6I4UvQr5WYlpLAk52aa+sTqdsyU8BBmL+0yqwXQ6hjdZr0Ut84mdoLRUkxYHKUTjram+g8g22eqs4LiX21HNHegwgQ0T94w31/FD06vExb1ro=
+X-HE-Tag: 1796403217-563677
+X-HE-Meta: U2FsdGVkX1/1chFIKAkseE36nMXZuuD0wnQ4iWoDCy3Wti8Se47n9B4RT99N8XcTSOKih5eiPJPcdh8v5RwuKmj1RP8d8YDkCWstz/2PAem8JDQzkhaZyalkGbHHlkGd8fOvkWuHLy0A+6jrOmJo+DN3GrYEE+8VJo7jAJCBEoSM57grMU5nqalSsqbBkBJoNmQs9gvp37g99uuwxfAFdWyXUvKLveIjCcCM0FAmqtSjc7WPb0jW3H7yntNYcuIul6HDDSyIgILHj1xLX0hk5sRtP4pDpLE4qCyoNgwSmDFJHVj4wrdYN2YJ6ae+pKOrhOQgGsBrUSr1SotrC5xQEclzgGFsdB46ehczi2/LIOZQYT6CwFI07Q==
 
-On Sat, Nov 28, 2026 at 03:38:41PM +0900, Sidong Yang wrote:
-> When args->size is 0, drm_gem_shmem_create() succeeds with obj->size == 0.
-> drm_gem_shmem_get_pages_sgt() then calls drm_gem_get_pages(), which
-> returns ZERO_SIZE_PTR from kvmalloc_objs(..., 0), and passes it with
-> n_pages = 0 to sg_alloc_append_table_from_pages(). That function
-> unconditionally sets chunks = 1 and dereferences pages[0], crashing the
-> kernel with a page fault on ZERO_SIZE_PTR.
+On Fri, 4 Dec 2026 17:33:18 +0100
+Andrea Righi <arighi@nvidia.com> wrote:
 
-Sorry, this is wrong. drm_gem_shmem_create() fails with -ENOSPC for a
-zero size in drm_gem_create_mmap_offset(), so
-drm_gem_shmem_get_pages_sgt() is not reached and nothing crashes. An
-unpatched kernel returns ENOSPC here.
+> Hehe, tell your junior AI engineer to check on the list for similar
+> fixes. That should work. :)
 
-Hu Xinyao's patch makes the same change with the right description:
+It can't because lore blocks bots :-p
 
-https://lore.kernel.org/r/2287DB0FF71AB8B8+1796018957.205946-1-huxinyao@kylinsec.com.cn
-
-Please drop this one. I'll send v2 of the series without it.
-
-Thanks,
-Sidong
+-- Steve
