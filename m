@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371502;
-	b=PPow1o7SCzKQr4FY3HB/KuwCydBQKEVR3ORqMspPGpY6gIgjSmV1E4WAPoK8Ruulx/jt
-	 G/BT6E94uyDQLi8XsQzTAE6a182WbkuMU2TAXkZ3HmgWxpSKguqqwhQJAKReI4Dnh+S6X
-	 bcIGNXckuiZFQ9QzwrjTnZFf02nTkL+296YmAa+LTj7r9yPyWzH6xEGtrVZ7LL81H2e3Y
-	 98FyLcBQ6vD/8v7ox+jZQGqoi6xtlXLX+3N6DhOLsdLUixpOtxRplFT3r+VRGuyBIWqDr
-	 KGcexV7MwMNcikBmlbx6KY3CvLO+3didxIl1U8a0kjJmw+04Dq7SLqg6G7fJmmjga6A==
+	t=1796371708;
+	b=gDucVedTGsqsUujOf59kQoeau6gKSm1qHVDngEgnddDXqVhGJi11TK8a6A3Kgcy0gxPw
+	 B/yyPGHgO39sSzQNFmxBW9IE/wN7nkMWxz9vheEahTpzVPvmMQPAcKj0pbBAoe1/R0ZAb
+	 dj007utjTzMLI0K30tV2NQYBQjaNekQpY4Ed9t06daWvzRVVaW60cEPYi2Gw22ZNhZMOC
+	 iPZel38i6BQHoIDMFwRQA9PzE3lWtNYoa8L1ypMCHUu9e7mqB55L+lI5ko9YvoWDyvIPY
+	 MWMBvuerIK+anTSeBuRrg9zqSjtEtdq0GtCxQIVrAWZ/7LH8qWaoh6ZXzppoSWVKQYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371502;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xVSxmY7mEkvo+qtreok+B9kWnJbdJNInClipFyQaIVg=;
-	b=zho4MC4y8jyRd1rWpq0deEAKZNDxTpghSCocC286EaquNiqHZJg/qBnJ6+6mgygPXjJI
-	 FsaAHYy386455RF116Rw1cLUikZ6cJrS3duox+dDduRTLBsfJm8hFw/XhTk6yQqfSNoV/
-	 Vz2bnn0DYfz9FWyG5adTgE5YljPTN+AiuDwf1LvE0XsxDOUlbmSG8maRv7ryI1veFRfa8
-	 Sp64GIHqUtq/z/+YaGNsZzuTXZRiIjYSjQ74r+imIb6lVAAkrI9bF0an81YR+IBDsuW+C
-	 DN7JBgOhQzxb+q7pTSXk+IXtF7pTsI16zvynwt0TzRrCWRe9Hhe/AUaFbe5N9kKURWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371708;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=njGWlGrMHlFGONXmJjsQCt6olqPtTz0cWHSscLTN75g=;
+	b=wHda4VA5QjNkaG9+ZAEsirZWDZNzqtzdMLBT2KaMit2OBjAOl+C2LcU/d/2Wf/GJs8GN
+	 kTmnfKjxSADLxif/TVjmAKvtjFoJLOC4fLcIdyivmgJEwd0OczJ8t9K4fO/MPq5FrDnVM
+	 UEuYrdGXLtWbx27zGuyG/JiBjzoAmdxarjLNAZK74f/VQR8EVehm4TYqNu0tIp0HG0yRC
+	 QIduvF2TRSfyPV7KlY2OHqFaDbnyqzBNVBAMhEQfLLquiPURJji0NNO5B9yc3SObkQJ4A
+	 9dBeLDK92YRCB1OZDCLuRG+26PWJPVMtYMGhOlS33DHUsWRWQGJvGBrreJSyzC1G+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sJTdoVQT;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=sDiNX5ar;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E961F606A322;
-	Fri,  4 Dec 2026 08:05:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E961F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20358606A32D;
+	Fri,  4 Dec 2026 08:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20358606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sJTdoVQT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796371490; bh=xVSxmY7mEkvo+qtreok+B9kWnJbdJNInClipFyQaIVg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sJTdoVQTVu6GAv3aIwwSvE8Y/G3YXphT22080BVQAvRJKzQLuzSQ3V5Ut4ruU+IOf
-	 vNzIIvTV51nPCe8XSmlXV5vLmulDztUCHavveRGNn+IDqXiSCdk6by8FWSpbMxfaNP
-	 FH6Mqfi1pXfXE26w362AywbVu0wsRH0niPixRUYw=
-Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 13033E25; Fri, 04 Dec 2026 16:04:48 +0800
-X-QQ-mid: xmsmtpt1796371488tjo5paplo
-Message-ID: <tencent_C4D439A5C4E7FDE71500018B1ABE2089F706@qq.com>
-X-QQ-XMAILINFO: M8aA1WARaoj141FiOUq5/dsnL5PGzBgnavIjQQqc5EJKK2BYzsD3NK2csnKOpT
-	 3sgSmfYCKLsKUqP2WOdX6EP77X6HwJFBIRrTRJmzzYYsFGid27zU9jBcc1GdxCkYzZSEPopu2Q0P
-	 bD2f7CAtTageQerfWm5gskEXGFFSOxzR+R+NaTVyk9J1OO6lU84dq9OHpfe+3F00uezVFKxdLGul
-	 Exp8xqHhVnetaid37jW8YlS1R/zBiv41Bob/KtUZkGu5gx2Kdeh1TvivAkuuXfz5eohkMGhu+9WX
-	 6/SNb0na8EWH06zaFYIbNUU/6h5tI5No7FCbzogqWpcxGeD5RiULGNI+3cY4OuVehRrYqnI2+FJl
-	 YO541IDZ1fWt4oJuUuzCh5iNx2DIYgiq3VO/KmtGbAtMeyzOPpxV/biwaQfqxbNolBCnzq6ApWb3
-	 tSkfsv6yZDRgS66QtRd+crthAA853adjAF/07yuxKTEvx0Wz/EWgaflxxw3J+JrhDWmKLOXUuMzY
-	 7YpU34g/2jjyLZSSnceHBgi0LcpCSDKqJsIc2rOOexUS53JQvmmyKg5i3q6jWYkKnAVmPyFmRh+D
-	 rYG1xNVL0a3ypPzP3O7L+Sxws/5k+BoYq7lLN7jL8Dd6qG1rJmEVp+VLyV9rw7wUEHcPlhkWP0mC
-	 mcAoqwMEI8zNkvJhMJj6KiW0Ba5ht6Kv1xfaS3o/A7xwSBkjwlV3lCOt8gsmsjhRBooj7ulOhh+g
-	 3TMpiygFrCnudGCCA4Trv6BmetsxCl/zSQ3Zty0WOr2CF8hkgRX+Tw8foUN/VNAL142tqRS7xdqg
-	 s4ji7JTvIX1Atss1iFzb9vOOF9SuLS+0G3acliDyPvH0IPKBdqqFSuroaksZ8KIA2+FB2pJ7uNE5
-	 6AKE/ay+4MGSo/O9X6RKs+IlerWTEvpR4SZUCu3UW84Ug/a0Vn68IFmKjCR2pP6Prlw/9BumyhW2
-	 BxEGwULLiM+AokNWUVgK49Y0p92l/lIOVED8mcDoxd1Mzy6NMS6NTje62tFGSgqYsmr7x9xscQmM
-	 +8Z1rgEeMubBTZOnGEpKmVrLFHUeqdT2UdUr3s8w==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: sthho law <17236081@qq.com>
-To: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Acayan <mailingradian@gmail.com>, Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: Re: [PATCH 0/2] Input: add STMicroelectronics FTM5 touchscreen support
-Date: Fri, 04 Dec 2026 16:03:18 +0800
-X-OQ-MSGID: <179637139834.34113.10398482825947992126@17236081.qq.com>
-In-Reply-To: <tencent_8009C27B7F9DD74B6CDDE35EB5126CAB410A@qq.com>
-References: <tencent_FF59822FDEB6E7DB1248F73F57D304626A08@qq.com> <tencent_8009C27B7F9DD74B6CDDE35EB5126CAB410A@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=sDiNX5ar
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796371676;
+	bh=njGWlGrMHlFGONXmJjsQCt6olqPtTz0cWHSscLTN75g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=sDiNX5arBELNbo9KfWyYuOw+TD43/KCcoxW5thDrzkYIcM4TqUCCigZd6xao79tVl
+	 oaJUbEDLNoZW+V/ha/DfULCI8hB/TkPdFEcpRnMRPvq/NRjc8cT0V0DDKaOHQosjeG
+	 q6hxaUnzWH3HRY/rRCQ6d2czXLQJym20IldLM4RQ=
+Received: from [129.217.186.248] ([129.217.186.248])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B487ku6010571
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 4 Dec 2026 09:07:54 +0100 (CET)
+Message-ID: <1a478eba-51d3-4228-8e71-f62298ef57b4@tu-dortmund.de>
+Date: Fri, 4 Dec 2026 09:07:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,32 +56,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
+ backpressure
+To: netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Jesper Dangaard Brouer <hawk@kernel.org>,
+        Tim Gebauer <tim.gebauer@tu-dortmund.de>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>, Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 11/25/26 16:23, Simon Schippers wrote:
+> While working on the veth BQL series [1], I noticed that veth was
+> sometimes faster with BQL enabled than without it. Debugging this showed
+> two reasons, both in how veth handles a full ptr_ring since commit
+> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
+> TX drops"):
 
-I posted this series twice by accident a few minutes apart (15:35 and
-15:47 CST) while testing my SMTP setup: both copies are accidental, and
-identical in content.  Please ignore them.  The series is withdrawn and
-nothing further will be sent under this subject.
+Hi, a small update:
 
-It is withdrawn because of what the review of the first copy pointed out:
-"st,fts" is a device family name and does not belong in a binding, and the
-FTM5 support that is already in flight describes this hardware properly,
-as "st,stmfts5" inside stmfts.c.  Patch 1 would only have added a second,
-incompatible way to describe the same controller.
+I noticed that my previously used Ubuntu Realtime Kernel
+(6.8.1-1015-realtime) on the Host reduced performance in a weird way.
+I therefore reran the benchmarks (on 7.0.0-44-generic) and the patchset
+still improves the performance consistently, sometimes even more. Here
+are the new numbers, benchmarked with AI assistance, compared to the old
+ones on the Realtime Kernel:
 
-One transport detail, in case it matters for the archive: the copies as
-delivered arrived without the mbox "From <sha> Mon Sep 17 00:00:00 2001"
-line and without the in-body From/Date/Subject block.  git am still
-applies them, but they are not what git format-patch produced.
+                        realtime host        generic host
+                           net-next  series     net-next       series
+  one sender, threaded NAPI
+  pktgen, 64 byte UDP     1.08 Mpps  +24.8%    3.02 Mpps +36.4 +-0.4%
+  iperf3 TCP            32.7 Gbit/s   +1.4%  31.7 Gbit/s +71.5 +-7.8%
+  iperf3 UDP, 64 byte    362 Mbit/s   +1.4%   847 Mbit/s  +1.5 +-0.4%
 
-The measurements behind the withdrawn series (FTM5 protocol on a Meizu
-16X, chip ID 0x3936) I have passed to the STM FTS5 thread, which is where
-they are useful.
+  one sender, softirq NAPI
+  pktgen, 64 byte UDP     0.53 Mpps   -1.8%    3.32 Mpps +21.0 +-0.7%
+  iperf3 TCP            21.4 Gbit/s   -0.4%  26.9 Gbit/s  -4.4 +-2.0%
 
-Sorry for the noise.
-
-sthho law
+  two iperf3 senders, one queue
+  TCP, softirq NAPI     25.8 Gbit/s  +51.9%  34.4 Gbit/s +12.4 +-4.9%
+  TCP, threaded NAPI    22.5 Gbit/s  +15.0%  27.8 Gbit/s +36.7 +-2.7%
+  UDP, threaded NAPI     701 Mbit/s  +15.2%  1069 Mbit/s  +3.1 +-0.3%
 
