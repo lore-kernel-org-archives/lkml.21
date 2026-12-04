@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796414373;
-	b=oToop7efkJtgCQhA7RT8Gibicrkot6k3rFfqMZnpQCV7E4/xX+elPOvewpR3g1aJ0vGH
-	 pnAHMU/9gStdC3qi+CQMJiOyNhzoG4ElCyLcqkYW9mKvpNgvCGvuxEhc/bYEiqPM8a8qy
-	 XK4mQGv6xTvRZBWJJBH5p4rHEgr92D4WMIX8BgSIrrDktW1MgZ1UncwofzZx8KPFBRxak
-	 /k6GFbvII/yW2Vj/hK1UNo9qvUj3gkojvpFFuRP7csgbIIeZBnrFzD1fn4MS7AfybofNP
-	 Qaebty1n0DFnt/lHNlpPJsqjIIHq/VMc9K3frPWKotl9MyYIdtGRA/hbhoDDLIb7NZg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796414381;
+	b=m2R/hpRb8sb0qfhpPM+XVt7kjAoMUFgYQmDtTLyORwdG2aTzMmaKHwoqEnjsCoxCwFC2
+	 LobMExb7i4sahrLGHIbo2kfgcMeNTTmiAHW9qH1Mgsg1mNYZMJL08lzhvVayRIJx8hKT4
+	 qI+PVo4+RTWKb7qNFGRLjm7P1oWBbyNMexdI9V208cXYyDJ/3/LBQAI7lPY1ebWgUv0DG
+	 Ck2ZwGIOw0hRDwJ4CtL58XLCQRpyY4QFlCCHGSeBKNDUSV1316QRTtkJU80kQHu1IlbUM
+	 wfryDm3BiNbNWF9sWUQYqiOWyE93oDTjqcg3BMM421W0XDzcKK2njROxZe541hzJbJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414373;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=9l4aoXyKj0PLInEP4v+J4lUHz9OLYFk6bZQloWEFZas=;
-	b=ONwIPoG+ITxh3NPLlRobRJLKPhX++lhmJwHCBR2WZJhmiG5I6q4e1NUZRoqw/DixTrIt
-	 CRqrE+pTz1WNOMlClryFjFLkYea9CGbdTJHJELLTPxYICdB0MJGg9yv2FG/yooQv8T76R
-	 MRSB+nhUWn3RXLJGS9kWEEuLtzzVI8nqC7pfxvXZeuDtpuIZ7VhGL0FKKR4iUuNcQtKie
-	 GuHFUJNAD4aYos84zDW+Au+PWkkj9cCltQFtW1UNmRNRnxFmlhuol11XxPPnqppsj0efJ
-	 zFdeFZbku4txDgKGlkKkyDJ9XwRbihfNQo0cy3udeMoMVTgI9pVzgkUc7WkzWgj4U+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414381;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
+	b=WwbEyux/ekraItj3AvG/or9L3i4SEOxxFYlJaNRAbOxiZkfUPZ0C2NbJlL20nmuxmC+9
+	 nZYSA0jCsXwO2cK5mm4pdnC2wV1Tcsp3ZLQDOL18WztP1QGafK6B4jikUkLBdNAg9MmcF
+	 oQsxf+mVV9+daUTnri8FyVOX6MyGXJIB1NYsEKrcftr5kjlLnPquT3e/9IzMdPzDKJiIZ
+	 2qM2K2GAkZa7bhvsmnqaqnEuXlFfR4oxPpn8gT8KPAaYVL7dhKg0yJkIYmWoEjqTXR7TF
+	 7xjE4SPNG2XORD4BJTYDsgmzUTY3ZMgSs9SGWzPLbaD0zgb/fgQBhCZEl9J8KqgMhGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj6Mbcbo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5529A606A336;
-	Fri,  4 Dec 2026 19:59:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj6Mbcbo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796414373;
-	b=paDqa5nG44lu3aNHKiteE6mu2x1dsp3Zmj3NGmoG89167mpsn2PUnxkOQTeg+7DJTZZL
-	 ELR9TWb6fe2meDxVWlplj3xVXrw6MSz7puaR4emtJ9fE0D4BfGbX6SaBLXXHA+iHBQhuU
-	 a4Q1AqjoTfcLSbZHD7QVpl/oAFl/q198Kg5xljk09Bv+nfVCEfI84tXgdXlCqnOIlatkY
-	 2iD6ey12IbxcgmHU+lFjDuaB+AZ7tJDYNMUsYqCGwZUO7UtGPA3VBNV8z3FWlwtNPdj9i
-	 pQAPEQlZnJDhjeTGoDUFxNcjEuDTT1U7Sagxx9D0xK3E5p5APRiIZOinaiPfCoK60QA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796414373;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9l4aoXyKj0PLInEP4v+J4lUHz9OLYFk6bZQloWEFZas=;
-	b=AM2Xtvu0u6i4jMbwDvVb3tM8GlOKemq9zTXUDZJge2PHmph5GlPvNAbn8/Y2tVSp9OFb
-	 MnudbiJDLU9Mc5/BPHSz5sUcUASJus3R7gRl144z/6/JbrcoDefAyzn/BzWUKTIIKnNIJ
-	 QcxrxDBzWrgnCJHI44hAl2ZTRSZvFSN9vUBMrCSNqJoX/vIdfWQdEL+LU/BFaVKp9joUG
-	 JHXp3irogXSnWM6TQmsX8HtGYFsLeyDJrNqoywvFjD7MmjClinfSSzINDjkHWQpVEIRvT
-	 MkN8ncKA/rR6Xf9Fi1jKmVb1JyZxq38MNcEAhtr5/yTFeKgtwboeZzeuI7LBdjb+rwA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHacypC;
+	arc=fail smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B1CCC1F00936;
-	Fri,  4 Dec 2026 19:59:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414373;
-	bh=9l4aoXyKj0PLInEP4v+J4lUHz9OLYFk6bZQloWEFZas=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=cj6Mbcbo2pmnwLLIlvuwBACUDqq/+yHCqQlAooe2lznTvJ2hlUq31/NULnDPf47A2
-	 zdwA3gogF+U4kYZbD3TNrzumyFcmaL1TFE/jILshUkhOjC6EIP38F8iNYKBaueDORZ
-	 hjQJ5Aleh5ngDF6mIqUCEnPkjECuXd92B2bvyi9+9miauclzkNwzljzCQ0pesh9V0p
-	 KlWMbMY5BinMexwiESJzVou3BAI45pzlX1LWuKUJhnZCRs+Brw3E+XCzE1YXidLjvJ
-	 82mxJiVCX82QUNqzoNZSvRZtmHY5bhVEEBWTjfDL4V1/W6iYDZbrnFbE/4IHAdwexn
-	 svOtdMZeDcLzQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D8525000D;
-	Fri,  4 Dec 2026 19:59:31 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v7 0/3] irqchip: Add Cortina Systems CS75xx peripheral
- interrupt controller
-Date: Fri, 04 Dec 2026 22:59:29 +0300
-Message-Id: <20261204-cs75xx-intc-v7-0-c5e6e23a1a8c@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA289606A696
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:59:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA289606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhHacypC
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4e18369c8so9391057b3.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:59:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796414380; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TxuPtfIRGzaT/R8VRZHCscJaaVYTzN/vzBHc1/ZeQ6TmEK/fbjJsMo4G+mcCEAwOj7
+         KrpCDEnaDQxDVJry9UAaMdS5ubIdR6dYOXPMCBf8yx7q9FNPvOSNwXJeC949lrCn4I7p
+         d7jjHl/xoGibRiPqgq4KiXiuw4Nn05wf1YkX6V/uZ1kXBx0s+aamNh4Gx72bvg2WoJcq
+         7ZWfAk9Zx7jD5Ot6ejReCFNfNvZk1QUDQzZN4kvyH5nMLBrrCZm5+EBIufuVQAnuQcAb
+         /aEdtuY5LV9hyndRaZ65FaiIRZfvHZyjh06baPzA8vBO0UTsdYmJdNFgP7xOUENMSK9F
+         +e3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
+        fh=nZ6FyYW2xPk/hpt3f1pi96Z07wpj2kjutm2aPvsiMe4=;
+        b=E8o2KAXHITGZMIXHe9JEs14E/a+/lu1BzrC6n8Ua+he3KCmh4iwMHjWCY7T2AYDQfQ
+         obR+YjUW1wJ3XgsSZkeRbFSPDKmqFdlbQYR3AkPK1dw9EkaPp9DXiVRKVvdndvzIFv93
+         NudfG7fwiLoFR1tQtGsdOQwzeq7fv++INqB+a4G+7yw4B5otVWrazx1DtAooRp4RIWn7
+         +vcx+9jBLnaQuExdWXXxKsfYwY3VXeySt2aA1VvxuF+d1cOz2lmMXkXZJpqRlo83/9xW
+         fhfDjruR0NwY4CXilEbtsebkBxdcq5AHdEEtbk7Gdu2dV9zKmNdR61ImBaXQ6BwTNPNT
+         46SQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796414380; x=1797019180; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
+        b=LhHacypCVZPWDPRjWbpMnENGHj/EFkZ15qjmZF+vrc7SbW+l0yHrKLNpAeyNiYTOjs
+         u7I1EEh6DX0pp/Ul1Ogbhj9Z+rnYGZ/NdcLrcfJutzYaEYGRQ/aNK3W5R2pbwwXmQoxT
+         eGsh8NWek6EQooGLAYu4rJfGd6Fyh56J860FWktfGy+VjEXVY2UC3OoTUAxFgI0cF1DQ
+         Kp01dwj2TEvX6vHnS+W5uHQRaXkbQNkPii3vI6dIQrLT8r/KBBC7Dk46ftrwQSbhMxTv
+         F0Vbfp9HtG2Ui7hyNPEutDeCCtUmfDdf8RUcFPKoDSZ/VDkVuSxGL3oVoUCyAEQJuMTB
+         ps1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414380; x=1797019180;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lgjeiz3vsAQ6s+8Jok5Brqhojqs5Kl415tpsX2aXRYY=;
+        b=UdELgBM4pOHlbkRn/GKqvfU5azFEPYQGaikvlCGePay6jhyz00l84j5OeL8vUv0e01
+         TpcD1pVJVRmd0/mqsSQodJIVeOXD5Bjw2TdPv9KNq3r77Lu2ZVPRNXE+sPUr3Z5ugMMb
+         /6Eh55oqOy/o9634rwG6ptD6dhv5Qv4wyL9q0bfCEFms5JFlqVbcHnq7QYtlFjwgKNfX
+         r+SYhr+bClLc3d99HoYgGCz30fHjoq7RGnesCSXc2/DHBwnyO4JZytSd6m2owv5Span0
+         +h/AwRneO5ztTkx6MTxLUk4GwMCwM0gcFotBQ5Vr1nQSNuwyMZuWV7fCS9iskNV2D5GY
+         +Vsw==
+X-Forwarded-Encrypted: i=1; AL+hErFV2SJ8fPu0kRWs6wqC2RLRWGvrMa6oLIb+QIe0Br5bytdMsPtg1pwKCJ+uHI/7TX1zFNDn8tp4Xta4FFo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3sIN6vro/bxbiloy5Z9CtmBy5qMjU8Uos9fk9Yc/G0oOhQYBB
+	Nt2kQ7XBQmOPAOm/l2l6uvpFZsBGZG2ucGqfhMrj24kHpfT2PT9rsR9oLbwHYx6Zltu2Dhsk/0Q
+	bt/uSn/BhKgOXEu77VKEibISyEGaPeOA=
+X-Gm-Gg: AZFdTZdICrJDir5oZ2QG/kH8aKHhLG3mo31R/eqoylDvQFW0P/Nd5KNz9BNxW4Wnvpo
+	JUkI9XwPBcAfvvawykheewb2nSykcHuVoG1NevWHlOT5M9SEGZZHQan5CwoFFiG1duJ6dvHwYBT
+	yOKwRFwHZy2SFfJ5YuTHcGfF8GG3jnIw4naFbHxmitVi4GJIVuDEpLq2lzBKJBuQkwfbFwFULlY
+	EU/mb1IcmL0oZU3ZNMYaYHxuRKM4EHtGzdGcKCXHBiqA8cVlWPkzzUcvJQ/kZWFI73ePYxizoBB
+	puwsQogBQ1QPlCSSNEoujpGM1LV/DzMgMwyWByIaARcbfhqzXODC2kuwmfTDswVFwjYFHcik0fx
+	C5nqqNfL6RhsBui93O25bWtn+FD4UW63IRuriTg==
+X-Received: by 2002:a05:690c:60c1:b0:8b4:e2be:7a6c with SMTP id
+ 00721157ae682-8b660d39e42mr13684887b3.32.1796414379735; Fri, 04 Dec 2026
+ 11:59:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,137 +104,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/13NQQ6CMBCF4auYrq2ZVqZFV97DuCjDVGsUDEWCM
- dzdAgvF5Uvm++ctIjeBo9iv3qLhLsRQV2nY9UrQxVVnlqFMW2jQRoFCSdFi38tQtSSLTOscFFm
- HpUji0bAP/VQ7nuYdn8WVqR0T48UlxLZuXtO7Lhvv5rJSdlHuMgkSnLG53yKj3x7OdxduG6rvY
- ix3+GM1LC0m63XBFgl5Z+nfmq/VoJbWJFtQCS4H50ujf+0wDB+ESmdBMAEAAA==
-X-Change-ID: 20261015-cs75xx-intc-b422801c7a5d
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796414369; l=5139;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=cKdOZnInNMFiCzeL5imV7zfjeLp65PA4+2cAG7Jm4wQ=;
- b=ehPeOs6s+ONMlfbWNKQ/AR0Ha7sRvkVF6qsnUmVwJsIwnj5KvDTdWQ1rt6sEEIAk92K4s94Zk
- 6kT6Fwby9ElB7kffiQkiENu12o+F0gHiJ8ZyJLWgwaWxQtTvreYygi5
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
+References: <20261204155438.1413411-1-a.s.protopopov@gmail.com> <DNC7I5Q38GDO.3OL0XC66PVI5U@gmail.com>
+In-Reply-To: <DNC7I5Q38GDO.3OL0XC66PVI5U@gmail.com>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Fri, 4 Dec 2026 20:59:28 +0100
+X-Gm-Features: Aa3M54qMXqN5uKKXqAqg0zv7x9U-qB_gOckYrJw2J_BfBdoYIXyvzgBYL-0867M
+Message-ID: <CAGn_ityzrRzgYShoaHiUUn_2X3sryVaZ9w8NqukfcWKBD41MfQ@mail.gmail.com>
+Subject: Re: [PATCH v2 bpf-next 0/6] bpf: Use the xattr kfuncs on six more
+ inode hooks
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>, bpf@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The timers, GPIO banks, I2C, MDIO, SPI and a few other low speed
-peripherals of the Cortina Systems CS75xx ("Goldengate G2") SoCs share
-one GIC interrupt. This series adds the binding and a chained driver for
-the small controller in the peripheral register block that reports the
-level of these 15 sources and masks them; each source is acknowledged in
-its peripheral.
+On Fri, Dec 4, 2026 at 8:48=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Fri Dec 4, 2026 at 3:54 PM UTC, Anton Protopopov wrote:
+> >  fs/bpf_fs_kfuncs.c                            |  55 ++++++++-
+>
+> Pls do not respin due to bot findings until you get an ok from Christian.
 
-There is a second status/enable pair right behind it whose purpose I do
-not know; it is not described.
+Ok, got it, thanks.
 
-The driver used to be part of a series with the GPIO, I2C and watchdog
-drivers and the device tree changes. That series is now split per
-subsystem. The driver depends on OF and HAS_IOMEM, with no dependency on
-the platform series [1], which is under review separately. The device
-tree nodes will follow with the other CS75xx dts changes once the
-platform is merged.
-
-There is no public documentation; the register layout comes from the GPL
-vendor kernels and was checked on a Securifi Almond+ (CS7542), where the
-GPIO and I2C interrupts of the board are delivered through this
-controller. The v5 IRQ flags and normal initialization path were checked
-in RAM with PROVE_LOCKING; MMIO cleanup on initialization failure was
-reviewed but not fault-injected on the board.
-
-[1] https://lore.kernel.org/all/20261122-b4-cs75xx-v9-0-1fc1b90bd097@gmail.com/
-
----
-Changes in v7:
-- Provide temporary irqdomain init_data cleared by the core before
-  publication, as suggested by Thomas Gleixner.
-- Initialize the generic chip in its own callback. Keep parent
-  handler registration in the domain callback.
-- Cross-compile the changed IRQ core and Cortina driver for ARM.
-  Verify callback ordering and cleanup on a host fixture.
-- On Securifi Almond+, 16 open/close cycles on the SX8650 input
-  device serviced 160 I2C interrupts through hwirq 11. The count
-  stayed constant in idle and the IRQ error count did not change.
-- Link to v6: https://lore.kernel.org/r/20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com
-
-Changes in v6:
-- Instantiate the IRQ domain with its generic chip and parent handler
-  initialized before the domain becomes visible (Thomas Gleixner).
-- Use guard_chained_irq() and combine the two int declarations.
-- Base the series on tip irq/drivers, which provides the chained IRQ guard.
-- Cross-compile the corrected driver for ARM. Check the publication order,
-  cleanup and dispatch with a host test using the driver source.
-- Link to v5: https://patch.msgid.link/20261120-cs75xx-intc-v5-0-f2be75c5e97c@gmail.com
-
-Changes in v5:
-- replace the ARCH_CORTINA_ACCESS || COMPILE_TEST dependency and
-  architecture default with OF, retaining HAS_IOMEM, so the driver can
-  be merged without the platform series
-- build built-in on ARM and x86-64 with COMPILE_TEST=n and without the
-  platform series; check that OF and MMIO dependencies gate the option
-- require HAS_IOMEM for COMPILE_TEST builds
-- mark child interrupts as level-triggered and keep them non-probeable
-- release the reserved MMIO region on initialization failure
-- Link to v4: https://patch.msgid.link/20261117-cs75xx-intc-v4-0-0a678f35e5f3@gmail.com
-
-Changes in v4:
-- rebase on v7.4-rc1; update the platform reference to v7
-- split out of "Cortina Systems CS75xx: interrupt controller, GPIO, I2C
-  and TWD watchdog" so that each driver can go through its own tree; no
-  longer based on the platform series
-- declare the variables of the chained handler from the longest to the
-  shortest line
-- do not wrap lines that fit in 100 columns (Thomas)
-- collect Reviewed-by tags
-- Link to v3: https://patch.msgid.link/20261013-b4-cs75xx-s2-v3-0-181bb0d23f4c@gmail.com
-
-Changes in v3:
-- rebase on v6 of the platform series
-- Link to v2: https://patch.msgid.link/20261013-b4-cs75xx-s2-v2-0-94f8c0a90cda@gmail.com
-
-Changes in v2:
-- rebase on v5 of the platform series
-- Link to v1: https://patch.msgid.link/20261012-b4-cs75xx-s2-v1-0-8a7641b7b79c@gmail.com
-
-To: Thomas Gleixner <tglx@kernel.org>
-To: Radu Rendec <radu@rendec.net>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-
----
-Fil Dunsky (3):
-      irqdomain: Pass temporary data to initialization callbacks
-      dt-bindings: interrupt-controller: Add Cortina Systems CS7542 peripheral interrupt controller
-      irqchip: Add Cortina Systems CS75xx peripheral interrupt controller
-
- .../interrupt-controller/cortina,cs7542-intc.yaml  |  57 +++++++++
- drivers/irqchip/Kconfig                            |  12 ++
- drivers/irqchip/Makefile                           |   1 +
- drivers/irqchip/irq-cs75xx.c                       | 133 +++++++++++++++++++++
- include/linux/irqdomain.h                          |   7 ++
- kernel/irq/irqdomain.c                             |   3 +
- 6 files changed, 213 insertions(+)
----
-base-commit: d4673c92ff7f50ef7de22c887f0909b837c2a34a
-change-id: 20261015-cs75xx-intc-b422801c7a5d
-
-Best regards,
--- 
-Fil Dunsky <filipp.dunsky@gmail.com>
-
-
+>
+> pw-bot: cr
