@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357346;
-	b=RCxWrPK7FnpfJb4+3zQrh503Y54X8c15Pkul4RASnpmkkgrBW99zmVeyLhZX2nbhAm1s
-	 0SEsa1bFng9mTkMSQvJ2YdKOpN+NIA18sS/AagL+GTSqgFu3LrD/pswycNfhY9xxBzvoE
-	 ur44Tcgg2y0cJLJt/IFXzLAO63taCQCBb6r4kzXhgxEsgLAQzyVwKmhazeSdLs4R/tVkb
-	 BkcprqhsHSeI0NdbuWJnmWwFR/tCvSjle1/rToo+i7dQisbJN3YTF/GfrtvyOzyKAPLBe
-	 sNlt3ikF6RUVE+n36dFgTw4G6uRtpBdxjX6q0QDmO0I0ZvlZ5q3yVbhxQFLZlfiRplg==
+	t=1796357419;
+	b=ECZGvTdaBFIJohMO+8DjARfTMG9mvjkO+G91PYc5k9JKFGzSiXrQZMER0jl5kKzXjahC
+	 runfyxkvSnSvTPfaAqaG2WN4G5p16S976zXSn+l0rX66XN4TDBYm+q1r2t+mC87ls9Syg
+	 Inw7vh2LzkYvhUnjD+Q3kpgKu1RCUxiiLCXZWPZc5nb2Ql6Xadjd/2sGXTPqNR5nWYW7K
+	 L40uDPCugX1EOsUQ4hBALn1Xhae/VrV9DR7Pwh74R6NisVl/8+qw2+YlU0xSnUFLvEXEv
+	 NH5C+BsK2JZ7cvVi2z8QAqE0sOYzviPuxNsSUYXnp0C3oFhxB5NSRqpi5QRqKavQ2eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357346;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=pTJ6v32aoxvp4JNhPA+r9mRynzZUdPAj2jw9vmIH6tE=;
-	b=RdlxOHHRm/Igmj0JXEAFgCo/FEpU/f9zqL8meh6FWOBMQMn+kt8xcTWDVkgPw0c0u8su
-	 wSaJHatZua/TUxk9sUl2zmEGManL4D6SPDE/i0xMwPT1VWZgRPIvkMNLI080X4+6kD3gM
-	 DVODqJbSJlyaK4i1lxye8HU+NDaJ8xwNFDfu42/HEVrJN85NW9oRnVmx1dg378rbcFvHW
-	 SW9U0JmKu6GVOpVxC/ji8bFV4Mz2SX4mABTvDqH2JeSqbBqxJsSM2jECxgHWZYb0sQVRB
-	 hEpC6gdrUP5KA8syfzwurd/tzS8yOeK7F6S3ZH92TmM3/ijDwjPWEsfUXZkvmURy+Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357419;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
+	b=kpTqOpHycT+kW75l78+tHJSSzcaLRdAYFPw3iYhXBXu14TikeXPlHnwpSwJ363p/o5VP
+	 b+nEq5y7mLrnM3uE6T7okh8OKMviezuXQWWhCvR5UnhxD6ABomiTiIvUqHNB9/3HZIde2
+	 D8x6kdnQ/N7NruN3CX7HqeBM/SecRQaUvUYZxIjkXb7saszH15P3aIW76caArqBG/TXNT
+	 22RuBy0sKACwF967pXAHwVSkKzUySk2NevTapg6o+dBnm9BvKQiOteejRqeH5WoPXrPnA
+	 9JHR8ZpvHKWwqstDgmnK7a3ICKBigv8YbLCMsx4N1f8aXH0NlNOHI9gE0oB+7k6SdDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=weL570zE;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzAKKvj1;
+	arc=none smtp.remote-ip=209.85.160.199
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B55606A322;
-	Fri,  4 Dec 2026 04:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B55606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5DE606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:10:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5DE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=weL570zE
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=pTJ6v32aoxvp4JNhPA+r9mRynzZUdPAj2jw9vmIH6tE=;
-	b=weL570zEOFfc6j2gdfiMWoN+fvkibFHS8vGoJbLIhg4894ih9V2ph+qgZuQXfz3jhCCU4Ms6d
-	CA1HSqaOjYoV8KUVuLmRqE6DCYeSsd2PYx/bW/6Hh6WVMcZbvbqA25U59srqyPTzpfyx1IkFuRg
-	QtAkKuhFzK5pts5N2IMKLNM=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jgdHr4881zcZyK;
-	Fri,  4 Dec 2026 12:07:36 +0800 (CST)
-Received: from dggpemr100018.china.huawei.com (unknown [7.185.36.64])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4149220333;
-	Fri,  4 Dec 2026 12:08:58 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100018.china.huawei.com (7.185.36.64) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 12:08:57 +0800
-Received: from DESKTOP-62GVMTR.china.huawei.com (10.174.174.76) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 12:08:55 +0800
-From: Fan Gong <gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>, Wu Di <wudi234@huawei.com>, Teng Peisen
-	<tengpeisen@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Mohsin Bashir <mohsin.bashr@gmail.com>, Dimitri Daskalakis
-	<dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
-	<hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, "Vadim
- Fedorenko" <vadim.fedorenko@linux.dev>
-CC: <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>, Zhou Shuai
-	<zhoushuai28@huawei.com>, Wu Like <wulike1@huawei.com>
-Subject: [PATCH net-next v19 4/4] hinic3: Add ethtool pause param ops
-Date: Fri, 4 Dec 2026 12:08:35 +0800
-Message-ID: <e6517f439af43958005e92eac1422d9872aa6a3e.1796348433.git.gongfan1@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <cover.1796348433.git.gongfan1@huawei.com>
-References: <cover.1796348433.git.gongfan1@huawei.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZzAKKvj1
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55e2a69fd42so9356721cf.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:10:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796357417; x=1796962217; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
+        b=ZzAKKvj1pISfcKoEn35KhgYBmi8cLfEx/JNusyxF2CcjR/QvBFPIwCJe4afI8kCTMH
+         d4edjlk0NhSzT1PH4xJDVy8T58sPgmTdJmGWcXZo0SW2Zy/QrbW4c/GHJwWmJ+RbEs3S
+         zxFfJeyf1DChiOZgNN4lCf7HIspJjUUzKRW7+uGaL4rm/phtVjRZxu0nqsLgkmxrh+7L
+         rFAC6CTk4Hng8EoGbggrj6rPSCyjPSDjUNzY9upPfRjW4hOWpsCVywxPAEdl5hgPu9pm
+         pZD5IOwHC1x5dNqjQ6IzSrK3WPDaIqu4B+dkpRitLkuVxP8whdkmC6KDi8Y+XLhI//3K
+         ammg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796357417; x=1796962217;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vZ8VwaQwXscoig63IsJxQ3Iehu4ljtLhN9hgrGyRopI=;
+        b=akvBWr8ghPj0deToWtJL7K6r+w/yV9gz+5s2XvLGn78k5qkli1C/jOq80qdtChPvo3
+         CSxXv9Z3IiyfAI5gyHz9Okwgz7r9tGyTK0c6uuc6snc8ADlT1m+L9QcDEVO/1AMFSfoa
+         X47HWYlzfehWUR6EqYy6YVhH+1QOcDFv99KC004tgr63TNYr8zQdJ9LTleHYN/sV/NJf
+         4JeJdp7kLdmzNTMh0rdYcl50b0z1U3o0HuDDIumebxww4vvMzcWf/OlMAP4+16wc44v4
+         jT7oTT0u+zmYhZEGpRWoJJo/ScezO8mcCukN+gFonDa7qByquygYBhoJb/aISRHjTQuw
+         R5FA==
+X-Forwarded-Encrypted: i=1; AL+hErEMJcAeF0+2UF2f5oDfgViz2w3vUB3HNiMhStxSIxxjRfKQvWQdVsd0HgUVnqsICh9TSqWHLwFWk8GOlJM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zpYbavAJx2mNN1VC5ya5Brc47afdizS8o5CAnIGbXilidLQZt
+	2dDg2n9IavK3p/7dvSdM/9cV1bT8u73+g6uqVxAG594Blp090rmPa2eZX4Uta+2b2iJMeAbuwOB
+	ii+Z3jtFnxw==
+X-Received: from qvoj16.prod.google.com ([2002:a0c:f9d0:0:b0:921:d63c:3527])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:986:b0:55d:1944:a2ab
+ with SMTP id d75a77b69052e-55e38d6821fmr10377671cf.49.1796357416363; Thu, 03
+ Dec 2026 20:10:16 -0800 (PST)
+Date: Thu, 03 Dec 2026 23:10:15 -0500
+In-Reply-To: <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,203 +77,459 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Mime-Version: 1.0
+References: <cover.1795869698.git.julius@bairaktaris.de> <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de>
+Message-ID: <willemb.26a81c70aad48@google.com>
+Subject: Re: [PATCH net-next v4 1/2] net: keep the TCP fixed-ID flags on the
+ header they describe
+From: willemb@google.com
+To: Julius Bairaktaris <julius@bairaktaris.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com, 
+	ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com, 
+	herbert@gondor.apana.org.au, richardbgobert@gmail.com, ecree.xilinx@gmail.com, 
+	andy.moreton@amd.com, alex.austin@amd.com, linux-net-drivers@amd.com, 
+	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org, 
+	linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
+	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
+	john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com, 
+	zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org, 
+	ipsec@lists.linux.dev, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Add .get_pauseparam and .set_pauseparam callbacks to support reading and
-configuring port pause parameters.
+Julius Bairaktaris wrote:
+> Commit 3271f19bf7b9 ("net: gso: restore ids of outer ip headers
+> correctly") made SKB_GSO_TCP_FIXEDID describe the outermost IPv4 header
+> and added SKB_GSO_TCP_FIXEDID_INNER for the inner header of an
+> encapsulated packet. Every path that adds or removes a header then has to
+> move the flags, and none does. A TCP stream that GRO merged with fixed
+> IDs and that is forwarded into an IPIP tunnel, or into an ESP tunnel mode
+> SA with crypto offload, is segmented with one outer ID for all segments
+> and with incrementing inner IDs. A tunnel that decapsulates such a packet
+> in iptunnel_pull_offloads() leaves the state of the removed outer header
+> on the new outer one, and the inner header of a GRE or UDP tunnel, which
+> segmentation reads at encap_level 0, gets the state of the outer header.
 
-Also initialize nic_cfg.cfg_mutex and use it to protect the cached pause
-state, and skip the pause query for VF during probe.
+> Let SKB_GSO_TCP_FIXEDID describe the innermost IPv4 header again, as it
+> did before that commit, and replace SKB_GSO_TCP_FIXEDID_INNER with
+> SKB_GSO_TCP_FIXEDID_OUTER for the outermost header of an encapsulated
+> packet. Where a header is added in front of a GSO packet, in
+> iptunnel_handle_offloads() and in the BPF LWT encapsulation, clear the
+> outer flag, so that the new header gets incrementing IDs as it does on a
+> packet that was not encapsulated before. Clear it as well where
+> iptunnel_pull_offloads() and bpf_skb_net_shrink() remove the outer
+> header. ESP transport and BEET mode with crypto offload set
+> skb->encapsulation but keep the IPv4 header and its ID, so xfrm_output()
+> copies the inner flag to the outer one for them. Convert mlx5 and sfc,
+> the two drivers that use the inner flag.
 
-The getter reports the firmware values whenever the query succeeds and
-falls back to the cached state on error.  The setter preserves the
-existing auto_neg because pause autonegotiation is not user
-configurable.
+> GRO of an IPv6 TCP stream in an IPv4 tunnel (SIT, or VXLAN over IPv4)
+> records fixed outer IDs as it does for an IPv4 stream, but
+> tcp6_gro_complete() never turned that into a flag: set
+> SKB_GSO_TCP_FIXEDID_OUTER there as tcp4_gro_complete() does. As for an
+> IPv4 stream, a device without NETIF_F_TSO_MANGLEID then leaves such a
+> packet to software segmentation.
 
-Co-developed-by: Wu Di <wudi234@huawei.com>
-Signed-off-by: Wu Di <wudi234@huawei.com>
-Co-developed-by: Teng Peisen <tengpeisen@huawei.com>
-Signed-off-by: Teng Peisen <tengpeisen@huawei.com>
-Co-developed-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Mingfa Kang <kangmingfa1@huawei.com>
-Signed-off-by: Fan Gong <gongfan1@huawei.com>
----
- .../ethernet/huawei/hinic3/hinic3_ethtool.c   | 61 +++++++++++++++++++
- .../net/ethernet/huawei/hinic3/hinic3_main.c  |  8 +++
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.c   |  7 +++
- .../ethernet/huawei/hinic3/hinic3_nic_cfg.h   |  6 +-
- .../ethernet/huawei/hinic3/hinic3_nic_dev.h   |  3 +
- 5 files changed, 83 insertions(+), 2 deletions(-)
+> xfrm_output() segments a GSO packet for a tunnel mode SA with crypto
+> offload before ESP when skb->inner_protocol is set, as an encapsulated
+> packet, but a tunnel that decapsulated the packet leaves inner_protocol
+> set, and segmentation then reads the outer flag for its only IPv4
+> header. Take that path only for a packet that is still encapsulated.
 
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-index 1a62668a65f7..f27cd0b2d9ac 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-@@ -856,6 +856,65 @@ static void hinic3_get_pause_stats(struct net_device *netdev,
- 	kfree(ps);
- }
- 
-+static void hinic3_get_pauseparam(struct net_device *netdev,
-+				  struct ethtool_pauseparam *pause)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_nic_pause_config nic_pause = {};
-+	int err;
-+
-+	err = hinic3_get_pause_info(nic_dev, &nic_pause);
-+	if (!err) {
-+		pause->autoneg  = nic_pause.auto_neg;
-+		pause->rx_pause = nic_pause.rx_pause;
-+		pause->tx_pause = nic_pause.tx_pause;
-+	} else {
-+		mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-+		pause->autoneg  = nic_dev->nic_cfg.nic_pause.auto_neg;
-+		pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
-+		pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
-+		mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-+	}
-+}
-+
-+static int hinic3_set_pauseparam(struct net_device *netdev,
-+				 struct ethtool_pauseparam *pause)
-+{
-+	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-+	struct hinic3_nic_pause_config nic_pause = {};
-+	struct hinic3_nic_pause_config cur = {};
-+	int err;
-+
-+	nic_pause.rx_pause = !!pause->rx_pause;
-+	nic_pause.tx_pause = !!pause->tx_pause;
-+
-+	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-+
-+	if (!hinic3_get_pause_info(nic_dev, &cur))
-+		nic_pause.auto_neg = cur.auto_neg;
-+	else
-+		nic_pause.auto_neg = nic_dev->nic_cfg.nic_pause.auto_neg;
-+	/* Pause autoneg is not user-configurable.  Reject an explicit
-+	 * change instead of silently ignoring it.
-+	 */
-+	if (pause->autoneg != nic_pause.auto_neg) {
-+		mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	err = hinic3_set_pause_info(nic_dev, &nic_pause);
-+	if (err) {
-+		netdev_err_once(netdev, "Failed to set pauseparam\n");
-+	} else {
-+		nic_dev->nic_cfg.nic_pause.auto_neg = nic_pause.auto_neg;
-+		nic_dev->nic_cfg.nic_pause.rx_pause = nic_pause.rx_pause;
-+		nic_dev->nic_cfg.nic_pause.tx_pause = nic_pause.tx_pause;
-+	}
-+	mutex_unlock(&nic_dev->nic_cfg.cfg_mutex);
-+
-+	return err;
-+}
-+
- static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.supported_coalesce_params      = ETHTOOL_COALESCE_USECS |
- 					  ETHTOOL_COALESCE_PKT_RATE_RX_USECS,
-@@ -872,6 +931,8 @@ static const struct ethtool_ops hinic3_ethtool_ops = {
- 	.get_eth_ctrl_stats             = hinic3_get_eth_ctrl_stats,
- 	.get_rmon_stats                 = hinic3_get_rmon_stats,
- 	.get_pause_stats                = hinic3_get_pause_stats,
-+	.get_pauseparam                 = hinic3_get_pauseparam,
-+	.set_pauseparam                 = hinic3_set_pauseparam,
- };
- 
- static const struct ethtool_ops hinic3vf_ethtool_ops = {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-index a288957a9412..d1469d67b55d 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_main.c
-@@ -240,10 +240,18 @@ static int hinic3_sw_init(struct net_device *netdev)
- 	int err;
- 
- 	mutex_init(&nic_dev->port_state_mutex);
-+	mutex_init(&nic_dev->nic_cfg.cfg_mutex);
- 
- 	nic_dev->q_params.sq_depth = HINIC3_SQ_DEPTH;
- 	nic_dev->q_params.rq_depth = HINIC3_RQ_DEPTH;
- 
-+	if (!HINIC3_IS_VF(hwdev)) {
-+		err = hinic3_get_pause_info(nic_dev,
-+					    &nic_dev->nic_cfg.nic_pause);
-+		if (err)
-+			return err;
-+	}
-+
- 	hinic3_try_to_enable_rss(netdev);
- 
- 	if (HINIC3_IS_VF(hwdev)) {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-index e4a3fa6fb8db..b5c696fe6cdf 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-@@ -739,6 +739,13 @@ int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
- 				   nic_pause);
- }
- 
-+int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
-+			  struct hinic3_nic_pause_config *nic_pause)
-+{
-+	return hinic3_cfg_hw_pause(nic_dev->hwdev, MGMT_MSG_CMD_OP_SET,
-+				   nic_pause);
-+}
-+
- int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
- 			   struct l2nic_vport_stats *stats)
- {
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-index bcfdc8c7367d..9b498a539f81 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.h
-@@ -268,8 +268,8 @@ struct hinic3_nic_pause_config {
- };
- 
- struct hinic3_nic_cfg {
--	/* Valid when pfc is disabled */
--	bool                           pause_set;
-+	/* lock for getting nic cfg */
-+	struct mutex                   cfg_mutex;
- 	struct hinic3_nic_pause_config nic_pause;
- 
- 	u8                             pfc_en;
-@@ -318,6 +318,8 @@ int hinic3_del_vlan(struct hinic3_hwdev *hwdev, u16 vlan_id, u16 func_id);
- 
- int hinic3_get_pause_info(struct hinic3_nic_dev *nic_dev,
- 			  struct hinic3_nic_pause_config *nic_pause);
-+int hinic3_set_pause_info(struct hinic3_nic_dev *nic_dev,
-+			  struct hinic3_nic_pause_config *nic_pause);
- 
- int hinic3_get_vport_stats(struct hinic3_hwdev *hwdev, u16 func_id,
- 			   struct l2nic_vport_stats *stats);
-diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-index 5d6710f13b2c..55bad30cc34f 100644
---- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-+++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_dev.h
-@@ -10,6 +10,7 @@
- #include "hinic3_hw_cfg.h"
- #include "hinic3_hwdev.h"
- #include "hinic3_mgmt_interface.h"
-+#include "hinic3_nic_cfg.h"
- 
- #define HINIC3_VLAN_BITMAP_BYTE_SIZE(nic_dev)  (sizeof(*(nic_dev)->vlan_bitmap))
- #define HINIC3_VLAN_BITMAP_SIZE(nic_dev)  \
-@@ -141,6 +142,8 @@ struct hinic3_nic_dev {
- 	/* flag bits defined by hinic3_event_work_flags */
- 	unsigned long                   event_flag;
- 	bool                            link_status_up;
-+
-+	struct hinic3_nic_cfg           nic_cfg;
- };
- 
- void hinic3_set_netdev_ops(struct net_device *netdev);
--- 
-2.43.0
+> Two flags cannot describe a header between the outermost and the
+> innermost one of a packet with three IPv4 headers: software segmentation
+> uses SKB_GSO_TCP_FIXEDID for it, as it used SKB_GSO_TCP_FIXEDID_INNER
+> before.
+
+> Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
+> v4:
+> - Set the outer flag in tcp6_gro_complete() for an IPv4 outer header
+>    with fixed IDs in front of an IPv6 TCP stream (Sashiko).
+> - Take xfrm_output_gso() for a tunnel mode SA only for a packet that is
+>    still encapsulated; a decapsulated one kept inner_protocol (Sashiko).
+> - Target net-next (Paolo), Fixes: tag dropped.
+> v3:
+> - Clear SKB_GSO_TCP_FIXEDID_OUTER in iptunnel_handle_offloads() and in
+>    the BPF LWT encapsulation, where a header goes in front of an
+>    encapsulated packet (Sashiko).
+> - Copy the inner flag to the outer one in xfrm_output() for ESP transport
+>    and BEET mode with crypto offload (Sashiko).
+> - Name the paths that change the outer flag and the middle-header limit
+>    in skbuff.h, segmentation-offloads.rst and the message; list the outer
+>    flag in the bpf_skb_adjust_room() decap flags of the uAPI header
+>    (Sashiko).
+> - Wrap lines at 80 columns (NIPA).
+> v2:  
+> https://lore.kernel.org/netdev/f7d096c63c6a0b7a23a4dcea9a3de0915a48ac56.1794139176.git.julius@bairaktaris.de/
+> v3:  
+> https://lore.kernel.org/netdev/7c74b2076dc7dee1d481d39a135e0946d5e04145.1795284858.git.julius@bairaktaris.de/
+
+>   .../networking/segmentation-offloads.rst       |  8 +++++---
+>   .../net/ethernet/mellanox/mlx5/core/en_rx.c    |  8 ++------
+>   drivers/net/ethernet/sfc/ef100_tx.c            | 12 +++---------
+>   include/linux/netdevice.h                      |  2 +-
+>   include/linux/skbuff.h                         | 12 +++++++++++-
+>   include/net/ip_tunnels.h                       |  1 +
+>   include/uapi/linux/bpf.h                       | 16 +++++++++-------
+>   net/core/filter.c                              |  1 +
+>   net/core/lwt_bpf.c                             |  2 ++
+>   net/ipv4/af_inet.c                             |  9 ++++++---
+>   net/ipv4/ip_tunnel_core.c                      |  2 ++
+>   net/ipv4/tcp_offload.c                         |  7 +++++--
+>   net/ipv6/tcpv6_offload.c                       |  5 ++++-
+>   net/xfrm/xfrm_output.c                         | 18 +++++++++++++++++-
+>   tools/include/uapi/linux/bpf.h                 | 16 +++++++++-------
+>   15 files changed, 78 insertions(+), 41 deletions(-)
+
+> diff --git a/Documentation/networking/segmentation-offloads.rst  
+> b/Documentation/networking/segmentation-offloads.rst
+> index 25a8b7eca847..45c1703d68b8 100644
+> --- a/Documentation/networking/segmentation-offloads.rst
+> +++ b/Documentation/networking/segmentation-offloads.rst
+> @@ -49,9 +49,11 @@ The default behavior is to increment the IP ID with  
+> every segment.  If the
+>   GSO type SKB_GSO_TCP_FIXEDID is specified then we will not increment the  
+> IP
+>   ID and all segments will use the same IP ID.
+
+> -For encapsulated packets, SKB_GSO_TCP_FIXEDID refers only to the outer  
+> header.
+> -SKB_GSO_TCP_FIXEDID_INNER can be used to specify the same for the inner  
+> header.
+> -Any combination of these two GSO types is allowed.
+> +For encapsulated packets, SKB_GSO_TCP_FIXEDID describes the innermost  
+> header
+> +and SKB_GSO_TCP_FIXEDID_OUTER the outermost header. Any combination of  
+> these
+> +two GSO types is allowed. A header added in front of a packet gets  
+> incrementing
+> +IDs. A header between the outermost and the innermost one has no flag of  
+> its
+> +own; software segmentation uses SKB_GSO_TCP_FIXEDID for it.
+
+>   If a device has NETIF_F_TSO_MANGLEID set then the IP ID can be ignored  
+> when
+>   performing TSO and we will either increment the IP ID for all frames, or  
+> leave
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c  
+> b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 1586cb2404c0..e47b1232130c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -1175,12 +1175,8 @@ static void  
+> mlx5e_shampo_update_ipv4_tcp_hdr(struct mlx5e_rq *rq, struct iphdr *
+>   	tcp->check = ~tcp_v4_check(skb->len - tcp_off, ipv4->saddr,
+>   				   ipv4->daddr, 0);
+>   	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV4;
+> -	if (ntohs(ipv4->id) == rq->hw_gro_data->second_ip_id) {
+> -		bool encap = rq->hw_gro_data->fk.control.flags &  
+> FLOW_DIS_ENCAPSULATION;
+> -
+> -		skb_shinfo(skb)->gso_type |= encap ? SKB_GSO_TCP_FIXEDID_INNER :
+> -						     SKB_GSO_TCP_FIXEDID;
+> -	}
+> +	if (ntohs(ipv4->id) == rq->hw_gro_data->second_ip_id)
+> +		skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID;
+
+>   	skb->csum_start = (unsigned char *)tcp - skb->head;
+>   	skb->csum_offset = offsetof(struct tcphdr, check);
+> diff --git a/drivers/net/ethernet/sfc/ef100_tx.c  
+> b/drivers/net/ethernet/sfc/ef100_tx.c
+> index 03005757c060..162cfa54f2d0 100644
+> --- a/drivers/net/ethernet/sfc/ef100_tx.c
+> +++ b/drivers/net/ethernet/sfc/ef100_tx.c
+> @@ -201,16 +201,10 @@ static void ef100_make_tso_desc(struct efx_nic *efx,
+>   	bool outer_csum;
+>   	u32 paylen;
+
+> -	if (encap) {
+> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_INNER)
+> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
+> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
+> -			mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
+> -	} else {
+> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
+> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
+> +	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
+> +		mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
+> +	if (!encap || (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_OUTER))
+>   		mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
+> -	}
+
+>   	if (efx->net_dev->features & NETIF_F_HW_VLAN_CTAG_TX)
+>   		vlan_enable = skb_vlan_tag_present(skb);
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 694b6d29f680..9e0992afbbed 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -5545,7 +5545,7 @@ static inline bool net_gso_ok(netdev_features_t  
+> features, int gso_type)
+>   {
+>   	netdev_features_t feature;
+
+> -	if (gso_type & (SKB_GSO_TCP_FIXEDID | SKB_GSO_TCP_FIXEDID_INNER))
+> +	if (gso_type & (SKB_GSO_TCP_FIXEDID | SKB_GSO_TCP_FIXEDID_OUTER))
+>   		gso_type |= __SKB_GSO_TCP_FIXEDID;
+
+>   	feature = ((netdev_features_t)gso_type << NETIF_F_GSO_SHIFT) &  
+> NETIF_F_GSO_MASK;
+> diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+> index c609cafc7a14..caf374b452ca 100644
+> --- a/include/linux/skbuff.h
+> +++ b/include/linux/skbuff.h
+> @@ -724,9 +724,19 @@ enum {
+
+>   	/* These indirectly map onto the same netdev feature.
+>   	 * If NETIF_F_TSO_MANGLEID is set it may mangle both inner and outer  
+> IDs.
+> +	 * SKB_GSO_TCP_FIXEDID describes the innermost IPv4 header and
+> +	 * SKB_GSO_TCP_FIXEDID_OUTER the outermost one. Adding a header in
+> +	 * iptunnel_handle_offloads() or with BPF LWT clears the outer flag, and
+> +	 * so does removing one in iptunnel_pull_offloads() or in
+> +	 * bpf_skb_adjust_room() with a BPF_F_ADJ_ROOM_DECAP_L4_* or
+> +	 * BPF_F_ADJ_ROOM_DECAP_IPXIP* flag. xfrm_output() sets it from the
+> +	 * inner flag for ESP transport and BEET mode offload, which keep the
+> +	 * header.
+> +	 * Software segmentation uses SKB_GSO_TCP_FIXEDID for any header in
+> +	 * between.
+>   	 */
+>   	SKB_GSO_TCP_FIXEDID = 1 << 30,
+> -	SKB_GSO_TCP_FIXEDID_INNER = 1 << 31,
+> +	SKB_GSO_TCP_FIXEDID_OUTER = 1 << 31,
+>   };
+
+>   #if BITS_PER_LONG > 32
+> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
+> index 5cccf4c0e691..a8e1cd7021fc 100644
+> --- a/include/net/ip_tunnels.h
+> +++ b/include/net/ip_tunnels.h
+> @@ -667,6 +667,7 @@ static inline int iptunnel_pull_offloads(struct  
+> sk_buff *skb)
+>   			return err;
+>   		skb_shinfo(skb)->gso_type &= ~(NETIF_F_GSO_ENCAP_ALL >>
+>   					       NETIF_F_GSO_SHIFT);
+> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
+>   	}
+
+>   	skb->encapsulation = 0;
+> diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+> index 8d7228834305..e5aae5320af9 100644
+> --- a/include/uapi/linux/bpf.h
+> +++ b/include/uapi/linux/bpf.h
+> @@ -3097,20 +3097,22 @@ union bpf_attr {
+>    *
+>    *		* **BPF_F_ADJ_ROOM_DECAP_L4_GRE**:
+>    *		  Clear GRE tunnel GSO flags (SKB_GSO_GRE and SKB_GSO_GRE_CSUM)
+> - *		  when decapsulating a GRE tunnel.
+> + *		  and SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a GRE tunnel.
+>    *
+>    *		* **BPF_F_ADJ_ROOM_DECAP_L4_UDP**:
+>    *		  Clear UDP tunnel GSO flags (SKB_GSO_UDP_TUNNEL and
+> - *		  SKB_GSO_UDP_TUNNEL_CSUM) when decapsulating a UDP tunnel.
+> + *		  SKB_GSO_UDP_TUNNEL_CSUM) and SKB_GSO_TCP_FIXEDID_OUTER when
+> + *		  decapsulating a UDP tunnel.
+>    *
+>    *		* **BPF_F_ADJ_ROOM_DECAP_IPXIP4**:
+> - *		  Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) when decapsulating
+> - *		  a tunnel with an outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
+> + *		  Clear IPIP/SIT tunnel GSO flag (SKB_GSO_IPXIP4) and
+> + *		  SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a tunnel with an
+> + *		  outer IPv4 header (IPv4-in-IPv4 or IPv6-in-IPv4).
+>    *
+>    *		* **BPF_F_ADJ_ROOM_DECAP_IPXIP6**:
+> - *		  Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) when
+> - *		  decapsulating a tunnel with an outer IPv6 header (IPv6-in-IPv6
+> - *		  or IPv4-in-IPv6).
+> + *		  Clear IPv6 encapsulation tunnel GSO flag (SKB_GSO_IPXIP6) and
+> + *		  SKB_GSO_TCP_FIXEDID_OUTER when decapsulating a tunnel with an
+> + *		  outer IPv6 header (IPv6-in-IPv6 or IPv4-in-IPv6).
+>    *
+>    *		When using the decapsulation flags above, the skb->encapsulation
+>    *		flag is automatically cleared if all tunnel-specific GSO flags
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index d6a6dd9c9547..5a7957c21d17 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -3856,6 +3856,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb,  
+> u32 off, u32 len_diff,
+>   		/* Clear encapsulation flag only when no tunnel GSO flags remain */
+>   		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
+>   			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) {
+> +			shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
+>   			if (!(shinfo->gso_type & (SKB_GSO_UDP_TUNNEL |
+>   						  SKB_GSO_UDP_TUNNEL_CSUM |
+>   						  SKB_GSO_GRE |
+> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
+> index 484cd3b53dea..a7d6fda69f60 100644
+> --- a/net/core/lwt_bpf.c
+> +++ b/net/core/lwt_bpf.c
+> @@ -585,6 +585,8 @@ static int handle_gso_type(struct sk_buff *skb,  
+> unsigned int gso_type,
+>   	struct skb_shared_info *shinfo = skb_shinfo(skb);
+
+>   	gso_type |= SKB_GSO_DODGY;
+> +	/* The outer flag described the header below the new one. */
+> +	shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
+>   	shinfo->gso_type |= gso_type;
+>   	skb_decrease_gso_size(shinfo, encap_len);
+>   	shinfo->gso_segs = 0;
+> diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
+> index 5d03a9149b40..c4541c924aaf 100644
+> --- a/net/ipv4/af_inet.c
+> +++ b/net/ipv4/af_inet.c
+> @@ -1404,10 +1404,13 @@ struct sk_buff *inet_gso_segment(struct sk_buff  
+> *skb,
+
+>   	segs = ERR_PTR(-EPROTONOSUPPORT);
+
+> -	fixedid = !!(skb_shinfo(skb)->gso_type & (SKB_GSO_TCP_FIXEDID <<  
+> encap));
+> -
+> -	if (!skb->encapsulation || encap)
+> +	if (!skb->encapsulation || encap) {
+>   		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
+> +		fixedid = !!(skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID);
+> +	} else {
+> +		fixedid = !!(skb_shinfo(skb)->gso_type &
+> +			     SKB_GSO_TCP_FIXEDID_OUTER);
+> +	}
+
+>   	ops = rcu_dereference(inet_offloads[proto]);
+>   	if (likely(ops && ops->callbacks.gso_segment)) {
+> diff --git a/net/ipv4/ip_tunnel_core.c b/net/ipv4/ip_tunnel_core.c
+> index 6c2855adff28..dbf6bbf25114 100644
+> --- a/net/ipv4/ip_tunnel_core.c
+> +++ b/net/ipv4/ip_tunnel_core.c
+> @@ -193,6 +193,8 @@ int iptunnel_handle_offloads(struct sk_buff *skb,
+>   		err = skb_header_unclone(skb, GFP_ATOMIC);
+>   		if (unlikely(err))
+>   			return err;
+> +		/* The outer flag described the header below the new one. */
+> +		skb_shinfo(skb)->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
+>   		skb_shinfo(skb)->gso_type |= gso_type_mask;
+>   		return 0;
+>   	}
+> diff --git a/net/ipv4/tcp_offload.c b/net/ipv4/tcp_offload.c
+> index 7691be01da4d..93ea20b90550 100644
+> --- a/net/ipv4/tcp_offload.c
+> +++ b/net/ipv4/tcp_offload.c
+> @@ -463,6 +463,8 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct  
+> sk_buff *skb, int thoff)
+>   {
+>   	const u16 offset =  
+> NAPI_GRO_CB(skb)->network_offsets[skb->encapsulation];
+>   	const struct iphdr *iph = (struct iphdr *)(skb->data + offset);
+> +	const u8 fixedid = NAPI_GRO_CB(skb)->ip_fixedid;
+> +	const u8 encap = skb->encapsulation;
+>   	struct tcphdr *th = tcp_hdr(skb);
+
+>   	if (unlikely(NAPI_GRO_CB(skb)->is_flist)) {
+> @@ -477,9 +479,10 @@ INDIRECT_CALLABLE_SCOPE int tcp4_gro_complete(struct  
+> sk_buff *skb, int thoff)
+>   	th->check = ~tcp_v4_check(skb->len - thoff, iph->saddr,
+>   				  iph->daddr, 0);
+
+> -	BUILD_BUG_ON(SKB_GSO_TCP_FIXEDID << 1 != SKB_GSO_TCP_FIXEDID_INNER);
+> +	/* Bit 0 of ip_fixedid is the outermost header, bit 1 the inner one. */
+>   	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV4 |
+> -			(NAPI_GRO_CB(skb)->ip_fixedid * SKB_GSO_TCP_FIXEDID);
+> +		(((fixedid >> encap) & 1) * SKB_GSO_TCP_FIXEDID) |
+> +		((fixedid & encap) * SKB_GSO_TCP_FIXEDID_OUTER);
+
+>   	tcp_gro_complete(skb);
+>   	return 0;
+> diff --git a/net/ipv6/tcpv6_offload.c b/net/ipv6/tcpv6_offload.c
+> index 71feb92aeac2..f232d5b38bbf 100644
+> --- a/net/ipv6/tcpv6_offload.c
+> +++ b/net/ipv6/tcpv6_offload.c
+> @@ -96,7 +96,10 @@ static __always_inline int tcp6_gro_complete(struct  
+> sk_buff *skb, int thoff)
+
+>   	th->check = ~tcp_v6_check(skb->len - thoff, &iph->saddr,
+>   				  &iph->daddr, 0);
+> -	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV6;
+> +	/* Only an IPv4 outer header sets bit 0 of ip_fixedid. */
+> +	skb_shinfo(skb)->gso_type |= SKB_GSO_TCPV6 |
+> +		((NAPI_GRO_CB(skb)->ip_fixedid & skb->encapsulation) *
+> +		 SKB_GSO_TCP_FIXEDID_OUTER);
+
+>   	tcp_gro_complete(skb);
+>   	return 0;
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index f1f612cd7b43..e5bcb845e9ac 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -791,6 +791,7 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>   	secpath_reset(skb);
+
+>   	if (xfrm_dev_offload_ok(skb, x)) {
+> +		bool encap = skb->encapsulation;
+>   		struct sec_path *sp;
+
+>   		sp = secpath_set(skb);
+> @@ -805,10 +806,25 @@ int xfrm_output(struct sock *sk, struct sk_buff  
+> *skb)
+>   		xfrm_state_hold(x);
+
+>   		xfrm_get_inner_ipproto(skb, x);
+> +		/*
+> +		 * Transport and BEET mode keep the IPv4 header and its ID, so
+> +		 * the header that SKB_GSO_TCP_FIXEDID describes is the outer
+> +		 * one as well.
+> +		 */
+> +		if (!encap &&
+> +		    (x->props.mode == XFRM_MODE_TRANSPORT ||
+> +		     x->props.mode == XFRM_MODE_BEET) &&
+> +		    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
+> +			skb_shinfo(skb)->gso_type |= SKB_GSO_TCP_FIXEDID_OUTER;
+>   		skb->encapsulation = 1;
+
+>   		if (skb_is_gso(skb)) {
+> -			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
+> +			/*
+> +			 * inner_protocol is only valid on an encapsulated skb:
+> +			 * a tunnel that decapsulated the packet leaves it set.
+> +			 */
+> +			if (encap && skb->inner_protocol &&
+> +			    x->props.mode == XFRM_MODE_TUNNEL)
+>   				return xfrm_output_gso(net, sk, skb);
+
+>   			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
+
+Please respond to the sashiko finding:
+
+[Severity: Medium]
+When !encap and a stale skb->inner_protocol remains from an earlier tunnel
+decapsulation, does skipping xfrm_output_gso() without clearing
+skb->inner_protocol cause xfrm4_tunnel_encap_add() and
+xfrm6_tunnel_encap_add() to skip saving the inner header offsets?
+
+net/xfrm/xfrm_output.c:xfrm4_tunnel_encap_add() {
+	...
+	if (!skb->inner_protocol) {
+		skb_set_inner_network_header(skb, skb_network_offset(skb));
+		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
+	}
+	...
+}
+
+For a decapsulated SKB_GSO_FRAGLIST GRO packet (where inet_gro_complete()  
+set
+skb->inner_protocol, while tcp4_gro_complete() returned early on is_flist
+without calling tcp_gro_complete() to set inner_transport_header),
+inner_transport_header is left unset when xfrm4_tunnel_encap_add() pushes  
+the
+outer IP header.  qdisc_pkt_len_segs_init() then sees a negative or invalid
+skb_inner_transport_offset(skb) on the offloaded SKB_GSO_ESP packet and  
+drops
+it with SKB_DROP_REASON_SKB_BAD_GSO.
+
+https://lore.kernel.org/all/sashiko-outbox-239682@kernel.org/#t
 
