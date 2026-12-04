@@ -1,63 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.202.70.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361460;
-	b=r94X7KQY/C0PTkGiJ/5zmlu2F+DWF5UIvKZRd+o883ySXntiELH6ld+LwLSmuV5f4q/z
-	 r/eeUPbuuTcSCZ5wXfmPrVoLekJ8pI8L1xhHmJWfHfDJyAijxeCsRaKlJr4CxgZf9to3d
-	 7ekM6iKzJKlKW/N/pRSjkEiVT7VJ1JBTyEnnLqKRNxCx8Xp+1JK/krNSn32zq2HjJVvB7
-	 LR370Q5kHowUECt9VpL/f73a/l7JWO7TQdnvAw4RCij8l98Q+qYifesM+HcVidiw0v6dR
-	 nskmwfUbxk0u25wk7oLNFeol770M1AZ1CKFlUzj4KLOYpVvIstjvdMnwgfcwJhhRFYg==
+	t=1796361743;
+	b=hNiZs0H0fpyXPdUoII3ak3EJJRuc6p/SVwijuMnMLJ4F2jpfqcikWUL/PVg5GzV1aGGo
+	 JaPa0QrRak4y3yPjh3NsktaFI2HRIkdzwx1suB4TX4XvkGhYrYIppE2/SsLs4WTQ38yII
+	 rwfM9617UyH8+859q8pnP4F+2rH/orLa0ZbLLWYSkFc6URl+0BickpZFUA3EM5JA9wACQ
+	 9meaOFHHLp0/Wd0mc6uR+3B/d7drtF6JwDX5/sC8sANKbI4SI6D0Wsh94Pods1OdP4fTV
+	 QC2uuhWOfNbr8NAtRju0zcpE79U0ZtEdk32kmC8OVcfPP6j8EgfaXvEoNhkZxjQ/3xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361460;
-	h=DMARC-Filter:Received:Received:Received:Date:X-MD-Sfrom:X-MD-SrcIP:
-	 From:To:CC:Subject:Message-ID:Mail-Followup-To:MIME-Version:
-	 Content-Type:Content-Disposition:User-Agent:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=zEvcVF8NnUV7npY7bwGPcMd2bAigQl0A/YXSlrgIYCk=;
-	b=MNlTQFESvp7BsxNQfX8MKIgcKZAlNPnN/G0JYNvtqAHB2Qtpw+EeRiekbsuiAgMEmSVx
-	 pErv82Qq8Y9HV/Bco4lIY8+5fxKvUg/x5ELEgC3zJ3V52Yl/JJv2KLTHgBNQ+t5fl7Z4E
-	 e53RTuBLEgVzukjVbiyp/Su0pq3cNt7UYlIAopn0Q4jI4MzPh8gxKeypsCs46g309H1DP
-	 dXgOshWaub8xVQ6O/8ZJrPpxbVsNaIjewmjN10IWoRjKu2Pw4FoVEDcus1Cp/98IXTxzB
-	 87BK/Y7GOA1lT/wd6tOtFqnfzjAauMs+XgNefXFybEqFFr4YGOvRiCfaxvXEdKFWb0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+	b=Tkjhl7LRP6uHyEqhKHILmbG7VZPF4rEKHcqDo3oXueCCUdQ2fc6CxJ4kvWA4qKWwFkxl
+	 fJLIWHaUCZ5mgR0xZfbMgV0mGY6qbMjpEuKFB3ubQEKQed3f2bLxaJpv2nOIn41zIiyI2
+	 gQvHteU/o7bOXoi3ziFW4MGUnmvpySeam4OdCVCYALbtgxEMe78PBqCpZaZoxJrm25JXJ
+	 anZdrhI2Wk960Ev3yc7EcIewZr70NS/J7sdwJx4zLwzYCFIlwL0omxK27qVntNqTXujz5
+	 6Ah3DagiGipHURO7vMKvYwyNR6HDBEDg1K357/KVEuF0e84XfWN98ePIHnfsLOhCU+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=didiglobal.com;
-	spf=pass smtp.mailfrom=didiglobal.com;
-	dkim=pass header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=kaZRDt5j;
-	arc=none smtp.remote-ip=111.202.70.125
-Received: from mx10.didiglobal.com (mx10.didiglobal.com [111.202.70.125])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 3EF72606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF72606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=didiglobal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=didiglobal.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF18606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BF18606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=didiglobal.com header.i=@didiglobal.com header.a=rsa-sha256 header.s=2026 header.b=kaZRDt5j
-Received: from mail.didiglobal.com (unknown [10.79.65.19])
-	by mx10.didiglobal.com (MailData Gateway V2.8.8) with ESMTPS id AC8EC189FE7B36;
-	Fri,  4 Dec 2026 13:17:14 +0800 (CST)
-Received: from BJ01-ACTMBX-04.didichuxing.com (10.79.64.12) by
- BJ02-ACTMBX-01.didichuxing.com (10.79.65.19) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Fri, 4 Dec 2026 13:17:14 +0800
-Received: from didi-ThinkCentre-M920t-N000 (10.79.64.102) by
- BJ01-ACTMBX-04.didichuxing.com (10.79.64.12) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.45; Fri, 4 Dec 2026 13:17:13 +0800
-Date: Fri, 4 Dec 2026 13:17:04 +0800
-X-MD-Sfrom: jinkehan@didiglobal.com
-X-MD-SrcIP: 10.79.65.19
-From: Jinke Han <jinkehan@didiglobal.com>
-To: <linux-kernel@vger.kernel.org>, <mhiramat@kernel.org>,
-	<dave.hansen@linux.intel.com>, <tglx@kernel.org>, <mingo@redhat.com>,
-	<bp@alien8.de>, <x86@kernel.org>, <hpa@zytor.com>, <peterz@infradead.org>,
-	<nik.borisov@suse.com>, <rppt@kernel.org>, <jinkehan@didiglobal.com>
-CC: <laoar.shao@gmail.com>
-Subject: [RESEND PATCH v2] x86/kprobes: Fix boundary check in
- insn_jump_into_range()
-Message-ID: <20261204051704.GA28748@didi-ThinkCentre-M920t-N000>
-Mail-Followup-To: linux-kernel@vger.kernel.org, mhiramat@kernel.org,
-	dave.hansen@linux.intel.com, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, x86@kernel.org, hpa@zytor.com, peterz@infradead.org,
-	nik.borisov@suse.com, rppt@kernel.org, laoar.shao@gmail.com
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so759469eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:22:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796361742; x=1796966542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+        b=eYGwd3boeEX1HJfWBr19M+AsrIpYnaj2GENKJP4a/iX6OK/PyZgP3J8p5KDwOWKDAH
+         B0HV/Ju9g2O5tNTw4lz5e2ox7FOASn7y7OLbj1ZwLBssQiNiRVZwHriYLmJgAwKuNLTy
+         c7FTQfKapmbiMv42XlPMIvrWASQMAIzgp4rcgq/IS11kdBnkxapITuy8gGXRq+UKIRQU
+         2AoxRCtLWKW2tcoIsRKSI6DgqhWTPOfwIUGvvWj9kmZxdZ398BAUcvSnZN6km9w7au5K
+         VC/1ccpRqkjVO4ojolWELCj+e9W7xXwoWMQvrs1crHuaw68mFEVzvMdYlwKDpGij2KTs
+         F94w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796361742; x=1796966542;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+        b=GYdq533cBsWvg8LUtDf04etuR6dLMw8kRFJRzLDnb1oRMg+L1RAtQEOsQHX+poLHxA
+         jgO3EsbVqR5Sxd1j8TUan7mFyCRORap/RThkh+iwK3uSE3f1twr9qHJgLV9OsMTcZxWT
+         ec3vYjYPrJMVNVOvADcJXsep1tlchLsUYAO+XUrx/ETx2NmfxBMlrF5NR6MSJywI7/8q
+         vpo3waP9z9GcC/qDE0/hAjwHbBsdqK3fFgTzLYwY5l+uODxGYlcQsjdg4jGWPL8USmv9
+         3iDusGS5NXli4jJZV/or5GzWHlSeJkROA0XZbQn1+JnkuCk9oFODzOwVWYAh9MCrSvAJ
+         VEAg==
+X-Forwarded-Encrypted: i=1; AL+hErEXMU6EtxitSDmIqKzBK9BREhHoCkhqCoivMRRIvUG6iBODGe5NySsKAVStCSvPniBDyl6dP3p7l8cZkM4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EMYSPBeZNCAFemh/dWTHxqrGjJQ4CW7tq/tlSZU5Qe6vpBgWJ
+	Etu8cijd5YTZ42J/+t9hBbR3niusesr1fKsIi4JGmuaVXFSSEtr7UA7n
+X-Gm-Gg: AZFdTZchYLCcTBJoW3RFHkt2e2VJ7o7wV9jTRHgJMRg/KSCiypsjzlF/kq+dRQQ42g7
+	yiA4Cs1mFcPTfHYJaFUYlPfsEzcXavYQntsXaEkbHZyfK5cQb1aOcyx1IL3Iwh9Fdk2s98/sSbf
+	oPFwoxh7/NoZm4ZpnxHGaYmxKTfXYm3ZTJu5kZpnF/bCED/8F6Jx0rIqP2hqkNLPlRYZEgfi72N
+	U0RWQR5nnb/bFRuwv8xNhr+NSNQ8ibWOrQN8yOajRqX87VcBVfHpzFy5h7okti1OMB3VHQIHDTH
+	QWxjoOA2RoaYqD1yx6l7iwMsZ7aZQlR9I2rv072XVC+RwN865KmYfmWG90YO+p1cCoZdoFtERUW
+	pmv6sReNw1TWLkEHWdqwWbG5pZetg/CyMApGx2S4EpXDdXEst9lEzxidh5LuK46MN9Uqn0eZKsc
+	m8y95+/1rvy63f0HeS3VtyDZPh7OVw+Wx5pzHIaHL7KR8o9ubj4ALM1qVQY/wVbVBMquDyyfaVD
+	3XEFNwqB1QWkoPXdXAzc0uksqm+k2dcQCsY6N7ZVATXL0tWH9bDRc0qaJteH1l0ejszk566/Xww
+	1LWzSZv7rtUft1EG/KDnIGIOc+JwFqURu2wWHhYY93ZDuqc5w+NggMPfEmnimGAINw==
+X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr1150953eec.4.1796361741997;
+        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm3933330eec.0.2026.12.03.21.22.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>
+Cc: David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kuba Piecuch <jpiecuch@google.com>,
+	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
+	Hui Su <sh_def@163.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5 0/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+Date: Fri,  4 Dec 2026 05:22:13 +0000
+Message-ID: <20261204052213.239229-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
+References: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,72 +116,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-User-Agent: Mutt/1.9.4 (2018-02-28)
-X-ClientProxiedBy: BJ02-PUBMBX-01.didichuxing.com (10.79.65.22) To
- BJ01-ACTMBX-04.didichuxing.com (10.79.64.12)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=didiglobal.com;
-	s=2026; t=1796361441;
-	bh=zEvcVF8NnUV7npY7bwGPcMd2bAigQl0A/YXSlrgIYCk=;
-	h=Date:From:To:CC:Subject:Message-ID:Content-Type;
-	b=kaZRDt5jugQ4gq26uc9cSOXJoXNv+WHi77EXqP9JNoMautCKYOwSPv0NN9+9t4qfw
-	 ihd4g+IFdgdzKgoZKsCqHsvIsIomPDE2BLIlU3geFxY9PzQ6hGDfjxNY2fOlVCn90W
-	 ZwydRrOfP0JnzZW/DhFlx0HA4rsHXpYXgnSLTDsE=
+Content-Transfer-Encoding: 8bit
 
-The range checked by insn_jump_into_range() is half-open:
-[start, start + len). However, the current check treats the upper
-bound as inclusive, so a jump target at `probe address +
-JMP32_INSN_SIZE` is incorrectly considered to jump into the
-optimized region.
+Hi Tejun, Andrea,
 
-A valid jump target must be an instruction boundary. A target at
-`probe address + JMP32_INSN_SIZE` lies just outside the overwritten
-region, so allow the jmp optimization in this case.
+Gentle ping on this series. It still applies to sched_ext/for-next
+(05fb9c3599fa).
 
-For example, with a kprobe at queued_spin_lock_slowpath+17, the
-optimized region covers queued_spin_lock_slowpath+17..+21, and the
-next instruction boundary is queued_spin_lock_slowpath+22. A branch
-target at queued_spin_lock_slowpath+22 is therefore outside the
-half-open range [probe, probe + JMP32_INSN_SIZE).
+Happy to resend or change the approach if you prefer.
 
-Before this patch, the kprobe falls back to an int3 kprobe because
-the boundary target is wrongly considered to be inside the range:
-
-  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
-  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
-  0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
-  0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
-  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-
-With this patch, jump optimization can be used:
-
-  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
-  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
-  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-
-Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
-Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
----
-Changes in v2
-- Only the changelog is updated; the code keep unchanged.
----
- arch/x86/kernel/kprobes/opt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-index 3f8fea52619f..a920ecb99381 100644
---- a/arch/x86/kernel/kprobes/opt.c
-+++ b/arch/x86/kernel/kprobes/opt.c
-@@ -252,7 +252,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
- 	}
- 	target = (unsigned long)insn->next_byte + insn->immediate.value;
- 
--	return (start <= target && target <= start + len);
-+	return (start <= target && target < start + len);
- }
- 
- /* Decode whole function to ensure any instructions don't jump into target */
--- 
-2.34.1
-
+Thanks,
+Hang
