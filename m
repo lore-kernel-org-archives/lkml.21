@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389261;
-	b=tVIBiYM3ltjyOoxk31xAs5ExO0NR0qw6lcKkd9/BYoqpIl7g4LbVGcSx2V5UuRTpswdT
-	 zleSG2fxk3jhUfZs6lbeEPhmbVBk/7CGR1bxLQs6FEoj3bCJWdWTt6UclquqOmIY/C++H
-	 NXdkX5O7T3ni2QczvuVbFCdbU6CM33NvvCug3A0uDxLGuH8q8eGoXxvhXsaxDTvwIKfwo
-	 7H46Go7BhJcRKQeT91E82jcambCYS9/T98FWzL3d8nTz36SMM6uE7AkEHRoS36Xd1CYIt
-	 mtZtjvfigiNPl8JJQlaJP9l81amdd9CP4VIiUNHayRF4A31+n5AoHl/bq1SyOQSdKZw==
+	t=1796389268;
+	b=y8OgGotE6WYSmigbitgt+e0SHIEb1VGl9n+ZmCyLz3u+nVQf+MMPJkr+3USTzYR2oyrQ
+	 oS9BpjWJ19GweQxRXyDCVyxH2Z8OfUUhQrlRFHFETFoj8hby0RNqMg52kviY8pUvJ2g4V
+	 Z+mhudvqdtEFRcs9tqw0aO4Dg/nm6t01XiiK8GajUsUXk1HbyWldhvXxlA+ykoNBLIkZ4
+	 rnMU7I6m4PekrVoLPioqHBk/T7PR8r0MBh5+A4hvTytGqOwclyt5wMgEQzON5gsYNuRiv
+	 srZPxvKoy/3g8i8Anj8DB3h8TzK30UsOquUpr9rVVc435boAQRQ7PAQczZK4nbrbqbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389261;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pWNsHIY1lG6U6jss7FvjXEnX2SNSOxOoDyY34PTaF4Q=;
-	b=STHt0QGE1UIF8iYWvEJHeuN2xHGSaFDUL7m/v1oaWdiXGjhCTpI3hDfMpRdX1Se2je+8
-	 8k2itPWNyorOCeopIWyL3aNziSCQnZxEYqBu+tVtfyUUaCiyLiW9V1y9wcAjOtKrtbJuo
-	 E3v/WE2z2eTxHKSslb3xH9NDToSrWZGlK6lhjgwg++1Pg5jaPwbBaXkSCGhcp5dXPzXB5
-	 jbPe8KQlvXU547SCMmhfqgxNfuyFCAGg++XvzA5LmRs70dhb08A7nOOKqZ7cRvcsd2AAg
-	 vArXNypxd09kB56tM1PhFUM35af6Ui9/RhlUvjPX/MYw0t16SDIE7IY3SJRmJLjPc7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389268;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=bujmRND5u+KTbj86f9PJaGhuocZ/5W+X5h3LgNvJLGA=;
+	b=hHgVEpBAkovIEGFCdx9SG8V8a/JqocY+Ro6hJjjfQJ3SydHEmomuoN3TCdfyE8QSmKfT
+	 hGR1qI7W8dyQO1er8Ai+ahq7p9zN6zES25Hzxqb5jvU7yPb6EjzsaLSBvrTVY2zHLBQez
+	 lSr4Qum0U35/thYh9HfWH0HVWnkppe3Pe1JsZk8vGgNICHJCLnABcTwDA1Bqnnh1yr5b+
+	 jMU9Hv3FIoXFk0aVKd+VqG0XqXjcvbxh4uCnPuZgSzRbBM/q1VZ2CI4Q+Hxyr34zNv2xt
+	 sda85ZXuoKBO1B/u1lXb/NzWaSpVnEO4shH3cztEOuRix6mBgL6xJmekaLEr1D5cWmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR6RlkF9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB3A606A32D;
-	Fri,  4 Dec 2026 13:01:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB3A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3452606A682;
+	Fri,  4 Dec 2026 13:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ2JQ2003204;
-	Fri, 4 Dec 2026 12:59:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=pWNsHIY1lG6U6jss7
-	FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=rd70gAptEpZ8cyXpj48iO6dYccArYFjx0
-	J4NfmmzocJ9OoFD57KTZY9pPOdB9M17JzKEi3ZALBtY6lVX3+TuYpcBeg/tjBFPu
-	5Z2KwnrRHYw4yJuwnt9cs5UPrfhJAhKLjS48VyfmXrPEowtmQRMXWr8/+Kerdb68
-	GnwUt6tICcSUeLrAW2jM+DE3vSQfj96LnlE+5BR7Ex17ihciAEFipxezsiAAwJvt
-	xp82uL9iRkfRZ2L1Us+BssffLLW36tM0oR+AIonTmsjc15yIusC6dBQLyUeQWOCm
-	O56TABcl71B5TZpyOUXCQ8Rkkv2w+Qu+o4CPAPY5CvWi8Gyuu25YA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1kuh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:51 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIJ62050949;
-	Fri, 4 Dec 2026 12:59:51 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cwkf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CxlUB45613452
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 12:59:47 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11DA020043;
-	Fri,  4 Dec 2026 12:59:47 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 965EB20040;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
-        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
-        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
-        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
-        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
-        arnd@arndb.de, pbonzini@redhat.com
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
-Subject: [PATCH] arm64: Remove unused gicv5 include
-Date: Fri,  4 Dec 2026 13:59:45 +0100
-Message-ID: <20261204125945.4088167-1-seiden@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
-References: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VR6RlkF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272151F000CE;
+	Fri,  4 Dec 2026 13:01:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389268;
+	bh=bujmRND5u+KTbj86f9PJaGhuocZ/5W+X5h3LgNvJLGA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VR6RlkF9DkN7yJ7Dr8qPifr9XdyvaZ0jHrTIKnx+A3OE8eMBg0gqpMjsJGV7086nK
+	 lSJgvLn6VCvZRIuLFBqwy7v7vv9VPPIw9ztZYavslQ6gn0/RGG1JNGtaTNNI/+K08m
+	 Blew129MhHD6YQpsE7mv+qJ1UNRJYcq0GMM7jzdYUH+vZYnCRrzsQH+zlC5WHzQ3In
+	 zM4S8X0LgclmCvvFr4GdifWbpa2HvUz3oZ6XNv4AK9HWzVYczpugCY043aIfklvumq
+	 pRzPMtKbPW5zJjI+8/eSPjq4cdOYkZ7E8Si29oG6o10+M5LKTZ0HRuGYV9TbUoEMSt
+	 BjLHI0z/21Esg==
+Date: Fri, 4 Dec 2026 13:01:03 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Osama Abdelkader <osama.abdelkader@gmail.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: linux-next: manual merge of the drm tree with the drm-misc-fixes
+ tree
+Message-ID: <95509db7-4eac-4b44-8abb-402af853e09e@sirena.org.uk>
+References: <axAaSgBp9AknfglS@sirena.org.uk>
+ <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,69 +67,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5eh1AxXjjiSW
- ZSxBVovIylbqoVfS54uGrABk0EHR6ckgXB5y/2CrgIstTzj7H2PrrDcELbg3t+lMu13LU59RCS1
- lpqC8ZTO200rNNd0XKikdl4SsNP/RaQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX/+E3sL4NPXBy
- w95/YSVLBINec3q/sE2anImFgqHd2s+zdLGHSgVmsf95tE6V4c8WRO4deiE88/OANsRqlv7XsAC
- VIBEJz8xAfw8vUO4RVb+atw0JgJBpyhRcGd5HjWNTG5f8gINIedtHfbHC51a5x4JPAWnVr+WsIN
- +r03xhSnYmS1h8GAP2tCBuot+Y5cAHo2IiAjl7KfKPjnl57xXWW6K7YxB3v95wnSkB0EXge2m2e
- 1V2gH2WxHqJMM6d+j7edowYVE0p14A2c+ozvi/3zjGikLvM1dsHJCdxfgajlvv+1lGh6xIGniik
- Aom1Dz9x26D8kknVSZCVHuDz0Tiy1As1auVGsnwa3mtzZStW7r/EDImkWVQ75IQNZt7AkfFG5rA
- kOc/TgSJW/MHc6l2x0XwSHVnw9qOfJJFCNAWRwvbH5Ukv9G6U/SYMejt5AT9AyW91ucXs3a61Cs
- H4Qlt7SoSJElJTOPDxg==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12b947 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=00yBYZWjQOwLG7g3P7QA:9
-X-Proofpoint-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040050
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="s0xG9yW/E9pXBe03"
+Content-Disposition: inline
+In-Reply-To: <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
+X-Cookie: Even a hawk is an eagle among crows.
 
-The removed include was not used anyways and hinders s390 to include
-this header.
 
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
----
+--s0xG9yW/E9pXBe03
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Fixing up the picked patch [1] as per Marcs suggestion.
+On Thu, Dec 03, 2026 at 09:29:07AM +0100, Luca Ceresoli wrote:
 
-based on kvm-arm64/sysregs-s390
+> This has happened already after I pushed to drm-misc-fixes commits
+> conflicting with drm-misc-next [0].
 
-	Steffen
-[1] https://lore.kernel.org/all/20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com
----
- include/kvm/arm_arch_timer.h | 5 -----
- 1 file changed, 5 deletions(-)
+> And just as last time:
 
-diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-index dcffad87b88f..6d8aa34ba78e 100644
---- a/include/kvm/arm_arch_timer.h
-+++ b/include/kvm/arm_arch_timer.h
-@@ -10,11 +10,6 @@
- #include <linux/clocksource.h>
- #include <linux/hrtimer.h>
- 
--/* no GICv5 for s390 */
--#ifndef __s390__
--#include <linux/irqchip/arm-gic-v5.h>
--#endif /* !__s390__ */
--
- enum kvm_arch_timers {
- 	TIMER_PTIMER,
- 	TIMER_VTIMER,
--- 
-2.56.1
+>  * I am sorry about the annoyance
+>  * I had used dim following the correct procedure as far as I know it [1]
+>    to apply the patch
+>  * I had followed the documented procedure to fix the conflict [2]
+>  * I'd be happy to know what I should do differently
 
+> Additionally I volunteer to fix the process documentation when I know what
+> to fix.
+
+> Otherwise, I guess this is bound to happen again. :(
+
+The new process that Danilo is working on where all the DRM tree merges
+are handled within DRM and only two integrated branches (for fixes and
+new stuff) are presented to -next ought to deal with the noise and leave
+only the meaningful interactions.  The way your current process with
+cherry picking and not merging fixes up works means that the constant
+stream of conflicts is inevitable.
+
+--s0xG9yW/E9pXBe03
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsSuY4ACgkQJNaLcl1U
+h9BxvQf/f1O8/gzfKswQzyiZKVkN2kzVrkOQzF3mzb9yQUo14FSllZA4TDrzGnwJ
+dzVwpTGx15xlPaZpoVeh0+Yz2h1hfZY81I1DViLwBpOwbvGKOzzrRFc88RxoS+Sa
+0qZv/rzSxFNt/NWU7q4tmygWPQ3nemKRAhYUT/eGXAAoSEcGSH6BVWqOhzrW8evn
+dsH2LeivyZeyQiYSkIKBpqkHOjTQhLW8yGUGJStQNUf3iIAf39fr7vm9k/7k4Xfk
+WGsrE9Ma4HQx85YdbgUjWCgC24I8SkwOZOTElCbdW5B6wU7WcCZDqrps9RCySgMw
+ouULk8nZgzI2vmF/tzcq/AiaRVI9EA==
+=JJZE
+-----END PGP SIGNATURE-----
+
+--s0xG9yW/E9pXBe03--
