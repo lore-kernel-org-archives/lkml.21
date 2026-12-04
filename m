@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381188;
-	b=Hb8+JJCdbnjplnBm2OrpTeH/nGZEMeQEl2WlZNDAdgiuW1y+wmpCjqnduXyo35OLR1S9
-	 NdNJnspoB8KM4CQQD3Iz9kunXQxvm+LESeIf04vLxN9NgjWJqSYvr0itnVIcX5009bSv1
-	 SJpap2xcUvBYM7wkEXYJ5igWQH0VQqcwLHa+ThoZ5tctH2nxLMESffGe4MmwDA80rqeL+
-	 KblFdy5vE24sRRlY6kB2VZGA5o7lxrvfeWGtT5uoUkKs4g8NMP9zyv4Xlhe0zcDjoy5ZS
-	 cLFFkz6g5Gs8lNXYf2Fzkyddb0hMHkdhzSNbmbZtZeRX1GgkazYNolNEqIQL8YLMr8Q==
+	t=1796381248;
+	b=mHUYheK8Z60Z9rW17tlR4rXpzuRRtYktexHSIBGArjdsecUlBaSUZIktlSMqj/KcAYuV
+	 L37+i3JZ/XcXDU6MK/dsbQd0qZM9ppEzwSz6rB4YLhbCHayHM5cRXOlIvif6lEGXPSQxB
+	 yrlKfHcTVo59UYlmNioXci3RVBnA3otPLdUUESsQI8hk13Sdz8mNHdzqBX2rOCkhAQyQ1
+	 F2/7swH4TLjqIy1pdBaozzAk2tfMt8ABFgJgxGtmTQeq3r8EtsDAtPSi4IiZTDRcu2q1p
+	 zta+21Z08r8t+MbbG5KWaaUYi765yt7tQrj9VuhMDisSaQLf5PSzgWidPdCd0m+kpHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381248;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=aP6RHGx/CPiCxWLIgvTPyhQadUZD9Abh/sHODw3QLco=;
-	b=EoLpABKYZKGXPKU/uyS4GpLeH06kXQK180otr0wXCZWYr4k81MdpDpBamr+Cauryl+fz
-	 UytvbLSrnu6tYfq2VofYeEsgv/IBsACuvH8I7W/GdUW42/DB/6YTACQXDohMx7CqEdZ1s
-	 c/SiDHiwe9nIaReIWkOrXEaUO/TWe677EIZE+dyoSZc61dfc0+szXaK40NmpvCk9Z0bnB
-	 htYI4/j4yDmZvn2SCz9qwyAm+8xjkTPNVDceMcRsPOsYDE6nSzdZifFzJpHlZKatJHuH+
-	 dRJ2OtHVdMYYEWJYRz0IW/Kt6WpEuokQYMHGyQdkU3eygBMSHCa80tVP2ZAcgj2RYMQ==
+	bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
+	b=F4fAIfd4JmybFJx4zwT5OjlYMQFwVT2y9ILo1pPsPqA2NIdjTqL//+GXZ641v8l5Gw33
+	 O0qajf29lITBCWiyl+FbNMGaYToQWczIABM+kY+c39Ly+TKmblhW55ZltrL92APMrFTWC
+	 2+MeGsqv7VYKCSV/5vL7ZDw3v/ezmkYn1oPL69BKEhkNLS4mrcU/KAaSeE7ND0RDgWpda
+	 lkVwW2+e/FrzLfAJz3PjXPk/WtWE30xO2PNwFqAF8QhY22bk7kyZI0Rgn133acg04/4g/
+	 PnB+uSp1l5+XqYDfGfag0YarRre7CCbg9csg2GfkiC6aopNQ9VgQUYMCN8dR34xyW2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppuL7LQR;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=blc65BrB;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hGhXBGmd;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F0F606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F0F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E621606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E621606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ppuL7LQR
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso15965735e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:46:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=blc65BrB;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=hGhXBGmd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796381246;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
+	b=blc65BrB87AuO+amRTH/HaM1mBrykbm+qw5/RDzWMlEDAAAL9uSqiLRGgP+umYb3wCsbSQ
+	qE1rHn5dwxNZZ1XUIEfpfzkbaV6+GloWaNxGBhwcEiULizDS5FkucQuoCX6POjj5M30yvz
+	JspjZ7cPc5zjbgHrZKOZveRbQDrhLbw=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-214-VlH7WstMOsGcQnXkCJeMRw-1; Fri, 4 Dec 2026 10:47:24 +0000
+X-MC-Unique: VlH7WstMOsGcQnXkCJeMRw-1
+X-Mimecast-MFC-AGG-ID: VlH7WstMOsGcQnXkCJeMRw_1796381243
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48c6a1d4034so586524f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:47:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381186; x=1796985986; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796381243; x=1796986043; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aP6RHGx/CPiCxWLIgvTPyhQadUZD9Abh/sHODw3QLco=;
-        b=ppuL7LQRLQU4mFwpLUo5iPvW7I547bftAg5HYCVXfW8bBEDmj1z5eEramv5xOLhpqk
-         9iltC1mo7VhHnMwpSO51JQXKAz8aIKmCTyXjIu419Rw6c09Ute8Lz07NfLUzu5JNSYRl
-         y1W8RbcIl2SO1VCH22TNYDOf7GwyQsKLdDPw5Bj/74fO6kOBnuguRZ6qJ1KEGXOK1U/T
-         mKU1Im7XDuIlGtL1PPbUgTrnC+8mEIARt4PJ5f6PGFgDoA0nctPy+gYJAnTM3ZLMDYgU
-         9docEn2MiUivLMWA0lQ/hpBtMeU10HSci7AP60b00il/5MfVOB1lKpavRagqnnauKlZ/
-         OwNQ==
+        bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
+        b=hGhXBGmdcCFpikCtDaxrCITkyDDhpRJ7JWLSzAZThWRO4sAST1ximRwcIqHJM2xmM5
+         YmECt8YIYcjufqmqNHHCBRu4m1571WSwNVEIs4b8cuyutB5aItoV/hK8oWmGfQPk6McO
+         8oGajDLtJOymKumG25QoJx3x8T35VEn6jXsLUahztcn0mfnINdPOUfyY2OHtqve2tGcI
+         p0hKaWJiOUISdjKkLzdY+wLUdwyJ1QlGelKWMh6fZjHn9NJjiMs5rb9BPUvwhe8cW0lx
+         3f6NHNalhZmmqJ89qzpLqSzuWGL3BHSEepeMF4LMk5FP6irsNKAKiOfoDzohGGlvAQA4
+         VjXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381186; x=1796985986;
+        d=1e100.net; s=20260707; t=1796381243; x=1796986043;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aP6RHGx/CPiCxWLIgvTPyhQadUZD9Abh/sHODw3QLco=;
-        b=Y4mu/O0hIaDJNEYWbR5vIHr//BB4gYtzzGH3mVgTlJx/EuvNaNZEeOKpM3Nf0d68sp
-         B0r1Ue1gC2QlBp1oSAHbUds9GjZhIB5QoEuDuqKKzFnVf0aTlzcyV1/N5p3ralUtQOnH
-         Hq/mWkmkwA8ulDJ2lRhsMg+MnmBFeqmNUaYKSwpAdqcXvytEoZjUWTplNiDKt6+35/4P
-         Pgmp0Ad3zVZ71ON2XDh1KBlJzX91vbEPLZx6eKYm1l3KoT5MyGhZ5ZgkGbA39VrL6Gs9
-         yQgT+AcEH40fiI4NRwue1pd/p+pDKF/QePZUlu1rP5evvBbkZLVKuceKs2yJv65i9vyb
-         nMYQ==
-X-Forwarded-Encrypted: i=1; AL+hErElJbrLvWMnfqMcUa+uoznS1oUZLYiibkKzrrDhTtQ2AkwM29ypEDPrprjWNPgVVHTXBdYYop0uCvi6eiE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9T/xvh3Ctp02XVgREWCkSBZq28766OpH9dmIb2v8W55LEqbKP7
-	vpinEjNtHIxbqKIwfcEkoWqPtRwrlI5YmeTVIsSsAvfrRnH2vtikmpHT
-X-Gm-Gg: AZFdTZe4lERdDmIzBzG/9lPdKr3h5VqSPj+vzuKxTmPzg3sVBZ3LZ99uN2l9j9nAthV
-	R9QKKOY9+T+7UQr3PtpSQZrWeTda32wk0SZlDXf/53nbiUfUcncgZfYCQnnXyFh/damVPhKb57i
-	xupSzU9LzJu0MEFukxL5kigsxrbsF7NgdFIb/dNV7W6zFHGVFZ/acAN8+NfiLl8h/woANyiUHBy
-	pVubx5VLtuniL+uRWAouiIJSpCXTmsmZX/RpiNpkWrhTpFruOd1e53jjxaUz8w0MVmUleRoe9q8
-	MBbre65/mdwQxLBBfkiUtHaAp6gjPvtQnn7e13hg1gexTOmpv1CZINgJBiFHv0BlxwzoNtmzo6i
-	JzZD13PsPuNYZsZI8F0SCyjOjKqo0My4aDWkumIxUWlHUTfPWR8R3uFuSEaJOyUnBNDlJpFTLHT
-	E1Vedt1QAUr3/DyZQ/bh0Ywgb81eqrBlhUTnRHnOoOCzebFDUuan+JX6z9AT9DyzkJKbg/kOTDN
-	ESsx43szbp3B5hwjPdtnKqdchigzTeb97oQ/hxDztFZ5o8vsipVF+PcjdP52Fdg20lmp0w24fHX
-	irh/TZHWSCOMVmvGAkF2MsnhZYShRZUVeVNOANW8fQBCma/jL0nyXX7q
-X-Received: by 2002:a05:600c:4743:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bbeb851326mr27208375e9.4.1796381186066;
-        Fri, 04 Dec 2026 02:46:26 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6bb90bsm28592495e9.2.2026.12.04.02.46.22
+        bh=NQYhDip6mRkpP9B9uORclTvUmNtc+9OzQ9fyrH04vJA=;
+        b=Z8hOjI0NeAsgSISyDGtBfQmaCzuQWj6H8QRhoZu4hYifut1vDKV/AdL5s1J87g+NUB
+         6G5bu6plHsuqa6EzTt3H0njitBr40lEnsrtXtHIEHXetAkUiWh6fM4PlWUvJoarZwfqH
+         y9JLdlP4S78KbE81n3ywOfU2hv0FxpqGjzZ9tmCFuefA5z2dmfgAPMo2kqu4tjerww4F
+         XGcC1huHgZzO2xuJUW1yBJksdJPuaEAz6ca9deHs2pIg016K2XaDD8AGAtslutPnOzuB
+         /kxrP0SPNs36RtpNowszrLu29bjkxjmIz1z0Ov79oOuxZcGFE3jF7sJi57wyU+UcfeL2
+         ikFg==
+X-Forwarded-Encrypted: i=1; AL+hErHjJAAE8ZWR3zQXG4kkro0pIonsTyAcXMfeIiJYDBBn/R+9IUklk4I58a1Q3tN5UG6IZ8QmXT2lW53sYIQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4vTUiOymk88CtxeasmT7QnnAJF8Zo+4/9tp6K9wR5fO4V1Kdk
+	Q6MoaM6V3OxOoRLDnZz9Vken/3xPh42aheUqUlW9thsMcg9sp0QN1SjSYKxPC27i4eHHqMm+ZOL
+	NQofKMU4HcUIb2d5GHcMxvu5yibp7wa5GHbo3ka0VyB+jkwJby5TonOMZm05sYwBMuw==
+X-Gm-Gg: AZFdTZfCaue5bqKjhi/x975fdzmzQ+Fre3zCZCxehscnjDGig1MGzgxcqcU2IfVhQ+1
+	AAxtzX3HY4UR6LuGDQrn54qBBRH6kpxGNSCAotYRLjlqs3e0eBnjXC8C7w8ED4dvZ42RpAqgwS+
+	8ZaOltgN6BNVm0oiqlbIrD0oYSo+vQK2gEbXwT4HJT0i90qE4WjhvWWb4MSvhYLiZdrtbobyR4c
+	ohsVZQZDiKJvYQ6ExH65uSBdpXaPAElS7gNqtSat9/RqgbHjt8+jcRCMidy0u+bEuBaVnjhUEvg
+	tKb/56tmrYmEjHa/A5pGJ9C8urABydS3I8no+d8RJ0e/41H5haXEqcR03FSiRQ2mjzaxETU1mDW
+	zyEIOfkwWaHGXnxzB8PCIhvhiI65nOSkkbIyZ1mhtOply6j7bnjueCSleHOWKj+oE6dAjY/PmSs
+	kiTdOpugebImQWVmNv2Uy1eI20lejURD/RjgE1avOWy04=
+X-Received: by 2002:a5d:5f08:0:b0:48c:4658:602b with SMTP id ffacd0b85a97d-4d1e8db79edmr2935841f8f.10.1796381243387;
+        Fri, 04 Dec 2026 02:47:23 -0800 (PST)
+X-Received: by 2002:a5d:5f08:0:b0:48c:4658:602b with SMTP id ffacd0b85a97d-4d1e8db79edmr2935788f8f.10.1796381242863;
+        Fri, 04 Dec 2026 02:47:22 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm4395527f8f.40.2026.12.04.02.47.21
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:46:25 -0800 (PST)
-Message-ID: <5685aff7-3c37-4316-a3af-fcfe59b6e2bf@gmail.com>
-Date: Fri, 4 Dec 2026 11:46:22 +0100
+        Fri, 04 Dec 2026 02:47:22 -0800 (PST)
+Message-ID: <bfedd4dc-1d1e-427b-857f-74ebf950c0d7@redhat.com>
+Date: Fri, 4 Dec 2026 11:47:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,170 +113,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 09/35] mm/hugetlb: free surplus folios of other nodes
- on free
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
+Subject: Re: [PATCH net v2 2/2] net: net_test: add tests for
+ netif_tx_stop_queue() trans_start
+To: Curtis McBurney <cmcburney@telcobridges.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ horms@kernel.org, andrew+netdev@lunn.ch, willemb@google.com,
+ toke@redhat.com, daniel@iogearbox.net, almasrymina@google.com,
+ linux-kernel@vger.kernel.org
+References: <20261119141633.3118789-1-cmcburney@telcobridges.com>
+ <20261119141633.3118789-3-cmcburney@telcobridges.com>
 Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261119141633.3118789-3-cmcburney@telcobridges.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
-> Surplus hugetlb folios are accounted per node, but reservations are
-> global. When free_huge_folio() frees a hugetlb folio whose node doesn't
-> have any surplus folios, we currently keep it as a free hugetlb folio.
+On 11/19/26 15:16, Curtis McBurney wrote:
+> Add KUnit tests for the txq->trans_start handling of
+> netif_tx_stop_queue(), which dev_watchdog() uses to detect a stuck
+> queue:
 > 
-> However, we might then have surplus folios on other nodes that are no
-> longer required for the global reservations.
+>    - a stop on a running queue writes trans_start
+>    - a stop on a queue already stopped by the driver keeps trans_start
+>    - a stop after netif_tx_start_queue() writes trans_start again
+>    - a stop on a queue stopped only by BQL (__QUEUE_STATE_STACK_XOFF)
+>      writes trans_start
 > 
-> This can be reproduced with two NUMA nodes, nr_hugepages=1 on node 0 and
-> nr_overcommit_hugepages=1:
+> txq_stop_keeps_stamp_stopped_queue fails without the previous patch.
 > 
->  (1) Allocate the single hugetlb folio on node 0 from the pool.
->  (2) With MPOL_BIND to node 1, mmap(MAP_SHARED) a hugetlb memfd that
->      needs a single folio. This will reserve + allocate a surplus folio
->      on node 1.
->  (3) Free the folio from (1).
->  (4) With MPOL_BIND to node 0, fault in the folio of the memfd, which
->      consumes the reservation and allocates node 0's free folio, and
->      immediately punch a hole, freeing the folio without restoring the
->      reservation. Node 0 has no surplus folios, so the folio is kept.
+> The tests run on a single thread and do not cover a wake that races
+> with a stop. The previous patch removes that race by construction: a
+> stop that finds the bit set writes neither trans_start nor the bit.
 > 
-> The pool ends up with a free surplus folio on node 1 that nobody
-> reserved:
+> Tested on UML with CONFIG_KUNIT, CONFIG_NET and CONFIG_NET_TEST:
 > 
->   HugePages_Total:       2
->   HugePages_Free:        2
->   HugePages_Rsvd:        0
->   HugePages_Surp:        1
+>    tools/testing/kunit/kunit.py run --kunitconfig=<cfg> 'net_core.txq_*'
 > 
-> Let's fix it by freeing a surplus folio of another node when
-> free_huge_folio() keeps a folio whose node has no surplus folios, using
-> the same rule as for the folio's own node: the free folios cover all
-> reservations without it.
+> Claude Code (Anthropic) wrote these tests and this changelog.
 > 
-> With this fix, the surplus folio is already freed in (3), as the two
-> free folios then exceed the single reservation, and we correctly end up
-> with a single free folio on node 0 and no surplus folios.
-> 
-> Note that the freed surplus folio might have been required by a task
-> that was bound to that node. But we don't care about that: reservations
-> are inherently not NUMA aware, and anybody who needs guarantees on
-> specific nodes has to preallocate, like QEMU does, for example.
-> 
-> This has low urgency.
-> 
-> Fixes: 7893d1d505d5 ("hugetlb: Try to grow hugetlb pool for MAP_PRIVATE mappings")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-> Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/hugetlb.c | 31 +++++++++++++++++++++++++------
->  1 file changed, 25 insertions(+), 6 deletions(-)
-> 
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index 662cb87fe740a..5984377160d37 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -142,6 +142,8 @@ static void hugetlb_unmap_range(struct mmu_gather *tlb,
->  				unsigned long end, struct folio *folio,
->  				zap_flags_t zap_flags);
->  static struct resv_map *vma_resv_map(struct vm_area_struct *vma);
-> +static struct folio *remove_pool_hugetlb_folio(struct hstate *h,
-> +		nodemask_t *nodes_allowed, bool acct_surplus);
->  
->  static inline bool subpool_is_free(struct hugepage_subpool *spool)
->  {
-> @@ -1767,6 +1769,7 @@ void free_huge_folio(struct folio *folio)
->  	struct hstate *h = folio_hstate(folio);
->  	int nid = folio_nid(folio);
->  	struct hugepage_subpool *spool = hugetlb_folio_subpool(folio);
-> +	struct folio *surplus_folio = NULL;
->  	bool restore_reserve;
->  	unsigned long flags;
->  
-> @@ -1815,19 +1818,35 @@ void free_huge_folio(struct folio *folio)
->  		folio_clear_hugetlb_temporary(folio);
->  		spin_unlock_irqrestore(&hugetlb_lock, flags);
->  		update_and_free_hugetlb_folio(h, folio, true);
-> +		return;
->  	} else if (h->surplus_huge_pages_node[nid] &&
->  		   h->free_huge_pages >= h->resv_huge_pages) {
->  		/* Free this surplus folio that is not required globally. */
->  		remove_hugetlb_folio(h, folio, true);
->  		spin_unlock_irqrestore(&hugetlb_lock, flags);
->  		update_and_free_hugetlb_folio(h, folio, true);
-> -	} else {
-> -		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-> -				    -(long)pages_per_huge_page(h));
-> -		arch_clear_hugetlb_flags(folio);
-> -		enqueue_hugetlb_folio(h, folio);
-> -		spin_unlock_irqrestore(&hugetlb_lock, flags);
-> +		return;
->  	}
-> +
-> +	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-> +			    -(long)pages_per_huge_page(h));
-> +	arch_clear_hugetlb_flags(folio);
-> +	enqueue_hugetlb_folio(h, folio);
-> +
-> +	/*
-> +	 * This is not a surplus folio on this node, but we might have surplus
-> +	 * folios on other nodes that are no longer required, as reservations
-> +	 * are global and surplus folios are per node. So free another folio
-> +	 * instead.
-> +	 */
-> +	if (h->surplus_huge_pages &&
-> +	    h->free_huge_pages > h->resv_huge_pages)
-> +		surplus_folio = remove_pool_hugetlb_folio(h, &node_states[N_MEMORY],
-> +							  /* acct_surplus= */ true);
+> Signed-off-by: Curtis McBurney <cmcburney@telcobridges.com>
+No additional test-case for net at this point of the cycle. I'm applying
+patch 1/2 to the net tree. This one need to be re-submitted after
+next week net PR, but I'm not sure it's worthy the additional CI usage.
 
-with Chris's hwpoison check folded in here:
-
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-
--- 
-cheers,
-jose a. p-a
+/P
