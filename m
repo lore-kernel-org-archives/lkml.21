@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796400145;
-	b=Y0gTfDpKb4ysFw6sz4hoPhdLvbEEz5uUHVSN5ULEiemZliPgL5ZRnJUnA+E18JL31QUA
-	 vfPv5x2GBDY2KmJHkWEFZuh3eDhnFM9o/NsJXRtle4fDt/bZWUY2q5HBj/m8TEqCTUmvf
-	 GdoiHyGZasmneIYmrJVvSsQ03J3RvzfzmeuoygrPZ+nCUvPYtXSOisKVNQg7vGI5PLUxN
-	 jBySoiXEJjoVbwWt6guovYz/+nWnoG0s//4GL0OOc+hCf0oKqtlkXHGUfZY7uTYiiiHsq
-	 p8OUmiVhpDspCRtrt7zHsI+PKTR6j2Uc4CFFv7BO101QtcbYWLK+ElyyNT1/yBPiuGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400145;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dmnb6i38UK5L0p8giBG3IPp9U8Nn5M+r/8Iajx0uIQU=;
-	b=bRpWavCzEGYDc9vEMm8F1H+ZpyT333nTrFKr3qFrJWpXWNDXxAXn9j2hXZBH8MTETot/
-	 2ceXsQAqY2GMI7c+jJxXy4GYP7QkQlwiuuRZdJMsnc+1YeXrEo30ueTqtr0e7Y7KdULh2
-	 J/R1K8ZvBaBpAW1PIcdjne2lHwViSYr/aO7pWwkP494rDw6uwMtMuW2q2rzlpalJBhiWZ
-	 KGgjqnPROpUCvv3tNJn7d09O8tCujKNscbLWO8K29ajZ4yIeA5LJF+igkfrU8fKQMRduk
-	 JzrGmuU4Z5aDY7WLJcSqB23L8/RA6DZ6qCSbVsCNg7zucGE80plmlFXvE1GjDCma11w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bfqoX3jJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012036.outbound.protection.outlook.com [52.101.48.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796400154;
+	b=mYvmF1Y/Wx6fPh9nH+QjV2CHHC9WmOtpIBa7CfK+tr6VPKZUkIl/ZMX10IE0Mv83KTtr
+	 s04qkudL69gLP65qTP/WggMO4S8EIS+sa13As6aWHXjFMeH9TiG2Q/zH+Hf9IxPBFf1LH
+	 gj2WMurlFstSoZLZl0b9RPeuWrqIkF3BGSSz/iZCQ/LZFO6FntDvrRkqZfciUbxYJUZ3y
+	 Ux6ryF/uhC4b08VolkIwsz721w6hhMF1vA13/443RDl+FkIGhCggax8uvFpwiaZeFu0uv
+	 o1pzUSq+nnAhJo3y+M2blo1Jrzom19sKgqY8bFVQLqj4XIFB9A7CsROTw6dQ0XRUrcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400154;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eW+3wWx0hoMPItMntEN34eSjK1MgJkFebyTUWVi3OOg=;
+	b=gdRstI6AVOzj6FveWd+GRP28hSjcyITVXUc/RXiR4BaxF11AlgLKaz24qVUWTAYgyuzM
+	 9uQfcxJFMLlBHYj5DShesys+anERaoVwmqP6cob9n6Wr+qXgEnlzrsviMezZikQ1UtnmH
+	 1aTyYpX8v0a72Y34K+Pocp1RoTf+5PDSWkAip3XG4Z9suUagld4aWeYur1NdPG+UnnKGD
+	 hzSPU76ZKUNGUpdM32T9s4lS5meCnFB1O9QiN9nxTIxwzyMUkXXXYWpIm021dG1XDndXe
+	 iOry4XhkErWj+WDiWV9TFaSkzURDN5/O1M2d4hwpMRSaisKEtZOgdgs3MSU1y7hKWSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kB6/yy+Y";
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3C4606A33F;
-	Fri,  4 Dec 2026 16:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF3C4606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46ED606A336
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B46ED606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bfqoX3jJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v2Ig6CEvnzGP+Wx6w5qdIPgh7r9+B0nvMv1KsHSx5Hou6Zn0uuWk9fiM+QJojcu4YNIVOtyasUPyn9x9b/kfN59M7CD2QrGvFyWChYIrKTELgrLlG1NQQQSJ8PsvT7ngypRKITPdbljhXafjzklWMlgUDbegT0mBQNqXDYUL9oC6g5Mb81Je2IDsQ+iwiq3TTDjoLotTARf6mwaIDbOGL8Uwg+PXqBpxHw7tHKYttv8ZvDGHzPolC2M97qbLa5SWikIZ2t347gNHa7QnEAuKO5cJ4MWfgZWj+TNT1HUEsJUB1RW1K4sjuZ7Q5fwfGeOOeK2REq6/hjnZ/jZvmYsnLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dmnb6i38UK5L0p8giBG3IPp9U8Nn5M+r/8Iajx0uIQU=;
- b=T6e4yxGOZB1QUOaS97LcR3vf5zDQdbmmChgf2arMUZs3QWZKen5AefSZsliD6erh8/BD/owqsU0W2Vuuj4Rl6CTbMOjHBHQ0nNG9VTONCHZy9+8ZtdRerC/gEDFgQJzjmYU+GLgBJy1fSvWAGbN3P0MTPhvZ9WMWXkz1sJlSpjock+JkKP3XgHXslMQEAPJ7c8UsflGhfInk01xOsPkssbW0IqPSGS2WWQafyAnKQXZmlbLZ93UK3ZvrzYlcC7gE+c4HDn5H1Bn5Ifx4zXqhQj45SrAQncdBhB3RGEF2eh44vVmL/0kMQbHG8u+/6lUG0CqddbD4uGm3IXdYfDLTNA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dmnb6i38UK5L0p8giBG3IPp9U8Nn5M+r/8Iajx0uIQU=;
- b=bfqoX3jJtElJKmsI5iUkTFl/tDdxbfFIYCSVLWsN9vMU+KjB9UttoVg6ILanRwcuXDTKkAXojO7TCOBAZ0MKe0ENOLREqVamOIETxahd9kuKXLekkFLeYdxrU8DCkxMgT1eU1p3NFKPCVQ55jDUsCs1UEACwjgCxB5+lFjNwCHI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from EAYPR12MB923140.namprd12.prod.outlook.com
- (2603:10b6:303:2fd::15) by DS0PR12MB999264.namprd12.prod.outlook.com
- (2603:10b6:8:42e::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 16:02:20 +0000
-Received: from EAYPR12MB923140.namprd12.prod.outlook.com
- ([fe80::b986:8b81:beda:c167]) by EAYPR12MB923140.namprd12.prod.outlook.com
- ([fe80::b986:8b81:beda:c167%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 16:02:20 +0000
-Date: Fri, 4 Dec 2026 11:02:04 -0500
-From: Yazen Ghannam <yazen.ghannam@amd.com>
-To: Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	x86@kernel.org, linux-kernel@vger.kernel.org,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	David Laight <david.laight.linux@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family
- 17h root ports
-Message-ID: <20261204160204.GA1054818@yaz-khff2.amd.com>
-References: <20261203145647.707695-1-anthony.pighin@nokia.com>
- <20261203145647.707695-2-anthony.pighin@nokia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203145647.707695-2-anthony.pighin@nokia.com>
-X-ClientProxiedBy: BN9PR03CA0524.namprd03.prod.outlook.com
- (2603:10b6:408:131::19) To EAYPR12MB923140.namprd12.prod.outlook.com
- (2603:10b6:303:2fd::15)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kB6/yy+Y
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso637467a91.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:02:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796400153; x=1797004953; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eW+3wWx0hoMPItMntEN34eSjK1MgJkFebyTUWVi3OOg=;
+        b=kB6/yy+YXVIJvgJz85YC4vkS/07PSRZVNL9xw5qHtI0SU9nZH6LIREP3i9vHJdj7/d
+         beVNlB6blx38ISVPMidNn2LPH9IZUXChYWEbLSF4wwAbcU/5Juq2xHHa5nrvOj0f5RF+
+         QPshgXf+ojP0MHNvuaAm+i3J0KwVIwcaocBuDv/VTyDmR7dq6U9GmzGPyQ6W0aZFU0K0
+         8BP/Ictr89XIct6/jwJMxJirbbih50eRzxxxvpNBq23lNcKPx34GFnnsqGzk7JqHOTnE
+         o5aEqZvC6cNp2P6/sJPoBJmnhTv7N8ibvNDttashWWUYRSOpce0YSZCN51b8p6/KAJmR
+         4oNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796400153; x=1797004953;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eW+3wWx0hoMPItMntEN34eSjK1MgJkFebyTUWVi3OOg=;
+        b=2erqx/26cpi/ZsevHpGB3NdL5Hwod3SrSaJyCP4auICjkJpe39IRBj8VV387bCuJTK
+         QOXuuX/RnESPI0YL5iJ6Z/GD5dtG+e0JsRSfkkHEbLwFjU5cjofJ5O8LSKK6rLvWrw8r
+         sw/bkFCb2EQYUmbwtjwMe/+QjRVWa5wPBoYcLtvlzSVvgu71puRJws8URRNlskWX8+da
+         PuqjKnaDzhNQBdRHScVG9nEiwyjTHOXJH1mrOxhl1fX2gC57bR00IRB4LN2RTH/rb8eB
+         wdbsL7Z+4onaRCmnBsbZyPrDiVbzl2hmeTdk/lmq7aUf0CboHRb377fuuJfnZXtcN8dZ
+         R/Xg==
+X-Forwarded-Encrypted: i=1; AL+hErEhXO4k3+CPkcggfdOYJ48ueoXh+sIZOoQ48JgYRR5YJ0LON99LaxmteyINnq26pDqfCGPd3vzkzkpOJO0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDH35pC00dXrS0BvmG/d6/s6FeytGza5meVETb802JGp5tyxnc
+	GVAIx+pVI+5fs8ZoaD2IMWoIBwHXEZBS1ZhGJturleOvm76NPlOZ4xX7
+X-Gm-Gg: AZFdTZe0bCYMy6CoIEt6OQABiJzwCj70CagQ9KXuz6fYg6IjiYzQl+qD94dKVVFmARl
+	R6nmituKX4wl4Vv2ON6sCCf4ONifsm7ykF0F+HTzLlDH8aoDtyabYw79QR4aE9zI1E84MIsOdnj
+	42KhBrrAv54Y+KdyOOnDL3okZQ9lnNi6eKP+4TOpjiB9o5wXfLvi42GL0UIHgmvRX3VcgmHBl66
+	YolIyQtljiB0C4oNRe5NJnqR4rRgiThzcATkXC/0VA0aaGQfH4bNuHRXIlV/sCEQz2qY1huJbzc
+	+4ZXXoBBqHXAQ1n8rGjDfInYejgZgnAIIGicL+JK4aC6bkGPVYB8HvDwn88WdcUwvo96MpM6s0U
+	+N+gw+Vk5HCKCQGOF/R0z5zceunTslpJyWzMVe2kWHG+EL+wrFAawf36YojTxyTHc9a5b72794k
+	zSTcFjxVLqDQ/9421kdl+bszWamnpeiru1oY5FTH8DI+Z2o05kvXIAoGqYqQ4kAAeeaRD59Gv6u
+	1BBowJ7FSHalJ8Mu/jQditUq7sQYOXDjQmuqMnR2sgjQhtxbgjnQaimMsF3YJ2WJygt9AcgVuUp
+	k9kdP6wJwo2ltAlFOmsyfA==
+X-Received: by 2002:a17:90b:5608:b0:3b4:12a9:2d8 with SMTP id 98e67ed59e1d1-3b5e056752emr1905985a91.2.1796400151195;
+        Fri, 04 Dec 2026 08:02:31 -0800 (PST)
+Received: from archlinux ([212.192.12.80])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm9886080a91.14.2026.12.04.08.02.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:02:30 -0800 (PST)
+From: Mikhail Kalashnikov <iuncuim@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andre Przywara <andre.przywara@arm.com>
+Subject: [PATCH v3 2/2] arm64: dts: allwinner: add Teclast P85T tablet
+Date: Sat,  5 Dec 2026 00:01:43 +0800
+Message-ID: <a0d08ce585205ad9ad87951fce292920d437a285.1796399781.git.iuncuim@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796399781.git.iuncuim@gmail.com>
+References: <cover.1796399781.git.iuncuim@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,141 +102,471 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EAYPR12MB923140:EE_|DS0PR12MB999264:EE_
-X-MS-Office365-Filtering-Correlation-Id: be774fc9-5f40-4315-33cc-08df521ffa3a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021123027099003|261102123227099003|261102124527099003|261022113327099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	s5Hbn2TjbkUUtYpfurMPYcpp+qvVdbf8+HNB27vlFtPwBmv0uKFKne7bk2zV+AoQRUUS685i4Q3jzY0Ra7+JTHdMXuXLGu+ME6eYlBbT7uhvMZAPoBOjFq2ENd7Hjn4eJQ0v1HYaqg3xeqNk+ROESquociKVxy+/Pq0ZsLsTJsGnUxH0q4ivlcCf26zIB+uBR+xbOqzg20pnp3wsli8YGOeBJoNsxkkTTKpCS/NUEgcvqs3uDiE7o6coQjR1pDITfKgaIqRFW/dMh6SCKBU+Pf1t6IUAtStUyLd+nuSYyuZuzVX3UZZzl5EXKJsVhQ1uT5m4V+O2e8/e+N/QUfpjClIZCEak4nde8Xp2nwnTQEwzsOxxt/02lI6fiyQUxwq7MVl6dgyPIle8ihPtKk3rONIkwWru4sbu1fRzhv9F0RLgXDGYc6XAEm+B+06QHH0EU0gWOa+cZQex447dsN9sov5i7zd76lGkELo392IyOtIPfyAW5CF2/E2eI9K3fRBH2cK89XfhD5H6fcKZcPavtjdA3AHrHT09b7U0/+vBER2FvI9A2uk8AlEeMQ94z18+gRPou85LSniXaRL6WzLtDscu37oN71T9hTVsd9emz7k30esLiuXqn0p22hZ8P1h0
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EAYPR12MB923140.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261102124527099003)(261022113327099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/e9bA/sl1pKNXbpxmuGZkthUuNmJg1qdJs3TkshQsKXEEs0DzBAxtRPqCT3F?=
- =?us-ascii?Q?7mtzfWV50CYqZmSqjWvjsPrYP3i/PXOyI5M1kZUe6IcGR6XoOUJEtxmei6Lg?=
- =?us-ascii?Q?8rXxZ9j5s+EnQVXNTnjrDZ1tyXjTtA5LUyxzPDSwV2Exvv9TaoeECf3Vljop?=
- =?us-ascii?Q?qLNnI7LezPEmA5vuuLa1A9vPtNwxcYzarPR/njNWjQBrlkO2ZfEEcqavrnyu?=
- =?us-ascii?Q?GE4CYbLNEwXi/Al+owFxhDLMacIy+mHzp5ncggpWd/XoKm5eg+ZfdaPhWe/A?=
- =?us-ascii?Q?g+24bRIygW99ZevQkXNI4Z8l1/j9aTo/NlT0eeEtaBJ9T4SwmgfSSGtxe7+P?=
- =?us-ascii?Q?5U/7qfYDcqOGh3vlAP6i+oD1BAUJnWkIEgt3qQvqEAIwTN4DAwkW0qIyVoAN?=
- =?us-ascii?Q?z5DXPZD959gIfAkeb3HBe2JB2PxAttyJEJYntNk8OKYgJZs/Ssqqqh4PuJfz?=
- =?us-ascii?Q?bV4JVMdWUNVmiPT9ANR0LIoOJY3vSHN17Gjq5Bp6jsFxrBybw+FJJio34NoF?=
- =?us-ascii?Q?HfM5ZoTieupK7cdmezP/X1NjD5t2fLPPu+J1hqpxRjUNGkQgnpfYjVmzEJ6s?=
- =?us-ascii?Q?mKv/iwhvd4eyGsf6F6uHMT0zfObX53bXMyBLvvKFxKMj8ClkxwVvq0SytYhB?=
- =?us-ascii?Q?t0CkyFs7Ap9T4FNUnnfz3o2Zd3vgvw/dJbadSN7HzJMc53iG/fPxqNB4yfZ1?=
- =?us-ascii?Q?6VEFBpkrymNY3YY0kpWRH7Y1Sjk5RLxC7yNhLUNmhsTmio6/G/aDQomhS5z/?=
- =?us-ascii?Q?AQ7a55lF5+Oqg0zX7tQYpFR+CHKdPcc96u9mrptMlHOfTgauNF0KeAlsCe8m?=
- =?us-ascii?Q?lHD5yJgZAl6RqexhyWalidkr0IvgApAzDQKFD+nYHgZL33EJBWaMlHtcmIjz?=
- =?us-ascii?Q?nf35Bwk5DZ4HpBmAYvnJ6k3AlDo8KUyQy4X3M/+hIxiTf1YM/0NWWc67p+Y8?=
- =?us-ascii?Q?KBl5TDTrz/L3h/flMlJn+0Z36y+NvpvpoZw+wRTrVD5zceXNFmiv3zxhyph1?=
- =?us-ascii?Q?mrBYPYgfBif94tgKHaZwcryDeqDa5Wk0nEcDpRxjp/gq+wj0lKGXxhr+dWSv?=
- =?us-ascii?Q?1JNFV/uPEQzvzLkNfixZvFL0cvk4pPF0XP3pJLjVkWXIURFeUoX2b5ADi2Wt?=
- =?us-ascii?Q?DEzKYK19n79xys/ih1D9VIKf5A6wLlOVbqN9yfegUGPOrbITqFrV6OsY73Z+?=
- =?us-ascii?Q?7abKwbriqt+rgUQHPUX6M6josP67/w8EnvIFQz54FQkFoBXUV5Pu0OdQtHVx?=
- =?us-ascii?Q?tL2++JG21DQtj1ufcAweHY71nj8yvyTEOlC4Z1ozuCD87D0PBmdp5akBsbj4?=
- =?us-ascii?Q?K359NHTZ5GCcFIZ2eG5DLA9oe9UXObiyugT+qw1HZ08r2NI31SZ0tfgVhTWB?=
- =?us-ascii?Q?43mVlB1Oma7XCfy4YkaCI0DA/LjnzJLFimTZ11vizdVHUhF56Mcg/flvg5Fp?=
- =?us-ascii?Q?H/6ykjSHXVqB3s2gpSqR3Bt1R4yPQm9hrLmiVqv2q4y3aHSNaNj0ryPPtQjM?=
- =?us-ascii?Q?hmcxm4JQXIvP+Lza03eTPUyBVGpg3atxUj8bP/sYwMK5GvbnZpXNdotzZEDW?=
- =?us-ascii?Q?hsXIBJS6fwYnrFTzxYBnzfaGaAjaQ3RyD6QHzvIllOCDynlr+Iu4M6StOi5J?=
- =?us-ascii?Q?q9PkDAx4ik9NCchxDaPQceD1ViFRw0smCijymrqoEZY00/ZyCoh6UDErB6kf?=
- =?us-ascii?Q?3/9oj4SuChb0vtRU5u9eSh/Ct+zIXd275yWfcQIwAv/jPCBI?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be774fc9-5f40-4315-33cc-08df521ffa3a
-X-MS-Exchange-CrossTenant-AuthSource: EAYPR12MB923140.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:02:20.6813
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IWHEWYkwq06TOGLP12nLy1WjO7ecQGZobbTHE/o6maKdO6Umg8bjItnM/ffB4pXBsul/zmzO02ZupGo85ZMdOw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999264
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 09:56:46AM -0500, Anthony Pighin wrote:
-> AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
-> "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
-> SysError register in the DPC Extended Capability has inverted enable
-> bits, so its zero reset value enables System Error reporting of RP PIO
-> errors on every root port, and the processor may mishandle such a System
-> Error. No fix is planned. The documented workaround is to program bits
-> [18:0] of the register to 0x7_0707.
-> 
-> With the register at zero, a config read to a root port whose link is
-> down (e.g. after Link Disable or during an endpoint reset) completes
-> with an RP PIO error that is escalated even when all RP PIO errors are
-> masked. When that coincides with MMIO to an endpoint behind another root
+The Teclast P85T is an 8-inch tablet that was announced in 2023
+based on the Allwinner A523 (sun55i) SoC.
 
-"...even when...masked"
+Hardware summary:
+  - Allwinner A523, 8x Cortex-A55 (2 clusters)
+  - 4 GiB LPDDR3 DRAM
+  - 64 GiB eMMC
+  - microSD card slot
+  - AXP717 main PMIC (battery/charger, USB-C power) and AXP323
+    companion PMIC
+  - USB-C port wired to the USB2 OTG controller (also used for charging)
+  - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
+  - 800x1280 MIPI-DSI panel; the tablet is known to ship with at least
+    two panels: JLT080QI26184P31_21D18 and SQ0801_Q4EI317_37A503
+  - front camera: GalaxyCore GC030A, 640x480
+  - rear camera: GalaxyCore GC02M1, 2 MP
+  - Silead GSL1680 touchscreen
+  - MiraMEMS DA280 accelerometer
+  - secure boot, but takes any key
 
-This refers to "RP PIO Mask Register", correct? Can you please share the
-value from your system?
+This initial submission enables only what mainline supports today:
+both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
+SDIO WiFi (can be used with out of tree driver), USB device (without
+otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
+accelerometer and the RTC with the external 32 kHz oscillator.
 
-I'm trying to reproduce this behavior, and so far the masking prevents
-escalation.
+Display (DE/TCON/DSI), PWM backlight, audio codec, cameras (CSI/VIN)
+and LRADC keys are deliberately left out, as those blocks don't have a
+binding yet.
 
-So I just want to make sure the commit message is accurate.
+The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
+boot, but it has no key hash burnt into the efuses, so it accepts an
+image signed with any key. U-Boot support in progress.
 
-> port of the same PCIe controller, the system takes a data fabric sync
-> flood and resets. With the workaround, the same reads return all-ones
-> and are logged by AER as Advisory Non-Fatal errors.
-> 
-> Apply the workaround to affected root ports that implement the DPC RP
-> Extensions, at enumeration and on resume, since the DPC state saved
-> across suspend does not include this register.
-> 
-> Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
-> ---
->  arch/x86/pci/fixup.c | 24 ++++++++++++++++++++++++
->  1 file changed, 24 insertions(+)
-> 
-> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-> index 795d81c7a4de..d8ea0e5292ae 100644
-> --- a/arch/x86/pci/fixup.c
-> +++ b/arch/x86/pci/fixup.c
-> @@ -1180,3 +1180,27 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
->  }
->  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
->  #endif /* CONFIG_SUSPEND */
-> +
-> +/*
-> + * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
-> + * DPC RP PIO SysError register has inverted enable bits, so its zero reset
-> + * value escalates Root Port PIO errors to a System Error that the processor
-> + * may mishandle. Write the documented value to disable the escalation.
-> + */
+Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
+released under the same name. This version is not supported by mainline.
 
-Question for the maintainers: should these details be left to the commit
-message rather than code comments?
+Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+---
+ arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+ .../allwinner/sun55i-a523-teclast-p85t.dts    | 400 ++++++++++++++++++
+ 2 files changed, 401 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
 
-> +static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
-> +{
-> +	u16 dpc, val;
-> +
-> +	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
-> +	if (!dpc)
-> +		return;
-> +
-> +	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
-> +	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
-> +		return;
-> +
-> +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
-> +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
-> +}
-> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
-> +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
-> -- 
-
-Otherwise, looks good to me.
-
-Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
-
-Thanks,
-Yazen
+diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+index d1f768dd6..f297bf77d 100644
+--- a/arch/arm64/boot/dts/allwinner/Makefile
++++ b/arch/arm64/boot/dts/allwinner/Makefile
+@@ -64,6 +64,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-2024.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-h.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-plus.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h700-anbernic-rg35xx-sp.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a523-teclast-p85t.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+new file mode 100644
+index 000000000..ff3cf7e0f
+--- /dev/null
++++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+@@ -0,0 +1,400 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++/*
++ * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
++ */
++
++/dts-v1/;
++
++#include "sun55i-a523.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
++/ {
++	model = "Teclast P85T";
++	compatible = "teclast,p85t", "allwinner,sun55i-a523";
++	chassis-type = "tablet";
++
++	aliases {
++		serial0 = &uart0;
++	};
++
++	battery: battery {
++		compatible = "simple-battery";
++		constant-charge-current-max-microamp = <800000>;
++		voltage-max-design-microvolt = <4400000>;
++		charge-full-design-microamp-hours = <5000000>;
++		energy-full-design-microwatt-hours = <19250000>;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	ext_osc32k: ext-osc32k-clk {
++		#clock-cells = <0>;
++		compatible = "fixed-clock";
++		clock-frequency = <32768>;
++		clock-output-names = "ext_osc32k";
++	};
++
++	wifi_pwrseq: pwrseq {
++		compatible = "mmc-pwrseq-simple";
++		reset-gpios = <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
++		post-power-on-delay-ms = <200>;
++	};
++
++	reg_vcc5v: vcc5v {
++		/* board wide 5V supply from the USB-C connector */
++		compatible = "regulator-fixed";
++		regulator-name = "vcc-5v";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-always-on;
++	};
++
++	reg_vmmc1: vmmc1 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc-wifi";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		vin-supply = <&reg_aldo3>;
++		gpio = <&r_pio 0 7 GPIO_ACTIVE_HIGH>;	/* PL7 */
++		enable-active-high;
++	};
++};
++
++&gpu {
++	mali-supply = <&reg_dcdc2>;
++	status = "okay";
++};
++
++&i2c0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c0_pins>;
++	clock-frequency = <400000>;
++	status = "okay";
++
++	touchscreen@40 {
++		compatible = "silead,gsl1680";
++		reg = <0x40>;
++		interrupt-parent = <&pio>;
++		interrupts = <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
++		power-gpios = <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
++		firmware-name = "gsl1680-teclast-p85t.fw";
++		touchscreen-size-x = <1792>;
++		touchscreen-size-y = <1152>;
++		touchscreen-inverted-y;
++		touchscreen-swapped-x-y;
++		silead,max-fingers = <5>;
++		avdd-supply = <&reg_cldo2>;
++	};
++};
++
++&i2c0_pins {
++	drive-strength = <10>;
++	bias-pull-up;
++};
++
++&i2c1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c1_pins>;
++	status = "okay";
++
++	accelerometer@26 {
++		compatible = "miramems,da280";
++		reg = <0x26>;
++		interrupt-parent = <&pio>;
++		interrupts = <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
++	};
++};
++
++&i2c1_pins {
++	drive-strength = <10>;
++	bias-pull-up;
++};
++
++&mmc0 {
++	vmmc-supply = <&reg_cldo3>;
++	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
++	bus-width = <4>;
++	status = "okay";
++};
++
++&mmc1 {
++	vmmc-supply = <&reg_vmmc1>;
++	vqmmc-supply = <&reg_bldo1>;
++	mmc-pwrseq = <&wifi_pwrseq>;
++	bus-width = <4>;
++	non-removable;
++	status = "okay";
++
++	wifi@1 {
++		reg = <1>;
++		interrupt-parent = <&r_pio>;
++		interrupts = <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
++		interrupt-names = "host-wake";
++	};
++};
++
++&mmc2 {
++	vmmc-supply = <&reg_cldo3>;
++	vqmmc-supply = <&reg_cldo1>;
++	bus-width = <8>;
++	non-removable;
++	cap-mmc-hw-reset;
++	mmc-ddr-1_8v;
++	mmc-hs200-1_8v;
++	status = "okay";
++};
++
++&mmc2_pins {
++	drive-strength = <40>;
++};
++
++&pio {
++	vcc-pb-supply = <&reg_cldo3>;
++	vcc-pc-supply = <&reg_cldo1>;
++	vcc-pf-supply = <&reg_cldo3>;
++	vcc-pg-supply = <&reg_bldo1>;
++	vcc-ph-supply = <&reg_cldo3>;
++};
++
++&r_i2c0 {
++	status = "okay";
++
++	axp717: pmic@34 {
++		compatible = "x-powers,axp717";
++		reg = <0x34>;
++		interrupt-controller;
++		#interrupt-cells = <1>;
++		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
++		vin1-supply = <&reg_vcc5v>;
++		vin2-supply = <&reg_vcc5v>;
++		vin3-supply = <&reg_vcc5v>;
++		vin4-supply = <&reg_vcc5v>;
++		aldoin-supply = <&reg_vcc5v>;
++		bldoin-supply = <&reg_vcc5v>;
++		cldoin-supply = <&reg_vcc5v>;
++
++		adc {
++			compatible = "x-powers,axp717-adc";
++			#io-channel-cells = <1>;
++		};
++
++		battery-power {
++			compatible = "x-powers,axp717-battery-power-supply";
++			monitored-battery = <&battery>;
++		};
++
++		regulators {
++			/* Supplies the "little" cluster (1.4 GHz cores) */
++			reg_dcdc1: dcdc1 {
++				regulator-always-on;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <1160000>;
++				regulator-name = "vdd-cpul";
++			};
++
++			reg_dcdc2: dcdc2 {
++				regulator-always-on;
++				regulator-min-microvolt = <920000>;
++				regulator-max-microvolt = <920000>;
++				regulator-name = "vdd-gpu-sys";
++			};
++
++			reg_dcdc3: dcdc3 {
++				regulator-always-on;
++				regulator-min-microvolt = <1260000>;
++				regulator-max-microvolt = <1260000>;
++				regulator-name = "vdd-dram";
++			};
++
++			reg_aldo1: aldo1 {
++				/* camera sensor AVDD */
++				regulator-min-microvolt = <2800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-name = "avdd-csi";
++			};
++
++			reg_aldo2: aldo2 {
++				/* camera sensor IOVDD */
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "iovdd-csi";
++			};
++
++			reg_aldo3: aldo3 {
++				/*
++				 * supplies the I2C pins for this PMIC
++				 * and the WiFi module
++				 */
++				regulator-always-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vcc-pl-pm";
++			};
++
++			reg_aldo4: aldo4 {
++				regulator-always-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcc-pll-dxco-avcc";
++			};
++
++			reg_bldo1: bldo1 {
++				/* WiFi module 1.8V */
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcc-wifi-1v8";
++			};
++
++			reg_bldo2: bldo2 {
++				regulator-always-on;
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcc-dram-1v8";
++			};
++
++			reg_bldo3: bldo3 {
++				/* camera sensor DVDD/cameravdd */
++				regulator-min-microvolt = <2800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-name = "vcc-csi";
++			};
++
++			reg_bldo4: bldo4 {
++				/* camera sensor DVDD */
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1200000>;
++				regulator-name = "dvdd-csi";
++			};
++
++			reg_cldo1: cldo1 {
++				/* codec CPVIN, SD/eMMC 1.8V IO */
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-name = "vcc-codec-mmc";
++			};
++
++			reg_cldo2: cldo2 {
++				/* touch panel supply */
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vcc-ctp";
++			};
++
++			reg_cldo3: cldo3 {
++				/* SD/eMMC VMMC, codec VDD, UART0, g-sensor */
++				regulator-always-on;
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vcc-io-mmc";
++			};
++
++			reg_cldo4: cldo4 {
++				/* LCD panel supply */
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-name = "vcc-lcd";
++			};
++
++			reg_cpusldo: cpusldo {
++				/* supplies the management core */
++				regulator-always-on;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <900000>;
++				regulator-name = "vdd-cpus";
++			};
++		};
++
++		usb-power {
++			compatible = "x-powers,axp717-usb-power-supply";
++			input-current-limit-microamp = <1750000>;
++		};
++	};
++
++	axp323: pmic@36 {
++		compatible = "x-powers,axp323";
++		reg = <0x36>;
++		#interrupt-cells = <1>;
++		interrupt-controller;
++		vin1-supply = <&reg_vcc5v>;
++		vin2-supply = <&reg_vcc5v>;
++		vin3-supply = <&reg_vcc5v>;
++
++		regulators {
++			aldo1 {
++				/* not connected */
++			};
++
++			dldo1 {
++				/* not connected */
++			};
++
++			/* Supplies the "big" cluster (1.8 GHz cores) */
++			reg_dcdc1_323: dcdc1 {
++				regulator-always-on;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <1160000>;
++				regulator-name = "vdd-cpub";
++			};
++
++			/* DCDC2 is polyphased with DCDC1 */
++
++			/* Some RISC-V management core related voltage */
++			reg_dcdc3_323: dcdc3 {
++				regulator-always-on;
++				regulator-min-microvolt = <900000>;
++				regulator-max-microvolt = <900000>;
++				regulator-name = "vdd-dnr";
++			};
++		};
++	};
++};
++
++&r_pio {
++/*
++ * Specifying the supply would create a circular dependency.
++ *
++ *	vcc-pl-supply = <&reg_aldo3>;
++ */
++	vcc-pm-supply = <&reg_aldo3>;
++};
++
++&rtc {
++	clocks = <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
++		 <&r_ccu CLK_R_AHB>, <&ext_osc32k>;
++	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
++	assigned-clocks = <&rtc CLK_OSC32K>;
++	assigned-clock-rates = <32768>;
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0_pb_pins>;
++	status = "okay";
++};
++
++&uart1 {
++	/* Bluetooth HCI, 4-wire with RTS/CTS */
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
++	uart-has-rtscts;
++	status = "okay";
++};
++
++&usb_otg {
++	/*
++	 * The USB-C port is the primary power supply; VBUS control is not
++	 * wired in mainline (AXP717 has no drivevbus), so the port can only
++	 * act as a USB device powered from the host side.
++	 */
++	dr_mode = "peripheral";
++	status = "okay";
++};
++
++&usbphy {
++	usb0_vbus_det-gpios = <&pio 7 13 GPIO_ACTIVE_HIGH>;	/* PH13 */
++	status = "okay";
++};
+-- 
+2.56.1
 
