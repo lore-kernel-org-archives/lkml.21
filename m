@@ -1,53 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404761;
-	b=eir6B7icJFK/CynBWIFZ0qa5TDI0Jl2hGtE0wGzR+s34amKnVSDRRsVMKbbuFNXv6pY+
-	 k5CzzcWIga5/FHnqPBxaLhXcpHJOem9MkdfJVo4UGVFlxvCeDdv/w52JBNXFaoBQmsDIk
-	 KhiEtx7rKl8oMX02XBtb2FqdJULR4UtfJZZWZq4F0LtHgOIUWl6XzlZM4a88P28ietpa4
-	 smbvREphNtMwCDDdpfuvahW3Lffyr0uFChy6HqccNm4rM0SzuI1U6seNkjWm4dqf+QdzY
-	 DVjcA7fG9zX9DNgtVspXOhIP8qOuOtDXNTqz5tmlstd9tXMp2gp6aFvWyHvA0jpCtgQ==
+	t=1796404759;
+	b=QbMzQdXcN3ouNseu4YvSLn4zwmZWAyoLmCz9PMSAfs89xRpKkcvmRxMthy2kr5+/3d3U
+	 rhIK7Id4lVe+n9542JnOIFNkumKIIu1qnYiY9J1RFtKpqsKtDl67nAs5dcqSJYe4TROXm
+	 1CnntJDhCA1rKEf364M1stAr2nr016xuj5NLouYMskLncNK9w4IBb3fdfY8BM9nz6by1w
+	 jDmPEjd/qvpxXQoo7+yBUvNOzqWy60h9KShx1+S7FFTzdR4GmoGlH3m/FsZxg5xRG/gyR
+	 WoCbUTvquwdTa3sYVgGVSJIsjCslbWR3xiiHNMj0k5OXkR6/cXakXpcoKoM/zpTD+sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404761;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CtbxyLalDyRAb/OMM5koXZssJNcBYZjjMos9q6G4pPg=;
-	b=LIFi+XjuTIahiDMgnnyl3XkSPikB8b9MHHSR076vRrvQiD9DKMwFtHwxY9VrkKMhwqrd
-	 8JcP05y4gNf8T8btiS6119OJ9hHTOWiD6N/bLU0HP5Zebak1go/gHelGzoFAP46Es/XLm
-	 HYyKkD+ILsb9R2Cst927en4z7t4kS2LWbzf99K6WpUPF7zRalFQ1rdNGFWvJNBzPAp9oA
-	 8OY1qeCGg/FEoBKNWNqgfze61sEMj1iV/YQFPtFfAOpSELrvqcVGrpALXyhf4vrP2Osgh
-	 hTAVUu+x/Bnsx0IzUS/YFxaiKo9/lwbBMdJq7QRwxHb5907g39CrJdLR4CyvlWtnKXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404759;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=JzfNV91ALuuVStAIoRd+BaBwUbslBxOJgwPIWEAtjQA=;
+	b=Yxi9aMBkULjM/rdIAR+jsXZyzj7kH7RVsNlMEZ4hJ6wNKc+prf8USRMyyo2iZboasoBO
+	 AQUDYpB7GHWQATlA6iob/YFHs+qSDdJXIysLyltwtjS8hicqQRKbz8hXr4KaJJ2G6JZum
+	 nWAQ11/bm0w+bvHPRWzI5X6zHcXEbk0ElKj4uqywkCJB91NNiUV0ebDg/REwv7y/ON+rC
+	 qWbtiUIN5mC/M+knmQlegRV32i3Q7+RZIkmu8P9S/rqS3rpZBqVr7zcjCtFd9jV7oCtB9
+	 t6aPFX1NQD9DFXL65PQpf4iCgUlj5ChbgDeqbqrALfyCDakhe1fgYsWn1xlsJqnLFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="od7kBs/Q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=JkjmGO1N;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sOTb6N+W;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58653606A683;
-	Fri,  4 Dec 2026 17:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD85606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD85606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=od7kBs/Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA3AD1F00A06;
-	Fri,  4 Dec 2026 17:19:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404760;
-	bh=CtbxyLalDyRAb/OMM5koXZssJNcBYZjjMos9q6G4pPg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=od7kBs/QsAwfYcCM7Gm1+xyAsRm90BHEN0+YJ50Es3yadiF1Sg5/a0Jj+D5pwuPzF
-	 0Tinl1vh6kftvHKRKzLB+HnJoSnjcUJwwEt/mx/5gDZA7AthMm+JYtaUfdjEBpzt0f
-	 NBuXywEYLA/Vg/fJgu5GCaPvWqX0UijblVotOb+2w7r0duXJpTeovAD94KoA6Yc4bN
-	 ySb84nf+VAeQPMWCqPPbIkCtV3wGnbhJC5RYU5OPDEi5BnK58RU4clje2PHohO/Bw9
-	 RiBzNG1NCn8fELOCXYtFd/RB/dXfHffmaDQwXyVTXdnD2RhwpLO0wnkU9fu0zTaLCV
-	 5mcim2Uq2KM5w==
-Date: Fri, 04 Dec 2026 07:19:19 -1000
-Message-ID: <fb2d2c90159dd35e8795219a60142f41@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/8] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-In-Reply-To: <20261203045618.982539-1-changwoo@igalia.com>
-References: <20261203045618.982539-1-changwoo@igalia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=JkjmGO1N;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sOTb6N+W
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailflow.phl.internal (Postfix) with ESMTP id 311B213801B3
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:19:13 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 12:19:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1796404753; x=
+	1796411953; bh=JzfNV91ALuuVStAIoRd+BaBwUbslBxOJgwPIWEAtjQA=; b=J
+	kjmGO1NkXzDs7Dajlrv3ZKSGWiWHKB0Dt9BJD8kft73POgbagW3ufuQxmg95DuqA
+	t1Wo/xhdxlke1IrYxkcdEAQWF1BQ1DhO8mVgwJQkbt5eMvCoMXRrEaxDFxQx27ge
+	uNlSMwoh2c9dIgpcJSeConTZ/RxvoRQDNeothbDbCfQLYBPcCNEM1aaDxqaMAWfl
+	zrTcKA0xo1ogWNJpjXIl/sBhDVckF487L0NE5fEa+jEiiwuMKcx3si2Ps8LXQrjs
+	lUJqCGjdl3sG9SL8hR/St4h5Oe6RnMR7g8+CvGl2P1+o3M5LFk32nZsNxFqXLIsM
+	aOgRMeVYB3GWkt/yonpWQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1796404753; x=1796411953; bh=JzfNV91ALuuVStAIoRd+BaBwUbslBxOJgwP
+	IWEAtjQA=; b=sOTb6N+WqeewS0gIfaLKa+50/LRi3cqBS7Slfp4C+pL/d1L1/V0
+	SJ1e9EYGJA17DUk7rr2dlbZ8qsjKYWjytKR/SVGi0/CqYkU2I8p7SXJz2ZOMYdGC
+	iHoIN0PS6NHVTspH0idVvxo63eK5CkNXbOSgt3EVDguLtjsl8Kjs8pUkhShh8Fir
+	oLW+ozO5kw7WHgcuz9a07oGWCBOuL1p8oL6/z7Aszx5SXFfi4udvtn9oAC0gr/dw
+	FhOR0/OdKls9ia/OV7XOhFxJK1B0diPFFIQSRPVIfmnzxFTkonth67QzUi0qAZ3J
+	/wosaFaMUBlTFYSKlmzc7dMuSHRj8uxwU9A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796404753; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:f9ppTL+NxQX159Q3KdXo0nRRixmYR+XMcwDl91JrpFhRhOI
+	dJVnyJUPCQwx02ei3ziCPR/v3k9+mDiLQwXyeoogS4/zQlpRcqheMF+I5MV5G1xv
+	fQHZkzSpEOXCcJM0AcWlcLLhW4gNC2W7w+5FznpqBBjx8sWrS12pEoUMvxh0zJNG
+	KUlcCKnXncdQB4lu+YLqKuOIihYyEZ3pWytUQz4htsj2fAPYT+YdfnEFowcScM30
+	A8wjWLuQJxhHANH0eMvV7kQNQDpX3w3/BGQvz0Vz8fV6+x8Z8p5uO0HBY8j+Qiqs
+	T/VfzV1BsyuedQP1dCS0TmfxQnL72SCh1DHLIFA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:fnwxAIGxlspIdO/jpzGC3X0DH/aL7bbLHKmeIcoiL0A=:tK7APolDXrt/Nfs0X63mhdvGO7UADvlliXyvqBLa9ZY=;
+X-ME-Sender: <xms:EPYSa1cYKhkfLF2P6HYDYRv9cUi8E3emzpQ3LllQt7Sm9Igv_DllKA>
+    <xme:EPYSa02Ox4DFxJP266PqFUXGOb1APGP5UGAV_j82TbbhMJCF7PBzcLHuWQncYd_Q2
+    0DpxZPN0uA_A8v5sSHRnjWEM08u-H6qm9Jz45j8SEFUA0d5z1edrAbB>
+X-ME-Received: <xmr:EPYSaymqjnpzT48S9abunIKMDgLKP7x7Buoc-TATBLgeT0hjliKdJ2u4HVw>
+X-ME-Proxy-Cause: dmFkZTFTVyNDa4yyRSewiFE2SdZx8ag7hF/uIVmQQ/6MgN50kpFYUPusgo9veGn2F2ECjF
+    QaGl80kV5vYY8qNLtFNcOWxIWfb56XwFbJ9zIKXwdkuWks2M5nTSUVbkNtCMXzKDs5qBWn
+    ToItBKCSVOmSOZBPp2/OLLqFydZ2OGu0F7WHwj4eQrmUNrNuhy2bjYvzr5C1XtKIVbOF2Y
+    0Xs3ixIA5RLHGWZe3UmpSV2ypitdnx3aDnClP2D6jgOvoeLKcpdXfybpnEToom229HkjDi
+    zHsno4rsQBsgzKv1BTx+3ER/mt/h7IImpMN+wUc7oH3bpb1UwqaGssEiVylVjXamGz9RMQ
+    P6D0DDg3uIgWfvcXoo1RnwGKsJClfesAT8sJ1rAE0SDnkA1S6RdtuRLUkC0iuaK2ggxhGd
+    36Cqs41iCC5g2wR6M5c3QJmen4W1G7jik7p7w8E/hUPyLmu1qwaUz1p6KffQg+0bxkBpKJ
+    pwD+J/xeSAfipKZCO34gxbAC6lMx43xE7raI51E9C1XGN7JgS7qn6RdZeKeUuErCW3gxsw
+    tXQPhXYFs2wyYeETI3eJHOix9CEAutG+X8765TSZMzghhNK52asZLXTTJHnxkw64oN9uy2
+    OwSwhhE8sbLeUHeJlX8uUhVkfkL8PoJzx33jswGqBhPUZ9+MalpYIpATHJAA
+X-ME-Proxy: <xmx:EPYSa1bwfI2wp5Ir2EdgOfFoxv5ma7J2UIGCMEiQw61SDCz5mQiaNQ>
+    <xmx:EPYSawo1Ym_2oFVDytxG6c5rdkpoP9HxCdiTCLXSkMSh4ia6d21h2g>
+    <xmx:EPYSa7iEADziemUVF5O0zhplMU6qyTpQcmaQ63b4gG0hGZ-dWCL0gw>
+    <xmx:EPYSayzjQUXZG3unSfLWToE6AngpRIkv7lYmt1thDeAvn1bB1nYhPw>
+    <xmx:EfYSa7p5YtRv92qDZa5Zvfmpf7t9QipISEuvQlV6ysxNuj4tHDN3732g>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 12:19:11 -0500 (EST)
+Date: Fri, 4 Dec 2026 18:19:09 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Martin Belanger <martin.nvme.dev@gmail.com>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
+	kernel-tls-handshake@lists.linux.dev,
+	linux-nvme@lists.infradead.org,
+	Alistair Francis <alistair.francis@wdc.com>,
+	Martin Belanger <martin.belanger@dell.com>,
+	Daniel Pereira <danielmaraboo@gmail.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+Message-ID: <axL2DV43klkpbqiY@krikkit>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit>
+ <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit>
+ <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,47 +140,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
 
-Hello, Changwoo.
+2026-12-02, 10:37:16 -0500, Martin Belanger wrote:
+[...]
+> kTLS gives three record layer services to net/handshake.
+> net/handshake registers for them on the socket when the handshake
+> completes:
+> 
+> 1. kTLS shows each received handshake record to net/handshake.
+>    net/handshake consumes a KeyUpdate. Any other handshake message
+>    goes to the consumer as today.
+> 2. Before the next data record, kTLS sends a KeyUpdate from
+>    net/handshake, with the current key. kTLS does this when a reply is
+>    pending (net/handshake set this flag when it processed the received
+>    KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
+>    Both are plain checks in kTLS: there is no call into net/handshake
+>    for each record.
+> 3. At a record boundary, kTLS installs the next key that net/handshake
+>    derives, through tls_set_sw_offload(), the same path as your
+>    rekey. The sequence number restarts at 0.
 
-The following is a Claude-generated review of the scx_qmap and selftest
-patches. It's fully AI-generated and I haven't vetted the points.
+I'm struggling to parse this and see what hooks into what.
 
-- 4/8: probe() is a syscall program which is never associated with the
-  struct_ops, so the test reaches both kfuncs only through the fallback
-  for unassociated programs. Also, every task is on the root scheduler
-  while it is loaded, so task_sched_id == sched_id holds whether or not
-  the task was switched to SCHED_EXT, and the test can't tell
-  scx_bpf_task_sched_id() from scx_bpf_sched_id(). Telling them apart
-  takes a sub-scheduler.
+> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
+> for the software path only.
+> 
+> I have a working prototype. kTLS gets about 210 lines of code, instead
+> of about 400 in v6. net/handshake gets about 230.
 
-- 6/8: The comment above task_ctx_key and the description say that the
-  tag matters e.g. in qmap_dump_task(), but qmap_dump_task() reads task
-  storage directly and never reads p->scx.bpf_priv. The lookup_task_ctx()
-  caller which can be handed another scheduler's task is
-  qmap_core_sched_before().
+I wonder how you still get 200 lines in net/tls, since socket options
+and key computation were a very large chunk of those 400 lines.
 
-- 7/8: ops.enable() counts every task, so the test fails when an unrelated
-  SCHED_EXT task is alive at attach. With one such task running:
-
-    Expected skel->bss->nr_enable == 3 (4 == 3)
-
-  sub_handoff filters on the target's pid and passes in the same setup.
-
-- 8/8: The return values of scx_bpf_task_set_priv() in ops.enable() and of
-  scx_bpf_task_set_dsq_vtime() in ops.exit_task() are dropped. If either
-  write were refused, the matching stale value check would pass without
-  testing anything.
-
-- 4/8, 7/8, 8/8: The tests compare getpid() or fork()'s return value
-  against p->pid, which doesn't hold in a non-initial pid namespace.
-
-Only the 7/8 failure has been reproduced. The rest are from reading the
-code.
-
-Thanks.
-
---
-tejun
+-- 
+Sabrina
