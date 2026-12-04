@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796366083;
-	b=Qj8dgKPAV5+G3pvxQ6PiqqTpp114aEVxs06fpDgpUd1nRcfoRAbjfIbPjcTu52SL9EYA
-	 7B+T0/XGKpmIezVsX9J54BiIWbuZ48Il2wNS/LJ3ofKAaJnVTp2fK27sayPboE0UfpsBp
-	 MlAy8Qbx8UsyyWF3fmhrtba5yL3Q6BmuB9ByCu2EEu1Qbqy2CDi6YROw/KVvt0Tmxm+3M
-	 63sTJ3FsZ68SQ4CIUGYE7A3htC7nlkzlsF0k75Fz8265u5z6DD6Q/VL8l+uJjsNpUe4iM
-	 lA88xHIi0vuhyFvaeeg0Mw2rdkyvnxPP0enb7TjJDox1b6aSiaj+5uBz2EnMpC6quTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366083;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OgQgl31uc+9VtQ4BuA6wneNh38VknTBTjbMXCYaHDzs=;
-	b=L9K65PW7RuIwGKbrxhOMyrcnp+4qa0S4p13q5OAFpXsLjEYakHtsVPo3DbBlfH9NsviL
-	 7GUUd2yP28DnaSNxK0Htv7K4xP16MQPFSPtVjCfjzcJqxbvh4D10m8KOrvD5GjNr7eGOu
-	 cm/S5g006X8OfC+zUSEVFYskOcmBjG4L0XbQ4QBfPC6jeWHfpm8KQV/9HtWE86pd9C7zn
-	 02J3LKspT64mXIAIIkI7uxZMaSaACgYLQ1Wgf9xDltJ3Xb7VnZ9XtPjB2JAOtlxLcNyIt
-	 UVjtl+gCP6BqqG7JbtSYeRclNf41VWtOVxOTu+094A/vnqlt6EkQ463aYK2Pl3UmuLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek8rLj6G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FA9606A33A;
-	Fri,  4 Dec 2026 06:34:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek8rLj6G
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796366083;
-	b=TGfTJVLi1d71iqJRQKiLCB32s1zZSy6UYWWgVBnbO/M8q/VyDmEa/dzDlMnTw8uzd1zf
-	 hm3AZLHRb1O98+xe7v4xvxLXk/vxfBIWIA3y8h3I5d9EyjG5FuhhoLcpAUa/BKAaWW/eX
-	 0cFBgFe9kj89ZUiY9HKY72e6ojbbkMrdYGPb1S5ZbFCJemza/haLDfUC31E6EiSb5mKui
-	 mH3FAGkgmyFcXfhj0FYVAY7YOYqkq8fvqJ0XD1jBQkHT+4NbTwZ1EQVcL1qkg57+ZpWdN
-	 PFrdJRmGWygDsDqSEtHnBPwZKEq4gYBxi0oqIJE2s0lgbF43NTwlirZLo7KHpRGKxKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796366083;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OgQgl31uc+9VtQ4BuA6wneNh38VknTBTjbMXCYaHDzs=;
-	b=gM7ETrZmN0OPBlyzOJXGrkH1XQclsS/48XJIKySPRuVl1PwJFY03CM4u/bRi6mEXs5pc
-	 ny3BSS3yj16FiGnk6b/EBFeRvwp4c+HgXvF6Ptt82Z5QEycx2IIQwTe9+/mGh3np/UvRo
-	 Z4zPo7enSnI9kIIyV4YD4Om0WBtrO5/OnQ0WROnxVzjB91Q+PjZuUCeMdHFZrpgkiRq/I
-	 nQZ2PtcXBc9DG9IM5xFzbDovnlRrPQuSB5rCZdSXnHlWyPW3FTGGR1kUNH+lMFJGQcNmH
-	 2LIAbuGUXjomPeL+vgpmuNsX3/23Ru8XxGKf8xGo4pP15aS9z7BBDId3wmuzMIkzA7g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796366084;
+	b=G/M7La7rf3HQ74Arq+2Kvdj5dMZzr3Bv1tJlT+HVbUPrJxfkXXdN+lQYLyUUpBdI73pF
+	 oUo+2ITjdlijHkmzxDbvrEJaMHTB+z6/LXEuQNt5YjZuz7BRE/C/Nf4UXJ0HYFeA94FzZ
+	 rROZPVDa7gX7tvUzb/PgGXgWaeJmS/p6kUN4GcHdlBqkGIviNDiiJefrTQZYGrJEfVl2w
+	 dsuk766y4DwxiXqn8/hO5QRtAgAZ7xX7/L2o1YzuRn2AiiX+ZlZA6BwhOaCZU1Qf3WC/d
+	 sMT0WqNafx06X8A5Uu38qnbTmzl1auar1WNdBahC0+gHVbYaczMpNzVvecfSWf1tWqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366084;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Uke8ner4m0AaAx7flJUN1ggkggwDNLAIn5qeF24hTks=;
+	b=ykDHa3o9uDaJfzpTEHwyRHDO1XEPDqQ74G37llxnXRS0CNVuHgBKLIxyrkrdoC2qs8M9
+	 PkjUaviMzIIgfcgSYNt1xlhDjFuO5BCrts/fZUo9LTzm1+Ev/vJ6LYtgPod6TQ8kYIphQ
+	 bRXnBpsLL54o/D7PM7WxG4KgKThtVTTvMPrvG5kaS9+pBG7oVPE2k1YBSmIZ0TjcKGkNQ
+	 70cG0vFuNVMg/8tys8jl7zpTiBQbdYA2GSCktSMy5dSWR5JHWojbLqG8f7QYeENAzobQv
+	 ytuNmz1PYhLiD3FPGVhWqJwob6my5SuSrZq2qQU8tCpr6ghmO9mgVu59+kZ35wLwlOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="YYvZP/ZD";
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mGpdsEdl;
+	arc=none smtp.remote-ip=125.209.209.51
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BCB651F00933;
-	Fri,  4 Dec 2026 06:34:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366083;
-	bh=OgQgl31uc+9VtQ4BuA6wneNh38VknTBTjbMXCYaHDzs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ek8rLj6GfflqSGDs73ZHkYP3Fgoeauq9k6cyMzi/ODyV3N+yv5Lga+nNg+KDKQNyy
-	 d0KafVH2vvRery5mlT877WEoHTYVj/PvEMyre5WFemhLfAugkkjFKXmc6Tl9wPbx5d
-	 nNbHF2NEEzMqKxcxGaxPuUp3/DUDj52SLDfiKdTw9cDzeetnRAd/UeM1cWToUerVkR
-	 IjcJ1+rJ0UXSWkhm5SoKJnoSJl21KpMjFHeaTlS7ZMGH8ynNKiGlbl7lwzH5e2+H3t
-	 mQHuT0M1WX+UDFKFb1e2kZ00Jj2kO66c5Sq7x8qcYZP/b+MiHKCvHedVeD/jIY4+D5
-	 k21a1ReCWzhzg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A5934D961;
-	Fri,  4 Dec 2026 06:34:42 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:34:42 +0000
-Subject: [PATCH v5 2/2] media: verisilicon: Reset the VDPU2 decoder after
- an error
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAFEF606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAFEF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=YYvZP/ZD;
+	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mGpdsEdl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796366081;
+	bh=mG6WqFcGQSK/tuzfOOgy9v7qfRUU+7MZTGqSbBpE+n0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=YYvZP/ZDzYCF3Z1XEMeA/kRJbq/VU4oK9PJ+OKL4GyBlP1DgfkrQMr77ahmjlGei5
+	 lYaIeV/DcmDJOIit2YkM0bYVfL9vF1bd3RPVuUSMYUCLwqQcJUOdRnl091XkyW0jO1
+	 G98wjfh1eU1Lf8zfK9rQA+1Ci6TCoaEQnlOPPmnJJ92JKp3eLGrjZ8q3zfYmPCttk7
+	 8Q580GCdW0oolX/3j2ZIC8GpzzAtmW/pmonT0RaEcLMPa8HJYkEhzPwunwKhpdKuVb
+	 EwPiDjx6/YUmviwUO61Am1VQHy2D4D5Cqs8pBFNW2shaqGMwkJWC3QqTgtnaI2fGzu
+	 LIp2KZzYkFaQg==
+Received: from kr1-hmac-real-7 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id bor8HOgrSwSCrTLA1oqcIQ
+  for <linux-kernel@vger.kernel.org>;
+  Fri, 04 Dec 2026 06:34:41 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796366080; bh=mG6WqFcGQSK/tuzfOOgy9v7qfRUU+7MZTGqSbBpE+n0=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=mGpdsEdluQYRUq+V+xkNNxhqy3XbVdTw+0QyUhSf7JssHrsbDkdGEWAouGq7tFfdB
+	 CZnsxTEeHEpPyXZviU1BSnqVmwwidCEFGn5AKDnkIHg90GsmA/RWFBOrmuU3rEvMuU
+	 Huemp4GIABpIE1FrpTnl/uuRhKUbVzUmb3UcsN9LGQl5WsODGPQLJxLoCfEseKkI4N
+	 wUT99BP2y63OfRC1t/aq6H7nHeZxAg/tDc2hWxBo4B7WzJsb7+ZwPTcW6BZGXdHagx
+	 TQ3DRrZ4qeefWVASQVA8BnZE31uG+Nvuh1qK+S1fPT/RyTabg58HFzAeIelIyf/KRI
+	 F0AwV9i3Sd2wQ==
+X-Session-ID: FmQ3pg10SlqeeQJFbakdsg
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqbqKqMlFqJZ+HmmaAMq+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id FmQ3pg10SlqeeQJFbakdsg
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 06:34:40 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] hfsplus: validate attribute key name length on every read path
+Date: Fri,  4 Dec 2026 15:34:39 +0900
+Message-ID: <179636379461.1106205.12507366887678809732@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,120 +88,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-vdpu2-errreset-v5-2-ec5b097a5b0b@gmail.com>
-References: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
-In-Reply-To: <20261204-vdpu2-errreset-v5-0-ec5b097a5b0b@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Jonas Karlman <jonas@kwiboo.se>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796366081; l=3151;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=RU07yrwLrSPN5F49i+86zfJFZ9e6/pwhI9D8a8l5aLY=;
- b=Rgp2X6VCEDU/xuhUykmLT5h5Xq7nNJcJM5fhTqD/R9gGhM6hZe1jhU+2MwyQW071g6tPoPvyA
- tia7M148EFqDO6bHGWz1sJEcX3CZPwlxioHtbiDXNC1tINfkd0SeHjw
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Attribute keys carry an outer key length and an embedded Unicode name
+length. hfsplus_attr_bin_cmp_key() trusts the embedded length, so an
+inconsistent key can make it read beyond the key buffer.
 
-Ignore interrupts the decoder did not raise and report the error type.
+Validate the lengths in a common helper used by hfs_brec_keylen() and
+hfs_bnode_read_key(). The latter covers keys copied while inserting a
+record, updating a parent, or splitting a node. Check that the record is
+large enough before reading the embedded length, and include the node and
+record numbers in corruption messages.
 
-After a bus, stream or ASO error, a buffer empty interrupt or a timeout,
-soft-reset the decoder and fail the job before its buffers go back to
-userspace. On buffer empty the core does not reset itself and stays
-enabled waiting for more stream: on the RK3588 VPU121 it then read IOVA 0
-until the hardware timeout and left the IOMMU in page fault.
-
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Fixes: 3e05ca20fb57 ("hfsplus: add functionality of manipulating by records in attributes tree")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
- .../media/platform/verisilicon/rockchip_vpu_hw.c   | 35 ++++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+Changes in v2:
+- Move attribute-key validation into a helper used by both
+  hfs_brec_keylen() and hfs_bnode_read_key(), covering insert, parent
+  update, and node-split key copies, as requested by Viacheslav Dubeyko.
+- Reject short records before reading the embedded name length, return
+  immediately after an oversized outer key, and report the name length,
+  key length, node ID, and record index.
+- Rebase on Ozgun Kultekin's v5 key-buffer-size series.
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 5784140f729f..89d1764cd8a2 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/iopoll.h>
- 
- #include "hantro.h"
- #include "hantro_av1.h"
-@@ -385,6 +386,17 @@ static irqreturn_t rockchip_vpu1_vepu_irq(int irq, void *dev_id)
- 	return IRQ_HANDLED;
+v1: https://lore.kernel.org/all/179619831256.1663618.16544869010167759924@skku.edu/
+Base series: https://lore.kernel.org/all/20261201094246.80197-1-ozgunkultekin@gmail.com/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+Tested with setxattr-driven attribute-tree node splits on a valid HFS+
+volume; the attributes remain readable after remount.
+
+The reproducer is attached to my reply in the v1 thread.
+
+ fs/hfsplus/bnode.c      | 12 +++++++++++-
+ fs/hfsplus/brec.c       | 43 ++++++++++++++++++++++++++++++++++-------
+ fs/hfsplus/hfsplus_fs.h |  4 +++-
+ 3 files changed, 50 insertions(+), 9 deletions(-)
+
+diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
+index d91714e97b9b..97e570b10853 100644
+--- a/fs/hfsplus/bnode.c
++++ b/fs/hfsplus/bnode.c
+@@ -71,7 +71,7 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off)
+ 	return data;
  }
  
-+static void rockchip_vpu2_dec_soft_reset(struct hantro_dev *vpu)
-+{
-+	u32 val;
-+
-+	vdpu_write(vpu, 0, VDPU_REG_EN_FLAGS);
-+	vdpu_write(vpu, 1, VDPU_REG_SOFT_RESET);
-+	if (read_poll_timeout_atomic(vdpu_read, val, !val, 0, 5, false, vpu,
-+				     VDPU_REG_SOFT_RESET))
-+		dev_warn_ratelimited(vpu->dev, "decoder soft reset timed out\n");
-+}
-+
- static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
+-void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
++void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off, u16 rec,
+ 			u32 key_capacity)
  {
- 	struct hantro_dev *vpu = dev_id;
-@@ -392,8 +404,28 @@ static irqreturn_t rockchip_vpu2_vdpu_irq(int irq, void *dev_id)
- 	u32 status;
- 
- 	status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
-+	if (!(status & VDPU_REG_INTERRUPT_DEC_IRQ))
-+		return IRQ_NONE;
+ 	struct hfs_btree *tree;
+@@ -90,6 +90,16 @@ void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
+ 		pr_err("hfsplus: Invalid key length: %u\n", key_len);
+ 		return;
+ 	}
++	if (tree->cnid == HFSPLUS_ATTR_CNID) {
++		u16 rec_off;
++		u16 rec_len = hfs_brec_lenoff(node, rec, &rec_off);
 +
- 	state = (status & VDPU_REG_INTERRUPT_DEC_RDY_INT) ?
- 		VB2_BUF_STATE_DONE : VB2_BUF_STATE_ERROR;
-+	if (state == VB2_BUF_STATE_ERROR) {
-+		if (status & VDPU_REG_INTERRUPT_DEC_BUS_INT)
-+			dev_warn_ratelimited(vpu->dev, "bus error detected.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_ERROR_INT)
-+			dev_warn_ratelimited(vpu->dev, "decode error detected.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_TIMEOUT)
-+			dev_warn_ratelimited(vpu->dev, "frame decode timed out.\n");
-+		if (status & VDPU_REG_INTERRUPT_DEC_BUFFER_INT)
-+			dev_warn_ratelimited(vpu->dev, "stream buffer empty.\n");
-+
-+		/*
-+		 * The decoder may still be active; after a buffer empty it stays
-+		 * enabled, waiting for stream the job doesn't have. Stop it
-+		 * before the status clear.
-+		 */
-+		rockchip_vpu2_dec_soft_reset(vpu);
++		if (hfs_brec_len_invalid(node, rec_len) || rec_off != off ||
++		    !hfsplus_attr_key_valid(node, rec, off, key_len, rec_len)) {
++			memset(key, 0, key_capacity);
++			return;
++		}
 +	}
  
- 	vdpu_write(vpu, 0, VDPU_REG_INTERRUPT);
- 	vdpu_write(vpu, 0, VDPU_REG_AXI_CTRL);
-@@ -483,8 +515,7 @@ static void rockchip_vpu2_dec_reset(struct hantro_ctx *ctx)
- 	struct hantro_dev *vpu = ctx->dev;
- 
- 	vdpu_write(vpu, VDPU_REG_INTERRUPT_DEC_IRQ_DIS, VDPU_REG_INTERRUPT);
--	vdpu_write(vpu, 0, VDPU_REG_EN_FLAGS);
--	vdpu_write(vpu, 1, VDPU_REG_SOFT_RESET);
-+	rockchip_vpu2_dec_soft_reset(vpu);
+ 	hfs_bnode_read(node, key, off, key_len);
  }
+diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+index c56ca7a852b1..babbd51a9db6 100644
+--- a/fs/hfsplus/brec.c
++++ b/fs/hfsplus/brec.c
+@@ -18,6 +18,34 @@ static struct hfs_bnode *hfs_bnode_split(struct hfs_find_data *fd);
+ static int hfs_brec_update_parent(struct hfs_find_data *fd);
+ static int hfs_btree_inc_height(struct hfs_btree *);
  
- static void rockchip_vpu2_enc_reset(struct hantro_ctx *ctx)
-
++bool hfsplus_attr_key_valid(struct hfs_bnode *node, u16 rec, u32 key_off,
++			    u16 key_len, u16 rec_len)
++{
++	const u16 min_key_len =
++		offsetof(struct hfsplus_attr_key, key_name.unicode);
++	u16 name_len;
++
++	if (node->tree->cnid != HFSPLUS_ATTR_CNID)
++		return true;
++
++	if (rec_len < min_key_len) {
++		pr_err("hfsplus: attribute record length %u is too short for key length %u in node %u record %u\n",
++		       rec_len, key_len, node->this, rec);
++		return false;
++	}
++
++	name_len = hfs_bnode_read_u16(node, key_off +
++			offsetof(struct hfsplus_attr_key, key_name.length));
++	if (name_len > HFSPLUS_ATTR_MAX_STRLEN || key_len > rec_len ||
++	    key_len != min_key_len + 2 * name_len) {
++		pr_err("hfsplus: invalid attribute name length %u for key length %u in node %u record %u\n",
++		       name_len, key_len, node->this, rec);
++		return false;
++	}
++
++	return true;
++}
++
+ /* Get the length and offset of the given record in the given node */
+ u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off)
+ {
+@@ -62,10 +90,11 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec)
+ 
+ 		retval = hfs_bnode_read_u16(node, recoff) + 2;
+ 		if (retval > node->tree->max_key_len + 2) {
+-			pr_err("keylen %d too large\n",
+-				retval);
+-			retval = U16_MAX;
++			pr_err("keylen %d too large\n", retval);
++			return U16_MAX;
+ 		}
++		if (!hfsplus_attr_key_valid(node, rec, recoff, retval, len))
++			return U16_MAX;
+ 	}
+ 	return retval;
+ }
+@@ -148,7 +177,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 	 * at the start of the node and it is not the new node
+ 	 */
+ 	if (!rec && new_node != node) {
+-		hfs_bnode_read_key(node, fd->search_key, data_off + size,
++		hfs_bnode_read_key(node, fd->search_key, data_off + size, 1,
+ 				   fd->key_capacity);
+ 		hfs_brec_update_parent(fd);
+ 	}
+@@ -168,7 +197,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 
+ 		/* get index key */
+ 		hfs_bnode_read_key(new_node, fd->search_key,
+-				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
++				   HFS_BNODE_FIRST_REC_OFF, 0, fd->key_capacity);
+ 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+ 
+ 		hfs_bnode_put(new_node);
+@@ -468,7 +497,7 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
+ 		/* create index key and entry */
+ 		hfs_bnode_read_key(new_node, fd->search_key,
+-				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
++				   HFS_BNODE_FIRST_REC_OFF, 0, fd->key_capacity);
+ 		cnid = cpu_to_be32(new_node->this);
+ 
+ 		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+@@ -481,7 +510,7 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 				goto out;
+ 			/* restore search_key */
+ 			hfs_bnode_read_key(node, fd->search_key,
+-					   HFS_BNODE_FIRST_REC_OFF,
++					   HFS_BNODE_FIRST_REC_OFF, 0,
+ 					   fd->key_capacity);
+ 		}
+ 		new_node = NULL;
+diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
+index 43062f056f8c..963c664172ca 100644
+--- a/fs/hfsplus/hfsplus_fs.h
++++ b/fs/hfsplus/hfsplus_fs.h
+@@ -405,7 +405,7 @@ void hfs_bmap_free(struct hfs_bnode *node);
+ void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32 off, u32 len);
+ u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
+ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
+-void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
++void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off, u16 rec,
+ 			u32 key_capacity);
+ void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32 off, u32 len);
+ void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u16 data);
+@@ -427,6 +427,8 @@ bool hfs_bnode_need_zeroout(struct hfs_btree *tree);
+ /* brec.c */
+ u16 hfs_brec_lenoff(struct hfs_bnode *node, u16 rec, u16 *off);
+ u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec);
++bool hfsplus_attr_key_valid(struct hfs_bnode *node, u16 rec, u32 key_off,
++			    u16 key_len, u16 rec_len);
+ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len);
+ int hfs_brec_remove(struct hfs_find_data *fd);
+ 
 -- 
-2.55.0
-
+2.43.0
 
