@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358967;
-	b=rp6Y+oBu7iYMCbOase26DZPYelv5ty5p0JCdpLf07iKmlX96HkkmqqSKyp0Jr8lsuFhq
-	 X7lZgmVucGxuzGFUVFFYqo6RmXijVzUojUssAwBYpq6PwcpivHNT2oaGMbNBdpz6PiGPS
-	 aDZKb0osYMHVZ0DB/msQVTuXvvtoMgCP3bTkwyDJjrBrR6maJTXe2PosCgh3WyFGmnuCx
-	 Rt6ma2PJ+38OU2BTVbFDDGDR5B3MfyFihUJBRWwr/O6+jzboQ5Ehkqjjw18IFpqbnxC4V
-	 UQZxOA0VpsUj0JGVNr7bk8yrlkvfV+wP1VHkMPk5oVO3EcOEYucNvvVoM5tcS0nsZLQ==
+	t=1796359036;
+	b=btr96YR4IyNJ86y7oFQuR8vzMtvEagV3Z03ZMGkMjj7L4nc4j1IvPtVUJIZvDcQvELAk
+	 B+xPSfgcGId3Ke5tV+2WEiI+bLnq+Yabv8sQ5lMWBspJArkAyeD5pg4drAO/Gvo489L6w
+	 c7n7S407pQLrOrnclb1trnt+AZu4DQwBxhy0LX8l40Z0WTH/hYuU22nYtNI+f4ySusaoE
+	 xlkG3jfPMuXaUKfY1lHKGZNdh60Be7GeDI9YXTUixs4dg+4aoFG/sQjY3+lxx/a7XP7bg
+	 ywtU3mjmKA0/y/royw2+IYXwJXkwfSU4A4Cub27Q5ws/zayQqyFq7CjT6GafqBwfjsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359036;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=KGhwR82jliLa+QJ6pqvN85tFd0PR/JkqUzma+krfFt0=;
-	b=xISG0q7hGUJhb5RSz5SMK9Cs9XYNBF2H074PN1IgPFx35pktkmgW9K+RzPbD5HxHIGiJ
-	 rs4gImeVOWKgop732Nq12SQdnWC+d/96kvK0xhTMzTmQKWhz1/oOVz+5urd0SBql3e7mi
-	 xkLUh3YqxuMq4PvXNHt29Zke2ahbTXYIdd5O3mH+gvtSoF3jPjkUiCMIzhQSO1Xvrmovw
-	 ifU3tScs5Uz9dF/iBfYZ85euKNaisvRovCtSkim9P0CMGSrhsTBSX7eaqMJYnlRnY9FnF
-	 4FgVXZ2jc+cFnfvF3hMjF33E2KbQ08623/hZ6Zm6UJplMVbskACqCNqObBlmd2PiShQ==
+	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=;
+	b=3gyjkpVM0XS1mSQq6xXyk4lptXMWyoc4ugzPzsWRLHxErq8IXdcKcd/D5aWn+HvGcWUF
+	 TnVKLqpoPSh6l322+qbtB5HJDJAV79d0dfwQ9ZIKnM/VNv2rFE9FjUclQaMLsiaPOEnul
+	 aaMk4p4ZQs/4MULRR2cX0/kzbeKE2imkhK2xjkg+6vktnpjpF+UPpHQ9S1sB7oBymssFt
+	 DMQXh9GqKD3jKZ3eUdhxcXbhMNo6rYStNxpHHUK4RjD0487wkfeXeu4dussVUVCUWzYsw
+	 zDRKug3Md9ktR5EZRm5m3RuBJ9vsYH2esJBwfSCcrWBnjTVD8807cTZ3HfC83Ja7GqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NCMc+Nwu;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6bWYGK3;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4391606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4391606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ACD606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18ACD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NCMc+Nwu
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A6bWYGK3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=KGhwR82jliLa+QJ6pqvN85tFd0PR/JkqUzma+krfFt0=; b=NCMc+NwuQrq+jk1ZTJt1JWbRgM
-	JarP3EZ+mAYScX7KDFxO3GKn7l42FSymrQ6Ls+IW0eRv5WnMIwg2GcgZc1TOZwo/H94CoIlyb6yQc
-	6jkwNOYkLDmByQjeRYGJpMDOu3oXZne/sOYaMzOqfFz93hAZ2AA0o8OvQaCFePoYJisU1PYci9BF4
-	ijf8Vo6xScnZ1jfUqBB0X/mEf7fqWZaiXmjKxV3vyn/DtiN/M4WquB6iqnOBc8g5oMeeI5q2nOqW4
-	ZzOEtTSQBMr3b+YdRlBPKPRqeOJuaOwUSymEwH7WXlsGBZ9KjmzTGIgFp+gKlfvsnQNDzhy1Cm877
-	NuWDc0LQ==;
+	bh=lpnAtjRCOT+24LqGS4MQJ92GzvZijkqrjNG6Oc4BLTU=; b=A6bWYGK3QTu7HdecEB4a3IYWTZ
+	fLljvly8529NOKLXmF53XhUL84C7dYFxjxMFDF+a9liIOPRlARYLWUenlwqAR5P+M/TvMb7JIjVqE
+	i/86OTUF3Rvvss2QnWCDT3+gl+r2+pZfQyutUQFTcXktvlK60vpFTjMqE5Tyape2lYfSjtfduShbQ
+	jXWr71Ag6mBuSo0fGCtFqGrSTcJn/+iXESIrneL0RjHNedxx24rKrsejacg03ma8ik4YXaCtYEEnm
+	mu41yiexYyRUuHWOqc6PL91mGfLHV5/4GR6tkkfTZJSPO6/BK5/95djYbb0WR/Hj+Djd+fdQehlFe
+	6H4d0sKQ==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZL1c-0000000Gdp8-42Ao;
-	Fri, 04 Dec 2026 04:36:01 +0000
-Date: Thu, 3 Dec 2026 23:35:58 -0500
+	id 1xZL2i-0000000Ge7o-1TcT;
+	Fri, 04 Dec 2026 04:37:12 +0000
+Date: Thu, 3 Dec 2026 23:37:05 -0500
 From: "Liam R. Howlett" <liam@infradead.org>
 To: Zi Yan <ziy@nvidia.com>
 Cc: David Hildenbrand <david@kernel.org>, 
@@ -58,12 +58,12 @@ Cc: David Hildenbrand <david@kernel.org>,
 	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
 	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>, 
 	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
- lazyfree reclaim
-Message-ID: <f6ex5zutxge47gzyw5jqmebthsjcaovcxkm46zleniaccwnagc@ilksysfbgnh7>
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 8/9] mm/rmap: re-enable discarding lazyfree THPs at
+ PMD level
+Message-ID: <6wujuk2xzxfjguvf2bzgro5ueq5an2ygxnzptymwwb5mdnjt54@xq5xdocvqmqd>
 References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
- <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,87 +75,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+In-Reply-To: <20261203-anon_vma_uaf_fix-v2-8-3d4c746e8839@nvidia.com>
 
 On 26/12/03 11:17PM, Zi Yan wrote:
-> From: Kyle Zeng <kylebot@openai.com>
+> The patch "mm/rmap: don't discard lazyfree THPs at PMD level" disabled
+
+Nit, the hash for the disabling patch would be useful here.
+
+> the PMD-level discard, because it cleared the PMD before checking whether
+> the folio could be discarded, and munmap() or mremap() could skip that
+> transiently none PMD.
 > 
-> __discard_anon_folio_pmd_locked() clears and flushes a huge PMD before
-> checking whether the folio can be discarded. If the folio was redirtied
-> or has unexpected references, it restores the original PMD. Reclaim holds
-> the PMD lock and the anon_vma read lock, but not the owning mmap_lock.
+> __discard_anon_folio_pmd_locked() now keeps the PMD invalidated, not
+> cleared, until the discard is committed, GUP-fast no longer follows an
+> invalidated PMD on any architecture, powerpc page table check no longer
+> counts an invalidated PMD as mapped, and sparc64 keeps thp_pte_count
+> balanced when an invalidated PMD is set again or cleared. Discard lazyfree
+> THPs at PMD level again.
 > 
-> Both zap_pmd_range() and mremap's get_old_pmd() can skip a none PMD
-> without taking its lock. A concurrent munmap() or whole-VMA
-> MREMAP_DONTUNMAP can therefore miss the PMD and later unlink the source
-> VMA from its anon_vma, leaving a restored mapping behind. The anon_vma
-> write lock taken by unlink_anon_vmas() waits for reclaim to finish, but
-> does not repeat the skipped page-table walk. Once the remaining VMA
-> links are removed, the folio's positive mapcount no longer guarantees a
-> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
-> unprivileged user reproduces a KASAN use-after-free in
-> folio_lock_anon_vma_read().
+> Also call update_hiwater_rss() before unmap_huge_pmd_locked(), as the
+> PTE path does before lowering RSS. The PMD path has skipped it since the
+> PMD-level discard was added in commit 735ecdfaf4e8 ("mm/vmscan: avoid
+> split lazyfree THP during shrink_folio_list()"), so a discard could lower
+> RSS without recording the high watermark first, and VmHWM could be
+> under-reported.
 > 
-> Use pmdp_invalidate() to keep a recognizable, non-none huge PMD while
-> the discard can still fail. Concurrent unmap and move operations then
-> have to synchronize on the PMD lock instead of skipping the mapping.
-> Clear the invalidated PMD only after the dirty and reference checks have
-> succeeded, before removing the rmap and withdrawing the deposited page
-> table. The full invalidation retains the TLB flush required for the
-> dirty and GUP-fast checks.
-> 
-> Signed-off-by: Kyle Zeng <kylebot@openai.com>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20261015-anon_vma_uaf_fix-v1-0-7b977303b42b%40nvidia.com?part=7
 > Signed-off-by: Zi Yan <ziy@nvidia.com>
 > To: Andrew Morton <akpm@linux-foundation.org>
 > To: David Hildenbrand <david@kernel.org>
-> To: Lance Yang <lance.yang@linux.dev>
-> Cc: Zi Yan <ziy@nvidia.com>
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> To: Lorenzo Stoakes <ljs@kernel.org>
+> Cc: Rik van Riel <riel@surriel.com>
 > Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Nico Pache <nico.pache@linux.dev>
-> Cc: Ryan Roberts <ryan.roberts@arm.com>
-> Cc: Dev Jain <dev.jain@arm.com>
-> Cc: Barry Song <baohua@kernel.org>
-> Cc: Usama Arif <usama.arif@linux.dev>
-> Cc: Kiryl Shutsemau <kas@kernel.org>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Harry Yoo <harry@kernel.org>
+> Cc: Jann Horn <jannh@google.com>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Kyle Zeng <kylebot@openai.com>
 > Cc: linux-mm@kvack.org
 > Cc: linux-kernel@vger.kernel.org
+
 
 Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
 
 > ---
->  mm/huge_memory.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+>  mm/rmap.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
 > 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 716bcf6873656..72322bb86ff4f 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index f0c17d2e04847..32acae9efc313 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -2285,6 +2285,19 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+>  		}
 >  
-> -	orig_pmd = pmdp_huge_clear_flush(vma, addr, pmdp);
-> +	orig_pmd = pmdp_invalidate(vma, addr, pmdp);
->  
->  	/*
->  	 * Syncing against concurrent GUP-fast:
-> -	 * - clear PMD; barrier; read refcount
-> +	 * - invalidate PMD; barrier; read refcount
->  	 * - inc refcount; barrier; read PMD
->  	 */
->  	smp_mb();
-> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct vm_area_struct *vma,
->  		return false;
->  	}
->  
-> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
->  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
->  	zap_deposited_table(mm, pmdp);
->  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+>  		if (!pvmw.pte) {
+> +			if (folio_test_lazyfree(folio)) {
+> +				/* Update high watermark before we lower rss */
+> +				update_hiwater_rss(mm);
+> +				if (unmap_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, folio))
+> +					goto walk_done;
+> +				/*
+> +				 * unmap_huge_pmd_locked has either already marked
+> +				 * the folio as swap-backed or decided to retain it
+> +				 * due to GUP or speculative references.
+> +				 */
+> +				goto walk_abort;
+> +			}
+> +
+>  			if (flags & TTU_SPLIT_HUGE_PMD) {
+>  				/*
+>  				 * We temporarily have to drop the PTL and
 > 
 > -- 
 > 2.53.0
