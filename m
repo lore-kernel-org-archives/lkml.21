@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408482;
-	b=z09LKfwOdjTylI4fjYsjoqoedbAEQxyFKOEKND4WyKNbcrvA+0dHBxeqP5rQKYfm6+eb
-	 ynqVpinLKDNPmWK3ml98zGMP4RXU9v8K7zRSmWZ71rcMFcBEbJcna2HRnOHuKR0bgW96d
-	 PHPXELF1oxsR8IC2PvIyYhkj9E2dG3wKLnD6Z3iYUfN8sptxm94XuiLGQqQBj/MtitMNk
-	 Fjmw5GweYUfLqrJb8gepMWN/t9vzAO8DOL/cKEAYwRg8AcKkH4zYNX4RLF/dYmWa41LJb
-	 O7F3Bo09t11P8Iu6V7oIUe0UenPIQ2UrW6eAOKnY+UchUHAjnE11mDD4WVcYJ3kZMiQ==
+	t=1796408487;
+	b=xhQuktCTqC6pzvBUpiTlOBwPiOR6f36oWfQm2i0homHQDuEuYKgCx7ZiE2Y8A7KZs4aS
+	 2FEZEJ4aDdep3kox/9/zJVB9rWysLOBu9P+iLLh22xlttckD5vgM4pO5f85UKOtZZBKmP
+	 qJmWeWNvs1h0uchvMNWu5+PGKcSHz6oR+TIsOYsd4fy0XTJyxBKhqdvj8nltHPY3MrzXr
+	 00Yg4cxi2AxvLfXyuQg0iDWXGH5jLRNPsZm6eZ4g9p9/FuzKEQ6p5/rQWHbBj8npj9Lip
+	 g354xny9J4hpSk3UijPlrQsFsjlgWZzUDmf4OUqpI4WefVJGMcMVxZHeJUL0HnETppw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408482;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GGUuAtCj63fkQKT3eSdH8qEmwNRy8o9aMzG+3sFJhCA=;
-	b=Zi6cbAtc5RljcEd6/v3kWMzv208Fmv/SUz5FKGUnUlrysI7eGK8TYpJXAYK/P6qv/Quf
-	 FrvcMLMncbgH0kgUMQThcLAIitczlsjuCWb86QXRJTdgmo6QgjPzt60zxyaE7/o6yLnRf
-	 umCbjlGnWnF7Re0uULG6V+M6CvzXjkbpkcYrpYASWk1cCEFudsW9941N/rfZaYPtgBIZi
-	 4vy0+Aa+UN7zrFBQ60J4TzyEvQRkVUfIzGzEPBvyEugUVuWeOO7hiRFPOBioOYF3VGgR9
-	 AwRW2m2zt/dIplWc6QGYbqNR0LBhvlMeke7FplKmNLidn3oA0a5wx7YEbq3T2H+bw9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408487;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
+	b=11T/cR0mYzg7NJ2GpCuRkLKufmXrtMbfq4PEsRGpr7HQM9ZCMWj3nXHo2SngG6c0g6yL
+	 W76cYFNS1lIYEa2jvFEN/0H/S6cO3H4Wj6yJJm7j+c4iC0hFAzekN326uf6duNcCOX7cs
+	 qNT+MBbe92FDdJkK6iy1CRUogJCA1+LnWdsW/piNIbqBt0d8V2dDDPgx7JNBK6u7tDJr2
+	 FHPTmBYMVtUhMx1sSGj5NUWb4k/33nY8c10GWvPTBS9qE2jeWNft6oBeBq0YOZ5zn0ez3
+	 Mdr3GKnoVNlGPB++4/5NDvaYT6c/o83IG3tONeTz/cHmYsTJWYDcS854VZ9J6Vjc4WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMlvw1na;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kztanJjk;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC43606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DCB606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2DCB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMlvw1na
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3B31F00A15
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:21:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408481;
-	bh=GGUuAtCj63fkQKT3eSdH8qEmwNRy8o9aMzG+3sFJhCA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CMlvw1na171Gfo22tjhvEQnfp807YeRxkSprOmTE4GHHV0IgDDUpTm8a9SS81jSgK
-	 bdAd36mnd1t5rSJgF0c2wR0yLlOQcqp5DNqSAiyckeBuyHfAhUtZtTrdxisa42Yvmo
-	 UML6zvWhcfX+XX4kwrEGRDBGmp07xSwdp+aXWV5b7X+UcUnZIphJH0zE6gN9gqQnPh
-	 ovAA5lOkeMwculm3+DFFCBBZya3aoKD58MLlthlW2IwkZVv2CMct/JMKBJkO2mnbb8
-	 avPrkFa8f8szSDGEbKPN/ZGAf7lL5HbOZN05TdLZIdtVYWng+Gyz+6ivpwiaJ4s9mQ
-	 il8V7FQvpIvLw==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5bcdae234ecso1198143e87.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:21:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFwHgrT65DEz3R7wDWWUedRv/bsTG6foszMv1f/baRMYtYKzThCx5jCbFVfn1MWtkkqVjbHgt4Hq5CklqU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/43sGFP84BAYt+9dyd13z2bbDjawJUsN8G6uuRzj+ElRkn3pnd
-	HBJol/mPQj7nMAn1zJxm+6n4w07bRyCuX6F9gOWsR1JvtQCMpD8VsOiL3XwGvYl949cngB0A7KE
-	MSudxOo5j7i6X0TaehJQwaguUeZowQcY=
-X-Received: by 2002:a05:6512:2381:b0:5c0:a67:e7d1 with SMTP id
- 2adb3069b0e04-5c38616c10emr769918e87.12.1796408480077; Fri, 04 Dec 2026
- 10:21:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kztanJjk
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86313f7f4faso1280971a34.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:21:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796408486; x=1797013286; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
+        b=kztanJjkZgb+UrsTlzCLA4DPQxgXE3f79BYMyhKBO+83dcpkm+6+7pPgHt8FTxNRl4
+         gvA+suXeVwzwHI3HPXJEKLoxciB2VONPChnVWejazn7MDqUDr0Tp7TU/I8PQW/0YMHQE
+         eVq2m0osDtxgJVO18/URvHV+B4RWH4f5ZTNWXsK8+Nj6SOi5uXv+rabHuhyyeuHitVJz
+         ljRYNbcdbg0wce5h58LEuZKAQ1zZSUVM15UU4J/4uyuorFhjOdkdDdEjEleXRGZMG2YB
+         bFmTcXxbI2Z6MZwyR2k2aUiuyevdkPgjI/PQG02T8YoqjHmkfG0TD/Saanwe0spR9DOd
+         TjJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408486; x=1797013286;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J27wTgb5fgoizI3nZ3PisaICN/mRya18fH/Jz/zA2TQ=;
+        b=KlW+/rLz+d4K0MMZ6wSPEhTUBm+3jdySfm5z1LyXRY5mbkrn9yw1IriUdKdomWF0ip
+         t955g8ymJZ3ERf3DE7hGSgSUQRCz7AhE00mbg0KWYPgLRiYSbVVMa7W+viFNVaVam0ic
+         ViFTHkuvKA8el6GepbMXI9PZRtQQOpe8SlfsjmycsDp1/UXXuzt+hqleyd0a1z66YnbG
+         ygZD8UC4TAAB4naZ3agP02baHBWc0OAbFI9DFz361ZsZaUM3j6074TeBx3cI6samJgdh
+         MFM/iiBLBhknFWtdvOY75irRu8q4ztGjFTrrgmPwBJ+MDF3VscetCccniqhJbgaJj2AO
+         yQpg==
+X-Forwarded-Encrypted: i=1; AL+hErH76BFnBoZGREGmuDB0NGvj0sAQPPoU2rRcUUlt4EhLeoZRGjWCsz0bsVWINu+zE6hZ7xxSPCOb1K3xNRs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mlzJeH4D3i4rae4nbbaLtiPAqo0u9UNODNDsGPpcpW+rqLCsQ
+	+dSYTszJg57GPQXRVVWopx0zILT1YfQcv8TVqKQoZmht1mCv7UAVrqbDYOJVkl/0skJ/ngnfFym
+	1GA==
+X-Received: from oats15.prod.google.com ([2002:a05:6871:ec8f:b0:45e:e833:abd7])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f001:b0:71a:ecfc:4434
+ with SMTP id 006d021491bc7-71bf207e470mr2400104eaf.61.1796408485458; Fri, 04
+ Dec 2026 10:21:25 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:20:34 +0000
+In-Reply-To: <20261204182035.364657-1-elkin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,103 +78,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org> <axMB-AftnQYL0-e6@ashevche-desk.local>
-In-Reply-To: <axMB-AftnQYL0-e6@ashevche-desk.local>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 19:21:05 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gF8kUmdECNfvQNqr0sy3i=+rvEXr14LQz4eC=n-PLZYg@mail.gmail.com>
-X-Gm-Features: Aa3M54p_CcAnzU_8Gsh-Qp8uGnP-FiOO83MSom43VUdz8t-kBxlRPUWN4r-9oX8
-Message-ID: <CAJZ5v0gF8kUmdECNfvQNqr0sy3i=+rvEXr14LQz4eC=n-PLZYg@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Hanjun Guo <guohanjun@huawei.com>, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+Mime-Version: 1.0
+References: <20261204182035.364657-1-elkin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261204182035.364657-2-elkin@google.com>
+Subject: [PATCH net v2 1/2] nfp: fix double-free on timeout in __nfp_ccm_mbox_communicate()
+From: Elkin Cruz <elkin@google.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>
+Cc: Simon Horman <horms@kernel.org>, oss-drivers@corigine.com, netdev@vger.kernel.org, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 7:10=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Mon, Nov 30, 2026 at 09:54:34AM +0100, Lorenzo Pieralisi wrote:
-> > To describe and map GSIs for firmware nodes created out of ACPI static
-> > table entries in a uniform way later than at static tables parsing time=
-,
-> > it is required to store GSI data (number, trigger/polarity and name) in
-> > the ACPI static fwnode for late retrieval.
-> >
-> > Define an ACPI static fwnode structure and add to it data that can stor=
-e
-> > GSI number/flag/names to describe GSIs and their trigger mode/polarity,
-> > and implement irq_get()/property_read_string_array() callbacks for stat=
-ic
-> > fwnodes so that core code can retrieve and map IRQs for ACPI static fwn=
-odes
-> > in standard manner.
->
-> ...
->
-> > +static int acpi_static_fwnode_read_string_array(const struct fwnode_ha=
-ndle *fwnode,
-> > +                                             const char *propname,
-> > +                                             const char **val, size_t =
-nval)
-> > +{
-> > +     const struct acpi_static_fwnode *node =3D container_of(fwnode,
-> > +                                             struct acpi_static_fwnode=
-, fwnode);
->
-> I find the following style slightly better to follow
->
->         const struct acpi_static_fwnode *node =3D
->                 container_of(fwnode, struct acpi_static_fwnode, fwnode);
->
-> > +     unsigned int i;
->
-> > +     if (strcmp(propname, "interrupt-names") || !node->irq_count || !n=
-ode->irqs[0].name)
-> > +             return -EINVAL;
->
-> Okay, so it's stricly limited to IRQs for now.
->
-> > +     if (!val)
-> > +             return node->irq_count;
-> > +
-> > +     nval =3D min_t(size_t, nval, node->irq_count);
->
-> Can we avoid _t variant of min() please?
->
-> > +     for (i =3D 0; i < nval; i++)
->
->         for (size_t i =3D 0; i < nval; i++)
->
-> > +             val[i] =3D node->irqs[i].name;
-> > +
-> > +     return nval;
-> > +}
->
-> ...
->
-> > +struct acpi_static_irq {
-> > +     u32 gsi;
-> > +     u8 trigger;
-> > +     u8 polarity;
-> > +     const char *name;
-> > +};
->
-> I see a big potential of reusing this data type elsewhere in the kernel. =
-Can we
-> have it somewhere in acpi.h or close enough and name like struct acpi_gsi=
-?
+When wait_event_timeout() expires in __nfp_ccm_mbox_communicate() and
+the message is not first in the queue, nfp_ccm_mbox_unlink_unlock() is
+called to handle timeout cleanup. If another runner has already picked
+up skb (nfp_ccm_mbox_in_progress(skb) is true), it waits for completion
+and calls nfp_ccm_mbox_skb_return(skb), which frees skb when cb->err is
+non-zero.
 
-It is defined in acpi.h AFAICS.
+__nfp_ccm_mbox_communicate() then checks the returned error and jumps to
+err_free_skb, freeing skb a second time.
 
-I like your suggestion for the name change though.
+Give nfp_ccm_mbox_unlink_unlock() the same ownership contract as
+nfp_ccm_mbox_skb_return() (free skb on any error, keep it on success) by
+freeing skb before returning -ETIMEDOUT, and return its result directly
+from __nfp_ccm_mbox_communicate().
+
+This issue was flagged during the netdev Sashiko AI review of v1 of this
+series. The finding was triaged and fixed, and this commit description
+was drafted with the help of AI, then verified by code inspection and
+compile-tested against linux-next (not reproduced and not runtime-tested
+on hardware).
+
+Fixes: d3e4dfe060cc ("nfp: add support for sending control messages via mailbox")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
+ drivers/net/ethernet/netronome/nfp/ccm_mbox.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
+index aa8aba4ff7aa..86d2569ff176 100644
+--- a/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
++++ b/drivers/net/ethernet/netronome/nfp/ccm_mbox.c
+@@ -457,6 +457,7 @@ nfp_ccm_mbox_unlink_unlock(struct nfp_net *nn, struct sk_buff *skb,
+ 
+ 	nn_dp_warn(&nn->dp, "time out waiting for mbox response to 0x%02x\n",
+ 		   type);
++	dev_kfree_skb_any(skb);
+ 	return -ETIMEDOUT;
+ }
+ 
+@@ -576,10 +577,7 @@ int __nfp_ccm_mbox_communicate(struct nfp_net *nn, struct sk_buff *skb,
+ 		if (!nfp_ccm_mbox_is_first(nn, skb)) {
+ 			WARN_ON(!to);
+ 
+-			err = nfp_ccm_mbox_unlink_unlock(nn, skb, type);
+-			if (err)
+-				goto err_free_skb;
+-			return 0;
++			return nfp_ccm_mbox_unlink_unlock(nn, skb, type);
+ 		}
+ 	}
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
