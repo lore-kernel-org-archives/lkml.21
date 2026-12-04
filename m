@@ -1,67 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405086;
-	b=YM/UFfnsFoSN9UW64xl7Q7IEHRNXfTOktJYa5HjfAJwfli3ninIic6kD32JxOAn9MRnx
-	 1aj3nqZt1EnnDoCE8tyQHJjL1/vPHLC/im3vlQeL6LwVlsO6RGzfDUqCF8oof/YPVh2r0
-	 gsskSrjupSwCbLHVBOyE6lph/UAOWE5dx/imBbRV4mlZYpZxJPcJuA/75M8mDvtDHluDn
-	 /Cno43h2r5LLAVNeghRtiiRHprNVIGE2HJR+K2hoguY2Bowkld0qenuamAOSpSGI4tYKZ
-	 dskZAICGLlJ2b2RK1kBFfTraS904+9wZGtjRGuCbSM4A0NfKBBBt9DNi4TBJm27MqOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405086;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=MreJQmfiCmmLNj1A4/Pu4HJbS8QTFaAqBSuX/bPZ7LQ=;
-	b=cuTcztSeW1jhp9KqLA5t0QFgkhdU6ImZXx6pb0II+XUgccL+w6UIkNAyndJ4sgf7Ng1d
-	 vj1g2DpU2fFaxK1nVtNhOe2+hAJia0/nttW+N/xefdftyG8o+U/vTWaitq6n6ETYF5TQ1
-	 JjDbkdigWZiE5PC/DVn6quxdw9tkf/Ql7xvoeibqzhYNnQG3BzK225t2XiXxHrqVkjydk
-	 fhU0iiOQt+2jdfQJ3JaNEGhC10V81M7bCcw/1iwfqQ3St+vsztlWDNKnxFXv3FeFLHpap
-	 +Z0wLAvNDfbiuETdfyJh0uum5t1zuDex2NkDsybYMUDvxoWHG6vSzX7DNbhLSTPluQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iuAaRYCq;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796405101;
+	b=MmhpecrH56dKwUG7LX7H2kU+Mm+wAyv7zBLx4EhrQzrMsXMqz4aTpDCtw/o7QM2jl0rU
+	 vU7WBj2VdLmtNQYT/CxyDOnPkl9Vs+IW2nn0071Eyb/GKwYXf6VFBqhaeqmGbNoBtrRNz
+	 pfUYINP8DuiUn+TM95F2/XSqYdOKmgtDlOUwpzm1AV1GC++qmtpzQk+IGchNqrPUBVLzu
+	 4t9Eq2GFlPwnzOKlgnb/d+Lt+khGZH5ljIkn5qyoqP31G6aCeOGhqOntZF3XWG7pe2Tf4
+	 OdfQydMVIXEwC47/4btJq+PDkqyeAklsG1PoOsl9OoMadEFTE265ofemBEqDCTuUUdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405101;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=whV2EkNJtaJMHZaleAK33bceTeVnQkU0aQ/uIpU7mF8=;
+	b=Kdfq8hqT+cx+XLfAUTcBcYxZw6wpq7YmV4xF/m+WUyuwwzPqOhzoonqaHGIiw47HbyGq
+	 mzg3F1h+QDAlCeX9IRrqnYcg1bBfd0aqN7zjPxq+/Y2/b72Cyajfxwl+1tT4J3R0d2GuN
+	 9EshYBm1l2dx7aM7pZ/2s1ZRTDgxhQzrR0KaoR+YPQ0YVBXGBRNtUxrh2HtqoOYv4UUXW
+	 sTscA0qQvwr/O7u1i+a1tACsVVvjcHB9rPTODzihlksbvbVUR4jXG87v2i+uJ5YFqhVOm
+	 zQ8qqRyz0qp61hAkSLCApUl2jrS9QZqnvEiOcSPAokI4sW8ehU4asrQ8AB+tt+qbObQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WebfWAwn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD913606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD913606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A2E606A32F;
+	Fri,  4 Dec 2026 17:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A2E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iuAaRYCq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796405085;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MreJQmfiCmmLNj1A4/Pu4HJbS8QTFaAqBSuX/bPZ7LQ=;
-	b=iuAaRYCqorR6nwOV0bPOKRuJByvW7wkxaDRO9mMpjt5qla7CthD3pbaZUQoW6GJHooQOfb
-	bBZLlhu4AY5fQVBtyxwktT5/j7MstCQeWIGyACj3ZBM17XqcTHpFWzMQW0dzmt3ERxFYCN
-	NsCjks9KwrNSqFJzZccn6CqrMEvPQS4=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-57-3YVOdKMBM-2Ph7fca9j-ug-1; Fri,
- 4 Dec 2026 17:24:39 +0000
-X-MC-Unique: 3YVOdKMBM-2Ph7fca9j-ug-1
-X-Mimecast-MFC-AGG-ID: 3YVOdKMBM-2Ph7fca9j-ug_1796405076
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AA7F5187A679;
-	Fri,  4 Dec 2026 17:24:35 +0000 (UTC)
-Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0D06EBAF;
-	Fri,  4 Dec 2026 17:24:28 +0000 (UTC)
-Message-ID: <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
-Date: Fri, 4 Dec 2026 18:24:27 +0100
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WebfWAwn
+ARC-Seal: i=1; a=rsa-sha256; t=1796405092; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=GTWs7PXysZ0c4XhmExfWZ9qVkW3bTrJCzuPKWbTLQXe9i3MGh5Z1I3X7NvUeypOg/htiQjw04du4/7eKYrTzZ6667SCMtWLTPxfHuCGHFSZ/95bva6I9cmtTkDhlAQMYWa4C9eottEuMMEpcsfMj7J7Oqse4U1a1c6+BFV7WB2k=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796405092; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=whV2EkNJtaJMHZaleAK33bceTeVnQkU0aQ/uIpU7mF8=; 
+	b=lO7/dmiERaqIYim1I12K0e2BQgyBwtGw+PTXWwDRFab1RM5OQjmWDTHowXpwWbWq7xWcowt8sb3i6JbmmyjmDM/6vJVBgJhit088dRF8vSa3ZWD4ZBQwa63J/J6lDcB/IQVtspsWN+yTEmLxv+zChqzHuNPnDpkfDZN3JoeAk5s=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=WebfWAwnsktT2wlw7XJT+QqutGVyDxMF9IxqWaskbGn+9sh8bPsQ5us9eGQY5/51kIC1GsFEylKLrBZxqN+Ku//Z4kBkHUiISWcECjLMTd3lm5lmaX8Tpc+9A5YlvrR0frFqfVRVOltHCKlr5kIlcpzNkmFAi4bRd6e3IxkzAc4po4yECrKOKf31vCl4p4jD6Esp+yGrrDry7+S0cTePh4gt1I5XCYw6wDcAuO7FQ7wKNoEP+l4CfsbCB4PAksD+1Ss6lfFm3E+YYejnmGpiMjNmkTnjf6VUo/AjZgY4v8DzlMcGc6Vtj163WLSvq5mKK5IJTs8IS4BguMQ1TAH3sQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=whV2EkNJtaJMHZaleAK33bceTeVnQkU0aQ/uIpU7mF8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179640508974314.4965491312812;
+	Fri, 4 Dec 2026 09:24:49 -0800 (PST)
+Message-ID: <d35f3aee18f90425014faef5ed2631734178e138.camel@rong.moe>
+Subject: Re: [PATCH 08/13] platform/x86: lenovo: Move TLMI helper functions
+ into wmi-helpers
+From: Rong Zhang <i@rong.moe>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Hans de Goede
+	 <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+	 <ilpo.jarvinen@linux.intel.com>, "platform-driver-x86@vger.kernel.org"
+	 <platform-driver-x86@vger.kernel.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <9ee2aa49-ca99-4508-b016-6af733930682@app.fastmail.com>
+References: <mpearson-lenovo@squebb.ca>
+	 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+	 <20261204022032.3074618-9-mpearson-lenovo@squebb.ca>
+	 <88914ac8c8bd4469ab2e1f13205c62d969dc26b8.camel@rong.moe>
+	 <9ee2aa49-ca99-4508-b016-6af733930682@app.fastmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 01:19:45 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,244 +74,243 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
- as pin links
-To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
- <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Donald Hunter <donald.hunter@gmail.com>,
- "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
- Richard Cochran <richardcochran@gmail.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
- Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
- Karol Kolacinski <karol.kolacinski@intel.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- "Oros, Petr" <poros@redhat.com>
-References: <20261126203231.934632-1-ivecera@redhat.com>
- <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-In-Reply-To: <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On 12/4/26 13:00, Kubalewski, Arkadiusz wrote:
-> [...]
-> 
-> Hi Ivan, Looks good at least in theory :)
+Hi Mark,
 
-Thanks for looking at it.
+On Fri, 2026-12-04 at 10:50 -0500, Mark Pearson wrote:
+>=20
+> On Fri, Dec 4, 2026, at 8:49 AM, Rong Zhang wrote:
+> > Hi Mark,
+> >=20
+> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+> > > The tlmi_populate_string_buffer and tlmi_request are going to be
+> > > needed in the upcoming tlmi-auth module, as well as the current
+> > > tlmi-config module.
+> > >=20
+> > > As we can't have circular dependencies they need to move out of
+> > > tlmi-config.
+> > >=20
+> > > The wmi-helpers module already provides helper functions for the
+> > > Lenovo Legion platforms, and seems a logical place for these to
+> > > move too.
+> > >=20
+> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+> > > ---
+> > >  drivers/platform/x86/lenovo/Kconfig       |  1 +
+> > >  drivers/platform/x86/lenovo/tlmi-config.c | 59 +-------------------
+> > >  drivers/platform/x86/lenovo/wmi-helpers.c | 65 +++++++++++++++++++++=
++-
+> > >  drivers/platform/x86/lenovo/wmi-helpers.h |  5 ++
+> > >  4 files changed, 72 insertions(+), 58 deletions(-)
+> > >=20
+> > > diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x=
+86/lenovo/Kconfig
+> > > index 16569406c946..c59461cf5f4a 100644
+> > > --- a/drivers/platform/x86/lenovo/Kconfig
+> > > +++ b/drivers/platform/x86/lenovo/Kconfig
+> > > @@ -218,6 +218,7 @@ config THINKPAD_LMI
+> > >  =09depends on ACPI_WMI
+> > >  =09depends on DMI
+> > >  =09select FW_ATTR_CLASS
+> > > +=09select LENOVO_WMI_HELPERS
+> >=20
+> > Ba aware of
+> > https://msgid.link/f8815e94ddc161495ca80b04d7e3388549edafeb.camel@rong.=
+moe
+> > if you'd need to rebase on top of David's series.
+> >=20
+> Ack - I figured the review process was going to be a rough ride for this =
+series. I'm sure I'll be rebasing a few times before we're done.
+> I actually wonder if I'll need to move this whole driver....
 
->> For a driver
->> TX reference and recovered clock, before and after (the first PF of the
->> adapter creates the muxes):
->>
-> 
-> This is where first confusion comes, I don't get the examples, you
-> Mention 'before and after', don't see this here, probably needs a fix
-> on a proper submission.
+It's up to Lenovo's production plan.
 
-Right, the labels got lost. The first block is the ice code today, the
-second one is the code after the series. I'll mark them.
-
->>   pin = fwnode_dpll_pin_find(fwnode, &tracker); /* or wait for it */
->>   dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
->>   dpll_pin_on_pin_register(zl_input, rclk_pin, &rclk_ops, priv);
->>
->>   pin = dpll_pin_get(txc_clock_id, idx, THIS_MODULE, &prop, &tracker);
->>   dpll_pin_link_add(pin, fwnode);
->>   dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
->>   dpll_device_register(mux, DPLL_TYPE_GENERIC, &mux_ops, adapter_mux);
->>   dpll_pin_link_add(mux_out, rclk_fwnode);
->>   dpll_pin_register(mux, mux_out, &out_ops, adapter_mux);
->>   dpll_pin_register(mux, rclk_pin, &rclk_ops, priv);
->>
-> 
-> Why mux is a device if we already have mux type pins?
-> Without a dpll-device the pins are not visible? It is the only reason?
-
-It is the main one. A pin is shown only while it is registered with a
-DPLL, or under a parent pin that is, and its state always belongs to
-such a parent: setting the state on a parent pin calls the driver once
-for each DPLL of that parent. Under I1 the DPLL has to be one of ice,
-and ice has none that the CGU mux feeds. I looked at registering the
-mux with TXC, but TXC is per PF and selects the TX reference, so the
-recovered clock would show up as a TXC input, which it is not.
-
->> For user space (ids from the GNR-D below)
->> The zl3073x output OUT3 (id 36) no longer lists the ice TXC DPLLs as
->> parents; it is linked with the EXT_SYNCE pins of the eight PFs, which
->> are inputs of their TXC DPLLs:
->>
->>   {'id': 36, 'module-name': 'zl3073x', 'package-label': 'OUT3',
->>    'parent-device': [{'parent-id': 11, 'direction': 'output', ...}],
->>    'link': [{'id': 4}, {'id': 8}, ..., {'id': 26}]}
-> 
-> A attribute name 'link' seems a bit confusing as id is used for both
-> dplls and pins, we could make sure that link refers explicitly only
-> to pins and means only that within docs.
-
-Agreed. I'll rename it to 'linked-pin', like 'parent-pin', so the name
-says what the nested id is, and the docs will say it is a pin id.
-
->>   {'id': 4, 'module-name': 'ice', 'board-label': 'EXT_SYNCE',
->>    'parent-device': [{'parent-id': 1, 'direction': 'input', ...}],
->>    'link': [{'id': 36}]}
-> 
->>
->> The port pin of eno1np0 (id 2) had the zl3073x inputs as parent pins.
->> It is now an input of the muxes 2 and 3, and RCLK0 (id 0) is linked
->> with REF1P (id 29):
->>
->>   {'id': 2, 'module-name': 'ice', 'type': 'synce-eth-port',
->>    'parent-device': [{'parent-id': 2, 'state': 'connected', ...},
->>                      {'parent-id': 3, 'state': 'disconnected', ...}]}
->>   {'id': 0, 'board-label': 'RCLK0', 'link': [{'id': 29}], ...}
->>
->> pin-set {"id": 2, "parent-device": {"parent-id": 2, "state":
->> "connected"}} routes the port and disconnects the one routed before.
->> The clock-id of the port pin is the adapter index instead of the DSN.
->> The E825 pins exist without zl3073x too.
->>
->> What it removes
->> Core: everything under driver API above, cross-owner on-pin registration
->> is rejected. ice: the notifier work, the firmware node parent pins and
->> the foreign pin references. The tolerance for a DPLL without
->> registrations (33f016b23a21) stays: on E810 the recovered clock pins of
->> the PFs without the CGU stay registered with the DPLLs of the PF with
->> the CGU when that PF goes first.
->>
->>   core (dpll_core, dpll_netlink, dpll.h)  +224/-173
->>   ice                                     +727/-503
->>   KUnit tests and build                   +563
->>   docs, spec, uapi                        +69
->>   exported symbols 21 -> 20 (+2 for KUnit only), ops unchanged
->>
->> ice grows, as the PFs of an ASIC share the muxes and the adapter
->> records the routing. An E825 with N ports had N+1 DPLL devices (TXC per
->> port, TSPLL) and 2N ice pins, now N+3 devices and 3N+3 ice pins. A mux
->> is not a DPLL, but the generic type is for devices outside the EEC and
->> PPS classes, and two driver-local devices replace two core mechanisms:
->> cross-owner on-pin registration and a MUX parent of another driver.
->>
->> Locking series: v3 is on hold until the direction is agreed. On top of
->> this the rule for drivers becomes "your callbacks run under your lock",
->> and options A-E are not needed.
->>
->> Status: W=1 build at every patch, full build, sparse, kernel-doc,
->> ynl-regen, htmldocs, KUnit (12 tests, UML, lockdep). Tested on a GNR-D
->> platform with a dual NAC E825 and a ZL80132B: links, routing of all
->> eight ports with notifications, the recovered clock at the zl3073x
->> inputs, PF reset, CORER, GLOBR, PF unbind and bind, zl3073x reload and
->> the TX reference; the test script and its results are in [5]. Not
->> tested: EMPR, and the recovered clock of the second NAC, whose ports had
->> no link. Prepared with the help of an AI coding assistant.
->>
->> Questions
->> 1. The E825 TX reference and recovered clock views change. Fine, or
->>    should netlink translate the old view?
-> 
-> We shall never break userspace, right?
-
-Agreed. Both views are in releases already: the recovered clock pins
-under the zl3073x inputs since v7.0 (ad1df4f2d591), the zl3073x output
-pins on the TXC DPLLs since v7.2 (5db36ee62849, c191b319f208), and the
-time reference on TSPLL comes with v7.4 (41dfc378867f). I'll look at
-keeping the old view next to the new one, translated in netlink from
-the links:
-- a port pin would also be reported under the zl3073x input that its
-   mux output is linked with, and setting its state there would route
-   the mux
-- a zl3073x pin linked with EXT_SYNCE or TIME_REF would also be
-   reported on the TXC or TSPLL DPLL, and setting its state there would
-   set the state of the ice pin
-Both would run only ice callbacks, so the objects would stay
-single-owner.
-
->> 2. Is a mux fine as a generic DPLL device that reports locked while it
->>    routes a port, and are N+3 DPLL devices for N ports fine?
-> 
-> Not sure if the number of dplls itself is problematic but number of the
-> same type could be, in the end user needs a way to determine which is which.
-> 
-> Mux type pin is still there, why not use it, could link the pin and
-> such linked pin is available for userspace as long as the linked is?
-
-That would give the link a meaning beyond the wire (I4) and tie the
-ice objects to zl3073x again: the mux pin and the routing of all ports
-would come and go with the zl3073x pin. With the device, the ice pins
-exist on their own, also without zl3073x loaded, and a request about
-them runs only ice callbacks.
-
->> 3. The two muxes share module, clock-id and type, so device-id-get
->>    finds neither. Is finding them through their output pins enough?
-> 
-> Yeah, that's some issue I was thinking ad.2, seems a bit problematic to me.
-
-device-id-get cannot tell apart DPLLs that differ only in the index
-the driver gives them. That is already so for a zl3073x with more
-channels of one type, for example all channels are PPS when the
-firmware has no dpll-types. User space can find a mux through its
-pins: from the netdev, its port pin lists both muxes as parents, and
-from the zl3073x side, the input is linked with RCLK0 or RCLK1, whose
-parent is the mux. For a direct lookup, device-id-get would need
-another key, such as the device index or a label. Do you see a user
-that needs it, or is the lookup through the pins enough?
-
->> 4. The firmware still types the zl3073x inputs as MUX. Leave it?
-> 
-> The idea is that mux is moved away from zl right? But this seems fine as
-> long as it links with mux-type something.
-
-Yes, the mux is in the NIC, so it moves to ice. The zl3073x input is
-linked with RCLK0 or RCLK1, the output pin of the mux device. Those
-are typed EXT, as they have no child pins. I'll leave the firmware
-type as it is.
-
->> 5. The ice pin does not know the frequency on the wire. Omit it, as
->>    now, or read it from a firmware node property?
-> 
-> This could be also a problem for some designs, frequency may change due to
-> link speed changes, as we design time-critical stuff we shall be sure that
-> it would be possible in the future to read/write the frequency from driver
-> over the linked pin?
-
-Each end of a link stays a normal pin of its driver, so frequency ops
-can be added to it at any time. ice sets the divider of the recovered
-clock by the link speed, so if the frequency is to be reported, ice
-can do it on RCLK0 and RCLK1, its own pins, and user space reads both
-ends of the link. What the series rules out is one driver reading or
-setting the frequency of a pin of another driver through the link.
-Nothing passes the frequency between the two drivers today either:
-the recovered clock pin of ice has no frequency ops, and zl3073x does
-not listen to the notifier chain.
-The link is a nest, so a link attribute can be added later if one is
-needed - or a link attribute with path delay (in ps) between two pins
-could be useful for userspace to compute proper delay compensation.
-
->> 6. Should the locking series be rebased on top of this?
->>
-> 
-> Those needs to be serialized?
-
-Yes, this series first. With single-owner pins a request runs the
-callbacks of one driver only, so the locking series shrinks to the
-model from the other thread: dpll_lock protects only the objects and
-each driver serializes its own callbacks, as PTP drivers do. Without
-this series it needs one of the options A-E.
+If any ARM64 devices will use the thinklmi interface in the future, I'd
+suggest that we should move it. Otherwise we should leave them as they
+as.
 
 Thanks,
-Ivan
+Rong
 
+>=20
+> > >  =09help
+> > >  =09  This driver allows changing BIOS settings on Lenovo machines wh=
+ose
+> > >  =09  BIOS support the WMI interface.
+> > > diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/plat=
+form/x86/lenovo/tlmi-config.c
+> > > index ddbf0307f810..bb9c5f720c24 100644
+> > > --- a/drivers/platform/x86/lenovo/tlmi-config.c
+> > > +++ b/drivers/platform/x86/lenovo/tlmi-config.c
+> > > @@ -22,6 +22,7 @@
+> > >  #include <linux/types.h>
+> > >  #include <linux/wmi.h>
+> > >  #include "think-lmi.h"
+> > > +#include "wmi-helpers.h"
+> > > =20
+> > >  #define TLMI_CONFIG_GUID "816E5C9E-3E99-4385-AA5A-7353E14B781B"
+> > > =20
+> > > @@ -33,63 +34,6 @@ static DEFINE_MUTEX(tlmi_config_lock);
+> > > =20
+> > >  /* ---- Helper functions---- */
+> > > =20
+> > > -static ssize_t tlmi_populate_string_buffer(char *buffer, size_t buff=
+er_len, const char *str)
+> > > -{
+> > > -=09struct wmi_string *wmistr =3D (struct wmi_string *)buffer;
+> > > -=09u16 len;
+> > > -=09int ret;
+> > > -
+> > > -=09if (!str || !buffer)
+> > > -=09=09return -EINVAL;
+> > > -
+> > > -=09ret =3D wmi_string_from_utf8s((struct wmi_string *)buffer, buffer=
+_len, str, strlen(str));
+> > > -=09if (ret < 0)
+> > > -=09=09return ret;
+> > > -
+> > > -=09len =3D le16_to_cpu(wmistr->length);
+> > > -=09wmistr->length =3D cpu_to_le16(len - 2); /* Remove the extra null=
+ added */
+> > > -=09return len; /* minus extra null and + the length field */
+> > > -}
+> > > -
+> > > -/* Send request to BIOS and scan return buffer for error codes */
+> > > -static int tlmi_request(struct wmi_device *wdev, u8 instance, u32 me=
+thod_id,
+> > > -=09=09=09struct wmi_buffer *wmibuf)
+> > > -{
+> > > -=09struct wmi_buffer wmibuf_return =3D {0, NULL};
+> > > -=09char errstr[32];
+> > > -=09int ret;
+> > > -
+> > > -=09ret =3D wmidev_invoke_method(wdev, instance, method_id, wmibuf, &=
+wmibuf_return,
+> > > -=09=09=09=09   sizeof(struct wmi_string));
+> > > -=09if (!ret && wmibuf_return.data) {
+> > > -=09=09/* extract error string */
+> > > -=09=09if (wmibuf_return.length < 2 || wmibuf_return.length > sizeof(=
+errstr) * 2)
+> > > -=09=09=09ret =3D -EINVAL;
+> > > -=09=09else
+> > > -=09=09=09ret =3D wmi_string_to_utf8s((struct wmi_string *)wmibuf_ret=
+urn.data, errstr,
+> > > -=09=09=09=09=09=09  sizeof(errstr));
+> > > -=09=09kfree(wmibuf_return.data);
+> > > -=09=09if (ret < 0)
+> > > -=09=09=09return ret;
+> > > -
+> > > -=09=09if (!strcmp("Success", errstr))
+> > > -=09=09=09return 0;
+> > > -=09=09else if (!strcmp("Not Supported", errstr))
+> > > -=09=09=09return -EOPNOTSUPP;
+> > > -=09=09else if (!strcmp("Invalid Parameter", errstr))
+> > > -=09=09=09return -EINVAL;
+> > > -=09=09else if (!strcmp("Access Denied", errstr))
+> > > -=09=09=09return -EACCES;
+> > > -=09=09else if (!strcmp("System Busy", errstr))
+> > > -=09=09=09return -EBUSY;
+> > > -=09=09else if (!strcmp("System Locked", errstr))
+> > > -=09=09=09return -EACCES;
+> > > -=09=09dev_warn(&wdev->dev, "Unknown error condition %s\n", errstr);
+> > > -=09=09return -EIO;
+> > > -=09}
+> > > -=09return ret;
+> > > -}
+> > > -
+> >=20
+> > What? Wasn't these just introduced before? Could you add them to the
+> > right place from the beginning?
+> >=20
+> Probably a bad call on my part - a little bit part of how I went about de=
+veloping the driver and building up the patchset.
+> I'll move this up much earlier in the series and get rid of the move if t=
+hat helps.
+>=20
+> > >  static ssize_t common_type_show(char *possible_values, char *buf)
+> > >  {
+> > >  =09if (possible_values) {
+> > > @@ -477,6 +421,7 @@ static struct wmi_driver tlmi_config_driver =3D {
+> > > =20
+> > >  module_wmi_driver(tlmi_config_driver);
+> > > =20
+> > > +MODULE_IMPORT_NS("LENOVO_WMI_HELPERS");
+> > >  MODULE_IMPORT_NS("TLMI-ATTR");
+> > >  MODULE_IMPORT_NS("TLMI-AUTHDATA");
+> > >  MODULE_DEVICE_TABLE(wmi, tlmi_config_id_table);
+> > > diff --git a/drivers/platform/x86/lenovo/wmi-helpers.c b/drivers/plat=
+form/x86/lenovo/wmi-helpers.c
+> > > index 687caa226263..e735771bb8d7 100644
+> > > --- a/drivers/platform/x86/lenovo/wmi-helpers.c
+> > > +++ b/drivers/platform/x86/lenovo/wmi-helpers.c
+> > > @@ -1,6 +1,6 @@
+> > >  // SPDX-License-Identifier: GPL-2.0-or-later
+> > >  /*
+> > > - * Lenovo Legion WMI helpers driver.
+> > > + * Lenovo Legion and TLMI WMI helpers driver.
+> > >   *
+> > >   * The Lenovo Legion WMI interface is broken up into multiple GUID i=
+nterfaces
+> > >   * that require cross-references between GUID's for some functionali=
+ty. The
+> > > @@ -13,6 +13,10 @@
+> > >   * drivers uses a common procedure to get data from the WMI interfac=
+e,
+> > >   * enumerated here.
+> > >   *
+> > > + * TLMI interface uses multiple GUID interfaces for BIOS settings an=
+d
+> > > + * authentication settings. A common procedure is used to get data f=
+rom the
+> > > + * WMI interface and check for return error strings.
+> > > + *
+> > >   * Copyright (C) 2025 Derek J. Clark <derekjohn.clark@gmail.com>
+> > >   */
+> > > =20
+> > > @@ -33,6 +37,65 @@
+> > >  /* Thermal mode notifier chain. */
+> > >  static BLOCKING_NOTIFIER_HEAD(tm_chain_head);
+> > > =20
+> > > +ssize_t tlmi_populate_string_buffer(char *buffer, size_t buffer_len,=
+ const char *str)
+> >=20
+> > Why not void *buffer?
+> >=20
+> > > +{
+> > > +=09struct wmi_string *wmistr =3D (struct wmi_string *)buffer;
+> > > +=09u16 len;
+> > > +=09int ret;
+> > > +
+> > > +=09if (!str || !buffer)
+> > > +=09=09return -EINVAL;
+> > > +
+> > > +=09ret =3D wmi_string_from_utf8s((struct wmi_string *)buffer, buffer=
+_len, str, strlen(str));
+> > > +=09if (ret < 0)
+> > > +=09=09return ret;
+> > > +
+> > > +=09len =3D le16_to_cpu(wmistr->length);
+> > > +=09wmistr->length =3D cpu_to_le16(len - 2); /* Remove the extra null=
+ added */
+> > > +=09return len; /* minus extra null and + the length field */
+> > > +}
+> > > +EXPORT_SYMBOL_NS_GPL(tlmi_populate_string_buffer, "LENOVO_WMI_HELPER=
+S");
+> >=20
+> > I believe this helper can be named lwmi_* as it's not coupled with
+> > thinklmi...
+> >=20
+> Sure
+>=20
+> > > +
+> > > +/* Send request to BIOS and scan return buffer for error codes */
+> > > +int tlmi_request(struct wmi_device *wdev, u8 instance, u32 method_id=
+,
+> > > +=09=09 struct wmi_buffer *wmibuf)
+> >=20
+> > ...while this is coupled with thinklmi, so this can be named tlmi_*.
+> >=20
+> Thanks
+> Mark
