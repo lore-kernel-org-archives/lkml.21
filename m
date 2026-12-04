@@ -1,57 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419555;
-	b=1hpQr5pXGfGh7/A3pGnsI9GtFeq0b7FkNTNuq1BDqY+M4uDM+OX+CooeVfQ6Eqi2OzSr
-	 2Brb50lHBUgtdfy6OTRDAIVumDHYDVJID4PVscyau5tl1fk522yQrkPfRgk0b7nObeURK
-	 4BWQjawa1ISP6nt2tjh+uEpnguetMXRV3CNgjKt7tJDm6xp4HemTtdwGWVAixACpEJ/lU
-	 ovcN+mvMKYX4aHfXkVR3YMX1avdJzLXOLP9hnVxCY//0yuwKlqBgufHecsvDxaB3+lkLj
-	 uYlRJkMsoe/dDSaD1tEiyBO3zbIgVmOFY2q5zXrWIjoUB+Faz1T2b94C1Jadg1blkmA==
+	t=1796419566;
+	b=Ltlv7rMZAgHjOxsNPhWI/DZtZguFlo8/DgHary1FQ5VFNZKvcpDM2XCXIOJ19tWHdk6P
+	 8ZvFdLgqcounUHTaeK2JFtMd7s8sJ6xR4l3J5dpecy9n9E2xjRgbPFtfV1dvYgjPEmNyd
+	 aVxRTrJty05U6bpmMlual2mkP8r+bF3NFw8co5znC6zPd/VacCEkxFk5Km6Hhz6wmgSki
+	 DbrdzB18sKl+Mfn0Pj2bRgmO3H62e32h9rpIfUkW8r2dMyoz6C7NPpKYzPEDBV1WYkL/w
+	 bTnEGG9OsC1QqAiRGXVwC2GUvaXMD9qQq0BREyq2O0dfjI+kjlujVrHLNt9H2Wffo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419555;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qj0UHtm1RQl3P/fncGLX4lIMSUOSvcjA8Koqwg9C7xE=;
-	b=qO721VSRaUs5GWBWWGtOKlT6S1vR6M6vRF7u7BDsDE9tbbJlD8hxwlzVpbaLE93kfsxE
-	 uXDiL4Tvb2+kt1jEq30jDOBd66BQg9oxRbRPpICc7QIsQnfUt4gwZ1ifZqK6tuxJZ73Yy
-	 QQMSkyfGYPT1JtNC3s/BYxcDQ5EOrJFA1492tmqVtq8YeLzPqspsImaE0MDtXq24896wS
-	 o0wstB6ZNC3m8tkVeXU2FamrFS/f6WT6nM+J9UhE52slEvovfUophl4rR0QiG72Tgx5JA
-	 A8O7KYyi5YOa/bmYbZSujutKx38nLuNNIIIr3AD9gRQluw7QMjQhzrxuLtTRPQz9d2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419566;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=QvzODArhRel6Y6ZVEuxbrFzDuJORn9wv8HS1JsCo2bM=;
+	b=D9Mb/dsmmJ7bmjireiJkPxIgQA9K/4VIyEM6dXmdPHKbK2Re4hvvbSYw58ub3JCz188N
+	 +hrd8YXsN0ovgPZF0Mqvmta2XCod7qyW0J/pgQ34TMxC6p1WGxdPTdEtNCLEK6fxwGF6Y
+	 gjSlod4fSbApe/EaCKWcKSV+AN/cPExnVWVGUT/pbaEZH6IPloaYGcVisoqtcHExonWBm
+	 //lp5r41f9iLimyyKupJG0IauPcABJbTdQRJUqIfdvlrbZJGW53z4W2eoYXImlAWK16B1
+	 OnJIZgtiHblroxC8vnljkCGWhjOTXgUJnOjav7dQALe8eTPgCzXCunbfhO2rIvIg8/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KX7DUc19;
-	arc=none smtp.remote-ip=109.224.244.16
-Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MgHX1OML;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758E7606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 758E7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383CC606A32C;
+	Fri,  4 Dec 2026 21:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383CC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KX7DUc19
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796419552; x=1796678752;
-	bh=qj0UHtm1RQl3P/fncGLX4lIMSUOSvcjA8Koqwg9C7xE=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=KX7DUc19HcS1mNkz3pcjhIkb0RvFqt3xCGVYdesprFpd6bE916W2IFsnENyGsiDrm
-	 LDSUrf3WljpwUJ0uKRXpgbIjJpkDKhxOHyVydDHACYjK+fZ0mdqpU5mlkkwV59Dr2R
-	 lsDPp3ww0QcN8xSlzLFf5rlTcCA/YVMY15Lj7PdBmoVFQsBM4UA0yKrIwscdYW1xpw
-	 5tDCKmu4qoQ4klgen3afs/BcJaPUNqoMQKYi4qcLYpPnzI/FQGDA1eUmlPt9WwApfc
-	 0U8QuxmBWdnsi3B03cWTf4KUZuWnkbYBnT2s5M6hBsX64JCm+WjkoXfd7JudBHaQ2b
-	 umSqCZBq6ZxVg==
-Date: Fri, 04 Dec 2026 21:25:45 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>, Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, qat-linux@intel.com, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] crypto: share and use the DH public key range check
-Message-ID: <20261204212522.667547-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 8c8ea600b9d48c4cedede5c77009bf3578612953
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MgHX1OML
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 84EFD4E418A2;
+	Fri,  4 Dec 2026 21:26:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3E95F603C4;
+	Fri,  4 Dec 2026 21:26:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3A41E11EA18B6;
+	Fri, 04 Dec 2026 22:25:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796419559; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=QvzODArhRel6Y6ZVEuxbrFzDuJORn9wv8HS1JsCo2bM=;
+	b=MgHX1OML140k5bvzRk8b5yprs2mJwnAMzsZe3onW67fpPUlfdsMQN0lu7uxNmp2uPK6lkA
+	Zypcd91f7FaPcniaDHC32BwzwnDQumSgnfqwYHptcByAIUam3SImZuNUyI/omMp4p2SL+7
+	S8MQbR19HPnKJex/z6+e5VZgchRPE7Kh1NogBjb1atW29Hj1tIB3npfUL7Zqr/sbmHpjQ3
+	rGPboMqNWp1f57ZJZvsc6q/NxcQ9lmcHpzFYVW+sMqMf8lVMgR2XtJlgB7gTk2U38zitKM
+	RimMa7/SepIVlucwha7ad3nqHmdukhnN8V9lANmdqziUIRld2rz9RBdMwr3fEQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  Arseniy Krasnov <AVKrasnov@sberdevices.ru>,  Kyle
+ Roeschley <kyle.roeschley@ni.com>,  Boris Brezillon
+ <bbrezillon@kernel.org>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] mtd: rawnand: serialize OTP and BBT recovery
+ operations
+In-Reply-To: <20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com>
+	(James Hilliard's message of "Thu, 26 Nov 2026 13:04:50 -0700")
+References: <20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 04 Dec 2026 22:25:55 +0100
+Message-ID: <87fqwc68m4.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +77,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-This regroups three previously-independent patches into one series,
-per Herbert's request on the QAT thread so Sashiko (and everyone
-else) can review them together: patches 2 and 3 both depend on the
-helper patch 1 adds.
+Hi,
 
-1/3 adds a shared SP800-56A rev3 5.6.2.3.2 range check,
-    crypto_dh_pubkey_in_range(), in crypto/dh_helper.c, instead of
-    QAT and HPRE each carrying a byte-for-byte identical private
-    copy.
+On 26/11/2026 at 13:04:50 -07, James Hilliard <james.hilliard1@gmail.com> w=
+rote:
 
-2/3 is the QAT missing-DH-validation fix (previously posted alone as
-    v1-v3), now calling the shared helper from 1/3 instead of its own
-    copy of the comparison.
+> Route raw NAND OTP callbacks through core wrappers that hold the chip
+> and controller locks, and protect marker writes performed by BBT
+> failure recovery. Both paths issue NAND commands outside the ordinary
+> MTD read/write wrappers, so they need the same serialization and
+> suspend handling as normal operations.
+>
+> The first patch registers manufacturer OTP operations with the raw NAND
+> core, which invokes them under the normal locks. The second uses those
+> locks around BBT recovery marker writes.
+>
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-3/3 is the HPRE missing-DH/ECDH-validation fix (previously posted
-    alone as v1-v4), with its DH half now calling the shared helper
-    from 1/3 the same way; the ECDH half (ecc_is_pubkey_valid_partial())
-    is unchanged.
+Patch no longer applies, please rebase on top of nand/next.
 
-No functional changes from the last individually-posted revision of
-any of the three patches; this is just resending as a linked series.
-
-Ryan Prinz (3):
-  crypto: dh - add shared DH public key range check
-  crypto: qat - fix missing DH public key validation
-  crypto: hisilicon/hpre - fix missing DH/ECDH public key validation
-
- crypto/dh_helper.c                                  | 32 ++++++++
- drivers/crypto/hisilicon/hpre/hpre_crypto.c         | 124 ++++++++++++++++=
-+++
- drivers/crypto/intel/qat/qat_common/qat_asym_algs.c | 43 +++++++
- include/crypto/dh.h                                 | 22 ++++
- 4 files changed, 221 insertions(+)
-
+Thanks,
+Miqu=C3=A8l
