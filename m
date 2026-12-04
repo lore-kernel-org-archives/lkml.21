@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377182;
-	b=HPCJUJiCiiuTInzbSfHzEUplUYsvIVSAW1nYnXG4Gnsb1E3f6Dg43d41N24F/Jf1pZI+
-	 FO1uIBpeojJDOFjHkMBZtoDDLGTUF5FGi+vdpNqgRTqG9gTbRfHp9qIlZZXEW5Mubh6Mj
-	 AXCmngF6HVIP/SOQT1fUDylnNH2+69Iy7MOhTIpE2BpTXJXFuOi8r/U7XUXpqWo64YsdN
-	 eiE+HJ2QFssso3Y+NvhiQ7p7AtAuOX48cDBfDHSLPxoKq8WuWEo/0R4o4n2AzWXzyxMIX
-	 1CEOS2jjp/RacPbChnTf7be4FKyKIkmHKmJirLwjQjzzlXaHzDxyyp3Pjv79NS+cJVQ==
+	t=1796377200;
+	b=jPSgn5UNaVfIqXjXuMZQ2YC711y2F2KEHM8rUyR3W3VrK9GtPhxUjDDvBzTnCbZHCzPS
+	 ByXHWPqtPHhktqkhGrsnLVc2itddHTvCgZsl1Fndb3w4i61rXCUK97qRmPpbT4laFKTtS
+	 LllzUe0s8mlhmgNN11oHISN1s8A/MwCNxbRUNEioqtTS75Dri+fsZIuHkW4TDs8avkjOD
+	 0mw0EVE3vlp5YZA7Z5Mt/pFBdWOdakHktDgKt8+lvcR6HbTkTO7452l6gkJHfZAoJsZgw
+	 01+qTHrXVULHUS9ken7Vn20ukhZjPQ5nxF5remH8v7i6GmAsf9eUP5uyDTkNl6kDHrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377182;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OeAXd/QxvHih74oZagX649pW7HHnDp3TV8ELU34aDh4=;
-	b=hsqEwMTyWeyIuBO3TA111/GfsGuilOR51BQ9sfz0j+gxvq/uJ0hVwxyK7aeJRJ+1MCtv
-	 q8xokQv2kfH1LA38GDBZKA/5raDPbLETC1J7dnw4xkGj4bbhuMh78NB2pEGgndGGk7VqD
-	 1EZRCq1Y0tMwgpexGcU4qjf8mhFzcOcUKzZqYOL8zRlLWPdFuKbcEcN1/ntwSNvW5zSJK
-	 rgsBB8UHT0HhCummlwErW2lzYvxbpiJV5rsiR5MHXhws7T/I8GX35zA7prQsSnSz5TFAo
-	 s8LQrLO/00e6aIliAbhgqDj+0+EDMwubg5VfEUkwd9zLL7u7EeVmh5lCYXfDbLx7p9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Mailer;
+	bh=3u0NyIO+zpo7v+Y/xW8uawqguJzPvVD70CM1ILIG3K4=;
+	b=0ihzgZbadqPzcQQVlZb+lLM7YUxxQqgvkNfHAspjMDytvbo/kqxk5Qztss8X9D7P2mjF
+	 Te6nEvXcitIKfRimjSJoFi5NAmv30skRMcRLHDWzlamAMxR2MK3cBftCrFFlJtr2A9Qu6
+	 5AotnXldemKapk3LPiW5nexXLX33DzwPc9BoQqwbZw4cIRdQW3PoZPYzN1SCcn2AegwFg
+	 WS3Q/FaALMql2BJEpf4qUYZDzajoUljvqsEmb3wTkDmT/icK69DngBMn6ujDcRHKQSxVq
+	 nwee+DLAzBTtuFLDvvR6YZuXlbm/Yf7OhA8uGQqH0VgbXqWNNGn3XxqMZJxK5umf/mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/Fo6TRo";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iBeFq7MZ;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52FA606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FB0606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44FB0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/Fo6TRo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB88D1F000CE;
-	Fri,  4 Dec 2026 09:39:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796377182;
-	bh=OeAXd/QxvHih74oZagX649pW7HHnDp3TV8ELU34aDh4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F/Fo6TRo0kfgY05qAGEbulNycGd8IVGpPtesvyEk4FOVYtXQdhwqW6C6yWyExFbKJ
-	 JDjyTWOD7uEPqyNhgVxR2+rTLnCWPpeG7x8usQOW/zbvIZnG/6RqR71Tka9mFqG8Zx
-	 tg3tA7fiGvvSB24iYO59QroXe1WA/A6WBv9WvTrtTlF7IuDy8nkxJnWfTM/uxZXQyU
-	 LhaQ6zgZN4d4dFqzdgzS1WTLjv6KOy9JFxRNExip4XcH3oI98lgkf9CfvmljsTeb1d
-	 UranCCSI3/e9cgy5l9JUCte4FS5vVuu47GBXFD6Fw4jYIwD8UEekQF9sInOoPownSx
-	 Ukkut9Vj3NRkg==
-Message-ID: <61f7fd6c-1799-4bac-9a56-40197bacd376@kernel.org>
-Date: Fri, 4 Dec 2026 10:39:38 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iBeFq7MZ
+Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso2254245ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:40:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796377200; x=1796982000; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3u0NyIO+zpo7v+Y/xW8uawqguJzPvVD70CM1ILIG3K4=;
+        b=iBeFq7MZqkrYVDaRPQQAL7InBFnhARrmaQPFoPaKgelOlhk+4XAxU1qV1Mu4JYIl4u
+         /OL26v6MzT95Z3MSo9QtMeSe/p/5aN2FonAage/H4wbSi8B2waiVRECiMVfvfHHUKfeQ
+         l3eqryvLr4rmt4xFJmPBL9VR8mETYdoAI0z1QhzawKbj+LfVhSXmuIkWSbRSGpJF0hh5
+         oiXokR0z92iQB5GAe1cVnMP1igZpMNhNo3Np5rPBLm34sxSgeoVz/ropmQI03Y80nLpe
+         wPMKzBjNpTgsYisS09Y+BGIe7iEFF/xceztXkow8p14MjdyHJgBKOK0S6CxYYZBpWEMT
+         ZsJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796377200; x=1796982000;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3u0NyIO+zpo7v+Y/xW8uawqguJzPvVD70CM1ILIG3K4=;
+        b=0sBcDJm7waPauR5+o5GMDYKmXdSZ3IrLADhlt8vJ2WOOvfpkhtWmy73Ov6co/Shke5
+         9Pn2dMZ3jsMoxOurDPVp7+TAodSK+ME9JrglwTvx7re1BBf7MoqfZq9Re3owMxX+v3Q9
+         /26uC75gh/mgLxxeCkrpM9rLy0PwC/5C05JzqPD67ZaWzOoFVVKug7Dv/q3a+2xSuMk4
+         5tGp0XaNFUztPayvpfidd0oksIUVS2Vrg9WBjiM/brFCujx8zcfMpYBJ8+ZPU+uCICiF
+         GueTmDpR7dYShc7Iaw68crHM88aJc+B3oWlgpxbeZfRPpF+4yQTANx47A/UOE1G/uBN3
+         kY8g==
+X-Gm-Message-State: APuU4Z/TU6/oP5H2k6DGBLlTBFaP6qa13xA/elvXqMXpARvFglcUEC8H
+	ANF+owY0pyMKFuCKrjnuiGPXxT5tN2wfEfr862n/ZjMxZYiBL9AnqWHt
+X-Gm-Gg: AZFdTZd1wki9R5xxEt/4R/3SUc7KzX6BnOs+n03megUYOFOV9WEPlS8qfEGY5kGmyqF
+	Qi44A9zvoxzm5DNgv7o9kztM2AskeovpvG19dRIbiHYUoKqdA597D0ne0yWKZ5kkXgGXwqlqE55
+	M6goFM/9CtB2ZY/ndU/c9dt/D0s6Y3qufwTF8wDek7vjfaP4KNUDKgZ9nsxDlpjZLRoWBffhvoD
+	+AmSWFYjB03DDYQ8aom7SHs0aaCj9hrGylHx9iKjPOqBxXxLnwNSaPWvP7RmMW8dq8L6UOuLu57
+	Ok5RHz+eEx+8dyejheQs4rEIop1+efg78oZoZUHTxNiZ8vGO6XV7sj+C9Z6SCCnbZoMf0vBREMD
+	GRvlkpwqFON/rtdtCExwdlnu7IDm+WYADqsnRTpEe3wvFqHzy4tp1Padnw8JPcvxmUrqes2602I
+	us/YEAJ8zmf9DnfiCAw4Re9umLMNj2V4UqLrj+oiQdAUvhljTp+RSKBzjtIfmlJhIg8WZT6IjC0
+	8g/4gGAuYjfUjawL+RM2jsbU3sJyPxp+O3vIqpSDTnss61Gdn7ruihF4kZ/IpVUIEJ7FWOB/yAG
+	5ZtGytPyqUAq+eQ8o+Ob
+X-Received: by 2002:a17:902:da82:b0:2ed:3eeb:b0db with SMTP id d9443c01a7336-2f1ba12d1e3mr14777535ad.17.1796377199435;
+        Fri, 04 Dec 2026 01:39:59 -0800 (PST)
+Received: from hhost ([2409:8a55:3162:1f0:711d:d4c6:bc15:a5a4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ec40sm8615475ad.72.2026.12.04.01.39.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:39:58 -0800 (PST)
+Date: Fri, 4 Dec 2026 17:39:21 +0800
+From: Xingyuan Mo <hdthky0@gmail.com>
+To: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"maintainer:X86 ARCHITECTURE (32-BIT AND 64-BIT)" <x86@kernel.org>,
+	"H. Peter Anvin" <hpa@zytor.com>
+Cc: "open list:X86 ARCHITECTURE (32-BIT AND 64-BIT)" <linux-kernel@vger.kernel.org>,
+	Xingyuan Mo <hdthky0@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH] x86/microcode/AMD: Validate the equivalence table size on
+ Zen and newer
+Message-ID: <20261204093907.2319771-1-hdthky0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,95 +98,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] slub: avoid duplicate trace_kmalloc() in
- __do_kmalloc_node()
-Content-Language: en-US
-To: Hao Li <hao.li@linux.dev>, harry@kernel.org, akpm@linux-foundation.org
-Cc: cl@gentwo.org, rientjes@google.com, roman.gushchin@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261204042323.94164-1-hao.li@linux.dev>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261204042323.94164-1-hao.li@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mailer: git-send-email 2.43.0
 
-On 12/4/26 05:18, Hao Li wrote:
-> The call path __do_kmalloc_node() -> __kmalloc_large_node_noprof()
-> results in duplicate trace_kmalloc() calls.
-> 
-> Since __kmalloc_large_node_noprof() is a thin wrapper around
-> ___kmalloc_large_node(), call ___kmalloc_large_node() directly instead.
-> This skips the trace_kmalloc() in __kmalloc_large_node_noprof() and
-> eliminates the duplication.
-> 
-> Fixes: a0a44d9175b3 ("mm, slab: don't wrap internal functions with alloc_hooks()")
+Commit 94838d230a6c ("x86/microcode/AMD: Use the family,model,stepping
+encoded in the patch ID") made verify_equivalence_table() return early
+for Zen and newer CPUs because their containers no longer need the
+equivalence table. The early return happens before the table length in
+hdr[2] is checked against the container size, but the callers still use
+hdr[2] as a byte offset: parse_container() advances buf and shrinks size
+by hdr[2] + CONTAINER_HDR_SZ, and the late loader does the same with the
+offset returned by install_equiv_cpu_table().
 
-Closes: https://sashiko.dev/#/bug/linux-a862b54f-88e8-4e5f-b187-67f23315c7ca
+A container whose hdr[2] is larger than the file therefore underflows the
+size_t and makes the loader parse memory past the end of the buffer. On
+a Zen system a crafted kernel/x86/microcode/AuthenticAMD.bin in the
+initrd panics the kernel in save_microcode_in_initrd() before init runs:
 
-I know you found the problem independently before that bug was assigned to
-us, so just to complete the metadata.
+Oops:
+BUG: unable to handle page fault for address: ffffed101fffbf8f
+ #PF: supervisor read access in kernel mode
+ #PF: error_code(0x0000) - not-present page
+PGD 7ff03067 P4D 7ff03067 PUD 7ff02067 PMD 0
+Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc4-00571-g9437ee8b6cf6 #1 PREEMPT(lazy)
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.13.0-1ubuntu1.1 04/01/2014
+RIP: 0010:__asan_load4+0x50/0xa0
+Code: 00 00 00 00 80 ff ff 48 39 c7 72 43 48 8d 47 03 48 89 c2 83 e2 07 48 83 fa 02 76 1c 48 b9 00 00 00 00 00 fc ff df 48 c1 e8 03 <0f> b6 04 08 84 c0 75 3e 5d e9 62 7b b3 01 48 b9 00 00 00 00 00 fc
+RSP: 0018:ffff8880080dfb48 EFLAGS: 00000203
+RAX: 1ffff1101fffbf8f RBX: ffff8880fffdfc7c RCX: dffffc0000000000
+RDX: 0000000000000007 RSI: ffffffff80000034 RDI: ffff8880fffdfc7c
+RBP: ffff8880080dfb48 R08: ffffffff8129f15f R09: ffffed100101bf9d
+R10: ffff8880080dfcef R11: 0000000000000001 R12: ffffffff80000034
+R13: ffff8880080dfbe0 R14: 0000000000000017 R15: ffff8880080dfbe0
+FS: 0000000000000000(0000) GS:ffff8880e7930000(0000) knlGS:0000000000000000
+CS: 0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffed101fffbf8f CR3: 000000000448e000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ verify_patch+0x3f/0x1e0
+ parse_container+0x237/0x2f0
+ ? __pfx_parse_container+0x10/0x10
+ ? microcode_loader_disabled+0x77/0xe0
+ save_microcode_in_initrd+0x19d/0x2e0
+ ? __pfx_save_microcode_in_initrd+0x10/0x10
+ ? trace_irq_enable+0xe8/0x110
+ ? _raw_spin_unlock_irqrestore+0x35/0x60
+ ? rcu_read_lock_any_held+0x80/0xb0
+ ? __cpuhp_setup_state+0x167/0x1f0
+ ? __pfx_cache_ap_register+0x10/0x10
+ ? __pfx_save_microcode_in_initrd+0x10/0x10
+ do_one_initcall+0xca/0x420
+ ? __pfx_do_one_initcall+0x10/0x10
+ ? paint_ptr+0x3d/0x70
+ ? kmemleak_not_leak+0x2e/0x40
+ ? __register_sysctl_init+0x36/0x60
+ ? rcu_is_watching+0x25/0x60
+ kernel_init_freeable+0x1d8/0x420
+ ? __pfx_kernel_init+0x10/0x10
+ kernel_init+0x29/0x1f0
+ ret_from_fork+0x3ec/0x550
+ ? __pfx_ret_from_fork+0x10/0x10
+ ? __asan_storeN+0x16/0x20
+ ? __switch_to+0x2e4/0x6d0
+ ? __pfx_kernel_init+0x10/0x10
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
+Modules linked in:
+CR2: ffffed101fffbf8f
+ ---[ end trace 0000000000000000 ]---
+RIP: 0010:__asan_load4+0x50/0xa0
+Code: 00 00 00 00 80 ff ff 48 39 c7 72 43 48 8d 47 03 48 89 c2 83 e2 07 48 83 fa 02 76 1c 48 b9 00 00 00 00 00 fc ff df 48 c1 e8 03 <0f> b6 04 08 84 c0 75 3e 5d e9 62 7b b3 01 48 b9 00 00 00 00 00 fc
+RSP: 0018:ffff8880080dfb48 EFLAGS: 00000203
+RAX: 1ffff1101fffbf8f RBX: ffff8880fffdfc7c RCX: dffffc0000000000
+RDX: 0000000000000007 RSI: ffffffff80000034 RDI: ffff8880fffdfc7c
+RBP: ffff8880080dfb48 R08: ffffffff8129f15f R09: ffffed100101bf9d
+R10: ffff8880080dfcef R11: 0000000000000001 R12: ffffffff80000034
+R13: ffff8880080dfbe0 R14: 0000000000000017 R15: ffff8880080dfbe0
+FS: 0000000000000000(0000) GS:ffff8880e7930000(0000) knlGS:0000000000000000
+CS: 0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffffed101fffbf8f CR3: 000000000448e000 CR4: 00000000000006f0
+note: swapper/0[1] exited with irqs disabled
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009
+ ---[ end Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009 ]---
 
-> Signed-off-by: Hao Li <hao.li@linux.dev>
+Move the size check in front of the family test so that the table length
+is validated for every family. The type field and the minimum table size
+remain pre-Zen checks only.
 
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Fixes: 94838d230a6c ("x86/microcode/AMD: Use the family,model,stepping encoded in the patch ID")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
+---
+ arch/x86/kernel/cpu/microcode/amd.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Thanks!
-
-> ---
->  mm/slub.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5c33d1247060..5399f636be9f 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -5516,7 +5516,7 @@ void *__do_kmalloc_node(kmem_buckets *b, gfp_t flags, int node,
->  	void *ret;
->  
->  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE)) {
-> -		ret = __kmalloc_large_node_noprof(size, flags, node);
-> +		ret = ___kmalloc_large_node(size, flags, node);
->  		trace_kmalloc(ac->caller_addr, ret, size,
->  			      PAGE_SIZE << get_order(size), flags, node);
->  		return ret;
+diff --git a/arch/x86/kernel/cpu/microcode/amd.c b/arch/x86/kernel/cpu/microcode/amd.c
+index 6cdc410e75471..7b627848959dc 100644
+--- a/arch/x86/kernel/cpu/microcode/amd.c
++++ b/arch/x86/kernel/cpu/microcode/amd.c
+@@ -398,6 +398,14 @@ static bool verify_equivalence_table(const u8 *buf, size_t buf_size)
+ 	if (!verify_container(buf, buf_size))
+ 		return false;
+ 
++	buf_size -= CONTAINER_HDR_SZ;
++
++	equiv_tbl_len = hdr[2];
++	if (buf_size < equiv_tbl_len) {
++		ucode_dbg("Truncated equivalence table.\n");
++		return false;
++	}
++
+ 	/* Zen and newer do not need an equivalence table. */
+ 	if (x86_family(bsp_cpuid_1_eax) >= 0x17)
+ 		return true;
+@@ -409,11 +417,7 @@ static bool verify_equivalence_table(const u8 *buf, size_t buf_size)
+ 		return false;
+ 	}
+ 
+-	buf_size -= CONTAINER_HDR_SZ;
+-
+-	equiv_tbl_len = hdr[2];
+-	if (equiv_tbl_len < sizeof(struct equiv_cpu_entry) ||
+-	    buf_size < equiv_tbl_len) {
++	if (equiv_tbl_len < sizeof(struct equiv_cpu_entry)) {
+ 		ucode_dbg("Truncated equivalence table.\n");
+ 		return false;
+ 	}
+-- 
+2.43.0
 
