@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796414344;
-	b=rDWecfKJYQScnGSJB6WOcZ6zaRJhthQQvx3kJez1uftylgWZSXKRY1+LAalkU+KQQ39I
-	 2DOJMnBQsjYHTbEk6CwlokPxcyLnVV3igVP0f7jZW5bNqCulNYFxk8XOgDdTPMma0Uyt1
-	 AmelysOzoYXw5Rb1yVqA/KTDJpeZlRx9u5bGWXEecimziciuLi8tk3hPHkTycPPhjNpyd
-	 UIaw/rTAZJSmWkmCuIo2yZkSwSBInaX/WCnShhViaJLEaBSI6AMPMKODsd/lAjOXmYBWr
-	 EIq1d2Q4wMbsToOEHshM0cGnEXr2ZLiCyewyzVemDywRDtY5iqadoiP3wOTCLJlVGIQ==
+	t=1796414373;
+	b=YxxmU4vhR5vPl8K15j/tGxQ2PGhHbb+/cexgPsEBmoUTCzxMRdtYjlBHmG3DHHZbH7NV
+	 FJWcT40vggkQMEfiow1I1gcaII8ZAadvY/UZEtSTPhrLWuosptxHUYugxsLQ8SIBuiOOd
+	 DgtEoQ6nhvuzhjLG3CvoLVIjlKfdCgrWq0VSftaJ8xfci3ZuyBF1c2czWemsSNMti0IZO
+	 pHkQwSCB0zhK2BMe2G54nuj+7a0l9uHKugRPoTHejLFrOEs97cQUMZ/rjP51Rc2VexG8w
+	 45JmNTMt6T/eYUcOeYUViAwsVs+UbIxj5YUsvTWCOxaDamOVXUTDsQvtekKDsv+i+QA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414344;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=1B/s23WTM+Egck/Yfpy168INakWl6HiASFaLxAeWoRk=;
-	b=aHmtVPuCzuGZvO5FCQApUb2nbgOM/Kmi6kZ4GyxlkgC0jTlYEW4HErQTIVfxATnDy6kR
-	 e7mU4TgvLEqAO63hutT41bUSLTvAd5dW+8U+c9HlfpFotrEWE6cpbsEwvdaDQwb4qUFdw
-	 Ne1vq3Ec5pPBNMmGX0K5wialls20ZI3K5PoY7+4aiVOLSkkrwa54b4F/w876HMRy62NCJ
-	 k//uOdsYJrJS4t5AeH03W9mKNL9Q/LKIPYOdBvNmumdaMQVEXFp/x6VMKr0mvA5uz6jQC
-	 7wyEZ4HXoAfuqvnpBQqSgbkesVrsP98qeMEB92cBYkTpYIZU/1MI59o+39ztGdAmRjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414373;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
+	b=USs0fVp6E/vZGzeFBve2OuIHROaPkCzgcLRzG+tPeC9AkIpK91eu1UeFEr1PiH4RC6vu
+	 0yVDY0x96TdmkGddb8ei1GD2zi6LTfBuXGyz00u/wjWL8iyOSqJVAyonMFWstWOm5Iz5S
+	 jjz6fVQzmXpGIXaPL5Va37j9L5mDmOwUDKnl58fDjcLmXCdf4ZDfTjQO5+CmdY16gX6wf
+	 toaBpPdk7zOr8tkA0oYgMXX+vVFjA5y022w+mJQuOFFCb56mGJpZfiq0dhfPa02TzI1Jf
+	 tGqCFa0gAu9GXwovYxCrUDfPiyYVN+D3CEdkA3AdKQhGcsT4H5w8QAl2ZlXS/QzP/0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=ClSn5ARr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br3XR3fF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CD6606A335;
+	Fri,  4 Dec 2026 19:59:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Br3XR3fF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796414373;
+	b=EvhfsnK05dUvsNZ/lXV3O/8jH3J4DSdgBIyDf/kOZuPLNPzdu8KlKoykQboWn7YaoRLq
+	 bdtb8aEocFwqYWgDK+tmU943QqNlL9dj7jZGokjZylnq4LcNlJKlhP1Havy7rmeXgSkRJ
+	 iubdztRY2yKyTBxj2RiwJIc7NrSheWW9KZFSytoft6lHji5dNnCUjmA71sL+bP3r/C9S6
+	 9DfFEF2pwJTThgUKuUAkdhubxtslatjPqsmiVuPzendB0OTZtMMRP5DbjJW23eWLmUiEU
+	 hROc6gD2rMT7mn86raukJBOGQHRdVh9iTJrStK3P8zk5xmkkFBmUkWGDRr7dXAh+8hA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796414373;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
+	b=kj5fRe4s9cA2dodOc6dnGGEEY9r8IqCM6NrHSyH+BzOfm2E6C06ScEitcIM7+KJU3sQM
+	 /KJj+HlLMfSDYUNNTo2D+BWPAPA6f+KetLcAtm6bxnAHtUz2eYglPGOxZA8VUY5oegR18
+	 5Bt4Fi1JR6XcVlSAOuSALeXWeeavDQR2A2z9TfMzdaM05hmTgVC1s1Dkp5NyyFjlXNPkJ
+	 BQz1vk3OTaU4TvowvUpG8Jn66DnTm7HEk4dIqu0O0GLhOMLJirxphkOsVmdFhuKrF0RJ1
+	 Gh9BzDjnQkfiKLqsef9F2JP+DTS95ydeF6OynYUbUjTCpfOI/2rrcPKvBD/miUyLKZA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61B4606A322;
-	Fri,  4 Dec 2026 19:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A61B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=ClSn5ARr
-ARC-Seal: i=1; a=rsa-sha256; t=1796414314; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=KujFyiTcZxmLwgetc8x0Gche26BnuUHQG9altcG/1SbCFAMfCV/un3fZFlJAc2jllSZkYdRlK+20ZVukQ40vP1/qcHjOwo49DgDIxFBHUkUaIpjeoZUNP9cqppHF7d6Tm7xgqqf/8XbG2nWRQYewOevj7TQ6FQqjjtfkABC/2+0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796414314; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=1B/s23WTM+Egck/Yfpy168INakWl6HiASFaLxAeWoRk=; 
-	b=I93X1lXPVI8LJ4ragKrf6wm7fQlb6xSpYB5wM3BH7R3qKXQsKrZ+AZlUgPxHJiJ/00PBP0FQNntmUi3O7/+p/mP+USIcpJgWG8vEhLw6mW36CSERbWCbAWMmmmEJR04lu2EdDlc0D5r0TNi35h+UguNWGUZ5LhPTirg/hjcuj+g=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=ClSn5ARrH+7BwyC9rPN1omr8PrOiIa/QSbw2Uv+QifaV41JUaW1gn8uZILyPMQCZj5YzYG5pZC5aFeW7agjC9YBO/NB1sRykZ8Z4js1x/Cj5FmJDGLDCU0ULCZuOGBTZuszF9CfN1/n2mhATvNXW/m8yiRnA23iiVdD9hsqLXeQ=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=1B/s23WTM+Egck/Yfpy168INakWl6HiASFaLxAeWoRk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1796414312058499.330285277331;
-	Fri, 4 Dec 2026 20:58:32 +0100 (CET)
-From: Igor Velkov <iav@iav.lv>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: iav@iav.lv, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Jianqun Xu <jay.xu@rock-chips.com>, linux-gpio@vger.kernel.org, linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] gpio: rockchip: restore the bank registers after hibernation
-Message-ID: <20261204-re-v2-gpio-rockchip-hib-gmac-boot-kernel@iav.lv>
-In-Reply-To: <20261108-re-v2-gpio-rockchip-hib-dbclk@iav.lv>
-References: <20261108-b4-gpio-rockchip-hib-v2-1-27d3d510cb73@iav.lv> <20261108-re-v2-gpio-rockchip-hib-dbclk@iav.lv>
+	by smtp.kernel.org (Postfix) with ESMTPS id E544A1F00A06;
+	Fri,  4 Dec 2026 19:59:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796414372;
+	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Br3XR3fFXfq9SQxKNLvbaKtq8jl7KNWNS127YqZ5Mx45SFN5+HUeKK6/XXvqq7TbN
+	 SWqgBdDFMaL1LiVLMDcrFNWqi6yY5mhu2waRLXWFzrI/TgxAz9N4sMequyUk/KOCiz
+	 x1vV14vwkkqgL5Mg5Ymzdbd9Q4C97uVa8KaaKV2XqT+48MikO2dI8j94Zhb+2TIqUr
+	 4JYDkDlQ9rWRSuokBnpzUyCGZfZLfbF81GOqnnovORYiirsu4hXBXpEXxpvcCLzWQN
+	 QRTZnwCF1Ww+KA4oDqbClw0QxYZfcblkZZh0PITeKvvR2KILFtSqEnSaMjeq0KZdOJ
+	 rJ2v6vvjrQ86w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6E8AE50010;
+	Fri,  4 Dec 2026 19:59:31 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Fri, 04 Dec 2026 22:59:31 +0300
+Subject: [PATCH v7 2/3] dt-bindings: interrupt-controller: Add Cortina
+ Systems CS7542 peripheral interrupt controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,26 +83,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Date: Fri, 04 Dec 2026 19:37:05 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-cs75xx-intc-v7-2-c5e6e23a1a8c@gmail.com>
+References: <20261204-cs75xx-intc-v7-0-c5e6e23a1a8c@gmail.com>
+In-Reply-To: <20261204-cs75xx-intc-v7-0-c5e6e23a1a8c@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796414369; l=2391;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=jD8hrhg8hRRxc3PKTmHsPeFKxEokD4uGAIkAKwH8FAU=;
+ b=vVbTN1o/0jC7G+ZPZ/mywRIJ7ErWobV8Xj3fJPsj0ZycaItTL/HG1yMceTQs6DnhjCPAicpWU
+ D9QHk2pSVKSBbgxJlo001Fyhl/QYfV+gbzAgtr/1f3zCHe32tD7MdY3
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Heiko,
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-A correction on the gmac part: the boot kernel closes those gates, not
-the power cut. WoL is set by NetworkManager in the image only, so the
-boot kernel's rk_gmac_suspend() powers the gmac down, and the image,
-which kept the clocks on, cannot know. On ODROID-M1, with power/wakeup
-enabled in the boot kernel, the gates stay open and the link comes up.
+The low speed peripherals of the Cortina Systems CS75xx SoCs share one
+GIC interrupt. A small controller in the peripheral register block
+reports which of its 15 sources are asserted and allows masking them.
 
-So after restore the gates are whatever the boot kernel left. For v3 of
-the GPIO patch I see two ways: clk-rockchip writes its gates back after
-restore, as at91, tegra210 and ti do with clk_restore_context(), and v3
-leaves the clocks alone; or v3 re-enables the debounce clock itself, and
-dwmac-rk and other drivers each need the same. Which do you prefer?
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../interrupt-controller/cortina,cs7542-intc.yaml  | 57 ++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
-I can send a patch for rk3568 and rk3399 that saves and restores the
-gate registers like rk3288_clk_resume() does, tested on ODROID-M1 and
-Helios64.
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
+new file mode 100644
+index 0000000000..2963acaf7d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
+@@ -0,0 +1,57 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interrupt-controller/cortina,cs7542-intc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 peripheral interrupt controller
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The low speed peripherals of the Cortina Systems CS75xx (Goldengate G2)
++  SoCs (two software interrupts, two timers, the AXI bridge, SPI, the five
++  GPIO banks, I2C, MDIO, SSP and the random number generator) share one GIC
++  interrupt. This controller has a status register showing the level of the
++  15 sources and an enable register to mask them. The sources are cleared in
++  the peripherals themselves.
++
++properties:
++  compatible:
++    const: cortina,cs7542-intc
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  "#interrupt-cells":
++    const: 1
++    description:
++      The number of the source, 0 to 14. All sources are active high level
++      interrupts.
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-controller
++  - "#interrupt-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    interrupt-controller@f0070004 {
++        compatible = "cortina,cs7542-intc";
++        reg = <0xf0070004 0x8>;
++        interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-controller;
++        #interrupt-cells = <1>;
++    };
 
-Igor
+-- 
+2.53.0
+
+
