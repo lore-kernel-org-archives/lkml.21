@@ -1,63 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413372;
-	b=P1JKeeoBrWhNuM9oJaoX8TBO/iiCBaczJBeruwqPA9QVc8T8k7RKY0Cf3ewCOq5Ws5MD
-	 n3jK+KIopl7RVyVBnrZ7WPxitGQYl71oVHvkOeWLtgw4nsgyhm6dOdOTOYujN6OYPlBMP
-	 /GjpJS8Jko+Q/1OmgVLP/tugauLRLSLjyrLWn/L+CfmT7jD5xQL9MUt1eh7sYvLjvF7UX
-	 h/b0Kntwtl6gAW2X+rwMS9SkpvTj02uX//bRQ+PxquAB36JdOiGDPimsOVzrahnTN6ato
-	 IlfPyzwhjhJDd/rd9o2RBLAjPWT8GLCdifME3dryYFNyu1HuvIF6wGCW1RUr2SFaIvg==
+	t=1796413397;
+	b=YeIv8HlAfg8yraLHIy3/iBuQHjGCB4jTxSTJRm+GaH7Fc2f+age8KQ73pp9L514NLO8C
+	 C0o6k0YJ9kNpPltL0Xos149WtgsGUj4frCNLyMPtMKEda81BkgmgAzMXJaKaMOFbIFQsR
+	 mtXh+/L+S/5CnDGBuIyYvkRYKIFazsIycIgf/FeUvPT05ydItouWJaGcssZn7nlFd06Pb
+	 P2Z5NMRMpcN7uK75yEz5pGwrfVIMG+VVAHpNn/s1mqDA5iq0AQcLH3aHMjYOPsrBqQdPf
+	 W4tZvTzWcHAWHDW5K6v07XT3adfV7w2Im/tDJOgL9DB/V8Mn7lX/cWo97+A9F1+jeZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413372;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3KEIlWtnYhAx6DSRxY+zc11ZCZt/Z/vkldh3OysLfpY=;
-	b=ArSlouobBCNpzk4BCBP2cZYLALgIhbHe2GU2ybFLX/hS/r2Tt0dwx2lyWWtxZ6T+6Hf+
-	 KEWsXjVknMyUZv+C510bZ1aLXhjisWkSvvfci8MLigZl1az11GbjK5duArHksD7hqyzeq
-	 ClIw9T4L2Bp+WUOYwUkoRJiVvpJW9z2ZQeb623HA5aNtGfbv0bqbsFixbxzYviyDpnbJC
-	 ya2tyRF3QUiNX5Meye8NMjMCeukwy9YRnZ74EvPegaAlzcNCa2qZGBBX+UgQw90MzGB7p
-	 22YL1zR7XniT978WO0vku3eG4rKyTkSHWO6u01YISzyVl5jI/Avw+bUNsRN5TTHlHPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413397;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7WJyF5YjZ44ffh7VuQjmuR6S0QjuLaEu27o35eRYW2o=;
+	b=nza014U76DSf5De7UPq6lSZjbqwb92TB0AwqXjk9qM9EGwUIYPtWaTed0PudbazYknko
+	 zL1aNSRzlZwIc1OPJchblbyEbWXYGbRo4askekpjTY02sToaenjKBKP9Oz+y7yD1K8YnS
+	 1XKOsp7NzEOsy2DYS16ffXRi/8Ap/FWetw0Bx1ufKehguZXGpUhiVjeYSt14jTJNXMgeq
+	 DMeeRM6OH7whF6r6DGyJV+kOPqEHp61A8L/uJo9h1UCgx/ttY41CUOkrpcPFL3qA4ZmY+
+	 v+2La4FJ9ma7SawhEAP3kH8d8UoeCBcv1Ph6YkYznOotVjXCmy49n5U2zLV4pQWe5eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNMVjuh2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152A460A6F75;
-	Fri,  4 Dec 2026 19:42:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNMVjuh2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1425A1F00A25;
-	Fri,  4 Dec 2026 19:42:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413371;
-	bh=3KEIlWtnYhAx6DSRxY+zc11ZCZt/Z/vkldh3OysLfpY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nNMVjuh21myY2/N+RkTTeOePriptDZC79EGKjcDUfDdMXE6BGcHzvK/2Hg7ZeROLp
-	 w0tXiQwuilrnkAk5pFXtKa6tYDMzqUQiiIWlH3vY41QHrsN8jT3eAbq2qXFFuTSdQa
-	 SCR9xV6e13SMM/R3LdturApx4LTHPJkJXYdIeSJkoE7InyfwLri7IoILEC3waGts8M
-	 kBsJu45IiRtSLI7XHTxM0kZZC7GsPQ+sPLNSX1WIMgE8g1SmYICLtNOKrw/nwJIPOz
-	 IWBEIqpzpqH7x3fMPKsjd1RjEJC11yoZUmfRaotzOr/TrXu4YOrgUfsXTHgmg9JRsS
-	 XSOgA9A+MjzdA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>
-Cc: Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	quic_mohamull@quicinc.com,
-	quic_hbandi@quicinc.com
-Subject: Re: [PATCH v4] arm64: dts: qcom: shikra: Add WCN clock to wcn3988-pmu node
-Date: Fri,  4 Dec 2026 13:42:25 -0600
-Message-ID: <179641334332.1124094.5137950993212139754.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261005-bt-wcn-clk-enable-v4-1-efc9f9be9119@oss.qualcomm.com>
-References: <20261005-bt-wcn-clk-enable-v4-1-efc9f9be9119@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9DB606A68F;
+	Fri,  4 Dec 2026 19:43:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9DB606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1400:b6fc:d47b:9d03:18f3:eea3]
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xZZBX-00CjxZ-00;
+	Fri, 04 Dec 2026 20:43:11 +0100
+Message-ID: <02e18efb-3579-49f0-9277-77f9f3977c2f@phrozen.org>
+Date: Fri, 4 Dec 2026 20:43:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,25 +47,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
+To: Lee Jones <lee@kernel.org>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?=
+ <ukleinek@kernel.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>,
+ devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-pwm@vger.kernel.org, mfd@lists.linux.dev, Rajeev.kumar@airoha.com,
+ upstream@airoha.com, Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+References: <20261201194434.3132187-1-john@phrozen.org>
+ <20261201194434.3132187-3-john@phrozen.org> <axErH3IMK3iNrQt9@monoceros>
+ <20261203161833.GL98551@kernel.org>
+Content-Language: en-GB
+From: John Crispin <john@phrozen.org>
+In-Reply-To: <20261203161833.GL98551@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 05 Oct 2026 15:18:09 +0530, Yepuri Siddu wrote:
-> clk_smd_rpm_handoff() votes both active and sleep RPM resource states
-> for every clock, keeping them non-zero until a consumer takes over. On
-> Shikra, the BT WCN clock was surviving on these proxy votes. With proxy
-> vote removal on QCM2290, the sleep vote is no longer held, which means
-> the WCN clock must be explicitly declared in DTS so the wcn3988-pmu
-> driver can manage it during power sequencing.
+
+On 03.12.26 17:18, Lee Jones wrote:
+> On Thu, 03 Dec 2026, Uwe Kleine-König wrote:
 > 
-> [...]
+>> Hello,
+>>
+>> On Tue, Dec 01, 2026 at 08:44:33PM +0100, John Crispin wrote:
+>>> +#include <linux/array_size.h>
+>>> +#include <linux/mfd/core.h>
+>>> +#include <linux/mod_devicetable.h>
+>>> +#include <linux/module.h>
+>>> +#include <linux/platform_device.h>
+>>
+>> Please don't include <linux/mod_devicetable.h>. I work on removing that
+>> header and <linux/platform_device.h> already gives you of_devcie_id, so
+>> you can just drop it without the need for a replacement.
+> 
+> Note that, for one reason or another, the original patch is not in my inbox.
+> 
 
-Applied, thanks!
 
-[1/1] arm64: dts: qcom: shikra: Add WCN clock to wcn3988-pmu node
-      commit: 56f13745d32f63d5a4ad1c7f7966a85c9cde24ea
+Odd, you were on To and the server took the mail for your address.
+v2 is out now and has the patch again as 2/3:
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+https://lore.kernel.org/r/20261204193857.3801624-3-john@phrozen.org
+	John
