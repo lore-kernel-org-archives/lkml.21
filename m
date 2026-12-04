@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379004;
-	b=i9r5MmrJ3ARiu/4iblRBtGdHWat/qlreMEQk28DZ/9mfho0jaFzFb3Ln1MEu1D8FAwDQ
-	 9d4cJ+kWYXa2i6LHLPBEldFJLArAoaweogiJQ6LcvN4XwUBaR6HE1SGSg4D6MxdYBVJ0T
-	 eEODa6d4fzjq+NEOSkvE6ARfC+Rv0ANRYjyAw6ycEbDZpRyM0IRNupsULm+VaftUxJ1cL
-	 2yeuC+hj04X6at8f3XARye324z113/rkPENxPlc2zGLayhjRujT7mEuAfhKL8glXaZ4DG
-	 APjs5JVxowsDj6JjbE77OqJDJAZRz0eSBSw6A2H5Xtm4TWPAgfPXgBK8CV+TmJwby9A==
+	t=1796379006;
+	b=0n3a1+67t+Vo3cdoGFxO+RL2DE7dThsTbVIwHUH9JP7+lqvmE1mEKYcQJGFTWJj5hR4/
+	 H0AMJwccS3C41PiKfPX/V8st1xDb0shGpu+Di2MPBa+KOE1aTA+Hk0gE2SFLI6QfMJsMq
+	 /IlrA14ghyi6hWFbxztD2Cgcg7npEyTwPw3KFe9UdDcRJq97bfntOv4AEhNBhttR0j/iA
+	 EIOJMM/5yGIrn73KJq4k/KcIgPeBIEhf/gViDKjTUzCnhIbAgQ2mSg6oKpEV5VISDESmP
+	 Mlvm1SnomqYiJjFwMhshXAjUPL/uSEbEQAWvbLOmw7kkCxkC9vsby2nV3dxZ20+zB5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379004;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
-	b=39CZ1msL5uWKykz5GS9EAarY3qi6ZsiH5d4EEFTFmrssZ4YJMdnMK2zhTa7s309tps/z
-	 csZJp91VbJuUaPMk5GTanuNrBz4O4d2nLIpKqww7i1hVKtmLjraMRVLF5vzl6AlgmvvkZ
-	 Rus8UUIvWJaVY9ElQFfIaEVG3zYNeq3Tz1RF1b7dhx3UdPiWUg4Oq3T4l/4L+a6DsdCxc
-	 9cblhB8haxmyu2rt5dYRw3wtXWCsVuUKDtlUz8/aUYNoNO390X+anTQS7iHFfuZU2zJv6
-	 ErqGayWJ6yuzlkashVZG/0O2TdLR4mzcEKYON06/cjS++9P/a5rNq7bHTqDd+SnDj5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Ut4P2qBskdSPhH6p6bQZeQET7ORC8FhpKpY4Ux1MVu4=;
+	b=jHGGytU7oZ97xZYFoSvjxLnbF3y47PMMm1KnQHhHmSMD5puteK9y+lYJJBjZrJuDalQL
+	 tsIAaZ6jrx6fOijE5y4o7xWRhiuKCjtNqiMTt1l8toRlM4YaX1liZs9HNgwZ/RDx+uBih
+	 LS1K7ba/18Vnaat4/QLvwajZZ6veyTbNBzNuSv8J74vv2ClYJIgwHmBkfrQYM+bMXWMB2
+	 1Byf/3st5a68786vCD/a2LTyqN83EM6PEcSBBF+yDbYlxrrdpy9e654Fkwfm1/dfuBqlo
+	 FNzZgdMmzGsjaTX6GtDeHtQyOWJspFYeoQCcP+LMRpcS9qy/g3c3nWt2kgYER5c7baw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgBR5rV4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F2C3606A32C;
-	Fri,  4 Dec 2026 10:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F2C3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8E1606A333;
+	Fri,  4 Dec 2026 10:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EVkUY2at
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796379004; x=1827915004;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=U3hKJyZdrARjvX9R8URbfNBSwKrf1tsHww8UENjJu3Q=;
-  b=EVkUY2atFYtP6PQbUO35GyykMRo3ggajHFrBz79nvA34Wr49/uNEqZev
-   7XH8KZfwVc9vXmX5WtjZkg0UyHFsxmMtszQzaTTg4QVNlil1jo04Thqko
-   UiTz3pgoUqKCBADic7t3oKRrFL4EHzwJORDmb/+PdSrX9xjP/FadSXy+f
-   6ywSseZhEseO4af3tr2BLNRu2TVReEaUKyoN2X5l4FmjPkfVUQRO7uc93
-   axPYpV0CVtQNUFM4M286lMsRJ3RY5Zon/5bdlEl9pS/U821/DbjpYXyef
-   UlsyNoldqhRjTieeCh3O9xuKog3fJfftrqItUF/wqM4cBC6kdtQUbygtp
-   Q==;
-X-CSE-ConnectionGUID: 5S/URsHWRFqQokq6hkcVFw==
-X-CSE-MsgGUID: 2lUvIIAHR9+j8bGd2Ix+vA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5374459"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5374459"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:10:03 -0800
-X-CSE-ConnectionGUID: uDXNhtHOTxi8/xP041Ed6Q==
-X-CSE-MsgGUID: fbuOnoc0RGOFKYaW6QTJPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14620088"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa010.fm.intel.com with ESMTP; 04 Dec 2026 02:10:01 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 55BDF98; Fri, 04 Dec 2026 11:09:59 +0100 (CET)
-Date: Fri, 4 Dec 2026 11:09:59 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: iasnezhkov@gmail.com
-Cc: gregkh@linuxfoundation.org, hdegoede@redhat.com, sven@kernel.org,
-	j@jannau.net, Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: roles: serialize registered checks and
- unregister under sw->lock
-Message-ID: <axKRdxbxbLXY5ytH@black.igk.intel.com>
-References: <20261130154304.90482-1-iasnezhkov@gmail.com>
- <20261130154304.90482-3-iasnezhkov@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgBR5rV4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB941F0092C;
+	Fri,  4 Dec 2026 10:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379005;
+	bh=Ut4P2qBskdSPhH6p6bQZeQET7ORC8FhpKpY4Ux1MVu4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=CgBR5rV4SqKKge4TdQPrP5cS3vCMNlQEtT3TfU5sECuer8UdQAIRYoSImNEvyoc9T
+	 ar6H4cvybEQ87Wb8UaTeD2dPoa5EsBwEVEN24CXU79WuRG1KzYKdgvxNY94NE+Mm31
+	 QWSd8N/0gkPIGHNUvCnOwPdXSamd4iHaY5e7xwWAgEKMw0Ep2VFPfdW30MuX3GLUpJ
+	 ZyN+GIoNc5rzQH67f5z6dX/OHBbUDvCaSSn07jyIF8fqR4LU8VI9xYXulpQML2U6NE
+	 sQwSm0eIjnaY6wWWLnmP9+yFIPzDcpmzuIm7W3v+SmDgzgYMvd6et7CiN66LrvKRrf
+	 0hwM7hfxgPMew==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C713808236;
+	Fri,  4 Dec 2026 10:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,130 +53,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130154304.90482-3-iasnezhkov@gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] fsl/fman: Fix device reference leak in fman_bind()
+ and
+ fman_port_bind()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179637900465.987530.13138491721715132238.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 10:10:04 +0000
+References: <rc-b1-20261110-vc-176-5127b53b8eab@gmail.com>
+In-Reply-To: <rc-b1-20261110-vc-176-5127b53b8eab@gmail.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: madalin.bucur@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ sean.anderson@linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Mon, Nov 30, 2026 at 03:43:06PM +0000, Ilia Snezhkov via B4 Relay wrote:
-> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Hello:
+
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Thu, 26 Nov 2026 20:25:02 +0800 you wrote:
+> fman_bind() and fman_port_bind() call get_device() and return the
+> device's driver data. They keep the reference even when the driver
+> data is NULL, which happens when mac_probe() runs before the FMan or
+> FMan port driver has set it. mac_probe() then fails and drops only the
+> reference from its own of_find_device_by_node() call, so the reference
+> taken by the bind helper is leaked on each such probe.
 > 
-> usb_role_switch_set_role() and usb_role_switch_get_role() check
-> sw->registered outside sw->lock, while usb_role_switch_unregister()
-> clears sw->registered without acquiring sw->lock.
-> 
-> A consumer can observe sw->registered == true, be preempted before
-> acquiring sw->lock, and still invoke sw->set() or sw->get() after
-> usb_role_switch_unregister() has returned and the provider driver has
-> torn down its state. Likewise, an in-flight callback already holding
-> sw->lock is not drained before usb_role_switch_unregister() returns.
-> 
-> Move the sw->registered check inside sw->lock in both
-> usb_role_switch_set_role() and usb_role_switch_get_role(), clear
-> sw->registered under sw->lock in usb_role_switch_unregister() so new
-> callbacks are rejected and in-flight callbacks finish before teardown
-> proceeds, and document the lock-ordering contract on
-> usb_role_switch_unregister().
-> 
-> Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-> ---
-> Changes in v3:
-> - Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
-> - Move the AI coding assistant note below ---.
-> 
-> Found and drafted with an AI coding assistant.
-> 
->  drivers/usb/roles/class.c | 19 ++++++++++++++-----
->  1 file changed, 14 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
-> index edec139..ce23e95 100644
-> --- a/drivers/usb/roles/class.c
-> +++ b/drivers/usb/roles/class.c
-> @@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
->  	if (IS_ERR_OR_NULL(sw))
->  		return 0;
->  
-> -	if (!sw->registered)
-> -		return -EOPNOTSUPP;
-> -
->  	mutex_lock(&sw->lock);
-> +	if (!sw->registered) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
+> [...]
 
-Sorry, I failed to notice this before, but with guard(mutex) you can
-avoid adding the label.
+Here is the summary with links:
+  - [net] fsl/fman: Fix device reference leak in fman_bind() and fman_port_bind()
+    https://git.kernel.org/netdev/net-next/c/8a3d0368f58e
 
-        guard(mutex)(&sw->lock);
-
-	if (!sw->registered)
-		return -EOPNOTSUPP;
-
->  	ret = sw->set(sw, role);
->  	if (!ret) {
-> @@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
->  		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
->  	}
->  
-> +out:
->  	mutex_unlock(&sw->lock);
-
-Then just drop that mutex_unlock().
-
->  	return ret;
-> @@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
->   */
->  enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
->  {
-> -	enum usb_role role;
-> +	enum usb_role role = USB_ROLE_NONE;
->  
-> -	if (IS_ERR_OR_NULL(sw) || !sw->registered)
-> +	if (IS_ERR_OR_NULL(sw))
->  		return USB_ROLE_NONE;
->  
->  	mutex_lock(&sw->lock);
-> +	if (!sw->registered)
-> +		goto out;
->  
->  	if (sw->get)
->  		role = sw->get(sw);
->  	else
->  		role = sw->role;
->  
-> +out:
-
-The same here.
-
-Thanks,
-
->  	mutex_unlock(&sw->lock);
->  
->  	return role;
-> @@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
->   * @sw: USB Role Switch
->   *
->   * Unregister switch that was registered with usb_role_switch_register().
-> + * Callers must not hold locks acquired by the switch's ->set() or ->get()
-> + * callbacks.
->   */
->  void usb_role_switch_unregister(struct usb_role_switch *sw)
->  {
->  	if (IS_ERR_OR_NULL(sw))
->  		return;
-> +	mutex_lock(&sw->lock);
->  	sw->registered = false;
-> +	mutex_unlock(&sw->lock);
->  	if (dev_fwnode(&sw->dev))
->  		component_del(&sw->dev, &connector_ops);
->  	device_unregister(&sw->dev);
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
-> 
-
+You are awesome, thank you!
 -- 
-heikki
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
