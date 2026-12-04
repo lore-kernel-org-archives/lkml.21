@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370662;
-	b=N7Z9RIr/0DeG9U2XHnnljNKpbcjXcXdsanPqG1XHjNTuKkily6qfln7g+VZYPKVr5Z6I
-	 xvHrsZtosK9/zx7MzkbkBQCcpfD6qKCdVbm+yAY90+7Mj0SSQy2oY7vWfp3YpGn2wTt2K
-	 O9PHzZmAlCtc7vld4Yjkvtae2wHfSzw9jc34wPS2bo9pNJTXkzcjxnWm3Y740jLvdh/uI
-	 FgwqM0nP3N0HrZ83Wpz7INLzK2i2t0MXdy3FC/EXzjD1QYzDCAMGsE+1uA+Lm1P6AHN7Z
-	 eTO0dZOlqo3QSJHfDotqpskxVAXTEZaT47Lmx6c6PQA6yawtRN5S62VOlCuuSVw/sew==
+	t=1796370667;
+	b=H3pQd2eft+rOE8A6XH4cKWtn0lWDSg2vdPnrPMUl3MiMza9KJmm4u+hPDD+wRHxVz2jQ
+	 15VG8eoS+c+VcPTUIKori4tKC3XAWFOS+cqk4V0uksq5GidYSzirCr3LGOFNWcTdL9pMw
+	 w52fnbkJwg0/CUHpHOXX3HANpaydJ5MPvP7m94zaZ7at0AjBiFCoa63QKrdKk4FEiNEZO
+	 +0SxZJrvsnHecMUyyHpB9rGTa9z0+ee6JgHS55O6rlCpra9AC7oUVUS6z4vuwkhaDEmJA
+	 9HWzZj/AVX9MnLqU5Qh176HBZhL47xy+udtkMzvXN5FjtRkK08/zwt53yfCLKt4PWQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370662;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dFcKv4ocPOD5ezkh3P5RWyOwM1Uugkqkv1ugGcphHAU=;
-	b=zFu1sZvMDzAgcoCDIdA2tUN1EgRxj45LYz7jWmhvCHbRFe6YLhW9ZJMIIaTN0UePRcus
-	 aYNy5YdOUia3oirq9r4ZyE9i0Z4vtEey89KHCPkfkrBuaieYJHiCBvo/PFex6MWAlfoAB
-	 qLzoeY5G/Ia4ZYc82ugxyeoINkxTUXXzFn1A6Te7xd7cP9Y1MWCzKePy3gZW5BBQdAvVu
-	 JbLQXZOw6f1OBiP46a7Ec/uHKIZ3RhqitNehoMqGUUMOiNsFyk1elefEpVbHbA2Ydbewp
-	 xN0Cw7d6H9zar+B1N6dQbyqrQZiG+xk1Gig7bvdRdjPt1BtLTZSRIEnn4MQRM3Rxbrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370667;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=KMxCZo2wMkHnkPJ9pF0wlnoC+znkwoKC0/qYEOBDAh0=;
+	b=AWwaaU68OHjDwkLitVRHshWkIJaXhr8li/bl7zww9bs4rYIPZtAY0Hh4nmwP1HmUk2uC
+	 vkmgNDTpDFb3ydII+8kTtXVrMDy5gan1LnK1Lb1rcc4ZMNFc3Uk+EHT30I2hNgZ2zKGYz
+	 ZrCvBf+Bo8Gl1+mNO6qX4iqRpq1iPgdVo3w32WaAISvt8NjKjkOKrHcVZJlyaeznnbqvd
+	 hNbfZItNZSairLseeVKvIvTd1/4typoFlGqL0L6YIstPi2JD1QWAFYD/TOie5aBt/Q1Xu
+	 vHXqI9DAC83qPg4XMnHE6UNV5JqcXeMEk22W8XpPMM8wmYA3UCwYRiuhFKo9kvAgIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6iSrJGn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cDYSKXRf;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84368606A32C;
-	Fri,  4 Dec 2026 07:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD69606A693
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD69606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6iSrJGn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7C41F000C2;
-	Fri,  4 Dec 2026 07:51:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370662;
-	bh=dFcKv4ocPOD5ezkh3P5RWyOwM1Uugkqkv1ugGcphHAU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P6iSrJGnuWsDxvy86EJg0nChj4IH1PZunPAfbPl5DazpwoMhLtfNskTw0vIR3CP1I
-	 hPpJsC8cVAXlUs9ZgSuNxg0sq50yS+rjZOhIcKU7nLpRNztWQY2EcWEmJl+Vs+9CvW
-	 HNNokVrMb/bT1utvTKgOjCfoWxJxEv/LFIGhqXF0/+sUdyWsQrYoEKCkC9lb18pO2f
-	 Y01QSk+NYD+u8SnWNxBe692OWiRWJq45l3mxkH/cSx6NHoNJAPBll/RMWao+zdWvXE
-	 1z6SIkfuoW2u6k8NAFSWa4t2ZIGlT67jx9Qh8UG0r6Rn9O4dLwoYISRKr60PfEVrGU
-	 i7ARLpldcXtDQ==
-Subject: Re: [PATCH net-next v2 1/5] net: dsa: mt7530: disable regulators on
- switch teardown
-From: netdev-bot+sashiko@kernel.org
-To: wanghr2026@mail.zgclab.edu.cn
-Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 07:51:01 +0000
-Message-ID: <179637066109.3146.17558378695130953570@kernel.org>
-In-Reply-To: <179628050300.1224.2498848542937309110@mail.zgclab.edu.cn>
-References: <179628050300.1224.2498848542937309110@mail.zgclab.edu.cn>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cDYSKXRf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=KM
+	xCZo2wMkHnkPJ9pF0wlnoC+znkwoKC0/qYEOBDAh0=; b=cDYSKXRfYqTRsoytM2
+	CADp5znyQ6ZVfm7gROO6+bjRfAS3dKXWzUsiK/4SJ+IPP/qAcxeA5Hlccd98UYIX
+	KLFvCgWyZO2+fQYQ+qe9MUkxQ8zsubtRLljCewMQWpBqsXzzl1bToH8dKa1aSWK9
+	pbtjvjafWqMAJMONwo/+mJP0I=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S2;
+	Fri, 04 Dec 2026 15:50:48 +0800 (CST)
+From: Xuewen Wang <wangxuewen_ky@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v7 08/31] ntfs: report runlist and cluster allocation metadata errors
+Date: Fri,  4 Dec 2026 15:49:01 +0800
+Message-Id: <20261204074924.3927421-9-wangxuewen_ky@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,112 +65,511 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3ZFy8Zr1DXw47Ww48Jr1kXwb_yoW8Wr4DWo
+	Zxur4Fvw4vgryYy34Ykw1fXas8ua9xC34DJF4rCr1qkF92qw4DKa4xJw13Way3u3yFgFn0
+	vr17Jw4FyF1vyF9xn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRgIDFDUUUU
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC7xixmmsScNjGrwAA3k
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Baolin Liu <liubaolin@kylinos.cn>
 
-Low priority / nit picks for your consideration:
+Runlist mapping and cluster cleanup can detect invalid mappings or
+failed recovery without reporting them. Report malformed mapping pairs,
+missing extents within allocated_size, and failed bitmap or allocation
+recovery. Preserve valid sparse holes and EOF.
 
-- [Low] mt753x_teardown() (drivers/net/dsa/mt7530.c) now turns off the
-  MT7530 core and io regulators (regulator_disable(priv->core_pwr) /…
+Use EFSCORRUPTED for corruption and propagate it through mapping callers
+and an LCN_EFSCORRUPTED sentinel. Keep allocation and underlying I/O
+errors distinct, including when freeing clusters. Do not interpret a
+failed extent lookup as proof that the remaining extents are missing.
 
---
+Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+Changes in v7:
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
-net: dsa: mt7530: disable regulators on switch teardown
+ fs/ntfs/aops.c     |   2 +-
+ fs/ntfs/attrib.c   | 123 +++++++++++++++++++++++++++++++++++----------
+ fs/ntfs/bitmap.c   |   2 +-
+ fs/ntfs/lcnalloc.c |  17 +++++--
+ fs/ntfs/runlist.c  |  16 +++---
+ fs/ntfs/runlist.h  |   1 +
+ 6 files changed, 121 insertions(+), 40 deletions(-)
 
-This moves the MT7530 core and io regulator disable from mt7530_remove()
-to mt753x_teardown(), after the stats polling work is cancelled. The aim
-is to turn off the regulators of a switch that is torn down because a
-sibling in a multi-switch tree failed setup.
-
-> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-> index d5a199293f78a..c2f12ae2c6d7b 100644
-> --- a/drivers/net/dsa/mt7530.c
-> +++ b/drivers/net/dsa/mt7530.c
-> @@ -3237,9 +3237,22 @@ static void
->  mt753x_teardown(struct dsa_switch *ds)
->  {
->  	struct mt7530_priv *priv = ds->priv;
-> +	int ret;
->  
->  	if (priv->bus)
->  		cancel_delayed_work_sync(&priv->stats_work);
-> +
-> +	if (priv->id == ID_MT7530) {
-> +		ret = regulator_disable(priv->core_pwr);
-> +		if (ret < 0)
-> +			dev_err(priv->dev,
-> +				"Failed to disable core power: %d\n", ret);
-> +
-> +		ret = regulator_disable(priv->io_pwr);
-> +		if (ret < 0)
-> +			dev_err(priv->dev, "Failed to disable io pwr: %d\n",
-> +				ret);
-> +	}
->  }
-
-[Severity: Low]
-Is it safe to cut power here while resources registered by mt753x_setup()
-are still live?
-
-stats_work is the only thing stopped before the regulators go off. The
-regmap IRQ chip, the internal MDIO bus and the GPIO controller are all
-devm-managed. They are only released when the driver unbinds:
-
-mt7530_setup_irq():
-	ret = devm_regmap_add_irq_chip_fwnode(dev, dev_fwnode(dev),
-					      priv->regmap, irq, ...
-
-mt7530_setup_mdio():
-	ret = devm_of_mdiobus_register(dev, bus, mnp);
-
-mt7530_setup_gpio():
-	return devm_gpiochip_add_data(dev, gc, priv);
-
-The commit message describes a case where a sibling switch fails setup and
-the tree is torn down:
-
-dsa_tree_setup()
-  dsa_tree_teardown_switches()
-    dsa_switch_teardown()
-      ds->ops->teardown()
-        mt753x_teardown()
-
-Here the MT7530 probe has already returned 0, so mt7530_remove() never
-runs. The device stays bound and the chip has no power, but the parent IRQ
-handler, the MDIO bus (mt753x_phy_read_c22() and related accessors) and
-the GPIO chip are all still registered. Before this patch the rails stayed
-on in this state.
-
-mt7530_setup_irq() sets TOP_SIG_CTRL_NORMAL so the chip drives its INT
-pin. If that line floats or reads as asserted after power is removed,
-regmap_irq_thread() would read and ack MT7530_SYS_INT_STS over MDIO on an
-unpowered device. The nested PHY IRQs were already freed during port
-teardown. Could this keep returning IRQ_NONE until the IRQ core reports
-"nobody cared" and disables the line?
-
-Anything still using the GPIO chip (for example gpio-leds on the switch
-LED pins) would also read garbage or have its writes lost.
-
-The commit message gives this reason for the ordering:
-
-  "after the stats polling work is cancelled so that no poll can run
-  against an unpowered switch"
-
-That covers stats_work, but not the IRQ thread, the MDIO bus or the GPIO
-chip. Setup powers the chip on and then registers these. Teardown powers
-it off while they are still registered.
-
-A later patch in the series, "net: dsa: mt7530: register the GPIO
-controller last in setup", says the GPIO controller must not stay
-registered across a powered-off failed setup. The same state seems to
-exist after teardown here.
-
-The final patch in the series, "net: dsa: mt7530: disable regulators on
-mt753x_setup() failure", moves the disable into sw_teardown() but keeps
-the same order. So this seems to still be present at the end of the
-series.
-
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d02d8dde833e..72cc0f706372 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -190,7 +190,7 @@ static sector_t ntfs_bmap(struct address_space *mapping, sector_t block)
+ 		/*
+ 		 * Step down to an integer to avoid gcc doing a long long
+ 		 * comparision in the switch when we know @lcn is between
+-		 * LCN_HOLE and LCN_EIO (i.e. -1 to -5).
++		 * LCN_HOLE and LCN_EFSCORRUPTED (i.e. -2 to -8).
+ 		 *
+ 		 * Otherwise older gcc (at least on some architectures) will
+ 		 * try to use __cmpdi2() which is of course not available in
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index c192333be83c..f5949ec8c346 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -86,6 +86,7 @@ __le16 AT_UNNAMED[] = { cpu_to_le16('\0') };
+  */
+ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_search_ctx *ctx)
+ {
++	int report_err = 0;
+ 	s64 end_vcn;
+ 	unsigned long flags;
+ 	struct ntfs_inode *base_ni;
+@@ -113,7 +114,7 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 		     base_ni == NTFS_I(ni->vol->mft_ino))) {
+ 		ntfs_error(ni->vol->sb,
+ 			   "$MFT needs its own extent records to describe itself; cannot mount.");
+-		return -EIO;
++		return -EFSCORRUPTED;
+ 	}
+ 	if (!ctx) {
+ 		ctx_is_temporary = ctx_needs_reset = true;
+@@ -132,7 +133,8 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 		WARN_ON(IS_ERR(ctx->mrec));
+ 		a = ctx->attr;
+ 		if (!a->non_resident) {
+-			err = -EIO;
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
+ 			goto err_out;
+ 		}
+ 		end_vcn = le64_to_cpu(a->data.non_resident.highest_vcn);
+@@ -184,12 +186,15 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 		err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+ 				CASE_SENSITIVE, vcn, NULL, 0, ctx);
+ 		if (unlikely(err)) {
+-			if (err == -ENOENT)
+-				err = -EIO;
++			if (err == -ENOENT) {
++				err = -EFSCORRUPTED;
++				report_err = -EFSCORRUPTED;
++			}
+ 			goto err_out;
+ 		}
+ 		if (unlikely(!ctx->attr->non_resident)) {
+-			err = -EIO;
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
+ 			goto err_out;
+ 		}
+ 	}
+@@ -202,13 +207,23 @@ int ntfs_map_runlist_nolock(struct ntfs_inode *ni, s64 vcn, struct ntfs_attr_sea
+ 	 */
+ 	end_vcn = le64_to_cpu(a->data.non_resident.highest_vcn) + 1;
+ 	if (unlikely(vcn && vcn >= end_vcn)) {
++		/* Report missing extents inside the allocation to direct callers. */
+ 		err = -ENOENT;
++		read_lock_irqsave(&ni->size_lock, flags);
++		if (vcn >= 0 && vcn < ntfs_bytes_to_cluster(ni->vol,
++							    ni->allocated_size))
++			err = -EFSCORRUPTED;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (err == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 		goto err_out;
+ 	}
+ 	rl = ntfs_mapping_pairs_decompress(ni->vol, a, &ni->runlist, &new_rl_count);
+-	if (IS_ERR(rl))
++	if (IS_ERR(rl)) {
+ 		err = PTR_ERR(rl);
+-	else {
++		if (err != -ENOMEM)
++			report_err = -EFSCORRUPTED;
++	} else {
+ 		ni->runlist.rl = rl;
+ 		ni->runlist.count = new_rl_count;
+ 	}
+@@ -296,6 +311,8 @@ retry_map:
+ 		if (put_this_folio)
+ 			folio_put(put_this_folio);
+ 	}
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
+ 	return err;
+ }
+ 
+@@ -336,7 +353,7 @@ struct runlist_element *ntfs_attr_vcn_to_rl(struct ntfs_inode *ni, s64 vcn, s64
+ 	if (!rl) {
+ 		err = ntfs_attr_map_whole_runlist(ni);
+ 		if (err)
+-			return ERR_PTR(-ENOENT);
++			return ERR_PTR(err);
+ 		rl = ni->runlist.rl;
+ 	}
+ 
+@@ -358,12 +375,11 @@ remap_rl:
+ 	/*
+ 	 * Neither the runlist nor the retry mapped @vcn, e.g. because the
+ 	 * extent mft record holding it is corrupt or because the mapping
+-	 * pairs end too soon.  ntfs_map_runlist_nolock() reports the latter
+-	 * as -ENOENT, as @vcn lies past the extent it found.  Below the
+-	 * allocated size, callers would treat LCN_RL_NOT_MAPPED or LCN_ENOENT
+-	 * as a hole, so fail instead.  At or beyond it nothing is mapped: the
+-	 * runlist ends there with LCN_ENOENT, or with LCN_RL_NOT_MAPPED if
+-	 * only a later extent has been mapped, so return that end as it is.
++	 * pairs end too soon.  Below the allocated size, callers would treat
++	 * LCN_RL_NOT_MAPPED or LCN_ENOENT as a hole, so fail instead.  At or
++	 * beyond it nothing is mapped: the runlist ends there with LCN_ENOENT,
++	 * or with LCN_RL_NOT_MAPPED if only a later extent has been mapped,
++	 * so return that end as it is.
+ 	 */
+ 	if (*lcn <= LCN_RL_NOT_MAPPED) {
+ 		unsigned long flags;
+@@ -372,8 +388,12 @@ remap_rl:
+ 		read_lock_irqsave(&ni->size_lock, flags);
+ 		allocated_size = ni->allocated_size;
+ 		read_unlock_irqrestore(&ni->size_lock, flags);
+-		if ((s64)ntfs_cluster_to_bytes(ni->vol, vcn) < allocated_size)
+-			return ERR_PTR(err == -ENOMEM ? -ENOMEM : -EIO);
++		if ((s64)ntfs_cluster_to_bytes(ni->vol, vcn) < allocated_size) {
++			if (!err || err == -ENOENT)
++				ntfs_report_file_metadata_error(VFS_I(ni),
++								-EFSCORRUPTED);
++			return ERR_PTR(!err || err == -ENOENT ? -EFSCORRUPTED : err);
++		}
+ 	}
+ 
+ 	return rl;
+@@ -402,7 +422,8 @@ remap_rl:
+  *  LCN_HOLE	Hole / not allocated on disk.
+  *  LCN_ENOENT	There is no such vcn in the runlist, i.e. @vcn is out of bounds.
+  *  LCN_ENOMEM	Not enough memory to map runlist.
+- *  LCN_EIO	Critical error (runlist/file is corrupt, i/o error, etc).
++ *  LCN_EIO	I/O or other mapping failure.
++ *  LCN_EFSCORRUPTED	Corrupt runlist or file metadata.
+  *
+  * Locking: - The runlist must be locked on entry and is left locked on return.
+  *	    - If @write_locked is 'false', i.e. the runlist is locked for reading,
+@@ -412,6 +433,7 @@ remap_rl:
+ s64 ntfs_attr_vcn_to_lcn_nolock(struct ntfs_inode *ni, const s64 vcn,
+ 		const bool write_locked)
+ {
++	int report_err = 0;
+ 	s64 lcn;
+ 	unsigned long flags;
+ 	bool is_retry = false;
+@@ -435,8 +457,10 @@ retry_remap:
+ 		return lcn;
+ 	}
+ 	if (lcn != LCN_RL_NOT_MAPPED) {
+-		if (lcn != LCN_ENOENT)
+-			lcn = LCN_EIO;
++		if (lcn != LCN_ENOENT) {
++			report_err = -EFSCORRUPTED;
++			lcn = LCN_EFSCORRUPTED;
++		}
+ 	} else if (!is_retry) {
+ 		int err;
+ 
+@@ -463,12 +487,28 @@ retry_remap:
+ 			lcn = LCN_ENOENT;
+ 		else if (err == -ENOMEM)
+ 			lcn = LCN_ENOMEM;
++		else if (err == -EFSCORRUPTED)
++			lcn = LCN_EFSCORRUPTED;
+ 		else
+ 			lcn = LCN_EIO;
++	} else {
++		lcn = LCN_EFSCORRUPTED;
++		report_err = -EFSCORRUPTED;
++	}
++	if (lcn == LCN_ENOENT) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		if (vcn >= 0 && vcn < ntfs_bytes_to_cluster(ni->vol,
++							    ni->allocated_size))
++			lcn = LCN_EFSCORRUPTED;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (lcn == LCN_EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
+ 	}
+ 	if (lcn != LCN_ENOENT)
+ 		ntfs_error(ni->vol->sb, "Failed with error code %lli.",
+ 				(long long)lcn);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
+ 	return lcn;
+ }
+ 
+@@ -562,6 +602,7 @@ struct runlist_element *__ntfs_attr_find_vcn_nolock(struct runlist *runlist, con
+ struct runlist_element *ntfs_attr_find_vcn_nolock(struct ntfs_inode *ni, const s64 vcn,
+ 		struct ntfs_attr_search_ctx *ctx)
+ {
++	int report_err = 0;
+ 	unsigned long flags;
+ 	struct runlist_element *rl;
+ 	int err = 0;
+@@ -586,8 +627,10 @@ retry_remap:
+ 			err = PTR_ERR(rl);
+ 		else if (rl->lcn >= LCN_HOLE)
+ 			return rl;
+-		else if (rl->lcn <= LCN_ENOENT)
+-			err = -EIO;
++		else if (rl->lcn <= LCN_ENOENT) {
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
++		}
+ 	}
+ 	if (!err && !is_retry) {
+ 		/*
+@@ -609,10 +652,23 @@ retry_remap:
+ 		}
+ 		if (err == -EINVAL)
+ 			err = -EIO;
+-	} else if (!err)
+-		err = -EIO;
++	} else if (!err) {
++		report_err = -EFSCORRUPTED;
++		err = -EFSCORRUPTED;
++	}
++	if (err == -ENOENT) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		if (vcn >= 0 && vcn < ntfs_bytes_to_cluster(ni->vol,
++							    ni->allocated_size))
++			err = -EFSCORRUPTED;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (err == -EFSCORRUPTED)
++			report_err = -EFSCORRUPTED;
++	}
+ 	if (err != -ENOENT)
+ 		ntfs_error(ni->vol->sb, "Failed with error code %i.", err);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
+ 	return ERR_PTR(err);
+ }
+ 
+@@ -3437,6 +3493,7 @@ void ntfs_attr_close(struct ntfs_inode *ni)
+  */
+ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ {
++	int report_err = 0;
+ 	s64 next_vcn, last_vcn, highest_vcn;
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct ntfs_volume *vol = ni->vol;
+@@ -3488,6 +3545,8 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 							   &new_rl_count);
+ 			if (IS_ERR(rl)) {
+ 				err = PTR_ERR(rl);
++				if (err != -ENOMEM)
++					report_err = -EFSCORRUPTED;
+ 				goto err_out;
+ 			}
+ 			ni->runlist.rl = rl;
+@@ -3497,7 +3556,8 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 		/* Are we in the first extent? */
+ 		if (!next_vcn) {
+ 			if (a->data.non_resident.lowest_vcn) {
+-				err = -EIO;
++				report_err = -EFSCORRUPTED;
++				err = -EFSCORRUPTED;
+ 				ntfs_error(sb,
+ 					"First extent of inode %llu attribute has non-zero lowest_vcn",
+ 					(unsigned long long)ni->mft_no);
+@@ -3520,18 +3580,27 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 
+ 		/* Avoid endless loops due to corruption. */
+ 		if (next_vcn < le64_to_cpu(a->data.non_resident.lowest_vcn)) {
+-			err = -EIO;
++			report_err = -EFSCORRUPTED;
++			err = -EFSCORRUPTED;
+ 			ntfs_error(sb, "Inode %llu has corrupt attribute list",
+ 					(unsigned long long)ni->mft_no);
+ 			goto err_out;
+ 		}
+ 	}
+ 	if (!a) {
++		if (err == -ENOENT) {
++			err = -EFSCORRUPTED;
++			report_err = -EFSCORRUPTED;
++		}
+ 		ntfs_error(sb, "Couldn't find attribute for runlist mapping");
+ 		goto err_out;
+ 	}
++	/* Only a lookup miss can establish that an extent is missing. */
++	if (err != -ENOENT)
++		goto err_out;
+ 	if (not_mapped && highest_vcn && highest_vcn != last_vcn - 1) {
+-		err = -EIO;
++		report_err = -EFSCORRUPTED;
++		err = -EFSCORRUPTED;
+ 		ntfs_error(sb,
+ 			"Failed to load full runlist: inode: %llu highest_vcn: 0x%llx last_vcn: 0x%llx",
+ 			(unsigned long long)ni->mft_no,
+@@ -3548,6 +3617,8 @@ int ntfs_attr_map_whole_runlist(struct ntfs_inode *ni)
+ 
+ err_out:
+ 	ntfs_attr_put_search_ctx(ctx);
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
+ 	return err;
+ }
+ 
+diff --git a/fs/ntfs/bitmap.c b/fs/ntfs/bitmap.c
+index 0ad80255d622..686bd8648724 100644
+--- a/fs/ntfs/bitmap.c
++++ b/fs/ntfs/bitmap.c
+@@ -339,7 +339,7 @@ rollback:
+ 		ntfs_error(vi->i_sb,
+ 			"Failed to map subsequent page (error %i) and rollback failed (error %i). Aborting and leaving inconsistent metadata. Unmount and run chkdsk.",
+ 			err, pos);
+-		NVolSetErrors(NTFS_SB(vi->i_sb));
++		ntfs_report_file_metadata_error(vi, pos);
+ 	}
+ 	return err;
+ }
+diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
+index 7e00016f42ad..870f5e39ad21 100644
+--- a/fs/ntfs/lcnalloc.c
++++ b/fs/ntfs/lcnalloc.c
+@@ -792,7 +792,7 @@ out:
+ 			ntfs_error(vol->sb,
+ 				"Failed to rollback (error %i). Leaving inconsistent metadata! Unmount and run chkdsk.",
+ 				err2);
+-			NVolSetErrors(vol);
++			ntfs_report_metadata_error(vol, err2);
+ 		}
+ 		/* Free the runlist. */
+ 		kvfree(rl);
+@@ -921,9 +921,11 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 		goto err_out;
+ 	}
+ 	if (unlikely(rl->lcn < LCN_HOLE)) {
++		ntfs_report_file_metadata_error(VFS_I(ntfs_inode_base(ni)),
++						-EFSCORRUPTED);
+ 		if (!is_rollback)
+ 			ntfs_error(vol->sb, "First runlist element has invalid lcn, aborting.");
+-		err = -EIO;
++		err = -EFSCORRUPTED;
+ 		goto err_out;
+ 	}
+ 	/* Find the starting cluster inside the run that needs freeing. */
+@@ -968,17 +970,24 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
+ 			rl = ntfs_attr_find_vcn_nolock(ni, vcn, ctx);
+ 			if (IS_ERR(rl)) {
+ 				err = PTR_ERR(rl);
++				if (err == -ENOENT) {
++					err = -EFSCORRUPTED;
++					ntfs_report_file_metadata_error(VFS_I(ni),
++									-EFSCORRUPTED);
++				}
+ 				if (!is_rollback)
+ 					ntfs_error(vol->sb,
+ 						"Failed to map runlist fragment or failed to find subsequent runlist element.");
+ 				goto err_out;
+ 			}
+ 			if (unlikely(rl->lcn < LCN_HOLE)) {
++				ntfs_report_file_metadata_error(VFS_I(ntfs_inode_base(ni)),
++								-EFSCORRUPTED);
+ 				if (!is_rollback)
+ 					ntfs_error(vol->sb,
+ 						"Runlist element has invalid lcn (0x%llx).",
+ 						rl->lcn);
+-				err = -EIO;
++				err = -EFSCORRUPTED;
+ 				goto err_out;
+ 			}
+ 		}
+@@ -1073,7 +1082,7 @@ err_out:
+ 		ntfs_error(vol->sb,
+ 			"Failed to rollback (error %i).  Leaving inconsistent metadata!  Unmount and run chkdsk.",
+ 			(int)delta);
+-		NVolSetErrors(vol);
++		ntfs_report_metadata_error(vol, delta);
+ 	} else {
+ 		ntfs_dec_free_clusters(vol, delta);
+ 	}
+diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
+index 76ba6ab72b8a..606a30ab9fa7 100644
+--- a/fs/ntfs/runlist.c
++++ b/fs/ntfs/runlist.c
+@@ -817,7 +817,7 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+ 	/* Validate lowest_vcn from on-disk metadata to ensure it is sane. */
+ 	if (overflows_type(lowest_vcn, vcn)) {
+ 		ntfs_error(vol->sb, "Invalid lowest_vcn in mapping pairs.");
+-		return ERR_PTR(-EIO);
++		return ERR_PTR(-EFSCORRUPTED);
+ 	}
+ 	/* Start at vcn = lowest_vcn and lcn 0. */
+ 	vcn = lowest_vcn;
+@@ -828,7 +828,7 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+ 	attr_end = (u8 *)attr + le32_to_cpu(attr->length);
+ 	if (unlikely(buf < (u8 *)attr || buf >= attr_end)) {
+ 		ntfs_error(vol->sb, "Corrupt attribute.");
+-		return ERR_PTR(-EIO);
++		return ERR_PTR(-EFSCORRUPTED);
+ 	}
+ 
+ 	/*
+@@ -843,7 +843,7 @@ struct runlist_element *ntfs_mapping_pairs_decompress(const struct ntfs_volume *
+ 	     le64_to_cpu(attr->data.non_resident.data_size) ||
+ 	     le64_to_cpu(attr->data.non_resident.initialized_size))) {
+ 		ntfs_error(vol->sb, "Invalid empty mapping pairs array.");
+-		return ERR_PTR(-EIO);
++		return ERR_PTR(-EFSCORRUPTED);
+ 	}
+ 	if (!vcn && !*buf && old_runlist && old_runlist->rl) {
+ 		*new_rl_count = old_runlist->count;
+@@ -1079,12 +1079,12 @@ mpa_err:
+ 		return new_rl;
+ 	kvfree(rl);
+ 	ntfs_error(vol->sb, "Failed to merge runlists.");
+-	return new_rl;
++	return PTR_ERR(new_rl) == -ENOMEM ? new_rl : ERR_PTR(-EFSCORRUPTED);
+ io_error:
+ 	ntfs_error(vol->sb, "Corrupt attribute.");
+ err_out:
+ 	kvfree(rl);
+-	return ERR_PTR(-EIO);
++	return ERR_PTR(-EFSCORRUPTED);
+ }
+ 
+ /*
+@@ -1337,7 +1337,7 @@ err_out:
+ 	if (rl->lcn == LCN_RL_NOT_MAPPED)
+ 		rls = -EINVAL;
+ 	else
+-		rls = -EIO;
++		rls = -EFSCORRUPTED;
+ 	return rls;
+ }
+ 
+@@ -1426,7 +1426,7 @@ err_out:
+  * defined:
+  *	-EINVAL	- Run list contains unmapped elements.  Make sure to only pass
+  *		  fully mapped runlists to this function.
+- *	-EIO	- The runlist is corrupt.
++ *	-EFSCORRUPTED - The runlist is corrupt.
+  *	-ENOSPC	- The destination buffer is too small.
+  *
+  * Locking: @rl must be locked on entry (either for reading or writing), it
+@@ -1585,7 +1585,7 @@ err_out:
+ 	if (rl->lcn == LCN_RL_NOT_MAPPED)
+ 		err = -EINVAL;
+ 	else
+-		err = -EIO;
++		err = -EFSCORRUPTED;
+ 	return err;
+ }
+ 
+diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
+index 0d4c32b1a338..85073f9fb6ec 100644
+--- a/fs/ntfs/runlist.h
++++ b/fs/ntfs/runlist.h
+@@ -63,6 +63,7 @@ enum {
+ 	LCN_ENOMEM		= -5,
+ 	LCN_EIO			= -6,
+ 	LCN_EINVAL		= -7,
++	LCN_EFSCORRUPTED	= -8,
+ };
+ 
+ struct runlist_element *ntfs_runlists_merge(struct runlist *d_runlist,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179628050300.1224.11499384961750115678%40mail.zgclab.edu.cn
+2.51.0
+
