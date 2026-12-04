@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378716;
-	b=SMWBzl9FaiGAsrzrIKMV7QADPd8/AG3k851nmerMNA/bhd+XmWfp3f7TzR8TtaDUJ+EO
-	 qIbGri/QVuLsmnhlO3lr+tvxdBDDNciG35SbK7S7lgetCL835OZjFzjsd3p774la6ilKj
-	 EGm4LHI+nMaYpG2D3t38JZZoiZcrUunYSVfqyGKLMsGD/8t1hOka897p32KV+2B5ECUya
-	 snIzJZs8CO7TDqoxj3MFfKU+SgZcOI7wGOOobqPbzpQ42BCw29M8dkehxgmaJk/jWPN2v
-	 tZDblP1jO6obH113PVnRwRjjI7icug1FC7ICAnVKAlwcGDT3oPv2gcOW02/jIm/FArA==
+	t=1796378710;
+	b=ExTUO/ds5ojpUZ4f26MYCbF0D+dJdthOrWw+xk5OelLNtneamrMtsby8iNMmfcLPlpep
+	 kckHfRGkAdo+s6OR5oUwvXSL+7LHVIy7VZ2/C+NNL33CEJYSvxmxrazcYF20ZbEcE35fV
+	 dTkSHez/vhu4xi7TBi1mi4D5xJch76rGkjtGh+jhDynkG3XSsXx2LYTjTVpGIxrdkCD7a
+	 jYpPXREfR3EY0pyl9Zsbga337SvDosMIheLNN5GN/PGZiIGaMQFeKCZYWOrWdFG20Dp0a
+	 2NyBE4WtRXbTaZeci0jfraNgWIMNkJQfxjZV+4pYMb5cam610AHd4eUqELIG4DAn5Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378710;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xUjamjk8FmeWyXca2G6SV3C3+DKOQJ36usBgXQjtJlE=;
-	b=utg41wJ/pTHYUuKNEwyuh5zlTjvV1weU+DRO/k01q7hM3ldDwj+23Vk+oH9WUPse6iga
-	 KqnT80HNHJAeNqImCw04s+KSLWGTXgPRHLchctS5u/nkbATRAu6CNFUkViUyF9dvTM8tH
-	 a9L5nNYqPVqwEwVQoukYKmk4m1206Hm6Z1LG06I+2GwZ1yUwyByrC4DwcgH0KHxd9xkg2
-	 8xquBV35fji79882dhCEoBWgfyT4TExAl+8ZHuaoY3YgkJiITWX5x053841B0p2gvoEuA
-	 Gx/IgR7ybhZKFIBR4zTyh4COmV+gLZ7GM1lsqG2IUTiqAWSvRvKmspTjKW8Wc+7JhIw==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
+	b=mHCFhKr/OW2xcY+AxAyasWhRVF78O24BqswlWpM2khPWh8AZTXAj42603yInNCwPfXRY
+	 ibKhwu+kcIPxzthfH7cUn652Rs2alIU+RSg62mlBCFKEcq7dfJIUd/oZ+/YzdrXqCXuDv
+	 E2P6qL2va8ai2wb+T8z/blGMHhi7kqb+bx+8UnwUa+Oy1rUV8Zvh69ZNBpfHNAPx96cd0
+	 Y3u6tqDxVzSWUAp0Xyrytsz1z0/UF7Z/cJ6hVCg7x9W+83wV5A60th/oL3dacQ1t4B/z1
+	 2QkngwbiQx/8C4XTjfgC99lJ9HhXb+jU96r8ncEQxF94EwqoQnkpxLYXogiXLPk/V9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=konsulko.se;
 	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=qBO4pFip;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+So2Gtuj;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b="Fw/95NEc";
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=YH3PxHTZ;
 	arc=none smtp.remote-ip=46.30.211.244
 Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CD5606A333
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CD5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112B4606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112B4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=qBO4pFip;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+So2Gtuj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796378714; x=1796983514;
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=Fw/95NEc;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=YH3PxHTZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796378700; x=1796983500;
 	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
-	 subject:cc:to:from:from;
-	bh=xUjamjk8FmeWyXca2G6SV3C3+DKOQJ36usBgXQjtJlE=;
-	b=qBO4pFipSGgAwh5Pzi6TbHvCDnjldXnlJ1BJnwnvW+ZZvSo37Ah0PIpY4Utn4bUI2yw8yUmAHPQGx
-	 bi0SwtuPn2IFCfvBpbt5n+N520Jxl7RmbSK52G5KbS6H2Qc8xDbuqf2+40qyCazkW+3L2fhGQMqj77
-	 5wtyn3PUJJcAst75LRl/qFABkIqZVHJuLpqmdkGu4MvWlUWwLakD3K9lw2gp/QSjz5/+2++SLTyEIV
-	 fqF6E6GPwE99wcXUG9tF2OZqV9cVOTFGIBX30WByJNespvhZY5h2c+YwQvVnsDh2dO4R8Sv4U7Wmpr
-	 01kiI+dAKdQ9zvqFiOagWAr7WN3qlXg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796378714; x=1796983514;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
+	b=Fw/95NEcC2URzTe5HDkvLsP7sW4LU1RLWlKoGXQ/Hd7fSxmSBefcs562B+HKnxKmR40hmjPQFJPlN
+	 HW0uOPemZQeGWO9+k9qfWOSiLUlv60W+vIHH5W/qZC7pLMkhEcM3R7DvT5sFq0pcnxryWM8lU6O4ky
+	 VLGurbgPhDPmCL4QfJnhrXgvAqmPtmU7k4gC34NGad5y2v/3ZoAdfWDdg6oE3qhSRoFdCbsRDhe4CU
+	 r5r6JoZ+a35CtK2uxfH0ni7W8Sy1d9SU3B/8S3NmkiaHcyRlfzMm3eiBMVl59XxHExmzzm/J+1E38U
+	 ZnmD3WTFrxDvGjNlOOF2Ul3jgRGSkZQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796378700; x=1796983500;
 	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
-	 subject:cc:to:from:from;
-	bh=xUjamjk8FmeWyXca2G6SV3C3+DKOQJ36usBgXQjtJlE=;
-	b=+So2Gtuj7V2FJd4brDwb6tU3vKVb2Hx2tBDlS4UGP2Oy6xdShbaLiZrRZc12qFPhtPc6ngei4T8ep
-	 FuLR1/XAQ==
-X-HalOne-ID: 31c58187-efca-11f1-8ce4-bf243b326965
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
+	b=YH3PxHTZLh/UJTG+9cLhrax6gSBOqBkOZbNcEdjABan+enDPpjiexzXFxEJWnbRtVwIPkGvZF76vp
+	 1s0eD1MCg==
+X-HalOne-ID: 2490591c-efca-11f1-8cbe-bf243b326965
 Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
 	by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id 31c58187-efca-11f1-8ce4-bf243b326965;
-	Fri, 04 Dec 2026 10:05:13 +0000 (UTC)
+	id 2490591c-efca-11f1-8cbe-bf243b326965;
+	Fri, 04 Dec 2026 10:04:59 +0000 (UTC)
 From: Vitaly Wool <vitaly.wool@konsulko.se>
 To: Andreas Hindborg <a.hindborg@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -78,12 +78,10 @@ Cc: Burak Emir <burak.emir@gmail.com>,
 	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH v2 2/2] rnull: size the sector status bitmap for any page size
-Date: Fri,  4 Dec 2026 11:04:29 +0100
-Message-ID: <20261204100429.228456-3-vitaly.wool@konsulko.se>
+Subject: [PATCH v2 0/2] rnull: support 64K pages
+Date: Fri,  4 Dec 2026 11:04:27 +0100
+Message-ID: <20261204100429.228456-1-vitaly.wool@konsulko.se>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204100429.228456-1-vitaly.wool@konsulko.se>
-References: <20261204100429.228456-1-vitaly.wool@konsulko.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,119 +93,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-`NullBlockPage` tracks the sectors of a page in a single `u64`, and a
-static assertion limits pages to 64 sectors. With 64K pages, a page has
-128 sectors, so rnull does not build on arm64 with
-CONFIG_ARM64_64K_PAGES, or on other architectures with pages larger
-than 32K.
+rnull does not build with 64K pages: NullBlockPage keeps the status of
+a page's sectors in a single u64, and a static assertion limits pages
+to 64 sectors, while a 64K page has 128. This also affects other
+architectures with pages larger than 32K.
 
-Store the status in a `BitArray` of one bit per sector of a page,
-which resolves the TODO to use the Rust bitmap. Its storage is inline
-in the page, so this adds no allocation, where a `BitmapVec` would need
-one for every backing page once a page has more than `usize::BITS`
-sectors.
+Patch 1 adds BitArray, a kernel::bitmap type that stores its bits
+inline, never allocates and dereferences to Bitmap like BitmapVec. Like
+DECLARE_BITMAP() in C, it is declared by its number of bits, with
+bit_array!(nbits). Patch 2 uses it for the status, one bit per sector
+of a page, so that a backing page still needs no extra allocation. This
+also resolves the TODO to use the Rust bitmap.
 
-Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
----
- drivers/block/rnull/disk_storage/page.rs | 44 +++++++++++++-----------
- 1 file changed, 24 insertions(+), 20 deletions(-)
+Changes in v2:
+- BitmapArray is renamed to BitArray, and is declared in bits rather
+  than words, so users no longer depend on the size of usize.
+  bit_array!(nbits) gives the type, and bits_to_longs() is the
+  equivalent of BITS_TO_LONGS(). The number of words is still a second
+  const parameter, as computing it from the number of bits needs
+  generic_const_exprs; new() checks at compile time that the two match.
+  The length is now the declared number of bits, so new() takes no
+  argument and cannot fail.
+- The v1 doc example assumed 64-bit words and failed on 32-bit; the
+  examples now behave the same on 32-bit and 64-bit.
 
-diff --git a/drivers/block/rnull/disk_storage/page.rs b/drivers/block/rnull/disk_storage/page.rs
-index 1b21b44dd2a3..b7121b8fe1ce 100644
---- a/drivers/block/rnull/disk_storage/page.rs
-+++ b/drivers/block/rnull/disk_storage/page.rs
-@@ -5,6 +5,10 @@
-         NoIo,
-         ScopeKind, //
-     },
-+    bitmap::{
-+        bit_array,
-+        BitArray, //
-+    },
-     block::{
-         PAGE_SECTOR_MASK,
-         SECTOR_SHIFT, //
-@@ -15,16 +19,16 @@
-         PAGE_SIZE, //
-     },
-     prelude::*,
--    types::Owned,
--    uapi::PAGE_SECTORS, //
-+    types::Owned, //
- };
- 
--// TODO: Use rust bitmap
--static_assert!((PAGE_SIZE >> SECTOR_SHIFT) <= 64);
-+/// The number of sectors in a page.
-+const SECTORS: usize = PAGE_SIZE >> SECTOR_SHIFT;
- 
- pub(crate) struct NullBlockPage {
-     page: Owned<Page<Exclusive>>,
--    status: u64,
-+    /// Bitmap of `SECTORS` bits, set for the first sector of every block that holds data.
-+    status: bit_array!(SECTORS),
-     block_size: u32,
- }
- 
-@@ -34,7 +38,7 @@ pub(crate) fn new(block_size: u32) -> Result<KBox<Self>> {
-             Ok(KBox::new(
-                 Self {
-                     page: Page::alloc_exclusive(GFP_KERNEL)?,
--                    status: 0,
-+                    status: BitArray::new(),
-                     block_size,
-                 },
-                 GFP_KERNEL,
-@@ -42,35 +46,35 @@ pub(crate) fn new(block_size: u32) -> Result<KBox<Self>> {
-         })
-     }
- 
-+    /// Returns the index of `sector` within its page.
-+    fn index(sector: u64) -> usize {
-+        // CAST: The index is less than `SECTORS`, which fits in `usize`.
-+        (sector & u64::from(PAGE_SECTOR_MASK)) as usize
-+    }
-+
-     pub(crate) fn set_occupied(&mut self, sector: u64) {
--        let idx = sector & u64::from(PAGE_SECTOR_MASK);
--        self.status |= 1 << idx;
-+        self.status.set_bit(Self::index(sector));
-     }
- 
-     pub(crate) fn set_free(&mut self, sector: u64) {
--        let idx = sector & u64::from(PAGE_SECTOR_MASK);
--        self.status &= !(1 << idx);
-+        self.status.clear_bit(Self::index(sector));
-     }
- 
-     pub(crate) fn is_empty(&self) -> bool {
--        self.status == 0
-+        self.status.next_bit(0).is_none()
-     }
- 
-     pub(crate) fn reset(&mut self) {
--        self.status = 0;
-+        self.status.clear_all();
-     }
- 
-     pub(crate) fn is_full(&self) -> bool {
-         let blocks_per_page = PAGE_SIZE >> self.block_size.trailing_zeros();
--        let shift = PAGE_SECTORS as usize / blocks_per_page;
--
--        for i in 0..blocks_per_page {
--            if self.status & (1 << (i * shift)) == 0 {
--                return false;
--            }
--        }
-+        let shift = SECTORS / blocks_per_page;
- 
--        true
-+        (0..SECTORS)
-+            .step_by(shift)
-+            .all(|idx| self.status.next_bit(idx) == Some(idx))
-     }
- 
-     pub(crate) fn page_mut(&mut self) -> &mut Owned<Page<Exclusive>> {
+Each patch builds without warnings on x86_64. On arm64 with
+CONFIG_ARM64_64K_PAGES the series builds without warnings; with patch 1
+alone, rnull still fails its existing 64-sector static assertion, which
+patch 2 removes. 
+
+The series is based on rnull-v7.4-rc2 from Andreas' tree [1].
+
+Vitaly Wool (2):
+  rust: bitmap: add BitArray
+  rnull: size the sector status bitmap for any page size
+
+ drivers/block/rnull/disk_storage/page.rs |  44 ++++----
+ rust/kernel/bitmap.rs                    | 129 +++++++++++++++++++++++
+ 2 files changed, 153 insertions(+), 20 deletions(-)
+
+
+base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
 -- 
 2.39.5
 
+[1] https://github.com/metaspace/linux
