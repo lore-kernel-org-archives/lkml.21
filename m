@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393863;
-	b=VO+S1GLVkyy4ivB0pQfaUKVu7fmrNpOgTxMCR3UL4ZOcxbmuJFSVVJ0rrDp8tR712vpY
-	 DHMLyadm051LMTdO7YtyDz67LJPfijGmBiJi0H7w5xxsCI/sQg/9xuMYJnq2hFhV4cIdh
-	 hBvaC5xq8eYuaFdHtLvVb9l9rZgB0SY1QtGvmzqoEfsEv6VziMxHjUCgrwve2/vFblESv
-	 eOOi9IlC8zhETDriad+FeTeAsusTkfRaRLE8ehBEmVcFL0bPIbyZ1CKvm7QM0Pe1BTUYa
-	 cK48Sfuu7X+9chE9oDHnYpK7ioSy4CxjKSrbc9MeFmynHMBdJNDKd5zX29UkNzkqe0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393863;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
-	b=XzT8Ne5YP+p7SYuESp4unzAYMBPmoPVWen+9Cri2/9133g2ZpOcJTuxRjF/ZLeLQSMiA
-	 loi6vsi5Gi1ARA/tE+VL15l00aCJH+l2WvTRnmJcno5r60HM0rMh9kc1CmSjgOEHSpTUp
-	 EOPT9s+fVNBMAyKEIUJoQqgAFl5bXTzzX7Viho22YqK5THo4AcoieAYtuvr/vpsv65v9u
-	 8Nh+Y56op9kwrM+ImfII3pLiXU5amN6w9qxij1bcQcRUh4S54RrQkWRJBxEt17fW6Qrq4
-	 b0D8TpqqctWOCeyLLezBsQ8RBGbCKZRjY0mjc7Ht7Pjig4l9hp7PS+z5++Ex/kqvl/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TUGb80K3;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="TbNe2/zt";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796393930;
+	b=EfeSm12CfaBgf4hCj45j6oHnJ0L1U2u2ALUi26sfIAaaqfPX/KfRduYiqNWEsmm7LL7l
+	 qLJAbRSAzIKUzgw8c8MP2VlB8HGK0v/FGFdcUu0MyAxu4Xyp47Bv/rCcsXvqOevDouqX0
+	 EPfcWO6FIdF3lZbNDfYBBpC4LkOyfgb9T/rYlCdgm7EdQFXuSpMLPanEz7aZt3mcLA9KR
+	 DRbviGMYFGfXf/sGCIrELJTSEPSZqE5yZ+wAwQ10EDHZlIZTOBf4mOxY7koRTpyN6dOxi
+	 I0ako2e/zG0XAieSlnb/HUxapwr5cKuMO7Op9DK0ji9FvWNAPZs6mj3DKTUBApIkFMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393930;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
+	b=hqdwoVCuxCmMgptj5iPeTATJPB43Mt74rOVQFybh5SFakvaASRHEG/Z5Mb8BmSdeSdJ0
+	 gw3xkt0Zdd0lrpUP8uIWyMyblwqc9EXvzFsklmdXaQqRk/jELXreNv28KNrwY6HXmkaTZ
+	 e0OEDeyY1dy1ZVCjKW+e9k6GLGyJlWVfJr38KHbfXm4CvURQ0XpRAOpUBizGEel49Jqtx
+	 Pw5Sci2ofUhTp+DIEyvcAltLRanuKb33Rdfq2W8pGSjLcsKrC6uvwgSU40Gl61hKKaVGb
+	 EbFVx/KMw9ZEQ3ux5vasLV3TTyqRElsEWvXiul8lh6Ko08gDarrKtT28szYfD5IFV0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwYYovoT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1E7606A322;
+	Fri,  4 Dec 2026 14:18:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwYYovoT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796393930;
+	b=AJIoA6ap6Kz5i5G3PBSiWJbMs+G2DpmcX5+lClaDoi1ix19Je9uaD+hIzZrdS6PHna5Z
+	 RN6Lq5z5Wbsw5PIJqyKGURgUfP73M7o6+9WUizqFIt7rRng27X165Lc4e4tDUdSQgESSk
+	 AS+nCLFvWLUaH/cA8JSxOMDwrIQ3+u/njgwMfH+Va0oELb3NYLSoEYDzoleph0C/VKQ7D
+	 l30XeJbgwaA2K4vcotw3/2VkeVgf2TcexFG1j4UMVZl+uIoN9cOymZ0drULhLsf+gmHaq
+	 4fRiO8TxLX0+6ms59RLzQ2JpcxgW/DuN/nyUki4bv5LE3uCu5VPvx6rZ2qjqWqZ4P5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796393930;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
+	b=WGUV5SStDqwRGwCMzYWzWqtxHLNz1cPw+42r9MFPmRHPQ9FkriPlphUZGZDqg8MEK5Dj
+	 iiFTSYR1wwtRG5Male2urRiuLs+FWs1O6D+1xC0ZdFPPjso7Ih5jMK/CwOp0QDjDbiIih
+	 GmjRfJEnxus8vfB52CvNY8OsP6s8wt1Rtux0KnA5FWot6DdN3fPMyqyQ+rxUASLKepnQc
+	 AgN9cntZP0JjcTsOW+uA49k/LWsBwTFYVs10tIxp8Ep06UaEF+xYP3xAWWVZ65R+EOY7j
+	 IBXGnVKSh1nkN4thOrAj/II50WIzNjCOrbDQeHnV4p80Puppk5ZvHqLROi0M5e2Owpw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DB9606A334
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54DB9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TUGb80K3;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TbNe2/zt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796393863;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
-	b=TUGb80K3ctSox45EgsbNuPTos9NMGEmBYE7W+2RXVoBT4AqfHQRVcvHVDsS1WSGUgFb1J8
-	erY/Whu4USyLmd7l9Uiz0IZw/PNFJDzsgyuaBXxx23yIP8Wu9sCpUSZ00STIQHvlO9A0sz
-	zZMXAZ3lRDWD+LaoqEZNeO70uuAulhk=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-126-ZX7HhIyHOQ6xTF_cmbfWVQ-1; Fri, 4 Dec 2026 14:17:38 +0000
-X-MC-Unique: ZX7HhIyHOQ6xTF_cmbfWVQ-1
-X-Mimecast-MFC-AGG-ID: ZX7HhIyHOQ6xTF_cmbfWVQ_1796393857
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so6506875e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:17:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796393857; x=1796998657; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
-        b=TbNe2/ztFbPQpVURj+SL6K6p/H69GGEw5vFD3I2dd5A1VT19apM7Be3LU0IYGOcCg7
-         vle7h5DtY39Dn8igtdRgoo78qcEeqoUWM+voeJJJGVMKLgv4/vEijjZ5wdbsyLWLZomS
-         55VQv7P50xq8ol5FL6gG1Bwl2JBhxW6YjWFI8LRs2n3l8ckp8wJ5824ysTFJwVimnNsk
-         pDEatKEr1n4dGPqYLRGr63lTYFt9wElPbJKj5+VM+2cJgxDkCPwA/VknrFJDMaHlIGSr
-         8kM+Nk0MkNmebZbTsczSTH3TBJV8R2Ggo45XIzQOk7EP3M2ShLkXM5eXeox4ZtuFUdeQ
-         wCfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393857; x=1796998657;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oEVmShVfejqKaELXLNCq0bP6nxjCamvgOJL8Xotaxv4=;
-        b=wn/a7MSpIOo2fxgDDs773nNQ8nDkHLzSfQIm46TbOttgS7X3qIGVdcyD6ago3c7f1q
-         qUwcufqqVQwTIE5qSt9ReljETNmhqTH9HLuaJFTHoIgryxRqO434vCtAjv38DY0jswyq
-         V+osz7O4U3YwPKvqtHyAAQJW5edKfAdDDHzm3/wFyA5McmASiokg+tAOIochdrPMxC0v
-         9fiX+kiVtKY8yz0y/hjOuFnWfjttno8vQOdleNd2c+Tcw8YGqk42t8un07BZBS4sgkOC
-         LzAfq924/rCubooUpeEI+hwt1vmtQ5xXN3SUdY59NUdxtJI/m6UQgEHxiKgSUWW2iYTZ
-         ZGSg==
-X-Forwarded-Encrypted: i=1; AL+hErExV2lkk3BDXGK2fK4zMtmf1IX1q3knCfCuqG7ekpUxeGNuRSlUIeqhDgJ38JP6qlUAVGPZ7KuTLoo6kCQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91jQGgzEmXillAac+LQccCqWOHD1bGjN0976X+u1M1/2ABz81f
-	JCwL5Q5ywahJaieiUCKqbz1GsxMidGVcCMAQ1sScHrMM+qCAyzqJlmHfNnWQ2u4+5Pqy4rNcFOH
-	GJYVdKNcLUF2hlY0/Y1QI3mJaaOutgoOFhF1r1i4q7VrvSDhA8iMp4CQ+4wNYapoGAw==
-X-Gm-Gg: AZFdTZdzfwFTLvRexg6PSfC37b3CGjq9o9nVeGsgTrWOFiRVeh+4vwKkj9sHWQ8XbVF
-	3nAFPCN+SD9w3lkpaJMPZiFXPvH1+0Ntgb2PPnGlUilc+85i5qEWOwv8+ay/muUqHkkcxbBvMHI
-	Q4KXE8k6W4woTHfR4pCSzeaSNNtWx42ekT/eGl/7yftvaeXznVYk27+Xn3hkEBwrXb+nA+hIMjo
-	9Dv/ce9DOlRsTmAFUP99B1efAn3HNkCsCHaojOqaYUDJZqqr4CD4kF+d6wKynascTsZajCzVuTk
-	X1aZmY3VQvlemd/g7rw3CslHeMGUxT+nmsuAADBYSlqgHUbm2uwNtfpIupbHgvO9p/KzobAMMvL
-	MvMigd5dd9n4Uq5NzxfR8PPwzE3v5VTepsfJP3vRLjJGC4kBVOG7FnX6ExMxgEZaw
-X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr48778905e9.2.1796393857229;
-        Fri, 04 Dec 2026 06:17:37 -0800 (PST)
-X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr48778285e9.2.1796393856802;
-        Fri, 04 Dec 2026 06:17:36 -0800 (PST)
-Received: from trufa.redhat.corp (mx0.herbolt.com. [5.59.97.199])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm170680465e9.9.2026.12.04.06.17.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:17:36 -0800 (PST)
-From: Lukas Herbolt <lherbolt@redhat.com>
-To: martin.petersen@oracle.com
-Cc: target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	michael.christie@oracle.com
-Subject: [PATCH] scsi: target: Keep Block Limits VPD page 64 bytes without atomic writes
-Date: Fri,  4 Dec 2026 15:17:31 +0100
-Message-ID: <20261204141731.1482104-1-lherbolt@redhat.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.kernel.org (Postfix) with ESMTPS id DD69A1F000C2;
+	Fri,  4 Dec 2026 14:18:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393930;
+	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MwYYovoTXcPP/hM7ZHJxVqSjiKWtV0ZAzeD+lRGblUeNbiqFa46CyINjlLbe1VGmh
+	 EjAm9Yheh2hIdgxo9V8SkEBOEYCPKVahlHjE8rlaSFTeedTW22hKWUhAIS7oJy965P
+	 RC7/xzYjonWpVy33PB6qlRswf3N6SRo69h4sI9hcrj8+HlMFFdvoSGp7A7U4zXjNa0
+	 7veuJpdZ3M5V8MuPIp6DV+VDMbJwqo8UZwBWvuUXGPtDzwzkae2lVkM3mHSVuEAvF/
+	 3stJCyeYpOvvxKiM45PgJlFE3xAPnbsHaTgeZBdpXEX5iOw5QdPKBvkD77g+KGNSKl
+	 d4fruSJWEG8Ag==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3FB124DB4F;
+	Fri,  4 Dec 2026 14:18:48 +0000 (UTC)
+From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
+Date: Fri, 04 Dec 2026 14:18:47 +0000
+Subject: [PATCH v3] ksmbd: build a response when the connection state stops
+ a request
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,68 +83,335 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
+X-B4-Tracking: v=1; b=H4sIAMbLEmsC/4WNyw6CMBBFf4V0bU07WB6u/A/jorSDVKUlHSQaw
+ r8LuDEmxuVJ7j1nZITRIbF9MrKIgyMX/AzpJmGm0f6M3NmZGQjIJAjJr9RWlpvgPade98gjdTz
+ NobaFynKNgs3XLmLtHqv2eHoz3asLmn5xLYvGUR/ic+0Octn9SQySS17qtLAq15Ww6qDNTSNR8
+ FsTWrZkBvgUwQ8RzCKhFFooId1Z+y2apukFKXPpSxcBAAA=
+X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+ linux-cifs@vger.kernel.org, Tom Talpey <tom@talpey.com>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796393927; l=12255;
+ i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
+ bh=AEelOj2FeA4qZMkVqgy++Tgik8DocpEGSR1cG8fuyrY=;
+ b=wFTEZ+XbIBNL9zdnlYhg1bXsDO13u9KLfp5jMuOYc0+7Xb+lOVjOmZijUdiYuyDoDXa40FH8m
+ DjpqNTBjlXuBSLqNRDUxqR04HKyED3rUu/Pby/D0NaTw+ZgeP3QVcz2
+X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
+ pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
+X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
+ auth_id=1465
+X-Original-From: Andreas Claesson <andreas@aclaesson.com>
+Reply-To: andreas@aclaesson.com
+Content-Transfer-Encoding: 7bit
 
-Commit 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
-changed the Block Limits VPD page (0xb0) length reported by LIO from
-0x3c (64 bytes including the 4-byte header) to 40 (44 bytes total) when
-thin provisioning is enabled and the backend does not support atomic
-writes, which is always the case for fileio.
+From: Andreas Claesson <andreas@aclaesson.com>
 
-The SCSI disk driver only reads the thin provisioning fields of the
-Block Limits VPD page when the page is at least 64 bytes long (see
-sd_read_block_limits() in drivers/scsi/sd.c; this requirement dates
-back to the original "buffer[3] == 0x3c" check added in 2011).  With a
-44-byte page the MAXIMUM UNMAP LBA COUNT, MAXIMUM UNMAP BLOCK
-DESCRIPTOR COUNT, OPTIMAL UNMAP GRANULARITY and MAXIMUM WRITE SAME
-LENGTH fields are ignored by the initiator and sdkp->max_ws_blocks and
-sdkp->max_unmap_blocks remain zero.
+__process_request() does not run a request when the connection is
+exiting or needs to reconnect. check_conn_state() then writes
+STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
+through a struct smb_hdr, which is the SMB1 header, and
+__process_request() returns SERVER_HANDLER_CONTINUE, so
+__handle_ksmbd_work() goes on to set the credits and to decide whether
+to sign the response.
 
-As a result, for LIO fileio LUNs (and iblock LUNs whose backing device
-does not support atomic writes) the SCSI disk driver falls back to
-SD_MAX_WS16_BLOCKS and advertises a discard limit of 4 GiB - 512 bytes
-instead of the max_write_same_len-based limit of the target, so WRITE
-SAME based discards larger than max_write_same_len fail with
-TCM_INVALID_CDB_FIELD:
+Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
+response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
+check_conn_state() does not pin one.
 
-  WRITE_SAME sectors: 4097 exceeds max_write_same_len: 4096
+For a single request nothing is sent. On a session that does not
+require signing nothing is signed either, because the command value
+that is passed to is_sign_req() has not been read yet and is still
+zero, which smb2_is_sign_req() takes for a NEGOTIATE.
 
-Discards are also silently disabled for LUNs that only advertise
-emulate_tpu, because sd_discard_mode() requires max_unmap_blocks to be
-non-zero to select UNMAP mode.
+For a later command of a compound, that value is still the one of the
+previous command, so a signed compound is signed. The status is not in
+the response of that command either: with the SMB1 layout it overwrites
+part of StructureSize, CreditCharge and the low byte of Status in the
+header of the first response. The signing code then does not find the
+response it is asked to sign:
 
-Restore the pre-710ad826e300 behavior and keep declaring a 60-byte
-(64 bytes total) page when thin provisioning is enabled, with the
-atomic write fields left zero-filled.  The buffer is allocated with
-kzalloc() in spc_emulate_inquiry(), so no explicit zeroing is needed.
+  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
+  Workqueue: ksmbd-io handle_ksmbd_work
+  Call Trace:
+   smb3_set_sign_rsp+0x2ba/0x510
+   handle_ksmbd_work+0x10a2/0x27a0
 
-Fixes: 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
-Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
+A client with a session can trigger this. One connection sends a signed
+compound of a LOCK that blocks and a NEGOTIATE. A second connection
+then sends a SESSION_SETUP with the PreviousSessionId of that session.
+destroy_previous_session() marks the first connection as
+KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
+that follows it is stopped by check_conn_state(). A second NEGOTIATE on
+the connection of the compound, which sets it exiting, has the same
+effect on the command after the blocked LOCK.
+
+Build the response with the set_rsp_status() operation, which writes
+the status into the response of the current command and pins an error
+response, and return SERVER_HANDLER_ABORT, as the other early error
+paths of __process_request() do. This skips the credit and signing
+steps of __handle_ksmbd_work(), which must not run for a request whose
+MessageId, CreditCharge and signature have not been checked.
+
+The stopped request is not charged. Its response ends the work, so it
+carries the credits that the earlier commands of a compound were
+granted.
+
+The response is signed only if the request is signed and passes
+validation and the signature check. Otherwise a single request that is
+signed, or whose session requires signing, gets no response, and a
+later command of a compound gets an unsigned response: the previous
+response already points to it, and dropping the message would also
+drop the earlier responses. An encrypted request is answered encrypted,
+as before.
+
+Move the handling of the last response of a compound out of
+is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
+be used here before signing.
+
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Assisted-by: Claude:claude-mythos-5-2
+Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
 ---
- drivers/target/target_core_spc.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Found with syzkaller, using local descriptions for ksmbd.
 
-diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index f20bc6ea019b..87ae50eed7bc 100644
---- a/drivers/target/target_core_spc.c
-+++ b/drivers/target/target_core_spc.c
-@@ -597,7 +597,15 @@ spc_emulate_evpd_b0(struct se_cmd *cmd, unsigned char *buf)
- 	 */
- 	put_unaligned_be64(dev->dev_attrib.max_write_same_len, &buf[36]);
+Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
+PreviousSessionId reproducer from the commit message and variants of
+it.
+
+Without the patch: the warning above. The compound response carries
+only the LOCK response, with status 0xc00000c0 instead of 0xc000007e.
+
+With the patch: no warning. The LOCK response has status 0xc000007e and
+is followed by one response with STATUS_CONNECTION_DISCONNECTED, which
+carries the 64 credits that the LOCK was granted (v2: 0).
+
+- stopped NEGOTIATE, also with a wrong signature, with a CreditCharge
+  of 65535 and on a session that requires signing: not signed
+- stopped ECHO with a valid signature: signed, and the signature
+  verifies with the signing key of the session
+- stopped ECHO with a wrong signature: not signed
+
+Not tested: the case of a single request needs a race with the state
+change and was not reached, so the path that sends no response has not
+run.
+
+Namjae, one point differs from what you asked for. A later command of
+a compound that cannot be authenticated is still answered, unsigned,
+instead of not at all. The response before it already has its
+NextCommand set, and send_no_response would drop the responses to the
+earlier commands as well. ksmbd_sign_expired_rsp() leaves a chained
+error response unsigned in the same way. If you prefer to drop the
+whole compound response in that case, I will change it.
+
+Ian, I did not carry your Reviewed-by and Tested-by, because the code
+changed.
+---
+Changes in v3:
+- Do not charge the stopped request, and return the credits that the
+  earlier commands of a compound were granted in its response (Namjae).
+- Sign the response if the request is signed, after the request has
+  been validated and its signature checked. Send no response to a
+  single request that cannot be authenticated (Namjae).
+- Move the handling of the last response of a compound from
+  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
+  for the response to the stopped request.
+- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
+
+Changes in v2:
+- Stop processing the work after the error response is built, so that
+  the credit and signing steps do not run for a request that was not
+  verified. v1 signed the response to a stopped command without checking
+  its signature, and pinned the error response twice when the credit
+  step failed. Both were found by the Sashiko review and confirmed by
+  Ian Bridges.
+- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
+---
+ fs/smb/server/server.c  | 62 ++++++++++++++++++++++++++++++++++++++++---------
+ fs/smb/server/smb2pdu.c | 45 +++++++++++++++++++++--------------
+ fs/smb/server/smb2pdu.h |  1 +
+ 3 files changed, 80 insertions(+), 28 deletions(-)
+
+diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
+index 962f12e969ba..0d1edfa1cb34 100644
+--- a/fs/smb/server/server.c
++++ b/fs/smb/server/server.c
+@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
+  */
+ static inline int check_conn_state(struct ksmbd_work *work)
+ {
+-	struct smb_hdr *rsp_hdr;
+-
+-	if (ksmbd_conn_exiting(work->conn) ||
+-	    ksmbd_conn_need_reconnect(work->conn)) {
+-		rsp_hdr = smb_get_msg(work->response_buf);
+-		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
+-		return 1;
+-	}
+-	return 0;
++	return ksmbd_conn_exiting(work->conn) ||
++	       ksmbd_conn_need_reconnect(work->conn);
+ }
  
--	put_unaligned_be16(40, &buf[2]);
-+	/*
-+	 * The thin provisioning fields end at byte 43, but the SCSI disk
-+	 * driver only reads them if the page is at least 64 bytes long
-+	 * (see sd_read_block_limits()). Keep declaring the full page
-+	 * length including the (zeroed) atomic write fields when atomic
-+	 * writes are not supported, as was done before atomic write
-+	 * support was added.
-+	 */
-+	put_unaligned_be16(60, &buf[2]);
+ /*
+@@ -167,6 +160,51 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
+ 	return 0;
+ }
  
- try_atomic:
- 	/*
--- 
-2.56.0
++/*
++ * The connection state stops this request before it is validated. Answer
++ * it with STATUS_CONNECTION_DISCONNECTED and do not charge it. The response
++ * ends the work, so it carries the credits that the earlier commands of a
++ * compound were granted.
++ *
++ * If the request is signed, or its session requires signing, the response
++ * is signed, but only after the request has been validated and its
++ * signature checked. A single request that cannot be authenticated gets no
++ * response. A later command of a compound is then still answered, unsigned:
++ * the previous response already points to a next one, and dropping the
++ * message would also drop the responses to the commands before it.
++ */
++static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
++{
++	struct ksmbd_conn *conn = work->conn;
++	struct smb2_hdr *rsp_hdr;
++	bool sign = false;
++
++	if (work->sess && !work->encrypted && conn->ops->is_sign_req) {
++		bool signed_req;
++
++		signed_req = conn->ops->is_sign_req(work,
++						    conn->ops->get_cmd_val(work));
++		if (signed_req && !ksmbd_verify_smb_message(work) &&
++		    conn->ops->check_sign_req(work)) {
++			sign = true;
++		} else if ((signed_req || work->sess->sign) &&
++			   !work->next_smb2_rcv_hdr_off) {
++			work->send_no_response = 1;
++			return;
++		}
++	}
++
++	conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
++	if (!conn->ops->set_rsp_credits)
++		return;
++
++	smb2_end_compound_rsp(work);
++	rsp_hdr = ksmbd_resp_buf_curr(work);
++	rsp_hdr->CreditRequest = cpu_to_le16(work->credits_granted);
++	if (sign)
++		conn->ops->set_sign_rsp(work);
++}
++
+ #define SERVER_HANDLER_CONTINUE		0
+ #define SERVER_HANDLER_ABORT		1
+ 
+@@ -178,8 +216,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+ 	bool signed_req;
+ 	int ret;
+ 
+-	if (check_conn_state(work))
+-		return SERVER_HANDLER_CONTINUE;
++	if (check_conn_state(work)) {
++		ksmbd_conn_state_rsp(work);
++		return SERVER_HANDLER_ABORT;
++	}
+ 
+ 	if (ksmbd_verify_smb_message(work)) {
+ 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 89aad1acb370..75045b3db8d5 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -676,6 +676,32 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
+ 	return true;
+ }
+ 
++/**
++ * smb2_end_compound_rsp() - finish the last response of a compound
++ * @work:	smb work containing the response buffer
++ *
++ * The response that was built last is the last one of a compound, also when
++ * the compound ends early. Align it to 8 bytes and make it the current
++ * response, which is the one the caller signs. A single response is left as
++ * it is.
++ */
++void smb2_end_compound_rsp(struct ksmbd_work *work)
++{
++	unsigned int len;
++
++	if (!work->next_smb2_rcv_hdr_off)
++		return;
++
++	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
++	len = len - get_rfc1002_len(work->response_buf);
++	if (len) {
++		ksmbd_debug(SMB, "padding len %u\n", len);
++		work->iov[work->iov_idx].iov_len += len;
++		inc_rfc1001_len(work->response_buf, len);
++	}
++	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
++}
++
+ /**
+  * is_chained_smb2_message() - check for chained command
+  * @work:	smb work containing smb request buffer
+@@ -685,7 +711,7 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
+ bool is_chained_smb2_message(struct ksmbd_work *work)
+ {
+ 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
+-	unsigned int len, next_cmd;
++	unsigned int next_cmd;
+ 
+ 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
+ 		return false;
+@@ -727,22 +753,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
+ 	}
+ 
+ last_rsp:
+-	if (work->next_smb2_rcv_hdr_off) {
+-		/*
+-		 * This is the last response of a compound, also when the
+-		 * compound ends early because the next command does not fit.
+-		 * Align it to 8 bytes and make it the current response, which
+-		 * is the one the caller signs.
+-		 */
+-		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
+-		len = len - get_rfc1002_len(work->response_buf);
+-		if (len) {
+-			ksmbd_debug(SMB, "padding len %u\n", len);
+-			work->iov[work->iov_idx].iov_len += len;
+-			inc_rfc1001_len(work->response_buf, len);
+-		}
+-		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
+-	}
++	smb2_end_compound_rsp(work);
+ 	return false;
+ }
+ 
+diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
+index 3edd7747b96f..d454f9813b97 100644
+--- a/fs/smb/server/smb2pdu.h
++++ b/fs/smb/server/smb2pdu.h
+@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
+ bool smb2_check_compound_fid(struct ksmbd_work *work);
+ int smb2_allocate_rsp_buf(struct ksmbd_work *work);
+ bool is_chained_smb2_message(struct ksmbd_work *work);
++void smb2_end_compound_rsp(struct ksmbd_work *work);
+ int init_smb2_neg_rsp(struct ksmbd_work *work);
+ void smb2_set_err_rsp(struct ksmbd_work *work);
+ int smb2_check_user_session(struct ksmbd_work *work);
+
+---
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
+
+Best regards,
+--  
+Andreas Claesson <andreas@aclaesson.com>
+
 
