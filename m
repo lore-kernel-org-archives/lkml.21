@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365981;
-	b=3GI6gGC75RjsPI7PNA85z19SEoRsZQ+DjtSekBYSS2eW7P/Qrd7BYKqjjL0NTo4cx/NU
-	 SXfF2EN5a480nPBWcxqgAXjFd3qKCdFNJHXBTwmXRk456in+Fl6EHGnq4PKnTyclVsJrR
-	 grkiEd8RDHzjadd+p6PxNffs6pkrYA/26Bs9XIHTAJGvPEX9RzCfRJ6i7/FQ3+mIbxg9C
-	 /sY6Q7DFKnO5OF9jddlkqQsUTw0/iMLxkkmDdR+PlPJLHS6xmlsdNgKb+CkfpRaYu1F7/
-	 DzkonddKqBovcQEOhpwszuhiYhH/1R6IQE8epbWs16yj3oD22LcQbXL4W8iyYpHEYBg==
+	t=1796365996;
+	b=yyPpPof46js7ZW/dwpPYDEldrVmWybFChi55dgmEkyDhdbtQu/sBV+LesHj71OXKqGqp
+	 op7rEVbjSI2rDDNfrTcL/VGtXiliztKKYZ5xMefuBVm9rohJhruvp3t7wWfMOKf/Hxqls
+	 mXqAUSrKYxoJ2auZ63EMzzzdY/ylDT8fmuydHs3nxP/EyYYaKvrL1YgXUZ2B6MRdvqOvK
+	 exOJf/NWBP1IKvSUnlbJHfusrsYvnzLb1hxVzAiM5lMhx4LYO2r7CGezWTIWoog0DNvPh
+	 6Cbmt9GF9TIvcSfMQ4jJ1X8zSgzRZEAT3eGGIFHZfZHyz47rQYCCU0fJ43+KszijKkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365981;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=w/KA9kSLwEtXfkerAjv9TGd/5bIbEUKJKpDSDIaAPsA=;
-	b=5VNpAWldnBEvVgaX96uveepT4t1B6Q606+KANiqqP8h3UUqxgJIPaSxsqx5kqdG7iSDw
-	 dUIPRAjUgTZHwcndedvQ5LmDC298KlsejMtIHNQTBEntyPNzX0ghiQlGd3445LaOtiZ20
-	 MHfiYGYea6vLDMisdf/F5vc3FwhhUlZIPN6oe9Fz7Gnk6GCkxrQHLMrUNVwqBnMGc/lGZ
-	 gsLaDrTjKOTuj7Hfj5o1AdcJc0hsK11SRw6uNsdbC0Cg7xQkAMBZJLdP5vv8n5sbjiw6C
-	 l639Dk0eHf+hcWjPER+wfMUJDHzlEdOBG9VWxx4oOyI+5DbgnhbMrc50ZNA0+0/X5lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365996;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=Qf8sVPsekorg3dcPfDDAm34p8cXmMEFKeqLxHBb3Trw=;
+	b=KpgSTHKuRMtEHL4vgCeeXzlgBRBE+IQ9+XpNQyKY6zeupg3yKRTT/s8NZhExFXYHBqme
+	 QEG92NtilYW8Tk2PxcXPdzjd7iWM/7rct+s17b4Z3ZwBGwyO1rbDC7ElOrtKyeZJHw+G7
+	 C+xusvOkI/NPYMZYggVGX904GvzERt7ne0P84qHFaju3vHP1OELcV9MfAumVwz0P5kB1V
+	 vQXVp8OVRmdjBQWcCdL0ZRbjvd54NQvrgcA29/Nn+7CclKNxac/ryJmf8zifJ97GN5KLt
+	 E442mUyrNZDeN3uA9jvaJxiKwh8ltNt6xfmiM5mwD4rjNMlvMs15nMpGzZ5jTKnH4RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h0Cs5Dm7;
+	arc=none smtp.remote-ip=95.215.58.44
+Received: from mta1.migadu.com (unknown [95.215.58.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53CA606A322;
-	Fri,  4 Dec 2026 06:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53CA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jghWP5b4CzMlGb;
-	Fri, 04 Dec 2026 07:32:49 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: listout@listout.xyz
-To: David Sterba <dsterba@suse.com>,
-	linux-btrfs@vger.kernel.org
-Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>,
-	Chris Mason <mason@kernel.org>,
-	clm@fb.com,
-	david@kernel.org,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	peterx@redhat.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
-	Brahmajit Das <bdas@suse.de>
-Subject: [PATCH v4 0/2] btrfs: fix dirtying of folios that lost their private
-Date: Fri,  4 Dec 2026 12:02:33 +0530
-Message-ID: <20261204063235.1033893-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203133059.2193197-1-listout@listout.xyz>
-References: <20261203133059.2193197-1-listout@listout.xyz>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01358606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01358606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h0Cs5Dm7
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Qf8sVPsekorg3dcPfDDAm34p8cXmMEFKeqLxHBb3Trw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796365993; v=1; x=1796970793;
+ b=h0Cs5Dm7NeS75TsCdHNWvTLq8157SDZ+srMAcLFtREIt5GGNQzkh4G2H/m6T7Tn1eShWh59G
+ xzaMOU8EgKIxC2Ft6JXBxEO0la6jfii01wHY/1HkT3i+T2kH/C1N8lIIwAH4t1+0XSFiGcLYINL
+ VJZ88FrViX7KZrdK0BnDL3FI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 71b091847c13dae9;
+	Fri, 04 Dec 2026 06:33:12 +0000
+X-Mizu-Trace-ID: 71b091847c13dae9
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,57 +57,114 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jghWP5b4CzMlGb
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 32/35] mm/hugetlb: stop accounting HugetlbPages once
+ PMD tables were shared
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-32-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:32:48 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <77794FB4-129D-4080-8E19-40558AA0A9DB@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-32-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-From: Brahmajit Das <bdas@suse.de>
-
-syzbot hit an ASSERT() in wait_subpage_spinlock() when writeback
-invalidates a beyond-EOF folio that has no folio::private.  The folio
-lost its private while it stayed in the page cache, pinned by an
-O_DIRECT read, from btrfs_release_folio() during a partial invalidation
-or a failed large folio split.  When the read completed, the folio was
-dirtied again through btrfs_data_dirty_folio(), still without private.
-
-Patch 2 is the fix.  btrfs_data_dirty_folio() now re-attaches the
-private with GFP_NOFS | __GFP_NOFAIL, the same way iomap_dirty_folio()
-allocates its per-folio state, and syncs the uptodate bitmap with the
-folio flag.
-
-Patch 1 fixes a NULL dereference in the -EUCLEAN path of
-extent_writepage() for a dirty folio without private, which predates
-this series.  It is unchanged from v3.
-
-Both patches are build tested only.  syzbot has no reproducer.
-
-The series was written with the help of an AI coding assistant (Claude).
-
-v4:
-- Use GFP_NOFS | __GFP_NOFAIL like iomap, and drop the GFP_NOWAIT
-  failure handling and the extent_writepage() fallback (Qu).  This also
-  resolves the v3 open question about losing fixup ranges when the
-  allocation fails.
-- Drop v3 patch 2 and sync the uptodate bitmap only in
-  btrfs_data_dirty_folio() (Qu)
-
-v3: https://lore.kernel.org/linux-btrfs/20261203133059.2193197-1-listout@listout.xyz/
-v2: https://lore.kernel.org/linux-btrfs/20261202041853.4184717-1-listout@listout.xyz/
-v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
-
-Brahmajit Das (2):
-  btrfs: don't dereference a missing folio private on writeback error
-  btrfs: re-attach folio private when a released folio gets dirtied
-
- fs/btrfs/extent_io.c | 24 +++++++++++++++++++-----
- fs/btrfs/extent_io.h |  1 +
- fs/btrfs/inode.c     | 23 +++++++++++++++++++++++
- fs/btrfs/subpage.c   |  5 +++--
- fs/btrfs/subpage.h   |  3 ++-
- 5 files changed, 48 insertions(+), 8 deletions(-)
 
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
--- 
-2.56.1
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> Sharing hugetlb PMD tables can leave HugetlbPages in =
+/proc/<pid>/status
+> too low or too high, or make it underflow: when (un)mapping a folio in =
+a
+> shared PMD table, we only adjust mm->hugetlb_usage of the MM we =
+process,
+> not of the other sharers.
+>=20
+> Accounting this precisely is not worth it for a statistic, so let's =
+just
+> give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
+> MMs to LONG_MIN / 2, and report negative values as 0. Later updates
+> cannot realistically make it positive again, as PMD table sharing is
+> 64-bit only.
+>=20
+> Document that HugetlbPages is 0 once a process shared hugetlb PMD page
+> tables.
+>=20
+> This has low urgency, as it only affects a statistic. Let's not CC
+> stable.
+>=20
+> Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to =
+/proc/PID/status")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
 
