@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404043;
-	b=FM2zKrmCOExlbnf4Omm/7b+8uquMeDn0gP1PTOxvLAk2XDsq2UuCEFq8eSwWqDMBSuX5
-	 +jh19aFkZP4/Nk1XOnQSkfUX/R+306Tp+OpVobygHX+XEv40S3gx69kjA4+7rXHOGDEo7
-	 36ukugM+eJJraNQVVlirpM2BkNYnD0HNVFpuITH3r7AB2GHJwmUUsA9m30KGqs3moj3Tq
-	 tM/SOTSEabo9VXKlLz/CyarHelOfzmV9V59MDpzrhmN+yQA533LUz8t3sIW60z1zVHrja
-	 grfLOmqOEhLfV9Uyi9I4fx7PcvQ5rNGv3r3IGoNOXOas8zipobDkXM8jQUrA8QSRpeQ==
+	t=1796404056;
+	b=BIwiMA+oX9J+0Z9AhrDfW+OpyJChJ2YBLemBRX1NPL3LILMRN1ylD+Aahwjxw2fWkrry
+	 caygHSPd9J++85qGowUHel8E8UD4F/zhpWv+aDVC+ISvIIFbkIuYHa3hotOOo/EjvuPQr
+	 5TWEiBFhy9LX46PsuNJOQkUuEVkZ4HktIPGMpfuNrimWszU1Fp/fEjnlIoYLdufdZ4mpT
+	 yikonNQ9UiV7tfMGL39S//hH8FE5nryZjdf7bCQTHM/45mOujkstwRl1EwKvlxXl7mk24
+	 uztJjNX05vh1MSjKMiZchYk2F96AuMRJdOvTzOUvYubBnIcXmPhc9LzmcN57bK0oE5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404043;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8NDA4osxYubQuTRLtiwHmeRgkQHUSEWoi/V/cq8kEt8=;
-	b=NTXUgD2e8TUoQnwAjnviNKMnYpSQrck3LbYRGWXVXmbqx6lkMh9VuIU+e2ZEOx1qKZNW
-	 9XeLVAX1c4hbQGg6ujJmRHREaHbraZq2ha3eu/9PWss82Xx3s0GxrkqAmYcKhGcCReEtt
-	 YusRph4CssPhINvDraiJIuxQQnRglFGqk6Vz2d3oY0g+DIC6KYYeKxsn8IKNmJeAV4QYZ
-	 5ks+IAK39eBMnbCwuZ+2AwIQ01wRwppnLTJxqkwpXsCpqYTH0gdQ8ge9wWJJxp2Z+EYD1
-	 wdz/Gap9mxqxYyJzRGJksvljBz6OyKzuXzfMJSmiIuJDWGE9nL7tNFfKkt1DPGejItA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404056;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=vYZZrnJfmJMYWSoIgRg9d03eqebdTaTKZrYFs0YdDPg=;
+	b=VS+hs/o0s/X2CBUSkAXeTk+Elxznaopwm9AhFRNAf06gK4IUuXYJkhF1ZfXk4YPeBnXy
+	 ivPAe1rwCnN3afGJ1jxZVPmE6kClaxle9VY1HnlBFrgIorjvpItRdPxrtOSadnzz1F5ml
+	 Arxs8nnTedRkMnSfyqdd4YUmfhhOQNk7XVsKWs8EO7F1PwJ6DtHV/5V1/XuclS/gTdzAw
+	 /00dRTp8Hgfl54Sc96ctfwzuRB4YgAwNMGpydleg4x79v2fGTzjO8eL26qqXNWLfla0VJ
+	 fknfh1h6rZPINrC5h5/xvWX69eXjYaELiC0EVTxBlHjrogE9mSynscu+WqmnzcnK8KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDJqXCXZ;
-	arc=none smtp.remote-ip=74.125.231.134
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=u4ONfnBR;
+	arc=none smtp.remote-ip=185.125.25.12
+Received: from smtp-190c.mail.infomaniak.ch (smtp-190c.mail.infomaniak.ch [185.125.25.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F86606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F86606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6EE606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6EE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDJqXCXZ
-Received: by mail-oo2-f6.google.com with SMTP id 006d021491bc7-6ddeba3e85dso235774eaf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 09:07:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796404042; x=1797008842; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8NDA4osxYubQuTRLtiwHmeRgkQHUSEWoi/V/cq8kEt8=;
-        b=eDJqXCXZ28EIcVsHevN+b33Y4JBZraM+ZgWta6ZbQRV61Pcrxus84zCgPleq7AhoDk
-         7zA3pPI81obKNtZ7q2vh6mu8NJIy76eCAwDOb9WXgT7aexbilNbC+1e3VIzF1qS52lPp
-         hlsLDrYAx01pPp4g8ybgqNeGlYo/mTfsI+MekKBiPx/NIYF7N565vMqlczLLm7TKSDWu
-         87iuft9Ctx5IX0ycpSO+dW7KZpRehYm52jX3KQ8nPAr8J+3ACufoWEcVEq+Wgq+ef1KL
-         /jG981uI0OQcohSi95bz3QH/ItloeXPy2JwvTGqjo7XvDqF5eXk2rCzuWmRGIOWKQPkK
-         q3aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404042; x=1797008842;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8NDA4osxYubQuTRLtiwHmeRgkQHUSEWoi/V/cq8kEt8=;
-        b=blE+N6q+DkIz7aBCH0uil1H0/Cx9SEyMnx1POfWqvLjmuEHpMZNEw8IQ+Ybmy9uDZk
-         xgmWONGlzECMQLdfvUO56he8G5nj+p4+lOKKoWBuAEsibmYaANfv8DupzSv1+lkGSRlG
-         ZGUHndW5mkBdbNFwQpqOEokGYJd7UCkDsxq/L6VaF2M33cHj9rgvtkHdzgxzEJ6xU/pz
-         721QoMtpxD5DwhfQNXKrYotuWkc0fvWia36AhsdnEnhcHe/SCIZRiXCuonur8kxd6ARe
-         cQJCq5UKCr0klf23Sz0fmx69T0RO3+/SPgfkDvhNPjsGu5qzcaQp9b1qmDw+tbnn0Z7m
-         FLDA==
-X-Forwarded-Encrypted: i=1; AL+hErEU5Nc+LjggPd8QIlqVaUIPiWqpi3xpae+sOl/9alBSq7hAL+XfK6aZpqq+bnkv2AKraACMBR1JQAY2iF8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i2hRechLrtVmd4WWSMk46UY+HBIhe3P45xw299uRbUwNdmtkr
-	1gdqPpIe4NT1Mo77gSMDIxuepqK2LwNtANbuC5JaQt8Q0url44FjEA16
-X-Gm-Gg: AZFdTZeCIgLQ1GPhZMBGEx+mQ+Tlh5oNWpWSLNMd8IMd05J+7GzpgIgIsKidx9OYL31
-	d2r5lO16ftWeP/MnWRjMHcJ2/Klxi1cFVlt12MK6Ym2k6l/4Zv2NQOauU7BYkbFJIE3Df69ZTmk
-	9ch95rLb6DbM29wJOKi/sr/GZI62Xm7Q3qZ7zuRpiK95FREQPIhjnJ9YkNltcN9QiT+TLEjQDVo
-	LTEDyOwHEOTAnSBunaQ6TXop3XxO245ykDAxjXBtlx7/nJRpVkYPtHe+0ArLduSInQB9Wxlj3Gs
-	bdfVqrgHlgrroJv0mBiy1GmZyzjZfNb9dSfh5SxxMfccU6WJcVFkbX6xyAW7/MznjwZaABd+gxQ
-	P55abZhp/1iGf9g2Sxg8Zn9Vcx9p4oK0FstoQiz2KneOj3FpRBqL2hKL5xfnkPwHN4WEkIIe/MU
-	vQpeF7tB1Yizpi+nRmmxr/7nYcKV0UR2pot3fNpXSBr80GBXG9w/shDqmdc0RgRfTjovkKZSjSa
-	Q8wqTAFFMLnCN5GHPdP9euVURK4xu7KTZpkN800dzeyUEAfQFJohPTFX0EmvTSpRy4B2A9XWXBO
-	rCezOuXyz4sqDz7Jz6Oxy4Htl2nD8yAU442gZaiSgg1wWxl08p5kurMZLe5xlA==
-X-Received: by 2002:a05:6820:807:b0:71a:f794:49b9 with SMTP id 006d021491bc7-71bf208ef9emr2599380eaf.61.1796404041583;
-        Fri, 04 Dec 2026 09:07:21 -0800 (PST)
-Received: from fedora (c-76-142-242-58.hsd1.tx.comcast.net. [76.142.242.58])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71beef0747asm3361610eaf.2.2026.12.04.09.07.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:07:21 -0800 (PST)
-From: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-To: Dongdong Hao <doubled@leap-io-kernel.com>,
-	"Martin K . Petersen" <mkp@kernel.org>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>
-Cc: Hannes Reinecke <hare@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-Subject: [PATCH] scsi: leapraid: fix incorrect dev_hdl logging
-Date: Fri,  4 Dec 2026 11:06:42 -0600
-Message-ID: <20261204170642.290027-1-hmjm081106@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=u4ONfnBR
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgybh24YdzrjL;
+	Fri,  4 Dec 2026 18:07:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796404048;
+	bh=vYZZrnJfmJMYWSoIgRg9d03eqebdTaTKZrYFs0YdDPg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=u4ONfnBR/Ev5ga8QtshoMOtcdscJTA3RNWq6yExQjB90c0fY7SJEJO1EtVVRAHynC
+	 1O424jVHNSjwT6ts+LTr43qA2p/FvkIEDhQSkckP0nF4SnjYE7IR+mdlsZ5bc5yieA
+	 7glx3PKWvugPDuNuxvpZYwlLcU4NG5hB98vDD+XY=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgybg4752zrpq;
+	Fri,  4 Dec 2026 18:07:27 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:07:23 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
+Cc: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Shuah Khan <shuah@kernel.org>, linux-security-module@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/27] landlock: Selftest fixes and cleanups
+Message-ID: <20261204.wie6tei7Ahro@digikod.net>
+References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,34 +64,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+X-Infomaniak-Routing: alpha
 
-dev_hdl is __le16 but is passed to dev_info() without conversion, so
-big-endian systems log the wrong handle. Device operation is not
-affected.
+Thanks for these fixes.  I'll take patches 1-10 and 13-23 now. I
+clarified the messages for patches 2, 10, and 20 and dropped the Fixes
+tag from 20.  I also closed the audit ioctl FD in 15 and dropped the
+common.h hunk from 23 because it is already upstream.
 
-Print the local hdl variable instead, which already holds the
-converted value.
+Patches 11, 12, and 24-27 still need discussion; see my replies on those
+patches. Please include only those six in v3.
 
-Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
----
- drivers/scsi/leapraid/leapraid_func.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
-index 573bccf1a4ce..9547f970a756 100644
---- a/drivers/scsi/leapraid/leapraid_func.c
-+++ b/drivers/scsi/leapraid/leapraid_func.c
-@@ -4886,7 +4886,7 @@ static void leapraid_scan_vol_after_reset(struct leapraid_adapter *adapter)
- 			leapraid_sas_volume_add(adapter, &evt_data);
- 			dev_info(&adapter->pdev->dev,
- 				 "add volume: hdl=0x%04x\n",
--				 vol_p1->dev_hdl);
-+				 hdl);
- 		}
- 	}
- 
--- 
-2.56.1
-
+On Wed, Nov 04, 2026 at 10:08:46PM +0100, Günther Noack wrote:
+> A collection of Landlock Selftest fixes
+> =======================================
+> 
+> This patch set is bundled together to be slightly less spammy,
+> but the patches are mostly independent.  The commits are ordered
+> such that the simpler and more orthogonal patches come earlier.
+> 
+> The patch set is LLM-assisted (and that turned out to be very useful
+> for spotting errors).  Needless to say, I have verified all commits by
+> hand, and reworked them where necessary.
+> 
+> The last few patches are a bit more cross-cutting and probably more
+> prone to merge conflicts, as they correct cases where we have been
+> using EXPECT and ASSERT in the wrong way (details in the commit
+> messages).  I believe that the rationale for each of these is
+> reasonable, but I am happy to discuss.
+> 
+> Motivation
+> ==========
+> 
+> LLMs (and humans ;-)) have an unfortunate tendency to pick up and
+> replicate bad coding style patterns, so I hope that a broader cleanup
+> of the test style will avoid this spreading further.
+> 
+> –Günther
+> 
+> ---
+> Changes in v2:
+> - Rebased onto master (v7.4-rc1-132-g05441d697f7f).
+> - Dropped the "Assisted-by: LLM" trailers (not required any more).
+> - Applied the same ASSERT/EXPECT rules to the test code that was added
+>   in the meantime (cap_test.c and ns_test.c, plus new checks in
+>   base_test.c and trace_test.c):
+>   - "Assert tracefs_extract_field() results that are used": also the
+>     new handled_permissions check in trace.create_ruleset.
+>   - "Assert audit initialization in fixture setups": also the
+>     cap_audit, ns_audit and ns_proc_open fixtures.
+>   - "Assert audit_count_records() before using its result": also in
+>     cap_test.c and ns_test.c.
+>   - "Use ASSERT for syscall failures before errno checks": also in
+>     cap_test.c and ns_test.c.
+>   - "Use EXPECT for checks that later steps do not need": also the
+>     errno and WEXITSTATUS() checks in cap_test.c and ns_test.c, and the
+>     errno check in base_test.c's ruleset_with_unknown_permission.
+> - Dropped the note about depending on Wang Yan's snprintf() fix, which
+>   has landed as commit 8e4c736cffdd ("selftests/landlock: Fix snprintf
+>   truncation checks in test files").
+> - Link to v1: https://patch.msgid.link/20261008142604.39107-2-gnoack3000@gmail.com
+> 
+> To: Mickaël Salaün <mic@digikod.net>
+> To: Günther Noack <gnoack@google.com>
+> To: Shuah Khan <shuah@kernel.org>
+> Cc: linux-security-module@vger.kernel.org
+> Cc: linux-kselftest@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> 
+> ---
+> Günther Noack (27):
+>       selftests/landlock: Propagate grandchild failures in unix_scoping
+>       selftests/landlock: Propagate EXPECT failures from forked children
+>       selftests/landlock: Check the thread result in audit.thread
+>       selftests/landlock: Zero-initialize the buffer in inconsistent_attr
+>       selftests/landlock: Fix the openat() success check in fs_bench
+>       selftests/landlock: Fix the reported clock tick rate in fs_bench
+>       selftests/landlock: Fix the ruleset_fd check in empty_or_same_ruleset
+>       selftests/landlock: Handle a missing control message in recv_fd()
+>       selftests/landlock: Assert tracefs_extract_field() results that are used
+>       selftests/landlock: Assert audit initialization in fixture setups
+>       selftests/landlock: Assert helper results that are used afterwards
+>       selftests/landlock: Assert audit_count_records() before using its result
+>       selftests/landlock: Fix memory leak in audit_init_filter_exe()
+>       selftests/landlock: Make audit_message large enough for any exe filter
+>       selftests/landlock: Close leaked file descriptors
+>       selftests/landlock: Check errno for combined VERSION and ERRATA flags
+>       selftests/landlock: Fix SIGURG handler setup in scoped_signal_test
+>       selftests/landlock: Fix regex_escape() error handling in matches_log_fs_extra()
+>       selftests/landlock: Fix off-by-one in regex_escape()
+>       selftests/landlock: Fix the snprintf() error check in matches_log_fs_extra()
+>       selftests/landlock: Use _exit() in the named_pipe_ioctl child
+>       selftests/landlock: Fix messages and comments in helper programs
+>       selftests/landlock: Fix stale comments in common.h and audit.h
+>       selftests/landlock: Use ASSERT for syscall failures before errno checks
+>       selftests/landlock: Assert WIFEXITED() before checking the exit status
+>       selftests/landlock: Use EXPECT for closing FDs and stopping threads
+>       selftests/landlock: Use EXPECT for checks that later steps do not need
+> 
+>  tools/testing/selftests/landlock/audit.h           |   20 +-
+>  tools/testing/selftests/landlock/audit_test.c      |   56 +-
+>  tools/testing/selftests/landlock/base_test.c       |  192 +--
+>  tools/testing/selftests/landlock/cap_test.c        |   70 +-
+>  tools/testing/selftests/landlock/common.h          |   32 +-
+>  tools/testing/selftests/landlock/fs_bench.c        |    5 +-
+>  tools/testing/selftests/landlock/fs_test.c         | 1300 ++++++++++----------
+>  tools/testing/selftests/landlock/net_test.c        |   64 +-
+>  tools/testing/selftests/landlock/ns_test.c         |  124 +-
+>  tools/testing/selftests/landlock/ptrace_test.c     |   44 +-
+>  .../selftests/landlock/sandbox-and-launch.c        |    6 +-
+>  .../selftests/landlock/scoped_abstract_unix_test.c |   45 +-
+>  .../selftests/landlock/scoped_signal_test.c        |   23 +-
+>  tools/testing/selftests/landlock/scoped_test.c     |    2 +-
+>  tools/testing/selftests/landlock/trace_fs_test.c   |    8 +-
+>  tools/testing/selftests/landlock/trace_test.c      |   28 +-
+>  tools/testing/selftests/landlock/tsync_test.c      |   22 +-
+>  .../testing/selftests/landlock/wait-pipe-sandbox.c |   16 +-
+>  tools/testing/selftests/landlock/wait-pipe.c       |    2 +-
+>  19 files changed, 1051 insertions(+), 1008 deletions(-)
+> ---
+> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+> change-id: 20261104-selftests-refactor-4741be042e4f
+> 
+> Best regards,
+> --  
+> Günther Noack <gnoack3000@gmail.com>
+> 
+> 
