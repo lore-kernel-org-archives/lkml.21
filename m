@@ -1,75 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407496;
-	b=k78VGNI6G7nlfFy4noPCa797HaTHbkQ478UimfMmVd7uzgvSVw3HMX8TUuxrNKNw+Q2a
-	 Y+gf8Fk8yAumpn1spL6UK8x5IKePiPRWy6NVLx+c4KSXXs3538z57D6bwK9awIoAplVK4
-	 r+rFOBRZ7tmdN/KJOh9g6YZ8HoMGMw8JKGJyiXAJbFk05SwnLPfZ6nEDiALZShkeVDCjd
-	 s5jX5KcV286KS/AkQiz7pxQlOHiBK9exklCH9+K5C5KVX3N9KLeVJN65nsKjwKSCQqdeO
-	 RrJt6OEAsIXJweI+bsU1HEagPzUAbZVs9vo9NULEYuWufgQMepNLGCeKzWX77RqfW/A==
+	t=1796407492;
+	b=svNGjCl9DNjqzjsHHQq2372m9sJtZc55EEncw7K9xMOccRM8Ik+rG2BsyVmqqPphsXOz
+	 j1K8TE6P2WEXlyhmtWAmVzaRFBH46RiWBX6idrPDpxPB/6vuJntbjsrmNdzcxu9Rl8inb
+	 /7swknhDlGXCQxh5fjhPwz2fzNe8FJBV270XkMVdz7/L1hCuTvK+36p6kh369upIIDAre
+	 jKx5qZfgW4ic/bSkxq89AdfyU3xsODTFy4bF1nNN5pHbxwUY02OKGFsfTKhYH7NC0nWMj
+	 M4bCHgnl5Ayj40mS1W7R5eOZCcgFaK23ciIxYm9mb/U+But0/bKYojwmA8MMZrg0clQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407492;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=rJJPcpxzv1u2Md5DHBuxrsRuG6xwmCs1AXZtLnQcv/s=;
-	b=1HgeT3URUW4tuHO1Oq2Qickle+iMLD11Tr0e4KBs/1WkV5l1nBIk+weacwbH7X65lq+h
-	 Nt6yYAMAOY8oT5QkMifmMuHppKzUBOM1cTYUB/LGP9jkKJNG588eUAaqr7bnjWyCYWykt
-	 N0KTmK4yWrzmd1ynZ2hWWXS6gS77Iybu3Nkutp3lqPE9z47KnjP9e98Ha5iCh0qeFTtQq
-	 9rmnkb/AK3yjfxi9SpFr3Mo7lj9Di6m7cH8cCxVTtJ3x1lKhi4lMiCdjmqMRYG3MVXsbg
-	 t3wEf491gaeHfBCy1IOBojDqXYQKPmei8wWsFMm41WGbXVhq/KVq9t7vyuBGXbju1Qw==
+	bh=SZ1a6q5LiGyAwsGA1nLv1JpiG8uqCMdhg2d4iHm0la4=;
+	b=WFD6uFtQtk0GQgMgNH+fGi5k4h/t9F29cLC3A9+e6nDkERSQnc9zd7AyIbvi3vBrSomV
+	 um9Pntt7aqPj8NXUnaKDb8PCeQR5oP94RcAjIxKj/d58FuIpl0OPWOCzNSq6dqSQJV7Zp
+	 FfuQikPGvNtZVYPGCZiwJ6DxR5jKbInA+Alo3evqE7Jp4jgoEuzdu6qPeaYR3gNX8LySx
+	 8fDQoRvd65Ivl+9a71MLSED/QSgrPRtYmHTYyr8phujkgFsZsvrW368gch86HXKWBwKnV
+	 wm4Pism7rdRYyN1EJuHMcrdc6BBSol/PepUNsWnu004IA8poyhsEtDLxQdOB7o6s7MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Hx/5wxij";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G8g5qtiM;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08159606A6A2
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08159606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6FED6071B1C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6FED6071B1C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hx/5wxij
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G8g5qtiM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407496;
+	s=mimecast20190719; t=1796407491;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rJJPcpxzv1u2Md5DHBuxrsRuG6xwmCs1AXZtLnQcv/s=;
-	b=Hx/5wxijBMxS4WurdgYR4Ia1c9neFwBjgHeJ/KXspDh3qEVcNzj8ghWBlh+Wpagh8B6Ycb
-	9sv8iRnxrquxA3E3WlCtXqrs0Mc1t5x+b/wZ/OwfLxByjA5RV6yyBZlooVcAlLzFyLa1tr
-	FOEvglXlMQR+t+bcI1f2WIDZAbPDriM=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=SZ1a6q5LiGyAwsGA1nLv1JpiG8uqCMdhg2d4iHm0la4=;
+	b=G8g5qtiMk6Mz1SA3OrSffrZjMP0QtnskQ9MCpinfkSv9TKiENtU1OiBRaSE53asfVdAS45
+	Hh4JcVWVueLWhEc7xBwQm2BM7mv1YCoQx8/CEQm0L3Eu0JGbdm3929NIfS2EoUMb76+FQ+
+	Xtaiv8B/jd8U8UPsAsnIpPGb5RDXAQY=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-195-jf4De5GEN-upg4KYjB1p-g-1; Fri,
- 4 Dec 2026 18:04:48 +0000
-X-MC-Unique: jf4De5GEN-upg4KYjB1p-g-1
-X-Mimecast-MFC-AGG-ID: jf4De5GEN-upg4KYjB1p-g_1796407487
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-453-ZY7XtSJ7PV-gx21CmaqQGw-1; Fri,
+ 4 Dec 2026 18:04:46 +0000
+X-MC-Unique: ZY7XtSJ7PV-gx21CmaqQGw-1
+X-Mimecast-MFC-AGG-ID: ZY7XtSJ7PV-gx21CmaqQGw_1796407484
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id F041C18B5F9D;
-	Fri,  4 Dec 2026 18:04:46 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CFC1C190907F;
+	Fri,  4 Dec 2026 18:04:44 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3BF153003EA8;
-	Fri,  4 Dec 2026 18:04:45 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B99543003EA8;
+	Fri,  4 Dec 2026 18:04:42 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>
-Subject: [PATCH 6.1.y 11/24] KVM: VMX: Retry APIC-access page reload if invalidation is in-progress
-Date: Fri,  4 Dec 2026 19:04:10 +0100
-Message-ID: <20261204180423.2168641-12-pbonzini@redhat.com>
+Cc: Kyle Zeng <kylebot@openai.com>,
+	stable@vger.kernel.org,
+	Kevin Liu <kevin.liu@openai.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Ulfar Erlingsson <ulfar@google.com>,
+	Sean Christopherson <seanjc@google.com>
+Subject: [PATCH 6.1.y 10/24] KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding
+Date: Fri,  4 Dec 2026 19:04:09 +0100
+Message-ID: <20261204180423.2168641-11-pbonzini@redhat.com>
 In-Reply-To: <20261204180423.2168641-1-pbonzini@redhat.com>
 References: <20261204180423.2168641-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -84,115 +86,53 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: Sean Christopherson <seanjc@google.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 878940b33d7678e39a526ffe264ee025977dc67e ]
+[ Upstream commit dc3709f44c9617c9fa6d5d0e71dc5b82f47a57b7 ]
 
-Re-request an APIC-access page reload if there is a relevant mmu_notifier
-invalidation in-progress when KVM retrieves the backing pfn, i.e. stall
-vCPUs until the backing pfn for the APIC-access page is "officially"
-stable.  Relying on the primary MMU to not make changes after invoking
-->invalidate_range() works, e.g. any additional changes to a PRESENT PTE
-would also trigger an ->invalidate_range(), but using ->invalidate_range()
-to fudge around KVM not honoring past and in-progress invalidations is a
-bit hacky.
+Flush *all* TLB entries, not just the currently visible range of GFNs, when
+yielding and dropping mmu_lock the shadow MMU, as a pending flush may cover
+a bigger range than what is currently in scope, e.g. from a different
+memslot or from a different page-table level.  Flushing only the range of
+GFNs that are directly relevant to the current slot+level result in KVM
+failing to TLB flush entries for previously-zapped SPTEs when running on
+Hyper-V (the only time the range-based flushing is used).
 
-Honoring invalidations will allow using KVM's standard mmu_notifier hooks
-to detect APIC-access page reloads, which will in turn allow removing
-KVM's implementation of ->invalidate_range() (the APIC-access page case is
-a true one-off).
-
-Opportunistically add a comment to explain why doing nothing if a memslot
-isn't found is functionally correct.
-
-Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Reviewed-by: Paolo Bonzini <pbonzini@redhat.com>
-Link: https://lore.kernel.org/r/20230602011518.787006-2-seanjc@google.com
+Fixes: f285c633cb6d ("kvm: mmu: Used range based flushing in slot_handle_level_range")
+Cc: stable@vger.kernel.org
+Reported-by: Kevin Liu <kevin.liu@openai.com>
+Reported-by: Stefan Teodorescu <fane@google.com>
+Reported-by: Ulfar Erlingsson <ulfar@google.com>
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: split to separate patch, write changelog, rewrite comment, add more reporters]
 Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261119172647.64295-4-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/vmx/vmx.c | 50 +++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 45 insertions(+), 5 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index 9fa2eb33d54d..28e0198c2024 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -6690,7 +6690,12 @@ void vmx_set_virtual_apic_mode(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 38704c8c1414..58fef57e0837 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -5775,9 +5775,12 @@ slot_handle_level_range(struct kvm *kvm, const struct kvm_memory_slot *memslot,
  
- static void vmx_set_apic_access_page_addr(struct kvm_vcpu *vcpu)
- {
--	struct page *page;
-+	const gfn_t gfn = APIC_DEFAULT_PHYS_BASE >> PAGE_SHIFT;
-+	struct kvm *kvm = vcpu->kvm;
-+	struct kvm_memslots *slots = kvm_memslots(kvm);
-+	struct kvm_memory_slot *slot;
-+	unsigned long mmu_seq;
-+	kvm_pfn_t pfn;
- 
- 	/* Defer reload until vmcs01 is the current VMCS. */
- 	if (is_guest_mode(vcpu)) {
-@@ -6702,18 +6707,53 @@ static void vmx_set_apic_access_page_addr(struct kvm_vcpu *vcpu)
- 	    SECONDARY_EXEC_VIRTUALIZE_APIC_ACCESSES))
- 		return;
- 
--	page = gfn_to_page(vcpu->kvm, APIC_DEFAULT_PHYS_BASE >> PAGE_SHIFT);
--	if (is_error_page(page))
-+	/*
-+	 * Grab the memslot so that the hva lookup for the mmu_notifier retry
-+	 * is guaranteed to use the same memslot as the pfn lookup, i.e. rely
-+	 * on the pfn lookup's validation of the memslot to ensure a valid hva
-+	 * is used for the retry check.
-+	 */
-+	slot = id_to_memslot(slots, APIC_ACCESS_PAGE_PRIVATE_MEMSLOT);
-+	if (!slot || slot->flags & KVM_MEMSLOT_INVALID)
- 		return;
- 
--	vmcs_write64(APIC_ACCESS_ADDR, page_to_phys(page));
-+	/*
-+	 * Ensure that the mmu_notifier sequence count is read before KVM
-+	 * retrieves the pfn from the primary MMU.  Note, the memslot is
-+	 * protected by SRCU, not the mmu_notifier.  Pairs with the smp_wmb()
-+	 * in kvm_mmu_invalidate_end().
-+	 */
-+	mmu_seq = kvm->mmu_invalidate_seq;
-+	smp_rmb();
-+
-+	/*
-+	 * No need to retry if the memslot does not exist or is invalid.  KVM
-+	 * controls the APIC-access page memslot, and only deletes the memslot
-+	 * if APICv is permanently inhibited, i.e. the memslot won't reappear.
-+	 */
-+	pfn = gfn_to_pfn_memslot(slot, gfn);
-+	if (is_error_noslot_pfn(pfn))
-+		return;
-+
-+	read_lock(&vcpu->kvm->mmu_lock);
-+	if (mmu_invalidate_retry_hva(kvm, mmu_seq,
-+				     gfn_to_hva_memslot(slot, gfn))) {
-+		kvm_make_request(KVM_REQ_APIC_PAGE_RELOAD, vcpu);
-+		read_unlock(&vcpu->kvm->mmu_lock);
-+		goto out;
-+	}
-+
-+	vmcs_write64(APIC_ACCESS_ADDR, pfn_to_hpa(pfn));
-+	read_unlock(&vcpu->kvm->mmu_lock);
-+
- 	vmx_flush_tlb_current(vcpu);
- 
-+out:
- 	/*
- 	 * Do not pin apic access page in memory, the MMU notifier
- 	 * will call us again if it is migrated or swapped out.
- 	 */
--	put_page(page);
-+	kvm_release_pfn_clean(pfn);
- }
- 
- static void vmx_hwapic_isr_update(struct kvm_vcpu *vcpu, int max_isr)
+ 		if (need_resched() || rwlock_needbreak(&kvm->mmu_lock)) {
+ 			if (flush && flush_on_yield) {
+-				kvm_flush_remote_tlbs_with_address(kvm,
+-						start_gfn,
+-						iterator.gfn - start_gfn + 1);
++				/*
++				 * DO NOT do a range-based flush, as the caller
++				 * may be zapping a range greater than what is
++				 * visible here!
++				 */
++				kvm_flush_remote_tlbs(kvm);
+ 				flush = false;
+ 			}
+ 			cond_resched_rwlock_write(&kvm->mmu_lock);
 -- 
 2.56.1
 
