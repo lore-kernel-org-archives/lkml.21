@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413371;
-	b=ZsyJ95Mfut2LSdiW4jeSc28cc3lCVn25iFFqj16pfCEY7EETDKBpLAQ+m0fnM2J8yk+m
-	 JpCJAOMBMZVQzjnziNIz0orAEcfRguilfId4+Usvfsr74p2VVVZYBBj04czVsRwwfPyNe
-	 kuzRBEiK6J3WEhIMsbSABeEQj5Ob3Naf/TOkctOuRUUOzhMRD2mrpwqBIfq9sPaRN+Ogn
-	 ZdRb1Hb8dKu1AgsJiUJxAS3L8Agv0HmVG5bjuyKTVqru9qDjzjBcMf8W2pjki+pabSfYg
-	 3ArcwUAOfr+25JsiD83IcYLr9xXGVCZ4VUnVDhWSq9tJoGfV3ukKjW6hFk8sOP8Qndg==
+	t=1796413369;
+	b=FAKC2oiEdEOCoLg2JbjdDyB/gv0NsimRqwJ6d/aHyZISfa7qW0ep14dhPUcB5whnkYMD
+	 1GIuKo205z6xQRC5MfQ2QA1GmvaD7/0JhjgAttEJRLxnw+oGv/GJ50kaLHjGdhkJn60ms
+	 jq+iPurnREyKfSeGxQgZ6TLb9lS8dEyt6LIwdmaOXS/MWxS1V9XUZOQO1WnE7WDNGxQel
+	 zSkT82z6YZz/ZN4ZNoWIERPhjJUVcr+xVSmiffSj7lpsuBKYkkvfZFLNpPOqBImIJcgTt
+	 FTyT64ewNjTwkhyqJMlxEziK0Tbbkk7Xongob2IboBcbZL2f7xCbh+x/EDvgmu83naA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413369;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=K6GvKJPtrV0ukqD+TfKCkTUSspt3U8D483+3IgB0M94=;
-	b=Jv4EMHt/hz0MftvvMXSdMXL2OT08l27SO4TyAiRgAm3v0bWg/Ukeqq6L5MK1omF+07AU
-	 yjQrEmjdqiYek2HcSgwOVgROEQPJLJgXcgAPlXflQfWEr5Kq6i9zqGa/usWjQ8704AcYR
-	 cNlfvazVOwRTNb+hNaMAla01HjVZWTriOlYW8hOccUEO7w42tRX3u6IQWrae2Igd81zzq
-	 KcW51D6S5Acg5midygS31nbFw/o3CpRQdb65dI1Uc8i+FsGs6NV1F3MaQrr7NI6mvqPJq
-	 49PhMnOzicir46MV5QZWWvfeB8YLOWvJU7JiOP7lA9UcI+SShgAO+4ATXNajfrXhJDg==
+	bh=e56HXtLtr2kr8D0YF0DNGHIENvpZ76fw4JXzv9jXavY=;
+	b=h0pQXrqPILIIAvof4lsSoM3f+z9GADVcw86TTrT7FI9DCz+OE8edbHLPDpU8S/T4gwce
+	 QydaxcF48wW7xQEdknkxftCL8PGvmtHUFAw4PuumAz7xaXs6gpUclmcuyBWOuHlzBXIEZ
+	 pwM87JXPbPKyvShg4EmRnmouwEKXRrlKdFrGKw6BpdP/F/I3QO2UjL/UQV+vLS960dV0t
+	 42pXAotwci5BXV4GJqNn5Gs1X2n2m4bA5KZPXqN/1HC/CY+JMxCNOSY/B5b9yLK5etggP
+	 jpXuu93kESn7halSmjDRdCynfzulWtATGRaia9pudFbEJYNK9C1z6cZrIr2LZ2QjO0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3TYemCp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NS4yYsDu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D08360A6F6C;
-	Fri,  4 Dec 2026 19:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2960A2620;
+	Fri,  4 Dec 2026 19:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3TYemCp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43CB81F00A1B;
-	Fri,  4 Dec 2026 19:42:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NS4yYsDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9931F00A17;
+	Fri,  4 Dec 2026 19:42:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413370;
-	bh=K6GvKJPtrV0ukqD+TfKCkTUSspt3U8D483+3IgB0M94=;
+	s=k20260515; t=1796413368;
+	bh=e56HXtLtr2kr8D0YF0DNGHIENvpZ76fw4JXzv9jXavY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k3TYemCp6nzeGOsWyzNyG0Y+N2gkbomcyl89GIAsmPJwj18UUI4LlJwvQh3lgyWvw
-	 3tPZunH59ixG6KmJ3K+PSIDGJLljD9NIdRvnXiQFBK/ljMgzJbmiN/GMjbdFoO+wvB
-	 nz48VLSCUUVoIE7YjYxa9WEvy/Ohjnl6Mg7890mDtHYSD/3vwrrgZK3ZDmXtOIONV7
-	 87PHoTYYSMYMzpIUKBPf/9eqF926tyoiHAk4oe5LWuc0vNQOqhcJIuE76/dhSbJykl
-	 dH5K2k0WMtc9PyiMuNuH393HG/VhXMmF82bTWBPalpDfxZbyXqIim6nsfLRasw1559
-	 qQyfp0YS9cQxA==
+	b=NS4yYsDuyesvM79MTLnphSRVXcuvBaZTdXSCjBGeviJX92pqRapKqrpqeTKKzp/f5
+	 /Br4A60gzf2bU/cZS9YJPfVzfNX3v9RalmtEQV/ghr+GZkcjYsHcmdd1fS2aDYtraY
+	 t94efyK/AmPpI+g9wJdHieu0LC71DavHTMaZ5nAGtx3phWs3knXfKpl+6Y7Kz7M92a
+	 YtkCFY7MCFYX6oB06HCqiEXcuGzbqfbJFT9tBjKNiBj4qPvVszoRVJuQWQm0NT5sM9
+	 UpKvIFUbC/1QbvGVcpN4hMYuNK3LosYvuFFkqC9c7AKswP2h/9xD0t8TxzYNxltB9/
+	 7bXv3K69skNaA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-Cc: mukesh.savaliya@oss.qualcomm.com,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Val Packett <val@packett.cool>
+Cc: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: geni-se: Leave resource management to protocol drivers
-Date: Fri,  4 Dec 2026 13:42:24 -0600
-Message-ID: <179641334368.1124094.12998306248058620191.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
+Date: Fri,  4 Dec 2026 13:42:22 -0600
+Message-ID: <179641334335.1124094.12902646931144661102.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261025-gen-se-remove-resources-handling-v1-1-e81da6707b5f@oss.qualcomm.com>
-References: <20261025-gen-se-remove-resources-handling-v1-1-e81da6707b5f@oss.qualcomm.com>
+In-Reply-To: <20261007182251.24119-1-val@packett.cool>
+References: <20261007182251.24119-1-val@packett.cool>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,21 +71,14 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 25 Oct 2026 22:31:49 +0530, Viken Dadhaniya wrote:
-> Protocol drivers power the Serial Engine (SE) up and down from their
-> runtime PM callbacks. Firmware loading runs with a runtime PM reference
-> held, so the resources and interconnect paths are already enabled.
-> 
-> geni_load_se_fw() redundantly enables these resources and unconditionally
-> disables them after programming the firmware. This drops the protocol
-> driver's ICC vote while the device remains active.
-> 
-> [...]
+On Wed, 07 Oct 2026 15:22:48 -0300, Val Packett wrote:
+> Similarly to pcie3, add operating-points-v2 tables for the controllers
+> used for Wi-Fi cards, cellular modems and SSDs on X1E laptops.
 
 Applied, thanks!
 
-[1/1] soc: qcom: geni-se: Leave resource management to protocol drivers
-      commit: 154677066dfbaa852e9e22745fb848932e40bd52
+[1/1] arm64: dts: qcom: hamoa: add operating points for pcie4/5/6a
+      commit: 988975e55f66bbe8164e8e399a1e61e9989d5c86
 
 Best regards,
 -- 
