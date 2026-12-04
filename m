@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424112;
-	b=H8QkNG60gA93NhtXXONOsLnqaaDkqAxeIuSrSVYGvceSfZfLZbJOV3xpryANzvXdpse2
-	 wajoD6qB+4+bVMvPO/8xLivtxiNX+ALGg+0MsusPjSLbe2FHTxYcpAcaw2HHsl9qO4hE/
-	 Kwmt/w+NgFMikcovovJNRkUmzjo8fXltB64Mw8dwcUf8GEtTZrCow0SMlWIFs0HCsrSkS
-	 a8+uVx+fpZdbEK3Ub4aSGXa3Xq2UpwDZrtDtEFOhPO6jGwRfCQj0lPJ8EgjXB+wm8I3pB
-	 QrvjJ93eJ4ATYTdSBhSNcLgSKp6WRbFKxxp6cpNxtO6TJJLXrGoMM5U/2FO+kq0VW7A==
+	t=1796424123;
+	b=LlHK79jWrlfPY+BL2NI4fDgRiJD24ftTlW7zKuumn11SeJ8KF554zA9h6+AZDWgrWQZU
+	 K8ZAnm/RdsuXt/3yQf2m2fFK9LPGqJlDvdDq2r/KIoIFe/J8t2sGxZCMC91nB3c5gkU5q
+	 FD4nGxdJYz0N8YZYC5zWIUhhd1fZgdq5ASJDOHiTu++UxLCettEs+m1uKvg+7XIGwjR7H
+	 ZEFsTyXEe8uCEgHbb44FEvWNveTch1/Dv3H/7RBPiFyYZawHWwMmoY3r0/AVfx2FrSaij
+	 YEVeeIccQ0wtIX/O3aDO42wcgcVEZQFKt4tkEM+w+aY25mOd+nJP7k0Vuc7sA5zzTAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424112;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=xNZN4HN0iarz8uiHWLWlVZj+K8LaQpc5Il8O8NMbuXc=;
-	b=keLa6ie1pUb4SVap+4b9NbzUymRABHJDMkTUx01gZhQrYVlrAEzMWPELLnwuxsRWLp4B
-	 1mSifWsJTNr3JOkY8acBP9KeuEEc88Y7X5+x9O9CLeRhTVqwcwrOmHFBKqV1UG5LkAWF2
-	 Z0jJcQ72hxvOkJufMIsiAI4sJN7ys8LPsFTsU0/CCn+/2CcbRnfhXl/3ESXp3YEcdRAOC
-	 Lqq5IjTgqFzUgpzWUaDOtdYPTfwVHJDzpd/NinZowkhHdACLXSE6PWC5lFrPW4bbiwpbQ
-	 fOnTD+O5RUOhIO2FJFc7MX94chkwRqnnzwDY+01l6/ZkL9yOtB1vxn4E9fCkoypUZFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424123;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=zhsjFXFgnu+JGWEnjLWW/w1Pt3jDW0zIfy3In8c0rug=;
+	b=lcrIbGNO7Nbonfz/6eNaw7D4vP8fcJWpKrNGzDTr+PTqUo7oP0cxS/ORQ2UV0D6d2p0K
+	 nWSQOAKjKj6+zHcjKFJ5bE7Fh3Tso0DktvMyBEBRFqNBBkL3Pv7mAsiSkZphLC7tocaRC
+	 Y5kB4MyncQ6VXBDW7m6fOhcb2qw9ldyeHdXOWceaxng0Lu8FICcnQLd64dAJ5NVzHXnG9
+	 LqDw5uN+VpxEBO68FEyvwo/UdkaedBAIcHXsl76rQhqPiqggjul3Mbs6ab9ygHRU8doHX
+	 VATDobdcJp4p/7EW7u9xbx3vJiHO2RM2D1Z9hx8Q7+D7voUHxUz93BtB8ytkTKUVaog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxbHodKe;
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hyxfPvlD;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DFF606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DFF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D7606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:42:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3D7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxbHodKe
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-53dbe9b8d6eso1416372b6e.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:41:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796424111; x=1797028911; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xNZN4HN0iarz8uiHWLWlVZj+K8LaQpc5Il8O8NMbuXc=;
-        b=mxbHodKejYNMGzWNlJ3vrdeNDLiTrUogMHDypt452uA06G9sb4Pu8SeMGbZZmEbqPo
-         SY6foKgzmMraq+QzHbIiDBWjeEFHP5kNRf79g9DF/+uq4LEv0YE1cvYOxnNYt7ddKOie
-         QnSvus/oWLYAARmKbBcmBaHvlto0sSAamoOCLwAkAqfMDIJSqRWImqFlQ02danHp+jyq
-         wQZTEl4oVBKPhh1q1N5PdcSWN2T66F5kQ6UPBygKX3DUnowHO/HfPlRTSjmL+ea1zgXD
-         bjG2zzAqHtXJkLz43nzN1QHuNBdEwVjqTF9iagAj9ezT6YCChxSvu+Sglq/zS2Yd3TkC
-         PPog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424111; x=1797028911;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xNZN4HN0iarz8uiHWLWlVZj+K8LaQpc5Il8O8NMbuXc=;
-        b=Vl+rscF0x+R7fOmKVA9hTdhDGx3W9TrtPCeus4dg6+5+/i6V/TzZlGiCb46ZPs/BjB
-         /lclz+Py5B3ztmSf3cqihCRiwQecE714eRQAmcHDRNFronTHgurm8R4CPMivDZ7jq88Z
-         fA3Henp2MV09lCzN+wuQCEzK6Hr9R13rkv+o46b6aGgOVzddgbLVoc2zhH5uhscMpQhq
-         6wAmQLWeELzVcoGcEbyVjMMU3wA1v9D7NlJgMMHaHPYhIfON4o/XsIl5l0kK5Y9HnBAH
-         B33BmEt50xHtRRP8KmgsqA4jdl70hHPrlhqLz7x0WJ0iujYgacy+EkIHq1RZEjMtvZSv
-         h4sw==
-X-Forwarded-Encrypted: i=1; AL+hErHJZprQI9QC5eWhFHqCWLU5JdGAclV/OMbp62F2DzN0zRvep+TtWEy00BeQzmMAbq7euHPFHxcmSKOX3Yg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sa65JjjFM6/7H6bo81SEsMQcdbm1sPaP+VHWPl+tQCaqv2/fR
-	fUn898iw80MSVzoma3Ciy1TAfSFlizF03nsLzdo7+XfFU0N0WcnLpGLj
-X-Gm-Gg: AZFdTZc4yjrDuv/qOi9ckGaPE4gv+UkfuklzlPJOiB8w/BM19P6OUtzSIMdRz1BnF3+
-	zgiCnV5aIgBok2xJLcpEt3KGAlYhTgzrzV4MTrZscv1o3MeG8CZLhZoOp2Fx53c8FjyLsYH9Gk5
-	Zv5cyBgVqYj9tdqGTLREAQqN3Gn+Ge8PSdXSHGBOTOEQCUh5Id1K1W0nhzZ4wgBN6YTf41ntgvI
-	Hfc3kfZjwz0W/jEkzzJRzVEPeGD7pjeicmtDje6+ynFN5XuuNwq5u5yPMk/44ybLeSwEslHQZsu
-	rvZcZ4xLVBkUj+NBF/n0DFB52PA6zJAGbKFwa9LMxQyyI9ZNTBbpfnb29Xwt2e3j/qsTvvgN0ny
-	x/G0kBJaTSQ2Nj+euyh1/+bMjnfKElrXYxtodelVHddfe+eSjcDEQwrd+URy/flg4T9feVY3flk
-	+DIMJvwAH/9nQAM3j1O5TuIK9gvcAuxvIoZvy7/Ir7ACFYdwIkEKsJfGOTeJSF8VZly1/1eKYf/
-	tF9M/mX5pSrc4T8hkrEWyu3lO4ATSFMoF70ZCF0S3XzYi932GHNasbnc9T2R/rZAp7U0w93LK/5
-	a2rwR89Aj2UVShY2uyMzIicULC+1diB8yUNRlqILi5gvxigNypder7Hc0tJBcoArXgCJFfZaXpJ
-	JzDJeuKWyh3gr37eB1OmEF6DrocJzWNow25aTcHi/X9g+Xi8JNGs/TbKjcYsUzOFjC3CxpP4aTO
-	r92nqJ9BC0t4VnlYbonvzQtNj8+cbPlmM+Rh3Ois0+wckrdif4gn1Emdg=
-X-Received: by 2002:a05:6808:15a9:b0:544:9281:a3a9 with SMTP id 5614622812f47-57f2078706cmr2467211b6e.19.1796424111292;
-        Fri, 04 Dec 2026 14:41:51 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a7d01sm2535699b6e.8.2026.12.04.14.41.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:41:50 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 15:28:01 -0700
-Subject: [PATCH v4 1/2] mtd: rawnand: serialize OTP operations in the core
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hyxfPvlD
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261204224200euoutp011c75924e736b5e21fbc19bd71da600a8~uLjgrKD3Z2439024390euoutp01L
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:42:00 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261204224200euoutp011c75924e736b5e21fbc19bd71da600a8~uLjgrKD3Z2439024390euoutp01L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796424120;
+	bh=zhsjFXFgnu+JGWEnjLWW/w1Pt3jDW0zIfy3In8c0rug=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=hyxfPvlDraIxqA94h2otHb9mRIHZG5Byq3bNGFcBh/92Riqc/G+kJ1g3LSKPaMUB1
+	 9eiLRXi8Q9ZThVoKgUZfT2e5hfLtYP3afUmLwvxIR460asZ5GWGIzMv0Fd4idwYhaI
+	 +g7r7iOdNBNO1C88rmJWgPh2RSdyFPnZKUwTUkEU=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204224159eucas1p2f0808bfb9b92a70c0bf5d720358eddba~uLjf8T6301296512965eucas1p2I;
+	Fri,  4 Dec 2026 22:41:59 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204224158eusmtip2d5c0f408064fc5eef7d9176dd05f78f6~uLjfUibWe1137911379eusmtip2W;
+	Fri,  4 Dec 2026 22:41:58 +0000 (GMT)
+Message-ID: <8e314075-b032-4956-9f6a-7338178d6242@samsung.com>
+Date: Fri, 4 Dec 2026 23:41:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,312 +64,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [REGRESSION] of: reserved_mem: allocate and map the
+ reserved_mem array early
+To: "Padhi, Beleswar" <b-padhi@ti.com>
+Cc: linux-mm@kvack.org, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, rppt@kernel.org, Rob Herring
+	<robh@kernel.org>, saravanak@kernel.org,
+	oreoluwa.babatunde@oss.qualcomm.com, chenwandun1@gmail.com,
+	akpm@linux-foundation.org, regressions@lists.linux.dev, Nishanth Menon
+	<nm@ti.com>
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <b6c27681-f4c5-491a-82c0-7475e256f881@ti.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261204224159eucas1p2f0808bfb9b92a70c0bf5d720358eddba
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-rawnand-operation-locking-v1-v4-1-8478be1637dd@gmail.com>
-References: <20261204-submit-rawnand-operation-locking-v1-v4-0-8478be1637dd@gmail.com>
-In-Reply-To: <20261204-submit-rawnand-operation-locking-v1-v4-0-8478be1637dd@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Arseniy Krasnov <AVKrasnov@sberdevices.ru>, 
- Kyle Roeschley <kyle.roeschley@ni.com>, 
- Boris Brezillon <bbrezillon@kernel.org>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+X-RootMTR: 20261203193005eucas1p1ecfa9dac4a598a7231bd575954f5bfda
+X-EPHeader: CA
+X-CMS-RootMailID: 20261203193005eucas1p1ecfa9dac4a598a7231bd575954f5bfda
+References: <CGME20261203193005eucas1p1ecfa9dac4a598a7231bd575954f5bfda@eucas1p1.samsung.com>
+	<b6c27681-f4c5-491a-82c0-7475e256f881@ti.com>
 
-OTP operations on Macronix MX30LFxG18AC chips switch the device into a
-dedicated mode before reading or programming pages. Their protection-
-register MTD callbacks bypass the raw NAND read/write wrappers. A
-concurrent NAND operation can therefore access the device while OTP
-mode is active, and OTP access can bypass the normal wait for a
-suspended chip.
+On 03.12.2026 20:28, Padhi, Beleswar wrote:
+> After commit aa05faf815836 ("of: reserved_mem: allocate and map
+> the reserved_mem array early"), the boot has been broken on TI K2G EVM
+> boards on keystone_defconfig.
+>
+> 1. On next-20261103 the board prints nothing after "Starting kernel ..."
+> Same can be verified by fetching data from KernelCI dashboard.
+>
+> 2. With earlycon enabled (the only change on top of next-20261103), the
+> log ends here:
+>
+> ```
+> [    0.000000] Booting Linux on physical CPU 0x0
+> [    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-g1fac120bc25f (arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 23:21:13 IST 2026
+> [    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), cr=30c5387d
+> [    0.000000] CPU: div instructions available: patching division code
+> [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+> [    0.000000] OF: fdt: Machine model: Texas Instruments K2G General Purpose EVM
+> [    0.000000] earlycon: ns16550a0 MMIO32:0x0000000002530c00 (options '115200n8')
+> [    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+> [    0.000000] Memory policy: Data cache writealloc
+> [    0.000000] Switching physical address space to 0x800000000
+>   <hang>
+> ```
+>
+> 3. Reverting only commit aa05faf81583 on next-20261103 makes the board
+> boot fine to userspace again:
+>
+> ```
+> [    0.000000] Booting Linux on physical CPU 0x0
+> [    0.000000] Linux version 7.4.0-rc1-next-20261103-00001-gddae9990d91d (arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 12:04:37 IST 2026
+> [    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), cr=30c5387d
+> [    0.000000] CPU: div instructions available: patching division code
+> [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+> [    0.000000] OF: fdt: Machine model: Texas Instruments K2G General Purpose EVM
+> [    0.000000] Memory policy: Data cache writealloc
+> [    0.000000] Switching physical address space to 0x800000000
+> [    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
+> [    0.000000] Reserved memory: created CMA memory pool at 0x000000081f800000, size 8 MiB
+> [    0.000000] OF: reserved mem: initialized node dsp-common-memory@81f800000, compatible id shared-dma-pool
+> [    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff (8192 KiB) map reusable dsp-common-memory@81f800000
+> [    0.000000] Zone ranges:
+> [    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
+> [    0.000000]   Normal   empty
+> [    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
+> [    0.000000] Movable zone start for each node
+> [    0.000000] Early memory node ranges
+> [    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] Initmem setup node 0 em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] percpu: Embedded 16 pages/cpu s34252 r8192 d23092 u65536
+>
+> <...>
+> ```
+>
+> 4.The same holds on the latest tag next-20261202: reverting aa05faf81583
+> together with the two follow ups that depend on it: e4c9df05d81a ("of:
+> reserved_mem: Drop node_fixup, CMA can handle it internally again") and
+> c025fbcb8c91 ("of: reserved_mem: mark the early_memremap() array helpers
+> __init") also boots fine to userspace:
+>
+> ```
+> [    0.000000] Booting Linux on physical CPU 0x0
+> [    0.000000] Linux version 7.4.0-rc5-next-20261202-00003-g15aab7f330d7 (arm-none-linux-gnueabihf-gcc (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 12.3.1 20230626, GNU ld (Arm GNU Toolchain 12.3.Rel1 (Build arm-12.35)) 2.40.0.20230627) #1 SMP PREEMPT Thu Dec  3 20:47:32 IST 2026
+> [    0.000000] CPU: ARMv7 Processor [412fc0f4] revision 4 (ARMv7), cr=30c5387d
+> [    0.000000] CPU: div instructions available: patching division code
+> [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+> [    0.000000] OF: fdt: Machine model: Texas Instruments K2G General Purpose EVM
+> [    0.000000] Memory policy: Data cache writealloc
+> [    0.000000] Switching physical address space to 0x800000000
+> [    0.000000] cma: Reserved 16 MiB at 0x0000000801800000
+> [    0.000000] Reserved memory: created CMA memory pool at 0x000000081f800000, size 8 MiB
+> [    0.000000] OF: reserved mem: initialized node dsp-common-memory@81f800000, compatible id shared-dma-pool
+> [    0.000000] OF: reserved mem: 0x000000081f800000..0x000000081fffffff (8192 KiB) map reusable dsp-common-memory@81f800000
+> [    0.000000] Zone ranges:
+> [    0.000000]   DMA      em 0x0000000800000000-0x000000082fffffff]
+> [    0.000000]   Normal   empty
+> [    0.000000]   HighMem  em 0x0000000830000000-0x000000087fffffff]
+> [    0.000000] Movable zone start for each node
+> [    0.000000] Early memory node ranges
+> [    0.000000]   node   0: em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] Initmem setup node 0 em 0x0000000800000000-0x000000087fffffff]
+> [    0.000000] percpu: Embedded 16 pages/cpu s34636 r8192 d22708 u65536
+> <...>
+>
+> ```
+>
+> Board: TI K2G EVM (has Cortex-A15)
+> Defconfig: keystone_defconfig
+> Toolchain: Arm GNU Toolchain 12.3.Rel1
+>
+> Do you possibly have any ideas as to what is breaking in the code? Happy
+> to run any experiments or provide more info if you need any.
 
-Add OTP callbacks to nand_chip_ops and route raw NAND protection-
-register requests through core wrappers. The wrappers hold the chip and
-controller locks around each callback, so normal NAND I/O cannot
-interleave with OTP access. If the chip is suspended, OTP access waits
-for nand_resume() to clear the suspended flag.
-Device-specific callbacks retain target selection and OTP mode handling.
 
-Fixes: e87161321a40 ("mtd: rawnand: macronix: OTP access for MX30LFxG18AC")
-Cc: stable@vger.kernel.org
-Cc: Arseniy Krasnov <AVKrasnov@sberdevices.ru>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/mtd/nand/raw/nand_base.c     | 106 +++++++++++++++++++++++++++++++++++
- drivers/mtd/nand/raw/nand_macronix.c |  32 +++++------
- include/linux/mtd/rawnand.h          |  24 ++++++++
- 3 files changed, 145 insertions(+), 17 deletions(-)
+The key here is the "Switching physical address space to 0x800000000" line. It
+turned out that the address space switch on ARM 32bit omits updating the fixup
+PMD.
 
-diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index 58dbcb004a62..5c877e2536e4 100644
---- a/drivers/mtd/nand/raw/nand_base.c
-+++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -6180,6 +6180,98 @@ static const struct nand_ops rawnand_ops = {
- 	.isbad = rawnand_isbad,
- };
- 
-+static int nand_get_fact_prot_info(struct mtd_info *mtd, size_t len,
-+				   size_t *retlen, struct otp_info *buf)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.get_fact_prot_info(chip, len, retlen, buf);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
-+static int nand_read_fact_prot_reg(struct mtd_info *mtd, loff_t from,
-+				   size_t len, size_t *retlen, u_char *buf)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.read_fact_prot_reg(chip, from, len, retlen, buf);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
-+static int nand_get_user_prot_info(struct mtd_info *mtd, size_t len,
-+				   size_t *retlen, struct otp_info *buf)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.get_user_prot_info(chip, len, retlen, buf);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
-+static int nand_read_user_prot_reg(struct mtd_info *mtd, loff_t from,
-+				   size_t len, size_t *retlen, u_char *buf)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.read_user_prot_reg(chip, from, len, retlen, buf);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
-+static int nand_write_user_prot_reg(struct mtd_info *mtd, loff_t to,
-+				    size_t len, size_t *retlen,
-+				    const u_char *buf)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.write_user_prot_reg(chip, to, len, retlen, buf);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
-+static int nand_lock_user_prot_reg(struct mtd_info *mtd, loff_t from,
-+				   size_t len)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.lock_user_prot_reg(chip, from, len);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
-+static int nand_erase_user_prot_reg(struct mtd_info *mtd, loff_t from,
-+				    size_t len)
-+{
-+	struct nand_chip *chip = mtd_to_nand(mtd);
-+	int ret;
-+
-+	nand_get_device(chip);
-+	ret = chip->ops.erase_user_prot_reg(chip, from, len);
-+	nand_release_device(chip);
-+
-+	return ret;
-+}
-+
- /**
-  * nand_scan_tail - Scan for the NAND device
-  * @chip: NAND chip object
-@@ -6443,6 +6535,20 @@ static int nand_scan_tail(struct nand_chip *chip)
- 	mtd->_block_isbad = nand_block_isbad;
- 	mtd->_block_markbad = nand_block_markbad;
- 	mtd->_max_bad_blocks = nanddev_mtd_max_bad_blocks;
-+	if (chip->ops.get_fact_prot_info)
-+		mtd->_get_fact_prot_info = nand_get_fact_prot_info;
-+	if (chip->ops.read_fact_prot_reg)
-+		mtd->_read_fact_prot_reg = nand_read_fact_prot_reg;
-+	if (chip->ops.get_user_prot_info)
-+		mtd->_get_user_prot_info = nand_get_user_prot_info;
-+	if (chip->ops.read_user_prot_reg)
-+		mtd->_read_user_prot_reg = nand_read_user_prot_reg;
-+	if (chip->ops.write_user_prot_reg)
-+		mtd->_write_user_prot_reg = nand_write_user_prot_reg;
-+	if (chip->ops.lock_user_prot_reg)
-+		mtd->_lock_user_prot_reg = nand_lock_user_prot_reg;
-+	if (chip->ops.erase_user_prot_reg)
-+		mtd->_erase_user_prot_reg = nand_erase_user_prot_reg;
- 
- 	/*
- 	 * Initialize bitflip_threshold to its default prior scan_bbt() call.
-diff --git a/drivers/mtd/nand/raw/nand_macronix.c b/drivers/mtd/nand/raw/nand_macronix.c
-index 16847f28b19d..30e42594daec 100644
---- a/drivers/mtd/nand/raw/nand_macronix.c
-+++ b/drivers/mtd/nand/raw/nand_macronix.c
-@@ -326,7 +326,7 @@ static void macronix_nand_deep_power_down_support(struct nand_chip *chip)
- 	chip->ops.resume = mxic_nand_resume;
- }
- 
--static int macronix_30lfxg18ac_get_otp_info(struct mtd_info *mtd, size_t len,
-+static int macronix_30lfxg18ac_get_otp_info(struct nand_chip *nand, size_t len,
- 					    size_t *retlen,
- 					    struct otp_info *buf)
- {
-@@ -368,18 +368,16 @@ static int macronix_30lfxg18ac_otp_disable(struct nand_chip *nand)
- 				 feature_buf);
- }
- 
--static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
-+static int __macronix_30lfxg18ac_rw_otp(struct nand_chip *nand,
- 					loff_t offs_in_flash,
- 					size_t len, size_t *retlen,
- 					u_char *buf, bool write)
- {
--	struct nand_chip *nand;
- 	size_t bytes_handled;
- 	off_t offs_in_page;
- 	u64 page;
- 	int ret, cleanup_ret;
- 
--	nand = mtd_to_nand(mtd);
- 	nand_select_target(nand, 0);
- 
- 	ret = macronix_30lfxg18ac_otp_enable(nand);
-@@ -418,11 +416,13 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
- 
- out_otp:
- 	if (ret)
--		dev_err(&mtd->dev, "failed to perform OTP IO: %i\n", ret);
-+		dev_err(&nand_to_mtd(nand)->dev,
-+			"failed to perform OTP IO: %i\n", ret);
- 
- 	cleanup_ret = macronix_30lfxg18ac_otp_disable(nand);
- 	if (cleanup_ret)
--		dev_err(&mtd->dev, "failed to leave OTP mode after %s\n",
-+		dev_err(&nand_to_mtd(nand)->dev,
-+			"failed to leave OTP mode after %s\n",
- 			write ? "write" : "read");
- 
- 	nand_deselect_target(nand);
-@@ -430,22 +430,22 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
- 	return ret ? ret : cleanup_ret;
- }
- 
--static int macronix_30lfxg18ac_write_otp(struct mtd_info *mtd, loff_t to,
-+static int macronix_30lfxg18ac_write_otp(struct nand_chip *nand, loff_t to,
- 					 size_t len, size_t *rlen,
- 					 const u_char *buf)
- {
--	return __macronix_30lfxg18ac_rw_otp(mtd, to, len, rlen, (u_char *)buf,
-+	return __macronix_30lfxg18ac_rw_otp(nand, to, len, rlen, (u_char *)buf,
- 					    true);
- }
- 
--static int macronix_30lfxg18ac_read_otp(struct mtd_info *mtd, loff_t from,
-+static int macronix_30lfxg18ac_read_otp(struct nand_chip *nand, loff_t from,
- 					size_t len, size_t *rlen,
- 					u_char *buf)
- {
--	return __macronix_30lfxg18ac_rw_otp(mtd, from, len, rlen, buf, false);
-+	return __macronix_30lfxg18ac_rw_otp(nand, from, len, rlen, buf, false);
- }
- 
--static int macronix_30lfxg18ac_lock_otp(struct mtd_info *mtd, loff_t from,
-+static int macronix_30lfxg18ac_lock_otp(struct nand_chip *nand, loff_t from,
- 					size_t len)
- {
- 	/* See comment in 'macronix_30lfxg18ac_get_otp_info()'. */
-@@ -459,7 +459,6 @@ static void macronix_nand_setup_otp(struct nand_chip *chip)
- 		"MX30LF2G18AC",
- 		"MX30LF4G18AC",
- 	};
--	struct mtd_info *mtd;
- 
- 	if (match_string(supported_otp_models,
- 			 ARRAY_SIZE(supported_otp_models),
-@@ -474,11 +473,10 @@ static void macronix_nand_setup_otp(struct nand_chip *chip)
- 	bitmap_set(chip->parameters.set_feature_list,
- 		   ONFI_FEATURE_ADDR_30LFXG18AC_OTP, 1);
- 
--	mtd = nand_to_mtd(chip);
--	mtd->_get_user_prot_info = macronix_30lfxg18ac_get_otp_info;
--	mtd->_read_user_prot_reg = macronix_30lfxg18ac_read_otp;
--	mtd->_write_user_prot_reg = macronix_30lfxg18ac_write_otp;
--	mtd->_lock_user_prot_reg = macronix_30lfxg18ac_lock_otp;
-+	chip->ops.get_user_prot_info = macronix_30lfxg18ac_get_otp_info;
-+	chip->ops.read_user_prot_reg = macronix_30lfxg18ac_read_otp;
-+	chip->ops.write_user_prot_reg = macronix_30lfxg18ac_write_otp;
-+	chip->ops.lock_user_prot_reg = macronix_30lfxg18ac_lock_otp;
- }
- 
- static int macronix_nand_init(struct nand_chip *chip)
-diff --git a/include/linux/mtd/rawnand.h b/include/linux/mtd/rawnand.h
-index 43fefff02025..b08aaadf133c 100644
---- a/include/linux/mtd/rawnand.h
-+++ b/include/linux/mtd/rawnand.h
-@@ -1191,6 +1191,16 @@ struct nand_legacy {
-  * @unlock_area: Unlock operation
-  * @setup_read_retry: Set the read-retry mode (mostly needed for MLC NANDs)
-  * @choose_interface_config: Choose the best interface configuration
-+ * @get_fact_prot_info: Get information about the factory protection area
-+ * @read_fact_prot_reg: Read the factory protection area
-+ * @get_user_prot_info: Get information about the user protection area
-+ * @read_user_prot_reg: Read the user protection area
-+ * @write_user_prot_reg: Write the user protection area
-+ * @lock_user_prot_reg: Lock the user protection area
-+ * @erase_user_prot_reg: Erase the user protection area
-+ *
-+ * Protection-register callbacks are called with the chip and controller
-+ * locked. They select and deselect the target as required.
-  */
- struct nand_chip_ops {
- 	int (*suspend)(struct nand_chip *chip);
-@@ -1200,6 +1210,20 @@ struct nand_chip_ops {
- 	int (*setup_read_retry)(struct nand_chip *chip, int retry_mode);
- 	int (*choose_interface_config)(struct nand_chip *chip,
- 				       struct nand_interface_config *iface);
-+	int (*get_fact_prot_info)(struct nand_chip *chip, size_t len,
-+				  size_t *retlen, struct otp_info *buf);
-+	int (*read_fact_prot_reg)(struct nand_chip *chip, loff_t from,
-+				  size_t len, size_t *retlen, u_char *buf);
-+	int (*get_user_prot_info)(struct nand_chip *chip, size_t len,
-+				  size_t *retlen, struct otp_info *buf);
-+	int (*read_user_prot_reg)(struct nand_chip *chip, loff_t from,
-+				  size_t len, size_t *retlen, u_char *buf);
-+	int (*write_user_prot_reg)(struct nand_chip *chip, loff_t to,
-+				   size_t len, size_t *retlen, const u_char *buf);
-+	int (*lock_user_prot_reg)(struct nand_chip *chip, loff_t from,
-+				  size_t len);
-+	int (*erase_user_prot_reg)(struct nand_chip *chip, loff_t from,
-+				   size_t len);
- };
- 
- /**
+This patch should fix this issue:
+https://lore.kernel.org/all/20261204223725.2775648-1-m.szyprowski@samsung.com/
 
+Best regards
 -- 
-2.53.0
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
