@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409912;
-	b=UQu1hZBM53CRh7w9DXtp1ITScM2Jf7khxIU/52W+cwDWlcUSnQqIcNxFdprCGoLFe1Id
-	 5Sdy/ZSzGirMj4Q57cRokw5DiDfy0G7Pzn28u5rzA+AZ6h2HPmlBOWh8O5TgcqtKUDXIx
-	 XXcXgngVOdZQsKydvMLsgwpeJO0qGAPbKGJ+vPgoehXWOjHthdYRzRgwPVwEIHsD38suW
-	 feovt/I8VMVV6MuPc2GH/V+ZtPEFLuswp84/RmTkCWuhrUovZ5Jgj962zjkPukWFQ8xT4
-	 VqqkbOPaGEkP7UCvYxelMUFLhbvwiheKJfK/O06AzBYkAJY4VLnc6y6tfLZFDNbAm4g==
+	t=1796409943;
+	b=4B/vOPzD2mLpo6DhaoWV9+N60HJPJDUh95wZClGZH3aRopzX2BwOAPSQkwcYL1SVXl/b
+	 3feesNIN2hPwgyKMqHa9Iu7A9pDR+Zn9ihrP4zHcyRHxdP+x7dNUuH6hzFL0EqBVVfdok
+	 2+GVx6AdygB64FiiJnT6ViM0sQrxtvUyiz9j8NbzZSWxQ03w6CO9qvELi8nxqogOUS7kl
+	 BdudprP0BZ/Pim+qOuggBpmPO4JecKmjqjcfFIfvlicwCGdG7fx6NH04muoAC8aTgDLr1
+	 z0cZT88JzeL0gobs+MQDI4YucyumPhCC3h6Y5a5yNGqG+vnpOnXXJ5ckQq0UMetAhag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409912;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=a2Kzl3St6J8ulQx5smu4xvy70g8z5CImR2kFzhw0Feg=;
-	b=mKsNNqlD1mkvGIIiR6xKFdF/idFG2B8qwpiW5+SYzeiV+hHqnC+UUXtOyVHPq0u4TViS
-	 eVL2J5RYykSCFnzYWt6MEMFX0g6KU/qr/uBdrh2JA3AirL05NYiTyiXDF601OgxY5Kmip
-	 qQiIp5mASlDXJrqSJKUxf9HOl6R3XFoQG2t7qcSXe1X8ojV/BztNVFg1NXz1LoCIqcRDq
-	 zNQu9/Ks24pLDTiG8kFQ2cjzDnWSXJnIrb88z3Yof3B+qZUugsFvwNoiQJW1u6gO6Ow6O
-	 8/ULm7ZxSMlDS9ctnn+DQOsC+Ev0P9J0N7IF/cgtp8P/lgm7uzwr7VD4OwnWT87kMag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409943;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HbZEHUWg0KbLSzTgGYhcswf4+scpaBrURrB8n7UxJcQ=;
+	b=FhVnw0Ff2wvvUq2btDLPVf1WvMv+TuMESzZrqrMJrs+ENJppnI7kqRdVpOFp+dqS9ll4
+	 yEUvpoQBX2xaEMnfS0H8ZPN1q7e/sROsrKjvcHwMWovA2eYWuvIA4/8MHalmkY3wx5IMN
+	 9bf7Q5JATG8lrvbEb91hU2D+miWA/wmbdKAjv/Y1ug+dGvmlj+M3RJUd1WqLOSbHSvd8Z
+	 dZPqgyenJWVPFj91pTMgIYuO3KDmg3F8M0qq3tEhdwbXLM+xDwDQZGBQ+Be0SKypFPNY5
+	 gZDpVOi4rX4wXYxHleq0Tsh5wdi4TroN6tOJRZQ/Q9AGf9ewrS85j9VQBxk6O03O/sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ZC56p/Qr";
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="y7tVoJP/";
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B306606A682;
-	Fri,  4 Dec 2026 18:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B306606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EC3606A32D;
+	Fri,  4 Dec 2026 18:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EC3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZC56p/Qr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796409913; x=1827945913;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=a2Kzl3St6J8ulQx5smu4xvy70g8z5CImR2kFzhw0Feg=;
-  b=ZC56p/Qr+iADkcMclPNgYPzDyCxzVN4rJY0LNQ+9BO+4IRQycMKcYkz8
-   fto8bBcn3l6jtrHi9Eb7lvYsNUqFjq3XYa5NqekFgFT+Q7ClUU1hxRl8e
-   fCrKy65xKqQgejhq8JXTjUCHEKiWc3Pa893E4dTv9IQpj0vMn2ygRCI6y
-   EtCWf540d+nw9O5lNsqRUHZQA+ZSfSRsx4aE+h8enj+qdNzG7A9rRNN6n
-   6+KdXOfFyFyw504PDswRQqlxF5b/FIlkxkpPdJSxPmh/EyTeQJW3wUloM
-   tYZ+Z+iTD65mDJswJof/W/2kLpLrAg/qH5wRZEvBvaGb46CBsrkjBovkY
-   w==;
-X-CSE-ConnectionGUID: Adq2ZL9qTMux9UxfZ8b1fg==
-X-CSE-MsgGUID: U8i28gi1QWKzxs0Zz8Auhg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5313325"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5313325"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:45:12 -0800
-X-CSE-ConnectionGUID: RS8Qb4t/SQWpNgpPJZSbZQ==
-X-CSE-MsgGUID: t9l1L9CiSxSCoH0Ng6um3g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14200043"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:45:09 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Maximilian Luz <luzmaximilian@gmail.com>, 
- Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Cc: Hans de Goede <hansg@kernel.org>, 
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261102090128.582927-1-gopikrishna.garmidi@oss.qualcomm.com>
-References: <20261102090128.582927-1-gopikrishna.garmidi@oss.qualcomm.com>
-Subject: Re: [PATCH] platform/surface: aggregator_registry: Add thermal
- sensors to SL7 group
-Message-Id: <179640990452.24655.1364117049850992131.b4-ty@b4>
-Date: Fri, 04 Dec 2026 20:45:04 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=y7tVoJP/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796409939; x=1796669139;
+	bh=HbZEHUWg0KbLSzTgGYhcswf4+scpaBrURrB8n7UxJcQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=y7tVoJP/yHewPb+HTigANXRXNii+Q7dWLU8ACEbuA/MCn2us8QIZx04LnyuqpIsUu
+	 4y3pK7Hpx3JFFGLndbdBOeQEZbRe6N+1b16WUybszKZNCC9r3PTZtF4ZMG8bn7YYOM
+	 DXQzKLcR98fmlqd8XDYtuBYrJI8OkuPhca34scOJlhM88z+UnJ+nBOYtvbaC9p+efV
+	 LhEgB4xDSekY8szHT2Gc2zfa9PhAtCM7M6QCy1GtqWuSenzd8tx/StEW6E+RRYN5Sz
+	 ++Md7mLcX96FK23mfS3RO8+MG3IEwpTWPAKOjFyV8uzhAHsgiK1aowxS6W8CVzgBFV
+	 eMKn7B977VAYw==
+Date: Fri, 04 Dec 2026 18:45:34 +0000
+To: Hyunchul Lee <hyc.lee@gmail.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Baolin Liu <liubaolin12138@163.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a short buffered write
+Message-ID: <179640993156.153832.13990347933545472276.b4-reply@b4>
+In-Reply-To: <axIR80g42pw0ZB7C@hyunchul-PC02>
+References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me> <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me> <axIR80g42pw0ZB7C@hyunchul-PC02>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 406bfe7d5d530cfbe43d157c29c930ddc3e28b03
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,35 +64,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 02 Nov 2026 01:01:28 -0800, Gopikrishna Garmidi wrote:
+Hi Hyunchul,
 
-> The surface_temp driver is available since v6.12, so add the thermal
-> sensor node for the Surface Laptop 7 and Surface Laptop 8th Edition
-> and drop the TODO.
-> 
-> Tested on a Surface Laptop 8th Edition (13.8").
-> 
-> 
-> [...]
+On Fri, Dec 04, 2026 at 10:05:55AM +0900, Hyunchul Lee wrote:
+> Instead of marking this range dirty directly, how about zeroing it with
+> iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
+> dirty.
+>
+>     if (ntfs_pos_is_delalloc(inode, start)) {
+>         ntfs_zero_range_unkillable(...)
+> =09continue;
+>     }
+>
+>     folio =3D filemap_lock_folio(...)
+>     if (IS_ERR(folio))
+>         continue;
+>     if (folio_test_uptodate(folio))
+>         folio_mark_dirty(folio);
+>     ...
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+Thanks, the first half is simpler, and patch 10 of v5 [1] now does it.
+While the cluster is still delalloc, only this write and its zeroing of
+the cluster's edges can have put data there: a write fault allocates
+the cluster.  So zeroing the whole rest of the cluster loses nothing,
+and since [start, end) never leaves one cluster, one check and one
+ntfs_zero_range_unkillable() call cover it.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+I would keep iomap_dirty_folio_range() for the second half, though.
+That branch runs when a write fault or writeback allocated the cluster
+during the copy.  With 1 KiB or 2 KiB clusters a folio holds several
+clusters, and folio_mark_dirty() dirties all of its blocks.  The blocks
+of the clusters after this one, which the write reserved but did not
+reach, then look dirty to iomap_write_delalloc_release(), so they are
+not punched out: writeback allocates them for zeroes, or past EOF they
+stay reserved.  That case is from reading the code.  Our reproducers
+give the same results with your version as with mine, as none of them
+has a write fault allocate the cluster during the copy with clusters
+smaller than a page.
 
-The list of commits applied:
-[1/1] platform/surface: aggregator_registry: Add thermal sensors to SL7 group
-      commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+With your change to the delalloc case, the reproducers of this series
+(short_copy_stale, delalloc_tail_zero_failure, killed_short_write and
+the others) still pass on Ubuntu and Arch:
 
---
- i.
+  https://github.com/xerrni/linux-ntfs/actions/runs/47382064876
+
+[1] https://lore.kernel.org/all/20261204-b4-ntfs-delalloc-fixes-v5-10-1cd02=
+67df2cd@proton.me/
+
+Thanks,
+Ernest
 
