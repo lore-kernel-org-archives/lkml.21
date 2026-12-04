@@ -1,85 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399667;
-	b=WKBBSRrKOKO1srm32PHYGb2I5P6S+Z7SwuxMzlO1igu9VKQIB5bJg40cD1geIs4DN3ck
-	 ucmlC6a2hWqB0PS4bZI4rXCt6oABfrHxwcOxmQSiATh9ZJDPOL850rWGEriiN5xyB30lD
-	 l6ypdEYZuReDQS72DMA+MTvfmRN6eHz2RQK52Hd0v3alfD/xisN262wjAW36CYGqTHDk0
-	 0vmvydaX52KLck7x0c2UaeY0OTTTVZcgiOBRLvyEX7pjYHpJUw4rPvQFMAXGfXbpl7gqB
-	 5uOMvgXj6JEm2fDGo93jK4vVcAaZo0CBgqhh1FnEmTUwYHkebrqgrQjuQDAZxUw3L7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399667;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Hx0FFIfmllhF09SSs9t9R63EvjqKhE5HawLijRO5Vks=;
-	b=4blJYv6tcSRe88dLEUIqV9a0dvTw3xphPYw92n1hn48CWwLzXJRdIbVtAtRjBo7ldX7v
-	 NRSrt5MVCdSxOZi0bU3dboMLYaQFntDCbN8PSMeHy1o3uG28C9Pnl/HnAL1jnr/cqGFkF
-	 VIM0XEfTT4DSal5FkHtn+8zXBhv/5kfrB700Geyz5UkJewA7YDOtRj5A07WluGlYZxXxh
-	 7CpxiVt7Va4p9hHZUzUm3kLguKJ82jpj9V0PejWYhhdn+OYG4MePlYHjp2ENcBu3gW2+m
-	 xfHIVfmgQ0zSWK7VEcAQYPcKKwAmZyS8Bm6L+N5UifqAhC9PVhEuBCdeWKyxDyE9Egg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wYSeunY6;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796399680;
+	b=WK1eZlvIQ1q0DGSIup8kJ9Ck2F/gT77z8GzcA5opLBWMHKzD53OEmzKk5EMpYijvXu2k
+	 ajzykeQmz+2hXfpD6QDdEvRHVScjN1tn7VJsNwCwk3XwwfBM3sa2UMDFjrhtL5BBlYdL+
+	 CGOLcoJ6yaOgCGuA5RFRg0ldsdCbGnxoZIwLmbTe4fveSt00Tv21imIeo7Ydk+3V6WBp0
+	 qkvI5GnbCln4P9uIg3hMb7A0YBfl0IeCvNS3P3yPnSofstnBxlsv5bqzOLcYoPFBAR+PO
+	 NQECmhPy/iHOeqN7tq1BecEl+4297f5n3AANybH7tI1i6cGfMPlcftsACJjWsgdFPPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399680;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=I2J9OBan+PEr3zQl1yIwHSlM8XUJNfn9FmuPoh02tOo=;
+	b=PuaYjB7BaTDWbiDT8PxLHplJuxRAtYEWQo566Uwc233hEyfDwnQwyna1VYm3ylUyyKtp
+	 Kv1zqaeY/MmW/N/dBoTQc3hKEHTCgNaA4DwdSA2LJr9hrBgcdQcm4oHs8nKsX+ZV8lRwR
+	 s5QpDVXA+jcs0Tif8BoGI0vWcaghJdsJA9tUf5iBvIX36S/AujOL9mJ7mUTAsNxxvUqFX
+	 R7a8kq7n5EpwRVpyiwyydA7Tg1mCogQeufmqt/OZGIh3A1FY7FMs9BNga/dvPwaLkvyZE
+	 SngBJY9C7Q2dw0q3yda7nBV7uLHSROiC4TWL6G8p1PTdzdJ+GEx6R8PB5zZt6IpXvNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="Wu/KK35K";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.35
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012035.outbound.protection.outlook.com [52.101.43.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DD7606A338;
-	Fri,  4 Dec 2026 15:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DD7606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03396606A69A;
+	Fri,  4 Dec 2026 15:54:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03396606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wYSeunY6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796399666; x=1827935666;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=j0l2+rsH9s7jB3cPU1I+iw4V/Td/+iLfhA9cjz16xCs=;
-  b=wYSeunY6eEQAXhJ45UNWJxQbfyEE+itK+pjbpnWC1pmeiTdgkCcYdqHG
-   TJw3tGHo4U1YFRFsxUwtvLToGT1VreXPP+8F4vNK32XXeZzad6nCW4Rim
-   6Ub6ubWfrtRrAN54GibckYwSOFGCd5WqDic39QKIdKwNEGWv+Zyf41iIY
-   AuZgaMmqDkSq0lgsXLvgGTsk//r1UjRH3481o6dLdEqZpBXjp5GiKdBjQ
-   19xqeoqBHoifEUlfqUwkTJgHrZxgK1/MI843BMsfBUV+UV4SAmnRtNQjk
-   b1ZAZu9XcCfuWWXqkcnfA0XTWWKBxh6vsA9Bab2nRpWdQ/M/Cave1Z3az
-   A==;
-X-CSE-ConnectionGUID: 7erzIybGSJG9FaUBbZFF7A==
-X-CSE-MsgGUID: lxZ3qDYcRkygdd8l2jl64g==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="234494369"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 08:54:20 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Fri, 4 Dec 2026 08:54:19 -0700
-Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 08:54:18 -0700
-Date: Fri, 4 Dec 2026 10:54:16 -0500
-From: Charles Perry <charles.perry@microchip.com>
-To: Thomas Gleixner <tglx@kernel.org>
-CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
-	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
-	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-Message-ID: <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
- <874icwpzlk.ffs@fw13>
- <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
- <87ecbyodnb.ffs@fw13>
- <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
- <87wlppmhz7.ffs@fw13>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Wu/KK35K
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WXhj6IErjVGg4AgN2/e2yL2a8EEeCP+IajQferMU1WH206CZ858xFDLZ51lAqxoq2IalRvNINhLIvHzOfRe+BPYWch1LSEtsaDS8gOsKgc0nRRIgOoni/YAufUWH5fQrgfkakLnJXyAfvidAWAxwgMEG7vNtXo5XGrHCGighinJnVhjTFuarT9WX9T4M4PENpNteEHuXJ9iQ4pXXoYYNMA6MKaGCPwdjZbKbG13Zw4vIm/fKeLQnwj6cXz0ki+rDS4wif0fj/SbaaArnNoLcFphccLEU6plZQr1SpiNQcgw31knVmvMO1p5oL5Kls8vQ5wKOPMPDnps+dkbvEGxqOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=I2J9OBan+PEr3zQl1yIwHSlM8XUJNfn9FmuPoh02tOo=;
+ b=RDOCxpZ3I2tifi7K8KgTXC80wRFO+Rs9vomKD21GzYGldqWsaMrgVabU0MpdvVtMVrPhTss813VeYd8mfBn8/M2ghdX9RqPTSDXcG2EwPdHuflMP0MnSbokpRpV3mX45y0fRslxnJ30nqx5q9pgSLNFEmXhtz/a14s/M/8JmL9wilOL5PgyaC+9qy53KfHgfB1BeJRDhoSkwHTSi4DiElE82vmwuMxXAitBZETPAZQKGE3ZYsf7DabkjM+eQIweJMWXPNrhh2tjeUMIUimNPOnI0lnUhyQ8v2a+9lKprLop5qK/QhodJOnY++9l4ecxxpAG8C0PovUC9hXynl/xGbQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=I2J9OBan+PEr3zQl1yIwHSlM8XUJNfn9FmuPoh02tOo=;
+ b=Wu/KK35KWuk9VouMII0veQ8jvx1i91SudF5R5py4zb5AqhFU7SbpAuYbXKQlQoqZN2Ty1S31BW01nUiavSJL/ktfjJ1PHQykZdNVIVrR5bzyKrI0KC3BICiMzQbOuS8tuPcYd4Zk4yIjky0bR1qH3SpN73XTWpdflbIHGp8/Crh09frsPrcb8oDdP5X0B2+GF2G6o+SPxt4gKhFNECHznpDsNfSvgAPGbIWCmdTI12i4t2x1aFkM/RJgayZj2Da4hTWLFQd9ea/Y3mef5gOQhrUhKhY0tgvxiOtSl2yr9WAjATo2zunCN1V359mfx5mBaQ9fLE83cOLuqozsGMeJrA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by DS7PR12MB5741.namprd12.prod.outlook.com (2603:10b6:8:70::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.10; Fri, 4 Dec 2026 15:54:30 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 15:54:29 +0000
+Date: Fri, 4 Dec 2026 16:54:22 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Shuah Khan <shuah@kernel.org>, Kuba Piecuch <jpiecuch@google.com>,
+	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
+	Hui Su <sh_def@163.com>, sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5 1/2] sched_ext: idle: Don't stack a
+ sync wakee behind a higher-class task
+Message-ID: <axLiLhjAB9KwpVjp@gpd4>
+References: <axJk5TQEcU73dz8O@gpd4>
+ <20261204122324.579433-1-hang.zhengyang1010@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204122324.579433-1-hang.zhengyang1010@gmail.com>
+X-ClientProxiedBy: MI3PEPF00004E9F.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::451) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,142 +109,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <87wlppmhz7.ffs@fw13>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS7PR12MB5741:EE_
+X-MS-Office365-Filtering-Correlation-Id: 53418ce3-0425-4e52-e366-08df521ee15c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	88v6w97uwY82fj2GUVeeF+9TVI+/Pmvi8iRj8kvCdsNQzP8fJHG91WDJa3+lrwc1j4ZSTWzqV5utAhsNt7ocOEHB9C8vMJhNIsxbRJ75ohfHbM45Ww3HefeUNGWGiXEQ9ZW+6M48hW6BwPKQxWcbBwsfvtVJQmcmptU/gbI86GwrxP4sPH1U0kzzdstDCUOO+C8H/ugBXNn7Nh8bn8nLE2quqebr8WFgD7Q1625E9QSeqkh3n9HSMF2rWXqHpMHPkgcPCgpLwDKDJT67OiuHZXV6lebOwBoMA2jzemV0qLzUi18OgSYUgaqfpfup1DjNF2ovVQFIfMEcGtBqUnBX9eC1jriZFcn9OTsC55NeURySpEI5UpZ/PzW4Tfo/2q/z2XUoxFxJ+a6SPIciIZ6DbI2zxKCHqehdsW+cQ4HggrfP/z9VUNnAjCWAVSNObeqgY68epVJiNjBI3+NFvyoTkS5dKbg3N0HMIOc2eTTKkat1emj+0+SE4nHCumM//gVLkPL73/08Jd0ulqmiA8nHY9vr8AIiYYGChw5YJOAn/d2UmUUpnBI/Kb6Ae9ynpsT71uYdmgA7CftGvF/VODYiqtH37FsDR4mL6dIbo0BYISpSxMF6KiFc9lSN6A0UaDOFz2cFEVcsVsFcAHVc8Z0RZvWWEVSBY/A7V8Tu13HA5vY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?96w4TiOl+l7IuvGXF9oUBRswL9tnYoNukbtZQfqEEQyJCK2fqDr2UE4QOsWA?=
+ =?us-ascii?Q?HyJFVomNxuSX/S4sE18UuWhm+Qm2fm9X8i6IyqnfqzQeANUU9VmypfliyfSf?=
+ =?us-ascii?Q?97s6HRj+mmMOEHtkYGIoTo098Ub4S+B+FQi17wp+5AZ9ipBhZ1lszTqE7U+k?=
+ =?us-ascii?Q?HQw0NqCzOdYPF9UY8BOm0oZqQQB6qIX5r5DBOWOjuH1cCJLmGhzSCViX1KLK?=
+ =?us-ascii?Q?uG+cPwfq9AU66M2L1tRclfYDMUqsOD0FiPMx9+uoS8bb0Yss0LItSZcOrpvo?=
+ =?us-ascii?Q?Dp6MSVIiAoK3gUkzfSfWv1X35qjNAAU5M+U5+70MAp0qt88YlKDblgqLb2d7?=
+ =?us-ascii?Q?+hztDKrzUEmiKiRII+1ECthMKkaEzvo0j+XjyNGYtTV8P/B7fULrbN2thEBM?=
+ =?us-ascii?Q?tSFBO+u5TVyS/mhFOY54rH6BYOvNY0p7GSaNIz0XxYc5L0bAT5hW43pXdjH6?=
+ =?us-ascii?Q?Wj4gQkF3A8RBXceGM/UssYvMTQozLeSGkFsnEVtk+816MciUqqAjg5qUhAYY?=
+ =?us-ascii?Q?JHtA27qFw0AyMb6JMdtPdT7TACyF3ynYphZf7b1kytVSQ3nxj4dHtFF123SD?=
+ =?us-ascii?Q?GvRSjHrZ4UeRbH0G+SxvKCkyM5iYygaXTcaT/F/X/XYKcOCOlBqQXjFuRy+g?=
+ =?us-ascii?Q?dsjYL2iH44Y2d1g606UyEVA8GPQN5Pp/u65ze7Nu23TD9jJNKsjyt7nPBJly?=
+ =?us-ascii?Q?agsLpUR6P/NjHYnnyMuS40Cfd9mpgQX50REwlU/ja+ohC3dcv/WgHQ+iS+Xr?=
+ =?us-ascii?Q?l1aoJTPnXrUXFY+YQEVQKjLgUP4VaeJ0sYFRMQTkp9vsXxMQqTyZh1Nus+6C?=
+ =?us-ascii?Q?M8NBodkCbwJxcgkKH19wAHCnWeuRaaI+MFyOi1QYLLYTLYg6Ff4lFFn/jiKV?=
+ =?us-ascii?Q?TbqmYQASHawbJnDVx5hIbktdzyYKF2/W/dBW2wN4hmclklB7fvJJwB0h06SA?=
+ =?us-ascii?Q?Fu5FXFXJNWxAkqonaNjVkfW3ZW8QEuP4dlZ+jBITdIjWV91oq4OC9SAxANFI?=
+ =?us-ascii?Q?iEpTH2STvF29v5epI5zEbGKlCtW0jOTjPkjWqpHse+3MsIlHd27HWSaBaoQf?=
+ =?us-ascii?Q?tw6lReQ7pM8mnAEsjIlivMP+sCTlAi/rWvc8X/aP8/T4o+a/9F5Fy1LoBhtX?=
+ =?us-ascii?Q?fYSM6LDobTA4r+enhOFiECzHzRJisN8jbxwOvlcYe3aH6nSwmr7T6NbUgxaP?=
+ =?us-ascii?Q?y2gMX72FM05bw0iw+0rTEUXUf4Nn1iCG7+8uqIA7ViR2KtMZdQuUF3cO1HUQ?=
+ =?us-ascii?Q?fF9Ric9jmx+YuwsdwWgxqpnh8Y1oezxni12urQawXStuh7/O9BZzYGdI4Pxs?=
+ =?us-ascii?Q?G/7eHlLULhf/5fXge0jgLhlSBDS7GbRqCHurL7+jMGjBWyvcEs38kTY/8JXY?=
+ =?us-ascii?Q?JrAvvIckh6Ta+SNvvTKXffixDGBTZEbRUOFVHXzsb6U7yT7EgY8sJpuNXSVg?=
+ =?us-ascii?Q?du+F2a6QK4m8g2TjaZIdv8loY0HLkuY2UUQNsw5djgDSGR/Gmew0IXI6cYkk?=
+ =?us-ascii?Q?WW1IEVYUZrjoE4C+1Pj0i6ohnRnMtm9kfOxg4IhZO9Y7FdnM9QRfjtdD11tv?=
+ =?us-ascii?Q?q0LUThcCT65W0tyCq7jrYZn5G+sKAbgOna0fX/FK9Dpr8Vu5K+TEAIRnZYXI?=
+ =?us-ascii?Q?XYwTWmzLHi2mXY7CvpIGeHdMc7r5ausklvwLVnDpJMswcCKlzrFZQR3m/Z9f?=
+ =?us-ascii?Q?V9rWSWRbO3XMwdMs4Iot/u4QEuBB71BME5KMuWD1VcoI4Y1EFF/KL99wmwQJ?=
+ =?us-ascii?Q?P2lKynf+KA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53418ce3-0425-4e52-e366-08df521ee15c
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:54:29.8504
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5FfuakplbJUdT6cifkkWD7wL/BSmRQ+hxoUAlU7qACcNyFF+q2Ous2AmyRrIqdh6reNDr/HZgxR8t7RWdd51oA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5741
 
-On Fri, Dec 04, 2026 at 11:57:00AM +0100, Thomas Gleixner wrote:
-> On Thu, Dec 03 2026 at 13:14, Charles Perry wrote:
-> 
-> > On Thu, Dec 03, 2026 at 11:35:20AM +0100, Thomas Gleixner wrote:
-> >> On Wed, Dec 02 2026 at 17:20, Charles Perry wrote:
-> >> > On Tue, Dec 01, 2026 at 08:31:19PM +0100, Thomas Gleixner wrote:
-> >> >> > +	 * Clear it, then dispatch only the sources whose line is still high.
-> >> >> > +	 */
-> >> >> > +	writel(pending, intc->base + P64H_NVM_INTC_STATUS);
-> >> >> 
-> >> >> What happens in the case that there is only BIT(N) pending in STATUS and
-> >> >> that bit is not set in ENABLED?
-> >> >
-> >> > That happens only with PREEMPT_RT.
-> >> 
-> >> I don't think that's a PREEMPT_RT issue. That's an issue related to
-> >> threaded interrupts. Just add 'threadirqs' on the kernel command line
-> >> with a !RT kernel and you should observe the same.
-> >
-> > I've tested 'threadirqs' with !RT and I observe the same thing as with RT.
-> 
-> Not a surprise.
-> 
-> Let's look how level interrupt controllers work in general:
-> 
-> Hardware			CPU
-> 
-> Line is raised
->                                 interrupt is raised
->                                   interrupt()
->                                     handle_level_irq()
->                                       mask_ack()
->                                       device_handler()
-> Line is cleared                                       ...
->                                       unmask()
-> 
-> The mask_ack() does two things:
-> 
->     1) It masks the interrupt so the it can't be raised again until the
->        device handler completed. That's required because with level type
->        the interrupt line stays raised until the device handler cleared
->        it in the device.
-> 
->     2) It acks the interrupt, which resets the logic in the interrupt
->        chip to raise the interrupt in the CPU again.
->        
-> So if ACK happens without masking the interrupt stays asserted or the
-> ACK might cause a 1-0-1 transition in some chips.
-> 
-> Threaded mode does not really change this:
-> 
->      interrupt is raised
->        interrupt()
->          handle_level_irq()
->            mask_ack()
->            wake_thread()
->            return	// interrupt stays masked
-> 
->      thread()
->        device_handler()
->        unmask()
-> 
-> All what changes is the timing.
-> 
-> So this sequence:
-> 
->    pending = read(STATUS) & read(ENABLE);
-> 
->    write(pending, STATUS);
-> 
->    pending &= read(STATUS);
+Hi Hang,
 
-This read() was on VALUE, see my diagram below.
-
+On Fri, Dec 04, 2026 at 12:23:24PM +0000, Hang Zhengyang wrote:
+> Hi Andrea,
 > 
-> does not make sense for a sanely designed level type controller which
-> usually does:
+> Thanks for the review. I agree that this doesn't fix the root cause,
+> but I looked at the callers and couldn't find a better fix that would
+> work upstream. pipe_write() and sock_def_readable() use a sync wakeup on
+> purpose, so that the reader runs soon, and at that point they can't
+> know whether the writer keeps running. fair copes with this:
+> select_idle_sibling() moves the wakee to an idle CPU when the waker's
+> CPU is busy. The ext shortcut picks the waker's CPU even while other
+> CPUs are idle, so behind an RT or DL waker, the wakee can wait for the
+> dl_server for up to about a second.
 > 
->    STATUS = LINESTATE & ENABLED
-> 
-> and if it has multiple input lines then the output is simply:
-> 
->     OUTLINE = STATUS(0) | STATUS(1) .... | STATUS(N)
-> 
-> From your code and comments it seems STATUS is latched which does not
-> make sense.
+> If you have a solution in mind, or can share the direction, I'm happy
+> to implement it. Or I can drop the patch if you prefer to keep it as it
+> is.
 
-We have 3 registers, VALUE, STATUS and ENABLE. VALUE is the live output of
-the device, STATUS reflects a latched value of each input and ENABLE
-controls which output gets muxed:
+I think it makes sense to drop the patch for now. A possible direction
+to address the issue would require auditing the sync wakeup users in the
+kernel and ensuring that they honor the contract. Which is probably
+doable, but on the scx side, I think we should leave the default
+behavior as it is.
 
-              +----------------------------------------+              
-              | nvm-intc                               |              
-              |                                        |              
-              |                                        |              
-+--------+   VALUE[0] +------+ STATUS[0] +---+   +---+ |              
-| Device |----|------>| Edge |---------->|   |   |   | |              
-|        |    |       |      |           |   |   |   | |              
-+--------+    |       +------+           |AND|   |   | |              
-              |                          |   |-->|   | |    +--------+
-              |                          |   |   |   | |    | APLIC  |
-              |             ENABLE[0]--->|   |   |   | |    |        |
-              |                          +---+   |   | |    |        |
-              |                                  |   |----->|        |
-+--------+  VALUE[1]  +------+ STATUS[1] +---+   |OR | |    |        |
-| Device |----------->| Edge |---------->|   |   |   | |    |        |
-|        |    |       |      |           |   |   |   | |    |        |
-+--------+    |       +------+           |AND|-->|   | |    +--------+
-              |                          |   |   |   | |              
-              |                          |   |   |   | |              
-              |             ENABLE[1]--->|   |   |   | |              
-              |                          +---+   |   | |              
-              |                                  |   | |              
-              |             ...                  |   | |              
-              +----------------------------------+---+-+              
+BPF schedulers that need custom sync wakeup handling can clear
+SCX_WAKE_SYNC in ops.select_cpu() before calling scx_select_cpu_dfl(),
+then apply their own policy. Or they can ignore the helper entirely and
+implement their own idle CPU selection. Ultimately, scx_select_cpu_dfl()
+is just a built-in default and BPF schedulers are free to replace it
+with their own logic.
 
-Is it a problem that ENABLE doesn't prevent VALUE from latching STATUS?
-
-> 
-> But even then it does not explain how the status bit stays raised with
-> the mask_ack() sequence of the level handler.
-
-Because ENABLE acts on the output, it doesn't prevent VALUE from latching
-STATUS. So if another interrupt happens while calling the device handler
-STATUS will be high, even though ENABLE is 0.
-
-> 
-> That makes me very confident that these SoCs are redefining the future
-> for space and mission critical applications :)
-
-I'm sure it will with your help!
-
--- 
 Thanks,
-Charles
+-Andrea
