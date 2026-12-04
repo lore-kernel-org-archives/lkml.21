@@ -1,63 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368867;
-	b=uG+4BZVVpYg29H1bWW9ke2d4ZVtQ/CtvGYWAlYzTQ/fqtsNeZQf1khz4fFswkINQXBGG
-	 b2pl/lcZ9sBHVipUBDrv0YBlwuYtLCEsLq9+OVVljMeRV9yWzTAOBQb6i7x6N9ilMQJMq
-	 gc6kFZApRpqlzpnwERBHsdkG1Bb1Ig29a5c5bViT0OlCIqzuCXI7apcfB8iUUerxSubge
-	 3EGT/85snj3p3ZHJJJPbF6fNA0T7Tlhm5J21841lOSA0QQYHHf82r9w2942g6HUW7OE42
-	 f6DGWDNfM7HEFpuxpMtqvKGuX/9SaQvpEwVs0KOEkn6ZCU+71PX5Uchnr/5hPXPsftw==
+	t=1796368865;
+	b=avJQcQJBmmICay9jGWNmSvpy621wZo8+2nDVPNGfP557+IDab+de0Szb/O5QRz1vQFzM
+	 az/ps5CTcZNajGC6TTRVz3IFfmfLJeGluOEv4vOQGWPRUJRMrMQpaOIKlHqxmSVZ0bDQP
+	 6ud3UJxc3zscWwC1gTS3WgL80aBjYynHQhFKdZkfvTy/7OkY0mlko2gqagU7eYzgBfYg4
+	 qa+5iW4ZqRfdRlvVZiAcAOw83O0EgHsDmEcoUbWhRlTSv3w6n3j4metHMYsqpG5XNPniU
+	 s2Kj/xDwI10lcqvulVtW4svbZ861FTf5s2noxOS3m0lCxpanYO/dgeYN62qmwnLLx1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368867;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
-	b=vKEcvY0yeqjlqGyIcqui71s64tZBWoZ5XKO2YAHXgkTHo+7Cb7O8FWahhv3+Hw6+ofmm
-	 QnIrcdj3zzuwar9mzAQQtLXdzxcKxCDdGpNM+nMVubOWt5ubnZgQWoJc8zWHpNWv79mm1
-	 boxpcBCH6co2YJhr/gzM+qOho0Ffqyfg8rocKARWIabbuOIfBMI6QRIrDMN9CeMfIiRTm
-	 3ZqRLZ4mFHAgmQ8L90BA70Q+kZiXXyF174B2G8lc0aRfbG9qZ9O1gS0KJ/YFyeIqm7WjN
-	 0NcF9w7naVMrhJv9ig93rhSRJ9XlbqJvsMBDbrEPRQrq2J45fHMllicY/bw76q+WxOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368865;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=98r7bTwqsn6zp7jSTN/xyCXrHD0Rk4sOmk9bRDcERZE=;
+	b=j0ix4rhg9ICBubOSWPs2RHtj0swUq+8UtJKbA4JXRYelFM5p++chwR3XKtu7STKINnq7
+	 vWrc6G/IsWaArPQrlRq7TlmW+whmCw7CEN91jWc13CXjJX1N0OCv6RgSf9tgJop9CgMR/
+	 oz7nuRjTXGLUcf/tilUOwfAAkDt8C+nN0qBqcAbJatarqgcdXKgt9NyNwWDF5mwnFQZMC
+	 Ub7/ffHGxCErwy90EhcUpgqWRe+S8r+aP4b3k+lpBBTLvGM+mkr+Ndg3Gd7WgO4EL2OsZ
+	 01Md76FY1akQTjFyIFwrHNxx6Fedes7uUF0UcNROtPz3Gnung2knAlPc/ysAUfB95Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=00FGPkzA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=LDKgW79a;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.52
+Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B786D606A33F;
-	Fri,  4 Dec 2026 07:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B786D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=00FGPkzA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=LDKgW79a
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796368858;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
-	b=00FGPkzAR3/9k0pInXmvYISEOQ97LDqfcdPWYLnDeb6hI1FoI3xTJmmMBLZ3J1wCFxAnnb
-	9SYXb4Kp2rdVKbs/5zSWYPVUjMFXscF3UtWApbx/TAWtkB0RujHFLfxmGCIexKfvDZrlwE
-	Knj/OVbsUO8chgxeJ9Wg08U4mbay+xrI2rzDNo/A1ik2N3iMU9K7JHcbnxsuyIggH8avlX
-	Na7MjV3sJTmldzi6Zwe3dkOLAlkPGyie61BZBNopZ8oqRVCVERtE66id/v1XpSBzSkVMat
-	lQbgvPB0So88DfrB7R13L4e/JvmeXKs/7J9dnEXUnBox/s0pIPEIpv7DIA+5XQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796368858;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
-	b=LDKgW79aqjP5jJUCrC1D9mGZC2pR7xi3Ft57Z+3WBEK+I5WrMMe+EJmA4s2MRcbudFTNpH
-	SVjgx1tmkYHkz8DA==
-Date: Fri, 04 Dec 2026 08:20:50 +0100
-Subject: [PATCH] clocksource: hyper-v: Drop the non-x86 compatibility code
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F91606A322;
+	Fri,  4 Dec 2026 07:21:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F91606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07449161|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.01635-0.000836693-0.982813;FP=16204260130053686007|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kGRZPLa_1796368850;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGRZPLa_1796368850 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 15:20:52 +0800
+Message-ID: <55fa1201-f1c1-49f0-a9b5-fca1efc95f5e@motor-comm.com>
+Date: Fri, 4 Dec 2026 15:20:49 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,90 +45,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm
+ YT8824 PHY package
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+ <179635601335.3146.13283218503536356094@kernel.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <179635601335.3146.13283218503536356094@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBPUoL+rRAuzsYZCZaQoorsn7
- d63eQ8kZMIEffEA40mJgs9QZQF2NX5BQXM2aKlrpWUl1jsin8LuwW4pHGwxNxp/RFG7qZFN61R
- nWsiDyOjo+ufD+L4fZaQfu2wAAAA=
-X-Change-ID: 20261203-hyperv-clocksource-cleanup-6fb7078f19a8
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Dexuan Cui <decui@microsoft.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368857; l=1982;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=yKJqDCwAGp3KC+j7wHq3u1Srp9CvlvsXP6Y61iyv9tY=;
- b=o8wK9dfQZdAi55UPX8eGmOtl2FRRFbboXrN2c93DyrrEzUzIFgOKkIxxD9eX3xa6t8u7JgyNF
- 14HzP2zSB7eDdAvofgQdcsfhN5CxpHZn4NBMjPptLLwn0gOrfPQizP3
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The clocksource can only be built on x86.
 
-Drop the unnecessary compatibility infrastructure.
-
-Also drop the now unused driver-specific define from
-the architecture headers.
-
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- arch/x86/include/asm/vdso/clocksource.h | 2 --
- drivers/clocksource/hyperv_timer.c      | 6 ------
- 2 files changed, 8 deletions(-)
-
-diff --git a/arch/x86/include/asm/vdso/clocksource.h b/arch/x86/include/asm/vdso/clocksource.h
-index 136e5e57cfe1..119ac8612d89 100644
---- a/arch/x86/include/asm/vdso/clocksource.h
-+++ b/arch/x86/include/asm/vdso/clocksource.h
-@@ -7,6 +7,4 @@
- 	VDSO_CLOCKMODE_PVCLOCK,	\
- 	VDSO_CLOCKMODE_HVCLOCK
- 
--#define HAVE_VDSO_CLOCKMODE_HVCLOCK
--
- #endif /* __ASM_VDSO_CLOCKSOURCE_H */
-diff --git a/drivers/clocksource/hyperv_timer.c b/drivers/clocksource/hyperv_timer.c
-index dddfff458ebf..132be7eff0bf 100644
---- a/drivers/clocksource/hyperv_timer.c
-+++ b/drivers/clocksource/hyperv_timer.c
-@@ -389,13 +389,11 @@ void hv_adj_sched_clock_offset(u64 offset)
- 	hv_sched_clock_offset -= offset;
- }
- 
--#ifdef HAVE_VDSO_CLOCKMODE_HVCLOCK
- static int hv_cs_enable(struct clocksource *cs)
- {
- 	vclocks_set_used(VDSO_CLOCKMODE_HVCLOCK);
- 	return 0;
- }
--#endif
- 
- static struct clocksource hyperv_cs_tsc = {
- 	.name			= "hyperv_clocksource_tsc_page",
-@@ -406,12 +404,8 @@ static struct clocksource hyperv_cs_tsc = {
- 	.flags			= CLOCK_SOURCE_IS_CONTINUOUS,
- 	.suspend		= suspend_hv_clock_tsc,
- 	.resume			= resume_hv_clock_tsc,
--#ifdef HAVE_VDSO_CLOCKMODE_HVCLOCK
- 	.enable			= hv_cs_enable,
- 	.vdso_clock_mode	= VDSO_CLOCKMODE_HVCLOCK,
--#else
--	.vdso_clock_mode	= VDSO_CLOCKMODE_NONE,
--#endif
- };
- 
- static u64 notrace read_hv_clock_msr_cs(struct clocksource *arg)
-
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-change-id: 20261203-hyperv-clocksource-cleanup-6fb7078f19a8
-
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-
+On 12/4/26 11:46, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] In motorcomm,yt8824.yaml, the description of the external
+>    (10g-qxgmii) mode says the address can vary, but the schema fixes it.
+>
+> --
+>
+> dt-bindings: net: Document Motorcomm YT8824 PHY package
+>
+> This patch adds a binding for the Motorcomm YT8824 quad PHY package. It
+> builds on ethernet-phy-package.yaml and adds a new
+> motorcomm,package-mode property to choose internal or 10g-qxgmii mode.
+> It also adds a maintainer and an F: entry to the MOTORCOMM PHY DRIVER
+> section in MAINTAINERS.
+>
+>> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+>> new file mode 100644
+>> index 0000000000000..1065e5382670f
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+> [ ... ]
+>
+>> +  motorcomm,package-mode:
+>> +    description: |
+>> +      PHY package can be configured in 2 modes:
+>> +      - internal: YT8824 is embedded in the switch, using
+>> +        an internal interface to the MAC. The member PHYs are
+>> +        fixed at MDIO addresses 4..7 and the shared top
+>> +        extended register block is at address 9.
+>> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
+>> +        connected via 10G QXGMII. The member PHYs start at
+>> +        the base MDIO address and the shared top extended
+>> +        register block is at base + 4.
+>> +    $ref: /schemas/types.yaml#/definitions/string
+>> +    enum: [ internal, 10g-qxgmii ]
+>> +
+>> +  reg:
+>> +    description:
+>> +      The absolute MDIO address of the YT8824 shared top extended
+>> +      register block.
+>> +      For internal mode, this is fixed at 9;
+>> +      For external mode, it is the base MDIO address of the four
+>> +      member PHYs plus 4, where base is typically 0x0.
+>> +      Note that this is NOT the reg of the first member PHY.
+> [ ... ]
+>
+>> +  - if:
+>> +      properties:
+>> +        motorcomm,package-mode:
+>> +          const: 10g-qxgmii
+>> +    then:
+>> +      properties:
+>> +        reg:
+>> +          const: 4
+> [Severity: Medium]
+> Do the text and the schema agree for the 10g-qxgmii case?
+>
+> The motorcomm,package-mode description says the member PHYs "start at the
+> base MDIO address" and the top block is "at base + 4". The reg description
+> says base is "typically 0x0". Both suggest the base can be something other
+> than 0.
+>
+> This branch sets reg to const 4, so 0 is the only base that passes the
+> schema. The parent ethernet-phy-package.yaml allows any reg from 0 to 31:
+>
+>    reg:
+>      minimum: 0
+>      maximum: 31
+>
+> So the limit to 4 comes only from this binding.
+>
+> Suppose an external YT8824 is strapped to a non-zero base, for example
+> PHYs at 8..11 with the top block at 12. Would its DT fail
+> dt_binding_check? It also seems that two external YT8824 packages could
+> never share one MDIO bus in a schema-valid DT.
+>
+> The driver patch later in this series ("net: phy: Add driver for
+> Motorcomm Quad 2.5GbE phy") makes the same assumption.
+> yt8824_utp_shared_group() in drivers/net/phy/motorcomm.c hard-codes a base
+> of 0 for non-internal mode:
+>
+> 	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
+> 		base = 4;
+> 	else
+> 		base = 0;
+>
+> 	if (addr < base || addr >= base + YT8824_UTP_SHARED_GROUPS * 2)
+> 		return -EINVAL;
+>
+> The schema and the driver match each other, but neither matches the
+> binding text. The binding is unchanged at the end of the series.
+>
+> This is new DT ABI, so which one is intended? If the hardware supports a
+> variable base, could reg be a range, with driver support for that base?
+> If the external base is hard-wired to 0, could the text say so and drop
+> the "base" and "typically 0x0" wording?
+okay, will be fixed in next patch.
