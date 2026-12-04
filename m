@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395813;
-	b=U1Ie+p47KihlKc/3hXt/4Z7eB+qqXmg1KD9h0At+eGEnogwOJL5RWPlvX4dRIdMwHBUi
-	 qpiETOu3zzvfxRr5WPtN8qMHKq6jcglVP5a9z1HwMQgPfCoIzQAH5bPh6En8/QaCMFckf
-	 y+IDDQULacyZwUIE1lO4o0UO0GYhwRsnXfdmo6jUswkGzp8xdQtU7n+ZAH5tv8TDLKBDh
-	 ejLm7+4BnuTrgmZxJoAD4hltUPmydW2zvT8uXOqDMwZ/oOu8hXXPXnjrcQdAXqKaLMLUp
-	 F4FLa4BtSo+VyaulyIBGcOMcXDXIwhMGTR9EhXWk3tzRl3Q1knpmx73dOSJsx1dq0fg==
+	t=1796395920;
+	b=O/SALwEBQRZMN7ECN1ZJhWj9YE2xaFFsLUn08o00JlT2UkpF/1lkrJqom6MtxGQ+XjH9
+	 ZE6MYGC6u6Cs2JOVpV1WMZmlS9rJQ0xku3QFZV7RLTT0za2fJyIcb1bQD+HESR/4cZ467
+	 J7twiUmj0qSRFlV8CwrHbndleOXVn0+fvE7uC2hPKei1Gvar7AvUyNmzCHSdzNLEf3JEe
+	 Fu2Y2Q7RWx4Z3ntomOJxelkrh2FskyUXA98B2CRG3Q02MdlMTrIm7yLwzknRuFnujIYhE
+	 c0SSN0FgWNvbl0NFDqvwbrWAZ/xWw7hKqXKlbRAE2RJyHLVobolZKG8hKfAHdZu12ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395813;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZCLJ/BxjfRWodY2RTqP+Pw0CJJmqi6GLtP47787+JYQ=;
-	b=uG6k3Q45bEjeuU+Ab4YU6mYB1+Jsr3hKWiugObg9KP8L4bmHZFLjJdssjSiJuniwCaWY
-	 rm3RjyAHdwfXe3CV174oijzQ5o2BDJCXcm6ozfoxGU/a4XSyNDjJzicJR0H8UzuLc0uEc
-	 wEMYScUB5y+kEjuLHUVxVU/jXaYmr2Aie1GF5SqvonLYRJB+H0ajXMx8+ioloAuSJqsP0
-	 24AgwAn3+uu2+f5/IQ4bZW1ZEShKu/hl7xU/BHU9/35ujqzrJEHQ9OiOs6AW8i+OCOvWs
-	 r6N8SwsX+vktzpP/v1/oyibakUM15KBIBcRA0PnCKcPgthWywM3MSAXAZFybdQRwQOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395920;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=cyDkzbf8W4aFVM7/uh4acTOgI4vzxFn8p4hfgL5GUfw=;
+	b=ZnW7TahX+2r2y6sMnDdGR6/3YV2yMVTRf2BubboH6pVmcae2KkD/lkMo0I6bplgiV2t5
+	 Q7/JFvyvTFIpksOybnyE4nFG001dmeQfWBYj+67YzCK13Qw/YbZ3rhNXeZrjkL8WNYEom
+	 ZruIve+ddDsj9lh9UHsSepEV/C6iFttREWmjzG2bK1dNBfdn/FZa1r1ac18gUJKgW2oox
+	 zV5YjprMEZR52WxvEPzD+9cbe4WYDBn6Ptgg4QcXt2rDyM9z0ec3N0FJxiuGTzWQa6GgL
+	 yPoHt4BHjrZK7WMRy2j5yAhaR9NjDBtSvBxWxePuQY2gSKZ9+DdEddc3tGeYiIrxfQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ipx9hysa;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpjEN0QU;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1FA606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D1FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6DF606A32C;
+	Fri,  4 Dec 2026 14:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6DF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ipx9hysa
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3866a784546so1457934eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:50:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpjEN0QU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796395812; x=1797000612; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZCLJ/BxjfRWodY2RTqP+Pw0CJJmqi6GLtP47787+JYQ=;
-        b=Ipx9hysaHR2zZxx3NAX6IAYesTt8txcmOeStkL1hHxruBwaPZyTWhr0O+4SkW2HrA1
-         5Ka9YwQQN9UW8Mx0nUu8oi8Ke8rpxEWDh+HHZ299/yHv6sG49UfwVyCcJEBz93nLPtV5
-         69ttb5hPq/lbJY4R0xEJcNjO/gWBB20R5wLESDO1ml2eYY4Dm6a2/tjrRF7VkYv3W/5O
-         S45/EiwG+JcHhoV/HuIi+OnNSHT3hT2zBuxde2wIMSwXxKwq77GTtg7eqRUh8q4WkvLE
-         YOLnedZEiuZTqUgz7ColGzj0CaIRKBsqknaIHjdo4Z/KVBNkLlw/83NXprKZu6vuAbfF
-         D78Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796395812; x=1797000612;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZCLJ/BxjfRWodY2RTqP+Pw0CJJmqi6GLtP47787+JYQ=;
-        b=c0UlY1/34jkOjNCVhf0jpFqlGJ9HnbHYXlWq8RpX0JqzciJlF9nsVQI0/BnS3uwnB0
-         j3MBzDCfCa8mwXb4gw6/TXRmtxR1oIwIFShToZ0SJcidpUU/OnWKrox7eB//ZOJyqKX7
-         lsUcqXWFnjemkYEz/9oVQkfrBwCZa2900pmw35B7eEoaPmErncxTVBMPOkTsEGGjT9j3
-         3ABLn9+fRcSR0DZo+PASLaUt6DWCuEtxeuJ03dgnVZhwjj5bGOz7+6C6tCGTH1Zb/zVO
-         XIt0Ppb6ickkzhgPtCu3onHW64Pi1t/lj8GuN37n7kEgTPYYDCL15IQ1/TQIv6/Icnnv
-         3Qgw==
-X-Forwarded-Encrypted: i=1; AL+hErFCR8e+OZ2oRI5tuzMJSm5DNAfsC25mCqZ9zmVM7orj92lME1EeAxXIDroJgJXZ6BILaYFTMM1A2G3aIZ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwjXpbuzsr9UE5NXsUanfOJLpnAQZ30mxY1K/XVh3Ck7r5hhpB
-	1ewFY41UsdIz2+3cQ8IJ2uHqf1jsIiA/jc9pDzXCnX8M2ex+szmHtsjc2QaTIg==
-X-Gm-Gg: AZFdTZfOvFCZTbiZgUixF5i10ha6he5QJinECb4rjmwQToZsrhC4meyB/B7MaWPomID
-	N95SChJ3Y/JoEF6IBnIyoY4XS1fQU/2A+y2iV9GDkj7kwxSynVG0TKv4jVfMbRD7/PgUh0mKcbF
-	5LD58R39REXe/rYc0fKFdNXkkQd6zRDUN98IQw7JOlLgpE38LOzPTDGLjMi/9Krq+7aFv9j26hZ
-	D0ftgFcHjQ76YvyqnTn8ENtSYP3fOwmCb4CPVLwftApMayC2r4B8y+st3pGBu3Y4LOimzqhPq4w
-	4nKKcsSpgUIlog2fhH+udeGSsBBWa6y4KzCA3lrJPW3Hh4RuixVHbqflq4BEIs8vyjhnEwIhz0R
-	QMpgoI1MZnbo8/3g2ivTK5+nqjTlcrYlopqjiFuEdN7soiqNbYXhnvBG1vZbYjcsmZI9g6wUR+H
-	0TagrwBj1nxkVCvrOqOT5X/mZjbBuolzIt8EMM6doOVjD2xE7YjVM3HiyEWFwTv2Kcpigh+e3KF
-	UgTOWl6i0Jsl8VlgWxEEaWE2r93Yl+HpocOityaNa2uWxmgqtCEp6IBads5XwbZxRAKJcXisp+5
-	1iXO1KD6L4apsS24JTgWOtkRMCD65Nq91uulo1ZEaGQ34uxRrdTirb8lEaX1jBkF+7P3iaFKFw=
-	=
-X-Received: by 2002:a05:7300:ac90:b0:387:4916:5f47 with SMTP id 5a478bee46e88-387521443ddmr2396503eec.30.1796395811894;
-        Fri, 04 Dec 2026 06:50:11 -0800 (PST)
-Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm9873282eec.0.2026.12.04.06.50.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:50:11 -0800 (PST)
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-To: Hao Li <hao.li@linux.dev>
-Cc: vbabka@kernel.org,
-	harry@kernel.org,
-	akpm@linux-foundation.org,
-	cl@gentwo.org,
-	rientjes@google.com,
-	roman.gushchin@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] slub: avoid duplicate trace_kmalloc() in __do_kmalloc_node()
-Date: Fri,  4 Dec 2026 23:50:04 +0900
-Message-ID: <20261204145006.1996350-1-ekffu200098@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204042323.94164-1-hao.li@linux.dev>
-References: <20261204042323.94164-1-hao.li@linux.dev>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796395920; x=1827931920;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cyDkzbf8W4aFVM7/uh4acTOgI4vzxFn8p4hfgL5GUfw=;
+  b=RpjEN0QUVLPGcGXsoyNw+0TxqMA8GB1+7VZVZ2H0k0Ie5EZBpowbKwBQ
+   N/ZGhp7XaC1MdV1VAl1wXBmoYleBsFrvY3WmLZdb4DKV2JRGF/ckwYmAz
+   Caajk5avuYnkNB7b2RP3/gqicDc2WTt/MYzznpxFV2PUU1+QtVu9hmq5Y
+   TPphGVaHILnyBrk2H6BC69LarKmi9RZxl/oVkbGQu1uEA8qBDVElJY73U
+   GySkvYfdb7LgRzTNYa6aJcYPziMEbCbb6UT/EZYkfapUEFeqlSnYjsGP8
+   HkQLLALDS+tuXfVGUBSv1VKM4Aq1SFOU5R9NkstBvDkNLkF8f9VMawwwD
+   g==;
+X-CSE-ConnectionGUID: KiC6tEfvQYS9niEoPe5u4A==
+X-CSE-MsgGUID: AApD1WIyQbu6t2pa/U7xVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5264846"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5264846"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:51:59 -0800
+X-CSE-ConnectionGUID: gg3b/1vsQlm1spPpzuDiEg==
+X-CSE-MsgGUID: /rGGXCdDRZ+b6xTIADp1MQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14350053"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:51:56 -0800
+Date: Fri, 4 Dec 2026 16:51:53 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Maxime Ripard <mripard@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v6 7/8] iio: adc: at91_adc: use HZ_PER_KHZ instead of raw
+ 1000
+Message-ID: <axLTiX7d6VUKpopD@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+ <20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
+ <20261204143302.3aa7b7ed@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,23 +92,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204143302.3aa7b7ed@pumpkin>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 04:18:16AM +0000, Hao Li wrote:
-> The call path __do_kmalloc_node() -> __kmalloc_large_node_noprof()
-> results in duplicate trace_kmalloc() calls.
->
-> Since __kmalloc_large_node_noprof() is a thin wrapper around
-> ___kmalloc_large_node(), call ___kmalloc_large_node() directly instead.
-> This skips the trace_kmalloc() in __kmalloc_large_node_noprof() and
-> eliminates the duplication.
->
-> Fixes: a0a44d9175b3 ("mm, slab: don't wrap internal functions with alloc_hooks()")
-> Signed-off-by: Hao Li <hao.li@linux.dev>
+On Fri, Dec 04, 2026 at 02:33:02PM +0000, David Laight wrote:
+> On Thu, 03 Dec 2026 19:30:11 +0200
+> Abdelnasser Hussein <abdelnasserhussein11@gmail.com> wrote:
 
-Make sense to me. Thank you :) 
+...
 
-Reviewed-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> > -	adc_clk_khz = adc_clk / 1000;
+> > +	adc_clk_khz = adc_clk / HZ_PER_KHZ;
+> 
+> That doesn't seem to be the correct name for the division.
+> HZ_PER_KHZ is (named) for converting between Hz and kHz,
+> but you are converting between MHz and kHz so it is worse than
+> the literal 1000.
 
-Best Regards,
-Sang-Heon Jeon
+Can you elaborate? adc_clk is in Hz, and dividing by 1000 (HZ_PER_KHZ)
+we convert the Hz to kHz.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
