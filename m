@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370667;
-	b=UAyB1YEvCH3ZJ9QsmHYPNKiNJ8DQbs7Gd8eDKnenQIQEUYlg3M47iAgSm07uoZBd387a
-	 9EbFmZoQp1q5QvE3kdlzcIPF+acGgu5OwK5dXIC8JTT1M3/5slxO/xXOd6dNYcsuiPK2r
-	 1EKCUUGyG1DuGi9Wva5lPWoWloykzbsUoH4VDP+sGvj1jyQMgypKl3GgUvc8lwS3K3nX3
-	 2gu3Z9MzJvR2Sd0agT00IzKCrIOlKtkC6C4vji05xm2amuIZkIwMLWYdvxpvCpGoundRM
-	 ofcdDb8XQk6OhuNzviTk8r4hk5Lomdw4NDQwUmwC5eF7OSIQ2d+7INuBwBizAb41fXA==
+	t=1796370662;
+	b=N7Z9RIr/0DeG9U2XHnnljNKpbcjXcXdsanPqG1XHjNTuKkily6qfln7g+VZYPKVr5Z6I
+	 xvHrsZtosK9/zx7MzkbkBQCcpfD6qKCdVbm+yAY90+7Mj0SSQy2oY7vWfp3YpGn2wTt2K
+	 O9PHzZmAlCtc7vld4Yjkvtae2wHfSzw9jc34wPS2bo9pNJTXkzcjxnWm3Y740jLvdh/uI
+	 FgwqM0nP3N0HrZ83Wpz7INLzK2i2t0MXdy3FC/EXzjD1QYzDCAMGsE+1uA+Lm1P6AHN7Z
+	 eTO0dZOlqo3QSJHfDotqpskxVAXTEZaT47Lmx6c6PQA6yawtRN5S62VOlCuuSVw/sew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370667;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=fLu8U0dxnTz+OlaPrICrfP294JdpL5Wrhk3cU+0sOTI=;
-	b=Bl69zloQ+IHq6F1jsdWzds4Mftm8V0peZBhDWFqGMSKpprm/BD0FA4ojEX3zOrX+uFcP
-	 caY4S7japcdXISQI1cCF+bPC3swmyNXLH2rCJKOXRW2BmZbjWVAI/sCJVtcpVI3+Ig1c6
-	 BZtTl398pmhb4ONVe3ewogwc6WnPQwSBTkn+vDx9Zg1ggLqFXAx/ZMozm6AB7nF46rVJT
-	 6wTPOEMLOpzb3NuicZVXCsyQPII/GR0S56PjiJxj1CAZ8UGySF3yHUo+JEYDKtYdtEGII
-	 3kudLNWfjD7nY2WcimwCWkWpPDyLzNyrJF9XOLU1EyAteZNySYdFutDgwM7Elv32FCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370662;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dFcKv4ocPOD5ezkh3P5RWyOwM1Uugkqkv1ugGcphHAU=;
+	b=zFu1sZvMDzAgcoCDIdA2tUN1EgRxj45LYz7jWmhvCHbRFe6YLhW9ZJMIIaTN0UePRcus
+	 aYNy5YdOUia3oirq9r4ZyE9i0Z4vtEey89KHCPkfkrBuaieYJHiCBvo/PFex6MWAlfoAB
+	 qLzoeY5G/Ia4ZYc82ugxyeoINkxTUXXzFn1A6Te7xd7cP9Y1MWCzKePy3gZW5BBQdAvVu
+	 JbLQXZOw6f1OBiP46a7Ec/uHKIZ3RhqitNehoMqGUUMOiNsFyk1elefEpVbHbA2Ydbewp
+	 xN0Cw7d6H9zar+B1N6dQbyqrQZiG+xk1Gig7bvdRdjPt1BtLTZSRIEnn4MQRM3Rxbrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DYoOh2NO;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6iSrJGn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3E3606A695
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D3E3606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84368606A32C;
+	Fri,  4 Dec 2026 07:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DYoOh2NO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fL
-	u8U0dxnTz+OlaPrICrfP294JdpL5Wrhk3cU+0sOTI=; b=DYoOh2NOJ1MRdknbw+
-	TRAp0ISwZ55SLzlvmLzoZhyd36+25PvUy5EaA/QMbyQJSjZ1LQyheM+VFlDhdrhD
-	YoCvbwaxXPxH/Ha5ZCqb2bn60lM7ZIv2fZHyQq+HcMDujTfBJmFJwK2Pdm8loGGS
-	mhoFQndkmTNM7u9LbmIuKpa9U=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S4;
-	Fri, 04 Dec 2026 15:50:50 +0800 (CST)
-From: Xuewen Wang <wangxuewen_ky@163.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Dandan Wu <wudandan@kylinos.cn>,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 10/31] ntfs: report LZNT1 and WOF compressed stream errors
-Date: Fri,  4 Dec 2026 15:49:03 +0800
-Message-Id: <20261204074924.3927421-11-wangxuewen_ky@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
-References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6iSrJGn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7C41F000C2;
+	Fri,  4 Dec 2026 07:51:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796370662;
+	bh=dFcKv4ocPOD5ezkh3P5RWyOwM1Uugkqkv1ugGcphHAU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P6iSrJGnuWsDxvy86EJg0nChj4IH1PZunPAfbPl5DazpwoMhLtfNskTw0vIR3CP1I
+	 hPpJsC8cVAXlUs9ZgSuNxg0sq50yS+rjZOhIcKU7nLpRNztWQY2EcWEmJl+Vs+9CvW
+	 HNNokVrMb/bT1utvTKgOjCfoWxJxEv/LFIGhqXF0/+sUdyWsQrYoEKCkC9lb18pO2f
+	 Y01QSk+NYD+u8SnWNxBe692OWiRWJq45l3mxkH/cSx6NHoNJAPBll/RMWao+zdWvXE
+	 1z6SIkfuoW2u6k8NAFSWa4t2ZIGlT67jx9Qh8UG0r6Rn9O4dLwoYISRKr60PfEVrGU
+	 i7ARLpldcXtDQ==
+Subject: Re: [PATCH net-next v2 1/5] net: dsa: mt7530: disable regulators on
+ switch teardown
+From: netdev-bot+sashiko@kernel.org
+To: wanghr2026@mail.zgclab.edu.cn
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 07:51:01 +0000
+Message-ID: <179637066109.3146.17558378695130953570@kernel.org>
+In-Reply-To: <179628050300.1224.2498848542937309110@mail.zgclab.edu.cn>
+References: <179628050300.1224.2498848542937309110@mail.zgclab.edu.cn>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,212 +66,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JFyrKFy8WryDCw47Ar13Arb_yoWxJr1kpF
-	Z3Gr93trWkXrZrWrn3tr4qva1a9348Ww4UCrWxG3W7Xa15twn5tFWjq3ZYgrZYgr95J3sr
-	Ja1DCrWDGF47XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pN380kUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRqxmmsScNrfUAAA3g
 
-From: Dandan Wu <wudandan@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Compressed I/O can detect malformed LZNT1 data or WOF metadata and
-compressed data without reporting it. Report corruption as EFSCORRUPTED
-and retain underlying read, mapping and allocation errors.
+Low priority / nit picks for your consideration:
 
-Also report EIO from LZNT1 block reads and direct reads of nonresident
-WOF tables and chunks. Avoid repeating metadata reports from resident
-WOF mapping and lookup failures.
+- [Low] mt753x_teardown() (drivers/net/dsa/mt7530.c) now turns off the
+  MT7530 core and io regulators (regulator_disable(priv->core_pwr) /…
 
-Report failed mapping updates after compressed writes and failed
-cluster release separately from the initiating error.
+--
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
----
-Changes in v7:
-Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
+net: dsa: mt7530: disable regulators on switch teardown
 
- fs/ntfs/compress.c | 25 ++++++++++++++++++++++---
- fs/ntfs/wof.c      | 39 ++++++++++++++++++++++++++++++++++-----
- 2 files changed, 56 insertions(+), 8 deletions(-)
+This moves the MT7530 core and io regulator disable from mt7530_remove()
+to mt753x_teardown(), after the stats polling work is cancelled. The aim
+is to turn off the regulators of a switch that is torn down because a
+sibling in a multi-switch tree failed setup.
 
-diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-index 416d0fd8a0e2..1f26341eb031 100644
---- a/fs/ntfs/compress.c
-+++ b/fs/ntfs/compress.c
-@@ -805,6 +805,8 @@ lock_retry_remap:
- 			ntfs_error(vol->sb,
- 				"ntfs_decompress() failed in inode 0x%llx with error code %i. Skipping this compression block.",
- 				ni->mft_no, -err);
-+			err = -EFSCORRUPTED;
-+			ntfs_report_file_metadata_error(VFS_I(ni), err);
- 			/* Release the unfinished pages. */
- 			for (; prev_cur_page < cur_page; prev_cur_page++) {
- 				page = pages[prev_cur_page];
-@@ -857,13 +859,16 @@ map_rl_err:
- 	goto err_out;
- 
- rl_err:
--	err = -EIO;
-+	err = -EFSCORRUPTED;
- 	up_read(&ni->runlist.lock);
-+	ntfs_report_file_metadata_error(VFS_I(ni), -EFSCORRUPTED);
- 	ntfs_error(vol->sb, "ntfs_rl_vcn_to_lcn() failed. Cannot read compression block.");
- 	goto err_out;
- 
- read_err:
- 	up_read(&ni->runlist.lock);
-+	if (err == -EIO)
-+		ntfs_report_file_metadata_error(VFS_I(ni), err);
- 	ntfs_error(vol->sb, "IO error while reading compressed data.");
- 
- err_out:
-@@ -1334,6 +1339,7 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
- 		int pages_per_cb, unsigned int page_offset,
- 		struct compress_context *ctx, struct ntfs_compress_workspace *ws)
- {
-+	int report_err = 0;
- 	struct ntfs_volume *vol = ni->vol;
- 	char *outbuf = ws->outbuf, *pbuf;
- 	u32 compsz, p, insz = ni->itype.compressed.block_size;
-@@ -1462,6 +1468,9 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
- 		up_write(&ni->runlist.lock);
- 		ntfs_error(vol->sb, "Failed to merge runlists");
- 		err = PTR_ERR(rl);
-+		if (err != -ENOMEM)
-+			err = -EFSCORRUPTED;
-+		report_err = err;
- 		goto free_rlc;
- 	}
- 
-@@ -1471,16 +1480,26 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
- 
- 	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
- 	up_write(&ni->runlist.lock);
-+	if (err)
-+		report_err = err;
- 	goto out;
- 
- free_rlc:
--	if (ntfs_cluster_free_from_rl(vol, rlc))
--		ntfs_error(vol->sb, "Failed to free hot clusters.");
-+	{
-+		int free_err = ntfs_cluster_free_from_rl(vol, rlc);
-+
-+		if (free_err) {
-+			ntfs_report_file_metadata_error(VFS_I(ni), free_err);
-+			ntfs_error(vol->sb, "Failed to free hot clusters.");
-+		}
-+	}
- 	kvfree(rlc);
- out:
- 	NInoSetFileNameDirty(ni);
- 	mark_mft_record_dirty(ni);
- 
-+	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
- 	return err;
- }
- 
-diff --git a/fs/ntfs/wof.c b/fs/ntfs/wof.c
-index e64f40835957..25b9a87956da 100644
---- a/fs/ntfs/wof.c
-+++ b/fs/ntfs/wof.c
-@@ -294,7 +294,7 @@ static int parse_wof_chunk_table(struct ntfs_inode *base_ni,
- 		ret = ntfs_bdev_read_from_rl(ni->vol, &ni->runlist,
- 					     start_sector, sectors, buf);
- 		if (ret)
--			return -EIO;
-+			return ret;
- 		buf += sector_off;
- 	} else {
- 		struct ntfs_attr_search_ctx *ctx;
-@@ -655,6 +655,7 @@ out_unlock:
- 
- int ntfs_read_wof_compressed_block(struct folio *folio)
- {
-+	int report_err = 0;
- 	struct address_space *mapping = folio->mapping;
- 	struct ntfs_inode *ni = NTFS_I(mapping->host), *wof_ni;
- 	struct inode *wof_inode;
-@@ -685,15 +686,20 @@ int ntfs_read_wof_compressed_block(struct folio *folio)
- 				   WOF_NAME_LEN);
- 	if (IS_ERR(wof_inode)) {
- 		err = PTR_ERR(wof_inode);
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
-+			report_err = -EFSCORRUPTED;
-+		}
- 		goto out;
- 	}
- 
- 	wof_ni = NTFS_I(wof_inode);
- 	if (wof_ni->initialized_size != wof_ni->data_size) {
-+		report_err = -EFSCORRUPTED;
- 		ntfs_error(vol->sb,
- 			   "WOF compressed stream is not fully initialized (init %lld, data %lld).",
- 			   wof_ni->initialized_size, wof_ni->data_size);
--		err = -EIO;
-+		err = -EFSCORRUPTED;
- 		goto out_iput;
- 	}
- 	if (NInoNonResident(wof_ni) && !NInoFullyMapped(wof_ni)) {
-@@ -725,21 +731,42 @@ int ntfs_read_wof_compressed_block(struct folio *folio)
- 		err = parse_wof_chunk_table(ni, wof_ni, chunk_idx, chunk_count,
- 					    decomp_size, &chunk_offset,
- 					    &chunk_size, input, input_size);
--		if (err)
-+		if (err) {
-+			if (err == -EINVAL || err == -EOVERFLOW || err == -ENOENT) {
-+				err = -EFSCORRUPTED;
-+				report_err = err;
-+			} else if (err == -EIO && NInoNonResident(wof_ni)) {
-+				/* Resident reads already report errors below. */
-+				report_err = err;
-+			}
- 			goto out_free_input;
-+		}
- 
- 		err = ntfs_read_wof_chunk(vol, wof_ni, chunk_offset, chunk_size,
- 					  input, input_size, &chunk_mem);
--		if (err)
-+		if (err) {
-+			if (err == -EINVAL || err == -EOVERFLOW || err == -ENOENT) {
-+				err = -EFSCORRUPTED;
-+				report_err = err;
-+			} else if (err == -EIO && NInoNonResident(wof_ni)) {
-+				/* Direct block reads do not report metadata errors. */
-+				report_err = err;
-+			}
- 			goto out_free_input;
-+		}
- 
- 		err = ntfs_wof_decompress_chunk(ws, vol, mapping, folio,
- 						folio_start, folio_end,
- 						chunk_idx * ws->comp_unit,
- 						chunk_mem, chunk_size,
- 						decomp_size);
--		if (err)
-+		if (err) {
-+			if (err != -ENOMEM) {
-+				err = -EFSCORRUPTED;
-+				report_err = err;
-+			}
- 			goto out_free_input;
-+		}
- 	}
- 
- 	if (folio_end > i_size)
-@@ -757,5 +784,7 @@ out:
- 		folio_clear_uptodate(folio);
- 	}
- 	folio_unlock(folio);
-+	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
- 	return err;
- }
+> diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+> index d5a199293f78a..c2f12ae2c6d7b 100644
+> --- a/drivers/net/dsa/mt7530.c
+> +++ b/drivers/net/dsa/mt7530.c
+> @@ -3237,9 +3237,22 @@ static void
+>  mt753x_teardown(struct dsa_switch *ds)
+>  {
+>  	struct mt7530_priv *priv = ds->priv;
+> +	int ret;
+>  
+>  	if (priv->bus)
+>  		cancel_delayed_work_sync(&priv->stats_work);
+> +
+> +	if (priv->id == ID_MT7530) {
+> +		ret = regulator_disable(priv->core_pwr);
+> +		if (ret < 0)
+> +			dev_err(priv->dev,
+> +				"Failed to disable core power: %d\n", ret);
+> +
+> +		ret = regulator_disable(priv->io_pwr);
+> +		if (ret < 0)
+> +			dev_err(priv->dev, "Failed to disable io pwr: %d\n",
+> +				ret);
+> +	}
+>  }
+
+[Severity: Low]
+Is it safe to cut power here while resources registered by mt753x_setup()
+are still live?
+
+stats_work is the only thing stopped before the regulators go off. The
+regmap IRQ chip, the internal MDIO bus and the GPIO controller are all
+devm-managed. They are only released when the driver unbinds:
+
+mt7530_setup_irq():
+	ret = devm_regmap_add_irq_chip_fwnode(dev, dev_fwnode(dev),
+					      priv->regmap, irq, ...
+
+mt7530_setup_mdio():
+	ret = devm_of_mdiobus_register(dev, bus, mnp);
+
+mt7530_setup_gpio():
+	return devm_gpiochip_add_data(dev, gc, priv);
+
+The commit message describes a case where a sibling switch fails setup and
+the tree is torn down:
+
+dsa_tree_setup()
+  dsa_tree_teardown_switches()
+    dsa_switch_teardown()
+      ds->ops->teardown()
+        mt753x_teardown()
+
+Here the MT7530 probe has already returned 0, so mt7530_remove() never
+runs. The device stays bound and the chip has no power, but the parent IRQ
+handler, the MDIO bus (mt753x_phy_read_c22() and related accessors) and
+the GPIO chip are all still registered. Before this patch the rails stayed
+on in this state.
+
+mt7530_setup_irq() sets TOP_SIG_CTRL_NORMAL so the chip drives its INT
+pin. If that line floats or reads as asserted after power is removed,
+regmap_irq_thread() would read and ack MT7530_SYS_INT_STS over MDIO on an
+unpowered device. The nested PHY IRQs were already freed during port
+teardown. Could this keep returning IRQ_NONE until the IRQ core reports
+"nobody cared" and disables the line?
+
+Anything still using the GPIO chip (for example gpio-leds on the switch
+LED pins) would also read garbage or have its writes lost.
+
+The commit message gives this reason for the ordering:
+
+  "after the stats polling work is cancelled so that no poll can run
+  against an unpowered switch"
+
+That covers stats_work, but not the IRQ thread, the MDIO bus or the GPIO
+chip. Setup powers the chip on and then registers these. Teardown powers
+it off while they are still registered.
+
+A later patch in the series, "net: dsa: mt7530: register the GPIO
+controller last in setup", says the GPIO controller must not stay
+registered across a powered-off failed setup. The same state seems to
+exist after teardown here.
+
+The final patch in the series, "net: dsa: mt7530: disable regulators on
+mt753x_setup() failure", moves the disable into sw_teardown() but keeps
+the same order. So this seems to still be present at the end of the
+series.
+
 -- 
-2.51.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179628050300.1224.11499384961750115678%40mail.zgclab.edu.cn
