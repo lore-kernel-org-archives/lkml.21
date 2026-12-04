@@ -1,75 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404995;
-	b=3bNrS26YAzComBhFujpqBHOi9REu447vFGtIvJYYs73KkhvjLRxV/nEI1MnXsewGnX/M
-	 51eyHx2f2dWvxcgNfRFeUJDlubi1pWBfBTzI0BBr0saWkcP0eUyHWbdHoDiJgKkGM9oMp
-	 DtbJNnpu7vYcmVSbUm9Y5iNXWsc6PLiA0JbEnig+oNAHTKOxEM8SaRUl75TQjcgiQmG2p
-	 YW+vHD1FWyvsqFlQckWdobf1sp3M/COy/J7snz+GZ5EfSYlUfMuTArbZ3d2E8AsfWtihL
-	 vY2W80MR8TplHoygAGVT0ldNhq3Jvk878KAwzC8I7mNcwt3tnDv6tZBJLL/1bZqQM1g==
+	t=1796405026;
+	b=aMJUqEIets13JADXAPp3k34gsW6+YvEwbeEyBYIHh9hMkE/D2z5qs+zhihbNaMwkOg0X
+	 AhP50vb3k74EFj3HhG0bb0+3IkXT4J5e6nH+LB+qCMG3CohpHhp1b6Ff8c/2EQx+JDh7c
+	 Wu89Eu2gJSyewtkAH+oofZeJbLjzYGjhnvAqhs0fvRhYuFaII+G/Nd2ogiPOumTEnBIaG
+	 jF2LS3AEK93bE78BkNYp3bDJXr0zUQ3MOcQLfIRCgUhR+EURnYLwg3QDxyQ+xm4kKdZdz
+	 fpCNSTRShLbyKUuG+gNV8jBLXuGo+sPcERYEELGIZtB5RPJGgKgRxO/j8cIsfb//msw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404995;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=alOto9GI9PhDhTXgWMtGIxCdhcUw7hmvu1kS71SPMdI=;
-	b=VPbTsGzE68aT0+ldqsVJ7xVQ3hs6HrZtCS2hWptbZELoquoYEe0x96vCZOZFNDvuVsRx
-	 DIiCwyE0m32wnnNBnngwbb+5F2ta76hVI9qVJYmzlGoABamdLDQEHBpJIpJDNM4aJXuhi
-	 cjthY2N2B3BC6DvMZuKeznOLE0qI/knqOvUmujvYMcogxLKrWRQau/R50m52z+Q5AAayp
-	 W3f8XrPnqG3gyF/4eUfgc7/OmEKHkhL9CLf19mXcQg1bjXqSNTkJVfzGFTKALbs4GdFLT
-	 3AA2gLHsxa7YH6w4PXT1ON70yQuM2axP0R3JF0wyn9DM+vtQ4V/xVaDV3Yewxk5dLGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=5oeoNuBwOHen8vSNfMy+m3qNemh6HbRjab1BQDaW5ms=;
+	b=oaQIm/1fkkRanbRDRtfW7BTNMOnnI5jSETgFuJipInjulmpBrL60tNkkp8QmXWC0HvXw
+	 endSfTDzdmfnppuYO3iKi684Z/f1W4a4Fy+VPtVtHqA5oyaY4NKK3FQCCxbRihApoQI5y
+	 /1N8Gz468v7t+Aa6vL72RxxtOtb3ALbZThwsfimhfF3+TXEMFlANjnqIQ6K06HQUTr0uw
+	 Rl4X0UyA6X6jNqwceoCn0pwjeglnHuBrL/KliL6Ay1xfpkwYea8q6L9R5JUF8uXgHiiwd
+	 ThpH3FsHHaCtYa7vHyuAsG3QncHW4nh+kHVSbkUNz4QmKLP8uRz7Dr4e6xY4aBAGqAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rJ4UvSHQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="m/bOi2GY";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBDfdRbl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59518606A337;
-	Fri,  4 Dec 2026 17:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59518606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6F2606A32D;
+	Fri,  4 Dec 2026 17:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6F2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rJ4UvSHQ;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=m/bOi2GY
-Date: Fri, 04 Dec 2026 17:23:10 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796404992;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=alOto9GI9PhDhTXgWMtGIxCdhcUw7hmvu1kS71SPMdI=;
-	b=rJ4UvSHQRtXV6xgRX35jrB4qfOr/+NiejGqCqSh6Ms2DUoTq12wdJAH65ahLnxUAjgSUIH
-	f6KIwAWMTQwoMpucXmeDLT2FDhemntLxFz9QaKwHgHdGEqWpUknKmq2XSQvTFi9Q5hHRPX
-	Ggq1jiAj25PYcAaYQKWQClKIGNeodqz8U/x73p4vxVo013FwcGH1BxyoRCc6GKslxaG4z1
-	6r1OZqTZYvC+R41I8ps7KvByRq/HvJzZxfxsSLtFde0OG0jns3VPphaeWFFqWTcFCnwIEl
-	X9oW28MHyFD2CwSKBAcwr1CMchW7cpb53ZwiCE9kxl3njjafCDoalv9Q+Oj5qw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796404992;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=alOto9GI9PhDhTXgWMtGIxCdhcUw7hmvu1kS71SPMdI=;
-	b=m/bOi2GYBbcSQH3ekytZ3AU6gvWwwaLJuGcrcIZPOxH53xmHjAqRprQlQD2qet4RDjQrKz
-	2It/sDetbCdlKPCQ==
-From: "tip-bot2 for Dominik Maier" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/core] perf/core: Check perf_allow_kernel() in
- PERF_EVENT_IOC_SET_FILTER
-Cc: Steven Rostedt <rostedt@goodmis.org>, Dominik Maier <dmnk@google.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261124180611.75836-1-dmnk@google.com>
-References: <20261124180611.75836-1-dmnk@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBDfdRbl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796405027; x=1827941027;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5oeoNuBwOHen8vSNfMy+m3qNemh6HbRjab1BQDaW5ms=;
+  b=DBDfdRbl8yVuc96Z/YeLNXYKRdo5tvVdStvhbi/3P/sv+2a9qCbJIJST
+   B5eWVz55f5zJQu5EXw8V8p3iW2gIgJJea5LsCih2xCerRiL6LvFPKaYkt
+   uL6QZ+tw3tfWcisASAGaU4e4eBhHeI9Wz7+PPaEloqwtTKTh2gE7e90lq
+   dYz0P+0AtWRid7RazEsyOJyBxk2AIsSEwAyTd9sFJ2ke6FB9vvGgqWbsY
+   ZWHyYIOuryv2DpaBbOW1esQEu3392YFD2XQmWcRPU7bbEYo6XTE+imwaf
+   W5E9RYFXhlo2uSk1GD3/fkxDT3W8of6E4LRYPKFCGtNJctzSLMU8pQpCR
+   Q==;
+X-CSE-ConnectionGUID: XLlxJZXbTgqd/U7DIH2bVQ==
+X-CSE-MsgGUID: 0qfrejuQQLOMokQHBJV/tA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5393227"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5393227"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:23:46 -0800
+X-CSE-ConnectionGUID: uBkI9jfxSMSCkLB8CTLJCQ==
+X-CSE-MsgGUID: LIShH9hYT7a6V/xUh5/Z3w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15772208"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:23:34 -0800
+Date: Fri, 4 Dec 2026 19:23:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axL3E7vRIqERv4J6@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,92 +119,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179640499090.2082270.5018264336743492352.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The following commit has been merged into the perf/core branch of tip:
+On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
 
-Commit-ID:     93b6683eb12e466bdbf0593365de595757d01e37
-Gitweb:        https://git.kernel.org/tip/93b6683eb12e466bdbf0593365de595757d=
-01e37
-Author:        Dominik Maier <dmnk@google.com>
-AuthorDate:    Tue, 24 Nov 2026 18:06:11=20
-Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Fri, 04 Dec 2026 18:18:15 +01:00
+...
 
-perf/core: Check perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER
+> >> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> >> +	{"APP0001", 0},
+> >> +	{}
+> >> +};
+> > 
+> > Where have you been last half a year?
+> 
+> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
 
-Under perf_event_paranoid =3D 2, an unprivileged caller can open a
-task-scoped counting trace event (including tracepoints and tracefs
-uprobes) with attr.exclude_kernel =3D 1 and attach trace event filters via
-PERF_EVENT_IOC_SET_FILTER without passing perf_allow_kernel(). Trace
-event filter predicates are parsed by create_filter() and support kernel
-symbol and address matching (such as the .function modifier), exposing
-kernel address information to callers that are not allowed kernel
-profiling.
+Oh, sorry for that. Do you have any internal mailing list to discuss patches
+before sending, or is it just this mailing list for the fully open discussion?
 
-Require perf_allow_kernel() before applying trace event filters in
-perf_event_set_filter().
+> Can the maintainers be friendly and point out code errors rather than the
+> RTFM thing for LKML as well? Or atleast point out some examples rather than
+> just ranting.
 
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261124180611.75836-1-dmnk@google.com
----
- kernel/events/core.c | 36 +++++++++++++++++++++---------------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+As well as common style. I highly recommend to check with Git history
+for each of the subsystem and check the last contributions. AI actually
+may be helpful with collecting and summarising such an info.
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 366fca0..45c3de7 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12369,22 +12369,28 @@ static int perf_event_set_filter(struct perf_event =
-*event, void __user *arg)
-=20
- #ifdef CONFIG_EVENT_TRACING
- 	if (perf_event_is_tracing(event)) {
--		struct perf_event_context *ctx =3D event->ctx;
-+		ret =3D perf_allow_kernel();
-+		if (!ret) {
-+			struct perf_event_context *ctx =3D event->ctx;
-=20
--		/*
--		 * Beware, here be dragons!!
--		 *
--		 * the tracepoint muck will deadlock against ctx->mutex, but
--		 * the tracepoint stuff does not actually need it. So
--		 * temporarily drop ctx->mutex. As per perf_event_ctx_lock() we
--		 * already have a reference on ctx.
--		 *
--		 * This can result in event getting moved to a different ctx,
--		 * but that does not affect the tracepoint state.
--		 */
--		mutex_unlock(&ctx->mutex);
--		ret =3D ftrace_profile_set_filter(event, event->attr.config, filter_str);
--		mutex_lock(&ctx->mutex);
-+			/*
-+			 * Beware, here be dragons!!
-+			 *
-+			 * the tracepoint muck will deadlock against ctx->mutex,
-+			 * but the tracepoint stuff does not actually need it.
-+			 * So temporarily drop ctx->mutex. As per
-+			 * perf_event_ctx_lock() we already have a reference on
-+			 * ctx.
-+			 *
-+			 * This can result in event getting moved to a different
-+			 * ctx, but that does not affect the tracepoint state.
-+			 */
-+			mutex_unlock(&ctx->mutex);
-+			ret =3D ftrace_profile_set_filter(event,
-+							event->attr.config,
-+							filter_str);
-+			mutex_lock(&ctx->mutex);
-+		}
- 	} else
- #endif
- 	if (has_addr_filter(event))
+The above should be
+
+static const struct acpi_device_id apple_smc_acpi_ids[] = {
+	{ .id = "APP0001" },
+	{ }
+};
+
+P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+especially when people do not read anything.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
