@@ -1,98 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377118;
-	b=T8xlZqQWP+ZXfuW5/iWwhBXtKcE/Dp7WtrOANGB+k1GDQ9KaDUB6Z7Eig+IBw/8MqQVD
-	 HtqHvJ2fGzWlQx1vVHDKChIkdJoMWzDsTxv9M2vQ40E7KiPA0ksS33VF1+pjn8Sz63Z6Q
-	 bXJmfrPeRV6IgERLGMWWUB+v7PIPs/P45osFtTAOeArs4zHJ0YZtImvcq8IH8+Eq5J2YQ
-	 ygPORfFsdsXIr0zKXr9Qg+nT5cg2oD2L5twCveD8I/mEZQ2mIZXgRsVpagkcmwnY/8+N0
-	 Q35Po9PQHn40Guy1JX17n3qQPcHvA2VK1mrAzoI9uqNBnjKeFiv3w1uhJDi3HPjQw/Q==
+	t=1796377154;
+	b=2Db6QtalY5jfo/B5lJ+dORcbZ5X/o52hXybz7vj/v63tNcke7JYR6fw+UzrgkTJLy0hO
+	 jc5yl/MRgBu5IK0ktznPqArocUgEa2YhtSsEo1yitmGsC4wYC9gEadD/MXjCTFA9Gw8V3
+	 FjQPWP1lVg4JCShz24fEEeK8skk3j4HQ1dt+IMY2o959XIf9gOZZ/0fM/boNDSS6upKco
+	 wR7f+/OK89QxB0wiubRW+AGHY4OQbH2mHNoTbTmrHcfDaD1skgbPjrrHoSwYEkgXZeuS+
+	 BlMJUhTT7BIeZxp3SjpxNNbN5e9dVrYIT56axruCwg7RYxkK1m9CM53lPHYuUBbahlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377154;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=m1edWOCkPeKda3wb9wwi/bS6rkMwg0txGRVV7AwIh9k=;
-	b=Q8+vFEuvZXHKXiybhN3PLHyJu9zj7JCtwNEr5kmoblM8m0iOnXsmBo5Su4GJC0DuyqSa
-	 mbPnkbuLh3tO/CNbPjdrSCCptMYeP9PZ65d9KJ7fE33u2lednI/NLGU0H//MbiIvBXaQc
-	 WfdqeGYtuTceu2gXjoyksLCLEedabJ4NbontXwVZXerU6PLQC9POAMQFm4DW83qGaykcD
-	 ej6WhV/12eysI0+zhPY0a7B9XQDTeAaX1LV3o4qrT4zguMAXSZDUlm3AFFkqrR5Jgf8WF
-	 Z8RnhdX4+zGz8wCkw6ihS9MFaBgKEV6f7d2h+yWWTSp0DXM/TEOtCe+nvTHFs12umAA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
+	b=VYQBwsnHae1ovi90c2k2h3av5wd6ltDypOZRkL4tkqIV6L48FKr14YhPC1QduF+jy+dm
+	 QlZjHAbm+jK7yu/mai7Rh4d35RF8F9XcZM4n+sU76h1BijtuRt1CLm48qJD0s/zJwnqRE
+	 qnCB9txzpIabyiWovFGaGyPG9cy++e7sN4vgIXNiy4YSRLKnBzgIl38bFAW1TYq+P7ftL
+	 WTTmS7gNAK4hcXpIVqyJeYZ69oThnNVGccIuKdo/fwbHQ7yd3jnyM2OTTfzuhmR35dTgu
+	 8SqXkqXOX07lmvJ+vpnS9LSTYejgInGUKRcz4X3VRdV4/00fS9FmM5emeYTmpYy9+MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K4UH5Mpu;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hn3hVsCW;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C526C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C526C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE741606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE741606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K4UH5Mpu
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50aaad19fbso100790166b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:38:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hn3hVsCW
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so5564385e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:39:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796377116; x=1796981916; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=m1edWOCkPeKda3wb9wwi/bS6rkMwg0txGRVV7AwIh9k=;
-        b=K4UH5MpuniBLTHDIOf44TMUg/coPoThdeZpsD0HypyFN8pMfRZ0tQekQmASZSTUXNC
-         VDHv6QhPRELNSr6upt2tiPsP0rBwpp6G38It+E+pSxKQiYp3/eWvctI2o500D6iXsPtu
-         qiTNGvgCPCWelDpT+RoiPbfwgLQWt0MjJqhxqJOGSfaH7bYX5JDsAO6kSBEd4jlUPeQs
-         MyI0LMrtTLex+uWYrQPBq3N/zCuWABiaIynVCfTQF6CsdKhLBkhG4rXWZ0/HzbeAbzc/
-         c6KgaguEn0dvKVFafJhY/7lKfGYQso1Lw4oK7npxdCzVMut+lh7hrMhaFanBYT2fdQUH
-         2oHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377116; x=1796981916;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796377152; x=1796981952; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=m1edWOCkPeKda3wb9wwi/bS6rkMwg0txGRVV7AwIh9k=;
-        b=YCPoRnCy/DCWujg/r58MLzyo8zI7+ff+KAAB8pmWtVRAbLUdR6ZO9Ye+6KCggtjsfU
-         c0GBGw5IrFJY6BFFZMmGEzl5HiuRM7FlDRZCPI+ahYcDfazOCjRgYqkj93nVB1Vx75A5
-         MFLnSk+3PacGohrJsV0ytyI+nHYYr8sLE6T7gSOLMoHcUnzhdNSCYaD8Mq4aIrF4cXob
-         yC2YJlz8sqjdcCNs94ON67mHABABS/D6hjf236aNfoGGM+ayjfC5FDEAaPHsIWFb8qwT
-         sKdItnZEDVYDxk+JUMUBYDHxiZW8RpVHmv/bl2M62rjnVFX/RAbclcKUlGJ24yc++2CV
-         sbJA==
-X-Forwarded-Encrypted: i=1; AL+hErEsgVZsTfz2xQqOX75DXP+MIYE/O9i5OU7x643s7aklcPyViii5/JWYAvrJ0WrL8/RZUMifadujLcJqaJ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9arBGp66RtGogKBOpyOp20ESwQxaCl/KwnvmgsSujjmylAcUGH
-	kCCXfjDBFndGgRyEai1kmjxkZGGeuHlBvd5sItBIh29s30YuDUC0I6GG3PegCIbnHWTGiUx5pIz
-	QfFi18AgI
-X-Gm-Gg: AZFdTZd+mOacagvXQTKQuGRVTUaJSqjwksiAtnvHFTquGvvzhfNvhYWJT58V38k14RG
-	42QUxaEj5KUyDGeyVXYA9ZVK8TOprVPNkdejhKNTNGBBH9pcT7NlNbqfUN6mE0TP3MWZFx51XoR
-	Isj2fiAS/LSNHqzLVHMAU1Ib/lrH06MG/GnguO81nQ52F6KhQcySfoely100EmwOMupzl9iDMeF
-	O5iFpzxqtrv0voSB4VJsapt35ckbWsIPLzXjsa4gJUW3eWrf8L2TC573j/dXieCmgu3TOilYk12
-	NDdOR/L6FgU2sC0LohPvSaId8x5BYQSZt93btxIa0kW4qh9/QTO2j8xMj4pNPlWQXLpPQLT1KVm
-	ImxSgQYgxau7h0s4XqKPYYPwobDplvS38zIH5qPgCGjFZY2OR9YYLdRzIFWuZuOuD4vupDVXXxW
-	MUZSN58OQaxNOy1IahkyjebWSZckNW6FXJ39r9N2merAxb782nAfjah28xymUfTJ4Sso6KFs9WW
-	mKu7HmWn92Ow9etXTts0JrnTrEX7AgKftjLtxLnkNKFKv4w7cYweIErG1UyyM3Rw2vNfcGxcirN
-	p57w2PA+RUkrDUz/T7fYhNw2RHsglSuvgJ7mx8nkpQsYOqtWE/gka/EDFjLWd7E4sQ==
-X-Received: by 2002:a17:907:d1e:b0:c4c:b545:f29d with SMTP id a640c23a62f3a-c5262525393mr95940966b.36.1796377116086;
-        Fri, 04 Dec 2026 01:38:36 -0800 (PST)
-Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b91a1sm94078866b.8.2026.12.04.01.38.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:38:35 -0800 (PST)
-Message-ID: <0592ebcfff28c908d72b8be856d37b46b1a2398d.camel@amutable.com>
-Subject: Re: [PATCH] kernfs: refresh the inode before changing attributes
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Josef Bacik <josef@bacik.io>, Greg Kroah-Hartman
-	 <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 10:38:34 +0100
-In-Reply-To: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
-References: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+        bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
+        b=hn3hVsCWPmpqJOzsOKeGEFdKq8XhZWcWe3kgIUbeJXuOfQopglJxYrABP79qIC/MwH
+         JMT+8wlkRF7RJ4jk0zZmEf9IJpsK+qdcwfNNuq2Wk54rngYc57MFwNTsBKPMAYkQ59cd
+         Bg/Vui4DVxZ0vv3+yMn/+6yTsPPs5frJl6c5drPi5jpcotJsHzl5V02wYT5Fh7i7a9Kk
+         vvGiyPDAXCIq78rxLtHrNcewpS+sNgTJoEcpTrV87P2n60uoZFf4jj8cms1oVxWxIi9+
+         sSheMGbasW0Mtm7mYutoXDxRzDRC+9RtvaaFu2Iz0/XOpGSfLzCgjxc4kMu8ueUwhp2A
+         7yNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796377152; x=1796981952;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
+        b=vnqUjW94twAFzHygDWaBhYXhAur1k9xWkpovusKdgZaszOfpsI7zpWh8ktWRl7oWd1
+         KaWygHPKF8G1xrxCrY0eHH5ZLwF/17Y27fRdtOTZSJK2g952CEYr7NLbOXHaZqDeavSe
+         zzNyDtxUNluz1Dj0zR8VR8/3MEaIbHPxhPGBZ2V+xHc4FXVVodn11TjginGyG+WOfPzP
+         Og/I1xen2GBVCAHg0X1h2nwG5a3rPQAP8xUpBEN9G1AI2eg7QbI+J7sJ+4AQXOXzLIjK
+         5uRubs4nFDYKWZUNLdAdyp+BizVVWl1ltGvRNcKHjpFpeeEbssOI9DOjf0SxAeQBsPEK
+         OMvA==
+X-Forwarded-Encrypted: i=1; AL+hErF/xPpH9Nv2vGaSo5R4k/uEjhv/CtUING1vl7DVdRtd/PQz30kRbSO10AhPPCkd4bmRppmEWM1abhKgdok=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wckD2lAh6N0osFmZ52b+kMKpCXiLyW2S4EA3Ir1surq1wEksv
+	OuGRvnqUORMOJ7RiF8Cr4DQwmjaIhjaysm5sUfjA8UxE1Vb+kMaxilnq
+X-Gm-Gg: AZFdTZdNq5R1u1vLyDf/waTfUD/AqZQLs8VQVE2f7RY/MxPMGhv/COkeySt1nz4Goue
+	0/I21lMuZuDw+GbeuYevCQl8hYGkSF8o3R5VGPfwPehG5zd2rFS7MZ2Lm7dvrbysglBGLIkf5l7
+	HnHL7Yv9np7luFQFFUYsoiAVa4z1Cvqf/EUwlQcJOIKvUoyv/EdYzyxoZL18WGvnLmKY+8moOF0
+	Gy9hSr085Wsc5wgJkumWsJVIhc/1iZq+gFXnDS5QfwA1VxP8uREenp7gujWtbLMDXcVmNgI3yxZ
+	M+p7shMnE2ow8CNd28H7oH4LjZcZNNo4Ry8vpZz0eaVoLpGfZm6rSyJtWfNcPxCc3ksBBuFznaV
+	YYR/lSiPFmC9ypvg95v8NBvmoY2yDpzO4Ilec5jdtQlTRAmI3mlukJmcVV3j//g1+EzPThP00vS
+	GDsBvC4082DV7Xz4/AhQdTTHw2r2cspzqOtjLshUuZVEaHootd0HiAed/HcdYQMUdG2lbXo2hhc
+	q1kgpAsrAA1GeQuZCzHtEnfzygOIdT1Wy+h5W5BvEM3U50AjxvvLnBLI7gg37kHzAKt2eiqxHA7
+	eBN2uEYYXUrRkYa6sW33HMHUKkzzuXruT1zpmvHvkd7CWydLCfhxujM=
+X-Received: by 2002:a05:600c:4703:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bbeb8bf3efmr27172405e9.7.1796377152201;
+        Fri, 04 Dec 2026 01:39:12 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2aa993sm35425105e9.2.2026.12.04.01.39.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 01:39:11 -0800 (PST)
+Message-ID: <ebea07dc-c525-4c72-a56b-dea401fd626f@gmail.com>
+Date: Fri, 4 Dec 2026 10:39:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,92 +92,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
+ <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-12-03 at 10:51 -0500, Josef Bacik wrote:
-> The owner and mode of a node are kept in the kernfs_node. An inode
-> only
-> has a copy, which ->permission() and ->getattr() bring up to date.
-> kernfs_iop_setattr() does not, so setattr_prepare() can go by old
-> values
-> and, for one, fail a chmod by the owner of the node with EPERM.
->=20
-> Refresh the inode first. notify_change() has looked at the copy as
-> well
-> by then, so compute the mode for ATTR_KILL_S[UG]ID and check
-> ATTR_TOUCH
-> again.
->=20
-> Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory
-> support.")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+On 12/3/26 6:15 PM, Mike Rapoport (Microsoft) wrote:
+> uffd_test_ctx_init() returns on errors without unmapping the test areas
+> it has already allocated, and userfaultfd_open() leaves the userfaultfd
+> open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+> on to the next one in the same process, so everything allocated for the
+> failed test stays around until the end of the run.
+> 
+> For hugetlb, the leaked areas keep their huge pages reserved, and the
+> following hugetlb tests can fail to allocate their areas and get skipped
+> with a misleading "memory allocation failed".
+> 
+> Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+> close the userfaultfd when userfaultfd_open() fails.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
+> Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-LGTM
+LGTM:
 
-Please feel free to add:
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-
-Kind regards,
-Alex
-
-> ---
-> =C2=A0fs/kernfs/inode.c | 29 +++++++++++++++++++++++++++++
-> =C2=A01 file changed, 29 insertions(+)
->=20
-> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-> index 6630b29d7c078..88d0c0c875184 100644
-> --- a/fs/kernfs/inode.c
-> +++ b/fs/kernfs/inode.c
-> @@ -107,6 +107,31 @@ int kernfs_setattr(struct kernfs_node *kn, const
-> struct iattr *iattr)
-> =C2=A0	return ret;
-> =C2=A0}
-> =C2=A0
-> +static void kernfs_refresh_inode(struct kernfs_node *kn, struct
-> inode *inode);
-> +
-> +/* Redo what notify_change() decided by the inode as it was cached.
-> */
-> +static int kernfs_setattr_refresh(struct kernfs_node *kn, struct
-> inode *inode,
-> +				=C2=A0 struct iattr *iattr)
-> +{
-> +	unsigned int ia_valid =3D iattr->ia_valid;
-> +
-> +	kernfs_refresh_inode(kn, inode);
-> +
-> +	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
-> +		iattr->ia_mode =3D inode->i_mode;
-> +		if (ia_valid & ATTR_KILL_SUID)
-> +			iattr->ia_mode &=3D ~S_ISUID;
-> +		if (ia_valid & ATTR_KILL_SGID)
-> +			iattr->ia_mode &=3D ~S_ISGID;
-> +	}
-> +
-> +	/* may_setattr() would take kernfs_iattr_rwsem again */
-> +	if ((ia_valid & ATTR_TOUCH) &&
-> +	=C2=A0=C2=A0=C2=A0 !inode_owner_or_capable(&nop_mnt_idmap, inode))
-> +		return generic_permission(&nop_mnt_idmap, inode,
-> MAY_WRITE);
-> +	return 0;
-> +}
-> +
-> =C2=A0int kernfs_iop_setattr(const struct mnt_idmap *idmap, struct dentry
-> *dentry,
-> =C2=A0		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct iattr *iattr)
-> =C2=A0{
-> @@ -120,6 +145,10 @@ int kernfs_iop_setattr(const struct mnt_idmap
-> *idmap, struct dentry *dentry,
-> =C2=A0
-> =C2=A0	root =3D kernfs_root(kn);
-> =C2=A0	down_write(&root->kernfs_iattr_rwsem);
-> +	error =3D kernfs_setattr_refresh(kn, inode, iattr);
-> +	if (error)
-> +		goto out;
-> +
-> =C2=A0	error =3D setattr_prepare(&nop_mnt_idmap, dentry, iattr);
-> =C2=A0	if (error)
-> =C2=A0		goto out;
-> ---
-> base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
-> change-id: 20261203-b4-kernfs-setattr-refresh-b66a2529427e
+-- 
+cheers,
+jose a. p-a
