@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.37.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401847;
-	b=r9MDliQRC/rP8OtXP29da9VwbH2DuuobSfv2HPIZwWsghe0SqCoYojivpIRuOHJauWP7
-	 IeBm8Mp/FCsNsVNaiExpZ6ETiFzmx8CH1L3ZAxXfolg5WkKZvAaDNQ80OMrZDxwJpPQaK
-	 wu05qtuawxjVfmoLEkmu+TYfHIJExfxPw6mASbFLXMtL33nmMMtLJrb98vbGg3CNxkMti
-	 LhfbQzemzvrfZsmJk9P7kfLsK7OqQ6jHwUwiUibqxLkm33pZpXMVZ7ZtD8lWBWFK0d8mZ
-	 /oJrOOf4EFq5k9vyPiUYiBWS3GgijrG2V1Ux/3FHAd+OoWX4NEEJ94ruIl9JsdVx3dQ==
+	t=1796401931;
+	b=bdGMhIfti8n06r1vxNNNER6HMceJLh9RgLimXcQg8orVKY0lV8+MnjPbq0JbL+sBYm7R
+	 TD5bV88OxJq3r6RsEbvVLMjEPExl1eDf9XvYA3uhNBofRlEjMh9DuqePL4fph6M3OcHk0
+	 NtI44N5XmkOLLGcWDdk1fKuaBoT8q7yzrRrrh6gG3LDYyyNvH0BCAxB2x5js/VNDOZ2Fm
+	 yYLXsy+Jv2p0f0dcMr5tKc1JfcSop6VbdLYk4jX316XrVbFdHYWlq4WWXzi7AvPu3tboH
+	 ulSkJCu0alXrEfFTomu4gN3TG7VRst1Zq9S1DSMejvKgcpPbKvEwIUpXWJZ/8Zn8T7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401847;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UqgY/S/CII1hYd7eTHXkxoUDpPi6QdSqNRpJEbDwAmI=;
-	b=xq7BIq9OoRoN9soa3NaykeDRqujCM3z0SolxZdD9sF4MC/i+u5pBHRuQOrpjVpX7UfHY
-	 VP0uv/Jt/+SfXT11D/Vh+gDjS5e2Xnir/4A7Ak5ZbisODf7WQgMUXrL6oaqillah4UtTn
-	 n3zNaAD7s5yUq6KDZ8fQ3XZ7v6A+0VTtq98dGfKNipaU3EQtCqPKOgBiPwH4IYTMAJSqV
-	 Bu1lmWkee8fHBRk6GZPbosTFCpUUd6vQS3oEMD+qO0+cf41a7pSV89DZX4AeDP2yjfmmx
-	 G99EEAEV0llV4XFLD4VP8URo0grtlYPxEtqlRdmu79AsFzqZiGvoHwJGBND/5S1lHSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wHmO2IoAwbFjsErhe5XBE2TKV29GwDrZQY+L/2d8oSQ=;
+	b=aiRfBTenuCtT1flC8ziOIe1Ui0YK8eXVsayQ5gcSazEYoal57eS3yQlxWEAnQpKMFRdn
+	 5L4QdktEavulgtcSqU90cX12rBoXd/20G0Qb6wcOVObbKrLLOJS41ZsW7tt7IL6aeUN5p
+	 z5cd08q9aSMAo/iS9LEs1TiIhUkys8LvqsJ5AmsvY3MnxmAkmOYnPPGS0MKMXXTugq3oK
+	 q//rEFt9JvI8emyJM4WW5yvBc/7QlXCpx492xWLk84II2+rBYZJUujqISsh5XRy2TwcHZ
+	 R7+AqoEqd8q4pi8jxpf3NvTSr7Wrr9pcUFPBLTHDv94MtEX6KC+Rhg+d/bTI+LbBX2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Kdym1gtu;
-	arc=none smtp.remote-ip=139.138.37.100
-Received: from esa12.hc1455-7.c3s2.iphmx.com (esa12.hc1455-7.c3s2.iphmx.com [139.138.37.100])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jod/wT/U";
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02A6606A32C;
-	Fri,  4 Dec 2026 16:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B02A6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4AF606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:32:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4AF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Kdym1gtu
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796401847; x=1827937847;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=O9VCqfnqp1KR49/0ycSlL/UoyB79FAbUzfF8e5jGYow=;
-  b=Kdym1gtuwqWoC/II7QLprH4M7qGTMR8p6rTFl6lUmIBGDqIaW8Kx/BH1
-   s8DMfiXSSr0xScQ3eBs7CCHmkybSUgwGQI1f0ytnO+/o6AEKgEgPPcZbm
-   oOLkIrUwztvBvOvmRKD5tgiSUzIjewysfQO/h8KEy+gNuzfy3zonXaGPi
-   gt023HEJWkfiuLwSNYZ1RpelhJYBtbbFJTJrhf/Jdb5B2wLRhyP4j3lhM
-   DJlA18v/G+dhsdTiYZxt9HOjfB4eyVOuz8brlV0Bk4M3/GHdbUqTQlNkt
-   YGVYciAyqYExzwPfnywsTtyH4/XNKBXkaHj7QCt48NswPzHaF5l9Dl7zq
-   g==;
-X-CSE-ConnectionGUID: MOE0jlHlSLG3giNqVK60FA==
-X-CSE-MsgGUID: dwtEjjFeTVqpyso5rVgJmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="242004326"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
-   d="scan'208";a="242004326"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa12.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:30:39 +0900
-Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 3847CC01ACA;
-	Fri,  4 Dec 2026 16:30:39 +0000 (UTC)
-Received: from az2uksmom2.o.css.fujitsu.com (unknown [10.151.22.203])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id E13E6140060C;
-	Fri,  4 Dec 2026 16:30:38 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
-	by az2uksmom2.o.css.fujitsu.com (Postfix) with SMTP id 2319B14063A9;
-	Fri,  4 Dec 2026 16:30:30 +0000 (UTC)
-Date: Sat, 5 Dec 2026 01:30:22 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v6 00/11] KVM: arm64: CCA: Prepare Realm memory management
-Message-ID: <axLnQQFSSNMOM03U@FCCLS0092175.localdomain>
-References: <20261204115725.45272-1-steven.price@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jod/wT/U
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so83031eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:32:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796401930; x=1797006730; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wHmO2IoAwbFjsErhe5XBE2TKV29GwDrZQY+L/2d8oSQ=;
+        b=jod/wT/UIUzRtQFShX4Ly/y9PQjRTGnxIJEO5fINwVUC1rZCiy2rFzfQ6WXN8gdWpi
+         adU+FXnKyQFLs1V8UlK0e/7G0rTzAmPeLJ+htKunyL+bV6soOWbAiqTpZCk2Qp8oU5bO
+         M5tj6bhFKj3hltn/dU1uEJcKvbFu/YvXB6nmwxi0oCs/+xSnmWQeTXgmGlrgq/+/hzUS
+         yVDzB6dLfl3hsooEETpcSUkvGRfQLvid2HrbrF7fha/CGrNynEyh9+o3hDPM6Yr5EosX
+         LqaV9t5kioPWahaCUZG/uCMeYQHWuafBBx7//gRTeW4v55N/cOLGmd71PG8CHn+d758C
+         CVpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796401930; x=1797006730;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wHmO2IoAwbFjsErhe5XBE2TKV29GwDrZQY+L/2d8oSQ=;
+        b=KcO6Iq0OfCZnfI3HvUS4AyoPYmlNuWGgcs/NZ7LBqSgQpTJzqt0SN7auHbDsPD/pXP
+         80mCQLhF9kXWpTIfCSJ97OCWoG4Zwxf8I2QoNEc7JLKG2SZDpFOBumMBuTXQX0tIH7zE
+         kXtqF5xvorCMj8SNPYtMaG/1ki/xVcGO13ZroFZO8SrxtoxvmI8XJ9f/XATjUS4b9U/a
+         1RFwvtgOL0vhy1py5P4znNNmNFeFsfKuCA5eoqmTs6sIUP9E8k4BoPWa5KB2ShbaLeNv
+         5M+MU+07EctI5Zxmb5QC3loVs2aOQ0be70aCf5sSkaXZm4BrtV7iv8UmjJPCWWzrGPrL
+         9j3g==
+X-Forwarded-Encrypted: i=1; AL+hErEYL6pcLtcW1EK5bZWSB8WNPQ3DwSiBavvDKaPRIzJk+cwi2/5OdgT3se1zjX5Xs44WEDE83SwEnGQaMPs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOQf9odxYrqP5MRzkXy5/hdy2NxyqHMsHi8avatIGBRAdINIh/
+	KQ6OymrwRtzk1oeVLGJ/c1G0/4vW0wjWvdNBc8fJqyycauIaThEsWNiX
+X-Gm-Gg: AZFdTZctzg+dC6hn5qfB5p6dX5mG+5ZMQn5zxcg5deHLpmUrdiExgK4dXppfOcRJwwX
+	WnCHVKa0lNhC/WlNCRhCo5mscd6gp53LRyh/HF7iVdF/8qDljTQmMPN16miB0WLgm2yVBBbGvIi
+	zOYi8nsovX3ntLqDysiItyLIDGEBYYjJdKKXPP2cJy1O5YjwacvT43EbX74/Xn960kHkOF+9Ja7
+	21nXuaGS75kvTSVKMYZKIWfoRUhCXoJSHBFV3UNa9Lu4C0ShWhOpkCP6xjfpzh/GqSnzeqIceWI
+	/M1BQg9DPOIill4EFuYlWBSS0Cxxrhi8g9goZqEDFSDnJIsxKfwkLcsc6dvIfFdJM6P8zTPiSuW
+	Y+1d671LG3APcbpq2wp1fjxvBOogIQpE0i1Wf+oaiHD0pU48No4xl5US2YqUoWuJfIx/3caX7XF
+	XPEe+Y2QM29T6+yTIQ/gXXjC05DLxgGILdRZBqrD3zPhMobVN92ZbDx7wPGGQ/StDBn9XI6HT+U
+	J/4gGic+R1geCZnxjKhhYFNmThsUe9C7QwfUzJVFd4GJUCUCBc+dMGPwLTnWmxiIud8ntuWoziZ
+	Rxio7LskKGEec+nN93ofsHoZGrjDLdr5xYAKcoHm9TQfosqROvtTZ9o+T5nfYbHcd/wvligrdI6
+	FyhdffezI/k2zL3UkTCY4t3D8J6HFzDemreHRmYYBn2h9njkIA9jC3HTRoqXmf6HthNppKWbiCT
+	els+ZaulA11uaERoEYmlCuCMDnHQ8eXsTQfcBqDcEwkg==
+X-Received: by 2002:a05:7301:4307:b0:386:e4ce:7524 with SMTP id 5a478bee46e88-38752199bd4mr2268834eec.36.1796401930140;
+        Fri, 04 Dec 2026 08:32:10 -0800 (PST)
+Received: from kapoor.iiserb.ac.in ([203.18.51.239])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm10070507eec.19.2026.12.04.08.32.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:32:09 -0800 (PST)
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: [PATCH 0/3] iio: proximity: sx93xx: reject fractional event values
+Date: Fri,  4 Dec 2026 22:01:55 +0530
+Message-ID: <20261204163201.924347-1-kapoorarnav43@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,39 +103,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204115725.45272-1-steven.price@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On 12/04 11:57, Steven Price wrote:
-> This series adds the memory management plumbing for CCA, building on the
-> basic RMM support [1]. Thanks to everyone who reviewed and tested the
-> earlier versions.
-> 
-> The patches introduce internal Realm VM state, prepare Realm stage-2
-> setup and teardown, and provide RTT mapping and invalidation helpers.
-> Realm memslots are restricted to the lower half of the IPA space because
-> the protected and shared halves alias each other. The final patch
-> connects the helpers to KVM's stage-2 MMU operations.
-> 
-> This is the memory management portion of the larger Realm host series.
-> Realm descriptor creation, REC entry and exit, activation, and the new
-> uAPI follow in the integration stack. This series alone does not enable
-> Realm creation.
-> 
-> The integration branch [2] includes Realm creation, REC entry and exit,
-> and the remaining host support on top of this series. The MM branch [3]
-> contains just this series.
+sx9310, sx9324 and sx9360 ignore val2 in write_event_val(). All their
+event values (threshold, period, hysteresis) are integers and read back
+as IIO_VAL_INT, but writes are parsed as IIO_VAL_INT_PLUS_MICRO, so 1.5
+is stored as 1 and -0.999999 is accepted as 0. Each patch returns
+-EINVAL for a non-zero val2, once at the top of the callback, so it
+covers every event value and not only the hysteresis.
 
-Hi Steve,
+This is the follow-up Jonathan suggested on v3 of the gain/threshold
+series:
+https://lore.kernel.org/all/20261128115534.558478-1-kapoorarnav43@gmail.com/
+It applies on its own on the current iio testing and also merges
+cleanly with v4 of that series.
 
-As usual, I've tested the v6 integration branch on our FUJITSU-MONAKA
-hardware and confirmed that a Realm VM booted successfully. I also
-tested it by building the Linux kernel inside the VM. No issues observed
-so far.
+Compile-tested only (W=1 for every patch, checkpatch --strict clean); I
+don't have SX93xx hardware.
 
-For the series:
-Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+Arnav Kapoor (3):
+  iio: proximity: sx9310: reject fractional event values
+  iio: proximity: sx9324: reject fractional event values
+  iio: proximity: sx9360: reject fractional event values
 
-Thanks,
-Kohei
+ drivers/iio/proximity/sx9310.c | 4 ++++
+ drivers/iio/proximity/sx9324.c | 4 ++++
+ drivers/iio/proximity/sx9360.c | 4 ++++
+ 3 files changed, 12 insertions(+)
+
+
+base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+-- 
+2.53.0
+
