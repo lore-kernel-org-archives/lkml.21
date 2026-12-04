@@ -1,112 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796359132;
-	b=X0dboGp6A90+zTAKDQa8MRu4kWoZk5pGs+GJ5/I8W4zZ3FpTM77aOBx8fmMTQMAFwSUo
-	 YPIP8s/WF0ru+Be+SH6vyJvijV7+1y9b8fu49GS9yoa53vqHaKssbWl5h6MHx7+OUKYxy
-	 WAj3GRLwqud9whoGY8J8Za53k3zXgUypbZQfP7qZb6WF8fJNSRiPASuULxkYY7izhl4pY
-	 2g7rXly0N/tGdh5NJk+vYkDQIOFxRvjGTnoFesxIDzl99rb/zSKpjXah3WNCuZxiwj621
-	 FoaClwgCnINKzEUweyruCS/GOx57rDoLhld4GNeNRwNTzTwLzD5rMyKVAtMlyyEnf2Q==
+	t=1796359187;
+	b=P58EfuMV7HgsMe1OQWeL46+tc6MjNX5tPBGA/9FJmIqLWwFZD7ZxejgNRUEgoAb6LbnZ
+	 gpzd5/khuEfD+AGKGM2LObPMwhQCwYIpcQhIO3k9z+7U3W2lurqwzi4QP1oSrhnLpQg12
+	 9ka1lAq/A06kW0vLhACIG3tNyJxztbJPDy5G14Nth9qs1cfXA+4Zr5ltlYk1itVUSTXxO
+	 z97HlzlkLaQj99ts2IG7dz1oz/y4PK1WdGc6lXPBckfgIPAe4u5485XD7VP1MwuhUUPSJ
+	 fpfnOs2c/iXUn2l9DLJRi70keyL9r67xfIJcqPG4Ul04nXw1jeODTrF15tTbnGkvJNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359132;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BhYjBZj+JD3WYgVcFDSlrPDHwdzbZ6QKeQtUmXljKDA=;
-	b=pX+1NrLZ4i+1oBpbnNVYaX0ELZaP4lFeb0vBN3uvnzalofWU/bkZdtYddOCT9edBujD8
-	 uzu7rNdi+AsS8FbTBedPTG2pkTaCbsNMJMIoU2v35H3H8ygf4M2aOMVAHR0Ro++SpaDnT
-	 ZE6hw8kuKcdwGQuwASzM/Hh4proeCuhom7+d9YRVsLMr8253rD8koxXeqR4siENbgxOfr
-	 4RUO17uiNS3lFU5SjDus90J6m7W27GBe7xEZJ1R5WVy3BxRjYD9hJELC47BDkKo2mmzQ/
-	 OzbbFUdk0QNba56hL0f6tnj8zG5e6zdmf1aqbXEi+DcFozmWPZ140mnAvH1CxfN1zUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359187;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=2CaxTSZ4e7YE0OKEYn8bhR2pSo+pQKBopEGTx/2K86E=;
+	b=whAe8Eok3ENUfi2+CCL+7pHDTpMQaugg8VkhdRDfYbxNNoUgJv6tf7NvWtheZhkokfWL
+	 aJz48+pknuI0W9cCBybwJqQDolEBqbjrSG/rdMWgVIznjxchZF/80BtXmqgLs8/1+IxqF
+	 dNKE1IwDrYvPY81ehBQT7K88gvYoaTi626/i8+Mibb80AWT+EQiXDe7Yo2uAiVAAkas6T
+	 IjvwljdbWb+y/V5GYeMRiYHna00K9Vf8wZFkAY1T4FJbnUxwp5U4Q+I7xgXhvoKCNTnVW
+	 lbrZbSR0HvWe/cgO7pFoXF7LIKt5oOY44XsnlrBByYjCgdpZxXoL22SSP8YIiS1ZfMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Yive6x01;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.50
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012050.outbound.protection.outlook.com [52.101.43.50])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="QLBPLS/w";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3849B606A687;
-	Fri,  4 Dec 2026 04:38:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3849B606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1581606A338;
+	Fri,  4 Dec 2026 04:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1581606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Yive6x01
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FM7skWkn1aQEvMcnAdZhGsMEneDIQCVqAeVmQcojP5PVuRHBmCeh7xm48SwL+e12tgNTPFV4xCxCsm/XtJlw9VjuzP3HJNb0Nj4rRvP8JsY1P444Ha0vD2ynCn7tpByDxIaoUC1i+gLoUWUQLz6o4VYR+wZTai49s46HY484qFH6QoqAOh8CEKgAW9Edo7cZvr5G2WCJlgJclSzbljFNX69+Hhq6uxsa1SFlAzTJ5sd/VItDiLum/z6ueu+UVWrZy2ux31JmI5kl5iHCi+VIZGMaL/5ZbLtEir7jmq0mDFF/fBLBHpluq95AYBLh8abwR048UpomvCNXEmKXPZz1Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BhYjBZj+JD3WYgVcFDSlrPDHwdzbZ6QKeQtUmXljKDA=;
- b=OMv9GshAunArX6nwxEmhdu329gTf0EBwx64GJatwQNnM0iDHvrr59rLVUJI6Etm03aKaPHR3hIV+VwzF+2XLzgoeRFPh4FHbydiuVv3ATpn2oZVQrN8tnGr+VCJDjC7zKWPZGkBpbIUb0OFRqxJmJJdI16yzwFYkdX12wKEw/xdtyJoXOf9bq4s2MJ2xSzrWFRd++NSZ8aKHmi5qmEenHjU52n+vYDWIkwVazbx3dX1TnfPwQfilPqUZZMM3f/7FPeIKcwKTOu09OV+hGBukz03iLN4ZRvMAqWNf0hG5lJOj7PvoSbjgsskzagH2aRqpQaqyhObGRkn+cc/re3nTuw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BhYjBZj+JD3WYgVcFDSlrPDHwdzbZ6QKeQtUmXljKDA=;
- b=Yive6x01KjE3tt0je2Aspo37j4LkXgfK2lTHjcxI0t+Q2e9TUpnkAXLAMsqrD1rqEsiejaVtnNKIuIONfJPp2g7RNidRLBOkJ63bljRsw6HF1zPKS107cA8eMtrh+0hgPC9Jw5Wa8/98HfoTHlkZhqVOQIGwXXUmBq8twUm+mkbTGgpOlb3oXVpiHn2dAEiTQMQ+u/WWVV/57Z50y/EVIwEh5AftvC3ALmLxK5fC2iP5Nr1KnRho3iGfk98W85K4U28TOcLT3bGklwF6XOgoMq/dYl9m2mc+HjNcgHS8wTvvl7MyVSERsNdTN0vveAAHBUE0y/jiqPJ7YwoGuvxNhw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- FT1PR12MB917062.namprd12.prod.outlook.com (2603:10b6:170:2b::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 04:38:46 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 04:38:46 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 13:38:43 +0900
-Message-Id: <DNBO5WOC76EI.2M9CGKZMUA7V0@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 06/15] gpu: nova-core: firmware: add the ucodes firmware
- loader
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
- <20261203-b4-r000-switch-v1-6-b1463ec6dae2@nvidia.com>
-In-Reply-To: <20261203-b4-r000-switch-v1-6-b1463ec6dae2@nvidia.com>
-X-ClientProxiedBy: TYZPR01CA0008.apcprd01.prod.exchangelabs.com
- (2603:1096:400:361::21) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QLBPLS/w
+ARC-Seal: i=1; a=rsa-sha256; t=1796359182; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=mrdczK9rq0IYbJJRqZj/BJi+76P4WeC6OI+vCC8ZiKCncey9zclF2eNbPqxwFWNOLL2rk4UbWAEcDg+MNh22sSyCzzSL0Tmc2HD9X20ppw2pBLXI+K2dbcFwAADganC50CpNLHZhMnFcWNhCNPKqZaNfaJFX8gwQQ3tWLZQFFr8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796359182; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=2CaxTSZ4e7YE0OKEYn8bhR2pSo+pQKBopEGTx/2K86E=; 
+	b=NaGnktgzfF30EanLPXseHijK2Rf3efaCuVzOqWBbBgMXPVEYVQ8uotyTW1i1d/U2u/om/bxo1k03SKOGeTOXaVd3+L8YISRtxqmIcQSMG6X0WT2JhNhRYGr/dtmMxWqB3OXRADPCV1LfbLIj6ydmtLI/5/9tRuVPRk0DPBoCv0o=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=QLBPLS/wA9ATRe8u7UniwG/yxdmHmo4SZBe2zQtqgXPku3mKg0ba4EEv/9+R9xsP2e8B3Tq7vNRfBpkyeeaY2RtlLKqr/CgOoSiIfFeRcKoKhoMSKyrPlSpTHHW8rS0tvw8ga7Tmbh+BjtIzPmdh5JYkx3gioVlIW0cWmw3AeVs=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=2CaxTSZ4e7YE0OKEYn8bhR2pSo+pQKBopEGTx/2K86E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796359179344464.08452683987673;
+	Thu, 3 Dec 2026 20:39:39 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C71AB18205D; Fri, 04 Dec 2026 05:39:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 05:39:35 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: venkat.yadlapati@yahoo.com
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Joonhoe Kim <26rote@gmail.com>, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input
+ current limit set early
+Message-ID: <axJAJouH51Rymx_f@venus>
+References: <20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com>
+ <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,90 +69,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|FT1PR12MB917062:EE_
-X-MS-Office365-Filtering-Correlation-Id: bfc7b3cf-1a57-4057-2c56-08df51c07be4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|10070799003|22082099003|18002099003|921020|10067099003|56012099006|261102123227099003|261022115727099003|261022075727099003|261021121427099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	28FAkMWRcsPhFb/vz7xzFAGVK7OvCT5OpcNfxqkXpbx+csWwkAY7QlWLBdRrEl9GMVZTxP3TTwgamRGnL/KTPRJ3yt+UlTip9qefFP+isp/stbShVReW/1B7kMZGQ1CB5VmOhse8svacVTDaSpZyin+LshJhaB0Hm2E7fS2StDD2Ns2CjK/tDmXhvIulQn+ZdsNtN/DV1vVbjt2WlZKW8xEO2UEuS/dtm4SFAfx+SYZYUEdrjHyeBwMsh/AbPARv0KtpvZzttNvLgtw/eh3/hWP1U/WNV3UeIWmBcjd80OByU4cQyHiiCHTnKH8IuT/GreXyOchI205JjBR8w6JO/dV/26ro3YeedrnGip5vBeZsFonnoqSg84637QbpEe2MKbyuEwuN9FH2xSMfO34t8qZ2tPf2EvzANjttDZDz0SNG1TsrRpFu7MLqLU2kkq4FVAicrAs2OUhTniBFvXCPd5FqKifj+5b/XlYg6PoTsWq9QxvlkMl/0pdhIvOlFLWAOcMBaDNeRLHSdfcp+sDQ4Cm6XPKJcJgiSZj5DUkUfnOWPZe1I7mZo2kZ8qELh/iDAyWUECLBIm4iLtUVte/TSSU2gI3JJYnFC5duV7X40o+x57ZNb4M6x/BCP7szEKPAoJucQBOB2XmKV716NXFW1KxLVcuH2kvw5wsDHh2dOq4PBraKst8kz1IXX+u6bgMRU3c+c90PtkgAEhVunspBSg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(10070799003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022115727099003)(261022075727099003)(261021121427099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RlQxbVFkVW5nU3JGN0ljcG5IMjdyMmkyR25sUS90dklwUWxwck5zT3BrMWh3?=
- =?utf-8?B?MHR6T2ZUaXZHcFVNbFBnd0g4OG1lemJwdlJTS2MwOUxrNFA4TThwa0NUcUNJ?=
- =?utf-8?B?b09aTzRCalhQZUFZcGpDNEQrWEx1VWlXZktrT2F0akxkaTJzZll6bW9XR29L?=
- =?utf-8?B?d3JyRllwL0RMTG5KaC9hUjhNcTBMVVdFZ1FDR1phV0tvWXJyR29wUVJ0QTZH?=
- =?utf-8?B?c29vRnlKZ3BvdlNXUE96amJhMTB4bDlmOHh2dzFhWGNHeWNsTWxVRFdJSWhs?=
- =?utf-8?B?Nlh1QTAwVWw5dUo5R2lIOGw3OHNWeDFXZncwd215WkJvMlRBYUpvVlpDcmow?=
- =?utf-8?B?enZGd0gvY2pZWjZRTCtkNFByTFRMbWRmZS8wT3cra1k0NE92MTBySVhSMUM5?=
- =?utf-8?B?WW1oaGpubFNsaW9Nb1VpWEZFU1QzR3ZhWW5aK2NENjlJWFB6cTJZLzJuUnpN?=
- =?utf-8?B?THEwSkRvRjNvcUljSERMRkUzUlYvaVJHc2E4cUdwOFdsRzRqT1M2aEt3Z0dY?=
- =?utf-8?B?RElQeXY5WnJZRVN0czVGRGR1NjZSc1NjWXdnRkdjbVJQQ3BNSHFGcTBOdXdF?=
- =?utf-8?B?M2Y1RjNnSFVaOTJHTFFRV0E5U2l6UGlrSFYyeTduM1VTUFhJU0Z6Z0FIMGwy?=
- =?utf-8?B?cWpsb0JEbVdGTnNBSCtJS294VlZScnF2WXROQ2Y2R0lSckZnb0pGclgzeXlS?=
- =?utf-8?B?UnRWdEsvbjhERDBQWXlhaW9LdUduVEMwRzUxSG1iS3JkSDgyZWNIT2o5Zjds?=
- =?utf-8?B?VnBqRFQ2YjA5VVZ5SC90RVV2dkJQTlhJSW1nWjh2bm5mRHhHa0IycTFRNGc4?=
- =?utf-8?B?dnR6c0ZsTGlCNjVCUmZ6V2svOUdqSUo2b1paN3dFKytrUWpNTE1pb2hkQXI4?=
- =?utf-8?B?VkorZGIvVWxEb0tSa2dWOExPcDRlbi9Fb1hsVEJ0UkJ2ZExqa3p2VFJXWUdC?=
- =?utf-8?B?cXYya25CeUsyUUlYZG11N3kvSUUvVytSQUZQMyswa1dPMy93c1pObXVFUnJj?=
- =?utf-8?B?UXA4RjlUbkVCOTVsVnNrdDZ2UWNucDVnK3F5d0IyWEZIS2VmVmR1MEt3KzhD?=
- =?utf-8?B?a3BDTWIyUWZNb3BHTWY2QWdXRkZDUVlHWkNmblg3MmdMWko1SXVzcTZ6THdv?=
- =?utf-8?B?ZXdVQ25OMjhCZTZmSGwzTzNtMjJrV3lRU0ppalBiUmF6MGxGdGJMMk8vNUhj?=
- =?utf-8?B?ZUVDY3d3dFg3M0JudThOSzhZR3NORXltZk8wWE1XaWM4aEY4b2xzM3VUS3pv?=
- =?utf-8?B?c085aWhHbjJMQXNlc2NPVnlEUEhRcWFCV3BSRkszeFBWdGFRdkJPbXhjRUJN?=
- =?utf-8?B?TDlFVmFCTDE4dlQxSlM0Y0pjQUhXY0c2cno2UEV0R3ZMUUVDdUtyT290NXpv?=
- =?utf-8?B?R2FYY1JOaGdhaUh6d1dNQlBQNzQ5TjJpRzloUGlrS2tyVUlwY245Q3RUNm1M?=
- =?utf-8?B?bmNkem5rRStJTEo2aHFzM25FY3dXdUQzcmdhZW1EN2Z3Um42RTFCbDVyK044?=
- =?utf-8?B?VTBhUEMvR0RXNkVER2MrZGl1N3BZbTVQOHN5bGZpMng3Y2ZCZDN0UkZDMW1p?=
- =?utf-8?B?WFl5Z3p2TzJhR3VuaWoyelc2ZjZsVklIM2dFUUlmZFg1QUd2NDBLbGloWUU1?=
- =?utf-8?B?azl1ZWJlQzc3Yk9HUmpHTkhqTG85YmtaSkZmc0VVQ0hpRnhUTUdMdG5KNndX?=
- =?utf-8?B?OEtzNldzWWU5QmUwRXpLc0pQODNzbDkvL3NuMTJWb0pmamtGbGxmY0tiQ25m?=
- =?utf-8?B?R1JzMEwwU3BRUkZ4cGJOT1QyMUpnYWJiNkQ5ZWh4RDl2b3ZIR3diQlFpVzY5?=
- =?utf-8?B?MDBxY2JReHdQNDc5SXNFdEltYjRlL3B4cVc5OGRoQitkSkxzMTdXUzBHUEUy?=
- =?utf-8?B?em1McFNTUjVYTGRQMDNmdll5VC9tQjRJa3NOSlFFa1hBaTBUdU54ZW01MWtK?=
- =?utf-8?B?WVk0R2U3QmJSRXNmbUx2S1dOWkxhSmdLZGFKS0ZmSjJVaWQxZlJIOE5hS01z?=
- =?utf-8?B?T0Q4MmNiUFVPRVpRbHBRbmdUM2F5SHk5bGFXZDhkVDk1Z25iZHJZcEEvNnJ4?=
- =?utf-8?B?S292S3ZRSjlDYTJkNmVLcmdDUjVMUlJPZjVLMEZPOUNUUWYrRG5JQ25NZzM4?=
- =?utf-8?B?Skp5Y0N6YjVMUjFLQ3djSS9NNyt4WXRwaGlsRFBPVkJXczdKNFFwbGhMRWgy?=
- =?utf-8?B?VDVtR0RVVG9ZY1QvSDVaTXlvdHlxRkNtWk50ejQ2WTVTS2l0VG5FOGs4dTRk?=
- =?utf-8?B?VVZnNm1nMnZqejZDWUdkUzhvNGYzZGw2eWhLQ3RRcVN1bXhBWE5GYWo2RE9V?=
- =?utf-8?B?RklQM3hyWEttRjlqbzMrUjdNWXBKWktyMXhKUnk4Mk52UjgzUG9BSVJsUkNX?=
- =?utf-8?Q?CiOUUNlAAB5ysU4b7aTGiq+vEA0gmRb5bvZiiBovYi476?=
-X-MS-Exchange-AntiSpam-MessageData-1: h8ofw31xuXs2TQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bfc7b3cf-1a57-4057-2c56-08df51c07be4
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:38:46.6391
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: UeegXBFI2ArGaVdQmLI4MWe+PjrexW2npK7h2zrpNEmjfXTuUBrQKjx/MlW45dOH+GJzLaEYIqZoeFyk2NjyTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB917062
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qvuhfkyankssk3er"
+Content-Disposition: inline
+In-Reply-To: <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.345.39
+X-ZohoMailClient: External
 
-On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> The r000 GSP firmware includes a ucodes image, microcode that GSP-RM
-> loads at init time from a buffer that the driver maps for it. The image
-> is described by a TLV whose FILE tag names a separate file and whose
-> SIZE tag gives that file's length, which is the convention that the GSP
-> firmware image already uses.
->
-> Add the ucodes loader on top of the TLV parser. The loader maps the
-> image through a radix3 page table, as the GSP firmware image is mapped,
-> and the image is required on every chipset that nova-core supports.
->
-> This is part of the r000 support, and dead code until the switch.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Reviewed-by: Timur Tabi <ttabi@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+
+--qvuhfkyankssk3er
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input
+ current limit set early
+MIME-Version: 1.0
+
+Hi,
+
+On Mon, Nov 23, 2026 at 12:50:15AM +0530, Venkat Yadlapati via B4 Relay wro=
+te:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> The USB controller can report the current a USB host grants, e.g. with
+> the usb-psy-name property of dwc3, before the battery manager service
+> is up. The input current limit is then rejected with -EAGAIN and the
+> firmware keeps the 100 mA allowed before enumeration, so a phone that is
+> in use discharges while it is connected to a computer.
+>=20
+> Remember the limit while the service is down and send it once the
+> service comes up.
+>=20
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
+>  drivers/power/supply/qcom_battmgr.c | 45 +++++++++++++++++++++++++++++--=
+------
+>  1 file changed, 36 insertions(+), 9 deletions(-)
+>=20
+> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/q=
+com_battmgr.c
+> index 431a35bcac80..fde9704d0acd 100644
+> --- a/drivers/power/supply/qcom_battmgr.c
+> +++ b/drivers/power/supply/qcom_battmgr.c
+> @@ -329,6 +329,10 @@ struct qcom_battmgr {
+> =20
+>  	bool service_up;
+> =20
+> +	/* USB input current limit set before the service was up, in uA */
+> +	bool usb_icl_pending;
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+usb_icl_pending can be implied by usb_icl !=3D 0.
+
+> +	u32 usb_icl;
+> +
+>  	struct qcom_battmgr_info info;
+>  	struct qcom_battmgr_status status;
+>  	struct qcom_battmgr_ac ac;
+> @@ -1144,25 +1148,40 @@ static const struct power_supply_desc sc8280xp_us=
+b_psy_desc =3D {
+>  		     BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID),
+>  };
+> =20
+> +static int qcom_battmgr_usb_set_icl(struct qcom_battmgr *battmgr, u32 ic=
+l)
+> +{
+> +	int ret;
+> +
+This function should just use:
+
+guard(mutex)(battmgr->lock);
+
+for the mutex.
+
+> +	mutex_lock(&battmgr->lock);
+> +	ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+> +					    USB_INPUT_CURR_LIMIT, icl);
+> +	mutex_unlock(&battmgr->lock);
+> +
+> +	return ret;
+> +}
+> +
+>  static int qcom_battmgr_usb_set_property(struct power_supply *psy,
+>  					 enum power_supply_property psp,
+>  					 const union power_supply_propval *pval)
+>  {
+>  	struct qcom_battmgr *battmgr =3D power_supply_get_drvdata(psy);
+> -	int ret;
+> -
+> -	if (!battmgr->service_up)
+> -		return -EAGAIN;
+> =20
+>  	if (psp !=3D POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT || pval->intval < 0)
+>  		return -EINVAL;
+> =20
+> -	mutex_lock(&battmgr->lock);
+> -	ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+> -					    USB_INPUT_CURR_LIMIT, pval->intval);
+> -	mutex_unlock(&battmgr->lock);
+> +	/*
+> +	 * The USB controller can report the current a host grants before the
+> +	 * firmware service is up, apply it once the service comes up.
+> +	 */
+> +	if (!battmgr->service_up) {
+> +		battmgr->usb_icl =3D pval->intval;
+> +		battmgr->usb_icl_pending =3D true;
+> +		return 0;
+> +	}
+
+battmgr->usb_icl =3D pval->intval;
+
+/* cached value is written when service is brought up */
+if (!battmgr->service_up)
+    return 0;
+
+return qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+
+> =20
+> -	return ret;
+> +	battmgr->usb_icl_pending =3D false;
+> +
+> +	return qcom_battmgr_usb_set_icl(battmgr, pval->intval);
+>  }
+> =20
+>  static int qcom_battmgr_usb_is_writeable(struct power_supply *psy,
+> @@ -1742,6 +1761,14 @@ static void qcom_battmgr_enable_worker(struct work=
+_struct *work)
+>  	ret =3D qcom_battmgr_request(battmgr, &req, sizeof(req));
+>  	if (ret)
+>  		dev_err(battmgr->dev, "failed to request power notifications\n");
+> +
+> +	if (battmgr->usb_icl_pending) {
+> +		battmgr->usb_icl_pending =3D false;
+> +		ret =3D qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+> +		if (ret)
+> +			dev_warn(battmgr->dev,
+> +				 "failed to set the USB input current limit: %d\n", ret);
+> +	}
+
+if (battmgr->usb_icl) {
+    ret =3D qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
+    if (ret)
+        ...
+}
+
+>  }
+> =20
+>  static void qcom_battmgr_pdr_notify(void *priv, int state)
+
+Greetings,
+
+-- Sebastian
+
+--qvuhfkyankssk3er
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsSRAMACgkQ2O7X88g7
++pqnxxAAmjeQs9/85qFUUgr+uET0wrZQoxW/Mt4NoZBArUvwVhkan4ybritT6/Z9
+4YDo7Eff5KEC6dtMRIhesuAbpsqHigs+IkptxPIKrzaVYl3xs3aAhuTpoEkgpnQ8
+/uy14nn2aeDJrBc01U1Z7loGPwYGtu6kWjas2HTG88M/k1CPISuC4lxtSvG3dINw
+vAqQZ8HqANkR5G01Djfw/EumkfyDJ75OrU+aEkwra1Jtv7FA1mqRR2bV9xPamzyZ
+8D6lKigz5Qw26/Alho1FkxYonb0qBrlmWJe7mCuUGURhIHVxiy9yKISQXwME1jV4
+PJPaWBQl8PzF6+URBnqnfsiC+fd7MYym0YzxzbADs4L83498XR2FChHAaL5xY0Fu
+WN+TaJvkTklIplHSJ4R/cgppAjnAVakFG6mEgVa6foA/jNtgmxZMF3CWNEp3nqjE
+HobOwBre+b70UvFiZbTHhvif9DbebmkEGEJw5Q3ofzOjPkcSvtIFAj727GCZ5T6X
+FKNQRecbcjwCRk9qZH/iBkXfljpt1Tqt/9hPSwSV0gwgeWMtCLwR/FIuMHSvStCH
+ozLb+T0LLFVTCyeYrCcTWSwxSpO07TGtRj+okE77c8dCmYopH9+1508ZoLuBEOey
+4pV4zuJK1qIZO4aYucWAYCY1B9uTyP0Z0oj6AVrHfuSj7uEC5u0=
+=h3iS
+-----END PGP SIGNATURE-----
+
+--qvuhfkyankssk3er--
