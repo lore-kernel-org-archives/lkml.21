@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399618;
-	b=a5VXgtTtUKwOhDrSQsuinb9KAOV0R/9QukoZP21Vhu8Asroo1OY0dQbXJvdg6Dj4TtLz
-	 h7jNdzJNikAA9RMf0W5Y1zDtl4Pro+CNkO62Qcm9qnLjMm+AY6QOG8gKaPsxThYHyzRUy
-	 lItj3NxHQ91fSLg+hogW5eUTUiIx+e3G0y0mLDytPJpgnpE+E0xGpld18EeT07qm8BsNu
-	 dBxR8FP2VN+yffbaEm0smbxa4q60ZFjPpmms3Izibc4I4tGh3zaFjT6l5cIipRDcereJE
-	 rm2rPfIoaYBAu0xWmZ01kiMH/VbBX740zb93YGHWf4JMR2nDJtKLS8X+K/jEwoAUXWw==
+	t=1796399613;
+	b=PAde3s5O+/6ZagMO2iGGupa6IxpceUZfNm95NGrFRQShsuzJkCXl0KE+AaibugA+sOcM
+	 V9Ilt2XgTor2nUNgrT9ISacb4NIh4gSsKTQm6RNSOmXl3zqkLplfGmRToniHgZt5gpaur
+	 jAyfBjj/ys9Lx+iYh7BQ/7YTQ34D/qsU5UnkuXvOVFroyNzIjgU21gT/czqCwxSviEKu1
+	 rLAZbofz6Dk4lMbqxUCePT4u2gRvuQyM9GHVXsxT4jjh0AcJHXnoaE8wZ7jHFD5CRWMea
+	 owLdoP/GW89+cu1u5iKRKCWI8ojPAkEC7SpA2n6WlNLK86wojFJZd2oKJePgy1ugwmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399613;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=LMlJ0kNGZq354d5VcMh4AGa3gwuTIAo85vdY6xIK7h8=;
-	b=TecF18QorrAjfw6SX2wuJvtRI7AF1Dgy8lcLI9va9nvPDEHf9uLoC3QOisDhcz+NcSji
-	 je13FWqAp7jHpaE0OygiJmH9LGvok3AaMSEB1dpeO9pQpsLcw94Ql1e41V8UzbBPL/lQn
-	 sCiPIX2SPkYykGVDwbApzXO/vSg2vW/HRJiYeAhIg3gvZwAmr/3fSwsbT+wvSqtEZDj+/
-	 tMarb4JoWYJl/iRhPFrLgN6/wFP1NyCgFMEeVxNnad8xkNfpoNsbPJSWK0gsBrh77qzZP
-	 UacGdIgFVkvxHllSXkEtXc28T3hvdThftwINJBUlzFrcdKF4SoCITBoXN9aURtv4I0g==
+	bh=pU00y6ZXZp2/m5IiYMuEoa3EZ2Cw1dtKHvVqjAksugM=;
+	b=hET28zzo+cp/IZcwgcI5jgsOO0scouvheOvWvo9zFNapc2iP/QDl7Vo4J0jgZPZL75H6
+	 9nBPN/BFUxnOA0Aw6ym7VTj46KV04xfCe5rjRhRiPNXujnzKbyabc+Nzw7KG3QH7yoPBb
+	 l/S3ZDhhJCG7WGFNd1A5TIQMDe9m9t5LD4dWxX2nRtijvKae+7OZklSidfwaozHzoUMpM
+	 ydCnJPK628WOTUEngmOOilUoqtQTZC8XX6/KuDHLDbl0IRH6eGrS/SwWWpMo++NuPcbY/
+	 0yoY5XqQpUC+G0ch2gWmYbIryYykY+0jN/wFrBx+11kvq162ONuveKbK/ef30AuTAeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="GbmT5gA/";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PlYEJUH8;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCF260A6F6E
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCF260A6F6E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76213606A6A9
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76213606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GbmT5gA/
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so6518465e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PlYEJUH8
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso492831f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399617; x=1797004417; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796399612; x=1797004412; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LMlJ0kNGZq354d5VcMh4AGa3gwuTIAo85vdY6xIK7h8=;
-        b=GbmT5gA/9ndjyIwbtbOxyFixMo3ZskAeSxPyGEB7O8RPYgm5vhflNqxoHNnGmcpm7s
-         TN+vaR2nIvWM6ZP6LoKxwyy1FmEbOPFYlOPyzV6ui2n5zwmsMGPUWbqah5TRecSYFNhl
-         /MxMmUmfpMlMF6/NErMmEyRKfETFrzFHHlAQEtc7pAcMfz1+TnC2zj6qpJYkUkw8qlKO
-         PsALXs1R4CXt10gARZsu8F1g0JIOqDufKqn1LI2rsN2pI0DZ6F99AlBAxs6dbc4mU4hi
-         86DXG/hnazqUCJU1nRS5EhsS5XqIhOZvLoGss37EhbtiabgzNN8EKPDwTdHYjY2N/Rq/
-         RZpA==
+        bh=pU00y6ZXZp2/m5IiYMuEoa3EZ2Cw1dtKHvVqjAksugM=;
+        b=PlYEJUH8EVw5Q1/9RnFPrcvf2yOZhXQDq99edlHSd80gA2j27iYQv5JhsqSs5+wrGg
+         KgSkzl7oCs375e6shKpOBTuFfs2/AAA1u3fmrQ2cszMEXQV7ZBHTD61N53XGVo0r4k8E
+         K2sVA4tU5a25qh4iaV0IuLoeogkWEXasKoqi48tF6ymNhM+1JT834/pKJhee6tQVhk11
+         xuHUJpN7J4k2laK5cwP7pb9qgR13xFWYVDRkge0oaLEqk6kgNMruIlNe+BPCqaoYXZkU
+         LlWkHGYjXIPKPo0bWola1TvOahPpL2H7coH03X4KqIYdvK3WI75uB0dJNI4nlyggfNsF
+         hjzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399617; x=1797004417;
+        d=1e100.net; s=20260707; t=1796399612; x=1797004412;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LMlJ0kNGZq354d5VcMh4AGa3gwuTIAo85vdY6xIK7h8=;
-        b=yCVCTYDgUD/kmioB0X/nyANd0akaET7r12iWdqviPUa6J/mI7NW3d/PsOBbasVmClr
-         zJYsZXtCeT7sSPxByV9ynpRcqjpFQnaDlLLzaH7uUulbqmKZNI+J+Q9gO95EOOqOLEQh
-         IUbWgRLrQ7Y+3OGCYl58MhrPmtiFI9oPs3DXmEHJOhk2TJ6kpaRVnKgRVILbysxe/h0k
-         5bxCsDYRuqh1mmHtFXNjTScbDaMVU2/6obuY3oytf1/zPpmb+X5WNFGsEB4n4WAAoDDe
-         X8EwpLzm3aiktMBA5t5rQRIIPAaann5NcJK7JBSRPcgrQmeGXNpLLEckDJTafMozdy59
-         kq0g==
-X-Forwarded-Encrypted: i=1; AL+hErGXg6NEhSdBNdiOdk2Z4maXf+rwyXgjCaT74Hdjw5qdgaXtGYkCl57Cs0+2/Z4TBp2+KlMi8NlUL7Nx16k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aXfHGgpEv0PgOCsTr0QQTmLfgcxqYtcSgt+HBoM/s9Z4quf6S
-	9Re+0+7jiCR8FW2t6Y3L1QoSOv/QO+ESAXOlY0LjPefIllAGF8TkWOT6vGD9LQU6kxc=
-X-Gm-Gg: AZFdTZdb1pvPzHzAnRpZAbKobN9W/1CNrkk0PjdNJCOWL0+jW/Uiyxs8TxtkxP8V4pC
-	kAcfc8D4nBcgWDCtp5eUufF4BpRLb1vRXS6ZXruVUqZhgB7MupiBWmRE9A0rgMiK/Eo6ROvZBg6
-	rnFySfDs0L4WURR1SS7u4/XqsB/f3urnLhcUlhfgxqZg1cfALaq5m4iDLbL6v4RLsC7MZrQf6sH
-	uUZ0HwHZZwd/+wJ6EwLf9WYLgw0tK3vWDKVX2HQoJhb4DCY4dnbmBpbOqe9F5SFviEM0U5g1ea8
-	xIZp0MNjPigd219z8Z8maODpppCrzR5D+899Fxa2Ykre/M3S2VAAf/RYy/6qXcYRAVfS2LOgNDj
-	mwWPH1BRnfd4UypLQc+5uBBL0m+m2mjdwMu8Y6KheFgP846seDKLmhzeOolsTFD512/TpgYjWgS
-	Uk31lNGjFQuaBn1XJMkYEelFQEJME1iY5CHE00hNfRCVunr5o95WLfplGttvPDw3zRbK7X4keWW
-	44M4Nvh98p1DYuamKH9bjAzlV+gNH0kQ+vqN2hXuc10h3Ez8RSTy/NlDXJJQdO9yS/FmXT3UasO
-	7yZlItKiY+yj6+CNdGDrcxEGvEjvUH0lsB294a1IwOn1vzDJmQ==
-X-Received: by 2002:a05:600c:1396:b0:4bb:6a5a:782d with SMTP id 5b1f17b1804b1-4bbeb8de4admr48900265e9.17.1796399616468;
-        Fri, 04 Dec 2026 07:53:36 -0800 (PST)
+        bh=pU00y6ZXZp2/m5IiYMuEoa3EZ2Cw1dtKHvVqjAksugM=;
+        b=RPQ1lqRoLWvdk87xgYgGHyoOXdSwTXsz94w2mezt3J8I6a76Hw2S9CdXvLrDNHbr6/
+         9cN/1eOUkhj5/1SKdUQQUpPx1+eJYfCD50T/vMbEgvjNyX31ncRLDniKR7cY4+Zl4ShO
+         G2qiIURyrcyjoDOFlZZKAtd7TmnL3hE5jWVjhR8YoW25h/zsJNBKNoD6rSKZypZyX7/g
+         PgmJz7px82hT+aI9dxmKrMA8u0DFWV5VF2L6m+GC1S5PblIDU6KVb80MTdDMpfbh9jcv
+         s7j1nkSUM9LPlW6DKrqQi+mpJe6l5vn8c/4Qer7JtMEz4dzQCBk7EbNflv3hi7OZ5x7L
+         fFUA==
+X-Forwarded-Encrypted: i=1; AL+hErE6jhhsuGihx6usB5x9ZH1ZIc7x+YTAdFRDv7bsWK3GO2McX2kcVtLS/NGTiUj2jLojSMfKOxxBKz4BGkU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtYMfeuxhRoZbRA4voqj6jI2f2As0f8fs35HU3ppppEgOzmgpb
+	aia0e9CbwKPiRNCvJ2rX193S4u2g7q36qRM1U2JhonqSU5vR+aKJJ1G6TMG9+/qgZtk=
+X-Gm-Gg: AZFdTZfNXNFw97x5yH2P938S3BLW5iZH3V9m14Gbq3vVUml7wEoaTngsswGkEQAGcVK
+	dj4Gwiwa272OYxaC0qryiVKZnPaLLTsCTkebk3sKh/LksHSszCwbPS0utyIB33mYyB3BbKcyYnl
+	fHQiW/SEWhtJTDfG36gqGXc3Ao5L1WK8zWFmCWnY+KU2fNYsCMzDiocihAMjj3h1l3bkYuZGH3+
+	ZZV3hEQkT8mBMu9yXkdShaS7CSJFix6Wgup+l1onPW4nUJBLvlZNH+oN+KYoVDpqkUYqi2f8lAB
+	FnLdRo2slZVwO7tQWeE/XnAnwKfY4w1TF+cp85ZLbb7Q+IfvpP4vxXZYWvL81Sj5KBBSwzSuxZz
+	ApMYVjnfdRvVhvLlTJripnbIdciCiV1do4KBy1c4+xyc+mPgQi8wkV69g5yVb0qbGkp5HCsZcdT
+	SDHYGpH8XxwfdyvuWCyne+Mo+PSyo2REjmeLx/t76ZZLE+W4PqHzeuMl3Ect31RyYIlf5dvuUsh
+	THruR2srXyMlRs1gQfAEVFJNPAbRTf+FJz5QHEapSGAbqpZL+mrhSZ4KHFluyVE54WqmlDISOht
+	KCuIWc0hInDOll0r6I0mHFRz+j+siIvg+sXIF0FeYirodRTyQA==
+X-Received: by 2002:a05:6000:2b89:b0:4b3:71c7:42bb with SMTP id ffacd0b85a97d-4d1e8dbce66mr3096847f8f.19.1796399611831;
+        Fri, 04 Dec 2026 07:53:31 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:35 -0800 (PST)
+        Fri, 04 Dec 2026 07:53:31 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:23 +0100
-Subject: [PATCH v3 15/19] ASoC: qcom: lpass: allocate LPM buffer memory to
- DAIs
+Date: Fri, 04 Dec 2026 16:53:18 +0100
+Subject: [PATCH v3 10/19] ASoC: qcom: lpass-cdc-dma: add support for WSA
+ codec DMA
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-15-8384ef0ac751@linaro.org>
+Message-Id: <20261204-topic-sm8650-el2-v3-10-8384ef0ac751@linaro.org>
 References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -109,396 +109,145 @@ Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Neil Armstrong <neil.armstrong@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14130;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4127;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=i0YNDObXhGYxpAP8QMtV6faE0MJ/7q24lUJmkXlcqoE=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHv1fj2x9Ew8Kyd0ine+YzylwDWhRg8brHOJirf
- pRu1pHOJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7wAKCRB33NvayMhJ0c9aD/
- 4tBPnOvg8L4D3DpFkq+Ke6v6NxXe7qS6YdFJNEV6KdoViisnaoXCk2yQ0RIA5+zJaJV8aSuy00Xt7j
- j6Eb+F7Q858tHbvYk/wDk8sjNQzkHjmdwQkI+Bzy9GYowGyAJdePgReG8KTsVAkjS9/aYR/xNIDz0C
- HN/+nFgysbp3xj4uU73jNG29dkyPsF+zD2tr+M5DKH3JXI/h/VFtHJBvjC2edyJBG6axDyIpLeWm5k
- /e1K7NPUS95D6QMO4T0d6SJhzRDpeya9Jdr1eE6nUzlWH4WV7LyzRoqRj3aORIC3hGEghCH5ur5H3W
- WiYbnnjPVemrFISCkvd5G4SKAsUylAH7+QyHVIqDHv1dLWqC0ODbwwrx3NamPU/1oUF8GKfE4Zxh0g
- 7nIWLeqzEzOXk7GRx3XvqmaLpy4P8OP6VWZUlUIrtMO9+kKo6Kvbh2oFPb1YeVRQjIN74Agj+x5Kpk
- zZV1AGKdeWOUfuBPbVmzygwBjB/nVEc2Ft8Oh+tVT34b6HeAPIij5yLlj1IHGpEnRZ/IXOC0INNqnp
- Cll3ziwII3KUzShwTCK8ayyxugSaoqGivQicfzK6pTRGCIVFj+5giZg9A0QHdCyWYR3b097nH/XKv+
- oC1gAwHxwbJhhwpSxH+viDGZWJweVTT9QyeAEgpaYmsMgOq/PJVvJvoy6geQ==
+ bh=/ovRO+UOcxnf5QLSf5azXxbgOEDV96r9W1Eg013mBDQ=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHtQ9w7bOfrRium9xJPq2v9CN3pK/P3xqrxdCrf
+ qHDK7x2JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7QAKCRB33NvayMhJ0YWVD/
+ 4szrNsEuWzaEfWVn1XqpuYuKczTSmW6Atj6vOb6Ah49FdzLegNRxyZtaMkkh+8ngHycfZjNuIUPvV5
+ QkUyHvlzSDqSnEFq/2YXJKkxLFshKjtKJDdhwSZMY1owgMFDPE0+a8Psyr4SlUw8WR/QraqZ1sULKf
+ F+JBUV5vmSWIrVcVNfo+WDBvoc8+39ILH9YaXA4reYo9SEl4Lmo03xZnTjabu6k4k2ECy1OquTlW34
+ mcF/ypVmAInavJVrCxPe1q/LrNb4zmGKd2Zc8EOdG49S2D+QItf/Egd0D5d4lmtiT+CTFUi4DuRN0s
+ ylPcV/oYRAPn3cEasBCH+JSvpytYNhzGQaPE3bf4z3vUO+gUtOWrcNJvoPBBv2h3l0yOiEbiYtgDQd
+ 9D8oHWF7b891OH7mdkJKVrsv4aPlTRAIgfvzUI/b2pgaHNB9f1ES88BDbAioS/s/sPcxG/LTTeUMgi
+ i2XoS4dyLgPQ75ppBv21aQHmhLcTwRebLZWXVl5azsgg8AE6Bjq7K3uFTP6BhlPz1QH7QpdsXopJp3
+ P4YADKDgjpRo4KmVD1ARzTawirmY2nteY5dsKVcHZswUu76V5muA6H/GsYygs5pgCBxCIkfkZDihKK
+ oRQokWU6SSKDMpxkkW8045W88zu/DMvOyllpEkW6Ikwf9gNGYbab+W6oVRfQ==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-When using MI2S on non-core LPAIFs, the hardware can only
-fetch data from the LPM buffers and not from DDR memory,
-allocate the DMA buffers in each LPM memory for all users
-and drop the static allocation.
+Add the plumbing for the WSA interface in the lpass codec
+DMA driver.
+
+The WSA interface uses the same LPM buffer as RXTX and
+need to enable more LPM codec mem clocks.
 
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- sound/soc/qcom/lpass-cpu.c      |  41 ++++++----
- sound/soc/qcom/lpass-platform.c | 160 +++++++++++++++++++++++++++++++++++++---
- sound/soc/qcom/lpass.h          |  10 +++
- 3 files changed, 183 insertions(+), 28 deletions(-)
+ sound/soc/qcom/lpass-cdc-dma.c | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-index a83507c2cd55..8b005a87d408 100644
---- a/sound/soc/qcom/lpass-cpu.c
-+++ b/sound/soc/qcom/lpass-cpu.c
-@@ -1169,6 +1169,8 @@ static void of_lpass_cpu_parse_dai_data(struct device *dev,
- 			data->codec_dma_enable = 1;
- 			if (is_wsa_cdc_dma_port(id))
- 				data->wsa_enable = 1;
-+			else if (!is_rxtx_cdc_dma_port(id))
-+				data->va_enable = 1;
- 		} else if (is_mi2s_port_id(id)) {
- 			unsigned int port_id = mi2s_port_id(id);
- 
-@@ -1351,22 +1353,6 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
- 			if (IS_ERR(drvdata->wsa_lpaif_map))
- 				return PTR_ERR(drvdata->wsa_lpaif_map);
- 		}
--
--		ret = of_lpass_cdc_dma_clks_parse(dev, drvdata);
--		if (ret) {
--			dev_err(dev, "failed to get cdc dma clocks %d\n", ret);
--			return ret;
--		}
--
--		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-rxtx-cdc-dma-lpm");
--		if (!res)
--			return -EINVAL;
--		drvdata->rxtx_cdc_dma_lpm_buf = res->start;
--
--		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-va-cdc-dma-lpm");
--		if (!res)
--			return -EINVAL;
--		drvdata->va_cdc_dma_lpm_buf = res->start;
- 	}
- 
- 	if (variant->mi2s_desc) {
-@@ -1380,6 +1366,9 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
- 						   variant->mi2s_desc[i].reg_name);
- 			if (ret)
- 				return ret;
-+
-+			if (variant->mi2s_desc[i].lpm_type != LPASS_LPM_NONE)
-+				drvdata->mi2s_lpm_enable = true;
- 		}
- 	} else {
- 		drvdata->num_lpaif = 1;
-@@ -1389,6 +1378,26 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
- 			return ret;
- 	}
- 
-+	if (drvdata->codec_dma_enable || drvdata->mi2s_lpm_enable) {
-+		ret = of_lpass_cdc_dma_clks_parse(dev, drvdata);
-+		if (ret) {
-+			dev_err(dev, "failed to get cdc dma clocks %d\n", ret);
-+			return ret;
-+		}
-+
-+		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-rxtx-cdc-dma-lpm");
-+		if (!res)
-+			return -EINVAL;
-+		drvdata->rxtx_cdc_dma_lpm_buf = res->start;
-+		drvdata->rxtx_cdc_dma_lpm_size = resource_size(res);
-+
-+		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "lpass-va-cdc-dma-lpm");
-+		if (!res)
-+			return -EINVAL;
-+		drvdata->va_cdc_dma_lpm_buf = res->start;
-+		drvdata->va_cdc_dma_lpm_size = resource_size(res);
-+	}
-+
- 	if (drvdata->hdmi_port_enable) {
- 		drvdata->hdmiif = devm_platform_ioremap_resource_byname(pdev, "lpass-hdmiif");
- 		if (IS_ERR(drvdata->hdmiif))
-diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
-index 5f6fc6063f3a..d8726e1c52e6 100644
---- a/sound/soc/qcom/lpass-platform.c
-+++ b/sound/soc/qcom/lpass-platform.c
-@@ -49,6 +49,31 @@ static const struct snd_pcm_hardware lpass_platform_pcm_hardware = {
- 	.fifo_size		=	0,
- };
- 
-+/* MI2S ports with their DMA buffer in a LPM block */
-+static const struct snd_pcm_hardware lpass_platform_lpm_mi2s_hardware = {
-+	.info			=	SNDRV_PCM_INFO_MMAP |
-+					SNDRV_PCM_INFO_MMAP_VALID |
-+					SNDRV_PCM_INFO_INTERLEAVED |
-+					SNDRV_PCM_INFO_PAUSE |
-+					SNDRV_PCM_INFO_RESUME,
-+	.formats		=	SNDRV_PCM_FMTBIT_S16 |
-+					SNDRV_PCM_FMTBIT_S24 |
-+					SNDRV_PCM_FMTBIT_S32,
-+	.rates			=	SNDRV_PCM_RATE_8000_192000,
-+	.rate_min		=	8000,
-+	.rate_max		=	192000,
-+	.channels_min		=	1,
-+	.channels_max		=	8,
-+	.buffer_bytes_max	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE,
-+	.period_bytes_max	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
-+						LPASS_PLATFORM_PERIODS,
-+	.period_bytes_min	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
-+						LPASS_PLATFORM_PERIODS,
-+	.periods_min		=	LPASS_PLATFORM_PERIODS,
-+	.periods_max		=	LPASS_PLATFORM_PERIODS,
-+	.fifo_size		=	0,
-+};
-+
- static const struct snd_pcm_hardware lpass_platform_rxtx_hardware = {
- 	.info			=	SNDRV_PCM_INFO_MMAP |
- 					SNDRV_PCM_INFO_MMAP_VALID |
-@@ -312,6 +337,13 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 			dev_err(soc_runtime->dev, "error writing to rdmactl reg: %d\n", ret);
- 			return ret;
- 		}
-+		if (is_lpm_mi2s_port(drvdata, dai_id)) {
-+			snd_soc_set_runtime_hwparams(substream,
-+						     &lpass_platform_lpm_mi2s_hardware);
-+			runtime->dma_bytes = lpass_platform_lpm_mi2s_hardware.buffer_bytes_max;
-+			snd_pcm_set_runtime_buffer(substream, &substream->dma_buffer);
-+			break;
-+		}
- 		snd_soc_set_runtime_hwparams(substream, &lpass_platform_pcm_hardware);
- 		runtime->dma_bytes = lpass_platform_pcm_hardware.buffer_bytes_max;
+diff --git a/sound/soc/qcom/lpass-cdc-dma.c b/sound/soc/qcom/lpass-cdc-dma.c
+index 2dc8c75c4bf0..d7f85a4f9d99 100644
+--- a/sound/soc/qcom/lpass-cdc-dma.c
++++ b/sound/soc/qcom/lpass-cdc-dma.c
+@@ -54,6 +54,14 @@ static void __lpass_get_dmactl_handle(struct snd_pcm_substream *substream, struc
+ 		*dmactl = drvdata->va_wr_dmactl;
+ 		*id = pcm_data->dma_ch - v->va_wrdma_channel_start;
  		break;
-@@ -1038,9 +1070,10 @@ static int lpass_platform_pcmops_mmap(struct snd_soc_component *component,
- {
- 	struct snd_soc_pcm_runtime *soc_runtime = snd_soc_substream_to_rtd(substream);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(soc_runtime, 0);
-+	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
- 	unsigned int dai_id = cpu_dai->driver->id;
- 
--	if (is_cdc_dma_port(dai_id))
-+	if (is_cdc_dma_port(dai_id) || is_lpm_mi2s_port(drvdata, dai_id))
- 		return lpass_platform_cdc_dma_mmap(substream, vma);
- 
- 	return snd_pcm_lib_default_mmap(substream, vma);
-@@ -1289,6 +1322,41 @@ static irqreturn_t lpass_platform_wsaif_irq(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+static int lpass_platform_prealloc_lpm_mi2s_buffer(struct snd_soc_component *component,
-+						    struct snd_pcm *pcm, int dai_id)
-+{
-+	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
-+	unsigned int port_id = mi2s_port_id(dai_id);
-+	struct snd_pcm_substream *substream;
-+	struct snd_dma_buffer *buf;
-+	u32 addr;
-+	int dir;
-+
-+	if (drvdata->mi2s_lpm[port_id] == LPASS_VA_CDC_LPM)
-+		addr = drvdata->va_cdc_dma_lpm_buf;
-+	else
-+		addr = drvdata->rxtx_cdc_dma_lpm_buf;
-+	addr += drvdata->mi2s_lpm_offset[port_id];
-+
-+	/* Playback and capture buffers are allocated one after the other */
-+	for (dir = SNDRV_PCM_STREAM_PLAYBACK; dir <= SNDRV_PCM_STREAM_CAPTURE; dir++) {
-+		substream = pcm->streams[dir].substream;
-+		if (!substream)
-+			continue;
-+
-+		buf = &substream->dma_buffer;
-+		buf->dev.dev = pcm->card->dev;
-+		buf->dev.type = SNDRV_DMA_TYPE_CONTINUOUS;
-+		buf->private_data = NULL;
-+		buf->bytes = lpass_platform_lpm_mi2s_hardware.buffer_bytes_max;
-+		buf->addr = addr + dir * LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE;
-+		buf->area = (unsigned char * __force)memremap(buf->addr, buf->bytes,
-+							      MEMREMAP_WC);
-+	}
-+
-+	return 0;
-+}
-+
- static int lpass_platform_prealloc_cdc_dma_buffer(struct snd_soc_component *component,
- 						  struct snd_pcm *pcm, int dai_id)
- {
-@@ -1311,23 +1379,25 @@ static int lpass_platform_prealloc_cdc_dma_buffer(struct snd_soc_component *comp
- 	switch (dai_id) {
- 	case LPASS_CDC_DMA_RX0 ... LPASS_CDC_DMA_RX9:
- 		buf->bytes = lpass_platform_rxtx_hardware.buffer_bytes_max;
--		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf;
-+		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + drvdata->rxtx_lpm_offset;
++	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
++		*dmactl = drvdata->wsa_rd_dmactl;
++		*id = pcm_data->dma_ch;
++		break;
++	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
++		*dmactl = drvdata->wsa_wr_dmactl;
++		*id = pcm_data->dma_ch - v->wsa_wrdma_channel_start;
++		break;
+ 	default:
+ 		dev_err(soc_runtime->dev, "invalid dai id for dma ctl: %d\n", dai_id);
  		break;
- 	case LPASS_CDC_DMA_TX0 ... LPASS_CDC_DMA_TX8:
- 		buf->bytes = lpass_platform_rxtx_hardware.buffer_bytes_max;
--		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE;
-+		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf +
-+				drvdata->rxtx_lpm_offset + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE;
+@@ -68,49 +76,68 @@ static int __lpass_get_codec_dma_intf_type(int dai_id)
+ 	case LPASS_CDC_DMA_RX0:
+ 	case LPASS_CDC_DMA_TX0:
+ 	case LPASS_CDC_DMA_VA_TX0:
++	case LPASS_CDC_DMA_WSA_TX0:
++	case LPASS_CDC_DMA_WSA_RX0:
+ 		ret = LPASS_CDC_DMA_INTERFACE1;
  		break;
- 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX8:
- 		buf->bytes = lpass_platform_va_hardware.buffer_bytes_max;
--		buf->addr = drvdata->va_cdc_dma_lpm_buf;
-+		buf->addr = drvdata->va_cdc_dma_lpm_buf + drvdata->va_lpm_offset;
+ 	case LPASS_CDC_DMA_RX1:
+ 	case LPASS_CDC_DMA_TX1:
+ 	case LPASS_CDC_DMA_VA_TX1:
++	case LPASS_CDC_DMA_WSA_RX1:
++	case LPASS_CDC_DMA_WSA_TX1:
+ 		ret = LPASS_CDC_DMA_INTERFACE2;
  		break;
- 	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
- 		buf->bytes = lpass_platform_wsa_hardware.buffer_bytes_max;
--		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + drvdata->wsa_lpm_offset;
+ 	case LPASS_CDC_DMA_RX2:
+ 	case LPASS_CDC_DMA_TX2:
+ 	case LPASS_CDC_DMA_VA_TX2:
++	case LPASS_CDC_DMA_WSA_RX2:
++	case LPASS_CDC_DMA_WSA_TX2:
+ 		ret = LPASS_CDC_DMA_INTERFACE3;
  		break;
- 	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
- 		buf->bytes = lpass_platform_wsa_hardware.buffer_bytes_max;
--		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 3;
-+		buf->addr = drvdata->rxtx_cdc_dma_lpm_buf +
-+				drvdata->wsa_lpm_offset + LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE;
+ 	case LPASS_CDC_DMA_RX3:
+ 	case LPASS_CDC_DMA_TX3:
+ 	case LPASS_CDC_DMA_VA_TX3:
++	case LPASS_CDC_DMA_WSA_RX3:
++	case LPASS_CDC_DMA_WSA_TX3:
+ 		ret = LPASS_CDC_DMA_INTERFACE4;
+ 		break;
+ 	case LPASS_CDC_DMA_RX4:
+ 	case LPASS_CDC_DMA_TX4:
+ 	case LPASS_CDC_DMA_VA_TX4:
++	case LPASS_CDC_DMA_WSA_RX4:
++	case LPASS_CDC_DMA_WSA_TX4:
+ 		ret = LPASS_CDC_DMA_INTERFACE5;
+ 		break;
+ 	case LPASS_CDC_DMA_RX5:
+ 	case LPASS_CDC_DMA_TX5:
+ 	case LPASS_CDC_DMA_VA_TX5:
++	case LPASS_CDC_DMA_WSA_RX5:
++	case LPASS_CDC_DMA_WSA_TX5:
+ 		ret = LPASS_CDC_DMA_INTERFACE6;
+ 		break;
+ 	case LPASS_CDC_DMA_RX6:
+ 	case LPASS_CDC_DMA_TX6:
+ 	case LPASS_CDC_DMA_VA_TX6:
++	case LPASS_CDC_DMA_WSA_RX6:
++	case LPASS_CDC_DMA_WSA_TX6:
+ 		ret = LPASS_CDC_DMA_INTERFACE7;
+ 		break;
+ 	case LPASS_CDC_DMA_RX7:
+ 	case LPASS_CDC_DMA_TX7:
+ 	case LPASS_CDC_DMA_VA_TX7:
++	case LPASS_CDC_DMA_WSA_RX7:
++	case LPASS_CDC_DMA_WSA_TX7:
+ 		ret = LPASS_CDC_DMA_INTERFACE8;
+ 		break;
+ 	case LPASS_CDC_DMA_RX8:
+ 	case LPASS_CDC_DMA_TX8:
+ 	case LPASS_CDC_DMA_VA_TX8:
++	case LPASS_CDC_DMA_WSA_RX8:
++	case LPASS_CDC_DMA_WSA_TX8:
+ 		ret = LPASS_CDC_DMA_INTERFACE9;
+ 		break;
+ 	case LPASS_CDC_DMA_RX9:
++	case LPASS_CDC_DMA_WSA_RX9:
+ 		ret  = LPASS_CDC_DMA_INTERFACE10;
  		break;
  	default:
+@@ -184,6 +211,11 @@ static int lpass_cdc_dma_daiops_startup(struct snd_pcm_substream *substream,
+ 		clk_set_rate(drvdata->va_mem0, CODEC_MEM_HZ_NORMAL);
+ 		clk_prepare_enable(drvdata->va_mem0);
  		break;
-@@ -1343,14 +1413,14 @@ static int lpass_platform_pcm_new(struct snd_soc_component *component,
- {
- 	struct snd_pcm *pcm = soc_runtime->pcm;
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(soc_runtime, 0);
-+	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
- 	unsigned int dai_id = cpu_dai->driver->id;
- 
- 	size_t size = lpass_platform_pcm_hardware.buffer_bytes_max;
- 
--	/*
--	 * Lpass codec dma can access only lpass lpm hardware memory.
--	 * ioremap is for HLOS to access hardware memory.
--	 */
-+	if (is_lpm_mi2s_port(drvdata, dai_id))
-+		return lpass_platform_prealloc_lpm_mi2s_buffer(component, pcm, dai_id);
-+
- 	if (is_cdc_dma_port(dai_id))
- 		return lpass_platform_prealloc_cdc_dma_buffer(component, pcm, dai_id);
- 
-@@ -1413,6 +1483,7 @@ static int lpass_platform_copy(struct snd_soc_component *component,
- 			       unsigned long pos, struct iov_iter *buf,
- 			       unsigned long bytes)
- {
-+	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
- 	struct snd_pcm_runtime *rt = substream->runtime;
- 	struct snd_soc_pcm_runtime *soc_runtime = snd_soc_substream_to_rtd(substream);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(soc_runtime, 0);
-@@ -1423,7 +1494,7 @@ static int lpass_platform_copy(struct snd_soc_component *component,
- 				channel * (rt->dma_bytes / rt->channels));
- 
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
--		if (is_cdc_dma_port(dai_id)) {
-+		if (is_cdc_dma_port(dai_id) || is_lpm_mi2s_port(drvdata, dai_id)) {
- 			if (copy_from_iter_toio(dma_buf, bytes, buf) != bytes)
- 				ret = -EFAULT;
- 		} else {
-@@ -1431,7 +1502,7 @@ static int lpass_platform_copy(struct snd_soc_component *component,
- 				ret = -EFAULT;
- 		}
- 	} else if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
--		if (is_cdc_dma_port(dai_id)) {
-+		if (is_cdc_dma_port(dai_id) || is_lpm_mi2s_port(drvdata, dai_id)) {
- 			if (copy_to_iter_fromio(dma_buf, bytes, buf) != bytes)
- 				ret = -EFAULT;
- 		} else {
-@@ -1460,6 +1531,66 @@ static const struct snd_soc_component_driver lpass_component_driver = {
- 
- };
- 
-+static int lpass_platform_allocate_lpm(struct lpass_data *drvdata)
-+{
-+	u32 rxtx_cdc_dma_lpm_remain = drvdata->rxtx_cdc_dma_lpm_size;
-+	u32 va_cdc_dma_lpm_remain = drvdata->va_cdc_dma_lpm_size;
-+	u32 rxtx_cdc_dma_lpm_offset = 0;
-+	u32 va_cdc_dma_lpm_offset = 0;
-+	int port_id;
-+
-+	if (drvdata->codec_dma_enable) {
-+		drvdata->rxtx_lpm_offset = rxtx_cdc_dma_lpm_offset;
-+		rxtx_cdc_dma_lpm_offset += LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+		rxtx_cdc_dma_lpm_remain -= LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+
-+		if (drvdata->va_enable) {
-+			drvdata->va_lpm_offset = va_cdc_dma_lpm_offset;
-+			va_cdc_dma_lpm_offset += LPASS_VA_CDC_DMA_LPM_BUFF_SIZE;
-+			va_cdc_dma_lpm_remain -= LPASS_VA_CDC_DMA_LPM_BUFF_SIZE;
-+		}
-+
-+		if (drvdata->wsa_enable) {
-+			drvdata->wsa_lpm_offset = rxtx_cdc_dma_lpm_offset;
-+			rxtx_cdc_dma_lpm_offset += LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+			rxtx_cdc_dma_lpm_remain -= LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+		}
-+	}
-+
-+	if (!drvdata->mi2s_lpm_enable)
-+		return 0;
-+
-+	for (port_id = 0; port_id < LPASS_MAX_MI2S_PORTS; port_id++) {
-+		if (!test_bit(port_id, &drvdata->lpaif_port_enable))
-+			continue;
-+
-+		switch (drvdata->mi2s_lpm[port_id]) {
-+		case LPASS_RXTX_CDC_LPM:
-+			if (rxtx_cdc_dma_lpm_remain < LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2)
-+				return -EINVAL;
-+			drvdata->mi2s_lpm_offset[port_id] = rxtx_cdc_dma_lpm_offset;
-+			rxtx_cdc_dma_lpm_offset += LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+			rxtx_cdc_dma_lpm_remain -= LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+			break;
-+		case LPASS_VA_CDC_LPM:
-+			/*
-+			 * VA Codec uses 12KiB, but MI2S uses 2x8KiB for playback
-+			 * and capture, so it must be large enough to fit
-+			 */
-+			if (va_cdc_dma_lpm_remain < LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2)
-+				return -EINVAL;
-+			drvdata->mi2s_lpm_offset[port_id] = va_cdc_dma_lpm_offset;
-+			va_cdc_dma_lpm_offset += LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+			va_cdc_dma_lpm_remain -= LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
-+			break;
-+		default:
-+			break;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int lpass_platform_init_lpaif(struct platform_device *pdev, int idx,
- 				     const char *irq_name, unsigned long irqflags)
- {
-@@ -1625,6 +1756,11 @@ int asoc_qcom_lpass_platform_register(struct platform_device *pdev)
- 			return ret;
- 		}
- 	}
-+
-+	ret = lpass_platform_allocate_lpm(drvdata);
-+	if (ret)
-+		return ret;
-+
- 	return devm_snd_soc_register_component(&pdev->dev,
- 			&lpass_component_driver, NULL, 0);
- }
-diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
-index 71f1274dfa89..3a37bf992645 100644
---- a/sound/soc/qcom/lpass.h
-+++ b/sound/soc/qcom/lpass.h
-@@ -196,6 +196,8 @@ struct lpass_data {
- 	int hdmi_port_enable;
- 	int codec_dma_enable;
- 	int wsa_enable;
-+	int va_enable;
-+	int mi2s_lpm_enable;
- 
- 	/* LPAIF instances, 0 is the core "lpass-lpaif" one */
- 	struct lpass_lpaif lpaif[LPASS_MAX_LPAIF];
-@@ -214,7 +216,15 @@ struct lpass_data {
- 	void __iomem *wsa_lpaif;
- 
- 	u32 rxtx_cdc_dma_lpm_buf;
-+	u32 rxtx_cdc_dma_lpm_size;
- 	u32 va_cdc_dma_lpm_buf;
-+	u32 va_cdc_dma_lpm_size;
-+
-+	/* LPM buffer assignment */
-+	u32 rxtx_lpm_offset;
-+	u32 va_lpm_offset;
-+	u32 wsa_lpm_offset;
-+	u32 mi2s_lpm_offset[LPASS_MAX_MI2S_PORTS];
- 
- 	/* regmap backed by the low-power audio interface (LPAIF) registers */
- 	struct regmap *hdmiif_map;
++	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
++	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
++		clk_set_rate(drvdata->codec_mem1, CODEC_MEM_HZ_NORMAL);
++		clk_prepare_enable(drvdata->codec_mem1);
++		break;
+ 	default:
+ 		dev_err(soc_runtime->dev, "%s: invalid  interface: %d\n", __func__, dai->id);
+ 		break;
+@@ -205,6 +237,10 @@ static void lpass_cdc_dma_daiops_shutdown(struct snd_pcm_substream *substream,
+ 	case LPASS_CDC_DMA_VA_TX0 ... LPASS_CDC_DMA_VA_TX0:
+ 		clk_disable_unprepare(drvdata->va_mem0);
+ 		break;
++	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
++	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
++		clk_disable_unprepare(drvdata->codec_mem1);
++		break;
+ 	default:
+ 		dev_err(soc_runtime->dev, "%s: invalid  interface: %d\n", __func__, dai->id);
+ 		break;
 
 -- 
 2.34.1
