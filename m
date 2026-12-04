@@ -1,98 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401687;
-	b=ONqpUvuHkSM11i91kHm4Cif1A1FPIRsHQKeb4ennG1mNfB3xIC0umGPUtiFy2xDWN41v
-	 ChKhBfK9Kj7zqBuobbqiiy5hCIZ0LYYlfdlDtxUiiJ5gL1jhBTBBqm+c8vFvZlQFlzfI6
-	 X2yxMSAr47cV0WyYUFOlJcFO4rbNqCZVZWEt31/1t4DPpWRbUy8wsSz5LZH4Pa+Kddgor
-	 dedQ//nBigiSYRCD6Hi4kqM6kctWIodMJQyoBzUpShprpKbtWg1UnMtV7ekuonkq+2uiy
-	 iYZwRe92XDyixv3sk7/28xjrRC+0aQ1auKCdhFHuQaLIV3G2zI85GZrpUuJMVCCCZKQ==
+	t=1796401697;
+	b=i6Jfso08JNoKWkcLczgCUVjC9Td2e3uy6Xdj808Q0qsg5+hl+0gyRnnYUdLQKXSKlRqt
+	 jh1PUJsk3LpJhoxtAMMOq5G+mtIfpqQP6UxYv2HuHKaAlIaffk5IflI9cuTteyywt4WM3
+	 26vCFy5a/90YTax1gDN74NQ2XrKqjYJfjcdGMmD/Du6vWfabLxWXOXwkfTXxa28Y9ohY2
+	 7+t6m87JioRYXoxKXXEcC8+iU/uDNnhWVnEmEhQzCSyxlTSbc3csCl2XMy9+182S3XWsr
+	 LNgaaRGkboMig1/ltG25/8XZ38QR5kPL2ZPs2+6g7sdRTMnkIdKrtlJZnx6aJ88pExA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401687;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R9b6myiXtp1AvTbN5/C9XpdxEueumqt9wkWFwywdIBk=;
-	b=R6y7Y6uqs+iyfJvAMiihMzUnPZQ134E7MQ/5IXgAAXVPhpFfzjYGA/hDek2o2kbGt6vj
-	 UWwzhR2u6Rv2BRB+7FHvhXgf9HztCJgZVYv8qUJOCyE7iQvUnzTlkdGGGi6iG8zGpdH1p
-	 hYnl3KaBFu8Rc3KGSelBNF/maKwubwmTTUGojBtUd52J8c3Gm5HHMEdLtIw2VpJAVQWSY
-	 OYwBgJ1mAVtnlPbAzYJOClnX1v8MUZpXbN7fKgfBwOzmBKjGzufPrNJDAEMGDfQwnSj0c
-	 WwxwZEJmg91lZN4mZzRiuK0AOJpORXrCPU4sV3VChPu1RkeSeWxIlroEC6gaK6AYDew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401697;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=tJjBMqqOaBu84ms7G7CLk8tG4qVlZFu1QK6o50tk6D0=;
+	b=nuVF6+fFm15ZUyKEAP2ML3cruEiDwblh7jaaLDDA77l/YhVrAIAbt2xwnyBPFIXl+jj8
+	 4N/10toSY9t38PSaiFWmRpnS/rR/7Cpt6xxdYuyiWquFdW/KLR+aaUIzBKpYNiIimCNUn
+	 NNI6fLIqgS5UobWfMEAOQazbfDiA/UvjFzRy0BzypMccH3mb78ZSSYrEfFLgKNGq7nTHI
+	 qNTabv/+bUjwULk7xz15Qsbc4b/IU3JBsemNZb7TPLwWJUfDUBogNNuSs6yCCqTrCMRP+
+	 n6JWtFjR5GCqnz6RiIY7LjgsRlMW1f//eD/freSgJdNd7DHrPFapp+8o5c5FUXKv8RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+R2hSft;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbRfdzaN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0E2606A330;
-	Fri,  4 Dec 2026 16:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D382D606A682
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+R2hSft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E98F1F0092C;
-	Fri,  4 Dec 2026 16:27:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbRfdzaN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DB01F00897;
+	Fri,  4 Dec 2026 16:28:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401687;
-	bh=R9b6myiXtp1AvTbN5/C9XpdxEueumqt9wkWFwywdIBk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B+R2hSftk5CoK4F3895gZV/BN+xqMA4XNJ5vseFczsPV3iRYcM/8tDBGz/gSldAtC
-	 1umwV9vHclz8qmyoyRjDI35vWnUqFzWXZPiXWm58i7MS8XwfrrW/q0xBD/SfrqL6J1
-	 j2GG7RhCI2bjmVAWx4ss0OmQ/U3V4S6Xckq5uhnwjy74CZ9lX0CNKy9NZrOJYy1Al+
-	 wdrJDs7Qti9Z2bKsMtw78t6J9YPQf3FOGKOgPOA9cHfuIiPNuvthkFYJdQ+t6q6QOj
-	 MoBr0/F8/UVUJsItJfcJyFN65q8WjFNJaopear9TpThZZg0YPKKER+TQX3NmuX3K0G
-	 QluqPTOG3Sxvw==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 03/15] page_pool: Let memory providers take back net_iovs
-Date: Fri,  4 Dec 2026 17:27:08 +0100
-Message-ID: <20261204162723.755897-4-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
-References: <20261204162723.755897-1-bjorn@kernel.org>
+	s=k20260515; t=1796401697;
+	bh=tJjBMqqOaBu84ms7G7CLk8tG4qVlZFu1QK6o50tk6D0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=GbRfdzaNT0FTH5ACxR+zHovaf2aW3WJCseOWPceGZGeP2W7HzJ5K3rcMcbJJmYXOM
+	 XFXmZ2LjTqqdsqHfktxEVsrSBHr7npSBKYK+EVTLp3ZXf05Rn/qQ8JYp+rW8Ua42BU
+	 qlC8cHYHAy1/h0pQO/IDiA8HmqJByARhCmUTpeMJuQN8AuXvMIrYdBJ13UErU471G6
+	 OCYLnO8BFAmQZtTJgpNZP5j9tO4z1bjPn3sxrCdn5Op/kGzx3Xa9rQArdtU6jWb2S5
+	 AG7DX68C4rfavgihchwZsMo7KcZUR+ODdhow6bJkEeTmPVcX+RamYWKjmulAK3nrXV
+	 tfT+MvGRhQcbQ==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 9C20A780043;
+	Fri,  4 Dec 2026 11:28:16 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 11:28:16 -0500
+X-ME-Sender: <xms:IOoSa0UwK1l534WgfuhitboyOQIg9WUbidwB2aciDmCkCYsaSIIL6g>
+    <xme:IOoSazZf7PVdkILJeaOn6UV0Aj9YF4D1Vgtko-fHzKOeqh77kutSakuqlbJPGRHO7
+    EQbO-4byUMO3KA4ci4T9rwlXw17LS-Qob6ljoK6SOTLeWy0hvrWEoNk>
+X-ME-Proxy-Cause: dmFkZTGf3uWrDovG2JWc3D3vd50Xcyo9rpCGXAiy2gLuZ4VuM/YHrvynQfaeIF4VhMBx9w
+    8NshTuzZnrPhecaHOcidaRbLFxS0BCd+ynbufOPm9N8S8JWnHfk2BlpxmzyduoTfTB/Hfe
+    OvIdC41MvejpAu4K2GIlV45AoNSUEDmY5p7mWOXlBIsjlCkfBdcjCkg8luo/XUOa81Amv6
+    DtDdK4zhCCLdDQHK+GuDBu37g5uZ5GwCLZeZILj5T7iS1TD7uRb5Hp0Oi7SNpZWlxpQDHZ
+    RhPcy6tiAZA4MNPlvfqb0WAuns+0pofVEd/tF6p+i37gspkGnkaPOkGm2lDFuW0D1HRAMo
+    97VR3UlylRSwzm5x7b3vXVazW1fmOBmmiBn3u5U3q8vJoelHdiBIDIaim8S1zWe8fG6e9d
+    5MGK75j08wZKPw/ZPbvcObMRoT3vFTuxv4fWWTZXGLtrJkIGEO4Vp9NW0/pRsqbAY+ZcPZ
+    GQ9i/04NsEUY1yfzO/78KtTOCQdkgJ2QWnZbvV80gd4jNVr/HVb2o4wMzA4xoSc4MdRbR6
+    yemU7QUSYWs0dV3aOqflKwzbdkMnpmn1x6HX3Or07aUCKQnobLYFYQkOI7Ub7k0ObTNrHC
+    ikNVAXSvBvU+8CIVkV4X1wwK3kww3FoxYASS4GtsQK0cmy9lc3P4jxQu+XmA
+X-ME-Proxy: <xmx:IOoSa0tmtllMPseFieU1c9tPeKnCDwhikXJGhZY8G5LQS2QmhT4Kjg>
+    <xmx:IOoSax2kwzM2vXcPYZGePiebxaCKpj8F1Hlts-XUR7pTqa4BgvvwuQ>
+    <xmx:IOoSaw78NL9Yszwh-doO7SVl3pD3nDM9oxKKpaijdhPrRNJTh2y1iw>
+    <xmx:IOoSazOXvSKQNR8dTnaJ9MEN29IWsuusN0eUuFCYXUEsfSs6ZR6dcw>
+    <xmx:IOoSa0E3xFgLO9xtZ8bfDHvty3dbjOZXBPJWOsSZs6oKSm-svNx8t8WE>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 63AD0F60088; Fri,  4 Dec 2026 11:28:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,200 +77,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AEKH2CvLZZlN
+Date: Fri, 04 Dec 2026 11:27:37 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Oleg Nesterov" <oleg@redhat.com>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ yonghong.song@linux.dev, martin.lau@linux.dev, song@kernel.org,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ sched-ext@lists.linux.dev
+Message-Id: <1796400641.3.26376.2@kernel.org>
+In-Reply-To: <axLb_tZ5NJfIFrkb@redhat.com>
+References: <20261203200612.26376-1-mason@kernel.org>
+ <20261203200612.26376-2-mason@kernel.org> <axLb_tZ5NJfIFrkb@redhat.com>
+Subject: Re: [PATCH 1/3] fork: make the creator the parent of an unlinked task
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Currently, a provider learns of the last put of a net_iov only through
-its release hook, which takes the net_iov out of its page pool. The
-AF_XDP provider later in this series must see that put, as it returns
-a chunk to userspace only once the device is done with it too.
+On Fri, 4 Dec 2026 16:27:58 +0100, Oleg Nesterov wrote:
+> I know nothing about bpf, could you add more details please ?
+>
+> OK, B, child of A, does copy_process().
+>
+> A exits right after dup_task_struct(). p->real_parent points to nowhere.
+>
+> Who exactly can dererence p->real_parent at this point?
 
-Let a provider mark a net_iov so that its last put goes to the
-provider's new hand_off() instead of the page pool cache. It may
-decline, never runs in hard IRQ context, and for an XDP-only pool runs
-in the one context that uses the queue's buffers. The cached net_iovs
-of a pool that goes away are unmarked and never reach the provider.
+BPF programs...security_task_alloc() and sched_cgroup_fork() call them with
+p before it's linked, and they're allowed to read p->real_parent->pid, for
+example.  The scx_lavd scheduler does this now.
 
-Let a provider also count net_iovs off their page pool and back on in
-bulk, keeping their page pool info, so that net_iovs in userspace pin
-no pool.
+> With the change in dup_task_struct(), why is it correct to pretend that
+> p->real_parent == B ?
 
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
+It's only correct for a plain fork, where B will be the parent anyway?  For a
+new thread, the parent will be A, and copy_process() sets that at the end.
+CLONE_PARENT is the same.
 
-Notes (v2changes):
-    Changes in v2:
-    - Let a provider count net_iovs that it took back off their page
-      pool, and back on, in bulk (Sashiko).
-    - Add a helper that tests the mark (Sashiko).
-    - Say in the message that hand_off() may decline, that it never runs
-      in hard IRQ context, and that for an XDP-only pool it runs in the
-      one context that uses the buffers of the queue (Sashiko).
-    - Make the mark a u8.
+Until then, bpf programs need p->real_parent pointing to a task that can't
+be freed.  A can exit at any time, but B can't, because it's busy with the fork.
+The downside is a window where a bpf program sees B as the parent of a
+new thread.
 
- include/net/netmem.h                    | 14 +++++++
- include/net/page_pool/memory_provider.h |  3 ++
- net/core/page_pool.c                    | 55 ++++++++++++++++++++++++-
- 3 files changed, 70 insertions(+), 2 deletions(-)
+(I don't love any of these fixes, just explaining the crash itself)
 
-diff --git a/include/net/netmem.h b/include/net/netmem.h
-index 4cf4ee1cd55d..5d3ec8554fb0 100644
---- a/include/net/netmem.h
-+++ b/include/net/netmem.h
-@@ -97,6 +97,9 @@ enum net_iov_type {
- struct net_iov {
- 	struct netmem_desc desc;
- 	enum net_iov_type type;
-+	u8 mp_hand_off;
-+	/* Owned by the memory provider */
-+	u8 mp_state;
- 	struct net_iov_area *owner;
- };
- 
-@@ -132,6 +135,8 @@ static inline void net_iov_init(struct net_iov *niov,
- {
- 	niov->owner = owner;
- 	niov->type = type;
-+	niov->mp_hand_off = 0;
-+	niov->mp_state = 0;
- }
- 
- /* netmem */
-@@ -194,6 +199,15 @@ static inline struct net_iov *netmem_to_net_iov(netmem_ref netmem)
- 	return NULL;
- }
- 
-+/* A provider takes the netmem back at its last put, see
-+ * &memory_provider_ops.hand_off. Never true for pages.
-+ */
-+static inline bool netmem_mp_hand_off(netmem_ref netmem)
-+{
-+	return netmem_is_net_iov(netmem) &&
-+	       netmem_to_net_iov(netmem)->mp_hand_off;
-+}
-+
- static inline netmem_ref net_iov_to_netmem(struct net_iov *niov)
- {
- 	return (__force netmem_ref)((unsigned long)niov | NET_IOV);
-diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
-index ae300f9504d0..38bf292b8505 100644
---- a/include/net/page_pool/memory_provider.h
-+++ b/include/net/page_pool/memory_provider.h
-@@ -40,6 +40,7 @@ enum mp_flags {
- struct memory_provider_ops {
- 	netmem_ref (*alloc_netmems)(struct page_pool *pool, gfp_t gfp);
- 	bool (*release_netmem)(struct page_pool *pool, netmem_ref netmem);
-+	bool (*hand_off)(struct page_pool *pool, netmem_ref netmem);
- 	int (*init)(struct page_pool *pool);
- 	void (*destroy)(struct page_pool *pool);
- 	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
-@@ -51,6 +52,8 @@ struct memory_provider_ops {
- bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
- void net_mp_niov_set_page_pool(struct page_pool *pool, struct net_iov *niov);
- void net_mp_niov_clear_page_pool(struct net_iov *niov);
-+void net_mp_release_page_pool(struct page_pool *pool, u32 nr);
-+void net_mp_hold_page_pool(struct page_pool *pool, u32 nr);
- 
- int netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- 		      const struct pp_memory_provider_params *p,
-diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-index 8a1ea21ccdcd..03a03074e49c 100644
---- a/net/core/page_pool.c
-+++ b/net/core/page_pool.c
-@@ -840,6 +840,15 @@ static bool __page_pool_page_can_be_recycled(netmem_ref netmem)
- 		!page_is_pfmemalloc(netmem_to_page(netmem)));
- }
- 
-+/* A memory provider takes back a free net_iov it marked, see
-+ * &memory_provider_ops.hand_off
-+ */
-+static bool page_pool_hand_off(struct page_pool *pool, netmem_ref netmem)
-+{
-+	return unlikely(netmem_mp_hand_off(netmem)) &&
-+	       pool->mp_ops->hand_off(pool, netmem);
-+}
-+
- /* If the page refcnt == 1, this will try to recycle the page.
-  * If pool->dma_sync is set, we'll try to sync the DMA area for
-  * the configured size min(dma_sync_size, pool->max_len).
-@@ -852,6 +861,10 @@ __page_pool_put_page(struct page_pool *pool, netmem_ref netmem,
- {
- 	lockdep_assert_no_hardirq();
- 
-+	/* The provider takes the net_iovs it marked */
-+	if (page_pool_hand_off(pool, netmem))
-+		return 0;
-+
- 	/* This allocator is optimized for the XDP mode that uses
- 	 * one-frame-per-page, but have fallbacks that act like the
- 	 * regular page allocator APIs.
-@@ -1051,6 +1064,9 @@ static netmem_ref page_pool_drain_frag(struct page_pool *pool,
- 	if (likely(page_pool_unref_netmem(netmem, drain_count)))
- 		return 0;
- 
-+	if (page_pool_hand_off(pool, netmem))
-+		return 0;
-+
- 	if (__page_pool_page_can_be_recycled(netmem)) {
- 		page_pool_dma_sync_for_device(pool, netmem, -1);
- 		return netmem;
-@@ -1067,7 +1083,8 @@ static void page_pool_free_frag(struct page_pool *pool)
- 
- 	pool->frag_page = 0;
- 
--	if (!netmem || page_pool_unref_netmem(netmem, drain_count))
-+	if (!netmem || page_pool_unref_netmem(netmem, drain_count) ||
-+	    page_pool_hand_off(pool, netmem))
- 		return;
- 
- 	page_pool_return_netmem(pool, netmem);
-@@ -1351,7 +1368,8 @@ bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr)
- }
- 
- /* Associate a niov with a page pool. Should follow with a matching
-- * net_mp_niov_clear_page_pool()
-+ * net_mp_niov_clear_page_pool(), or net_mp_release_page_pool() for a niov
-+ * that its provider takes back, see &memory_provider_ops.hand_off
-  */
- void net_mp_niov_set_page_pool(struct page_pool *pool, struct net_iov *niov)
- {
-@@ -1372,3 +1390,36 @@ void net_mp_niov_clear_page_pool(struct net_iov *niov)
- 
- 	page_pool_clear_pp_info(netmem);
- }
-+
-+/**
-+ * net_mp_release_page_pool() - account niovs that left their page pool
-+ * @pool: page pool that the niovs were taken from
-+ * @nr: number of niovs
-+ *
-+ * Accounts @nr free niovs that only the provider holds, as a hand-off
-+ * leaves them, as released from @pool, as page_pool_return_netmem() would,
-+ * without calling the provider. They keep their page pool info: the
-+ * provider gives them to a page pool again with net_mp_niov_set_page_pool(),
-+ * or to @pool with net_mp_hold_page_pool(). Not traced per niov.
-+ *
-+ * @pool may go away at once, as the niovs may have been its last.
-+ */
-+void net_mp_release_page_pool(struct page_pool *pool, u32 nr)
-+{
-+	atomic_add(nr, &pool->pages_state_release_cnt);
-+}
-+
-+/**
-+ * net_mp_hold_page_pool() - account niovs that their page pool takes again
-+ * @pool: page pool whose info the niovs still have
-+ * @nr: number of niovs
-+ *
-+ * Accounts @nr niovs that net_mp_release_page_pool() released from @pool as
-+ * held by @pool again, as net_mp_niov_set_page_pool() would. Called where
-+ * @pool allocates, from &memory_provider_ops.alloc_netmems. Not traced per
-+ * niov.
-+ */
-+void net_mp_hold_page_pool(struct page_pool *pool, u32 nr)
-+{
-+	pool->pages_state_hold_cnt += nr;
-+}
--- 
-2.56.1
+[ ... ]
+> OK, this change suggests that we have another problem: copy_process() with
+> CLONE_PARENT or CLONE_THREAD can fail and drop tasklist_lock after it sets
+> p->real_parent = A. A can exit.
+>
+> Who can derefence ->real_parent of the soon-to-be-freed and not-yet-linked
+> task p?
 
+sched_cancel_fork() calls sched_ext's ops.exit_task() after tasklist_lock is
+dropped.  This patch missed that one, thanks for flagging.
+
+> I am just trying to understand the problem. Perhaps we should change
+> dup_task_struct() to nullify p->thread_pid to make pid_alive(p) false?
+
+It looks like that isn't enough on its own.  BPF programs follow ->real_parent
+without checking pid_alive().
+
+-chris
