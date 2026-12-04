@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420407;
-	b=XKfbNULPxvjqZobU+89Kv1BDnmidTZuR0sr8R/Nwkwy4qN7VgDAExPcvsiw9HE7P2n7c
-	 Cv1/kdfCpq/gULoYzOvzdqrMiDHMwgYzBgQqTeZT5znDiKrAODsfifjM6wfQFNkVsiR3k
-	 H/D3pQQUKi8S4/LA+YYZkcS+a0LwKoeeoeUyrZc7zbYJDpmS1OAzMDyzDdup5sKoun2QD
-	 b0ZNowwzB6D64WNsFgaXumPV9egPmak7Xsg64BnCDqDu2HsgS+tsoJ7ahQhALrEyY3+X7
-	 KxjCWihPNaeEwl0fe9smuGubFLmIc15YcbN4tBiaKqVyvr1DFMZKmR+Fc7BxV+/wlOA==
+	t=1796420408;
+	b=VDk+00eOoliLDgOGmBmMLBpV2WSZVJkOG54kIaMXFcE2JFjhaLrlrI/kDOWj3umdgnBB
+	 K1t808PgIvt74sV8O9PLAhHWqk9huZntQhgs4+x70fJR/ABNlYSknbiqeTGTpdebEswMk
+	 f0nx6M7e1pXd2A8zQOUCdmIEaD0S1AUkOwxF4RRXyVb3GwhLgCApmVODSt6Hq7Ela9lBT
+	 b4MOa4OxWzoq/FU7xJap0Uq2C54ooQenULK7pn3pLBdy47YXtt92NSfm1JhZCrYEBL2Zc
+	 0W0sYtyn6zUzVb24KXF1dwXezT/1osopIyhcdzuM8Gvq7h3Nt6X/AQuVK2SkDMWNpdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TtVWtHJti++PI72Y7RtENtILqt2XrBzON1ySF3Z6M/o=;
-	b=XflTFJ9fkLWZW9go7KFxIk+zUt0Xgin+g0kMaZBnyRSJHRHvsiKIf+osJV7Ye0AepQb0
-	 yardECagTG1c9HvrU6nB2DQh1unoHRODeMB01XNksr4ZfQZWp9aj6g2YIcLCu+8Xwag0f
-	 l2tSUpYYgKnRZwQ8rXOMVpn0NqFWYdXafyurjtzQ7DoHIqzvy+OCRAP48zp8hVE0IAgaf
-	 TAoEyAEBL1NLfTFE0YSAoGie3XApdKSrkEQFNvDGl/mIZhgXgOVuIpeJzyfHQNZBOBN76
-	 0H/4ZoA9uXxM884nIeo43pye8Lbwx36TDOfDClWNsfXg20tcpydeRTXa7+HqI91XwFQ==
+	bh=seFg0LyS6rXjOS5dpNhm9P3LMQDc8yR75JvxbaJiiIk=;
+	b=KFvSdPIErP3WuDtTiR8MvYqeeyHLGaI4HQ1sW08YGkpTZPmCBbx/KhsV8FSgfdcfPrEm
+	 yW1To0fPzjit4HgBCpOqKRY1vO2K0sXeAx4XwpXZcPL72O4NF33HwRADPr0mDnvCS8zY4
+	 C2bFyjb0b7bxLCIE3F7+gwWnQZfiV4SXFK4KM9+jDp1Uc7PaS1EpcSX9eK2NDlGGL6OtF
+	 DxYbGEvOazV1fXQ8DYV5AoQTs7UoPIXiuE59gvVDE4SJ/VFz8tf0HuRS4TWvMhvPY1MsS
+	 HvspfgSKZL/Szbo23Mleevvf6qyC7QaiiI0xJxPrmHi/V59PB153LE8CwPCFY1o0Bpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rz+RFnb6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIyjJ4vf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB1D606A322;
-	Fri,  4 Dec 2026 21:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD00606A33A;
+	Fri,  4 Dec 2026 21:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rz+RFnb6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83BFA1F0093B;
-	Fri,  4 Dec 2026 21:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIyjJ4vf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815FB1F00A06;
+	Fri,  4 Dec 2026 21:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420407;
-	bh=TtVWtHJti++PI72Y7RtENtILqt2XrBzON1ySF3Z6M/o=;
+	s=k20260515; t=1796420408;
+	bh=seFg0LyS6rXjOS5dpNhm9P3LMQDc8yR75JvxbaJiiIk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rz+RFnb6s0M7CfMOEV5E+dSQfjFbynplvdwy6rXyQug8jDDdBDfDgB/isEyx7azP2
-	 xyNqdVKIDQbGGrSxLEZmF/13FEJAUqtCMNNd/FRdr7OfNQyIqPcO41KDBEjHNBd1Xh
-	 ktApx8H0dtVtg7Tf9ByWwTlT2oQdgTFP+YONQO1EDdgl5pUPbcbaFOv6xEQbLjOkE3
-	 GWqgLxcFY08TA3XIqsxzmp28vMLkBYidZOG2fvoqu8Uz+KpRr0sg/pmgmESnDXqbhv
-	 2TtFwKgAsV7rstwyEtMN01jWXRAYLfexPhSJQeSY/wP37cumlq6y2jXrqXjaN2paKB
-	 LV9vx7SCutRYg==
+	b=GIyjJ4vfAgLJ/1VtFPxzebbyLHuomdOugVhcMUhvyHWAz3V01GoF1otBkf4QAg9dL
+	 R7dk8u/ZpmrtYoDB+ouvnISuZtyoZfK+HBJOU7cH6yNY4XSPjk0KmX2Qqrtf9MlRjj
+	 14BdSzpdblgQUbwzK5rKngacSH9//++UnYhUUC7dOLG4dOMg+EPZZEAIPsbIuy88ob
+	 xSf8pWZFPqE33IQxBJunpnRSBCMGnmbZIpMOpmGxSFuf0KZmwTJzRH7nxko76GKqxk
+	 2taS/O/it7O6vA57T3CqEs4lgjAhwC4atqr9SCaRvvy6hX9h2OBumQVMJVcoZ/BLZ9
+	 IvA0PSwgXNWqQ==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
+	Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+	Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe the HDMI port
-Date: Fri,  4 Dec 2026 15:39:34 -0600
-Message-ID: <179642032020.1328189.2611373806334607229.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v2] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux for DP alt mode
+Date: Fri,  4 Dec 2026 15:39:35 -0600
+Message-ID: <179642032030.1328189.15721121593787256355.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261109-t14s-gen7-hdmi-port-v1-1-1a691e6c180e@oss.qualcomm.com>
-References: <20261109-t14s-gen7-hdmi-port-v1-1-1a691e6c180e@oss.qualcomm.com>
+In-Reply-To: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
+References: <20261112-eliza-wcd-mux-fix-v2-1-ce7eedf47bb3@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,21 +71,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 09 Nov 2026 11:06:39 +0200, Abel Vesa wrote:
-> The HDMI port is driven by the third DisplayPort controller through the
-> DP lanes of the third USB/DP combo PHY and a Realtek RTD2171A DP to HDMI
-> bridge, with the HPD signal on GPIO 126. The USB3 lanes of this PHY are
-> not connected, the third USB controller only serves the eUSB2 port of
-> the fingerprint reader.
+On Thu, 12 Nov 2026 15:48:21 +0530, Balaji Kalkonda wrote:
+> The WCD9390 USB-SS mux routes the AUX/SBU lines between the USB-C
+> connector and the DP PHY, but eliza-mtp lacks the devicetree node for
+> it. Without a physical path for AUX, every DPCD probe times out and
+> the display never comes up:
 > 
-> Describe all of this so the HDMI port works.
+>   msm_dpu ae01000.display-controller: [drm:drm_dp_dpcd_probe [drm_display_helper]] dpu_dp_aux: 0x00102 AUX -> (ret=-110)
+>   msm_dpu ae01000.display-controller: [drm:msm_dp_bridge_hpd_notify [msm]] type=10 link hpd_link_status=0x0, status=2
+>   [drm:msm_dp_bridge_detect [msm]] failed to read caps
+>   [drm:msm_dp_bridge_detect [msm]] aux not connected
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Describe the HDMI port
-      commit: 30208f5a3806bdbb6ff237aa166a5b11f552b67d
+[1/1] arm64: dts: qcom: eliza-mtp: Add WCD9390 USB-SS mux for DP alt mode
+      commit: a9e0b6d124247f3096696d79ecd3a4ed09c39068
 
 Best regards,
 -- 
