@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363202;
-	b=k2RskRgEfBaH3UUPNwntjr3VYKUXEuxCl12g1IeNdQKWa4urZYFmimFE4+E6sMZwz1k4
-	 NvR/KvQN9CvjseK2wLAxaLfvoT9UJXSAzViz4tDhxp2qODn+K0U3CpCtZY2j1CNlezaqR
-	 /5/iDenFRFDGvqc+xvOz0zWQA6oIlQOj91/kOM+++i9uJ1G1deVP7zFFXY3ZuwwcfKuhS
-	 PhdMlEfSZk2k2FMW72DTJZbjAyaYh7Iq6YX0jCJSGFVC096bsS12jmZ++Mr4kdewhSfW1
-	 9BiScHarZvu8K10+WVlhdh2jLcSlB4TLpt7imlqBGj2yrKIl9Ri2NL8Git8e8TIsglA==
+	t=1796363205;
+	b=VgC5YXUlauwAzIA1G69UqgeBP0A/Rrbge5FRIUgqenLnTPYJqQmLEj+3oynlyi0oH9zp
+	 b1EbvPAfwehzLcuYrg5YffBrxlIk/zPzXSFa/R1s58gKn5u1pLqbIgRF9iHwJJ7INFPpz
+	 TcdsRL78qhyU0jUmBQ0wVPesddoOaP+y5haG+2NSE4NNl3auhcW93c2mY/dtsVdxsHqaV
+	 OeKwMqTEQxBpugEs1iPH9civGIws/wYLAwKswt4zaug2s6EopUHWd3zsdjqVsgFis/9J+
+	 k/OuINHiLhXcV4QaBbh2bhLy2VZrxo3TAzvHnBH2kjMMo1CLJ3PwUObRoxfltzQ885Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iGzjYYK2RrRv1SuL2YUffxkbeCFA16ZG+Je/ZdpQngg=;
-	b=LnA4y7bfkVGqXS87ACOT+GZS4vHrxNBCVpHznVlbdzIYOcUY+8jCv7sIVOQaVWOrrRI3
-	 CbkjfCkm4pyIf5q+1QNNFZ+9UxTWYRa8Yx0QN2YtPCAflEjVAhP8/vrx2pKSN3trZT5/e
-	 oH++W7ZpJHBWWSPmqOp78M5u8MEHBse5s02IzyNwupRljOauwh66jU1u/PY6ihBH99lxc
-	 O2V6G4kMBXRZUMMpRyJ1ft5VxQh1dDr9N7QrtGYWNEvqAa2JUgxiom57pVJZDBNRn00bX
-	 +Dd29djYEbkMneeFoeknN02dZ8jrW5ClU4aDlmIyOiDL67AZYpU8Hd3dUJrR+YcFDmQ==
+	bh=Xn5h80ZVIitL5U9Ih40sqb9brgltKvVHBo9bXWI/61E=;
+	b=wQidkUaCpOO29K9pghC+HBantE6dxzMlozdWq0zfYXGby7ujurH2WM3mXaxpYRdTBa0B
+	 fUGW1L1yeKb4qZBtVB9kBYzjBL7CKmyY+N6TizX5Ym4Q/njZwnvPmuUs4P1HE1EPsLSft
+	 5Tfy5x1NH6RZcrHDkp5GQl1VdQmFu2TCgRM78kmxLiJNDRnF9mk8T1xPLDOMfgSgUwvQF
+	 4XheJ8UbNbGuVN6O1lh5PCXUirt2Gv9EnGBUGALi3eIik+bDL6vixcutqL50fNHXQG7zz
+	 1bM/UqCcjVdG7xsz2P9TJC/ZgEHyy26iukQT+A5uG6eZnOR8II6LUElFWRFiL1J/PwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqwiq188;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCAI6EjT;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4A1606A33F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4A1606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9494606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9494606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gqwiq188
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so409871b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:46:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCAI6EjT
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so197282b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:46:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796363201; x=1796968001; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796363204; x=1796968004; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iGzjYYK2RrRv1SuL2YUffxkbeCFA16ZG+Je/ZdpQngg=;
-        b=gqwiq188BIPNHeupm9/fTt4AfSw+5F8+xRbJeqRw8XqfonfT/+ExkXUlK6vzqZLsMj
-         MMAFbMwPLUwrIMfe/noqCrGT6RN+3spFgrs9Xs1ZChgsDbBNQxpqVGH22SCv4n0SnDXM
-         zh6JdFuWaUiIToZPXOomjrAtQDpGuctmfMa+qIgyDmiziNiWDBkdbE4nr52Lc7Bap9FR
-         Ara1togOwzaOO8mad0um62M7qTizVrb/ElvwrCMBF7cuJmNf+P+B1LkSLMCg8MDFqIeK
-         37LSEaPe7dp4kWFzv7hhpfLYwDHjP3A3qV4U6f0uhuAPERhtUmJA/tticOgNCyffkvIH
-         GWzQ==
+        bh=Xn5h80ZVIitL5U9Ih40sqb9brgltKvVHBo9bXWI/61E=;
+        b=bCAI6EjT4yIGcpPaZjZEIqUuAvNVSnk2FMIKDfG1L8LZNAcVK7Oijt/TdLcp/bF7nh
+         W6ItqdmYVJVNjbOOaMj8igMbB/t+foJFr4qvhciklqB29LH7AzYmGeC5gnJtpoO88+ZT
+         oHH7j9148lyXgCVZGOKOKPpKPVthk2fCbp3UFRezPrpeqDH7P6tVacEygNjSEICflVbS
+         xny2mXlMpQkOteClfNA5PTqs3KhkGg2m9C1wxl2ZIl55S4IqdgBZGnxSsgyfhqBLZK/Y
+         M5asPGUim7Q08igC99zfQczTiDT3ZGMMxxbDiangzmevPKR80e87DGEuiLVaCi6hplb6
+         ExWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363201; x=1796968001;
+        d=1e100.net; s=20260707; t=1796363204; x=1796968004;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iGzjYYK2RrRv1SuL2YUffxkbeCFA16ZG+Je/ZdpQngg=;
-        b=WcR8FOn/8lw9BfefXv8ka4qU8XoaIGKnBsU86b0B3MxMZNKianxaTodVTosG2N7zNo
-         i9qwXaXSXh9Yrvse8ju2Fb6FhuchYayBsKIJlJZgTSn5KFXT7Ezzi7y3xkc4fhzxl/e0
-         SCHYR7cdBDE3XLdUiniu5qGLgBo5vADhEfcwVweTKbWk4qzHDPYYfJ/2I8JjzxNPYtUB
-         xAhtlqLybTAn+P5ZcuTJIbHF+LdxtBbmdEcClxUjzzAZh9GKDsrPNN8pHciNrtaTlO+U
-         62qtICvtVkfkrMS2h3fmx+UMGMYUcjEUhU43G4kMO23ihQhvpWefTKqJZsLznRsByuot
-         jiRA==
-X-Forwarded-Encrypted: i=1; AL+hErEkIFqjmoA0IH4Ve3B5unRwpFtH3WzkKgY6Fcd0P5WyIt61hq2JlWRlaKi6x9qDjCXpcubzQLQFJbkq1to=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86U9Vk1+rVVtoysgETy1ZZtOtFi7IkVeUGOT6EZKUyYu0XvDLb
-	GzS+lpAlz7jfR2EVI4vKvsxway95YkIjh5VAtGzNqRi5f7b+qxPjTocN
-X-Gm-Gg: AZFdTZeEGosxxHi4GGnSOkNnnndWNefewH4a+mooKaoOrHvVhh4RRQeyZtcGoPM+nj/
-	5LIYtXiad0MGRreJV6eBOnsiO8MgPAjoiwEDkWL2WPz45n+0HJi6nxAIWB+hjXugaNfx0TtPB3R
-	n/fU1KQxUsEfqNjN6qZTaAuwbd+XraeJl5UQFipDCmecA57+PPWoh3RjMDakt4CeqRuBQhnRnuw
-	AHM0uk7sYl7JbOQ26sJ/W5oPLMkB9LR/IE1Q1djQb1xlIlnBAoCJ/869vm7DoWJRtyUNvoan3R7
-	5t6R5g9mXqQ0w9/5zvLknqdqbgOR124GuSlVipUqn1B9qYhGBUUwLgQrugb8Z/LmO/3ob0DXhf+
-	teAkjSRAeeM2UQgAsd6OFBlGxD43lzlSNGdXmoeoGC7vQGBZ/84uPNgZeOJO9ifUxzAra61OtX8
-	QeclqEj0zWOvpfesn0RNMVALxsiZZ6WUbHLZdz1Nubx0iyRvDaeCObpmDTXO1ArFwu6SWn6uyK4
-	RYTAYffKTOpI1Pb0fuCBFSjtXT5Jm0xmAzwB3Q8GbU+AjKUHKq1IoWhwrUyV+gXGo5euHko0+ke
-	gQ3+sRTcJ/8HkFiOZ0HAcY+M9BBDClNW5Q==
-X-Received: by 2002:aa7:8891:0:b0:8a5:a8a2:95a0 with SMTP id d2e1a72fcca58-8de2e0e3863mr1152322b3a.52.1796363200773;
-        Thu, 03 Dec 2026 21:46:40 -0800 (PST)
+        bh=Xn5h80ZVIitL5U9Ih40sqb9brgltKvVHBo9bXWI/61E=;
+        b=iBjenXqi02JG8e3mmEl/SOINL5Xc4+2MYCyfWUF4tf4Pfu+1EBemKItT43/SiYJqsg
+         viiOIkukLr8a19CmfT/bmJs2PCVMbxzffXsu6fQYz0PU8NQEI+D9IKTmKdMhHcsikdgY
+         YC7yC95vZu/BAlZiLn9pcoICSqySOg0X1JoNEx/v44CbrSGLWMyxENIRYmJIoXtUwdnE
+         nZ29A9DzPBBDx6MDctUeeziGS5F1luzxya2EnJVKQl2GEC7klPvllBtPyMypfmZt97um
+         z5A80mxaq/gS83GZ8ANLOCOMhxFYJcTcCz6WMR/TI0QCQuMYTHXVtq9xJPHgV9xjC6jM
+         riNg==
+X-Forwarded-Encrypted: i=1; AL+hErGUISlgeIEb+02/3K4ERj2/gT4RCBIa9s8/iZcO2/RHxris9M8zi6gyB3apixVwJTDsfschwtE/97GzNDI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/f7b0eAoWwkz5XgPXHw9JA2tXMwvoO3nPG0JXVZeOv4xAIs097
+	2jhx3512dpUh7pWt8pC+gLB6XdZVg+SZJap0kMYrPgUA+z8SeVghDCG9
+X-Gm-Gg: AZFdTZco/0tX65u3K2PYapZgmNpyJtVh+unfVoHlGHBQnefJ9EmaprwHaD19r1tPZxn
+	uQ6CEpYvXu7vNk19GIC5RuqSoS1PSU4BIAup+I06uoC9UFCcF0IDn8m5j0T9FCRYClPJur1/vrc
+	1nyaogfHJr363Wqb9hNGX6oDL+KPwPPcn2VTMlSQ+Nj/l4zb6MMyFHIr3nhtEyJzx/qYmS7VikY
+	zzZZTXuZzYBWPXm5tpgi79JZW7UdFTSzPRVy4/FYPOJt0CKQ0uevD2nS3WYrOXsUoLV3qL6JkkQ
+	K+aXZvKXwr6DugPS0448jJwajoUTDeR14RD8ctJoeNPtE9+De83ZU9ZRe6HmQNSTCc+5e5zBJ2O
+	NT2scQfP5lhORkWl4fgwBKYjeEgReLUBzn/2GKBOy2vQLGy4/g38zVvAJxX/EgIEyhSQT3lAmUE
+	cerUty6iA8wjr4hAnuL0JabexAXp+HCV+jO/HkZHODuWPrCR3LcAcRcMWXyg42ptRXSxjHyI6IJ
+	d/egEcSS+OhSeqfIfIRVMOwkWY1qZmrB9ZA0u0lVM7HgGVAszZaaMEJRrSBllERfwNAnD3iq9Xn
+	vRSJfOM+fcVTSIP1txiHj/1AFClviCPlMg==
+X-Received: by 2002:a05:6a00:3d08:b0:8a0:58c3:8ceb with SMTP id d2e1a72fcca58-8de2e2e69demr1059445b3a.45.1796363204030;
+        Thu, 03 Dec 2026 21:46:44 -0800 (PST)
 Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm745490b3a.15.2026.12.03.21.46.38
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm745490b3a.15.2026.12.03.21.46.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:46:40 -0800 (PST)
+        Thu, 03 Dec 2026 21:46:43 -0800 (PST)
 From: Ping Li <leeonion.muyu@gmail.com>
 To: miquel.raynal@bootlin.com,
 	richard@nod.at,
@@ -87,9 +87,9 @@ Cc: tudor.ambarus@linaro.org,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v3 2/4] mtd: mtdchar: use mtd_alloc_buf() for the read/write bounce buffers
-Date: Fri,  4 Dec 2026 13:46:28 +0800
-Message-Id: <20261204054630.3443342-3-leeonion.muyu@gmail.com>
+Subject: [PATCH v3 3/4] mtd: hyperbus: accept vmalloc'd bounce buffers
+Date: Fri,  4 Dec 2026 13:46:29 +0800
+Message-Id: <20261204054630.3443342-4-leeonion.muyu@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261204054630.3443342-1-leeonion.muyu@gmail.com>
 References: <20261204054630.3443342-1-leeonion.muyu@gmail.com>
@@ -104,111 +104,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mtdchar_read() and mtdchar_write() so far rely on
-mtd_kmalloc_up_to(), which halves the requested size until the
-allocation succeeds.  Under heavy memory fragmentation a
-multi-megabyte read()/write() thus silently degrades into many
-small mtd_read()/mtd_write() calls, which is visible when the
-low-level driver cost scales with the number of transactions
-(e.g. drivers forwarding each call to a remote controller).
-
-Use mtd_alloc_buf() instead.  Devices whose driver did not opt
-into vmalloc'd buffers keep the current behaviour; vmalloc-safe
-drivers keep the requested size.  Also update the comment above
-mtdchar_read(), which still described the old mitigation.
+Both current hyperbus controllers fall back to a CPU copy when the
+provided buffer is not usable for their DMA engine, so vmalloc'd
+bounce buffers can be handed over safely.  Opt in to keep large
+read()/write() transfers in one piece under fragmentation.
 
 Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
 ---
- drivers/mtd/mtdchar.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ drivers/mtd/hyperbus/hyperbus-core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index bf01e6ac72931..0142cad65aee3 100644
---- a/drivers/mtd/mtdchar.c
-+++ b/drivers/mtd/mtdchar.c
-@@ -111,10 +111,12 @@ static int mtdchar_close(struct inode *inode, struct file *file)
-  *   FIXME: This _really_ needs to die. In 2.5, we should lock the
-  *   userspace buffer down and use it directly with readv/writev.
-  *
-- * The implementation below, using mtd_kmalloc_up_to, mitigates
-+ * The implementation below, using mtd_alloc_buf(), mitigates
-  * allocation failures when the system is under low-memory situations
-- * or if memory is highly fragmented at the cost of reducing the
-- * performance of the requested transfer due to a smaller buffer size.
-+ * or if memory is highly fragmented.  Devices whose driver did not
-+ * opt into vmalloc'd buffers get a reduced buffer size, while
-+ * vmalloc-safe drivers keep the requested size, so large transfers
-+ * are not degraded into many small ones.
-  *
-  * A more complex but more memory-efficient implementation based on
-  * get_user_pages and iovecs to cover extents of those pages is a
-@@ -148,7 +150,7 @@ static ssize_t mtdchar_read(struct file *file, char __user *buf, size_t count,
- 	if (!count)
- 		return 0;
+diff --git a/drivers/mtd/hyperbus/hyperbus-core.c b/drivers/mtd/hyperbus/hyperbus-core.c
+index 4d8047d43e48e..d61bd4fbc966a 100644
+--- a/drivers/mtd/hyperbus/hyperbus-core.c
++++ b/drivers/mtd/hyperbus/hyperbus-core.c
+@@ -114,6 +114,7 @@ int hyperbus_register_device(struct hyperbus_device *hbdev)
  
--	kbuf = mtd_kmalloc_up_to(mtd, &size);
-+	kbuf = mtd_alloc_buf(mtd, &size);
- 	if (!kbuf)
- 		return -ENOMEM;
+ 	hbdev->mtd->dev.parent = dev;
+ 	mtd_set_of_node(hbdev->mtd, np);
++	hbdev->mtd->allows_vmalloc_bufs = true;
  
-@@ -192,7 +194,7 @@ static ssize_t mtdchar_read(struct file *file, char __user *buf, size_t count,
- 		if (!ret || mtd_is_bitflip_or_eccerr(ret)) {
- 			*ppos += retlen;
- 			if (copy_to_user(buf, kbuf, retlen)) {
--				kfree(kbuf);
-+				mtd_free_buf(kbuf);
- 				return -EFAULT;
- 			}
- 			else
-@@ -204,13 +206,13 @@ static ssize_t mtdchar_read(struct file *file, char __user *buf, size_t count,
- 				count = 0;
- 		}
- 		else {
--			kfree(kbuf);
-+			mtd_free_buf(kbuf);
- 			return ret;
- 		}
- 
- 	}
- 
--	kfree(kbuf);
-+	mtd_free_buf(kbuf);
- 	return total_retlen;
- } /* mtdchar_read */
- 
-@@ -237,7 +239,7 @@ static ssize_t mtdchar_write(struct file *file, const char __user *buf, size_t c
- 	if (!count)
- 		return 0;
- 
--	kbuf = mtd_kmalloc_up_to(mtd, &size);
-+	kbuf = mtd_alloc_buf(mtd, &size);
- 	if (!kbuf)
- 		return -ENOMEM;
- 
-@@ -245,7 +247,7 @@ static ssize_t mtdchar_write(struct file *file, const char __user *buf, size_t c
- 		len = min_t(size_t, count, size);
- 
- 		if (copy_from_user(kbuf, buf, len)) {
--			kfree(kbuf);
-+			mtd_free_buf(kbuf);
- 			return -EFAULT;
- 		}
- 
-@@ -292,12 +294,12 @@ static ssize_t mtdchar_write(struct file *file, const char __user *buf, size_t c
- 			buf += retlen;
- 		}
- 		else {
--			kfree(kbuf);
-+			mtd_free_buf(kbuf);
- 			return ret;
- 		}
- 	}
- 
--	kfree(kbuf);
-+	mtd_free_buf(kbuf);
- 	return total_retlen;
- } /* mtdchar_write */
- 
+ 	ret = mtd_device_register(hbdev->mtd, NULL, 0);
+ 	if (ret) {
 -- 
 2.34.1
 
