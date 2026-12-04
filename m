@@ -1,72 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796347038;
-	b=qzm5IWqrvuzgaPkmbmkFfNmGUZeqJxUK3MXvfsRrlF70a4VSQu74XPPGYK0MoIQ0OiNi
-	 nILoMrfLY0TZBpmxi3nCLfcLpJnv+x+jipvvnzQyZ7Z6cthZNy7XRu+Kws7gKe8rA5XYY
-	 Sd5nmKBvFufYVPBrTz63Dr7trq/5+cg6bLXnOkRPBquA5BIEjtqaDiHcz9+hmQaw3lFKr
-	 6/0Oj9tWS5CZqTKvq44TMtddS+NOwItkKYVjEwj7zapmtgVSGR+99o98OMpgqkBTri9yW
-	 KfEr9LkzOOm85fjdIkRVtPn8shaojrbtTEaamsVznYuulX5X0q3zJdGxZD1R0w4mepQ==
+	t=1796347091;
+	b=yqS02YJCzAIzu+khbDnK01fF8xv4BQcxe9PTWsTdEkJR5m+XgvBYz0lYNLVToIwrIfE7
+	 kzrMaT8+GayKgoLbxVS+HA/HO26g+7W5UT7YhOdXx9yNGTnVVVVnsm/mQ0WaIWs6XCiEZ
+	 Jfrsh013+Q+LdtKYPHwQ31WCLBRqXDeFkGwtg2Q1X/GPjokYh4xRlrDkZpYsLZeLsWmj1
+	 BXXPw/e0s9Nf+Sq3IVzhwvUQAdIin621rvw4++mtrjwHBKGHj9Xj4zySidRYpq8qRxOfx
+	 To+goTVa/aVpORTLKGo9fNd25CQMSEGKvxJQTsfh1Wr6bK4bOGutz2fZ7zsd72bgLag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796347038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=af1kaO80YfHd46lClZ8d6uDGEaMU5toGDsbi17R56nk=;
-	b=ccGStGhKVEHrjY42csngszA5xQJypGsmR4QbD7n7Fs2viCGwqFW6uHhTpS52Hpp/DA1i
-	 ZFNAlHAYkDrShtweeRaqUX3xtKbFgRH4Mes2z+zMh3wN/Z0tTIHR60GM9pym0uj3qfZG0
-	 AA/L6v0KOmYhlpz3aMPeECu2GpooPRp4ceF6+aeZcyr0ryd5tfKSmCD+ZyZs092vrzr9E
-	 oztosvvZjJZL+GdHxXBkqC3wOCZTsQkZWChyLkQ4BpNuAstvtx2KLKAhfqjq4mPOzuBku
-	 6gfPbRdPHW8lyKMbpHzOxwFC0AcMwy6PIS88++ewg/jF5anQ89RfeQZ2OCapFoq92ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347091;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Ne3pasZBduzkL7545qPh/ZeRewWql1uaJeVTQi4yXZU=;
+	b=wqb/YZB3WWRfLu1F49MJfaVf6HW01FozNjUUDIBFu0cjmg50VHoFGfyiurQxLUJ2sS2N
+	 Fp59S6ddCNjUT/h0Jrj8fWd8RhRBl+3tZL43msX1Db8r74U+t1SR/1NrkJp7S5rPnY3xS
+	 tEEVgBtGsso7evo5pt/KPDhoqfRlHBs/AaIuERgcgtYMGXAilEXhrqUCk9eret8SJfJyM
+	 eQYEeF1OAwXiyHqGOtnSIWAdBePUo/DMeTATOYEbowvE7+fVMj66wxIsHBjK8KRqJ5KGa
+	 QX4mJ9exdWReByLR/4xx/4Oxyz7HtcjDt/8d1SZtbXJoe74K8fJuNInLtdzgiHcCqbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lf9qHSyB;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nIrr9Hr+;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B87606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B87606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A49D606A322;
+	Fri,  4 Dec 2026 01:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A49D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lf9qHSyB
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b56c696405so1184379c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:17:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796347037; x=1796951837; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=af1kaO80YfHd46lClZ8d6uDGEaMU5toGDsbi17R56nk=;
-        b=lf9qHSyB50cPWwTUfb3wBIj4PmN7DKFkoNhvAcsvt6dH8ppf/9sC/5ak6LwFL6tbMu
-         ZomsxCLjSKBlldM+5QZCqfRhPubv+rYu1qAZc/C8rRqBkE6P0OAqSrF0vps/p9TVvX/L
-         APSTsELJmgt9pqo7QcwxxX5z94MUAU0od+4yvLQwe4GV1IUMNre+Rc4FPiNVmcB3BeON
-         W/ODlpOqjuTFCvtqRZPZFgtEXPilD83v8k4EDOIjHWKLVdIvqArAX7UmogYxuiSGAA4I
-         dFULeNHFIb3UhYyttE8SEDWvWY76vEjLbm82fOotBfkS/5gLUiVBz6mjKpsC9MuxQlK3
-         8MUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796347037; x=1796951837;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=af1kaO80YfHd46lClZ8d6uDGEaMU5toGDsbi17R56nk=;
-        b=r9JHP9irSWfv6DwNnXmDBOu8RB1xS9RJkdsK6fA3SJixn/jgFv+GwQm5+ZRY/xwavr
-         T/aTHJ0nd0OR4qddKNdnFimzHS8Tc7qInvs7SflrpRA6VN1xeBhwsEHNp5vlWBEQDsi5
-         odBBPjizH7tCWADcK+1SFcleq3Yw2vdH4elTWupOWCHyOUE8Kw/639x4Q/3Q2JCwlZ20
-         VeHGvz8UDz1B/v17ohMy46iWaDwN1IKvXwu9BXFQ8MYbz08u2y7M0WaSQZi2IKnJsM3t
-         kAuW/D4zLPEYO5ilbJFI+79kZS9HIOkGzz7uGp8uSrA3FrvfXU4ShSjP3ycqaV+CqJ/h
-         2U2A==
-X-Forwarded-Encrypted: i=1; AL+hErHGXfUAmF7rDDlAcrU9N/RloOLEExivOPQliLQu2MEjKYdAeTpxgkCHtWilL55iJ0I4LzWUT05Ot5/5d6o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fXqeaeu5AJZfASHQv0ToLCQJvhGkhIzPp9f2DvvZntL62j3nZ
-	A3tQipayZ8RVQb6XbZ9ty76E6zHDUzLlBFhfPFEaaNceNVy+hw6tc4PD5uuxkI1UgkVZ2oR3LWJ
-	sL8c5LyQDxA==
-X-Received: from dlbur21-n1.prod.google.com ([2002:a05:7022:ea55:10b0:1b5:ce69:6bfd])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:451b:20b0:1ae:e0f5:2cdd
- with SMTP id a92af1059eb24-1b5d70fbfaamr598697c88.28.1796347036636; Thu, 03
- Dec 2026 17:17:16 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:17:14 -0800
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nIrr9Hr+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=Ne3pasZBduzkL7545qPh/ZeRewWql1uaJeVTQi4yXZU=; b=nI
+	rr9Hr+zo5peXO9oF6q7B0xjR+2nPWbqUZCI9Cmvu6NXAnfLnQKEH3hBYltqng41Z7YELRCQEEOX0d
+	YgGidJ8+5GOOheMpIMH+TOVv69QMIcaD5Tag5OMQOBAdk6eaLQ+pxk5JlY3ISb6MJ0L6ugoR/8f4+
+	bOZrP66tG7liBBY=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xZHvt-0038Ef-2A; Fri, 04 Dec 2026 02:17:53 +0100
+Date: Fri, 4 Dec 2026 02:17:53 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Arnd Bergmann <arnd@arndb.de>, Jason Cooper <jason@lakedaemon.net>,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
+Message-ID: <765b6606-a22b-4a03-a308-f42336fef91f@lunn.ch>
+References: <20261203205606.3905705-1-lee@kernel.org>
+ <20261203205606.3905705-4-lee@kernel.org>
+ <8d62ea51-d733-4720-b6ef-96ce81a3cbd6@lunn.ch>
+ <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,243 +69,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204011714.1956940-1-irogers@google.com>
-Subject: [PATCH v2] libperf evlist: Update group leader and nr_members in perf_evlist__remove()
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKxU2N8KdVR34K7nM68D8m5UMHkE4bpsW4OkCfYJSAdGO2ns=A@mail.gmail.com>
 
-perf_evlist__remove() deletes the evsel from evlist->entries via
-list_del_init() without updating group leadership or member counts:
+On Thu, Dec 03, 2026 at 04:05:36PM -0800, Rosen Penev wrote:
+> On Thu, Dec 3, 2026 at 2:11 PM Andrew Lunn <andrew@lunn.ch> wrote:
+> >
+> > On Thu, Dec 03, 2026 at 08:55:01PM +0000, Lee Jones wrote:
+> > > mvebu_gpio_probe() installs chained IRQ handlers pointing to the
+> > > devm-allocated mvchip structure, but neither sets suppress_bind_attrs
+> > > nor removes the chained handlers on unbind.  Unbinding the device tears
+> > > down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
+> > > remains registered.
+> > >
+> > > Register a devm cleanup action after installing the chained handlers to
+> > > clear each bank IRQ handler before the IRQ domain, GPIO chip, and
+> > > mvchip are torn down.
+> > >
+> > > Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
+> >
+> > Does this bother anybody?
+> The issue is, Sashiko is enabled in most places. If not merged, it
+> warns on other unrelated patches, preventing merging for small
+> obviously correct patches.
 
-1. If the removed evsel is a group leader, remaining members in the
-   evlist keep a dangling leader pointer to the detached evsel whose
-   list_head now points to itself. Subsequent group walks such as
-   for_each_group_evsel() in evsel__group_desc() then spin in an
-   infinite loop.
+I'm not saying it should not be merged. I'm just saying it should not
+be submitted to stable. The stable rules say:
 
-   This can be triggered directly on hybrid x86 systems (for example,
-   with cpu_core on CPUs 0-15 and cpu_atom on CPUs 16-27):
+   It must either fix a real bug that bothers people or just add a device ID
 
-     $ perf stat -C 0 -e '{cycles,duration_time}' -- true
+I expect this patch to be merged into gpio-next, or whatever it is
+called in the GPIO subsystem, and then into -rc1. That should stop
+Sashiko complaining.
 
-   The parser regroups this into '{cpu_atom/cycles/,duration_time},
-   cpu_core/cycles/', __perf_evlist__propagate_maps() removes
-   cpu_atom/cycles/ because its CPU intersection with -C 0 is empty,
-   leaving duration_time->core.leader pointing to the removed
-   cpu_atom/cycles/, and evlist__check_cpu_maps() hangs forever in
-   evsel__group_desc().
-
-2. If the removed evsel is a non-leader group member, its leader's
-   nr_members is never decremented, leaving stale group sizes.
-
-Update perf_evlist__remove() to dissolve the group (making each
-remaining member its own leader with nr_members = 0) when removing a
-group leader, decrement leader->nr_members when removing a non-leader
-member, and reset the removed evsel's leader and nr_members. Dissolving
-rather than promoting a remaining member avoids promoting a
-non-perf_event_open PMU event (such as duration_time or user_time in
-'{cycles,duration_time,task-clock}') to be the leader of kernel or
-software events, and avoids losing leader-only metadata such as
-group_name.
-
-Add unit tests in tools/lib/perf/tests/test-evlist.c covering direct
-removal and empty-CPU map propagation removal for both group leaders and
-group members.
-
-Fixes: f7e36d02d771 ("libperf: evlist: Fix --cpu argument on hybrid platform")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Changes in v2:
-- Dissolve the group (setting each remaining member's leader = self and
-  nr_members = 0) instead of promoting the first remaining member to
-  leader, avoiding promotion of non-perf_event_open tool PMU events to
-  leader of kernel/software events and avoiding lost group_name metadata
-  (Sashiko).
-- Update Fixes: tag to f7e36d02d771 ("libperf: evlist: Fix --cpu
-  argument on hybrid platform") (Sashiko).
-- v1: https://lore.kernel.org/linux-perf-users/20261203221656.1581722-1-irogers@google.com/
-
- tools/lib/perf/evlist.c            |  16 ++++
- tools/lib/perf/tests/test-evlist.c | 114 +++++++++++++++++++++++++++++
- 2 files changed, 130 insertions(+)
-
-diff --git a/tools/lib/perf/evlist.c b/tools/lib/perf/evlist.c
-index c1c5b0684eed..1baa6691d7b6 100644
---- a/tools/lib/perf/evlist.c
-+++ b/tools/lib/perf/evlist.c
-@@ -188,8 +188,24 @@ void perf_evlist__add(struct perf_evlist *evlist,
- void perf_evlist__remove(struct perf_evlist *evlist,
- 			 struct perf_evsel *evsel)
- {
-+	struct perf_evsel *pos;
-+
- 	list_del_init(&evsel->node);
- 	evlist->nr_entries -= 1;
-+
-+	if (evsel->leader == evsel) {
-+		perf_evlist__for_each_evsel(evlist, pos) {
-+			if (pos->leader == evsel) {
-+				pos->leader = pos;
-+				pos->nr_members = 0;
-+			}
-+		}
-+	} else if (evsel->leader) {
-+		if (evsel->leader->nr_members > 0)
-+			evsel->leader->nr_members--;
-+	}
-+	evsel->leader = evsel;
-+	evsel->nr_members = 0;
- }
- 
- struct perf_evlist *perf_evlist__new(void)
-diff --git a/tools/lib/perf/tests/test-evlist.c b/tools/lib/perf/tests/test-evlist.c
-index 10f70cb41ff1..1403e04ae212 100644
---- a/tools/lib/perf/tests/test-evlist.c
-+++ b/tools/lib/perf/tests/test-evlist.c
-@@ -20,6 +20,7 @@
- #include <internal/tests.h>
- #include <api/fs/fs.h>
- #include "tests.h"
-+#include <internal/evlist.h>
- #include <internal/evsel.h>
- 
- #define EVENT_NUM 15
-@@ -571,6 +572,118 @@ static int test_stat_multiplexing(void)
- 	return 0;
- }
- 
-+static int test_remove_group_leader(void)
-+{
-+	struct perf_cpu_map *cpus;
-+	struct perf_evlist *evlist;
-+	struct perf_evsel *e1, *e2, *e3, *evsel;
-+	struct perf_event_attr attr = {
-+		.type	= PERF_TYPE_SOFTWARE,
-+		.config	= PERF_COUNT_SW_TASK_CLOCK,
-+	};
-+	int count;
-+
-+	/* 1. Direct removal of a member and then the leader. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	e3 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2 && e3);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__add(evlist, e3);
-+	perf_evlist__set_leader(evlist);
-+	__T("wrong initial group size", e1->nr_members == 3);
-+
-+	perf_evlist__remove(evlist, e2);
-+	__T("removed member leader not reset", e2->leader == e2 && e2->nr_members == 0);
-+	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 2);
-+	__T("remaining member leader changed", e3->leader == e1);
-+	perf_evsel__delete(e2);
-+
-+	perf_evlist__remove(evlist, e1);
-+	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
-+	__T("remaining member not dissolved", e3->leader == e3 && e3->nr_members == 0);
-+	perf_evsel__delete(e1);
-+
-+	perf_evlist__delete(evlist);
-+
-+	/* 2. Leader removal via empty CPU map intersection in propagate_maps. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	e3 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2 && e3);
-+
-+	e1->pmu_cpus = perf_cpu_map__new("1");
-+	e2->pmu_cpus = perf_cpu_map__new("0");
-+	e3->pmu_cpus = perf_cpu_map__new("0");
-+	cpus = perf_cpu_map__new("0");
-+	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && e3->pmu_cpus && cpus);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__add(evlist, e3);
-+	perf_evlist__set_leader(evlist);
-+
-+	evlist->has_user_cpus = true;
-+	perf_evlist__set_maps(evlist, cpus, NULL);
-+
-+	count = 0;
-+	perf_evlist__for_each_evsel(evlist, evsel) {
-+		__T("dangling leader pointer", evsel->leader != e1);
-+		count++;
-+	}
-+	__T("wrong evlist entry count", count == 2);
-+	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
-+	__T("first remaining member not dissolved",
-+	    e2->leader == e2 && e2->nr_members == 0 && e2->idx == 0);
-+	__T("second remaining member not dissolved",
-+	    e3->leader == e3 && e3->nr_members == 0 && e3->idx == 1);
-+
-+	perf_evsel__delete(e1);
-+	perf_evlist__delete(evlist);
-+	perf_cpu_map__put(cpus);
-+
-+	/* 3. Member removal via empty CPU map intersection in propagate_maps. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2);
-+
-+	e1->pmu_cpus = perf_cpu_map__new("0");
-+	e2->pmu_cpus = perf_cpu_map__new("1");
-+	cpus = perf_cpu_map__new("0");
-+	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && cpus);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__set_leader(evlist);
-+
-+	evlist->has_user_cpus = true;
-+	perf_evlist__set_maps(evlist, cpus, NULL);
-+
-+	count = 0;
-+	perf_evlist__for_each_evsel(evlist, evsel)
-+		count++;
-+	__T("wrong evlist entry count", count == 1);
-+	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 1);
-+	__T("removed member not reset", e2->leader == e2 && e2->nr_members == 0);
-+
-+	perf_evsel__delete(e2);
-+	perf_evlist__delete(evlist);
-+	perf_cpu_map__put(cpus);
-+
-+	return 0;
-+}
-+
- int test_evlist(int argc, char **argv)
- {
- 	__T_START;
-@@ -583,6 +696,7 @@ int test_evlist(int argc, char **argv)
- 	test_mmap_thread();
- 	test_mmap_cpus();
- 	test_stat_multiplexing();
-+	test_remove_group_leader();
- 
- 	__T_END;
- 	return tests_failed == 0 ? 0 : -1;
--- 
-2.56.1.915.g69d5ec7298-goog
-
+	Andrew
