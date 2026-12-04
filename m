@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370159;
-	b=hxy07cuecA3nU+R80MV7TDvHkaPqKNoyPwMAuijYJEmjVhurCp1fmL/Ln8fp7BeIKmzB
-	 rEuJkvi8IlxLYhdXmL8FuyldVPOQ2FSl/hgk+k/Dl2JCApGr+qI/1FOCOe8sVbLi2x0Em
-	 G3+peJKjAmc3302qO8IkrtRyMbO96PSsiCEAg9Eyr6o3ZsB3uNaA9v99Wrk0vinhK5+k8
-	 d4UgHcRPTqf7Kvo9u9dFRvB2rbYyU08Oy3FXjlOBC3R+PppJ5YmTk4VLDAeEGhLbFdtXq
-	 JnHuujB5OiRiAVU9hI+ysU79UZH4jXHuMYisnDLdCHCpCE6uG1rZHL/6ibcbHv4yaqw==
+	t=1796370174;
+	b=mzavuK+PAepRQ15tz5tk0TTzew6ZAjkmh+LYkx/uQ2LwUellcdAFTsc81FqMpX3psl2h
+	 P8othXwKnLhoN7bxZYAP/QQmMx3o88tNBH5LCW/sJczfTTZJGAE53pqoI++D6+TkMW/Kb
+	 jmTbg5maI7VNSR6L2wUtnOtz66mJPPrTVdHSttTlUpISuI/j5CYzXCfbqQAAosVh3Tsue
+	 JHi3iNhM0s3+FkxtlZSm1UbRAl3/UdZtBOcEpA156HmnsykLw7TG5fjV8Zxj1DXqwgmR3
+	 lpFMopNJHKX/ZeI7EMHW994JMcX2RHIOiEuMftulHImLHCekhe6IlxHEH95Dc1PKNng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370159;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc;
-	bh=ce5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=;
-	b=o4Vw6xbjxJUndyY0iQ10ywr4NnrJFYlswmcX+zIBl7L4Ees5oQHorB+7nI9UuzGv5SFj
-	 uRbOR47cXpF6rg8ndi0PqBQsb1Ao1Ec0S31ocqAI6yitdU6a4KZDkTK+sLsLBHbrmvTpU
-	 c2RZhvwrde6ZKKFY8Mx80jGdKDeCJBDU7FIp+LDiLbnabWXx4T4PEEFJViX+YuIw/MbmC
-	 JCFD9c9hnSI3/Hr7crQKEvIAIrJjLv5nBGWBn9HvaCYzcCOfHGB6JBdJC5PjicX0Hns8R
-	 6dwfu2TfJ8T4F1jmwN7uBnAJJoZU2WXQvXbzzsGxpsQyMW9JzPTRUoDBjsQ7Gh/+jWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370174;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fi7cBU7q/EuTrcaXKqXCe2V1mK/Q4KTl/maR5z2X7Fo=;
+	b=JHxLi6s+9I7y59ovSdPznVUEb4b1WQPds9AIMzig9wl1PujE83Z2+vxSj53okYggXqJ9
+	 bEhgrrXB4knN9XNM3OyZmI1JOdl2Wj/demjI+AFMto6iHWp/4MOrQf33XjiyJUSRcaObd
+	 lIngnY8jTb8fQEXIOgft+kOV5dz6qiLQQ1jigbsneCCVAFeLu4AaSV4o02ewZ7K9N9Yj8
+	 Yd78AdPc0njG/CqqP5xD70VeJPdGR0NN8jo5bxu/p76uTyEnzLYmNLRvkg4D+aQHt+8vS
+	 LtRgmuyi03+nTDpEfA5DLGOfa99rr1k/ji/4ubG3J4cRDKrt4MnCqZF8HEvudOX5JmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=kWEIPEW7;
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5Ds2Gya;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B36606A322;
-	Fri,  4 Dec 2026 07:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B36606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57AF606A32D;
+	Fri,  4 Dec 2026 07:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=kWEIPEW7
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B47WCNr426183;
-	Fri, 4 Dec 2026 07:41:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=c
-	e5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=; b=kWEIPEW75xrE0bPvg
-	39bjWiToGMSfY5iStylKlxR33il51MT6ZBP8SblfmSlmmLs5or+5CbpdMtvnhIO1
-	00XExGiOnKkDN/ktnfzxD5nucY+JDxp6S+RpMY3nHz7EgUFzqUhyEW11US3r8+Y1
-	y2Qo7DT/H0+OMwGOWGV8WM+6Q9zOaRkJJJx3BDuz9YzXLAU6IJAx+jRgS/kSxSPG
-	q7hGGzPSoVgi6EHn7Z5+5FT7o8xjJkq/Xl5spWfPOu+n3mMXiP3bEqyXRhLJcBO0
-	11XpV55tSpFdbRqaUvMTVUTO7j3vKQG6r4iOPKDbrgHwsy3zLit6QJ3sAeKGLaGg
-	xhXwQ==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jaud71195-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Fri, 04 Dec 2026 07:41:51 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 07:41:49 +0000
-From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Fri, 4 Dec 2026 09:41:27 +0200
-Subject: [PATCH v3 1/6] drm/imagination: Remove get_fw_obj_gpu_addr()
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5Ds2Gya
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9F7A1F00A0E;
+	Fri,  4 Dec 2026 07:42:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796370174;
+	bh=fi7cBU7q/EuTrcaXKqXCe2V1mK/Q4KTl/maR5z2X7Fo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j5Ds2GyaEOkq0orQtH3YXXImSmzkHlSqfe/eDdC7fNo+ZNHSX5w1K7VoOeDp0QYkZ
+	 +QNNYNlQVI9gnBkONQuFddCDGr2ucj8dyjmrIOqZLs9R/4NGhCWbK5L5B7a5Fou9de
+	 MmnMxocRptmoOFBPWHrJ+KNhUdkmwN7j5Viwaj9wDtXMXnzxnBIYNuyIsGc4Q9YOx0
+	 q3iYuLJRBOlkS9Wnl2GWCUalObTPtyN+R7KZaMSdYwA4ip4ZN7cJXOhDWVmP+sSAuj
+	 q/D4prI7Gy036PlShbxgzxC/j0qbS9Csm1vNuTzKV06wR1/VcrYXXqw3UQb2s55f/D
+	 chnbu7KyiwvOw==
+Message-ID: <68eb8bee-1ab7-483d-a589-8dbd65ef3e64@kernel.org>
+Date: Fri, 4 Dec 2026 16:42:51 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,99 +51,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] dm zoned: handle labels that are not
+ NUL-terminated
+To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Hannes Reinecke <hare@suse.de>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261203090240.1180833-1-x-professor@outlook.com>
+ <20261203090306.1181043-1-x-professor@outlook.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261203090306.1181043-1-x-professor@outlook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-b4-commonize-fw-segment-loading-v3-1-84b4435fb634@imgtec.com>
-References: <20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com>
-In-Reply-To: <20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com>
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Paul Walmsley <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>,
-        Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva"
-	<gustavoars@kernel.org>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-        <linux-hardening@vger.kernel.org>,
-        Alexandru Dadu
-	<alexandru.dadu@imgtec.com>,
-        Matt Coster <opensource@mtcoster.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796370107; l=1492;
- i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=8iH000nnA3gLzcQQjDaJ6UCxN6ehPOwjRAQyE4EjKEM=;
- b=YftpVptLRCe1L5x5vJJNR/4aRHHRlPiLg4jWGkDtut02oKFxJeRcu3YuZrM1mVxsGNI834BTc
- a1LcfyH7MSCDx3iHXt1jrZfpQ5TMYhC62X79JO2B9UXAmwU/8RJUtB8
-X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
- pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX69h3PHk3ts+J
- a/qZ+qPFhrvBM95AVOTVsRwvQGUaMJeXLFKT5sKmTN3dk7UP8Nxr5lQ9YcBqvcWWhfegA0ZBqhS
- VvvGeJP1u/gNFYASGQxi6YHIFlNb0PI=
-X-Proofpoint-GUID: KuD0h364mvrimXD01QpvFMK1ZARHv-Pz
-X-Proofpoint-ORIG-GUID: KuD0h364mvrimXD01QpvFMK1ZARHv-Pz
-X-Authority-Analysis: v=2.4 cv=f8fdl+yM c=1 sm=1 tr=0 ts=6b126ebf cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=IP9JAmHCEJnWvg-4tKgA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfXyw/tT/dW8Fby
- 4y8HsCObZPY/q7eSlPhNpSqAB7DpCpPwcOyRtAl1kuKfVo5kaX45NYrGgizKLxI2NJN42PZYAWn
- bLOn5tkhtPf52Dg9kTnl9Uj57yH9wQNonxD0TbcUj7Eb0BeGlN/kb5YUmv2PhjxTNdzMoiITkgX
- MLxRcoFwVIinH2RVKUQSZfASnpo07DeazS+96EdbhdbESY7NXBOD8fOK4Lg2wmfmIZyNk5JwfIP
- QzXRa+iE/kP9Pzabjr9NBjdiiWetZfG2fWA7yI4V7sgY/cwhgTs+G8rXjZvYmskUaFoQKANTRtC
- WurwBIKE6r9SnxPwqRSfez2HIBvfu1EIXP4sOYwBDoQ51XLOIuBsbtSglJiavmYxbdLm6JkOA6p
- flGSzPclBRhjY9+9936SDBd9ZZlBm8IRfKE9MkM2lP/52DEtgbbhMZWH4eoq+gke8Y6Mf4DD+Ex
- ccOQT23guOaz/i/4dVg==
 
-From: Matt Coster <matt.coster@imgtec.com>
+On 12/3/26 18:03, Yingjie Wang wrote:
+> If the label in the superblock uses all 32 bytes, it is not
+> NUL-terminated.  It is copied to zmd->label, which has the same size and
+> is used as a string.  With CONFIG_FORTIFY_SOURCE, the next call of
+> dmz_check_sb() crashes:
+> 
+>   strlen: detected buffer overflow: 33 byte read of buffer size 32
+>   kernel BUG at lib/string_helpers.c:1044!
+> 
+> If the label does not match, it is also printed directly from the
+> superblock, which can read past the end of the block:
+> 
+>   BUG: KASAN: use-after-free in string
+>   Read of size 1
+> 
+> dmzadm 2.0.0 to 2.1.3 create such a label by default if the name of
+> the device has at least 28 characters.
+> 
+> Add space for the terminating NUL byte to zmd->label, so that labels
+> of up to 32 characters are supported, and limit the length of the
+> label that is printed from the superblock.
+> 
+> Fixes: bd5c40313a14 ("dm zoned: metadata version 2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> ---
+> v2: Fix the commit message, the code is unchanged.  Volumes with such a
+> label from dmzadm 2.0.0 and 2.1.3 (28-character device name, single and
+> two devices) now load and work; without the patch, they hit the strlen()
+> BUG above with CONFIG_FORTIFY_SOURCE.
+> 
+>  drivers/md/dm-zoned-metadata.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
+> index 64e0edaa0044..04ae8e2b3627 100644
+> --- a/drivers/md/dm-zoned-metadata.c
+> +++ b/drivers/md/dm-zoned-metadata.c
+> @@ -145,7 +145,7 @@ struct dmz_metadata {
+>  	unsigned int		nr_devs;
+>  
+>  	char			devname[BDEVNAME_SIZE];
+> -	char			label[BDEVNAME_SIZE];
+> +	char			label[BDEVNAME_SIZE + 1];
+>  	uuid_t			uuid;
+>  
+>  	sector_t		zone_bitmap_size;
+> @@ -1026,7 +1026,7 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
+>  		}
+>  		if (strlen(zmd->label) &&
+>  		    memcmp(zmd->label, sb->dmz_label, BDEVNAME_SIZE)) {
+> -			dmz_dev_err(dev, "mismatching DM-Zoned label, is %s expected %s",
+> +			dmz_dev_err(dev, "mismatching DM-Zoned label, is %.32s expected %s",
 
-This is just a duplicate of pvr_fw_obj_get_gpu_addr(); use that instead.
+The copy of the label is at most BDEVNAME_SIZE, so the +1 char is always NUL and
+this change is not needed.
 
-Signed-off-by: Matt Coster <matt.coster@imgtec.com>
-Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+>  				    sb->dmz_label, zmd->label);
+>  			return -ENXIO;
+>  		}
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 38a91dcb66cb..74a0e4d255c3 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -357,14 +357,6 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- 	*boot_conf_ptr = boot_conf;
- }
- 
--static u64 get_fw_obj_gpu_addr(struct pvr_fw_object *fw_obj)
--{
--	struct pvr_device *pvr_dev = to_pvr_device(gem_from_pvr_gem(fw_obj->gem)->dev);
--	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--
--	return fw_obj->fw_addr_offset + fw_dev->fw_heap_info.gpu_addr;
--}
--
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
-@@ -384,7 +376,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- 		 */
- 		if (layout_entries[i].type == FW_DATA) {
- 			u32 seg_id = ROGUE_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = get_fw_obj_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
-+			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
- 
- 			seg_out_addr += layout_entries[i].alloc_offset;
- 			seg_out_addr |= seg_out_addr_top;
 
 -- 
-2.43.0
-
+Damien Le Moal
+Western Digital Research
