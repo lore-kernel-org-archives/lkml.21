@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346317;
-	b=owDD0Q4ncoBhChUAv9DzMmXvOe+BdHR7YWtJJJeebcdfz0WF8cIBBqKKIvIdF4CVEKPc
-	 EzHTDe4j9duJATjYp5kL7KpGWbSjGQoB6O3MJkTmbz4Kz5n3yMfF+B0OHLlg5kiOoyF4W
-	 6GU15cP+gnKJdN1bF/ToTbnqPvjK95tsz4E0c1jCs4vmmGGRymT1WQzjwi1szOqtvq7y/
-	 zFyxXgpTDLw4FlJDKAT6m8FpiXALn2eRTif+AuCTfcKTCinaY3/g+aAZYmdrnh8y9WfJ7
-	 pQcPN2zpXRH6v2IoF9PTlzBvlkoob5HL53YKZhaLMHu8PupGTgWljcCruKt7vUOhfaw==
+	t=1796346319;
+	b=FOKRq/JBqJ/QNtVEkeDmH/Sr9/BVJV8XBqOD0Fzcu5sMq+sxufj+SeRQzVPHPfvLn0QR
+	 wyKjAI4c6fFDc8LG+JlqlzuwSetg7K3jEbhu7qKbtKuZxyCLTVr7t3O1FTjKpPvlX1M44
+	 tN5Zp8NQiqZ7kJQt31nD19Y8K6HW4grR/xr3Dp5yZKHqVOajevtEH/x0+B2xrX/q/OH7U
+	 9zOAhCmDcsYFLrlSqMIZ1hxyQ0xzYx6iI6wAaQRQDiKqpODsFp69tpaQ07q4xP91Yu/mv
+	 lvJaJBiai/R+iMne+icp/T8lC1yZb/dxvgWtPrOxhPy1HyI8hXnbpL9vrgTipJlsncw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=pNRzuOld8S7Zj9CzdQPAd8+i0ocA+GwN0BelyKxr0eM=;
-	b=RgSVhMziAZwUaViqSMSe4u0MhWKPvhIjzjbY0dheKp+kA+AJIjLiIMyWh6vy0ziKRfHf
-	 X53+jZdJ0B90u6uI6o+XIJy8bp+CbZmn3b6nPxqXQHb+aYndt9oDWF5+SfzhzeU3Tcgoz
-	 f5eqX2qo+8D1ZWIAVS7ApbK8dcz3h5LLuCIgSoW1E9666LmMf7n0kouSa4lL9AQO+HKwl
-	 aNUmb3K9ki/NqwuQiT930z/iigCN0kFkKeTRLy1dKaeSXvmVBFfgJPfF9FltXn+E7S8CH
-	 kJAAwWBgHz1wKNKyitsJsEP5QKhiGMRrQtQpX/sdPYFHaVgR8URAYPI1L+VWiSvKSOQ==
+	bh=OvO3wNT8w0S2B58hqOAT6YoXfIlpKllo5MZQKFi/+HA=;
+	b=j7j6G2w3sv8qIuSidKuaHNhB3n/LsjxQD9f7QAvnLWFzdRfp4YeiCsgYbGcPj7yfPziO
+	 kMogytPQ0UMY2HPUYyGVt4lXWp0jOeKsoviO7/2bn3TTG0QHsBmoFcKY2ZUKpscbvOkt/
+	 GeL8/oVqM0B2n2zi6XaHtVxvX+wudqwCnjqKVeme+OO8clhrVhmaChv8PGUByQg5Q9FPN
+	 rM+YC5mnKrSfKeqDS+/4aJXr4U6Oq8FQlkMZZMsJt4MFkA4M/bH5Qh9I4/C4TBHQwWHIY
+	 43hUwfCbJd1zjm3429bbZPvrrBzgBTJKHFfS44krudZsypqGxaWcN/mNC+WBIQfupTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKJJre9z;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDPM4OoH;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B076F606A697
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B076F606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96951606A33C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96951606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZKJJre9z
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38751f8cc15so672087eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:05:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDPM4OoH
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so986819c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:05:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796346316; x=1796951116; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796346318; x=1796951118; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pNRzuOld8S7Zj9CzdQPAd8+i0ocA+GwN0BelyKxr0eM=;
-        b=ZKJJre9zQLXaFAYilljFUyW6M4IlHqbG+RYKsg/UYaJwSWv92fCAOXIXNLCzY1DFI+
-         rEPlWGNeXeM3SZV0FGMP53s013EPmokoYCdX9bjWpZ/L5oTkQPoDoo0LqX9j6t6W8OpT
-         23bqdGuBc77IeWBJucnvmz9NplP4S24pxwCQWDvo2tNbrFvQrkusJuGxDrFYbY5I7RQX
-         tEiqHXF18b1S/fOPOiZuSKvhhdJO1528DmgMu31reqAJsnuRV4XkJt2E1foLLxpTk1+8
-         cFFnOlb5Td41JBEEIFMCXbwJvFgR3RWRNVTDWU4Lwo+GT8sRBqyaanpvimgzCvbH8R8N
-         NbZQ==
+        bh=OvO3wNT8w0S2B58hqOAT6YoXfIlpKllo5MZQKFi/+HA=;
+        b=LDPM4OoHWMm/lsg8oiPtmywXf0tw4RsW5nSHZgKXLEO6hB+BLA7+iVl1O1+pxrfAHK
+         ZvHUgneLv/zd1xll0sRbv9X4rtec/FIHdnCKbxBUJzOC4INlBHxWMV+xRJL946dau4j5
+         zaG4FNNBQwXIvKSUcNAh/uK6szaefwpIxLfu2tfM9PXj4o8Edn23wAqARAXFSU1FM9La
+         hexdxAUkJbqYWRyyxXv6DI6+05BEJ7GS5JCU9Dj6vksl9F8dJUH+YNoLcE81SO0Ch7Nj
+         sT1qYvNqG6SKrNM/U9yTibObyx93Jn4KCeeipZVwx740GE/5WgqkDr546DWufnAWCDPq
+         HToQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346316; x=1796951116;
+        d=1e100.net; s=20260707; t=1796346318; x=1796951118;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pNRzuOld8S7Zj9CzdQPAd8+i0ocA+GwN0BelyKxr0eM=;
-        b=ukm1ds0zbOfwM6W36YIfn6JBpR096uw6cI1tpgoRnJHq/5uLg7nvSWz5kInPSHiNUV
-         Uybkuh6KPoxJhlAQ0hPNbvI85LxKM5rLaINF7ezX6XG5u/A/KvfGUIcef/vBoAeOXkY+
-         Aqe5pG7wcM1taHvZewcYSlItT8san2CdRrMIlTDkbM6ME44+3tTaan8uNKaPAh0k9ILG
-         AkQnMHvTrIsaUrs2QjsSvY5OQOhCe+dhLzqu7uQgE5ug71d9aMdYreDOnw/5+9UGmP6I
-         i5xYWvAq7Ssm85/qss5kIIgux0VfuN4H0fLhQtKssY2TfHfH7O6u/ScWVu8vC6rZEu2N
-         dnPA==
-X-Gm-Message-State: APuU4Z/4du43WdEyD7OZbvVNUO4h12cRlKEmKNDim6cMutmAygisuen0
-	euPdlMdce8YWf9zMd49XOeGry71v0+E+rtGOCPyD4SwyBhoE5JvOZm9sDgN3yviU3tv2aLMXvRa
-	YSbp2ZLsPaw==
-X-Received: from dylq9.prod.google.com ([2002:a05:7300:5989:b0:387:4468:72c7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:42ce:b0:387:51d9:4b39
- with SMTP id 5a478bee46e88-3875200df34mr472465eec.3.1796346315253; Thu, 03
- Dec 2026 17:05:15 -0800 (PST)
-Date: Thu,  3 Dec 2026 17:04:50 -0800
+        bh=OvO3wNT8w0S2B58hqOAT6YoXfIlpKllo5MZQKFi/+HA=;
+        b=vroTMYErHU2rYVJ7oTUXgcg9AIDUrIqBX+iN5WazQtRjOVG+iiViTT+J5+WGX4mC2o
+         9LhD8Y4JORwAmicc3nWeVamsSOts6LHXRSNG/3YQf9ufOTdkZkYhowu6bEWMwhMLZfsr
+         UQpmLdiQAeWFDE8GPNY186HLRjumTd9zBGI5/sR3HGs48sNdg56C916f11BlxmscwYCI
+         Z+H30qNVoRSrGkS1ud0WW78e8eH1h7IdD1qh1Epa9BRZ5laMSk2b/IETye6LRIELrhYW
+         tNJF/5iixTUiPtqUTqOt39xrzIP8tMumgsWQNYI75x2YtqfWDrdvZ6DHR01NoVG3Kd/9
+         4jqg==
+X-Gm-Message-State: APuU4Z+2WRdxx+NdsPhVtUa+XsNPF03aJa/Ju9AwVyz49F7pWh9tRPHc
+	Oog4iusda1Eoa/yJomFseh/mpEiJYE/jZpBz3pDYYw8gElm7t/edhQgdPzjBlpdGroTqPlwVb6j
+	IuCyxSHQMpw==
+X-Received: from dlgn22-n2.prod.google.com ([2002:a05:7022:b196:20b0:1b5:6bce:2046])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4213:20b0:1b5:888a:a1a4
+ with SMTP id a92af1059eb24-1b5d70e42b3mr586276c88.19.1796346317459; Thu, 03
+ Dec 2026 17:05:17 -0800 (PST)
+Date: Thu,  3 Dec 2026 17:04:51 -0800
 In-Reply-To: <20261204010452.1937224-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -79,8 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204010452.1937224-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204010452.1937224-6-irogers@google.com>
-Subject: [PATCH 5/6] perf bench synthesize: Add --procmap-query option
+Message-ID: <20261204010452.1937224-7-irogers@google.com>
+Subject: [PATCH 6/6] perf test: Add test comparing PROCMAP_QUERY and
+ /proc/pid/maps synthesis
 From: Ian Rogers <irogers@google.com>
 To: linux-perf-users@vger.kernel.org, acme@kernel.org, namhyung@kernel.org
 Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
@@ -88,25 +89,31 @@ Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com,
 	dsahern@gmail.com, andrii@kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add a --[no-]procmap-query option to 'perf bench internals synthesize'
-so that synthesizing mmap events using the PROCMAP_QUERY ioctl can be
-compared with parsing the text of /proc/<pid>/maps. The mode used is
-printed at the start of the benchmark. As the text parser may be
-wanted for debugging or comparison when recording, also add a
-core.procmap-query perf config option that, when false, disables the
-use of PROCMAP_QUERY.
+Synthesize the MMAP2 events of the perf test process both by parsing
+/proc/<pid>/maps and with the PROCMAP_QUERY ioctl, and check the events
+are byte for byte identical, including the build ID or device/inode
+fields, the filename padding and a 3 u64 id header trailer. The event
+buffer is filled with a different byte pattern for each synthesis, so
+any byte not written by synthesis causes a mismatch. Each synthesis uses
+a new machine so that the DSO build ID cache isn't shared. The
+comparison is done with and without build IDs and with and without data
+mmaps. The events are sorted by address before being compared, as with
+data mmaps PROCMAP_QUERY finds execute-only VMAs after the readable
+ones. With data mmaps only file backed mappings are compared, not
+"//anon" ones, as anonymous mappings like the heap may change between
+the two synthesis runs. The gate VMA, such as [vsyscall], is only in
+the maps file and so it is ignored. To cover the execute-only case, a
+page of the perf binary is mapped with only PROT_EXEC and the test
+checks both paths have an event for it. The test is skipped if the
+kernel doesn't support PROCMAP_QUERY.
 
-  $ perf bench internals synthesize --no-procmap-query
-  # Running 'internals/synthesize' benchmark:
-  Reading mmaps using /proc/pid/maps text
-  Computing performance of single threaded perf event synthesis by
-  synthesizing events on the perf process itself:
-    Average synthesis took: 273.436 usec (+- 2.084 usec)
-    Average num. events: 62.000 (+- 0.000)
-    Average time per event 4.410 usec
-    Average data synthesis took: 1680.164 usec (+- 12.119 usec)
-    Average num. events: 333.000 (+- 0.000)
-    Average time per event 5.046 usec
+  $ perf test -vv PROCMAP 2>&1 | grep -E 'Compared|PROCMAP'
+   30: Synthesize MMAP2 events with PROCMAP_QUERY:
+  Compared 62 MMAP2 events (mmap_data=0, build IDs=1)
+  Compared 300 MMAP2 events (mmap_data=1, build IDs=1)
+  Compared 62 MMAP2 events (mmap_data=0, build IDs=0)
+  Compared 300 MMAP2 events (mmap_data=1, build IDs=0)
+   30: Synthesize MMAP2 events with PROCMAP_QUERY                : Ok
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
@@ -116,129 +123,330 @@ Notes:
     (Gemini in Jetski), which wrote the initial code, tests and
     changelog; it was reviewed, built and tested by the author.
 
- tools/perf/Documentation/perf-bench.txt  | 4 +++-
- tools/perf/Documentation/perf-config.txt | 5 +++++
- tools/perf/bench/synthesize.c            | 6 ++++++
- tools/perf/util/config.c                 | 4 ++++
- tools/perf/util/synthetic-events.c       | 3 ++-
- tools/perf/util/synthetic-events.h       | 6 ++++++
- 6 files changed, 26 insertions(+), 2 deletions(-)
+ tools/perf/tests/Build             |   1 +
+ tools/perf/tests/builtin-test.c    |   1 +
+ tools/perf/tests/synthesize-mmap.c | 275 +++++++++++++++++++++++++++++
+ tools/perf/tests/tests.h           |   1 +
+ 4 files changed, 278 insertions(+)
+ create mode 100644 tools/perf/tests/synthesize-mmap.c
 
-diff --git a/tools/perf/Documentation/perf-bench.txt b/tools/perf/Documentation/perf-bench.txt
-index c65dd8f4131f..ca53d6de2851 100644
---- a/tools/perf/Documentation/perf-bench.txt
-+++ b/tools/perf/Documentation/perf-bench.txt
-@@ -349,7 +349,9 @@ Suite for evaluating multiple epoll_ctl calls.
- SUITES FOR 'internals'
- ~~~~~~~~~~~~~~~~~~~~~~
- *synthesize*::
--Suite for evaluating perf's event synthesis performance.
-+Suite for evaluating perf's event synthesis performance. The
-+--no-procmap-query option reads mmaps by parsing the text of
-+/proc/<pid>/maps rather than with the PROCMAP_QUERY ioctl.
- 
- *symbols*::
- Suite for evaluating ELF symbol loading, sorting, and lookup performance.
-diff --git a/tools/perf/Documentation/perf-config.txt b/tools/perf/Documentation/perf-config.txt
-index 6cff6f26af8d..aad31a33ce56 100644
---- a/tools/perf/Documentation/perf-config.txt
-+++ b/tools/perf/Documentation/perf-config.txt
-@@ -210,6 +210,11 @@ core.*::
- 		Sets a timeout (in milliseconds) for parsing /proc/<pid>/maps files.
- 		Can be overridden by the --proc-map-timeout option on supported
- 		subcommands. The default timeout is 500ms.
-+	procmap-query::
-+		When 'true' (the default) mmap events for existing processes
-+		are synthesized using the PROCMAP_QUERY ioctl, if supported by
-+		the kernel, which also provides the build ID of the mapped
-+		file. When 'false' the text of /proc/<pid>/maps is parsed.
- 	addr2line-disable-warn::
- 		When set to 'true' disable all warnings from 'addr2line' output.
- 		Default setting is 'false' to show these warnings.
-diff --git a/tools/perf/bench/synthesize.c b/tools/perf/bench/synthesize.c
-index fdc5465db3f0..c1217f5c1fb3 100644
---- a/tools/perf/bench/synthesize.c
-+++ b/tools/perf/bench/synthesize.c
-@@ -41,6 +41,8 @@ static const struct option options[] = {
- 		"Number of iterations used to compute single-threaded average"),
- 	OPT_UINTEGER('I', "multi-iterations", &multi_iterations,
- 		"Number of iterations used to compute multi-threaded average"),
-+	OPT_BOOLEAN(0, "procmap-query", &synthesize_procmap_query,
-+		    "Use PROCMAP_QUERY, if supported, rather than /proc/pid/maps text"),
- 	OPT_END()
- };
- 
-@@ -268,6 +270,10 @@ int bench_synthesize(int argc, const char **argv)
- 		return err;
- 	}
- 
-+	printf("Reading mmaps using %s\n",
-+	       synthesize_procmap_query ? "the PROCMAP_QUERY ioctl, if supported"
-+					: "/proc/pid/maps text");
-+
- 	if (run_st)
- 		err = run_single_threaded(&host_env);
- 
-diff --git a/tools/perf/util/config.c b/tools/perf/util/config.c
-index 0e6b77a0a5e7..83963e607506 100644
---- a/tools/perf/util/config.c
-+++ b/tools/perf/util/config.c
-@@ -39,6 +39,7 @@
- #include "util/evsel.h" /* evsel__hw_names, evsel__use_bpf_counters */
- #include "util/hist.h" /* perf_hist_config */
- #include "util/stat.h" /* perf_stat__set_big_num */
-+#include "util/synthetic-events.h" /* synthesize_procmap_query */
- 
- #define MAXNAME (256)
- 
-@@ -483,6 +484,9 @@ static int perf_default_core_config(const char *var, const char *value)
- 	if (!strcmp(var, "core.proc-map-timeout"))
- 		proc_map_timeout = strtoul(value, NULL, 10);
- 
-+	if (!strcmp(var, "core.procmap-query"))
-+		synthesize_procmap_query = perf_config_bool(var, value);
-+
- 	if (!strcmp(var, "core.addr2line-timeout"))
- 		symbol_conf.addr2line_timeout_ms = strtoul(value, NULL, 10);
- 
-diff --git a/tools/perf/util/synthetic-events.c b/tools/perf/util/synthetic-events.c
-index 3ad482f9115a..9db1084f25b0 100644
---- a/tools/perf/util/synthetic-events.c
-+++ b/tools/perf/util/synthetic-events.c
-@@ -53,6 +53,7 @@
- #define DEFAULT_PROC_MAP_PARSE_TIMEOUT 500
- 
- unsigned int proc_map_timeout = DEFAULT_PROC_MAP_PARSE_TIMEOUT;
-+bool synthesize_procmap_query = true;
- 
- int perf_tool__process_synth_event(const struct perf_tool *tool,
- 				   union perf_event *event,
-@@ -945,7 +946,7 @@ int perf_event__synthesize_mmap_events(const struct perf_tool *tool,
- 	event->header.type = PERF_RECORD_MMAP2;
- 	state.t = rdclock();
- 
--	if (procmap_query__supported())
-+	if (synthesize_procmap_query && procmap_query__supported())
- 		rc = synth_mmap2_state__procmap_query(&state, fd);
- 
- 	if (rc > 0)
-diff --git a/tools/perf/util/synthetic-events.h b/tools/perf/util/synthetic-events.h
-index 243115ea61ae..2f018c51b98e 100644
---- a/tools/perf/util/synthetic-events.h
-+++ b/tools/perf/util/synthetic-events.h
-@@ -41,6 +41,12 @@ enum perf_record_synth {
- 
- int parse_synth_opt(char *str);
- 
+diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
+index a95ca6cbcb6d..ce36ee23a5e9 100644
+--- a/tools/perf/tests/Build
++++ b/tools/perf/tests/Build
+@@ -29,6 +29,7 @@ perf-test-y += wp.o
+ perf-test-y += task-exit.o
+ perf-test-y += sw-clock.o
+ perf-test-y += mmap-thread-lookup.o
++perf-test-y += synthesize-mmap.o
+ perf-test-y += thread-maps-share.o
+ perf-test-y += thread-stack.o
+ perf-test-$(CONFIG_LIBTRACEEVENT) += switch-tracking.o
+diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
+index f88e4ad8a319..859b2b70b768 100644
+--- a/tools/perf/tests/builtin-test.c
++++ b/tools/perf/tests/builtin-test.c
+@@ -145,6 +145,7 @@ static struct test_suite *generic_tests[] = {
+ 	&suite__parse_no_sample_id_all,
+ 	&suite__hists_filter,
+ 	&suite__mmap_thread_lookup,
++	&suite__synthesize_procmap_query,
+ 	&suite__thread_maps_share,
+ 	&suite__thread_stack,
+ 	&suite__hists_output,
+diff --git a/tools/perf/tests/synthesize-mmap.c b/tools/perf/tests/synthesize-mmap.c
+new file mode 100644
+index 000000000000..53c6f2b0eeb4
+--- /dev/null
++++ b/tools/perf/tests/synthesize-mmap.c
+@@ -0,0 +1,275 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Synthesize mmap events using the PROCMAP_QUERY ioctl, when supported by the
-+ * kernel, rather than parsing the text of /proc/<pid>/maps. Defaults to true.
++ * Check that synthesizing MMAP2 events using the PROCMAP_QUERY ioctl gives the
++ * same events as parsing the text of /proc/<pid>/maps.
 + */
-+extern bool synthesize_procmap_query;
++#include <errno.h>
++#include <fcntl.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <unistd.h>
++#include <linux/fs.h>
++#include <linux/kernel.h>
++#include <linux/string.h>
++#include <linux/zalloc.h>
++#include "debug.h"
++#include "env.h"
++#include "event.h"
++#include "machine.h"
++#include "symbol_conf.h"
++#include "synthetic-events.h"
++#include "tests.h"
++#include "tool.h"
 +
- typedef int (*perf_event__handler_t)(const struct perf_tool *tool, union perf_event *event,
- 				     struct perf_sample *sample, struct machine *machine);
- 
++struct synth_events {
++	struct perf_tool tool;
++	union perf_event **events;
++	size_t nr;
++	size_t alloc;
++};
++
++static int process_event(const struct perf_tool *tool, union perf_event *event,
++			 struct perf_sample *sample __maybe_unused,
++			 struct machine *machine __maybe_unused)
++{
++	struct synth_events *se = container_of(tool, struct synth_events, tool);
++	union perf_event *copy;
++
++	if (se->nr == se->alloc) {
++		size_t alloc = se->alloc ? se->alloc * 2 : 64;
++		union perf_event **events = realloc(se->events, alloc * sizeof(*events));
++
++		if (!events)
++			return -ENOMEM;
++		se->events = events;
++		se->alloc = alloc;
++	}
++	copy = memdup(event, event->header.size);
++	if (!copy)
++		return -ENOMEM;
++	se->events[se->nr++] = copy;
++	return 0;
++}
++
++static void synth_events__exit(struct synth_events *se)
++{
++	for (size_t i = 0; i < se->nr; i++)
++		free(se->events[i]);
++	zfree(&se->events);
++	se->nr = 0;
++	se->alloc = 0;
++}
++
++/*
++ * An id header trailer as when sample_id_all is set, so that its zeroing is
++ * compared too.
++ */
++#define TEST_ID_HDR_SIZE (3 * sizeof(u64))
++
++/*
++ * Synthesize the process' MMAP2 events. The event buffer is filled with fill
++ * first so that any byte of an event not written by synthesis, such as
++ * padding, differs between the two synthesis runs and fails the comparison.
++ */
++static int synthesize(struct synth_events *se, bool procmap_query, bool mmap_data,
++		      int fill)
++{
++	bool saved_procmap_query = synthesize_procmap_query;
++	struct perf_env host_env;
++	struct machine *machine;
++	union perf_event *event;
++	int err = -1;
++
++	perf_tool__init(&se->tool, /*ordered_events=*/false);
++	/* Use a new machine so DSO build ID caches aren't shared. */
++	perf_env__init(&host_env);
++	machine = machine__new_host(&host_env);
++	if (!machine)
++		goto out_env;
++	machine->id_hdr_size = TEST_ID_HDR_SIZE;
++
++	event = malloc(sizeof(event->mmap2) + machine->id_hdr_size);
++	if (!event)
++		goto out_machine;
++	memset(event, fill, sizeof(event->mmap2) + machine->id_hdr_size);
++
++	synthesize_procmap_query = procmap_query;
++	err = perf_event__synthesize_mmap_events(&se->tool, event, getpid(), getpid(),
++						 process_event, machine, mmap_data);
++	synthesize_procmap_query = saved_procmap_query;
++
++	free(event);
++out_machine:
++	machine__delete(machine);
++out_env:
++	perf_env__exit(&host_env);
++	return err;
++}
++
++static void print_event(const char *prefix, union perf_event *event)
++{
++	pr_debug("%s: ", prefix);
++	if (verbose > 0)
++		perf_event__fprintf_mmap2(event, debug_file());
++}
++
++/*
++ * When synthesizing data mmaps, anonymous memory like the heap may change
++ * between the two synthesis runs due to allocations. Only compare file backed
++ * mappings that should be stable, not "//anon" ones. The gate VMA, such as
++ * [vsyscall] on x86-64, isn't in the process' VMA tree, it is shown in
++ * /proc/<pid>/maps but not reported by PROCMAP_QUERY, so it is ignored.
++ */
++static bool is_stable(union perf_event *event, bool mmap_data)
++{
++	const char *name = event->mmap2.filename;
++
++	if (!strcmp(name, "[vsyscall]") || !strcmp(name, "[vectors]"))
++		return false;
++
++	return !mmap_data || (name[0] == '/' && name[1] != '/');
++}
++
++static int cmp_event(const void *a, const void *b)
++{
++	const union perf_event *ea = *(const union perf_event * const *)a;
++	const union perf_event *eb = *(const union perf_event * const *)b;
++
++	if (ea->mmap2.start != eb->mmap2.start)
++		return ea->mmap2.start < eb->mmap2.start ? -1 : 1;
++	if (ea->header.size != eb->header.size)
++		return ea->header.size < eb->header.size ? -1 : 1;
++	return memcmp(ea, eb, ea->header.size);
++}
++
++/* Is there an event for a mapping at addr? */
++static bool has_mapping(const struct synth_events *se, u64 addr)
++{
++	for (size_t i = 0; i < se->nr; i++) {
++		if (se->events[i]->mmap2.start == addr)
++			return true;
++	}
++	return false;
++}
++
++static int compare(struct synth_events *text, struct synth_events *query, bool mmap_data)
++{
++	size_t i = 0, j = 0, compared = 0;
++	int ret = TEST_OK;
++
++	/*
++	 * With data mmaps PROCMAP_QUERY finds the readable VMAs before the
++	 * execute-only ones, so order the events by address.
++	 */
++	qsort(text->events, text->nr, sizeof(*text->events), cmp_event);
++	qsort(query->events, query->nr, sizeof(*query->events), cmp_event);
++
++	while (true) {
++		while (i < text->nr && !is_stable(text->events[i], mmap_data))
++			i++;
++		while (j < query->nr && !is_stable(query->events[j], mmap_data))
++			j++;
++		if (i == text->nr || j == query->nr)
++			break;
++
++		if (text->events[i]->header.size != query->events[j]->header.size ||
++		    memcmp(text->events[i], query->events[j], text->events[i]->header.size)) {
++			pr_debug("MMAP2 event mismatch\n");
++			print_event("text", text->events[i]);
++			print_event("procmap_query", query->events[j]);
++			ret = TEST_FAIL;
++		}
++		compared++;
++		i++;
++		j++;
++	}
++	if (i != text->nr || j != query->nr) {
++		pr_debug("Number of MMAP2 events differs: text %zu procmap_query %zu\n",
++			 text->nr, query->nr);
++		ret = TEST_FAIL;
++	}
++	if (compared == 0) {
++		pr_debug("No MMAP2 events compared\n");
++		ret = TEST_FAIL;
++	}
++	pr_debug("Compared %zu MMAP2 events (mmap_data=%d, build IDs=%d)\n",
++		 compared, mmap_data, !symbol_conf.no_buildid_mmap2);
++	return ret;
++}
++
++static bool procmap_query_supported(void)
++{
++	struct procmap_query q = {
++		.size = sizeof(q),
++		.query_flags = PROCMAP_QUERY_COVERING_OR_NEXT_VMA,
++	};
++	int fd = open("/proc/self/maps", O_RDONLY);
++	bool ret;
++
++	if (fd < 0)
++		return false;
++	ret = ioctl(fd, PROCMAP_QUERY, &q) == 0;
++	close(fd);
++	return ret;
++}
++
++static int test__synthesize_procmap_query(struct test_suite *test __maybe_unused,
++					  int subtest __maybe_unused)
++{
++	bool saved_no_buildid_mmap2 = symbol_conf.no_buildid_mmap2;
++	long page_size = sysconf(_SC_PAGESIZE);
++	int ret = TEST_OK;
++	void *xonly;
++	int fd;
++
++	if (!procmap_query_supported()) {
++		pr_debug("PROCMAP_QUERY not supported\n");
++		return TEST_SKIP;
++	}
++
++	/*
++	 * Add an execute-only file mapping, that is found by a second
++	 * PROCMAP_QUERY pass when synthesizing data mmaps. Some
++	 * architectures may still report it as readable.
++	 */
++	fd = open("/proc/self/exe", O_RDONLY);
++	if (fd < 0) {
++		pr_debug("Failed to open /proc/self/exe\n");
++		return TEST_FAIL;
++	}
++	xonly = mmap(NULL, page_size, PROT_EXEC, MAP_PRIVATE, fd, 0);
++	close(fd);
++	if (xonly == MAP_FAILED) {
++		pr_debug("Failed to mmap an execute-only page\n");
++		return TEST_FAIL;
++	}
++
++	for (int i = 0; i < 4 && ret == TEST_OK; i++) {
++		bool mmap_data = i & 1;
++		struct synth_events text = {}, query = {};
++
++		symbol_conf.no_buildid_mmap2 = i & 2;
++		if (synthesize(&text, /*procmap_query=*/false, mmap_data, /*fill=*/0xaa) ||
++		    synthesize(&query, /*procmap_query=*/true, mmap_data, /*fill=*/0x55)) {
++			pr_debug("Synthesizing MMAP2 events failed\n");
++			ret = TEST_FAIL;
++		} else if (!has_mapping(&text, (u64)(uintptr_t)xonly) ||
++			   !has_mapping(&query, (u64)(uintptr_t)xonly)) {
++			pr_debug("Missing execute-only mapping at %p\n", xonly);
++			ret = TEST_FAIL;
++		} else {
++			ret = compare(&text, &query, mmap_data);
++		}
++		synth_events__exit(&text);
++		synth_events__exit(&query);
++	}
++	symbol_conf.no_buildid_mmap2 = saved_no_buildid_mmap2;
++	munmap(xonly, page_size);
++	return ret;
++}
++
++DEFINE_SUITE("Synthesize MMAP2 events with PROCMAP_QUERY", synthesize_procmap_query);
+diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
+index c0fb260d3f2f..7d259c24a917 100644
+--- a/tools/perf/tests/tests.h
++++ b/tools/perf/tests/tests.h
+@@ -156,6 +156,7 @@ DECLARE_SUITE(dwarf_unwind);
+ DECLARE_SUITE(expr);
+ DECLARE_SUITE(hists_filter);
+ DECLARE_SUITE(mmap_thread_lookup);
++DECLARE_SUITE(synthesize_procmap_query);
+ DECLARE_SUITE(thread_maps_share);
+ DECLARE_SUITE(thread_stack);
+ DECLARE_SUITE(hists_output);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
