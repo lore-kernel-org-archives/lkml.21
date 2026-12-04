@@ -1,111 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402582;
-	b=UY4AO0Yp648FROU6Ydx5u3h6FdjRdCdo7ng6CXfO9sT0NrxuV/QLa4LZZRmARujtWWtr
-	 xU15w1oCpugNmJLcgyfi5dbThxtOL0hVr6idjp4Rq1hJqGPpVQG29VZwySEFNktNfeLUH
-	 OJKhQPIER4Pcjz47fgbUi/1xP4bEQQbPI1DEjKeu1yxL9O6ufa8rRGOS/hi7jHzgbil48
-	 IGzVkTl1qeubALiQTlZkkQH+3mAn3Lzv3pKNhT6eP/6ENqJhK2uvdIlyYBKeSGA768Cm8
-	 p6gX4HvQRHEhKxgV6Dzdt3i44x8QgGEMgTQyW6Ke/SZyZ7I+fjroXCGx9aIk+arytXQ==
+	t=1796402595;
+	b=ypKcjhrc7su7Vh4QKY6IM792PodfGelRvCFMGKAAfG4Nj86UIshIVYlLghxepe13Z9lL
+	 T+LDl/c0egEvbES1/4UcTyH0JsUj8nMk7A0mNiMW2VPp0mZODqqQNnwHFl1seUaQ9IH9Y
+	 8PKs9Bhla5A153u7OGCuY1FKQUP47S7fv5w40MUisiIZqNIdnCT8zyy+6L2IHtCwdy+1v
+	 II1AXsyyUcZRmjQxSrkU/6LgAcoK0m31oEX/8lz18qmdqog9+jrmvB4wnmbsgGC19sdvB
+	 62jr8D8aN7m8c0vIsZIlTs2ZavPtzXK2KXhHo5N2QFxnoWPR5BuEBT/0Z1dB5UrAgUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402582;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=sB+9sn6fwN9kkcQA/B0g0VHrwiNVXrc96YtyFo/GAK4=;
-	b=viEAQDq9eXOOUEgS9Fg+8PVdRpqWg6v6q3ux0Ig60yYuiddBIvkWWwXbgIY6OW4V9JSf
-	 DRn91ZsHMfyFIFsLBMIXUAb75HNv4Z9rSut//6hbiVUWUb7zLKQXMce6RjbTNsYKiqDyd
-	 c33CFfZ28ar0YmFgd3UFe+qmKPcb64j9PrBW2uU0nL+wqoLXmp9CO7+KPxIIEEyVvyh2b
-	 8CpaHYsZKpOEDnzTAvCV2qdmZfmnG60tnBXvPGMx4LpzpvZcGnk+xE97y/8U3UTMtbx1f
-	 szv3kxuNZAx4Bs34+z6iv1jF8BFzc+CSHMNQqhBb70tHRnrsl4Hs47K2TOAhQKlcqow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402595;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xcDNYLRJCqxszHLTRd2xJuD2xBd2NL/T67+iqfjuxQw=;
+	b=2JZSvQhg8zy4rIksJEewHINePjnzOsb3g0J1Pio6WXU+KKpC55o8pbV6lwErBUo7HzIf
+	 6r46Ohoj7yQp+bfAGVjtuzu+zpo094qadAFQ/6pIRbaGHNCqWdlVq7kIZvOOn8+J4BuiQ
+	 1wNrTidshbQrkubdjlvfUWz4Mr5plDEUw3dNEZQDoarJ5Dsb3p8A2D8OAceMGbhEnH/AP
+	 TAzbYC8ykZIxvCL9hBBhzrOx1N1D/0yQ3f3BBv6p7MPMPQ9bW19SqrYr1XNKkoQ6W6M+8
+	 v7vKpYPuf+o/azcv6xFD/0NQKGvzaQQcF9bLcJ/sbzg2FkDBC+XAU+bQB6a9inb9snQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=X4YyUPiJ;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NwF7snNF;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D125F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D125F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0A3606A322;
+	Fri,  4 Dec 2026 16:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0A3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=X4YyUPiJ
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id CC9F4240103
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:42:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796402578;
-	bh=sB+9sn6fwN9kkcQA/B0g0VHrwiNVXrc96YtyFo/GAK4=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=X4YyUPiJdllnM2uzA9l347+aO4MMm7KNUh9rgYZmVYq8gcIql8XtUTu3I4Oda8Bs/
-	 nG4LLZvmWN73AbODBa2VNB7mUipqBRkx7+p9f5IlC+Zer+Yh7sFOTwbL7yQL1bkVoG
-	 8uW6UogAWG3YZ9B/BGFuCxGBG7YWhhtAL3RpY/KjtgPSs4uZaiv0EOPtm1u/iDqO4g
-	 g8nplbSH3LJXEHjJF43ICCW0IecKDdjc7C8yhhRzIpXqFtcou+//x36J6NJsXVAJcj
-	 rVn7dL7Dhpoilj//OJ39PWIlxsSRxVuge08dYx6cSrYuRB6r/Q+R6/f7d6Z5fp2+1j
-	 5ebG+jLZxzOuA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgy3P6Grhz9rxK;
-	Fri,  4 Dec 2026 17:42:57 +0100 (CET)
-Message-ID: <b4dd895f6c5495a2e932f81017a616a879373e85.camel@posteo.de>
-Subject: Re: [PATCH 1/2] rust: hwmon: add hwmon abstractions
-From: Markus Probst <markus.probst@posteo.de>
-To: skxby <2374604267@qq.com>, Guenter Roeck <linux@roeck-us.net>
-Cc: Donjuanplatinum <donplat@barrensea.org>, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 16:42:58 +0000
-In-Reply-To: <tencent_95E7F9B5CE294CA4027A0CD4C550B454050A@qq.com>
-References: <179213545522.40444.8748988877722946371@qq.com>
-	 <tencent_95E7F9B5CE294CA4027A0CD4C550B454050A@qq.com>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=mQINBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93
- qReNLkOWguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVA
- m76Ww+/pAnepVRafMID0rqEfD9oGv1YrfpeFJhyE2zUw3SyyNLIKWD6QeLRhKQRbSnsXhGLFBXCqt
- 9k5JARhgQof9zvztcCVlT5KVvuyfC4H+HzeGmu9201BVyihJwKdcKPq+n/aY5FUVxNTgtI9f8wIbm
- fAjaoT1pjXSp+dszakA98fhONM98pOq723o/1ZGMZukyXFfsDGtA3BB79HoopHKujLGWAGskzClwT
- jRQxBqxh/U/lL1pc+0xPWikTNCmtziCOvv0KA0arDOMQlyFvImzX6oGVgE4ksKQYbMZ3Ikw6L1Rv1
- J+FvN0aNwOKgL2ztBRYscUGcQvA0Zo1fGCAn/BLEJvQYShWKeKqjyncVGoXFsz2AcuFKe1pwETSsN
- 6OZncjy32e4ktgs07cWBfx0v62b8md36jau+B6RVnnodaA8++oXl3FRwiEW8XfXWIjy4umIv93tb8
- 8ekYsfOfWkTSewZYXGoqe4RtK80ulMHb/dh2FZQIFyRdN4HOmB4FYO5sEYFr9YjHLmDkrUgNodJCX
- CeMe4BO4iaxUQARAQABtCdNYXJrdXMgUHJvYnN0IDxtYXJrdXMucHJvYnN0QHBvc3Rlby5kZT6JAl
- QEEwEIAD4CGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AWIQSCdBjE9KxY53IwxHM0dh/4561
- D0gUCaIZ9HQIZAQAKCRA0dh/4561D0pKmD/92zsCfbD+SrvBpNWtbit7J9wFBNr9qSFFm2n/65qen
- NNWKDrCzDsjRbALMHSO8nigMWzjofbVjj8Nf7SDcdapRjrMCnidS0DuW3pZBo6W0sZqV/fLx+AzgQ
- 7PAr6jtBbUoKW/GCGHLLtb6Hv+zjL17KGVO0DdQeoHEXMa48mJh8rS7VlUzVtpbxsWbb1wRZJTD88
- ALDOLTWGqMbCTFDKFfGcqBLdUT13vx706Q29wrDiogmQhLGYKc6fQzpHhCLNhHTl8ZVLuKVY3wTT+
- f9TzW1BDzFTAe3ZXsKhrzF+ud7vr6ff9p1Zl+Nujz94EDYHi/5Yrtp//+N/ZjDGDmqZOEA86/Gybu
- 6XE/v4S85ls0cAe37WTqsMCJjVRMP52r7Y1AuOONJDe3sIsDge++XFhwfGPbZwBnwd4gEVcdrKhnO
- ntuP9TvBMFWeTvtLqlWJUt7n8f/ELCcGoO5acai1iZ59GC81GLl2izObOLNjyv3G6hia/w50Mw9MU
- dAdZQ2MxM6k+x4L5XeysdcR/2AydVLtu2LGFOrKyEe0M9XmlE6OvziWXvVVwomvTN3LaNUmaINhr7
- pHTFwDiZCSWKnwnvD2+jA1trKq1xKUQY1uGW9XgSj98pKyixHWoeEpydr+alSTB43c3m0351/9rYT
- TTi4KSk73wtapPKtaoIR3rOFHLQXbWFya3VzLnByb2JzdEBwb3N0ZW8uZGWJAlEEEwEIADsWIQSCd
- BjE9KxY53IwxHM0dh/4561D0gUCaIO9eAIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCR
- A0dh/4561D0oHZEACEmk5Ng9+OXoVxJJ+c9slBI2lYxyBO84qkWjoJ/0GpwoHk1IpyL+i+kF1Bb7y
- Hx9Tiz8ENYX7xIPTZzS8hXs1ksuo76FQUyD6onA/69xZIrYZ0NSA5HUo62qzzMSZL7od5e12R6OPR
- lR0PIuc4ecOGCEq3BLRPfZSYrL54tiase8HubXsvb6EBQ8jPI8ZUlr96ZqFEwrQZF/3ihyV6LILLk
- geExgwlTzo5Wv3piOXPTITBuzuFhBJqEnT25q2j8OumGQ+ri8oVeAzx24g1kc11pwpR0sowfa5MvZ
- WrrBcaIL7uJfR/ig7FyGnTQ1nS3btf3p0v8A3fc4eUu/K2No3l2huJp3+LHhCmpmeykOhSB63Mj3s
- 3Q87LD0HE0HBkTEMwp+sD97ZRpO67H5shzJRanUaDTb/mREfzpJmRT1uuec0X2zItL7a6itgMJvYI
- KG29aJLX3fTzzVzFGPgzVZYEdhu4y53p0qEGrrC1JtKR6DRPE1hb/OdWOkjmJ75+PPLD9U5IuRd6y
- sHJWsEBR1F0wkMPkEofWsvMYJzWXx/rvTWO8N4D6HigTgBXAXNgbc3IHpHlkvKoBJptv6DRVRtIrz
- 0G0cfBY0Sm7he4N2IYDWWdGnPBZ3rlLSdj5EiBU2YWgIgtLrb8ZNJ3ZlhYluGnBJDGRqy2jC9s1jY
- 66sLA9rQZMHhJTzMyIDwweGlvMzJAcG9zdGVvLmV1PokCbQQTAQgAVxYhBIJ0GMT0rFjncjDEczR2
- H/jnrUPSBQJpa71VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjExLDIsMgIbAwULCQgHAgIiAgYVCgkIC
- wIEFgIDAQIeBwIXgAAKCRA0dh/4561D0gKJD/9uOQKYlsDoQX65Gd0LiMT0C+5vXgr3VI0PHDOwcv
- 51fJ3A1vNyPZRFPGrz8+mDEXUQOF/INfnz5Tu1QHwf+iYcWcTGAN/FHgVR6ET6VBNU2hJaKhu+Ggo
- kjYyJTOvyX+3yNRUfSny0GjTjIPuPTErjqmHF+BtjXslpgwqnNMznf3lRIuUjRORupos6p3k1DndE
- 5vzUTmXSvMyXyOD2KhBl/kL76k0bHYyAQytZPag12pltrtFbA/r2phDGN2si8PooDT99bSTJjaM45
- MTAAHbHKJfvgfK41bNFD5mMtpWpL195XRtS0Nrxdg3PaYBxN5gtTG0RyZfpYRlkdEhm+jj/8RxuSG
- i/qdhRdbiI7K2IELWeQVHSNDi9JabR/UzlR4NSnhfAjRIVlRM+eFbUl8XwxwVrAkojF5IraH2qRvg
- VCmuFsHUW07FUlrDrzpjXsD73cKppoFGDCdDR0BHJepXbFLS9+AqkT+guRJlnCTg2p+TQtnbwPgKp
- Vj98JixovCl99zRYTsL2bRNU5+q8iET65VMJ1ydyNanvLd5vI/NqDkXhlXLsGmdaDTtu4R21PkToX
- dQNGrZ91M9nlIBKw8Y7c7xZ4098qX2b8JX/CxD+gC1r4C8vuA3GkhFLx+KlkON7LyiJPkrePp6Qky
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-LYWlKl6A/LvMLMn7wCPR"
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NwF7snNF
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYgbZ1102745;
+	Fri, 4 Dec 2026 16:42:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=xcDNYLRJCqxszHLTRd2xJuD2xBd2NL/T67+iqfjux
+	Qw=; b=NwF7snNFEtOpYgN/r9+HDwhjOhkWRIeRzycz+1HzjaVKSjSGqUamalugv
+	D9D18CB154nMung8Odqb1H/dAgqHaaWTrgDjWCKXiPCqpGzxWB3ddIlH+PNh5Lm9
+	Y1And9v9QjarLBkfzVVFjfqEIEc+53vQCCcI2JzM3q5K+T4+Xy6PfS/QbBrcMVzE
+	xY7rZEbl9juzwfI+FioJZxTwSAkvH6zRzgiZmR2zrZm14FsKQh+mvSGQsS3Lnx0G
+	ypvGBYbmtV/ORIEUiBkD3sUHboy+D0vN7gcjuj+Pm/PdY+RlDhmyiubmKTCTOzC+
+	NVJnduoepM5C2f5lnEQlz3nxJZdrg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghtqcb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 16:42:24 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYUYV3352587;
+	Fri, 4 Dec 2026 16:42:24 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggjt1m-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 16:42:24 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4GgM9o30474814
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 16:42:23 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DB15658056;
+	Fri,  4 Dec 2026 16:42:22 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1713058069;
+	Fri,  4 Dec 2026 16:42:12 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.ibm.com (unknown [9.124.213.150])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 16:42:11 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Radu Rendec <radu@rendec.net>,
+        sbhat@linux.ibm.com, harshpb@linux.ibm.com, gautam@linux.ibm.com,
+        Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
+        Vivian Wang <wangruikang@iscas.ac.cn>,
+        Shawn Lin <shawn.lin@rock-chips.com>,
+        "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Farhan Ali <alifm@linux.ibm.com>,
+        Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+        Yuanhe Shu <xiangzao@linux.alibaba.com>,
+        Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
+        Miles Krause <mileskrause5200@gmail.com>,
+        Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
+        linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] PCI/MSI: Allow opt-in domain teardown for pSeries RTAS
+Date: Fri,  4 Dec 2026 22:11:42 +0530
+Message-ID: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,82 +107,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=eYyo7LEH c=1 sm=1 tr=0 ts=6b12ed71 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=Q2mGSSjlkzDRq4e419YA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX66pUkCp1Sd69
+ AQVPXGeaJypkQNfsuXbxjoOLdAJZmwN0JcTR+cfLcRljpF7ehF09T4uIzd861LFr6rtQfDZ0nXC
+ 36Op/zoIe5WgRb6i8MSkI5VKb5/5SiA=
+X-Proofpoint-ORIG-GUID: o2IZ2Fm3Xy8pmFJw4CyHQ_VGZEo2HsZb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX07ELP4MY2FEd
+ L78qyUr6ZGv+V/UTKQr0b3vaRLc/GqqosVdiVsz5JaXL7/Fiyqh1dNaZg2SxgzLHB+6sjm8kFfP
+ 5qLmJE7ZJ0aWtZksxqhUBJIzoDH/JLrUSl9bDC+w0NGi7TeQ+ggS0Caaa+jSAtoPRAOITeibwnQ
+ Oo81GqxVGNvALJsgE1o2V03w2rQoCKk6sxPHyVxhPWCTjpiK+1u9XHN3Gh0bnvHJzz5ml/qYZP5
+ PlgjNN2YbOzZ14x9wERdu9zEp5XlENQcIwQDSJTIBHRsFeBT/nW6LREKSkiaMdfXl3Do3W6SntC
+ HoLSGJVSOmFgvAC2UTg+wxSW8+VeUZ13GaaRX56me7gBfeH3XgWWrHjN/IvvlEccZh4Yv5r+GOY
+ sklfjOkJl0iGl7nPtzuRemhQc811hnUvQad3kn8i3Ivcndtwg0hAidmHXObif96dMoU+bV/nsM0
+ T3PX9PMVxL1WvX0z4fg==
+X-Proofpoint-GUID: yiB1AR8XBK9mpl6TpbFnaAO84BI4HtM6
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 phishscore=0 clxscore=1011
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040066
+
+PCI per-device MSI domains normally remain in place after their
+MSI/MSI-X vectors are freed. This allows a later allocation to reuse
+the domain, but can leave firmware-managed MSI state out of sync with
+the device when the vectors are disabled and re-enabled across a reset
+or reconfiguration.
+
+Commit daaa574aba6f ("powerpc/pseries/msi: Switch to
+msi_create_parent_irq_domain()") moved pSeries RTAS MSI release from
+the legacy msi_post_free() callback to the per-device domain's
+msi_ops->msi_teardown() callback. Freeing the vectors does not normally
+destroy that domain. Consequently, neither the firmware teardown nor a
+subsequent msi_ops->msi_prepare() is guaranteed to run across complete
+vector disable/re-enable cycles while the device remains present.
+
+This series adds a PCI-specific, opt-in domain teardown policy and
+enables it for pSeries. For providers that request it, the domain is
+removed after normal MSI/MSI-X disable and on terminal allocation
+failure, so subsequent allocation creates a new domain and re-runs
+firmware preparation. The domain is retained during internal retry with
+fewer vectors attempts. Providers that do not opt in retain the
+existing behavior.
+
+The issue was investigated while debugging missing MSI-X delivery,
+NVMe timeouts and subsequent EEH recovery in a pSeries guest with
+a physical NVMe device assigned through VFIO. With the series applied,
+testing on Linux 7.4.0-rc5+ in QEMU/KVM pSeries using direct KVM MSI-X
+completed NVMe initialization and an XFS filesystem mount. The QEMU
+MSI-X shadow changes used during these tests were held in the test
+configuration; the result should not be interpreted as an isolated
+kernel-only A/B comparison.
+
+The first patch provides the opt-in PCI/MSI infrastructure. The second
+selects it for pSeries to match the RTAS resource lifetime to the MSI
+vector lifetime.
 
 
---=-LYWlKl6A/LvMLMn7wCPR
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Narayana Murty N (2):
+  PCI/MSI: Allow opt-in teardown of per-device MSI domains
+  powerpc/pseries/msi: Release RTAS MSI state on vector disable
 
-On Fri, 2026-10-16 at 15:24 +0800, skxby wrote:
-> > > From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 200=
-1
-> From: skxby <2374604267@qq.com>
-> Date: Fri, 16 Oct 2026 15:12:27 +0800
-> Subject: [PATCH 1/2] rust: hwmon: add hwmon abstractions
->=20
-> Add Rust abstractions for the hwmon subsystem.
->=20
-> The main type is Registration<T>, which owns and pins its inner state,
-> registers the hwmon device, and unregisters it on drop. A Driver trait
-> provides callbacks for the temperature and chip attribute families; the
-> chip callbacks are optional, following the existing #[vtable] idiom used
-> by other subsystems. Channel configuration masks are derived from the
-> modeled attribute enums.
->=20
-> This is a rework of the abstraction proposed in the RFC "rust: hwmon:
-> add basic hwmon abstractions" [1], brought up to the current rust tree:
-> registration does not use devm, the sensor type enumeration covers the
-> chip family in addition to the temperature family, and the resource is
-> released explicitly on the registration error path.
->=20
-> [1] https://lore.kernel.org/all/20260512155747.10136-1-donplat@barrensea.=
-org/
->=20
-> Signed-off-by: skxby <2374604267@qq.com>
-> ---
-> =C2=A0rust/bindings/bindings_helper.h |   1 +
-> =C2=A0rust/kernel/hwmon.rs            | 491 +++++++++++++++++++++++++++++=
-+++
-> =C2=A0rust/kernel/lib.rs              |   2 +
-> =C2=A03 files changed, 494 insertions(+)
-> =C2=A0create mode 100644 rust/kernel/hwmon.rs
->=20
-please add me to CC.
+ arch/powerpc/platforms/pseries/msi.c |  3 +-
+ drivers/pci/msi/api.c                |  2 ++
+ drivers/pci/msi/irqdomain.c          |  7 +++++
+ drivers/pci/msi/msi.c                | 36 ++++++++++++++++-------
+ drivers/pci/msi/msi.h                |  1 +
+ include/linux/msi.h                  |  4 +++
+ kernel/irq/msi.c                     | 43 ++++++++++++++++++++++++++--
+ 7 files changed, 82 insertions(+), 14 deletions(-)
 
-Also, you mentioned "v2 is being finalized" almost 2 months ago [1]. I
-haven't found it on the LKML. If it has been sent, please link me to
-it.
+-- 
+2.54.0
 
-You should also add an entry to the MAINTAINERS file in this patch.
-
-Thanks
-- Markus Probst
-
-[1]
-https://lore.kernel.org/all/tencent_3A4DA800AA0FC8C76CB748048FFA0DCC210A@qq=
-.com/
-
---=-LYWlKl6A/LvMLMn7wCPR
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS7YMbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS2tAP/1ynJHiYCWViaxcO2fdR
-k6WGv5oUcM7SO2QNsdUMokVTBXmNOlVZpB1PRxy1GGy20Ymw5GRMjpc5oY4fFw+5
-L6mchoooXIwW70lHPZnMcV3e10o4HeytSnyk13IhkCmnKDyqizBFkbEdCgcmechZ
-mngVS/+ApGO09XBJCoIE3yv63mCgRYgxlPR4oHfbDl1Sx/vbg2mkSByXwsvenIJG
-mmzN4+b2I1AZcg6VpJyJ9NuwRxxU2zJptbEXPGgz8Id4ZwkYWHOmJV+hut7uCJXq
-dxvuOozDnodgszFIGMnyf/9KQvHM82djWQVJoDokuXagzIWQJVr2WUsNx8KrJ9iP
-JRz+9j4ADtMyp0CAlA5AHo+Poxzez4ynsTUGgQd4jVorw9KKEGQk6njMB2RF6dL/
-PDU+T4MXcS9T4U9PsVco4LTklQPYW0T8d3JAoV3fg+tQniGMhs+iZETEkmgtzpLL
-cAN61Pq/2IUoq5Rk8giXGQRmE6sO7YL3bVGkl3FBCp+HBL4FMB73rgTZh0Ya26A+
-/z2G1EjoSbUlTJGDSoXQJEYio5UJEnrw0pKzTEMuZ5dtwlOkKtIusQ2hrejhy8Uk
-lgdkN0+YkYJguexA3QnguN49lewR2QEY37pxgvjax6U4vCafoUNoPWEaEZM5dzwr
-RvI3T28g8sOoPlu0TqdhVpIA
-=E2vF
------END PGP SIGNATURE-----
-
---=-LYWlKl6A/LvMLMn7wCPR--
