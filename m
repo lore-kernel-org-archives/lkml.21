@@ -1,107 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.10.4.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350476;
-	b=T84XLHzhSxJ5DWOCAvI3o9ffDLGx+LA36T8wItzx8NKxD2urgiS/5S/n2h649kaeWy5V
-	 sYPq5yI7xk8QRKZEmBrVkqXMWZVolIQFL9B1r1Sj3M+H66dX+kU6WybpChvqFD1GmiHaE
-	 CrtEZ3mx2AuLrLoAjvlwxtzW+vbnfOcHhhinMgfQYYxiNqoQ4jaruGylqmEMSp50P1lWd
-	 TVYZtgLCsD1VQLnBfWZuFoHzWqX0x1s/avnnFdb+OadRNHFPrMFyYjMJqy7vFQS0gUmS0
-	 f5cuVhiBC/ntAqK4XTebP57kOg5yz7Dc4DKEHDjxu6B5U9C5w1uMJ/lTdYTZTRQ1FWA==
+	t=1796350563;
+	b=ornwzIan+ekmOaSLrtr6YamtUOBcHnuCBSrMvBTEQMx9pe3ksESgXjV7YKDiZQttu0u0
+	 +1UYdiSJT7jtR1qr7rTiI5bznNczHXOebfYpEIJwylozYtHwlF9BRjckwpSZqWnagPh9m
+	 BPzyQXGsad0Hkx+PB79KafqpvQWhtzxK8JwCVnvy3gGd0E7UlqROgatWEuCute1IJrWNh
+	 xZGwlAcL3Tm7bAxD6OGQGkb2ijh6ICHLvFb/POAnJhLViU8Ebc+umWNtggGudm0qzwC4p
+	 3mTvt2OtNBhNas++GjZif3fs2A0OVYx3AjH+gUXPSAEOqr7A3NIR2Zpgc0h1KmIaEeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
-	b=vosFD5YEA0mnstpB267PIYh7lX+0is6aUliR5YZqpSvARbS02fWd+EAi7UHFWQeRQhWY
-	 3iBl8l6dY54lhJuXgFpdPVvkJvkTPevsnOjbj8i3UQJea+NxqeEhHq4Zn6PkZpjvWxtsY
-	 +AoT/hxfQwIZtxkt4n1FImShzPKrAytmu/GO6VJuV4PFrXzCnCaw7wCEXrWpcip4PYwXa
-	 p0EM0niRJ6bbxR/js/vUmlcP1p0DV517ChJ+1TQjy5QYHqysg8fYurP2tHrcQcOOFiz0L
-	 TIr50XiwVOdge4Rotnhm5ErdJeZb/vrZf8iiUDtA/DOSLMVaVwuk3FsTcV4hr9tZWQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350563;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-TM-AS-Product-Ver:X-TM-AS-Result:
+	 X-TMASE-MatchedRID:X-TM-AS-User-Approved-Sender:
+	 X-TM-AS-User-Blocked-Sender:X-TMASE-Result:X-TMASE-Version:
+	 X-TM-SNTS-SMTP;
+	bh=fvUEa4kuZs3a9fOFVKxt0+oliT2//7Klq7zlkoodWeQ=;
+	b=ThI8+/WYVlldpgGvhJo0L4Y1GqZqRH2uMEZrBiIeLN42FB3+0na5arjyc+DRrQNMygFQ
+	 eWJ+buuT1AlOOYyvAiUocYzsVumZWt6kb2JZkLfP/fGEzJ30+GKUHKQctK0Z34iiQ2V5c
+	 XOD62LTwyhmgDOmNf/VWU12GtUnv1sboEYFIMI6g6ZAXUaAQsmtjxnqy4CTl0/AhIFp+b
+	 OOGaikB8mReYoVjtqewIl6PiPUq2T3epqChTVupSxofyur+6SNLHziXFngRQKkdZwXCb1
+	 1OaTAp8E2oj3ETXPyvqj90APAVRxofac2PZSqCUeJAWXoJDrb6ymKwpDD+RDHpPRTwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KWgonbKC;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=asmedia.com.tw;
+	spf=pass smtp.mailfrom=asmedia.com.tw;
+	dkim=pass header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=PmYflCWz;
+	arc=none smtp.remote-ip=103.10.4.13
+Received: from ms.asus.com (ms.asus.com [103.10.4.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0001606A33F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:14:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0001606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0488E606A32C;
+	Fri,  4 Dec 2026 02:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0488E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=asmedia.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asmedia.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KWgonbKC
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdd9d0c9bbdso338652a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:14:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796350475; x=1796955275; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
-        b=KWgonbKC/z0vfN9muFBi6ndIa2Rzjr02gcc4HkW5VVovHnMBe/7S25nEjK08HPThre
-         NdlCv7gzA+3m/RpPKhWc+d5az13mTz0S01A2m4Ix3x1t/0Ai+HiTYeFmKelSwRRHU5AK
-         HAMYWpdIv/hV1dKItboeC8bnWHJwhfXB9zKdmH+qit9Mky0j+ZAMQRRMBrXqdyoNgboM
-         Kwc/0yI18B4CxTL9EQU8ywOXxFZsQxy7d9U/2LW1jDUIOFx5D2T72ztmQ2rlmQ4K7bAX
-         ASoOXBvHTaZJ7epR/xReU+2/28Z/bvB/Dyd69poIQ7rbbzYnkZ5OGiu56e8fspvPxJb2
-         imXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350475; x=1796955275;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CoA+QCPa8+XT3SUbbv6OKzxblYoy9qbg9CWtaPZPXvc=;
-        b=vY6+ByJQoY5906WBBowT79TL58FqgpoiYffYY9myPvIk/VxJmIB7IwFDSgfdHpT/lA
-         X7p2V8XKR4c2Bc/WRfVLCLpwtFTk98cvUttxDS09ioznsig0fMbEOsUmvU0vCwpf6cuT
-         UHr9xL/JaNSfZNd4iAWDWgSHcPLvlBngpRUR/I92wMEyMNy+s69PS1JOUb80gcivHUVH
-         hc1hxkKC5i8tvomA8LUqDwrx4J8g2Y6ASo5bnff0MVGA0Z4ywxlFSrUbrK7B/10LTEiJ
-         PHbObdmp+XMRGig4Au4MJPvCGuYjjFU+JrKty2k/IEkPw7A+g5KAa6lXkllP2CnpGjLk
-         SP2Q==
-X-Forwarded-Encrypted: i=1; AL+hErFEQIVxB9kbjQtxgGV1bohZhEc8yg/kLQ11sLw8E8AzKR9mex2hN0Ue+ZjmYjrhnkW6wdtfV3aVu6rb+Kk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/XrZb2AX6pe5dVw4tHiTD0H3vmYpBHFN5QbghmrscDi0ZxxUGA
-	Tr6AK6b5nC0mjktv5cr+62QZnOEx0IHFtJ2KzpMFmaDrQlS2QFrbqMzWO8sv8rYa9q4=
-X-Gm-Gg: AZFdTZcLTanAvCdi95u4sqQfmkS7VW0RbpBHEsrxfIn/vrmohSlx1AcEgkeCtUywE1Y
-	BgvQcRXuxaT1VAK494Rc6q/AbJ+OavE3lHYMfayKSYbsr25XE0D6hg6X+U8w7sbSi1Yoqr9LHWt
-	Laq6MUl9NFuYLzoectIcQTyrwZW2TYvpoP/xwmPMe2sUxlTPxgBF04JPwHB4wn3Z1Udh6s0kLPt
-	ZhUa1IPmynL/H3v0DzoRMtpamQ7lfcTGE3jfc5gQ1r1rS9NF8vibJMm2s3YeugBcMSSB+wyfPc6
-	82x6NNZkUAZA2DHalVXT5S70O0wEx5YRMbSiD8Jj05EqgE9ySvSIXY4pUqpzgOfn3xRBDpFZ1D+
-	rKdWnhPGrdQeTNeFtEFFS6MHfuoano2kzG1+hd8nIs1egiJd+3tiDoJl/GKk+I6cwW4TtVZ2WuS
-	311aec8Q8psAy/z3tQh13LfngFJFz5+FUjExkqv5Z9Aqh39zQjYtO3CRvYVGA8qlMO9pn3bfrSi
-	LpqFxdQOhbPt3uyIzD3ep0b8aJ5MRANAsqYSe6kp6C92DYDVHbB3XtL3s7AVLlcqfoXP0FXr75/
-	WAfCy8yg0+mhN3ljf+/BQlHXZerbER0nma/NLSxg4/A=
-X-Received: by 2002:a05:6a21:3a46:b0:3f9:ceaa:90e with SMTP id adf61e73a8af0-41561744046mr669366637.23.1796350475143;
-        Thu, 03 Dec 2026 18:14:35 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:5f::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237e1730sm373150a12.23.2026.12.03.18.14.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:14:34 -0800 (PST)
-Date: Thu, 3 Dec 2026 18:14:33 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v7 1/4] bnxt_en: return the RING_FREE status to
- callers
-Message-ID: <axIiCaiuGvJWLY/Q@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-References: <20261202185628.847699-2-joe@dama.to>
- <179632543122.3146.2991834310660738786@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=PmYflCWz
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=asmedia.com.tw; i=@asmedia.com.tw; q=dns/txt;
+  s=asmediacomtw; t=1796350563; x=1827886563;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=vfwBKWVgNgz5Gx9okwRCLC7gs9r3cuXhZ5oPd2R08R8=;
+  b=PmYflCWzsmFXCYNZj+1y7OYEHWHsRp+XuGClPPEEKIqy8i75KRfkBd6b
+   3qNW9K4xbhvzQUiK1VobysbZeET+Gf2CVSuDUo9yilNSPxdCYoV2skzxk
+   HCbbojfXIzJt2CkEXsKnvjvTRQEDvOzXwj6eDhOSSpHcLceNR6beKvVJr
+   Q=;
+X-CSE-ConnectionGUID: Sz9uxyXTTReeN83ipMTvQA==
+X-CSE-MsgGUID: XX4NVryLRH+4XNa6JupVAw==
+Received: from unknown (HELO APZA006TMD.corpnet.asus) ([172.22.47.66])
+  by ms.asus.com with ESMTP; 04 Dec 2026 10:15:55 +0800
+Received: from mymail.asus.com (42.79.173.80) by APZA006TMD.corpnet.asus
+ (172.22.47.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 10:15:52 +0800
+From: Szuying Chen <Chloe_Chen@asmedia.com.tw>
+To: <linusw@kernel.org>, <Markus.Elfring@web.de>,
+	<linux-gpio@vger.kernel.org>, <brgl@kernel.org>,
+	<linux-kernel@vger.kernel.org>
+CC: <Yd_Tseng@asmedia.com.tw>, <Jesse1_Chang@asmedia.com.tw>,
+	<Richard_Hsu@asmedia.com.tw>, Szuying Chen <Chloe_Chen@asmedia.com.tw>
+Subject: [PATCH v4] gpio: amdptpci: add support for AMD PT PCI controller
+Date: Fri, 4 Dec 2026 10:15:35 +0800
+Message-ID: <20261204021535.5199-1-Chloe_Chen@asmedia.com.tw>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,140 +73,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632543122.3146.2991834310660738786@kernel.org>
+Content-Type: text/plain
+X-ClientProxiedBy: APZA003MDI.corpnet.asus (172.22.47.31) To
+ APZA006TMD.corpnet.asus (172.22.47.66)
+X-TM-AS-Product-Ver: SMEX-14.0.0.3239-9.1.2019-30360.003
+X-TM-AS-Result: No-10--7.305300-8.000000
+X-TMASE-MatchedRID: GQw6Xh/XS6VJgCmvore+f7Iyl8KAIcW/polXqDXvwwpeI9IT4juafRxN
+	chz8YyqGcNemmRu1D13VZAhrcVL/wynXF9niKMSLCqJ0RbJ3bb3PaW4rD8GWjNTHFoOVTUKPa+J
+	/7rGlx9XJmFqbZmpmf4Z16UXrFSk9d8I9llA0+y8Mfiba6PAK27/9l9LtinWjVc6oxg15iGYRLj
+	qoJJt/9XwuCMDi78rn+IXNEO3LsZJxg7svMtapLrAdecdWQCzFy4offpx2osh1ta57u5+LMuW5t
+	4/ItMx3oLLb3CVAIaNYVoXTHCYBCKl/pcz5Ura5
+X-TM-AS-User-Approved-Sender: No
+X-TM-AS-User-Blocked-Sender: No
+X-TMASE-Result: 10--7.305300-8.000000
+X-TMASE-Version: SMEX-14.0.0.3239-9.1.2019-30360.003
+X-TM-SNTS-SMTP:
+	8A23E28D1566C70988DBAB08739F5B009CEF3686244ACB5D68A54D1E37F139B42000:8
 
-On Thu, Dec 03, 2026 at 07:17:11PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in case
-> you want to address the nit picks below when you respin.
-> 
-> Low priority / nit picks for your consideration:
-> 
-> - [Low] The commit message says that from hwrm_ring_free_send_msg() and
->   the TX/RX/AGG ring-free helpers…
-> 
-> Pre-existing issues:
-> - [Low] bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
->   bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id (and for RX also…
-> 
-> --
-> 
-> bnxt_en: return the RING_FREE status to callers
-> 
-> This commit changes hwrm_ring_free_send_msg() to return the errno from
-> hwrm_req_init() or hwrm_req_send() instead of always returning -EIO. It
-> also makes bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free() and
-> bnxt_hwrm_rx_agg_ring_free() return that value. No caller acts on it yet.
-> 
-> > Return the errno instead. -EBUSY means the request was sent but no
-> > response arrived: the wait timed out or was abandoned.
-> 
-> [Severity: Low]
-> Is this always true? __hwrm_send() starts with rc set to -EBUSY. It
-> returns that value from the BNXT_NO_FW_ACCESS() early exit, before
-> anything is written to BAR0:
-> 
-> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
->     ...
-> 	int rc = -EBUSY;
->     ...
-> 	if (BNXT_NO_FW_ACCESS(bp) &&
-> 	    (req_type != HWRM_FUNC_RESET && req_type != HWRM_VER_GET)) {
-> 		...
-> 		goto exit;
-> 	}
->     ...
-> }
-> 
-> hwrm_ring_free_send_msg() runs its own BNXT_NO_FW_ACCESS() check first.
-> The two checks are not atomic, though. BNXT_STATE_FW_FATAL_COND could be
-> set, or pci_channel_offline() could become true, between them. In that
-> case the helper returns -EBUSY for a RING_FREE that was never sent.
-> 
-> The opposite case also exists. After the doorbell has been rung, a device
-> that is no longer enabled makes __hwrm_send() return -ENODEV, not -EBUSY:
-> 
-> 	writel(1, bp->bar0 + doorbell_offset);
->     ...
-> 	if (!pci_is_enabled(bp->pdev)) {
-> 		rc = -ENODEV;
-> 		goto exit;
-> 	}
-> 
-> The kernel-doc for hwrm_req_send() also gives EBUSY a wider meaning:
-> 
->  *	EBUSY: The firmware is in a fatal state or the request timed out
-> 
-> Neither case seems to cause a functional problem in the series. A
-> RING_FREE that was never sent leaves the ring owned by firmware, so later
-> treating -EBUSY as stuck is still correct. -ENODEV only happens after
-> pci_disable_device() has already cleared bus mastering.
-> 
-> Could the commit message be reworded so it matches what -EBUSY can
-> actually mean here?
+Hi Linus,
 
-Yea, if I need to respin I can reword the commit message. Not sure it is worth
-a v8 for this though.
+Thanks for the review.
 
-> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > index 85ce4b2e297ec..c3777e85a6d98 100644
-> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > @@ -7674,55 +7674,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
-> 
-> [ ... ]
-> 
-> > -static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
-> > -				   struct bnxt_tx_ring_info *txr,
-> > -				   bool close_path)
-> > +static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
-> > +				  struct bnxt_tx_ring_info *txr,
-> > +				  bool close_path)
-> >  {
-> >  	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
-> >  	u32 cmpl_ring_id;
-> > +	int rc;
-> >  
-> >  	if (ring->fw_ring_id == INVALID_HW_RING_ID)
-> > -		return;
-> > +		return 0;
-> >  
-> >  	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
-> >  		       INVALID_HW_RING_ID;
-> > -	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
-> > -				cmpl_ring_id);
-> > +	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
-> > +				     cmpl_ring_id);
-> >  	ring->fw_ring_id = INVALID_HW_RING_ID;
-> > +	return rc;
-> >  }
-> 
-> [Severity: Low]
-> This isn't a bug introduced by this patch, but the ring ID is cleared
-> here even when hwrm_ring_free_send_msg() fails. The same happens in
-> bnxt_hwrm_rx_ring_free() and bnxt_hwrm_rx_agg_ring_free(). Those two also
-> clear bp->grp_info[grp_idx].rx_fw_ring_id and agg_fw_ring_id. Does this
-> drop the driver's only handle to a ring the firmware may still own?
-> 
-> After an unanswered (-EBUSY) RING_FREE, the main risk is DMA into memory
-> that has already been freed. Later patches in the series seem to cover
-> that:
-> 
->   "bnxt_en: stop DMA before releasing rings the firmware did not free"
->   makes __bnxt_close_nic() call bnxt_stop_dma() before bnxt_free_skbs()
->   and bnxt_free_mem().
-> 
->   "bnxt_en: refuse to open a device with stopped DMA" then requires the
->   driver to be rebound.
-> 
-> That leaves a RING_FREE the firmware rejects, for example with -EAGAIN.
-> It is not counted as stuck, and the ring ID is still thrown away. Is it
-> known whether firmware can keep a rejected ring DMA-active?
 
-This predates the series. An error reply means the firmware is alive
-and handled the request, and Broadcom confirmed on v6 that only a
-missing response should count as stuck. Every TX/RX/AGG failure in the
-production logs was a missing response.
+>(...)
+
+>> +#include <linux/bits.h>
+>> +#include <linux/gpio/driver.h>
+>> +#include <linux/gpio/generic.h>
+
+>> +static void pt27_irq_ack(struct irq_data *d) {
+>> +       struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
+>> +       struct pt27_gpio *chip = gpiochip_get_data(gc);
+>> +
+>> +       iowrite32(BIT(irqd_to_hwirq(d)), chip->base +
+>> +PT27_REG_INT_STAT); }
+
+> No need to use the lock here? I think this should probably take a lock
+> and use read-modify-write, think about what happens if two interrupts
+> arrive at the same time.
+
+INT_STAT is write-1-to-clear, so writing BIT(hwirq) only affects that
+line and needs no lock. If two interrupts arrive at the same time, both
+bits are set in INT_STAT; the ISR dispatches them one by one and each ack
+clears only its own bit, so the other line stays pending until it is
+handled.
+
+> Other than that it looks good, but look into Sashiko's comments too.
+
+I went through the Sashiko review and addressed the points in v5.
+
+> Yours,
+> Linus Walleij
+
+Best regards,
+Szuying
+
