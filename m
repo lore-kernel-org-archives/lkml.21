@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392367;
-	b=5ovl2mon9m5D1frgeQySTyUJFgZlkgG3TUOVq+3ju06GQM2lLzoKv5w+RU2n1enB00MA
-	 i20ctHMatx+WRK27KQAQPioGjzVUeHrBuF4Gkd0aWHU9+y6nx4G1theEs8kdhuL/nmFC7
-	 259veixoeGGohaG41UQimF0ybUXKUXMBJicRAbo4K4hYi2MZ/Irk5NimzjgLyGlc2/gJE
-	 vy5dQzrWXceZ6LfXbjonhBu0B6Kfa1zGO1WGfPss3Pr3tucROw2N1jcK+8DrM9R+/Ijwu
-	 Ef6SfmsiG7DGOGjtXRJ9M9UjSfvgX1tPuAikjQmPIcquiZC/DIrO3u07OlLxhSCZaZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392367;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E5X518geCpkHMh4shRYar56wA2G16MgSjM9MkZmxyNg=;
-	b=hT/6U4DI5nmel4ky+Cm8EX2S+u0PHA8k/R1ut4SQpSZXyFtey5iOYJ7Q7x0IU2N72N0T
-	 +uKGV0VJcrqqmknfO49kW11eYKkHM5mW0mk2FKeXjGq9iPbuMU9u+sjB7ysY28p3XwDfQ
-	 w+Vw1Wrcxb9ftwh+D+20i/OdR60HT5ZQeriLtMq+qf/Hffa/E0A8osp2tx6IOVULAEQYU
-	 u0n40s0QRYfU0Jhk500MWdRXeGgEzW6FFD9KkNffycH3F/708h67cJdEohuJi+Qvgd4+y
-	 1evcLnnQ21PQPJRvL8Xye+761Bh0iaCv2qkW/yx+vcNudvRANV9YtMKnSYFNbaEGXgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYr78cXO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796392400;
+	b=w2M/hSZedAAHNqrTlZyJ8Q5ZhUDMvLlXjgfi6jQjH18AZKWQEPiAD3StXRsk62uzwBx0
+	 Sj987VAfcH09dElz/pVPCfqnzbO0ihu6lijYqNaFIT2Yw9cb6+Gv2gJj5G18KILRThl1r
+	 zn6Tk5LXt+HAbu/fGLwN99/powI2t/HzunBPLo9vVaLrK6taC3JUAtHOQMYqNvvDDT56/
+	 90ekwAg5MhcNbF0bewIRZ6fBiEUej70yUELKY360++KDoHbCfTCnVM0j1d5nsl+02L0pr
+	 Tv8433AaE/cY2GYb6xmM+8JCCMQO0MV8JI10S48VI4+wt68c5lLk6BooPXWH6f2OtuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392400;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qBau5rw5J6AekuoLcNapSBdl79SLwdfEmVT9tH/55rc=;
+	b=SlRPXUp0dc3JlM/TB2toYiFPJrO9EkIGOsWnTVUnkbidEHZOf29cuvzDDsYwnevj9FyS
+	 kdSIEZCCwYVzZ5dEX9kAokyYcIH00ESZ4eV5TNixYqM+slyQogMzpJvbuHQPmAwGlWbFq
+	 U2nHoacCzsggCajiG0xp/x8eE9t+6Az43mT9yUOzLRgHvu0H1EyLdTCTe3Q/ftrPzfdpO
+	 5cMHmhNBdqTqSkOa5Tft4oiGWlNtnVcVafq0TvRdU0tRCsavdNeQvi+buQ2uQ2O/B9qsK
+	 zXIzsNeuCSLxsgy23xEiIUlHnde0kHSwW2+AIpcC85iUCY1/KCsO43nZzCFS2tLD1VQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZQ+0K2BK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AAA606A32C;
-	Fri,  4 Dec 2026 13:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D95606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:53:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D95606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYr78cXO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22461F000CE;
-	Fri,  4 Dec 2026 13:52:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392367;
-	bh=E5X518geCpkHMh4shRYar56wA2G16MgSjM9MkZmxyNg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LYr78cXOw3VUi3RyA3zKdU1tAJfUAnm3mbRH5I1ufD0aNwS09IYyINb2arGCAiK9V
-	 TUuqCK5TFudcjrlx8PAqLpZ+7pCeCoU1UNcYh8vkgyIx//fLYadIVxr5qN9vrjUSef
-	 9c+BBv9TbVgKsuF4FvzQOqKAk0vPtUdMbrqnr4LjXC0VxTGfqX9onBMKFpnDEY2qD8
-	 mtSxQNmgBmHa2E9HJkMzoH6CCt+zZjGa7xeaVGCx4pjL6H4iTF+oA6yN9QZ/g8jNlJ
-	 CLR81XlJfxn8iEFMlAbRDIh2xKp8+p3f3r1r6GUGJerNmWfbyAtXfF0jB36XN2gd8H
-	 yD/arwGdDFX7w==
-Date: Fri, 4 Dec 2026 07:52:45 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Akash Kumar <akash.kumar@oss.qualcomm.com>
-Cc: Wayne Chang <waynec@nvidia.com>, linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-usb@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v3 3/4] dt-bindings: usb: cypress,cypd4226: Add
- orientation-gpios property
-Message-ID: <179639236482.2775826.3068245091066512409.robh@kernel.org>
-References: <20261124-ucsi-ccg-cc-orientation-v3-0-73cd114e5393@oss.qualcomm.com>
- <20261124-ucsi-ccg-cc-orientation-v3-3-73cd114e5393@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZQ+0K2BK
+ARC-Seal: i=1; a=rsa-sha256; t=1796392348; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=MTsH560qnSnZp4tVhF0DrW6kth43gRmGBZgKaRioK013K3/s6Dfz9/sTLGA1jC4BpFhQ6qBN008R6zttDjtHJEM/rtw3U8Ki6m4/l2lk+vCxbodEYkBvqHC8ORVTZ3cxV+70Rb6/eSdZGLFjWIgdF86D+Ve8CuoFdChHTPyRTx0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796392348; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=qBau5rw5J6AekuoLcNapSBdl79SLwdfEmVT9tH/55rc=; 
+	b=KSvj0AL2ws67b8wuZwIXa6LBFmDwI5ALp+KCf6ONkL6rDrKtcZqDviYdulTzQVQvF3u823/yz91xWCy6Mdb4cEl4i9iVRmVu7OziqLONYDlOMJYeWjwKNHuNBz3Ap8xE3p5N5LJDwfBd9YUOrLr4TI5yOEupJf3PJtzMUBsFZ/s=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=robert.mader@collabora.com;
+	dmarc=pass header.from=<robert.mader@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=ZQ+0K2BKLTBYyJox7IrUH6fMhBvbw5e7SMQtH5DgPZ8Pq/P/0erdEiddM9RvVqPbE3hoBkihLtXRqChNBkE7oSlHlrU16NqU5+gN11Xk0WTHEOo+TmUNkkA40OW7mLfFnfbnXN6b+A4uTNaSLmPxsTUddmyhl0U8l2Uk6sSVSVk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=qBau5rw5J6AekuoLcNapSBdl79SLwdfEmVT9tH/55rc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796392346745287.43461630326647;
+	Fri, 4 Dec 2026 05:52:26 -0800 (PST)
+From: Robert Mader <robert.mader@collabora.com>
+To: dri-devel@lists.freedesktop.org
+Cc: Pekka Paalanen <pekka.paalanen@collabora.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Melissa Wen <mwen@igalia.com>,
+	Sebastian Wick <sebastian.wick@redhat.com>,
+	Robert Mader <robert.mader@collabora.com>,
+	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Oarora Etimis <oaroraetimis@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Leandro Ribeiro <leandro.ribeiro@collabora.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v1 1/4] drm/vkms: Fix inverse lut naming scheme in script
+Date: Fri,  4 Dec 2026 14:50:35 +0100
+Message-ID: <20261204135131.195561-2-robert.mader@collabora.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204135131.195561-1-robert.mader@collabora.com>
+References: <20261204135131.195561-1-robert.mader@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,23 +80,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-ucsi-ccg-cc-orientation-v3-3-73cd114e5393@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
+We went with in srgb_inv instead of inv_srgb in commit 3c7c3c12dfc7
+("drm/vkms: replace uniform sRGB LUT and its inverse with optimal ones")
+thus adopt the script to reflect that.
 
-On Tue, 24 Nov 2026 14:23:07 +0530, Akash Kumar wrote:
-> Add the optional orientation-gpios property, used to sense the CC
-> orientation of each Type-C connector on boards where the CCGx chip
-> has no HPI register exposing CC polarity. Entries are ordered by
-> connector number; an entry may be left as <0> for connectors with no
-> sense line.
-> 
-> Signed-off-by: Akash Kumar <akash.kumar@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
+Fixes: e64f6256cd12 ("drm/vkms: add script to create optimized LUTs for color curves")
+Signed-off-by: Robert Mader <robert.mader@collabora.com>
+---
+ .../gpu/drm/vkms/scripts/color-curve-lut.py   | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+diff --git a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
+index c8f13643bdb7..6a1fa804d16f 100644
+--- a/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
++++ b/drivers/gpu/drm/vkms/scripts/color-curve-lut.py
+@@ -371,7 +371,7 @@ class Functions:
+         return pow(x, 2.2)
+ 
+     @staticmethod
+-    def inv_pow22(x):
++    def pow22_inv(x):
+         return pow(x, 1.0 / 2.2)
+ 
+     @staticmethod
+@@ -381,7 +381,7 @@ class Functions:
+         return pow(((x + 0.055) / 1.055), 2.4)
+ 
+     @staticmethod
+-    def inv_srgb(x):
++    def srgb_inv(x):
+         if x <= 0.0031308:
+             return 12.92 * x
+         return 1.055 * pow(x, (1.0 / 2.4)) - 0.055
+@@ -397,7 +397,7 @@ class Functions:
+         return pow(max(aux - c1, 0.0) / (c2 - c3 * aux), m1_inv)
+ 
+     @staticmethod
+-    def inv_pq(x):
++    def pq_inv(x):
+         m1 = 0.1593017578125
+         m2 = 78.84375
+         c1 = 0.8359375
+@@ -414,7 +414,7 @@ class Functions:
+         return a * (pow(x, 0.45)) - (a - 1.0)
+ 
+     @staticmethod
+-    def inv_bt2020_oetf(x):
++    def bt2020_oetf_inv(x):
+         a = 1.0993
+         if x < 0.081:
+             return x / 4.5
+@@ -472,7 +472,7 @@ def print_help_and_quit(function_table):
+     print("Possible function names are:")
+     for func in function_table.keys():
+         print(f"  {func}")
+-        print(f"  inv_{func}")
++        print(f"  {func}_inv")
+     sys.exit(1)
+ 
+ 
+@@ -491,8 +491,8 @@ def parse_cli_params(args, function_table):
+         plot = True
+ 
+     func_str = args[1]
+-    use_inverse = func_str.startswith("inv_")
+-    base_func_str = func_str[4:] if use_inverse else func_str
++    use_inverse = func_str.endswith("_inv")
++    base_func_str = func_str[:-4] if use_inverse else func_str
+ 
+     func_pair = function_table.get(base_func_str)
+     if func_pair is None:
+@@ -517,10 +517,10 @@ def parse_cli_params(args, function_table):
+ 
+ def main(args):
+     function_table = {
+-        "srgb": (Functions.srgb, Functions.inv_srgb),
+-        "pow22": (Functions.pow22, Functions.inv_pow22),
+-        "pq": (Functions.pq, Functions.inv_pq),
+-        "bt2020_oetf": (Functions.bt2020_oetf, Functions.inv_bt2020_oetf),
++        "srgb": (Functions.srgb, Functions.srgb_inv),
++        "pow22": (Functions.pow22, Functions.pow22_inv),
++        "pq": (Functions.pq, Functions.pq_inv),
++        "bt2020_oetf": (Functions.bt2020_oetf, Functions.bt2020_oetf_inv),
+     }
+ 
+     func_str, func_pair, lut_size, plot = parse_cli_params(args, function_table)
+-- 
+2.56.1
 
