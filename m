@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354317;
-	b=gtQq9qume2zanWRuDHN4cIfFtDMijB301AZWBlDUPel/SVla5P2LMHjvlOHG/OHX1tjo
-	 3pMULcSu14bjZsk9x1p9s+zRc/qFPkuaeqn8HaQ7NFLbdQPSuSA03Fc/9b/qR5R8hccwR
-	 9i5TtYQdBJhimID86HMJ0xUTQL/c1v2Yr4xt4bHQICAOeN5K3gJ/DsiNiEQm+vh1jpGsD
-	 KMMGUpUbdk3/fAJtl7yipgoa1FDe6TGpQr+K213s83QszOsURCfBpUw0IrB3LELY4Dks+
-	 iI559UbZc4V1bLbNrAbKyO3b+T9M5fuCFlhte54ljv4PIPW/5c/rIZ5ham/P/NcU2JA==
+	t=1796354318;
+	b=DyiZhqz4+WoN45iIZtDcV+CJy5sqSl1QdcvWBfNd3umipRa3k8Sf2mwJComb5rh2+8br
+	 6DmfTWTbTSMUruMyYYGb3TvRAqwslHu617Lsu6Pva7plP2rLN+qISKgjgPqehFJopfE+r
+	 NVQf1tz5Qh4jdvWVL8X2kjsJTkhIhw/nb1jyr4swMKXt9sxH2LtiXvOvkzt866m3yPU2M
+	 vb3EWNwy7rKg46gfxaRR26pjvvDr2kWGBurc+Bu6fCREOoKoIyodUw3PhRQha4LJmcTx8
+	 dLRvrQw4yWa2TioSz1k1bgKhr9fssa20RA9KM0wdgBOdz6CX3FEFBAYDrAW1vMqRVdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354318;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=52XaNikf3sL2r6vrl2p9s1l3Z9gBnWl/RorbdKPVsxE=;
-	b=fp8suqtQCFvvZUdLxhtrpQPd1Z08Yw+wtKoLVeibvBV2sAzZgTP1ydxuQBC/ru3bhcg5
-	 SVLbpcaMzRiRbt0diBfYSqBer6bmSTldLs9cE3lcFrMHpy3Xo5LwwFQr0jtEbF/LL6fVC
-	 7KfKOoT7b9GHKWvrT88eeNQYWVaKCprlpuqwLFyAyvvKjoKhTRkFGtW9bgiNqh3lHGTnw
-	 KEqji16f7KIPC+nYEU8rimVc0wRLS0SErma3PKmWbcd9T7E8XsyTp2jlpQwLmCN00nfTj
-	 ivMkXMqkYjLeqIFZESmQAdvA0dsq9kCMVTMlzkJpzol6HKrNMHZx8efk1T9WcUVTCIw==
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jY86/WebrkeqQf4d4XjL7++pScmr5cWEvKta8oSfdHw=;
+	b=vaDa9xxUGSp6QVGBO7eVyMsKL5VM2xaKtgbHnQ1dAsXKAJO7SgKCkWPlvVQjHI8fFdTq
+	 pqWF72hxMLDsfEqOsXW7dJoQPjcMy5j1V2fp6p1ejYlClniNqDnDiglm0ApPNAh3s2qDu
+	 iR4BuwZJN18UH6Dtk6LDqUaH/3m/rCdKGcwdzF9UQ47z398Q9U9UHyKTNUsfgxNreWVrP
+	 oDSXByueEnxMFbWrDDzOsF8dCFk4YJzBYmPQcUToCdNCByur4pPRswhqhawNhAi4RpaIq
+	 edCn2UgTnsIXmspoMTkXepVfJ15DUytrFOdGPZW5ro5fXVMjh6faURe91+6CTdLiAlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGXbEewM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TInjEo5W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86FC606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4820E606A33B
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGXbEewM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F56F1F00936
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TInjEo5W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255CF1F00897
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:18:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354317;
-	bh=52XaNikf3sL2r6vrl2p9s1l3Z9gBnWl/RorbdKPVsxE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=iGXbEewMjCfl9cDQePEEBAtgnFwhO3uauM44fU7HFZyCD3TYL7gPTDet6XNBx5lUa
-	 BxeYEGJYAt82YCpOYv6/oRdt/bMnvZXUafoNH6AVNNGmsY6Oh1rlnsF22nkRznlVbt
-	 RywGE2UAiRgFLygELkVOEWRwH7M9gr325CwgIdk4yMiQQxUXsiD8Fp0GUJq9StP5NL
-	 0z7l38R/eoZqxH1CzRc1QbfdOj2Qii/cwkoQ7BwwhkUw82cNn7F/HFY5NInok+O8PN
-	 WvZkAcilVLicoIiFD2uY9fCpE/+UBGJekeIiJ1e51OJlh9BxqmI5gptkXMV1SomZTa
-	 CYKzywxhT0Kvw==
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so610490a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:18:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFHOlrYd6n1ylFpxpe9FFysAxK93hzBuOxsx/4v0BtWTrajnq2TkGHabuattI2XBEWw+PvcEurm3EwLitY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9KtE5fADTgE/iQkH12nlFaSgJmuXA259geXLqNVRJOG+LbASV
-	ewLGH7A4bSzpwLm1qk6Zxc5pE5Yfe06Jn6XcU95Z3eeLo6DNiaTQEDZAESa+aUllIt6Z+hmHx6y
-	FRerQs5sIsi4W/bj69SO4tICO8S8N/Hs=
-X-Received: by 2002:a05:6402:c751:b0:6ba:a799:d9b2 with SMTP id
- 4fb4d7f45d1cf-6bcc2139c94mr410649a12.25.1796354315875; Thu, 03 Dec 2026
- 19:18:35 -0800 (PST)
+	s=k20260515; t=1796354318;
+	bh=jY86/WebrkeqQf4d4XjL7++pScmr5cWEvKta8oSfdHw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=TInjEo5WZ77z71IlS7lp7J0lfMhqxWwdzKmxyC3sFra6qdkLVDE9xq77WNgHuxJCo
+	 tVjxTqi6ficLNzcQOp8b6qH4u2FtDXa7uUllA0nJF4zAYgQZg/Og+gLfh3Rg5kjb4k
+	 J/jy5Dv/eg2ifW+YCEp1z3fR/l6haW5ZfKqC+7+NoGr2dFr1yLP075fWqev0pMi3gJ
+	 AEw5Bg3iFFLEjcn1nAjEM3X1JaQ6ZlpHoNGQi3EkcbgD2VY9QPC95S1azGFWQosaW0
+	 9ozSQcjkRtV9YiRt0iJozfP8knbja6/LqbXbZwjeoHbjWXHl6UYbWab8CZ9S2r0kGX
+	 IzPIgxs3055Ag==
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so4272611fa.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:18:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFhi5hq2gff8ckC2WSW4MLpt5hTnUiW0isqkjI8/q6ExI++5gJx/AHzkpfKeKlyiosiNeUy3idN0aRHnYM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LtZR8J/W+42QQ7gftAP7ketcVtYF5XLqbp+smUCNvYuzH8BEX
+	7sCi8jR659jygKOJEgIDoT+839nRW/bL1l+ibr/X8EdLyiH5TVKPdnAS7BuBtT4Sp29wtcMuPLF
+	ehHVmhBYq9+Z3RguXDOVl2tOZxMg9yc4=
+X-Received: by 2002:a2e:a54d:0:b0:3ab:2d74:720 with SMTP id
+ 38308e7fff4ca-3b00445d280mr1482151fa.19.1796354316206; Thu, 03 Dec 2026
+ 19:18:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,513 +59,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261027055545.381445-1-haoran.jiang@linux.dev> <6c46aae6dac0d2fbcf27cad76a8cc34256998a26@linux.dev>
-In-Reply-To: <6c46aae6dac0d2fbcf27cad76a8cc34256998a26@linux.dev>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 4 Dec 2026 11:18:24 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H51fRo-VfLCtDVPmQE-Wh6dmY+D5vC1rb1AXNXyJ89wgQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p5o14zPO5vMd_zzlsrMJJqinNbLt1HIZd66mfw7xAlCV1Yckz1trlvkFM
-Message-ID: <CAAhV-H51fRo-VfLCtDVPmQE-Wh6dmY+D5vC1rb1AXNXyJ89wgQ@mail.gmail.com>
-Subject: Re: [PATCH v2] LoongArch: add KASAN_VMALLOC support
-To: haoran.jiang@linux.dev
-Cc: loongarch@lists.linux.dev, kasan-dev@googlegroups.com, 
-	linux-kernel@vger.kernel.org, kernel@xen0n.name, 
-	Haoran Jiang <jianghaoran@kylinos.cn>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com> <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 12:18:22 +0900
+X-Gmail-Original-Message-ID: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rMaoM7PDLrTXjveMgUvcyoCQZQdkhSCc_X0rIkYmxO4YQkEZ2DSd1crYo
+Message-ID: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>, 
+	Daniel Golle <daniel@makrotopia.org>, "Alastair D'Silva" <alastair@d-silva.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 9, 2026 at 2:27=E2=80=AFPM <haoran.jiang@linux.dev> wrote:
+On Fri, Dec 4, 2026 at 1:31=E2=80=AFAM Enzo Adriano <enzo.adriano.code@gmai=
+l.com> wrote:
 >
-> Gentle ping :)
+> From: Andre Przywara <andre.przywara@arm.com>
 >
-> Any review or feedback would be appreciated, thanks.
+> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+> SoC. It features:
+>   - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>   - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>   - 2-16 GiB LPDDR5 DRAM
+>   - AXP318W PMIC
+>   - eMMC and UFS socket
+>   - single lane PCIe 3.0 via FPC connector
+>   - microSD card slot
+>   - bootable SPI NOR flash
+>   - HDMI 2.0 and MIPI-DSI connector
+>   - MIPI-CSI camera connector
+>   - GBit Ethernet socket, with optional POE support
+>   - unknown Bluetooth and WiFi
+>   - USB-C 2.0 OTG port (also primary power supply)
+>   - USB-A 3.1 host port
+>   - 3* USB-A 2.0 host ports (via hub)
+>   - 40 pin GPIO connector
 >
-Your commit message is completely a disaster, I rewrote it and applied
-the patch but with some modifications, please double check.
+> Add initial support for the peripherals we have DT bindings for so far,
+> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+> The PMIC rails assignment has been determined by the schematic.
+>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+> [enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
+>  0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
+>  drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
+>  use interrupts-extended and a level-low RTC interrupt, sort nodes and
+>  drop unused labels]
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+> ---
 
-https://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson.g=
-it/log/?h=3Dloongarch-next
+[...]
+
+> +                       dcdc7 {
+> +                               /* Voltage set by DRAM init routine */
+> +                               regulator-name =3D "vcc-dram";
+> +                               regulator-min-microvolt =3D <1050000>;
+> +                               regulator-max-microvolt =3D <1100000>;
+
+This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
+There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
+and nominally at 1.05V.
+
+At least we should align the max with the other boards at 1.12V? Not sure
+why the bootloader is pushing it so hard though. If nothing else comes up
+I can fix it while applying.
+
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       dcdc8 {
+> +                               regulator-name =3D "vcc-ufs-io";
+> +                               regulator-min-microvolt =3D <1200000>;
+> +                               regulator-max-microvolt =3D <1200000>;
+> +                       };
+> +
+> +                       reg_dcdc9: dcdc9 {
+> +                               regulator-name =3D "eldo-input";
+> +                               /*
+> +                                * The schematic says 1.25V, but the
+> +                                * granularity of DCDC9 is 20mV in this r=
+ange.
+> +                                */
+> +                               regulator-min-microvolt =3D <1240000>;
+> +                               regulator-max-microvolt =3D <1260000>;
+> +                       };
+> +
+> +                       dldo1 {
+> +                               regulator-name =3D "vcc-efuse";
+> +                               regulator-min-microvolt =3D <1800000>;
+> +                               regulator-max-microvolt =3D <1800000>;
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       dldo6 {
+> +                               regulator-name =3D "vcc-ufs";
+> +                               regulator-min-microvolt =3D <2500000>;
+> +                               regulator-max-microvolt =3D <2500000>;
+> +                       };
+> +
+> +                       eldo1 {
+> +                               regulator-name =3D "vcc09-lpddr5";
+> +                               regulator-min-microvolt =3D <870000>;
+> +                               regulator-max-microvolt =3D <1120000>;
+> +                               regulator-always-on;
+
+And just FTR, this is VDD2L, which is either 0.87-0.97V, nominally 0.9V,
+for dual power rail operation, or the same as VDD2H for single rail operati=
+on.
 
 
-Huacai
-
->
->
->
-> 2026=E5=B9=B410=E6=9C=8827=E6=97=A5 13:55, haoran.jiang@linux.dev mailto:=
-haoran.jiang@linux.dev  =E5=86=99=E5=88=B0:
->
->
-> >
-> > From: Haoran Jiang <jianghaoran@kylinos.cn>
-> >
-> > For the page table of the VMALLOC and MODULES
-> > shadow regions, only partial page table needs
-> > to be established, allowing the complete page
-> > table entries to be populated on demand during use.
-> >
-> > ---
-> > 1,Add shallow parameter to kasan_pgd/p4d/pud/pmd/pte_populate,
-> > page tables are established for the modules and vmalloc regions,
-> > but the page tables are not fully populated; the complete page
-> > tables are established automatically when vmalloc is used.
-> > If the address is pgd-aligned, the page table is established
-> > down to the pgd level; if it is pud-aligned, it is established
-> > down to the pud level, and so on. While establishing the
-> > /pgd/pud/pmd/pte levels, the page table entries must be initialized
-> > to none. For example, a pmd entry of none is an invalid_pte_table.
-> > Only in this way can the correct page tables be established at
-> > use time. At the same time, boundary issues must be considered.
-> > For example, mem_to_shadow(MALLOC_END) and mem_to_shadow(vmemmap)
-> > are in the same pte, and the region [mem_to_shadow(vmemmap), mem_to_sha=
-dow(VMEMMAP_END)]
-> > needs to be mapped to page 0. To avoid affecting the mem_to_shadow(vmem=
-map) region,
-> > only the pte entries for [mem_to_shadow(MALLOC_END) & PMD_MASK, mem_to_=
-shadow(MALLOC_END)]
-> > need to be initialized to none. The remaining pte entries are left as t=
-hey are.
-> >
-> > 2,The removal of kasan_populate_early_shadow(mem_to_shadow((void *)VMAL=
-LOC_START),
-> > mem_to_shadow((void *)KFENCE_AREA_END)) achieves the same effect as
-> > kasan_pgd_populate(KASAN_SHADOW_START, KASAN_SHADOW_END, NUMA_NO_NODE, =
-true);
-> >  both map this region to a shared zero page. (KASAN_SHADOW_START, KASAN=
-_SHADOW_END)
-> > already covers (mem_to_shadow((void *)VMALLOC_START), mem_to_shadow((vo=
-id *)KFENCE_AREA_END)).
-> > Other architectures such as arm64/riscv need kasan_populate_early_shado=
-w
-> > because clear_shadow(KASAN_SHADOW_START, KASAN_SHADOW_END) is performed=
- before
-> >  kasan_populate_early_shadow, so the reserved region must be mapped to =
-the zero
-> > page again. On LoongArch, however, the entire shadow space is first map=
-ped to
-> > page 0 via kasan_pgd_populate, and then page tables are established for=
- the
-> > required regions, which is simpler and clearer.
-> >
-> > 3,pgd_none/p4d_none/pmd_none/pte_none were added to the definitions of
-> > __pgd_none/__p4d_none/__pud_none/__pmd_none/__pte_none respectively
-> > because kasan_populate_early_vm_area_shadow requires them.
-> > kasan_populate_early_vm_area_shadow establishes complete KASAN shadow
-> > page table mappings for the early vmalloc regions before vmalloc_init.
-> > At this point, complete page tables need to be established, but
-> > kasan_populate_early_vm_area_shadow is called after kasan_shallow_popul=
-ate,
-> > at which time only incomplete page tables have been established for the
-> > vmalloc region.The condition for a page table entry to be none requires=
- the
-> > pgd_none/p4d_none/pmd_none/pte_none checks. Only by correctly determini=
-ng
-> > whether an entry is none can the complete page tables be established pr=
-operly.
-> >
-> > Test=EF=BC=9A
-> >
-> > https://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongs=
-on.git
-> >
-> > CONFIG_KUNIT=3Dy
-> >
-> > CONFIG_KASAN_KUNIT_TEST=3Dm
-> >
-> > Add `kunit.enable=3D1 kasan_multi_shot` to the cmdline.
-> >
-> > Test with 3-level 16K pages and 4-level 4K pages respectively.
-> >
-> > before this patch:
-> >
-> > ...
-> >
-> > [ 502.760009] ok 68 vmalloc_oob # SKIP Test requires CONFIG_KASAN_VMALL=
-OC=3Dy
-> >
-> > ...
-> >
-> > [ 504.016000] # kasan: pass:49 fail:0 skip:26 total:75
-> > [ 504.016092] # Totals: pass:49 fail:0 skip:26 total:75
-> > [ 504.016171] ok 1 kasan
-> >
-> > after this patch:
-> >
-> > ...
-> >
-> > [ 531.630760] ok 68 vmalloc_oob
-> >
-> > ...
-> >
-> > [ 532.891057] # kasan: pass:50 fail:0 skip:25 total:75
-> > [ 532.891142] # Totals: pass:50 fail:0 skip:25 total:75
-> > [ 532.891219] ok 1 kasan
-> >
-> > V2:
-> >
-> > 1, Add a shallow parameter to kasan_pgd/p4d/pud/pmd/pte_populate to cre=
-ate incomplete page tables.
-> >
-> > 2=EF=BC=8Cselect HAVE_ARCH_KASAN_VMALLOC -> select HAVE_ARCH_KASAN_VMAL=
-LOC if 64BIT.
-> >
-> > Signed-off-by: Haoran Jiang <jianghaoran@kylinos.cn>
-> >
-> > ---
-> >  arch/loongarch/Kconfig | 2 +
-> >  arch/loongarch/mm/kasan_init.c | 132 ++++++++++++++++++++++++---------
-> >  2 files changed, 101 insertions(+), 33 deletions(-)
-> >
-> > diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-> > index 2067d1f2ad7a..9cdb80ee58a1 100644
-> > --- a/arch/loongarch/Kconfig
-> > +++ b/arch/loongarch/Kconfig
-> > @@ -119,6 +119,7 @@ config LOONGARCH
-> >  select HAVE_ARCH_JUMP_LABEL
-> >  select HAVE_ARCH_JUMP_LABEL_RELATIVE
-> >  select HAVE_ARCH_KASAN if 64BIT
-> > + select HAVE_ARCH_KASAN_VMALLOC if 64BIT
-> >  select HAVE_ARCH_KFENCE if 64BIT
-> >  select HAVE_ARCH_KGDB if PERF_EVENTS
-> >  select HAVE_ARCH_KSTACK_ERASE
-> > @@ -187,6 +188,7 @@ config LOONGARCH
-> >  select HOTPLUG_SMT if HOTPLUG_CPU
-> >  select IRQ_FORCED_THREADING
-> >  select IRQ_LOONGARCH_CPU
-> > + select KASAN_VMALLOC if KASAN
-> >  select LOCK_MM_AND_FIND_VMA
-> >  select MMU_GATHER_MERGE_VMAS if MMU
-> >  select MMU_GATHER_RCU_TABLE_FREE
-> > diff --git a/arch/loongarch/mm/kasan_init.c b/arch/loongarch/mm/kasan_i=
-nit.c
-> > index 92ca0ba86406..08fbdc9aafb4 100644
-> > --- a/arch/loongarch/mm/kasan_init.c
-> > +++ b/arch/loongarch/mm/kasan_init.c
-> > @@ -17,28 +17,28 @@ static pgd_t kasan_pg_dir[PTRS_PER_PGD] __initdata =
-__aligned(PAGE_SIZE);
-> >  #define __pgd_none(early, pgd) (0)
-> >  #else
-> >  #define __pgd_none(early, pgd) (early ? (pgd_val(pgd) =3D=3D 0) : \
-> > -(__pa(pgd_val(pgd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_p4d)=
-))
-> > +((__pa(pgd_val(pgd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_p4d=
-)) || pgd_none(pgd)))
-> >  #endif
-> >
-> >  #ifdef __PAGETABLE_PUD_FOLDED
-> >  #define __p4d_none(early, p4d) (0)
-> >  #else
-> >  #define __p4d_none(early, p4d) (early ? (p4d_val(p4d) =3D=3D 0) : \
-> > -(__pa(p4d_val(p4d)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pud)=
-))
-> > +((__pa(p4d_val(p4d)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pud=
-)) || p4d_none(p4d)))
-> >  #endif
-> >
-> >  #ifdef __PAGETABLE_PMD_FOLDED
-> >  #define __pud_none(early, pud) (0)
-> >  #else
-> >  #define __pud_none(early, pud) (early ? (pud_val(pud) =3D=3D 0) : \
-> > -(__pa(pud_val(pud)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pmd)=
-))
-> > +((__pa(pud_val(pud)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pmd=
-)) || pud_none(pud)))
-> >  #endif
-> >
-> >  #define __pmd_none(early, pmd) (early ? (pmd_val(pmd) =3D=3D 0) : \
-> > -(__pa(pmd_val(pmd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pte)=
-))
-> > +((__pa(pmd_val(pmd)) =3D=3D (unsigned long)__pa(kasan_early_shadow_pte=
-)) || pmd_none(pmd)))
-> >
-> >  #define __pte_none(early, pte) (early ? pte_none(pte) : \
-> > -((pte_val(pte) & _PFN_MASK) =3D=3D (unsigned long)__pa(kasan_early_sha=
-dow_page)))
-> > +(((pte_val(pte) & _PFN_MASK) =3D=3D (unsigned long)__pa(kasan_early_sh=
-adow_page)) || pte_none(pte)))
-> >
-> >  static void *mem_to_shadow(const void *addr)
-> >  {
-> > @@ -117,52 +117,78 @@ static phys_addr_t __init kasan_alloc_zeroed_page=
-(int node)
-> >  return __pa(p);
-> >  }
-> >
-> > -static pte_t *__init kasan_pte_offset(pmd_t *pmdp, unsigned long addr,=
- int node, bool early)
-> > +static pte_t *__init kasan_pte_offset(pmd_t *pmdp, unsigned long addr,
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  if (__pmd_none(early, pmdp_get(pmdp))) {
-> >  phys_addr_t pte_phys =3D early ?
-> >  __pa_symbol(kasan_early_shadow_pte) : kasan_alloc_zeroed_page(node);
-> >  if (!early)
-> >  memcpy(__va(pte_phys), kasan_early_shadow_pte, sizeof(kasan_early_shad=
-ow_pte));
-> > +
-> > + if (IS_ALIGNED(addr, PMD_SIZE) && end - addr >=3D PMD_SIZE && shallow=
-)
-> > + kernel_pte_init(__va(pte_phys));
-> > +
-> >  pmd_populate_kernel(NULL, pmdp, (pte_t *)__va(pte_phys));
-> >  }
-> >
-> >  return pte_offset_kernel(pmdp, addr);
-> >  }
-> >
-> > -static pmd_t *__init kasan_pmd_offset(pud_t *pudp, unsigned long addr,=
- int node, bool early)
-> > +static pmd_t *__init kasan_pmd_offset(pud_t *pudp, unsigned long addr,
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  if (__pud_none(early, pudp_get(pudp))) {
-> >  phys_addr_t pmd_phys =3D early ?
-> >  __pa_symbol(kasan_early_shadow_pmd) : kasan_alloc_zeroed_page(node);
-> >  if (!early)
-> >  memcpy(__va(pmd_phys), kasan_early_shadow_pmd, sizeof(kasan_early_shad=
-ow_pmd));
-> > +
-> > + if (IS_ALIGNED(addr, PUD_SIZE) && end - addr >=3D PUD_SIZE && shallow=
-) {
-> > +#ifndef __PAGETABLE_PMD_FOLDED
-> > + pmd_init(__va(pmd_phys));
-> > +#endif
-> > + }
-> > +
-> >  pud_populate(&init_mm, pudp, (pmd_t *)__va(pmd_phys));
-> >  }
-> >
-> >  return pmd_offset(pudp, addr);
-> >  }
-> >
-> > -static pud_t *__init kasan_pud_offset(p4d_t *p4dp, unsigned long addr,=
- int node, bool early)
-> > +static pud_t *__init kasan_pud_offset(p4d_t *p4dp, unsigned long addr,
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  if (__p4d_none(early, p4dp_get(p4dp))) {
-> >  phys_addr_t pud_phys =3D early ?
-> >  __pa_symbol(kasan_early_shadow_pud) : kasan_alloc_zeroed_page(node);
-> >  if (!early)
-> >  memcpy(__va(pud_phys), kasan_early_shadow_pud, sizeof(kasan_early_shad=
-ow_pud));
-> > +
-> > + if (IS_ALIGNED(addr, P4D_SIZE) && end - addr >=3D P4D_SIZE && shallow=
-) {
-> > +#ifndef __PAGETABLE_PUD_FOLDED
-> > + pud_init(__va(pud_phys));
-> > +#endif
-> > + }
-> > +
-> >  p4d_populate(&init_mm, p4dp, (pud_t *)__va(pud_phys));
-> >  }
-> >
-> >  return pud_offset(p4dp, addr);
-> >  }
-> >
-> > -static p4d_t *__init kasan_p4d_offset(pgd_t *pgdp, unsigned long addr,=
- int node, bool early)
-> > +static p4d_t *__init kasan_p4d_offset(pgd_t *pgdp, unsigned long addr,
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  if (__pgd_none(early, pgdp_get(pgdp))) {
-> >  phys_addr_t p4d_phys =3D early ?
-> >  __pa_symbol(kasan_early_shadow_p4d) : kasan_alloc_zeroed_page(node);
-> > +
-> >  if (!early)
-> >  memcpy(__va(p4d_phys), kasan_early_shadow_p4d, sizeof(kasan_early_shad=
-ow_p4d));
-> > +
-> > + if (IS_ALIGNED(addr, PGDIR_SIZE) && end - addr >=3D PGDIR_SIZE && sha=
-llow)
-> > + pgd_init(__va(p4d_phys));
-> >  pgd_populate(&init_mm, pgdp, (p4d_t *)__va(p4d_phys));
-> >  }
-> >
-> > @@ -170,58 +196,77 @@ static p4d_t *__init kasan_p4d_offset(pgd_t *pgdp=
-, unsigned long addr, int node,
-> >  }
-> >
-> >  static void __init kasan_pte_populate(pmd_t *pmdp, unsigned long addr,
-> > - unsigned long end, int node, bool early)
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  unsigned long next;
-> > - pte_t *ptep =3D kasan_pte_offset(pmdp, addr, node, early);
-> > + pte_t *ptep =3D kasan_pte_offset(pmdp, addr, end, node, early, shallo=
-w);
-> > +
-> > + if (pte_none(ptep_get(ptep)) && shallow)
-> > + return;
-> > +
-> >
-> >  do {
-> > - phys_addr_t page_phys =3D early ?
-> > + if (shallow) {
-> > + next =3D addr + PAGE_SIZE;
-> > + if (__pte_none(early, ptep_get(ptep)))
-> > + pte_clear(&init_mm, addr, ptep);
-> > + } else {
-> > + phys_addr_t page_phys =3D early ?
-> >  __pa_symbol(kasan_early_shadow_page)
-> >  : kasan_alloc_zeroed_page(node);
-> > - next =3D addr + PAGE_SIZE;
-> > - set_pte(ptep, pfn_pte(__phys_to_pfn(page_phys), PAGE_KERNEL));
-> > + next =3D addr + PAGE_SIZE;
-> > + set_pte(ptep, pfn_pte(__phys_to_pfn(page_phys), PAGE_KERNEL));
-> > + }
-> >  } while (ptep++, addr =3D next, addr !=3D end && __pte_none(early, pte=
-p_get(ptep)));
-> >  }
-> >
-> >  static void __init kasan_pmd_populate(pud_t *pudp, unsigned long addr,
-> > - unsigned long end, int node, bool early)
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  unsigned long next;
-> > - pmd_t *pmdp =3D kasan_pmd_offset(pudp, addr, node, early);
-> > + pmd_t *pmdp =3D kasan_pmd_offset(pudp, addr, end, node, early, shallo=
-w);
-> > +
-> > + if (pmd_none(pmdp_get(pmdp)) && shallow)
-> > + return;
-> >
-> >  do {
-> >  next =3D pmd_addr_end(addr, end);
-> > - kasan_pte_populate(pmdp, addr, next, node, early);
-> > + kasan_pte_populate(pmdp, addr, next, node, early, shallow);
-> >  } while (pmdp++, addr =3D next, addr !=3D end && __pmd_none(early, pmd=
-p_get(pmdp)));
-> >  }
-> >
-> >  static void __init kasan_pud_populate(p4d_t *p4dp, unsigned long addr,
-> > - unsigned long end, int node, bool early)
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  unsigned long next;
-> > - pud_t *pudp =3D kasan_pud_offset(p4dp, addr, node, early);
-> > + pud_t *pudp =3D kasan_pud_offset(p4dp, addr, end, node, early, shallo=
-w);
-> > +
-> > + if (pud_none(pudp_get(pudp)) && shallow)
-> > + return;
-> >
-> >  do {
-> >  next =3D pud_addr_end(addr, end);
-> > - kasan_pmd_populate(pudp, addr, next, node, early);
-> > + kasan_pmd_populate(pudp, addr, next, node, early, shallow);
-> >  } while (pudp++, addr =3D next, addr !=3D end && __pud_none(early, REA=
-D_ONCE(*pudp)));
-> >  }
-> >
-> >  static void __init kasan_p4d_populate(pgd_t *pgdp, unsigned long addr,
-> > - unsigned long end, int node, bool early)
-> > + unsigned long end, int node, bool early, bool shallow)
-> >  {
-> >  unsigned long next;
-> > - p4d_t *p4dp =3D kasan_p4d_offset(pgdp, addr, node, early);
-> > + p4d_t *p4dp =3D kasan_p4d_offset(pgdp, addr, end, node, early, shallo=
-w);
-> > +
-> > + if (p4d_none(p4dp_get(p4dp)) && shallow)
-> > + return;
-> >
-> >  do {
-> >  next =3D p4d_addr_end(addr, end);
-> > - kasan_pud_populate(p4dp, addr, next, node, early);
-> > + kasan_pud_populate(p4dp, addr, next, node, early, shallow);
-> >  } while (p4dp++, addr =3D next, addr !=3D end && __p4d_none(early, REA=
-D_ONCE(*p4dp)));
-> >  }
-> >
-> >  static void __init kasan_pgd_populate(unsigned long addr, unsigned lon=
-g end,
-> > - int node, bool early)
-> > + int node, bool early, bool shallow)
-> >  {
-> >  unsigned long next;
-> >  pgd_t *pgdp;
-> > @@ -230,7 +275,7 @@ static void __init kasan_pgd_populate(unsigned long=
- addr, unsigned long end,
-> >
-> >  do {
-> >  next =3D pgd_addr_end(addr, end);
-> > - kasan_p4d_populate(pgdp, addr, next, node, early);
-> > + kasan_p4d_populate(pgdp, addr, next, node, early, shallow);
-> >  } while (pgdp++, addr =3D next, addr !=3D end);
-> >
-> >  }
-> > @@ -239,9 +284,34 @@ static void __init kasan_pgd_populate(unsigned lon=
-g addr, unsigned long end,
-> >  static void __init kasan_map_populate(unsigned long start, unsigned lo=
-ng end,
-> >  int node)
-> >  {
-> > - kasan_pgd_populate(start & PAGE_MASK, PAGE_ALIGN(end), node, false);
-> > + kasan_pgd_populate(start & PAGE_MASK, PAGE_ALIGN(end), node, false, f=
-alse);
-> >  }
-> >
-> > +
-> > +static void __init kasan_shallow_populate(unsigned long start, unsigne=
-d long end, int node)
-> > +{
-> > +
-> > + kasan_pgd_populate(start & PAGE_MASK, PAGE_ALIGN(end), node, false, t=
-rue);
-> > +
-> > +}
-> > +
-> > +#ifdef CONFIG_KASAN_VMALLOC
-> > +void __init kasan_populate_early_vm_area_shadow(void *start, unsigned =
-long size)
-> > +{
-> > + unsigned long shadow_start, shadow_end;
-> > +
-> > + if (!is_vmalloc_or_module_addr(start))
-> > + return;
-> > +
-> > + shadow_start =3D (unsigned long)mem_to_shadow(start);
-> > + shadow_start =3D ALIGN_DOWN(shadow_start, PAGE_SIZE);
-> > + shadow_end =3D (unsigned long)mem_to_shadow(start + size);
-> > + shadow_end =3D ALIGN(shadow_end, PAGE_SIZE);
-> > +
-> > + kasan_map_populate(shadow_start, shadow_end, NUMA_NO_NODE);
-> > +}
-> > +#endif
-> > +
-> >  asmlinkage void __init kasan_early_init(void)
-> >  {
-> >  BUILD_BUG_ON(!IS_ALIGNED(KASAN_SHADOW_START, PGDIR_SIZE));
-> > @@ -295,10 +365,7 @@ void __init kasan_init(void)
-> >  clear_pgds(KASAN_SHADOW_START, KASAN_SHADOW_END);
-> >
-> >  /* Maps everything to a single page of zeroes */
-> > - kasan_pgd_populate(KASAN_SHADOW_START, KASAN_SHADOW_END, NUMA_NO_NODE=
-, true);
-> > -
-> > - kasan_populate_early_shadow(mem_to_shadow((void *)VMALLOC_START),
-> > - mem_to_shadow((void *)KFENCE_AREA_END));
-> > + kasan_pgd_populate(KASAN_SHADOW_START, KASAN_SHADOW_END, NUMA_NO_NODE=
-, true, false);
-> >
-> >  /* Populate the linear mapping */
-> >  for_each_mem_range(i, &pa_start, &pa_end) {
-> > @@ -309,9 +376,8 @@ void __init kasan_init(void)
-> >  (unsigned long)mem_to_shadow(end), NUMA_NO_NODE);
-> >  }
-> >
-> > - /* Populate modules mapping */
-> > - kasan_map_populate((unsigned long)mem_to_shadow((void *)MODULES_VADDR=
-),
-> > - (unsigned long)mem_to_shadow((void *)MODULES_END), NUMA_NO_NODE);
-> > + kasan_shallow_populate((unsigned long)mem_to_shadow((void *)MODULES_V=
-ADDR),
-> > + (unsigned long)mem_to_shadow((void *)VMALLOC_END), NUMA_NO_NODE);
-> >  /*
-> >  * KAsan may reuse the contents of kasan_early_shadow_pte directly, so =
-we
-> >  * should make sure that it maps the zero page read-only.
-> > --
-> > 2.43.0
-> >
+ChenYu
