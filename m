@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417654;
-	b=gIDQuSDxeoYIwr18b8iiHmPZVN5ifJ4rB0EtomGLavOQ52z/ETxIkV1U4kazy5lyYsts
-	 gdWWulkhJkpoChQ71FRBzpQfL/ggM/G+4hcmNvZ3ETZRgEcHpQDIw22oPxbuAVzDPtDTv
-	 +SLbNr1D44RlN5uLEWorrjUYKUznx79nt1i1SkwL33wAzFCc1dFXsS7AJdylmImfBP1m/
-	 Yjn3BN21/VQqtljtnnD01pim50Sfu7m4lbp25M8eU3GfjbdvAGrwDRwKCBb7x1WnAessO
-	 ZMNLEqAuVGK/fXtvC8Tg/A4FX6Ky+CffhNlDLi23BzPs6ilUgr3tHcwOBr1JjKpG08g==
+	t=1796417667;
+	b=bV+x1lLpJizM3irf+IzFAbRvgh5E8ydzBGCjCeRaFyVQs/uwqUFxA61t56+aLqidv5Ui
+	 ca7/gCwuaz/1mU1cFLFoBqY0pRNszlffVtdfuABk/y5BzXl/cs9Yt7RG4xQv58P5ks+dL
+	 flY439m8XCDycfpgbyEfH3ogNx0c/JWo9bi/NVbTJMOfQLkQjTlIBVCBUujrjggMkunUQ
+	 3AMecPv5kwUCqDL9bGXvJ1hmDXQDeUkWV6l1nP4TYhMu/0r9ltrHSA03AqsnKgkO45sJo
+	 TqqGj7k92k21bACkYS5Uz9LnGUR/xC3qDnqCRDpXWaKtRmYKm2wxp1OTPwsTsCMeDFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417654;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
-	b=rQRQ+aBsiz+bNor4QmsVFQOs5cJ6elG1ac9mMJPJO/GMHSZlyaaGPtMP+KplKGFnAhj7
-	 RRs+6qMq8ls9OQI/iAEyTD8Bu7UesXXrezIxXfq2RqkxkzlNa9vZYbsQxu3Zp/a/vVcM1
-	 oKFMkpnWaj2N1604Rdu1RIkczvg01JAxvmb+gJFpJ1z2ODTryCI05IFqgXJKKENSIR66m
-	 mo+C6KdnMbAYls2aZZZ1+fvOkfnZEhJFO5QkNiudwq9J1Vrdyby+SI4KyctYq3jNa/Rxn
-	 BGx6IL83GY1tgr1L+jhPVrq7fmQJGDF0Ndom+h8xv9juR5QBPdWjgq/SLmxVyecHyiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417667;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=qNlT7EIqGw4xokEf0hDw5P4Kbs9iDbYS/bGPVnc/mVk=;
+	b=OEHUou8f6KNHaTbNdQacT2csgiYmKw/RvLUi5975QuW+RpHGIUJs0VWLSrY5fWQXEXet
+	 O7hicFso44nyoVGmJKrfp966ankk8xzQGQPIsKzIhx/ntDgokbHqHr4U0Z9uIAUy11rUm
+	 t+ngQtD9kSbEm3d53c7PWWJTQZNaq4oe5DuXZpkGFysSN+tci9h3YscJ51p84jmNFadFk
+	 17/M9ZutT0bjv8mtm1wIOkMknh45Tjge/NoU1CNFEjs8UbCz9FksR4gsHC77N1aXI6IMe
+	 us3yxHdk+o9qNcKNOWPqMWna/n9r4T8uU2CEAGBI/+8liXiXhqTs+SoA4WhGCaEcL9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge;
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CuHDhROY;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C79606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C79606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A7C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A7C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LewhiYge
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cd69954c755so1345319a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:54:13 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417653; x=1797022453;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
-        b=Q8VQpJRHgEjSnIGm1k2xSLn9+ruismXeZtz37McJCa4uC8RekJttYaxINs2Qwl1F6u
-         BzgyBM8JU1aFmdKMhxa6Mx/JoCbDrIrddCBRYH0bPIp9JxcfpiAszC3EAKW4e7+GuF35
-         RoeHUaJF1aIiNUKW0/fP46F2xwazOmnlZ2yE/3XQAeo+WoEczsG6s/6JnZCNmstbEAJ6
-         RLj6vCXBzrZJBcZMQIBdxL7Zf/YVyVdTSiQ4SW94Is/7WA1IQppWEfQhAzXUDxgt7f3N
-         6vMD4UAxWpslw3FdMFqtlgtpkkrceH1AxGHfkyd2+U58mrLsoPUN/nSIo7w1QBG9E11N
-         LSMg==
-X-Forwarded-Encrypted: i=1; AL+hErFRT5TkX3aAB+HFQ0kIFB9U2DcU5EWxoyKz/XaxJLnkdH63/l7l/nQUYH1QxQP3Cr5dgJTxJSIAvKrRV7I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/MXxbPOWoVF+S2dDAWnVndTPitZkqgtWAKopmAfhQQZ+ZGwVw
-	mBr+cTA//Cwl6olwPrKCDIFTkY+qcHUUtdWxaPTwObuHOr4zJj4V6VsQGIZCxEhBDXQbCfbWhRq
-	CjCCcd1Jy284a8CGq4AQ4sO5NOst5GQK899XbGQubQCIAUqXQFvxgjUzgar98UGmH9q1vHwm+bG
-	SloakzdnF1eRh24pHNX+Ia/iRzse2e+xH7wJkKMBMZ849Tq1WokkYKrOqJtgu/4X4EgkFD0eene
-	xb8zqruY2xVBaymiH3RVVNh
-X-Gm-Gg: AZFdTZcdatJ1yl+np2ImwAn4DfaN2KmoN01JhqnGiuobLdabrEXIxa4eIZ7txHDP8Cu
-	uevSLGPbvMj2YJuqQQ8zcp8fUdKOC4eYKoeV1zZSAbV3CtHlqT2XOuKKbX2lYenyGm49QHbymqf
-	42Bm6T6D2OU/zvK/Y2scg4eLGwauXkank2QJzGBtOvSrVWTdWJGPnAJj3pvG9N6Pl5Bs8tx3R1V
-	pb1AhJXRVSZ1JGeB9RO+VPBl0Oz71oloEjmQYvuiPnJAMiSltUQd7WwQFC1I55Cp9vmrcSxCHmq
-	okNU7OftakVKT/Waujlqsr3u+8N92zNdA+1H4Y/qpTOuPtJAOFmFiFHwh0ORwVxuBoYiOXOqLEB
-	0vV8NyRl7Qw0gYaF/Nt6M5NVPGSK1Dv3uAQelESbGEWDnEg42+iuM8X2/mqWNNkv4AC5caUULdU
-	2L7cRgARdrY1mLYu2QHb7je3Ptmdb1cbXQID4QEaKu
-X-Received: by 2002:a17:90b:5291:b0:3b4:f260:72d8 with SMTP id 98e67ed59e1d1-3b5e06a473cmr2659186a91.58.1796417653175;
-        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c72ff2b4sm4358246a91.0.2026.12.04.12.54.12
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 12:54:13 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921de759a01so32794656d6.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:54:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796417652; x=1797022452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IggZn1dEEIfal41LUwTv2/0XnBTyEo9hl3oRIMcH9AE=;
-        b=LewhiYgeOsUxRtAbkcv/pygQUterDrfBxu3JoKbnMy1LxnZdmMJLbAAuvRWrxCbl5l
-         1F4PMvwBP9v66f70nhvE5VXdQR+Kcafb9H0WiCugu7uBbdSwFYvxfbml/qwsC0JD3xVT
-         N3L62KloS1XX3kyz9DXJxgNA7A1XrxHTEFJwk=
-X-Forwarded-Encrypted: i=1; AL+hErH2eAL8fe0NUQr/qui+ndjmc9pYZjuta6CluK8SFvZriPlnXR4e9oxEmBFBsqi7Pwe8mxdadL38jM+M5SE=@vger.kernel.org
-X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972976d6.24.1796417651922;
-        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
-X-Received: by 2002:a05:6214:2b81:b0:921:1ac1:34e2 with SMTP id 6a1803df08f44-921e269d0e2mr55972496d6.24.1796417651311;
-        Fri, 04 Dec 2026 12:54:11 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a2469sm30933886d6.33.2026.12.04.12.54.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 12:54:10 -0800 (PST)
-Message-ID: <093dd092-0af5-46e3-888d-a897dc0b493c@broadcom.com>
-Date: Fri, 4 Dec 2026 12:54:08 -0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CuHDhROY
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 4EA24C026DC;
+	Fri,  4 Dec 2026 20:54:36 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E999603C4;
+	Fri,  4 Dec 2026 20:54:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E1C1C11EA1779;
+	Fri, 04 Dec 2026 21:54:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796417658; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qNlT7EIqGw4xokEf0hDw5P4Kbs9iDbYS/bGPVnc/mVk=;
+	b=CuHDhROYh//5rVMUYASQ1hVc0aPtIrdc8Y6U09v2ZMt1Pzm4SC6dp0x57WZ9t6QjvWVPke
+	b5gmevETuEt5N89zb85wx3FR4MFP0bHnX8lrkN8uckUeWPid2fxa+uAMVeCpCzKLW6uNqT
+	ojlW5HgZumoUQtTeWFQCv2Hmyr/yau8Rv6kQx2P9hAoVkNhso88UHdUtLXKWdEtbWfPSow
+	b/xYGkEf/bekcgFgM9q5NJe4rCTn5+l4DJmPD8iL55g6xFWmttgcVpGolg3PWy2B7f94qJ
+	hqoYZNBtrRS7uPihLPxDTepr85CWZTtUKKV9dN3JLS/TFpn3xMVBsrToJclpoQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,141 +58,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
- router selection
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, yoshfuji@linux-ipv6.org,
- dsahern@kernel.org, shuah@kernel.org, kuniyu@google.com,
- jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bcm-kernel-feedback-list@broadcom.com
-References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
- <179635843084.3146.1303610985327893701@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <179635843084.3146.1303610985327893701@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:54:07 +0100
+Message-Id: <DNC8WQAAW13P.19ELU6C84T1A1@bootlin.com>
+Subject: Re: [PATCH v3 1/1] drm: bridge: ti-sn65dsi83: Fix DSI mode flags
+ for stable LVDS output
+Cc: "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Francesco Dolcini"
+ <francesco@dolcini.it>, <regressions@lists.linux.dev>,
+ <tessolveupstream@gmail.com>, <andrzej.hajda@intel.com>,
+ <neil.armstrong@linaro.org>, <rfoss@kernel.org>,
+ <Laurent.pinchart@ideasonboard.com>, <jonas@kwiboo.se>,
+ <jernej.skrabec@gmail.com>, <maarten.lankhorst@linux.intel.com>,
+ <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <marex@denx.de>, <valentin@compulab.co.il>,
+ <philippe.schenker@toradex.com>, <alexander.stein@ew.tq-group.com>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>, "Teresa
+ Remmet" <t.remmet@phytec.de>, <upstream@lists.phytec.de>
+To: "Ernest Van Hoecke" <ernestvanhoecke@gmail.com>, "Andrej Picej"
+ <andrej.picej@norik.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <DMTXMG427D7Z.MVUAQQE9B08W@bootlin.com>
+ <20261127124012.3664549-1-andrej.picej@norik.com>
+ <3upzghkw3iuxw4xxwdhoiwrb4kzcrtsoneqv5o52stl6u6nwfz@y5ozjdsjskh3>
+In-Reply-To: <3upzghkw3iuxw4xxwdhoiwrb4kzcrtsoneqv5o52stl6u6nwfz@y5ozjdsjskh3>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/3/26 20:27, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 9 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 4 · Low: 5
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The commit message, the block comment over
->    rt6_strict_router_select() and the sysctl documentation all say strict…
+Hello Ernest, Andrej,
 
-Right, the wording was wrong. Strict mode ranks a router without a 
-neighbour entry below a reachable one whatever its preference, which is 
-the opposite of the "assume reachable" rule that 3630d40067a2 implements 
-from RFC 4191. v2 describes the mode as RFC 4861 host behaviour with the
-RFC 4191 reachability assumption turned off, in all three places.
+On Fri Dec 4, 2026 at 4:28 PM CET, Ernest Van Hoecke wrote:
+> On Fri, Nov 27, 2026 at 01:40:12PM +0100, Andrej Picej wrote:
+>> Hello Luca, Francesco, Ernest,
+>>
+>> On Fri Nov 13, 2026 at 9:15 AM CET, Luca Ceresoli wrote:
+>> > I hoped to get better info from Ernest. The commit looks correct so ch=
+ances
+>> > are that regression is caused but other bugs (incorrect timings, inacc=
+urate
+>> > clocks, etc).
+>>
+>> I see the same regression on another board, the PHYTEC phyBOARD-Polis
+>> i.MX8MM with the PEB-AV-10 adapter. This board also had a clock problem,
+>> but with that fixed, the display is clean without
+>> 4af021a97773 and glitches constantly with it. Details below, following
+>> your list.
+>>
+>> > * accurate description of what hardware breaks, with pipeline componen=
+ts
+>>
+>> i.MX8MM LCDIF (mxsfb) -> samsung-dsim (4 lanes, video burst mode) ->
+>> SN65DSI83 (single-link LVDS, LVDS clock taken from the DSI clock) ->
+>> EDT ETML1010G3DRA panel, DT overlay
+>> imx8mm-phyboard-polis-peb-av-10-etml1010g3dra.dtso.
+>>
+>> > * panel timings (or, better, panel datasheet URL with that info)
+>>
+>> panel-simple edt_etml1010g3dra, typical values: 72.4 MHz, 1280x800,
+>> hfp 72, hbp 86, hsync 2, vfp 15, vbp 21, vsync 2.
+>>
+>> > * exact kernel version (upstream kernel tag or SHA-1)
+>>
+>> v7.4-rc2 (9d66f26fefac), and Frank Li's imx/fixes (acba37c2e2df, based
+>> on v7.4-rc1).
+>>
+>> > * clocks used and measured on the lines
+>>
+>> Clocks read from the registers, not measured on the lines:
+>> - LCDIF pixel clock: 72.375 MHz (video_pll1 144.75 MHz / 2, set by the
+>>   DT fix [1])
+>> - DSI: 434.4 Mbit/s per lane (samsung,burst-clock-frequency =3D <4344000=
+00>,
+>>   DSIM PLLCTRL 0x0155541F), so the SN65DSI83 runs its LVDS clock at
+>>   434.4 / 2 / 3 =3D 72.4 MHz
+>>
+>> Without [1], the pixel clock is exactly 72.4 MHz, and the panel shows
+>> line glitches even with 4af021a97773 reverted (about 12 per minute).
+>> That is a separate, older problem of this board, which [1] fixes.
+>>
+>> > * difference observed before/after the patch on the cables and in soft=
+ware
+>>
+>>                          4af021a97773 applied   reverted
+>>   without [1]            constant glitches      ~12 glitches/min
+>>   with [1]               constant glitches      clean (50 display starts=
+)
+>>
+>> The glitch is a missing line for one frame. The SN65DSI83 does not
+>> report an error (register 0xE5 stays 0). In software, 4af021a97773
+>> changes the DSI mode flags from 0x2e3 to 0x283, and DSIM_CONFIG from
+>> 0x1670707F to 0x1610707F, so the HFP and HBP blanking packets are
+>> sent.
+>>
+>> > * any other detail of your investigation
+>>
+>> I think, but I'm not sure, that the HFP/HBP packets don't fit into the
+>> line time, because the DSI link runs at exactly 72.4 MHz * 24 / 4 =3D
+>> 434.4 Mbit/s per lane and has no headroom. As a quick test, a 724 Mbit/s
+>> link with the SN65DSI83 DSI clock divider changed to 5 by hand was clean
+>> with 4af021a97773 applied. That can't be set up properly without the DSI
+>> link-rate negotiation discussed for patch 2/2.
+>>
+>> Unlike on Ernest's board, disabling burst mode does not help here: with
+>> patch 2/2 applied on top (DSIM_CONFIG 0x1210707F), the SN65DSI83
+>> reports CHA_SYNCH_ERR (0xE5 =3D 0x80) and the driver resets the pipe
+>> about once per second.
+>>
+>> [1] https://lore.kernel.org/all/20261127093953.3541816-1-andrej.picej@no=
+rik.com/
+>>
+>> Best regards,
+>> Andrej
+>
+> Hi Andrej,
+> Hi Luca,
+>
+> Thank you for your detailed report and investigation.
+>
+> I finally did some more testing on my side as well, and without a revert
+> could not get past this issue, exept for hiding it with a longer HSYNC
+> period. I could of course increase HSYNC but in that case I would expect
+> other panels to be affected as well.
 
+Thanks both for the analysis work. Andrej's report is very detailed, but
+sadly it looks like there's no code that works for all cases.
 
-> - [Medium] The commit message says that with probing suppressed,
->    "unreachable routers are recovered through round-robin and traffic-…
+> Therefore I sent a revert patch with all the details Luca asked for and
+> some more investigating:
+> https://lore.kernel.org/all/20261204-sn65dsi83-revert-v1-1-8c20f86fa254@t=
+oradex.com/T/#u
 
-Agreed, and the commit message claim was inaccurate: round-robin and 
-traffic-driven resolution only recover routers while no router is 
-reachable. v2 states that a router which is unreachable while another 
-one is valid carries no traffic and is not solicited, and is used again
-once it sends an RA with a Source Link-Layer Address option or an NS.
+Thanks. I'm looking at it.
 
-It si correct that probing it would be harmless while a valid router 
-exists, since INCOMPLETE ranks below VALID. v2 keeps probing suppressed
-unconditionally to keep the mode simple, and documents the consequence
-rather than hiding it. When no router is valid, a probe would put the
-probed router in INCOMPLETE, which outranks the round-robin candidates
-and defeats rule 2, which is why it cannot simply be left on.
+Luca
 
-> - [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
->    (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
-
-The mode is meant for netns whose routers are learned from RAs, which 
-are never ECMP siblings. For legacy multipath routes, v2 documents the
-behaviour in the commit message and in ip-sysctl.rst: a sibling whose 
-score is negative (unresolved or failed) is skipped, and otherwise the
-flow hash decides, so neither the ranking of INCOMPLETE below VALID nor
-the router preference applies among siblings. Nexthop objects keep their 
-existing ipv6_good_nh() behaviour.
-
-
-> - [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
->    VALID) is only added in rt6_score_route() for routes with a gateway…
-
-Same answer: the ranking applies to routes with a gateway and gateway-
-less routes are not ranked, so they lose to any gateway that is 
-reachable or being resolved. This is now stated in the sysctl 
-documentation and in the commit message instead of being implied.
-
-> - [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
->    routers with no Neighbor Cache entry in the same "unknown or suspect"…
-> - [Low] The in-tree documentation and code comment describe value 0 as
->    "upstream default router selection" (Documentation/networking/ip-…
-> - [Low] The sysctl is documented as "strict default router selection" for
->    a CPE learning default routers from RAs on its WAN, but the code is…
-> - [Low] The block comment above rt6_strict_router_select() says that
->    ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
-> - [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
->    times during a single route lookup: once in ip6_pol_route() to decide…
-
-- the documentation and comment no longer call value 0 "upstream 
-behaviour", they describe what it does
-
-- the scope (every route with a gateway, not only default routes) and 
-the INCOMPLETE rank (a departure from rule 1, and no rotation while such 
-a router exists) are documented, and the "round-robin" sentence now says 
-"none known reachable and none being resolved"
-
-- the comment no longer claims a guarantee under concurrent lookups
-
-- the sysctl is sampled once in ip6_pol_route() and passed down as 
-RT6_LOOKUP_F_STRICT_RTR, which also drops the per-candidate dev_net() 
-lookups and the rt6_probe() early return.
-
-pw-bot: cr
--- 
-Florian
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
