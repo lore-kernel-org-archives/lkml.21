@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397298;
-	b=EKJqiDq8SyQxwKjk77FJZhmd24RSyCSldswiIdvsc+A4DoK8VERBZZ+Fz0JCutBPiIW3
-	 dGUPpYIA1MPnlkv+XziPgnVv3ni9RRSsBrPBdzUS/hhnLI4e6mOAol/zjEzsS1ICxme9U
-	 iWi9QOuYb2f8If6xo8wHxKJV6VV9gg0eFBn+ZpgZiJrZLy3aLAzuNg/M0vDE8Jxcqizra
-	 uN9aPbyz4xp2RMEMit2Mr+Jz+otxrpdZkKq2TNxSVGR9aHcNYIxUTnazTMU+EmdzttbRT
-	 Du0d8NDcNRePm3VbEam3FfSOAUbKFsWJhZ5MN9bUyMkh+KpaWJ+gj2tnp+AJo+A2IHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMtFeDxb8t3+Mcbz9X2EwoeM6Lj25EVKDCcFAYqoTLw=;
-	b=DPhjy9xTiMqCkzmpegvVZm3I4P3kDdpkL2yTvq5eAQskrQN7N9WXJk5Dz2kXQ0X0VtKs
-	 /7YhFKT9w0nQ0M3wqKf1SsOOFuJbjr219kbqsoZPcRf/8t6vmXBVfkEnpzvO9JnwqScX2
-	 nXNGafn3apuRH7trVgxAnDHqfw82gdd0EeE4ykU99p60niMHtKbcw2F7exRFplrr4I7uX
-	 Ku2jLcLD0Zh7TyIxWUdvIQZu4XryLrou5T8Z944L0mGiDTSzapql9OVSIIv32qpTkdBrU
-	 pJHlOsRUvbhjTruC/SEHpbhqK8+kKqHPVCg4O+d/+vCDjDHRc8IxDkW4MVUSHW9iGYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=GsBBUHom;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796397321;
+	b=4VvykLV3xecxLB1Xc5sl5xaq5y/9Ww0ZirCqxLT9olypw1GyzUd1qhR/nPrJB4cTqigG
+	 RkpUGpi2RJ741bfLQmz8IY2/kyM9IMFn3UgwYVhMVGZVZGmtRyIz4ATQT22T0Qj7pS31P
+	 LAL9fCCKGjeFYvMExgF+zBDe4fnNQ4r1PrUKrGO+ABIZqwY12OkTiB2jZQtNkVpBdg4++
+	 8qsgW1v+9UOo/VZB/x8ghNBPMUbVB4lVJ4GTSIMCjq3/orTU0GYC6Tdn5fGdPrzKbsWPe
+	 PSW4VS/nN3eAMY06WZ5sCw7SesEkb9hKSt1pkE0ZB+JH4RqY3anPk71xtGoqZBxqQMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397321;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=D2VYvZ7HLjEHxW0KyQTeBJYXqboTRausQ9ty3UHCNNg=;
+	b=44+3FeI1XvzWW0cd8G4zLsgJSaYvLqofd8vq+H2f5fhoP1yIXdCGSrcWZPgAX56qd4zL
+	 cyhITM6aXj+1ymNkZ5xxt0pjae+UEL04xZBwVvBPavCk9J4NGqeU4sie1Y3NNKLL1N7r2
+	 s4REsq3HJ9tVRscegx+SP4sur0Y4fK3vT3639HKP08zk3S/hVLTPbWANua/CeF7yCo0Wl
+	 2wjqEloFBvI5BaO/tb/Z1NKwAvq474GLdXS9zxC6t8d54+fYERvNEQceJNjVfJVGg7vBz
+	 NcWQRHd6864xVI8B8jGlsCaM0LWOFiGOrH1NVaY8013LgPsXmr9dhukuGYFMXpFqlTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8IGfDeW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6298606A332;
+	Fri,  4 Dec 2026 15:15:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8IGfDeW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796397320;
+	b=VLVYvfP0cR6c5yBxT5EaOJVNAkqCWjsba5z2iTyYXW1TF+cK3RCqwQ9XSaaC3tlUMbTW
+	 asLj1KPrsVSIckxfqnaXj7WjGRriVq3Mv6HSbFgOTZOjGeuQweL9nPf+reHpAeV/gkr4O
+	 G2+gwJ8tb0/84KUOXogYd+0hdhvp4UQg1d0Z1vjzedMSIh4dg0svOWD+wUd3i/w/rvb4t
+	 PuAuridudljxjoqBlzNmPKhp9OeTcIAj83y5gTH1ktdc1d1ynuZnla+6ULjnfdiHOR6kL
+	 aHlrD2jE4v83NreurYid8Vv9Qkt40fnh6UPM2KogIBReDD9OFIzyGF1ggyJtYyPE9GA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796397320;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=D2VYvZ7HLjEHxW0KyQTeBJYXqboTRausQ9ty3UHCNNg=;
+	b=H/2oo3PbB78tJwL/o6FfiWvOX/qPoMf8k4xsaruDm93MLNkpt+2zJVZU8E1zmsSqnP4j
+	 lVjeqpNcXlyCL4RRGj98gTQ3MnkIvPMHddYLKFPOTcAlsCTciwNVDAayhzbgJTSg6fxKl
+	 ps8QadoW2hNtYh/GVUoUK09cQsnQ8xv1ypafufWdG3BMJVa0bj/Qt+9XpvZLhgJ52sOvZ
+	 2VNIh+5pkoI6UqssWlyTlq6BRjnWw6xmETHatK3MbJ4Mv3yMLTX27fAbQTnPhygH46Oiu
+	 d2j/nLt3nJrG0JTJKUWUvhWafPCyhdpxjA2nNDlze9+NVAkoUMF6T4wCa5DCRWgiMLA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD984606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:14:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD984606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=GsBBUHom
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0481b35c9so7987185ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:14:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796397297; x=1797002097; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CMtFeDxb8t3+Mcbz9X2EwoeM6Lj25EVKDCcFAYqoTLw=;
-        b=GsBBUHomvhjPII3rakfNR4xezWvrlZwRozp+LoaKIijGfBKTNsjPE/kO8ATWGd5YDs
-         WfO4CKnW/9QZvAboXaV1N12L+WL3DUCAC5AtyJHRfUmXHBctvuzsHFLJfG+suMFfA8YD
-         CiQVzAFYw7KjcCVyFeUBJY+uxzxFXJCg4Jk7E=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397297; x=1797002097;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CMtFeDxb8t3+Mcbz9X2EwoeM6Lj25EVKDCcFAYqoTLw=;
-        b=Zb/z3r02+sUtLaPhfQEFzl6roiB/nyob5h/KWAXnABg4VRpUUVSgxZV3+c4RLI+MMA
-         VifvyYk9nCojhjbKa4F9a3BNUC+4KtsZEI3O+KLyhTBQz7h6dZx7GN2rm4Eem+/Bb9zb
-         3M8OVU00VoF7wBBgOwgDovf4/06Sx8++5bNAgnlhtUR0GbwvKmhRtNeh/BbauScW/F81
-         AWdqGmsgkphmsI5UCPVkqAatFfKhuRjNnp2Yw5lwzS+a5CNHOSLg+zhZhWs0GHn6Xi/f
-         MIqFCM7iBs+prlsSTktiCDFyyXraRqOHO3jX+U7w2xBGSQCTJx2Uvc5rVGfk6bVixpCa
-         3aCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFaB5HPUZXt7pSiydFCv4IiVZ70xD/QGp+rSp31Ag7h/xulJZZ1zI7WZxSZsW13AYOwsQaEe6KcuNVWr2g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUHzAbRmcZYWy72KZluduvhBwpANCiyzynpd3vuH0KDDMWT3u7
-	qgob4yGlIvcyKGAjk7W8/wPjQZSQptnJv/OksHDbW994hP6d3qUXMUKctgaNJD878lE=
-X-Gm-Gg: AZFdTZf7dnGlogDJyzp9rWp4eBt1OUHatMpjoFwoh2b7L6jyzI3+j5ewd70wL9DFrdI
-	BjRUEfPEGRET0zrVBhbWXzgMH1m8WjuHggrxQMeWr65OIlzp4QuGbfXIuFmzi7gaiop3wV90y2D
-	d0hRJ6rrZJo5VpaC1gsaBbTDZ3C72loxx9gZ1qqAbFru7QZXKN9jVy79gqSq+E+EEDbyuPz3O9y
-	LT0KCZwxltlbg+png8N89lBcyS88i/O+pyN4YzUjM+L4YXi77NplKTDG37RS5QH52i//3Vq5eXE
-	JhGVlu7QLcNgGGV19ENxSNSyyFM4Tsyrxlsyn5Uv4mdk/0VmA60Kuay0rtad91UQcInePt0zo3B
-	PA+r1SCBmSuYb9ZADUOZDMsa/XddU0NJhV/OQ4n+Trse4obHpF8GZ2gZmWByivlqIzLlg8Of11N
-	/jFX2a630JwwbnM25QH0b2W4gPjzqTT00QdmOHUU/VpxZpY/QyJyFoZk2tDWY1Eq40UW3BZR7Hz
-	1cKIK+2+Bw0lqTSluzMHlFHzD2dOuG/Fl9PTpG+xriZb2Ba1V9oY5CXH7KyafW9E1FVL/LCgocr
-	G3i6aeQ/tkmt7+u7ZviASQ8gMtRj2jUvNr2zbmhmJKlKSs6gtXFnhzlwWTRxl0+NWvitH8EsNnF
-	O5kxZY70Z6tb3ULqy5BlZjJZ6DkYtPnR+zO1rK6rhsSXmXN3T571QSMtfTaV83ajD
-X-Received: by 2002:a17:902:f706:b0:2f0:4f8a:c166 with SMTP id d9443c01a7336-2f1ba181c8emr19257125ad.56.1796397296863;
-        Fri, 04 Dec 2026 07:14:56 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c2110sm1756325b3a.27.2026.12.04.07.14.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:14:56 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	linux-cifs@vger.kernel.org
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH] ksmbd: compare the passkey lengths in ksmbd_compare_user()
-Date: Fri,  4 Dec 2026 20:44:51 +0530
-Message-Id: <20261204151451.3533017-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
-References: <ksmbd-compare-user-passkey.20261204@iiitd.ac.in>
+	by smtp.kernel.org (Postfix) with ESMTPS id 99FFA1F000CE;
+	Fri,  4 Dec 2026 15:15:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397320;
+	bh=D2VYvZ7HLjEHxW0KyQTeBJYXqboTRausQ9ty3UHCNNg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=B8IGfDeWeddfRzRUMGQ0eztpFV8zfk2CgTWaYk3uA3qNV1na2NYmQmB+32nz8tEHA
+	 49uxyAV3kJh8VpmBTCse3XLBGesf9mT/vUARJ2cikAo1eOqEfbjvl1nwb/mINGyGzs
+	 a3DUjN5IOlxWJoGY7W79bAEl1FjODwsXI14uY7cQsMoiDWC7ndpa8HfRjStJm9oEIp
+	 F80nFl7wXnVC9Jlqk8u429XvnxVVNc2HhQoe1LMHGL0t7r0P/hmIOsbGWDzOvH0F4k
+	 GAZKVzAyI22jEUan2MHnpjq02qgwfLhSB4n3RWaMmaHaMm4Cf3R8NI0wKuG2dawXOk
+	 mgVsEpe3QuaTg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E93244DB85;
+	Fri,  4 Dec 2026 15:15:13 +0000 (UTC)
+From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
+Subject: [PATCH v6 0/4] leds: rgb: lp5860: Add I2C support
+Date: Fri, 04 Dec 2026 07:15:09 -0800
+Message-Id: <20261204-add-i2c-support-for-lp5860-v6-0-08ab1f8f4039@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,86 +83,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP3YEmsC/43Ny2rDMBCF4VcJWneK7na66nuULjyjUaKSxEZyT
+ Evwu1dOFw1eBC9/OHznJgrnxEW87W4i85RK6i81/MtO0LG7HBhSqC201F4pLaELAZImKNdh6PM
+ Isc9wGlzrJeybaFrUjKxIVGDIHNP3Hf/4/OtyxS+mcRGXxTGVsc8/9/dJLbtNR5MCBUYi7ZtAG
+ Jv2/XDu0umV+rNYjia9ndKVQkJNLGXXRLemzD+lpXlKmUoxWu9DNKZqa8pupyxICKG1e6+N8aj
+ WlHuk7FPKVcoSdq6NbMjhIzXP8y9yeWq9AgIAAA==
+X-Change-ID: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Steffen Trumtrar <kernel@pengutronix.de>, Nam Tran <trannamatk@gmail.com>, 
+ Steffen Trumtrar <s.trumtrar@pengutronix.de>
+Cc: Peter LaDow <pladow@gmail.com>, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796397313; l=3579;
+ i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
+ bh=0mJco9jF7cyTqMyKyYCzlRcMNfxm+X4eWp7BOcRdJRY=;
+ b=DU/ZwHds2ZqBUx4MCJdAdWoTml5WC8tApJoGTHtYBIVcXkxwhwtjOHHdU2KA3urhJFqg3Yowz
+ dh828HN6F6AD6iKkuyO9DWLYMQmdJeGYT9iTSN0CYID98Wk/Ccwcbpr
+X-Developer-Key: i=pladow@gmail.com; a=ed25519;
+ pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
+X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
+ auth_id=1585
+X-Original-From: Peter LaDow <pladow@gmail.com>
+Reply-To: pladow@gmail.com
 
-ksmbd_compare_user() compares the passkeys of two users over the
-length of the first one:
+This series adds I2C bus support for the Texas Instruments LP5860 RGB
+LED matrix driver, documents the I2C Device Tree binding, and
+consolidates common bus initialization logic into the core driver.
 
-	if (memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
-
-Each passkey is allocated by ksmbd_alloc_user() at the hash_sz of its
-own login response from the user-space daemon, so the second one can
-be shorter.  ntlm_authenticate() makes this comparison when a session
-is re-authenticated, valid or expired, between the session's user and
-the user just logged in, and when the later login response carried a
-smaller hash_sz, memcmp() reads past the end of the new passkey:
-
-  BUG: KASAN: slab-out-of-bounds in memcmp+0x8b/0xb0
-  Read of size 8 at addr ffff88805834a120 by task kworker/1:0/26
-  Workqueue: ksmbd-io handle_ksmbd_work
-   memcmp+0x8b/0xb0 lib/string.c:665
-   ksmbd_compare_user+0x82/0xb0 fs/smb/server/mgmt/user_config.c:108
-   smb2_sess_setup+0x222d/0x3610 fs/smb/server/smb2pdu.c:2402
-   handle_ksmbd_work+0x4d7/0x13d0 fs/smb/server/server.c:223
-   process_one_work+0x6f7/0x11a0 kernel/workqueue.c:3497
-   worker_thread+0x417/0x7b0 kernel/workqueue.c:3580
-
-  Allocated by task 26:
-   __kmalloc_noprof+0x357/0x810 mm/slub.c:5556
-   ksmbd_alloc_user+0x122/0x2f0 fs/smb/server/mgmt/user_config.c:60
-   ksmbd_login_user+0x7d/0xd0 fs/smb/server/mgmt/user_config.c:28
-   smb2_sess_setup+0x2172/0x3610 fs/smb/server/smb2pdu.c:2375
-
-  The buggy address belongs to the object at ffff88805834a120
-   which belongs to the cache kmalloc-8 of size 8
-  The buggy address is located 0 bytes inside of
-   allocated 1-byte region [ffff88805834a120, ffff88805834a121)
-
-Users whose passkeys differ in length are not the same user, so
-compare the lengths before the bytes.
-
-The lengths come from the daemon's login responses, so this takes a
-daemon that reports a different hash size for the same account on a
-later login.  Like the upper bound on hash_sz in ksmbd_alloc_user(),
-the check keeps such a response from becoming an out-of-bounds read.
-
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: a58b45a4dbfd ("ksmbd: set RSS capable in FSCTL_QUERY_NETWORK_INTERFACE_INFO")
-Closes: https://lore.kernel.org/linux-cifs/ksmbd-compare-user-passkey.20261204@iiitd.ac.in/
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Signed-off-by: Peter LaDow <pladow@gmail.com>
 ---
-Tested on ksmbd-for-next (d70570cf8003) with KASAN, the same config and
-image before and after, only this change between the two builds.  The
-reproducer plays the user-space daemon over the ksmbd genetlink family,
-answers the two LOGIN_REQUESTs for one account with hash_sz 18 and then
-1, and re-authenticates an NTLMSSP session over TCP:
+Changes in v6:
+- Call dev_err_probe() before fwnode_handle_put(led_node) in
+  lp5860_iterate_subleds() to avoid a use-after-put when formatting
+  %pfwP (1/4).
+- Revert SPI example in leds-lp5860.yaml.
+- Link to v5: https://patch.msgid.link/20261204-add-i2c-support-for-lp5860-v5-0-4cba58fe3c5b@gmail.com
 
-  before   KASAN slab-out-of-bounds read in memcmp, from the call at
-           smb2pdu.c:2402 (on 7.4-rc5 the same read came from the
-           valid-session call, then at smb2pdu.c:2344)
-  after    the same program runs to the end, the re-authentication is
-           rejected (STATUS_ACCESS_DENIED, as before), no report, twice
+Changes in v5:
+- Split out off-by-one LED channel and dot bounds-check fixes into a
+  standalone patch (1/4), and return -EINVAL instead of 0 when 'reg'
+  exceeds LP5860_MAX_LED in lp5860_iterate_subleds().
+- Remove redundant spi_setup() call in lp5860_probe() in the SPI probe
+  consolidation patch (3/4).
+- Link to v4: https://patch.msgid.link/20261203-add-i2c-support-for-lp5860-v4-0-dd84962336b1@gmail.com
 
- fs/smb/server/mgmt/user_config.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v4:
+- Add a dt-bindings patch documenting the LP5860 I2C 7-bit page-zero
+  base address convention (0x40, 0x44, 0x48, or 0x4c) and adding an
+  I2C example node to leds-lp5860.yaml.
+- Consolidate common child-node validation, struct lp5860 allocation,
+  mutex setup, and driver data assignment into lp5860_device_init().
+- Simplify leds-lp5860-i2c to delegate common device initialization to
+  lp5860_device_init(dev, regmap).
 
-diff --git a/fs/smb/server/mgmt/user_config.c b/fs/smb/server/mgmt/user_config.c
-index 5efc3d7455b9..2bebf1ca0d80 100644
---- a/fs/smb/server/mgmt/user_config.c
-+++ b/fs/smb/server/mgmt/user_config.c
-@@ -105,7 +105,8 @@ bool ksmbd_compare_user(struct ksmbd_user *u1, struct ksmbd_user *u2)
- {
- 	if (strcmp(u1->name, u2->name))
- 		return false;
--	if (memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
-+	if (u1->passkey_sz != u2->passkey_sz ||
-+	    memcmp(u1->passkey, u2->passkey, u1->passkey_sz))
- 		return false;
- 
- 	return true;
--- 
-2.34.1
+Changes in v3:
+- Replace magic numbers with named defines for page shift, masks, and counts
+- Drop struct lp5860_i2c wrapper and allocate struct i2c_client array directly
+- Guard page index bounds explicitly in reg_read and reg_write callbacks
+- Remove raw hex slave addresses from the probe error message
+- Declare loop variable inline and document dummy client page addressing
+- Link to v2: https://lore.kernel.org/r/20261120-add-i2c-support-for-lp5860-v2-1-bcb2ce00a7f5@gmail.com
+
+Changes in v2:
+- Use designated initializer (.name = "lp5860") in i2c_device_id table
+- Link to v1: https://patch.msgid.link/20261120-add-i2c-support-for-lp5860-v1-1-30bc97dcbf78@gmail.com
+
+To: Lee Jones <lee@kernel.org>
+To: Pavel Machek <pavel@kernel.org>
+To: Griffin Kroah-Hartman <griffin@kroah.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Steffen Trumtrar <kernel@pengutronix.de>
+To: Nam Tran <trannamatk@gmail.com>
+To: Steffen Trumtrar <s.trumtrar@pengutronix.de>
+Cc: linux-leds@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Peter LaDow (4):
+      leds: rgb: lp5860: Fix off-by-one bounds checks for LED channels
+      dt-bindings: leds: ti,lp5860: Document I2C interface
+      leds: rgb: lp5860: Consolidate common probe setup in lp5860_device_init()
+      leds: rgb: lp5860: Add I2C interface support
+
+ .../devicetree/bindings/leds/leds-lp5860.yaml      |  44 ++++++++
+ drivers/leds/rgb/Kconfig                           |  12 ++
+ drivers/leds/rgb/Makefile                          |   1 +
+ drivers/leds/rgb/leds-lp5860-core.c                |  43 +++++++-
+ drivers/leds/rgb/leds-lp5860-i2c.c                 | 121 +++++++++++++++++++++
+ drivers/leds/rgb/leds-lp5860-spi.c                 |  40 +------
+ drivers/leds/rgb/leds-lp5860.h                     |   2 +-
+ 7 files changed, 222 insertions(+), 41 deletions(-)
+---
+base-commit: 6881bcee6db3a7a3f9ff2b5ff01a1b43ee97bc83
+change-id: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
+
+Best regards,
+--  
+Peter LaDow <pladow@gmail.com>
+
 
