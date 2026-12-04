@@ -1,59 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376939;
-	b=iUX9+uia38LTEDk/Ph4GqBrKWaGTa9FSojZJlcb6H8ma4evpezHD2INSk3OxJSXuY3r8
-	 nIQzciLMym6OwUsgEdS9542MbCtxiX0ZnX6HssMovX9RIJBmNjdJ8N777uiWxRoWglsBx
-	 hfiWUFZrlSEaPQpCI/MT2bbHaxzAXpvlScEB2AWsIlwFGKPepj0/zOkVmU/pKiq2nqThZ
-	 aZ/nHU0DsMLZ0YpLNNxtIdixgQlyStCJAEo2CcaFY9o/Ic8MRml6YPthvi6lK7Nlaknf+
-	 m3dpVqeKVe0gy/WGR+vDmrnG6LSduc3PhDsk5BMN6RttNwgHfIWZfE+pW5WBgG/h82w==
+	t=1796376951;
+	b=DOEnUWG1g3nACFnzSu7+SGhIiXRyYpVMnhEjN0vWnzfzTuMlnH6yf+YFk6xeHecOdB7z
+	 TNOzQWbLk/INwfLtCXd0JMWikF21rhSI+2Pwf9IRBBjHluptFzsj3Uws+kPJ8UX+EVXUy
+	 UBaoWeBrQhLpBlyKRx5lQEiRQReFYjhF4pvadlRSqrk2ByX/GoWKQ4z6P1DcN+ALwXFSq
+	 HOoSX8op6DvNcaKHFjC9MzXOcliu+syHzjAyj6fp2qZkCkFJq4SeZvZD5ntctHpLz7Pyt
+	 6O7VeHay+B79l7TKXg7HJw6l68roLEtV5argY9YHdwA/i4ifHEc9dm5AnQRhR5xPlgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376939;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uV/rGuzvPgVHBznHLjLpLjyVjnjEKKyeoYeRtI5qji8=;
-	b=vsdfcNgwmqhy97j9POm1adCpwoVhiBkCnLY8IH/YD3AxKvXWrJZVsJNclTNeOH7DhjyW
-	 q15WnN95pKwDRBB//zwjAnLYXc+uKJS32z15EPU5MIdmEN3uSNezVFWA+2kvOiRjzPnJy
-	 CtjIfbqWdQJAjrQeaWFWAP+zNEkNmyM/9oo3hl8LNFFmmujbkuIaHuqEEICSmcj2SETJt
-	 X0j3MNNQ88NILtC/FyL1wasEbXqXxOY+FM7xNQzwj9TLTLvfQfVWsYCiQfnZePwhdSXui
-	 TOKRLegnXE9YSlL60WpFstu3YDwo/JAtTRjYSzV7WfhtICigVDOwVtbze6FAG5ivtaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376951;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=MDnM2Wo8YQdPPUVEOKLmqXhD3AzFbqhfCfaA6DjeOFk=;
+	b=4EobjW/Zh/alKlM9pA62azsHy9kqAzK66uUtwEiGoFbB+SBo50T0d6BP7lEKrVK+jtCQ
+	 PY02Q3zO1RXWgC8sQPwKajZQu6/Acfc97Lm8nPv+QPpBYu/YerDwMhANM7ec9jG5zVA9R
+	 jM2UlC7na9KhAjuLG8y+zZWI4F4wpO9XfTJnGioGgDl0nIxLUm6DtIO5a+qFJs0mLhJ1h
+	 WurK3NCqIQxQUNDvpywsDwAIygUOs+trHVxuNsQM60GoraqSftFZHlruQDZjd/DaCS6fZ
+	 k4QLjxjApmzzqPoO+0UjDbnxPDWhKIcnGtsB8Hd+PvDXv/HA5s9WbOwt8jGl9qGKR/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fx/enAN5";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD29606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:35:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx/enAN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B3D1F000CE;
-	Fri,  4 Dec 2026 09:35:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796376939;
-	bh=uV/rGuzvPgVHBznHLjLpLjyVjnjEKKyeoYeRtI5qji8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fx/enAN5aSiPycHkBr2op0agtX/6e9H7dLGh2ooUrYLkDnRI+tGh5TkPz/ASF/oQI
-	 iMzkeMPnuh12jJWiEhBy8XbXT+lHLKF6wUQtOPl737rFCfwPKSog8lfHLzZ7jmak1p
-	 S9ynFXBIYHbe4ZVWBpVrXIo4XHzGfAzZA5/0nyd6PTwlEVVQHF1honMeoM0DtRdNsB
-	 MO9dCAUytLHBoh/UkQjN2oRTh8z/aI4AZz1GkGRGoPEwUaa2ESuAe7kZK1WpbLPfAU
-	 C0W40ohoAUrZCYPDTcTehnez1XwYQuTCztkLvdOmI2OTqFuZlDS4mh+p6UnPkRdBnZ
-	 8EOV1m85whxfQ==
-Date: Fri, 4 Dec 2026 10:35:35 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Uma Shankar <uma.shankar@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>, 
-	Tvrtko Ursulin <tursulin@ursulin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Matthew Brost <matthew.brost@intel.com>, 
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
- maintainership
-Message-ID: <axKJOZiBEbKyIBIO@houat>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF727606A32C;
+	Fri,  4 Dec 2026 09:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF727606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 4F5E068B05; Fri,  4 Dec 2026 10:35:47 +0100 (CET)
+Date: Fri, 4 Dec 2026 10:35:47 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: ernest.borowski.git@proton.me
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
+	Baolin Liu <liubaolin12138@163.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 00/11] ntfs: delayed allocation accounting and stale
+ data fixes, part 1
+Message-ID: <20261204093547.GB22717@lst.de>
+References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261204093514.GA22717@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,96 +54,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="57hdj4rumcka3gng"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
+In-Reply-To: <20261204093514.GA22717@lst.de>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
+On Fri, Dec 04, 2026 at 10:35:14AM +0100, Christoph Hellwig wrote:
+> Can you please point tot a git tree for review?  I can't get this
+> applied against either master or linux-next.
 
---57hdj4rumcka3gng
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
- maintainership
-MIME-Version: 1.0
-
-On Thu, Dec 03, 2026 at 10:40:10PM +0200, Jani Nikula wrote:
-> To break patterns, you have to break patterns.
->=20
-> After 12+ years of drm/i915 maintainership, it's time to move on.
->=20
-> Jani out, Uma in.
-
-Thanks a lot for all the work you've been doing over the years, and good
-luck wherever you go next.
-
-And congrats Uma :)
-
-Acked-by: Maxime Ripard <mripard@kernel.org>
-
-> Fixes: 47f956477dc6 ("MAINTAINERS: Updates for drm/i915")
-> Cc: Linus Torvalds <torvalds@linux-foundation.org>
-> Cc: Uma Shankar <uma.shankar@intel.com>
-> Acked-by: Dave Airlie <airlied@redhat.com>
-> Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
-> Acked-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-> Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Acked-by: Tvrtko Ursulin <tursulin@ursulin.net>
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
->=20
-> ---
->=20
-> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Maxime Ripard <mripard@kernel.org>
-> Cc: Thomas Hellstr=F6m <thomas.hellstrom@linux.intel.com>
-> Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> ---
->  MAINTAINERS | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index eb441f2a371a..941e64018d3b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -13381,8 +13381,8 @@ F:	drivers/mtd/devices/mtd_intel_dg.c
->  F:	include/linux/intel_dg_nvm_aux.h
-> =20
->  INTEL DRM DISPLAY FOR XE AND I915 DRIVERS
-> -M:	Jani Nikula <jani.nikula@linux.intel.com>
->  M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
-> +M:	Uma Shankar <uma.shankar@intel.com>
->  L:	intel-gfx@lists.freedesktop.org
->  L:	intel-xe@lists.freedesktop.org
->  S:	Supported
-> @@ -13392,10 +13392,10 @@ F:	drivers/gpu/drm/xe/compat-i915-headers
->  F:	include/drm/intel/
-> =20
->  INTEL DRM I915 DRIVER (Meteor Lake, DG2 and older excluding Poulsbo, Moo=
-restown and derivative)
-> -M:	Jani Nikula <jani.nikula@linux.intel.com>
->  M:	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
->  M:	Rodrigo Vivi <rodrigo.vivi@intel.com>
->  M:	Tvrtko Ursulin <tursulin@ursulin.net>
-> +M:	Uma Shankar <uma.shankar@intel.com>
->  L:	intel-gfx@lists.freedesktop.org
->  S:	Supported
->  W:	https://drm.pages.freedesktop.org/intel-docs/
-> --=20
-> 2.47.3
->=20
-
---57hdj4rumcka3gng
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaxKJXgAKCRAnX84Zoj2+
-dj+NAYCMLoLctjRcMvAPKVwz9nq8fQHgdp8OaKay8OY+8o1+F/072AcqOJesOn7X
-WogeZwsBfi4POGDpCQaim1pYLtlrTlp9Jyy0Duh47oiFLm0iplifB1o82sfx8YSN
-HLbTWmzfLA==
-=gNQQ
------END PGP SIGNATURE-----
-
---57hdj4rumcka3gng--
+and this was meant to reply to v4, sorry.
