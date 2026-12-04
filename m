@@ -1,52 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395378;
-	b=xfJsFpYC6ps/LJ2t3DAlTQ9oK0q0pWVWexsDmvx1xdi5+prbFh9P0SJGxl0g8wn9/kiq
-	 CWjvlqDQPznGOxhvygw5Ovjn4k/BZU3ZTyG2Pg7lyG9HPRqVESjZ5TuwWfjROKq0eHizc
-	 0jEacrsuXk93rrI8by/pB7hovtoJGtlAgh0H0K3kt557uh926AD1biBDqB2BNhvNZsIox
-	 0FACqi/1hPW8nC/X23Vx0LTGOi3peffjYguHsUNie5UKOWdOxVwxyhyvTK8Ny7aLVyFGH
-	 bE9zHN3FvLz2wjdHGALlaBiPwRZeHYhF6Z0KUvm9ueKE1Knrf9LlXA3LzLnVnzaDNig==
+	t=1796395556;
+	b=iaESTJEA7I8+fIIA/L+EisBj024Y68UY/XMjgL6GEEf0L7y7yCmkyG0mSVe9l81EvXM+
+	 dg1TYe4mcFSrrkjMtvS9b/+Z0K7r1ufj/RPL7fDjsMIoQ4Y2YNX0H+ZhMHyQLUd+l5UdE
+	 3mRebE4NKtk0TcVLAhsx5aLhISq/Ea1iRpdV98qC3ye7RxUmQhmDG9Yf6lov+9TlOk8ER
+	 izYFlaR2CLGJl5d/NiYQHlWHzkPyiOsdUfa8ePqr+nVNu41u0GUFgVbN4kk0yd8+stJKG
+	 R0gw73xIYRpw6P7bDiv0UtMa54qEdsTxjGViiMr2Ycyukg1oY6EcNb6FsF/t7HSzsUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395378;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To;
-	bh=O5z2wV5Ty/xbg8KGA+rQ7mHe48VFtBheusAy5f2olkw=;
-	b=ilGHIaNDwjr21ItptcgR7OUicMJr85egLEKrWhlW0lJbz4MQWWx6Q73EHrr7rP+lQGgW
-	 lC83Om9tsFbAWGhsK8z74Kql+jfMLkCqJajJ4fZ+CdAA8c3d4ALbdQtE09+UA/48Uh/0m
-	 WtThxGAyjh8fm8o1BLpr2kuQlAs5bnc8A2O0j+R/MumwWQCg7+1gs36D8c0DXQwzQVBln
-	 IRZAzXL51nK/NdQPkXsrfNUbk1yFSWLH9WOjPWLwJ6yWdJyzZK07jD1kIbMM7dRduDn9+
-	 vqE9mvsmXFlyZna6PDqrCXJImQtFhcysFicGcZxJawqklPtIOExm/CLeocXn8tsM1kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395556;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:X-DetectorID-Processed:Content-Type;
+	bh=HGd3WEVrzmzeVy0mQn4ShCfc7PfWmmlRYftq3moUjSU=;
+	b=05Eeqp+4gWeaCyWnnOHEMksFTWeQKzzlkdWaIzA73DYCDOZKJeTkeXaTWomYwh+XjTeC
+	 MWtTeEFaxtFfAag0wKbkzFYr6GUM/6AMc23fC8Ut/LozqwXI5gC8JyWGIDxXleuN4XN9H
+	 SxlPG4HLe7IBfoaENLnpUVrIpNBB2Wk4x9ADja3+qPHEDQf1Yo/7dFO7kdlf4y/7Wwtdc
+	 Sm0/Wi/KSLacpvvk0C/JjKqG6VoHVoXlB+rGLQQe7svsxWAO5PtiLrW9/WwCSVdXEs+bB
+	 NLvyfA6eUbOsqrnw4cylLUjm5vfb1BVRv7lrGFVXHP78WKO+UilkaBnG36wR3LtEyBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chaosmail.tech;
-	spf=pass smtp.mailfrom=chaosmail.tech;
-	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=csiG6JLE;
-	arc=none smtp.remote-ip=77.81.229.115
-Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="Vg/0CkM8";
+	arc=none smtp.remote-ip=209.85.128.227
+Received: from mail-yw1-f227.google.com (mail-yw1-f227.google.com [209.85.128.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412DC606A322;
-	Fri,  4 Dec 2026 14:42:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412DC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D67606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:45:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D67606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=csiG6JLE
-Received: by chaosmail.tech (Postfix) id 0D0761C312D;
-	Fri, 04 Dec 2026 14:42:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
-	s=mail; t=1796395374;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O5z2wV5Ty/xbg8KGA+rQ7mHe48VFtBheusAy5f2olkw=;
-	b=csiG6JLEd9cJTC+fo2NqaK2aCjgbG+Lp1Tl37HFlMU+2lRoimjJPsZ9w9NS4fCJO6KtHlS
-	FYrQlnOiPRbqvl4BnKcYI3mIavGB5L858vi1QuK8F33RHfqk55oEp1KwY+DhgRHkTrOfg1
-	6Hi/Mhs7E/WCL30+ZVfQFhGHp9tWUo0=
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Vg/0CkM8
+Received: by mail-yw1-f227.google.com with SMTP id 00721157ae682-8b51389f58cso9988337b3.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:45:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796395555; x=1797000355;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HGd3WEVrzmzeVy0mQn4ShCfc7PfWmmlRYftq3moUjSU=;
+        b=H26hrHrvuQQheXi6cJJDdXK1LRQkeXWmDTTAT/V3czJX6bW3o3+GPiV95lmn1zz3Da
+         wAbSd8yVO5THwwgbvAZSUn+nphpEgivO2yHSF73IoUgO7901LVAOTb2Btd0p3zur12om
+         qdo6E4F54LnSTUuMkkTJ1ef5IcvkG+DRN0GaSK+oH4E1bNxToKoxi8rNCHZHF9QfQ7UB
+         e85LR6+v+CsfzdpdHtngnzuwMfRqit7eBt20bdi41gRpxnjKstmh1Feq2pQYRWUUEhbr
+         4Nw+ZDr+PiKyJzsCOv3vv8aznFYvJRjfT+3AjDkfuU3Ufe6ULaphXWxMj2GQuxghEhjR
+         NUWg==
+X-Forwarded-Encrypted: i=1; AL+hErFoNQBtAwrSlpkjSqSL2By1V0SVVgqScRqtSylcLCb2CWjglxgBts3ApwB3JJ2vkXDAuEqpFXQmGAY93Ow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1zFGBB7/+r8DENiLpq/400nIBhhCQq+w9b4XCcXY4uK9QYn86
+	Ffi/+U4mZE8qojbtPRAS0RIM2hWIHUogLD2a+b5Eia4zLWl2hLYL9Rl5lPFTLdMEwQDJcsrET43
+	1SK6F8rzeB2vHVQekngFGFk4kiiXUR3J2PGBtFXt+BLI0vK1wDyZT9xSZC3+/XEvX8IE6aWKjXC
+	UPpSARCz64NEWSL+13W1rsRsa8SdgYJENdVtTrSBCSXosVnPp0M2DSVARHB9g0JvhRo/lYGxENP
+	Tm2OLcLCcgGEg==
+X-Gm-Gg: AZFdTZeVrYIShiIeontR4pEh047zCa9D4tD4y6usDmxHUmfPWwsba3GI5jiDBZSYOGz
+	c/o49L2VoP2bFdloVW49PRQJTulpgrUl1vT4j0Ekg1KdjG9DQMCCv/7IRi7lD1jK0sblKRLAO+Y
+	fDwbT9PC31Z6xa8pWqdWqoQn0hjS1V4hF3qWX2M7xxhmOTs3ibchTrbhQXuWWNbCi0HikUkxYLb
+	S2ixdKjlMj1ZiEQbiuHjX9ETIi9e7URcE01fbFflS9DaAI6ENHj6Kl//vydOyvew1nDGRC+CvIj
+	eWbzcvLjjLKJNbaGlLtjWvfrAwTJX99iexnlDt0BBmvZP6grh7hjF8cnjdBkJhxvEMIrGv1LV6q
+	M4unAtdQXwa5M7pb1hCzfqFatwfNrfvzrPiQMM9XXvyEq0iUCMhy+av+UwWAc1GGRR98Hxo+CLT
+	Qx4fPio2u/TKcw1X57Ga7GLRyVSxgFEQ==
+X-Received: by 2002:a05:690c:6210:b0:8b5:fc2e:5b12 with SMTP id 00721157ae682-8b660d8b79fmr9656437b3.72.1796395554879;
+        Fri, 04 Dec 2026 06:45:54 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-67f0cd008d0sm28156d50.13.2026.12.04.06.45.54
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:45:54 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67c0efb7b97so1649575d50.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796395554; x=1797000354; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=HGd3WEVrzmzeVy0mQn4ShCfc7PfWmmlRYftq3moUjSU=;
+        b=Vg/0CkM8jTObzFWZqzFt9shcu5OveVtCf3K3o+e+434wPu/bUR3evy0SeYRvMqybah
+         r/PQYUcAhCCXyXUfywf+OAy/ZONgIW3vDtdDTm5exiTzsFwLg7sWDb57baKRsF7wOenr
+         t+CFETykSuM0JYOANdIb9YRoCeAsJaE1G7aq8=
+X-Forwarded-Encrypted: i=1; AL+hErE2YXBx+vcjptfMgj1SNnGebB2UNj1qjd3FarRVbRG9XuOCJDAXVb6XeT/MV2ElP76as5PfjnWbgP4qJEY=@vger.kernel.org
+X-Received: by 2002:a05:690e:1907:b0:67c:1268:ca92 with SMTP id 956f58d0204a3-67f6a3b8a3amr978184d50.2.1796395553780;
+        Fri, 04 Dec 2026 06:45:53 -0800 (PST)
+X-Received: by 2002:a05:690e:1907:b0:67c:1268:ca92 with SMTP id
+ 956f58d0204a3-67f6a3b8a3amr978179d50.2.1796395553357; Fri, 04 Dec 2026
+ 06:45:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,200 +96,192 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH 10/14] power/supply: add support for x86 macs in
- macsmc-power
-From: Sasha Finkelstein <k@chaosmail.tech>
-In-Reply-To: <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
-Date: Fri, 4 Dec 2026 15:42:41 +0100
-Cc: Ihor Odainyi <pv4k@odayny.com>,
- Antoine Sidem <sidemantoine@gmail.com>,
- Aditya Garg <aditya.garg@linux.dev>,
- Andre Eikmeyer <dev@deq.rocks>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>,
- Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>,
- Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>,
- Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>,
- linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org,
- asahi@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org,
- linux-pm@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F379E15F-8BD2-4F94-AF34-06FA7670B238@chaosmail.tech>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+From: Paul Ely <paul.ely@broadcom.com>
+Date: Fri, 4 Dec 2026 09:45:42 -0500
+X-Gm-Features: Aa3M54qD1Q5zVGK0_YPmp-ndRfjDiys_tyDzesRkMfmqSL0rhJVtSbBNpIjfffI
+Message-ID: <CAEQnVQ=9iDA4PHPeHpTiGRxqgc5zLg0T50boF-yinytQAq25Rw@mail.gmail.com>
+Subject: Re: [PATCH] scsi: lpfc: Zero the RAS firmware log buffer before
+ copying it out
+To: devnull+zzjas98.gmail.com@kernel.org, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	"Martin K. Petersen" <martin.petersen@oracle.com>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000e2f6c40661cfeea4"
 
-On Dec 4, 2026, at 14:12, Atharva Tiwari =
-<atharvatiwarilinuxdev@gmail.com> wrote:
->=20
-> Make macsmc-power work on Intel Macs, as a replacement for
-> acpi-sbs. It exposes a lot more sensors than acpi-sbs, such
-> as voltage, current, power, temperature, charge and health
-> info, and also the adapter state.
->=20
-> [...]
->=20
-> +#include <linux/acpi.h>
+--000000000000e2f6c40661cfeea4
+Content-Type: text/plain; charset="UTF-8"
 
-I do not see a dependency on CONFIG_ACPI. And it should not have one
-anyway, AS does not need ACPI.
+>> From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+>> To: Justin Tee <justin.tee@broadcom.com>, Paul Ely <paul.ely@broadcom.com>
+>> Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+>> "Martin K. Petersen" <mkp@kernel.org>,
+>> Dick Kennedy <dick.kennedy@broadcom.com>,
+>> James Smart <jsmart2021@gmail.com>,
+l>> inux-scsi@vger.kernel.org,  linux-kernel@vger.kernel.org,
+>> Zijie Zhao <zzjas98@gmail.com>
+>> Subject: [PATCH] scsi: lpfc: Zero the RAS firmware log buffer before copying it out
+>> Date: Wed, 02 Dec 2026 21:41:02 -0600 [thread overview]
+>> Message-ID: <20261202-kbug-l979-v1-1-a100dc314740@gmail.com> (raw)
 
-> +static int macsmc_battery_acpi_read(struct apple_smc *smc, smc_key =
-key, int *val,
-> + int scale)
-> +{
-> + int ret;
-> + struct apple_smc_key_info info;
-> +
-> + ret =3D apple_smc_get_key_info(smc, key, &info);
-> + if (ret)
-> + return ret;
-> +
-> + switch (info.type_code) {
-> + /* 32-bit IEEE 754 float */
-> + case __SMC_KEY('f', 'l', 't', ' '): {
-> + int flt_ =3D 0;
-> +
-> + ret =3D macsmc_battery_acpi_read_f32_scaled(smc, key, &flt_, scale);
-> + if (ret)
-> + return ret;
-> +
-> + *val =3D flt_;
-> + break;
-> + }
-> +
-> + /* 3.13 fixed point decimal */
+>> From: Zijie Zhao <zzjas98@gmail.com>
 
-Is Apple actually using every single one of those formats?
+l>> pfc_bsg_get_ras_fwlog() allocates fwlog_buff with vmalloc() and fills
+>> it from the firmware log entry selected by read_offset. If no entry is
+>> found, the reply is copied from the uninitialized buffer, leaking
+>> kernel memory to user space.
 
+>> Allocate the buffer with vzalloc() instead.
 
-> case POWER_SUPPLY_PROP_VOLTAGE_NOW:
-> ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16);
-> - val->intval =3D vu16 * 1000;
-> + if (power->smc->is_acpi)
-> + val->intval =3D swab16(vu16) * 1000;
-> + else
-> + val->intval =3D vu16 * 1000;
-> break;
+>> Found by a static analysis tool.
 
-This pattern happens way too often to leave open-coded.
+>> Fixes: d2cc9bcd7fa3 ("scsi: lpfc: add support to retrieve firmware logs")
+>> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+>> ---
+>> The fix and the changelog were drafted with AI assistance (Claude Code,
+>> with a second review by OpenAI Codex), then reviewed by the submitter.
 
+>> Testing:
+>> - Compile-tested on x86_64 (allmodconfig, W=1):
+>>   drivers/scsi/lpfc/lpfc_bsg.o; no new warnings.
+>> - checkpatch.pl --strict: no errors or warnings.
+>> ---
+>>  drivers/scsi/lpfc/lpfc_bsg.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-> case POWER_SUPPLY_PROP_POWER_NOW:
-> - ret =3D apple_smc_read_s32(power->smc, SMC_KEY(B0AP), &vs32);
-> - val->intval =3D vs32 * 1000;
-> + if (power->smc->is_acpi) {
-> + if (power->has_b0ap) {
-> + ret =3D macsmc_battery_acpi_read(power->smc, SMC_KEY(B0AP),
-> + &val->intval, 1000000);
-> + if (ret < 0)
-> + return ret;
-> +
-> + val->intval =3D -val->intval;
-> + } else {
-> + ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16);
-> + if (ret < 0)
-> + return ret;
-> +
-> + ret =3D apple_smc_read_s16(power->smc, SMC_KEY(B0AC), &vs16);
-> + if (ret < 0)
-> + return ret;
-> +
-> + val->intval =3D (s16)swab16(vs16) * swab16(vu16);
-> + }
-> + } else {
-> + ret =3D apple_smc_read_s32(power->smc, SMC_KEY(B0AP), &vs32);
-> + val->intval =3D vs32 * 1000;
-> + }
-> break;
+>> diff --git a/drivers/scsi/lpfc/lpfc_bsg.c b/drivers/scsi/lpfc/lpfc_bsg.c
+>> index 7354ae9ba8e5..511a968c47eb 100644
+>> --- a/drivers/scsi/lpfc/lpfc_bsg.c
+>> +++ b/drivers/scsi/lpfc/lpfc_bsg.c
+>> @@ -5489,7 +5489,7 @@ lpfc_bsg_get_ras_fwlog(struct bsg_job *job)
+>>   rd_offset = ras_req->read_offset;
 
-Please put this somewhere else and not inline
+>>   /* Allocate memory to read fw log*/
+>> - fwlog_buff = vmalloc(ras_req->read_size);
+>> + fwlog_buff = vzalloc(ras_req->read_size);
+>>   if (!fwlog_buff) {
+>>   rc = -ENOMEM;
+>>   goto ras_job_error;
 
-> switch (psp) {
-> case POWER_SUPPLY_PROP_ONLINE:
-> - ret =3D apple_smc_read_u32(power->smc, SMC_KEY(CHIS), &vu32);
-> - val->intval =3D !!vu32;
-> + if (power->smc->is_acpi) {
-> + if (power->has_battery) {
-> + acpi_status status;
-> + unsigned long long adapter_status;
-> +
-> + status =3D acpi_evaluate_integer(power->adapter->handle,
-> + "_PSR", NULL, &adapter_status);
-> + if (ACPI_FAILURE(status))
-> + return -EIO;
-> +
-> + val->intval =3D !!adapter_status;
-> + } else
-> + val->intval =3D 1;
-> + } else {
-> + ret =3D apple_smc_read_u32(power->smc, SMC_KEY(CHIS), &vu32);
-> + val->intval =3D !!vu32;
-> + }
-> + break;
+>> ---
+>> base-commit: 4be084ac36f95f95e21a1e39207e87326967a73d
+>> change-id: 20261202-kbug-l979-745c05aaeca6
 
-Same
+>> Best regards,
+>> --
+>> Zijie Zhao <zzjas98@gmail.com>
 
-> + if (smc->is_acpi) {
-> + props[nprops++] =3D POWER_SUPPLY_PROP_STATUS;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_PRESENT;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_VOLTAGE_NOW;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CURRENT_NOW;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_POWER_NOW;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY_LEVEL;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_TEMP;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CYCLE_COUNT;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_HEALTH;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_SCOPE;
->=20
-> [...]
->=20
-> + props[nprops++] =3D POWER_SUPPLY_PROP_STATUS;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_PRESENT;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_VOLTAGE_NOW;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CURRENT_NOW;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_POWER_NOW;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY_LEVEL;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_TEMP;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_CYCLE_COUNT;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_HEALTH;
-> + props[nprops++] =3D POWER_SUPPLY_PROP_SCOPE;
+Broadcom has already made many changes to this routine based on other
+code review tools. I think this patch is incomplete based on the
+additional issues we have fixed already.  Our patch has also been
+tested in the lab.
 
-They are the same picture
+Will consider this patch in the context of our existing changes and
+let you know.
 
+Paul
 
+--000000000000e2f6c40661cfeea4
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
+
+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
+iId6lRoDnFAsEvnaOMvg29iSc9gZaFsMAV8NLrmVgatBLqETEHgQ4n1BrE2+pRoymE80Zf+Qe5W6
+GF5zYMjxe2smznZoexz/BISo+5QDZaKZKtmoZ3ApyLjKz1G5Q2hUhmZWHvMu/eGSXP59UaUUmelW
+ZlVs3E0h345YpaGuBNlquYm35nQ3ehYjm2jqaIh7F7K0+eF5TPjcMLpqnpak12xIx6BCxmFi8Oqu
+Gb9+KrrAD+KPgqzjyZZxdVcCAwEAAaOCAdkwggHVMA4GA1UdDwEB/wQEAwIFoDAMBgNVHRMBAf8E
+AjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3VyZS5nbG9iYWxz
+aWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcwAYYtaHR0cDov
+L29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIAReMFwwCQYHZ4EM
+AQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZodHRwczovL3d3
+dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBodHRwOi8vY3Js
+Lmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIAYDVR0RBBkwF4EVcGF1bC5l
+bHlAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQYMBaAFAApNp5ceroP
+ry1QLdugI4UYsKCSMB0GA1UdDgQWBBTc34vK15RY7h33segpWeDeAloTGDANBgkqhkiG9w0BAQsF
+AAOCAgEAb0hABkNonbsXXPrDOwB9B9lRtVhdRszakaT0zWubTTtHAV/XTebY1b4caUC2iX9AJvr0
+XTJrFAiLtJ6eeP6yQOjD+rBprWauwPUzydJWEftECpX/lbPgZLBSHx22euCSnIm8HNj8o0bMi+Ii
+plCW6kU56G1krQY0jrqDJCFgH4Wmp1TrKi36iVTIXyYLDtPOcSXe9hLmeUlQuL4nAoB8EsI45w4a
+5Wi/xS7vGQLXzXAQ2SY6Yuseqhh+QcXvzeb0uVB54edC4HFrVX9DtFzHXoyB9s0C29MZm2zpFPNS
+DgwnsmTsvpPuLELuuaJvIKnSHHR9FKrmQZbmz/i6KyBt0enmjNk7I7vAKQa8IqZxSrjvR6tYExiq
+BP9ZuiXJnuqoPujFE7kphkUjmK76yv8904eZNflTvcEDpthD1boifOzT78iQ3fbuytR8LKx7tzGV
+Ga9+dcLBcR/eP85Vmc9NW1frtO3dRd26+DHs1lXX96Em5AAlvBgDw8b1GfyEvfimBkxTIWxR3mBB
+jAMkNKrfvV7NxS9AfcFu4fvxuBJc+t2FN1zBc8VyVyn9ZBeJ2DYS9uQ2x00QPXMHqVlAT5fBanmS
+n1fgcSTdHEy1fzVZIAtM1XMIWy03bJKNBwUebgxHKHSUCZ7VSMHE4jyERMCqkvTxU6h4JJ7YzRrU
+jhXYo8oxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52
+LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIzAgx9OiWw8dVRSIkn
+L+YwDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIEpg0bBrz5DTFV2s+ej9ymYNvEOT
+oDrSHQDWEAutlGBWMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2
+MTIwNDE0NDU1NFowXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJYIZIAWUDBAEWMAsG
+CWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUDBAIBMA0GCSqGSIb3
+DQEBAQUABIIBAHXF0X/b2wAGXGKtSgDm/jt2PnN8ORyC92oo7h2noJhyRZINW4GU0yboXDwFXweo
+IM2F40vK/GPKb4qNbyxboPGsbeuujrYCQh/QADiy8Biqk8agHyli2w/eXXOBoJHMLE8lCgvIWIF4
+qnjoSDPohkiY0TRJ4a7MeJG5qvvo52QQoPShzO5cMFdDZ4qCwTM34jrwRV9fGdpHu/AhEaVongP0
+oEoZ7mhh22lCu4qbExzjw8XyR1YDJ6kc1mwezbZX9yvvlotXG5AT2QQ8LRvUawWVsjxBv/woOn86
+rGbIAseQBLuB/hAjquqfvA/eVc8O1fn2tSdAMvkSzOntqwp+vUY=
+--000000000000e2f6c40661cfeea4--
