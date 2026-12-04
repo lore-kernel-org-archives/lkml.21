@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355415;
-	b=Z11GxfeuTXLNZ67UHAztEkYrOS6BkcIG/aiFL9p7IggBpoIkKWgPtFHw4AvJzxH1a9il
-	 3S42UYdJbIB3v/iwFxp3H8baCIk21mvbxE80ZH8XE7EdlkOpYJk0jD5Wt5/BpgpWt7U2I
-	 U8+L8qCNpzA2uxqKO2ILmA7UmOoEwNi+rLkWkdcCOvZ1hTDlLYwKxr1bY5Dyn5ty7/91H
-	 cH0F18UFDvDxlCA2HQmXI5toAGMXkguDCQ8vyvI93FYgOM0MWO5zLaZrnMseRdUCKUQTc
-	 ftTmhknRs5xU7GaITsNr6nD2kl/vqZOh5sCIS++bIEpanh1AeR08t26eeRKLrbKrwSA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
-	b=PC+XzYhhtjVdgpuN4y00uAuNL6G+3KXgPa/fxUKL235ZdWdMIR8+bqedNiXiagFu/25D
-	 OdNSrCMuwKNC9uV+oqPaqvPTZ+5ES7Jf279frfFZrDx0q31G3vlHCMvr4ohU7S0qynt8X
-	 I+LBvBUENTIPdoSlD7dk6lkjPcaZHolhlp7TgEyfaRla3DF9DGGJFm0NGa2No507MIjnW
-	 tw3/gJM4W4dLkuODn/eBgnG3VwheWpdZZlSRPJv1hmsTliz/ZwmmrZXeLQKi7aCerxD5s
-	 z+kx9vtK7zlJ5Cei9Ucp77hqWDQSFM0OPWqM/l0B2wBGXwFWs3OhcGxINiuM+EurLmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796355421;
+	b=EVH2PBCTZ42r/936qJ9h365Oulsn8DYNc9rCHc1oDM3l8SxhXOE5pqGYKPzV6XARbM30
+	 GPSt6KYEn+osi4QUAT7+mFQPwtnyzWS7E1AHhvMcl39KhME3gdDisyeBufYuMPva+pJer
+	 M53Neqm5Uuig0fvaCYYDkT0x4O5L6wikQ8Q90AtARQ8cFrFhBtJn1T4Bf+oSJkTWlUlER
+	 KpAcD6D74eGpRYcauSvA4RwHIfsY8peOEDaIXpQzhWk3F1Ff8QSyCXt5pmd45FBrosSby
+	 kO+FCs0yULYYuAhuUM0Jz8VnYKYB3qJ14YIbW+1aCHIJQ3c1SOHROZqYDxAIpopFbTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
+	b=PxYLITKtU70b7QmyN40HOfWzjgs1czvCmColii3buPLsjGH8+w/6aC1lCG0Ou9fywpDW
+	 piPYofKGvbGLVm9gkgYiNrQPHxSEHR/oPyCxwsx/jYIOYr4cVg5iiElpge6Ay0Xcp/jUw
+	 4zfdsh49onQEKexRNE6uobLGO4qaKMR2S4lzKQkwkCy/E58ebXjTMI3+hpTRAk8HEd6+t
+	 Iffjj3fKHGw0Wxw5xzZdXZavIKUgXRX2O+yzRsWcy3qa9ZDCykc9RDbhHDFxc9xqw10hZ
+	 twHg5Qe0DoIOfV/KAaJjpMd5Qtv1GPkEYjphxiErWtHyMPr/fipkRmGMFZTFACQb4Aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqxmOs9F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64779606A689;
-	Fri,  4 Dec 2026 03:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD04606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD04606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvDjU3Ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D95F1F00897;
-	Fri,  4 Dec 2026 03:36:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796355415;
-	bh=J7NNRvn/ty2j3WSXvpn33sRNHEwP0To/CpjqsXL49ks=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GvDjU3OltK2e2VLeaelSgzEIB4VL/w0SePwnBn3vCcuvUrgUaZAPLaBCtFDdReOS6
-	 xoHNgyr9fafvu246V0qocrcMl72s/I1+U7Eg31ClJ+7k8Zs86nDrQCOnq/4/3XVHcM
-	 8rxtTI0UWQHk+fsIH1LTUdReWDwoGvrvgODI00I4=
-Date: Thu, 3 Dec 2026 22:42:15 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-usb@vger.kernel.org, linux-sh@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: r8a66597-hcd: fix buffer overflow on odd-length
- FIFO reads
-Message-ID: <2026120307-fanning-pursuable-6333@gregkh>
-References: <20261005212823.55737-1-kmehltretter@gmail.com>
- <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqxmOs9F
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0464dd6b6so3916015ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:37:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796355420; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OQt/Le6ZuifzAEezjK5Ci4Eznb8ICQTYLNHFOneDmAh0ZKZX0V+kkOucMFdQByPdq9
+         TbAnrmLTREMNwpbuKZsr0KPddE4DYTMDr5xSsaFj7kNxm51JXlA0xbw9/ztmCSN5cbT2
+         M9+AuWclI/w4h9ffgeUgLnKPnb5p0hgj+wx6KfMOOIox4+t37j5cM6zW0RrRG0qkphZM
+         a4WvOND38g0J96bN4jISxyk2h/pE9cxC90HiTt0JqhYJFAPBW0qd4t92vj9AQzSA4sua
+         6/LYUBubkK/2WUcgbJSPrI2RN15C/N1WFSkU6KgjWT+uV2ljPIQG/0L5X4YLaSkf2v4Z
+         VNvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
+        fh=vqK/cRsNqN8NPA/exquBMPTgdMMVuAPYhy+g2ZawsCA=;
+        b=jvcG0M/Gu9P4s1tjzBphREyhrIz5vMlhyCG5TP4OVeCIjPFDTWANXRgtTSGFH6uMZ7
+         t3ovsvdo0MOTfLdLUaE2A/h4BQHgCqSqdgZSuXFLZS1OSof2eCFB3f/p29NGLmsBqNvA
+         cnAldnLzSiBYT24ZZRQTkv+0j2KETHhdIk1xcgO2NUCNRjR84OgQVbZXBdFhe7Aop5yD
+         SoPQ9+0XxUr2gRJwaMpsmyrMiVJdWLJYAe9Se6PpVGrDGq1UvPmwj/PakCfoI8trVyGd
+         ZrY0O9JLnFBxxjUYrn+dJ9k6zpWPanrRT0rTqGuEGx5DPKsY0wC/lhbfZOmh33Xj+sTy
+         d4ew==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796355420; x=1796960220; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
+        b=HqxmOs9FJ8cuq+phGMW45Ct56Mm4d9QZsctkYXMI726ZAF761KjyRHbQElkxRrbQjv
+         /yQ3THuhoRb0IxVMI+SgRb/QCi3ds2rrpD3y5ndPaL/HBGOOt/x651idDvVh6mVV0C/S
+         nPmIAK5WBo8/9M8wfj3qsXACrWjiEQadNutbyG9DUosx/rjMdrwuyVhveIRVULNY/KTL
+         /0xGwAIGC3A1TD5AFf47R5e53jTsgXvC/9B9wELyZ8tgSi0+3goTsDq3PMXc7sKKkUm3
+         PloM5PCkIRfSFH0AHvEzEP6ocI68yXufC9O4Y+7CYHlasERGVO4YFzTDxjCaIvf9qUi1
+         631A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796355420; x=1796960220;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bU3ijTlzQKaYNNAf9Zt0Zahw//KbRtaM8I/p8ELdm3s=;
+        b=XiePo1t8Nv+k5jKCwdTJ5AmPT9W0yF1FZWIqPx0cFOw+O3OJp7Z65AZuxHqfk9hHsp
+         JrBUg5MtNSMu9471QrB4MyclCsBoKL9+20iEf8vMfZp865CQIcGv/SRcwp/JRnjrMD3f
+         Zpnj2w6J4bBPyKjFLSYe0wORd3rCB3kxCkP/6HVwlRGrx3odMvF+eZSkfdmJJ8iNqnwF
+         QOEmSwFMyTJ8P33BEw+LnvLvkRvU7CKG19mEFu4vddDGTe7yX+dFZ2/Rt0qrFDuNrr9F
+         QcyvSMDLFiXbA4ZbB4tKP9LMr3GiImSfbMEtOl8R3dTZQEuc9VMr9nEyYVlRmSwk3G3n
+         KJTg==
+X-Forwarded-Encrypted: i=1; AL+hErG1tHTrFRenCeOHJmmQQ/xKLMcdTT3Wn7AzDWjXpRG+ZcK7U+ENvsfTyKskZLf0o9Mk9xbra4qX8qZ7cCA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8yBbYBMG4Q6/nSls6GltAvbk25lXpKmJkJ7a0GfUfQNWyZ1nJ
+	S123A212O83T0ClRvsjLNYgILb01kRiHgKj+3wpXHuDW9ch9nbE5Qw+benSUxqSJEHXmygqgKFf
+	p7oP9SX2v3IUwpOi+buyVF2hIscYUwcenbd6H
+X-Gm-Gg: AZFdTZdIr+xaeA0DNlbjyiI8Ck7Lio5VPaL75XpJgfcV2psLuHoUox74l19dIguT7gP
+	ssiFu7JgYkaV9aJfZ4KLESVZeg6hEL7KkO4//X605Ha540QFkmqrpIfFYPK1oysFsQ+cyiBP+Fd
+	jT4OpUwk1QPSF2BrMi/8ck2yQkMX+yQ6NGVyGUWBiRqi3Ex1UPTr8BONvGI7onJUjbnmAeJblOH
+	ueUgueaUtQUY4+T5Fv8Lwk3HpGbnaUHPQ7d85UpD7W2RESzBg0sq+IHkUGoFjwJwSH86VW0fepo
+	lwR+Ra4QRiDEYqCiJ33r4kgkX0lmh1GuE/OUPRXxCGSl15YVVNVXys70b1okck++82CcxJPd4qg
+	NcxI9P0JkDv489z6kcbcMke7DI34RYVc3I9avTwvHduE8PkQQr92p0pa5L4O52sX64otIbtRptp
+	i/pPl2dgLy7q/D5k/zkw6NqSoUBNkn/0qDxQA6HsolOsgVMrtB
+X-Received: by 2002:a17:902:ea06:b0:2ef:dff3:47e7 with SMTP id
+ d9443c01a7336-2f1ba18571bmr6708835ad.33.1796355419897; Thu, 03 Dec 2026
+ 19:36:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,90 +104,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a7affa82f2d658dc7bc0d5478ed21cd4e9faedbe.camel@physik.fu-berlin.de>
+References: <20261203094558.26423-1-phucduc.bui@gmail.com> <917be214-573d-4166-9f6a-ab52d932b59d@amd.com>
+In-Reply-To: <917be214-573d-4166-9f6a-ab52d932b59d@amd.com>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Fri, 4 Dec 2026 10:36:47 +0700
+X-Gm-Features: Aa3M54ooSKJE5DhsAvvcnWCe2JEajvXojKQJqhQFSnYfy2c4KJWg_LfnTGe5_ic
+Message-ID: <CAABR9nEtxzKfPEfD_ayUf5m8yMY67SEyH4fytz06UE4W1AZD2w@mail.gmail.com>
+Subject: Re: [PATCH 0/5] ASoC: amd: Use devm_pm_runtime_enable()
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+Cc: Mark Brown <broonie@kernel.org>, 
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Syed Saba Kareem <syed.sabakareem@amd.com>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Kees Cook <kees+treewide@kernel.org>, 
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, wangdicheng <wangdicheng@kylinos.cn>, 
+	Chris Bainbridge <chris.bainbridge@gmail.com>, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Oct 13, 2026 at 07:07:54PM +0200, John Paul Adrian Glaubitz wrote:
-> Hi Greg,
-> 
-> On Mon, 2026-10-05 at 23:28 +0200, Karl Mehltretter wrote:
-> > An external R8A66597 (pdata->on_chip is not set) is read through a 16-bit
-> > FIFO port. r8a66597_read_fifo() rounds the byte count up to whole words
-> > and passes that word count to ioread16_rep(), which stores two bytes for
-> > every word. For an odd byte count the last word puts one byte more into
-> > the buffer than packet_read() asked for. When the data ends at the end of
-> > the URB's transfer buffer, that byte is written behind the buffer.
-> > 
-> > Enumerating a device is enough to trigger it. The USB core reads the
-> > configuration descriptor header into a 9-byte kmalloc() buffer and the
-> > driver stores 10 bytes. An SH7785LCR board booted with slub_debug=FZPU
-> > reports:
-> > 
-> >   [kmalloc Redzone overwritten] 0x820c4229-0x820c4229 @offset=553. First byte 0x9 instead of 0xcc
-> >   BUG kmalloc-32 (Not tainted): Object corrupt
-> >   Allocated in usb_get_configuration+0x12c/0x11d8 age=51 cpu=0 pid=10
-> >   Object   820c4220: 09 02 20 00 01 01 00 80 fa 09 cc cc cc cc cc cc
-> > 
-> > Odd-sized HID report descriptors are overrun in the same way. Without
-> > slab debugging the byte ends up in the unused tail of a kmalloc() object.
-> > A transfer buffer that is embedded in a larger object has the byte after
-> > it overwritten.
-> > 
-> > Section 2.8.5 of the R8A66597 datasheet tells software to discard the
-> > excess byte of the last 16-bit FIFO read when DTLN is odd. Read only the
-> > whole words into the buffer. Read the last word into a temporary and
-> > store only its first byte. Use ioread16_rep() for that word as well, so
-> > that the byte is taken in the same byte order as the words before it.
-> > 
-> > Fixes: 5d3043586db4 ("USB: r8a66597-hcd: host controller driver for R8A66597")
-> > Cc: stable@vger.kernel.org
-> > Reported-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> > Closes: https://lore.kernel.org/linux-sh/3bd32eaf159db61ed1d423e1d52a869b3689c682.camel@physik.fu-berlin.de/
-> > Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> > Assisted-by: LLM
-> > Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-> > ---
-> > 
-> > v2:
-> > - Simplify the handling of the last byte as suggested by Geert: no count
-> >   variable, len & 1, and a plain byte store instead of a 1-byte memcpy().
-> > - Reword the commit message and add the SLUB report from Adrian's board.
-> > - Add Adrian's Tested-by. It was given for v1. The FIFO accesses are the
-> >   same in v2, only the copy of the last byte changed.
-> > 
-> > v1: https://lore.kernel.org/r/20261002213225.27834-1-kmehltretter@gmail.com/
-> > 
-> > Adrian tested v1 on an SH7785LCR board. I tested v2 on a custom QEMU
-> > model of the board with 32-bit and 29-bit kernels and slub_debug=FZPU.
-> > Both report the overflow without the patch and not with it.
-> > 
-> >  drivers/usb/host/r8a66597.h | 11 +++++++++--
-> >  1 file changed, 9 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/usb/host/r8a66597.h b/drivers/usb/host/r8a66597.h
-> > --- a/drivers/usb/host/r8a66597.h
-> > +++ b/drivers/usb/host/r8a66597.h
-> > @@ -179,8 +179,15 @@ static inline void r8a66597_read_fifo(struct r8a66597 *r8a66597,
-> >  			       len & 0x03);
-> >  		}
-> >  	} else {
-> > -		len = (len + 1) / 2;
-> > -		ioread16_rep(fifoaddr, buf, len);
-> > +		ioread16_rep(fifoaddr, buf, len / 2);
-> > +
-> > +		if (len & 1) {
-> > +			u16 tmp;
-> > +
-> > +			/* Keep the byte order of the string read above. */
-> > +			ioread16_rep(fifoaddr, &tmp, 1);
-> > +			((u8 *)buf)[len - 1] = *(u8 *)&tmp;
-> > +		}
-> >  	}
-> >  }
-> >  
-> 
-> Are you going to pick this up through your tree or shall I pick this up through
-> the sh-linux tree?
+> > This series converts AMD DMA drivers to use devm_pm_runtime_enable()
+> > instead of pm_runtime_enable(), allowing the explicit remove callbacks
+> > to be removed.
+> >
+> > Compile-tested only.
+> Use devm_pm_runtime_enable() in AMD DMA drivers to
+> automatically disable runtime PM when the devices are removed.
+>
+> This allows removing their remove callbacks.
 
-I'll grab it now, thanks.
+Thanks, I'll use this wording for the cover letter in v2.
+
+v2 will also address the Sashiko review comments: runtime PM is now
+enabled before the IRQ and component are registered, and the raven and
+vangogh drivers restore ACP_EXTERNAL_INTR_ENB in probe.
