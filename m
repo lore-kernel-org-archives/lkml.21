@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401947;
-	b=fT9O8k/QA7yAbocBLVwgUXaJzOdqF6s46IurUxXF9XpnRcUfEeIdBSwjwuA8/sYaN8CT
-	 6/mAIFDb8DwtchwXgmd6ro+C9sB7Av6majJ9AnvPMYnfmnUmiHwGHD9Q6TMXosyo5gryG
-	 Of0Tq/uMCfmMGmuQtYiNYoHbgfTEV5sgj7nBNiSS197UapW5vijJjRgKWb/43376BZSsd
-	 afsIuu9tIZPYEoKIVdbz+aS016JBGN7tBgiPsyol0fjMJLUcEH++vU1pOPRIEI8HsaEAE
-	 Q7mpwx2q650Cm8jVTmGxOUlXRw3maXUCK55r31FghLH7WKaT/XDgBZHgWF/B4qcsRnw==
+	t=1796401956;
+	b=Dic68PIlKEYboYKwlm7o0/unAAMK2nGbdkpmlxzAXyJJZvukL90dfepWtVB5dtN2nIOM
+	 z8h2mckInxhfg8X71QmOd4ztAdb5Z9cQz8rXWLsRzSyAG2RHaS6WmBOrB/UUXJ/FPntPt
+	 NHsLBm9OzCNp6GnV5L1A8WTmFxBa3ASAZRe2F8ErZ0kQVDuEnce6OoiGut9TdXv5c5PII
+	 dzEMP0YOVS8JPnmUM6CHUlWdXGUGQojWQaj2Q+R8Y7VXy5XK59EKZmX8+dn+JUn1J/w/n
+	 UOiVobLilh2quUmA78d6Pe5ETTsMWT6weposTL+WLUurXxMtnUUOSk+J49zuoBs4wnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dEjOZ+PQoal45OjlxvKMlMOLwXDUpEXjpIKwDu5WzB8=;
-	b=A/BOpfCNjY7lUr3HL4MefoORAnHPK678eC0D+8/akzClD41k7YQrrQUbHPpxzy9NTIii
-	 gGVuB33pfklaPIivvDZF1vl5XWzjNmecP3aEqKhOP3Y6ngpAAL74YFrEf7Q5/Sjjwkbcz
-	 58K97gVuLzR6dc7sgLtg4Web900iZ3o4PFGaFp2pvkjfGFb9sKQ95Xnw5bIt3DeyX7zeg
-	 IB7oT+XiJccSWj+POBHW86WQtLCKOOnVE07McIDJC4hXwo/5xo0XnyV3P1cPN6x5BFVZ0
-	 BIq9X/ltLRYGkvyJtkTJ57/WntJCYcPodMjsiEkWTVzL7FmePmqsGBFTcCIkqjH6yfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401956;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tHHXOl8C9ryVB41BeAM+Bjk3ahx4ZEVg49m1/9Fvt8Y=;
+	b=x21BRmpEMfHfr8XDBQTTkEJ3MeHjnX06CVgZs37E3oOuxKr8d4nNDFpaLv793biSLu21
+	 tFRWQ2q+wyixSKixR7dE6xtcJVnNFrSeTE/JqElph/H36Q2D5TDb0yPj2Ow7EW4vp7eBo
+	 fZviEDPoMJYl278EXpXt/5n1QzRh5999hgzqgYtQv+8LEF65kmkGVVoptGOX2+W6LoY9A
+	 RZ/tEiHGAn1j/NeA4BoeXMiiOuF250gj+aMjiKnQ7iypZqA4PbsPkO5BJei/vsUeFEFFC
+	 o9trfad/xgKZarPZzsmYQuV83y/fC9SfwlrgGnC2dkkE7AQdCSSjIYbr6yg38SmpxDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Na/RiRTy";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF59zZx6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BD8606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:32:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BD8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B7F0F606A32C;
+	Fri,  4 Dec 2026 16:32:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Na/RiRTy
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-15ea896ddc8so1504584c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:32:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401946; x=1797006746; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dEjOZ+PQoal45OjlxvKMlMOLwXDUpEXjpIKwDu5WzB8=;
-        b=Na/RiRTyQNZqUBxkKK7MTQXMwlzlj9Y0EoUTs/nLvqXgXgqxe4phAL6oH3TheZrQUg
-         qsDOwouTFYPsUiXIpWmHeLPgqPZ3mBBbYN7bljdQZaE8AtYU+a91ywsWG6Kw+5eHL1K0
-         99+/RzxVp38TE9FSMi8lTS6zilT1wRJziWtS8xdKn0lAESoa8Yp1419iMuu6j/QMYDDq
-         Hgvcv7AASncB74Bd8qeqp4SAPpTVgljeqiLxD471RDSP9aziGz+3kJgvVNilskwcOxmC
-         3qOkERy/yltKbskacmNYRASCzpbsKFj2ubAOrFgxSfwpHtMfkJQrBLJyv2tr5lx49oci
-         x+hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401946; x=1797006746;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dEjOZ+PQoal45OjlxvKMlMOLwXDUpEXjpIKwDu5WzB8=;
-        b=Cs+28pX2mKvUkc9BO7IQghaQAlGmXmsSl22zHZWlLY6XS/FYN8pxi7zWi7CPWyFzca
-         xE7gjsbBHA3HQSsoEXYvdLoASkCRIi4nyX99l2s4K+nAV1jdU2V7TBA5oP5ITua+nPiy
-         S99IIht8CXLowoEDnsrKHkTVBMbjePDaFaPtmwtbUsu9KRQ5S9CCjqCgr4aa71XCeI9h
-         7UuUiUOkOO+in2vUgjY9880NveWaWcHwUekcs4eUUxEPwaNRZ29TCP7gB+ZRAinxX7Ku
-         y20A75ZXnuFQry8wnaJdtbDsf0Nt9IyfuHCk1xtF17Fbndk0M8qr5GwTD1zspCit9eOf
-         5Liw==
-X-Forwarded-Encrypted: i=1; AL+hErExtIDkweFuTE9VzrMAKd9CbIEmKT/xJH3hrPX4UJH5TINBQo5Seuj2OuURF0wTxlHr0lhbhmZwKG6bsTU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0PlCHcmMsxPTyf2ZjH/0l1lT8sP2eMg0szS8Rm9J88QXM9ZtV
-	SRg5RWAhPDl74XRAjlWzoSoxBlkP2bp6GntAqNwez0nEeIRA1IMYpfoF
-X-Gm-Gg: AZFdTZeGLL2ofV8gSI09JIdOnWjCQE6ekmHAX5V/3ODWDE3KLCbYBTDzFCC7wjr7eGk
-	HBB7lt8VYlkXozTp2DeFl5PWieIvz6MA1qJ6GTmIzgbVki1T4sjvmeMcdWc/8I3w0nPN0YE3ZkY
-	XidK/05D1DOZKZ9kHny5fqBsrtZWlf4PkSJ+4zbfkOWiJ4XyEPUjiJWmrcLnNQJ2dkQVy7J0cAD
-	vuolrQvwwLl1xSGHkg2C0rJFJkoKHJJOjWd890VvnJXDCjvbqhWNNPc08Z863V+aVA/ZP2jDqRn
-	dPuaAgf9ZI3kJEU+cyAhrVuY5BhBRApEIOUjBE64uc/stQd/f/WQB/t8PF3M9+8I5V7xvJYlzfh
-	8SGJwSDACX9EO2vwtM3UQwc13TTv2wNzCcdCBKXZPfVkjg6r6/OX7QsvG4936VpMtCK7aMThMyf
-	FIc//MnXp5TNpzqdZa8+23TNWE979gk6P9241CdZNiUoqKZbCuSaK89d8G83Xa7ANblxrhFDLap
-	C2Xm7MceHsSDisP3kgXWhA1CughLZZilpTXmvXWMTaLIpUmAH/XTtqiEDTC8RNXcphLeS8yH7fh
-	i0xtwxAbPJU2bvD2zSo6HvZL4zTaIdmPTNLH26xqe//jtEIhhi94Nm0dAY9pMl0pLB5bbsftyEx
-	LSHMTM9wZ/pGrpuxoe/PRqABoxMcGuCwaZifWQy1M9CJy+ty0Nk79R9y4S4yguRqrMaheYinAwt
-	CBH/iRtbR4IwTZVmsGahjeIduupB4s6c4dxaGGujbpSQ==
-X-Received: by 2002:a05:693c:830d:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-3875212957fmr2357662eec.13.1796401946191;
-        Fri, 04 Dec 2026 08:32:26 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm10070507eec.19.2026.12.04.08.32.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:32:25 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Gwendal Grignou <gwendal@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>,
-	linux-iio@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CF59zZx6
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C1A181F000C2;
+	Fri,  4 Dec 2026 16:32:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796401956;
+	bh=tHHXOl8C9ryVB41BeAM+Bjk3ahx4ZEVg49m1/9Fvt8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CF59zZx6P1qA9e1N2ZLAI+kmlmyg0oNv4m+NTqhbpL7GkEN9y9zsaKHrmSwbcEWDa
+	 Q+XNORs0E4OMIfoduDrLUS/mRP71iPNvOpKu/Gbw7yGWZ3Y4UkiDQgHdCNK+mWtySx
+	 XkbYRrGn/7GzcqMxkGxfFGmECnnOKNGNaGEsQoCMWbmyXbphuJzbS6Y8MPUXXb+yxx
+	 ac6nQ4KXUHQ21GRrZWVvMwPunrO/fA0SYNLWCrTF1KYNWeJwZNq7yaf+BGWg87OlMq
+	 5RCWi6pjr/3DTPzXJn5F2KnWiHSPZI1NEh3LY6uo6JFRg5KrNlj5X4v/h6Y8LluMVX
+	 wEiRbPMwzCHjQ==
+Date: Fri, 4 Dec 2026 17:29:24 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Erkan Erdem <hexvalid@gmail.com>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH 3/3] iio: proximity: sx9360: reject fractional event values
-Date: Fri,  4 Dec 2026 22:01:58 +0530
-Message-ID: <20261204163201.924347-4-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204163201.924347-1-kapoorarnav43@gmail.com>
-References: <20261204163201.924347-1-kapoorarnav43@gmail.com>
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+Subject: Re: [PATCH v2] kconfig: preserve the final answer when input has no
+ newline
+Message-ID: <axLqZHHfY-xYv2y_@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>,
+	Erkan Erdem <hexvalid@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+References: <20260907103739.23212-2-hexvalid@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,37 +70,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260907103739.23212-2-hexvalid@gmail.com>
 
-sx9360_write_event_val() ignores val2. The threshold, period and hysteresis
-are all integers and are read back as IIO_VAL_INT, but the core parses
-writes as IIO_VAL_INT_PLUS_MICRO, so a write like 1.5 is silently stored
-as 1 and -0.999999 is taken as 0.
+On Mon, Sep 07, 2026 at 01:37:38PM +0300, Erkan Erdem wrote:
+> conf_string() unconditionally removes the last character returned by
+> fgets(), assuming that it is a newline. When redirected input ends
+> without a newline, the last character is part of the answer instead.
+> For example, feeding 42 to an integer prompt stores 4, and feeding
+> 0xff to a hexadecimal prompt stores 0xf. Both commands succeed despite
+> silently changing the supplied value.
+> 
+> Strip the newline with strcspn() so that a complete answer at EOF is
+> preserved. Keep the existing handling of newline-terminated and empty
+> answers unchanged.
+> 
+> Add regression tests for string, int and hex answers, with and without
+> a final newline, in oldaskconfig and oldconfig.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Assisted-by: LLM
+> Signed-off-by: Erkan Erdem <hexvalid@gmail.com>
+> ---
+> 
+> Changes in v2, addressing Julian Braha's review:
+> - Add an in-tree regression test under scripts/kconfig/tests for string,
+>   int and hex answers, with and without a final newline, in oldconfig
+>   and oldaskconfig. The shared test harness is unchanged.
+> - Submit this fix independently of the checkkconfigsymbols.py change.
+> - Refresh Cc from scripts/get_maintainer.pl, including the LLVM contacts.
+> 
+> v1: https://lore.kernel.org/all/20260905123237.40670-1-hexvalid@gmail.com/
+> 
+> An AI coding assistant found the issue, prepared the fix and changelog,
+> and ran the original verification. The assistant also prepared the new
+> regression test and this v2 revision.
+> 
+> Validation:
+> - Built original and fixed conf with Clang on macOS and GCC in an
+>   x86_64 Linux container, using -Wall -Wmissing-prototypes
+>   -Wstrict-prototypes -Werror.
+> - On both platforms, the original conf fails all six unterminated-input
+>   cases and passes all six newline-terminated controls.
+> - The fixed conf passes the complete 33-test Kconfig suite on both
+>   platforms, including all 12 new cases.
+> - This tests the host configuration tool; a complete kernel was not built.
+> 
+>  scripts/kconfig/conf.c                        |  2 +-
+>  .../kconfig/tests/conf_no_newline/__init__.py | 32 +++++++++++++++++++
+>  2 files changed, 33 insertions(+), 1 deletion(-)
+>  create mode 100644 scripts/kconfig/tests/conf_no_newline/__init__.py
+> 
+> diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
+> index fe8ba09b0..46c9ca646 100644
+> --- a/scripts/kconfig/conf.c
+> +++ b/scripts/kconfig/conf.c
+> @@ -343,7 +343,7 @@ static int conf_string(struct menu *menu)
+>  			}
+>  			/* fall through */
+>  		default:
+> -			line[strlen(line)-1] = 0;
+> +			line[strcspn(line, "\n")] = 0;
 
-Return -EINVAL when val2 is not zero.
+What about this instead of the "complex" strcspn():
 
-Suggested-by: Jonathan Cameron <jic23@kernel.org>
-Fixes: 1cdb4c47f7f5 ("iio:proximity:sx9360: Add sx9360 support")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
----
- drivers/iio/proximity/sx9360.c | 4 ++++
- 1 file changed, 4 insertions(+)
+size_t len = strlen(line);
+if (line[len-1] == '\n')
+	line[len-1] = 0;
 
-diff --git a/drivers/iio/proximity/sx9360.c b/drivers/iio/proximity/sx9360.c
-index b50bdc293934..1fcf270ce5cf 100644
---- a/drivers/iio/proximity/sx9360.c
-+++ b/drivers/iio/proximity/sx9360.c
-@@ -599,6 +599,10 @@ static int sx9360_write_event_val(struct iio_dev *indio_dev,
- 	if (chan->type != IIO_PROXIMITY)
- 		return -EINVAL;
- 
-+	/* All event values are integers */
-+	if (val2)
-+		return -EINVAL;
-+
- 	switch (info) {
- 	case IIO_EV_INFO_VALUE:
- 		return sx9360_write_thresh(data, val);
--- 
-2.53.0
+>  			def = line;
+>  		}
+>  		if (def && sym_set_string_value(sym, def))
+> diff --git a/scripts/kconfig/tests/conf_no_newline/__init__.py b/scripts/kconfig/tests/conf_no_newline/__init__.py
+> new file mode 100644
+> index 000000000..0fca696d2
+> --- /dev/null
+> +++ b/scripts/kconfig/tests/conf_no_newline/__init__.py
+
+Did you see Julians feedback?  Or did I miss v3?
+
+Kind regards,
+Nicolas
 
