@@ -1,50 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418180;
-	b=Djzwf4EKfXp04In02M6m/XeuQXSShBQ1u6JGTRiWyqvVJAroqh1txN78xIvyOV6f6xXk
-	 Ea2mygb+4KlSvPcaZc4OGvlSzaFf/ef0Hh7cb+P8c/eGosyAERyKTvFaify3lBKVoZ/TY
-	 xjX0bMfpcOdgE65EkEIOhlTEYzrLweXFVHvmHB6a1QnwYXnwv2NENRQpBs3Y2FIa8AXdA
-	 AVA6H5/uAEa4ciwyXon7O5nxteOtBX52IFImvOy3cQ90JVQjyT7bYyiGjCpVNMs7vBp2w
-	 Mqeq8zMnOGEjEK60k+Nl+ETKRSkGV9R74lJSsJofJrb2UIj+YpthOkqe1yVM34PrOzQ==
+	t=1796418202;
+	b=oV1B59eqBliznzDY8ITutrsE/L/Z18+cS0tY5JyfatEAtGL1Cj0AsILCkPtdMfXLNNNP
+	 NsT2wcK+swLpvjJBqZ2o+mdzhJBjworOU0ttBYTCo9JIHY4P0f4ntcmnexX5qcFs/XR8B
+	 FgcHaK6JBi/Re95UcXI6ntTYtvEZ1Q7KPtSD0pD5l+fbZVxgMVdTQEeUPsIKzB9W60SF5
+	 cE9eS1EPsh5jcKe/myvS2sQur8e7nLpcVMCTCikUW8PGgHX+gyDEl7JPyV2c9H3uBzu7Q
+	 2C/q+FSUznypeekshk+KoHSSM7q+K7/5m73vbuipm/QV5Is1MwDJkvHmRNMuMK5i1jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418180;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B2nVMCao8LMVDcrUOOeY7GtJQyJUhh0BePDTPtJdiOw=;
-	b=CRQXKK0xvVM/EoqVOXAwQjN/GG4PpCXl4I+JzvHhZ2V8A1mERfDeBidNtpsYu8typ/mL
-	 crN1egPSZPB/E42FL1S6zrjsBUVldVGYeJVJTpsfhWTJNSV2hNbGKouiVhWMoa7SjU4lU
-	 8jEKCbLwpWyEUVo9GtKfhzGqaPmLvkQoc+rAqqH60mBcaJKtXUkDQesXB8691F2ZrByuw
-	 auvnmHZqTPi20qcw9+ck3Dd6pTmnjKU/rRp0Pz3HQYOv1juS+xDDtAConjpxHLp5xd30d
-	 9hCVhapB2z9DPO8vDVNmtmwh080Kx+Bszu4VzgmjrLCbroGFd3T9jlyxcHmeB9XFwkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418202;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=sRO5/kQGEI0EKsLM+L+5ZUTcgqy0KntpWcvfLDzV39s=;
+	b=SmgeyQ4pX7AcC9FGCRxswjmEPfnN/Ox8uWR/yH9/QCqED9qb9UkpZOUucs3HaSvfg2nT
+	 JUaO9NSvWWKpkrJCvxQRDz+UEPiOdXFpgBvWXXAOJvZuE+Sc1jSnqgW4thajBM6tH5Dz5
+	 Dl9Eq6BEawR33cL1PnIh5774FQSFBcNX7RBZdClp56bynnYIKdXn56gpJf4Cq0a99+A5U
+	 vjkSO0w2wiB2jv4xsWl8yoCievJiRnBuLVWp+nSK7ASQeuX1KTTj2UrSqLRlY1pvA0bSw
+	 tRsExe7hRCD7lG4doUHmmsh4mBLhidyKLs82rHcv1f1Xu8cC6ofXtlmIpENsgZJtvjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYvqPaUz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIIktiEk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680BF606A322;
-	Fri,  4 Dec 2026 21:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98262606A322;
+	Fri,  4 Dec 2026 21:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYvqPaUz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983D11F0093B;
-	Fri,  4 Dec 2026 21:02:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796418180;
-	bh=B2nVMCao8LMVDcrUOOeY7GtJQyJUhh0BePDTPtJdiOw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GYvqPaUzRAZx/5Q5TwIbNNMtotdx0A8bzBEPHWr9L+IOCeuGeKcIS2wAfhrtYLv7p
-	 VS3xeDJfaOADoWA1tUL2qm/SMWc0RP383QYGct/L2corhFR9SbZiqQW+JzwBsmxxUO
-	 KuoX7y/6o+D0Sk/Kvk2Tsb5YRrInNMbUn6Mmq1IA=
-Date: Sat, 5 Dec 2026 05:51:45 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Jiale Yao <yaojiale02@163.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] misc: bh1770glc: Hold chip->mutex while reconfiguring
- the chip on resume
-Message-ID: <2026120517-liquefy-salary-b3aa@gregkh>
-References: <20261204185103.1687865-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIIktiEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851A41F00936;
+	Fri,  4 Dec 2026 21:03:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796418202;
+	bh=sRO5/kQGEI0EKsLM+L+5ZUTcgqy0KntpWcvfLDzV39s=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=GIIktiEk/VJVtyqPjiH8s5Iv0yw08C8E/pL9u4o5k5v+uEwvmYPkbdlM2eXtN4mLC
+	 CcTyzxMCRfl3fhDwpa31+te2rZ/zqmans8B+C3FQJk77hh6Z9W7M7Rd6DlJJ/wtp0E
+	 7y7UD6RXCay1/gz4hLl7qhSuqRToxKf+AIAm3Iw0R+SwCTXRzLmwqPQZBVF81N3Lhl
+	 N0ifHnoEIJsPTKUFKwB9crKBd4IjbTgnswUUvlLBbSJsZOrWIxaPF2m2waMcoWxM4/
+	 VMitZmMkYDQCz4fglM7IjwW7uSCLsy749JvK8Bcrma3JdEfG1UdsWJf1OfXu56UN4Q
+	 NSaxONBVrif6g==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,21 +48,116 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204185103.1687865-1-praneethb2002@gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 22:03:11 +0100
+Message-Id: <DNC93OIE132Q.SO7BIP559JLG@kernel.org>
+Subject: Re: [PATCH v6 21/34] gpu: nova-core: vgpu: query VF assignments and
+ properties
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <3c007bb2a13cd7120a30a03e40007b1902b4e527.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <3c007bb2a13cd7120a30a03e40007b1902b4e527.1796191007.git.alkumar@nvidia.com>
 
-On Fri, Dec 04, 2026 at 10:51:03AM -0800, Praneeth Balasubramanian wrote:
-> diff --git a/drivers/misc/bh1770glc.c b/drivers/misc/bh1770glc.c
-> index 26bae1aec423..1d5197f54aa6 100644
-> --- a/drivers/misc/bh1770glc.c
-> +++ b/drivers/misc/bh1770glc.c
-> @@ -1319,6 +1319,7 @@ static int bh1770_resume(struct device *dev)
->  	struct bh1770_chip *chip = i2c_get_clientdata(client);
->  	int ret = 0;
->  
-> +	mutex_lock(&chip->mutex);
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> +struct QueryAssignedVfVgpuType(Dbdf);
+> +
+> +impl CommandToGsp for QueryAssignedVfVgpuType {
+> +    const COMMAND: GmcCommandId =3D GmcCommandId::QueryAssignedVfVgpuTyp=
+e;
+> +    type Command =3D u64;
+> +    type Reply =3D AssignedVfVgpuType;
+> +    const MAX_REPLY_SIZE: u32 =3D cv!(size_of::<AssignedVfVgpuType>());
+> +    type InitError =3D Infallible;
+> +
+> +    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
+> +        u64::from(self.0.into_raw()).to_le()
+> +    }
+> +}
+> +
+> +impl MessageFromGsp for AssignedVfVgpuType {
+> +    type InitError =3D Error;
+> +
+> +    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::Init=
+Error> {
+> +        payload.read()
+> +    }
+> +}
+> +
+> +/// Query the vGPU type assigned to a VF by its DBDF.
+> +#[expect(dead_code)]
+> +pub(super) fn query_assigned_vf_type(
+> +    _dev: &device::Device,
+> +    cmdq: &Cmdq<'_>,
+> +    dbdf: Dbdf,
+> +) -> Result<u32> {
+> +    let reply =3D cmdq
+> +        .send_gmc_command(QueryAssignedVfVgpuType(dbdf), |_| Ok(()))?
+> +        .map_err(|_| EIO)?;
+> +
+> +    Ok(reply.vgpu_type_id)
+> +}
+> +
+> +struct QueryVgpuProperties(u32);
 
-Your llm is out-of-date, please use guard() instead.
+Please don't use freestanding functions for this, this should instead be
 
+	struct QueryAssignedVfVgpuType(Dbdf);
+
+	impl QueryAssignedVfVgpuType {
+	    pub(super) fn new(dbdf: Dbdf) -> Self {
+	        Self(dbdf)
+	    }
+
+	    pub(super) fn send(self, cmdq: &Cmdq<'_>) -> Result<u32> {
+	        let reply =3D cmdq
+	            .send_gmc_command(QueryAssignedVfVgpuType(dbdf), |_| Ok(()))?
+	            .map_err(|_| EIO)?;
+
+	        Ok(reply.vgpu_type_id)
+	    }
+	}
+
+Such that this can be called as
+
+	let type_id =3D QueryAssignedVfVgpuType::new(dbdf).send(cmdq)?;
+
+> +/// Query and decode the firmware properties of one vGPU type.
+> +#[expect(dead_code)]
+> +pub(super) fn query_vgpu_properties(
+> +    _dev: &device::Device,
+> +    cmdq: &Cmdq<'_>,
+> +    type_id: u32,
+> +) -> Result<KBox<VgpuProperties>> {
+> +    let properties =3D cmdq
+> +        .send_gmc_command(QueryVgpuProperties(type_id), |_| Ok(()))?
+> +        .map_err(|_| EIO)?;
+> +
+> +    if properties.type_id !=3D type_id || properties.max_instance =3D=3D=
+ 0 {
+> +        Err(EINVAL)
+> +    } else {
+> +        Ok(properties)
+> +    }
+> +}
+
+Same here.
