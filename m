@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401731;
-	b=cj8X7Mu3wNbGdS8BbVZkn7yDDIU2neZyvM/4rrgi0TvLZJFX6+535phvyajtSauvbKku
-	 rII72aZJXwVqPLN2HQSOmxjwhcOpMWOOdDU1JDtWNVDVIxAVrOq1yEclYNSTUSautlkRX
-	 Vq/608/8X59J6AknmN9KYJ8khLxyX+L9l8/5/Sdk/r6ide7bURxZ56/BNdlIIlLScVp3V
-	 GRqYH+GkbiwaAmYgvhw2lldmmRHotG4heJ0iZNEgxa/sDP8Aa/YyU5S+MXLzDMUmOaV3P
-	 ZQD/zeLMdtj86rAc0cxt0EakFn5bCG0fzNczRujkVjamLVJGWbeyeuftuihrHVJXB4w==
+	t=1796401740;
+	b=PRCqsZBSt2v4yH4HzhvCnmAT5yDhU7y1/Lqm+m4Axt2xd+dwodkdvuiw6II0cR+eMyvi
+	 0r4fYk07osHNRIXUl9Fdyvrw/0EBhYmW6L3EajktC/QpfgCtEvUxBGxv8wqQid0MZE9Gs
+	 msOtFy+J/oT1xBOSWCrRBgLdm/SH2mYBRBUdaOnJg0nmypHCN/TJ3WQD8IRZ6Y9Bv+0Ng
+	 Lk6dYptqQ8ig3OZ81oJ8XsqdE82HaVAzJPW2isgziXAsyOzqxzVP/DspyrDF4G/mhfBbw
+	 iwzJbKGgnZQ9Vl7AVEYoYS51UYQu6andV9Aca2yoy9sDZo4Qhk5mu4/KIfVr1j94OEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401731;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lqL1H4yZmPsRf9pBdSsl9yQOzkDNpyh6lra4V9sGsLo=;
-	b=F5EQtask1IPsjJqeMDHOhdOnujD8MyB1BuslQWi+9JItkeW9Tan5FJj3kXQsAgEedD63
-	 4xmkXhtHbWTVLGbcjwR+QwkRDZTuurjQJ3zN07YXAwnGVvQTnZpSaRgXBArjl8SRWDgx6
-	 cf2w68IxNsEfBtvfnYWmdhRuNh8Adv/H36t49sBe+64WJOuHOm1UuYzJKtqwN/2CPh/bO
-	 7X9xXoOQ9mnCWTmFSPu4JuoGxYI3XnaYXsJwGR3vyS0nPPzAONNrshStGowCi11Iwb4Ot
-	 I6odofv67l2+s1P46sU0VJcmVr2oJFjbxpxCfjdyzqaqBbcG6BiK5FzZ0mUMr9pQZGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401740;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1Ud4dvn9u/cjpiRk7P1/kyP2WDjiBqPwyne6ojP2FxI=;
+	b=pjAePbK9j1XXnz6DuRWkT92ZqMoPKg31ERCMPXeLpirDL1IhDpFLaT80pa4f/ECviMQ9
+	 s3gbHa8FVWz4PIY8unTEMFFhqLKyHDUCrE2I5jf83RiU2l50Of3ejd4hI5HWDWi4m/7tY
+	 h5yuxcQnu5DMxvyxHoZ+psEPwxXWRj12/4DJ+tJJ69DcZ7nIn4sMZCLYt0l03aT4VGzVI
+	 YXnrOFwsSHtpiZAzPp2Qae+RQYCnipe5bA6F4/vcgsDGxgMPtREjtwovd978+XBCrBVmM
+	 lvH9PovsUOmLXAS6yF8ires7RILEsZbUXAlz8DUpGDBJlhY1HcdC7oNncYhB63AVJfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQ5kBds4;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hy/cWZ0Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB86606A334
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:28:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB86606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802C4606A32C;
+	Fri,  4 Dec 2026 16:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQ5kBds4
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1584241eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:28:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796401729; x=1797006529; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lqL1H4yZmPsRf9pBdSsl9yQOzkDNpyh6lra4V9sGsLo=;
-        b=fQ5kBds4BwHKeyDooVe9VNHGwp50rP4icyVjvZ9l3PUJgeXlDWWeY2nDeaemauJD1f
-         4ssaNWnt6yXj3hMjkOYjX/gMEfgRzfKF1b9CFr5CLvJb8D1+PJfgRWwITUtfATlcnFTC
-         V0undVdCCsDCJntkCWKvP+cELeBREo7v1m8X8ZkB2wKkNe5hNAlCxMpr9ANj9E3lq3lQ
-         ZSiB7QnThKzNem6HzbUFlMOMDvRJkTZRNAcDIehYudETboPWBsUlySRAPkCPGL0xBUCs
-         xSeVjcIpGnZDzELxUlTWLo2qKcXL3dgQvnthYJfmd/HRlq/SJrwPGxEQ0+EmyxYd/aAt
-         xdLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401729; x=1797006529;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lqL1H4yZmPsRf9pBdSsl9yQOzkDNpyh6lra4V9sGsLo=;
-        b=j34uvKkxH4BOh3cBXsybOOq6RMFUCz0FkD7dOtJprSu7Eggk2ShH/TxMVJK+E/oqkW
-         8kqstfFB/F7TFGSgdh/g2R5WJXitYkFdaBKtczpxSOilWbr9W3DPuPcpYjtnlm5f2cMR
-         sy8whVPgOW6aZwazBaOJnH5nNvljBloHmXRHu+SPVrrqoVZTYtrz8ZLR3/wsTXTV6bR9
-         qDESp9iKVxBuPECDZPpqMLVs12OXpXYUCIMpPuOTWXXfuvBmvebO2w3FSMqzz/FAovb2
-         p0dKum304iYMVJd1wr3qDktrSb5gHhXACc2J/5g9b3MT/16GaK08ZnCqDS7D6i0r2FWP
-         8nSA==
-X-Forwarded-Encrypted: i=1; AL+hErHY4Cov3ZexYq8nZqp5FyFxocpsgGbf0p182yzd2Sr84towTYIb3onhP3L/XwSud/CP7Kctu9GwgQd1hGw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYT8m7ZPMEZyFmBg4+BhYLLulzStdWDi7/owgAb5ZfITFhT/M2
-	kfc6aisW2P+s/JT1QTo9TogHNaQNZ6cMLa+xtQ5PNICVCxQ3py6GoqKO
-X-Gm-Gg: AZFdTZeqKPOXV9kODv9g7N59Wdxi1Vz8rI+G3CryjG35yPUd+4qLsIllmbfNYc+mM2/
-	BtFg93GwnbkZv2OUQno9wD71VtDiuqo1PMsCAMKYx+FozEyUE/eWpbIBnM0DWw6MnMpnkMh6m5v
-	RbcZBLjnMyyubgLj1rrgRCXoUnhaZirx9Aw7TgxL8RZriSSSKEYbgz+hUkBfgiRlkyTV766E3TW
-	frv9Ws3WcRfLE4CNDNf/xvDYNhtjscosI9w9S231I1ofqTTK/ZvNQWjYtbFBMnrAuqvsJvMvyJ9
-	jqgvhJhLx+Gy8DZxjnSPlwdi4DtZWIy3+wsbmIiEIlY1n0d2222dnuKhrp+aaPj/ArfnM1PNxyP
-	aEsUZjElS2bDkY2BSmLrqxZbkytgwIGqOYhVZOrJdckyFO1lGLu5tvRnWliSg301O6/ElpUjyH4
-	nzwC/odlq51YL02+9zocWG+AuF4O5i9lv9eaHex06PJnKdr6+Sa9HcbXFfwHyiHJLfd2UbNt2J2
-	c3S+zLh9LXHZj04+Z3JS+kx016mvI1jJif/MIzrgtpBmoDYtCfDlB+3fLG47xH200bDGmDLkXF8
-	ylFi8nwAILHIaeBfnB8xSdEJEdY1iG3cpnf/n9W0ptt6TIfgVazX5QaJvzJzMDGj9yV68RyWKl3
-	VVxH38TCvJGRdc/yiDipVSOEZ1tmO0xOPJRDgvGoWjCeciW8FMQTNXp6UTnlYtRqOzsWBCshW/s
-	8NJir9wXNO9eRkHK3YFHxBX/P5EecVC4lBo7tgmE43oA==
-X-Received: by 2002:a05:693c:821c:b0:387:2ecc:c5bc with SMTP id 5a478bee46e88-3875223f0d8mr2979745eec.41.1796401729138;
-        Fri, 04 Dec 2026 08:28:49 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9815193eec.8.2026.12.04.08.28.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:28:48 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Yasin Lee <yasin.lee.x@gmail.com>,
-	linux-iio@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy/cWZ0Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0A841F00934;
+	Fri,  4 Dec 2026 16:28:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796401740;
+	bh=1Ud4dvn9u/cjpiRk7P1/kyP2WDjiBqPwyne6ojP2FxI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hy/cWZ0YkGsNMMLTzLXKkellxsUOu9M0R9RS11kUEQPh8phqFK95rj/NMKBEJM+zk
+	 wa2IJnUnBrFHrNApyC1mYTMgPVubYeBdRqbh0rzFAJiaxd/kAY7hGyB4RAH8yvlMXo
+	 oZ6nkovLefv3a44oxmC5Yjxhz9wkotXLsIRjGCf18q52g2i4klGVbYBnQthcnqvudp
+	 ULU/n+6ls70TBLuGspMiBbBJfCA5YPZ3JTyttnG/X+eFbHMURDn8PqoHpROJKSexBY
+	 xuvvoLUZbyIlup8Vn8mAnpK7yj92maOmYilPrawE28A8HSqmDxVs6ytwVB+Ez52TU+
+	 0BYiyYqkIb7YQ==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	David Wei <dw@davidwei.uk>,
+	Tao Cui <cuitao@kylinos.cn>,
 	linux-kernel@vger.kernel.org,
-	Arnav Kapoor <kapoorarnav43@gmail.com>
-Subject: [PATCH v3 6/6] iio: proximity: hx9023s: use plain division in get_samp_freq
-Date: Fri,  4 Dec 2026 21:58:03 +0530
-Message-ID: <20261204162808.923774-7-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204162808.923774-1-kapoorarnav43@gmail.com>
-References: <20261204162808.923774-1-kapoorarnav43@gmail.com>
+	kernel-team@meta.com,
+	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next v2 09/15] eth: fbnic: Receive into XDP-only memory providers
+Date: Fri,  4 Dec 2026 17:27:14 +0100
+Message-ID: <20261204162723.755897-10-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
+References: <20261204162723.755897-1-bjorn@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +102,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hx9023s_get_samp_freq() computes the fractional part of the sampling
-frequency with div_u64(), but nothing here needs 64 bits: KILO % odr
-is at most 1000, so the dividend is at most 10^9 and fits in an
-unsigned long on 32-bit as well. Use a plain division, and drop the
-linux/math64.h include, which has no other user left after the
-previous patches.
+fbnic still handles RX heads by page address, so an XDP-only provider
+cannot back its RX pool.
 
-No functional change.
+Let the header page pool take an XDP-only provider, and handle heads
+as netmem. The payload ring shares that pool, so both rings fill from
+the provider, and header-split packets reach the program as
+multi-buffer packets. Skip the prefetch of XDP-only heads, which may
+cost a page walk.
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Size the page pool of such a queue in the pages that the rings may
+post, as the provider checks that size against its chunks. A device
+that is down creates no page pool on ring changes, so refuse to grow
+its BDQs with -EBUSY while a queue has such a provider, rather than
+fail the next open. On a running device, the provider checks the new
+pool first.
+
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
 ---
- drivers/iio/proximity/hx9023s.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
-index e10463359522..5eb9f07f125a 100644
---- a/drivers/iio/proximity/hx9023s.c
-+++ b/drivers/iio/proximity/hx9023s.c
-@@ -18,7 +18,6 @@
- #include <linux/i2c.h>
- #include <linux/interrupt.h>
- #include <linux/irqreturn.h>
--#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/pm.h>
-@@ -705,7 +704,7 @@ static int hx9023s_get_samp_freq(struct hx9023s_data *data, int *val, int *val2)
+Notes (v2changes):
+    Changes in v2:
+    - v1 patch 9, "eth: fbnic: Support XDP redirect", was posted to
+      net-next on its own and is a dependency.
+    - Refuse to grow the BDQs while the device is down and a queue has
+      such a provider, as nothing checks them before the next open, and
+      size the page pool for the provider in the pages that the BDQs
+      post (Sashiko).
+    - The message now says that the payload ring shares the header page
+      pool, so both rings fill from the provider.
+
+ .../net/ethernet/meta/fbnic/fbnic_ethtool.c   | 22 ++++++++++
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c  | 41 +++++++++++--------
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.h  |  8 ++++
+ 3 files changed, 54 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+index 9714a89977fa..3355aadeb8ff 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+@@ -6,6 +6,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/pci.h>
+ #include <net/ipv6.h>
++#include <net/netdev_queues.h>
  
- 	odr = hx9023s_samp_freq_table[index];
- 	*val = KILO / odr;
--	*val2 = div_u64((KILO % odr) * MICRO, odr);
-+	*val2 = (KILO % odr) * MICRO / odr;
- 
- 	return IIO_VAL_INT_PLUS_MICRO;
+ #include "fbnic.h"
+ #include "fbnic_netdev.h"
+@@ -341,6 +342,16 @@ static void fbnic_set_rings(struct fbnic_net *fbn,
+ 	fbn->hds_thresh = kernel_ring->hds_thresh;
  }
+ 
++static bool fbnic_has_xdp_only_mp(struct net_device *netdev)
++{
++	unsigned int i;
++
++	for (i = 0; i < netdev->real_num_rx_queues; i++)
++		if (netif_rxq_has_xdp_only_mp(netdev, i))
++			return true;
++	return false;
++}
++
+ static int
+ fbnic_set_ringparam(struct net_device *netdev, struct ethtool_ringparam *ring,
+ 		    struct kernel_ethtool_ringparam *kernel_ring,
+@@ -386,6 +397,17 @@ fbnic_set_ringparam(struct net_device *netdev, struct ethtool_ringparam *ring,
+ 	}
+ 
+ 	if (!netif_running(netdev)) {
++		/* No page pool lets the provider check larger rings before
++		 * the device opens, which would then fail
++		 */
++		if (fbnic_bdq_pages(ring->rx_mini_pending,
++				    ring->rx_jumbo_pending) >
++		    fbnic_bdq_pages(fbn->hpq_size, fbn->ppq_size) &&
++		    fbnic_has_xdp_only_mp(netdev)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Cannot grow the BDQs while the device is down and a queue has an XDP-only memory provider");
++			return -EBUSY;
++		}
+ 		fbnic_set_rings(fbn, ring, kernel_ring);
+ 		return 0;
+ 	}
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+index 9525ad2f7e14..22e9fa5f8f15 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+@@ -765,15 +765,14 @@ static void fbnic_page_pool_init(struct fbnic_ring *ring, unsigned int idx,
+ 	rx_buf->netmem = netmem;
+ }
+ 
+-static struct page *
++static netmem_ref
+ fbnic_page_pool_get_head(struct fbnic_q_triad *qt, unsigned int idx)
+ {
+ 	struct fbnic_rx_buf *rx_buf = &qt->sub0.rx_buf[idx];
+ 
+ 	rx_buf->pagecnt_bias--;
+ 
+-	/* sub0 is always fed system pages, from the NAPI-level page_pool */
+-	return netmem_to_page(rx_buf->netmem);
++	return rx_buf->netmem;
+ }
+ 
+ static netmem_ref
+@@ -1001,13 +1000,12 @@ static void fbnic_pkt_prepare(struct fbnic_napi_vector *nv, u64 rcd,
+ 	unsigned int len = FIELD_GET(FBNIC_RCD_AL_BUFF_LEN_MASK, rcd);
+ 	unsigned int hdr_pg_idx = fbnic_rcd_bd_idx(&qt->sub0, rcd);
+ 	unsigned int frame_sz, hdr_pg_start, hdr_pg_end, headroom;
+-	unsigned char *hdr_start;
+-	struct page *page;
++	netmem_ref netmem;
+ 
+ 	/* data_hard_start should always be NULL when this is called */
+ 	WARN_ON_ONCE(pkt->buff.data_hard_start);
+ 
+-	page = fbnic_page_pool_get_head(qt, hdr_pg_idx);
++	netmem = fbnic_page_pool_get_head(qt, hdr_pg_idx);
+ 
+ 	/* Short-cut the end calculation if we know page is fully consumed */
+ 	hdr_pg_end = FIELD_GET(FBNIC_RCD_AL_PAGE_FIN, rcd) ?
+@@ -1020,15 +1018,20 @@ static void fbnic_pkt_prepare(struct fbnic_napi_vector *nv, u64 rcd,
+ 	hdr_pg_start += fbnic_rcd_bd_page_offset(&qt->sub0, rcd);
+ 
+ 	/* Sync DMA buffer */
+-	dma_sync_single_range_for_cpu(nv->dev, page_pool_get_dma_addr(page),
++	dma_sync_single_range_for_cpu(nv->dev,
++				      page_pool_get_dma_addr_netmem(netmem),
+ 				      hdr_pg_start, frame_sz,
+ 				      DMA_BIDIRECTIONAL);
+ 
+ 	/* Build frame around buffer */
+-	hdr_start = page_address(page) + hdr_pg_start;
+-	net_prefetch(hdr_start + headroom);
+-	xdp_prepare_buff(&pkt->buff, hdr_start, headroom,
+-			 len - FBNIC_RX_PAD, true);
++	xdp_prepare_buff(&pkt->buff, xdp_netmem_address(netmem) + hdr_pg_start,
++			 headroom, len - FBNIC_RX_PAD, true);
++	pkt->head = netmem;
++	/* The kernel reads an XDP-only head only if the program does, and a
++	 * prefetch may cost a page walk
++	 */
++	if (!netmem_is_net_iov(netmem))
++		net_prefetch(pkt->buff.data);
+ 
+ 	pkt->hwtstamp = 0;
+ 	pkt->add_frag_failed = false;
+@@ -1072,8 +1075,6 @@ static void fbnic_add_rx_frag(struct fbnic_napi_vector *nv, u64 rcd,
+ static void fbnic_put_pkt_buff(struct fbnic_q_triad *qt,
+ 			       struct fbnic_pkt_buff *pkt, int budget)
+ {
+-	struct page *page;
+-
+ 	if (!pkt->buff.data_hard_start)
+ 		return;
+ 
+@@ -1092,8 +1093,7 @@ static void fbnic_put_pkt_buff(struct fbnic_q_triad *qt,
+ 		}
+ 	}
+ 
+-	page = virt_to_page(pkt->buff.data_hard_start);
+-	page_pool_put_full_page(qt->sub0.page_pool, page, !!budget);
++	page_pool_put_full_netmem(qt->sub0.page_pool, pkt->head, !!budget);
+ }
+ 
+ static struct sk_buff *fbnic_build_skb(struct fbnic_napi_vector *nv,
+@@ -1612,7 +1612,8 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
+ 	struct page_pool_params pp_params = {
+ 		.order = 0,
+ 		.flags = PP_FLAG_DMA_MAP |
+-			 PP_FLAG_DMA_SYNC_DEV,
++			 PP_FLAG_DMA_SYNC_DEV |
++			 PP_FLAG_ALLOW_XDP_ONLY_NETMEM,
+ 		.pool_size = fbn->hpq_size + fbn->ppq_size,
+ 		.nid = NUMA_NO_NODE,
+ 		.dev = fbn->netdev->dev.parent,
+@@ -1632,8 +1633,14 @@ fbnic_alloc_qt_page_pools(struct fbnic_net *fbn, struct fbnic_q_triad *qt,
+ 	 * NAPI_POLL_WEIGHT possibly make more sense? The question is how
+ 	 * may pages do we need to hold in reserve to get the best return
+ 	 * without hogging too much system memory.
++	 *
++	 * An XDP-only provider checks the size against its chunks, so it
++	 * must see every page that the rings may post.
+ 	 */
+-	if (pp_params.pool_size > 32768)
++	if (netif_rxq_has_xdp_only_mp(fbn->netdev, rxq_idx))
++		pp_params.pool_size = fbnic_bdq_pages(fbn->hpq_size,
++						      fbn->ppq_size);
++	else if (pp_params.pool_size > 32768)
+ 		pp_params.pool_size = 32768;
+ 
+ 	pp = page_pool_create(&pp_params);
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
+index a61ac2df7c03..03b668ff8a42 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
+@@ -81,6 +81,7 @@ struct fbnic_net;
+ 
+ struct fbnic_pkt_buff {
+ 	struct xdp_buff buff;
++	netmem_ref head;
+ 	ktime_t hwtstamp;
+ 	bool add_frag_failed;
+ };
+@@ -185,6 +186,13 @@ static inline u16 fbnic_bd_page_count(const struct fbnic_ring *bdq)
+ 	return 1U << bdq->bd_page_shift;
+ }
+ 
++static inline u32 fbnic_bdq_pages(u32 hpq_size, u32 ppq_size)
++{
++	u32 shift = ilog2(PAGE_SIZE / FBNIC_BD_PAGE_SIZE);
++
++	return (hpq_size >> shift) + (ppq_size >> shift);
++}
++
+ netdev_tx_t fbnic_xmit_frame(struct sk_buff *skb, struct net_device *dev);
+ netdev_features_t
+ fbnic_features_check(struct sk_buff *skb, struct net_device *dev,
 -- 
-2.53.0
+2.56.1
 
