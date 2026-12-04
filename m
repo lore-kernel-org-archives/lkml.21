@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796375945;
-	b=MxVvQYwlgXKJsgoWG5eLDAJEo3d61L5XEs8kn8I36liU5LUP9DQ+YU41t3hNXBmDKk7H
-	 hM/UYWMbVQIT4xvH183RnlFwAoqjrPbECzqLyvxIz83qNaar/M1gviZYQz6qHRv6OUndY
-	 hJPEXFIY7tcqzR8/Qo6cO37m3RqFFvHcZQV321Af0sk9dBio/9dOJYfM/LKV3g0BMjs8Z
-	 /AKuv8eq7OLZ+BvnHHA69dzkLvVE61dUC/vY2XXAMeTJHEDJ/tQGE62iuJuWXH2nkEg17
-	 cKW714+UJIzIYws1H8d6Nv/20ZeuCco9X6Gm7QABa/uiQyGtjRuMgTJ6xQqiblOim0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-	b=k+9zINpMnP3M/a+viQQoReqNu1TFs4hmiKQ+Ya6rBOzEpek0Z20uMWoFPuCreK2eY0Ck
-	 O5qZxzEP0SMeunQKO33L1cpmmqG3L9oXuH0WHYPB+xBPFHOA6eB4uP4vr0pagGkAwkl4A
-	 +6nwyjpgac49mQIuDU9lEBa3pherNKaQh55hV+grj+ov3+EedyIP+Htu2aucaLIVz9qXY
-	 Ng4baNypB5UqkRrgzxj3e6YB8VXJrmqIiUBuCt7mnbUjkrSic/9sGv3GibqpLzawCZVJe
-	 +mRadhsWfFjJKihh2vd+HrUXVeUTf47IT566cnwKXn30/LjtKewiBvtfHvx2fk67puw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2UGmHPr;
-	arc=fail smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB8F606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:19:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EB8F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796375957;
+	b=bU4yml6EPaI0IN+BHqctwnrJ7UQt9JZI7BQ7vyWGCyHwcC0CHM6bTgf2DH37BcRUIUYk
+	 m3vHPggyCk09uBS0dQ8we7uj1XLco7FOYSaLfJZ2PolejVo4s9ydA95GicPL2mOiypvTz
+	 nALvPBum6EPqi2u59fHYuxb5nKnzO9r0bXpnNYtgVUUOhORGqeiakKJoy/Rg6hcVkC1jg
+	 4ef+TeqCk89eqbsqYZiYxfiqch1+pt02s68I6/xJsoCckGMcOazc3K2Cb6Vxom2n17uaJ
+	 3m5ISrZUb8+dIs9Quzu6BN91NvqVZpGL/VFLww5uYggQ2fojmJqKmqNLWvpO51Bfn0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375957;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
+	 Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=iMFHPui6OaWHWWi4I6t7BlAeqT4sJyc3fKXaSGiO9ak=;
+	b=x/J3Eu4oy5X7YzMPeEs/FwSFclVG3RpsYHS47Rb/lJXdcw3daGfe0ZQIZZTYpzOzUsuo
+	 55Q6Ey1hNl7wEkTQzofhoR51OVzE+4qeXH+gF+3KObWlEvF0KlO6jruBORIEdPMAmW8zQ
+	 yMWtzh5n5GRUZeVO6faWvWgevoo+74FLlQzPaj6Ul1hUaFow3glWNoZSZwLrAbJEPR1Vs
+	 yh7H/C7+rZHawXdKsfUSt7vkhKwejvzQOBYK+2oF/J5Gj/Z/3eoKRR0FqV0NsfJR9Mo2v
+	 fL7b7b7ZbkHa68CsnsTUNEDphuU+taMrfAf7QsyuPmyDgnasu0nkDbB5bCUFRPMQPcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEAbh1LW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3rJHQhUg;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED1E8606A322;
+	Fri,  4 Dec 2026 09:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED1E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2UGmHPr
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so1042521a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:19:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796375943; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QPP0MRHgnEMAfZBJUOZ+MyYxOKHsoveD6ClZIH1cMZWkl4YnXxDPL9j18NHaVQNdl7
-         9gudiPxFds1qXOKF9NpZKppANrnerxCeup4/8gYAvaTOTqbeWPK1Vw1kNf2WT0sdFp/h
-         /gW6MZr4Zuksy7o3ebTiCIRYWqnq4l+8RHTzGWb2l2VzyHP5u19D+KbU4vWl6zRGfC9w
-         IQaPa01JjZvYpU6YDumVAPRRNz3EBQSip6VEQgVcLpVuyuPto3do6rXVjbePlbGFxTk8
-         pwXjEqxsuGo/j7/+QrEoaQUvnIEWKsCNQakoIVONSeWWqWM7HWpqTwPglA64PslOEh6k
-         La0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-        fh=ENh/Y8eaphbuJil5AXIcnivd8B+mYUSuZuZijuYKg3s=;
-        b=LVWoAp5DGaQWPSOjye5YGOVuQmQ1yNinfpRdd9AXyd+Rq2EA/jSHVHNQoO+wwhtliX
-         EfMlku2mcs0ZPg9tP5oLHPqDzQf/+tVVE369oCYy2kLlTRKmigRG7v1+dDoeNZZGsdAZ
-         f15iBonIKPQRP+d2qhzUoDI+Z9EOVQmQnKlaPZAUqw0v9FkZUuBrDCa484jiqhgVdr+2
-         zwF7sALiU70awr/6fy9NgxY8hVE9XEfcsITSiUS0fiRHlr9d1Gj1wVIh6/WXamr1JV+4
-         GUBfoYHCuyKy6YZ0DEu1ZnxpeeBhx2A7X7tqgOs2R1JsUoPO9dNDJRZ3Rl2gtOBsTWn2
-         7sbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796375943; x=1796980743; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-        b=g2UGmHPrL2NV/nC1A+aTMhwmNrTeaC1UIUEXXPGppxxZgwcgPkEMUOb3aebHnpiJ6E
-         Ah6aqY8xHjXCAbmgX0X7+wJEIt5GnXZp2tmE9Nr8nvEttVK9Oc9SkD7OMcQcfCwAtt9R
-         9Rn8oZZNN8qthtghpg2b1RbsRCySGhYrirptjjzh8p5IOcTg7mTKCTGKaV5FL2EfQsht
-         d5ymi1W1LCh6TWZSZWn5F1fPVbALCEd9vqPADrzdvs2HjrdeWencQqezcWbYa8SnJndX
-         jt89JK2IUYNS6m6sopUAcZDWB27Grb/dtfxM8xznoasAW7RiFZGXQLnfFtiZ172UuvH9
-         KqeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796375943; x=1796980743;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9ojOxgU69py/fbQI9Ii8qG+WQ1cyUwNEFaIpbxt/7HM=;
-        b=n73N2yXjHFWXY8L0OAUqtHHiv1MJpPlNzKYNP+O930lKWOEp2WWUEkIBH8P565V3Se
-         0d+A9SOtuz3WQfUeK7l3+rA66MjtAvzjS/VJvpmYhqqPZ6l+cKlB11yg131ualFVl1x9
-         Eaw1rSaRzdTLDnGHSaXj8WaQljN1wdo1MglarRRym/QBexT0bEDAP+eyFT7ceRYFWX6a
-         0uOSGjApkLojnrAcVHjTetskVzLlTEYeuyQGYfxzAIsMERRvLxLFc4uQKNHBo1dtnTBv
-         x9cILbWdTmnD61N/Ga91yJkbI3nzQjKLUvEoims5fBUo4KGYRx4kqbCK4RscdWFBeUSG
-         79Jw==
-X-Forwarded-Encrypted: i=1; AL+hErGtJoNoKrR1btcsWsKPtklKQ41QGlM1Gnn7vrnL6HGql7rYRcA8Id5EmyL1shUHlilkPiqE3/CKEA6tdVY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pnELxoJvYb/nsB9QPhMPLBrmbgoUrQEsu2vogoMwWLuCiFK4s
-	2ZiuoGsVMzoXCLvv6BquwnAGEjI/0Db+wMWlFVdSV5GzrPKNMRTYVFZPiGNcZS57VUa/dVElVh+
-	eCzh87z46kKKME1dwDBF6ODZ3Z3misS8=
-X-Gm-Gg: AZFdTZf8B3+feH83EjS6ydRgUQfnYwWeqX3Kuhq5gwKX8qN9X80gDWeMpEoVV14V2xU
-	BnFCndaetFR4BUR8I/vT+vi7gneaBPdTCXOBAjGYmIK+LgjSntF/SE9BJq/fiUsHXDY3RK3PGou
-	Ss5tZ2BGOqfMDA4uKAYbcTsy/cxdQHjKq6w8U4xb+lj2wPHC1YWQ+BD8ocZ8la4MHqdcmr8H84S
-	2xUiqu0w/MaB4HUjbE8WnVX9HI0bnb6F5CtV5pDL6XLH/4uXmDZKUHjI+UcdMKQCsSWYFTyCYTq
-	PU+qyBaq2F9gzmWZcE8ESZ0ZxVdKyvE2XYkA7xc/CDOS47TZb+RiAkiM6bgsR90D9TAVu5FumzH
-	G0NnqU1Dfn30r2zxd1LBkMUJ0/lD9CQVv9Lyc/Ge+cmsWssJuReTg7a6OgRZV477G7Tr6d75E4i
-	w+8cE5o4zF2wAmuGk=
-X-Received: by 2002:a05:6402:1f09:b0:6bb:2a86:1a31 with SMTP id
- 4fb4d7f45d1cf-6bcc0c4d0damr812737a12.13.1796375943139; Fri, 04 Dec 2026
- 01:19:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEAbh1LW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3rJHQhUg
+Date: Fri, 04 Dec 2026 08:59:02 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796374749;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=iMFHPui6OaWHWWi4I6t7BlAeqT4sJyc3fKXaSGiO9ak=;
+	b=pEAbh1LW1smBWneQm/T0DYiZWNNJC80rb3izbY5GCVtE5l4ZBDb2g8fs3us7sexLLDipao
+	tG6UPzFs5M6RLDr2VmdAb6wUWIGUf3xATi0o0NdCYo2cEJxSDtpePF0yWUIAs2KXLnIgwd
+	kFi0ZwBARaI6h0uH4D+p1X7UG3BXzJ+oLaNfgp5Zcsa+wU8M8Ix0xfCuMVbH349yeRDA8a
+	BR7Svkj6u4Eyq+zzqzhEh/R2AfOUyV+myiM22xal0cHv/BVtremeKPfmhUMIW32sNc5aS2
+	sdeC1/Vqhp06EU02EYrJ9+WnhHHYMZcNwmtGK67K2rn5JLFIluYdpcJ8qEq47A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796374749;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=iMFHPui6OaWHWWi4I6t7BlAeqT4sJyc3fKXaSGiO9ak=;
+	b=3rJHQhUg0InraMugYtGjKeto1M6udraZyIbG+jQw3xMj+NUS79ohp6fQizsIbbIoNVkw4r
+	YOIIvuo+LPOThoCQ==
+From: "tip-bot2 for Peter Zijlstra (Intel)" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: sched/urgent] sched/core: Fix race between
+ set_cpus_allowed_ptr() and CPU hot-plug
+Cc: syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Ingo Molnar <mingo@kernel.org>, linux-kernel@vger.kernel.org, x86@kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,113 +70,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
- <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
- <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
- <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
- <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
- <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com> <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
- <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com> <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
-In-Reply-To: <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 10:18:51 +0100
-X-Gm-Features: Aa3M54oG9cD7ZXaSqKq3H0vdKsrSGJldKr5NNkZxC5hXQ5N1LIsJOv_pv39dmzE
-Message-ID: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
-Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Message-ID: <179637474298.2082270.12599021593852340696.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> wro=
-te:
->
-> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
-> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
-> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
-> ...
-> >>
-> >> We are talking past each other.
-> >>
-> >> I didn't mean to remove any INFORMATION that you included in your
-> >> docs, I just proposed a compact format for the same exact
-> >> information that was in two bloated tables inside one compat
-> >> table, so I ask again: what information is missing in the table
-> >> format that I proposed?
-> >>
-> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
-> >>
-> >> is a non converted old flag entry
-> >>
-> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
-> >>
-> >> is a readonly converted flag
-> >>
-> >>> >   | ``BTIME``          | MRW | -  | Birth time.
-> >>
-> >> a masks only flag
-> >>
-> >> What information does it not describe that you want another table or m=
-ore
-> >> columns to describe?
-> >
-> > Ah, I'm sorry, yeah I understand now, that makes sense.
-> > Basically it's "concept" "xflag support" "flag support" and if someone
-> > wants to see the actual macros they can just grep the concept string an=
-d
-> > find both, right?
->
-> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
->
-> What do you think?
->
+The following commit has been merged into the sched/urgent branch of tip:
 
-Awsome!
+Commit-ID:     95266806273dfc1aa0833a8cf716442746cdc954
+Gitweb:        https://git.kernel.org/tip/95266806273dfc1aa0833a8cf716442746c=
+dc954
+Author:        Peter Zijlstra (Intel) <peterz@infradead.org>
+AuthorDate:    Thu, 03 Dec 2026 15:46:08 +01:00
+Committer:     Ingo Molnar <mingo@kernel.org>
+CommitterDate: Fri, 04 Dec 2026 09:39:34 +01:00
 
-Things to improve:
+sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
 
-1. The order (by bit order) makes no sense.
-   I suggest to order similar to your seconds table:
-   Start with BOTH, which are likely the most important,
-   followed by XFLAGS only, followed by FLAGS only.
-   Those are arguably the legacy least important and when
-   a legacy flag is converted to an XFLAGS it goes up the
-   list because it is obviously important.
+Sebastian decoded a syzbot report that can reliably trigger
+affine_move_task()'s WARN_ON_ONCE(!pending):
 
-2. MRW: Read-write only with masks.
-   I know I suggested the name, but now it looks a bit like RMW...
-   It would read better as RWM (Read-Write only with Masks)
-   and would look better in the legend.
-   I am indecisive about the desired internal order in the table for
-   XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
-   being the last in the BOTH group, this order also happens to
-   place PROJID just below PROJINHERIT which is a nice outcome
+ "After the affinity of an IRQ has been changed, the
+  IRQ-core sets IRQTF_AFFINITY and wakes the relevant
+  interrupt threads which need to adjust their affinity mask.
+  The thread will then invoke set_cpus_allowed_ptr() to update
+  the mask. Based on the new mask a CPU is chosen on which the
+  thread should run.
 
-3. Some flags are implemented by a single filesystem, e.g. most of the
-   XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
-   ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
-   please do that consistently for all single-fs flags, so readers know
-   which flags are generic and which are fs-specific.
+  It is verified that this CPU is online however there is no
+  guarantee that this CPU remains online while
+  affine_move_task() is moving _this_ task. Since the current
+  task requests the migration the stopper/
+  migration_cpu_stop() is involved at which point the task
+  pauses for a while. If the CPU goes offline (or is no longer
+  cpu_online_mask) then __migrate_task() (due to
+  is_cpu_allowed() reject) will return the rq of the CPU on
+  which the task is currently running (which does not match
+  it's task_struct::cpus_mask).
 
-4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
-   attribute and has no place in this table.
-   The "Reserved for ext3/ext4" comments in uapi fs.h are historical
-   bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
-   JOURNAL_DATA are real attributes, describe what they mean.
-   EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
+  The aftermath: The IRQ-thread's CPU and task's cpus_mask
+  do not match. A migrate_disable()-> schedule() will change
+  task_struct::cpus_ptr ensuring that the following
+  migrate_enable() will update the task to the requested
+  affinity mask. At this point, affine_move_task() expects
+  task_struct::migration_pending set but it is NULL because
+  noone requested an affinity change while the task was in
+  migrate-disable section.
 
-Thanks,
-Amir.
+  There are a few spots where set_cpus_allowed_ptr() does
+  not use cpus_read_lock(). In the IRQ thread case, there will
+  be an update following if the CPU goes offline so it is not
+  really needed to block CPU hotplug during the update."
+
+That is:
+
+  CPU-A					CPU-B
+  irq_thread()
+    irq_thread_check_affinity()
+      set_cpus_allowed_ptr(B)
+        __set_cpus_allowed_ptr_locked()
+	  affine_move_task()
+	    stop_one_cpu_nowait(..., migration_cpu_stop);
+
+					<cpu-hot-unplug> // bye-bye!
+
+  </switch-to: stopper-thread>
+    migration_cpu_stop()
+      __migrate_task()
+        is_cpu_allowed() // false! XXX case
+	complete()
+
+ </switch-to: irq_thread>
+   // now running with cpus_mask =3D B, on CPU-A
+   migrate_disable()
+
+   schedule()
+     migrate_disable_switch()
+
+					<cpu-hot-plug> // we're back!
+
+   migrate_enable()
+     __set_cpus_allowed_ptr_locked()
+       dest_cpu =3D cpumask_any_and_distribute(, &p->cpus_mask); // B
+       affine_move_task()
+         if (cpumask_test_cpu(task_cpu(), &p->cpus_mask)) // false!
+	 if (!(flags & SCA_MIGRATE_ENABLE)) // false; this is in fact migrate_enable
+	 WARN_ON_ONCE(!pending) // BOOM!
+
+Cure this by making migration_cpu_stop() call select_fallback_rq() in
+case of !is_cpu_allowed() and force the cpumask to something possible.
+This avoids getting into the situation where we run on a CPU outside of
+our allowed mask.
+
+Since the return value of select_fallback_rq() must, per construction,
+be is_cpu_allowed(), there is no point in checking that again, so remove
+the __migrate_task() helper and directly call move_queued_task().
+
+Reported-by: syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6a9919ac.94649fcc.25487e.0005.GAE@google.=
+com/
+Debugged-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Fixes: af449901b84c9 ("sched: Add migrate_disable()")
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+---
+ kernel/sched/core.c | 43 ++++++++++---------------------------------
+ 1 file changed, 10 insertions(+), 33 deletions(-)
+
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index e089ccc..54df37f 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -2655,27 +2655,7 @@ struct set_affinity_pending {
+ 	struct migration_arg	arg;
+ };
+=20
+-/*
+- * Move (not current) task off this CPU, onto the destination CPU. We're doi=
+ng
+- * this because either it can't run here any more (set_cpus_allowed()
+- * away from this CPU, or CPU going down), or because we're
+- * attempting to rebalance this task on exec (sched_exec).
+- *
+- * So we race with normal scheduler movements, but that's OK, as long
+- * as the task is no longer on this CPU.
+- */
+-static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
+-				 struct task_struct *p, int dest_cpu)
+-	__must_hold(__rq_lockp(rq))
+-{
+-	/* Affinity changed (again). */
+-	if (!is_cpu_allowed(p, dest_cpu))
+-		return rq;
+-
+-	rq =3D move_queued_task(rq, rf, p, dest_cpu);
+-
+-	return rq;
+-}
++static int __select_fallback_rq(int cpu, struct task_struct *p);
+=20
+ /*
+  * migration_cpu_stop - this will be executed by a high-prio stopper thread
+@@ -2698,7 +2678,7 @@ static int migration_cpu_stop(void *data)
+ 	local_irq_save(rf.flags);
+ 	/*
+ 	 * We need to explicitly wake pending tasks before running
+-	 * __migrate_task() such that we will not miss enforcing cpus_ptr
++	 * move_queued_task() such that we will not miss enforcing cpus_ptr
+ 	 * during wakeups, see set_cpus_allowed_ptr()'s TASK_WAKING test.
+ 	 */
+ 	flush_smp_call_function_queue();
+@@ -2736,19 +2716,16 @@ static int migration_cpu_stop(void *data)
+ 		}
+=20
+ 		if (task_on_rq_queued(p)) {
++			int cpu =3D arg->dest_cpu;
++
++			if (!is_cpu_allowed(p, cpu))
++				cpu =3D __select_fallback_rq(rq->cpu, p);
++
+ 			update_rq_clock(rq);
+-			rq =3D __migrate_task(rq, &rf, p, arg->dest_cpu);
++			rq =3D move_queued_task(rq, &rf, p, cpu);
+ 		} else {
+ 			p->wake_cpu =3D arg->dest_cpu;
+ 		}
+-
+-		/*
+-		 * XXX __migrate_task() can fail, at which point we might end
+-		 * up running on a dodgy CPU, AFAICT this can only happen
+-		 * during CPU hotplug, at which point we'll get pushed out
+-		 * anyway, so it's probably not a big deal.
+-		 */
+-
+ 	} else if (pending) {
+ 		/*
+ 		 * This happens when we get migrated between migrate_enable()'s
+@@ -8480,7 +8457,7 @@ static int __balance_push_cpu_stop(void *arg)
+ 		rq_lock(rq, &rf);
+ 		update_rq_clock(rq);
+ 		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p))
+-			rq =3D __migrate_task(rq, &rf, p, cpu);
++			rq =3D move_queued_task(rq, &rf, p, cpu);
+ 		rq_unlock(rq, &rf);
+ 	}
+=20
+@@ -11392,7 +11369,7 @@ static int sched_non_preferred_cpu_push_stop(void *ar=
+g)
+=20
+ 		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p) &&
+ 		    !is_migration_disabled(p)) {
+-			struct rq *dest_rq =3D __migrate_task(rq, &rf, p, cpu);
++			struct rq *dest_rq =3D move_queued_task(rq, &rf, p, cpu);
+=20
+ 			if (rq !=3D dest_rq)
+ 				schedstat_inc(p->stats.nr_migrations_cpu_non_preferred);
