@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390972;
-	b=g9fKIDDQvt9/n9M2B9ZFEp00eGmbKBJ+03zlMB5wZcB9tYHjal45vP7dY/9C1IqQVoJS
-	 qNh9xJHAk2WiBLyYCc0c/YKtzZWgtXYIYRj7Cd5w5GVm7bn+g9pMF8bI+Hwtkjm2uLTYO
-	 D4pPursq8lDYMxmB4l4GFic+b8k5dkKYTOOEFYi8L29ZBgKfER5pFB3hCRMspFjRUWRhV
-	 86TAyvy80zUTmLv0XDL8VjmQ56wlaTs3VXoUApY1VkSbR4sg1X9OOoGpgDe9bcucX4NIJ
-	 4Tejvh9cwxqIvadC7CR0N9WJiuic8CAPPJI2dF5gxwO/riB87T0DeDkElsNERA5D+bQ==
+	t=1796391084;
+	b=vECPZHPf7U7B2JhcuM7wbAD0zyWwOJVhiVERpB76HGFEv2nF6k4vQjyzL8pOJz86Y9kK
+	 xH2azWE9EpXnHE/sdJ6U0UUpmcEVVw9BrLUMkXfGBz3jDbtsqKe9ALnRom1alI+Q4QPmL
+	 wGS6QwdlQWAS3fMSnspxAu7qmzLTXsF3uWHZmZHT/xgK51sLv9RdUjKOIT1x1x2FDaE8m
+	 5k/53CyL+9oTcI4EbQlfX0s34zaWybCYK+2FPQiwSMKqZWN3UIoGj1UnJ1xxeOYaPYoo0
+	 jGSRuHEXJZCuNWmuWdIJ5H91nzY9qJc0764uNZ4nD4aW3YT81NsqBnDYbKlUtWL8AcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390972;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QLUHuZeqgf7Nr//7WpI9gRTQAENX2pPrpvR+XmPwfko=;
-	b=olm3bFLuN/ovDJo2IqJLOf8v/g+JocWG4N/lGNIPlYl3A/LCvRAKxg9aX3fQuEgZPJjX
-	 0U8jh8Oc4WbkyeMhE5Ejfw97fBDKOolKDVop7iCux4PVCIGh1lv7MiVVaqnO7gDuxuTRA
-	 Nlvn/WtFcoA5CvVDIiJgFz7poUCLlcDPkrChRqewjCtIIzBusbIIFug8tZ03i0vutFDZZ
-	 qyMttc0ZWMW9H6IPXjTK/YtgeofFQisc1YOBtnj0DpY8M+/ndSagPBqVMRUDdBliQr8ik
-	 QT8q63+S0WeNqw8A4RbLslJw0eIvk+96d7Wf6H3id/al+IRwYC68qzqT8cOsJecgK3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391084;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=Iro+cHiR5Hw3QehDySF58L7wYOdS4zGoQrT5c80rlV0=;
+	b=yfB8i3Ijz+rQyqAH85cHXemkuU4PVO19eKDlN/K7c78qgTpxMcxUyFf376rWwI24dlR3
+	 ljwdHBN0QwHDg0Ws1qIgRWdFqcbE83JRQrRpP0pdoHmU7bfhx9/nE5NG7pN9FtzquR+y8
+	 91xjJ2X8i03tNVkUlZHNlCW8F7aTZpdT2WLfQuiY5Zf6IS8tO3fSYGfi14iHCKROOU88A
+	 9u2TRAg39mFOWdOCKfWvnn8ysngSG/sFWH8S3Z4Da5orgZWG3bP0c1FrMCJ6bfA/9zspt
+	 84Awei20v98wmoKS2rcmnKi0tG1ptkQuA+wvT1E5syKLt8VDNR6Dy3yLYWRhUNXAGkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c+8PZjbu;
-	arc=none smtp.remote-ip=95.215.58.81
-Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hi5WvSsB;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDA9606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BDA9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944AB606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:31:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 944AB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=c+8PZjbu
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Fdn/4cH22BRLaDJ0d6JgpiTeackbleZ/MTJ1a/uR1UU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796390969; v=1; x=1796995769;
- b=c+8PZjbuNcP4GBbcJijufTzrTTjndh8x/jnhe79rz+snV3ADjdZz7Ri5DhrmmSdN3riPmQxu
- MXzHPQ4HGmrlfbRlb35kc8aLu/PvJE4zHVQYf1PwJcsc08z+SQTdRCdPuLOqb1vWKrzq7pduFYK
- kIQI0CMi1JTGIow28nx+3Ai8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b8054e06b6fe9deb;
-	Fri, 04 Dec 2026 13:29:29 +0000
-X-Mizu-Trace-ID: b8054e06b6fe9deb
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5931a486-88be-4102-8f79-fffc4f74c890@linux.dev>
-Date: Fri, 4 Dec 2026 14:29:28 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hi5WvSsB
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc2e4c3f;
+	Fri, 4 Dec 2026 21:31:18 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: zhenyuw.linux@gmail.com
+Cc: zhi.wang.linux@gmail.com,
+	jani.nikula@linux.intel.com,
+	joonas.lahtinen@linux.intel.com,
+	rodrigo.vivi@intel.com,
+	tursulin@ursulin.net,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	ping.a.gao@intel.com,
+	intel-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	matthew.auld@intel.com,
+	thomas.hellstrom@linux.intel.com
+Subject: [PATCH 1/2] drm/i915/gvt: Fix potential GGTT leak on scratch tree failure
+Date: Fri,  4 Dec 2026 21:31:11 +0800
+Message-Id: <20261204133112.1953285-2-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204133112.1953285-1-202300460064@mail.sdu.edu.cn>
+References: <20261204133112.1953285-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,40 +66,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next] RDMA/siw: Fix overflow in inline SGE length
- check
-To: Andrew Stellman <bugs@stellman-greene.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <63fd6336-4370-4f2b-bcec-1e18c6b5ce84@linux.dev>
- <20261202194829.5633-1-bugs@stellman-greene.com>
-From: Bernard Metzler <bernard.metzler@linux.dev>
-In-Reply-To: <20261202194829.5633-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2414089cd03a2kunm2a13d2ba44874
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSBpKVkJKGR0eTUxLSx4eTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=hi5WvSsBjMNggMP9ieXcCh6YvO+L0dod+pVpzrUG5Ai8jMmNTlLsH441eVySuIf0DpgD0ghKj5mIa/eksE2UY+hUAtnblTmZKHsGmIGupzzPLVXSy+dARnC4iAd/k/fa+bVf8Z+V5LDJ9G7NSZlXLSRGqDA1Vw+gGWqghsBPPGo=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=Iro+cHiR5Hw3QehDySF58L7wYOdS4zGoQrT5c80rlV0=;
+	h=date:mime-version:subject:message-id:from;
 
-On 02.12.2026 20:48, Andrew Stellman wrote:
-> On Wed, Dec 02, 2026 at 07:18:50PM +0100, Bernard Metzler wrote:
->> The bug is that 'bytes' is declared signed while 'core_sge->length'
->> is unsigned. Just make it unsigned as well.
-> 
-> Thanks, Bernard. I tried that. With 'bytes' as unsigned int, the same
-> test (inline SGE lengths 16 and 0xfffffff8) still posted and KASAN still
-> reported the out-of-bounds write, because the sum wraps to 8. With
-> 'bytes' as u64 it returned -EINVAL and KASAN was quiet, the same as v1.
-> Would you rather have the u64 version, or keep v1's check before the
-> addition?
-> 
-> Andrew
-You are right. The overflow may occure when a huge second
-SGE comes in. This is all very theoretical for trusted
-kernel clients. It cannot happen at all for user land clients,
-since inline WR representation is restricted to just one SGE
-at the send queue.
+GGTT allocation precedes scratch page-tree creation. If the latter fails,
+its local unwind releases only scratch pages, and the outer vGPU unwind
+skips GTT cleanup because initialization did not succeed.
 
-I'd prefer to make bytes an unsigned 64. It just looks more
-clean to me than substracting and testing before addition.
+Drop the newly created GGTT and clear its pointer on this failure.
 
-Thanks,
-Bernard.
+This issue was found by our static analysis tool under development.
+
+Fixes: 3b6411c2c205 ("drm/i915/gvt: implement scratch page table tree for shadow PPGTT")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/gpu/drm/i915/gvt/gtt.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/i915/gvt/gtt.c b/drivers/gpu/drm/i915/gvt/gtt.c
+index 5056a5887b31..17d61548ec05 100644
+--- a/drivers/gpu/drm/i915/gvt/gtt.c
++++ b/drivers/gpu/drm/i915/gvt/gtt.c
+@@ -2403,6 +2403,7 @@ static int create_scratch_page_tree(struct intel_vgpu *vgpu)
+ int intel_vgpu_init_gtt(struct intel_vgpu *vgpu)
+ {
+ 	struct intel_vgpu_gtt *gtt = &vgpu->gtt;
++	int ret;
+ 
+ 	INIT_RADIX_TREE(&gtt->spt_tree, GFP_KERNEL);
+ 
+@@ -2420,7 +2421,13 @@ int intel_vgpu_init_gtt(struct intel_vgpu *vgpu)
+ 
+ 	INIT_LIST_HEAD(&gtt->ggtt_mm->ggtt_mm.partial_pte_list);
+ 
+-	return create_scratch_page_tree(vgpu);
++	ret = create_scratch_page_tree(vgpu);
++	if (ret) {
++		intel_vgpu_destroy_mm(gtt->ggtt_mm);
++		gtt->ggtt_mm = NULL;
++	}
++
++	return ret;
+ }
+ 
+ void intel_vgpu_destroy_all_ppgtt_mm(struct intel_vgpu *vgpu)
+-- 
+2.34.1
+
