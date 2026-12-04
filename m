@@ -1,84 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362871;
-	b=V2NGXlRRV8aBTyy02X1f8uTQaBT69EScTrlXBZt/0By8hKAfKmn0fm/mxiJ57ehiAjNR
-	 N0pW4LmBgUZiTqexKtrwGp3I4kldvNtlCCaXRIni/0klJa8iokpOG/QtUHspw+SAspNQy
-	 xVDE8ur72cYK5Gz7i3OaHm+VRwsuO5gWZLj7BHHutDWeUibqPvflGD0MSt0H6PBeyCCeq
-	 UmqR4JvdnduDxmJvKMUcpXlpe1nOwcT0APgaIl9tBOqmRT0zGLVMCLWr6fdQcoBso5NhP
-	 CFJ9WQRqTZ6dzJLPeV5KT/Loq/olGNH7YemC8QKKcVsbb+jvgOQ2wpZTM12WJTpOEQw==
+	t=1796362900;
+	b=XEa8UonHFnyulTTgSC+N4sBc5EWoUAOAX5AGpdE1DeJrAmbqsnjMzsWXTWlOcL0Ki6pa
+	 9utRSOZ6Ss3GgCHe7qIFWpQvATzuu9ZhlgdNiNB0+oH3awqLk1VQhehLdyEpd5GzwjBI0
+	 5E9TqiDrrcg0keSHnKYOsm7lqqT2sEXZQz2rZvS4MbzR9pwOQMAm9G4U8PB9/y85Ae0ni
+	 Gg7lNrWohVC5+mczx6vpSdA28SzKBgjPisez4VD+79S3Qlitq/EDgRslR6lXqaU6RLebo
+	 XZO68XC5zU4vDjaapYeQ1NAB3f7sDalyOzz6lI+cXyMFwhpBwhRS9TBlzz6BOwM9MEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362871;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Oa9XcxjgHyJM2iLL89YaF7ZGV3mFjJVwuFw8bu5nCcA=;
-	b=3H5ckaf5S9FkmYbkuw5jjZzPGuqzvu8lAjJ3Cm6MLgrCbrIWiRCd8sB/M9K4bzWd7GSu
-	 ozA0F2s5u1Vb/ShB5eP3y19HfQRyBA6+1yqL5X2t5bPbzkDTcWEsXEyp/0ugKPjdeA+x6
-	 PTPXs+mG/c+r3lO0aKJxqdbB15bBm59KuBndVz3hENo+kTEwk/vZLdsEHpaENMA82fDcr
-	 LNXRhyrvS0li7pBMOiAUQvYWJqSRt05HMLeH/VATJXwbSvIZiD36NllT8McxrEz6Q+kJX
-	 giTJGn0g2cunl2mcaYq03B0opIFgCSY4I7EufZAD5dwPqo304DwbXmRrsPt6WotecbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
+	b=dHl4/Efo27tWqzs8zLVwnZx8Sv1UZbTqlM41NG6FA3XuDpkOjYil0dPRe1w+3mn1ErGr
+	 levV4P1VExO1fxmzjDTZSZiqj83ydg7Hm7OuYi96Zry9782P64fGU8box1tzfjbM/F8c7
+	 M3MhUBnU5Fuoo3OI7YoOsLBu74xn6/7ygObColsWBtBcQVobnzAJTPuzLTNnC2TcAGUg9
+	 15EBsVPqdejSYcMqtzCTpSVSpszs0fI2IWcn+AtGOpAhNq8dJJFtfUumf9PF2ZgVuKvXB
+	 8wTNc0wM/fDBMXlC5FcSEbTytKVpWZRrnuLac46n23TFOTzeN4vGuRZGpr2B+Nk5eVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=talkjune.com;
-	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
-	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=AMXtIS8f;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hZyM4j2+;
-	arc=none smtp.remote-ip=104.30.16.97
-Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYaj8wZ6;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CF7606A6A4
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CF7606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF3F606A692
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF3F606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=AMXtIS8f;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hZyM4j2+
-DKIM2-Signature: i=1; m=1; t=1796362870; d=talkjune.com; mf=PGIxYXVqeDc2
-	amdsdjQ1eDZsajJqbWszdWRmNno0ejdxNXdldGpuc2h4aGNwaHBneW55MnFAY2YtYm91bmNl
-	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	cf-bounce:rsa-sha256:X5k5lbMaD/CyPPOhernJMOkDgDEZNI2G/YOvmW6rADSYIme4ygq0
-	0yyYzVVFaVI+Cr0auVr/H6m9iI7D3nJfiknmmnO7WYUmfF8Ystd+/7uWmbaSGXJ22Vku7FWg
-	EHn/he0F2RNCxx2d7DpOwAqRsV7QCLuyvi2sVaMT6Aqa30CZVxDZUuhR5C327VU8FZBlHB9D
-	S1XuLaAjxuqs1AwkIeexDNqOyr2/7Ft8F41BCpkevSImsSMorNlLvTBVDrs81QHLcsqeyHhV
-	/QK0DBMOPTScuhzITqfCMojHW5qj9JIQSYiOHjg8IYlxjFISNH7WScM3rbKN8b87kCOapq7X
-	PA==;
-Message-Instance: m=1; h=sha256:X9r4KMDMWJ7JwCMQoHTiXW0wPGHvPHJrkJxaqfHm
-	LJ0=:HLNYuDt7wAjqJulcsKZj+TQMuSwPZFiEt4kUoPo7KYA=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796362870; x=1796967670; bh=
-	Oa9XcxjgHyJM2iLL89YaF7ZGV3mFjJVwuFw8bu5nCcA=; b=AMXtIS8fegkjUojHjU+tjt+KOA0
-	z1jpNdsYQgKIjJqzBHbTFtybDp4jUULiZN1adl9v/GDefvElx4Vog85Bnj2QnqnH48KDjqVBueJ
-	STxaiDFz1S+5lRgday0jw/kC2UW2WDwL8wCQtkn7dS3NKlYsjFg+g8d/zWS/DDz7jEmlAZvPaGn
-	tnJRBj+ue5kn1LocpNM5quq4sSMcHabwfBRiNRQ2fvhJGQsoWq+LpRN1vHHIjfecmIkKmvgy5ON
-	J8xyUxPHfwwLV53tlCBp98yntKWor5qKw/JGdmMjhgML8t5SQVDH1+T4JgkQX5dllFhsujKQxZN
-	kU+seBZgDXCT+tw==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796362870; x=1796967670; bh=
-	Oa9XcxjgHyJM2iLL89YaF7ZGV3mFjJVwuFw8bu5nCcA=; b=hZyM4j2+YWRh5JcRuj7H4WOOafS
-	GjCDWrypiWUmiqzvdaiY1qr4vWfSNIXpIDCkS/Nd8QM98+IhwvEKioMTqHF2FhEqI2fPQgr9CVO
-	z9DmWQbqb2pazyp5CqDONwuTnhcQrnloqG4sxhWfCGODN2HAijBfieBCsU9f4+lr11DvyS8PynP
-	PSrMo7zrEEN2KJe45KKYY8LLjoYfut4xWeAaCZaDO82p03GkW7osoWWIhPTEK5VunM8gvv3X+sn
-	ugHRjYAr7Q8M1zUY09EZFSmNgUczy9aDo5ikR3zSlTygzJvX0xMfQz2Tq9bCxd+OXD9W/YWIPJD
-	ScBI+7jeIjBMQBg==;
-Feedback-ID: talkjune.com:5:5:Cloudflare
-From: "Mar Dominguez" <mar@talkjune.com>
-Message-ID: <8LAzu2H5itsmXxkyZm8ZDDrp3SdfhTT6yFIZ@talkjune.com>
-Date: Fri, 04 Dec 2026 05:41:07 +0000
-Subject: [PATCH 2/3] hfs: check the b-tree node size range in
- hfs_btree_open()
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>, "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>, "Yangtao
- Li" <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
-References: <MNEd8Lar2cPfPtaOkVL2PispJ3ysmgFipjnu@talkjune.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYaj8wZ6
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cc73895c7d5so741095a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:41:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796362897; x=1796967697; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
+        b=eYaj8wZ62f47rN9IqptUwFmdW+oynicp8NwHKhrs2jPoVZn11FnBbVeoKEHI30u3NM
+         etFvPE/JUXo9/NIn5mRsTR3s48h9T+13imlN1seNgdVbMk1nIxjk+Rv4Cdh27BuX3fsP
+         wlqOq3L078acGrXiqXwHc44WRkoUPAss4TLvZ/jj5ncYIl6oK6ErNPYSVBPg0xgUAy68
+         ztER7FwhhTZEbWOYirxDcdcJ1aq1Pxzkr5E7C9kPNZkxz20UU2hjBNyaFUxp21MDXsSw
+         9kFw+M0Vf5fShnjtmakxUH5BjkbB5JrksDYY4M+tBYVPQBO1+3oWtBMJ2yKvt5Idm7aS
+         VnXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796362897; x=1796967697;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
+        b=ZpwdC/qt1cMKUs+X4h3QxSYDXPud2RLYll+FnFCGCxA8T2oLBBbNP/QbDzAyOdTJCt
+         HX9cr9SXWtg8N7SCY5AO8EDCA4fDjIuFRAW6MlNwtqPKzFCbLS0bwYcjx2pf6YkW3h0C
+         vr3dkkx+YvlVFBTqx2H4aDa8f5aRz9wQ0DtZ3d/RWDPqgm0J8KOR0xLV6LN5rqInzPHR
+         eYItbLVmD7nC+MAqhnlrQOrGg1HeC57+rxFlkTsF5ZijrC/5SPtDewt9aa+pe7zKXKBv
+         A+HZGIf+b6IpbEyRC/NAxDk2MSQ2+cG7Pph1pQPdwrCDvgqXM6+80NOXgvDEg6GsQpeS
+         CcBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJRprRC1oDnyjqfFmApPIDAVLwbisVfciEcQbIB4iaUKnVlyHhW8XBkFsU+t7zQ3nnVkSFfR3iDDWF60k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Wdce06OrZUF+/scoJu1tgLeXwgEyoSYWhvwzmSLg+roIfD3MQ
+	tf368OlwyAmG0x33yoLOen0a0m7+fVRh/pwNCoJ5ISXH1VNngWcHjIZgCS9BMd9gE/sqPuxU/rx
+	HdA==
+X-Received: from pgfd20-n2.prod.google.com ([2002:a05:6a02:6554:20b0:cd8:c4be:4fc3])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:6a1b:b0:3fa:f23f:a1d2
+ with SMTP id adf61e73a8af0-41562128a55mr1119178637.37.1796362896501; Thu, 03
+ Dec 2026 21:41:36 -0800 (PST)
+Date: Fri,  4 Dec 2026 05:41:05 +0000
+In-Reply-To: <20261204054107.96092-1-tavip@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,67 +78,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261204054107.96092-1-tavip@google.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204054107.96092-2-tavip@google.com>
+Subject: [PATCH net 1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
+From: Octavian Purdila <tavip@google.com>
+To: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
+	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Octavian Purdila <tavip@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-hfs_btree_open() only checks that the node size in the b-tree header is
-a power of two, so it also accepts nodes of 1 to 256 bytes, which can't
-hold a node descriptor and the header node's records.  HFS b-tree nodes
-are 512 bytes, and hfsplus already rejects node sizes outside 512 to
-32768 bytes.  Apply the same range to HFS, with the constants moved to
-hfs_common.h and shared by both, and log the size that is rejected.
+In tcp_zerocopy_receive(), zc->recv_skip_hint tracks the remaining unread
+bytes in the current skb while mapping pages into the user VMA. When the
+mapping loop finishes because length reached zc->length while at least
+PAGE_SIZE bytes remain in the current skb, zc->recv_skip_hint still holds
+those remaining bytes rather than an unmappable skip length.
 
-Found and written with an LLM coding assistant.
+Because tcp_zc_handle_leftover() runs before zc->recv_skip_hint is
+cleared for length == zc->length, a caller that supplies a copybuf gets
+copybuf_len bytes copied out of the next mappable page. That advances
+copied_seq into the middle of a page frag, forcing subsequent
+TCP_ZEROCOPY_RECEIVE calls on the same skb to fall back to copying. This
+commonly triggers when GRO, coalescing, or BIG TCP produces skbs larger
+than the user's receive mapping buffer.
 
-Signed-off-by: Mar Dominguez <mar@talkjune.com>
+Skip tcp_zc_handle_leftover() when the requested mapping length was
+filled and at least PAGE_SIZE bytes remain in the skb, while preserving
+sub-page tail straggler copying when fewer than PAGE_SIZE bytes remain.
+
+Observed while investigating low TCP receive zerocopy rates in
+throughput benchmarks with BIG TCP and copybuf enabled, and confirmed
+via code inspection. Reproduced on an unmodified kernel with a BIG TCP
+loopback reproducer and the new tcp_zerocopy_receive selftest added in
+this series, and tested against both as well as tcp_mmap.
+
+Fixes: 18fb76ed5386 ("net-zerocopy: Copy straggler unaligned data for TCP Rx. zerocopy.")
+Assisted-by: LLM
+Signed-off-by: Octavian Purdila <tavip@google.com>
 ---
- fs/hfs/btree.c             | 5 ++++-
- include/linux/hfs_common.h | 6 ++++--
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ net/ipv4/tcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
-index f070384031..62c9094ab4 100644
---- a/fs/hfs/btree.c
-+++ b/fs/hfs/btree.c
-@@ -229,8 +229,11 @@ struct hfs_btree *hfs_btree_open(struct super_block *s=
-b, u32 id, btree_keycmp ke
- 	tree->depth =3D be16_to_cpu(head->depth);
-=20
- 	size =3D tree->node_size;
--	if (!is_power_of_2(size))
-+	if (size < HFS_NODE_MINSZ || size > HFS_NODE_MXSZ ||
-+	    !is_power_of_2(size)) {
-+		pr_err("invalid node size %u\n", size);
- 		goto fail_folio;
-+	}
- 	if (!tree->node_count)
- 		goto fail_folio;
- 	switch (id) {
-diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
-index eb119a1c56..3502552d75 100644
---- a/include/linux/hfs_common.h
-+++ b/include/linux/hfs_common.h
-@@ -532,13 +532,15 @@ struct hfs_btree_header_rec {
-=20
- /* HFS BTree misc info */
- #define HFS_TREE_HEAD				0
-+#define HFS_NODE_MINSZ				512
-+#define HFS_NODE_MXSZ				32768
- #define HFS_BTREE_HDR_MAP_REC_INDEX		2	/* Map (bitmap) record in Header no=
-de */
- #define HFS_BTREE_MAP_NODE_REC_INDEX		0	/* Map record in Map Node */
-=20
- /* HFS+ BTree misc info */
- #define HFSPLUS_TREE_HEAD			HFS_TREE_HEAD
--#define HFSPLUS_NODE_MXSZ			32768
--#define HFSPLUS_NODE_MINSZ			512
-+#define HFSPLUS_NODE_MXSZ			HFS_NODE_MXSZ
-+#define HFSPLUS_NODE_MINSZ			HFS_NODE_MINSZ
- #define HFSPLUS_ATTR_TREE_NODE_SIZE		8192
- #define HFSPLUS_BTREE_HDR_NODE_RECS_COUNT	3
- /* Map (bitmap) record in Header node */
---=20
-2.53.0
-
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2ef..b94d5b2d77daf 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -2333,7 +2333,7 @@ static int tcp_zerocopy_receive(struct sock *sk,
+ out:
+ 	vma_end_read(vma);
+ 	/* Try to copy straggler data. */
+-	if (!ret)
++	if (!ret && (length != zc->length || zc->recv_skip_hint < PAGE_SIZE))
+ 		copylen = tcp_zc_handle_leftover(zc, sk, skb, &seq, copybuf_len, tss);
+ 
+ 	if (length + copylen) {
+-- 
+2.56.1.915.g69d5ec7298-goog
 
