@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396247;
-	b=OA8H9bU94JvetJzQnEbZI3dp8gzLZqBbm7p1oq9EOQmn0TJWs6lgN9FA1ndMYIHcJJ40
-	 Tr3lWY2lYjoyJ0xQ8MDBedU+MVNdK+rdbBKTU6bL69k+Rxxgl1XBfxqBw7vhQngDrxT5n
-	 Qt0XxJoxb0WOFRmbgJYFqTosST8bZtc6LBosIn7EH5sQVe1+NKdnnElI4MD3JW8xJOQIS
-	 pbOrG3snChPxZqMuS+KFmEBN3dZrnOMDbhJjyJfUmpJ+A0nPbt0p70fIm9oFFShpf69jb
-	 qlNxD97MZmAHTqJd463bHtuQEmBZU9RyMxDFoRv0BPU5cwiURNiZ4qNtmG7GE7h+M5A==
+	t=1796396457;
+	b=JXoazUvsXsYN2BFLPs0nvwBqTJSQl9+aFze7/r/v3HcXiALM+xdz08AyIEE6qzO4mycr
+	 RBS3B+1kltURbjdzToJGhxBxMAAGP7YG9YXJXBlTkMuNUkA7S07PQ6tl4yp0ojoS3EjCX
+	 j69C/rZIF86jJn1bXfX+9hPEm4wYRg74uw1k47czx+PK8nvsjoakfv3VIjyJJR3kNhR75
+	 uux6krrUx2Aso/9LO4VgUcm0dBH/vltGaEzOxw8KS8q/p/T3IBkW3qZwzY4NWw7zUs/EK
+	 Za92/T6DqZoCRKgYpnnOswcIuieqq7FG1V/sGb6CM1a2l9F+h6kuqOKrgX0T+S0AZwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
-	b=VZjRcSwFOzZ16L4ZwP0uJPkVicDpssG/K/JHwZ4/U75MUPsjqV4XppMXranCp5vxJYGc
-	 8PJWbGfl0uZMEODh9qaxGhAhEiDwyKfktj7+NnUBNcjryV7yyEbvY6fQh+Uh/WAkWO0U6
-	 ra34bZuJZNOdw7ZhB3eC1Zh8Yfkl47hZzFscXkjgYIh3yUMfKB1P20QT4tpyUONMZYkkN
-	 CHRNKRAwGWnmIEVh5mrLXZdxogxYJsW68aQDsmg3xirSYvqbJ28YPwtBlaAYgovVfYhhj
-	 KVtq1HDAJl2rAxHEjC+N3t8ZHCM2ENp2VFYbsZl/6t4/xlJRJ0LVZCksA/hULJJbNWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396457;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fnKR9FGvHkq1NTnQVJV13O8g1QZWiJkTDJTW2nfjTqA=;
+	b=hhWXlJUq9iQnO6GkJRponm4GaSk1FgdjQXY28Eie/KCy6RCtqDFSd5VyQQ+zwFKzhaAN
+	 y9f0jZWAs0Q+1bNcNGUINVDvfOMk/4oHlpY8jaYaDcQhSjU3r7RtGIoSO9LPyX14ULJXp
+	 Z2JdJxdohTxOeNCyhmvHXUe7MpqPs0BF9uvQDGqPDHHY0TGxwqb5AYMM2OaiT0nJLa6Dy
+	 O1rAjhkrcsuuG+xz0n/OA028ecm9mVrPK58LPXrgKyyWm+Yu63N5TbIC0VaI4Dva6siN8
+	 e81KbCmZb2SZ/IMoPFe4rPDGMW2l6JXVBhwmh8pXqpT133xCa5CoACKToWO4aj5pS8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Hly0+ZD3;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=1URkgcHA;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C901606A33B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C901606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22665606A322;
+	Fri,  4 Dec 2026 15:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22665606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Hly0+ZD3
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921df18a675so7980256d6.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:57:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796396246; x=1797001046; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
-        b=Hly0+ZD3LLuvV27z4N+KER6vqdPelVqNBD34lIH2M1BweNOE0ZmtcIK9nxPwwrBaxq
-         AHpn5iIaiL8DxWAQ+OfTdcCVPG5nO9y89qjYePKX4BDhKmVKMReez44l2ktxro8dtCd4
-         5UeXSoNa0ia7v0HHdBEjb0X835YOTKFdowe/8TX/OKwuuu6DrETqG0vh/DXSlZrnJDoa
-         Da6rgqKOHq58YkHfwtnNxjMqtywhVhWNHW5OAEiHOcAgJBbEjTVE+nFDWNIaDuLL0HLD
-         aXbgiz1ldNLxuUPNsGPD5mcK04e+JePsJrXf4v3RZ9BBXBoNXBlq3qSRfCs3QEc2bVdN
-         Qv2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796396246; x=1797001046;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GG3y3UZ4glegjbFFmhHVJ4+KkPCb8TRFWXbTwnGkRDg=;
-        b=GfmLnqeG6dE2cLrbIRgAAG9C2Gc927YYu5iJXGPTW/pjPxCci0pAViQor5smGfvZqc
-         MSn+NSsBD3KmUPB1BW0OBNq3X1pAr7llZ5i0iIVKSpCSMXW59djCuu2BlgYrfh9Jkec0
-         LdCSM05AOT+rR9wDJSVB9HMzIjpY4BjIzInFb3m+Vm4igvJbQ4NRAOhIB/tJGvqmPgFL
-         xWnApJF58UnJo54M+6UxdvfXGQJUHfBZlkmhGQzV628xYccjjQb7WCRtAVUj7ovMz794
-         RjxlKEKAlCXfiK4wlT4XcOm1lfyO5px9uLzWuliw+PpZFjyUrOPkO802GllapWrHlukl
-         BCpw==
-X-Forwarded-Encrypted: i=1; AL+hErHtjH8JbzRDr0N0c7vppc/Wr6PwdcBB4bjyGsU638WnPG0VhuFbEyr1rIlwh88AhO4b4/Vn9tfZXcnpfn4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDoxnaPlOMyzqC4/ssv0Qv2KtSoiYl+a6+IZth1ybeXLFmlRyS
-	pm5sHzh8BbU4I9Je1uM2zZErik3Y9S2miA9pIf33yyyov/XDxDJi5itKpn99exmQJar2mawg+HP
-	1fecTLA==
-X-Gm-Gg: AZFdTZff7UchukmUUs23RB82Bt/nY8B0t7dISTW+6VDY2p8X/H4jOIy8VODGyvjsmGG
-	i7ubzdvjuWQUuamLWJ9FUbzd79W33G2I41KuiRAqAnWKmxCiF2inDSAZabJkpdrmzdftlzfApNn
-	LQ7PMnUGFFQe4mb2TavtaVYDygVEqYGjICjtv5IdnGR5uNJ/KYyHZ2DCVpchoBF9lP81Q6v3cPD
-	BlEYcFrQdCpUSXLwDqcJHkFe2yw25mAG0rSoSe7AcRqH0rFBGUk1yme3XODWuzqQNWbElCB1xsx
-	/LGyQPQ0C67WYoF273Rgyw9Nj+0ascW071oWBahY2Jp0f+wI9zVJyWpFxIZrY9hg9O0NFcglx+R
-	DnGTnlIiJryDdY/talI8FdPBVUsGffbXtRZmN1kvEfPoq+7l4ENhf48hRAB+9k0bnt8knkn+8BZ
-	mPiulXpNDfGeiMhQsOA8EEW+sZ3PooUm1DA3kmTFxPywuGhBRgpqJ/gqnmSyvlUDW7ld7k4yiSO
-	pvEreTl33nomwmTbHyQXHms4uDNBPSD6V38Vq0niz9SrrySd0EQcoR2F2qoRWzUQWpBb7hPf0xa
-	7ecV8JYEmY05iXj8Ia3R3j/aMzWQ
-X-Received: by 2002:a05:6214:5989:b0:921:d2af:b99e with SMTP id 6a1803df08f44-921e2471180mr31550316d6.34.1796396245933;
-        Fri, 04 Dec 2026 06:57:25 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e3354sm25199306d6.2.2026.12.04.06.57.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:57:25 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:57:22 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>, linux-usb@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=1URkgcHA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1796396453; x=1796655653;
+	bh=fnKR9FGvHkq1NTnQVJV13O8g1QZWiJkTDJTW2nfjTqA=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=1URkgcHA361OKCrt2EvqgriR8oOy0xGaT/3zJBWczuUP1FGu8BFhO2tQAejV2VQm4
+	 Bv2PrUpl0Xl9kP9Td+eTg0JSpC5IhZPx9IO6Pl7J/O7fzar6MKLujbPKP41iDN0Ecs
+	 q7RcTqkwScKZJV0HYzEozJHeXwAw8Wa0p/37NVFnzNmxwjMlGPJxeNEOFb5DEyGUQA
+	 PgcwXmJCcpgb4AoZMpeAtwZ7Y4SiqFOkRgnsZLQNZJ5pbJBy2uy7ARxYtFspXYSlZY
+	 fuunHS5CKyrSMI39bKagu8SlyR5sUIulfIv4tYZfX4JNDytPmreN0Yr0pjmg5xEzbv
+	 +91zqpZL9Ogbw==
+X-Pm-Submission-Id: 4jgvnT3ttlz1DFFS
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Tomasz Majchrzak <tomasz.majchrzak@intel.com>,
+	Shaohua Li <sh.li@alibaba-inc.com>,
+	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] usb: uhci: fix CONFIG_HAS_IOPORT guard in uhci-hcd.h
-Message-ID: <a9d840f1-cf3d-472b-8466-f2b1bc84ea4f@rowland.harvard.edu>
-References: <179634977291.74470.11965497793381468974@163.com>
+Subject: [PATCH] md/raid5-ppl: flush the member disks for a flush request
+Date: Fri,  4 Dec 2026 15:00:28 +0000
+Message-ID: <20261204150028.170721-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,56 +66,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179634977291.74470.11965497793381468974@163.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:02:53AM +0800, Pengpeng Hou wrote:
-> In a UHCI build supporting both PCI and non-PCI host controllers, the
-> register-access helper tests HAS_IOPORT instead of CONFIG_HAS_IOPORT.
-> This prevents selection of the port-I/O path even for a PCI controller
-> with an I/O base.
-> 
-> Use the actual configuration symbol, as the companion code already does.
-> Keep MMIO for the non-PCI case.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: dc54ce3e603b ("usb: uhci: handle HAS_IOPORT dependencies")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
+With PPL, ppl_handle_flush_request() completes an empty flush at once
+and clears REQ_PREFLUSH on a write with data. Neither sends a flush to
+the member disks. Commit 1532d9e87e8b ("raid5-ppl: PPL support for disks
+with write-back cache enabled") did this because "PPL assures all data
+is flushed to disk at request completion". PPL does not do that in two
+cases:
 
-Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
+- handle_stripe_clean_event() completes the write bios before
+  log_stripe_write_finished() starts the PPL flush of the members.
+- A stripe whose parity disk is not in sync, for example on a degraded
+  array, gets no PPL entry, and PPL starts no flush for it.
 
-We rely so heavily on the compiler to warn about misspelled names, we 
-forget that the preprocessor doesn't always do it.  Thanks for fixing 
-this.
+In both cases, an fsync can return while the data is still in the
+volatile caches of the members, and a power failure loses it.
 
-Alan Stern
+Remove ppl_handle_flush_request(). Flush requests then go to
+md_flush_request(), the same path that raid5 without a log uses.
 
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built uhci-hcd.o for ARM with Clang 18 and W=1 using the same mixed PCI
-> and non-PCI configuration before and after the change. The preprocessed
-> UHCI code gained the runtime PCI I/O-address check. No controller was
-> exercised.
-> 
->  drivers/usb/host/uhci-hcd.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/host/uhci-hcd.h b/drivers/usb/host/uhci-hcd.h
-> index 4326d1f3ca768d02cf241f5c1275a840f504b711..f66bd22638dac06cacc684f5d2f7bcbf0fa5deb3 100644
-> --- a/drivers/usb/host/uhci-hcd.h
-> +++ b/drivers/usb/host/uhci-hcd.h
-> @@ -548,7 +548,7 @@ static inline void uhci_writeb(const struct uhci_hcd *uhci, u8 val, int reg)
->  
->  #else
->  /* Support non-PCI host controllers */
-> -#if defined(CONFIG_USB_PCI) && defined(HAS_IOPORT)
-> +#if defined(CONFIG_USB_PCI) && defined(CONFIG_HAS_IOPORT)
->  /* Support PCI and non-PCI host controllers */
->  #define uhci_has_pci_registers(u)	((u)->io_addr != 0)
->  #else
-> 
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> 
+Found with FuzzyRAID, a fault injection tester for RAID.
+
+Fixes: 1532d9e87e8b ("raid5-ppl: PPL support for disks with write-back cache enabled")
+Cc: stable@vger.kernel.org
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+Reproduced on md-7.5 with null_blk members that have a volatile cache:
+a degraded RAID5 with PPL, a 4 KiB O_DIRECT write and fsync to a stripe
+whose parity disk is missing, then a power-off of the members. Without
+this patch, the block reads back zeros. With it, the block keeps the
+new data.
+
+The cost is one more flush per member disk per flush request, the same
+as on raid5 without a log.
+
+Prepared with help from an LLM.
+
+ drivers/md/raid5-log.h |  3 ---
+ drivers/md/raid5-ppl.c | 10 ----------
+ 2 files changed, 13 deletions(-)
+
+diff --git a/drivers/md/raid5-log.h b/drivers/md/raid5-log.h
+index c8332502669e..13668aa9b2c2 100644
+--- a/drivers/md/raid5-log.h
++++ b/drivers/md/raid5-log.h
+@@ -41,7 +41,6 @@ void ppl_write_stripe_run(struct r5conf *conf);
+ void ppl_stripe_write_finished(struct stripe_head *sh);
+ int ppl_modify_log(struct r5conf *conf, struct md_rdev *rdev, bool add);
+ void ppl_quiesce(struct r5conf *conf, int quiesce);
+-int ppl_handle_flush_request(struct bio *bio);
+ extern struct md_sysfs_entry ppl_write_hint;
+ 
+ static inline bool raid5_has_log(struct r5conf *conf)
+@@ -107,8 +106,6 @@ static inline int log_handle_flush_request(struct r5conf *conf, struct bio *bio)
+ 
+ 	if (conf->log)
+ 		ret = r5l_handle_flush_request(conf->log, bio);
+-	else if (raid5_has_ppl(conf))
+-		ret = ppl_handle_flush_request(bio);
+ 
+ 	return ret;
+ }
+diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
+index 0530632f9d2a..1f824f484b96 100644
+--- a/drivers/md/raid5-ppl.c
++++ b/drivers/md/raid5-ppl.c
+@@ -679,16 +679,6 @@ void ppl_quiesce(struct r5conf *conf, int quiesce)
+ 	}
+ }
+ 
+-int ppl_handle_flush_request(struct bio *bio)
+-{
+-	if (bio->bi_iter.bi_size == 0) {
+-		bio_endio(bio);
+-		return 0;
+-	}
+-	bio->bi_opf &= ~REQ_PREFLUSH;
+-	return -EAGAIN;
+-}
+-
+ void ppl_stripe_write_finished(struct stripe_head *sh)
+ {
+ 	struct ppl_io_unit *io;
+
+base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+-- 
+2.53.0
+
