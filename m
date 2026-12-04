@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389500;
-	b=IoOffO1acROQiI7ZAD6tvdBtI9aICFcigtRatm/9FQLui19ctK7eJBbd/FOM2U5HeRUc
-	 mFsX4FewpTqRzXBnCAju+Dusq7P8O/limeT8bb5kdVx8jHbiFgC+85n69R6qxeBzUTEwV
-	 FqYPG3oAezKtNe4/CcA5Kj1ePSt5GKoDczO4ILwkgg4TMvG6QlYGGuvJYJGJrE9ivQJo7
-	 Kp4dJc98BVcSdRGyQshfTj8PZhzCVofGzlEBL/I/v2GTXqhWqJ+inicTtht7OPkNigNQJ
-	 U5dKq+wtnej0yZwL466qi0BX6rtQDn6kNXpDJcQxi4SMlSwwACHUb9jsE20xPFZhNLQ==
+	t=1796389530;
+	b=Ch5YVzn/U5l4gtxtYGfTu+ypOwkAYli3jVvkuFvmy5lZg1ajWGa1hLB9bMs/kiy8BMuR
+	 2ZYrI6uQjkQAVmr+uzBzcNj35qAlAcdBFUKvQpQZWy9cJMMQ30C6ohD1sDl3QrjWdQD+M
+	 91gUnzUs01XxbsZMLzha92/r6VkzKTK3n6D24Qzc5yqdCdQYsQG2bWmWYWEqGoDw2HrwN
+	 jaPwsaNdnr9t+SDWUaaTGbnkWOelDwBTgXDZLoTdnGQeLdwJxUwEhdo2ne2NcR0Fgj2sQ
+	 1NyAheB6zj+azDz33MDg9MWCA1F6NDGBS6PEKhayrTJNkwVRKWwVGdebqn6rfYKk9Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389530;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=OcH6yCosXwJWvpw3d/iqXQ/1cUU4XqscvJzHHXa8p4U=;
-	b=Rk/9eZEh3qY0k+b+lcOu7iyJhNvl4JyrF3jfz3KfXjK9N75uX+bzxmXWvH2ZqvRGOWR0
-	 nro/k17NggyyrbciFiLp1TlytSfNZ5mjvz7CIXDguwq3vK/x7V6mn0LE1HBdV5rpDj3sd
-	 C1VCVDr5ugaADCl+OBWUyviydiiKfGZtPTJXaqJU3wa9j7kEj+qWLrv8ccW7/iuhAwCJ4
-	 1Ej6U3C9gSMZNS+L3iPaYzWjhdDBNkG9gQgk23bvKrfUp7hv1jSLKKqIhdB4HBFSbUaOm
-	 MMOLrRWuQV4G+IZnEuBB0h3Y5X0vuHeNFjr2JTaoWsAArJtfuhS4YIZTuEUCVq5q4mA==
+	bh=F+xpbpCLq0kwsQaru4ekASGBLwAZIqORgP2aDYZzR40=;
+	b=x8dFIO4dX5rwN5otdd1a+7y9Yp0Ik9whKhehmVXFkrcI74hVSamGqMz3QkRIwcXB3JoL
+	 /xHMHl3L5VEm9OZfltgxFU9YWdOMkjENk6p1YvZmrAgUr+gPnjVK/j5ZARHZbrzCQJ5yN
+	 s02HGpGw1GQ2HGBBIJ3tzEMhvKVRR2/hwPuKSQGMEMfpQU+XNKoHu9YOoYQYXlOAXnVtX
+	 AjN6jWs3B4kjulDOpqCbRXMyKOo5KavAHnOGficGCnDwOvIbmKpbpk/EF3FB2djE/XW+u
+	 0m7ZHX6g6ZZp3PXtmjK74B7H2RYIl9jnocVEGu8RqXC3J+m8OsDQCyY6ei04M4Wbbag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="MNCB3/2E";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LMyADPjW;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080CC606A322;
-	Fri,  4 Dec 2026 13:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080CC606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6807606A330;
+	Fri,  4 Dec 2026 13:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6807606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=MNCB3/2E
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LMyADPjW
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc25b0a6;
-	Fri, 4 Dec 2026 21:04:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fc25cda9;
+	Fri, 4 Dec 2026 21:05:25 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: andrew@lunn.ch
-Cc: olteanv@gmail.com,
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
+	eranbe@mellanox.com,
+	saeedm@mellanox.com,
+	talal@mellanox.com,
 	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: dsa: mv88e6xxx: Fix potential IRQ domain leak in polling setup
-Date: Fri,  4 Dec 2026 21:04:54 +0800
-Message-ID: <20261204130454.2418852-1-liguangshuo@mail.sdu.edu.cn>
+Subject: [PATCH net] net/mlx4_core: Fix potential special QP allocation leak on setup failure
+Date: Fri,  4 Dec 2026 21:05:24 +0800
+Message-ID: <20261204130524.2418940-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,45 +63,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2412862af03a1kunm6e8f59b64d71f
+X-HM-Tid: 0aa24128d6cd03a1kunm903ec4864d78f
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGk8aVk0ZGhpOQ0pNTkhPSlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0gYVktLT0wdTh8dGk1JGVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
 	NDVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=MNCB3/2EqW1v6kzxg+fYWar5u1y0DYjwQqQMz/K1g4tdQ/D8FNwFqtHmtc8FqaBcG+k7TVD9ouMNOnPq0IAhGqFS4ZKne/XZACL9FYr4742Aa5fZW0PK1RC5xk9kHWyu4kfusckBOTm3I73UWRhjHW0DHbqy/dvS9ZQvzQRqEqM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=OcH6yCosXwJWvpw3d/iqXQ/1cUU4XqscvJzHHXa8p4U=;
+	b=LMyADPjWLJex2i0ksB4U4wse75/eEWGMbvEePM7n53dYYB0WdZCTENkQBOv9j0k0Xu28yQOhHhULS5tWiUUQMJD9r3vImiyZ4/2bt8EkoiuWl5hqMnFhhMUV42c5FT9D3tfiLwwafX7t1jFcjhUtpKiU3k9WJgjXAN19qDvM9o0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=F+xpbpCLq0kwsQaru4ekASGBLwAZIqORgP2aDYZzR40=;
 	h=date:mime-version:subject:message-id:from;
 
-Polling setup creates the common IRQ resources before starting its
-worker. If worker creation fails, probe skips the IRQ cleanup path.
+Multi-function masters also allocate the special QP capability array.
+If later setup fails, the load error path only frees it for slaves.
 
-Release the common IRQ resources before returning the worker error.
+Release the array for either role, as the normal unload path does.
 
 This issue was found by our static analysis tool under development.
 
-Fixes: 294d711ee8c0 ("net: dsa: mv88e6xxx: Poll when no interrupt defined")
+Fixes: c73c8b1e47ca ("net/mlx4_core: Dynamically allocate structs at mlx4_slave_cap")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- drivers/net/dsa/mv88e6xxx/chip.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx4/main.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index a4a8c7e11bf4..8e3785ae590c 100644
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -397,8 +397,10 @@ static int mv88e6xxx_irq_poll_setup(struct mv88e6xxx_chip *chip)
- 				  mv88e6xxx_irq_poll);
+diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
+index c851daa5da9f..49f82c6ca1c1 100644
+--- a/drivers/net/ethernet/mellanox/mlx4/main.c
++++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+@@ -3742,8 +3742,7 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+ 		mlx4_multi_func_cleanup(dev);
+ 	}
  
- 	chip->kworker = kthread_run_worker(0, "%s", dev_name(chip->dev));
--	if (IS_ERR(chip->kworker))
-+	if (IS_ERR(chip->kworker)) {
-+		mv88e6xxx_g1_irq_free_common(chip);
- 		return PTR_ERR(chip->kworker);
-+	}
+-	if (mlx4_is_slave(dev))
+-		mlx4_slave_destroy_special_qp_cap(dev);
++	mlx4_slave_destroy_special_qp_cap(dev);
  
- 	kthread_queue_delayed_work(chip->kworker, &chip->irq_poll_work,
- 				   msecs_to_jiffies(100));
+ err_close:
+ 	mlx4_close_hca(dev);
 
 base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
