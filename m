@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387993;
-	b=dOfovefSFtyh8yfU5X6FDcUawOxReOQKQjt1YtuhnThgKrSr/36n9sAF7mWNvreiD6He
-	 Mt01E+/JfGsyEFuiD/YS3WxBydhw0U1Sp9rtIY6yJIfYIkGjRFqgptIpUnDb05yv0lszk
-	 KxRB99Hm/2PbHVtya5AIuMM/oj18yJN+nzr4+wZtVvNpZvAspK7Cqg3fjTA8axymFijDy
-	 wGV8Iq9QEvXpTQ8CgGC68d8Lmw3oR+Uyho+H7MbhcxwLwaOIPIn4Hn7BnAK9td2VW31hL
-	 o8p7noX/KxMZVnL3OEMiiS0FgefEe5KKOI7UKTEEvogZq/G5330b+z2kTE3TiyOvSpw==
+	t=1796387995;
+	b=FlAl8YsIwOraHKZ8nWyw2fa3VYJ0pYp1XX43J+3EWc3cEyDu5FSjMAXhx7FGZPU4TPVl
+	 Ja8gtws6Vh0K6Y3c9CE4WOWAxo4aLwJBSAXcI44vT/5Yu+V61FCVdTwG4hj0aCifVtOnp
+	 Fja4Uwy8HinYquYXBt1aOicRzpESY18gvp3yhOlCvm6fncCrPXfdnX3e7AqB2e6/8ikH4
+	 2AZIGpOKEgp6VQXq/m2BYZtOsKYbvUSozFAyRoGE83G14vI1Pb9edBPCriXIpd7nE36po
+	 DMrNEGf0EsqcB4p/cVhrCqPEHOVSXbuHtTyDuniJJY5ngy8QFIw1w1La6BQjNKrwR5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387993;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
-	 Content-Type;
-	bh=145Q1onjJ32OUEjILTrtHC/TR5EdwmCUglW1bTDrh+s=;
-	b=HI4figCkObS3bIEgvIbDve4lTKwzixPFdO8gVQJ1Nni0b6Hhfh0PV3O8obIZxlniezyH
-	 L10b6HR3ezcmARmePKgK0TRRlsbtu0LRh6xKFovJTk1iotQzRvYtdKfbS33CDHYww3FMM
-	 XZu2GTdjLht3BkFv4N2cXELVrgj2+oOUO6BTC4r5sDnjRW3J0u4Ewe7SLHF3vM1wsdPdj
-	 7yt0RB9pZwkv0J3JjgD7WVz9NS88RnrXFlglmnXakZ9mOrkGb7D2Gv8Dg8e+DvVh+JTO7
-	 m/gOQZz4UQ9SNaMvMZ2MGdCrLuITqBhz2F8TRlywVlws6ka/Sgd45Gnd5te76N6Z/Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387995;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	b=AisQwVwG5scuNN5IjURtTZtLvTdd6I1Xxt9oGsXk0DbH9c8gUcAMev2YCDK5Ng+H7PRU
+	 9gv3OvvXIeh28ySOmclMc+EjCLs9vmSWS0VPgulr9yhIT7co0MPkDBfeXMfIyUa3rwK/m
+	 fVYpjXAzSZ5BSBJTgKWDmY+VgDY6JXwK5+Q7HUmfHep3v3dT44tOm0AUWldMZkQxMxuRv
+	 q8bt2lsfhHB0qmBZMyM64R0fpQQ5yp7Aa4/RppTzHKxrN55IpErEfxT1YxhxFz+DTrB9M
+	 4DBjYbKIsZmbw0znWVG6TaUJGOIu2dWLDJwIRZgOHN9v0U/j6CHfNzakv9vngZV/8VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bkO+eqCp;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AE7606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1AE7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C49606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bkO+eqCp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387992; x=1827923992;
-  h=from:to:cc:subject:in-reply-to:references:date:
-   message-id:mime-version;
-  bh=145Q1onjJ32OUEjILTrtHC/TR5EdwmCUglW1bTDrh+s=;
-  b=bkO+eqCpM+MvdFw9UaFV5Uh42Vbd3KPwkJKajKMS8ysMgl6C8TSggMqp
-   58lkXSUX8FoU+XAyFuQAlbv/5qvXlIprpeAM5zHSHuKqSbrWcyuY4rSwg
-   fel1DqeZnNKaCry3q6S52DZDP2NX5v+33Pj6DP3UtSFBNcur9IIeb0SUn
-   A0dQ37oVvvgsDOfxYhGzsIdjk3ZyoVpO24wSizt0ibvtVTFAtWJNh0pJo
-   /PxruZJL10LvEzKBZUl3lcPaBvw5qEkbZ0HQn/Bnh87u68253NAJf2mIJ
-   mRinE8wf9uO1uj+R1VBgH6y2RPHXc0qMKUSJJjOrEJJubXrnANJLh5ZTN
-   A==;
-X-CSE-ConnectionGUID: gF+kj+h1TrST46Js9IzC5A==
-X-CSE-MsgGUID: hRAyYCMaRZ+QZ/CyoU1JWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5251792"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5251792"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:51 -0800
-X-CSE-ConnectionGUID: uy3B1oYcQf2c5w9pw2WeAg==
-X-CSE-MsgGUID: i87O38tVR0mJl8LkTjEIbg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15822589"
-Received: from kniemiec-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:21:47 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org, Linus Torvalds
- <torvalds@linux-foundation.org>, Uma Shankar <uma.shankar@intel.com>, Dave
- Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
- <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Matthew Brost
- <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas
- =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
- maintainership
-In-Reply-To: <70e4a049-a7bb-40fb-ad57-4b63661495e7@suse.de>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261203204011.28738-1-jani.nikula@intel.com>
- <70e4a049-a7bb-40fb-ad57-4b63661495e7@suse.de>
-Date: Fri, 04 Dec 2026 14:21:44 +0200
-Message-ID: <876f212b5617f1e4a5cad2e1049c087766a12731@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685D1F00936
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387994;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZGY7tK6rrwgrw3RtbJCp5D1133CsBu5egqVCpHoO1Ipn/R5lphxK++TycomIpfNtW
+	 I3WJjrE9Vse2mSStP63E/V2BVS6fEl79AI7UAo59NsNuVID8ijpL2H9DVCFNMIQcgy
+	 0QBnpo0EfUM/8VbZZgGYvgciSaKUTCQbOeSuHzGV4iP+ltjrhZu7P+K5qmIz5jc/5i
+	 B/BSTSt6hAprpWFpMEy+PalElTTbNMBWEodlBHQsxrlxYeLYvnWYs7ilKBy2cCoZex
+	 NviWvfztUQz8mY5aoxOGxN9SqJEU+kwHSu3jiNdsE/j3UkNSxrENy1SOoUA7GIx2O6
+	 ILwGZPWOqd2Tw==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c1a3374400so520183e87.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 04:39:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGbOiqILpkdAPByTRHNuG7QkRXEdvmNXSxYbRlfp+JHk/Lf3S8er6BcyHqcspjKv3f0qLbUQEamh/4ljt4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JFTRLSnbjPp/kuMHgE8bPybIQmIG+JD15FuK6pR1xy8DMgeUx
+	lVzowhDV6fAVa63ECsPHs8+izQd51d+qOWV7bgRCn9DkaKO7AHf5XgHSk1rETkE/bEf54lLS0yI
+	w3a3pnmQtu8hPfnORscMi7VGrhiSG2r8=
+X-Received: by 2002:a05:6512:3c92:b0:5c1:4974:c15e with SMTP id
+ 2adb3069b0e04-5c3861c9e26mr561455e87.52.1796387992758; Fri, 04 Dec 2026
+ 04:39:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,17 +59,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 13:39:39 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+X-Gm-Features: Aa3M54rIIP06jYka1nodIcMnd9jQiS99LO3HOgJF5Y_Q686NBBlf4SHoHehmnIk
+Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
+	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
+	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
+	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 04 Dec 2026, Thomas Zimmermann <tzimmermann@suse.de> wrote:
-> Thank you Jani for all the amazing work you've done here. Best of luck 
-> in whatever you do next.
+On Thu, Dec 3, 2026 at 8:18=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+<srivatsa@csail.mit.edu> wrote:
+>
+> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
+> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
+> This state belongs to the STARTING section, whose callbacks run with
+> interrupts disabled, not to the ONLINE section.
+>
+> Change both suffixes to ':starting', following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+>
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+>
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+>
+> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarch=
+ical model")
+> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
 
-Thanks, much appreciated!
+These two drivers are maintained by different people, so it would be
+good to send separate patches for them unless you want the series to
+be routed together.
 
-BR,
-Jani.
-
-
--- 
-Jani Nikula, Intel
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
+>  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+>  2 files changed, 10 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psc=
+i.c
+> index 3c48876aef85..fbb349a53591 100644
+> --- a/drivers/cpuidle/cpuidle-psci.c
+> +++ b/drivers/cpuidle/cpuidle-psci.c
+> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct=
+ cpuidle_device *dev,
+>         return __psci_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int psci_idle_cpuhp_up(unsigned int cpu)
+> +static int psci_idle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int psci_idle_cpuhp_down(unsigned int cpu)
+> +static int psci_idle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
+>         int err;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/psci:online",
+> -                                       psci_idle_cpuhp_up,
+> -                                       psci_idle_cpuhp_down);
+> +                                       "cpuidle/psci:starting",
+> +                                       psci_idle_cpu_starting,
+> +                                       psci_idle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
+e-riscv-sbi.c
+> index eacffd4c02fe..94e9c54ebdd6 100644
+> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
+> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
+> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
+cpuidle_device *dev,
+>         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
+>                 return;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/sbi:online",
+> -                                       sbi_cpuidle_cpuhp_up,
+> -                                       sbi_cpuidle_cpuhp_down);
+> +                                       "cpuidle/sbi:starting",
+> +                                       sbi_cpuidle_cpu_starting,
+> +                                       sbi_cpuidle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+>
+> --
+> 2.43.0
+>
