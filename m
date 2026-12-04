@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364191;
-	b=wO+f9UeCZYlzqJwjKUTxE9UcQDyim8AzeikA4KOcBFYNkeH9VwmBtARwzEmGHWHQhZF9
-	 yLRkAudhSn3N6v0MXShn/IpydQL7YrTnQX/pcvHStkpnIhuWnDnTnC/JkU+IO/DEsBjqU
-	 vWCm1FfnGh8qKT2f6e6vkxVKH4KTrA8VWa+txLA8g1hyjc+gVKXAj1ma8yOLA32W4pykp
-	 KpxsfZOt2tOdX1p3/4Kndqwo268qlIqrUc2yo9WlErrFq3UIU1+4YvITSNDFR5K2Mh4IV
-	 OWZFlqA5FXf9MzZk0I0agTyHg6zs67SM6YIOe2KI+ueGvcgbRKcHU8FFqYfpl6QLdDQ==
+	t=1796364194;
+	b=qBPYldyqa1R1Aph3ywMVs7NgjE6oiX+wBDvtxEUM5p9Ukgu4VROk1SrqVaEA1BGmgMoq
+	 z8DN3nicCC66mO8qtlGo9LNfrC6zUiZy/ZCFTcrOiCxWooVUsCg+qE4s8xWowuQDg1JOG
+	 iMwp/I5nMh6FDvvg5ISlwbhYxl8XLF/vL/1czcd6+gVAhd4HfOU/+cN1nqA+PXRW5Z9Mg
+	 twQqkEnpiqj8IvE+wxfRpQ4k/yDt/migN6RXtiGVS7LtK3EIpNZ3SdX9/HAR+2RZGm/we
+	 m6kbujCjRWQ7SJU/a0G9YD2esqFpRPBYCCxDyWJayY45Ya5/RCOKwJdN+LO82Sav0qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Oq6tHlO4bgcZ9yO+h+iQ37q3cn9sNwuml1wVw3SeF0U=;
-	b=pveG8fbPQr3b7BP3t43ix0QrrkW3itcnh1Zhjc4LTWyA1wAD5hhVeRf10TdOJbyaQYEZ
-	 w4yRw/n4pH7ascAIn0CDxlWe+uT1x6rh8pp0NltJ8vYKPcocgK32lPRNuz0BtprflztJ6
-	 9nbWxR//zi76nq9LWSfGliUQPVEJursBubb02+fedsTsZrfUX0Aguz6p9cjPwDfibCW1u
-	 kCVw6s+HfFgEEREvuQgHpr2fKaeCldOFZNrTJoEB1LYMYhGsSxNGXikZFmDwndCQGCcK/
-	 h71PvSMDmCLoFxYRmAjEJDDKbz0PqdNlNBGE5RWr7koXchuSlNHqiSa3rlOyR1ctXvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364194;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Newsgroups;
+	bh=X+D3t9WuMRMLAmqi0MUOtY4fJ+G9J8VgOtI4J+h2Y1c=;
+	b=jq0bO1FCvBhlDZBFm1mb77BDmo39ftvO096HxLmvaCroEGk4dlwW/PZoEtgIqJd5W2hm
+	 sBRs7wtK86K/zmz8dsdURbygvtfpAURLbZfjyZvpK7q6j+P3tvR2KULfAC94L36laJf8a
+	 uBdeyHAIDeUobb87AqFS6VzuIi3p0JHkZKdzQt6ys8U8J7vkdfLbZ4deKpv8vggTPcJQj
+	 LvVEaVz1NPxV47skIh2pRvUQlsedk3Cm5YkzqupZ6Hv7AD6GeOHenXgiVO1Zi5fjqWWs8
+	 Ulg89/6n+S2S20IVKM3FqpmPjFDyuKg1K5Xh42XXJlMA7DWbrTcdTiqUuLPppui6UbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNeEMX6g;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=GcVz04TA;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2355606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2355606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3516D606A32D;
+	Fri,  4 Dec 2026 06:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3516D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rNeEMX6g
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-36f936424f2so91389eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:03:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796364190; x=1796968990; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Oq6tHlO4bgcZ9yO+h+iQ37q3cn9sNwuml1wVw3SeF0U=;
-        b=rNeEMX6gJ0sAYiUYbVCNKXqXYbcDHnardWdTa5X/Sa6xwvJfinpwFU+5vRRBiPvVc3
-         upqvE17h9T8T1WYuqeym6Bl4h+MjxYslf11or/zq+Ewn5grHpFpDJKX7eQLPXzKUyN2B
-         CYVVkgM5byL6CqaXQWK/G7uO4iYVMu8kPLfIfiaY8x/68RunlSnRzGaOSyAB8xUQCC6z
-         pm8pBaHtRvQL9c7pGDM4oz83ke+feR+tdrWFchHp3cjqsAt2h+Fe4cIIZe9KpbmQo0wP
-         Q03QXNzd4X/mBcuPJ5WImfGPK1v1u57Ptl0zhSwvNXSyYuaOjIPTWTUgi3xaaYDje6Ha
-         FDYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364190; x=1796968990;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Oq6tHlO4bgcZ9yO+h+iQ37q3cn9sNwuml1wVw3SeF0U=;
-        b=yz2dBpn9Id9zR8OnnFSkj7qFde4QS3tEvSxnM8tmoyhuxumVrD9roc2FmyvkznK1Bf
-         PGUsaFUdT5s0oNXSjCcDzVK/81fRdSFK+/bW2WVx9SFC8tTkYtEAjWI8pQr2Cdx8FoPJ
-         SQkMmXigraZqypaxbn12UdPN8WMljX3zga1kQJ3zoLI4c/Jx6v3pSCe/VIhiICAlM4jH
-         J4K0FhlrpmhKryRe96fND4ogMlent++2m1+dNHrjof+gFwD1y+2qMsmrV/jA5Nytm0dY
-         mxJ7OkclrR1bJmoZhfmHS2B65ADXRS86+pwFIkrVnuvPzQQv7jJYtdk6xNjeUVxuFOFy
-         NOew==
-X-Forwarded-Encrypted: i=1; AL+hErFwl46VT4cqyPlWL9g2UEg00ETtL1srRv7N+8tm+LpzvUapLKnJsdtt9CciT1ILoHtUrOjMr4AByJfxNrw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/CyKEpda28ac+hJOG+sYyFmx/Jvxpv71wUEZ+Lq1bmQ+kYB1J8
-	+ziAvkSTOujr3x/N44jOL4WbVLG51D0RXI0vKbGtRwtUHClx2ZFdkUIw
-X-Gm-Gg: AZFdTZdqxaBiuqB4JbH6QhS+KmPME71T3Ulxte/yw+seDzP6K1FcVOebeiyHdxRKLu1
-	G42hlAoTT5EXiLtbbaA+pRzOXWwkKlBknPV3x/J4Ti1TxxB1W9ZqOtlaRc/0/s1WEyO2AASRkpQ
-	NN3aG+25xNC6OC1VpACG8ehyeaY4h323BsUAD34y1QIRiUGO1REkXUdWdcX+GUv6y2Pb94UoYr+
-	w2S+QNRXHS2xQl9NfKeVVGQR+doaKUgZJE0N2La2kVrVmlKTCkUWbhYPtOQyvXx6bavMgGuhINM
-	PVNcAqaJThy5HmHE/glJQgPeTnvdAf0cOvujbU3etmXYaFHU0naRfU0lrssw6QSjz16d6nFe+Fa
-	clZTJ6/1EkhQykhjwIDhVqZ+PsK/0ZNpd2iXMol6ebTF5FPkN87OZMuUq5O+pWLOLjg0fVOECzz
-	IgQYyYpEYD74zEGr2dc21NDWRDP2s7oneWKLg2wPp/vhUaTzOR7XOQxE+vzDSZOn50nwLt1ToxY
-	kvngPIu18+nF5UVqovZLNVpO9vlgI70ALTeTgvD3WyO0kaHjVX4fjzDFKiGBGSwxhICtQHFRBan
-	a9uRkMjOdezIARtalxUpYejJ4dUX+QE5ZD93MZVs2zl9Vdd4OnBCOUs6
-X-Received: by 2002:a05:7300:b214:b0:380:f32e:d257 with SMTP id 5a478bee46e88-387520b0e11mr1453148eec.13.1796364189584;
-        Thu, 03 Dec 2026 22:03:09 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm3530760eec.17.2026.12.03.22.03.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:03:09 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Haoli Zhang <26031212468@stu.xidian.edu.cn>,
-	Zhan Jun <zhanjun@uniontech.com>,
-	Joshua Rogers <linux@joshua.hu>,
-	Wentao Guan <guanwentao@uniontech.com>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+098cefc0911c68db5dab@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH 1/2] vt: keyboard: take a tty reference in fn_hold()
-Date: Fri,  4 Dec 2026 06:02:58 +0000
-Message-ID: <20261204060258.1916559-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
-References: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=GcVz04TA
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=X+D3t9WuMRMLAmqi0MUOtY4fJ+G9J8VgOtI4J+h2Y1c=; b=GcVz04TAkdXiXjlr9B1yFt1IDJ
+	JEnKP0coEzwF5mTlwcJaKclXWnl/bPGCvnXLSUgGpafgola9L9JJ63B/L9AwfD3HarPH8SIZq7Ht7
+	Sc0Wval3apONLKmp9Ky/3x2DM154qZNCQJN4Xy5bYYEHcJzNeqPTTfguQVzV/TTaR3ykBEvw28kMQ
+	AG6PGYdsadKvD9gttbV3nob1pHZEFatOtJOAgFQ0+GnU9OppYfVkZSQGS1UukIFukjo+YAThUJV7k
+	Rd8rj49PkJqNarrRdwrp1R0DPXmZ4TQlOjtRBOkwYi95L4s/mfseTz976RK1Vk1gZVF76Z/QVrS5N
+	6bZU1inQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZMNy-00000005F6x-2Ht0;
+	Fri, 04 Dec 2026 14:03:11 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:03:10 +0800
+Date: Fri, 4 Dec 2026 14:03:10 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: shyckless@gmail.com
+Cc: ashish.kalra@amd.com, john.allen@amd.com, thomas.lendacky@amd.com,
+	linux-kernel@vger.kernel.org, linux-crypto@vger.kernel.org
+Subject: Re: [PATCH] crypto: ccp: Require a writable file for SNP_COMMIT
+Message-ID: <axJXnl9A5MI-KS7Q@gondor.apana.org.au>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,25 +64,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-ccp-sev-v1-1-76894536031f@gmail.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
 
-Hi Greg, Jiri,
+Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> sev_ioctl() works out whether the file was opened for writing and passes
+> that down to every command that changes platform state:
+> 
+>        bool writable = file->f_mode & FMODE_WRITE;
+>        ...
+>        case SNP_SET_CONFIG:
+>                ret = sev_ioctl_do_snp_set_config(&input, writable);
+> 
+> SNP_COMMIT is the exception. sev_ioctl_do_snp_commit() takes no writable
+> argument and runs SEV_CMD_SNP_COMMIT unconditionally, so a process that
+> opened /dev/sev read-only can still commit the SNP firmware version.
+> Committing the current firmware updates the committed version and the
+> reported TCB, and prevents rolling back to a previously committed
+> firmware version -- the kind of state change the FMODE_WRITE check
+> exists to gate.
+> 
+> Pass writable to sev_ioctl_do_snp_commit() and reject the command with
+> -EPERM on a read-only file, like the other state-changing commands
+> (reset, PEK/PDH gen, PEK import, SNP_SET_CONFIG, VLEK_LOAD).
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: fad133c79afa ("crypto: ccp: Add the SNP_COMMIT command")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Compile tested only (x86_64, W=1 and sparse show no new warnings). I
+> don't have an SEV-SNP platform.
+> ---
+> drivers/crypto/ccp/sev-dev.c | 7 +++++--
+> 1 file changed, 5 insertions(+), 2 deletions(-)
 
-After sending this series I found two earlier postings of the same
-fix, for another syzbot report of the same bug:
-
-Zhan Jun, 2026-06-02, where Jiri asked to use the tty_port_tty guard:
-https://lore.kernel.org/all/5186FF3C10B2F8A0+20260602061539.1500845-1-zhangdandan@uniontech.com/
-
-Haoli Zhang, v2 on 2026-11-19, which uses the guard in fn_hold():
-https://lore.kernel.org/all/20261119024207.4075962-1-26031212468@stu.xidian.edu.cn/
-
-Patch 2 here is identical to the vt.c change in both. Patch 1 uses
-tty_port_tty_get() and tty_kref_put() in fn_hold(), which is what Jiri
-asked to replace with the guard. I missed these when I checked for
-existing fixes, sorry. Please drop this series in favour of Haoli's v2.
-
-Wentao, thank you for the review.
-
-Thanks,
-Jiayi
+Patch applied.  Thanks.
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
