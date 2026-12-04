@@ -1,129 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413460;
-	b=nPpA5eeu+vMcQtZXHd0csKLRiR81m2OQDrBOW3wTkdrUsSg/GR7uIFcn2MAuIeUzEya+
-	 qnuEL8ZbS6TGVQbIA1oxUjdZFtVLrKFBCWNpyV8CPK2hdUVjbIp9VxG88LPIpTgzDli1/
-	 +eu16i9PEDAsrjXOVXKDmuJKznBq/ozI041kY2TmZC7EmwExj5hxSqAaXYyDfSBwbOwNZ
-	 geTByI/STUOwCoG7NmdsGLRnrYdlczjlp72Ahzp/vHlyLwIbfPiogP3bkztaAE8kbjUyw
-	 PfK+cWMioezz8dtdCVAoCEyWKQt/kW+2LQryrJkOSsY6VOXeqvu6r3sK2uSj6OrrkHA==
+	t=1796413487;
+	b=XFAXBXs6bNMEqOHsC06fh+I9jr//HBND5P1jQL/eDKkMLNZpBLQZeOyQSuSgveCQ7eVR
+	 QVs+m1b9H90zHyWeomOPS3gddowlhLpRUNqUhGJ1+LyvlHBQModtbO9ubk3+j9ywjSIOw
+	 5QLo735RUXZuO7RLiJEDWPPhae8KI/iX1MJym9/+MMiriYnLfpAd5uHn8FoDqryGFY7pN
+	 OfJ9Xr/Vemq5bUiRDcgrC45et+aYkxq7X6UeuFSANRPCS2BafNbYO2YpVby2kh4l+vVfn
+	 8VNOJJsTXG8ktRyZGbgB+Q5mYCeXBXy7lGzUMN/hGeI8ltkf7a7l6fkIcq7sbyH0zQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=L0fNvtPEN5CTbmnrKUGEGY9uS7zufaxf96c+iJlh7KE=;
-	b=HX1EHbx+qLy6zebXsMyLfy8L0nWMr94uxVOA+q4YOkm+iQEZ4c9S5/XFWMGl62KYf2g3
-	 sOXzpOnS2duWadAcqFnqulIwJAldZgJjujJIkt53qFgqa+yI6WbU712QT5pegHSpbfRBO
-	 01rNdonFo92BLLI4xC0ZmoC8cFYBsnVStFHRLUxQAPxw1zglcPKfX+KMGXa/lquxbEc5I
-	 kRZS8PZBJ4tWoCqsi7tF6SuEChX3GKce8ewcontK7N9BjiCnl8DBFRtRyMf5LtbPPdNAO
-	 jwdBiRYTPh9FtEfjBqXd5pqqrUWbQMzvhGGc+OAvVmZ2vKPcVBixu+W3/h0SplOrWkA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KEkPT6xXVGhR8PxKcN3aBi5ZfiLJiy8HcM5Obg64jE4=;
+	b=hj04Cv5KN2TgIhgVTwuUkXWEFDgvVVbemcqmRV0tWNl6FbIDBzpJPEDc+8RuAO6K0S1r
+	 3mfcbIu7fwa6F5bNa/orDys3Y1YtXEovvdCBLpVCAifyiz4edl1K/+GKosJEnkk1KhYxC
+	 xE9TWtxGg3e3EhZSunKq+OpD6itzzyjJbiCAoxKDxyGYA+RnUc85JfsV+lWnjoHnDRAww
+	 yqGls5KZDi2Q2NI85T9PA6q0CFpyjRg8hTDirrZd3ZL1EqN48P2DIh/PysA1YxStsxcqM
+	 V9iPdMk88JeNwcGKJQskLPHAXVsJWF2pfqS8qGhNGA9szqdivcJhh7uIY8BpvHp6Oig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmpxchg.org;
-	spf=pass smtp.mailfrom=cmpxchg.org;
-	dkim=pass header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=NBIITo+I;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAOR3M1+;
+	arc=none smtp.remote-ip=209.85.219.65
+Received: from mail-qv1-f65.google.com (mail-qv1-f65.google.com [209.85.219.65])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27381606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27381606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmpxchg.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmpxchg.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC22B606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC22B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cmpxchg.org header.i=@cmpxchg.org header.a=rsa-sha256 header.s=google header.b=NBIITo+I
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4e04eda5aso9339897b3.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:44:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAOR3M1+
+Received: by mail-qv1-f65.google.com with SMTP id 6a1803df08f44-91c847584b8so15156466d6.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:44:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cmpxchg.org; s=google; t=1796413458; x=1797018258; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L0fNvtPEN5CTbmnrKUGEGY9uS7zufaxf96c+iJlh7KE=;
-        b=NBIITo+IYyhPFVfOqj8jVX/8pVgaRDipUoxYrLGHK8Sr8qfQZK6PmivxgyNr8OyJRD
-         MhdAl/PRr6JVvwQuXVydVjNyMdrqE/9glEBK2679/JxMEzr/hm70/A/6/cowLdln6cI8
-         VYR7e2NwL7qy0Gq1flc0eJNVs0Oc9bmaYGf03Jp2/AAItl/CyvCkP2vTlRyG32kbYW2g
-         STkyP7NrwEc7ZaanqJN4cutbwpOXmctxUZsObnqsAGBZG+3RDuOlt6DAuevVpCrh65n3
-         DPUfUXNb4BnfUvN1vWSpTyoHI0o+9+k2EzUAkMvSdiqOWEBSGhBp/uGMOF5ll5SNoUh/
-         RGfg==
+        d=gmail.com; s=20260707; t=1796413486; x=1797018286; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KEkPT6xXVGhR8PxKcN3aBi5ZfiLJiy8HcM5Obg64jE4=;
+        b=IAOR3M1+2NemHHuEEv1Rqb2WJBEOWZJiUktEsXJKOFf1W0pIMBQeWE7jnTjrrdCkgN
+         zzW4QPbnuKxNEM6DRRdnZVeXIblTtnYEK1ODOGLTQjMCGDlRXwg3IDwd1pb0fOOOGaiG
+         TG9K/O9erxnOK/tAMBx1qB+kRoyyCP2KdZe8vGx9te5Cp+cqb7Elzvv9PXTvi8deg9qn
+         ldc0eun1mUKTyNTF1opswUB22B4OTV3/vyww7RRDMSrJOJSByCjXBnvUEK2+v6mQT69v
+         mm20W7LIImy0f8PDbUPe+ETA3L6gokbfljxmYUp/ddOjloi8Z7OGnbXp3S0aEDcIL+dG
+         H3GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796413458; x=1797018258;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=L0fNvtPEN5CTbmnrKUGEGY9uS7zufaxf96c+iJlh7KE=;
-        b=p94byS84J0e4DKx19MDwv1AZiFGOg/5trPpHcpTbuu+T1Hpm0OsorpL+2GFdQLM2tQ
-         leqqfPikdIGOSffF7acXvi1+gR4jNch9JewCbP7b/ZJIrdNBlOZ+pSd9MAOz6xcqpFrh
-         AZXAjE/IgoUlrW+mY9CtObD01uEjmeBjpJenjC6Vl5hYo8hqz9I4GbISWG7KsIsTHZKx
-         Nl4fEddCoFilsHSuy7ZS8Qen9TSFJZXyTjUNtX08Ly3NcqMn9t22DcfU+yD2iBV4HNLo
-         00nTmPFsHXZwfuTf+ygwe29Jh8DNgAmjNge7VjIsr+kUOKla1mmQReq/PepHzHSzHwu1
-         5BFQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2B6C2aKbCqNpmOrYP/ev1Zssy/LAgQAyxzAcuH4arwIwmSadRnKf/rIlMGvUiKsjxM0okgUfqjCDI1f0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGukn2CA+1KN8itDHbtgeBU/OQMGbku9K/J6wU1iBXCb+B2nhpY
-	8XjBfXk34noDy9eFtOAMb5NRsd4xeo9WAXiCqD2s9UGA63567EVzrKUb/JeASiTJKco=
-X-Gm-Gg: AZFdTZe25EfTLhwalJV296EBoi9+En0ACZR3W3IQtViNOV4DVOd9VWc9RozR8L5WSsV
-	l5uwnTGb0u2bBdMQhi/tfCf6sWKvnK3yckDJkHQ2PQ1/DuC77dXuxt8hr+MNkju1p3qiB3oR5c7
-	307d02LwDAgGdWz02Uesy7ZPiHg0CJL4EiBsdbLnjjUwAqEjwdRmcjLul+wipIOvc90JfZdzhdc
-	Mx0AXWFWJmgHP/skEE1Q6LqHystrWUBKAGLlQSz6QjUzH41gX2vtgPlSc9zvbAQhDwpW4byEAnB
-	P8U/6IpelFMaL2khN/pFvPcKiMH7e66HJnsoCh0JOZG4nUoI97ak4nbkx4atAcey+IrTvPXzgGN
-	Kco5gThT/hiKfFDPtelhbwM5hhh9QjqeUmsj6f0F7Ht1rwNbGjBFwlUt+o9RJ/o9NttJyE4biKH
-	7o5b0PS0eB1QlNAznTr82fq4TXC0k5UPdvc9GsQz2xcFAL3dWgwKOp02uGMBiq3czzg8u0+NMCv
-	y0d2xtQaYKhY4u/zJS9+PS9tI44cZLGrfq4B1x6F6rDAGxIRArqhDDE8oiNO9LT3BOwauL2arqD
-	alavzXXs54HTFv9j24Jx8ELoIDw=
-X-Received: by 2002:a05:690c:7344:b0:8b3:be52:9832 with SMTP id 00721157ae682-8b660df2a37mr17782487b3.43.1796413457979;
-        Fri, 04 Dec 2026 11:44:17 -0800 (PST)
-Received: from localhost ([2605:8600:200:dc6:365a:60ff:fe62:ff29])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e10477sm13901007b3.43.2026.12.04.11.44.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:44:17 -0800 (PST)
-Date: Fri, 4 Dec 2026 14:44:13 -0500
-From: Johannes Weiner <hannes@cmpxchg.org>
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Baoquan He <baoquan.he@linux.dev>, Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Barry Song <baohua@kernel.org>,
-	YoungJun Park <youngjun.park@lge.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren =?utf-8?B?QmFnaGRhc2FyeWFu77+8?= <surenb@google.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>,
-	Wenchao Hao <haowenchao22@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Tejun Heo <tj@kernel.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: Re: Virtual Swap Sync
-Message-ID: <axMYDd1BrX41s_H1@cmpxchg.org>
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
- <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
- <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
- <CAKEwX=MsPkczkkU8HsbOOCC-Ntf5k2wea+u51cgdnpGy4vD-uA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796413486; x=1797018286;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KEkPT6xXVGhR8PxKcN3aBi5ZfiLJiy8HcM5Obg64jE4=;
+        b=Ch4q3zOV6cQgMaILlNBzFydQgl0M3QZxBUg7YATJMJpWpHglgbvTfPeqjOja4G+yAL
+         7sUfWkaunfqowwYH8bdwqR71PErotg4t0qG4+NtiS4HOrErBMVQgB4BAxuyfvNrSC7gs
+         nEC5LloLVWGHsIlbN+k54ejw30FVpl6ifk9+vKnU3pxCtR/uyAdPR+7FsJq/GUwx0pQi
+         p97WkWvj8oZ+0d24oZLumutdeARVu5K6c8WbFehtaovOWxGFFqfS9anYtSbgIiw8z+pr
+         1141uEybaKg04+1FGmqTS1ONexd1FtDx7IL8Cv51S3njFW5WvuWor262RtkWWI87G6On
+         qKCA==
+X-Forwarded-Encrypted: i=1; AL+hErEGRuB9VAYHUo7sCCc/DpV8jpV7TzFNFc15n5VsdOV8oIBS/frhdIDjehI/KvMZgsSqY59e+55pUk2O51g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3GnUERy7Xma07eGISDbMSh55xPO4hOnDL1IfPKYx++XQht+NA
+	nI9nm3kOQ0gG9PncsnCoGCMFHQI/vhCjxAVh22giZVgUOXm4esoBoi1L
+X-Gm-Gg: AZFdTZdBZx+vbRuUBh9cGZrC7QuDVPNYVwusuvRllidLIpGElIGZ8kEHMoqW2CEDpmM
+	r+NpDUE5yA4JFFhzMJcz0dWrSOCuX+4jE0N1VoP08w3J575LTlO7HVskbmhhLs5OLCu6/Hxqze1
+	q4GWhutOjO5VUDQS+Vdz2cTw2DylVVH2OE+VNQfnDhDrdkjAQ73sTQ6ghn9D8tM+z7uwRB0QU/2
+	UUuF5jev8EWnkfWPhSLOt5lBhYtEUpplaJcJ8kPcUN2o17XZiiRFQeRPpcOwUN+265srx7qrCgq
+	KMltNu9lqsHCOpE4d2uRGPIcAxuuGcAkn3XSjqWs8EHPKasdmQ8KfifW2CBXncqxQrY/zG7rQoG
+	hYqXAVFgnEuC8pJ0JrKIjTyqabeKeLeEtwSNMppVbjQxf7U4iMCN5yAJjC8RL10v2qUccARsice
+	U3c4Wbjz/XesPha1aMZjJN5vPYrO1fBqytQx+ii4jvKmr0fT5Aq3A/sz4BuBe01r62LKLHoDFui
+	33aQJdzn21eU65mKFH141d/l+v8Vs823bFfbt0Gz/FLUukdSGEhNvC9IWY6IEt1QPHrCgsBWyjU
+	YYa5PCEmjNCDyg2ehnFkr1FK3U4s2wkx0TQ=
+X-Received: by 2002:a05:6214:2a49:b0:921:cac9:9bc4 with SMTP id 6a1803df08f44-921d4d927bfmr113284566d6.4.1796413485796;
+        Fri, 04 Dec 2026 11:44:45 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05934e1sm30568096d6.24.2026.12.04.11.44.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 11:44:45 -0800 (PST)
+Message-ID: <34853fe3-1c08-4d05-967b-cb43275532a4@gmail.com>
+Date: Fri, 4 Dec 2026 14:44:44 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,72 +92,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKEwX=MsPkczkkU8HsbOOCC-Ntf5k2wea+u51cgdnpGy4vD-uA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+ <axL2DV43klkpbqiY@krikkit>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <axL2DV43klkpbqiY@krikkit>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 11:30:46AM -0700, Nhat Pham wrote:
-> On Tue, Dec 1, 2026 at 10:27 PM Chris Li <chrisl@kernel.org> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 4:26 AM Nhat Pham <nphamcs@gmail.com> wrote:
-> > > Ah I see. It's logical footprint, but enforced on an allocation/used
-> > > basis rather than mapping (i.e address space reservation, which
-> > > existing vm.overcommit modes regulate).
-> > >
-> > > I think swap sizing is still the wrong interface for this. IMHO, it's
-> > > a crude emulation, with some downsides:
-> > >
-> > > Say the desired logical memory limit is 4GB. We have 2GB of physical
-> > > memory limit, so we emulate that by setting swap size to 2GB. Now say
-> > > I have a hot file cache of 1GB, and 3GB of cold anon. That should be
-> > > allowed, but you'd thrash prematurely or OOM because you can only
-> >
-> > I think you and Kairui have different requirement and assumption in mind.
-> > You seem to want the maximum compression. (Max memory savings).
-> > Kairui's usage case cares about the consistency serving quality by
-> > limiting the total amount of swap (a bounded performance penalty
-> > caused by swap). My read is that, page faults have a much higher
-> > access latency than RAM. He is trading less memory saving for more
-> > consistent run time behavior. The compression ratio is determined by
-> > the workload, which lacks consistency from a job scheduling
-> > perspective; he does not want a high compression ratio if it causes
-> > too many page faults in the worst-case scenario, which would impact
-> > serving performance. It is OK to OOM there, because if you have too
-> > much swap, your worst-case performance is trashed anyway. In this case
-> > the solution is to increase RAM not increase the swap limit.
-> >
-> > Both requirements can be valid use cases.
-> 
-> Yes, my personal use case is closer to the second one (maximum
-> compression), but I'm actually describing both use cases here, and I
-> think static sizing interface seems wrong for both.
-> 
-> For the first use case, gating phys mem and gating swap size
-> separately is not the same as gating "logical memory footprint". It's
-> essentially the equivalent of using memory.max and memory.swap.max to
-> simulate memsw. It's not quite accurate tbh. That's is my point. The
-> user is only still using 4GB, logically speaking (1GB file and 3GB of
-> anon). We're violating that guarantee, because we give the host 2GB of
-> memory and 2G of offload capability, which fails to serve 4GB because
-> we incorrectly predict the split.
 
-IIRC, Kairui mentioned in the first meeting that he tried emulating
-his usecase exactly this way in cgroup2 and it didn't work.
 
-Kairui, please correct me if I misremember.
+On 12/4/26 12:19, Sabrina Dubroca wrote:
+> I'm struggling to parse this and see what hooks into what.
 
-IMO, the best option is still a transparent virtualization layer at
-the bottom. And an optional control plane on top for those who care.
-One that actually fits the usecase, doesn't get in the way of those
-who do not want it, and composes well with the rest of the kernel.
+Sorry, here it is in terms of functions.
 
-I know I've said this a few times without offering a concrete
-proposal. But I'm also in the camp of people who do not care. I worked
-with everyone who thought they had such a case at my company to switch
-to psi-based utilization control, and still think this is a better use
-of resources. It would be good for those who have that "fixed cloud
-capacity" case to lay it out cleanly and help design a solution.
+When the handshake completes, net/handshake calls one inline helper
+from include/net/tls.h:
 
-It shouldn't be a vswap blocker. This is as incremental as it gets.
-No memsw setup is broken, no zram setup is broken.
+  tls_set_handshake_ops(sk, ops, priv, tx_rec_limit);
+
+It stores ops, priv and the limit in the tls_context. ops has three
+callbacks into net/handshake. From then on only kTLS calls; it calls
+them with the socket locked.
+
+RX: tls_check_pending_rekey() already finds received handshake
+records. If ops are set, it passes the record to ops->rx_record().
+net/handshake parses the KeyUpdate and returns flags: "consumed",
+"install the next RX key", "send a KeyUpdate". For the RX key, kTLS
+calls ops->next_key() and installs the result with
+tls_set_sw_offload(), as your user space rekey does. The record does
+not reach the consumer.
+
+TX: in tls_sw_sendmsg_locked(), before a new data record, kTLS checks
+two values inline: the "send a KeyUpdate" flag from above, and
+rec_seq >= tx_rec_limit. A normal record costs these two comparisons
+and no call. If either is true, kTLS calls ops->tx_record() for the
+KeyUpdate message, sends it as a handshake record with the current
+key, waits for the encryption, then calls ops->next_key() and
+installs the next TX key.
+
+> I wonder how you still get 200 lines in net/tls
+
+Counting C code only (no comments, no blank lines), it is 212 lines.
+What remains is record layer work that has to run inside kTLS, with
+tx_lock and the socket lock held:
+
+- TX: the KeyUpdate must go out at a record boundary, after the
+  pending data record is closed, and the key switch must follow with
+  no other record in between. This uses tls_sw_sendmsg_locked() and
+  tls_encrypt_async_wait().
+- RX: the KeyUpdate record must be taken out of the receive path
+  (recvmsg, read_sock, splice_read) and the RX key installed before
+  the next record is decrypted.
+- the ops struct, the context fields and the inline setter.
+
+net/handshake decides and computes: when to send, the message, HKDF,
+the next secrets. It cannot do the sending or the key switch itself.
+Those steps need kTLS's static functions and kTLS's locks. Also,
+net/handshake is built in and TLS can be a module, so net/handshake
+can only reach kTLS through inline helpers or callbacks.
+
+If code is easier to review, I can post the prototype as an RFC.
+
+Martin
