@@ -1,62 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427401;
-	b=ApNHCiu7C3lb4vw3Ah80zjvrZ2Pg+mppUUqOts7A4MjK3iyzEFzo7iSdrh3EHhdocNXb
-	 lBXxRe6GWMmkaqJjvR0hJP1XabaCUId6nMpbWYqCDyT08jF23zI22aO49fDPDy7GJoibb
-	 qtjfyYOcit8GhkUcA6HRN5YSU22A4tTaBDnQdjoyOGSejWHbJL7LLlEdKKBKNmu3nLngC
-	 qkJJSmxcqlqW+vQLHbJiduA2Q9dZQr+qcwkJStP5wDOPMlplbC79k5TrE8khyjrWuOAtk
-	 FcFTATG9FUfT2BDxtgHLaogaexOqa7QPNklN0j7qyRh0CgaYBfw+pGhiq4XLWgdFEnA==
+	t=1796427408;
+	b=abdPixi1elR/e6lJVVK5VuOYIWFfG4WQXMSzu7vWX7xzMHfjwurTVQnWJInl11nFG7NH
+	 2WtZ7xcu99dGyxpJVRDs0ykKPM9tJNadJYiw2gZgZB+P3RKQaBUVer6LkEcgOcj8TLLTD
+	 7/KbBUoJfsvf0JZkebO8ztxpL5hueJR2MQHLik3tNxXsmZ75BLVovBEdG2Wf+KwKxe5wh
+	 kArAopZkL6Yl8U95JcVo4W8RfdJQ4KQJT3xVwHyVzsbg2dNXZzLLAPjHJhFUwNbxUZjZ4
+	 7qbv84AwRcVitmmZ0uD51mwVM4Avhk37ZN0Z5qZFnh92g9w/B8amlJJWmX3QQi6ZHMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RhP1H0gfDE6ZN+nCCOU0MdWrGh74OUCnHntgL6jsUX8=;
-	b=DpI1sWcm+BUhObauD/TRP8PmjToapf6mHfI56PFzqpwkifi69yKNLTZ6Nx/Ie+kXqbXG
-	 T3cS75nVkvrbV5vSo+CPlZ4wH90pSXnx2qszbw2Yi9BURB1Vya8ajUcG10CQHDF5i5CkZ
-	 vak/TFMYTyGzAbktUvIbTcckGNuMTmIvsT9LfYxT+1D047hRWWg8mV83xdf/dZ09npbFh
-	 FhaX95mlLV6yvoo5c6pG1Xs1AZXWVY8/D0Cohw1u5vZpEhisRRiX4FK94KWRROXIzFOeN
-	 ZUVIM4Y2UPBHIvl+rATjlatvrtXLtMsouQyOqBg0+KcUZwrCJOa2soPKbRDuNmJTGbw==
+	bh=0193eGPgyste/2qNy3UBLWXk08kYrNi0Dew9jrb7fWQ=;
+	b=G6FVocce8gmEf1kX2s6p2DwYOVyNJwjKbc4t6XDgW9jAwyrZWtKhTLmxtWlpfdqXuF+U
+	 oJr5osC/SdhVehdo0XMvjrsRry/5Pvf75XvCq/O1IxWF/r49SZZh8tJ2DO/1OvKjKsbn0
+	 SpMGiO1iE7/18yWqYZHQ2MALZFnNQsRt1mi0eI8kX4xv47fzMPQ2CnHpPHfLqpY4dn7eV
+	 V+43KgGUOrjnDZcf+JSAkq4cNLeDVE09E33E4G4uRdENUewfe/eUYPWmQYdfOXiKVmfrN
+	 DdhY1SuI7cQ0kyJ5hg+l/1jnE3qY7YdVPzi+PRvPsBdoRJmS0Qv+m7uDCDCT4bQ66aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtSOLIoR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3ws+pTX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B6D606A68D;
-	Fri,  4 Dec 2026 23:36:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC8760A2615;
+	Fri,  4 Dec 2026 23:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtSOLIoR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 837EE1F00A11;
-	Fri,  4 Dec 2026 23:36:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3ws+pTX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F18B1F0093B;
+	Fri,  4 Dec 2026 23:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427401;
-	bh=RhP1H0gfDE6ZN+nCCOU0MdWrGh74OUCnHntgL6jsUX8=;
+	s=k20260515; t=1796427408;
+	bh=0193eGPgyste/2qNy3UBLWXk08kYrNi0Dew9jrb7fWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KtSOLIoRg2449fgmgsVQU73ivVxy/0MICFM0FWjICiMNgL6FfdcBTQOMBVevx6AWn
-	 LmVF6EwnAmiN9XU6aCj/Zo43fmL53Uq3xBQElO8y73Eg4y3s3/royTKG3ik+KXaUvz
-	 4igP4/Ws6bJwRe2gJQguBfH9e1qFQ2W2khJ647HFEwLGWcFJYlibgYckGIcO6yNywf
-	 oHuhmyVHVvFQOziE4IkOUyaAkDXGOjjSGFEW5c2olJmjQDVhwjDCWmy8FHYLHH1maE
-	 jxKuEO5C8yfrmwtfhj1uMnEWTjpT4CFMORrf1vLgvO/qNtlaCjcfcUqDVgdkfvXIJP
-	 b+KGfDq+vrHqg==
+	b=U3ws+pTXRS7OpvnZlMeMfr4L/aLU1SfJi6yxZXJJM9QTcY56P4F7zzkvPGrUIDLwF
+	 K+HssSrpTBrLgmnnCnFbbDmoXzS9YhsGGY6PMhV5XRQmIEq9Dy+JVcyUrtZVU1XmSJ
+	 1Nh135a3jjVsdeol2HNhYArVDelL6bTlfCuMR/zrBOtXpOEDeQDu/qtawX8lKzkHTa
+	 rrUJ44sTvDNm9kQBZnbiE5wpXWVDoXNVOz0SIOetYxMX60W5As2l9TmbZ4qVI7XFK1
+	 BdJFj/tC28mTj91m/bkX+N6qdCOiEpMG6rwoTzvKAErL/OVvICpQHjFB4EKECQ+/LB
+	 nM9JM+yaVNweQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konradybcio@kernel.org,
-	Joonhoe Kim <26rote@gmail.com>
-Cc: abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	mani@kernel.org,
-	linux-arm-msm@vger.kernel.org,
+To: Souradeep Chowdhury <quic_schowdhu@quicinc.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: kaanapali: Describe the UFS MCQ registers
-Date: Fri,  4 Dec 2026 17:36:01 -0600
-Message-ID: <179642739292.1649732.16213612454963537578.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	Elson Serrao <elson.serrao@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/3] arm64: dts: qcom: QCM2290: add the Embedded USB Debugger
+Date: Fri,  4 Dec 2026 17:36:08 -0600
+Message-ID: <179642739316.1649732.2402152565708136329.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261121164453.26-1-26rote@gmail.com>
-References: <20261121164453.26-1-26rote@gmail.com>
+In-Reply-To: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
+References: <20261124-qcm2290-eud-dts-v3-0-b3e5af3701e7@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,22 +73,25 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sun, 22 Nov 2026 01:44:53 +0900, Joonhoe Kim wrote:
-> The UFS host on Kaanapali supports Multi-Circular Queue (MCQ) mode, but
-> its node only describes the standard register space, so ufshcd falls
-> back to the legacy single doorbell.
+On Tue, 24 Nov 2026 18:48:50 +0100, Igor Opaniuk wrote:
+> Describe the Embedded USB Debugger of the QCM2290 and enable it on the
+> Arduino UNO Q.
 > 
-> Describe the MCQ register region and the ITS MSI parent used for Event
-> Specific Interrupts (ESI). The region has the same address and size as
-> on Eliza, and the ITS device ID 0x60 is taken from the downstream
-> device tree.
+> These are patches 2/5, 4/5 and 5/5 of the v2 EUD series: the binding
+> (the "qcom,qcm2290-eud" compatible and the "qcom,tcsr-reg" property) and
+> the DTS, split from the USB driver patches as Krzysztof asked. The
+> driver change that writes the register named by "qcom,tcsr-reg" is in
+> the series "usb: misc: qcom_eud: add the QCM2290 Embedded USB
+> Debugger", v3 [1].
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: kaanapali: Describe the UFS MCQ registers
-      commit: 4f86905b3a6ceab55ff0d5a7c4140f571edf9093
+[2/3] arm64: dts: qcom: agatti: add the Embedded USB Debugger
+      commit: 6896bfc7354f5c8184260dd55f0c9ea2f44e6a5d
+[3/3] arm64: dts: qcom: qrb2210-arduino-imola: enable the EUD
+      commit: 00ab939908211c3de17c0fa6ecddf050840c7dd3
 
 Best regards,
 -- 
