@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384801;
-	b=eLVy5Lg8niric326zqNNz4+ZM4S61QyEhtK9jFAMRoxa4aSYPqGzH2Vq4mN9zpRW3FoT
-	 sOvGpCz8pnxpwtAnqsGDP06ap6tgTnBd9AVMP/cFPcXP5M7PJuBA/uHMmMzp9aH6PqIKI
-	 +xXV8wNQd3PciRBmFrsd7r0SQKZxNwIcU21yU4DDvGU3RMf1vJuAhet3ezNomTCcrYzi5
-	 1uAr3Hf9MS0k+c4D8qS5+DCRj7/cb5NGr8amXPZ8+TG/Pm3ItmUzoe7K4JL1NZQJPyL9l
-	 3i6gufG+XQWhe2MajaJ0KmTt1vCcAdiHOpaf+PyuVGzhGjr7TpWJbgtf2vox/A5ufcw==
+	t=1796384817;
+	b=YxwQXJ02fIBJWzdLW1wvP03/Hf1+VtHMUlDIbdYpA1uhMibnte4EYUQtpyec9KLjlSpj
+	 O0Ne68vufKZ9B5RhC7PZlLkgib9A5Ptp1M1hd9u6hrSrMW0hDIoy0P3qSYSJp2ZOS50O7
+	 sqarbNDeVmoIOcM7kWFvUvWUjq+bKWA/UQMJWUd82Tho9FjMuiDN59RVkJu3Rnqabj+jH
+	 zr8+hO9isbEqQpxBFrNBUBtNUM3lNoLV/+OkMo+EoCuE9ACFgse2yO6Dprusef3z176SE
+	 pwkVLzHFmWwOuC9WiSyazNdbhFz0eSILkEpqyGR3MV814SkX+qqWGEt6I5uUwsbeXlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384801;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kccSIvpXr0vUnH7bE3d5SdZBjAdn6hSuRh4hGP+rN1Y=;
-	b=1kKA2kTLGx1cUAK6JFSepo8ICQfPtJpaLUjFHjvClBC44L2BF/cJBzotYlc0quxGx9W2
-	 ruShNkoCJ3K24vSQxwYqWJ/IiCO2WGxiQMzk23PzkaDdKm4JPrqVyvV5GncB8Ko0I15Xc
-	 DMLLi1m234FVvkOBjIHZztacuweYWEjRm8uG5QJWpEII8AV+QzcJqMCJuPRo0HHW8/kyW
-	 bhso24cf5MpNkw71pU+BhDl12VaXDfgfyTJrsqvA2qyFPsa0BIPW+A37/Thgchd3bseUH
-	 KP/U5DTSLONoq/bq9nXyl+43/k7Z0xsYdLxWt7cXBmONjGpgmeT3wBSYaTWRmVcQO3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384817;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=0yQdBx/wOj5FiRzq9/POzu0iqHg9Vb0StZLC4JQp850=;
+	b=1eT48Wc6DUgK+H1rWmz9s+pMxX1TcmzuhPR3rkPXoq9qMsIPRkwiuzNYvr7GldRgnqqX
+	 CbeffMkKvaOhfBvpcMeFRP2Mw72NOGK7SbIzShwIF1MuH6tsWy1ZtjWJ/8fkNeDjwbdzz
+	 lC2fULgMzzScc0MgXRyPPAnnyTFU5SvnDuMEx7OSYvgR42n/DtskWc9Rqaz1eOpdljiGt
+	 SflNIYX1Ba76At6+MLFBbmcO1fbvRAVa5qP5A+0lpkR3G71bf1NSSH4Qrx04kBWF73VOk
+	 AXoYfzzcz52OqDE2QuLZuiglov1KFyKDG8PyB16zodCvlv2aVTet5idJi5zKpZVyskA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=buqKstDT;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PcSvyuFm;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42C9606A322;
-	Fri,  4 Dec 2026 11:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C42C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA70606A332;
+	Fri,  4 Dec 2026 11:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA70606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=buqKstDT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796384798; x=1796643998;
-	bh=kccSIvpXr0vUnH7bE3d5SdZBjAdn6hSuRh4hGP+rN1Y=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=buqKstDTV/kmjNok26XK3uPxn+a7QSK1ic/WkUARjDBfAoYjEFQdzJFCnJC3TEXxR
-	 jSQU9q47wUJrBYAJSFj02iRUkbnznT78tEuw6B4FlWJ6fQBzizrwHhVpFBkqt0QU+m
-	 3aKmVsfDhi11ITIp7kYHe2sgB5irlUAXXgsUbhc1hrE6oqvGgihXj52zM9mtOfIu+W
-	 6nNf3gIn4JTZtU8Xj5f5cbPjSE3wjY4x1CjrH0fdjHfXiLQKpwya8i3ew+NlYHVoY6
-	 yOyNExylxbKGuM2VsZFwo1+oMDJMcpq+lyxuwy8RyJblbnXjR3f8Cx48CvUqSt2n0M
-	 fCspfQq8Y7PZw==
-Date: Fri, 04 Dec 2026 11:46:32 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] thermal/drivers/mediatek: Add efuse calibration support for mobile SoCs
-Message-ID: <i8wTZCUZPnZlzWAZh8xYdHpyqKGuvFQm63mgwsFGmLgAOFkOHSzmtnWu9VEPwbUGX-SSW-B4nxgbRQGsw6EahnEr-hrnR7KgAh_42sP0TKE=@protonmail.com>
-In-Reply-To: <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
-References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch> <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 2fd7e800c2e16275b97b3256e454c8bfd8d94083
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PcSvyuFm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796384817; x=1827920817;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0yQdBx/wOj5FiRzq9/POzu0iqHg9Vb0StZLC4JQp850=;
+  b=PcSvyuFmpaSzb7JlS1O6S01yGzYF5AiyV1gT3HCqi7/IzBvPuiCM7ou4
+   Aa+EBJXCIxacpjMaoGjZxtBpOhZ9oZvXVDvRVs5XOFW8YKgdkBKw0E4Tm
+   BG1DivuTVzqgNp61Jyw4+iPiMB5pLn/MEX4VwKRDO48UWTAmyGZlZmmhy
+   Lty0bYB71r+ibVS84FE29DqAz0qPksmkCAkS8Gwhn33V4Thm5w3csmDS4
+   amJLIlICLvfmT6FbSfsP1RQOhcQ9Jz27JkDDngfF/V7NjRWos0lu+E0OM
+   uCx/WViVSxno2u8YgmGyCfqzoGYDksXlqKKUqBW4cfAQ6HVCHfWuee2Ni
+   g==;
+X-CSE-ConnectionGUID: HtE8VphmToy2W6u2/C6Rkw==
+X-CSE-MsgGUID: 81fu7Y76RF2DwzndpYsXxw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5250588"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5250588"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:46:56 -0800
+X-CSE-ConnectionGUID: 3wp2CLFvT6qR1Zp+uIloyw==
+X-CSE-MsgGUID: BtSNwKP3T+++nyUs6i6gvA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15817206"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:46:50 -0800
+Date: Fri, 4 Dec 2026 13:46:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Dave Hansen <dave.hansen@intel.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Yi xin Zhu <yzhu@maxlinear.com>,
+	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
+Message-ID: <axKoKL6pQkHmxc85@ashevche-desk.local>
+References: <cover.1796234065.git.daniel@makrotopia.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+ <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+ <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
+ <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
+ <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,39 +103,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thursday, December 3rd, 2026 at 2:03 PM, Ben Grisdale via B4 Relay <devn=
-ull+bengris32.protonmail.ch@kernel.org> wrote:
+On Fri, Dec 04, 2026 at 11:35:28AM +0100, Arnd Bergmann wrote:
+> On Thu, Dec 3, 2026, at 16:17, Dave Hansen wrote:
+> > On 12/3/26 07:06, Krzysztof Kozlowski wrote:
+> >>> I honestly don't have a strong feeling about it either way. Grepping
+> >>> shows only one other existing .dts file in arch/x86 and it's from 2010,
+> >>> so ancient history:
+> >>>
+> >>> 	arch/x86/platform/ce4100/falconfalls.dts
+> >>
+> >> Thanks for pointing this - it should be moved to the same place, e.g.
+> >> arch/x86/boot/dts... or this code here should be moved to
+> >> arch/x86/platform/. The first option is however more common across
+> >> entire kernel.
+> >
+> > Are we asking Daniel to move it, and then basically follow the pattern
+> > that X86_INTEL_CE uses?
+> 
+> We could also consider removing Sodaville/CE4100 altogether.
+> I looked at the platform a while ago while doing some patches for its
+> serial port and noticed that it was never actively maintained after
+> the initial merge and support for Groveland/CE4200 follow-up
+> never got merged. The later Evansport/CE5300 is a PC-style platform
+> rather than using fdt.
+> 
+> The only references I can find to Sodaville in products are for
+> the 2011 Google TV, which predates the upstream fdt port, so it
+> appears that neither Google/Sony/Logitech nor the aftermarket
+> hacks ever used what we have upstream.
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
->=20
-> The efuse calibration layout on mobile MediaTek SoCs (MT67xx / MT68xx)
-> seems to sit in between the V1 and V2 layout. Whilst it overall is
-> mostly V1, it has additional entries for ADC_OE, which is otherwise
-> only seen in the V2 efuse layout [1] [2] [3] [4].
->=20
-> The downstream driver's implementation for raw_to_mcelsius uses a modifie=
-d
-> version of the V2 calculations, with differences being: VTS value for eac=
-h
-> sensor and slightly adjusted constants / slope correction.
->=20
-> Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/medi=
-atek/thermal/mt6797/src/mtk_tc.c#L326-L659 [1]
-> Link: https://github.com/NotKit/kernel-4.4-alps/blob/master/drivers/misc/=
-mediatek/thermal/mt6757/src/mtk_tc.c#L257-L570 [2]
-> Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/line=
-age-24.0/drivers/misc/mediatek/thermal/mt6768/src/mtk_tc.c#L280-L643 [3]
-> Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/line=
-age-24.0/drivers/misc/mediatek/thermal/mt6873/src/mtk_tc.c#L212-L584 [4]
-> [rva333: select calibration value from the struct field instead]
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
+There are few consumer electronic devices were available on the market based on
+this SoC. I even have a device, but it uses some signed kernel and there is
+some way to work it around, but I haven't had time to actually do something
+about it. I have heard that there were platforms with easier way to run custom
+kernels on it. If somebody finds a device, I would be ready to check what's
+going on there.
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6595, mt6768, mt6797
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Best regards,
-Roman
+
