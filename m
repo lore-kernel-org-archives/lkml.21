@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383892;
-	b=LcugcIaOUid52koFTTxW/CH0njLlL0IJwZqougu+Ow9f+cUVWb1Uafhs7dG5Zfbr5YaP
-	 ZLkFQlDNSgQuieGwZDRT656tiZtTraL9OBMO7tuU7CYaeh9c+v5cl5p6kAga+Y9/6eG7f
-	 Q5SGaI8v7GxPuBFobSkd/dT/yg8XZy2WUJ4Pmg1JC5JrdFyeM+bP0ziNqGQ1OxaktVyLu
-	 kc+2vvllUg+Ct1KuP+U+KLKlDN2bS3gTA+i6E/WdSuyjszWsg83LYkn8xuYusZ2pFMTA3
-	 aCpqhw/ZShLF61x19qEIzeesjoykg8JiGKhcWXXsLiSiAC1piIe3D6P6b/d37DfQTVA==
+	t=1796383897;
+	b=L9dXM5rQvenqEGETbbvvg0Gfqmo7PNRDW/pqXlhE+7Oq2TqPuxkUfBJHNmQDEPwoeWip
+	 sP+S8/1oi+DV1JGQi0OwBRSwooYUZWnvBUfBYVQI2FsCk29B+Njh33Sg7lyUcHZ/IcedB
+	 +LyWWkaeaW5Oq+qFRUEzbUnyZfAuh7wOjKNucj1Hb0zDnuDVVA65PKKLCgozGKM/dn0Nd
+	 6IPvTVpIPPrFzt7AB1gbYkBzNFBixfSjn7fVxkvr/i2BjSmUQ83E6fjXrZ5m0Z7n6UOWk
+	 CF7sa39uppWa68vHXbCuq4RkSdS4qj4dM88rd79ThvlKkZqHHXfYXwvBA9joBbCi/HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383897;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,90 +16,90 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=sdHfAwVsSM3RcFXjJBfo1djxmQ4t9JJY0AduxKTzTBY=;
-	b=hlst/pcgbttQ/X67q2GWKLml33NdlT0CAiyHcyUutBW1jC/xcseH5d5tlzVc8UoY31JZ
-	 7/FYO6l5yGjJq/uuMHJ60vnetv9/sEkQ94UdoyCgETkjYEgdu2N80IwA7afgvmaIQXoJr
-	 K/0p53Qusg5DAQ8bg35yku6JEV4npyTCQSeKMXvzW5rhMXeOPKS/zJcPyGelix+SDHxmU
-	 sVV5KShmSpnuL95uUyeHM8FDYnvrvdFe3ru9Y1kRnT3LzoDc4iG5FmcAmLrAgbFBAHnN9
-	 n8l4JhhAsS0JZfob28C+lnlxm04oS5wXZD4FAeeYjahcyqcV0NQJU3wfbSIsbpaXKEA==
+	bh=qOMPDqhbroLMB0KuZDtE6SlOmWdahicTpV18zHRYxXQ=;
+	b=Agrjv2XVYRxGGg2hvK64aD/JcckHOWaO+oKdUiBBRBu0LzgnONI3Em8MNTs5MQbgnMTK
+	 GnX+xDoNQHuizjZ7Ten2WxnUiFBEFa1fq6WDi5ztv520kLJd5ubRlQWENTPMK1X/Dcwc2
+	 ZPQ7XERuCRCPBVFBb1wLHftzL/7YsOBycJDL1nfCGrrJSiKB94L4E41UVfLd7tJFdUL3/
+	 9WAhF6YKUKvbDuYGXDCu05bFmN/VVoZ7L+RjCj3MfMb7yRvBAmFWaCZkNAIyzi2wtTag2
+	 LvNrR7eVNbFgH4pqgZ4QGMqfr/RbrHbpjw7vdq2H0KamEmWW7TL9iQ2sb17pkbr8gcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B7keVwQe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="OJXD/nsR";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QQC+Zfjg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eqld1q55;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5C9606A337
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:31:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF5C9606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A17606A698
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A17606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B7keVwQe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OJXD/nsR
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QQC+Zfjg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eqld1q55
 Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BIGFw2861815
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 11:31:31 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BICTX2861518
+	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 11:31:35 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=sdHfAwVsSM3
-	RcFXjJBfo1djxmQ4t9JJY0AduxKTzTBY=; b=B7keVwQeBQ6DmPKpDIOc2r8HzMN
-	qrjdwK0y0F5zBUHnH4qrHg6gA0yID1PXIxu8ne3GG1p5mS2OWra2dlkciX+kq51Q
-	MPInGCU4/Q3n77E0fOlUdQVs1q4eAH0Z25LIGJkoUQ0e+LAunxi9WhFxSPwYK+O0
-	B+xgXczE4Vm14fRsz4QaAL/+4JHqkLX7nXBJ0gPTR59K39W2KSlMWUhapak5Sd/X
-	O47fQ/A0XSYVZvNjq5PlsjFq04gCrTySB56lyquAztjt621WaqMrbffLKLADCl6X
-	dzBbTpWiMfdta95IzzQ01Z8ePy02toE0dYlIEgQml2jUmP9AnULkx5q2jBw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qh4r8-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=qOMPDqhbroL
+	MB0KuZDtE6SlOmWdahicTpV18zHRYxXQ=; b=QQC+ZfjgiICwck8iXuolUuRAlE4
+	EWlX3TXLLkujSVr/jtGlMpFpVliOkQmGADsYgYBXHNj++o+VJ3NBeFnjNY1fSLRV
+	IZwJQS2oxQ+63hh2fxL4U4839Q5NL4K/PaVG88UghbhSPqmhgZq2+5SHMuLWaPKK
+	oAJmX1CTIxltXvzRcummemovpL0q2m6zdHZQr5IkDj+x1KsMzqgELtN8DPAzaqSQ
+	jWWUuu67e3J/wz7v4Bi4dUWV6ZEF0Z4xAn20Ml7ehSMKORIPpe9iKuvXpdsXG2G+
+	mBwGncGAY9U+pgZy25Rlq+IbYLm7ov+pmaN+GyOUQ1gpv2TSd9AysoUvUWQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qh4rr-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:31:30 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94967c6d4f4so83811885a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:31:30 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:31:35 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949dc497896so87968685a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:31:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796383890; x=1796988690; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796383895; x=1796988695; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sdHfAwVsSM3RcFXjJBfo1djxmQ4t9JJY0AduxKTzTBY=;
-        b=OJXD/nsRcGdb/vmCprThfey6zzlZ3KXaeX1FAFYDjOWtph3jG1t7tyl5qV9tJFFrq4
-         H1SlkYlhSoZEAv+uHI5HV4+nuoilteYDpNr5pUOYzwU95BCTT0iHvsaYG0g8tEKu2o+h
-         VdqZTZFgU5IZEgYgS4wnDkxY0KT0/bCbmZXnWPpWNXTf/UcnCB+wkQ7yuoYBmwshIfvM
-         w36UhdH/Dgi/DZt+Ba1M2iMc3qdVpWAHzCkHWLXsJctuxI5cdX2igJsW1aatiAf2pQXh
-         PqhImfJvPYUxF7FNcVrgmKTwI8tBQLEDQtlGNEoGznvqSKE+8p4pR8VgLtXqzu7Ed0XY
-         OopA==
+        bh=qOMPDqhbroLMB0KuZDtE6SlOmWdahicTpV18zHRYxXQ=;
+        b=eqld1q55uZJ22TBEX41M4Z7s2WfrTYFjCInip7tw0L88GXNzUMlMB0Plbw4U+d8BEx
+         oo/olB4/6dI1yOVG9gw6u6KvbRG0MqmNsDY/N0TtBNxxzLoDt0YnnpIjygL00TOQiD6G
+         D2JBEVi/UYeMO07ccmbbty5PmQC6h2t/woULC7ff8B4MooU/b7I++bhkhej2B8XERzrf
+         tQ40wSaqzTKcKZTutsa6eqno6cbYqiP8NsApQP86ppmgJi2j3/KPjS0sL6+ERk8H/9Pc
+         JQp/IJhVx5kPwgfNWVZTt15Rj0zpEKzC9dq4prvMW52+/VREnKmbMR2KvYyxx6bedVfR
+         VEJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383890; x=1796988690;
+        d=1e100.net; s=20260707; t=1796383895; x=1796988695;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sdHfAwVsSM3RcFXjJBfo1djxmQ4t9JJY0AduxKTzTBY=;
-        b=in6MsVGCXoCooWIuHg7peMhSa4TqvkCCDT9DnGNeJ6V589MlAZhj/J3rNvWDu5amxK
-         TTj6aq+OcNmLpw1ZfDQ8aTm6oWwmirr8xXhfpX5nJnlwD3CMWZ8tT81RdbC6sD3NcbeY
-         pXKjdh1ZTdCBYqi9VBcRgUkw1lp/G1dMbrGYJwovSVLHp6fR3LL1QLVd8+SPkx2P3wgh
-         56DYcBzu3fzQFK3RP0YeEAgZR0skiWjODKEXcTTrdmHPUmmxeQnVytedXWuElcZ66oMe
-         dgPsOyECdpvj8l+rVbdpbxGOXR7aQrwsSsrO3yx8neL5fBWqecd9UPfIERuzU29StLUY
-         LLEw==
-X-Forwarded-Encrypted: i=1; AL+hErHwfydOvsllSFdZrPYLhaTZzNl82SA0DwZNlwI1SsKUuPitr1S/L7wJM3+48IQy+WK28dIvG1qBdsEjdfo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+twJ9LUGrR/1PQ6g/iv+PasYXejkYI3vxS7puQ85OeCCVK05Y7
-	HsdhidUKdhcbNRmZ8Wujr+wYDR1/HNZejoUtRzA5PZLDloLLES/PFcGybXZTxWV/kg57m3cooz5
-	LHRTQ9YpjTf1Wlpz44GTfDfga1GYWOdrT9hRX3usvI/HTj0KUlJ+jt4sxEVy3BrunXi8=
-X-Gm-Gg: AZFdTZfCuroGq8GdWxOeAP/g1dppAGarieSJcu/AUwlfX3iOba599cz4g0kLDmB8z/H
-	62iDUchKSo3iqVIMyZEgu736V2Sa5SyriXKRu/YKHQf2uwC/8biUgujMG3tCPuU8YbIhBdQ8m2u
-	b5nm3flBbNR9gWka24w0RJ0hqRL/ge4ZZAw7x/U3I+m2zv7fbeXeoGZfiBLapQ+JPq64HrAz9TX
-	luISGCfPrq+4jdnG6taXZpKWyHeTDCRZ76iv7bAM8yUmykF0m5BTqHIpDggc5PuYq3ImI07YBHQ
-	OtR8UyQYvd3/uPCA8p2MLGDpaAoKrCkcYYasKff1caQL08n8ehlMJRlhEWTDg4LY1CLdIvvNAQE
-	cORF4GhsFzaKOE/deJxwx2/frNcGHO5F336V29yyaYJh7OEGiJVhgsFkKvdkp1e1P
-X-Received: by 2002:a05:620a:488f:b0:949:70f1:de35 with SMTP id af79cd13be357-94a82688638mr236280285a.7.1796383890087;
-        Fri, 04 Dec 2026 03:31:30 -0800 (PST)
-X-Received: by 2002:a05:620a:488f:b0:949:70f1:de35 with SMTP id af79cd13be357-94a82688638mr236275885a.7.1796383889588;
-        Fri, 04 Dec 2026 03:31:29 -0800 (PST)
+        bh=qOMPDqhbroLMB0KuZDtE6SlOmWdahicTpV18zHRYxXQ=;
+        b=niOkEjYaq+MBNmmDAOZjn0S/pE9AsJ7e/tiYGK7fNrA2KEcy14vW1aU1lVk0Wg91WD
+         HgwyuRDL5Ud8+C+R4WiTyevmNOuwUwh8ghywJs/YC7HaKmA8ndlEGsWyS7SmONSbAGmu
+         WJWdEEyeRHLheSvNZDKNOf4V9GLN4ir2Mijuc2XThtyuJwjvqbB+8To0lSLHReUxlSyV
+         C303itX6iZaCtgA3UdYClP6nV9UnaOIL/UapjyZIbRImqPJkYrxfUO+rNHZQIClyJcJB
+         lgq5du+Ov+fk+NxXi40/wvzqHusZ8wO784Tbmw37DYYydnIn1vGjXCDvhBEIxVVYqOYh
+         SdTg==
+X-Forwarded-Encrypted: i=1; AL+hErGuI9cl1ZdQ5D/nAszKngtpMCX5dEus6Kdjn2rmdz0rr97qW5Rvynko7jaJTRL8w8JbDKzgs29fc5GusfU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8oVZH2bX2X1jvgR7rr323miN++1u7CY86HKZo4lglCxQcSkB4+
+	Z4eNczNxQkuKpA+kvo1W7SjMQ9+I1AQWS3BxOnSgH9iay8GH4ytbvkEnBWYhWo4+ESlLrbOAOGW
+	FjCXj+3RwGZr+lb4D8qbnTFWcW3xtxIUBNIZhZpM9tYgzzmJIOjHJdfweZ1fq8jw/svE=
+X-Gm-Gg: AZFdTZcgEJSWjGRj98GDPrXY4bMv6rq1k6yyOCqZ4fzN3BC3LDKvEtD+aM5FwVfp/lI
+	oi6YpkkGM+eyWhrSCIik6/6DNX98Ga5mVgJ9A1swF1oXPLS7kIpVNIyb7KjYap+NkJZd73txHDG
+	f2v1DSH37mhf3efsav328zxtGSSySSPfBc/tJie+0EBITGgO/0Gvu6Zh3zcdQAowqLlePTLsGra
+	1vHOkJh3iDHf2R7B4TDW9G4I6XT6ywzN5RdJPhyILgL0CU+6keW4/vUmav2FRWa4JT/Skp2jG5r
+	A6JzCEY+o12bUACkDypqGg4yw7JovfIOUB3Z/XXtLZ3LBMjnqiiA8ZAinvVUMggUxo8sNShJXx9
+	E8AzR85LLE7yeIVk6HONCKX6sSxjW4cSs56dNyg2IBqDeaTZqcLOPUepzEJ6KS2bX
+X-Received: by 2002:a05:620a:1b8a:b0:94a:adc:835b with SMTP id af79cd13be357-94a82f1398fmr212511285a.83.1796383894772;
+        Fri, 04 Dec 2026 03:31:34 -0800 (PST)
+X-Received: by 2002:a05:620a:1b8a:b0:94a:adc:835b with SMTP id af79cd13be357-94a82f1398fmr212505985a.83.1796383894289;
+        Fri, 04 Dec 2026 03:31:34 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm4562774f8f.34.2026.12.04.03.31.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:31:28 -0800 (PST)
+        Fri, 04 Dec 2026 03:31:33 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -115,11 +115,12 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH v5 05/24] ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI cell
-Date: Fri,  4 Dec 2026 11:30:41 +0000
-Message-ID: <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
+        linux-kernel@vger.kernel.org,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        kernel test robot <lkp@intel.com>
+Subject: [PATCH v5 08/24] ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+Date: Fri,  4 Dec 2026 11:30:44 +0000
+Message-ID: <20261204113101.1141644-9-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -133,24 +134,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Cpsq4X4D c=1 sm=1 tr=0 ts=6b12a492 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Authority-Analysis: v=2.4 cv=Cpsq4X4D c=1 sm=1 tr=0 ts=6b12a497 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=kSI3p4Jxhxt2vPjtXf4A:9 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX63mVJGZMog8j
- dUn2yFI+JmWoY6ib2aYHFgUPp1Kko7bOlCJ0f1cTXHl25U6KiteIMAPw3L5AqUoUMk65AqoHxIp
- GLwmKDuPHvA/uH6/hhEXY4Yz7KYuOZw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX56+TcwcY8/a6
- xsSFf89Z2HYcH0GxlrQrSJ+Nii1N5qDa7YRauxMqJqT82xNQtl/jVHLHTcWB3zVFzo/zpkhHpUo
- QaxCIrpWAaPqUM4LkdxG4dDzoFtC74ORkSVTM9gKYblCDAwhgsSt1e0Eh5ZQkjpgNfqPT7IOZn9
- 6gu3DLU19k2Z8V9GIpplmlySMELAnIy1QIMXufEFzVmFot4H7eJP45X1pXhHoxDTD3yia9wppUy
- PR2/ZuNMgH1l7zxfrY4fxr7L0oEh8oT+CkF4PBmSyKMRw6i1jSV+uJ3jsw9A0W9fdSfj7onKw4Q
- 7DFJqwbIyso8ejz191QmpBNJHlZRNFM7Ojy5Myzfn7Hy4FYvoZV8YSy0nqFuETivVvm1YbI2aNU
- hV3lCU/79vreQPJZL7dScLImb1SEbRIeTR/AsdQt3zGTgXGIy4PxV4WaRZEeEdjYcSf6sSIJSgG
- dkk8zdzaj8VT5cxF0bg==
-X-Proofpoint-GUID: owmrSHlUPjJ4gUyXkEE9O7uG2sUBmfRc
-X-Proofpoint-ORIG-GUID: owmrSHlUPjJ4gUyXkEE9O7uG2sUBmfRc
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=tVp_3sND4Aq6qzMKA7wA:9
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXy7EMAdZixbRs
+ MPswNpPGnV9MQuzv3TpN2uCg3q+qGMEM2R/y5yZuSBwkPYQ8NJJ4WrXHTv3Swqy0gfZtSziJm+E
+ JcTRqwqgXNQeCDWjoTLTc4MSngxJJ+U=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXx9vEjV7RCP4u
+ xMqy5+RE3/n4zG6OzfN3STGh/YIqeZkq55DTmiEQui2W//Us+G1nU6EZd1Em0ur5TixnzIXdt3E
+ 8txh5vTvdmZS1RwH6LGCsNsBReReWzzrf9/53dIT+FQu8j9cOHPpElrdVElLcBH6zgAlFAFp6J7
+ 6xoPuGAYjsv0tCtuzAkz31tWpgUq3MxKduuENReWOURGxJntmAvd0xdGQUKxB932fs9RPXQNizI
+ 3KJDigRUcOf+RmOxsZRN4vMivpnx/kxEeVQaDrFP5rf9mtJ5OAOADYzMOmegW1c59D+MkFFqDBa
+ Ny3pe17UgCdmkWUcgi1gWK40+tAugKpogaORBXS7KQnDqCGTiOJXmm9pC+zkQZHdnye7MNITnvk
+ TSX3VlURuB2DL5dNG6tMttR0AvrQDr0jWJDZabaFfA03zPH+oBHIcwQNksGGPUn9g+RPYDk2pcz
+ +QG9zB2tKN7i6UkYiPQ==
+X-Proofpoint-GUID: Bewbrf55QEWVEfKFqgr9JO7beCnjuvsM
+X-Proofpoint-ORIG-GUID: Bewbrf55QEWVEfKFqgr9JO7beCnjuvsM
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
@@ -160,35 +162,158 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040044
 
-From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Speaker protection pairs each speaker's calibrated resistance with the
+amplifier die temperature (T0) at the time, but an in-kernel user has
+no way to read that temperature.
 
-The codec now has a VI sense capture DAI next to the playback DAI, so
-boards which wire up speaker protection need to address them separately.
-Allow '#sound-dai-cells' to be 1 for those, keeping 0 valid for the
-boards which only use playback.
+Register a tripless thermal zone over the existing temperature read,
+named "wsa-<bus id>-<unique id>" so a user holding the codec's device
+can find it with thermal_zone_get_zone_by_name(). Until the codec is
+initialised, and while the PA is on with nothing cached yet, return
+-EAGAIN to hwmon and no valid temperature to the thermal zone, instead
+of a plausible looking zero. -EAGAIN would make the thermal core re-read
+the zone every 250 ms and keep the codec awake.
 
-Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261124071812.oiRgQnHg-lkp@intel.com/
 ---
- Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ sound/soc/codecs/wsa884x.c | 82 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 74 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml b/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml
-index 866c5e780fb0..42ae6d60a874 100644
---- a/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml
-@@ -41,7 +41,10 @@ properties:
-     maxItems: 6
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index abf9d88ec7a8..e5813ed139b3 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -23,6 +23,7 @@
+ #include <linux/soundwire/sdw_type.h>
+ #include <sound/pcm.h>
+ #include <sound/pcm_params.h>
++#include <linux/thermal.h>
+ #include <sound/soc-dapm.h>
+ #include <sound/soc.h>
+ #include <sound/tlv.h>
+@@ -1779,21 +1780,19 @@ static int wsa884x_vi_hw_params(struct snd_pcm_substream *substream,
+ 				struct snd_soc_dai *dai)
+ {
+ 	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
+-	unsigned int num_ports = 0;
  
-   '#sound-dai-cells':
--    const: 0
-+    enum: [0, 1]
-+    description:
-+      Must be 1 on boards which use the VI sense capture DAI, so that the
-+      playback and capture DAIs can be addressed separately.
++	if (!wsa884x->port_enable[WSA884X_PORT_VISENSE])
++		return 0;
++
++	wsa884x->vi_port_config = wsa884x_pconfig[WSA884X_PORT_VISENSE];
+ 	wsa884x->vi_sconfig.frame_rate = params_rate(params);
+ 	wsa884x->vi_sconfig.ch_count = 2;
+ 	wsa884x->vi_sconfig.bps = 1;
+ 	wsa884x->vi_sconfig.type = SDW_STREAM_PDM;
+ 	wsa884x->vi_sconfig.direction = SDW_DATA_DIR_TX;
  
-   vdd-1p8-supply: true
-   vdd-io-supply: true
+-	if (wsa884x->port_enable[WSA884X_PORT_VISENSE]) {
+-		wsa884x->vi_port_config = wsa884x_pconfig[WSA884X_PORT_VISENSE];
+-		num_ports = 1;
+-	}
+-
+ 	return sdw_stream_add_slave(wsa884x->slave, &wsa884x->vi_sconfig,
+-				    &wsa884x->vi_port_config, num_ports,
++				    &wsa884x->vi_port_config, 1,
+ 				    wsa884x->vi_sruntime);
+ }
+ 
+@@ -1934,11 +1933,17 @@ static int wsa884x_get_temp(struct wsa884x_priv *wsa884x, long *temp)
+ 
+ 	guard(mutex)(&wsa884x->sp_lock);
+ 
++	/* OTP trims read back as zero until the codec is initialised. */
++	if (!wsa884x->hw_init)
++		return -EAGAIN;
++
+ 	if (wsa884x->pa_on) {
+ 		/*
+ 		 * Reading temperature is possible only when Power Amplifier is
+-		 * off. Report last cached data.
++		 * off. Report last cached data if we have one, -EAGAIN otherwise.
+ 		 */
++		if (!wsa884x->temperature)
++			return -EAGAIN;
+ 		*temp = wsa884x->temperature * 1000;
+ 		return 0;
+ 	}
+@@ -2060,6 +2065,38 @@ static const struct hwmon_chip_info wsa884x_hwmon_chip_info = {
+ 	.info	= wsa884x_hwmon_info,
+ };
+ 
++static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp_mdeg)
++{
++	struct wsa884x_priv *wsa884x = thermal_zone_device_priv(tz);
++	long mdeg;
++	int ret;
++
++	/* -EAGAIN means no reading yet; don't make the core poll the zone. */
++	ret = wsa884x_get_temp(wsa884x, &mdeg);
++	if (ret == -EAGAIN) {
++		*temp_mdeg = THERMAL_TEMP_INVALID;
++		return 0;
++	}
++	if (ret)
++		return ret;
++
++	*temp_mdeg = (int)mdeg;
++	return 0;
++}
++
++static const struct thermal_zone_params wsa884x_tzp = {
++	.no_hwmon = true,
++};
++
++static struct thermal_zone_device_ops wsa884x_tz_ops = {
++	.get_temp = wsa884x_tz_get_temp,
++};
++
++static void wsa884x_tz_unregister(void *data)
++{
++	thermal_zone_device_unregister(data);
++}
++
+ static void wsa884x_reset_powerdown(void *data)
+ {
+ 	struct wsa884x_priv *wsa884x = data;
+@@ -2196,6 +2233,35 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 	if (ret)
+ 		return ret;
+ 
++	if (IS_REACHABLE(CONFIG_THERMAL)) {
++		char tz_name[THERMAL_NAME_LENGTH];
++		struct thermal_zone_device *tz;
++
++		/*
++		 * Register after runtime PM is enabled, as the zone is read
++		 * right away. dev_name() is too long for a zone name.
++		 */
++		scnprintf(tz_name, sizeof(tz_name), "wsa-%d-%u",
++			  pdev->bus->id, pdev->id.unique_id);
++		tz = thermal_tripless_zone_device_register(tz_name,
++							   wsa884x,
++							   &wsa884x_tz_ops,
++							   &wsa884x_tzp);
++		if (IS_ERR(tz)) {
++			dev_warn(dev,
++				 "thermal zone '%s' registration failed (%ld); SP T0 kcontrol will read 0 for this codec\n",
++				 tz_name, PTR_ERR(tz));
++		} else {
++			ret = devm_add_action_or_reset(dev,
++						       wsa884x_tz_unregister,
++						       tz);
++			if (ret)
++				return ret;
++
++			thermal_zone_device_enable(tz);
++		}
++	}
++
+ 	return devm_snd_soc_register_component(dev,
+ 					       &wsa884x_component_drv,
+ 					       wsa884x_dais,
 -- 
 2.53.0
 
