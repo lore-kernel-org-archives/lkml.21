@@ -1,55 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415906;
-	b=JsZVMSc8T6/tfnGHws+vjY5da/7eq9Qe4hIkEbNjLFtDIKfl0IYZElFMTfIKBcq+GhfC
-	 3oebKhGQfCneDvoIbsLELBtCwuTLyaleCs+thrFoz+9lwJ8+ENAZv5EYy4cP2NyblBYsH
-	 2Zk6F9iPZf5XDIjw0ROTtrrGh1/rr2v0yZo4Vxyd6+qGXe3orveGfGwE3VF4EqyZPjixA
-	 8uoZLpKrIzw7YWDZuFu9BZyjywb/3S+Culo9dS0Ja9mqJY532jKcuSSWOYeVgYR/9jBog
-	 S8blUf8K/pnCa8hEuUcq1GjOGjuwj6HvKWtHVu/V/qFHHlzzxZsEVRqwo1+gMakZwbw==
+	t=1796415933;
+	b=ErLHTpXXf0sHs18UbeKPpXfsNc3BJgoJCGFlbVzF70q6LRToDYaNjIGTLJi4W+rp8ift
+	 rF1wlG+CCb6vSvZEYgwHTUCprsy93Jigv19NCcz9E4edQR9BjWdsIj+6r78L90LKwYrIX
+	 Qhu8n8JLxzetMgmVQP+AT9lRJgWgZO2OPMgYGeVjOGxklntB03NeJa9wCisi5gav4T3wt
+	 oivM6xeTPYsCNmle2tq0bQI4gFtl92iAyNMhU372VY9uJkgr0DWwv3/5/rWImcDnou+ZG
+	 +mXj6AcP4pImd1LUzHMQM/stZ8SOr8fArJ2CMGeT7f9usmjB1JysoXwqT4MDBBPk+ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415906;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uU6ExYbaCrd4at2LQJnEAWJbBhIfb3UgGfd2zlxxZC4=;
-	b=B00yEn0HSKvHcXj5mnu5DsY2o/mvtem0QaNycgEZdjBEjaY5mtz7nUct60eLfUkwNzvB
-	 QmSSs+mFo5XVkejOqr3WyDqrenE9TX80NdpmH880G9DrBfh5EFzTiLt54og7X8wtGHr4j
-	 29993Xcbni8J7zd7GQx9Gu+QhWmX0Hp7D6uNEDIjvYkqcYVkKUOfLY+E6x8sXSeK6Y2Mx
-	 O+8Xu1n6FJUJ4wQ+xoVwl5LFUyIpsUsb4D+rpnJmG/uKTaAYJufiSJ1tah4FOBFkeI7lb
-	 JPNjItytae6RM9RujWPzsg7hAi1vbX/HlOuyf3nO9zA8VCGL+GtrkNf+j0V/vsIRM5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
+	b=cjuMqn6IbsMXcR/98SwN75pkhHEeMPZjVMoSOHLqOyyDpWUWsQw3PW4HvaRWysV+d7w4
+	 AsEIWAhRstl3SOuO5oYuOI+zVMZCyWLky2R8sPWuE5HvIKrFX/z4eWJHoJPOmyt4SeBG2
+	 q30gOdHtOw+WpJ/pNIb5zJTRJZZx6x1sLbzobbal5pvcK1R08r2NqL/dPBdJtaZhOlVyu
+	 GDBKc4xntvFWDPwWT9xxjbNAUzbQkfx0zV0Qs9xIJyZgpb69Jt2EkTsILL7Gw+Jjyeioj
+	 xHaaTG2Byp/1DHgNhPDtwIgYjQfhEIzeQRZkrcVt6hvuVAti6N523AseZIpv0n2HWaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLnzXQNV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA26606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB640606A32C;
+	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLnzXQNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CEA1F0093B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:25:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg4Pr0ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CBE1F00A06;
+	Fri,  4 Dec 2026 20:25:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415906;
-	bh=uU6ExYbaCrd4at2LQJnEAWJbBhIfb3UgGfd2zlxxZC4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PLnzXQNVIiwHbR0ST1qSP9dWHSWAs2NeaErBH9/wO/C2VikITbYRtPvFVlHsmP71T
-	 tNffA/1bqGj6BULJ8sE0Z9koiEsGqrzWBlWkjnzSDdx2DD2DR56G4cE//Novs7Fkxn
-	 clqZUo4vZeEtCrNxwWSy6iefimNQDClPeHDfCRK3m08i4j8o+r7sswW5QvhMJjDa9j
-	 FyGllIIti9TfAiE7M+maXuX3DfABuLOqzpyXOKLMY+laJycxLh3AvB/V+fHM32mErj
-	 yfHYBVzPnPOzxRtLs+XyshHcqKOCe/312sOuqhcyQkM3b6oOUxsSUKlIn0XCgMaQwy
-	 9a74U9adkWcVg==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b00e7fa033so2020541fa.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:25:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH1/chNROc1p2S/DscxDiVFY3BIjPMM0Z6aewxe1Nwkmv9crEExeaZi+g88speVynRh0WxfoGo4KyY9VfM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8susxJhfDvoiRUjMcWwVGy4QA38mZ0on5yg/MlGV9T7ILqQI1x
-	Tbj+MuHIQ4BPHmZIMrwftTFh3+d/0VBxu0i7Y60ccXyFkz+rEjQE/KOSCHPyAJdor9odgEUHpQR
-	MQVviHvIDWpr+Wc8w4TWXke0bPBoWFoI=
-X-Received: by 2002:a05:6512:2255:b0:5c1:4e4c:359c with SMTP id
- 2adb3069b0e04-5c3861a027fmr815793e87.36.1796415905116; Fri, 04 Dec 2026
- 12:25:05 -0800 (PST)
+	s=k20260515; t=1796415932;
+	bh=MqbzPq2ktdS2VPwiH+qdXvMYye7GZ9OkOjz/zeVg8ek=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gg4Pr0mai+KMLdSC7TyGwaqIdSyCp76dJwHknC51TBSCQgle1bgEtNVO+3miBl8Fq
+	 v/GlPayPB7YvUX2aV7j6duh+bEUm5iUfuXoPC9pjQq4bd2faL3hThuAHAAIarQCE2v
+	 VkrH7Borl4HVESOrmwbLCjLdcRrQ+a8ahk9au3dPfmuzT7lfViWCr+ymI0uLIH3NEf
+	 zyhc0wEtJlxB2Uoa57U787QIRwgHAHUq7uyl2JcW8Z33OC8o8f8dvI3a3NB77/d2GP
+	 d8n+vp5mdmZFK/dIxDddf+9iTrSJ08pEYVWG8hgt7doURkC1roEw5oncLVL+pRj3qL
+	 plrzVGGWLm9/g==
+Date: Fri, 4 Dec 2026 14:25:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
+	Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Han Gao <rabenda.cn@gmail.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, sophgo@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+Message-ID: <20261204202530.GA1014287-robh@kernel.org>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+ <179579169278.2788166.8963233310700352675.b4-review@b4>
+ <20261202145034.GA768275-robh@kernel.org>
+ <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+ <axGvtPcYNBXVHOtK@pie>
+ <179632286978.3916230.15353016991874586858.b4-reply@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,68 +72,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-4-lee@kernel.org>
-In-Reply-To: <20261203195529.3063246-4-lee@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:24:53 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gqci3ap5aKY8fzX5CWy5M8613mwt8AQ1FzAwgQMa595w@mail.gmail.com>
-X-Gm-Features: Aa3M54rnp7gK_8aujT_hud501lr3U3qRbUNwBI7DnNf77BgidvZAsifGzZVP8Y4
-Message-ID: <CAJZ5v0gqci3ap5aKY8fzX5CWy5M8613mwt8AQ1FzAwgQMa595w@mail.gmail.com>
-Subject: Re: [PATCH 03/10] thermal: int3400: Clean up ODVP attributes after
- unregistering thermal zone
-To: Lee Jones <lee@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Matthew Garrett <mjg59@google.com>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179632286978.3916230.15353016991874586858.b4-reply@b4>
 
-On Thu, Dec 3, 2026 at 8:55=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
->
-> int3400_thermal_remove() calls cleanup_odvp() before
-> thermal_zone_device_unregister().  A concurrent sysfs mode write can
-> still invoke int3400_thermal_change_mode() -> evaluate_odvp(),
-> recreating the odvpN sysfs attributes before priv is freed and leaving
-> dangling attributes that trigger a use-after-free in odvp_show().
->
-> Move cleanup_odvp() after thermal_zone_device_unregister(), matching
-> the probe error path.
->
-> Fixes: 006f006f1e5c ("thermal/int340x_thermal: Export OEM vendor variable=
-s")
-> Closes: https://sashiko.dev/#/bug/linux-fb387528-ad8f-418c-b2af-878f7ad81=
-af1
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/thermal/intel/int340x_thermal/int3400_thermal.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c b/dr=
-ivers/thermal/intel/int340x_thermal/int3400_thermal.c
-> index 5d70301d4a3d..7cd533414973 100644
-> --- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-> +++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-> @@ -668,8 +668,6 @@ static void int3400_thermal_remove(struct platform_de=
-vice *pdev)
->                         priv->adev->handle, ACPI_DEVICE_NOTIFY,
->                         int3400_notify);
->
-> -       cleanup_odvp(priv);
-> -
->         if (!priv->rel_misc_dev_res)
->                 acpi_thermal_rel_misc_device_remove(priv->adev->handle);
->
-> @@ -678,6 +676,7 @@ static void int3400_thermal_remove(struct platform_de=
-vice *pdev)
->         sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
->         sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
->         thermal_zone_device_unregister(priv->thermal);
-> +       cleanup_odvp(priv);
->         kfree(priv->data_vault);
->         kfree(priv->trts);
->         kfree(priv->arts);
-> --
+On Thu, Dec 03, 2026 at 07:34:29PM +0100, Jerome Brunet wrote:
+> On 2026-12-03 18:06 +0000, Yao Zi wrote:
+> > On Thu, Dec 03, 2026 at 12:29:33AM +0800, Icenowy Zheng wrote:
+> > > 在 2026-12-02三的 08:50 -0600，Rob Herring写道：
+> > > > On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > > > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > > > > flash for its own image and EFI variables. Both sit behind clock gates
+> > > > > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > > > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY.
+> > > > > > 
+> > > > > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > > > > and keep them enabled.
+> > > > > > 
+> > > > > > qcom, the only current user of protected-clocks, does not register such
+> > > > > > clocks at all. That would break the I2C controllers Linux uses, as the
+> > > > > > DesignWare driver needs the clock rate, so here they stay registered and
+> > > > > > are only kept on. I'm not sure this fits the intended use; suggestions
+> > > > > > welcome.
+> > > > > > 
+> > > > > > Tested on Milk-V Pioneer.
+> > > > > > 
+> > > > > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > > > > ---
+> > > > > > Changes in v2:
+> > > > > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > > > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > > > > >   (Krzysztof)
+> > > > > 
+> > > > > Hey Krzysztof,
+> > > > > 
+> > > > > Using protected-clocks in the way proposed in this series would give it a different
+> > > > > behavior/meaning compared to what introduced it in Qcom:
+> > > > > 
+> > > > > - Qualcomm skips registering listed clocks. A consumer requesting a listed ID gets NULL.
+> > > > > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> > > > >   A consumer gets a valid clock handle, can read its rate, but releasing its enable
+> > > > >   reference won’t turn off the hardware gate.
+> > > > > 
+> > > > > Having different meaning for the same property is not ideal, is it ?
+> > > > > Eventually that might be something we could fold into the framework, but that can only
+> > > > > happen if the meaning is consistent.
+> > > 
+> > > Well in fact the purpose isn't the same on QCOM and SG2042 here:
+> > > 
+> > > - On Qualcomm platforms, all resources specified as "protected" in DT is
+> > > really protected by the TEE. If Linux even dare to touch these resources,
+> > > the TEE will consider this as tamper of TEE security and hang the system,
+> > > so these resources should never be touched by Linux.
+> > > - On SG2042, there's no security enforcement on these resources, and Linux
+> > > has the permission to access them. However this will render some part of
+> > > the EFI runtime service unavailable, so for the sake of EFI runtime service
+> > > availability these resources need to be kept on by Linux.
+> > > 
+> > > These two behaviors are not possible to be unified, although the latter
+> > > isn't restricted to SG2042 and is common on EFI-booted embedded systems.
+> > > 
+> > > Maybe a new name (instead of protected-*) could be chosen for the latter
+> > > behavior. Considering it would behaves like the `assigned-clock*` family
+> > > when in the clock framework, maybe something like `assigned-clock-on = <0>
+> > > /* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+> > > */;` ?
+> > 
+> > If we are introducing a property to protect clocks used by firmware,
+> > it should probably protect all its states from changing, e.g., rate.
+> > 
+> > The firmware might expect a specific rate for the clock, and if its rate
+> > is changed by requests to sibling clocks sharing the same parent, the
+> > firmware wouldn't be able to restore the expected state without racing
+> > with the kernel.
+> > 
+> > assigned-clock-rates/parents aren't a solution here, since they're only
+> > initial settings and not exclusive.
+> 
+> Maybe something on the same model as gpio-hog ? the use-case looks very similar.
 
-Applied as 7.4-rc material, thanks!
+gpio-hog tells the kernel to configure a GPIO a certain way when there 
+is no consumer to configure it. Doesn't seem similar to me.
+
+Rob
