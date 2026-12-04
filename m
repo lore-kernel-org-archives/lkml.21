@@ -1,101 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351645;
-	b=jWjyWbDUbM2uV6scqud5tleFZgA+TvoVGmSJO7gjNZBWA2XKxoyllwxFv0I31C/Z+rT+
-	 wTGb2Shh6bjyR0GLIU4X9UkC8xVFFIyhuLzp1N9s6KgAFDF+HxeehMQGFCYqsUjqyN+jL
-	 TXbYbWWY2dR8M/Mkwpdz0mEh261pywdeviQ7AwdOF4yPMY48vqNEPzsgkslVg43/gf35N
-	 ykhg0WsP9/45ittQN/NyaRGPuqyt7zW9qN6KSbb44IyLwSuCO6d7CWlRR6H3E7l+343Kt
-	 lKsyG60fHfag4sI4GvotBKGrAhJF2DMD0Ck+dbbxp7JfYplM29OIj/2k5LwkweEfjnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WptxTMGgN7Vi1bGqrneJ+n1OoWP1RDU8OlX8J6a4Kvc=;
-	b=WDHoPzMaJKitEBM6SVaBNyb+L7UXGcaKjTerWiCQuUWSeA4qkNOFlkNuGxDpz/6k3pR3
-	 baOgoy6m69E1LgP3TKwXHDMl0BQBSUyinGRH11dUHKonUeixzexeaVQB8FHt13cMyuBmd
-	 WcndtNznOKNGyax3rkaZRXs6G1pGHpa8OlmmEOYNEFkiMlj8lA4T9SICkNCy+Yr2zxUmS
-	 K+DSBY5N0UM74HWYiT9rArtF/uaykzREH0QFmaOrBZc/tnLKIo6zKFE3gZMXFE3XYu0IN
-	 on/1Vng+bhXghsXr89r/SvmfZoXELMpGKYmCLN+ElSho/ZtC8gx/QcrMHSDXzze4f8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S95Yu0tB;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796351672;
+	b=K9UwVYBqK/BNKUJYkBkTT77EM8FHOI0WGJ3qOiA8VFFuedScmS1ic4CxDqQpMeQ27aRG
+	 Caig2r+89wLzmvsncpW8q3qDV6JUu+k7234jm6s2z+lHozJFu+yFXyjxkvb2X8U3b2hbj
+	 zyJ72zS8yAcSrFi3+CQpsitArZAxUijjLq0s73WO0/CDflBBEvPAg7L/MJI7rhwPfPEjH
+	 3/A4suO41qDOvTj6H1h70tYEF/pOCKXnV5cuOl2YfUZyJ7xv/Nk21IiGW9zk97oeRaakN
+	 q6NGiLo0x31Q6q2FUOvGI+vjP8dnmaeqV7PP40AAMZGYGMxNmMuBgzSTr23TNatNrGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351672;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=j6yB9IYYLRb6V0A5wis8NpjEaLbZIf12CWCDZT0us14=;
+	b=axJRXh5AV/iByyROKozUm0N4S3eNUS+Rw04CX8e0ByigArSUIr2rH6dxkVORuam6otra
+	 y+jSQOISViE4mP+83dIiLLTEyjoBwyg1+SfdYN6lmnGwJzRjYIb76L8apOXKJ2YqQwQ7a
+	 ASXJ6V8xTVBv0qIq6XI0Ovf7YQmVeEg5AgE20IVZMca6GZv1iaiZpTgw4RoP9NjocCfMs
+	 k0FKydewEC5z+VMZUt0KWk+Y1H0tOFLMsRmq6mVPy755g92kGMSEzb/9yHGbqtoqLK9ZH
+	 gl/qAGABGB2rb2dofMmsWe9DTyPEm4F/Mmwi9fT2ib5TG8SDCcDfALkqWwNU0ePMCwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SEZ1jutt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966E5606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 966E5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF378606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF378606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=S95Yu0tB
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2efe591a1f6so2025645ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:34:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796351644; x=1796956444; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WptxTMGgN7Vi1bGqrneJ+n1OoWP1RDU8OlX8J6a4Kvc=;
-        b=S95Yu0tB33YYHuspqbeiQlx80IYnZG9zgGUU5H+zS8uuLzpbsvPA2qx+AK3law52rF
-         vA/FlS49wu+uzXCJ3YOgBgHbcEN5h6RlPe01czDIa+th0j0SOdefcyMJRUhO+mZsGGPp
-         qx0OokqKayYqF3SNHNRFadqUTEL61VhnmNboXXeVpUFFe/Zn+ZVf73g3q1KTk4fsdnc4
-         e8Su2gOZUbcN4n1gXzXtEgNSdXG97o7+HU1tNtmbJT6k3VBWsClS7WuI9aHcwAruKOZd
-         IiQU6DLC0osQztZkyh/YeikpliUjZRt1P9MXBwewj11KjZFZPJ5mcOqx3P2vy1PGqaHI
-         ylsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796351644; x=1796956444;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WptxTMGgN7Vi1bGqrneJ+n1OoWP1RDU8OlX8J6a4Kvc=;
-        b=xsRqOpiv9zA2ibz1uNf+hsZJcS4R4XpE1AMGQqBrj8PzlkH/xzcb2yNCuDDc8rCT+s
-         icCE973Po/gfIdO51R4mcua3eQuBp/Bj2BS+Wo/Lk/54OK4fFk5l8AKGM3NKsNi+Hz7Q
-         PL8OOOEj/nTyXdt1e46Q+y9DTlhp0DMKWUeQ9ma0pfIcyt+0O05zK6w3YBhjv2Hp5Ht3
-         zS4dC+huQxkQC8RCg6zniB68lbXs/HIunm6FcQFpcFvyQ8kTeGNfPPpqFPytmkxs7S6v
-         NRGM8txh4sDLFZU323bEB6q8BDGRXHTdNX3xS0ibCiYwHAYgL7fplal+IbZxp703WY6A
-         ZOEA==
-X-Forwarded-Encrypted: i=1; AL+hErG+PmewrMtvkb/29CXvnWsZwlHl86nMQgSJULBfctr84OqPKloWmVlUcXu8i4j0GOH+UbZpTsU6etn/w8Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Jr0UAoOBt7P7otMnJgoT7uJv+6pBF6KakGnlTQtgV1PGjUmco
-	rzU5Caj7FTu3xDowqs//ni8PkQf3kSkl9UdELhyoIymCK7tZuh+y6+zyM3RO95O3Z58=
-X-Gm-Gg: AZFdTZcfGyRrVcE2+qUikwJ+gNTxb40/sOsybl1uKD7eSzPKMKfl04L0HkZm7RDgjda
-	0S8HJQK6aIZCRNRoadFOXCHpsFyIF1PqOiPz4hGoJSEUi1DzU/kkVoMhE0OkLam5zZRgkW98iz+
-	F8Rmr8NXytv8kXYIGYRNuRxnxltMFxmgm6yhFothjSY6QuKolQb/gmPV6oDDtIDFaB476vZq/f/
-	t2TV04ZTO1vt7QvxnQVHvPlvu4ZwFnMOT7CxbfyO7OmogrlB/7GWKHtLdhpq1rFhoAKRMQYPmXM
-	vee12GQjG3UECx7AAL78PJdYXUfGJpSfZtPEqxHMgEFVhuvHkuxzY6dTiXP1t8yaYq38NlBjmwC
-	yNup6G0186iUTCxBFagZ++/AqOeFwOAtSfjwMAFtEJGM8nm/DFPOhcP4KdXTA6ZtlweXiITn56z
-	ZK6ZwsA3AFhienLUfXsHNTdQ5YL39VHLmBQ2VZ2vA7AGvY8MCstNGkumDIGueKsfnkxKItnuqoL
-	aMSGuj0RfoSoRp7AWO0e8dOBark9xaEuuBBjBeX9XUowIjTQr8/GHYjFzakluuLqdBH10afDXm1
-	6lIf1Hl+tXe8PKXnfz8tFQybu2xeRdImB7+kxdsEBg==
-X-Received: by 2002:a17:90b:4d0e:b0:3b0:bc3c:3e7 with SMTP id 98e67ed59e1d1-3b5e065796emr478714a91.10.1796351643859;
-        Thu, 03 Dec 2026 18:34:03 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:55::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm6875802a91.9.2026.12.03.18.34.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:34:03 -0800 (PST)
-Date: Thu, 3 Dec 2026 18:34:02 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev@vger.kernel.org
-Cc: michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	pabeni@redhat.com, kuba@kernel.org, edumazet@google.com,
-	davem@davemloft.net, andrew+netdev@lunn.ch, horms@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v7 0/4] bnxt_en: Make RING FREE more robust
-Message-ID: <axImmkblZClXc2pc@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev@vger.kernel.org,
-	michael.chan@broadcom.com, pavan.chebbi@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	pabeni@redhat.com, kuba@kernel.org, edumazet@google.com,
-	davem@davemloft.net, andrew+netdev@lunn.ch, horms@kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261202185628.847699-1-joe@dama.to>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SEZ1jutt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796351672; x=1827887672;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=9btLu6vO+aF+ypfrD9Ht2PN8yL1y7N0SsmYzkFkhaAE=;
+  b=SEZ1juttSxAsQjKD/5D06gQ2rR41CmYoTVILgvGhSC0AOq/x8N46PoE2
+   Yhs2lZ5rHlL0tIbujyP8SsNl3PBUwtnDwH0YG97krSDWlLpH6Qqd8dtDh
+   nB+TbYE/tsgrSxqcAw04TabZe50g81n1nDTQa+qKYMJ4BONEb0PDIz/EU
+   u62nFfeOycCAaddUE4kXSxaF8F/PMRc5ZFe0lnSmWX5dsceLtarAveCfo
+   0IgcVuyOPdxqp1mlGZ21RTSM0XP5BXvhbhc8782J87YZRnwdUdL+fCQMk
+   9Aw9qHryiVgcQ8pM7ZfFKuxqnOaorOxeGZERWZ8Bi1zKozbRGg9mgH1tw
+   w==;
+X-CSE-ConnectionGUID: bjn3MdoASRa7yDkgm1SwKQ==
+X-CSE-MsgGUID: qBp35dXhTg+5MYr8UZaEcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="9714"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="9714"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 18:34:31 -0800
+X-CSE-ConnectionGUID: dV5NCHGaTJeMcn+XezCFVA==
+X-CSE-MsgGUID: yTrFqaLaTZ+n6/FNXvrypA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13797809"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 18:34:31 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 18:34:30 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 18:34:30 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.56)
+ by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 18:34:30 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kjE13yx6PwWfl6HgM+FfsOmgqf3cU1D4RviVLjR5SThWCxIElKo9RMHsZEpXVWWxHnwwlX5N4L6G5IyB6jWxOyPosCkVap4PIhJGctl7HmtPNAKfvzbdQ5Q9trDwlreELH5ngivkPiS+0IGkm7BHrpfx7n/+JlF8ogbVQiW4u6M9nfFhPRAV/WTrvE0EqeOfR4M7zcD31+K8yn/+Jm0rt48zmRoxG2qbDPj8e7l7OktDqVTkwh3XITxh81WrvUR2eoZYFoS1vgADVGd0ue2KurXbr4ZPCPz8QVrun2xunAu7yatsbjwr4g7BZxLGQPw2WBy2BU77fOy5BSAMmpOlKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=j6yB9IYYLRb6V0A5wis8NpjEaLbZIf12CWCDZT0us14=;
+ b=yChFAknZOoJIIHoO4o2/4MYsqgX9pFq0gPL+BSxk/SSaeRszbW0zgfVC/gc+yWR0LoG9pGpgYOyZkr1fXnIihy4QHGDU3IXuOx+/kwFp0+H6eP7k/uaY6egGt3v7p8rCd7BvrLQHAwRRrCA4NpBPTT+aD6l1xBEL9CMLg6CaS4EtisibVDZ4O+rmEsY65QkEpGYazkV+bOdHF6iWnD+MYZP8t3CzzQ1D0g3Hv+Dmx+VrStkQE15drn8mLXPoWkGNOmug4+d/2DehxJv0T+zLU60ACRka9eY48VWW/rXwaqQFdj86X4/uK5osKuCEdGLeWACkhmKXhk6urbtiVborng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by PH0PR11MB4887.namprd11.prod.outlook.com (2603:10b6:510:30::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 02:34:28 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 02:34:27 +0000
+Date: Thu, 3 Dec 2026 18:34:23 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: <zzjas98@gmail.com>
+CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Ira Weiny <iweiny@kernel.org>,
+	<nvdimm@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] libnvdimm/security: Reject malformed security commands
+Message-ID: <axImr9PO4g0VDYAs@aschofie-mobl2.lan>
+References: <20261203-b4-l936-v2-v2-1-75186c6af4aa@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-b4-l936-v2-v2-1-75186c6af4aa@gmail.com>
+X-ClientProxiedBy: SJ0PR03CA0026.namprd03.prod.outlook.com
+ (2603:10b6:a03:33a::31) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,39 +132,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202185628.847699-1-joe@dama.to>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|PH0PR11MB4887:EE_
+X-MS-Office365-Filtering-Correlation-Id: c6bb5e38-ba48-4cad-7bae-08df51af1daf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|5023799004|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|56012099006|10067099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: wvq6cBg4IaZ3bvD/FpcLX/e8QIaGxrZXz4q6nqnGgTa4yp+Bhv6VVKcxWIeSiMIxibWyPw+Q0rH/Ri3lZaZZ8udJq14rx1iGZnnwxQc34PAQGKPuzVWZyIY2/0dFUBbWsA9seihk56LtYhlOy87XapkGCkoSdOPNaV8ute14bfUZ+cAjEZD03tuNP3fVSDeZK/xna7Z2dSc9n+gTN6MrVd+B3kV7MI1+u/9bHWzzqS97WUbjR2sAHNSa0PY5s6I/0B0vIYj7qti6TmAS56Y4NnJtBfR1zzt7u6NIIl+ozrY/qYg74wj10i5ytgvGOA64oolBLc2kGIIpgl3IJ22UrXNeiWA+8MJZnXb/pK4EhNY0ujvxSb9RNTecKuCIkBKhS4qnXgN8dimDb/Yk2imLFG+sgTT4yyD8CVizAeFwZeTpUaVyZJkpXjtlZzmuv/1nSjiV6lo9qQ/hjDsX67KrUAyoVIVvyC+DRp5rx2hGiHb08L1D89O1iP/tzkCmeXLQAMrvh1AlfKO1Q+A0p+U+2X2mRUYWIwOiZcL81DmXUUtum3Oxqr3q9+ksmnoVn7ZLcDgM7S3H1HDhx3ArwPkt+N8Xzl6SwYydEqfl3uTkMzQq4fHbukAQlG1kwXhKOEVu
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(5023799004)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(56012099006)(10067099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?CGf02yngmBXdZDvUy0IfypcfbOfZjE7hJZusiQdUWti4ZILQ7CZIuPbvtS6/?=
+ =?us-ascii?Q?q4YMl29KST7KVmI2MNgrnMp8tXAAJ4AaolZuNOLk/GOa4kSmG04Ptrgrgxid?=
+ =?us-ascii?Q?P0JUr17hDW6SZrVEzdz6JGVtA+5/VwDvIB68n4xoIN5iB5+cHDGGPWO8CnSP?=
+ =?us-ascii?Q?lykhVSyjefhRjzLp4giICekk/MKUgpsclWFaWwvlqXBAxMvD5zSm33+U7NpI?=
+ =?us-ascii?Q?IkAsQqIvFyXYAYiB9SfWd+KqBizZHTsTq/eB2KnJGbRfbDzRSCoeNTLx0ADj?=
+ =?us-ascii?Q?6j6oM8qtOziGvdq1Dhugrne9lNq0qHrN/PxakB+VzxaEANWoNmkYoYx3zG5U?=
+ =?us-ascii?Q?kJy0LxNypsDeqEktE4ipjYQKMRBLUSCqbHjClG+bKNlCt3R8RgqThK9ghln3?=
+ =?us-ascii?Q?ZUsOXLXwaOZqtnEsx2Brmp4Hz44hdX2QqrkbjW36gDJp2Bp5lr7s8em6qyWd?=
+ =?us-ascii?Q?OOCVgy+XfN+0xsa7IQLqZc1T90XP553jj+ab5G2MWdDlPuWUTE1d270YxR55?=
+ =?us-ascii?Q?dnh2tW7w7WiJ7dHzQkOIZGC3z8TCHSwB+NjCL9KL9CgVEL3YHRZs6K5XIU5c?=
+ =?us-ascii?Q?xlOmTtpuUFS6UoLG9GxKG5Ekm78hiTij7h2GCGa7joi60c80oeTR57xIJ8ki?=
+ =?us-ascii?Q?Azx8eTB0zRcIOSvJPI7q4XcG0a580rre2B+s3zzgPem1ePpPsbO9T+Vw0SPJ?=
+ =?us-ascii?Q?ldIrQNPn/mV/5w+bIbTEu6nXeUjoxA4Y50eqs01OnmYRZ02lcw2KfYPQLesE?=
+ =?us-ascii?Q?xON7L3t4QxvGUfB+Mp8G+Pp51rEFvUJVqyTYHuu34bP0rtby4gr1XSi3CY0i?=
+ =?us-ascii?Q?NCSAcnWnLlUfDqtbuWohfZnFHkix+RMVlpB/bu7W4teuBXqEkbmilWDMrd07?=
+ =?us-ascii?Q?epcCDCRvoKFegTKJ9qmpNnibfvSKjX6RYWLchlqJ0HhCkyNNbsmhUxD0lcT2?=
+ =?us-ascii?Q?DzjFEZG/k4HbUd/Hg86kgKDokVU//tT0pLJiLJgyDhnIHVbwUxKhd6bCaMbk?=
+ =?us-ascii?Q?FpgSJk9tofcvPOv6X4zHg0TRq2OSepIJ1CVhgpn7lX22DyVv0lG2rwSOkhi0?=
+ =?us-ascii?Q?b9XsUFbXHTK1R4d0i8HvXlSN2g3mY4lXdVJSV9Kq61v7VFhJjePM44lntTbq?=
+ =?us-ascii?Q?P0c3m0YXuVBh0BANOvHc8T26qvDpSPsQMDAIpKRQ8L9oHvaKLENCLNNlaz18?=
+ =?us-ascii?Q?aPjoq57Xsj8CboQ+/W2ua3jsfAfE7pBqpSn/mvGKNqlhSmB7IazM2ck8lApo?=
+ =?us-ascii?Q?67IZA8/vrKpAA2iv1CH8slmgmusohpi/QI9PFud9Im656KZIZBBpEVtvTzq+?=
+ =?us-ascii?Q?qlekTZfKui97c+SNJOPTt6+uOmW+pdpIoPabioRBFhwTDziNNkMTgNwTTac8?=
+ =?us-ascii?Q?TLBHL9V4CYzTJdcdHUR98K74y+merqvG/rQnQhYiCnHhS40NPdjeCQb7Rxoe?=
+ =?us-ascii?Q?IEHyhENRkJOsErvgCeCSf8MVnabbhzxkfkCmNoBXm5omY1taL/WI08jesxSf?=
+ =?us-ascii?Q?yXjoKXgYXKdbA3a3Pe51RELRRNNbrTzI6gq/mgDU1s3CWpIn6NpGCi2vbv4k?=
+ =?us-ascii?Q?kmQPYQNR9sM75OMOVEHNFkSk6/moLc/xv0YEZ8BTjH/hh07S1ZKsjEiIPcP3?=
+ =?us-ascii?Q?asxaO04tohv/UGDb7ZrfaczQpLLbrJPnSmWbaTd18DmSb6UHoqjh5co8SyDN?=
+ =?us-ascii?Q?TDHyI2xFcYkOIgjiQeXi1oQEI4KMQxBMTfR9VqAI4JiLIsRvlWRIhkzBFyVy?=
+ =?us-ascii?Q?g/UX1zrQPFe2WWC0n21pI1I3hvT6CMs=3D?=
+X-Exchange-RoutingPolicyChecked: IfZio9oAqiU24UcrZUElbMp06ATTPRxkwc4OHbScsmHU7Xrm/pKvEu1ylksi4zedD7+8t2I81Cjno9YGFL/eeDvbbjktRJIIUYj5vpqseyUeNVfmTLrizgqVjfbTcQcSvTBmAZmo1q+iQ0J8PgLaH9rCEjAc2duTgw0T+bIqC7QVcNFRHe597FAfABbr8vpSE9br8/RP+xLaZJkzNAhfaOyP2WkDUTH7ZpUhYt27ShylBD9xxNfbdyN3ydeqphK0yfyC+UPA0Gel+mQdkKOk0n4VbHfwHi6EJ0Gam1cc7ELpDKKhjHh03OOSI0RXXf6+u9Ouq0FV088yHbTfNUVUOQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c6bb5e38-ba48-4cad-7bae-08df51af1daf
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:34:27.4415
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JQLXI79nY/0NXU6Tms1WKlUCZUz7vQi7UrfNwvktYIeAPsNYkKPS1O4d5AzCf1yqF+JEYoJ405KLVWvWe7ZQ4vsVKroJg6BrJK/mLNYbfHg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB4887
+X-OriginatorOrg: intel.com
 
-On Wed, Dec 02, 2026 at 10:56:21AM -0800, Joe Damato wrote:
-> Greetings:
+On Thu, Dec 03, 2026 at 04:41:27PM -0600, Zijie Zhao via B4 Relay wrote:
+> From: Zijie Zhao <zzjas98@gmail.com>
 > 
-> On two production systems, I saw the following dmesg pattern:
+> nvdimm_security_store() parses writes to nmemX/security with sscanf()
+> and only checks that a command word was found, so it accepts malformed
+> commands:
 > 
->   NETDEV WATCHDOG: transmit queue 0 timed out 6073 ms
->   Resp cmpl intr err msg: 0x51                  x20
->   hwrm_ring_free type 1 failed                  x12
->   hwrm_ring_free type 2 failed                  x8
->   AMD-Vi: IO_PAGE_FAULT  x3
+>  - A missing key id ("disable", "update <id>") leaves its buffer
+>    unwritten, and kstrtouint() parses uninitialized stack.
+>  - A key id longer than 10 characters is split in two, so
+>    "update 12345678901" is read as an update from key 1234567890 to
+>    key 1.
+>  - Extra fields are ignored, so "disable <id> 0" disables security.
 > 
-> Since v6, I searched our fleet logs and found the same pattern, a TX
-> timeout followed by RING_FREE failures, on two more hosts.
+> ndctl always writes complete commands; only a root process writing the
+> attribute directly can send these.
+> 
+> With CONFIG_INIT_STACK_ALL_ZERO, the default where the compiler
+> supports it, the missing key id buffer is zeroed and the write fails
+> with -EINVAL. Without it, stale stack bytes that happen to form a
+> number would be used as the key id (inferred from the code, not
+> observed).
+> 
+> Observed with nfit_test under QEMU: "disable <id> 0" and "freeze 0"
+> succeed and change the DIMM's security state, "update 12345678901"
+> fails with -ENOKEY rather than -EINVAL, and on a KMSAN build each
+> missing key id write reports "BUG: KMSAN: uninit-value in kstrtoull".
+> 
+> Split the input with argv_split(), require exactly the number of fields
+> the command takes, and parse each key id from its whole field.
+> 
+> The missing key id case was found by an AI-powered code analysis tool
+> that is still in development.
 
-Aright, I think I replied to everything Sashiko had to say. IMHO it
-suggested some changes that are good for followups in net-next.
+Thanks!
+Reviewed, tested, and applied to libnvdimm-for-next:
+https://git.kernel.org/nvdimm/nvdimm/c/182f43e35f38
 
-I suppose Broadcom can decide how to proceed here after reviewing Sashiko's
-complaints?
+I noted a couple of very minor mods upon applying:
+[ as: link unit test in commit log, reverse fir tree func variables ]
 
-Making the free path more robust turned out to be much trickier than I
-originally thought it would be.
 
-I think if this series is not acceptable, I will probably abandon this work
-and move on to other things, so I don't expect to spin a v8 on this one.
-
-I totally understand if this is not acceptable as-is or has bigger picture
-issues (e.g. do we really wanna disable DMA if the FW misbehaves and make the
-device unusable unless it is rebound ?).
-
-In that case though I'll prob move on to other stuff and keep my fingers
-crossed that the FW can be improved instead. Either way lmk.
+> 
+> Fixes: 03b65b22ada8 ("acpi/nfit, libnvdimm: Add disable passphrase support to Intel nvdimm.")
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> ---
+> Changes in v2:
+> - Parse with argv_split() and require an exact field count. This also
+>   rejects an overlong key id that sscanf() split in two, and trailing
+>   extra fields (Alison).
+> - Rewrite the changelog: configuration context, what was observed at
+>   runtime and what is inferred, which tool found it (Alison).
+> - Add an ndctl regression test, sent separately as "[ndctl PATCH]
+>   test/security.sh: Test that malformed security commands are
+>   rejected".
+> - v1: https://lore.kernel.org/all/20261201-kbug-l936-v1-1-a2e78263625c@gmail.com/
+> 
+> Testing (x86_64, QEMU/KVM, nfit_test and cxl_test built from this tree,
+> ndctl v85 plus the new test):
+> - nfit-security.sh and cxl-security.sh with the new malformed-command
+>   case: both fail without this patch (at "update 12345678901": ENOKEY
+>   instead of EINVAL) and pass with it.
+> - Whole ndctl "ndctl" suite (54 tests): 40 pass, 4 fail, 10 skip with
+>   this patch; without it the same, except nfit-security.sh and
+>   cxl-security.sh fail. The 4 failures (cxl-translate, daxctl-famfs, dm,
+>   firmware-update) and the skips (mostly DAX tests, with CONFIG_DAX=y
+>   here) are the same with and without the patch.
+> - KMSAN build (clang): the four uninit-value reports above are gone
+>   with this patch.
+> 
+> The fix, this changelog and the ndctl test were written with the help
+> of an AI coding assistant (Claude Opus 5.5). I have reviewed all of it.
+> ---
+>  drivers/nvdimm/security.c | 39 +++++++++++++++++++--------------------
+>  1 file changed, 19 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/nvdimm/security.c b/drivers/nvdimm/security.c
+> index e41f6951ca0f..07f9026a8371 100644
+> --- a/drivers/nvdimm/security.c
+> +++ b/drivers/nvdimm/security.c
+> @@ -511,35 +511,34 @@ static struct {
+>  } ops[] = { OPS };
+>  #undef C
+>  
+> -#define SEC_CMD_SIZE 32
+> -#define KEY_ID_SIZE 10
+> -
+>  ssize_t nvdimm_security_store(struct device *dev, const char *buf, size_t len)
+>  {
+>  	struct nvdimm *nvdimm = to_nvdimm(dev);
+> -	ssize_t rc;
+> -	char cmd[SEC_CMD_SIZE+1], keystr[KEY_ID_SIZE+1],
+> -		nkeystr[KEY_ID_SIZE+1];
+>  	unsigned int key, newkey;
+> -	int i;
+> +	ssize_t rc;
+> +	int argc, i;
+>  
+> -	rc = sscanf(buf, "%"__stringify(SEC_CMD_SIZE)"s"
+> -			" %"__stringify(KEY_ID_SIZE)"s"
+> -			" %"__stringify(KEY_ID_SIZE)"s",
+> -			cmd, keystr, nkeystr);
+> -	if (rc < 1)
+> +	char **argv __free(argv_free) = argv_split(GFP_KERNEL, buf, &argc);
+> +	if (!argv)
+> +		return -ENOMEM;
+> +	if (argc < 1)
+>  		return -EINVAL;
+>  	for (i = 0; i < ARRAY_SIZE(ops); i++)
+> -		if (sysfs_streq(cmd, ops[i].name))
+> +		if (strcmp(argv[0], ops[i].name) == 0)
+>  			break;
+> -	if (i >= ARRAY_SIZE(ops))
+> +	/* The command word must be followed by exactly the key ids it takes. */
+> +	if (i >= ARRAY_SIZE(ops) || argc != ops[i].args)
+>  		return -EINVAL;
+> -	if (ops[i].args > 1)
+> -		rc = kstrtouint(keystr, 0, &key);
+> -	if (rc >= 0 && ops[i].args > 2)
+> -		rc = kstrtouint(nkeystr, 0, &newkey);
+> -	if (rc < 0)
+> -		return rc;
+> +	if (ops[i].args > 1) {
+> +		rc = kstrtouint(argv[1], 0, &key);
+> +		if (rc)
+> +			return rc;
+> +	}
+> +	if (ops[i].args > 2) {
+> +		rc = kstrtouint(argv[2], 0, &newkey);
+> +		if (rc)
+> +			return rc;
+> +	}
+>  
+>  	if (i == OP_FREEZE) {
+>  		dev_dbg(dev, "freeze\n");
+> 
+> ---
+> base-commit: 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2
+> change-id: 20261203-b4-l936-v2-08b2f20f6c84
+> 
+> Best regards,
+> --  
+> Zijie Zhao <zzjas98@gmail.com>
+> 
+> 
+> 
