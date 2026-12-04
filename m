@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349483;
-	b=N1EoAcjgcUeZilXyK6TRQDUBxtuk1XitNa+vm2ShuxtyYv3nGZ1G35JG0DIkbHTMjAOc
-	 6Arypb2f8gA282qibzLb0xuMf1RVw+Sgh1QcS97b0AxXLL6X4xqTS+88yeNJjOR1qyu/3
-	 TbOSnVdbFtqophnBOFK9Aak5QtgFuKQZIewbdkiCgZbiYRzmTYFWTTXt1/ENEGafS2dpe
-	 adxfFolT1hUWwNZcesU8oKQN+rseni6OqmdRJQiZaOF2I39ztgvk6nYrlEBbEoeN13b+L
-	 b0zQneN/7OZI2db+N+rHQwq8EPmpuzeR6m423Fht1B0Yc9Nc2xp1nMUbOLAw7RyRxkg==
+	t=1796349536;
+	b=PGCYoN9zh82rXECwPUV0smaBk1Oo4ZqmL+PjweGMsm+SbMfuJheCVTr3An/nidKrDJ7u
+	 7DecJ6xwvxpP67aeg4dIZgLVg6ajaXBKXQ4MEUE5HnPnZ1/sHYCUT4PmYiit5DjBzKpIo
+	 WEB3oYcNThwOZrCULecw/zYoB/T4Ic9JtJILdsQOuxbUtzR8emEaDFc/U29HNQdNC1MeY
+	 nwxBb6EJkdz6a/j7TXwHtrTOOh+SgIcCSKcrcb+uVqVtNl0+58swbaw9qF8+n0wkAQJCR
+	 Z4ODbLUdqWoloPqhpNKFINycENSMECI8YMnEPs0nhi9BPXTddKfD5L6YJlBWS1ijJyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349483;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uUndaqY88ecN9rEAtez0I0pAoECBdjcXe3X8D88rdU8=;
-	b=1EBKcPgyEhufwRWgAgwi5+wb2U9rZeM07cVtBqBTZt87rr9vBTRXOCNDI3yqMgLH0gTz
-	 viDNbztevQU8eJIgjWi1aAqXvOsXFzunAyOkZCUDg28IP1k6hiGSncHb6iloEOzYx7jTA
-	 R7UhGNvD0SRED7QdMISGMN0ZrZi12FKA45qEs6UxRBuT1tiI8Xww3DKf9eZBrq7F+sSC7
-	 HzwH19bluwanvczF3rmrNZSemBMqi1rP4yuHt/sRRhfG3oJDSJurrWSITMUD5xrLZm1kw
-	 VXhmekbRY7eGrDWlov/FKrrQEWR6pPeCFo0GZlLyUq7X5vzWcm2ZCL69PoJOsl8PjBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349536;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dfn0irGp3pYN+6DkW25vQTOCGp6D8JwgNrUwqf0Ye9A=;
+	b=KMKx+ZnHFWX6NMBX+7EdJLUOYDzfmE5nBU18PXun09W/xhN+zu7o+GvJMkrGwPtyk/Lv
+	 CVENmXQCuhSFxn9rKBk6SMMj5+ZJom9RQS+/0N1wJYGzqMUuiGXKeDvkZNx1gluFLJxcT
+	 /uWcQWBK9nCe519M9thEDhU7N54td4HzC/AjURjkfAU8xX2+6joBioHnYmw4q7krHMta4
+	 0AnzqvsKbOXW+0fJC3cDyxr7LHC8SdULVshmRd90iDFUAO+RTJDBvDyJ2jaqAvKVWvNkO
+	 rjTnYecMSDnF0wA522rjTPJZOimUhTE6CRWzA4Gw9Z8+MvBnuGZmA1WGB6saCXTcxQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BPDy544w;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=CHuMeWWJ;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D15606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D15606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D914606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D914606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BPDy544w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uU
-	ndaqY88ecN9rEAtez0I0pAoECBdjcXe3X8D88rdU8=; b=BPDy544wCarEn9Cg+M
-	sqPRXy6QKAzxO8eJBU1lA4y5jWQOz4dd5shDHhz/hyCwu/kvyS4WU/NhCYwNHaXV
-	YWHrcZWFo0E4lkdC+w1KXMERm0j87mg5+5E6KmsVC/B57hJI8bugxCYQRJ0zka4j
-	zyXkJIGXMui0jXEUgHtPtn+ww=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgD3_0YPHhJr5UeQJw--.8848S2;
-	Fri, 04 Dec 2026 09:57:36 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] lkdtm: update KASAN_SANITIZE rule for kstack_erase.o
-Date: Fri,  4 Dec 2026 09:57:33 +0800
-Message-ID: <179634945360.74470.16012931286396272427@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=CHuMeWWJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1796349533; x=1796608733;
+	bh=dfn0irGp3pYN+6DkW25vQTOCGp6D8JwgNrUwqf0Ye9A=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=CHuMeWWJAx+MyVW5gps5uTQoKXtImo3Ras9Qwf41XqLgrD7OjGubGxlRgSYy62shH
+	 OLrFGbNrZj0+asDGnTRO7mDzNmHI/5auNGkm9BL/3Tux8YR8CPD8ru5c/xFq+wuodc
+	 0LpTI1o5R92if1g/NoObp9/t+bsHO8IjFQHFAZratiJQ8XSRGcS4qoMbxLKnEJU+Na
+	 qJU6E5+kaVnQ7XUJu03FjS7Gy9hxT/zsi9iFKoPY8R90OM66qxZdvMFsW+E5wN6/9W
+	 w4eYT7zRnhlSoNCEl7LaVExI9Z2IrzyIEKpg8PRZdCQzz7w2M4lE0YRRA3nUjn8S3B
+	 SHSOc1Pg+xxdQ==
+X-Pm-Submission-Id: 4jgZRD6Ddqz2ScdF
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] md: suspend the array before slot_store() removes a device
+Date: Fri,  4 Dec 2026 01:58:35 +0000
+Message-ID: <20261204015835.1258975-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,48 +65,53 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgD3_0YPHhJr5UeQJw--.8848S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1rZry3Kr1UGF1xGF18uFg_yoW8XFyxpa
-	9agayxAryrX3y7KF4qy3WruFyrCa92qrW0gF1ag340vF15ZF1jgw43KayDJF1kXrWxX3yY
-	qrWxK3s0kFWUJ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRJPE3UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RDqs2sSHhCArQAA3+
 
-Kbuild now compiles kstack_erase.o for the LKDTM stack erasure tests,
-but the per-object KASAN exclusion still names stackleak.o. The
-exclusion no longer applies to the object it was written for.
+Writing "none" to a member's slot removes the device without suspending
+the array. raid1 and raid10 rely on suspend to keep a device in its
+slot while a write uses it. A write that read the device before the
+removal takes its reference after it. The write then dereferences the
+cleared slot, which is NULL.
 
-Update the object name; leave instrumentation of other LKDTM objects
-alone.
+Suspend the array for "none", as rdev_attr_store() already does when
+"remove" is written to the state.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 57fbad15c2ee ("stackleak: Rename STACKLEAK to KSTACK_ERASE")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Fixes: c891f1fd90e6 ("md: remove flag RemoveSynchronized")
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261127003231.1180197-1-mc@raidlab.org?part=7
+Cc: stable@vger.kernel.org
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built kstack_erase.o with Clang 18 and W=1 on x86-64 with generic KASAN
-enabled. The original compile command contained
--fsanitize=kernel-address and the patched one did not. The LKDTM test
-itself was not run.
+The new check uses strncmp() like slot_store(), so the array is
+suspended for every input that removes the device. Would you prefer
+cmd_match() in both places instead or is this ok?
 
- drivers/misc/lkdtm/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Reproduced on md-7.5 with a test-only delay before the write takes the
+reference: KASAN NULL pointer dereference without this patch.
 
-diff --git a/drivers/misc/lkdtm/Makefile b/drivers/misc/lkdtm/Makefile
-index 4e58d16fc01e55b3facce6087f14d1d9f9627016..8e2b9075fdc5d9c7147088c7b199d83598a711ab 100644
---- a/drivers/misc/lkdtm/Makefile
-+++ b/drivers/misc/lkdtm/Makefile
-@@ -13,7 +13,7 @@ lkdtm-$(CONFIG_LKDTM)		+= cfi.o
- lkdtm-$(CONFIG_LKDTM)		+= fortify.o
- lkdtm-$(CONFIG_PPC_BOOK3S_64)	+= powerpc.o
- 
--KASAN_SANITIZE_stackleak.o	:= n
-+KASAN_SANITIZE_kstack_erase.o	:= n
- 
- CFLAGS_REMOVE_rodata.o			+= $(CC_FLAGS_LTO) $(RETHUNK_CFLAGS) $(CC_FLAGS_CFI)
- 
+Prepared with help from an LLM.
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+ drivers/md/md.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c71c3b043496..667e3b5d1ba3 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -3779,6 +3779,12 @@ rdev_attr_store(struct kobject *kobj, struct attribute *attr,
+ 		    cmd_match(page, "-writemostly"))
+ 			suspend = true;
+ 	}
++	/*
++	 * slot_store() removes the device for "none". Removing needs the array
++	 * suspended, like the state_store() commands above.
++	 */
++	if (entry->store == slot_store && !strncmp(page, "none", 4))
++		suspend = true;
+ 
+ 	rv = suspend ? mddev_suspend_and_lock(mddev) : mddev_lock(mddev);
+ 	if (!rv) {
+
+base-commit: c526b7cd32f75fea6021ffdab287b81cf38ddeb7
+-- 
+2.53.0
 
