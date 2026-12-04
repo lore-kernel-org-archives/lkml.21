@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344119;
-	b=hNGmRYyBwXUhpDbqU8rKODkmNA6Sg1TKQHllNSZatKKXr9+1dbRtXFgUac9+0pxzSOFL
-	 rEk+EKuuJHkwh26ao6OUTCJPWpdrTtAsyT65ZQUoOLHEZB9Q8HWMnquCj2jbPO+UAZ+A4
-	 /zNERzbudLsWDId6ktbY7vNKQKKayjKQ47kt6bBSk1VKbEKzQCeHv/KhMpZBATkE2uXvm
-	 L8WF8c7IZo785Mh/uEWEfFv399LGcpzMJ6NkLzW9rGWXNnIGlCWBgcsOBENE3gr3ZiAhF
-	 0ivdVyw4tT8ovxYx/yTokWDNTve/NNlUp8b9lVqQBHnixCaVCWvM0ETBz229ZCj5Unw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344119;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Rgk/Dhsi0mUZe1qiJqTxxEiCpt11YXR8x0csxhKEs2o=;
-	b=W6m6VNTgYZdtf7bV1XmubG4wDmnIUaaSkhNjiDykyyjENZa8/XZRm+4jVlzJmOo6TXwF
-	 SUl5ng/s4Nqnhtg2cDHmHGs21LuBjlOiVholxT8AWFYFXg2pMWgXn7oo+9k7+6iI18q+u
-	 O7YPh7HzhoytYETuNd7qdvUKeUqt93QKzchcwB81PU9R7x+Gw7AqrlqHBFFbmsMsl66xj
-	 ihPVYyghU4Xwq7KMA+KLpcBm745Hm5e2WZl/1acPzh93uC/Ebc2QQcAiyUu2Wz5OCXXI8
-	 bGlbda6WK3QBHN0qyUGX2gIBkfREpFECYrSQeYKmn58fgke+Ak/7DKNhGDnWCyv0x0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAFtJQFK;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796344179;
+	b=joHmDrwN/a2HBzYOxOfGvUAsVdmHI5SIK34WGwxjbtd46j0ziEjBIPhp5VYfrIa3rp4f
+	 O6Tb1QOw5Lu5F8GajIB4wbfU0Z6MkmZrQdyReyQ/j5G8bv1E8AcG+On4sY7dxCbR6u6Nv
+	 PjVSDS19cq+x4GCylLWNDNxh1Y7LqvkbwLxd2yXe7Ue9HAXolkkTtduJ1MBHVV3D2Eync
+	 Wp+cROHV8Jf/qnzooPUiSOsDwA1L0SkfysOZP4SObJGGvrwpoeGfX5//fdwXbURQzozZs
+	 /Q3isAVJJsVmd5NMTqwyesgofuhxFG118m4UrqQt3n+K4Kshg/Jb14UWzfqrJ2rNytg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344179;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
+	b=Q6MwLuVXICE+4ICk0oPlgW6QOlBK9l5JqNU912E4o1lNdEBE3dEVO9Y6gCDjbwEWV241
+	 tcRWwvVBjael7uhyzSQlKz7dL8jDFEYCDlzVSYysLFzXwn3Q10FjzP5GxKLealW+c0Ejn
+	 I/OSqS3PByztR6y74hc0P/R+BtA88vmIq38Edh76xamLD1QtG1lJjOgOW4J1u/qQbGz97
+	 0CrFNHNgXaAktpTrKC4NLyUVBg/Sud/IvXX6D7gTxt4kQYNwy++AIhp32z7JIm5vrlUR6
+	 72WR7xIhgW52uOTj0BURwWCFmfnrbiXfhqaUjW0BaCyE4JhEuIXo5p05+KbhRZ2TXIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsvB+qLc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4C7606A322;
+	Fri,  4 Dec 2026 00:29:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsvB+qLc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796344178;
+	b=TSx4f9HYY3Zr0IDfiNx+XPXxk6s0+fIVeh4dHXwLj4NKs6+sIi1ldD+dqTM0zPR+ipFP
+	 foGTRBr0Se2bkZRKfZIb86FjVW/TN6EgMOKvcziFSRpAREWjTL2O02g0UulCsTiFYzPvK
+	 1codTXM6MpxMVocumnZ4H2JOwerQwMwZhdhBouhoZdyQ7K8jCpPFr62/A9D9eae/ns31S
+	 5psMknN9mrIsoxOHQbeNr4WMtIs4RAyipyi6Dxn2uyiON7iN033PBAS/8MBp62RjtVRPr
+	 z4/1H46178EVPnCAHtI7C0lbFVHJDsRUGqjRYtlojCn8RM5LB55A1ThqZcAXBHrZiDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796344178;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
+	b=hiYjQMouL/K3+Yv8WHpl6jODdzMyzB1TvLsbeYhrNIPuuf6+G1pWxIcPCQwPofvIl9v7
+	 hfYiTAdhQZ4G1oD57kfIZYf+x5E8LvCEekFJqD+A954603p2ztL746StE430popGghdHZ
+	 335Oo4nvov65ItqQ2DqAB+owVw+1vmJ4UV2RYFGwq2W7q9cT0ZYhgqE7D04vhf8wt+JRi
+	 +GrChHlZOtgknRYRpxAWE6eYLFDIbt9VGOc4t3C1pS9IBSbtOLO9/nuEZHZg9u2O9VM/u
+	 tHVmeLVC1TX4EwFxI07hFe5THM46EnBlWzAs5A7T+7NTjSVyH67W/+WEwwH1w5vC68A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746BD606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746BD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAFtJQFK
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f9938cso506696c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:28:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796344118; x=1796948918; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rgk/Dhsi0mUZe1qiJqTxxEiCpt11YXR8x0csxhKEs2o=;
-        b=wAFtJQFKlsDop3BMu8k6QShL4wnTnhP9f6LkG2tXTHQdiZ/E6dahzhMtT1osGNNr5C
-         m4OOTh8hTu8wmwmxjsNWJom7F52yVSHWxbyAdW7JTtBP+Hb1F5XZz4faYRDe3K/SVMza
-         Z1QL/hsPGUQEYGE3C7A7TvWtszvggs/xQ+Z7LaRyIWOJv1QUp1JLnO1Rqk5eOZBaZQeA
-         whpelw8oi81z8flWGtq96r0SzDr/PYb2XBBVo/csK3JSk7bzs1jFNBHk+CIZ1WPvYzFH
-         7eiHbER0hUYL65r8ew5MPcyI+z94923eSTgokARAy6cQ1JuSxQVP0J6kqJ4I4qQOU2sQ
-         fiJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344118; x=1796948918;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rgk/Dhsi0mUZe1qiJqTxxEiCpt11YXR8x0csxhKEs2o=;
-        b=b+Aw9NTONAOvgJ0s6En4VH0Wgf2NoDQpfBr6XhhXySaImyjaXYBtJ6N6RsfWnzZoe0
-         Y0jrDl/Y6OrxIZoZZgQhl65UwbcHYtZNQJb7+FulsocfdvcwXJypKKgKV/ZRZ7yuO13H
-         bDoLQfDSZs/TSNMVa0xA0V9znbDpWh4DIAy3+xiWZLMrscr7zt9BF7NaOQDEl1Tdmjm3
-         wbe7d8zGv9Hxf7mQOYDipSlSWErLkt9OCUDy/pxezY0RMemA8JO4kX4UWgNZRjIDZjbr
-         OJ/h1GIC3VCcfjqrh1z1I47KhRSBKFvl/dTjitjRFMpkLI3XI1wmtA40ZuNRzOgWg7oH
-         Oa1g==
-X-Forwarded-Encrypted: i=1; AL+hErERV/lB9Ddadw4xJdAIE5RuRbOdoeNrkf2ORowE5mPjnnrHW24z0youyqQC34Pkqia0DHjJo9AZn76/GZU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85q1sNh5kCK6g7z2bsSn5odu7QL7pU/lZlYmEyI1eaXceHWfUn
-	C0qrSoGRUx+ljpHoudu5JHmq/XDLRlchAQBPcSXH31vPaGL+ZaWwVuoA5ceblTUs
-X-Gm-Gg: AZFdTZezJ1VttipMjD049OR8qHFumE6QcWBlL1Uh96U4mFu/us/FFRn15mbBVQGUIme
-	6MkqWcjJ01urbbEpvC8tHlfR9tPrQ/DD7vUXB9a77HPsWfeJA7ZuWIh68PEVJc4XpzwaDgtTGIO
-	c7QUCi9xPEig2UsML5X2b39ka2E3bx5qGM9RKNLmxhmlWGBgPM+SdjpFAd3bZWsc92w/3k52CA1
-	0Acv3TrMTtIGOCNBdUSkfTEuCJRCZdy7YLsgAmqz+UTH5chru11xTmELyYTNhnFlSE+Kc1ng5/Y
-	QhhK+oIvJzwl8qihOkfsnohHj/C9ZxiAVDOVrCQRsS3M86+mrGqXoAjKB+Desi7jbtYCCcBvoyt
-	Fc+kcSWB8W+ZC4VK0yFoT76AbD7KWM4F5pkv+EN9SPE88ouhNjsw1dTdMWbFDZYLrGqTQ00HX08
-	9Y+I0jjkeTjyKdYppS7YwaUBh0+BC953v76OkcbXocINxK5lOKXrVp1cWfPIbmPmyAbt+AS1XWF
-	3YCSz/IhlJ7CKDPjMb4XNR6REbnuCSBOJg/jB/jdsNAB2tl4MuHWH8VK9YSitLvMDd3AViSnA4M
-	cE9Bjgrhp89h035h9DegdBMiPZaCm0rHBWtM4lAWV1LA4OFDFHD+PUG3U+wtvLIW
-X-Received: by 2002:a05:701a:844e:20b0:149:1b5b:1f25 with SMTP id a92af1059eb24-1b5d711253amr443034c88.15.1796344118442;
-        Thu, 03 Dec 2026 16:28:38 -0800 (PST)
-Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm1887134c88.4.2026.12.03.16.28.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:28:38 -0800 (PST)
-From: Prasanth R <ragaprasanth@gmail.com>
-To: p.zabel@pengutronix.de,
-	mchehab@kernel.org
-Cc: m.tretter@pengutronix.de,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Prasanth R <ragaprasanth@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: coda: link to the VDOA to fix use-after-free on unbind
-Date: Fri,  4 Dec 2026 09:28:22 +0900
-Message-Id: <20261204002822.4067915-1-ragaprasanth@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 16F8F1F000C2;
+	Fri,  4 Dec 2026 00:29:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796344178;
+	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lsvB+qLc/tYNmeATAp1w02NrJmbRmMHCReNxSBv1GrWa7oF2FRwbfUCoiSLIa1K3D
+	 Mw7T2Go7KXEolHpDQ+UZUt6X8XO25HCPujrtWcx+rZLcPki2Bi/D9dnQoeB0d4FNcx
+	 TKP+TKOsXPVH6Q2GsV7e4poUCdL0GlvFTZr/k6KyHci3KHCMhpaM+CMVeiXbIZnQ81
+	 P+0kMtNuZa2rwe7rYFEWUdewuRMLDppfu/eJCkXsrQ1kAkPSkVziBcrNo36ApxYS23
+	 K5vPmC3hGVV9WzqYze75HAIZHDAvibZUoNk/Vz3XP7tL81Q/dAB6CEReoFcmg1Ka3c
+	 OXIawWcYL8OLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6B8694135D;
+	Fri,  4 Dec 2026 00:29:37 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 18:29:37 -0600
+Subject: [PATCH ath-next] wifi: ath11k: don't enable uplink OFDMA or
+ MU-MIMO on IPQ6018 APs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,76 +83,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-ath11k-ipq6018-ap-ul-mu-v1-1-5099c997afd5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHAJEmsC/yWMSQ7CMAwAv1L5jCU7QJXyFcQhtIaaJaRZUKWqf
+ yfAcTSaWSBJVElwaBaI8takL1+BNw30o/NXQR0qgyHTsqEtujwy31HD1BJbdAHLA58FqTN7Z5m
+ 6nR2g1iHKReff+Qg1Qi9zhtPfpHK+SZ+/Y1jXDyJv89mFAAAA
+X-Change-ID: 20261203-ath11k-ipq6018-ap-ul-mu-0925a810948d
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344176; l=5587;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=iAmVTuejh0Cf0Kd9Y1h9wGurr4uk+0mXQdThVpghF8c=;
+ b=XLJazDgyRK2MhuWbQGSU6+J7IKrHhUAJAozYg3qA9ALAlPxPPyyNkc591X4D4tGzGN0g2ja0H
+ 9GIl+NNh6H+CI8Up6pCIUaSg6jCothJuK4cyLMk8oUA4u2yKf1iGy/d
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-coda keeps a pointer to the VDOA driver data from probe, but nothing
-keeps the VDOA bound. After the VDOA is unbound, its devres data is
-freed, and the next open of a coda video node uses it. On the i.MX6Q
-SABRE-SD:
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-  echo 21e4000.vdoa > /sys/bus/platform/drivers/imx-vdoa/unbind
-  : < /dev/video10
+IPQ6018 firmware WLAN.HK.2.7.0.1-02409, the build in linux-firmware,
+can stop transmitting for 0.6 to 0.9 s, beacons included, after a
+Basic trigger frame that asks a station for an uplink the station
+doesn't send. On an Arista C-200 AP (IPQ6018) on 5 GHz with an Intel
+BE200 client, air captures showed every gap of 250 ms or more in the
+AP's transmissions beginning right after such a trigger to the BE200:
+Basic triggers for 2 spatial streams at HE-MCS 6 that got no answer
+(the same AP's triggers for one stream were answered and never
+followed by a gap). During a gap the AP answered none of the client's
+RTS, BlockAck requests or data frames. Every station of the radio
+loses the time, and a client that keeps hitting it falls from about
+300 to 30-250 Mbit/s. With the radio in VHT mode there were no
+triggers and no gaps.
 
-  BUG: KASAN: slab-use-after-free in vdoa_context_create+0x34/0xbc
-  Read of size 4 at addr c9bd9448
+The driver enables uplink OFDMA, and uplink MU-MIMO when the BSS has
+full bandwidth UL MU-MIMO, in WMI_VDEV_PARAM_SET_HEMU_MODE for every
+vdev but a mesh point, and nothing above the driver can turn them
+off. Leave both off for AP vdevs on IPQ6018, so the firmware
+schedules no trigger-based uplink there and stations send with EDCA,
+as with a VHT AP. Station vdevs keep them: they answer triggers, they
+don't send them.
 
-Add a device link from coda to the VDOA, so unbinding the VDOA unbinds
-coda first.
+With this change the same AP and client had no triggers and no gaps
+in three downloads, an upload and two idle minutes, against 43 gaps
+in 8 minutes with the unchanged driver, and the radio stayed in HE.
 
-Fixes: e7f3c5481035 ("[media] coda: use VDOA for un-tiling custom macroblock format")
-Cc: stable@vger.kernel.org
-Signed-off-by: Prasanth R <ragaprasanth@gmail.com>
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.7.0.1-02409-QCAHKSWPL_SILICONZ-1
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-v2:
-- Signed-off-by now matches the author
-- Cc stable
+Found on Arista C-200 and W-318 APs (IPQ6018) running OpenWrt with
+Linux 6.18 and ath11k from backports 7.2, where the same change runs
+on the C-200. Tested there with the driver loaded from RAM, the
+unchanged driver first in the same hour, each run captured from a
+second AP's radio in monitor mode:
 
-Tested on the i.MX6Q SABRE-SD with KASAN: no crash after the fix,
-and coda binds again after the VDOA is bound again.
-Suspend to RAM and resume still work.
+- unchanged: 2,315 triggers to the client in 8 minutes (111 of them
+  for 2 streams) and 43 transmit gaps of 250 ms or more, 37 right
+  after a Basic trigger; a 60 s download averaged 148 Mbit/s and an
+  idle client still cost a gap every 25 s;
+- with the change: no triggers and no gap in 6.8 minutes; downloads
+  of 316, 296 and 285 Mbit/s, an upload of 489 Mbit/s (407 before),
+  HE-MCS 9 with 2 streams down.
 
-I used an AI assistant (Claude) to find this and write the change.
+On ath-next the patch is compile-tested only. It touches the end of
+struct ath11k_hw_params, as does "wifi: ath11k: don't send the probe
+request OUI to IPQ6018" (sent 2026-11-29); each applies without the
+other.
 
- drivers/media/platform/chips-media/coda/coda-common.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+With the same client, an IPQ8074 AP (WLAN.HK.2.9.0.1-02146) sent it about
+3,100 Basic triggers for 2 streams at HE-MCS 9-11 with no gap, and a
+QCN9074 AP on 6 GHz showed no stall either, which is why the flag is
+set for IPQ6018 only.
 
-diff --git a/drivers/media/platform/chips-media/coda/coda-common.c b/drivers/media/platform/chips-media/coda/coda-common.c
-index be37ea568..48c18533e 100644
---- a/drivers/media/platform/chips-media/coda/coda-common.c
-+++ b/drivers/media/platform/chips-media/coda/coda-common.c
-@@ -396,7 +396,7 @@ const char *coda_product_name(int product)
+Questions for Qualcomm: is the stall after an unanswered trigger
+known, and is it fixed in a later IPQ6018 build? A limit on the
+spatial streams a trigger asks for, or a fix in the firmware, would
+cost less than turning uplink OFDMA off; if one comes, the flag can
+go.
+---
+ drivers/net/wireless/ath/ath11k/core.c |  1 +
+ drivers/net/wireless/ath/ath11k/hw.h   |  4 ++++
+ drivers/net/wireless/ath/ath11k/mac.c  | 11 ++++++++---
+ 3 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index 766ae27306f43..3ffeb2e2ecb31 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -214,6 +214,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
+ 		.cfr_support = false,
+ 		.cfr_num_stream_bufs = 0,
+ 		.cfr_stream_buf_size = 0,
++		.ap_ul_mu_broken = true,
+ 	},
+ 	{
+ 		.name = "qca6390 hw2.0",
+diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
+index 4996536fbd14f..88aabfa748f88 100644
+--- a/drivers/net/wireless/ath/ath11k/hw.h
++++ b/drivers/net/wireless/ath/ath11k/hw.h
+@@ -231,6 +231,10 @@ struct ath11k_hw_params {
+ 	bool cfr_support;
+ 	u32 cfr_num_stream_bufs;
+ 	u32 cfr_stream_buf_size;
++	/* the firmware can stop transmitting after an uplink trigger that a
++	 * station leaves unanswered: no uplink OFDMA or MU-MIMO on an AP
++	 */
++	bool ap_ul_mu_broken;
+ };
+ 
+ struct ath11k_hw_ops {
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 04acd526a3ab9..c7f85030b6601 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -3015,10 +3015,15 @@ static bool ath11k_mac_set_he_txbf_conf(struct ath11k_vif *arvif)
  	}
- }
  
--static struct vdoa_data *coda_get_vdoa_data(void)
-+static struct vdoa_data *coda_get_vdoa_data(struct device *dev)
- {
- 	struct device_node *vdoa_node;
- 	struct platform_device *vdoa_pdev;
-@@ -411,8 +411,13 @@ static struct vdoa_data *coda_get_vdoa_data(void)
- 		goto out;
+ 	if (arvif->vif->type != NL80211_IFTYPE_MESH_POINT) {
+-		value |= FIELD_PREP(HE_MODE_DL_OFDMA, HE_DL_MUOFDMA_ENABLE) |
+-			 FIELD_PREP(HE_MODE_UL_OFDMA, HE_UL_MUOFDMA_ENABLE);
++		bool ul_mu = arvif->vdev_type != WMI_VDEV_TYPE_AP ||
++			     !ar->ab->hw_params.ap_ul_mu_broken;
  
- 	vdoa_data = platform_get_drvdata(vdoa_pdev);
--	if (!vdoa_data)
-+	if (!vdoa_data) {
- 		vdoa_data = ERR_PTR(-EPROBE_DEFER);
-+	} else if (!device_link_add(dev, &vdoa_pdev->dev,
-+				    DL_FLAG_AUTOREMOVE_CONSUMER)) {
-+		dev_warn(dev, "failed to link to VDOA, not using it\n");
-+		vdoa_data = NULL;
-+	}
+-		if (arvif->vif->bss_conf.he_full_ul_mumimo)
++		value |= FIELD_PREP(HE_MODE_DL_OFDMA, HE_DL_MUOFDMA_ENABLE);
++
++		if (ul_mu)
++			value |= FIELD_PREP(HE_MODE_UL_OFDMA, HE_UL_MUOFDMA_ENABLE);
++
++		if (ul_mu && arvif->vif->bss_conf.he_full_ul_mumimo)
+ 			value |= FIELD_PREP(HE_MODE_UL_MUMIMO, HE_UL_MUMIMO_ENABLE);
  
- 	put_device(&vdoa_pdev->dev);
- out:
-@@ -3220,7 +3225,7 @@ static int coda_probe(struct platform_device *pdev)
- 	dev->iram_pool = pool;
- 
- 	/* Get vdoa_data if supported by the platform */
--	dev->vdoa = coda_get_vdoa_data();
-+	dev->vdoa = coda_get_vdoa_data(&pdev->dev);
- 	if (PTR_ERR(dev->vdoa) == -EPROBE_DEFER)
- 		return -EPROBE_DEFER;
- 
--- 
-2.34.1
+ 		if (arvif->vif->bss_conf.he_su_beamformee)
+
+---
+base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
+change-id: 20261203-ath11k-ipq6018-ap-ul-mu-0925a810948d
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
