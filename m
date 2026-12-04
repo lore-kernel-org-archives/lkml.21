@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412253;
-	b=niQqOsuRdCR7uX/nTFPQno8O4lTOV2fVdcO7cG6e0rleq6pJnyLLzOCIaMsb07CFx0sK
-	 RnJ6GmcFq2x6fIRG2+H5E5SVQRgUbLhzpHoe8hNtKgAlj3hr4ME7VGH585y/pocUq8FVi
-	 3wynczWtO7Ix+/j5fyWfAQb1D7qSWgyUphoFVAU+oLmlnSNT84mU1RI9l5XFAVVE2tZeG
-	 nd0x9SSkk6THtKCzRIBWmqaFtycMz5uHlc/QgVQiuVEIvhNWQ0z1k8m/lIRUFzj9+dl4G
-	 bJ5Y728Ciecw9GPdtT+QRRS6zWHnRdW+2FMGVb7YYfW1l5XVlAicfgectdvJ+O8udMQ==
+	t=1796412369;
+	b=2cZuIAROHxHb03AT12OqIUHD8MlKlPPpzmIFCxDCeGB7Wp4GHX4x+7U1Plq7CwTImxZC
+	 u1sw+Jmj/qlJGt7hC7YfMBy/xVhVh3dB6Mfmrwl3vA2NAfl4aFKYv9Ni0xGP5hq13NX2J
+	 WAZJsgt81WpEyRoeeZQnzeQLXCbMjDBG71ZiwjIOWhDvrlhV2ULT7AxkEw1yHoXV7HbYf
+	 +OP6y6BNIzALEiD0ojn4xfbFvljMDLYb9AeKrdiCVEJc8lPbpzEcpMaURYCLknSdQz/Ev
+	 +6oQVI/aposDZYjYY0VKBiZyXnJAN+zXExtGr4JPfJ5QEtlpQ0OfZ52Kj8+f0YOR2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412253;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dnnG63rl7losuSKuOYHWLhyguYal0e2KrgFhcQoUfvc=;
-	b=bR4DmLN7rFqcSO4UMFufCWAYXsAFvn3Jpd7+1WJUVvyDPhTQvIvLhLvIGFHVdb+vjL3J
-	 l1X37IOnl2mG25jv3e/TocSYeWAVxrv2gHMuc6xnh9mdNbeCapPiBKjiBI9lgJuBi5c+/
-	 V/wCtrcLrijDLpAZ6nn40tyJA8M3UdxEew3tgdVNmsmUEwcY/WNHaUDCXTpQjwVuubwDx
-	 AaA3xASCTiqmKmI9+GlfVMVNfMs4/Ndu44MqqqfkALthxS0G+A+0L0tNFZDfzPnj/uG+i
-	 dyN0YstDxZXzsDV2sYr+cpc1zqxCiG60lJqatBZjKyvmuLA7fWt3pleXwOTSyRsM6+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412369;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=5GuHRkDqtxt3yACbgnY9tBwc14DoRptF3WKq6tNt3cE=;
+	b=aCMdSa1IXPR3bzO8OSoEIUQi/7YgyIxAOBbNjg9JxoIl8eO/9lVUOccht9eD4vye2Pxr
+	 KNRbaI9vqSGfqLtKmqwEY7+SU9MXRzSzPzmq5UifooezDUQmrM6/ootyBFeh9/nLRNWto
+	 hl6bycP29cVb89aMwK5U+DriHUH18ZpUBa16fDX86D3jJsRS2Q7PlnMelFTA6UuMUOvC+
+	 pgl2rb7xvcdixTmB24Pyrj2aZgtTRsKwUi/IzfLlg156yr32PiVU09GRAWFilPhFFFmGZ
+	 Og06O1pVo/W0p9jsOS0lvc5VqJH1lictkhL2zfh9CFA1VInN8zlomBb2hUxwOxhzRRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=od0Ii05z;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/0u+SEu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF6A606A32D;
-	Fri,  4 Dec 2026 19:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF6A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA89606A322;
+	Fri,  4 Dec 2026 19:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=od0Ii05z
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=dnnG63rl7losuSKuOYHWLhyguYal0e2KrgFhcQoUfvc=; b=od0Ii05zLcETH1B/LTy4tzZ+FT
-	DBpOe5Zl75nWfmNWi7Nr95rW7RM5oeuhT6G6TEl8vlb6Gr7HlZEeROS8nmtjn9G9T/9sVHgm09gBo
-	/3o7KrznC7EjJoHevyvvlr5C0pROPKaIez9boW0h/2jOPrMVa6xZH0Sq/Qpvx8t4U06g=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZYsu-003IOi-Ay; Fri, 04 Dec 2026 20:23:56 +0100
-Date: Fri, 4 Dec 2026 20:23:56 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Javen <javen_xu@realsil.com.cn>
-Cc: "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>,
-	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-Message-ID: <0b501530-ee45-4bea-9217-d0c790c8f3a2@lunn.ch>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
- <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
- <a3d73fd9133144f28e716ca6f034c5c0@realsil.com.cn>
- <95978163-95dc-4958-a0b3-0885674daea5@lunn.ch>
- <442df8997b3e455894e44c59418822b6@realsil.com.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/0u+SEu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888AB1F0093B;
+	Fri,  4 Dec 2026 19:26:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796412369;
+	bh=5GuHRkDqtxt3yACbgnY9tBwc14DoRptF3WKq6tNt3cE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Z/0u+SEuys7fzcHB42k7Se7vpjDcxi6gHByOUbSgXAgIUWA3Ka/UcOB1FRCl1zPX7
+	 RznlK3sJIStkVkA4IhRfd3QlyBhznOlbyxDH0CqhF/Yk5VVCb8Bj7kROwke/MTZZwc
+	 z/TJB1YWrcJ7ExgWJtemxpFt3T0/i9tE2DWRlnwWitbcKqfqAcuwuQf3Fy70W4fdXK
+	 E+OUtdPVcheSfdbMzxsfatez9sq8FgMEOCV5qZrpJco/27+lWJSG+GbiUP9lRtN3J3
+	 Ilnck9IAkGDsmBruf7/i2m19Vrf1XvIJGiaWecuCRCXjFtjAIogRuyjCXBaE+3nk7D
+	 hy7z5evMJre9w==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Ghennadi Procopciuc via B4 Relay
+ <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring
+ <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, Conor Dooley
+ <conor+dt@kernel.org>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>,
+ linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, Radu
+ Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
+ echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com,
+ ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
+Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
+In-Reply-To: <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
+References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+ <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
+Date: Fri, 04 Dec 2026 20:26:05 +0100
+Message-ID: <87fqwcn8z6.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,21 +66,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <442df8997b3e455894e44c59418822b6@realsil.com.cn>
+Content-Type: text/plain
 
-> But for single chip, the firmware contains mixed configurations for
-> both MAC and PHY. It has strict timing requirements. During
-> execution, it uses PHY_MDIO_CHG to dynamically switch the access
-> target. The sequence is interleaved and cannot be split to into two
-> separated phases.
+On Fri, Dec 04 2026 at 14:56, Ghennadi Procopciuc via wrote:
+> +
+> +struct mru_msi;
+> +
+> +struct mru {
+> +	struct mru_msi *priv;
+> +	void __iomem *base;
+> +	phys_addr_t addr;
+> +	unsigned int index;
+> +	int irq;
+> +};
+> +
+> +struct mru_msi {
+> +	struct irq_domain *domain;
+> +	unsigned long *chans_bitmap;
+> +	struct device *dev;
+> +	struct mru *mrus;
+> +	unsigned int nmrus;
+> +	unsigned int nchans;
+> +};
 
-I can understand the sequence is interleaved in the firmware file. But
-what it not clear to me is why you cannot do the split at runtime? The
-PHY ignores all requests to the MAC. The MAC ignores all requests to
-the PHY.
+Please read and follow:
 
-What goes wrong when you do split it?
+  https://docs.kernel.org/process/maintainer-tip.html
 
-     Andrew
+Especially struct definitions and bracket rules. Also you have 100
+characters so please get rid of pointless line breaks.
+
+> +/*
+> + * The chained handler clears the status of the channel before it dispatches
+> + * the vector. The vector can run later on another CPU, and by then the next
+> + * message must be able to raise the SPI again. The flow handler of the device
+> + * domain still needs an irq_ack() to call.
+> + */
+> +static void mru_msi_irq_ack(struct irq_data *d)
+> +{
+> +}
+
+It's amazing how much comment an empty callback needs. The two lines of
+code doing the ACK in the callback wouldn't need any and would actually
+do it in the right context :)
+
+> +static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
+> +{
+> +	struct mru_msi *priv = irq_data_get_irq_chip_data(d);
+> +
+> +	msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
+> +			 mru_mailbox_phys(priv, d->hwirq));
+> +	msg->data = 0;
+> +}
+> +
+> +static const struct irq_chip mru_msi_parent_chip = {
+> +	.name			= "MRU",
+> +	.irq_ack		= mru_msi_irq_ack,
+> +	.irq_compose_msi_msg	= mru_msi_compose_msg,
+> +#ifdef CONFIG_SMP
+> +	.irq_set_affinity	= irq_chip_redirect_set_affinity,
+> +#endif
+> +};
+
+As there are no mask/unmask callbacks, this relies fully on the device
+MSI implementation to provide them. MSI-X must provide masking, but MSI
+does not, which can be a real pain as you have no way to prevent an
+interrupt storm from a malfunctioning device.
+
+Aside of that usually the on-SOC registers are faster to access than the
+PCI registers for masking. MSI_FLAG_PCI_MSI_MASK_PARENT makes this work
+so that only on startup/shutdown the masking happens at the PCI device
+level, but run-time mask/unmask goes to the parent domain chip.
+
+Just a hint. I personally don't care about debugging an interrupt storm
+on your SoC :)
+
+> +static void mru_msi_irq_handler(struct irq_desc *desc)
+> +{
+> +	struct mru *mru = irq_desc_get_handler_data(desc);
+> +	struct irq_chip *chip = irq_desc_get_chip(desc);
+> +	struct mru_msi *priv = mru->priv;
+> +	unsigned int chan, pos;
+> +
+> +	chained_irq_enter(chip, desc);
+
+guard_chained_irq()
+
+> +	for (chan = 0; chan < MRU_CHANS_PER_MRU; chan++) {
+> +		void __iomem *mbstat = mru->base + chan * MRU_CH_STRIDE +
+> +				       MRU_CH_MBSTAT;
+> +
+> +		if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
+> +			continue;
+> +
+> +		writel(MRU_MBSTAT_MBS0, mbstat);
+> +
+> +		pos = mru_mru2pos(priv, mru->index, chan);
+> +		if (!generic_handle_demux_domain_irq(priv->domain, pos))
+> +			dev_err_ratelimited(priv->dev,
+> +					    "unexpected message on MRU%u channel %u\n",
+> +					    mru->index, chan);
+
+That message is nice, but that happens when an interrupt is not
+mapped. But what masks the interrupt channel?
+
+Thanks,
+
+        tglx
