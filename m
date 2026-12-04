@@ -1,84 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366317;
-	b=WbM0k9K9MMuK3BkMFNFKa9jAiGD5fm+CL5GUMgM5BqpWV32O16UrH7DVNuVdPqA9L17y
-	 fuLfg4VgJexfyO0+DhO7glrrMfsQMIhhC09DvIjL4Ah5RlCqHLAByAC03xoHiPQTCVf5I
-	 ygIdfqKkSKeZ29tkRioOE+NrNCrQ/XjcE0t+DnToEGwDXNz7Ofr3VVZWL0022QvjsUp2G
-	 XraGVXUILSJ8mzkWim12KdQjW7ZF4QqB1jZ00qrDShWLoD3O+gnbPjDpc8TyafrVIwljr
-	 +TkW0Us2DzKpS6d5uQv1GJmt8clMJyXKTmAgfEW/Z+DIzQKzvMmQ3D9nd0dJBb+dFSA==
+	t=1796366447;
+	b=4AyPYapMBBKBEHBuSTTY3hKoqQixEFCm7Vc1fDB6znGPuLlmO/968d1i4u1o/wSzY0Yr
+	 KcpJRjLCcffqo8XvtGGIhbOullpWH7qMh7oydz1FzMsRMxx8PJq6r5RBNDbhFuhlCUrQW
+	 /d4nToWpDiQk//fD0OQVy3+QPOT8IGL2LMRTiNRpj+ileZ3/tSJalmzb+AwcRyjdR0giy
+	 u19ujCmMp7ZPahQvEnVZCEChBoMbshmL0sHzpmLYD8MyVzVRl4SwXxHgebWZivlNdXdub
+	 /+E85ELNGTDEPF0rbX0yY4tH/kIBta7hv5jqTbIq+dtWhYPFMhvlKhtFnIoIzjcKqdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366317;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uEjCW1P1dZek+ZpSDQ1NtW3iv+wcHLMHPEQpqX1JQ6E=;
-	b=kjvVszsq37Gdm8oww9rBbh9beguFmCOrKO7HR8zoSoaIlWhW4vUKAcT3BSS2DvaeaCUk
-	 fmcUhzHxSoYhRcI8LTo/he9ARntPzxjvYxxp6x79nxOXm2bg1nefu0OkUuVGHikuQAm1g
-	 jJkDl2HeI28KShLQRgQ07NP6dAFygaASHWOEIvhIeERKLbSZ/ROW8rTwbktu7ylDuaVZK
-	 95TMwmMf5FFujsL+ZmWpKlfP8sFG1xRfD1q80fJUwwqSPOizz4oPz84VHBej+CCmdvDBM
-	 LD60Ml8gD9xght58sHovdGvOjtpcj8PGjt+DFQZaitZWeIDfvJd6nOZTkLLNkcnSgdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366447;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=wSkCZ9ZzOSPsW/VcTHD3+dANl64QHLisB++o0dg9p24=;
+	b=W070LteeT7sY0LrvGHsqJ3hnmRIsMPkEszHQjbuXwH4ImzQFqiADnfmV7R0TjhCJbYvC
+	 K6LbKq3njXbEOmBu5gJgPrjC0ojrUjwkbZPMHMBrdnFUkbcQJ05cabjXG+4xuwPXKkloU
+	 bb+mvfBU+Dbya1RO87GK57/ocEbSUDcIiJEpSz76muxSDY84/gaYArDc9W/h1RxyZ/ZUe
+	 mQiap2UsIAigaMJrrYyTSDtr9fkri07Ir1zX2OVHuMIKQnk4YJuhPRIKSk6e4Wgkp7CFA
+	 lEFFZua6lp8rrvPhvHW6+L1kT9sJE1Talbm93Ym0vLO79bMQIYDu2q49SZK66OR/V8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=e5YGrNMt;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=dhemob9w;
-	arc=none smtp.remote-ip=125.209.209.21
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0;
+	arc=none smtp.remote-ip=91.218.175.4
+Received: from mta0.migadu.com (out-4.mta0.migadu.com [91.218.175.4])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E243606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:38:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E243606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D25606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D25606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=e5YGrNMt;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=dhemob9w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796366314;
-	bh=uC59rUV8xm+7ynB7WStQdVXj53zepFh3dpxyOHhhq3w=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=e5YGrNMthgc0VprnSUPzRY5cpXXsCcNEBBdKfGTnTRsEUv4rWTb3VZsTIinfLrbiZ
-	 cqBomLDAtqhFVNVgMFwEznApa6xtDyb/phM7kL3C9xmVjU5f2lLQQM5KM3QGl76L9P
-	 zW9e8hQqN/DOAlJ93bnk0n22jOHOMJ0gw0U+dOFXaXQv9PbK+aYwFOsdC60/ZUF/cX
-	 ZVJgVEz54o+sVJfPrcZErO3Kx2D5AD2VkvjsvPhpxICr3XNlNxQM4yb64LNzj5D0Hm
-	 g9/dzkLyro6n8VCwRHu++YJsA7n8eP0pfYwI7idpvaSRZXG0EkXd90hjtVR2RVcwDP
-	 sc/hva0uZxAwg==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id dFpaYby1QlamGcAb+eNWGA
-  for <linux-kernel@vger.kernel.org>;
-  Fri, 04 Dec 2026 06:38:34 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796366314; bh=uC59rUV8xm+7ynB7WStQdVXj53zepFh3dpxyOHhhq3w=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=dhemob9woLOQzoFstCsjOXcl1JoGACtjllInCMY5P1iuBl294kAb9Iq6WtkqiwK3u
-	 +OlW5T9p7m3pD0ifykmpumFDlCjBNnchdl8ie+XAfalHHRAbvn0oC7tJKqH78vIqdV
-	 CcMJ0VZB5oyCbmqRg0MhkyNYUwIpgVj2L5YwGFl/m/3alf4S19axliJszOLuCXrZw6
-	 MmDweW7b3ywGQqxe0WWrZ45TNcyx3+YF/7SZc4nAn1tLrceMj7acdbaYibohm+sVdf
-	 zvPSz94d7izLSVFBsHUsX7RuF9XmwYKsfHJtd/SL7lxC5YHeXwCQeGVxvSPTaFWKdd
-	 1oFAyWqFaRfdw==
-X-Session-ID: u5v0KUe1TMCUIe6ZWR4IgA
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: eqbqKqMlFqJZ+HmdKxvq+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id u5v0KUe1TMCUIe6ZWR4IgA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 06:38:34 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: David Teigland <teigland@redhat.com>,
-	Steven Whitehouse <swhiteho@redhat.com>,
-	sashiko-reviews@lists.linux.dev,
-	gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] gfs2: validate log descriptor tag counts during replay
-Date: Fri,  4 Dec 2026 15:38:33 +0900
-Message-ID: <179636379461.1106205.14894674361180500595@skku.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0TjfBM4eSq6WHc2m3ZDDr2kzaIBFNyAVWZwOqAFOInM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796366444; v=1; x=1796971244;
+ b=T0Ft6Hl0kLIKKBinhryyi3lcNtKj/fzy+bRIRUEPJ62WDKvi5uauonRsZL1+BOXP/lap163W
+ gd2e0+LkviD/6jwEEYBr0QqKxQ/U09Ce2gbL8J67Y/ZWJ1XK8SAUZyayQXobIWmZ214N2PHlst+
+ PcQAEI2G0Pcp7H3NALz8qrMs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 15280984329fc7a8;
+	Fri, 04 Dec 2026 06:40:42 +0000
+X-Mizu-Trace-ID: 15280984329fc7a8
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,95 +57,153 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching
+ and memory failure
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:17:51 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <6055BAF3-0936-4442-95DC-C93F83DF98C9@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Journal replay trusts ld_data1 as the number of metadata or journaled-data
-tags stored after a log descriptor. A corrupt journal can advertise more
-tags than fit in the descriptor block, making the replay scanners read
-beyond the buffer.
 
-Validate the format-specific tag capacity and the exact descriptor length
-before the replay-pass check. Besides protecting the tag scan in pass 1,
-this prevents pass 0 from advancing with an invalid or zero ld_length.
 
-Apply equivalent consistency checks to revoke descriptors. A zero revoke
-count underflows while scanning, and a count that does not match ld_length
-makes replay consume the wrong number of log blocks.
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> From: Chris Mason <mason@kernel.org>
+>=20
+> Punching a hole that isn't aligned to the huge page size can deadlock
+> against memory_failure() on a mapped folio at the edge of the hole.
+>=20
+> hugetlbfs_punch_hole() locks and zeroes the partial folios with
+> i_mmap_rwsem held for write, following the hugetlbfs locking order
+> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+>=20
+> However, try_memory_failure_hugetlb() locks the folio first, and then
+> collects the processes to kill under i_mmap_rwsem:
+>=20
+>    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =
+            =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D
+>    i_mmap_lock_write()
+>                                        folio_lock()
+>    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
+>      filemap_lock_hugetlb_folio()        collect_procs_file()
+>        waits for the folio lock            i_mmap_lock_read()
+>                                              waits for the writer
+>=20
+> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
+> *only* one that still takes i_mmap_rwsem before the folio lock. All
+> other scenarios always take the folio lock before the i_mmap_rwsem.
+>=20
+> Only memory failure can deadlock with the hole punch:
+>=20
+> * truncation and hole punching of full folios are serialized against =
+it
+>  through the inode lock
+> * unmap_ref_private() holds the lock of an anon folio, not of a page
+>  cache folio that the hole punch zeroes
+> * migration only tries to take the i_mmap_rwsem.
+>=20
+> There is no need to zero the partial folios under i_mmap_rwsem. The =
+lock
+> only protects the VMA tree and PMD table sharing, nothing about =
+zeroing;
+> the inode lock and the folio lock are sufficient.
+>=20
+> Let's fix it by only holding i_mmap_rwsem while unmapping the full
+> folios of the hole.
+>=20
+> Update the documented locking order in mm/rmap.c and the function
+> comment above hugetlb_folio_mapping_lock_write().
+> hugetlb_folio_mapping_lock_write() could now take the lock
+> unconditionally, but we leave that for a separate change.
+>=20
+> The order of the folio lock and i_mmap_rwsem now matches the one for
+> other folios, which is nice.
+>=20
+> This has low urgency, as the race shouldn't really happen all that =
+often
+> in practice (never seen).
+>=20
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate =
+hole punch")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: adjust comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
-Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
-Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v3:
-- Add equivalent type, nonzero-count, and exact-length checks for revoke
-  descriptors, as suggested by Andreas Gruenbacher.
-- Keep the metadata and journaled-data checks added in v2 unchanged.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
-v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-A reproducer is available on request.
-
- fs/gfs2/lops.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-index 657edd406dd1..e08d221f038c 100644
---- a/fs/gfs2/lops.c
-+++ b/fs/gfs2/lops.c
-@@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 	u64 blkno;
- 	int error = 0;
- 
--	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-+	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-+		return 0;
-+	if (blks > buf_limit(sdp) ||
-+	    be32_to_cpu(ld->ld_length) != blks + 1)
-+		return -EIO;
-+	if (pass != 1)
- 		return 0;
- 
- 	gfs2_replay_incr_blk(jd, &start);
-@@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 	int first = 1;
- 	int error;
- 
--	if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-+	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-+		return 0;
-+	if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
-+		return -EIO;
-+	if (pass != 0)
- 		return 0;
- 
- 	offset = sizeof(struct gfs2_log_descriptor);
-@@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 				    __be64 *ptr, int pass)
- {
- 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
-+	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
- 	unsigned int blks = be32_to_cpu(ld->ld_data1);
- 	struct buffer_head *bh_log, *bh_ip;
- 	u64 blkno;
- 	u64 esc;
- 	int error = 0;
- 
--	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-+	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-+		return 0;
-+	if (blks > databuf_limit(sdp) ||
-+	    be32_to_cpu(ld->ld_length) != blks + 1)
-+		return -EIO;
-+	if (pass != 1)
- 		return 0;
- 
- 	gfs2_replay_incr_blk(jd, &start);
--- 
-2.43.0
+THanks.
 
