@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796394112;
-	b=v4HicyHrWzK98klu+4Ga2HLFC8wND8z5UBT9EKRwwSWpC4ESinEMf4oH8t0R7wgpcFU8
-	 cEqB92Don8NWp8zsyANvYMaEGX3tNgYMq59raXaCas4gWis5q9qeufhSV9rEkpb0K1ZSG
-	 SB6hNGB5bcAC39OsQQ+dPvNLm1ats9Z+k4YTjaWWya0dNwSO5UDucoAbj1cZ1E94wIHtL
-	 hU9ZBorEZCIjInuiBMKFWPXJxzyEX4X7Yk4jUS5jpy1zXU+vaFeXalK5I9Liam7gkdJkG
-	 xfsKINhBgWHZffwQWJESr7lHiR+EIN7/hmtsEivR7guEV29JqToN24aU66G32FfCCXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394112;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZJnNEA8B7j3U7qRhGjylwa4C96/pUoSdPsDqc7fsOkI=;
-	b=35xE3VbP0Somzg4IL0SXbXKRggdaLJ2iDKpZ2G1+vEJe/NCkZUKXY0YBh3nW+dX4MvSv
-	 VMuZY2KkdvC8qhtS8DiQHDZ4Ms6OkwTVBOPFNRBOgebrtLark3BmP5fJ5+SJPj0EDGlvJ
-	 TqKBrpChtcBMd6Dp8LpwNVlwhlFVX49YC8Zc8knOBS5I+masZgPW01o8K1CWjwziiWIBm
-	 MX3iD4pc20PAN2keiuh3fC3cfcR7cXbJvIEMretZJewxd+oZOtrR3Z1CWHtUhtW17YJNA
-	 inJPhy6aUFKY/c3BgaVQLvCSoEHZh/t94OcMreLjKq6No8f9u1UDTdLpJDMlAS61Vag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DACQTEHg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796394151;
+	b=UvWk5NJ4ufgpJ6ncb/DyAs1LW0XBXOFR396Sv9A0aIk6MG+mQw4+1+G6/pIsMvE3OeIl
+	 buGPeNix1VQ7lkOs1zf5Zr/Ghd2o8vLMv8fOrsxn10gl8ANra2rhVzE2SQmOJ5Gh+YEMw
+	 Ov+bTuhgP2ER9ObJJkizrQjYU9W/F0qa9q4NTOaTE0P8VZqL/NWO2PDwBTDAfBdL+fwiy
+	 xmcFqd4rbiqQtJEys//UzFyGvC1AMuY0KYaqgHwD3uFLAj2POVGzohBBsTDCtpg65Nka8
+	 cEJ/XzN72fZEPgVxL9pel1rRliGEWwrPSxf1BPgSWvIG6TsTG2bWdOzNdXwEwHUZ1Bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394151;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j83ZGRoy6iPo/AZUhvOjdubpa6DbQ2Yolbow0/Z3Xlk=;
+	b=FUCVDiqLUT4eu/TA6zKAmk95DMYLBqtbDJJ3B7AS8IQ3vghhKLETaTVbSJwv3b9njOIi
+	 64ph9JgM28duM6rkkATvmuz8ypFA0Iv3AxIwBsfRhLQ/C2XYrqMByy7IU+c49bh7i05L5
+	 pQTOam/knhQ+/kVlAS7phL7CkgD8MsvLkC2P4ogOJYzIjwG910GGXkgzK88xVb/oqhSP5
+	 N9XJGKAhO5nh0or4l6YWXu2hoSzrbYxvnWwRvF2yevgder1BgA2UTPZghfUFvoVFJ2BUI
+	 TSc1q9pFjPkRKmNK+6te4MlzNsmthwh7nUFkhmgKGd63f3sUpnt9Gr309Gm1KyesBNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB;
+	arc=none smtp.remote-ip=91.218.175.199
+Received: from mta0.migadu.com (out-199.mta0.migadu.com [91.218.175.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793F7606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793F7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6FF606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6FF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DACQTEHg
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso8941005e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:21:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796394111; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gKaEJcJjheKnNCp0reERsoKUA+65DsnUsxz7ly/mxSJGA3fUacxEM47ZON07MsxmGc
-         KOWqw3yojEat7VvwVhe08yuxbOGQBowYjVUAVvqDfH7k7IwylfYF3e9WaWA41e1/PGsb
-         yAaOKuTBmUD3cqQdOmZeWmophLe8D9/eW8oqFTLXSBkBIb7KakOeWvSljDo16Sjk+HgC
-         JL5xZec5poqg+rvRFXZ7ag0E80nh9iEFI9WFxGi83D4ohvDrKsklzeoktL9pVHr+iuUl
-         aYhx2UB0RJTJFtFoTw/bEWbUXDWATWlHssQzc0D5uiscUqybgRYAec0bb3HlI5HX2ITx
-         iBTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZJnNEA8B7j3U7qRhGjylwa4C96/pUoSdPsDqc7fsOkI=;
-        fh=abjdXzN5uTwk7Spdo5m5EAZkKdpnbU35ZbiZbNAR7Io=;
-        b=VBVgBzo6vDcg8lH5nMbJvfynj+ZxKfeXjGyYs0jxOZrDYu88in4v9cGqYfVjmeRmVZ
-         8Q/gmHyUU9V2DWhGcAl5+3K8kxEfTIH5XMsld58RPrLU9Kx1Sd70CnlufKd0ecstSQbV
-         tjN9ysOz8QFOcRy+q3QrHdn6lfsTU52xtfiiS3BcGDc4XdB49mSkWVB7cFxq1YjXy9hT
-         Qe3lquWwG7vX92/DHLnMiyrgUtqHEeAITZX17j3Sbfeqe9RnATb+yNjJOAS0NQuVu6oJ
-         IHrHlIrHf7+XrVTmj+3PJl8bTwReBQk13jwff7j+gR5ChT+nEJMUztX5H8XIf4QriWXY
-         pIeg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796394111; x=1796998911; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZJnNEA8B7j3U7qRhGjylwa4C96/pUoSdPsDqc7fsOkI=;
-        b=DACQTEHgQWd7o98Gu7vC6WIWx72Q6QY+wVZojmIqN+ia7/LzfOx8pBOE/d/JxuOh7T
-         yGoZ66vdZLeWWrr/bvZKScdxDZ5tF5DMHTJBdJwrjgXaCvM9XIeywlVhpvcmccIyt9WK
-         j/vtp9RjHX9FJ+OSmhQAU177Bt8iozSd0gBgh9dUaU2NzqNTIvL8a3yLPJpurZ91jo1v
-         UubVkPYEMEakSyYgwYguoHA/xK4FzXhf5ttVUBwS8u1yhZ3IFiTdyS6ys7+VSmP8cB0m
-         YZ5F6WdlN7+socFRlZ4lCTWjCADzP3w+8+TWBxwcpmy2c97WIozbFax4GZmfCoROlwgx
-         QbyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394111; x=1796998911;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZJnNEA8B7j3U7qRhGjylwa4C96/pUoSdPsDqc7fsOkI=;
-        b=GTdCUNr7mqbnUjcM358NFekzlxQPQPmxHZL6sGH3a97Dgah3ouuSQ+eehDqE2t7FRb
-         eqP9b6zfDnGQAMec3hjd/9Hn5yigYvm71/m8XwLteJNecYSjxCKx3QFFFid1K84PDZNQ
-         IuKVWmMwfNsxOleUK/i9uC0ArobhGOfsSDKDkcpaB2eh037H98R9W1IERAgnlp3EthiP
-         ZDn3DZlLrPfrO4I0HdhayjRVOCuyXk4VJaT0eFg+Thl3Hiw7N3TKbp3KYLp6F3bMmSEg
-         kz6f8jw88Z9xbjiVq84Wr372DtpZEE7qy6GoWNK5zlBxEkUUCLXVY4YOI6BcSN3SuqNR
-         OtyA==
-X-Forwarded-Encrypted: i=1; AL+hErGGwAZqNk38R2AoEkTUDnyo8r36xWgIUBM6DQuk+qczSyOceiGpXAr1z7dXpWD2upOA0hponWO9ux/w5eU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/paffxvvskX/poZuXlqG6Z0EB6lnDYKni5smP45RRL4kicnzQS
-	Lk83jH0v1YO2fD6Q6jZ81/ak9mj5mZCjizBX1WCcJFk+7S6F4uAwGkbwb86vsYN0XDEgMwSm4HW
-	C5maciy8ZVoBWRGnOTW8I41T3Zk/0VxkP4mz2DuBY
-X-Gm-Gg: AZFdTZd2KYekzZO1lxp0Ykp5d1AoKxDm3IHsqkbnXEb99KI7lJbmJTfnaQQyzYI7rnN
-	KFk1MFK+JgQis40t/4ZEyF0XRDkURBdhlheGxeUJe800GRGKnN3PP/PkcrJ23ZDQdHEfu/KBIhQ
-	zXsbBcWlclXlsSz04zRlEIzyyirf8RaZRfOL66F7hzBqWdFo5T1+7Dg+/xkIrVFxahKVmQN6Qli
-	aLxQdyIjId0QbFw4lwtRlC0vTjTxO/i4soIeE1ena078+rAVB3PJNhyYLN21/EQ6YjB+hK84YB4
-	IpI7SZp/zFLHVDhi5ta/dKDB1t5NVqK+Jg9VWoQ9I9eyWYR4PcK49JxZGafTBT98dzORQbzqtoF
-	IPkU/imrluGOlfhx+m3kuVmyjn6I+MKc37wFnWX+3556JK+SknO40bUzYSVpYEeZAXSAx2UKpm3
-	dy1kS9g5madfAeLL7eF/nJjmofCu880KfpSTLX3W/zBMI=
-X-Received: by 2002:a05:600c:800e:b0:4ba:6d8:dfad with SMTP id
- 5b1f17b1804b1-4bbeb8cb08emr39599935e9.14.1796394110211; Fri, 04 Dec 2026
- 06:21:50 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l4T+9LdB
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GdI3nz+eBJ9DBw3y9zOS+Rr9vMMPnVU07iAbOplCsZ0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796394147; v=1; x=1796998947;
+ b=l4T+9LdBkLimz6/n81DjbIorJ2dvjQnbDD0rOIpEFaur7ciDtCP64GxmYUYnyoSG70xLax8d
+ bHqpzJCmdP5tyh84KfiS+mcJD+3XJvhHeCGIeqnJS0XWnS0v05drtZjqtYJ/HUUgoal06ih6Ipi
+ qMoly/u5O2kt9V4yJzPHxseE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f4488cb974964e83;
+	Fri, 04 Dec 2026 14:22:27 +0000
+X-Mizu-Trace-ID: f4488cb974964e83
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <0220d594-041c-41f7-b8ba-84cfaffda1af@linux.dev>
+Date: Fri, 4 Dec 2026 14:22:26 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,176 +58,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
- <20261203-rust-drm-gem-shmem-imported-sgt-v3-5-8ca393e83e20@jannau.net>
- <20261204114914.2151379-1-aliceryhl@google.com> <20261204135108.GB6047@robin.jannau.net>
-In-Reply-To: <20261204135108.GB6047@robin.jannau.net>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Fri, 4 Dec 2026 15:21:36 +0100
-X-Gm-Features: Aa3M54qfrxRl2xKeEciQPPGgdkLyfNfyb560x4_qLht08bDrXKd3X2DXzFA7a-U
-Message-ID: <CAH5fLghyVRNdR2eTVYKt+YPnPHK416pytfLSGSdF2NUYd4GmLQ@mail.gmail.com>
-Subject: Re: [PATCH v3 5/5] rust: drm: gem: shmem: Do not free SG table of
- imported objects
-To: Janne Grunau <j@jannau.net>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Deborah Brouwer <deborah.brouwer@collabora.com>, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
-	stable+noautosel@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
+ user fault
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Christoffer Dall <christoffer.dall@linaro.org>,
+ Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>,
+ Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 4, 2026 at 2:51=E2=80=AFPM Janne Grunau <j@jannau.net> wrote:
->
-> On Fri, Dec 04, 2026 at 11:49:14AM +0000, Alice Ryhl wrote:
-> > On Thu, Dec 03, 2026 at 11:14:09AM +0100, Janne Grunau wrote:
-> > > GEM shmem objects imported through gem_prime_import_sg_table wrapping
-> > > drm_gem_shmem_prime_import_sg_table() do not own their SG table.
-> > > SGTableMap::drop() must not free it since it will be freed on exporte=
-r
-> > > side once the DMAbuf is not used anymore.
-> > >
-> > > Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> > > Fixes: 616c229ab010 ("rust: drm: gem: Introduce shmem::Object::sg_tab=
-le()")
-> > > Cc: stable+noautosel@kernel.org # no in-tree users
-> > > Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-> > > Signed-off-by: Janne Grunau <j@jannau.net>
-> >
-> > The code change itself looks good to me. Could we also update the
-> > `# Invariants` and doc comments on `Object<T>` and `SGTableMap<T>` to
-> > document imported objects? Something along the lines of:
->
-> yes, thanks for the suggested changes.
->
-> > diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.r=
-s
-> > --- a/rust/kernel/drm/gem/shmem.rs
-> > +++ b/rust/kernel/drm/gem/shmem.rs
-> > @@ -98,6 +98,11 @@
-> >  ///
-> >  /// - `obj` contains a valid initialized `struct drm_gem_shmem_object`=
- for the lifetime of this
-> >  ///   object.
-> > +/// - If `self.is_imported()` is true, `(*self.obj.get()).sgt` was ini=
-tialized at import time to a
-> > +///   valid, pinned, DMA-mapped `struct sg_table` that remains valid a=
-nd unmodified until
-> > +///   `drm_gem_shmem_release()` tears down the `dma_buf` attachment in=
- `free_callback`.
-> > +/// - If `self.is_imported()` is false, `(*self.obj.get()).sgt` is own=
-ed by `sgt_res` (initialized
-> > +///   at most once by `SGTableMap::new()` and unmapped/freed when `SGT=
-ableMap` is dropped).
-> >  #[repr(C)]
-> >  #[pin_data]
-> >  pub struct Object<T: DriverObject> {
-> > @@ -105,7 +110,8 @@
-> >      obj: Opaque<bindings::drm_gem_shmem_object>,
-> >      /// Parent object that owns this object's DMA reservation object.
-> >      parent_resv_obj: Option<ARef<Object<T>>>,
-> > -    /// Devres object for unmapping any SGTable on driver-unbind.
-> > +    /// Devres object revoking SGTable access on driver-unbind (and un=
-mapping it for non-imported
-> > +    /// objects).
-> >      sgt_res: ManuallyDrop<SetOnce<Devres<SGTableMap<T>>>>,
-> >      #[pin]
-> >      /// Lock for protecting initialization of `sgt_res`.
-> > @@ -582,14 +588,18 @@
-> >
-> >  /// A reference to a GEM object that is known to have a mapped [`SGTab=
-le`].
-> >  ///
-> > -/// This is used by the Rust bindings with [`Devres`] in order to ensu=
-re that mappings for SGTables
-> > -/// on GEM shmem objects are revoked on driver-unbind.
-> > +/// This is used by the Rust bindings with [`Devres`] to revoke Rust a=
-ccess to a GEM shmem object's
-> > +/// [`SGTable`] on driver-unbind. For non-imported objects, dropping t=
-his value also unmaps and
-> > +/// frees the underlying `struct sg_table`; for PRIME-imported objects=
-, the `dma_buf` attachment
-> > +/// mapping is torn down by `drm_prime_gem_destroy()` when the GEM obj=
-ect is freed.
-> >  ///
-> >  /// # Invariants
-> >  ///
-> > -/// - `self.obj` always points to a valid GEM object.
-> > -/// - This object is proof that `self.obj.owner.sgt_res` has an initia=
-lized and valid pointer to an
-> > -///   [`SGTable`].
-> > +/// - `self.obj` always points to a valid [`Object`] for the lifetime =
-of `self`.
-> > +/// - `(*self.obj.as_ref().as_raw_shmem()).sgt` points to an initializ=
-ed, valid `struct sg_table`
-> > +///   that is not modified or freed for the lifetime of `self`.
-> > +/// - If `!self.obj.as_ref().is_imported()`, `self` owns `(*self.obj.a=
-s_ref().as_raw_shmem()).sgt`
-> > +///   and is responsible for unmapping and freeing it on drop.
-> >  ///
-> >  /// [`SGTable`]: scatterlist::SGTable
-> >  pub struct SGTableMap<T: DriverObject> {
-> > @@ -616,21 +626,27 @@
-> >          }
-> >          let _lock =3D DmaResvGuard::new(obj);
-> >
-> > -        // SAFETY: We acquired the lock needed for calling this functi=
-on above
-> > -        // and the GEM object is not imported.
-> > +        // SAFETY:
-> > +        // - We acquired the `dma_resv` lock above.
-> > +        // - Per our type invariants, since `!obj.is_imported()`, `sel=
-f` owns `shmem->sgt` and it
-> > +        //   is valid and initialized.
-> >          unsafe { bindings::__drm_gem_shmem_free_sgt_locked(obj.as_raw_=
-shmem()) };
-> >      }
-> >  }
-> >
-> >  impl<T: DriverObject> SGTableMap<T> {
-> >      fn new(obj: &Object<T>) -> impl Init<Self, Error> {
-> > -        // INVARIANT:
-> > -        // - We call drm_gem_shmem_get_pages_sgt below and check wheth=
-er or not it succeeds,
-> > -        //   fulfilling the invariant of SGTableMap that the object's =
-`sgt` field is initialized.
-> >          // SAFETY:
-> >          // - `obj` is fully initialized, making this function safe to =
-call.
-> >          from_err_ptr(unsafe { bindings::drm_gem_shmem_get_pages_sgt(ob=
-j.as_raw_shmem()) })?;
-> >
-> > +        // INVARIANT:
-> > +        // - `SGTableMap` is only stored in `obj.sgt_res` (initialized=
- at most once under
-> > +        //   `obj.sgt_lock` and dropped in `free_callback` before `obj=
-` is released), so
-> > +        //   `self.obj` remains valid for the lifetime of `self`.
-> > +        // - `drm_gem_shmem_get_pages_sgt()` succeeded above: for impo=
-rted objects this reuses
-> > +        //   the pre-populated `sgt` (valid until `drm_gem_shmem_relea=
-se()`); for non-imported
-> > +        //   objects it allocates and DMA-maps `sgt` exclusively for `=
-self`.
-> >          Ok(Self { obj: obj.into() })
-> >      }
-> >  }
->
-> The changes look good. If you want to apply them as separate commit:
->
-> Reviewed-by: Janne Grunau <j@jannau.net>
->
-> or I can fold them into the relevant changes and send a new version.
 
-I think it's a bit big of a change to make on apply, so I'd appreciate
-a new version.
 
-Alice
+On 03/12/2026 10:45, Lorenzo Stoakes (ARM) wrote:
+> The S2 user fault path tops up the MMU memcache (used for page table
+> pre-allocation as the point at which page tables are installed may not
+> allocate) except when:
+> 
+> * It's a permission fault AND
+> * dirty page logging is disabled AND
+> * pKVM is disabled
+> 
+> At which point it is assumed no page table will be allocated.
+> 
+> However this is not safe - if the mapping size differs from that at which
+> the permission fault was taken, we must install a new mapping, which may
+> require a page table. This can happen when:
+> 
+> * A guest hypervisor replaces a block in its own S2 with a table without
+>   issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
+>   clamped to that of the guest's S2, so the shadow block has to be
+>   collapsed.
+> 
+> * A guest hypervisor does issue the TLBI, but races with another vCPU
+>   which has already taken a permission fault on the shadow block.
+> 
+> * Nested virtualisation isn't in use at all, but the VMM replaces a THP
+>   with 64K hugetlb pages while a permission fault on it is in flight.
+> 
+> With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
+> guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
+> under mmu_lock, with a BUG_ON() if that fails.
+> 
+> Therefore, top up the memcache unconditionally. This is cheap, as the top
+> up does nothing if the cache already holds enough objects.
+> 
+> Note that dirty logging had a similar issue, addressed in
+> commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
+> logging faults").
+> 
+> Local testing with dirty logging disabled indicated no performance
+> impact.
+> 
+> kvm_page_table_test was modified to take 65,536 permission faults with
+> dirty logging disabled, and run on an Apple M2 with the kernel under test
+> running as an NV guest. The median time across ~70 runs was 1.059s without
+> this patch and 1.062s with it.
+> 
+> A control stage in the same runs, whose code this patch does not touch,
+> showed a similar level of variation so this is clearly within noise levels.
+> 
+> Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
+> Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+> ---
+> v2:
+> * Switched to always topping up as per Usama.
+> * Got performance numbers as per Leo.
+> * Tweaked commit message to be more succinct.
+> * Retitled the patch as it is no longer NV-specific.
+> * Added a Fixes tag for the non-NV case, which predates NV support.
+> 
+> v1:
+> https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
+> ---
+>  arch/arm64/kvm/mmu.c | 19 +++----------------
+>  1 file changed, 3 insertions(+), 16 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index a0d4981ebb99..4ef32bedb327 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>  			  struct kvm_s2_fault_result *result)
+>  {
+> -	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
+>  	struct kvm_s2_fault_vma_info s2vi = {};
+>  	enum kvm_pgtable_prot prot;
+>  	void *memcache;
+>  	int ret;
+>  
+> -	/*
+> -	 * Permission faults just need to update the existing leaf entry,
+> -	 * and so normally don't require allocations from the memcache. The
+> -	 * only exception to this is when dirty logging is enabled at runtime
+> -	 * and a fault needs to collapse a block entry into a table.
+> -	 * Under pKVM a permission fault can also collapse pages into a block,
+> -	 * which needs a fresh mapping object, and the hypervisor requires the
+> -	 * min-pages memcache even when the install allocates nothing.
+> -	 */
+>  	memcache = get_mmu_memcache(s2fd->vcpu);
+> -	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
+> -	    is_protected_kvm_enabled()) {
+> -		ret = topup_mmu_memcache(s2fd->mmu, memcache);
+> -		if (ret)
+> -			return ret;
+> -	}
+> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
+> +	if (ret)
+> +		return ret;
+>  
+
+LGTM! Thanks for the fix!
+
+Acked-by: Usama Arif <usama.arif@linux.dev>
+
+
+>  	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
+>  	if (ret == -EHWPOISON) {
+> 
+> ---
+> base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+> change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
+> 
+> Cheers,
+
