@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407279;
-	b=iP0VqYcoKEGgz6xZ6oMwjgrgzOpLlFkHkmFX3W7QS4y+yV9KunugNbbpAP4W/CLZFg6B
-	 tkmmVpSoslpsNeE72YtaDTy2u0n/tJ7ojTapcAm4GDnsVM5ySD1XwdqcuGIolD9wrwUln
-	 O1wIpslN2czI1qCMEb0aDa4+9YPMWGVDxVLQcdE/1V9w/Vb1FRffaD1nXqV2eCFO/7umh
-	 z2eQ12S0fZ4AADp1Wsews4HKb7Eg8WzQssBM/1cHcP+BnbsjL4t3RL5DiT3h2FOUiP9JB
-	 E8h7jUO3n/WygeeEezAbDGT11N5e1tkB/KQANiUXuTfaGI5ARiX79KHB1jj1GGnPOZA==
+	t=1796407281;
+	b=L9G1x6Nk+RKId0lfVEnr6kkJoj9snpVZMPwWzrlVfF3ccS1f4gd45WoVYsZSlzvbP6x4
+	 3xio9lfz6JHvqolBmTJVw2zHPdymhaJjjosE5SbJA92f7KyM3ZMngxW3dx0MKV9LBmNKu
+	 WGSjQMJJBG9326HLTMa2h+jAT14k4aLdG8c966mqojsWn5/PJU9cAkSwC+Kuhrh5+q3xT
+	 AVKZVsH88nCFAOP7QSyVAg8xc4E7yVe05jjZoPo3PqpUMCJ62XvQDo2TLYQLIYZjUMdn4
+	 6Z++gQStAl+UT6qSp8Yr9qIzZvKHiK57BFcbYIcEZmLDWTbD7QB3i4ULamaDv2ElMxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407281;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=WfUA+nEQ1QXRMK4bAvYwWBuVW/Vbd65OumTDbgOYb5E=;
-	b=FE1Vl2tD0ow01gtItR+KZijeC9rYl+wHUqjp3SGsoTNZuP6HNzpCRsRYFp2hlagMlYrv
-	 FW1rMYEbqaPKjkw8PJuGW4Ts0CaTUaMDFbINBmvdhPgroe5Fy82ZxDK4zl2PlYzh5cZma
-	 zFno0kKw0hbd/rHqtz0NUcWhZtJmg1t+VzSLYGODflVNAiLlG/LrN3MD+dkg3f72gx/v5
-	 TqyWB7aHipZjtW4e+R6TupCfNhufRhwvOsH7w2KYZa0baujhZdgKh1Z64ojzHnKRvIsjZ
-	 CNVqLYV10A9uGW71Miwz3NTjDojAJoaLHCY8R+fC5ShTNbDGWC0YvVW+96bh4oOW2ow==
+	bh=nLR6FXB/58wfsTUFpPpZjBP1lfej/nLNv5fQum944x8=;
+	b=K2LYp3rh2NL5IFZl4TukgK8UZghep2fUNfpg1EBUpjyMY4OdPkn2AZ4SrNTeNPE0EDil
+	 4McG/CRNMmrLBQUKPJ4QvJnwfHZyiSyzRySgKs0RKqrRy3UwyFt9dbseyHpzKGWlhi1YK
+	 lC4e03R3XWpKOF6WyDAok8B1v1DBbx9HozVX46W9Cq/uWhbMsMDIlZd9bB9ODA7MfZJNy
+	 EaM40nIfbCdxXWJXciDu4DIEfRmVTrBm9j8eCOkZlfzYg0yuPqdHSpfajxpwyR4oxmnNd
+	 C0/3q+O9ZMYbwcTUpF95+Iputeymzr0Js2abLNv/W5hFYTN4SnoL4XGzbIMCIBl69yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XBTSFEBL;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UuiUFlDB;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F60606A68E
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F60606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1870606A68C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:01:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1870606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XBTSFEBL
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UuiUFlDB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407278;
+	s=mimecast20190719; t=1796407281;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=WfUA+nEQ1QXRMK4bAvYwWBuVW/Vbd65OumTDbgOYb5E=;
-	b=XBTSFEBLJpF2SXmuYKjFDI8gMRadNCb9UQu57EpprR4b0IiviuLPXdqtjpwJlIV0Hm+tlC
-	/HlUa8pqzr4XxcxI38MRIWE1drRDHV7fQuzS+bUA0RKPVG6ulaR4+5ZpW8lfC1+ud03B4v
-	pZDbds6H/gKHSeV9h0cTTNmJmQiwMwg=
+	bh=nLR6FXB/58wfsTUFpPpZjBP1lfej/nLNv5fQum944x8=;
+	b=UuiUFlDBXbJSQNy2u5Z9RDVM2O5U2UPcJod0AK4jmdxAJyZlYXjkUGhU9pthRDP7lbw3zP
+	779+HpqB9ztGgxIjVfrgOO5+OPcgUt/xLbfhu+qVEmRMfPZzbyB51FBqvOrjW3N3Y2u0Tf
+	/GyS+0NoydYTh+PnMcARt+f57GQ9tIE=
 Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-84-aMBR12j2MMihvvX-fpWKnw-1; Fri,
- 4 Dec 2026 18:01:12 +0000
-X-MC-Unique: aMBR12j2MMihvvX-fpWKnw-1
-X-Mimecast-MFC-AGG-ID: aMBR12j2MMihvvX-fpWKnw_1796407269
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-279-x20inVdhPdSBt9IggSebgg-1; Fri,
+ 4 Dec 2026 18:01:15 +0000
+X-MC-Unique: x20inVdhPdSBt9IggSebgg-1
+X-Mimecast-MFC-AGG-ID: x20inVdhPdSBt9IggSebgg_1796407273
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 02F7218C9F29;
-	Fri,  4 Dec 2026 18:01:07 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1CEC118C0D97;
+	Fri,  4 Dec 2026 18:01:13 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E86301955E80;
-	Fri,  4 Dec 2026 18:01:05 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 82C031955E80;
+	Fri,  4 Dec 2026 18:01:11 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>
-Subject: [PATCH 6.18.y 03/17] KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add()
-Date: Fri,  4 Dec 2026 19:00:45 +0100
-Message-ID: <20261204180059.2165490-4-pbonzini@redhat.com>
+Cc: Kyle Zeng <kylebot@openai.com>,
+	stable@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>
+Subject: [PATCH 6.18.y 06/17] LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+Date: Fri,  4 Dec 2026 19:00:48 +0100
+Message-ID: <20261204180059.2165490-7-pbonzini@redhat.com>
 In-Reply-To: <20261204180059.2165490-1-pbonzini@redhat.com>
 References: <20261204180059.2165490-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -81,47 +83,60 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-From: Sean Christopherson <seanjc@google.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 4e29a0c758a9ef3668f7e52305a6727796ff516b ]
+[ Upstream commit 42c613825bf235a07d112e50255c14f479814c98 ]
 
-When recycling all rmaps, propagate the result of kvm_zap_all_rmap_sptes()
-out of __rmap_add() instead of unconditionally returning "true", to make it
-more obvious why a TLB flush is required.  Barring a KVM bug elsewhere that
-corrupts the rmaps (mmu_lock is held for write), it's impossible for
-kvm_zap_all_rmap_sptes() to return "false".  And if rmaps are corrupted,
-KVM has far bigger problems then potentially leaving behind stale TLB
-entries.
+When flushing/unmapping stage-2 mappings in response to a memslot updates
+(including the "flush everything" when a VM is being destroyed), flush TLBs
+*before* dropping mmu_lock, as KVM relies on the stage-2 mappings being
+completely unreachable prior to dropping mmu_lock.
 
-Assuming there are no egregious, fatals bug elsewhere in KVM, no functional
-change intended.
+E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
+but before TLBs are flushed, then the MMU notifier task can observe the
+missing PTE and return without issuing its own TLB flush, resulting in a
+use-after-free (if the to-be-invalidated page was freed or moved).
 
+Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: rewrite changelog]
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261113155010.442816-3-seanjc@google.com
+Link: https://patch.msgid.link/20261119172647.64295-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/mmu/mmu.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ arch/loongarch/kvm/mmu.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 66bec9ee99f6..8c9285779eac 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1688,10 +1688,9 @@ static bool __rmap_add(struct kvm *kvm,
+diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+index 4ca7c6ea8f08..d2af576802a4 100644
+--- a/arch/loongarch/kvm/mmu.c
++++ b/arch/loongarch/kvm/mmu.c
+@@ -300,18 +300,16 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
+ 	kvm_ptw_prepare(kvm, &ctx);
+ 	INIT_LIST_HEAD(&ctx.list);
  
- 	if (rmap_count > kvm->stat.max_mmu_rmap_size)
- 		kvm->stat.max_mmu_rmap_size = rmap_count;
--	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
--		kvm_zap_all_rmap_sptes(kvm, rmap_head);
--		return true;
--	}
-+	if (rmap_count > RMAP_RECYCLE_THRESHOLD)
-+		return kvm_zap_all_rmap_sptes(kvm, rmap_head);
-+
- 	return false;
- }
+-	if (lock) {
++	if (lock)
+ 		spin_lock(&kvm->mmu_lock);
+-		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+-					end_gfn << PAGE_SHIFT, &ctx);
+-		spin_unlock(&kvm->mmu_lock);
+-	} else
+-		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+-					end_gfn << PAGE_SHIFT, &ctx);
++	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
++			  end_gfn << PAGE_SHIFT, &ctx);
  
+ 	/* Flush vpid for each vCPU individually */
+ 	if (ret)
+ 		kvm_flush_remote_tlbs(kvm);
++	if (lock)
++		spin_unlock(&kvm->mmu_lock);
+ 
+ 	/*
+ 	 * free pte table page after mmu_lock
 -- 
 2.56.1
 
