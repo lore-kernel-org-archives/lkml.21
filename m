@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389642;
-	b=jMVoI040fySa6ZklWmQEwuYfu8NxMkHvD4Ov/BaITQK5vUFuPzSnxvPOUt8e3mBCfIAg
-	 wN1RCoKGEyKpSMDtOkteys9IKwPesjG0gkjhGW2qX4G5gEMerURiSY9+gidrQQ5ZEgtB+
-	 VUqTzrRbmeAnRS/96MvqjW3AhcRQdiTW8tSOXbYn2BP/WtkFR2lZmV73TkityQVkoBixD
-	 HJzrEm0tK1bDbuFYsSiJtMHzIE8zfwEN7YmO4BAPLaa0ivAJBDhVTEP56dHxuf9czZF1y
-	 3Gc28wDKrP6aM6ZXnCLj2/+US6djcgAVwsDMGhEYK4gy8dcmig7O9QM2umkZw8+mJHg==
+	t=1796389641;
+	b=k0iNgi22wOgNKhxgLnXp057s60YN0lh6OgM12F+Tp8CKLlQ7cafcHVR+VgWJB/BnqiAo
+	 Pel/AjRBI1JT8DurDdSiGtBcD+SCkwydZphBijvG8wqms3GuxzyQFVbwubgi+mNedg2Uv
+	 feaLUuPKRJzPFrnSCx44fpRU0x8DnEMWeT/4LmNM7vMb61zuOnTTtL7PNkJLJZVLlc7B8
+	 JYotk/kLijVGU6OfzKqIjd1daDsfaGOzj8f0+oLstbxYp7t2mFoBfpkyJlLWwFYUsCtLE
+	 akzij/6vcMQGs/DH1eyErBTprlaZEpZatiiVwWJqeD1DJwihypiI4tcUhvmWCyQnMJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389642;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
-	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
-	 In-Reply-To:References;
-	bh=22ZnphVuo1okVRcAUe9zq/bBaNsc0sI8Qrc3EvFB7Y0=;
-	b=gKITzP41vDeOV8rVJa/Oottqrj7vKLsOeD6/YWECEyYYBH90ruojRi1PTu0Hnw/rG/QQ
-	 OxSKK95E4ct9C5PJRLDT48FOVSiQRASWvwo9eH4mDkP5oDaKPQSJH0xN2KbVGDYmJ3IcZ
-	 n5I9yiCc5KmwFxpP+QW4g8WKCx4Pdttco6quTFn6MaiQG17HYjbVj0L+CyUXuGNqideDz
-	 5odCK+Q7AFaC8kvKaBFPVP+dBcsexZ1JCpL6KgmpltSrxEUcx7WXpSswZ9MPbjJqrZEg4
-	 TJaUEVzn97yCwbs4e6ZRNxnlunes02WpeqxaCUag4awu/qZMUk0fRTOjPzxf3g37HAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389641;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=ehs9Wn/PIO06cHENh251FlebaCS4TJAMH/l+46pcRduDC5cDwVZDb9NzNGWN405yAQ2z
+	 7btBvNNXI5xR0T8nQhbqSyi62RNV//WSm0HAfZIGHqmQy+LBVcqVFhUvrBtyZqFxp6/uz
+	 HBtGaHLs42pCiTX3+RvhGKVeNbG2Jp/xubh+zYjYI0um6+1vCCBflZGmnovNsSgCPUxWr
+	 WbT/PmBAfQZPa2LmCByjHBvZKaGOFdov6sbM+3VG9C2RuaAW/3GEu230MrFkTr/HPsHkZ
+	 PdspXiYIeqFrymNlG6urJyiFfIGwY7HIBhroUcruWgHi3xRsl7FXWkkRD7Q3RtPvgSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="W7Qpj/ir";
-	arc=none smtp.remote-ip=91.218.175.46
-Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsgekAyK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4728606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4728606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB34606A322;
+	Fri,  4 Dec 2026 13:07:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7Qpj/ir
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=22ZnphVuo1okVRcAUe9zq/bBaNsc0sI8Qrc3EvFB7Y0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796389638; v=1; x=1796994438;
- b=W7Qpj/irJzqNAbeOxNoNGlQbntFIfIyDObqbNLmvRT9rLSkBUldzzE/mESi4jo5rxMsCLRb3
- t2i8eMSwMSacXpLfAfR1wE2enh0rV0v9+vEMUhzUmqutSf4Z4CgVqupUnPs0ZiTXMqWpYFTLgmr
- n6zj5LsrU+dvHITxUdNNa2AQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0e368a294fbba4ce;
-	Fri, 04 Dec 2026 13:07:18 +0000
-X-Mizu-Trace-ID: 0e368a294fbba4ce
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsgekAyK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC831F00A0A;
+	Fri,  4 Dec 2026 13:07:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389640;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WsgekAyKuHZ7hgqd4IoxYZRcilCnNm5papM6lLL3r9scGI+yZRzF/R/h9rysFW/i3
+	 TGQL9ttKINnG7CohEpVsufw5HN2SLsRqD3z3TKX2fQfxmiyGzrdY8ipe666Z2kx7AX
+	 pLM0RbEYfFEg07PXuIPuzK8sSLSNt59aavFvwr9imSTicrxHmtLeXNrzMOFH+ZBsWU
+	 Hu3KTTy/R2rwGMB84UY/K//WSken+IHn2ErDCUXcM+H6hK7GTYbJogNLkYkELZyNNr
+	 IZylyf/SNLcJhKYP8/d57a7vI8xK9+i/bw32iTl7Eyp4ouDhY6cPOciQI0sSMpty20
+	 +ehtW1lQWCMUA==
+From: netdev-bot+sinfo@kernel.org
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: shshaikh@marvell.com, manishc@marvell.com, gr-linux-nic-dev@marvell.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, himanshu.madhani@qlogic.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH net] qlcnic: Fix potential interrupt table leak on setup failure
+Date: Fri, 04 Dec 2026 13:07:19 +0000
+Message-ID: <179638963962.3305.15427604240882223802@kernel.org>
+In-Reply-To: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261204130344.2418717-1-liguangshuo@mail.sdu.edu.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,41 +64,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 04 Dec 2026 13:06:47 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-From: "Luka Gejak" <luka.gejak@linux.dev>
-Message-ID: <23fe80fd15f3fb0fc37e0acca9d9bc8287001b4f@linux.dev>
-TLS-Required: No
-Subject: Re: [PATCH rtw-next v18 2/3] wifi: rtw88: support channel switch in
- AP mode
-To: "Mehmet Fide" <mehmet.fide@gmail.com>, "Ping-Ke Shih"
- <pkshih@realtek.com>
-Cc: "Bitterblue Smith" <rtl8821cerfe2@gmail.com>,
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- mehmet.fide@screeningeagle.com
-In-Reply-To: <20261204092347.2233531-3-mehmet.fide@gmail.com>
-References: <20261204092347.2233531-1-mehmet.fide@gmail.com>
- <20261204092347.2233531-3-mehmet.fide@gmail.com>
 
-December 4, 2026 at 10:23 AM, "Mehmet Fide" <mehmet.fide@gmail.com> wrote=
-:
->=20
->=20From: Mehmet Fide <mehmet.fide@screeningeagle.com>
->=20
->=20The firmware repeats the beacon of the first reserved page, so the
-> driver has to count a channel switch down itself. Do it in a delayed
-> work that downloads the page once per beacon interval, set
-> WIPHY_FLAG_HAS_CHANNEL_SWITCH, and calibrate after the channel change.
-> An AP refuses a switch while a second interface is up.
->=20
->=20Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> ---
->=20
+Hi!
 
-Looks=20good to me,
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-Best regards,
-Luka Gejak
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
