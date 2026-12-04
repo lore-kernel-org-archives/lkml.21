@@ -1,95 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796359240;
-	b=vgGKkQ8RR/Konka9WnxM9kJdn+Rmh6edKHvDsQ52WOAELDwFDz4gJmb0a4QzrthWJxZL
-	 oJPDyO5+Vo8IsHcNhEjf6bBjKkHtaECFasF31ojSraFzNAgdJtIYQ05lINbv/SsHllzeo
-	 dA9Afy4ZEtRVFsULMciO8S9Tie+m5dJqkapTqBSwLmtdy3Is9HzxbKddoVFZ992Id2NL1
-	 iua79Fm4HwoHK6XmwFXWfU22VWd9gsZgkg2mSrXL4dLOvTgvaFibtPLZbnIFTqIjSMTSh
-	 OoSlM7ZIZRCwoYsIhXCHaUm6W8tJGwxZSsYrgp3vQQv9QvTSCCwkQRz7Hv614SA/nUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796359240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n8ZvMsg/iaeKWvOPJ1DxgV4wvU3n/E3uZjq5aaEJy3c=;
-	b=XYcOyK8zoQVDOYvf7PryTze7Dcb31LAQ+IM/G73Z6On57pJvylR4/XkhExVnME3hnLl3
-	 3NTJmkHscstIiOn7cb3FciomVx1MzAPnAOv6lRw3hpkC9iV5vnjCXFsgO8gI2Q4O+KS8d
-	 XaQstAKp0K7vw3NZzRwU47pFdUTF6x+h6nDvneA3gMmmZs4LDyKDdgqTJHshJejMG2EV3
-	 m5LBMbHM/mMmbT9tHHNiH3hqQxGKc4tXAn5QO8NzOUQgxHcdsRZUGIY49lASos2BC32y2
-	 iQiQ+QIwtWI8zo1JLOXGRWiFTTe9jzZx86467N12XYy6XPU8TvKsiq/A4fY25Dp11Zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOzOCk9c;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796359253;
+	b=Sc/C8DTTPS6nBShD+ZEBfbfGevA3kXx1QvkF7lnlqc3p4nb5xwtarToR6nYorml+9HnS
+	 IrhfY0Lj7r3u5YlRy2cSbe5L5gSVj6ZoQR6uSoi/ERUBk4qjzqwXX2DlkADSl1gQGD/Wl
+	 YeWgkPuGGCIgwYu3tyuIumkqBt0J/SOwk7ERt5bhiyc4m0KxMO9SNdU2ezxytqKjZY17c
+	 wcldjE/NW0OLe3BXGaklpYdS2sh6VJlHuYr1Nu9+ilirxVrPDGXKoDABYq7kMz+QHRhdv
+	 vm8yPVVgOCxSEL0aMn/sH25bkWQZyGaGZWV4IOOcfmmoceC3/0qOTymtdHUPMzv8imQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796359253;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BYnhhaIt3B1YZJi63CaUnWZQEe+/TrSlvCOxWvfujTY=;
+	b=zE6vVOjoVK3K6ACFDMPIC6uXlj5uD9JL6fWRXAaLlUvXd7LiYEGrStIbRBuDympVwrCF
+	 4M6DkYHGn7MPXJEREi5+Avb/KDRnhTnv1cUERIYY3yFe5NPnn60n7+e4H6M0qz70rM9qG
+	 EmAllZEUncaiG18b0+3o6sIZC+eefbo6P3DI6xhZ8N7DmcDTMIcG5/oWtAwWW6vffoAoF
+	 J5+Zqa7m601JNvKyPhSQjBNVhr/SL0osXqu+bQ4N7hJiV5cjW61jeSquUzqhPAc9XwH7j
+	 ZDbrBI+1Yz38vub9r3g91d+ef1DCw4qidDsjkAmXJp1MXgTozk9rwgd4PnLo68QQchw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UfH7EwQz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.22
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012022.outbound.protection.outlook.com [52.101.48.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E835A606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:40:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E835A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06DFB606A322;
+	Fri,  4 Dec 2026 04:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06DFB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOzOCk9c
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f066274caeso3633625ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:40:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796359239; x=1796964039; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n8ZvMsg/iaeKWvOPJ1DxgV4wvU3n/E3uZjq5aaEJy3c=;
-        b=dOzOCk9cPOA3fUXQPaTixnEzuLoPxLyf7OhTMnskkJnYRP+Y3FWfS7z1HSc9ACqk2U
-         Sowk/jZb2I5atL9PMCeLLAhtyRN7FQd8DwX2XhwowuPzR1QepRnjP7lPm0/srObctV7+
-         TVKHZl9tVl1mrDElPPK0em9LZzoKGX4Q+2YbhxtSWyabAYDbjpevnCUhLYsTygfjoLs+
-         RgTVGH8ySBkojUBzKBrnsJ44OTb3KMTu17FK+yAoe7kpCiP/lczMhE3blKunJp0GCAUn
-         a9Ovfnl6vGdvTJ8Xn42jPk0CWknLQGa0Vw7gU5usz3R+JzY/C8irQkqvs3OW1KiSsSG7
-         qRRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796359239; x=1796964039;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n8ZvMsg/iaeKWvOPJ1DxgV4wvU3n/E3uZjq5aaEJy3c=;
-        b=xDXebQfIOg6qVzgtS3MWyhuOedqGDVgLbaf1A6yRO352IdOIZQp3anaM9nMWMOOR3s
-         AfSXb+Usk6J3XysYLQtmuq0nnLSbLZsz4MCS5y9Zxv9ChRNGt29XP9szn86cp8xOuxsn
-         7sGE1TxmefyxI3RI1MwB0KHC3rdGoP1688jIR0ZvK06RK0c+NNnBTaGoFzr14GlJPuIZ
-         q7djfWmwkQVkklJ4FmOXweJu3swikT4FwboaMQgX4DglBINq4Z4ZuTd7xY20R3WbwSHB
-         zVuSpjmEV8Cgy9ibIOL5H/w2urspI495vISjCinfKMS7TL6jymmK9AA4DAWA1pH36rLW
-         UFWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLnNl96EPQXljBMTysr9928L/RTq2E4Pmq/KMjlFOg5siB2o5F9q2fqqjnF70jpElu+P1+chLx7tLxBWE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AUzUiWRH7HYHE6wPFX3WBodRKWN1l3jB7y/IazA/Iih58D37m
-	KV6zF+oG+Y8hd8zyIbYW8R1RTA4zuOvDqDflt0ZGLcPrcfDilEYeKR1n
-X-Gm-Gg: AZFdTZfniBB+MbDwja/j1PJekuIy0JOJvW9ziP54306vrkDIdY5+hDkKUW81/YRcBvw
-	fM/vv6LoKN1xe1JtwbI7wzvpeTdx37HyrZBHbfm10iF7euLGxIfrEtieLDJWSJog2Q9wn6IlcJn
-	ydZPVP2fa4PvSOjHiFnBgzVz7v6oXwbRBakskHV0rZdLEcZedsSJ0lMBVJ+N+w8siV22QQloh/e
-	g8FfHNXJHWAJ9mIkTACk6dQ8O3wsnGXhK4I0rQqTVzUaE5ZhBH1tUSpVZovuoqiMNFlnPcmtp8r
-	BafGp3JDgd/YGZK1LQVuelC5SzVQBQHHRPMTN6xIo/RjF60kpFgMdbFKJiw/OBSItbTTgvNiavj
-	f5+gUrWfNGgzTxmclCz2yAA+aFVm11HRW2hA1Gwq1Y1ttIXODynCmW43lliotUOit6TfxAKDNJU
-	HA0iQnykYUbP2wBGW4+urG2A9RbBYoQ+q2PvoZsEdMPSxVPrm9JHJX+jphOQSh82E9K3S12hPVH
-	kgb4BOrXyzoEsqgPeTRHwAZjj8kgolCMXd3XUDhnOdbiLSjrxWhLUMP5+kIuF4JAhsnxSw984MY
-	/7px6745EfXEkQ7j8QOHmeBrirtG5SlArQVMJqVIjBVN
-X-Received: by 2002:a17:903:46cd:b0:2f0:22b2:bfec with SMTP id d9443c01a7336-2f1ba17352cmr7518905ad.29.1796359238978;
-        Thu, 03 Dec 2026 20:40:38 -0800 (PST)
-Received: from localhost.localdomain ([61.255.248.240])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7967c6bsm4269715ad.70.2026.12.03.20.40.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 20:40:38 -0800 (PST)
-From: Song jeonghak <thdwjdgkr123@gmail.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	Shardul Bankar <shardul.b@mpiricsoftware.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+2bf21610eea63cb2ce93@syzkaller.appspotmail.com,
-	Song jeonghak <thdwjdgkr123@gmail.com>
-Subject: [PATCH] hfsplus: keep a volume with a corrupted b-tree map read-only on remount
-Date: Fri,  4 Dec 2026 13:38:15 +0900
-Message-ID: <20261204043815.368179-1-thdwjdgkr123@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UfH7EwQz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uELheeqYZ8gPIvdXNivQklJLqN3U9+zQeIl0RZftUfgPmmscBFdZwjt9D20n5Ls2f0Vyp5GatBqW0S2cbngd9Bg9/ApxCIA5vdGRIuYw/tbyuRdjIyjTCKOP+pZCpxXyoFwVdY+ODmzwMHR/LTwjURtA3PYjfWHt57m95I/HUHx1y2I7ZzbZLyFHySluAfHIiozRxvwA5AluKue0PUfxY+gmviiv4ufva3/pI0FQpsmMGFQ/o5eNIXwyDlXhtl11ypb6J20k8UgSwNs2KzLz4D0JSuIXV8GNJntsjmrK/ZCZxE/I7ijNkRjIJLQQmJjD/n/0uw7vWfIG0XQ14bQrQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BYnhhaIt3B1YZJi63CaUnWZQEe+/TrSlvCOxWvfujTY=;
+ b=p1jbqqA0zH/70AQtW07ccoALyBYl7eLINDHgqqZJJeQgDWtjbWeW05bbVe1vjzLLFLzdP6IZfWv068FiG+f/QDYg7opPsCiqxr+Vod4J50ogTltYXD8Xwgdqi6wafne3vUM10wnAVkSg6JBizO0ZIbWJMkTMrVtspmCclvHRY1SVDRYO9Fixbt5VTE4jSjeF6e38IUNGOSfbYyP+rL8BPy0MI+VZ1lXCjjxk84Jvz416Zu6FaIcyMzgz0nRW+X/9MDq31MNwZk5EDBvUQAicZp1Mh0jr/z/8MMv+c3uNqsGoRqsE9AK7eTn0zKoUZQe/pBAAEHffvLsyUqukho543g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BYnhhaIt3B1YZJi63CaUnWZQEe+/TrSlvCOxWvfujTY=;
+ b=UfH7EwQzy6eNr+Vb0G5qvKUEDnmb7cu2pEymucYMsB9VESWDbeD7LcLaR3DTp5A39k/7yhFc5DMiVWxD6vrlGdBDPaFyYYyCqw79ld/AwyUKqH9An7OL2c5pnV04su8jFz/wIN743jeYuwVAqCJDI1Tb3OcngKSAwpu3AlesDUsVYgb6wyVaw1eDrka8sMXTrxOZt0gUmpB/VZVELpdTryno19QYbOoKMxsD0cHkeRrOuGuzKRWeEhwrxIZ4vAPhRLNTZjyskeu+IOoOb3gZdI7ODz3QMz3KFcth8f//sb0elgnlh9hYqroa2hRdhVtkuoFSfVZa9NKEAPO8/WKbeQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ CYXPR12MB9279.namprd12.prod.outlook.com (2603:10b6:930:d5::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.13; Fri, 4 Dec 2026 04:40:49 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 04:40:48 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:40:42 +0900
+Message-Id: <DNBO7FID43C9.12XKPH7OHBFI6@nvidia.com>
+Subject: Re: [PATCH 04/15] gpu: nova-core: gsp: re-export PowerStateLevel
+ from gsp::commands
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
+ <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-4-b1463ec6dae2@nvidia.com>
+In-Reply-To: <20261203-b4-r000-switch-v1-4-b1463ec6dae2@nvidia.com>
+X-ClientProxiedBy: JK0P305CA0006.IDNP305.PROD.OUTLOOK.COM
+ (2603:1096:180:d::29) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,163 +115,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|CYXPR12MB9279:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b93c89c-807f-4380-eb71-08df51c0c49d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|10070799003|23010399003|376014|7416014|366016|22082099003|18002099003|921020|10067099003|56012099006|261026121527099003|261021121427099003|261102130727099003|261102123227099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	1BHf6uwxYHjYgUOncyUByTOwfnMmbWAlrcwWZJihlYK7db443ESsX5p45iVBhnmx4rkTI0tJreLHivBVaiEehJSrh/3v8+rMg7LUCEJbfGWcAO4XWvJbXo0v8PnuzS9chzPHv0O2wzQbj6IkLCoZoCyd/h6wpzotKkgigFlbMWgJSEk40bUEEG5oTeNDa/+c8u9YBKoy3qpFR5lOhGB0DO26L8virDmjnLpGo4U7hqeSJ+MV161NJxbNddB+9iWU6TUo4gCKGLz6kgJYKGn7Op1ifvWOG7d3e1+mXJCn+RKsuYk7j9Ud8MyxMRl/cJy/cpDExWmB5o8Hc2wg9dVIX4LmkAIu9QjUJn2EBfvc+h8kpeXeXnXnPK+6OLEDZPS/+N72en1cV7NpPK7MYR2hdQzGtTUrZbtIXiUZTUpXpHNGg/AzFkV5zBnfwbI/n2iSWLVRAs+l7jbevSoUekCbuQU1E3hgYlycYwtKbXGycwHtUpoFRmO+wlpSNKjtJw6ZapRsSC9HKVYSM+vRA3rqmhI4meYy8RqS5jmdL8HKUbIk1mre1i4N5PKsMLA/DO+hf1abg5804OCsp83/QFEoYXBa4VyoMpUi0JOa0pc4d+kkjVnVu2tZ79O/uh1DvNswDgZOxibp8GiMDVrrfZ49rjGrKob9QUJmGAEKLMp9N6mDZWBKNOdLkiY3HUMkrvVgRp2cIpC9XC3lzmcOY6kXcg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(376014)(7416014)(366016)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261102130727099003)(261102123227099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NXZPK244QUxzcHFMdHdKK29FcmtwTHNoS25Ja1JzWURxR2FJTCt2SGZQZjZS?=
+ =?utf-8?B?YWUzNWVVYlp0Uy9tTlN5QUVTQUptMDdNM2FVN0hhKzBCMkxNWEMzQWRRUDhR?=
+ =?utf-8?B?M1VaRVl2K1Y3VFNlQll6RXhhQTluV21aK3NKV01uZ051NjJVT210WW5DZlFD?=
+ =?utf-8?B?TDBkQ2RodklvbjVicmg5czlqalFhUlAxeEZmaTYvTXg4TmxjV0NlaC9ZNXpS?=
+ =?utf-8?B?amRMUnJsK0tiK3Bra0Y0MFowZmtUeG91bU1sY0t4SFV4dk1yd2RYMjg0TEtF?=
+ =?utf-8?B?NCtkOGJHZ1ZFOXFqK1k5ZVBTazdQcERoa01SRTFqSHRkem5WTzlzZjFGenZw?=
+ =?utf-8?B?blZCczVXai9TMlhSd1dCNGxvUEp4M2lwcUx5REVzenhVMlVXYkJNUWJyV0JH?=
+ =?utf-8?B?MFpmSWY4bjQwbGpoaGFUcWlJc3M5dzJQeDBiR0crQkR5ZDEySWViWnNlWFgw?=
+ =?utf-8?B?YS9zcG4wT0dLb1R1VEFsRmhHK2hCc2JTRkZJUmRuM3ZPRVZiZUNUaU54eitH?=
+ =?utf-8?B?azVpR1F2Y09mTWFhcEhIOFJoeEYzS042bXFJMHlxbDFwYlYvSFNsdlhYaURZ?=
+ =?utf-8?B?Q3ZhNGlISENLMXdEUWo0S1k4dUhhTFhDcVczUVFHanpyTXl2VUFldFZJSEdZ?=
+ =?utf-8?B?NlAwVHlOY3VaVkhzeW9EZ20vVm5pOVJtV01VZ1NRM0tBbmtYKzBya3RiM093?=
+ =?utf-8?B?UVJFaGVBY0o1N0I4S0ZaQnhGcnVJd2hJVVh1bncrYnJNOUFPUFN5VGdMTHEv?=
+ =?utf-8?B?dW10Ui9kdnJBUnBsNXFjQ3FwWW9xQ2FCZ0JyTjYvQkhJMjZ3TDVrMW5qenBO?=
+ =?utf-8?B?Y0s5ZlJKRzYrVGdPYlE0WktwcCtSUzh6OFVhTTVxR2pCS3UwSlZmTkRKb3cw?=
+ =?utf-8?B?N0JnL2lLYm1YYkZzdjNIaFhmaWtVeGhmTkFHZ2hLTGNHbTVVQXhIb2d5SnFr?=
+ =?utf-8?B?MDBmeUc2c1Q3ZUZYUVlkcnQxMi9scGhnK2VpQ2w1QVRMWWdMK0gvOGtvOVZR?=
+ =?utf-8?B?T3V6SjJYU0ZZMFRuclMzQ1l4cTdFZy8zZlViSURnd3dtYk8wdGdjVFBuTXps?=
+ =?utf-8?B?ODQzNDJlUEFSSmlET21FeUdqbktCVTNVbnJDWTZucUZYeE5NWjJPVldlYXlo?=
+ =?utf-8?B?MVczbUZlQnNIUFNHc1ZPaTMzNU5UaFFheWZvVE5JcGc1RnlsTzBKa1JWUTFQ?=
+ =?utf-8?B?RXBoM0ViTi9jM1ZuS2xsWk9GaWpXcXlod3JHTWYwWm9ydGN3cDBJcXBlRGd6?=
+ =?utf-8?B?QnN3cE1vRlNOZjdybnN3UkNsNWdhRm5SR3pGTlhMZnVTSGNxSmJ6YjFrUlBF?=
+ =?utf-8?B?RG5JTzkyZzhYYS94czFjZW5qVXFJMDR1VHFpOEpFMDhFZmRVUFJwSlhLbVMw?=
+ =?utf-8?B?WkZSS0cySVBDTG9oWkJFYy9CWHZxQkNkRnBvaVBVT3hsUm9CNmkvczRNdG9T?=
+ =?utf-8?B?MjREazhrWE16ZnJtSFUvQnRabllXVjJrWGp1MXA4WkhBVklsV2JqZUcwOTZU?=
+ =?utf-8?B?MURNcGJla0JvSS9JUGRFWXlVWUFhU1RmTkFIY0Y0bXdZb1ltblU4YTJXbzd6?=
+ =?utf-8?B?UE5Yb0hGZEJiclFvQUVsWnN1TDRWeXR4eFNWSXRESlQ5MVZBYjJOUjFoa2RE?=
+ =?utf-8?B?SEtpQ1A2S3MwWUJhSmVET3NvWEpFVVYzS09pTndJOThxS3BHcitCb05kd1FV?=
+ =?utf-8?B?dE9lY1JGWGFOVFNrZHZ1WjNBTXd2NE5mTm9mTmFHQWdOUHgxbnZCV1lTOGZl?=
+ =?utf-8?B?RUtqZW9VQjZuRlRkR0s1cjlRa0tST3UzUGkrVk5iZ2I0dTFEKzlxU1VIL1hS?=
+ =?utf-8?B?NkpIM3FEQzhRcjBQb2ZWMDhKYTJINDc4SGlINjRhUnVqQTV2UEl6dUppWkk2?=
+ =?utf-8?B?aklCaGtCRFUrczVOdXdoRnpwZHpQS2RVYUE1MDhMWWIwOWRZWVJGc29TY1Qy?=
+ =?utf-8?B?d0w1Z1ZZWkQrL0dmUG1uNnJXZENndUNXQXJlcnQ0M29SR1M2RW1TeVpjY1lp?=
+ =?utf-8?B?WE1rVjlvVm5jMU5XcnhwaTl0ZGlNQ3R0RnBidW43K1dPR2tJZEdoNnN4Z3pF?=
+ =?utf-8?B?czRJMWlZOENrT0hPUm9IaURTUXY4VHp4dWhVc05aQjQwWmg2d0FTOUp1RXRH?=
+ =?utf-8?B?YjdEZytOTUVqQ3ptOXdhc2JHT3B6bmhIOUsyNGY2YlFFdGZ1c0lSOGVpUk5p?=
+ =?utf-8?B?VHFVUEtpSG54bGlRNUtkZHdvdnJCb3Z0cmE0U0dZTkNvTHRiVkVJSlAwcG1G?=
+ =?utf-8?B?TzU5MjNjb291aGVNUy91cEY2Z0c3TFJEVjhZREVHTFRqYzFVbnI2b2tQUHZw?=
+ =?utf-8?B?L3lsVVY2VmRrTytGZjVPVmFKNSs5K0k5dlMvTlZ3V0xRNE8xR2hITkJRclUy?=
+ =?utf-8?Q?RlCUvfQHFU/3LRhcSWbOaPB3tw5ejEEeBZD6ye5AznCma?=
+X-MS-Exchange-AntiSpam-MessageData-1: ZhGLs6SxNLiJHA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b93c89c-807f-4380-eb71-08df51c0c49d
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:40:48.7676
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hbf4Sp0UXglHjZzqw7RHp2rWPtEvolx+HLHo6eZvI2W5s4Hvd1fVjyICHoeJd0EGfifhrGd8ku4lGRg36Y1Umw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYXPR12MB9279
 
-Since commit 8ad2c6a36ac4 ("hfsplus: validate b-tree node 0 bitmap at
-mount time"), hfs_btree_open() mounts the volume read-only when the map
-record of a b-tree does not mark the header node (node 0) as used.
-Keeping the volume read-only stops the b-tree allocator, which looks in
-the map for free nodes, from using a map that is known to be wrong.
+On Thu Dec 3, 2026 at 9:09 PM JST, Alexandre Courbot wrote:
+> PowerStateLevel is currently re-exported from gsp::commands::rpc, while
+> the upcoming GSP_SUSPEND GMC command will take it as well.
+>
+> Re-export PowerStateLevel from gsp::commands alongside GspStaticInfo so
+> both command protocols and their callers can share it.
+>
+> No functional change.
+>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
 
-That decision is only kept in SB_RDONLY. On "mount -o remount,rw",
-reconfigure_super() calls hfsplus_reconfigure() and then copies the
-flags requested in fc->sb_flags into sb->s_flags, so SB_RDONLY is
-cleared unless hfsplus_reconfigure() sets it in fc->sb_flags again.
-hfsplus_reconfigure() only does that for the conditions it checks from
-the volume header: a volume that was not cleanly unmounted, and a locked
-or journaled volume without the force option. Nothing records that a
-b-tree map was found corrupted at mount time, so hfsplus_reconfigure()
-returns 0 and the volume becomes writable again.
-
-The allocator then finds node 0 free in the map, hands it out as a new
-node and hfs_bnode_create() hits the header node that is still hashed.
-With the syzbot reproducer, the mount reports "Catalog File (cnid 0x4)
-map record invalid or bitmap corruption detected, forcing read-only",
-the reproducer remounts read-write and calls mknod():
-
-  hfsplus: new node 0 already hashed?
-  WARNING: fs/hfsplus/bnode.c:642 at hfsplus_bnode_create+0xa8/0x2d0
-   hfsplus_bmap_alloc+0x45d/0x4b0
-   hfs_bnode_split+0x4e/0x4c0
-   hfsplus_brec_insert+0x104/0x500
-   hfsplus_create_cat+0x212/0x6b0
-   hfsplus_mknod+0xea/0x1f0
-
-In the test below, fsck.hfsplus reported "Invalid map node" for the
-damaged image before it was used, and "Invalid B-tree header" after it
-had been written to read-write.
-
-Remember the corruption in a new HFSPLUS_SB_BAD_BTREE_MAP flag when
-hfs_btree_open() forces the volume read-only, and check it in
-hfsplus_reconfigure() like the other conditions that keep a volume
-read-only. The check comes before the force option, as for a volume that
-was not cleanly unmounted: force only skips the checks for journaled and
-locked volumes, and this is damaged metadata like an unclean unmount. As
-for those other conditions, the remount succeeds and the volume stays
-read-only with a warning. Reading files is not affected, since the map
-record is only used to allocate and free b-tree nodes, so the data can
-still be copied off before running fsck.hfsplus.
-
-Tested in QEMU (x86_64):
-
-- On next-20261130 with the syzbot C reproducer: the warning above
-  showed up in 3 of 3 runs before the change. After it, the remount
-  leaves the volume read-only, mknod() fails with EROFS and there was no
-  warning in 5 of 5 runs, two of them with slub_debug=FZPU.
-
-- On the hfs tree's for-next branch the syzbot image is now rejected at
-  mount for an unrelated reason, the size of its attributes file. So I
-  also used a freshly created volume with 301 files in which only the
-  node 0 bit of one b-tree map record was cleared. With the catalog, the
-  extents or the attributes tree damaged that way, "remount,rw" and a
-  remount after "mount -o ro" made the volume writable before the
-  change, and the catalog case hit the warning above. After the change
-  the volume stays read-only for those and for "remount,rw,force", the
-  image is byte for byte unchanged and all 301 files read back with the
-  right checksums.
-
-- An undamaged volume can still be remounted read-write, written to and
-  remounted read-only, and fsck.hfsplus reports it as OK afterwards.
-  After fsck.hfsplus repairs one of the damaged images, it mounts and
-  remounts read-write normally again.
-
-checkpatch.pl --strict and sparse report nothing for the changed files.
-
-Claude (Anthropic) was used for the root cause analysis, the test images
-and scripts, and drafting this changelog.
-
-Fixes: 8ad2c6a36ac4 ("hfsplus: validate b-tree node 0 bitmap at mount time")
-Reported-by: syzbot+2bf21610eea63cb2ce93@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2bf21610eea63cb2ce93
-Signed-off-by: Song jeonghak <thdwjdgkr123@gmail.com>
----
-This is based on the for-next branch of the hfs tree (a2c27efbbd43). On
-linux-next, commit 6998f4bc12f2 ("hfsplus: don't set SB_RDONLY when
-creating the attributes tree") from Christian Brauner's series moves the
-node 0 check into hfsplus_btree_check_map(), and hfsplus_reconfigure()
-is older there. The same three changes apply in those places; that
-version is what I tested with the syzbot reproducer on next-20261130.
-
-On for-next, commit d4821af67733 ("hfsplus: reject special files larger
-than their allocation at mount") rejects the syzbot image because its
-attributes file size is also corrupted, so the reproducer no longer gets
-to the remount there. A volume whose only damage is the cleared node 0
-bit still mounts read-only and could be remounted read-write before this
-change.
-
-The earlier patches for this report changed the allocator ("[PATCH 2/2]
-hfs/hfsplus: stop btree allocators from reusing node 0") and removed the
-WARN_ON() ("[PATCH] hfs, hfsplus: remove WARN_ON when new bnode already
-hashed"). The allocator change was declined because the mount-time check
-already makes the volume read-only, and removing the WARN_ON() because
-it would hide the problem. This patch keeps that check as the place
-where the corruption is handled and closes the remount that undoes it.
-
-It only covers what the mount-time check detects, i.e. a cleared node 0
-bit. Other damage to a b-tree map that the check does not see may still
-make the allocator hand out a node that is in use; I have not tested
-that.
-
-To reproduce without the syzbot image: create an HFS+ volume with
-mkfs.hfsplus, add some files, then clear the most significant bit of the
-first byte of the map record (record 2) in the header node of the
-catalog file. Mount it, remount it read-write and create a few hundred
-files.
-
- fs/hfsplus/btree.c      | 1 +
- fs/hfsplus/hfsplus_fs.h | 1 +
- fs/hfsplus/super.c      | 4 ++++
- 3 files changed, 6 insertions(+)
-
-diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
-index 0a9b32d5c5bf..9c30bc77cd40 100644
---- a/fs/hfsplus/btree.c
-+++ b/fs/hfsplus/btree.c
-@@ -412,6 +412,7 @@ struct hfs_btree *hfs_btree_open(struct super_block *sb, u32 id)
- 				sb->s_id, hfs_btree_name(id), id);
- 		pr_warn("Run fsck.hfsplus to repair.\n");
- 		sb->s_flags |= SB_RDONLY;
-+		set_bit(HFSPLUS_SB_BAD_BTREE_MAP, &HFSPLUS_SB(sb)->flags);
- 	}
- 
- 	hfs_bnode_put(node);
-diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
-index dd8f7179431a..049d79380518 100644
---- a/fs/hfsplus/hfsplus_fs.h
-+++ b/fs/hfsplus/hfsplus_fs.h
-@@ -187,6 +187,7 @@ struct hfsplus_sb_info {
- #define HFSPLUS_SB_NOBARRIER	5
- #define HFSPLUS_SB_UID		6
- #define HFSPLUS_SB_GID		7
-+#define HFSPLUS_SB_BAD_BTREE_MAP	8	/* a b-tree map record is corrupted */
- 
- static inline struct hfsplus_sb_info *HFSPLUS_SB(struct super_block *sb)
- {
-diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
-index 71ca14cef3c4..64ace4eda5cb 100644
---- a/fs/hfsplus/super.c
-+++ b/fs/hfsplus/super.c
-@@ -566,6 +566,10 @@ static int hfsplus_reconfigure(struct fs_context *fc)
- 		pr_warn("filesystem was not cleanly unmounted, running fsck.hfsplus is recommended.  leaving read-only.\n");
- 		sb->s_flags |= SB_RDONLY;
- 		fc->sb_flags |= SB_RDONLY;
-+	} else if (test_bit(HFSPLUS_SB_BAD_BTREE_MAP, &sbi->flags)) {
-+		pr_warn("filesystem has a corrupted b-tree map, running fsck.hfsplus is recommended.  leaving read-only.\n");
-+		sb->s_flags |= SB_RDONLY;
-+		fc->sb_flags |= SB_RDONLY;
- 	} else if (test_bit(HFSPLUS_SB_FORCE, &sbi->flags)) {
- 		/* nothing */
- 	} else if (vhdr->attributes &
--- 
-2.43.0
-
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
