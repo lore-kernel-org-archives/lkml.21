@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372095;
-	b=NDf84AGihF0FsWrEjiw+My+fnnI/5BmU9tMwhz0d3Mij6nSuZ8FPn0irw92HLQU37+na
-	 h87BLSE+MaogEF73nt4UaWomCdoFhxn6NUa9pRAmpnwkP6N9LExPsiO8zdIv9db6Hi3g3
-	 udkwkOqEz4a1sq+Q/K13P4NloI9CWQaZiePsJWtRo575YB/6pedp/2xf9m23YaSr5c8Gc
-	 +SKo4Xo1RHMMMdtoMygzwM/OTGXFx616/99xLcoVHmG+MnWN8A2LDe+lU/B7r1191n0De
-	 0fnCTgAI1hpVolVNE9ImSrPF+LPLdLgyxwj78OBjhjxlAK+FYeKtP887eutzSCMtjew==
+	t=1796372109;
+	b=WxFhGIQC8yiuYg98IfRjXFiqpFLFqq8rwkqEAItBywAbSG09RWbcpw8G3mh0EOAusX47
+	 uAVu61sCKDZje4DA9M41lsyBEPWsi/sJP1F3dqbB6MApbcEaSVJftUBv+0+xOxm2Nztxb
+	 hszzX0gwHyeDagFVucg8GTMeMVE3BnLWdsEiMC00b5QqOMDCuFAVhDb9MftB4Y7wOVAJC
+	 JkEChb4IMMSzxenyFSpHOMuwdXsU4a+8nvJ7k0Hx9NQuW/cN0T3mwypB4xqQFHPao26eW
+	 jHfIh3/nsXU+r6iXjRf6ONSyv8ZXQGLW/15Y+ikrQ/1QzeaVSEesSAyZ7q0d0oXEqew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
-	b=rbcYz9rA4RWWFbTrAJGVuJZn1etdrxJ8j40l1fG0BD6x5yIojtnTz+ud/imMT+lZ0bPv
-	 baqC7BI4BQbzkW5aQgLsT3BURWp4pfLTtRZKbnRNAzS8Wo2LLKzjvy4e+RlClqTz+l1Ha
-	 ahEOzVigETQ94RW8YEHMAfL+TysDJPfSsuvzYeSJfOfu5ZKyjDg4Zh8SIqFwig7iRCSvC
-	 ssraatkcp01GxYUGrYj3BxaWDQvuhKWlH4dFqOdERk8F90j+7em8ZKfaNVsS5Y4c1GhAG
-	 D59lHdrT1cyvoyAmdd0IGYUtu6gwuc3L1HK1AuWinZx5aakNTkKu4rTWt8hk2LKhLZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372109;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
+	b=ov4aq+MviHFJV/BHi68xXF2SU8xl+la9vQbeAdcNXmVvsSiiLSNVIyel6LNmwf8bb07I
+	 phS9C0PVAyLojQc14yuvNn9EFZ4sxcgqEiG4CTRJWLDsdYd0h+Qgk+qAOaaMmYmZUWa+P
+	 5lYKB31vh1mrCImscnL3UOm8ZLRNSMHKo7AA6LE59snAdHqz6Vzda4e/ayMm6DyrTtunw
+	 d3KRLbLq9hJqu0xqB2mjs1g8QPoIz345z1KBcv3BtS2FKxx3ffZI3j7MG8K2ZH2Vpn5S8
+	 3LkTvG8+RFvpc0T6/x/aiHaZb6k0MsuQNqrZFKrHDN40LQ8wL0Z9HgGlQ2yZN+nuDPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivQB034k;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="lpNbv/H8";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B88606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:14:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B88606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9F2606A339
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9F2606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivQB034k
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ab3b29a298so4563371fa.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:14:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796372093; x=1796976893; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
-        b=ivQB034kEn1siD7kdOpGtlal6GvycxPtxk7XWKRZPI6ONly3v0NIGpY3Pf9LgrIwyT
-         2U4jXu0cALnJFVA2ysVwa0haWUxjzMOPZ2fpN8r6mcT62mtjzwMHZCpq8HURrm4k5G77
-         fhr0yn7wSb0XIgzwMzBNC84fJ8PUQ4x0XHrX3+9QvfoI+GnvjTj6zu56qUq49fkm5N/j
-         RtMXbGCyHCdodI8X/c7o9vGoGvgzktpqAwuaE8HUq2lBq6od0AgHRMsB2MD/xlp1N8nL
-         qir85tPbU/C8rzxH35Sfq2h239M/mJzb8Q0jPxrLcnMuTOHSbHIbJaDYsjBPAy1DR2N2
-         HhaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372093; x=1796976893;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
-        b=no1ZvR6X/bjqPbhMZOJP3oKO7SBShK9DRoUOo3/F5I8zOse4RNHcYXoPk30RzRBHAd
-         xgrHN8MCzAKV9ytMgpX/B3D48loZi0FJUMr5EKPS5gx0UiTbwwbfHNtO4lQyHhAsL5zg
-         9X8Ik+PK8gHjTzE+KPacOyl1qbYXZIUiMHxOBWy1P8bAohAGslSbpuazbyydrop/EYG0
-         zqHlm/7C9g6UtIdZoBu03aIa/zD5oyCcOSwDrm88o6InhLniDNwzC4CDizliKElGlinq
-         53IzWGG1a5e4NJV6H5WwTwwL/tD48PE311qu/lNq4rv93LkZFSsIu5sPgn6Huwbffsbc
-         /8yg==
-X-Forwarded-Encrypted: i=1; AL+hErGoam2jsgArUKEZvpU1zmPB5vFZXltXPP0STSLBNjwjYUo2/D6RNgYYjeL5F/4dyF8Z9jV5DIjdgApXBLw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wCq3Jl7V3EETPWbm0Nq9dNDew+NycFV7CZ33yrvhRXUrovutA
-	QHnbCu5onVKlHZ71Vus8hSljVZcG/vrHjgTDRxrA8xxT1xKN6V1LBCdM
-X-Gm-Gg: AZFdTZdTYrkH2MP5C1b1b/5FndIYmu+fXZUr+iCdF9TtnzyX+VOjAz8l6OyuqpkOjuY
-	BREq9JQDZTzD4t4Q5VPwQXJwaqQ+Di1Pf9oj5qmDOKBkiED4ef+rTEVE4yEpSLk5Wagm561D1AQ
-	pqGdDh5uxjssGTKRZ4uUJleaBMalluaVOmKo/XoGlqU6aekD4qm5mNPE9H6LQ1TkG9rc7ZapWMG
-	xkZ9/XQvX/SfnuZrIUjsxlhYNW3myPmjpHzUIU3gMb8mUT+yiJo/ZR3iJU8YCOCKCnLPttRUYfk
-	rNRXhQdOAPC/RpLnHtVz0ptUAojsdg3ZOotuleHkAwlEWrTLD21qP/9DWkloW+QEv9lFowV+1jy
-	cup507pYzyt28xgGQtHko0meFdysEMmCH3AMiV8j7FBLvpgd8dwPA6QlsA0FVosE/z/MWMOvJvZ
-	9KwrwDLsffMMmnDEPljYXFQFGvpbdWQy3qciC9JGJ4xjEDhO9x0lEqU90Mw0axtik/Z5F46NmvW
-	GyKHdaBUaRYBfXhz8HeLZ4NZOQg0EWbYisNAn3ZFpmFwvd+gzreWtsmpQuh2cQWLQLIXfm5MJQc
-	GIjanqmUvRx5hZgVKJhosGqd2fLxWQ==
-X-Received: by 2002:a05:6512:124a:b0:5c3:7f98:6db8 with SMTP id 2adb3069b0e04-5c3861e7c86mr266421e87.66.1796372092424;
-        Fri, 04 Dec 2026 00:14:52 -0800 (PST)
-Received: from NB-6746.. ([188.243.183.76])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3849a5f1csm434572e87.7.2026.12.04.00.14.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:14:51 -0800 (PST)
-From: Artem Shimko <a.shimko.dev@gmail.com>
-To: andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	maxime.chevallier@bootlin.com,
-	pavel@ucw.cz
-Cc: Artem Shimko <a.shimko.dev@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net-next v9 0/2] net: phy: dap8211r: add LED control support
-Date: Fri,  4 Dec 2026 11:14:44 +0300
-Message-ID: <20261204081448.3199171-1-a.shimko.dev@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lpNbv/H8
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 34D2DC026CE;
+	Fri,  4 Dec 2026 08:15:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 30876607FC;
+	Fri,  4 Dec 2026 08:15:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C9FCD11EA187F;
+	Fri, 04 Dec 2026 09:14:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796372103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
+	b=lpNbv/H8yAhgvMXepn1h7VVttOHLfin889vOJlBxx84KE0ULO3bjYJ1BdWgbNEKLWGGe5Z
+	YVRAKDR1e1vEmkdBVxM9qc+o9bCEm7ONyZthy/3VizwCuSfCyXV6X5isQvYaF8EXGtfO0U
+	nNJhOgw81o4R89ytCSGpQ0lSSSlmlHmIYoVUKhevemVc6KFLQVR3THP3/Sd0vIH/LuYds8
+	+ZCDFWo/1XPpJvykWRNqsjGIfUFw5uX+W+FPiiornB9CtBP8HADDCI4BBluxXrkKGq+xKy
+	VzXkXJLPHFLRblKDJp3qTcjmFHAXemH7Bp6riIuAI7iULkoQ2ach1+xbwMQh7g==
+Message-ID: <2cd00a15-ab7e-43bc-8b87-7ebd6428e586@bootlin.com>
+Date: Fri, 4 Dec 2026 09:14:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,121 +62,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ willemb@google.com, wens@kernel.org, jernej.skrabec@gmail.com,
+ samuel@sholland.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux@armlinux.org.uk,
+ lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
+ thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+ <179637103775.3146.6270261810238093842@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179637103775.3146.6270261810238093842@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
 
-This series adds support for LEDs on the DAP8211R
-Gigabit Ethernet PHY.
 
-The first patch fixes mistakes in function comments about locking mdio.
-The second one introduces a small helper to write extended
-registers, since the LED registers are accessed indirectly via
-EXT_ADD/EXT_DATA and implements the three LED callbacks
-required by the PHY library.
+On 12/4/26 08:57, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The patch changes behaviour without saying so, and the commit
+>   message is inaccurate.
+> - [Low] The commit fixes a race that commit 22fc89783468 ("net: stmmac:
+>   dwmac-sun8i: emit pause frames when the RX FIFO fills") introduced,…
+> 
+> --
+> 
+> net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
+> 
+> This patch moves the EMAC_RX_CTL1 RX FIFO flow control threshold setup
+> out of sun8i_dwmac_flow_ctrl() and into
+> sun8i_dwmac_dma_operation_mode_rx(). The flow control path then no longer
+> does a read-modify-write of the register that also holds the RX DMA
+> start/enable bits. The thresholds and EMAC_RX_FIFO_FLOW_CTL are now set
+> unconditionally.
+> 
+>> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>> index 613199da57c1b..5a660d22b219f 100644
+>> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+>>  		else if (mode < 128)
+>>  			v |= EMAC_RX_TH_128;
+>>  	}
+>> +
+>> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
+>> +	v |= EMAC_RX_FIFO_FLOW_CTL |
+>> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
+>> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
+> 
+> [Severity: Medium]
+> Is this change in behaviour intended?
 
-Required:
-CONFIG_NEW_LEDS=y
-    CONFIG_LEDS_CLASS=y
-    CONFIG_LEDS_TRIGGERS=y
-        CONFIG_LEDS_TRIGGER_NETDEV=y
+There's no change in behaviour.
 
-Testing:
-$ ip link set eth1 up
-$ ls /sys/class/leds/
-stmmac-1:01:amber:lan  stmmac-1:01:green:lan
-$ echo netdev > /sys/class/leds/stmmac-1:01:green:lan/trigger
-$ echo eth1 > /sys/class/leds/stmmac-1:01:green:lan/device_name
-$ echo 1 > /sys/class/leds/stmmac-1:01:green:lan/link_1000
-$ cat /sys/class/leds/stmmac-1:01:green:lan/offloaded
-$ ip addr add 192.168.5.100/24 dev eth1
-$ ping -I eth1 192.168.5.1
+ Before this patch,
+> sun8i_dwmac_flow_ctrl() cleared EMAC_RX_FIFO_FLOW_CTL unless fc & FLOW_TX
+> was set:
+> 
+>     v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+>            EMAC_RX_FLOW_CTL_TH_DEACT);
+>     if (fc & FLOW_TX)
+>         v |= EMAC_RX_FIFO_FLOW_CTL | ...
+> 
+> Now this code always sets the bit, and the clear mask here does not
+> include it. sun8i_dwmac_flow_ctrl() also no longer touches EMAC_RX_CTL1.
+> The only thing that clears the bit is the writel(0, ioaddr + EMAC_RX_CTL1)
+> in sun8i_dwmac_dma_reset(), and stmmac_hw_setup() sets it again right
+> after.
+> 
+> When TX pause is disabled (ethtool -A tx off, or a link partner without
+> pause support), only EMAC_TX_FLOW_CTL_EN in EMAC_TX_FLOW_CTL now gates TX
+> pause.
+> 
+> If the sun8i EMAC does not gate RX FIFO threshold flow control on
+> EMAC_TX_FLOW_CTL_EN, could the MAC now send pause frames in full duplex,
+> or apply back-pressure in half duplex, while TX pause is off?
+> 
+> The other Synopsys cores do set the equivalent bit unconditionally in the
+> rx mode path (DMA_CONTROL_EFC in dwmac1000, MTL_OP_MODE_EHFC in dwmac4,
+> XGMAC_EHFC in dwxgmac2). I couldn't find anything showing that the
+> Allwinner EMAC behaves the same way.
 
-$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
-$ echo eth1 > /sys/class/leds/stmmac-1:01:amber:lan/device_name
-$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
-$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
-$ cat /sys/class/leds/stmmac-1:01:amber:lan/offloaded
+see my reply to Nicolai, "gating TX pause" with EMAC_TX_FLOW_CTL is
+enough.
 
-$ echo none > /sys/class/leds/stmmac-1:01:amber:lan/trigger
-$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/brightness
+> 
+> The commit message also says:
+> 
+>     Let's move the threshold setup in the DMA configuration path, making it
+>     the only piece of code that touches this register. This is OK, as we
+>     just set the thresholds, we don't change the FC status.
+> 
+> EMAC_RX_FIFO_FLOW_CTL looks like an enable bit rather than a threshold.
+> 
+> sun8i_dwmac_dma_reset(), sun8i_dwmac_dma_start_rx() and
+> sun8i_dwmac_dma_stop_rx() also still write EMAC_RX_CTL1, for example:
+> 
+> sun8i_dwmac_dma_start_rx() {
+>     v = readl(ioaddr + EMAC_RX_CTL1);
+>     v |= EMAC_RX_DMA_START;
+>     v |= EMAC_RX_DMA_EN;
+>     writel(v, ioaddr + EMAC_RX_CTL1);
+> }
+> 
+> Could the commit message say that the flow control path no longer writes
+> EMAC_RX_CTL1, and mention the EMAC_RX_FIFO_FLOW_CTL change?
+> 
+> [ ... ]
+> 
+>> @@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
+>>  		v &= ~EMAC_RX_FLOW_CTL_EN;
+>>  	writel(v, ioaddr + EMAC_RX_CTL0);
+>>  
+>> -	v = readl(ioaddr + EMAC_RX_CTL1);
+>> -	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+>> -	       EMAC_RX_FLOW_CTL_TH_DEACT);
+>> -	if (fc & FLOW_TX)
+>> -		v |= EMAC_RX_FIFO_FLOW_CTL |
+>> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
+>> -				EMAC_RX_FLOW_CTL_TH_2K) |
+>> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
+>> -				EMAC_RX_FLOW_CTL_TH_4K);
+>> -	writel(v, ioaddr + EMAC_RX_CTL1);
+>> -
+> 
+> [Severity: Low]
+> This isn't a bug, but this removes the EMAC_RX_CTL1 read-modify-write that
+> commit 22fc89783468 added. The commit message already names that commit
+> as the source of the race. Should this carry a Fixes: tag?
+> 
+> Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
 
-$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
-$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
-$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
-$ ip addr add 192.168.5.100/24 dev eth1
-$ ping -I eth1 192.168.5.1
+it's net-next, I can add it but not super necessary, no need to
+backport or anything.
 
---
-Best regards,
-artem
-
-ChangeLog:
-  v9:
-    - Drop the dt-bindings patch, as ethernet-phy.yaml already covers it.
-  v8:
-    - Reference /schemas/leds/common.yaml#
-    - Add unevaluatedProperties: false
-    - Drop items under reg in the led@[0-2] subnode of dptel,dap8211r.yaml
-    - Link: https://lore.kernel.org/all/CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com/T/#u
-  v7:
-    - Add clear LED_x_CON in the dap8211r_led_brightness_set() function so
-    that stale settings do not interfere with clearing the FORCE_EN bit in
-    hw_control_set() when switching back to the `netdev` trigger.
-    - Link: https://lore.kernel.org/all/20261127063708.3074433-1-a.shimko.dev@gmail.com/T/#t
-  v6:
-    - Return -EOPNOTSUPP in dap8211r_led_hw_control_get() if DAP8211R_LED_ACT_BLINK
-    does not match the presence of DAP8211R_LED_RX or DAP8211R_LED_TX,
-    preventing incomplete rule reporting and register clobbering.
-    - Link: https://lore.kernel.org/all/CAOPX747OUSNbg2vqba3LL8r0chrTdpz6hOg1yf-n_wMX+fpQag@mail.gmail.com/T/#u
-  v5:
-    - Drop redundant $ref to common.yaml and inner unevaluatedProperties: false
-    from the led@[0-2] subnode, as they are already inherited from
-    ethernet-phy.yaml.
-    - Move write of LED_x_CON first and clear FORCE_EN afterwards in
-    dap8211r_led_hw_control_set().
-    - Report TRIGGER_NETDEV_LINK instead of individual speed flags in
-    dap8211r_led_hw_control_get() when all three link speed bits are set, as
-    netdev trigger rejects reporting them together. Based on [1].
-    - Add checking of DAP8211R_LED_ACT_BLINK alongside TX/RX bits in
-    dap8211r_led_hw_control_get().
-    - Add -EOPNOTSUPP in dap8211r_led_hw_control_get() if unsupported
-    hardware bits are set in LED_x_CON.
-    - Link: [1] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-September/1172246.html
-    - Link: https://lore.kernel.org/all/179560033613.3135.13122318439070700886@kernel.org/T/#u
-  v4:
-    - squash extended register write helper into the LED control patch to
-    fix netdev/build_32bit, netdev/build_allmodconfig_warn, netdev/build_clang
-    fails (patchwork.kernel.org)
-    - add andrew+netdev@lunn.ch to Cc of dt-bindings patch to fix
-    netdev/cc_maintainers warning (patchwork.kernel.org)
-  v3:
-    - fix kernel-doc comment for DAP8211R_LED_FORCE_MODE_ON and
-    DAP8211R_LED_FORCE_MODE_MASK
-    - use FIELD_PREP() for DAP8211R_LED_FORCE_MODE_ON 
-    - Link: https://lore.kernel.org/all/20261120081106.2919010-1-a.shimko.dev@gmail.com/T/#t
-  v2:
-    - add a commit fixing kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
-    - move LED child node down below tx-internal-delay-ps in dptel,dap8211r.yaml
-    - add blank lines in dptel,dap8211r.yaml
-    - restrict LED reg index to 0..2 and fix schema properties in dptel,dap8211r.yaml
-    - fix kernel-doc comment for dap8211r_write_ext()
-    - add LED brightness (force mode) support to driver
-    - remove rules == 0 statement
-    - add TRIGGER_NETDEV_LINK to DAP8211R_LED_SUPPORTED_TRG for dap8211r_led_hw_is_supported()
-    - clean up switch (index) statements
-    - Link: https://lore.kernel.org/all/CAOPX74709XiLXLoioDJStTSzzhstC2sHpM4GieAO=3-37E18pw@mail.gmail.com/T/#u
-  v1:
-    - Link: https://lore.kernel.org/all/20261113110546.173624-1-a.shimko.dev@gmail.com/T/#t
-
-Artem Shimko (2):
-  net: phy: dap8211r: fix kernel-doc comments for extended register
-    helpers
-  net: phy: dap8211r: add PHY LED control support
-
- drivers/net/phy/dap8211r.c | 272 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 270 insertions(+), 2 deletions(-)
-
--- 
-2.43.0
+Maxime
 
