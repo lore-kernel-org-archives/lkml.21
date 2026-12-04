@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796343735;
-	b=bqW97kCfS83ikhXV6lza/nxXk0Kz1AvcAyRrHFn+dJiNHu14gFIGOVpxbHD8k76FNRYa
-	 /nZ+/68ZUcwb9hpCZU1q4vGHm/4qY5cSzt3YkWCmsY2zs0BosgeLwsh4bROVnSqUyBwzV
-	 73b9bkzEPzi71+/9+tygHHOeFBCrXlAbKEmYmbAdOpQ4r7ZgWBLCKIj1mn/5lw5gwG0t9
-	 Jpdmm+WMMitlx9IsFAnAAKDEn9oRyqnigjGiu7aGtHZgiWXHfVqDymhTfc60toZvg5tDW
-	 d6xsdCgHvoPczhLrbDnMw6Q+O2bCYga5GHo3FlX1yfm0QLKvdo7w2Rns3zZc2FtIw/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343735;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/L9f6aVME2xq6f4oi1qII07OHr+od3WfvCp62Y0Kw8=;
-	b=TM7Xc/mq3l1EA0lPHcj8DUXUEuLa+Rbddw3saSE5eRSEUtnAsqZ4hBwRkGM5SpVMzQdO
-	 4anothdFHEulWWFpT1w3FF0gyf41p+jRHgn4t+Z31hvNIWUoMRi+tajFSEC/WI6irBwyC
-	 unZr8JRtgdEYoivBd+Jz6Re9E6L6HXrKjv9Q3ZGUf7kFem+FLe2D2+3+nxleVyukPZC9c
-	 0pjKCvRqb4dWNXjRzuARDwR/9Bt1sJubii08MvNCeZAxrT5VgPh3ZmM4qa8EXLGhRa8Cc
-	 TyJcqJESMKMgiUW/BevziY9ZTUt0tuJPOM3ArnzfHRfb4LKAKIps52QDsMKNQ3vasrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLV8ikxg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A15606A338;
-	Fri,  4 Dec 2026 00:22:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLV8ikxg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796343735;
-	b=VZRwREpU8jDJeA36lUW3t3IAM6fS3OCvMRbxJbvRxEHXe9UAnza/PGTfmXNyblssugVx
-	 joGYEYOyyO3QafMiWngM6XaGGaR+JgDHrAASQwFieegJGni49qpMRFjFn+oRagSESSe91
-	 G3DcKIo9jBHirY0m9lWulfhpLCRQMN7d5lBysPjthoiH928Lp7ZTxp00FZ5yBheu7aOFM
-	 D5OnZs/QH6d8S8H4ncxgV4yPFgoUx3vPoFgR90gjGYTwL4nmocy7rR3zDcIG7XvwxHe/k
-	 YW/sxp1rKnNbB6MaHFu3XDvjZ+Ncj8QeH3H9QgpgEgLSdvSTg9P0tOUKzde4zAc05pA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796343735;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/L9f6aVME2xq6f4oi1qII07OHr+od3WfvCp62Y0Kw8=;
-	b=qT5QCcOuNxdUOmYSuv7FDFoAWKV+HR68cdpgQuejrqisuQGFGWgOqdaZC3iu1+BgOFUV
-	 2brs/CIQjwGrmCqYnoeCyezy8qPIcNDUNwMBh5thCyU6WwVSRepOGwwKZNswwODmIeVRm
-	 R8vk3nMSSbFmMO/mENrdk+DyBzwwxTkogH2JFrvYW2FZvl3httZmrqsxhMO+j2BRBxQd+
-	 3QnbAZtbBlMeIaTwi4fq0IpwAHBC0hdDyBekEZo4PTClZm/+mtjQ8XxbFLWmQsTAixTNk
-	 MCxVKHmRrpmpldx7a5OphP6vBMduWTrnNRp/gsiLDj+RehzT7ELo81COBK0o++a0tUA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796344119;
+	b=hNGmRYyBwXUhpDbqU8rKODkmNA6Sg1TKQHllNSZatKKXr9+1dbRtXFgUac9+0pxzSOFL
+	 rEk+EKuuJHkwh26ao6OUTCJPWpdrTtAsyT65ZQUoOLHEZB9Q8HWMnquCj2jbPO+UAZ+A4
+	 /zNERzbudLsWDId6ktbY7vNKQKKayjKQ47kt6bBSk1VKbEKzQCeHv/KhMpZBATkE2uXvm
+	 L8WF8c7IZo785Mh/uEWEfFv399LGcpzMJ6NkLzW9rGWXNnIGlCWBgcsOBENE3gr3ZiAhF
+	 0ivdVyw4tT8ovxYx/yTokWDNTve/NNlUp8b9lVqQBHnixCaVCWvM0ETBz229ZCj5Unw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Rgk/Dhsi0mUZe1qiJqTxxEiCpt11YXR8x0csxhKEs2o=;
+	b=W6m6VNTgYZdtf7bV1XmubG4wDmnIUaaSkhNjiDykyyjENZa8/XZRm+4jVlzJmOo6TXwF
+	 SUl5ng/s4Nqnhtg2cDHmHGs21LuBjlOiVholxT8AWFYFXg2pMWgXn7oo+9k7+6iI18q+u
+	 O7YPh7HzhoytYETuNd7qdvUKeUqt93QKzchcwB81PU9R7x+Gw7AqrlqHBFFbmsMsl66xj
+	 ihPVYyghU4Xwq7KMA+KLpcBm745Hm5e2WZl/1acPzh93uC/Ebc2QQcAiyUu2Wz5OCXXI8
+	 bGlbda6WK3QBHN0qyUGX2gIBkfREpFECYrSQeYKmn58fgke+Ak/7DKNhGDnWCyv0x0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAFtJQFK;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 019AB1F0092C;
-	Fri,  4 Dec 2026 00:22:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343735;
-	bh=Y/L9f6aVME2xq6f4oi1qII07OHr+od3WfvCp62Y0Kw8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MLV8ikxgAiq2a7XEqLppkLZRCKT9MVvVAgsAm74Km9/8xu2XRfp9LABXS6VnWzdAU
-	 Spv/FmIXMnXw12DNmEv/benUeGTh3JMdpLG9gv6vbgXFrJnwJNWU4JsMOPXR+sJV3C
-	 lQRlV6CsfaNYQIyt/u/lMpVhWQ52uY2E5HefncayOgsxXDwFhFUzuGGOQJ1YYyDBu6
-	 WF4nKG5vGjLev8Kvh/sVRYUJH0eU+u9ZeVJ3Xq8wTpLJTVjv+v/uHa9cDHdbMYDrCa
-	 QjVo4OW/8GTizwtaEPzVpo7UrJnH3Faof1aDDEBNcMcGbHrYE8q5NWGEDXoEREPa8k
-	 OweW+iUA8qKbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 847D24134C;
-	Fri,  4 Dec 2026 00:22:13 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Fri, 04 Dec 2026 01:22:11 +0100
-Subject: [PATCH 1/2] libceph: add the CMPEXT OSD op
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746BD606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746BD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAFtJQFK
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f9938cso506696c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:28:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796344118; x=1796948918; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rgk/Dhsi0mUZe1qiJqTxxEiCpt11YXR8x0csxhKEs2o=;
+        b=wAFtJQFKlsDop3BMu8k6QShL4wnTnhP9f6LkG2tXTHQdiZ/E6dahzhMtT1osGNNr5C
+         m4OOTh8hTu8wmwmxjsNWJom7F52yVSHWxbyAdW7JTtBP+Hb1F5XZz4faYRDe3K/SVMza
+         Z1QL/hsPGUQEYGE3C7A7TvWtszvggs/xQ+Z7LaRyIWOJv1QUp1JLnO1Rqk5eOZBaZQeA
+         whpelw8oi81z8flWGtq96r0SzDr/PYb2XBBVo/csK3JSk7bzs1jFNBHk+CIZ1WPvYzFH
+         7eiHbER0hUYL65r8ew5MPcyI+z94923eSTgokARAy6cQ1JuSxQVP0J6kqJ4I4qQOU2sQ
+         fiJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344118; x=1796948918;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rgk/Dhsi0mUZe1qiJqTxxEiCpt11YXR8x0csxhKEs2o=;
+        b=b+Aw9NTONAOvgJ0s6En4VH0Wgf2NoDQpfBr6XhhXySaImyjaXYBtJ6N6RsfWnzZoe0
+         Y0jrDl/Y6OrxIZoZZgQhl65UwbcHYtZNQJb7+FulsocfdvcwXJypKKgKV/ZRZ7yuO13H
+         bDoLQfDSZs/TSNMVa0xA0V9znbDpWh4DIAy3+xiWZLMrscr7zt9BF7NaOQDEl1Tdmjm3
+         wbe7d8zGv9Hxf7mQOYDipSlSWErLkt9OCUDy/pxezY0RMemA8JO4kX4UWgNZRjIDZjbr
+         OJ/h1GIC3VCcfjqrh1z1I47KhRSBKFvl/dTjitjRFMpkLI3XI1wmtA40ZuNRzOgWg7oH
+         Oa1g==
+X-Forwarded-Encrypted: i=1; AL+hErERV/lB9Ddadw4xJdAIE5RuRbOdoeNrkf2ORowE5mPjnnrHW24z0youyqQC34Pkqia0DHjJo9AZn76/GZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85q1sNh5kCK6g7z2bsSn5odu7QL7pU/lZlYmEyI1eaXceHWfUn
+	C0qrSoGRUx+ljpHoudu5JHmq/XDLRlchAQBPcSXH31vPaGL+ZaWwVuoA5ceblTUs
+X-Gm-Gg: AZFdTZezJ1VttipMjD049OR8qHFumE6QcWBlL1Uh96U4mFu/us/FFRn15mbBVQGUIme
+	6MkqWcjJ01urbbEpvC8tHlfR9tPrQ/DD7vUXB9a77HPsWfeJA7ZuWIh68PEVJc4XpzwaDgtTGIO
+	c7QUCi9xPEig2UsML5X2b39ka2E3bx5qGM9RKNLmxhmlWGBgPM+SdjpFAd3bZWsc92w/3k52CA1
+	0Acv3TrMTtIGOCNBdUSkfTEuCJRCZdy7YLsgAmqz+UTH5chru11xTmELyYTNhnFlSE+Kc1ng5/Y
+	QhhK+oIvJzwl8qihOkfsnohHj/C9ZxiAVDOVrCQRsS3M86+mrGqXoAjKB+Desi7jbtYCCcBvoyt
+	Fc+kcSWB8W+ZC4VK0yFoT76AbD7KWM4F5pkv+EN9SPE88ouhNjsw1dTdMWbFDZYLrGqTQ00HX08
+	9Y+I0jjkeTjyKdYppS7YwaUBh0+BC953v76OkcbXocINxK5lOKXrVp1cWfPIbmPmyAbt+AS1XWF
+	3YCSz/IhlJ7CKDPjMb4XNR6REbnuCSBOJg/jB/jdsNAB2tl4MuHWH8VK9YSitLvMDd3AViSnA4M
+	cE9Bjgrhp89h035h9DegdBMiPZaCm0rHBWtM4lAWV1LA4OFDFHD+PUG3U+wtvLIW
+X-Received: by 2002:a05:701a:844e:20b0:149:1b5b:1f25 with SMTP id a92af1059eb24-1b5d711253amr443034c88.15.1796344118442;
+        Thu, 03 Dec 2026 16:28:38 -0800 (PST)
+Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm1887134c88.4.2026.12.03.16.28.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 16:28:38 -0800 (PST)
+From: Prasanth R <ragaprasanth@gmail.com>
+To: p.zabel@pengutronix.de,
+	mchehab@kernel.org
+Cc: m.tretter@pengutronix.de,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prasanth R <ragaprasanth@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: coda: link to the VDOA to fix use-after-free on unbind
+Date: Fri,  4 Dec 2026 09:28:22 +0900
+Message-Id: <20261204002822.4067915-1-ragaprasanth@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,113 +98,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-ceph-mmap-no-overwrite-v1-1-323689b39a29@clyso.com>
-References: <20261204-ceph-mmap-no-overwrite-v1-0-323689b39a29@clyso.com>
-In-Reply-To: <20261204-ceph-mmap-no-overwrite-v1-0-323689b39a29@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796343731; l=3606;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=xJ9DkqwzNjc0TxydwU313Ilbe3fQ1x5I1l1n4WlXggo=;
- b=+hJjzJsmr76MGt/x7QHtDaxFFR9mMH9PLVyLIpAiH7SWbH3uosoFLn5MNqOt8Edc5tLGC4o2G
- sj1rsOdwwAmB5z/rwbH0MfZgeLz5c4b1OpdQdKsjN2k3sCHxywwPv0G
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+coda keeps a pointer to the VDOA driver data from probe, but nothing
+keeps the VDOA bound. After the VDOA is unbound, its devres data is
+freed, and the next open of a coda video node uses it. On the i.MX6Q
+SABRE-SD:
 
-CMPEXT compares an extent of an object with the data it carries and
-fails, with -MAX_ERRNO - <offset of the first mismatch>, if they differ.
-Bytes beyond the end of the object compare as zeros.  Placed before a
-WRITE in the same request, it makes that write conditional: the OSD
-applies the request as a whole or not at all.
+  echo 21e4000.vdoa > /sys/bus/platform/drivers/imx-vdoa/unbind
+  : < /dev/video10
 
-Add the op code, and let osd_req_op_extent_init() set it up as an
-extent op whose data goes out with the request, like a WRITE.
+  BUG: KASAN: slab-use-after-free in vdoa_context_create+0x34/0xbc
+  Read of size 4 at addr c9bd9448
 
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Add a device link from coda to the VDOA, so unbinding the VDOA unbinds
+coda first.
+
+Fixes: e7f3c5481035 ("[media] coda: use VDOA for un-tiling custom macroblock format")
+Cc: stable@vger.kernel.org
+Signed-off-by: Prasanth R <ragaprasanth@gmail.com>
 ---
- include/linux/ceph/rados.h |  1 +
- net/ceph/osd_client.c      | 10 ++++++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+v2:
+- Signed-off-by now matches the author
+- Cc stable
 
-diff --git a/include/linux/ceph/rados.h b/include/linux/ceph/rados.h
-index 5b5c33845301..697e98270108 100644
---- a/include/linux/ceph/rados.h
-+++ b/include/linux/ceph/rados.h
-@@ -268,6 +268,7 @@ extern const char *ceph_osd_state_name(int s);
- 	f(UNDIRTY,	__CEPH_OSD_OP(WR, DATA, 28),	"undirty")	    \
- 	f(ISDIRTY,	__CEPH_OSD_OP(RD, DATA, 29),	"isdirty")	    \
- 	f(COPY_GET,	__CEPH_OSD_OP(RD, DATA, 30),	"copy-get")	    \
-+	f(CMPEXT,	__CEPH_OSD_OP(RD, DATA, 32),	"cmpext")	    \
- 	f(CACHE_FLUSH,	__CEPH_OSD_OP(CACHE, DATA, 31),	"cache-flush")	    \
- 	f(CACHE_EVICT,	__CEPH_OSD_OP(CACHE, DATA, 32),	"cache-evict")	    \
- 	f(CACHE_TRY_FLUSH, __CEPH_OSD_OP(CACHE, DATA, 33), "cache-try-flush") \
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 22a793a4bdc8..ffbb0adb8924 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -383,6 +383,7 @@ static void osd_req_op_data_release(struct ceph_osd_request *osd_req,
- 	case CEPH_OSD_OP_SPARSE_READ:
- 	case CEPH_OSD_OP_WRITE:
- 	case CEPH_OSD_OP_WRITEFULL:
-+	case CEPH_OSD_OP_CMPEXT:
- 		kfree(op->extent.sparse_ext);
- 		ceph_osd_data_release(&op->extent.osd_data);
- 		break;
-@@ -665,6 +666,7 @@ static void get_num_data_items(struct ceph_osd_request *req,
- 		/* request */
- 		case CEPH_OSD_OP_WRITE:
- 		case CEPH_OSD_OP_WRITEFULL:
-+		case CEPH_OSD_OP_CMPEXT:
- 		case CEPH_OSD_OP_SETXATTR:
- 		case CEPH_OSD_OP_CMPXATTR:
- 		case CEPH_OSD_OP_NOTIFY_ACK:
-@@ -745,13 +747,15 @@ void osd_req_op_extent_init(struct ceph_osd_request *osd_req,
- 
- 	BUG_ON(opcode != CEPH_OSD_OP_READ && opcode != CEPH_OSD_OP_WRITE &&
- 	       opcode != CEPH_OSD_OP_WRITEFULL && opcode != CEPH_OSD_OP_ZERO &&
--	       opcode != CEPH_OSD_OP_TRUNCATE && opcode != CEPH_OSD_OP_SPARSE_READ);
-+	       opcode != CEPH_OSD_OP_TRUNCATE && opcode != CEPH_OSD_OP_SPARSE_READ &&
-+	       opcode != CEPH_OSD_OP_CMPEXT);
- 
- 	op->extent.offset = offset;
- 	op->extent.length = length;
- 	op->extent.truncate_size = truncate_size;
- 	op->extent.truncate_seq = truncate_seq;
--	if (opcode == CEPH_OSD_OP_WRITE || opcode == CEPH_OSD_OP_WRITEFULL)
-+	if (opcode == CEPH_OSD_OP_WRITE || opcode == CEPH_OSD_OP_WRITEFULL ||
-+	    opcode == CEPH_OSD_OP_CMPEXT)
- 		payload_len += length;
- 
- 	op->indata_len = payload_len;
-@@ -977,6 +981,7 @@ static u32 osd_req_encode_op(struct ceph_osd_op *dst,
- 	case CEPH_OSD_OP_WRITEFULL:
- 	case CEPH_OSD_OP_ZERO:
- 	case CEPH_OSD_OP_TRUNCATE:
-+	case CEPH_OSD_OP_CMPEXT:
- 		dst->extent.offset = cpu_to_le64(src->extent.offset);
- 		dst->extent.length = cpu_to_le64(src->extent.length);
- 		dst->extent.truncate_size =
-@@ -2057,6 +2062,7 @@ static void setup_request_data(struct ceph_osd_request *req)
- 		/* request */
- 		case CEPH_OSD_OP_WRITE:
- 		case CEPH_OSD_OP_WRITEFULL:
-+		case CEPH_OSD_OP_CMPEXT:
- 			WARN_ON(op->indata_len != op->extent.length);
- 			ceph_osdc_msg_data_add(request_msg,
- 					       &op->extent.osd_data);
+Tested on the i.MX6Q SABRE-SD with KASAN: no crash after the fix,
+and coda binds again after the VDOA is bound again.
+Suspend to RAM and resume still work.
 
+I used an AI assistant (Claude) to find this and write the change.
+
+ drivers/media/platform/chips-media/coda/coda-common.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/platform/chips-media/coda/coda-common.c b/drivers/media/platform/chips-media/coda/coda-common.c
+index be37ea568..48c18533e 100644
+--- a/drivers/media/platform/chips-media/coda/coda-common.c
++++ b/drivers/media/platform/chips-media/coda/coda-common.c
+@@ -396,7 +396,7 @@ const char *coda_product_name(int product)
+ 	}
+ }
+ 
+-static struct vdoa_data *coda_get_vdoa_data(void)
++static struct vdoa_data *coda_get_vdoa_data(struct device *dev)
+ {
+ 	struct device_node *vdoa_node;
+ 	struct platform_device *vdoa_pdev;
+@@ -411,8 +411,13 @@ static struct vdoa_data *coda_get_vdoa_data(void)
+ 		goto out;
+ 
+ 	vdoa_data = platform_get_drvdata(vdoa_pdev);
+-	if (!vdoa_data)
++	if (!vdoa_data) {
+ 		vdoa_data = ERR_PTR(-EPROBE_DEFER);
++	} else if (!device_link_add(dev, &vdoa_pdev->dev,
++				    DL_FLAG_AUTOREMOVE_CONSUMER)) {
++		dev_warn(dev, "failed to link to VDOA, not using it\n");
++		vdoa_data = NULL;
++	}
+ 
+ 	put_device(&vdoa_pdev->dev);
+ out:
+@@ -3220,7 +3225,7 @@ static int coda_probe(struct platform_device *pdev)
+ 	dev->iram_pool = pool;
+ 
+ 	/* Get vdoa_data if supported by the platform */
+-	dev->vdoa = coda_get_vdoa_data();
++	dev->vdoa = coda_get_vdoa_data(&pdev->dev);
+ 	if (PTR_ERR(dev->vdoa) == -EPROBE_DEFER)
+ 		return -EPROBE_DEFER;
+ 
 -- 
-2.53.0
-
+2.34.1
 
