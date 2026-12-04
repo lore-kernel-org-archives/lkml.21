@@ -1,63 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358091;
-	b=WP0nkbisG5I0iqIDljfoNwU7Dtp76gLfc2S3YBKH/5zXBbY6CY0iSu+ZQahLtVyFuEqa
-	 0cAxqhqmKDMoIkkOF2nBRNXn007Zy+OxGe242d0xOotAzqN1NHfnz2hq6Crgci/6Rag9X
-	 DCMzNlsIAtO0Vbyw6KaXJqC+LutObfMPfDku5Ppfu9nN0jLHI8yKr96d5nkJazIyvOHji
-	 OXhE1ZAWm9TDpmCAVa7Sx210cqO4TQfgouAbYbDThDokLVlKoYel1S+J1rSltSBSAruVg
-	 ZOVMFO/3wZSH2MkG/E65xjYpufk4m0Qzr1pnJxV2T5BJhNq41I+vMueh5RXh2X5CSRg==
+	t=1796358094;
+	b=zTEp3BSjf7rgBTjVDkU99jep6UU49rUNsdODcTtq2j8HAy4mPM4aPzLoMt/Dey+Tr9I5
+	 95JZD7W0t5tPHxB0KqCsYjv1hgEwUQOcRH9Pi3jURX9z9esQwISUu079pPzIMx2T2/sdw
+	 hgtL0ss+LiflaH6sh0sJtbIZH90N7khwTTHRDmVqwNWMobWeEVgaGv6M0KwTLkp0T45pR
+	 1ne95FVzGhOt2Eq4t09YDmvsV3unS5ngZffm45tTl+M5JrVjvKQBrwTQnymzEcCZ+iNl/
+	 GbcLZbJ3N8spDjefHgoGXJbBbDVhlQOkk2jT/gHeD7kHsChrMsE58IKYqtVzlBvEi8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358091;
-	h=DMARC-Filter:DKIM-Signature:From:Received:Content-Type:Date:
-	 Message-Id:In-Reply-To:Content-Transfer-Encoding:Cc:X-Original-From:
-	 X-Mailer:References:To:Subject:Mime-Version:X-Lms-Return-Path;
-	bh=X0h4cqWlQKtt/R+CllOoW4oGRKHsh4atCB5ekOm2nBs=;
-	b=fJt1IsLfArzg0hZvrgElOywGwIyZYzg8rPPTRMoswlIW36T+dXPCd4oC02xzLbyXR8Kl
-	 o88Yfsdc8lKmdHt8Ah9VADs5/pUYbssIb8S2+zfkMai8dfNaFlPhdqBzkIYDJ3CN+3sZy
-	 zHMjCp5sRBrT7mAQK7AeTzDVKGGaIXBUIeXhbSoXGod3Ienv1cyTzc7KmJvg+6rM+wvi5
-	 o1l6jGwCmKxnJVrXVR6dZvT1EruNOjrj/rRd26fmtE66o4dcB5CxGeVqXdNu4hm/MAPZ+
-	 uKP+FP8rykmb1zITi4Hy/L/YWk6XRbKL86S/vlUwUibN6w9xPh/T+CspHZ/QdtB60ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
+	b=b2pkUVv2WA/11q0UaSdo1rMW3Yr9CR/sS/ADUowSYnPfwf298FNWmtxFDq9jfDv68xPT
+	 zeYN+pvR2/7QuZ6upD/wx8Eic7ODGEQ76mDzeS0z0yAianVZkOz0Q6v16i+lFlHyZufWz
+	 AOcn4KTEIsaij9afBZ5IaVmpHDEp5v+WTKAYBIYAWsd+KutJR3y8xvfUi7s1fT+X2hH3x
+	 9tyNI15Bi4j3aXDD6QdSzb2+S9GSDhO6mb4M3ik1W1+mUnVAGXb76bsMM1Xn3KkXvlQeN
+	 Lnu+NsUf0VikB23R8RLaxIGoce/qRrBdFImj740Rgmw9tAAjXdW5wkiNNrq00XFXPqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=deepcomputing.io;
-	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=2Q1GwL0u;
-	arc=none smtp.remote-ip=209.127.231.26
-Received: from va-2-26.ptr.blmpb.com (va-2-26.ptr.blmpb.com [209.127.231.26])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WR7z9l9c;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4056F606A68F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4056F606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C91606A681
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C91606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=2Q1GwL0u
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358085;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=X0h4cqWlQKtt/R+CllOoW4oGRKHsh4atCB5ekOm2nBs=;
- b=2Q1GwL0uwbU8sINFOnlqXLlzdYWI5WNoaWjpHSH5fVc6qSxp3afi6S0poVDt4yi+M5fJxQ
- ne6H8GpG6Aj4dEGZ2CnzUfffaRPBRhjfIW4KIRSmOfkjDeuVD+fqDqOH6BCDuOTrmKpsMC
- BD33NlBJNm9Y+7HpiM3QFu+zOohUt8YRaQI3rB8ng2idFSXIXfYBTI+lCcKFXX9aFQ+KOo
- 5gJcxUqx2mBXS4FZPVTHRWxNyBLvyUB5wxNqfES6RgFi/VH4xn3qgkKLTMYpx0NGQf79Fv
- 8ixObc62kIis/kQcWdrEoEhLpTlBHVejiLlGaRCEcb5eNassYPDyMIw88h79Mw==
-From: "Wang Yang" <yang.wang@deepcomputing.io>
-Received: from ubuntu.. ([183.23.101.24]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:21:23 +0800
-Content-Type: text/plain; charset=UTF-8
-Date: Fri,  4 Dec 2026 12:21:00 +0800
-Message-Id: <20261204042112.2985112-3-yang.wang@deepcomputing.io>
-In-Reply-To: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 7bit
-Cc: "Benson Leung" <bleung@chromium.org>, 
-	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
-	"Guenter Roeck" <groeck@chromium.org>, <chrome-platform@lists.linux.dev>
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
-X-Mailer: git-send-email 2.43.0
-References: <20261204042112.2985112-1-yang.wang@deepcomputing.io>
-To: <linux-kernel@vger.kernel.org>
-Subject: [PATCH v2 02/13] platform/chrome: Extract LPC-style EC protocol helpers
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WR7z9l9c
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso208876b3a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:21:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796358092; x=1796962892; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
+        b=WR7z9l9cS0HhNFVGHfZ3EmF+Ma7RwLDWlpgrQOaKUKVFBDwdfTlXasPIfDK8L56cLP
+         mBqtdAXtG9SSbQ4Zqfrzt4Wa+3sdO86u4hB2jfTqEeoXittwUdWrrRpu3eJikNfZarYt
+         Qc941/+syVTKiml1Gp9bAXHw6kSeoTDIRdZgbcG5fev5lyiFyYbPeeDqwGMSU2eRqBaY
+         vaMfGlFVkuOKH4oRGK5/iP09hMN97yNt2k0Yset3VZCzDNEOpW0HEPMVHx53j4iOo2VA
+         qeNWBRX+waa2gwtIeTuHHhIe8mST5aQRdDM09DUnUKWf6S72lbJ+pNl2fY9UYg00Dv3D
+         qvNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796358092; x=1796962892;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o51YIROc85p9gVA5QNI5o1Etw98GGhngiIMZgYJbQSM=;
+        b=WQoDCx4JR8rCBMM8nO0a/wXxnTmhi9ea6cTTsmHpT2ItrSip4YL41bNOGNLyfwRsZM
+         cmBmfgwe0/dLFuR3ahdR+UzMHoFG3B9BiPhQxMLgREH66t21q0/SVWZ4iuw7tNOnVk5Q
+         JoIPNsPUEG7U5KB+nKakXi7ZBkIjdjp7s9nGb0EdFrI/482uWElDGGpDBPH01XL0hZ/G
+         n90vKnYbRtxf+OdnMs6I9Ry01oCtbcozIBfD/6jrdHJyttzbIh3nCsJ0FYaz5+Wj/lBc
+         YTYzmk+tpwzBZwR9FoXczijmTz/Y8LeghEjcQUWmYSsnH0uSrUnBOSjYYHv/9lZNob7y
+         /sYg==
+X-Forwarded-Encrypted: i=1; AL+hErGewJ1RoV8WoYjuUPXbaB9UGR7opUHaPA8rUnTM4MjCC9ZvcjkFjm8NOOwXUUAMFzFgCY8BmlBssfsnRh0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/57/Ilq31OLq+AfPaJ6Au/2KStFGRHPykscVFPXYyEMTfDK/XI
+	03Yf7e1o5iIH4kOMvFBxMZW4byPBWfOTEKmNCwOuHxM0bNTg4XRbVGxX
+X-Gm-Gg: AZFdTZdG1fO2gXTHrlZVlnzb2mteB3WYvfLRslqLDVofsx3KDkX+46mo1ArM8i3m8+x
+	pF+6Jflajso2on16k0ykqOLsLsv+GpzJNltBDtup7pO7dSh1+4DW9f/vkNKOnrAt4+JFJFoGM4v
+	teipHqB0A4DJDqwPbBWLRabprd9VjMcTZ21fx1KfOk+9ICsqmAJ3zim65kyBfivYOm5wAvaQDfT
+	TWYSb4YkEcwG1Rp8N+g/NrMrFwIYt9GLzH+n+77OjLfpRjGe8nCVG3TJj7lker90cZixYiUU8Hm
+	W1LeVBfL+CKxDrP4va7WoxibgE+5pMDjnb2p8BlDqNa+FBYzvW680FiiEShImreL+DD0UdjrZnt
+	0/QlnbDOpn3ai9+3Cy4yvG6f70Ze/czoh0yquyd62PMraty08gJyaJjamNd9/HeKEOc1k1AlYJ+
+	XdKuuBgH9Q840CbMJKvqTW2X1kx85gYX90zlDt1R7vF+Jz2dJRrdHbIBSRbz0SRnPb5ObCLejbH
+	EpR89ew3yzl909MqUMFGVg7oYUc159EcFrWyD7m31o3s38qOhDm98BFz7hUztcRuHQWhDIiugx7
+	VHV92BSC4/rQAxTXLKwidfoPc4VH4VQs9tlDtbM+hzs9OnA5JKr9EZlpTD/o77HBWW06+du8xE8
+	UEsEeZTERu5XyaQbj3uNx84ONdGkZ6o1R2Nv/ybKuRM42HBP5
+X-Received: by 2002:a17:90b:2710:b0:3b4:1982:473b with SMTP id 98e67ed59e1d1-3b5e0600de4mr562833a91.18.1796358092001;
+        Thu, 03 Dec 2026 20:21:32 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm628326b3a.15.2026.12.03.20.21.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 20:21:31 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Oder Chiou <oder_chiou@realtek.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: rt5645: stop jack detection on component remove
+Date: Fri,  4 Dec 2026 12:21:25 +0800
+Message-Id: <20261204042125.412564-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203085309.2392653-1-shunsheng1218@gmail.com>
+References: <20261203085309.2392653-1-shunsheng1218@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,635 +101,277 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b123fc3+415ea6+vger.kernel.org+yang.wang@deepcomputing.io>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Move response polling, v2/v3 host commands and readmem into shared
-helpers. Keep LPC ACPI/DMI/MEC enumeration and hardware byte access
-in the LPC driver. Use a static byte-access table and pass the device
-specific memory-map base to the shared readmem helper.
-Link the helpers into the existing cros-ec-proto module so LPC
-keeps its existing module filename and protocol dependency.
+rt5645_i2c_probe() requests the codec IRQ and initializes
+btn_check_timer and jack_detect_work, but rt5645->component and the
+card-owned snd_soc_jack pointers are only valid while the ASoC
+component is bound.  If the sound card is unbound while the I2C device
+stays bound, rt5645_remove() leaves rt5645->component, the jack
+pointers, btn_check_timer, and jack_detect_work active.  A pending or
+IRQ-triggered rt5645_jack_detect_work() can then dereference freed card
+or jack state.
 
-Prepared with OpenAI Codex assistance.
+A few paths also touch this state without consistent locking:
+- rt5645_probe() publishes rt5645->component before eq_param is
+  allocated.
+- rt5645_set_jack_detect() updates the jack pointers without holding
+  jd_mutex or checking rt5645->component.
+- rt5645_jack_detect_work() checks rt5645->component and reads the jack
+  pointers outside jd_mutex, while holding jd_mutex across
+  snd_soc_jack_report() in the jd_mode == 0 path.
+- rt5645_sys_resume() calls rt5645_jack_detect_work() directly instead
+  of queuing it, so cancel_delayed_work_sync() cannot wait for it.
 
-Signed-off-by: Wang Yang <yang.wang@deepcomputing.io>
+Protect rt5645->component and the jack pointers with jd_mutex across
+probe, remove, rt5645_set_jack_detect(), and rt5645_jack_detect_work().
+In rt5645_jack_detect_work(), snapshot the jack pointers under jd_mutex
+and call snd_soc_jack_report() after dropping the lock in all jd_mode
+paths so a jack notifier re-entering rt5645_set_jack_detect() cannot
+deadlock.  Pair WRITE_ONCE()/READ_ONCE() on rt5645->en_button_func
+between the jd_mutex writers and rt5645_set_bias_level(), which runs
+under card->dapm_mutex and cannot take jd_mutex without inverting the
+lock order.  In rt5645_sys_resume(), queue jack_detect_work under
+jd_mutex and flush it outside the lock to keep the synchronous
+post-resume CBJ detection from commit aa98697c7dbd ("ASoC: rt5645:
+improve the depop sequences of CBJ detection") while letting
+rt5645_remove() drain it along with btn_check_timer.
+
+Fixes: f3fa1bbd836a ("ASoC: rt5645: Add headset detect function")
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 ---
- drivers/platform/chrome/Kconfig             |   6 +
- drivers/platform/chrome/Makefile            |   3 +-
- drivers/platform/chrome/cros_ec_lpc.c       | 239 ++-----------------
- drivers/platform/chrome/cros_ec_lpc_proto.c | 245 ++++++++++++++++++++
- drivers/platform/chrome/cros_ec_lpc_proto.h |  32 +++
- 5 files changed, 309 insertions(+), 216 deletions(-)
- create mode 100644 drivers/platform/chrome/cros_ec_lpc_proto.c
- create mode 100644 drivers/platform/chrome/cros_ec_lpc_proto.h
+Changes in v2:
+- Use WRITE_ONCE()/READ_ONCE() on rt5645->en_button_func between the
+  jd_mutex writers (rt5645_set_jack_detect(), rt5645_remove()) and
+  rt5645_set_bias_level() under card->dapm_mutex to avoid a data race
+  without inverting the jd_mutex -> dapm_mutex lock order.
+- Keep calling rt5645_irq(0, rt5645) unconditionally in
+  rt5645_set_jack_detect() so clearing all jack pointers preserves the
+  existing behavior.
+- v1: https://lore.kernel.org/r/20261203085309.2392653-1-shunsheng1218@gmail.com/
 
-diff --git a/drivers/platform/chrome/Kconfig b/drivers/platform/chrome/Kconfig
-index ca2e8442026e..2c11eb4ec95d 100644
---- a/drivers/platform/chrome/Kconfig
-+++ b/drivers/platform/chrome/Kconfig
-@@ -140,10 +140,16 @@ config CROS_EC_UART
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called cros_ec_uart.
+Based on v7.4-rc5 (fe6ff8d5d675); applies cleanly on broonie/sound.git
+for-linus and for-next, and does not conflict with my separate I2C
+probe-error patch ("ASoC: rt5645: stop timer and delayed works on probe
+error").
+
+I don't have physical rt5645/rt5650 hardware, so I tested this in QEMU
+(x86_64, KASAN + PROVE_LOCKING) using the in-tree snd-soc-rt5645.ko
+with a virtual I2C bus, virtual IRQ, and virtual ASoC card:
+- card unbind with I2C still bound (jd_mode 0 and 1), mid-work I2C
+  stall during RT5650 button polling, and rt5645_sys_resume() racing
+  with rt5645_remove() all hit KASAN slab-UAF on the unmodified driver
+  and pass cleanly with this patch;
+- also checked post-resume synchronous CBJ completion, concurrent
+  rt5645_set_jack_detect() (both set and clear-all-NULL) vs
+  rt5645_remove(), jack notifier re-entry into rt5645_set_jack_detect(),
+  card rebind, both card/I2C teardown orders, and concurrent
+  rt5645_set_bias_level() vs rt5645_set_jack_detect() (0 KASAN or
+  lockdep warnings).
+Calling snd_soc_jack_report() on the snapshotted pointers after
+dropping jd_mutex relies on the ASoC card keeping snd_soc_jack alive
+until component remove finishes, which matches the in-tree rt5645
+machine drivers and soc_cleanup_card_resources().  Build-tested on
+x86_64 and arm64 with W=1 (0 warnings).
+
+AI assistance: Claude and Gemini helped trace the component, resume,
+and bias-level races, extend the QEMU test module, and draft the v2
+changelog.  I reviewed the locking, test logs, and final diff myself.
+ sound/soc/codecs/rt5645.c | 103 ++++++++++++++++++++++++++------------
+ 1 file changed, 70 insertions(+), 33 deletions(-)
+
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index e14b66d3118da..f0ee6fc0d78cb 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -3103,7 +3103,7 @@ static int rt5645_set_bias_level(struct snd_soc_component *component,
+ 		if (snd_soc_dapm_get_bias_level(dapm) == SND_SOC_BIAS_OFF) {
+ 			snd_soc_component_write(component, RT5645_DEPOP_M2, 0x1140);
+ 			msleep(40);
+-			if (rt5645->en_button_func)
++			if (READ_ONCE(rt5645->en_button_func))
+ 				queue_delayed_work(system_power_efficient_wq,
+ 					&rt5645->jack_detect_work,
+ 					msecs_to_jiffies(0));
+@@ -3112,7 +3112,7 @@ static int rt5645_set_bias_level(struct snd_soc_component *component,
  
-+config CROS_EC_LPC_PROTO
-+	bool
-+	help
-+	  Include the LPC-style host command helpers in cros-ec-proto.
-+
- config CROS_EC_LPC
- 	tristate "ChromeOS Embedded Controller (LPC)"
- 	depends on CROS_EC && ACPI && (X86 || COMPILE_TEST)
- 	depends on HAS_IOPORT
-+	select CROS_EC_LPC_PROTO
- 	help
- 	  If you say Y here, you get support for talking to the ChromeOS EC
- 	  over an LPC bus, including the LPC Microchip EC (MEC) variant.
-diff --git a/drivers/platform/chrome/Makefile b/drivers/platform/chrome/Makefile
-index b981a1bb5bd8..00d3d9fba1e0 100644
---- a/drivers/platform/chrome/Makefile
-+++ b/drivers/platform/chrome/Makefile
-@@ -25,7 +25,8 @@ endif
- obj-$(CONFIG_CROS_EC_TYPEC)		+= cros-ec-typec.o
- 
- obj-$(CONFIG_CROS_EC_LPC)		+= cros_ec_lpcs.o
--cros-ec-proto-objs			:= cros_ec_proto.o cros_ec_trace.o
-+cros-ec-proto-y				:= cros_ec_proto.o cros_ec_trace.o
-+cros-ec-proto-$(CONFIG_CROS_EC_LPC_PROTO)	+= cros_ec_lpc_proto.o
- obj-$(CONFIG_CROS_EC_PROTO)		+= cros-ec-proto.o
- obj-$(CONFIG_CROS_KBD_LED_BACKLIGHT)	+= cros_kbd_led_backlight.o
- obj-$(CONFIG_CROS_EC_CHARDEV)		+= cros_ec_chardev.o
-diff --git a/drivers/platform/chrome/cros_ec_lpc.c b/drivers/platform/chrome/cros_ec_lpc.c
-index 4ddd3ca0effa..08b635abbd13 100644
---- a/drivers/platform/chrome/cros_ec_lpc.c
-+++ b/drivers/platform/chrome/cros_ec_lpc.c
-@@ -27,6 +27,7 @@
- 
- #include "cros_ec.h"
- #include "cros_ec_lpc_mec.h"
-+#include "cros_ec_lpc_proto.h"
- 
- #define DRV_NAME "cros_ec_lpcs"
- #define ACPI_DRV_NAME "GOOG0004"
-@@ -206,239 +207,47 @@ static int cros_ec_lpc_direct_write(struct cros_ec_lpc *ec_lpc, unsigned int off
- 	return sum;
- }
- 
--static int ec_response_timed_out(struct cros_ec_lpc *ec_lpc)
-+static int cros_ec_lpc_read(struct cros_ec_device *ec, unsigned int offset,
-+			    unsigned int length, u8 *dest)
+ 	case SND_SOC_BIAS_OFF:
+ 		snd_soc_component_write(component, RT5645_DEPOP_M2, 0x1100);
+-		if (!rt5645->en_button_func)
++		if (!READ_ONCE(rt5645->en_button_func))
+ 			snd_soc_component_update_bits(component, RT5645_GEN_CTRL1,
+ 					RT5645_DIG_GATE_CTRL, 0);
+ 		snd_soc_component_update_bits(component, RT5645_PWR_ANLG1,
+@@ -3278,19 +3278,27 @@ int rt5645_set_jack_detect(struct snd_soc_component *component,
  {
--	unsigned long one_second = jiffies + HZ;
--	u8 data;
--	int ret;
--
--	usleep_range(200, 300);
--	do {
--		ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_CMD, 1, &data);
--		if (ret < 0)
--			return ret;
--		if (!(data & EC_LPC_STATUS_BUSY_MASK))
--			return 0;
--		usleep_range(100, 200);
--	} while (time_before(jiffies, one_second));
-+	struct cros_ec_lpc *ec_lpc = ec->priv;
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
  
--	return 1;
-+	return ec_lpc->read(ec_lpc, offset, length, dest);
+-	rt5645->hp_jack = hp_jack;
+-	rt5645->mic_jack = mic_jack;
+-	rt5645->btn_jack = btn_jack;
+-	if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
+-		rt5645->en_button_func = true;
+-		regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
+-				RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
+-		regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
+-				RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
+-		regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
+-				RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (!rt5645->component)
++			return -ENODEV;
++
++		rt5645->hp_jack = hp_jack;
++		rt5645->mic_jack = mic_jack;
++		rt5645->btn_jack = btn_jack;
++		if (rt5645->btn_jack && rt5645->codec_type == CODEC_TYPE_RT5650) {
++			WRITE_ONCE(rt5645->en_button_func, true);
++			regmap_update_bits(rt5645->regmap, RT5645_GPIO_CTRL1,
++					   RT5645_GP1_PIN_IRQ, RT5645_GP1_PIN_IRQ);
++			regmap_update_bits(rt5645->regmap, RT5645_GEN_CTRL1,
++					   RT5645_DIG_GATE_CTRL, RT5645_DIG_GATE_CTRL);
++			regmap_update_bits(rt5645->regmap, RT5645_DEPOP_M1,
++					   RT5645_HP_CB_MASK, RT5645_HP_CB_PU);
++		} else {
++			WRITE_ONCE(rt5645->en_button_func, false);
++		}
++
++		rt5645_irq(0, rt5645);
+ 	}
+-	rt5645_irq(0, rt5645);
+ 
+ 	return 0;
  }
- 
--static int cros_ec_pkt_xfer_lpc(struct cros_ec_device *ec,
--				struct cros_ec_command *msg)
-+static int cros_ec_lpc_write(struct cros_ec_device *ec, unsigned int offset,
-+			     unsigned int length, const u8 *src)
+@@ -3320,12 +3328,13 @@ static void rt5645_jack_detect_work(struct work_struct *work)
  {
- 	struct cros_ec_lpc *ec_lpc = ec->priv;
--	struct ec_host_response response;
--	u8 sum;
--	int ret = 0;
--	u8 *dout;
--
--	ret = cros_ec_prepare_tx(ec, msg);
--	if (ret < 0)
--		goto done;
--
--	/* Write buffer */
--	ret = ec_lpc->write(ec_lpc, EC_LPC_ADDR_HOST_PACKET, ret, ec->dout);
--	if (ret < 0)
--		goto done;
--
--	/* Here we go */
--	sum = EC_COMMAND_PROTOCOL_3;
--	ret = ec_lpc->write(ec_lpc, EC_LPC_ADDR_HOST_CMD, 1, &sum);
--	if (ret < 0)
--		goto done;
--
--	ret = ec_response_timed_out(ec_lpc);
--	if (ret < 0)
--		goto done;
--	if (ret) {
--		dev_warn(ec->dev, "EC response timed out\n");
--		ret = -EIO;
--		goto done;
--	}
--
--	/* Check result */
--	ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_DATA, 1, &sum);
--	if (ret < 0)
--		goto done;
--	msg->result = ret;
--	ret = cros_ec_check_result(ec, msg);
--	if (ret)
--		goto done;
--
--	/* Read back response */
--	dout = (u8 *)&response;
--	ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_PACKET, sizeof(response),
--				   dout);
--	if (ret < 0)
--		goto done;
--	sum = ret;
+ 	struct rt5645_priv *rt5645 =
+ 		container_of(work, struct rt5645_priv, jack_detect_work.work);
++	struct snd_soc_jack *hp_jack, *mic_jack, *btn_jack = NULL;
+ 	int val, btn_type, gpio_state = 0, report = 0;
  
--	msg->result = response.result;
+-	if (!rt5645->component)
+-		return;
 -
--	if (response.data_len > msg->insize) {
--		dev_err(ec->dev,
--			"packet too long (%d bytes, expected %d)",
--			response.data_len, msg->insize);
--		ret = -EMSGSIZE;
--		goto done;
--	}
-+	return ec_lpc->write(ec_lpc, offset, length, src);
-+}
+ 	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (!rt5645->component)
++			return;
++
+ 		switch (rt5645->pdata.jd_mode) {
+ 		case 0: /* Not using rt5645 JD */
+ 			if (rt5645->gpiod_hp_det) {
+@@ -3336,11 +3345,7 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ 					gpio_state);
+ 				report = rt5645_jack_detect(rt5645->component, gpio_state);
+ 			}
+-			snd_soc_jack_report(rt5645->hp_jack,
+-					    report, SND_JACK_HEADPHONE);
+-			snd_soc_jack_report(rt5645->mic_jack,
+-					    report, SND_JACK_MICROPHONE);
+-			return;
++			goto report_jack;
+ 		case 4:
+ 			val = snd_soc_component_read(rt5645->component, RT5645_A_JD_CTRL1) & 0x0020;
+ 			break;
+@@ -3407,14 +3412,20 @@ static void rt5645_jack_detect_work(struct work_struct *work)
+ 						      RT5645_INT_IRQ_ST, 0x1, 0x0);
+ 			rt5645_jack_detect(rt5645->component, 0);
+ 		}
++
++		if (rt5645->en_button_func)
++			btn_jack = rt5645->btn_jack;
++report_jack:
++		hp_jack = rt5645->hp_jack;
++		mic_jack = rt5645->mic_jack;
+ 	}
  
--	/* Read response and process checksum */
--	ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_PACKET +
--				   sizeof(response), response.data_len,
--				   msg->data);
--	if (ret < 0)
--		goto done;
--	sum += ret;
--
--	if (sum) {
--		dev_err(ec->dev,
--			"bad packet checksum %02x\n",
--			response.checksum);
--		ret = -EBADMSG;
--		goto done;
--	}
-+static const struct cros_ec_lpc_io cros_ec_lpc_io = {
-+	.read = cros_ec_lpc_read,
-+	.write = cros_ec_lpc_write,
-+};
- 
--	/* Return actual amount of data received */
--	ret = response.data_len;
--done:
--	return ret;
-+static int cros_ec_pkt_xfer_lpc(struct cros_ec_device *ec,
-+				struct cros_ec_command *msg)
-+{
-+	return cros_ec_lpc_pkt_xfer(ec, &cros_ec_lpc_io, msg);
+-	snd_soc_jack_report(rt5645->hp_jack, report, SND_JACK_HEADPHONE);
+-	snd_soc_jack_report(rt5645->mic_jack, report, SND_JACK_MICROPHONE);
+-	if (rt5645->en_button_func)
+-		snd_soc_jack_report(rt5645->btn_jack,
+-			report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+-				SND_JACK_BTN_2 | SND_JACK_BTN_3);
++	snd_soc_jack_report(hp_jack, report, SND_JACK_HEADPHONE);
++	snd_soc_jack_report(mic_jack, report, SND_JACK_MICROPHONE);
++	if (btn_jack)
++		snd_soc_jack_report(btn_jack,
++				    report, SND_JACK_BTN_0 | SND_JACK_BTN_1 |
++				    SND_JACK_BTN_2 | SND_JACK_BTN_3);
  }
  
- static int cros_ec_cmd_xfer_lpc(struct cros_ec_device *ec,
- 				struct cros_ec_command *msg)
+ static void rt5645_rcclock_work(struct work_struct *work)
+@@ -3450,8 +3461,6 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
+ 
+-	rt5645->component = component;
+-
+ 	switch (rt5645->codec_type) {
+ 	case CODEC_TYPE_RT5645:
+ 		snd_soc_dapm_new_controls(dapm,
+@@ -3493,6 +3502,9 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	if (!rt5645->eq_param)
+ 		return -ENOMEM;
+ 
++	scoped_guard(mutex, &rt5645->jd_mutex)
++		rt5645->component = component;
++
+ 	/* no machine driver to call rt5645_set_jack_detect(), so detect here */
+ 	if (!rt5645->pdata.jd_mode && rt5645->gpiod_hp_det)
+ 		rt5645_irq(0, rt5645);
+@@ -3504,6 +3516,23 @@ static void rt5645_remove(struct snd_soc_component *component)
  {
--	struct cros_ec_lpc *ec_lpc = ec->priv;
--	struct ec_lpc_host_args args;
--	u8 sum;
--	int ret = 0;
--
--	if (msg->outsize > EC_PROTO2_MAX_PARAM_SIZE ||
--	    msg->insize > EC_PROTO2_MAX_PARAM_SIZE) {
--		dev_err(ec->dev,
--			"invalid buffer sizes (out %d, in %d)\n",
--			msg->outsize, msg->insize);
--		return -EINVAL;
--	}
--
--	/* Now actually send the command to the EC and get the result */
--	args.flags = EC_HOST_ARGS_FLAG_FROM_HOST;
--	args.command_version = msg->version;
--	args.data_size = msg->outsize;
--
--	/* Initialize checksum */
--	sum = msg->command + args.flags + args.command_version + args.data_size;
--
--	/* Copy data and update checksum */
--	ret = ec_lpc->write(ec_lpc, EC_LPC_ADDR_HOST_PARAM, msg->outsize,
--				    msg->data);
--	if (ret < 0)
--		goto done;
--	sum += ret;
--
--	/* Finalize checksum and write args */
--	args.checksum = sum;
--	ret = ec_lpc->write(ec_lpc, EC_LPC_ADDR_HOST_ARGS, sizeof(args),
--				    (u8 *)&args);
--	if (ret < 0)
--		goto done;
--
--	/* Here we go */
--	sum = msg->command;
--	ret = ec_lpc->write(ec_lpc, EC_LPC_ADDR_HOST_CMD, 1, &sum);
--	if (ret < 0)
--		goto done;
--
--	ret = ec_response_timed_out(ec_lpc);
--	if (ret < 0)
--		goto done;
--	if (ret) {
--		dev_warn(ec->dev, "EC response timed out\n");
--		ret = -EIO;
--		goto done;
--	}
--
--	/* Check result */
--	ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_DATA, 1, &sum);
--	if (ret < 0)
--		goto done;
--	msg->result = ret;
--	ret = cros_ec_check_result(ec, msg);
--	if (ret)
--		goto done;
--
--	/* Read back args */
--	ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_ARGS, sizeof(args), (u8 *)&args);
--	if (ret < 0)
--		goto done;
--
--	if (args.data_size > msg->insize) {
--		dev_err(ec->dev,
--			"packet too long (%d bytes, expected %d)",
--			args.data_size, msg->insize);
--		ret = -ENOSPC;
--		goto done;
--	}
--
--	/* Start calculating response checksum */
--	sum = msg->command + args.flags + args.command_version + args.data_size;
--
--	/* Read response and update checksum */
--	ret = ec_lpc->read(ec_lpc, EC_LPC_ADDR_HOST_PARAM, args.data_size,
--				   msg->data);
--	if (ret < 0)
--		goto done;
--	sum += ret;
--
--	/* Verify checksum */
--	if (args.checksum != sum) {
--		dev_err(ec->dev,
--			"bad packet checksum, expected %02x, got %02x\n",
--			args.checksum, sum);
--		ret = -EBADMSG;
--		goto done;
--	}
--
--	/* Return actual amount of data received */
--	ret = args.data_size;
--done:
--	return ret;
-+	return cros_ec_lpc_cmd_xfer(ec, &cros_ec_lpc_io, msg);
- }
+ 	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
  
--/* Returns num bytes read, or negative on error. Doesn't need locking. */
--static int cros_ec_lpc_readmem(struct cros_ec_device *ec, unsigned int offset,
--			       unsigned int bytes, void *dest)
-+static int cros_ec_cmd_readmem_lpc(struct cros_ec_device *ec,
-+				   unsigned int offset, unsigned int bytes,
-+				   void *dest)
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		rt5645->component = NULL;
++		rt5645->hp_jack = NULL;
++		rt5645->mic_jack = NULL;
++		rt5645->btn_jack = NULL;
++		WRITE_ONCE(rt5645->en_button_func, false);
++		rt5645->jack_type = 0;
++	}
++
++	/*
++	 * Clearing rt5645->component under jd_mutex prevents jack_detect_work
++	 * from rearming btn_check_timer. Use timer_delete_sync() rather than
++	 * timer_shutdown_sync() so a subsequent component rebind can reuse it.
++	 */
++	timer_delete_sync(&rt5645->btn_check_timer);
++	cancel_delayed_work_sync(&rt5645->jack_detect_work);
++
+ 	rt5645_reset(component);
+ 
+ 	kfree(rt5645->eq_param);
+@@ -4342,6 +4371,7 @@ static int rt5645_sys_suspend(struct device *dev)
+ static int rt5645_sys_resume(struct device *dev)
  {
- 	struct cros_ec_lpc *ec_lpc = ec->priv;
--	int i = offset;
--	char *s = dest;
--	int cnt = 0;
--	int ret;
--
--	if (offset >= EC_MEMMAP_SIZE || bytes > EC_MEMMAP_SIZE - offset)
--		return -EINVAL;
--
--	/* fixed length */
--	if (bytes) {
--		ret = ec_lpc->read(ec_lpc, ec_lpc->mmio_memory_base + offset, bytes, s);
--		if (ret < 0)
--			return ret;
--		return bytes;
--	}
--
--	/* string */
--	for (; i < EC_MEMMAP_SIZE; i++, s++) {
--		ret = ec_lpc->read(ec_lpc, ec_lpc->mmio_memory_base + i, 1, s);
--		if (ret < 0)
--			return ret;
--		cnt++;
--		if (!*s)
--			break;
--	}
+ 	struct rt5645_priv *rt5645 = dev_get_drvdata(dev);
++	bool detect = false;
+ 	int ret;
  
--	return cnt;
-+	return cros_ec_lpc_readmem(ec, &cros_ec_lpc_io, ec_lpc->mmio_memory_base,
-+				   offset, bytes, dest);
+ 	regcache_cache_only(rt5645->regmap, false);
+@@ -4352,10 +4382,17 @@ static int rt5645_sys_resume(struct device *dev)
+ 		return ret;
+ 	}
+ 
+-	if (rt5645->hp_jack) {
+-		rt5645->jack_type = 0;
+-		rt5645_jack_detect_work(&rt5645->jack_detect_work.work);
++	scoped_guard(mutex, &rt5645->jd_mutex) {
++		if (rt5645->component && rt5645->hp_jack) {
++			rt5645->jack_type = 0;
++			mod_delayed_work(system_power_efficient_wq,
++					 &rt5645->jack_detect_work, 0);
++			detect = true;
++		}
+ 	}
++	if (detect)
++		flush_delayed_work(&rt5645->jack_detect_work);
++
+ 	return 0;
  }
  
- static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
-@@ -645,7 +454,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
- 	ec_dev->phys_name = dev_name(dev);
- 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_lpc;
- 	ec_dev->pkt_xfer = cros_ec_pkt_xfer_lpc;
--	ec_dev->cmd_readmem = cros_ec_lpc_readmem;
-+	ec_dev->cmd_readmem = cros_ec_cmd_readmem_lpc;
- 	ec_dev->priv = ec_lpc;
- 
- 	/*
-diff --git a/drivers/platform/chrome/cros_ec_lpc_proto.c b/drivers/platform/chrome/cros_ec_lpc_proto.c
-new file mode 100644
-index 000000000000..1dfc32a6ecd7
---- /dev/null
-+++ b/drivers/platform/chrome/cros_ec_lpc_proto.c
-@@ -0,0 +1,245 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// LPC-style host command protocol for ChromeOS Embedded Controllers.
-+// Copyright (C) 2012-2015 Google, Inc
-+
-+#include <linux/delay.h>
-+#include <linux/jiffies.h>
-+#include <linux/export.h>
-+#include <linux/platform_data/cros_ec_commands.h>
-+#include <linux/platform_data/cros_ec_proto.h>
-+
-+#include "cros_ec_lpc_proto.h"
-+
-+static int ec_response_timed_out(struct cros_ec_device *ec,
-+				 const struct cros_ec_lpc_io *io)
-+{
-+	unsigned long one_second = jiffies + HZ;
-+	u8 data;
-+	int ret;
-+
-+	usleep_range(200, 300);
-+	do {
-+		ret = io->read(ec, EC_LPC_ADDR_HOST_CMD, 1, &data);
-+		if (ret < 0)
-+			return ret;
-+		if (!(data & EC_LPC_STATUS_BUSY_MASK))
-+			return 0;
-+		usleep_range(100, 200);
-+	} while (time_before(jiffies, one_second));
-+
-+	return 1;
-+}
-+
-+int cros_ec_lpc_pkt_xfer(struct cros_ec_device *ec,
-+			 const struct cros_ec_lpc_io *io,
-+			 struct cros_ec_command *msg)
-+{
-+	struct ec_host_response response;
-+	u8 sum;
-+	int ret = 0;
-+	u8 *dout;
-+
-+	ret = cros_ec_prepare_tx(ec, msg);
-+	if (ret < 0)
-+		goto done;
-+
-+	/* Write buffer */
-+	ret = io->write(ec, EC_LPC_ADDR_HOST_PACKET, ret, ec->dout);
-+	if (ret < 0)
-+		goto done;
-+
-+	/* Here we go */
-+	sum = EC_COMMAND_PROTOCOL_3;
-+	ret = io->write(ec, EC_LPC_ADDR_HOST_CMD, 1, &sum);
-+	if (ret < 0)
-+		goto done;
-+
-+	ret = ec_response_timed_out(ec, io);
-+	if (ret < 0)
-+		goto done;
-+	if (ret) {
-+		dev_warn(ec->dev, "EC response timed out\n");
-+		ret = -EIO;
-+		goto done;
-+	}
-+
-+	/* Check result */
-+	ret = io->read(ec, EC_LPC_ADDR_HOST_DATA, 1, &sum);
-+	if (ret < 0)
-+		goto done;
-+	msg->result = ret;
-+	ret = cros_ec_check_result(ec, msg);
-+	if (ret)
-+		goto done;
-+
-+	/* Read back response */
-+	dout = (u8 *)&response;
-+	ret = io->read(ec, EC_LPC_ADDR_HOST_PACKET, sizeof(response), dout);
-+	if (ret < 0)
-+		goto done;
-+	sum = ret;
-+
-+	msg->result = response.result;
-+
-+	if (response.data_len > msg->insize) {
-+		dev_err(ec->dev,
-+			"packet too long (%d bytes, expected %d)",
-+			response.data_len, msg->insize);
-+		ret = -EMSGSIZE;
-+		goto done;
-+	}
-+
-+	/* Read response and process checksum */
-+	ret = io->read(ec, EC_LPC_ADDR_HOST_PACKET + sizeof(response),
-+		       response.data_len, msg->data);
-+	if (ret < 0)
-+		goto done;
-+	sum += ret;
-+
-+	if (sum) {
-+		dev_err(ec->dev,
-+			"bad packet checksum %02x\n",
-+			response.checksum);
-+		ret = -EBADMSG;
-+		goto done;
-+	}
-+
-+	/* Return actual amount of data received */
-+	ret = response.data_len;
-+done:
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(cros_ec_lpc_pkt_xfer);
-+
-+int cros_ec_lpc_cmd_xfer(struct cros_ec_device *ec,
-+			 const struct cros_ec_lpc_io *io,
-+			 struct cros_ec_command *msg)
-+{
-+	struct ec_lpc_host_args args;
-+	u8 sum;
-+	int ret = 0;
-+
-+	if (msg->outsize > EC_PROTO2_MAX_PARAM_SIZE ||
-+	    msg->insize > EC_PROTO2_MAX_PARAM_SIZE) {
-+		dev_err(ec->dev,
-+			"invalid buffer sizes (out %d, in %d)\n",
-+			msg->outsize, msg->insize);
-+		return -EINVAL;
-+	}
-+
-+	/* Now actually send the command to the EC and get the result */
-+	args.flags = EC_HOST_ARGS_FLAG_FROM_HOST;
-+	args.command_version = msg->version;
-+	args.data_size = msg->outsize;
-+
-+	/* Initialize checksum */
-+	sum = msg->command + args.flags + args.command_version + args.data_size;
-+
-+	/* Copy data and update checksum */
-+	ret = io->write(ec, EC_LPC_ADDR_HOST_PARAM, msg->outsize, msg->data);
-+	if (ret < 0)
-+		goto done;
-+	sum += ret;
-+
-+	/* Finalize checksum and write args */
-+	args.checksum = sum;
-+	ret = io->write(ec, EC_LPC_ADDR_HOST_ARGS, sizeof(args), (u8 *)&args);
-+	if (ret < 0)
-+		goto done;
-+
-+	/* Here we go */
-+	sum = msg->command;
-+	ret = io->write(ec, EC_LPC_ADDR_HOST_CMD, 1, &sum);
-+	if (ret < 0)
-+		goto done;
-+
-+	ret = ec_response_timed_out(ec, io);
-+	if (ret < 0)
-+		goto done;
-+	if (ret) {
-+		dev_warn(ec->dev, "EC response timed out\n");
-+		ret = -EIO;
-+		goto done;
-+	}
-+
-+	/* Check result */
-+	ret = io->read(ec, EC_LPC_ADDR_HOST_DATA, 1, &sum);
-+	if (ret < 0)
-+		goto done;
-+	msg->result = ret;
-+	ret = cros_ec_check_result(ec, msg);
-+	if (ret)
-+		goto done;
-+
-+	/* Read back args */
-+	ret = io->read(ec, EC_LPC_ADDR_HOST_ARGS, sizeof(args), (u8 *)&args);
-+	if (ret < 0)
-+		goto done;
-+
-+	if (args.data_size > msg->insize) {
-+		dev_err(ec->dev,
-+			"packet too long (%d bytes, expected %d)",
-+			args.data_size, msg->insize);
-+		ret = -ENOSPC;
-+		goto done;
-+	}
-+
-+	/* Start calculating response checksum */
-+	sum = msg->command + args.flags + args.command_version + args.data_size;
-+
-+	/* Read response and update checksum */
-+	ret = io->read(ec, EC_LPC_ADDR_HOST_PARAM, args.data_size, msg->data);
-+	if (ret < 0)
-+		goto done;
-+	sum += ret;
-+
-+	/* Verify checksum */
-+	if (args.checksum != sum) {
-+		dev_err(ec->dev,
-+			"bad packet checksum, expected %02x, got %02x\n",
-+			args.checksum, sum);
-+		ret = -EBADMSG;
-+		goto done;
-+	}
-+
-+	/* Return actual amount of data received */
-+	ret = args.data_size;
-+done:
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(cros_ec_lpc_cmd_xfer);
-+
-+/* Returns num bytes read, or negative on error. Doesn't need locking. */
-+int cros_ec_lpc_readmem(struct cros_ec_device *ec,
-+			const struct cros_ec_lpc_io *io, unsigned int memmap_base,
-+			unsigned int offset, unsigned int bytes, void *dest)
-+{
-+	int i = offset;
-+	char *s = dest;
-+	int cnt = 0;
-+	int ret;
-+
-+	if (offset >= EC_MEMMAP_SIZE || bytes > EC_MEMMAP_SIZE - offset)
-+		return -EINVAL;
-+
-+	/* fixed length */
-+	if (bytes) {
-+		ret = io->read(ec, memmap_base + offset, bytes, s);
-+		if (ret < 0)
-+			return ret;
-+		return bytes;
-+	}
-+
-+	/* string */
-+	for (; i < EC_MEMMAP_SIZE; i++, s++) {
-+		ret = io->read(ec, memmap_base + i, 1, s);
-+		if (ret < 0)
-+			return ret;
-+		cnt++;
-+		if (!*s)
-+			break;
-+	}
-+
-+	return cnt;
-+}
-+EXPORT_SYMBOL_GPL(cros_ec_lpc_readmem);
-diff --git a/drivers/platform/chrome/cros_ec_lpc_proto.h b/drivers/platform/chrome/cros_ec_lpc_proto.h
-new file mode 100644
-index 000000000000..7f884ffe823a
---- /dev/null
-+++ b/drivers/platform/chrome/cros_ec_lpc_proto.h
-@@ -0,0 +1,32 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef __CROS_EC_LPC_PROTO_H
-+#define __CROS_EC_LPC_PROTO_H
-+
-+#include <linux/types.h>
-+
-+struct cros_ec_device;
-+struct cros_ec_command;
-+
-+/**
-+ * struct cros_ec_lpc_io - byte access to an LPC-style EC interface
-+ * @read: Read bytes, returning their checksum or a negative error.
-+ * @write: Write bytes, returning their checksum or a negative error.
-+ */
-+struct cros_ec_lpc_io {
-+	int (*read)(struct cros_ec_device *ec, unsigned int offset,
-+		    unsigned int length, u8 *dest);
-+	int (*write)(struct cros_ec_device *ec, unsigned int offset,
-+		     unsigned int length, const u8 *src);
-+};
-+
-+int cros_ec_lpc_pkt_xfer(struct cros_ec_device *ec,
-+			 const struct cros_ec_lpc_io *io,
-+			 struct cros_ec_command *msg);
-+int cros_ec_lpc_cmd_xfer(struct cros_ec_device *ec,
-+			 const struct cros_ec_lpc_io *io,
-+			 struct cros_ec_command *msg);
-+int cros_ec_lpc_readmem(struct cros_ec_device *ec,
-+			const struct cros_ec_lpc_io *io, unsigned int memmap_base,
-+			unsigned int offset, unsigned int bytes, void *dest);
-+
-+#endif /* __CROS_EC_LPC_PROTO_H */
 -- 
-2.43.0
+2.34.1
+
