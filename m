@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646848;
-	b=kwtiZpeLTXJa5RF6e4KhPDNZNLMsfaZSIq5vqismxr7DjSd49KkrH4TOwdo4hrVcf15r
-	 f0LKMhOGwUZnn5BYwsA8aAGbDClRyfGzI5yeqLSes2ncIjiB/0P+mPCUsmGqy5/jX09Xh
-	 13269B0e1g5r6v1nPmqZruKM23TTHmDOXsyDdUTPLNZ4DdI1HSUd96HHE1DSBG5iTlNJi
-	 //ZM2P1gi9+VVlg34NSF+A3JOD50NIXLsq1SgkCn4pn20meWzIhdP8NOdALuNEhnNBjke
-	 RRFv9UpaP6N880u/N6G9p4U5eBARBmJho55sW01eV8p+I7+o7sUEI0uJ6G7dVN/DzNA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646848;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
-	bh=uboRmUpXtTUq8z1UzVIFn6/aWYRQIQeNtMOwwKCovU4=;
-	b=1YGYa/JDzRnP699qjl3SMowNMpZN+3/p5zHexNSHpjS66KrOPFcXUq2bP+A7rPfPK6Ty
-	 nkyDlGhsN7IKAZVeKe48RmY6RaUjtAJ1lofQpWr557rQu1gTEWL0Zzh+HiuZtZt+Y+pLa
-	 +omugI/fGrOl1Nw8NK+lgtNw5eGELxTV6eraGr+UDt8zpQW9Yx7kDdAME+1JvSbhGsbyi
-	 Lx0opkf+qOllG6jPxYzsMEu3cabtAYkD82INydBtljt9sTP7QygCBZJyXmvtdw53u+y2A
-	 XUBJ+4LMTNCHaiKsKHcsHjtXRnutculkErRAEyp4vMonQZmiTkTaAQJSNtq4iKk8B2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sakurapi.org;
-	spf=pass smtp.mailfrom=sakurapi.org;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
-Received: from sender5-of-o50.zoho.com (sender5-of-o50.zoho.com [165.173.182.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796646847;
+	b=vbKlNi7Fgiueq8qkD6sNn/a9OP5v5g4qn4PONKZ2CbToQeeHgCeOC79/8F27mtfgb7HV
+	 z5n80cUiSeHJs85qa9ds2gayhoW0DEP9d6GrXIhMz1rMHXRBxkUQjrr2uvjqnH2/v5w3D
+	 YhMD437r2X5pzMLVnknezbi8d0zYlgC5jEsVv+SRewuXJCc82LRch6pbsLuj5ZCkc+3ep
+	 D6VeYENEDFo8/cK52QpHMrGultzuqZJCI0KUFE8PHmvjTAuEMQriDXTtdpDtGeej5eR1G
+	 1tJ6yrcd4wp3J1E4+RftB/bCoFuTt5ZBo/dERlSRjp84NY/m3YVDoOHDzPENjDNRohA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646847;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
+	b=qy6LrgCeoKIkOfje1rS+eeJocPkzMA/mNj+exMsnkTvai/COVqTuzsjOjC5+Z5Xldoky
+	 iK1ZwdN9LyXBxRGaAjKx8xY0Axv9+vlvrWK1PsqRgSNVnZow6RCFZ3iBz6V6jNuiqckop
+	 xwQWcPMBIDHSDA924JOpiVCDNJcOMlfy8lFsOu9XDLlBUMRPTKXeU292fWvpXa/bjh++t
+	 W0p5GGLnnxnSDXFKNaxI7qS/+8Al9MKxvRgWXTiToYxTep73snYRMptRAtXhvXQdEloK3
+	 F3VuUXokuvCZD9d9j1R1mWUFMCFSu1M8bWVWg9sQDIQGNFQvMk/FMe2a4h17yGTDyJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ggzQbr/U";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A45606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D071606A31D;
 	Mon,  7 Dec 2026 12:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2A45606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sakurapi.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakurapi.org
-ARC-Seal: i=1; a=rsa-sha256; t=1796646829; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=O8242DLIpNdjm7PnzTgK1Z1ut7irveEvN9whY+Q+r9d/8vvgvX5YrqYU92PFetThqFNgTMFOmICLCLQMRWmDulz17TCEJlAJPWcYyf6HXufaGJLX5ZB8Me9qd0m9Tp7kHCl3FVdFpsJCrKaAoRzF/qjVHh5FPVyxYi+9+5qRRRc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796646829; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=uboRmUpXtTUq8z1UzVIFn6/aWYRQIQeNtMOwwKCovU4=; 
-	b=HW1o4s1VI5SHogl2z8TmugySk26AVhEZPGvgFrlYkx19MW/y+QG1JMT78q9Y4S/zs0HzlbkOrEMHtZmgHTo+EbdDBisqB2qFGhBtQuLl/zeOu5zPmcEe3QN0AmNsU4gj6WHNdsIdw6fyBH0l1pYmUFprX2h6u72IVnU9gwnszsY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	spf=pass  smtp.mailfrom=thesnowfield@sakurapi.org;
-	dmarc=pass header.from=<thesnowfield@sakurapi.org>
-Received: from mail.zoho.com by mx.zohomail.com
-	with SMTP id 1796646827576133.77591268560423; Mon, 7 Dec 2026 04:33:47 -0800 (PST)
-Date: Mon, 07 Dec 2026 20:33:47 +0800
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-To: "Chaoyi Chen" <chaoyi.chen@rock-chips.com>
-Cc: "Sandy Huang" <hjc@rock-chips.com>, "Heiko Stuebner" <heiko@sntech.de>,
-	"Andy Yan" <andyshrk@163.com>, "Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Damon Ding" <damon.ding@rock-chips.com>,
-	"Yuanpai Zhang" <ssp97@sakurapi.org>,
-	"dri-devel" <dri-devel@lists.freedesktop.org>,
-	"devicetree" <devicetree@vger.kernel.org>,
-	"linux-rockchip" <linux-rockchip@lists.infradead.org>,
-	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>,
-	"linux-kernel" <linux-kernel@vger.kernel.org>
-Message-ID: <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org>
-In-Reply-To: <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org> <20261206-b4-rk3308-vop-v1-2-f686c327e0e7@sakurapi.org> <a37e8663-da4f-46f3-83d7-7845bb13a9ec@rock-chips.com>
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggzQbr/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E17D1F00A13;
+	Mon,  7 Dec 2026 12:34:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796646847;
+	bh=NiFSTdtZoz4v1eEwQ3RRgTU+6OhbkOvtKPM+gJ+rMFA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ggzQbr/Uj+IGhwHWp4F1xYUtHSWO2E9ADXr8f7j+2y0BALVabM35vAh4eWylaUS88
+	 J2QCd1hCC1WCbM31fnXEJ+fCHN17ZHz28n/v0ePSMJ8eHai5WUnmnZa0oXfY33sfwS
+	 FQB7uNe/n+UufZHWfRLPr2B8s/Wia5zFBj9vr4o+C0J+CuU6V7Th3qOL3PZeBKKkxj
+	 pLKcV2MdhD7kNO7u3c+tu0PGAu5rjBefG7eJcbv5qwfGWADLvbTZFnZslLwTyr3hmN
+	 ru/urkqbclm5Cb1nVfReQOs8uF+xjqD7SJgPO/FaABdECjw324g+FdcRqOdMGi37OH
+	 5z8yP74m8Ghog==
+From: Mark Brown <broonie@kernel.org>
+To: Peter Rosin <peda@lysator.liu.se>, 
+ =?utf-8?q?Martin_Povi=C5=A1er?= <povik+lin@cutebit.org>, 
+ Lars-Peter Clausen <lars@metafoo.de>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Shenghao Ding <shenghao-ding@ti.com>, 
+ Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
+ Sen Wang <sen@ti.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ =?utf-8?q?Roman_Smr=C5=BE?= <roman@amarulasolutions.com>
+Cc: asahi@lists.linux.dev, linux-sound@vger.kernel.org, 
+ patches@opensource.cirrus.com, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-amarula@amarulasolutions.com, 
+ Michael Trimarchi <michael@amarulasolutions.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+References: <20261203-work-v3-0-e8a96f1c44e8@amarulasolutions.com>
+Subject: Re: [PATCH v3 0/5] ASoC: pcm179x: Add support for pcm1795 and
+ pcm1796
+Message-Id: <179640195376.164407.2770253175988689653.b4-ty@b4>
+Date: Fri, 04 Dec 2026 16:32:33 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,118 +72,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2129; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=C8QoXtY7lhep9D8rAzRxvSkdralfYveb1hdCW4SwjTE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFlu+c/iC/6HLxmadnda0uqfcuuFt5snnZchv2hf+C9
+ 53ZdMvNp6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATkfnCyHC9qk907+IfYXOc
+ /IMtAhzvmed3GoX1SXn3/2JZfj2P4TbD/4KLVwqn6rya/fDNvj3f7z29vCitfkPEkQnFrh9f2eU
+ z7OcBAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Chaoyi,
+On Thu, 03 Dec 2026 09:51:27 +0100, Roman Smrž wrote:
+> ASoC: pcm179x: Add support for pcm1795 and pcm1796
+> 
+> This adds support for the PCM1795 and the PCM1796 to the pcm179x driver.
+> 
+> The PCM1795 is register compatible with the PCM1792A, but it encodes two
+> of the register 18 FMT[2:0] values differently, so the format encoding is
+> described with a per-codec table instead of the width switches. Only the
+> PCM1795 has real 32-bit formats; on the PCM1792A and the PCM1796 a 32-bit
+> container keeps the 24-bit code, as it always has. Left-justified, which
+> the driver accepted but never programmed, is added on the way.
+> 
+> [...]
 
-Thanks for the review.
+Applied to
 
-1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revision 1.1, Aug. 2018),
-although other sections of the datasheet/TRM mention 1080p.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Since there seems to be an inconsistency in the documentation,
-could you confirm whether the RK3308 VOP hardware actually supports up to 1920x1080?
+Thanks!
 
-If 1920x1080 is the actual the limit, I will update to 1920x1080 in v2.
+[1/5] ASoC: dt-bindings: Add ti,pcm1795 and ti,pcm1796
+      https://git.kernel.org/broonie/sound/c/342db5fbe596
+[2/5] ASoC: pcm179x: Refactor regmap value lookup
+      https://git.kernel.org/broonie/sound/c/c76bcbb68b08
+[3/5] ASoC: pcm179x: Add left-justified formats for pcm1792a
+      https://git.kernel.org/broonie/sound/c/4b326a883a48
+[4/5] ASoC: pcm179x: Add compatible string for pcm1796 and spi_ids entry
+      https://git.kernel.org/broonie/sound/c/74edcb114d93
+[5/5] ASoC: pcm179x: Add support for pcm1975
+      https://git.kernel.org/broonie/sound/c/d81921545ec7
 
-Best regards,
-Chiyuki
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-To: <thesnowfield@sakurapi.org>
-Cc: "Sandy Huang"<hjc@rock-chips.com>, "Heiko Stuebner"<heiko@sntech.de>, "Andy Yan"<andyshrk@163.com>, "Rob Herring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yuanpai Zhang"<ssp97@sakurapi.org>, <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>, <linux-rockchip@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Date: Mon, 07 Dec 2026 10:12:05 +0800
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
- > Hi, 
- >  
- > On 12/6/2026 7:17 PM, Chiyuki Akatsuki via B4 Relay wrote: 
- > > From: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
- > > 
- > > Add VOP support for the Rockchip RK3308 SoC: 
- > > - Internal RGB LCDC output interface. 
- > > - WIN0 (primary, with scaling) and WIN1 (cursor) planes. 
- > > - Max output resolution of 1280x800. 
- >  
- > Why? I think the maximum resolution should be 1920x1080. 
- >  
- > > 
- > > Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org> 
- > > Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org> 
- > > Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org> 
- > > --- 
- > >  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++ 
- > >  1 file changed, 40 insertions(+) 
- > > 
- > > diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
- > > index 72301e0a3..ebafdae4d 100644 
- > > --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
- > > +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c 
- > > @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = { 
- > >      .max_output = { 1280, 1280 }, 
- > >  }; 
- > > 
- > > +static const struct vop_output rk3308_output = { 
- > > +    .rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0), 
- > > +    .rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1), 
- > > +    .rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2), 
- > > +}; 
- > > + 
- > > +static const struct vop_common rk3308_common = { 
- > > +    .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
- > > +    .cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0), 
- > > +    .dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14), 
- > > +    .dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8), 
- > > +    .dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7), 
- > > +    .dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6), 
- > > +    .dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2), 
- > > +    .dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5), 
- > > +    .gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0), 
- > > +    .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
- > > +}; 
- > > + 
- > > +static const struct vop_win_data rk3308_vop_win_data[] = { 
- > > +    { .base = 0x00, .phy = &px30_win0_data, 
- > > +      .type = DRM_PLANE_TYPE_PRIMARY }, 
- > > +    { .base = 0x00, .phy = &px30_win1_data, 
- > > +      .type = DRM_PLANE_TYPE_CURSOR }, 
- > > +}; 
- > > + 
- > > +static const struct vop_data rk3308_vop = { 
- > > +    .version = VOP_VERSION(2, 7), 
- > > +    .feature = VOP_FEATURE_INTERNAL_RGB, 
- > > +    .intr = &px30_intr, 
- > > +    .common = &rk3308_common, 
- > > +    .modeset = &px30_modeset, 
- > > +    .output = &rk3308_output, 
- > > +    .win = rk3308_vop_win_data, 
- > > +    .win_size = ARRAY_SIZE(rk3308_vop_win_data), 
- > > +    .max_output = { 1280, 800 }, 
- > > +}; 
- > > + 
- > >  static const struct vop_common rv1126_common = { 
- > >      .standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1), 
- > >      .out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16), 
- > > @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = { 
- > >        .data = &rk3188_vop }, 
- > >      { .compatible = "rockchip,rk3288-vop", 
- > >        .data = &rk3288_vop }, 
- > > +    { .compatible = "rockchip,rk3308-vop", 
- > > +      .data = &rk3308_vop }, 
- > >      { .compatible = "rockchip,rk3368-vop", 
- > >        .data = &rk3368_vop }, 
- > >      { .compatible = "rockchip,rk3366-vop", 
- > > 
- >  
- > -- 
- > Best, 
- > Chaoyi 
- >  
- > 
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
+Thanks,
+Mark
 
