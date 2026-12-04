@@ -1,73 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417948;
-	b=UdQnnfMSepIgcSzWzMCJzJOgVJbpvw9uYdpVqn7A5WKd/AEIfs4wz39+T4szc+p9qKkL
-	 kfZgaI/sGC2E3S7xpejASJBKMAXDUNUGFXnPuOVCBfsMTNv8NLF3lU50UzhZKIH8rPmHl
-	 3k4KQPX41dNvAtmVmRe5A6MYMU0oDBt8lkbtTeOgkKyXWoFxJgqvoWCztgB8eRGk++aFs
-	 quLS5HFD0ALLDiJJOzhnv+k9TkVuPQWTJLRuOw1w9xjJB+g6vF7SOKlUR1u+IUaAKvnEH
-	 FG510Zp34jVAvMquKBLfN1ZxXXT32+3j+J7a75pG1XVRZw4MavPONET/Wfp+v9cUltA==
+	t=1796417949;
+	b=lB2xS+sPpFI+CoewjJTdf7NAPchUdVctUK9Iq6hcuL174QXpXA68F4FM8OgCCUw+2E+W
+	 3Y8I6U2Zh6DYLs7pwfHPjxa6ZNzcXN6KQAncLFUNv6uelWE5F86WyMIV++8Kxy49XwoaU
+	 zNI9s4V8UT5+vaC71/qchvNspaRCyv3lQ1MCkm+atSi/ooMCu3dPg3RNk5SvQxy4cmXxj
+	 dmo7/m+Xa0AAdhxcdl4D4LnpKdwbu/30jjtYg5YUb/W3ih5qdXx0qliBOqQZEGUToX7he
+	 RRrf6479RoJ5AkIQqxdZNNWIvaUOCUFraphMGGMYggJPfvU+LNUowf68IHsKPIo4y2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
-	b=er9l/NPFKUavBKbRHaUBcRlCxj6rWoY/HukvWkGdudmjp5xPWQAeeRSw7dQcQTZ3zfkZ
-	 gueKeF72YZ4QFykEXu4yjRgCx9ImHlI9Z9nBY9FgHFhtob34kvli1r4bK/8q9vbe5JRJz
-	 CLfFolsnLvvB+84a5Bbxp/tpcbyAUVAxqiRqudjjvgVUiioQVRTGIuCDjuKnMLLXVZVO6
-	 fpcXmBvolTefJl/QZTHCT0KF8T0HGv1jo5Zb7BQeecSOvL8AzU7+jqKD7YjH0/+tr3IG4
-	 jjBAXPs8S2MYJki82RAH+lXA9D2WYAmWASuIv15SnBqqDc5aUfprN+LWV8xEgGnGQXA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=UELp4OLKJodXFwfGN3TSJdqrrp+fG0bikEhA0CgztaA=;
+	b=gP0ZGGfhpowwW3s1At4AhrnHRTEwUkSaFwULBAqx/oV02z0sCiptJNt7Ecnm9StnUaJ6
+	 vThkKbWyFaF8J/+7xvg9W3utu/mrTFSouTRJ6+p64Ctrzxr1yHNVZeIEAPIL07SpWMIAg
+	 AQMw7Aa9kuLskpyt5/sDfHNPabH+9LCHSlWJHacBL5HLhKYJrku1lw3x4GS2B3+XLBsu1
+	 mjhb554ACQ02+gle5nyeZXOp861g8Hv2PCWk6PolvQE8x3UmJpRuhx21W7XQJeNevG3bN
+	 xhmGyf+vUHOasix0NNZOnbd/tytmXCQ7SgNfotKqiF92yyIjYQuBfJ/dDNmBNDyeItQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrjHLmwl;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XD58AC7x;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F163606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F163606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4F2606A693
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D4F2606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrjHLmwl
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-83edc5c5ae9so1723844a34.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:59:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=XD58AC7x
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db763cec7so1137289d50.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:59:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417947; x=1797022747; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
-        b=lrjHLmwlOhcSpdGkAEoAdxtIrkQEVmhq6jkQ6PpGa3snY+d9++RpsEttIX2OU+ZWfq
-         SVGVwslr35482d8bkmCQZBr9MEUnCGCHD1LIp/Duo1WuPWJJ2GIytCsaQJUnbh35HJFR
-         O0UsacJUe1BX1yBVY+7xuH7Pg71D6mwOT/rm4fCmrSDOKZN3zThahClgYUG6SfWBW6xk
-         lpK61LXZjWqWVV2VPIashdBwH+WJyccrpQF8PuvjRy7zncwIq3nAhBwhZq2VK1PG7T58
-         U7+gX+xQQKzMk6LV5gXQHuFo/emB5wVeg3R/c51W0Vo/z2B6CipD8mvBTxl62AQ1Wyxc
-         CV+Q==
+        d=chrisdown.name; s=google; t=1796417948; x=1797022748; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UELp4OLKJodXFwfGN3TSJdqrrp+fG0bikEhA0CgztaA=;
+        b=XD58AC7xXul63hNujIEFGDuMa2Ft+7Zriky1jleHMA1e03m/qJMQWKXaYcbtewj3na
+         uzG57WY+VBOvCkBxOx7wbh/TLc6DBjm54PDyHtpz0dwcncBx1gdfcmsRR8xjUGmjPxG6
+         zBNTcm7YDf71m/Dt745XOInYz5yZGh9v2wpx8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417947; x=1797022747;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
-        b=0q6MArH7i7mFu82anKED+x1Jqg/sf5gb34ZFnxEj3PCAmmksB/XKOm16En+CmJ8rzG
-         qYQcj0wiGRCWTqI8hdqKMcdvkbTbLoxC0ou1eCLA6YVYy5shgJQKy7GNJApFoztr6D3H
-         9LuvS55I6r6VB9SggprIm4IIhalv64g0QheXdYj8lE7sM43+bEkGDSRe7huB4I6JLNv0
-         gGF1trtr20D2yr91Jh8puE9XEQYbijv0Py94mcSEYXlBbIsTTGNSKUXeZMMG8ME5guim
-         ffXsbG77YBOh7UJuGwdItw5dmWhMxekzwbSY6NH9k0gNLWBo3MljuAIR1YJxo9xF8gv/
-         TmOg==
-X-Gm-Message-State: APuU4Z9FK+5dTkrt0lkWrdIJDvxZsW4Y0jQtX434hoOPOdEXH01Tb6ox
-	+2JjZdvsedX0lQei06B2LBXB0rW8r/5WdA2m8IdhZAcEmnEvs9oJ4veqOnl97GGFFtBUHbI03sb
-	VPP44tBOwIw==
-X-Received: from otez34.prod.google.com ([2002:a05:6830:84a2:b0:863:4140:fac4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:640d:b0:7fa:ab72:9e04
- with SMTP id 46e09a7af769-863f8a2c487mr3779835a34.28.1796417947238; Fri, 04
- Dec 2026 12:59:07 -0800 (PST)
-Date: Fri,  4 Dec 2026 12:58:49 -0800
-In-Reply-To: <20261204205854.3973609-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796417948; x=1797022748;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UELp4OLKJodXFwfGN3TSJdqrrp+fG0bikEhA0CgztaA=;
+        b=Qjxb5fLVgQ7XdDh2SUFwzCWeyCC6ZG0aU0/vXoT1bSo/jC8h09Gfg1WjD+EPSa3wlF
+         3wu2TWdY5tvmxuFiE6/cuoAsjXm88GrVPWymHXnw8agzuz33I7ygHkJALpjFS4Rp0b4G
+         fH07uK+x+bgXePhmV1axWklUBMdYM/4uBlpiGtMCAe44lqM1rJYwqGedwd38dgNf87w5
+         z+aI0RnAWuvwIYwXKC+gyoLTChhtBw9Edd6Wrk3V7wdSReuxW9P/ddqusOyQ5chSdDWh
+         95qigSlJEy9yIlmbjUCQoVyRzSs9Z4wHH8xy6tKGTwJINd7l3oNBip7DfgggL0d2Aydx
+         6+Sw==
+X-Forwarded-Encrypted: i=1; AL+hErH4GGZYkjxm9cYpunzgie+Ua3T0g/IYmSmdbwilF4nTvSctxTXU++xlmdC17Ijd/ExKSQNZKCM3EeXzjV0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEF27MsNECgHNeTA3n54lRK/PQ0EAfT1coOrx5MzGpdDnqGpf8a
+	PdyLaeINuddHX1OMOth9SVuNHiCoQJTy/Z6n8tF0QBngh3HqCbyG+67y46g4R8ETjLA=
+X-Gm-Gg: AZFdTZcCJZjrDP69uK8cSqjK4PevfcYy5NBjezhTEQy+bo8sfUCiyAhPJfuEZaAl7BH
+	9R9rcF7pDomvy/2VjZUloV0YxoSpY1GcZCFMlsikV7ZyJGxbQ4Xan8pwBoViZ1IKXHGckP1hq+W
+	Vu+jNpLddJzymzsdgW2z/5rVlTIq1o/X26accnJpsg2ipl4iVLMJ1R+mCly9SD6xgQ7ix1MKT3O
+	IAPJB7+vEc+2fhm7l+ApZHBs2WwtBnrxWKGzKVZUMyBXgOEHnjx+bhYijaGocL8YCtQhDSU0syy
+	k3+C5g3+/9VdKC1qQ/LspyADWiQ38d/8XUIMtGqIuoY515UQNKGVuj0YdAIHrPUfWpSptDzZVKR
+	WVhqKHztyS4DJG5w3G2wZ8t0ykQ9IWDUmcyQd+Y+mJQHYUrY3kgy8xJI8hpY5FS1GK0BSGKbhiq
+	FPrIo+eUzCJ2z+uvuHoZGPZO8kH1DcjQfiRK0QHQHpN0TYg0poPwkk026KIM5k5XWqCIA7sdHTd
+	ngBm2HOJ0dI3JQam7soydHhBL4TBKWmRICUtsi2HOnrtv7rsG8cwXt9sSPZcO2o/O/eUhq/ZPU5
+	Ho9zWAPl0RHdndJUTOYpFQZD5602+hCQarbbnUPKaF267Y16FzTs98vNjGeqjaXQYWbT5cZ8bk1
+	YUweJT+n6sTwZK/tlB+lzhXP5PoFCZo2ArIz0PZi8XsWh2KPqwZtJ+WVBEh0hQ15pgAMze+VTC5
+	P7MtXV7K3Wat3sKp2i2UMgfZ5RQuveji+Tc74u8Tzd/0SXbKf87+5idCQvrUQWcLFGbCx6xDl3w
+	74uGsqKO2LKqJ6HlpZub3w=
+X-Received: by 2002:a05:690e:11cb:b0:67c:1218:f0d9 with SMTP id 956f58d0204a3-67f72437852mr1299226d50.35.1796417948400;
+        Fri, 04 Dec 2026 12:59:08 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d9a917sm14950757b3.29.2026.12.04.12.59.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:59:07 -0800 (PST)
+Date: Fri, 04 Dec 2026 12:59:06 -0800
+Message-ID: <6416d6f5dfad381bcef751482a4cbecece14ee3e.1796416344.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796416344.git.chris@chrisdown.name>
+References: <cover.1796416344.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH 2/3] crash: Don't report a misaligned crashkernel offset as
+ memory in use
+To: Andrew Morton <akpm@linux-foundation.org>,
+    Baoquan He <baoquan.he@linux.dev>,
+    Mike Rapoport <rppt@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    Pasha Tatashin <pasha.tatashin@soleen.com>,
+    Pratyush Yadav <pratyush@kernel.org>,
+    Thomas Gleixner <tglx@kernel.org>,
+    Ingo Molnar <mingo@redhat.com>,
+    Borislav Petkov <bp@alien8.de>,
+    Dave Hansen <dave.hansen@linux.intel.com>,
+    x86@kernel.org,
+    "H. Peter Anvin" <hpa@zytor.com>,
+    linux-doc@vger.kernel.org,
+    kexec@lists.infradead.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,192 +112,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204205854.3973609-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204205854.3973609-4-irogers@google.com>
-Subject: [PATCH v4 3/7] perf bench synthesize: Initialize symbols so build IDs
- can be read
-From: Ian Rogers <irogers@google.com>
-To: linux-perf-users@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
-	acme@kernel.org, namhyung@kernel.org, jolsa@kernel.org, 
-	adrian.hunter@intel.com, james.clark@linaro.org, dsahern@gmail.com, 
-	andrii@kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Since build IDs became the default in synthesized MMAP2 events, the
-synthesize benchmark reads the build ID of every mapped file. The
-benchmark never called symbol__init(), so elf_version() was never
-called, elf_begin() fails and every build ID read fails. As no build ID
-is found the DSO build ID cache is never populated, and so every mapping
-re-opens its file and enters the mount namespace again on every
-iteration. This made the benchmark measure a failure path that doesn't
-occur in 'perf record', for example on an Intel Core i7-14700:
+When the offset in crashkernel=size@offset isn't aligned the way the
+architecture requires, reserve_crashkernel_generic() can't reserve
+anything. Rather unhelpfully, it then prints the following:
 
-Before:
-  Average synthesis took: 3876.387 usec (+- 13.053 usec)
-  Average data synthesis took: 24886.623 usec (+- 1238.682 usec)
+    crashkernel reservation failed - memory is in use.
 
-After (median of 10 runs):
-  Average synthesis took: 258.8 usec
-  Average data synthesis took: 1621.8 usec
+But that is codswallop, the problem is that it's not aligned, not that
+the memory is in use.
 
-Create a single host perf_env in bench_synthesize(), pass it to
-symbol__init() so libelf is initialized and vmlinux paths match the
-host, and share it with the sessions the single and multi-threaded
-benchmarks create rather than each creating their own.
+To fix this, let's check the offset's alignment before trying to
+reserve anything, and tell the user what it must be aligned to. With
+this applied, crashkernel=256M@1000500K on x86 gives:
 
-Fixes: 53b00ff358dc ("perf record: Make --buildid-mmap the default")
-Signed-off-by: Ian Rogers <irogers@google.com>
+    crashkernel reservation failed - offset 0x3d10d000 is not aligned to 0x100000.
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- tools/perf/bench/synthesize.c | 52 +++++++++++++++++++----------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ kernel/crash_reserve.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/tools/perf/bench/synthesize.c b/tools/perf/bench/synthesize.c
-index 265d49a913d9..fdc5465db3f0 100644
---- a/tools/perf/bench/synthesize.c
-+++ b/tools/perf/bench/synthesize.c
-@@ -12,6 +12,7 @@
- #include "../util/debug.h"
- #include "../util/session.h"
- #include "../util/stat.h"
-+#include "../util/symbol.h"
- #include "../util/synthetic-events.h"
- #include "../util/target.h"
- #include "../util/thread_map.h"
-@@ -108,23 +109,20 @@ static int do_run_single_threaded(struct perf_session *session,
- 	return 0;
- }
- 
--static int run_single_threaded(void)
-+static int run_single_threaded(struct perf_env *host_env)
- {
- 	struct perf_session *session;
- 	struct target target = {
- 		.pid = "self",
- 	};
- 	struct perf_thread_map *threads;
--	struct perf_env host_env;
- 	int err;
- 
- 	perf_set_singlethreaded();
--	perf_env__init(&host_env);
- 	session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--				      /*trace_event_repipe=*/false, &host_env);
-+				      /*trace_event_repipe=*/false, host_env);
- 	if (IS_ERR(session)) {
- 		pr_err("Session creation failed.\n");
--		perf_env__exit(&host_env);
- 		return PTR_ERR(session);
- 	}
- 	threads = thread_map__new_by_pid(getpid());
-@@ -149,12 +147,12 @@ static int run_single_threaded(void)
- 		perf_thread_map__put(threads);
- 
- 	perf_session__delete(session);
--	perf_env__exit(&host_env);
- 	return err;
- }
- 
--static int do_run_multi_threaded(struct target *target,
--				unsigned int nr_threads_synthesize)
-+static int do_run_multi_threaded(struct perf_env *host_env,
-+				 struct target *target,
-+				 unsigned int nr_threads_synthesize)
- {
- 	struct timeval start, end, diff;
- 	u64 runtime_us;
-@@ -163,18 +161,14 @@ static int do_run_multi_threaded(struct target *target,
- 	int err = 0;
- 	struct stats time_stats, event_stats;
- 	struct perf_session *session;
--	struct perf_env host_env;
- 
--	perf_env__init(&host_env);
- 	init_stats(&time_stats);
- 	init_stats(&event_stats);
- 	for (i = 0; i < multi_iterations; i++) {
- 		session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
--					      /*trace_event_repipe=*/false, &host_env);
--		if (IS_ERR(session)) {
--			err = PTR_ERR(session);
--			goto err_out;
--		}
-+					      /*trace_event_repipe=*/false, host_env);
-+		if (IS_ERR(session))
-+			return PTR_ERR(session);
- 		atomic_set(&event_count, 0);
- 		gettimeofday(&start, NULL);
- 		err = __machine__synthesize_threads(&session->machines.host,
-@@ -185,7 +179,7 @@ static int do_run_multi_threaded(struct target *target,
- 						nr_threads_synthesize);
- 		if (err) {
- 			perf_session__delete(session);
--			goto err_out;
-+			return err;
- 		}
- 
- 		gettimeofday(&end, NULL);
-@@ -208,12 +202,10 @@ static int do_run_multi_threaded(struct target *target,
- 
- 	printf("    Average time per event %.3f usec\n",
- 		time_average / event_average);
--err_out:
--	perf_env__exit(&host_env);
--	return err;
-+	return 0;
- }
- 
--static int run_multi_threaded(void)
-+static int run_multi_threaded(struct perf_env *host_env)
- {
- 	struct target target = {
- 		.cpu_list = "0"
-@@ -239,7 +231,7 @@ static int run_multi_threaded(void)
- 		printf("  Number of synthesis threads: %u\n",
- 			nr_threads_synthesize);
- 
--		err = do_run_multi_threaded(&target, nr_threads_synthesize);
-+		err = do_run_multi_threaded(host_env, &target, nr_threads_synthesize);
- 		if (err)
- 			return err;
- 	}
-@@ -249,6 +241,7 @@ static int run_multi_threaded(void)
- 
- int bench_synthesize(int argc, const char **argv)
- {
-+	struct perf_env host_env;
- 	int err = 0;
- 
- 	argc = parse_options(argc, argv, options, bench_usage, 0);
-@@ -264,11 +257,24 @@ int bench_synthesize(int argc, const char **argv)
- 	if (!run_st && !run_mt)
- 		run_st = true;
- 
-+	/*
-+	 * Initialize libelf, otherwise reading build IDs fails and the DSO
-+	 * build ID cache is never populated.
-+	 */
-+	perf_env__init(&host_env);
-+	err = symbol__init(&host_env);
-+	if (err < 0) {
-+		perf_env__exit(&host_env);
-+		return err;
-+	}
-+
- 	if (run_st)
--		err = run_single_threaded();
-+		err = run_single_threaded(&host_env);
- 
- 	if (!err && run_mt)
--		err = run_multi_threaded();
-+		err = run_multi_threaded(&host_env);
- 
-+	symbol__exit();
-+	perf_env__exit(&host_env);
- 	return err;
- }
+diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
+index d3364242e3a9..817cfe6b7d93 100644
+--- a/kernel/crash_reserve.c
++++ b/kernel/crash_reserve.c
+@@ -400,6 +400,11 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
+ 	if (crash_base) {
+ 		fixed_base = true;
+ 		align = CRASH_FIXED_BASE_ALIGN;
++		if (!IS_ALIGNED(crash_base, align)) {
++			pr_warn("crashkernel reservation failed - offset 0x%llx is not aligned to 0x%llx.\n",
++				crash_base, align);
++			return;
++		}
+ 		search_base = crash_base;
+ 		search_end = crash_base + crash_size;
+ 	} else if (high) {
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.56.1
 
