@@ -1,86 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418575;
-	b=Fb4fVhK+SvRuG0wY155eDF5UanrZNKFaCooam5P9PxBK67MGF991vgs048VvtZ/yMaKv
-	 O1XlHgKT17HUl5KHWR9CWWsCItfcQl7YaOfOTBsxjzxsPAG7IH8iLB6+wLMqPUcDJxRkZ
-	 fKrofEIaGv1LnJXAxxLLTQ6F2rTCcmFjf0p/P/wK4WSQVXL7e4qNy65vsTmU780rybQXf
-	 6+7QE1Msgk7tbmzWtErp+xKAx2Jdj0mkc5PsfP6LE9GXK3hMLITIDWyX+YWgSfxDqRGCv
-	 6oluF9x6KaRvL//2iHFMYTwE5S0J6m+oz0/zto00a2+Y9F0+5/g59y++Vwm/iE/bX1A==
+	t=1796418647;
+	b=fpFioYZJyHrePX7HM8Mdq1hVz8oQOqvyH0cMsaD4HncKlwzs2JodRtMjXdubzOsT2MBu
+	 Ei3m80o5kz08zyC3Yc+CwjojkcA+ZnpJAfM84r0ziG81q7VtBKiCOaJzGixvka+TfZN60
+	 b7n2hzfSDB1bAKTUx7tlFsSgwr+LGL0ttIlY2bP2gqMf8cczAWOXqz3B8cjek+IGh6QIp
+	 UnE38vdbYnZELMMEWjZSDVqiqibpdBbQfezmf5wMPDbiHqNW+VYW6jw58dZ3ZI8DfiBFZ
+	 9TQUOf324sgYA95M2tgNCebQGeoAdSGuWgnZE3a6x86GFKgDDd9ShL4nZIhSY4z4jPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418575;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=K/SOvWw7vvmx9sMGOYtQBiU2fIzA1El9vB1zh831JvY=;
-	b=GXSgO2qqIyxACtGSUz+FUY4fvaBMZUL7SHxW8c2u2o34+p4WZXygHasa7VKvNcj16eQa
-	 P9vDmKfOSk46icr1XBjUBbyVor8Gs4I+cBKaDp0U8duqK4iOscdXzpvvsC170Raj0RXMl
-	 gvFN/EP5YRg83TpSEGsCTvJ/tSObEKD+wUF7O5M/oogDhBbY3L8ou6SjnaoMlmKUiaUh7
-	 WTQ3KE5ESy/5n01SRhVTeE0FtFA0WXH5bzS9lCamXHsprQBa/MBdvZfx7h5YxqKjV1Qty
-	 aZugyMhNwmU9gfAot8Mj/i9i4ekLip9hdqtFz63jUbBNc3il4nTdkTb858hiLi2PfCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418647;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NkKMkIc2fWoW3pS2FmPAgQ0poMAohrp+CnpXzkYv7i0=;
+	b=ScWauKachYiAcKO8O6LfbIM+UDKlnqsQQU520r7dFnebYchmd89tpml1kIXW/0Or5oPY
+	 HcOvwfYvEgtKSHMs9KPjDZoEzh7Us/SktpB90NtgXN9ZaMpojlMcDZmqAY3C1Irb4VjsA
+	 6fx7ltebZzS/PC4EUqpQ8lfthrKPKPnLRqStVWSVsCtwsl+FaN+3V/MFNfb5XHTS+gao3
+	 M5oX4yNQhF+hABn7jz2oHlFgBcqVgklSNicPPBqElGqplcR+0zmUyMyriXNkHA1YakUs6
+	 I0dBeVdKBRQaCo06QQom1NbcRrT50kpPp0/cM1IEEZYjWgldap/wjH6Mj7zhIO5yCIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=illinois.edu;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.231.131
-Received: from mail-oo2-f3.google.com (mail-oo2-f3.google.com [74.125.231.131])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JGPW0jO4;
+	arc=none smtp.remote-ip=95.215.58.224
+Received: from mta1.migadu.com (out-224.mta1.migadu.com [95.215.58.224])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07232606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07232606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-oo2-f3.google.com with SMTP id 46e09a7af769-8459f7bc7c0so611536a34.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:09:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418574; x=1797023374;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K/SOvWw7vvmx9sMGOYtQBiU2fIzA1El9vB1zh831JvY=;
-        b=ExC4HNviczIehLALvqa5BcpoVVNLZtXdCyuXGpkXPo6JsYiglIkdOgGeBIVY04zmlA
-         c2yei4Z7v09v5PAuSCsGX6/Fi0g3IW2XPme15jECWPfeWvPng/FmtR1Q+i3vEJUH2aDj
-         may1Ylv9+1ZojtwbnGCtd3P7kPDAk40KZrUDN5DwXBjShB5s+MGp3Qaj5YASJ2c9SN9D
-         0ZI8zszdz2MNbv4zjRwF8JVq287hlgiLEgWTGLEVHURVPvPCqmVs41hnFAt1kWCgIAuB
-         +5WGlCzCXm+TQmohBCd5PkDF78MFdSJr8D7DWKPa1zoPmLKpHyAjgfForOT+b7VsX04G
-         fZ9g==
-X-Forwarded-Encrypted: i=1; AL+hErH7pK3qGsEnCa8sSRTEWGWVxCcJkw+cfmTsJMRLxtmDc5zyZ5tFJa+0uaArQ/si+Pt/DZiJvJHGKn6Npmg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pwPkQuj4PgTdIqwcVqtiZvxx3VgFC1/gAAKTikUEvqMJh4bll
-	xZHgXGxbgRF2Mljv+708TML3aUNHgaf6f9JEn0s0W12M/NUiArYgd5ij
-X-Gm-Gg: AZFdTZch/AXSGj2nJuKrF7M9kabmYhLr3xzkHbb7WSF9C4eMWBam1fktrExtzsLmec4
-	YWxAc0p9SNzr3MkLGsv8Sd886keHya/as5OqAhmGIoBPUetVX62xWgyFxG/cWS/zx7BQuujAV5f
-	0LLtnSkYHjrELafjjehff0IJfXe6QisaX7kFfJ4Nbjwl4IphfSZo/uz50OkMmM2LwTi3e0yGxcF
-	qsRnlUNyDJprwdesA+iKH9XBypFsVWSwLGxRe6AxvSUz111i8LFONZhbBnpSS9oUBD1o5ovTUbj
-	zWTPBkJMatGGFwxWUYM3jhHqB5Z+x5qaq347jp2HLY4DcNbZXhBNJyokwr7v0GmjQhsOuHkkFYL
-	AOunlJYxuHxGE0lXjS4N5ssCfyoz2xkvW1L+WWKP57QRf2i+m/RUknN+UB4HNGLSMz4aaHd/kw9
-	kFrMvz4YqLWWYk+Q5bI3F4y8tAC5tuS29aBwepPZ4lGli9YA0zQ+ujMWutyc1BFH6nvkhz6ULTm
-	6smHXN2yFmL9/4/OmI8HKgGdk0dtSOsBy+5mabDvVvRMSGxdkmYj0JcWb4Gf7TTIQvZMc5Mi6PH
-	vBPb8XPzcf7xtwUwinLvVvUG
-X-Received: by 2002:a05:6820:1c87:b0:71a:ff0f:27d3 with SMTP id 006d021491bc7-71bf20938a5mr2701730eaf.68.1796418573958;
-        Fri, 04 Dec 2026 13:09:33 -0800 (PST)
-Received: from ise-boba ([2620:0:e00:550a:b777:13a9:cdaf:56a])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331d0csm2940475a34.21.2026.12.04.13.09.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 13:09:33 -0800 (PST)
-From: Weidong Wang <weidongw@illinois.edu>
-To: Vaibhav Gupta <vaibhavgupta40@gmail.com>
-Cc: Bjorn Helgaas <helgaas@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	linux-ide@vger.kernel.org,
-	Philipp Stanner <pstanner@redhat.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	=?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI resume
-Date: Fri,  4 Dec 2026 15:09:29 -0600
-Message-ID: <20261204210929.1556916-1-weidongw@illinois.edu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <axMPQyzeo9g6LTfE@gmail.com>
-References: <axMPQyzeo9g6LTfE@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CAC606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CAC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JGPW0jO4
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DhRRFdiflMPrb/8WU/IKoo/0dzYMAoA5jw+r2yQ5JIk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796418643; v=1; x=1797023443;
+ b=JGPW0jO4zIhYzV+Wuj+eQlTLT5/H6JPKswhZJ8yfk1KwITwAepbxEFF/zXqu5NJOn/j/LsiY
+ Dm1CoXBSnU9fQ0FftOjUOg6bahluSDR1cjw+NEcrQ1kXfzXuCuqLXt/34k1NWN2hCKzluBZypm5
+ fAKUbwCfBFqxBnrhyi9oNa9g=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 295d4b526ee4b2f7;
+	Fri, 04 Dec 2026 21:10:41 +0000
+X-Mizu-Trace-ID: 295d4b526ee4b2f7
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ian Kent <raven@themaw.net>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
+Date: Fri,  4 Dec 2026 13:10:29 -0800
+Message-ID: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,16 +72,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 08:06:43PM +0100, Vaibhav Gupta wrote:
-> One good starting
-> point would be to test my patches on a VM via QEMU device. If you would
-> like to, you can do that testing.
+kernfs_fop_readdir() takes kernfs_rwsem for reading for each entry, and
+there is one kernfs_rwsem for the whole hierarchy.  So a listing of any
+cgroup directory waits whenever a writer anywhere in cgroupfs holds the
+lock or waits for it, for example a mkdir that is preempted with the
+lock held.  Monitors such as oomd and below list cgroup directories all
+the time.  In a week of data from our 6.16 fleet, on 92% of the hosts
+where oomd or below got stuck in a kernfs read, it was in
+kernfs_fop_readdir().
 
-Thanks for the offer, Vaibhav. My setup can only emulate the PIIX
-controller, and I'm afraid I won't have time to take on the testing
-either, so I'll have to pass on this one.
+This series lets readdir run under RCU with a sequence count in each
+directory.  Writers keep kernfs_rwsem, and a listing step falls back to
+it only if the directory keeps changing under it.
 
-Weidong
+It is one step toward kernfs readers that never wait for writers.
+Andrew is working on another: keeping kernfs path walks in RCU walk,
+with lockless permission checks.  The two do not depend on each other
+and apply together.
+
+Patch 1 fixes a type confusion in kernfs_drain() that patch 2's layout
+change would otherwise turn into an oops on lockdep kernels.  Patch 2
+adds the sequence count.  Patch 3 lists without the lock.
+
+In a 16 CPU VM, with 8 tasks listing cgroup directories of 36 entries
+(ranges over two or three runs):
+
+                                           before         after
+  with a SCHED_IDLE mkdir/rmdir loop sharing a CPU with a busy loop:
+    slowest listing                    205-271 ms     0.19-0.86 ms
+    listings per second                  48k-51k     1.26M-1.28M
+  with 4 mkdir/rmdir loops:
+    listings per second                  96k-98k     1.26M-1.27M
+    mkdir+rmdir pairs per second         280-285       7.2k-7.4k
+
+15 tasks listing one directory with no writers went from 157k-172k to
+549k-690k listings per second.  Listing /sys/class/net in the root
+namespace, which skips 1000 devices in other namespaces, went from
+20k-21k to 29k-30k per second.
+
+Tested with the kernfs and cgroup selftests, and with listings checked
+for missing and repeated entries while cgroup files, cgroups and network
+devices are added, removed, renamed and moved between network
+namespaces, on lockdep, KASAN and KCSAN kernels, and on a kernel that
+takes the fallback for every step.  Listings of a few sysfs and cgroupfs
+directories are the same, in the same order, before and after.
+
+The series is on vfs-7.5.kernfs.
+
+Shakeel Butt (3):
+  kernfs: don't look for open files of directories when draining
+  kernfs: add a sequence count to directories
+  kernfs: list directories without kernfs_rwsem
+
+ fs/kernfs/dir.c             | 304 ++++++++++++++++++++++++------------
+ fs/kernfs/file.c            |   7 +
+ fs/kernfs/kernfs-internal.h |  27 ++++
+ include/linux/kernfs.h      |   9 +-
+ 4 files changed, 242 insertions(+), 105 deletions(-)
+
+
+base-commit: 8900b8b7e0d8b3b754f547ea31bed1a8f6e4814a
+-- 
+2.53.1-Meta
+
