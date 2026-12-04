@@ -1,113 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379595;
-	b=T1OWU/6fTLWTIbjHmVVeaQZwrrblx9FXum/lWOgqTr0XnWqP1TGNdwuJOhiq6zcGEdmo
-	 2r0avb/ksAExyzk3IDP6m7vvYYdQypibSzRS2YHc1AvgaZjKXFf1TFYtaQyS9O0eipTVq
-	 wrBpcw2ga9mFQsriifNwHKHY8rsSnhFJdyCL4/fM4b/Yg2A2n30T2omwxmSk3H2D3epIs
-	 +0InDu4YObe3OQt4OwX79pu/2r60Ag4pJQ0jPWv270ZsHGDARgAVKv8ctxFg32orlw4DV
-	 5Hq+GIau8+Wa/qo4klBfLphegbpjl5q2GdUNkZQpCAyjVkRyHp3N0MDGWVDU1rFf/lA==
+	t=1796379612;
+	b=3RZ+jnC5F1Lejngu5e6oeLty0LGLt2MD46d6xf/LPIUvhUC+oH45sqxVQWe9zQ3xTrj1
+	 j4Bmc53cglQwtA0Vjc12KBGs7hUrzPKopK0eV7wXfaG0ZcbeSSge18tRNf7b7ReOjAA54
+	 DTyXkiaUzJQ7zkNBC2USmL/ffJEPSjWPYyBiGNtaJWpZWlvucJLuSRIMPGt98NMN0Fh22
+	 G3I8NPfANxiuVt9hyecHSIcR9YXWmLG2vCVljAsqroP2cGu3GVLFDOsmGzl+6+a+94MXO
+	 x7i5+J6SwpewH++LomBMvSyFfF76hMfW1RIQilhq47BDmczSO42QC3U6jfG6O7ImvvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379595;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TDM3fT+XjDmtZ0DKJnJQb9i39qqUFy86PiwlNNlBLPc=;
-	b=FzmJuH0uFpa8+ri6nZ97/IwDRmH4MNSTlE+AwoG71eQGtvURl4j+eREdZJRaJXiMq3Gh
-	 52MrJz9gmHhUt8KCcMw2XNniLwG+fgjeKIv2lf2GtxxCmGfiDn+fyU4sZZTyx/Lm/Wg9w
-	 JcJ8qTelhDw+8jPdxpn+OS7vivZT5/b3AxRXc98Ii8WWnLds9K9KU9Ic8FYPPtO49kB72
-	 qvwZXvp+ttsTbaSGIsvW4/jSLR3THDUrOeiW4XMmR+jcjBr1LcSl7hMtkphaXkq8ZDDNe
-	 JgbeIdItXMQG2M3101vIzjBuAtViBBZWfmTcs2cyZx85aePLXr5Nbyeayt46IWfJbRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jxYGq4KT43HpPAswpc+Bt9oGzlOuhiakJRGmR07EPCY=;
+	b=5ZTc2Bpci0ZMxXkMxx3ZugI/TvrLkvnauEYhnCgwltHY68Bboh8A8Kcw/ZsCR5gMuJ33
+	 sXL9EU6KA3MLjvj1oMZvGRyTepnSNOVBLjQWumEsCoUdZ2X0qldWB47B8gq36x5YQ0Gpn
+	 w4eYPqfnOzZamu1wwWvi9BbOb0GdavFbmyz90haWTd/a7YxwuGp7XKk8pC0GTyoYkfCJD
+	 o5BSO3JOth/wbOxipfvjU7S9Tv88fthi7DbpaVaZSHmG5dIyL/FWQi6Kbd555hZ4BSydL
+	 +Fer1/yUlUhtL/4fGSt+bDj+cvhKGvsG+2v17Fx2IK3gOoAmCJc1w/an429t1fsed5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OYPD6PFL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jPZYBtd8;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVGVVSxh;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483AE60A2600
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483AE60A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FB2606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FB2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OYPD6PFL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jPZYBtd8
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GKkc2075681
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 10:19:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	TDM3fT+XjDmtZ0DKJnJQb9i39qqUFy86PiwlNNlBLPc=; b=OYPD6PFLXfVViakR
-	9vTnPHRaIG3Yx8QO3yFTQrOg3wgKakoQj0zQSVBqGMFBdQPBpaGsW5vzNhq6n5DM
-	bD3YvisQADRpbEx7EbPHfRYQyDkbNxYB3dlDylb0qdFt7zkj4Y++jPpJRfM3avOC
-	v9cr3p7E++q9/HKeCfE9qXnfZ5gsO5lp7hkyxBbdJ6IuDneBUWCsJrmKnk72BvrG
-	hrhHpLKrLVX48b8Al7AewMX1S/mPEJxWF4Vu3/rIGsq9x/p1luB2GZ1LAFP7m6rl
-	JHwYAk4EvUyMpw4oJ/p6VWK1pbwZwqg9AOyEldfplJYC1vyVBBG1akVB4T3zxids
-	D6pOqg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qgws4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:19:54 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9496ff065bcso70515585a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:19:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fVGVVSxh
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so3141445e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:20:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796379594; x=1796984394; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TDM3fT+XjDmtZ0DKJnJQb9i39qqUFy86PiwlNNlBLPc=;
-        b=jPZYBtd8k29LRhb5M9TV4ts7pVUHVPDaD1MbmwCrSOHI/Es5lYlARERlMo+zb6uSSF
-         k6LePNnMnFj8vKO07hbIkus033FFMXpob+lqgzRCDyfTZeprFF+qAPGxl8sJrk/OPFfM
-         miyLwNtwT4NEWyAMRkjuxT+77ztDRDw9f0Z+w9NpqMhr1trrIHpYdijG8jEZZyz31LbV
-         mr30joAF41Uvlx1DxI4fQdJWRqnFVQ3sKEadm51N2cLVHpPZjeBVExlgtEtPDcviiWqD
-         cgfUHU886yiUVI5mhTZHeA+RC8zg9nhTAyN2VxPqWBSEE6crR+jw9b4zKDgcG0GDZ6Mb
-         S9+Q==
+        d=gmail.com; s=20260707; t=1796379610; x=1796984410; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jxYGq4KT43HpPAswpc+Bt9oGzlOuhiakJRGmR07EPCY=;
+        b=fVGVVSxh+qvylWWp25gTLVV1jMD7LBZDEO+60q4NTOoFlWRL03Jk5LYYmNL/2QAjc5
+         EX8n7d9mHakb+dz5d5DMNybEw8OlmAfW73XCzkqhkQsv2qvRxhUEjAm2wzI6Q+mddUza
+         1sPmfN6KXZh7yiV15g+7PAyVb7ZY6RtI2H52x3diN5UXXwIDek+A4h5pGFA+itV6fk8L
+         ogHEWpBfE4xrTiZ8UbcCne350Z3o5sxCe2mukWTtEX2p3OEV6v8qwwx+CZtDHjGDCwYm
+         ZndnoqohftzbPMO0a7zWO5Lxp4qMdQIPRGsh1hZH9i4hQBtBEG2jcG6AU7hsYqfpzeMl
+         X3Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796379594; x=1796984394;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796379610; x=1796984410;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TDM3fT+XjDmtZ0DKJnJQb9i39qqUFy86PiwlNNlBLPc=;
-        b=FoROKzEeL43atL7rT+gxpIo+YXKlF2y4SNdcVQAc8WpynNQTitGDWGYP4miYkRbJsT
-         2xOgNrS2UdfEC8jcMXgZMycposwf2eDAhN6SU20O++mLXkAnJB3U2nF+D4NlD6sYmHoy
-         m8sFr/22XDe3VWW1ePSnkjxr33SpfgQwOLBYiB0RPEIKtMD9N5NaJEzMECCSbrVY4gRx
-         WgqQ4QurAJz7+hr38iDvGuAlAqke4fmEQZaf7IerG7qxpPRem4USnA/b7Aha6rCKMPE9
-         84Ld0ANnYETF+JlZTxZVywyb4c4XuQh+ZRVtGM3bdjobX9lUuvNSKf9ytcqkBXuovavX
-         X0vA==
-X-Forwarded-Encrypted: i=1; AL+hErE8P+udllyCawxgSLc8kqIP0tJzJ7463NF89MdJjhkw9h/qjrx9E2B/e8qOY0/X8j94XB9EuYhoSwEHTGo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kcmqtnHq3Hdy7v6Rdq+4nzKZYrxvBh+y/8tDzkZe1UE2OGqHx
-	TLyYZJKas1Wt9bRpwjOvFlfFEi0w4SiYRa+AVHk2+UuRW5Fuu4l5ggA7ccHURq983RnfJBAb4zY
-	DKnD6YWfL7I70duAT721AA1mGonT3vgTrVn/Rm6m0jZtBe3hFxzJxgEDbSIVRISislTs=
-X-Gm-Gg: AZFdTZdh+0nA5bE//d06J55EK1loNXoD93fwgKYJxIrKEN3t48N4ByyT3ivFprDqw9D
-	z/YQc3PsbDg2r3VYDrprEXgXZ1skLiXJCi7lRXjK9C96d8+qf4eHUdgGthZ+hrh9sJocl2OCFdK
-	9EMEvyFFByiZMkTv9sPcjSDrSGFRrfdnJwiA8lL4/WEpgUllLz+jLX+TK5dg5aBRUv86ogB0f+p
-	dgKqwHXSfj9FCLR2ADJDilbCopYd7R55SxjnWagRiptnd3fUXCvIn7y5DWaN1Jims6VCh0LCSxb
-	Ui5DGP3mFGg/nS7cX9VHLay1j+Yt7yevOvZSNOkPqUAzS7vrl1YJQoeiY32fXrR9uF2kRCN6Y1V
-	F4+982z5zw6Vafc6DXfLvgWN5qNoOzSCYIS1siZWLmIUWNpkBz9EnVl4j7qAg7m8LrUA9dKSpMC
-	v3fxEP7WKQFkwtYFqP1AWPqCHRk3OgwynT7e9UvhLrqmOZPixqj8XpXkV1DUIvzSJu9sfDN8EgJ
-	2tcUeKP7Ao7HSgwaInZFibdd/XC
-X-Received: by 2002:a05:620a:4688:b0:949:74d8:4706 with SMTP id af79cd13be357-94a82f27744mr213279985a.72.1796379593584;
-        Fri, 04 Dec 2026 02:19:53 -0800 (PST)
-X-Received: by 2002:a05:620a:4688:b0:949:74d8:4706 with SMTP id af79cd13be357-94a82f27744mr213277585a.72.1796379593129;
-        Fri, 04 Dec 2026 02:19:53 -0800 (PST)
-Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2886f6sm48049005e9.8.2026.12.04.02.19.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:19:52 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 11:19:46 +0100
-Subject: [PATCH v6 7/7] i2c: qcom-cci: Build command words with
- FIELD_PREP()
+        bh=jxYGq4KT43HpPAswpc+Bt9oGzlOuhiakJRGmR07EPCY=;
+        b=wkrDyxR95dwjYxCp1wCUckzAr3UsnoJKF1fF0b/sFkdRJ9rO2N56klrOPeYnqEhK68
+         ab0XY1b6pPnbbM98MwJu4lRhvbROd2OiZxfbzdkRDkAIYYCXXr65l46XPpyjv7ybd0ny
+         MdAtlMyyTCAC/LPTLaGKe2hOkOxZZ36CSuYArYn+xJ+K9tSy2dIiFx8dB79Xg1zpeHYO
+         kCDF4YJlOlO5tuEhY0x4oEJzpenGh2h8ri9VUOabZs89ZBaNh4jmflxFQ7s+bFwOnm7c
+         IYWQjeWfal9sLFKLVRx8H5ZpXDpiQzKEnyLtPAV5K4VOA6pXOq5ojn3A/jtdk7PGgWBV
+         biiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGUx9roThCGYKIEtLFy2lRueO8ycNaAnWW3Pi7YUBFduKjgWtJTg337do5mOjIl26HqsHF+LmsXqjHN270=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Qua3/HVZBSAcJMZvv8KPAIFZTGHltSHrvbt2h6AAGb7maecbp
+	3ETac1qo4IV44mxzBxx02Vo1pP6fxMMT1uI+JvTYiianBt4x/QcIHLLD
+X-Gm-Gg: AZFdTZfoDwdmncDwey3YmhZorbeL4zqV9hg4abz6CKp6CU+m3+18atAz9CvkctIvyj6
+	hYMmAJMWyd+l+tun32Nv1BkKtjgdLd3sbSB8hL1OCIkmbEvsBb64VSllDLxSoSXr0wUwKyPmEwD
+	sLTxzbbX7KK2LDAFFMuVi0EOqFX/Ku/0ArfnQFTjo3K13B2Oh/GSHgSq2KNhBA7yfXkOs1Q7hjk
+	UfQYPSyWPiNWaILt/Wn+wRclrCyhy0CZiX7WjFccG+x0y/iYkUBjOmll7ZCwT9tQgm01MVZqheW
+	8VyAlCm01MCh82EpqJ5XN1Ko6lop073bqS6rfzqY33PLrB3ZPJ+AQ+prDTR4AHk1HYVQhd3dEnx
+	CkWCNCr8Hyvwpid/Eig8JybhMVKWNrQLq+2e8GPAAYunjoiGSQC3+gyYbgOwlUfLQs/I15mNS3O
+	YPdTOOSZACMmqnDSgDosoGhFjaNZfmukxzFL4OMz7tPG4Am+l04namqTsPsFNKJLbAbElqJR+h4
+	G6rzcGk67T3SXJ/IXVOyHjUx9AdJoX5MylwS06nb3CPkLKpv34izAgVlfrYSWDMMKWrUKhFCJgT
+	NJmtvrfSfaqpj1kHx0edOtCn0NivFdyox7lVzA==
+X-Received: by 2002:a05:600d:82e1:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bbeb8eece0mr28761835e9.30.1796379609865;
+        Fri, 04 Dec 2026 02:20:09 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6f0085sm32875495e9.4.2026.12.04.02.20.08
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 04 Dec 2026 02:20:09 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:20:11 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Pengfei Lv <lvpengfei20@huawei.com>
+Cc: Alan Stern <stern@rowland.harvard.edu>, gregkh@linuxfoundation.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, xuhaiyang5@hisilicon.com, xuetao09@huawei.com,
+ caiyadong@huawei.com, suzhuangluan@hisilicon.com
+Subject: Re: [PATCH v4] usb: core: hub: Re-guess ep0 maxpacket size after
+ reset
+Message-ID: <20261204112011.663f9028.michal.pecio@gmail.com>
+In-Reply-To: <bbc753f4-4120-4274-85cb-a4e1e987156a@rowland.harvard.edu>
+References: <20261109093935.2634235-1-lvpengfei20@huawei.com>
+	<20261110033038.2882473-1-lvpengfei20@huawei.com>
+	<bbc753f4-4120-4274-85cb-a4e1e987156a@rowland.harvard.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,134 +102,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-cci-imp-v6-7-bed67559c66a@oss.qualcomm.com>
-References: <20261204-cci-imp-v6-0-bed67559c66a@oss.qualcomm.com>
-In-Reply-To: <20261204-cci-imp-v6-0-bed67559c66a@oss.qualcomm.com>
-To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Authority-Analysis: v=2.4 cv=Cpsq4X4D c=1 sm=1 tr=0 ts=6b1293ca cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=aws9h2sAfGIhmysyGwIA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0MCBTYWx0ZWRfX9EFmdMIh6bxr
- S4NdUjRLkfnAH5jwIs/WsgWTQIVw1eFYlLLrQjrSGneTs0kIq0hEC48WPDpY5oT1YH6ugVYXO0s
- Ucc0B/bsjS1SpoaIC7DSRhD2K98s76Q=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0MCBTYWx0ZWRfX3Cpn0XtcwIIH
- qR9W3xqybxHmIvjQvlrigIHfNF7oAJVhqLtsPTCUDkPM/Tnaep60x2lAA47xlJaqZWLFjOb/SOe
- jqRfgQkEY1EBsG3NkZFdRW8j8/xa6WKFDfoKihq0u1IC5DKWHzywv6uZ5d8CDNyeB5J2Gp+TvnS
- bcA2KidcJrAnYucD7bKI42ZCwGtLuGQhqhfDBffsRLKqahoD+MtVUyDP81a0srAJWytvvYWQ8SB
- 2SON01Jp7fQPgF/N6x//YI8Zic/eZDi96ZSNR4MTjtvRSVOuS+ZHhqunqpz19NSPFp8cecQ2Y0i
- TaWE/FPdw7OU5w1hV7Yc+QxrwAeSdDP8rl7m+KdEpwSSYTuWvTsKitoM2aalC5eYkFhp2hVSIPV
- +xg4KbxVavznw+bJkrq1lnVX+LhpoVNBcFQ7O0Nc38WbUHmjAXDzTGgulyPFw8Yr6gC6LsHOFc9
- OBN/1d0vI48uFqclmFQ==
-X-Proofpoint-GUID: -WD1RNXdPyviRF0U8ZYFyuSENFdKNCLc
-X-Proofpoint-ORIG-GUID: -WD1RNXdPyviRF0U8ZYFyuSENFdKNCLc
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 priorityscore=1501 spamscore=0 phishscore=0
- malwarescore=0 adultscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040040
 
-Every command loaded into the CCI command queue has the same shape: a
-4-bit opcode in the low nibble followed by an opcode specific payload.
-That payload was open-coded as a bare shift at each site, which hides
-how wide the fields actually are.
+On Mon, 16 Nov 2026 13:56:08 -0500, Alan Stern wrote:
+> On Tue, Nov 10, 2026 at 11:30:38AM +0800, Pengfei Lv wrote:
+> > Per USB 2.0 spec section 5.5.3, the ep0 maxpacket size is fixed for
+> > all device speeds except full-speed devices, where it can be 8, 16,
+> > 32, or 64 bytes and can only be determined by reading the device
+> > descriptor.  During initial enumeration the USB core guesses 64 bytes
+> > for full-speed devices; after reading the descriptor, the real value
+> > is stored in udev->ep0.desc.wMaxPacketSize and applied to hardware by
+> > usb_ep0_reinit().
+> > 
+> > Commit ff33299ec8bb ("USB: core: Fix race by not overwriting
+> > udev->descriptor in hub_port_init()") guarded the ep0 maxpacket guess
+> > block with "if (initial)", so on the reset path the guess is skipped
+> > and the host keeps using the value from the previous enumeration.  If
+> > a buggy full-speed device responds with one 8-byte packet and NAKs
+> > all further polling, the HC doesn't recognize a short transfer but
+> > keeps polling for the rest of the descriptor till unlink, and the
+> > device cannot be re-enumerated.
+> > 
+> > This was observed in production on a 6.6 LTS kernel with a full-speed
+> > USB banking token (bMaxPacketSize0 = 8) in a virtual-machine USB
+> > passthrough scenario; the reset re-enumeration hangs 100% of the time
+> > after the VM issues USBDEVFS_RESET.  The device is not strictly
+> > compliant (it should continue answering IN tokens), but this class of
+> > USB banking token is widely deployed in enterprise environments, and
+> > the regression breaks a configuration that previously worked.
+> > 
+> > The 18-byte GET_DESCRIPTOR that runs after SET_ADDRESS (wLength=18)
+> > is unaffected: the device sends the full 18 bytes as 8 + 8 + 2, and
+> > the final 2-byte packet is always a short packet regardless of
+> > maxpacket.  This is why the device completes initial enumeration yet
+> > hangs on reset re-enumeration.
+> > 
+> > Fix this by removing the "if (initial)" guard so that the ep0
+> > maxpacket size is re-guessed on every reset, and by calling
+> > usb_ep0_reinit() right after the maxpacket size is re-guessed so that
+> > the re-guessed value is applied to hardware before the GET_DESCRIPTOR
+> > data stage.
+> > 
+> > Fixes: ff33299ec8bb ("USB: core: Fix race by not overwriting udev->descriptor in hub_port_init()")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Pengfei Lv <lvpengfei20@huawei.com>
+> > 
+> > ---
+> > 
+> > v4: Per further review by Alan Stern, move the usb_ep0_reinit() call
+> > to right after the ep0 maxpacket re-guess block.  Each layer does the
+> > right thing on its own side.
+> > 
+> > v3: https://lore.kernel.org/linux-usb/20261109093935.2634235-1-lvpengfei20@huawei.com/
+> > ---  
+> 
+> Pending other comments by Michal Pecio:
+> 
+> Acked-by: Alan Stern <stern@rowland.harvard.edu>
 
-Describe the fields and use FIELD_PREP() instead. No functional change.
+FYI, the xHCI bug Sashiko complained about should be fixed by
+e214556a001a in usb-linus, so this patch is expected to work now.
+I gave both patches a quick test and they don't seem to trigger
+anything weird, though I would still suggest testing them on any
+hardware and LTS kernels you care about, just in case.
 
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- drivers/i2c/busses/i2c-qcom-cci.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+Regards,
+Michal
 
-diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index 3314ba8462d060c655533d41538817a95b3fcf1c..3829a3b10311bcce07ba8a687b4bf826c4656683 100644
---- a/drivers/i2c/busses/i2c-qcom-cci.c
-+++ b/drivers/i2c/busses/i2c-qcom-cci.c
-@@ -104,6 +104,11 @@
- #define NUM_MASTERS	2
- #define NUM_QUEUES	2
- 
-+#define CCI_I2C_CMD_OP		GENMASK(3, 0)
-+#define CCI_I2C_PARAM_ADDR	GENMASK(10, 4)
-+#define CCI_I2C_WRITE_LEN	GENMASK(7, 4)
-+#define CCI_I2C_READ_LEN	GENMASK(19, 4)
-+
- #define CCI_I2C_SET_PARAM	1
- #define CCI_I2C_LOCK		6
- #define CCI_I2C_UNLOCK		7
-@@ -595,7 +600,7 @@ static int cci_validate_queue(struct cci *cci, u8 master, u8 queue)
- 	if (!val)
- 		return 0;
- 
--	val = CCI_I2C_REPORT | CCI_I2C_REPORT_IRQ_EN;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_REPORT) | CCI_I2C_REPORT_IRQ_EN;
- 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
- 
- 	return cci_run_queue(cci, master, queue);
-@@ -629,10 +634,12 @@ static int cci_i2c_read(struct cci *cci, u16 master,
- 	if (ret < 0)
- 		return ret;
- 
--	val = CCI_I2C_SET_PARAM | (addr & 0x7f) << 4;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_SET_PARAM) |
-+	      FIELD_PREP(CCI_I2C_PARAM_ADDR, addr);
- 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
- 
--	val = CCI_I2C_READ | len << 4;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_READ) |
-+	      FIELD_PREP(CCI_I2C_READ_LEN, len);
- 	writel(val, cci->base + CCI_I2C_Mm_Qn_LOAD_DATA(master, queue));
- 
- 	val = readl(cci->base + CCI_I2C_Mm_Qn_CUR_WORD_CNT(master, queue));
-@@ -709,7 +716,8 @@ static void cci_i2c_load_write(void __iomem *loadq, u8 *buf, u16 len, bool burst
- {
- 	u32 cmd[CCI_I2C_WRITE_WC] = { };
- 
--	cmd[0] = CCI_I2C_WRITE | (burst ? CCI_I2C_WRITE_BURST : len) << 4;
-+	cmd[0] = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_WRITE) |
-+		 FIELD_PREP(CCI_I2C_WRITE_LEN, burst ? CCI_I2C_WRITE_BURST : len);
- 	memcpy((u8 *)cmd + 1, buf, len);
- 	iowrite32_rep(loadq, cmd, CCI_I2C_WRITE_NWORDS(len));
- }
-@@ -737,9 +745,10 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 		return ret;
- 
- 	if (burst)
--		writel(CCI_I2C_LOCK, loadq);
-+		writel(FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_LOCK), loadq);
- 
--	val = CCI_I2C_SET_PARAM | (addr & 0x7f) << 4;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_SET_PARAM) |
-+	      FIELD_PREP(CCI_I2C_PARAM_ADDR, addr);
- 	writel(val, loadq);
- 
- 	do {
-@@ -751,9 +760,9 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 	} while (len);
- 
- 	if (burst)
--		writel(CCI_I2C_UNLOCK, loadq);
-+		writel(FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_UNLOCK), loadq);
- 
--	val = CCI_I2C_REPORT | CCI_I2C_REPORT_IRQ_EN;
-+	val = FIELD_PREP(CCI_I2C_CMD_OP, CCI_I2C_REPORT) | CCI_I2C_REPORT_IRQ_EN;
- 	writel(val, loadq);
- 
- 	return cci_run_queue(cci, master, QUEUE_0);
-
--- 
-2.34.1
-
+> >  drivers/usb/core/hub.c | 48 +++++++++++++++++++++---------------------
+> >  1 file changed, 24 insertions(+), 24 deletions(-)
+> > 
+> > diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+> > index 199d3f535a89..e3d8ee3271cb 100644
+> > --- a/drivers/usb/core/hub.c
+> > +++ b/drivers/usb/core/hub.c
+> > @@ -4969,33 +4969,33 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
+> >  	}
+> >  	oldspeed = udev->speed;
+> >  
+> > -	if (initial) {
+> > -		/* USB 2.0 section 5.5.3 talks about ep0 maxpacket ...
+> > -		 * it's fixed size except for full speed devices.
+> > +	/* USB 2.0 section 5.5.3 talks about ep0 maxpacket ...
+> > +	 * it's fixed size except for full speed devices.
+> > +	 */
+> > +	switch (udev->speed) {
+> > +	case USB_SPEED_SUPER_PLUS:
+> > +	case USB_SPEED_SUPER:
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(512);
+> > +		break;
+> > +	case USB_SPEED_HIGH:		/* fixed at 64 */
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > +		break;
+> > +	case USB_SPEED_FULL:		/* 8, 16, 32, or 64 */
+> > +		/* to determine the ep0 maxpacket size, try to read
+> > +		 * the device descriptor to get bMaxPacketSize0 and
+> > +		 * then correct our initial guess.
+> >  		 */
+> > -		switch (udev->speed) {
+> > -		case USB_SPEED_SUPER_PLUS:
+> > -		case USB_SPEED_SUPER:
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(512);
+> > -			break;
+> > -		case USB_SPEED_HIGH:		/* fixed at 64 */
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > -			break;
+> > -		case USB_SPEED_FULL:		/* 8, 16, 32, or 64 */
+> > -			/* to determine the ep0 maxpacket size, try to read
+> > -			 * the device descriptor to get bMaxPacketSize0 and
+> > -			 * then correct our initial guess.
+> > -			 */
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > -			break;
+> > -		case USB_SPEED_LOW:		/* fixed at 8 */
+> > -			udev->ep0.desc.wMaxPacketSize = cpu_to_le16(8);
+> > -			break;
+> > -		default:
+> > -			goto fail;
+> > -		}
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(64);
+> > +		break;
+> > +	case USB_SPEED_LOW:		/* fixed at 8 */
+> > +		udev->ep0.desc.wMaxPacketSize = cpu_to_le16(8);
+> > +		break;
+> > +	default:
+> > +		goto fail;
+> >  	}
+> >  
+> > +	usb_ep0_reinit(udev);
+> > +
+> >  	speed = usb_speed_string(udev->speed);
+> >  
+> >  	/*
+> > -- 
+> > 2.34.1
+> >   
