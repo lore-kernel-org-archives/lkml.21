@@ -1,62 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427405;
-	b=VdkymFuPRQD/lPRu7XFKTt4bHCBU8zY6VefjFZBu/cS1J66Tozq26V5ogIC/pvkWrpvV
-	 ozLYsvCHW0jJ2Wj2Dzyotujb4rat9MowOIOCQ+YWQ+mFsHKllzUHt+Q5GAySZ+35r8i/i
-	 SUCMsZm/vjSsiEXuFgGxjnLxz+7XdeZ3WsE8vQR7CszgtA+9GiNqZRyqmmNQYzr2d44+E
-	 fIKp8SQUj50MlWCCXis6WswDoA3iKTd4s9fGLMn7SLeu2d+MmElDnDr1Iq0lmckd/LDCR
-	 znBgPMdAspluTZTaHOROyvaqdo2DC3mXVnbJ2sLxymsB0RnhlddysPOhrzBrZnPJPOw==
+	t=1796427413;
+	b=wafNH9zks9fu2prn/mj+3QPv/xxU5jK+jm58t8kd4VUGnmmqjlDI4WcmHY/54ZXObR1r
+	 oAaYs14XLLu6+WiArbCKmGC8TCUDnu6CIna5ZfMhPVWoCmkp9nSVfT45PQ0FUDorwBnon
+	 8EAa8l9+UHxL6OQMzvDzZlHBXljd1tSnOoiDrfNzFMVo/4wzkvO8hWOESguiCTYccTOZz
+	 tNUcjgW1DvI+b8/eTIPNuTKN4JIe0Vw8dPWRDSAI4FPsDY5IwoUlgKsTeSiwflsGS7va2
+	 KuGPVmC5J4Ce425Zcy/okN2O+FUKzC281U/uuONrEpgXDY7rcchDZFQHOds7dyV+dJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gzGIHonRqFosWDm3rxuozVwkNEsX7eX+gJFzEZxob+s=;
-	b=gXoP5EO6fpbgkZVwDQNuHiC1QwAgAT1czVX2/+wus9S2bNoqJceVBjU6L/d8BiKp1xow
-	 PNUjzn+4G4lFTf/R9LtFa6jExIs5pqAdW5ZkZV2rydIe9QMPzqzBqCPfggqlmgaCFC8JD
-	 M1I/xvrWXrbcjXgs0nNwat05f484986ZYaXyC4GUOgOFoNTS1FxPcJlz4uVMrDERuOBcb
-	 DStfLc21iXGwrPiMnN+mQoIzau8R4nL9HLnNVti0n7Nu1QtZ5Y5duloWhqPQQ/K44tzS6
-	 Tj6iIVOdl7IOYL5SehOeA1MAaB27wauruwVHtg2xDbkmR4tyLv6CVUdnDXt3UvTgK2g==
+	bh=Xz9L1LB+B2nQTOtrBga3kKDHa9aga/ycIpgzvzg+HRU=;
+	b=dU+DONz1P9ZhdoRGnOcGmpbBCdw0tmFKzUqU4+I5KM3ibMzj0k2NUOhEN+A+/BytG4DE
+	 qqGi4CRQUOL/5yLusnmtDYIbsuyH2YaIZYfEQuVmgONJcNae/UWZu4q/PzU5CmdyvUozA
+	 pMQOZH2YoNrFgo/U9FycMzwqoJlN7UaqmiFQ/b51jfVEbyH51HwNzRyQpGK+UdigxeStW
+	 6xU3MDb5vfS9yOzC7qDdEyTu873pahJsJJw21PVX8gjaLZhEWALSeH7tpmZtD7qsXvE7K
+	 r+u8sf0EPCszsir0UOeGcl8REWRkTdqIN86o5UU7pgm0CLZJkRkxyefbF5YVK0+tuug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3UzbgpL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYTH+IMd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E106606A698;
-	Fri,  4 Dec 2026 23:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F1C606A6B2;
+	Fri,  4 Dec 2026 23:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3UzbgpL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F82C1F00A11;
-	Fri,  4 Dec 2026 23:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYTH+IMd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8A51F00AD1;
+	Fri,  4 Dec 2026 23:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427405;
-	bh=gzGIHonRqFosWDm3rxuozVwkNEsX7eX+gJFzEZxob+s=;
+	s=k20260515; t=1796427412;
+	bh=Xz9L1LB+B2nQTOtrBga3kKDHa9aga/ycIpgzvzg+HRU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j3UzbgpLccVL4T5RRu8PNugQO0uPyZOkIBrjsxDsxvk04mpiCA0S4VSIkDhk6Ls2U
-	 wuwtG7JAKsSXdWSx8ahGtToBPK5UDWPS4iG36OVqvjSaU0tzvp0N0UzaFCMhw+37f9
-	 3E5iS2CWQLPiCS89ROQawCXVraklDOP8nfH4yglO/IyboQZp26Wbo8U9S/UYsAljU9
-	 cTdUIodXe00sFVnkboHO19Yzj06DGYA6EpBHVCsq4OvRP0LuxPiid6t/VAv9KVRxrb
-	 jfo55vqeb/4zaUPzBYKgrbSWtsusKfc/MKRXXNecddLNQsbXHfur+zh78LXVP6o7Jg
-	 3OPwNHaH+3BCQ==
+	b=JYTH+IMdFXq9Sp8S6NQAXQrbdcFfys4Nf5xKIvyXxnHOtkH74+weC9OjS1TeI9/pa
+	 NQ6mvUY6qJFqe5g0xK8/HvXgTDgUpzR+8ZnbCS9tmdQ5aYsN5jpYxhcqf0kAIAlubC
+	 O2VIuAlinszTlZ2+eqpkECYNUS9xpVxne6a2RRsWS7Vk59kzuT611iPeScpKpOoCWX
+	 n0c2VUBYAXs5j2YJUuKsygyLz8sPhtSfOJiS5yEA1KErA6qHXtyFLXVfxNtHLKO1vL
+	 CEluOG531uFDB39JdCYNWtI9GTMIyV0ocRbtP0DndnyirmbR5kUIstGXZsZ8i0tjnh
+	 5b7i72jf2BPwA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v10 0/7] Improve Qualcomm EUD driver and platform support
-Date: Fri,  4 Dec 2026 17:36:05 -0600
-Message-ID: <179642739307.1649732.14526338395612589275.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH] arm64: dts: qcom: shikra: Mark cti_riscv device as failed
+Date: Fri,  4 Dec 2026 17:36:11 -0600
+Message-ID: <179642739263.1649732.10497047821449734737.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
-References: <20261123182847.143892-1-elson.serrao@oss.qualcomm.com>
+In-Reply-To: <20261116-disable_riscv_cti_for_shikra-v1-1-d7cc81f901e0@oss.qualcomm.com>
+References: <20261116-disable_riscv_cti_for_shikra-v1-1-d7cc81f901e0@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,20 +75,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 10:28:40 -0800, Elson Serrao wrote:
-> The Embedded USB Debugger (EUD) is a High-Speed USB on-chip hub that
-> provides debug and trace capabilities on Qualcomm platforms. The current
-> EUD driver, however, lacks essential hardware resources such as PHY
-> references and support for multi-port configurations. This series addresses
-> those gaps and introduces the necessary changes to enable EUD support on
-> Qualcomm targets.
-> 
-> [...]
+On Mon, 16 Nov 2026 19:03:01 +0800, Jie Gan wrote:
+> The cti_riscv device is suspected to have a clock vote issue on the
+> KVM enabled path, which causes the device to crash during bootup. Mark
+> the node with status = "fail" for now to avoid the crash.
 
 Applied, thanks!
 
-[1/7] dt-bindings: soc: qcom: eud: Add per-path child nodes for UTMI routing
-      commit: 931e632655ccd9737e76a51769c2b774145246be
+[1/1] arm64: dts: qcom: shikra: Mark cti_riscv device as failed
+      commit: 06ffb122c821264bd6f130a92955358edcc70a67
 
 Best regards,
 -- 
