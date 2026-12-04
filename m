@@ -1,107 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350899;
-	b=G3F98yZPYD7gvQyqzNbZHTKHHWMz4tviObK5j6qX6rQwsZ4plG/urZtpTBb7LRU9MR78
-	 IkwIjxqbM1TVmPDGyp4xWjzFv0xa+AVmoLXnQCI+AAfLNgu5A29ZJ8y5oPSfNqA4MvTdV
-	 VDYC/WzPH9kA55stS8MZjSV1QuGBdfWVLhFzWJj2z8f3BZOKp07tMtYxTWqx0nQSNxa0T
-	 8/SjOMc3j5L1lOIJNHGEHIXsTOuaJUBTUffh72HngEZ2w2sYSdkfFlrZ3XcacdcqbmWwX
-	 pm8X43iIyU8ZaKZicacSAt/6JvfSFm66qO3tY6lIlcCntmklmeUahtXiZijh5BSWpFA==
+	t=1796350951;
+	b=jX8Lu7sSqE1d3/Bt3sJBX1UaIe1/MtwZnzFkWdaXJbNUXRsj8NqLf5LqatlDbbI829MR
+	 4rVnlXeu06iIb8wJEeZmMFbtriPw6m+g/7gn6sREHCQ17ZaqEt+DpvO+C80tTbdVk699R
+	 wAwLlFS7RkFET1p0oB7PVipHLCNHEsQfhIZQGXZH5qX7ZUsr1zX2kPCK9Ky8xOP23dnc+
+	 TBBx0yu1gDb8hCZ6Lt6FTG4BT/8Es135IBfdkPuhh5k7cj+WC5NxUzN/UOX3mQUWygz/b
+	 U+cItIwIAWq+WxKYnojthuRMom6dZsHdse1Dh67t3HCGR7ch8eB0IVE3fMiSDK8rfTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350899;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ZsbYpcoSqYN0iFW4ol3c4nNg1SKjc6dSPHYns6RxtUg=;
-	b=zcgfSi/hb7IMeFvrPsk65P4PvKpnXxeiPMrwjecAXGlvSCPObiLCYEh0/KxQ4dNVGoXm
-	 9OzCooKVWTxwYksoBA4kAWEVeieqRARJGpQ0PQ6N0QUQoR4X2m3+p2+ij8dyRVkk+NdzW
-	 s14PBG0OE0SgjI0i9w5zRukyNmQ+Ec6X2OP4Mwl0TCTRY1P7OTJxoNFEoxqArlVUI4qYW
-	 riCVg4dQT9cySOsASO/wLmlx2PvissB1c//NncXlXGiXQWJQML+B+0cMQbOO3K9jqNIBr
-	 lw04vcWtc+QMsuThWz1ihqWOiL9leAOamwVBOOJIjytniUFGLUI1Wsf0qHYaGjRwFsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350951;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=WMYCsfOI2dtKU3JIuP2ZDG1htIY/3tPgcOioj3iG/i4=;
+	b=FSheW7U34hlYppmn57k4hcTo+IcRWbFhbr9LBhi/uyL5gUs1ONRufFevEWBaSa+AkjvO
+	 z7BQpbZrfh/4Drwpf/tQELERnD1kTKKX2BKr4j+YMwaO/K/HlQ1raO8IABI5PWenMoTUz
+	 MMQfRtRi/0j6P4gZ77QWm69jYzIa13noZVuqGsA6Fkp9dRT6HPDD9GJhsV0Ec+ED6KTwW
+	 23cGnL5awe3b0JdWqHIUtH4rt6qNTx9iTT6jNAorSG/jreC5n4cuB3jubCabFc5npLXMq
+	 2rhj5owMOwx3pCkCw8I2Yai+i9EGoRB74+PD8MHnSix1SETgF6w6hxSMK/oUSvtV4sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kuDq7Bgx;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PZv9R1Ze;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F6C606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3F6C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2251D606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2251D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kuDq7Bgx
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso321426a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796350898; x=1796955698; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZsbYpcoSqYN0iFW4ol3c4nNg1SKjc6dSPHYns6RxtUg=;
-        b=kuDq7BgxwoGYOmGRRnXP8ck5PAok1YnqFiF4Yqr/gqx+DvK82iA2j/7nI5iOcCGnWX
-         d81Qn5ghIm2c7Il+rLXL0RFBU/egteLFq+lockk47Yb5Pn7PGyEIwDhdUqCAywW+YHEu
-         c//g6EOyONZlOYej0ZR69SntwDyeA78O2RxAVeluRUSvtN8jnOvWtgk4ojLPqMxhsvFw
-         8alhkJKNk4pMJj8RAXnkuKKrBV+iWTAgc9VKz5/vCbXJEFzOtaA4seHMAa6+Q6RY9OD+
-         GOP+8Gx5VXRSJJNLPHdQWTnpWcvb729WgsHz5SU+5KcwHs3d5YTSGK0ShvQHZEIM0Jfa
-         pNlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350898; x=1796955698;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:mail-followup-to:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZsbYpcoSqYN0iFW4ol3c4nNg1SKjc6dSPHYns6RxtUg=;
-        b=Hs8sfzEVGr+vViqhcD3z6RTDYKnSlf4wp6N7dnzBt4nv7nAsVJcTx5QtQz0Nw+JmaS
-         adBM3jUEt5x3yJChBEka5Qp3uwZe9bj1JWlA1GywhvAdx8qPSU4F6pD+w7GWQuDYcc3x
-         VmVjuafKlwVb6y9/b6ZcnuJ/oeMNlUWotZ/NrskWq8t2lngOBJNS40JvsI7xE078NEv9
-         TYBqv0JWsgesO9zsWWQpTc4lZiOr8CeaMtueuqCSJyJ7knfNuK1lIODI/D5Fzb+iQM9l
-         Fs0oSof1EfQ5yvBmQFpQ4uZHJitZ2PCLMI4SJ55arBJX5Olc9TM8MDPKcCFN3m20WctO
-         tgEA==
-X-Forwarded-Encrypted: i=1; AL+hErG7bBLj9o7vOQ7KJjecIA+6QzJV30lMnqFuMJm51/kuUeuqoOCrHA87UD8E9vdwYm3qmYCLtVs9MsyEM+c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+34JAEMz07j1e+4ifOl5DK4zIcS2qVcfVuL7f1sG13oL/nwXAn
-	PBzNeF1pGvXXIyY+XYFU9DYDkJvPfth2X1tH0sEe+25Wllkb+FwHCEWyGmwFbalGeb4=
-X-Gm-Gg: AZFdTZfa/08bJBU/U4TLRueHWZ0hGqgjqiq/RHVBtqtWu2EzU1JvqbX4wOikWwsSwGx
-	PC/NmajhPmEalZRw+c112KlUuPQtJUC8GTW/A2PhtRMMd+BpIUgYQh2+NhFOtFO87Ztat0QLuRy
-	Eg6cWxa5NEd6oJbkasmB8KLsFnqK9TicrwDsfJJvPmel/+9JAJd/pU+MUnbhoIm7ciyzCH9VRoL
-	qoh2vSXGUedoBzvTQ/DzkZakiNsmiybDLP+VBoNpWmOElXQb47MpSeWVHrhlXQieVltce4RRzMd
-	+nvCVL9PhsdDQt8ImN5bUOLJNTGdjDGnxOVagZtWD/HuVwT3+oxAovMgFJ+W0tyDw4Bcicu7ku2
-	r5xH8Qqt7nyj732lb+1G22CiI13GXV/ZrwEicnHB8m6BoQ+DMg0fxarCWnu4knCR4Vn0PkkHN2B
-	YchPfaJXVA6XznA5YaLnJoZmy6R0YE87ybkH/eHiPeKcIW8tFnUsavumv3KYsg3wfY9Bj45JJtA
-	4bJrOm9C9DOMJrMpxC0WP0zZI6nfFWn74EFHduSMpqsLtNw9cmsMzqrGiEhW4j8qNeqHHm2RfzN
-	2GseUry3MwcZInzefxeyqU4rbdPdshcM5DCM4ydz
-X-Received: by 2002:a17:90b:4b8f:b0:3b4:1714:5bfc with SMTP id 98e67ed59e1d1-3b5e06aae54mr428658a91.61.1796350897787;
-        Thu, 03 Dec 2026 18:21:37 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:2::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm7011392a91.0.2026.12.03.18.21.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 18:21:37 -0800 (PST)
-Date: Thu, 3 Dec 2026 18:21:36 -0800
-From: Joe Damato <joe@dama.to>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v7 3/4] bnxt_en: stop DMA before releasing rings the
- firmware did not free
-Message-ID: <axIjsMtWTUfIg4ts@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>, netdev-bot+sashiko@kernel.org,
-	netdev@vger.kernel.org, michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, prashant@broadcom.com,
-	selvin.xavier@broadcom.com, kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com, horms@kernel.org, linux-kernel@vger.kernel.org
-References: <20261202185628.847699-4-joe@dama.to>
- <179632543268.3146.6290940877356562929@kernel.org>
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PZv9R1Ze
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796350863;
+	bh=WMYCsfOI2dtKU3JIuP2ZDG1htIY/3tPgcOioj3iG/i4=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=PZv9R1Ze8ySqngQeCDNSpVApCnKgd7+yJalSzm7mENX23bGhDdv4ExHeq9KFkbsXZ
+	 pluLXI0+31NNA3JDSW6NBLrd55LiM5WE0usL0N5DsHb1JwheHY1oDIJJIlK/ld+HvZ
+	 HLhJYAGA14GSqfLvs/JHm8KLJ3Zoi6d5VOmP7WhE=
+X-QQ-mid: esmtpgz16t1796350754t3b82db19
+X-QQ-Originating-IP: ePhxSQnZYv5xzlB/on4zKeN4ENaSAUi7F81LYKIOJts=
+Received: from localhost.localdomain ( [124.126.19.250])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 10:19:12 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 10576052492567576062
+EX-QQ-RecipientCnt: 5
+From: xuehaolin@uniontech.com
+To: aahringo@redhat.com,
+	teigland@redhat.com
+Cc: gfs2@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	xuehaolin <xuehaolin@uniontech.com>
+Subject: [PATCH v2] dlm: fix out-of-bounds read triggered by short rcom messages
+Date: Fri,  4 Dec 2026 10:19:10 +0800
+Message-Id: <20261204021910.706512-1-xuehaolin@uniontech.com>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261203070904.510344-1-xuehaolin@uniontech.com>
+References: <20261203070904.510344-1-xuehaolin@uniontech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,244 +71,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632543268.3146.6290940877356562929@kernel.org>
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: OKkKo7I1HxIeQw6VYceDSDKGW5gxBmt+8FA7skCGMqPr1kotwuhajU1T
+	WK0yw+Vr3fek6EFKSoeRIBAqbihVJSQ8+q5Wpq8/rYAxmP/EreXwVBTXNNoU7xB18ZxFKPn
+	Ku8W6NlHZ9Q0O3it4Gzeex0v6NX7TKhGugoX4S9yGVitqEofpbw/aoAp0EC0PmtpdkFhU4A
+	clztO7tu6RnutYrRKG48WPx1ygQRO54UksE/IooUfIcZrOFocPoFaAglmT1NrcZYIG5QU45
+	KxhlJ4iXbtqOtyZTW5OXLeKu8c+Oz53h2vFhqXVuNGR2cz2o0RppxTDu26z+efjPZ9Kwfmw
+	U1jpPF2/UfxkULk55vT9UW7pkRORvBK4n7dH95XPFqch0SisWSnwmPBNHsLQJTIdEQR0MCX
+	ofH6OWAvaWaPLTK2fl/zuTnCoSdH5JmDdCvOegRvs3nZFiVJHo8N/glLksCPjG7rlyEsK/U
+	T+FTL39rTE9Tuc66Z/5Pv9IPpER1LJKaxDD0olGlDIR5G3ar4lOXBXjpg7XpkUXb2yOg3Jt
+	df0eY8CT2uP5WefdHXYlM4e7d4lMNjuAlQL9YhQnYPTZ2VKDFtnNr/m1cceEFBNpmGrkJgE
+	aycGWWXKr7hpwhRqfTBpBJQs4wgXKN7jSUFXEv0ueVUepU0H/lXim+Ode4SPfiTmUL6zB0Y
+	AqxeENKZU4jCEur9zLI1e3CAIzdXnhy7dzYNNVfyd0o3Sanao4p7UpjTBZb8d1m/dUG0aLh
+	fFxYXdDBGQ9rlovIRwlhrecLN8OQ8Z3L5GatUECJB4QgAPOfZwu0bKdY1qmbtM2Zk2TZdMJ
+	ErImbc1u100RKE2C0Omf8MVbd3elQR/09sopWuGpMLUoyMlwJiEictgvCVVgIFlEVVS/rne
+	UYdGWgwLOulAdqnNplpE9bDb01KRp8Pi6eZn9ZAbgK2ccbicF0qjazARQt4bRJapjL0KR/5
+	arq4R3LJ2ALWqcxrt5Ntys3OUVTWBNjBdHjrKYp+wHEW5A5CU73fqyAUWAoRRSf9HORKtBc
+	N9yzvxgq7Xkzek0ZixVzz5CYM2WDdVTWfx414qpA==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-On Thu, Dec 03, 2026 at 07:17:12PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 1 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] bnxt_en: bnxt_stop_dma() leaves DMA enabled on reset and fatal
->   error paths
-> - [Medium] In bnxt_hwrm_ring_free()
->   (drivers/net/ethernet/broadcom/bnxt/bnxt.c), a TX, RX or AGG ring is…
-> - [Medium] bnxt_en: unbind/rebind and resume re-enable DMA to unreset FW
->   after stop
-> 
-> --
-> 
-> bnxt_en: stop DMA before releasing rings the firmware did not free
-> 
-> This commit makes bnxt_hwrm_ring_free() count the TX, RX and AGG rings
-> whose HWRM_RING_FREE got no response (-EBUSY) and return an error in that
-> case. The close, half-close and bnxt_init_chip() error paths then call
-> bnxt_stop_dma(), which clears bus mastering before the ring memory is
-> released.
-> 
-> > diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > index c3777e85a6d98..c1c58f5c930a0 100644
-> > --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> > @@ -7775,21 +7775,31 @@ static void bnxt_clear_one_cp_ring(struct bnxt *bp, struct bnxt_cp_ring_info *cp
-> >  			memset(cpr->cp_desc_ring[i], 0, size);
-> >  }
-> >  
-> > -static void bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
-> > +static int bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
-> >  {
-> > +	int stuck = 0;
-> >  	u32 type;
-> >  	int i;
-> >  
-> >  	if (!bp->bnapi)
-> > -		return;
-> > +		return 0;
-> >  
-> > +	/* -EBUSY means the firmware never answered, so it may still own
-> > +	 * the ring.
-> > +	 */
-> >  	for (i = 0; i < bp->tx_nr_rings; i++)
-> > -		bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i], close_path);
-> > +		if (bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i],
-> > +					   close_path) == -EBUSY)
-> > +			stuck++;
-> >  
-> >  	bnxt_cancel_dim(bp);
-> >  	for (i = 0; i < bp->rx_nr_rings; i++) {
-> > -		bnxt_hwrm_rx_ring_free(bp, &bp->rx_ring[i], close_path);
-> > -		bnxt_hwrm_rx_agg_ring_free(bp, &bp->rx_ring[i], close_path);
-> > +		struct bnxt_rx_ring_info *rxr = &bp->rx_ring[i];
-> > +
-> > +		if (bnxt_hwrm_rx_ring_free(bp, rxr, close_path) == -EBUSY)
-> > +			stuck++;
-> > +		if (bnxt_hwrm_rx_agg_ring_free(bp, rxr, close_path) == -EBUSY)
-> > +			stuck++;
-> 
-> [Severity: High]
-> The comment here says a firmware reset resets the device and the fatal
-> error path already disables it. Are there cases where neither happens
-> after this early return? I can see three.
-> 
-> The first is a non-fatal firmware reset. bnxt_fw_reset_close() only
-> calls bnxt_fw_fatal_close() when BNXT_STATE_FW_FATAL_COND is set.
-> Otherwise it calls __bnxt_close_nic(bp, true, false) with bus mastering
-> still enabled. If a RING_FREE times out there, bnxt_stop_dma() returns
-> because BNXT_STATE_IN_FW_RESET is set. bnxt_free_skbs() and
-> bnxt_free_mem() then release the rings while the device can still DMA.
-> Bus mastering is not cleared until pci_disable_device(), which only
-> runs after bnxt_vf_reps_free(), bnxt_clear_int_mode() and a blocking
-> bnxt_hwrm_func_drv_unrgtr().
-> 
-> The second is a firmware reset that gets aborted. With active VFs,
-> bnxt_fw_reset() sets BNXT_STATE_IN_FW_RESET and moves to
-> BNXT_FW_RESET_STATE_POLL_VF while the device is still open. If
-> bnxt_close_nic() runs in that window (ndo_stop, or bnxt_reset_task()
-> after a TX timeout), it sets BNXT_STATE_ABORT_ERR and calls
-> __bnxt_close_nic(). A -EBUSY ring free then skips pci_clear_master().
-> bnxt_fw_reset_task() sees BNXT_STATE_ABORT_ERR and gives up without
-> calling bnxt_fw_reset_close() or resetting anything.
-> 
-> The same happens when bnxt_init_chip() fails during
-> BNXT_FW_RESET_STATE_OPENING. By then the reset task has already called
-> pci_set_master() again, and the failure ends in bnxt_fw_reset_abort()
-> with bus mastering left on.
-> 
-> The third is BNXT_STATE_FW_FATAL_COND getting set while
-> bnxt_hwrm_ring_free() is running, for example from
-> bnxt_async_event_process() or bnxt_fw_exception(). __hwrm_send() then
-> abandons the in-flight HWRM_RING_FREE with -EBUSY, so this path is
-> taken. But __bnxt_close_nic() has already cleared BNXT_STATE_OPEN, and
-> it is also clear in bnxt_half_close_nic() and the bnxt_init_chip()
-> error path. bnxt_sp_task(), bnxt_force_fw_reset() and bnxt_fw_reset()
-> all return early when BNXT_STATE_OPEN is clear. As a result
-> bnxt_fw_fatal_close() is never called, and nothing clears bus mastering
-> before the ring memory is freed.
-> 
-> I see the cover notes list this early return as out of scope. Still,
-> these are the same -EBUSY condition the patch is fixing, and they end
-> in the same DMA into freed memory. pci_clear_master() is cheap. When a
-> reset does go ahead, the reset task calls pci_set_master() again in
-> BNXT_FW_RESET_STATE_ENABLE_DEV.
-> 
-> Would it work to clear bus mastering unconditionally here, and only
-> skip the "must be rebound" message when a reset is expected to bring
-> the device back? Or is there a reason clearing it in the middle of a
-> reset is harmful?
+From: xuehaolin <xuehaolin@uniontech.com>
 
-These are the cases the early return gives up, which is why it is in the
-notes. I answered the same point on v6; all three need a FW reset or a fatal
-event to overlap a RING_FREE timeout during close.
+The dlm_validate_incoming_buffer() in midcomms.c only checks that
+received messages are at least sizeof(struct dlm_header) (16 bytes).
+It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
+(48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKUP
+or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
+length calculation in receive_rcom_lookup() / receive_rcom_names():
 
-I haven't seen that and in each case the ring memory is freed with DMA on,
-which is what happens today without this code, so I think this makes it better
-even if there is still a small race window.
+  len = le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom);
 
-In the non-fatal case the reset task calls pci_set_master again even when
-bnxt_reset_all fails. In the aborted cases nothing turns DMA back on so the
-next open would run with it off.
+to produce a negative value (16 - 48 = -32).  In the LOOKUP path, the
+negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
+where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
+evaluates to false, allowing the negative length to reach
+jhash(name, len, 0); promoted to unsigned for jhash it becomes
+approximately 4 GB, triggering an out-of-bounds read and kernel
+oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
+inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
+check misroutes it — a logic bug rather than an out-of-bounds access.
 
-Fixing that means changing the reset task, which I think is net-next material
-and not part of this series, IMHO (but Broadcom can feel free to correct me on
-this).
+Fix this by restoring the sizeof(struct dlm_rcom) length check in
+dlm_midcomms_receive_buffer_3_1() before the message is handed to the
+recovery layer: the DLM_MSG case validates its message size, but the
+DLM_RCOM case lost this check when the midcomms receive path was
+restructured, leaving only a stale "length already checked" comment.
+Additionally, guard the entry of dlm_receive_rcom() with the same
+check as defense-in-depth covering all rcom entry paths, using a
+rejection log that references only the validated header fields, and
+harden _dlm_master_lookup() in lock.c by adding a "len < 0" guard to
+the existing bounds check, in case other call paths bypass the rcom
+dispatch validation.
 
-> [Severity: Medium]
-> The log message tells the administrator to rebind the driver to
-> recover, but does the unbind/rebind cycle actually leave the device in
-> a safe state?
-> 
-> After bnxt_stop_dma() the firmware has not been reset and may still
-> hold the DMA addresses of the stuck TX/RX/AGG rings. On unbind,
-> bnxt_remove_one() calls bnxt_hwrm_func_drv_unrgtr(). That call cannot
-> complete once bus mastering is off, because the HWRM response is DMA'd
-> into host memory. The next patch in the series also makes __hwrm_send()
-> refuse it up front through BNXT_NO_FW_ACCESS(). The return value is
-> ignored, and bnxt_remove_one() goes on through bnxt_cleanup_pci() to
-> bnxt_free_ctx_mem(bp, true). That releases the backing-store context
-> memory, which the firmware also still references.
-> 
-> bnxt_shutdown() handles the same failure by falling back to pcie_flr()
-> when bnxt_hwrm_func_drv_unrgtr() fails. Nothing on the remove side
-> resets the function.
-> 
-> On rebind, bnxt_init_one() -> bnxt_init_board() calls pci_set_master()
-> before bnxt_fw_init_one_p1() reaches bnxt_hwrm_func_reset(). During
-> bnxt_hwrm_ver_get() and the other early HWRM calls, an unreset function
-> therefore has bus mastering back. The ring and backing-store pages it
-> was given have been freed and possibly reused by then. Isn't that the
-> same IO_PAGE_FAULT or memory corruption this patch is trying to
-> prevent, just moved to the recovery step?
-> 
-> bnxt_resume() has a similar shape. It calls pci_set_master() before
-> bnxt_hwrm_ver_get() and bnxt_hwrm_func_reset(), and returns with bus
-> mastering enabled if either of them fails.
-> 
-> I see the cover notes defer the pci_set_master() callers and the probe
-> ordering. But rebinding is the recovery this patch documents. Should
-> bnxt_remove_one() at least do a pcie_flr(), as bnxt_shutdown() does,
-> when DMA was stopped or the unregister fails? That would quiesce the
-> function before its memory is freed and before the next probe turns
-> bus mastering back on.
+Found by an internal automated security research pipeline (static
+analysis scan with automated triage and audit).  The fix was drafted
+within the same pipeline and is submitted after review by the human
+signer.  Reproduction was confirmed on a test VM with a kernel module
+demonstrating the out-of-bounds read.
 
-Same answer as on v6: not completely. Probe turns DMA on before
-HWRM_FUNC_RESET, which is in the notes. On unbind, DMA is already off and
-bnxt_cleanup_pci() disables the device before bnxt_free_ctx_mem(), so the
-firmware can't reach that memory then.
+Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
+Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+---
+ fs/dlm/lock.c     | 2 +-
+ fs/dlm/midcomms.c | 7 ++++++-
+ fs/dlm/rcom.c     | 6 ++++++
+ 3 files changed, 13 insertions(+), 2 deletions(-)
 
-An FLR in bnxt_remove_one() when DMA was stopped looks like a reasonable
-way to close the probe window, but it's not clear to me if that's a net or
-net-next thing. It feels like a net-next followup, IMHO.
+Changes in v2:
+ - restore the sizeof(struct dlm_rcom) length check in
+   dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
+   when the midcomms receive path was restructured, the DLM_RCOM case
+   lost it, leaving a stale "length already checked" comment
+ - stop dereferencing rc->rc_type in the short-message rejection path
+   of dlm_receive_rcom(); the guard now logs the validated h_length
+   only, since rc_type sits beyond the 16 bytes that
+   dlm_validate_incoming_buffer() guarantees
+ - point Fixes at 63e711b08160, the commit that dropped the midcomms
+   length check, instead of the original DLM import
 
-> [Severity: Medium]
-> What happens when HWRM_RING_FREE is never sent to the firmware at all?
-> 
-> hwrm_ring_free_send_msg() passes through errors that occur before the
-> request reaches the firmware:
-> 
-> drivers/net/ethernet/broadcom/bnxt/bnxt.c:hwrm_ring_free_send_msg() {
->     ...
-> 	rc = hwrm_req_init(bp, req, HWRM_RING_FREE);
-> 	if (rc)
-> 		goto exit;
->     ...
-> exit:
-> 	if (rc || error_code) {
-> 		...
-> 		if (rc)
-> 			return rc;
->     ...
-> }
-> 
-> __hwrm_req_init() can return -ENOMEM when its DMA pool allocation fails:
-> 
-> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_req_init() {
->     ...
-> 	req_addr = dma_pool_alloc(bp->hwrm_dma_pool, GFP_KERNEL | __GFP_ZERO,
-> 				  &dma_handle);
-> 	if (!req_addr)
-> 		return -ENOMEM;
->     ...
-> }
-> 
-> __hwrm_send() can also return -ENOMEM before it writes the request to BAR0
-> and rings the doorbell:
-> 
-> drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
->     ...
-> 	token = __hwrm_acquire_token(bp, dst);
-> 	if (!token) {
-> 		rc = -ENOMEM;
-> 		goto exit;
-> 	}
->     ...
-> }
-> 
-> In either case the firmware never sees the request, so it definitely still
-> owns the ring. Even so, bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free()
-> and bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id to
-> INVALID_HW_RING_ID without checking rc. The -ENOMEM also fails the
-> == -EBUSY check, so stuck is not incremented.
+diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+index c715e171bab7..56ec68e28f93 100644
+--- a/fs/dlm/lock.c
++++ b/fs/dlm/lock.c
+@@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
+ 	int our_nodeid = dlm_our_nodeid();
+ 	int dir_nodeid, error;
+ 
+-	if (len > DLM_RESNAME_MAXLEN)
++	if (len < 0 || len > DLM_RESNAME_MAXLEN)
+ 		return -EINVAL;
+ 
+ 	if (from_nodeid == our_nodeid) {
+diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
+index 045431524494..495b2517ef7e 100644
+--- a/fs/dlm/midcomms.c
++++ b/fs/dlm/midcomms.c
+@@ -815,7 +815,12 @@ static void dlm_midcomms_receive_buffer_3_1(const union dlm_packet *p, int nodei
+ 
+ 	switch (p->header.h_cmd) {
+ 	case DLM_RCOM:
+-		/* length already checked */
++		if (msglen < sizeof(struct dlm_rcom)) {
++			log_print("rcom msg too small: %u, will skip this message from node %d",
++				  msglen, nodeid);
++			return;
++		}
++
+ 		break;
+ 	case DLM_MSG:
+ 		if (msglen < sizeof(struct dlm_message)) {
+diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
+index be1a71a6303a..fe23b92a3faf 100644
+--- a/fs/dlm/rcom.c
++++ b/fs/dlm/rcom.c
+@@ -586,6 +586,12 @@ void dlm_receive_rcom(struct dlm_ls *ls, const struct dlm_rcom *rc, int nodeid)
+ 	uint32_t status;
+ 	uint64_t seq;
+ 
++	if (le16_to_cpu(rc->rc_header.h_length) < sizeof(struct dlm_rcom)) {
++		log_error(ls, "rcom message from %d is too short (%u bytes)",
++			  nodeid, le16_to_cpu(rc->rc_header.h_length));
++		return;
++	}
++
+ 	switch (rc->rc_type) {
+ 	case cpu_to_le32(DLM_RCOM_STATUS_REPLY):
+ 		reply = 1;
+-- 
+2.43.0
 
-This is in the notes on patch 1 and was discussed on v6. As you say, these
-allocations only fail under OOM, and I haven't seen it in production.
-
-I think this is also part of the net-next followup to improve this all (?).
