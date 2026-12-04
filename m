@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382025;
-	b=bL4UaFpQKznjfS7oSAIG0QchYMCco6QAf9+QuCjhzWhRT+7E3z9dag9fBVLCNEfwV17a
-	 s8AYfbFW2yCqXr5st5WeEKwHoPVc0yXP7r14Sn8LP7g5FyN/jrAGGoG2iyMrBSatlw8P3
-	 aPazyBb1vaht+WKsms4HF4B9nVxCEiEK159CeWGcTsAFxjBhfauGTz9ObpRGRkwNE5aco
-	 6efu6ZR3yjAenJOJqdFPdjO6z3nhoEAmRQrvnvwvq/KmyHSVTzTrf0mQj4uq2znJFukgy
-	 owFdv8t6KFRKISfZiIhQfO/ads/WxmWhcy+QlPEe7ghDrq4niLzjfGnj+j8jHEZis4w==
+	t=1796382053;
+	b=gbzRSjmQ/0KntHkjVZhXkE0mv9rK6kxg2dOIqPhUWMBQwR8x8dc/vLjw6shOoEURhD+d
+	 oUltxs7xKmeYADuvP+dzzmGDeLODGXJM8ObV+uot4us9grZf5t3ckZtmsSD6pfvp+UHcK
+	 0ncOlCqX2TgV5IOHn+8WRZ01X5j7vQ9ZhsAOy4qm6XbjA0SREh8SelCmjR2065xtg7EhW
+	 H5ehbFyiVnuTNPKgKjVjGTtpz8RKS5aPs6iGuQZFi+VkfU6l/DT24H2nH4VSUE3x3i4qd
+	 51+kCMZHNbSBDvHE5G/hxr6bT5/EBWjDX78bDd8QyVhlu/zdSFJupfs/7gARx/AJJag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382025;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=405WPr/Ei7SyAkSjMwS7xjcl439hxREjwyHqGTXgRPQ=;
-	b=MXaRSMugtRAnI5Cuj+Fl/CyWiIG7U/de7GcAkSFBLFUHzamQ/5zIX/te5sNbP1SSXkpb
-	 Uy+oAglsdd02FxiWbpT5TTpo5zMTjs4oLXp4oePz4c9gNdZ0qAYAHh0/KPH4ZogIQf1Oe
-	 MC11MkO4jQiiJmsqE68q71rL6Le8HLSj/B7NQxjOo4RfssuB02lmzcjjlq/IxNyggBP7c
-	 WjqKt+XldO0j8PfaWLEwbmnRJG6voLBblI84ozw6IQ+p7gS2XMeN3eJhMLcdMJqxr4DG5
-	 hRGY78zSGjmTKXgCfKSTqqjhVCNunc1SpCI+5UeU5T7iULGWsToNfIioBAUewIx3aPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382053;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4n5bwzbGBtEDRWqfxb1w2bfC3Hg3URG+L3o0VJaPJAI=;
+	b=sd1MzhM5vCUZa5EqjAMoi5/MieoMDK1kRCOLnv6610OB5O1mONlngcEgVwRXjddhLawg
+	 1cDq9Fm41aTeSqc2WlRVvODLvB06xXYANniZt6U5e3frg6lEjyLwrBh5WXVwCuABi9vLU
+	 qQBhLWl7vdMSnvRYidVMTXlgqKh1JY0ACdei1aI2DtEWtdAthf2iQKKPYQpzo8e3IfDJy
+	 IHXjLewhKmoTiX7YA4/ch8xUh0OugA4LT6/s1HmSuFQcwDeQoIGz6OwYoZJQ+PiP9ZdTh
+	 f/b+k41FQCRDAIYqLmqKPbhlDXq/AGdmEF/khCoicLYPToJLeTWIKC7MYxPpgfw5bIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w8aqTqLF;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sf4ESAQ2;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 545D6606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 545D6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4030E606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4030E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w8aqTqLF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796382020; bh=405WPr/Ei7SyAkSjMwS7xjcl439hxREjwyHqGTXgRPQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w8aqTqLFdn5LjdGQ3C+2y7PK1GBi7evzyqXB2vWJ+zCucYo/S4mhbwysaUonT2ZCP
-	 cPYLVNDYzLP7lz/2CgeE0NgpmIY5sHOW0Wy0SbmgUykf2lgKfatvhhhnJkqgHQmCcP
-	 Tz0ltWpaiK2vNGVluOIcgvGCfUQjbyMPCIKyvhQg=
-Received: from [192.168.123.32] ([122.191.232.216])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 11994A6; Fri, 04 Dec 2026 19:00:17 +0800
-X-QQ-mid: xmsmtpt1796382017tulc044yx
-Message-ID: <tencent_03014C0B5D885E066656E844EB021352E109@qq.com>
-X-QQ-XMAILINFO: MFkgsonL4eTuZ8ND/VHZGgjWH+PEnIJWkSrxLhuBlEzueQt9UdVasCMoDxPd4o
-	 q7eMO7O/XKb+a+lY1/QXRIFIDPOE9bLheW+QSRU2P17leecGwGeHUjbSIvsfFnEZEWmKUE38YJIz
-	 1g5I1ZZjihYKMEsCuiiYViZU49PWN2rf48Om57aGmRr6RwhJWkdhP8ttpAosJfSLz6015eMVU46U
-	 9TySY88SAm4+6eTxyis9U5YGxIFMZHoNQY65JtPaldv0ltOGXVqMX4J6xrRPZ6IW0ZXtjFeLdDE1
-	 MxXcU7iBVv2pJXfr15jJNOPfZCBsTLOeY5hGiPQqkiuwM7+/o4jWZ2krOPYkzLEGVIsuAy1Pv23U
-	 f4ZHuf4PWJWYnlgQ0Tbw2BBgUELCulJOBQVI9WvHLe2wZnpTJREp5e8d0PyKwa6Md8pf1p1IX6h4
-	 DrtS1yQNNt4kn05zPRHPct8ZcjkNZxaiKAc7BEnQTlvEj4eDa/wqxstccmEb3s2+PPlYV4pBb9lz
-	 kYkJBFKz3MctGZ5S5XIL5UVlcL/f3MicZl1yVy9PdSJeCqfc/rm4AvVAa4oSanW1coSk9OklQeAt
-	 AoXZKDDfsuRi0L30lCgKyF03iFBMDvaFq938Q0v6l+dEsS2knSJxKoEECbmXSOJ4fucwS7fDtaUa
-	 kqu6Kt4Eh6s2bh5KQw8tsk1d+iFk30e3MiB2fG0eYxgeUmAQB6FyfFPQEPLC4+ZZrxNAJQ3W22mL
-	 /BfYsN1p4U8ImSvtpsEO/Ii9YDNlBbvxfT430BS3/nwM+rEda3uUSP5LCa5N2oBhjwgZ4vkGqWQj
-	 atDo+CAgFTJ1UgV2FD38RFQ8Hm57EZDxGebapXVJps3eVp91CP8KMgDnlOT5aj9o8CTMYED5efoy
-	 qvH9XouBZr24Jw7k0plRcr0yyVmZRr1xQsaqfeS/CwI744NWcP6csiUdkouT0rJHIU8R8OG+JPqK
-	 MqcMOA6nvYFv6xxMXgs0AuEaN5bU/rJW9ruLGgnHLRvKtmnnKnDWyPQ7l2K/otpfJK93mLhgIqEl
-	 unyRsAKvVm/C7Ey0hPdXfD5D6asQNQqcQMWFuiGA+q+difJWqEy15q0mzwiRBVBjrsUVaW6qV3K/
-	 XSdPJ7
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: NanamiKite <nanami@yosoro.hk>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- Nuno =?utf-8?q?S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v1 2/2] iio: imu: Add driver for QST QMI8658C
-Date: Fri, 04 Dec 2026 19:00:03 +0800
-X-OQ-MSGID: <179638200374.238669.15414140914697195947@yosoro.hk>
-In-Reply-To: <axKMnSvgykw7nF9s@ashevche-desk.local>
-References: <20261204085504.184447-1-nanami@yosoro.hk>
- <tencent_9200994207A2F601959504D19340EC540707@qq.com>
- <axKMnSvgykw7nF9s@ashevche-desk.local>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sf4ESAQ2
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so4276105e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:00:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796382051; x=1796986851; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4n5bwzbGBtEDRWqfxb1w2bfC3Hg3URG+L3o0VJaPJAI=;
+        b=sf4ESAQ2dtx0uR/xJQ2eU8njUHrwwL1XfNJimMRpn5Ez3ZNZav87zMwJVSLw1gbLvB
+         l+dBTzgQyE/16tO+aT55j3Y3tpCiivxooL9Kz1bVD4/0lU9JpQNCDINVIi/eK0YMrYBB
+         Vmh5BY6isqCybiBfNr6+Lbg1uCeJjOmZjFDsB2/NF/12UELBsUxG6d5nkqhSSZHbl0kJ
+         Bos68m3/g7hP8HXGI2GoXkS44GSlJy2+yMtM1nUXmgfLqckuehMZwA+DrtdJzQw8zv9r
+         gEYtVTKbCd3Dydt6FnR0x6sevDIbYiWWbNpc/jFSwFRFNc//XzXN+ETj9g+1FOnmkiv4
+         BryQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796382051; x=1796986851;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4n5bwzbGBtEDRWqfxb1w2bfC3Hg3URG+L3o0VJaPJAI=;
+        b=G2dCJ3Wp2uafDS0SKUJZ8YMErRXBSOVEinlJYtx/29WVVNCksy8/5sNkX3Abzdn1+2
+         zT4Ile7Pxbsmmj00Mev7L3IzxLSgIqwLJNM61VI9Q0Lq+Fmio8iGoO/PYX4SM8nslYEZ
+         IZvFbr4cH7p+KCO3hYHVOOPF6u5t2Mtbz865xFrmjUJeYyGO9Gt5Gs3kask8JpTvef45
+         AG1lOwRXwHKoUqbcd1pdLYOrBKk9VRcXdrv0It57cVTHMl9nFw2PFYieMV6aw+mH7XRL
+         eBJMcHlbG/ddPdJ/MzPrZEPs8EdxW40lM/54oTCSxg3cB6UZTxJcXhwYgegW4eMcLMAF
+         fBSg==
+X-Forwarded-Encrypted: i=1; AL+hErHCukCX1jsVsYF+H4qkXpZOCb/hpqcS7v8ttDPWLzJELTMWXamkLLOgxyAVupHyDQxuTuJ6HqPmTJQd+lk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pQdEIKrjJrnT/Ti5rhRh+8cQYB04njLoqUxGmvd4Grl44RyIQ
+	WOUtYnTlsZP3w7plyUvh6WvIlDw7eQd3Hp7MMo3L1hlDwH76crAeKydZ
+X-Gm-Gg: AZFdTZfbanFlokQxrHjrsTvWiJ9ZGiZz4+3TQUmmoFvNDSDeHxdsQ/ggaCnp9ZFgDE0
+	dLQrgj9CWWW2qY8MdEkB8XLX+ZNVxrAvDEBHrIA6BNSLVQJvzfbC8PhlZ+cOSarPYpsTCNdvzeb
+	OluAhnGan97QwsK5X2Bt/3iAVLaSCq1jX3WNmbV+LLFX+f5xTO6egtNmWt0M/rxAyqFhppn+5MA
+	l5SOoWIvXA336CEXg4Fy5+p5EDv6kJY+rbS9Uqny/9Wz7Oqx8VQKoPxtj8pO5mXR7v5px7HqDKZ
+	1w1QuH8rsTTObogvMMuv6/EChK5oakRlBsVHbXjhb37OQdwbMuJII8cFhU7MIAGQRSpgicoZg+g
+	EKtoWYMUA17JvDbNP1TZbTi+80V0cF+tRNuX44v56zkKW/A/IsTCJSDSG8yzmprTdOwN+e2Ukxt
+	bis1QB+aqXtk2k06QhxW3xJNIVMM8Gixf+qzXgUUPk+RjUIyG6ERv+yoeFDbMiB7YPAJloXoyBo
+	aiCtQ4FnbOLBk69quvpeoP+SozcNq3w6r46/cr2Iun1OvLGruvMo9YfKcyilAkz0VqyCzT8v5/W
+	OhnlhmchiF+w32defFrL0KpUsDYT29nm3w82fK9lclX+Xy8Z2z6B5/wJ+Xxi18FHzGWQOS6SXNd
+	J
+X-Received: by 2002:a05:600c:a49:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bbeb8cf03fmr28070435e9.5.1796382040253;
+        Fri, 04 Dec 2026 03:00:40 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6b5fdesm24860445e9.2.2026.12.04.03.00.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:00:39 -0800 (PST)
+Message-ID: <ae97edea-48a1-4511-8744-3f50b3a8b397@gmail.com>
+Date: Fri, 4 Dec 2026 12:00:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,33 +93,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 15/35] hugetlbfs: don't zero poisoned pages in a hole
+ punch
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ stable@vger.kernel.org
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-15-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-15-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Andy,
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+> must not access its poisoned pages.
+> 
+> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+> unaligned hole punch without checking for poison, which can cause
+> issues like machine-checks.
+> 
+> Let's fix it by simply not zeroing poisoned folios. We don't really care
+> about their content: the folio can no longer be mapped, and read() only
+> returns data up to the first poisoned page.
+> 
+> Only zeroing the pages that are not poisoned would need more thought, as
+> we cannot reliably identify the poisoned pages; that is future work.
+> 
+> Note that a folio that gets poisoned concurrently, after we checked it,
+> can still be zeroed, and sync'ing with memory failure handling is also
+> left as future work.
+> 
+> This has low urgency, as it requires a hole punch on a poisoned folio.
+> 
+> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
+> Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-On Fri, 04 Dec 2026 11:49:17 +0200, Andy Shevchenko wrote:
-> There are some mistakes people do for the last half a year for IIO drivers.
-> Check the mailing list archives and act accordingly.
->
-> In general code looks okay as for the first version.
+LGTM:
 
-Thanks for taking a look! I went through recent linux-iio reviews and
-newly merged drivers (such as qmc5883l and qmc6308) and spotted several
-things to clean up for v2:
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-- Headers / IWYU: switch <linux/byteorder/generic.h> to <asm/byteorder.h>,
-  add explicit <linux/errno.h> and <linux/time.h>, and replace
-  <linux/device.h> with <linux/dev_printk.h> and <linux/device/devres.h>.
-- Drop the redundant struct device *dev from struct qmi8658_data and use
-  regmap_get_device() instead.
-- Keep dev_err_probe() and devm_add_action_or_reset() in qmi8658_probe()
-  rather than mixing them into qmi8658_chip_init().
-- Use fsleep() and add the datasheet t0 (150 ms) POR delay after
-  devm_regulator_bulk_get_enable().
-- Use named initializer { .name = "qmi8658c" } in qmi8658_id[] and clean up
-  blank-line spacing around guard(mutex).
-
-I'll wait a few days for any further feedback on RFC v1 before sending v2.
-
-Thanks,
-NanamiKite
-
+-- 
+cheers,
+jose a. p-a
