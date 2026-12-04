@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384197;
-	b=0PQJk0oSsYjL5Ohofv8ZizDpPirWxO99LnkxGqASr+OAo6sl9nav6Wk5zF+w/hQqx+ZA
-	 2vjHDjoWZvWnhv4zVIoNuPuxLWmClh7NxCJx9i73ErlFVBd4ynihRPAuh+IKZSsob79aU
-	 C4EcRXyz682FWvsQjNKXxtiUPzanU+C6SAenQ775O5ij1TlA2T6TZrC1hCDd4W4fuLrsD
-	 KdB3oCgV4Gunvnru03kD/vQtzNnLk/CFd2+TYm2pT3M3KCW0xc+q3vV1evdW9rEe5LYCY
-	 XdjYPhEQYDRYG26PoKIf6iYwoBZp3t1jDyzJEna7s94fDx9olWQuHCb0bWViJnv4v0w==
+	t=1796384278;
+	b=t7xLFEF6f4FXpl+U3hlAbGBXXmIgakFoI+pGYB38oywx+nqfia5j5Wrokz4VdedZikga
+	 22z1BnVoPFJdiSXuRV+HQYTrdj7egqGKF/VZT3w8L8E+hBVRAvAon9W2qjJVzy5ozznLC
+	 qfIBq6Kyy1jJPWlIizgze/Rgs+vmqyKINc+pDkYYB5buLveUWdpR8ScezlrXnmhJNSXLr
+	 DXS1X2zS4Qfu79QXsTBGZoqYvxQQINRq/OMcHDLrm73JHxZsM+/ylk6YiT3j2HqYBjPV+
+	 28x8lYazTIOWdQnbcOcdRrDd+7aWluSL+K2PbDTWBCIgMxW1G7zQtb1O70XIs5h426Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384197;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Zdj0vZB0xO9d16oneJQorLwClgi+cBqM9ye4TtKqMyU=;
-	b=yPCm/pEUQ9pBtC5OdiGOgEwFyvLiqB/rppYVSIvEa/a59kPLJMT8uJoy1Xjz6FJBwZnJ
-	 tCWkT7EprJ3FWkLqmtSop+lz9Xv7Ega2lk682mvs+evYMrm/mnUYCC4JWUdovYUjobqHx
-	 MpR0BwudpLsAroJzCqDp1YBGPwsxGrzIHWJq6DYi0EZwJryiuOM0aaP9BqfnS0MMbdQ8V
-	 zPB8MvUbSbyY0Kg+lOxw1B2pyXPiFpGKdqHmh1I/WRXfdCJUTMDb4CmYyItvniVWeoUyg
-	 oJ25nzd8VfVRM+gOd1LtexhPYZxNkHllUDeJ8ot6hVvJi2zkxNxqSca+epJFPMMHYGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mAG7S27OPetLIxNnINd/cEQ6B4cN5hSLJa0uRD9mg2k=;
+	b=opOo9iJvamyqEnwlNEQGxH2hKMQyMEyj4B0Zolo9y5nYJgidifzkx4DF936onDEz9EdH
+	 QkA/d+JrPbg24BNcxtA8Q4u23XnIpFBsdRoUhK5+ndszlbjNiLe/suxaUty3kr0qnpsXB
+	 d6emED2X8G5RK9fQGsIeZfrbmf74Nt7562LBp8D+XyDo0beu/az78BZiacLVq+4sopqO+
+	 NKKGtRBOCUR3pmTIxuk3cmoPwD94Phb8ZOAHIj5KAhvF9oUnrkwMco9jPbNYw+yiKspsF
+	 Zp0vHU3UGqRNV6lZmXPEgQ2lLROaegD85QBJ18nZHnBgPabxfvGu+d3iSbhm+D0VUxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f+Y8uXVO;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjANc+zo;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201F1606A322;
-	Fri,  4 Dec 2026 11:36:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 201F1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE1D606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE1D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f+Y8uXVO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BjANc+zo
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a06e79e152so436067b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:37:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796384197; x=1827920197;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Zdj0vZB0xO9d16oneJQorLwClgi+cBqM9ye4TtKqMyU=;
-  b=f+Y8uXVORf/valXKIts6RqfqqQ0MytZ3RCBlwk69fRAcBltIV+EcEoPR
-   o7Md7q0fvhA8Nys0N/H+uv7VSt8pn/R+Mzf3N6w7PkASds5auxpqImk3C
-   0ZUI3l/GZrExMX1jZ1gGjRHHTs/vDL0AnZxIukNgUp2edI3tmY7OE1maK
-   0q/kcRLJ1olkxfyz+9Z5OrwjzPUH6Nh6UA0jU2wZzDc9wD+lNuy7XwQ+A
-   ds4DGwZiedRdj9VcIjlQE4/7ndqyWjsBqDQj8vF+uoCOpNOovPtQnlbyV
-   ucJAvAHT+8Ol7pyIoWL/mXLYPpoEjSLmlQL868GehE5W5Nv/BjV6Zfc/A
-   w==;
-X-CSE-ConnectionGUID: Dk7cvwe3QXyBrtywyduFuA==
-X-CSE-MsgGUID: fM38lLLKQQOq9Qh5zD73hQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5374437"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5374437"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:36:36 -0800
-X-CSE-ConnectionGUID: zj6EvGFySNO7xi5zDfqHFQ==
-X-CSE-MsgGUID: LHlVv7H/S2O94vWjxMTr6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14223657"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:36:34 -0800
-Date: Fri, 4 Dec 2026 13:36:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Michael Walle <mwalle@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796384277; x=1796989077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mAG7S27OPetLIxNnINd/cEQ6B4cN5hSLJa0uRD9mg2k=;
+        b=BjANc+zofyt8HylCQSXa9f7+FT+padZnLmRZYz5yfkLFLzRt4XMDCkb0pVfQPYfrTg
+         cn0ibRdlFKAIGacPDhQhxufDkU5s1+1nIdsdhCKjrFkabjger3y+aU6f6oudjEshDndi
+         uE4v25YQHeve+JbISYTw/akxn81rUO8WaIgDFyIT2yOzAAg/wn1HAuD+4XutG2leEQB9
+         ++smgV/82pQqm+Yg1yvVeTwD6MoN8nt9P6iYP0E4KDUE4nrgNBiz8L3e3cllMFSl+tBg
+         z8Fsmq6MFWe98z0nsSlAZLojObffz86wTXlhZV1vUZ1eTee42k5IijouCw1Y/TfX0OTf
+         /Flg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796384277; x=1796989077;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mAG7S27OPetLIxNnINd/cEQ6B4cN5hSLJa0uRD9mg2k=;
+        b=SXwEg8d1jKKeaaTKwU1LeO4JI68/7WPXh4d0cBHkIxSIH+Slgehsk9tDNr7w48K0X7
+         sjcPe2A34hwviCvPBx7HkTn5Llg8S3x4WMnoWVNAtxSnz66FJK36nruy3reaRza33X0E
+         jN315Bb5BTEfmCvXKFSLVQdN0ymHZaun11l5zlrVi0O7wo48HFK1WuWmVJfHmJ3vT6Ms
+         u6lISi57u397glPeY+YX20ADUEZ2IFQt6o3LWhx30MeWU0fGGen1zwvA5uacFv4/oFGx
+         pYKNFMM8ZoB4akKL14VXEIYUA+ur5l5qoo+NPGWskJNLHkoNnJkGlNoxRLkuVGUCVRqp
+         T+sQ==
+X-Forwarded-Encrypted: i=1; AL+hErGijYU4/4sQsKyWtGSOO7HnGix6iQGEe1OghzFdqxO+LZudpZzE52cDIM/4P2Dr+GqqCXNuEutSfz2kdQ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPvW8sgyb2f+xfJDFzv9eUHqGltVaYquV41UHBAc9FnLnV9BG8
+	bToxNMlLgQAfmI9YNF5l1oHyPw41iH4YPMVG/QSP1CBNy9DlVNhYFBS9
+X-Gm-Gg: AZFdTZffYBAvOvn4b/Jo8JV81n+mh89BXpTR+vQXQVudmAy6q6ieXYMICoriZBFpheD
+	KKKvzInmO8jhMWAhtBPBVm3BCmAJJCseJo2x8dySnS5vA4/PePxroOGS+MZf2gEo1rsYxVVq0bt
+	ZuXpavdLAjvsa84KP/4Nzrvyl75E3wqNM+H56+wyJgY1C8J7TnPPrk6+NiH9ICsiuUH03j5lhJ5
+	FoaJOEHF/DXxkAGYRQ6ZLFFw0jW9WGQZ03n8LR2ZXnmjPIpaRrstkTH8mC5C0YauEo2dlGKlemj
+	UNgLCQQcFcFM16YcHzstKgZ0b1koCFLITzhTc5opaB5IRepd3EybZ1Prtqj8nPzLE0tGzG5deov
+	GUwImO3cvXtjZkDL3Ws053f8r1tM89a/6n2MKJ8UHmAUcsXyVffMxRcQLj8KSQ2JvZYVwu8ur88
+	TW9DGgljrIhPUPh6EcFgZlsnYF2KAn+FYKOHDXAyDJhUtxdkJomI4GG9cRvarJT9Qd2XuurtQ/o
+	trbrg8NR7DKMTMZ2nQfrOngpqedXRU3xcCj95/wSr7nlVxljkNR7JlWjPW10/HJSFE1u9pPYy5k
+	DaG4628dnKDVnFlLEQePkITfnHgm/gZvn/4D+Z5ghXcmd/RevsrcJB26isgrxsWlivMy7YBDuzd
+	BS0n66I2svMYrhJkPtP5mFQMzZeAm5EAJPwWidgV88qaDVrNtxmochJyIBQ==
+X-Received: by 2002:a17:90b:5306:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b5e060052dmr1417798a91.12.1796384276779;
+        Fri, 04 Dec 2026 03:37:56 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f3f95sm1347146b3a.11.2026.12.04.03.37.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 03:37:56 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	nkapron@google.com,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 07/10] gpio: regmap: Use resolved chip->ngpio for default
- ngpio_per_reg
-Message-ID: <axKlwOydWaGoR5n4@ashevche-desk.local>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-8-lee@kernel.org>
+Subject: [PATCH v4] usb: gadget: f_fs: fix UAF read in INTERFACE_REVMAP ioctl
+Date: Fri,  4 Dec 2026 20:37:50 +0900
+Message-Id: <179638424483.1056529.4365760725322283852@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-249675@kernel.org>
+References: <sashiko-outbox-249675@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,25 +102,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203205606.3905705-8-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 08:55:05PM +0000, Lee Jones wrote:
-> When a caller leaves config->ngpio as 0 so gpiochip_get_ngpios() reads
-> chip->ngpio from firmware and also leaves config->ngpio_per_reg as 0,
-> gpio_regmap_register() falls back to setting gpio->ngpio_per_reg from
-> config->ngpio (0) instead of chip->ngpio.  Subsequent calls to
-> gpio_regmap_simple_xlate() divide by zero.
-> 
-> Use chip->ngpio as the default value for gpio->ngpio_per_reg.
+ffs_ep0_ioctl() snapshots ffs->func without any lock or reference:
 
-I believe Michael already addressed this in his series.
+	struct ffs_function *func = ffs->func;
+	ret = func ? ffs_func_revmap_intf(func, value) : -ENODEV;
 
--- 
-With Best Regards,
-Andy Shevchenko
+ffs_func_revmap_intf() then walks func->interfaces_nums for
+interfaces_count iterations. ffs_func_unbind() first sets
+ffs->func = NULL, then after drain_workqueue() kfrees func->eps --
+the allocation chunk that also holds interfaces_nums -- and later
+still writes func->interfaces_nums = NULL.
 
+An ioctl that read ffs->func before the NULL write can therefore be
+inside the revmap walk while the chunk is freed.
+John Keeping noted this in 2021:
+https://lkml.rescloud.iu.edu/2112.0/00724.html
 
+The following is the KASAN log:
+
+  BUG: KASAN: slab-use-after-free in ffs_ep0_ioctl+0x29b/0x300
+  Read of size 2 at addr ffff888051b4925a by task park/9666
+  CPU: 1 UID: 0 PID: 9666 Comm: park Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full)
+  Call Trace:
+   ffs_ep0_ioctl+0x29b/0x300
+   __x64_sys_ioctl+0x18f/0x210
+   do_syscall_64+0x132/0x7c0
+  Allocated by task 9675:
+   __kmalloc_noprof+0x357/0x810
+   ffs_func_bind+0xbd1/0x1b00
+   usb_add_function+0x219/0x8a0
+   configfs_composite_bind+0xcd5/0x17f0
+   gadget_bind_driver+0x288/0xc80
+  Freed by task 9675:
+   kfree+0x2ca/0x6e0
+   ffs_func_unbind+0x2f2/0x570
+   purge_configs_funcs+0x283/0x520
+   configfs_composite_unbind+0xae/0x210
+   gadget_unbind_driver+0x211/0x520
+   ...
+   gadget_dev_desc_UDC_store+0x18a/0x2f0
+  The buggy address is located 602 bytes inside of
+   freed 2048-byte region (kmalloc-2k)
+
+Take ffs->eps_lock around the REVMAP snapshot and walk, and do the
+ffs->func = NULL store in ffs_func_unbind() under the same lock. A walk
+that started before the store finishes before it, and every later
+ioctl sees NULL, so the walk can no longer overlap the free of the eps
+chunk.
+
+Reproduced and tested in QEMU (dummy_hcd) only, not on real UDC
+hardware.
+
+Fixes: ddf8abd25994 ("USB: f_fs: the FunctionFS driver")
+Cc: stable@vger.kernel.org
+Assisted-by: ZCode:GLM-5.4
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+---
+Changes in v4:
+- Read ffs->func once into a local under the lock. v3 read it twice, and the unlocked NULL store of ffs_func_disable() or ffs_func_set_alt() could land between the two reads (sashiko-bot).
+- Link to v3: https://patch.msgid.link/179638268904.917654.4905537541576241323@gmail.com
+
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -688,8 +688,12 @@
+ 	long ret;
+ 
+ 	if (code == FUNCTIONFS_INTERFACE_REVMAP) {
+-		struct ffs_function *func = ffs->func;
+-		ret = func ? ffs_func_revmap_intf(func, value) : -ENODEV;
++		struct ffs_function *func;
++
++		scoped_guard(spinlock_irqsave, &ffs->eps_lock) {
++			func = ffs->func;
++			ret = func ? ffs_func_revmap_intf(func, value) : -ENODEV;
++		}
+ 	} else if (gadget && gadget->ops->ioctl) {
+ 		ret = gadget->ops->ioctl(gadget, code, value);
+ 	} else {
+@@ -4221,7 +4225,8 @@
+ 
+ 	if (ffs->func == func) {
+ 		ffs_func_eps_disable(func);
+-		ffs->func = NULL;
++		scoped_guard(spinlock_irqsave, &ffs->eps_lock)
++			ffs->func = NULL;
+ 	}
+ 
+ 	/* Drain any pending AIO completions */
