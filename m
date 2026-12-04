@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380487;
-	b=rsrr7a4POBSfK/CtyP3WY/FyN7yXFvRsUzwNGFYFHAcAWHJ1kmOuJdnTj61yBQhzIrk1
-	 WUNb/SE/XITFFIvGZArm5uUgIQAkcFDrNcNSAYoVYen+1dj1s4O6b4R+dk/xQ681rWsYo
-	 vqfUb0yexhg2Knsu8cQ69+gdXfrzsfewG1xjqFfEiwny2IZ3WRRBZUGIl6CsOLmEISPvy
-	 rWEdNJjRAVno9E/meYU08uqAAc1+jb4X1bRriCbGb8EfTwJPY2WCHa/QLiv0ya8GEIcgH
-	 NezJjTzFx3V5qJXimfamI89fTd0dzht1rrhn7NCn4+tOrFSCTTYpIaZaqp++UtS7ZIg==
+	t=1796380514;
+	b=PlDqur7p64faemcQ3r0YpzaFGqheW7Hotp15S82nKiBLvHr62WqrIsIcG1b49y99O2+2
+	 8nydu4ud9aSuHrnYJwBLDaRQkOoMnGR+9P1CBUofMmgTUBAWku7ibH8Hyc36y1Lheadmn
+	 KkKgr/BnMGlOlfiQtpHPxT98q11n4d5B4880wgReeiuVEPOFom6szEesEeEO7KL/hbZVx
+	 sU7KLm5tYPDFhpM9apeiffZIGqCb9ZISCFxWza8OpNpnXiZbMQUpFcwv5REqNx71txJfx
+	 m9iPAP3KqgVCScIBR5T5XS+A/erL4pXUG6vjy8kE/CVedC4dSDozhkswvklVpT3sseg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380487;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:Organization:MIME-Version:
-	 Content-Type;
-	bh=a5U737MGFzC06pMfB0geZk/NU/HgeoyD3lNo2RexvMM=;
-	b=szzWwnR6huOvGxBC8gPdqY07WfrJRrU6RR5bYOWCmO3O5K/cLHw7b1TcMFmOMcGhG732
-	 Z5mrnCk+rQtwXnGR5OpH14qoFRx84IX4/iKzEqo87o0tPlnf5pHFtypJnj/JumK5KCze0
-	 lH0qIsCfrMfzNFP5Rj8RtL8h0y8WBHOLtM9RZ9CalZnd3dsN2Hdy4pPRA3qpG0Q5toDFl
-	 mwPJu0cBGy2qXZ0MzhEwJb2N1ttDXkmJYlv01X2HPKpPJ/fmpmW8mPY4nC5EG5gQPzxKz
-	 Lo9SwoNY5djNnp2RgZHaFs5O5Xw+G6NBxiSOxgYSlWtrNsYFM6cmyQJ+OL3k6LoXeaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380514;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7OvuKRem5+bEuEOL3cDp2R+eYMH89gFvqKb3bzspJCE=;
+	b=B4LOhvNxmTSY10E5qQ9Wz7DUisUK5/C75AQH68Z1deyYutjX3FU7OXd7R2f3d+CsadUK
+	 1oCEYml0dZg5aBCEyxCvoI8/K3klSymOpj2zMNo8Ra2+yW0Lqs4+3l+Nu8jlAX32Z9igK
+	 3fkLwt1FNt6jvTr5AWhW7odDJ6Yjyu0e8O4WMt3aoM3qZiGrrbEYyaTqVqAnGbME+5y3O
+	 kJCQ7XtjsxsHGd6GxVtUV6zqb7hxBWS2Ga/JJIm9WRKfmXEmzLl9rRyzWeVdy0+tLOm12
+	 hIWwBF+9gvYYKDbtPyetGDtPS2G9Bj90JSgrNXQT2f1DwRMLZPOe2vwMqHtg9w3XW6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4Dsdxgs;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=tH8XRvuv;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=I5eMjY+t;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A93606A68E;
-	Fri,  4 Dec 2026 10:34:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A93606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282A5606A68F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:35:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282A5606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4Dsdxgs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796380486; x=1827916486;
-  h=date:from:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=a5U737MGFzC06pMfB0geZk/NU/HgeoyD3lNo2RexvMM=;
-  b=L4Dsdxgs1OMPqqjuJpXvSn83TNCcxtcOecpQFPFvhPLFaTAkBg8S4XMH
-   C1Ge17PZkhKp9tFHdx8OlTdFBg2hIfUJTk5bClA9eqRt76fcP6N5bt0Sb
-   NXq3OsqyWbcgDdgWdzZBClvznS/l140mjaPN/ilQBNaWjnfzvhBaGQ4tW
-   UrzIQkZMldv3oeBIOHcGFyVxdYPEeOTrtHREnwqwToiv5JiEMDzef+poZ
-   aafXV2AgeUeh1g3xLJc/J3cC9SCAux9pcLy3upHHrVUWpwQ/PzQ7LQ3mo
-   9qXO/PieUGv1o/XxFCFuF/jkWNMqoaJW/8tcyojRRlKDW5gFxdmYSKPNB
-   A==;
-X-CSE-ConnectionGUID: rQ524AVHSKOGwmwnZSp2ag==
-X-CSE-MsgGUID: o04f1TahR2uwBrhuII9IkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5377001"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5377001"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:34:45 -0800
-X-CSE-ConnectionGUID: 1ccOKJhsRaCEZD6muk3h2Q==
-X-CSE-MsgGUID: U1I7sXOeRgSYPwGB+e5PDA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14109975"
-Received: from ettammin-mobl2.ger.corp.intel.com ([10.245.244.248])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:34:42 -0800
-Date: Fri, 4 Dec 2026 12:34:31 +0200 (EET)
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-cc: Liam Girdwood <lgirdwood@gmail.com>, 
-    Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
-    Bard Liao <yung-chuan.liao@linux.intel.com>, 
-    Daniel Baluta <daniel.baluta@nxp.com>, Mark Brown <broonie@kernel.org>, 
-    Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
-    Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
-    Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
-    Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-    sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
-    linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ASoC: SOF: Intel: hda-codec: fix double put_device() on
- registration error
-In-Reply-To: <20261203190051.456176-1-0xbeac@gmail.com>
-Message-ID: <6fb106ff-7be4-1e11-bba4-66d78bec7d40@linux.intel.com>
-References: <20261203190051.456176-1-0xbeac@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7 02160 Espoo
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=tH8XRvuv;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=I5eMjY+t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796380510; x=1796985310;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=7OvuKRem5+bEuEOL3cDp2R+eYMH89gFvqKb3bzspJCE=;
+	b=tH8XRvuvy8JjIBU+IMnbq+jHSzFB75Evk7uDjaoy+6VOc9GtA+gGO7IuHDPegDhb8Vk1lHX47GZ4u
+	 m6D0DsYJJO5UreuP7UrXnK/Lr39z6v+M1fDUYHIm2kprMysJbns2FB4ldsn7uUTDTY1FQwONPhCl8R
+	 27j2i4YRPp4J1vfZU4wsyOlgkkopOQLOh+mFjDuYpzgEc0qNRsAZ2lqabbOEJLpmWJHP7QGdbOMN4D
+	 Ur1D2O4N87ifIfEwG4k8ty47ANRZ/4ypSrJq6LjedR76nHgdHfEKpFIEZcbYx5O7K6xKUbxo9O76xa
+	 1irK3Aq6JBZfqpjWOW7cJyBTsyvT9NQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796380510; x=1796985310;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=7OvuKRem5+bEuEOL3cDp2R+eYMH89gFvqKb3bzspJCE=;
+	b=I5eMjY+tH5Z069jBwllgq5OxgxzWGksy5CQPpTjnG05NTZ7JMN8fkcHHsII11DIzYJmVLv9xbHHUF
+	 cQ/qFnUDA==
+X-HalOne-ID: 5c8a3a7c-efce-11f1-86d7-816d8bbe17ea
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay6.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id 5c8a3a7c-efce-11f1-86d7-816d8bbe17ea;
+	Fri, 04 Dec 2026 10:35:09 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	ens Axboe <axboe@kernel.dk>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Bjorn Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur Ozkan <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Igor Belousov <igor.b@beldev.am>,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH] rnull: fix bytes_to_sectors()
+Date: Fri,  4 Dec 2026 11:34:51 +0100
+Message-ID: <20261204103451.232899-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,30 +90,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-Hey,
+From: Igor Belousov <igor.b@beldev.am>
 
-On Fri, 4 Dec 2026, Yuansheng Yang wrote:
+bytes_to_sectors() shifts the byte count left by SECTOR_SHIFT instead of
+right, so it returns bytes * 512 * 512 instead of bytes / 512. Fix that.
 
-> When probing an HD-audio codec, hda_codec_probe() allocates the codec
-> via hda_codec_device_init() -> snd_hda_codec_device_init() ->
-> snd_hdac_device_init(), which initializes the embedded device reference
-> count (kref == 1) and inserts the codec into bus->codec_list and
-> bus->caddr_tbl[] without taking an additional device reference.
-[..]
-> --- a/sound/soc/sof/intel/hda-codec.c
-> +++ b/sound/soc/sof/intel/hda-codec.c
-> @@ -57,7 +57,6 @@ static int hda_codec_load_module(struct hda_codec *codec)
->  	ret = snd_hdac_device_register(&codec->core);
->  	if (ret) {
->  		dev_err(&codec->core.dev, "failed to register hdac device\n");
-> -		put_device(&codec->core.dev);
->  		return ret;
->  	}
+Signed-off-by: Igor Belousov <igor.b@beldev.am>
+Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+---
+ drivers/block/rnull/util.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-the commit is very verbose, but analysis and fix are correct, so:
+diff --git a/drivers/block/rnull/util.rs b/drivers/block/rnull/util.rs
+index 044926c8e284..c6d50e10f5e7 100644
+--- a/drivers/block/rnull/util.rs
++++ b/drivers/block/rnull/util.rs
+@@ -59,7 +59,7 @@ pub(crate) fn sectors_to_bytes<T>(sectors: T) -> T
+ 
+ pub(crate) fn bytes_to_sectors<T>(bytes: T) -> T
+ where
+-    T: core::ops::Shl<u32, Output = T>,
++    T: core::ops::Shr<u32, Output = T>,
+ {
+-    bytes << kernel::block::SECTOR_SHIFT
++    bytes >> kernel::block::SECTOR_SHIFT
+ }
+-- 
+2.39.5
 
-Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
 
-Br, Kai
