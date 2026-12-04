@@ -1,73 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407475;
-	b=zxnEbB+O4XwqELz90DT2aQnEgPQl8tH+iPd+OHuYhurVRaQ8I0DrY9VNkAQf2l/EtU+P
-	 UP0wU5tF24Od/K88qrOguioaLoxCI2NaZ9IRIejjeAEAvlQu6YMqzCdml/Pj+WrW/9p8Q
-	 pKT2ofSzc4e3lVpbp3SogzorqaG3+kJ4UiL0P8BJbDdgn0jLrRYZb0oQNMgCN9S7DbeNa
-	 DBjuRE9WiBjjai0w9n7YTZQkLaYm+k+EFzODmIr3FbaBPuKHxVJH2AdSR4zlXbeHJzEeI
-	 XK4wLZ4aqMYeInzBkfH1B8jg/z5aaxtFMjfTSPSV8WgPT8zamiWj28pyUzIpoIA8BLg==
+	t=1796407474;
+	b=gyZuYr+yLlP0tJBwURbRMIklhDA9JlKskYZALQkPg99plTYgkskkQauHO5jFYWuIa/7T
+	 SMjIou7kqAMVDKICyexl1qirRVjK6CfsGvDME9SY4uc1qyhShdQkwXJGiUBeqkLad+qfG
+	 j9HFOnRaTTGw3IG6+1KmjwiRtzkFJgXQGmtM6Yt5tuCK2NoTbkf9EHWtqSb8o1/Gb+LoC
+	 CVijHFn5WIBOXYzRPFrJGANJRI2gyPuRVtGteqa2CgK9QYWp4RnRSdELYo8x0Y9oRBMRN
+	 Q74pnW+HWhqF8Jv5wfXuWiM0qlmicIM7o/ZS/JgvUoGvDD6w93HCVTQDeMbssFjeCAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407474;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=JMY40p+z76w32Ijl65xCFrWHzeoX6e5QL76XgtRybSI=;
-	b=l6Arqgn2rIoMFNariT4xC29b5Q31vqone8+jy1U9BO4Bn7pUVW+slNllEU802cvUc3KW
-	 lAlNTViHfcm/xEJm3/TcoMzNFbL3uPW/oaeZi9ZysI+XoU3SRx0aS+3Ky8l+8iVos4Zh+
-	 8y2fwSQ2dEfad+3a34hba2NPLV58Mu5c5uSNQ/JNUKF191QWB4Gv5j6XvOkpJSjTjiDhF
-	 Xn5I56j3wTKCztiwoO6DHc8fT0Zuk0P8kqihwtRwU4UXV0BYO1YgqMGpkOw60X581Akv+
-	 kZmXGJFcFjpHK7aNchSW2jP2cgs/y6MVoExq01E8p/awQbpIi5KsOGEXk6cfx07Urug==
+	bh=tNcttMAeNDhhios1s6wTW6NkBAxnUEG6ZYcbuqXCEL4=;
+	b=5sq3+y9Mha3GCONsIJqPgztLLZPEFAGCjBnjUx+yMk13ak8ioTpSBBAuJorrxTApSlen
+	 hVH6q+X/gnqk2OQHD3Qy0Qs5LT3pF4vWJNwBbV62ZCoe0Hv5QNPiNYbtSJEmfV6tLu57m
+	 jvN1K+dbP0AjXad6SRdoQ+SZY8FMIoU7+sr87vdkBDpC1AJDsfd3P0YnjYpozfhYOxugt
+	 p/Kn4wZRoyoOBaFFX0pIQRno11tIRyIKZlNjk3XZPpn1kV7JEa5qYVm4u2aSLVN3vMPUD
+	 A6fe0EZs4UlhIlxkFioqOL2R4ssZdYDwEb78Vb9gpGJ2aZ4e/7zhgYxygHF+JEqDkVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U8LxBwNY;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IPolrY5P;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C3606BB56
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C1C3606BB56
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5933606BB4E
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5933606BB4E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U8LxBwNY
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IPolrY5P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407475;
+	s=mimecast20190719; t=1796407473;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=JMY40p+z76w32Ijl65xCFrWHzeoX6e5QL76XgtRybSI=;
-	b=U8LxBwNY9EKgV+/pQzs75caxGnv8nutr0xICkLJrSrm/vzOZta8Gpgo1BLtREYM/ZzFDeS
-	9UL46r5g5MeP0Fd1JOgcpwJfuJLan2uI8D675ajYn16zVrmf9wLgyE1zs/BRuu5vtCEnWM
-	R3WDZQvKMwv59q8FNPmyG0jiqXcUP+E=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=tNcttMAeNDhhios1s6wTW6NkBAxnUEG6ZYcbuqXCEL4=;
+	b=IPolrY5P3QpJdgaSHv5lTkbw4TvPB11idQeq1ow3FQvBGHWdcoB5CMid9nzMrK2JY4NsN4
+	L67pVpbv5yPde9wiwP9B35sFeZF8e39fCwQ6wBJApvSElR1cta8muew0CNWxyE+PNSa5Qh
+	X1Ye1l62RSg/GgH1kLlteUVEW+iB6Zg=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-125-TxqHgAvaOQi5WzZ_jo6c5g-1; Fri,
- 4 Dec 2026 18:04:31 +0000
-X-MC-Unique: TxqHgAvaOQi5WzZ_jo6c5g-1
-X-Mimecast-MFC-AGG-ID: TxqHgAvaOQi5WzZ_jo6c5g_1796407470
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-471-3iOebmPLPue1FLa8QCYphg-1; Fri,
+ 4 Dec 2026 18:04:28 +0000
+X-MC-Unique: 3iOebmPLPue1FLa8QCYphg-1
+X-Mimecast-MFC-AGG-ID: 3iOebmPLPue1FLa8QCYphg_1796407467
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B6E5D18F5F24;
-	Fri,  4 Dec 2026 18:04:30 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 67360188C349;
+	Fri,  4 Dec 2026 18:04:27 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3F66F3003EA7;
-	Fri,  4 Dec 2026 18:04:29 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BE3613003EA8;
+	Fri,  4 Dec 2026 18:04:25 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Hou Wenlong <houwenlong.hwl@antgroup.com>,
-	Sean Christopherson <seanjc@google.com>
-Subject: [PATCH 6.1.y 03/24] KVM: x86/mmu: Move round_gfn_for_level() helper into mmu_internal.h
-Date: Fri,  4 Dec 2026 19:04:02 +0100
-Message-ID: <20261204180423.2168641-4-pbonzini@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y 01/24] ptrace: Convert ptrace_attach() to use lock guards
+Date: Fri,  4 Dec 2026 19:04:00 +0100
+Message-ID: <20261204180423.2168641-2-pbonzini@redhat.com>
 In-Reply-To: <20261204180423.2168641-1-pbonzini@redhat.com>
 References: <20261204180423.2168641-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -82,121 +83,257 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: Hou Wenlong <houwenlong.hwl@antgroup.com>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit c667a3baeddcc982bf512c126aec8d0f04adecfe ]
+[ Upstream commit 5431fdd2c181dd2eac218e45b44deb2925fa48f0 ]
 
-Rounding down the GFN to a huge page size is a common pattern throughout
-KVM, so move round_gfn_for_level() helper in tdp_iter.c to
-mmu_internal.h for common usage. Also rename it as gfn_round_for_level()
-to use gfn_* prefix and clean up the other call sites.
+Created as testing for the conditional guard infrastructure.
+Specifically this makes use of the following form:
 
-Signed-off-by: Hou Wenlong <houwenlong.hwl@antgroup.com>
-Link: https://lore.kernel.org/r/415c64782f27444898db650e21cf28eeb6441dfa.1665214747.git.houwenlong.hwl@antgroup.com
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+  scoped_cond_guard (mutex_intr, return -ERESTARTNOINTR,
+		     &task->signal->cred_guard_mutex) {
+    ...
+  }
+  ...
+  return 0;
+
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Link: https://lkml.kernel.org/r/20231102110706.568467727%40infradead.org
+Stable-dep-of: 60a1969fae62 ("ALSA: seq: Serialize UMP output teardown with event_input")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c          |  5 +++--
- arch/x86/kvm/mmu/mmu_internal.h |  5 +++++
- arch/x86/kvm/mmu/paging_tmpl.h  |  2 +-
- arch/x86/kvm/mmu/tdp_iter.c     | 11 +++--------
- 4 files changed, 12 insertions(+), 11 deletions(-)
+ include/linux/sched/task.h |   2 +
+ include/linux/spinlock.h   |  26 +++++++
+ kernel/ptrace.c            | 154 ++++++++++++++++++-------------------
+ 3 files changed, 102 insertions(+), 80 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 0a1318eee1ef..72a61480890e 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -3148,7 +3148,7 @@ static int direct_map(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault)
- 		if (fault->nx_huge_page_workaround_enabled)
- 			disallowed_hugepage_adjust(fault, *it.sptep, it.level);
- 
--		base_gfn = fault->gfn & ~(KVM_PAGES_PER_HPAGE(it.level) - 1);
-+		base_gfn = gfn_round_for_level(fault->gfn, it.level);
- 		if (it.level == fault->goal_level)
- 			break;
- 
-@@ -4375,7 +4375,8 @@ int kvm_tdp_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault)
- 	if (shadow_memtype_mask && kvm_arch_has_noncoherent_dma(vcpu->kvm)) {
- 		for ( ; fault->max_level > PG_LEVEL_4K; --fault->max_level) {
- 			int page_num = KVM_PAGES_PER_HPAGE(fault->max_level);
--			gfn_t base = (fault->addr >> PAGE_SHIFT) & ~(page_num - 1);
-+			gfn_t base = gfn_round_for_level(fault->gfn,
-+							 fault->max_level);
- 
- 			if (kvm_mtrr_check_gfn_range_consistency(vcpu, base, page_num))
- 				break;
-diff --git a/arch/x86/kvm/mmu/mmu_internal.h b/arch/x86/kvm/mmu/mmu_internal.h
-index 009024d42183..6d631af0b383 100644
---- a/arch/x86/kvm/mmu/mmu_internal.h
-+++ b/arch/x86/kvm/mmu/mmu_internal.h
-@@ -154,6 +154,11 @@ static inline bool kvm_mmu_page_ad_need_write_protect(struct kvm_mmu_page *sp)
- 	return kvm_x86_ops.cpu_dirty_log_size && sp->role.guest_mode;
+diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+index 00135a8d5773..490a954f96b2 100644
+--- a/include/linux/sched/task.h
++++ b/include/linux/sched/task.h
+@@ -211,4 +211,6 @@ static inline void task_unlock(struct task_struct *p)
+ 	spin_unlock(&p->alloc_lock);
  }
  
-+static inline gfn_t gfn_round_for_level(gfn_t gfn, int level)
-+{
-+	return gfn & -KVM_PAGES_PER_HPAGE(level);
-+}
++DEFINE_GUARD(task_lock, struct task_struct *, task_lock(_T), task_unlock(_T))
 +
- int mmu_try_to_unsync_pages(struct kvm *kvm, const struct kvm_memory_slot *slot,
- 			    gfn_t gfn, bool can_unsync, bool prefetch);
+ #endif /* _LINUX_SCHED_TASK_H */
+diff --git a/include/linux/spinlock.h b/include/linux/spinlock.h
+index 6a4c7cee005c..8ee78d57e294 100644
+--- a/include/linux/spinlock.h
++++ b/include/linux/spinlock.h
+@@ -539,5 +539,31 @@ DEFINE_LOCK_GUARD_1(spinlock_irqsave, spinlock_t,
+ DEFINE_LOCK_GUARD_1_COND(spinlock_irqsave, _try,
+ 			 spin_trylock_irqsave(_T->lock, _T->flags))
  
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 4ff63e273687..f79333aed51e 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -721,7 +721,7 @@ static int FNAME(fetch)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault,
- 		if (fault->nx_huge_page_workaround_enabled)
- 			disallowed_hugepage_adjust(fault, *it.sptep, it.level);
- 
--		base_gfn = fault->gfn & ~(KVM_PAGES_PER_HPAGE(it.level) - 1);
-+		base_gfn = gfn_round_for_level(fault->gfn, it.level);
- 		if (it.level == fault->goal_level)
- 			break;
- 
-diff --git a/arch/x86/kvm/mmu/tdp_iter.c b/arch/x86/kvm/mmu/tdp_iter.c
-index 39b48e7d7d1a..c4bb4abed6d0 100644
---- a/arch/x86/kvm/mmu/tdp_iter.c
-+++ b/arch/x86/kvm/mmu/tdp_iter.c
-@@ -15,11 +15,6 @@ static void tdp_iter_refresh_sptep(struct tdp_iter *iter)
- 	iter->old_spte = kvm_tdp_mmu_read_spte(iter->sptep);
++DEFINE_LOCK_GUARD_1(read_lock, rwlock_t,
++		    read_lock(_T->lock),
++		    read_unlock(_T->lock))
++
++DEFINE_LOCK_GUARD_1(read_lock_irq, rwlock_t,
++		    read_lock_irq(_T->lock),
++		    read_unlock_irq(_T->lock))
++
++DEFINE_LOCK_GUARD_1(read_lock_irqsave, rwlock_t,
++		    read_lock_irqsave(_T->lock, _T->flags),
++		    read_unlock_irqrestore(_T->lock, _T->flags),
++		    unsigned long flags)
++
++DEFINE_LOCK_GUARD_1(write_lock, rwlock_t,
++		    write_lock(_T->lock),
++		    write_unlock(_T->lock))
++
++DEFINE_LOCK_GUARD_1(write_lock_irq, rwlock_t,
++		    write_lock_irq(_T->lock),
++		    write_unlock_irq(_T->lock))
++
++DEFINE_LOCK_GUARD_1(write_lock_irqsave, rwlock_t,
++		    write_lock_irqsave(_T->lock, _T->flags),
++		    write_unlock_irqrestore(_T->lock, _T->flags),
++		    unsigned long flags)
++
+ #undef __LINUX_INSIDE_SPINLOCK_H
+ #endif /* __LINUX_SPINLOCK_H */
+diff --git a/kernel/ptrace.c b/kernel/ptrace.c
+index 435848809ebc..2dac1cb42833 100644
+--- a/kernel/ptrace.c
++++ b/kernel/ptrace.c
+@@ -395,71 +395,9 @@ static int check_ptrace_options(unsigned long data)
+ 	return 0;
  }
  
--static gfn_t round_gfn_for_level(gfn_t gfn, int level)
--{
--	return gfn & -KVM_PAGES_PER_HPAGE(level);
--}
+-static int ptrace_attach(struct task_struct *task, long request,
+-			 unsigned long addr,
+-			 unsigned long flags)
++static inline void ptrace_set_stopped(struct task_struct *task)
+ {
+-	bool seize = (request == PTRACE_SEIZE);
+-	int retval;
 -
- /*
-  * Return the TDP iterator to the root PT and allow it to continue its
-  * traversal over the paging structure from there.
-@@ -30,7 +25,7 @@ void tdp_iter_restart(struct tdp_iter *iter)
- 	iter->yielded_gfn = iter->next_last_level_gfn;
- 	iter->level = iter->root_level;
+-	retval = -EIO;
+-	if (seize) {
+-		if (addr != 0)
+-			goto out;
+-		/*
+-		 * This duplicates the check in check_ptrace_options() because
+-		 * ptrace_attach() and ptrace_setoptions() have historically
+-		 * used different error codes for unknown ptrace options.
+-		 */
+-		if (flags & ~(unsigned long)PTRACE_O_MASK)
+-			goto out;
+-		retval = check_ptrace_options(flags);
+-		if (retval)
+-			return retval;
+-		flags = PT_PTRACED | PT_SEIZED | (flags << PT_OPT_FLAG_SHIFT);
+-	} else {
+-		flags = PT_PTRACED;
+-	}
+-
+-	audit_ptrace(task);
+-
+-	retval = -EPERM;
+-	if (unlikely(task->flags & PF_KTHREAD))
+-		goto out;
+-	if (same_thread_group(task, current))
+-		goto out;
+-
+-	/*
+-	 * Protect exec's credential calculations against our interference;
+-	 * SUID, SGID and LSM creds get determined differently
+-	 * under ptrace.
+-	 */
+-	retval = -ERESTARTNOINTR;
+-	if (mutex_lock_interruptible(&task->signal->cred_guard_mutex))
+-		goto out;
+-
+-	task_lock(task);
+-	retval = __ptrace_may_access(task, PTRACE_MODE_ATTACH_REALCREDS);
+-	task_unlock(task);
+-	if (retval)
+-		goto unlock_creds;
+-
+-	write_lock_irq(&tasklist_lock);
+-	retval = -EPERM;
+-	if (unlikely(task->exit_state))
+-		goto unlock_tasklist;
+-	if (task->ptrace)
+-		goto unlock_tasklist;
+-
+-	task->ptrace = flags;
+-
+-	ptrace_link(task, current);
+-
+-	/* SEIZE doesn't trap tracee on attach */
+-	if (!seize)
+-		send_sig_info(SIGSTOP, SEND_SIG_PRIV, task);
+-
+-	spin_lock(&task->sighand->siglock);
++	guard(spinlock)(&task->sighand->siglock);
  
--	iter->gfn = round_gfn_for_level(iter->next_last_level_gfn, iter->level);
-+	iter->gfn = gfn_round_for_level(iter->next_last_level_gfn, iter->level);
- 	tdp_iter_refresh_sptep(iter);
+ 	/*
+ 	 * If the task is already STOPPED, set JOBCTL_TRAP_STOP and
+@@ -483,28 +421,84 @@ static int ptrace_attach(struct task_struct *task, long request,
+ 		task->jobctl &= ~JOBCTL_STOPPED;
+ 		signal_wake_up_state(task, __TASK_STOPPED);
+ 	}
++}
  
- 	iter->valid = true;
-@@ -97,7 +92,7 @@ static bool try_step_down(struct tdp_iter *iter)
+-	spin_unlock(&task->sighand->siglock);
++static int ptrace_attach(struct task_struct *task, long request,
++			 unsigned long addr,
++			 unsigned long flags)
++{
++	bool seize = (request == PTRACE_SEIZE);
++	int retval;
  
- 	iter->level--;
- 	iter->pt_path[iter->level - 1] = child_pt;
--	iter->gfn = round_gfn_for_level(iter->next_last_level_gfn, iter->level);
-+	iter->gfn = gfn_round_for_level(iter->next_last_level_gfn, iter->level);
- 	tdp_iter_refresh_sptep(iter);
+-	retval = 0;
+-unlock_tasklist:
+-	write_unlock_irq(&tasklist_lock);
+-unlock_creds:
+-	mutex_unlock(&task->signal->cred_guard_mutex);
+-out:
+-	if (!retval) {
++	if (seize) {
++		if (addr != 0)
++			return -EIO;
+ 		/*
+-		 * We do not bother to change retval or clear JOBCTL_TRAPPING
+-		 * if wait_on_bit() was interrupted by SIGKILL. The tracer will
+-		 * not return to user-mode, it will exit and clear this bit in
+-		 * __ptrace_unlink() if it wasn't already cleared by the tracee;
+-		 * and until then nobody can ptrace this task.
++		 * This duplicates the check in check_ptrace_options() because
++		 * ptrace_attach() and ptrace_setoptions() have historically
++		 * used different error codes for unknown ptrace options.
+ 		 */
+-		wait_on_bit(&task->jobctl, JOBCTL_TRAPPING_BIT, TASK_KILLABLE);
+-		proc_ptrace_connector(task, PTRACE_ATTACH);
++		if (flags & ~(unsigned long)PTRACE_O_MASK)
++			return -EIO;
++
++		retval = check_ptrace_options(flags);
++		if (retval)
++			return retval;
++		flags = PT_PTRACED | PT_SEIZED | (flags << PT_OPT_FLAG_SHIFT);
++	} else {
++		flags = PT_PTRACED;
+ 	}
  
- 	return true;
-@@ -139,7 +134,7 @@ static bool try_step_up(struct tdp_iter *iter)
- 		return false;
+-	return retval;
++	audit_ptrace(task);
++
++	if (unlikely(task->flags & PF_KTHREAD))
++		return -EPERM;
++	if (same_thread_group(task, current))
++		return -EPERM;
++
++	/*
++	 * Protect exec's credential calculations against our interference;
++	 * SUID, SGID and LSM creds get determined differently
++	 * under ptrace.
++	 */
++	scoped_cond_guard (mutex_intr, return -ERESTARTNOINTR,
++			   &task->signal->cred_guard_mutex) {
++
++		scoped_guard (task_lock, task) {
++			retval = __ptrace_may_access(task, PTRACE_MODE_ATTACH_REALCREDS);
++			if (retval)
++				return retval;
++		}
++
++		scoped_guard (write_lock_irq, &tasklist_lock) {
++			if (unlikely(task->exit_state))
++				return -EPERM;
++			if (task->ptrace)
++				return -EPERM;
++
++			task->ptrace = flags;
++
++			ptrace_link(task, current);
++
++			/* SEIZE doesn't trap tracee on attach */
++			if (!seize)
++				send_sig_info(SIGSTOP, SEND_SIG_PRIV, task);
++
++			ptrace_set_stopped(task);
++		}
++	}
++
++	/*
++	 * We do not bother to change retval or clear JOBCTL_TRAPPING
++	 * if wait_on_bit() was interrupted by SIGKILL. The tracer will
++	 * not return to user-mode, it will exit and clear this bit in
++	 * __ptrace_unlink() if it wasn't already cleared by the tracee;
++	 * and until then nobody can ptrace this task.
++	 */
++	wait_on_bit(&task->jobctl, JOBCTL_TRAPPING_BIT, TASK_KILLABLE);
++	proc_ptrace_connector(task, PTRACE_ATTACH);
++
++	return 0;
+ }
  
- 	iter->level++;
--	iter->gfn = round_gfn_for_level(iter->gfn, iter->level);
-+	iter->gfn = gfn_round_for_level(iter->gfn, iter->level);
- 	tdp_iter_refresh_sptep(iter);
- 
- 	return true;
+ /**
 -- 
 2.56.1
 
