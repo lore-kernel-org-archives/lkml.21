@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378616;
-	b=bwLuOLmDVTG3ouQPnArDbEcGOBrk5kqNOkZ+JeW9RyNM7VZCPRKDtS3PtE2tfgf+HOlE
-	 bywGv75vck0ZoQm6jk6FzOgX/HE2abDRLFrg0MaEc4rY6iuTTZ11szOGi/zXKeS15D2sI
-	 zdQR8IaDpFM+hVT4taLb1tZp1eQAGhXNLEXik+rh8fqwb6EhMx3FQy/Nab9m7tNyPFRdb
-	 kszGXsyovCMwHzNZ/CiJGAHQEU6JldKv9LU4wKI/X8px3QM3Yz/1vhyuJYKnnL/tZfWBT
-	 naQvm3R5zBUexyJOzT3UCyALUsaKRj4f6iDwLdnc5XkfQlUc6ZKDiejPV831IPmnlww==
+	t=1796378710;
+	b=02kaCpywRfdVEgqaKQaKgWntIHaa+XVCI2WZQLyLwiD0aC3kbf3HxZcsV46N2SHmIELx
+	 NuZ45FMcEbMUKwzhoq/m6/rRsuGR3fZkiskNrOEHkXnQVVxOx7qfILs+7AMI7qZopQa60
+	 7pVY3jWjqO5REO158Oue0XvOtpNLVCrz2YTun1AOQWrUTW1YVGttjXQsB/UPKedC6dreN
+	 /OUZaDJYWfcg3+p0xwvANp4Z4e0g4vvCxS8FFwXeo0mdmZmZyCW2lAuKdDROfXpeCeoox
+	 T9dAhZxyPJMjv5/i7YTa914dw/9XiwfzndFKIEVb/YtWYAuZ/ywTWxZCRywlawJ7RSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=dRytX3F5tAzuXH2gsqH5nJKv4e1kapdlvBn371p6lp0=;
-	b=FSXwdgP+2xZ7w11MUoGSr0+3mYF02sxBbSpnL+HSr5PXQ+sx5OkjlkdPMlCzQwQblcuP
-	 4FXeIC4+XDYk1jW2kJIO+tgnHSTvtLYFdi/clVdCqW1i6gCsuBAF8LArpXvzJKt5MAiCW
-	 w60qsi9D2LKsyQGHSfoId4QsYwdoa7+7q4GigeaHg6CF95m/uNfTV560QePzfFLUfuGwg
-	 zr0/0H7sL+q9mPh3VAoL60Z+pEYic52jbJg/q8MmPRZR87sljG5SzR6Yop0jzR0pyZHyt
-	 ME/qEV7AZe0RJtDitEdU9Exnp3Sk4o2tfTffE74z2o8qUJJ8EYRvQHp7t5K6Aqh105w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378710;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gHzKSH2f487Sn3YH/tLOKdMqYAqLOYkdYB+M6KfqK4o=;
+	b=TyYXU66YEsUijbZnqUBuACk/CpebFJMoXKVT4WpnoF9ah0LkEzmy22y//Jh0SO/cock7
+	 c37NhW5GyJferBV9VGiPLbf1mBLb5IA8PssRJxaWVD++mBN0WCajj38+nsRKo6+H9sO3P
+	 Qu89jkMe4q6TfwXVq58+3LAtIKtdAdS9LfAstJVE31U0Jh58nKiIvAJR/RKP2ceRKrfHO
+	 xQiOD7hUXqongPENq2pm/7EsuGzu5lz2Y0VT0qwPdCCR/jomT9xz62+dwFSfi+rk5Ltyn
+	 N8cRib9VxqtLS0c6K6Cwopg1UtYT+kMwvhpkjVU/j2+8/5F9cNDyJ5MV8trz9BMt9hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D1Fwz/ff";
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=BLDU61ax;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b="HNf8/S5f";
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80842606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80842606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0084B606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0084B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D1Fwz/ff
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4c5d8c7f326so341172b6e.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:03:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378615; x=1796983415; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dRytX3F5tAzuXH2gsqH5nJKv4e1kapdlvBn371p6lp0=;
-        b=D1Fwz/ffAJBrq1D7o2LhNXUAs7h174rVm1XwTEaU03W2nUluipNLHceCNF/xPNzlos
-         /vIHUPOZ4UTj6LjAVIeywwG2t8cyN2JZPzYxI+vafu4/SraGUShnVxxoDLA7r6aaP+j+
-         WD40w6gy+FejVpyjnzUqYTc7ren+N3cDIptRvbofbSbN2XSr5puRWJRzlkWeSOPrPd4O
-         m/JxwEqOow/7Zksnb691Pc5t+zgAEgaE2R9WyS7pqMI7IV+6nuIK0aAtt0tMP0ECn1sp
-         K10RKjNc0hPI30iPHg5KCefV0xY2yQ3aBf31AN9kLnxLQYRFtjghGSmqCyAIMoYcWicf
-         kfzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378615; x=1796983415;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dRytX3F5tAzuXH2gsqH5nJKv4e1kapdlvBn371p6lp0=;
-        b=T0hlEB4uy4xSAsiU9dTstq82itTFiLk7lY9zDw0LCommxtyiAoXWkk6NmzKR4zjWPI
-         NazjG5wx/CIfwcqteylG5zYy5PbdvhwQ1x/DCm4a/NmRHXK6VxAvbUthUrBqc8iduwzN
-         yLDG4STRvIju/UTREhlxAXdCdHQ+1i58WZjEZwsgQzfJcYr2MmJJK9mslQPXcYRjwpQy
-         SY4DbdVLUQKiuKkiT2PFS4RzbXb/9OYjFf3MgcusOWE2zjhnhrYoG2pPcLRc51hlbiC5
-         9XbXaigXYyVLBmvQvr133MmAsHEByI08MK+2CAq+D0XFaiIJ5IR9TBleNnVHn0i2EEx5
-         UwIg==
-X-Gm-Message-State: APuU4Z9pElCOrf5mdfOsQi+UmgVHi5bJNX4/IELFIt0+lZ0i3q5jUkcO
-	xFBnsGkGQRnD1khgCogNk8AujCrWiN6ykLOrHAOCJPIpR4sgVEzIjaAT
-X-Gm-Gg: AZFdTZfu+Tq0anEEwRChRY80lQRvVrm+2T99orfPt33tAYH722UvKOrLK0xbVrXhAwr
-	4r+rBbEddZsX4J5oVbCRny95IXc+O3e0uMk0H+/WNnN4qr5KOpbtcwQDqiohujIAdGabjEn6hFk
-	u3qYQ1LAoRNOPcY2bl7tGC6tJATNv3E85Kw9H/GpqFklbZM2KKrxhfmPkN6y0hstu/aGzsR0Ul4
-	N+uejGwAYfiolHqsaS1pzyHIHJUkg2IEmzuWDvMba7Vc3dJp+uAls44HCjzqaFClZpqIQzVohRr
-	NDVAhisKEkdnatG2134KQeNA6UH2p+K0E5Hcl8v6y7uisd+ITd1OKdJUxfHVUaKkg1Yf40JswrI
-	nVooMLso6H31niaG9/24OtnuAAqy1u/1ap1375Pwb+68PCiSi7sEMt/zx4TF8f7va+oCPe8u7ol
-	xhJEFcyaRVpHi++u8qJatcIb2rcUbwRMaf822WFhkMJGeJMiqZygKD5LzQa0c3lz/yw3Bk5nQQh
-	/sYb2Z4hz/nhtHFvukQ56ZS7LD0aWXuqxvapO+4kptWT5Twi2Pc61R4bayWFxRO3QNO7mZesrZB
-	Rgbl0zTPgTW+kWDgj+lFTul8ojDjvGGZ1LjioVK0HVIuBfvhc2Sx+t223Nq+zntQKnCJg+YCllb
-	tNlNEFr8AqSHaRIt1HujIDs7nY0e3vbpaGuZwSpY/eKTp5unykf0WQXhMfGB+9L1pJZhWypf587
-	nfaR2dzfua/RyLVdvAnE4EaY5g7sFsFDwIgW/ma38MAevDVkWB7QICcjU=
-X-Received: by 2002:a05:6808:124e:b0:4f5:7723:4c9c with SMTP id 5614622812f47-57f207134b3mr1303912b6e.30.1796378615302;
-        Fri, 04 Dec 2026 02:03:35 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f750f13sm1172320b6e.16.2026.12.04.02.03.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:03:34 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 03:03:17 -0700
-Subject: [PATCH v14 8/8] serial: 8250: retain DMA resources when
- termination fails
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=BLDU61ax;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=HNf8/S5f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796378708; x=1796983508;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
+	 subject:cc:to:from:from;
+	bh=gHzKSH2f487Sn3YH/tLOKdMqYAqLOYkdYB+M6KfqK4o=;
+	b=BLDU61axyaL/EI8MYbdIS7KfrswqSh4MQB5lAvLVDeZv8jOFaC3ozRMgm1KWcvTP4Jc7EgySCNxvZ
+	 wZ9KzlWqsFs7CSxjWmZLsauaEQ7DrcoXV9cn8zKiYeM3ZLzj9HaLS3gAiesN7ud9+FFtbzx7KXRNST
+	 hAEs+DAyQpMl49XeRCXRW4ZJNpCar9g/m6EYg0ADq4tv6vrqjhMIvRxYI1YIJjmgl2XmDiotB9w4Bn
+	 ZwUX9egK+JTbiEpA9jtrSV1DJQTYZ+up2dEPHBSD5GWn8hqKcbJ9Us0HPdGBGRH9GAK4HlmoDhPE7S
+	 nbVqiPHeUa34xIMJFldydxQR0DOGMfA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796378708; x=1796983508;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
+	 subject:cc:to:from:from;
+	bh=gHzKSH2f487Sn3YH/tLOKdMqYAqLOYkdYB+M6KfqK4o=;
+	b=HNf8/S5fJAPXuuLS5HTOcUf52bc5papUr+Wl0KTVUxuGomW5biF99VMx8NdGscfigznkPzkOnyzDd
+	 1sIdyyWBQ==
+X-HalOne-ID: 2e162951-efca-11f1-8cd6-bf243b326965
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id 2e162951-efca-11f1-8cd6-bf243b326965;
+	Fri, 04 Dec 2026 10:05:07 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Andreas Hindborg <a.hindborg@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Yury Norov <yury.norov@gmail.com>
+Cc: Burak Emir <burak.emir@gmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>,
+	Igor Belousov <igor.b@beldev.am>,
+	"Claude Opus 5 . 5" <noreply@anthropic.com>
+Subject: [PATCH v2 1/2] rust: bitmap: add BitArray
+Date: Fri,  4 Dec 2026 11:04:28 +0100
+Message-ID: <20261204100429.228456-2-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204100429.228456-1-vitaly.wool@konsulko.se>
+References: <20261204100429.228456-1-vitaly.wool@konsulko.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,146 +95,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-dma-cancel-v1-v14-8-b691fec8097d@gmail.com>
-References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
-In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-serial8250_release_dma() ignores the return from dmaengine_terminate_sync()
-before freeing the coherent RX buffer, unmapping the TX FIFO and releasing
-the channels. If the provider fails to stop a channel, the DMAengine
-wrapper returns the error without synchronizing its callbacks. Hardware
-or a detached callback can then access the released storage and state.
+A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
+storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
+structure that is allocated anyway, with a length known at compile
+time, then needs a second allocation and a pointer to follow, or
+`unsafe` code that wraps an array with `Bitmap::from_raw()`.
 
-Checking the error and returning early would not preserve their lifetime:
-serial core frees the TX FIFO after the driver's shutdown callback returns,
-and port removal can then release the callback context as well.
+Add `BitArray`, an owned bitmap stored inline, which never allocates
+and dereferences to `Bitmap` like `BitmapVec`. Like `DECLARE_BITMAP()`
+in C, it is declared by its number of bits, with `bit_array!(nbits)`,
+and the number of words that store them is computed with
+`bits_to_longs()`, the equivalent of `BITS_TO_LONGS()`, so users don't
+depend on the size of `usize`.
 
-Require successful synchronous termination of both channels before
-releasing any DMA resources. Retry failed channels after a sleep outside
-the port lock, leaving channels that have already stopped and drained
-alone. Keep the shutdown gate and storage reservation in place throughout
-the retries.
+The type has the number of words as a second const parameter because
+computing it from the first needs `generic_const_exprs`; `new()` checks
+at compile time that it matches the number of bits.
 
-Start retries with a 1 ms sleep and double it up to one second. This
-makes short-lived failures responsive while bounding sustained retry
-activity; neither delay is a hardware timeout. Report the initial failure
-and ongoing failures with the elapsed time and current RX/TX error codes.
-Track the five-second progress-report interval separately for each
-teardown, so failures on different ports are reported independently.
-Report recovery once both channels have stopped and drained.
-
-A permanently failed DMA engine blocks close or removal. This deliberately
-retains the buffers, mappings, channels and callback context until the
-provider can establish that they are no longer in use.
-
-Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+Tested-by: Igor Belousov <igor.b@beldev.am>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- drivers/tty/serial/8250/8250_dma.c | 48 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 2 deletions(-)
+ rust/kernel/bitmap.rs | 129 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
 
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1d7c3c5b7564..0719fd4c3129 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -578,6 +578,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
+diff --git a/rust/kernel/bitmap.rs b/rust/kernel/bitmap.rs
+index 610d565535cc..35b1f542830d 100644
+--- a/rust/kernel/bitmap.rs
++++ b/rust/kernel/bitmap.rs
+@@ -320,6 +320,135 @@ pub fn fill_random(&mut self) {
+     }
  }
- EXPORT_SYMBOL_GPL(serial8250_request_dma);
  
-+static void serial8250_terminate_dma(struct uart_8250_port *p)
-+{
-+	struct uart_8250_dma *dma = p->dma;
-+	unsigned int delay_us = 1 * USEC_PER_MSEC;
-+	ktime_t start = 0, last_report = 0;
-+	bool first = true;
-+	int rx_ret = 0, tx_ret = 0;
-+
-+	/*
-+	 * Shutdown cannot return while DMA owns storage or callback state:
-+	 * serial core frees the TX FIFO afterwards, and removal frees the port.
-+	 * Retain both channels and retry outside the port lock. A permanently
-+	 * failed DMA engine therefore prevents teardown from completing.
-+	 */
-+	do {
-+		if (first || rx_ret)
-+			rx_ret = dmaengine_terminate_sync(dma->rxchan);
-+		if (first || tx_ret)
-+			tx_ret = dmaengine_terminate_sync(dma->txchan);
-+		if (rx_ret || tx_ret) {
-+			ktime_t now = ktime_get();
-+
-+			if (first) {
-+				start = now;
-+				last_report = now;
-+				first = false;
-+				dev_err(p->port.dev,
-+					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
-+					rx_ret, tx_ret);
-+			} else if (ktime_ms_delta(now, last_report) >= 5 * MSEC_PER_SEC) {
-+				dev_err(p->port.dev,
-+					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
-+					ktime_ms_delta(now, start), rx_ret, tx_ret);
-+				last_report = now;
-+			}
-+			fsleep(delay_us);
-+			/* Retry promptly at first, then limit sustained retry activity. */
-+			delay_us = min(delay_us * 2, 1 * USEC_PER_SEC);
-+		}
-+	} while (rx_ret || tx_ret);
-+	if (!first)
-+		dev_info(p->port.dev, "DMA termination recovered after %lld ms\n",
-+			 ktime_ms_delta(ktime_get(), start));
++/// Returns the number of `usize` words needed to hold `nbits` bits.
++///
++/// This is the Rust equivalent of the C `BITS_TO_LONGS()` macro.
++#[inline]
++pub const fn bits_to_longs(nbits: usize) -> usize {
++    nbits.div_ceil(usize::BITS as usize)
 +}
 +
- void serial8250_release_dma(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
-@@ -587,9 +632,9 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 
- 	cancel_work_sync(&dma->tx_flush_work);
- 	cancel_work_sync(&dma->rx_flush_work);
-+	serial8250_terminate_dma(p);
- 
- 	/* Release RX resources */
--	dmaengine_terminate_sync(dma->rxchan);
- 	scoped_guard(uart_port_lock_irqsave, &p->port) {
- 		dma->rx_running = 0;
- 		dma->rx_terminating = false;
-@@ -601,7 +646,6 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	dma->rxchan = NULL;
- 
- 	/* Release TX resources */
--	dmaengine_terminate_sync(dma->txchan);
- 	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 			 UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	dma_release_channel(dma->txchan);
-
++/// Declares the type of a [`BitArray`] of `$nbits` bits.
++///
++/// This is the Rust equivalent of the C `DECLARE_BITMAP()` macro: the bitmap is declared by its
++/// number of bits, and the number of words that store them is computed with [`bits_to_longs`].
++///
++/// # Examples
++///
++/// ```
++/// use kernel::bitmap::{bit_array, BitArray};
++///
++/// struct Foo {
++///     map: bit_array!(100),
++/// }
++///
++/// let foo = Foo {
++///     map: BitArray::new(),
++/// };
++/// assert_eq!(100, foo.map.len());
++/// ```
++#[macro_export]
++macro_rules! bit_array {
++    ($nbits:expr) => {
++        $crate::bitmap::BitArray<{ $nbits }, { $crate::bitmap::bits_to_longs($nbits) }>
++    };
++}
++pub use crate::bit_array;
++
++/// An owned bitmap of `NBITS` bits, stored inline in `LONGS` words.
++///
++/// Unlike [`BitmapVec`], it never allocates, so it suits bitmaps whose length is known at compile
++/// time and that are embedded in other structures. See [`Bitmap`] for available methods.
++///
++/// Declare it with [`bit_array!`], which takes the number of bits only and computes `LONGS`,
++/// rather than by naming `LONGS`, which depends on the size of `usize`.
++///
++/// # Examples
++///
++/// ```
++/// use kernel::bitmap::{bit_array, BitArray};
++///
++/// let mut b: bit_array!(100) = BitArray::new();
++///
++/// assert_eq!(100, b.len());
++/// b.set_bit(3);
++/// b.set_bit(99);
++/// assert_eq!(Some(3), b.next_bit(0));
++/// assert_eq!(Some(99), b.next_bit(4));
++/// assert_eq!(Some(99), b.last_bit());
++///
++/// b.clear_all();
++/// assert_eq!(None, b.next_bit(0));
++/// ```
++///
++/// # Invariants
++///
++/// `LONGS` is `bits_to_longs(NBITS)` and `NBITS` is at most [`BitmapVec::MAX_LEN`]; both are
++/// checked at compile time by [`BitArray::new`].
++pub struct BitArray<const NBITS: usize, const LONGS: usize> {
++    /// Storage of the bitmap.
++    words: [usize; LONGS],
++}
++
++impl<const NBITS: usize, const LONGS: usize> BitArray<NBITS, LONGS> {
++    /// Constructs a new [`BitArray`] with all bits clear.
++    ///
++    /// Fails to build if `LONGS` is not `bits_to_longs(NBITS)`, or if `NBITS` is greater than
++    /// [`BitmapVec::MAX_LEN`].
++    #[inline]
++    pub const fn new() -> Self {
++        const {
++            assert!(
++                LONGS == bits_to_longs(NBITS),
++                "LONGS must be bits_to_longs(NBITS); use bit_array!()"
++            );
++            assert!(NBITS <= BitmapVec::MAX_LEN, "NBITS is greater than MAX_LEN");
++        }
++        // INVARIANT: Checked above.
++        Self { words: [0; LONGS] }
++    }
++
++    /// Returns length of this [`BitArray`].
++    #[allow(clippy::len_without_is_empty)]
++    #[inline]
++    pub const fn len(&self) -> usize {
++        NBITS
++    }
++
++    /// Clears all bits of this [`BitArray`].
++    #[inline]
++    pub fn clear_all(&mut self) {
++        self.words = [0; LONGS];
++    }
++}
++
++impl<const NBITS: usize, const LONGS: usize> Default for BitArray<NBITS, LONGS> {
++    #[inline]
++    fn default() -> Self {
++        Self::new()
++    }
++}
++
++impl<const NBITS: usize, const LONGS: usize> core::ops::Deref for BitArray<NBITS, LONGS> {
++    type Target = Bitmap;
++
++    #[inline]
++    fn deref(&self) -> &Bitmap {
++        // SAFETY: `self.words` is an initialized array of `bits_to_longs(NBITS)` words, so it
++        // holds `NBITS` bits, `NBITS <= MAX_LEN` by the type invariants, and the array lives as
++        // long as the returned shared borrow of `self`.
++        unsafe { Bitmap::from_raw(self.words.as_ptr(), NBITS) }
++    }
++}
++
++impl<const NBITS: usize, const LONGS: usize> core::ops::DerefMut for BitArray<NBITS, LONGS> {
++    #[inline]
++    fn deref_mut(&mut self) -> &mut Bitmap {
++        // SAFETY: As in `deref`, and the returned borrow of `self` is exclusive.
++        unsafe { Bitmap::from_raw_mut(self.words.as_mut_ptr(), NBITS) }
++    }
++}
++
+ impl Bitmap {
+     /// Set bit with index `index`.
+     ///
 -- 
-2.53.0
+2.39.5
 
