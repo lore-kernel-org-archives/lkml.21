@@ -1,87 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400797;
-	b=38H1QRGR1iKf+uqc80WX/2o34z98mJhaos7neqLHjveo5KyHUCybPwA2qtdVdnCoTlvJ
-	 uEMZ7o+X8FsZ5UVitD2C3EMpwgqs9TAUYOFUuwYp2ovIXZ3CjLuJVCBYwYNjrA3qXcZw+
-	 0X3Kv+7ur1pVHeZh8eczdcVw9BeVw0nNI3PkCTrFEoVtrVb0aZFsv/hP66tyZG0r4P4Wp
-	 MOG+zIwuzlTLsBEJb0bEDjugwhNfzns+XFnlAvimWI/MZPND59xL8AuM1+/iV4jxuour0
-	 MUk3vpS00KHW1BGi6rsSjyrknkc+cjyPbdgBHOvdndrmn5t9KpytcS8OCpC+tOfEPvQ==
+	t=1796400814;
+	b=eYkv/4ejNokwfOYthpw1nz2BAUF8Eido/ZJsXmxDjmubHC2d25G+FtGMuBIMcjGArORR
+	 Ep4UC7Y/5z5AS9PY0JU8v2OGXIjCXwOtlBktyY/hP+mtwSiGAYG84+wA8lgBHIohyFDkm
+	 +ugCCcx9bo5sLKH1ZSHq1arY4wH2lpbWcwn7RAk7twCLi2cNyA9GrJdNkIugPUx1S1lnF
+	 MPczXu7eSdP1Gv456xkk97r0Ziu1rxcjnK1aHQaArLZ5YPiabEzPmt+8+DbUI1ppDM7Xl
+	 QyWio3l7xJz1IWLkeWJ/3IHcVDShBr2Tdql5xy3WlqC3RdGNueE+chm/Qyiv9aA4b5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400797;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=f6f3ZJFYnJ8aIlWztNLOY1DhgPLYPJ5GCQo0SbAAdcg=;
-	b=rWSmCXsO7cDA5DR3wC+gnAcvE5KNP45dMQfre7oxVsft2+1EV2uhAiTHFr/Dlhwl1KMn
-	 pRTUiEnKsQ1RtwkyTZ/wMjznrKFcuV7MiJoDUAnOdEMcmBf6vNXxEgIR26amaPzYxF5Rn
-	 q1NbedYtvCN3UN5Tn+VkQfb8nXH7hgfhWixhvuo3YLVhZRTZ4xvHufzm79oCHMALiDTA3
-	 +N5ZdGsRtVF3Yc+6JSjga2pkplSj8HVTTc4hpG0DGkL97lXvYvlzdPFVpdj4QMWpcgKnN
-	 KGK0sety2O32DOGxX7rq9tj/O9wffG0ZfUj7u4FXaOjiXsvYAA19suuUlVWCa8xxNhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400814;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=CJQbzePNDCWbGjXLyGhkJShyLUPs33KTwgNwyZ/cIE4=;
+	b=pJjaobrkgOljUTLkjeJEcyVQXCtN+lW85WV5J2DxdSMTfSasbwpa2cNKWFqbORHch6cL
+	 AkqLz0H8E3ldHSlmdjHYVZV4jJce3n2Gr37QbUYuxE4ug4fA36qBc6xU7tpbQ50Z/YqbL
+	 p5JHHkCFBOrYe5dZW4Mg/Oz/xDF/Gc57uj9lIRfUQn2RGdTNcFbkOaflWfC9XNgvhZmlH
+	 1Wcknv/Wdj/U3k+yNpmJKPL65feZn0P9ZM78/ULsclXcqcJY/o4lV5X9pbpaus1lHni96
+	 8DzhrfXqwSxLHfZ8HNuhavnvizK8Or6iL0DyBAyh9eoLHyKSec6rNrz2BHQTWtNOAMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xuviceu3;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D48606A322;
-	Fri,  4 Dec 2026 16:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D48606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xuviceu3
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FVdqH3647087;
-	Fri, 4 Dec 2026 08:13:01 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=f6f3ZJFYnJ8
-	aIlWztNLOY1DhgPLYPJ5GCQo0SbAAdcg=; b=Xuviceu3S8ncPSQL2IlxI+LL9f1
-	oJ+J+1IgNm8zSjnDNiceuErP59pCBj8dEexoW4lNICvCJINItQUXwOLcQZlKfWS4
-	3nTLizYHKra6fQKZ0q8sgtr2fxASZcgMT7C70kyMvk7x6ebR9IBfojBKdUAmcFRx
-	gYdWyyACkNXvVWI8bhJkTft89EOMdEeFdLQr0zkQpTFHr/87PcK3FpSwWuQCPEFN
-	DjSHhVwaXOLANypB7P5rx618j7TSvBCbNhqxVuGdcXqODE8pvOPH5zm6ah2EYVGs
-	Wh3OPpVh7xQKM2Hjz+33DilYWWnDzaUVYbeFgqN8TBwWv5lbyD3I9pmXO7w==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7kbdf5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Fri, 04 Dec 2026 08:13:01 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Fri, 4 Dec
- 2026 16:12:59 +0000
-Date: Fri, 4 Dec 2026 08:12:59 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Andrew Stellman <bugs@stellman-greene.com>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?=
-	<eperezma@redhat.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        "David S.
- Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>, <virtualization@lists.linux.dev>,
-        <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net v2] vsock: wait for EOM before reporting SEQPACKET
- readable
-Message-ID: <axLmi9eWHBtpHqYx@devvm29614.prn0.facebook.com>
-References: <20261203184926.10262-1-bugs@stellman-greene.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08A9D606A32F;
+	Fri,  4 Dec 2026 16:13:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A9D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=CJQbzePNDC
+	WbGjXLyGhkJShyLUPs33KTwgNwyZ/cIE4=; b=KgSUNTPSl/cT01xsW5RNujNKXf
+	6Hi4YX/yPkO1mA6204OzNiDEAycppaymWqaR6y0L0aow3cs4dlSVbgC4Zuzvlf4d
+	P5Hv/VpnBp3DV8R7fhxHUJEFU3jr98WBNFprlkfl3pVUJgLlnjwVT2khif/uNDmD
+	JzubgL3OIlCZilh+0=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmLwKn5hJrcTeNAg--.43756S2;
+	Sat, 05 Dec 2026 00:13:27 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: line6: Fix endless MIDI transmit loop on closed substream
+Date: Sat,  5 Dec 2026 00:13:27 +0800
+Message-Id: <20261204161327.16858-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,112 +58,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261203184926.10262-1-bugs@stellman-greene.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXxOG1xNeDh1eP
- LKnHC2Y4wKZH1oh50PK/SlomG28txDlqRZTV1R5iwoAz7ikdDvgyqAGf1S/Pm/5QdYuelOPGDMr
- FxPJS+0V8j4stX/EbAxKXdtPcQnkp+cu9vyOq6C2q7PtGxS6SCIwQSmu6KQm0OM/sAYJZ0hI2lq
- ZgypIQYVWwoq9mGO4lZsBUuDLPcZbgUHUdlvIu3DXqdhjIW0mW0jfNcarwO7KxrO2smpdpHcXUu
- +aMl00U8See6xgJmPknta1pyffc2+2Bz7tME2pSskq1wE0+JQvQjR5LiEsRxJGoN086k70OxUyV
- MQDK6CwrD7FFIyqmIk6veyAVODu1G5Oab7DyQ2dQ4u1ryJxNHg2cxxJhU3eWlMf6Q9S37EHP44l
- sKkmc3oGfBA2LF50jAmzOD1/NUNumzqZIUi6m00uLLko1YtKYLtNjsglvWBpnxF92f554hJTYMm
- erUe8YPPujUUwn5sm1g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXzrbzH1ssTTuC
- sQTEd8r3asynbFcCy+0u7EQH8qL90TdYiGEOZIg2SVtsLUSKmMPaTYbOVG4zIRelyjM4TX0ngz2
- D6Ls2JSVPlkX1yNFSfJdJkrnXYw6Uaw=
-X-Proofpoint-ORIG-GUID: I07lFZNoR47wSh05dbCYKB8pLSfVE1Z6
-X-Proofpoint-GUID: I07lFZNoR47wSh05dbCYKB8pLSfVE1Z6
-X-Authority-Analysis: v=2.4 cv=WbGZ+EhX c=1 sm=1 tr=0 ts=6b12e68d cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8
- a=9FA5dTSvAAAA:8 a=NEAV23lmAAAA:8 a=YigiNSlBuZtaj2V3Du4A:9 a=CjuIK1q_8ugA:10
- a=SJrKH111sO7Rm7Y-nST0:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmLwKn5hJrcTeNAg--.43756S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7AFWxKFyDKF4UZF4xKr4UArb_yoW8tF1xpF
+	WrKry5KFyDtrn8uayDtanagr17Za18t3srKryUJwn0vF15X3ZakF40q3WY9rWakFW09r9F
+	vayqyr9xGayjkw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JF
+	I_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUssjjUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sS2c0JAwAAs+
 
-On Thu, Dec 03, 2026 at 01:49:26PM -0500, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> For SOCK_SEQPACKET, virtio_transport_notify_poll_in() and
-> vsock_data_ready() check the number of queued bytes, so poll reports
-> the socket readable and blocked poll and epoll waiters are woken before
-> the packet carrying EOM has arrived, while a nonblocking recv still
-> fails with -EAGAIN. Check for a complete message instead in both
-> places. SO_RCVLOWAT then no longer affects SEQPACKET poll results or
-> data-ready wakeups.
-> 
-> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-> ---
-> v2: Also skip the data-ready wakeup for an incomplete SEQPACKET
-> message, as Bobby Eshleman suggested, and drop the comment from v1.
-> v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
-> 
-> Tested on net 90ae4042bd9f (7.4.0-rc4) in an arm64 QEMU guest with KASAN
-> and vsock loopback: with a test-only three-second gap before EOM, poll
-> and epoll reported readable while recv failed with EAGAIN in 12/12
-> samples on plain net and 0/12 with the patch; with SO_RCVLOWAT=4096,
-> a blocked poll or epoll woke for a complete 26-byte message with the
-> patch and stayed blocked until the test's timeout on plain net; and
-> vsock_test ran IDs 0-43 on both local peers, with both exiting 0.
-> 
-> Found with Quality Playbook
-> (https://github.com/andrewstellman/quality-playbook) running Claude
-> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
-> 
-> A reproducer is available on request.
-> 
->  net/vmw_vsock/af_vsock.c                | 3 ++-
->  net/vmw_vsock/virtio_transport_common.c | 5 ++++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 1d7d53542724..d403d3226ef8 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
-> @@ -1117,9 +1117,10 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
->  
->  void vsock_data_ready(struct sock *sk)
->  {
-> +	int target = sk->sk_type == SOCK_SEQPACKET ? 1 : sk->sk_rcvlowat;
->  	struct vsock_sock *vsk = vsock_sk(sk);
+line6_midi_transmit() moves data from the rawmidi output buffer into the
+driver's MIDI buffer in a loop:
 
-I don't love this ternary in the var assignment. Any chance we can do
-something like this? (untested):
+	for (;;) {
+		...
+		done = snd_rawmidi_transmit_peek(substream, chunk, req);
+		if (done == 0)
+			break;
+		line6_midibuf_write(mb, chunk, done);
+		snd_rawmidi_transmit_ack(substream, done);
+	}
 
-	struct vsock_sock *vsk = vsock_sk(sk);
-	int target = 1;
+snd_rawmidi_transmit_peek() returns -EBADFD when the substream has been
+closed or its runtime released, but the loop exits only on a zero return.
+line6_midibuf_write() turns the negative length into a no-op and
+snd_rawmidi_transmit_ack() fails without advancing the buffer pointers,
+so the loop spins forever.
 
-	if (sk->sk_type == SOCK_STREAM)
-		target = sk->sk_rcvlowat;
+That state is reachable when userspace closes the rawmidi output while a
+MIDI URB is still in flight.  snd_rawmidi_drain_output() skips the
+driver's drain callback when the wait is interrupted by a signal, and
+line6_midi_output_close() does not stop pending URBs.  When such an URB
+completes, midi_sent() calls line6_midi_transmit() for the already closed
+substream, and the CPU stays in the URB completion softirq without ever
+reporting a quiescent state.
 
->  
-> -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-> +	if (vsock_connectible_has_data(vsk) >= target ||
->  	    sock_flag(sk, SOCK_DONE))
->  		sk->sk_data_ready(sk);
->  }
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index 1e762a480df4..7baab79d5808 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
->  				size_t target,
->  				bool *data_ready_now)
->  {
-> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-> +	else
-> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
->  
->  	return 0;
->  }
+Break out of the loop on any non-positive return, treating a negative
+error as "no data left", as was already done for the receive path in
+commit d683469b3c93 ("ALSA: line6: Fix endless MIDI read loop").
 
-The rest LGTM.
+Fixes: 463a20fd3481 ("ALSA: rawmidi: Check stream state at exported functions")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ sound/usb/line6/midi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best,
-Bobby
+diff --git a/sound/usb/line6/midi.c b/sound/usb/line6/midi.c
+index af01b649393c..9a0234834eaa 100644
+--- a/sound/usb/line6/midi.c
++++ b/sound/usb/line6/midi.c
+@@ -48,7 +48,7 @@ static void line6_midi_transmit(struct snd_rawmidi_substream *substream)
+ 			   LINE6_FALLBACK_MAXPACKETSIZE);
+ 		done = snd_rawmidi_transmit_peek(substream, chunk, req);
+ 
+-		if (done == 0)
++		if (done <= 0)
+ 			break;
+ 
+ 		line6_midibuf_write(mb, chunk, done);
+-- 
+2.34.1
+
