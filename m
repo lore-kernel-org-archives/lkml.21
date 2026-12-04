@@ -1,87 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367824;
-	b=jrj1I9g5lxDz2ieKGGUZkTQTMG3A0Fxgp82DfOOGfhuHRKO5TPfw3O+Rroghl8cJiYDf
-	 mwxJkXqPjre4rUSVXOQigPcccR+de6ow+04aXy13tzwSAkx3COPuAadNeOvRC+yjVVsww
-	 l1t66Vf7NDvBE8HnMt86zZ4ABvZFSjajptBS5ORzZxQNrC0IjSaxOTEA0l38lw/ES+VGy
-	 Mv+VzCWUwNpFhwnRJMMpOXdafLSWXEr/0tC311BGLLkXu1M7nC/p8M6PeyuZM+wJn2jP/
-	 JcGfVeGpaTTk1/bD/o2P2t2Vdr+W9bLfMiaUVwHmJS1/R2wzO83oOthH69Fn1XF7gJQ==
+	t=1796368276;
+	b=m1bjN29z/31RCKFOnOm3r0S2mY1Q4NTqQXPJZ/hbrDxpHJA6eixGY7qV1Nza6D8W5CIw
+	 3mjo8QEgPnh8PTOpGj4gS7LQCytbwJRj84Dx94gYemMjlshhUpLY88I8CC0CzHM7n/hQQ
+	 3phV7qwkgDKhgp4sWQpUWJz2Slxtk6k6PEZhj1y8WpiMuL4RM3UO8fjfEpnJfabLY7CKY
+	 KG8CPJqBkhLKag6CstrBdQ70n2HsrhH1ADyyuSnrsaWf76toQyZmX94+rblUb6NW4Oth1
+	 czeU2BqwpSeCRY2uPyk4IrDpt9ppydqTYiEGBHSc/Cpy2k3dBbkroZHDhxprjHnCQ+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=50KvONIMHBvyKrgUmpfVOVUPS2S+2VSgvO9Jm9X1+q4=;
-	b=vbAY2EFkPvN3WgjCAtJ0mnDF87A2VxlQl1hai+b3bvgU8uIG6IBrT+Ui3RIIqAL5bOJm
-	 PoyeiJU/PLrLhyppquu8vkuNORp9/Hhfu6QquQiEk6TlMiL7mZ25NKu0P65Fhy5WpjGSa
-	 HXfvFra7p7QV7BsD7MlOjrf33JANKULK89M0V487OSTkwGNvkXe52MADkYal24zVeXcvz
-	 3Fuj3CLJVFFBIhIieEXHtVucO0I1JM1xh4SQy5cZWRTzw0FEEljUCZ0J/S6F1A1sVXpjk
-	 igVdJOGiWAbU54+49i2BYd/G0ii+D9BmQ0qZm//5cjH7Xp1M7VFW2Zyfa3w9UhBMokg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368276;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=RRlKUGc1LfOVr6+HlCnuq2nrEEXDATU3x74dCIQd8fY=;
+	b=ZEOVEZevvxtXt287JwZiLQ+icl4vxEYosA4UuRxFQ0BmhDBE0Tv19tlWh9E03iPcd6eU
+	 ZffVaVhcHEo/sWlNqMGBd9iF1DdyuBCZ4Mz3CDKtxmGs7j9+zozy/3/ocEZD9iC/ESbVr
+	 Wu83nYIMDwdehgar2647d28Ly4HzxdG8L9A0MFj8hMmYvjNhixV3ZLYfXXKio/jp6lJ2u
+	 fxIutRqWYtewaVLiNBmwmbKL86gV+9AQr5oSEBzpE0Ict4eTyFqi4LAu2ukDir7vXueXn
+	 rvzV0NdTPbQM92GRs560LAlijKJLM+jOVWusgbTecKnXatZ1cHGu+G0qbcddoVIHqkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHht2EHU;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E88606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E88606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHht2EHU
-Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f1900fdf04so2319235ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:03:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796367823; x=1796972623; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=50KvONIMHBvyKrgUmpfVOVUPS2S+2VSgvO9Jm9X1+q4=;
-        b=gHht2EHUiI2VPPQKFeij6pSssYI9Igb8BAtQAB8UFwcNfnkPnHUHC7BC7OqPfdVfQF
-         d8D2NOukAGXrAk9wvQAVdT+wvvliPLmwo0MFYDjjtcAfmM70u8hAGl0bd6kVLqOSlhZH
-         Mn+Ka0NCkpJyUjFh4PhYMYj/FyuKAlWwwHonmRrj7PFzr6RKwQ7K+wtGXBH6wG+L6xVm
-         WeIyxggNx9ExvM8uMcRYyw3XTBRjKen7AZ7ncajbfWXbjjVn2gmpaJ7n8ONCz4Qr+6/O
-         E4zAVMEgLCOJyiP7rDsag1XUBLpFIbbM8buwkbOL/IdQ0EsKaNMU3EZd6H+fdFPkTgVP
-         +kwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796367823; x=1796972623;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=50KvONIMHBvyKrgUmpfVOVUPS2S+2VSgvO9Jm9X1+q4=;
-        b=JlNU2OC0DvDo326ZsPra5jlq/h103jnHY2MWGP2roOewwTdWWN4788MHjdDvrSGA7q
-         tEzNKaRVMXnLSAChMWPt7aiG+1aplyfOm9cFHNq1EDHyH7/O1AqhVFmvG3R4YkeY0AT9
-         TJNgIU7+NbFfsT1jBsscEkxT4kZ6hl0AE6L1hVr+Prldu9pPamW51caGtH4tAyFJKTEK
-         BM107RN8Vw8OeO33f51vHHACAViFYXr/9YJiet3gisGsvZQ9dNHzuzjeNQ2YTjyEjeQg
-         97J9NiISN9kKIAiblqTA7SEGa4lzTR2ERplqQTIgjENgw2VIfOfW5VpuLdSsD302ktMf
-         dy4g==
-X-Gm-Message-State: APuU4Z/HuD0jETV2ubCuPk7ZTIidD5nrO3v7NUwbmLJLBKti8q1FREaE
-	ASSwmmixfORblPUTYV/BBf/3cSMABuxbRngqYxiXYOG0kw750okCgBFs
-X-Gm-Gg: AZFdTZfUofiohbOtmkOfMVjEQRAdo9IwiJrb7CnwfqHxaDfq7UWpWWFD2YYsbfGORfj
-	x2tipH3him4Q3SWQz7wwbO0E1v3ihNTr7pBKvxAcfZbo5lGHK+oVI/uMErjLyNJt9wvTL9Mryl8
-	9fa6c849DA5/zZlN0dvfLnuMz7j2RpHA+uheQE5MM6iuCSGNIRIBfTnzQfaWpGYxHSt7IgJr1rF
-	mnbBXZtIMm59ZfFoFeM+dqZ3tA7xrV4kgWsaz29oMDYRX/ud1Mp37DHMX3xEv8BaBWRjedEnm1h
-	feeEy6yxbi4bs8gEdZSi3cd+zEncNxTux21wCm++1KQHopOEFmI5XeUHU3Hv49Cz9jere/lCcex
-	kfRPeimGXqtDBrfWnAy47eMsu77bCcdKYk/KaFJyrUBjFAI9K1j+Ozz2Ua+K23e7zAIHyajOsk6
-	xbVGeliS4pqRXcennuvgCQq7C7MyN4byYWqYrmIEluDoEk5Ca0pxmVoFJFH2qLXnOqP3I8Z0SE5
-	il8fiZ+mcn7S/9VMAzJBfA8doc1ZYE5kB/ZHfvv9jWUHWlt9IXNUyCJUyZHt31HG/MiG8UuME2q
-	grRwObzKt5nZ+GDmkF6TFsGSe9S7cdlsKXwN76TWK3K85pmrqaKJ2vZ1fy6M8+aRCPvfVtFMNMl
-	4J958hvDldJlZqMNtYCYY9KgXHBfoTT0zVA9c0zfkO09Xj3tQq1H146ix9kG0SA==
-X-Received: by 2002:a17:902:ec8b:b0:2ed:2e3a:1fa4 with SMTP id d9443c01a7336-2f1ba2569b3mr10792615ad.62.1796367822738;
-        Thu, 03 Dec 2026 23:03:42 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7963436sm6175925ad.64.2026.12.03.23.03.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:03:42 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 04 Dec 2026 04:47:59 +1100
-Subject: [PATCH] mm/damon/core: preserve deadlines when tuned intervals are
- unchanged
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB5E4606A334;
+	Fri,  4 Dec 2026 07:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5E4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8Dxl7WQZxJrYqklAA--.12099S3;
+	Fri, 04 Dec 2026 15:11:12 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJCxPs+NZxJreWc5AA--.46370S2;
+	Fri, 04 Dec 2026 15:11:10 +0800 (CST)
+Subject: Re: [PATCH v1 0/4] LoongArch: BPF: Support instructions array,
+ indirect jumps and calls
+To: George Guo <dongtai.guo@linux.dev>
+Cc: chenhuacai@kernel.org, hengqi.chen@gmail.com, loongarch@lists.linux.dev,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ George Guo <guodongtai@kylinos.cn>
+References: <20261123043907.20225-1-yangtiezhu@loongson.cn>
+ <20261204065654.13835-1-dongtai.guo@linux.dev>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <676ea3e3-ae42-bcd9-b201-2bb575255e9d@loongson.cn>
+Date: Fri, 4 Dec 2026 15:11:09 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,48 +56,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+In-Reply-To: <20261204065654.13835-1-dongtai.guo@linux.dev>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-damon-preserve-tuning-deadlines-v1-1-fc3aca86a76f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02NQQ6CMBBFr0Jm7cTSGGu8inFR2imMwcG0hZAQ7
- m6LG5dv8ub9DRJFpgT3ZoNICyeepEB7asANVnpC9oVBK31ttbqgt+9J8BOpPC6EeRaWHj1ZP7J
- QQqPI34J2xlCAUilm4PVYeDx/nObuRS7XbDU6mwi7aMUN9XQMnFly6dvxr1w92PcvFlSwkLMAA
- AA=
-X-Change-ID: 20261204-damon-preserve-tuning-deadlines-70ed8f2c77ef
-To: SJ Park <sj@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- damon@lists.linux.dev, linux-mm@kvack.org
-X-Mailer: b4 0.16.0
+X-CM-TRANSID:qMiowJCxPs+NZxJreWc5AA--.46370S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7CrW7XFyfGF47Gry3tF47GFX_yoW8tF48pa
+	93Za9FyrWqk3WfuayDua48Cr1rX3Z5trsrG3WrKry5Jr1DA3W5CryxWw1qgF90gr4DAw1f
+	t39aqayjqasxZabCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUB2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	XVWUAwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxk0xIA0c2IEe2xFo4CEbIxvr21l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU4s2-UUUUU
 
-kdamond_tune_intervals() calls damon_set_attrs() even when clamping or
-rounding leaves the sampling and aggregation intervals unchanged. This
-restarts the ops update and DAMOS apply deadlines. Repeated same-value
-tuning can keep deferring longer update and apply intervals.
+On 12/4/26 2:56 PM, George Guo wrote:
+> On 2026/11/23 12:39, Tiezhu Yang wrote:
+>> Tested with the series of BPF selftests, here are the test results:
+>>
+>> $ sudo ./test_progs -t bpf_insn_array | tail -1
+>> Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+>>
+>> $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+>> Summary: 2/14 PASSED, 0 SKIPPED, 0/0 FAILED
+>>
+>> $ sudo ./test_progs -t callx | tail -1
+>> Summary: 6/89 PASSED, 6 SKIPPED, 0/0 FAILED
+> 
+> Tested the whole series on Loongson-3C6000. These tests are skipped on
+> LoongArch upstream, so I added LoongArch to the arch checks in
+> bpf_insn_array.c, callx_func_ptr_map.c, callx_rodata_lskel.c,
+> verifier_callx.c, verifier_callx_rodata.c and verifier_gotox.c locally:
 
-Return early when both intervals are unchanged.
+Thanks for your testing.
+Here is the related BPF selftests patch series, which needs to send v2
+once jit patches are in bpf-next tree, maybe after the next rc1, but
+can be used to test:
 
-Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
- mm/damon/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+[PATCH bpf-next v1 0/3] selftests/bpf: Enable instructions array, 
+indirect calls tests for LoongArch
+https://lore.kernel.org/loongarch/20261123045008.23691-1-yangtiezhu@loongson.cn/T/#u
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 946b28440dff..b3283292c289 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2429,6 +2429,9 @@ static noinline_for_stack void kdamond_tune_intervals(struct damon_ctx *c)
- 	new_attrs.aggr_interval = new_attrs.sample_interval *
- 		c->attrs.aggr_samples;
- 	trace_damon_monitor_intervals_tune(new_attrs.sample_interval);
-+	if (new_attrs.sample_interval == c->attrs.sample_interval &&
-+			new_attrs.aggr_interval == c->attrs.aggr_interval)
-+		return;
- 	damon_set_attrs(c, &new_attrs);
- }
- 
+>    $ sudo ./test_progs -t bpf_insn_array | tail -1
+>    Summary: 1/20 PASSED, 0 SKIPPED, 0/0 FAILED
+> 
+>    $ sudo ./test_progs-cpuv4 -t gotox | tail -1
+>    Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+> 
+>    $ sudo ./test_progs -t jit_insns,jit_insns_blinded | tail -1
+>    Summary: 2/47 PASSED, 0 SKIPPED, 0/0 FAILED
+> 
+> With CONFIG_ARCH_STRICT_ALIGN=n:
+> 
+>    $ sudo ./test_progs -t callx | tail -1
+>    Summary: 4/77 PASSED, 0 SKIPPED, 0/0 FAILED
+> 
+> With CONFIG_ARCH_STRICT_ALIGN=y:
+> 
+>    $ sudo ./test_progs -t callx | tail -1
+>    Summary: 3/76 PASSED, 0 SKIPPED, 1/1 FAILED
+> 
+> The only failure with CONFIG_ARCH_STRICT_ALIGN=y is
+> verifier_callx_rodata/callx_rodata_misaligned_read, and it is not
+> related to this series. HAVE_EFFICIENT_UNALIGNED_ACCESS is not set
+> then, so the verifier checks alignment strictly. The program is still
+> rejected as expected, but by the alignment check first:
 
----
-base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
-change-id: 20261204-damon-preserve-tuning-deadlines-70ed8f2c77ef
+Here is a related fix patch:
+
+selftests/bpf: Allow unaligned access in callx_rodata_misaligned_read
+https://lore.kernel.org/loongarch/20261123045008.23691-3-yangtiezhu@loongson.cn/
+
+Thanks,
+Tiezhu
 
