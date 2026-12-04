@@ -1,107 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381870;
-	b=TaEshScR96h+/GG4I+Xw3LvM7b40bAprIZsRzFSiTUMr681GE/oxE2aeo/COKl851AtO
-	 RbFUqh9a7Sxgll0sv/3fHW+DnDiYJ3TE6cPQ9feG30fDXrJzCoXHA88WXi0+RY2wtd8wg
-	 KQ6hkqwRGlCW+gwDQ5uocL61vVp7ZG3JbXdje8hL460NoicasD9uFAilHrnGicnhhl3dM
-	 A16wbjYHbnAAihtZdI6fOlonpUPdpv4zMbbpA0eth69pDIfSqRuMnqipXDvZ+DMvetiub
-	 UszRbFhG54lqAWv6BnZ5P2HvUe0wsUqdMhtbJPku5zENoCHukYUQbBtgkTM9f2PpR0Q==
+	t=1796381885;
+	b=otcyRadEWWVRGZfkK9SADDXO0Ut31Xkss+Z+7S+kWnqNsY0ReqjkTr4HTuwBJSFGTnX7
+	 m+OL/qgtOhM3SOQ+Ia5vOEOcx4oDBrGmhQFwiluG1asSp5LlekWCP3R+PgH4F8SPPAJ8k
+	 5nCpy9E8OCHWjB5+QIQ+y8PnR46m06xHyT1/xQ0x4jperQEhciF1CSMIFRGBMwUvLsh4v
+	 gSF6tI0FbEpaOaGeEvRQeTJOJfT5Cx939FPDdcLfGwDow/Fp4oXVa/GTW24JDn8H/Dalj
+	 owXL6YD9t+IpF69HmIsOhMxUZ4V3LXUhLyTfILlDhnV45eL7n3UlyXGbxfd3ECopSVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381870;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
-	b=R+1qZgTV2pk/pVLl79J6YVNAvG46PO3cyvsE+6v7USGwwhijGP9h2o1xdCrvoZFdBGNe
-	 yzT7MSlEfLyHKWbeGTeb9hyhv1uTy5hpxwndA8L3m6m5DjP/OfStE2HEun6zNp/zHhVCB
-	 JpbEPCDo7sLdyzfmqwZ/9hOiVOmk9IvKUlA2wadICcKHjn2LC4qgYQ1XzTHmoKDWEYgTU
-	 wExbdlBsNUNxDRL+offgCn822AjyuqYtl+3ux/7Xz/xqcp6krsoOQUgJ1fq17ieLW9KRF
-	 9B7tp+KLeidOjcxcD3PiBBjD00hc30AqWqZXn8g/dRyo+GfhKd1nPA1VDjlcnxjttqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381885;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+3TtBkhRwmY/3k1Si9GcTJrV5Wwb64OGVK04uCgH/Ro=;
+	b=hMlhQ8T0ZrCgLiC9L8xwhEOjS67Ji9xNqwQwVSyjhtd/h+TZtQxgwN368wtUjG1nmFKl
+	 X4AsSbjpyPzOgAapggqEButb0pLPK/HauaJjcWbrgFALjfEWkhxUcBb5SVXFHNUkApHbH
+	 dnrxTwwwyCAiZYYP3hwEjPzMnm5RhzdSUws22pSrvF7n5Cgl6mF9tp3EO1N0b3oxGG9zm
+	 Z8Ld2lAUWASOXi1khudacGiVEbqdbAps90av6OzmM7ayqj3w3goltrPlpZJLG7RJesAco
+	 xjVkdGBdLjqibvnsc3Rf/TmS4iMjqRu4ygy1jwMNIoSTxDR+byk3NRUDD87sQinbVsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KaWKdYi6;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mBVLW7L7;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Mve4yxZz;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34B7606A335
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F34B7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3770D606A322;
+	Fri,  4 Dec 2026 10:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3770D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KaWKdYi6;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mBVLW7L7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796381869;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
-	b=KaWKdYi6/iTINZIuYQi6BJeC4mbK1rE1H1/ZlTJIA2nkpAzAIf9luq4fPOsbIc4xY0FYS0
-	VNu8MP81Y2t8LeooKDAn17VuPjXFyZX1okf5KoXbEeEWtwCOpgn0ygBJk23EztMHLR9Xac
-	CcatFnJs8N7X9+edau15uUdwt4IYeUU=
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com
- [74.125.82.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-588-7XGDYC6ANY-H7b1bcIetQw-1; Fri, 4 Dec 2026 10:57:47 +0000
-X-MC-Unique: 7XGDYC6ANY-H7b1bcIetQw-1
-X-Mimecast-MFC-AGG-ID: 7XGDYC6ANY-H7b1bcIetQw_1796381866
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5b37993ecso3700773c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:57:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796381866; x=1796986666; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
-        b=mBVLW7L7/ng6mCYLY/XLAK+HwEFv+RRitsM+CtVBiW1SWRqDM5kAro3dgWPdPYsoQ+
-         VHtk+Wmlz2e5faeFp6O09cSw2gNZHrzNSZvFOfDn9YOrWxzU50LvzZW9EeYeujmANuhV
-         ZQ8tP/3pbokDW5xG61IWaNx0NT1jhFaGL6VZRxpSGiuPRLKC0mOH73jDTwv9mmCA8bLA
-         lMhh5WwCRItXjsxnqfEzP0nbnMvGAaNuearzjRO+GG+0NDvYcNgfRDFkMVMTTi6Uerqh
-         iOL8tJwbOmJ2Np+GDAd76/yhgzCStujDocOLniQdNZk5l8s2Fa5TxIPzMkatIkTt1rzE
-         c79w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381866; x=1796986666;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LFCaUqRn+PZax7MsjN0m/hyWUoXwCycy7bIcmoxCkUI=;
-        b=OEWLLShI5fc6UiiqiwLY5DoTi/nPAyjVOlz/O7HyLRtHTr2duCbQK/eVcOXmpnISOs
-         PuhxY1o1O3SkLPds+TsbxUilZsEpn3WsFYMfOOS72oqsKd5dLbZ6ILD1AhRtiQpK2K5f
-         KoSstpH7H2iWsFpvU0vcHWbzWKE/Dwi6GZ+eC0LU6qIxt20mFjpCISlaxAqxGtJ2sUZ4
-         FUqGuWeKn2B/AGidfLenByAmkUyd9JzVpeK/rK9k2Jnc+0RFk37JoRT+eu0uxjDOYpI+
-         NZZngMso5UHAKP8uNH+jzZyndKGDwwX4qbT+NwUv3wdqNJVXb+0jnzHy+AjJuyYjPSEH
-         8hHA==
-X-Forwarded-Encrypted: i=1; AL+hErFzQKw98nYdD9CCLmfpaaSeFmuFnKRNjhohgw5WSQBPaP8o1rwH9175QC43m1UFD6xRY4eghkvqiIFGrpI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ywliX+vQZbrY4IZcvFzw7N8NXb3B/3FPkth7h+k5BY4Mpz/ce
-	VrzLuqo7P7ZfQQqt03y2m8FjknJqM9bSzbrwHpv2+1s33HRWDU1CxwWzmljbDeSB0NGt3uLAG2a
-	67UQn4WWo7z1btJkB5E7U6gq4Jj/XJCO7ECHS3UCmZ/wgiz7je+ACIIwry8iO+IH2Lw==
-X-Gm-Gg: AZFdTZeh7fmHPIIZDXIg94DB/OZYID1DxWxnp5cjeuVt5YO5O0QM1bUHlOj61oH+RSn
-	QcZtv7omqx71G4R06SSLmPbqfwAO7k7QRgthWlZIggW2Fn8vEvwE9zXlSo2am6YkZxCOoHfWfXD
-	GvT+7WIUZfYFsy7cqaSFyiI8V//t44NmbPu5Vi4+6B5O+eAL2rGFfuHvxuexO+pwgmklGAB+8p3
-	iNderiVW2TFuC275W3qQ2VyQTr0o9ReTjBYT2LuH1q7rYZj9Gt9Zi69EdkTBULnPw8O9O2foNG3
-	MSEgImqYzRrsm18Zv02JX803zZ+2FDO+ds9j1r1x/AjSzOBvGAzrIFTyUQBoM5P2AjCCj0EzJBc
-	MicbTG/YdqPcIPZyBnPyK3jFZ6k5w9ayUo62aFGcDN/Gwv8JI11OUfUrbwkX7OhEKWvlOYB0U+p
-	wo+kQ=
-X-Received: by 2002:a05:7022:b160:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5d705507fmr1607449c88.1.1796381865541;
-        Fri, 04 Dec 2026 02:57:45 -0800 (PST)
-X-Received: by 2002:a05:7022:b160:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5d705507fmr1607410c88.1.1796381865016;
-        Fri, 04 Dec 2026 02:57:45 -0800 (PST)
-Received: from smtpclient.apple ([2401:4900:1f29:b56e:4079:c15a:a28d:6bbe])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm7883578eec.0.2026.12.04.02.57.34
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 02:57:44 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Mve4yxZz
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=+3TtBkhRwmY/3k1Si9GcTJrV5Wwb64OGVK04uCgH/Ro=;
+	b=Mve4yxZzbjLjlN5lRzMTPOti8RgCIk4mjMHi/TWROPkGlt28W4sADu0zEygl1L5Cw4sP4OnL6
+	u8uziHe4pL+ZV1NZb/eM5GX4+qamR2irI9PByyXhQByZvVlMOO+EXszSIorNZEpFoq5r3+RUQEi
+	e22IADrs27notxT50p3OM2M=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jgpMk0ZX2zRhSV;
+	Fri,  4 Dec 2026 18:56:34 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1356740579;
+	Fri,  4 Dec 2026 18:58:00 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Fri, 4 Dec 2026 18:57:58 +0800
+Message-ID: <ca41596c-5784-4321-8673-748b83a0204e@huawei.com>
+Date: Fri, 4 Dec 2026 18:57:58 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,179 +61,295 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.4\))
-Subject: Re: [PATCHv7 00/13] kexec: Use BPF lskel to enable kexec to load PE
- format boot image
-From: MUKESH KUMAR PILANIYA <mpilaniy@redhat.com>
-In-Reply-To: <20261020183609.GI3008132@nvidia.com>
-Date: Fri, 4 Dec 2026 16:27:22 +0530
-Cc: Philipp Rudo <prudo@redhat.com>,
- Ard Biesheuvel <ardb@kernel.org>,
- Pingfan Liu <atlarge80@qq.com>,
- Mark Rutland <mark.rutland@arm.com>,
- Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>,
- Martin KaFai Lau <martin.lau@linux.dev>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>,
- Jeremy Linton <jeremy.linton@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Vitaly Kuznetsov <vkuznets@redhat.com>,
- Viktor Malik <vmalik@redhat.com>,
- Jan Hendrik Farr <kernel@jfarr.cc>,
- Baoquan He <baoquan.he@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- kexec@lists.infradead.org,
- bpf@vger.kernel.org,
- systemd-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org,
- Dave Young <ruirui.yang@linux.dev>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <C1A88CB3-C096-4E01-8EE4-1403C26EAC04@redhat.com>
-References: <20260322014402.8815-1-piliu@redhat.com>
- <20261011201325.GA918242@nvidia.com>
- <722bd9d8-5620-498a-a6c2-d9a1f498e0b7@app.fastmail.com>
- <20261020194719.4fbd4e4a@rotkaeppchen> <20261020183609.GI3008132@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.4)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
+ dirty-bitmap mode
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <20260929103655.85107-1-zhengtian10@huawei.com>
+ <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
+ <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
+ <au30PSHX_UBIIx_Y@LeoBrasDK>
+ <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+ <axGay9W103SJXo7S@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <axGay9W103SJXo7S@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-Hi Ard,
-Hi Jason,
 
-I've been testing and extending your efiloader-kexec branch
-=
-(https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/log/?h=3De=
-filoader-kexec)
-and I'm preparing crash/kdump support on top of it. Here's where things =
-stand
-in case it=E2=80=99s useful.
 
-Your branch's base had drifted behind mainline, so I rebased my local
-copy of your commits onto current origin/master (3f963696da44). The =
-three
-efi:/efi-libstub prep commits that have since merged dropped out on =
-their
-own; the remaining six applied with zero conflicts.
+On 12/4/2026 12:37 AM, Leonardo Bras wrote:
+> On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/6/2026 11:37 PM, Leonardo Bras wrote:
+>>> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
+>>>>
+>>>>
+>>>> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
+>>>>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
+>>>>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
+>>>>>> pages between VM exits, at the cost of memory. The default of one page
+>>>>>> per vCPU is a reasonable starting point, so allow userspace to opt
+>>>>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
+>>>>>>
+>>>>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
+>>>>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
+>>>>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
+>>>>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
+>>>>>> after vCPUs exist, -EBUSY if already set.
+>>>>>>
+>>>>>> The capability is rejected in dirty-ring mode, where the size is
+>>>>>> pinned by kvm_arch_dirty_ring_size_updated().
+>>>>>>
+>>>>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
+>>>>>> when queried globally with a NULL kvm.
+>>>>>>
+>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>>>> ---
+>>>>>>     arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
+>>>>>>     include/uapi/linux/kvm.h |  1 +
+>>>>>>     2 files changed, 35 insertions(+)
+>>>>>>
+>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>>>> index 5a7046acb62e..eadbf3a88d31 100644
+>>>>>> --- a/arch/arm64/kvm/arm.c
+>>>>>> +++ b/arch/arm64/kvm/arm.c
+>>>>>> @@ -19,6 +19,7 @@
+>>>>>>     #include <linux/kvm.h>
+>>>>>>     #include <linux/kvm_irqfd.h>
+>>>>>>     #include <linux/irqbypass.h>
+>>>>>> +#include <linux/log2.h>
+>>>>>>     #include <linux/sched/stat.h>
+>>>>>>     #include <linux/psci.h>
+>>>>>>     #include <trace/events/kvm.h>
+>>>>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
+>>>>>>     		r = 0;
+>>>>>>     		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
+>>>>>>     		break;
+>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
+>>>>>> +		u64 size = cap->args[0];
+>>>>>> +
+>>>>>> +		if (!system_supports_hdbss())
+>>>>>> +			break;
+>>>>>> +		if (kvm->dirty_ring_size)
+>>>>>> +			break;
+>>>>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
+>>>>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
+>>>>>> +			break;
+>>>>>> +		if (!is_power_of_2(size))
+>>>>>> +			break;
+>>>>>> +
+>>>>>> +		mutex_lock(&kvm->lock);
+>>>>>> +		if (kvm->created_vcpus) {
+>>>>>> +			r = -EINVAL;
+>>>>>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>>>>>> +			r = -EBUSY;
+>>>>>> +		} else {
+>>>>>> +			kvm->arch.hdbss_buffer_size = size;
+>>>>>> +			r = 0;
+>>>>>> +		}
+>>>>>> +		mutex_unlock(&kvm->lock);
+>>>>>> +		break;
+>>>>>> +	}
+>>>>>>     	default:
+>>>>>>     		break;
+>>>>>>     	}
+>>>>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>>>>>     		else
+>>>>>>     			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
+>>>>>>     		break;
+>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
+>>>>>> +		if (!system_supports_hdbss())
+>>>>>> +			r = 0;
+>>>>>> +		else if (kvm)
+>>>>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>>>
+>>>>> This whole thing of allowing hdbss_buf_size to be set only once makes
+>>>>> everything more complex. Why do we have this limitation again?
+>>>>>
+>>
+>> Hi Leo,
+>>
+>> I'll drop the -EBUSY gate on hdbss_buffer_size:
+>>
+>> ```
+>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>> +			r = -EBUSY;
+>> ```
+>>
+>> On the ioctl design itself, I have two points: one on freeing the buffers,
+>> one on when the size can change.
+>>
+>> **when to free the buffers:**
+>>
+>> I will free at vCPU destroy only, which means the buffers live from the
+>> first enable until the vCPU is destroyed.
+> 
+> If that's the case, changing buffer size should return error after the
+> buffer is allocated, if the set value != from current.
+> 
 
-With that in place, I built the branch unmodified (rustc 1.99) and
-confirmed all four PE formats load via kexec_file_load(): bare Image,
-zboot, UKI, and UKI-with-zboot-inside. Each one ran its real EFI stub =
-and
-suspended at ExitBootServices(), as expected.
+Yes.
 
-Along the way I hit a couple of build issues worth flagging. =
-PTE_ADDR_HIGH
-was undeclared on 4K + 48-bit PA in kexec_efi.c; I define it (and its
-shift) as 0 for <=3D48-bit PA in pgtable-hwdef.h, and the branch now =
-builds
-under both PA_BITS_52 and 4K + PA_BITS_48. RESUME_SCTLR_EL2 also still
-referenced ENDIAN_SET_EL2, which mainline removed in eab76a8e1880, so I
-dropped it to get things compiling on current mainline.
+>>
+>> The alternative is freeing at disable, but the RELOAD request we send
+>> when disabling only guarantees that every vCPU has left the guest; the
+>> flush runs after the request IPI is acknowledged, so freeing right after
+>> the request returns would race an in-flight drain.
+> 
+> Wait.. reading your current patchset: when you receive the request, you
+> leave the guest and drain the HDBSS buffer. Then you reload stage2 to get
+> the updated VTCR_EL2. I don't see the in-flight drain happening here.
+> 
+> Could you please ellaborate?
+> 
 
-The kdump work is five commits on top of your series:
-https://github.com/mukeshpilaniya/linux/commits/kexec-efi-kdump/
+You're right that the drain completes before the RELOAD is processed. 
+The problem is that the disable path doesn't wait for the RELOAD to be 
+processed. kvm_make_all_cpus_request() returns at the IPI ack, which is 
+before the drain, so free happens while the drain is still in flight.
 
-  arm64: kexec_efi: Drop ENDIAN_SET_EL2 from RESUME_SCTLR_EL2
-  arm64/mm: Define PTE_ADDR_HIGH for <=3D48-bit PA configurations
-  arm64: kexec_efi: Implement crash (kdump) kernel loading
-  arm64: kexec_efi: Support crashkernel=3D,high and CMA for crash =
-kernels
-  arm64: kexec: Enable the EFI loader for crash kernels
+```
+CPU 0                                CPU 3 (vCPU-1, in guest)
+----------------------------------   ------------------------------
+HDBSS off (shared VTCR)
+kick all vCPUs and wait
 
-The idea is to carve the loader's working region out of crashk_res
-instead of alloc_contig_pages, and let a crash-specific EFI memory map
-confine the capture kernel to crashk_res =E2=80=94 the memmap is the =
-confinement.
-elfcorehdr is placed in-region and handed over via the cmdline and DT, =
-and
-resume just reuses the existing cpu_soft_restart path at panic. On the
-probe side, crash kernels keep preferring the raw Image loader (cheaper,
-and it doesn't need EFI), and only fall back to the EFI loader for the
-PE-only images (UKI, zboot) that the raw loader turns down.
+                                      IPI arrives -> exits guest
+                                      IRQs re-enabled
+                                      ack_kick() runs here
+(1) wait returns <------------------
 
-I've taken this through a full kdump cycle end to end and get a valid
-/proc/vmcore for both a bare Image crash kernel (via the raw loader) and =
-a
-zboot crash kernel (via the EFI loader).
+free the HDBSS buffers
+(2) frees the pages                  drain the HDBSS buffer
+     ^ CPU 3 still reading -> UAF       (2) still running...
 
-A few things I haven't verified myself: the DRTM boot-CPU affinity =
-(which
-Abhishek has already covered on real hardware), deprivileged execution,
-and the taint flag =E2=80=94 those are still on my list.
+                                      ...
+                                      process the request, reload
+                                      VTCR_EL2 (3) only here
 
-One limitation to note: dm-crypt keys aren't delivered to crash kernels
-loaded through the EFI loader, so that path doesn't support encrypted
-dumps yet.
+                                      enter guest
+```
 
-Right now this discussion is still hanging off the old eBPF-approach =
-thread;
-I think it'd be cleaner to start a fresh thread for the efiloader work =
-so
-it's easier to follow. And I'd like to understand how you're planning to
-get this series merged, so I can line up the kdump patches to fit in =
-with that.
+Which will cause UAF if we do so without a lock.
 
-Thanks for the work on this =E2=80=94 it's solving a real gap for =
-UKI/zboot kexec.
+>> Moving the drain
+>> ahead of the request-ack point would mean draining with interrupts
+>> disabled, which is milliseconds on a full buffer. So vCPU destroy is the
+>> simplest correct point.
+>>
+>>>>> I mean, if we want to restrict size changes after the first hdbss buffer
+>>>>> gets allocated, it makes sense, other than that, I would like to understand
+>>>>> the reason for that.
+>>>>>
+>>
+>> Based on the above freeing design, the second point is about when userspace
+>> is allowed to use this ioctl to configure the size.
+>>
+>> We adopt lazy allocation to save memory, which means the buffers are
+>> allocated at the first dirty-logging enable and freed only at vCPU
+>> destroy, so a VM that never migrates never allocates them. Given that,
+>> the remaining question is **when the size can be changed** (there are three
+>> methods):
+>>
+>> - Allow changes only before the first vCPU is created. The size is a setup
+>> parameter: no extra state, no races.
+>>
+>> - Allow changes any time before the first HDBSS enable. This needs a flag
+>> recording that the first enable happened, and the ioctl has to take the
+>> memslot lock to serialize against a concurrent enable.
+> 
+> If you always allocate the buffers for every vcpu at once, you can only
+> check if one of the vcpus has a non-NULL buffer. No need to have a
+> 'enabled' flag.
+> 
 
-Thanks
-Mukesh Pilaniya
+Sure. If we end up going with option 2, we don't need a flag.
 
-> On 21 Oct 2026, at 12:06=E2=80=AFAM, Jason Gunthorpe <jgg@nvidia.com> =
-wrote:
->=20
-> On Tue, Oct 20, 2026 at 07:47:19PM +0200, Philipp Rudo wrote:
->=20
->> The reason why I and Pingfan abandoned this approach and went for =
-eBPF
->> instead was due to security concerns. Our premise is/was that the EFI
->> stub must not be able to harm the running kernel. Be it intentional =
-or
->> not. That's a guarantee eBPF with its verifier can give but a simple
->> file signature can't.
->=20
-> This seems too much to me, I think the approach of signature
-> verification is sufficient. If you can load a module then you don't
-> need to fiddle with some covoluted EFI attack. Distros should include
-> their EFI signing key in the kernel keyring so a standard UKI passes
-> the test.
->=20
-> The eBPF approach fails from my perspective because it never actually
-> runs the stub code or using the EFI entry point. My interest is to
-> actually use the EFI entry point, not just treat it as some convoluted
-> zip file.
->=20
->> But that still leaves the "unintentional malicious" case. Meaning,
->> that someone tries to be "smart" and does weird stuff in the EFI stub
->=20
-> Buggy modules exist too, it is up the signer to take a position on
-> that, IMHO. How can you have an "out of tree stub" if the only things
-> loaded are signed by the kernel builder?
->=20
-> Regardles, Ard's suggestion to move the execution from a kthread to a
-> user thread could provide enough isolation to mititgate even this..
->=20
->> Two more comments with my distro head on.
->>=20
->> First, kdump is extremely important to us. So the final solution =
-needs
->> to be able to load a crash kernel as well.
->=20
-> And you want this to be a UKI too?
->=20
-> I'm not sure it is so good for crash robustness to have so much more
-> complexity in the boot path..
->=20
-> Though I wonder if you can run the EFI flow when initially loading and
-> staging the crash kernel? Then stop at the exit boot services and wait
-> for a crash before jumping back into the flow.
->=20
-> Jason
->=20
+>>
+>> - Allow changes any time HDBSS is off, even after an enable. This means
+>> freeing the old buffers from the ioctl: serialize against concurrent
+>> enables, drain in-flight exit-path drains, then free and let the next enable
+>> allocate at the new size.
+> 
+> If we opt to free buffers when we disable dirty-tracking, we could only
+> check if there is a buffer already, and then deny in this case.
+> 
+
+About this problem, please see my analysis below.
+
+>>
+>> I think the first two are reasonable. I'd also like to hear your opinion on
+>> this, and I'd really appreciate a reply whenever you get a chance.
+>>
+> 
+> I still did not get what is preventing us to free the buffer in dirty-track
+> disable. It should all be already flushed by the time we RELOAD_STAGE2.
+> 
+> (If the race is about actually freeing the buffer (not draining), we could
+> do that in the RELOAD_STAGE2, but I don't think it's needed.)
+> 
+> Thanks!
+> Leo
+
+If we want to avoid UAF, we should lock and wait for all vcpus finish 
+drain. The request wait only guarantees the IPI was acked, not that the 
+drain finished:
+
+```
+CPU 0 (disabling HDBSS)              CPU 3 (vCPU-1, in guest)
+       ----------------------------      -----------------------------
+
+       HDBSS off (shared VTCR)            running guest
+       kick all vCPUs, wait for           IPI arrives -> exits guest
+       the IPIs to be acked               mode = OUTSIDE_GUEST_MODE
+
+                                          [IRQs still off]
+                                          if (HDBSS has entries)
+                                              enter kvm->srcu       (1)
+                                          local_irq_enable()
+                                            IPI acknowledged  ----> wait 
+returns
+                                          drain the HDBSS buffer
+                                              (2) inside kvm->srcu
+                                          ...
+                                          leave kvm->srcu     ----> sync 
+done
+                                          process RELOAD,
+                                          VTCR_EL2 updated
+
+       synchronize_srcu(&kvm->srcu)
+       [waits for the last (2) to leave]
+       free the HDBSS buffers
+       (3) no readers left
+```
+
+So the UAF can be resolved, but only by adding synchronize_srcu() to the 
+disable path and moving the drain inside the SRCU section.
+
+So here are the three size-change options and how each would be implemented:
+
+1. Only before the first vCPU is created.
+2. Before the first HDBSS enable.
+3. Any time HDBSS is off.(Need lock)
+
+Is this explanation clear? And which of the three would you prefer?
+
+Thanks,
+Tian
 
