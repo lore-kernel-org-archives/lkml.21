@@ -1,77 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405218;
-	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
-	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
-	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
-	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
-	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
+	t=1796405222;
+	b=XcOpuqb6nyyV9ndbBD5Mc8KwHmzRs4Nn/WSjyks46p5hrJeM6LkdSikJaaSHZMm/FIIo
+	 C+5eB2fHuwyqLuy0MGWGQkwJVRkpTNF59Tdr2laW3aBn9uKt92kwyK+9/4kaL+e6iK3Iy
+	 fHLMrc3aij7jEdalugG+bfA3F2P0Sx71G7QbXsPPHkvXLNKdYQXiQMMOz6JFCZD7l96L6
+	 5iAJTpQX9ZfZgJiDkX45lsN1v8Lf2pekCMpcNsRuG/3UPHxOnZu8VERTmna1R/Z//5jr1
+	 Xoq4zEOpC2nzIm2isUhqCm1sCnZp/f4lu7bNv1ffDIukCzeL667T6kKgBl4Aq1zH7HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
-	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
-	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
-	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
-	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
-	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405222;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=1uGguzM3xOni2n3xsy16zNV3U2id5+4iLT3VDYQSJE0=;
+	b=qipdOQCrm3bQkGyoxvvkDH4tnan5/R7i0g31IewoftJlTdl+bW6iTWGmymg1d7jF5GjI
+	 /HCzzad+5Y1EkZsboYkCFtXkR9Bf/k9nkMgbbXaKIt8smgrd4s6xyFKjuVcSrpADSzQTb
+	 7DrZ/BJCMbrCP/d3kO6vbWVtixPDiVfERaqLHirn45NS3+ajnimH2Gj39wjk550OkMQkJ
+	 PHW7HmBcP8eeP5xMBlmDsbY0pR82krtVYK4CSOLiRJimwE7eAZp9MKQf0IM4M4iLsyIjE
+	 drfk8YqquW65NVred4Un+ifPek+G8XCdSA2F4StzV2nRZJY2uWfILytYvaBzLFU663g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=squebb.ca;
+	spf=pass smtp.mailfrom=squebb.ca;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b="gwU/+EKh";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zIIrSPeV;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
-	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FAB6606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FAB6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
-	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
-	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
-	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
-	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
-	RRXQAQeQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX3a-0000000Ed8b-2t2G;
-	Fri, 04 Dec 2026 17:26:50 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
-Date: Fri, 4 Dec 2026 18:26:48 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=gwU/+EKh;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zIIrSPeV
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 060271400157
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:27:00 -0500 (EST)
+Received: from stl-imap-02 ([10.204.2.93])
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 12:27:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796405220;
+	 x=1796491620; bh=1uGguzM3xOni2n3xsy16zNV3U2id5+4iLT3VDYQSJE0=; b=
+	gwU/+EKhDJz3MQOwelF0gXm6nM6sgo0nJ7sbwXk4cTBrTGHrzpG53NJI8rmZ1VsT
+	hcJKF0OUNBQKL8axYxpv2LTSuPqpUo3ct83sLy77jikchf699mhPfNNXR2ordwNL
+	1uPhxc3Q/OperpFbsgMoSwGjAAkyxfgMI/eEwo/9Ef/1dyX+dNTqTr/aEBwD9Bax
+	1lt+qGLL4DbFeyC53Vjbe3Himt72oE/bGqIg2pjUoebg6sUp9OoRa1ecXQYWXrRT
+	Go1nriq8h0vhtOz0EGYfuRwbzsnttmrX8jnyWpKlTy/3GmbIzSyGAHK3adtj0amf
+	BB1nZjM27k54yakmlfjd1A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796405220; x=
+	1796491620; bh=1uGguzM3xOni2n3xsy16zNV3U2id5+4iLT3VDYQSJE0=; b=z
+	IIrSPeVAgmSC7/53oX4w2IXOPLAqlogEsE5PMQYHdPxOUzDtutsvfHxavPIm/aD+
+	wKtuw9F4jNpFg+9JCTD+1zONH7WxCl46+twmbYlv61j98qPcDAr8qIrDq3GOwygO
+	SRCAPP/Nq04wiF2IANN98F+lQjQVP5/HRshQDUEUWgTvexuXrjNpvEJIz7smKkyR
+	V/fakPXjo70Pc0D6vfOm0PxsY8B/cacF3Vc2gcfyHIrEhkoGdnRoEd3689PA9LF/
+	X6OJFhXJTBGsgKlGS+h9x/e7lSC6kt3pjYefZJW2X3ZryuURX5d6UTjx2Hx0gEo0
+	rsvkeW+v0YbrWwVReDcyg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=squebb.ca a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796405220; d=squebb.ca;
+	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:OHsrDaCSJVYCebAOoaFZ8QEIRLbfZHLctJ7duoPRFMZtaj6
+	u2C0gmC1tSamCX+6vcMKgUnF1/MdA3ApSBf2PJ+IEnx/p6tUKCeD7QP03nTTyYq0
+	pTWFtNObNIAp2lFfVO+7a+JFSASOZeCmK3ZVSC395E9tnNShlV5+HGUtr3/dJbyu
+	5jKZ8esK1IRRKFQhUR9p5NyTFLpgEuofZ1I95SzhIMBa9i7XMOqZJPDi/Ku/3ghu
+	gleTOdywDy0eeMRMKLPr+oXMMDg5SVbPmG0onyyo/ELSI1uIn/Ty0aDrdpi7bXSh
+	ad1tWqy8Rq8gSc0f6UA0cVjwp4CY6m7cESGP94g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:N3eISRrettfH5/Kw+zPeW2HdCllkUJA458+Nb8fPbSk=:ONH1mBTjhZzl1fJIuT8pTbRQ3vdaEKYD1f3l1xZm0qQ=;
+X-ME-Sender: <xms:4_cSazw1FQR--79H01eqTJ1AlTu7skbVsezKZ-YREFA4D36z3gkl1w>
+    <xme:4_cSa2FmusGCDA30IzwYB9BntjE2UMmMtjsYX16Hdj0ivUneY4Mj8otQkgn9sRs2H
+    x37KZ9V73zkB1NTOz52XKmfwdL9F4vcwEyHMcDzR-ydXRDqYT2KONYd>
+X-ME-Proxy-Cause: dmFkZTFuFpyJDqS9n39DbnW86K3M1S2bnryeXjoKykkeSvtUf1Jq2A3a0zuglYwQBdkiZ9
+    Wj6KQPA9IA6OB9QytcMjO2DBcacl2a8+KfwTXIx94sdW0C2ZZuXPBvfkhSiTRYwgVpt7s8
+    87B4UwETzo8KHfK5QccMwCAX6Wjb2z/lyf6g8+QaXNwkNWcXvH3Qtwu5S5HzX29VZ3jBDv
+    R9lwOSfWxugZf8jUgYFrwjqWtbhUhH1uZJJl8t+3VvV8yQ+H6nUU/8iOGxYwpPhkLvJM90
+    2mvX1PPBYmGaIUxwAhl+6djWUooiUKSFTHHc2NdMYHnJavkIR+suVmzfBKYrh5FyR2HoYg
+    ZcwT5jbnqC6wWJVce+za4QCMY2FgFu2llt8pMMuNrPoFMhQzH9eLYbLoSUQxSy0nQf5GQe
+    lfWNC5WeEJmlz95UWNZ+8etfssax3a+cz2jERKr4rw7zUOlHYxXBI4wG7ZNKTD7w3NoVsx
+    M5rdL0PFMr7p5ftSnbflBbto9ShEKOFZqVAHT9jK9fQI1Ej3jWuPsBvqSQr/jViUqqvdV1
+    QagffvPXseRyHU7mpWsFXQi9umI+2Q6pHnlMRter7clbAwDbY7iGUifxwSt3o4YPju8L1O
+    jyV1B5rwrmXP36zhSyPDgeunlT6rfKquyh1m5gNiMULhvSq4FWjFlC+s+1sw
+X-ME-Proxy: <xmx:4_cSawWvQMeljzYmYriFMNoZDo4v-frSywWqYVLnzeeDtgyB6OPRiA>
+    <xmx:4_cSa20HM6FIn7uO4ArHCEw9ml-TTQFadwON0coVHUfrWE0y-k94HA>
+    <xmx:4_cSa2rzJcXTKe7XDmgQKYw-xmlDX3QRS736f86fCuXAZ-qWk1AU-w>
+    <xmx:4_cSa1VOQeqx481Yv75quN_3L2CjBj8lgX-NS-hSvrYWt182Gz25kw>
+    <xmx:5PcSa8-j9AcU0Z6J9NN8FbdY-WjaKFxOmfTH5UrYF4-v3Wx_hGcXJxit>
+Feedback-ID: ibe194615:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 4A03F2C00085; Fri,  4 Dec 2026 12:26:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,95 +115,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+X-ThreadId: A5MJ_c4k_tAw
+Date: Fri, 04 Dec 2026 12:26:38 -0500
+From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
+To: "Rong Zhang" <i@rong.moe>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
+ "Hans de Goede" <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ linux-kernel@vger.kernel.org
+Message-Id: <19ec58e4-7788-4a11-ab59-64f71d80ef17@app.fastmail.com>
+In-Reply-To: <12652f6165b622ae5fbc5ceb248a273a388b7e44.camel@rong.moe>
+References: <mpearson-lenovo@squebb.ca>
+ <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+ <20261204022032.3074618-8-mpearson-lenovo@squebb.ca>
+ <cc37ea7d89b68c796f00f3520d5101fc2604af86.camel@rong.moe>
+ <a7d9dc33-c31b-4b4a-9579-66753030c6ca@app.fastmail.com>
+ <12652f6165b622ae5fbc5ceb248a273a388b7e44.camel@rong.moe>
+Subject: Re: [PATCH 07/13] platform/x86: lenovo: tlmi: Retrieve auth information
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
 
-> +#ifdef CONFIG_RT_MUTEXES
-> +/*
-> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
-> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
-> + * the old donor.
-> + */
-> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
-> +				    struct sched_dl_entity *pi_se)
-> +{
-> +	struct sched_dl_entity *old = dl_se->pi_se;
-> +
-> +	WRITE_ONCE(dl_se->pi_se, pi_se);
-> +	if (old != dl_se)
-> +		put_task_struct(container_of(old, struct task_struct, dl));
-> +}
-> +
-> +/* Reads of the donor of a waiter before the lookup falls back. */
-> +#define DL_DONOR_TRIES	8
-> +
-> +/*
-> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
-> + * boosted entity holds a reference on the task of its donor. The donor
-> + * is the deadline task at the head of the chain. It can stop waiting
-> + * and exit before the chain walk reaches @dl_se: that walk can be
-> + * preempted.
-> + *
-> + * The donor of @pi_task is read without the locks of @pi_task. Another
-> + * CPU can change it meanwhile, and put the last reference on the old
-> + * donor. That CPU stores the new donor first: read it again then. The
-> + * old task_struct stays readable while the rq lock is held:
-> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
-> + * off the grace period.
-> + *
-> + * Each failed tryget_task_struct() means that another CPU stored a newer
-> + * donor. This holds as long as every writer of pi_se holds a reference
-> + * on the new donor. A writer that breaks this rule could leave a dead
-> + * donor in pi_se, and every read would fail on it. So stop after
-> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
-> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
-> + * cannot exit. If it has no parameters of its own,
-> + * replenish_dl_entity() handles it as a donor that left the class.
-> + *
-> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
-> + */
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +	int tries;
-> +
-> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			goto set;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	WARN_ON_ONCE(1);
 
-*groan*, so it feels like this WARN is something that could be
-constructed to trigger, which would be bad.
+On Fri, Dec 4, 2026, at 12:14 PM, Rong Zhang wrote:
+> Hi Mark,
+>
+> On Fri, 2026-12-04 at 10:44 -0500, Mark Pearson wrote:
+>> 
+>> On Fri, Dec 4, 2026, at 8:48 AM, Rong Zhang wrote:
+>> > Hi Mark,
+>> > 
+>> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
+>> > > Add authdata module for reading in the authorisation account
+>> > > details from the BIOS.
+>> > > 
+>> > > Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+>> > > ---
+>> > >  drivers/platform/x86/lenovo/Makefile        |   2 +-
+>> > >  drivers/platform/x86/lenovo/think-lmi.h     |  13 ++
+>> > >  drivers/platform/x86/lenovo/tlmi-authdata.c | 135 ++++++++++++++++++++
+>> > >  drivers/platform/x86/lenovo/tlmi-config.c   |  10 +-
+>> > >  4 files changed, 156 insertions(+), 4 deletions(-)
+>> > >  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
+>> > > 
+>> > > diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
+>> > > index d22b56553297..f1600b562273 100644
+>> > > --- a/drivers/platform/x86/lenovo/Makefile
+>> > > +++ b/drivers/platform/x86/lenovo/Makefile
+>> > > @@ -5,7 +5,7 @@
+>> > >  #
+>> > >  obj-$(CONFIG_IDEAPAD_LAPTOP)	+= ideapad-laptop.o
+>> > >  obj-$(CONFIG_THINKPAD_LMI)	+= think-lmi.o
+>> > > -obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o
+>> > > +obj-$(CONFIG_THINKPAD_LMI)	+= tlmi-config.o tlmi-attr.o tlmi-authdata.o
+>> > >  obj-$(CONFIG_THINKPAD_ACPI)	+= thinkpad_acpi.o
+>> > >  
+>> > >  lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
+>> > > diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
+>> > > index 07a235b3a886..75b21dcc2f42 100644
+>> > > --- a/drivers/platform/x86/lenovo/think-lmi.h
+>> > > +++ b/drivers/platform/x86/lenovo/think-lmi.h
+>> > > @@ -13,6 +13,7 @@
+>> > >  #define TLMI_INDEX_MAX        32
+>> > >  
+>> > >  #define TLMI_ATTRIBUTE_GUID "4B79FBA6-FFD4-41B6-8EA8-E81CDA0F5FC3"
+>> > > +#define TLMI_AUTHENTICATION_DATA_GUID "1178acfd-78a1-46d8-a8eb-5f7cb74a3b4e"
+>> > >  
+>> > >  /* Possible error values */
+>> > >  struct tlmi_err_codes {
+>> > > @@ -75,9 +76,20 @@ struct tlmi_pwdcfg_ext {
+>> > >  	uint32_t nvme_master_password;
+>> > >  };
+>> > >  
+>> > > +/* fields specific to tlmi-authdata driver */
+>> > > +struct tlmi_pwdcfg_authdata {
+>> > > +	bool strong_password;
+>> > > +	bool deploy_mode;
+>> > > +	bool sys_mgr_pwd_ctrl;
+>> > > +	bool power_on_pwd_ctrl;
+>> > > +	bool storage_pwd_ctrl;
+>> > > +	bool sys_mgr_setup_ctrl;
+>> > > +};
+>> > > +
+>> > >  struct tlmi_pwdcfg {
+>> > >  	struct tlmi_pwdcfg_core core;
+>> > >  	struct tlmi_pwdcfg_ext ext;
+>> > > +	struct tlmi_pwdcfg_authdata authdata;
+>> > >  };
+>> > >  
+>> > >  /* password setting details */
+>> > > @@ -149,5 +161,6 @@ struct think_lmi {
+>> > >  struct component_match;
+>> > >  void tlmi_attr_match_add(struct device *master, struct component_match **matchptr);
+>> > >  void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
+>> > > +void tlmi_authdata_match_add(struct device *master, struct component_match **matchptr);
+>> > >  
+>> > >  #endif /* !_THINK_LMI_H_ */
+>> > > diff --git a/drivers/platform/x86/lenovo/tlmi-authdata.c b/drivers/platform/x86/lenovo/tlmi-authdata.c
+>> > > new file mode 100644
+>> > > index 000000000000..668d07029139
+>> > > --- /dev/null
+>> > > +++ b/drivers/platform/x86/lenovo/tlmi-authdata.c
+>> > > @@ -0,0 +1,135 @@
+>> > > +// SPDX-License-Identifier: GPL-2.0-or-later
+>> > > +/*
+>> > > + * Lenovo ThinkLMI authentication data WMI interface driver.
+>> > > + *
+>> > > + * Read in the WMI authentication settings and their properties.
+>> > > + *
+>> > > + * This driver supports the "Common WMI" approach implemented on
+>> > > + * Thinkpad, ThinkStation & ThinkCenter from 2027 onwards.
+>> > > + */
+>> > > +
+>> > > +#include <linux/cleanup.h>
+>> > > +#include <linux/component.h>
+>> > > +#include <linux/device.h>
+>> > > +#include <linux/module.h>
+>> > > +#include <linux/types.h>
+>> > > +#include <linux/wmi.h>
+>> > > +#include "think-lmi.h"
+>> > > +
+>> > > +#define AUTHDATA_ENTRIES 15 /*number of entries returned from BIOS */
+>> > > +
+>> > > +static int tlmi_authdata_sanitize(const union acpi_object *obj)
+>> > > +{
+>> > > +	int i;
+>> > > +
+>> > > +	/*Scan through query result and check it's sane*/
+>> > > +	if (obj->type != ACPI_TYPE_PACKAGE)
+>> > > +		return -EINVAL;
+>> > > +
+>> > > +	if (obj->package.count < AUTHDATA_ENTRIES)
+>> > > +		return -EIO;
+>> > > +
+>> > > +	for (i = 0; i < AUTHDATA_ENTRIES; i++) {
+>> > > +		/* Every entry is an integer which makes this easy */
+>> > > +		if (obj->package.elements[i].type != ACPI_TYPE_INTEGER)
+>> > > +			return -EIO;
+>> > > +	}
+>> > > +	return 0;
+>> > > +}
+>> > > +
+>> > > +/* Get password settings from BIOS */
+>> > > +static int tlmi_authdata_get(struct wmi_device *wdev, struct think_lmi *td)
+>> > > +{
+>> > > +	const union acpi_object *obj __free(kfree) = NULL;
+>> > > +	int ret;
+>> > > +
+>> > > +	obj = wmidev_block_query(wdev, 0);
+>> > > +	if (!obj)
+>> > > +		return -EIO;
+>> > 
+>> > Use modern WMI APIs and move __free() declaration to wherever the
+>> > resource is allocated.
+>> > 
+>> ack
+>> 
+>> > > +
+>> > > +	ret = tlmi_authdata_sanitize(obj);
+>> > > +	if (ret)
+>> > > +		return ret;
+>> > > +
+>> > > +	td->pwdcfg.core.password_state = obj->package.elements[0].integer.value;
+>> > > +	td->pwdcfg.core.min_length = obj->package.elements[1].integer.value;
+>> > > +	td->pwdcfg.core.max_length = obj->package.elements[2].integer.value;
+>> > > +	td->pwdcfg.authdata.strong_password = obj->package.elements[3].integer.value;
+>> > > +	td->pwdcfg.core.supported_encodings = obj->package.elements[4].integer.value;
+>> > > +	td->pwdcfg.core.supported_keyboard = obj->package.elements[5].integer.value;
+>> > > +	td->pwdcfg.ext.hdd_user_password = obj->package.elements[6].integer.value;
+>> > > +	td->pwdcfg.ext.hdd_master_password = obj->package.elements[7].integer.value;
+>> > > +	td->pwdcfg.ext.nvme_user_password = obj->package.elements[8].integer.value;
+>> > > +	td->pwdcfg.ext.nvme_master_password = obj->package.elements[9].integer.value;
+>> > > +	td->pwdcfg.authdata.deploy_mode = obj->package.elements[10].integer.value;
+>> > > +	td->pwdcfg.authdata.sys_mgr_pwd_ctrl = obj->package.elements[11].integer.value;
+>> > > +	td->pwdcfg.authdata.power_on_pwd_ctrl = obj->package.elements[12].integer.value;
+>> > > +	td->pwdcfg.authdata.storage_pwd_ctrl = obj->package.elements[13].integer.value;
+>> > > +	td->pwdcfg.authdata.sys_mgr_setup_ctrl = obj->package.elements[14].integer.value;
+>> > > +
+>> > > +	if (WARN_ON(td->pwdcfg.core.max_length >= TLMI_PWD_BUFSIZE))
+>> > > +		td->pwdcfg.core.max_length = TLMI_PWD_BUFSIZE - 1;
+>> > > +	if (WARN_ON(td->pwdcfg.core.min_length > td->pwdcfg.core.max_length))
+>> > > +		td->pwdcfg.core.min_length = td->pwdcfg.core.max_length;
+>> > 
+>> > Why would you need to WARN_ON() firmware stuff? Usually it's meant for
+>> > kernel stuff.
+>> > 
+>> I've seen warns for FW stuff lots of the time. It handy as when we do Linux enablement we try quite hard to make sure the kernel boot log is clean of errors and warnings. 
+>> My goal here is that if a platform BIOS is giving invalid values then I get a nice warning that I can go and beat up a FW team about. I'd like to leave this in.
+>
+> WARN_ON() is basically tagging something as "really wrong and shouldn't
+> happen", so the next step is usually to bail out ASAP. OTOH, the fallback
+> paths following WARN_ON() are also indicating the situations as "not that
+> wrong and may happen".
+>
+> It's quite inconsistent to have both.
+>
+>> 
+>> > > +
+>> > > +	return 0;
+>
+> And the function still succeeds after WARN_ON().
+>
+> So, for consistency, I'd suggest either demote the WARN_ON() to
+> dev_warn(), or remove the fallback paths and bail out immediately.
+>
+fair enough - I can do that.
 
-All this takes is for a high frequency pthread_cancel() or somesuch, no?
-Create a ton of high prio tasks, get them involved in a boost chain and
-cancel them.
-
-Or am I missing soemthing?
-
-> +	pi_se = &pi_task->dl;
-> +	if (pi_se == dl_se->pi_se)
-> +		return;
-> +	if (pi_se != dl_se)
-> +		get_task_struct(pi_task);
-> +set:
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
-> +
-> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
-> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
-> +{
-> +	dl_replace_donor(dl_se, dl_se);
-> +}
-> +#endif
+Mark
