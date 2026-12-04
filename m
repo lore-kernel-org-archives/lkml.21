@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413150;
-	b=gc+2omJh5/6CoJO6QqzGSfBtGLE9Z5FcYquSataImcNbmw3jUlG+14ZSL27ikxNvFsPO
-	 oktde82AaG0lSzaQO+01i+cQKH5mZzBEFcrRCSb4b5XYE/h72uH+5bAi+Za0pGqXgH9ZC
-	 ZAUjf5a81sygfAa4c3WJ+OadPN6/ZDMeGE09l/+zelc+OfakMRI+TPGbLABVuYs1ZfxYZ
-	 W9ALKCqo32rS4CtEijHdTQxu9vF9gCwxJNExOOSLQpfvl3RCt/E8gF0Rzi9NPsv6BEqgu
-	 RPa64ahmsbojORIUKfcIUKaQMwKaSnNmt185wJyea1nM5Q9Qosky2eTwvntdPVCvWBQ==
+	t=1796413242;
+	b=ae4gZ6rIc3xwdYs8/QIoralb0XLl7tKeVl/I0YokZX+eGM8sGk1m8S+nsWCB0SMzuiDO
+	 AeGqeT3Mg9c5k8XMoRusVyALtRgwMUnX7sxseCT6h5LsENo1TAPT/fnXDSm3x7PKtZrUY
+	 RNRPhSyLX5km9n8iZfX8Nezu0MQJI7KBLxtb7H8tLXlepFXsbsJCr4t/U7cFElf36f9OV
+	 SlY6OOGNF4QcJkvWAEvP3J5VSMmJr6z9HedMgmsdfu/RSxbzNgrkY+YP8vu5ceEWD5OVA
+	 ZM7wzbCmD9PXiiy1NVk/up5HdABeLD3ohv3cyhfuwNbtNL0o5M9zOCW02SC1YG0yY+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413150;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9ddDCdUiBUfiz3cHnpmvMxQEUDJIDFYkEYcuKnphp1U=;
-	b=Is+PJ9n+Qe/hIGheMwPYhRvvvxnA9WhrVFZFZae6DaaC9MZeQuVeLvcvaT+IrQm42TIE
-	 5rkpS/+MmI5b5u4Ns1mO2GkQvHFLa34m6XUXikeEixVe5Qxtl1NT2v27b5P4TtBoJO+fr
-	 Rb0OL6FKXGDn3tXcSbC9JDJ5AAm/gYorXVuDcVyt74l2Ql0EUbAJCSpmZUXXED1URLOt8
-	 r5Ct8JGdNqLvmOJvHQqE0MleeaFJpunzJmj7MkL5NiG9G/jbQZj7jteWZV44TLdTD9o9C
-	 pSsl+3fFPTtbjoW2VJ3mfQ8LRViCcmTs1i7kTIOHCjcuL6WbxPP1+Wl8mdWH85jCUFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
+	b=wWLLkkm+dv9LzaeM2I/9wi0wo3VUn6l6icONHfbEVpbvslanvjNiGBUHUfBIdonylcq6
+	 RlQskcKdORjv4mURmV89HUylEJfcfF5htwIXFoOtaBReBmx8rWJqqYpwY9QViBftcLQaS
+	 a7qIEuTwGKDAvxRt4BcrP0cuMXkA6IJORAy48qQ4XTZPDGcF4w09ppn8iRZRMHuXcA0np
+	 +qKfnaKDbT6Ch7pFRREmCtYGUjvlkbjzlgG6WoKaoswwoplEjD7p1YdKx11+8XiBComWO
+	 m6u3/nUJ/SOTVapQcp8oCr6rEaWskMS98zIxJ6FL/LkYCAExibv5xLKtoe0IdX3ZnMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47320606A337;
-	Fri,  4 Dec 2026 19:39:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47320606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xZZ7Z-00Cjpq-0s;
-	Fri, 04 Dec 2026 20:39:05 +0100
-From: John Crispin <john@phrozen.org>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v2 3/3] pwm: airoha: add support for AN7589
-Date: Fri,  4 Dec 2026 20:38:57 +0100
-Message-Id: <20261204193857.3801624-4-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204193857.3801624-1-john@phrozen.org>
-References: <20261204193857.3801624-1-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A9606A681;
+	Fri,  4 Dec 2026 19:40:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfQ7zo1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 984B31F0093B;
+	Fri,  4 Dec 2026 19:40:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796413242;
+	bh=J5qJ08As+II+JOErXdLHwn1qGYJa0TuaFuoCUURamWo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YfQ7zo1I687+SIC32v5F0/Tgb4aAfO8gnKEeIwMQCFieaJAI+swvvUUR9+2B88tEj
+	 53r7RNGXerkA0i77hpeQ/PGrlDpaaGi1Byrwxj5EcG/ZgiX3a3qfQ0U02D10mF6SuE
+	 vSfdqm+JmjU10JckxkZbiLnPgL0OoMPdOprj1LT9NRNYQyiZcKAnTsIrgpat0C9LSX
+	 /oQnkQEdD9icW4UL15Ws8TD98OAuOQewKO47LLs0ZiNgLR/4oM9uTqSFEhY2JI3OkZ
+	 UMChYNMXY5Fg060O5ulj5PWX/skWGdv8IXfgcslTWnp1E7bPN4qcvSdCz5g7Gd+Wjr
+	 Qz15nU0K0Owjw==
+Date: Fri, 4 Dec 2026 19:40:31 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Nicolas Schier <n.schier@fritz.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, Kees Cook <kees@kernel.org>
+Subject: Re: [PATCH v5 00/11] kbuild: significantly speed up kernel builds
+Message-ID: <axMXEU_VJ09KEgLx@gremlin>
+References: <20261104-build-speedup-v5-0-0f6018be8dae@kernel.org>
+ <axLT1tUkIwtwx4W7@monoceros>
+ <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,278 +73,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204-impetuous-just-chamois-7df3ba@l-nschier-aarch64>
 
-The AN7589 flash map has a 4 bit set-id per channel instead of 3. On
-the EN7581 bit 3 of each channel is the enable bit; on the AN7589 the
-enable bits are in a register of their own at 0xe0, one bit per
-channel.
+On Fri, Dec 04, 2026 at 05:02:47PM +0100, Nicolas Schier wrote:
+> On Fri, Dec 04, 2026 at 03:56:08PM +0100, Uwe Kleine-König wrote:
+> > On Wed, Nov 04, 2026 at 06:20:18PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > A typical kernel build consists of a frustratingly large amount of time
+> > > spent stuck in single-threaded bottlenecks.
+> > >
+> > > It turns out that there's a lot we can do about this and doing so
+> > > significantly impacts kernel build times.
+> > >
+> > > This series makes allmodconfig builds up to 36% faster, incremental builds
+> > > up to ~70% faster, and noop builds up to ~90% faster.
+> >
+> > On top of next-20261130 a build test with ARCH=m68k of mine experienced:
+> >
+> > 	cp vmlinux vmlinux.tmp
+> > 	m68k-linux-gnu-strip vmlinux.tmp
+> > 	gzip -9c vmlinux.tmp >vmlinux.gz
+> > 	cp vmlinux vmlinux.tmp
+> > 	gzip: vmlinux.tmp: file size changed while zipping
+> > 	rm vmlinux.tmp
+> > 	m68k-linux-gnu-strip vmlinux.tmp
+> > 	m68k-linux-gnu-strip: 'vmlinux.tmp': No such file
+> > 	make[3]: Leaving directory '/home/uwe/work/kbuild/m68k'
+> > 	make[3]: *** [/home/uwe/gsrc/linux/arch/m68k/Makefile:107: vmlinux.gz] Error 1
+> >
+> > It built fine on retrying (which I guess isn't a big surprise).
+> >
+> > I didn't try to bisect, but it seems to fit the other errors reported
+> > here, so I just throw in my error, too.
+>
+> Thanks for the report.  This is actually a long-standing issue that
+> shows up now.  'make -j2 ARCH=m68k vmlinux.gz vmlinux.bz2' was able to
+> trigger that before.  A fix is proposed at
+> https://lore.kernel.org/r/20261204-kbuild-m68k-use-target-specific-temp-files-v1-1-afcc9016a0ce@fritz.com
 
-Describe both layouts in match data: the set-id mask, and for the
-enable bits the first register, the bit of channel 0 and the distance
-in bits between two channels.
+Ah nice, glad that this is being looked at and obv. that this one wasn't me
+:P
 
-The AN7589 has the 16 GPIO channels of the EN7581 and no SIPO channels:
-only the low 16 bits of the enable register and the two GPIO flash map
-registers hold a value. So the channel count moves into the match data
-as well: 16 for the AN7589, 33 for the EN7581 as before.
+(Am sending out a respin in a second anyway)
 
-The device tree binding of the AN7589 GPIO system controller has no
-child node for the PWM controller; the system controller node itself
-carries #pwm-cells. The MFD driver of the system controller registers
-the PWM controller as a cell. Match the cell by name and take over the
-device tree node of the parent, so that consumers find the PWM chip.
+>
+> --
+> Nicolas
 
-With an id_table, the platform bus no longer matches a device by the
-driver name "pwm-airoha". Nothing creates a device with that name: the
-EN7581 PWM controller binds by its compatible.
-
-Signed-off-by: John Crispin <john@phrozen.org>
----
-Changes in v2:
-- Describe the enable bits of both SoCs with a register, the bit of
-  channel 0 and the distance between two channels, so the lookup has
-  no condition (Uwe).
-- Add EN7581_PWM_NUM_CHANNELS (Uwe).
-- Say in the commit message why the PWM chip uses the node of its
-  parent and what the id_table changes for the name match (Uwe).
-
- drivers/pwm/pwm-airoha.c | 116++++++++++++++++++++++++++++++++++-----
- 1 file changed, 102 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
-index 0cf6b011520a..85e17a9d69b6 100644
---- a/drivers/pwm/pwm-airoha.c
-+++ b/drivers/pwm/pwm-airoha.c
-@@ -23,6 +23,7 @@
- #include <linux/mfd/syscon.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/pwm.h>
- #include <linux/regmap.h>
- #include <linux/types.h>
-@@ -53,6 +54,7 @@
- #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
- #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
- #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
-+#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
- 
- /* Register map is equal to GPIO flash map */
- #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
-@@ -61,6 +63,8 @@
- #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
- #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
- 
-+#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
-+
- /* GPIO/SIPO flash map handles 8 pins in one register */
- #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
- /* Cycle(Period) registers handles 4 generators in one 32-bit register */
-@@ -78,6 +82,16 @@
- #define AIROHA_PWM_NUM_GPIO			16
- #define AIROHA_PWM_NUM_SIPO			17
- #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_SIPO)
-+#define EN7581_PWM_NUM_CHANNELS			AIROHA_PWM_MAX_CHANNELS
-+#define AN7589_PWM_NUM_CHANNELS			AIROHA_PWM_NUM_GPIO
-+
-+struct airoha_pwm_soc_data {
-+	unsigned int npwm;
-+	u32 flash_set_id_mask;
-+	u32 flash_en_reg;
-+	u32 flash_en_mask;
-+	u8 flash_en_stride;
-+};
- 
- struct airoha_pwm_bucket {
- 	/* Concurrent access protected by PWM core */
-@@ -88,6 +102,7 @@ struct airoha_pwm_bucket {
- 
- struct airoha_pwm {
- 	struct regmap *regmap;
-+	const struct airoha_pwm_soc_data *soc;
- 
- 	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
- 
-@@ -417,9 +432,41 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *pc)
- 			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
- }
- 
-+static void airoha_pwm_get_flash_en_addr_and_mask(struct airoha_pwm *pc,
-+						  unsigned int hwpwm,
-+						  u32 *addr, u32 *mask)
-+{
-+	const struct airoha_pwm_soc_data *soc = pc->soc;
-+	unsigned int bit = __ffs(soc->flash_en_mask) +
-+			   hwpwm * soc->flash_en_stride;
-+
-+	*addr = soc->flash_en_reg + sizeof(u32) * (bit / BITS_PER_TYPE(u32));
-+	*mask = BIT(bit % BITS_PER_TYPE(u32));
-+}
-+
-+static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int hwpwm,
-+				   bool enable)
-+{
-+	u32 addr, mask;
-+
-+	airoha_pwm_get_flash_en_addr_and_mask(pc, hwpwm, &addr, &mask);
-+
-+	return regmap_assign_bits(pc->regmap, addr, mask, enable);
-+}
-+
-+static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int hwpwm)
-+{
-+	u32 addr, mask;
-+
-+	airoha_pwm_get_flash_en_addr_and_mask(pc, hwpwm, &addr, &mask);
-+
-+	return regmap_test_bits(pc->regmap, addr, mask);
-+}
-+
- static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
- 				       unsigned int hwpwm, int index)
- {
-+	u32 set_id_mask = pc->soc->flash_set_id_mask;
- 	unsigned int addr;
- 	u32 shift;
- 	int ret;
-@@ -432,17 +479,15 @@ static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
- 		 * If we need to disable the PWM, we just put low the
- 		 * GPIO. No need to setup buckets.
- 		 */
--		return regmap_clear_bits(pc->regmap, addr,
--					 AIROHA_PWM_GPIO_FLASH_EN << shift);
-+		return airoha_pwm_flash_enable(pc, hwpwm, false);
- 	}
- 
--	ret = regmap_update_bits(pc->regmap, addr,
--				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
--				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
-+	ret = regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
-+				 field_prep(set_id_mask, index) << shift);
- 	if (ret)
- 		return ret;
- 
--	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << shift);
-+	return airoha_pwm_flash_enable(pc, hwpwm, true);
- }
- 
- static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *pwm,
-@@ -550,19 +595,23 @@ static int airoha_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 	u32 addr, shift, val;
- 	u8 bucket;
- 
-+	ret = airoha_pwm_flash_enabled(pc, hwpwm);
-+	if (ret < 0)
-+		return ret;
-+
-+	state->enabled = ret;
-+	if (!state->enabled)
-+		return 0;
-+
- 	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
- 
- 	ret = regmap_read(pc->regmap, addr, &val);
- 	if (ret)
- 		return ret;
- 
--	state->enabled = FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
--	if (!state->enabled)
--		return 0;
--
- 	state->polarity = PWM_POLARITY_NORMAL;
- 
--	bucket = FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
-+	bucket = field_get(pc->soc->flash_set_id_mask, val >> shift);
- 	return airoha_pwm_get_bucket(pc, bucket, &state->period,
- 				     &state->duty_cycle);
- }
-@@ -574,17 +623,30 @@ static const struct pwm_ops airoha_pwm_ops = {
- 
- static int airoha_pwm_probe(struct platform_device *pdev)
- {
-+	const struct airoha_pwm_soc_data *soc;
-+	const struct platform_device_id *id;
- 	struct device *dev = &pdev->dev;
- 	struct airoha_pwm *pc;
- 	struct pwm_chip *chip;
- 	int ret;
- 
--	chip = devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
-+	id = platform_get_device_id(pdev);
-+	if (id) {
-+		soc = (const struct airoha_pwm_soc_data *)id->driver_data;
-+		device_set_of_node_from_dev(dev, dev->parent);
-+	} else {
-+		soc = device_get_match_data(dev);
-+	}
-+	if (!soc)
-+		return -EINVAL;
-+
-+	chip = devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
- 	if (IS_ERR(chip))
- 		return PTR_ERR(chip);
- 
- 	chip->ops = &airoha_pwm_ops;
- 	pc = pwmchip_get_drvdata(chip);
-+	pc->soc = soc;
- 
- 	pc->regmap = device_node_to_regmap(dev_of_node(dev->parent));
- 	if (IS_ERR(pc->regmap))
-@@ -597,12 +659,37 @@ static int airoha_pwm_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static const struct airoha_pwm_soc_data en7581_pwm_soc_data = {
-+	.npwm = EN7581_PWM_NUM_CHANNELS,
-+	.flash_set_id_mask = AIROHA_PWM_GPIO_FLASH_SET_ID,
-+	.flash_en_reg = AIROHA_PWM_REG_GPIO_FLASH_MAP(0),
-+	.flash_en_mask = AIROHA_PWM_GPIO_FLASH_EN,
-+	.flash_en_stride = AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(1),
-+};
-+
-+static const struct airoha_pwm_soc_data an7589_pwm_soc_data = {
-+	.npwm = AN7589_PWM_NUM_CHANNELS,
-+	.flash_set_id_mask = AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
-+	.flash_en_reg = AIROHA_PWM_REG_GPIO_FLASH_EN,
-+	.flash_en_mask = BIT(0),
-+	.flash_en_stride = 1,
-+};
-+
- static const struct of_device_id airoha_pwm_of_match[] = {
--	{ .compatible = "airoha,en7581-pwm" },
-+	{ .compatible = "airoha,en7581-pwm", .data = &en7581_pwm_soc_data },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
- 
-+static const struct platform_device_id airoha_pwm_id_table[] = {
-+	{
-+		.name = "airoha-an7589-pwm",
-+		.driver_data = (kernel_ulong_t)&an7589_pwm_soc_data,
-+	},
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
-+
- static struct platform_driver airoha_pwm_driver = {
- 	.driver = {
- 		.name = "pwm-airoha",
-@@ -610,6 +697,7 @@ static struct platform_driver airoha_pwm_driver = {
- 		.of_match_table = airoha_pwm_of_match,
- 	},
- 	.probe = airoha_pwm_probe,
-+	.id_table = airoha_pwm_id_table,
- };
- module_platform_driver(airoha_pwm_driver);
- 
-@@ -617,5 +705,5 @@ MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
- MODULE_AUTHOR("Markus Gothe <markus.gothe@genexis.eu>");
- MODULE_AUTHOR("Benjamin Larsson <benjamin.larsson@genexis.eu>");
- MODULE_AUTHOR("Christian Marangi <ansuelsmth@gmail.com>");
--MODULE_DESCRIPTION("Airoha EN7581 PWM driver");
-+MODULE_DESCRIPTION("Airoha PWM driver");
- MODULE_LICENSE("GPL");
--- 
-2.34.1
-
+--
+Cheers, Lorenzo
