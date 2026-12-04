@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376059;
-	b=T5M3OPbT7KtFudNq7UKl3UynhIwCdMk+/aXaRcE24IIyEjlj+G7q6sg/pr7XnfZOcpjU
-	 5Vdm417T5d/eWHkHP0SaS3xqcyb0qgIgwYplF8DcqCtfrKbTamMsCv6otfHKSmtYdUpE2
-	 3Gx7kIxxUkOGid/BZKEggpMpqXXknKlW/0/5wYlvBGgtlEqGpIWFCkaXmieojXskS78Dl
-	 sVlDXZUuAlhT7nMV0s9rJXI9vz9IdM+8qhoR+UjmhvtvKjy9viYO9EjhtL0Yj0I7hefea
-	 RfZq5zlWj4IC/XNYrBt3FwnG1wVTbxMTemW3kkvyf5UOKBusAulCBls0lBwvFU0KJ3w==
+	t=1796376078;
+	b=Irvsw1wDiRyqz8z8pebZS+uR34IJGUMb/VZVRyd5kevTksxzSdOFW8q+0fqdwOHadQEX
+	 tzcUgicqiNv/JOTmnkhp5WybmA2gkoTjwD6gOmzFsM21Q7tm7PZAapbqvEm+jbMh7W1eB
+	 JL1mbys9wNXZecDbodJ6BDpAggi1sY+vNVF9Cd2Gc5RBuDbD/69ihJCmL5se//Jphse1c
+	 nER+ZR4hyUS+umOgmMdDxiPZ48zb+G3iUltDIX8Ae+b3y2NXB232bgOPcG3Iqdfz4if4l
+	 oe1OLFUuUfmdPG1ltwaBNJ7A9GVrEjUgnThG9Ra1Iz8MS6N5w9zQfmrhauSRqsG1fWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376059;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=zOZnbMMxpV+2WnQDUddqDVX8c445CBOB3A+Rn/v1kbU=;
-	b=1y0/IyCLkgYumGi2/QdU7XTH7DOybAGFURlr0FEWVNW5PPGzErpMyOBjYWZZDXv+y/qu
-	 oMfQfDw2UWouxDehaB7u3UYu1LhONldlmFaALJhkby2XaCWcPyD6avp9TY4XhQNe9d60k
-	 8kjRGuOrO/5G9GMdfVoY0a+CTOJFq4McTg9Qww88KiQEZtZoMHL+/jK9jD42VjUJbbrtZ
-	 TmbDqNz8/w6fMTngjUqFguB+rCLWE6OXVOTi83YN/CfOq/CHoKhG3ndGXlbzHDNO9vv5q
-	 2opJFvbvUJ/s9d8aaSSavT9PY16x1MzleWGAACN3baXpCD9SpLmfnjufCV26PZj9vPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376078;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=SEq9xskj7HerziSzlI0UWx86AWYn9VDCP3qWZaSnk+A=;
+	b=1O7p3zf5YfReUlqD3AMlGm20hLXEv4WjEBS+CoVHDVv6njFoyM18hbIsR0X7i0YLjAo5
+	 1Knyo+gHWZRa/qfx4u9zau6ttrhDXl3/zpj85UEAOoWP2FJdRkyYcyl2yBHLRXtpzM+ro
+	 w8upOMnUZ+wronlxZ+eGVYYLJUIEW9TI5kymBv0hWix4mDlxo/CrMUpqsuw32d+gYr+5z
+	 8M1L3RTXLkFIZGzjPuio8XnzJr3/yEVrSyXQnOvI+EE+nkFItYGdR7YLZCLg2dr85xCgQ
+	 dZ/X1+TGpqvJ/1vWw6yBy99wI5k2s5H/DddrT/QAaN08/DZAXEjFvlvhw7oDx3yBXsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YsiMqNfl;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=niW2By73;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD51606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD51606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3C7606A32C;
+	Fri,  4 Dec 2026 09:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3C7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YsiMqNfl
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=zOZnbMMxpV+2WnQDUddqDVX8c445CBOB3A+Rn/v1kbU=;
-	b=YsiMqNfldLMuRSkJ5c+BRhDNHRCKFhgh2ecDTILU+hmHANYBErMXwrVTdQk+PC3pzM/MtNwM3
-	g7MXwtMjGJCZuCa3v5H8QrYvlHz3DgprlFngXvdHsBbBr0h0/aU9VssUtLIb/scfNDHb7BbuB39
-	ELnHL2BorrRKOGcNUfi2XQg=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jgmCZ5j7Cz1K9WT;
-	Fri,  4 Dec 2026 17:19:22 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9880F4056C;
-	Fri,  4 Dec 2026 17:20:47 +0800 (CST)
-Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 17:20:46 +0800
-From: Zenghui Yu <yuzenghui@huawei.com>
-To: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-CC: <maz@kernel.org>, <lpieralisi@kernel.org>, <tglx@kernel.org>,
-	<radu@rendec.net>, <wangzhigang17@huawei.com>, Zenghui Yu
-	<yuzenghui@huawei.com>
-Subject: [PATCH] irqchip/gic-v5: Replace the dead linear IST ID cap with a build-time check
-Date: Fri, 4 Dec 2026 17:20:42 +0800
-Message-ID: <20261204092042.1457-1-yuzenghui@huawei.com>
-X-Mailer: git-send-email 2.23.0.windows.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=niW2By73
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796376078; x=1827912078;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SEq9xskj7HerziSzlI0UWx86AWYn9VDCP3qWZaSnk+A=;
+  b=niW2By73O1EVQvbkTVpOn9PpKJxltkgd4w2TCwIqQ7W3n4tdcyZLh6wd
+   cDVflisfZOBk/L9z1M7AIAFxSeMspVxPQmubwbBS+2uUkGKS+0Jl2zPYK
+   w9+DA4ZchTad6nVRLa+ugA+/k+j2HLLgCv5Tq0lzKGHH+GYR4WVY+S9rf
+   8sf/r/p/q9QV5SMVPQSk8VnJz7g4n7XGzMlu4Sgf8v13KNGK22QOtQpx9
+   Ot2MfpLkC97gdNWyCBP2DEhnreTohhbwQYi88V1ipmv4ua6eRaYgQAOfa
+   p52o2GzN65OaHPPa0KbpGg589V+pVlVJT9N+/Z2fAdxe5PL984Pv+faVf
+   w==;
+X-CSE-ConnectionGUID: vYqev+yjRZ+YE+RjzzhHDA==
+X-CSE-MsgGUID: tpEWcF5sRcmvqV5JRbczyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5258939"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5258939"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:21:17 -0800
+X-CSE-ConnectionGUID: h9pA5QO8RnGRwZKZaZwGLQ==
+X-CSE-MsgGUID: rcfEGG5PSsiml6aa5Jvfag==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13843604"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:21:13 -0800
+Date: Fri, 4 Dec 2026 11:21:11 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Maxime Ripard <mripard@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 5/8] iio: adc: at91_adc: use local struct device
+ pointer in probe
+Message-ID: <axKGB4dS8fKE8Jnq@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+ <20261203-at91-adc-v6-v6-5-bfa754299f54@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,135 +89,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemo200006.china.huawei.com (7.152.185.252)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-at91-adc-v6-v6-5-bfa754299f54@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-gicv5_irs_init_ist_linear() has a cap intended to keep the linear IST
-within the kmalloc() limit. It is broken in two ways:
+On Thu, Dec 03, 2026 at 07:30:09PM +0200, Abdelnasser Hussein wrote:
+> Convert the remaining &pdev->dev and &idev->dev uses in at91_adc_probe()
+> to the local dev pointer, and pass sizeof(*st) to
+> devm_iio_device_alloc().
+> 
+> Diagnostics that previously used &idev->dev now use the platform device.
 
-(a) It adds @istsz instead of subtracting it when computing the ID bits;
+Is this equivalent or not? It's unclear.
 
-(b) and it only updates its local lpi_id_bits, so the caller keeps using
-    the original, uncapped value when publishing the LPI ID space
-    (gicv5_init_lpis()).
+...
 
-The branch is dead code, though. With the current LPI_ID_BITS_LINEAR (12),
-a linear IST is used with at most 14 LPI ID bits. On 1-level-only HW,
-lpi_id_bits is at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS), and
-MIN_LPI_ID_BITS is at most 14 as per the specification. On 2-level-capable
-HW, a linear table is used only when lpi_id_bits fits in
-((10-ISTSZ) + (2*L2SZ)), which is at most 14 as well. A table with 14 LPI
-ID bits and 16-byte ISTEs is 256KB, while KMALLOC_MAX_SIZE is 4MB on arm64
-with 4K pages and larger with 16K/64K pages.
+>  	if (st->caps->has_tsmr)
+> -		ret = devm_request_irq(&pdev->dev, st->irq,
+> +		ret = devm_request_irq(dev, st->irq,
+>  				       at91_adc_9x5_interrupt, 0,
+> -				       pdev->dev.driver->name, idev);
+> +				       dev->driver->name, idev);
+>  	else
+> -		ret = devm_request_irq(&pdev->dev, st->irq,
+> +		ret = devm_request_irq(dev, st->irq,
+>  				       at91_adc_rl_interrupt, 0,
+> -				       pdev->dev.driver->name, idev);
+> +				       dev->driver->name, idev);
+>  	if (ret)
+>  		return ret;
 
-Rather than fixing the dead code, remove the cap and add a build-time
-assertion: the maximum possible linear table, derived from
-GICV5_IRS_LINEAR_MAX_ID_BITS and the largest ISTE, must fit in
-KMALLOC_MAX_SIZE. This catches a future increase of LPI_ID_BITS_LINEAR or a
-page/MAX_ORDER configuration that would make the table too large.
+Can be reshaped
 
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
----
- drivers/irqchip/irq-gic-v5-irs.c   | 46 +++++++++++++++++-------------
- include/linux/irqchip/arm-gic-v5.h |  2 ++
- 2 files changed, 28 insertions(+), 20 deletions(-)
+	if (st->caps->has_tsmr)
+		ret = devm_request_irq(dev, st->irq, at91_adc_9x5_interrupt, 0,
+				       dev->driver->name, idev);
+	else
+		ret = devm_request_irq(dev, st->irq, at91_adc_rl_interrupt, 0,
+				       dev->driver->name, idev);
+	if (ret)
+		return ret;
 
-diff --git a/drivers/irqchip/irq-gic-v5-irs.c b/drivers/irqchip/irq-gic-v5-irs.c
-index 9d60f474aa4f..79176a9a7c2f 100644
---- a/drivers/irqchip/irq-gic-v5-irs.c
-+++ b/drivers/irqchip/irq-gic-v5-irs.c
-@@ -7,7 +7,6 @@
- 
- #include <linux/acpi.h>
- #include <linux/kmemleak.h>
--#include <linux/log2.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- 
-@@ -16,11 +15,32 @@
- 
- /*
-  * Hardcoded ID_BITS limit for systems supporting only a 1-level IST
-- * table. Systems supporting only a 1-level IST table aren't expected
-- * to require more than 2^12 LPIs. Tweak as required.
-+ * table. Such systems aren't expected to require more than 2^12 LPIs.
-+ * Tweak as required; raising it above 14 also raises the size bound
-+ * checked below.
-  */
- #define LPI_ID_BITS_LINEAR		12
- 
-+/*
-+ * Upper bound of LPI ID bits used by a linear IST.
-+ *
-+ * On hardware that only supports a 1-level IST, gicv5_irs_init_ist()
-+ * asks for at most max(LPI_ID_BITS_LINEAR, MIN_LPI_ID_BITS) LPI ID
-+ * bits; MIN_LPI_ID_BITS is at most 14 as per the architecture. On
-+ * hardware with 2-level IST support, it uses a linear table only when
-+ * ((10-ISTSZ) + (2*L2SZ)) covers the ID space, which is at most 14 as
-+ * well.
-+ *
-+ * LPI_ID_BITS_LINEAR may ask for more than 14; the assertion makes sure
-+ * the maximum possible table fits in one kmalloc() chunk.
-+ */
-+#define GICV5_IRS_LINEAR_MAX_ID_BITS	\
-+	((LPI_ID_BITS_LINEAR) > 14 ? (LPI_ID_BITS_LINEAR) : 14)
-+
-+static_assert(BIT(GICV5_IRS_LINEAR_MAX_ID_BITS + 2 +
-+		  GICV5_IRS_IST_CFGR_ISTSZ_MAX) <= KMALLOC_MAX_SIZE,
-+	      "GICv5 linear IST does not fit in KMALLOC_MAX_SIZE");
-+
- static DEFINE_PER_CPU_READ_MOSTLY(struct gicv5_irs_chip_data *, per_cpu_irs_data);
- static LIST_HEAD(irs_nodes);
- 
-@@ -78,20 +98,6 @@ static int __init gicv5_irs_init_ist_linear(struct gicv5_irs_chip_data *irs_data
- 	n = max(5, lpi_id_bits + 1 + istsz);
- 
- 	l2istsz = BIT(n + 1);
--	/*
--	 * Check memory requirements. For a linear IST we cap the
--	 * number of ID bits to a value that should never exceed
--	 * kmalloc interface memory allocation limits, so this
--	 * check is really belt and braces.
--	 */
--	if (l2istsz > KMALLOC_MAX_SIZE) {
--		u8 lpi_id_cap = ilog2(KMALLOC_MAX_SIZE) - 2 + istsz;
--
--		pr_warn("Limiting LPI ID bits from %u to %u\n",
--			lpi_id_bits, lpi_id_cap);
--		lpi_id_bits = lpi_id_cap;
--		l2istsz = KMALLOC_MAX_SIZE;
--	}
- 
- 	ist = kzalloc(l2istsz, GFP_KERNEL);
- 	if (!ist)
-@@ -317,9 +323,9 @@ static int __init gicv5_irs_init_ist(struct gicv5_irs_chip_data *irs_data)
- 	 * number of IDs.
- 	 *
- 	 * For 1-level tables, we should support a number of bits that
--	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR lest
--	 * the level 1-table gets too large and its memory allocation
--	 * may fail.
-+	 * is >= min_lpi_id_bits but cap it to LPI_ID_BITS_LINEAR to keep
-+	 * the table small; the worst case is checked at build time, see
-+	 * GICV5_IRS_LINEAR_MAX_ID_BITS.
- 	 */
- 	if (two_levels) {
- 		lpi_id_bits = idr2_id_bits;
-diff --git a/include/linux/irqchip/arm-gic-v5.h b/include/linux/irqchip/arm-gic-v5.h
-index 299e75bc9525..1210c6de8452 100644
---- a/include/linux/irqchip/arm-gic-v5.h
-+++ b/include/linux/irqchip/arm-gic-v5.h
-@@ -252,6 +252,8 @@
- #define GICV5_IRS_IST_CFGR_ISTSZ_8	0b01
- #define GICV5_IRS_IST_CFGR_ISTSZ_16	0b10
- 
-+#define GICV5_IRS_IST_CFGR_ISTSZ_MAX	GICV5_IRS_IST_CFGR_ISTSZ_16
-+
- #define GICV5_IRS_IST_CFGR_L2SZ_4K	0b00
- #define GICV5_IRS_IST_CFGR_L2SZ_16K	0b01
- #define GICV5_IRS_IST_CFGR_L2SZ_64K	0b10
+...
+
+> -		return dev_err_probe(&pdev->dev, -EINVAL,
+> +		return dev_err_probe(dev, -EINVAL,
+>  				     "No startup time available.\n");
+
+Can be a single line now.
+
+		return dev_err_probe(dev, -EINVAL, "No startup time available.\n");
+
+...
+
+>  		ret = at91_adc_trigger_init(idev);
+>  		if (ret < 0) {
+> -			dev_err(&pdev->dev, "Couldn't setup the triggers.\n");
+> +			dev_err(dev, "Couldn't setup the triggers.\n");
+
+It should be dev_err_probe().
+
+>  			at91_adc_buffer_remove(idev);
+>  			return ret;
+>  		}
+
+...
+
+>  	ret = iio_device_register(idev);
+>  	if (ret < 0) {
+> -		dev_err(&pdev->dev, "Couldn't register the device.\n");
+> +		dev_err(dev, "Couldn't register the device.\n");
+
+It should be dev_err_probe().
+
+>  		goto error_iio_device_register;
+
+And here is something fishy as we usually don't have goto:s in devm_*() enabled
+probe. But if the order is followed, then we are okay.
+
+>  	}
+
 -- 
-2.33.0
+With Best Regards,
+Andy Shevchenko
+
 
