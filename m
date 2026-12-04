@@ -1,82 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354180;
-	b=f1GNjZof3wKjZV05gW5NpV/X1XYkrbSPcIivOOIyT0qisn0vCliJtjETfnN2SmCZsC7V
-	 LVlBtEj9vhYWa3QaBm5i31XE8yeTkCn/eUvM6qHiZGwCZOgapMFtsBufM8zHqa1XKwRby
-	 wpHT4lYnVvSmiSY06yKvFMvxmgWPHcDadAmsmEqgrcZaGCTolPnKQ/PrhrrJk21ay0PeT
-	 FLrtO94KlmGstnAor1rqkwbLI/A4AxklodWJ4x4bUk27FG5/vlqec3pQKrqe92KyKtjdw
-	 W2b/yKWTadplSxAxKQMxtsiZYzI8MPsHx8TKXNNpMrgwUsYDNBaZZ2w26rqFT5H5XOg==
+	t=1796354253;
+	b=5J/p0AWG6I+S1iF9QN3c346oxdBcLbvFV7ZZKjIw1h/E7MzpR0WrlEIKDv5bGHcFzIGt
+	 USBIJtA4fV7zMHDJDx+fwimk3ktnefUN1+jeNY9OvZU32Gca9zJfEuWFj1QFCu1uxqrHM
+	 2BBCxz/FYcDQsA8McjH2ySpz8jCbUHLUPTWsL9A3ke4Z1TauShZ5zeCoWZlVxb2+dizMs
+	 X7HddTql+kx8kgmTCmhZtn5fRE7l6Bz8cZg58CM0B/jmQTEpQZo9in+N4evVgtA8NUJFs
+	 95/Hxs+9WnhOQkizJLAMJs0+MW9K4T6puBIv2iZ+XvP43PoMoYGlPSRHM9EVre8UdBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354180;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354253;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mnioRUFfdv1kKStqgAfiEZ62noFga+Mn80U9zWXDVoQ=;
-	b=mLXg8nkzYzHqwXNYNHzcBN6hK54Opc9F/YA9N2/SUnVPpQ9/My4j+II/MBRX8VxcrxFC
-	 Wc10TzX0NxS7h9pYNt6iKH9Fvxn6KYxVQmtQQuwKf7M457ghej61Oj4MEpQnozotlXkGe
-	 pavG3w8cqd8AYvv8y9dlC7r5pAMDPq7t71V/nxqZLLHoqbgGK4kn6vMhnLBbhHODBNMcN
-	 OZfsOJujHaOwo3QSBRfeyYOS3WvmZG2ORZ7NQqchjt+CN1hVbws2dS6+LgLwSjwsUVDGS
-	 cRNOmk/QMAIzvM0lwS8FFKAhXNd4ASkMad+oRJUNPLuwaavpfrJOW1dPXBEzOv7m9HQ==
+	bh=Uh6ozRjfncBC8rXowjgKc8reBDKYX5BmLS4J0jb9/Tc=;
+	b=dTQI7ZBgPc0Vre/tjMTfAqUCFBA+MuRxeq5I0P2T2j++CLxPOpr/EJd6Pv3wpWrieA+w
+	 HiskhHdj6oUOh9qIaaNOCwXSYicw218WMuDZfN2n/Li7voL/D9dyB7pDKpaURpLWSt3MJ
+	 3v15QfgqRWa2lxjKQRZ7pB0JbcvStg87XB0qN0IHsG82iIXeSqldemvh6xViC4Xcn8wAk
+	 a8Jqk8dEdVCkUAS+nRKTuNj8XpWyTOwxu6WByB3ptxCou1pOd1eeFm6Y2V2QR7SEcpe7j
+	 Zu5ADH/tHcI35lg8PZ2cE7HkpShwxO9VwYTE9r2WwZcW5J2qOTOkwMsdnYYfioObUiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="HUaN2/53";
-	arc=none smtp.remote-ip=95.215.58.164
-Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azvSQy7E;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B8B606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B8B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2EC606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 03:17:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A2EC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HUaN2/53
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4QM6xVpX+MTwBBGQv75CFVQudiYXVpdvnXWDg9JhaSs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796354177; v=1; x=1796958977;
- b=HUaN2/53lCc2J/xEzBLUnJKT4/YRCX+ACeg0oCf+gNFNuIRvn/5rHYuVvzjYWlMC6nynCeak
- weF1E2/HXmiOaMTA1RZ5xExGSAFatwgfH51NcpgxFdN1Rmzs2luHfIRw63OVz8hRuS7QWC5DtCL
- ZE0xyCzYmeTJYO0tqpWfEwxU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 124c5a4128913f7d;
-	Fri, 04 Dec 2026 03:16:17 +0000
-X-Mizu-Trace-ID: 124c5a4128913f7d
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: alex@ghiti.fr
-Cc: akpm@linux-foundation.org,
-	david@kernel.org,
-	ziy@nvidia.com,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	ljs@kernel.org,
-	surenb@google.com,
-	shakeel.butt@linux.dev,
-	pfalcato@suse.de,
-	jannh@google.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP MADV_DONTNEED
-Date: Fri,  4 Dec 2026 11:16:11 +0800
-Message-ID: <20261204031611.7827-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261202102818.1317130-1-alex@ghiti.fr>
-References: <20261202102818.1317130-1-alex@ghiti.fr>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azvSQy7E
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so133497b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 19:17:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796354253; x=1796959053; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Uh6ozRjfncBC8rXowjgKc8reBDKYX5BmLS4J0jb9/Tc=;
+        b=azvSQy7EHtr2GQOLZ/1BKnc4N626jJCG8drAPfUKDr+eOP26FEYhU4i5ehEiGWOEsi
+         YeFGFOLraiKLSNMutBks9miL2c6TgrEqOUbwc06jha1Cd0pJ2EMQQenph8MshftDfJ15
+         i+Kvus9TnV8plbhEedBdfT9uyvaMW4x/i8jCn2dMzlcJgvxXeNnL8pPGkJl3buYB/Jhk
+         yNWtjydMLJuvSyFOJK52XR0e+6aWKSTZzS5Lt2Ceer3AcULYOeTLim2CuZB6aueM8cd6
+         koY+uFoUbNDOz5RjokIVX/JWQsQHXB2TC20fNGs7OA70tBpwQS2691qWfEwrl+SftfVJ
+         dZJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796354253; x=1796959053;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Uh6ozRjfncBC8rXowjgKc8reBDKYX5BmLS4J0jb9/Tc=;
+        b=VJtht9aMV0dAXs7R/4vr9jhXryZDaKDJcsdm9SWPyv4H24kwApptFOqCcaIZ5Sx2em
+         rrBjXhnMOnq3XUN93uKc9xJr4fPcXKmQtIuHYH7qnWcj/sFwRkXWJv6FEhjdPqC9ShVa
+         ymGb5rAO2kf5sG1EtOQObEAXEpvIkXV2TZJKIHda0CaZ3URVsUzLBkFY166F1a9bhhR8
+         EQsCXQ2Ff6cbZoaMCWE6ZeZQuPwaNB7mA/Sevr097Rk7ytkyAh6hND9U3GiyonuyvAMD
+         4CclDpm38WFs8Q3X7jbsB9t3EhVQc9XWXVcDnNiw4Cx309/ayybla8XGHXPEoXfIEBYW
+         WltA==
+X-Forwarded-Encrypted: i=1; AL+hErHPMJdM9s0YWEoLriGEh0cbI+rU1+LM9xYzt+hnQWGmYyTz5qDLuf6p9f8Js077s+TGNnyfaTExOiipO5A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PCtrg2mpPAHPL/b1ttF6WHIkwxGRyo+2Eqdndg+WMWWIau5ej
+	131XxPNxgERhvE1cFghQjcXSJPJ91qzRXgBhZrab0Np6PWzuKji3TGZF
+X-Gm-Gg: AZFdTZdIlIn6W0S93xCP/I+kI+Irq7EOZKU9SC8m+EIqGLNvsPa2RcrOwhJ7LGbEVwB
+	8hURw7i9lNhh2lgn3mG7pGwsoUGpRTgh3+oakFujTvscvNlaFKPxaYfpvfiG3Pf49zx1PgXpqR4
+	whysoZKfe20xVf8O3DuhuOPeI9T/xGmRs0AphyVRGlupr/NDbWAIWZzTUbzeuCoOKeByBCFcD4D
+	60bnx/Ga8yfsfvEdM+Ij+EbIY1p5lmSAmHllK6GVNKXVisYXW4j6sYTk98gtbmYYPi9tjGp/9L3
+	kR8+SEpv9HO8dP8y51RrcigK3MU/17xgA6S3oYh10Klh9RX9nu4Pz2Au1xNV5EFo6+1LJeNGovb
+	+aoUs6fyv81JzkjppJsyb72cKCEapKTz7Ta2MOUPLSmtKem4hoDKWy10WIdf6V4ov1rw/3q07Qv
+	gVqEI3/cp9kij4jo92Tpc3YgsF9bLsF6kK25f/JeW1IVv2JseiqEvGfrsXefKfbLe2S4JFNrq7w
+	9r90pnJ1K4w7Mw8jciWwvHgXC3wJqP9tSjrnGA4hgoBhyvJuwTgDICUorHXmK+Jtsg2kpl+uXCD
+	QT6SdDp83ncDcP6FKm7guQDQIZ4Vi+r6caOX58PNEhLDZNbph2t4qTIAts3UdhLunp+JkbeC1UQ
+	OFvIZ5QYL66Gwa7p5sk/zhoM+EeHWx5X+LtECpKLaVQhbRA==
+X-Received: by 2002:a17:90b:57ce:b0:3b5:35eb:5e94 with SMTP id 98e67ed59e1d1-3b5e0684b69mr620863a91.41.1796354252786;
+        Thu, 03 Dec 2026 19:17:32 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5de2aeab8sm602899a91.1.2026.12.03.19.17.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 19:17:32 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>,
+	linux-sound@vger.kernel.org,
+	Kees Cook <kees+treewide@kernel.org>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v2 0/2] ASoC: bcm2835-i2s: Fix clock handling
+Date: Fri,  4 Dec 2026 10:17:14 +0700
+Message-ID: <20261204031716.9685-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,77 +107,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
->MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
->the PMD and zaps the PTEs of the range. The THP itself is not freed: it
->stays allocated and charged as a whole, now partially mapped, until the
->deferred split shrinker splits it under memory pressure. Until then the
->process has lost the PMD mapping, and the TLB reach that comes with it, for
->no memory benefit.
->
->Besides, a THP is checked for being underused only once: it is queued on
->the deferred split list when it is created, and the shrinker drops it from
->the list for good once it has found it not underused. A long-lived THP
->whose pages are freed later is never looked at again, so its unused memory
->can't be reclaimed.
->
->When the underused THP shrinker can reclaim the range later, zero it in
->place instead: it reads as zeroes, as MADV_DONTNEED requires, and the PMD
->mapping stays. The THP is queued again on the deferred split list, so the
->shrinker looks at it again.
->
->For an exclusive anonymous THP, MADV_DONTNEED on part of it thus no longer
->leaves it partially mapped: the range reads as zeroes at once, and the
->memory is given back when reclaim needs it, once the THP holds more than
->max_ptes_none zeroed pages. Below that, the THP is not split even under
->memory pressure, where the partially mapped THP used to be split: it keeps
->up to max_ptes_none zeroed pages, the waste khugepaged already allows when
->collapsing.
->
->The range is zapped as before when the zeroed pages could not be freed,
->e.g. with max_ptes_none at 511 (the default), or when anyone else may see
->the THP, e.g. after fork or through a GUP pin.
+Hi all,
 
-Nice work (looked pretty good at first).
+This series removes redundant clock operations from the trigger path 
+and fixes error handling when enabling the clock.
 
->Results on a large production workload (THP=always, max_ptes_none=0,
->allocator purging with MADV_DONTNEED), same allocator configuration before
->and after this patch:
->
->  THPs and memory                       change
->  ------------------------------------  ------
->  THPs partially mapped                   -97%
->  memory mapped by THPs (AnonHugePages)   +29%
->  underused THP splits                   +145%
+Link v1:
+https://lore.kernel.org/all/20261203063435.13517-1-phucduc.bui@gmail.com/
 
-Emm ... some work may shift from workload threads to deferred split, I
-guess :D
+Changes in v2: 
+ - Change bcm2835_i2s_clear_fifos() to return int and propagate 
+   the error to its callers.
 
-Afraid overall host CPU usage could go up even if workload p99 latency
-improves ... right?
+Compile-tested only.
 
->  PMD splits                              +10%
->  workload anonymous memory              +0.2%
->
->  Performance                           change
->  ------------------------------------  ------
->  p50 latency                            -1.7%
->  p99 latency                            -2.3%
->  throughput                      within noise
->  dTLB misses per instruction            -0.4%
->  IPC                                    +0.2%
+Best regards,
+Phuc
 
-And yeah, I understand why you want to keep PMD mappings intact. Some
-workloads may already rely on MADV_DONTNEED zapping mappings (a partial
-discard splits a PMD mapping into PTE mappings).
+bui duc phuc (2):
+  ASoC: bcm2835-i2s: Remove redundant clock start/stop in trigger path
+  ASoC: bcm2835-i2s: Check clock enable return value
 
-FWIW, An opt-in flag for process_madvise() or a new madvise() advice might
-make more sense, just saying ...
+ sound/soc/bcm/bcm2835-i2s.c | 58 +++++++++++++++++++++----------------
+ 1 file changed, 33 insertions(+), 25 deletions(-)
 
-[...]
+-- 
+2.43.0
 
-Cheers, Lance
