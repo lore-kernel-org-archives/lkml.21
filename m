@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417946;
-	b=goZpPym7NvgP+0eTrrgFUontSXruGmorm9zryyR0sgIj0cq3cR61vba+82C0SoGFoIgX
-	 ZSnwyKZPKOFDO6YDQ1DirWduNrcqafnQPOsknZlGJgWFNOTQe+bQWZj9ZvfXZqotltl8U
-	 t/KDW8/6cD5USvXIc+zatupgW2Jy6raEhN89V19nHkZD/UwWGFqf4HE99RIESBtJCH0zL
-	 HopyWy5XBVeI1I85O/LeWLBuQKRTemFXgTUWxNLw6OomoJ+n3ZijUZG49NVhI3ZatAMZC
-	 OLikLwWhnaDXY+ciuoGS9JGPQD8eOGP50/fzohdMK+JRZx1k6PDuQvnsBEcA4bghekw==
+	t=1796417948;
+	b=UdQnnfMSepIgcSzWzMCJzJOgVJbpvw9uYdpVqn7A5WKd/AEIfs4wz39+T4szc+p9qKkL
+	 kfZgaI/sGC2E3S7xpejASJBKMAXDUNUGFXnPuOVCBfsMTNv8NLF3lU50UzhZKIH8rPmHl
+	 3k4KQPX41dNvAtmVmRe5A6MYMU0oDBt8lkbtTeOgkKyXWoFxJgqvoWCztgB8eRGk++aFs
+	 quLS5HFD0ALLDiJJOzhnv+k9TkVuPQWTJLRuOw1w9xjJB+g6vF7SOKlUR1u+IUaAKvnEH
+	 FG510Zp34jVAvMquKBLfN1ZxXXT32+3j+J7a75pG1XVRZw4MavPONET/Wfp+v9cUltA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417948;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=LJKnuhui9ZABoFv7IDJtFYAVwkQBAn5JAUABv/7yLpc=;
-	b=fStl3OYy80DfdENUog51fIYmYi98v4+YSjsYQw4WoW+3QzLhKfetqWpN6z5rDvhMpZCy
-	 8FT30Nm6FdvwA+KLmsmWCdomV9rrjbUuAIOMMbLs5XhbODcTyizZMWpTuBM6xsFIfaVaW
-	 lLwV27hASRfGwnFvmLsVFBpqJlgqsGmVH3ZOxKdfvhv92hfVK08YL0ZIsU0v3ezE0QpbS
-	 ZD3gZvkiqs2eb0OcrZ+RZz/m++HxOs8WCe9anrCNlz8RuSOkvdY4FeQyyRrJWyzxeI2eg
-	 fnXup6ckvTl87wRQ0iZVhVe58HBf01x2M2f3F2Y4ajB3aUtnmXl8RWaQQHqnoIDFq7w==
+	bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
+	b=er9l/NPFKUavBKbRHaUBcRlCxj6rWoY/HukvWkGdudmjp5xPWQAeeRSw7dQcQTZ3zfkZ
+	 gueKeF72YZ4QFykEXu4yjRgCx9ImHlI9Z9nBY9FgHFhtob34kvli1r4bK/8q9vbe5JRJz
+	 CLfFolsnLvvB+84a5Bbxp/tpcbyAUVAxqiRqudjjvgVUiioQVRTGIuCDjuKnMLLXVZVO6
+	 fpcXmBvolTefJl/QZTHCT0KF8T0HGv1jo5Zb7BQeecSOvL8AzU7+jqKD7YjH0/+tr3IG4
+	 jjBAXPs8S2MYJki82RAH+lXA9D2WYAmWASuIv15SnBqqDc5aUfprN+LWV8xEgGnGQXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kuftzAW3;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrjHLmwl;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C24606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C24606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F163606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F163606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kuftzAW3
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so1976876eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:59:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lrjHLmwl
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-83edc5c5ae9so1723844a34.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:59:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417945; x=1797022745; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796417947; x=1797022747; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LJKnuhui9ZABoFv7IDJtFYAVwkQBAn5JAUABv/7yLpc=;
-        b=kuftzAW3izHBsw+Isafc1r3t3JomLJcXCeSwGkc61fFoQ0wmKmd4g4S5BHsKCSPTp7
-         n/X4DYVXR3ACitp6+6tiVTXhjXq50pYs/A2EIq++McjSrbXX/gUWVDOX9I4vM2Z1EYd7
-         4IYll+oLkKqumn7AOiiC0fsx5pQ7UXnTDdcjhumFAqfpio29n0Aj+QXKVenipqoj4xR0
-         Y1fe/CUM92fD++5kXG5FTeILhI8NVjP3a7UAm8KbVHkjCpbCyuN/f0uLkhwSfUR+sxWe
-         At+zxJVdEj27jF5Y0yGV3v5yugccH+gNPqbsmTaHaXMJpi1E+T1L0uzCrMJpmCwOWS1H
-         WsZQ==
+        bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
+        b=lrjHLmwlOhcSpdGkAEoAdxtIrkQEVmhq6jkQ6PpGa3snY+d9++RpsEttIX2OU+ZWfq
+         SVGVwslr35482d8bkmCQZBr9MEUnCGCHD1LIp/Duo1WuPWJJ2GIytCsaQJUnbh35HJFR
+         O0UsacJUe1BX1yBVY+7xuH7Pg71D6mwOT/rm4fCmrSDOKZN3zThahClgYUG6SfWBW6xk
+         lpK61LXZjWqWVV2VPIashdBwH+WJyccrpQF8PuvjRy7zncwIq3nAhBwhZq2VK1PG7T58
+         U7+gX+xQQKzMk6LV5gXQHuFo/emB5wVeg3R/c51W0Vo/z2B6CipD8mvBTxl62AQ1Wyxc
+         CV+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417945; x=1797022745;
+        d=1e100.net; s=20260707; t=1796417947; x=1797022747;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LJKnuhui9ZABoFv7IDJtFYAVwkQBAn5JAUABv/7yLpc=;
-        b=BGsCy6OU4b638I/IMel/fA6Ob9mPdJICiNSI9jNdK+wOnIPgREA3OHxu1TTuj29FYN
-         PrMFrhIFsdOnsvq+Pg9MbfxQZEOf1EuJwWxhSYCG1PYhVlQcqMW0eLdOfHBst9cxg+Sc
-         HQ7VkJ3UwMc20fCjLoQObCJQ1A7uvZUanXPLv+9w6j3uJd0AGDDHHDYADHXq5/osNP/3
-         VD3YrSURN5xti8cMVKcGgZAlzop2hO99oHnrdwVjwre5W3xklW4WgDNkjW0PwsQfsFmy
-         +FfzhWi1kCbzdBwbQAGnCiCk8D5V5Z4y6rCmqlt2I+5FttbTt/XRMf75tmLDBu3+GXeY
-         ohgg==
-X-Gm-Message-State: AB4q+uHIWlSPHUJn+XqTHz2mRnO4gEE44xzy6yACfBxCgR1E1fd/LnHY
-	TYzb9rJKaGRc0b6Wt5FsmZPMDVQu78vHutFFxhAl8uMivKDqcLsxwd2pjioIXTYgPkx7t7KtfXw
-	gSOX6A3YJwQ==
-X-Received: from dydl6.prod.google.com ([2002:a05:7300:7486:b0:342:c2e6:20f7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7c13:b0:386:9618:309c
- with SMTP id 5a478bee46e88-38742dc6dc8mr7980372eec.22.1796417944580; Fri, 04
- Dec 2026 12:59:04 -0800 (PST)
-Date: Fri,  4 Dec 2026 12:58:48 -0800
+        bh=ZOLtoiHggcvV4u4vTb01VKaZhFnkX14aVHB/4arYn4Y=;
+        b=0q6MArH7i7mFu82anKED+x1Jqg/sf5gb34ZFnxEj3PCAmmksB/XKOm16En+CmJ8rzG
+         qYQcj0wiGRCWTqI8hdqKMcdvkbTbLoxC0ou1eCLA6YVYy5shgJQKy7GNJApFoztr6D3H
+         9LuvS55I6r6VB9SggprIm4IIhalv64g0QheXdYj8lE7sM43+bEkGDSRe7huB4I6JLNv0
+         gGF1trtr20D2yr91Jh8puE9XEQYbijv0Py94mcSEYXlBbIsTTGNSKUXeZMMG8ME5guim
+         ffXsbG77YBOh7UJuGwdItw5dmWhMxekzwbSY6NH9k0gNLWBo3MljuAIR1YJxo9xF8gv/
+         TmOg==
+X-Gm-Message-State: APuU4Z9FK+5dTkrt0lkWrdIJDvxZsW4Y0jQtX434hoOPOdEXH01Tb6ox
+	+2JjZdvsedX0lQei06B2LBXB0rW8r/5WdA2m8IdhZAcEmnEvs9oJ4veqOnl97GGFFtBUHbI03sb
+	VPP44tBOwIw==
+X-Received: from otez34.prod.google.com ([2002:a05:6830:84a2:b0:863:4140:fac4])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6830:640d:b0:7fa:ab72:9e04
+ with SMTP id 46e09a7af769-863f8a2c487mr3779835a34.28.1796417947238; Fri, 04
+ Dec 2026 12:59:07 -0800 (PST)
+Date: Fri,  4 Dec 2026 12:58:49 -0800
 In-Reply-To: <20261204205854.3973609-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -79,8 +79,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204205854.3973609-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204205854.3973609-3-irogers@google.com>
-Subject: [PATCH v4 2/7] perf synthetic-events: Fix race on DSO build IDs when synthesizing
+Message-ID: <20261204205854.3973609-4-irogers@google.com>
+Subject: [PATCH v4 3/7] perf bench synthesize: Initialize symbols so build IDs
+ can be read
 From: Ian Rogers <irogers@google.com>
 To: linux-perf-users@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
@@ -89,169 +90,178 @@ Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com,
 	andrii@kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-perf_event__synthesize_threads() may use several threads that share the
-machine's dsos. perf_record_mmap2__read_build_id() reads a DSO's build
-ID, to avoid reading the file again, and sets it after reading the
-file, without any locking. Threads synthesizing processes that map the
-same file, such as libc, can race reading and writing the same build
-ID, and the build ID is also read by dsos__findnew_id() when comparing
-DSO ids and checking if an id needs improving.
+Since build IDs became the default in synthesized MMAP2 events, the
+synthesize benchmark reads the build ID of every mapped file. The
+benchmark never called symbol__init(), so elf_version() was never
+called, elf_begin() fails and every build ID read fails. As no build ID
+is found the DSO build ID cache is never populated, and so every mapping
+re-opens its file and enters the mount namespace again on every
+iteration. This made the benchmark measure a failure path that doesn't
+occur in 'perf record', for example on an Intel Core i7-14700:
 
-Those lookups hold the dsos lock, and DSO ids are already updated by
-__dso__improve_id() with the dsos write lock held. Add
-dsos__findnew_id_build_id(), which also copies the DSO's build ID
-while the lookup holds the dsos lock, and dsos__set_dso_build_id() to
-set the build ID, if unset, holding the dsos write lock, and use them
-when synthesizing. The writer then excludes both the synthesis readers
-and the lookups, and reading the build ID needs no extra locking. As
-before, setting the build ID doesn't re-sort dsos; DSOs created when
-synthesizing are keyed by device and inode, which are compared before
-the build ID.
+Before:
+  Average synthesis took: 3876.387 usec (+- 13.053 usec)
+  Average data synthesis took: 24886.623 usec (+- 1238.682 usec)
 
-ThreadSanitizer reported 8 data races on the build ID, between
-dso__set_build_id() and dso__has_build_id()/dso__needs_improve_id(), in
-'perf bench internals synthesize -t -m 8 -M 8' (with the benchmark
-fixed to initialize libelf so build IDs are read) and none with this
-change.
+After (median of 10 runs):
+  Average synthesis took: 258.8 usec
+  Average data synthesis took: 1621.8 usec
 
-Fixes: fd643afc8f60 ("perf record: Save DSO build-ID for synthesizing")
+Create a single host perf_env in bench_synthesize(), pass it to
+symbol__init() so libelf is initialized and vmlinux paths match the
+host, and share it with the sessions the single and multi-threaded
+benchmarks create rather than each creating their own.
+
+Fixes: 53b00ff358dc ("perf record: Make --buildid-mmap the default")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
+ tools/perf/bench/synthesize.c | 52 +++++++++++++++++++----------------
+ 1 file changed, 29 insertions(+), 23 deletions(-)
 
-Notes:
-    The race was found by the Sashiko AI review tool when reviewing an
-    earlier version of this series.
-
- tools/perf/util/dsos.c             | 38 +++++++++++++++++++++++++++++-
- tools/perf/util/dsos.h             |  4 ++++
- tools/perf/util/synthetic-events.c | 12 ++++++----
- 3 files changed, 48 insertions(+), 6 deletions(-)
-
-diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
-index 9ae27ee93413..e095eb59ae7b 100644
---- a/tools/perf/util/dsos.c
-+++ b/tools/perf/util/dsos.c
-@@ -340,13 +340,34 @@ static struct dso *__dsos__findnew_id(struct dsos *dsos, const char *name, const
- 	return dso ? dso : __dsos__addnew_id(dsos, name, id);
+diff --git a/tools/perf/bench/synthesize.c b/tools/perf/bench/synthesize.c
+index 265d49a913d9..fdc5465db3f0 100644
+--- a/tools/perf/bench/synthesize.c
++++ b/tools/perf/bench/synthesize.c
+@@ -12,6 +12,7 @@
+ #include "../util/debug.h"
+ #include "../util/session.h"
+ #include "../util/stat.h"
++#include "../util/symbol.h"
+ #include "../util/synthetic-events.h"
+ #include "../util/target.h"
+ #include "../util/thread_map.h"
+@@ -108,23 +109,20 @@ static int do_run_single_threaded(struct perf_session *session,
+ 	return 0;
  }
  
--struct dso *dsos__findnew_id(struct dsos *dsos, const char *name, const struct dso_id *id)
-+/* Copy the build ID of dso, size 0 if it has none, with dsos->lock held. */
-+static void dso__copy_build_id(const struct dso *dso, struct build_id *bid)
-+{
-+	if (!bid)
-+		return;
-+
-+	if (dso && dso__has_build_id(dso))
-+		*bid = *dso__bid(dso);
-+	else
-+		bid->size = 0;
-+}
-+
-+/*
-+ * Like dsos__findnew_id() but, if bid isn't NULL, also copies the DSO's build
-+ * ID to bid, with size 0 if there is none, while holding the dsos lock. A
-+ * DSO's build ID is part of the id compared by lookups holding the lock, and
-+ * it may be set by threads synthesizing events in parallel, see
-+ * dsos__set_dso_build_id(), so it must not be read without the lock.
-+ */
-+struct dso *dsos__findnew_id_build_id(struct dsos *dsos, const char *name,
-+				      const struct dso_id *id, struct build_id *bid)
+-static int run_single_threaded(void)
++static int run_single_threaded(struct perf_env *host_env)
  {
- 	struct dso *dso;
+ 	struct perf_session *session;
+ 	struct target target = {
+ 		.pid = "self",
+ 	};
+ 	struct perf_thread_map *threads;
+-	struct perf_env host_env;
+ 	int err;
  
- 	down_read(&dsos->lock);
- 	dso = __dsos__find_id(dsos, name, id, false, /*write_locked=*/false);
- 	if (dso && !dso__needs_improve_id(dso, id)) {
-+		dso__copy_build_id(dso, bid);
- 		up_read(&dsos->lock);
- 		return dso;
+ 	perf_set_singlethreaded();
+-	perf_env__init(&host_env);
+ 	session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
+-				      /*trace_event_repipe=*/false, &host_env);
++				      /*trace_event_repipe=*/false, host_env);
+ 	if (IS_ERR(session)) {
+ 		pr_err("Session creation failed.\n");
+-		perf_env__exit(&host_env);
+ 		return PTR_ERR(session);
  	}
-@@ -355,10 +376,25 @@ struct dso *dsos__findnew_id(struct dsos *dsos, const char *name, const struct d
+ 	threads = thread_map__new_by_pid(getpid());
+@@ -149,12 +147,12 @@ static int run_single_threaded(void)
+ 		perf_thread_map__put(threads);
  
- 	down_write(&dsos->lock);
- 	dso = __dsos__findnew_id(dsos, name, id);
-+	dso__copy_build_id(dso, bid);
- 	up_write(&dsos->lock);
- 	return dso;
+ 	perf_session__delete(session);
+-	perf_env__exit(&host_env);
+ 	return err;
  }
  
-+struct dso *dsos__findnew_id(struct dsos *dsos, const char *name, const struct dso_id *id)
-+{
-+	return dsos__findnew_id_build_id(dsos, name, id, /*bid=*/NULL);
-+}
-+
-+/* Set the build ID of a DSO in dsos, if it has none, holding the dsos lock. */
-+void dsos__set_dso_build_id(struct dsos *dsos, struct dso *dso, const struct build_id *bid)
-+{
-+	down_write(&dsos->lock);
-+	if (!dso__has_build_id(dso))
-+		dso__set_build_id(dso, bid);
-+	up_write(&dsos->lock);
-+}
-+
- struct dsos__fprintf_buildid_cb_args {
- 	FILE *fp;
- 	bool (*skip)(struct dso *dso, int parm);
-diff --git a/tools/perf/util/dsos.h b/tools/perf/util/dsos.h
-index cc7e3a42f9cb..b3c6a6e9ced5 100644
---- a/tools/perf/util/dsos.h
-+++ b/tools/perf/util/dsos.h
-@@ -8,6 +8,7 @@
- #include <linux/rbtree.h>
- #include "rwsem.h"
+-static int do_run_multi_threaded(struct target *target,
+-				unsigned int nr_threads_synthesize)
++static int do_run_multi_threaded(struct perf_env *host_env,
++				 struct target *target,
++				 unsigned int nr_threads_synthesize)
+ {
+ 	struct timeval start, end, diff;
+ 	u64 runtime_us;
+@@ -163,18 +161,14 @@ static int do_run_multi_threaded(struct target *target,
+ 	int err = 0;
+ 	struct stats time_stats, event_stats;
+ 	struct perf_session *session;
+-	struct perf_env host_env;
  
-+struct build_id;
- struct dso;
- struct dso_id;
- struct kmod_path;
-@@ -35,6 +36,9 @@ struct dso *__dsos__find(struct dsos *dsos, const char *name, bool cmp_short, bo
- struct dso *dsos__find(struct dsos *dsos, const char *name, bool cmp_short);
+-	perf_env__init(&host_env);
+ 	init_stats(&time_stats);
+ 	init_stats(&event_stats);
+ 	for (i = 0; i < multi_iterations; i++) {
+ 		session = __perf_session__new(/*data=*/NULL, /*tool=*/NULL,
+-					      /*trace_event_repipe=*/false, &host_env);
+-		if (IS_ERR(session)) {
+-			err = PTR_ERR(session);
+-			goto err_out;
+-		}
++					      /*trace_event_repipe=*/false, host_env);
++		if (IS_ERR(session))
++			return PTR_ERR(session);
+ 		atomic_set(&event_count, 0);
+ 		gettimeofday(&start, NULL);
+ 		err = __machine__synthesize_threads(&session->machines.host,
+@@ -185,7 +179,7 @@ static int do_run_multi_threaded(struct target *target,
+ 						nr_threads_synthesize);
+ 		if (err) {
+ 			perf_session__delete(session);
+-			goto err_out;
++			return err;
+ 		}
  
- struct dso *dsos__findnew_id(struct dsos *dsos, const char *name, const struct dso_id *id);
-+struct dso *dsos__findnew_id_build_id(struct dsos *dsos, const char *name,
-+				      const struct dso_id *id, struct build_id *bid);
-+void dsos__set_dso_build_id(struct dsos *dsos, struct dso *dso, const struct build_id *bid);
-  
- bool dsos__read_build_ids(struct dsos *dsos, bool with_hits);
+ 		gettimeofday(&end, NULL);
+@@ -208,12 +202,10 @@ static int do_run_multi_threaded(struct target *target,
  
-diff --git a/tools/perf/util/synthetic-events.c b/tools/perf/util/synthetic-events.c
-index 3c8d29f27fd9..445199d7bbd4 100644
---- a/tools/perf/util/synthetic-events.c
-+++ b/tools/perf/util/synthetic-events.c
-@@ -4,6 +4,7 @@
- #include "util/data.h"
- #include "util/debug.h"
- #include "util/dso.h"
-+#include "util/dsos.h"
- #include "util/event.h"
- #include "util/evlist.h"
- #include "util/machine.h"
-@@ -462,9 +463,10 @@ static void perf_record_mmap2__read_build_id(struct perf_record_mmap2 *event,
- 		dso_id.mmap2_ino_generation_valid = true;
+ 	printf("    Average time per event %.3f usec\n",
+ 		time_average / event_average);
+-err_out:
+-	perf_env__exit(&host_env);
+-	return err;
++	return 0;
+ }
+ 
+-static int run_multi_threaded(void)
++static int run_multi_threaded(struct perf_env *host_env)
+ {
+ 	struct target target = {
+ 		.cpu_list = "0"
+@@ -239,7 +231,7 @@ static int run_multi_threaded(void)
+ 		printf("  Number of synthesis threads: %u\n",
+ 			nr_threads_synthesize);
+ 
+-		err = do_run_multi_threaded(&target, nr_threads_synthesize);
++		err = do_run_multi_threaded(host_env, &target, nr_threads_synthesize);
+ 		if (err)
+ 			return err;
  	}
+@@ -249,6 +241,7 @@ static int run_multi_threaded(void)
  
--	dso = dsos__findnew_id(&machine->dsos, event->filename, &dso_id);
--	if (dso && dso__has_build_id(dso)) {
--		bid = *dso__bid(dso);
-+	dso = dsos__findnew_id_build_id(&machine->dsos, event->filename, &dso_id, &bid);
-+	if (dso && bid.size) {
-+		/* The DSO already has the build ID, don't set it again. */
-+		dso__zput(dso);
- 		rc = 0;
- 		goto out;
- 	}
-@@ -485,8 +487,8 @@ static void perf_record_mmap2__read_build_id(struct perf_record_mmap2 *event,
- 		event->__reserved_1 = 0;
- 		event->__reserved_2 = 0;
+ int bench_synthesize(int argc, const char **argv)
+ {
++	struct perf_env host_env;
+ 	int err = 0;
  
--		if (dso && !dso__has_build_id(dso))
--			dso__set_build_id(dso, &bid);
-+		if (dso)
-+			dsos__set_dso_build_id(&machine->dsos, dso, &bid);
- 	} else {
- 		if (event->filename[0] == '/') {
- 			pr_debug2("Failed to read build ID for %s\n",
+ 	argc = parse_options(argc, argv, options, bench_usage, 0);
+@@ -264,11 +257,24 @@ int bench_synthesize(int argc, const char **argv)
+ 	if (!run_st && !run_mt)
+ 		run_st = true;
+ 
++	/*
++	 * Initialize libelf, otherwise reading build IDs fails and the DSO
++	 * build ID cache is never populated.
++	 */
++	perf_env__init(&host_env);
++	err = symbol__init(&host_env);
++	if (err < 0) {
++		perf_env__exit(&host_env);
++		return err;
++	}
++
+ 	if (run_st)
+-		err = run_single_threaded();
++		err = run_single_threaded(&host_env);
+ 
+ 	if (!err && run_mt)
+-		err = run_multi_threaded();
++		err = run_multi_threaded(&host_env);
+ 
++	symbol__exit();
++	perf_env__exit(&host_env);
+ 	return err;
+ }
 -- 
 2.56.1.915.g69d5ec7298-goog
 
