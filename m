@@ -1,139 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392279;
-	b=xYu+1naTD6Hs+Tz8xnNzySeyeyACBo0VoHRMSqRRrKdfuEc+ntr2twLiDeY8piFC4bdG
-	 jSAmlKCgvTSYGgV4wk+fZL0T5hjUdhz+uziNZoMOa3qHXmWtRpC//rdMk+4lz+o63zofY
-	 OzV8XYlCUWsRmbqarky9F+pxse6OhKuLWb2MLMMuJesXpZU8aLZXZgaQqNkZA/XLlhujx
-	 356PgTfhzdcFDtvV5/z8Gy49RZjykbbtOQY+PNfPNobNznvhX4wHhyC24qoJtrtc4jI+/
-	 LLjrUmQcHXvxlIR1FvLVHYAiJ1tda6QUnWyaQQjx9VjpwQWPe529xyWE4PEe0GV9/cg==
+	t=1796392293;
+	b=GFLXf+GUnG05ZcZ2g6dJ9wsx7DxTVrwSxGIKVZ1IcDw3ylD2yHYkj0Z3MZNdJQGsEY6A
+	 rM1D+ChWBo1Jl1epPX/slap3GlZiJHExS1ibzWODRrPVUFommxvPrVQtg9mCR7XSrWdsP
+	 USy9VO1nbpdKrZuq94R2HcG6APGck7a5RtIMP4cBothajkyHtEKIc7D5V1ry4YwD9mF22
+	 tzVYKBJNpRDBMok+jw3sSOiJyJHOUu1deDg9KXraHaI9FeXHa1IQzsCxCnVfO9fQM8ieP
+	 2/DZi8OYtaLoyUBtmH6PIgM/8sz/iByTzvUiw+EKC0MIuTEp7V/TScVmwY2PDc0RULA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392279;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VqWZCo5hZTNYGL+EOZUOrNQ0NXQjCfs7XZXjTqsv5dk=;
-	b=UadQm9Wb3xzWDX2TjBBikPIHFJzvajZO3ynTv/POE3jRZScQihRzuqcEXAnQy6+BAtBs
-	 tkuMX7Tb7qUdjAwgrPlolk235S7Jl44vIjW0U9g/HCkxr5EukornseZPoepXYjzmHFXZV
-	 dDn/4mRW2l2jN/ImXZ3LWa9PnZfwEqhffSJGBcmDztZ7u9UhF7xppDOaciRTDVMrZzMt2
-	 eQsRw5yBxjykoTfKDYt55DThKbZbf/gFdqL7JZRTJYw1ki3DKN+qi5D8HdFVCg0VQxwxy
-	 t9F181R4VQmZza7+zXlo2H43p/s9qAzeSDgHKyrZv+ep4gKF1fNgM/Cu9x/lADZisoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+HwBI06iywIFJV5o5/dcRp1CIGvRGXMcr1T3Z6tUtTs=;
+	b=1MZIHv0Cdo8DQYBuJRWfgyaOO+gWKlBKGbOob0zXyvHEFJD1w4GlRBAoW1L7H9t7WLNM
+	 TTboC5OiyLAjKvGrtQR6wjV95pIUp4TrHrJ0UYuBDhSxYkuFuDylQ/ATOGjQ5tZf5hk5X
+	 heXYPZFqeeR4ZW5V1ou3JT6NOT8N2/2IGhx/yVT6xH6XNfB2zUIiIWTwxFCtDueX6Ldvq
+	 0KBWxxaYLNtyU+Jfl72tiPuuj6t9EsL41dW1Q6sH4jhimJgYYHoIaUFZNJ72t6GSHQclL
+	 i5fpdyHBh9VTtl6KryT826yvdcGmI+3CtqgP+vedLd4+q5llIHgeuIMmZm2CUq7bhqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=hM1Z2xQi;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FqNIUy0y;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Whkvil6h;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9C0606A681
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B9C0606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FAF3606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FAF3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=hM1Z2xQi;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FqNIUy0y
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id CB8DE7A01E9
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:51:15 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 08:51:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796392272; x=1796478672; bh=VqWZCo5hZT
-	NYGL+EOZUOrNQ0NXQjCfs7XZXjTqsv5dk=; b=hM1Z2xQiBOlZYFmE0HUL9MuIC/
-	ad5hRxN1CEZDbTgmtpns9Hw6CvDHPSf737aaaAElN9+GQU4GnjRm6Ie8+rq7NbO3
-	n74odb/C4hT2UH+wPxv0CtSY+MTPlQKQe15v0hfwEOyupp1Se6xJCzzp9wUVsGT7
-	4VJhzBA/HWZ+LjEvOEeLeVUr4gf9Twa8sBRWlmKAVrONq7+D8W06hcv1O88vP6Oo
-	ggtjvXFBzgMpZ7Od992PZRT/qf1pB4Ewdpd1YN+qoTBVjNYYK504oNq+7JjzWCiY
-	DnKCuE4d8tvAZiEAh5o93scJQxUm2LIhQ716UuJLjpiIhEgtGiUtg1DZLlZA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796392272; x=1796478672; bh=VqWZCo5hZTNYGL+EOZUOrNQ0NXQjCfs7XZX
-	jTqsv5dk=; b=FqNIUy0yu5iLATdNRdpBdnv8MGegOZ/TQrqJf6qX32XXllpjyLM
-	r5Y7/ykIVV7k/emk1dpH8Cge6LJ8MFUXUpbZOclDjoZyVBfWza62LQwAv+fqM2KK
-	hYZ2XNOWnlTx5aknZD9L7VDcYloiqPDyti7aBWM3Dvw8cU+K2aNyKgTuMXTVgqLe
-	bl8rDGntxSUbNZNn5Sv6IOlVeMtW7UVVLo/lX9YKRIzGmMLQfpyM5S3vDSd2Koyd
-	l4YONZnnRAgNx37n/t5J2cZmZQlM6WXA1i9PAcdV68urpsdb4gouJN5j2IaptrT1
-	qWdhgHeirxPyyckuC9CPzW/q0ogRV/7WxVg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796392272; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:ZIF+QV4/N0td7aDWy7lxPyBFzjpEtDyIyB6iKxTg0Qbk8HF
-	mgzpA8uyAfFjfeSa6xrEjzRvJOvVkFKJC90IJM4xD0Z96NoGiR0PU2Yz/O6rCafX
-	Hk/nBHcCO1itA2kD2Kb08L+bgS35ZF6osCqIgLhj+/IAb1c0StniRMIrVFE80TF+
-	C0pyXmlZhIQgEFip79VgU6SPYXaO0FxS5/B6vlbRPPjepsl1sm5us3oX40LkBdL/
-	sZ8hALy15eQGtkVmrxWQoA04o0pTciIX29EDXDy4g+YZXFLjXLqRmycfMe2yX7ZD
-	yFqjITcsax84H7YXWILySTa2Jwhcc/1p2S14v4A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cLQIVLKIkN8lWFpvutzCf8ySbeMNJ9onGXxmB8vZhBg=:bW+4lRfb2H8dnISabCTgle9j/8XKM1/LYU7D8Y6WPLI=;
-X-ME-Sender: <xms:T8USawCBAaXp0g-tnOdVkk0cb7LGXC4NC_mpEwNm91XqNfB1-QFHSw>
-    <xme:T8USazmkOm-fntMMTYOriQFprFut-0KYxeLniIRjBDwGWkVtpwrMQghWPQtf60StD
-    1n9HZpPW0eoaH3Hl2Z4Bb5_miP5nO0PqcTfoKSZRknCKwSwoOBGmZ4>
-X-ME-Received: <xmr:T8USa2j3lhRI9OBYRMbGRaa15MDQRaVXJSnk6MMWMzPofTG8hQj10CQHmpuWERc0dcViNjcTD1GWoOeezWQZc3UnE6psXe1PnwI>
-X-ME-Proxy-Cause: dmFkZTFoGpsI5dgSndCGQcSCqd2arg3d/miw+b6q7ItOmypR7EA9UN7PS/ZHhonbCntFP2
-    alMD00dhEvgpGw3JFf8d5+eFqWmXUdqLCDE54nxdTs4JGuMZ4HcPe+EhX8tHeY4yZDl3/R
-    IJBbDrOaJZvjLdYFR7ST1EsXkVTVJNM7p55iPTfsY3sYqtQaf2AkFMbpN8oHRbfE6I6k0Q
-    RYhpaLn9O0XZvmIjTZIEnSlylbHDMtKjjrHoKfIo8TbVddlXTQz4L6VB42EQx/06g4bMMN
-    wdYoEO9SCoPFMb8Ud6/W09/+gPMLNApyL1Uw82H3HfsX2QVDSfev0D0tErpuEZnGTGnwnV
-    uncdtH0b9EielyULQVxOBJqtqx9mj5qjlRb3hC+3x8grhLj2eE3yBVhQ4hP6M0unctdi/D
-    hWptCnn7LBSQflM+N52X0svQoNrQW+LNmEnVZwH50K/+0qjZ+iUljzNz3fd2P2s1o30lfQ
-    Nn3+35n0P6ufAnGqRU1lj1yE4U/Pqhwkwv045j9D2w8EReisXfQpGdUqM8bZqcJ9NI03Tn
-    CC2J+zChio4Z7oQDToTTdfUgcH28S5exusLdxWIm6A71JdN8+bAtoJNqySyfm6p02oChMD
-    MIImBtNQDG9jeigsccqkvjNgmpuz+uVKI5E8CaCYxJweaSCMnTI8YKxgAGIA
-X-ME-Proxy: <xmx:T8USa0cNSf3MXlfnhfadjgWBhLVdVRg88mUpTCKwSbLKf63EMl_PGg>
-    <xmx:T8USa-AszWd6HuACfnAaDlJ_c72oLcFrhbvhv4PYd3cHljVu2oD7lA>
-    <xmx:T8USaw70cZGlOl7CO_eOOVbZsIMKeqrs1sKBT64Qz1BigPCxRvVB_Q>
-    <xmx:T8USazzWdZpRDQzqWsEAXFax9eFBKVam6tQd82yTv0Re4l3HXYy1JQ>
-    <xmx:UMUSa9TltM_1jj99GCP9oRrj-IqaNOOFDV5E-I2_Wn2nqobkPMy56_qO>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 08:51:10 -0500 (EST)
-Date: Fri, 4 Dec 2026 14:51:08 +0100
-From: Janne Grunau <j@jannau.net>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Lyude Paul <lyude@redhat.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Deborah Brouwer <deborah.brouwer@collabora.com>,
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev,
-	stable+noautosel@kernel.org
-Subject: Re: [PATCH v3 5/5] rust: drm: gem: shmem: Do not free SG table of
- imported objects
-Message-ID: <20261204135108.GB6047@robin.jannau.net>
-References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
- <20261203-rust-drm-gem-shmem-imported-sgt-v3-5-8ca393e83e20@jannau.net>
- <20261204114914.2151379-1-aliceryhl@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Whkvil6h
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3282db206d3so2011785eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:51:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796392292; x=1796997092; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+HwBI06iywIFJV5o5/dcRp1CIGvRGXMcr1T3Z6tUtTs=;
+        b=Whkvil6h3a0RZ2ps5TiUklexhKRTfJmtrtU6BGbz4DujVg3LdgLSB3l/tRCTr0Vu1H
+         soZ9v+DzgN4LQv9ZLrwCge/0pAUfP2BYiKidaoP0mdgEt2WyPrlMXRx6irofe3wKP+FG
+         +ZEuHWnY0Rl2HJpM4Cu8/oofzag77E0ZiISKFlWFj0/Px93ae3r3c1EQQ1fjZbbFgP1N
+         5gd4x1jTcDhUg0+zARinafCmDyyjGMNgHbzZwEKCfZitZFVh6Qhg6eZEL7DiRIDkm24i
+         7IJAqv4aCbK536NTe/P8pP9gho7/x9OWZsE+5OvaKo5j0xlsVw/8wPQe/NxAWBB7flTQ
+         E+pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796392292; x=1796997092;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+HwBI06iywIFJV5o5/dcRp1CIGvRGXMcr1T3Z6tUtTs=;
+        b=WV9JOpPtsNderB9ffJr4FHPrF0WW5x+QNmlwwODuzwZ8szKD5DZhvhA85CNUkkxU5B
+         0gqUbwfXUBebqiwdzn0OzF3zxwOgq8bGAq055NHEiGivb8nHS65XdQ+RfzFZNnEKaTws
+         xs6VX4+wkC2bkef9NiTKsG+onCHhhnRNE1FFQTFsDYgRaZmGiV8/atmfiITtea59N7Ue
+         rWgNed8yQqV7LXxyQ9s+wj/LVGQvHhrnQROrfPprhGOlO90U2vEQxfOKIxWCXdtyXGkq
+         o2QNl4gzbv9koLxNXy4wbFv0N2jqbbyVTqUOzvv8PwWkJqm2+e1I3mNdJrt5tH9zwdrj
+         Mj1w==
+X-Forwarded-Encrypted: i=1; AL+hErGKoYQolW/9gGRRvjPnXRnYKjKeJ9aBtNME95J0/UEwPf6dSGAl45oKeV1MWChJYebEvPdBd+Bpczf80+M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEi4+4HLq08jhWoIRhx0mq7HmTPvXAkfSA/EGucnXktWztbWDV6
+	WG/Av2huM2Z5tOF3yebjy89fNC8X2d5ZebmmYbp2ue5TUuztPbnog8lJ
+X-Gm-Gg: AZFdTZdFFZrcpI7NpXxr/okPBU0h+IN7ZVvdda209cfkODDA1HLsKr6Nr5jMt6TlBjM
+	90AJ7Tcfmb2syyuInWgTUN979XzaGPRH/QTIxCSjbZ5hYbY12ZE6iE+joC16FCJT6a8F4qk1Jed
+	Lu4cL+2tNwWHLyvJx/YWEP1upxaKKz0WghoagKqvBO5gseBj65drDlNCuaQaCj3xu1U5EbPT2y8
+	kCj0x9daRIA4E0B3MSRuPLSkT0yJCRX7MbTW5zdYOQXNdyZLWEOAjUtfQCJyKeTPmDWED1WQdLj
+	gsN59qr6ImxlqraMKi50nWhr8M+lSy2wIvo8OcyJ5O3dPBUPaulkPAl5QX9MXQ4JWmWLWL/bnRQ
+	YxQBC3LA4v5YumYDSYxmpDypiv2zHNoaVywJjYPDrpP8ic1ahmJPT99wcfr7l5GBEjTr2DMJxFA
+	vStTqQ26amYvRhOmXv/B1wBCfYA6ytKqJ+TMptt1Sf8wFBUUcss9JHgmdwQTIlpy2JOvlC2JE+s
+	GydZ45/j9xKHiynakR7gVGF8FsDC+MflDO/C6nVpNoWMmhji2j1SnPwnKkQuuTnKD/9gxvGjnNW
+	e+vn9mBJT4eYsuZOIIUOSGVJijZoS0cdEOi8gTE5Y2EBXT0ccP1Z2b0SIv0osTWbkppDQUjlQmP
+	ktS77w2oJvRg=
+X-Received: by 2002:a05:7301:d805:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-3875216c2a3mr2037108eec.28.1796392291852;
+        Fri, 04 Dec 2026 05:51:31 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm8972759eec.25.2026.12.04.05.51.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:51:31 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Matthew Ruffell <matthew.ruffell@canonical.com>,
+	Caron Wills <caron.wills@pulsar.com>,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH cgroup/for-7.4-fixes 0/2] cgroup/cpuset: Don't migrate the parent's memory on CLONE_INTO_CGROUP
+Date: Fri,  4 Dec 2026 13:51:24 +0000
+Message-ID: <20261204135126.598380-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -143,116 +104,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204114914.2151379-1-aliceryhl@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 11:49:14AM +0000, Alice Ryhl wrote:
-> On Thu, Dec 03, 2026 at 11:14:09AM +0100, Janne Grunau wrote:
-> > GEM shmem objects imported through gem_prime_import_sg_table wrapping
-> > drm_gem_shmem_prime_import_sg_table() do not own their SG table.
-> > SGTableMap::drop() must not free it since it will be freed on exporter
-> > side once the DMAbuf is not used anymore.
-> >
-> > Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-> > Fixes: 616c229ab010 ("rust: drm: gem: Introduce shmem::Object::sg_table()")
-> > Cc: stable+noautosel@kernel.org # no in-tree users
-> > Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-> > Signed-off-by: Janne Grunau <j@jannau.net>
-> 
-> The code change itself looks good to me. Could we also update the
-> `# Invariants` and doc comments on `Object<T>` and `SGTableMap<T>` to
-> document imported objects? Something along the lines of:
+Since v7.3, a child created with CLONE_INTO_CGROUP in a cpuset with
+other mems has its mm migrated at fork. This moves the parent's memory:
+the pages the two share, and with CLONE_VM, as posix_spawn() uses, also
+the policies of the parent's mappings. Patch 1 stops the migration at
+fork and leaves a shared mm alone. Patch 2 adds tests.
 
-yes, thanks for the suggested changes.
+Caron Wills's "cgroup/cpuset: Don't make a forking task wait for memory
+migration" [1], posted by Matthew Ruffell, removes the wait for this
+migration, and Tejun asked for it to be split. With patch 1 there is
+nothing to wait for at fork, so only its change for cpuset_attach() is
+still needed. That part applies on top of patch 1; the cpuset_fork()
+part conflicts.
 
-> diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
-> --- a/rust/kernel/drm/gem/shmem.rs
-> +++ b/rust/kernel/drm/gem/shmem.rs
-> @@ -98,6 +98,11 @@
->  ///
->  /// - `obj` contains a valid initialized `struct drm_gem_shmem_object` for the lifetime of this
->  ///   object.
-> +/// - If `self.is_imported()` is true, `(*self.obj.get()).sgt` was initialized at import time to a
-> +///   valid, pinned, DMA-mapped `struct sg_table` that remains valid and unmodified until
-> +///   `drm_gem_shmem_release()` tears down the `dma_buf` attachment in `free_callback`.
-> +/// - If `self.is_imported()` is false, `(*self.obj.get()).sgt` is owned by `sgt_res` (initialized
-> +///   at most once by `SGTableMap::new()` and unmapped/freed when `SGTableMap` is dropped).
->  #[repr(C)]
->  #[pin_data]
->  pub struct Object<T: DriverObject> {
-> @@ -105,7 +110,8 @@
->      obj: Opaque<bindings::drm_gem_shmem_object>,
->      /// Parent object that owns this object's DMA reservation object.
->      parent_resv_obj: Option<ARef<Object<T>>>,
-> -    /// Devres object for unmapping any SGTable on driver-unbind.
-> +    /// Devres object revoking SGTable access on driver-unbind (and unmapping it for non-imported
-> +    /// objects).
->      sgt_res: ManuallyDrop<SetOnce<Devres<SGTableMap<T>>>>,
->      #[pin]
->      /// Lock for protecting initialization of `sgt_res`.
-> @@ -582,14 +588,18 @@
->  
->  /// A reference to a GEM object that is known to have a mapped [`SGTable`].
->  ///
-> -/// This is used by the Rust bindings with [`Devres`] in order to ensure that mappings for SGTables
-> -/// on GEM shmem objects are revoked on driver-unbind.
-> +/// This is used by the Rust bindings with [`Devres`] to revoke Rust access to a GEM shmem object's
-> +/// [`SGTable`] on driver-unbind. For non-imported objects, dropping this value also unmaps and
-> +/// frees the underlying `struct sg_table`; for PRIME-imported objects, the `dma_buf` attachment
-> +/// mapping is torn down by `drm_prime_gem_destroy()` when the GEM object is freed.
->  ///
->  /// # Invariants
->  ///
-> -/// - `self.obj` always points to a valid GEM object.
-> -/// - This object is proof that `self.obj.owner.sgt_res` has an initialized and valid pointer to an
-> -///   [`SGTable`].
-> +/// - `self.obj` always points to a valid [`Object`] for the lifetime of `self`.
-> +/// - `(*self.obj.as_ref().as_raw_shmem()).sgt` points to an initialized, valid `struct sg_table`
-> +///   that is not modified or freed for the lifetime of `self`.
-> +/// - If `!self.obj.as_ref().is_imported()`, `self` owns `(*self.obj.as_ref().as_raw_shmem()).sgt`
-> +///   and is responsible for unmapping and freeing it on drop.
->  ///
->  /// [`SGTable`]: scatterlist::SGTable
->  pub struct SGTableMap<T: DriverObject> {
-> @@ -616,21 +626,27 @@
->          }
->          let _lock = DmaResvGuard::new(obj);
->  
-> -        // SAFETY: We acquired the lock needed for calling this function above
-> -        // and the GEM object is not imported.
-> +        // SAFETY:
-> +        // - We acquired the `dma_resv` lock above.
-> +        // - Per our type invariants, since `!obj.is_imported()`, `self` owns `shmem->sgt` and it
-> +        //   is valid and initialized.
->          unsafe { bindings::__drm_gem_shmem_free_sgt_locked(obj.as_raw_shmem()) };
->      }
->  }
->  
->  impl<T: DriverObject> SGTableMap<T> {
->      fn new(obj: &Object<T>) -> impl Init<Self, Error> {
-> -        // INVARIANT:
-> -        // - We call drm_gem_shmem_get_pages_sgt below and check whether or not it succeeds,
-> -        //   fulfilling the invariant of SGTableMap that the object's `sgt` field is initialized.
->          // SAFETY:
->          // - `obj` is fully initialized, making this function safe to call.
->          from_err_ptr(unsafe { bindings::drm_gem_shmem_get_pages_sgt(obj.as_raw_shmem()) })?;
->  
-> +        // INVARIANT:
-> +        // - `SGTableMap` is only stored in `obj.sgt_res` (initialized at most once under
-> +        //   `obj.sgt_lock` and dropped in `free_callback` before `obj` is released), so
-> +        //   `self.obj` remains valid for the lifetime of `self`.
-> +        // - `drm_gem_shmem_get_pages_sgt()` succeeded above: for imported objects this reuses
-> +        //   the pre-populated `sgt` (valid until `drm_gem_shmem_release()`); for non-imported
-> +        //   objects it allocates and DMA-maps `sgt` exclusively for `self`.
->          Ok(Self { obj: obj.into() })
->      }
->  }
+Tested on cgroup/for-7.4-fixes in a KVM guest with two NUMA nodes: the
+new tests fail without patch 1, also with only [1] applied, and pass
+with patch 1. test_core, test_cpuset_prs.sh and the other test_cpuset
+tests pass.
 
-The changes look good. If you want to apply them as separate commit:
+I used Claude Code to find the issue, write the patches and run the
+tests. I reviewed the patches.
 
-Reviewed-by: Janne Grunau <j@jannau.net>
+[1] https://lore.kernel.org/all/20261103075940.110308-7-matthew.ruffell@canonical.com/
 
-or I can fold them into the relevant changes and send a new version.
+Hang Zhengyang (2):
+  cgroup/cpuset: Don't migrate the parent's memory on CLONE_INTO_CGROUP
+  selftests/cgroup: Test CLONE_INTO_CGROUP into a cpuset with other mems
 
-Janne
+ kernel/cgroup/cpuset.c                       |  23 ++-
+ tools/testing/selftests/cgroup/test_cpuset.c | 201 +++++++++++++++++++
+ 2 files changed, 220 insertions(+), 4 deletions(-)
+
+
+base-commit: f7d2a428108d90a4e3fdd2c4d7e4660e780855ff
+-- 
+2.53.0
+
