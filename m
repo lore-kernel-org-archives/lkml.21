@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378607;
-	b=hMgwvP9Prij5mburrN4ZhIsyK49iF6W3uj0hhjbPg6b/ALIYRh2//WA1yMVY+Zt1D4XW
-	 DdRwi0FCnxZEQh29KtmTmX+nZ7v3oqS1i+TrbCg3DTFI3cNDJvHw5UnatNMjuo/Gm8ss1
-	 rfBBYYqdz7GQzgcbo6MwSfXurzlkkX2w+VUst7Q3xfMur3t9XxKxn99O7tqjHk6CQJOap
-	 Xf/QNpCPC20XXW44DfpRlFgqP1nPGVlI4/cGxjlyA4DJvOm4+4WWEwE2CjX89GbVD0Zl0
-	 6EPEH2q5XpBqNSpF16ufaAkZ8HYSoYFkyyUqJYTHRsjndpRXBbdDH0JfkUQ3+25WjDw==
+	t=1796378608;
+	b=tii8lPQN3nmBZ73Fr6gjaAwUd4Z9I1kMbufZxxiVe/UWdFLJOc0Ueyelv2hUFSgVJHo6
+	 CEyHVLrJg17bQSZM6dVmNSaTaBQJgYfEUwrn+s6uiUSC6qPi/DUSyNOgKS2oaW/PAvaYQ
+	 KAZEfFPcFjg/GrAsY7w++GTrUV6BXX1hWOvh+Z1O+0pSU7piS8HlPhqDA3z+FQ5VRqrK1
+	 45OfYqMGrEkO7A9p8BLKhR8iN3xtIQS15aq7KcJlOGQdV3UiGv/smwyMoGcrHLVxBeVyk
+	 pvTWCxpUKnMDz7K9dccZpnQPZTbTfdMpA8v4ESW12DsZqGc+1WaRDKMgFlDqbabRl+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378608;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=yOfgauObaf3xbUacdNW+xyygUkdWPJwVUp38uCIB70E=;
-	b=XIefUDKuzgYypnzWgPO6b/ltOkWzkPwWa2xXzj6X/FMsIdaZHdKGrGAmAwBih/ttYS0O
-	 LAFxWyvY2SoSNsVRG/a0vOjK5wyXD2bXw489Yl2DiFBWEVCBHjtUyCfeci6zJ+Xl9Z9At
-	 m6ItkaEvJ9n5SA2Qw5+fXUiU5SQv5Q7P0DBEzkMRpYBz17agbJM5whjvU7Ct11ne9Kwir
-	 Ll5f6VN0os0vGlM8I2dKr3+MwPNk1BpbKCm3iU7ZGcOAWGFOtXP03g7xsyJOAbsYcJu1k
-	 w4dTiDZnWr1rsMbwTRkubd1gNgi9P5mjWSXO6ViP3FCxb++Q/wag70D09DvyHFrGLAg==
+	bh=8JWDW9mst+xMefWJ5yU0vm48caQYfX+fUYS/IM/RK4U=;
+	b=fcHlCZqnCN/eIlrokG1SOjoXYfEnpei8xqtZMMa81CUHzbbY2qCce/mIQz1KP675p5mF
+	 3bQZ1lm7tc9sDtuN7BJP4fnisZ1xcJR6HQgiFfCRy43WOb/dNMfS/82ehXkPMs21CwcuX
+	 0bgY/e/e21fl72g4Y30FgHjnrv4KqqufCX2TpwaiT4TIGDapYMG99DYhhv3oa48rEqosr
+	 lWKI5GE+ZDdvrbRaqe/ieDC789HacpmelXVON56PIXhd0VfA77Et6l0Fl36Sp+JF09tuC
+	 m8uyXSrL+v3BAnY50Sw13ByfYa9WFVYj0ndtF9lVxUVR7escfUNZz1yqqPMoYZkMNIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObuYWfOY;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AHFmanJJ;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C8E606A33A
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74C8E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440A8606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440A8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObuYWfOY
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-57e49de1d8bso412259b6e.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:03:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AHFmanJJ
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-57309bd40b1so246941b6e.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:03:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378605; x=1796983405; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796378607; x=1796983407; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yOfgauObaf3xbUacdNW+xyygUkdWPJwVUp38uCIB70E=;
-        b=ObuYWfOY9qymAgA/TMprtEl7Sgt213yjfEWu6O1IX/OIuxqaM7A6kR0aGotCM37C61
-         v3m0FQFxoXtrwEz2xvJDM1UaqWyaEZenJoxIpUineTyoY6O2MdjocvRKl66rpiH7cuM3
-         gK3epoiR3+r/93MlitDHbE3G+dNgpRHyYG5lnW18ecbSeJsHMQvCzZfvta2scvvXxo9Q
-         sPV70XUV6IeHtydggdlY1IFSDnJJ0uXPtzuj89xImV2LzgDt8mr8k0Xu/vngR6u+eqtu
-         AKUhrF4qDq1r13taYDrv9Ry9F3c4oiwXqe834Dc9JMru717bQa8mHmmm7RLBPc45CRSE
-         1fuw==
+        bh=8JWDW9mst+xMefWJ5yU0vm48caQYfX+fUYS/IM/RK4U=;
+        b=AHFmanJJmcOSqdg2V3FjgoAu15FudUu45+a0kT+JlYmJo9mkVjeKIBqF3li1RNYlFl
+         y2HkfjlOzJ4hwUkb/6LO3L9zd5BjuE+w1+7tSWCIbBl6v3pv8TXVxr+LjQZWe9VYJcbM
+         RCj3/OVR5Ek/MSSaizDCaMsMhy7CakgpfMLwhXRo8lTQ2qApLNa0G08hWisUyj6EIsR5
+         vBxR9bIxzaZ8VP60zdcXdQUkW3YnKmxqeJ/gqdq8/ZN8XhwJg+buF06EsTUgqqszSl4U
+         sIQxha1rG8Rq/+mBSdascX0HcymxNsa4dlCSBoaBN+c2y49tsZgk8phr+L/JeVjQusOq
+         5sSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378605; x=1796983405;
+        d=1e100.net; s=20260707; t=1796378607; x=1796983407;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yOfgauObaf3xbUacdNW+xyygUkdWPJwVUp38uCIB70E=;
-        b=fkYeRntZJYRNkSvBSgyvXRqzLGwvr85iqPLu276MouPjWUFBjfwOTGYnvvovQ7aUwN
-         EFOQrwwOahsmDp8+JAnL+7qc0gyhnoveiXlCMgR6hLxTmOf35H+Ra9w5D0fnoXC3uQfe
-         cmd7DYMGbvX6+ospzwTPxwxURDiyRCfAcbHlXWsVA0VhV5xSXGmzD3G9CxzJvmMCJe4c
-         P07fGQWrnp8LFN+Eabytucnj+sNlknFmbUNZ/JK8srK+tjxyGre9X1Rpa+DgWrKBtJfE
-         px9Sn8uDwQFiDwknDmyu/h2P3Ri11Xr/Z9h3c57ldv3KiM1ipw3DmOfoFR9L515LCORB
-         BBsQ==
-X-Gm-Message-State: APuU4Z/NIB+EoHi73ssn+UMx5nOezIyrLy+MziBWYVszNH8a21x9TWQp
-	xFwERYaUNO98erpeK/0VK0XFI9qrvajaIJqjQQtLL6dX7TSTqkuYnl6/
-X-Gm-Gg: AZFdTZcfB9NRuwFS2mIn0a8JKgCS8AHNyM5zXlPRBOuoLEz7JXGvC1fdNVYExWrFk8k
-	gUfuv4nDwjaoDB7+L2uRkBSuqzZtRF31QC+Mu7ln0/YKF37K9BzS4thpRTMKIfr4x92PFO1/YMp
-	hVgT213ynf3kgpDg1gu65xWgEkPkNyewWrfCpzlQcbH67fp5Jx1prSFSsyDiPgOOgOH+sYn4RJ6
-	ecO4SbX3fN0kUmeebSs2bM2cCjTTphbvx2oLuLLUVSCPakphctYTPc/wqxxOPbmxXA9uHzomCqE
-	PakZTusdmnIglhlC0Ex3Y3J0km3r4QHuv+vp8V76QaWH6vZwwQQa90lGG4tSry2OFyxKFlx3h1X
-	xNlzOF717/bkaJs/pCVTTIisXSHKhHb7v7sP1nBVzTs9HEF5RPWyAUpGECrtKxEkBs1eodCHGzB
-	TAnAp6V+PHRg/iWlDPJpo3mU89lYvn/juGYfvk9m9Yb+4fh6UpPEpKaLEclBG3XZdQcQLw5Z/KT
-	OsZrpYoe1IcVDYh6bK9Ck7jvaXkyoI32njDLZRzTAOiikD0qgG38zithSYJ0qOw0EK79BT9O7e0
-	xuXN7d/BCLOhyAYWEpxej0H7pm7vSEMacCg0Y4Tq4+ADi5FCsHfqBrw05TM3lL4OHfnwfZgCQXO
-	ss87DKA8HJf4qERZ8K0yIwGLlRKvSZcR6bgwnO3HVdHvCFhJzRTxVCxiZiiwO7RJnorh4Pz1f3u
-	EbgAN0LCuaDLtT6irapN8xI+Dc+bUrP6+HU3M8d0izzz3HtvMwXnaPGFo=
-X-Received: by 2002:a05:6808:4481:b0:572:8f69:6b0b with SMTP id 5614622812f47-57f206020a4mr1321728b6e.25.1796378605313;
-        Fri, 04 Dec 2026 02:03:25 -0800 (PST)
+        bh=8JWDW9mst+xMefWJ5yU0vm48caQYfX+fUYS/IM/RK4U=;
+        b=CIDvR1sLHcdHLMrdovjZmktpsqx0U0a9HQ7y4oZ41LnvDU7sStYZwXkzNN3wFpkrFS
+         FI6bnGtMSXlnXndFq3hvOMzrrqYRbFJCo3WKVRYwh0kDWzIj3VYClSNxfDLjuVOcCOYN
+         t2tu8hBPiMiZjQufLBKgXReOups0icg1w29UPvXReqBlgI03I4UkMjJgC6OBfvF42M0f
+         ryC1KX4TMO5NlBzICthqjfHyaC6WGvuDCLyjR1SQy5aofykQUvP1pefaLY4z3B2wsudY
+         4VB+lRsxHle4vHLMcw3amKY2JcjQv7q3LryodL+5Z+ZmP00U2507Dn7xz8KWuP52Tsso
+         5PIQ==
+X-Gm-Message-State: APuU4Z/5va/S5z0YQOmncJl/nGcanJDvzZ4+SefsMKrpOOCMsB0Tu69L
+	nFgmO/SBHCyhygvW9E1tUcfp6PQENFzEN010etrfVDtlT/DZPyMtJms+
+X-Gm-Gg: AZFdTZfeSErHvW/xJiPXFra4UQBzlKBgLuYpBGvZICsTS6d69vAyQNetz1goHKU31Uf
+	cZp02LTpUKhAnk67lt1T42RbEsmFMYa8iEPCe2BqN2BXV5nFMlZPDrC8SKER/X+p840iViAJ8jy
+	3o9tvh0DUfHzQuZyAQ1Mz8b7j4R/L7gdduzFQ5kdrTLURY2AU/MD/hYh+RheLwwLanR4WCuicpA
+	Pbo8CaMWt2jvtHuZ/4QicYyt/9Qj3dsNcriflmRb+4npvj7V6Hwuw3FCr3f3kL8sFVrYwpmXAh1
+	dBFFSclBCodoD9slWBAGN1QB3cvbjB1uMGSVeIzrLVlVVU5uE6Y+kO45BrecVbcFpNJiCxLxLuS
+	Woz5xwZh5j4xwV046NWEKrK6r/LuTBEKAVvdmV51emVif1KfhXHMiyP8l+kLTXqLIoISQwFFMPw
+	KBCpcHk/Qb+Exq++zEW0F/mkcFzksSFFeW0TzXwTg4rc3VdxNqqMFGtuhIzIjEu+A0bkuHqS9D5
+	oyhy6H6E8ali7dYOfHN2KtNEV13AR9asty4FoG3vbb4L11ajIvwQBJ5l2Dv8zyUuk4tYBhV6p7E
+	Ljj8h1Bb5efCrYGIYPeYNhryXS/a+SnPhtNjvPLocIVc3P2dC3W5n64bj14Q16Nox30sPsDjSkw
+	PKDK12THO9NcKdj+XofnWe0VKWQAb3AufZPeiepACi9jSFHLnDOiPd8TeXi3S/RDHSKw3+ZMH15
+	W3wGcagsWqVlTCx2RZ9OpDYf2470Zs2vY7Qz1eYb3xREoNT7t9tNQg+afG
+X-Received: by 2002:a05:6808:4fe4:b0:573:2541:17fe with SMTP id 5614622812f47-57f20706156mr1530057b6e.25.1796378607229;
+        Fri, 04 Dec 2026 02:03:27 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f750f13sm1172320b6e.16.2026.12.04.02.03.23
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f750f13sm1172320b6e.16.2026.12.04.02.03.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:03:24 -0800 (PST)
+        Fri, 04 Dec 2026 02:03:26 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 03:03:12 -0700
-Subject: [PATCH v14 3/8] serial: 8250_omap: serialize RX DMA completion and
- flushing
+Date: Fri, 04 Dec 2026 03:03:13 -0700
+Subject: [PATCH v14 4/8] serial: 8250_omap: quiesce DMA IRQ handling before
+ shutdown
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-dma-cancel-v1-v14-3-b691fec8097d@gmail.com>
+Message-Id: <20261204-submit-serial-8250-dma-cancel-v1-v14-4-b691fec8097d@gmail.com>
 References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
 In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -122,91 +122,82 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  linuxppc-dev@lists.ozlabs.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-Moving RX DMA locking out of __dma_rx_do_complete() left the DMA
-completion callback calling it without rx_dma_lock. Shutdown and runtime
-suspend flush RX under rx_dma_lock but without the port lock, allowing
-these paths to overlap the callback's buffer accounting and flip-buffer
-insertion. RX submission and UART interrupt handling also require the
-port lock.
+disable_irq_nosync() masks the UART interrupt without waiting for a
+running handler. That handler can have observed up->dma and continue
+using it while shutdown releases the DMA channels and clears the pointer.
+Synchronizing the IRQ later in serial core does not protect those accesses.
 
-Take rx_dma_lock inside the port lock in the completion callback. Hold
-the port lock around the shutdown and runtime-suspend flushes, matching
-the existing interrupt-path lock order. Assert both locks in the common
-completion helper and the port lock at the flush entry point.
+Publish the DMA shutdown gate under the port lock before the final RX
+flush and interrupt masking. Have DMA IRQ handling check the same gate
+under the lock, so a queued interrupt cannot restart receive processing
+after the final flush.
 
-Fixes: 789898416749 ("serial: 8250: 8250_omap: Move locking out from __dma_rx_do_complete()")
+Drain the UART IRQ outside the port lock before releasing DMA state.
+The lock excludes competing RX processing during the flush, while
+disable_irq() also waits for a handler that observed up->dma before
+acquiring the lock.
+
+Clear EFR2 after draining the IRQ so an in-flight handler cannot restore
+TIMEOUT_BEHAVE after shutdown has cleared it. This also waits for the PIO
+timeout workaround, which updates EFR2 outside the port lock.
+
+Fixes: fef4f600319e ("serial: 8250: omap: Fix life cycle issues for interrupt handlers")
+Closes: https://lore.kernel.org/r/sashiko-outbox-206203@kernel.org/
 Reviewed-by: Raul E Rangel <rrangel@chromium.org>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250_omap.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/tty/serial/8250/8250_omap.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index d18dca27a4c2..5e8a5aafdb6d 100644
+index 5e8a5aafdb6d..12a68f295b51 100644
 --- a/drivers/tty/serial/8250/8250_omap.c
 +++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -771,8 +771,10 @@ static void omap_8250_shutdown(struct uart_port *port)
+@@ -771,24 +771,24 @@ static void omap_8250_shutdown(struct uart_port *port)
  	guard(serial8250_rpm)(up);
  
  	flush_work(&priv->qos_work);
--	if (up->dma)
-+	if (up->dma) {
-+		guard(uart_port_lock_irq)(port);
- 		omap_8250_rx_dma_flush(up);
-+	}
+-	if (up->dma) {
+-		guard(uart_port_lock_irq)(port);
+-		omap_8250_rx_dma_flush(up);
+-	}
  
  	serial_out(up, UART_OMAP_WER, 0);
- 	if (priv->habit & UART_HAS_EFR2)
-@@ -898,7 +900,7 @@ static int omap8250_rs485_config(struct uart_port *port,
- #ifdef CONFIG_SERIAL_8250_DMA
- static int omap_8250_rx_dma(struct uart_8250_port *p);
+-	if (priv->habit & UART_HAS_EFR2)
+-		serial_out(up, UART_OMAP_EFR2, 0x0);
  
--/* Must be called while priv->rx_dma_lock is held */
-+/* Context: port lock and priv->rx_dma_lock held. */
- static void __dma_rx_do_complete(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma    *dma = p->dma;
-@@ -911,6 +913,9 @@ static void __dma_rx_do_complete(struct uart_8250_port *p)
- 	int			ret;
- 	u32			reg;
- 
-+	lockdep_assert_held_once(&p->port.lock);
-+	lockdep_assert_held_once(&priv->rx_dma_lock);
-+
- 	if (!dma->rx_running)
- 		goto out;
- 
-@@ -977,7 +982,8 @@ static void __dma_rx_complete(void *param)
- 	if (dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state) != DMA_COMPLETE)
- 		return;
- 
--	__dma_rx_do_complete(p);
-+	scoped_guard(spinlock, &priv->rx_dma_lock)
-+		__dma_rx_do_complete(p);
- 	if (priv->throttled)
- 		return;
- 
-@@ -995,6 +1001,8 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
- 	unsigned long		flags;
- 	int ret;
- 
-+	lockdep_assert_held_once(&p->port.lock);
-+
- 	spin_lock_irqsave(&priv->rx_dma_lock, flags);
- 
- 	if (!dma->rx_running) {
-@@ -1811,8 +1819,10 @@ static int omap8250_runtime_suspend(struct device *dev)
- 		}
+ 	/* Synchronize UART_IER access against the console. */
+ 	scoped_guard(uart_port_lock_irq, port) {
+-		if (up->dma)
++		if (up->dma) {
+ 			up->dma->shutting_down = true;
++			omap_8250_rx_dma_flush(up);
++		}
+ 		up->ier = 0;
+ 		serial_out(up, UART_IER, 0);
  	}
  
--	if (up && up->dma && up->dma->rxchan)
-+	if (up && up->dma && up->dma->rxchan) {
-+		guard(uart_port_lock_irqsave)(&up->port);
- 		omap_8250_rx_dma_flush(up);
-+	}
+-	disable_irq_nosync(port->irq);
++	/* An in-flight handler may still be using up->dma. */
++	disable_irq(port->irq);
++
++	if (priv->habit & UART_HAS_EFR2)
++		serial_out(up, UART_OMAP_EFR2, 0x0);
  
- 	priv->latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
- 	schedule_work(&priv->qos_work);
+ 	serial8250_release_dma(up);
+ 	up->dma = NULL;
+@@ -1330,6 +1330,11 @@ static int omap_8250_dma_handle_irq(struct uart_port *port)
+ 
+ 	uart_port_lock(port);
+ 
++	if (up->dma->shutting_down) {
++		uart_port_unlock(port);
++		return IRQ_HANDLED;
++	}
++
+ 	status = serial_port_in(port, UART_LSR);
+ 
+ 	if ((iir & 0x3f) != UART_IIR_THRI) {
 
 -- 
 2.53.0
