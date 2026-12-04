@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344696;
-	b=RYN3ijvieAEPpaxYV4EkU5FqRrtELImNGSKzB+LTYz89SHslbTnhnvWkcLmKirALACvK
-	 3ApxWTNeCsHso1Rku6MgeEFWO06/wkOuS0VsrMIvbP3HqA50yVFArhHVJbsy0NcHuoTkq
-	 G1EPu1xDjFbx+XpItpBZwIkiRLAA0D+JZyU57tU+iktVC9GTEE3MOIiWUtwpAQgrr7hoY
-	 EYi4oR6wMayGrlZfKOTKFPXRHBeUosEMRFMuz4T39gvuFdXCXs0dvqzckIqKCh6XI96dG
-	 1EuRCEKYMwTi7gZQdLN+OOe92KQhyUwOloT8vruza4GsRI7CYXrwmp40ZPLPKcdEJjw==
+	t=1796344803;
+	b=UodbYPXC4scDpl1wgTD3DxWSiqQJZ06ppDfwid2+58yiRFK/R1exn0ZSzE8USBrBKt6q
+	 omiQ3HY4kfRRHrVioYl0mXUPSt5j0mJdnyBFYI/0zDwBkU+5pRar43+iwJDA1NhtIuGpr
+	 sRTxZNpR2/LzPX5nvcpGq0nIe4khBiC5+VEXzbrRX0R2dEruRc95INK8eY0Mw+DufQd/5
+	 LXmgV3FHmYeL13ISf/2NhIZyo3D19U9XQ42l/dg6vQXqjol1mJy8t0DwkNPxWSgSSTt85
+	 nfBH4NLM5+vq75s/5VETE2sX/U+MLNqB2ZwqjMm1AIfyGDpWfLRrMZ83dVYxY8MXuag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344696;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=UbWcTXAtSXQWM83sdWbOpgye8JNmrekUYGD1s0GhsQI=;
-	b=o2K6KBtDUELMq8uL8toB/Smn+ZaDYaiQfdBx/ObAlfXAGtnYEncb6JS1CjH4Uh45Mi+B
-	 l0MXErfvyIioSXp7XsJoLUnDjn5pg5A74Jz1fh/Oa0noKspCU4B1g2Fhv/4OCuEBzIYaJ
-	 YcLnF4qdJyuzjpGDyojzLcu1XWdYIoCqou5QwN4lgxd0HNKMQ0IUKuHpUA4QsF3pdq2mp
-	 pYXu+wcPI6WoooPpnAYGqXrXqq9CtCjpkaI9D0VWKr+xejQtycXpY3g5nNAyNUBIzT1MR
-	 n6JdBanRVpmxEhCL2VnTSaLiBn9P1awg6bNFCj7UNud0XjCc/qJNlbpJaJ5j+81J0PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3SLG5zFNM8SmxM+tGYV2Evukw1SLFWmK4mTMAb1+ayg=;
+	b=EVgYWs1R2QZL7/ldS+vov4tYVtfE28Od9O5S1YUsLtgpzb8HlLogOmGQIYZtbqtuuqDX
+	 z78DLgpuEiShB0BktrE4hm1RLoX9xkxXZIDMVHnnobrNc9l3cDqf9A3dhRrXlRLqIaIq0
+	 056j+3nAXepwt3a243mRuSIXzvh1ALpG04m//f2dWyD+cW975IAKWF0bXLYHXHk579Kxf
+	 yEh2Q6sF4Ys2vKHx+4SRqoJ/nW103YgCmtgdfH7XmzQ8342NsLqaZIFGsRfm1ww6flAI/
+	 WeqcP/J2Uj5CMU1s5U0lMHPTNOYEFP5ovKHRLtOMpYJ9vVZktI7pLifMkryT1koTy+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="MN919g/D";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvencGB9;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C2A606A322;
-	Fri,  4 Dec 2026 00:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C2A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4BB606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:40:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB4BB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=MN919g/D
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 82BA840E024A;
-	Fri,  4 Dec 2026 00:38:13 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id pZfb9P2VSpga; Fri,  4 Dec 2026 00:38:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796344690; bh=UbWcTXAtSXQWM83sdWbOpgye8JNmrekUYGD1s0GhsQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=MN919g/DkwIKsBX/SuIBLShE/oKxxzfE+c0FZtbVUEenB4+WkDAUcDsnv9rigOj7D
-	 SdhI7GRsV5oLutHTdOJqAp+X4dwpLrB0nhfBov4rtdWtqJKATfPSQqQXUeZbA2syAa
-	 CIX9MFYpNr4a3O0p020UoIqIs4pu64qhPuBH8EzeyAEDaLasg6h4/KUdtrH8Re+PLg
-	 y9lNCDJl0xUggxaq4tYB7/sOMWU7kSkkFzRXJd4Rr6BDxTDqxUtSvAvTUXdWmwuxwr
-	 l6C5E/S9bb5v0WAfE+CW2tQBdF59pcE7OgQidZO9s4oAn2jFhKKw6cdlr0QOuh2uoL
-	 jpkppWm6qThVVp1K4WWFuCHsyfRDOjOgeZD70a1MKvlMb5EMQYBzbqzhn6WIDplf3C
-	 WjDQkQWTkcdW8ukqnxYn7VUImIJPsf89KQlNmab/TriF0oSIJORJf6HsnFolRwGC0l
-	 LtMyUxjEkLeMs/r97JupTc4NZEFR+KFgLcQhI4LgfozWuAif4EIm+vz0Pc4I/WmFJd
-	 1treR2gJ4sDsPntW8XOfE0DVu4jIb2IhG9wkkCpa/AyYAdFhELtZqQS/96jKFfPgrY
-	 H2/rbAP2pt/0MmCFpwsSsfDRYnw4HChJpzvZ8cLBV9lblqixCjpLecq0/qCdTZdcrO
-	 KD1+GRFASCos3bIspS45aMjs=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 966BA40E0140;
-	Fri,  4 Dec 2026 00:37:56 +0000 (UTC)
-Date: Thu, 3 Dec 2026 16:37:53 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Dexuan Cui <DECUI@microsoft.com>
-Cc: "tony.luck@intel.com" <tony.luck@intel.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"x86@kernel.org" <x86@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
-	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Kameron Carr <kameroncarr@microsoft.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Naman Jain <namjain@microsoft.com>
-Subject: Re: [EXTERNAL] Re: [PATCH v2] x86/mce: Report unavailable MCE
- support at informational level
-Message-ID: <20261204003753.GJaxILYWe-nBosYtkh@fat_crate.local>
-References: <20261119185811.565606-1-decui@microsoft.com>
- <20261124021820.GDawTz7EeTyDB6SB8G@fat_crate.local>
- <LV5PR21MB4874944AD14F3ACFE673BADABF4A2@LV5PR21MB4874.namprd21.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvencGB9
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso240865a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:40:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796344802; x=1796949602; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3SLG5zFNM8SmxM+tGYV2Evukw1SLFWmK4mTMAb1+ayg=;
+        b=jvencGB9R1ezwcUw7pHVfpw7S+slkda9CncSTXGuGtz8ekUmR+LAgNca58paOag6Jd
+         exHbLJnPiG3p/5RJEAzilzyz52BWmJbDx5/VKHC3uwKjcOG3PH9hqLBSxlz7VDLCJR4v
+         8d6Iow8mn42oPpwbIGa1umVlR8NZpqJO87Gl9WSFcWRY+1WNbwQa9MZB9MqCMMpFzCu7
+         PLi5bUuh2YQyCkPYT6SiOcpYuJG8sKUQUi0dnZ8wrh5fe9+2wfZu5kpzKzdGbSCmvDQh
+         b0hu6mqcZtlv3IOSyJHvYgP1hBkwBz8bG0tbCLXh+cE9ItnR4HuwU4A62IK7MF43RgWo
+         c3Qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344802; x=1796949602;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3SLG5zFNM8SmxM+tGYV2Evukw1SLFWmK4mTMAb1+ayg=;
+        b=NcHq6zGc1WPsHZeJ6jhvPR9CgBk7LMwzIkZxAT2/uujRLMltfCpDe6seeNIcuwv4ML
+         KS2Ajx6VE8U5EvYM+izBHTak+qrtv4CCZftXL9EoC6jFlPJiLGxWIbBTsL9FLz6lELlR
+         vtlRRRITbfaGzCIlIPBm032I1rn45uFqFm6fD8ejaaHeq380wUEn2AOPAt8m8RTUpuqp
+         WK6CGSB5ry1qAt4O8xZfmODEg3NPLgMZYz2PMgHnSb/U788wawKsL2rVVUjYuIfcZZfm
+         orbP2TU8BiSOceMDDc5itSh8Sps2o3SkRNOeWe/G8olCEWKn6h9xWYvGsODFYystEnT6
+         kpFA==
+X-Forwarded-Encrypted: i=1; AL+hErF6HJBkEt3GJjsMkJgGmDkFlPtjfyB6iHOoaBvy8Y/t+K2w9pmm36NuSiJJ2tXDjJQ1A74ZXqBooBw1jgk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aajccnlOwpwOguX3iVJ8p9xqL4ywIufwGcUZwkmgs/MJUe7QG
+	q5zTJQyxh0VGXcNvcvf3MN2WyhfghCd+7aDREmW/JGWte68arJELlfWF
+X-Gm-Gg: AZFdTZf/hukz1IkU+r5XgzBcLgtebnhx2iR6/VKLlG28Cdq6EU8t+US3IDS/03yvQkZ
+	EkGfZ69mYVIEAH2R+r4GNjS6X5ER9Z1MUsoqiNVoHSG1INseCIfByb5YUjOpIVEhu7QNhFCTuJX
+	ktqqnKN3nTQ4TLJHi+G7CsreOQpGMC0q1bjLjPq4tsgzfpSLimu0uAlBZcnZdupLTrzgp+LPxi8
+	AIRPFiO03aKQuPxQWxq4kpwtEMZCcW/gpa1efZbGOj1Wn9oKDGH9a3vSY/WXxPclp0znH84idUj
+	MgaPaLK1Xpee2lqGAdslAGTY0vYVfO8OwAj4NAXYBb1TheZ9+u34aXnSm3lHPg+87zpLnz3giRi
+	VvBQsJOULKuk0+tawOllbQ02WetFnv1BZ9+7OtWh3zBvXYIa9VG84V3wpv3I8bCJooLhYF+uiBV
+	f3Vb+BvSAA6Y4iw+W81tlH0Pt56pOI1+GflUpyoFGzh5opi6xSTj7USZFuV1xjvuyylllLa0dG8
+	CoY4CpoToi3h8jaM/jRF3CdbRmkt5w8qOB/8vr97svrnSRZRuqmVKVQOatHIqxTIDmKqxc1VjCq
+	Yu0Y7pFF8lXK79iaNsALISSnpdwBvkxwuLIM/STbH4t8mgpEh1CmwnaqDZ7Xj6zQsN4WLA==
+X-Received: by 2002:a17:90b:56cd:b0:3b5:3606:f7a with SMTP id 98e67ed59e1d1-3b5e054cc77mr237039a91.1.1796344802038;
+        Thu, 03 Dec 2026 16:40:02 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d2cec5sm6641634a91.4.2026.12.03.16.39.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 16:40:01 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] devres: update node debug info on in-place devm_krealloc()
+Date: Fri,  4 Dec 2026 08:39:19 +0800
+Message-ID: <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axFVq1Fy8RH4T9wt@ashevche-desk.local>
+References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com> <axFVq1Fy8RH4T9wt@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,40 +102,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <LV5PR21MB4874944AD14F3ACFE673BADABF4A2@LV5PR21MB4874.namprd21.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 12:14:38AM +0000, Dexuan Cui wrote:
-> Some internal monitoring tool flags all pr_err() messages in dmesg as
-> failures. When I looked into "mce: Unable to init MCE device (rc: -5)",
-> I felt using pr_info() for the unavailable case made sense.
+On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
+> Do we really support shrinking for realloc() in kernel?
+> I am under the impression that we don't, so in such a case info should
+> not be updated. Please, check this and confirm.
 
-Put that in your commit message. Because I have no clue why your patch exists.
+devm_krealloc() accepts a smaller size and returns the same pointer,
+like krealloc() does, but no memory is given back. My changelog said
+"shrunk", which made it sound otherwise.
 
-And drop the
+The patch only changes the size recorded in the node's debug info, so
+on its own it only changes debug output, which is not much of a reason.
+I wrote it as groundwork for letting KASAN check devres allocations
+against the requested size rather than the rounded-up bucket, and I
+should not have sent it without that context. Please consider this one
+withdrawn. I will come back with the KASAN part as one RFC series,
+together with a concrete case it catches.
 
-	pr_info("MCE is unavailable\n");
-
-print.
-
-No need to say anything there - either the user knows she disabled MCE or
-machines without X86_FEATURE_MCA are outdated junk which no one uses. Then
-your tool won't have anything to ignore and everyone's happy.
-
-But srsly, to go to that effort to patch the kernel instead of teaching your
-internal tool to ignore prints, that does sound like your tool needs to be
-taught to ignore prints faster.
-
-Because you've probably found yourself in a whack'a'mole game already and will
-soon realize that wagging the dog simply doesn't cut it.
-
-But ok, we can do it this one time. :)
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Thanks,
+Eric
