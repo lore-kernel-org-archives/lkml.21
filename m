@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421360;
-	b=hjyIWyA4sZU9c1cul06pQfoIKR+peh0Gqvwc/UVsoNjmMQuPYSKL7bhXRDUgDeg0I2UZ
-	 HVBdTkZg0VaHwYf+unBAwzLWWnQ75znWf3Ng3Zm6XAIwQw/IugPVzWWc2HDnFMgGmjk+w
-	 V04TtjJz7KtM5ZuvuSgHR8yrxm2vuIZ81vdYoLWjeaZ1XiZhSCqkWbQD0p7+UhB7fIj/n
-	 Vtxn7IEIALfuHWf7mf0FJ5ooNm5bVy+nrbn+H7RY8PdNPLm6C/h95afAYu2oJIH+Ws1pm
-	 sOWm0c74sanjoFXTmunPEYw9ufukqwR2dP7fMe3Rx28+VveDsqLUW6iIWz2Vg105q4Q==
+	t=1796421444;
+	b=B1lS53ak15Nd1lndLJGmhxECmAH83pXkQS/WgQBX/rlqPHAJOGh1q0C1+ZMQdTAlu8yY
+	 oMR0cyaq2ciDrxyfJ8F2RvfhgwPt11NOYE/5jtK8nbKmNsG5ufmq27wft+hGSqLX+5g5/
+	 SYixgDjczkxxZBCyrRWw1LGurFqOfqpylEXeZ17U9GEXM4+hRPPXDwm0kwQ8wmWpT8mwq
+	 ZdcQGnvcW8gSX8o8A+VXzyKzO9XQBvhKOVA7NiZNElI03tv6JEk2iT0qFaET2pZebwxv1
+	 29KFzHEQ9X2Sd/qO49msNOPhN/F0qbmABQIC/DEFSZwuY6fFvNWBqkI+zn5wym1krzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421360;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XyoZ1dkjsvwGiYhDVvT+TGgzj6CLOQPmeySwjxd/QeY=;
-	b=DhiQX+3a7Aav7VIGhWX00zZ1iU4QBAtNkEppj5ZfQYZ1uzBHnloyVcFyyw8EOV6Aeriv
-	 bF0h3LiuCg/ASD2ZO4sJTjOYpFo0BVgZ04oYcPXMX7YdhF8FBqTlVWG/tVbp5wjVbi/49
-	 jToGzG/C/2N5R6OviVb/I9awR6WMI/QCSQ/eAS4aRbpKZ89mEjgFQG2epQlQ1lUyYyUHY
-	 NB+ggZtnjFpxuNhgWQ8/Bu9+ehbeNnSOAbVcxl5YG4S8VeUPK65RxKJ17p8IDECxQSde7
-	 A+FpCUURWOBZ4ckuGhTTl5Khu+uyNOmMgFLVydtp+o13PnX1RT0WgSdAJjxVeHB1xgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421444;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zs7kFyJAO7P0Xz0KHFYYD7mngFzhhBRL42x4zQsfLPE=;
+	b=lev9orf2gk4H+onULTIFYnAVqLzITp9yLZ5PmYocQxwRUK6loBxORSeMvfgZ5Pll0KYs
+	 jDeE4+YradgKLB+jI4fM5qb9h3NwQevUxdCcGInnA5cFteQ5hGO+Cpgee029n50WAaW5R
+	 vCb8yQ/8pUjMkS1ynoczy1Vpb7/H3trCfz124VwNT9elFOi9fIrikInvzwajUGhfUb2+H
+	 UhsHjpDkWdn5ebDJ8uwYijsZPeHrPZ0uScIEl+IBaRy9kuE1fr2Csg+sChRmz5of+r8Y0
+	 RhfYwelhY322veLntUSA2MmAJ47ajkYLwwjkAZrUgaSUiYPaGN7LhaPX9oVFU0yReRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUWMM1PM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SKcNYCvi;
+	arc=none smtp.remote-ip=95.215.58.53
+Received: from mta1.migadu.com (out-53.mta1.migadu.com [95.215.58.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845B8606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A31606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A31606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUWMM1PM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A201F00A11
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:56:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796421360;
-	bh=XyoZ1dkjsvwGiYhDVvT+TGgzj6CLOQPmeySwjxd/QeY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CUWMM1PMkPseJO++1VafDI1Z3SrO4R5xI+co4J9QlfUH20boyi/MOcnSpPG5a8WmM
-	 70UtyHsuAwbMq6VMJyC66EenrGmcrEzj8FcF/uj6+3SUmsROSnCiI/bGydz9TelCls
-	 AZ5mq3aF1S6pjC7UsN8logd5mwhAW9GqkTgzSDL29aZzfH62WGTaD2Qw0EghPolK0d
-	 +PsAhc5rVmgU7tzVKiQbrtclFRhoNUzSIUfetzNStTME/ldxfyeCxsEerGEn4p32Tm
-	 4ywpsxKoqrnJH4pKAJLbOgHPY6s7/z/RqyWJmABHtc6QY6bkHRB35ED6COZByioaT0
-	 ClpcvU0ZLQDvQ==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so1306719e87.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:55:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFQGowMFapAdy7dF/44ScsywsKiK2+2Nex5XTlbUEi2SDn9HNwTmEcefuJCFirqCGVyXg4MM4B2D00xUxs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86NXJlK6TwRBNtjG3XetJmb1SvC8MvmJmiOQrR9QZ6vj/ANVHE
-	1NH/GKpKfY7qQAZk+HGApjvHGnuk98+5tGucjSRmjpwe9Ou+h5+cisajsNqQrmWjl4PAeWiS8b3
-	MsYgjGtrRMLWmAf723X3UIsjvRbwPOzk=
-X-Received: by 2002:a05:6512:3406:b0:5c1:4e90:27d0 with SMTP id
- 2adb3069b0e04-5c3861e5ac9mr939448e87.66.1796421358862; Fri, 04 Dec 2026
- 13:55:58 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SKcNYCvi
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9Ut/WOtIX/IT6tQ1WVFks8ZWaWPvdx/pBwRL+EflUCw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796421442; v=1; x=1797026242;
+ b=SKcNYCviiaWqP6sHModKu+rpKeq0NtJ3f83aeeAixrTzsMpjkQzg1aS72oyqnzUeOdEn0Yeh
+ 6JaI//NU+YZIa6qs/SR6TvaFXkclVqFgp4V+OP3DgU1CinG0N/ATuZD6P4OY0bok3WTvwjz4FxO
+ OJPuTmKpyonDU4kjaA5eUouI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7301218105de585b;
+	Fri, 04 Dec 2026 21:57:22 +0000
+X-Mizu-Trace-ID: 7301218105de585b
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Meta kernel team <kernel-team@meta.com>,
+	bpf@vger.kernel.org
+Subject: [PATCH 1/2] memcg: add NMI stat deltas before marking the css updated
+Date: Fri,  4 Dec 2026 13:57:08 -0800
+Message-ID: <20261204215709.4129739-2-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261204215709.4129739-1-shakeel.butt@linux.dev>
+References: <20261204215709.4129739-1-shakeel.butt@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,40 +77,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com> <20261201-stm32mp21-sdmmc-remap-v1-1-950e0f9abb43@foss.st.com>
-In-Reply-To: <20261201-stm32mp21-sdmmc-remap-v1-1-950e0f9abb43@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 4 Dec 2026 22:55:46 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=hH1q5jSLHXFCyXzR6A1UQDZOG9OUriH3ZW_m8sW9rOw@mail.gmail.com>
-X-Gm-Features: Aa3M54roWhvJCyV-eSyOblAzVA6oE-Uyt6bH5vwyRoliAy94wPt26HotQrS_4rA
-Message-ID: <CAD++jL=hH1q5jSLHXFCyXzR6A1UQDZOG9OUriH3ZW_m8sW9rOw@mail.gmail.com>
-Subject: Re: [PATCH 1/6] dt-bindings: mmc: arm,pl18x: Relax the reg size when
- the periphid is set
-To: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 5:20=E2=80=AFPM Christophe Kerello
-<christophe.kerello@foss.st.com> wrote:
+On CONFIG_MEMCG_NMI_SAFETY_REQUIRES_ATOMIC architectures,
+account_kmem_nmi_safe() and account_slab_nmi_safe() keep stat updates
+made in NMI in atomics, which flush_nmi_stats() folds in when the css
+is flushed. Since commit 8dcb0ed834a3 ("memcg: cgroup: call
+css_rstat_updated irrespective of in_nmi()"), they mark the css updated
+first and add the delta second. Regular stat updates do it the other
+way around.
 
-> The 4KB size of the MMIO memory window is only required for the PrimeCell
-> ID registers to be read, so that the device can be discovered. When the
-> arm,primecell-periphid property is set, these registers are not read, and
-> the window can be smaller, as on STM32MP2 SoCs whose SDMMC window is 0x40=
-0
-> bytes long.
->
-> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+With this order, a flush on another CPU can take the css off the update
+list and run flush_nmi_stats() between the two steps. The delta then
+lands after the flush, while the css is no longer on the update list.
+It waits there until the next update marks the css again. If the memcg
+is freed first, the delta never reaches the ancestors, because
+css_rstat_exit() only flushes csses that are on the update list.
 
-OK makes sense.
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Add the delta first. If the css is not on the update list yet,
+__css_rstat_updated() puts it there with fully ordered cmpxchg
+operations, so a flush that takes the css off the list also sees the
+delta. If the css is already on the list, a concurrent flush can still
+miss the update. That is the race described in
+css_process_update_tree(), which regular updates have too.
 
-Yours,
-Linus Walleij
+Fixes: 8dcb0ed834a3 ("memcg: cgroup: call css_rstat_updated irrespective of in_nmi()")
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ mm/memcontrol.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index b75a61ddeded..53e688083350 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -3016,12 +3016,15 @@ static inline void account_slab_nmi_safe(struct mem_cgroup *memcg,
+ 	} else {
+ 		struct mem_cgroup_per_node *pn = memcg->nodeinfo[pgdat->node_id];
+ 
+-		/* preemption is disabled in_nmi(). */
+-		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 		if (idx == NR_SLAB_RECLAIMABLE_B)
+ 			atomic_add(nr, &pn->slab_reclaimable);
+ 		else
+ 			atomic_add(nr, &pn->slab_unreclaimable);
++		/*
++		 * Mark the css after the update, like regular stat updates
++		 * do. Preemption is disabled in_nmi().
++		 */
++		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 	}
+ }
+ #else
+@@ -3240,9 +3243,12 @@ static inline void account_kmem_nmi_safe(struct mem_cgroup *memcg, int val)
+ 	if (likely(!in_nmi())) {
+ 		mod_memcg_state(memcg, MEMCG_KMEM, val);
+ 	} else {
+-		/* preemption is disabled in_nmi(). */
+-		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 		atomic_add(val, &memcg->kmem_stat);
++		/*
++		 * Mark the css after the update, like regular stat updates
++		 * do. Preemption is disabled in_nmi().
++		 */
++		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 	}
+ }
+ #else
+-- 
+2.53.1-Meta
+
