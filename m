@@ -1,79 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414221;
-	b=bTcjw6gng8R0hc4+HbY/6Krfv1Z6EgKmB8GlGnMQ0jOIpf3qGTLjS8/qPxe8GraPZ+nM
-	 gRkGD29/CDqZ3k4+uhIYW7ePTwdZjIjzxlzPlI0L84g8brdqVAkjtNl5De32CieSX55UQ
-	 UU6T85ox1XfR6CgDoWZG1ApMYNq/r9zBLVpB5KEhl9CyYItms/luj/UFiHjEKN/MZSXDJ
-	 ahoR76gYZ5dMLKYIJXhLzQXmDW5o1iJybjKeEKErwOqqeN8KaIORLYzy7/Y2VcaYoBdzD
-	 nmd9oap2ODhw6s7QrE3avgAGVqBNKvn3QmJtfUtoTliWrAMrp/57oTxraGU4gcoazjw==
+	t=1796414283;
+	b=jNQO8yhfVBahpRhIsjMRlO8AW4BIEHDqK/U/Jb5/7Co8EONxLkSn11lP0Am7P45YgDGf
+	 6u8DFHO5nPxe5EB8DUrEhkg2XgV+UV3HaAzC8hs2Y8RnhLDsyEgFXuEiQgwS3LEtM8TOJ
+	 QDKKrTyMbrvX5zFV1uw5MBmf8XDy3n5O2InsdIOdPBQtwtnpSZG9V1ZFx2eSU9FxdYwDi
+	 Jwu4RCaELjeimB56YqDuYJDQe56pEZ3D9JtlI2tI+8d0no5o6z9YZPHzUpV0PjRr3il4W
+	 aj/iei7iR2tckZ6hDdR6mml5Bt8A8yEtBfykciqE5PjxpQNZnU5Oa/MKns2YRH+N9mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414221;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
-	b=pWGsWXBjrAKIOylOTrt5wRE55CgT5hxqc4lMzc8Gx7qdA8JHkqGfN39mBqT7qtz7W5Aw
-	 Aaj1DMd5aMj413FGilxG4+2NmEULiViTLEmlZ+JNnda4ONm8OsWTXYD8eW39W9If9zR9Z
-	 uy50TpwPX6lx36tyAQoK2NNoJCUStcY+xrvu9mrIrBWG4PkqunB/FXxiYNvbJI4BRn9LE
-	 829VYpiTA0BB/cUZZRa60eGKFECRBIFw6K9JkjqIIxm6PZNa9/UtbvYunVtmIOxZilI81
-	 ND7kLGRg6ukGiPC/5O9/MobV6S7RRUROMQZYlwccK+ITSkZZOqy/+EUWeFtDe6ZK0Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+	b=NPv2SSTsPw+tifGtzNDgGMnEa+j1AdlBqPyLZok919XbJxgEiLXyHIyl0PoctcIExNBD
+	 6QBb8EprkoMQkSvoyMHyMEz7VkwY//7hqMy018C8PjZuN9z7xQxepHTq4AUyHZeSqZUQZ
+	 ZVNqGBDFqSI2OxI1w87RPsjJoaB1AqDJVM2M68aFy66C0SD/pOkZvUOLpMbe0DE5ZM0ck
+	 6/xHujPHfjOUbMH4Q81Kt2eMAVNPeJiHT+a30Z9OHBBSI+X8zZQJ6uDWKiiNxPDx1eE8t
+	 ClD2MHJW9iArZH3g9YapZubfqEXDMwgRKCTwInzghWcSgHQkH3kVShlI8yL5FMUa0hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1675F606A322;
-	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FA3606A33A
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FA3606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4862B1F0093B;
-	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414220;
-	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YJRtLBHs4h3IEsBsIIxR0yc8yFLfCHmcCEHA0KAtwgbz2+82TDMZu5WQhQkHnzDzw
-	 sJLIGRJ/xP4Jqhn8T59m2lA2+zaEheTMJU8eY60ym3C9/8/Y+3P5t0ybr9Uh0GeG01
-	 5vZcN0ZGhxT/YVNvS5Rgjy0uwRnP++Qs/zDGMDOEHa+zxebqjGf64YxhfLu/VmuyTt
-	 HdXE57IdCnU5dhqPfJDhVuIap38iJyjq+v2Nm/LXRIjo4k0gQjpr2osp8P1cmLPX8K
-	 K9fC9DQTtTm8huJuI2XwZ7CCeQBCbmyW0GUr4JU9g3nGiiXgSQsftnGJWtJ+4szEV1
-	 eywMrSwuyTucg==
-Date: Fri, 4 Dec 2026 11:56:59 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Andreas Grapentin <gra@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Friedrich Welter <fritz@linux.ibm.com>,
-	Gautam Gala <ggala@linux.ibm.com>,
-	Hariharan Mari <hari55@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Nico Boehr <nrb@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Jens Remus <jremus@linux.ibm.com>
-Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
-Message-ID: <axMbCythRYj658hj@kernel.org>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
- <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38431138772so1927575eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:58:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796414282; x=1797019082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=li5XPisHZojKZ3n1NL+I3d3DnIcxNcnl4VkUm6ZZ2d14LAgLpbo4/pyIFh1zy1e68B
+         Pbvs7V7be+bHr1JXfvsnsgc3e441gS0zOIfGDcsevoyn98VyYJ2woNw81fWSUwM8vtRC
+         rHjg1a57T9bwaOM4GH1lV9Dt+NXMoIbPb4MD2zhUBbd7z24MLON7di8ruPMKpX/j4nMj
+         NfNfoDx7BZdviMQSFWNbb6kjD0NCHpKigPDQvKXfO/GUi1aizJGDLVwmMkvQtOatyk+J
+         OARnTTTpKWnjiCpvUA4YAbKUeBV2caXA81XV8zNJqzwA3bJRFcBxmVfoKybDq5l77MpO
+         +R9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414282; x=1797019082;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=lfVbmSkrmdrmH0DXvPbG6Nt+GxrsWTltfvZEJ+uJCCArYyc9vGv5O5Vh6Vtuq6UCJs
+         LKfR0MIxulKg6/34QrikfgKEg4OWDnUdJNDHIHN0N8e0fLO1hEYp3nNHr9WHVXhoAbrE
+         ETvzcAv/DTzxPr6RqFsUZbxhhbkoZUoy79tQzCwL397hj9A/iNAUinkjOyCj33STGN/b
+         sQtA7ywRj6pAruopGDQap1LsvlLD7kTiZS1z6eEQnrlruYUNMLqWdRpv2ZU3dwR7eAZi
+         OFX8xX8MydUeDmduZ6fWO47YcT1RhyITjsAazKWluq+YJwJJEiR5dYjJqUMG3olKqytt
+         WzRw==
+X-Forwarded-Encrypted: i=1; AL+hErGYn5Srh1OHgWrvNzECw60gG4yFxY3rbazXRrqY3XcmipHLD1duFKeUV0M8dTyI5jUt4t2Kd7EcnKxKJII=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPw68y8dqF8wVZvcDta9WPUmd+3L1Bs5QVTWBzsUSFnSIj00G2
+	b4JXBuISO45X4EBR1UkSwHWgl1I5tLlFBkgxkwOz4iFtZV/UjrNyMxc=
+X-Gm-Gg: AZFdTZdMUQ7xb2XGLaCqsg8eyqGZySavpJXRrYxbm8v1F7tFzVPZKAQBqp+XpPrXcnG
+	y25DgPwSbarDWodFcodG0u+y/We/NCuyl+sh0TU75aexGnhllFzTZ1jL9N0SOEdMlozmTX8BcsO
+	JRfBrB78ugMcUnEk0dUl1BxTBt/CUJJhUaZ+TsadiGSFuXMSETScE4ADyOurKS2EkI9wvJfJLDi
+	794+ByCXyy82GuChNeTCmJLIdr7e/o/8ODwB8jmnlNuslWaBlM0aciV3gjOX08McwkdQotn0L5l
+	idkl3EjZRAepsj+TCFJnvBKe4qFd7eWAHbKWdGPHvElcDskeeW8DT5v7lA2i7w9GO2TkHjtEfaB
+	M+E04nIL4ptlG7UOeUrT4e1XTPQo+qZofNx/XaqUO9dRRh/skjBdrXOBlhv/GaWwqnosYQk7aSM
+	+gch5QJhOaXCg125b/4FDCI2lzH3UYrnBxT+8CkSZ2ne6ka3YpB+Z3sXZbNaw0pR6Frmj5kviOK
+	/g8QPYhdDFY420YYV1wNAV99vDTqvAldl41nBHImHsZAve7SY1QC2XF55aAnE9QGtdUCqIu4QTZ
+	j1+bbGmgGAltq2HKhayF0pT6kSlzNLqxXWr4Bvm4Tw/2KmgIq/q1pE8nZS9LvA==
+X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr2915977eec.18.1796414281730;
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm11690207eec.2.2026.12.04.11.57.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: andriy.shevchenko@intel.com
+Cc: aditya.garg@linux.dev,
+	alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jic23@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Date: Fri,  4 Dec 2026 14:57:44 -0500
+Message-ID: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
+References: <axLL5X8wA-DULZgY@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,62 +151,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 12:20:25PM +0100, Christian Borntraeger wrote:
-> Am 04.12.26 um 00:05 schrieb Oliver Upton:
-> > On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
-> > > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
-> > > code, introduce ARM guest management functions for s390 hosts, and
-> > > implement host system register & exception handling.
-> > > 
-> > > This is the second series on the way to arm64 guests on s390. The first
-> > > series laid the KVM foundation (basic module, vCPU run, simple page
-> > > faults) and is included in v7.4. This series builds the system register
-> > > layer on top and closes the biggest of the remaining gaps towards a
-> > > functional guest support.
-> > > 
-> > > [...]
-> > 
-> > Next time around, can you please base your patches an rc tag? That's
-> > usually how we handle patches in the kvmarm tree.
-> > 
-> > Christian, I've pushed a topic branch out for everything going
-> > through kvmarm for you to take into s390. Let me know if you need
-> > anything else from my end.
+> > +	bool has_interrupt;
 > 
-> No that is perfect, thank you.
+> Why? Isn't non-positive value means no interrupt?
 > 
-> > 
-> > git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
+> > +	bool interrupt_enabled;
 > 
-> will merge into kvms390/next as soon as the question below is settled.
-> 
-> > 
-> > Applied to next, thanks!
-> > 
-> > [01/25] KVM: arm64: Route VM ID register accesses through helpers
-> >          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
-> > [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
-> >          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
-> > [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
-> >          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
-> > [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
-> >          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
-> > [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
-> >          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
-> > [06/25] arm64: Prepare headers for sysreg sharing with s390
-> >          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
-> 
-> Regarding Marc's comment. Are you going to respin or just provide an on top
-> fix?
+> Why? Isn't IRQ core provides something for this?
 
-I took Steffen's patch and threw it on top which is now on that topic
-branch.
+Sorry if i was not clear, but basically
 
-https://lore.kernel.org/kvmarm/20261204125945.4088167-1-seiden@linux.ibm.com/
+has_interrupt means that there is a interrupt line present in ACPI and
+the driver should write to NTOK key.
 
-Thanks,
-Oliver
+interrupt_enabled means that interrupts are enabled (NTOK written successfully)
+and interrupts can be used for reading and writing, thats why when a interrupt
+is missed, the driver sets interrupt_enabled to 0:
+
++	if (smc->interrupt_enabled) {
++		if (wait_for_completion_timeout(&smc->cmd_done,
++					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
++			return 0;
++
++		smc->interrupt_enabled = 0;
++		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
++	}
+
+interrupt_enabled is not used anywhere else except in the resume code.
+
+I will remove the has_interrupt variable, because you said non-positive irq means no interrupt.
