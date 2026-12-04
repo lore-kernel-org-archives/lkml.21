@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796349109;
-	b=EOEGSFRIF14Vnr7/gmCeONPFzT9k/vtmDfPUXvuyZEyNInyBAXjkH9GmQ3q8WzzsRLJA
-	 r2fnOKveNbAuzr6BpxHicotnsBALfFiqQIibfLXuTaLBByB2TmnpM9qF0V1KV/NN55i1J
-	 u6OCurzP1ppNoia5MXMAPN/nj6N4fTNP7H1tX7S38iH+zKFG6X3C6z1ocZgaH8HgS4qOE
-	 ec8Vnvn0WxqfBckHSE9wVUnydTDABmBTCN06YfsD2/mAn85JQ+XEwy+qnPi9VvoMiJRM7
-	 2TL0PtltrOqKcnNoUUnkYRd2TbP5RTVKa0pFOTRRhglLtbTW/LkjoHG5MvlqzKZwfuw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349109;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796349126;
+	b=QVmehCDhzFhran7zbgWqdND7WVVSZRoZw3tQ+dEmJJ/wWRmgoUZf1fdad54JuFYB1Un/
+	 NQzdgphefCfSQtwQRQyqVoUA3C75M39tZj0qeny7EwlW2vgtyePKBl16SRVfuykwHQHz4
+	 AFL16Re2aMPwJuRxOGVQyh5hbh2yYK/XOpjBgwHEj4EhwE5cHS0tTO9voYuXiSbkiFMn/
+	 sbT56/TzO46Jhi4Q4tep/UKFDL1c+m+RbM5XYLph2+dkEjoVqVlJXhbyGm6jHWY/7qEWf
+	 WFqLqG5Jf5t+MRg3WkTjxYoWLGEOoMR7iVpn8stq20hTsDc+oqUhk2ut6jCdJrEHo+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349126;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NyxPPSf04LpTye158Zt/j7U2oud/Gz0HEHRUYxBP8vk=;
-	b=HT0JkJk3oGIFvcDDpY+xc94sc/m7C/y7kb7UVAJlNM4K1Pq03KiWMGzi3+HB22KtYd5c
-	 m5DkKWZVZDsA4AMrM4vlQUpofwn4KmRTHbf7y64ZAyBwWxWTN8yyXArZKLwiqxSMvCcPf
-	 2Pfsnc60Z2S0u44t2ca9Vgouw5mzedczvG34EpAj6ITstMNnA8pj1VOiuXaGsKAEHUztx
-	 kFDjFvkxnk5gckqncIYy+mxk4pGzzotzzmen2texxDjPQqZT8aN4gge7kd5z2vuO5D9tG
-	 z++/f5e0KC7dNwJvo0CQfx0dvEsqn4ToPrYqMoh8OXeCzxwzchjwzG7FGWXDaWJXphw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ExLbMd89;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=9BWCgVkGFA3odIGLL1QvoxUGUBUmGNN4pNbbpAneRl8=;
+	b=jYNlp9RoznXxJfpDOaifDWcCKWWiQ2o8Hl/scJPCBTFswWee9HL2+PUDFN7t6GM2bE06
+	 MT+U5etmDzCIR3IxTayaSyNNHG0R5gKMtofaufjERqc2PZvWjKhl/NoLNS7Lrqvv6nkH5
+	 FOK6bD3+UoNa9zXr1iXfgYKafgbM79kO7ehozE4os0TYaeLWkCGowu57iY/Cv775bll+v
+	 3tMRyACYgz+sc4PzTUVt6dkl8vrQa23qr3NOsFOFGcfn4fVdNhoVrlCoULkKFgueqaJeP
+	 GQqjuWxgbQtdDcJOOgUVZKO/P9de+D4xNK7//FmIjWD7WS7Dts2Tr0rG6r7jAihm+hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lfo5PrGN;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C182606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C182606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56AB606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D56AB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ExLbMd89
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b595601695so4385907b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:51:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796349108; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AXKa5iWIhp+nlO/dzmCDATxSpDA/KJDY1aA5kaLwlf4zg8T2ZOQmCYA8dxpBbMZ1Y0
-         HXZf0kXIY+u2RDMTi7iorq7bC8R6xrJWFGz6w4eFcND+qIu7KNaMfwmZn/+TZGnE2DIF
-         FCCcnx2H+74kJnKgPLYIKcL8mhAj5PP7vdou8H3NaChVRzXMgx/jk9sivchKHYx/EDIi
-         FOXoT4fh961GFUeiY05vgb6c067g+41gnmnlhxMKbYm2x72p9ltVg/237OvfNvrC4sfQ
-         D+D+lyjieSZELE2za3I2L8qSuhoC/oCvEWi663T7ArqBVwffE8uBChc5yHozRapAITIu
-         51Mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NyxPPSf04LpTye158Zt/j7U2oud/Gz0HEHRUYxBP8vk=;
-        fh=lllWXaJJen0pbC0lQCWnjvIsHAESyuiVIIdPUdL4zdY=;
-        b=kREgNVh0nrGxg4P/+056Y/8VkTndNU6BOTQsiAUsfLNlohMGcKvDv+ewItypTWDkAi
-         ko6zivf/w2ONkROlpgAUAzbXOU+dS6lP/CgNwsN9J/AwH/RVTHPIJ4ukWi1nQ8usvwGz
-         Y6QXk1Tdlzz7j6yZ8ocK733WthAJ2CleThtr3yutG5d3wO+j+TUnEQsp2vq8HrTyaL9r
-         AzKH9CcSyInGLLTGBOuKgNVGXRs/o2HntspbZ2LIHXkYX/T/20OapHEy8udIEKx1p0Iw
-         bbYWpF1ss597mxlr6NXEQ4iEtGZz3uytnRqkTnVhaEP4u9lFaSVATLM6zcNfZ9m/5/A0
-         7/qQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lfo5PrGN
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso374178a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:52:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796349108; x=1796953908; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NyxPPSf04LpTye158Zt/j7U2oud/Gz0HEHRUYxBP8vk=;
-        b=ExLbMd89EK9s97fCAq5ZG0u6ikrsfRAr1t6IYGwWpTmJ0pGJ6EEZ5V9ehgcm46nOUZ
-         K3Xn3s1zLcI7Iv5mGNoFBDfGyBK2UUX7p5LWKUx8d2yAze7QbHAbnak7/6j0kZkey3+O
-         jP9xoqoAB0GBBurRFXJoVoNu7yqzXIKcYqGPFs+3yMMdTkj9x4XGBqtn11IBQaGNvVYP
-         OKpTdyvsnZgaM65nvA6z52Bpp6ewka0NzwWKbGI7wgzkLzvN7ZNm+g0VkLyA1KLGELGk
-         6hynNDZxbzgB8LHUkR7AYB8CAw+1WzJikVHVGP3n8WQoX37bCJyppJC6bJFag9kQJ7+m
-         +pDw==
+        d=google.com; s=20260707; t=1796349124; x=1796953924; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9BWCgVkGFA3odIGLL1QvoxUGUBUmGNN4pNbbpAneRl8=;
+        b=Lfo5PrGNRnp7duH4rFXoMULxT+M+B3KDLscdRUwa/o0zmAl6zauTPjmNsDy2p7vSbB
+         d2MNaLhx3RFWa1cSlRQrmOpiU6zazV7PUa1retj1W8mgZlMBop2KlZEwYivwhMs8wCIu
+         8xOGo0RLLFO9Z8OwQoW/CHNSW/QehIXvAE39KfcER1g9/ijqMoVCFjgqjH/duI0UMTJQ
+         bjtHRyoo6W+nTuhhI2mZujXD/LMYepHafJNVO43CLUvD0I0tca+SoasZ8dYgNbYi2FUF
+         BFouRKEeUZev7b9bU9zRDJePtnLCTVbqCSyOsEk6rh4qIejPfIYwBr6qh6s3e4t7YKfJ
+         jLog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796349108; x=1796953908;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796349124; x=1796953924;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NyxPPSf04LpTye158Zt/j7U2oud/Gz0HEHRUYxBP8vk=;
-        b=aj7qM7lmcO6h2BRXW0D8fq4VHRMaifv0SAHJxVgPY4tp2RSQj0aOvAfYf7aulFDfVc
-         xH9w46QD9KkzRX8eQfVkZfyvQM0XeR+a82S90kQpUGYB6diR7G+Jxj0c0rGTh3xODTPh
-         zy+Hm6qK+iUlE+ju6QilFtR0nD1bI5WEU2JVzGZiuASK23ez502uYHKo11n6ChpbPfM8
-         z1mWn8dmAiscYHwUeF/Cu3HxZYP5QQmvOMbkq53ospWhR19uaAdHBNzi+Bihzrh9qCBj
-         /WcwANPa+s3enzLhFYPSZoZrHhQoGogN/ZrRztnj1RL/52iTQouxJwTsA9Cj8V7Lvxxj
-         L8GQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0C58HU2H9NkdrabMLtVS5GaBBLTZ3Nme8EKHlx0Ph+4ybP1Rov9lQLTG/orMIoYMimdjM+aSL/S3uWGU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NyzRf5zEpOeeumjaSYUOu07o6kd3ngNjYsmW2rD2Eihv4Mbgi
-	ML86PLgxZhGeVICWewu1U2v0z7rHUPYvMhz2mIvw8dNqxtvIDlriFvjaDjHQILFe8hBdn7DzwAY
-	ZKKc1XvqshcHkOYq63gTw0c4iTA1uaLo=
-X-Gm-Gg: AZFdTZcKF/bZUSe/0Qt+MQQWI9NZQYXclhUEoTNwmU0hCKy2veqfuJIPFrE3EpRicy0
-	5AOymRY0t46yxw34Vm0mEI+N/tQLHaMpNzp6X4dmjFxImhsXytTvuxZeFkhU7wQx8h4h4iaA70P
-	5ihEwFK/8jAfVwsedB7HeOeQrNseSiNuWkKSob4eE84SuxqlQS7sGOoALWch9E/fSD5jhCzP4XA
-	yBii/Ku29zIw9Lmzxf3VOsjOfEwfMtxPqDSLbcrgpuoCZ40KO9hGokGrZX2S52B/kc65uYr6yei
-	xOuvHlXnWUqgAr2dG+qf74AALA7Pj71ME1L5GqFmTVlg1pxPZIHQabo28LkVtFXc2GRkPsQO8xi
-	+xCUXwiRj3SS+yj7/zzobVhB7qoMo6MPKkU0Bqqk=
-X-Received: by 2002:a05:690c:297:b0:8b3:7f47:8ad4 with SMTP id
- 00721157ae682-8b660d67be6mr2874607b3.41.1796349107981; Thu, 03 Dec 2026
- 17:51:47 -0800 (PST)
+        bh=9BWCgVkGFA3odIGLL1QvoxUGUBUmGNN4pNbbpAneRl8=;
+        b=RWkq02Y5ucaDQTNVmXeh9aSADPBnM/LSKtpqaNgZqYVqznHrbcFcN28vnpXWwNc4vU
+         Yr0bfEzwiKeHROs79LpUpM3xXbpZGob+dMsB47diiT4Os6kbQQoHyAEIVM5FVY+fi+sK
+         dWVZmDNAwQJVwEc2AFigO78kRT0q8BlhrOBFx41dADotO1iPbCjs81wwrpMNTn+yk2I1
+         77GBvnBQ2y6fsOz/i+9UqfgNN1c13b0NqR4X09hDf51uqKRgLleJyYNLH1Z1aqhLktqe
+         9jsNYQIE5EPI0OlOwqNeO86jDpUECxGro2CW6or2giJFcObBdRFDaYpSTgtfpeF4/qW8
+         zKzA==
+X-Forwarded-Encrypted: i=1; AL+hErG8r/AdYyTvKbJJ+BYM+G6YY1gmoZmBGoGujIOnA948MdqAoyoaiSMD17efnARDxz2hfQ+zMmQ2Pb2+EmY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FDLS/c+XQC/qVxB1Vfex/TbAcRNtqqjzcM9jsHN7wf17AeC+z
+	j6T+3hesvz0RbJomz0P/E0DR4AMAwYv0EPn/DeyUIq9GWylDgsgHlPEZyERELeIRmNUDlpzXAuL
+	frermhmwu
+X-Received: from pjyr12.prod.google.com ([2002:a17:90a:e18c:b0:3b1:81f8:3b10])
+ (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3808:b0:39e:6a7e:ee18
+ with SMTP id 98e67ed59e1d1-3b5e06a9360mr303569a91.36.1796349123726; Thu, 03
+ Dec 2026 17:52:03 -0800 (PST)
+Date: Fri,  4 Dec 2026 01:52:03 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,574 +75,1105 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261127025817.20090-1-prasanth.padarthi10@gmail.com>
- <20261127025817.20090-3-prasanth.padarthi10@gmail.com> <9c7e2c877422850b71221efc3c1316157e563a90.camel@codeconstruct.com.au>
-In-Reply-To: <9c7e2c877422850b71221efc3c1316157e563a90.camel@codeconstruct.com.au>
-From: Prasanth <prasanth.padarthi10@gmail.com>
-Date: Fri, 4 Dec 2026 07:21:36 +0530
-X-Gm-Features: Aa3M54r6-ZzoOz13WwL9yaq-ts5BzsywY1Yjx6Ozfp30cHYz6AY7uYc3YbzvWVs
-Message-ID: <CAMFFDGgU2rVreDZp53e8Kviy247omqNJCLTRZrVv03nfCm7-SA@mail.gmail.com>
-Subject: Re: [PATCH v4 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
-To: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Neal Liu <neal_liu@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204015203.318020-1-jrhilke@google.com>
+Subject: [PATCH v2] vfio: selftests: Add NVMe driver
+From: Josh Hilke <jrhilke@google.com>
+To: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Josh Hilke <jrhilke@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Andrew,
+Add a VFIO selftest driver for NVMe controllers. It binds to any PCI
+function with the NVMe PCI class code 01:08:02, so vfio_pci_driver_test
+can run on the NVMe SSDs that are common in servers, and on the nvme
+device that QEMU emulates.
 
-Thanks for the detailed review. I=E2=80=99ll address these points in the ne=
-xt revision.
-- fix the continuation indentation and unwrap the short bounds check.
-- use readl_poll_timeout() for idle polling. The 1 =C2=B5s delay will
-remain only after issuing an OTP command, as required by ASPEED=E2=80=99s
-clarification.
-- reject odd addresses in the internal pair-read helper. Public reads
-may still begin at an odd word by selecting the containing even pair.
-- move offset and length validation into the helper that performs the
-arithmetic and copying, while preserving zero-length success and
-overflow-safe bounds checks.
-- ensure the failure latch is checked before any further controller
-operation. Probe already stops after the first initialization failure
-and only performs relock cleanup.
-- consider the mutex annotations and context-analysis support for
-state protected by the mutex.
-- inline the single-use initialization helper if that makes the flow cleare=
-r.
-- use devm_kzalloc_obj() if there is no compatibility concern with the
-supported kernel baseline.
+NVMe has no memory-to-memory copy command, so the driver implements a
+memcpy through logical blocks of the first active namespace.
+memcpy_start() writes @src to those blocks and waits for the write. It
+then queues @count reads of the blocks into @dst, along with @count - 1
+more writes of @src. The driver must wait for the first write because
+the controller can run the commands of a queue in any order. The later
+writes store the same data, so every read sees @src. All of these
+commands are in flight when memcpy_start() returns. The driver spreads
+them over up to 16 queues, because one queue holds only as many
+commands as the controller allows, 2047 on the QEMU device. The memcpy
+commands go on I/O queues that have interrupts disabled. send_msi()
+sends a flush on one more I/O queue that has interrupts enabled.
 
-The probe-time NVMEM keepout covers the fixed CONF0 range. Neal
-confirmed that SEC54 can increase until an ARM reset, including while
-Linux is running, and recommended checking it on each read.
-https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E807=
-92@KL1PR0601MB3986.apcprd06.prod.outlook.com/
-If SEC54 grows after probe and a request falls within the newly
-protected range, would you prefer the driver to return -EACCES before
-issuing the read, or rely on the controller=E2=80=99s response?
+The driver refuses to overwrite data. The first 4 KiB of the namespace
+hold a header that marks the blocks after it as scratch space for VFIO
+selftests. On the first memcpy, the driver accepts a header from an
+earlier run. Without one, it checks that the header and the scratch
+space are all zero, and then writes the header. If they are not all
+zero, the test fails and tells the user how to zero the range.
+send_msi() needs no scratch space, so tests that only use it work on
+any NVMe device.
 
-For the SEC00 readback, I am not aware of an AST2600-specific erratum.
-It was added as a precaution the relock write has completed before
-releasing the mutex to another caller. I=E2=80=99ll either document that
-ordering requirement clearly or remove the readback if the controller
-does not require a completion read.
+On some controllers, a DMA error from the unmapped-IOVA tests leaves the
+submission queue in an error state that only a Function Level Reset
+clears. After a failed memcpy, the driver disables the controller, resets
+the function with VFIO_DEVICE_RESET, and initializes the controller
+again.
 
-Regards,
-Prasanth
+The driver needs a controller that supports the NVM command set, 4 KiB
+memory pages, at least two I/O queue pairs, and at least two MSI-X
+vectors, along with a namespace that has no metadata and a logical block
+size of at most 4 KiB. Controllers that need one of the quirks in
+drivers/nvme/host/pci.c are not supported.
 
+The driver uses the definitions in include/linux/nvme.h through a
+symbolic link, like the other drivers do with their kernel headers.
 
+Users can verify the driver in QEMU with these commands, after they
+build the kernel and the VFIO selftests:
 
-On Fri, Dec 4, 2026 at 6:30=E2=80=AFAM Andrew Jeffery
-<andrew@codeconstruct.com.au> wrote:
->
-> On Fri, 2026-11-27 at 08:28 +0530, Prasanth Kumar Padarthi wrote:
-> > AST2600's secure boot controller provides an 8-KiB OTP data region thro=
-ugh
-> > paired-word commands rather than memory-mapped storage. Expose permitte=
-d
-> > words through NVMEM for privileged userspace bring-up diagnostics, whic=
-h
-> > compare raw OTP offsets with reference reads; no named cells are requir=
-ed
-> > by this consumer.
-> >
-> > Earlier firmware may leave the OTP macro in programming mode, so Linux
-> > must establish read mode before using it. Programming protection does n=
-ot
-> > prevent reads, but the configured secure prefix and SEC54 restrict the
-> > readable region. SEC54 can increase until ARM reset, so a probe-time
-> > snapshot alone cannot describe every later read restriction.
-> >
-> > SEC00 relocking does not cancel a running command. Since there is no
-> > documented safe retry after a timeout, stop issuing commands rather tha=
-n
-> > risk overlapping an outstanding operation. Normal reads take less than
-> > 1 us; the 100-ms bound is deliberately generous, not a specified maximu=
-m.
-> >
-> > The read sequence is adapted from ASPEED's downstream driver.
-> >
-> > Link: https://github.com/AspeedTech-BMC/linux/blob/769f62b7baa84d699872=
-3b0ea60280e380183553/drivers/soc/aspeed/ast2600-otp.c
-> > Link: https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0=
-FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
-> >
-> > Co-developed-by: Neal Liu <neal_liu@aspeedtech.com>
-> > Signed-off-by: Neal Liu <neal_liu@aspeedtech.com>
-> > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> > ---
-> > Changes since v3:
-> > - Drop linux/mod_devicetable.h as requested by Uwe; platform_device.h
-> >   already provides the required declaration.
-> >
-> > v4 validation:
-> > - ARM driver-object compilation with W=3D1 passed.
-> > - Strict patch checkpatch: zero errors, zero checks, one new-file/
-> >   MAINTAINERS warning. The existing ASPEED matcher covers the driver.
-> >
-> > Earlier v3 validation, before this include-only change:
-> > Tested on ASRock Rack B650D4U (AST2600 A3), Linux 7.4-rc1:
-> > - ARM zImage build with W=3D1 completed.
-> > - Repeated 12-byte reads and cross-pair/final-pair comparisons passed.
-> > - Four concurrent readers completed 40 matching reads.
-> > - Bytes 8172..8183 matched the saved ASPEED-derived reference fingerpri=
-nt.
-> > The kernel was RAM-booted with the working OpenBMC DTB and initramfs.
-> >
-> > Host-model checks passed 4096 protection combinations, 200 copying case=
-s
-> > and 24 timeout cases, including unlock-failure cleanup. Strict source
-> > checkpatch passed. The existing ASPEED MAINTAINERS matcher covers the f=
-ile.
-> >
-> >  drivers/nvmem/Kconfig            |  13 ++
-> >  drivers/nvmem/Makefile           |   1 +
-> >  drivers/nvmem/nvmem-aspeed-otp.c | 298 +++++++++++++++++++++++++++++++
-> >  3 files changed, 312 insertions(+)
-> >  create mode 100644 drivers/nvmem/nvmem-aspeed-otp.c
-> >
-> > diff --git a/drivers/nvmem/Kconfig b/drivers/nvmem/Kconfig
-> > index d2f5bb2..65f6a88 100644
-> > --- a/drivers/nvmem/Kconfig
-> > +++ b/drivers/nvmem/Kconfig
-> > @@ -164,6 +164,19 @@ config NVMEM_APPLE_SPMI
-> >         This driver can also be built as a module. If so, the module
-> >         will be called apple-nvmem-spmi.
-> >
-> > +config NVMEM_ASPEED_OTP
-> > +     tristate "ASPEED OTP support"
-> > +     depends on ARCH_ASPEED || COMPILE_TEST
-> > +     depends on HAS_IOMEM
-> > +     help
-> > +       Say Y here to enable read-only access to the OTP data region
-> > +       on ASPEED AST2600 BMCs through the NVMEM interface.
-> > +
-> > +       This driver can also be built as a module. If so, the module
-> > +       will be called nvmem-aspeed-otp.
-> > +
-> > +       If unsure, say N.
-> > +
-> >  config NVMEM_BCM_OCOTP
-> >       tristate "Broadcom On-Chip OTP Controller support"
-> >       depends on ARCH_BCM_IPROC || COMPILE_TEST
-> > diff --git a/drivers/nvmem/Makefile b/drivers/nvmem/Makefile
-> > index 5e70bad..ca62940 100644
-> > --- a/drivers/nvmem/Makefile
-> > +++ b/drivers/nvmem/Makefile
-> > @@ -23,6 +23,7 @@ obj-$(CONFIG_NVMEM_APPLE_EFUSES)    +=3D nvmem-apple-=
-efuses.o
-> >  nvmem-apple-efuses-y                         :=3D apple-efuses.o
-> >  obj-$(CONFIG_NVMEM_APPLE_SPMI)               +=3D apple_nvmem_spmi.o
-> >  apple_nvmem_spmi-y                   :=3D apple-spmi-nvmem.o
-> > +obj-$(CONFIG_NVMEM_ASPEED_OTP)       +=3D nvmem-aspeed-otp.o
->
-> In my editor it looks like this needs another tab indent to align the
-> assignment.
->
-> >  obj-$(CONFIG_NVMEM_BCM_OCOTP)                +=3D nvmem-bcm-ocotp.o
-> >  nvmem-bcm-ocotp-y                    :=3D bcm-ocotp.o
-> >  obj-$(CONFIG_NVMEM_BRCM_NVRAM)               +=3D nvmem_brcm_nvram.o
-> > diff --git a/drivers/nvmem/nvmem-aspeed-otp.c b/drivers/nvmem/nvmem-asp=
-eed-otp.c
-> > new file mode 100644
-> > index 0000000..cbe05fc
-> > --- /dev/null
-> > +++ b/drivers/nvmem/nvmem-aspeed-otp.c
-> > @@ -0,0 +1,298 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * Copyright (C) ASPEED Technology Inc.
-> > + *
-> > + * ASPEED AST2600 OTP Controller driver
-> > + */
-> > +
-> > +#include <linux/bitfield.h>
-> > +#include <linux/cleanup.h>
-> > +#include <linux/io.h>
-> > +#include <linux/iopoll.h>
-> > +#include <linux/module.h>
-> > +#include <linux/mutex.h>
-> > +#include <linux/nvmem-provider.h>
-> > +#include <linux/platform_device.h>
-> > +#include <linux/unaligned.h>
-> > +
-> > +#define AST2600_OTP_PROTECT_KEY              0x00
-> > +#define  AST2600_OTP_UNLOCK_KEY              0x349fe38a
-> > +#define AST2600_OTP_CMD                      0x04
-> > +#define  AST2600_OTP_CMD_READ                0x23b1e361
-> > +#define  AST2600_OTP_CMD_WRITE_MODE  0x23b1e362
-> > +#define AST2600_OTP_ADDR                     0x10
-> > +#define AST2600_OTP_STATUS           0x14
-> > +#define  AST2600_OTP_STATUS_DONE             GENMASK(2, 1)
-> > +#define AST2600_OTP_COMPARE_1                0x20
-> > +#define AST2600_OTP_COMPARE_2                0x24
-> > +#define AST2600_OTP_EXTRA_READ_PROTECT       0x54
-> > +#define  AST2600_OTP_EXTRA_READ_RANGE        GENMASK(5, 0)
-> > +
-> > +/* OTP macro addresses selected through AST2600_OTP_ADDR, not MMIO off=
-sets. */
-> > +#define AST2600_OTP_CONF0_ADDR               0x800
-> > +#define  AST2600_OTP_CONF0_SEC_SIZE  GENMASK(21, 16)
-> > +#define AST2600_OTP_MR                       0x1000
-> > +#define AST2600_OTP_MRA                      0x3000
-> > +#define AST2600_OTP_MRB                      0x5000
-> > +
-> > +/* Normal reads take less than 1 us; allow a generous bounded wait. */
-> > +#define AST2600_OTP_TIMEOUT_US               100000
-> > +#define AST2600_OTP_DATA_WORDS               0x800
-> > +#define AST2600_OTP_SIZE                     (AST2600_OTP_DATA_WORDS *=
- sizeof(u32))
-> > +#define AST2600_OTP_SEC_SIZE_UNIT            (32 * sizeof(u32))
-> > +
-> > +struct aspeed_otp {
-> > +     struct device *dev;
-> > +     void __iomem *base;
-> > +     /* Serialize the complete unlock, read and relock sequence. */
-> > +     struct mutex lock;
-> > +     struct nvmem_keepout secure_keepout;
-> > +     bool failed;
-> > +};
-> > +
-> > +static int aspeed_otp_unlock(struct aspeed_otp *priv)
-> > +{
-> > +     writel(AST2600_OTP_UNLOCK_KEY, priv->base + AST2600_OTP_PROTECT_K=
-EY);
-> > +     if (readl(priv->base + AST2600_OTP_PROTECT_KEY) !=3D 1)
-> > +             return -EIO;
-> > +
-> > +     return 0;
-> > +}
-> > +
-> > +static void aspeed_otp_lock(struct aspeed_otp *priv)
-> > +{
-> > +     writel(0, priv->base + AST2600_OTP_PROTECT_KEY);
-> > +}
-> > +
-> > +static int aspeed_otp_wait_complete(struct aspeed_otp *priv)
-> > +{
-> > +     u32 status;
-> > +     int ret;
-> > +
-> > +     /* Wait at least 1 us before the first sample of both idle flags.=
- */
-> > +     ret =3D read_poll_timeout(readl, status,
->
-> Perhaps readl_poll_timeout()?
->
-> > +                             (status & AST2600_OTP_STATUS_DONE) =3D=3D
-> > +                             AST2600_OTP_STATUS_DONE,
-> > +                             1, AST2600_OTP_TIMEOUT_US, true,
->
-> aspeed_otp_wait_complete() is used in two contexts, the common case is
-> after issuing an OTP command at which point we do want to wait a short
-> period, but the other case (e.g. in aspeed_otp_read_data() and
-> aspeed_otp_init_read_mode()) it seems to guard against commands issued
-> outside the scope of the driver. I'm not sure we want to wait a short
-> period in those circumstances.
->
-> That said, the delay isn't significant...
->
-> > +                             priv->base + AST2600_OTP_STATUS);
-> > +     if (ret) {
-> > +             /* Relocking SEC00 does not abort an outstanding command.=
- */
-> > +             priv->failed =3D true;
-> > +             dev_err(priv->dev,
-> > +                     "OTP completion timed out (status=3D%#x); further=
- reads blocked\n",
-> > +                     status);
-> > +     }
-> > +
-> > +     return ret;
-> > +}
-> > +
-> > +static int aspeed_otp_init_read_mode(struct aspeed_otp *priv)
-> > +{
-> > +     static const u32 mode_addresses[] =3D {
-> > +             AST2600_OTP_MRA, AST2600_OTP_MRB, AST2600_OTP_MR,
-> > +     };
-> > +     int i, ret;
-> > +
-> > +     ret =3D aspeed_otp_wait_complete(priv);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     /* Earlier firmware may leave the macro in program mode; restore =
-read mode. */
-> > +     for (i =3D 0; i < ARRAY_SIZE(mode_addresses); i++) {
-> > +             writel(mode_addresses[i], priv->base + AST2600_OTP_ADDR);
-> > +             writel(0, priv->base + AST2600_OTP_COMPARE_1);
-> > +             writel(AST2600_OTP_CMD_WRITE_MODE, priv->base + AST2600_O=
-TP_CMD);
-> > +             ret =3D aspeed_otp_wait_complete(priv);
-> > +             if (ret)
-> > +                     return ret;
-> > +     }
-> > +
-> > +     return 0;
-> > +}
-> > +
-> > +static int aspeed_otp_read_pair(struct aspeed_otp *priv,
-> > +                             unsigned int aligned_word, u32 data[2])
-> > +{
-> > +     int ret;
-> > +
-> > +     /* The hardware reads two words starting at an even word index. *=
-/
->
-> Perhaps we should enforce this and error out if the address is
-> unaligned?
->
->    if (aligned_word & 1)
->       return -EINVAL;
->
-> > +     writel(aligned_word, priv->base + AST2600_OTP_ADDR);
-> > +     writel(AST2600_OTP_CMD_READ, priv->base + AST2600_OTP_CMD);
-> > +
-> > +     ret =3D aspeed_otp_wait_complete(priv);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     data[0] =3D readl(priv->base + AST2600_OTP_COMPARE_1);
-> > +     data[1] =3D readl(priv->base + AST2600_OTP_COMPARE_2);
-> > +
-> > +     return 0;
-> > +}
-> > +
-> > +static int aspeed_otp_init_unlocked(struct aspeed_otp *priv)
-> > +{
-> > +     u32 data[2];
-> > +     int ret;
-> > +
-> > +     ret =3D aspeed_otp_init_read_mode(priv);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     ret =3D aspeed_otp_read_pair(priv, AST2600_OTP_CONF0_ADDR, data);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     priv->secure_keepout.end =3D
-> > +             FIELD_GET(AST2600_OTP_CONF0_SEC_SIZE, data[0]) *
-> > +             AST2600_OTP_SEC_SIZE_UNIT;
-> > +
-> > +     return 0;
-> > +}
-> > +
-> > +static int aspeed_otp_init(struct aspeed_otp *priv)
-> > +{
-> > +     int ret;
-> > +
-> > +     /* The provider is not registered yet; there are no concurrent re=
-aders. */
->
-> Given this, the mutex will be uncontended and there will be negligible
-> impact on taking it :) You could then remove the comment, and annotate
-> the relevant fields with __guarded_by(), and enable context analysis
-> for the driver.
->
-> > +     ret =3D aspeed_otp_unlock(priv);
-> > +     if (!ret)
-> > +             ret =3D aspeed_otp_init_unlocked(priv);
->
-> This is the only call-site for aspeed_otp_init_unlocked() - I'm not
-> convinced there's much benefit to breaking it out, but, not necessary
-> to change it either.
->
-> > +     aspeed_otp_lock(priv);
-> > +
-> > +     return ret;
-> > +}
-> > +
-> > +static int aspeed_otp_read_data(struct aspeed_otp *priv, unsigned int =
-offset,
-> > +                             void *val, size_t bytes)
-> > +{
-> > +     unsigned int word_index =3D offset / sizeof(u32);
-> > +     u8 *buf =3D val;
-> > +     u32 data[2];
-> > +     int i, ret;
-> > +
-> > +     ret =3D aspeed_otp_wait_complete(priv);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     while (bytes) {
-> > +             ret =3D aspeed_otp_read_pair(priv, word_index & ~1U, data=
-);
-> > +             if (ret)
-> > +                     return ret;
-> > +
-> > +             for (i =3D word_index & 1; i < ARRAY_SIZE(data) && bytes;=
- i++) {
-> > +                     put_unaligned_le32(data[i], buf);
-> > +                     buf +=3D sizeof(u32);
-> > +                     bytes -=3D sizeof(u32);
->
-> I would much prefer the validation of the value of bytes occur in this
-> function rather than aspeed_otp_read(). Currently it requires we look
-> across both implementation to ensure correctness.
->
-> The same can be said for the alignment test of offset.
->
-> The only downside of that is doing the tests under the mutex, but I
-> don't see this a large penalty given the task of the driver, especially
-> when we need valid arithmetic here to ensure memory safety.
->
-> > +                     word_index++;
-> > +             }
-> > +     }
-> > +
-> > +     return 0;
-> > +}
-> > +
-> > +static int aspeed_otp_read(void *context, unsigned int offset,
-> > +                        void *val, size_t bytes)
-> > +{
-> > +     struct aspeed_otp *priv =3D context;
-> > +     unsigned int secure_size;
-> > +     u32 extra_read;
-> > +     int ret;
-> > +
-> > +     if (!bytes)
-> > +             return 0;
-> > +
-> > +     if (offset % sizeof(u32) || bytes % sizeof(u32))
-> > +             return -EINVAL;
-> > +
-> > +     if (offset >=3D AST2600_OTP_SIZE ||
-> > +         bytes > AST2600_OTP_SIZE - offset)
->
-> I don't think it's necessary to wrap this.
->
-> > +             return -EINVAL;
-> > +
-> > +     guard(mutex)(&priv->lock);
-> > +
-> > +     if (priv->failed)
-> > +             return -EIO;
->
-> Would we not want to test this prior to any operation?
-> aspeed_otp_init_unlocked() performs multiple operations, and if we're
-> admitting the possibility of failure, then subsequent operations
-> shouldn't be tried.
->
-> > +
-> > +     /* SEC54[5:0] can only grow until the ARM cores reset. */
-> > +     extra_read =3D readl(priv->base + AST2600_OTP_EXTRA_READ_PROTECT)=
-;
-> > +     secure_size =3D FIELD_GET(AST2600_OTP_EXTRA_READ_RANGE, extra_rea=
-d) *
-> > +                   AST2600_OTP_SEC_SIZE_UNIT;
-> > +     secure_size =3D max(priv->secure_keepout.end, secure_size);
-> > +     if (offset < secure_size)
-> > +             return -EACCES;
->
-> This looks unnecessary? Nothing in the driver writes the read protect
-> value, and the nvmem core handles keepout ranges itself:
->
-> https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/d=
-rivers/nvmem/core.c?h=3Dv7.3#n90
->
-> Essentially, we should never hit this early-exit, and the calculations
-> leading up to it are redundant.
->
-> I don't think we should try to account for changes via e.g. /dev/mem...
->
-> Even if we did hit it ... the OTP shouldn't return valid data for the
-> read, right? That's the point? Can we not just issue the read and
-> report whatever the OTP reports? Is -EACCESS necessary?
->
-> > +
-> > +     ret =3D aspeed_otp_unlock(priv);
-> > +     if (!ret)
-> > +             ret =3D aspeed_otp_read_data(priv, offset, val, bytes);
-> > +     aspeed_otp_lock(priv);
-> > +     /* Complete the lock write before handing the mutex to another re=
-ader. */
-> > +     readl(priv->base + AST2600_OTP_PROTECT_KEY);
->
-> Okay, but the level of caution there has me curious. Is this addressing
-> an errata? The unlock write shouldn't overtake the lock write should
-> it?
->
-> > +
-> > +     return ret;
-> > +}
-> > +
-> > +static int aspeed_otp_probe(struct platform_device *pdev)
-> > +{
-> > +     struct nvmem_config config =3D {
-> > +             .name =3D "aspeed-otp",
-> > +             .id =3D NVMEM_DEVID_AUTO,
-> > +             .owner =3D THIS_MODULE,
-> > +             .type =3D NVMEM_TYPE_OTP,
-> > +             .read_only =3D true,
-> > +             .root_only =3D true,
-> > +             .word_size =3D sizeof(u32),
-> > +             .stride =3D sizeof(u32),
-> > +             .size =3D AST2600_OTP_SIZE,
-> > +             .reg_read =3D aspeed_otp_read,
-> > +     };
-> > +     struct aspeed_otp *priv;
-> > +     struct device *dev =3D &pdev->dev;
-> > +     int ret;
-> > +
-> > +     priv =3D devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
->
-> devm_kzalloc_obj() ?
->
-> > +     if (!priv)
-> > +             return -ENOMEM;
-> > +
-> > +     priv->dev =3D dev;
-> > +     priv->base =3D devm_platform_ioremap_resource(pdev, 0);
-> > +     if (IS_ERR(priv->base))
-> > +             return PTR_ERR(priv->base);
-> > +
-> > +     ret =3D devm_mutex_init(dev, &priv->lock);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     ret =3D aspeed_otp_init(priv);
-> > +     if (ret)
-> > +             return dev_err_probe(dev, ret,
-> > +                                  "Failed to initialize OTP read mode =
-and secure prefix\n");
-> > +
-> > +     config.dev =3D dev;
-> > +     config.priv =3D priv;
-> > +     if (priv->secure_keepout.end) {
-> > +             config.keepout =3D &priv->secure_keepout;
-> > +             config.nkeepout =3D 1;
-> > +     }
-> > +
-> > +     return PTR_ERR_OR_ZERO(devm_nvmem_register(dev, &config));
-> > +}
-> > +
-> > +static const struct of_device_id aspeed_otp_of_match[] =3D {
-> > +     { .compatible =3D "aspeed,ast2600-sbc" },
-> > +     { }
-> > +};
-> > +MODULE_DEVICE_TABLE(of, aspeed_otp_of_match);
-> > +
-> > +static struct platform_driver aspeed_otp_driver =3D {
-> > +     .probe =3D aspeed_otp_probe,
-> > +     .driver =3D {
-> > +             .name =3D "aspeed-otp",
-> > +             .of_match_table =3D aspeed_otp_of_match,
-> > +     },
-> > +};
-> > +module_platform_driver(aspeed_otp_driver);
-> > +
-> > +MODULE_AUTHOR("Neal Liu <neal_liu@aspeedtech.com>");
-> > +MODULE_AUTHOR("Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>=
-");
-> > +MODULE_DESCRIPTION("ASPEED AST2600 read-only OTP NVMEM driver");
-> > +MODULE_LICENSE("GPL");
+truncate -s 64M /tmp/nvme.img
+vng \
+--run arch/x86/boot/bzImage \
+--user root \
+--disable-microvm \
+--memory 4G \
+--cpus 4 \
+--qemu-opts="-M q35,accel=kvm,kernel-irqchip=split" \
+--qemu-opts="-device intel-iommu,intremap=on,caching-mode=on" \
+--qemu-opts="-drive file=/tmp/nvme.img,if=none,id=nvm,format=raw" \
+--qemu-opts="-device nvme,serial=deadbeef,drive=nvm,addr=10.0" \
+--append "console=ttyS0 intel_iommu=on" \
+--exec "modprobe vfio-pci && \
+  ./tools/testing/selftests/vfio/scripts/setup.sh 0000:00:10.0 && \
+  ./tools/testing/selftests/vfio/scripts/run.sh \
+  ./tools/testing/selftests/vfio/vfio_pci_driver_test"
+
+Signed-off-by: Josh Hilke <jrhilke@google.com>
+---
+v1: https://lore.kernel.org/all/20261124020814.1679635-1-jrhilke@google.com/
+
+Changes in v2:
+- Rebased onto vfio/next and dropped #include <uuid/uuid.h> from nvme.c.
+  Commit 09ee515d5e3e, "vfio: selftests: Remove libuuid dependency", now
+  provides uuid_t through libvfio.
+- Added a 4 KiB scratch header at LBA 0 and zero-checking before the
+  first memcpy, so the driver refuses to overwrite non-zero data.
+- Queued count - 1 writes of @src alongside the count reads of @dst so
+  both DMA reads and DMA writes stay in flight during memcpy_start().
+- Wrapped static_assert() before including nvme.h to fix clang builds
+  under C11/C99.
+- Moved BAR0, MSI-X count, CAP.CSS, and CAP.MPSMIN checks into
+  nvme_probe() with dev_err() messages.
+- Defined NVME_CTRL_PAGE_SIZE for controller page sizing and alignment,
+  and renamed the ien parameter in nvme_create_io_queue() to
+  irq_enabled.
+
+Testing:
+- Ran vfio_pci_driver_test on QEMU's emulated nvme device and on x86_64
+  and arm64 servers with Samsung NVMe SR-IOV VFs. All 35/35 passed on
+  each. On both servers, vfio_pci_device_test passed 5/5.
+- Built the VFIO selftests with gcc on x86_64 and arm64.
+- Built the VFIO selftests with clang on x86_64 using
+  -Wno-gnu-variable-sized-type-not-at-end to work around a pre-existing
+  mlx5_ifc.h warning also present on the base commit. nvme.c compiles
+  cleanly without that flag.
+
+ Documentation/driver-api/vfio-selftests.rst   |   6 +
+ .../selftests/vfio/lib/drivers/nvme/nvme.c    | 919 ++++++++++++++++++
+ .../selftests/vfio/lib/drivers/nvme/nvme.h    |   1 +
+ tools/testing/selftests/vfio/lib/libvfio.mk   |   1 +
+ .../selftests/vfio/lib/vfio_pci_driver.c      |   2 +
+ 5 files changed, 929 insertions(+)
+ create mode 100644 tools/testing/selftests/vfio/lib/drivers/nvme/nvme.c
+ create mode 120000 tools/testing/selftests/vfio/lib/drivers/nvme/nvme.h
+
+diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
+index 9d39a22519d6..567262ac3d55 100644
+--- a/Documentation/driver-api/vfio-selftests.rst
++++ b/Documentation/driver-api/vfio-selftests.rst
+@@ -39,10 +39,16 @@ includes driver support for the following devices:
+ - Intel IOAT (I/O Acceleration Technology) DMA engines
+ - Intel DSA (Data Streaming Accelerator)
+ - NVIDIA Falcon engines (found in many NVIDIA GPUs, e.g., GTX 1080 or RTX 2080)
++- NVMe controllers
+ 
+ Note that using Intel DSA devices requires setting the module parameter
+ ``vfio_pci.disable_denylist=Y`` to allow ``vfio-pci`` to bind to DSA devices.
+ 
++Note that the NVMe driver writes to the start of the first active namespace.
++To avoid destroying data, it refuses to write unless that space is all zero,
++or was zeroed and claimed by an earlier run (marked by a header in the first
++4 KiB).
++
+ Setting up Devices
+ ------------------
+ 
+diff --git a/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.c b/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.c
+new file mode 100644
+index 000000000000..4ae07c2c9a30
+--- /dev/null
++++ b/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.c
+@@ -0,0 +1,919 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <stddef.h>
++#include <string.h>
++#include <unistd.h>
++
++#include <asm/barrier.h>
++#include <linux/align.h>
++#include <linux/errno.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/pci_ids.h>
++#include <linux/pci_regs.h>
++#include <linux/sizes.h>
++#include <linux/stddef.h>
++#include <linux/types.h>
++
++#include <libvfio.h>
++
++/*
++ * nvme.h needs struct_group() and uses the kernel's static_assert(), which
++ * makes the message optional. <assert.h> defines static_assert() as
++ * _Static_assert(), which needs one before C23.
++ */
++#ifndef struct_group
++#define struct_group(NAME, MEMBERS...)	\
++	__struct_group(/* no tag */, NAME, /* no attrs */, MEMBERS)
++#endif
++
++#undef static_assert
++#define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)
++#ifndef __static_assert
++#define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
++#endif
++
++#include "nvme.h"
++
++#define NVME_CTRL_PAGE_SIZE		SZ_4K
++#define NVME_ADMIN_QID			0
++#define NVME_MSI_QID			1
++#define NVME_MAX_POLL_QUEUES		16
++#define NVME_IO_MSIX_VEC		1
++#define NVME_ADMIN_QUEUE_DEPTH		64
++
++/* A queue of depth N holds N - 1 commands. msiq has one in flight. */
++#define NVME_MSI_QUEUE_DEPTH		2
++
++/*
++ * Number of entries in the rings of all polled queues together, when the
++ * controller grants NVME_MAX_POLL_QUEUES of them. This bounds max_memcpy_count
++ * so tests that churn through many memcpys, such as memcpy_storm, finish
++ * within their timeouts on slow controllers.
++ */
++#define NVME_POLL_TOTAL_ENTRIES		8192
++
++/* Rings for the polled queues, plus page alignment of each ring. */
++#define NVME_POLL_RINGS_SIZE		(NVME_POLL_TOTAL_ENTRIES *		\
++					 (sizeof(struct nvme_command) +		\
++					  sizeof(struct nvme_completion)) +	\
++					 NVME_MAX_POLL_QUEUES * 2 *		\
++					 NVME_CTRL_PAGE_SIZE)
++
++#define NVME_PRP_LIST_ENTRIES		(NVME_CTRL_PAGE_SIZE / sizeof(__le64))
++
++/* The driver builds one PRP list page, which covers 2 MiB at any offset. */
++#define NVME_MAX_XFER_SIZE		SZ_2M
++#define NVME_MIN_LBA_SHIFT		9
++#define NVME_MAX_LBA_SHIFT		12
++#define NVME_TIMEOUT_MS			5000ULL
++#define NVME_CAP_TIMEOUT_UNIT_MS	500ULL
++#define NVME_POLL_INTERVAL_US		1000
++
++/*
++ * The first NVME_SCRATCH_HDR_SIZE bytes of the namespace hold a header that
++ * marks the namespace as scratch space for VFIO selftests. memcpy commands
++ * use the blocks after it, so the header survives a test that crashes.
++ */
++#define NVME_SCRATCH_HDR_SIZE		SZ_4K
++#define NVME_SCRATCH_MAGIC		"VFIO selftests NVMe scratch v1"
++#define NVME_SCRATCH_CHUNK		SZ_64K
++
++struct nvme_scratch_header {
++	/* NVME_SCRATCH_MAGIC if the driver claimed this namespace. */
++	char magic[32];
++
++	/* Bytes after the header that the driver has verified were zero. */
++	__le64 size;
++};
++
++struct nvme_queue {
++	/* Byte offsets of the submission and completion rings in the region. */
++	u64 sq_offset;
++	u64 cq_offset;
++
++	/* Number of entries in each ring. */
++	u32 depth;
++
++	/* Commands submitted whose completions are not yet consumed. */
++	u32 inflight;
++
++	/* Queue identifier, which also selects the doorbell registers. */
++	u16 qid;
++
++	/* Index of the next submission entry to write. */
++	u16 sq_tail;
++
++	/* Index of the next completion entry to read. */
++	u16 cq_head;
++
++	/* Expected phase tag of the next completion entry. */
++	u16 cq_phase;
++};
++
++struct nvme_state {
++	/* Queue for admin commands, which set up the controller. */
++	struct nvme_queue adminq;
++
++	/*
++	 * I/O queue whose completions raise device->driver.msi. It carries
++	 * only the flush command of nvme_send_msi().
++	 */
++	struct nvme_queue msiq;
++
++	/*
++	 * I/O queues whose completions raise no interrupt. They carry all
++	 * memcpy commands. Their rings start at poll_rings.
++	 */
++	struct nvme_queue pollq[NVME_MAX_POLL_QUEUES];
++
++	/* Number of entries of pollq that are in use. */
++	u32 nr_pollqs;
++
++	/* Distance in bytes between two doorbell registers. */
++	u32 db_stride;
++
++	/* The namespace that the memcpy commands use. */
++	u32 nsid;
++
++	/* Power-of-two shift for converting bytes to logical blocks. */
++	u32 lba_shift;
++
++	/* Set once nvme_claim_scratch() has verified the scratch space. */
++	bool scratch_claimed;
++
++	/* Result of the write in nvme_memcpy_start(). */
++	int memcpy_err;
++
++	/* DMA buffers addressed by the byte offsets held in adminq and msiq. */
++	struct nvme_command admin_sq[NVME_ADMIN_QUEUE_DEPTH] __aligned(NVME_CTRL_PAGE_SIZE);
++	struct nvme_completion admin_cq[NVME_ADMIN_QUEUE_DEPTH] __aligned(NVME_CTRL_PAGE_SIZE);
++	struct nvme_command msi_sq[NVME_MSI_QUEUE_DEPTH] __aligned(NVME_CTRL_PAGE_SIZE);
++	struct nvme_completion msi_cq[NVME_MSI_QUEUE_DEPTH] __aligned(NVME_CTRL_PAGE_SIZE);
++
++	/* Identify data, written by the device. */
++	struct nvme_id_ctrl id_ctrl __aligned(NVME_CTRL_PAGE_SIZE);
++	struct nvme_id_ns id_ns __aligned(NVME_CTRL_PAGE_SIZE);
++	__le32 ns_list[NVME_IDENTIFY_DATA_SIZE / sizeof(__le32)] __aligned(NVME_CTRL_PAGE_SIZE);
++
++	/*
++	 * PRP lists for @src and @dst of the current memcpy. Every command of a
++	 * memcpy uses the same two buffers, so the queued commands share them.
++	 * The synchronous commands on scratch_buf also use prp_src.
++	 */
++	__le64 prp_src[NVME_PRP_LIST_ENTRIES] __aligned(NVME_CTRL_PAGE_SIZE);
++	__le64 prp_dst[NVME_PRP_LIST_ENTRIES] __aligned(NVME_CTRL_PAGE_SIZE);
++
++	/*
++	 * Bounce buffer. The driver reads and writes the scratch header through
++	 * it, and reads the scratch space through it for the zero check.
++	 */
++	u8 scratch_buf[NVME_SCRATCH_CHUNK] __aligned(NVME_CTRL_PAGE_SIZE);
++
++	/* Rings of the polled queues, up to the end of the region. */
++	u8 poll_rings[] __aligned(NVME_CTRL_PAGE_SIZE);
++};
++
++static inline struct nvme_state *to_nvme_state(struct vfio_pci_device *device)
++{
++	return device->driver.region.vaddr;
++}
++
++static inline struct nvme_command *nvme_sq(struct vfio_pci_device *device,
++					   struct nvme_queue *q)
++{
++	return device->driver.region.vaddr + q->sq_offset;
++}
++
++static inline struct nvme_completion *nvme_cq(struct vfio_pci_device *device,
++					      struct nvme_queue *q)
++{
++	return device->driver.region.vaddr + q->cq_offset;
++}
++
++/* Offset of the SQ tail doorbell of @qid, or the CQ head doorbell if @cq. */
++static u64 nvme_db_offset(struct nvme_state *state, u16 qid, bool cq)
++{
++	return NVME_REG_DBS + (2 * qid + cq) * state->db_stride;
++}
++
++static void nvme_ring_sq_db(struct vfio_pci_device *device,
++			    struct nvme_queue *q)
++{
++	struct nvme_state *state = to_nvme_state(device);
++
++	/* Make the commands visible to the device before the doorbell. */
++	dma_wmb();
++	writel(q->sq_tail,
++	       device->bars[0].vaddr + nvme_db_offset(state, q->qid, false));
++}
++
++static void nvme_ring_cq_db(struct vfio_pci_device *device,
++			    struct nvme_queue *q)
++{
++	struct nvme_state *state = to_nvme_state(device);
++
++	/* Finish reading the completion before releasing the slot. */
++	dma_rmb();
++	writel(q->cq_head,
++	       device->bars[0].vaddr + nvme_db_offset(state, q->qid, true));
++}
++
++static void nvme_queue_init(struct vfio_pci_device *device,
++			    struct nvme_queue *q, u16 qid, u32 depth,
++			    u64 sq_offset, u64 cq_offset)
++{
++	q->sq_offset = sq_offset;
++	q->cq_offset = cq_offset;
++	q->depth = depth;
++	q->inflight = 0;
++	q->qid = qid;
++	q->sq_tail = 0;
++	q->cq_head = 0;
++	q->cq_phase = 1;
++
++	memset(nvme_sq(device, q), 0, depth * sizeof(struct nvme_command));
++	memset(nvme_cq(device, q), 0, depth * sizeof(struct nvme_completion));
++}
++
++static void nvme_sq_push(struct vfio_pci_device *device, struct nvme_queue *q,
++			 const struct nvme_command *cmd)
++{
++	struct nvme_command *sq = nvme_sq(device, q);
++
++	memcpy(&sq[q->sq_tail], cmd, sizeof(*cmd));
++	sq[q->sq_tail].common.command_id = q->sq_tail;
++	q->sq_tail = (q->sq_tail + 1) % q->depth;
++	q->inflight++;
++}
++
++static void nvme_sq_submit(struct vfio_pci_device *device, struct nvme_queue *q,
++			   const struct nvme_command *cmd)
++{
++	nvme_sq_push(device, q, cmd);
++	nvme_ring_sq_db(device, q);
++}
++
++/* Consume the next completion on @q if the device has posted it. */
++static bool nvme_cq_consume(struct vfio_pci_device *device, struct nvme_queue *q,
++			    struct nvme_completion *cqe)
++{
++	struct nvme_completion *entry = &nvme_cq(device, q)[q->cq_head];
++
++	if ((le16_to_cpu(READ_ONCE(entry->status)) & 1) != q->cq_phase)
++		return false;
++
++	/* Do not read the completion before the phase tag is observed. */
++	dma_rmb();
++	memcpy(cqe, entry, sizeof(*cqe));
++
++	/* The controller inverts the phase tag on each pass through the ring. */
++	q->cq_head = (q->cq_head + 1) % q->depth;
++	if (q->cq_head == 0)
++		q->cq_phase ^= 1;
++	q->inflight--;
++
++	return true;
++}
++
++static int nvme_cq_wait(struct vfio_pci_device *device, struct nvme_queue *q,
++			struct nvme_completion *cqe)
++{
++	int timeout_ms = NVME_TIMEOUT_MS;
++
++	while (!nvme_cq_consume(device, q, cqe)) {
++		if (timeout_ms-- == 0)
++			return -ETIMEDOUT;
++		usleep(NVME_POLL_INTERVAL_US);
++	}
++
++	nvme_ring_cq_db(device, q);
++
++	return 0;
++}
++
++/* Return the Status Code Type and Status Code of @cqe. */
++static u16 nvme_status(const struct nvme_completion *cqe)
++{
++	return (le16_to_cpu(cqe->status) >> 1) & NVME_SCT_SC_MASK;
++}
++
++static int nvme_probe(struct vfio_pci_device *device)
++{
++	void *bar0 = device->bars[0].vaddr;
++	u32 class_code;
++	u64 cap;
++
++	class_code = vfio_pci_config_readl(device, PCI_CLASS_REVISION) >> 8;
++	if (class_code != PCI_CLASS_STORAGE_EXPRESS)
++		return -EINVAL;
++
++	if (!bar0) {
++		dev_err(device, "nvme: BAR0 is not mapped\n");
++		return -EINVAL;
++	}
++
++	/*
++	 * Admin completions always use vector 0. The queue for send_msi() uses
++	 * vector 1, so admin commands never signal the eventfd that the tests
++	 * check.
++	 */
++	if (device->msix_info.count < 2) {
++		dev_err(device, "nvme: Need at least 2 MSI-X vectors\n");
++		return -EINVAL;
++	}
++
++	cap = readq(bar0 + NVME_REG_CAP);
++	if (cap == ~0ULL) {
++		dev_err(device, "nvme: Controller did not respond\n");
++		return -EINVAL;
++	}
++	if (!(NVME_CAP_CSS(cap) & NVME_CAP_CSS_NVM)) {
++		dev_err(device, "nvme: No NVM command set\n");
++		return -EINVAL;
++	}
++	if (NVME_CAP_MPSMIN(cap)) {
++		dev_err(device, "nvme: No support for 4 KiB memory pages\n");
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static u32 nvme_submit_admin_cmd(struct vfio_pci_device *device,
++				 struct nvme_command *cmd)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	struct nvme_completion cqe = {};
++	int ret;
++
++	nvme_sq_submit(device, &state->adminq, cmd);
++	ret = nvme_cq_wait(device, &state->adminq, &cqe);
++	VFIO_ASSERT_EQ(ret, 0, "Admin command 0x%x timed out",
++		       cmd->common.opcode);
++	VFIO_ASSERT_EQ(nvme_status(&cqe), 0,
++		       "Admin command 0x%x failed with status 0x%x",
++		       cmd->common.opcode, nvme_status(&cqe));
++
++	return le32_to_cpu(cqe.result.u32);
++}
++
++/* Return the number of I/O queue pairs that the controller allocated. */
++static u32 nvme_set_num_queues(struct vfio_pci_device *device, u16 nr_queues)
++{
++	struct nvme_command cmd = {};
++	u32 nr_sqs, nr_cqs;
++	u32 result;
++
++	cmd.features.opcode = nvme_admin_set_features;
++	cmd.features.fid = cpu_to_le32(NVME_FEAT_NUM_QUEUES);
++	cmd.features.dword11 = cpu_to_le32((u32)(nr_queues - 1) << 16 |
++					   (nr_queues - 1));
++
++	/* Dword 0 holds zero-based counts: SQs in bits 15:0, CQs in bits 31:16. */
++	result = nvme_submit_admin_cmd(device, &cmd);
++	nr_sqs = (result & 0xffff) + 1;
++	nr_cqs = (result >> 16) + 1;
++
++	/* A queue pair needs one SQ and one CQ. */
++	return min(nr_sqs, nr_cqs);
++}
++
++static void nvme_identify(struct vfio_pci_device *device, u32 nsid, u8 cns,
++			  void *buf)
++{
++	struct nvme_command cmd = {};
++
++	cmd.identify.opcode = nvme_admin_identify;
++	cmd.identify.nsid = cpu_to_le32(nsid);
++	cmd.identify.dptr.prp1 = cpu_to_le64(to_iova(device, buf));
++	cmd.identify.cns = cns;
++
++	nvme_submit_admin_cmd(device, &cmd);
++}
++
++static void nvme_enable_irqs(struct vfio_pci_device *device)
++{
++	device->driver.msi = NVME_IO_MSIX_VEC;
++	vfio_pci_msix_enable(device, 0, NVME_IO_MSIX_VEC + 1);
++}
++
++/*
++ * Poll until the controller's ready bit equals @rdy. The controller sets the
++ * bit after the driver enables the controller, and clears it after the driver
++ * disables the controller. The controller reports the longest time that this
++ * can take, in units of 500 ms. Wait that long, or 5 seconds if the controller
++ * reports less.
++ */
++static int nvme_wait_rdy(struct vfio_pci_device *device, bool rdy)
++{
++	void *bar0 = device->bars[0].vaddr;
++	int timeout_ms;
++	u32 csts;
++	u64 cap;
++
++	cap = readq(bar0 + NVME_REG_CAP);
++	timeout_ms = max(NVME_TIMEOUT_MS,
++			 NVME_CAP_TIMEOUT(cap) * NVME_CAP_TIMEOUT_UNIT_MS);
++
++	for (;;) {
++		csts = readl(bar0 + NVME_REG_CSTS);
++		/* A function that does not respond returns all ones. */
++		if (csts == ~0U)
++			return -ENODEV;
++		if (rdy && (csts & NVME_CSTS_CFS))
++			return -EIO;
++		if (!!(csts & NVME_CSTS_RDY) == rdy)
++			return 0;
++		if (timeout_ms-- == 0)
++			return -ETIMEDOUT;
++		usleep(NVME_POLL_INTERVAL_US);
++	}
++}
++
++static int nvme_disable_ctrl(struct vfio_pci_device *device)
++{
++	void *bar0 = device->bars[0].vaddr;
++	u32 cc;
++
++	cc = readl(bar0 + NVME_REG_CC);
++	if (cc & NVME_CC_ENABLE)
++		writel(cc & ~NVME_CC_ENABLE, bar0 + NVME_REG_CC);
++
++	return nvme_wait_rdy(device, false);
++}
++
++static void nvme_enable_ctrl(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	void *bar0 = device->bars[0].vaddr;
++	u32 aqa, cc;
++	u64 cap;
++	int ret;
++
++	vfio_pci_cmd_set(device, PCI_COMMAND_MEMORY | PCI_COMMAND_MASTER |
++			 PCI_COMMAND_INTX_DISABLE);
++
++	ret = nvme_disable_ctrl(device);
++	VFIO_ASSERT_EQ(ret, 0, "Controller did not disable (CSTS 0x%x)",
++		       readl(bar0 + NVME_REG_CSTS));
++
++	cap = readq(bar0 + NVME_REG_CAP);
++	state->db_stride = 4 << NVME_CAP_STRIDE(cap);
++
++	nvme_queue_init(device, &state->adminq, NVME_ADMIN_QID,
++			NVME_ADMIN_QUEUE_DEPTH,
++			offsetof(struct nvme_state, admin_sq),
++			offsetof(struct nvme_state, admin_cq));
++	nvme_queue_init(device, &state->msiq, NVME_MSI_QID, NVME_MSI_QUEUE_DEPTH,
++			offsetof(struct nvme_state, msi_sq),
++			offsetof(struct nvme_state, msi_cq));
++
++	/*
++	 * No command creates the admin queue. Its depth and ring addresses go
++	 * into controller registers instead.
++	 */
++	aqa = (NVME_ADMIN_QUEUE_DEPTH - 1) << 16 | (NVME_ADMIN_QUEUE_DEPTH - 1);
++	writel(aqa, bar0 + NVME_REG_AQA);
++	writeq(to_iova(device, state->admin_sq), bar0 + NVME_REG_ASQ);
++	writeq(to_iova(device, state->admin_cq), bar0 + NVME_REG_ACQ);
++
++	/*
++	 * Configure the NVM command set, 4 KiB memory pages, round-robin
++	 * arbitration, and 64-byte SQ and 16-byte CQ entries. The PRP math in
++	 * nvme_set_prp() depends on 4 KiB pages. Then enable the controller.
++	 */
++	cc = NVME_CC_CSS_NVM | NVME_CC_AMS_RR | NVME_CC_IOSQES | NVME_CC_IOCQES;
++	writel(cc, bar0 + NVME_REG_CC);
++	writel(cc | NVME_CC_ENABLE, bar0 + NVME_REG_CC);
++
++	ret = nvme_wait_rdy(device, true);
++	VFIO_ASSERT_EQ(ret, 0, "Controller did not become ready (CSTS 0x%x)",
++		       readl(bar0 + NVME_REG_CSTS));
++}
++
++static void nvme_create_io_queue(struct vfio_pci_device *device,
++				 struct nvme_queue *q, bool irq_enabled)
++{
++	u16 flags = NVME_QUEUE_PHYS_CONTIG;
++	struct nvme_command cmd = {};
++
++	if (irq_enabled)
++		flags |= NVME_CQ_IRQ_ENABLED;
++
++	cmd.create_cq.opcode = nvme_admin_create_cq;
++	cmd.create_cq.prp1 = cpu_to_le64(to_iova(device, nvme_cq(device, q)));
++	cmd.create_cq.cqid = cpu_to_le16(q->qid);
++	cmd.create_cq.qsize = cpu_to_le16(q->depth - 1);
++	cmd.create_cq.cq_flags = cpu_to_le16(flags);
++	cmd.create_cq.irq_vector = cpu_to_le16(irq_enabled ? device->driver.msi : 0);
++	nvme_submit_admin_cmd(device, &cmd);
++
++	memset(&cmd, 0, sizeof(cmd));
++	cmd.create_sq.opcode = nvme_admin_create_sq;
++	cmd.create_sq.prp1 = cpu_to_le64(to_iova(device, nvme_sq(device, q)));
++	cmd.create_sq.sqid = cpu_to_le16(q->qid);
++	cmd.create_sq.qsize = cpu_to_le16(q->depth - 1);
++	cmd.create_sq.sq_flags = cpu_to_le16(NVME_QUEUE_PHYS_CONTIG);
++	cmd.create_sq.cqid = cpu_to_le16(q->qid);
++	nvme_submit_admin_cmd(device, &cmd);
++}
++
++/*
++ * Split the region from poll_rings to its end evenly between the polled
++ * queues. Each queue gets the largest depth that fits, up to the largest
++ * queue size that the controller supports.
++ */
++static void nvme_init_pollqs(struct vfio_pci_device *device)
++{
++	u64 offset = offsetof(struct nvme_state, poll_rings);
++	struct nvme_state *state = to_nvme_state(device);
++	u64 bytes, sq_bytes, cq_bytes, cap;
++	u32 depth, i;
++
++	cap = readq(device->bars[0].vaddr + NVME_REG_CAP);
++	bytes = (device->driver.region.size - offset) / state->nr_pollqs;
++	VFIO_ASSERT_GT(bytes, 2 * NVME_CTRL_PAGE_SIZE);
++	depth = min_t(u64, NVME_CAP_MQES(cap) + 1,
++		      (bytes - 2 * NVME_CTRL_PAGE_SIZE) /
++		      (sizeof(struct nvme_command) +
++		       sizeof(struct nvme_completion)));
++	VFIO_ASSERT_GT(depth, 1);
++
++	sq_bytes = ALIGN((u64)depth * sizeof(struct nvme_command),
++			 NVME_CTRL_PAGE_SIZE);
++	cq_bytes = ALIGN((u64)depth * sizeof(struct nvme_completion),
++			 NVME_CTRL_PAGE_SIZE);
++
++	for (i = 0; i < state->nr_pollqs; i++) {
++		nvme_queue_init(device, &state->pollq[i], NVME_MSI_QID + 1 + i,
++				depth, offset, offset + sq_bytes);
++		offset += sq_bytes + cq_bytes;
++	}
++}
++
++static void nvme_create_io_queues(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	u32 granted, i;
++	u32 last_qid;
++	u64 db_end;
++
++	granted = nvme_set_num_queues(device, 1 + NVME_MAX_POLL_QUEUES);
++	VFIO_ASSERT_GE(granted, 2,
++		       "Controller granted %u I/O queue pairs, need at least 2 (1 MSI + 1 polled)",
++		       granted);
++	state->nr_pollqs = min_t(u32, granted - 1, NVME_MAX_POLL_QUEUES);
++
++	/* The CQ head doorbell of the last queue is the highest one. */
++	last_qid = NVME_MSI_QID + state->nr_pollqs;
++	db_end = nvme_db_offset(state, last_qid, true) + sizeof(u32);
++	VFIO_ASSERT_LE(db_end, device->bars[0].info.size);
++
++	nvme_init_pollqs(device);
++
++	nvme_create_io_queue(device, &state->msiq, true);
++	for (i = 0; i < state->nr_pollqs; i++)
++		nvme_create_io_queue(device, &state->pollq[i], false);
++}
++
++/* Use the first active namespace for the memcpy commands. */
++static void nvme_find_nsid(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++
++	/* The list holds the active NSIDs above 0, in increasing order. */
++	nvme_identify(device, 0, NVME_ID_CNS_NS_ACTIVE_LIST, state->ns_list);
++	state->nsid = le32_to_cpu(state->ns_list[0]);
++	VFIO_ASSERT_NE(state->nsid, 0, "Controller has no active namespace");
++}
++
++/*
++ * Record the logical block size of the namespace. The LBA Format that FLBAS
++ * selects reports it as a power-of-two shift.
++ */
++static void nvme_set_ns_geometry(struct nvme_state *state)
++{
++	struct nvme_lbaf *lbaf;
++
++	lbaf = &state->id_ns.lbaf[nvme_lbaf_index(state->id_ns.flbas)];
++
++	VFIO_ASSERT_NE(le64_to_cpu(state->id_ns.nsze), 0,
++		       "Namespace %u has size 0", state->nsid);
++	VFIO_ASSERT_EQ(le16_to_cpu(lbaf->ms), 0,
++		       "Namespace %u has metadata, format it without metadata",
++		       state->nsid);
++	VFIO_ASSERT_GE(lbaf->ds, NVME_MIN_LBA_SHIFT,
++		       "Namespace %u has an invalid LBA data size", state->nsid);
++	VFIO_ASSERT_LE(lbaf->ds, NVME_MAX_LBA_SHIFT,
++		       "Namespace %u has logical blocks larger than 4 KiB",
++		       state->nsid);
++
++	state->lba_shift = lbaf->ds;
++}
++
++static void nvme_set_limits(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	u64 max_size, nsze;
++	u8 mdts;
++
++	/*
++	 * The controller reports the largest transfer of one command as a
++	 * power-of-two number of its smallest memory pages, and 0 means no
++	 * limit. nvme_probe() checks that this page is 4 KiB. Both limits are
++	 * powers of two of at least 4 KiB, so the result is a whole number of
++	 * logical blocks.
++	 */
++	mdts = state->id_ctrl.mdts;
++	max_size = NVME_MAX_XFER_SIZE;
++	if (mdts && mdts < 32)
++		max_size = min_t(u64, max_size, (u64)NVME_CTRL_PAGE_SIZE << mdts);
++
++	/* All memcpy operations use the logical blocks after the header. */
++	nsze = le64_to_cpu(state->id_ns.nsze) << state->lba_shift;
++	VFIO_ASSERT_GT(nsze, NVME_SCRATCH_HDR_SIZE,
++		       "Namespace %u is too small", state->nsid);
++	max_size = min_t(u64, max_size, nsze - NVME_SCRATCH_HDR_SIZE);
++
++	device->driver.max_memcpy_size = max_size;
++	/*
++	 * A ring of depth entries holds at most depth - 1 commands. A memcpy
++	 * of count copies has 2 * count - 1 commands in flight.
++	 */
++	device->driver.max_memcpy_count = (state->nr_pollqs *
++					   (state->pollq[0].depth - 1) + 1) / 2;
++}
++
++static void nvme_init(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++
++	VFIO_ASSERT_GE(device->driver.region.size, sizeof(*state));
++	memset(state, 0, sizeof(*state));
++
++	nvme_enable_irqs(device);
++	nvme_enable_ctrl(device);
++
++	nvme_identify(device, 0, NVME_ID_CNS_CTRL, &state->id_ctrl);
++	nvme_find_nsid(device);
++	nvme_identify(device, state->nsid, NVME_ID_CNS_NS, &state->id_ns);
++	nvme_set_ns_geometry(state);
++	nvme_create_io_queues(device);
++	nvme_set_limits(device);
++}
++
++static void nvme_remove(struct vfio_pci_device *device)
++{
++	nvme_disable_ctrl(device);
++	vfio_pci_cmd_clear(device, PCI_COMMAND_MASTER);
++	vfio_pci_msix_disable(device);
++}
++
++/*
++ * Return the controller to a working state after a failed command. On some
++ * controllers, a DMA read that the IOMMU blocks, which the unmapped-IOVA tests
++ * cause on purpose, leaves the submission queue in an error state. A Function
++ * Level Reset clears it. Disable the controller first so it stops DMA before
++ * the reset arrives.
++ */
++static void nvme_recover(struct vfio_pci_device *device)
++{
++	nvme_disable_ctrl(device);
++	vfio_pci_device_reset(device);
++	vfio_pci_msix_reenable(device, 0, device->driver.msi + 1);
++	nvme_enable_ctrl(device);
++	nvme_create_io_queues(device);
++}
++
++/*
++ * prp1 points at @buf. If the transfer reaches one more page, prp2 points at
++ * it. If it reaches more, prp2 points at @prp_list, which holds the address
++ * of each page after the first. The driver configures the controller for
++ * 4 KiB memory pages.
++ */
++static void nvme_set_prp(struct vfio_pci_device *device,
++			 struct nvme_command *cmd, iova_t buf, u64 size,
++			 __le64 *prp_list)
++{
++	u64 first = NVME_CTRL_PAGE_SIZE - (buf & (NVME_CTRL_PAGE_SIZE - 1));
++	u64 nr_entries, i;
++
++	VFIO_ASSERT_TRUE(IS_ALIGNED(buf, 4), "PRP1 0x%lx is not dword aligned",
++			 buf);
++	cmd->rw.dptr.prp1 = cpu_to_le64(buf);
++	if (size <= first)
++		return;
++
++	nr_entries = DIV_ROUND_UP(size - first, NVME_CTRL_PAGE_SIZE);
++	VFIO_ASSERT_LE(nr_entries, NVME_PRP_LIST_ENTRIES);
++	for (i = 0; i < nr_entries; i++)
++		prp_list[i] = cpu_to_le64(buf + first + i * NVME_CTRL_PAGE_SIZE);
++
++	if (nr_entries == 1)
++		cmd->rw.dptr.prp2 = prp_list[0];
++	else
++		cmd->rw.dptr.prp2 = cpu_to_le64(to_iova(device, prp_list));
++}
++
++/*
++ * Build a read or write command covering @size bytes from byte @offset,
++ * transferring to or from @buf. Both @offset and @size must be aligned to the
++ * logical block size.
++ */
++static void nvme_prep_rw_cmd(struct vfio_pci_device *device,
++			     struct nvme_command *cmd, u8 opcode, u64 offset,
++			     iova_t buf, u64 size, __le64 *prp_list)
++{
++	struct nvme_state *state = to_nvme_state(device);
++
++	VFIO_ASSERT_GT(size, 0);
++	VFIO_ASSERT_TRUE(IS_ALIGNED(offset, 1ULL << state->lba_shift));
++	VFIO_ASSERT_TRUE(IS_ALIGNED(size, 1ULL << state->lba_shift));
++
++	memset(cmd, 0, sizeof(*cmd));
++	cmd->rw.opcode = opcode;
++	cmd->rw.nsid = cpu_to_le32(state->nsid);
++	cmd->rw.slba = cpu_to_le64(offset >> state->lba_shift);
++	nvme_set_prp(device, cmd, buf, size, prp_list);
++	cmd->rw.length = cpu_to_le16((size >> state->lba_shift) - 1);
++}
++
++static int nvme_io_wait(struct vfio_pci_device *device, struct nvme_queue *q)
++{
++	struct nvme_completion cqe;
++	int ret;
++
++	ret = nvme_cq_wait(device, q, &cqe);
++	if (ret)
++		return ret;
++
++	return nvme_status(&cqe) ? -EIO : 0;
++}
++
++/* Synchronously read or write @size bytes at byte @offset of the namespace. */
++static int nvme_scratch_rw(struct vfio_pci_device *device, u8 opcode,
++			   u64 offset, u64 size)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	struct nvme_command cmd;
++
++	nvme_prep_rw_cmd(device, &cmd, opcode, offset,
++			 to_iova(device, state->scratch_buf), size,
++			 state->prp_src);
++	nvme_sq_submit(device, &state->pollq[0], &cmd);
++
++	return nvme_io_wait(device, &state->pollq[0]);
++}
++
++static bool nvme_scratch_buf_is_zero(struct nvme_state *state, u64 size)
++{
++	u64 *p = (u64 *)state->scratch_buf;
++	u64 i;
++
++	for (i = 0; i < size / sizeof(*p); i++) {
++		if (p[i])
++			return false;
++	}
++
++	return true;
++}
++
++/*
++ * Refuse to overwrite data that the driver did not put there. The namespace
++ * is scratch space if it starts with a header that covers max_memcpy_size.
++ * Otherwise, claim it by checking that every byte the driver could write is
++ * zero, and then writing the header. If the header covers less than
++ * max_memcpy_size, only the bytes past what it covers need to be zero.
++ */
++static void nvme_claim_scratch(struct vfio_pci_device *device)
++{
++	struct nvme_scratch_header *hdr = (void *)to_nvme_state(device)->scratch_buf;
++	struct nvme_state *state = to_nvme_state(device);
++	u64 max_size = device->driver.max_memcpy_size;
++	u64 start = 0, end, offset, size, chunk;
++	struct nvme_command cmd;
++	int ret;
++
++	ret = nvme_scratch_rw(device, nvme_cmd_read, 0, NVME_SCRATCH_HDR_SIZE);
++	VFIO_ASSERT_EQ(ret, 0, "Failed to read the scratch header");
++
++	if (!memcmp(hdr->magic, NVME_SCRATCH_MAGIC, sizeof(NVME_SCRATCH_MAGIC))) {
++		if (le64_to_cpu(hdr->size) >= max_size)
++			return;
++
++		start = NVME_SCRATCH_HDR_SIZE + le64_to_cpu(hdr->size);
++	}
++
++	chunk = min_t(u64, NVME_SCRATCH_CHUNK, max_size);
++	end = NVME_SCRATCH_HDR_SIZE + max_size;
++	for (offset = start; offset < end; offset += size) {
++		size = min_t(u64, end - offset, chunk);
++
++		ret = nvme_scratch_rw(device, nvme_cmd_read, offset, size);
++		VFIO_ASSERT_EQ(ret, 0, "Failed to read namespace %u",
++			       state->nsid);
++
++		VFIO_ASSERT_TRUE(nvme_scratch_buf_is_zero(state, size),
++				 "Namespace %u: bytes [0x%lx, 0x%lx) are not all zero.\n"
++				 "The NVMe driver only writes to zeroed space, to avoid\n"
++				 "destroying data. Zero that range to allow it, e.g.\n"
++				 "  blkdiscard -z -l %lu /dev/nvmeXn%u\n",
++				 state->nsid, start, end, end, state->nsid);
++	}
++
++	memset(state->scratch_buf, 0, NVME_SCRATCH_HDR_SIZE);
++	memcpy(hdr->magic, NVME_SCRATCH_MAGIC, sizeof(NVME_SCRATCH_MAGIC));
++	hdr->size = cpu_to_le64(max_size);
++
++	ret = nvme_scratch_rw(device, nvme_cmd_write, 0, NVME_SCRATCH_HDR_SIZE);
++	VFIO_ASSERT_EQ(ret, 0, "Failed to write the scratch header");
++
++	/* Make sure the header survives a reset or FLR of the controller. */
++	memset(&cmd, 0, sizeof(cmd));
++	cmd.common.opcode = nvme_cmd_flush;
++	cmd.common.nsid = cpu_to_le32(state->nsid);
++	nvme_sq_submit(device, &state->pollq[0], &cmd);
++	VFIO_ASSERT_EQ(nvme_io_wait(device, &state->pollq[0]), 0,
++		       "Failed to flush the scratch header");
++}
++
++/*
++ * Copy @src to @dst through the logical blocks after the scratch header.
++ * A write stores @src first. Then the driver queues @count reads of those
++ * blocks into @dst along with @count - 1 more writes of @src, spread over the
++ * polled queues.
++ *
++ * Unlike the vfio_pci_driver_ops contract, this function does not return at
++ * once. It waits for the first write to complete. The controller can run the
++ * commands of a queue in any order, and the reads must see the data of the
++ * write. The later writes store the same data, so every read sees @src. All of
++ * these commands are in flight when this function returns.
++ */
++static void nvme_memcpy_start(struct vfio_pci_device *device,
++			      iova_t src, iova_t dst, u64 size, u64 count)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	u64 nr = count ? 2 * count - 1 : 0;
++	struct nvme_command write, read;
++	u64 i;
++
++	if (!state->scratch_claimed) {
++		nvme_claim_scratch(device);
++		state->scratch_claimed = true;
++	}
++
++	nvme_prep_rw_cmd(device, &write, nvme_cmd_write, NVME_SCRATCH_HDR_SIZE,
++			 src, size, state->prp_src);
++	nvme_sq_submit(device, &state->pollq[0], &write);
++	state->memcpy_err = nvme_io_wait(device, &state->pollq[0]);
++	if (state->memcpy_err)
++		return;
++
++	nvme_prep_rw_cmd(device, &read, nvme_cmd_read, NVME_SCRATCH_HDR_SIZE,
++			 dst, size, state->prp_dst);
++	for (i = 0; i < nr; i++)
++		nvme_sq_push(device, &state->pollq[i % state->nr_pollqs],
++			     i % 2 ? &write : &read);
++	for (i = 0; i < min_t(u64, nr, state->nr_pollqs); i++)
++		nvme_ring_sq_db(device, &state->pollq[i]);
++}
++
++static int nvme_memcpy_wait(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	int ret = state->memcpy_err;
++	u32 i;
++
++	for (i = 0; !ret && i < state->nr_pollqs; i++) {
++		while (!ret && state->pollq[i].inflight)
++			ret = nvme_io_wait(device, &state->pollq[i]);
++	}
++
++	if (ret)
++		nvme_recover(device);
++
++	return ret;
++}
++
++static void nvme_send_msi(struct vfio_pci_device *device)
++{
++	struct nvme_state *state = to_nvme_state(device);
++	struct nvme_command cmd = {};
++
++	cmd.common.opcode = nvme_cmd_flush;
++	cmd.common.nsid = cpu_to_le32(state->nsid);
++
++	nvme_sq_submit(device, &state->msiq, &cmd);
++	VFIO_ASSERT_EQ(nvme_io_wait(device, &state->msiq), 0);
++}
++
++const struct vfio_pci_driver_ops nvme_ops = {
++	.name = "nvme",
++	.region_size = sizeof(struct nvme_state) + NVME_POLL_RINGS_SIZE,
++	.probe = nvme_probe,
++	.init = nvme_init,
++	.remove = nvme_remove,
++	.memcpy_start = nvme_memcpy_start,
++	.memcpy_wait = nvme_memcpy_wait,
++	.send_msi = nvme_send_msi,
++};
+diff --git a/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.h b/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.h
+new file mode 120000
+index 000000000000..32258e9c9311
+--- /dev/null
++++ b/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.h
+@@ -0,0 +1 @@
++../../../../../../../include/linux/nvme.h
+\ No newline at end of file
+diff --git a/tools/testing/selftests/vfio/lib/libvfio.mk b/tools/testing/selftests/vfio/lib/libvfio.mk
+index c9202665c7f0..2a7dac3730b8 100644
+--- a/tools/testing/selftests/vfio/lib/libvfio.mk
++++ b/tools/testing/selftests/vfio/lib/libvfio.mk
+@@ -20,6 +20,7 @@ endif
+ LIBVFIO_C += drivers/mlx5/mlx5.c
+ LIBVFIO_C += drivers/nv_falcon/nv_falcon.c
+ LIBVFIO_C += drivers/igb/igb.c
++LIBVFIO_C += drivers/nvme/nvme.c
+ 
+ LIBVFIO_OUTPUT := $(OUTPUT)/libvfio
+ 
+diff --git a/tools/testing/selftests/vfio/lib/vfio_pci_driver.c b/tools/testing/selftests/vfio/lib/vfio_pci_driver.c
+index b31abfe2c7ff..f54b4ac505dd 100644
+--- a/tools/testing/selftests/vfio/lib/vfio_pci_driver.c
++++ b/tools/testing/selftests/vfio/lib/vfio_pci_driver.c
+@@ -9,6 +9,7 @@ extern struct vfio_pci_driver_ops ioat_ops;
+ extern struct vfio_pci_driver_ops mlx5st_ops;
+ extern struct vfio_pci_driver_ops nv_falcon_ops;
+ extern struct vfio_pci_driver_ops igb_ops;
++extern struct vfio_pci_driver_ops nvme_ops;
+ 
+ static struct vfio_pci_driver_ops *driver_ops[] = {
+ #ifdef __x86_64__
+@@ -18,6 +19,7 @@ static struct vfio_pci_driver_ops *driver_ops[] = {
+ 	&mlx5st_ops,
+ 	&nv_falcon_ops,
+ 	&igb_ops,
++	&nvme_ops,
+ };
+ 
+ void vfio_pci_driver_probe(struct vfio_pci_device *device)
+-- 
+2.56.1.915.g69d5ec7298-goog
+
