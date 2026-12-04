@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.185.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422057;
-	b=rgDt75biD6UeXi9KlFf07VIo7HiDKCKpux23G/4KpZUJ82d8EqJoCXmZXnVmI2ZEHSmr
-	 +DCNd1MBRfHd9/0ZDMYczENA745BxHqWIDOxWGyjo/UXAZfYBX+vS7VYEjHhwYeMeaulD
-	 QGjG3INf/6HQRhb+rw2X8kxxOgKLcS2W3OOa1oZP9Ns8iYX24tMs32cpcGsLAemFLdayS
-	 2ZZh0l5Vsw1rytAD4hJnlhl96LFPFN6cjN/URyJCwcAUTvV7x/SQZigCU8yJ8AREP4IM3
-	 8xffeKkKw8vJgB0TjuMlzetCYs0pQZwpXRh4JNOsqSyXLUrNTjW900qyUH1zli5okww==
+	t=1796422067;
+	b=uR8OJgDeVuDIYwr/KTjQcKGboE0GI1GyIwwaJfVY129Qlv5pAxEyuR+rWKP/F662d0IO
+	 oBEZVPWx0XHTxgskZkHSnHH5xgVZTlYXj0ktUKxcrcgUkA7/+jqzMT/EMXcY+LpITk0OZ
+	 qTru6nUN/cGFSmSA7ZVa01Z4D856Oi1MRh/Kh4hS4XH4zCk7Q+U9Q4MVMjTD5wM6ABq9F
+	 APHyybfAUS+o7PXy4jJ76zuGTW781NRR7yFXMcYXYFjt8xwTNOkx5IymyDQusrKsglpLQ
+	 YcuXWLBWsYpc6dy7p64syle4era97zIRESMtsDKQdRqspnnwnv+gnnu7xkKyOv5N2cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422067;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=tfEh/mQ/v2Iml7ZI2ufKCGoMXz4TImVQn031zT2mGT0=;
-	b=wu9wWIVJ+VQK67fkxTqOLy4IbODrJo2Ees8mc4iRmaKsQRipph0SaiDE/86FLwJjelCM
-	 PtlG9bNu3KLJMjam4FEpzlmeJABWLS/ER/+/nBIeMg7/DW9yBa2lmFdF2mL6+Ikowd8l0
-	 4ucYhgKxzQS9CoKWBYr3puBnSLAReO7SUAHhPKFEqsLcYVDl4Y76+SI+ZzWpfKDL0tuTz
-	 9KQhKts94UPmcPgA671966YOH2wHEZW7N+NE+FLTwVL7CMsahV8iKqQgbJiBXhqaPhGr1
-	 YofzzhjLXCDEII9w0/p2XRihL7eTnyuxtbB4FERy1vOImtIn3xHWq2n9bObwfaiL5WQ==
+	bh=LhhKgnWTPLloLHU6/yV38aJTzch8Owd0KtBeNB4tdbo=;
+	b=F9vjtOhejHxalpCAZLTZJxl2uTMuDjDsfBrckzz6fLlnv4uYK+N9AGya0YYdt4Av14+j
+	 g/O8C48SGcAQicUmSvhNvLzYp+XkeaB65Df6OAhYf1hS92hvJBhO+XR792at+lux+Kmsk
+	 kU+Hezjf6cb+URwHfnniE4/xs+Nqrd2a5ws/s2H+PXekR0YwczZRr/nu/Ku6P7XE9RXNt
+	 U0lPZ9Zb9TS1/gqR7t/qRmM0of3alRPMwghVZ7P2vIeHoHXtFdSsSw3NCt/K4hm+GnNQn
+	 5kSypl9C00wqNDBK5zpWyMz6D8EZKIX7UA4+yS/OUnmRxMikYPvmnH2Wdo8pHKZsyVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="ZFYcy/Wn";
-	arc=none smtp.remote-ip=66.163.187.147
-Received: from sonic316-21.consmr.mail.ne1.yahoo.com (sonic316-21.consmr.mail.ne1.yahoo.com [66.163.187.147])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g0AjXbfy;
+	arc=none smtp.remote-ip=66.163.185.148
+Received: from sonic305-22.consmr.mail.ne1.yahoo.com (sonic305-22.consmr.mail.ne1.yahoo.com [66.163.185.148])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ACC606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89ACC606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD0E606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD0E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ZFYcy/Wn
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g0AjXbfy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796422055; bh=tfEh/mQ/v2Iml7ZI2ufKCGoMXz4TImVQn031zT2mGT0=;
+ t=1796422065; bh=LhhKgnWTPLloLHU6/yV38aJTzch8Owd0KtBeNB4tdbo=;
  h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type;
- b=ZFYcy/WnjOT1eCFSBnoEKFVVSk3ABEEnBq8sZj4jNRGlqlkQ8mnk2cKzNbxMtdXzR+4fLIyORvt
- wwg2H+IuZW6trVWDaMfkK/BcSSRDkxUuvNl1ZlnuIMZfOLDLgmHhF9WFsFFxnix6iLMigK9wAKEdh
- flh0DaMHAAj6p5+MxzqOr5N++HFFriNqOj859rlO3t2u6yURAtmo6MktwHKMQCW65E0IZMJCmhXW6
- nYCyQ3Go5earIsOaYTRbrQYjz4gAgO3Ih3t8THfMncbkXnDyy0tbDp0EZc0NvXb/j44EbiB9ZL+hn
- yt0O8cuuylBInBFt0N0E1x7FG/TqBCu16jWQ==
+ b=g0AjXbfyiwIpSMF3pX5zXuDRJdZFLa/x58LXhh3NVrj3l8gK5t6PfyuwtBERZO0o3TTiii93NLH
+ GifCMxnOuzdoaUAQHUm08KinC8CFF8g3MvWNRjbCCYpXXCXVnDWnKmRta7HN0q9zTdCMoeNkiKLi2
+ mC4IpM9A3MXTDChY9M0dOWnN40sO+9os5xwVo77i23a3j59RPohfq8ESXbehBkDx32aL1/U973oHi
+ 0iL7fW708QLjYQ6q2fIWdtcf/KiUriA7ssTVbUWnCi+WoYxOp+gRpTj3ajDjcg6HgFbjntSNPFH1o
+ /FS2Hq3kzOmorB/ADkqWLoJAJxddiiCooK+g==
 X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796422055; bh=3rbg1TXP/uL0SikQJmmZjPIrjZ72Q5aKe8RmRwt4vuE=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=OahJt3tJYW1xUylRInVP6N8M7dM
- 1YJvgdn2dUcKMvIHlV6hyDiJX0FkLd8NPFuqjdxnD9xOIOJ5XQuVZpq5ptaEVl0uSo+Hhs3RhdNsr
- AriYdl+zyngz+ZRyidIhg38d+hQ4ZFVuqdPBtYXTJhr3rxrJPZVXIK9i0Mb/sFIviCffgLlAaCYqO
- EYXAu5qHHVz5vdYKckeDJGXRiTsfuwq29xMWwZZc5oULEaVHYcnSVb0BUyU/E7pW4vaTwF5RZtEtZ
- puV9/kfU1Kz/ueCGNhnWo1UnS7RYg9/Bv5mWh/V3nDM++q4k7ngOvFm8ag/5H6HD9N0RBpsZhcIxf
- jWk5zPA==
-X-YMail-OSG: NTZeVZEVM1k36rpnrb6gnDirWjaR9u1o9HDBfhP0uk.MZJNsl4W8CSadpKKfFC.
- HBWbKamEKj_WojppLMiG_AeANUHUnJg1cTRy98VA1_wnymLI_1AQ4l4Yg37VAX41mBUwASuQ8jcX
- e6CU_Bg3Ml44ljit88BAGtR755CryImaRbb1cTCTKRGTutkYxc.Lfgw_R_zrJ.qG_cIOkPxZ3.d7
- 09sqU1Xgn6.Srf7xBjuERzthkLoPuaLSjgc.TvpqWsgmTgy9EeBPosHxrflQOrbNdWtqU_0TUldS
- x5BTHy6bILv0vOTVpwom3phtLCQQ7rdRq4nXGUf2VZVWWbd7PJG_66xAHQQ8A7.9dl4fWZYs5dwV
- ewmZNmJWjk6ciiTldcq6hgZEoeUTQXlIAZpel7PY1nnFSQL_SRWxiTKWwb5BBI2.U_FKUaafmUN5
- eeIregI.3t.TnVN.6_EN3CM0kj8vGivzMQHvpM0GuYG22yv5o3x9drMAIh8BMTGLyfAS1FpqvxAt
- atDv_6yPi_.Zf7U4dHMDR68n9XCJoAwR.IvOUzxC7Je9waaDqIJeVGN_haKRlyHFrmo4kLPuPUTq
- N1SrRJbkOeom6zcOO7IuYHw5UiqaV9nTrCsxU3VfZoQGis9DGlhks0ti7u3b38_F.zKvw3RapPai
- vaLu3npbxUcc_cpRkFWk8MaITwHBGwYfdaBiokC5v9hwXPIuzyNLNt_J3RJLqfrrYY3rU9UplmWa
- UwFM2G2GeElgNKqOXEZ2DlMTWlxZ5V6WNha4duCu1pMquWzNOTwFKCi.tzFbSs5hI4djvesUGA6t
- KXu0EWXvYXG9wa0fUVfd7oVM1q4C2A586G95kggFbj0spHwK2M5d4dyXU5UwvxON.gMWYLXDf8wy
- kjHDKeeeBFg3wUhF3o5wiavDTg4IDajU0cnpAz9nR0EjMazfDhql_K0sLQ6HpE3fzYJEqQD.YIi3
- wkOl..vS_wGBtxieLoVe.IwxNqNH9DNmCmut6EBLYaj411AP.XIo51UpWLk5f6tGmd8zIgESu7H0
- C9fF6qU..UMXqbmtDca7PrYks9TMMvqGNCpabQUwMoLUdEBdGrMsvDza0.o3FbgCaZZI8RtnTiix
- elpK5la2jg86tvG4GhSDUjQPVXaUK9iUPA5eeXAa3E1Mx4hJj.IKJIjEX4quxymqrcucXXOgNjCm
- NUvUt8BXGpE.smWZhgpXZblvwW4Wux6BPGXV9VKQzh6EZ8C5q5N3RnyjX5DU9d2lN_pMzL4AHBzz
- PYmAg49UCzH1y.erN11qhyalw4VWVZ1bDPpfPBmAiQ2j6YP7wGSVTZUI5qvU_Axp51z1GWvMyhDs
- omOueNZWdmULZJVJ.tY.cS5SfuC99im9A8EV7Qow1okWCU6qqTHboaCJylTV2Q8usu4PpUH0PQZc
- 9VOIGxCErgMWelWi_ce9aYV_K26_QhbHQTUWdLJwzz50cLhNEiodME8pK9zVvUbYEZt2uORjeFQv
- qr4L9d83mvXU_DaNM9gkcmK5JFFX8j5Z7uPMN98GO6R6DGwrWPLI0PeFyBuV4oHQtCvhkken6Hxa
- ZHEoxsglg4CW8.cIroN5rXrKEmvfGuN2iHZLPVFOnyrfhcEOHcAQkOBAaX2l4j4v7mG5vPL.QvF4
- it.5z9SJ2oETgaLLTaA4G9BUnHyTifIsqRwWDDBC.URw98KTkLhZGvU7.JiTvPWFZTSf3qBDBDfr
- 8ko87neN16thP0dJQ9FXfPw1.X0Wmy8XheVK7lTDWQTqANlq_eSHJfqqamxbBLM3PZ357h2Zh4n3
- U9z3sEvenzcNE45Sa_AqtWfoCYSM4L.kSMZnb3yFckqr6hZBuW0xqjwRBu39Or50deIzQEMF36gD
- sm7xVv_D.RI.2HNslH_O3Hjnqgi2S6.fWSSPBow1EtTBQ_qG3DfTE2wOt3iJgWvI3Qr3L.ysqtpp
- 90X4ANxTOoMtDEtLmj3jL1ecjtVrCj9HduFhCxdEMRAEaE.C.khEJQW95yvx3sUJTPWxLgDq31lf
- Nz5jtFpdHOYefK9P_v5NhBmM27nUnt0HVw_nlUFqARJIwzkqgVusVGRNF5BwtKdWrAFTxdU2OOYk
- IPnIJYbl_WJ4yMfJ9agQBuZ4SMrg8CaPGtnQEev5ijsf0YWyUZtemgJqfqoRCp30ImEtVPEQnZyE
- 6VnRIREptNQaxZCrBHoeZJRbxZ_2V6qSVRl_tgsYfeO8DJQHD4Hn6UGbx7QmCfl5eyM6QJ0fqK7i
- wq2shBcgrINN0zPOvMXi1lWp.wreMiRTMkdUl_07Jzu.59j_hgifjGpH78GatKeYWciAP6eaTCnf
- R77WHEa_ACrXEiZSLnMpoJ2doqF0zpk79z0VWHKP.SMHJSh5bWA--
+ t=1796422065; bh=I/DKnE1/uv2EeF4HVCxCPn/lHKWyPUFp34f6izZGFfi=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=CgDe38LiBldoSEKzp/E7NtV8Prp
+ iyu3Lrbscu4BfeVOrgSzxHhbzSQlGXaJrLGG8yqfMCOdNebH3iGgmTxZQL2QGzwD/4o0LFYmBzRZI
+ FOOrukAuwRIUxX7Cr4A+EA4ZxKQMcuFAiljbs85kkzvZ3cWWQaxBrN+NAjK/spk67GhyZUbIb29w/
+ cBxQEtN8yTbcTJ12FWM6uyHsTKrvaP4AKiEpkz2sXIn4W31obpOjg7lyO7sha2cbxGYMbZtPEEAlw
+ 0deVE5fHcF0fXBkcmV3hr0ArxSPnsQE+UpQNGv9NvBY1Y+HjReuUI+4CP/CVt9Xdw4Em9rw9zvi0W
+ ipMDqhA==
+X-YMail-OSG: UUbgUiMVM1nMJQDJabkh1qZwGFOcEu0RbWqU4pendA07peJK05Y7MHPB84FRR9l
+ uK5RnfJJJWRhlcJQqrugIVd.duzeXUkzQgKlpTvONNJ0snTwiA8qmyCbnlZvq3uvrlGgUQvyXVe.
+ UCzh4pRiJHCo1h8d4aqpoc5t7vQiKlBPsFkF8t.rpXlZ6XYaISaDp94AXXrn.v4gWiMm5x8sibvQ
+ .sX9uljU.zHyBO0DsW9Se_p0bihw.xnf.C607yGnK04n1u4TNsMkrifLOExFT5FVDgMelt9Fk.c7
+ fiTAcqp6M0VfyTnaXMQ8equIB6TxZhnWRhG2e7zf_yuPxbY4H1rHJIK2vMYRbss9Mto3vGLtNpb0
+ KaKeE4z.HGE9jx7LFyKUM4bpgs8ILfcTjHsnUsTfXM5xdmJKMKY7DHwggN1rnvymvGigV8npqiEs
+ 1cv72CY.k7wgvcjo2c_v5ULNPUthw1qJPzbhNQYH7._FowK5vyeXeJ92nsM5WDZEnP79i1xKk63j
+ YRsusi8wzsWvGtzzKIMaAJC4o82ewc5gOjIXl4EUHHTHjwDqpD295her0AYrJJndZ_HJlZCkytnj
+ 6CXM8f9arVN6X4PFP9703dDKTmgE4rooDTHp5Jh_r0Yip2Dfnm5qdABedld6sb_iK_mt.l8gDEG8
+ hjweMhGPPuqLwLe4i2hA0_rtt7gzDeB9qMv8iBDB7SdOGBlUz2DtVpkhkjloc2dRZx6ThZs_VYEa
+ AeNwMHf_6_.w0tVziQG8zoIjU1FbyxPb8dzuo_4YNSwYgiqhWdx_Pa68uy3NT4LwQl32LyR8vZpG
+ VjOu0EF3cMGTeMJ9LCvIeJj_LJZaG2QNaBMhFtJKSCZdl8gEG.lcYyXTkIkXabGFQVqDC.QPJzut
+ 1RCMSAbPlc2186npbrNbgDousEFjhK6z3PSyvcBiuFdddPCIVT_Ht0AE32L0GqqBQqSkxLaWGiwS
+ isgmuWvpV5hRqa1FkdbwnjM0qRBHEn3u4GHOfgIMHFtkUQWUpSs0W1g4zAhgo5_Q1qPyTOBIvjWV
+ q0Q2MkDq_dAvXbnd7PgZ4a8CUmP2zMnMvgWdAKHksML5NNwyZWoymxE5n_xhuR7xy.c0l8xNT_sk
+ 1wj4ESDHr_L_WP06.Q8IJN5AfVRNtVe.Hk0ejZCyxDPtpQ8n5GxAX9cBfQxFnVEb.eXXx8hgXod7
+ 16z_XBoAy28HvKBDNON0Q1GF4Wtni75n8bt7aqF.9ghooW5cYkLEBtfGnxV9vuTuhtlzABaga4ZO
+ xpwWCJu8n.CL186jDEgJp5WMxXFyBGub8mM6tztfvN8wXFaDlADBm7Dn._GuMMiJg237w4v0N7wA
+ o2Tk1aYBnw11MmNlwBSwTnq1Mmm8_3Gqxmg9Bstt4sGEURT3SfxPfS50UC0VmMBwAioZgW7IFlBS
+ PyiscSRXhtCQ729K8msQYbpW4WL7qumzQJBeTJak1XPLM5SagTr28PUNWOyjzh0BUE0Lx8mawg4s
+ CCA9bMdrVu6Hv5qh6swRBspYSJ3Rilxc5pVVqCsxwwhuHVxM4ZcViTae_krYjRsc2oSsjimeWMR6
+ 9lPVTPb3oSEcUd6n4THzxZNfuMAY8IanRAaj_L2sBmsCWDASljKbtC9GyowLKixPwYXGgRlpDEaR
+ w.csK2NJrT5qrGP9_StYA11ADhz5uxZ.6Hmpui21pL.8oNMPUujzh.F7tcJB7So01YjbWZY9Cs2Z
+ vOrprExUm.HTjZJzr9vXYMmMs.clCQVN9IFLvvmCyjwFW2BDiJo1.aXlOdAmjFSAID6Ga_neXEJg
+ s91LWQTNktN_NEIJ5AZpXLBp10iTYsfIi1_byKd0d5_PE75_0bl1QK50AJYDNPTu5vFO5rRPRyX9
+ d7EZDdxSpByQggzLOMYeezxb5JkQdjNOrk54wcSxlVt_a1g9lgKifuY6dw92Cb2l33Z7KarHRmDz
+ XygWyKbGwta9DWTSJm3b_suIbUOgN.7w8WklSkgPOHvIES4SM0vRtsbN3oEMoPWZOUuXd6zhBBQ_
+ u0aPYWNSP9npqWYll8n0JQyf7jNCykRCYySqPQ2XaitP4ijMIRe.XtopJsj4UYj9sNyznaQj2L5K
+ 30xRITSDQhx4LqzNdFfhbotaaBc.I5v2dYTqTqjJvKPu9unu1Fr2yqz35JYHRBWDaXAN_oyo17pm
+ HMoDGiV0PtzHevjrT3YI.l0pYEL5GOE9rYdiquwJjFXOhPodizhObzSsGgluDC6REvTqywkCixMI
+ fYBRpDYpEOwju.jEcrXo4wFqCR7tX2Y.jukbWOeZEBLvTm53oo9y.HV8WoYCVZFsknUX1BR3LqA8
+ 5a8IfNDShmw.18lovZXBIRgtfdiiznkBVz3gGAM4um7s9rePc2w--
 X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 9f042119-8906-4287-b80c-bd3e579a2d0d
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic316.consmr.mail.ne1.yahoo.com with HTTP; Fri, 4 Dec 2026 22:07:35 +0000
-Received: by hermes--production-ir2-7c4859dc89-4b5bc (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5125743ea3a032e89433a9745372f9a8;
-          Fri, 04 Dec 2026 22:07:31 +0000 (UTC)
-Message-ID: <12bb2f1f-bce7-4d3e-876a-8d9aa6d1aace@yahoo.com>
-Date: Fri, 4 Dec 2026 23:07:29 +0100
+X-Sonic-ID: 82d93110-431c-453c-bd28-d60cb16932b9
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.ne1.yahoo.com with HTTP; Fri, 4 Dec 2026 22:07:45 +0000
+Received: by hermes--production-ir2-7c4859dc89-8drgr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID d9b473070862bfba835ef7cb47674188;
+          Fri, 04 Dec 2026 22:07:41 +0000 (UTC)
+Message-ID: <6172622a-5dbc-4e3e-a3d7-b0d67fd15386@yahoo.com>
+Date: Fri, 4 Dec 2026 23:07:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,8 +99,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v20 12/15] net: dsa: realtek: rtl8365mb: make L2/LUT
- access work on family D
+Subject: [PATCH net-next v20 15/15] net: dsa: realtek: rtl8365mb: add support
+ for RTL8367S-VB
 To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
@@ -116,864 +116,190 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27159 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-The L2 lookup table on family D switches (e.g. RTL8367S-VB) differs
-from family C in ways that make the current FDB/MDB code misbehave:
+Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
+It is the first chip of family D, whose handling was added in the
+preceding patches, so this is the patch that makes it reachable.
 
- - An L2 entry is 5 words instead of 6, with a different field layout
-   in words 3 and 4 (port, age, static and multicast member bits).
- - There is no EFID and no per-bridge FDB isolation. The register at
-   0x0A32, used as the per-port EFID register on family C, is the LUT
-   aging timer on family D, so writing an EFID there corrupts it.
- - In the table access interface, the SPA field is 3 bits wide and the
-   address register is 12 bits wide, with no address extension bit.
- - Only ports 0..7 are present in the LUT, so the extended port flush
-   register, which the L2 code only writes for ports above 7, is never
-   reached.
- - A VLAN-unaware bridge reaches the driver with VID 0, where the chip
-   learns in SVL. If both standalone ports and an offloaded VLAN-unaware
-   bridge share SVL FID 0, a MAC learned or programmed on a bridge port
-   is hit by traffic arriving on a standalone port and dropped by the
-   ingress port isolation mask instead of flooding to the CPU.
- - Even with IVL enabled in a VLAN-aware bridge, an 802.1Q-tagged frame
-   entering a standalone port with a VID used by the bridge performs an
-   IVL lookup in that VLAN. Without EFID, hitting a bridge entry drops
-   the frame instead of flooding it to the CPU, unless the lookup-hit
-   isolation fallback is enabled.
+The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
+its chip info describes, as for the other chips. The SGMII/HSGMII
+SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
+as on family C, but the external interface indices are one lower (EXT0
+and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
+family D implementations added in the preceding patches: the force-mode
+configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
+(de)serializers and the QoS priority numbering.
 
-Teach the table and L2 code about these differences. The L2 entry
-layout is selected through struct rtl8365mb_family_info, the other
-differences with rtl8365mb_is_d(). Family C behavior is unchanged.
+Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
+family C initialization jam sequence is run during switch setup; the
+subsystems touched by family D program their required registers
+explicitly. This matches the vendor RTL8367D API, where
+dal_rtl8367d_switch_init() returns without writing anything. Several
+addresses of the family C jam table are other registers on family D
+(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
+media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
+pass the same without the jam, although 20 of the 26 jam registers then
+read differently than on an image that still writes it.
 
-Specifically:
+0x1200 and 0x0884, which the family C jam table sets, do not control
+the maximum frame length on family D (0x1200 is the egress threshold
+and IPG register there; 0x0884 does not exist in the vendor RTL8367D
+register map). The frame length limit is taken from 0x088C.
 
- - rtl8365mb_table: use the family D port mask and address width, and
-   read the hit address from status bits [11:0].
- - rtl8365mb_l2: add family D unicast/multicast entry (de)serializers.
-   The IVL bit is set only for a non-zero VID, so VID 0 produces the SVL
-   key (IVL=0, FID=1) and static unicast and multicast entries match the
-   ones learned in a VLAN-unaware bridge. IVL_EN of the VLANs follows
-   the VLAN filtering state (see the VLAN 4k patch), so the key matches
-   the one the chip learns with in VLAN-unaware and VLAN-aware bridges.
-   Entries read back with IVL=0 are reported with VID 0. Use age 6 for
-   static unicast entries, as the vendor code does.
-   Look an entry up before deleting it, so that a missing entry is not
-   allocated by the delete. As the key has no EFID, an entry found on
-   another port, or one that is not static, is left alone.
-   Nothing points to the family D helpers until the family D info is
-   added together with the chip table entry in the last patch. They are
-   non-static and declared in rtl8365mb_l2.h because struct
-   rtl8365mb_family_info in rtl8365mb_main.c references them.
- - rtl8365mb_main: use family D's port-based FID registers (0x07AC /
-   0x07AD + port) in port_set_efid() and port_vlan_filtering() to
-   assign FID 1 to the ports of an offloaded VLAN-unaware bridge, while
-   standalone ports stay in FID 0. Port-based FID applies regardless of
-   the VLAN tag, so it isolates the bridge's LUT entries from
-   standalone ports and keeps 802.1Q tagged frames transparent on a
-   VLAN-unaware bridge. It is not enabled on the shared CPU port, whose
-   TX frames carry an explicit port mask in the CPU tag; assisted
-   learning entries added on the CPU port with VID 0 use FID 1 so that
-   bridge traffic hits them. It is disabled when a port leaves the
-   bridge or when VLAN filtering is enabled on it.
-   In port_vlan_filtering(), port-based FID is updated before
-   refreshing IVL_EN (so frames arriving during the 4K table scan on the
-   last port disabling VLAN filtering are never learned in SVL FID 0),
-   and rtl83xx_port_fast_age() is called on the port afterward to flush
-   dynamic entries learned under the previous PBFID key even when
-   refresh_ivl() sees no switch-wide IVL flip. A bridge join checks
-   br_vlan_enabled() of the bridge, as DSA has not yet synced
-   dp->vlan_filtering at that point.
-   Enable the lookup-hit isolation fallback (bit 0 of 0x0A10,
-   dal_rtl8367d_l2_lookupHitIsolationAction_set() in the vendor API)
-   and include each port's own bit in its port isolation mask on
-   family D. A LUT hit on a port outside the ingress port's isolation
-   mask then floods according to the ingress isolation mask, reaching
-   the CPU on standalone ports, including for tagged frames in IVL
-   VLANs, while same-port hits are still dropped.
-   Add a LUT init step that clears PBFIDEN, sets LOOKUP_HIT_ISO_ACT,
-   clears IPMC_HASH and BCAM_DISABLE, and writes 3000 to the aging
-   timer register, as dal_rtl8367d_l2_init() does (units of 0.1 s, i.e.
-   300 s).
-   Do not advertise fdb_isolation and set max_num_bridges to 1: the
-   driver reserves FID 0 for standalone ports and assigns fixed FID 1
-   to offloaded VLAN-unaware bridge ports, instead of allocating FIDs
-   1..3 across several bridges, and rejects any bridge number other than
-   1 in port_set_efid(), so distinct bridges never share FID 1.
-   Conversely, if bridge number 1 is already held by a bridge that does
-   not span this switch, a new local bridge cannot get a number in the
-   advertised range and remains software-forwarded. The bridge number is
-   also what port_set_efid() uses to tell that a port is in an offloaded
-   bridge, so max_num_bridges must stay non-zero.
+The L2 learning limit is the same as on family C (2112 entries), as
+given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
+RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
+comment is updated.
 
-Register layouts follow the vendor RTL8367D API; the code itself is an
-independent implementation.
+Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
+(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
+PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
+to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
+with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
+mode and throughput above 1 Gbps on the SerDes port have not been tested.
+See the cover letter for details.
 
-Base L2/LUT handling and port-based FID isolation in FID 1 were tested
-by Gustavo Foletto Mora on a TP-Link EX511 v2 (RTL8367S-VB, CPU port 6
-over 1G SGMII to an IPQ5018), including register readback across live
-vlan_filtering toggles and bridge leave, and unicast between standalone
-ports through a VLAN-unaware bridge. The lookup-hit isolation fallback
-(0x0A10) with self-port isolation masks was tested as well (no frame is
-sent back out of its ingress port), including a VLAN tagged on two
-bridge ports with the hosts on standalone ports of the same switch.
-
-Reported-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-6708118180
+Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
 Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 ---
- drivers/net/dsa/realtek/realtek.h         |   4 +-
- drivers/net/dsa/realtek/rtl8365mb_l2.c    | 144 ++++++++++-
- drivers/net/dsa/realtek/rtl8365mb_l2.h    |   9 +
- drivers/net/dsa/realtek/rtl8365mb_main.c  | 275 +++++++++++++++++++++-
- drivers/net/dsa/realtek/rtl8365mb_table.c |  44 +++-
- drivers/net/dsa/realtek/rtl83xx.c         |  20 +-
- 6 files changed, 467 insertions(+), 29 deletions(-)
+ drivers/net/dsa/realtek/Kconfig          |  3 +-
+ drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
+ drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
+ 3 files changed, 55 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/dsa/realtek/realtek.h b/drivers/net/dsa/realtek/realtek.h
-index fda385e..cee8e65 100644
---- a/drivers/net/dsa/realtek/realtek.h
-+++ b/drivers/net/dsa/realtek/realtek.h
-@@ -79,7 +79,9 @@ struct realtek_priv {
- 	 * create/update it. l2_(add|del)_uc uses a single table op and,
- 	 * internally, it might not need this lock. However, altering FDB
- 	 * may still collide, as well as l2_flush, with fdb_dump iterating
--	 * over FDB.
-+	 * over FDB. On the RTL8367S-VB (family D), l2_del_uc also looks the
-+	 * entry up before writing it, as two separate table queries, so it
-+	 * does depend on this lock.
- 	 */
- 	struct mutex		l2_lock;
- 	struct mii_bus		*user_mii_bus;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_l2.c b/drivers/net/dsa/realtek/rtl8365mb_l2.c
-index cd5b333..162082e 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_l2.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_l2.c
-@@ -45,6 +45,21 @@
- #define RTL8365MB_L2_MC_D5_MBR_HI2_MSK		GENMASK(7, 7)
- #define   RTL8365MB_L2_MC_MBR_HI2_MSK		GENMASK(10, 10)
+diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
+index f1530ba..e366632 100644
+--- a/drivers/net/dsa/realtek/Kconfig
++++ b/drivers/net/dsa/realtek/Kconfig
+@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
+ 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
+ 	select NET_DSA_TAG_RTL8_4
+ 	help
+-	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
++	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
++	  RTL8367S-VB.
  
-+/* Family D unicast (auto-learn / static) entry */
-+#define RTL8365MB_D_L2_UC_D3_VID_MSK		GENMASK(11, 0)
-+#define RTL8365MB_D_L2_UC_D3_IVL_MSK		BIT(13)
-+#define RTL8365MB_D_L2_UC_D3_PORT_LO_MSK	GENMASK(15, 14)
-+#define RTL8365MB_D_L2_UC_D4_PORT_HI_MSK	BIT(0)
-+#define RTL8365MB_D_L2_UC_D4_AGE_MSK		GENMASK(3, 1)
-+#define RTL8365MB_D_L2_UC_D4_STATIC_MSK		BIT(6)
-+
-+/* Family D multicast entry */
-+#define RTL8365MB_D_L2_MC_D3_VID_MSK		GENMASK(11, 0)
-+#define RTL8365MB_D_L2_MC_D3_IVL_MSK		BIT(13)
-+#define RTL8365MB_D_L2_MC_D3_MBR_LO_MSK		GENMASK(15, 14)
-+#define RTL8365MB_D_L2_MC_D4_MBR_HI_MSK		GENMASK(5, 0)
-+#define RTL8365MB_D_L2_MC_D4_STATIC_MSK		BIT(6)
-+
- /* Port flush command registers - writing a 1 to the port's MASK bit will
-  * initiate the flush procedure. Completion is signalled when the corresponding
-  * BUSY bit is 0.
-@@ -240,6 +255,96 @@ void rtl8365mb_c_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc,
- 	data[5] |= FIELD_PREP(RTL8365MB_L2_MC_D5_MBR_HI2_MSK, val);
- }
+ config NET_DSA_REALTEK_RTL8366RB
+ 	tristate "Realtek RTL8366RB switch driver"
+diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
+index 0ada87b..bdcd6c2 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb.h
++++ b/drivers/net/dsa/realtek/rtl8365mb.h
+@@ -70,10 +70,6 @@ struct rtl8365mb_family_info {
+ const struct rtl8365mb_family_info *
+ rtl8365mb_get_family_info(struct realtek_priv *priv);
  
-+void rtl8365mb_d_l2_data_to_uc(const u16 *data,
-+			       struct rtl8365mb_l2_uc *uc)
-+{
-+	u16 id = FIELD_GET(RTL8365MB_D_L2_UC_D3_VID_MSK, data[3]);
-+
-+	rtl8365mb_l2_data_to_mac(data, uc->key.mac_addr);
-+	uc->key.ivl = FIELD_GET(RTL8365MB_D_L2_UC_D3_IVL_MSK, data[3]);
-+	/* D has one shared VID/FID field, selected by IVL */
-+	uc->key.vid = uc->key.ivl ? id : 0;
-+	uc->key.fid = uc->key.ivl ? 0 : id;
-+	uc->key.efid = 0;
-+	uc->port = FIELD_GET(RTL8365MB_D_L2_UC_D3_PORT_LO_MSK, data[3]) |
-+		   (FIELD_GET(RTL8365MB_D_L2_UC_D4_PORT_HI_MSK, data[4]) << 2);
-+	uc->age = FIELD_GET(RTL8365MB_D_L2_UC_D4_AGE_MSK, data[4]);
-+	uc->is_static = FIELD_GET(RTL8365MB_D_L2_UC_D4_STATIC_MSK, data[4]);
-+}
-+
-+void rtl8365mb_d_l2_uc_to_data(const struct rtl8365mb_l2_uc *uc,
-+			       u16 *data)
-+{
-+	/* A VLAN-unaware bridge reaches us with VID 0. Its ports use
-+	 * port-based FID (RTL8365MB_D_UNAWARE_BRIDGE_FID) so the chip learns
-+	 * in SVL (IVL=0, FID=1), isolated from standalone ports in FID 0.
-+	 * Use the same key here so static entries match the learned ones.
-+	 * Only a real VID selects IVL. IVL_EN of the VLANs follows the VLAN
-+	 * filtering state (see rtl8365mb_d_vlan_4k_refresh_ivl()), so this
-+	 * matches the key the chip learns with. An entry read back with
-+	 * IVL=0 and FID 0 is written back with FID 1: the driver only
-+	 * creates SVL entries in FID 1, FID 0 is used by standalone ports,
-+	 * which have no FDB entries programmed by DSA.
-+	 */
-+	bool ivl = uc->key.ivl && uc->key.vid;
-+	u16 id = ivl ? uc->key.vid :
-+		       (uc->key.fid ? uc->key.fid :
-+				      RTL8365MB_D_UNAWARE_BRIDGE_FID);
-+
-+	memset(data, 0, RTL8365MB_D_L2_ENTRY_SIZE * 2);
-+	rtl8365mb_l2_mac_to_data(uc->key.mac_addr, data);
-+	data[3] = FIELD_PREP(RTL8365MB_D_L2_UC_D3_VID_MSK, id) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D3_IVL_MSK, ivl) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D3_PORT_LO_MSK, uc->port & 0x3);
-+	data[4] = FIELD_PREP(RTL8365MB_D_L2_UC_D4_PORT_HI_MSK,
-+			     (uc->port >> 2) & 0x1) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D4_AGE_MSK, uc->age) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D4_STATIC_MSK, uc->is_static);
-+}
-+
-+void rtl8365mb_d_l2_data_to_mc(const u16 *data,
-+			       struct rtl8365mb_l2_mc *mc)
-+{
-+	rtl8365mb_l2_data_to_mac(data, mc->key.mac_addr);
-+	/* key.vid and key.fid share storage; with IVL=0 the field holds the
-+	 * FID, and keeping it as read makes mc_to_data() rebuild the same key.
-+	 */
-+	mc->key.vid = FIELD_GET(RTL8365MB_D_L2_MC_D3_VID_MSK, data[3]);
-+	mc->key.ivl = FIELD_GET(RTL8365MB_D_L2_MC_D3_IVL_MSK, data[3]);
-+	mc->member = FIELD_GET(RTL8365MB_D_L2_MC_D3_MBR_LO_MSK, data[3]) |
-+		     (FIELD_GET(RTL8365MB_D_L2_MC_D4_MBR_HI_MSK, data[4]) << 2);
-+	mc->is_static = FIELD_GET(RTL8365MB_D_L2_MC_D4_STATIC_MSK, data[4]);
-+	mc->igmpidx = 0;
-+	mc->priority = 0;
-+	mc->fwd_pri = 0;
-+	mc->igmp_asic = 0;
-+}
-+
-+void rtl8365mb_d_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc,
-+			       u16 *data)
-+{
-+	/* Same as for unicast: VID 0 means a VLAN-unaware bridge, use SVL
-+	 * with RTL8365MB_D_UNAWARE_BRIDGE_FID. key.vid and key.fid share
-+	 * storage, so a non-zero FID read back by data_to_mc() is preserved.
-+	 * An entry read back with IVL=0 and FID 0 is written back with FID 1:
-+	 * the driver only creates SVL entries in FID 1, FID 0 is used by
-+	 * standalone ports, which have no MDB entries.
-+	 */
-+	bool ivl = mc->key.ivl && mc->key.vid;
-+	u16 id = ivl ? mc->key.vid :
-+		       (mc->key.fid ? mc->key.fid :
-+				      RTL8365MB_D_UNAWARE_BRIDGE_FID);
-+
-+	memset(data, 0, RTL8365MB_D_L2_ENTRY_SIZE * 2);
-+	rtl8365mb_l2_mac_to_data(mc->key.mac_addr, data);
-+	data[3] = FIELD_PREP(RTL8365MB_D_L2_MC_D3_VID_MSK, id) |
-+		  FIELD_PREP(RTL8365MB_D_L2_MC_D3_IVL_MSK, ivl) |
-+		  FIELD_PREP(RTL8365MB_D_L2_MC_D3_MBR_LO_MSK, mc->member & 0x3);
-+	data[4] = FIELD_PREP(RTL8365MB_D_L2_MC_D4_MBR_HI_MSK,
-+			     (mc->member >> 2) & 0x3f) |
-+		  FIELD_PREP(RTL8365MB_D_L2_MC_D4_STATIC_MSK, mc->is_static);
-+}
-+
- /*
-  * rtl8365mb_l2_get_next_uc() - get the next Unicast L2 entry
-  * @priv: realtek_priv pointer
-@@ -310,8 +415,11 @@ int rtl8365mb_l2_add_uc(struct realtek_priv *priv, int port,
- 	 * OS's back. As a trade-off, these will show up as permanent to users.
- 	 */
- 	uc.is_static = true;
--	/* age greater than 0 adds/updates entries */
--	uc.age = 1;
-+	/* age greater than 0 adds/updates entries. D has no EFID, so efid
-+	 * is not serialized (offloaded VLAN-unaware bridge ports use FID 1
-+	 * via port-based FID). Vendor code writes age 6 for D.
-+	 */
-+	uc.age = rtl8365mb_is_d(priv) ? 6 : 1;
- 	fi = rtl8365mb_get_family_info(priv);
- 	fi->l2_uc_to_data(&uc, data);
- 
-@@ -349,6 +457,38 @@ int rtl8365mb_l2_del_uc(struct realtek_priv *priv, int port,
- 	fi = rtl8365mb_get_family_info(priv);
- 	fi->l2_uc_to_data(&uc, data);
- 
-+	if (rtl8365mb_is_d(priv)) {
-+		struct rtl8365mb_l2_uc found = { 0 };
-+
-+		/* Do not blind-write: look the entry up first (as the vendor
-+		 * code does) so a missing entry is not (re)allocated. The
-+		 * lookup and the write are separate table queries, so this
-+		 * is not atomic; it relies on FDB operations being
-+		 * serialized by the caller.
-+		 */
-+		ret = rtl8365mb_table_query(priv, RTL8365MB_TABLE_L2,
-+					    RTL8365MB_TABLE_OP_READ, &addr,
-+					    RTL8365MB_TABLE_L2_METHOD_MAC, 0,
-+					    data, fi->l2_entry_size);
-+		if (ret == -ENOENT)
-+			return 0;
-+		if (ret)
-+			return ret;
-+
-+		/* The key has no EFID on family D, so the entry found may
-+		 * belong to another port or bridge: leave it alone. DSA only
-+		 * programs static entries, so leave a dynamic one alone too,
-+		 * as the hardware may have relearned or aged it since the
-+		 * lookup.
-+		 */
-+		fi->l2_data_to_uc(data, &found);
-+		if (found.port != port || !found.is_static)
-+			return 0;
-+
-+		/* rebuild the write payload: the read overwrote data[] */
-+		fi->l2_uc_to_data(&uc, data);
-+	}
-+
- 	/* it looks like the switch will always add/update the entry,
- 	 * even when age is 0 or uc.key did not match an existing entry,
- 	 * just to immediately drop it because age is zero. You can still
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_l2.h b/drivers/net/dsa/realtek/rtl8365mb_l2.h
-index a9f9ae4..449ecca 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_l2.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_l2.h
-@@ -13,9 +13,13 @@
- #include "realtek.h"
- 
- #define RTL8365MB_C_L2_ENTRY_SIZE		6
-+#define RTL8365MB_D_L2_ENTRY_SIZE		5
- /* Highest L2 entry size of any supported chip, used for sizing */
- #define RTL8365MB_L2_ENTRY_SIZE			RTL8365MB_C_L2_ENTRY_SIZE
- 
-+/* SVL FID used for an offloaded VLAN-unaware bridge on family D */
-+#define RTL8365MB_D_UNAWARE_BRIDGE_FID		1
-+
- struct rtl8365mb_l2_uc;
- struct rtl8365mb_l2_mc;
- 
-@@ -24,6 +28,11 @@ void rtl8365mb_c_l2_uc_to_data(const struct rtl8365mb_l2_uc *uc, u16 *data);
- void rtl8365mb_c_l2_data_to_mc(const u16 *data, struct rtl8365mb_l2_mc *mc);
- void rtl8365mb_c_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc, u16 *data);
- 
-+void rtl8365mb_d_l2_data_to_uc(const u16 *data, struct rtl8365mb_l2_uc *uc);
-+void rtl8365mb_d_l2_uc_to_data(const struct rtl8365mb_l2_uc *uc, u16 *data);
-+void rtl8365mb_d_l2_data_to_mc(const u16 *data, struct rtl8365mb_l2_mc *mc);
-+void rtl8365mb_d_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc, u16 *data);
-+
- int rtl8365mb_l2_get_next_uc(struct realtek_priv *priv, u16 *addr, int port,
- 			     struct realtek_fdb_entry *entry);
- int rtl8365mb_l2_add_uc(struct realtek_priv *priv, int port,
+-int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
+-				     bool link, int speed, int duplex,
+-				     bool tx_pause, bool rx_pause);
+-
+ static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
+ {
+ 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 7b82cb1..87ecb0c 100644
+index 57fdee5..bcdde4b 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -440,6 +440,33 @@
- #define RTL8365MB_LUT_PORT_LEARN_LIMIT_REG(_physport) \
- 		(RTL8365MB_LUT_PORT_LEARN_LIMIT_BASE + (_physport))
- 
-+/* Family D port-based FID registers (used to isolate an offloaded
-+ * VLAN-unaware bridge in FID 1 from standalone ports in FID 0)
-+ */
-+#define RTL8365MB_D_PORT_PBFIDEN_REG		0x07AC
-+#define RTL8365MB_D_PORT_PBFID_BASE		0x07AD
-+#define RTL8365MB_D_PORT_PBFID_REG(_physport) \
-+		(RTL8365MB_D_PORT_PBFID_BASE + (_physport))
-+#define   RTL8365MB_D_PORT_PBFID_MASK		GENMASK(1, 0)
-+
-+/* Family D LUT lookup-hit isolation action: when set, a hit on a port
-+ * outside the ingress port's isolation mask floods according to the
-+ * ingress isolation mask instead of dropping the frame.
-+ */
-+#define RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT_REG	0x0A10
-+#define   RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT	BIT(0)
-+
-+/* Family D LUT configuration */
-+#define RTL8365MB_D_LUT_CFG_REG			0x0A30
-+#define   RTL8365MB_D_LUT_CFG_BCAM_DISABLE_MASK	BIT(6)
-+#define   RTL8365MB_D_LUT_CFG_IPMC_HASH_MASK	BIT(4)
-+/* RTL8367D_REG_LUT_CFG2 in the vendor API: the LUT aging timer, in units
-+ * of 0.1 s (dal_rtl8367d_l2_aging_set() writes seconds * 10). On family C
-+ * this address is the per-port EFID register!
-+ */
-+#define RTL8365MB_D_LUT_CFG2_REG		0x0A32
-+#define   RTL8365MB_D_LUT_AGING_DEFAULT		3000
-+
- /* Port isolation (forwarding mask) registers */
- #define RTL8365MB_PORT_ISOLATION_REG_BASE		0x08A2
- #define RTL8365MB_PORT_ISOLATION_REG(_physport) \
-@@ -2440,8 +2467,11 @@ static int rtl8365mb_port_vlan_filtering(struct dsa_switch *ds, int port,
- 	enum rtl8365mb_frame_ingress accepted_frame, prev_accepted_frame;
- 	enum rtl8365mb_vlan_egress_mode mode;
- 	struct realtek_priv *priv = ds->priv;
-+	bool pbfid_saved = false;
- 	u32 configured_ports = 0;
- 	struct dsa_port *dp;
-+	u32 prev_pbfiden = 0;
-+	u32 prev_pbfid = 0;
- 	u16 pvid_vid;
- 	int ret;
- 
-@@ -2517,15 +2547,104 @@ static int rtl8365mb_port_vlan_filtering(struct dsa_switch *ds, int port,
- 		goto undo_set_framefilter;
- 
- 	if (rtl8365mb_is_d(priv)) {
-+		bool bridged = !!dsa_port_bridge_dev_get(dsa_to_port(ds, port));
-+
-+		/* Update port-based FID before refreshing IVL_EN so that
-+		 * frames arriving during the 4K table scan on the last port
-+		 * disabling VLAN filtering are never learned in SVL FID 0.
-+		 * PBFID is ignored while PBFIDEN is clear; write them in the
-+		 * order that leaves the port in its previous state if the
-+		 * second write fails: PBFIDEN first when enabling VLAN
-+		 * filtering, PBFID first otherwise.
-+		 */
-+		if (bridged) {
-+			ret = regmap_read(priv->map,
-+					  RTL8365MB_D_PORT_PBFIDEN_REG,
-+					  &prev_pbfiden);
-+			if (ret)
-+				goto undo_egress_mode;
-+
-+			ret = regmap_read(priv->map,
-+					  RTL8365MB_D_PORT_PBFID_REG(port),
-+					  &prev_pbfid);
-+			if (ret)
-+				goto undo_egress_mode;
-+
-+			prev_pbfiden &= BIT(port);
-+			prev_pbfid &= RTL8365MB_D_PORT_PBFID_MASK;
-+			pbfid_saved = true;
-+
-+			if (vlan_filtering) {
-+				ret = regmap_update_bits(priv->map,
-+							 RTL8365MB_D_PORT_PBFIDEN_REG,
-+							 BIT(port), 0);
-+				if (ret)
-+					goto undo_egress_mode;
-+
-+				/* Best effort, PBFID is ignored from here on */
-+				(void)regmap_update_bits(priv->map,
-+							 RTL8365MB_D_PORT_PBFID_REG(port),
-+							 RTL8365MB_D_PORT_PBFID_MASK, 0);
-+			} else {
-+				ret = regmap_update_bits(priv->map,
-+							 RTL8365MB_D_PORT_PBFID_REG(port),
-+							 RTL8365MB_D_PORT_PBFID_MASK,
-+							 RTL8365MB_D_UNAWARE_BRIDGE_FID);
-+				if (ret)
-+					goto undo_egress_mode;
-+
-+				ret = regmap_update_bits(priv->map,
-+							 RTL8365MB_D_PORT_PBFIDEN_REG,
-+							 BIT(port), BIT(port));
-+				if (ret) {
-+					(void)regmap_update_bits(priv->map,
-+								 RTL8365MB_D_PORT_PBFID_REG(port),
-+								 RTL8365MB_D_PORT_PBFID_MASK,
-+								 prev_pbfid);
-+					goto undo_egress_mode;
-+				}
-+			}
-+		}
-+
- 		mutex_lock(&priv->vlan_lock);
- 		ret = rtl8365mb_d_vlan_4k_refresh_ivl(ds, port, vlan_filtering);
- 		mutex_unlock(&priv->vlan_lock);
- 		if (ret)
--			goto undo_egress_mode;
-+			goto undo_pbfid;
-+
-+		/* Flush dynamic entries learned under the previous PBFID key
-+		 * even when refresh_ivl() saw no switch-wide IVL flip.
-+		 */
-+		if (bridged)
-+			rtl83xx_port_fast_age(ds, port);
- 	}
- 
--	return ret;
-+	return 0;
- 
-+undo_pbfid:
-+	if (pbfid_saved) {
-+		/* Restore the state the port had before this call. On a join
-+		 * into a VLAN-aware bridge PBFIDEN was already clear, so it
-+		 * is not always the opposite of the new state.
-+		 */
-+		if (prev_pbfiden) {
-+			(void)regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFID_REG(port),
-+						 RTL8365MB_D_PORT_PBFID_MASK,
-+						 prev_pbfid);
-+			(void)regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFIDEN_REG,
-+						 BIT(port), BIT(port));
-+		} else {
-+			(void)regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFIDEN_REG,
-+						 BIT(port), 0);
-+			(void)regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFID_REG(port),
-+						 RTL8365MB_D_PORT_PBFID_MASK,
-+						 prev_pbfid);
-+		}
-+	}
- undo_egress_mode:
- 	/* The previous state was the opposite of the new one, see below */
- 	(void)rtl8365mb_port_set_vlan_egress_mode(priv, port,
-@@ -2750,6 +2869,74 @@ static int rtl8365mb_port_pre_bridge_flags(struct dsa_switch *ds, int port,
- static int rtl8365mb_port_set_efid(struct realtek_priv *priv, int port,
- 				   u32 efid)
- {
-+	/* Family D has no EFID (0x0A32 is RTL8365MB_D_LUT_CFG2_REG). Instead,
-+	 * assign port-based FID 1 to offloaded VLAN-unaware bridge ports
-+	 * (efid != 0 and !vlan_filtering) so their SVL entries do not collide
-+	 * with standalone ports in FID 0.
-+	 */
-+	if (rtl8365mb_is_d(priv)) {
-+		struct dsa_port *dp = dsa_to_port(&priv->ds, port);
-+		struct net_device *br = dsa_port_bridge_dev_get(dp);
-+		/* On bridge join DSA has not yet synced the bridge's VLAN
-+		 * filtering state to dp->vlan_filtering (a standalone port
-+		 * has it false), so ask the bridge itself. Otherwise a
-+		 * VLAN-aware bridge would briefly get PBFID 1 and learn in
-+		 * SVL FID 1 until port_vlan_filtering() runs.
-+		 */
-+		bool br_filtering = br ? br_vlan_enabled(br) :
-+					 dsa_port_is_vlan_filtering(dp);
-+		bool enable;
-+		u8 fid;
-+		int ret;
-+
-+		/* Only bridge number 1 (the only number max_num_bridges
-+		 * lets this switch allocate) can use FID 1. Bridge numbers
-+		 * are unique system-wide, so at most one bridge is offloaded.
-+		 */
-+		if (efid > 1)
-+			return -EOPNOTSUPP;
-+
-+		enable = efid && !br_filtering;
-+		fid = enable ? RTL8365MB_D_UNAWARE_BRIDGE_FID : 0;
-+
-+		/* PBFID is ignored while PBFIDEN is clear, so write them in
-+		 * the order that leaves the port usable if the second write
-+		 * fails: PBFID first when enabling, PBFIDEN first when
-+		 * disabling.
-+		 */
-+		if (enable) {
-+			ret = regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFID_REG(port),
-+						 RTL8365MB_D_PORT_PBFID_MASK,
-+						 fid);
-+			if (ret)
-+				return ret;
-+
-+			ret = regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFIDEN_REG,
-+						 BIT(port), BIT(port));
-+			if (ret) {
-+				(void)regmap_update_bits(priv->map,
-+							 RTL8365MB_D_PORT_PBFID_REG(port),
-+							 RTL8365MB_D_PORT_PBFID_MASK, 0);
-+				return ret;
-+			}
-+			return 0;
-+		}
-+
-+		ret = regmap_update_bits(priv->map,
-+					 RTL8365MB_D_PORT_PBFIDEN_REG,
-+					 BIT(port), 0);
-+		if (ret)
-+			return ret;
-+
-+		/* Best effort, PBFID is ignored from here on */
-+		(void)regmap_update_bits(priv->map,
-+					 RTL8365MB_D_PORT_PBFID_REG(port),
-+					 RTL8365MB_D_PORT_PBFID_MASK, 0);
-+		return 0;
-+	}
-+
- 	return regmap_update_bits(priv->map, RTL8365MB_PORT_EFID_REG(port),
- 				  RTL8365MB_PORT_EFID_MASK(port),
- 				  efid << RTL8365MB_PORT_EFID_OFFSET(port));
-@@ -3486,6 +3673,36 @@ static int rtl8365mb_change_tag_protocol(struct dsa_switch *ds,
- 	return rtl8365mb_cpu_config(priv);
- }
- 
-+static int rtl8365mb_d_lut_init(struct realtek_priv *priv)
-+{
-+	int ret;
-+
-+	/* Ensure port-based FID is disabled on all ports at startup */
-+	ret = regmap_write(priv->map, RTL8365MB_D_PORT_PBFIDEN_REG, 0);
-+	if (ret)
-+		return ret;
-+
-+	/* Flood according to the ingress isolation mask when a LUT hit
-+	 * resolves to a port outside that mask, rather than dropping.
-+	 */
-+	ret = regmap_update_bits(priv->map,
-+				 RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT_REG,
-+				 RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT,
-+				 RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT);
-+	if (ret)
-+		return ret;
-+
-+	/* Look up multicast by MAC (not DIP) and keep the CAM enabled */
-+	ret = regmap_update_bits(priv->map, RTL8365MB_D_LUT_CFG_REG,
-+				 RTL8365MB_D_LUT_CFG_IPMC_HASH_MASK |
-+				 RTL8365MB_D_LUT_CFG_BCAM_DISABLE_MASK, 0);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_write(priv->map, RTL8365MB_D_LUT_CFG2_REG,
-+			    RTL8365MB_D_LUT_AGING_DEFAULT);
-+}
-+
- static int rtl8365mb_switch_init(struct realtek_priv *priv)
- {
- 	struct rtl8365mb *mb = priv->chip_data;
-@@ -3567,6 +3784,15 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 		goto out_error;
- 	}
- 
-+	if (rtl8365mb_is_d(priv)) {
-+		ret = rtl8365mb_d_lut_init(priv);
-+		if (ret) {
-+			dev_err(priv->dev, "failed to init LUT: %pe\n",
-+				ERR_PTR(ret));
-+			goto out_error;
-+		}
-+	}
-+
- 	if (mb->sds_supported) {
- 		ret = rtl8365mb_sds_raise_rate_limits(priv);
- 		if (ret) {
-@@ -3670,12 +3896,21 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 
- 	/* Configure user ports */
- 	dsa_switch_for_each_port(dp, ds) {
-+		u32 iso_mask = upports_mask;
-+
- 		if (!dsa_port_is_user(dp))
- 			continue;
- 
--		/* Forward only to the CPU */
--		ret = rtl8365mb_port_set_isolation(priv, dp->index,
--						   upports_mask);
-+		if (rtl8365mb_is_d(priv))
-+			iso_mask |= BIT(dp->index);
-+
-+		/* Forward only to the CPU. Family D also sets the port's own
-+		 * bit: with the lookup-hit isolation fallback enabled, a LUT
-+		 * hit on a port outside the mask is flooded instead of dropped
-+		 * (the self bit does not hairpin: a frame is never sent back
-+		 * out of its ingress port).
-+		 */
-+		ret = rtl8365mb_port_set_isolation(priv, dp->index, iso_mask);
- 		if (ret)
- 			goto out_teardown_irq;
- 
-@@ -3690,13 +3925,19 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 	 * DSA ports.
- 	 */
- 	dsa_switch_for_each_cpu_port(dp, ds) {
-+		u32 iso_mask = downports_mask;
-+
- 		/* Use the first CPU port as trap_port */
- 		if (cpu->trap_port == RTL8365MB_MAX_NUM_PORTS)
- 			cpu->trap_port = dp->index;
- 
--		/* Forward to all user ports */
--		ret = rtl8365mb_port_set_isolation(priv, dp->index,
--						   downports_mask);
-+		if (rtl8365mb_is_d(priv))
-+			iso_mask |= BIT(dp->index);
-+
-+		/* Forward to all user ports (and, on family D, to the CPU port
-+		 * itself, see the comment for the user ports above).
-+		 */
-+		ret = rtl8365mb_port_set_isolation(priv, dp->index, iso_mask);
- 		if (ret)
- 			goto out_teardown_irq;
- 	}
-@@ -3719,9 +3960,21 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 		goto out_teardown_irq;
- 
- 	ds->assisted_learning_on_cpu_port = true;
--	ds->fdb_isolation = true;
--	/* The EFID is 3 bits, but EFID 0 is reserved for standalone ports */
--	ds->max_num_bridges = FIELD_MAX(RTL8365MB_EFID_MASK);
-+	if (!rtl8365mb_is_d(priv)) {
-+		ds->fdb_isolation = true;
-+		/* The EFID is 3 bits, but EFID 0 is reserved for standalone */
-+		ds->max_num_bridges = FIELD_MAX(RTL8365MB_EFID_MASK);
-+	} else {
-+		/* No EFID; FID 0 is used by standalone ports and FID 1 by the
-+		 * offloaded VLAN-unaware bridge via port-based FID, so allow
-+		 * at most one offloaded bridge. The bridge number it gets is
-+		 * what rtl8365mb_port_set_efid() takes as "offloaded" to
-+		 * enable port-based FID, so max_num_bridges must not be 0.
-+		 * A bridge with another number is rejected in
-+		 * rtl8365mb_port_set_efid() and stays software-forwarded.
-+		 */
-+		ds->max_num_bridges = 1;
-+	}
- 
- 	ds->configure_vlan_while_not_filtering = true;
- 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_table.c b/drivers/net/dsa/realtek/rtl8365mb_table.c
-index b2b7762..171ec65 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_table.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_table.c
-@@ -5,6 +5,7 @@
+@@ -89,6 +89,18 @@
+  * things will work out-of-the-box for other chips, and a careful review of the
+  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
+  * one of the simpler chips.
++ *
++ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
++ * belongs to a newer generation, which this driver calls family D. Its
++ * registers differ in the VLAN table, the external interface speed and RGMII
++ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
++ * EFID, LUT configuration registers) and the table access control register,
++ * so the code paths specific to it are selected with rtl8365mb_is_d() or
++ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
++ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
++ * empty, the max packet length is taken from 0x088C (selected by default
++ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
++ * is left at its reset default.
   */
  
- #include "rtl8365mb_table.h"
-+#include "rtl8365mb.h"
- #include <linux/regmap.h>
+ #include <linux/bitfield.h>
+@@ -119,9 +131,9 @@
+ #define RTL8365MB_NUM_PHYREGS		32
+ #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
+ #define RTL8365MB_MAX_NUM_PORTS		11
+-/* Valid for the whole family except RTL8370B, which has 4160 entries.
+- * RTL8370B is mentioned in vendor code but it might not even belong
+- * to the same RTL8367C family.
++/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
++ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
++ * vendor code but it might not even belong to the same RTL8367C family.
+  */
+ #define RTL8365MB_LEARN_LIMIT_MAX	2112
+ #define RTL8365MB_MAX_NUM_EXTINTS	3
+@@ -824,6 +836,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
+ 					    bool link, int speed, int duplex,
+ 					    bool tx_pause, bool rx_pause);
  
- /* Table access control register */
-@@ -16,10 +17,13 @@
- /* Should be one of rtl8365mb_table_l2_method enum members */
- #define   RTL8365MB_TABLE_CTRL_METHOD_MASK	GENMASK(6, 4)
- #define   RTL8365MB_C_TABLE_CTRL_PORT_MASK	GENMASK(11, 8)
-+/* Family D: SPA is 3 bits */
-+#define   RTL8365MB_D_TABLE_CTRL_PORT_MASK	GENMASK(10, 8)
++static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
++					    bool link, int speed, int duplex,
++					    bool tx_pause, bool rx_pause);
++
+ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+ 	.family = RTL8365MB_FAMILY_C,
+ 	.jam_table = rtl8365mb_c_init_jam,
+@@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+ 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
+ };
  
- /* Table access address register */
- #define RTL8365MB_TABLE_ACCESS_ADDR_REG		0x0501
- #define   RTL8365MB_C_TABLE_ADDR_MASK		GENMASK(12, 0)
-+#define   RTL8365MB_D_TABLE_ADDR_MASK		GENMASK(11, 0)
++static const struct rtl8365mb_family_info rtl8365mb_family_d = {
++	.family = RTL8365MB_FAMILY_D,
++	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
++	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
++	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
++	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
++	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
++	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
++	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
++	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
++	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
++	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
++	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
++	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
++	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
++	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
++};
++
+ /**
+  * struct rtl8365mb_chip_info - static chip-specific info
+  * @name: human-readable chip name
+@@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
+ 		},
+ 		.num_tx_queues = 8,
+ 	},
++	{
++		.name = "RTL8367S-VB",
++		.chip_id = 0x6642,
++		.chip_ver = 0x0010,
++		.family_info = &rtl8365mb_family_d,
++		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
++		.extints = {
++			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
++			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
++				PHY_INTF(RMII) | PHY_INTF(RGMII) },
++		},
++		.num_tx_queues = 8,
++	},
+ };
  
- /* Table status register */
- #define RTL8365MB_TABLE_STATUS_REG			0x0502
-@@ -29,6 +33,8 @@
- #define   RTL8365MB_TABLE_STATUS_HIT_STATUS_MASK	GENMASK(12, 12)
- #define   RTL8365MB_TABLE_STATUS_BUSY_FLAG_MASK		GENMASK(13, 13)
- #define   RTL8365MB_TABLE_STATUS_ADDRESS_EXT_MASK	GENMASK(14, 14)
-+/* Family D: the address is bits [11:0], there is no EXT bit */
-+#define   RTL8365MB_D_TABLE_STATUS_ADDRESS_MASK		GENMASK(11, 0)
+ enum rtl8365mb_stp_state {
+@@ -2030,9 +2077,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
+ 	return 0;
+ }
  
- /* Table read/write registers */
- #define RTL8365MB_TABLE_WRITE_BASE			0x0510
-@@ -57,6 +63,7 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 			  enum rtl8365mb_table_l2_method method,
- 			  u16 port, u16 *data, size_t size)
+-int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
+-				     bool link, int speed, int duplex,
+-				     bool tx_pause, bool rx_pause)
++static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
++					    bool link, int speed, int duplex,
++					    bool tx_pause, bool rx_pause)
  {
-+	bool is_d = rtl8365mb_is_d(priv);
- 	bool addr_as_input = true;
- 	bool write_data = false;
- 	int ret = 0;
-@@ -91,7 +98,13 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 		case RTL8365MB_TABLE_L2_METHOD_ADDR_NEXT_MC:
- 			break;
- 		case RTL8365MB_TABLE_L2_METHOD_ADDR_NEXT_UC_PORT:
--			cmd |= FIELD_PREP(RTL8365MB_C_TABLE_CTRL_PORT_MASK, port);
-+			if (is_d) {
-+				cmd |= FIELD_PREP(RTL8365MB_D_TABLE_CTRL_PORT_MASK,
-+						  port);
-+			} else {
-+				cmd |= FIELD_PREP(RTL8365MB_C_TABLE_CTRL_PORT_MASK,
-+						  port);
-+			}
- 			break;
- 		default:
- 			return -EINVAL;
-@@ -146,8 +159,9 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 	if (addr_as_input) {
- 		ret = regmap_write(priv->map_nolock,
- 				   RTL8365MB_TABLE_ACCESS_ADDR_REG,
--				   FIELD_PREP(RTL8365MB_C_TABLE_ADDR_MASK,
--					      *addr));
-+				   is_d ?
-+				   FIELD_PREP(RTL8365MB_D_TABLE_ADDR_MASK, *addr) :
-+				   FIELD_PREP(RTL8365MB_C_TABLE_ADDR_MASK, *addr));
- 		if (ret)
- 			goto out;
- 	}
-@@ -177,13 +191,23 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 		}
- 
- 		/* If so, extract the address */
--		*addr = 0;
--		*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_MASK, val);
--		*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_EXT_MASK, val)
--			 << 11;
--		/* only set if it is a L3 address */
--		*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDR_TYPE_MASK, val)
--			 << 12;
-+		if (is_d) {
-+			/* Bit 11 is "TYPE" in the register map, but the entry
-+			 * index (2048 hash + 64 CAM) needs 12 bits; the vendor
-+			 * code reads [11:0] as well.
-+			 */
-+			*addr = FIELD_GET(RTL8365MB_D_TABLE_STATUS_ADDRESS_MASK,
-+					  val);
-+		} else {
-+			*addr = 0;
-+			*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_MASK,
-+					   val);
-+			*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_EXT_MASK,
-+					   val) << 11;
-+			/* only set if it is a L3 address */
-+			*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDR_TYPE_MASK,
-+					   val) << 12;
-+		}
- 	}
- 
- 	/* Finally, get the table entry if we were reading */
-diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-index ad42c05..ab85129 100644
---- a/drivers/net/dsa/realtek/rtl83xx.c
-+++ b/drivers/net/dsa/realtek/rtl83xx.c
-@@ -379,7 +379,8 @@ void rtl83xx_reset_deassert(struct realtek_priv *priv)
-  * @extack: netlink extended ack for reporting errors
-  *
-  * This function handles joining a port to a bridge. It updates the port
-- * isolation masks and EFID.
-+ * isolation masks and EFID. Chips without an EFID (RTL8367S-VB) use the
-+ * port_set_efid() hook to set up port-based FID instead.
-  *
-  * Context: Can sleep.
-  * Return: 0 on success, negative value for failure.
-@@ -427,7 +428,10 @@ int rtl83xx_port_bridge_join(struct dsa_switch *ds, int port,
- 	if (ret)
- 		goto undo_isolation;
- 
--	/* Use the bridge number as the EFID for this port */
-+	/* Use the bridge number as the EFID for this port. Chips without an
-+	 * EFID (RTL8367S-VB) set up port-based FID in this hook instead and
-+	 * reject bridge numbers other than 1 with -EOPNOTSUPP.
-+	 */
- 	if (priv->ops->port_set_efid) {
- 		ret = priv->ops->port_set_efid(priv, port, bridge.num);
- 		if (ret)
-@@ -467,7 +471,8 @@ EXPORT_SYMBOL_NS_GPL(rtl83xx_port_bridge_join, "REALTEK_DSA");
-  * @bridge: bridge being left
-  *
-  * This function handles removing a port from a bridge. It updates the port
-- * isolation masks and EFID.
-+ * isolation masks and EFID. Chips without an EFID (RTL8367S-VB) clear
-+ * the port-based FID through the port_set_efid() hook instead.
-  *
-  * Context: Can sleep.
-  * Return: nothing
-@@ -526,7 +531,9 @@ void rtl83xx_port_bridge_leave(struct dsa_switch *ds, int port,
- 			"failed to remove isolation mask from port %d: %pe\n",
- 			port, ERR_PTR(ret));
- 
--	/* Revert to the default EFID 0 for standalone mode */
-+	/* Revert to the default EFID 0 for standalone mode. Chips without an
-+	 * EFID (RTL8367S-VB) clear the port-based FID instead.
-+	 */
- 	if (priv->ops->port_set_efid) {
- 		ret = priv->ops->port_set_efid(priv, port, 0);
- 		if (ret)
-@@ -602,7 +609,8 @@ int rtl83xx_port_fdb_add(struct dsa_switch *ds, int port,
- 
- 	/* Bridge ports use bridge.num as EFID, while standalone ports use
- 	 * EFID 0. FDB entries for the CPU port follow the bridge EFID due
--	 * to assisted learning.
-+	 * to assisted learning. Chips without an EFID in their L2 table
-+	 * (RTL8367S-VB) ignore it in l2_add_uc().
- 	 */
- 	efid = db.type == DSA_DB_BRIDGE ? db.bridge.num : 0;
- 
-@@ -654,6 +662,8 @@ int rtl83xx_port_fdb_del(struct dsa_switch *ds, int port,
- 	/*
- 	 * DSA_DB_BRIDGE ports use bridge number [1..N] as EFID, while
- 	 * DSA_DB_PORT use the default EFID (0), not used by any bridge.
-+	 * Chips without an EFID in their L2 table (RTL8367S-VB) ignore it in
-+	 * l2_del_uc().
- 	 */
- 	efid = db.type == DSA_DB_BRIDGE ? db.bridge.num : 0;
- 
+ 	u32 r_tx_pause;
+ 	u32 r_rx_pause;
 --
 2.53.0
 
