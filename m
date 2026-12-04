@@ -1,111 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408602;
-	b=qyNOaXQ2tFbxYaqnfxnvUr7DExLnuRINrq2mwYLbCc74ckfjTeygjPN3pGsHAqHkRNnE
-	 ut/gUWtyd8gsFaXCzXy5WD0J+D539A1zV5b1Hx/4bfQjnfMcWEEs1hxtYAlR4F7zsrCm+
-	 UG+W/uyfxicuBQTOFmUUKRc2WRfZunebtlzK53YW94UIa4S3i2AKDUQQ/n0XrY+hJv3iH
-	 6NsXGhCri1/8k5Fv5NWx7MOdSCvDd1T2w6O98iuR4Wb3dTeRUuA9nlYWafTzHXF5sWDQH
-	 c5rlimcQV69FTzEumXftigw41lJslGOhNOTDxq0mMtLgciF8tcCYb5EYL46tk9O9ZfQ==
+	t=1796408702;
+	b=YKGcLBJmtXYe4kPTFu6gBf89yDGOsM0yiVmf1p0GYY9S9oG0IKU3O/gn/Y9vd4zWozat
+	 NPL/hbOD0o6JF1FlYg7AcrGIW5hBFMaCMUuoWR1JTzC3BjhImRajgyaLXsknBa9WaJnlt
+	 9H5zX+dosBypUs5LshA79EdF1XhWRiSwhZK1XryPXJZpa0ZioJBRp1R0BNQz+E/Bxz+mt
+	 wJhp4hOIDqhoJaP/c49XSJUOtMQ64TRHP+YuRTFpx9nug+AvWpePqqOnUzg0Po9g0cpJv
+	 ZxzLuHaxk64AD3EPBoQJbcGYk+skr9AAKF929XUEbo16E42k8dDsGdEApuFRySGpC/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408602;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Ra38B8ZFk+sd6tgRI57GlkKbV1mAVVx4xEB0UggXdjQ=;
-	b=MevpobqlbI8UYIHx3IYJ1K7yfX9JX98YeCxieLO9hgwJ4w8kJbq76o/WsnQHQ0FerBJQ
-	 A6r/nivj3pEo9K0gQmZ3M71YV0sQui8wyUFr+qLlDgrjQ2Ju8NPe0cSJ6srUDOWeL0PCh
-	 3glzfoSDxwvRSwp0ROHErDy7okoxryaWQsgCbXYjFF80iSFWLb301yzO9+azdTFR10Awd
-	 8223WG+elSu0ksNKI0nCkZrfrQ5QThZB982bOcFCfoRc3HQV/PPEuhOPd7fV7zxv5J4rk
-	 i9JRcOLwo9+PjXf4RG18giJLu/YvvHL2UG7mdSA07e5u8VCQgJWoz57c/yzF3XxQarg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408702;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=e/d0X3OPXHLRqBP2Z0zXy0vXztVjpWzuZfsq8MV714A=;
+	b=XxXOcX5VkhumPNchWfLfDzesKqNmWKbZIw/0B2gwnPHZDhtsokjX36IGNSFDy6qXkoOD
+	 3ayjIOKYY4qXGOaHv3bkRkTC1PL+tDz/4J1pVVLsHHV5PFrtDSzhRZNlT0x7vGaMxreEN
+	 DT4I194b/tmDbUI5klaCoruN2vlggR90deuj0RIUc1QVJp4Ykw8HR5VfiExQzExjPGXLV
+	 TpCBmo1YQbEgRHYz2dcJQ3YtjDLPrNzh16Jvy2wqf9qAAznlcGxKJrJNTlEkXX0BGGRew
+	 31VWc3ohMSw55RPZLKFje/9A5cHji3pYMJ8e2joHXN/qLofMcTd90mrEO62TySTxIhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=Cxa5VCWg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l1+1WtUn;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ib7pctrr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="BB/0MaCT";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487BC606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:23:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487BC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCBE606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCBE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=Cxa5VCWg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l1+1WtUn
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfout.stl.internal (Postfix) with ESMTP id 957221D000F4
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:23:21 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 13:23:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796408601;
-	 x=1796495001; bh=Ra38B8ZFk+sd6tgRI57GlkKbV1mAVVx4xEB0UggXdjQ=; b=
-	Cxa5VCWgdN59Koxy6Bd04VKwotoNg9z08lhrMd7G+q5w0eZKsTZSAoXeFTts1wp+
-	bNv8Gkg5jaQ+VovYPJFiywygTlzMT9bOL9d00akIT9q3YAjiqmX0VW5r0nbk/Gac
-	vvf3CAfyiZvXvO0i9vjHRfF1Yln4kKOEitJVz5CFZgJPjPcUzcNr/ZBGcB17XVQO
-	yFwl5qUSaaVXucVAj7gJ+PCJDDg+nrVKl1Q5HgXMLPm+1h+wMOeQ9rb3hmSn2KHo
-	zKTsqH/qtfqPhCYjVBuniVTl0twGOG8pciWQ4PfTzuZCzgyv1dLOYsDBFpPnsiyG
-	igJIp8mU1Qwi6AHLYoCCXA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796408601; x=
-	1796495001; bh=Ra38B8ZFk+sd6tgRI57GlkKbV1mAVVx4xEB0UggXdjQ=; b=l
-	1+1WtUnrkP5co6BYUyz/iqrS4t3Mdy7hklx+dugIi461IiBRZ5qxhVAywqkGOtC5
-	HANkDNc/Z0a/8AFUDHZlaUK0ZkGdZQJwBc1QKFbI13aCil53+/GBWoMyNsyPy9zw
-	Hj028p3BwWytg60y20c2YVaVndcjWDwjgHFVqIIU60k7SePIB8F7dAwjCtvX/03a
-	qTB1fZSdZ9CYsoq5GuKG1JQGTNZL/8Ycl3u3WMpJLzcDsZOlG6uQZPA0tWJr+gN8
-	BjUoyA+tAFXF8CQNDzgwc++tEtg0R1fPm7SS7a7gWQ4YviWDrpClB+GI7HkCeAkB
-	D2dsoear35s41A+o095hQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796408601; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:fXa916fyEngHrSlm3+3FGpo6zWBIv4LTjyKlPTqkFM70HGa
-	9pVlz1We06P1CHWUfIkHIoU8daWdOhL5OjgYQTP1yOaABWBIy6vRG1Hu9NqY9Xkw
-	MuNEr6FNLJfkx3blu//A/nKJTJL1fmyfosnLit6gYev16qMZlPAClkw7ypSdhIzB
-	7LyCwkWou0XyfgHt4D32isZliN8XzE0CbH7JwYC0HKFChYTAinlDTsTuAXkJiPPT
-	SoYyNNRwPDSqAn3NBWw/7gq9nT8VYQqFGPnrp+DF+P719CzbeIw0qpHoXz6AUVmL
-	5X8uq2HL3SysCHBNEEajAcQlIdgjtBbj469LKjg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:6mTHf6WGaXwDPVt5Ow1Zr3guVD2HcCRQElrrP/+gD4s=:y5a1sQ4EqKH5u0gxXn50Ky2hh9n8P6GxCXZKTC1BR7Y=;
-X-ME-Sender: <xms:GQUTa-9m1jd98lY03nZCp70y_0mzREB-SGIqycs_SCw9g4AmQedapw>
-    <xme:GQUTa5hhp2jzrMJxX7FepTe-48E4_e1pZH7XWu5clJEg8SsxR2IjHxhzwKHlqx3AV
-    Iv-KgEnwjfWxRbMAUIwFbpyiDtSfj7WDBNPZspv6G1bCVAKoNKjD1Bx>
-X-ME-Proxy-Cause: dmFkZTE8cGnX00xwLDXWp6cv22BmPfGkph65N8H0H36NxCEPn+Ts+CXbe7QpdkyD3drR8Z
-    u4kl7k8QY/bTAN9rrkQkA+YYXbpbBWPjyi8ivUFoqV/2tv6rzTFSFBKtYydsIYPJ9RgrHk
-    pNQDNyvP1a/Sn40GHvW/iLCDCr85D6F2RCUmmlP8PfKrTow098rw0cHBztyjhEVqJWA6+K
-    OvUJDtrD0xCXOXzgnoHfyyJ+vq1K/LGmYfS6/wqdXoqRRWMsnqYuNKVywLpG7/v54CjDw2
-    QgoX59mdfSyBP0li/i7zhgZ7jErHwOpWG/5k+lcIm4XhUriTxhl4bMb9il1RcaAB9Eodj0
-    UQhgqdW2T5Z4PK/U8dNiTA7Syx38CmzieAh0JwpE6zs/pxBiY8neYFN0jMNiVTCPxIxGtX
-    wAImGDEXgfMQwqZQiQU/0+yUK8dw/JjtHxYumnl5MRRYTOOLcDT8V1nh5xJflCkt1Hv/7H
-    2gg30+ElgTWckBeYRFubStR4OzOkusKS2alzozfLHQZx0dk4L9MGHez+vJxcmgMQM/avSA
-    O8nBu9GmW25QZbOo76ffvkCK92vHyHKrH3hBtMyHxm3WI6K46gYQe9ZwkVY7PklswuchMw
-    4aBV/haGGla7h++nUpWnbUBeWDJn2zQy42ZNmSb7+LNynxHe/4bgzRBxpFmA
-X-ME-Proxy: <xmx:GQUTa8h_xtJSqjsBzOgZXnWv-DDlNTYiK9U0NV7RZBZ-bAHg5r5g7Q>
-    <xmx:GQUTa3QcgFAQZwEiX8oide4uewegnLCSuhAh0481xaElXA5wQ7ntFw>
-    <xmx:GQUTa2UxUB6d4bqMl-4lxxSB_AnL8njoP1JZDvghKlsb-BgUQIRcTg>
-    <xmx:GQUTazQ0UaL2O58b_thP7OLoMeRCvPIkM237sIazFXIfLo4yt6n3ag>
-    <xmx:GQUTa_6dASTA5lqsj3N3Qo0JUdf-uvcdMJ2VdvWlyxi2OnEYNtenV075>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 1D4982C00085; Fri,  4 Dec 2026 13:23:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ib7pctrr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BB/0MaCT
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4I6dX53199720
+	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 18:25:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=e/d0X3OPXHLRqBP2Z0zXy0
+	vXztVjpWzuZfsq8MV714A=; b=Ib7pctrre/MfuI8+pfZppfZHok+Rd/5SB7LdOc
+	slbG2llLVjw0xVWMjfc9X3CdNgE05yBQBGcV4Tvj5jNbnhEJ7Qf2nYh3NdxEPY90
+	QA7rcPeTODrDEcW6qEGcCEEZcD4CEZl4yDYQBRV+gemH17uxooRcaomxXNfkGT/h
+	WkA35c9+3emrGegGDJmYjog3vCH7uYVyAiHHb8CIIFvRIUXVRtQ6WOIPbAKyh5CI
+	rp0u52ZHHIbpq1FdpC/WnbHWj4kV/95M/PdrUBmWnBf39rg6LFvUs74Pt66LJFXD
+	aHUHuz0nhgDDSSS+KFp0IPJV7XpDuVbn5CyYrBjkZC5sQ8LQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq8njeth-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 18:25:00 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-948d83322f6so182573585a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:25:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796408699; x=1797013499; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=e/d0X3OPXHLRqBP2Z0zXy0vXztVjpWzuZfsq8MV714A=;
+        b=BB/0MaCTSku79N2A/ngyC/9cTXnJPf767h4QpLh5OtvQdD8JGUBa7zqFBeMUv18+b/
+         zGlyCuZjYXrFd8AG4xfBw8656OZ28verI91LcPmifgNLqPLPT27/ldz4sbim9vlQxgi/
+         wz77TWjDgQOYqlniKv5DHPJxVb9LRcUKxYqAbNFvYTo9q2VYmui0p4DW8PSviM5JQHsW
+         P9V3Aj/D4F/4UruxPBVtiVN4lKX1XTnEFhO139fmDV96ELFTXFrTm+yMqm4anc57BCBH
+         qFOKkQzPgfHZ/kIo9/p+i2sExJkloYo+BkEcZesYIp93/lmJA5nwj1fCOn6U5XWRYiRI
+         NSCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408699; x=1797013499;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=e/d0X3OPXHLRqBP2Z0zXy0vXztVjpWzuZfsq8MV714A=;
+        b=K2tH2J91JDatC4Pxjofh0tnStLIsM4+LA192xN3WlGiUXuvs6+KuLWp9dhT8P3ykHM
+         65t4L4VY7vbZS3TaFbguP98hWtAykSudRn0v6REULKkcusP3VFzviyYWimRt5uIs17XM
+         LWBRdueAoaPK2vYlVFsFrt/oXHQY/wdv/b70mjt6Aq317XejFfl5YUcx896b3z+wX/A+
+         XRlEcG8yUc+zc3avUVfP+WiaUONSphrq6um66NZHBSRoBWdAB4M9PGnGZ9l+eaFpDFG8
+         BDSC4Aeb2aySiDXBQX2mXtZ3U3cJv4EeWN71IqXYNIH4pPLngsCwfrV/7SZxoXR1r3u/
+         nbQQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0pmDLfccbJQVEY4lpk4+KkxOGmk0cFCTOmduw0/IhjxJ1xsVrdR17coCdqCjYLzVFyK9EG6e+7Q1fZWs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/j6qFoZdrSFdNpiFekPXuQuYPm90gR+sU4ogTDXJHElzN5nsZy
+	rqPhCtbcN108hjSZpjKjTwGPKivbWU3KRMBk+oNc++Ly0uaiAkJrbnXYMr1OvIXwiiQrSeXs4aD
+	iJa7Pb7IEn8a3xdZ26gLB/HS6MGkXeQ9xwG0rUvcpYpE9SgeMxqF4n0h1oZH16Iw8Bwg=
+X-Gm-Gg: AZFdTZcLq4FlXR1yNdTUuRCnitwWVCWRLpLWVnNlYQosT+0uOq3SLYKEwOAMW3k2ug/
+	PySc7/uD/7Bb7yzGBEkhMkVPbbrp0KUt5PV7gBFydez+ChbbKrY8GHL+XJU2190XhBOVaareFOp
+	DZ28GxSSiUpT7kNKK3wU3XW5cT0QQF3kGl4vB7HbRXt/UXIEHW0aeFE1MsLFg7/KQ3cQDn70i6k
+	cECXl1sG3trKfbKR+0j73OUm5nL9qUqcJZ2M2AZpX/jh+5VOMEzq8fR/bdLLDPNI3d0UyFsy56K
+	jTStzJn5E6ezqdqQ4b/xp2OPTfHgUOMe8fqmodTKwXTxm8tOX2as7D32GRPJ3aQU/YUqPBvMRuH
+	H6u0L8erEjldVOq2HYDNSx30cLQD03Bg2ial8F7/RtiYMS6MdxkO9mnBtQceRTx3/gYJhR11swM
+	DctHptiRPODfBB7xyvADLKO3EsGxaeL3JhOOtP2ZHd7Wf+1tGFMcb/f/Ed/1a74g==
+X-Received: by 2002:a05:620a:1711:b0:949:5872:be1b with SMTP id af79cd13be357-94a82ded4ffmr445244785a.39.1796408699200;
+        Fri, 04 Dec 2026 10:24:59 -0800 (PST)
+X-Received: by 2002:a05:620a:1711:b0:949:5872:be1b with SMTP id af79cd13be357-94a82ded4ffmr445239285a.39.1796408698652;
+        Fri, 04 Dec 2026 10:24:58 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037ac7fasm9647221fa.25.2026.12.04.10.24.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:24:57 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v2 00/13] media: iris: enable VP8, MPEG1/MPEG2 and
+ interlaced MPEG2 support
+Date: Fri, 04 Dec 2026 20:24:41 +0200
+Message-Id: <20261204-iris-vp8-v2-0-462f9b48d246@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,122 +116,382 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Adb9OXoc-_hZ
-Date: Fri, 04 Dec 2026 13:22:59 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org
-Message-Id: <8b92076a-7ed8-426e-9f8b-df8fe0881ae6@app.fastmail.com>
-In-Reply-To: <3e300b22948cc5a9c010180e036d432eb8531db1.camel@rong.moe>
-References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
- <43de629a47286b8681658ed4bf0e3cf09a74e3b1.camel@rong.moe>
- <1ffaaa56-46b2-48a6-88b4-60a02e6d7dd8@app.fastmail.com>
- <3e300b22948cc5a9c010180e036d432eb8531db1.camel@rong.moe>
-Subject: Re: [PATCH 00/13] New Lenovo common WMI driver - tlmi
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGkFE2sC/0WOyw6CMBBFf4XM2mKBCMWV/2FYlDLKGAHpFIIh/
+ LvlkbiZ5CTn3rkzMFpChmswg8WRmLrWQ3wKwNS6faKgyjPEMk5lJpUgSyzGjxIqSqSpNOYqr8D
+ rH4sPmraqe7EzD+ULjVvzh2GxH/wPt2tQakZhuqYhdw1anNy50ezQwlpQE7vOfrdpY7T5x4r8v
+ 2KMhBSpfiS6vGRKZ+bWMYf9oN9rbegPFMuy/ADH3q8y6AAAAA==
+X-Change-ID: 20260708-iris-vp8-8130cdae989d
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11898;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=XtEY8tC/cu+PBThqA/KQ5+36OFJwYZbtbRliylonQzw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrEwVrYEDSAmtu0QE12B3cFIjly5pf69Znqf2MC
+ VgBSiYCctCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaxMFawAKCRCLPIo+Aiko
+ 1YesB/9gwHeS39hP1Ihrl7b8+/re4ubV9556jAbeXBhw0UfHa6bza98oqVLEhF/e8JFW6JYtbFB
+ Fn3iAJQm3dHDy3R/pl2IaOhJLrvIgIiWBSpB7n74o1VOQ4WR4VMsb5tNqlsuu7qibE0x8pIbioW
+ TmxaJprSP+L1LwB3TxJmPrbhdROwLBXQMRy4WQw3jAyFWxLkr6uXqvDNdpPuGUUs52kQQAyTCgf
+ iI0kld8dPCYX5ZODP0oNcDSBcgcKrR7fIPXRNVlwPN7TqfAOIz756kkgWSbVLAGvuHJjw9LBBnA
+ TeyDJrDgCWWVMH90ZJGLG3UOyS5uy19KezRcAkvHRxMsPR3L
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-ORIG-GUID: 8z6b8bFR1Qdw_NvwzEIhVNfQlqeZrVF4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3MyBTYWx0ZWRfX4lbtDxHPapZ1
+ XW6MsT98oaeBv7jcypNssnoAOR7Vd3mPP+ifm2R+vjo1SC2AG0T+7uFWXinYDT9nU6Y2kSb9bE1
+ Jb/98qNd1hBmBsIfF/W4idsOaPCj9Wc=
+X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b13057c cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=3BA_bSRjKKLP98d9h9gA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3MyBTYWx0ZWRfX15TDfe30g3Ik
+ n9wE9B2RSl9QB7+BGTuU5PnsXBqcmxqpgiCA4PW5mad1oTJQfgJyKoTrThWhpEJ4tQkSwdPogBS
+ zZcG1aYODP5D73Kl9FbbOFNnLXzcMtw6b3zNfV+6Y67qIrwKRBiF+ikSEMBdlFC0GG41rlJYOpj
+ R3MuK7AXse8y3U6CnTvI2NZaguNtDooMOuHJ4o/k3zaXjfS7Lchv0BhVkK7pM6J4UP6wnq3kfXU
+ KP9QCa+UTBlMNJpZ+qMS/PbGwbmY22t9VpV60QjoMWBo2ev9EA9iCNhduSF48VRsfRHXrltATKr
+ DfhE5IpFpPD+Gkg3vrLpQaEF3EPvse/fNVg+S3LBl7cz0vTZWJMuwv3CMkgGLbcp5KOIhpeDkjU
+ QHVrxzup9ab38i5j0H/xk1TFMoabPoxHY4dTfbIx32m9YYo5WxHjQ3bW4Ybi0852TzncdIrxrdj
+ Mx8+f0Tn8uHjf6VEY+Q==
+X-Proofpoint-GUID: 8z6b8bFR1Qdw_NvwzEIhVNfQlqeZrVF4
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 spamscore=0 clxscore=1015
+ phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040073
 
-On Fri, Dec 4, 2026, at 12:49 PM, Rong Zhang wrote:
-> Hi Mark,
->
-> On Fri, 2026-12-04 at 09:42 -0500, Mark Pearson wrote:
->> On Fri, Dec 4, 2026, at 8:19 AM, Rong Zhang wrote:
->> > Hi Mark,
->> > 
->> > Thanks for working on this.
->> > 
->> > On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
->> > > This series introduces support for a new Lenovo 'common WMI'
->> > > implementation.
->> > > 
->> > > The Thinkpad, Thinkstation and ThinkCenter FW teams have implemented new
->> > > WMI methods for interfacing with the BIOS settings. This implementation
->> > > will be available for 2027 platforms and is intended to be common across
->> > > the business units.
->> > > 
->> > > The new driver is called tlmi and can run alongside the existing
->> > > think-lmi driver. Initially the BIOS's will support both interfaces.
->> > > 
->> > > The first 5 patches in the series update the existing think-lmi driver
->> > > with changes that means it can share structures with the new tlmi
->> > > driver. They also introduce fixes for issues I found when implementing
->> > > tlmi.
->> > > The remaining patches introduce the new tlmi functionality. I've tried
->> > > to break them up into reviewable chunks.
->> > > 
->> > > The tlmi driver for now offers the same functionality as think-lmi -
->> > > with support for modifying BIOS settings and authentication options.
->> > > It also introduces 'platform' settings and 'function' settings.
->> > > 
->> > > During implementation I needed some functionality to be common between
->> > > modules. Using the wmi-helpers module seemed a good place for this, but
->> > > please let me know if it's not suitable.
->> > > 
->> > > Testing has been done on the X1 Carbon G14, ThinkCenter X Tower and
->> > > Thinkstation P5 G2.
->> > > 
->> > > Much of this implementation builds on the recommendations from Armin,
->> > > Derek and Ilpo from the original RFC. Many thanks for the guidance.
->> > > 
->> > > Mark Pearson (13):
->> > >   platform/x86: lenovo: think-lmi: Convert name arrays to pointers
->> > >   platform/x86: lenovo: think-lmi: Clean up attributes if not added to
->> > >     list
->> > >   platform/x86: lenovo: think-lmi: cache current value at init
->> > >   platform/x86: lenovo: think-lmi: store attributes as linked list
->> > >   platform/x86: lenovo: tlmi: New tlmi driver for common WMI
->> > >     implementation
->> > >   platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
->> > >   platform/x86: lenovo: tlmi: Retrieve auth information
->> > >   platform/x86: lenovo: Move TLMI helper functions into wmi-helpers
->> > >   platform/x86: lenovo: tlmi: Add authentication sysfs entries
->> > >   platform/x86: lenovo: tlmi: Add platform attribute support
->> > >   platform/x86: lenovo: tlmi: Add function attributes support
->> > >   platform/x86: lenovo: tlmi: Add method identifier
->> > >   docs: ABI: sysfs-class-firmware-attributes: Update Lenovo sections
->> > 
->> > Sashiko found quite a lot of issues in the series, so I am not going to
->> > seriously review this series yet, in case you'd need to change the design
->> > a lot in the next revision.
->> > 
->> 
->> Yeah....that's going to keep me busy. They didn't show up in my inbox so I had to go looking for them.
->> 
->> I'd been running sashiko with a few tokens I managed to get through work and thought I had it at the stage where it was pretty clean (and I'd run out of tokens). Looks like some new things which is interesting.
->
-> I've been doing so, too. I always make stupid mistakes so my Sashiko
-> instance helps me get rid most of them before submitting.
->
-> My suggestion is to keep Sashiko up to date and choose an appropriate
-> model. What model did you use?
->
-> If you are using DeepSeek V4.1 Flash 1017, do not set effort to max.
-> Sashiko's prompts make it prone to overthink, and such overthink has a
-> potential to cause it to focus on minor issues rather than critical ones,
-> as well as making it very expensive :-/
->
-> If you are using a /chat/completions endpoint, please set
-> send_reasoning_content = true, or else the model will lose its mind
-> (literally, i.e., losing its chain of thought).
->
-> Note that some providers' /chat/completions endpoints return CoT in
-> another field called "reasoning", which is unsupported by
-> send_reasoning_content. In this case consider switching to api =
-> "responses".
->
-I haven't spent a lot time playing with it - I have been using it via copilot-cli (how Lenovo gives us a few tokens a month) and there I've been using claude-sonnet-4.5.
+Bring back features supported by the Venus driver, but not supported by
+the Iris driver: VP8 (encoding, decoding), MPEG1 and MPEG2 (decoding
+only) video support and also support for interlaced MPEG2 streams.
 
-Overall it's been quite helpful for ironing out a lot of things I've missed or done wrong. My main issue is that I don't get a lot of tokens a month so I don't iterate much. I can burn thru all my allocation reviewing this 13 patch series (someone else can do the maths...but yeah, it's not a lot). Maybe I should pay for some myself but I've not gotten to that stage yet.
+Interlaced H.264 is deliberately left out. Streams that mix frame and
+field coding (MBAFF and PAFF, e.g. the CAMA*, CVMA*, CVPA*, CAPA* and
+HCAFF/HPCAFL conformance vectors) make the firmware fail fatally in its
+H.264 hardware interface (vfw_h264_hw_if.c) on both SM8250 and SC7280,
+and the Gen2 firmware fails on them as well. This persists with the
+reconstruction buffers sized as downstream does (fixed here, it was a
+real overrun), with every internal buffer doubled, with a single pipe,
+and with the buffer counts declared as downstream does. Field-only
+streams decode correctly, but the firmware only reports progressive_only,
+so the driver cannot tell them apart and keeps rejecting interlaced
+H.264 for now. Venus has the same vectors on its skip lists.
 
-I haven't really gone and tried any other models. On my todo list is to see what I can do locally (I'm fortunate enough to have access to some really quite nice HW....perks of the job) - but just haven't got to it. Maybe over the holidays, but realistically more likely next year.
+On the SM8250 (RB5):
 
-I'm totally OK if any reviewers ignore my patch series until I've dealt with Sashiko too, FWIW.
+debian@debian:~$ v4l2-compliance -d /dev/video0
+v4l2-compliance 1.30.1, 64 bits, 64-bit time_t
 
-Thanks for the tips. I did read the Sashiko guide (and a few blogs) but it's quite tricky to figure out what is effective whilst not expensive etc. I'm not the biggest AI enthusiast (I lean slightly the other way) - but I do recognise how it helps me write better code
+Compliance test for iris_driver device /dev/video0:
 
-Mark
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Decoder
+	Bus info         : platform:aa00000.video-codec:de
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+	Detected Stateful Decoder
+
+Required ioctls:
+	test VIDIOC_QUERYCAP: OK
+	test invalid ioctls: OK
+
+Allow for multiple opens:
+	test second /dev/video0 open: OK
+	test VIDIOC_QUERYCAP: OK
+	test VIDIOC_G/S_PRIORITY: OK
+		fail: v4l2-compliance.cpp(771): !ok
+	test for unlimited opens: FAIL
+
+Debug ioctls:
+	test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 6 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
+	test VIDIOC_G/S_PARM: OK (Not Supported)
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK
+	test VIDIOC_TRY_FMT: OK
+	test VIDIOC_S_FMT: OK
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK
+	test Composing: OK
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_REMOVE_BUFS: OK
+	test VIDIOC_EXPBUF: OK
+	test Requests: OK (Not Supported)
+	test blocking wait: OK
+
+Total for iris_driver device /dev/video0: 48, Succeeded: 47, Failed: 1, Warnings: 0
+
+debian@debian:~$ v4l2-compliance -d /dev/video1
+v4l2-compliance 1.30.1, 64 bits, 64-bit time_t
+
+Compliance test for iris_driver device /dev/video1:
+
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Encoder
+	Bus info         : platform:aa00000.video-codec:en
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+	Detected Stateful Encoder
+
+Required ioctls:
+	test VIDIOC_QUERYCAP: OK
+	test invalid ioctls: OK
+
+Allow for multiple opens:
+	test second /dev/video1 open: OK
+	test VIDIOC_QUERYCAP: OK
+	test VIDIOC_G/S_PRIORITY: OK
+		fail: v4l2-compliance.cpp(771): !ok
+	test for unlimited opens: FAIL
+
+Debug ioctls:
+	test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 35 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
+	test VIDIOC_G/S_PARM: OK
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK
+	test VIDIOC_TRY_FMT: OK
+	test VIDIOC_S_FMT: OK
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK
+	test Composing: OK (Not Supported)
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_REMOVE_BUFS: OK
+	test VIDIOC_EXPBUF: OK
+	test Requests: OK (Not Supported)
+	test blocking wait: OK
+
+Total for iris_driver device /dev/video1: 48, Succeeded: 47, Failed: 1, Warnings: 0
+
+The "unlimited opens" failure comes from commit 397ebadcbc21 ("media:
+iris: reject open() when the session limit is reached") in linux-next and
+is not related to this series.
+
+|Test|FFmpeg-VP8-v4l2m2m|GStreamer-VP8-V4L2|
+|-|-|-|
+|PASSED|53/61|57/61|
+|FAILED\ERROR|8/61|4/61|
+|TOTAL TIME|11.220s|8.579s|
+
+Failing with both GStreamer and FFmpeg:
+ - vp80-01-intra-1411
+ - vp80-02-inter-1412
+ - vp80-03-segmentation-1413
+ - vp80-05-sharpness-1443
+
+Failing only with FFmpeg:
+ - vp80-00-comprehensive-018
+ - vp80-03-segmentation-1425
+ - vp80-03-segmentation-1436 (intermittent, fails the same way with v1)
+ - vp80-05-sharpness-1439
+
+|Test|FFmpeg-MPEG2_VIDEO-v4l2m2m|GStreamer-MPEG2_VIDEO-V4L2|
+|-|-|-|
+|PASSED|35/43|30/43|
+|FAILED\ERROR|8/43|13/43|
+|TOTAL TIME|69.772s|60.073s|
+
+Failing with both GStreamer and FFmpeg:
+ - att, ccm1: frame size below the 128x128 minimum
+ - tcela-18: D-pictures only, not supported by the hardware
+ - sony-ct1, teracom_vlc4, ntr_skipped_v3: small mismatches against the
+   reference decoder
+
+Failing with GStreamer only:
+ - MEI, MEI.stream16, tcela-16, tcela-19: MPEG-1 streams, v4l2videodec
+   puts MPEG-2 profile/level fields into the MPEG-1 caps (fix to be sent
+   to GStreamer)
+ - sony-ct2, sony-ct3, sony-ct4: the parser reports the display size from
+   the sequence display extension, which is below the 128x128 minimum
+
+Failing with FFmpeg only:
+ - test
+ - tcela-6: timed out in this run, passes on reruns
+
+4:2:2 streams (MPEG2_VIDEO-422) are not supported by the hardware.
+
+Test results for Kodiak (RB3 Gen2) mostly follow results on SM8250.
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+Changes in v2:
+- Rebased on next-20261123, dropped the merged AR50LT prerequisite.
+- New fix: apply the capture buffer minimum in queue_setup instead of
+  racing with REQBUFS (made FFmpeg fail on small VP8 streams).
+- Gave the new Milos firmware data its decode and encode format lists.
+- Mapped HFI_H264_LEVEL_52 to V4L2 level 5.2 (Vishnu).
+- Replaced the QC08C extradata padding with the two-field layout used
+  downstream, which is what interlaced content actually needs (this
+  supersedes the extradata naming comment, Vishnu).
+- Limited interlaced support to MPEG2 and moved it after the MPEG2 patch,
+  see above for H.264.
+- Picked up Reviewed-by tags.
+- Accept MPEG1 streams through the MPEG2 codec (dropped the MPEG2 R-b, the
+  patch changed).
+- New patch adding read-only controls; the VP8 and MPEG2 decoder
+  profile/level controls are now read-only, report the stream's values and
+  only list what the hardware decodes.
+- Link to v1: https://patch.msgid.link/20260709-iris-vp8-v1-0-6af3ab578a7c@oss.qualcomm.com
+
+---
+Dmitry Baryshkov (13):
+      media: iris: apply the capture buffer minimum in queue_setup
+      media: iris: translate Gen1 profile/level to HFI enumerants
+      media: iris: default the Gen1 encoder level to a usable value
+      media: iris: size QC08C buffers to fit field-coded pictures
+      media: iris: split Gen2 firmware data for vpu2-generation SoCs
+      media: iris: move the decode format list into the firmware data
+      media: iris: support read-only controls
+      media: iris: add VP8 decode support on Gen1 firmware
+      media: iris: add MPEG1 and MPEG2 decode support on Gen1 firmware
+      media: iris: support interlaced MPEG2 content
+      media: iris: move the encode format list into the firmware data
+      media: iris: accept gen1 encoder output at a non-zero offset
+      media: iris: add VP8 encode support on Gen1 firmware
+
+ drivers/media/platform/qcom/iris/iris_buffer.c     |  56 ++--
+ drivers/media/platform/qcom/iris/iris_ctrls.c      |  32 ++-
+ drivers/media/platform/qcom/iris/iris_hfi_gen1.c   |  88 ++++++-
+ .../platform/qcom/iris/iris_hfi_gen1_command.c     | 128 +++++++++-
+ .../platform/qcom/iris/iris_hfi_gen1_defines.h     |  64 +++++
+ .../platform/qcom/iris/iris_hfi_gen1_response.c    |  83 +++++-
+ drivers/media/platform/qcom/iris/iris_hfi_gen2.c   | 284 +++++++++++++++++++++
+ .../platform/qcom/iris/iris_hfi_gen2_response.c    |   3 -
+ drivers/media/platform/qcom/iris/iris_instance.h   |   2 +
+ .../platform/qcom/iris/iris_platform_common.h      |  19 +-
+ .../media/platform/qcom/iris/iris_platform_vpu2.c  |  14 +-
+ .../media/platform/qcom/iris/iris_platform_vpu3x.c |  17 --
+ .../platform/qcom/iris/iris_platform_vpu_ar50lt.c  |   8 -
+ drivers/media/platform/qcom/iris/iris_vb2.c        |   6 +-
+ drivers/media/platform/qcom/iris/iris_vdec.c       |  10 +-
+ drivers/media/platform/qcom/iris/iris_venc.c       |  13 +-
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.c |  86 +++++++
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.h |   6 +
+ 18 files changed, 821 insertions(+), 98 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20260708-iris-vp8-8130cdae989d
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
