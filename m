@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352458;
-	b=I6WwXOZpqAJYlo0/YZGyEK6TdyT6MCVO9zqal3zu34Wev6SMCkLsAii/6+7/19eNDXAi
-	 E6GuBcrAYxDKGTSY40Te8Of8TfMApBCLBf8DP0x5AcRmQwOECJZOFlB6fHsL+K8ohcT0x
-	 kTnVuuO73EoOVCL4OWpNS4Q1s/4+VLGVDTjBBN2qsKs61Ro9JB8VO3YAwXLv/7i9I2lJZ
-	 UNyhde2/2Jvvqsh3BNDAYcwLY+G2Fd81rJ9XluteoYGdK6WfqRaMjzO1N1gokb+28zKwF
-	 d5Pc2wAixZ1MSRkJauM/FiXRglehmhyYz9j2f911BJL2vRiQelnpjHwxFfRynq0Ll7g==
+	t=1796352530;
+	b=e2qPnVttPOEpvQqVByhENm1r+wfuaFSxoEv2G+UFTv25ApG/aiMe2cBuwpfIQsdW+2gT
+	 W0NGhSqu8kCkEEjw5bW4pBjCqXjEnRZITmKNF+lLXEflYcoxeSKJJ6WJ0MMoC4Swn5ten
+	 53Sq54waHONvqPkN01Lw7u66kUqXrM6MN9w/5KXJ+sk74bn+coQJJ0lQgLkjqTHKf29kM
+	 Im246LjReUUxzws8DSlP66XZG5bChGeYn7gFugZ7Db4GI1TsTHP3BrZ/DQtQvwWxZQBh3
+	 R0ZSzBw525yaaYxJhfP8+hG9hryG5hmTVVUSWkEHSeRNJjHqTTAudBsKBqMWNE2J88w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352458;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hoiq9rksewXXWjpu8T17neFT7Or2WKvuu40q+r+vQ3A=;
-	b=vTT3S0sZxrJAn4yMjMXidfTKa7AToqRvunDf2H3OG1wTDODt6BRaJ7fLN15jALE+WIto
-	 XO4/Tr3Nd2Tgy1xOKNggjwKyaZxI9wj4N4ASoXhpoN/9GoLJhn4ojzTG/iQ4mi3qKoX06
-	 PbBQEUzVOnX1foNqDK2I+Ub5tmrftMN4SLjjO9vtOdckUoZquotibdE42i/KGKAy4RHnF
-	 y0CpbU0md9EpddDsScvc4a2jWFIJJBe52ngj32gIb3REm4nX3w6tnISWQ0SMNpgVQ196R
-	 Xk5TpZxszpY7Xu+ldH9bnlOQCcnMf4OkmlHScXl+tAAFFQzRq32ID+NiQjJvwe6nxHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352530;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yvSrLypgMrdIk8S3MJ+uZ/gHVkS6UWS13dYrc2tVSjY=;
+	b=y9VyueFEhjIJgqYDH3L20b9Hw4jFMeo7r9cpOcxwHlApvz3f9PkAtNF7oeFQUK3cHO4J
+	 ZHkiHor4Gw/JBDxxz0rchPdgxasecEfcC3NwJpdxBGXqDxs3b+oDcAOi1cEisf2GLZHPf
+	 FVkhn/NFYIa4P5/8nCRPGlh9kajWm/hzOoSOrHBnyIlKEL2gwYWgRt3Ss3GLxX1d3s7jX
+	 N+a2kBQjMXsxCuBVYmMdfOeaEGn4afxaSLcdDOBr4qkrdmRDhSEYWRm1iCSW988Vo8nGT
+	 DOggT0lH9tEMrUbfi9/NeUDqP5ZpQEgSDJHOqSBsnX3gQkcGkA7ANO1Gt/0geItc4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkFRaDVY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtFwU2Lx;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371F0606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C80606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C80606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkFRaDVY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7A41F00934
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352458;
-	bh=hoiq9rksewXXWjpu8T17neFT7Or2WKvuu40q+r+vQ3A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VkFRaDVYY1xAjF7TCKvOmLVr9h+ZMRI/RzfBdggM8kxxiWUy1KX4u+Kp6UYNf8Vxl
-	 p+fGOuat5IatzhIIF8vA4pZ1wQK0/U5vvzgCIv9PbS+hqkAc2MXP5W5H6UGa5Y2KTG
-	 DZ66IPNbHYrgGCxmif21F//eXT5bT3pSY/6MrWF4YBOg8uqx4+TMyd+/plIuQRN/zM
-	 Zbj+jpNeo27AN28iYsD/IiCtTH649MK/NgMzou6H3TbYi1lB0rzIrZxlbk7AqI/cy2
-	 mGA/llc8EmTHOOg6IXW/yYdK9QZx6DLohZ8apYAaX+JpJxeO35dLjASv+p/3BtphYC
-	 wRWEWuQtO7Dug==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso1783171fa.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:47:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFnU8YhWpC8K/O5DXnJgCw4CyVhqwRJtdrroGjdGTcFmA3f/KXgI6NWf04S6WPX3XXmh3nvG5eiyRD85N4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ouDxp3eRXpCpyOjiAkK0K1IADEr976JpDMYumF4MrVsHzuPF8
-	39ea0fZjb6Kre69NCGMaukH+5KsmvGgvRpsOomegromeyFDkoEjESMVZGqfAXLzjhDLrNfONSMs
-	ph9td60XaRQyS0ofwBJJqzVst0Pcgeyk=
-X-Received: by 2002:a2e:9a0b:0:b0:3a3:3170:5420 with SMTP id
- 38308e7fff4ca-3b0040bd51dmr1689401fa.3.1796352456823; Thu, 03 Dec 2026
- 18:47:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtFwU2Lx
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8a9f9473029so129554b3a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:48:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796352530; x=1796957330; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yvSrLypgMrdIk8S3MJ+uZ/gHVkS6UWS13dYrc2tVSjY=;
+        b=vtFwU2LxgiWROybJFCvE8yWitiq0NzTw9CZqJP+TY4vDbpDwLarGvriM5pJWLqko9t
+         jUDO1naquQHZ6WOPRmBfNQlAtUuD3XJ7Q6HBmk+O0t19AqRbutqVnwGG/rcl01PL9Fs+
+         yXuPsBnjpxEnZfpuYebqEAxrvClb/RSrGlBt9c1WWjxWx+kjYf+QktQ4KAod0/kbrX5d
+         HpVSB8rYG6LXZhEa8osk4LG9lFKdytuoj66JEZMf3oHK85BWvT/uYZ/+xdM93cVZ8xhl
+         m3/Mmj9oSMRiVw6X27ndrCW2ktjeqnRiahgKLXhI/DhTdcKLHumrsxSKVUKYgYb/HHnA
+         MKBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796352530; x=1796957330;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yvSrLypgMrdIk8S3MJ+uZ/gHVkS6UWS13dYrc2tVSjY=;
+        b=1QShIGSpk+wGXEy3pcivYizP9IbnShO/WCCZCVntGfjSYgO6BEnHAfTws47juBCzkj
+         dhLq5FOOXMudfbM/+aZszAvie1aIPoebwv1ztoFs99RRCgpCbHYczzUNmBVdEb7rS+sr
+         xHtr9uXVGrAstDbx9kEnNfHObK2QY/YO+jMv04y608SQZvYnsX5huHfofpJWZCcVALMn
+         POBHUi0ZePL0kUqkRQBXqGPOsw1UVpygHhNcR6r2A/RPck4EMD+VPHcOAh/j8rYE+TMN
+         P76N2QuOImRkSHbz6AwGRZrS+EC9DtYFglkZIBznP3FA4gwt0icytas0ahRSRy+f/b2M
+         nl2w==
+X-Forwarded-Encrypted: i=1; AL+hErGOodmb44qzQZPUEs563mUi1cxG8NOr7narDJsLsNGziOvN1iY4Ynu34ldXOXO2WIsHkILBUPx9tVoD6zU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9f+fwydZtTMQidS0PEz+LazOZIsqF229kzuLEjDXzMpG7xCndB
+	1WNAhFXFk4K9oHJQMMBKS69re7vYW6EQXz85DBBo7UkJhhLQr1m1cpw=
+X-Gm-Gg: AZFdTZdU/i+8MfXeGwi8g+1GDeIepxR3Hy0Xh3pvNPdDZdQju/L8p0tczoWLHZz3vIy
+	IlLuTzZFlaLqpOOk9e5MUKLMZRfABAlHS/ChRPanu4MHoBNcr+jGAcnA7UDvwIqO0Bi/gi9EFwv
+	yVHO/LvETCSpyZaFGqxRYIxRGt0C9z07alDhNJionL+xEOvFdp3n3UmNFkbzu4TCD/4jz0tnh7X
+	eRSceExXOR8wNrSdiapLdsV4i41rWZCLYTguTvCTdG5ze6is4ZVkW3RBADq+ALTrO+YO2PtIt61
+	pckCiDEfrAlgKQphWJyXla45TQDKXtKZM25/F6MWkJSE5a4Lm8YsVGTMw52wRUXCAYSzNeKkxIt
+	tBJ1tsNlVgqp9tpE7oX9Il0Px9JTR5nLw0dE24H6d47c6mkvbhGiuPv3Epo19cvRoeF8Zr+Eras
+	gOqMQ4ZD3RcwQ7WpCecDB+bXVFf0nATrK5IQ+Jq20GkPYxqhI0xsyQVL3wSuR6PVl9EEJnFJQKx
+	lBy+Abm3pPBKePfGhF6DqbzmCG0tYM32eFjrwX2ldmTGZcvuh0O3iufKfg+Zizs+wPrxBnGZC1V
+	cwRWNmqZ53MMntP+t1U9suYh8PmPxeIe2+HlxxylAg==
+X-Received: by 2002:a17:90a:e704:b0:3b4:f92:ade8 with SMTP id 98e67ed59e1d1-3b5e05493fdmr465206a91.7.1796352529792;
+        Thu, 03 Dec 2026 18:48:49 -0800 (PST)
+Received: from CONGTHANH ([2405:4802:703:8c30:8dda:609b:7346:d02d])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef80sm533659b3a.13.2026.12.03.18.48.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 18:48:49 -0800 (PST)
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+To: mfd@lists.linux.dev
+Cc: Lee Jones <lee@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Peter Geis <pgwipeout@gmail.com>,
+	Quentin Schulz <quentin.schulz@cherry.de>,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mfd: rk8xx-core: Leave a warm restart to the next handler
+Date: Fri,  4 Dec 2026 09:48:39 +0700
+Message-ID: <20261204024840.159492-1-congthanh.ml.2509@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.2
+In-Reply-To: <sashiko-outbox-248402@kernel.org>
+References: <sashiko-outbox-248402@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,90 +101,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <1796267904.6B10DF80.000.4jg0FX1Yylz4cZV@fangwg01>
-In-Reply-To: <1796267904.6B10DF80.000.4jg0FX1Yylz4cZV@fangwg01>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Fri, 4 Dec 2026 03:47:25 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzy0M84crdam3nhpX=+cZLsXKM6bt7dxKO1vDRA+5_w6yQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rhy4IM4D_9VsBgVSEitEHiIrHjwW79lM171Q-bgGjquMP6j2MOHlZGkKo
-Message-ID: <CAOuZWzy0M84crdam3nhpX=+cZLsXKM6bt7dxKO1vDRA+5_w6yQ@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] ceph: add compression_hint mount option
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Daolong,
+On Thu, 03 Dec 2026 18:35:35 +0000, sashiko-bot@kernel.org wrote:
+> Does skipping DEV_RST leave RK817_SLPPIN_FUNC_MSK armed with
+> SLPPIN_DN_FUN across a normal warm reboot?
 
-> I'll send v4 shortly.
->
+Yes, I think it does. kernel_restart() runs device_shutdown() before
+the restart handlers, rk8xx_shutdown() sets SLPPIN_DN_FUN in
+RK817_SYS_CFG(3) on RK809/RK817 whatever system_state is, and with
+DEV_RST skipped nothing clears it: rk817_pre_init_reg[] does not touch
+it, and only rk8xx_resume() writes SLPPIN_NULL_FUN.
 
-BTW, I didn't find the 2/2 patch for V4 series from my mail box. It
-seems lost for some reason.
+My tests did not cover this. The warm restarts I ran were all
+reboot=panic_warm after a panic, which goes through emergency_restart()
+and does not call device_shutdown(). A plain reboot with reboot=warm,
+which does run rk8xx_shutdown(), was not tested.
 
-Just read and get it from
-https://lore.kernel.org/ceph-devel/1796267904.6B10DF80.000.4jg0FX4g0sz30hc6=
-@fangwg01/T/#t
+For v2 I would add a patch before this one, so that rk8xx_shutdown()
+sets the power-down function only when system_state is
+SYSTEM_POWER_OFF and a restart leaves the sleep pin function as it
+was. Lee, Peter, would you rather have that, or the sleep pin function
+cleared at probe in rk817_pre_init_reg[], or both? Before v2 I will
+also run plain warm reboots on the board and read RK817_SYS_CFG(3)
+after them.
 
-Tested against a BlueStore OSD with passive/aggressive compression:
-buffered, O_DIRECT, AIO and sync writes, the writepages mempool fallback,
-the snapshot writeback path, fscrypt RMW, uninline and the AIO
--EOLDSNAPC retry all carry the hint as the last op, and the OSD
-compresses (or doesn't) as expected.  fsx and fsstress pass.
+> Should it include:
+>
+>   Fixes: 56f216d8efbc ("mfd: rk808: Add reboot support to rk808.c")
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+I left it out on purpose: the handler has restarted the PMIC in every
+mode since that commit, so this is a change of behaviour rather than
+a fix of a regression. I can add the tag if Lee prefers.
 
-BRs
-Xiubo
-
-Daolong Zhang <dlzhangak@isoftstone.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=883=
-=E6=97=A5=E5=91=A8=E5=9B=9B 04:18=E5=86=99=E9=81=93=EF=BC=9A
->
-> This series adds support for the
-> compression_hint=3D<none|compressible|incompressible> mount option to the
-> CephFS kernel client, along with a prerequisite libceph fix to ensure
-> uninitialized op slots in multi-op OSD requests are safe to release on
-> early constructor failures.
->
-> Changes since v3:
-> - Add patch 1/2 to zero req->r_ops in ceph_osdc_alloc_request() (and
->   clear op->extent.sparse_ext after kfree() in osd_req_op_data_release())
->   so early failures in ceph_osdc_new_request() or callers cannot
->   double-free stale sparse_ext pointers or touch uninitialized op slots.
-> - Always place CEPH_OSD_OP_SETALLOCHINT after WRITE (including on the
->   initial (1, -1ULL) sentinel) so that SETALLOCHINT never creates an
->   object before WRITE evaluates its truncate fields on either classic
->   OSDs or Crimson/BlueStore OSDs. This also simplifies the CephFS write
->   paths.
->
-> Changes since v2:
-> - Preserve missing-object behavior for WRITE's truncate handling by
->   placing SETALLOCHINT after WRITE instead of creating an absent object
->   before WRITE runs.
-> - Rebase onto latest ceph-client/testing (3f90412e989c).
->
-> Changes since v1:
-> - Preserve existing compression_hint across remount when the option is
->   omitted, while allowing compression_hint=3Dnone to clear it explicitly.
-> - Rebase onto latest ceph-client/testing.
->
-> Daolong Zhang (2):
->   libceph: zero r_ops slots on request allocation
->   ceph: add compression_hint mount option
->
->  Documentation/filesystems/ceph.rst | 13 +++++++
->  fs/ceph/addr.c                     | 62 ++++++++++++++++++++++--------
->  fs/ceph/file.c                     | 30 ++++++++++++---
->  fs/ceph/super.c                    | 51 ++++++++++++++++++++++++
->  fs/ceph/super.h                    |  1 +
->  net/ceph/osd_client.c              |  4 +-
->  6 files changed, 139 insertions(+), 22 deletions(-)
->
-> --
-> 2.48.1
->
->
+Thanks,
+Nguyen Cong Thanh
