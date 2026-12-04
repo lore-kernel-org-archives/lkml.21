@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351310;
-	b=ZzJESVuNNev1MwWSdkp3cVrFR95Bt1skkf3tWQFfieLpp2D2YEv/BghL6J7oli+SSaxI
-	 1t6pkGNDPqIhMVwWKtRxMI+/LrGtSUM0HOqyCGtOMY8NUcnZf9VWyRbNZ/ad4zq1hizQv
-	 gZWeq94Pj13dIxKXLviyTc3R5ox9nRycmW9zdlwIK+uybIZWZ+L7er7PR1E5fWVjT21TO
-	 He2H9BhuLA7+6ezrrdpA4OHPbsITUrkwt6jQJaMfndO0Xi4sAMsL6kIwt9VIC0fVwLSUq
-	 z2ke3UEUbfVWbnWs4toK3yIBr7CAcOqMqosma0jI/Bxu9cTQP2J2NBM5mVYT/9gxfxg==
+	t=1796351312;
+	b=B8TZLquUl3kxfD0Pq54H+vfUWPxJ5UoriJo4xAA4BAajlKbgEGpc/XUbuMyWt3kFXWpn
+	 qYnaXArPk9O4rCCtCgWOUOZeKdyjGxg3ASa/Oh+lLBygdQfC3KOwstSeiWwySpUcjiLfP
+	 dan36lPgqplcHpoSHFMNhxOSfjNtKzmpZ8AlB68NMpUGP5/AjZIIrxW1b0UoyXmA1Kv6G
+	 UbJbawXlb7P96lkejYuB2EWU8j4FdtaCWgwjsdYHUbK7G2c4WWQ11keUPGr9DTS6dDgQD
+	 Yq5yDSqpznqywX1sGp5CiFxOAXXy2CBzx1OPwcs0rGECb2Z31bGmnhEQNHcgZf1QcIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351310;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FgSYTzpCKUFLomztkxtKT9ShGtidM6g0NWf0qlFcmio=;
-	b=eP0YAq1t4Rk1f1ZTH9MMK/C+o9jyKkmKwzl4L1N4AW+08rVyI3dnVK0AlxAaeoCHsjXx
-	 Wxeuo79a2G0otEwza607A+cy/ma/rzbYELKOUjOFmeY4dYGE1oZKKVcO4XctdxW3ueKwx
-	 mgXTTAWCWOd+daGEX83N8EbQ6KQHtA7v6Fdcfg6oV+aZ2GtmHC2rHMq6CLZl5tKXrqYLZ
-	 JN9/xYEenkPUJz1AlE0XD6wvtgx4aQNQRIHurgfFH8YRB6mqhKVwvMixq9Uuvjv9+CCxh
-	 HDmCumSmKfdtknXDV+5LVajFgQCq4EJdk3YU+vkKxmNeDPSV28Jy01hCt+d8g+X59sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351312;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=AMQIPzz0vdGk4cqfkfjUcK5rojgYF2NrCdmevzKZaSQ=;
+	b=SXW+cM30RVKuk9XUVO5nWONXahhqRED+cC0o5CHt6TTSPKAOMkCRwNbZtwmBC/YvNz92
+	 cEuqSQgDTKxTy3kdShQ+CTHAiOMprHHcWQu3+8Kl8KRywU+XBNrrDwaDVVGJW7B/6PNVm
+	 dBoAebiw7CCXY6d+T/a0hC9gMd+n2tlNNPgpi+QHonhzKRgr/r2y3zzdZ/YAqZ6km4J5x
+	 MFLn4c3RNp2iBwyWyFALIUBkjFURADu1BAV5hO/xWCnVrC172A0JhdmF0kY129UA03YzU
+	 N/pd1u01kFkq3S+UCO1q4osDcxkXC2I+3OfcoW7TvQPfmg9dl6ATKMQ2773f3uVYx3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i2i+m1cf;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnrJ1XVf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC12B606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC12B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953BD606A681;
+	Fri,  4 Dec 2026 02:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=i2i+m1cf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fg
-	SYTzpCKUFLomztkxtKT9ShGtidM6g0NWf0qlFcmio=; b=i2i+m1cfmaOGBTrmzO
-	ABFnTBy9/h+weqPjHdlEUl0Ynfg1pUmlPD/H6UncwbJOq8qq/XxRthUDrzGJ9TRz
-	Nw10DqtuHAY+bgSnGgO0QhS6LeI8DLAycGNomxXyGZ5YrW8g7+NrRjepb1susLMJ
-	CVITUKUHL2V/SsTWuBNje8hBI=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDXd0UqJRJrnIG1NA--.16457S2;
-	Fri, 04 Dec 2026 10:27:55 +0800 (CST)
-From: albin_yang@163.com
-To: ryncsn@gmail.com
-Cc: akpm@linux-foundation.org,
-	albin_yang@163.com,
-	albinwyang@tencent.com,
-	baohua@kernel.org,
-	baoquan.he@linux.dev,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	nphamcs@gmail.com,
-	shikemeng@huaweicloud.com,
-	youngjun.park@lge.com
-Subject: Re: [PATCH] mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
-Date: Fri,  4 Dec 2026 10:27:54 +0800
-Message-ID: <20261204022754.3602255-1-albin_yang@163.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <axGdI7_BgsQhC54b@KASONG-MC4>
-References: <axGdI7_BgsQhC54b@KASONG-MC4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnrJ1XVf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8941F0092C;
+	Fri,  4 Dec 2026 02:28:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351312;
+	bh=AMQIPzz0vdGk4cqfkfjUcK5rojgYF2NrCdmevzKZaSQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jnrJ1XVfpVUhyQl6YNJ+dbJPq2HWRhtTNmJ22HcajB+mPlye8Z2vxxd3GhWsccgS3
+	 N1P/785PFmPeei4lhNU6qfuOx05yBO3iPHJSiUQ4vBKmDOBQ22bashg/2uY+nSnk1C
+	 9upGRhb2XKKPe0d6cuYBPCFfwEWhz1+BOmN7kyeoCAid6FinjvXPvshtnYX0xnNQq5
+	 KC+2yT1m1LMTHZA+ghxqJ3jMHjRLryxLd9ir5q3+tL0LwtRUYgr3Ax2xGqhG6VQPUj
+	 DoCjc/MQakRHXTqhl8BWbFPZDBaAoO5wC5AsWgp9wklO87QrD7letYLq0PnJQhzyoS
+	 NcH0wegDgG2pA==
+Date: Fri, 4 Dec 2026 03:28:28 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Birk Skyum <birk.skyum@pm.me>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Robert Foss <rfoss@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
+	Saikiran <bjsaikiran@gmail.com>, linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] i2c: qcom-cci: Retry a timed-out first message
+ after resetting
+Message-ID: <axIYw-ZchwsmFUim@zenone.zhora.eu>
+References: <20261201-i2c-qcom-cci-recovery-v2-0-48042f71b624@pm.me>
+ <20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,28 +62,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXd0UqJRJrnIG1NA--.16457S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfU1R6zUUUUU
-X-CM-SenderInfo: pdoex0xb1d0wi6rwjhhfrp/xtbCzguyVWsSJSsOkwAA3I
+In-Reply-To: <20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me>
 
-Hi Kairui,
+Hi Birk,
 
-Thanks for the review.
+...
 
-On Fri, 4 Dec 2026 01:15:20 +0800, Kairui Song wrote:
-> Maybe should be f9e82f99b377?  The per-device lock churn came from
-> 9fb749cd1507, but that version walked swap_avail_head, and full devices
-> are removed from it, so with swap 100% full it iterated zero times. The
-> reported hang needs the start_over/plist_node_empty() restart that
-> f9e82f99b377 added IIUC.
->
-> And maybe need Cc stable?
+> @@ -529,14 +539,14 @@ static int cci_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
+>  		goto err;
+>  
+>  	for (i = 0; i < num; i++) {
+> -		if (msgs[i].flags & I2C_M_RD)
+> -			ret = cci_i2c_read(cci, cci_master->master,
+> -					   msgs[i].addr, msgs[i].buf,
+> -					   msgs[i].len);
+> -		else
+> -			ret = cci_i2c_write(cci, cci_master->master,
+> -					    msgs[i].addr, msgs[i].buf,
+> -					    msgs[i].len);
+> +		ret = cci_xfer_msg(cci, cci_master->master, &msgs[i]);
+> +		/*
+> +		 * A master can stall on the first transfer after a target was
+> +		 * powered down while CCI stayed clocked. cci_run_queue() has
+> +		 * already reset the controller on -ETIMEDOUT, so retry once.
+> +		 */
+> +		if (ret == -ETIMEDOUT && i == 0)
+> +			ret = cci_xfer_msg(cci, cci_master->master, &msgs[i]);
 
-Agreed on both.  I'll move Fixes to f9e82f99b377, add Cc: stable, and
-send v2 as a new thread.
+I think this check depends at what point of a write the device
+stalls: what if the target has already accepted the write, but
+the driver times out waiting for REPORT? Wouldn’t the retry send
+the same write twice?
 
-Thanks,
-Wei Yang
+Andi
 
+>  
+>  		if (ret < 0)
+>  			break;
+> 
+> -- 
+> 2.56.0
+> 
