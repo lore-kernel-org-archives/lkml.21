@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419123;
-	b=bR7rzYtIshV92NLlJG+1DOSUtotq0nH6nbBDnwElT5tI3dsu9riBKbUC6TjT07L/45fq
-	 XD7LVFQ+ii6zE870XO7YgRDk1tKtaKBF4/jfmK4Xv+FmIy+AI4UG/z1hxfuHkButgDa7o
-	 CqFzedW0PAZppxl7uHMEegXlS3MzKq8NDxL+gv8stdSMfIeeSZjJiSTr3zxYcqd+yzuop
-	 I4PnODwRTBGw0UjU8Xdd5orDboOZdeh7THO7nVUJB/0Gm4FiYZ3vWHVLaYZxESOwUqRKg
-	 oyzQ6+pxzc2webmR3ySLi4T7WXD8aZ30u5URqEmD9t349HLyYlr1sml4lTjVoZPdRrg==
+	t=1796419163;
+	b=3EoioIhaT+re2vw//+y3Pqc1NXskxlDxNTLKSLRDex9bH0HZVHztE36860p518QdG3qn
+	 rzLEq2ajQ4bdP3FH/lnQaH1v1BpzA9HNI5/d6sjbhSND63KwNY8/Qt3AbVRc0mlKjnueE
+	 2Sfp7kbqyyhd5chiMT5CrKPk/OFbvipRlGBy4xfvvgpEhZqfo1osF4aUUNciouuJrI1j+
+	 pd4UXTTrR77QYwnGodMISs47iw0Cq25KA01HBhwSW/eMXRV+YJAtCQbUZ7YP3vsRfVk8Q
+	 uHSso0/wMjRVPtPiqaS7W7So2lK3HPETYsO5y0qNon/yivY+rjpnWFzq2tIUGrUf0rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
-	b=uqkd8Np5M8B7tgFwLCuEV6n2xJPQcQXB8lNo+z106z2uKud5D+GUR4qIiy2B/8NXnaDw
-	 k/JYVn2z8z9qebfZc8j4rJ+0/e4XZzm9/XuXrwBJds743h6tkBprKUqNqpb1BqJ0gfzcv
-	 qVwTioAyk4cN0TMY0hxlUSApamcHaHyQMDoLYn2C9bZPxK6PHhksVNN661cjoIkbK84ht
-	 gMz2eJkxg7OWqVxm3Gp09iRjpjlAV67inOSxMurM+XynK8v0XqjcGI0rKRU3367686QfY
-	 9f7q53jaP423W9hfUa3b+Ru7cCdaLZNdIPb6izOeEGLkVZ7ynUWhL2Ep+ADb8KiDVnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419163;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=wQOgbfv1o7kp052JkD4UQZPjVK/Hls/UrpTC/T/P77g=;
+	b=rhSxu17AIlie+sNaapnxp25Pj/kyYepx1Tj55QSdvWk1hJASKohNKP7mImnFYBWS9887
+	 iImlt7DMNZdp9TcCJRBe/WS+kjKviq/MghIjU7egbqlUHOnlDZPzOseft663WkPcvGfPF
+	 w4Gl5QSPy2vOge63Ocqi9tpKHrMNttgp7sxsOXgWjB9fIyjETE5DjPigq8hneGkoSIGzt
+	 G5NFkHsDvy7a3BFGhFop95rmHrCvxGvKzXRxe2bHAVM6xds/FOMNLdeUsP3ft2uNSfPzZ
+	 CLELFAVySxK2xijFrQG4Xxw+G3SuJlpUKViU8Ik9qNOtcPLOhCdizMkZVKGygO+AAJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TMhUlrqC;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=y1wC5Plp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jA1EXW7e;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE1E606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE1E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06210606A32D;
+	Fri,  4 Dec 2026 21:19:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06210606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TMhUlrqC
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso2085226eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:18:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796419121; x=1797023921; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
-        b=TMhUlrqCs9oRWtX+SGoBkfzC75KJqx0jnvs49ukYI7jWBOhDgXOz2pzQF8woJ4BB6O
-         lFCrtJ/M5+76xuotMqChT6jVThiCp4dXA/EUFVXk/el7MF5GiXuV5zPFD687blkL0vie
-         H8zafYmFKwzQq6QDRPZZ/HVLHwiRSxBCqHJUPHV6vnMnBJ+07vmdvXvGRuM3ZWgAjP94
-         UdNnCIQU63goLZrkHFme7o2jKxhB6j24daSLkIe1e/ekfDJy2jG9QP/86fSt/9uHJh32
-         97+o8MGJLXDHWzWfYLEp78sIpI3tTffdGzTYI8ztYTbezaXOwBxI+N15RX/pVar+1SNU
-         XGPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796419121; x=1797023921;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wh//Vls+IN6W8jpN/kkKt9F3h8PBG+VdjnVePEgYn4M=;
-        b=xTPrLikbWd4p2UHmHl802FrH2OjFVHD+vwoa1nUhZVC0fZuzBXiJ3s9JDpMr+9yz9x
-         qKlej4wS8ULWsThEMWwBeo+8NzC6ev6yspu+tf4HC7eNXKkaiBivKuhrYP3Yfr5spTQd
-         FlWAwaGHU+ectQU/hzNQRtEyc7/a7dIyg319CGkd+2Gp19JP+idtsZs75PyrwnuRGQn5
-         nIIltzTl1Go2rN+5ttYXRGk3520FRsLor+DxWaWYCSd8mfnk/VxoV3SimKphzw++5qaA
-         aZiAaisjFFMvy1goH3iv0qRGTuuqsHSAvKyjlNnGsTOD3YfAXdp0sgKuCJH3ZAvXJgdQ
-         ocnA==
-X-Forwarded-Encrypted: i=1; AL+hErGHMcuxo65E81CDE+RpfHtp37M3oHkQf+aE5KPwrikCPZwFmwvcDNIrspIy84QlBJrMfaEPTDR6mMsYRHU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLN6UHWeeNtoghljGdC1ltqH0dlYikB+tFC5BIgSAAJZtXTe1n
-	8LVL7FvvdLeYR7YaqS/7aEggb9ZymBQVl8eVAx4BJOxvQZke+KLLMmJWfiQYmafVDjRtVQMkrUZ
-	2gY3XzPGyKA==
-X-Received: from dybgo28.prod.google.com ([2002:a05:7301:259c:b0:386:d2ec:161a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:42cd:b0:369:fa21:ba0b
- with SMTP id 5a478bee46e88-387521f20e1mr2841407eec.33.1796419121172; Fri, 04
- Dec 2026 13:18:41 -0800 (PST)
-Date: Fri,  4 Dec 2026 13:18:37 -0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=y1wC5Plp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jA1EXW7e
+Date: Fri, 04 Dec 2026 21:19:17 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796419159;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wQOgbfv1o7kp052JkD4UQZPjVK/Hls/UrpTC/T/P77g=;
+	b=y1wC5Plpx/kgGyW29eJatfCjA7hM/n0H7ipTmPHldq2F9VNZZBHBlSccotS0CDgtUbMBoH
+	xaFYVgCaFG1FYzh2m8EJI74GRoQl93Kk2l441N9FFwf7XUVjlDZdQfcaOGSFCy9OoZeZDA
+	cHeo9lCCb0wwUB5XWpUqgQH+NImbadapTbOhnHRYDuPPNdUm2ZtINh/gxLtwMpbNE1VJfG
+	af7GKF1/amWkrp72SuU5MFHwfEthz4OwLR8rSL6S6oaP7pRL/BavbVDkW+szx77QzkPt5M
+	5mhyglZ3eFxvRbSDZdh2XjmhbGCbQGJeMar8h5UUZzf5TVx/6wK7T8K50Aeong==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796419159;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wQOgbfv1o7kp052JkD4UQZPjVK/Hls/UrpTC/T/P77g=;
+	b=jA1EXW7eYdprw2nWl3INd6mADQJ6N582Vo2xj/B7Wc4leE1o6mQv/44HBJui/7M4pkCjKu
+	NtjlfK+5KZrT+ZDA==
+From: tip-bot2 for =?utf-8?q?Beno=C3=AEt?= Monin <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] time/sched_clock: Call
+ enable_sched_clock_irqtime() with IRQs enabled
+Cc: "Chen-Yu Tsai" <wenst@chromium.org>, benoit.monin@bootlin.com,
+ Thomas Gleixner <tglx@kernel.org>, Herve Codina <herve.codina@bootlin.com>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261113-sched-clock-might-sleep-v1-1-e11e404fba10@bootlin.com>
+References: <20261113-sched-clock-might-sleep-v1-1-e11e404fba10@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,72 +78,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204211837.4039719-1-irogers@google.com>
-Subject: [PATCH net-next v2] net: pse-pd: pd692x0: Return FW_UPLOAD_ERR_RW_ERROR
- on I2C send failure
-From: Ian Rogers <irogers@google.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, Kory Maincent <kory.maincent@bootlin.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Message-ID: <179641915733.2082270.11716388502820703590.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-pd692x0_fw_reset() and pd692x0_fw_write() both return enum fw_upload_err,
-but return the raw negative errno from i2c_master_send() on two error
-paths (sending "RST" and sending 'P'), unlike the other I2C error paths
-in the same functions which return FW_UPLOAD_ERR_RW_ERROR.
+The following commit has been merged into the timers/core branch of tip:
 
-Return FW_UPLOAD_ERR_RW_ERROR on both paths so the firmware upload core
-receives a valid enum fw_upload_err and reports "read-write-error"
-instead of logging an invalid error code and reporting "unknown-error".
+Commit-ID:     08ae43ac43019abf1161e75db98075ee1f20f052
+Gitweb:        https://git.kernel.org/tip/08ae43ac43019abf1161e75db98075ee1f2=
+0f052
+Author:        Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+AuthorDate:    Fri, 13 Nov 2026 17:40:09 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Fri, 04 Dec 2026 22:16:34 +01:00
 
-Found with Clang's -Wimplicit-int-enum-cast on an x86_64 allyesconfig
-build and confirmed by reading both functions; Gemini helped audit the
-warning and draft the patch. The issue was not triggered at runtime and
-the patch is compile-tested only (LLVM=1 W=1 -Werror) because PD692x0
-hardware is not available.
+time/sched_clock: Call enable_sched_clock_irqtime() with IRQs enabled
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+sched_clock_register() disables interrupts with local_irq_save() and
+calls enable_sched_clock_irqtime() before restoring them.
+
+With CONFIG_IRQ_TIME_ACCOUNTING, enable_sched_clock_irqtime() calls
+static_branch_enable(). With CONFIG_JUMP_LABEL and CONFIG_HOTPLUG_CPU,
+this takes cpus_read_lock(), which eventually calls might_sleep() from
+percpu_down_read_internal(). So with CONFIG_DEBUG_ATOMIC_SLEEP the
+following is reported:
+
+  BUG: sleeping function called from invalid context at include/linux/percpu-=
+rwsem.h:51
+  ...
+  Call Trace:
+  ...
+  [<a8000001008ad9c4>] __might_resched+0x3ac/0x3d0
+  [<a8000001008598b0>] percpu_down_read_internal.constprop.0+0x30/0x1b8
+  [<a800000100af5ddc>] static_key_enable+0x14/0x30
+  [<a80000010099b600>] sched_clock_register+0x2a0/0x370
+  ...
+
+Most callers of sched_clock_register() are early init functions,
+for which might_sleep() stays silent because system_state is still
+SYSTEM_BOOTING. However, platform drivers such as timer-nxp-stm,
+timer-ti-dm, timer-mediatek and timer-rzn1, as well as the mips-gic-timer
+promotion work, call it later, where the warning is reported.
+
+Only the sched_clock data update requires interrupts to be disabled.
+Enabling IRQ time accounting only flips a static branch, so restore
+interrupts before calling enable_sched_clock_irqtime().
+
+Fixes: 2707745533d6 ("time/sched_clock: Disable interrupts in sched_clock_reg=
+ister()")
+Reported-by: Chen-Yu Tsai <wenst@chromium.org>
+Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Tested-by: Herve Codina <herve.codina@bootlin.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261113-sched-clock-might-sleep-v1-1-e11e404f=
+ba10@bootlin.com
+Closes: https://lore.kernel.org/lkml/20261109095036.GA722431@google.com/
 ---
+ kernel/time/sched_clock.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Notes:
-    v2:
-      - Target net-next and drop the Fixes tag (Kory Maincent).
-      - Restrict the patch to the two return statements in pd692x0_fw_reset()
-        and pd692x0_fw_write(), dropping the unrelated enum conversions and
-        pd692x0_fw_recv_resp() change (Kory Maincent).
-      - Simplify the commit message.
-    
-    v1: https://lore.kernel.org/r/20261119171014.1534691-1-irogers@google.com
-
- drivers/net/pse-pd/pd692x0.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-index 667e0b818811..665c1aaea981 100644
---- a/drivers/net/pse-pd/pd692x0.c
-+++ b/drivers/net/pse-pd/pd692x0.c
-@@ -1524,7 +1524,7 @@ static enum fw_upload_err pd692x0_fw_reset(const struct i2c_client *client)
- 		dev_err(&client->dev,
- 			"Failed to reset the controller (%pe)\n",
- 			ERR_PTR(ret));
--		return ret;
-+		return FW_UPLOAD_ERR_RW_ERROR;
- 	}
- 
- 	timeout = msecs_to_jiffies(10000) + jiffies;
-@@ -1660,7 +1660,7 @@ static enum fw_upload_err pd692x0_fw_write(struct fw_upload *fwl,
- 		dev_err(&client->dev,
- 			"Failed to boot programming mode (%pe)\n",
- 			ERR_PTR(ret));
--		return ret;
-+		return FW_UPLOAD_ERR_RW_ERROR;
- 	}
- 
- 	ret = pd692x0_fw_recv_resp(client, 100, "TOP\r\n", sizeof("TOP\r\n") - 1);
--- 
-2.56.1.915.g69d5ec7298-goog
-
+diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
+index f3aaef6..b4e317b 100644
+--- a/kernel/time/sched_clock.c
++++ b/kernel/time/sched_clock.c
+@@ -238,12 +238,13 @@ void sched_clock_register(u64 (*read)(void), int bits, =
+unsigned long rate)
+ 	pr_info("sched_clock: %u bits at %lu%cHz, resolution %lluns, wraps every %l=
+luns\n",
+ 		bits, r, r_unit, res, wrap);
+=20
++	/* Restore interrupts now as enable_sched_clock_irqtime() might sleep */
++	local_irq_restore(flags);
++
+ 	/* Enable IRQ time accounting if we have a fast enough sched_clock() */
+ 	if (irqtime > 0 || (irqtime =3D=3D -1 && rate >=3D 1000000))
+ 		enable_sched_clock_irqtime();
+=20
+-	local_irq_restore(flags);
+-
+ 	pr_debug("Registered %pS as sched_clock source\n", read);
+ }
+ EXPORT_SYMBOL_GPL(sched_clock_register);
