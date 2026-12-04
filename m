@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364432;
-	b=nQy5zEhMiL3v++9RjEzy7xrHiBCR/Nw5ANRlsjXh4jWEdUtTPzyTNeSowETZnJ83rtuk
-	 prk9OmPZu8w94kzdNSUV5r3YmT3CAYUUSikGMzSOcbko3CKRpusU6OWKPbjJKhSiQnuwv
-	 f8Kl28ZNf5xAy9c5K+oVRN7v12XRocFqHpD6/00fGLkd5lFp5JEJ6NQ7VfgIap6nDFdeG
-	 +0CB0NKXCeeQtkn8t3HRGMSV1eOiqz7zySk8/R0IKuGsEHoJ1Uoiq1KuJOCE3IlRHHvFN
-	 ZbWdyVBpr+IULEwdMeI7P+Jw0Xo4S+ZbYmB82lSofTwDZhJLuWteiiGPmy/gCPDu9fA==
+	t=1796364476;
+	b=VMC4hsz1Vt/LtA+k+yEp62YGBUe2ZM0XOmKPp5UHlArssV2uFoK1oa45obA1yMeqUYux
+	 XzVYl/nEOPL6Ww2Eh7OBtFQdfJgo02BTdkHddyXRP0i7c53blQdymMMLWBMRwoO6kRpKs
+	 Z+BIJyFBvh8y0v18eL5bVPBfQQzDQGeMn4MMbNThOeCuhHiB14S/4gtl6YcLl2UIiGv9b
+	 D3cRwH7FQyBroSvi5WX/jDgz40jgPy8gzyG3uAnwgu1z9x022TxvZ7IEBXSSRmPnszPzO
+	 7hsvpuw7H6ExIvZzwXLFUhNODK4IYzCcPBoJPdS6/oePy1hThiIG8CNONNin8ym8iyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364432;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=D5dO8H0JYxu6aFsl/HnwgtW8r0lv2QpOMf3VzNzbERA=;
-	b=FTqfZ5rJOPPy17qKy0eGWWH1gQBxu5fcBAZjYQz4crUbL5NvnGDXYcxIB1dAYj1qiEhI
-	 JtB3CPY2x5cG2b2wvwQHFcmZM9sVP+hI9DHf4xLJpXDiewWiEeaKU06wVAg3828+yk2r4
-	 /z4t8/3X2J/5lHbWho0BPWtMOqr8YKXaieCxMUHMjJ9zRCuqNEHaaHutnN7EUMPVMm/yu
-	 /LQnPzyocPNj02FmijfzEM2s0aStoAbN87RvGZgvKeiOFRYgFVBa51F47jTCqeoFDcXeR
-	 s0pCuwLIsnnFQX/qRgWmy70b/CiWP6YiKIsrKebLbrWde74XuaNaCjsqT9J9zWLcJ5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364476;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+	b=PYZ4F4vxwyvsqf10EvHPUBVWdpGLJAjjgKJPevZLI2RzqBomO09Otih0zfCccLRvvUc1
+	 i8vAAMfssavuxlBsljArJngxD9KJ44fzSNtn7rHs7LFZu6LykmxOQBnsL/EoccqKr7jFT
+	 skuAp0R+vyfevRCd7WmMcwOMnEnnI2CcfahuiPDFuOn2vBZSeGsEW6bqaVy/bVRSsQaxS
+	 ylxKU0Sul3S4sAzVaY5H18qWMRJDPAWOjn+31E0PjxCG6JoshkKxL9KktMkUbVBeIGPbL
+	 i0X3aQTE/59eh/dWdj3S2JAbykgnpR66K5SgsH6nXTPQycctUgWq9B5hxwiCUoiCWYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kH2ug1Gq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh;
+	arc=none smtp.remote-ip=91.218.175.195
+Received: from mta0.migadu.com (out-195.mta0.migadu.com [91.218.175.195])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024B6606A330;
-	Fri,  4 Dec 2026 06:07:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FAD606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62FAD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kH2ug1Gq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CF801F000C2;
-	Fri,  4 Dec 2026 06:07:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364431;
-	bh=D5dO8H0JYxu6aFsl/HnwgtW8r0lv2QpOMf3VzNzbERA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kH2ug1GqLjukJdjpBgKIA1TINvEmoNbjGsdiU3+xw7+XCvxN/XKq11OAizj9ZNWHR
-	 v/jIP9cXJ2F8bbi3z1MYX88Ir+pa/AHfank37GnJONL7WjqtznkKm4hZRrKwKpvHPj
-	 odOnXr9imJGZvjXpG1NqFUENDQ9gItyT8M0/4q+fw5Am5xqPAQ/eXuoKyAxJ4eLsCi
-	 05Fg4Rn+ZLgpnXx4jmt22RivftPCHPOZzHLjp11GbwCEdupmfnhlSDvIfvwGeyLG6L
-	 rLGu1VsfxP6hzZyO/bmV5M+xsqA756KdCvP5ATh8mGDeRq1EHTZ/8mph+zQ//0ymKt
-	 tvsX/eT8D8LBg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v3 3/3] tracing: Fix deadlock and UAF when rmdir races with backup autoremove
-Date: Fri,  4 Dec 2026 15:07:08 +0900
-Message-ID:  <179636442838.1289712.13795618409820116708.stgit@mhiramat.c.googlers.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-In-Reply-To:  <179636440238.1289712.8372580891085333773.stgit@mhiramat.c.googlers.com>
-References:  <179636440238.1289712.8372580891085333773.stgit@mhiramat.c.googlers.com>
-User-Agent: StGit/0.19
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gRkDn+eh
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oj7ttRfr76Nva7TAkaGYKcQ1y2/49N5c7qpVNFIACOE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364473; v=1; x=1796969273;
+ b=gRkDn+ehic6C+/MGaIdga1iFdRJfxzAiBoJLzBtaCk8N5u1qq7Rlxh+GjHqKHmnli6E0Slh1
+ k6BRyIrXIxQxZed9CwjHhmUZLEQxv73tWnv0KfuQhHgMfVaha4v9SCOofaHtSCHDFFjCKVAnO8r
+ foW8V4Unj/xteCmDlizIEeGk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 344330138389be0e;
+	Fri, 04 Dec 2026 06:07:52 +0000
+X-Mizu-Trace-ID: 344330138389be0e
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,194 +57,133 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 03/35] mm/hugetlb: restore the reservation when racing
+ with another reservation
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:07:28 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <0A765535-0FF3-4E75-9DBB-A2F5EF95D586@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-3-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-__remove_instance() is called with event_mutex and trace_types_lock held
-and calls trace_array_cancel_autoremove(), which invokes
-cancel_work_sync(&tr->autoremove_work) when work_pending() is true.
-However, trace_array_autoremove() calls trace_array_destroy(), which
-acquires event_mutex and trace_types_lock.
 
-When a manual rmdir (or trace_array_destroy()) races with a queued
-autoremove_work, this creates two bugs:
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> When we fault in a folio in a shared hugetlb mapping at an index that =
+is
+> not reserved yet, alloc_hugetlb_folio() can race with
+> hugetlb_reserve_pages() reserving that index, for example, because
+> another process mmap()s the same file without MAP_NORESERVE.
+>=20
+> vma_commit_reservation() will then find the racing reservation in the
+> reserve map after allocating the folio, and we consume that =
+reservation
+> instead: we return our subpool charge, drop a global reservation and
+> uncharge the cgroup reservation of the folio. However, we don't set
+> HPG_restore_reserve on the folio.
+>=20
+> If we then hit an error before the folio gets added to the page cache,
+> restore_reserve_on_error() assumes that alloc_hugetlb_folio() =
+performed
+> the reservation in the reserve map and removes it, and =
+free_huge_folio()
+> doesn't restore the global reservation. The reservation of the racing
+> mmap() is then gone, and a later fault at that index can fail with
+> SIGBUS.
+>=20
+> Reproduced by artificially delaying alloc_hugetlb_folio() right before
+> vma_commit_reservation() during a failing UFFDIO_COPY, while another
+> process mmap()s the same file: once all unreserved huge pages are in
+> use, that process gets SIGBUS when touching its page.
+>=20
+> Let's fix it by setting HPG_restore_reserve, so the error path keeps =
+the
+> reservation in the reserve map and free_huge_folio() restores the =
+global
+> reservation. On success, adding the folio to the page cache clears the
+> flag.
+>=20
+> This has low urgency, as it requires an error after racing with =
+another
+> mapping reserving the same index.
+>=20
+> Fixes: 33039678c8da ("mm/hugetlb: handle races in alloc_huge_page and =
+hugetlb_reserve_pages")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-1. ABBA deadlock: if the worker dequeues autoremove_work between
-   work_pending() and cancel_work_sync() and blocks on event_mutex,
-   instance_rmdir() blocks forever inside cancel_work_sync() while
-   holding event_mutex and trace_types_lock. Lockdep also flags the
-   circular dependency:
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-   WARNING: possible circular locking dependency detected
-   repro_rmdir/89 is trying to acquire lock:
-   ((work_completion)(&tr->autoremove_work)), at: __flush_work
-   but task is already holding lock:
-   (trace_types_lock), at: instance_rmdir
-
-   Chain exists of:
-     (work_completion)(&tr->autoremove_work)
-     --> event_mutex --> trace_types_lock
-
-2. Use-after-free / ABA race: if autoremove_work has already been
-   dequeued (so work_pending() returns false) and is waiting on
-   event_mutex, trace_array_cancel_autoremove() skips cancellation and
-   __remove_instance() frees tr while the work item is still executing
-   in the worker. If another trace_array is later allocated at the same
-   address before the worker acquires event_mutex, trace_array_destroy()
-   could also destroy the wrong instance.
-
-Remove trace_array_cancel_autoremove() and let trace_array_autoremove()
-exclusively destroy tr once tr->autoremove_queued is set. Consolidate
-trace_array_destroy() and instance_rmdir() so that if tr->autoremove_queued
-is set, they release the locks, wait for autoremove_wq to flush, and
-return -ENODEV (avoiding double dentry removal in vfs_rmdir()).
-
-Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v2:
- - Consolidate trace_array_destroy() and instance_rmdir() via
-   try_remove_instance() and drop nested scoped_guard().
- - Keep returning -ENODEV after flush_workqueue() so vfs_rmdir()
-   does not run d_delete_notify() on an already-removed dentry.
----
- kernel/trace/trace.c |   82 +++++++++++++++++++++++++++++++-------------------
- 1 file changed, 51 insertions(+), 31 deletions(-)
-
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 918cc463b23f..bfe405f1fbe9 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -575,11 +575,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
- 	tr->ring_buffer_expanded = true;
- }
- 
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove);
-+
- static void trace_array_autoremove(struct work_struct *work)
- {
- 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
- 
--	trace_array_destroy(tr);
-+	__trace_array_destroy(tr, NULL, true);
- }
- 
- static struct workqueue_struct *autoremove_wq;
-@@ -594,16 +597,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
- 	}
- }
- 
--static void trace_array_cancel_autoremove(struct trace_array *tr)
--{
--	/*
--	 * Since this can be called inside trace_array_autoremove(),
--	 * it has to avoid deadlock of the workqueue.
--	 */
--	if (work_pending(&tr->autoremove_work))
--		cancel_work_sync(&tr->autoremove_work);
--}
--
- static void trace_array_init_autoremove(struct trace_array *tr)
- {
- 	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-@@ -8947,7 +8940,6 @@ static int __remove_instance(struct trace_array *tr)
- 			set_tracer_flag(tr, 1ULL << i, 0);
- 	}
- 
--	trace_array_cancel_autoremove(tr);
- 	tracing_set_nop(tr);
- 	clear_ftrace_function_probes(tr);
- 	event_trace_del_tracer(tr);
-@@ -8977,39 +8969,67 @@ static int __remove_instance(struct trace_array *tr)
- 	return 0;
- }
- 
--int trace_array_destroy(struct trace_array *this_tr)
-+static int try_remove_instance(struct trace_array *this_tr, const char *name,
-+			       bool from_autoremove)
- {
- 	struct trace_array *tr;
- 
--	if (!this_tr)
--		return -EINVAL;
--
-+	/* Making sure trace array exists before destroying it. */
- 	guard(mutex)(&event_mutex);
- 	guard(mutex)(&trace_types_lock);
- 
--
--	/* Making sure trace array exists before destroying it. */
--	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
--		if (tr == this_tr)
--			return __remove_instance(tr);
-+	if (name) {
-+		tr = trace_array_find(name);
-+		if (!tr)
-+			return -ENODEV;
-+	} else {
-+		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-+			if (tr == this_tr)
-+				break;
-+		}
-+		if (list_entry_is_head(tr, &ftrace_trace_arrays, list))
-+			return -ENODEV;
- 	}
- 
--	return -ENODEV;
-+	if (!tr->autoremove_queued || from_autoremove)
-+		return __remove_instance(tr);
-+
-+	/* Return positive to flush autoremove work queue */
-+	return 1;
- }
--EXPORT_SYMBOL_GPL(trace_array_destroy);
- 
--static int instance_rmdir(const char *name)
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove)
- {
--	struct trace_array *tr;
-+	int ret;
- 
--	guard(mutex)(&event_mutex);
--	guard(mutex)(&trace_types_lock);
-+	if ((!this_tr && !name) || (this_tr && name))
-+		return -EINVAL;
- 
--	tr = trace_array_find(name);
--	if (!tr)
--		return -ENODEV;
-+	ret = try_remove_instance(this_tr, name, from_autoremove);
-+	if (ret <= 0)
-+		return ret;
-+
-+	/*
-+	 * Wait outside event_mutex and trace_types_lock for
-+	 * trace_array_autoremove() to finish destroying this instance,
-+	 * then return -ENODEV so vfs_rmdir() will not run d_delete_notify()
-+	 * on the dentry already removed by tracefs_remove().
-+	 */
-+	flush_workqueue(autoremove_wq);
-+
-+	return -ENODEV;
-+}
- 
--	return __remove_instance(tr);
-+int trace_array_destroy(struct trace_array *this_tr)
-+{
-+	return __trace_array_destroy(this_tr, NULL, false);
-+}
-+EXPORT_SYMBOL_GPL(trace_array_destroy);
-+
-+static int instance_rmdir(const char *name)
-+{
-+	return __trace_array_destroy(NULL, name, false);
- }
- 
- static __init void create_trace_instances(struct dentry *d_tracer)
-
+Thanks.=
