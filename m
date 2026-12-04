@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397192;
-	b=rUkGTvzjHrRxp+fJS04idfqN3+03tINJt4ldi1y60WQ6tsBX22wSI7GJuTRd4eqVLoLv
-	 yh5WbH06nsIJrYX5ymcKyJ/+/KxPqL0MJ66IjbcWJMB8uu9HK7PnpjDAyQ6BwS5obEnfV
-	 3q1bHUC5UjKYEEzZNUTnxsz+Ch5DKaqQbKqmYTLeA7AujnKvg4i+c8Cpii+CYyysJ021o
-	 kvoqz7CSEC7vayJg+oFhREzunX3JQrbaUh5hNszpt9eRDiAcOnWJcdIbhwG2R3BtqUy4g
-	 UcaRHVISOBe1WCG1qjTj1UYUKIFextfIs+yr9mxJYBBkdvavGsnl3hn6W7L41G4JnIQ==
+	t=1796397243;
+	b=c2Er/lt8BGzhJ/Nm3veZ79Kl1CzuqV7Rc5eue3DhHsXndR7dhpQdIlrGeqRBmaBSm05p
+	 gjN4qPvACc5ft6+PD6AgI00sm/HjXWQWd+fTBi4VwQU8KphJW5juNWUmwg2Fg6X/Y4Q4+
+	 j8BIZ9DpBfdCf+evJDL9xE8TTNad9WRJ/USFKblyFAL/bl1/1+GIClHGRUHBY5jUgypu4
+	 9GBZ6sHkj8T1GVGR/aZUifq0yGaS6sPQD46KZrLE9b3wyZqfblyWAeViEWQWdxgyAeaPM
+	 3d7HYixWMllF3fjPI3xGkBFKcYQnu0uc+/u8SOAE3Om3K5gQv3gvNtZAXcEDVrgwE6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397192;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xppEgpoPTVn1bu+P83GI7eAXDmuvpuGnHFgHFWQDCkQ=;
-	b=3EhT1T7G7Af4d2YrSiZ++gJksoB/SWcpf5GHwXLkLLzH73pYMIoaH23z4C9phziMc/VA
-	 G8wtD+jFvftWBnXJtyU55HabyL+7LIL+f6Eu31Bn9CtkMB1iREvktz1cwt9+7NVw54P22
-	 aux7jhpgavGUw/eJU3vxamdFnxRg4DckWg3itpKycPNiZgNcas/rUftLC2si0jo/YeHu/
-	 ICSZ6YE2ZEHbcJdbMJF3S9NWEtF6q4o9lTR3CoL5hyp+G2vFNeaTNfkgQtE/RvKYMIDOr
-	 +zxTciCCaZa5WKPUR0RxESz5IeeoRCbatEfEmrfKPSZKa83jk4kjEH+GiAK7YzfQ7vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397243;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ro3Tm6yNJRTcZsNRWEOdD9y3lKJERLZ1nD/kvOhpKd0=;
+	b=yzAn2wwgtCLgih1yP77o9VIA/0/JF9zzZfkexE643FNmm25ygfFmTD+9eV9h0Lx3c9Ac
+	 R29hcXIb8uBziiAd/rtM/xBF/IRjgJz7ZuB2JndX1m3nMeR8TmBp+CtQ5oVVZS96Fsnlp
+	 hLkZcm93GU2GCX08FCUd2VN0kJtFPSlRL2o5wpv0L2GOhSolQGDY09dGzN0j6718bUptW
+	 Qd8rKdUPrN4iWm3joQPkWYD7lVntLuFClwUcoU/XAiBvEa9teZfYDzc0C/n514bUOTG4Y
+	 oVcj5KyzZovwWcZaK3sDqlObNsFi+36FDuIirMBhVAM6b6J81anYrCD71IJGKuUj41w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SflMvjZP;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwCvrhD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAFA606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FAFA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07058606A322;
+	Fri,  4 Dec 2026 15:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SflMvjZP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=xppEgpoPTVn1bu+P83GI7eAXDmuvpuGnHFgHFWQDCkQ=;
-  b=SflMvjZPyWHYtGrkj2GQdD+M4YXTJB7gkCiwkD/CpPFH4u/3RgNoQExd
-   BIqVlVXf4AzUkJ3C+jEY+2HLPNZ2lIN4fmSHf71eBeJFLRBjVRmCPKepI
-   W9pHlFWg5LiVIZN7LkUa95MWFYk1f30Uh4zj4IcaRBecesKvKaJSd3HZV
-   Q=;
-X-CSE-ConnectionGUID: v9NbCoOhTuaq/wJYMjMk3g==
-X-CSE-MsgGUID: e5/3DGgLRoKBsizo+hwZBw==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,78,1794870000"; 
-   d="scan'208";a="164792517"
-Received: from nr-lil-536.grid5000.fr (HELO gros-110.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 16:13:00 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Tim Chen <tim.c.chen@linux.intel.com>,
-	Barry Song <baohua@kernel.org>,
-	"Gautham R. Shenoy" <gautham.shenoy@amd.com>,
-	linux-kernel@vger.kernel.org
-Cc: Barry Song <song.bao.hua@hisilicon.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH] sched/topology: Fix sd_share_id of CPUs without a cluster domain
-Date: Fri,  4 Dec 2026 15:52:54 +0100
-Message-Id: <20261204145254.145557-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwCvrhD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB9E1F00931;
+	Fri,  4 Dec 2026 15:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397242;
+	bh=ro3Tm6yNJRTcZsNRWEOdD9y3lKJERLZ1nD/kvOhpKd0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lEwCvrhD0TYq/ew+oMCWeKaPWrjK8M848d0ySfZnLP6hprWT1D39BhoO//JtXGufi
+	 CWMsN7YFvckm8vvd6AVDwb+ol1MxuarX8AuCLEycQWOFTx91VqSsXEiG21PKAWwaft
+	 Kh0CGWMb80SObXETr0O0DjzW+xuKNlf30kXnLI1JFlveXY2btEUppmFzSOb74fd+zg
+	 ggGi5dR/tcM2q+H9o5e53DBZ10e+LaE060/aleMb+6pbKJn0mkam1PKlljv5m9GfHL
+	 pBUs2i9RxADF1X33QigP6TsC8ZmfZnCs3kBDiOA8gGP0Y1QsCwgf1wGpYmA+i9VB1s
+	 e5j/AqW+XPSpQ==
+Date: Fri, 4 Dec 2026 09:14:00 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Gary Yang <gary.yang@cixtech.com>
+Cc: neil.armstrong@linaro.org, linux-phy@lists.infradead.org,
+	mani@kernel.org, linux-arm-kernel@lists.infradead.org,
+	fugang.duan@cixtech.com, krzk+dt@kernel.org, Luo.Liu@cixtech.com,
+	devicetree@vger.kernel.org, conor+dt@kernel.org,
+	linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	vkoul@kernel.org
+Subject: Re: [PATCH v9 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Message-ID: <179639723952.3252837.11488581653328622290.robh@kernel.org>
+References: <20261204113906.563606-1-gary.yang@cixtech.com>
+ <20261204113906.563606-2-gary.yang@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,107 +61,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204113906.563606-2-gary.yang@cixtech.com>
 
-When two CPUs have the same sd_share_id, the CPUs should share their
-resources. If a CPU has no cluster domain, the id falls back to the
-first CPU in the LLC. This id is only used by cpus_share_resources(),
-whose callers check sched_cluster_active first. The current
-implementation has two issues.
 
-First, if a CPU has no cluster domain but there are clusters in the
-same LLC, the id may be the same as that of one of those clusters.
-Consider the situation (CPU 7 is isolated/offline):
+On Fri, 04 Dec 2026 19:39:05 +0800, Gary Yang wrote:
+> Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+> provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+> a USB Type-C port; consumers select the part they need with a PHY type
+> cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
+> 
+> The PHY performs Type-C plug orientation switching and USB/DP lane
+> muxing in hardware and is therefore described with the properties of
+> the common USB switch binding. The plug orientation is switched through
+> the S5 system controller, identified by the "cix,s5-syscon" phandle
+> followed by the PHY instance index.
+> 
+> Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+> Signed-off-by: Gary Yang <gary.yang@cixtech.com>
+> 
+> ---
+> Changes in v9:
+> - Separate the port descriptions with blank lines, as requested in the
+>   v8 review.
+> 
+> Changes in v8:
+> - Rename the system controller property to cix,s5-syscon, after the S5
+>   system controller it points to. The previous name read as if the PHY
+>   node referenced a syscon of its own.
+> - Drop the redundant type of the orientation-switch and mode-switch
+>   properties, which the common USB switch binding already defines.
+> ---
+>  .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 150 ++++++++++++++++++
+>  1 file changed, 150 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+> 
 
-  CPU                    0   1   2   3   4   5   6   7
-  L2 (hardware)         [------][------][------][------]
-  cluster domain        [------][------][------]
-  LLC domain            [--------------------------]
-  sd_share_id (current)  0   0   2   2   4   4   0
-  sd_share_id (patch)    0   0   2   2   4   4   6
-
-Second, if the L2 cache of a CPU is shared only by SMT siblings, the CPU
-uses the first CPU in the LLC as sd_share_id, because the cluster domain
-degenerates into the SMT domain. Then, cpus_share_resources() returns
-true for two CPUs that do not share an L2.
-Consider the situation (e.g., Alder Lake):
-
-  CPU                    0   1   2   3   4   5   6   7
-  L2 (hardware)         [------][------][--------------]
-  SMT domain            [------][------]
-  cluster domain                        [--------------]
-  LLC domain            [------------------------------]
-  sd_share_id (current)  0   0   0   0   4   4   4   4
-  sd_share_id (patch)    0   0   2   2   4   4   4   4
-
-Fix the two issues by using:
- - the first CPU in the cluster, if available,
- - the first CPU in the SMT, if available,
- - its own CPU ID.
-
-The ids on non-cluster machines change too, but should not change the
-behavior. This is because cpus_share_resources() is not called there.
-
-This issue was found through random testing on QEMU. I used coding
-agents to help write this patch.
-
-Fixes: b95303e0aeaf ("sched: Add cpus_share_resources API")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
-For the second issue, this change may affect performance because the
-result of select_idle_sibling() changes. However, I don't have access to
-an Alder Lake machine, so I have not tested the performance on it.
----
- kernel/sched/core.c     | 4 ++--
- kernel/sched/topology.c | 9 +++++----
- 2 files changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ea89471d4743..8eaa79ff6bda 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -4098,8 +4098,8 @@ bool cpus_share_cache(int this_cpu, int that_cpu)
- }
- 
- /*
-- * Whether CPUs are share cache resources, which means LLC on non-cluster
-- * machines and LLC tag or L2 on machines with clusters.
-+ * Whether CPUs are in the same cluster or, without a cluster domain, the
-+ * same SMT core.
-  */
- bool cpus_share_resources(int this_cpu, int that_cpu)
- {
-diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 528897a58aff..d53eefd1d489 100644
---- a/kernel/sched/topology.c
-+++ b/kernel/sched/topology.c
-@@ -707,7 +707,6 @@ static void update_top_cache_domain(int cpu)
- 
- 	sd = highest_flag_domain(cpu, SD_SHARE_LLC);
- 	if (sd) {
--		id = cpumask_first(sched_domain_span(sd));
- 		size = cpumask_weight(sched_domain_span(sd));
- 
- 		/* If sd_llc exists, sd_llc_shared should exist too. */
-@@ -720,13 +719,15 @@ static void update_top_cache_domain(int cpu)
- 	rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
- 
- 	sd = lowest_flag_domain(cpu, SD_CLUSTER);
-+	if (!sd)
-+		sd = lowest_flag_domain(cpu, SD_SHARE_CPUCAPACITY);
-+
- 	if (sd)
- 		id = cpumask_first(sched_domain_span(sd));
- 
- 	/*
--	 * This assignment should be placed after the sd_llc_id as
--	 * we want this id equals to cluster id on cluster machines
--	 * but equals to LLC id on non-Cluster machines.
-+	 * The first CPU of the cluster domain, or of the SMT domain
-+	 * without one, or the CPU itself.
- 	 */
- 	per_cpu(sd_share_id, cpu) = id;
- 
--- 
-2.34.1
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
