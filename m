@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358227;
-	b=PBFUzNpfnRtzGhtYMFHw5DucHmGs1g1Wm/a3n0liVAXVulgXha125x3L4ZfADQX0F3Cw
-	 HEfdJKELVj/VTgYdFxIPi7il86Xz7N7PZXjlwptmu1Nbwp1rIDJTWH89oZtc0ORh9ma0N
-	 fiIww1OfCd5kVEwAs4SYmSY+ND76lYEHk/bu9RMYXNKdQYfph/BO7s1ZF6z2kjjd9Ou61
-	 ECDePu5AvCbQrq4xsyedDd5sg9Kd3MQqrEUZCY2I3oC3Yr8fZD0Ame228GH+GNjxB3ifu
-	 hd3tsXQi6We16t9sAoUcok5c+ERLXdMPwoJGFIUWguBbSPcrTe1pt2V7IzUbW+Pz5oA==
+	t=1796358237;
+	b=dOp5R17lY+idwUUx7wBkFpwAh8UL50/ctoXTf26OC9b+OvDduacsGG79b/uVMO2SjEnx
+	 aR8YKWoT/Brif9ke5YPaazN3m9Z55brpyR3Db5aLR4RLY3goS4IBUT/Qk0lYQFvRUofAG
+	 dZS0340IFSDvmMrjRKJs8xJnOB50D1XQV7a7xDtsfAbLMz5kYodihBaqKq3tcgpXUcA0A
+	 kdSGhpwigNxU+VRxg1xox2lJhQkYLr074Mz6EogBeyN1g9u4IavIs2mtlLe1EVTmZSyxU
+	 tJBySEbVjt2dGyl73GhBcQathLXghRzhoyOLFXiOLqknU0MjGFy2OXtsqXZIiDbGwcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358227;
-	h=DMARC-Filter:DKIM-Signature:X-Original-From:Subject:Date:Message-Id:
-	 X-Mailer:References:Received:To:Mime-Version:In-Reply-To:
-	 X-Lms-Return-Path:Content-Type:Cc:From:Content-Transfer-Encoding;
-	bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
-	b=4Ajjsmq40chT1rJRdLzfpUBmqzRsqVnUaKHTwjjOUsC2O8ZfiYBr/o9Ew115BVrlsElL
-	 YtDjGfBdg+svB0DyqiUHyEMbUapH2CL5Cym9KHn/uLev1YJtZDnOM7aTX+1gbsTeb6WsP
-	 aZ25fXGZnj8YgEMltop7ckl8ax4qew4bo4FzdPo89mopcuX6gsssjHVTSUuFwFwqvrxRH
-	 QmROCsqHtFB3yQWU8jDvxXi9ZdPIjA0w1uj70IW6rWcvM+GJKtt0E6GSkb7eXxnmOnD21
-	 nmzZ4w5tIbDuR27D+Tt1AefggJWFVwAG0embfVD/duP/KLeKy+F06OFeIpeRehIEH5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358237;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EVaA7IzKJSTtBdKeUU1H/dKJIgvpYQLBcp3om1OIm5g=;
+	b=LGZ71hDtESet4qJ4vSYIe8DavcIDAPkgZtHgdN+NdItxfNViKZVascWXEVBikF5EXBD/
+	 8aBylR9ZFrHf24VY8wQZi7gAhvQ1h3Wb3ZychkZQDLGtEiM66+t5tgDT7stuzVlTVGhTt
+	 8tGc5AGRl0GJmy/Dmza0HOS9h/quy3FsPiXsmCdhNhN6I2z4yYl27VvdksslAGIk6+7IB
+	 IhaVOJ6QSkRtHKjnXF9JzjbDV8NQODVAFfbPPH2c60pXDR9HcmPZQbl/guDeyC1wuKfIA
+	 yQB8gZ5ugOZTyGL/AjWpsYAv212byS2dWYmHpICzGeZzNjnvDbKownyIYi2ndPwwcYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=deepcomputing.io;
-	spf=pass smtp.mailfrom=deepcomputing.io;
-	dkim=pass header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2;
-	arc=none smtp.remote-ip=209.127.231.38
-Received: from va-2-38.ptr.blmpb.com (va-2-38.ptr.blmpb.com [209.127.231.38])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HvhcgQA4;
+	arc=none smtp.remote-ip=91.218.175.100
+Received: from mta0.migadu.com (out-100.mta0.migadu.com [91.218.175.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1B7606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE1B7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=deepcomputing.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=deepcomputing.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951F1606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 951F1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deepcomputing-io.20200927.dkim.feishu.cn header.i=@deepcomputing-io.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=kj6wHnL2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=deepcomputing-io.20200927.dkim.feishu.cn; t=1796358218;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=IcBG7sVgix9Aew2bFhL+3y/psEMeasUxyjyNUDAijck=;
- b=kj6wHnL2IpUxzYfryly+audnnbl0KujIvChyFC7LkL21ycUHrxVauQMMTDELu6i7E78p5J
- fMmrGiNFPxXrlCio557uPfx43Ey9eyuosa1V3SfLE78aUQpl/sT2z2rGWK0nUZ6DtwfAvy
- W3eagwgCLBAVe6Q5R4lQtBMib2eRcBHrGTz0RUr9MebGdMGi9KpGCxswuScIw6kEMQaCTi
- TACDrNxMla4OOwjSWIuWUwGR98IhaWBqZueMvvN3au7qtFVDJjADi3GMZtOn/lx0Ugi9ff
- ew/Ryln0zmoizVc7xjnikrgb9w/dx4/M4LEUCe6hjmrXKioHi9sivPOpiziH9g==
-X-Original-From: Wang Yang <yang.wang@deepcomputing.io>
-Subject: Re: [PATCH 1/9] dt-bindings: bus: Add SpacemiT K3 eSPI controller
-Date: Fri,  4 Dec 2026 12:23:28 +0800
-Message-Id: <20261204042328.2985592-1-yang.wang@deepcomputing.io>
-X-Mailer: git-send-email 2.43.0
-References: <20261118085742.1817536-1-yang.wang@deepcomputing.io>  <20261118085742.1817536-2-yang.wang@deepcomputing.io>  <20261118-backdrop-scrap-1bee34e06336@spud> <av4iWQb33bya48G1@aurel32.net>  <20261119090553.1886090-1-yang.wang@deepcomputing.io>  <20261119-defy-stumbling-72b230220a49@spud>  <20261119-celibacy-parole-87117f5578a9@spud>
-Received: from ubuntu.. ([218.17.141.187]) by smtp.feishu.cn with ESMTPS; Fri, 04 Dec 2026 12:23:35 +0800
-To: "Conor Dooley" <conor@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HvhcgQA4
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=IDxsB120BNtd2r3YX8vtmQ7V9O4ny65uVU79CZNB4/w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796358233; v=1; x=1796963033;
+ b=HvhcgQA4ix4G3wiEUEsfBcRmPnmbHyNjDkFcFYVVBCfBWoCHFWMFtjgTo3dnqCkKv0qC6BBP
+ ziIXLW1q/YqWLRvOqq8NWEv7FsYACfQ0KVo2N/CZTCIGW5pIZYtOMzfJ3dAXNaomjLkoxlOqnCX
+ lHScG1y1dlBXQEYTqrBrqjEI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3ad4d4d0b8078e2b;
+	Fri, 04 Dec 2026 04:23:53 +0000
+X-Mizu-Trace-ID: 3ad4d4d0b8078e2b
+X-Migadu-Flow: FLOW_OUT
+From: Hao Li <hao.li@linux.dev>
+To: vbabka@kernel.org,
+	harry@kernel.org,
+	akpm@linux-foundation.org
+Cc: cl@gentwo.org,
+	rientjes@google.com,
+	roman.gushchin@linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Hao Li <hao.li@linux.dev>
+Subject: [PATCH] slub: avoid duplicate trace_kmalloc() in __do_kmalloc_node()
+Date: Fri,  4 Dec 2026 04:18:16 +0000
+Message-ID: <20261204042323.94164-1-hao.li@linux.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,55 +68,36 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <20261119-celibacy-parole-87117f5578a9@spud>
-X-Lms-Return-Path: <lba+26b124048+f321d9+vger.kernel.org+yang.wang@deepcomputing.io>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Aurelien Jarno" <aurelien@aurel32.net>, "Yixun Lan" <dlan@kernel.org>, 
-	"Benson Leung" <bleung@chromium.org>, 
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>, 
-	"Tzung-Bi Shih" <tzungbi@kernel.org>, 
-	"Guenter Roeck" <groeck@chromium.org>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, 
-	"Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
-	"Sandie Cao" <sandie.cao@deepcomputing.io>, <devicetree@vger.kernel.org>, 
-	<chrome-platform@lists.linux.dev>, <linux-riscv@lists.infradead.org>, 
-	<spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
-	<linux-spi@vger.kernel.org>, <broonie@kernel.org>, 
-	<yh_chung@aspeedtech.co>
-From: "Wang Yang" <yang.wang@deepcomputing.io>
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Conor and Aur=C3=A9lien,
+The call path __do_kmalloc_node() -> __kmalloc_large_node_noprof()
+results in duplicate trace_kmalloc() calls.
 
+Since __kmalloc_large_node_noprof() is a thin wrapper around
+___kmalloc_large_node(), call ___kmalloc_large_node() directly instead.
+This skips the trace_kmalloc() in __kmalloc_large_node_noprof() and
+eliminates the duplication.
 
+Fixes: a0a44d9175b3 ("mm, slab: don't wrap internal functions with alloc_hooks()")
+Signed-off-by: Hao Li <hao.li@linux.dev>
+---
+ mm/slub.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thank you for clarifying the terminology and for pointing me to the
+diff --git a/mm/slub.c b/mm/slub.c
+index 5c33d1247060..5399f636be9f 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -5516,7 +5516,7 @@ void *__do_kmalloc_node(kmem_buckets *b, gfp_t flags, int node,
+ 	void *ret;
+ 
+ 	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE)) {
+-		ret = __kmalloc_large_node_noprof(size, flags, node);
++		ret = ___kmalloc_large_node(size, flags, node);
+ 		trace_kmalloc(ac->caller_addr, ret, size,
+ 			      PAGE_SIZE << get_order(size), flags, node);
+ 		return ret;
+-- 
+2.56.1
 
-Aspeed series. I reviewed it alongside the AMD host RFC. The Aspeed
-
-work covers the BMC side. On K3 the host needs a CPU-mapped Peripheral
-
-Channel window for EC commands and a way to recover the link. The v2
-
-binding names the Intel eSPI protocol explicitly. I'd welcome your
-
-thoughts on which host-side pieces could be shared.
-
-
-
-I have posted v2 and would appreciate your review.
-
-
-
-https://lore.kernel.org/all/20261204042112.2985112-1-yang.wang@deepcomputing.=
-
-io/
-
-
-
-Best regards,
-
-Wang Yang
