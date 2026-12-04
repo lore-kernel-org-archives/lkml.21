@@ -1,68 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374937;
-	b=cMNPi1vAyxQUhznrb3gHYexbWizLRMwYK63OR3sswvFVDxNylZdK859vZISBqBkTbrpP
-	 /9Ir0UgUV53ioMkrWrLBrwOFJWftV0yuvxo7qUW2E/faFmtSwMOnwZbj5spK+8AU6DlA8
-	 p2mG2kSt0nZFg04bBfaMYu8G30DLdAobhozRsUZiKRLpZhI+DPrET5V/ttKWwue5Zi6Y1
-	 bFdsJNVEMjruOdMNroWDBXeS2IQVYjwPL1+X+Ob/LSNUsaIjaQfP0sOnRZS5Z1+auCxvR
-	 HR4T64rWo3yfj3cD9j47meIXO0zIBZb3p1/AnUyprMTSn5nzTKR8D/ueG+f2wvdR09g==
+	t=1796374952;
+	b=wPEVuCunDzlAGx7Q1RypDmVKL5YG0cFG5aiHhiY7fPYxVVWUIV7FnVGfRaHyEOWKaYAg
+	 gMJZTgaRvuZ5JJ+5FDcehvH6SW+i0J1nosuzwNuKUbMe8G5/CKMzvEAa96JNFzaY0BNEs
+	 rl1yuofrihS4WWjLUSHzFYfUE129PuerC//J+0ZxtJC7Q9o8Fs3BlHnx8fAiIbtrZgTfx
+	 dHAaSZmXaDnSc2Lx5ywoDF5AQFAKXT8GaMDBItpFaxMF1Xp6smnaxR+NRdre79aKB9fCQ
+	 XUUZ/R7XOQTuHQ2qavqXTC+nXGtfCV/EsYXmQLpDSexJPenPikw7k+YDUw+LVSY7lgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374937;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZbCokA/kONYn9Ff4mDKWtQAZ8vKJSuL6E+/kFQbA5Vc=;
-	b=1ifKqQz3RnUighjjJC7QlYExaqyC0Bzt2pcOolfIXid55NfSDCf4zAh7Ge0jOH3sqASb
-	 iWPgQ7MquWOkxHTr4Gx4IMJMkjR8q8PAaiAtnI1Gf5xT3CLrTIwTM5IEEgB9vS/Ph8S3S
-	 IMEP9GZdfiWJlWVwmWdcQeqYT+n6u28AbeKLgZdSL/0onkDHABf6kFzngT+FUD5zRo7Ne
-	 SGx3INM2B6yNv6w4lioKkFCpPHHxOQqKjtueliPNmHdJ82aiIgS6KRPPv3QLBOuItYrNQ
-	 XQZDs/Gocg0DMGQoseTriPz9djffZHspmZa6ZFcpad55WWsHQ2dgNZaaPmbmW8Z1fQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
+	b=1Auo4PLaInv1SLf+k8bD8Rwy6GL4ZTnw+64GvJ2pkg7vUpf98RygqrTA1P2SYslRTHh2
+	 nZzr7wORn7Pi4BtJ1IhHug89fuJbp7MImyRLGrduXHH5IYAdqW8P841eMAGwZ3XEtyfax
+	 b4OhdP7NGyeCLDXC1y/m/4LAe7yviyF3ow/Z/4MOQ1MUWT9B3palIZomsgHUPlOEko+M3
+	 lVIycHrEpASs2U3KUBLY2oZx6+/4t8XU8D/76ytBUiFg2F5x04VpCNkAtObmkS8nzqyOx
+	 O0108VvweP3Bs24oclC1ISfradJFlpqA1h5hZwKpeXuuAPXbXqnLTbOW/uw+yibVcJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwx94cgl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gN9nkOCn;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CA8606A683;
-	Fri,  4 Dec 2026 09:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19A0606A338
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B19A0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rwx94cgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7E91F000C2;
-	Fri,  4 Dec 2026 09:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796374936;
-	bh=ZbCokA/kONYn9Ff4mDKWtQAZ8vKJSuL6E+/kFQbA5Vc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rwx94cglicoBUZi67Jwp/S9i2o1Ahn0okvdqX7Y6ztRpAxHWDAR5J0DWuEFFIa+7J
-	 FypJh10cZq+e6Z0TjxMLuWdtyNqm6hvNY6EcAvrlXSHPzCAGjMTZwJo48ZBmJzo2tg
-	 nd6bPlSoGYB95FKzh/wWS4U5Uxp/M0bEULi1SNaR1YrnZNZp24lzbBSoWk28neRWYd
-	 2FPEdAm87UMs+jOvfwpdejnhB8dNdz4rKw4WQ0Bx1XWM19pXcjYQK0hbYT/D82YG+O
-	 yzIWAJ+8rR7ngWVT+2SuVq6Il35cFpFFHquLbSbM7jIWEMsIrUXl/8pfFyncLE1JB2
-	 IYCY+8lxhhQPw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZPBG-000000061od-0yJH;
-	Fri, 04 Dec 2026 10:02:14 +0100
-Date: Fri, 4 Dec 2026 10:02:14 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Armin Wolf <W_Armin@gmx.de>, Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 01/10] driver core: Disable driver overriding by
- default
-Message-ID: <axKBltZ7bl4w_HID@hovoldconsulting.com>
-References: <cover.1795171088.git.u.kleine-koenig@baylibre.com>
- <f7b5c6319203d288a166e6f811c6ea07e12d5f4f.1795171088.git.u.kleine-koenig@baylibre.com>
- <20261120185909.GB1133597@ziepe.ca>
- <axJ9BQQnDju68qws@monoceros>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gN9nkOCn
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso436384a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:02:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796374951; x=1796979751; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
+        b=gN9nkOCnTghuHm+J10PMOb9k57qknPW4IFskJPwbc7aQST6/j15mf6ZhP4b0FBt+xY
+         KLX1Sq+pa3QyAAnm8m9rHL7J4NiW8Upw4XSfMordLNlMpy7GcsTKB+ixWMf0h6iOsWVl
+         ZnLuyqviMLrkbCXneMdnVv1UTdfPSESBoMMddlFV2oyylFZlUf1ZUMPUx60ssV77jcuA
+         4nhjASGUfPmn4zXZ4t9HGejhht4zoSy9V2UcOW+s6Ia5mxD2uQIG0QF/nof8soNmcDUI
+         8o55sK4pvm75VriADwGcGjGKx+i+T8SjWbNm7SxFhG7fTpAtdIgXFt1Hbul21LaKVXxH
+         IkdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796374951; x=1796979751;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7pDwzjr17WQ9aUnkTHfItLY1s/LURmngYIa7Mvqu3cw=;
+        b=BEAVkjvXv45uGHUm8900aQuIJeYKNMfeE32y/ErYiqb++gJobOQ/rqURmH+RtbYWCY
+         AjQv8UTc5ZqIuTYBroKE6Mb2owsmecyaw7l4trOUD6bvAN7Dq5jZ81hop5HxUj4aYK4N
+         M3KcNE8To3biGohMCVmauByQ5gPaiHS+NZ9iTtG++f0ptNZbmj3vqkxVhZ237QiJQVuO
+         MX9IE4STw0Vf4uXMgJEWkL0SkJy6rRi/spitaKS+OU6UV0xL6MuH6ctL1ZLHji5oO8uo
+         MDNIb9TlDwq2U/7urqYF6yyNpBy1HZSyTh2MY7TPWPciWlBxSHH0eoumdO4bshg7xdZY
+         3C8w==
+X-Forwarded-Encrypted: i=1; AL+hErGAiN6LSoNUN207l0W+0VQbNqMHwKQCSlhDSbJWjLO3C0uVUi/c037LaXXPxtR2Knx0jkVMAHGc+nReHuo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/17QMhcjMaEeizTX5IV3+CcWIEPNxyHOn3UhIVzdT9vU6iLCNM
+	fahJVSTbqUoYZopwsqJG75iexf6XEsgHlVvX15CCzHltXlM3kyQamBG9ieDgTGjtsgk=
+X-Gm-Gg: AZFdTZdD7XP5F4k9KS/qqN8V5r9BnTZFuNFAJaRyQIN5WSQV4LXSzRBuciCO1JeBtHk
+	aIthvHApEmkbAQuL/eDlHkaBl3RK8lGdSNDupCHojMmg8Tow/X+AeBLKCZ+VvxKDgMKYCqbsZke
+	UNP9/IEWj6LDQmtwgMg6azEQS49/WeHBec/Ptbv/BLnWn91YctQJVHP3ekt+3QBiUnDslCrg7BJ
+	9iEFQaPAMSz9jlEbmLPXoJ+uBXiOW0K+8ZjRBji4RjvOZOmWEzxuBibtgxx738GeahFJ6xS77dc
+	NbmfCx2NmMpecW6aR/4TGf/mmq8y6lNvaXBH9bh65Rnzz3iH4ST58/RlpoNnKGnD0Y5H85srdUl
+	Kgthg3GnprL4kMzyXjKTdhmrVU2E+HiKChviRiCsW5fLRPBWYgxb4Ji5OibcTRRbRopUrxrw8QQ
+	IsAes9w47ZrKc3SmrElDz8dmuVcZGMAspb5YIq7OjZxxkTf10X9m5aroB9iroEQmJYfpso1xeBJ
+	OJDfoDUQfuoz/PJzEzAACoQQisY6rhR3eRF3g/Vg8nYOmxzOHLVPL+Z19pMfJr8l712x/O56U0i
+	IWloyPW9pRbt49lKNNrO8eO9TGKivAQgZq4cFGWd7cOMbWmao7ag1hyQYemB1BuhVT8=
+X-Received: by 2002:a17:90b:4c02:b0:3b5:32db:130 with SMTP id 98e67ed59e1d1-3b5e0619bd3mr740139a91.13.1796374950639;
+        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.244])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7843862sm8255173a91.2.2026.12.04.01.02.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	dennis@kernel.org,
+	tj@kernel.org,
+	cl@gentwo.org,
+	oleg@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	bjorn@kernel.org,
+	pulehui@huawei.com,
+	puranjay@kernel.org,
+	broonie@kernel.org,
+	cuiyunhui@bytedance.com,
+	dave@stgolabs.net,
+	david.laight.linux@gmail.com,
+	jszhang@kernel.org,
+	tglx@kernel.org,
+	conor.dooley@microchip.com,
+	thuth@redhat.com,
+	ajones@ventanamicro.com,
+	ben.dooks@codethink.co.uk,
+	rkrcmar@ventanamicro.com,
+	samuel.holland@sifive.com,
+	zong.li@sifive.com,
+	debug@rivosinc.com,
+	seanwascoding@gmail.com,
+	andybnac@gmail.com,
+	menglong8.dong@gmail.com,
+	cyrilbur@tenstorrent.com,
+	wangruikang@iscas.ac.cn,
+	atishp@rivosinc.com,
+	apatel@ventanamicro.com,
+	arnd@arndb.de,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	qingfang.deng@siflower.com.cn,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH v12 10/10] riscv: select HAVE_CMPXCHG_LOCAL
+Date: Fri,  4 Dec 2026 16:58:58 +0800
+Message-Id: <20261204085859.42277-11-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261204085859.42277-1-cuiyunhui@bytedance.com>
+References: <20261204085859.42277-1-cuiyunhui@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,60 +149,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wq0XlzSWzaohTCKG"
-Content-Disposition: inline
-In-Reply-To: <axJ9BQQnDju68qws@monoceros>
+Content-Transfer-Encoding: 8bit
 
+Select HAVE_CMPXCHG_LOCAL so mm/vmstat.c and lib/percpu_counter.c can use
+this_cpu_try_cmpxchg() for local counter updates instead of masking
+local interrupts.
 
---wq0XlzSWzaohTCKG
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Suggested-by: Davidlohr Bueso <dave@stgolabs.net>
+Link: https://lore.kernel.org/r/20260826010748.zphu3wh2hlm4t4o2@offworld
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ Documentation/features/locking/cmpxchg-local/arch-support.txt | 2 +-
+ arch/riscv/Kconfig                                            | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-On Fri, Dec 04, 2026 at 09:44:29AM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> On Fri, Nov 20, 2026 at 02:59:09PM -0400, Jason Gunthorpe wrote:
-> > On Fri, Nov 20, 2026 at 12:11:02PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> >=20
-> > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Docume=
-ntation/admin-guide/kernel-parameters.txt
-> > > index 8228c9acc530..ed505e362b1d 100644
-> > > --- a/Documentation/admin-guide/kernel-parameters.txt
-> > > +++ b/Documentation/admin-guide/kernel-parameters.txt
-> > > @@ -424,6 +424,12 @@ Kernel parameters
-> > >  			do not want to use tracing_snapshot_alloc() as it needs
-> > >  			to be done where GFP_KERNEL allocations are allowed.
-> > > =20
-> > > +	allow_driver_override
-> > > +			Allow matching drivers without
-> > > +			.support_driver_override =3D true to devices using
-> > > +			driver_override. This is a dangerous operation in
-> > > +			general allowing root to oops the kernel.
-> > > +
-> >=20
-> > I feel like this is more appropriate as a lockdown level than a kernel
-> > command line?
->=20
-> Not sure what a lockdown level is, but I think a kernel parameter is
-> appropriate as a shortliving workaround for a driver that lacks the
-> required flag to be allowed to use driver_override without a taint. So
-> I'm keeping that mechanism.
+diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
+index 127e8159adaa6..c9811fb5ddfd4 100644
+--- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
++++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
+@@ -20,7 +20,7 @@
+     |    openrisc: | TODO |
+     |      parisc: | TODO |
+     |     powerpc: | TODO |
+-    |       riscv: | TODO |
++    |       riscv: |  ok  |
+     |        s390: |  ok  |
+     |          sh: | TODO |
+     |       sparc: | TODO |
+diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
+index 5d1bab5ff3316..11cbc682bd628 100644
+--- a/arch/riscv/Kconfig
++++ b/arch/riscv/Kconfig
+@@ -163,6 +163,7 @@ config RISCV
+ 	select HAVE_ARCH_VMAP_STACK if MMU && 64BIT
+ 	select HAVE_ASM_MODVERSIONS
+ 	select HAVE_BUILDTIME_MCOUNT_SORT
++	select HAVE_CMPXCHG_LOCAL
+ 	select HAVE_CONTEXT_TRACKING_USER
+ 	select HAVE_DEBUG_KMEMLEAK
+ 	select HAVE_DMA_CONTIGUOUS if MMU
+-- 
+2.39.5
 
-But it's just a taint. Dropping panic_on_taint seems like a better
-temporary workaround if ever needed.
-
-Johan
-
---wq0XlzSWzaohTCKG
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iJEEABYKADkWIQQHbPq+cpGvN/peuzMLxc3C7H1lCAUCaxKBjxsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIACgkQC8XNwux9ZQhetgD/d3fL56cSfhqy1eMW3I1A
-VOoJyUGMpf43aABNEsO+DakA/jxPV3pOlDqVcVIb3sg62y0eJ+LtI1YUsmEHI0xK
-3uAO
-=7lEq
------END PGP SIGNATURE-----
-
---wq0XlzSWzaohTCKG--
