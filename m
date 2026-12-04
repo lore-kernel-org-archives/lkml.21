@@ -1,107 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390874;
-	b=Eofszoc+MkUeAMjfko+oLLV1KG7ECLFjIfbCna3P5cKQVf+BbTetJWCXH5OuIj2W3Ev4
-	 q6oXvtF56I0FichSZviIr1N++PCqJ4gr2pYJbeaNPVlTp7zx3Pv/s5CgEfHQaBNQcqRnA
-	 GKgxt54itb8A2muMkzg42b7i+Dk5b7oTX0CKW/yhEamNKIqfJlIqOHrDgqhkKijQDdCvr
-	 9dc6BQGABbQgQbFpoqvWHuZY8gQ4zh/2xCeM2t1xoq6JZ5E+5Zn6h3E4T6zjEOshPMzG9
-	 oUlhMr+ef+DepMxf/8ifqScHzzCsbrw1YZo4Kx2HHe7DIquaT+UJarMvxDSCgCYpfKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-	b=xghLkxsjSZpqO6Fkbyn84LpCVis/3/g3wtV+capbQPPjlHeXgUHpNjofbBJROSDT7cD2
-	 GCqgpZ6BJoVKc/BKzgRuhhG6o32S7AumI2cJDHG0BgJj5zR/FKQlTfsOMtWL6GrxTXPgO
-	 de4bf/IKsQGF3bBXWS0qxAKEqmOn87/K5RqMowmspRaVYgKDgFLZ9VFeWbc8Ts1VRnj1I
-	 M4S/GtWuZADM/JCLixR/CHYbS8sBXIfixbEVL1qG3sb/UsWgFb7mABaI80c3Frq1nzx6E
-	 xnXveDP09bBSGfp+h0aePjlmeorzaT8khnG6fwgA5WqqDn8pgDXqadQkfZI53zhtGsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rXh1z/4x";
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796390881;
+	b=lBTZVYA1aSgbk27eAGdK/rY6dWFHFytvZO1bWMaF5ZKpQaEankNR/thSrZHh//w4oCG8
+	 3nRary0pApThiOPYvpSIkpXOp2bIET6hOPzlexGmmyHpcXsgwT5FdE1InPRe+jNMXhU02
+	 wj6vmQsM/aSqAnFCWmUIID7KlgCCpuqe5GRFEm6YyvGIIoxfguU43k5+9qcwBfXob36F+
+	 sp3auarpgMYO5dmzfrFoDkKemyhZm4OKG3BKSHenMYuCvIfP5fewZUHsHYIH5c6joja3J
+	 9OOzU4L556i1DRE9pEUyehSrdToI1n646UFO1UWVE5NezVkkrUASTRkJYT5OC4RCPdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390881;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xZq5aRLFPMQDW80BOhQM0VIzmJYEdfT5XVkeo3bkZmc=;
+	b=TPkP01kQkMeRuiL/qOnuZVdrdvUyHTMfrbTG64HTQBTF6CijCL0rM0muW47uWzLNNVZh
+	 1PMapX/W8iccSLr1EXDgfBhaf2S0X2v+n1w8EuFFB8EBWynAmt2alK+15CNyt2r1GAppn
+	 +H/CRSKNBR7erjitJheDVa9KvDACucTuBsR7szFHlkd5mp26UJggySoAwLe8b968kEU6O
+	 KvoYop3R/opm7t1axNuFcGEdW5rI7SDepeT9OMwKsOymWqK1Sy1tN8zm17SC8l1P7GemX
+	 hRmd+3pJTBHDgcG4NbcvFPhn0Ol9f0/SC0EDPEVGFi7A3QFCoSWkehEnOqr2AYOGJeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="oh2nJEL/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.16
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013016.outbound.protection.outlook.com [40.93.196.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2111606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2111606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF99606A322;
+	Fri,  4 Dec 2026 13:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF99606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXh1z/4x
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b3fa8df5c4so424094a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390873; x=1796995673; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=rXh1z/4xBFEu8xY6Y3sz6/+Sch48bjosQzBvzq+L+6rJO4V5vhzi16PizE6q46OV4n
-         bP0y3LpqBqqoum5arQgOd8RKIllBf23XEh5uzIVHAyvv0ysmENXfE11E9HBpkSOP1cgF
-         2sgFG8njFRtuSuc/SLaY8hOMi+CrPuPi8dofzHX661YA5NKMSvyRq080sR0BaQAAX5ob
-         bYMRCb4CE68W77pLE4QVBQ/gF/aDiX7TQXSmUQpBFLJo5g8onKig3dTBnOjIHA5Lk63y
-         M+QcKz8laXwy/K6I7Pcx3lFXra1QsBcWD8agkeHv6Ch/iWuHvlbMa7NP0ZsTerLz/wAf
-         9ZqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390873; x=1796995673;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=xyXdShz2QIZ4M29Rd+gYavqLo9PPXsTpRdut+SwlQYjN6nhkmYW/4dDRnOGYT59YnF
-         3s841Q+pouyg5GanvshgELQl5n8JYZkwvcpkva/MKX9ZnM/aHUIpQ4XHY9p/0iTFoDm2
-         pRRt9JZB4qKvAiGvUYzBJJfoai0dxilJBcn3DveXS6FVRGDlMWjiA67R9g8VLB433AVR
-         5zLIjoCKQO9Vzz5gqZfO2VP94W5Ul1dquu3owsg9NRycQj7TPUpAJjBejE3sglY2i4LF
-         jKHbjGCx4ytxSu6Cl1f+cD4QECLLEMnaKwkLV9Ewb2jTF6UvYvYPkkthOY8wc7a/Gvdn
-         RSWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQmoE/KDEUvPgzQqwFiHBOb+aDpVJKXEsf4mUHxdVk4iTZ8dLSRdtII+uW69Xgy9wUUdmp7Pnuqu/flW0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWYYKEDIrk0KhVRV3WhvirbtskbjVBfmLOtjFfQFBcPIO0hXoS
-	WqRL6r/X3hsIFTjw7cNeq+27Jm5CalU2KbzqJajHwyPL9of0GVlp+aan
-X-Gm-Gg: AZFdTZcZtFlwO58cR4kd/rqRrE0R6ArQcjW9YoEH9tTwmNyHkUyOZofcv18EU6gm8g1
-	N3F+85KhMPduYSvMpPY8RCI+oKNw24rCtSkOiBFZ63iD6vMqs+E34UpVyhn7WgXk3OFD9gmSzo4
-	0FTvq1xDYHJqtvn1xmeNQWcc3BgfyofZnSHPS6Pp/fg78oL4bcGE2Il42KioArfvtE+QgenBg/r
-	9AYfFpxkuItQX+7HDyXnQbIpZiY16RUZPOg8mUq3Z8+gYUDo+7ZbWaaKuEDZNmLj768F/zLC6v+
-	KYCiTkKAaAgGuRIC/u1wZWpHwD7LKImMS7Uk5YR/apLd5ORw89H/VhvHcDuwlnUrjfIOh1zUyq5
-	igQXHzOe1kVH49p+6mKlVCTv/MygHn8dnljG9XSZhQrIh2WGjBv754Q8y0ihQZT9IlPW6u5AJn8
-	i+RXagDWJz8bZ1uLGyBvzANsD7EYM5CYmKxXEFupqCRARdTNKWZPn7OKDChjV/6dTaXXpYN3vWN
-	2qtAihGGP0yMswXr+r1j35oBvh1Kl6eE+ALoOf2qmtwEkta+33M0fzHkU7+w8lx9x3HZP9+/4BC
-	fvwIVPLWd6Swojx6YcbyT9HWVMebwFK/Mw==
-X-Received: by 2002:a17:90b:580b:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b5e0695f7emr1816217a91.44.1796390872969;
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm3991646a91.11.2026.12.04.05.27.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>
-Cc: Andrew Jones <andrew.jones@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Shuah Khan <shuah@kernel.org>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] KVM: selftests: riscv: Add G-stage binary stats test
-Date: Fri,  4 Dec 2026 21:26:51 +0800
-Message-Id: <20261204132651.413976-3-shanbeeyoo@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oh2nJEL/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ffpDf4h3SAGzgv1aZuK8NjYCLYlWEMYEJsZo23EtZMeYHZcuUe0yQyPZj2/1XDKdO47x+Jck8o4Y71lto9UkuPpT5H3E/6vXS9Wi0Sk/yE4d57Untp7B3rcM+cYwmKrnMI1zMH1d0NLOKwCPB3sWJlAzVLbixAvc7Tqqt/SoqLGmgcSCjMniHh+itAR7XFfHGmEOmIJwS6iGd+nmXbvhjgS8Xrv85C5iCIUznYUTljJipfRGFbKVEXWI7zWZf0wFUSl62OHB5TEO+8I3BZaOhfWVmGl2SgkOYfpL6LgRQNAy0B7emAgb/RF8QGm2cFdqcRObKHTqnMTkMEG/D6RRKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xZq5aRLFPMQDW80BOhQM0VIzmJYEdfT5XVkeo3bkZmc=;
+ b=AENLvJjFX5EgI5YDdsvy8otV9iGL7b9VL+Yca4+19fhWMg8KR0s7m6ZIJSKnnostmhBkxvRSVZ2Ts3Sawmb0JDWkqWCRUtDboNGQ8Xe7OpCdmfjp6ZBq8qey8BdDvl1nWMLgE/0SgbjGEWxStdPBRlvBr/u3gedobMc+ewkYUQghi7qy4RY01pPTbBSkxOdRmSGKDCFAW2cJw/Nk8eVNHGyFfN79T5MJKX3GAnvHoLAk/6DVpMi4yCAKlMM0u9HnKpx5gL3iWg3PLOU2sVGt/Po3GT1AAEp6Ipi1aQHJx8yVpnEsDMlH85zlzDuulckvBzBWJLCr0/RzogEX3OtNxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xZq5aRLFPMQDW80BOhQM0VIzmJYEdfT5XVkeo3bkZmc=;
+ b=oh2nJEL/aDQjWbt3Mr7UUvRJFS1TZSQI0bl81h7NDRYSQXx7EYCl8NPW2TrTLKqOKcqNbNIugBqan96Ki77K5LXgdcP87wH2kKtJ67hp4QMJLIam8B0hIYTbIt4OQG4PCVtW2E+sWFY9NbXzRKD/8CiZIH5fkr2Xsh2TAW+cpcE=
+Received: from BN8PR04CA0038.namprd04.prod.outlook.com (2603:10b6:408:d4::12)
+ by LV2PR12MB5920.namprd12.prod.outlook.com (2603:10b6:408:172::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 13:27:54 +0000
+Received: from BN3PEPF00022BC7.namprd05.prod.outlook.com
+ (2603:10b6:408:d4:cafe::8d) by BN8PR04CA0038.outlook.office365.com
+ (2603:10b6:408:d4::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 13:27:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN3PEPF00022BC7.mail.protection.outlook.com (10.167.248.212) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:27:54 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 07:27:49 -0600
+From: Vishal Badole <Vishal.Badole@amd.com>
+To: <ray.huang@amd.com>, <mario.limonciello@amd.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>, <perry.yuan@amd.com>, <kprateek.nayak@amd.com>,
+	<hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <lenb@kernel.org>, <peterz@infradead.org>,
+	<ricardo.neri-calderon@linux.intel.com>, <x86@kernel.org>,
+	<platform-driver-x86@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-acpi@vger.kernel.org>
+CC: Vishal Badole <Vishal.Badole@amd.com>
+Subject: [PATCH v3 2/3] cpufreq: amd-pstate: Set asymmetric CPU capacity on hybrid platforms
+Date: Fri, 4 Dec 2026 18:57:14 +0530
+Message-ID: <20261204132715.1668516-3-Vishal.Badole@amd.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204132651.413976-1-shanbeeyoo@gmail.com>
-References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+In-Reply-To: <20261204132715.1668516-1-Vishal.Badole@amd.com>
+References: <20261204132715.1668516-1-Vishal.Badole@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,200 +113,418 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BC7:EE_|LV2PR12MB5920:EE_
+X-MS-Office365-Filtering-Correlation-Id: 95f57693-d247-4117-0ebc-08df520a677c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|23010399003|1800799024|11063799006|6133799003|261009221227099003|261009223027099003|18002099003|22082099003|921020|261021123027099003|261022075727099003|10067099003|261022105027099003|261102123227099003|56012099006|261102130727099003|261028144727099003|261026140227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	8XaQcsyFxsiMuNHeIaxXlA9re2XVPmePFJlU+GdXd3O3ZMVfZVWbNkjVqCyBIav0OVl0rApbRCuzkvdFtTmFzR/WC9CXaoT0pLKWWp0IBy2rk+uP8H1Km0oxfM5FQFIHjjakBASm7R9TcgN5Uhw+0HzJeAQaaizMkUpDKOVK7wgUgqH2B3Hxm8lTEQKLQPAL5x4bSmN6od90WVsduXWNA50tl3phny44HB5R9jRNF5HiqtNe43wga6WvN75MMtX0oNqaVn1i/gQ2FbB/09HY0+NnSLC/ImmeBzW8Y6UkuQhMjOVqFIsecqfknnc9M6XnzFNvkMwLePyqK2jZkwddqxDtOTJtNBz889RJz/2QMTVv30eR4wS0MpxzDdtzo0PuV/SEenX74JAtGLodCLij62GspIJbFjA2YkNU94m0sVXO32RXMf0YwWs4f8g3v/Tl2UuLjiZsbNYs4WRSOw9UxgqhBHTsAWYOhCFKcmYXHrpxfJ3VUFr+snAqT6RDJik09vE/nYzekrfkHwlhHvp6InC6iWSTQy5MCVMSSimQezlfHvbCw1aPg+HbcMoG65GHtjz3UENFxR249tr+xtwlr+De6fK1PThC58aAtdiI47leYjWyiTbZVtkqsCyt3BBXNhsijk4U1IC7+OztoNyz76vOGG8f0lVrWcUaXfCvGn5abcgg8YYKCKBwMpdLoXsssK5OyoRkGTs5ESi0B/bz2uMhP2wqHLEIyg69qhz9/rkXxVF8z2b9wgx8w0Zb8jzh
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(261009221227099003)(261009223027099003)(18002099003)(22082099003)(921020)(261021123027099003)(261022075727099003)(10067099003)(261022105027099003)(261102123227099003)(56012099006)(261102130727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ngHacQW/0hmzZ3v93tf1EZWG4XwUzvdbPFI5m3NWNzCO4biHY2k9hjwu1pQLO5JeRGwJjah3ysmWHM7BLBwslgGWI3MKvRyM5xwnrtC985YJuj37v+BUxR/oUIQ+O2Cc0U2Vg6yeMURPMABVDmRcYQdiZ4vm9VY3oJ3YTwQIMgjxOmQtr1QXlOGkUgAwMBITdilFeV8qtOyS2pkCiICmC7UtWdoARlqL7JQKA1X2HQLi5IKVTEmKCUix1tJf1MaGFTMUp2lULWpSRBbFtDRoQ60+w6JyVUV77cicKMYI10T/R+1/AmIVEWCxjr26vBqj/y1klekch1pN7Y4JF9Ldwb65aSHKdfwMEBngvNrYkSo22tYIhqXBfPPPcX9TWCFzGKeISRCZ0M2EVDOf5HPR/UfjJFEyz4SiVGfvnAw7AuGE6BRhy0yVAYbU3uTiVE6R
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:27:54.8809
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95f57693-d247-4117-0ebc-08df520a677c
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BC7.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5920
 
-Add a RISC-V KVM selftest exercising the per-VM G-stage binary stats
-counters (pgtable_pages, pages_4k, pages_2m, pages_1g) across initial
-VM creation, 4K pre-faulting, dirty-log write-protection, 2M THP eager
-splitting when enabled and backed by transparent huge pages, and
-memslot removal.
+AMD heterogeneous processors combine multiple core types (e.g.
+performance and efficiency cores) whose maximum sustained performance
+and frequency differ. On such platforms the Linux scheduler relies on
+per-CPU capacity values to place and balance tasks across cores.
 
-Assisted-by: YuanSheng: deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
+Today amd-pstate does not export any per-CPU capacity information. As a
+result the scheduler sees every CPU as having identical capacity and
+treats performance and efficiency cores as interchangeable. Tasks are
+therefore placed and balanced without regard to core strength, which
+hurts both throughput and energy efficiency on hybrid systems.
+
+This happens because the scheduler defaults to a uniform
+SCHED_CAPACITY_SCALE when no arch- or driver-supplied capacity exists,
+and amd-pstate never feeds the asymmetry it knows (via CPPC highest
+frequency or the effective highest performance register) into the arch
+hybrid capacity scaling interface.
+
+Enable capacity aware scheduling by scaling each CPU's capacity relative
+to a reference CPU. Use the maximum attainable frequencies when available
+for both CPUs, or their effective highest performance values otherwise.
+If reference setup fails, keep CAS disabled and continue normal CPUFreq
+registration.
+
+Capacity aware scheduling is enabled by default on supported hardware and
+can be turned off with the "amd_cas=disable" boot parameter. Its effective
+state is exposed through the "cas" sysfs attribute, and also exported via
+amd_pstate_cas_active() so amd-hfi can stand down when capacity aware
+scheduling owns the heterogeneous cores.
+
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/riscv/gstage_stats_test.c   | 158 ++++++++++++++++++
- 2 files changed, 159 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+ MAINTAINERS                           |   1 +
+ arch/x86/include/asm/amd/amd-pstate.h |  16 +++
+ arch/x86/include/asm/topology.h       |   6 +
+ arch/x86/kernel/acpi/cppc.c           |   4 +-
+ drivers/cpufreq/amd-pstate.c          | 184 +++++++++++++++++++++++++-
+ 5 files changed, 206 insertions(+), 5 deletions(-)
+ create mode 100644 arch/x86/include/asm/amd/amd-pstate.h
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d76..878384476 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -236,6 +236,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
- TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
- TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
- TEST_GEN_PROGS_riscv += riscv/ebreak_test
-+TEST_GEN_PROGS_riscv += riscv/gstage_stats_test
- TEST_GEN_PROGS_riscv += access_tracking_perf_test
- TEST_GEN_PROGS_riscv += arch_timer
- TEST_GEN_PROGS_riscv += coalesced_io_test
-diff --git a/tools/testing/selftests/kvm/riscv/gstage_stats_test.c b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b80..300dce181c1c4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1322,6 +1322,7 @@ R:	K Prateek Nayak <kprateek.nayak@amd.com>
+ L:	linux-pm@vger.kernel.org
+ S:	Supported
+ F:	Documentation/admin-guide/pm/amd-pstate.rst
++F:	arch/x86/include/asm/amd/amd-pstate.h
+ F:	drivers/cpufreq/amd-pstate*
+ F:	tools/power/x86/amd_pstate_tracer/amd_pstate_trace.py
+ 
+diff --git a/arch/x86/include/asm/amd/amd-pstate.h b/arch/x86/include/asm/amd/amd-pstate.h
 new file mode 100644
-index 000000000..1b74edd50
+index 0000000000000..1c0eb56c8f867
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-@@ -0,0 +1,158 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/arch/x86/include/asm/amd/amd-pstate.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
 +/*
-+ * RISC-V KVM G-stage binary stats test.
-+ *
-+ * Verify that per-VM G-stage page table and leaf mapping statistics
-+ * (pgtable_pages, pages_4k, pages_2m, pages_1g) stay accurate across
-+ * 4K mapping, write-protection, huge-page splitting, and memslot removal.
++ * Public interface for the AMD P-state driver.
 + */
-+#include <stdint.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
++#ifndef _ASM_X86_AMD_PSTATE_H_
++#define _ASM_X86_AMD_PSTATE_H_
 +
-+#include "kvm_util.h"
-+#include "kselftest.h"
-+#include "test_util.h"
++#include <linux/types.h>
 +
-+#define TEST_SLOT		1
-+#define TEST_GPA		0x10000000ULL
-+#define TEST_NR_4K_PAGES	16
++#if IS_ENABLED(CONFIG_X86_AMD_PSTATE)
++bool amd_pstate_cas_active(void);
++#else
++static inline bool amd_pstate_cas_active(void) { return false; }
++#endif
 +
-+#define TEST_HUGE_SLOT		2
-+#define TEST_HUGE_GPA		0x20000000ULL
-+#define SZ_2M			(2ULL * 1024 * 1024)
-+#define TEST_NR_2M_PAGES	(SZ_2M / 4096)
-+
-+static void pre_fault_range(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
++#endif /* _ASM_X86_AMD_PSTATE_H_ */
+diff --git a/arch/x86/include/asm/topology.h b/arch/x86/include/asm/topology.h
+index 1825691af9410..ddcd550e25846 100644
+--- a/arch/x86/include/asm/topology.h
++++ b/arch/x86/include/asm/topology.h
+@@ -264,6 +264,12 @@ void x86_pci_root_bus_resources(int bus, struct list_head *resources);
+ 
+ extern bool x86_topology_update;
+ 
++static inline void arch_mark_cpu_topology_changed(void)
 +{
-+	struct kvm_pre_fault_memory range = {
-+		.gpa = gpa,
-+		.size = size,
-+		.flags = 0,
-+	};
-+
-+	while (range.size) {
-+		int ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
-+
-+		TEST_ASSERT(!ret, "KVM_PRE_FAULT_MEMORY failed: %d (gpa=0x%llx, rem=0x%llx)",
-+			    ret, (unsigned long long)range.gpa,
-+			    (unsigned long long)range.size);
-+	}
++	if (IS_ENABLED(CONFIG_SMP))
++		x86_topology_update = true;
 +}
 +
-+static void test_4k_lifecycle(void)
+ #ifdef CONFIG_SCHED_MC_PRIO
+ #include <asm/percpu.h>
+ #include <linux/cache.h>
+diff --git a/arch/x86/kernel/acpi/cppc.c b/arch/x86/kernel/acpi/cppc.c
+index 1c6bf56c3215b..15590e9da2dca 100644
+--- a/arch/x86/kernel/acpi/cppc.c
++++ b/arch/x86/kernel/acpi/cppc.c
+@@ -248,8 +248,8 @@ int amd_get_effective_highest_perf(unsigned int cpu)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	/* without preferred cores, return the highest perf register value */
+-	if (!prefcore)
++	/* Reuse the cached value for homogeneous CPUs without preferred cores. */
++	if (!prefcore && !cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
+ 		return boost_numerator;
+ 
+ 	/*
+diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+index 3e0308f644778..366ba3802f3c8 100644
+--- a/drivers/cpufreq/amd-pstate.c
++++ b/drivers/cpufreq/amd-pstate.c
+@@ -39,10 +39,12 @@
+ #include <linux/power_supply.h>
+ #include <linux/static_call.h>
+ #include <linux/topology.h>
++#include <linux/cpuset.h>
+ 
+ #include <acpi/processor.h>
+ #include <acpi/cppc_acpi.h>
+ 
++#include <asm/amd/amd-pstate.h>
+ #include <asm/msr.h>
+ #include <asm/cpufeature.h>
+ #include <asm/cpu_device_id.h>
+@@ -86,6 +88,9 @@ static struct cpufreq_driver amd_pstate_driver;
+ static struct cpufreq_driver amd_pstate_epp_driver;
+ static int cppc_state = AMD_PSTATE_UNDEFINED;
+ static bool amd_pstate_prefcore = true;
++static bool amd_pstate_cas = true;
++static bool amd_pstate_cas_initialized;
++static u32 amd_pstate_ref_freq_khz;
+ static struct quirk_entry *quirks;
+ 
+ /*
+@@ -962,6 +967,142 @@ static void amd_pstate_init_prefcore(struct amd_cpudata *cpudata)
+ 	sched_set_itmt_core_prio((int)READ_ONCE(cpudata->prefcore_ranking), cpudata->cpu);
+ }
+ 
++bool amd_pstate_cas_active(void)
 +{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_init, pgtable_mapped;
-+	u64 expected_root_pages = 16384 / getpagesize();
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	pgtable_init = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT_EQ(pgtable_init, expected_root_pages);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
-+				    TEST_SLOT, TEST_NR_4K_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_GPA);
-+	memset(hva, 0x5a, TEST_NR_4K_PAGES * 4096);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+
-+	pgtable_mapped = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT(pgtable_mapped > pgtable_init,
-+		    "Expected pgtable_pages (%llu) > initial (%llu)",
-+		    (unsigned long long)pgtable_mapped,
-+		    (unsigned long long)pgtable_init);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	/* Re-faulting and write-protecting must not drift leaf counts. */
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_set_flags(vm, TEST_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_delete(vm, TEST_SLOT);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("4k_mapping_and_unmap\n");
++	return READ_ONCE(amd_pstate_cas_initialized);
 +}
++EXPORT_SYMBOL_GPL(amd_pstate_cas_active);
 +
-+static void test_2m_split_lifecycle(void)
++static bool amd_pstate_update_ref(int offline_cpu)
 +{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_before_split, pages_2m_mapped, pages_4k_mapped;
-+	void *hva;
++	u32 ref_max_freq = 0, max_freq, nominal_freq;
++	struct cppc_perf_caps perf_caps;
++	int cpu, ret, highest_perf;
 +
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
++	for_each_online_cpu(cpu) {
++		if (cpu == offline_cpu)
++			continue;
 +
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, TEST_HUGE_GPA,
-+				    TEST_HUGE_SLOT, TEST_NR_2M_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_HUGE_GPA);
-+	madvise(hva, SZ_2M, MADV_HUGEPAGE);
-+	memset(hva, 0xa5, SZ_2M);
-+
-+	pre_fault_range(vcpu, TEST_HUGE_GPA, SZ_2M);
-+
-+	pages_2m_mapped = vm_get_stat(vm, pages_2m);
-+	pages_4k_mapped = vm_get_stat(vm, pages_4k);
-+	pgtable_before_split = vm_get_stat(vm, pgtable_pages);
-+
-+	if (pages_2m_mapped == 1) {
-+		TEST_ASSERT_EQ(pages_4k_mapped, 0);
-+
-+		if (get_kvm_param_bool("eager_page_split")) {
-+			/* Enabling dirty logging eagerly splits the 2M leaf into 512 4K leaves. */
-+			vm_mem_region_set_flags(vm, TEST_HUGE_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_2M_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pgtable_pages), pgtable_before_split + 1);
++		ret = amd_get_max_frequency(cpu);
++		if (ret < 0) {
++			pr_warn("Invalid maximum frequency (%d) on CPU%d\n", ret, cpu);
++			return false;
 +		}
 +
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+		ksft_test_result_pass("2m_thp_and_dirty_log_split\n");
-+	} else {
-+		TEST_ASSERT_EQ(pages_2m_mapped, 0);
-+		TEST_ASSERT_EQ(pages_4k_mapped, TEST_NR_2M_PAGES);
++		max_freq = (u32)ret * 1000;
++		if (!max_freq) {
++			ret = cppc_get_perf_caps(cpu, &perf_caps);
++			if (ret)
++				return false;
 +
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		ksft_test_result_pass("2m_slot_4k_fallback_and_unmap\n");
++			if (!perf_caps.nominal_freq) {
++				pr_warn("Missing nominal frequency on CPU%d\n", cpu);
++				return false;
++			}
++
++			highest_perf = amd_get_effective_highest_perf(cpu);
++			if (highest_perf <= 0) {
++				pr_warn("Invalid highest performance (%d) on CPU%d\n",
++					highest_perf, cpu);
++				return false;
++			}
++
++			nominal_freq = perf_caps.nominal_freq * 1000;
++			max_freq = DIV_ROUND_UP_ULL((u64)nominal_freq * highest_perf,
++						    perf_caps.nominal_perf);
++		}
++
++		if (max_freq <= ref_max_freq)
++			continue;
++
++		ref_max_freq = max_freq;
 +	}
 +
-+	kvm_vm_free(vm);
++	if (!ref_max_freq) {
++		pr_warn("No reference CPU available for capacity scaling\n");
++		return false;
++	}
++
++	amd_pstate_ref_freq_khz = ref_max_freq;
++
++	return true;
 +}
 +
-+int main(void)
++static void __init amd_pstate_init_cas(void)
 +{
-+	ksft_print_header();
++	if (!amd_pstate_cas)
++		return;
 +
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_BINARY_STATS_FD));
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PRE_FAULT_MEMORY));
++	amd_pstate_cas = false;
++	if (!cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
++		return;
 +
-+	ksft_set_plan(2);
++	if (!amd_pstate_update_ref(nr_cpu_ids))
++		return;
 +
-+	test_4k_lifecycle();
-+	test_2m_split_lifecycle();
-+
-+	ksft_finished();
++	amd_pstate_cas = arch_enable_hybrid_capacity_scale();
 +}
++
++static void amd_pstate_update_cpu_capacity(struct amd_cpudata *data)
++{
++	unsigned long max_freq = READ_ONCE(data->max_freq);
++	int cpu = data->cpu;
++
++	arch_set_cpu_capacity(cpu, max_freq, amd_pstate_ref_freq_khz,
++			      max_freq, amd_pstate_ref_freq_khz);
++	topology_set_cpu_scale(cpu, arch_scale_cpu_capacity(cpu));
++}
++
++static void __amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata, bool refresh)
++{
++	int cpu;
++
++	lockdep_assert_cpus_held();
++	lockdep_assert_held(&sched_domains_mutex);
++
++	if (cpudata) {
++		u32 max_freq = READ_ONCE(cpudata->max_freq);
++
++		if (max_freq > amd_pstate_ref_freq_khz) {
++			amd_pstate_ref_freq_khz = max_freq;
++			refresh = true;
++		}
++	}
++
++	if (refresh) {
++		for_each_online_cpu(cpu) {
++			struct cpufreq_policy *policy;
++
++			if (cpudata && cpu == cpudata->cpu)
++				continue;
++
++			policy = cpufreq_cpu_get_raw(cpu);
++			if (policy && policy->driver_data)
++				amd_pstate_update_cpu_capacity(policy->driver_data);
++		}
++	}
++
++	if (cpudata)
++		amd_pstate_update_cpu_capacity(cpudata);
++	WRITE_ONCE(amd_pstate_cas_initialized, true);
++}
++
++static void amd_pstate_refresh_cpu_capacity(struct amd_cpudata *cpudata, int offline_cpu)
++{
++	guard(mutex)(&sched_domains_mutex);
++
++	if (amd_pstate_update_ref(offline_cpu))
++		__amd_pstate_set_cpu_capacity(cpudata, true);
++}
++
++static void amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata)
++{
++	guard(mutex)(&sched_domains_mutex);
++
++	__amd_pstate_set_cpu_capacity(cpudata, false);
++	arch_mark_cpu_topology_changed();
++}
++
+ static void amd_pstate_update_limits(struct cpufreq_policy *policy)
+ {
+ 	struct amd_cpudata *cpudata;
+@@ -1093,6 +1234,9 @@ static int amd_pstate_init_freq(struct amd_cpudata *cpudata)
+ 			 bios_min_freq, cpudata->cpu);
+ 	}
+ 
++	if (amd_pstate_cas)
++		amd_pstate_set_cpu_capacity(cpudata);
++
+ 	return 0;
+ }
+ 
+@@ -1203,6 +1347,7 @@ static void amd_pstate_cpu_exit(struct cpufreq_policy *policy)
+ 	freq_qos_remove_request(&cpudata->req[0]);
+ 	policy->fast_switch_possible = false;
+ 	kfree(cpudata);
++	policy->driver_data = NULL;
+ }
+ 
+ static int amd_pstate_get_balanced_epp(struct cpufreq_policy *policy)
+@@ -1916,12 +2061,20 @@ static ssize_t prefcore_show(struct device *dev,
+ 	return sysfs_emit(buf, "%s\n", str_enabled_disabled(amd_pstate_prefcore));
+ }
+ 
++static ssize_t cas_show(struct device *dev,
++			struct device_attribute *attr, char *buf)
++{
++	return sysfs_emit(buf, "%s\n", str_enabled_disabled(amd_pstate_cas_active()));
++}
++
+ static DEVICE_ATTR_RW(status);
+ static DEVICE_ATTR_RO(prefcore);
++static DEVICE_ATTR_RO(cas);
+ 
+ static struct attribute *pstate_global_attributes[] = {
+ 	&dev_attr_status.attr,
+ 	&dev_attr_prefcore.attr,
++	&dev_attr_cas.attr,
+ 	NULL
+ };
+ 
+@@ -2142,7 +2295,14 @@ static int amd_pstate_cpu_online(struct cpufreq_policy *policy)
+ 		return ret;
+ 
+ 	cached_floor_perf = freq_to_perf(perf, cpudata->nominal_freq, cpudata->floor_freq);
+-	return amd_pstate_set_floor_perf(policy, cached_floor_perf);
++	ret = amd_pstate_set_floor_perf(policy, cached_floor_perf);
++	if (ret)
++		return ret;
++
++	if (amd_pstate_cas)
++		amd_pstate_refresh_cpu_capacity(cpudata, nr_cpu_ids);
++
++	return 0;
+ }
+ 
+ static int amd_pstate_cpu_offline(struct cpufreq_policy *policy)
+@@ -2151,6 +2311,9 @@ static int amd_pstate_cpu_offline(struct cpufreq_policy *policy)
+ 	union perf_cached perf = READ_ONCE(cpudata->perf);
+ 	int ret;
+ 
++	if (amd_pstate_cas)
++		amd_pstate_refresh_cpu_capacity(NULL, cpudata->cpu);
++
+ 	/*
+ 	 * Reset CPPC_REQ MSR to the BIOS value, this will allow us to retain the BIOS specified
+ 	 * min_perf value across kexec reboots. If this CPU is just onlined normally after this, the
+@@ -2431,8 +2594,10 @@ static int __init amd_pstate_init(void)
+ 			return ret;
+ 	}
+ 
+-	if (cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
+-	    IS_ENABLED(CONFIG_AMD_HFI))
++	amd_pstate_init_cas();
++
++	if ((cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
++	     IS_ENABLED(CONFIG_AMD_HFI)) || amd_pstate_cas)
+ 		amd_pstate_prefcore = false;
+ 
+ 	ret = amd_pstate_register_driver(cppc_state);
+@@ -2441,6 +2606,10 @@ static int __init amd_pstate_init(void)
+ 		return ret;
+ 	}
+ 
++	/* Per-CPU capacities are set during registration; rebuild domains once. */
++	if (amd_pstate_cas)
++		rebuild_sched_domains();
++
+ 	dev_root = bus_get_dev_root(&cpu_subsys);
+ 	if (dev_root) {
+ 		ret = sysfs_create_group(&dev_root->kobj, &amd_pstate_global_attr_group);
+@@ -2481,8 +2650,17 @@ static int __init amd_prefcore_param(char *str)
+ 	return 0;
+ }
+ 
++static int __init amd_cas_param(char *str)
++{
++	if (!strcmp(str, "disable"))
++		amd_pstate_cas = false;
++
++	return 0;
++}
++
+ early_param("amd_pstate", amd_pstate_param);
+ early_param("amd_prefcore", amd_prefcore_param);
++early_param("amd_cas", amd_cas_param);
+ 
+ MODULE_AUTHOR("Huang Rui <ray.huang@amd.com>");
+ MODULE_DESCRIPTION("AMD Processor P-state Frequency Driver");
 -- 
 2.34.1
-
 
