@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388773;
-	b=GJ1014TgRiRRgDrs4VIqv34yFoNnZIOc6eIiWOpm99/wlnCBrLCDMbiX1RBJ70fCewso
-	 Iy+xMCA/nHG62EN6VQOxyMsvDb+Vmyn9O7/NERDWcEfCbzAgLcAp/ZEpAdwlCVThsjYZy
-	 D9yKOS8hdyQrd164GmNU2olASKzWzlEA/l/lyMW/QYxJC9nqdxbFkGTQJZeknvpXQfqv2
-	 DyzAfGHpDvpY8qzPt096P1loRTIH7Obw0ukYIdqd4iqPJaBmlV9OSRbl/eVeuEzhK3kRU
-	 wAzClxejdtAxGqHopWLXSJ9OBr2cXPkEZ/E0QujG0ZeJ87RgSaLHQn1dLhsftnfdw+g==
+	t=1796388795;
+	b=gN+4ntVW1RyGD6bigUTQg8TVvlla5/KkhIgE9cNFfXyZMS0IMksum0VhrFsqT1KXzpoV
+	 fIG8AsIAn7pWXE4N71gw0j/3EmRmGGvVwAvmCskViHHJFML7FU+XTfE7rpC95rWxCxGb+
+	 eRTXtIqsBSU45dHccweg4pfH/gJfvhX+YEM4O3RH+cYVIftvPHlofX4mzzLBAXzgnrraz
+	 0CRJ1mNjmZ93R7QtEKTVU8aQhqKKu7AE2mHFu0IOr6OEeGjY3Rqd21pofjai5l8UtG1Rr
+	 wpL0tGoFePYljd6EF4i6qwVtf4Dns5DmhBl7BdLPRtSB50woMzOkk2gq6fT45smx+XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388773;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Wx2JKkYA1obOuW1cAE6pXfQ2P20myPFLjJGwEo3fzug=;
-	b=hYN3YmdkEJJUXGvHnPLFDM4bXuHheiOaQoo3YoyWooW0bfnmJ0zsIsxEh6sVnllkf9PQ
-	 M3zUURbp1WzUXyhj7UXzIA8JQc1md3wRga+EIorlw1uRa6wPE3pRoulqx6q6+pNTiG+Zh
-	 G5J7gIqCQ7rBPhlpSH/Ai0WCMdLNONPbIUywLua+0x5C5guxZT3V/FhQOWTit+2WClI6b
-	 baj+UXrm0T3ABTv3DeN7HXCvoLImoTRbNU6m98v0b6eQbUa7SvW+rYK7r2L/VxcllrhKX
-	 MATJeM4PrrEJBb2txb8wL1Kl+ImkPtymBPcnZiGmbxcOq0voV+etV6xlDo4dguVAZ0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388795;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=YeLWsTotPwZ7jipLpOMxlU13p5cSFqoU+c3ZmJLahIA=;
+	b=q1NnFqe1Iyi78YJCJlyibXUTk6dbNv1LLuqnY2sLJr+qyaeMg34Wr1Bj8L1an3H2RNrS
+	 aWZ/FDG8qB/OvUzgTOWA7KN66ne8Af316VWn1GdSa8QZEJkcvxxidJE/Ps6yQaKNeqOyN
+	 BWYOorS4QNH4fhU/8HNTFbyloVBJKxQwN8DwGdJl3nvJwFfGnaLwtOt8md24SW8+2BR7/
+	 haB4aKcupGD1T0waDrZjQjGqBvVLkAB5ZwPxE4Rgb0AGQqNnQMhwnBC2KCXcuZ5O8GJQN
+	 yZV9QHyOzk08U0stLDxfCV82sV3CSjNaB5gXOyVhZgLPs39CRqd3XwwipVkbtzitJlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfSazi6l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lb91dt3e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3B5606A332;
-	Fri,  4 Dec 2026 12:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18A6606A32C;
+	Fri,  4 Dec 2026 12:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfSazi6l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 852861F00934;
-	Fri,  4 Dec 2026 12:52:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lb91dt3e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A381F00931;
+	Fri,  4 Dec 2026 12:53:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388772;
-	bh=Wx2JKkYA1obOuW1cAE6pXfQ2P20myPFLjJGwEo3fzug=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lfSazi6lqfBpM9I51buZ53ag3bR8Pqc1p7DKPZ6LX8u3MPx3+rRpHwkVrfNF3ifBE
-	 R/3jnxuF7s5Sox0MEXZMwfnahSIMYfY/VFwIqAKqmrkBr76yOrWFaLvToTkKYhMdLE
-	 cZXqdWpY1qry1OHgtvUwMGmDC6IyNqoq+KdKpXQyk9xWc3PTIz+AisJGITYFot54PE
-	 x1tqLn39vCd6rvbgG99/cPa/UghKRqNrMnjBje6qpeLmzpuTg093v3+h/zzVvAgcLq
-	 VhjR8rIs9efAR6lM6pKQYP8bwr+H25YlpQNeHQzB5s4qDcpgRA93KJ1/+zOYHCvqAC
-	 WUxM8He7JPdlQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Fri, 04 Dec 2026 13:49:59 +0100
-Subject: [PATCH v2 08/31] mm/khugepaged: flush file after unlocking folios
- in collapse_file()
+	s=k20260515; t=1796388795;
+	bh=YeLWsTotPwZ7jipLpOMxlU13p5cSFqoU+c3ZmJLahIA=;
+	h=Date:From:To:Cc:Subject;
+	b=Lb91dt3eLLIyoZLZ9yO0m6CvjgnZQWZZCe2uEnRhHJI95NErnjcE1LQL7qzT/qfJS
+	 nBRbayAv46cjumrMWmu3hnGOjwYQ+j2WpDcdboJO8ic2ST0IgbnSQdd3a/tmXOGd2K
+	 Wwkeyf3RUZ7WJDyvW9DxClzvn3bud49X2TKg+V4E4/s1098kwuX9fA8Wd4Jdnhh/tT
+	 Ch9snKzRI1030AAoE6yQ18fwE/Ap/2h4S5gioLTp512NKm1wy5rLG7vF9P7Os/oJkt
+	 QmagS9jH26BvG0tY/dwUSNWEWVuVu+sBFPNXTKRC6m6lYUy64M8G2kEcyDfmksb7KN
+	 dwnCV+MHpu7zA==
+Date: Fri, 4 Dec 2026 12:53:12 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the kvm-x86 tree
+Message-ID: <axK3uIq17KpkKyQU@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,137 +54,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fixes_core_3-v2-8-9aad65727632@kernel.org>
-References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-In-Reply-To: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
-To: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2746; i=david@kernel.org;
- h=from:subject:message-id; bh=G8/3G/hXrHgz5vukewVAoc5oW33SP202/v3Xb8FKBJU=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKFtv3TVmdZFnH5/M1ZLwWlPwYIshgsYan+++3C5G2Vs
- +7vE9hztaOUhUGMg0FWTJElKPi+wcuX62qr3fiYYeawMoEMYeDiFICJcL5g+B9/WPb5rqWvspJn
- VWhvP/39afmll5YlDW4xBtYXfks77dNi+J+7bJbVrFffL7gsLJ9s2WMdJcTS0OwW8mL7Vpm1O79
- JhbIDAA==
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MCgfLIaXpnre1TZy"
+Content-Disposition: inline
 
-From: Chris Mason <mason@kernel.org>
 
-collapse_file() calls filemap_flush() when it encounters a dirty folio in
-a file that is not open for writing. At that point, source folios earlier
-in the range are still locked. The writable-open check is racy: a writer
-can open the file after the check.
+--MCgfLIaXpnre1TZy
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-takes a journal handle before locking folios, and a journal commit blocks
-new handles while waiting for existing handles to be released.
+Commit
 
-Consequently, we can deadlock: collapse_file() waits for a handle, the
-commit waits for extent movement to finish, and extent movement waits for
-a source folio lock.
+  f2579e5bc64c8 ("KVM: selftests: Make the x86 SSE register helpers volatile")
 
-Let's fix it by deferring filemap_flush() until rollback has unlocked all
-source folios.
+is missing a Signed-off-by from its committer
 
-This has medium urgency, as it can deadlock ext4 in some scenarios.
+--MCgfLIaXpnre1TZy
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: rework code; simplify comments and description ]
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/khugepaged.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 6658c1da02903..83471396bd996 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -2273,6 +2273,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	int nr_none = 0;
- 	bool do_readahead = false;
- 	bool readahead_done = false;
-+	bool any_non_shmem_dirty = false;
- 
- 	/*
- 	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
-@@ -2377,8 +2378,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 				 * forcing writeback in loop.
- 				 */
- 				xas_unlock_irq(&xas);
--				if (!inode_is_open_for_write(mapping->host))
--					filemap_flush(mapping);
-+				any_non_shmem_dirty = true;
- 				result = SCAN_PAGE_DIRTY_OR_WRITEBACK;
- 				goto xa_unlocked;
- 			} else if (folio_test_writeback(folio)) {
-@@ -2712,6 +2712,10 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
- 	}
- out_put:
- 	folio_put(new_folio);
-+
-+	/* Flush after unlocking all folios. */
-+	if (any_non_shmem_dirty && !inode_is_open_for_write(mapping->host))
-+		filemap_flush(mapping);
- out:
- 	VM_BUG_ON(!list_empty(&pagelist));
- 	trace_mm_khugepaged_collapse_file(mm, new_pfn, index, addr, is_shmem, file, HPAGE_PMD_NR, result);
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsSt7cACgkQJNaLcl1U
+h9AwTwf9EO9yT57Q3FCdxGIAauigWkBbEmaTUjCXnDB1ZOnGLfDhjPmkIhUnhDdQ
+v66xAEGbXOEejOPYsD67mhhBW7Y/ZuuOsLRulpLGuL8RCW3xbaY7GTAzZIGTo6Bf
+/hZ+XY46+R2q3eUz0jmhuMMIHzGUAXrjGQoyWIEVN12V6UQJoFUWCSDbuVG8RiC8
+g+gpzkPIdhV8x6lig0/2NTT/zFQp25yS3r6ZtxEJhVcW4S4N66fZfTztXz1/yxb6
++aqdp2GcGsv3ebxv+CQyt6bnk34AF3s+p1gtLwPNHrFBHbAp7mM5SJBYKoS3RvqF
+wvSznCp2nRduHGwwlO8tlknhqybqHQ==
+=lInD
+-----END PGP SIGNATURE-----
 
--- 
-2.56.1
-
+--MCgfLIaXpnre1TZy--
