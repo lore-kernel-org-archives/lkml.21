@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382496;
-	b=CaROXK11hTqVaz73Xh3DjQNuuUJLpmvtKxXaihJc6ytZusNWwdmeu4rz3PC1iWCgRRMc
-	 6YT9B4aVFWROJ133K9Rf6OYls5PYL5mg2kJrNNijRjT8+VonuDlvuE1vrg+NCV51/Etcl
-	 BH/TAUyzsF+W6kd7EZ38DfnCugUPT0jNaMjvSiSdlI8rE3eZybpf+66JXiWSajWWxNprJ
-	 MizTkqHbLM/s6dxtfL/JBklQk2WGhXXgenOKOnC8s7fiQnjJutdPqmKdcqZAw1qo6icVc
-	 HGRhHiFNWDxlETj9jfyLJ7I8+4+xdZvc/VNr3B+r0Q1J+LOV9M9MZAxBVnTXm+Fr4CA==
+	t=1796382499;
+	b=Kr4E4AMYYBxqW1HU/HwRPzB7zUhBl2+MaK0WYr+37H3Zi5s9sxeq7SKCO+3psrd8T0hB
+	 R4g1YHQX+QuDQ43cMDC6i98j4rnxnmjhGcbmtTE5I6PUlvGPciStGPLaZhSl2wLcCYKoG
+	 vrwyXaXZoF6WrAOJ+3Jdfc6LmCyBtNkexPH5DJ5fpBbmwho55dqfA7Wu9zYONIzu/9q9Y
+	 EbMTqAIM3bs+Fq9TRs9Ksh9FKhXrjkteaGNo0B4CWCcOcsQZw8+zcCGpxC1wK8ZuAJYln
+	 /hXnyG7kRpnj+AodPEUVZAGFRMMY52rUPDx/i4tHnSR+Ktw003S8Xjo2B1hED79csEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382496;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=7z04IZ+/FjHnhqx+apRahTycQXBb+FbnziBrOWtrxKk=;
-	b=kUXEbu+9v/7d7J6Od+pzRSK6Bp3ywMkj2guL23eGD1QkSPvvB+PPO/w0hSEDTSvTjyco
-	 E6XveVX7s0xs+N3YD4a87r3Xpt2bo+NlyGTxjDwX18Ru4DnuGL+Dr2JTNOVTlITRUX64s
-	 qSdqptb/UVpCPIvtdl3fHrDeCarJ7DOqMTvOhmhXIhTRuD4uIkAsv9xyZzbvQtk8zFSHL
-	 JFV2qjwN6WcmKoHpkgyKRCQHu/+73hgxZCSMRsTFa+aRq1Rd8/Q7+qtS5j3J1Hfxf7KtW
-	 V0xorqaNJiBDekqos0qYs9xg7TvKh4OsKCKzWdB9wKNc0kwG0PRTjL6d9vNbbJqS2ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tPmHjf+wwd1yN5NFmUUemYASY478EB3ekSD311DnsFQ=;
+	b=UrMGw2L938GZu6lPYDb8vqP/j4fQNcWV25bkSie/E2/jPbQP7EwkcQqwyj82pwil+Duv
+	 sThFNNXH1SAlc/HIqHi9hIf7w5sJYlqkR/BTCgrBA9swexx4Jrh0gS0upFMmJ902cWCKy
+	 iq46JjnQ6JFEYyOM4JNq3yVWB6bw6F283kLxeCpu5P7Hl9Dvsei2Gl/FoFS357zWv2F1s
+	 5Q6rTzhPuZ3pbmtfeL1CdbchGFaliEa1LppbY5KQYU0ITvCbN3AU1ioThLxQdPJPXHQUj
+	 UPZT3ak/ZY9mXJF6fVsaEW9lv/Rnp9RhC0tXnI3pjxU+/WuAvbk6h3nDwN8rj9Y4sEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JbZuqsDY;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVmbbv1r;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A236F606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A236F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14FE606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A14FE606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JbZuqsDY
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 4DFAF1A1949;
-	Fri,  4 Dec 2026 11:08:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 19DEF603C4;
-	Fri,  4 Dec 2026 11:08:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D83F411EA196C;
-	Fri, 04 Dec 2026 12:07:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382486; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7z04IZ+/FjHnhqx+apRahTycQXBb+FbnziBrOWtrxKk=;
-	b=JbZuqsDYDEaqjKhbiE7ZLKSP62obfmjKzQYEsUqH8JOBEtaBwaPIM3b1YM+gUMRFz96GrC
-	Hk4luJWmBTfg74xOSzxE4l3DYCri7+jkRpXrl8Z6l7MiMUyORXdmaPzCJrgFY2Tn08YXtg
-	I+j9MJ5HA6RzhN5HK/HM62Rbq+tNdWT2uM6UJJ4KINeWZyQx+P9jR0RTSQIo+UTjBSIy6v
-	9VcTX4CSCN5Ff55d81cc/ryRYlHl808xsfDa2Yh22V9VK0JQZqDrhBB1ajqDx4DCl2md1q
-	7xgq4x2hznxvU8ZGAD+CgyftPW/R+6v30/MOTBBIkQADaJF+L/a1QNQ415CC3Q==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: davem@davemloft.net,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	thomas.petazzoni@bootlin.com,
-	devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Christophe Leroy <christophe.leroy@csgroup.eu>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	marcin.s.wojtas@gmail.com,
-	Daniel Golle <daniel@makrotopia.org>,
-	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
-	Frank Wunderlich <frank.wunderlich@linux.dev>,
-	Pietro Ameruoso <p.ameruoso@live.it>,
-	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 10/12] net: phylink: Support an SFP cage behind a phy_mux
-Date: Fri,  4 Dec 2026 12:06:19 +0100
-Message-ID: <20261204110622.1106492-11-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SVmbbv1r
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so4694775e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:08:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796382497; x=1796987297; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tPmHjf+wwd1yN5NFmUUemYASY478EB3ekSD311DnsFQ=;
+        b=SVmbbv1rWvyj//KO7aDEU5kW5n4vtm6w8zGWQKafl8XykgqEP+MZP7+YcyBXZpqCzY
+         JG/EFsU3DZ9G/utG/ReP9kA/EZ3hjHqz1wrPkThP8dFM3/IWVDHqoGa2US8J+5SIvuaQ
+         shhVabnmAJ57HsLEJZ/zXUd47iK5skcytEROZHd1hTIYwP68ooGUQxKhhnaBYOE1NPyr
+         oh1qlqahqomvod8At6SHzIqAYivmFRsl73wHgvqXTASUa2fJHiXcw4bMiKkA1p8IkDwK
+         MeNQgjvGBk+vcEDfCEt9VPwg1iEVwmrhAmzYd/mPxLkNq8vvnt+AvI8XsRBDzH9qYbed
+         xfYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796382497; x=1796987297;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tPmHjf+wwd1yN5NFmUUemYASY478EB3ekSD311DnsFQ=;
+        b=j59BJMh4u7nlcJANe52QNREVoWmOgAVDvWubfuoZXmO8aInXZxhuDVGMk/poxtssL0
+         q5yC7A6twk2JIAJ8A8Z1XusrpiilaVVepoYgmqYwa7Y5G4xbCxhYxidC/fn0EYlht6X3
+         o/4Cuk6f4M6UdTuK8Kk/A5/Nu4J+Ue5TEZf1KtoEc9OP9rBVwL1jU5Wqd5mtp0L5XRi8
+         fVCCI9ZEqwfS+qN2XMSPozsee886s6OqyEWsKecdXghM39zOgstXhTtLutguDH3NlXqG
+         iml5geBnYH3OaAE4Tiy/iOjB1jhpk2yWRbSp2HLzHDyVCVbpLIqWXyNkNAoDPSkK2MFO
+         HQpg==
+X-Forwarded-Encrypted: i=1; AL+hErEu2zTkVoRQM4iXQZyC4PBQGrhVC4mzwbE7CQvbz5VeF/2Te/nhdj1RhjiFUgq/cy+WoH6DKOOcATIBijQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AWJ5MXn23aamwvTUVpJY590fObiiXz0fsh1NXv7Fa4ipsIwqr
+	N+koCTJZO7/btX4k08R+DjMfODRer4oig14XSctqrTDG2hsibbmMrTTd
+X-Gm-Gg: AZFdTZfPTixhNQBIsMCi2wFAQE32T78M3X70X6vMo+F8wW7vxqa3DLO118UVvqF/jAq
+	BKtAspR3G2CyAqJJcYzH9H3pEF4h+g88jRFDp7KjtiihdbLbGh5Uvs6OynnBf0AlOjz16r3RLPA
+	BLv6XYUZCUY9Lv6xfP7EB9yyn8NcqhMkY6AuIWfqStI0gA5BnfeEHaSIwoRYEy/0YFZ5NPiMjis
+	TJrtn0oVijInBGild7tBFkwkyIhqa8GxTSCl88XtQTYSkqRDXiePXTkI1dzbnIbHaQzmrKSOEgK
+	4FoWMp/vj/eW3Ntjd6RfajvsLcPGKf1VNZuVqPaj6lO4bisWvj8pYgB6u4dcuC/Tuu9A26oWBVx
+	vQg+wekVoQOZJ4n2F4rKga7pFJxoBwifvcW/QIBvAxJ6no4dD/YFIXiIIX47X+oZKz1wzEG8mjl
+	8dcTSFGUTPRxjNUqGAw5JcJ2KAnOlu421gJBQXPRTPH+mluP8J1eKfWmVFF28cMIboilHV7TaL5
+	b4nX2aigVf40UMe/oSHe5atPbBsHQVXVFa6VUR7rZzKsakmr4YdatrKzscerp8VGfrrDTWXvpVP
+	7rwydp/OtRvYPQJvgv61iZ1v5sQnB0ZoEK6I3YN3TVidZQzbYKaUc3o=
+X-Received: by 2002:a05:600c:1153:b0:4bb:6f41:399f with SMTP id 5b1f17b1804b1-4bbeb8df244mr18800325e9.24.1796382496954;
+        Fri, 04 Dec 2026 03:08:16 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm158817905e9.9.2026.12.04.03.08.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:08:16 -0800 (PST)
+Message-ID: <5d1510c4-0e42-4bf5-bd46-8a3ec8bfecbd@gmail.com>
+Date: Fri, 4 Dec 2026 12:08:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,263 +92,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 17/35] hugetlbfs: don't overflow the pseudo VMA address
+ in fallocate()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-With a mux, the SFP cage isn't described in the MAC's node but in one of
-the mux ports. phylink is still the upstream of that cage, so let's look
-for it there as well.
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
+> at address 0 and file offset 0. It passes the file offset of the folio
+> as the address. The reservation code then derives the reserve map index
+> of the folio from that address. Confusing.
+> 
+> However, on 32-bit, that address overflows for file offsets at or above
+> 4 GiB, while we still add the folio to the page cache at the real index.
+> 
+> Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
+> consumes or restores the reservation at index 0, messing up the reservation
+> accounting on truncation and eviction.
+> 
+> Let's fix it by setting the file offset of the folio in the pseudo VMA
+> instead, and passing address 0.
+> 
+> This has low urgency, as it only affects 32-bit kernels with hugetlb.
+> No need to CC stable.
+> 
+> Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-From there, modules are handled the same way as with any other
-MAC-driven cage. What phylink needs to do on top of that is tell the mux
-when a module is there, with phy_mux_port_set_available(), so that the
-mux can select the SFP port, and go back to the PHY port when the module
-is removed.
+LGTM:
 
-There's one limitation for now, we only report the modules that phylink
-accepted. On the Turris Omnia the mux switches for any module though, so
-with an unsupported module we're left with the PHY port selected while
-the MAC is wired to the cage. Handling that needs a new SFP upstream
-callback to follow the raw module presence, this is left for later.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- drivers/net/phy/phylink.c | 94 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 89 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 702614adcb94..6d62bd37f95a 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -93,12 +93,17 @@ struct phylink {
- 
- 	struct sfp_bus *sfp_bus;
- 	bool sfp_may_have_phy;
-+	bool sfp_mod_present;
-+	bool sfp_behind_mux;
-+	bool sfp_selected;
-+	bool sfp_link_down;
- 	DECLARE_PHY_INTERFACE_MASK(sfp_interfaces);
- 	__ETHTOOL_DECLARE_LINK_MODE_MASK(sfp_support);
- 	u8 sfp_port;
- 	struct phy_port *sfp_cage_port;
- 	struct phy_port *mod_port;
- 	struct phy_mux *mux;
-+	struct phy_mux_port *mux_sfp_port;
- 
- 	struct eee_config eee_cfg;
- 
-@@ -1876,6 +1881,30 @@ static int phylink_register_sfp(struct phylink *pl,
- 	return ret;
- }
- 
-+static int phylink_register_mux_sfp(struct phylink *pl,
-+				    const struct fwnode_handle *fwnode)
-+{
-+	struct fwnode_handle *mux_fwnode, *sfp_fwnode;
-+	int ret;
-+
-+	mux_fwnode = fwnode_find_reference(fwnode, "mii-mux-handle", 0);
-+	if (IS_ERR(mux_fwnode))
-+		return phylink_register_sfp(pl, fwnode);
-+
-+	sfp_fwnode = fwnode_phy_mux_find_sfp_port(mux_fwnode);
-+	fwnode_handle_put(mux_fwnode);
-+	if (!sfp_fwnode)
-+		return phylink_register_sfp(pl, fwnode);
-+
-+	pl->sfp_behind_mux = true;
-+	pl->sfp_link_down = true;
-+
-+	ret = phylink_register_sfp(pl, sfp_fwnode);
-+	fwnode_handle_put(sfp_fwnode);
-+
-+	return ret;
-+}
-+
- /**
-  * phylink_set_fixed_link() - set the fixed link
-  * @pl: a pointer to a &struct phylink returned from phylink_create()
-@@ -2128,7 +2157,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 
- 	pl->req_link_an_mode = pl->cfg_link_an_mode;
- 
--	ret = phylink_register_sfp(pl, fwnode);
-+	ret = phylink_register_mux_sfp(pl, fwnode);
- 	if (ret < 0)
- 		goto release_link_gpio;
- 
-@@ -2150,6 +2179,7 @@ static void phylink_detach_mux(struct phylink *pl)
- 
- 	phy_mux_detach(pl->mux);
- 	pl->mux = NULL;
-+	pl->mux_sfp_port = NULL;
- }
- 
- /**
-@@ -2766,6 +2796,9 @@ void phylink_start(struct phylink *pl)
- 		phy_start(pl->phydev);
- 	if (pl->sfp_bus)
- 		sfp_upstream_start(pl->sfp_bus);
-+	if (pl->mux_sfp_port)
-+		phy_mux_port_set_available(pl->mux_sfp_port,
-+					   pl->sfp_mod_present);
- 	if (pl->mux)
- 		phy_mux_start(pl->mux);
- }
-@@ -3842,7 +3875,8 @@ int phylink_speed_down(struct phylink *pl, bool sync)
- 
- 	ASSERT_RTNL();
- 
--	if (!pl->sfp_bus && pl->phydev)
-+	if (pl->phydev &&
-+	    (!pl->sfp_bus || (pl->sfp_behind_mux && !pl->sfp_selected)))
- 		ret = phy_speed_down(pl->phydev, sync);
- 
- 	return ret;
-@@ -3865,7 +3899,8 @@ int phylink_speed_up(struct phylink *pl)
- 
- 	ASSERT_RTNL();
- 
--	if (!pl->sfp_bus && pl->phydev)
-+	if (pl->phydev &&
-+	    (!pl->sfp_bus || (pl->sfp_behind_mux && !pl->sfp_selected)))
- 		ret = phy_speed_up(pl->phydev);
- 
- 	return ret;
-@@ -3884,6 +3919,10 @@ static void phylink_sfp_detach(void *upstream, struct sfp_bus *bus)
- 	struct phylink *pl = upstream;
- 
- 	pl->netdev->sfp_bus = NULL;
-+
-+	pl->sfp_mod_present = false;
-+	if (pl->mux_sfp_port)
-+		phy_mux_port_set_available(pl->mux_sfp_port, false);
- }
- 
- static phy_interface_t phylink_choose_sfp_interface(struct phylink *pl,
-@@ -4082,11 +4121,19 @@ static int phylink_sfp_config_optical(struct phylink *pl)
- 	return 0;
- }
- 
-+static void phylink_sfp_set_present(struct phylink *pl, bool present)
-+{
-+	pl->sfp_mod_present = present;
-+	if (pl->mux_sfp_port)
-+		phy_mux_port_set_available(pl->mux_sfp_port, present);
-+}
-+
- static int phylink_sfp_module_insert(void *upstream,
- 				     const struct sfp_eeprom_id *id)
- {
- 	const struct sfp_module_caps *caps;
- 	struct phylink *pl = upstream;
-+	int ret;
- 
- 	ASSERT_RTNL();
- 
-@@ -4096,18 +4143,27 @@ static int phylink_sfp_module_insert(void *upstream,
- 	pl->sfp_may_have_phy = caps->may_have_phy;
- 	pl->sfp_port = caps->port;
- 
-+	phylink_sfp_set_present(pl, true);
-+
- 	/* If this module may have a PHY connecting later, defer until later */
- 	if (pl->sfp_may_have_phy)
- 		return 0;
- 
--	return phylink_sfp_config_optical(pl);
-+	ret = phylink_sfp_config_optical(pl);
-+	if (ret)
-+		phylink_sfp_set_present(pl, false);
-+
-+	return ret;
- }
- 
- static void phylink_sfp_module_remove(void *upstream)
- {
- 	struct phylink *pl = upstream;
- 
-+	ASSERT_RTNL();
-+
- 	phy_interface_zero(pl->sfp_interfaces);
-+	phylink_sfp_set_present(pl, false);
- }
- 
- static int phylink_add_sfp_mod_port(struct phylink *pl)
-@@ -4211,6 +4267,10 @@ static void phylink_sfp_link_down(void *upstream)
- 
- 	ASSERT_RTNL();
- 
-+	pl->sfp_link_down = true;
-+	if (pl->sfp_behind_mux && !pl->sfp_selected)
-+		return;
-+
- 	phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_LINK);
- }
- 
-@@ -4220,6 +4280,10 @@ static void phylink_sfp_link_up(void *upstream)
- 
- 	ASSERT_RTNL();
- 
-+	pl->sfp_link_down = false;
-+	if (pl->sfp_behind_mux && !pl->sfp_selected)
-+		return;
-+
- 	phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_LINK);
- }
- 
-@@ -4268,6 +4332,7 @@ static void phylink_mux_attach(struct phy_mux *mux, void *priv)
- 		phy_mux_set_mac_managed_pm(mux);
- 
- 	pl->mux = mux;
-+	pl->mux_sfp_port = phy_mux_get_sfp_port(mux);
- }
- 
- static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
-@@ -4277,6 +4342,19 @@ static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
- 	struct phy_device *phy;
- 	int ret;
- 
-+	if (port->type == PHY_MUX_PORT_SFP) {
-+		if (!pl->sfp_bus)
-+			return -ENODEV;
-+
-+		pl->sfp_selected = true;
-+		if (pl->sfp_link_down)
-+			phylink_run_resolve_and_disable(pl, PHYLINK_DISABLE_LINK);
-+		else
-+			phylink_enable_and_run_resolve(pl, PHYLINK_DISABLE_LINK);
-+
-+		return 0;
-+	}
-+
- 	if (port->type != PHY_MUX_PORT_PHY)
- 		return -EOPNOTSUPP;
- 
-@@ -4291,7 +4369,10 @@ static int phylink_mux_select(struct phy_mux *mux, struct phy_mux_port *port,
- 		return ret;
- 	}
- 
-+	clear_bit(PHYLINK_DISABLE_LINK, &pl->phylink_disable_state);
-+
- 	pl->link_config.interface = port->interface;
-+	pl->req_link_an_mode = pl->cfg_link_an_mode;
- 	phylink_mac_initial_config(pl, false);
- 	phy_start(phy);
- 
-@@ -4304,7 +4385,10 @@ static void phylink_mux_deselect(struct phy_mux *mux,
- 	struct phylink *pl = priv;
- 	struct phy_device *phy;
- 
--	if (pl->phydev != port->phydev)
-+	if (port->type == PHY_MUX_PORT_SFP)
-+		pl->sfp_selected = false;
-+
-+	if (port->type != PHY_MUX_PORT_PHY || pl->phydev != port->phydev)
- 		return;
- 
- 	phy = port->phydev;
 -- 
-2.56.1
-
+cheers,
+jose a. p-a
