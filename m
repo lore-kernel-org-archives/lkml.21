@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418107;
-	b=uL4B29Y8Kr1lZ6WdThNqbLqwwxGk+8/aeDw5Ah4xXTzAArtMoJ30PGSEJOB38w65flW9
-	 SSh3kepSVz4TEJWJQW1XlP13rJFIrBnkqDtxhD03mpKphVvvTD+F5SiaClJz7mIz0EWsK
-	 FEb6Xns/VcNprEfepJ417JZMI+rBg9TnoVBFM6NiyAzCfMSk054pCJB+qv1ueGnLrWgms
-	 8C6dFrZ6qWfb4QbMYYPg1PU/17UXObYUFkX/UwK8YVZGPdVU4sFu4YzyBeuxemFClj0X1
-	 qKwSz31cgPCXl1/pRrNamhVVypcU/L5Y9awi26AFz0fA5hBhSQrL8cgIr1wJwyw23cg==
+	t=1796418153;
+	b=s6dg68aKjzmw2jsG3hN+OCBzAQq473/a8OpqjqZ8N9pOGoFUyx0GxXzFrEZnbl2gmkAW
+	 5Aw4rk9yGoad0uOtDP/yTMHrw7ZoHri3AZugJrTy0MtCKDF4xUGVVQk4qCyHZtzKHh+PD
+	 AMx58VjhcLNsbOHGUWHbw74NVP11sr3S4odLt7cwXvFC14DJDx+/k+Pnrzg389smUi1sG
+	 gly3f35VPKOo7zrcsAF9T2D1K35k8Rt/Zpku+dGeGyfD4SxMSgztLDm43TuwrLXsTkXGW
+	 ZdrUG+k1qoi90i0gamXH956cZG4EIrRA7Gp2z9vfrtPKT14enM+LWUgznNdg/ZMS1/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418107;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=wySl/abc4R5+TjNq70bOxpwimy9aHr/Mod0xtSjSp/E=;
-	b=0oO2j7Bu2GsPuLfJh/BYGC26OsrJB+G8Y/4SYVJIGRG5ITMM7VIfIMzbj/N4NXMvmfYa
-	 s4AT2XRAvjfboetD99OqgnSwtD5e4nU1xPAI9THRsEw+q2WfoUghsbgOQvgKcbwI91m4k
-	 OksDHwa+/ZwMLHyw9os5Ezb0MMOR3bh8HyuMldMEtQTmTv2UPDcT9cl89A7CgVg+gnOVt
-	 7T5GfiXNdqyjN/MFfwMiZc/aXUmC+Kf79caZV5p+iZcqa+KirggbDsJE5OqWx9KhSRicr
-	 TTsMx/cVDDaaIdyzoVOczDuFlMci997vGUTA3wyyTl9GKHvPt9vVHvigBwfygg5sVWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418153;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=AM+QD5s4z2KNSiW6YtCuQ0V1f5Z5vkYI5od4geEmTYE=;
+	b=jIFbA5wBxk9edWdnCGaI6N603oHoLVEQBQI+XnK/1J1PtZeQOmZykxebuIAB+5K51wFx
+	 olZWM98wYR0nMmRoVVYYxemiUZXMB14hfXrKFF49evoUgjIfTHJMZDGtQzeE/gLUjnhva
+	 fZ/fC9oG37jFR+7TDOF2f9X84OjTnroE4uAqpdryJlAvK5r5+1qYN0c4vI6n1WLOBHYme
+	 MbTSsU9EetFt7ywt/zGmWO6M9NNtFlWc7Vdy0lArVeJo5W8fNcIm5lTivBY45AXWu1G5n
+	 NOhKxW4HsOR9qBC/dy5/13eUG3f/vTybWQKQ6IjbVGJPSuTBtugyqQV8GLTMWttvaeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jttkXFdM;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e/OPvSu+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F823606A322;
-	Fri,  4 Dec 2026 21:01:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F823606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44D6606A322;
+	Fri,  4 Dec 2026 21:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jttkXFdM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796418107; x=1827954107;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=wySl/abc4R5+TjNq70bOxpwimy9aHr/Mod0xtSjSp/E=;
-  b=jttkXFdM5XHIQ6rpSsnla5bYkdwW5A2klDWJSFdeXkX2eD9zDO3TJZDS
-   RaRtjeC8bEpUZ0eLuXCC8GFZGPdVyspAHP+uwSqbNf+frptzL96fL8cx5
-   GjEeITjEW1e6EgNF0SdisZl0TgGdlH7CG8dfaxl1RiTD355sdBcz9yQIE
-   qE1Y4hNEQDRLskhiYJdNlrB/53sy3QWgResWLxjA3e+pfXUWwkhuy58k+
-   wphV7eoqToHeFiIp2npK34y7Lk99IaOFBh29P5lyOZaPmK//sPItBYiQj
-   gmiQx6nHptmj9ZpOFXfcF21LN0vtKZWvIX7eHb8iRzYjqpZesyKzyh+kV
-   A==;
-X-CSE-ConnectionGUID: rfImBNFSRmq4zNxLpmz8wA==
-X-CSE-MsgGUID: 58njWRcRRJmDRi2ZS1xnww==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5428211"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5428211"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:01:46 -0800
-X-CSE-ConnectionGUID: 6jQtO8TbRlCfqnvyA2yCtg==
-X-CSE-MsgGUID: 0qiNt9Q8QTGq8w1ylkRDFg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14068837"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:01:42 -0800
-Date: Fri, 4 Dec 2026 23:01:39 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>, Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>,
-	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org, Tim Guttzeit <tgu@tuxedocomputers.com>,
-	Werner Sembach <wse@tuxedocomputers.com>,
-	Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>,
-	Andy Shevchenko <andy@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>
-Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
- hid-lamparray helper
-Message-ID: <axMqM3u0nPJyk3A2@ashevche-desk.local>
-References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
- <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
- <CANiq72ne4Fs37BXwDM0qQvcHB+1k_Nzs1cAXsjPnPgADgOAOjw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e/OPvSu+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B001F00936;
+	Fri,  4 Dec 2026 21:02:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796418153;
+	bh=AM+QD5s4z2KNSiW6YtCuQ0V1f5Z5vkYI5od4geEmTYE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=e/OPvSu+fCjiVj7TuhRsySwSu8KOQm8xwrCnT/vN6PbbXeHrGGs25Qlv4Lt/alEvL
+	 PhKGmqraoPE95yOGnd4MVByNzerdJ/gMH4Tl92XMIwHpBquKt+S/YmKaCm04u3yiTn
+	 jto+Gcph5MZgpr1K9lXzWzRxBs2vZaJWEfxqOGkBU4mPNXvx+0uraTOVUPs+77RDJy
+	 K5We6I53xEKPlqz3NeVlW7NmKGlV6XmLld8rSNM57xuOwZczlJ8WPHr9imlc7OlHTo
+	 jfgyiH4lGP+eYA0UU1fP69jpvU+6jpvtabQCSzMe0QKgbV3VoULUrzLiZg3icR0mTW
+	 ztgk0NybEBueg==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Breathitt Gray <vilhelm.gray@gmail.com>,
+	Michael Walle <michael@walle.cc>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 10/10] gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
+Date: Fri,  4 Dec 2026 16:02:26 -0500
+Message-ID: <20261204210228.678798-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203205606.3905705-11-lee@kernel.org>
+References: <20261203205606.3905705-11-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,42 +65,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+X-Developer-Signature: v=1; a=openpgp-sha256; l=689; i=wbg@kernel.org; h=from:subject; bh=fv3CEFFLc/xPIGpEqB4eJOZZ1gWjnk92NDffiQ/LZf0=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnCWuFXLuz60piRsmT+hxrt/BK3HeLfw7/snuu1T8t8w 1+HHW7PO0pZGMS4GGTFFFl6zc/efXBJVePHi/nbYOawMoEMYeDiFICJFF9iZPjicyzGO6Irt/Kd 2N6cG/0TturdvMBd9ZRfofP1BeO2E0sZGdZqfV+eMaPo07nWdIZD/YdDeNUm3OEskVkgy/R6bXP 7V04A
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72ne4Fs37BXwDM0qQvcHB+1k_Nzs1cAXsjPnPgADgOAOjw@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, Dec 01, 2026 at 01:24:05PM +0100, Miguel Ojeda wrote:
-> On Tue, Dec 1, 2026 at 12:27 PM Aaron Erhardt <aer@tuxedocomputers.com> wrote:
-> > Am 20.10.26 um 11:51 schrieb Aaron Erhardt:
-> > > Add a new hid-lamparray helper module and integrate it with the
-> > > hid-generic driver.
-> >
-> > Since this has been sitting around for a while without any feedback by a
-> > maintainer I think it's valid to raise the question whether this will ever be
-> > merged or what changes would be required to get it merged.
-> >
-> > In particular, I would like to know whether this implementation is going into
-> > the right direction and what blockers there are. If the feedback is that
-> > LampArray should rather be handled by userspace, I'd be fine with that. Either
-> > way, I just want some clarity to move forward.
-> >
-> > +Cc: Miguel Ojeda, Hans de Goede, Pavel Machek and Werner Sembach who were part
-> > of the original LampArray discussion:
-> > https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedocomputers.com/
+On Thu, Dec 03, 2026 at 08:55:08PM +0000, Lee Jones wrote:
+> IDIO_24_COS_ENABLE uses bits 0 through 3 for rising-edge IRQ enable
+> and bits 4 through 7 for falling-edge IRQ enable.  COS_ENABLE_RISING
+> was mistakenly defined as BIT(1) instead of BIT(0), shifting rising
+> masks onto bits 1 through 4 and colliding with bank 0's falling-edge
+> enable bit.
+> 
+> Define COS_ENABLE_RISING as BIT(0).
+> 
+> Fixes: 1a200a396617 ("gpio: pcie-idio-24: Migrate to the regmap API")
+> Closes: https://sashiko.dev/#/bug/linux-edc9fc3f-4844-4c16-94ba-28edaaa120c9
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Your reply there and HID approach sounds good to me. I briefly read the last
-several messages in that 2 y.o. discussion and I have nothing to add. Seems all
-people agreed on the LampArray approach.
-
-> Cc'ing Andy and Geert as well who take care of auxdisplay nowadays.
-
-Thanks, Miguel!
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Acked-by: William Breathitt Gray <wbg@kernel.org>
