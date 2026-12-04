@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796393930;
-	b=EfeSm12CfaBgf4hCj45j6oHnJ0L1U2u2ALUi26sfIAaaqfPX/KfRduYiqNWEsmm7LL7l
-	 qLJAbRSAzIKUzgw8c8MP2VlB8HGK0v/FGFdcUu0MyAxu4Xyp47Bv/rCcsXvqOevDouqX0
-	 EPfcWO6FIdF3lZbNDfYBBpC4LkOyfgb9T/rYlCdgm7EdQFXuSpMLPanEz7aZt3mcLA9KR
-	 DRbviGMYFGfXf/sGCIrELJTSEPSZqE5yZ+wAwQ10EDHZlIZTOBf4mOxY7koRTpyN6dOxi
-	 I0ako2e/zG0XAieSlnb/HUxapwr5cKuMO7Op9DK0ji9FvWNAPZs6mj3DKTUBApIkFMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393930;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
-	b=hqdwoVCuxCmMgptj5iPeTATJPB43Mt74rOVQFybh5SFakvaASRHEG/Z5Mb8BmSdeSdJ0
-	 gw3xkt0Zdd0lrpUP8uIWyMyblwqc9EXvzFsklmdXaQqRk/jELXreNv28KNrwY6HXmkaTZ
-	 e0OEDeyY1dy1ZVCjKW+e9k6GLGyJlWVfJr38KHbfXm4CvURQ0XpRAOpUBizGEel49Jqtx
-	 Pw5Sci2ofUhTp+DIEyvcAltLRanuKb33Rdfq2W8pGSjLcsKrC6uvwgSU40Gl61hKKaVGb
-	 EbFVx/KMw9ZEQ3ux5vasLV3TTyqRElsEWvXiul8lh6Ko08gDarrKtT28szYfD5IFV0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwYYovoT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1E7606A322;
-	Fri,  4 Dec 2026 14:18:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwYYovoT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796393930;
-	b=AJIoA6ap6Kz5i5G3PBSiWJbMs+G2DpmcX5+lClaDoi1ix19Je9uaD+hIzZrdS6PHna5Z
-	 RN6Lq5z5Wbsw5PIJqyKGURgUfP73M7o6+9WUizqFIt7rRng27X165Lc4e4tDUdSQgESSk
-	 AS+nCLFvWLUaH/cA8JSxOMDwrIQ3+u/njgwMfH+Va0oELb3NYLSoEYDzoleph0C/VKQ7D
-	 l30XeJbgwaA2K4vcotw3/2VkeVgf2TcexFG1j4UMVZl+uIoN9cOymZ0drULhLsf+gmHaq
-	 4fRiO8TxLX0+6ms59RLzQ2JpcxgW/DuN/nyUki4bv5LE3uCu5VPvx6rZ2qjqWqZ4P5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796393930;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
-	b=WGUV5SStDqwRGwCMzYWzWqtxHLNz1cPw+42r9MFPmRHPQ9FkriPlphUZGZDqg8MEK5Dj
-	 iiFTSYR1wwtRG5Male2urRiuLs+FWs1O6D+1xC0ZdFPPjso7Ih5jMK/CwOp0QDjDbiIih
-	 GmjRfJEnxus8vfB52CvNY8OsP6s8wt1Rtux0KnA5FWot6DdN3fPMyqyQ+rxUASLKepnQc
-	 AgN9cntZP0JjcTsOW+uA49k/LWsBwTFYVs10tIxp8Ep06UaEF+xYP3xAWWVZ65R+EOY7j
-	 IBXGnVKSh1nkN4thOrAj/II50WIzNjCOrbDQeHnV4p80Puppk5ZvHqLROi0M5e2Owpw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393947;
+	b=vxRuSvl82geycHCzE5mOyWYWbvhCXtqm1+upEyXhsxa2Fa4CKj3bZFImJr5j12bUObLy
+	 +uwksJE/4pYBR2VilEAoWdsBGDzNaZiq9Rj/jSjGoxvNwbGpYHpNKlXcwsOoGNM2ahRiN
+	 e/l7dyMbhqZsvSRMDjwx9Trsl6hG03jMyDpweJcahjF81XiiiSdwNaiLSj3lRm0YlHuLk
+	 /jtpDsBnb5jq+5MF941UJD7HKOQW7ou/IbNRl9V6VmcptSvJkwKncoJ90uM0m4InVC3L6
+	 2635e+T5jsO4t5Yh4E6MI3aqDHZMeD72RndV3dMaVERTTzlDZGlchhEo9Bq/oAlbc6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
+	b=eY2zVqdMpTAYQKS8c3h5muEPvuPNMJ0ik0XRm1T2TV8P+cOuam0ny7E3zqYtXWG4GtNW
+	 o8KEJMQBLtg1PXAXC6x4CMWX1X5Sl3ltBz38zMbtiBgDCGZvltI7stRWBLdd5K5EumGTD
+	 FonEQcQkD2p3m/6ypm/hdepEscncgFGco80cm15jrsW8fUbPuzRsg8F1SZVKC8/yaUg8K
+	 fBEB7uKR6Nn7AmQu/w/o7XsIZD7yhsXb/4oGTpSiwO7K/Nrvyg1U9oaAZ7fK/Sf7pdHSF
+	 lupVN/OD8oMrYQf8z/e4fWCjb6nzPId812rnamyLQKg1UsNHThxBkkfVnGUKwMxcg3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DD69A1F000C2;
-	Fri,  4 Dec 2026 14:18:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393930;
-	bh=xtBJF1dQsJVuQwcq6jfJke2X+wC00/qTthDKoAR4JpQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MwYYovoTXcPP/hM7ZHJxVqSjiKWtV0ZAzeD+lRGblUeNbiqFa46CyINjlLbe1VGmh
-	 EjAm9Yheh2hIdgxo9V8SkEBOEYCPKVahlHjE8rlaSFTeedTW22hKWUhAIS7oJy965P
-	 RC7/xzYjonWpVy33PB6qlRswf3N6SRo69h4sI9hcrj8+HlMFFdvoSGp7A7U4zXjNa0
-	 7veuJpdZ3M5V8MuPIp6DV+VDMbJwqo8UZwBWvuUXGPtDzwzkae2lVkM3mHSVuEAvF/
-	 3stJCyeYpOvvxKiM45PgJlFE3xAPnbsHaTgeZBdpXEX5iOw5QdPKBvkD77g+KGNSKl
-	 d4fruSJWEG8Ag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3FB124DB4F;
-	Fri,  4 Dec 2026 14:18:48 +0000 (UTC)
-From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
-Date: Fri, 04 Dec 2026 14:18:47 +0000
-Subject: [PATCH v3] ksmbd: build a response when the connection state stops
- a request
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633B9606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 633B9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so5329395e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:19:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796393946; x=1796998746; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
+        b=vaHQtzGEoB14HFqp35yNNBi54ODSRn/sucqHvRFMDjb8mtpurO8cUt/03Y2MCKHQjw
+         k5ctiKOjH2ReWbrwc8A8UZKu2aCP/cP5LcwMFULXgi/Ltp4ZpArXaFCRYthWEHfzsi2I
+         FAjEZjnapKiBq9VjDAyEMEiXGaqRDpvR2rIUQVxgKzMXyJp04OXRH32QLV/uoMKR2jOn
+         hVPLuJWnj1aJX9Wkz/ZM0XZ1nOd2P8TiJ2/h+em+mynAOwk0uUOD4BbDqUrBQC+ZPtwb
+         W9rDP3jsmJdAVzYM95j7mQWbXC5RU3wKOBzSkw21tqyUdxQJ3hBHuQO9FLEgmQ/qgRYG
+         4WdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796393946; x=1796998746;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
+        b=DPDUB9l+RkzS3PQ81DKckAC6jWQaYFTp8ciBxWmyal7mSmxfd5p1NJODgeYrhphRDM
+         Y8N8plk9GHfoOOEsYr1bl97hnwhG9jCy6m3RTzLLemT2+wJ0sJHMcDHmpJ/mu7qS6uA1
+         kmiXU6m6rcg/jd5SM7l1/u/EczUSYPCfuiH6qdDN9+fEvwgUx59PAhC2zskT7epgXCRV
+         265EdTaDgoeNyr3VVCw4RAwXJeGJNHNrG5u/3erwMIhseYeR2rR1FTE3hkrhWhpzncBr
+         SNXCH719NFd7wZTHQcCY5SgqH4w8hkU+kM28IatXiRC86sOce6sCWvCJRgirt23JeLG4
+         DQtA==
+X-Gm-Message-State: APuU4Z+9+ZnqRnUMzQEhwpqpd34jisaQhwiTJwtulb5qqcYRnRt2N0w1
+	RYejR8rg29TpNMEBvM5zZhyskMmi3qPNdpcEgv3+mu1szV+/5Mt5L7Go
+X-Gm-Gg: AZFdTZcKhHY6Wjm6v/dLbVmBeD/ow4dtlMEJ80CrT1hoD0MR5UHNJCmUpkPLb64XOis
+	TA/T+ZDMSrR8njGUA8n7Ybd7vv6rosty67+9LIKyg9vNFSG+2hs/xx/fDxY6DwCPWIOYd6W1hgJ
+	/qRGCKV5ZU7kO3fv+gc39pZ88wkKG2jzBpH2uYaYOmswuou30WzlvMIoMC8JPWcubH1Rf5pD1N4
+	LxooW1/vuNZLPJM5MVD7pTyjBWHcXqd2idbXv81bFotkx0ukseoQdwqTlT2E5pqWH6KtKZabKA4
+	ZL5dTuF57IGIKRowzCxwEBJVUPJQ4p207r/IMblpB5yQUMHTXmISsg0+i8bhGsxSWUi/SOC7+6u
+	Cojj1nufO4dKQHAlTfwrnSyQLv6T0mlu7rLwzrcWd2u7XN4f5LWqTTqGXgzu06088SAspB1Pzp6
+	G5rFqvoSARNuJU06lH0AxMkpFa7QIIVbivSfhKyJB3UnLa/Ee6hPiqAwGOIQQAoPILxhIvkeDT7
+	HP3LcOlC1eHCYHv8yqjVL7ZrHsVy2MWYdAAcgYOH1d9h8UlcBXS+b99yWJ+9iE0Th1KJvI9GcJa
+	vj1pn/4S9lDL6rsAEN8RMhAD6YF0tYdweCEdMMWe
+X-Received: by 2002:a05:600c:8888:b0:4a2:1612:6367 with SMTP id 5b1f17b1804b1-4bbeb8cdd71mr32404555e9.15.1796393945489;
+        Fri, 04 Dec 2026 06:19:05 -0800 (PST)
+Received: from runham-think.mpi-sp.org ([141.5.46.6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f9fesm54627025e9.10.2026.12.04.06.19.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:19:04 -0800 (PST)
+From: MahnurA <s.mahnur.a@gmail.com>
+To: alexei.starovoitov@gmail.com,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	bpf@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	jolsa@kernel.org,
+	martin.lau@linux.dev,
+	s.mahnur.a@gmail.com,
+	sdf@fomichev.me,
+	song@kernel.org,
+	yonghong.song@linux.dev
+Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on sk_common_release
+Date: Fri,  4 Dec 2026 15:19:02 +0100
+Message-ID: <20261204141902.605584-1-s.mahnur.a@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
+References: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,335 +110,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com>
-X-B4-Tracking: v=1; b=H4sIAMbLEmsC/4WNyw6CMBBFf4V0bU07WB6u/A/jorSDVKUlHSQaw
- r8LuDEmxuVJ7j1nZITRIbF9MrKIgyMX/AzpJmGm0f6M3NmZGQjIJAjJr9RWlpvgPade98gjdTz
- NobaFynKNgs3XLmLtHqv2eHoz3asLmn5xLYvGUR/ic+0Octn9SQySS17qtLAq15Ww6qDNTSNR8
- FsTWrZkBvgUwQ8RzCKhFFooId1Z+y2apukFKXPpSxcBAAA=
-X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- linux-cifs@vger.kernel.org, Tom Talpey <tom@talpey.com>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, 
- Ian Bridges <icb@fastmail.org>, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796393927; l=12255;
- i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
- bh=AEelOj2FeA4qZMkVqgy++Tgik8DocpEGSR1cG8fuyrY=;
- b=wFTEZ+XbIBNL9zdnlYhg1bXsDO13u9KLfp5jMuOYc0+7Xb+lOVjOmZijUdiYuyDoDXa40FH8m
- DjpqNTBjlXuBSLqNRDUxqR04HKyED3rUu/Pby/D0NaTw+ZgeP3QVcz2
-X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
- pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
-X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
- auth_id=1465
-X-Original-From: Andreas Claesson <andreas@aclaesson.com>
-Reply-To: andreas@aclaesson.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Andreas Claesson <andreas@aclaesson.com>
+On Fri Aug 21, 2026 at 7:30 PM CEST, Andrii Nakryiko wrote:
+> +/* Functions that can free the socket that they take as an argument */
+> +static const char * const sk_free_funcs[] = {
+> +	"__sk_free",
+> +	"__vsock_release",
+> +	"dgram_close",
+> +	"l2tp_ip6_close",
+> +	"l2tp_ip_close",
+> +	"mctp_sk_close",
+> +	"pep_sock_close",
+> +	"ping_close",
+> +	"pn_sock_close",
+> +	"raw_close",
+> +	"rawv6_close",
+> +	"sctp_close",
+> +	"sk_common_release",
+> +	"sk_destruct",
+> +	"sk_free",
+> +	"sk_prot_free",
+> +	"sock_gen_put",
+> +	"udp_lib_close",
+> +	"unix_release_sock",
+> +};
+> +
+> +bool bpf_prog_args_freed(const struct bpf_prog *prog)
+> +{
+> +	enum bpf_attach_type atype = prog->expected_attach_type;
+> +
+> +	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
+> +	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
+> +		return false;
+> +	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
+> +			    prog->aux->attach_func_name) >= 0;
+> +}
+> +
+>  int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
+>  		       u32 arg_no)
+>  {
+> @@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+>  	info->reg_type = PTR_TO_BTF_ID;
+>  	if (prog_args_trusted(prog))
+>  		info->reg_type |= PTR_TRUSTED;
+> +	else if (bpf_prog_args_freed(prog))
+> +		info->reg_type |= PTR_UNTRUSTED;
+>  
+>  	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
+>  		info->reg_type |= PTR_MAYBE_NULL;
 
-__process_request() does not run a request when the connection is
-exiting or needs to reconnect. check_conn_state() then writes
-STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-through a struct smb_hdr, which is the SMB1 header, and
-__process_request() returns SERVER_HANDLER_CONTINUE, so
-__handle_ksmbd_work() goes on to set the credits and to decide whether
-to sign the response.
+This plugs the hole temporarily. Not sure if this is the right way or what could be a better way. The list of functions is probably not exhaustive(?), and will need to be updated in line with the kernel. I also think that a bunch of such untrusted pointers probably occur in some way with other helpers and normal kernel functioning so it is a bit of a whack-a-mole situation. The verifier is correctly rejecting the program, but now the error message is not clear enough I think to highlight that this is an attachment point issue specifically. An example below:
 
-Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-check_conn_state() does not pin one.
+libbpf: prog 'bpf_prog0': -- BEGIN PROG LOAD LOG --
+0: R1=ctx() R10=fp0
+; int BPF_PROG(bpf_prog0, struct sock *sk) { @ bpf_prog0.c:7
+0: (79) r1 = *(u64 *)(r1 +0)
+func 'sk_common_release' arg0 has btf_id 145052 type STRUCT 'sock'
+1: R1=untrusted_ptr_sock()
+; bpf_skc_to_tcp_sock(sk); @ bpf_prog0.c:11
+1: (85) call bpf_skc_to_tcp_sock#137
+R1 type=untrusted_ptr_ expected=sock_common, sock, tcp_sock, xdp_sock, ptr_, trusted_ptr_
 
-For a single request nothing is sent. On a session that does not
-require signing nothing is signed either, because the command value
-that is passed to is_sign_req() has not been read yet and is still
-zero, which smb2_is_sign_req() takes for a NEGOTIATE.
+Verification failed: Call Type Safety: Invalid call argument
 
-For a later command of a compound, that value is still the one of the
-previous command, so a signed compound is signed. The status is not in
-the response of that command either: with the SMB1 layout it overwrites
-part of StructureSize, CreditCharge and the low byte of Status in the
-header of the first response. The signing code then does not find the
-response it is asked to sign:
+Reason:
+  The first argument (R1) to bpf_skc_to_tcp_sock does not satisfy the verifier contract: it has type
+  untrusted_ptr_, but this argument accepts sock_common, sock, tcp_sock, xdp_sock, ptr_,
+  trusted_ptr_.
 
-  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
-  Workqueue: ksmbd-io handle_ksmbd_work
-  Call Trace:
-   smb3_set_sign_rsp+0x2ba/0x510
-   handle_ksmbd_work+0x10a2/0x27a0
+At:
+  bpf_prog0 @ bpf_prog0.c:11:5
+  Source context:
+       9 | ...
+      10 | ...
+  >>> 11 |     bpf_skc_to_tcp_sock(sk);
+         |     ^-- error: invalid first argument (R1) for bpf_skc_to_tcp_sock
+      12 | ...
+      13 | ...
+  Instruction context:
+      0 | (79) r1 = *(u64 *)(r1 +0)
+  >>> 1 | (85) call bpf_skc_to_tcp_sock#137
+      2 | (b7) r0 = 0
+      3 | (95) exit
 
-A client with a session can trigger this. One connection sends a signed
-compound of a LOCK that blocks and a NEGOTIATE. A second connection
-then sends a SESSION_SETUP with the PreviousSessionId of that session.
-destroy_previous_session() marks the first connection as
-KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-the connection of the compound, which sets it exiting, has the same
-effect on the command after the blocked LOCK.
+Causal path:
+  bpf_prog0 @ bpf_prog0.c:7:5
+  Source context:
+      5 | ...
+      6 | ...
+  >>> 7 | int BPF_PROG(bpf_prog0, struct sock *sk) {
+        | ^-- update: R1 changed from context pointer at offset 0 to untrusted_ptr_ type=(struct
+        |     sock) at offset 0
+      8 | ...
+      9 | ...
+  Instruction context:
+  >>> 0 | (79) r1 = *(u64 *)(r1 +0)
+      1 | (85) call bpf_skc_to_tcp_sock#137
+      2 | (b7) r0 = 0
 
-Build the response with the set_rsp_status() operation, which writes
-the status into the response of the current command and pins an error
-response, and return SERVER_HANDLER_ABORT, as the other early error
-paths of __process_request() do. This skips the credit and signing
-steps of __handle_ksmbd_work(), which must not run for a request whose
-MessageId, CreditCharge and signature have not been checked.
-
-The stopped request is not charged. Its response ends the work, so it
-carries the credits that the earlier commands of a compound were
-granted.
-
-The response is signed only if the request is signed and passes
-validation and the signature check. Otherwise a single request that is
-signed, or whose session requires signing, gets no response, and a
-later command of a compound gets an unsigned response: the previous
-response already points to it, and dropping the message would also
-drop the earlier responses. An encrypted request is answered encrypted,
-as before.
-
-Move the handling of the last response of a compound out of
-is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-be used here before signing.
-
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Assisted-by: Claude:claude-mythos-5-2
-Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
----
-Found with syzkaller, using local descriptions for ksmbd.
-
-Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN, with the
-PreviousSessionId reproducer from the commit message and variants of
-it.
-
-Without the patch: the warning above. The compound response carries
-only the LOCK response, with status 0xc00000c0 instead of 0xc000007e.
-
-With the patch: no warning. The LOCK response has status 0xc000007e and
-is followed by one response with STATUS_CONNECTION_DISCONNECTED, which
-carries the 64 credits that the LOCK was granted (v2: 0).
-
-- stopped NEGOTIATE, also with a wrong signature, with a CreditCharge
-  of 65535 and on a session that requires signing: not signed
-- stopped ECHO with a valid signature: signed, and the signature
-  verifies with the signing key of the session
-- stopped ECHO with a wrong signature: not signed
-
-Not tested: the case of a single request needs a race with the state
-change and was not reached, so the path that sends no response has not
-run.
-
-Namjae, one point differs from what you asked for. A later command of
-a compound that cannot be authenticated is still answered, unsigned,
-instead of not at all. The response before it already has its
-NextCommand set, and send_no_response would drop the responses to the
-earlier commands as well. ksmbd_sign_expired_rsp() leaves a chained
-error response unsigned in the same way. If you prefer to drop the
-whole compound response in that case, I will change it.
-
-Ian, I did not carry your Reviewed-by and Tested-by, because the code
-changed.
----
-Changes in v3:
-- Do not charge the stopped request, and return the credits that the
-  earlier commands of a compound were granted in its response (Namjae).
-- Sign the response if the request is signed, after the request has
-  been validated and its signature checked. Send no response to a
-  single request that cannot be authenticated (Namjae).
-- Move the handling of the last response of a compound from
-  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
-  for the response to the stopped request.
-- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
-
-Changes in v2:
-- Stop processing the work after the error response is built, so that
-  the credit and signing steps do not run for a request that was not
-  verified. v1 signed the response to a stopped command without checking
-  its signature, and pinned the error response twice when the credit
-  step failed. Both were found by the Sashiko review and confirmed by
-  Ian Bridges.
-- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
----
- fs/smb/server/server.c  | 62 ++++++++++++++++++++++++++++++++++++++++---------
- fs/smb/server/smb2pdu.c | 45 +++++++++++++++++++++--------------
- fs/smb/server/smb2pdu.h |  1 +
- 3 files changed, 80 insertions(+), 28 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index 962f12e969ba..0d1edfa1cb34 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -96,15 +96,8 @@ char *ksmbd_work_group(void)
-  */
- static inline int check_conn_state(struct ksmbd_work *work)
- {
--	struct smb_hdr *rsp_hdr;
--
--	if (ksmbd_conn_exiting(work->conn) ||
--	    ksmbd_conn_need_reconnect(work->conn)) {
--		rsp_hdr = smb_get_msg(work->response_buf);
--		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
--		return 1;
--	}
--	return 0;
-+	return ksmbd_conn_exiting(work->conn) ||
-+	       ksmbd_conn_need_reconnect(work->conn);
- }
- 
- /*
-@@ -167,6 +160,51 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
- 
-+/*
-+ * The connection state stops this request before it is validated. Answer
-+ * it with STATUS_CONNECTION_DISCONNECTED and do not charge it. The response
-+ * ends the work, so it carries the credits that the earlier commands of a
-+ * compound were granted.
-+ *
-+ * If the request is signed, or its session requires signing, the response
-+ * is signed, but only after the request has been validated and its
-+ * signature checked. A single request that cannot be authenticated gets no
-+ * response. A later command of a compound is then still answered, unsigned:
-+ * the previous response already points to a next one, and dropping the
-+ * message would also drop the responses to the commands before it.
-+ */
-+static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-+{
-+	struct ksmbd_conn *conn = work->conn;
-+	struct smb2_hdr *rsp_hdr;
-+	bool sign = false;
-+
-+	if (work->sess && !work->encrypted && conn->ops->is_sign_req) {
-+		bool signed_req;
-+
-+		signed_req = conn->ops->is_sign_req(work,
-+						    conn->ops->get_cmd_val(work));
-+		if (signed_req && !ksmbd_verify_smb_message(work) &&
-+		    conn->ops->check_sign_req(work)) {
-+			sign = true;
-+		} else if ((signed_req || work->sess->sign) &&
-+			   !work->next_smb2_rcv_hdr_off) {
-+			work->send_no_response = 1;
-+			return;
-+		}
-+	}
-+
-+	conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-+	if (!conn->ops->set_rsp_credits)
-+		return;
-+
-+	smb2_end_compound_rsp(work);
-+	rsp_hdr = ksmbd_resp_buf_curr(work);
-+	rsp_hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-+	if (sign)
-+		conn->ops->set_sign_rsp(work);
-+}
-+
- #define SERVER_HANDLER_CONTINUE		0
- #define SERVER_HANDLER_ABORT		1
- 
-@@ -178,8 +216,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 	bool signed_req;
- 	int ret;
- 
--	if (check_conn_state(work))
--		return SERVER_HANDLER_CONTINUE;
-+	if (check_conn_state(work)) {
-+		ksmbd_conn_state_rsp(work);
-+		return SERVER_HANDLER_ABORT;
-+	}
- 
- 	if (ksmbd_verify_smb_message(work)) {
- 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 89aad1acb370..75045b3db8d5 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -676,6 +676,32 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- 	return true;
- }
- 
-+/**
-+ * smb2_end_compound_rsp() - finish the last response of a compound
-+ * @work:	smb work containing the response buffer
-+ *
-+ * The response that was built last is the last one of a compound, also when
-+ * the compound ends early. Align it to 8 bytes and make it the current
-+ * response, which is the one the caller signs. A single response is left as
-+ * it is.
-+ */
-+void smb2_end_compound_rsp(struct ksmbd_work *work)
-+{
-+	unsigned int len;
-+
-+	if (!work->next_smb2_rcv_hdr_off)
-+		return;
-+
-+	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
-+	len = len - get_rfc1002_len(work->response_buf);
-+	if (len) {
-+		ksmbd_debug(SMB, "padding len %u\n", len);
-+		work->iov[work->iov_idx].iov_len += len;
-+		inc_rfc1001_len(work->response_buf, len);
-+	}
-+	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
-+}
-+
- /**
-  * is_chained_smb2_message() - check for chained command
-  * @work:	smb work containing smb request buffer
-@@ -685,7 +711,7 @@ static bool smb2_compound_has_failed(struct ksmbd_work *work,
- bool is_chained_smb2_message(struct ksmbd_work *work)
- {
- 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
--	unsigned int len, next_cmd;
-+	unsigned int next_cmd;
- 
- 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
- 		return false;
-@@ -727,22 +753,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 	}
- 
- last_rsp:
--	if (work->next_smb2_rcv_hdr_off) {
--		/*
--		 * This is the last response of a compound, also when the
--		 * compound ends early because the next command does not fit.
--		 * Align it to 8 bytes and make it the current response, which
--		 * is the one the caller signs.
--		 */
--		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
--		len = len - get_rfc1002_len(work->response_buf);
--		if (len) {
--			ksmbd_debug(SMB, "padding len %u\n", len);
--			work->iov[work->iov_idx].iov_len += len;
--			inc_rfc1001_len(work->response_buf, len);
--		}
--		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
--	}
-+	smb2_end_compound_rsp(work);
- 	return false;
- }
- 
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 3edd7747b96f..d454f9813b97 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -386,6 +386,7 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
- bool smb2_check_compound_fid(struct ksmbd_work *work);
- int smb2_allocate_rsp_buf(struct ksmbd_work *work);
- bool is_chained_smb2_message(struct ksmbd_work *work);
-+void smb2_end_compound_rsp(struct ksmbd_work *work);
- int init_smb2_neg_rsp(struct ksmbd_work *work);
- void smb2_set_err_rsp(struct ksmbd_work *work);
- int smb2_check_user_session(struct ksmbd_work *work);
-
----
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
-change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-
-Best regards,
---  
-Andreas Claesson <andreas@aclaesson.com>
+Suggestion:
+  Pass a value with one of the accepted pointer or scalar types for this call.
 
 
