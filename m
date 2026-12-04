@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382409;
-	b=Gh0fVlKQnze9ZuCi+2Ic3e6+f21jLVM/voNkwqJwJVDw/KWvROH5iux3uzFMXbMLKHh/
-	 BJcrw6vYM57+E8nj2Iu6+kTyVHtrsNk+C8JX1TyMrQLC2t0Q9Ry/HUQLqWleTqRJskT4i
-	 vARUEsk7Vb40GcEjj5EUnnH3wGeIXFGntpUqDEFcMWzrBqPcwBeaS/g3QrrHV/D6kJc0P
-	 ALGb1+sFGdh2her1YtiSM/JFKjnrNF/YKmJecz6MrXNNb5nIScGqQObKqSpk9tNImLwmo
-	 k5u7fXDy+GskiKUNof/go5YMaggp7k0OOpo+bFfroc0sx91yCRCkLCQwAt9tNoJAgZA==
+	t=1796382411;
+	b=k/gWWz9iUAOBKnnScGi0AAhG5xkwFp0hjwT+cJBNlCFmx1btb/MNKGI5ut1kWFs3+sF8
+	 G0wYJPdMf3qKQ3vlY6WKskA/xk6PvoxLAX7ApLbVa0/Z2BRdmq/d/nl4Ut6eXurZ4oabE
+	 swjrXQmf06VvHR0jzL3fJlmku3J5WFsIMx62WrDmoPgjG++XmlUQWtuEZe3HQGYnMdHKh
+	 CwcnMMVWytYiIZgvZONOecxffWJIhZLKjl90RDtd+1dqqxI1QTbHEbCMvHt750XgnyF0Q
+	 daLIbt5EQKJtFmEFNsS+0WHJG5PpmUVvNxqGR0Ci16Cmt4tsERpqmuNg9vJ67IPm0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Operating-System;
-	bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
-	b=zyUSsufsuKJJYI1BjtMujy+dMG3y2hj7igXGSyYC1Aux9LtFzzzdYv8BnmECwMZSsR2B
-	 p2xpc8MoUYaUJiUilyQBz1dtW/x6qRKx23h36maye74baCSJ3NWEKLo8nQshTQKHkdsDF
-	 kgBLg83B0D4RKg/TZmdDpKNm5LS9pl1ScIhrLuIBKYjOEyeP4Vt3t3ltYORhk8qJLFX0v
-	 zBVfEPsA1T5dbKwWRCVuTJwDxfijkCxqJKKZCTz26wUiwCJ6WdeU4sKl/FCvEccifx080
-	 IoLdWqM6aD2tDVoi82UB4ZGCK01Zn2EFiQzFLO/Noo1qo/6iZPoXC31fFmQVRdXwp7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382411;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
+	b=tFxDvMUvbnhKHLXFWP4iKeKPXovPI/k43jfwfMqUP1WGFcPxOqNnAyNIbX8HRz89IsF7
+	 XNa5aSj7RIfe3W9WNEjYljadlQwwn/rNY8Zj1yNApw0Knqr8rCeFe5I0ihq4l/rWcOm5Q
+	 rNliRCiG6m5juXJDNjl7Ojs+CPq9umBPklzd+XkLdpcoDIecX4Yr7pqZHJQndaAF4d7kH
+	 Ff8Pq8PIs1VPmZBenkllrNmdeqtSUzbVdDsaYjIBUsDAYmerPGCbT47TLNaEyCuv8F9wh
+	 Ic7pxLW7t7WAGsMQ+IH62pWzOIxnGzqbO7jrcHXwGoGVhD0nyfttvI/dGIUTHxQs0Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ffwll.ch;
-	spf=none smtp.mailfrom=ffwll.ch;
-	dkim=pass header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=N61VFf2s;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC3C606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC3C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffwll.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ffwll.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05D9606A333;
+	Fri,  4 Dec 2026 11:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05D9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=N61VFf2s
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so698326f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffwll.ch; s=google; t=1796382407; x=1796987207; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
-        b=N61VFf2s/tkF/sDKI8OvADHvV+ZVZtgSSfUR31E8zgxA7lRQW5gti85OLmeNF1mGP3
-         8ar2vWucbI4V1CGTyMRDatKKvwBTyCXqk9Gy//5194K9JL8E9b6e3NxZPiHigPHCiAf1
-         O/YdzG546/gRbEE7mj7UIewj4Xok6ZAnwB3hY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796382407; x=1796987207;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
-        b=IcAXhGCU+rY2TYfOQ6L6iDpgcjNCyKVzFeVdMTvpMbRF0fENWAPFbYra4wgI72kYOe
-         2ns2pDtFJ0vBuGrfBLMt4WvwiMIBoYQgGVo18zT9RgJ7sz/xK9MBa80lEX5TOD0XPTFx
-         llzeJ3hqcLKXR9wfO/GzhGsfYEJ/LGghxFVE5Lg01vaqoXrN7PXlpRYvEjvBMHwWh5dd
-         nykONUjxfiJD0We+IUsOhhtXy2SwGIKh/jLJVbxbVgPZbxueU1CPhsnlr8WKCf3WqvrY
-         xw/2umeFfEQODfx0LSKhyjT8VlfQ2lQQgXnjjCtcI+PImhqDpDEIjzc2cDPWrh0ozEtw
-         xAlA==
-X-Forwarded-Encrypted: i=1; AL+hErG73sUBzdLP2/qZo2U75IqLKRu/3ma1xR1Xei8+BaLN1cAyHlhV9OaT7AP2APj8LNq5upvwiJGdcFYQHUo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7F7MawTP77Bs1eHNjwWyJv7Y+MwQHjKV4txnuxC7xLRCvZ4lj
-	Ek5LIF78tFpUrTm9/tb46/KixsRiaVdnuFY7lV0+entzLFf/awKOTWFNdQ7ChhyZp6U=
-X-Gm-Gg: AZFdTZff1MJDAwmmtikXbq92ziqx1xgDl8w2Opn4cEYKyVcdWG9/urdb5HnQue/6hV4
-	vZ98p0FRj1GuRnZ5CiUHpD6ModdFLO44p4W4+d6XLRkrOM+5ct9avaxyaOjozpK4m1JjvD7Mc1j
-	IQIyD5bdrHXrRawKYnKF0TUqU4v5E4ri04/2oSOYKkYpjMlSsgKfubSrCAuTtVX3lQ2tZDKw0WS
-	YsYI2PUbR5g8BCwzb7PiGjNMJ+Tas5Rmwp+04cbcd8ju49Ic8S/3N4klllJGPaEcC8nvPrnUhov
-	WN2BZRmXuUz0bDa+q3EwRc5GbDWyTljgKMYB/qx3Q3IohQpsqbgb74YWaTE4ofcYjDx2Mb4LN+k
-	c2E8J+Y5RTs7Owip+/OOgGxmpQNWkjKOAODkj8rtbqMEhkF2HSf1HjPKv6R0ecE5K6R+QXdYoMa
-	ciVHpYQqRO5NChoEviA1/b/6E0LqlUbgLHvnlMVL/vUNJpnDpQzO+NcCRBnVHyn2hNO5Iftzr06
-	FJm00T13aVcutYnN63sjwWhv1RWKFUiyYn+B3Y5N6G3oJO+pu2yvMRHT8oan+LDOxqc5fKmOt0T
-	QQPAfO6m5GPsHUrAe/2CGCdx4mtN7aEuHc22Z70=
-X-Received: by 2002:a05:600c:470a:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bbeb603179mr33919285e9.0.1796382407177;
-        Fri, 04 Dec 2026 03:06:47 -0800 (PST)
-Received: from phenom.ffwll.local ([2a02:168:57f4:0:5485:d4b2:c087:b497])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f9fesm43087835e9.10.2026.12.04.03.06.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:06:46 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:06:44 +0100
-From: Simona Vetter <simona.vetter@ffwll.ch>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	Dave Airlie <airlied@redhat.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Subject: Re: [PATCH 2/2] CREDITS: Add Jani Nikula
-Message-ID: <axKexJFvaK6OG7Zl@phenom.ffwll.local>
-Mail-Followup-To: Jani Nikula <jani.nikula@intel.com>,
-	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	Dave Airlie <airlied@redhat.com>
-References: <20261203204011.28738-1-jani.nikula@intel.com>
- <20261203204011.28738-2-jani.nikula@intel.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TLTZKgXX
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B3A4A4E4185D;
+	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6C58F6088A;
+	Fri,  4 Dec 2026 11:06:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E2E6E11EA187F;
+	Fri, 04 Dec 2026 12:06:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796382402; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=2E0s/HxsrMhLBwZAibFEQ2//Wyh8mHVot/nuWXTaOr4=;
+	b=TLTZKgXXcoNSgz5RbGb/U6chjY3o3ksJx5heHbDtmQ8CtCx768MpYr0yYPnt1SB/9KDfSC
+	KXwOpd09JPSTCHlTmu788Qmxe1nUYnVZkRGGMtn4m5F5uOG1ugVMytxMg03HbIO8olXWbh
+	Ljp2AEif3KcMTp3Kb/uV/vr8I3nZFcQ01PDBOJTkfPuQcyJz9Vf0X2nBg3IuaGqiQ41yU7
+	XSn2HjZltvy54f4wiP3rSYN1x5NfB4FZgtfT6j6kTpN7bTSCy2U2hw9hI0h20hti1eUIaY
+	fNjkP9gAuAUOoI89An8gosJcU0jVUIxAmc1guUlTL97kEODHlx6HiFdTjhg2nA==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: davem@davemloft.net,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	thomas.petazzoni@bootlin.com,
+	devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Christophe Leroy <christophe.leroy@csgroup.eu>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	=?UTF-8?q?K=C3=B6ry=20Maincent?= <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?Nicol=C3=B2=20Veronese?= <nicveronese@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	marcin.s.wojtas@gmail.com,
+	Daniel Golle <daniel@makrotopia.org>,
+	Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
+	Frank Wunderlich <frank.wunderlich@linux.dev>,
+	Pietro Ameruoso <p.ameruoso@live.it>,
+	Aleksei Sviridkin <f@lex.la>
+Subject: [PATCH net-next 00/12] net: phy: Introduce MII multiplexers
+Date: Fri,  4 Dec 2026 12:06:09 +0100
+Message-ID: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,55 +97,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203204011.28738-2-jani.nikula@intel.com>
-X-Operating-System: Linux phenom 7.3.3+deb14-amd64 
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 03, 2026 at 10:40:11PM +0200, Jani Nikula wrote:
-> As I move on from drm/i915 and Intel display maintainership, it's a good
-> time to add myself to CREDITS.
-> 
-> Cc: Dave Airlie <airlied@redhat.com>
-> Cc: Simona Vetter <simona.vetter@ffwll.ch>
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Hi everyone,
 
-Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
+3 years after pitching the idea at Netdevconf Vancouver, this is V1 of a
+framework to deal with multiplexed MII interfaces.
 
-Thanks a lot for all the work and care you poured into this, really
-appreciated working together with you over the past more than a decade!
+ - What we want to do:
 
-And all the best for your next endeavour, wherever that may lead you!
+The end-goal is to support multi-port ethernet interfaces. There are
+multiple use-cases for that, the most common one is combo-port:
 
-Cheers, Sima
+        /-- RJ45
+MAC ---X
+        \-- SFP
 
-> ---
->  CREDITS | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/CREDITS b/CREDITS
-> index 226a71e45edc..dd5a1028cda8 100644
-> --- a/CREDITS
-> +++ b/CREDITS
-> @@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
->  S: Reston, Virginia 20191
->  S: USA
->  
-> +N: Jani Nikula
-> +E: jani@nikula.dev
-> +D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
-> +D: drm/i915 and Intel display maintainer 2014-2026
-> +D: drm-misc maintainer 2016-2017
-> +S: Finland
-> +
->  N: Sekhar Nori
->  E: nori.sekhar@gmail.com
->  D: Maintainer of Texas Instruments DaVinci machine support, contributor
-> -- 
-> 2.47.3
-> 
+To achieve this, we can use several HW designs:
+
+1 : Use a physical switch on the MII path:
+
+           PHY
+    xMII  /
+MAC --- Mux
+          \
+	   SFP
+
+This is what we find on Turris Omnia for instance. Here, the switch is
+driven directly by the onboard electronics, it's connected to the SFP's
+mod_def0 signal, and we can't switch it at all from Linux.
+
+2 : Use a multiplexer in the SoC:
+
+         /-- xMII -- PHY
+MAC -- MUX
+         \-- xMII -- SFP
+
+This is what we have on Banana Pi R4 I believe.
+
+3 : Use a PHY that contains a Mux:
+
+    xMII   /---SFP
+MAC ---- PHY
+           \-- RJ45
+
+This is what we have on Machhiatobin for example.
+
+- What we do here:
+
+To make this "digestable" (well, it's already 12 patches, here goes my
+netdev budget), this series adds the easiest case: The first one.
+
+This allows adding the core mux infrastructure, the bindings, a small
+driver and demonstrating that on upstream supported HW. Because the HW
+does the switching, this series does NOT include the logic to drive a
+mux from userspace. This will come later.
+
+With this series, we can now use both WAN ports on omnia :)
+
+ - What we don't do here, but will do next:
+
+Next step is to add some uAPI path to drive that, this will be done with
+the phy_port API. end users don't care about the HW design, they want to
+select the port to use, and phy_port represents them already.
+
+The example for that will be mcbin.
+
+Finally, we'll add driveable MII muxes (for bpi r4 and others).
+
+This was tested on Omnia.
+
+Note that patch 12 should likely go through the mvebu tree.
+
+Thanks,
+
+Maxime
+
+
+
+Maxime Chevallier (12):
+  dt-bindings: net: Add Ethernet MII multiplexers
+  net: phy: Introduce phy_mux, a MII multiplexer representation
+  net: phy: Don't create the sysfs links for PHYs behind a mux
+  net: phy: phy_mux: Allow attaching a mux to a net_device
+  net: phy: phy_mux: Add port selection logic
+  net: phy: phy_mux: Support SFP cage ports
+  net: phylink: Factor out phylink_clear_phydev()
+  net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
+  net: phylink: Support PHYs reached through a phy_mux
+  net: phylink: Support an SFP cage behind a phy_mux
+  net: phy: mux: Add the mii-mux-auto driver
+  ARM: dts: turris-omnia: Describe the WAN port multiplexer
+
+ .../bindings/net/ethernet-controller.yaml     |   6 +
+ .../devicetree/bindings/net/mii-mux-auto.yaml |  89 +++
+ .../devicetree/bindings/net/mii-mux.yaml      |  74 ++
+ MAINTAINERS                                   |   9 +
+ .../dts/marvell/armada-385-turris-omnia.dts   |  29 +-
+ drivers/net/phy/Kconfig                       |  10 +
+ drivers/net/phy/Makefile                      |   2 +
+ drivers/net/phy/mux/Kconfig                   |  18 +
+ drivers/net/phy/mux/Makefile                  |   3 +
+ drivers/net/phy/mux/mii_mux_auto.c            |  99 +++
+ drivers/net/phy/phy_device.c                  |   3 +-
+ drivers/net/phy/phy_mux.c                     | 698 ++++++++++++++++++
+ drivers/net/phy/phylink.c                     | 264 ++++++-
+ include/linux/phy.h                           |   3 +
+ include/linux/phy_mux.h                       | 147 ++++
+ 15 files changed, 1423 insertions(+), 31 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/mii-mux-auto.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/mii-mux.yaml
+ create mode 100644 drivers/net/phy/mux/Kconfig
+ create mode 100644 drivers/net/phy/mux/Makefile
+ create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
+ create mode 100644 drivers/net/phy/phy_mux.c
+ create mode 100644 include/linux/phy_mux.h
 
 -- 
-Simona Vetter
-Software Engineer
-http://blog.ffwll.ch
+2.56.1
+
