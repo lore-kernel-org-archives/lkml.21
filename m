@@ -1,66 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421032;
-	b=1z6eutb6s1F5mxxjPE1s7DVIV6F0hjbjnHTfu04RVHYQ7s4vEkcJ4Df6svbrh/bf+E6U
-	 F6r8u9zCmjlgbWraVMmbvLbZQZUfcX1WAMMKdiup8qGRTqGx2ywkVILFejfwiZhL7xCBY
-	 Ij0Ub0YhPVmgXD3Hi9uYaT4NMrtr6ykGk/ifNUajiUKa42k6LE36XxznosBBz2SbZJeZ+
-	 fqVWKWx+QKYfGnIYX7xPqNOwAQOU2tXn8FuinBUxiev+DkbeBGFUNI2vjUqPuNZIE/Je6
-	 TcBtbd4HH5gKZpnAkE6tnAc140DpJcj17WpMCS+77VSA870WoT/zOyBIDljnfGTifgQ==
+	t=1796421058;
+	b=v6rZ1/T/mjrj5g/n5DX7J+uF53rkK8aJ7wL5X2dSH0974RKpaj8tGnKsI8U6+PaCbmxg
+	 36RHmGsyEGOERsiaX7nt/mZS+gAQegTayw4JSupIPLxuqAapWyxBEtVbyhHZNQ8u+SXyM
+	 y4fOm6uacZ4P2aVhKzKSrJKyJjXoF3GryjUcqdA89ONaujgKPKyAHHXr63hsDiU4FIX5B
+	 rlPrWvhtkgcQOWm/GhY/VXGm6X4Wr7zJbaPzlDiSLlIb6luuX/znSJxkA0XonkKF1Z4z3
+	 PNOT74gpkd2yC1prxZ5TrOeRclF2YHKSoKs5M3WANwUX+qCPot5L6BLOgI4JIpZXf3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421058;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=SK7fB1xvEbH0dQjcni5qG3ZkCALGCRpLryj8ui0zop8=;
-	b=xg4FJDmgrmTA6yGVG9uWXd4SDEk01tPC8JfbAlcd0NpOEcoE3JjypbN1gIEG37eTUtHS
-	 eFsH8cdLRKASbpYy9tXsvYs9NZIyhyJ6vwHmBWv14q8evSOklF2fbjVJ13wajvKY3dMkh
-	 DZxbyCz+tKxoCCVthY9tz+VVOjB/t0SQIKOuUfCsgCwQYo3k7G+AuNGL4gDGTgJOnYRIk
-	 5um1CNECwWiDXT6i/PxGYWRWTSfm/TKSWhaQH5N3Ao9AWByGkwZAlNLCcKKRQgMk4RvMA
-	 KycZ6uv99zbl1NMajdevexbCS0nbB74CEIgJiJuLolrx9XrKFC4ntIEuspdbtKWGYZA==
+	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
+	b=yiwRWZExHTOt+lMc5io2nVMeKmtrnLMPoppa2Jz+ZIw5rjqY9tW3rENo47fdBfvshH8L
+	 n2hfzNcI4gEZPY6x2v0G1LjXPteahAR9mCOMCuU53npAIQPewpKBRaWDL1NuOgsp4SEAU
+	 7/fz1Epw+wUY645rS1QKs8BHJzroM6vmPNxwodJ2xLZ5/r51KSZeEG2mGLPOfjtrp1oX1
+	 Lqmvd0r4XTxwLg4srJm6GXvvncZtH+1Hjx6nIr5UAH+oHh5fIYVk7IDEZVg/pRFANEx4x
+	 s7m1eGxWRNkUv90TZmBVtGLvTyFUVb1NqDdg/Zf6SY9YzcbF5KlhvJ+m37GjhDd0Dyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BaW8Xw9d;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61103606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61103606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D751F606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D751F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BaW8Xw9d
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 265FF1A1965;
-	Fri,  4 Dec 2026 21:50:31 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7E8801A1965;
+	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E6CF0603C4;
-	Fri,  4 Dec 2026 21:50:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6C3B511EA17E9;
-	Fri, 04 Dec 2026 22:50:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 518DD603C4;
+	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38CA511EA17C9;
+	Fri, 04 Dec 2026 22:50:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796421026; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796421052; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=SK7fB1xvEbH0dQjcni5qG3ZkCALGCRpLryj8ui0zop8=;
-	b=BaW8Xw9dY8kxGpu6GQUpbpBfQzZihhbmBJ3Qf7zjyT6KL2/k9LGOvcIFlnavcR2RWmFnIG
-	E+HTsacyiEFNMK9qF09rPmpIr2AJYekfTFDJFLKsmzEBmlUOu3rgSRqiWMfiEwaJSiIv7v
-	MKw6rx4GtN/UVOKuU5YRPZfXChkuFsrWhwAsTE4w6jKXcjM2budvkhrKGVXhI5XRawz0CV
-	X6U4hbIyRmFnfUL+/WlEJ1LiGeV5KCwWlueBW70I5bU/OYUCPGfyU58o429SQx+SxR/cPG
-	+Vw0MaOWbMRCBvnr1vTaGtavxXXTr6PVN5MdZZ1J5XxBMEOrGGMKM1fSX3r2gA==
+	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
+	b=S4okzAcHT2kgZ7xl49UZwpxeYBMaQhiZYwQ2777cgCjS+V5Mj4G9RncYgYJPRVSsDgbTFB
+	vRlVnCRmJgAGqAbMWHdLKb3DF2oDTP4yAIX6zA0KWSIwDU62U7YMIjjB3MZm6IRz8R5nbU
+	Tu/ZozscMyjXqdfoWZDEGg5y0QzkdQoTVYxox9bT8wtbjedYBJCVsdDUhgAjcJQhbaOR7A
+	DeItdRmenJgiMCW+WARaAbgxjNoeZJB3507I7Pd9hIlKX3/3biOdR8UuJ9f0UbFdv/8DGB
+	HYwpY4VGQqPjxRGv9xZiUx9oOzU4oMTglDQGB7hMHHZ+MFp+XGfiD9Uwm7oK8Q==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: richard@nod.at, vigneshr@ti.com, linux-mtd@lists.infradead.org, 
- shao.mingyin@zte.com.cn
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261201225046814_l7P_pKitpwLv0fPKbc5_@zte.com.cn>
-References: <20261201225046814_l7P_pKitpwLv0fPKbc5_@zte.com.cn>
-Subject: Re: [PATCH] mtd: parsers: tplink_safeloader: prevent out-of-bounds
- table reads
-Message-Id: <179642102312.1389060.6582636738632151234.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:50:23 +0100
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Pratyush Yadav <pratyush@kernel.org>, 
+ Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Joern Engel <joern@lazybastard.org>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Brian Norris <computersforpeace@gmail.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+ Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
+ Harvey Hunt <harveyhuntnexus@gmail.com>, 
+ Keguang Zhang <keguang.zhang@gmail.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Liang Yang <liang.yang@amlogic.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
+ Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+Subject: Re: [PATCH v2 00/10] mtd: use desginated initializers in
+ *_device_id arrays
+Message-Id: <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,23 +129,42 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 01 Dec 2026 22:50:46 +0800, shao.mingyin@zte.com.cn wrote:
-> The SafeLoader parser starts scanning the partition table at offset 4.
-> The read helper allocates size + 1 bytes and writes a NUL at buf[size],
-> but the scan does not check its starting offset against the table length.
+On Tue, 01 Dec 2026 16:18:46 +0000, Pawel Zalewski wrote:
+> This series is converting lists that contain the *_device_id structs,
+> to make use of named initializers (which they do not use currently).
+> This work is part of the on going effort in the kernel associated with
+> device-ids [1]
 > 
-> If size is less than 4, the first sscanf() starts past the buffer. If
-> the last entry is followed directly by the NUL instead of a newline, the
-> bytes + 1 step skips the NUL and can put the next sscanf() past the
-> buffer. Both cases can cause a KASAN slab-out-of-bounds report in
-> vsscanf().
+> The plan is to convert *_device_id::driver_data to have an anonymous
+> union, like it is currently introduced for PCI and I2C device ID tables
+> and already converted in ieee1394 and zorro tables. The goal is to
+> increase type-safety (most of the existing casts are gone),
+> to improve readability and to make use intent a bit more clear:
 > 
 > [...]
 
 Applied to mtd/next, thanks!
 
-[1/1] mtd: parsers: tplink_safeloader: prevent out-of-bounds table reads
-      commit: 4787bba3d129dd491c9887d7b5912e2785bb4dd0
+[01/10] mtd: maps: pismo: Use named initializers for i2c_device_id
+        commit: 749734102285f2a974c3ab9b2ff053f05643d0a2
+[02/10] mtd: spi-nor: Use named initializers for spi_device_id
+        commit: 18422f2d11f9061aa7c9c7ecd0f9c2df41ba9a33
+[03/10] mtd: maps: int0800: Use named initializers for acpi_device_id
+        commit: f74b5c5ad88e6c69909b143e444a544ac497dee8
+[04/10] mtd: spi-nor: Unify of_device_id list terminator and padding
+        commit: c6cac3eb1433d8689d295016d0631ca528ae8763
+[05/10] mtd: devices: Unify list terminator for *_device_id lists
+        commit: 848bff8ba71a94f86d9c34cd7607bab92e2684e4
+[06/10] mtd: nand: raw: Unify list terminator for *_device_id lists
+        commit: 7cea719d10fd6f9000b05515ab65f7bce1abdb94
+[07/10] mtd: hyperbus: Unify list terminator for *_device_id lists
+        commit: c27bb0a65dea246f39ee44476dae7d15a10c3ce3
+[08/10] mtd: maps: Unify list terminator for of_device_id lists
+        commit: 26a05d669a55e6b42e5efb0494840ba3e2fac1a7
+[09/10] mtd: nand: Unify list terminator for *_device_id lists
+        commit: 0e339e7eb6ee15bb0a9a070432d2535068f2b0e9
+[10/10] mtd: parsers: Unify list terminator for of_device_id lists
+        commit: f74ef178391e7f3847202b2394a25d335d2073cf
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
