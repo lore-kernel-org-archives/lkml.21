@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796419566;
-	b=Ltlv7rMZAgHjOxsNPhWI/DZtZguFlo8/DgHary1FQ5VFNZKvcpDM2XCXIOJ19tWHdk6P
-	 8ZvFdLgqcounUHTaeK2JFtMd7s8sJ6xR4l3J5dpecy9n9E2xjRgbPFtfV1dvYgjPEmNyd
-	 aVxRTrJty05U6bpmMlual2mkP8r+bF3NFw8co5znC6zPd/VacCEkxFk5Km6Hhz6wmgSki
-	 DbrdzB18sKl+Mfn0Pj2bRgmO3H62e32h9rpIfUkW8r2dMyoz6C7NPpKYzPEDBV1WYkL/w
-	 bTnEGG9OsC1QqAiRGXVwC2GUvaXMD9qQq0BREyq2O0dfjI+kjlujVrHLNt9H2Wffo5Q==
+	t=1796419604;
+	b=U3mSMCJrH4GaIuBL3h5qhVnJ664T8uq6WrE7CJzosnVXvyUctD6cWAF8o+HtF7HszCM+
+	 bc6UDBOows2KJnAiwapIjXKh1LRQWwv0jmH0kbv6pNF+X2A9ZBijSqI3uzHr+i/jmeEoV
+	 RQHFGmGjD9eUyew0fTJhXWve7fwp1Zyw4iFzwqIJrrK+YnLOlFsRIAL/NAiVrylCA5J8y
+	 /y1nV8y+ue0SkANcqzE4omN7ee+aVDCHm1/MG+VPBDh42QoqrrtoalhWJDJIncz7IaBgT
+	 OCDTUmi6AuDfF04WuAmbstKBChZc0/OrI82xa2se9tkFnmsCDX+J/Yd3pNKK0S/EJGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796419566;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=QvzODArhRel6Y6ZVEuxbrFzDuJORn9wv8HS1JsCo2bM=;
-	b=D9Mb/dsmmJ7bmjireiJkPxIgQA9K/4VIyEM6dXmdPHKbK2Re4hvvbSYw58ub3JCz188N
-	 +hrd8YXsN0ovgPZF0Mqvmta2XCod7qyW0J/pgQ34TMxC6p1WGxdPTdEtNCLEK6fxwGF6Y
-	 gjSlod4fSbApe/EaCKWcKSV+AN/cPExnVWVGUT/pbaEZH6IPloaYGcVisoqtcHExonWBm
-	 //lp5r41f9iLimyyKupJG0IauPcABJbTdQRJUqIfdvlrbZJGW53z4W2eoYXImlAWK16B1
-	 OnJIZgtiHblroxC8vnljkCGWhjOTXgUJnOjav7dQALe8eTPgCzXCunbfhO2rIvIg8/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419604;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YWWKvDKRDn1hHUowo2at1VmbK3immV9LxoHiyGmdb+c=;
+	b=BIt26LG7abgclsuocFyGFdCtBj8HcQDZy1UT8A32yi3T+cifY9CsyPtbP+2aKNwrAsz0
+	 ZDNRRtBywYSZLz57o5T7eXNdtT5vcLNgSMgH9RhoBPaMFkvwFPcU8MhKsOVx2f5Ye0i4Z
+	 pH2aKllZSV6tWtUo6p0pt/5rsV/JnEcikP/nBKB4KIQSkdijH7OFcwqCOXsJaAzJqs3sK
+	 4NxQzuUFwdzDOzzjB0ue3qdKaQo5Yf1LQdVpgMBdR6CPPAD6Oulc8eAko3NDztVdO+U5b
+	 V1QSSZObE85YmIRE7YVZdTtBQQLS/O2thFe4va9qKxL7sKMvoi7U9q4wMvMfyC98OfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MgHX1OML;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=NCd+DktQ;
+	arc=none smtp.remote-ip=79.135.106.28
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383CC606A32C;
-	Fri,  4 Dec 2026 21:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383CC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73944606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:26:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73944606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MgHX1OML
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 84EFD4E418A2;
-	Fri,  4 Dec 2026 21:26:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3E95F603C4;
-	Fri,  4 Dec 2026 21:26:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3A41E11EA18B6;
-	Fri, 04 Dec 2026 22:25:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796419559; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=QvzODArhRel6Y6ZVEuxbrFzDuJORn9wv8HS1JsCo2bM=;
-	b=MgHX1OML140k5bvzRk8b5yprs2mJwnAMzsZe3onW67fpPUlfdsMQN0lu7uxNmp2uPK6lkA
-	Zypcd91f7FaPcniaDHC32BwzwnDQumSgnfqwYHptcByAIUam3SImZuNUyI/omMp4p2SL+7
-	S8MQbR19HPnKJex/z6+e5VZgchRPE7Kh1NogBjb1atW29Hj1tIB3npfUL7Zqr/sbmHpjQ3
-	rGPboMqNWp1f57ZJZvsc6q/NxcQ9lmcHpzFYVW+sMqMf8lVMgR2XtJlgB7gTk2U38zitKM
-	RimMa7/SepIVlucwha7ad3nqHmdukhnN8V9lANmdqziUIRld2rz9RBdMwr3fEQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  Arseniy Krasnov <AVKrasnov@sberdevices.ru>,  Kyle
- Roeschley <kyle.roeschley@ni.com>,  Boris Brezillon
- <bbrezillon@kernel.org>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] mtd: rawnand: serialize OTP and BBT recovery
- operations
-In-Reply-To: <20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com>
-	(James Hilliard's message of "Thu, 26 Nov 2026 13:04:50 -0700")
-References: <20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 04 Dec 2026 22:25:55 +0100
-Message-ID: <87fqwc68m4.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=NCd+DktQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796419601; x=1796678801;
+	bh=YWWKvDKRDn1hHUowo2at1VmbK3immV9LxoHiyGmdb+c=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=NCd+DktQYDZnO9lcTgPMtnTMcciEkrER7Zm5gfhdUJpkIVDB4aGx2NYcxTg553RtK
+	 t0fZ0mjIuCF92Klsa5+6vUfWrGbk5zFmQq0brhmIA5uOOOpyFu/k1iJYIp6QM7zlVf
+	 XrqF9cjEnwKkjBWCtcuKmHTeKwrMq5F1gZud6f7cK1h/h2TSJd7HrmwNvrSEly1b/b
+	 mcvvo8f/YYnsFIy+9zSj7K3Uw20Ouy4XraE1aEdDFLo02y7pD/x7iaKsMzufqP1Ap5
+	 mAWhe2Shj23tgD4W4hOjn4IIauzA36YieHSlTqyhl1iDQ2b7I12k3UaYCHNJAIv+AI
+	 F2VFVvrW7qkkQ==
+Date: Fri, 04 Dec 2026 21:26:33 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>, Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, qat-linux@intel.com, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH 1/3] crypto: dh - add shared DH public key range check
+Message-ID: <20261204212522.667547-2-rc4d5a@protonmail.com>
+In-Reply-To: <20261204212522.667547-1-rc4d5a@protonmail.com>
+References: <20261204212522.667547-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: a9bf398a48588ee2e71af35551650a5343584766
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,26 +66,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Add a shared helper for the DH public key range check from SP800-56A
+rev3 5.6.2.3.2 (2 <=3D y <=3D p - 2), operating on raw big-endian buffers.
+Any "dh" backend can call this instead of carrying its own copy.
 
-On 26/11/2026 at 13:04:50 -07, James Hilliard <james.hilliard1@gmail.com> w=
-rote:
+Zero-padding the peer's value and computing p - 1 stay the caller's
+job, since that depends on how each backend already has the data;
+only the comparison itself lives here.
 
-> Route raw NAND OTP callbacks through core wrappers that hold the chip
-> and controller locks, and protect marker writes performed by BBT
-> failure recovery. Both paths issue NAND commands outside the ordinary
-> MTD read/write wrappers, so they need the same serialization and
-> suspend handling as normal operations.
->
-> The first patch registers manufacturer OTP operations with the raw NAND
-> core, which invokes them under the normal locks. The second uses those
-> locks around BBT recovery marker writes.
->
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Verified by building crypto/dh_helper.o directly, confirming it
+compiles cleanly with no new warnings or errors. Also verified with a
+standalone build of the function under AddressSanitizer/UBSan,
+exercising y =3D 0, 1, 2, p-2, p-1, p, a value larger than p, and an
+ordinary interior value, each at both a multi-byte and a single-byte
+p_size, plus p_size =3D 0 itself. All cases produced the expected
+accept/reject result with no sanitizer reports.
 
-Patch no longer applies, please rebase on top of nand/next.
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the fix and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
 
-Thanks,
-Miqu=C3=A8l
+ crypto/dh_helper.c     | 32 ++++++++++++++++++++++++++++++++
+ include/crypto/dh.h    | 22 ++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+
+diff --git a/crypto/dh_helper.c b/crypto/dh_helper.c
+--- a/crypto/dh_helper.c
++++ b/crypto/dh_helper.c
+@@ -91,6 +91,38 @@ int crypto_dh_encode_key(char *buf, unsigned int len, co=
+nst struct dh *params)
+ =09return 0;
+ }
+
++/*
++ * Partial public key validation check from SP800-56A rev3 section
++ * 5.6.2.3.2: a DH public value is invalid unless 2 <=3D y <=3D p - 2.
++ * Does not depend on FIPS mode.
++ *
++ * @y and @p_minus_1 must both already be exactly @p_size bytes,
++ * big-endian; callers are responsible for zero-extending a shorter
++ * public value before calling this function.
++ */
++bool crypto_dh_pubkey_in_range(const u8 *y, const u8 *p_minus_1,
++=09=09=09       unsigned int p_size)
++{
++=09bool is_zero_or_one =3D true;
++=09unsigned int i;
++
++=09if (!p_size)
++=09=09return false;
++
++=09for (i =3D 0; i < p_size - 1; i++) {
++=09=09if (y[i]) {
++=09=09=09is_zero_or_one =3D false;
++=09=09=09break;
++=09=09}
++=09}
++
++=09if (is_zero_or_one && y[p_size - 1] <=3D 1)
++=09=09return false;
++
++=09return memcmp(y, p_minus_1, p_size) < 0;
++}
++EXPORT_SYMBOL_GPL(crypto_dh_pubkey_in_range);
++
+ int crypto_dh_decode_key(const char *buf, unsigned int len, struct dh *par=
+ams)
+ {
+ =09int err;
+diff --git a/include/crypto/dh.h b/include/crypto/dh.h
+--- a/include/crypto/dh.h
++++ b/include/crypto/dh.h
+@@ -95,4 +95,26 @@ int crypto_dh_decode_key(const char *buf, unsigned int l=
+en, struct dh *params)
+ int __crypto_dh_decode_key(const char *buf, unsigned int len,
+ =09=09=09   struct dh *params);
+
++/**
++ * crypto_dh_pubkey_in_range() - range-check a DH public value
++ * @y:=09=09Big-endian public value to check, zero-padded to @p_size
++ *=09=09bytes by the caller
++ * @p_minus_1:=09Big-endian (p - 1) for the same group as @y, @p_size byte=
+s
++ * @p_size:=09Size of both @y and @p_minus_1 in bytes
++ *
++ * This is the partial public key validation check from SP800-56A rev3
++ * section 5.6.2.3.2: a DH public value is invalid unless 2 <=3D y <=3D p =
+- 2.
++ * It does not depend on FIPS mode and is meant to be used by any backend
++ * that implements the "dh" kpp algorithm, hardware or software, so the
++ * check does not have to be reimplemented per backend.
++ *
++ * Both buffers must already be exactly @p_size bytes; callers are
++ * responsible for zero-extending a shorter public value before calling
++ * this function.
++ *
++ * Return: true if 2 <=3D y <=3D p - 2, false otherwise.
++ */
++bool crypto_dh_pubkey_in_range(const u8 *y, const u8 *p_minus_1,
++=09=09=09       unsigned int p_size);
++
+ #endif
+--=20
+2.51.2
+
