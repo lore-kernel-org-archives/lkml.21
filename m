@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378710;
-	b=ExTUO/ds5ojpUZ4f26MYCbF0D+dJdthOrWw+xk5OelLNtneamrMtsby8iNMmfcLPlpep
-	 kckHfRGkAdo+s6OR5oUwvXSL+7LHVIy7VZ2/C+NNL33CEJYSvxmxrazcYF20ZbEcE35fV
-	 dTkSHez/vhu4xi7TBi1mi4D5xJch76rGkjtGh+jhDynkG3XSsXx2LYTjTVpGIxrdkCD7a
-	 jYpPXREfR3EY0pyl9Zsbga337SvDosMIheLNN5GN/PGZiIGaMQFeKCZYWOrWdFG20Dp0a
-	 2NyBE4WtRXbTaZeci0jfraNgWIMNkJQfxjZV+4pYMb5cam610AHd4eUqELIG4DAn5Uw==
+	t=1796378727;
+	b=TVoFnmEQMZTY7HfMXmoMYOvzIDt9mEbEGxGCrDnnSvjA0YcU6FTk4WuCvX1q8xaLRlLT
+	 nE4Beu0XsCh9xGwanXFnECbMplFfPDQ7xpwL2uqSYalx1hogK+6+Ntf+pEjgNcHeXhkPn
+	 hNHahyyfMwQ2dC+oCaYIzeUe0xz6fzBOsKNOeYME5ZZgoETky9u2wVNV9IXQNNntexVKp
+	 f/JS67i8OBI90Sdgu8ETiULrHcYyJzOWYRXUPykqQ+5VuYMIMNFUsS+0jd4VBvPPk3PV+
+	 sCMYDhaaXDB7CAkUHc2xtUj0XIufTGTOAJKadp1lmJ7VKOPsgKrBO/enrQgwYJ6i/Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378710;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
-	b=mHCFhKr/OW2xcY+AxAyasWhRVF78O24BqswlWpM2khPWh8AZTXAj42603yInNCwPfXRY
-	 ibKhwu+kcIPxzthfH7cUn652Rs2alIU+RSg62mlBCFKEcq7dfJIUd/oZ+/YzdrXqCXuDv
-	 E2P6qL2va8ai2wb+T8z/blGMHhi7kqb+bx+8UnwUa+Oy1rUV8Zvh69ZNBpfHNAPx96cd0
-	 Y3u6tqDxVzSWUAp0Xyrytsz1z0/UF7Z/cJ6hVCg7x9W+83wV5A60th/oL3dacQ1t4B/z1
-	 2QkngwbiQx/8C4XTjfgC99lJ9HhXb+jU96r8ncEQxF94EwqoQnkpxLYXogiXLPk/V9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=TEqH3Yo4M/9DyubuSiEa4uV7R6KbERy4FUP3UdyRcTw=;
+	b=g45XzCMNDfI0koWOl8uSYtDm2UV4FIRMEJqoI/PUTZ+ttb6TwZL3fvOXU49T50ebXLOB
+	 gaPEXZpZW5sT92sjzT7pdMTcALVa2S02LY1CucDzhHpn8B2fnQByEtvy7GctDvwUi6Y6A
+	 Er0cE7WIm7oneDVjJG9hgntLlw7mFqusL25I+OnAnO+PhPlRFxSjyYM+kfulPJEFt+COO
+	 KvrA1Phjg1Kwu0N1tPp1WdmjknYccdU1T4LW1qgHLOjSfKrWJcUJbke65JkJ2qtrBFOX8
+	 cYL11wvTodqJit7Z7oLqDM39AFjfHCbUnT5nmx5gRuFPGMjxPHygCWsvbDm/K2n6iLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b="Fw/95NEc";
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=YH3PxHTZ;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p9OO1nja;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112B4606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112B4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE8C606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE8C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=Fw/95NEc;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=YH3PxHTZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796378700; x=1796983500;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
-	b=Fw/95NEcC2URzTe5HDkvLsP7sW4LU1RLWlKoGXQ/Hd7fSxmSBefcs562B+HKnxKmR40hmjPQFJPlN
-	 HW0uOPemZQeGWO9+k9qfWOSiLUlv60W+vIHH5W/qZC7pLMkhEcM3R7DvT5sFq0pcnxryWM8lU6O4ky
-	 VLGurbgPhDPmCL4QfJnhrXgvAqmPtmU7k4gC34NGad5y2v/3ZoAdfWDdg6oE3qhSRoFdCbsRDhe4CU
-	 r5r6JoZ+a35CtK2uxfH0ni7W8Sy1d9SU3B/8S3NmkiaHcyRlfzMm3eiBMVl59XxHExmzzm/J+1E38U
-	 ZnmD3WTFrxDvGjNlOOF2Ul3jgRGSkZQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796378700; x=1796983500;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=3njv2UmxERKfKGccFdATqVFLyp6GUWWw6yTxJ9UIYQ8=;
-	b=YH3PxHTZLh/UJTG+9cLhrax6gSBOqBkOZbNcEdjABan+enDPpjiexzXFxEJWnbRtVwIPkGvZF76vp
-	 1s0eD1MCg==
-X-HalOne-ID: 2490591c-efca-11f1-8cbe-bf243b326965
-Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
-	by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id 2490591c-efca-11f1-8cbe-bf243b326965;
-	Fri, 04 Dec 2026 10:04:59 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Yury Norov <yury.norov@gmail.com>
-Cc: Burak Emir <burak.emir@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH v2 0/2] rnull: support 64K pages
-Date: Fri,  4 Dec 2026 11:04:27 +0100
-Message-ID: <20261204100429.228456-1-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p9OO1nja
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so123212866b.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:05:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796378726; x=1796983526; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TEqH3Yo4M/9DyubuSiEa4uV7R6KbERy4FUP3UdyRcTw=;
+        b=p9OO1njayQNg5j3gdsF41CYVEL0i0UmRMF3J/PdIj33chE0PxRySe4Cc5azgeYvEV8
+         l1kI3m0w6mtPnz0KaHJ76dPQsgiGnjJQ9ryQuSZyPjYGyhEQD97z2g3tnbmytpauw9xD
+         arljujNu4IRi5NNHGOJxn83bSk0gaYr/0oGYNiSVh+cWVFRO1VINIejtCl7lu2vx0A6A
+         sVkKhRMUynr8bsVvN1w2R8Y5eknddTjPmgyaSGXcRCZ6di80hdaXyDXxxZr82iG49J29
+         c8qB8VvctJWziWTQQRU4hvFQPIeOvvaD7qz7isbpBl6GrT6KbH771WoLRM3XIklBisRq
+         KTSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796378726; x=1796983526;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TEqH3Yo4M/9DyubuSiEa4uV7R6KbERy4FUP3UdyRcTw=;
+        b=tSCFl9YrNog3OfVmNr/NGfhF4m9i/6akya7FwxUMRb3I9RfGG8M811NycRN89ogOZw
+         WrlNpeu2F01UYFq1C6ewIgmzKhmIbqAjZ0z6i604lCS640l/0b6D+5Gka1GvcZFYOjNd
+         FRiuLG1aOFKqQ6p698sekccSYB0Y0PtI86E/KPyc8mMROV0gs++0bXgaGrmFl3FsZo7C
+         UMDk4uq1Y+zWxpFiZrPnMoq/XUeE5lKgJmG7rw0ToSFZY3hyyUJbZA0jOfzqAD9TYyOA
+         vK5vuAPYsNXrpF9i4GRsU/+qhApPrODglI1+yZsaTUsWd3ximrMTMzyrVVHHI5HphNqP
+         P1Zw==
+X-Forwarded-Encrypted: i=1; AL+hErEBK4ufGCWLPzzoucL1DxJcX4zqu07hkEVONNcwf7Tm7HsL/kiQLeCwVJG1TPVf+mCVx0KHcGb5D5gfbcY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QJHEy/hgWSRUW9Tw0TjQA+JNxzSpq/j5KkH9GnRJFEy8aEtsV
+	/RdfGAUVQkbUb6MzYyYuj4MFRv1XL8LmO0r2+ENpTEU5Sh3zOdbHe/BwZf1lZhz4SMw=
+X-Gm-Gg: AZFdTZcUXdfxT5b0bKzcXqOxHX2jM1Gfvd0tW5B/cVXG8NE5HpXKuHXu1cMWQBuumMZ
+	uHQIZ5oWUEhfRhl5+Kv+iXQ/9mqKLx738PmVGggcgLT32iFlBkxtzo0mD7Qm0YTHRuF6ACpqcIC
+	Gnc4XgxXjILpWZLzV0oDhIgZ2+N0qQG6OL2MgK4XqWzjH+lfO4vOzUBc3R2VbMPnidqspe6lUDz
+	3TNryoYJ50n22iNekG1i8S/65tjTOau5WZu94qtf2mBMHK1Li0ED+XxdFVIgnh5MhxMpO/Ap0VS
+	RzIlHrsKxZK9N+2HMsBFNh8L7bb4XIbf0bvtzhQGZ4SXTyYyKXW57py+FII83th4AWjAP8gPyiH
+	hQrS6yezLxlFK58xbNJ2nVBAOq0edCFodPXUHYG6fGoanFKerihwxGjoZRZBamZsuD5xDF6OEc3
+	JHuxIOs+s89FbRAGHsHjBLi3oveSNBt7ezbTzHPVqD4VFvGBt+JPkebTCLy3UwzRUtBs7xf1DhN
+	aSOtOH74rXgjch7NbHvWvnNKm7mIYQW+O323wLU3jz7vOk+BZVd1K4pvTepqBe1yi4P37po2nMM
+	ZOWxe2t0FYHRkPIVZEiLmLUZvyWLu8134hLETACgtXOhPEVnlu7ssXDX+t38Ed7/FRG2VXlFnL3
+	wW+F+gzGWcRmu2k/H6g==
+X-Received: by 2002:a17:907:802:b0:c49:8fa2:4a22 with SMTP id a640c23a62f3a-c52624c4ea0mr97554966b.41.1796378726092;
+        Fri, 04 Dec 2026 02:05:26 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm96229666b.59.2026.12.04.02.05.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:05:25 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Fri, 04 Dec 2026 10:05:23 +0000
+Subject: [PATCH v2 1/6] arm64: dts: exynos: gs101: raise critical trips
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,50 +92,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-b4-acpm-tmu-irq-storm-v2-1-614fe39140ce@linaro.org>
+References: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
+In-Reply-To: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, 
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
 
-rnull does not build with 64K pages: NullBlockPage keeps the status of
-a page's sectors in a single u64, and a static assertion limits pages
-to 64 sectors, while a 64K page has 128. This also affects other
-architectures with pages larger than 32K.
+The critical trips of the three GS101 CPU thermal zones are at 105 °C,
+only 5 K above their hot trips at 100 °C.
 
-Patch 1 adds BitArray, a kernel::bitmap type that stores its bits
-inline, never allocates and dereferences to Bitmap like BitmapVec. Like
-DECLARE_BITMAP() in C, it is declared by its number of bits, with
-bit_array!(nbits). Patch 2 uses it for the status, one bit per sector
-of a page, so that a backing page still needs no extra allocation. This
-also resolves the TODO to use the Rust bitmap.
+The acpm-tmu driver programs the hot trip into the TMU as the
+temperature at which the hardware throttles the CPUs, so a loaded
+cluster is expected to reach 100 °C and to exceed it briefly. On Pixel 6
+with all eight cores loaded under step_wise, the big cluster zone
+reaches 101-102 °C within 22 s in four of four test runs (two boots,
+sampled every 100 ms, load stopped at 101 °C), leaving only 3 K of
+margin before emergency shutdown.
 
-Changes in v2:
-- BitmapArray is renamed to BitArray, and is declared in bits rather
-  than words, so users no longer depend on the size of usize.
-  bit_array!(nbits) gives the type, and bits_to_longs() is the
-  equivalent of BITS_TO_LONGS(). The number of words is still a second
-  const parameter, as computing it from the number of bits needs
-  generic_const_exprs; new() checks at compile time that the two match.
-  The length is now the declared number of bits, so new() takes no
-  argument and cannot fail.
-- The v1 doc example assumed 64-bit words and failed on 32-bit; the
-  examples now behave the same on 32-bit and 64-bit.
+Raise the critical trips to 115 °C, matching the final trip of these
+zones in the vendor gs101.dtsi.
 
-Each patch builds without warnings on x86_64. On arm64 with
-CONFIG_ARM64_64K_PAGES the series builds without warnings; with patch 1
-alone, rnull still fails its existing 64-sector static assertion, which
-patch 2 removes. 
+Fixes: c916d3263609 ("arm64: dts: exynos: gs101: Add thermal management unit")
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The series is based on rnull-v7.4-rc2 from Andreas' tree [1].
+diff --git a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
+index 5ca8360ee97e..b81c332e6c42 100644
+--- a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
++++ b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
+@@ -46,7 +46,7 @@ little_hot: little-hot {
+ 				};
+ 
+ 				little_critical: little-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+@@ -86,7 +86,7 @@ mid_hot: mid-hot {
+ 				};
+ 
+ 				mid_critical: mid-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
+@@ -126,7 +126,7 @@ big_hot: big-hot {
+ 				};
+ 
+ 				big_critical: big-critical {
+-					temperature = <105000>;
++					temperature = <115000>;
+ 					hysteresis = <2000>;
+ 					type = "critical";
+ 				};
 
-Vitaly Wool (2):
-  rust: bitmap: add BitArray
-  rnull: size the sector status bitmap for any page size
-
- drivers/block/rnull/disk_storage/page.rs |  44 ++++----
- rust/kernel/bitmap.rs                    | 129 +++++++++++++++++++++++
- 2 files changed, 153 insertions(+), 20 deletions(-)
-
-
-base-commit: 9c0fceca4feed5f1056f55abe9c7c70731402776
 -- 
-2.39.5
+2.56.1.915.g69d5ec7298-goog
 
-[1] https://github.com/metaspace/linux
