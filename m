@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.62
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796415741;
-	b=IL6K5WLXPpwmDIwV4paTJg014PtHFGE3RZSbkcnwkXnr26e0Fg+QXUnyihabPRyhSnVK
-	 H28N60Nrhl0+iUeIXOlSl0v9/eYn/ej9sn5TZWYU/gV75tFrXCfjJFVxs8dH9Yi+1leDb
-	 UwQ67Gshbc4BRCtaEHBbouEtfIpri9cDSGRaTMZuUmvrIAsFaB4WX3s4FU0SfaIFLSRNw
-	 voWqGFEtEMDkmbVi1oxdeXWzhh5KHsiyRDSCrvjiBHg4Wd2dEdI+1qGXuDPNl4TNswE4e
-	 bU5wMphuHhiD3QlrsEeoPttGCLl9WBzKlNV0pnFq4dsY+sDnMCr8udWAFnEMtW23oFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415741;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zNEUxICaDRVzUQoc8wD80HotIqCC1GSE2t+NCCLHPQc=;
-	b=trjRSX/46cJHyzaxar5VW61WgzjD/9+yHdzLFFrSqJnk+1bSO+cGQINMXXFEGnynclT2
-	 +T8M1fDM3NEdncobmBXxEn69vuxsenq86egy1TIf8sR+keaqpMlIxV4EA5UC1bC6cQW/9
-	 u0EAzDLfu3Ydcof6rpUPeiBDz3+AoXWLGabZ99M2LoZkk7EfkWgbPuDBBIjc+SEUN8qms
-	 RdUV8PiNMYHy6xgVsD+kxwQs1hKzfDpPq1VT3MNGgRQ9Bxm+0EKI3wZHsYq9C+jMDwo9m
-	 e/NZJ9+f6o7NaD3Hy2rWgP++JxXBCyzeV0dAIaUDumxkscN3zKQheImqbsG6afa8C0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=v1sPt7BU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.62
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011062.outbound.protection.outlook.com [40.107.130.62])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796415750;
+	b=gq2lvS3VV9uVE/uIVO2uAYVOs/3Wk9tm9wbkVJ9FfHsaOJ1auXOgEskpyqqAqYIMJGv9
+	 y9OO/T/FEZ8M3BKB6fKgkzXO3CggRx1bOJhxUQ3ciceaZUb5NV6RADOGrlmyOCDkjcYWe
+	 EBiqbClMmTj+DFRRPDMKzDIZPJe80Gdv2p3nswK7LsIm/5iCFFe/CKXdN5Tm1eLsCDfza
+	 EAb/tBN3W4b+xfSoLmtOQ8N5OmMoetpuoBhyzviDcgU0I1S54qm/OZ7iaXbl3jfs5Fwue
+	 H6rdgj/0htj4cZHX0TsO+4H5l+qBgkEbSWxTXQLjKX4+PhZdsEiRH8mhl8RqAc+dm6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415750;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lzlSduvHovPEwDCDevmjD+qMJTNI1rumXwp2Q2iZI3g=;
+	b=nwHttQDbGXUT0WdAuaVxLSudi8GaKaaH4o7Yc3z8QrS+NgJ3TgISBkq6jJ+ttEdZmKyo
+	 FNp8tOr2VwJSIzd0pTV3eOig679FUJgMR3dh4gHklAgfwzxRg92nciec2iT4fiJv0tmEz
+	 ynahLsTkgztBmzGFXLtn/jrdq29eCZ+mJ6SHhUI+9Gl79aOTNUdeWdvyHNOTEzKprpW9v
+	 mH+AzGelrhn/o846akH2GqL7gvytANaSKmFYGEbn0HnWDhfX38CJPGEjKPvOsC86DICTl
+	 rvO349IcR8UnA3Cvf4PMp1pSQLAqvh0ZTqAcBo4Z2WpBfjvoi7lqAmo7lkVeMXGD66A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkVHiw8l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7557A606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7557A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDDA606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=v1sPt7BU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Sv/Srg5Q9Cd3yrnalGtHNLzniFyFMQCJhlKqFWcNw2KNczdv0SS7MJscmt9rjwT9/Bdk93+rojSe327ZzLEe5eUg0kY2jbAI8jt2AJ0eDamEYcfmVh8jUpCEQ0whUVq/fO5ael2vls3MklWtNOr9UYX+ctVBjzL20UHzx0W8MeWS8F1Ywf2rC1djUl4St1HpG9ERrGdpk7ITn0GdEqLQsmqcyJOkCUeXY+uRa8wQ5xn2dUP3eqfd3uVwTHdsgaBNeRignWjDCT86lM3WUI+Zr91CJbA9cB90+wibq9v9ftKILkGDRo5ZBKk3K6KqB/v2Hu2hS92tzGSvLR9/hQt7cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zNEUxICaDRVzUQoc8wD80HotIqCC1GSE2t+NCCLHPQc=;
- b=ekykVywXNQlqgEhL+gw72w03Tbfs/GDut65CfREarJgAHkUzpev1bTWIXZUPo7Sy9lxLvYPoLkLAC4z2eBlQJSTeOSSkZLL1g8imTm+RqdR/LoVyfv3mS6UenkBiqVfmXb9HcNETmC/ek+4u9do2UAn5KzBWp7odOY+HM4Ga9F8UeITLzN7YWOl1x/DXWOHzuQ6UMphHdkUbcSk4tzkPEBfTTzmovRs1FrhuiSl3hmW9f2V+VVqjWI8psuPRP44OkL3MiD8I2tBQs//a9nlsin1jSLpU9ySiAcTPa5pXcexokJEkUbFnwoHZcb9bfhjy+VFA/puyq0Q8jW7/R2OGdw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zNEUxICaDRVzUQoc8wD80HotIqCC1GSE2t+NCCLHPQc=;
- b=v1sPt7BUdQEeOmku88wZIfdaof/HfZ9HQv25IWpJSYRDoYvsgxEWcBp8nOG2zZGNJyw/B39h8p7f1a0l4U/j9BWuarcjXMLn18yfIdFEiJJdu8tBy2bxf2olqRw9cVEFNhvA+2W+Lj6Eqbn4q5n21OgkXrXlqGAyHoYx2GJ8PhrvXhZXWNTY8nn3pIuV9unZOsVAEpee4/p+FiVFGgqDR4Xjl2TyBk19cP99sFeoGcJqPu4iNxWn39fju8hzkSasBLjXtLTHMsWIYK7vrQpMxZOIEqvJGatzs72+h2h4O7oULDmoFBAj4xBW9ODWFcKYUjl5QqSGCYsCTrTSBHIhSQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV1PR04MB9214.eurprd04.prod.outlook.com (2603:10a6:150:29::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 20:22:16 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 20:22:16 +0000
-Date: Fri, 4 Dec 2026 15:22:11 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Manikandan Muralidharan <manikandan.m@microchip.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	adrian.hunter@intel.com, Jm_Liao@asmedia.com.tw,
-	Patrick_Yen@asmedia.com.tw, linux-kernel@vger.kernel.org,
-	linux-i3c@lists.infradead.org
-Subject: Re: [PATCH 1/3] i3c: mipi-i3c-hci: move shared SCL timing register
- offsets to hci.h
-Message-ID: <axMg80bUtXd6cdnq@lizhi-Precision-Tower-5810>
-References: <20261204083449.933526-1-manikandan.m@microchip.com>
- <20261204083449.933526-2-manikandan.m@microchip.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204083449.933526-2-manikandan.m@microchip.com>
-X-ClientProxiedBy: CPBP307CA0022.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:2::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkVHiw8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2EAC1F00A15
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:22:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415749;
+	bh=lzlSduvHovPEwDCDevmjD+qMJTNI1rumXwp2Q2iZI3g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=JkVHiw8lOWM8CclCwNNAsFxHGqv5mRB4ZXAjR4nRaG9Z38TJRgrx6DuNXAjfLWQQg
+	 74MJktUZUmQHnchQT2i/n1X/DWCwGdr8QwGgpX3YLknXdXQI2OSCMyi2uqbM41SUyf
+	 iHOFYqHuZAILbMJshyTtlXebEjNEst+wpMvu3xmRawwL2onDSn71KPDkihcxwj7Slk
+	 yT4qS104ao4JLEuNjw97wEPrU5WgMM3eE8zrDS3o/Y6wkBBXDlg0DAsPWP/dv/Ss74
+	 a+PTEMRSBS9UcPa6wvhvy/20JprXOVHkJ9tSkWpo7NmCZ2QnEBNxANecete/Rzsdde
+	 MCBYhCtUaLEiw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c344258d79so2177936e87.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:22:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErETM+OjqZUSXJfLKBgElIwtaqcW8T0cEfbW5f+ffA3TRrIHOGqHILRTUs/ot4Q4zbbuDrDZwCEtKEZozTs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YOMvA55pJ0o+/8iNhNMz7hehj1uPCXoi1dVaf43FmogJBNRBx
+	LNN+BFjoMpmxTlKk+5zZ8hqom2VsloiM+OEXL5Pbi6YqJ6B5QLryMiy7Z0ypy3rBo94mTCmimMD
+	nND4phoxjDd24UBeaDYdNA4vsyv0Bl4U=
+X-Received: by 2002:a05:6512:128b:b0:5bf:f6c1:430c with SMTP id
+ 2adb3069b0e04-5c3799a3030mr1559959e87.8.1796415748119; Fri, 04 Dec 2026
+ 12:22:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,107 +59,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB9214:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e2565e0-4aff-468e-a728-08df52444a26
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|19092799006|22082099003|18002099003|10067099003|56012099006|261021123027099003|261102123227099003|261022075727099003|261026121527099003|261021121427099003|261009223027099003|261009221227099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	nelvqQkCgKh7ZZnUJT1xVUmmwQTn8RR+dyAmdiqT/rSfrNAcLYhQfGz89BKzNESFEsboN1tWgRJm9xEPltI/1O7IhVXXaHRH4SrpYFCB7wtG6vLz+pc8VwXBeAEhF7A2xWSZvaCWwtDBYAbnkmWBrPcON53b4jKbDJTkKsZDlx+5+5Oud0m2LdBsWONZ2jxUW9CpU3Cs/N+jnARJc6i7t0QfHpP/F48Fx9hapctMce9VPvPNBm0yAvP+iGC0MWDokktxzYC34G0IM3viF9dUJYiXKQ9mwElDNPxzapgAZydryk39EQncEpPlG9DG4Jv6T72fcNyTDqa6nsWzARe21dN+GLWPzXcR+ucxoSTtDkDjS8mSCsxTXYz086W9uojCgwVLGtBHJQr8jWi662wLwfiPi7OWD5mJGw9ZuTriizUKYHX2aSN76+egyaVWbfpNJV+7AF34br+gmLwhF2zOptkQAxtucTTsLeqHy6kxhPCBAM2mFid3GfpZyWyRCwZ3dua6lCbreU9bWNXeW1gv5XDMQ86xrzhTFDf/0sh1X7ToR7GghSBb8aO4msAey6W6+O00vcqEenMbiCvck7utyxZ4p4nPYcEnDe5Dry2Ei+JD/EeLSiMSCOjjJNNA6qnNIo74iaJvhDYL5UbjjGlzWunpKT+3m4RQvkCCFevqxqQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(19092799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261009223027099003)(261009221227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?FHxVvn+MECSVqu8OkvUFpOikpobhIAuXzWYOko71HZ+ZYa9KPyxumQIAEq6C?=
- =?us-ascii?Q?jZoQ8zflIeeyh+rp5UhH2iHhTbgTq5QM5Cx/stGsLh40UuPt7VnX92JU2lIk?=
- =?us-ascii?Q?jgKQY1nDOdLkan2uHvEV8RtdZ7UeYrFBQ7/HGQmeQTkraRAqWBBF2CScgrkV?=
- =?us-ascii?Q?9tY8z8ihBOeirnHNiD90Q7O29Wdr8EPAaXWmccRPYm4hQgeFzsKhCFGTj3Nn?=
- =?us-ascii?Q?5JNzbhPdqlYYFOToYmSVFjbnxvpPyAugP3ytgDczMCvTOnJuNNnSnINpJCkD?=
- =?us-ascii?Q?6IcCpLah8Qw5/dhdPO90K/vUBxTkQFpH+vusHlD0g6OcjQWDwl4ANesIVJL0?=
- =?us-ascii?Q?OsShpVM7qe6IBv79gQNrb7MY7aaT/OwNCW2inzXf+CnC65UE3Kija0Si+3Sf?=
- =?us-ascii?Q?uGEmWFrV9LuSDAy7ypm19HEi+ITICM816VFZlR9i0Y12JjVzelSscGREuADX?=
- =?us-ascii?Q?fxN6/9QvxqDGFg7eQnyDhn6SLUWYuJ/bdNYnGXUDXfE5pkf+/q2vsYNPcVo8?=
- =?us-ascii?Q?tSH/v/09pgM1yvQQPZ4zRjXzRufx6RqBeNfiMqIHp3Koqn8/fSr1ibMoDwQl?=
- =?us-ascii?Q?/dt5u8/AGzHJMdhd4yT7rjk2svR6zGqHGo6FB86P4ZnB5wXo7rP4gqqS2t3o?=
- =?us-ascii?Q?FxLFanx20++ENfUhv4X3e5dUc5B+Og+J7+N+0nzJZdHsI0i+YjtAsn7fv3zp?=
- =?us-ascii?Q?3TRMCTBqNN7kYwUWxsap03O8zm/n3IudJDvF1Ft8lbn+V8rLGRsd/vxxJG0T?=
- =?us-ascii?Q?bzwQQ8d7VVCu0iQAADXDsZEoNy3k3Er7cTvS7y0B7TsII7XIYQ9tKI+JYP8u?=
- =?us-ascii?Q?0KA8YO7PL5Gd73PTzORER2AzowUo1nrv86sUK6I21k3+SitYBkXNjN1Cn6YD?=
- =?us-ascii?Q?BLjtpuv50JoaeQltiTKZtsucGV4I5QvoJwCro7lmy0SuqkbkoRU7szJExUJG?=
- =?us-ascii?Q?F2O8e0VcP6KJIy97kbRINipYSJ7V68I1kLE0xmpqB9RTJi7RQaiJsm5QWadC?=
- =?us-ascii?Q?M2PBK7hwfPe+dqpdreDWt4qLvIpGk/qj5azN/P6T4KeXekMiVwO5rv7sW53u?=
- =?us-ascii?Q?duZl1lkGi05UPW1IK9CedL/cxhNjSZNLidiXNHGzXGlCibgqESALE2eE37Ww?=
- =?us-ascii?Q?7njtUsROO4aGK2wN6ASEpGVIwyKWglWThdbPLIpWS66chMxLxBDgFkmLVFJ9?=
- =?us-ascii?Q?i8KF6CgGQ7u9s9cWSW9RNsNvhKTz3fyU+OWBFnI1xkAuK53sUvZncWcSlVcU?=
- =?us-ascii?Q?IXsjh7bNHVBxcENimEkokWB+K5wDdTfdq5pNr5Ha+d9cgMjgzweRb4Ad1Xcz?=
- =?us-ascii?Q?ZQNVFNDCp8vm5Yk0MZvLOunzYqDvEjINOgBTPZCv9s/KPuaxQnyoQPYbQgnl?=
- =?us-ascii?Q?Ysxn3Vjxh5bXFcOv8b63EtcaPRwSkkW2OSwnb9aRgE1y9gvf26rfd/TeLZCO?=
- =?us-ascii?Q?2GGyqqAheOWSoixaKMx6Jlk9edbcDgPs6NYchWVrL9wmfWdGYtC4CvvgKrOH?=
- =?us-ascii?Q?Vl0PebdaEvNDwmTJg6vmF1kT0NBltRyFLSC2tnifVo+3lp7vVO5261P6KEj3?=
- =?us-ascii?Q?ZRhqhoNtNLKONQmA650w/1argz/T34g3EmcQs7x0N5Cj+nahNB3MUY/X9SN9?=
- =?us-ascii?Q?8+AmuS3YpCCH1UDhLb0F8DGwKnrO0goEBEykGToVC37IL+5NYlIaaENGTtBV?=
- =?us-ascii?Q?EkhTh6qwbuHqAhke8QYrCSW6oTro/RPdzFM1PsWDMFcRqEfDOr+auXHFmBVm?=
- =?us-ascii?Q?cilhzlKLJ5L6oDjkVNKlw7NpcI2vP+XRWqMbqCrynqOdLw0iHqrH?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e2565e0-4aff-468e-a728-08df52444a26
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 20:22:16.5959
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jPJ8p5NeIG0w20STB9QItvQ7z3VFb8zxilIp/x6sIp5aAS6zPzx3zksWNqn8hbE2ARK8jukxnFILkbJYkD7KLmulYxBaKzzhF6TAe32ufRbhDuhDkBZ0AZQRPzo/o1Dt
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9214
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-2-lee@kernel.org>
+In-Reply-To: <20261203195529.3063246-2-lee@kernel.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 21:22:16 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gg5PiSxAS_BGGCy3t2KXeP+g3isSJwi-iVr6i7sGmPvg@mail.gmail.com>
+X-Gm-Features: Aa3M54qKXvfkpazketqMs5xf3Ih2jWxcS0_gz0skYwhzLvr0_8u7LwOVRogAKaU
+Message-ID: <CAJZ5v0gg5PiSxAS_BGGCy3t2KXeP+g3isSJwi-iVr6i7sGmPvg@mail.gmail.com>
+Subject: Re: [PATCH 01/10] thermal: intel: hfi: Pass byte size to
+ alloc_pages_exact() and free_pages_exact()
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Jez Ng <jez@sfcompute.com>, 
+	Aubrey Li <aubrey.li@linux.intel.com>, 
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, Len Brown <len.brown@intel.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 02:04:47PM +0530, Manikandan Muralidharan wrote:
-> HCI_SCL_I3C_OD_TIMING and HCI_SCL_I3C_PP_TIMING are vendor-specific
-> registers that will be programmed by both the AMD and Microchip quirk
-> code. Move them from hci_quirks.c to hci.h to avoid duplicate
-> definitions.
+On Thu, Dec 3, 2026 at 8:55=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 >
-> No functional change.
+> intel_hfi_online() passes hfi_features.nr_table_pages (a page count) to
+> alloc_pages_exact() and free_pages_exact() instead of the table size in
+> bytes.  When CPUID leaf 6 enumerates more than one HFI table page, only
+> a single page is allocated, allowing hardware writes via
+> MSR_IA32_HW_FEEDBACK_PTR to corrupt adjacent physical memory and
+> intel_hfi_process_event() to read out of bounds.
 >
-> Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+> Convert the page count to bytes using hfi_features.nr_table_pages <<
+> PAGE_SHIFT, matching the local_table allocation.
+>
+> Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
+> Closes: https://sashiko.dev/#/bug/linux-213cb649-d604-43fc-b43b-8cb453a25=
+2d6
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/i3c/master/mipi-i3c-hci/hci.h        | 4 ++++
->  drivers/i3c/master/mipi-i3c-hci/hci_quirks.c | 3 ---
->  2 files changed, 4 insertions(+), 3 deletions(-)
+>  drivers/thermal/intel/intel_hfi.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 >
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> index 4288a1b5b491..6a5b1f9875e1 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-> +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> @@ -179,6 +179,10 @@ struct i3c_hci_dev_data {
->  #define HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET	BIT(8)  /* Do PIO queue SW resets after DMA abort */
->  #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
+> diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/in=
+tel_hfi.c
+> index 8ff094eccbaf..19355679c1df 100644
+> --- a/drivers/thermal/intel/intel_hfi.c
+> +++ b/drivers/thermal/intel/intel_hfi.c
+> @@ -470,7 +470,7 @@ void intel_hfi_online(unsigned int cpu)
+>          * even after having been reprogrammed. Keep using the same pages=
+. Do
+>          * not free them.
+>          */
+> -       hfi_instance->hw_table =3D alloc_pages_exact(hfi_features.nr_tabl=
+e_pages,
+> +       hfi_instance->hw_table =3D alloc_pages_exact(hfi_features.nr_tabl=
+e_pages << PAGE_SHIFT,
+>                                                    GFP_KERNEL | __GFP_ZER=
+O);
+>         if (!hfi_instance->hw_table)
+>                 goto unlock;
+> @@ -508,7 +508,8 @@ void intel_hfi_online(unsigned int cpu)
+>         return;
 >
-> +/* Vendor-specific SCL timing registers shared by the quirk files */
-> +#define HCI_SCL_I3C_OD_TIMING		0x214
-> +#define HCI_SCL_I3C_PP_TIMING		0x218
-> +
->  /* global functions */
->  void mipi_i3c_hci_resume(struct i3c_hci *hci);
->  void mipi_i3c_hci_abort(struct i3c_hci *hci);
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c b/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
-> index 3b9c6e76c536..646de0d9f5c5 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
-> @@ -11,9 +11,6 @@
->  #include <linux/i3c/master.h>
->  #include "hci.h"
+>  free_hw_table:
+> -       free_pages_exact(hfi_instance->hw_table, hfi_features.nr_table_pa=
+ges);
+> +       free_pages_exact(hfi_instance->hw_table,
+> +                        hfi_features.nr_table_pages << PAGE_SHIFT);
+>         goto unlock;
+>  }
 >
-> -/* Timing registers */
-> -#define HCI_SCL_I3C_OD_TIMING          0x214
-> -#define HCI_SCL_I3C_PP_TIMING          0x218
->  #define HCI_SDA_HOLD_SWITCH_DLY_TIMING 0x230
->
->  /* Timing values to configure 9MHz frequency */
 > --
-> 2.43.0
->
+
+Applied as 7.4-rc material, thanks!
