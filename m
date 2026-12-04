@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373478;
-	b=WJwUpabbdMPQxXj9hpBKvPE5jO7G2Nly64D2ttqjdLcO49kvxk4GiXQjgrIXesWG7nMv
-	 HHHPMcB7p6/PO+iD74DWoaJUGWEBCynk3XD7s6szH+23r45YyZksig43dKYAxerx7REx/
-	 hf+WXpC1U8AMPHpq+aNq0Ey0iB1BoTD9IfsYjOF6fZfEW+40rJMgYn2Uu2S2V8H5o9hG5
-	 GjswKrUzsi1Y3qbcGRxi5CDZPuwvCWnHUCAcbPcgc6lHQpUp1h7+wz25BV42EhX2xqJfW
-	 Jt8xQKiXeg+racSpbMl587Nnd6i3Pylwgd6in+cJypCv/JdNunJnTRKYbICyCL8RJWg==
+	t=1796373560;
+	b=AKwPmYh/m7WK3IiNBCicNRm3QnsYxH9Nfj5d+nLaipOwMi0IYdbvlleShXxwLUgW+9QX
+	 a02h1PjpHxwNZjOehwKkOO+Lv8YWurN3/T2BUM7Sw/Sr7ef4wNcJzUwQET038CucedZuu
+	 XPpTkDx6DRmuZi61frcxw78cvhcrzPVZUD7HXOCB5Y5YlrZQfHKezy6EEg1XQGmye/XfE
+	 zB3Cv4XpK0GH4mJNzIzPwin9DVrsAuee3OP2xhxu8BYLXfg4Mf2lGbEUp3h9HZB5R4dUf
+	 LSwaqKEJXzwwg6+uJuAy3BMJsWymHghY3UJwTlszYZNGBUWsSU6su6WuNOflhXJ/oGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373478;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
-	b=MuYPKk7ahaeFl0TlHX3t2SmQsCB6UIAJnrGZRPamVgIk5oKLr/RNZ0LyxsOpLvAkkW/F
-	 2QUbiUV1CQExB28ee6B9yjzOtDl4+ioYzkHOc9BtU80zllJHQJBZsr01yWCeJDLotgndE
-	 sx6dclU7cJC0SVCG0nVFpsz8k7ry8t0NSJ350K8MJoUprCeTiGzeNp99ThbQ/7ZrXDwnr
-	 +lC6wSJTiWx7w5cx4gEK+LW4mIJoR620MooGs07oUZ6E42JABM3/JuwSXIg3bkvhJHvCH
-	 HyoHzsLDQP0DJLlBRGtlpTncnL+jGjCQXgo0DulAyz5pTFQ/k7DkdVdvcZgyDEw0PHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Mwdf4/pXzR/NCgWjqatfQQbVsx/ybeIbwEN41TLLDnQ=;
+	b=0RwVt7Nqq70S4TWaktvLhbI/107poIF+MsKvMEgNPIGgoEOn/XTUL3LOrCDIxaevDjo6
+	 9Eyr6ckfKDGbMt07PNG2jn7fs3IOnFUuZbqQEXY1x2cBxd0P/CBkNogAYydtPnO9ft51a
+	 kmSvMhxOoxQPbjsbcj0DiNIG52FBljNj8BxfGOOKr3VJRT7uznBLHZI4qOOAqx5SFkJ7l
+	 IGLBB+CrV/LFXhlZBr4dJpIDljA9awakOXYOXMg121kbBgh7dajtSZ3uZTpKjseQ5NPWw
+	 LBnPSdnE663mHMOSC7TcMW4HiBQUjbIDH/HLepvA+hVwr+yR4TI/gjrIj/R+VFRgopQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Yz1JyvKm;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC4A606A6A5
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC4A606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso5122605e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:37:57 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38F7606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38F7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Yz1JyvKm
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a357b1c649so352281f8f.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:39:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796373558; x=1796978358; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Mwdf4/pXzR/NCgWjqatfQQbVsx/ybeIbwEN41TLLDnQ=;
+        b=Yz1JyvKmI8phDiWPgLujgGUFQdq7IUIuG32t6dRf9+IVH+W3osNwUg5dbBUGoR1pPi
+         aUmG2Ub4MQ4D/FUJ+ibm2yOpmHbsZgKSyR1l3yV4Pcbwz/EM26etICuP34TSpCMoT+00
+         rPsGbp0+DKJnJBDTz/jILzIY4fqapB6iSLa+jB1rrqaDb7Rkz/Fgl38MUK+02RXTCRyi
+         mm+8/CbpODSuPMJa2DZSo19kL2q1nhzU/tnBHnWqKIVQB76/E59G2bVyyLcxCnPGoe2S
+         KGDDdTkXhZuF8yRPmcpeDWlbGoR0raosQ2ugkc8m9jRGyJ2/Ll2egONcxGYxPcOll9bf
+         No3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373476; x=1796978276;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
-        b=kqrscUop3/maO4aShVDn+9fXMFPdZ2PPSMmLy2D29P37/51H3jBkzKKkWlL72XkoDC
-         MWcIBdpDC2C44XzUKf3dhXkCxKDq4WRwN0UXIXchPm/UQouLEF7Z0951gQmAUIOF6HoO
-         cFvkQaXklm2JDgsnIo3jbAxpZKPcA0WVs3FlrdbQtcamg3h6ebTC/ATN2X8/jSd/ciJz
-         A+v6dSRp4zo97RJZ0I08b2MBIgL9uzz52bRrfa2GImt0lNR7gYXpMDaHWN0Iw0mHTB5L
-         +K+HtjwAmrN0MbADjBaUMNmHDYA/br2kE//mo/hgBYYeiTKeio9Ff6SneI5xpN67tqpj
-         eagQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwuwNBUB+ySGe79IP6UXtUv/fdTaGNCCsn+xLFm4ZE4Fs+vLoi6PXjSDgsB9JIlWzxnevJRDwnWxxqR4w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9e0e6mjoXyzOCtgfb206rAIKLOuZLrK2wUZ9+XEFvwbae/TRcF
-	WRhAwwfXPCL4REuXRHnWKhgDY5/TtXeBtQXcAQLSMfAEwzQnsz0r6J+i7iRLDhsmli4=
-X-Gm-Gg: AZFdTZd0cseszb7dO8fYsecaZU/9TLZoHuWJjTShdR/8ghUsiJUWHIQ1X5FT/QvAffj
-	0ZgDXYkkcyhzhPEtxADSzTHxyz6p6mjI6Q3ML7hLUlLa3Y/blvkKBR24MKP5uEFzpuoxx7VU3rn
-	Ci64wsaec6HcpqGtW079zE05PB20FCeAyn7qnMiya6XAQbtTKQ3gO5dVCFBPhFG18tbKzYvDiEq
-	WNby/sScH7ve+it12PXqOAgChG91W0N4WntdJIjNFeKhPFFFaIHj9Bv2CFK23Fc4ego2KtOxZTy
-	j01vM3I9UhV3ALtfOt4ezFLA/voO+wX5TXUjXZRVvamREEmSAxNBxu8/uVRF7WwaJLuN1IFt+cz
-	he+z/ePFLVP8CHdW5Na4vt6GdRek6VPRi/6Lx/RfLronURJJEZKr3xiBqsvGrCKUr3Nk4LIyqd2
-	1/uIPOedd7FMZyfBvaZBlQmpUtuqehQ/6b7R+dPPOWUTzvCuAP2WfCpedzz2WqjCu3ADcOLHpGe
-	gDh7eEYB4LhngbZLRdrSKGrGy5coDmoKdZhAXuarnjTHcoUmFdfDBRGXJxX8xegrpBHr46AhDiM
-	p8ZUtH24CQW0SdyS5YCtFk4hzVeUPCBjXuHqfMgCRYFl/knDLa+9Gn/W1w6AIU5p/g==
-X-Received: by 2002:a05:600c:3b8a:b0:4a2:1a:a129 with SMTP id 5b1f17b1804b1-4bbeb8de4c3mr22429135e9.35.1796373475916;
-        Fri, 04 Dec 2026 00:37:55 -0800 (PST)
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com. [209.85.208.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm130335045e9.15.2026.12.04.00.37.54
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:37:54 -0800 (PST)
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso797507a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:37:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/Ol87DXQumtmUA406o0pyW6Dq3dzcl9RtyLY49xjqp5n3mdAjKmYcTUIkY/gOFJAunJz7LViWu07VZ+c=@vger.kernel.org
-X-Received: by 2002:a05:6402:5d0:b0:6b7:b12e:1638 with SMTP id
- 4fb4d7f45d1cf-6bcc1141f15mr721560a12.37.1796373473756; Fri, 04 Dec 2026
- 00:37:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796373558; x=1796978358;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mwdf4/pXzR/NCgWjqatfQQbVsx/ybeIbwEN41TLLDnQ=;
+        b=BJtqM1C6X09Ob4bygKvI2M9dXEB1R7fPsxtGl6w+cTMryMl8BkydhIz3U956Epddyp
+         GOhSOY8659SKcNU3s2IrMYE1w+SghQhpxCyb6V9OizBccu9qtN5Y4TUaIA0yfymK9kai
+         iqfnqtlPju2tYknCJW+CtONBTPlxmZhCZtJbcaJQeW9CPcRwqa6u/9FZP5DjsbHlbhPv
+         gATYFx6pzoTm7PfPzuzorwcL4OPK8aolqTIDig/FoJbaGU9iitC996Gk0l1RYYxNfsvv
+         VxwrVwY8A9P1A+l2FUW3knSSgCMIVeUOyX+sdF2FJcHLp7S7MyBtXdQWqytGrEzCrkxV
+         UOPQ==
+X-Forwarded-Encrypted: i=1; AL+hErGxjpaCrehZ0foz8JbSJht7/GbfQHQQM8uQi1TOwsVRpUYe/+66ss0d5ACScP0zRIyQ6Z0ojPtumDJr8rc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80sBt/Nmx488x2Coomoq/KUNCVyVzheZdKmIiYgfJFA9fLpy+Z
+	2t925wCmo8TKsigI1pLqsuD6lElTfz1wiy/I6FYkUkJXqTtk4MaSDpRmrOciI7aJnFI=
+X-Gm-Gg: AZFdTZeZCR8X4B9PfB+3+lzmspqqLNwCINmzZa4cLHr0fhb14PzdGGKUZI+oVuEyQHN
+	gbz+PtYTS36rS19Q3MvOkN1wE6ulmBOqTHMSR/iij0AvnZptu3z8nRHHCti2m5RsAFx+skWm08T
+	PyWPn9tQ9KNJe0hFYsAQv2gdvH8g/ko3m2jryNisTU5ihdp9GeX51676M0vK4fe7eM3uLdMWT6t
+	yje+XbNye/NqDsMxqNsjX59DmN0O9Q204jExluv9o3FPlfLtmMQpH9KiFZlhaWvViXiXbIjLH2A
+	TyvObFcVtqFJuQCZtoqBIYfywAN7/xfyqgS/041CRfQcODQD6wuETQiUXdqerFl15yHBdcRI8KB
+	Lofq/8QOA0QY7zpIEgxCrN/AE5NudtgDxRySYGCZ4EyXYsO60hm1swYdJD+nDkAuVgUYvJDP1PK
+	Z6yLlhLG6KcUa9KTNZzUxpEiDGF1AP5oMI7sOU0VWYM3l6piJD3EQup1x5floJCKa7g8m/fOBOl
+	TFhnB1NWCOwg/bBNRDIst1eKJXkzB4DuS9mjPtrAO4lh26h3kvSONflFnMATyiyhthSbAuk73SD
+	R6Cmb9xqO7PM+/qLHh6PShdUK9IPPvPgOrwfPeapeg==
+X-Received: by 2002:a05:6000:990:b0:4a6:c3f:9d22 with SMTP id ffacd0b85a97d-4d1ea4b3773mr2589152f8f.39.1796373558084;
+        Fri, 04 Dec 2026 00:39:18 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737dac8esm4146441f8f.33.2026.12.04.00.39.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:39:17 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:39:16 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: David Hildenbrand <david@kernel.org>
+Cc: David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>,
+	"Paul E. McKenney" <paulmck@kernel.org>
+Subject: Re: [PATCH 08/10] mm, oom: wait for rcu_call callbacks before
+ retrying reclaim
+Message-ID: <axJ8ND3GiNx5Iicb@tiehlicka>
+References: <20261202095450.296675-1-mhocko@kernel.org>
+ <20261202095450.296675-9-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,91 +101,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Fri, 4 Dec 2026 09:37:39 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
-X-Gm-Features: Aa3M54pMPzzqhLh_FSsEcRHh0M4NjR5zzN-GrgS7tapIVB9BDYwlR4AGFe88JJA
-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
-Subject: Re: [PATCH] driver core: fw_devlink: Print supplier's OF node for a
- pending sync_state
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	Linux-Renesas <linux-renesas-soc@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202095450.296675-9-mhocko@kernel.org>
 
-On Thu, 3 Dec 2026 at 18:06, Ulf Hansson <ulf.hansson@oss.qualcomm.com> wrote:
-> The current message that is printed when a supplier is waiting for a
-> pending consumer may in some cases be misleading. More precisely, when a
-> supplier represents multiple providers that share the same OF node, one
-> expects that it's the provider's device name that is printed, rather than
-> the supplier's device name.
->
-> Unfortunately fixing this accordingly isn't straightforward, as we don't
-> have access to the provider's device at this point. Instead, let's improve
-> the situation by printing the name and the unit address for the supplier's
-> OF node, as it's a better indication for where the consumer belongs to.
->
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+I am dropping this patch based on discussion with Paul and conclusion
+reached in https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+On Wed 02-12-26 10:54:01, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> Memory reclaim can miss quite a lot of pages freed through call_rcu
+> because it itself doen't trigger RCU grace period. cond_resched() is not
+> sufficient for that. Call rcu_barrier to wait for those callbacks to
+> execute before retrying the reclaim loop again.
+> 
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
+>  mm/page_alloc.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 6624293e4d78..399a7682b2c9 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -4701,6 +4701,9 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+>  		schedule_timeout_uninterruptible(1);
+>  	else
+>  		cond_resched();
+> +
+> +	/* Wait for any potential call_rcu memory freers */
+> +	rcu_barrier();
+>  out:
+>  	/* Before OOM, exhaust highatomic_reserve */
+>  	if (!ret)
+> -- 
+> 2.56.1
+> 
 
-E.g. on Salvator-XS with R-Car H3 ES2.0:
-
--genpd_provider ca57-cpu0: sync_state() pending due to ee000000.usb
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to ee000000.usb
--genpd_provider ca57-cpu0: sync_state() pending due to fe000000.pcie
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe000000.pcie
--genpd_provider ca57-cpu0: sync_state() pending due to ee800000.pcie
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to ee800000.pcie
--genpd_provider ca57-cpu0: sync_state() pending due to fe860000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe860000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe870000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe870000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe880000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe880000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe890000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe890000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to ee000000.usb
-+clock-controller@e6150000: sync_state() pending due to ee000000.usb
-+system-controller@e6180000: sync_state() pending due to fe000000.pcie
-+clock-controller@e6150000: sync_state() pending due to fe000000.pcie
-+system-controller@e6180000: sync_state() pending due to ee800000.pcie
-+clock-controller@e6150000: sync_state() pending due to ee800000.pcie
-+system-controller@e6180000: sync_state() pending due to fe860000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe860000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe870000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe870000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe880000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe880000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe890000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe890000.imr-lx4
-
-which looks much better, as the Cortex-A57 CPU nodes don't have anything
-to do with this, thus confusing the user.
-
-Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
-Gr{oetje,eeting}s,
-
-                        Geert
-
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+-- 
+Michal Hocko
+SUSE Labs
