@@ -1,61 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374653;
-	b=pfUDSwDAb6JtUxYNJSUo3k6poN7ax3LdLkoSswiAzuZSmNpGn7+RmuCgVb6X/EpZ9KPe
-	 TrEwCps8HBJnNpv2fblwPS+Nk9bRDXv9+JDzhWqfP12rN9stlG+ze+rXp0BQwUWicCkTH
-	 j+1+IumTho3b2q2kuVXXS+QEdxeUDoxATXcPnWLRynAT8Y8Jg5HDw7zOBYqmzXK3wgLW7
-	 v/Z1sNqSazu4WHH5LGEv1HNl6S1BQ7IqJQB3x0FoJ0VPKbwtO3WF9GQmN1SFsXavNmGJk
-	 12pd1OeABcUjOddjJPfzDpXqaFthOrmjgoNn/cByxVuPwwiYEkRsNxkGP53ltgfEVdA==
+	t=1796374698;
+	b=tWVIWcPMxcN/QxpQc3JkhxFQ31BBqkRYxH9yvDuz3SIjhcoFzcuR7cVaAucsmXcGkqmt
+	 OhVMyx1A6ewKbBa+9DD7SkObAJJwJ85kAWdgGQklPIa1Qq87diPxQx8wCj7AEgurhZJO5
+	 y0ZLMgKQF6u5CW+gBh5Yce7U79SVeuys/r5XSOMwcJMj8sWRpefZaUF4SuXuffwV0EM0l
+	 TlU3h0f4mVsSsRQaue8wZz67XvRcLihTHM+cQsmbPi7l673p4v5kDY8omgwfCPF8Cctav
+	 ym7XW5qTqJsugF5unIFCslyrQDCdKxSh0jB80W9GfU21cXPZyxl52GRRfjAhWVk7xmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374653;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=e8KtORSu9bSh8a060Gau4AVTVBB9EfqnVoi/jMY8v0E=;
-	b=FYbWOcQ4zFXYyYXwGjSxfl7z0zw28uY8icxYnY8CXColfPs5JzEU09A5wHTnYlELIjnc
-	 QheoQ6RarLgpKELGPeROOiRMoYgi6mkzGpoR1Vbau8JQRFmxDQHwZkZdNhplN8LkCWjgp
-	 OlA26CZmbsYKcqZE6qmNDj59rHmvnsYWW5YG30Z53MGdMJP/0U/UxHIuuqPgGlBbJniiL
-	 Zp8cVWRDhU2bx6eqG6UTAq6PXulzrSU+J6OwQJgoYG/ziTmwvELiu441IQgdRVgiAz7Nm
-	 CE9AHMl+ph5uEfu8A57wdQFWOiw1b5z08ppU4j0NW6eklGsuyRCBL347MwXtrE1Iz+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
+	b=C3acwqZRdn4xhNTa16iH48o5yWRaXyB5LGFKDkquP32BZsGJoQO/X0BkRUEOPO/ysbkb
+	 znVmlI/IbTYQOZuqFlC+Kz2A1J3jZ9HlAfVSMcIKj8QDI5fpf5Lv46F2DjxnlhoOAkvEq
+	 c/pHpV2yHYQPDXuHNp2Dz6CTeWmQMAjwitPJodERAhqHvLGK2kDLECOsbNH6X2lkLi2le
+	 I0eDSdzgeKrDIHgHHkbnFXdtQrZp02aRZpD5yKFIVF050RqVQRuS760T3UOwhY3JfabV8
+	 +X75n2aXDOAKorY7BAIPRaOsjWwB7suMoQ+Xp5wnDZe3GcA5IKgIgD3F0mxTEA2v25w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qWU1KaQQ;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRHNRYMv;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3846E606A322;
-	Fri,  4 Dec 2026 08:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3846E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DE9606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DE9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qWU1KaQQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=e8KtORSu9bSh8a060Gau4AVTVBB9EfqnVoi/jMY8v0E=; b=qWU1KaQQ2XpqmzTppBWawkTEqt
-	X6EBF8ca9frFR8av3qna1DRa8w10H8ePGIhfvhYYqUZe8YipWyt8bYR+HlJ+ZQleARnHFngnIPVpY
-	oxyJzERpgn7Wb4r2J66PMW512t0eoATnjByRyB3tEplVChvV4xHikxhnZ0nPK9WWyG0NyQthPO2fO
-	kZIYdM4KldKmoIoeWx9A+6DNrClSMejZv+iBdjtkx+8LGstuAPQ9wMgyftvy3Q3ZUoLpM9X+uRj9v
-	qhdCGMZmz8CDF8gnBY2rsGRYvTDn2p0dMrO6mu9DQDLubDKBuWTKcJy3orczrchGVG1ufMICdfKO2
-	RIXMsApg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZP6i-0000000HF6R-1Xz9;
-	Fri, 04 Dec 2026 08:57:32 +0000
-Date: Fri, 4 Dec 2026 00:57:32 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Zheng Shuhao <viennaoffh@gmail.com>
-Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	hch@infradead.org, cem@kernel.org, djwong@kernel.org,
-	hemanth.selam@gmail.com, shinsj4653@gmail.com,
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] xfs: fix slab-use-after-free in xrep_newbt_free()
-Message-ID: <axKAfM1uEnYL5x_n@infradead.org>
-References: <179630412330.565.9260762935217160800@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRHNRYMv
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03920c477so7076455ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:58:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796374698; x=1796979498; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
+        b=jRHNRYMvKQ0LTNKb6lXXQHG+vWb5NaDCa5zuBuoRie5wbolokkPwZhSjvDi7q3xthF
+         eHIqzWfrK0kY/GNzivlsW++3PcBV+NYda3wFrHWukumtRK9gWwqUaskbM+cJPomSF7o5
+         m8c0t93yRErN8xlpRmhnrSBJU3eb7nzz8CjmeTfyo49iI9tR78HA0i5x0tyZ9wixq/e+
+         qMSOXytxQjGR9qxnUFmsoftO1fhg/il89xnDKYebrutSUNoHRi2kN569ASJ/QcRpUxRB
+         GrmFGuFlL35vzK6+ZN5bKX8eX+2EFkJaUkk+x0zgGQFmeayfU7G3HZRe5xWSbCzDAUov
+         CkZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796374698; x=1796979498;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LCe1L1faUZxFKtpK0iTqnW1/UEOLppZNMA7j0aWiyzQ=;
+        b=FHc26STpcKa8+WrMo0PLsuuOaYFS6Yt90/KhH9lDFkA1bezeqvcWPq+MrDyCj0/MFn
+         UNDiGAklfSc9J2pU35OnmArxE0DPjKjoVKF6fa84IvZlXaM1cq2IomaSSYi+OLX66iAH
+         Y0C2TD1mAovLAw54ibZ+M//hnoSnkuYlaJgURmUURITiQcGWZr/XbJsbnxYXigrDTUYh
+         6elq23qNeN6SH5W0i04UwpgP62FL2C8n1InSIoejSEUPZB0DWPEdaAMd7GyL5AOcNH4V
+         hNA/4HmnIvzLuFWVb1AMeeErITEAGNMoXTy0GYIlMI/mc8tGnnzKgdvvGR5C3XJP5Rr7
+         Cvjw==
+X-Forwarded-Encrypted: i=1; AL+hErF7toc6jH3OQQOCTKqWNb8VTKUNlexXVGBSsM5sC01YaXNMJDn73uWcMqvSJFG4mNxG2SyGh9DtH2alYXU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FBS5QDqbV2S8o6EgjKkeJUR94n4wxkpEptDpsYDKYbIXRqWwx
+	8bNtoQusemKLHA5MUn7DyaKr0ZcUMx7kGjKerlPN0il0SlpTsbIDcyU=
+X-Gm-Gg: AZFdTZfex9jqni5BzdoQaqzPScFMogyC91P3a/tz+85slHPN/ZXMX+sxqn3g2B0y4lh
+	lSjp0KJ44Gt1MRjiYTzQZuu5rg+81lKZLuxTqQdyRUQ2MIqQwObsydFg7MRncMnLMnGo3pU+DFf
+	NNw+m/Phy+jRO5HZ1afFzyaFexy7LQZu/6DAvgAwFNurknwUxZQ3AYidUCZ61Drzr3LC3tyWc/O
+	6N7IKuO0CQt6SCepvLv7AgGxiAuIRZotU8eS+1ieVMWvmVrnlUM6l5E/v60FPSElfjVZ8+nuI6d
+	yfjsjyrm3PMU9QKZwj2uu8iJI0YVX4WnO5FnCOKb+mHzfg8d/WLkk+gbUXWN0adN6rXhh2fjAme
+	/ubd6zZSaW1cTpgxoKSRBQdI94itnPjCR+THe9iqk6I0IEsJTqqYvI9OXCflbC037FhsW7aGsdj
+	T5Y6KbOjwrr8LvzysQ5qLY3K+r+ymav006heCX26iXWuhfTBlhIxJYViWuUe85t1a2/uWZpI2l3
+	ftQLBvZ2X+WCHaVgJcvJbuuN15Trf0J4EuZvnbjb7WR+gNF/4MRKd3lLxAGN0GFvLXqQipLqYaT
+	U0H0KGQdVCyAv08TpmxpIlVyAaPKH4oBl/XwDizboL+hP7R2+l5//CCxWL9E6A==
+X-Received: by 2002:a17:90b:4c4d:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b5e067af58mr1074367a91.32.1796374697712;
+        Fri, 04 Dec 2026 00:58:17 -0800 (PST)
+Received: from [10.1.1.198] ([71.212.222.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d11sm8426300a91.6.2026.12.04.00.58.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 00:58:16 -0800 (PST)
+Message-ID: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+Date: Fri, 4 Dec 2026 00:58:15 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,36 +92,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179630412330.565.9260762935217160800@gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Liviu Nicoara <lnicoara@thinkoid.org>,
+ Thorsten Leemhuis <regressions@leemhuis.info>,
+ Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+ <20261202131230.26167-1-lnicoara@thinkoid.org>
+Content-Language: en-US
+From: Burke Cates <burke.cates@gmail.com>
+In-Reply-To: <20261202131230.26167-1-lnicoara@thinkoid.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The email format is a bit odd.  It obviously is a reply continuing
-the previous discussion, but it breaks threading and adds a new subject.
+On Wed, 2 Dec 2026 08:12:30 -0500, Liviu Nicoara wrote:
+> When the external DP attach fails to enable ctrl_link (-16) during
+> .atomic_enable() and the connector is then turned off, the unguarded
+> msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
+> synchronous external abort and the machine resets seconds later:
 
-On Thu, Dec 03, 2026 at 09:22:03PM +0800, Zheng Shuhao wrote:
-> On Wed, Dec 2, 2026 at 07:28:34AM +0000, Christoph Hellwig wrote:
-> > Using the control flow instead of global state is usually preferable.
-> > I.e. check which path can free the autoreap information and treat them
-> > differently using a goto or similar. I think the only relevant call is
-> > xrep_newbt_free in the xrep_newbt_free loop, but I'm not an expert on
-> > this code, so please double check.
-> 
-> I considered changing the control flow, but found that this would make
-> error-path handling more complex because the defer-finish failure paths
-> would need to be handled separately.
-> 
-> I therefore kept the existing control flow and used a standard list
-> traversal to check whether the exact deferred item is still pending
-> before unpausing it.
+Thanks for the report. That failure is in msm_dp_ctrl_on_link(), so
+.atomic_enable() returns before power_on is set, and with the patch
+msm_dp_display_unprepare() skips msm_dp_ctrl_off_link() in that case.
+I expect it to cover your crash.
 
-This now pokes into defer_ops implementation details.  I spent some
-time looking at this, but AFAICS the call to xfs_alloc_commit_autoreap
-in xrep_newbt_free is always superfluous.  The only way we can end up
-in that error path is with a file system either already shut down,
-or about to shut down due to corruption.
+> From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
+> instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
+> read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
+> reached.
 
-So xfs_alloc_commit_autoreap won't have any effect and we can just
-remove it entirely.
+That answers the question my notes left open: the A16 resets without
+a log, so I could not tell which access faults. The commit message
+only mentions the write to REG_DP_MAINLINK_CTRL; if a v2 is wanted,
+I will say there that the read already faults.
 
+> I have not rebuilt with Burke's patch yet, so no Tested-by, just
+> confirming the regression is live on mainline X1E80100.
+
+A Tested-by would help if you find the time.
+
+One update to my earlier reply: Gianfranco Mariotti's v3, posted on
+2026-12-02, now covers this path too. Its 08/11 adds dp->prepared and
+returns early from msm_dp_display_unprepare() when the link was never
+prepared:
+https://lore.kernel.org/all/20261202234640.9379-9-gianfranco.mariotti94@gmail.com/
+
+That patch is part of an 11-patch series based on msm-next, and
+sashiko-bot raised an open eDP PHY question on it, so for -rc I
+think the small fix is the safer choice; 08/11 would then need a
+trivial rebase. The patch still applies to current mainline and
+drm-fixes.
+
+An AI coding assistant helped check the trees and draft this reply.
+
+Thanks,
+Burke
