@@ -1,57 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414146;
-	b=vJag3qvoBG/uApRVVS+j+GQXW1KUUvFX7rUpeFyPKbkX+KoA7RHYVaEkQrHRGEvWejgy
-	 mQat7pjbgx0OV1iCImGMgJzRZV1SNzQAuS+VKG9dSvTiJ5N1sZ+hK6M09EEgin1qCJvQ9
-	 HROv5y31NbDZCYSmU/D8u3gGHoQaaMzmR8yqtnjCSyFygcOlqhND07pIIHwWJMvEfTME4
-	 0KvUvJdjE947uJ/5ch+pI1TAhPabg0BBv3H/5notIxTADpi7DsNpp/uvKj6Y/ZgG0vjYo
-	 jlKoo4lrzHxkgBw8GkS+TxN7wiGAllbTKKrG0940IIPHuX0HAIy+xG5Bj2gDG3v7PSQ==
+	t=1796414221;
+	b=bTcjw6gng8R0hc4+HbY/6Krfv1Z6EgKmB8GlGnMQ0jOIpf3qGTLjS8/qPxe8GraPZ+nM
+	 gRkGD29/CDqZ3k4+uhIYW7ePTwdZjIjzxlzPlI0L84g8brdqVAkjtNl5De32CieSX55UQ
+	 UU6T85ox1XfR6CgDoWZG1ApMYNq/r9zBLVpB5KEhl9CyYItms/luj/UFiHjEKN/MZSXDJ
+	 ahoR76gYZ5dMLKYIJXhLzQXmDW5o1iJybjKeEKErwOqqeN8KaIORLYzy7/Y2VcaYoBdzD
+	 nmd9oap2ODhw6s7QrE3avgAGVqBNKvn3QmJtfUtoTliWrAMrp/57oTxraGU4gcoazjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414221;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MjFY+f1GIlyqnmi8bVjStz53SC8YtMK/Bwa3Vzwkj2I=;
-	b=x5894wr3hmDiyMyYJ+s9/tDsHEUlJw0u2YELSkVXtbcbvTiyi6PeXGppCg2rF6WPQlTs
-	 mxyzQq+3CPY58O+i76TEwRPR5Eg9Mo897u2IZ/gOYtuBW4HcVRNdlMjp5SPvBM2u2Cvyz
-	 bGGzZzE6+TtjUu4NvKnAxHLeiAu+04lpzSMf9tH46kd+Q0dJw422MB954/Q2wiaYdu1QB
-	 XgiA5ym4lLXRTH033FGrOYy9glSnYHnW/XiWLFwXpoue5bmf3h0di3UMlACZfgnQ2OtLy
-	 ZY/QbseU5NOfdkmXRJ51STvqi3MfF4CEQVSfxvgWrmz7TmECGDA9KF934Z0MAevClpg==
+	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
+	b=pWGsWXBjrAKIOylOTrt5wRE55CgT5hxqc4lMzc8Gx7qdA8JHkqGfN39mBqT7qtz7W5Aw
+	 Aaj1DMd5aMj413FGilxG4+2NmEULiViTLEmlZ+JNnda4ONm8OsWTXYD8eW39W9If9zR9Z
+	 uy50TpwPX6lx36tyAQoK2NNoJCUStcY+xrvu9mrIrBWG4PkqunB/FXxiYNvbJI4BRn9LE
+	 829VYpiTA0BB/cUZZRa60eGKFECRBIFw6K9JkjqIIxm6PZNa9/UtbvYunVtmIOxZilI81
+	 ND7kLGRg6ukGiPC/5O9/MobV6S7RRUROMQZYlwccK+ITSkZZOqy/+EUWeFtDe6ZK0Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlACelwr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5192606A332;
-	Fri,  4 Dec 2026 19:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1675F606A322;
+	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlACelwr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7291F0093B;
-	Fri,  4 Dec 2026 19:55:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJRtLBHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4862B1F0093B;
+	Fri,  4 Dec 2026 19:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414146;
-	bh=MjFY+f1GIlyqnmi8bVjStz53SC8YtMK/Bwa3Vzwkj2I=;
+	s=k20260515; t=1796414220;
+	bh=Dpl8CPD+MBWzhLhwZ/ZeegaSsXcBHLLGew3AQL6kPlI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BlACelwrdQWuKHstSKDYxJmaCD7CpqEhjVIBVT8z31e2W/c7MIi6EFwlXG+Hnl7c8
-	 Y9DSXwmqEfraqsHqu7p2YULDlrvOfwekFanaZckpz8y0oekicUvQlvO/F2SvgbHn15
-	 dsbQ2nuEEtgoPRODKBD83QztRI13LT1G4nFuAT5VAfJj9wdhmdzKeB14FI1OMpqR1k
-	 V24DdDxxByO/WCoS7lBr89oJBekYHDM4iBCAvHwnKNzjxiMtLrG9wMvLM+d4AI/+w6
-	 3b8oSl9tsvnMQLte87X4GNNl3/N5lInk1TK0XehUgsPEGbZ7nYp8HTOWzcGtS3wjzV
-	 I4za/ixPQgViA==
-Date: Fri, 4 Dec 2026 13:55:38 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Monish Chunara <monish.chunara@oss.qualcomm.com>
-Cc: dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	sarthak.garg@oss.qualcomm.com, pradeep.pragallapati@oss.qualcomm.com, 
-	nitin.rawat@oss.qualcomm.com, shiraz.hashim@oss.qualcomm.com
-Subject: Re: [PATCH V6 2/3] arm64: dts: qcom: monaco-evk: Enable SDHCI for SD
- Card via overlay
-Message-ID: <axMafWsx1yK6Wfc1@zenbook>
-References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
- <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
+	b=YJRtLBHs4h3IEsBsIIxR0yc8yFLfCHmcCEHA0KAtwgbz2+82TDMZu5WQhQkHnzDzw
+	 sJLIGRJ/xP4Jqhn8T59m2lA2+zaEheTMJU8eY60ym3C9/8/Y+3P5t0ybr9Uh0GeG01
+	 5vZcN0ZGhxT/YVNvS5Rgjy0uwRnP++Qs/zDGMDOEHa+zxebqjGf64YxhfLu/VmuyTt
+	 HdXE57IdCnU5dhqPfJDhVuIap38iJyjq+v2Nm/LXRIjo4k0gQjpr2osp8P1cmLPX8K
+	 K9fC9DQTtTm8huJuI2XwZ7CCeQBCbmyW0GUr4JU9g3nGiiXgSQsftnGJWtJ+4szEV1
+	 eywMrSwuyTucg==
+Date: Fri, 4 Dec 2026 11:56:59 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Jens Remus <jremus@linux.ibm.com>
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+Message-ID: <axMbCythRYj658hj@kernel.org>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+ <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,151 +85,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261105101955.3732723-3-monish.chunara@oss.qualcomm.com>
+In-Reply-To: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
 
-On Thu, Nov 05, 2026 at 03:49:54PM +0530, Monish Chunara wrote:
-> The monaco EVK board supports either eMMC or SD-card, but only one can
-> be active at a time.
+On Fri, Dec 04, 2026 at 12:20:25PM +0100, Christian Borntraeger wrote:
+> Am 04.12.26 um 00:05 schrieb Oliver Upton:
+> > On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+> > > Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> > > code, introduce ARM guest management functions for s390 hosts, and
+> > > implement host system register & exception handling.
+> > > 
+> > > This is the second series on the way to arm64 guests on s390. The first
+> > > series laid the KVM foundation (basic module, vCPU run, simple page
+> > > faults) and is included in v7.4. This series builds the system register
+> > > layer on top and closes the biggest of the remaining gaps towards a
+> > > functional guest support.
+> > > 
+> > > [...]
+> > 
+> > Next time around, can you please base your patches an rc tag? That's
+> > usually how we handle patches in the kvmarm tree.
+> > 
+> > Christian, I've pushed a topic branch out for everything going
+> > through kvmarm for you to take into s390. Let me know if you need
+> > anything else from my end.
 > 
-
-What does that mean?
-
-> Make the base monaco-evk.dtsi storage-agnostic by removing eMMC-specific
-> configuration from it. This allows storage media selection to be handled
-> through device tree overlays.
+> No that is perfect, thank you.
 > 
-
-Doesn't that imply that eMMC support is now gone?
-
-Regards,
-Bjorn
-
-> Introduce an SD card overlay that enables the SD Host Controller
-> Interface (SDHCI) for SD-based storage on the monaco EVK board.
+> > 
+> > git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
 > 
-> Signed-off-by: Monish Chunara <monish.chunara@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/Makefile             |  4 ++
->  .../boot/dts/qcom/monaco-evk-sd-card.dtso     | 72 +++++++++++++++++++
->  arch/arm64/boot/dts/qcom/monaco-evk.dts       | 11 ---
->  3 files changed, 76 insertions(+), 11 deletions(-)
->  create mode 100644 arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
+> will merge into kvms390/next as soon as the question below is settled.
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-> index 88230c4e00ea..1c5b2e95cb9d 100644
-> --- a/arch/arm64/boot/dts/qcom/Makefile
-> +++ b/arch/arm64/boot/dts/qcom/Makefile
-> @@ -82,6 +82,10 @@ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-ac-evk-ifp-mezzanine.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-el2.dtb
->  monaco-evk-ifp-mezzanine-dtbs	:= monaco-evk.dtb monaco-evk-ifp-mezzanine.dtbo
->  dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-ifp-mezzanine.dtb
-> +
-> +monaco-evk-sd-card-dtbs := monaco-evk.dtb monaco-evk-sd-card.dtbo
-> +dtb-$(CONFIG_ARCH_QCOM) += monaco-evk-sd-card.dtb
-> +
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8216-samsung-fortuna3g.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-acer-a1-724.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-alcatel-idol347.dtb
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso b/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
-> new file mode 100644
-> index 000000000000..bc4ea12587a2
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/monaco-evk-sd-card.dtso
-> @@ -0,0 +1,72 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/dts-v1/;
-> +/plugin/;
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +
-> +/ {
-> +        vmmc_sdc: regulator-mmc-sdc {
-> +                compatible = "regulator-fixed";
-> +
-> +                regulator-name = "vmmc_sdc";
-> +                regulator-min-microvolt = <2950000>;
-> +                regulator-max-microvolt = <2950000>;
-> +        };
-> +
-> +        vreg_sdc: regulator-sdc {
-> +		compatible = "regulator-gpio";
-> +
-> +		regulator-name = "vreg_sdc";
-> +		regulator-type = "voltage";
-> +		regulator-min-microvolt = <1800000>;
-> +		regulator-max-microvolt = <2950000>;
-> +
-> +		gpios = <&expander1 7 GPIO_ACTIVE_HIGH>;
-> +		states = <1800000 1>, <2950000 0>;
-> +
-> +		startup-delay-us = <100>;
-> +        };
-> +};
-> +
-> +&sdhc_1 {
-> +	vmmc-supply = <&vmmc_sdc>;
-> +	vqmmc-supply = <&vreg_sdc>;
-> +
-> +	pinctrl-0 = <&sdc1_state_on>, <&sd_cd>;
-> +	pinctrl-1 = <&sdc1_state_off>, <&sd_cd>;
-> +	pinctrl-names = "default", "sleep";
-> +
-> +	cap-sd-highspeed;
-> +	no-1-8-v;
-> +
-> +	bus-width = <4>;
-> +	cd-gpios = <&tlmm 11 GPIO_ACTIVE_LOW>;
-> +	no-mmc;
-> +	no-sdio;
-> +
-> +	status = "okay";
-> +};
-> +
-> +&sdhc1_opp_table {
-> +	opp-100000000 {
-> +		opp-hz = /bits/ 64 <100000000>;
-> +		required-opps = <&rpmhpd_opp_low_svs>;
-> +	};
-> +
-> +	opp-202000000 {
-> +		opp-hz = /bits/ 64 <202000000>;
-> +		required-opps = <&rpmhpd_opp_svs_l1>;
-> +	};
-> +};
-> +
-> +&tlmm {
-> +        sd_cd: sd-cd-state {
-> +                pins = "gpio11";
-> +                function = "gpio";
-> +                bias-pull-up;
-> +        };
-> +};
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk.dts b/arch/arm64/boot/dts/qcom/monaco-evk.dts
-> index 539c9c80a808..4c30dd110832 100644
-> --- a/arch/arm64/boot/dts/qcom/monaco-evk.dts
-> +++ b/arch/arm64/boot/dts/qcom/monaco-evk.dts
-> @@ -744,17 +744,6 @@ &remoteproc_gpdsp {
->  	status = "okay";
->  };
->  
-> -&sdhc_1 {
-> -	vmmc-supply = <&vreg_l8a>;
-> -	vqmmc-supply = <&vreg_s2s>;
-> -
-> -	no-sd;
-> -	no-sdio;
-> -	non-removable;
-> -
-> -	status = "okay";
-> -};
-> -
->  &serdes0 {
->  	vdda-0p9-supply = <&vreg_l4a>;
->  	vdda-1p2-supply = <&vreg_l5a>;
-> -- 
-> 2.34.1
+> > 
+> > Applied to next, thanks!
+> > 
+> > [01/25] KVM: arm64: Route VM ID register accesses through helpers
+> >          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+> > [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+> >          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+> > [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+> >          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+> > [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+> >          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+> > [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+> >          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+> > [06/25] arm64: Prepare headers for sysreg sharing with s390
+> >          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
 > 
+> Regarding Marc's comment. Are you going to respin or just provide an on top
+> fix?
+
+I took Steffen's patch and threw it on top which is now on that topic
+branch.
+
+https://lore.kernel.org/kvmarm/20261204125945.4088167-1-seiden@linux.ibm.com/
+
+Thanks,
+Oliver
