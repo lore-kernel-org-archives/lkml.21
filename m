@@ -1,89 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796364416;
-	b=ObNsYZBiGjWY94NSQOMg+P0a1QnPOrP52oSZgYtVOVA90kN/XpJaUDuIG4QYU5Yq4pAe
-	 eFd1fNgg7wOkhdh8KvmGaLBtz/kqoBzpj3BuVYRTFx3j4p+byAEYQmJKp1cBLaRRJwUph
-	 4jp5bkXedlN1sPOGQJbEhN6OQxWxrL9rbKXQWBmFBDNShbD+aBms+qRkd3tOYsggJfDEt
-	 48u5aKN+Ak6JFYfeSBFqf3RwFjdcK0AQoXND6UJMw5S6tnAH6zOVdY5pkx+S/JEbQW+3t
-	 KQzKVUXEp4ZNXMnJv1PEywSVXI6pgjMr/yXC/WlYZaNG3Cy1178o6KDmjdYGy2aUj1w==
+	t=1796364412;
+	b=frj5SB61DndslVegD0XEShBwZG2GzGH1GvdpswPZp05uzWsIdlKtpUl0QmebZRI9mv91
+	 46iuAGlkIDrYrNPF7tbQBs1OBzHKYz3d2TW4cOI60OFW5UbjDNappmz5jinnfCSfgeCts
+	 fmt9DfhiTCy9pUBo7P2NDf6zQ9O7HubeO1CKXIRKwNk/QVp5ruUS0QAu61n+KTKuSPzX4
+	 upzvI/rUaPZ3eObEOGA7D0p/gARsqXPZGd7FJFSNNoCADblEHRloHt8PiGRlC48khMZuO
+	 3Hg5B4xIBYv4Nf1QyO5xSZdNZpr8TrMziv5CGc/xsJBzoCKLELX8UdHdQtrXOKOHnBQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364412;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+4s3pt9ACZoso/hBMsmm6DPLDdIjIf20LQ5jBs2+XlE=;
-	b=vn8OzEPq6hJpBCOihzaM+1sANhYuVWx8EA7UcOv6SQ+nN5rrAY5DGcxs5oXul8fCvFN0
-	 7lvJAnCqEkpnGZ+xMo6tcnltNztOTgkx0uevGJpeBaBQhPqiOhL3sPWAhlAFN1HcPbgDV
-	 MMUARgNJ8jMawFi8GD9YhkSmz6ZLzlVkS7XYpRGFO61LF5q+qlns+wY7/9678oBa7C2CI
-	 yb99JgwjuCALfDQu8HgeOAhWcvRXU1VMeuzzLbqlQK9JvXoS+ec+zE7AGP6z3oOJuSxWZ
-	 VTfFav9KlmpO4DvLJQ2MZqy87o1kGuLY2BWFF+LF8cQrgzKT5CS/+TFIKZ9AOd4EgSA==
+	 X-Original-From:Reply-To;
+	bh=uiCcxroAjM0BOYOeepjOhQkoXWuNnxn13ZO6DliwggQ=;
+	b=Y6u9RBmJserNEpEBhj2fMWpC8zdQqs4dHQPcCpf8ddyBdSuyzS3MN5EFOwzLhAoQ8Vlw
+	 cwpjv5l2S/ww+EIQ35DB61r9PPoklcdplBt4ggegyt4uyLy0Zr6YI4bFIGj+vDepqkQs8
+	 Wwi7EmNjnJ1ln4LUigiQNJM9rjd6y55ZJ/FZYVv/GjpcBEhd0DLwxse+YH/QfdZ4pZBvw
+	 8sAuW7rPKenZSrhLn4nf6KIR1BlL6tpq0i/f5tYIAisdhfeGIX1nqTYsLvz3/TjwPLnlG
+	 j0gqHWqniZg6zJwrIPTj/At1fKld5ap8qWeo3PpVmA8oXr7gv1n9Y8h/dogk/lGIkvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PslaPU1i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9ZxYVio;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2BB60A2628;
-	Fri,  4 Dec 2026 06:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E248E606A32F;
+	Fri,  4 Dec 2026 06:06:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PslaPU1i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9ZxYVio
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796364416;
-	b=TZS5JlmcGofPvhkW4md5EEjqX/b9XX34B6omt4pY2gRiOjqvxv/AcLhKagyNpW3kRd5p
-	 KKeLmg1wnCBd/K2yrEemHp0vs7WaZ7lTBlM7k5yY9o4u2PHOeIqeApu2Wu+Xpq38Pt2qH
-	 sFgGJX232rTUkWPdOjzfpNHYmwdMz07PFW2hVJWxeTti5rHJ9IHjXlxz8KuOq7udu5Exx
-	 gdMf7qRRrhQfa4eproz9gguaNqt+5XFSj3FOg3SZf6NrHKE3IQeSpi56BJ2H+0t596c6p
-	 j2UyB8Sye0g+kwKm503R74H07lFOlbEbOR3o2jDEVlMPSv4u/d2RjLTkMt6ZTOb0SPg==
+	t=1796364411;
+	b=JXT9gvNxRb2p6Eqjy7zeFGpUQXf7fJSnVwTX73OP8+Djryc/ksKslsZvcu26mOoHOjEz
+	 h+3Dc+4gcX3uRrEEGxBD/uWKE0M7ClhK9bDELqO3QOhogHfowVMW/9ZDXHPsp6OMaB0Eb
+	 xbIR37VqRsnX8kwiXYlBoZDQE4EXeST/W42R8/nON8flSpg5qEzFIrNhRG99XNNW4IsVC
+	 RelVZvR2+4bmFCK9uEPnfOG93qqUAi6E9b44twpkP+cvf0EnpbJVwaKk0EMJ8OAbXVIta
+	 NeFIwbdrIBMOK+TwSdzVwJn5xWjpIeIbqgxEq41TQo6ammQVzC+xR5MlcF9uyVt47lw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796364416;
+	c=relaxed/relaxed; t=1796364411;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:MIME-Version:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+4s3pt9ACZoso/hBMsmm6DPLDdIjIf20LQ5jBs2+XlE=;
-	b=SV7zj51jtNl5MUzqNIofaJYzdZvob3eQVK1nsqv6+i0qmFHGEmzkpfxSmHjLGRi5685V
-	 fyeVzfKFIe+dV6yJYB22id9j9tvl2c3OJe4uip5XRDyiV9BZdDfwMkpNotk6fX7x54ZKa
-	 da2ZoJXCbMC3TU8YJKM3SagS8wL5/1kdL8NE7rruQnfmWnAk67nZaJixHgJ11W2WJ5U0o
-	 1F+4zWW1ucUXNZZgpG+vukwOd4dbShF1pvpWvW2a6qp0tgcghGwc1xq7GNGW6eVl+rIhE
-	 Bij+d1mD3Uh9QLOqNhfzA5Nkc/BRs8Vr6/fPVDPWNjQZBKyFLDG7HVIdi/cgUman32w==
+	 X-Original-From:Reply-To;
+	bh=uiCcxroAjM0BOYOeepjOhQkoXWuNnxn13ZO6DliwggQ=;
+	b=cu/XAJIX5BkFDxNm/wevKBa2SdyruMWaWCde5kk5npHAnBzhotW8CQPeiwxnF9syjYko
+	 Cr420wypU210Xru+tQqvk1nlPJesmbGjVmm3tJcaOHgZmP2ewb+b0eYNcGWY2E6DNV9e4
+	 t31nnaS8G9TvQfks1j0l8i7q6flcJrG2093lBuOYcpld7JvBYYTBuwLUrMl24V8j/vaze
+	 DOoeiwR3r2hSu6azkmAwovSqXXzPPhOQeZK6s9PfQeGiwouXf2M1+Qq2jUmsgspx3CZRG
+	 gg7f3CXUt4pCUIxWsHPOXJOS4hVVcFjNRlZam/hmt2o5tDEo+KF8Bt+v13j7wLBK7wg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F7471F0093B;
-	Fri,  4 Dec 2026 06:06:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5161A1F00935;
+	Fri,  4 Dec 2026 06:06:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364416;
-	bh=+4s3pt9ACZoso/hBMsmm6DPLDdIjIf20LQ5jBs2+XlE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=PslaPU1i5XRJJz1+pg3ll+NIXuDENBKCEDCuwc/lyH4Snp6KicrfbcrLBaTshiDsV
-	 /2Ncpj13jGVJl+/lYd1W7uxUXsGIzYQ2bA0/c3Bu2pL1DR6d6e0iZywUZ/y+z/jwlO
-	 tzIrb3tl6tk/3vsFHdeH9HcYl80U/PyBXJSjbofU5r+RlMacxHt69nqdT0SirDzzV7
-	 AvPJ2OymugOnzoAYlkq9b61YXfYAyZ1EMj0zRHUmGLYCUIHKNj2RuP5+8k1SXmld9v
-	 nbOY8pEYY5ZNBlpQecn/MjAth8Q3oJR88TB8QW1rBsInbFS8dWjRucmmtbL8D2MoRu
-	 0r8wHHc55IWJQ==
+	s=k20260515; t=1796364411;
+	bh=uiCcxroAjM0BOYOeepjOhQkoXWuNnxn13ZO6DliwggQ=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=Y9ZxYVionsLip+jATcTrTYdjUZQkdBWAH6fKGGDALbeWllI8GPOQQghHagETJG8cD
+	 ugR50jks0P9UTp+1Qhi+KX5aKTfYrzwty65joSzZn0Fi3eUD3+fQcKYh3jAkeNOlBR
+	 AI3fv5rWcKn5sD9aDkOkGkIiad3dGxsV4R9dwmTBsxm94SNXPWfvGPS+IXWiTWJZD6
+	 AoDQCKsEkaTp3GiN8ynC7IUMiK5GY5XfG03GqqgcE/MYIGqTeUAREvELeArOEKx1hi
+	 EoCazqt1vHSAPmOCVSgqB4Rn0c8s+082MOrnpX6xA+y75GS+R0ZIK72iOjKWHGnbGd
+	 H2ekuP65zOZbg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 131AC4D941;
-	Fri,  4 Dec 2026 06:06:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A769B4D934;
+	Fri,  4 Dec 2026 06:06:49 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v2 2/2] nfc: rawsock: move nfc_deactivate_target() to
- rawsock_release()
-Date: Fri, 04 Dec 2026 14:06:53 +0800
-Message-ID: <20261204060651.488-3-luob87709@gmail.com>
-In-Reply-To: <20261204060651.488-1-luob87709@gmail.com>
-References: <20261204060651.488-1-luob87709@gmail.com>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH wireless v3 0/2] wifi: rt2x00: fix TX queue flush and
+ TX_STA_FIFO teardown
+Date: Fri, 04 Dec 2026 14:06:47 +0800
+Message-ID: <20261204060647.476-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,92 +90,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364411; l=2950;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796364407; l=1218;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=3ASlwsbPeLroBZISxLIzkS3jxWc18CA3PAkUgoSTekc=;
- b=GP5VqGDrxKk7+QPebw+OBkJGvFtBShW6dODvHAUMWZUhM+jKtuHzbmh40DfDj5xc7doF1Jz4n
- 0EA1E/7YYpGBvxPV6ORkGINCF/9GRC7/R8f2Ltw/YSzCAd6RT3X8SHp
+ bh=iGTfcTt70MnuRB6TiSsejqC0AG6+YmaE8WjQ6cOrDP8=;
+ b=roJMjrJ2FqRY+DVGx/vUar7UifVYyVDz2ls5u4dtiUuM7e3rESEU9YKtG5XF83Wx1u+xGJ6ZA
+ Zg1EBWt2wQYCetGuF8jKfmkeGR+PXRUG/eRwgaC+CMxRw5htde6FdwF
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
  auth_id=1739
 X-Original-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
 Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+This v3 resends the v2 series cleanly via b4 web relay (v2 was
+line-wrapped by Gmail and failed to apply on Patchwork); there are no
+code changes from v2.
 
-rawsock_destruct() currently calls nfc_deactivate_target(), which
-acquires device_lock(&dev->dev) and, for NCI devices, invokes
-nci_request(ndev, nci_rf_deactivate_req, ..., NCI_RF_DEACTIVATE_TIMEOUT)
-to synchronously wait up to 30 seconds for an RF_DEACTIVATE_RSP/NTF
-exchange processed on ndev->rx_wq.
+Per Stanislaw Gruszka's review on v1:
+1. Patch 1/2 sets DEVICE_STATE_FLUSHING in rt2x00queue_flush_queues()
+   so pending TX entries time out within 50 ms and drain cleanly during
+   disable_radio() before work/timer cancellation.
+2. Patch 2/2 guards TX_STA_FIFO URB resubmission on non-zero status and
+   teardown in rt2800usb and kills anchored URBs after stopping work and
+   timers in rt2x00usb_uninitialize().
 
-When rawsock_release() drops its reference while an nfc_data_exchange()
-is still in flight, rawsock_data_exchange_complete() drops the final
-socket reference directly from ndev->rx_wq (inside nci_rx_work()).
-That invokes rawsock_destruct() -> nfc_deactivate_target() ->
-nci_request() on ndev->rx_wq itself, causing ndev->rx_wq to block for
-the full 30-second NCI_RF_DEACTIVATE_TIMEOUT waiting on a response that
-only ndev->rx_wq can process:
+The QEMU dummy_hcd + raw_gadget RT2872 test harness is available at:
+  https://gist.github.com/1121984919/2193f0ccb5af3539e96d55e5d43728fb
 
-  nci: __nci_request: wait_for_completion_interruptible_timeout failed 0
+Bin Luo (University of Electronic Science and Technology of China) (2):
+  wifi: rt2x00: set DEVICE_STATE_FLUSHING in rt2x00queue_flush_queues()
+  wifi: rt2x00: prevent TX_STA_FIFO URB resubmission on error and teardown
 
-Move nfc_deactivate_target() into rawsock_release() (process context,
-after cancelling tx_work) so deactivation never runs inside sk_destruct
-from an asynchronous completion context.  Keep nfc_put_device() in
-rawsock_destruct() so the nfc_dev reference stays valid until any
-in-flight completion drops its socket reference.
-
-Discovered by AI-assisted code review and reproduced in QEMU KVM on an
-unmodified kernel using /dev/virtual_nci without delay injection (an
-AF_NFC SOCK_SEQPACKET socket sends one frame and closes concurrently
-with the NCI data response).  Tested against the reproducer across
-3 x 200 iterations in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) with zero
-timeouts, and against tools/testing/selftests/nci/nci_dev (8/8 passed).
-
-Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
----
-Changes in v2:
-- Resend cleanly via b4 web relay (v1 patch was line-wrapped by Gmail)
-  and include both dependent rawsock patches as a threaded series.
-
- net/nfc/rawsock.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index 291f509..e2a9a2b 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -78,6 +78,10 @@ static int rawsock_release(struct socket *sock)
- 		__rawsock_write_queue_purge(sk);
- 		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
-+
-+		nfc_deactivate_target(nfc_rawsock(sk)->dev,
-+				      nfc_rawsock(sk)->target_idx,
-+				      NFC_TARGET_MODE_IDLE);
- 	}
- 
- 	sock_orphan(sk);
-@@ -332,12 +336,8 @@ static void rawsock_destruct(struct sock *sk)
- {
- 	pr_debug("sk=%p\n", sk);
- 
--	if (sk->sk_state == TCP_ESTABLISHED) {
--		nfc_deactivate_target(nfc_rawsock(sk)->dev,
--				      nfc_rawsock(sk)->target_idx,
--				      NFC_TARGET_MODE_IDLE);
-+	if (sk->sk_state == TCP_ESTABLISHED)
- 		nfc_put_device(nfc_rawsock(sk)->dev);
--	}
- 
- 	skb_queue_purge(&sk->sk_receive_queue);
- 
+ drivers/net/wireless/ralink/rt2x00/rt2800usb.c   | 24 ++++++++++++++----------
+ drivers/net/wireless/ralink/rt2x00/rt2x00queue.c |  4 ++++
+ drivers/net/wireless/ralink/rt2x00/rt2x00usb.c   |  2 +-
+ 3 files changed, 19 insertions(+), 11 deletions(-)
 -- 
 2.43.0
-
 
 
