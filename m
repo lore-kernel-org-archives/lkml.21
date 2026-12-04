@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363625;
-	b=GpoTqF8Rlo8+3uJiIUQLFBSkstklpaQNIb2WIA9RtC1h73aNj0Bz8BmJZjhJDjph4uic
-	 6bxyXRZLkxkVuoHtW8FLpw8MHO9NpstOk6htHK5uwX5y0U2XZY/tt+1hJNLOG3Fc6n5mm
-	 8CYObJcHvsH019TgbJjwUY7VxrNatprdZQL1mjUJh/0dgqoIcv0Oug4ljvSIKdIyQ+nhV
-	 Pk/0KCuTXvgyRXi6XJ8IT1dVANuAPHzTk7fWAT86yFiGqZaawO82OciRukwZnUYr4r9WM
-	 woknmQdVhPFzj5u16ehebHnxj+1ZUihsBPAM6AUW3QBRZtbdPDsEVmwbQGVdCXCfnLw==
+	t=1796363629;
+	b=IFHAHj2+QnPjCkQfCcxsggQl4S90a61fhiQnCgQPA2HTa+hpjIOz2o7sECyMyuqVltyo
+	 tbDANcNMMgbWKrzJcIDuV1JEQ6JRrfnwz6k7E6lsCJZVemGUa3eg6deEpXY76anXY/ygU
+	 OoaZsjqh8QinLYFl0bvjKG/KaE028zocO26zACeYZXqV1EjFdxSUXRU0h9yp8Y4+NQymN
+	 pmn0sgjGr2/QIGZvZtyT2Hqr8w0gXGcKXZWE3fjzSlqmK94Tfq/mC6arYGjsf1UyTz3cb
+	 JzmyKG/BfMDPO5E2wzdwPu6PMtN+gCxdHjfSX/lkBgEQXrdXauXI2QchKGfz7Dox+Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
-	b=P8CMQIp5Nsihlgv+4spjzjeKSFhnJd9WtMIYD8EtW5+Un+Qb+kQITDdEUGTA0phbQM9z
-	 LTpSHfci/f0/OWD+7ifZb+ftjhYHiajPIVSxJ50Z7vAioN83Z/o5yu1TYD+8Kvv6J0Y+R
-	 Bzfndp4n9nM6SXNr4+gUaPWg+Ax5KcfMTfEwGS3DIfB7+cxUmT21EoL8XtGnSJnAs+2Lf
-	 9tp4Lm58xywvTBnR2D5aD32TflFsBgaglnpysT6AUqIQDnFnMQwbjGfjgZN9Jn1VaoXcU
-	 XXyqO7N8gytwuYziRtgWOzDgz4616dmTfNM4xpLfU804Mijf0ugbYRNpra3oYhf+P0g==
+	bh=1JsTnQMUgAh4Ljc6otKG0IBmdfXMkZGS2WFe1QAxbIE=;
+	b=3HPDiPoUj0sftQi1xO9fAI4pdvU7G5IbQlVwS3n2BeWADpAAxmGALtIZoA8yO/OVxLGu
+	 toirWK4R47XeojUgd9ztH12Bu5uAm6plhtr+kP9qZEHIx359iKIxBblcspjmUVSYARf+6
+	 FAPN0CotH75WrU+au2FyUYklu//yzgGKaPjKbM3ftPjXXNcJLZYhd2uqhQ+quQ4Sn5lN0
+	 Z0Mn/28lZFy7rJzIdM9WzSjKy6mCQLplKkcBy4mMw6XznfEfYHsRBv01OFjobl8bef3q1
+	 vz1RQbIjEK7qdsLujgtRh3KjC8pPp8+yVId7byT/XFMCToQKr7fRG4xM83A4ouh6Icg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fm8cDKWl;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F28A8606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F28A8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AAB606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:53:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3AAB606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjVtVKy
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso244690eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:53:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fm8cDKWl
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so345819f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:53:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796363624; x=1796968424; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
-        b=NhjVtVKyvM9LpJtk9gRn39Ldy3Qn4XzI2gtavgpq1Ek5CtA3mvNQIJXyPeT9jlo8Ex
-         J9lBRishLOlNW4TJuEtO8rAtOu6/w0SjK4uRiXKiY2T7LvD0DUwsjI745n4n6rG1QFex
-         7gLlUSX4XVNOLp+XrqsAkuP2nHdyl88ZoiWWCinVpNk8MQIo86n33dtAD89eMO18q/32
-         bxvMkUstkBdFe+13du3v76eiQgeT4Fhj17XIjuYCn4dJcv8LBuVZldlq3/hQuhmVOGrN
-         4csD9UmQ6COGmjv6a3h+gKhIueviMMGVW7SHXdVrEv6OEA9XCd6nlDywf1tEoIl1WBC/
-         Jy+Q==
+        d=gmail.com; s=20260707; t=1796363627; x=1796968427; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1JsTnQMUgAh4Ljc6otKG0IBmdfXMkZGS2WFe1QAxbIE=;
+        b=Fm8cDKWlr7mZKDkhtbo0B+8iDL3EYIiL/wpRYtcUufefeFmbYPuPS0RtXTaanldl0g
+         T1Dup5Sb1a40MY5/wOQ2lKKOg2gNpwxHlo8Qp327GT/DNKaAKMIrrc368xr8FTnu/X/o
+         859A64apfJU7BoSaa7El4Oruc4P1upZlX7RCkhc1ushlfpanPuaowwyG4aPEt5trxKVx
+         F7C+sDRKBwK/PgV1EHm3eY97VUWhvqVRx2R8xAPyBW6xOD0ffXzkpBLFiPO9kFD/Nsxd
+         4vp/k/ZmMkvPxH+aIgmLyUWUu7+WJa6ewhBFgtPNk70wdPgZl4T6zpacgRG3wB8phr8A
+         iYdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363624; x=1796968424;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yfw14PcBJeoRrwyRq5OAbn0ne6iirK9mNMLCfJzZ7ZM=;
-        b=jARd8k1tx2JiZjCWMUeK0w+FfscvP11BfCHsZI12Gdw95hsq7PVXxfwT4m3Ouy3yOl
-         HfWjCAkEPHEsdTjcq8dchXXU4DYoWbuZgaPqwfwx6AVuNxn5u525D8vLl74cu07VEpk8
-         edTPTX17/7dZ0iew/igofI+dm/Bvo0zjXrxamMdD66EVQQSa2wgCCWc7jUeGp6Ig0Uk7
-         az4FWd7IlOiIubEUkyB8r6rYVqEUQxJIoI8me6sQ/2J0Y2hJb0s4T15SvmG+Yvw5sYcV
-         XVpZ9yigjFIBphzHyLowSQYoEr52mef81IuZItx9TJbTlOzMQCwYWi0Ywj+2qxtyIloG
-         oaWA==
-X-Forwarded-Encrypted: i=1; AL+hErFSmSM+gxIVgdePhQ3VNpkVWQnxYGHYCLoxulDS07xM9Vpj9kiD546PAiRe9j4Rg55Dj04aYrghmxDQ7uQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+sBhWNifsZXPqaQojFoAMVkShpRAsCpye0lR8QDn3pi61vFHvu
-	AnNur73Es69LPkUWPTxARWTPyXY3erLQ6TLNCBHZj+RApMYHLMysNnr+
-X-Gm-Gg: AZFdTZdBCe2uel1CxVCh+hRLQTCBUNs94fG4RPImjKfJjWXFyTGy4SEK6EoAnKTYFyh
-	3/S+zfuaUtSTzaHa0IH4RlaA6cqLO0WBGUbkxelSfuXpLcMa7d9mssUFeJBsN32Ctln54n4oA6p
-	eEPz4dHuM9phLCnPRFS8eoTPKgU6sCWGMW9KqFwcPYL+hECvmaLi/TqVb3uD9R9Xcd15HKlVE8B
-	zJ/XW9nsnRH5nbdLXvYHDz19qVMsmh5c9rJp4sFec3mIOSICWzmrm9sQAjdQxJL65vJkD6ygcwt
-	ygBz1X+W/QcrNTlEwdXx9T4m6xj0Mu1IStWdcBaXus5CdgPBni/gLCyz3S091sBB5dmtcEEavxt
-	hmsLz5emGFmhrFVzAxDU9o1uVYHgcZoouoEcWIuZNgJMHcdMBptfbFlQ5CN8gW9ik30D/F5Mv4T
-	3hag3W8qMsTZMaNAfri9MS3oQqJ3rJeQLy9nP8dDVrIkvESmM3D8m+TfCjssweBhTxt0xkDB0QE
-	oZWqx/tV2M0E1v+AoISFbfSxfFz+ys5eX4GAiCF53+2gGEGcu9BOuiUerdq64g/dFuQLF6DMyNk
-	xXVH9QHCMFBu5eqIqZhmok2AWOvrLh40ERDZ8LfXN6GOy+HFoWF1EId3
-X-Received: by 2002:a05:7022:d45:b0:1b5:8967:b255 with SMTP id a92af1059eb24-1b5d711252fmr1263804c88.28.1796363623854;
-        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm4206206c88.6.2026.12.03.21.53.41
+        d=1e100.net; s=20260707; t=1796363627; x=1796968427;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1JsTnQMUgAh4Ljc6otKG0IBmdfXMkZGS2WFe1QAxbIE=;
+        b=QUOEV25tgwa0xQjHSY7elqJuFUW1EEGtEzH1pDjvSg7/tIoOhAk931U/Hm0JqSeOv/
+         lqrGaH2f070Kr6SmGERngQ4vqm2m9+upuYGH4KaWrgdxf1tYbft+LdHaEuOkPO4pPVod
+         Aq53lp6fKv/Jv4vKxO/IaIL69bR6fwO8EaG1VirMU/Ox5EtqKM1WDYt1QZjcSWcxKiEl
+         niTy5LLyRB6SWVVZ/Ko78gp881hd9lFO93LybOKbW+oArqO9y4Frdr8rWvOznjNEBMzb
+         ZLUuqd/DDhFdOKSkCq9VRqwIogvzUtFfR6f0o/trDXHKFIF4d8eGCvl//n3BTWtW7vHY
+         S26Q==
+X-Forwarded-Encrypted: i=1; AL+hErHCogrZ0fTo/aui7UDrQB2XmxruYsgDOhBWFRNKx1ZsAfVRVjCz1d4493QZPCVkoF73/M2zIyPEJJOD8FE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95pNB0qUVYBHabaOrbytdD29IxY4lykRQzS0wFs0+v0ORGZVML
+	/aL827G5AoDIvomOAz7HvwI9s0Tzh3KQc1HNMJEbQbv3vz2j02ndupmy
+X-Gm-Gg: AZFdTZdRFoPYB1aCBP8E2DTfUzPrxn9bkoxV8+bCEZKvZzVcPENZux+tPGMLCYZY5ad
+	4bCtww33fxisGFAbCXfSeuylOM0pRN2cRrlOJAKbQaquTVHufKPDQ5y4pc5XBaoOfond7nNefuT
+	Z3KKDpce44j0Yl5KkNoVDbfgL6bl2kQJpWZoqWnS8O+1QR8rLX/RZ5WDvC0DsF8M1iW9eFnixiZ
+	x6MTQWFVevwguwLrq9KmOF1aPavK5ZTqZZWW4rhGIhGXTJstdnqC4Lxj9TiCzPKjMNco7DTwS06
+	IzCk7aYt3gfKslPtWeFAx1ifpGrBj9L6JdqhLRXpWk9fyEIW32DhEgUBc+/0IXuvQA5X3QI0Pjk
+	19JX1nNfzDqC30Oixlb1a5ZBJgDFPYaWzy/dw0TZXJQsUeHvY1V5WU/EpL2Jtpdxe/kNto0mR10
+	MtNALJ4ePq9awCN+g0W3ma5E4q1B3FaPRb0WPiIHnmGZ/1NlRqC9Xt++S0kicfT6C3DfMpswBWK
+	e3VJouArW9KK0dT6VD6wdNIWODkrTfLw4zMzy2H5msWzs99ffIJIBCLfP/9jEA2fBtfhemU/xqw
+	IMV2CIXSXLbDN4B9OBxWnqu+Txd/rVopSYieLW08rh4EEz8fDHBRgUItwicB/Fyw3uxzsjDO3FV
+	6wE/yw6Niutj2TyIN5CHscnA=
+X-Received: by 2002:a05:600c:3113:b0:4bb:5e6b:49e with SMTP id 5b1f17b1804b1-4bbeb87716bmr14325345e9.6.1796363627291;
+        Thu, 03 Dec 2026 21:53:47 -0800 (PST)
+Received: from Raghu007.. (sgyl-44-b2-v4wan-174108-cust110.vm6.cable.virginm.net. [80.1.81.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm142431965e9.2.2026.12.03.21.53.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:53:43 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Jan Kara <jack@suse.cz>,
-	Amir Goldstein <amir73il@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Miklos Szeredi <mszeredi@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
+        Thu, 03 Dec 2026 21:53:47 -0800 (PST)
+From: Palla Raghunath <raghunathpalla.0209@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Neill Kapron <nkapron@google.com>,
+	=?UTF-8?q?Micha=C5=82=20Nazarewicz?= <mina86@mina86.com>,
+	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Brigham Campbell <me@brighamcampbell.com>,
+	linux-kernel-mentees@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH v2] fsnotify: use rcu_access_pointer() to test the mark connector pointers
-Date: Fri,  4 Dec 2026 05:53:35 +0000
-Message-ID: <20261204055335.1900438-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	stable@vger.kernel.org,
+	syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com,
+	raghunathpalla.0209@gmail.com
+Subject: [PATCH RESEND v2] usb: gadget: f_fs: fix use-after-free of ffs_dev in ffs_free_inst()
+Date: Fri,  4 Dec 2026 05:53:46 +0000
+Message-Id: <20261204055346.42890-1-raghunathpalla.0209@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,175 +105,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fsnotify() skips objects without marks by testing sb_marks,
-mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
-before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
-same for n_fsnotify_marks. These are __rcu pointers that
-fsnotify_detach_connector_from_object() clears with
-rcu_assign_pointer() when the last mark goes away, but the tests read
-them with plain loads. KCSAN reports (found by syzbot):
+When a function instance is removed through configfs, ffs_free_inst()
+first calls ffs_release_dev(), which takes ffs_dev_lock, detaches the
+dev from its mount and drops the lock again. Only then does it retake
+the lock and free the dev with _ffs_free_dev().
 
-  BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
+Between those two steps the dev is still on the ffs_devices list. If
+someone mounts functionfs with the same instance name right then,
+ffs_acquire_dev() finds the dev, marks it mounted and points the new
+ffs_data at it. The dev is freed a moment later, and when that mount
+is torn down, ffs_closed() writes to freed memory. syzbot hit this:
 
-  write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
-   fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
-   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
-   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
-   ...
+  BUG: KASAN: slab-use-after-free in ffs_closed drivers/usb/gadget/function/f_fs.c:4427 [inline]
+  BUG: KASAN: slab-use-after-free in ffs_data_clear+0x543/0x5b0 drivers/usb/gadget/function/f_fs.c:2305
+  Write of size 1 at addr ffff8880237b1e4a by task syz-executor/11910
+  Call Trace:
+   ffs_closed drivers/usb/gadget/function/f_fs.c:4427 [inline]
+   ffs_data_clear+0x543/0x5b0 drivers/usb/gadget/function/f_fs.c:2305
+   ffs_data_reset drivers/usb/gadget/function/f_fs.c:2336 [inline]
+   ffs_fs_kill_sb+0x84/0x370 drivers/usb/gadget/function/f_fs.c:2180
+   deactivate_locked_super+0xbe/0x110 fs/super.c:586
+   cleanup_mnt+0x3d3/0x460 fs/namespace.c:1329
+  ...
+  Freed by task 17408:
+   kfree+0x1c5/0x650 mm/slub.c:6923
+   _ffs_free_dev drivers/usb/gadget/function/f_fs.c:4336 [inline]
+   ffs_free_inst+0x233/0x2c0 drivers/usb/gadget/function/f_fs.c:4152
+   usb_put_function_instance+0x95/0xc0 drivers/usb/gadget/functions.c:77
+   config_item_release+0x13a/0x2d0 fs/configfs/item.c:137
+   configfs_rmdir+0x885/0x950 fs/configfs/dir.c:1580
 
-  read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
-   fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
-   __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
-   fsnotify_parent include/linux/fsnotify.h:96 [inline]
-   ...
+Fix it by doing the release and the free while holding the lock once.
+To allow that, move the body of ffs_release_dev() into a new
+_ffs_release_dev() that expects ffs_lock to be held already, annotated
+with __must_hold() so the compiler can check that, and keep
+ffs_release_dev() as a wrapper for ffs_data_put(). A racing mount now
+either gets the dev before ffs_free_inst() runs, in which case the
+release clears its pointer, or doesn't find the dev at all.
 
-The race has no functional effect: the tests only compare the pointers
-with NULL to skip the SRCU section, and a stale value only means one
-event is or is not delivered to a mark that is being added or removed
-at that moment. The plain loads still let the compiler tear or reload
-them, and KCSAN reports them.
+I was able to reproduce this in QEMU with a small program that keeps
+creating and removing an ffs function directory in configfs while a
+second thread mounts and unmounts functionfs with the same name. On an
+unpatched kernel it hit the same KASAN report within about ten
+minutes. With this patch applied, the same program ran for 30 minutes
+without any problem.
 
-Use rcu_access_pointer(), the accessor for testing an __rcu pointer
-without dereferencing it, for these tests. struct
-fsnotify_mark_connector is an incomplete type in most users of
-fs/mount.h, and rcu_access_pointer() expands to typeof(*p), which
-GCC 8 rejects for an incomplete type. So keep mnt_notify_add() as a
-thin inline wrapper there and move the test of the marks into
-__mnt_notify_add() in fs/namespace.c.
-
-Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
-Link: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Fixes: ecfbd7b9054b ("usb: gadget: f_fs: Fix setting of device and driver data cross-references")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+6227549bd2c8a1ec8ba0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=6227549bd2c8a1ec8ba0
+Acked-by: Michał Nazarewicz <mina86@mina86.com>
+Signed-off-by: Palla Raghunath <raghunathpalla.0209@gmail.com>
 ---
+RESEND v2: no code change. Greg asked whether Shuangpeng Bai's patch
+"usb: gadget: f_fs: fix use-after-free in ffs_func_unbind" [1] already
+fixes this. It doesn't. That patch is about struct ffs_data being used
+after functionfs_unbind() in ffs_func_unbind(). This one is about
+struct ffs_dev: syzbot's report shows the object allocated in
+ffs_alloc_inst() and freed by _ffs_free_dev() from ffs_free_inst(),
+and the race is in the window where ffs_free_inst() drops ffs_dev_lock
+while the dev is still on ffs_devices. No gadget bind or unbind is
+involved. ffs_func_unbind() isn't in the report, and my reproducer only
+races configfs mkdir/rmdir against mount/umount without binding a UDC.
+The other patch doesn't touch ffs_free_inst(), so the window stays.
+
+[1] https://lore.kernel.org/r/20261120210616.2293426-1-shuangpeng.kernel@gmail.com
+
 v2:
-- Move the test of the marks out of mnt_notify_add() in fs/mount.h into
-  __mnt_notify_add() in fs/namespace.c, as Jan suggested, so fs/mount.h
-  needs no fsnotify internals. v1 failed to build with GCC 8 in every
-  file that includes fs/mount.h without the definition of the connector
-  (reported by the kernel test robot:
-  https://lore.kernel.org/oe-kbuild-all/20261203083353.XuNYnFsf-lkp@intel.com/).
-- Replace Reported-by:/Closes: with Link:. The syzbot title also covers
-  the i_fsnotify_mask stores in fsnotify_detach_connector_from_object()
-  (see below), which this patch does not change, so it should not close
-  the syzbot bug.
-v1:https://lore.kernel.org/all/20261202181338.4162502-1-zhangjiayi1014@gmail.com/
+ - Annotate _ffs_release_dev() with __must_hold(&ffs_lock) so the
+   locking rule is checked by the compiler (Greg)
+ - Fix the comment to name ffs_lock, the actual mutex
+ - Add Michał's Acked-by
 
-Build test of v2: x86_64 defconfig with AUTOFS_FS, FANOTIFY and
-AUDITSYSCALL, GCC 8.5.0, make W=1 fs/ kernel/auditsc.o: no errors and
-no warnings in the changed files. With v1 the same build fails in 19
-files (fs/autofs/*, fs/stat.c, fs/pidfs.c, ...) with the error the
-robot reported.
+v1: https://lore.kernel.org/all/20261006204202.59604-1-raghunathpalla.0209@gmail.com/
 
-The syzbot report is in syzbot's moderation queue and was not sent to
-the lists; the Link: shows it. kernel/auditsc.c has the same
-plain test of i_fsnotify_marks in two places; that change is sent to
-the audit maintainers separately and is unchanged (auditsc.c includes
-linux/fsnotify_backend.h).
+ drivers/usb/gadget/function/f_fs.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-This conflicts with patch 5 of Amir's series "Partition the fanotify
-watchers by type" (v3), which moves the n_fsnotify_marks test out of
-fsnotify() into fsnotify_mnt(). If that series goes in first, I will
-rebase on top of it.
-
-syzbot has no reproducer. v1 was tested in QEMU (2 CPUs, the syzbot
-config, kernel 8d7fe9885c62) with a test program in which threads
-open() and close() one file while other threads add and remove an
-inotify watch on it, with KCSAN switched on at run time and a report
-filter for the functions on both sides. Without the patch all 5
-instances reported a race under this title within about 90 seconds,
-4 of them this pair (fsnotify.c:542 against mark.c:423). The same
-title also covers the i_fsnotify_mask stores in
-fsnotify_detach_connector_from_object(), which this patch does not
-change; with this patch alone the instances stopped at that pair
-after 98 to 159 seconds. The runtime test was not
-repeated for v2: the change is in mnt_notify_add(), which the test
-program does not call.
-
-AI tools assisted with the analysis, the code and the changelog.
-
- fs/mount.h           |    9 +++------
- fs/namespace.c       |   10 ++++++++++
- fs/notify/fsnotify.c |   12 ++++++------
- 3 files changed, 19 insertions(+), 12 deletions(-)
-
-diff --git a/fs/mount.h b/fs/mount.h
-index 4d23cad..5259a4b 100644
---- a/fs/mount.h
-+++ b/fs/mount.h
-@@ -238,17 +238,14 @@ static inline struct mnt_namespace *to_mnt_ns(struct ns_common *ns)
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index c64a268e98a4..996fa0767de2 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -288,6 +288,8 @@ static struct ffs_dev *_ffs_find_dev(const char *name);
+ static struct ffs_dev *_ffs_alloc_dev(void);
+ static void _ffs_free_dev(struct ffs_dev *dev);
+ static int ffs_acquire_dev(const char *dev_name, struct ffs_data *ffs_data);
++static void _ffs_release_dev(struct ffs_dev *ffs_dev)
++	__must_hold(&ffs_lock);
+ static void ffs_release_dev(struct ffs_dev *ffs_dev);
+ static int ffs_ready(struct ffs_data *ffs);
+ static void ffs_closed(struct ffs_data *ffs);
+@@ -4147,8 +4149,8 @@ static void ffs_free_inst(struct usb_function_instance *f)
+ 	struct f_fs_opts *opts;
+ 
+ 	opts = to_f_fs_opts(f);
+-	ffs_release_dev(opts->dev);
+ 	ffs_dev_lock();
++	_ffs_release_dev(opts->dev);
+ 	_ffs_free_dev(opts->dev);
+ 	ffs_dev_unlock();
+ 	kfree(opts);
+@@ -4363,10 +4365,12 @@ static int ffs_acquire_dev(const char *dev_name, struct ffs_data *ffs_data)
+ 	return ret;
  }
  
- #ifdef CONFIG_FSNOTIFY
-+void __mnt_notify_add(struct mount *m);
-+
- static inline void mnt_notify_add(struct mount *m)
+-static void ffs_release_dev(struct ffs_dev *ffs_dev)
++/*
++ * Same as ffs_release_dev(), for callers that already hold ffs_lock.
++ */
++static void _ffs_release_dev(struct ffs_dev *ffs_dev)
++	__must_hold(&ffs_lock)
  {
- 	/* queued already under this namespace_sem hold */
- 	if (!list_empty(&m->to_notify))
- 		return;
--	/* Optimize the case where there are no watches */
--	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
--	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
--		list_add_tail(&m->to_notify, &notify_list);
--	else
--		m->prev_ns = m->mnt_ns;
-+	__mnt_notify_add(m);
- }
- #else
- static inline void mnt_notify_add(struct mount *m)
-diff --git a/fs/namespace.c b/fs/namespace.c
-index aecd05a..f01d9d8 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -1716,6 +1716,16 @@ int may_umount(struct vfsmount *mnt)
- EXPORT_SYMBOL(may_umount);
- 
- #ifdef CONFIG_FSNOTIFY
-+void __mnt_notify_add(struct mount *m)
-+{
-+	/* Optimize the case where there are no watches */
-+	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
-+	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
-+		list_add_tail(&m->to_notify, &notify_list);
-+	else
-+		m->prev_ns = m->mnt_ns;
+-	ffs_dev_lock();
+-
+ 	if (ffs_dev && ffs_dev->mounted) {
+ 		ffs_dev->mounted = false;
+ 		if (ffs_dev->ffs_data) {
+@@ -4377,7 +4381,12 @@ static void ffs_release_dev(struct ffs_dev *ffs_dev)
+ 		if (ffs_dev->ffs_release_dev_callback)
+ 			ffs_dev->ffs_release_dev_callback(ffs_dev);
+ 	}
 +}
-+
- static void mnt_notify(struct mount *p)
- {
- 	if (!p->prev_ns && p->mnt_ns) {
-diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
-index 8657bb9..a496220 100644
---- a/fs/notify/fsnotify.c
-+++ b/fs/notify/fsnotify.c
-@@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
- 	 * SRCU because we have no references to any objects and do not
- 	 * need SRCU to keep them "alive".
- 	 */
--	if ((!sbinfo || !sbinfo->sb_marks) &&
--	    (!mnt || !mnt->mnt_fsnotify_marks) &&
--	    (!inode || !inode->i_fsnotify_marks) &&
--	    (!inode2 || !inode2->i_fsnotify_marks) &&
--	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
-+	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
-+	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
-+	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
-+	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
-+	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
- 		return 0;
  
- 	if (sb)
-@@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
- 	 * This is an optimization as well as making sure fsnotify_init() has
- 	 * been called.
- 	 */
--	if (!ns->n_fsnotify_marks)
-+	if (!rcu_access_pointer(ns->n_fsnotify_marks))
- 		return;
++static void ffs_release_dev(struct ffs_dev *ffs_dev)
++{
++	ffs_dev_lock();
++	_ffs_release_dev(ffs_dev);
+ 	ffs_dev_unlock();
+ }
  
- 	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
 -- 
-2.53.0
+2.34.1
 
