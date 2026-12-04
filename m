@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364392;
-	b=x6rczE8c+jPnV6x87Ipw2BT07n40TiufD9gNu8qqacj7aPzg7yvlct7wlqhbD7CvV5P0
-	 l/xYMTR4sdWtIrO8na4+4Wnup3Lji50kuuh9Solx0p8Pw63pPvsHa6LJ6UeQxUjLfll6p
-	 tL+qEHq5RYAoSibhwIrSgOjlVCII8TtFqwFBzLPR5FDT8qtA77tfXhEj2EamHCQuycgTg
-	 VRybbolG21f43w+J494ReukdHAjJaMyA7NwEJlSIKhrjEd0iSBNTCWET6cRqGaumPTtrn
-	 BXp9tXvDjhH3AUadGk1m7ClXhsGLfYviSBkuuxRB208FbcUR9Qd+uvbuB1tSqaztkkw==
+	t=1796364396;
+	b=1rS8Ss7ccNag2ZUbQpzebMBhWY2YIC8LmVLSGWIPclrtG/c90xOh9kcP+IdkTeM7qP9D
+	 5uQHidx9593/2xBQJGyZgQ4a3RTPKfL1vzj8YIGtbauvbh3rVxXXu68JE7vO5McgFiQH7
+	 eBBZy6PR9W97C7Z2wytwvr2YBld9HK7O7TacCS7ohyHrir5KQCsFB09O423dey+wn6t1h
+	 h23n95rmFnQp5IddvB1s8bv8d4dGZqllMUBn0vcO5uc25JEGDjBBHNgj5V0qKbcFSuev0
+	 CtqG957VrAR7oBjVuRLSMHSPR/OFfR6fX7Dl8nz0yP0GmF1B2kDjgPkvr7gEHO7Za+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lX4a0Ka8ixKkPEy+ySSNBY0xRQ2Dwb5GC2sClh81gUM=;
-	b=LRpvjK8dI3XrJ4XB34w/QcfMGhWyAalXEFz2fZfBgh48Frc/nvt4WbOqvWWpfcMyMKWO
-	 VeKoGuWmT/syLwI5S8h5PqfZ17WrEhNsAym3MBGzyQyQUh1X8s2sRHCUr57FLBYWWAYOM
-	 lsT06olPM2uRrNCbZVIp+V48SWL7QgKyO5QH41n6wH0EUSND+Hg5ElrvuAJwAq2GbhSb9
-	 7dmYeK6HoCj+M8QWaiPadfnn9U28YISoCO8JSh9X0QeJORmRrPvCJ9VuR0Veb8YbrGZEu
-	 WHkghzmcpBfilGb3nuBqoWLM4/QXPqmm6l/JDzqmWYrLxo7C2qbAB6vba3t6druiNhg==
+	bh=NMU8bL9WzHm59Cogs4eKE4TjTvQ+wZlUbIN2RwqZluM=;
+	b=Y4Cpe5JwN6VU/Uh4mRzb/z5f72fYr0H19Br3VKqPdx5wVlNJmoAwyfpXxJ7BxmvlzOmr
+	 AdIKJKGagN8SZzRY/uY73t9FMjifEGwXyIO2EdiyLLbvLiTUCilGeHNDgCIZtnhbolmIr
+	 ljLknCpfIs/IiCAJhewsBXAn/GHt5bmXr47fpnIyiXVyuBviUSsywmKt4S+L/kikR4kI/
+	 td7578SMeLCjsu5tdEWc0vgO1QqC51ITeR88cz7kBfpPsBHchPHcjXzJT7xM9uANQA0F2
+	 O7zYUeApoiYgyB/0u5ZUQvx5Lfe25pHbAaASzSY1FS7RDnxcK8t0j+lcAyX4i3dzWKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CmkpbggV;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FIz/ZYyR";
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068ED606A693
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:06:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 068ED606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E0F606A33E
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E0F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CmkpbggV
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so489661e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:06:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIz/ZYyR
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso398447e87.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:06:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796364390; x=1796969190; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796364394; x=1796969194; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lX4a0Ka8ixKkPEy+ySSNBY0xRQ2Dwb5GC2sClh81gUM=;
-        b=CmkpbggVYGDDtTW6gaTCs2W7Sy+OsnCazU94uJHACa5lux9s5vLYPrzCAUNJWz/366
-         nd8Te+tW7Dn/BoEI71zkX0exlm5jYdA7xLydKxc2+kbTNN0PYWygIxbi5zgHtD6Zjz/u
-         S7AHRWLxyYemqG6XwgGH7kFsfF2Zxd2YOuiNrbhPd50+Rh7FdlZocHzgvEWp2xBCfV9g
-         kWLWQ9XJ6P57Sy+us04L0p/TMptO5i5T9RnuDLs069O5cE85Ug4hVXPwr7CZoPD9LV74
-         hGRa7/ZN9lRjHKMs/zqa0HQJufz+hDeFwjmH2Xjzi1zQ2P+GFrZPnCY095l1uSokTzgQ
-         /RmA==
+        bh=NMU8bL9WzHm59Cogs4eKE4TjTvQ+wZlUbIN2RwqZluM=;
+        b=FIz/ZYyRBVSafMx9DTpg5X9cPk+3gtxSASO2bnkgUf6q9RfC63KZYO13WPVZAp6TLh
+         PqcblzxJxDd2GTlChxhd8ge3Gmi6kTSolaYyhdNrawP9KoSGpr3pJF6YGJQ5zbXzVZk5
+         vyHCXmfVyhPweLx5m/T/D1QpAamJqLcZpgpxTRNkhLt4gOA3euVSnl+fEmUPFynyM0As
+         P0OJ0fMcC7ONf++UeNvFCBePD8FTSaQ7cpK7ooUD1CjFt61D/2eZGr6tA9pL/p9y0Voa
+         QD836cDm9zwLoYosHBAEBUctQsvb2mjQ1OsvKjBRBjD+WbRzL08dUHA14fKV29oQZgPX
+         s+KA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796364390; x=1796969190;
+        d=1e100.net; s=20260707; t=1796364394; x=1796969194;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lX4a0Ka8ixKkPEy+ySSNBY0xRQ2Dwb5GC2sClh81gUM=;
-        b=JOEY3pQRENzrKpc1ZfQ8fThu87tmy8Y6x/UrOrepBsKZb3hIrwZF0Jqu5OWuvZAOlE
-         s7a6IpcEyKLZ1RQJyaNWzlRIWaWvdbvLZkqPrEju5fMkQrcDQG+hUwwJiRlqVdua5slf
-         YdC+z5ne3cQly1gcTDlxIetgyfVfvrB3StG6ofT7/JehKam2ETmQIcOWc2AjOXbv1gw8
-         gWDSMqkMWl9mdRaBYHYMCbrmGneKVu7GQ4lLu+zkSa69nKGDoHKPqY+swKPbKudXv8ME
-         FrngA8ZH+uSZkDsGsMcWKJGkdqSo4admgs1EE8+4eEQ3QY6cVIOQTOAW5eGJpNRG6Ko0
-         305w==
-X-Forwarded-Encrypted: i=1; AL+hErEifPM/OKo8YOpNKtyWTD35nF0w9wjIzrfgWZMr0q/WJq8Pkc/CaiBwUm/1AqyndlfhmBh5OX0AKyNuIrw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tZTp58QKB0627scVhBQuNxQkEFBQ/ETARo0uD1HjHL8b2yRCV
-	uO8Pr9ri2eYv+kcVBa6Rn2+/zgTYgWliMFptxE6JkmSPaPMNItuUEq2R
-X-Gm-Gg: AZFdTZf/MOhfd/BMr0OUXru18S6D8WBMYi+DhtcmtoGvWQfuAbF0jKKfhwLuFcwSKSb
-	0k6uWS6VsdJ8MwtBm2fcMtLKgOxYBpcnZFHja0/AbUUdvcDCTmeIuioSKQ36RqVorlLHIdzV4Tg
-	+I6LYJrz/PzExjwnfXWz+OB9dSe64QqslfLgSJLhvSmSC2rNgh/bN5glYrd8UYLqAB7teluR23k
-	C20geft6kOxigQH3DFwJmT4bfSfDHTbOXd6fVmv0lDmnItv9GJ0/JOPg+FXIlNVeb7wIqas3g3L
-	80SQ/8wKzdmDWFEvLNh4P2f+exmpU8A+aqpu6qq4O/4OBvZV2n8oSJ5H5v8r8tCKGcUgmwa4eXT
-	EazgIwMFYBu6APIcXzP/20ni/qF7W68wfXOy0WntjeXHlGuuKw1vTOP2ktqH71aeLOMDIpM7bE1
-	O77Pgw94rTE64uiuhk+pfEK+OOFWrRRu5uE2sP0plAbv30rQEChpoW5M7ZiwriHKTo/i4O1LhKL
-	XfydDzuuKwk4tBbzmaNI4NnwATZiR8gmH/UvObqJjmr2WZy/EYicHxW/H9ptMrsjColZmIT4p2j
-	OG0sMRDJhaN6J/76jycfKImuUFADlX1olNfO7pxSBMBoFkpsSa3882P675oF7P5WiNGnqBXE9TG
-	MUXIbcx5COw==
-X-Received: by 2002:a05:6512:3f05:b0:5c1:49fa:a741 with SMTP id 2adb3069b0e04-5c3861f4118mr167260e87.51.1796364390158;
-        Thu, 03 Dec 2026 22:06:30 -0800 (PST)
+        bh=NMU8bL9WzHm59Cogs4eKE4TjTvQ+wZlUbIN2RwqZluM=;
+        b=0AGGQr2cITix9urWTCU5JtfP2vB5uc7cas//6qa7L13C8N+ZcFgiv94ioHoLntqB4s
+         jL/FlPvf7sPODZwPVL9YgWq3dxNnGz0hyjGIcwG+ZfenfWSxrgQF9iNSn/0gxCAu4hT0
+         RKzsJpdTRV5N1qzqQZfdZQNyrEmD2dn++tiaObdGnXVy0dqIoBqVsLUv1GWQneOdbaXr
+         BX2tnk5wfW0C73ze44SNaEYCx1XaIlRgTB1rWYKRYQVJGaXi2NeMZx9l0xVaPaI8BZT6
+         lSobznTpVtmbe6f+fpX5bcNn9MSLuyQJCeDELHuqvt0sEBIZfTMTPN2ts8I4Gn/NlFb1
+         J4MQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcvKkMbHm4rr1WGjY9+fD/Kh7fFDWP0qFewtA50S1djlFDJhlgJUU1fEotCN8higdDSlkxrwV9up8fW78=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9o18WAmh5khbBEJSg3pAg72MdI3/uwfP5T5pgsYdydrCuDelui
+	ratdZGNWKPuW2jjPOluc9RnmYw5IFXgIwyc9gjoUklgFqZxa9bp1+uiF
+X-Gm-Gg: AZFdTZcUSsnC3oCdu7KDYX9waYmLoP/hN1AmOjq4shAjMSycDExuOh/YXVPMzG9l7cA
+	gTLTpjno4JJu44Mws3VQd/Y7Ilwmm0K//wJF6hwY45oi0yXsbOIEID4M8NdTz+M6tnIMh5AK2xt
+	h8+oOPTwXxuyjBQhcBn7L4GOTtu/tynEtPSnyC9YfXgcv1tzispsztm1v+e8bKpuWaCCV/hyopV
+	j8ECIT7Lof3bOWPH57GJQyjBns6CY75suffUTa5vH5T22FUdg03FjRoGGdWJ1hx70PlVchooQkK
+	/ZG1jdNOCj/KUpDxWNsSyFSU9vCCS6S/n5zossi78gkW40PfeDLfWjhAvDEkI1Qv1lnDmxyh1tF
+	Kuc4phcQDEHbwstQoPMjgdS4VwL5unmlyMDhlYmBj08iURznq+p8A0NQta/QD5FAa1fwejvun/b
+	ptsheprJWbSq3Cut09LAewiXyvccWDuTo4qz3ccoWzdXHbxwm3JSD4a4m6tFkwdlvfWBujsGi51
+	aZRsZWs0iJIOCUbz11SC3U0TQOioNdL5vEy+IZwZweoBkoXLjwBJBwk07hJt5gGKG3A60YRpYA/
+	rSPkNVv2pByMOCeAOJG5AZh92xD6Ja1igvMwFLk9PcNhvG0usDuoT2U9vdFbYpPvXpn4CtKm01d
+	5tRWmkMiM0w==
+X-Received: by 2002:a05:6512:130f:b0:5c0:a57:2cc5 with SMTP id 2adb3069b0e04-5c385f41856mr202512e87.3.1796364394134;
+        Thu, 03 Dec 2026 22:06:34 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm340857e87.69.2026.12.03.22.06.27
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm340857e87.69.2026.12.03.22.06.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:06:28 -0800 (PST)
+        Thu, 03 Dec 2026 22:06:32 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>,
@@ -96,9 +96,9 @@ Cc: linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	mfd@lists.linux.dev,
 	dri-devel@lists.freedesktop.org
-Subject: [PATCH v8 2/4] backlight: aat2870: Derive brightness steps from max current
-Date: Fri,  4 Dec 2026 08:06:03 +0200
-Message-ID: <20261204060605.20688-3-clamor95@gmail.com>
+Subject: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
+Date: Fri,  4 Dec 2026 08:06:04 +0200
+Message-ID: <20261204060605.20688-4-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204060605.20688-1-clamor95@gmail.com>
 References: <20261204060605.20688-1-clamor95@gmail.com>
@@ -113,82 +113,719 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AAT2870 allows only 32 steps of brightness, with this amount defined
-by the maximum supported current. Remove the need for max_brightness by
-calculating the allowed number of steps from the maximum current.
+Conversion of the AAT2870 driver to use OF bindings requires a few complex
+changes that should be done simultaneously.
 
-Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org>
-Reviewed-by: Griffin Kroah-Hartman <griffin@kroah.com>
+The AAT2870 essentially provides two functions via child devices:
+backlight and regulators. Both functions are fairly self-sufficient and
+may not be populated on the final board. Consequently, the MFD
+registration API was replaced with of_platform_populate(), and each
+sub-device was given its own compatible string.
+
+Additionally, aat2870-core utilizes an enable GPIO. Obtaining this GPIO
+was converted to use modern gpiod/OF helpers, allowing the redundant
+aat2870_enable() and aat2870_disable() helpers to be removed and
+dependency on GPIOLIB_LEGACY - dropped.
+
+The aat2870-regulator driver was updated to register each of the four LDOs
+from a dedicated OF node using modern regulator framework.
+
+The aat2870-backlight driver was changed to populate all required
+properties from a dedicated Device Tree node. Its channel map was updated
+to use u8 instead of int. Furthermore, because the maximum current is now
+parsed as an absolute value rather than an enum entry, the calculation and
+application of the maximum current were updated accordingly.
+
+All of the changes above allow platform data to be removed entirely.
+
+Reviewed-by: Daniel Thompson (RISCstar) <danielt@kernel.org> # for backlight
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/video/backlight/aat2870_bl.c | 35 +++++++++-------------------
- 1 file changed, 11 insertions(+), 24 deletions(-)
+ drivers/mfd/Kconfig                   |   1 -
+ drivers/mfd/aat2870-core.c            | 128 +++++----------------
+ drivers/regulator/aat2870-regulator.c | 159 +++++++++++---------------
+ drivers/video/backlight/aat2870_bl.c  |  51 +++++----
+ include/linux/mfd/aat2870.h           |  95 +--------------
+ 5 files changed, 127 insertions(+), 307 deletions(-)
 
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 7215eb776df3d..4626d6f02ae4a 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
+ 	select MFD_CORE
+ 	depends on I2C=y
+ 	depends on GPIOLIB || COMPILE_TEST
+-	depends on GPIOLIB_LEGACY
+ 	help
+ 	  If you say yes here you get support for the AAT2870.
+ 	  This driver provides common support for accessing the device,
+diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+index 5d43fd1da96e9..f5409dd91efb3 100644
+--- a/drivers/mfd/aat2870-core.c
++++ b/drivers/mfd/aat2870-core.c
+@@ -6,17 +6,23 @@
+  * Author: Jin Park <jinyoungp@nvidia.com>
+  */
+ 
+-#include <linux/kernel.h>
+-#include <linux/init.h>
+ #include <linux/debugfs.h>
+-#include <linux/slab.h>
+-#include <linux/uaccess.h>
+-#include <linux/i2c.h>
+ #include <linux/delay.h>
+-#include <linux/gpio/legacy.h>
+-#include <linux/mfd/core.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/init.h>
++#include <linux/kernel.h>
+ #include <linux/mfd/aat2870.h>
++#include <linux/of_platform.h>
+ #include <linux/regulator/machine.h>
++#include <linux/slab.h>
++#include <linux/uaccess.h>
++
++struct aat2870_register {
++	bool readable;
++	bool writeable;
++	u8 value;
++};
+ 
+ static struct aat2870_register aat2870_regs[AAT2870_REG_NUM] = {
+ 	/* readable, writeable, value */
+@@ -61,34 +67,6 @@ static struct aat2870_register aat2870_regs[AAT2870_REG_NUM] = {
+ 	{ 0, 1, 0x00 },	/* 0x26 AAT2870_LDO_EN */
+ };
+ 
+-static struct mfd_cell aat2870_devs[] = {
+-	{
+-		.name = "aat2870-backlight",
+-		.id = AAT2870_ID_BL,
+-		.pdata_size = sizeof(struct aat2870_bl_platform_data),
+-	},
+-	{
+-		.name = "aat2870-regulator",
+-		.id = AAT2870_ID_LDOA,
+-		.pdata_size = sizeof(struct regulator_init_data),
+-	},
+-	{
+-		.name = "aat2870-regulator",
+-		.id = AAT2870_ID_LDOB,
+-		.pdata_size = sizeof(struct regulator_init_data),
+-	},
+-	{
+-		.name = "aat2870-regulator",
+-		.id = AAT2870_ID_LDOC,
+-		.pdata_size = sizeof(struct regulator_init_data),
+-	},
+-	{
+-		.name = "aat2870-regulator",
+-		.id = AAT2870_ID_LDOD,
+-		.pdata_size = sizeof(struct regulator_init_data),
+-	},
+-};
+-
+ static int __aat2870_read(struct aat2870_data *aat2870, u8 addr, u8 *val)
+ {
+ 	int ret;
+@@ -196,22 +174,6 @@ static int aat2870_update(struct aat2870_data *aat2870, u8 addr, u8 mask,
+ 	return ret;
+ }
+ 
+-static inline void aat2870_enable(struct aat2870_data *aat2870)
+-{
+-	if (aat2870->en_pin >= 0)
+-		gpio_set_value(aat2870->en_pin, 1);
+-
+-	aat2870->is_enable = 1;
+-}
+-
+-static inline void aat2870_disable(struct aat2870_data *aat2870)
+-{
+-	if (aat2870->en_pin >= 0)
+-		gpio_set_value(aat2870->en_pin, 0);
+-
+-	aat2870->is_enable = 0;
+-}
+-
+ #ifdef CONFIG_DEBUG_FS
+ static ssize_t aat2870_dump_reg(struct aat2870_data *aat2870, char *buf)
+ {
+@@ -332,9 +294,7 @@ static inline void aat2870_init_debugfs(struct aat2870_data *aat2870)
+ 
+ static int aat2870_i2c_probe(struct i2c_client *client)
+ {
+-	struct aat2870_platform_data *pdata = dev_get_platdata(&client->dev);
+ 	struct aat2870_data *aat2870;
+-	int i, j;
+ 	int ret = 0;
+ 
+ 	aat2870 = devm_kzalloc_obj(&client->dev, struct aat2870_data);
+@@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *client)
+ 
+ 	aat2870->reg_cache = aat2870_regs;
+ 
+-	if (pdata->en_pin < 0)
+-		aat2870->en_pin = -1;
+-	else
+-		aat2870->en_pin = pdata->en_pin;
++	aat2870->en_pin = devm_gpiod_get_optional(&client->dev, "enable",
++						  GPIOD_OUT_HIGH);
++	if (IS_ERR(aat2870->en_pin))
++		return dev_err_probe(&client->dev, PTR_ERR(aat2870->en_pin),
++				     "Failed to get EN GPIO\n");
+ 
+-	aat2870->init = pdata->init;
+-	aat2870->uninit = pdata->uninit;
+ 	aat2870->read = aat2870_read;
+ 	aat2870->write = aat2870_write;
+ 	aat2870->update = aat2870_update;
+ 
+ 	mutex_init(&aat2870->io_lock);
+ 
+-	if (aat2870->init)
+-		aat2870->init(aat2870);
+-
+-	if (aat2870->en_pin >= 0) {
+-		ret = devm_gpio_request_one(&client->dev, aat2870->en_pin,
+-					GPIOF_OUT_INIT_HIGH, "aat2870-en");
+-		if (ret < 0) {
+-			dev_err(&client->dev,
+-				"Failed to request GPIO %d\n", aat2870->en_pin);
+-			return ret;
+-		}
+-	}
+-
+-	aat2870_enable(aat2870);
+-
+-	for (i = 0; i < pdata->num_subdevs; i++) {
+-		for (j = 0; j < ARRAY_SIZE(aat2870_devs); j++) {
+-			if ((pdata->subdevs[i].id == aat2870_devs[j].id) &&
+-					!strcmp(pdata->subdevs[i].name,
+-						aat2870_devs[j].name)) {
+-				aat2870_devs[j].platform_data =
+-					pdata->subdevs[i].platform_data;
+-				break;
+-			}
+-		}
+-	}
+-
+-	ret = mfd_add_devices(aat2870->dev, 0, aat2870_devs,
+-			      ARRAY_SIZE(aat2870_devs), NULL, 0, NULL);
+-	if (ret != 0) {
+-		dev_err(aat2870->dev, "Failed to add subdev: %d\n", ret);
+-		goto out_disable;
++	ret = devm_of_platform_populate(&client->dev);
++	if (ret) {
++		gpiod_set_value_cansleep(aat2870->en_pin, 0);
++		return dev_err_probe(&client->dev, ret, "Failed to populate cells\n");
+ 	}
+ 
+ 	aat2870_init_debugfs(aat2870);
+ 
+ 	return 0;
+-
+-out_disable:
+-	aat2870_disable(aat2870);
+-	return ret;
+ }
+ 
+ static int aat2870_i2c_suspend(struct device *dev)
+@@ -408,7 +335,7 @@ static int aat2870_i2c_suspend(struct device *dev)
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	struct aat2870_data *aat2870 = i2c_get_clientdata(client);
+ 
+-	aat2870_disable(aat2870);
++	gpiod_set_value_cansleep(aat2870->en_pin, 0);
+ 
+ 	return 0;
+ }
+@@ -420,7 +347,7 @@ static int aat2870_i2c_resume(struct device *dev)
+ 	struct aat2870_register *reg = NULL;
+ 	int i;
+ 
+-	aat2870_enable(aat2870);
++	gpiod_set_value_cansleep(aat2870->en_pin, 1);
+ 
+ 	/* restore registers */
+ 	for (i = 0; i < AAT2870_REG_NUM; i++) {
+@@ -435,6 +362,12 @@ static int aat2870_i2c_resume(struct device *dev)
+ static DEFINE_SIMPLE_DEV_PM_OPS(aat2870_pm_ops, aat2870_i2c_suspend,
+ 				aat2870_i2c_resume);
+ 
++static const struct of_device_id aat2870_match_table[] = {
++	{ .compatible = "skyworks,aat2870" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, aat2870_match_table);
++
+ static const struct i2c_device_id aat2870_i2c_id_table[] = {
+ 	{ "aat2870" },
+ 	{ }
+@@ -443,6 +376,7 @@ static const struct i2c_device_id aat2870_i2c_id_table[] = {
+ static struct i2c_driver aat2870_i2c_driver = {
+ 	.driver = {
+ 		.name			= "aat2870",
++		.of_match_table		= aat2870_match_table,
+ 		.pm			= pm_sleep_ptr(&aat2870_pm_ops),
+ 		.suppress_bind_attrs	= true,
+ 	},
+diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/aat2870-regulator.c
+index 52c08e6c48033..c2d67f99498e5 100644
+--- a/drivers/regulator/aat2870-regulator.c
++++ b/drivers/regulator/aat2870-regulator.c
+@@ -15,73 +15,74 @@
+ #include <linux/regulator/driver.h>
+ #include <linux/regulator/machine.h>
+ #include <linux/mfd/aat2870.h>
+-
+-struct aat2870_regulator {
+-	struct aat2870_data *aat2870;
+-	struct regulator_desc desc;
+-
+-	u8 enable_addr;
+-	u8 enable_shift;
+-	u8 enable_mask;
+-
+-	u8 voltage_addr;
+-	u8 voltage_shift;
+-	u8 voltage_mask;
++#include <linux/regulator/of_regulator.h>
++
++#define AAT2870_LDO_AB_A_MASK    GENMASK(7, 4)
++#define AAT2870_LDO_AB_B_MASK    GENMASK(3, 0)
++#define AAT2870_LDO_CD_C_MASK    GENMASK(7, 4)
++#define AAT2870_LDO_CD_D_MASK    GENMASK(3, 0)
++
++/* Device IDs */
++enum aat2870_regulator_id {
++	AAT2870_ID_LDOA,
++	AAT2870_ID_LDOB,
++	AAT2870_ID_LDOC,
++	AAT2870_ID_LDOD
+ };
+ 
+ static int aat2870_ldo_set_voltage_sel(struct regulator_dev *rdev,
+ 				       unsigned selector)
+ {
+-	struct aat2870_regulator *ri = rdev_get_drvdata(rdev);
+-	struct aat2870_data *aat2870 = ri->aat2870;
++	struct aat2870_data *aat2870 = rdev_get_drvdata(rdev);
++	const struct regulator_desc *rdesc = rdev->desc;
+ 
+-	return aat2870->update(aat2870, ri->voltage_addr, ri->voltage_mask,
+-			       selector << ri->voltage_shift);
++	return aat2870->update(aat2870, rdesc->vsel_reg, rdesc->vsel_mask,
++			       (selector << __ffs(rdesc->vsel_mask)) & rdesc->vsel_mask);
+ }
+ 
+ static int aat2870_ldo_get_voltage_sel(struct regulator_dev *rdev)
+ {
+-	struct aat2870_regulator *ri = rdev_get_drvdata(rdev);
+-	struct aat2870_data *aat2870 = ri->aat2870;
++	struct aat2870_data *aat2870 = rdev_get_drvdata(rdev);
++	const struct regulator_desc *rdesc = rdev->desc;
+ 	u8 val;
+ 	int ret;
+ 
+-	ret = aat2870->read(aat2870, ri->voltage_addr, &val);
++	ret = aat2870->read(aat2870, rdesc->vsel_reg, &val);
+ 	if (ret)
+ 		return ret;
+ 
+-	return (val & ri->voltage_mask) >> ri->voltage_shift;
++	return (val & rdesc->vsel_mask) >> __ffs(rdesc->vsel_mask);
+ }
+ 
+ static int aat2870_ldo_enable(struct regulator_dev *rdev)
+ {
+-	struct aat2870_regulator *ri = rdev_get_drvdata(rdev);
+-	struct aat2870_data *aat2870 = ri->aat2870;
++	struct aat2870_data *aat2870 = rdev_get_drvdata(rdev);
++	const struct regulator_desc *rdesc = rdev->desc;
+ 
+-	return aat2870->update(aat2870, ri->enable_addr, ri->enable_mask,
+-			       ri->enable_mask);
++	return aat2870->update(aat2870, rdesc->enable_reg, rdesc->enable_mask,
++			       rdesc->enable_mask);
+ }
+ 
+ static int aat2870_ldo_disable(struct regulator_dev *rdev)
+ {
+-	struct aat2870_regulator *ri = rdev_get_drvdata(rdev);
+-	struct aat2870_data *aat2870 = ri->aat2870;
++	struct aat2870_data *aat2870 = rdev_get_drvdata(rdev);
++	const struct regulator_desc *rdesc = rdev->desc;
+ 
+-	return aat2870->update(aat2870, ri->enable_addr, ri->enable_mask, 0);
++	return aat2870->update(aat2870, rdesc->enable_reg, rdesc->enable_mask, 0);
+ }
+ 
+ static int aat2870_ldo_is_enabled(struct regulator_dev *rdev)
+ {
+-	struct aat2870_regulator *ri = rdev_get_drvdata(rdev);
+-	struct aat2870_data *aat2870 = ri->aat2870;
++	struct aat2870_data *aat2870 = rdev_get_drvdata(rdev);
++	const struct regulator_desc *rdesc = rdev->desc;
+ 	u8 val;
+ 	int ret;
+ 
+-	ret = aat2870->read(aat2870, ri->enable_addr, &val);
++	ret = aat2870->read(aat2870, rdesc->enable_reg, &val);
+ 	if (ret)
+ 		return ret;
+ 
+-	return val & ri->enable_mask ? 1 : 0;
++	return (val & rdesc->enable_mask) >> __ffs(rdesc->enable_mask);
+ }
+ 
+ static const struct regulator_ops aat2870_ldo_ops = {
+@@ -101,84 +102,60 @@ static const unsigned int aat2870_ldo_voltages[] = {
+ 	3000000, 3100000, 3200000, 3300000,
+ };
+ 
+-#define AAT2870_LDO(ids)				\
+-	{						\
+-		.desc = {				\
+-			.name = #ids,			\
+-			.id = AAT2870_ID_##ids,		\
+-			.n_voltages = ARRAY_SIZE(aat2870_ldo_voltages),	\
+-			.volt_table = aat2870_ldo_voltages, \
+-			.ops = &aat2870_ldo_ops,	\
+-			.type = REGULATOR_VOLTAGE,	\
+-			.owner = THIS_MODULE,		\
+-		},					\
+-	}
++#define AAT2870_LDO(ids, match, vsel, vmask) {		\
++	.name = #ids,					\
++	.of_match = (match),				\
++	.id = AAT2870_ID_##ids,				\
++	.n_voltages = ARRAY_SIZE(aat2870_ldo_voltages),	\
++	.volt_table = aat2870_ldo_voltages,		\
++	.ops = &aat2870_ldo_ops,			\
++	.type = REGULATOR_VOLTAGE,			\
++	.owner = THIS_MODULE,				\
++	.vsel_reg = (vsel),				\
++	.vsel_mask = (vmask),				\
++	.enable_reg = AAT2870_LDO_EN,			\
++	.enable_mask = BIT(AAT2870_ID_##ids),		\
++}
+ 
+-static struct aat2870_regulator aat2870_regulators[] = {
+-	AAT2870_LDO(LDOA),
+-	AAT2870_LDO(LDOB),
+-	AAT2870_LDO(LDOC),
+-	AAT2870_LDO(LDOD),
++static const struct regulator_desc aat2870_regulators[] = {
++	AAT2870_LDO(LDOA, "ldo-a", AAT2870_LDO_AB, AAT2870_LDO_AB_A_MASK),
++	AAT2870_LDO(LDOB, "ldo-b", AAT2870_LDO_AB, AAT2870_LDO_AB_B_MASK),
++	AAT2870_LDO(LDOC, "ldo-c", AAT2870_LDO_CD, AAT2870_LDO_CD_C_MASK),
++	AAT2870_LDO(LDOD, "ldo-d", AAT2870_LDO_CD, AAT2870_LDO_CD_D_MASK),
+ };
+ 
+-static struct aat2870_regulator *aat2870_get_regulator(int id)
+-{
+-	struct aat2870_regulator *ri = NULL;
+-	int i;
+-
+-	for (i = 0; i < ARRAY_SIZE(aat2870_regulators); i++) {
+-		ri = &aat2870_regulators[i];
+-		if (ri->desc.id == id)
+-			break;
+-	}
+-
+-	if (i == ARRAY_SIZE(aat2870_regulators))
+-		return NULL;
+-
+-	ri->enable_addr = AAT2870_LDO_EN;
+-	ri->enable_shift = id - AAT2870_ID_LDOA;
+-	ri->enable_mask = 0x1 << ri->enable_shift;
+-
+-	ri->voltage_addr = (id - AAT2870_ID_LDOA) / 2 ?
+-			   AAT2870_LDO_CD : AAT2870_LDO_AB;
+-	ri->voltage_shift = (id - AAT2870_ID_LDOA) % 2 ? 0 : 4;
+-	ri->voltage_mask = 0xF << ri->voltage_shift;
+-
+-	return ri;
+-}
+-
+ static int aat2870_regulator_probe(struct platform_device *pdev)
+ {
+-	struct aat2870_regulator *ri;
++	struct device *dev = &pdev->dev;
+ 	struct regulator_config config = { };
+ 	struct regulator_dev *rdev;
+ 
+-	ri = aat2870_get_regulator(pdev->id);
+-	if (!ri) {
+-		dev_err(&pdev->dev, "Invalid device ID, %d\n", pdev->id);
+-		return -EINVAL;
+-	}
+-	ri->aat2870 = dev_get_drvdata(pdev->dev.parent);
+-
+-	config.dev = &pdev->dev;
+-	config.driver_data = ri;
+-	config.init_data = dev_get_platdata(&pdev->dev);
++	config.dev = dev;
++	config.driver_data = dev_get_drvdata(dev->parent);
+ 
+-	rdev = devm_regulator_register(&pdev->dev, &ri->desc, &config);
+-	if (IS_ERR(rdev)) {
+-		dev_err(&pdev->dev, "Failed to register regulator %s\n",
+-			ri->desc.name);
+-		return PTR_ERR(rdev);
++	for (int i = 0; i < ARRAY_SIZE(aat2870_regulators); i++) {
++		rdev = devm_regulator_register(dev, &aat2870_regulators[i], &config);
++		if (IS_ERR(rdev)) {
++			return dev_err_probe(dev, PTR_ERR(rdev),
++					     "Failed to register regulator %s\n",
++					     aat2870_regulators[i].name);
++		}
+ 	}
+-	platform_set_drvdata(pdev, rdev);
+ 
+ 	return 0;
+ }
+ 
++static const struct of_device_id aat2870_regulator_match_table[] = {
++	{ .compatible = "skyworks,aat2870-regulator" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, aat2870_regulator_match_table);
++
+ static struct platform_driver aat2870_regulator_driver = {
+ 	.driver = {
+ 		.name	= "aat2870-regulator",
+ 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++		.of_match_table = aat2870_regulator_match_table,
+ 	},
+ 	.probe	= aat2870_regulator_probe,
+ };
 diff --git a/drivers/video/backlight/aat2870_bl.c b/drivers/video/backlight/aat2870_bl.c
-index 5af36d3784f11..ea955b55bca18 100644
+index ea955b55bca18..9c68884a97d6d 100644
 --- a/drivers/video/backlight/aat2870_bl.c
 +++ b/drivers/video/backlight/aat2870_bl.c
-@@ -20,22 +20,9 @@ struct aat2870_bl_driver_data {
+@@ -15,11 +15,19 @@
+ #include <linux/backlight.h>
+ #include <linux/mfd/aat2870.h>
+ 
++/* Backlight has 8 channels, each bit represents one channel */
++#define AAT2870_BL_CH_ALL	0xff
++
++/* Backlight current magnitude (uA), 450uA current is eq to 0 */
++#define AAT2870_CURRENT_MIN	450
++#define AAT2870_CURRENT_MAX	27900
++#define AAT2870_CURRENT_STEP	900
++
+ struct aat2870_bl_driver_data {
+ 	struct platform_device *pdev;
  	struct backlight_device *bd;
  
- 	int channels;
--	int max_current;
+-	int channels;
++	u8 channels;
  	int brightness; /* current brightness */
  };
  
--static inline int aat2870_brightness(struct aat2870_bl_driver_data *aat2870_bl,
--				     int brightness)
--{
--	struct backlight_device *bd = aat2870_bl->bd;
--	int val;
--
--	val = brightness * (aat2870_bl->max_current - 1);
--	val /= bd->props.max_brightness;
--
--	return val;
--}
--
- static inline int aat2870_bl_enable(struct aat2870_bl_driver_data *aat2870_bl)
+@@ -29,7 +37,7 @@ static inline int aat2870_bl_enable(struct aat2870_bl_driver_data *aat2870_bl)
+ 			= dev_get_drvdata(aat2870_bl->pdev->dev.parent);
+ 
+ 	return aat2870->write(aat2870, AAT2870_BL_CH_EN,
+-			      (u8)aat2870_bl->channels);
++			      aat2870_bl->channels);
+ }
+ 
+ static inline int aat2870_bl_disable(struct aat2870_bl_driver_data *aat2870_bl)
+@@ -84,24 +92,12 @@ static const struct backlight_ops aat2870_bl_ops = {
+ 
+ static int aat2870_bl_probe(struct platform_device *pdev)
  {
- 	struct aat2870_data *aat2870
-@@ -69,10 +56,11 @@ static int aat2870_bl_update_status(struct backlight_device *bd)
- 	dev_dbg(&bd->dev, "brightness=%d, power=%d, state=%d\n",
- 		 bd->props.brightness, bd->props.power, bd->props.state);
+-	struct aat2870_bl_platform_data *pdata = dev_get_platdata(&pdev->dev);
+ 	struct aat2870_bl_driver_data *aat2870_bl;
+ 	struct backlight_device *bd;
+ 	struct backlight_properties props;
++	u32 max_current = AAT2870_CURRENT_MAX;
+ 	int ret = 0;
  
--	ret = aat2870->write(aat2870, AAT2870_BLM,
--			     (u8)aat2870_brightness(aat2870_bl, brightness));
--	if (ret < 0)
--		return ret;
-+	if (brightness) {
-+		ret = aat2870->write(aat2870, AAT2870_BLM, (u8)brightness - 1);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
- 	if (brightness == 0) {
- 		ret = aat2870_bl_disable(aat2870_bl);
-@@ -143,15 +131,14 @@ static int aat2870_bl_probe(struct platform_device *pdev)
- 	else
- 		aat2870_bl->channels = AAT2870_BL_CH_ALL;
- 
-+	/*
-+	 * The maximum number of brightness steps is determined by the max current.
-+	 * The aat2870_current enum maps directly to the allowed brightness steps.
-+	 */
- 	if (pdata->max_current > 0)
--		aat2870_bl->max_current = pdata->max_current;
--	else
--		aat2870_bl->max_current = AAT2870_CURRENT_27_9;
+-	if (!pdata) {
+-		dev_err(&pdev->dev, "No platform data\n");
+-		ret = -ENXIO;
+-		goto out;
+-	}
 -
--	if (pdata->max_brightness > 0)
--		bd->props.max_brightness = pdata->max_brightness;
-+		bd->props.max_brightness = pdata->max_current;
- 	else
--		bd->props.max_brightness = 255;
-+		bd->props.max_brightness = AAT2870_CURRENT_27_9;
+-	if (pdev->id != AAT2870_ID_BL) {
+-		dev_err(&pdev->dev, "Invalid device ID, %d\n", pdev->id);
+-		ret = -EINVAL;
+-		goto out;
+-	}
+-
+ 	aat2870_bl = devm_kzalloc_obj(&pdev->dev, struct aat2870_bl_driver_data);
+ 	if (!aat2870_bl) {
+ 		ret = -ENOMEM;
+@@ -126,19 +122,19 @@ static int aat2870_bl_probe(struct platform_device *pdev)
+ 
+ 	aat2870_bl->bd = bd;
+ 
+-	if (pdata->channels > 0)
+-		aat2870_bl->channels = pdata->channels;
+-	else
+-		aat2870_bl->channels = AAT2870_BL_CH_ALL;
++	aat2870_bl->channels = AAT2870_BL_CH_ALL;
++	device_property_read_u8(&pdev->dev, "skyworks,channels", &aat2870_bl->channels);
++
++	device_property_read_u32(&pdev->dev, "led-max-microamp", &max_current);
++	max_current = clamp(max_current, AAT2870_CURRENT_MIN, AAT2870_CURRENT_MAX);
++	max_current /= AAT2870_CURRENT_STEP;
+ 
+ 	/*
+ 	 * The maximum number of brightness steps is determined by the max current.
+-	 * The aat2870_current enum maps directly to the allowed brightness steps.
++	 * The max_current value calculated above maps to the allowed brightness
++	 * steps with +1 offset since max_current 0 is still 450uA.
+ 	 */
+-	if (pdata->max_current > 0)
+-		bd->props.max_brightness = pdata->max_current;
+-	else
+-		bd->props.max_brightness = AAT2870_CURRENT_27_9;
++	bd->props.max_brightness = max_current + 1;
  
  	aat2870_bl->brightness = 0;
  	bd->props.power = BACKLIGHT_POWER_ON;
+@@ -166,9 +162,16 @@ static void aat2870_bl_remove(struct platform_device *pdev)
+ 	backlight_update_status(bd);
+ }
+ 
++static const struct of_device_id aat2870_bl_match_table[] = {
++	{ .compatible = "skyworks,aat2870-backlight" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, aat2870_bl_match_table);
++
+ static struct platform_driver aat2870_bl_driver = {
+ 	.driver = {
+ 		.name	= "aat2870-backlight",
++		.of_match_table = aat2870_bl_match_table,
+ 	},
+ 	.probe		= aat2870_bl_probe,
+ 	.remove		= aat2870_bl_remove,
+diff --git a/include/linux/mfd/aat2870.h b/include/linux/mfd/aat2870.h
+index c7a3c53eba681..a7b482b790b4e 100644
+--- a/include/linux/mfd/aat2870.h
++++ b/include/linux/mfd/aat2870.h
+@@ -54,80 +54,13 @@
+ #define AAT2870_LDO_EN		0x26
+ #define AAT2870_REG_NUM		0x27
+ 
+-/* Device IDs */
+-enum aat2870_id {
+-	AAT2870_ID_BL,
+-	AAT2870_ID_LDOA,
+-	AAT2870_ID_LDOB,
+-	AAT2870_ID_LDOC,
+-	AAT2870_ID_LDOD
+-};
+-
+-/* Backlight channels */
+-#define AAT2870_BL_CH1		0x01
+-#define AAT2870_BL_CH2		0x02
+-#define AAT2870_BL_CH3		0x04
+-#define AAT2870_BL_CH4		0x08
+-#define AAT2870_BL_CH5		0x10
+-#define AAT2870_BL_CH6		0x20
+-#define AAT2870_BL_CH7		0x40
+-#define AAT2870_BL_CH8		0x80
+-#define AAT2870_BL_CH_ALL	0xFF
+-
+-/* Backlight current magnitude (mA) */
+-enum aat2870_current {
+-	AAT2870_CURRENT_0_45 = 1,
+-	AAT2870_CURRENT_0_90,
+-	AAT2870_CURRENT_1_80,
+-	AAT2870_CURRENT_2_70,
+-	AAT2870_CURRENT_3_60,
+-	AAT2870_CURRENT_4_50,
+-	AAT2870_CURRENT_5_40,
+-	AAT2870_CURRENT_6_30,
+-	AAT2870_CURRENT_7_20,
+-	AAT2870_CURRENT_8_10,
+-	AAT2870_CURRENT_9_00,
+-	AAT2870_CURRENT_9_90,
+-	AAT2870_CURRENT_10_8,
+-	AAT2870_CURRENT_11_7,
+-	AAT2870_CURRENT_12_6,
+-	AAT2870_CURRENT_13_5,
+-	AAT2870_CURRENT_14_4,
+-	AAT2870_CURRENT_15_3,
+-	AAT2870_CURRENT_16_2,
+-	AAT2870_CURRENT_17_1,
+-	AAT2870_CURRENT_18_0,
+-	AAT2870_CURRENT_18_9,
+-	AAT2870_CURRENT_19_8,
+-	AAT2870_CURRENT_20_7,
+-	AAT2870_CURRENT_21_6,
+-	AAT2870_CURRENT_22_5,
+-	AAT2870_CURRENT_23_4,
+-	AAT2870_CURRENT_24_3,
+-	AAT2870_CURRENT_25_2,
+-	AAT2870_CURRENT_26_1,
+-	AAT2870_CURRENT_27_0,
+-	AAT2870_CURRENT_27_9
+-};
+-
+-struct aat2870_register {
+-	bool readable;
+-	bool writeable;
+-	u8 value;
+-};
+-
+ struct aat2870_data {
+ 	struct device *dev;
+ 	struct i2c_client *client;
+ 
+ 	struct mutex io_lock;
+ 	struct aat2870_register *reg_cache; /* register cache */
+-	int en_pin; /* enable GPIO pin (if < 0, ignore this value) */
+-	bool is_enable;
+-
+-	/* init and uninit for platform specified */
+-	int (*init)(struct aat2870_data *aat2870);
+-	void (*uninit)(struct aat2870_data *aat2870);
++	struct gpio_desc *en_pin;
+ 
+ 	/* i2c io funcntions */
+ 	int (*read)(struct aat2870_data *aat2870, u8 addr, u8 *val);
+@@ -135,30 +68,4 @@ struct aat2870_data {
+ 	int (*update)(struct aat2870_data *aat2870, u8 addr, u8 mask, u8 val);
+ };
+ 
+-struct aat2870_subdev_info {
+-	int id;
+-	const char *name;
+-	void *platform_data;
+-};
+-
+-struct aat2870_platform_data {
+-	int en_pin; /* enable GPIO pin (if < 0, ignore this value) */
+-
+-	struct aat2870_subdev_info *subdevs;
+-	int num_subdevs;
+-
+-	/* init and uninit for platform specified */
+-	int (*init)(struct aat2870_data *aat2870);
+-	void (*uninit)(struct aat2870_data *aat2870);
+-};
+-
+-struct aat2870_bl_platform_data {
+-	/* backlight channels, default is AAT2870_BL_CH_ALL */
+-	int channels;
+-	/* backlight current magnitude, default is AAT2870_CURRENT_27_9 */
+-	int max_current;
+-	/* maximum brightness, default is 255 */
+-	int max_brightness;
+-};
+-
+ #endif /* __LINUX_MFD_AAT2870_H */
 -- 
 2.53.0
 
