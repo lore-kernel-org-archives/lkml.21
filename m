@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366670;
-	b=lsEdL9x5PkdRIvsR2LHvcgSINonR8b7Zi4GykHAleXTsnSFblGxX7t+BWpjfaGiT72bV
-	 0BD5Q8a28JZhYI87vbw0DaSxidyzkP2BwKpTvCpw0y8VQMw1FNl0WpuQBCdieg7d0cD/z
-	 wyRdmvm2bIbZbobbfaJmaLzct4B92JiIvtzknhf6soyFiF1jgq3BB8X43Vhd6eHYG838G
-	 f0c79VXNFSFe+IVF96tASjujWKL/VtlQ5SPa6ODN+1ioKu8blWz7dgYBZgL6SFiXZg1Ou
-	 gW0Ww+erTckY7uQrPwwMWM3oG8D4TyO0NLFcjA/JY6Xcchk959w6PgiJYtlSqIEjIbw==
+	t=1796366684;
+	b=lBJMSy3Ep7b5t2wlkrWvhVXM7NwD0IjNApLNAhNvoVxarPv5ym9vZX7/8VHsERwthtn2
+	 OdVil7sOEm3VqLeKwFcjuUn9EKcXIuIs3yOaI2kfobYGKaiFq4Fpt/qoennJ0hTHSI3u2
+	 lEkVubQ3LJY+tI9wtN0v5zz0zxsP5/+Fz1fspzLNlhNOcLn729S2pPrji/wy5LlugFl84
+	 CYeQE07DYdkEz/J4NyrD/CX3OfhSZw2B9Z65tkfCP0/AGRcgbnJzfFMFOApQ5e8s1nZcH
+	 Yv0unHCAlke+zGyiXbpCkMBIsY5f1aqi8fV7PGR0g2lPk5baimTE0DytINes1kSjJqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366670;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
-	b=JXdkeywoGCytTWH589fl/2+pjSwidlhIGHk4oLadPEyoMEYubt8RYNWMzHZbzaOo3gIB
-	 AfsK8EGy3SmgQJNCdgzqrwmr7LBo2qbicoNVV/P44C9eGKgp/WhIaH5CK4Jw9I0Bv6NdS
-	 T8+iiVxEoa4wYbvKccDAuxhncRzlqtRVgNtpMLemvDRm8UM/7kzO1N+LKFZBkGsymqtz3
-	 Re0S3gdir/T1X7p6b/W5giVzW5r2uUjFLBLATMaBS7OTdqKYqvxpBp4mKD/NIJffOl10Q
-	 5LAIfC97DVqokw0eKl8uj8GangySi2rVpOcXeIHSzjDllcMjndI50eOssCE5ix3dhPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366684;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=eJfDd7WtVkOl/2OEDH/PC+wRxnj6xJYIxeVMKZ/MnU8=;
+	b=cgzKcoIdFztDBCfLUfbhSYR5HsHuvZ7XbJrocCofrB/X75goQhn8eQF47uG2+yfsjz1x
+	 zQevN+gyj3CJrPGznt/FbFPM3LTdE4UmbZXBLvo41u/JGhDLFEAN3XUUyfq5l/0FEaiOm
+	 Vl0zD9dFyxc3S3IKRIfhVr9dhTaLnEyZiljbfSW3A8GL3KMZveIm363Inmv7HKLhXRXmg
+	 rNBtLJFpl+TMU4uFY0EJgoz9c9OEeWRk9xjgKYMAxxezvGEtdHY6MxO2U+Y9Cc2Lw9Dl9
+	 aw29EyRa2KQ03ZruwD1iB/IIt6Si5hjvFdl71zEqaJHNvakLeVJXj5Yq0qheoJ8Bi4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwVey3ZQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ETG6pQ9s;
+	arc=none smtp.remote-ip=95.215.58.23
+Received: from mta1.migadu.com (out-23.mta1.migadu.com [95.215.58.23])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C507606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E59606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:44:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E59606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwVey3ZQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5101F00939
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:44:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366670;
-	bh=fQHShunakhpSuRWnsxGHgdKDQNOHDHx59QQ67KCXaEE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IwVey3ZQyI5yZrMUXb66liB3ibVjaCLfcAcY9/jnd4VnaDByIYYLPMOI7mFQPtClb
-	 5Hz4ivnwgDAEJPz4//O1iL87JcAua0EAOoWoZJyoMiZBAZHu3w5UHiszKhhpzZxMFX
-	 GIHeN/UviHR5jwHkJ+Rs6AqYmkjqhn/AKLGdfdbYChJlB+0JgegMddbeF+oEyjkkoY
-	 UbDTCeKPoDE3N6ehI8iP5npdz58pVr9ZrRsz4T3rwrDKU5B26eI1nXkU20LwOF/rZI
-	 32vT7TtLjCnBLcmuB7Ah8EarE84rHg7O4Y751vW9gkd9UjLbiLaiI6q+VbCGSuUkE8
-	 6CDtkYyuJ8Ztg==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso856397a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:44:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFA4DRWbff24lQLJp1lej4XDGW2VqZ0xTlbxw5G7ZWJbCHRYhXMnUMSeBS7myYPI6erkeeciac+cY0B7m8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xmbYKOVcVOAJv/e2msGLjK0KAgK16I0vEuDN/ZLuYlWrt4zMn
-	sc/dZdaWvkWQKPGfN3DeHLWLk6CpptXrg6foM4e2rmWcUXx48IbYx7AfogBU4Ug7xluLlkvsVHy
-	C4/oeuSUsL/E/88tT4gd3p5bxOvI7qFk=
-X-Received: by 2002:a05:6402:ea9:b0:6ba:b1fd:6e6e with SMTP id
- 4fb4d7f45d1cf-6bcc125d7e5mr678132a12.31.1796366668130; Thu, 03 Dec 2026
- 22:44:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ETG6pQ9s
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eJfDd7WtVkOl/2OEDH/PC+wRxnj6xJYIxeVMKZ/MnU8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796366682; v=1; x=1796971482;
+ b=ETG6pQ9sWLsMIKXbrI2yVJR4kspIegEHfNQyJP20PRgZbUXXlRdp6heyrjSj35q0SwdsZbRQ
+ ltSCe6PaAqDwXwOhlYSX4iCadlAf6MfvN4MTdkzgOF91mwXUm84haEJu9Ni4dacDdcCr6S7sune
+ tl/63RVY5zG+WwXRI4VrMMK0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2433ab3a15a407d7;
+	Fri, 04 Dec 2026 06:44:41 +0000
+X-Mizu-Trace-ID: 2433ab3a15a407d7
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,196 +57,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org> <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-34-723f1e33c3d8@kernel.org>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Fri, 4 Dec 2026 14:44:16 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
-X-Gm-Features: Aa3M54pf2O-3uzoF9Wjy-wDBfdA0cNtFZtyGUb1z5Q0z6-5Ym2GHGbaQyAe5d1Q
-Message-ID: <CAAhV-H7jvB2MDa6OsmQBd0zoniYU44b2yvJgtj67Ys6-5957Dg@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 34/54] LoongArch: stop pretending LoongArch
- supports set_direct_map APIs
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav Petkov <bp@alien8.de>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 18/35] hugetlbfs: don't overflow the end of the unmap
+ range on 32-bit
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:44:20 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>
 Content-Transfer-Encoding: quoted-printable
-
-Hi, Mike,
-
-On Thu, Nov 26, 2026 at 7:19=E2=80=AFPM Mike Rapoport (Microsoft)
-<rppt@kernel.org> wrote:
->
-> LoongArch selects ARCH_HAS_SET_DIRECT_MAP and implements set_direct_map*(=
-)
-> APIs to allow coexistence of hibernation with KFENCE, see
-> commit f04de6d8f252 ("LoongArch: Add ARCH_HAS_SET_DIRECT_MAP support").
->
-> However, LoongArch does not have page tables for its direct map to begin
-> with. It maps the physical memory with a hardware window, so there is no
-> way to change the permissions of an individual page there.
->
-> Protection of KFENCE pages is handled outside the direct map: they are
-> mapped in the dedicated address space area and their virtual address is
-> explicitly set with set_page_address() to keep page_address() working for
-> those pages.
->
-> Selecting ARCH_HAS_SET_DIRECT_MAP enables secretmem on LoongArch, althoug=
-h
-> without the actual ability to modify the direct map, secretmem becomes a
-> limited memfd and does not provide the security it promises.
->
-> After the rework of the temporary mappings in the hibernation code [1],
-> there is no need for LoongArch to pretend it supports direct map
-> operations.
->
-> Remove the set_direct_map*() implementation and stop enabling
-> ARCH_HAS_SET_DIRECT_MAP.
-I want to keep it.
-
-Yes, for now LoongArch does not have page tables for its direct map.
-The major reason is PALEN and VALEN are both 48, which means the
-virtual address space cannot cover all physical memory in its direct
-map and have a vmalloc space at the same time (unless enable HIGHMEM
-for 64bit, but that is a disaster).
-
-Things will change, new generations of our processor will support VA52
-or VA56, then we can move the direct map to the page table mapped
-area.
-
-Current set_direct_map_* API needn't change, in future the direct map
-will be above vm_map_base.
+Message-Id: <9CB3DC39-869D-484B-AAD2-D38432CAE612@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-18-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
-Huacai
 
->
-> Removing support for ARCH_HAS_SET_DIRECT_MAP effectively disables
-> secretmem, and memfd_secret() returns -ENOSYS on LoongArch.
->
-> [1] https://lore.kernel.org/all/20260917-hibernation-v1-4-7f7dfae3dbe0@ke=
-rnel.org
->
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  arch/loongarch/Kconfig                  |  1 -
->  arch/loongarch/include/asm/set_memory.h |  4 ---
->  arch/loongarch/mm/pageattr.c            | 60 ---------------------------=
-------
->  3 files changed, 65 deletions(-)
->
-> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-> index b5ed4881d3c0..bad699e2847f 100644
-> --- a/arch/loongarch/Kconfig
-> +++ b/arch/loongarch/Kconfig
-> @@ -27,7 +27,6 @@ config LOONGARCH
->         select ARCH_HAS_PREEMPT_LAZY
->         select ARCH_HAS_PTE_SPECIAL if 64BIT
->         select ARCH_HAS_SET_MEMORY
-> -       select ARCH_HAS_SET_DIRECT_MAP
->         select ARCH_HAS_TICK_BROADCAST if GENERIC_CLOCKEVENTS_BROADCAST
->         select ARCH_HAS_UBSAN
->         select ARCH_HAS_VDSO_ARCH_DATA
-> diff --git a/arch/loongarch/include/asm/set_memory.h b/arch/loongarch/inc=
-lude/asm/set_memory.h
-> index 4bb01172fbc2..64c7f942e8ec 100644
-> --- a/arch/loongarch/include/asm/set_memory.h
-> +++ b/arch/loongarch/include/asm/set_memory.h
-> @@ -14,8 +14,4 @@ int set_memory_nx(unsigned long addr, int numpages);
->  int set_memory_ro(unsigned long addr, int numpages);
->  int set_memory_rw(unsigned long addr, int numpages);
->
-> -bool kernel_page_present(struct page *page);
-> -int set_direct_map_default_noflush(struct page *page, unsigned int nr);
-> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr);
-> -
->  #endif /* _ASM_LOONGARCH_SET_MEMORY_H */
-> diff --git a/arch/loongarch/mm/pageattr.c b/arch/loongarch/mm/pageattr.c
-> index a728db40f9e0..7283059d6e1f 100644
-> --- a/arch/loongarch/mm/pageattr.c
-> +++ b/arch/loongarch/mm/pageattr.c
-> @@ -156,63 +156,3 @@ int set_memory_rw(unsigned long addr, int numpages)
->
->         return __set_memory(addr, numpages, __pgprot(_PAGE_WRITE | _PAGE_=
-DIRTY), __pgprot(0));
->  }
-> -
-> -bool kernel_page_present(struct page *page)
-> -{
-> -       pgd_t *pgd;
-> -       p4d_t *p4d;
-> -       pud_t *pud;
-> -       pmd_t *pmd;
-> -       pte_t *pte;
-> -       unsigned long addr =3D (unsigned long)page_address(page);
-> -
-> -       if (addr < vm_map_base)
-> -               return true;
-> -
-> -       pgd =3D pgd_offset_k(addr);
-> -       if (pgd_none(pgdp_get(pgd)))
-> -               return false;
-> -       if (pgd_leaf(pgdp_get(pgd)))
-> -               return true;
-> -
-> -       p4d =3D p4d_offset(pgd, addr);
-> -       if (p4d_none(p4dp_get(p4d)))
-> -               return false;
-> -       if (p4d_leaf(p4dp_get(p4d)))
-> -               return true;
-> -
-> -       pud =3D pud_offset(p4d, addr);
-> -       if (pud_none(pudp_get(pud)))
-> -               return false;
-> -       if (pud_leaf(pudp_get(pud)))
-> -               return true;
-> -
-> -       pmd =3D pmd_offset(pud, addr);
-> -       if (pmd_none(pmdp_get(pmd)))
-> -               return false;
-> -       if (pmd_leaf(pmdp_get(pmd)))
-> -               return true;
-> -
-> -       pte =3D pte_offset_kernel(pmd, addr);
-> -       return pte_present(ptep_get(pte));
-> -}
-> -
-> -int set_direct_map_default_noflush(struct page *page, unsigned int nr)
-> -{
-> -       unsigned long addr =3D (unsigned long)page_address(page);
-> -
-> -       if (addr < vm_map_base)
-> -               return 0;
-> -
-> -       return __set_memory(addr, nr, PAGE_KERNEL, __pgprot(0));
-> -}
-> -
-> -int set_direct_map_invalid_noflush(struct page *page, unsigned int nr)
-> -{
-> -       unsigned long addr =3D (unsigned long)page_address(page);
-> -
-> -       if (addr < vm_map_base)
-> -               return 0;
-> -
-> -       return __set_memory(addr, nr, __pgprot(0), __pgprot(_PAGE_PRESENT=
- | _PAGE_VALID));
-> -}
->
-> --
-> 2.53.0
->
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> When truncating a file or punching a hole, hugetlb_vmdelete_list() =
+uses
+> vma_offset_end() to translate the end of the range in the file to an
+> address in the VMA, limited to the end of the VMA.
+>=20
+> However, the end of the range can lie far beyond the end of the VMA, =
+and
+> on 32-bit, calculating the address can overflow before we limit it.
+>=20
+> Consequently, we might unmap only part of the VMA, or nothing at all. =
+For
+> example, when punching a hole covering the first 4.5 GiB of a file =
+that
+> is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
+> hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+> anonymous folios in private mappings, and for example poison markers,
+> stay in the hole.
+>=20
+> Let's fix it by checking whether the range ends beyond the VMA before
+> calculating the address, which also simplifies the code.
+>=20
+> This has low urgency, as it requires 32-bit and punching a hole that
+> extends 4 GiB or more past the start of a mapping. No need to CC =
+stable.
+>=20
+> Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to =
+take a range to delete")
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+With Sashiko's comment resolved:
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
+
