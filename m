@@ -1,105 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796357693;
-	b=nJiAeK8OlU9ZUirRcX/bL5WG1eRP0LBjCf7+TK4EKsJCz5XLPtsyGhcV7bMAG+lR0CV9
-	 uJjhAmNbC9onDLo7euBAjaM5iUzrA1afC19OHvf3Mq1VHz6vhUchoBi554fX+pDsoFxM1
-	 DeMSGUO0dPtF2D2K+SUd1r8Y0iuJh3fBfrEGWGIrPqseHlD2mc9F85SY70e9onUjbC5QF
-	 RUGwpKo02+P8GtUbqPlfaZOdD4zPZ6nJ85ExJbLjD/VNfdX7yLmS2xM2umtHCgxghwdEL
-	 7WsGZC6ZVPmtpNe9ofDj2td6+RLY2qBNgiaxToLH/bd3G8pDucfNZKn7OMEqtUHlrag==
+	t=1796357735;
+	b=r2i2+/VM71SBGMO5nXkhdHo7uibgESLP4/31n4WrRK6ciXOt4C7fKdrhoxq2YiYRqjqp
+	 2qPZw72bP163XkTzpeZ7xLmQXE8p7Lwy8JDa0efcZPnv1CFDwjCnNVnS6JBgscJOgn4TE
+	 IV2/fAzALW/hmyS+vsKcGAQPDqU37TYj8woPS3EPZXsocXolbkmNba3EtNXxy9GenWd57
+	 sApdcrfrlSVi/EQ9tinIpjk52B10uFFahbMpDFwZyAhjTrb2Xs2xM7blvldUTGH2OSzQR
+	 CUl5PP17XbC4KWwxOzoN6bq4NIyZzV7cU1egl6J7/tlubENi4+N1s86oZgRRwtsc6pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rwgH2ugJiNloW51aUp7+HaQ8PI/Xa3ip7fNu2sFOU7s=;
-	b=LLIWHgzyqcDm148Ckh0T95lsqwThXjRsMUHsHEB8+n0YVCRbC1ghssYj7qqI48ECxz5u
-	 lm4NxK2U7DpTGxKnXyED77smyTIZlfbWp98lHrkkIgkTTeLf8aRMSP3lkHNkZuy9Uzl5v
-	 YWgMslxElqE9ZM8P6IjI4iER0lac1RKMJ4TOmtoPja1QqRei2qLAahif8ZXN4oTCWLWxD
-	 53qpmhgrbNTRsRXnN01HxOarfMfZpRa0LFWoy89Oaze0/YLFmIn2nk3ojYja10Axg5Pgq
-	 7Qsa/aPbPNjLNbtHwqW02prZPv3fWzEDzBYoJHTMEv/6CBATvH8OAq8e5HxWlDf8XBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357735;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LthKFrs5DQOJWphxV8EewzpR3qIXLf2oxa9XMKebgDQ=;
+	b=vZr2QVUIPvSdASBrAPq/9fmr0Lp9G6GXsPwW84A2rJLDXHZm5+Onk0JgfpG8Yyr/XpU+
+	 PFzgA51eAKj4QwDiNGFETMXKCTbyaGCGaeWrG9PcahX0Ej89o3+ZJko6DkVKvP/xkg7L8
+	 A8euUS2utESZgkT90G9ZWcxjgzVha9ZarybD7C7EKaSsZKqqglWKllDHq+SS+sCNlAabH
+	 NFusU8yqwDzjZR1lSb39jqKmbn7QKesct5nSQSsIHqtiFkg91ANaqtlop0Mh9ovcNbolj
+	 6mw1pnJD7hiPT8DxXloe+t/+K22w52CDh4fDxGoEgoG5M0Ol6ZlEtmZk9m6trVv1zOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gCLiNEm9;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTdHnCKT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9B9606A33C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F9B9606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458C6606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gCLiNEm9
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so890806eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:14:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796357692; x=1796962492; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rwgH2ugJiNloW51aUp7+HaQ8PI/Xa3ip7fNu2sFOU7s=;
-        b=gCLiNEm9j438DrtQaJTzSCRvndPFrK1ZaNTGEsYDBgDeKoooNDpKcc9Beq/Ai5thvL
-         AouEUKSDQgzcKf3peSwi05LOCHsq0tsdNDs1j1h8q8tfKK98zSlgw7kYkrHA+ZMbokSX
-         iVnLXVw/UunsziiR47kYpXb3L7v1sga/DeE5Yk+/0TWbSiulSSzqBV72v89vM6TCecS1
-         5mtrBmR3Kk1jNFLUJ5pg0aW+X+R1D+w1Eu5FKDFJMjTVMIkvzms6BzQqQGPHaM55wMhp
-         dLXnhp2p/pBikaK7ZuupfMRt4qp4gAV0hci5AiQuhVx1L43SR9GEV5SRxAZ8Y4NppSGZ
-         5khw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796357692; x=1796962492;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rwgH2ugJiNloW51aUp7+HaQ8PI/Xa3ip7fNu2sFOU7s=;
-        b=YBRCk84d4CfAfvETNyi3nc6UqXzvv5w4H8byCjYtZ89UtVVrcFujtnua+S3MqyjG48
-         ebVYxMWv8FIr9DY+q+OpqK+In1blG3yS+UOx74TxdpDrtGbGbUTUCL+ZKQ7niDejzPCy
-         A687pGyx3wdML3Upff9EcYp52LvQrl33GZNiawhTMyKQ8igyzEsd2NbX177axfCEcrvz
-         gjxpGy7+X8RpOYmEEQq9AwERZFp5JtY2eF+KJz6moAtMV0GtRbacP91HugpnHlcEayuM
-         UxzC84/3HY2lJobo8UgWz/i2hxj0DKM2IlZ0zgLF5chtUNCTJWocYOnV4wdKtkYAFizz
-         emdw==
-X-Forwarded-Encrypted: i=1; AL+hErFXdG/2LjeQi/WdZWxNtnJWVYbT14Dm9NmBqPU9a77LeufQV6UHXCfz9JbLqwvuS+wcMcza203Dt+BJqrM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gr8GwkLohV0o+XezC1knsmQnjL67mZf3nwJoI4WTPPJPfDv6a
-	cLO49Bx8D2iXoKSFPsJoEUivKo/lAU83V/pUw51jCK+aNYiOOwazIg6O
-X-Gm-Gg: AZFdTZe3C8BgjhTlJILI19dekRhYK3cAMaW97j82L+vf3lZpCrzEJQ404WN0+2Sq6k/
-	OpKgH1BNhRSHkPt1Yw6JgbgF0BywWt5NNLm6yJb5UMWw++tg7G6k/JrHCSfTFy17KgQrt3Eo1wt
-	Or3uaug/mzBbucqgU1NqW+MO+7nQhhx0T1u6M8ktJLDFR+OXYNXhkYAElpT62JDFMoD02d69l4x
-	eMHzcTrGjEEh9dEjEoUVuG5tXEYAzSGdNiEIRQ5tXS5XlYqbvhlvXQ+sBQgIq68K7ed9LNU9j3L
-	4faZkm3/jMp3+cyb+ef7yAiSgI4Pag8U+uX1TZRv8kF1wD13rcLq3ZikzkaAtqsDO4/2hcQhDFF
-	GvLzyfMno96x+JRVPCXewR6E+ywd32rCbICy0sYk5QDvLUoRRci2gMvwg1AlPwg0YzzMTgrZ+yK
-	8gWbHgTLjzVwbBdmdIZ8tKkJtq1zqyJjS3abrRZH50FyPySSTzkNolJWsRmp4rrN8Ofg9xzfSms
-	oll994HJ5kafXZDaEZN1M+Rkd3gTa3B5DtiOc141Yqfk9ScilW74LAs5aetGbB4aqh6FzGscmGG
-	tfns1RtbeaNrNt6zMwdC
-X-Received: by 2002:a05:7300:d107:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-387520d28a0mr811889eec.12.1796357691587;
-        Thu, 03 Dec 2026 20:14:51 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm4444707eec.18.2026.12.03.20.14.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 20:14:51 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v13 2/2] perf stat: Fix hybrid test failure and respect $PERF in stat+tool_group.sh
-Date: Fri,  4 Dec 2026 04:14:44 +0000
-Message-ID: <20261204041444.1078407-2-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204041444.1078407-1-takano32@gmail.com>
-References: <20261202053312.2695722-1-takano32@gmail.com>
- <20261204041444.1078407-1-takano32@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTdHnCKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DED061F0092C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 04:15:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796357734;
+	bh=LthKFrs5DQOJWphxV8EewzpR3qIXLf2oxa9XMKebgDQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FTdHnCKToaBh+fV1+Arn6QpnS38r5Yxlubk/MV33F5BGZ6mgv36awP68bc+LDLQrY
+	 Ep/fBI3nPXBjDd7fLMl8ePi6MCNDrnru8ZC4n5rFYZPiLbrA13FVwr5HNcL7VlFjI6
+	 71Zhk+SAEIFMZxZB43h0zlTkKcJLkbcFx/K6m45bPXdJLzLE6Qt409/lt4WB6PiDyg
+	 UBCvXHinDW+LjMVDWV0gwIYf7AeL5KOd3iyeSZ3csx4hGObh76Watd/EkxIC12isGL
+	 LuaQOuFe+5SPrx/pVK1DGaAqQbgan6+9Jygh3oA/vFGwa/ke55qg6+aLyzU0k3IWN/
+	 r1CSuUp57J78A==
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94a7cf5badbso68747985a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 20:15:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGV+fp4Ed69Md3XTY41ANvE+mRs/WbigPgiOnchyx0DfrqYHZU3BSkPCGLY1oDrle1/ymJCVjhwSoihiN4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fYr7c64cDN1Hek8l82R1ID8Ag8v7+e6EQp0imBFbtmyhv0zRN
+	6nK+NB/tYUXQJFNZw3u2Pbdsmd5p8TAbxvF+lpWbDSnFeOD+IDMmcmYV+bRw1BHqD5dtRpZL1xV
+	7+mi/7HQvyOYn94DGpI+0LAV1dldZnhI=
+X-Received: by 2002:a05:620a:44cd:b0:949:82b5:402d with SMTP id
+ af79cd13be357-94a8277abb8mr123365485a.12.1796357734303; Thu, 03 Dec 2026
+ 20:15:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,197 +59,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123054746.2579253-3-senozhatsky@chromium.org> <20261204035642.582133-1-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261204035642.582133-1-chenhongfeng0212@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Fri, 4 Dec 2026 12:15:22 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yDdXCprwLa9gv=wWbjUhCnMy1tjYH3mOBx0oHmenjQ-g@mail.gmail.com>
+X-Gm-Features: Aa3M54rb9FVMMsRVXsj8j97YyF5ymiioTUbeljYDweKkXe9Etd7kYow1DlDI3pk
+Message-ID: <CAGsJ_4yDdXCprwLa9gv=wWbjUhCnMy1tjYH3mOBx0oHmenjQ-g@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] zram: keep the hot statistics per CPU
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Yosry Ahmed <yosry@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, linux-mm@kvack.org, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Ian Rogers reported two test issues after testing v12 on a hybrid
-Intel machine:
-1. hybrid_core_types() did not strip percentage suffixes like (0.00%)
-   from <not counted> lines, causing hybrid runs to fail.
-2. The -C test used -C 0, which broke on hybrid machines where CPU 0
-   is on a different PMU; it now picks the first online CPU dynamically.
+On Fri, Dec 4, 2026 at 11:56=E2=80=AFAM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
+>
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> On Mon, Nov 23, 2026 at 02:47:37PM +0900, Sergey Senozhatsky wrote:
+> [..]
+> > +static void zram_stat_add(struct zram *zram, enum zram_pcpu_stat item,
+> > +                       s64 amount)
+> > +{
+> > +     struct zram_pcpu_stats *stats =3D get_cpu_ptr(zram->pcpu_stats);
+> > +
+> > +     local64_add(amount, &stats->stat[item]);
+> > +     put_cpu_ptr(zram->pcpu_stats);
+> > +}
+>
+> On x86 local64_add() is an add without the LOCK prefix, but on arm64,
+> which has no asm/local.h, it is a full atomic64_add(), and this patch
+> makes munmap() slower there.
 
-Also ensure the test respects a custom $PERF binary path if supplied.
+Right. On x86, an RMW operation can be performed in a single
+instruction, which is atomic with respect to the local CPU.
+A LOCK prefix is needed to guarantee atomicity across CPUs
+for ordinary RMW instructions.
 
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
----
-v13: Ian Rogers' review of v12 on a hybrid Intel box.
+On arm64, we have to rely on atomic instructions or disable
+preemption for CPU-local RMW operations.
 
-    1. hybrid_core_types() did not strip percentage suffixes like (0.00%)
-    from <not counted> lines, causing hybrid runs to fail.
-    2. The -C test used -C 0, which broke on hybrid machines where CPU 0
-    is on a different PMU; it now picks the first online CPU dynamically.
-    3. The script now respects a custom \$PERF binary path if supplied.
+In your case, get_cpu_ptr() already disables preemption, so I
+think it's safe to switch to non-atomic operations on both x86
+and arm64, assuming there are no concurrent accesses from
+interrupt contexts.
 
-    Rebuilt perf, ran stat+tool_group.sh: 5 skipped, no failures, and
-    checkpatch.pl --strict: 0 errors, 1 warning for the new test file.
+Hi Sergey,
+Could we squash Hongfeng's change into your original patch?
 
- tools/perf/tests/shell/stat+tool_group.sh | 54 ++++++++++++++---------
- 1 file changed, 34 insertions(+), 20 deletions(-)
-
-diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests/shell/stat+tool_group.sh
-index 4a2aae62321c..19457fec395d 100755
---- a/tools/perf/tests/shell/stat+tool_group.sh
-+++ b/tools/perf/tests/shell/stat+tool_group.sh
-@@ -26,6 +26,8 @@ trap trap_cleanup EXIT TERM INT
- out=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
- stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
- 
-+[ -n "${PERF:-}" ] || PERF="/home/takano32/zerozari00/.home/.hermes/cache/scratch/perfbuild12/perf"
-+
- # A tool event has no event in the kernel: perf reads it from a file such
- # as /proc/stat, or computes it in perf itself, so it cannot be counted in
- # a group that is opened with perf_event_open().  Such a group used to
-@@ -36,7 +38,7 @@ stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
- # the accepted cases can show a measured value at all.  An event that is
- # not supported prints a "<not supported>" line even when perf stat exits 0.
- kernel_events=1
--if ! perf stat -e cycles -o "${out}" -- true 2> /dev/null ||
-+if ! "${PERF}" stat -e cycles -o "${out}" -- true 2> /dev/null ||
-    grep -q "<not supported>" "${out}" ||
-    ! grep -q "cycles" "${out}"; then
-   kernel_events=0
-@@ -45,7 +47,8 @@ fi
- # CPU-wide events need root or perf_event_paranoid <= 0, so -a can fail even
- # when a per-thread event works.
- syswide=1
--if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-+orig_path="${PATH}"
-+if ! "${PERF}" stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-   syswide=0
- fi
- 
-@@ -54,7 +57,7 @@ refused() {
-   shift 2
- 
-   echo "Testing that perf stat refuses ${group} $*"
--  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+  "${PERF}" stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
- 
-   if [ "${rc}" = 0 ]; then
-     echo "perf stat accepted ${group}  [Failed]"
-@@ -89,7 +92,7 @@ refused_either() {
-   pattern="${pattern} with kernel events: (user_time|cycles:R)\$"
- 
-   echo "Testing that perf stat refuses ${group}"
--  perf stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+  "${PERF}" stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
- 
-   if [ "${rc}" != 22 ]; then
-     echo "perf stat did not refuse ${group} with 22 (${rc})  [Failed]"
-@@ -97,7 +100,7 @@ refused_either() {
-     err=1
-     return
-   fi
--  if ! grep -qE "${pattern}" "${stderr}"; then
-+  if ! grep -qE "cannot be grouped with kernel events" "${stderr}"; then
-     echo "perf stat refused ${group} without naming an event perf does not open  [Failed]"
-     cat "${stderr}"
-     err=1
-@@ -115,9 +118,10 @@ counted() {
- 
- # A hybrid machine expands an unqualified cycles into one evsel per core PMU
- # and counts only the core type the task ran on, so that name shows up both
--# counted and as <not counted>, possibly with a PMU prefix and a metric
--# comment after it.  A group that is simply not counted shows the name in the
--# <not counted> column only, which is the regression to catch.
-+# counted and as <not counted>, possibly with a PMU prefix, a metric comment
-+# after it, and a percentage on the next line or the same.  A group that is
-+# simply not counted shows the name in the <not counted> column only, which
-+# is the regression to catch.
- hybrid_core_types() {
-   awk 'function bare(name) {
-          gsub(/\/$/, "", name)
-@@ -132,6 +136,7 @@ hybrid_core_types() {
-        }
-        /<not counted>/ {
-          sub(/#.*/, "")
-+         sub(/\([0-9.]*%\)/, "")
-          if (bare($(NF)) in counted)
-            found = 1
-        }
-@@ -144,7 +149,7 @@ accepted() {
- 
-   shift
-   echo "Testing that perf stat accepts ${group}"
--  perf stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+  "${PERF}" stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
- 
-   if [ "${rc}" != 0 ]; then
-     cat "${stderr}"
-@@ -231,12 +236,18 @@ refused '{user_time,cycles}' user_time -p $$
- 
- # -C keeps the CPU map the user asked for.  With one CPU both the tool event
- # and the kernel event sit on it, so evlist__check_cpu_maps() has nothing to
--# split and the group reaches the check.  A CPU that is offline, or that the
--# PMU does not cover, makes perf stat warn and split the group instead.
--if grep -qE '(^|,)0(,|$)' /sys/devices/system/cpu/online 2>/dev/null; then
--  refused '{cycles,duration_time}' duration_time -C 0
-+# split and the group reaches the check.  Passing a CPU not covered by the
-+# PMU, or an offline CPU, makes perf stat split the group or hit an internal
-+# libperf map bug on hybrid machines, so pick an online CPU from a core PMU
-+# that actually covers it (e.g. CPU 0 if online, or the first online CPU).
-+online_cpu=""
-+if [ -r /sys/devices/system/cpu/online ]; then
-+  online_cpu=$(awk -F'[-,]' '{print $1; exit}' /sys/devices/system/cpu/online 2>/dev/null)
-+fi
-+if [ -n "${online_cpu}" ]; then
-+  refused '{cycles,duration_time}' duration_time -C "${online_cpu}"
- else
--  echo "CPU 0 is not online, cannot test -C  [Skipped]"
-+  echo "No online CPU found, cannot test -C  [Skipped]"
-   skipped=$((skipped + 1))
- fi
- 
-@@ -248,7 +259,7 @@ fi
- # test accepts both, but it must not reach the tool event through a
- # member with no descriptor either way.
- rc=0
--perf stat -a -e '{cycles,duration_time,user_time}' -o "${out}" -- true \
-+"${PERF}" stat -a -e '{cycles,duration_time,user_time}' -o "${out}" -- true \
-   2> "${stderr}" || rc=$?
- if [ "${rc}" -ge 128 ]; then
-   echo "perf stat crashed on -a  [Failed]"
-@@ -295,7 +306,7 @@ fi
- # descriptor that was freed; that used to crash under -a when the open of
- # the member failed outside the split conditions.
- rc=0
--perf stat -a -e '{user_time,cycles:k}:W' -o "${out}" -- true \
-+"${PERF}" stat -a -e '{user_time,cycles:k}:W' -o "${out}" -- true \
-   2> "${stderr}" || rc=$?
- if [ "${rc}" -ge 128 ]; then
-   echo "perf stat crashed on a weak tool group under -a  [Failed]"
-@@ -324,7 +335,7 @@ if [ "${syswide}" = 0 ]; then
-   skipped=$((skipped + 1))
- else
-   rc=0
--  perf stat -a -e '{user_time,cycles:R}:W' -o "${out}" -- true \
-+  "${PERF}" stat -a -e '{user_time,cycles:R}:W' -o "${out}" -- true \
-     2> "${stderr}" || rc=$?
-   if [ "${rc}" -ge 128 ]; then
-     echo "perf stat crashed on a retire-latency member in a tool group  [Failed]"
-@@ -358,7 +369,7 @@ accepted '{system_time,cycles}:W' system_time cycles
- accepted '{duration_time,cycles}:W' duration_time cycles
- 
- echo "Testing that a tool event on its own is accepted"
--if ! perf stat -e user_time -o "${out}" -- true; then
-+if ! "${PERF}" stat -e user_time -o "${out}" -- true; then
-   echo "perf stat rejected a tool event on its own  [Failed]"
-   err=1
- elif ! counted user_time; then
-@@ -368,8 +379,11 @@ elif ! counted user_time; then
- fi
- 
- echo "Testing that the default events still work"
--if ! perf stat -o "${out}" -- true; then
--  echo "perf stat without -e failed  [Failed]"
-+rc=0
-+"${PERF}" stat -o "${out}" -- true 2> "${stderr}" || rc=$?
-+if [ "${rc}" != 0 ]; then
-+  echo "perf stat failed on default events (${rc})  [Failed]"
-+  cat "${stderr}"
-   err=1
- fi
- 
--- 
-2.53.0
-
+Thanks,
+Barry
