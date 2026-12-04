@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384626;
-	b=ByPCu2luuIgTO20r2DM+AyArOuB04a3MKVBUPonkGj20SAKwrfaoRMONsWwC02UexnlO
-	 +oXgiJ3ZB9ISNUMZZMgJQH2A0s/0v76Hw8We/SoO1HK8A96vKfI4cJcGcYKzldc674LC3
-	 vfgXBjxlTe/K51rTmvi8IJSeYwDVP0RFhcz8sShm0pbnURx/rBZdfzn3RYPVwy0RLq1Tk
-	 4N3FbPjKao2NgFTrHk3dljdq0U/VlGtx7rAPU4AX8J4GXCPgr6ljST8KFVeoJFbYFExq9
-	 yajIC8diJrzbios/CgkjCf23EsERy9mamiHJ3Z6nUVOIH8YqiBSZnTQalmRdR572RjQ==
+	t=1796384627;
+	b=M4qChCc46uQDswq35QPVyAX/icLaQikiy/wBc42ZSuN4M1BxeO550m6ggFLvyLn08jIi
+	 4LR1u8Cxnmk6yqpqctp7EnDt0ULmkE72GR8JSR5HiJuoVAZLNJe2RbIYKzhAIUallCZ6a
+	 vwrmY40Mk9vPPbVk9TRsFFcgw0cVFC2resgRFdsv3/Dk7BTIArhOY3cHlAXbQ3HG1OqU+
+	 d2DxVRCDUo1LB+R9RGis1W7kBV7j20dqT1TrWfsP/OGnHsey9RL28Ncc/4mObRMDdbYQV
+	 S5QiLxWaaQy0Kh+yRorzPM/FApFbPVv8Te//vy9/Rwva4v2p5Vc5mq0XimnHTR2gDVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384626;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=841p8xTN9esccK9ko7ULNKn0IaAee4nGxMeoU6kqKzI=;
-	b=U4DlfXGwGPRPOCk+q7LGWSbt9FodT9Q1oyMAHQ+H/4rh1D+as8JDCY/zbE2L3cguZV10
-	 XoYbE4qRgqY8E2iqDkArB57uPuYLS59nfwIWaR/giQ4sdNLum0e5OUGesYM1DVqa6Rw3W
-	 frC7WUaqIxcR92HHPcWzWN6I44sZiYsPL8AWvFqqRheKNuLvL7viDZxk1rsSy5fHrs0M9
-	 8kk/Up3SUVQL509T5mBVhDOAui8mH0a/853pRJcEq+0NME0eHgHNfqj/P66ANoNomAQ4E
-	 r6im/hS/6kJvDpIJLK1O/bQag9ICqV/I45vRcaC7bDyY5delBgfEpJ8/ICdgVOho5BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384627;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=iK8rDZA5vKlmES5UjIfvOV2eVnQhNC1uy3uNDFYdyaU=;
+	b=Qa6h6ATmCVGX+rdY7q1Y4O0DYZ6M40HVfxYR8+Y4EX5mx6aefZjpO53O8o+JxZLRCl5M
+	 bEQORIOEf+GcwHuTMFmmMQAY5pQvXHZ47xiVQ4IAi/9tPM3fHlQCrlpuIKmZbe5gSi+HI
+	 vFunthEghKMlcRaFhESJP6xTUctq8X1W4qD0v5wK4JUGPDXUDIu/j7PO8i5q8wl7UzXId
+	 NT2G0UnkD2UW/QkkArAn85z54LmH56BC4jOfOXWHzNr6SZu6fPEX8gBac5LMAXfASYbvj
+	 YiuDtP+vavtZQNzx7fvHqH7vQ3/BiTOeP1qMRmCkK3mbk86rG0jY4fVPW5VBfE9Bl9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=XJtPdYIt;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=swK0Va38;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJKjOOPO;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB2D606A33C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:43:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB2D606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DCA606A687;
+	Fri,  4 Dec 2026 11:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DCA606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=XJtPdYIt;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=swK0Va38
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796384624; x=1796989424;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=841p8xTN9esccK9ko7ULNKn0IaAee4nGxMeoU6kqKzI=;
-	b=XJtPdYItc8oPgHAmtuI9chD1O2GVxytAN47mK07cIojWGDI5qOEKIovbhBBU1kr43sumUbe4G8Z+k
-	 z0F+jx+6sxi9bm/77+kM1+b1ZWc9nlwF7Qbq9HBpRmfyqtp7vWcBmD1JWnpoSivOy1SzFl7K5JjYSS
-	 rIJoPiSnEgsaLoRSOfkqSmTO7v7n0pHubWUqAtl5TvcVRdoBKqQSZXfzRrfUzxHVKauneM9xhIGfiv
-	 qxpCkju1/YKefi9XIkdn2qwYEgthJ+z9R48UvOGkgPikqjNt96ZLekR7Sx92rPxvc7xtfhQvXbHVdU
-	 MdEom6jNsBRJf8TREXRuAqJESKGVF+A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796384624; x=1796989424;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
-	 from;
-	bh=841p8xTN9esccK9ko7ULNKn0IaAee4nGxMeoU6kqKzI=;
-	b=swK0Va38c2EA/dOYt9HHbQkLmYf+Ss/voD34LPlnXNnfZw/QT57fhN7/2WVYwo8uoAQaqrwYzTbwS
-	 PC1mutGCA==
-X-HalOne-ID: f0b48325-efd7-11f1-bc69-0f431d14daeb
-Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
-	by mailrelay4.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
-	id f0b48325-efd7-11f1-bc69-0f431d14daeb;
-	Fri, 04 Dec 2026 11:43:42 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Jens Axboe <axboe@kernel.dk>,
-	Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH v3 3/3] rust: block: add rbrd, a RAM backed block driver
-Date: Fri,  4 Dec 2026 12:43:36 +0100
-Message-ID: <20261204114336.243728-1-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lJKjOOPO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796384628; x=1827920628;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iK8rDZA5vKlmES5UjIfvOV2eVnQhNC1uy3uNDFYdyaU=;
+  b=lJKjOOPOyJP2R5zIX1AcR1gNtkNkByBeNCXIT+CMVDX6JZ4uuOciKeVf
+   8jgvOtsNlac70ThqpaevQH8LB22HsK5YvTazBMYKgD1iQz76dkvfD7CJg
+   CEttrZf3g+ymjjXJE4iyOLsLB/ZHCgCPUtP8xP1FhGpmUj5ZB1cLzwPqk
+   JlYTQ2+T6yazeRs10Laj1xd5novSylPPH17c00E+TJTA76s9NfzTD0KYL
+   lginLBJD6pQC353qQyZZmLTcrcuGSDpAy9vnB7wbE+jylOScPynQYsqXk
+   LnZKhegvD5dC1Ahiwt+g3yhX889R1A1jF+7hwESEq1PmvKIourHp96ntP
+   w==;
+X-CSE-ConnectionGUID: 2z1l+aNGSk+PU39AqIdNLA==
+X-CSE-MsgGUID: h0h/o8kaRpyqf5fmW8ItlQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5301891"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5301891"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:43:47 -0800
+X-CSE-ConnectionGUID: 8SSgmiIBT8+tGxThK9V7EA==
+X-CSE-MsgGUID: U9WH2LRwR+2aKekXOgFg2A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15709422"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:43:43 -0800
+Date: Fri, 4 Dec 2026 13:43:41 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Michael Walle <mwalle@kernel.org>
+Cc: zl020895 <zl020895@163.com>, longzhao@ambarella.com,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v15 03/14] gpio: regmap: remove gpiochip before tearing
+ down irqchip
+Message-ID: <axKnbV-Uew_7pRgX@ashevche-desk.local>
+References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+ <20261118-cv75-gpio-v15-3-e3c563673fe1@ambarella.com>
+ <av6n3oNVl2pyeLBK@ashevche-desk.local>
+ <58bc2391.8c7d.1a2178371d0.Coremail.zl020895@163.com>
+ <DN54QQWONZY2.188GEUWLPOSOS@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,806 +90,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DN54QQWONZY2.188GEUWLPOSOS@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Add a RAM backed block driver written in Rust, based on rnull and
-working like brd: pages are allocated on first write, unwritten areas
-read as zeroes and discards free the pages they fully cover. Devices
-are created through configfs, with `power`, `blocksize` and `size`
-(MiB) attributes:
+On Thu, Nov 26, 2026 at 01:09:34PM +0100, Michael Walle wrote:
+> On Thu Nov 26, 2026 at 12:00 PM CET, zl020895 wrote:
+> > At 2026-11-19 15:40:14, "Andy Shevchenko" <andriy.shevchenko@linux.intel.com> wrote:
+> >>So, AFAIR Michael rose the question that this patch makes the unregister flow
+> >>not reverse symmetrical to the register one. I took a look at this and I can
+> >>say that this is a bit twisted. The pure creation part is independent, but
+> >>to function it requires GPIO chip to be instantiated. So, yeah, this patch
+> >>is a bit controversial. Let me see what we can do here.
+> > Hi Andy,
+> >
+> > Any conclusion on the unregister ordering in 03/14? I have a v16 ready
+> > (Sashiko IRQ-defer fix). OK to send v16 as-is, or should I wait for your proposal
+> > on the teardown order?
+> 
+> FWIW, I'm working on a cleanup and a fix for
+> https://lore.kernel.org/r/20261123040142.48880-1-joseph@telaak.dev
+> 
+> This might also help with your case.
+> 
+> I hope I'll have something ready later today.
 
-  mkdir /sys/kernel/config/rbrd/rram0
-  echo 1 > /sys/kernel/config/rbrd/rram0/power    # adds /dev/rram0
+Thanks! Indeed, that looks awesome. I suggest Ambarella people to incorporate
+what Michael does into your tree and give a good test. And if works as
+expected, rebase patches based on Michael's series.
 
-Pages are kept in a flat array of atomic pointers allocated at power on.
-Lookups take a speculative reference with `Page::try_get_raw()` and
-re-check the slot, like brd_lookup_page(); inserts use a
-compare-and-exchange and discards an exchange with null, so the I/O path
-takes no lock. The discard granularity is PAGE_SIZE, so that discards
-split by the block layer still cover whole pages. Pages are
-`Page<Guarded>`s: copies to and from each page are serialized by the bit
-spinlock in its `page->private`, as opposed to the existing RAM block
-device driver which allows simultaneous reads and writes to pages. Thus,
-this driver always keeps data integrity. Data is copied with the bio
-`Segment` methods, to and from the slice of page data the lock guard
-provides; holes are read from a zeroed page.
-
-Requests are served from queue_rq(). The pages a write needs are
-allocated with GFP_NOWAIT before the request is started, so that an
-allocation failure can be returned as BLK_STS_RESOURCE and the block
-layer retries the request later. There is one hardware queue per CPU,
-which also avoids mq-deadline, and a queue depth of 32.
-
-Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
----
- MAINTAINERS                    |   1 +
- drivers/block/Kconfig          |   1 +
- drivers/block/Makefile         |   1 +
- drivers/block/rbrd/Kconfig     |  17 ++
- drivers/block/rbrd/Makefile    |   3 +
- drivers/block/rbrd/configfs.rs | 195 +++++++++++++
- drivers/block/rbrd/rbrd.rs     | 483 +++++++++++++++++++++++++++++++++
- 7 files changed, 701 insertions(+)
- create mode 100644 drivers/block/rbrd/Kconfig
- create mode 100644 drivers/block/rbrd/Makefile
- create mode 100644 drivers/block/rbrd/configfs.rs
- create mode 100644 drivers/block/rbrd/rbrd.rs
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 845503be1f28..0893247db93b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4886,6 +4886,7 @@ W:	https://rust-for-linux.com
- B:	https://github.com/Rust-for-Linux/linux/issues
- C:	https://rust-for-linux.zulipchat.com/#narrow/stream/Block
- T:	git https://github.com/Rust-for-Linux/linux.git rust-block-next
-+F:	drivers/block/rbrd/
- F:	drivers/block/rnull/
- F:	rust/kernel/block.rs
- F:	rust/kernel/block/
-diff --git a/drivers/block/Kconfig b/drivers/block/Kconfig
-index 858320b6ebb7..34face102851 100644
---- a/drivers/block/Kconfig
-+++ b/drivers/block/Kconfig
-@@ -18,6 +18,7 @@ if BLK_DEV
- 
- source "drivers/block/null_blk/Kconfig"
- source "drivers/block/rnull/Kconfig"
-+source "drivers/block/rbrd/Kconfig"
- 
- config BLK_DEV_FD
- 	tristate "Normal floppy disk support"
-diff --git a/drivers/block/Makefile b/drivers/block/Makefile
-index 2d8096eb8cdf..54e3e06fbce1 100644
---- a/drivers/block/Makefile
-+++ b/drivers/block/Makefile
-@@ -36,6 +36,7 @@ obj-$(CONFIG_BLK_DEV_RNBD)	+= rnbd/
- 
- obj-$(CONFIG_BLK_DEV_NULL_BLK)	+= null_blk/
- obj-$(CONFIG_BLK_DEV_RUST_NULL) += rnull/
-+obj-$(CONFIG_BLK_DEV_RUST_RAM) += rbrd/
- 
- obj-$(CONFIG_BLK_DEV_UBLK)			+= ublk_drv.o
- obj-$(CONFIG_BLK_DEV_ZONED_LOOP) += zloop.o
-diff --git a/drivers/block/rbrd/Kconfig b/drivers/block/rbrd/Kconfig
-new file mode 100644
-index 000000000000..94b836d3ff35
---- /dev/null
-+++ b/drivers/block/rbrd/Kconfig
-@@ -0,0 +1,17 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Rust RAM backed block device driver configuration
-+
-+config BLK_DEV_RUST_RAM
-+	tristate "Rust RAM block device driver (Experimental)"
-+	depends on RUST && CONFIGFS_FS
-+	help
-+	  This is a RAM backed block device driver written in Rust, based
-+	  on the Rust null block driver. Like the C brd driver, it stores
-+	  device contents in pages allocated on demand. Devices are created
-+	  and configured through configfs under /sys/kernel/config/rbrd/.
-+
-+	  Device contents are lost when a device is powered off or the
-+	  module is unloaded.
-+
-+	  If unsure, say N.
-diff --git a/drivers/block/rbrd/Makefile b/drivers/block/rbrd/Makefile
-new file mode 100644
-index 000000000000..ae8aaeb33dbe
---- /dev/null
-+++ b/drivers/block/rbrd/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0
-+
-+obj-$(CONFIG_BLK_DEV_RUST_RAM) += rbrd.o
-diff --git a/drivers/block/rbrd/configfs.rs b/drivers/block/rbrd/configfs.rs
-new file mode 100644
-index 000000000000..a61adee8dd1c
---- /dev/null
-+++ b/drivers/block/rbrd/configfs.rs
-@@ -0,0 +1,192 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+use super::RamDisk;
-+use kernel::{
-+    block::mq::gen_disk::{
-+        GenDisk,
-+        GenDiskBuilder, //
-+    },
-+    configfs::{
-+        self,
-+        AttributeOperations, //
-+    },
-+    configfs_attrs,
-+    fmt::Write as _,
-+    new_mutex,
-+    page::PAGE_SIZE,
-+    prelude::*,
-+    str::{
-+        kstrtobool_bytes,
-+        CString, //
-+    },
-+    sync::{
-+        Arc,
-+        Mutex, //
-+    }, //
-+};
-+
-+pub(crate) fn subsystem() -> impl PinInit<kernel::configfs::Subsystem<Config>, Error> {
-+    let item_type = configfs_attrs! {
-+        container: configfs::Subsystem<Config>,
-+        data: Config,
-+        child: DeviceConfig,
-+        attributes: [
-+            features: 0,
-+        ],
-+    };
-+
-+    kernel::configfs::Subsystem::new(c"rbrd", item_type, try_pin_init!(Config {}))
-+}
-+
-+#[pin_data]
-+pub(crate) struct Config {}
-+
-+#[vtable]
-+impl AttributeOperations<0> for Config {
-+    type Data = Config;
-+
-+    fn show(_this: &Config, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+        writer.write_str("blocksize,size,power\n")?;
-+        Ok(writer.bytes_written())
-+    }
-+}
-+
-+#[vtable]
-+impl configfs::GroupOperations for Config {
-+    type Child = DeviceConfig;
-+
-+    fn make_group(
-+        &self,
-+        name: &CStr,
-+    ) -> Result<impl PinInit<configfs::Group<DeviceConfig>, Error>> {
-+        let item_type = configfs_attrs! {
-+            container: configfs::Group<DeviceConfig>,
-+            data: DeviceConfig,
-+            attributes: [
-+                power: 0,
-+                blocksize: 1,
-+                size: 2,
-+            ],
-+        };
-+
-+        Ok(configfs::Group::new(
-+            name.try_into()?,
-+            item_type,
-+            try_pin_init!(DeviceConfig {
-+                data <- new_mutex!(DeviceConfigInner {
-+                    powered: false,
-+                    block_size: 512,
-+                    disk: None,
-+                    capacity_mib: 64,
-+                    name: name.try_into()?,
-+                }),
-+            }),
-+            core::iter::empty(),
-+        ))
-+    }
-+}
-+
-+#[pin_data]
-+pub(crate) struct DeviceConfig {
-+    #[pin]
-+    data: Mutex<DeviceConfigInner>,
-+}
-+
-+#[pin_data]
-+struct DeviceConfigInner {
-+    powered: bool,
-+    name: CString,
-+    block_size: u32,
-+    capacity_mib: usize,
-+    disk: Option<Arc<GenDisk<RamDisk>>>,
-+}
-+
-+#[vtable]
-+impl configfs::AttributeOperations<0> for DeviceConfig {
-+    type Data = DeviceConfig;
-+
-+    fn show(this: &DeviceConfig, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+
-+        if this.data.lock().powered {
-+            writer.write_str("1\n")?;
-+        } else {
-+            writer.write_str("0\n")?;
-+        }
-+
-+        Ok(writer.bytes_written())
-+    }
-+
-+    fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-+        let power_op = kstrtobool_bytes(page)?;
-+        let mut guard = this.data.lock();
-+
-+        if !guard.powered && power_op {
-+            guard.disk = Some(RamDisk::new(
-+                &guard.name,
-+                guard.block_size,
-+                guard.capacity_mib,
-+            )?);
-+            guard.powered = true;
-+        } else if guard.powered && !power_op {
-+            // Removes the disk and frees all of its contents.
-+            drop(guard.disk.take());
-+            guard.powered = false;
-+        }
-+
-+        Ok(())
-+    }
-+}
-+
-+#[vtable]
-+impl configfs::AttributeOperations<1> for DeviceConfig {
-+    type Data = DeviceConfig;
-+
-+    fn show(this: &DeviceConfig, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+        writer.write_fmt(fmt!("{}\n", this.data.lock().block_size))?;
-+        Ok(writer.bytes_written())
-+    }
-+
-+    fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-+        let mut guard = this.data.lock();
-+        if guard.powered {
-+            return Err(EBUSY);
-+        }
-+
-+        let text = core::str::from_utf8(page)?.trim();
-+        let value = text.parse::<u32>().map_err(|_| EINVAL)?;
-+
-+        GenDiskBuilder::<RamDisk>::validate_block_size(value)?;
-+        guard.block_size = value;
-+        Ok(())
-+    }
-+}
-+
-+#[vtable]
-+impl configfs::AttributeOperations<2> for DeviceConfig {
-+    type Data = DeviceConfig;
-+
-+    fn show(this: &DeviceConfig, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+        writer.write_fmt(fmt!("{}\n", this.data.lock().capacity_mib))?;
-+        Ok(writer.bytes_written())
-+    }
-+
-+    fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-+        let mut guard = this.data.lock();
-+        if guard.powered {
-+            return Err(EBUSY);
-+        }
-+
-+        let text = core::str::from_utf8(page)?.trim();
-+        let value = text.parse::<usize>().map_err(|_| EINVAL)?;
-+        if value == 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        guard.capacity_mib = value;
-+        Ok(())
-+    }
-+}
-diff --git a/drivers/block/rbrd/rbrd.rs b/drivers/block/rbrd/rbrd.rs
-new file mode 100644
-index 000000000000..057a32c65a37
---- /dev/null
-+++ b/drivers/block/rbrd/rbrd.rs
-@@ -0,0 +1,483 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! A RAM backed block device driver written in Rust.
-+//!
-+//! The driver is based on the Rust null block driver and works like the C
-+//! `brd` driver: every device stores its contents in pages that are allocated
-+//! on the first write to them. Unlike `brd`, the pages are tracked in a flat
-+//! array with one slot per page of the device, allocated when the device is
-+//! created, instead of in an XArray. Reads of never written areas return
-+//! zeroes. Discards free whole pages.
-+//!
-+//! Devices are created through configfs:
-+//!
-+//! ```text
-+//! mkdir /sys/kernel/config/rbrd/rram0
-+//! echo 512 > /sys/kernel/config/rbrd/rram0/size     # MiB
-+//! echo 1 > /sys/kernel/config/rbrd/rram0/power      # creates /dev/rram0
-+//! ```
-+//!
-+//! The contents of a device are lost when it is powered off.
-+
-+mod configfs;
-+
-+use kernel::{
-+    bindings,
-+    block::{
-+        self,
-+        bio::Segment,
-+        error::{
-+            code::BLK_STS_NOTSUPP,
-+            BlkError,
-+            BlkResult, //
-+        },
-+        mq::{
-+            self,
-+            gen_disk::{
-+                self,
-+                GenDisk, //
-+            },
-+            Command,
-+            IdleRequest,
-+            Operations,
-+            TagSet, //
-+        }, //
-+    },
-+    numa::NumaNode,
-+    page::{
-+        Exclusive,
-+        Guarded,
-+        Page,
-+        PAGE_SHIFT,
-+        PAGE_SIZE, //
-+    },
-+    prelude::*,
-+    sync::{
-+        aref::ARef,
-+        atomic::{
-+            Acquire,
-+            Atomic,
-+            Relaxed,
-+            Release, //
-+        },
-+        Arc, //
-+    },
-+    types::Owned, //
-+};
-+
-+use core::ptr::{
-+    self,
-+    NonNull, //
-+};
-+
-+module! {
-+    type: RamDiskModule,
-+    name: "rbrd",
-+    authors: ["Vitaly Wool"],
-+    description: "Rust RAM backed block device driver",
-+    license: "GPL v2",
-+}
-+
-+#[pin_data]
-+struct RamDiskModule {
-+    #[pin]
-+    configfs_subsystem: kernel::configfs::Subsystem<configfs::Config>,
-+}
-+
-+impl kernel::InPlaceModule for RamDiskModule {
-+    fn init(_module: &'static ThisModule) -> impl PinInit<Self, Error> {
-+        pr_info!("Rust RAM block driver loaded\n");
-+
-+        try_pin_init!(Self {
-+            configfs_subsystem <- configfs::subsystem(),
-+        })
-+    }
-+}
-+
-+/// Maximum size of a single discard request.
-+///
-+/// Discards are processed in atomic context, page by page. Bound the amount of
-+/// work done per request; larger discards are split by the block layer.
-+const MAX_DISCARD_SECTORS: u32 = (128 << 20) >> block::SECTOR_SHIFT;
-+
-+/// GFP flags for allocations in the I/O path, which must not sleep.
-+fn io_gfp() -> kernel::alloc::Flags {
-+    GFP_NOWAIT | __GFP_NOWARN
-+}
-+
-+struct RamDisk;
-+
-+impl RamDisk {
-+    fn new(name: &CStr, block_size: u32, capacity_mib: usize) -> Result<Arc<GenDisk<Self>>> {
-+        if capacity_mib == 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        let capacity_sectors = u64::try_from(capacity_mib)?
-+            .checked_mul(1 << (20 - block::SECTOR_SHIFT))
-+            .ok_or(EINVAL)?;
-+        let nr_pages = capacity_mib
-+            .checked_mul((1 << 20) / PAGE_SIZE)
-+            .ok_or(EINVAL)?;
-+
-+        // One hardware queue per CPU. Besides avoiding contention on a single
-+        // hardware context, this keeps blk-mq from attaching the mq-deadline
-+        // scheduler, which it does by default for single queue devices.
-+        //
-+        // Requests are completed within `queue_rq()`, which releases their tag
-+        // right away, so only a few tags per queue are ever in use at once. A
-+        // small depth keeps the requests preallocated for every queue cheap.
-+        let tagset = Arc::pin_init(
-+            TagSet::new(
-+                kernel::cpu::nr_cpu_ids(),
-+                (),
-+                32,
-+                1,
-+                NumaNode::NO_NODE,
-+                mq::tag_set::Flags::default(),
-+                // Requests complete in `queue_rq()` and never time out; keep
-+                // the block layer default.
-+                0,
-+            ),
-+            GFP_KERNEL,
-+        )?;
-+        let storage = KBox::try_pin_init(Storage::new(nr_pages), GFP_KERNEL)?;
-+
-+        gen_disk::GenDiskBuilder::new()
-+            .capacity_sectors(capacity_sectors)
-+            .logical_block_size(block_size)?
-+            .physical_block_size(block_size)?
-+            .max_hw_discard_sectors(MAX_DISCARD_SECTORS)
-+            // Discards free whole pages only; this also makes the block layer
-+            // split large discards at page boundaries.
-+            .discard_granularity(PAGE_SIZE as u32)
-+            .build(fmt!("{}", name.to_str()?), tagset, storage)
-+    }
-+}
-+
-+/// A flat array of page slots, one per page of the device.
-+///
-+/// Each slot is either null or holds a pointer obtained from
-+/// [`ARef::into_raw`], i.e. owns one reference to that page.
-+struct PageArray(KVVec<Atomic<*mut Page<Guarded>>>);
-+
-+impl PageArray {
-+    fn new(nr_pages: usize) -> Result<Self> {
-+        let mut slots = KVVec::with_capacity(nr_pages, GFP_KERNEL)?;
-+        for _ in 0..nr_pages {
-+            // Cannot fail: the capacity was reserved above.
-+            slots.push(Atomic::new(ptr::null_mut()), GFP_KERNEL)?;
-+        }
-+        Ok(Self(slots))
-+    }
-+
-+    fn slot(&self, index: usize) -> Result<&Atomic<*mut Page<Guarded>>> {
-+        self.0.get(index).ok_or(EIO)
-+    }
-+}
-+
-+impl Drop for PageArray {
-+    fn drop(&mut self) {
-+        for slot in self.0.iter() {
-+            if let Some(ptr) = NonNull::new(slot.xchg(ptr::null_mut(), Relaxed)) {
-+                // SAFETY: Non-null slots hold pointers from `ARef::into_raw`
-+                // and own the reference they stand for, which we take back.
-+                drop(unsafe { ARef::from_raw(ptr) });
-+            }
-+        }
-+    }
-+}
-+
-+/// The backing store of a RAM disk.
-+///
-+/// Slot `n` of `pages` holds the page for bytes `n * PAGE_SIZE .. (n + 1) *
-+/// PAGE_SIZE` of the device, or null if it was never written or since
-+/// discarded.
-+///
-+/// The slot array is allocated up front and lives as long as the device, so,
-+/// unlike the nodes of an XArray, it never needs RCU protection, and no lock is
-+/// taken to look up, insert or remove a page: [`Self::lookup_page`] is an
-+/// atomic load followed by a speculative reference (see [`Page::try_get_raw`]),
-+/// [`Self::try_insert_page`] a compare-and-exchange on an empty slot, and
-+/// [`Self::discard`] an exchange with null. The price is 8 bytes of slot per
-+/// page of capacity, whether or not it is ever written.
-+///
-+/// Copies to and from a backing page are serialized by a bit spinlock in its
-+/// `page->private` (see [`Page::lock_data`]), which also gives access to the
-+/// data of the page as a slice. Unlike the C `brd` driver, overlapping I/O thus
-+/// never observes a partially written block. The lock is held only for the
-+/// duration of a single copy, never while looking up, allocating or removing a
-+/// page.
-+#[pin_data]
-+struct Storage {
-+    pages: PageArray,
-+    /// A zeroed page, the source for reads of pages that are not allocated.
-+    zero_page: Owned<Page<Exclusive>>,
-+}
-+
-+impl Storage {
-+    fn new(nr_pages: usize) -> impl PinInit<Self, Error> {
-+        try_pin_init!(Self {
-+            pages: PageArray::new(nr_pages)?,
-+            zero_page: Page::alloc_exclusive(GFP_KERNEL)?,
-+        })
-+    }
-+
-+    /// Looks up the page in `slot`, without taking any lock.
-+    ///
-+    /// Takes a reference on the page in the slot with an operation that fails
-+    /// if the page's reference count has already reached zero, i.e. if a
-+    /// concurrent [`Self::discard`] already released it, and then re-reads the
-+    /// slot to confirm it still holds the same page. If either fails, it
-+    /// retries, like `brd_lookup_page()`, since the slot may have been refilled
-+    /// in the meantime. Without the re-check, a page that was concurrently
-+    /// discarded and whose memory was reused for something else could be
-+    /// mistaken for one that is still ours. See [`Page::try_get_raw`] for more
-+    /// on why this is safe.
-+    fn lookup_page(slot: &Atomic<*mut Page<Guarded>>) -> Option<ARef<Page<Guarded>>> {
-+        loop {
-+            let ptr = NonNull::new(slot.load(Acquire))?;
-+
-+            // SAFETY: Every non-null pointer stored in a slot came from
-+            // `ARef::into_raw` on a `Page<Guarded>`, whether or not the page is
-+            // (still) owned by this slot. The reference is only dropped, not
-+            // used, unless the re-check below confirms that the slot still
-+            // holds it, and thus that it is still our page.
-+            let Some(page) = (unsafe { Page::try_get_raw(ptr) }) else {
-+                // The page was released, which a discard only does after
-+                // emptying the slot. The slot is now empty or holds a page a
-+                // writer installed since: look again rather than report it
-+                // empty.
-+                continue;
-+            };
-+
-+            // `try_get_raw()` is fully ordered when it succeeds, so this load
-+            // cannot be reordered before it. It is `Acquire` because the slot
-+            // may have been emptied and refilled with the same page in the
-+            // meantime: the page contents must then be those published by the
-+            // `Release` compare-and-exchange in `try_insert_page()` that
-+            // refilled it.
-+            if slot.load(Acquire) == ptr.as_ptr() {
-+                return Some(page);
-+            }
-+
-+            // The slot was concurrently emptied, or now holds a different
-+            // page; `page` is not (or no longer) ours to use. Drop our
-+            // reference and retry.
-+            drop(page);
-+        }
-+    }
-+
-+    /// Allocates a page and installs it in `slot` if the slot is still empty.
-+    ///
-+    /// Returns `None` if another writer installed a page there first, in which
-+    /// case the caller looks it up again.
-+    fn try_insert_page(slot: &Atomic<*mut Page<Guarded>>) -> Result<Option<ARef<Page<Guarded>>>> {
-+        // The page is always zeroed.
-+        let page = Page::alloc_guarded(io_gfp() | __GFP_HIGHMEM)?;
-+        // Take our own reference before handing the other one to the slot.
-+        let ours = page.clone();
-+        let ptr = ARef::into_raw(page);
-+
-+        // `Release` publishes the zeroed page contents, including the cleared
-+        // lock bit in `page->private`, along with the pointer, pairing with
-+        // the `Acquire` loads in `lookup_page()`. A failed exchange needs no
-+        // ordering: its result is not used, and the caller looks the slot up
-+        // again with an `Acquire` load.
-+        if slot.cmpxchg(ptr::null_mut(), ptr.as_ptr(), Release).is_ok() {
-+            return Ok(Some(ours));
-+        }
-+
-+        drop(ours);
-+        // SAFETY: `ptr` came from `into_raw` above and was not stored, so we
-+        // still own the reference it stands for.
-+        drop(unsafe { ARef::from_raw(ptr) });
-+        Ok(None)
-+    }
-+
-+    /// Returns the page in `slot`, allocating it if needed.
-+    fn get_or_insert_page(slot: &Atomic<*mut Page<Guarded>>) -> Result<ARef<Page<Guarded>>> {
-+        loop {
-+            if let Some(page) = Self::lookup_page(slot) {
-+                return Ok(page);
-+            }
-+            if let Some(page) = Self::try_insert_page(slot)? {
-+                return Ok(page);
-+            }
-+        }
-+    }
-+
-+    /// Returns the range of page indices covered by `bytes` bytes at `sector`.
-+    fn page_range(&self, sector: u64, bytes: u32) -> Result<core::ops::Range<usize>> {
-+        let start = sector << block::SECTOR_SHIFT;
-+        let end = start + u64::from(bytes);
-+        let range =
-+            usize::try_from(start >> PAGE_SHIFT)?..usize::try_from(end.div_ceil(PAGE_SIZE as u64))?;
-+
-+        // The block layer never issues I/O beyond the capacity of the device,
-+        // which the array covers in full.
-+        if range.end > self.pages.0.len() {
-+            return Err(EIO);
-+        }
-+        Ok(range)
-+    }
-+
-+    /// Allocates the backing pages a write of `bytes` bytes at `sector` needs.
-+    ///
-+    /// This is done before the request is started, so that an allocation
-+    /// failure can be reported to the block layer as `BLK_STS_RESOURCE`, which
-+    /// makes it retry the request later.
-+    fn populate(&self, sector: u64, bytes: u32) -> Result {
-+        for index in self.page_range(sector, bytes)? {
-+            let slot = self.pages.slot(index)?;
-+            if slot.load(Relaxed).is_null() {
-+                Self::get_or_insert_page(slot)?;
-+            }
-+        }
-+        Ok(())
-+    }
-+
-+    /// Transfer all data of `rq` between the request buffers and the backing
-+    /// store.
-+    fn transfer(&self, rq: &mut Owned<mq::Request<RamDisk>>, write: bool) -> Result {
-+        let mut pos = rq.sector() << block::SECTOR_SHIFT;
-+        self.page_range(rq.sector(), rq.bytes())?;
-+
-+        for bio in rq.bio_iter_mut() {
-+            for mut segment in bio.segment_iter() {
-+                // Each copy stops at the next page boundary of both the
-+                // segment and the backing store.
-+                while !segment.at_end() {
-+                    let slot = self.pages.slot(usize::try_from(pos >> PAGE_SHIFT)?)?;
-+                    let page_off = (pos as usize) & (PAGE_SIZE - 1);
-+
-+                    let len = if write {
-+                        Self::write_chunk(&mut segment, slot, page_off)?
-+                    } else {
-+                        self.read_chunk(&mut segment, slot, page_off)
-+                    };
-+
-+                    pos += len as u64;
-+                }
-+            }
-+        }
-+
-+        Ok(())
-+    }
-+
-+    fn read_chunk(
-+        &self,
-+        segment: &mut Segment<'_>,
-+        slot: &Atomic<*mut Page<Guarded>>,
-+        off: usize,
-+    ) -> usize {
-+        match Self::lookup_page(slot) {
-+            Some(page) => page
-+                .lock_data()
-+                .with_slice(|data| segment.write(&data[off..])),
-+            // Never written; reads as zeroes.
-+            None => segment.write(&self.zero_page.as_slice()[off..]),
-+        }
-+    }
-+
-+    fn write_chunk(
-+        segment: &mut Segment<'_>,
-+        slot: &Atomic<*mut Page<Guarded>>,
-+        off: usize,
-+    ) -> Result<usize> {
-+        // The page was allocated by `populate()`, unless a concurrent discard
-+        // freed it again since.
-+        let page = Self::get_or_insert_page(slot)?;
-+        let mut guard = page.lock_data();
-+        Ok(guard.with_mut_slice(|data| segment.read(&mut data[off..])))
-+    }
-+
-+    /// Free all backing pages that are entirely covered by the range.
-+    fn discard(&self, sector: u64, bytes: u32) {
-+        let start = sector << block::SECTOR_SHIFT;
-+        let end = start + u64::from(bytes);
-+        let first = start.div_ceil(PAGE_SIZE as u64);
-+        let last = end >> PAGE_SHIFT;
-+
-+        for index in first..last {
-+            let Some(slot) = usize::try_from(index)
-+                .ok()
-+                .and_then(|index| self.pages.0.get(index))
-+            else {
-+                break;
-+            };
-+
-+            // No ordering is needed: discard does not access the page data,
-+            // and freeing the page is ordered by its reference count.
-+            if let Some(ptr) = NonNull::new(slot.xchg(ptr::null_mut(), Relaxed)) {
-+                // SAFETY: Non-null slots hold pointers from `ARef::into_raw`
-+                // and own the reference they stand for, which we just took
-+                // back by emptying the slot. A concurrent `lookup_page()` that
-+                // already took its own reference keeps the page alive until
-+                // that reference is dropped too.
-+                drop(unsafe { ARef::from_raw(ptr) });
-+            }
-+        }
-+    }
-+}
-+
-+#[vtable]
-+impl Operations for RamDisk {
-+    type RequestData = ();
-+    type QueueData = Pin<KBox<Storage>>;
-+    type HwData = ();
-+    type TagSetData = ();
-+
-+    fn new_request_data() -> impl PinInit<Self::RequestData> {
-+        Ok(())
-+    }
-+
-+    fn queue_rq(
-+        _hw_data: (),
-+        storage: Pin<&Storage>,
-+        rq: Owned<IdleRequest<Self>>,
-+        _is_last: bool,
-+    ) -> BlkResult {
-+        // Errors returned before the request is started end it with that
-+        // status, or, for `BLK_STS_RESOURCE`, make the block layer retry it.
-+        match rq.command() {
-+            Command::Read | Command::Discard | Command::Flush => {}
-+            Command::Write => {
-+                if storage.populate(rq.sector(), rq.bytes()).is_err() {
-+                    return Err(BlkError::from_blk_status(bindings::BLK_STS_RESOURCE));
-+                }
-+            }
-+            _ => return Err(BLK_STS_NOTSUPP),
-+        }
-+
-+        let mut rq = rq.start();
-+
-+        let status = match rq.command() {
-+            Command::Read => storage.transfer(&mut rq, false),
-+            Command::Write => storage.transfer(&mut rq, true),
-+            Command::Discard => {
-+                storage.discard(rq.sector(), rq.bytes());
-+                Ok(())
-+            }
-+            // There is no volatile cache; data is in RAM once written.
-+            _ => Ok(()),
-+        };
-+
-+        match status {
-+            Ok(()) => rq.end_ok(),
-+            Err(_) => rq.end(bindings::BLK_STS_IOERR),
-+        }
-+
-+        Ok(())
-+    }
-+
-+    fn commit_rqs(_hw_data: (), _storage: Pin<&Storage>) {}
-+
-+    fn init_hctx(_tagset_data: (), _hctx_idx: u32) -> Result<Self::HwData> {
-+        Ok(())
-+    }
-+
-+    fn complete(_rq: ARef<mq::Request<Self>>) {
-+        // All requests are completed synchronously in `queue_rq`.
-+    }
-+}
 -- 
-2.39.5
+With Best Regards,
+Andy Shevchenko
+
 
