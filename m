@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387426;
-	b=wX/NbAIC0s2hdL3AI943dErOjOoc4XiMTqdcUuXevVo7Tkok/x1EghWCYznTTj/PyTmZ
-	 TlRzu7TeQjMRoSWxXzo5lAss1vS6p0IUtUhgVFVohhPDxdbPM2/iQs2klsOU//PmYCVNR
-	 7mvuXWuAVC/QIjAzAeaF+ALDd3I096KxK45hXXBhNorGHsBs2pRyfmwDEQWmIz3Rex9c0
-	 j+Rhy4QFAXkbhtoubzabdvEOApzvp8zB6aYai2Z65/d/FyGXhAFQJdakA4dNoEW26eEzX
-	 MTv/wRLinBrxnKydpC5Fxd+SHzmvgPdz8cyUJSHx8OFxggLPC0SkRhyVguvYO7leKfA==
+	t=1796387484;
+	b=gIFfhbKYwoHcCKI31ZLpbEzzXnKAP9JDF8gK1/GXQXhVTKd9FB1qU7C5++IcJbXTxxeN
+	 +XsNRuZlfKBPZrgs3TDYYHI8y3cRZQLnbcOkdyKnWwoUvaQ0tlC/RD6JE6SAHGWdzYYkH
+	 q+G4lupBQlux/z/FnIdKwfwy9z0J6aYy2mk0SH3+96qP28m9IagscRLCc90bciwhOf8uI
+	 l0B/7wK7YvOAdF7lGQJtLUYEj6DK/2FQDBYbFbSGVsecliN6GFrTYT2Q3WmY1okk7Ecvy
+	 4bgo3O87OtTu7IqSbIGup99GMsR3tOfFMBIutYCKNeCWpcjNRV9lYUhLJLEuWpKHilA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387426;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mvmS7Va9f1zi8aJkhEj3o2X8Xa90XZeRisRk1UyOs8s=;
-	b=YDHsKsh0Cqk40PwOF3p71D7Lu0pxQ3R13LPtrYGipQZzeUKXHoZ2Vbbvkl3SqhG8+cp9
-	 lIag0TkO490+/n6KVMqjUJ2fdoSij7EmXY9tcoA+4qRg2fEwSPBPdaIK95rY1iip4kvQL
-	 agupbQXVc0vOM/8knJY34CM11hIuoz+QLLPtQAsi6LZBBjPZgDdbi9N0wQkwboXSHEnyP
-	 YulBSRWpHLGsz+EclQ/yeQslkssnZS4ye3LlSuOborUI0CXsyOoGz7NFM1od74nL9MsYU
-	 kiFNOKcBPlWJK6DX0SOF/ehC0jpqu0CuSADEXhC5Niah92I0FtjJq+EhERDvcpfjVyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387484;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=8LO/ruhZW03XTs8t9ok6FoMa6dzLRbDA1xaaIk2UNDM=;
+	b=jiHgGXE6PAIwghlAOPBcqPa6KpyGTZEpOkcb4L44c9cEwJ/SYMEEB43z8QrzhDa+vkKn
+	 B39rQbMJZm3xUXUTnL25s+dowLu2a2q1n9nIswzXT1hzA0QVnrvB/xOGY2+Za8bYAez8+
+	 5vKxD51ebvlQuESoC3gSODeDk9ivGDPj3Vu/h1jkVcWjpABJi2xTJSNXVgb1JNrYRZUmu
+	 rULaJQLk1ADFRm/sHNtlcbI3dXDq8ZBSY5K6zU7+fRpTr3oMfdXHc+DZVlz94yF5HuJaU
+	 ymVQEHrPlvYG0+KWC6MB94MvsbcPBSv4pVWGK+EwLaFSlN0aoGq5paohMVHdQzyr9Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9aDuzmI;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qR2R5vQn;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E36606A322;
-	Fri,  4 Dec 2026 12:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E36606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4EF606A332;
+	Fri,  4 Dec 2026 12:31:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4EF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D9aDuzmI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796387426; x=1827923426;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mvmS7Va9f1zi8aJkhEj3o2X8Xa90XZeRisRk1UyOs8s=;
-  b=D9aDuzmI7jOkr67gTb0N2W5Ae5vW4o7hfvJZ36//NR4a8+55bCrtuD8n
-   Nz4/+tNSvsKWahJDtIhiqa0E9K93CFzBEnEyw7eM70q0LOOaVnAul6ou7
-   uBq8StbzAH8muXeJ/M9sq57yqkvgfTAxgfQnXilvtrL8Tl2RIuEwkJqir
-   TGb95ulT+iVJh1PgQRJlzxYG8EPgY/3AVBlI1zVI3LIA1FnEm0Pf3OHHj
-   WqYExSQObrwm7ZkoWJRfJaUr652i8KQKWmr/eomj5mZ9DplY4f3NWXjww
-   +CozEkO6ATffUqHN2rsvEwFdfv0R9wHrdIs7pX39VBBToEQiqnjXT8nkE
-   A==;
-X-CSE-ConnectionGUID: 1fCFPz6FT3qQP0e2JGHejw==
-X-CSE-MsgGUID: EGOK81CaQlya/Ifzgpxx8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5341365"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5341365"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:30:25 -0800
-X-CSE-ConnectionGUID: N+pMHgwyTFaIhnI/2vqQ1w==
-X-CSE-MsgGUID: 4r50EUZfRyOVXZn/GitrZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14076110"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa002.jf.intel.com with ESMTP; 04 Dec 2026 04:30:24 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 12DA198; Fri, 04 Dec 2026 13:30:23 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:30:23 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: jianfeng.gao@intel.com
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Li Yifan <yifan2.li@intel.com>
-Subject: Re: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix
- IRQ storm
-Message-ID: <axKyXwO8yBzy8c5M@black.igk.intel.com>
-References: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=qR2R5vQn
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jgrT4214kzMlfF;
+	Fri, 04 Dec 2026 13:31:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796387480; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8LO/ruhZW03XTs8t9ok6FoMa6dzLRbDA1xaaIk2UNDM=;
+	b=qR2R5vQnm4Co13a//fGugl+nnp7K8MLqjJT/xbZ6a5DbeMlyuI0hy2j5KnrRdi7i2sUlTM
+	xfOvWMg5qcouA74mhDtK7gW1oksF29QYoT4DQCYdWTEy/rt/Lcb7bf/LRCSSKgrukRGymH
+	1Mtwgb1MULuQVasErkUM9Y6qbTWWr+Nf4cwIOlPAwFBJcel3RFwyjUABaqf5QiOa3b6v8/
+	vH/rxL0LVnwGGKJpXkSxL8AH0QcKtEZPIiuTHHrZCxb2bMyjhd4RGnImdm4M6paKk9Lmuz
+	fppL3ghMdE4WywNxfhK9f7HbVhDRHRNzQkrcDaCKAreytKKvLxFUlUyq9ROUzA==
+Message-ID: <b3ecf7048bdd29f9719222da0566dcff97fa9aeb.camel@mailbox.org>
+Subject: Re: [PATCH] rnull: do not zero past the backing page
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Vitaly Wool <vitaly.wool@konsulko.se>, Andreas Hindborg
+	 <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Jens Axboe <axboe@kernel.dk>, Miguel
+ Ojeda	 <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, Bjorn Roy Baron	
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Alice Ryhl	
+ <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich	
+ <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
+ Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur Ozkan <work@onurozkan.dev>, 	linux-block@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 13:31:17 +0100
+In-Reply-To: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+References: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,90 +81,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+X-MBO-RS-META: zoecf9zunt5wdh4r9fr9qa171is3kumf
+X-MBO-RS-ID: 5df77d0cd8a184aef3a
 
-On Tue, Dec 01, 2026 at 04:46:50PM +0800, jianfeng.gao@intel.com wrote:
-> From: JianFeng Gao <jianfeng.gao@intel.com>
-> 
-> When tps->wakeup is false, tps6598x_suspend() left the IRQ enabled because
-> disable_irq() was gated inside the "if (tps->wakeup)" branch.
-> 
-> During hibernation the parent I2C (designware) adapter suspends right
-> after the child's freeze callback, so with the IRQ still enabled and the
-> type-C line still asserted, tps6598x_interrupt() keeps re-firing. Its
-> register reads now fail with -ESHUTDOWN, the handler bails with
-> event1/event2 == 0 and returns IRQ_NONE, so the line is never acked and
-> the handler loops, flooding the log with "failed to read ..." errors
-> until the noirq phase finally masks interrupts.
-> 
-> Mask the interrupt unconditionally in suspend and re-enable it in resume,
-> keeping enable_irq()/disable_irq() balanced. The wake-source arming stays
-> conditional on tps->wakeup.
-> 
-> Fixes: 481735d64794 ("usb: typec: tipd: Support wakeup")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Li Yifan <yifan2.li@intel.com>
-> Signed-off-by: Li Yifan <yifan2.li@intel.com>
-> Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
-> Tested-by: Munirah Izyani Mohammad Amin <munirah.izyani.mohammad.amin@intel.com>
-> Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> ---
+On Fri, 2026-12-04 at 11:44 +0100, Vitaly Wool wrote:
+> When a read hits a backing page that was never written, rnull fills the
+> segment with zeroes up to the end of the segment's current page, which
+> is a page of the bio, not of the backing store. If the read does not
+> start at the beginning of the backing page, the zeroes run on into the
+> next backing page, which may hold data, and the read returns zeroes for
+> it. For instance, with 512 byte blocks, a direct read of 4K at sector 7
+> into a page aligned buffer, where only sector 8 was written, returns
+> zeroes for sector 8. Fix this.
+>=20
+> Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+> Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
 
-Where is the changelog? This should be v6 or v7.
+So does it need Fixes: ?
 
-Thanks,
+>=20
 
->  drivers/usb/typec/tipd/core.c | 18 ++++++++++++++----
->  1 file changed, 14 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-> index 02539378ffed..aba000a36a06 100644
-> --- a/drivers/usb/typec/tipd/core.c
-> +++ b/drivers/usb/typec/tipd/core.c
-> @@ -1973,12 +1973,19 @@ static int __maybe_unused tps6598x_suspend(struct device *dev)
->  	struct i2c_client *client = to_i2c_client(dev);
->  	struct tps6598x *tps = i2c_get_clientdata(client);
->  
-> -	if (tps->wakeup) {
-> +	/*
-> +	 * Mask the interrupt before the parent I2C controller is suspended:
-> +	 * otherwise a still-asserted level IRQ keeps re-entering the handler,
-> +	 * whose register reads then fail with -ESHUTDOWN, producing an
-> +	 * interrupt storm until the noirq phase globally disables interrupts.
-> +	 */
-> +	if (client->irq)
->  		disable_irq(client->irq);
-> +
-> +	if (tps->wakeup)
->  		enable_irq_wake(client->irq);
-> -	} else if (tps->reset) {
-> +	else if (tps->reset)
->  		gpiod_set_value_cansleep(tps->reset, 1);
-> -	}
->  
->  	if (!client->irq)
->  		cancel_delayed_work_sync(&tps->wq_poll);
-> @@ -2004,12 +2011,15 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
->  
->  	if (tps->wakeup) {
->  		disable_irq_wake(client->irq);
-> -		enable_irq(client->irq);
->  	} else if (tps->reset) {
->  		gpiod_set_value_cansleep(tps->reset, 0);
->  		msleep(TPS_SETUP_MS);
->  	}
->  
-> +	/* Balance the unconditional disable_irq() in tps6598x_suspend() */
-> +	if (client->irq)
-> +		enable_irq(client->irq);
-> +
->  	if (!client->irq)
->  		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
->  				   msecs_to_jiffies(POLL_INTERVAL));
-> -- 
-> 2.34.1
+[=E2=80=A6]
 
--- 
-heikki
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 // CA=
+ST: Casting from `usize` to `u64` never overflows.
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 secto=
+r +=3D copied as u64 >> block::SECTOR_SHIFT;
+
+If it always works, can't it be written as u64::from(copied)?
+
+> =C2=A0=C2=A0=C2=A0=C2=A0 /// Copy zeroes to the current page of this segm=
+ent.
+> =C2=A0=C2=A0=C2=A0=C2=A0 ///
+> -=C2=A0=C2=A0=C2=A0 /// Copies=C2=A0 `PAGE_SIZE - (self.offset() % PAGE_S=
+IZE` bytes of data to this
+> -=C2=A0=C2=A0=C2=A0 /// segment starting at `self.offset()`. This call wi=
+ll advance offset and reduce length of
+> -=C2=A0=C2=A0=C2=A0 /// `self`.
+> +=C2=A0=C2=A0=C2=A0 /// Copies at most `max_len` zero bytes to this segme=
+nt starting at `self.offset()`, and never
+> +=C2=A0=C2=A0=C2=A0 /// past the end of the current page, i.e. at most `P=
+AGE_SIZE - (self.offset() % PAGE_SIZE)`
+> +=C2=A0=C2=A0=C2=A0 /// bytes. This call will advance offset and reduce l=
+ength of `self`.
+> =C2=A0=C2=A0=C2=A0=C2=A0 ///
+> =C2=A0=C2=A0=C2=A0=C2=A0 /// Returns the number of bytes written to this =
+segment.
+> =C2=A0=C2=A0=C2=A0=C2=A0 #[inline]
+> -=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self) -> usize {
+> +=C2=A0=C2=A0=C2=A0 pub fn zero_page(&mut self, max_len: usize) -> usize =
+{
+
+The function name would make me think that this zeros the entire page.
+Maybe a different name might make sense?
+
+And what about max_len =3D=3D 0? Often API functions use that for "write
+till the end"
+
+
+Regards,
+P.
+
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let offset =3D self.offs=
+et() % PAGE_SIZE;
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let length =3D (PAGE_SIZE - o=
+ffset).min(self.len() as usize);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let length =3D (PAGE_SIZE - o=
+ffset).min(self.len() as usize).min(max_len);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let page_idx =3D self.of=
+fset() / PAGE_SIZE;
+> =C2=A0
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 let dst_page =3D self.pa=
+ge(page_idx);
