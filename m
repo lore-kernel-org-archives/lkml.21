@@ -1,56 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415171;
-	b=1Z86/BD4UnO/atmtbz1r6Soj5cPS072x5QXUogG2TcZC/Lnq1AxLLe9lUvFPKwceAumY
-	 ZZ63ET7VT0/a+CgAprldgoiOeB58TaFK75AC2tuldWSSBAfghlfA8oGfoK1KWok6OfvCg
-	 J6c3KXylucDVbHITUc/0d8HWo+B6reoTAogbmniu6I8ZnHHqj/vbtJAyIrITJIhtWe4WG
-	 OGmqrTPwnjZAgVonbsmZ+Xat6gKS8thdQsHTs7eK+5ND+EkOJqLKWYIHmNpB58FEWbHuT
-	 kyJ+xVBChR5mne/+9pUiSLeCw86sjnPcbmG2lenAvJLHk47M6yndYaKUxljzfqcmgDw==
+	t=1796415254;
+	b=WBbRyRm5iPBHb6Ljqxe9iAD8fVXMSiUm32nrjldx0eTlqYsOLTFnC5yOcpSJcOafijwE
+	 7IUXfTgjujcJH28DW9L2iBapM+k6HLkqwWHmwivl+mHFDnZcCNBwJtVeyeSg1eqUU0mUw
+	 TwFsc+fPhz0EEZDEWuiD+wVjOaKHIAzUXZ+U6Xugkky5rbJv95fIa0hFdtnLQWgruszrB
+	 UNnYJDHHwH2gbpBIXHhscgp30FFiBxHu9wnyTKcA7eoZNIF+zHCggbIf0oVXzn/i6XRBp
+	 F0mHEwRrFMq+YAcaQg6DH90Yx+mdilYtJlFwRI+7CALoRCt74B5tZ8tOVn4YffoaC5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bndZ1LFzNbdP99FcKbVUmUcTZP2nmAekFGFnVnLGgBo=;
-	b=sjbW23sJqFXa+vDat+QGwpE91zAK/5j1DUeEIkOGbdKmQFfx37/BHqkx7xPbreQQbZxw
-	 IklsPR2dFjWnunYV45JYdr3CjtKFp0ezk1/hnmo1L2xi5236Jp778xmtLH1ptkUZGOlax
-	 WCpVTUZnbaVgvrpHzds8FVDQMqrur5tSBmR2jxfqkd1uHPIZyq0oEwaZgu20KEs+lNuSw
-	 FKr9dIN5izUZbxuWR/2rzCmvkCOZ5NeSXYyEi31LIkm29ZzzFOXVFGiN9cXcTWFp7O8+X
-	 mN0KmwqZZbKP6R0U7ng2NDJ/o0IFE/6H3an0/8EY82o//hDvbDkCXSRd7J8Nd0QHDNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415254;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
+	b=4KhBiKU9Moiu58ZoAYpAKQv/EpvgoXUVwjFgMpu5q5WTlN7GyQ13iE9jWgg9M8Plqjdg
+	 cu+8Tsx45XqVOhs09cHwNhWslCXVRzgz4s6FcuPZ7xmysB2xd9krJ6NLSMor/JYfJxi+u
+	 kqpUycClNaza6OC3h3GpAevFK4104PmQEUEp+4ienKdljZbSqRJrKzGeuA8g4mGHpmKQm
+	 ynyBTCzxmRjWCqoZ3HyzJrSVR3GxoW0SxUJXr7/Q6AY0SEobl1KQxGjDBlkGZPTQ8M3mD
+	 8avoJy0sJ0jokx2kTzyaGbguULVuFE/7yXbrsteLqQT3AGKatb6hiGx67KJJMsiC6SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOtAZii+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C48F606A322;
-	Fri,  4 Dec 2026 20:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE52F606A322;
+	Fri,  4 Dec 2026 20:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE52F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOtAZii+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 945BE1F00936;
-	Fri,  4 Dec 2026 20:12:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415170;
-	bh=bndZ1LFzNbdP99FcKbVUmUcTZP2nmAekFGFnVnLGgBo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BOtAZii+5gRBMCrBWiG/FHgQ84OpiPny4dgCeas0tj/ijp19r7W9t40sc0MhGiYsv
-	 ott6V1qlqOOK1j1uZPJusFFEFMbPO/McTNOhjd93TNXwLvpDY3DfuZzlLoMXoQ1gjf
-	 Eg7OKmpMYSA7X91kLHAkoJYWIenMLVWaT7vcyjAVZjFPGVm4sJzLaJXvXIy9iIo7s+
-	 4T75eTNGgE6T8zfyq4BenEyWULga/+OUE9nKSfVt80LAo3ff8p7wVvq57Ftab/rftw
-	 TpZ89oo5npDmycfikOj8KfGaeBNmvgoymGNENFXN9BA4m8bnH6vOG5liYZdBrwo1WP
-	 Jhmz596VGF97w==
-Date: Fri, 4 Dec 2026 20:12:49 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] KVM: x86/mmu: Don't sync cached roots created for a
- different MMU context
-Message-ID: <axMesjR7Nv0fzcS2@google.com>
-References: <20261013231728.883001-1-yosry@kernel.org>
- <CAO9r8zOnLJdXtCmMaft40W-RrO9ZrOQmpQEPVUoAjbEDhxAwvg@mail.gmail.com>
- <axMS4khcuVeWWEAG@seanjc-mac.roam.internal>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796415253; x=1827951253;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
+  b=GScwYSMuerwq1UVTdmqdXqk3zZr++wO2ngqpQWdII6DaNxxrHs240fig
+   5UBXolVolSWeBWH8E6ASnlTJ85N5y6EX8RlesUlQlttjSVje1TLS8HGEv
+   GZPDxHV6nx+wUIAK/2IhyTQtXWtZqzTdYtH/sm+WrkBNsovpk0Awez4WY
+   E6gSy6saWwu7xVAPYoYcckYZQke7yhmSa+8lIAqgnpJdCNOXoLtUC3f9O
+   9yT8osIx8X1HHm+w/6OIyMrdvcz3IJDfslph5ScUsWkxx8huLqK+HZdkb
+   36J75/EY0x2KMv5lJHcozp72iOHLwfW7XQIHGGzwSGEAwfI6Zed75+PjU
+   g==;
+X-CSE-ConnectionGUID: fsPYeR8xShWy8gicUD074Q==
+X-CSE-MsgGUID: CHrc7TrtTfemPkr5AW/Qjw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5307080"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5307080"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:12 -0800
+X-CSE-ConnectionGUID: uNYUllRARE6VxRWmDjSADA==
+X-CSE-MsgGUID: 8DPlWNA+QrOHzmwnUMF81g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14359523"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:00 -0800
+Date: Fri, 4 Dec 2026 22:13:57 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Message-ID: <axMfBTJPg9srUTrW@ashevche-desk.local>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+ <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+ <axMcWBgx--Hh6GZm@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +122,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <axMS4khcuVeWWEAG@seanjc-mac.roam.internal>
+In-Reply-To: <axMcWBgx--Hh6GZm@ashevche-desk.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 11:22:10AM -0800, Sean Christopherson wrote:
-> On Thu, Dec 03, 2026, Yosry Ahmed wrote:
-> > On Tue, Oct 13, 2026 at 4:17 PM Yosry Ahmed <yosry@kernel.org> wrote:
-> > >
-> > > When invalidating an address, KVM walks and syncs cached roots using the
-> > > current MMU context, but cached roots may have been created for a
-> > > different context after a nested transition.  With TDP disabled, this
-> > > lets a guest trigger a BUG_ON() and crash the host (see patch 3 for
-> > > details).
-> > >
-> > > Patch 1 downgrades the BUG_ON() to a WARN_ON_ONCE(), patch 2 is prep
-> > > work, patch 3 is the fix, and patch 4 drops a TODO that isn't worth
-> > > pursuing.
-> > >
-> > > Sashiko flagged the issue while reviewing the INVLPGA emulation patch in
-> > > my nested SVM TLB series [1].  The host crash is easy to reproduce with an
-> > > AI-generated repro (with TDP disabled), and no longer triggers with this
-> > > series.
-> > >
-> > > [1] https://lore.kernel.org/kvm/sashiko-outbox-163479@kernel.org/
-> > >
-> > > Yosry Ahmed (4):
-> > >   KVM: x86/mmu: WARN, don't BUG, when walking a cached root with a PAE
-> > >     MMU
-> > >   KVM: x86/mmu: Drop for_each_shadow_entry_using_root()
-> > >   KVM: x86/mmu: Don't sync cached roots created for a different MMU
-> > >     context
-> > >   KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVVPID
+On Fri, Dec 04, 2026 at 10:02:46PM +0200, Andy Shevchenko wrote:
+> On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
+> > > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+> > > On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+> > >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+> > >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+
+...
+
+> > >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> > >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> > >>>> +        return -ENODEV;
+> > >>> 
+> > >>> This is a hack. And it's even indented wrongly.
+> > >> 
+> > >> Do you have a better idea to avoid using duplicate devices?
+> > > 
+> > > The commit message is poorly written to advice anything.
+> > > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
+> > > Can MAC case be enumerated differently? When the SMS driver is not compiled
+> > > this one is still in use, why is it not a problem? So, there are many unaswered
+> > > questions...
 > > 
-> > Do I need to send a new version for this?
+> > On Macs you can get battery and adapter stats using both ACPI and SMC. The
+> > SMC reported values are more reliable so we developed a driver for that. But
+> > if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
+> > other from SMC. So we need to disable it from ACPI.
+> > 
+> > One way is to simply check is the device is a Mac and disable ACPI
+> > permanently. Other way is check if SMC is compiled or not. If not, fall back
+> > to ACPI so that we don't loose battery.
 > 
-> No, just give me a comment for patch 1 I can squash.
+> Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
+> Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
 
-This?
+Since we have already acpi_quirk_skip_acpi_ac_and_battery() quirk, perhaps the
+proper place is to have it only in utils.c and apply in sbs.c via a call to
+acpi_quirk_skip_acpi_ac_and_battery(). Would that work?
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 0b78c56f771b7..9289c7cd836b3 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -2576,10 +2576,7 @@ static void shadow_walk_init_using_root(struct kvm_shadow_walk_iterator *iterato
-                iterator->level = PT32E_ROOT_LEVEL;
+> > I understand the issue with commit messages. The author's native language
+> > isn't English so he is unable to communicate properly and thus is using AI to
+> > write the messages. I'll try and help him here.
 
-        if (iterator->level == PT32E_ROOT_LEVEL) {
--               /*
--                * prev_root is currently only used for 64-bit hosts. So only
--                * the active root_hpa is valid here.
--                */
-+               /* PAE roots aren't cached, so only the active root is valid here */
-                if (WARN_ON_ONCE(root != vcpu->arch.mmu->root.hpa))
-                        goto error;
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
