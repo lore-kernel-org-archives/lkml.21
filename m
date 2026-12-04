@@ -1,110 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410972;
-	b=YEwWfz6VZrMMjK2uc1ucnTPlbczVSyW6kfGSy0TzXSSdyAjOkOQVm7OCjW9dQzz2FMwu
-	 pTz2buHGePws7OKh8sziJpcUTk+EAM2IK5F4HS5aR4b11Q3auS3KrgfOu2oBC5yVLlmaa
-	 Dt3+d43fwnzZt6+01OVL8E/0HHkHPH5eqzeBhoY9LebCvVupXFIEMfFNvkGV3V3PvnCZ5
-	 kCefL/2ZwQQLfUMlMOI1Z+IWnWy89UXb3dcn56TnlXQ7KoqbBaNAYFGtaCzK89j1Bm2G2
-	 4t6RTPnygtcSSiPPmkwAhjoR6gxiW51y9L2cBJ/UcG9RJfQNnBuiAu4G9fqtvfJf5nA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410972;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vFdS+0tBmPS1LZm4IT8offRmVelSVElRMTejdsnn55E=;
-	b=tCtYLNUsBJEK/N3QSVg55hlHq8S7+X67slocxjk8Q4JVDoLXbKh/4GareyIHaPGpaAm/
-	 XD5+7JhmDOvhDRzUMCNZqNHp+MWOBNo4OluWWN3oDaE3TnmKpKwcBxiUDppSosx8FTQ/p
-	 g/Zbl9dS5YT/r9qmZhWdm39CLJQ1vggoQAOM2il3/Gw7jkPkGitw2/RFH7vV01i5ErQVf
-	 VsRmdgzGTQIJhbJIQFmkK+xTecvuW+s6T+uuVYb4k1UsbSgaEOYA8XkCeF62UlLgnbUMM
-	 Rpfha32o4dw0kVTVAJOTZNC0m2S1W93pIOYKJ2AY4ztOBqWtBSeq58AfWRVLKE707/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cH5B9dpw;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796411048;
+	b=axFB6U+JEG4h5/sM04d9AoRlwTI9UCzF2lO7qqaKH/FpzTNWsagdMI4mr8llmWN9L380
+	 Lt7Qm/OGufC9vtJN+QxuBFDGOBU7tjHS8ZXCgNdQsRPrh8dLEmNnelUtjc3h/BdH3wAsd
+	 jNiinhic0ptPH+J43oT9fCpmRJo2yf7nTuqH9dscf81ZFFgabMwYkXXOYEzGZ0KP7eqP+
+	 JH4EmxQPVyuEZLLvczN9Ptl/Q0EoRWHV1NXsl3LT38e6Bc0PUS0ZO76KE/o7o9F58SKov
+	 Y8JyUfQfNlrX6K9IRbdJjhwnxMjeEfBZGhnw/2fv359+O/3VQe3aZP9EEu6pn26ZUqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411048;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6aJRXjtcXFYJ9FHC4UApyWlx9mXgmWzRCFvyghAL4as=;
+	b=yD3bNDF5k4J71HsFv8X/i/hruNCsD1VPujO3BEBM9e7sm9aRwD/LfgNzhxX5X/+c+TOS
+	 Z0hC/1qFlPNZSbynN+bafCvU9AylNO+WWAEYQ8RmIaxIRecVv2jP8fvYuDHUtCYbI8+K0
+	 JyivI8nIC7fDhDzX9ddJJGMtLG+CwyJgVdzd6y08gubbjjAaQAUZHK1tbmp37RrOFL3eC
+	 90sJ5e9x3giDd+KO5XJMaXbOxcrh88pRvzJ20ELzyMQsEysMbMxCb/Lq+q+0cBNfBVSCP
+	 Vvq5pZpLcX07N96kBWb0eMNE/x0NTI3wdU2VRT1/gNRIbziDmSvZYWRIvm++KrGnIYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e+a9oH+G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.30
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012030.outbound.protection.outlook.com [52.101.43.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4A3606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4A3606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AD7606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AD7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cH5B9dpw
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38699cf08dfso1663321eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:02:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410969; x=1797015769; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vFdS+0tBmPS1LZm4IT8offRmVelSVElRMTejdsnn55E=;
-        b=cH5B9dpwvj8ICR7B47D5kEyrI/NX3MIbf2birX4Nx0EagTu2/rQBmJXtAsRyfYqO6N
-         F/nzuUtAGL9Tyzu6srw3LM7pomBSk6ZcU+QK5Xx+7Gd3BP4E33swxQx2PHicWNSAZIyO
-         QutS7CXGdSW1NpBrDnmNqa9HYewznju3rI0/aMVVCcrT8KBqNmPksJALIE+/59K+6JDS
-         pqE7+H8LMgNoD1s1uwfzv9YjsTghB2tv/IzRZRJ4ARYEa4SRtzacbhuQNW/RSt4UdgEl
-         8lCIBigygsG9HLLLRtj3/J01K/V8irRJEQzjIa+b1AtBkbiDWjyUpA4+HJ1Y+MPqOvYy
-         Yg6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410969; x=1797015769;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vFdS+0tBmPS1LZm4IT8offRmVelSVElRMTejdsnn55E=;
-        b=zDG31RL00LtAI9mE3zYs46Km30AKu60MKdzoPeIiZCm/60Wl9/94zLUnO/svJ7LmI4
-         3hj9EKgLLezJqVOlZjv+QOeoXpqiz9rB/Of7RDCkg5R9r7w7LdjeznA10wSbHa07cIGR
-         F95Jkl7PxOxsB0ptaXIGFDsCuJW/ysPENixIH/S2jiqR814iTfSF465p2m1qfCByJKwj
-         anCYJt2DItambiPnwyp9GQl37utgQrgAdT+JLCvyJX5nLQNrlxDHvyCoAasc6ekUaGuK
-         cjrQCP37QkX6V/Tl+z/+7NKd/koNvZwm5HV4EqO+GvqK9UQY+hhIUtNUajX4KKhMCxHo
-         TiSA==
-X-Forwarded-Encrypted: i=1; AL+hErEgDOdGZNi9Kz4xQ8mY4djOMT2j6KYiME/KNbYJznDXT5g7g/EXiNJCbVrw4BX+V9lRqen2bG6HElxr5Qk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx5udIxJhkaNyZbHLODRY+V812L9TVDnOLoRT6FmReCt7JlLp1
-	5+8/VvWXO1Su4hYnxF/5aQr2CsL222llMG/k7D36CHlgUcK7q//LtVzM
-X-Gm-Gg: AZFdTZejMSFZk9vMk52wBK6egtHliGsh8dMtP7aJsNH1D7gAxoCtmT5JsLUEh1UPDkF
-	UV3CfzqVve/V7tVV71hK5DbOZRqWAK6nE11H5vg0qHQ1RE5AvXvAWqNcu8hNEdxGsvEVQLGfPEU
-	uDxpWlpOfTfDEjJxCjaCp8FTkOJ2e/Ir++uhAQ9+DSsS/g+WAay4lUBnvZK92nB3b/a8t9akh5b
-	Wy0hXA/4iSKYnbYXB+UnWHGM/035+r5TVH6qH2lLPST2HHMjI5u4ZbMMmZFlutU9rYlVfHHtKbE
-	Tpbyvpg3UCQ4pJ91BxmFErBGiGVAg4o5bcJve302Fm6wvxBVHYKyWl3SOD8N8DNdbmLRSRb2Duw
-	306ZVl+EyslyZCFVEJAr0c/AEln496gSQiC6TAB3Bgg7X5xf0fsREvF7iu9Yf28uafww/SvLncb
-	92EhjTcpaIxSOfp1Jo0RXXJI9HwYahfgyMf7Ev0CPsnRym1GbotTvmGrtJBgca1swOgi/qTrl0G
-	7Kt6zi70FpzFtrx6wlfv2B5EPIIc9sbeBB+k6E7VyfhVpCsVT4kOfyG7tJNaoyODIsDBaMbvy6+
-	cvVz8Ricnrll/MRXeO137yM/iz09XFccjLmA8mj9iu6B8Rhq1SBzmLligaesCRuVBrWxofRjIis
-	PVL8VckYwdsPZXmL6pmieaW1MMzgd
-X-Received: by 2002:a05:7300:828c:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3875216e324mr2442031eec.28.1796410969307;
-        Fri, 04 Dec 2026 11:02:49 -0800 (PST)
-Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:ac2:3b38:fcf4:51a7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm10616966eec.25.2026.12.04.11.02.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:02:49 -0800 (PST)
-From: "Hemendra M. Naik" <hemendranaik@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	jiri@resnulli.us,
-	jhs@mojatatu.com,
-	shuah@kernel.org,
-	donald.hunter@gmail.com,
-	ast@fiberby.net,
-	toke@redhat.com,
-	liuhangbin@kylinos.cn,
-	j.koeppeler@tu-berlin.de,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	vishy0777@gmail.com,
-	tahiliani@nitk.edu.in,
-	"Hemendra M. Naik" <hemendranaik@gmail.com>
-Subject: [PATCH net-next v11 4/4] Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
-Date: Sat,  5 Dec 2026 00:31:43 +0530
-Message-Id: <20261204190143.633361-5-hemendranaik@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204190143.633361-1-hemendranaik@gmail.com>
-References: <20261204190143.633361-1-hemendranaik@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e+a9oH+G
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZHBcJOFnceNKWYJz84B8ORYE72Yzl84jJREcCzEsinHnLsm2x6uF3zBCGijVile/c+uhIboAUpm5DbgOmCluAYb2oAbVM66A4Mj8Pr5K6rjJZebw/XJ/IgU/RJuXsFK+M3NoEKjH4Ql5DVTjBAeZOv59B+VVijNy58/PlaPtd4Qe9DCFy79Ren7QZYZpbmw0c/F6caWsgE4OF2VGwJMfjjzCtXLIEu5ovUQ0bMjbpvOTrSr9yLL3++HMYjqqZvaqfC3U2+kOkbkhT/x4Vjov+1lOEz9FTrVOfcsGGO/FLag38kYxgQYlxoHKLydeoWynv7oS4iYOnnSHS88OzevG4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6aJRXjtcXFYJ9FHC4UApyWlx9mXgmWzRCFvyghAL4as=;
+ b=PNnfAihcsUOz0KeP0OTEaUNmt7GjVGAenmvhPg3RaVcu/L7T5NmX64PYu8UHgxH6grTXQl1DvMIyTkldIHnZS6CLoVbzvnnMxGqCsxSKexZVkVE15JGYeIKk4Bv+dj2BebQLBZs5irZUFtpdxOgnowUUVfIy500qBbojPDbwaAG76Odt8Wy9UmMXPKmtj7K5OAPKKgYmAIEDHE+fizyghqVymeXWqRW11M4Qpq8pzw2ch7Mmo7XleE2kaiSm06ZfAbzQqG+oB9KO7bEFr6ETxgZ/MovNMr1XAjAOWfaJr2pQoecrrVi4uJ8J3YSBnQu60+I+wU2B3w69BsVZWaU9hQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6aJRXjtcXFYJ9FHC4UApyWlx9mXgmWzRCFvyghAL4as=;
+ b=e+a9oH+GL6ZEf06VD2i7Kt4IEhWXmHwTczzeZqsa5zsReuBKlfgmjRAmIHfaN+cw/+45wKG+4cgu25HMSSqRwwHmGUuLld9hBA8Y8vfqhfzes56/PlMrRMSYBOwEN6R3RLJkbwO7BaERd9QFD0t06HSBOO5hLARhZRpwPZ1OWMU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CC6PR12MB857392.namprd12.prod.outlook.com
+ (2603:10b6:170:204::17) by SA3PR12MB706199.namprd12.prod.outlook.com
+ (2603:10b6:806:53c::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 19:04:06 +0000
+Received: from CC6PR12MB857392.namprd12.prod.outlook.com
+ ([fe80::9e09:3754:6864:b256]) by CC6PR12MB857392.namprd12.prod.outlook.com
+ ([fe80::9e09:3754:6864:b256%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 19:04:06 +0000
+Message-ID: <e15f3b04-77be-41c2-af01-84d2e6a38425@amd.com>
+Date: Fri, 4 Dec 2026 14:04:04 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] drm/amd/display: Document the union in
+ dc_probe_status
+To: TAKANO Mitsuhiro <takano32@gmail.com>, amd-gfx@lists.freedesktop.org,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Thomas Huth <thuth@redhat.com>, Weijie Yuan <wy@wyuan.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261123122226.4101191-1-takano32@gmail.com>
+ <20261123122226.4101191-2-takano32@gmail.com>
+Content-Language: en-US
+From: George Zhang <george.zhang@amd.com>
+In-Reply-To: <20261123122226.4101191-2-takano32@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0228.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:eb::17) To CC6PR12MB857392.namprd12.prod.outlook.com
+ (2603:10b6:170:204::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,138 +103,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CC6PR12MB857392:EE_|SA3PR12MB706199:EE_
+X-MS-Office365-Filtering-Correlation-Id: c9692693-7b53-467f-6399-08df52395e4a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Aj5OznGK6nXl5eZTTS4CI9yMLa5wVrKPMXU25IuWa79TOPF1DTI9Ys4A20Hb66PPkaznKRe1VYf+Zx96OAwxJLk4zVZwdX1P2iTwdxFyqf6k5LxeuBgy/dd9SS3MJRPWdpLko8g1gWf2ojZdUZjfc5QRZhZjYSVpug9syp5HvTlDE0a7jnw3Ft+yEbwffjLpao+QTseSuXuGjjRW7I0sH1U0GeicBm8h1nUsZsRaCM0BnNt4IBURrG2WgSQgF21rX5fmqXZ1U1J6frjXNJ3nQiety8qgENvQbqWT1DuzM1EI52La265hy6tozp+Q2BV/WELB85vf6nWpdX983OFlSJoE9fWQXTkzmlfn/9qxHlYsfyBOQhBg1gxhrGKbr/5bQyze0t8zqH4jTf4gWLJLCG39dDPxfTL403H/rXmDUkaWOKUiwB22wraJCSpUptbWenNGE2KdvxvoF91YDVncOzdjcSdJXgTXwlwNLlCECUg+Uye/EHAtTvzSsSpxdlVC5lbxmn3bgfnACGaPsikd/R0Jl6uNiaPpLP34RLnSFZapvsq1CfLs8Qun5AuUrhq2KUetb7D4rcDVmPKEMvZgyTf/CaTDnYsWtntTgC7nCyokULznvZt7dpXlAtMP2u5xx67roxQ4yLxuCfFfQvP4b7znGmpruGbLIrXPpoAKSwQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CC6PR12MB857392.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?S0lyYTc1Mlk1SkhoNTB4LzZKQUxsV0RDTjJra1lCTHUzK3ZWeGtFYXdQTFZw?=
+ =?utf-8?B?Mi8zQS93L09DTERuOFBBVkE1eE9tL29PTEp0OGVYKzN5Uk10SG90TGNGRTBr?=
+ =?utf-8?B?UFZlN2lVaXhTY0d3T1Y3VEtVNktDbFRONkZ5ZFU4WGIrck5WU0R5aStqRnUw?=
+ =?utf-8?B?SWtjTWh5Zk50T24zRUg0bC9ZYkRTejN6aGVXdEU0dG5CNmJFZFRZU1JnakRy?=
+ =?utf-8?B?RzlTMVpEU1pON2JYdWxLZzZtODhWQ2JPTHBoUkVQTEUvL1l3UWxXdVJ3ZWlY?=
+ =?utf-8?B?Q1RDckdhcmt1Y0pjcDJiUXFMZkhGNVYzSEhKZURINFdTRDFQTVRaWGpBdUNr?=
+ =?utf-8?B?Ny9UNHB4MlVjaXJCbVVqMFBiSG9ycW1XbXZnVEhkOHpzZnZjRWVZb01sVFMv?=
+ =?utf-8?B?RFl3U2NQSE93cmw5NDVUdVJHRWQvUXhmMThzY0pWWDFzNzNvaVA5ZHR0VEpI?=
+ =?utf-8?B?YWUzaVR4NS9RQ05mYmNCSFdQODJVemkwL1ltaldIVTY2azdWaGZnN1c3Sm1P?=
+ =?utf-8?B?clEwMHVkZzVxYVgwKzF3RGpCWHc5RktNODMrRFdUQkNVSm0yTWhoU25GUGdJ?=
+ =?utf-8?B?dUNpUk1Bd0QyU2FZZjVwRDNFaVg4c0xIVHZMRXVzc3BMTU9EeVNuSUJXRHJw?=
+ =?utf-8?B?OW12V3FVdzVlUVhwMG5iL0ZIUnRGZUtyWFlEM1pJNWJCSHN2K0xxZFVNa1JU?=
+ =?utf-8?B?UzVia0s1Zk9HeDQweHdlb2JzdnY0S2hiNncycENJWDJLQnhrRkR2eXRLb09p?=
+ =?utf-8?B?NmdvSFZiVWtVYUNiTUF1MG9vcHhaWXZHQTFwVjlVaitVWHNZb0tkcU5GWFNN?=
+ =?utf-8?B?RlBTWDJNVFR0MEdIdnJYWTVEY2s4T1QyeXc5RTZYT1RFSHBhOWRLVE9JN2ZV?=
+ =?utf-8?B?QXkrd29CdnBzMmdtMEVPQ3F2SW5LVkZKbmhnSkdMNGF2TGZwL2Zkc0NKanJi?=
+ =?utf-8?B?b0hwZTBwRDhXSEFDMFRuQkR2ZHJiR3hNU2JpVTRpSG5zZ29HSlRlWXVRSHFC?=
+ =?utf-8?B?WVJzU0syZ20ydHBsY3MzTDRTenYxa0JFSHU4Z29LTUt1bjJHa3c1cFBhU25X?=
+ =?utf-8?B?enRaeklwYjMwc0ZGNXJBRnpTMTZNNklGaDJId2xKcHZMQW1vbllVVjc4cUVo?=
+ =?utf-8?B?TjVoeXhJaUdzWTROR0NSdkJXWXptY1dFZjE1NnRXaGswOUp0YXIyNnZML282?=
+ =?utf-8?B?TkZJYmprUHphUGtVZWhJaFZjS1ZubWVJVkNCdnpTdzIwYXUydTBzY0lWczg3?=
+ =?utf-8?B?cmRLYlU0dG8xK1pMQXcwWm4vWnAyQk1sVE1DSTNtT3M1MnhnTGpqYktOVzdJ?=
+ =?utf-8?B?Zk1UTGNyLzNmbmFva3BkZ28xZDl2c01vQUJNMEhZUmRMSFNpWS9UbER1dWlF?=
+ =?utf-8?B?cUJWbXh1c2ZsaDI3eE16dVJYRy8zNVlnUzc0UGJ1RHRaaElnemljUE03VkVp?=
+ =?utf-8?B?Z055bHU1NWV6eXM1MWxYdUZwQzVvMVhEU1RtdTkydzdkcG9iQ3JUQlN6M3Br?=
+ =?utf-8?B?RElxMEdlZ0RiYUEwa1VTWjkvZ0Z3VnlUYnhsSFM0cnIwRlE1VjRtZ3h6MStI?=
+ =?utf-8?B?STF0OWpVMUl5T0dJL01XTEpYbFkzeW5XK2o2QXVUdW1UNmRJRVBMT2V2cXJ0?=
+ =?utf-8?B?c0tleTFRdG1TOFVLYjkvNDhGQU9abkR4QjdMSXEvR2c4VTJEalNJZkczVUtS?=
+ =?utf-8?B?VUM5b09lWFJIMGV0Z3FXakw1Z0pKN2t0cW00Slg1b01xQVZLMzVIZnI3SmpL?=
+ =?utf-8?B?QjF1VnZVQmtCWG51ZElPZnVvemVZSEZadDM2VDM0MXdmaUdFbUNTMWVUb04z?=
+ =?utf-8?B?aFlGam1xeVhyRXdVbkthOGhsREN1K1ZiY2hDQndiblNDMGZIaUlGSmZLNWxG?=
+ =?utf-8?B?dlp3dHN6LzJqN1hkY3BSY1NzRXVCNllNNlY2UGZ2cVU1TW41aDNhaUZSUlNO?=
+ =?utf-8?B?M2U1MGNCM0RiMDhQVzl4MjI3R1hDZHNpT0ExS3VjZVRRS25UMnRRVkJjbFJa?=
+ =?utf-8?B?NUJFOFU2dE1WaFc1eTVUbmRoQXdpTERyVlJXOEtsWHZrZzBLaWs5eHBaeFBL?=
+ =?utf-8?B?UW5TQlFuMHFUSVNVeFpCRFlRb3hKYUxpTHpYZXhrMHVpdDBSNDdRWjlwS0Y0?=
+ =?utf-8?B?b1ROVFRuSUsrQXlPc1lSaTJIckJnVlE3OTJTMldnbDVYdnZDWnJaRDRRd0dZ?=
+ =?utf-8?B?SHUwYmEvdTFwaGVCUk82QUlZV0dpM0RyR25PZCtsVE9lbHBTc1VKWlVOQ05T?=
+ =?utf-8?B?cmdKK25halduM2RYRFp6Z2IwSDdnTVpXa2hUYVFMZndCbVNpbitnclk2RUEv?=
+ =?utf-8?B?QU9iM3FOenJDZVdQNjF1U29nZlc1UE9LK0NxWDlaQkFVUEFDb3hQQT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9692693-7b53-467f-6399-08df52395e4a
+X-MS-Exchange-CrossTenant-AuthSource: CC6PR12MB857392.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 19:04:05.9510
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: egGMxNieZ9mzIvWdhXKdtgvSsqhc5N5AnulPK7r8D6+AkqLDFsTlUkb+OwPdKcz4EGoPG7sBGDwDPm3Rg0z0OA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB706199
 
-Add the tc-fq-pie-cl-stats header for fq_pie per flow (class) stats in
-Documentation/netlink/specs/tc.yaml with its five fields:
-- prob
-- delay
-- deficit
-- avg-dq-rate
-- dq-rate-estimating
 
-Extend the tc-fq-pie-xstats fixed header with the type discriminator
-and the per-flow class_stats fields that follow the nine legacy
-__u32 qdisc counters in struct tc_fq_pie_xstats.
 
-Update the tc-pie-xstats delay, avg_dq_rate member comments to show
-units as microseconds, bytes/second respectively.
+On 11/23/26 07:22, TAKANO Mitsuhiro wrote:
+> [Some people who received this message don't often get email from takano32@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> The members of the union in dc_probe_status are described one by one as
+> @u.bandwidth_mbps and so on, but the union itself has no description, so
+> kernel-doc reports:
+> 
+>    dc.h:2225 struct member 'u' not described in
+>    'dc_probe_status'
+> 
+> Describe it, saying that the member holding the result depends on the
+> probe type.
+> 
+> Fixes: 52771a3254ea ("drm/amd/display: Wire probe commit path into dc_update_state")
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
-Signed-off-by: Hemendra M. Naik <hemendranaik@gmail.com>
-Signed-off-by: Vishal Kamath <vishy0777@gmail.com>
-Signed-off-by: Mohit P. Tahiliani <tahiliani@nitk.edu.in>
----
- Documentation/netlink/specs/tc.yaml | 56 +++++++++++++++++++++++------
- 1 file changed, 45 insertions(+), 11 deletions(-)
+Reviewed-by: George Zhang <george.zhang@amd.com>
 
-diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
-index b6ccc645b0e3..ff71042e31c1 100644
---- a/Documentation/netlink/specs/tc.yaml
-+++ b/Documentation/netlink/specs/tc.yaml
-@@ -894,6 +894,31 @@ definitions:
-         name: memory-limit
-         type: u32
-         doc: Memory limit in bytes
-+  -
-+    name: tc-fq-pie-cl-stats
-+    type: struct
-+    members:
-+      -
-+        name: prob
-+        type: u64
-+        doc: Current drop probability of the flow, scaled as an unsigned
-+              64-bit fixed-point fraction over [0, U64_MAX] (class dumps only)
-+      -
-+        name: delay
-+        type: u32
-+        doc: Current queue delay of the flow in microseconds (class dumps only)
-+      -
-+        name: deficit
-+        type: s32
-+        doc: Number of remaining byte credits (class dumps only)
-+      -
-+        name: avg-dq-rate
-+        type: u32
-+        doc: Current average dq_rate in bytes/second (class dumps only)
-+      -
-+        name: dq-rate-estimating
-+        type: u32
-+        doc: Is avg-dq-rate being calculated? (class dumps only)
-   -
-     name: tc-fq-pie-xstats
-     type: struct
-@@ -901,39 +926,48 @@ definitions:
-       -
-         name: packets-in
-         type: u32
--        doc: Total number of packets enqueued
-+        doc: Total number of packets enqueued (qdisc dumps only)
-       -
-         name: dropped
-         type: u32
--        doc: Packets dropped due to fq_pie_action
-+        doc: Packets dropped due to fq_pie_action (qdisc dumps only)
-       -
-         name: overlimit
-         type: u32
--        doc: Dropped due to lack of space in queue
-+        doc: Dropped due to lack of space in queue (qdisc dumps only)
-       -
-         name: overmemory
-         type: u32
--        doc: Dropped due to lack of memory in queue
-+        doc: Dropped due to lack of memory in queue (qdisc dumps only)
-       -
-         name: ecn-mark
-         type: u32
--        doc: Packets marked with ECN
-+        doc: Packets marked with ECN (qdisc dumps only)
-       -
-         name: new-flow-count
-         type: u32
--        doc: Count of new flows created by packets
-+        doc: Count of new flows created by packets (qdisc dumps only)
-       -
-         name: new-flows-len
-         type: u32
--        doc: Count of flows in new list
-+        doc: Count of flows in new list (qdisc dumps only)
-       -
-         name: old-flows-len
-         type: u32
--        doc: Count of flows in old list
-+        doc: Count of flows in old list (qdisc dumps only)
-       -
-         name: memory-usage
-         type: u32
--        doc: Total memory across all queues
-+        doc: Total memory across all queues (qdisc dumps only)
-+      -
-+        name: type
-+        type: u32
-+        doc: TCA_FQ_PIE_XSTATS_QDISC (0) or TCA_FQ_PIE_XSTATS_CLASS (1)
-+      -
-+        name: class-stats
-+        type: binary
-+        struct: tc-fq-pie-cl-stats
-+        doc: Class statistics of a particular flow (invoked via tc class show)
-   -
-     name: tc-fq-qd-stats
-     type: struct
-@@ -1032,11 +1066,11 @@ definitions:
-       -
-         name: delay
-         type: u32
--        doc: Current delay in ms
-+        doc: Current delay in microseconds
-       -
-         name: avg-dq-rate
-         type: u32
--        doc: Current average dq rate in bits/pie-time
-+        doc: Current average dq rate in bytes/second
-       -
-         name: dq-rate-estimating
-         type: u32
--- 
-2.34.1
+> ---
+> v2: the AI disclosure moved out of the commit message, as Weijie Yuan
+> suggested; no change to the diff.
+> 
+> Written with Hermes Agent, an LLM assistant; I reviewed it and ran kernel-doc
+> on the file before and after the change.
+> 
+>   drivers/gpu/drm/amd/display/dc/dc.h | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
+> index d3c484f45333..debdd69bbe4e 100644
+> --- a/drivers/gpu/drm/amd/display/dc/dc.h
+> +++ b/drivers/gpu/drm/amd/display/dc/dc.h
+> @@ -2207,6 +2207,7 @@ struct dc_probe_latencies {
+>    * @valid: true if a measurement was latched.
+>    * @measuring: true if the hardware counter is currently running.
+>    * @type: type of the probe that produced this result.
+> + * @u: probe result; the member holding it depends on @type.
+>    * @u.bandwidth_mbps:         peak BW in Mbps (DC_PROBE_PEAK_MEM_BW).
+>    * @u.latency:                min/max/avg memory latency in ns (DC_PROBE_MEM_LATENCY),
+>    *                            stored as struct dc_probe_latencies.
+> --
+> 2.53.0
 
