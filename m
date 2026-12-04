@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796418238;
-	b=fllOL246YmTCBKbW8eKUcBhHCEz789aGr/YTqpx3OJ+LYbchavJuehaYQidYbYCqQAb3
-	 I0QLh+SXR+3/YpcfokvnbzGMYn4M+0YtBODkQy7LVpkw9ZlImgz+uLFEputhx4xZgmmCA
-	 ZRFVm5uqx3/5RZ/9CFaxPpgGJsF3i3MTCz3uZAjgsRS9IypE7IiCc74bce5aNIaOlMzBy
-	 2Zd+T+1gi9gdjzOJayzkaF2IRHPDBCHHZqzcaUikik873L5RfYsVA0ZHqEmcZRKfr3xty
-	 e6Dk+I/RqVFm5eJUur059rRPGX9amv4eoRcu+MnyP0ECng3N/ICP+hi6JhE6Cn8SNPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418238;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XTFEGhkCehsA68af0OP3eMKwl1I0qdxPw1PxLJwoXLc=;
-	b=2583cxjJLekYPB9cuR3oPon2+IJfe9V87mE44GgsWOwE2aWeDb8zkEGpbCDeWKKRrBjs
-	 6XXb7O1ZZsQNXhAdKvzWcLGlM4Jb+zNNvpihgA6X0cl9HHsfw9HOhgbzF/8oKe1cImX7O
-	 SPIQ3sLges4usajKGrnLtPLZCKibIM92LkK1ShBsdE7w2ZUVY+vimvTAuDpfOGozuBQBd
-	 eId20IXdDu9HwIR9hCQORM+GM8ta31WfPCsQ0FLnF2nnNzl9yNBDTdtXueIvJdaBlqkt5
-	 v6+9TtR+srM9bF6lkvBztSuzC5hlDKo2vZbZphR7rH1zfERN7XMj4/XuJun1dnHHqmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="nsv/ffD9";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010035.outbound.protection.outlook.com [52.101.201.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796418319;
+	b=4szw3vyyI0p+l7fdd5gRj6paU6MotYjSPju4j0d+UGda9YWtkO+AVqRzuo+tyA1Wyptg
+	 VWsL8ta4wKxIL3mRranj8xMF9y+WZ3Zok9iUNL5gNL7pn7z9RYbVvq9x20xzlavQtmve9
+	 WMlj0+fQYtRnV/MVikSBhG6FNTSIJ+6G0hHofiy8WsoXaLXPJ032NM0XVp8L2ImRcIaSu
+	 BMD8aw/niD/UJ9HReBLvSc5iMWknd4b+3lK2kW2FF7pK8+WRbMoDMwuxMhfXej89vS1w1
+	 lgkRg/47KaLLLz920lCxspcOV6fJT1xFR3pr+mNPVW4EDTxur4fK0W427DERTFBdmqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418319;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kHLwXCvEp7YRlUvQfRFECmwscx+lPpJu819oZBFeI3s=;
+	b=rSrq2uVnJHPNgDzQbbnW17Pht11iiRsgUNm2I0mLPw8W3rJQbW7WI7TdFuv4vDAOMLdT
+	 ITUNUYh8L8JlhlQHHROgEA/PJz0QRvEUipewL/opC36VVwg54WQ+bTKm2WnSeiulyP9hL
+	 EkiNDaY5OGYh3zBCWWj0n+EWsrsbFhfQTEClV64KkdQiuZwYsE3wTKt+XEULiL7gf5lJI
+	 ydY3m+4Tr+BUISQxyNIopUgDlRhlMt4zu9boIKniaXpELWzqFqY8VTPTxXQJLxDzxbcW2
+	 oNA17BylO9HvtbXw1LhMa2DsZqovU0DqtXrHmr00pzIp4/c3mH5a1jS31/AlYvJeTAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=beBv2zCy;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A674606A322;
-	Fri,  4 Dec 2026 21:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A674606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC72606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC72606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nsv/ffD9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VfuOy7M7m2BwJiFBVee7Jz16jl2Rj8OhqDxo3JIwzNwOeHcXWGUtgRbBADLKHxk0GWOl82t/SuCrlPn+vhK+LRNbVyeNpfGvuzfItOmX9/mfm9hUdUiCqiruApRxCTltppc1uVZStrjEu7sQgCEvXvlF6wzubvyUfUoFszZqQEd4LKP+MHJHU58ACa/fN+Aik2T9Wj2fM0hhRlei7RDQjVXT1SDF9dPQ2T2iJA3W+6LotOIlUdJMeSZiBfDUppusov+L0dNia/sX4HiG6dKUcR4GgLuzWeh2jez595AsZA1x1dX90YdN5LooTLDoFwplPIqw7DusiFvI+neU3vTixQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XTFEGhkCehsA68af0OP3eMKwl1I0qdxPw1PxLJwoXLc=;
- b=r8/1wGpBnCyAnXb6r4babSVJRqu8z95hqDg0PNa7YTdwCflhXUTA3Z5jqow03EqUPvABbOkp1Dx4lhxnJjxLHY78/SLfelNENIIgR5F7tM9HPadVwRfdWu+F4NWhEclTRENCu5jmhOhjO0HfF1C+YahEhTJ8r2YsoOXP4AsTuBJeW2GxSSJose5KFKHUy0ZWgDfZX3bTzE9FfLd8T5yx+3qFRws2yIub9McbjYlyN03/Atway2Vu4FaXtyFvnfQsKQpBqdUPw9eEujxccZlC5bbafsOy5OHPOFPZcqq51vGHGsoiwjJUj6Z3jUqqD2V8oNamxD9Y7f0VeVRjBmDRcg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XTFEGhkCehsA68af0OP3eMKwl1I0qdxPw1PxLJwoXLc=;
- b=nsv/ffD9vN5NFia8ldEL9KXXSW48L6xJbX4cOYdztnHJVVYPKTBBtN4/eMfDcN4QVyGfuOzMt9SjUNCvt41A2QE/rlujrnoCIG3T62wU6ABOB6mOtq3US9o0qB9HFUh4kWJBZpxX8CvdtU1w8WW5QbneC5ohBwVAIyxZZaolDms=
-Received: from CH3P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::35)
- by BN5PR12MB9463.namprd12.prod.outlook.com (2603:10b6:408:2a9::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 21:01:28 +0000
-Received: from CH01EPF000BE947.namprd02.prod.outlook.com
- (2603:10b6:610:1e8:cafe::27) by CH3P220CA0007.outlook.office365.com
- (2603:10b6:610:1e8::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 21:01:28 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:01:28 +0000
-Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 15:01:27 -0600
-From: Mario Limonciello <mario.limonciello@amd.com>
-Date: Fri, 4 Dec 2026 15:01:22 -0600
-Subject: [PATCH v2] thunderbolt: Always generate the USB4 host router UUID
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=beBv2zCy
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so1474090a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 13:05:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796418317; x=1797023117; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kHLwXCvEp7YRlUvQfRFECmwscx+lPpJu819oZBFeI3s=;
+        b=beBv2zCyF4kWK12fhxc0/C5Lq/pWTfhIgw80eMTPV3OWKqNcVXV9aHX5ZT8tgMvc/p
+         wWN+LFJhC+I6eCPHIZs4JPanTF2wpxPr2OpGgOAWNmqXP/VfMk2gbdjT7edBEx9orKLa
+         VacAwMU6mrvnph4mWEwUe64VV/oZsxhIEeFGSnbX4xAyj04n/F5tF951MY50bYfOOhg7
+         WIHQW8nOd13sNJLxekztO6Lnyyo76Wdb1VM61DNjyv/G+eqac8hOFBfD860wymsckfYc
+         MIg3sZADluO7X3q45dm4uJqqaihZHB/Aw9xU46x1qhOuTHybw0Mobxd12xVbnzTeK1AS
+         X4nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796418317; x=1797023117;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kHLwXCvEp7YRlUvQfRFECmwscx+lPpJu819oZBFeI3s=;
+        b=aSugCkn11mx4P6XKc0UOBrTJeakIcI25nYM0i1ZL1MuPcczCngC9Ll4Hilm5CMXg0w
+         /+KgKGdOwHnfBlxDxBKMRZ3ZvocinEpUgDEDOeGm3O7+szGwwCI2z9UkMWR2zR566z85
+         V/0eEDv17+WqamntaN4X653oDkSXbUNNvIe3wTpZhRWZAyUH69Y7h/0AQ2myl5ZQrP/q
+         hLbu8MDeAC3dB/k7E3BFmquSFVOBzGhXJfi6nl4kWgZ2MDWzrsWo1ortcCELefhjy5mO
+         wSi9/VKKs01A8XpLc0M9oguvf80ZtyliAFdscwxEynX/M+wHgPnKAxrmU9TpA9PZVMW+
+         N/oQ==
+X-Forwarded-Encrypted: i=1; AL+hErET9lHnHCwBeev4iqGhvAgyhMUTYsvRiE5UuWJxjhFR/y5lRZKraiEWzj1VKV5pigQlap7MfP3YmZo0ITI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkO7dmZEc2NKIj7qQC1/3EnwQNssVY2MeHXwHfXq3j30D1FXzo
+	+bIeFLo3fpzIfu1XWAQqHv4Jtaa9io7DI59IkJXavukMR1ryf0oCR578jjP5/lAaaAA=
+X-Gm-Gg: AZFdTZcf6xdXPIevAEM1yG2is7T44n38b0P3XyUhC3wT+BFCGha7QgSMefoZAF8PoUt
+	HkDFgnnLaoQN7LNxNzOQ2zM29pSixionqqWJnkdmBd8cDsP2pvCam1LR3Xzt82jG6tpFB/vITG1
+	CSvEDiY0KQbrAuS6cheGl0Mbqrr0TeCmWCJRjvTzOOGqUyZ202g/iRSV1kKJdnmNmHYTl78SuoZ
+	E3FWiXT9VUp3eqMxd2Xd0Vl2nfel7bNROx+ZiIilGQ0NEZTrWUVL+pVNut9uxh27zfeFgEi/eT5
+	/iOMazyDNWqsn4FoBDM2K9lylwg8iQoKNcVafbGLnUxZgQnQfBcCr0QwhIchhv5LUaRl0E0buSD
+	fdH55KJWV4NZtbS8sn5GfWop+ND0w1wVGyPyy8grzsDF9wzWi4Y0KvCcKsDL4cm608KJZPDDMOX
+	7D61+Ywi9KSGFbgIa0Nk7rBLVIOyRD1cPk+BBL1AGNYZw15KqS1S6ITEXPGdk/QvSJrTBwuYkTK
+	b3YlKiPNNWEv+CFuJSkPz06q2t+yYnrsJF5BM97cYEGetwXpvuwZ5qrAVb/ewnn1XZks5tw2NKG
+	0jT4jGWfexpzm0qNHN/7MgDzoxUfCSrNUFqqG204hg==
+X-Received: by 2002:a05:6402:510e:b0:6bc:91a2:2d24 with SMTP id 4fb4d7f45d1cf-6bcc1643a4cmr2793730a12.11.1796418316769;
+        Fri, 04 Dec 2026 13:05:16 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616aebc8csm303108a91.3.2026.12.04.13.05.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 13:05:15 -0800 (PST)
+Message-ID: <c2e37660-b33f-4c31-b5cd-268ca20ea167@suse.com>
+Date: Sat, 5 Dec 2026 07:35:03 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,138 +92,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-thunderbolt-v2-1-fc467b34c03c@amd.com>
-X-B4-Tracking: v=1; b=H4sIACEqE2sC/22Nyw6CMBBFf4XM2po+FISV/2FYtHQqY6Q1bSEaw
- r8LuHV5knPPnSFhJEzQFDNEnChR8CvIQwFdr/0dGdmVQXJZCskVy/3oLUYTnpk5U1fOyIvSJYd
- 18Yro6L3Xbu2P02ge2OUtsRk9pRziZ7+bxOb9L0+CCaZOlVHnWtu6VFc92GMXBmiXZfkCzQ+/L
- 7YAAAA=
-X-Change-ID: 20261203-thunderbolt-fb97fb283a60
-To: Andreas Noever <andreas.noever@gmail.com>, Mika Westerberg
-	<westeri@kernel.org>, Yehezkel Bernat <YehezkelShB@gmail.com>
-CC: Sanath S <sanath.s@amd.com>, <linux-usb@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Mario Limonciello <mario.limonciello@amd.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|BN5PR12MB9463:EE_
-X-MS-Office365-Filtering-Correlation-Id: 01a0a5a2-e7f4-4df6-ce6b-08df5249c3c7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|376014|23010399003|82310400026|261102123227099003|56012099006|260925021311599003|10067099003|260925022911599003|260925021911599003|261026121527099003|261021135927099003|261028144727099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|261009223027099003|18002099003|11063799006|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	0EariIpWxkaO1vUjf+pTmQcFcseDcpXBRpQGj6TKmeKCzlPdxmUbaNKPeoZlyAn1525IOPSnYQNnEqQIjjCqAU4ZMg9BYO2oeydIuCiRvd5KzZB0nGYsyEMU+PT5OED51jrqMp77Vb4L9wevyyPyHvG2XQi26PT62EMUetgDF/Q+muhCn4XlsNJAaCgHhOwyIJ8G9vpIMSJeMAKm6O+lhphYFUIzJ4JtcE0rQNpXZPtu60do4eRuOPhoaHupN+3uOim3le4/C13cJHhW9136NPMB3D6ok5zhBxdWJxoHJ0h8KmR2ra7fEGCbnKF8X3V7O87+pncnWC0WoeRLVYRnF61p+hkv0FQEmv3pL0Z3fqzbmoeu13O7FvxKXwkpODNE6ePv1AEqoopb9nD6x3zHRygab2Rmuk8u0BcfoDbPADIWQFXWPNG2jcaFcYGPTWVOpXfnPBc1NFmGc7BI1hnjnxkMF/t3fJcDIt2THdDL33CqAU3LAzgxNrLrQ+1LKbffNHm2QgRHv6SYHXIKXrrk/ro9XmJmrh09E5glUrdeAdvH9tFk1ss6R/gxSxZhUFXBsUbv2DmCD6yetewzAI1PIxCfRbxcKybeXgFGjyKDaOJERd7Fd7NbUrrllgE1StYIlPS+26om/CGncJQ+jUvR+QogEcl5zJO7HtAxwT/AWZw=
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(23010399003)(82310400026)(261102123227099003)(56012099006)(260925021311599003)(10067099003)(260925022911599003)(260925021911599003)(261026121527099003)(261021135927099003)(261028144727099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(18002099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	2nwNulvNjgtVV9KMurEoBwY6H058Joc7XY7ZmhEwbp/nSp9GAsI8YqPzUpAhyrIlKc4koPOoCen4Z6lDCX6/pSWoSkkNi0Lqa7+MK0ZX9LRRf9PjlnUHORl0cF4R0Zlp9Yo5HukKUJsxWVE+IxQffXo0X/PHL/Lab/Lk3S+ns90SHm7Y26sbl5ybs2JHqhjIcAdTDLfjZ3eiSlNRDqR1GXdR9p19+FYAEso7VNH8xxFD3ONRxbE4dTwJwiOlf6xrSo5ZUJPmBg+CUGmc9qNWaWW1htPY6lDfmyNh1eqX581tA5oTe+c2pijEEkZ52xtWV7B5n6SXW4nKTYaudGashawHCZBV1heInmFRwcf8zZpqLD9Ws5/R113fPlbm3JZnJhbfEzkHdWMkUEZx4/O0mqeRS2Xst+xBB9rCfngwxKEoEHsV2xv/jeulnNiqhOz5
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:01:28.0321
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01a0a5a2-e7f4-4df6-ce6b-08df5249c3c7
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE947.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN5PR12MB9463
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] btrfs: re-attach folio private when a released folio
+ gets dirtied
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Brahmajit Das <listout@listout.xyz>, dsterba@suse.com,
+ linux-btrfs@vger.kernel.org, clm@fb.com, mason@kernel.org, david@kernel.org,
+ jgg@ziepe.ca, jhubbard@nvidia.com, peterx@redhat.com, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com,
+ Brahmajit Das <bdas@suse.de>,
+ syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com, willy@infradead.org,
+ jack@suse.cz, hch@lst.de
+References: <20261202041853.4184717-1-listout@listout.xyz>
+ <axFtfUuAluTAYLb_@pedro-suse.tail5790ac.ts.net>
+ <aadde5b8-a825-4046-99fc-985bb1d76511@suse.com>
+ <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <axKGJtCg4ZrHlqqA@pedro-suse.tail5790ac.ts.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-The software connection manager derives the UUID of a USB4 host router
-from its UID with the upper two words filled with ones to match what
-ICM does. The USB4 spec however requires the Domain UUID used in
-inter-domain communication to be generated according to ISO/IEC 9834-8,
-and the host router UID is not guaranteed to be unique either.
 
-If the IDs are not unique then when two of these hosts are connected
-together each side sees its own UUID in the inter-domain UUID response,
-treats the link as a loop and never bonds the lanes, which caps the
-host-to-host link at a single lane.
 
-Always generate a random UUID for USB4 host routers instead. ICM never
-manages USB4 host routers so the ICM compatibility argument does not
-apply to them. Device routers and non-USB4 host routers (including
-those managed by ICM) keep their existing UUID so their unique_id stays
-stable across boots and matches what ICM reports.
+在 2026/12/4 20:35, Pedro Falcato 写道:
+> +CC willy, jack, hch
+> 
+> On Fri, Dec 04, 2026 at 07:13:08AM +1030, Qu Wenruo wrote:
+>>
+>>
+>> 在 2026/12/3 23:58, Pedro Falcato 写道:
+>> [...]
+>>>> When the read completes, the folio is re-dirtied without notifying the
+>>>> fs:
+>>>>
+>>>>     bio_release_pages()
+>>>>       folio_mark_dirty()
+>>>>         btrfs_data_dirty_folio()
+>>>>           filemap_dirty_folio()
+>>>
+>>> FWIW, this sounds like a variant of
+>>> https://lore.kernel.org/linux-mm/20261119-gup-dirty-what-v1-0-236d69f25c24@suse.de/.
+>>> (which I will respin soon)
+>>
+>> One assumption doesn't meet the current code.
+>>
+>>>   - ->dirty_folio() relies on buffers/IFS/etc being attached to the
+>>>    folios. It _cannot_ attach them itself, as dirty_folio() cannot
+>>>    block.
+>>
+>> Iomap is already attaching it:
+>>
+>> iomap_dirty_folio()
+>>    ifs_alloc(inode, folio, 0);
+>>      gfp = GFP_NOFS | __GFP_NOFAIL;
+>>      ifs = kzalloc_flex(..., gfp);
+>>
+>> Either it's already a bug, or we won't hit such folio without private for
+>> the non-sleeping routes.
+> 
+> This is, strictly speaking, a bug. Per Documentation/filesystems/locking.rst:
+> 
+> locking rules:
+> 	All except dirty_folio and free_folio may block
+> 
+> I think currently, de facto, it's not very likely to be hit[1]. Mostly because,
+> for writenotify filesystems/VMAs, you'll always trip over ->page_mkwrite()
+> (marking the folio dirty), and cleaning will always write-protect it before
+> clearing the dirty flag off the folio.
+> 
+> [1] I _think_ there are ways to hit it, if you go down funky folio_cancel_dirty()
+> paths.
+> 
+>>
+>>>
+>>>>
+>>>> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
+>>>> touch any btrfs state, and the next writeback calls folio_invalidate()
+>>>> on a folio without private, triggering the above ASSERT() in the
+>>>
+>>> ? why is writeback calling folio_invalidate()?
+>>
+>> If a folio is beyond EOF, we have no need to write it, thus can go
+>> invalidating it directly.
+> 
+> Why would you not rely on truncation itself to invalidate it?
 
-As a side effect the host router unique_id in sysfs and the MAC address
-generated by thunderbolt-net (derived from the local Domain UUID) now
-change every time a USB4 domain is probed. Update the ABI documentation
-accordingly.
+The truncation did try to invalidate the folio, by even removing the 
+folio private.
 
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
----
-Changes in v2:
-- Only randomize the UUID of USB4 host routers. ICM-managed and other
-  non-USB4 host routers keep their existing UUID (Sashiko)
-- Document in the sysfs ABI that the USB4 host router unique_id is
-  random and changes every time the domain is probed (Sashiko)
-- Note in the commit message that the thunderbolt-net MAC address of
-  USB4 hosts now changes on every probe
-- Link to v1: https://patch.msgid.link/20261203-thunderbolt-v1-1-347b359ad963@amd.com
----
- Documentation/ABI/testing/sysfs-bus-thunderbolt |  4 ++++
- drivers/thunderbolt/switch.c                    | 21 +++++++++++++++++----
- 2 files changed, 21 insertions(+), 4 deletions(-)
+But the folio can not be removed from filemap because it's pinned by the 
+direct IO.
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-thunderbolt b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-index 4c954cb6b5e41..f0f7302613267 100644
---- a/Documentation/ABI/testing/sysfs-bus-thunderbolt
-+++ b/Documentation/ABI/testing/sysfs-bus-thunderbolt
-@@ -192,6 +192,10 @@ Description:	This attribute contains unique_id string of this device.
- 		newer hardware) or based on UID from the device DROM.
- 		Can be used to uniquely identify particular device.
- 
-+		For USB4 host routers this is a randomly generated
-+		Domain UUID as required by the USB4 specification and
-+		it changes every time the domain is probed.
-+
- What:		/sys/bus/thunderbolt/devices/.../nvm_version
- Date:		Sep 2017
- KernelVersion:	4.13
-diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
-index 8899fea713ac2..a693cf123e71b 100644
---- a/drivers/thunderbolt/switch.c
-+++ b/drivers/thunderbolt/switch.c
-@@ -2873,10 +2873,23 @@ static int tb_switch_set_uuid(struct tb_switch *sw)
- 		return 0;
- 
- 	if (tb_switch_is_usb4(sw)) {
--		ret = usb4_switch_read_uid(sw, &sw->uid);
--		if (ret)
--			return ret;
--		uid = true;
-+		if (!tb_route(sw)) {
-+			/*
-+			 * USB4 spec requires the Domain UUID to be
-+			 * generated according to ISO/IEC 9834-8 so never
-+			 * derive it from the host router UID. The UID is
-+			 * not guaranteed to be unique either (it can be
-+			 * left unprogrammed) and if two hosts end up with
-+			 * the same UUID the inter-domain link is mistaken
-+			 * for a loop and lanes are never bonded.
-+			 */
-+			generate_random_uuid((u8 *)uuid);
-+		} else {
-+			ret = usb4_switch_read_uid(sw, &sw->uid);
-+			if (ret)
-+				return ret;
-+			uid = true;
-+		}
- 	} else {
- 		/*
- 		 * The newer controllers include fused UUID as part of
 
----
-base-commit: b8a56745a38d34f9db9723f7d0ef8ab10c0eabc5
-change-id: 20261203-thunderbolt-fb97fb283a60
+Did you mean we just skip the write, and let future truncation to 
+invalidate it again?
 
-Best regards,
---  
-Mario Limonciello <mario.limonciello@amd.com>
+That also feels a little weird, yes the folio will eventually be 
+truncated when evicting the inode, but still doesn't feel so correct.
+
+And this also means, we need to manually copy the invalidating handling 
+to release reserved space, just not try to detach the private.
+
+
+I guess for now, following the not-so-correct iomap behavior is the most 
+simple solution from the perspective of fs, but it still leave a pretty 
+bad taste.
+
+> 
+>>
+>> Or is there any better solution from the perspective of MM?
+> 
+> My understanding is that the truncation logic should correctly handle
+> the semantics you want.
+> 
+> As for the GUP problem, yes, this is yet another issue. It is known.
+> ->dirty_folio() implementations cannot assume the memory allocation will
+> succeed. And there's no possible fallback to "failure to dirty a folio".
+> 
+> The real solution (in my series) is to simply not discard this at-will.
+> invalidate_folio() seems to be yet another variant of this issue.
+> 
+> For what it's worth, I observed a similar issue in mm/truncate code. I don't
+> know what the correct approach would be. Keep the private around for GUP pins?
+> Reject the truncate altogether?
+> 
+> (I don't think it's possible to do this last option; keeping the private is
+> also weird, and I don't see how you can possibly ditch it after the folio is
+> orphaned)
+
+I had a not-so-good idea, that will require invalidate_folio() callback 
+to be split into two parts:
+
+- invalidate_folio_fs()
+   The usual fs specific part.
+
+- invalidate_folio_detach()
+   The private detaching part.
+
+The second part is only called after the folio is properly removed from 
+the filemap.
+
+So this ensures all folios in the filemap still have their private attached.
+
+But again, I'm not an expert in MM. So this can just be a stupid idea 
+and can conflict with other things like large folio splitting.
+
+Thanks,
+Qu
 
