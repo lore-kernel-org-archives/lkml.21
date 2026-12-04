@@ -1,93 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374407;
-	b=BVvAyV7E5xUQXj2SXik7PZO5RTiQ1Krd1f4gkw8OfJ3AzmDi3egYdgXqWnKLEbPtrAGh
-	 eYNnzkS+UJeY7j6T8bdawgqQ3BuhEfAVHYT/q0yq5rUlaKMY9T0Ndxv41DtAFgsWaS87h
-	 tDJY8cJnzlImGjKyXpBanOT5CtgZ8KR+Mhf3AkTTA1sYa8vvjK3DPeJmCEPWCJmKfAuA7
-	 i7XuTEV0Nj5Bh/bsD/0OpBsvBX2DGP0KIrJwIjIvGWa0VUPZw0NtxloTqghLYqfTJ/jcD
-	 qTSKym6c1zPtOJiCCwyW/pJa3jpqiDnwzAFsB49GHb2YHka7VinROxhTwZssTzJaNgA==
+	t=1796374448;
+	b=JKJEEhQP0xVcCdeQ1ymVyj51myQuNtw0N0C1MyM7WvMS6SjOAXi9/l1GngE3Z6NZd+/x
+	 ow93Rc5FK/wS9OJLdXu5tD4CytkYo4MuNKAeVJTsxRvUzVkiNocx4dpFPwJhzZG3/Qahc
+	 1UUZE8OqHFGMkYTABvD/646yb4O9IjNp/oTmRyR+3FDdoFP2U/LpPURDcgNPRmMUHQCWO
+	 0q4TY4tEjE+T5boH4tTF7MTwmCg4PPHEKcn38oamMp3LyPYtD+Lt3zvSohjsXPHHpV3d2
+	 Jrg6ap3EaMozavcnz/SI8++0/iYOm7x8ZEL8jnr0Uvt21zXb+F4P3yL8TsMOMqzgzUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374448;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=st69OahZSj01pJPSq/gnJLbEicFAGos5obEyI0lTNZQ=;
-	b=a3tO9o0C3O0E29QOnJsIdgAxOatIfiep/Zb564arWdrZ5dPWXfjk52T+hjZyE4D6/1Xn
-	 v/ziYHX4+zi5OCYNLXeWRODTCynAh56GaAuczJM6cQEnnJAbIVQZJI7nCsA6RD5DxY+hj
-	 hUsto1iMY9VGzVCe8iDdm0YmWZD+O6TU5qhBxEuXZBuF6ssD3kzbOeT7y00j8JvXjyrh3
-	 iLWhxUAaYM+i/5m7z9EDd51s6YmwgTRW4BRnJVKm0h28v3B2vPgTEmKCOxe5WkzxuIQmx
-	 BzuZGsqRu4e2zOKfHiaLC13TWtOGWBEZp/lzx1kAhvZ1ViRMMopovVuNBY6ikhXQJqg==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=F+s7YcuCjBQu8VCRpsXsfyJnTp5uI6M5jkNBOniq7Q8=;
+	b=T93Cc1bk5AX1JkCIgu07kFVxF905mzKJl/7zsftwjTlZePbiIC2y5x6NUOR07uGy2pMq
+	 LfTFNAlllfGhecmTj1EsobOCz7g9eU0su79TKrKRaDGsxgzRWgXkdxYdGtSGhK6pk2QhM
+	 lw6yfed09DLcqliAi+kGf5t+OGkfFhuv8c2cKWZjsdyT05Qo8sxXnxK/dLv+Rp0NRPfFM
+	 HwLhqIdMJPxRarsjTmcDFpnshKa4t0c/qBNfhNAYAiWTjpOK3zqyabrvc/Z5/R3ZF7jkA
+	 ZL84vYAspShGFjv2H8eVcwakmUIg2cpsyxI9IEHLi5hcEa9k39kH4zp7fHDyZtsq5Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=g+8Busai;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WDy+AifD;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87534606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87534606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7F7606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7F7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=g+8Busai
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so393385f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:53:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WDy+AifD
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so6040765e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:54:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796374405; x=1796979205; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=st69OahZSj01pJPSq/gnJLbEicFAGos5obEyI0lTNZQ=;
-        b=g+8Busai8Chh8nBAiyQfCPRm0i7ou1GCfUmd1ZaLnNr3R1kua6Uy2LGiZdQFFwjUgf
-         3lJkzVWGJS1Wb49aAX6ZyJDQJThATRPUufud6XC31UySvv2eUZunRpS/VRG1YqY+STTS
-         6eLS8ZcS6X5zDXztFj+EFCwaJJktpqcSO2fPUTCRQ1o3A3JfZqzcVZ3SPD4bW6/zn/zi
-         zX/vlkTNmiqI/xyClKKHa4ayEMryqoIQJ0JD/mAVBZJ2U5B9z+DMvXoqDA4TzeP4XR7g
-         EBwOkEjPZYMIbNnvD24OXB8JQUa8urzRQ+oBoDEjxAeG4efWfj3CWV+ZXmp7G+vvk8eg
-         jgtA==
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796374446; x=1796979246; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=F+s7YcuCjBQu8VCRpsXsfyJnTp5uI6M5jkNBOniq7Q8=;
+        b=WDy+AifDFdq6hhQ4FTvEvkBcc+HvGbAdFbTVr/fzGD26Ul5/IavkcoCrS5iStfOyW1
+         istDnjxRTa4+iam/Owen2X9EjBKPxG3uSuFf9y1VuPExPVmUx7DnI00H6ydfhsYrlVwA
+         rFd88JiTmoMrt21v5jkRXS8z5+EOnVM/x1W1PdtinRrmMsejfiekDWzG256c/1SVy7Hy
+         ZJJCdflU0eOg8kVD6kf96ngmtegg4/cyiFnNt+owTCcSrHwwIb7dKRX/QDJ5rh9nCvho
+         43GOdz28O7IxB8pLc/sRqtwHjalpeEHZ3LknLBZWtwKz+IsEfAUhyOykNozzJIxCoS1i
+         x8vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374405; x=1796979205;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796374446; x=1796979246;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=st69OahZSj01pJPSq/gnJLbEicFAGos5obEyI0lTNZQ=;
-        b=SbxPepR6ekfDEs2/Qhn9vM2G2nLn5+DUIdqoW346bv/UXxWyBkd6O1XmJ2jZKFhhRz
-         qOjH8XaTRqNcsM5EU+4RsvlmoIo+w38uZveimMP8j7o+kI9vJ42NinrQDWDEWFFwORXY
-         VMtJ+Q+5WT271Urz/DHr30e6sadkcuYkI/RM0jmlaKjh8zXBzr/1w1+miPxC38UlxWQl
-         lnzF3Pv0LcIUIYQ3Dw65/yfeHiDp1RjHnxvM2OQ2buIJaLRvNw6PXAXKLQXD5xYGHg02
-         hDcl1ZscYbqV0a4p0fNIzuHjhE9jkdkgk99P0xADBqtI+FGpXAfSWykHu7Rqi7KIosq1
-         rq2w==
-X-Forwarded-Encrypted: i=1; AL+hErEoIAKfclfbdElmUzqGuTosOgUjiBAKwEvw97y9VwEcJf/PS/dcYKk3B8VddX6KYTlJmxQknAUxN1ez8wk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1Zj70COO0BqKytdycJ5s5kuSnJ2v+z4Z276rjmHXSwKqeLeMc
-	U6e2WBZ+r8PnjaGthcgHSxblzQBeuZOIpSygI+4XXFE0pzd+UdhU2W8sqDMg/zxTRQw=
-X-Gm-Gg: AZFdTZfHqkczcX3/EzCMH1OyNcraQN/Z1It78by3aOlPBakFe4gM2fh7PyS0c2GIXFJ
-	/8bzwnGoBUVJiJNeed48Di9jplDq+WU/T1+CP4iU3Q0KYXitAK+Y6FcDcWhKZrZEucIbch/xf9B
-	yVEsNzPzhzwSZsYrsHtA9RuN9hhelCVNDlEuqiHzQibaAnZCA4ilem5ypm6ysvRnmfC2usjwSNu
-	hYL3bODp2PQYMsTRY9hdmTJdnAej77yYWfF8ZiC/Nu2lZpfH762bjPjdYK2YokezmI0toMcpjJn
-	JeZqrY0T8oFHq1sa4CncdPYDiqKWMNOhqNfKB64eOR7xVXhLAcOfvFKABSxKeQtjxNy/vPBkHSE
-	i5XhjfnwmawvQSoRZdOdHu+xRlbPkrH+M4g1FOJyZqKn0jel9Bz25gxC9uiIoVBPt1JEL3Tk89y
-	KXN5bLnSyKFtQMVHLep8Zoj0VRxEQYFjH2EXZACHLeh8pmmY0nom56XShtTKUSuoD8iZmLA8Jsy
-	tv090epE8Hoh0uZW086ILe5Bg08WRsZB41SKR5TeLe4V/3LZj4D9yNR26OKjqDwVj1OzGFWyy2X
-	kyxeGN6/g/d9M/7lIjSljwclXkzgJc06WjIzy/I=
-X-Received: by 2002:a05:600c:4fd3:b0:4bb:b796:66f8 with SMTP id 5b1f17b1804b1-4bbeb8bd6ddmr22867595e9.21.1796374404478;
-        Fri, 04 Dec 2026 00:53:24 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea297f3fsm35554835e9.1.2026.12.04.00.53.23
+        bh=F+s7YcuCjBQu8VCRpsXsfyJnTp5uI6M5jkNBOniq7Q8=;
+        b=aZjY+3hGXcWN+6Gn8C8+sH+mDrHAWSf5wEuykeZOjMSmnjYsCBkLrAURkijj1SqS+0
+         ssW7pEJI6FBhJmCxe1nWSB/nk7U8tXAad26t9XFeSCuhD5CyRNxOqGmrEt7cvvz30h1L
+         jZbVjLFpVU3kuPCQyZS57ODobAEF2+rszjeAphaAHC4mB7W56UMmeR3QvPvFBVOJ+NFR
+         IcOW1z9kDhWYXyfFRDxuk+Xp13FyAo1hBIigvjCiRBf/WbNMgx8B+vkJHZ95rzhJbxPH
+         VlRY1LpB+ytJe1Sw1iotUazSpJlXlckNOzLRLsFXT0PGTlcTVgqzPpoH1ehzpsqeUr0E
+         /V4A==
+X-Forwarded-Encrypted: i=1; AL+hErHDYMrnlbPyrek9EpXaDycKzmBeSvPeH6PtnMJ2sGJzqYxsoosYH9elqzufarGklUtIFtXUt3t0WE0K3gI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RdUZ9a9DjQhyAJPnYO5vb5sdvO5ULTq6RbSd5DSiqgshiLwqP
+	e+LTmY1FUs+CKLO8lbDnLSlRPp52cbCSmo6q+CuLN0Zl2OCd8CGeZa8n3nx5H9aHha+z
+X-Gm-Gg: AZFdTZcMlEfjlgLtQPL0DAZG+GsIlwR3jydJ4304pCACtAkSrKD43Jx49e+Xz4hK1f9
+	rX7pOKXZiHNm/vJdJNS3If4fAZp4r3UabrUjdKPw7KxLVTxiYU2wVmp+FkKmDUMQOeY+3Wwb9Pc
+	gQR1QBLKHTx1Gt81t4481R8fNl4USzFg5qn6Y3/hVmEnN+KAjxHQFkrC1nTYs8XYiXbedb2mtpX
+	t7MjOuRJDql7wxipK53G8aySkdSSCAAdvieFKrN4NMCUkLj1Lcen+v3vHIG2U0S9XCzjv1IEdRC
+	ZqzvfkTWCDBEujB+WEL5pJLjDclCNj26mv98G8VaNz9W2yanRNne1a4T6qThC5EssAWCo6Xb5up
+	NXC4SldAQ5lI73mcn9dIdBGFP08Y2YE7IrXNlbVnQ+NNSRCoCiSx6jsrbsraDoZPHBzR6DpmEnV
+	PJfTIRJXaxBr6brXrZeSz7BVGO+z2kFRmhsIuTGNoIQR8EsSMQ4a+JKhCL5vmSc+kUf2sVhWuGz
+	FfNIBhOcGIWoBzNEYBerfMIhdYmsTwbXow0LPjHRT8POKH9Fn7ZD9Y5MGV0cjbo278A8uPBg099
+	HdlX+YFxhc6JRyUO+bckSuHLF+UtQndxn6NP1mwer3roM4qGaL6mU/TGuJbeVf1HLsF5l+aRZQn
+	3bQN2Cu5EkWY=
+X-Received: by 2002:a05:600c:a49:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bbeb8bf498mr21654775e9.11.1796374445711;
+        Fri, 04 Dec 2026 00:54:05 -0800 (PST)
+Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fc7sm4345639f8f.57.2026.12.04.00.54.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:53:23 -0800 (PST)
-Date: Fri, 4 Dec 2026 09:53:19 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Abhijit Gangurde <abhijit.gangurde@amd.com>
-Cc: jgg@ziepe.ca, leon@kernel.org, allen.hubbe@amd.com, 
-	nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [for-next v4 0/4] RDMA/ionic: Accept CQ, SQ, and RQ rings as
- umem attributes
-Message-ID: <axJ_YyrZxXJlSrXt@FV6GYCPJ69>
-References: <20261203110805.2577721-1-abhijit.gangurde@amd.com>
+        Fri, 04 Dec 2026 00:54:05 -0800 (PST)
+Message-ID: <197b33ecbf0b1fb9fb941f38dfb26a068cbc4d82.camel@amutable.com>
+Subject: Re: [PATCH] userns: skip id map lookup for init_user_ns
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Li Qiang <liqiang01@kylinos.cn>, Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>, Alexander
+ Viro	 <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
+	containers@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 09:54:03 +0100
+In-Reply-To: <20261204064759.49001-1-liqiang01@kylinos.cn>
+References: <20261204064759.49001-1-liqiang01@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,55 +102,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203110805.2577721-1-abhijit.gangurde@amd.com>
 
-Thu, Dec 03, 2026 at 12:08:01PM +0100, abhijit.gangurde@amd.com wrote:
->Let userspace hand ionic queue rings to create_cq and create_qp as
->struct ib_uverbs_buffer_desc, instead of only as a raw address in the
->driver request. A ring may be a virtual address or a page-aligned
->slice of a dma-buf, so several rings can share one dma-buf.
->
->The get_context bit IONIC_CTX_CMASK_CQ_QP_BUF_UMEM tells userspace it
->may send the descriptors. ionic_cq_req and ionic_qp_req are unchanged,
->so a provider that does not send them still uses the existing write
->path and ib_umem_get_va.
->
->Userspace: https://github.com/linux-rdma/rdma-core/pull/1862
->
->v4:
->  - New patch 2 moves the alignment check for all user rings
->  - Discarded lookup inside the buffer descriptor
->v3:
->  - Move IONIC_CTX_CMASK_CQ_QP_BUF_UMEM from bit 1 to bit 3.
->  - Rebased on for-next.
->  - https://lore.kernel.org/linux-rdma/20261127040832.16908-1-abhijit.gangurde@amd.com/
->v2:
->  - Fix sashiko reported comments
->    - New patch 1: bound depth/stride shift counts
->    - Reject non-zero qdesc addr for dma-buf
->    - QP: pin validated descriptor copy
->  - https://lore.kernel.org/linux-rdma/20261126044811.3458258-1-abhijit.gangurde@amd.com/
->v1:
->  - https://lore.kernel.org/linux-rdma/20261118152313.113714-1-abhijit.gangurde@amd.com/
->
->Abhijit Gangurde (4):
->  RDMA/ionic: Bound user queue depth and stride before shifting
->  RDMA/ionic: Check user ring alignment on the pinned umem
->  RDMA/ionic: Accept CQ ring buffers as ioctl umem attributes
->  RDMA/ionic: Accept QP SQ and RQ rings as ioctl umem attributes
->
-> MAINTAINERS                                   |   1 +
-> drivers/infiniband/hw/ionic/ionic_admin.c     |   2 +-
-> .../infiniband/hw/ionic/ionic_controlpath.c   | 148 ++++++++++++++----
-> drivers/infiniband/hw/ionic/ionic_ibdev.c     |  17 ++
-> drivers/infiniband/hw/ionic/ionic_ibdev.h     |   2 +
-> include/uapi/rdma/ionic-abi.h                 |   3 +
-> include/uapi/rdma/ionic_user_ioctl_cmds.h     |  15 ++
-> 7 files changed, 153 insertions(+), 35 deletions(-)
-> create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
+On Fri, 2026-12-04 at 14:47 +0800, Li Qiang wrote:
+> init_user_ns has an immutable [0, (u32)-2] identity map, so every u32
+> id
+> (including (u32)-1) maps to itself.=C2=A0 Return id directly when
+> ns =3D=3D &init_user_ns, matching initial_idmapping(), to avoid smp_rmb()
+> and the map_id_down()/map_id_up() call.
+>=20
+> Results on 256-CPU Hygon C86-4G (CONFIG_USER_NS=3Dy,
+> CONFIG_MITIGATION_RETHUNK=3Dy):
+>=20
+> =C2=A0 getuid()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 141.8 -> 128.5 ns=C2=A0=C2=A0=C2=A0 (-9.4=
+%)
+> =C2=A0 getresuid()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 366.1 -> 326.6 ns=C2=A0=C2=A0 (-10.8%)
+> =C2=A0 setfsuid(-1)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 167.1 -> 141.6 ns=C2=A0=C2=A0 (-15.2%)
+> =C2=A0 fstat() (tmpfs)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 43=
+7.4 -> 413.0 ns=C2=A0=C2=A0=C2=A0 (-5.6%)
+> =C2=A0 fstat() (256 threads)=C2=A0=C2=A0 447.3 -> 485.3 Mop/s (+8.5%)
+> =C2=A0 fstat() (CLONE_NEWUSER) 437.6 -> 437.6 ns=C2=A0=C2=A0=C2=A0 (-0.0%=
+)
+>=20
+> Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+> ---
 
-Looks fine to me.
-set-
-Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+Hi Li,
+
+> =C2=A0kernel/user_namespace.c | 38 ++++++++++++++++++++++++++++++++------
+> =C2=A01 file changed, 32 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> index cd748e1..dbdf827 100644
+> --- a/kernel/user_namespace.c
+> +++ b/kernel/user_namespace.c
+> @@ -407,6 +407,31 @@ u32 map_id_up(const struct uid_gid_map *map, u32
+> id)
+> =C2=A0	return map_id_range_up(map, id, 1);
+> =C2=A0}
+> =C2=A0
+> +/*
+> + * The uid, gid and projid maps of init_user_ns are statically
+> initialized
+> + * to a single identity extent covering [0, (u32)-2] and can never
+> be
+> + * written (proc_*_map_write() rejects namespaces without a
+> parent).=C2=A0 A
+> + * lookup in them therefore returns its input unchanged: every valid
+> id maps
+> + * to itself and (u32)-1, the only unmapped id, is returned as
+> (u32)-1 which
+> + * is exactly the lookup failure value.=C2=A0 As the maps never change,
+> the
+> + * smp_rmb() pairing with map_write() is not needed either.
+> + */
+
+I don't think we really need this comment, for anybody touching this
+code it should be obvious. We tend to have comments only in really
+non-trivial or error-prone cases. IMHO.
+
+> +static inline u32 userns_map_id_down(const struct user_namespace
+> *ns,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0 const struct uid_gid_map *map,
+> u32 id)
+> +{
+> +	if (ns =3D=3D &init_user_ns)
+> +		return id;
+> +	return map_id_down(map, id);
+> +}
+> +
+> +static inline u32 userns_map_id_up(const struct user_namespace *ns,
+> +				=C2=A0=C2=A0 const struct uid_gid_map *map,
+> u32 id)
+
+Why do we need this function to have 3 arguments, when it could have
+only 2 - (const struct user_namespace *ns) and (u32 id).
+
+Then you can just take &ns->uid_map and pass it down.
+
+P.S. This change makes sense to me, we even have something similar
+already for &nop_mnt_idmap - look in make_vfsuid() for example.
+
+Kind regards,
+Alex
+
+> +{
+> +	if (ns =3D=3D &init_user_ns)
+> +		return id;
+> +	return map_id_up(map, id);
+> +}
+> +
+> =C2=A0/**
+> =C2=A0 *	make_kuid - Map a user-namespace uid pair into a kuid.
+> =C2=A0 *	@ns:=C2=A0 User namespace that the uid is in
+> @@ -423,7 +448,7 @@ u32 map_id_up(const struct uid_gid_map *map, u32
+> id)
+> =C2=A0kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+> =C2=A0{
+> =C2=A0	/* Map the uid to a global kernel uid */
+> -	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
+> +	return KUIDT_INIT(userns_map_id_down(ns, &ns->uid_map,
+> uid));
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(make_kuid);
+> =C2=A0
+> @@ -442,7 +467,7 @@ EXPORT_SYMBOL(make_kuid);
+> =C2=A0uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+> =C2=A0{
+> =C2=A0	/* Map the uid from a global kernel uid */
+> -	return map_id_up(&targ->uid_map, __kuid_val(kuid));
+> +	return userns_map_id_up(targ, &targ->uid_map,
+> __kuid_val(kuid));
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(from_kuid);
+> =C2=A0
+> @@ -491,7 +516,7 @@ EXPORT_SYMBOL(from_kuid_munged);
+> =C2=A0kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+> =C2=A0{
+> =C2=A0	/* Map the gid to a global kernel gid */
+> -	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
+> +	return KGIDT_INIT(userns_map_id_down(ns, &ns->gid_map,
+> gid));
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(make_kgid);
+> =C2=A0
+> @@ -510,7 +535,7 @@ EXPORT_SYMBOL(make_kgid);
+> =C2=A0gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+> =C2=A0{
+> =C2=A0	/* Map the gid from a global kernel gid */
+> -	return map_id_up(&targ->gid_map, __kgid_val(kgid));
+> +	return userns_map_id_up(targ, &targ->gid_map,
+> __kgid_val(kgid));
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(from_kgid);
+> =C2=A0
+> @@ -558,7 +583,7 @@ EXPORT_SYMBOL(from_kgid_munged);
+> =C2=A0kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+> =C2=A0{
+> =C2=A0	/* Map the uid to a global kernel uid */
+> -	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
+> +	return KPROJIDT_INIT(userns_map_id_down(ns, &ns->projid_map,
+> projid));
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(make_kprojid);
+> =C2=A0
+> @@ -577,7 +602,8 @@ EXPORT_SYMBOL(make_kprojid);
+> =C2=A0projid_t from_kprojid(struct user_namespace *targ, kprojid_t
+> kprojid)
+> =C2=A0{
+> =C2=A0	/* Map the uid from a global kernel uid */
+> -	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
+> +	return userns_map_id_up(targ, &targ->projid_map,
+> +				__kprojid_val(kprojid));
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(from_kprojid);
+> =C2=A0
