@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796353339;
-	b=Nq8Tn4VSRo6I7cZ6gwCkSHgiyGARxvpkl5ou1p5bPha5d5dowvG6qhTk9YWsUH83AB9C
-	 QBjXf4hGaYHYiR4PVYLCMAMh73q2hKb558+oH+isHSYv0BcS//33OGmiPL+Sr6101Hk0z
-	 /rIfVq9AzGgvWpXkOsziV9DEY5po5DW8fSc1N8HPGMSufyUB36E1DAVWDAp3yKV8BcKVu
-	 8RTKbQJ7+fDH2M0KGRbZBMAzQXnUMAVH4wPvWPnLrZc8xN5dcpdXc7eTnrjMl3pVatkp1
-	 Z8e5mPeJW3Em8/c8hB5TWifuiqYZKwPxaLIKTHlkUmMjMRcgecpJ76S5Rvq9UCHdxww==
+	t=1796353337;
+	b=J6Pdf4RjGoxMqEKrJjVC2t1aSNlLrGq8KLNpMtHs4juEYs4PKCs/UiVNJ0RZR8/e7ToW
+	 0XCLpRHsbDgSC85GB5pxizdgH7k5AJ6+oCSXcDwVs+fqAVusn8OM6Ao8hI/1xi5bHZiUS
+	 x9hSZ1grD8BuQ0ucnkwpK6OJq3gG9y+U15ofM0TqdLpQXCJO8kUilvUDyjHjAhLPJWxkw
+	 UZ9wkXD4r0309h/e4hMi9csHby9jeEtwPPVp2nxpT0u11GnB6YYdmiHm2zSuAIefz0dSQ
+	 2Lae9aH1mSs+E4N7B9TvlMH4eG0kMuKGFW6EYP9+fHlpjaK7YMAT3AQOjrQKbYw3hmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353337;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1XoJWbGdIUbC5ohBkRUeEcxZ+qpau02xr4szBngHApM=;
-	b=n/G3yBkkDk4mEfRD9UOsCrMJ6VxQZjGz5BQTgP9z1nMzedZKunB+JrbGjoZ0396NInV8
-	 iJ/EGZrZR7S0gRQpcVgQ9qY66DkCEild/7rZ4Nli99JIXTa3UKChGThmb2FmdifLNys86
-	 MjLBFkNC1Z3Qfp6Ohy0cmiV4sRJYhp/MlfVyURJeAAhRSNcP/6KXqv2onqv5ilf+x9KPD
-	 iyxLnqGFBIdMriyusuWRYXH7vwB0HUUFqlGg/nrkpPTKi9d09yEroJdvVIYgmKkrcQzXn
-	 y0UPAELY6DU1WEy62T9MJPRWg///tHK2ZAPlaCK70VgrwNWu7YLGt49SvAqjsnECxlg==
+	bh=bsAtFOYr3L1ece6lJ+cPX2kzzYYDDhRVybERxdnkrFk=;
+	b=lxMmzNBSdpnaO3jgYse7hcUKr2V+tovYGOn1MVyU9sSVaiRJ73Qqht5j/Gof1vI0Om9P
+	 8NMcGIPiH0z5GUR0I1MZ2rXLpVUbcr6FSRYofPvlWPoKuej91jf+MOnV1swHlB33MQQD3
+	 PcDj21U9eZ0EtiCFAgH/qYtKoDlzVYDylSY4HwQZVTWFsZFXhjZX9OL0FIK5vwtRT0Q6q
+	 SVb3aBqAaNUXo5CdBGn9BBgBLzYh0OqMvAxdVlz3t2L1ZwN6PEencK1Ovut7Dy8ldwlS1
+	 G/KCaqm6Bzt/ZIu5LjJ1YEPU43OgOKIOgj7XR4nQtJ31E0hdJv2XEjjrHazaYICqUkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9IQYrs3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8YnKZOL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48AA60A2602;
-	Fri,  4 Dec 2026 03:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8229D606A693;
+	Fri,  4 Dec 2026 03:02:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9IQYrs3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8YnKZOL
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796353338;
-	b=G3hwKmE0281eBUyfrPHuYbxEuUwcH7PFexiz5s1+ULdij2iE9M111gbNj07SZh1elg2W
-	 iQGseCp5fEHYyhzDvaK7T9gcFTMxVYb18A7boRo6aYMKKwI0Ua0WwvTqYOy0Xxn6DjYzN
-	 5LKnKPXHS0nPb5HjHjKGYELUlmuSZmn6w52wBONaZBmBLfZMCajO8rfZzWvB003EnFFex
-	 0x86cOkKmtN2jGJnqfylc8n81+QKggkys7tuy30m9kTvSRgln6CHG8WLJKw7WSiwcsQNo
-	 yN6D9cFE6HYlVN5fuCZo/PWqFVZ/y/D7eS+ZEeDUD33KrBy7J6LFye6IKLvGjeE2qvA==
+	t=1796353337;
+	b=BmT0NmQXHuTHQOvDTGEaHv3EsFbwFxLRrd0/rKMP9IevBO5vC+H/o5J6fJCZwcTVJqKS
+	 J0nUYHXg7WhdmD2lBRS78JVIE9CPTl9TLYKraZC8EYx0DYLw+rCsDPjZJMsRnUUIhVLf0
+	 dP+Xr/vGCua+tL8CxJ4ry//xme7tnciWutKcs6pYPTKXKLWXG9huh/WaivwuZeo71Cmnd
+	 Br8Gs+h9wRHVVpX6XBlG+Jv4iJOcXyWkS+PqySuq6gv4vY6ysnLhyVX3WuXlgKtC3IIex
+	 rZWvwyG4ABYpy7AzavV+wDD4xWMomvs0PAw/4s260jLlMjS/gUZKwLycEFE/RggGd3Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796353338;
+	c=relaxed/relaxed; t=1796353337;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1XoJWbGdIUbC5ohBkRUeEcxZ+qpau02xr4szBngHApM=;
-	b=cxS1z3aYz9A/8u5g4jE1F5zb+4haojTX7lAGc3Rd1PSOOYtsTX4BgaDEJkQSp+fZq23h
-	 c2JxRfmP8g5rlkX38ZkHNRgqxkcrqrddhHdW0if5u+4hOFQ8ilDqluDyN1GcYvEwxm54B
-	 2rsQ98KT2Gz87BL3/5VJfLSlcTQl6zqfQlxv8M4878/P7qBbhaW58JQMn3qnEBlQEh99x
-	 1Bdh4aNh7Ok8fNcKHG3cdmAlYiGJv1QApcxTS6TslBL7mfMygSfPktswTATJkmgPz5YmM
-	 WFsNgS2f34wGp1ymwQZDp5XIwUI3b34klKBk0BOi7WGXKs+nKbzfvfO5qL77EBbIC0A==
+	bh=bsAtFOYr3L1ece6lJ+cPX2kzzYYDDhRVybERxdnkrFk=;
+	b=DBZyhwqH0wU9yEgh+larLwRWnf0CnZXui9KCYBegbtLS2mg6LolobNGSzuk/2z1XIQyc
+	 +evhvM2k+tGsOah2CQNpm7aKKL9/a2SJfuNwkFFunafGSoE9Gm+MOdmHuUha5j/DPj2QX
+	 NYtY44H7ifNl4EpbtoyNMq5O6541xylikGZcO/rCMTidZWV2kagsGP5dOfrAFUVGGunON
+	 L/ZMdh2aV8pyYgJ7d73BUVvRJpAeQZkPnNnLXdZ29lcVp0PlvETvwthz2HnVya4i48iA5
+	 DBASHr4hFICGh2sxuD9qBWQOceQQoftR2DkA6KkzG90TkcHOIwWy1Z/hHOkYvE/8CRg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A33151F0093B;
-	Fri,  4 Dec 2026 03:02:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796353338;
-	bh=1XoJWbGdIUbC5ohBkRUeEcxZ+qpau02xr4szBngHApM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a9IQYrs3FF5oOuofFeBg0BmMXmvK7NO3Ahl+k4YdrhtKmqa+Uu6LXWb5fmPfPPzca
-	 qccx//tLrBRT38q2Qh2tGNGjuHrUEf6yYDeZtNGjWQPUkioclE2pNjTaAYlLub9460
-	 JWJrWf0dSVgOjdTepZTQXqDYk/i1MoTFTB4nWIP+pyl/QCiqguxwigm/1joSjaVO9H
-	 UXS/aUlNhY0MqN+7A++PmmWKUilib584FZy6NDCXePBDj8roMK55K4u94s6xNMQQlX
-	 OwiEBcGOP0TXgud/nbi82Qx67MT1ECFjlhNmjbgtMHAysD0YgriGc0Jcr+rJ6Gr3xo
-	 EvGzJCygNEKfQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68B664D8B4;
+	by smtp.kernel.org (Postfix) with ESMTPS id 19C4F1F0092C;
 	Fri,  4 Dec 2026 03:02:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796353337;
+	bh=bsAtFOYr3L1ece6lJ+cPX2kzzYYDDhRVybERxdnkrFk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=a8YnKZOLBExuCoWmMwyiatkS1CUvmphSk7Tg8pieJW4R/EzF9L6vV/dREOrr566kG
+	 gtpd4gXoSNALybqWPdg1h3eEmu9/wFx0pi6LXcH3XKV5pTjOUC3DWgUmnoJwcqP9id
+	 yZu3Grl0QtDNd/VBAHGSDa4bkg4Gr1riKgWAvzQne+ceJptIHdcOsFyRotodgHjTAR
+	 G7h1AK+1jARAFfteBQhtXDgBp79gqOgpkVdl67XliYoXt9sGpY3K1A+sElAFd+lBJE
+	 TTfcDh6eVwUVfEb+HTta0JXJ6he10/qYsONJj2ENq759NsG8npiPSsGynr/qaWhe7q
+	 BLpL9y9I/8kMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9D4304CC72;
+	Fri,  4 Dec 2026 03:02:14 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 03 Dec 2026 22:02:20 -0500
-Subject: [PATCH RFC net v5 08/10] net/iucv: return EOF to a reader parked
- when the peer closes
+Date: Thu, 03 Dec 2026 22:02:15 -0500
+Subject: [PATCH RFC net v5 03/10] net/iucv: fail sendmsg() with EPIPE once
+ sending is shut down
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-disp-8029c32d-v5-8-0bce531e20d0@proton.me>
+Message-Id: <20261203-b4-disp-8029c32d-v5-3-0bce531e20d0@proton.me>
 References: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
 In-Reply-To: <20261203-b4-disp-8029c32d-v5-0-0bce531e20d0@proton.me>
 To: Paolo Abeni <pabeni@redhat.com>, 
@@ -97,11 +97,11 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Nagamani PV <nagamani@linux.ibm.com>, linux-s390@vger.kernel.org, 
  Simon Horman <horms@kernel.org>, Thorsten Winkler <twinkler@linux.ibm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796353333; l=6271;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796353333; l=3065;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=lCP1QYmHFL5myxxBVV0eHKRlBuNnDwQBv7Iz02oe5fM=;
- b=6Bb/aLuWyrSqZGWLRxMEFUWlY56W6XTa7IDHptP8YSCljdIdWHvChUDEzxWxybymyymx0t2aq
- lw55wkVA4pUAx43mBcyjRs6wKJoDTcBSYsuMcUmoz0m/DAQjWyE7Erv
+ bh=oHjvGB0Izr3pY893uKFjNU6cnRzWWJNkJ/wtGKVUd9I=;
+ b=Y91S++GHZ+iLtiNEBItxyWRQtae7gmOHzUP3ngg5rDL/7dSxHoWGB4kqPHa8Bl6bGmDhct13c
+ gTEl9JH8ZBrAv1Sqx8vBn+gdRV8QeLH9YI/obcAentY9m7cFBwziJaQ
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -112,130 +112,71 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-A recvmsg() that starts after the peer closed returns 0. One that was
-already waiting returns -ENOTCONN: its wait ends on sk_state and does
-not ask whether anything is left to read. In a z/VM guest over
-HiperSockets that was every parked reader, 13627 of 13627 on net-next
-[1]. poll() does not report EPOLLRDHUP for the close either.
+sendmsg() tests SEND_SHUTDOWN on entry only, then waits for the peer's
+window without the socket lock. When sending is shut down during that
+wait, by shutdown(SHUT_WR) in another thread or by the peer's quiesce
+over z/VM, the wait does not end and the call does not fail: the writer
+waits out SO_SNDTIMEO, or, when the window opens first, sends its
+record after the socket's SHT and the peer reads data after EOF. With
+the peer's FIN in as well it returns -ECONNRESET for a stream its own
+socket shut down.
 
-Return EOF from the wait too when the socket is IUCV_DISCONN with
-nothing left to read. As for a call that starts afterwards, it does not
-matter how the socket got there: the peer's FIN, a severed z/VM path, a
-transmit error, a window update that could not be sent or the device
-going down. EOF does not say that all the peer sent was read: a severed
-z/VM path drops the messages not yet received, for either call. Set
-RCV_SHUTDOWN where the HiperSockets FIN is applied, as TCP does: poll()
-then reports EPOLLRDHUP and EPOLLRDNORM for the close, and EPOLLHUP if
-the socket had shut down its own sending. The other ways still report
-none of the three.
+End the wait when sending is shut down and test SEND_SHUTDOWN again
+after it, ahead of the sk_state test, so the call fails with -EPIPE as
+it does on entry.
 
-Fixes: 561e036006dc ("[AF_IUCV]: Implementation of a skb backlog queue")
-Fixes: 3881ac441f64 ("af_iucv: add HiperSockets transport")
-Reported-by: Hidayath Khan <hidayath@linux.ibm.com>
-Closes: https://lore.kernel.org/netdev/82691101-92d7-4838-b16e-2e41a83f65d0@linux.ibm.com/
-Link: https://lore.kernel.org/netdev/51a4a40a-f34b-4d41-b049-69aa53f4dcf5@linux.ibm.com/ [1]
+Fixes: 0ea920d211e0 ("af_iucv: Return -EAGAIN if iucv msg limit is exceeded")
 Cc: stable@vger.kernel.org # 6.18.x
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-v5: no code change. The last paragraph below names sendmsg() too: with
-6/10 of v5 it applies a recorded FIN. The -ENOTCONN counts of the first
-test are from this version's run; half of its cycles race the close, so
-the counts move from run to run.
-v4: unchanged, was 7/7. The last paragraph of v3's note is gone: since
-2/10 the NETDEV_GOING_DOWN notifier no longer writes sk_shutdown, so it
-cannot lose the RCV_SHUTDOWN of a FIN.
-v3: this was 2/2 of v2. The EOF in the receive wait, which v2 had in
-the lock patch, is here now, so both halves of one change in behavior
-are in one patch: the wait returns EOF, and the FIN sets RCV_SHUTDOWN.
-v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-8-f96c506447ce@proton.me/
-v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-7-35677b68e697@proton.me/
+v5: unchanged.
+v4: unchanged, was 2/7. 2/10 closes what v3's note left open here: a
+caller of iucv_send_ctrl() without the socket lock hiding
+SEND_SHUTDOWN from the new check.
+v4: https://lore.kernel.org/netdev/20261114-b4-disp-fc0634a3-v4-3-f96c506447ce@proton.me/
+v3: https://lore.kernel.org/netdev/20261110-b4-disp-2a6b4364-v3-2-35677b68e697@proton.me/
 
-Each half covers what the other does not. RCV_SHUTDOWN at the FIN gives
-the parked reader EOF and poll() EPOLLRDHUP on HiperSockets, but a z/VM
-path severed under a sleeping reader sets no RCV_SHUTDOWN; the check
-in the wait covers the sever and gives poll() nothing.
+It goes before 4/10, which lets sendmsg() wait for send memory without
+the socket lock and would otherwise open the same gap a second time.
 
-In the emulated setup:
-
-- the peer closes under a reader, 40 cycles, half with the reader
-  parked and half with the close racing its recv(): -ENOTCONN in 34 on
-  net, 28 with 1/10 to 3/10 and 24 with 1/10 to 7/10; EOF in all 40 with
-  the series
-- poll() after the peer's close, 10 cycles of three cases (nothing
-  queued, a message unread, the socket's own SHUT_WR first): on those
-  three kernels no EPOLLRDHUP in any of the 30 and no EPOLLHUP in the
-  10 with SHUT_WR; with the series each case reports the same EPOLLIN,
-  EPOLLRDHUP and EPOLLHUP bits as an AF_UNIX socketpair does on the
-  same kernel. With RCV_SHUTDOWN at the FIN taken out again the reader
-  still gets EOF, from the wait, and poll() reports as before the
-  patch
-- a reader parked while its own interface goes down, or while a send of
-  its own fails in the adapter (SBALF15 0x10), and a z/VM reader whose
-  path is severed (emulated CP): -ENOTCONN on those three kernels, and
-  again with the EOF taken out of the wait; EOF with the series
-
-The interface going down and the TX error change sk_state with no socket
-lock, so the check in the wait looks at the receive queue again. A test
-kernel has an mdelay() that holds the reader between its look at the
-queue and its look at the state; a byte arrives and the interface goes
-down in that time. The reader's call returns -ENOTCONN and its next two
-the byte and EOF. With the receive queue left out of the check, the
-first call returns 0 with the byte still queued. FWIW, by inspection
-net returns -ENOTCONN the same way when the skb lands between its own
-two checks, a narrower race window. The window update that could not be
-sent is by inspection too.
-
-After 6/10, the FIN is applied under sk_lock.slock on every path: by
-the softirq when there is no owner, or by the owner from release_cb or
-from sendmsg(). 7/10 has shutdown() write the same field under that
-lock.
+Three of the 53 default tests are about this, and net fails all three.
+A writer parked on a full window sends its record after the socket's
+own SHT when the window opens, so the peer reads data after EOF; it
+waits out SO_SNDTIMEO when the window stays shut; and with the peer's
+FIN in as well it gets -ECONNRESET. With this patch the first and the
+third pass, and the second returns -EPIPE; that test still fails, as
+its SHT finds no room in sk_sndbuf (one of the five in the cover
+letter). With only the wait changed, the writer sends after the
+shutdown in the first two and gets -ECONNRESET in the third. With only
+the new SEND_SHUTDOWN check after the wait, it waits out SO_SNDTIMEO
+again. With that check placed after the sk_state check, it gets
+-ECONNRESET again.
 ---
- net/iucv/af_iucv.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ net/iucv/af_iucv.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index b9eecebbdff1..8336f7056d49 100644
+index 4e69c7d6e3fb..c955ecd0c522 100644
 --- a/net/iucv/af_iucv.c
 +++ b/net/iucv/af_iucv.c
-@@ -75,6 +75,8 @@ static void afiucv_hs_synfin(struct sock *sk)
- static void afiucv_hs_fin(struct sock *sk)
- {
- 	sk->sk_state = IUCV_DISCONN;
-+	/* as a TCP FIN: EOF for a reader, EPOLLRDHUP for poll() */
-+	WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
- 	sk->sk_state_change(sk);
- }
+@@ -1053,10 +1053,16 @@ static int iucv_sock_sendmsg(struct socket *sock, struct msghdr *msg,
  
-@@ -1440,8 +1442,9 @@ static void iucv_process_message_q(struct sock *sk)
-  * then and ends the wait.
-  *
-  * Context: Process context, socket lock held; sleeps with it released.
-- * Return: the skb, or NULL with @err set. At RCV_SHUTDOWN the caller
-- * returns EOF whatever @err is.
-+ * Return: the skb, or NULL with @err set: 0 if the connection is gone with
-+ * nothing left to read and the call could still wait. At RCV_SHUTDOWN the
-+ * caller returns EOF whatever @err is.
-  */
- static struct sk_buff *iucv_sock_recv_skb(struct sock *sk, int flags, int *err)
- {
-@@ -1459,7 +1462,16 @@ static struct sk_buff *iucv_sock_recv_skb(struct sock *sk, int flags, int *err)
- 		if (!timeo)
- 			break;
- 		if (sk->sk_state != IUCV_CONNECTED) {
--			*err = -ENOTCONN;
-+			/* disconnected and nothing left to read: EOF, as at
-+			 * the top of iucv_sock_recvmsg()
-+			 */
-+			if (sk->sk_state == IUCV_DISCONN &&
-+			    skb_queue_empty(&iucv_sk(sk)->backlog_skb_q) &&
-+			    skb_queue_empty(&sk->sk_receive_queue) &&
-+			    list_empty(&iucv_sk(sk)->message_q.list))
-+				*err = 0;
-+			else
-+				*err = -ENOTCONN;
- 			break;
- 		}
- 		if (signal_pending(current)) {
+ 	/* wait if outstanding messages for iucv path has reached */
+ 	timeo = sock_sndtimeo(sk, noblock);
+-	err = iucv_sock_wait(sk, iucv_below_msglim(sk), timeo);
++	err = iucv_sock_wait(sk, iucv_below_msglim(sk) ||
++			     (sk->sk_shutdown & SEND_SHUTDOWN), timeo);
+ 	if (err)
+ 		goto fail;
+ 
++	/* return -EPIPE if sending has been shut down meanwhile */
++	if (sk->sk_shutdown & SEND_SHUTDOWN) {
++		err = -EPIPE;
++		goto fail;
++	}
+ 	/* return -ECONNRESET if the socket is no longer connected */
+ 	if (sk->sk_state != IUCV_CONNECTED) {
+ 		err = -ECONNRESET;
 
 -- 
 2.56.1
