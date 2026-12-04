@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378126;
-	b=dRydL+oBwVt6drmOYdtKAJkCIODgzMQMUWemN/7paJt/hX5gAI6ZBh+4tVfzLWyHk3gd
-	 eDWT4tqkGCDit7kIyhGFrSxtq8HNQ6W0AIfSIkaSmiAh+f3J5GAIMOApoIuViFv0g2clC
-	 lKlfvJky7Y+GdjjZJdkmW9Khy7pQ3V78t+O8d/cS6mbrE2sV2D/OkZdgbOJ1J6Nw0/5Ty
-	 tJ/gWOUxuDhG+41JBE+aAixLiDu6j16MDi50HDlWHvgvnxAx4mckreEh1OaBKRlBfSJ9m
-	 IBPBKLwaXSlpDJiHMeehlFW3RG7bVGhS4JJMTjFSEoDy4upeHkXhVlYFjsoytYNyhIA==
+	t=1796378185;
+	b=EuQ9vv3DeEBafEWfS3B+2pFH/JI9K93DAaJrWUA2xB+Nl/9o7NZkhLajuVgGuUxuSHBa
+	 rAv0m+VbyxlzvKt0hwixi/CgTsEFZz355Cyv6jArCCew5D/dLmdToKIufJ+AxaWRNoboo
+	 729sXLVVotpmQKEfX9jdRI2JU2BeGMb0st3838ru/kpCIQhNiby5HnwYvrVypUbKjq7eG
+	 tG1OrzO5pTU9nENY7GqoFENLXtxxxRsiCxDhdh4/Gpg15se2HijYYfsOfDb0mLHOQekw3
+	 CzfwHltNDBQY255zgT//7Y2+h/JX+yp5M52uDEg5qjR0hfMw4hXSQBkFL1og1wp3sOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378185;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EI9QPI6L6Qy5xMOBPhZMBOsih8AnCnZVb3ZcI8Bwt/8=;
-	b=sQeun0VAr++Ds8bHg8akcgNpPwCrtqQ7UhDuTxG6uMndul/37e4bRHqSlwC/b5+FhZMP
-	 Qf3I8atnuhj24+blzawkjU9oRShoy4hy9XHlN+K0OjrKWoU3N3cBL16n5C2L/LJTToLsj
-	 Z5hI/YTL2XbYDuBczMvGjOnJRumpfeUxSIajyZaaupiQWDFRR2Hx6NktrDDGeu1LcFLUY
-	 nVJmx4M+MC0DCJDBBZVtTaobOq7ox8KtSJi5JB9gqs7/hyTAy1/wtAI2XsFjpYVS45bfe
-	 w4IuW7uqFc3ZtSRf6+VDvTxIhHBQft7qBQavpUvzVcwRW2SWY5vEGHD7UI/GVPNcDyQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=9ltdYlgaEeEfOX1dhjAogJsO4B9YFtMQniiEcCoKGN4=;
+	b=NPhzZxfuiDhslQUNY9Gs9YqiBKz5Hq4WtvSvq0fFII6lY1wquBxx0hn0mejzwhfPCvmu
+	 BIs+Sn0WzU15oyzjfv/SZU3ewkf0vMAhjvwpdHwPmJfzNceHVLysUqtlZxNLplKbUM4np
+	 ulKgnGRf7ygbVSk/DocO+fkKzMy7uobwntAVU1KXFFhAkabB9cC7+zXujHmnJBc3zS+K3
+	 s5UjR7h1tW0NrHI56yGyTmS1lByqIc1TFq9zQNDhLDu9F96QhtlDfokYeHh0WedpMb9mQ
+	 PT7uwL3Yi6IdmKFXpXoDBlw+g7TdqruIlTpw3PgzRFhaQ/LgqYMDMy9GqRR/uA+eLUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFjuX23L;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bcyzIHlD;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8512A606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8512A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986B8606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 986B8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFjuX23L
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f03eeda984so4650155ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:55:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bcyzIHlD
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71ac9e15640so361243eaf.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:56:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378125; x=1796982925; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:from:subject:cc:to:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EI9QPI6L6Qy5xMOBPhZMBOsih8AnCnZVb3ZcI8Bwt/8=;
-        b=EFjuX23L2b//ggVEeK1Y/WHVXWbhz3298WTL3gTBwomgFqt/5tnhkFpNN0OySMcmo4
-         0n0CSuG19Yd/wYjRlsgIt5NvVGisXY39aAWfpmDH7q9toHLICJGObqfON5UEAxTo5DSX
-         MlLvO/lH21L7TdlFUDYRAxmQdZL6BzH0lVxdsu6YxTPCfQ3v+fDvwUM5ZyN3KDRN4pAq
-         yK42s13Iv6+w47Z0XNWp4wfZAgqDqNDWtTV35+yqTxV38fljteb8H7W9IKyP2HwtZtqf
-         0IGlt5YzbU+NONGj5PixhLOZ+BZwBI0a6AbtzCDz9lfEaL0M4PYRVIu9U7ugVnXZL3yg
-         eadA==
+        d=gmail.com; s=20260707; t=1796378184; x=1796982984; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9ltdYlgaEeEfOX1dhjAogJsO4B9YFtMQniiEcCoKGN4=;
+        b=bcyzIHlDWFaJKeKNlDxWtMslaX+/J5yG/Q1sVlrriOKUevvAXKNsimRD09pn+tBCHv
+         fteSaKJA/CAucC1bBnJG+hLqz4TgB/8QCdcwEjjEiXT4zN4eRmmvfP20TfberTCZ6bRd
+         mKXhYP5vQW8IGUG4vtiAik8iIR8lAANISosgkCcGqiGb4N6s8+ZUCbUrH/Ct0K2hZ57e
+         svi6aWES4MYsLXZdeVfA2ElFn3tSuydj0odk1y2QNxauKo5o0F0K7uC04ECle9YonW+m
+         FIWrF7f8qY3yKfLY1YZeDUfAb7zAQZM93P7y7z7eUxXoGqxuUDULL3jxBqOgTjNai+sb
+         IUcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378125; x=1796982925;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:from:subject:cc:to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EI9QPI6L6Qy5xMOBPhZMBOsih8AnCnZVb3ZcI8Bwt/8=;
-        b=SLLUVBSrfLxkeweDih8LM86gXJDwxiQT/jyHqVTLggs8Yh6vR6PaGopoaCha56+vaR
-         vMA8tLtwBImwyc8wvuBEmWK/hnyODLd7CAJxq6iAeDRlRsDda3FNt6NLdKx7GIMhn2Pt
-         CfQyzC+sAAbyPkAxYwXA+ER5DDfmrk5o/2LICjEibo/i95Y1zyLyg2pIdcRJJOXMQU8l
-         ALuTiIvcMCqbXJfDDkymX9RhwP8U2bzzoGshBebi/9x2o3mj/H6WrpQOgUsg7FRWcVAL
-         BK0oczfx7+0wjaqaI+QdT7aH0bxvqNi9OAeEk/qfkLuMjQ/1QpNFT1OelHjII6a6WUw5
-         Z9ig==
-X-Forwarded-Encrypted: i=1; AL+hErGcTq1O96XSm0rgt/2tkWY8maOCVPGtfWEFlary9+C75P8m89GccpWdqZc5fofjSwN3DKYbXbPH2PL6lxg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dQmzuj1oayXf96A0ZSbqSHlTd2/MgHtVCzxJlaUCK9hVskVD0
-	f8ypisjOckveRCNDw0zImMz27c3HtLu1zEGtzj68DI13pUElpb1NQxFzQ1Qx3Q==
-X-Gm-Gg: AZFdTZcVzenKe/p/z9VxN5HbRP/U/IH7VaQAkLysS5ZWLgwU9zUwNo42/ZHmZOI+Way
-	9C0V7LNRtfmYOzs1sqIzm6+rnnIyJlIkuLRGdmwr/Y23wP7EXSJnebg426cDsnzfORf2XKzYr3o
-	0hCVH6WIClQEdyBesEnAt2mlP7FczASpDTNBD8tr9kr+y1hLbBRJZL4sGecfixWhcXMXEORRiMo
-	O7s/4JwJUwJcFibbu0D+7er52Hx6DVnLFzreWpNIYCvSNXEeYWigzH9JyFtr+/5ngBWnen/4hL9
-	oZwJnD1C4Q8gt5KlZJBVHGJIw+xdgRdn4WLIRluElcJfzdo7dzNU6eRKpfIBNCDD7w+jVvicK6/
-	o2sUwkyLadQqj74X/q2NhUroQh8a4xHAgCtLNmwVI2AI6/jbZTTxki0Oq84MZSIuz6IJKYDZEOS
-	FosBDJuUyRCKEdYFGQXCqbU2n0r52oOmWQQJlnboosC1TTbpzVj7PUnayP6RF22KlmaBQwdrsrP
-	3Xb+dHy0GtcqIl+PWF25fagyxwoxX/g9iTFozu2D2h2ggNKY+ztY5RqfN/9hwkWFaewkKezBU1B
-	rRhmsjBrYpMkE9UqtPq178QIGt1kpR5/LhVUWw6y8XgeBhx8aHbuRQBuVvuo
-X-Received: by 2002:a17:90b:2748:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b5e064ece0mr1190881a91.40.1796378124553;
-        Fri, 04 Dec 2026 01:55:24 -0800 (PST)
-Received: from localhost (madb688455.ap.nuro.jp. [219.104.132.85])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfd23a70sm1194964a91.2.2026.12.04.01.55.21
+        d=1e100.net; s=20260707; t=1796378184; x=1796982984;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9ltdYlgaEeEfOX1dhjAogJsO4B9YFtMQniiEcCoKGN4=;
+        b=bjzoeW7PpHDYWopqObWgqXznZEX7ZyxWt4WagCRkuTOjERX4AhoGjSImZGsWJZ34R0
+         U2AQBt741ztoLFpQc/0xIYq08LQS80zWU/aWT4aBndHkPQrbIp4Ywhgj9ZSsWwnxrwiY
+         fnREpbWQVhevPX/2kGvQ/+NdH0RP2W+M9as3TE+lE+1Jqjg3OXgKcA8BAJ7ZrvdUXFMp
+         aPFQH9TkTJJKutulpMxryDY5ee84BbOw8c8agKp8gZ+HkDXIp2uwiQmamPGuvNaxMCSa
+         WTBwOBF5tcg2l0zHtCeEX/jUS3loPn4ZuHu51dvPyhN/sYNtyt9+MV5B/XxSWayyVx2m
+         V34g==
+X-Gm-Message-State: APuU4Z8ggtu7gmt44uQcqRl6OjXALVQZXrmARz6vMMnImazpPhHdxJqS
+	9YZqKgqWzHfWanVYXmmCqDpbQVvHopSAtjCNgN2x1m/WwRpzm/ouZN2m
+X-Gm-Gg: AZFdTZcVZc2ri9mjcfnE31lyFBigUjdIrwG2YrhANJ/V9HJxYKFd8FleBYCWqbEjiH1
+	8DiW6YhaO5Xwfpkno+W97Y8cC5tO0EWEIE44dU0wV5e2yjeimrkaO+KSIPHgn6pD+oX8Jorla+N
+	Xf8XuSqWKn+1BsyxD2tCLzCWF9d76uRraedM9b8tB5ydJZrEzJUEkJREI+8iFiXHiJhrpMvoKl+
+	nx8uL5z7ATseQFutEiBec22n9JWtAUkTGDiarcOpPlYyzsyrtm/bCSlc40HVRURavLxNfbZew8l
+	NSihvKUGMKGHAlLCZ3nARwbLzYUWfF6LACobUxj1n1wl41EEUywV7H1F/zaEHiXnPt8tLSig42t
+	qjL0go2EDG6I0iWaMbWEeXjcWC8oXWEeeMaX4yMyyVvWpmbE3z842740aMlBaKwn7jRwV+tQY1V
+	3FsG0+U4H//pMQa91aLXv22VqCWcMBY22aNQS8z3HOcqc6W5c9YWut9xyvmBzjvQDEon/NqR/3t
+	CCDMkD9hk81TLCrZTvWbybPi1vDwsr3IvHP1D5aADqa58tBYAcByXAthpFm3aEFobvZ42xv3dwz
+	hkG0Sv2EW2l7h0118ZY/iBaw3JKkOId6eL/rBr5ENYBc1fvU9pnZHgkKK8BGiJjcQrU4ksX3cwr
+	iYSjzYASTeRzKeTsCxgAeG02QA0dZhiwLT6fr0c/ge/F/fFY/uIgK8V3iLyChW2w2JauPMw4R8q
+	Bw7DqYvVf3G/P0cqYF4I5DtzQcWVByM5AshOxgbm1dAnzAUGIvtp2LqnaZ
+X-Received: by 2002:a05:6820:2226:b0:71a:f794:49af with SMTP id 006d021491bc7-71bf2076260mr1226022eaf.56.1796378183489;
+        Fri, 04 Dec 2026 01:56:23 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef1291d3sm2351358eaf.10.2026.12.04.01.56.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:55:23 -0800 (PST)
-Date: Fri, 04 Dec 2026 18:55:20 +0900 (JST)
-Message-Id: <20261204.185520.402375389557099738.konishi.ryusuke@gmail.com>
-To: kyuwon.cho@skku.edu
-Cc: slava@dubeyko.com, konishi.ryusuke@lab.ntt.co.jp,
- linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nilfs2: validate segment summary sizes before recovery
-From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
-In-Reply-To: <179621427629.2668950.8242567196312880856@skku.edu>
-References: <179621427629.2668950.8242567196312880856@skku.edu>
-X-Mailer: Mew version 6.8 on Emacs 30.2
+        Fri, 04 Dec 2026 01:56:22 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Fri, 04 Dec 2026 02:56:16 -0700
+Subject: [PATCH v3] serial: 8250: calculate TX length before preparing DMA
+ flow control
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,110 +91,83 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WQwY6DIBCGX8VwXkSxa9XTvsemB8QR2CpaGI1N4
+ 7sXarLpcTfA4WeGj/+fB/HgDHjSJA/iYDXeTDaI4iMhUgurgJouaMIzXuYZ59Qv7WiQxmdioBX
+ /zGg3CoobHcAq1HTNaduX/MzPVc5rQQJpdtCb7fXL9+XQAfMDEiM6drTCA22dsFLHK8Q7C4da2
+ DCWtfE4ufvL5ZpHzP8MhR1WJUHKqhZZXX+pUZghldNIoqGVvzOLvzF5YMoiz0roTx3v+nfmfqR
+ 0cFvCSPGIfqREB9AkGnH2DWPKYHoFZ2FIJ6fYvLTMy5ENxi4bOwqxhykH6qrjUNIgk9/hXPb9C
+ cZSoejEAQAA
+X-Change-ID: 20261022-submit-serial-8250-dma-tx-length-v1-bf627278129a
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Fri,  4 Dec 2026 01:41:04 +0900, Kyuwon Cho wrote:
-> Recovery trusts ss_bytes as the initial offset into the segment summary.
-> A corrupted value larger than the filesystem block size reaches the
-> BUG_ON() in nilfs_read_summary_info(). The ss_sumbytes field can likewise
-> place the recovered data past the logical segment.
-> 
-> Validate that the header fits in its first block and that the complete
-> summary starts after the header and fits in the declared log.
-> 
-> Fixes: 8b94025c00f9 ("nilfs2: refactor recovery logic routines")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> The reproducer mounts a crafted NILFS2 image whose segment summary header
-> size extends beyond the filesystem block. Mounting the image requires root
-> in the initial namespace.
-> 
-> The decoded trace is:
-> 
->   kernel BUG at fs/nilfs2/recovery.c:268
->   nilfs_read_summary_info (fs/nilfs2/recovery.c:268)
->   nilfs_salvage_orphan_logs (fs/nilfs2/recovery.c:355
->                              fs/nilfs2/recovery.c:693
->                              fs/nilfs2/recovery.c:832)
->   load_nilfs (fs/nilfs2/the_nilfs.c:352)
->   nilfs_get_tree (fs/nilfs2/super.c:1069 fs/nilfs2/super.c:1222)
->   vfs_get_tree (fs/super.c:1881)
->   fc_mount (fs/namespace.c:1282)
-> 
-> With this patch, the reproducer completes without the
-> nilfs_read_summary_info() BUG on fe6ff8d5d675. The patch also builds on
-> the current NILFS tree at 0a99f20855ea.
-> 
->  fs/nilfs2/recovery.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
+The Renesas RZ/N1 preparation hook programs the UART DMA block size from
+dma->tx_size. The generic TX path calls that hook before calculating the
+length of the new transfer, so it programs zero on the first transfer and
+the previous length on subsequent transfers.
 
-Hi Kyuwon,
+Calculate the scatterlist length before calling the preparation hook so
+the UART flow controller and DMA descriptor use the same transfer size.
 
-Thank you for the patch and the detailed report.  The validation logic
-looks good to me, but I have two minor requests.  Please see my inline
-comments below.
+Fixes: 1788cf6a91d9 ("tty: serial: switch from circ_buf to kfifo")
+Cc: stable@vger.kernel.org
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v3:
+- Rebase on current tty-next for resubmission.
+- Add Miquel's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
 
-> diff --git a/fs/nilfs2/recovery.c b/fs/nilfs2/recovery.c
-> index c384325a57d0..b09a2e512e16 100644
-> --- a/fs/nilfs2/recovery.c
-> +++ b/fs/nilfs2/recovery.c
-> @@ -208,7 +208,7 @@ nilfs_read_log_header(struct the_nilfs *nilfs, sector_t start_blocknr,
->   * Return: 0 on success, or one of the following internal codes on failure:
->   * * %NILFS_SEG_FAIL_MAGIC	    - Magic number mismatch.
->   * * %NILFS_SEG_FAIL_SEQ	    - Sequence number mismatch.
+Changes in v2:
+- Correct the Fixes tag to the kfifo conversion, as pointed out by
+  Miquel Raynal.
+- Add Cc: stable@vger.kernel.org.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
+---
+ drivers/tty/serial/8250/8250_dma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> - * * %NIFLS_SEG_FAIL_CONSISTENCY    - Block count out of range.
-> + * * %NIFLS_SEG_FAIL_CONSISTENCY    - Block count or summary size out of range.
+diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
+index 1da605cc8601..2dc47adafec0 100644
+--- a/drivers/tty/serial/8250/8250_dma.c
++++ b/drivers/tty/serial/8250/8250_dma.c
+@@ -110,8 +110,6 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 		return 0;
+ 	}
+ 
+-	serial8250_do_prepare_tx_dma(p);
+-
+ 	sg_init_table(sgl, ARRAY_SIZE(sgl));
+ 
+ 	ret = kfifo_dma_out_prepare_mapped(&tport->xmit_fifo, sgl, ARRAY_SIZE(sgl),
+@@ -122,6 +120,8 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 	for_each_sg(sgl, sg, ret, i)
+ 		dma->tx_size += sg_dma_len(sg);
+ 
++	serial8250_do_prepare_tx_dma(p);
++
+ 	desc = dmaengine_prep_slave_sg(dma->txchan, sgl, ret,
+ 				       DMA_MEM_TO_DEV,
+ 				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
 
-Since you are already updating this line, could you also fix the
-pre-existing typo in the kernel-doc comment ('NIFLS' -> 'NILFS')?
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-serial-8250-dma-tx-length-v1-bf627278129a
 
->   * * %NILFS_SEG_FAIL_IO		    - I/O error.
->   * * %NILFS_SEG_FAIL_CHECKSUM_FULL  - Full log checksum verification failed.
->   */
-> @@ -217,6 +217,7 @@ static int nilfs_validate_log(struct the_nilfs *nilfs, u64 seg_seq,
->  			      struct nilfs_segment_summary *sum)
->  {
->  	unsigned long nblock;
-> +	unsigned int header_bytes, summary_bytes;
->  	u32 crc;
->  	int ret;
->  
-> @@ -234,6 +235,15 @@ static int nilfs_validate_log(struct the_nilfs *nilfs, u64 seg_seq,
->  		/* This limits the number of blocks read in the CRC check */
->  		goto out;
->  
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
-> +	header_bytes = le16_to_cpu(sum->ss_bytes);
-> +	summary_bytes = le32_to_cpu(sum->ss_sumbytes);
-> +	if (unlikely(header_bytes < offsetof(struct nilfs_segment_summary,
-> +					     ss_cno) ||
-> +		     header_bytes > nilfs->ns_blocksize ||
-> +		     summary_bytes < header_bytes ||
-> +		     summary_bytes > (u64)nblock << nilfs->ns_blocksize_bits))
-> +		goto out;
-> +
-
-The check itself is correct, and it is nice that you accounted for
-'ss_cno' being a historically added field.  However, the reason for
-this lower bound may not be obvious to general code reviewers, so
-could you insert the following comment right before the 'header_bytes'
-assignment?
-
-	/*
-	 * Validate header and summary sizes.  Allow the header size down to
-	 * the offset of the ss_cno field for the earlier format lacking it.
-	 */
-
-Thanks,
-Ryusuke Konishi
-
->  	ret = NILFS_SEG_FAIL_IO;
->  	if (nilfs_compute_checksum(nilfs, bh_sum, &crc, sizeof(sum->ss_datasum),
->  				   ((u64)nblock << nilfs->ns_blocksize_bits),
