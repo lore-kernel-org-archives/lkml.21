@@ -1,65 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396578;
-	b=WuCgwVEvavZh323f7w+B9uWGa9bmUAKy7xLd/oVa7HTbjnUAd9EolmP9o2gv9oRUxiPU
-	 66i2bYlFXW3qs/fNILrw5GLph5Ti1cKFtCndUSzfYXJPUiHMyzYG+axxItpfCPXSlScTM
-	 FLXw9DgJU96BFWX7jQpwXyX72wALZlLO0a1AYa73NiNDc6qo6YHprLKT6WYsq5b+CF5dF
-	 pKkva1RbbiUzd2K00CHch9pUsMpCx7/KusiQSZJ+s5iomKD7MrPxh3jT+NCRZopMHaB7C
-	 1bXMZicPXXvKgrug9DglLHZaLEdnn6Qfiv2r+YEYPiIgqAym2JRD0dIJwgXtzQSxjkA==
+	t=1796396651;
+	b=2ONfiy85indCTT4A5eQSd02biovXMQjldVOW5SZokcp7NplMmOfw54+lB6EEF+VtYIHT
+	 x0ZpEEtSd7KKYL85oCtYOd/qrnk1IBHFWGbLX54fc6EqkU8cD84VNIJTaMVm1hFuZS+GI
+	 Y5u2vWzHpce32w642liWjNoF6UM9Styt3E1MH4I08Gw+I6ruWv75whW0UILw+Jyy4RPS8
+	 RLW3WNCZcHJSBgcTejUg1BmDoKlKz3ztXB8JI3L+/ggu8v/n3ZSGhOkBhNY2VKCnPIo8X
+	 Ic1sXY1O9xzTYZWuQ82i9ziWKmWUthlAwR2qZBPIiyYeV+h0JW5roqnF8G8VBCPsBmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396578;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=7jjHz2tlEZjJjOAA7TIJs6TOCy5e3qcalbmb6ByA5+M=;
-	b=TLVlunBSb2H2a6BNB8cETjbER2bw+75+ospIQqo9vHHKzK+YR2S0rsgkGXnrytXasM58
-	 9Gzh8bH4lIFuJuHwPnKmSU0s/4wQW5u643DW1CTEcobaPXDvrowu1G5uNgZ06XoveJSEP
-	 dULw+OrZJ0jbYk2pSqn/7NQxLxs6COpy0loIjJwDdVDyUumUfMRm25EcU84ALJWzNCryQ
-	 nnvf8iLH0rFmbzBHmzcrur6HVoLe64bZedQGtJjmxINYbRiylu8f2FYavnYxtZI0SSaw0
-	 5azIqyhDOQFvzKbUTAAWKZvftvQeoAOnzQU5bF5BBlXfvQaZVASZQi9OPM3YF1nsM9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396651;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+SMup/lc9YYxl9LqsDDL6950/9nOnlOJ8wJlWiVG/nw=;
+	b=wjeUpZGAcq/mlLzEXd/Gd3UgBKUPmHVqJpXg+1G3sROupUmjs91Tnzyy8jrPg8lPcbTg
+	 Iau4OvdfVCJUoUklai6+iVoK0+Wc6DaYOdIRSIE/Lw9c3lnDj6K/WAlIn4H+giQKZq+Iu
+	 w/KERSJn4ojGJjq/JsDwcrG5fRg0vrcsqIs8x4r6/qhkm8gdrTNDKLGuv9t/nVnxJSJZh
+	 7NZLS9tfTI0XwRLGEdgG7r4GK3aN7wDu6qZfMW8Eno/HjLFdVwkwostSDbryBXN2XJRpE
+	 BrBhw3u4vV4S6/3cfdVRzejK6ul99I1DE7vXPTHJJ8STbZzDAd4n0Eo8bjZ2gKOohSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="kq/2i5Ny";
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ld1de7Xz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF8D606A32C;
-	Fri,  4 Dec 2026 15:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF8D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBC6606A336;
+	Fri,  4 Dec 2026 15:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=kq/2i5Ny
-Received: from omf15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3DE1A1C3896;
-	Fri,  4 Dec 2026 15:02:51 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf15.hostedemail.com (Postfix) with ESMTPA id B1DDC1B;
-	Fri,  4 Dec 2026 15:02:46 +0000 (UTC)
-Date: Fri, 4 Dec 2026 10:02:45 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri
- Lelli <juri.lelli@redhat.com>, Vincent Guittot
- <vincent.guittot@linaro.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Dietmar Eggemann
- <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, Mel Gorman
- <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek
- Nayak <kprateek.nayak@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, Coly Li <colyli@fygo.io>, Kent Overstreet
- <kent.overstreet@linux.dev>, linux-bcache@vger.kernel.org
-Subject: Re: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing
- sequential_io
-Message-ID: <20261204100245.32b842cb@gandalf.local.home>
-In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
-References: <179635128328.74470.8992894868872270442@163.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ld1de7Xz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146721F00934;
+	Fri,  4 Dec 2026 15:04:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796396651;
+	bh=+SMup/lc9YYxl9LqsDDL6950/9nOnlOJ8wJlWiVG/nw=;
+	h=Date:From:To:Cc:Subject;
+	b=Ld1de7XzFY0awOq7zh/WgFYmOAecSb3aZGrq6USb8TuY/EiShjFvXNgwAw7mca5FY
+	 IGIcJ5xmrRmGseprGmMEq0Yc3DgeIkBMW5q4eDr0t8X28ddvoQmZQ6FLVb0GRxzcry
+	 nAXkCfMTONR2ahgx28HPnivb5Ku8/9tHnLNKTUpAOyUc513i8L5lbyVwSvDBZa0RtU
+	 PGHuGU9ueQlnW1Ok+PlROEL9uABrqmVEhnh1+Dc+YQlbc5+vqKBjST0hN40ZID4zDo
+	 a71vMaR40ULLmspmQ3Cq9zEoXcRfvVodT+fK8B31SqOZO/qv+7ESVY4VQ0ebTKaRlj
+	 EFwgem62tmIqQ==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 7D112780043;
+	Fri,  4 Dec 2026 10:04:10 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:04:10 -0500
+X-ME-Sender: <xms:atYSa3ni_mpIofK0-Mga2jMbVMkjZP03n3m3-90sNoMo6Y22QU2wCw>
+    <xme:atYSa1r3GR-I2uMyrKfstW-DYwnap1y9Ry_z5Fo0oBgfiJb7pjZvV2KXxWkmB4pPT
+    H5EZOBdJ1H5OOmyo5glRZTNylXlJ-pZd01OK7OQsZnc2hco775uWN5z>
+X-ME-Proxy-Cause: dmFkZTERbRd3SJaYFBNjUYKe4W2K1Pyzj7XFZxEzdS6hsCHbeFmkI3RLAsoIEbndpTBXk3
+    w/BNCwn6oIkPJApbaOG+2sBIi1gHEba15A1AWFDJ0e2VaFbIJ1oI8kt0hHfapXac+KVWVA
+    S7Befrg3ViwQdRlbKeEpjNTXdAcj71EZ5KTDNFMg15Wa8trXeTyF0C5T+OMKi562+vWXZy
+    EHmKx5wS2BZIVUijT5Op58+Ot9A4T/0/FPe+lBLSogg7WNfK4+XqTTD8rPdIcv0HhRW88V
+    K+tYkNy7fmAO56AxvKL6a25TAZas5el8BT7wXVapoJgpSWbsI83YW6PvyebVT5ZhKWV/m/
+    8n09YXvzcrhBMlMGXhKZN9izzaYi42PcMD3GtzGH746d2kUMK5wXVg6Rb4qF4YfN284/jz
+    1pb/FchXFt75GRSZXgKEepbZ7Rakct3y/2ZSVEzzamdNxwdYUebqeLUXYBXayxHehe7MzA
+    DpGb9f1FvwCGVBKK0FsIyVzVXIZ8yMcj7JDNHl692QcRdIYeEXF97ef/lHPh+1sOeH0xDw
+    F9eTsKMFQj5LUnDWuKEXsp2J1bO9z2aBfN4BNLFMRgxbUFA4OPRUK2oiF6W5UTS+la997H
+    W9Cj/hU3AoaerTI0TIy/3EC+0floqkmCnd5aGPFUbt3uIzzXWdteAV/x9/HQ
+X-ME-Proxy: <xmx:atYSa69Y6jAiEtwa0i87uKVP82gDwacY-Q8bkMLtwshKW3XbvNu1Ag>
+    <xmx:atYSay3Oxw3HjxXKWjFMUC7o7nnRaxBm-5jZIloB4YwgBF6UX9h8JA>
+    <xmx:atYSa_hEZEK2SE11uQWFEDhMRKetfe8vNeFWuq14eS8kfS3O_3hFvA>
+    <xmx:atYSayasslFbgJJLoBWWapGnTtgHCY3dX5s9sSHRpRypfoX9o4tmmA>
+    <xmx:atYSa7WRtXOlcu86dMi539xVONKkQg3kGe0grjW6pn0S8TcpiVYOXV9p>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 28AC9F60088; Fri,  4 Dec 2026 10:04:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,45 +77,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-ThreadId: AASobf7sqXVZ
+Date: Fri, 04 Dec 2026 10:03:49 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: rostedt@goodmis.org, mhiramat@kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, jolsa@kernel.org, petr.pavlu@suse.com,
+ mjambigi@linux.ibm.com, bpf@vger.kernel.org, linux-modules@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mason@kernel.org
+Message-Id: <20261204130200.15208-1-mason@kernel.org>
+Subject: [PATCH] tracing: Reject event references on coming modules
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: B1DDC1B
-X-Stat-Signature: ny57w9emaacsxixnw5wi88n3n419oykk
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19yUEXUkSvLyukhEJdGnj7BsqxvXTPi/Fk=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=7jjHz2tlEZjJjOAA7TIJs6TOCy5e3qcalbmb6ByA5+M=; b=kq/2i5NyQuFr6CwrLjeLmoMnozZpBE3be/IStFFho+swruWinAGeyRqyFMOH+V+nU0ZJextv2TbIFFjn2lfKjRsBGec2ooKf5BCC9NlQpgdCJMCWADXDKBi3Tgn2OKc4HZBHQ5UZKKe4EhGNLdC/3fVLNBau1g9LEEbAb3U4s9I=
-X-HE-Tag: 1796396566-992789
-X-HE-Meta: U2FsdGVkX1/tGJzrLBbfy8DJ/5VpAY0WCRuva4UBE7yxtfYUeDWyyYk/6gT1x615tRYp/tGwLa3t5bzTNdMijrWnIjqNS/ILCn62fBNdmYc2UlElVkO3rzhlaS64gJ/gJgbho3gY2CsItr6wlktJf/A3ZkPMWtfx3J341zU6VJmqW091z/8PKJJ+lHBDHixd/95SNbTrhXTxRak+9Hh6o8AtFV5Bc3XTR6gceWM3A2POpo7xrEiwFx0Jh/LOJ4kR7hhh3zPyfn4f2BxmCtXzaCc7UOvZxMCyKyeh4z5PF4QFpARfWUtcqIKsoquDBgLe9F6Uuul3RQKRQmS3BaRPfbkuuVgQDfH7j/M9WOT6zd0u9foGWj06hw==
 
-On Fri,  4 Dec 2026 10:28:03 +0800
-Pengpeng Hou <hppiscas@163.com> wrote:
+perf_trace_destroy() hits a use-after-free on p_event->tp_event if the
+trace event's module fails to load after the perf event was opened.
 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index d55a7d21a8fb23b908466b0024aab3f917a6eb7b..cefb6e97b83a4bd9b2f5c94c46e31b5b57d5cebc 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
->  	p->blocked_on = NULL; /* not blocked yet */
->  	p->blocked_donor = NULL; /* nobody is boosting p yet */
->  
-> -#ifdef CONFIG_BCACHE
-> +#if IS_ENABLED(CONFIG_BCACHE)
+tp_event points into the module's data, and the perf event holds a
+module reference to keep it valid. But a failed load frees the module
+without checking refcnt, and try_module_get() in
+trace_event_try_get_ref() succeeds for a module in MODULE_STATE_COMING:
 
-I would feel more comfortable with using the same line that is in sched.h
-here. Either change sched.h to be IS_ENABLED() or use what's in sched.h.
+    module load                       perf event
+    ===========                       ==========
+    prepare_coming_module()
+      trace_module_notify()
+        trace_module_add_events()
+                                      perf_trace_init()
+                                        trace_event_try_get_ref()
+                                        p_event->tp_event = tp_event
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                      perf_trace_destroy()
+                                        tp_event->class
+                                          /* use after free */
 
->  	p->sequential_io	= 0;
->  	p->sequential_io_avg	= 0;
->  #endif
-> 
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+The fix used here is to take the module reference only once the module
+is live.
 
-In sched.h we have:
+Fixes: 1c024eca51fd ("perf, trace: Optimize tracepoints by using per-tracepoint-per-cpu hlist to track events")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix, on top of v7.4-rc5.  Jiri flagged this
+as a potential bug in a different thread:
 
-#if defined(CONFIG_BCACHE) || defined(CONFIG_BCACHE_MODULE)
-        unsigned int                    sequential_io;
-        unsigned int                    sequential_io_avg;
-#endif
+  https://lore.kernel.org/all/axKQe6swZjR5d65A@krava/
 
--- Steve
+AI generated tests reproduce it with KASAN, and it's gone with this patch.  The
+ftrace selftests give the same results as before.
+
+While a module is loading, perf_event_open() on its trace events now fails with
+EINVAL.
+
+ include/linux/trace_events.h | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+index 7a0aa23825de4..93fe5ffc43e3f 100644
+--- a/include/linux/trace_events.h
++++ b/include/linux/trace_events.h
+@@ -428,10 +428,16 @@ static inline bool trace_event_dyn_busy(struct trace_event_call *call)
+ 
+ static inline bool trace_event_try_get_ref(struct trace_event_call *call)
+ {
++	struct module *mod;
++
+ 	if (call->flags & TRACE_EVENT_FL_DYNAMIC)
+ 		return trace_event_dyn_try_get_ref(call);
+-	else
+-		return try_module_get(call->module);
++
++	mod = call->module;
++	/* A failed load frees the module despite references */
++	if (mod && mod->state != MODULE_STATE_LIVE)
++		return false;
++	return try_module_get(mod);
+ }
+ 
+ static inline void trace_event_put_ref(struct trace_event_call *call)
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
