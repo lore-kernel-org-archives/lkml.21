@@ -1,76 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393197;
-	b=bYCgnh/9rERSloiOTUnlzWuvzGOjXaHQz2UGnd63gN+b5wJshxhJo0olhYov6IMiRLVN
-	 IOipQPWSmHC3wTco+TCR7F1bzTKb5lh+HjCweiGJQmOvlvgksV/dILYvgbX+l/tNukdpN
-	 zX84g2cz4NoRKh/PjiuPG4AAFM81bucKX7FDqyPRBd4rl+h8ZiPLU5YxvN+ZiX6LhiomD
-	 MSIrz0pUG+A9RR4KydEjfI+EfkiUoNvUxBovtAIKttdNFXOe3svUbUiXbd6ZpAYmjIZE2
-	 qoa8GWrwXGjEdSfcqWxmFHAGk/fresDrft6gzpQcvH0Jxf23UjJjYCugj0ivPaLpSBA==
+	t=1796393237;
+	b=AvXakmZa2iWD7UB02lNpSsYj6W3FsYHv9zsB1iuQ6ZbztZkZu9YsncVhJIN36sFPa4x8
+	 MpatUildQ6JpYCf8oYpbonY9ZZPjeFDaDJpccoA0JJ6qBvxrcEasXwMjqrd8Hb/T3G5LX
+	 eGAazWx/4YrUNKTbBSknxFpmQJc2DsgNhNysrwy3PR71r8Ai+uJNv721bmPZZwwaZS8S3
+	 MWCOKwfhUD1pM0mRot2knOfAox/HtqxvYv6F2j7MREJJX50nJ6VskyLWkI3+OqL1G3bjg
+	 BxfWorRYocimnfmszWrpfYe1u1vjh0C2S5qU0hRMcSBFovsUcNDbJhLsaUc6k8Rz1/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393237;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=vSezMpwoW1E9IytJ2m3pSH4KIUOVvjSP1F+Iza5xkQE=;
-	b=puN/Funp+jIviP+Fmu2a+LGft6iNhdUzvYs6rR+2RlChOQKa9TOI8A8NN8elwj4YP3WV
-	 VCc7z/79VBI1YE5EVDnkNwo9nZHnV7hl06j2cOEmwsyjleyyLqM++Yowr2IShC6lfMcKX
-	 JhH2QSquKU68JJ+0f0h2cfzy+uXfonIYnJ5sBKb/uxi9zi4Er9tbux36nBdn74/HkwaxN
-	 s8gS4TstQQo0kAuD4aWS14r697E3Npd6QVLMN+3r/FZf5LpHD3FFrRpSXzYWrtfEQ3Su7
-	 BjaGrm+CsolqQdiF6moURlOhYZRDuiluUrCo9SiHgNYT825GtfO/5SxK9dMC74nnqOA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=HtngpH+4ON0vBVyAThZ/0S6Ez8lPJkSd9io1n1tF4Zk=;
+	b=UoKYMfEPmEYxaUYuyPnRUDrmZgrNiGzNdvfsM7/NX2Ex9YXT+wZmwlTyCqxyCpbCv7r5
+	 aIaSga2rBBtoajTCYor5PdBKOl1C5l54f+vfoZssKSePTXPVCR+HoajwKPoR8CB6vHeKR
+	 QnbXRFViLCbs0lRQiCkYGWaTe0P9WDROCmdOY/2/H74tXCQs9rJgGDfcVcc+cmaPBEDBi
+	 dba3tpvUDil5jdmm52huOCGrlIRoeQrAJX8QxV/tjoKnpdq9MLsHsjmwxfSvd8lJeE4UZ
+	 1tsXAgxnw9oCZW2VVOXWxnbXPGE4LPCHGzHZRTEluIXOkGVOvsg3EfnZQUUXj/tsrTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y6iZ8wAZ;
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eIklsWmP;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639AB606A32D;
-	Fri,  4 Dec 2026 14:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639AB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66222606A322;
+	Fri,  4 Dec 2026 14:07:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66222606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y6iZ8wAZ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eIklsWmP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796393197; x=1827929197;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=GLEtB6sx/n5CqgDkqgQDAVuhNYW1Wlp3eQwn65o66eA=;
-  b=Y6iZ8wAZ+yYwF3lP3QaYhIi9jZSQ8G/nZ8DUQP3wYl5olm5GXxGTov4x
-   9DYLy8dk4dIOo6BWI5evlcaCc5OX+eEah5xoBjV0C0AIyj1huKtMWat59
-   Rtjn0Gpf+ag4/H1kSBdF1aGHbCsosEVQWSmYkGGJQBbvjGIO5sLIkox/5
-   Ste2tE56pM0hY4Ubj8xBOdqhQ0ryKXm9hGZ0029ceXGnWAum5vsTKVcLE
-   fmQ1MpkoxzhkaOHIEXTVn/B+e0AvxcjVbKVYLLsb2ooy3AWqpeekaBnAC
-   HfDDFg8FsWXLqq0zS87nidhKXFsbMDoCsnCXROt9F3HsJbPAqJrw1PR6e
-   g==;
-X-CSE-ConnectionGUID: Tp7KScxMTq230kmFr9o7ug==
-X-CSE-MsgGUID: uVjHqC2KTp2E1bhSPMjlqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14476"
+  t=1796393236; x=1827929236;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=pyRU5RqF4g1Fim/C5ESG7IfBrMRcpOUNmNwRBKgEszA=;
+  b=eIklsWmPqFE1zKfELRLTZNHQd/wsyhYheXNZ8OatHy9vW687K+nCBa56
+   MDuTpYCYNsrKQuPzqA8MSCZdFQdg7y1WLLlrXL94TfY7JJ9XmkULKoRzX
+   407Ep9ExFnYnKzHd7yLgeRjsTIeILap28TSwil7U2ZCOnOsYaFR0e9LJs
+   DUSzGTBGoE4kiF+qgnTqa2LpVQEpOSoof/dAvvNl7rV1tN1CIY78V2W2t
+   y2nXb5D+41Xzt5tmWzvpGeLm250sUjA9aGf7v/sBN7c1NU2TB7m02xFB8
+   9MrHQS84uN2B2GQJdsKD6RBH6yTtyMigi4972KOA/NizEJrYevc802UDb
+   Q==;
+X-CSE-ConnectionGUID: 9bRiiGs4T3yOZ2kUIyUsrA==
+X-CSE-MsgGUID: tOtcyAX/QwuqtajXVklYtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14518"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14476"
+   d="scan'208";a="14518"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:06:36 -0800
-X-CSE-ConnectionGUID: 8FS5DwBETaKax0aYvWfZ4g==
-X-CSE-MsgGUID: zsn7RvbVQi+SJw+N47ZSfQ==
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:07:15 -0800
+X-CSE-ConnectionGUID: gkCGnvNeRX2X7Y+3/aSshw==
+X-CSE-MsgGUID: UvHjM7gAQLWEeBIbMffioQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13903694"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:06:33 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 16:06:31 +0200 (EET)
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-cc: Fuyao Kashizuku <fuyao@sjterm.com>, 
-    linux-serial <linux-serial@vger.kernel.org>, 
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-    Jiri Slaby <jirislaby@kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] serial: 8250_dwlib: Restore NOTEMT for em485
-In-Reply-To: <axLH9gpiK_9mYbi9@ashevche-desk.local>
-Message-ID: <640b6882-1a98-074a-c3d3-ec1fb417970a@linux.intel.com>
-References: <awE7o4z1DMGb-YMg@debian.cyg> <axKx5jLl2W0tD5wp@ashevche-desk.local> <7ca747fc-f0d7-8379-5d32-a66e510a7ffa@linux.intel.com> <axLH9gpiK_9mYbi9@ashevche-desk.local>
+   d="scan'208";a="13903746"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:07:03 -0800
+Date: Fri, 4 Dec 2026 16:07:01 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
+Message-ID: <axLJBSJv7RSgAprE@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,68 +115,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1667891256-1796393191=:1171"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Fri, Dec 04, 2026 at 08:12:41AM -0500, Atharva Tiwari wrote:
+> Split the Apple SMC driver into a common core and a backend
+> that handles the actual communication. The existing RTKit
+> code moves to its own backend, and nothing changes for
+> Apple Silicon.
+> 
+> This lets the same SMC drivers run on other kinds of
+> hardware, starting with Intel Macs, as a replacement for
+> applesmc.
 
---8323328-1667891256-1796393191=:1171
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+There are plenty of style related issues in this code, besides the fact
+that it begs for a split. Read mailing list archives to understand what
+the problems are.
 
-On Fri, 4 Dec 2026, Andy Shevchenko wrote:
+...
 
-> On Fri, Dec 04, 2026 at 02:56:33PM +0200, Ilpo J=E4rvinen wrote:
-> > On Fri, 4 Dec 2026, Andy Shevchenko wrote:
-> > > On Sat, Nov 21, 2026 at 02:35:15PM +0800, Fuyao Kashizuku wrote:
->=20
-> ...
->=20
-> > > > +static int dw8250_em485_config(struct uart_port *p, struct ktermio=
-s *termios,
-> > > > +=09=09=09       struct serial_rs485 *rs485)
-> > > > +{
-> > > > +
-> > > > +=09struct uart_8250_port *up =3D up_to_u8250p(p);
-> > > > +
-> > > > +=09/*
-> > > > +=09 * Without CPR, 8250 autoconfiguration can overwrite capabiliti=
-es.
-> > > > +=09 * Restore NOTEMT before enabling emulation: DW has no TEMT int=
-errupt.
-> > >=20
-> > > Hmm... The end of the phrase raises a Q: Is it true for *all* version=
-s of
-> > > the DW 8250 IP (there are differences between 4.x and older once whic=
-h might
-> > > be related)?
-> >=20
-> > My impression there's no TEMT interrupt in DW UART.
-> >=20
-> > But if I understand the comment correctly, this problem seem to relate=
-=20
-> > CPRless HW falling back to autoconfig which overwrites what capabilitie=
-s=20
-> > dwlib set (autoconfig is really annoying as it respects nothing?).
->=20
-> Yes, but shouldn't we do it differently then? Something like having a def=
-ault
-> settings somewhere? I would expect perhaps a default "CPR" value that has=
- to
-> be respected if CPR is absent. Or maybe you have a better ideas?
+> +#include <linux/bitfield.h>
+> +#include <linux/device.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/mutex.h>
+> +#include <linux/spinlock.h>
 
-Like limiting collateral damage autoconfig is allowed to do? Doesn't the=20
-autoconfig run too late so we'd need some kind of mask to prevent it from=
-=20
-touching what the driver marks with keep-hands-off?
+Does it follow IWYU?
 
-Perhaps this is just some capabilities =3D x somewhere where it should only=
-=20
-do capabilities &=3D ~(BITX|BITY|...BITZ) for the bits it actually=20
-autoconfigures rather than overwriting any capability flags.
+...
+
+> +EXPORT_SYMBOL(apple_smc_enter_atomic);
+
+Why no namespace is used?
+
+...
+
+> +int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
+> +{
+> +	guard(spinlock_irqsave)(&smc->lock);
+
+Delimit guard()() with blank line(s) so it will be easier to catch when reading
+the code.
+
+> +	return smc->be->write_atomic(smc->be_cookie, key, buf, size);
+> +}
+
+...
+
+> +int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
+> +{
+> +	guard(mutex)(&smc->mutex);
+> +	int ret;
+
+No, we define variables at the top (yes, still).
+
+> +	ret = smc->be->get_key_by_index(smc->be_cookie, index, key);
+> +	*key = swab32(*key);
+> +
+> +	return ret;
+> +}
+
+...
+
+The above just something that I see briefly. But you need to revisit the whole
+code base.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---=20
- i.
-
---8323328-1667891256-1796393191=:1171--
