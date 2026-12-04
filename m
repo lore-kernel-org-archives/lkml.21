@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796368352;
-	b=LXrGNMH3JcEPiNW8JitRURuMsHtJqiPM5DH1wnyQ/QT8PpIvAWqpa0Kl1RA38Bzk+vzx
-	 9GYbCjKCQ7a8qJIGttG8/zhJ1fd1ehkZNVfG0YzZpyvhNR+Vja0LWmVdRUG2ccApHTaZK
-	 VTNR0PfwquuYL8yS9ZBp9AXKVt04kZ05HPevR/pSn312cjWJCV1Jg6qDNIoPROkFr3+Jp
-	 54pxDTsXUpgWeUAoo/HL9hPDIVyDYyXQKPGhwd/AhsERDuyqdym+d86tpy9y3vNPtblIm
-	 78XoaqbywtELKTheImbWJCHJ7r5VjpciXPhZ/PI3yHx9IdklEzkI13mILfEdfs5Fn8A==
+	t=1796368366;
+	b=cWLEkbu1eJfkk4HyTlYr3HmyhoU9/K9UMCoKIy3fl6EJrNm9D/BSIk8plJvnHlLOOPvj
+	 GyxCLLeNK4zeIxIWTvOdhP+6N6NGoIrG0jXIoxvV6YHyva2a1Goj5LljvNX0MEQR8l/Jn
+	 H/9fx2WnvtJIrUO3FzqrTWzLHWlXSkNJFiHLjFervVEdrYGzRdxdBTa+lKDJG/c8Jfhrw
+	 P+MafF7Rj1OHplxXZVuai7+RSOFRGTDrzO/pQwUgLLFu3e1Wq8HtLAbBD6Sn9LJXfubEA
+	 lJEy7AoFil4B1h6MrBYCc681yWPpH5CtEBl3AeRgkudKuMDzqshSJJrDwmjTiBbBfoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368352;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NUk2PBN45LPL9v5XjmsnsQ29qkcuZkI1Js/hYo16/x0=;
-	b=0m/r64Rg/1FYzOx242kGbCNzuG2rh9JON2aIm6YAFuUf1cUEUCejxFRyh5ilbYb1Unx6
-	 SQq74jGOAPkqZWKbKLiBedJYVktqBJdcOzibNIJlvSRCidZCGQLfLLzJbBfSFYUtXsvC8
-	 p7T7tFjCZuNN+5HQ8ILXMhWiLFduvg6myVGQMxJnfQ/7ZrdfmVk1Jq74WDsIGHSxFy/+D
-	 UZa8FyuCF1HB8rxE3basovzE5R79dmAkueGO0fO5BkKwaus9BsRvIlSQaZs7Z7IUmfwxs
-	 ZSw3JsPa1sS/51vHJeBlvYGT3Yl5zMJ0NZE3SfxPR8XDq7fDEuyjjJb0/8rReN8pB6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
+	b=Gb1IPZlLnUfxK55j2Izi0Wl+MvX7bOTVGJxtyZIctxK07DlDlhcVP/t3LtxU6xNwIS92
+	 ymSVtSvO/GnQNsHA4GgRaUDlPT3ioB0/rqKog9FTpRyKo7Ji682jQ+PrKSd+W6uDWAV/+
+	 AdbJTIX4KC+jKCvIBvwIwiICOb+UkkTOmX8CbGt04Sz6c0N4Qy0qacja9m8cvbT/22B5j
+	 pWm4LLmNIxH/rTaB2xSZm/LOZ0GmwuHrYHRPgblyn89nn/TdvZFeNJ8bikkYRNgtdLpP9
+	 67L1kvFfmaqtBn9ZJv2/8a5XpVQAm1I1ibjqxzY1BY0oWgWKBdyIgMH3cEQ4ycAcVkA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zw17X+iN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADA6606A332;
-	Fri,  4 Dec 2026 07:12:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zw17X+iN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796368352;
-	b=svQGXNfmwMT4i7EqO/G6XLT48hA957wkcJD64qoFJr7hW4VMmYZv3IQ8lxrdjCbc+Bxq
-	 dtAVxcO5OZzT0mh923SW6YEADoLKIYRC5vI9sahM5/njD2md4H3SYK6Lk33JbITQsiFBO
-	 wMn6qnQPeClmA1sxB1XKZRtZ9AAnIhD0MYT/qNpVQB1tP+BDWDga+uj0sMofM5YP4tNpg
-	 +B+xdqpKT7DZqRNThEGk+atZ6HVZeaNwkdrZBYK/6vdToVfehsnkaXPMCJlnfqOJrye76
-	 5tt7m1tYwUtQcN5pfd+1fjLE9LAitAVyXeF8K2b+YPPgc4gRotT8d9itBLUy20wWbdg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796368352;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NUk2PBN45LPL9v5XjmsnsQ29qkcuZkI1Js/hYo16/x0=;
-	b=u7lhuHQKM2wIRnLWwAPrczkjl6/ykrOLwTLxHW8q2Ks6B0X+WVbvt4PZ0dvK4z4+Fwpj
-	 C6zNb5ZJT+rffGn3uk1QtAboSY/ecsmN/w7J8ZTQl4KGlcYJPqmEEd9ZOLAFa/l1k57KQ
-	 7EImMX020ZoMtX5+osjJW5vBSbVSIJUupWGQg3ZUjUDyjrblAdXAvVA4Uebonh2zl9yHp
-	 EjiLJz6fy32AfvXso/p0DoST4WWFoliVTXodlUL9lapdrwBRhEwp8bPUm1BBQonnrhtbb
-	 aXHvwzlT0HG0gfkKtMPfgxxyfcvgDCw27X9ydOLmc70rCoJ0RCySetwoMuOl+PukFnA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0LyGCe1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 935391F000C2;
-	Fri,  4 Dec 2026 07:12:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796368352;
-	bh=NUk2PBN45LPL9v5XjmsnsQ29qkcuZkI1Js/hYo16/x0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Zw17X+iNIXWA9Ia2yN3B+/CeeQ9QdxY9eRAGGeNCX/+FTUfrd7nXwUO3lWbQHFXGJ
-	 VdnQU7653MRBVW9sP2flY6ChkuLryG5Bf7GSDxqerxsbN29XzpfAbgrAznoAUtAd9W
-	 iBbxCrlPTFNWhDG1UyPmL7YQmsyKVj5I4sdvLEhTmnt7RSj7F/xBApfz13VUJq+t3X
-	 pEedHWw1NDgd91W92Sjc2OWeGg8FZTtxTWo/SBygEsTY6mecQVXAg6KXN1Y4JVs+qQ
-	 XIIjJ0HRZq+oXFFnx/nrcB1qeCEvKE/AbN5+fUQJ+syeBedf4QUyhvPqXZJfTv7z1u
-	 2O3Taatmrf8GA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1E8E94D9A0;
-	Fri,  4 Dec 2026 07:12:31 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 07:12:32 +0000
-Subject: [PATCH 2/2] media: verisilicon: av1: Lower the VPU981 minimum size
- to 16x16
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB20606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB20606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0LyGCe1
+Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-862a1dbb516so142670a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:12:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796368364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R0thB4VyYXUc4us/RwlmC1RcgUHfbSejJoEWV1fYn5spFoBvpGcHdmW/ynO4R39WBL
+         uBMAuUrCUKzAsCzpHxUKf23+4an7QfyIE/Nm8qxSVdWwPVYWI+c4y+lSZG8+l2sVd9vC
+         BGccbCVAryzjFGF9UK3sTwy4nqzc7dUKmxofswttTbFgIDBn7blBbk66H3KPOPfnN4sx
+         UEEGgykY7PeQqLkGH4merC+oPghYv0IsGis/ResOCFl3np+mJjBvTLH6S3wcwiR/voH3
+         6bhVsrsW28f7GKzaOtx02QYvP0YFOXHhNY7g2pVVSM737u6gMTSRYU6Q2BcM/AaNK3u0
+         IaWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
+        fh=qixIaWlX1ILYkJLPXZDJUv9XdWEAWG1KL+fkhUazWKU=;
+        b=JC6JKG0x6MUNGfG8JNE4gpk1RasW1Ov7p5FIUn5z6rAtTh15aljlDg+8fnzagRZSH4
+         x9kSIi2hDOI1nFL8sdCwE5ZtzgVjWFj74wIG+CsPP85xXdWj0l1oY4wGxl2/F/9+I2e5
+         2BtZIZRcPr1QyY7t5Fs/yhn3sY5d0EvB1ulaA9j0V+OWT16rvIN8iOjc0xjfn16IyUra
+         XNsfoL3tD1ka3zSwz0oVSfa6eq+XFUkEQHaLOGh3xE4+2/vdRCZhS6bUhcDlpYVm5NNo
+         VorF0qKAEU3KmEWKOZ+G0idi8giaUF1wYY38B8VKdLpV1YfcspxER3ghG7Y3q0AMgBJy
+         GODA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796368364; x=1796973164; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
+        b=h0LyGCe1LFTkH8plFyjikFGbX0+FN6iTIQGlnjQi5DoAe9UKNICKRT+p94iTtz0n1a
+         kDd5JDqAt/Dj6vABYx/twtlS2eUApv1d5mgauSXHPSMr030mT43uQwWzT3xAFTi9ANyF
+         2NrkD8BFFIHuPzBMzdtzLj0zV8Vgb724WMxmxLTvJD6pzK7qCFpc2XJOmD+vksAmpfi6
+         fH/2rfkURmFGVxu2c8m6ZU4UYPl8ej2crtiI/K6mQDlWad5liAC2Q+RAwpOphjNmflkT
+         b1UtLYO1l0HGmYdQ037D/Y0MAGSfoJ+pYXAWci1Qh3Nc4Q3S6eaKqUFTH38tW+5yOoul
+         wYoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796368364; x=1796973164;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2nWoywqnN0wMdJXQe03DQ7Wm00jKkuyf9g9A/h4iNaw=;
+        b=0aC+q+alhD4SsTnUxJjC5DTHfGD9A0ZGL56eXZVIvUV0nN6MkEkODLokX29c5b4jC+
+         egSsTB1YcktZmY2kwQO1IWY8E8mZ8hEbotXZxpVsL5+CykEIaZv40uD3DZFQBf/qkj0A
+         CaMfVWzc34EHp9FR+JGIRYAK4aucB2R9EHb2o92zp1yXFmNGeH8HZb8U1g7UfRilsuSt
+         rCQwKL6TvT/8QFzMEBRlg1yu8hetWtcuSj8azlTY7i+nXPkKr6003sNWcg8a0TAliusn
+         Lk2lZNXbXu3jLs6EC6TOONKXHRSkxkRsem4eW1KikUXVlirlDfUOal8zrlkEws66SVGh
+         onog==
+X-Forwarded-Encrypted: i=1; AL+hErG4525CnKEavI1Oj4y8z9bEFzLaUYpndYyNLxZRlMqqZLPKgBBrLNKy8SmMdIb9DaXfL8RyBmK0wC2RWGs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HIo8aXhHT0wJEkSYnxmA1PoWIxJyQiMU3CCatGQNYsIp38NW0
+	1xRxlImzFEPulQHdjiC9VGlZ/wSKLGCN2mCUmSRRsXCYpVs2ZG6hfu3ciHhHn97/WvBtflaHiUC
+	47KLMLidgqD9p8hXmrUCJPE1JMsovMWM=
+X-Gm-Gg: AZFdTZejGkLhdrNH6VPI220wqhOZhGjmFs92NnaYcn/LnEN20ZZjoxrHN4YssoRp0t4
+	zXhwCXO4o1XcOtwTv8myr/xryK/o7Qe+jHIUkmMZRHOqFrYN3PodcRcOt6uc8ryH/+3vvyIOl+w
+	fRcP5xAwtCeEwGApto73+yoDi8f4vce5jtgT4O3qZcVcWIFcO1g3fuX+WDdOcrs4DIabJZije1A
+	3/LFYifUXSR2ayakV8MEFIP8Eembz0hVdb+ElyE9xpzG6+NXD03P7tNgAqmM38oXKfvyX/mTFEX
+	sKLvnxI9bk2vLC5bHBJyiek1/GNMGLk100Mg3EslArrAdPZL7tGvcFlLX74Aye9/FoSUTgkbdJV
+	ooS1N4Qg49U3L2uRoU3bQnQqGWGA5GCCi318VwSsE6Imlq7mj+95y9gXpY8VV6u6V9IHt735X+M
+	JUVnFzAwycqn/5EAoR2EZyF7TMt66Y76MmHRYW0Mj8TaIx9xsTrr6u
+X-Received: by 2002:a05:6820:1502:b0:6dc:a915:335f with SMTP id
+ 006d021491bc7-71bf21ac210mr829815eaf.88.1796368364488; Thu, 03 Dec 2026
+ 23:12:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,60 +104,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-av1-ref-stride-v1-2-5d86fb6d6858@gmail.com>
-References: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-In-Reply-To: <20261204-av1-ref-stride-v1-0-5d86fb6d6858@gmail.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368350; l=1008;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=SVX8VYW3cE8c1/1O+ypyUjpPhfWIC000kjTPhW04MV8=;
- b=k+gNGhrpkAH5aGOzhJ6PkTCFfk8u69eb4NvH+aO/lUuLyfNwvZYjnseymly5bB9eha5Ns54Zc
- fK6L9KSOxsFDlqBHB72xqd3A8A9OdBhO+6ySS0yW2YfysS0ap5vZv/H
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261103060556.55571-1-dennylin0707@gmail.com>
+In-Reply-To: <20261103060556.55571-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Thu, 3 Dec 2026 23:12:32 -0800
+X-Gm-Features: Aa3M54ogOkgmgCjaYQgnKT4GT5FMosqMIHPp_QKyO4piu6Ogr46Cv_mWpT7KJ5s
+Message-ID: <CAGEkeHd1Ov2KHrhemcJbjAvcdkjNkcUEkjrs4f-wsK7o8z=qWA@mail.gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: end trim runs at fully allocated bitmap windows
+To: almaz.alexandrovich@paragon-software.com
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Mon, Nov 2, 2026 at 10:05 PM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> ntfs_trim_fs() keeps a free run pending across bitmap windows. When
+> the cached free-bit count of a window is zero, the loop skips it without
+> ending the pending run. Free clusters at the start of a later window
+> are then added to the old length despite the allocated gap.
+>
+> For example, two eight-cluster holes separated by fully allocated bitmap
+> windows can be submitted as one sixteen-cluster discard starting at the
+> first hole. This discards allocated clusters while leaving the actual
+> second hole untrimmed.
 
-Frames below the 64x64 format minimum are decoded today, with the line
-stride of their own width. For frames narrower than 49 pixels the stride
-of the 64 pixel wide format does not match that.
+Gentle ping. Could this be picked up?
 
-Fixes: 003afda97c65 ("media: verisilicon: Enable AV1 decoder on rk3588")
-Cc: stable@vger.kernel.org # 7.2+
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/media/platform/verisilicon/rockchip_vpu_hw.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-index 1248f9086ff1..f3e7c881d85b 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu_hw.c
-@@ -19,7 +19,7 @@
- #define RK3066_ACLK_MAX_FREQ (300 * 1000 * 1000)
- #define RK3288_ACLK_MAX_FREQ (400 * 1000 * 1000)
- 
--#define ROCKCHIP_VPU981_MIN_SIZE 64
-+#define ROCKCHIP_VPU981_MIN_SIZE 16
- 
- /*
-  * Supported formats.
-
--- 
-2.55.0
-
-
+Thanks,
+Hungyu
