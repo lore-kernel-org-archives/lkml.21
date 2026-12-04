@@ -1,101 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391840;
-	b=AbKwvPIBh0RiglUCRp4z8sUQVZLzL+KahRgl4RhQYL3w4k9qPEh9quCit4wx/d1IUvBD
-	 RcCY60pxLHpDimifjt9PXWmyhmDzPavMF3h+h/Z8Aw3KM3mGrOe+KPdfbVlyBQQy9f/jA
-	 j2uFENB8yhw6mTWI5ihC83tKKA+zTQsVn5KVyntxOahn7vuZW5LcaQ2uyw/ATvnpsS4ix
-	 j+h4P3Thk/QJhfL7zhgDr/+Vg1flC08rd2CPT3D4weSXAuwEc/8a/WapeXAOwxjCFQpXu
-	 mb1uOePhibU3NMm/djCGtHoXLNOZcvFCGidxKmpB2XSxiCaiGKcUXbGCOGBDYzbRgTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391840;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
-	b=e9rE9I4xyco96qB9y556m0sAjuLybvXtSaQZcCqi2wZ07CeoO8Zadyiw+tlSbkBFW2+6
-	 dm2WcUnCGvAKG3OGHcfPTti6/YEQYKtTVW/MCfUQGwWvhfO0XOffZtsmv22QnuOa/KKiL
-	 GfPOZB6LEd9sMpBPjFzhgJolI8PlIv7QBmE5a47VkK9fj/ADzkHRH3AL1oAYgIIpny2Ge
-	 jBIqFTzCPmKnOxYi97SSxFZ4HOTYn9PNvjAh0D1+f3ezshXpZuLyBtEnCd2JoPJLjj4cv
-	 wckW4dqO+LDljy8PNqki2SV5rq/iLmq/Gzy/UF2PJsXedMGB2P0MuZVPWgSLxHYsdkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Tl+8Gfq3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.37
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011037.outbound.protection.outlook.com [52.101.65.37])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796391837;
+	b=aPao0Xhcr6ntAovndGjCpvsom9bNszL0elYcN+LSPORH0kAFB2f6xQpeDA1EJuvNFO7u
+	 QT8KlS+rf5Zha5SwZnQMCX/1t2WsfksOvxxwTKYDkMtl/1WyXLC/bML4TaMICEOV2hp2W
+	 Z8TL++usIP57GV05fT8ATj1Kikx38mgfjYcJqCeJQuRgryW6BdtkWZjZQD4/in0pbtshT
+	 NCjF8jOrafejOUIpmF11Nz34I8QbOuaMFDypvPLH3afrAFAXxdET1ekrG90GbOJvsGAM6
+	 IkOeqxqSSy9OWwAs8qZl8abAeBgyOoG7boDlkn/vUbFacwIQA+wnsoKjEOG5ZYb3SCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391837;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1UB7Ftn3n9IDdYAlOxYYuCJy7JJI4LDK0syGboHhoMU=;
+	b=41o4RyfFNbS9sKkme7SMWlhUGumKjwMboIrTzIgW/uRYcUOWW2F/xZo+WaCDkFGQ1LUI
+	 jqts3pVWqmylJzACYLOaVAwV3DwU4UQVoTeHjDAj+37mWGGEUCg7m5fdNqdScm5VgE+2h
+	 m5KLODo+pCtJgHmyv/3p8qRCD7JG0IpNRUMtI7gsN97bpzj4QWTaOqo5PtbqgHoqvBbLR
+	 0xxSsXjoIC572nopXQT3pUJXnA0wbXC6gs53dVZfpXMhyt0wZ5SNFDoT4fSR6qHFJFwE7
+	 6xRyu9/age34IFByA90n53JIygnHGfPeRRuauRdmimJ0yDnxxMTfsv5tKOYL3OZRRqg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Njb3BG/B";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179F8606A339;
-	Fri,  4 Dec 2026 13:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179F8606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1A0606A322;
+	Fri,  4 Dec 2026 13:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1A0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Tl+8Gfq3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K7vCWk6euoHDKYI4tOUREC+fHRA+zBCe+GzVqA4GguwaE4Dpd6t1LD/eGoZMQ4aXp4+mUCcmiBSFzXYjXiU31I/RH04ZENbv0tt9HT/ZiVtzAImblPH8vfRDXhm9m7P6DT16rjQTCVRVLGm2jLJyfAZAyxGdQb1D00tT44A9s3kglrTGQV5Wjo2ETedKXZ+5fDHRXeBDTmFZJLkVUtXVPI7XyQqoWYMsFWfPLXfgi67X0CaGO+wwCsd7MxzES4hrv3laQOt9WN07TUx4k3CeWudxfteRT5cHQ/vZFM9u9VENB538dvec+lvwKvh/PNUvQ9yH5MxvmUz7cThqSRU9JQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
- b=gdb/SjRSZPmnALZZvyoRqBr58iUud9ideSN/5NhkoH3u2yFe867cmy8FRZtMjVsrbaEFTDZnZm4DiQpBbCG6NLlZxFCjZ4YON+sMj/yFM22bykC+A0nL/xfMcR9aoztLrymZCBxe+/4jB8LvQe33WWj0plBOuqyk6Dn1IMxg8wf+p6yV1IpEEJsSslcLbAupMnWtW1WXpOBWE2cggOi0cosVWxJ4IsToU1nAw0PB4S1JG2f5sIvgsORhN4RlPsQ3iSnKgqqbFV2ti4ukzCx30/rg+zok9O4uSbLOzhbo2sDSS4gbQ0pfrGm2u0j18gD7eTytzIV2GJq7bVLK8sHT2w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=lists.infradead.org
- smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
- header.from=foss.st.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
- b=Tl+8Gfq3Ae0lQXoeLrSUD353HCQOYU0TB0lkEhBctnJ+e2B+3n6TjzOiW8V3BuMO/SpTKGFDUtgJoMBrw1Y7D2USEgsFrJGeHHk9ASp1jlBeXDQ/IhlKxlwQmScVu2dAxOd0d9EtglDUuxAH+SWbrUFl74pbrY9tFN/1FBUfnNpiUc4pKtXBFLv+CjLaM2/CjFh5N401Ji9QVYKcZt9X7SgEzcq2GSEYEctELREcd+NaAfREd7pAT1O0WP2F6SyUvR9oy5moLP4toBQVSkdJA/JxfL1375W7ppCSS/yp0B7VvBd4Zc705VUFQQGqkNJY3/WCgLzkS3uIZbadfVUhOQ==
-Received: from PR1P264CA0143.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:346::6)
- by GV1PR10MB6146.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:99::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 13:43:55 +0000
-Received: from MI3PEPF0000855D.eurprd05.prod.outlook.com
- (2603:10a6:102:346:cafe::1f) by PR1P264CA0143.outlook.office365.com
- (2603:10a6:102:346::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 13:43:52 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MI3PEPF0000855D.mail.protection.outlook.com (10.167.240.25) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:43:51 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:44:59 +0100
-Received: from localhost (10.130.77.105) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 14:43:51 +0100
-From: Alain Volmat <alain.volmat@foss.st.com>
-Date: Fri, 4 Dec 2026 14:43:44 +0100
-Subject: [PATCH v2 02/11] media: stm32: dcmipp: add enum to name ISP subdev
- pads
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Njb3BG/B
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ29Z2002570;
+	Fri, 4 Dec 2026 13:43:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=1UB7Ft
+	n3n9IDdYAlOxYYuCJy7JJI4LDK0syGboHhoMU=; b=Njb3BG/BBUO7U2hlIHjdaM
+	UERKKYto1dRjX3DRWInUQE64Nt1+Np5q9xRAbDR+SgIPcyHsDOIIHYrqdQccXBDP
+	7RLiVOX+IvBcTppAFWSQ8ub/px+BmXk11JFkLI4Q79yXO6EnVH7YRj4LgjOhNrcu
+	bnvybNhk4Q5lpab9+j+TloDic6qHK2uf2XrEtv7SY40VFLcOz3CmpiayFTs8ajjr
+	3cbA3UAQUC1Qls16yRYf+r0Yhwr0UVT/KGNS4dcBHFBd1BYvr5xe+iAnRSbHo4p3
+	bilekcI3pjOrWqEYmJfv+KP0lQcWRn8BJ6sCja1YEpljg6p+EXh8eWnE3+SUnAOQ
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1yw3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 13:43:26 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJNBn3120332;
+	Fri, 4 Dec 2026 13:43:25 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggj81n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 13:43:25 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4DhHQE56164778
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 13:43:17 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EC5F62004B;
+	Fri,  4 Dec 2026 13:43:16 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4A72620040;
+	Fri,  4 Dec 2026 13:43:16 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 13:43:16 +0000 (GMT)
+Message-ID: <af65e242-baf4-4a1c-96ff-e76a85a4898c@linux.ibm.com>
+Date: Fri, 4 Dec 2026 14:43:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,185 +85,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/25] KVM: s390: arm64: System Registers
+To: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+        Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org,
+        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+        Jens Remus <jremus@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-2-73b25e8961d7@foss.st.com>
-References: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
-In-Reply-To: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v2-0-73b25e8961d7@foss.st.com>
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, "Alexandre
- Torgue" <alexandre.torgue@foss.st.com>
-CC: <linux-media@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	"Alain Volmat" <alain.volmat@foss.st.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF0000855D:EE_|GV1PR10MB6146:EE_
-X-MS-Office365-Filtering-Correlation-Id: 78a583e6-e23c-4628-99e7-08df520ca209
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|22082099003|10067099003|56012099006|261022105027099003|261026140227099003|261022115727099003|261022075727099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009220027099003|261009221227099003|261009223327099003|261009223027099003|261009221727099003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	DRk+MOciH8+EKBc8I4DT4VMoiJVLT81OTbbFyL7tQkZuRO69qrr0w3V6NGORBlaIP410YNdOYjx4KlETXJtCy4My2EmJQnozYyGpX48Y6nyx09g+lF3ibiUu2DoOUFKIploetBQRJvWdvVxi/Rjsw9Qxk6mDgc1gFXgzGMTeOe5IUzHESI8t8khHk5Y6xa9c0C0KT6EjHFqPV5DbfJZ+h0vXaNk21FdpJhfXyKYHnbQuppnETkSDaT4bi+9yxiyD6CtRx7LFLpGEYVI78Yi9ifn5yYPEyhpGZ2Ct6hH+KgZrSlEFE5I6xQ5FM7XffpoL/kKdACDknl7714N/FIpO21F1MRzKNPiGKDCAJlBUJw4r2DZnx4pG/a3yovK9HpRA3P2v0jdp1Yb4vYtMrQ5Bk/WCm+MxiF2NVwhsqFn7A3WCkC66/Kc+q1wDS2pYVO4VGVTedh2VXAsXYR5D1ehFluJ+i4NLU80krBbVAP7zq3PEP3veiTohCWMu4yAcuMSEk6Sssd3enhD9QL4ndWZFeqk5sw9iSmUG255V94ThGbrFPPRQa9DHb/XPb7elMrvwbAFx+cX8uoVTKL63Ip0cXvT1PAx/buztc/bKnk7I9uok/rS4N5fbksYYFbZ1/U952k1/B4amW187yLVp+dDAeGo9r03jNO8whFmG6RaoyZAgKxt9WftffD4xeY/fANFhzLC9oAQ5hT5VV8dLjamnEw==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261022115727099003)(261022075727099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009220027099003)(261009221227099003)(261009223327099003)(261009223027099003)(261009221727099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	FLLXRetmjsOLDXiav0E4DjVB1W6SLT04iJAQ3QTEnkcNSEqPOkP820k+HhG7ROLmOOKlzhxqKh17TsVyVkVmjE59b9ccFOA8is5phb2jTqqkzXW8OCGAvCy/1JH8kjtSIO/kkVAOuNo5LAZbe9nvUPKCZ8CXaDLNF2eg+VwZR06LYmlpqG2e9AjgUHXgXaYNpmy2+k3F0PK1V/eD8I2WsVXw5NqZB3a+LTWZBsXHcKIsCFZBownUHc9zOE1l3YFqcxz9OXryN2de9nXYl121vEbgCjUpJvdBkdqXYN95wWWahGK1cLMISJqrnvCfsVDlZs8bvj7R34kcLG+Jmux4hAmJFfEJBhopGRlyi/aSPmd3KAmWsKEG4NWvNp2/M+SB26SVwbgxrMSH1SNy2D4eTn9sH4wRPd0oCsefd4cJR7vM//j0bl+EO4am5Mr2o8Z6
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:43:51.9348
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 78a583e6-e23c-4628-99e7-08df520ca209
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000855D.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6146
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: YpJQp-iyK9eFfgfCk21RwLErm9c6p-cm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX0tuWGoBCvEiL
+ 4xCN7rCKZI7MQZiOlqSLDtTmsXKqMbdCSkpxkLOrZsaxYAZ3Dl4qQ/BJwAwPJQZ0cy+wlM+teLr
+ 4pKSDrL0aR6/8mo/jzDFR3EtJgPFziM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX2eVw7Z/O/5yM
+ 59j8BAv+cwGnkc0mOUO42MeS+dKNpXCB8onVGIZett+jtTYd7UreWq//lgY4PFiwDyiPCU3xH/S
+ VyiJmwdmAnK1jh091MDMj+D4S30oEdZkaewMsrDSLpRoA/qsVWYeH3vLj488uQgjDuJIiZxO1X2
+ f/OfWZYE1TLSMcWREA1H9qnsX7lHc2RIyhhfZ7gCiufuwNI39eKCXFXQJa/VCLES602w1ER666t
+ vjig8icgZo6J9AD8sLPqZcTixj/ZtdVVI/0BSSMFRYarsK0TYeqJIKBnYOtuQAwvXqCrrvI17qo
+ CLlXDwP22UUkbgqeUtBcDn0MqHTLZ32AX9F7YX4mL4buvEZ2CLQlJE/eekyrCR9rmNQP7+LpOG8
+ IhHXUpDVVtrNkEh6EW8325JjnSSfBy1wnjIAteNzbsNFyUgUjjmd9JuQXDltkNN3fGfqmMAfKuc
+ 7+eNMry8NNLVi1YDnrw==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12c37e cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=PY6uMlIniNe_lD44Dn4A:9 a=tp4kGABQoYN-z-1a:21
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: YpJQp-iyK9eFfgfCk21RwLErm9c6p-cm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040054
 
-Introduce an enum dcmipp_isp_pad in order to use macros
-to identify a pad instead of magic numbers.
+Am 27.11.26 um 15:22 schrieb Steffen Eiden:
+> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> code, introduce ARM guest management functions for s390 hosts, and
+> implement host system register & exception handling.
+> 
+> This is the second series on the way to arm64 guests on s390. The first
+> series laid the KVM foundation (basic module, vCPU run, simple page
+> faults) and is included in v7.4. This series builds the system register
+> layer on top and closes the biggest of the remaining gaps towards a
+> functional guest support.
+> 
+> On top of master this series requires one patch[1] not yet merged in
+> order to build clean.
+> 
+> The series applies without those patches on master but the build will
+> fail or trigger warnings w/o those patches.
+> 
+> Regarding merging:
+> 
+> Patches 1-10 can/should go via the KVM/arm64 tree. Note that PATCH 8 is
+> an s390 patch but is is required so be at this position. Otherwise, s390
+> will not compile when patch 10 is applied until patch 18. And I cannot
+> palce it before as the patch needs some stuff from the just shared
+> headers in PATCH 07.
+> 
+> Patches 11-25 can then be picked by KVM/s390. Those require the
+> perquisite patch [1] mentioned above.
+> 
+> A branch  with the prerequisite and this series is available at
+> kernel.org [2]. Another series may be added on top to that branch soon.
+> 
+> Changes in detail:
+> 
+> arm64:
+> 
+> Refactor the id register fields in arch_vcpu into a dedicated structure
+> such that it can be reused by s390. Refactor detection of the number of
+> sysregs. Mark sysreg related code as shared.
+> 
+> A few code pieces are moved inside arm headers/code to reduce the amount
+> of shared sections. This adds a bit of churn in the diff but reduces the
+> shared marker __churn__ at the end.
+> 
+> The shared regions deliberately contain more code and more headers than
+> s390 currently needs. Larger contiguous regions mean less churn whenever
+> the surrounding arm64 code changes. Some of this code will be used by
+> later series anyways. Some of the shared code will probably never be
+> reused by s390 at all. I trust the compiler to remove it. The reduced
+> churn outweighs this drawback. Since unused function checking is
+> disabled for shared code [3], sharing more than required does not
+> introduce warnings once everything is merged.
+> 
+> s390:
+> 
+> Add s390 instruction support for ARM guest management: easr/sasr for
+> system register access, QAAF for feature queries, and ptff extensions
+> for guest time handling.
+> 
+> Implement complete sysreg handling for s390 including feature
+> sanitisation, register enumeration and access, exception injection, and
+> finalized page fault handling. For now s390 maintains its own sysreg
+> table but I intend to share the table with arm as soon as possible.
+> 
+> Emulation:
+> 
+> Guest accesses to ID registers are trapped and served from a sanitized
+> copy of the QAAF query results, using the ID register sanitisation and
+> finalisation infrastructure shared with arm64. Userspace sees and
+> controls guest ID registers with the usual semantics. After the first
+> vCPU run the values are final. All other system registers live in the
+> SAE save area and are accessed by the host via EASR/SASR, either on
+> guest traps or through the one-reg/two-reg UAPI. The save area itself is
+> initialized from the QAAF-provided initial save area.
+> 
+> Exception handling:
+> 
+> Unsupported or invalid guest actions now raise proper arm64 exceptions
+> instead of failing exits. Page faults beyond the guest's address limits
+> are injected as address size faults or synchronous external aborts,
+> mirroring arm64's kvm_handle_guest_abort() injected faults re-enter the
+> guest with the pending exception instead of exiting to userspace.
+> 
+> Features and userspace:
+> 
+> SVE is offered to guests at 128-bit vector length, backed by s390's
+> Vector Extension. Pointer authentication is passed through where
+> hardware support exists. The AEF capabilities are reported under
+> /sys/firmware/aef/, including the raw QAAF query results.
+> 
+> 	Steffen
+> 
+> [1] https://lore.kernel.org/all/20261105-insn-v2-1-ff27987aa212@linux.ibm.com
+> [2] https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git/log/?h=sae
+> 
+> ---
+> Changes in v4:
+> arm64:
+> - split up id register refactroing into two: defineing helpers, then
+>    creating the new struct (marc)
+> - New patch "arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds"
+>    to fix the arm64 (compat) vDSO build, which dies on -Wundef/-Werror
+>    when the sharing marker is unset.
+> - OSLSR conversion: also update the tools copy of sysreg.h
+> 
+> s390:
+> - The guest PT offset (EPD) is now tracked per-VM instead of per-vcpu.
+> - vcpu_reset_hcrx() is now non-static, runs after the feature set has
+>    been restricted (vcpu run pid change), and sets HCRX_EL2_MSCEn
+>    unconditionally, depending on MOPS
+> - Feature sanitisation: ARM64_HAS_HCR_NV1 no longer probes
+>    ID_AA64MMFR4_EL1.E2H0 and reports false, matching the other
+>    non-emulatable capabilities.
+> - AEF sysfs: dropped the redundant sae_avail/ptff_avail/edat2_avail
+>    attributes
+> - Authorship fixes: range-check asm macro patch is solely authored by
+>    Jens Remus. SVE patch authorship now credits Friedrich Welter.
+> - more smaller issues resolved
+> 
+> - Collected Reviewed-by tags from Joey Goulyand rebased onto master
+> - Link to v3: https://lore.kernel.org/r/20261106-sysreg-v3-0-75e95980fb10@linux.ibm.com
+> 
+> Changes in v3:
+> - rebase into 7.4-rc2 (including the first batch of arm on s390 patches)
+> - guard style changed from `#ifdef ARM64_S390_COMMON` to `#if ARM64_S390_COMMON == 1`
+> - Improve and clarify commit messages
+>   arm64:
+> - generate OSLSR definitions
+> - consolidate more shared sections by:
+>    - moving some code in beforehand
+>    - deliberately adding more code/header than required.
+>      due to [3] there will not be any unused warnings when merged.
+> - reduce sharing churn
+> 
+> s390
+> - streamline sasr/easr instruction generation and use
+> - aef_info() aggregate removed; new minimal aef_usable()/aef_gisrsa() API
+> - qaaf enum numbering reorganized, on reserved field was incorrectly
+>    identified as a register.
+> - aef.c no longer aggregates or gates on CONFIG_KVM_S390_ARM64.
+> - spectre.c stubs replaced with real queries of sanitized ID regs.
+> - Many new sys_reg_descs entries
+> - QAAF init save area: save area now memcpy'd from cached aef_gisrsa()
+>    instead of kvm_vcpu_init_save_area()
+> - improved pagefault handling
+> - reworked SVE helpers
+> - fixed various smaller bugs
+> - Link to v2: https://lore.kernel.org/all/20260831145536.913567-1-seiden@linux.ibm.com/
+> 
+> Changes in v2:
+> - rework the entire sharing code concept to use marker instead of moving
+>    code.
+> 
+> ---
+> Friedrich Welter (1):
+>        KVM: s390: arm64: Implement SVE for arm guests
+> 
+> Jens Remus (1):
+>        s390: Add range check asm macro
+> 
+> Steffen Eiden (23):
+>        KVM: arm64: Route VM ID register accesses through helpers
+>        KVM: arm64: Refactor idreg caching into dedicated structure
+>        KVM: arm64: Extract number of sys_reg_desc into a constant
+>        arm64: sysreg: Convert OSLSR to automatic register generation
+>        arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+>        arm64: Prepare headers for sysreg sharing with s390
+>        arm64: Share system register related headers and functions with s390
+>        KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+>        KVM: arm64: Prepare sys_regs.c for sharing with s390
+>        KVM: arm64: Share system register code with s390
+>        s390: tools: Share arm64/kvm headers
+>        s390: Read/write ARM system registers
+>        s390: Query arm guest time
+>        KVM: s390: arm64: Query Available Arm features
+>        KVM: s390: arm64: Verify machine feature set before loading
+>        KVM: s390: arm64: Implement feature sanitisation
+>        KVM: s390: arm64: Implement arm system register managing infrastructure
+>        KVM: s390: arm64: Integrate system registers into the host
+>        KVM: s390: arm64: Use QAAF init save area
+>        KVM: s390: arm64: Implement exception injection
+>        KVM: s390: arm64: Finalize page fault handling
+>        KVM: s390: arm64: Promote PTRAUTH capability
+>        s390: Report AEF features to sysfs
+> 
+>   Documentation/ABI/testing/sysfs-firmware-aef |  51 ++
+>   arch/arm64/include/asm/cache.h               |   3 +
+>   arch/arm64/include/asm/cputype.h             |   3 +
+>   arch/arm64/include/asm/kvm_emulate.h         |   5 +-
+>   arch/arm64/include/asm/kvm_host.h            | 101 +++-
+>   arch/arm64/include/asm/spectre.h             |  13 +-
+>   arch/arm64/include/asm/sysreg.h              |  12 +-
+>   arch/arm64/kernel/vdso32/Makefile            |   2 +
+>   arch/arm64/kvm/arm.c                         |   3 +
+>   arch/arm64/kvm/config.c                      |  12 +-
+>   arch/arm64/kvm/guest.c                       |  11 +-
+>   arch/arm64/kvm/hyp/nvhe/pkvm.c               |  10 +-
+>   arch/arm64/kvm/hyp/nvhe/sys_regs.c           |   5 +-
+>   arch/arm64/kvm/sys_regs.c                    | 113 ++--
+>   arch/arm64/kvm/sys_regs.h                    |   1 +
+>   arch/arm64/tools/sysreg                      |  14 +
+>   arch/s390/include/arm64/kvm_emulate.h        |   2 +
+>   arch/s390/include/arm64/kvm_hyp.h            |  18 +
+>   arch/s390/include/arm64/kvm_nested.h         |   5 +
+>   arch/s390/include/arm64/sys_regs.h           |   9 +
+>   arch/s390/include/asm/aef.h                  |  12 +
+>   arch/s390/include/asm/insn-common-asm.h      |  28 +
+>   arch/s390/include/asm/kvm_host_arm64.h       | 238 +++++++-
+>   arch/s390/include/asm/kvm_host_arm64_types.h | 115 ++++
+>   arch/s390/include/asm/sae-asm.h              |  45 ++
+>   arch/s390/include/asm/sae.h                  |  93 +++
+>   arch/s390/include/asm/timex.h                |  53 ++
+>   arch/s390/kernel/Makefile                    |   2 +-
+>   arch/s390/kernel/aef.c                       | 192 +++++++
+>   arch/s390/kernel/dis.c                       |   1 +
+>   arch/s390/kvm/arm64/Makefile                 |   7 +-
+>   arch/s390/kvm/arm64/Makefile.gen             |   3 +-
+>   arch/s390/kvm/arm64/arm.c                    | 107 +++-
+>   arch/s390/kvm/arm64/exception.c              | 109 ++++
+>   arch/s390/kvm/arm64/feature.c                | 178 ++++++
+>   arch/s390/kvm/arm64/feature.h                |  97 ++++
+>   arch/s390/kvm/arm64/guest.c                  | 268 ++++++++-
+>   arch/s390/kvm/arm64/handle_exit.c            |   1 +
+>   arch/s390/kvm/arm64/inject_fault.c           |  65 ++-
+>   arch/s390/kvm/arm64/mmu.c                    |  74 ++-
+>   arch/s390/kvm/arm64/qaaf.c                   |  85 +++
+>   arch/s390/kvm/arm64/qaaf.h                   |  12 +
+>   arch/s390/kvm/arm64/reset.c                  |  72 +++
+>   arch/s390/kvm/arm64/spectre.c                |  51 ++
+>   arch/s390/kvm/arm64/sys_regs.c               | 831 +++++++++++++++++++++++++++
+>   arch/s390/kvm/arm64/trace.h                  |  50 ++
+>   arch/s390/tools/Makefile.arm64h              |  11 +-
+>   arch/s390/tools/opcodes.txt                  |   3 +
+>   include/kvm/arm_arch_timer.h                 |   3 +
+>   tools/arch/arm64/include/asm/sysreg.h        |  12 +-
+>   50 files changed, 3052 insertions(+), 159 deletions(-)
+> 
+> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+> change-id: 20261106-sysreg-d6adf0cd34d4
+> prerequisite-message-id: 20261105-insn-v2-1-ff27987aa212@linux.ibm.com
+> prerequisite-patch-id: ed28ef94c9056cb81bb738f1b54745d012cb613f
 
-Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
----
- .../platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 41 +++++++++++++---------
- 1 file changed, 25 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-index 2ddb1e27c5bb..d8ce12a2cbcb 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
-@@ -40,6 +40,14 @@
- #define ISP_MEDIA_BUS_SINK_FMT_DEFAULT MEDIA_BUS_FMT_RGB565_1X16
- #define ISP_MEDIA_BUS_SRC_FMT_DEFAULT MEDIA_BUS_FMT_RGB888_1X24
- 
-+/* enum for the isp pads */
-+enum dcmipp_isp_pad {
-+	DCMIPP_ISP_PAD_SINK_VIDEO,
-+	DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN,
-+	DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX,
-+	DCMIPP_ISP_PAD_MAX
-+};
-+
- static const struct v4l2_mbus_framefmt fmt_default = {
- 	.width = DCMIPP_FMT_WIDTH_DEFAULT,
- 	.height = DCMIPP_FMT_HEIGHT_DEFAULT,
-@@ -137,7 +145,7 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
- 
- 	if (IS_SINK(fmt->pad)) {
- 		struct v4l2_mbus_framefmt *src_fmt =
--			v4l2_subdev_state_get_format(state, 1);
-+			v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN);
- 		struct v4l2_rect r = {
- 			.top = 0,
- 			.left = 0,
-@@ -146,18 +154,18 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
- 		};
- 
- 		/* Adjust SINK pad crop/compose */
--		*v4l2_subdev_state_get_crop(state, 0) = r;
--		*v4l2_subdev_state_get_compose(state, 0) = r;
-+		*v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO) = r;
-+		*v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO) = r;
- 
- 		/* Forward format to SRC pads */
- 		*src_fmt = fmt->format;
- 		src_fmt->code = dcmipp_pixelpipe_src_format(fmt->format.code);
--		*v4l2_subdev_state_get_format(state, 2) = *src_fmt;
-+		*v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX) = *src_fmt;
- 	} else {
- 		struct v4l2_mbus_framefmt *sink_fmt =
--			v4l2_subdev_state_get_format(state, 0);
-+			v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO);
- 		struct v4l2_rect *compose =
--			v4l2_subdev_state_get_compose(state, 0);
-+			v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
- 
- 		fmt->format = *sink_fmt;
- 		fmt->format.code = dcmipp_pixelpipe_src_format(sink_fmt->code);
-@@ -166,8 +174,9 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
- 			fmt->format.height = compose->height;
- 		}
- 		/* Set to the 2nd SRC pad */
--		*v4l2_subdev_state_get_format(state, fmt->pad == 1 ? 2 : 1) =
--			fmt->format;
-+		*v4l2_subdev_state_get_format(state, fmt->pad == DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN ?
-+					      DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX :
-+					      DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN) = fmt->format;
- 	}
- 
- 	/* Update the selected pad format */
-@@ -266,7 +275,7 @@ static int dcmipp_isp_set_selection(struct v4l2_subdev *sd,
- static void dcmipp_isp_config_demosaicing(struct dcmipp_isp_device *isp,
- 					  struct v4l2_subdev_state *state)
- {
--	__u32 code = v4l2_subdev_state_get_format(state, 0)->code;
-+	__u32 code = v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO)->code;
- 	unsigned int val = 0;
- 
- 	/* Disable demosaicing */
-@@ -298,7 +307,7 @@ static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
- 	struct media_link *link;
- 
- 	for_each_media_entity_data_link(isp->ved.ent, link) {
--		if (link->source != &isp->ved.pads[2])
-+		if (link->source != &isp->ved.pads[DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX])
- 			continue;
- 
- 		if (!(link->flags & MEDIA_LNK_FL_ENABLED))
-@@ -314,8 +323,8 @@ static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
- static void dcmipp_isp_config_decimation(struct dcmipp_isp_device *isp,
- 					 struct v4l2_subdev_state *state)
- {
--	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
--	struct v4l2_rect *compose = v4l2_subdev_state_get_compose(state, 0);
-+	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
-+	struct v4l2_rect *compose = v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
- 	u32 decr;
- 
- 	decr = (fls(crop->width / compose->width) - 1) << DCMIPP_P1DECR_HDEC_SHIFT |
-@@ -331,7 +340,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
- 				     u32 pad, u64 streams_mask)
- {
- 	struct dcmipp_isp_device *isp = v4l2_get_subdevdata(sd);
--	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
-+	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
- 	struct v4l2_subdev *s_subdev;
- 	struct media_pad *s_pad;
- 	int ret;
-@@ -341,7 +350,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
- 		return 0;
- 
- 	/* Get source subdev */
--	s_pad = media_pad_remote_pad_first(&sd->entity.pads[0]);
-+	s_pad = media_pad_remote_pad_first(&sd->entity.pads[DCMIPP_ISP_PAD_SINK_VIDEO]);
- 	if (!s_pad || !is_media_entity_v4l2_subdev(s_pad->entity))
- 		return -EINVAL;
- 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
-@@ -353,7 +362,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
- 		reg_set(isp, DCMIPP_P1FSCR, DCMIPP_P1FSCR_PIPEDIFF);
- 
- 	/* Configure Statistic Removal */
--	crop = v4l2_subdev_state_get_crop(state, 0);
-+	crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
- 	reg_write(isp, DCMIPP_P1SRCR,
- 		  ((crop->top << DCMIPP_P1SRCR_FIRSTLINEDEL_SHIFT) |
- 		   (crop->height << DCMIPP_P1SRCR_LASTLINE_SHIFT) |
-@@ -389,7 +398,7 @@ static int dcmipp_isp_disable_streams(struct v4l2_subdev *sd,
- 		return 0;
- 
- 	/* Get source subdev */
--	s_pad = media_pad_remote_pad_first(&sd->entity.pads[0]);
-+	s_pad = media_pad_remote_pad_first(&sd->entity.pads[DCMIPP_ISP_PAD_SINK_VIDEO]);
- 	if (!s_pad || !is_media_entity_v4l2_subdev(s_pad->entity))
- 		return -EINVAL;
- 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
-
--- 
-2.34.1
-
+So I queued 11-25 (with 18 and 19 as v5) plus the kerneldoc fixup from Heiko
+to kvms390/next.
