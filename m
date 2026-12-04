@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796346989;
-	b=0dVhNiwXs4tSgp8SQnHPyOAC/iezFT4Km5Fta/ZfQU6tw283MTUAdVOdB6EmiKENsw3h
-	 4oU/YLV9/yMduFposTaJiUirhsY0mJ+1xcIi9HvcmbYqMV//cbP8ZBGh0fH1wIKwW+gIZ
-	 zTnglzvKd7ioFOdFQjNW7VIdX3aQabYoCV+joZmWY1++EEFNu/rLP5VWmqnvmUBLnJtu5
-	 /kjrsNU5FzAM4AnOWGNing/vOJwN16i9uehF5zsrqI4KG7JhiFshjYahXS+JBrNr4qguO
-	 LSqGOcjM0LTGnwtKR7H19vk59nDYx+K4WEWo0dbl066n/2QwXVns3rR76MhPVHlVO2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346989;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=x9knBXsV0a7G6PW1LXEa1MZBwNBnAZZpcQi/y/8MYN0=;
-	b=o2sWwGuE5SQ74qzvSlIDo/cTqxF5xmsZAOwfqu6D5KgKgESUtKiEfkqBN6HcxgScE/tc
-	 89BLK8m/99H1XcsTcnCq+TM/zeAG9C4w9MFD7k/MH3GuVIxO1mIjkFNHapCNTdSOtm+/S
-	 gF/7g8PcxYsLsGxCBIs3WZWEKnKwOJhUBZRauO7kkMwe/W7zVWtO6M2yrsxKg0N1eGUGK
-	 iIXk34BFjAhG31jCaTE5dYzYGD0ue8oohh997jiWviTUlx2J7U8kWKYtkWhn5Ve0Dsx1a
-	 jlJ8VjgDCvW6WUfEl8ixhd1Phxs2uH8qwZBbDtK8DjNvPFqonnE0mYjr2S5bX3aMkxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6oLzVtc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796347029;
+	b=FT7rUCr1IyLNeYf6u1RiNfd7f5La+wV2oDRaYx6FfohRHlO3s8mBzSoT9/xsXZaLLx2V
+	 Gwa1Z5fXbGJWyNY0amNN4uUvDXIo9IR//bvyHz6VcYfVezZQLNO5KfdfGgciORtfLM0RR
+	 zqwybPRLoli4Qa67yQN2ePZTMA4Utk3MObBU7VGJM8y07dZ8C7zha3qFEg3yRDygqDsg4
+	 CMgxZzmy2bW1vumkBles4uoH1jyjXa/c/q/SlQ44eOCymOATnewaquo9fbL+G/58PqO9c
+	 5uyVJOCJsDrcHq+YqsVFVV/IBYKjXo3qHznHsN0kuHEIBmIACPpPTBqAjcFD/MZcZOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796347029;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Dp+4GWpaJmBC4AC7UUhvxGvWiMgfq4qUow5tEm9R3ok=;
+	b=2Ar8NRCqEWMmeZLuIg8EFbS/vAIycH8p61fIsavfTVhCxyqjtMT7Rgv/jBuonk+5qz8Z
+	 RlAo5bByqM7IYuhonSudDRZp6CXPlru6x/2ZPUAtqdQ8t6YC2DbO6COjNYotAdukwu06e
+	 p5QnCUZqUEsxcifIPEAT6ELF6ztwdVSIodB53p+5idaB8UvQrRA0vrhCVMruSljJTGx+F
+	 l373RpU6N0qbmWpc7UZ5PfOcw8G1bo5ThOTq+wxtUgb8etY598OH0cH5flSP9eGwjWNaR
+	 GOe7vy1eqN2cr9CoRXP7GrL31cU9a+2wVVeuHEiREOBLIGGNUBbnIt8u6t2qJ5yTyKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OwaiQd+D;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AD8606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11AD8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD365606A322;
+	Fri,  4 Dec 2026 01:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD365606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6oLzVtc
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5430f70c827so4265751cf.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:16:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796346988; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WjeH9c572LRspLv3qZIyaH1tRhjftl9FwWygkpNjHvG9D3hoxLK8pOhW4t9uGesE6G
-         GnDFmoc/CQbG2KgjMuUOrg5J/HonphPVQOZpPA10SQkAV73CDR89inEX23hLuWtAWbfq
-         yQwlgshKIuoa3tg1vHcIfZ/kKH24gT01EYRBH+/AnuL4EP3enwNk3WihmkyrB4yLGZbj
-         ZopHwYSTVcZLq70KEfFa2EXoh73ZWsj83dBr6nUV5+kF/gHlLCJObE9T1h9irbE4nRX1
-         oL268HtbMzmcUKRoKsMl+HgHT4b0b6eqhbjPQqedFZ33Kc6SD/qmeaBjDGjGMFhFNZYY
-         ayzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=x9knBXsV0a7G6PW1LXEa1MZBwNBnAZZpcQi/y/8MYN0=;
-        fh=+CRLLM3F5VK6yrTsdj5CKhhZd2Ga266ndDAXj9ZyhG8=;
-        b=dbtFk2PSlVhMyr0Ch880nEC6cvUwamdxhrF5ErcsJAAGe+LYqsmU29oze9fehW6+el
-         Xq5yXeAvcKIFOhnmwgY1iOX9+ZY+XNnHPedfeh3hh+Gryd3RpYorDASfhtK4+5BA1cwz
-         yw4BEV694LAP5WHa0Sx6cXCbZ6Xj543EKbDUM3+PE9HMcNNyLRzGJzIT4sCkVkZ0cm/Q
-         +kMarJgrv55jelMlQ/IdPDK7P43exnWkdwaFliWZQnWDdjALJ9fHDAi2Vz12TsYjgVuc
-         xIMbgAT2EmHiqyQsvLvuKlEyblOqB3AE6esBh2Kt+SJuf8Or3peb9qNqsAeVa83jNi5t
-         EmDQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OwaiQd+D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346988; x=1796951788; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x9knBXsV0a7G6PW1LXEa1MZBwNBnAZZpcQi/y/8MYN0=;
-        b=Z6oLzVtc9NVh0vkKD/Xe7Dj4dHIb5fTuK2P7zrgKCris2A1ckLAa2oWBHoy64n+Zt9
-         0pUxoSxtKkI+vjbX38NHzWWFzFWz0w4sWwQPp19rzmXJBHBH6AmL2kJcTCUkbdWCxlfT
-         xrYyPIb0ERYCUjGTCjvDpvucZ6+5ZWJzt2rLs3BxVbABdOZfcp1eFRQBUlJ/g3vy0y9V
-         O6lzkzHEQ8XBMm+dTkGQCKnEAO7gjPRi1QIGZj9U/Os5YswJvvb/w0csHYWw0pUepDrl
-         8Lu4yJMupmOpkFahNOtymq1vjrFWnGVV5+sIyhBibcKl/r2+eA4Qs08J/HXOFmjTu0Gk
-         VSJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346988; x=1796951788;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x9knBXsV0a7G6PW1LXEa1MZBwNBnAZZpcQi/y/8MYN0=;
-        b=i72Com47GjnxKUUVTr+kL4geuHNmzIKFrGlNnNyu+sh3bfJLroCfrgjB7OsjkpBVry
-         ZV5NWNgW2tmwRrLdxFbImedug8wkdidjg7Oxs1AAnjJ6vCR2Hn2ym2WBFL95i10qksL8
-         cF/maWdIY82j4kSlomXgnDzqO6MFgAdeTDmQXe+LO23hColupnjuhi+Py3RVx21a82+M
-         Kn23/F6ikzUxKDYevCAwhA0/IaV/aljOsiVY+KpQ0Ki6pSa8ZPEmMquF3coxJ7EUIvFa
-         O2pYFP7Z0Ahkz7LCBEjhU9yIvDi0AjNDhqsVpeCdvyil58Y8G2QIiMSBVcu87Zg8y9Xx
-         opUg==
-X-Forwarded-Encrypted: i=1; AL+hErFddajHYexjZS29GoOAcGT9yYsjCymmhkFRpvwXzN0Zq3GuUNTtPC5fUL5aWS6ba7WYQcHG0tkRW0ObgGo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wcSKIs+NpulJUFg3+V3r/32eJHsWBmZeqisvLoAPn8SukCcJj
-	KXmX/Ibuk8ZsNhZQXn64EhG6izkFTtPXvxbOvwyn4RC+IaVy0MacYzBLkdwjXT3QXOaSwercGS5
-	fnfhHLgCIHKb54k5z6yCixWolkkqNmQX4eaHY
-X-Gm-Gg: AZFdTZdHfJEd7eh07xtQ20ciVaoOUp6qWJZQQXQHohbuKDvaBXOlxcRmf6tBUSxk03L
-	6UbPABjAktvtaNaq9RoDM/ryCw5143MksVI/bgRAhJvdWHZ6JqSUW+HVLSjvh4RPq/je7a7bybr
-	2Xw89CEPcJzYT7duAk4g4eaFb/pCSbN5MVPwsF7ZwxMs9IEYkezLPJr+jDsy2V52c6VCCLo/Mt/
-	I/Q0FxdDydSmMe5ymLAcZXPrbvAhoK1j9eOU7smrzuRliQsou73Y8oW8cMtq1/DE0MoXQ7wWPS7
-	N/dOIE2E1VALook213vZcSoVeyhbhOC6ZFXHVc2VbDFqXgn+qTX8gChM4X4rCykPP0SuzOX5IP/
-	1LaMtgzyojIkHxajgmQTRrlObsd54rRahkmuOP66yyFYDDuMN0wFHvDmW4w==
-X-Received: by 2002:ac8:5f0f:0:b0:55d:343e:8b35 with SMTP id
- d75a77b69052e-55e3859839dmr6154541cf.3.1796346988029; Thu, 03 Dec 2026
- 17:16:28 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796347029; x=1827883029;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Dp+4GWpaJmBC4AC7UUhvxGvWiMgfq4qUow5tEm9R3ok=;
+  b=OwaiQd+DxRyaDXW+X5agP++FQk5cEus7yhWbC2uqKgTJwCSTjDzObZWp
+   nj6jvrtsiLpPj5lvzUh4Ir6GTh5d+wWgBuqDlThURwSkpYo+RqyhLg8e7
+   M/Olwp++fntTlK11mOli4lziO4XV3uM0pFwSWY+y93p6PCVo7AIXhwj4u
+   K9PPDavkN9Os9IX/APURFZ9S82vWif8MCkbXGUxhnVkbXDjBWWNMJ3H6x
+   xw4x7IDBpNqdsJyZ0poDV+DdHZCcdtbbuDO8d69ccto0Oa2/jSwnUHeG7
+   BKI0F4aoGuNo5eCvROZDX4IXg7NUqbVJLI1eTkoX5NMCMgd7+3CkED6uq
+   Q==;
+X-CSE-ConnectionGUID: w9ex0r1dR4GT2kdrjRgb1g==
+X-CSE-MsgGUID: lrg2xxIsSteqJRG7YLOM5w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5204809"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5204809"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:17:08 -0800
+X-CSE-ConnectionGUID: CXmxy2pAQqC0dmE0NfHHTA==
+X-CSE-MsgGUID: ZzI/A/4ZTJiiAqmeKVEQWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14234164"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:17:03 -0800
+Message-ID: <276b5943-18c7-4ab1-8498-a50974c4843d@linux.intel.com>
+Date: Fri, 4 Dec 2026 09:17:00 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,124 +72,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202073219.96697-1-artem122novak@gmail.com>
- <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org> <CAPufuhZVOArUJUe_PQ_4a2jZ_ju1hfARdw6SVudoS_RRn2j0dg@mail.gmail.com>
- <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org>
-In-Reply-To: <d04dc637-544c-38b4-f4ce-ab63cdd5c972@linux-m68k.org>
-From: Artem Novak <artem122novak@gmail.com>
-Date: Thu, 3 Dec 2026 19:16:17 -0600
-X-Gm-Features: Aa3M54pa_toXltKi1kkIoPADfBOe9Ihz_YdJynxgydlpyXWTGhjS1EVSQ0RKUOU
-Message-ID: <CAPufuhYvGhg1J5pu9E0S5g9Cx6Vwn8m1mpPsAFzbUP-L0aytEw@mail.gmail.com>
-Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
+ lazily on slowpath VM-Exits
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Peter Zijlstra <peterz@infradead.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Kan Liang <kan.liang@linux.intel.com>,
+ Mingwei Zhang <mizhang@google.com>, Jim Mattson <jmattson@google.com>,
+ Zide Chen <zide.chen@intel.com>, linux-perf-users@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261124002303.1785363-1-yosry@kernel.org>
+ <20261124002303.1785363-23-yosry@kernel.org>
+ <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
+ <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
+ <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
+ <axG7vJnIkmtUWlDv@google.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <axG7vJnIkmtUWlDv@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello again,
 
-On Thu, Dec 3, 2026 at 7:00=E2=80=AFPM Finn Thain <fthain@linux-m68k.org> w=
-rote:
-> If this is intended for CONFIG_VIRT then it's hard to see much benefit.
-
-FYI, this isn't intended for CONFIG_VIRT just for clarification;
-I was considering it as an additional compression option for m68k
-kernel images in general.
-
-
-> You can help reviewers to understand the problem that your patch solves b=
-y
-> following the usual kernel development process:
+On 12/4/2026 3:06 AM, Yosry Ahmed wrote:
+> On Thu, Dec 03, 2026 at 09:44:21AM +0800, Mi, Dapeng wrote:
+>> On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
+>>> On Wed, Dec 2, 2026 at 1:32 AM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
+>>>> On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
+>>>>> Instead of putting the guest's mediated PMU context on every slowpath
+>>>>> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
+>>>>> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
+>>>>> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
+>>>>> context loaded while handling slowpath VM-Exits, and put it when the
+>>>>> vCPU is put (including when the vCPU task is scheduled out), or when
+>>>>> perf reclaims the mediated PMU before accessing it for the host.
+>>>>>
+>>>>> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
+>>>>> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
+>>>>> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
+>>>>> and Intel Granite Rapids, with a mediated PMU before (eager) and after
+>>>>> (lazy) this change, and without a vPMU.  The rows are without perf
+>>>>> events (idle), and with perf events in the guest, in the host, or both:
+>>>>>
+>>>>>                           Turin                   Granite Rapids
+>>>>>                  eager     lazy   no vPMU     eager     lazy   no vPMU
+>>>>>   CPUID/s:
+>>>>>     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
+>>>>>     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
+>>>>>     host perf   342.1K   352.5K        -     418.4K   411.4K        -
+>>>>>     both        339.9K   338.4K        -     403.4K   396.2K        -
+>>>>>   TCP_RR/s:
+>>>>>     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
+>>>>>     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
+>>>>>     host perf    39.5K    40.1K        -      11.8K    12.0K        -
+>>>>>     both         39.7K    40.0K        -      11.8K    12.0K        -
+>>>> The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
+>>>> the lazy PMU context switch would contribute more improvement if v6 is
+>>>> supported.
+>>> Thank you!
+>>>
+>>>> BTW, is there some performance data for some typical user workloads besides
+>>>> these micro benchmarks? Thanks.
+>>> Did you have something specific in mind? I used netperf and CPUID
+>>> benchmark mostly because I know they generate a lot of VM-Exits, but I
+>>> am happy to (try to) run other workloads as well.
+>> We usually run some CPU intensive benchmarks, like Geekbench, or heavier
+>> SPEC CPU (which are closer to the real CPU workloads) , to measure the CPU
+>> performance. According what I know, most of workloads won't generate so
+>> much VM-EXITs as these micro-benchmarks do, so the improvement may not be
+>> so significant on real workloads.
+> I tried running Geekbench and a SPEC CPU subset, they both don't show a
+> material difference, which is expected because they are CPU-bound and do
+> not generate a lot of (slowpath) VM-Exits. In my runs, the rate of
+> slowpath VM-Exits was <1.5K/s/vCPU.
 >
->     "[the patch] description can be as long as is required; it should say
->     what the patch does and why it should be applied to the kernel."
+> I also ran some DB workloads, which should generate more VM-Exits. In my
+> setup (or rather, the LLM's :P), two 16-vCPU VMs use virtio-net and act
+> as a server and a client. I ran Postgres pgbench and Redis memtier. The
+> slowpath VM-Exit rate was between 3K/s/vCPU and 17K/s/vCPU.
 >
-> > Regarding the reviewers part, I will provide steps on how to verify
-> > the target in the v2.
-> > Also how am I going to reach out to them?
-> >
+> The configurations are as follows:
+> - pgbench read-only (-S -c 16 -j 8, scale 10)
+> - memtier_benchmark (1:10 SET:GET, --pipeline=1, -t 4 -c 4)
 >
-> Please read Documentation/process/5.Posting.rst
-> and so on.
-
-Read through this before, but I haven't seen the pointer.
-Thanks for pointing this out.
-
-> > > A compression level of 19 would be infeasible on m68k hardware as it'=
-s too
-> > > expensive to uncompress it. Compared to level 1, level 19 costs about=
- 30x
-> > > the CPU time (measured on this IA32 laptop, with huge caches relative=
- to
-> > > 68040).
-> > >
-> > > Recall that any bootloader needs sufficient RAM for the dictionary, t=
-he
-> > > uncomressed kernel image, plus an initrd, as well as whatever overhea=
-d is
-> > > imposed by the loader operating system. So your code probably won't w=
-ork
-> > > on small systems (anything with less than about 32 MB of memory).
-> > >
-> > > $ f=3Dvmlinux ; zstd -1 -c < $f | ( time zstd -M1M -dc ) | cmp - $f
-> > >
-> > > real    0m0.089s
-> > > user    0m0.037s
-> > > sys     0m0.000s
-> > > $ f=3Dvmlinux ; zstd -19 -c < $f | ( time zstd -M8M -dc ) | cmp - $f
-> > >
-> > > real    0m2.835s
-> > > user    0m0.049s
-> > > sys     0m0.005s
-> > > $ f=3Dvmlinux ; zstd -19 -c < $f | ( time zstd -M7M -dc ) | cmp - $f
-> > > /*stdin*\ : Decoding error (36) : Frame requires too much memory for =
-decoding
-> > > /*stdin*\ : Window size larger than maximum : 8388608 > 7340032
-> > > /*stdin*\ : Use --long=3D23 or --memory=3D8MB
-> > >
-> > > real    0m1.404s
-> > > user    0m0.002s
-> > > sys     0m0.000s
-> > > cmp: EOF on '-' which is empty
-> > > $
-> >
-> > Oh I see. I'll revise the patch to v2 in a day or so.
-> > Also one more thing: does your testing laptop have i386 instructions
-> > or familiar?
-> >
+> I got the following results (median of 5 x 15s runs, higher is better):
 >
-> I don't plan to use zstd on IA32. That 30x I quoted was merely a ballpark
-> figure intended to give you some insight into time-space tradeoff involve=
-d
-> in data compression in case you're unfamiliar with it.
-
-As I said before I would investigate the requirements before submitting the=
- v2,
-so do not worry about it.
-
-Best regards,
-Artem
-
-
-
+> 		       Turin                          Granite Rapids
+>     	        eager   lazy    diff  no vPMU   eager   lazy    diff   no vPMU
+> pgbench -S (TPS):
+>   idle          204.5K 213.7K  +4.5%   211.0K   133.8K 152.9K  +14.3%   153.0K
+>   guest perf    203.2K 218.1K  +7.3%        -   136.4K 143.2K   +5.0%        -
+>   host perf     197.6K 199.9K  +1.1%        -   130.6K 127.6K   -2.4%        -
+>   both          195.9K 199.1K  +1.7%        -   126.5K 128.1K   +1.3%        -
+> Redis (ops/s):
+>   idle          205.1K 213.2K  +4.0%   215.2K   119.0K 161.6K +35.8%*   129.0K
+>   guest perf    199.9K 212.0K  +6.0%        -   128.8K 143.5K +11.4%*        -
+>   host perf     185.0K 209.3K +13.2%        -   129.6K 127.4K   -1.7%        -
+>   both          192.0K 198.9K  +3.6%        -   137.5K 135.8K   -1.2%        -
 >
->
-> On Thu, 3 Dec 2026, Artem Novak wrote:
->
-> > Hello,
-> >
-> > On Wed, Dec 2, 2026 at 5:38=E2=80=AFPM Finn Thain <fthain@linux-m68k.or=
-g> wrote:
-> > > With which bootloader did you test your patch? How shall reviewers te=
-st
-> > > it?
-> >
-> > I tested the decompressed kernel under QEMU,
-> > but I haven't tested a bootloader loading the Zstandard compressed
-> > image directly.
-> >
->
+> (* Granite Rapids Redis runs were bimodal between ~120K and ~163K ops/s;
+>     mean throughput still improved by +8.6% idle and +8.8% guest perf.)
+
+The improvement data is impressive and convincing. Thanks. 
 
 
 >
+> For these workloads the current eager mediated vPMU switching shows a
+> more significant regression, which is almost fully mitigated by dynamic
+> switching (as long as host perf is not active).
+>
+> Of course, the exact benefit depends on the VM configuration (e.g.
+> emulated/paravirtualized I/O vs. device passthrough) and exit rate, and
+> as you noted, it will grow further with more PMU MSRs in future
+> architectures.
