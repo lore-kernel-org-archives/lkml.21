@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381084;
-	b=ob2yEFVtwhT1sfk26y0Q89ARfI2EIeyr3MG49RQy5WQYYMuGkJlvDAjWCXfqmz229BFw
-	 wNGg5/74f5u7PjqCgMSeK/QZFSfl+MzaOlpMxk7dC1WXFYrx6eoIFP5hE1piPDpIZFGox
-	 nQeLmEXLn99S16RnYDjSKW1PSV7bqUtdidIgfBCegtDUbJJRnS2ogzvIGu99MDZUxci+1
-	 yeC6EsqFieyGDNuVb8kYEu24CxB5K6UjsXgVKOjzYjLBmPqzbR4GNP1NEjBvSJA5G89jP
-	 sl0Z9cRmdfZjYo6g0Zq4VMkildgolQ/Jx/Sz2roma6zGMsdFPEA+fJ/YAiE9SA2bEXA==
+	t=1796381103;
+	b=SwcnwKWqzinlMwVJO0gGG9wBLB3kci5Ky+O0+bKNbTQKg/5ma2PdbUM3SwfMr54I1Qc0
+	 SL1P6efafrpmbk3ZUSX7Xtib2SgBnh49WkYuJRt1F45DCoQzcRj1Qjij0h8LcnVRpdClE
+	 Y0Hba1duRJdJAA8ddixLSFVcsoF0fE11GsMYUW0q29q6YZB8QKkS2VY2hLxyK+M+hKKGX
+	 b+YBx6IYOL2gC7lh1b2vtjESLDyiErB/L+pFlT8Uvu8yCt5oGeM0xUjGfhHiw/4C5iXah
+	 QDOyzCPt5xVYDTHpMHof7W6VyeidR9EntAvmDel2qVOh0k5e9bnH69hvxbYcg+qNn5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381084;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Wb4/bDe9xHxKXFQnePwYlbezFKQ8OAN0aT4uH4zNGGU=;
-	b=H+aR84MY8GDfEhNebqjA3IR7fATocOl/H63SPt7/ULdJS/4nr4+oA6hcHf++QJ3q5qvY
-	 poVSfKg0OEewgcJxmcH5BRxR04gEGGcqleWMSu3/IOkDXPtLhvqzch7W3VO1y9Eqnsc4Q
-	 ftt0BL+omNUGziNzzNDVjNxMisKSAhQ24WcuN4ktJtX6d4pdV+mz3Mfn4uGTJy14+D2G7
-	 CHU5i7ONKlyIfK5BmjNtEmzRXBI1u1xFfvS6aUrRo5Y8GMnO7qATq8AnfSsiuiFEvusU0
-	 tla+z2EJZXKqvuLGPXcXpMwNc4gLvYyVauR5Z2S3iyblGz6mbbSYdcJH8QZCnX1lOMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381103;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pAqqh6rz30EMFMb9AJZwllQo4U8JfFhPMa/PLu3nf90=;
+	b=5HeO7tTu7rMF/lC7sI/XfTQ1jpPrt9HtgaTYImARkcx4BgxzZHJDRH+E6VLezpv66XKK
+	 sVKORYCUjC3/ENVY6Vpg6DDBffpAIcUFLXdHbhCc142+4U1zWeqsKEFl7jEEC0TEzxCVa
+	 EAt/asDmVnMEQ14JANihVV1BDuna2luK0Y8bR6a0nGelml2ZcsDWUYd0rUzZF6JWPn44z
+	 Tpce4y4bwDyfIrpZxtBXsJTvc+Z7B52qOjH3124ply4ieqLKnPYi3mp0FGkUnnPsctb6d
+	 594kMKfOCDX9tSqvHNvvkogkFykR2mzCjiJaik2VbVYzVafI9RxQErJ5DaTyIiXlLHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=qMvY5Zi2;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=7i6SA0Gj;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D06606A322;
-	Fri,  4 Dec 2026 10:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D06606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id 82DD13B8;
-	Fri, 04 Dec 2026 11:44:35 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 70A5B600E47F; Fri,  4 Dec 2026 11:44:35 +0100 (CET)
-Date: Fri, 4 Dec 2026 11:44:35 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Brett Creeley <brett.creeley@amd.com>
-Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
-Message-ID: <axKZk6YJzi-gvlIR@wunner.de>
-References: <20261106082612.1840817-1-ziyou.dev@foxmail.com>
- <tencent_BB887B4DB8D2131AF5026893E0FE567D6D05@qq.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A408606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A408606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=qMvY5Zi2;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=7i6SA0Gj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796381100; x=1796985900;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=pAqqh6rz30EMFMb9AJZwllQo4U8JfFhPMa/PLu3nf90=;
+	b=qMvY5Zi2kEHTq9ljIo2geOMDOY987BUm9Dg5T7U5uf6anEfIA8Gwq6V8qjKFQlzHKlvdCtSr3KcRa
+	 sVOTKiRT+tf4w5m/Y00ukeIAUXUcs3BXcsUc9LkaOmygQeC2rNQNesFO6SZF5c92kRxVxTB82xGOPC
+	 2tF9fY2CJETwHpY0yddLxefBBqIQ9SxNU+8eS1Qn8Rc5bDvTRZi5PQFI5MtwkiYEDyvp6y8ujU0+46
+	 ZdF8VCbzvdFGcdyPBM2APUQ3QBMuiVNROkduBZF1X49KGyEFKb6KnsMCTDDDGZRUvTjKp3MYkVEh7a
+	 +5K7pK7ePcSfKY8xQD4x0oryxccNK3A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796381100; x=1796985900;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
+	 from;
+	bh=pAqqh6rz30EMFMb9AJZwllQo4U8JfFhPMa/PLu3nf90=;
+	b=7i6SA0Gjp4u01ERIDDpT0rqLMEdrS34fuEWAzau1O6/FOzTq7Kq6FhUwHzkLOo9mMbv0rXwjtM/pi
+	 gvC4WjCAg==
+X-HalOne-ID: b1804f2a-efcf-11f1-9465-bf243b326965
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-114.cust.tele2.se [90.129.126.114])
+	by mailrelay2.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id b1804f2a-efcf-11f1-9465-bf243b326965;
+	Fri, 04 Dec 2026 10:44:59 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Bjorn Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur Ozkan <work@onurozkan.dev>,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vitaly Wool <vitaly.wool@konsulko.se>
+Subject: [PATCH] rnull: do not zero past the backing page
+Date: Fri,  4 Dec 2026 11:44:34 +0100
+Message-ID: <20261204104434.234417-1-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,51 +89,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <tencent_BB887B4DB8D2131AF5026893E0FE567D6D05@qq.com>
 
-[cc += Brett]
+When a read hits a backing page that was never written, rnull fills the
+segment with zeroes up to the end of the segment's current page, which
+is a page of the bio, not of the backing store. If the read does not
+start at the beginning of the backing page, the zeroes run on into the
+next backing page, which may hold data, and the read returns zeroes for
+it. For instance, with 512 byte blocks, a direct read of 4K at sector 7
+into a page aligned buffer, where only sector 8 was written, returns
+zeroes for sector 8. Fix this.
 
-On Fri, Nov 06, 2026 at 04:56:55PM +0800, Ziyou Wang (Lenovo) wrote:
-> +++ b/drivers/pci/pci.c
-> @@ -80,7 +80,6 @@ struct pci_pme_device {
->   * limit, but 60 sec ought to be enough for any device to become
->   * responsive.
->   */
-> -#define PCIE_RESET_READY_POLL_MS 60000 /* msec */
+Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+Assisted-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ drivers/block/rnull/rnull.rs | 26 +++++++++++++-------------
+ rust/kernel/block/bio/vec.rs | 10 +++++-----
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-Please delete the code comment above the #define (since you're
-moving it to drivers/pci/pci.h).
+diff --git a/drivers/block/rnull/rnull.rs b/drivers/block/rnull/rnull.rs
+index 9f99fe46826a..88bbd97845ee 100644
+--- a/drivers/block/rnull/rnull.rs
++++ b/drivers/block/rnull/rnull.rs
+@@ -707,19 +707,19 @@ fn read<'a, 'b, 'c>(
+         while !segment.at_end() {
+             let page = access.get_read_page(sector);
+ 
+-            match page {
+-                Some(page) => {
+-                    // CAST: Page offset always fits in 32 bits.
+-                    let page_offset = ((sector & u64::from(block::PAGE_SECTOR_MASK))
+-                        << block::SECTOR_SHIFT) as usize;
+-
+-                    // CAST: Casting from `usize` to `u64` never overflows.
+-                    sector += segment.write(&page.page().as_slice()[page_offset..]) as u64
+-                        >> block::SECTOR_SHIFT;
+-                }
+-                // CAST: Casting from `usize` to `u64` never overflows.
+-                None => sector += bytes_to_sectors(segment.zero_page() as u64),
+-            }
++            // CAST: Page offset always fits in 32 bits.
++            let page_offset =
++                ((sector & u64::from(block::PAGE_SECTOR_MASK)) << block::SECTOR_SHIFT) as usize;
++
++            // Copy at most up to the end of the backing page: the next one may hold data even if
++            // this one does not.
++            let copied = match page {
++                Some(page) => segment.write(&page.page().as_slice()[page_offset..]),
++                None => segment.zero_page(PAGE_SIZE - page_offset),
++            };
++
++            // CAST: Casting from `usize` to `u64` never overflows.
++            sector += copied as u64 >> block::SECTOR_SHIFT;
+         }
+ 
+         Ok(())
+diff --git a/rust/kernel/block/bio/vec.rs b/rust/kernel/block/bio/vec.rs
+index 4d84d07b2cf2..b5bd2d0a461e 100644
+--- a/rust/kernel/block/bio/vec.rs
++++ b/rust/kernel/block/bio/vec.rs
+@@ -174,15 +174,15 @@ pub fn write(&mut self, src: &[u8]) -> usize {
+ 
+     /// Copy zeroes to the current page of this segment.
+     ///
+-    /// Copies  `PAGE_SIZE - (self.offset() % PAGE_SIZE` bytes of data to this
+-    /// segment starting at `self.offset()`. This call will advance offset and reduce length of
+-    /// `self`.
++    /// Copies at most `max_len` zero bytes to this segment starting at `self.offset()`, and never
++    /// past the end of the current page, i.e. at most `PAGE_SIZE - (self.offset() % PAGE_SIZE)`
++    /// bytes. This call will advance offset and reduce length of `self`.
+     ///
+     /// Returns the number of bytes written to this segment.
+     #[inline]
+-    pub fn zero_page(&mut self) -> usize {
++    pub fn zero_page(&mut self, max_len: usize) -> usize {
+         let offset = self.offset() % PAGE_SIZE;
+-        let length = (PAGE_SIZE - offset).min(self.len() as usize);
++        let length = (PAGE_SIZE - offset).min(self.len() as usize).min(max_len);
+         let page_idx = self.offset() / PAGE_SIZE;
+ 
+         let dst_page = self.page(page_idx);
+-- 
+2.39.5
 
-> +++ b/drivers/pci/pcie/dpc.c
-> @@ -116,12 +116,13 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
->  		return false;
->  
->  	/*
-> -	 * Need a timeout in case DPC never completes due to failure of
-> -	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
-> -	 * but reports indicate that DPC completes within 4 seconds.
-> +	 * Wait for DPC recovery completion.  Use PCIE_RESET_READY_POLL_MS
-> +	 * (60s) to match pci_dev_wait() timeout.  Some devices need >5 seconds
-> +	 * to recover after DPC containment.  The 4 second timeout is too short.
->  	 */
-
-After this patch is applied, nobody will understand "The 4 second
-timeout is too short" unless they dig around in the git history.
-
-The "(60s)" is problematic because it needs to be updated whenever
-PCIE_RESET_READY_POLL_MS changes.
-
-pci_dev_wait() doesn't use PCIE_RESET_READY_POLL_MS.
-pci_bridge_wait_for_secondary_bus() does.
-
-How about a one line change à la:
-
-> -	 * but reports indicate that DPC completes within 4 seconds.
-> +	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
-
-Thanks,
-
-Lukas
