@@ -1,73 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417942;
-	b=Vhez64qwLNnMzx2/CpgSTWNWtSFd0OZ3Re2xYdxIJNK3ivapiNIMuQU54ZjEGuDA5H9T
-	 6uDaMJLJO3Hiz30gcQ7gPrcflyJVehmQXgsj0GSuE/xabhsT155YOmiHiiu6RGzL006sB
-	 IjEMfUG9mijT1c2CuDjVBfN4ztXwkiIXl5Sb11HmFuKXszbaDEaN+i9Yo7PykgW9BZHlf
-	 zxlb6l9FOyV5PX31+c2cERu2wsOsCKxslLPW9Ut/Xc+/eyZE7snQSiGyk23DkHlGpEWqq
-	 g3kvtZyKWmx9/ahCURch37P3e5maA5jKs91GUGhmMjtr5PePU7nJ/lqbA4ikRgO+9TA==
+	t=1796417946;
+	b=gY9LHVjLHTsRzNrZJhBsLS8oo3OoO8lDOc23CcMVui3WdUK6hMFcgmvWO7DzR0f+B5OO
+	 K6x62IJGV8SM/Zj8AakWyni/hfsQJq40ZM+KItikpws0SEFpGX15uQBGMAbGCSfSjkcmR
+	 XdQbdCqKvXsOyoMwASJfn2poxBEj5y8ne0cuQkRkZcC46n2Vj3kpNA1ZLrSlvI61aIEDU
+	 z1H+OW0Z/5gnDWO9G5aBY8+3c038PgICiS+NMDzNlnb/6pehnrDI5IDvP93ajvRkBorBj
+	 xq1LjJZoNhXDCignCOjYjUyoNMTJhnqpouV4amKXTo7P+LdDhFg/QOPaUOdIVgxlhTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417946;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ABXlZSN9FvIxEM3kJZW0lAJm3Jov8qSy58r/YUWoR3U=;
-	b=UITySFEhCK3ka7aU8GKDHMGvKNvFJu4VBNDOj9Nu9NVBVBuYhW58DtxHC1aVoS8KCDru
-	 4hBdP8DulE+UZMQCNulaZGG5TBMlnY8IrK0JhDbja/VdvBQPGEZdyAS5mixwCdJ/3YHay
-	 acxEvP46s8EJ48+LEic7lMtr1vTx3R19txbaru9FAPaMC7MiaiqpO3RAqceyyrEST4Bit
-	 BsEkTt6PJmaDxCziKknj1ctg1xparyGNnkhYxXuQapPEg2x1Z+yBl/4BfAv0eQ+yPzP7Q
-	 5aEOA1fhLUL+rLT3WechzaeGipM2COICKw8Ytv28Kk+WHvEg3HYCUpGieIDC8x+O2Qw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=arVgAMmtq5VRyueRIijJmwx1kxu5LTqcxXucufWYdDc=;
+	b=5DKwklgpmCDXLKwZAniRAMyovo4GBcJVPpHcijESkoWpr3imxDtS/43MZwPSu9HLl6LP
+	 Fdby1gjYhajO8+bZlfcQ2GQRSgBc+1uTyw2IDbcUwzIe6CGZWfdQJxPzbTo11ebcz+l+q
+	 7yOt2z/+OkjLScFfIdVo2JY5sQYCOObJbAL87cXkwOvQz29bhhpxzcjD6UhLvOXbIxGPW
+	 IxZAEz4/9mGroQ9CCtdAki/DDdImNrYi10HjcOxZ3Vibtm2FXqRye3vMjTBxfB8IIoUzq
+	 WLpNWhQj6kQ1CXNkB7CFQKolWo4HqMUPxBRwB/UlkZr4WP7sGDCsna2ykzDbCZXwkZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WeOqZNGZ;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="ZDmI//LW";
+	arc=none smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851DE606A33B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 851DE606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A61606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A61606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WeOqZNGZ
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d6036854so3972801c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:59:02 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZDmI//LW
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67c24619b19so1293637d50.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:59:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796417942; x=1797022742; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ABXlZSN9FvIxEM3kJZW0lAJm3Jov8qSy58r/YUWoR3U=;
-        b=WeOqZNGZHHtAUf2qIvcAPoNlaVGXQHtjrohC5Vdc6M5AnTN0t/9hWZHhQeADcKuQQ1
-         Yg8d1JGFhFrSdhmnmpel2S/lcT05jU/iLaO/NsIRZql/V3LocvfE2sX+Is+1Bid71lCE
-         sYylScXqGyDYHe8uu+uT9Fl7F6IU/2uAUM6IgLILFIsJpPbLpv94rVwOLXuYKEx13FyG
-         fIt2tnh4sqVKNWwSg5JMnG8pgL5psI9HY7rag9udwoG10gC2+z5uk0RJaM9bFdBtugQM
-         nqtEgTRYlBYAS6xE609vENNaGkLr76QmK6Ns4Rz1PUhXuiDYT3lDLsBe47E9yOYqFDrc
-         I9dw==
+        d=chrisdown.name; s=google; t=1796417945; x=1797022745; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=arVgAMmtq5VRyueRIijJmwx1kxu5LTqcxXucufWYdDc=;
+        b=ZDmI//LWWo+HRVaJ7SOq+ElwzWlYGzeEbB7qWL9NLYZWII5LBwifQZVkCWFzvplkgd
+         /h34CRmyr28MnFA/ra/IJ2du/+CefCtGkpX9v6zsPKlTlMaH96WT7Ar3jtTeq0Z31/Tx
+         4ZTO8wVNTrFDUjkukBRJovAGkCXN9Ebm2uIq4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417942; x=1797022742;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ABXlZSN9FvIxEM3kJZW0lAJm3Jov8qSy58r/YUWoR3U=;
-        b=Li49lQn/+nKq7uIpHr/6vXDMhy1fsglMb0bkqHMLsxbNfBe3FNvUX6cGq5f9+9+100
-         eaeyOrX4mtgK31YfxNiw5anUCD4DzjKp3DejIIfd8gDxCkTpdUrXkAM6FM390iUAJX+N
-         iYb31ogOT7LXiGgJVhk5oGNbCdttOXc/VOyDsfC7WkeMQwcnyf9lfh+cRVMjiflgZRZi
-         AL26hUsqn9LnmxarB3VegZJO2+fvhGfDvcOyt1qpRylt9CJ6sfc1nJrgCOhndIvbZr0R
-         12U1OHyKf2HP0S+Wtz6zToHSZQo/Cx8Xw8s/3jD2v4GHC5RWKyOIz8JTZ4is2p2KDkVp
-         cdKA==
-X-Gm-Message-State: APuU4Z+pGaDTSaKgWFTE8ztk6rdtP4URaKlOhMOk9h93XZ+DgDcGPyj2
-	zf8KRsGSOXNmOsWyKC7dz+3qAg1ijV+it49t/AF+OHrP8+I4CCzCpC2GMujL8gmjsRM1trqmJCU
-	59hJiPDi0Lg==
-X-Received: from dlbur20.prod.google.com ([2002:a05:7022:ea54:b0:1b3:af3d:1632])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:281:10b0:1b5:888a:a1a7
- with SMTP id a92af1059eb24-1b5d7104e7bmr2796624c88.19.1796417941366; Fri, 04
- Dec 2026 12:59:01 -0800 (PST)
-Date: Fri,  4 Dec 2026 12:58:47 -0800
-In-Reply-To: <20261204205854.3973609-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796417945; x=1797022745;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=arVgAMmtq5VRyueRIijJmwx1kxu5LTqcxXucufWYdDc=;
+        b=2OAqD+rrvXvoo3Ly0yfTn2f6M6j6tVOe37GQ3zoJkGC5h+Ty9YFjIjOOsW5qdV625Z
+         I13RAwOxVe9DrtzlQZdsrCg3GQyUJTdzvTHnI8vBTdoTKYw0rD7Iy8P7NCGAIs0hNtg2
+         UljsiRz6U2RX6bRWo8tNvrkkTab9bgnvrvfiwLviPe2flHRBZ6P8iJC09ZB0pleuJ8Lc
+         NeTAXWxxz/XRw1M7i52VTtB/D/HeQ0loeBezF1PpPg6fyBda1o01iaKdanOy0px+Q5YU
+         sQHW9Ztd5q1AnD4eWe5zxxVQCl47pS8ZpCmzQog8LBYUxIhBvVZRSlC2onS3PX2tlTOI
+         hsEA==
+X-Forwarded-Encrypted: i=1; AL+hErEmoyTy4z/s/PoYyIZnzUhcgzwR3Yx2yC1STkN1eiJhm7ZXOxiI77scSIq8bQ2ZA2WChLo4UaE9OL7xqKE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxH442a4wC53wafur6sCRlnQ5/fU2z+A+4K2jqjUFHgkJYoLBg
+	vA/qJo+NL1/eiv4EHc+QGi1ZebZb2YcwNchdah/n3ZNY0wH7vMOVnGaBkLOfn/o+UBQ=
+X-Gm-Gg: AZFdTZexnYQ2vbERAJcMUIQHBZd9gRhG737qEhAeAKYKrl2vNUMdrqp2/P2hiZPA5A6
+	iyHzZ+ETErCPdkNAZNiYz2DcdFgPvNS21ZNUgVYQdGo2z0k5NsG3VGNXhASAUUfLfBC6T4i3uON
+	xCmO7Au6/NpIkDzLL8HI+RMKCCpSmXsRhiVg/4fY56V9s/eNuiZXA+LdgNUdFI7hy7+ucrTpT8U
+	adR9oAQTFtff3f+s3FNbSau4YSpgCb82TjqhMPkwNF3AW49RuoxTcpldcCPFHSUwxtFTnPpXdD7
+	WMVurdtIZB3udYmadW5el7i8GF+Neyp4+KM7jcu4D5xO7aJir7jk/MSM6VuwcC3iXsekF59PLn5
+	lRgmGgLDxYFz7fqPo30LSTg15u4TS6sO02BxPHqntbwsTc3s7ZTpbFRJde9ONSVEC0ShCMYor4s
+	UK3PrxC2n1kUJwqJVoja2AvIRCxmWfYpABLkVv/b59aWA6PMIaMh5sOWTpirncZIQd4B8MD72TY
+	F2FmC5XBAK4mXwBz1qh5k9dxDFqKiZ5/by3XZcvcKRlKJDcsfEQ2LZBs5PGrooExh5vbZlj3/T+
+	WaOlW0eArloW9oSlhmvvNLvwkk3UbXDHwz1XBrlqx7OweUfR4biHzmSG1ic/SAgIfLcuKclqSvO
+	d+phheG15AAdRjnK6ONr/rJjxvNPIv5mWBUi/OCHIimVTZ9nPHL6FSsxYUNLLFVpIIwNHr5efJl
+	wtVAHbO1yluhMAPK1eaaYHMXh2xKYMRnPwcqSOEmWS4JGJ9aePmX0mZSBKKC+Kg9y5ktbvRlx+S
+	M5GHwSzDCJjPG9q0O1Jk+Q=
+X-Received: by 2002:a05:690c:586:b0:8b1:88ad:1fce with SMTP id 00721157ae682-8b660d93039mr19397297b3.42.1796417944847;
+        Fri, 04 Dec 2026 12:59:04 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d5c3desm14730127b3.23.2026.12.04.12.59.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:59:03 -0800 (PST)
+Date: Fri, 04 Dec 2026 12:59:01 -0800
+Message-ID: <cover.1796416344.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH 0/3] crash: Restore 1M crashkernel offsets on x86 and report
+	misaligned ones
+To: Andrew Morton <akpm@linux-foundation.org>,
+    Baoquan He <baoquan.he@linux.dev>,
+    Mike Rapoport <rppt@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    Pasha Tatashin <pasha.tatashin@soleen.com>,
+    Pratyush Yadav <pratyush@kernel.org>,
+    Thomas Gleixner <tglx@kernel.org>,
+    Ingo Molnar <mingo@redhat.com>,
+    Borislav Petkov <bp@alien8.de>,
+    Dave Hansen <dave.hansen@linux.intel.com>,
+    x86@kernel.org,
+    "H. Peter Anvin" <hpa@zytor.com>,
+    linux-doc@vger.kernel.org,
+    kexec@lists.infradead.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,49 +109,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204205854.3973609-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204205854.3973609-2-irogers@google.com>
-Subject: [PATCH v4 1/7] perf machine: Fix leak when creating host kernel maps fails
-From: Ian Rogers <irogers@google.com>
-To: linux-perf-users@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com, 
-	acme@kernel.org, namhyung@kernel.org, jolsa@kernel.org, 
-	adrian.hunter@intel.com, james.clark@linaro.org, dsahern@gmail.com, 
-	andrii@kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-If machine__create_kernel_maps() fails in __machine__new_host() the
-machine is freed with free(), leaking what machine__init() and the
-partially created kernel maps allocated, such as the kmaps, root_dir,
-mmap_name, kernel DSO and threads. Use machine__delete() to release
-them.
+Since v6.7, crashkernel=size@offset on x86 only reserves anything when
+offset is a multiple of 16M, and the kernel just says that the memory is
+in use otherwise. Before that, any 1M-aligned offset worked. The result
+is that unfortunately, some existing crashkernel configs stopped working.
+Of course, they are in the minority, since usually most sensible people
+would set it to powers of two above 16M... but anyway.
 
-Fixes: 8fb598e5a3b0 ("perf trace: Fix comm resolution when reading events from file")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+Patch 1 fixes that by asking for 1M alignment again for an explicit
+offset on x86. This is the one that probably should go to stable, given
+this is a somewhat unintended behaviour change.
 
-Notes:
-    The leak was found by the Sashiko AI review tool when reviewing an
-    earlier version of this series.
+Patch 2 reports misalignment, since previously we just write that it
+failed, with no docs or message to really help the user understand why.
+The new message gives the alignment the offset has to meet, instead of
+claiming that the memory is in use.
 
- tools/perf/util/machine.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patch 3 documents the alignment. kdump.rst currently says that a
+misaligned offset only wastes the memory below the alignment point, but
+on x86, arm64, riscv and loongarch nothing is reserved at all.
 
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 2750d507aecc..5fbc5941a2bc 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -144,7 +144,7 @@ static struct machine *__machine__new_host(struct perf_env *host_env, bool kerne
- 	}
- 
- 	if (kernel_maps && machine__create_kernel_maps(machine) < 0) {
--		free(machine);
-+		machine__delete(machine);
- 		return NULL;
- 	}
- 	machine->env = host_env;
+Patches 2 and 3 build on patch 1, but don't need to go to stable.
+
+Chris Down (3):
+  x86/crash: Reserve crashkernel=size@offset at 1M-aligned offsets again
+  crash: Don't report a misaligned crashkernel offset as memory in use
+  Documentation: kdump: Mention that the crashkernel offset must be
+    aligned
+
+ Documentation/admin-guide/kdump/kdump.rst       | 15 ++++++++++-----
+ Documentation/admin-guide/kernel-parameters.txt |  4 +++-
+ arch/x86/include/asm/crash_reserve.h            |  2 ++
+ include/linux/crash_reserve.h                   |  3 +++
+ kernel/crash_reserve.c                          |  9 ++++++++-
+ 5 files changed, 26 insertions(+), 7 deletions(-)
+
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.56.1
 
