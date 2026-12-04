@@ -1,68 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407183;
-	b=STh7bEjiCGGyRUYJa1n1IbTQNiseDydGJCpc7dAt8GCNJtadxpqja9MbInxlUPxPvDRb
-	 qRMgq/w0td6UJcOEUCrgIJytKcakTyzBykGxO7t2G6+Bk2M5ljgMa0eKhybkr9mpbG6Ns
-	 B6ZXaj5KNnh78rB9l0st1s5iEDAGMy/CP2lKtWkIpI4Lwfzp06ImkVxDPIPoOtLWP/DF3
-	 pAt+hb59rvSKsuhh24kal5UE2ptXfTsRjJ0KNU+uFYM4Vjvx03U4kFTtMIhXZU4tmW9UF
-	 boGVRANCGK+VKF/8cErmo+H63bFfbGAKUCgYTnAw07+4MjY4T6KoaHY6CgVNyd1bAjQ==
+	t=1796407190;
+	b=fd/71AM7bwVeJDQlmpuhr2teDWImho314pUYKsSp8zL1MpGbEdewXxEnONLLup13ElyQ
+	 ztXESBHEH68CxlYmKMG3ur0zDGgYinzsbBTKMGXyQ/mjNYB+yqQmFayrMzOG5hx0GrQu9
+	 lvwpjhkaU/kpQtb0TJkhHE8jqQ7Uh7rIcCH4BdNlu1l631D03glHSiMzpCHek8wKujKAx
+	 DaXOtyGv3boFDDOMyteo+pmyQBb+5JLZjhkTEK5xFeA10xMK/0kro76lydBJb2ZwM4gpH
+	 fSxrzxhGYzn2x5MkirfZXv24DEfY2KK4iYKalRf0L8zkohB6nt4i6hN7649A2gUN94w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407183;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=zlCIKCtuMOq0y50IP+LuWKpATZ5pfY435vILpr7JcsA=;
-	b=zXO0fFtIZ0gTU8PO0xBQkLGikH45rbBzc7asGdC4DjLqLLTXUANIsSH8cxrREmTRAEKT
-	 UW6J//+Sin3SvRYL7BRKxJHnG9Diy4fomUC1QaOIrmqvyM3G3E69SBqNkNEv28vJqrqTs
-	 jh3jWE0lpDDi3v23Ge5HMZu3EVSyCFAfZ0DhDfFCgQ1GYjO4bwu1gIp7L7Lqbpa0AXlwm
-	 RtsZdVrBQ42WMCw8TVEAR/RNenMLZ87gFIDgt4Z4XEjZwnTmdqUMQ7o8Xu0fwen4bTsRw
-	 kdM5W/De1flysW1s5kM9JwSLapzjc5y3kgCZCgl7adXmhONem/VN3ehgwnpmxWiWfdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407190;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=F/KxoSseq5jnakxEjUH4u477En7TE203W7XLkcFlyJo=;
+	b=FFhlpANGd1U3XbDgZcmif+WcPSa53Nr0OkWBLqUgTm/9UuFQ4cAudhSnogUuajb/4Ms6
+	 VgCmcWbus6u0CJGW3f1OZ9JkX3mfHI/LtKNaLrYygX7wm12pjJajtZnAjAWw+k2ZFPPLP
+	 p3C4/qaSQvP7jf6A6lbyHYFWYjemBK6LNSkGXrSfcn7iI8ChmGMKUub5parWhIsaX/Thk
+	 GS51Xq3jOtw8s0WLmyTUdA3GdQpm32JDPMtoqbpwIQQq5gG79CGjx7PU/Yf/L3+ND+Xns
+	 UwYgGkwPA6nXrwnrOdfGIrgdGgti/zKxyoJcuDO1QZuKNzFZMkmjGz2h5KmanU0NvfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=DbKEKYmj;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jox18gaf;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA243606A68F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA243606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1A1606A697
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F1A1606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=DbKEKYmj
-Received: from omf06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 86434402FC;
-	Fri,  4 Dec 2026 17:59:40 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf06.hostedemail.com (Postfix) with ESMTPA id AA68F2000F;
-	Fri,  4 Dec 2026 17:59:37 +0000 (UTC)
-Date: Fri, 4 Dec 2026 12:59:36 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Andrea Righi <arighi@nvidia.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, sched-ext@lists.linux.dev, Tejun
- Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Changwoo Min
- <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
- <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Linus Torvalds
- <torvalds@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin
- <sashal@kernel.org>, Zicheng Qu <quzicheng@huawei.com>
-Subject: Re: [RANT][PATCH] sched_ext: Fix stale fair load weight after
- renice under SCX
-Message-ID: <20261204125936.266738db@gandalf.local.home>
-In-Reply-To: <axL4je0Q5iOzgKOx@gpd4>
-References: <20261204093507.424049cf@gandalf.local.home>
-	<axLe54vTUeRzDJdk@gpd4>
-	<20261204105914.51a4c499@gandalf.local.home>
-	<axLrTuS-7A1nfa3_@gpd4>
-	<20261204115331.01dcd127@gandalf.local.home>
-	<axLyrpPnFLGgBREH@gpd4>
-	<20261204121618.2f8f71ad@gandalf.local.home>
-	<axL4je0Q5iOzgKOx@gpd4>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Jox18gaf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796407189;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F/KxoSseq5jnakxEjUH4u477En7TE203W7XLkcFlyJo=;
+	b=Jox18gafGOKMup5KAXfRZ8Lo6blhRj2OkqbcoMmr47JkwVEa1wKBSTwfbFUpN5+Ioy9Z2D
+	dQRQQu4iOjoNX5TD/poeJpL8whAmcM5sujCkwqOPj+Y7uuNI2EivrA7jlyWN5idWG7O+ul
+	vfs2+UWkxi0TD1nth5dwc0LaHc2PUzQ=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-286-V683b7R1OyOekiEZUISsXg-1; Fri,
+ 4 Dec 2026 17:59:46 +0000
+X-MC-Unique: V683b7R1OyOekiEZUISsXg-1
+X-Mimecast-MFC-AGG-ID: V683b7R1OyOekiEZUISsXg_1796407185
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 209D518B95D0;
+	Fri,  4 Dec 2026 17:59:45 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A30A2BAC;
+	Fri,  4 Dec 2026 17:59:43 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: Kyle Zeng <kylebot@openai.com>,
+	stable@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>
+Subject: [PATCH 06/17] LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+Date: Fri,  4 Dec 2026 18:59:19 +0100
+Message-ID: <20261204175930.2154542-7-pbonzini@redhat.com>
+In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
+References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,30 +80,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 5h1bxp1mmtcmkpj9m9bj5esetyfmjduy
-X-Rspamd-Server: rspamout08
-X-Rspamd-Queue-Id: AA68F2000F
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18OvarVRUEAl8Tx4iK5mFtdFikrghA6u3k=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=zlCIKCtuMOq0y50IP+LuWKpATZ5pfY435vILpr7JcsA=; b=DbKEKYmjf/nXowj4cJjC7HoILlCvTfNefgVvrmjNwJGEl+UBISAiB72qbdHglb4Furs/LDfkjlFsqMTpdHoYtHlCqse39kIAFUCosV67AMRss6iPfsKkEyKyITlYOI186G5oxDptU4nN+2S3hlTBUdSjd7rNfthCXLWBYDq6L2s=
-X-HE-Tag: 1796407177-191017
-X-HE-Meta: U2FsdGVkX18EhXb61g5Wcfw8l8hx29WU+LdoWrns/Oei33P0L1NqCswpStonHYig17duSo8hCOXKvsJ3Ue5/C783GjwA8zZ+VseYrftyvzP8wzCgqPVD0LnAlzU9I1TLH34OxaIQ+ESNYVO9q/TIQvpT1MGutc77sLO75Cn14AzUsjOHjxiYhB2VnmQac6tYRqiK9vRUCs8SKyEvjQJ8ZYYUYth3v1AQY99hItHEGdKE6oNsAGotCTlAvTwdofOrw1+tr6lmX6kbNOLxOSs4OmXbXcFTb7ME+JFKHkiLfLPWgXfHyrNH+dwGbNqDjMdFXyazXLSUxKQ9Gg2Yw7JOO50Zy9qmeBaU
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Fri, 4 Dec 2026 18:29:49 +0100
-Andrea Righi <arighi@nvidia.com> wrote:
+From: Kyle Zeng <kylebot@openai.com>
 
-> > Thanks, I added that, but that still requires me to pass it a message id,
-> > as I don't believe it can browse the list.  
-> 
-> If you have lei installed, the agent should be smart enough to use that
-> for the search/browse part. If not, just mention lei in the skill.
+When flushing/unmapping stage-2 mappings in response to a memslot updates
+(including the "flush everything" when a VM is being destroyed), flush TLBs
+*before* dropping mmu_lock, as KVM relies on the stage-2 mappings being
+completely unreachable prior to dropping mmu_lock.
 
-Actually, I replied here before working back with Claude. It figured out by
-itself how to browse the mailing lists without me adding any additional
-skills.
+E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
+but before TLBs are flushed, then the MMU notifier task can observe the
+missing PTE and return without issuing its own TLB flush, resulting in a
+use-after-free (if the to-be-invalidated page was freed or moved).
 
-It's proving to be a rather competent junior engineer.
+Fixes: 752e2cd7b4fb ("LoongArch: KVM: Implement kvm mmu operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: rewrite changelog]
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261119172647.64295-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/loongarch/kvm/mmu.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
--- Steve
+diff --git a/arch/loongarch/kvm/mmu.c b/arch/loongarch/kvm/mmu.c
+index 64fddd9f0ada..67e2d108800a 100644
+--- a/arch/loongarch/kvm/mmu.c
++++ b/arch/loongarch/kvm/mmu.c
+@@ -300,18 +300,16 @@ static void kvm_flush_range(struct kvm *kvm, gfn_t start_gfn, gfn_t end_gfn, int
+ 	kvm_ptw_prepare(kvm, &ctx);
+ 	INIT_LIST_HEAD(&ctx.list);
+ 
+-	if (lock) {
++	if (lock)
+ 		spin_lock(&kvm->mmu_lock);
+-		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+-					end_gfn << PAGE_SHIFT, &ctx);
+-		spin_unlock(&kvm->mmu_lock);
+-	} else
+-		ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
+-					end_gfn << PAGE_SHIFT, &ctx);
++	ret = kvm_ptw_top(kvm->arch.pgd, start_gfn << PAGE_SHIFT,
++			  end_gfn << PAGE_SHIFT, &ctx);
+ 
+ 	/* Flush vpid for each vCPU individually */
+ 	if (ret)
+ 		kvm_flush_remote_tlbs(kvm);
++	if (lock)
++		spin_unlock(&kvm->mmu_lock);
+ 
+ 	/*
+ 	 * free pte table page after mmu_lock
+-- 
+2.56.1
+
+
