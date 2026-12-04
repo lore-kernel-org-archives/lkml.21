@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.202.87.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367038;
-	b=sJppiwp5Rah2jQOX8TwETi84CfLs/M3GxDvJevR91AZqPWWphHNATJcANqDeAMJymv0Z
-	 O4j4/oQ4yT8KzehoDc+kVTrF8+L/Lw26ujHf+I1koGC+xF+aw9n+nFYPLkFtaBIKyHtzg
-	 C4BLvoTfTzpyuXJIuqxSAmY/vbUqpcxD3TcRQbDI9FIbZ80RAgXIN9vdO42NXKognyvlB
-	 pgFavJf9Te9JdDCeCNSlNTr09+Imsoq6xHWeHIRMx9HqXoxtkVI3DxNCxAgmIz2EiDrBw
-	 sGAfgD/2ZVZTJP6VSM5naWOH5CWdC6gGQiWiTIOdEUVXA6J6SbroHohenJPk3d+PG2A==
+	t=1796367185;
+	b=Nn5Thft4/f1EuOAKz71+kLbF3/xx+VE5GIju1XmE5NvTyKpnEuu05u18I8nkC1AEnd2C
+	 KUzOjBMOlQPyanL1+VkqdE08282gzIORQE/U4VvdBbB8gf/pifrWCBeJTc1fLXTfhD5X6
+	 hfIZwplWW0EhNpE0HBN578rIt0KkskO0aY3CyJeylJGKnUvSYatQb/pBIHjTQYCXJH/bm
+	 Dp5FUQorQQyfmVsv0I05VAtt/h89E/LB7FtR5Kjt1nU9EMwLcgfScTqZDVz0WlSE9md+f
+	 TmofH3uMCX8e6kIUGJVd0aBk5F6D/AS6dbvpDM7PAhJe09N68/kOhMDwi6V0PB16Z/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367038;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:x-tm-snts-smtp:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-MAIL;
-	bh=LkTcDVlcxbK531M7qXcjEzNbDe0mkRSnCCGyXuwsszU=;
-	b=BHgtHXMzFxj908GmyEJNZy9l43Hn0HKKuPYIikB3WeIOD6c3VAZ2K2nF1lDu/ZrEUlcu
-	 dwzcza+BXTnZHo4+dFKF3ZIqGKu1INIQaDwSWcyPzW1Sm/EOOS0YuhyDyrjnyxwBdKH8U
-	 ujPu4nBAYdb15jaZfA1O/CNp0xWWTktHW7c8A33XoPto4fQwsqkIleEX2KemvHbmxxOLh
-	 ZrWQqsIXDZVO7sD7/3HOwf9QCk8G+m6a+w4N9rKlc5eNrZlkco5On1xK6HH6QrJ8QGASH
-	 Z1zZQyasLK+lKfaL1ocDkqZWwSar8pdTDh5UORQvMEE8xOI2fsIiwSXKVlqza5Bb3uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367185;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status;
+	bh=RPRiJWDzUv/4V4G7QPsCYtKIdT/avYRtwH4OivJsfKI=;
+	b=bih1BH9QD0DIE61tw0zN21Fkahm94wibjuLtGfiEu1Y5k+0ygAccPPXn9Z/3It6YEJya
+	 u3JkC53tfXb0l4lk7hdQhiU3GCw9g87epuiOAQJ5sdYiW9HjcbqwSkOO8GQWNq7S35Mcu
+	 O+PJ3sw4aerpimS0nsvJgv4lamYOQBfDZGI41jZYRhC4fXt6p0Dwd3Wt4BSZ/wQ53z+CK
+	 hSGtUMadYAEcLhlaEfgY/xtNHrHJ8BYcwGtU/nQSdSaIxAOJfo3OV8KjcnNN1krQkGfYl
+	 lSzxVjEMH+HTuwLIPCRgMMKPGXsfojyBWWb4xP7AzFpo15rrOX/4ZE1zFJS7tha27cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ite.com.tw;
-	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=k38lYvtK;
-	arc=none smtp.remote-ip=210.202.87.179
-Received: from ironport.ite.com.tw (unknown [210.202.87.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=jmu.edu.cn;
+	spf=pass smtp.mailfrom=jmu.edu.cn;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAF5606A322;
-	Fri,  4 Dec 2026 06:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAF5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=k38lYvtK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=ite.com.tw; s=dkim;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=LkTcDVlcxbK531M7qXcjEzNbDe0mkRSnCCGyXuwsszU=;
-  b=k38lYvtKFbyUAXAH2Jflk8suK9BRFEl/Of7lZnVmUSuM8m9fppp5n/k4
-   HBZBR0d813m+9J5G6tlh3jCXQmaasp/gHK8Z1IbFVhKpFnhImmpfYiL8f
-   D3lHOd0gKaSuP9/h/ZH1PwqUYZy4XqfJ7vALsSxTZmI1HxEkWcC+7ydHj
-   kum8bxxVX3DNDuI5q8DbxTCoa8ZYSq3oQS38su78aOVSJEW6llIuzj6aP
-   5my6USV2EWilZVCURB6OgxQd+O+O1KczLQLx5XsLa8jn7Mc7/7cIMhjLP
-   3xVpPL+lnzpHuUVxZqXAKzMsFPoEDdQ2ChelT3pzwMH7KjjONDZodufMq
-   Q==;
-X-CSE-ConnectionGUID: qFCpQ4gMTEO4L5yMCyq21w==
-X-CSE-MsgGUID: dgenMKZjRWCJs+Bd3znsLQ==
-Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 04 Dec 2026 14:50:35 +0800
-Received: from hscmail1.internal.ite.com.tw (HSCMAIL2.internal.ite.com.tw [192.168.35.41])
-	by mse.ite.com.tw with ESMTP id 6B46oX88097682;
-	Fri, 4 Dec 2026 14:50:33 +0800 (+08)
-	(envelope-from amber.kao@ite.com.tw)
-Received: from HSCMAIL1.internal.ite.com.tw (192.168.35.58) by
- HSCMAIL2.internal.ite.com.tw (192.168.35.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 14:50:31 +0800
-Received: from HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee]) by
- HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee%6]) with mapi id
- 15.02.2562.057; Fri, 4 Dec 2026 14:50:31 +0800
-From: <amber.kao@ite.com.tw>
-To: <gregkh@linuxfoundation.org>, <ite_pd@ite.com.tw>
-CC: <jeson.yang@ite.com.tw>, <Yaode.Fang@ite.com.tw>, <robh@kernel.org>,
-        <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-        <heikki.krogerus@linux.intel.com>, <linux-usb@vger.kernel.org>,
-        <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
- IT885x series support
-Thread-Topic: [PATCH v3 1/2] dt-bindings: usb: ite,it8851: Add IT527x and
- IT885x series support
-Thread-Index: AQHdTArnDRI6IT0YvkKi8do6dXl+zrdLvmEAgAEf5xA=
-Date: Fri, 4 Dec 2026 06:50:31 +0000
-Message-ID: <e0a0ff6e847f4b0692e3e95ae7440f9f@ite.com.tw>
-References: <20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw>
- <20260924-ucsi-itepd-it527x-v3-1-a7392aa087f5@ite.com.tw>
- <2026120343-despair-undercut-6eaf@gregkh>
-In-Reply-To: <2026120343-despair-undercut-6eaf@gregkh>
-Accept-Language: en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-tm-snts-smtp: 4B04733BAAE721B7D39E6D788710B592815139CEAECBB3196D9E429BDE7B9A162002:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D073606A322;
+	Fri,  4 Dec 2026 06:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D073606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
+Received: from Vostro-3710.lan (unknown [14.220.232.40])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 5716640ba;
+	Fri, 4 Dec 2026 14:52:57 +0800 (GMT+08:00)
+From: Chukun Pan <amadeus@jmu.edu.cn>
+To: netdev-bot+sashiko@kernel.org
+Cc: Frank.Sae@motor-comm.com,
+	amadeus@jmu.edu.cn,
+	andrew@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	hkallweit1@gmail.com,
+	kuba@kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com
+Subject: Re: [PATCH net-next v3 1/2] net: phy: motorcomm: add led_brightness_set for YT8521
+Date: Fri,  4 Dec 2026 14:50:50 +0800
+Message-Id: <20261204065050.1106590-1-amadeus@jmu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179612268917.3146.3443593330313080426@kernel.org>
+References: <179612268917.3146.3443593330313080426@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,16 +60,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MAIL:mse.ite.com.tw 6B46oX88097682
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa23fd3d8a903a2kunm693b678f331b1
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGhpJVk5JQ0NIGEhMGU4aT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
 
-SGkgR3JlZywNCg0KT24gRnJpLCBEZWMgMDQsIDIwMjYgYXQgMDU6MzYgQU0gKzA4MDAsIEdyZWcg
-S3JvYWgtSGFydG1hbiB3cm90ZToNCj4gTm8gbG9uZ2VyIGFwcGxpZXMgdG8gbXkgdXNiLXRlc3Rp
-bmcgYnJhbmNoLiAgQ2FuIHlvdSByZWJhc2UgYW5kIHJlc2VuZD8NCg0KRG9uZSwgdjQgaXMgcmVi
-YXNlZCBvbiB0b3Agb2YgdXNiLXRlc3Rpbmc6DQpodHRwczovL2xvcmUua2VybmVsLm9yZy9saW51
-eC11c2IvMjAyNjEyMDQtdWNzaS1pdGVwZC1pdDUyN3gtdjQtMC0wYWE0ZWUyM2M3OTBAaXRlLmNv
-bS50dy8NCg0KdjQgYWxzbyBhZGRzIDMvNCBhbmQgNC80LCB3aGljaCBhZGQgbWUgYXMgYmluZGlu
-ZyBtYWludGFpbmVyIGFuZCBtb2R1bGUNCmF1dGhvci4gVGhlc2UgZW50cmllcyBhcmUgbm90IHBh
-cnQgb2YgdGhlIHY3IHNlcmllcyB5b3UgYXBwbGllZCwgYW5kIEkNCndvdWxkIGxpa2UgdG8gaGF2
-ZSB0aGVtIGluIHBsYWNlIHNpbmNlIEkgYW0gbWFpbnRhaW5pbmcgdGhlIGRyaXZlci4NCg0KdGhh
-bmtzLA0KDQpCZXN0IHJlZ2FyZHMsDQpBbWJlciBLYW8gsKrgsazVDQpJVEUgVGVjaC5JbmMuDQpU
-ZWw6ICs4ODYtMy01Nzk4NjU4ICMyODcxOQ0K
+Hi,
+
+> [Severity: High]
+> Is the MDIO bus lock held on this path? ytphy_read_ext() and
+> ytphy_write_ext() are both documented with:
+>
+>  * NOTE:The caller must have taken the MDIO bus lock.
+
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch. The
+> existing LED hw_control callbacks also access the extended registers
+> without the MDIO bus lock.
+
+Actual testing shows that MDIO bus lock is not needed here.
+During testing, this error was only triggered when the
+LED0/LED1/LED2_CFG registers were written simultaneously.
+The current code only writes to one register at a time.
