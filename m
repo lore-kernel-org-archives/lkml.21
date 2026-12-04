@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796389949;
-	b=ycfiT9yKRg61eQQnGbXJRS6TS8UgJt+vWhvslUND+tTkzV3zXa/yX+5HrBv0P0otE7TN
-	 07KfLB047D/Ku6mumMhVHzCrNgSRBbJl4Ztn9xf9bdI+I9MfoElrvXdxJ3VTi6lgYApkv
-	 yJ6SY6IZQqsiKLfdLaZBKwyq9HdxglTjxaNfRVyP/8oCISTA/LEwWEte22zuDfZH/+rMd
-	 m3S/WHMnhXtH3evU/rG/6jwvrzYlU4hfqcnRFrhXozXh7l8HIimGuTFuL45rs4rXDNpb8
-	 ciWO3saFFHJV0fnX3RCYdR8mQx58//J5/LD7uQ8f9kpZzEXARv/3PQxrVGMJFXHvI2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389949;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=;
-	b=GxujMe+68ZBQdtaYb1J47lnAGh0ohJ2cvIBzk4XrEHX9B8JAC8vYNrqgL+DFwJTIWILF
-	 mnyO0nGpj5t1DstJql28SSV2dGHSpCKxLLXjiSW1oVw1vMWe7r/enVSiWLefTZBZ1ii+u
-	 nMFd/PjjVcyKku31k/XEXzE7dW9rvYauVtQwp7EMNiKbhGlN8Ys8if0s0q9yEiEGpSZwC
-	 +flLqHKpp3c4fNBAGkV3IOy/BVH1Eui84/J2ghZTuQwtYfc1splsPiviP7Zh3O9AwK/0U
-	 C419r9PJTXKcznElqfvIFICZ8xsw+LGQzSsWUhfORHkLuN/CQXopByK4NrL94yh3jGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.210.91.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796389957;
+	b=meIJVXQDbCe3SfgY7uUbS2Jb1wyWJpvnnqwF00FI2qK0XM4yCQy95AEiNQwQSIyJ9wFJ
+	 rwEbEmtV+GEHl7ufztc1jEuKwkyJ5KTH/uyyESlZAOs1IFXa964Fhz2gmFLIr4tgo+jln
+	 JTrSQO9OQm2SIIOQlyhxqmyTasGC5LJJ2FL8N+1MVlYyDw2uWF4xhf3tgiCbkHkcnMCJY
+	 GUvnCyeh39QireslPXjq7ehrVawjEIkBJZOvIzoIyOdNfjSRRnSv7kfz1FbVNar94f5UT
+	 wurmkx9PT5+ALBol+9rBEB/QIKchKKJhgbaH8b3+nYnPuSs1vJw4awVSVsjTV8sudng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389957;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=H2JEliPioDvK/e1dDoG6khFwDHr0MqUAFXTHSGZ58Rs=;
+	b=GObx/tO3rSHWM+JXk2s61CUkykWPQArsNYStFUWmkUf8+3TAlRnl0GNXTbYLzU+9qkXB
+	 EOEQUCRqcoeT2W3QqD9WNvPnOGSdJmTWgHI/XgiqSbK1yVc8hxHZ7TRhtL0xnwCi3uccL
+	 R8ePF2y505a5m9vnrG/RMYEUeV8ompEKidjq4EzQQS+8LSZuzMjSyzP8CdmFHtPKEdFOv
+	 IJdz2V2a4x1a9adh6XhS+TLTA8iLMqvWlz39wX4z43ft3X/QhEvh3/ZJav0f3//89zqRa
+	 jV4cFLjKHMQMRQm8KcSIGFFvrRe9vD1k9dn1o6wslTdmJXA74FHNCiuhlOVpyXF+j0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pixelcluster.dev;
+	spf=pass smtp.mailfrom=pixelcluster.dev;
+	dkim=pass header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=D020uGve;
+	arc=none smtp.remote-ip=51.210.91.56
+Received: from smtpout7.mo540.mail-out.ovh.net (smtpout7.mo540.mail-out.ovh.net [51.210.91.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F6B606A322;
-	Fri,  4 Dec 2026 13:12:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F6B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B0F606A339
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B0F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pixelcluster.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pixelcluster.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H
-ARC-Seal: i=1; a=rsa-sha256; t=1796389929; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=YBfwB9xiGt2LpiXtaRGLXsqqgM97lLz/5ChHH9Oa6bEFGured5ejG0ze6MO+BzkwhWUnaOxheGHyX2E+4sNkA5/hLgBh9jh4bQxZFFMEAR7Vc+ic+EMwooTjN0LKqcAyajcEvTKJ8KG85iAy5PMeqAIpbddDqo1+Bo5myeu6rFI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796389929; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; 
-	b=FEqDX5gKR8F28SVBOSLPA2Mh6RCztmXxHiEQ2zXWAljmFvfzzLMgT3LXCzxOS126K/t5XdzGHM2XFcHnYqOhBdfAOusRmPHTq4nKE3npuCprTajbkXaKKePDLmjtM4SKhlGVAAJxsUaDcuMsLR2yLumN6Z+5BK84js9BCC+/7FY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=GdanrM+HTuHxMZJp78wqLtveJTum8nrA2hZVjDJoF4fOyGcK8OoKsPxuBy80AHElKIYr+3tBUWekeA//9r856U90KM+mlG4mMwUaTg8Bsp8GnFV7kE9KJ5ogy7Suc9caWAFikTJ7gOX6tSut+Wpclrw7VKEJEZa2zkCZzsRJMkw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796389926100918.541904905727;
-	Fri, 4 Dec 2026 05:12:06 -0800 (PST)
-Message-ID: <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
-Date: Fri, 4 Dec 2026 14:12:00 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=pixelcluster.dev header.i=@pixelcluster.dev header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=D020uGve
+Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net [79.137.60.36])
+	by mo540.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW5yc0z45Hp;
+	Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net. [127.0.0.1])
+        by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <arunpravin.paneerselvam@amd.com>; Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.0.63])
+	by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jgsNW4zqjz1ykX;
+	Fri,  4 Dec 2026 13:12:27 +0000 (UTC)
+Received: from pixelcluster.dev (unknown [10.1.6.6])
+	(Authenticated sender: nat@pixelcluster.dev)
+	by mta11.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id E846A9A177B;
+	Fri,  4 Dec 2026 13:12:26 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-114S008092c2954-4730-4e6b-9a21-e46fc43fb544,
+                    C72A8C269379148255D259EF506AD3C5C1B61040) smtp.auth=nat@pixelcluster.dev
+X-OVh-ClientIp:141.95.41.139
+From: Natalie Vock <nat@pixelcluster.dev>
+To: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org,
+ Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
+ Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject:
+ Re: [PATCH v6 02/35] drm/ttm/pool: Add ttm_pool_page_order_nodma() helper
+Date: Fri, 04 Dec 2026 14:12:26 +0100
+Message-ID: <L8CKP82cTMuvUOXNlJAweQ@pixelcluster.dev>
+In-Reply-To: <20261203202352.4153159-3-matthew.brost@intel.com>
+References:
+ <20261203202352.4153159-1-matthew.brost@intel.com>
+ <20261203202352.4153159-3-matthew.brost@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,132 +79,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
-To: Hans Verkuil <hverkuil+cisco@kernel.org>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Kieran Bingham <kieran.bingham@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
- Hans de Goede <hansg@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
- <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+x-ovh-tracer-id: 13563434704198590780
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGz6sL0E8IvN8pe+gz3Buklfz7vUr+W5KAUacCsKEs3jTWoqXOr2KHBYh0oRseSYPZ1czesvY31ufIf6BsVezssGj1sycGGJoSsSz8WFDkj9ubIS2rWWA82zQ+vvzIFx/fpssEncws/z6aGt15G39nQlxcFKHMMSuLPldCYgniyN4DzbPNKtVS8+jeosq4y3Q6NV064RbEcz/t5P+gkXKF2mlKYJ6m4n1vdGlpvTEIZKei1sNXNO0+6LpSFi0fTDgQroBil54NbufuZzB1UPx5/pwTtK+a7UI/hd0RYmefP/kzcBPIDroHpbI90ffHJwKzqUO1GyhP9mDZAvP90UxseO/kfo/jGCpGH2K3sf1JG82KAuSLNuC47gw+Y4oKaCJtFtVtXz6SFEi1tmrTwxApA4BNnw+O3tSbUdGBAtfTOgFOondqy4TUu3j+rJ64ZCiAq9qZO1jNPIQSrkg1Y5ORrc9l6O2uwfFJ5AfKIPYg0Ki8Run5gkeq0q8aWlhcG8NsBA73USHoCVXs0Ft6yzyRKDmlLQNQDsVwlLe03vbhjuTAvwmsG2ypptoaN1FROrgaSPqJdmsJzkzHskZ3hlIIWdTErvp5Cx2eIUNONd6vAtfMBwtHQqVHF5VNHlGJzFskNVzlsxGxaFF56U4PytSjEaXNVorB8HWtv9fdPxDEJSA
+DKIM-Signature: a=rsa-sha256; bh=H2JEliPioDvK/e1dDoG6khFwDHr0MqUAFXTHSGZ58Rs=;
+ c=relaxed/relaxed; d=pixelcluster.dev; h=From; s=ovhmo-selector-1;
+ t=1796389948; v=1;
+ b=D020uGveJHdNvMCZCJXRdO7icRx94k8LmapueiyglhVaPDsWV4iRP978XcMNhBehtk/+HB5h
+ SnN8++cGbZ34h91F+ONP5iTezDZDSGALlHc/R1PNIirCROKzTvnuJRYHVT5Fp8hpP6jn2ggdQyg
+ vDgreYEvJsSh5jh4KOCOS1sWk2OAtnTdZuQAgDTYq77IPPc6rUTPc2cSoFsROWkuOgFCmaTiEkg
+ wpPSKUFR/zGnqBhRsuKI6PnRWPtEVZFSxlaIlhBP+oP96WjgnxyB/g67rVmk2EAQQ08HY3sWzsL
+ yxIsTtRnZ7UZdvDObIEvnPWt9KoVkxcuJS9mbznGtcRcQ==
 
-Hi Mattijs and Hans,
+On Thursday, 3 December 2026 21:23 Matthew Brost wrote:
+> TTM records the allocation order of a multi-order page in page->private at
+> allocation time. For pools that do not use dma_alloc the order is stored
+> directly, while dma_alloc pools store a struct ttm_pool_dma pointer there
+> instead. Drivers that do their own DMA mapping (e.g. Xe) need the per-page
+> order to walk a populated ttm_tt one chunk at a time, but cannot rely on
+> folio_order(): TTM allocates high-order pages with alloc_pages_node()
+> without __GFP_COMP, so they are not compound and folio_order() always
+> returns 0.
 
-Thanks for this interesting work.
+I'm not completely sure why this is needed?
+Is the problem that you don't know the relevant ttm_pool at the
+callsite? AFAICT Xe never sets TTM_ALLOCATION_POOL_USE_DMA_ALLOC, so
+why isn't ttm_pool_page_order enough?
 
-If I may chime in here:
+Besides, why can't TTM know about the IOVA-based DMA mapping?
+Managing DMA mappings for pool pages sounds like a TTM responsibility,
+is there any reason why the logic needs to be hidden from it inside Xe?
 
-On 12/3/26 11:36, Hans Verkuil wrote:
-> [...]
->> This has been tested on a SK-AM69 board on top of the following series:
->> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
->> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
-> 
-> Sorry for the late reply, I was ill for a bit, then very busy.
-> 
-> So what I really want to see is an RFC post explaining the outlines of how this
-> feature is designed.
-> 
-> So not a patch series, that comes next. Just a high-level design document. And not
-> just explaining the design, but also the reasons for making the choices that went
-> into that design. I.e.: 'I decided to choose this method, because...'.
-> 
-> The cover letter goes some way into that direction, but it is lacking the reasoning
-> behind the choices. It also seems geared towards failing sensors. But what if a CSI
-> bridge fails? A camera flash chip? A lens driver?
-> 
-> A practical real-life example is also with FPGA devices where part of the video pipeline
-> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
-> save power when the device goes into standby? Can this uAPI be used to signal that it is
-> gone, and when the FPGA is reloaded later, that it is back?
-> 
-> In other words, think big. And it is fine if we decide not to support certain use-cases,
-> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
-> 
-> I have loads of questions: what about critical devices that must be present for the
-> device to work? Who decides what is critical and what failures can be tolerated? If a
-> device does not come up, how long do you wait before deciding it is broken? Can that
-> be implemented in the media core or is that userspace that decides?
+Thanks,
+Natalie
 
-With any recent camera/video capture hardware there are several
-different use cases with different hardware requirements. To make this
-future proof, we need to accept that only the user space knows which
-devices are relevant and what (if any) the plan B is when plan A does
-not have all the hardware it requires.
+>=20
+> Expose ttm_pool_page_order_nodma(), a thin wrapper that returns the order
+> recorded in page->private. It is only valid for pages from a pool that do=
+es
+> not use dma_alloc; whether a TTM device uses dma_alloc is fixed at ttm
+> device init time, so callers know from their device configuration that th=
+is
+> helper applies. Use it from the existing internal ttm_pool_page_order() to
+> keep a single source of truth.
+>=20
+> v4:
+>  - const struct page (Niranjana)
+>=20
+> Cc: Carlos Santa <carlos.santa@intel.com>
+> Cc: Ryan Neph <ryanneph@google.com>
+> Cc: Natalie Vock <nat@pixelcluster.dev>
+> Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> Cc: Maxime Ripard <mripard@kernel.org>
+> Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> Cc: David Airlie <airlied@gmail.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: dri-devel@lists.freedesktop.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: Thomas Hellstr=C3=B6m <thomas.hellstrom@linux.intel.com>
+> Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+> Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.c=
+om>
+> ---
+>  drivers/gpu/drm/ttm/ttm_pool.c | 25 ++++++++++++++++++++++++-
+>  include/drm/ttm/ttm_pool.h     |  2 ++
+>  2 files changed, 26 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_poo=
+l.c
+> index 16fd125d7375..c6fbcdba9bdb 100644
+> --- a/drivers/gpu/drm/ttm/ttm_pool.c
+> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
+> @@ -477,6 +477,29 @@ static unsigned int ttm_pool_shrink(int nid, unsigne=
+d long num_to_free)
+>  	return num_pages;
+>  }
+> =20
+> +/**
+> + * ttm_pool_page_order_nodma() - Allocation order of a non-dma_alloc TTM=
+ page
+> + * @p: The page to query.
+> + *
+> + * Return the allocation order that the TTM pool allocator recorded in
+> + * @p->private at allocation time. This only works for pages that were
+> + * allocated from a pool which does *not* use dma_alloc (i.e. pages back=
+ed by
+> + * alloc_pages_node()), where TTM stores the order directly in page->pri=
+vate.
+> + *
+> + * For dma_alloc pools, page->private instead holds a struct ttm_pool_dma
+> + * pointer and this helper must not be used. Whether a TTM device uses
+> + * dma_alloc is fixed at ttm device init time, so callers are expected t=
+o know
+> + * from their TTM device configuration that their pages are not dma_alloc
+> + * backed before using this helper.
+> + *
+> + * Return: The allocation order of the page.
+> + */
+> +unsigned int ttm_pool_page_order_nodma(const struct page *p)
+> +{
+> +	return p->private;
+> +}
+> +EXPORT_SYMBOL(ttm_pool_page_order_nodma);
+> +
+>  /* Return the allocation order based for a page */
+>  static unsigned int ttm_pool_page_order(struct ttm_pool *pool, struct pa=
+ge *p)
+>  {
+> @@ -486,7 +509,7 @@ static unsigned int ttm_pool_page_order(struct ttm_po=
+ol *pool, struct page *p)
+>  		return dma->vaddr & ~PAGE_MASK;
+>  	}
+> =20
+> -	return p->private;
+> +	return ttm_pool_page_order_nodma(p);
+>  }
+> =20
+>  /*
+> diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
+> index bb6347e5b297..429f4f987a19 100644
+> --- a/include/drm/ttm/ttm_pool.h
+> +++ b/include/drm/ttm/ttm_pool.h
+> @@ -94,6 +94,8 @@ long ttm_pool_backup(struct ttm_pool *pool, struct ttm_=
+tt *ttm,
+>  int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+>  			       const struct ttm_operation_ctx *ctx);
+> =20
+> +unsigned int ttm_pool_page_order_nodma(const struct page *p);
+> +
+>  int ttm_pool_mgr_init(void);
+>  void ttm_pool_mgr_fini(void);
+> =20
+>=20
 
-If we accept the above, we don't have to try to be super smart about
-which device is relevant in the kernel. All the kernel can do (and
-should do) is offer the available hardware (where the availability
-status may be distinguished, e.g., "present in DT + module loaded",
-"hardware actually present", ...) and notify the user space about any
-changes. Anything hardware related is still the kernel's job.
 
-With this in mind, the answers to your questions are
- - The kernel does not distinguish between critical and uncritical
-   devices.
- - User space.
- - This likely depends on the hardware and thus is up to the device
-   driver.
- - User space.
 
-> What happens when a device breaks after bring up: who decides when it is broken? And
-> what can be tolerated and what failure is critical?
-
- - The device driver.
- - This likely depends on the use case and thus is up to the user space.
-
-> And of course how to enable this mechanism. You chose a module parameter for the
-> mc module, but that will enable it for all drivers that use the mc. I don't think
-> that's right. It should be specific to the top-level bridge driver. A module parameter
-> for that driver makes sense, and it can pass that on to the media device when it is
-> created.
-
-Looking at the current situation, I would agree that this should be
-something specific to the media device. Which AFAIK corresponds to the
-"top-level bridge driver".
-
-However, please let us stop thinking about such a top-level bridge. The
-assumption that there is always a thing like that in any recent hardware
-does not hold. What entity would be the top-level bridge driver in e.g.
-the RK3588 VICAP/ISP hardware? See the shared media controller
-discussion that we had in Nice earlier this year. Let's expect e.g. the
-rkcif driver and the rkisp2 driver to share a media device in the
-future. Which module param would win in this case?
-
-Let us hide this behind a module parameter for MC, or a kernel config
-option, or both. Default to non-tolerant behavior, naturally. And if
-someone enables the fault tolerant magic, trust them to handle it
-properly in user space.
-
-> 
-> I wonder if it has to be even more granular, i.e. select it for a specific instance
-> of a bridge driver device. That might be overkill.
-> 
-> Regards,
-> 
-> 	Hans
-> 
->>
->> Thanks,
->> Mattijs
->>[...]
-
-Best regards,
-Michael
 
