@@ -1,122 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796357942;
-	b=3+LrGizwaVtXPZuQZ38tg0AVRwd8KyCFn0F2gBvO/YpgghDjVlKleKJT4ZB/K0dVll7c
-	 7SnTG5z4JkUtq58pfNdJtip+RHiIt1ozfhIAs8alVVppFc5oIv7PlQJrTr+8MXNNfE9FC
-	 036GxVDgVIx1i6MV5kIZQUu1T10QRJdeKS8Y06QgaNpPxxUExIPS+h/EqRIFtYYDE2hOY
-	 HMNpCDKRlKCtqTuYxcEL9ls3/p5TI1jBryOAt054hGDfIS/VZ1fORXmbVt7pMxB9CkA8g
-	 nLCnuqr8Hfl7iraXWYojWoFGnwXiPgSam90bV72rckOR1eNde0yh0MsqnwFlMA+m2vA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796357942;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2wg+7yqDw/zktMpFCuhgzQmKTmCaEnGiNghUFA4H25s=;
-	b=KB3N/d9aTleIxbEZwze+IDDtj0lCobI5Kdf7INHb6wb8CHIjaVvlJbC76+5TYQorxSck
-	 /XRabSaGDiaVPXkeP+X6cu16YCZbsue1qEFQVqkcE6ixjdKbjOryFydcTPo9UMQ3NAlUO
-	 aBs1lPA/GehBUTQrkv2Z0Ir+7/v6lwL7pilSPFZacc6sS38cvk1el5PuwBiuSWFqNh2ip
-	 8fDYmEr1bxux4v30ULulzYuJiyo3if++I5hQTzb4o+/UAOhSKrnXsqsFqKIDxboJPBUp0
-	 Jt3lDFVDezaqC3ck50KDTCMwHIqgiw4R6YX6R8pmJ1G0c++FVft+PiuaIa3bDu0Fw2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ra8tr+cg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.67
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010067.outbound.protection.outlook.com [52.101.85.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796358027;
+	b=DaF7y1Q9AWO9Rfkadw4ZfYPDiGr8w4HjUMgpj56IXAZOP2iDaS59W+TQ3mcGVx/oryJ+
+	 wvbIUAslVv6k7Hyn0EuYKWNEoeSvtbYG3g6amb9C60ONhK4CQ6cboDmt2t5KTyWAnGJws
+	 gWAw8i3yhT3XeJcT7++zAkW4znc/VgPEsUzyttvDARJb039CAL9gnlk+eh0qX0LZSwZ8z
+	 Rx9CKVNPJw/qqkLL9liCoXFWYXc/CuGQMRxrVzUmfLCiH15NVx001PRZiebrwth7e1tjo
+	 D5n4O3DnarIgXTPJIkvqbBLj+0b7EgF3UxH72Pq4LZhDKSLqpbv+3rr5WMob7cVylwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358027;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CaivbwWyd5nZ1J+SJeJNSGtlEGtA61fUdtIppqQHuPM=;
+	b=NeMoQJRoFfCIwtLDuUrdfU1fImD+q5GnPPbrNMXcVSHGfZJ5dFtnty0yV+T07EcVEVQZ
+	 Me7jPJ70dXDEO32Y1AhTSNvBpHvzAzTbmXKmsgUeeH0GK2/ucTQnv844y7twyJfEimhWR
+	 BDxcNV//mcWLxIlUGd2lE3vQORnDAQySQCLnAZLGLJMDuMS2xbmzxKuf4KvsXK0IgakTP
+	 Mu7vYWiwIZVkgtKInWI5jFynvmjmKYZpVXCVt40UkHeFiAaEMf6ZuHYx2e2UDcQRXGZOB
+	 oCrg20ro0ybRqElI2pot6pTyToiZpW5JqL3U50pGAXNGXjg6wkVy67gF71raCJiSWsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GpeguLzt;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35769606A32D;
-	Fri,  4 Dec 2026 04:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35769606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9F4606A69E;
+	Fri,  4 Dec 2026 04:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F9F4606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ra8tr+cg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tb8f94W1ge4xFFGl3neci+S3GU0LLpChsp5FQGRoKIVbmP9RfwPN8em+X4AgoX+dh5FjbzekCEU6gcFVqYancysvuJcxgH8I2s/fCY8byYGTj8ifzav7f1tpBf7k7q9wqtm0rfAZaz8lKdNAYsucLajfIGJXf0VZx0sEJYPdhBS7QfyXYD6KFWIGfHifYS4BYs1IlotzPJADfv/hGgSJiImeF7GN+v8kFZzlHkb6l50qdxK2rvXx90NhqoC0IhXY308mzuDaBiiWE2rWitAQDl9bJc491fxvhhtui1w8TpJb4T3K8CPCyGrIx3NFn5ndA262SVrUAeJ52jJ2JY0Iqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2wg+7yqDw/zktMpFCuhgzQmKTmCaEnGiNghUFA4H25s=;
- b=aTJUy8aIQHZq3OqqOp83SEriVXciNYFc8Kh9FxRPDrNt919nh0vg8ov6QtXXH5X5IDKIViGsGIJ1DLryPchdBQh6InkjJyaze6U7/Rd5pwOEQhU/o+ivYhwB75ZZ1T8VsxwWt8AWse5i7duyOH7yOufxyp5oPZd7oRdVk2HcLpJ2kTXE1doLiGaEY8YLJIRynWjiEbN25o2rqNtB/QU5g9RILDA+LNc5906Da1oQ75S2GDxzYfvialvLweZijMoQypDQBw7/MeOwNujqr3s5OPGQlFkDZqW2i4Qjk7McWuS/6LLDPXPoOUBFCV80uVeTEiiCFiE3j+0ZDU02PuhnQA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2wg+7yqDw/zktMpFCuhgzQmKTmCaEnGiNghUFA4H25s=;
- b=ra8tr+cgCNrjl4unW26Ii7I/Vp1UHt3uzTUrNDj+ya7y/aOjsk3is8ywm7nvczJVqQ1ZD4pF+KHu9BrlStRkUftvUAvtxmLqxRVTn74T2VGYXj3MVHqyI6yNzi5Qe4CeCl7E3Da5K+0vkSvgvSz3NoRk0nUs3m21wF9oKZc90RKjUaDX075cyO0IxSU4rpKRHqQ7S5lpBBGnzp+qT11VXBISHt57Wwosr2c4SLya/ZgqdJU5kwaUd6h8i3mnwRLl14bthTRuXkHli+Sfx3lUNLOI8tBrKdnpoKQAW72Cet150lnii4d25r/d9Z7PjsPFm8Tgvhw7sWYZ8U21xSR/Zg==
-Received: from BN9PR03CA0058.namprd03.prod.outlook.com (2603:10b6:408:fb::33)
- by PH8PR12MB8606.namprd12.prod.outlook.com (2603:10b6:510:1ce::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 04:18:49 +0000
-Received: from BL6PEPF0006C3DE.namprd02.prod.outlook.com
- (2603:10b6:408:fb:cafe::13) by BN9PR03CA0058.outlook.office365.com
- (2603:10b6:408:fb::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 04:18:48 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BL6PEPF0006C3DE.mail.protection.outlook.com (10.167.249.233) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 04:18:48 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 20:18:25 -0800
-Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 20:18:24 -0800
-From: Simon Song <xinmengs@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
-	<yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
-	<airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
-	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
-	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
-	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
-	<ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
-	<kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
-	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
-	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
-Subject: [PATCH v5 3/4] rust: mm: add VmaRef::size() and VmaRef::pgoff()
-Date: Thu, 3 Dec 2026 20:17:23 -0800
-Message-ID: <20261204041727.4021092-4-xinmengs@nvidia.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261204041727.4021092-1-xinmengs@nvidia.com>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GpeguLzt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796358026; x=1827894026;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=CaivbwWyd5nZ1J+SJeJNSGtlEGtA61fUdtIppqQHuPM=;
+  b=GpeguLztE57UIH/sXeK7rOk236oM5jL1h7n36wX5Xml6Oc6jsum4ztLf
+   spEMFSciI7oXWaMIWIzjmHitHCgWSv8MHcPNxPz0oh9TSYturutLaDd4G
+   eoIXNQ5c/L6lnm1XVbaVBGZNayBVDE4XNqFROTcKLeP9P1rRFFDr7koVr
+   lgcY00Zzxx9pvP5GCEElfZ/t2gXs8ct/ytum2+zunaPaEK97MaEltDpwY
+   tAkGcYE8b5KYo2Mv08+mhDZGiSDXXGUI1SWf9EkL9OciM/nanDXjaim17
+   Aq6HeWshZVMQFKXydCWu1LGLbVDoYmlT7e2zNbwNCSmDgktqfRIz4LF6+
+   g==;
+X-CSE-ConnectionGUID: 1cMhXS+MTuape1PQHdKyzw==
+X-CSE-MsgGUID: kGaAqTvSTEqrf3LkyK85jQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5247002"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5247002"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 20:20:25 -0800
+X-CSE-ConnectionGUID: IM+DF04LScqiMSw8qedFpA==
+X-CSE-MsgGUID: zjJZRIocTlii6koVS7JKbQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13845113"
+Received: from senthil-nuc10i7fnh.iind.intel.com ([10.223.163.42])
+  by orviesa003.jf.intel.com with ESMTP; 03 Dec 2026 20:20:24 -0800
+From: Saranya Gopal <saranya.gopal@intel.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: xi.pardee@linux.intel.com,
+	david.e.box@linux.intel.com,
+	irenic.rajneesh@gmail.com,
+	ilpo.jarvinen@linux.intel.com,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH] platform/x86/intel/pmc: Update NVL PCD-H LPM telemetry GUID
+Date: Fri,  4 Dec 2026 09:48:56 +0530
+Message-Id: <20261204041856.848729-1-saranya.gopal@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,73 +82,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DE:EE_|PH8PR12MB8606:EE_
-X-MS-Office365-Filtering-Correlation-Id: fc915ea7-7fcd-4279-033e-08df51bdb1cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|7416014|1800799024|23010399003|82310400026|10067099003|56012099006|261021121427099003|261102123227099003|22082099003|18002099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	s6ijBo3YkYu2Ca22fa3Ulj8WBdJDWkBxPAiMHCis+Tk9euqZ8q+FxuBjMKP6WXliZWcnEquFcSWyFASPYN8lt+XViEp7uI3qn3azgLL5ztVP1aoJwWN4GXOv2h8wgTbtLZlWcvQUqABgm+doe4S4yuqcUyZp3SbNacf4YrSTtG6DZmxRAW9Czacy1w9zW9UzrG+8zW5XWEY2Rws+fee+igqV/LTcqO2Q9sbQdl/nJIvMqhRiGAHTrIbdNun0z49FSOaWfw4pTpLMraGYnhyeQbhT9OI07cnhEZbkIjVD/QmqZsXxcy+plhCuVkM7MpUsAMa2SLG1/2NtgHzO641js/INtMMhnxE7cCLrhIGTztK2GnVU64DPN1gsFNIcuWWDyTmDYiOCYShGEOv+DalybScxXJmna3XE1dM5+GU7MxisM3ZnUK4yV3TUB9jNYLqgQLGNS4Kc3PRctAgy5DUJ0e4fWMzG39B5zxwAvXBGf7AvuaFk+HM/oz1oRdMEbzkqhkyB/KytXyeeKwecAQSwkXHXoHTwAb1mepjTTBM8Gc/ocoajm6FKYnh+QoqbdYPXbNBSnAJv1YTEEfgYN6NVMuA3QlHnFj5gaqlKhpQPGh0hMVgafj5MlWaj97VwucJyZXEXTCYEPYxL25RyntOivtx6Kb5lNYpPlbQeVe9wv+7JfvJ0th00NQnXLYa2R5XdYENffcI6ItdoohQCrLF3aA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(1800799024)(23010399003)(82310400026)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	LGqoIe04pgmUG3Jx57jy9SUl6X40FDSrpgc5yJsjLrlqOwNDWRNDYD5cBQV0Niw70zHfxRgSOFcBZJpEAsSVOuhsaocfA7pVnYJZisQT0rmWDY9N6BwUVwDNkoykf1ffQoFgWiiiZUXKiYh9ajdZbcpl9HpUbaWyomIaLT6cydljYNTSveqt8C78aXvqkyA2DlFn9owiCp5eq2bWXpLibHntthmVVsYFBmnUj6M6AYaXMoBDL9SSPUiyKhLA0wxNP3OjN0s2Ocoz6bTakMsqq7zbmAWee8TKOQconlH2Y75YkJgWqzUMPrcgquYc4ghK39lbJJcomT/Aaq1heKZBba8Ex/lEd8mxRFAw3PxC6JFtL+ZMV/+s3u+c7BC8Mkk0OEIJf+Q/yB5O3+0++qpPlKC8K0hGAEnHxZBQX7s5//e3sL9TZ+v3F0I3Xzb5prTc
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 04:18:48.2183
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fc915ea7-7fcd-4279-033e-08df51bdb1cd
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL6PEPF0006C3DE.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB8606
 
-The forthcoming VFIO PCI abstraction needs VMA page offsets and byte
-lengths for mapping bounds checks. Keeping these queries on VmaRef
-confines unsafe field access to the MM abstraction and avoids repeated
-length calculations in callers.
+The PCD-H telemetry GUID changed for the updated platform firmware.
+The older internal firmware lacked support for s0ix-blocker/
+substate-requirement output. When this issue got fixed in the
+updated firmware, the GUID was also updated as per the client
+GUID revision rule.
 
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
-Acked-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Simon Song <xinmengs@nvidia.com>
+Update the NVL PCD-H LPM telemetry GUID in PMC driver to match with the
+updated platform firmware.
+
+Fixes: 41354f4c8a79 ("platform/x86/intel/pmc: Add Nova Lake support to intel_pmc_core driver")
+Signed-off-by: Saranya Gopal <saranya.gopal@intel.com>
 ---
- rust/kernel/mm/virt.rs | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ - Tested this patch with the latest firmware and verified that
+   s0ix-blocker and substate-requirement output are available as per
+   Xi's suggestion.
+ - The older firmware which had previous GUID is internal and not
+   supported anymore. NVL mobile will support only the current firmware
+   with this updated GUID.
 
-diff --git a/rust/kernel/mm/virt.rs b/rust/kernel/mm/virt.rs
-index 63eb730b0b05..b0210869b757 100644
---- a/rust/kernel/mm/virt.rs
-+++ b/rust/kernel/mm/virt.rs
-@@ -92,6 +92,20 @@ pub fn end(&self) -> usize {
-         unsafe { (*self.as_ptr()).__bindgen_anon_1.__bindgen_anon_1.vm_end }
-     }
+ drivers/platform/x86/intel/pmc/nvl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/platform/x86/intel/pmc/nvl.c b/drivers/platform/x86/intel/pmc/nvl.c
+index 1ed02332dbfc..b8238c3dbcd5 100644
+--- a/drivers/platform/x86/intel/pmc/nvl.c
++++ b/drivers/platform/x86/intel/pmc/nvl.c
+@@ -12,7 +12,7 @@
+ #include "core.h"
  
-+    /// Returns the size of the virtual memory area in bytes.
-+    #[inline]
-+    pub fn size(&self) -> usize {
-+        self.end() - self.start()
-+    }
-+
-+    /// Returns the VMA's page offset (`vm_pgoff`).
-+    #[inline]
-+    pub fn pgoff(&self) -> usize {
-+        // SAFETY: By `VmaRef`'s invariants, the VMA is valid and the mmap/VMA read lock prevents
-+        // concurrent modification.
-+        unsafe { (*self.as_ptr()).vm_pgoff }
-+    }
-+
-     /// Zap pages in the given page range.
-     ///
-     /// This clears page table mappings for the range at the leaf level, leaving all other page
+ /* PMC SSRAM PMT Telemetry GUIDS */
+-#define PCDH_LPM_REQ_GUID 0x01093101
++#define PCDH_LPM_REQ_GUID 0x01093102
+ #define PCHS_LPM_REQ_GUID 0x01092101
+ #define PCDS_LPM_REQ_GUID 0x01091103
+ 
 -- 
-2.43.7
+2.34.1
 
