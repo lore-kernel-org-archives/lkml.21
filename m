@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366447;
-	b=4AyPYapMBBKBEHBuSTTY3hKoqQixEFCm7Vc1fDB6znGPuLlmO/968d1i4u1o/wSzY0Yr
-	 KcpJRjLCcffqo8XvtGGIhbOullpWH7qMh7oydz1FzMsRMxx8PJq6r5RBNDbhFuhlCUrQW
-	 /d4nToWpDiQk//fD0OQVy3+QPOT8IGL2LMRTiNRpj+ileZ3/tSJalmzb+AwcRyjdR0giy
-	 u19ujCmMp7ZPahQvEnVZCEChBoMbshmL0sHzpmLYD8MyVzVRl4SwXxHgebWZivlNdXdub
-	 /+E85ELNGTDEPF0rbX0yY4tH/kIBta7hv5jqTbIq+dtWhYPFMhvlKhtFnIoIzjcKqdg==
+	t=1796366460;
+	b=LvLUmlP4sGwWpsZTRrYgh5uauaPpDkjmF6LMd26F9EvIWOjEBiHIqAFr2qADkpeKS8G1
+	 FyiEj4MYSmNKknX1ygDHyTWmiqydw4Wq4EUd6Echk+uYTPH5hIE9gxlFvy6wBTIJvN1Yn
+	 hWaAOqwAcz89d/tQAgc8CvwK3KAJRRcCOmakQhxDEalGVa+WxKjNo1zIKbS267O7Yzps0
+	 J9bAQMD226Zdm4RwQmQOfYP4AHnyz1oeGbLqQB00GOY4waHHKpQif7cs0R+g9z8UstIi2
+	 +qxS+L9/wJVkAWz6CKZVjnNFTKBH/3B9wkpDeUB3kH9nbog5NHSPMeaTa9lEb7lPupg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366460;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=wSkCZ9ZzOSPsW/VcTHD3+dANl64QHLisB++o0dg9p24=;
-	b=W070LteeT7sY0LrvGHsqJ3hnmRIsMPkEszHQjbuXwH4ImzQFqiADnfmV7R0TjhCJbYvC
-	 K6LbKq3njXbEOmBu5gJgPrjC0ojrUjwkbZPMHMBrdnFUkbcQJ05cabjXG+4xuwPXKkloU
-	 bb+mvfBU+Dbya1RO87GK57/ocEbSUDcIiJEpSz76muxSDY84/gaYArDc9W/h1RxyZ/ZUe
-	 mQiap2UsIAigaMJrrYyTSDtr9fkri07Ir1zX2OVHuMIKQnk4YJuhPRIKSk6e4Wgkp7CFA
-	 lEFFZua6lp8rrvPhvHW6+L1kT9sJE1Talbm93Ym0vLO79bMQIYDu2q49SZK66OR/V8g==
+	bh=sqbCAnpJ7plARebxjEvCoOM/pkMQmPhSP8ZpsoVULaw=;
+	b=qBaZwM8eTYJDPUvI0OCgU+HtNfVmWyUN/SWdK82k7nVerCC0lSD+mA73zPpERKYPyCSs
+	 IyCmdF0I3YESFVpnpPqB5/OXKFJ91uAJDfRtWsxeM64+X1Fo32RpojZcNfA+homphKFia
+	 HJh7BsMXPRh3qZX4DSxOcL3Go4J5QeZGsigw4FgnfYXfxUEgQOBCGpc937J8PXZNCN7+r
+	 9E8l2ZM78jEY7Pii+TCcjbiEpn6e7h5xI/vb2aNNdDXaXIM8ZSrIy5rS3xYq88e6qcxo/
+	 RZIvB7N9X0bxRPk04kV5h8+xL8Uw+kzP1snJ1Jgi2lo8pwcx8+NXfosyPpqx18Yw2lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0;
-	arc=none smtp.remote-ip=91.218.175.4
-Received: from mta0.migadu.com (out-4.mta0.migadu.com [91.218.175.4])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xqt4FS6u;
+	arc=none smtp.remote-ip=91.218.175.26
+Received: from mta0.migadu.com (out-26.mta0.migadu.com [91.218.175.26])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D25606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D25606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C23A606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C23A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0Ft6Hl0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xqt4FS6u
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0TjfBM4eSq6WHc2m3ZDDr2kzaIBFNyAVWZwOqAFOInM=;
+DKIM-Signature: a=rsa-sha256; bh=TEGRUCEYUh/PU1YymPmYKMayJqhyDZajkK1kIm9YUXw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796366444; v=1; x=1796971244;
- b=T0Ft6Hl0kLIKKBinhryyi3lcNtKj/fzy+bRIRUEPJ62WDKvi5uauonRsZL1+BOXP/lap163W
- gd2e0+LkviD/6jwEEYBr0QqKxQ/U09Ce2gbL8J67Y/ZWJ1XK8SAUZyayQXobIWmZ214N2PHlst+
- PcQAEI2G0Pcp7H3NALz8qrMs=
+ t=1796366457; v=1; x=1796971257;
+ b=xqt4FS6uaRQLWy1KRIA+1ZcjhKxDQ/NsIsyxtjVAY8f4OTE5AKa313dwZ214hCwUjXRrqjqE
+ fNwXIlLO/pJVf7w4m+C4SLT6kXuKAYc0xgNJOxYewgJTbcBmBXRJTj4Hz0NwPPvvH0dT5gXfWco
+ xuYypq0MXrwGnBFmXz/DdIu0=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 15280984329fc7a8;
-	Fri, 04 Dec 2026 06:40:42 +0000
-X-Mizu-Trace-ID: 15280984329fc7a8
+Received: by smtp.migadu.com with ESMTPS id e2a6430a870bbd1f;
+	Fri, 04 Dec 2026 06:40:56 +0000
+X-Mizu-Trace-ID: e2a6430a870bbd1f
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching
- and memory failure
+Subject: Re: [PATCH v2 25/35] hugetlbfs: zero all hugetlbfs-specific fields of
+ new inodes
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
-Date: Fri, 4 Dec 2026 14:17:51 +0800
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-25-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:29:36 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -126,84 +126,50 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Chris Mason <mason@kernel.org>,
  Jiaqi Yan <jiaqiyan@google.com>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6055BAF3-0936-4442-95DC-C93F83DF98C9@linux.dev>
+ Sashiko <sashiko-bot@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <230F248B-46DA-4EAE-926B-2A30ACA97EB0@linux.dev>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-25-9bbeabb555d2@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> =
-wrote:
->=20
-> From: Chris Mason <mason@kernel.org>
->=20
-> Punching a hole that isn't aligned to the huge page size can deadlock
-> against memory_failure() on a mapped folio at the edge of the hole.
->=20
-> hugetlbfs_punch_hole() locks and zeroes the partial folios with
-> i_mmap_rwsem held for write, following the hugetlbfs locking order
-> documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
->=20
-> However, try_memory_failure_hugetlb() locks the folio first, and then
-> collects the processes to kill under i_mmap_rwsem:
->=20
->    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
->    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D  =
-            =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D
->    i_mmap_lock_write()
->                                        folio_lock()
->    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
->      filemap_lock_hugetlb_folio()        collect_procs_file()
->        waits for the folio lock            i_mmap_lock_read()
->                                              waits for the writer
->=20
-> In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
-> *only* one that still takes i_mmap_rwsem before the folio lock. All
-> other scenarios always take the folio lock before the i_mmap_rwsem.
->=20
-> Only memory failure can deadlock with the hole punch:
->=20
-> * truncation and hole punching of full folios are serialized against =
-it
->  through the inode lock
-> * unmap_ref_private() holds the lock of an anon folio, not of a page
->  cache folio that the hole punch zeroes
-> * migration only tries to take the i_mmap_rwsem.
->=20
-> There is no need to zero the partial folios under i_mmap_rwsem. The =
-lock
-> only protects the VMA tree and PMD table sharing, nothing about =
-zeroing;
-> the inode lock and the folio lock are sufficient.
->=20
-> Let's fix it by only holding i_mmap_rwsem while unmapping the full
-> folios of the hole.
->=20
-> Update the documented locking order in mm/rmap.c and the function
-> comment above hugetlb_folio_mapping_lock_write().
-> hugetlb_folio_mapping_lock_write() could now take the lock
-> unconditionally, but we leave that for a separate change.
->=20
-> The order of the folio lock and i_mmap_rwsem now matches the one for
-> other folios, which is nice.
->=20
-> This has low urgency, as the race shouldn't really happen all that =
-often
-> in practice (never seen).
->=20
-> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate =
-hole punch")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: adjust comment and description ]
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
+> 
+> hugetlbfs_get_inode() initializes the seals of new hugetlbfs inodes, and
+> the hugetlbfs inode tracepoints record them.
+> 
+> However, we don't initialize the seals in two cases:
+> 
+> (1) For the root inode through hugetlbfs_get_root()
+> 
+> (2) For an inode that alloc_inode() destroys right away because
+>     inode_init_always() failed.
+> 
+> Consequently, when such an inode is evicted or destroyed with the
+> tracepoints enabled, we record stale seals, and KMSAN reports an
+> uninit-value.
+> 
+> Reproduced by closing a hugetlb memfd with seals, and mounting and
+> unmounting hugetlbfs with the hugetlbfs_evict_inode tracepoint enabled:
+> the root inode reports the seals of the memfd.
+> 
+> Let's fix it by zeroing all hugetlbfs-specific inode fields when
+> allocating the inode in hugetlbfs_alloc_inode().
+> 
+> We can now drop the manual initialization of resv_map in
+> hugetlbfs_get_root().
+> 
+> This has low urgency, as it only affects the tracepoints. No need to CC
+> stable.
+> 
+> Fixes: 318580ad7f28 ("hugetlbfs: support tracepoint")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-THanks.
+Thanks.
 
