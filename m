@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796403470;
-	b=ehg2djVCiQ302YLG4NAdKMwf9lG4ro2M7Hu9uQnWewYPWzqyn7Ge/I3nQNho1T56XA1X
-	 NyouQxj/e5KhxZGWdr00JfmdAyICgGdYGD38F0vAMloRBNuPfZbuTqcwY7qRhMvv4peit
-	 gm2gEwkSg8tPzH7KlMqzIYLYAO8VOjIaBUmmobkWhG5AzhK1A0rePBzBP5DenpedQU6jL
-	 e6EpHhyxox7jzO/65IuygcShU6kGbPflT/N6l/624UaY6ZNCjno4naimdQP6blQxPioKy
-	 9HLwPHdUN+tmJvsbKeBOwSJOrp1T6CRcGh6DAVhoR6xl0gMceTYMg1y+z1lLa0DPPrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403470;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JMA81eOm/tv/fxVcTlzMTuaOrUq9195NY1Wy/oS/a3Y=;
-	b=AsLO46A8qS6wlnylb0jPvH6r4tH6gtUwav/M6sgPJnr4Lf2NmkmwHpXCQ1l8CNzM5E/w
-	 /rrGE7KuLuSC4iO6BiCDAyInZz1AQixqt4Ey+xoR1mpEL07bx+etQnqZQclTT4RDk8ZXW
-	 Lu+1VddMiPJ0n5CV/W25MWrhCegXUjFvoP5shEeKp/E/SYEuvA6iTpPc4vsa3zGXjlGa6
-	 0GyoyLmY+e8GaEFVgOQ1UUobeiK5SiAzJ+Ls597AGDXyDMJuyp3zuJhvvzBxE6gJUiXdA
-	 GyCW1ELQI0GRPd7ZUOzwy/EEaquz8+vOGJ/c50VOP2ujW20ffGsM/19yuo77QLgp8Ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KIiBRZaQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796403505;
+	b=AnGMk5l5u55SfjSmzTn0eRD0FGgNDYxk9wkameDkXooJLWzKjP+qt2V37viTZhB3BjLO
+	 gu5fXvUGtNDhWq+VExx4lOC5s+rhMd+qwBKlM3IBLkKhL6HWexL14zX1mdSONJuo1Bdwy
+	 jQglWuP5FclCAuB8SKHQlZ1BDLCKlq+onBFcJVHFHo9rXDBDU5lZ4Nwp6avMBJcg3eZp2
+	 pDNrkM1cTjHvewNWO93/ZWCJcVMYgiZ9D0x6eWB5xEVAepJ1S014fjH+IDHJrN2jE1Lsd
+	 frElcQqDrToj5H15hvmtK+4sei5oozPwb9bKKlVSkjfkyvSRD2e4ADLmbIjWiKgH5Lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403505;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:
+	 X-Developer-Signature:X-Developer-Key:Autocrypt:OpenPGP;
+	bh=kxecdDp3PfhDpGpw8ngISk6m+/PxtFJkwfa3eZq2w8c=;
+	b=Y/Hfx4OQZZol5qakXIbx/Jv5ptk8fuec17PFQ3eY1EQ7zrPuErrYQMq0tnOK6UL0OSeB
+	 q28qWlG5hQ+HnP5/8avpAEmOS+rKI8Q3gfTHHsNpQEW4Q8eWfBmcl3tqLpQxRb+3vzBwn
+	 lNlyJOevvhcrCx3UNP8lmCTtgYsdqY6WojSfp/7lxd+BBikv0QnQI5AP5VWqbTPbXbr6v
+	 gkWk2yU+eHdCMlGTyu2uyTyNcinliQAwm6aUpZPT/ET8togfMFMuvryk342Q4ytmwWrqU
+	 ZP7e0zsF/IKkEWAv2Vh0NQP3X/A5EBVglCS1iW+qJf7thb0rSdtLhk8cIXcaM4UAr8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=aVXnDD8s;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85923606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85923606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D23606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D23606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KIiBRZaQ
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so1334362a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:57:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796403468; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RT/CrGmd4gFafJmq7F4ynINJpmVCsN6Lh1/4KyZZIiuKxWz8OaQqh1GVWGlQhkhbDc
-         TSwC8qGmnfsI3QbIf3SPa4bHFyB82hxNF/qEgsUKZOnWDU/P70kU9x/bswWB1aQQ6RUo
-         2H9glsRLbW7GOSoN52OpWjCl/817g5PlJhHLoHxNyzI3vOjlwpU80epMgmnhKP+f9Uxt
-         a/UV91iwDa9cTqfO9IrorXds8o2n/tlHD9qbMyy/zd2RIFozqOxt4mD25qlwW6ijD3hG
-         oZkRwk1KOmooVTP1pB+V3FEmX9NBZvT2u7MTzdSXVjICocs3wbSxZHIqEWg7Ew9S0x0+
-         ZMag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JMA81eOm/tv/fxVcTlzMTuaOrUq9195NY1Wy/oS/a3Y=;
-        fh=GWW74e3KulGnxncQ3hP5Rs+UmJFOIhzE6R62XrSvIBo=;
-        b=WIhpxJRY/1rGhkW01p/fD7jPGF7/QHWCJLslZXt9mOAHccriC5qgg+PqYg+IZGKuir
-         N93WrJU8tNL14yjJzMdeIgOgffn0jNZWNG+gjGPlVMmOFxLz/ooeE4SriGuUh3Xg/a6g
-         dpYQypONXQPFNJ1jV9HChO31zOCMqwyUKb/bltC1d5BKqIOvbxC/l5BgiaOWAb3yeMlu
-         xkwK4Zr8hDjiKBcAF9Kn1HMgH4/uMOS6D/2cT2IDdHmpGr30DcKYXx8SbGNmfW50Ve+M
-         CgcdPo9sSWtvi6h/tOgGq2wzsmIPQkLnH0gA+XOFpdaKTCEiKX+g6sEYWQQPRmZItJNg
-         lHnw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796403468; x=1797008268; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JMA81eOm/tv/fxVcTlzMTuaOrUq9195NY1Wy/oS/a3Y=;
-        b=KIiBRZaQt4eZGePKlVp44boueWywb+mDropokSKLCzJuVCXw9/MT8xTnd4/b2NnbHh
-         DD941k5kIDmELm09n2qkZqFk8Rvvxulp8m8tqh3AlI9jcmGWeI/dM0CNMrtjjjuESJKZ
-         aHfCth7TH7pqgY9RLUkgms3bazk6WnnxkoP/neRHMvTpalwRM5KYmYEbJSTA+W3ir5eR
-         1d9iatiQ2pfIyHa9i9Idmefv+YLCGedKW1JmGtJJ1nOJemD4wbtVJ89VyONSBiogSsjQ
-         Q3NjX0DbpYtG3JrE91B0PgG9m56XhC3ei6UntGhqqVO3XwSJ01SWsuCUtrRUMX83+bIC
-         6/fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403468; x=1797008268;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JMA81eOm/tv/fxVcTlzMTuaOrUq9195NY1Wy/oS/a3Y=;
-        b=sYjov7wrxBw+MuYu2cxYxip23kKcLr4QgcGDXld/K3g5PKryD9/UnJsrSzSBtWFEgM
-         2U7YUYOvZih5YAo9PvVQS46FJ2L3N3XaP0xev/lPBDFH0z4wlr1N5oNOarrrUwT/kuyu
-         tDpydLg85lga0NnS8YKQ6MRg63dQ0kM1pyLb2aZg+bD9EiwUefd36BFE+Z93ItV7tUSy
-         TJCjqtN+Ggx1ETG7mRklSlTY72S+EgpwzDLhwAer8E11K8xTFQ7TIKZQ/gUDpWD/xePo
-         90nXJKW8vKoo/efKLS5wDA67HqtggJkxnl35x2+liW/C9NuMz5vbsVv4cVebXBuypKLw
-         Amig==
-X-Forwarded-Encrypted: i=1; AL+hErHs+lMxOgb/Ksich18lmLOSl5izIMkD30T6N44gL72+ABHPgXBsEaLbTn3R8/6HdimSwcgr3EnFWc69Nv0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8B4kNHBHQXIFK5woETPCRkg4qU2yB9dI5W/lqtrSbUCwcG2DvP
-	HEmLoTuY1vy2qMjZLv0traqYJymWWbJsMh9L5ISToANvcqwQS/1x6AJNC4HTZWvtmrKw4ac535i
-	zXRInzxWyrUu/71YLIxr5NQwPbyD977jiRXa38Q8PZg==
-X-Gm-Gg: AZFdTZfuEeAG92OhgVU/my40+wh+sYqQmVOJLVKIWEYazbUxi+bEJIXi6STgPbAIVBh
-	VW9MHUXly2iYfQNj63t3Usl/3pjMYKugsAN8L7oQ7wj7sZ3HM9SrAaPI/DxY69UlooOCwBrNRJ5
-	5xD8/yx2mE3F3P3qQ1JZ9BVmCjadSCt4N1IJf4UhOciNmj5YihrDiKcx0mISBOnRlC664yCd9Iz
-	aePKi7Dot2f66Ut41SgHYJWr986n70NbaiAQGeFAFxfKvQHYmihSB0fByTzLHN/BJF4nuAuNdJx
-	DEre1vzYozU6WZLBO2/dQLyHI3B4lG8XOk/xiI3ZeIlJeAITEV1sRl5e5X8qrZLXjK1c1D3LUj6
-	3+8qrDf3F+GKLXbB2ep/5LKMXz2NrFGVpc0RPMWLgoC5hQMTCEhoKRqRe17tZPdDK9ZWC4rw=
-X-Received: by 2002:a05:6402:2812:b0:6b8:ac39:bb96 with SMTP id
- 4fb4d7f45d1cf-6bcc1d0a4a0mr1582552a12.12.1796403467752; Fri, 04 Dec 2026
- 08:57:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=aVXnDD8s
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id 79AB9240028
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:58:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796403502;
+	bh=kxecdDp3PfhDpGpw8ngISk6m+/PxtFJkwfa3eZq2w8c=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
+	b=aVXnDD8sybPXWpdGpdRuyMWw1nTf0pHO2Kb1N0hwqSQWIzB/MkJEWaebOrD63ddCu
+	 caauR/if4MB45ioAYIOnXbeweTbRYzcCIDhps0Y4Zi1J0DP46/X7by/Vlu4YSe10Vy
+	 1tGcUtFWyZKPQOK6THUpdflal34Ttz1iOXk7IgMOXDV4qE1HWm7hm4LVarM1n9gdYa
+	 hlgdQhYsCLk2NW+2qlR86H2hBPWJvXmvDqNE99cS+XKdddrG+GDnE9TaBUUCODj5Zc
+	 rIBwzX3f5jusiEQfVF07N0YlOlLEwI+DADiE9rKJdiMEaFG7M03TOm45Kl5mtcZfvR
+	 eQfO+4BU4jBoA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgyP64gnDz6v4T;
+	Fri,  4 Dec 2026 17:58:18 +0100 (CET)
+From: Markus Probst <markus.probst@posteo.de>
+Subject: [PATCH RESEND v6 0/4] rust: serdev: Refactor
+Date: Fri, 04 Dec 2026 16:58:20 +0000
+Message-Id: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,83 +63,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CGME20261203145325epcas5p4cbe000c2566285b42739adc780ed2812@epcas5p4.samsung.com>
- <20261203151046.1562399-1-raghav.s@samsung.com> <20261203151046.1562399-6-raghav.s@samsung.com>
-In-Reply-To: <20261203151046.1562399-6-raghav.s@samsung.com>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Fri, 4 Dec 2026 16:57:35 +0000
-X-Gm-Features: Aa3M54oJY03NLXWzx-bdqV2Q3ofAKMmSYu32UgxEFcQg7yMsIVVd1p4bWSH_Tw0
-Message-ID: <CADrjBPp6TUzQ1UvqJsSqDb5ac7dvaNgHK=PUEDVodqeOeWhUJg@mail.gmail.com>
-Subject: Re: [PATCH v4 05/14] clk: samsung: clk-pll: Add support for pll_4313
-To: Raghav Sharma <raghav.s@samsung.com>
-Cc: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com, 
-	alim.akhtar@samsung.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
-	jbrunet+clk@baylibre.com, robh@kernel.org, conor+dt@kernel.org, 
-	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com, 
-	pokala.reddy@samsung.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>, 
+ Alex Elder <elder@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, 
+ Jiri Slaby <jirislaby@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: greybus-dev@lists.linaro.org, linux-serial@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>, 
+ Sashiko Bot <sashiko-bot@kernel.org>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3181;
+ i=markus.probst@posteo.de; h=from:subject:message-id;
+ bh=ZH/v6n8fGQnwHz3NY31dyu8fAX+5wtgcVbtiIrkx/mk=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEpq7oia4yBPszo7abQLRnzTy8nyJbaZi9MR
+ xaB7YXntR6JAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9L9JQ/7BA0J8wKV7Sf8apaVrnaS5dvqceeHGi1
+ w8plm4Asa2Tzn0TQndxipu7YFPDP4sv118Am1JEiiac68Orkrcih5MhRIHEoavKZwhWvkLcSy1x
+ wFe6ClujP9cLRw1hrjsEqBSVygHAzELUg3nTud7rgZqMxOdiYuw29CEG/Vw1YIA9VyfrbWG5aaf
+ 8lDKy0FG7XS7v4BsOFUdHs1dCUuWSBleUYxVuJIfz7dUx2H1//g9S4l3qaVTOp/R6Idcr3q14jq
+ JNOvMyW7fwpWZtcfP6AAPta6vuaxMhdX3kx2hz7wwFpYWxQvtIm2IPJRzEW//68WyOSGeZmebSI
+ VMNRKILUa3pXfGjZb6vk1QwM20ljhyW4fFq0knYS9ldcuDV0Ee5LVfNDNQ3mnihw3mms8HcOeN2
+ 6TP/PUnN75qt/RmnjMQK4SD+1HmBj2lZt9XdF1KYUdR8nZ+RUPaGR9rUzU/Msv1sgEVxHprNi6m
+ 7Cf60mVq6O6vseV6zcGIMEa/Ksp0OTr91Jn+Mh4KVet0I8L1asXazEQNUVDngtZLDl0FMVy0ZWk
+ YJus4ZBzOHpexkjzgedm6JsyV8A3GISTnj8tiJ6ysdvNsXbnuZIQgTXUxAgfDnGQpv743d7QflF
+ nFFsIOI6TDwXgq9fsnRufooVQfY4MKefDKD3kARk1PTcj7SlOWrw=
+X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
+ fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+  keydata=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
+  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-On Thu, 3 Dec 2026 at 15:10, Raghav Sharma <raghav.s@samsung.com> wrote:
->
-> From: Alim Akhtar <alim.akhtar@samsung.com>
->
-> PLLs 4313 are found in the Exynos8855 SoC and it is similar
-> to pll_531x except for PLL_CON8 offset, so re-using code for
-> pll_4313.
->
-> Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-> Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
-> ---
+The following has been changed:
+- introduce mutex to C serdev tty port controller
+- introduce a new C serdev API to fix race conditions and simplify rust
+  code. Should also be useful on the C side.
+- fix race conditions
+- simplify rust code
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Signed-off-by: Markus Probst <markus.probst@posteo.de>
+---
+Changes in v6:
+- fix issues reported by Sashiko:
+  - fix compile error on 3. patch
+- rebase onto v7.4-rc2
+- use dev_WARN instead of WARN_ON (WARN intentionally kept)
+- Link to v5: https://patch.msgid.link/20261022-rust_serdev_probe_refactor-v5-0-a27d862a415a@posteo.de
 
->  drivers/clk/samsung/clk-pll.c | 11 ++++++++++-
->  drivers/clk/samsung/clk-pll.h |  1 +
->  2 files changed, 11 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-> index 3d837bd74355..7b0756127306 100644
-> --- a/drivers/clk/samsung/clk-pll.c
-> +++ b/drivers/clk/samsung/clk-pll.c
-> @@ -1306,7 +1306,15 @@ static unsigned long samsung_pll531x_recalc_rate(struct clk_hw *hw,
->         u64 mdiv, fout = parent_rate;
->
->         pll_con0 = readl_relaxed(pll->con_reg);
-> -       pll_con8 = readl_relaxed(pll->con_reg + 20);
-> +       if (pll->type == pll_4313) {
-> +               /* Offset for PLL_CON8 which hold FDIV different for PLL_4313
-> +                * which is PLL_LOCKTIME_OFFSET - 0x4
-> +                */
-> +               pll_con8 = readl_relaxed(pll->lock_reg - 4);
-> +       } else {
-> +               pll_con8 = readl_relaxed(pll->con_reg + 20);
-> +       }
-> +
->         mdiv = (pll_con0 >> PLL531X_MDIV_SHIFT) & PLL531X_MDIV_MASK;
->         pdiv = (pll_con0 >> PLL531X_PDIV_SHIFT) & PLL531X_PDIV_MASK;
->         sdiv = (pll_con0 >> PLL531X_SDIV_SHIFT) & PLL531X_SDIV_MASK;
-> @@ -1729,6 +1737,7 @@ static void __init _samsung_clk_register_pll(struct samsung_clk_provider *ctx,
->         case pll_309:
->         case pll_531x:
->         case pll_4311:
-> +       case pll_4313:
->                 init.ops = &samsung_pll531x_clk_ops;
->                 break;
->         case pll_1031x:
-> diff --git a/drivers/clk/samsung/clk-pll.h b/drivers/clk/samsung/clk-pll.h
-> index 2457cf47c109..4825e1f5b9db 100644
-> --- a/drivers/clk/samsung/clk-pll.h
-> +++ b/drivers/clk/samsung/clk-pll.h
-> @@ -49,6 +49,7 @@ enum samsung_pll_type {
->         pll_0718x,
->         pll_0732x,
->         pll_4311,
-> +       pll_4313,
->         pll_1017x,
->         pll_1031x,
->         pll_a9fracm,
-> --
-> 2.34.1
->
+Changes in v5:
+- fix issues reported by Sashiko:
+  - fix access to serport->tty outside of locked mutex
+- only lock receive_lock in ttyport_open for set_bit
+- Link to v4: https://patch.msgid.link/20261016-rust_serdev_probe_refactor-v4-0-46832e034757@posteo.de
+
+Changes in v4:
+- fix issues reported by Sashiko:
+  - add receive_lock to prevent deadlocks
+- Link to v3: https://patch.msgid.link/20260930-rust_serdev_probe_refactor-v3-0-d1b6e77135e0@posteo.de
+
+Changes in v3:
+- add mutex
+- Link to v2: https://patch.msgid.link/20260920-rust_serdev_probe_refactor-v2-0-43b855162f5d@posteo.de
+
+Changes in v2:
+- fix missing memory barriers in serdev apis
+- use `tty_buffer_restart_work` instead of `tty_flip_buffer_push`
+- use `tty_buffer_flush_work` instead of exclusively locking the mutex
+- add `#[inline]` to `PrivateData::driver_data`
+- remove patches for mutable references
+- Link to v1: https://patch.msgid.link/20260906-rust_serdev_probe_refactor-v1-0-69cdae0074ec@posteo.de
+
+---
+Markus Probst (4):
+      tty: serdev: Add mutex lock
+      tty: serdev: Export functions to pause receive_buf callback calls
+      rust: serdev: Replace `active` mutex with receive pause
+      rust: serdev: Simplify callbacks
+
+ drivers/tty/serdev/core.c           |  56 +++++++++++-
+ drivers/tty/serdev/serdev-ttyport.c |  80 +++++++++++++++--
+ include/linux/serdev.h              |   8 +-
+ rust/kernel/serdev.rs               | 167 ++++++++++++------------------------
+ 4 files changed, 186 insertions(+), 125 deletions(-)
+---
+base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
+change-id: 20260905-rust_serdev_probe_refactor-0e2b044354a7
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmr1964bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSTjcP/0JUJpxBfi4xWI8m2J9z
+yBYBAgoD2ePHJ40IeQBlIOQhIrj7+Y86G6ex78GybRK3bobR+PGek7XlJtfbWY6t
+ACkgiI7CXyB5XfEQdNFF9wXxDCPGCnBUc7UUT7LJFDCqtn4rLueMcvgOxvDnnUx0
+KdiRX75Rc+BGo9+/3IqttFvzXfwCAq/B45o1jScq4owclH7lXzy7UpBhxq1tLcpv
+evyGBhWzjHW5H35NnI5uqPhqMUAS0QcByYcNDJLSjDZcnMURnpGZ5K5evmJQXue9
+SoIJsFhBopV+hnbqeu6dAdVrclrNTtFG71xp8sjsZrrWfUxLZ+Iv9BsliLJ8NnKr
+SeYuHFZvUJv//uXmK9/x0bxEVOgeV09sWRjfTEfd7D3itjscZ1b0yKmtp+jjWyAO
+/CYEq/g+6Dvy0NDYiYPxg3sbXcNFJNQNiH+SqQx7GgewQ96Uv8MfZgD3Klt/KRxu
+cXL1EdM0ILrqUkiK5C3M2DLUpa+59e7QEZz1lkv50SxiYyLN12xG8d95Ax7y5NwK
+IAd6o6+LvgEMmxz3euopeKeOPolNdn5+eZ+LdB+EEyhyvBBHQONgdMGVPdAnI6NK
+4VsnkSgWY6gKxSsO53O/bWihMzC+kVYbBLJppC4JZwV2oqnSgJf8ufRtqIFXUioL
+B8Ev8Cb3L0yZqBqfbymZ7Jrg
+=SI2b
+-----END PGP SIGNATURE-----
+-- 
+Markus Probst <markus.probst@posteo.de>
+
