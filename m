@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400981;
-	b=1oOO95b8jaj+eR+MjhtyuCYD5ghN9TzPu4r08DbzzNWT0sN2/XGtq+QgbjLfqEkA6D+u
-	 gBaqf9QtsQNXt2tEkoqXVXjFPicaM9wvhbbsbgXZpkTWiWS04gIC7ySy2v3jpXn1iP6Em
-	 rrFuVyuczK0X1QEuIcebAmIUTuCGea9dcyrFtc+YAMo2yM2ffTwoTRyaSHsdKHwkOsxAc
-	 3t7ODPsr4LnhpqN0tJpWcfkhnf3y1SRsfRREXgV+ezjleLGtBKaxpvIQGU6O9mZxZgByz
-	 l/9q1XFKBhuNdVG+gJ8/YPkvz31gJdo1D0X8mssnUV+JFQP+obQRp/EhKtPnZXO9xKw==
+	t=1796400987;
+	b=uULqpKWBVpM2Kwi70EAwk8+t081hzsXoCwAPI0ZzAUq7KKwy43CyI68CaYtMhV9HZpgk
+	 fD1eZHO3jBAcgGA7yuA5Yow19W61zkt6RHYY1dSypKhATAjwAY/qCZHGf3OtxnQGAQAKo
+	 /HeyJlDvTUVt3mQjfgKSTrH9WFJoYnPxLsI8k8zkxSRkCv6nOepyPpdVJ5TrDYkU/xsUu
+	 AVussU0or9LUfRbL+cCwFMQDClldVIKZRH2GVLKf4JFtJ1XKuaohPniYvM4FDBhXsRD/N
+	 XLBEzH41XezMkksyB6iZ/REnw4lTwu+UtIeVU1zJ7pn1vi2U1gaj+XNsP3F2v/Hf+BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400981;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=u+4D5+boCF/12eQ93ewwyrbBhshSmoPcpz2a+bvM5Ig=;
-	b=it6QgPXno2/V1Je4vqt/+7Y89FQNarwNUNmT2Okqu1dn9g4dMk4Ua4XJTt3dVqnOZbTP
-	 LeQDcaUYCgZth+7GO4PqcecnoEi0/rw7JH/CuYTy+MyitSdRdBodUarE+sakduAKYRT+r
-	 5PmWuZ9C7+vrJRQ7rmf4uYqVOBpjAfQU+1yLuAbLAln9X0W01pegT7J2REDYhBntNO3tv
-	 EN3mzYedu1IdYncutkjnibWKpYgDely8wYTWn2eN8x9h6tjkxe3OkWZG6kriDDMWbfryL
-	 G1Nwi9DVIk5bfY+P2P8EiznRJM7Ts7+kqfO2pkaPUJsmL8HFD8WISyTfPVfNfqRCG4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400987;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rQpea6+2ODqBR46AmmG9+KOFraQmo2fht2kqtNY5CjM=;
+	b=ikyUnIwBp53kOinL/IlJbiURKPkno7necMSzOdBJfSF491qMlPn1S+iK28C3HeIGtXRp
+	 NuoUtfAOvtwezBVRmJIR7RC2n3ZMIcRlm2tLqJCHlUrH2uCMBwhNxdVxufUOsj/xy3Uim
+	 dCw8oesf+zKAfmZFP15ZclLRZCayP3AErnRRDp24ARNl48o+qmUr2xyUqV0szMp4XL18j
+	 KefkcNVq3k1TeF/9b7EixPA94X2m7F1cMFwlB/o1lnfh4t3vv0eo2pjLTt7AADyTdRqdS
+	 sZnRkc5veWwnx7F91VHXvWjYHXFislUBfVGEFZh4eU3AZEO6cmKD2TZvfWGrFkr7p5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RPdAEByI;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67007606A69D;
-	Fri,  4 Dec 2026 16:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67007606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RPdAEByI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=u+4D5+boCF/12eQ93ewwyrbBhshSmoPcpz2a+bvM5Ig=; t=1796400980; x=2111760980; 
-	b=RPdAEByIggWtPllVHlZyxFI832xaAGBMkPvX0TcW6QMglJelCa4FJv8A1BBu3sE8+CAgeNFKw+q
-	599Xiz5SVppjf+uTraHsL2NfGifE0mz74AlShiPNbuMu6erE3SX2ERHGuTb9sMxFjMwgiUfKl2b+d
-	yHBAxgZ9nRIgjLAMc3dCD6iiSL2IJ2WDnF0Ju84H1sCoGYa7uOpIfmNwIYe3b+ZfdwNqM9nevR83x
-	iS1Nk1jAWw8HCCl6k5EvkQ/WUK51dcac9m9Y2qoaYtNuvZt8hXdunRqjmOzFtU/EiCrJjJOKnBwc4
-	bTzkmbnPQBG3w7dJSVkBTjm1Ul1gdhiTQjyA==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xZVxK-000000029WT-1Xak;
-	Fri, 04 Dec 2026 17:16:18 +0100
-From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Fri, 04 Dec 2026 13:15:29 -0300
-Subject: [PATCH v9 13/14] selftests/futex: Expand for set_robust_list2()
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9EE4606A69A;
+	Fri,  4 Dec 2026 16:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EE4606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=rQpea6+2OD
+	qBR46AmmG9+KOFraQmo2fht2kqtNY5CjM=; b=HNyhkyptHlLsmN7FUznc0B/jOZ
+	GXjhHiS0GZ8wETgudy+pmH3Up68aljU6rshpTeByAQqe9ELfFlvM/euIhCKqubOL
+	+OPyo8rp97EcIAZz/6wfVfAA/pjN9H1a8zGLsimunTp5J/elY85S6SoWVt52WnK1
+	yDnpZAONZnQ/jdlkc=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGZftV5xJrdtWNAg--.7090S2;
+	Sat, 05 Dec 2026 00:16:22 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] wifi: rt2x00: fix debugfs file release after device removal
+Date: Sat,  5 Dec 2026 00:16:21 +0800
+Message-Id: <20261204161621.17239-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,656 +57,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-tonyk-robust_futex-v9-13-743d68d488b5@igalia.com>
-References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
-In-Reply-To: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
-To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
- Arnd Bergmann <arnd@arndb.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
- Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-api@vger.kernel.org, kernel-dev@igalia.com, 
- libc-coord@lists.openwall.com, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-X-Mailer: b4 0.15.2
+X-CM-TRANSID:BrQMCkBGZftV5xJrdtWNAg--.7090S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxAr4DAF4rCrykJry7Aw47Jwb_yoWrXF1kpa
+	n8CayYyrWDJr43urZ7Aa1avFyS9as3KrWUZrWIvw1YyrsagryrtFy0yFyS9Fs8ur1kAr1U
+	Xa18trWjkrZ8A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr0_Cr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUAVWUtw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVWUMxAIw28IcxkI7VAKI48JMxC20s026x
+	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
+	JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
+	1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_
+	Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU0_uctUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sS2c0JawAAsW
 
-Reuse the same selftest for the original set_robust_list() syscall for
-the new set_robust_list2() syscall. Use kselftest variants feature to
-run the relevant tests for both interfaces. Create new test cases for
-checking invalid parameters, the ability to correctly set multiple lists
-for the same task, and to use 32-bit lists in a 64-bit task.
+rt2x00 keeps its per-device debugfs state in struct rt2x00debug_intf and
+stores the pointer both in inode->i_private and, on open, in
+file->private_data.  rt2x00debug_deregister() removes the debugfs
+directory and frees that structure, but file descriptors opened earlier
+survive the removal.
 
-Signed-off-by: André Almeida <andrealmeid@igalia.com>
+Closing such a descriptor later calls the file release callback, which
+debugfs invokes unconditionally after removal and which is not allowed to
+assume that i_private is still valid.  The release handler therefore
+purges an skb queue that was already freed and then calls module_put()
+through the freed structure:
+
+  BUG: KASAN: slab-use-after-free in skb_queue_purge_reason
+  Read of size 8 at addr ...
+  skb_queue_purge
+  rt2x00debug_release_queue_dump
+  full_proxy_release
+  __fput
+
+The same happens on the suspend path, where rt2x00debug_deregister() runs
+while the device stays around and a new instance is registered on resume.
+
+Keep the structure alive until the last debugfs file is closed.  Add a
+kref to struct rt2x00debug_intf, take a reference on successful open and
+drop it when the file is released; rt2x00debug_deregister() drops the
+reference owned by the registration.  Concurrent open is serialized
+against removal by debugfs itself, so no reference can be taken after
+deregister() has dropped its own.
+
+Fixes: 181d6902b6ba ("rt2x00: Queue handling overhaul")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
- .../selftests/futex/functional/robust_list.c       | 443 +++++++++++++++++++--
- 1 file changed, 409 insertions(+), 34 deletions(-)
+ .../net/wireless/ralink/rt2x00/rt2x00debug.c  | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/futex/functional/robust_list.c b/tools/testing/selftests/futex/functional/robust_list.c
-index 5076a685ba97..8723f8a3606c 100644
---- a/tools/testing/selftests/futex/functional/robust_list.c
-+++ b/tools/testing/selftests/futex/functional/robust_list.c
-@@ -49,6 +49,23 @@
- # define BUILD_64
- #endif
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c b/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c
+index e0bca06c7094..d762d835a750 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2x00debug.c
+@@ -12,6 +12,7 @@
  
-+#ifndef SYS_set_robust_list2
-+# define SYS_set_robust_list2 473
-+
-+#define FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY	0x1
-+#define FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY	0x2
-+
-+struct robust_list32 {
-+	uint32_t next;
-+};
-+
-+struct robust_list_head32 {
-+	struct robust_list32	list;
-+	int32_t			futex_offset;
-+	uint32_t		list_op_pending;
-+};
-+#endif
-+
- static pthread_barrier_t barrier, barrier2;
+ #include <linux/debugfs.h>
+ #include <linux/kernel.h>
++#include <linux/kref.h>
+ #include <linux/module.h>
+ #include <linux/poll.h>
+ #include <linux/sched.h>
+@@ -45,6 +46,8 @@ struct rt2x00debug_intf {
+ 	 */
+ 	const struct rt2x00debug *debug;
  
- static int set_robust_list(struct robust_list_head *head, size_t len)
-@@ -67,6 +84,67 @@ static int sys_futex_robust_unlock(_Atomic(uint32_t) *uaddr, unsigned int op, in
- 	return syscall(SYS_futex, uaddr, op, val, NULL, list_op_pending, val3, 0);
- }
- 
-+static int set_robust_list2(struct robust_list_head *head, unsigned int index,
-+			    unsigned int flags)
-+{
-+	return syscall(SYS_set_robust_list2, head, index, flags, 0, 0);
-+}
++	struct kref kref;
 +
-+static int robust_list2_get_list_limit(void)
-+{
-+	const char *sysctl = "/proc/sys/kernel/futex/robust_list2_list_limit";
-+	FILE *f = fopen(sysctl, "r");
-+	unsigned int limit;
-+
-+	if (!f)
-+		return -1;
-+
-+	if (fscanf(f, "%d", &limit) != 1) {
-+		fclose(f);
-+		return -1;
-+	}
-+
-+	fclose(f);
-+
-+	return limit;
-+}
-+
-+static bool robust_list2_support(void)
-+{
-+	if (robust_list2_get_list_limit() == -1)
-+		return false;
-+
-+	return true;
-+}
-+
-+FIXTURE(robust_api) {};
-+
-+FIXTURE_VARIANT(robust_api)
-+{
-+	bool robust2;
-+};
-+
-+FIXTURE_SETUP(robust_api)
-+{
-+	if (!variant->robust2)
-+		return;
-+
-+	if (!robust_list2_support())
-+		SKIP(return, "robust_list2 not supported");
-+}
-+
-+FIXTURE_TEARDOWN(robust_api) {}
-+
-+FIXTURE_VARIANT_ADD(robust_api, robust1)
-+{
-+	.robust2 = false,
-+};
-+
-+FIXTURE_VARIANT_ADD(robust_api, robust2)
-+{
-+	.robust2 = true,
-+};
-+
- /*
-  * Basic lock struct, contains just the futex word and the robust list element
-  * Real implementations have also a *prev to easily walk in the list
-@@ -76,6 +154,12 @@ typedef _Atomic(unsigned int) atomic_futex_t;
- struct lock_struct {
- 	atomic_futex_t		futex;
- 	struct robust_list	list;
-+	bool			robust2;
-+};
-+
-+struct lock_struct32 {
-+	_Atomic(uint32_t)	futex;
-+	struct robust_list32	list;
- };
- 
- struct child_args {
-@@ -118,20 +202,32 @@ static int create_child(struct __test_metadata *_metadata, int (*fn)(void *arg),
- /*
-  * Helper function to prepare and register a robust list
-  */
--static int set_list(struct robust_list_head *head)
-+static int set_list(struct robust_list_head *head, bool robust2, int *index)
- {
- 	int ret;
- 
--	ret = set_robust_list(head, sizeof(*head));
--	if (ret)
--		return ret;
--
- 	head->futex_offset = (size_t) offsetof(struct lock_struct, futex) -
- 			     (size_t) offsetof(struct lock_struct, list);
- 	head->list.next = &head->list;
- 	head->list_op_pending = NULL;
- 
--	return 0;
-+	if (!robust2)
-+		return set_robust_list(head, sizeof(*head));
-+
-+	ret = set_robust_list2(head, 0, FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY);
-+
-+	if (ret >= 0 && index)
-+		*index = ret;
-+
-+	return ret;
-+}
-+
-+/*
-+ * Change a given list index to a different head
-+ */
-+static int modify_list(struct robust_list_head *head, int index)
-+{
-+	return set_robust_list2(head, index, 0);
- }
- 
- /*
-@@ -203,12 +299,12 @@ static int child_fn_lock(void *arg)
- 	struct __test_metadata *_metadata = cargs->_metadata;
- 	struct lock_struct *lock = cargs->arg;
- 	struct robust_list_head head;
--	int ret;
-+	int ret, index;
- 
- 	free(cargs);
- 
--	ret = set_list(&head);
--	ASSERT_EQ(ret, 0)
-+	ret = set_list(&head, lock->robust2, &index);
-+	ASSERT_NE(ret, -1)
- 		TH_LOG("set_robust_list error");
- 
- 	ret = mutex_lock(lock, &head, false);
-@@ -233,15 +329,17 @@ static int child_fn_lock(void *arg)
-  * in the robust list and die. The parent thread will wait on this futex, and
-  * should be waken up when the child exits.
-  */
--TEST(test_robustness)
-+TEST_F(robust_api, test_robustness)
- {
- 	struct lock_struct lock = { .futex = 0 };
- 	atomic_futex_t *futex = &lock.futex;
- 	struct robust_list_head head;
--	int ret, pid, wstatus;
-+	int ret, pid, wstatus, index;
- 
--	ret = set_list(&head);
--	ASSERT_EQ(ret, 0);
-+	lock.robust2 = variant->robust2;
-+
-+	ret = set_list(&head, lock.robust2, &index);
-+	ASSERT_NE(ret, -1);
- 
  	/*
- 	 * Lets use a barrier to ensure that the child thread takes the lock
-@@ -281,7 +379,7 @@ TEST(test_set_robust_list_invalid_size)
- 	int ret;
+ 	 * Debugfs entries for:
+ 	 * - driver folder
+@@ -193,19 +196,31 @@ static int rt2x00debug_file_open(struct inode *inode, struct file *file)
+ {
+ 	struct rt2x00debug_intf *intf = inode->i_private;
  
- 	ret = set_robust_list(&head, head_size);
--	ASSERT_EQ(ret, 0);
-+	ASSERT_GE(ret, 0);
+-	file->private_data = inode->i_private;
+-
+ 	if (!try_module_get(intf->debug->owner))
+ 		return -EBUSY;
  
- 	ret = set_robust_list(&head, head_size * 2);
- 	ASSERT_EQ(ret, -1);
-@@ -296,6 +394,40 @@ TEST(test_set_robust_list_invalid_size)
- 	ASSERT_EQ(errno, EINVAL);
++	kref_get(&intf->kref);
++	file->private_data = intf;
++
+ 	return 0;
  }
  
-+/*
-+ * Test invalid parameters
-+ */
-+TEST(test_set_robust_list2_inval)
++static void rt2x00debug_intf_release(struct kref *kref)
 +{
-+	struct robust_list_head head;
-+	int i, ret, index, list_limit;
++	struct rt2x00debug_intf *intf =
++		container_of(kref, struct rt2x00debug_intf, kref);
 +
-+	if (!robust_list2_support())
-+		SKIP(return, "robust_list2 not supported\n");
-+
-+	/* Bad flag */
-+	ret = set_robust_list2(&head, 0, 999);
-+	ASSERT_EQ(ret, -1);
-+	ASSERT_EQ(errno, EINVAL);
-+
-+	/* List out of range */
-+	list_limit = robust_list2_get_list_limit();
-+	ASSERT_GT(list_limit, 1);
-+
-+	for (i = 0; i < list_limit; i++) {
-+		ret = set_list(&head, true, &index);
-+		ASSERT_EQ(ret, i);
-+	}
-+
-+	ret = set_list(&head, true, &index);
-+	ASSERT_EQ(ret, -1);
-+	ASSERT_EQ(errno, ENOSPC);
-+
-+	/* clear the list */
-+	for (i = 0; i < list_limit; i++)
-+		modify_list(NULL, i);
++	kfree(intf->chipset_blob.data);
++	kfree(intf->driver_blob.data);
++	kfree(intf);
 +}
 +
- /*
-  * Test get_robust_list with pid = 0, getting the list of the running thread
-  */
-@@ -388,12 +520,12 @@ static int child_fn_lock_with_error(void *arg)
- 	struct __test_metadata *_metadata = cargs->_metadata;
- 	struct lock_struct *lock = cargs->arg;
- 	struct robust_list_head head;
--	int ret;
-+	int ret, index;
- 
- 	free(cargs);
- 
--	ret = set_list(&head);
--	ASSERT_EQ(ret, 0)
-+	ret = set_list(&head, lock->robust2, &index);
-+	ASSERT_NE(ret, -1)
- 		TH_LOG("set_robust_list error");
- 
- 	ret = mutex_lock(lock, &head, true);
-@@ -413,15 +545,17 @@ static int child_fn_lock_with_error(void *arg)
-  * earlier, just after setting list_op_pending and taking the lock, to test the
-  * list_op_pending mechanism
-  */
--TEST(test_set_list_op_pending)
-+TEST_F(robust_api, test_set_list_op_pending)
+ static int rt2x00debug_file_release(struct inode *inode, struct file *file)
  {
- 	struct lock_struct lock = { .futex = 0 };
- 	atomic_futex_t *futex = &lock.futex;
- 	struct robust_list_head head;
--	int ret, wstatus;
-+	int ret, wstatus, index;
+ 	struct rt2x00debug_intf *intf = file->private_data;
  
--	ret = set_list(&head);
--	ASSERT_EQ(ret, 0);
-+	lock.robust2 = variant->robust2;
-+
-+	ret = set_list(&head, lock.robust2, &index);
-+	ASSERT_NE(ret, -1);
+ 	module_put(intf->debug->owner);
++	kref_put(&intf->kref, rt2x00debug_intf_release);
  
- 	ret = pthread_barrier_init(&barrier, NULL, 2);
- 	ASSERT_EQ(ret, 0);
-@@ -450,11 +584,11 @@ static int child_lock_holder(void *arg)
- 	struct child_args *cargs = arg;
- 	struct lock_struct *locks = cargs->arg;
- 	struct robust_list_head head;
--	int i;
-+	int i, index;
- 
- 	free(cargs);
- 
--	set_list(&head);
-+	set_list(&head, locks[0].robust2, &index);
- 
- 	for (i = 0; i < CHILD_NR; i++) {
- 		locks[i].futex = 0;
-@@ -495,17 +629,23 @@ static int child_wait_lock(void *arg)
-  * Test a robust list of more than one element. All the waiters should wake when
-  * the holder dies
-  */
--TEST(test_robust_list_multiple_elements)
-+TEST_F(robust_api, test_robust_list_multiple_elements)
- {
- 	struct lock_struct locks[CHILD_NR];
- 	pid_t pids[CHILD_NR + 1];
- 	int i, ret, wstatus;
- 
-+	if (variant->robust2 && !robust_list2_support())
-+		SKIP(return, "robust_list2 not supported\n");
-+
-+	locks[0].robust2 = variant->robust2;
-+
- 	ret = pthread_barrier_init(&barrier, NULL, 2);
- 	ASSERT_EQ(ret, 0);
- 	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
- 	ASSERT_EQ(ret, 0);
- 
-+
- 	pids[0] = create_child(_metadata, &child_lock_holder, &locks);
- 	ASSERT_NE(pids[0], -1);
- 
-@@ -532,18 +672,112 @@ TEST(test_robust_list_multiple_elements)
- 		TH_LOG("One or more children failed");
+ 	return 0;
  }
+@@ -647,6 +662,7 @@ void rt2x00debug_register(struct rt2x00_dev *rt2x00dev)
  
-+static int child_lock_holder_multiple_lists(void *arg)
-+{
-+	struct child_args *cargs = arg;
-+	struct __test_metadata *_metadata = cargs->_metadata;
-+	struct lock_struct *locks = cargs->arg;
-+	struct robust_list_head *heads;
-+	int i, list_limit, index, ret;
-+
-+	free(cargs);
-+
-+	list_limit = robust_list2_get_list_limit();
-+	ASSERT_GT(list_limit, 1);
-+
-+	heads = malloc(list_limit * sizeof(*heads));
-+	ASSERT_TRUE((uintptr_t) heads);
-+
-+	/*
-+	 * Try to clear any exiting list, ignore errors if they didn't exit
-+	 */
-+	for (i = 0; i < list_limit; i++)
-+		modify_list(NULL, i);
-+
-+	/*
-+	 * Given that this thread has no robust list attached yet, it should
-+	 * get as return all available lists in order [0, list_limit)
-+	 */
-+	for (i = 0; i < list_limit; i++) {
-+		ret = set_list(&heads[i], true, &index);
-+		ASSERT_EQ(ret, i);
-+		locks[i].futex = 0;
-+		mutex_lock(&locks[i], &heads[i], false);
-+	}
-+
-+	pthread_barrier_wait(&barrier);
-+	pthread_barrier_wait(&barrier2);
-+
-+	/* See comment at child_fn_lock() */
-+	usleep(SLEEP_US * 10);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Similar to test_robust_list_multiple_elements, but instead of one list with
-+ * several elements, create several lists with one element.
-+ */
-+TEST(test_robust_list_multiple_lists)
-+{
-+	int i, ret, wstatus, list_limit;
-+	struct lock_struct *locks;
-+	pid_t *pids;
-+
-+	if (!robust_list2_support())
-+		SKIP(return, "robust_list2 not supported\n");
-+
-+	list_limit = robust_list2_get_list_limit();
-+	ASSERT_GT(list_limit, 1);
-+
-+	locks = malloc(list_limit * sizeof(*locks));
-+	ASSERT_NE(locks, NULL);
-+
-+	pids = malloc(list_limit * sizeof(*pids));
-+	ASSERT_NE(pids, NULL);
-+
-+	ret = pthread_barrier_init(&barrier, NULL, 2);
-+	ASSERT_EQ(ret, 0);
-+	ret = pthread_barrier_init(&barrier2, NULL, list_limit + 1);
-+	ASSERT_EQ(ret, 0);
-+
-+	pids[0] = create_child(_metadata, &child_lock_holder_multiple_lists, locks);
-+
-+	/* Wait until the locker thread takes the look */
-+	pthread_barrier_wait(&barrier);
-+
-+	for (i = 0; i < list_limit; i++)
-+		pids[i+1] = create_child(_metadata, &child_wait_lock, &locks[i]);
-+
-+	/* Wait for all children to return */
-+	ret = 0;
-+
-+	for (i = 0; i < list_limit; i++) {
-+		waitpid(pids[i], &wstatus, 0);
-+		if (WEXITSTATUS(wstatus))
-+			ret = -1;
-+	}
-+
-+	pthread_barrier_destroy(&barrier);
-+	pthread_barrier_destroy(&barrier2);
-+
-+	free(locks);
-+	free(pids);
-+}
-+
- static int child_circular_list(void *arg)
- {
- 	struct child_args *cargs = arg;
-+	bool robust2 = cargs->arg;
- 	struct __test_metadata *_metadata = cargs->_metadata;
- 	static struct lock_struct a, b, c;
- 	struct robust_list_head head;
--	int ret;
-+	int ret, index;
+ 	intf->debug = debug;
+ 	intf->rt2x00dev = rt2x00dev;
++	kref_init(&intf->kref);
+ 	rt2x00dev->debugfs_intf = intf;
  
- 	free(cargs);
+ 	intf->driver_folder =
+@@ -715,9 +731,7 @@ void rt2x00debug_deregister(struct rt2x00_dev *rt2x00dev)
+ 	skb_queue_purge(&intf->frame_dump_skbqueue);
  
--	ret = set_list(&head);
--	ASSERT_EQ(ret, 0)
-+	ret = set_list(&head, robust2, &index);
-+	ASSERT_NE(ret, -1)
- 		TH_LOG("set_list error");
+ 	debugfs_remove_recursive(intf->driver_folder);
+-	kfree(intf->chipset_blob.data);
+-	kfree(intf->driver_blob.data);
+-	kfree(intf);
  
- 	head.list.next = &a.list;
-@@ -563,11 +797,13 @@ static int child_circular_list(void *arg)
-  * while processing it so it won't be trapped in an infinite loop while handling
-  * a process exit
-  */
--TEST(test_circular_list)
-+TEST_F(robust_api, test_circular_list)
- {
-+	bool robust2 = variant->robust2;
- 	int wstatus;
- 	pid_t pid;
- 
-+	create_child(_metadata, child_circular_list, (void *) robust2);
- 	pid = create_child(_metadata, child_circular_list, NULL);
- 	ASSERT_NE(pid, -1);
- 
-@@ -660,8 +896,8 @@ TEST_F(vdso_unlock, test_robust_try_unlock_uncontended)
- 
- 	*futex = tid;
- 
--	ret = set_list(&head);
--	if (ret)
-+	ret = set_list(&head, false, NULL);
-+	if (ret == -1)
- 		ksft_test_result_fail("set_robust_list error\n");
- 
- 	head.list_op_pending = &lock.list;
-@@ -700,8 +936,8 @@ TEST_F(vdso_unlock, test_robust_try_unlock_contended)
- 
- 	*futex = tid | FUTEX_WAITERS;
- 
--	ret = set_list(&head);
--	if (ret)
-+	ret = set_list(&head, false, NULL);
-+	if (ret == -1)
- 		ksft_test_result_fail("set_robust_list error\n");
- 
- 	head.list_op_pending = &lock.list;
-@@ -783,8 +1019,8 @@ TEST_F(futex_op, test_futex_robust_unlock)
- 
- 	*futex = tid | FUTEX_WAITERS;
- 
--	ret = set_list(&head);
--	if (ret)
-+	ret = set_list(&head, false, 0);
-+	if (ret == -1)
- 		ksft_test_result_fail("set_robust_list error\n");
- 
- 	head.list_op_pending = &lock.list;
-@@ -806,4 +1042,143 @@ TEST_F(futex_op, test_futex_robust_unlock)
- 	ASSERT_EQ((uintptr_t)(unsigned long)head.list_op_pending, exp);
+ 	rt2x00dev->debugfs_intf = NULL;
++	kref_put(&intf->kref, rt2x00debug_intf_release);
  }
- 
-+/*
-+ * 32-bit version of child_lock_holder.
-+ */
-+static int child_lock_holder32(void *arg)
-+{
-+	struct child_args *cargs = arg;
-+	struct lock_struct32 *locks = cargs->arg;
-+	struct __test_metadata *_metadata = cargs->_metadata;
-+	struct robust_list_head32 *head;
-+	pid_t tid = gettid();
-+	int i, ret;
-+
-+	head = mmap((void *)0x10000, sizeof(*head), PROT_READ | PROT_WRITE,
-+		    MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+
-+	ASSERT_TRUE((uintptr_t) head);
-+	ASSERT_LT(((uint32_t)(uintptr_t) head), 0x7FFFFFFF);
-+
-+	head->futex_offset = (uint32_t) ((size_t) offsetof(struct lock_struct32, futex) -
-+			     (size_t) offsetof(struct lock_struct32, list));
-+	head->list.next = (uint32_t)(uintptr_t) &head->list;
-+	head->list_op_pending = (uint32_t)(uintptr_t) NULL;
-+
-+	ret = set_robust_list2((struct robust_list_head *) head, 0,
-+				FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY |
-+				FUTEX_ROBUST_LIST2_FLAG_32BIT_ENTRY);
-+	ASSERT_GE(ret, 0);
-+
-+	/*
-+	 * Take all the locks and insert them in the list
-+	 */
-+	for (i = 0; i < CHILD_NR; i++) {
-+		struct robust_list32 *list = &head->list;
-+
-+		locks[i].futex = tid;
-+
-+		while (list->next != (uint32_t)(uintptr_t) &head->list)
-+			list = (struct robust_list32 *)(uintptr_t) list->next;
-+
-+		list->next = (uint32_t)(uintptr_t) &locks[i].list;
-+		locks[i].list.next = (uint32_t)(uintptr_t) &head->list;
-+	}
-+
-+	pthread_barrier_wait(&barrier);
-+	pthread_barrier_wait(&barrier2);
-+
-+	/* See comment at child_fn_lock() */
-+	usleep(SLEEP_US);
-+
-+	/* Exit holding all the locks */
-+	return 0;
-+}
-+
-+static int child_wait_lock32(void *arg)
-+{
-+	struct child_args *cargs = arg;
-+	struct __test_metadata *_metadata = cargs->_metadata;
-+	struct lock_struct32 *lock = cargs->arg;
-+	atomic_futex_t *futex;
-+	struct timespec to;
-+	pid_t tid;
-+	int ret;
-+
-+	futex = &lock->futex;
-+
-+	pthread_barrier_wait(&barrier2);
-+
-+	to.tv_sec = FUTEX_TIMEOUT;
-+	to.tv_nsec = 0;
-+
-+	tid = atomic_load(futex);
-+
-+	/* Kernel ignores futexes without the waiters flag */
-+	tid |= FUTEX_WAITERS;
-+	atomic_store(futex, tid);
-+
-+	ret = futex_wait((futex_t *) futex, tid, &to, 0);
-+
-+	ASSERT_EQ(ret, 0);
-+	ASSERT_TRUE(lock->futex & FUTEX_OWNER_DIED);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Test to create a 32-bit robust list in a 64-bit kernel. Replicate
-+ * test_robust_list_multiple_elements, but it's simplified: don't do all the
-+ * mutex lock dance, just insert futexes in the list and check if the kernel
-+ * correctly walks the list and wake the threads
-+ */
-+TEST(test_32bit_lists)
-+{
-+	struct lock_struct32 *locks;
-+	pid_t pids[CHILD_NR + 1];
-+	int i, ret, wstatus;
-+
-+#ifndef BUILD_64
-+	SKIP(return, "Test only for 64-bit\n");
-+#endif
-+
-+	if (!robust_list2_support())
-+		SKIP(return, "robust_list2 not supported\n");
-+
-+	locks = mmap((void *)0x20000, sizeof(*locks) * CHILD_NR,
-+		     PROT_READ | PROT_WRITE,
-+		     MAP_FIXED_NOREPLACE | MAP_PRIVATE | MAP_ANONYMOUS,
-+		     -1, 0);
-+
-+	ASSERT_NE(locks, NULL);
-+	ASSERT_LT((uintptr_t) locks, 0x7FFFFFFF);
-+
-+	ret = pthread_barrier_init(&barrier, NULL, 2);
-+	ASSERT_EQ(ret, 0);
-+	ret = pthread_barrier_init(&barrier2, NULL, CHILD_NR + 1);
-+	ASSERT_EQ(ret, 0);
-+
-+	pids[0] = create_child(_metadata, &child_lock_holder32, locks);
-+
-+	/* Wait until the locker thread takes the look */
-+	pthread_barrier_wait(&barrier);
-+
-+	for (i = 0; i < CHILD_NR; i++)
-+		pids[i+1] = create_child(_metadata, &child_wait_lock32, &locks[i]);
-+
-+	/* Wait for all children to return */
-+	ret = 0;
-+
-+	for (i = 0; i < CHILD_NR; i++) {
-+		waitpid(pids[i], &wstatus, 0);
-+		if (WEXITSTATUS(wstatus))
-+			ret = -1;
-+	}
-+
-+	pthread_barrier_destroy(&barrier);
-+	pthread_barrier_destroy(&barrier2);
-+
-+	munmap(locks, sizeof(*locks) * CHILD_NR);
-+}
-+
- TEST_HARNESS_MAIN
-
 -- 
-2.56.1
+2.34.1
 
