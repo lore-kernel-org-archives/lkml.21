@@ -1,80 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388284;
-	b=Ywo8z2TE8nzHt9x3gbFXqdpJQKLRurs1nSBJCZ8ptrkVM1dTsRi5dee2iFHkcn2rwdFV
-	 C3jjk3Kh+L2KVNArJFLmgXg5FfZ6vnonQDoNt3+iU/kQ2NBaijqDXeFrkoeW4l9Eb/pTy
-	 rGdqnAShX5tREvIr//L4rfci0wQvIrtKEvAXt3ellswrmJSuffHUe4F8nfuV1O96l5Ptq
-	 xEU2qDMgN+z6haEKwIF5UxFqrVraidvI6v/LirQFvOzLPK4LndmQSoV6bmr+sylr3laAu
-	 0wADFlqY6ht/Bjd3jeEgDLbZOj3Fr/21sOOlrp31PPWHPKbN0+hLpmqUpbtjjyhKjFQ==
+	t=1796388287;
+	b=KHCg/0Q7PwWyeecg4xUUxKIWCBx3rE/osK21wfk99frGET+gVrb0i4/64UkFKY4pxz3n
+	 cdVvUUGbEofjyzYkUskD4IFbUJW5P+PJ74NFd/aQsxIbIcm2oIhpWqJINxgWn/djvIOEY
+	 Wi+CF9TD0unzL2ZD/jBMEkVmAhqvZabQn8FziBWJEvbi1zy3xn2WJGuoOfk2/C7cWTQGO
+	 Ml+carHYQhw0wpqykgb9qI+Od0lbq1IB2/4L0Voiu8mORVSnY4mctjuv1Id9NUVot6OqD
+	 q9E6oc+oIUiZcsPRTzwzI0LDCnq8Dqw1K8vRYBRI5GB5n/mpiJ0OAQ2fxulH2fa9LTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388284;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wx/LC2Thzi1bgqy2X64lGF+DfzJj5+fZEg3tE2CB/bs=;
-	b=YSqf9TIJXmmNaXVTTz3eNGKGUH+p2thD/QM1HpT3354gDrebmesWDO8dT/6sTCK5wU47
-	 bMsXb4sJ/UjCkHbeDFMR+lxqJ86/ac3OAj9KhHrmULQPukpddnSggbbUf7sNTPhGHLStk
-	 3VJScPFMgN2Pd25JWPJ5St3oyEe/Cl9gTjgrJ6ocaOqiVFvDNhj2AH9GsWJgAnhk/JWj4
-	 81a/wuv+xvOFVLkyfdFxvExyi6d3Q+VsLlb4Y/K13p7e0zwgPvYWRyOSkMgj0SsRw76/Q
-	 WO8USdla6e81uiT4dnXG5WqQLxDovFH53j60G4Jc22tkVsiCCJhpsXo9Nl7eDqlzJCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388287;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
+	b=i8pv7ti8U3lb75YaHafinoaNDcLB1dPhLMQ4ap7DZcWIGGb6MababULq36+whBBsPWZp
+	 /IqPSfu0/R3qSqAEq9fnl+t2DuTKKzjb3nFwru0wgY3dA0yyGDwkfv/O4+MhURuP6fCBj
+	 aYwVooO6YduNIpK8OCM7+lit28MsDz1VSwKjagdp1wNAgeMOUM7NZ7w6vNvZD+dyLLUwl
+	 4GzdQpzO8gjL9iXnMrAZOIPGniETSOVNWi/FyTRtmR113Z7khQKzo3+XrHQ/jCRNxwJIx
+	 7yZp3/wuM2oZp8OpLMQFi0vrXPuZC1Yqp4Q5D8ue/G/LTQzbijZwjVlYtVRg4vplpyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=JRx8e1aB;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IkZHb3j7;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=INCVXVe2;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26919606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26919606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A60D606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A60D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=JRx8e1aB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=wx/LC2Thzi1bgqy2X64lGF+DfzJj5+fZEg3tE2CB/bs=; b=JRx8e1aBhjaztUYGvwfub3DLDq
-	U3kkFv1IwM/XxuwrWE2kCV65/DH03cLOQCTw4YzhMAwTI2ODG99qBE8XBqwFhXPFsBGlDb2nZuobH
-	TGH5IQ6qax5FxQ/kSJgalIV+ZRj2STHtqtOUXSxvFGeqD4wgcpiy1w8NBoUCycT0qNONRKpQqWQOt
-	81Reg1SBaLZ43atEmPAr/MxHMMSTbU3FvbO53iCB/ntD6YkcQVgoR3eaJx+YwfT2Fm63gG/27DkIX
-	paP9rF3Yi1DwbTRiBkL/ghIe38lZGuUhBK2A5hY6F0T3QeLF3/i/X6elbOhD3x/P5PQGm/Spsy+JQ
-	GSbaS9vQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSeS-0000000EOXh-2Hoa;
-	Fri, 04 Dec 2026 12:44:36 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 301E53006DD; Fri, 04 Dec 2026 13:44:34 +0100 (CET)
-Date: Fri, 4 Dec 2026 13:44:34 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org,
-	syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
- migration_cpu_stop()
-Message-ID: <20261204124434.GT2668804@noisy.programming.kicks-ass.net>
-References: <20261120171658.Cf9qIU-Y@linutronix.de>
- <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
- <20261125193735.qrxCdHTx@linutronix.de>
- <20261126104049.GC49833@noisy.programming.kicks-ass.net>
- <20261128172430.69629-1-kmehltretter@gmail.com>
- <20261202144240.GG2668564@noisy.programming.kicks-ass.net>
- <axDIghJxSZK_eoV2@gmail.com>
- <20261203130519.GC677025@noisy.programming.kicks-ass.net>
- <axIZyLafxYayeTnY@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IkZHb3j7;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=INCVXVe2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796388286;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
+	b=IkZHb3j7BWt6fiUNgIMXritGL8gLg+vveW5J2/8kP7x/XFOPOS2F4xW2ZwGsv4xmnjre+R
+	0iF89k83i4+VkPEdh73ufAYT6UXxpxTVq9co85ymrcQsx7GQRlqvxWAzUiozpJ+XtxJOkj
+	9nwD4uPA3zsyF49wIIAsU91n/atC3D8=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-114-Lqt3mQIwOlm7nSrXaqkXNw-1; Fri, 4 Dec 2026 12:44:44 +0000
+X-MC-Unique: Lqt3mQIwOlm7nSrXaqkXNw-1
+X-Mimecast-MFC-AGG-ID: Lqt3mQIwOlm7nSrXaqkXNw_1796388283
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbe8f1fe67so6086745e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 04:44:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796388283; x=1796993083; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
+        b=INCVXVe2iTeZyhl1j6iyQcBKhAKXQt22Wd/ZZ579dxbeFmJNRcA+8ZvEQVHY/uc9c0
+         thoNAHWTxiulfV+BdrSLv4aatp568/QQCGkuR3EWJY8P+9NIadV0Kbmlvwcxjfrkp7Q7
+         h6DaRKDsYXMgHgyTbDa7LJ6jj9vGaKRINS7MQM/01pGBJ2u6gmtoNOQcD4ZSPbb9BFLR
+         U65EibAnsB6CBcizBfVpo/9jLG2oPYRSAyQkobAWx97mfk1ETe2zFl645hPLjQLvKcPO
+         MZJ7Wh9vj0jQCKRrsnLnR7oUxln2Z9q16gDU4ZR5eM/yEo7eSpy73R3xNwR8nW3ZzVHv
+         dYHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796388283; x=1796993083;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2VnKzAq9iqEE+dDdc4Ibpx5PkgfzVgOFeBH0LygA/j8=;
+        b=RVznDBbOaAfDoR0g4gbppyKy3oIBUjl+wf5yCqGodU3q5mA8lY9+grW8lDzMUHqQFV
+         lkV6DWZvCkI/lei+Hvf6F90d0OFyJ0wf/yu+z/hCHXrhT/j7+OcucOy5bilChT9yHOzu
+         TZQ46JmDEoyBKJoZgnd2/dLBXBZrUPd15vod1vIvskKZ1cyHYaKA57G6In+GtdHUTL2X
+         ERHm0m/kN90o2vprSGxh3hglqZVBkl9JhG6qROtkQvDdLrkcg9rGqGEMWEan00mQZMvL
+         i1FMiowXIb0BlXtcyl3d8LI56plyKjjEMj7mga135Np9jBYy4922dbAYZFr0bolnVHCx
+         4zDA==
+X-Gm-Message-State: APuU4Z8MfCuWQO5Npr6jDQDEBt5kkys6Km+J5xTFqEsbhXQpr5Ynqq8x
+	xh9y1gHGNGkPC6d0PA7dTM75hYUTEWGreBFDWgJ7MSK/Lxzjjbq4DAkeO0FYyabDRixyxJ3Y/dq
+	BbL+zxHRVif7jPzCEvlSIRAERgix/5zEVY+Ei+aNSdJiIA5kmqh4omHOZudnwtXW4CQ==
+X-Gm-Gg: AZFdTZe8xF2MvOZTpgt/F9R48cZpKhpQtkzvnHp8iBCFM/vLwXppOBAaVBy2tYTuBOR
+	xhZznXM+zuXkO6YMXvsb+una9e46wlvQPjwigQYB0VeQTnBqwf9udJTj8m+W2VK50k94QwKXH1Y
+	kWw6Qi0ZnIcbIR9IbyYAV0cR5HSeqgUqQQDa20hLijj/JE741hRaud3VhJCMqlY/lfcCXqLnEPc
+	/HLPevAkShE7mhff0rlQ34+LhkmLCZpomXNfF/iAJ3ohjLcEIw2JDjYZZnh1K9+W++2lYdXgYxz
+	AUHvIND/4nlomSN9+oBjLgBR07/dj3sAJ2wTOQuSQsSgoYsS1rrgUY4V2ReqXXRRyN6Jok+aEHV
+	J2lbKTktPOCzym4MQZiKv9xOvKuffshictzdJpyJ+NptOlvVr4+wXzYewuClpRurQqvbMaoi5EH
+	1gQA==
+X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr37932935e9.20.1796388283609;
+        Fri, 04 Dec 2026 04:44:43 -0800 (PST)
+X-Received: by 2002:a05:600d:82f2:b0:4bb:6a5a:7834 with SMTP id 5b1f17b1804b1-4bbeb8ae149mr37932485e9.20.1796388283297;
+        Fri, 04 Dec 2026 04:44:43 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm153193945e9.5.2026.12.04.04.44.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:44:42 -0800 (PST)
+Message-ID: <cfcf0a32a1ad578e8ad090e94eed13f839a35acc.camel@redhat.com>
+Subject: Re: [PATCH] rv: Adapt handle racing preemptions in nrp
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, 
+ Jonathan Corbet	 <corbet@lwn.net>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, K Prateek
+ Nayak	 <kprateek.nayak@amd.com>, Nam Cao <namcao@linutronix.de>
+Date: Fri, 04 Dec 2026 13:44:41 +0100
+In-Reply-To: <axKV6PhOz7eUZ4z9@gpd4>
+References: <20261204080908.129943-1-gmonaco@redhat.com>
+	 <axKV6PhOz7eUZ4z9@gpd4>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,167 +131,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axIZyLafxYayeTnY@gmail.com>
 
-On Fri, Dec 04, 2026 at 02:44:55AM +0100, Karl Mehltretter wrote:
-> On Thu, Dec 03, 2026 at 02:05:19PM +0100, Peter Zijlstra wrote:
-> > On Thu, Dec 03, 2026 at 02:50:42AM +0100, Karl Mehltretter wrote:
-> > > I'm still wondering about migrate_disable().
-> > > 
-> > > Unlike try_to_wake_up(), the push stoppers call select_fallback_rq()
-> > > before taking rq->lock. If p is running on another CPU with migration
-> > > disabled at that point, is_cpu_allowed() only checks cpu_online().
-> > > 
-> > > Could p then re-enable migration and move back to rq before
-> > > rq_lock() in sched_non_preferred_cpu_push_stop()?
-> > 
-> > I am not quite seeing the race; everything is serialized by p->pi_lock,
-> > no?
-> > 
-> > Draw me a picture?
-> > 
-> 
-> Here's one from a TLA+ model of your sched/urgent branch. Very
-> unlikely in practice, but rc5 doesn't have it.
+On Fri, 2026-12-04 at 11:28 +0100, Andrea Righi wrote:
+> Hi Gabriele,
+>=20
+> In addition to the issues reported by sashiko, maybe we should also add:
+>=20
+> Fixes: 53bc5c556b82 ("sched: Set TIF_NEED_RESCHED before calling
+> __trace_set_need_resched()")
+>=20
+> That commit moved the tracepoint after setting TIF_NEED_RESCHED, making
+> this inversion possible. Before it, the callback completed before the
+> flag became visible.
+>=20
 
-Ooh, you created a TLA+ model for this? Valentin was looking to update
-his old one. Can you share?
+Hi Andrea,
 
-Christian is keeping a git tree:
+right, good point. That commit isn't really /broken/ on its own but it's
+probably the simplest way this can get to stable streams, I'll also Cc them=
+.
 
-  https://github.com/brauner/linux-formal
-
-with various validation bits in; we should get this there.
-
-> Four CPUs, !PREEMPT_RT. A is non-preferred, B is going offline, C and D
-> are in softirq balance passes that started while A was still preferred,
-> and A has queued active balance work on C.
-> 
->    1. B: sched_cpu_deactivate(), synchronize_rcu() starts
->    2. A: npc stopper preempts p, takes p->pi_lock
->    3. D: balance pass pulls p from A
->    4. D: p runs, migrate_disable()
->    5. A: select_fallback_rq() returns B; p is migration-disabled,
->          so is_cpu_allowed() only checks p->cpus_ptr and cpu_online(B)
->    6. D: p does migrate_enable(), gets preempted
->    7. C: balance pass pulls p from D
->    8. B: grace period ends, sched_cpu_wait_empty(),
->          stop_machine() queues multi_cpu_stop
->    9. C: active balance moves p back to A
->   10. A: rq_lock(); p is on A with migration enabled,
->          move_queued_task(rq, &rf, p, B)
->   11. B: sched_cpu_dying(): "Dying CPU not properly vacated!"
-> 
-> p->pi_lock doesn't cover the migrate_disable()/migrate_enable() fast
-> paths (4, 6), nor the load balancing (3, 7, 9). D can pull from A
-> because its pass computed env->cpus while A was still preferred. C's
-> queued work can't run before its pass returns.
-
-*groan* quite so. Although I had to draw me a picture while working
-through this.
-
-
-CPU-A		CPU-B		CPU-C		CPU-D
-
-<p>
-
-		sched_cpu_deactivate()
-		  synchronize_rcu()
-
-<p -> stopper>
-  sched_non_preferred_cpu_push_stop()
-    lock (p->pi_lock)
-  						<softirq>
-						  sched_balance_rq(A)
-						    detach_tasks()
-						    attach_tasks() // p -> D
-						    
-						<-> p>
-						  migrate_disable()
-    cpu = select_fallback_rq(); // B
-						  migrate_enable();
-						<<- p>
-				<softirq>
-				  sched_balance_rq(D)
-				    detach_tasks()
-				    attach_tasks() // p -> C
-		  <GP complete>
-		sched_cpu_wait_empty()
-		stop_machine()
-
-				  active_balance()
-				<-> stopper>
-				  __active_load_balance_cpu_stop()
-				    // p -> A
-
-    rq_lock();
-    move_queue_task(rq, &rf, p, B);
-    rq_unlock()
-
-    		  sched_cpu_dying()
-		    WARN!!
-		  
-
-> The grace period waits for both passes, but not for A, which has already
-> reported a quiescent state for it.
-> 
-> The !is_migration_disabled(p) check Sebastian pointed out passes in
-> step 10, since p is no longer migration-disabled. rc5's __migrate_task()
-> would have refused B; commit 22bdf9cf90ec ("sched: Plug hole in
-> set_cpus_allowed_ptr()") drops that recheck.
-> 
-> For this you need:
-> 
->  - A's stopper delayed between steps 2 and 10, past the end of the
->    grace period;
->  - C and D to stay in their passes until steps 3 and 7;
->  - B's cpus_write_lock() to not wait for a grace period. It comes after
->    the governor cleared A from cpu_preferred_mask, so the previous
->    hotplug operation's rcu_sync grace period must still be running, not
->    wait for the passes, and be followed directly by B's.
-> 
-> I also reproduced it in QEMU on sched/urgent, with debug hooks that
-> busy-wait at those points, pick the CPUs to pull from and force the
-> active balance. Apart from the waits, the migration, locking, RCU and
-> hotplug code is unchanged. All five runs hit the warning and left p
-> running on the offline B; my test task never blocks, so _cpu_down()
-> never returns.
-> 
-> Doing __select_fallback_rq() under rq_lock(), after the existing checks,
-> should fix it. I ran the same test three times with that change: p goes
-> to C and the offline completes each time.
-
-You mean something like so, right?
-
----
- kernel/sched/core.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 514c4b529024..22f61b76b70e 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -8452,9 +8452,8 @@ static int __balance_push_cpu_stop(void *arg)
- 		 */
- 		context_unsafe_alias(rq);
- 
--		cpu = select_fallback_rq(rq->cpu, p);
--
- 		rq_lock(rq, &rf);
-+		cpu = __select_fallback_rq(rq->cpu, p);
- 		update_rq_clock(rq);
- 		if (task_rq(p) == rq && task_on_rq_queued(p))
- 			rq = move_queued_task(rq, &rf, p, cpu);
-@@ -11361,9 +11360,9 @@ static int sched_non_preferred_cpu_push_stop(void *arg)
- 		 * subsequent validation of task's current rq will help to
- 		 * safely bail out.
- 		 */
--		cpu = select_fallback_rq(rq->cpu, p);
- 		context_unsafe_alias(rq);
- 		rq_lock(rq, &rf);
-+		cpu = __select_fallback_rq(rq->cpu, p);
- 		rq->npc_push_work_pending = false;
- 		update_rq_clock(rq);
- 
+Thanks,
+Gabriele
