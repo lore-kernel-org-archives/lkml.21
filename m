@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796344179;
-	b=joHmDrwN/a2HBzYOxOfGvUAsVdmHI5SIK34WGwxjbtd46j0ziEjBIPhp5VYfrIa3rp4f
-	 O6Tb1QOw5Lu5F8GajIB4wbfU0Z6MkmZrQdyReyQ/j5G8bv1E8AcG+On4sY7dxCbR6u6Nv
-	 PjVSDS19cq+x4GCylLWNDNxh1Y7LqvkbwLxd2yXe7Ue9HAXolkkTtduJ1MBHVV3D2Eync
-	 Wp+cROHV8Jf/qnzooPUiSOsDwA1L0SkfysOZP4SObJGGvrwpoeGfX5//fdwXbURQzozZs
-	 /Q3isAVJJsVmd5NMTqwyesgofuhxFG118m4UrqQt3n+K4Kshg/Jb14UWzfqrJ2rNytg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344179;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
-	b=Q6MwLuVXICE+4ICk0oPlgW6QOlBK9l5JqNU912E4o1lNdEBE3dEVO9Y6gCDjbwEWV241
-	 tcRWwvVBjael7uhyzSQlKz7dL8jDFEYCDlzVSYysLFzXwn3Q10FjzP5GxKLealW+c0Ejn
-	 I/OSqS3PByztR6y74hc0P/R+BtA88vmIq38Edh76xamLD1QtG1lJjOgOW4J1u/qQbGz97
-	 0CrFNHNgXaAktpTrKC4NLyUVBg/Sud/IvXX6D7gTxt4kQYNwy++AIhp32z7JIm5vrlUR6
-	 72WR7xIhgW52uOTj0BURwWCFmfnrbiXfhqaUjW0BaCyE4JhEuIXo5p05+KbhRZ2TXIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsvB+qLc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4C7606A322;
-	Fri,  4 Dec 2026 00:29:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsvB+qLc
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796344178;
-	b=TSx4f9HYY3Zr0IDfiNx+XPXxk6s0+fIVeh4dHXwLj4NKs6+sIi1ldD+dqTM0zPR+ipFP
-	 foGTRBr0Se2bkZRKfZIb86FjVW/TN6EgMOKvcziFSRpAREWjTL2O02g0UulCsTiFYzPvK
-	 1codTXM6MpxMVocumnZ4H2JOwerQwMwZhdhBouhoZdyQ7K8jCpPFr62/A9D9eae/ns31S
-	 5psMknN9mrIsoxOHQbeNr4WMtIs4RAyipyi6Dxn2uyiON7iN033PBAS/8MBp62RjtVRPr
-	 z4/1H46178EVPnCAHtI7C0lbFVHJDsRUGqjRYtlojCn8RM5LB55A1ThqZcAXBHrZiDA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796344178;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
-	b=hiYjQMouL/K3+Yv8WHpl6jODdzMyzB1TvLsbeYhrNIPuuf6+G1pWxIcPCQwPofvIl9v7
-	 hfYiTAdhQZ4G1oD57kfIZYf+x5E8LvCEekFJqD+A954603p2ztL746StE430popGghdHZ
-	 335Oo4nvov65ItqQ2DqAB+owVw+1vmJ4UV2RYFGwq2W7q9cT0ZYhgqE7D04vhf8wt+JRi
-	 +GrChHlZOtgknRYRpxAWE6eYLFDIbt9VGOc4t3C1pS9IBSbtOLO9/nuEZHZg9u2O9VM/u
-	 tHVmeLVC1TX4EwFxI07hFe5THM46EnBlWzAs5A7T+7NTjSVyH67W/+WEwwH1w5vC68A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796344387;
+	b=O3k7uZZH9eNY8tI8JQ5hO5Jpu8+A+xje5sZiht0OVOyyA8gAY+aHRmvJvBHjphc3wivV
+	 tnYIjRbLrRBzmFTpOEWcmk6dojJecBfOTfL1PD0rBYzsNhkNjT4EVdYyFXKTDiTGL00t/
+	 1LnMd2NT+EIntCfMrjjcgaWPTc4cRH3fSOOJky8w6dlesHA70u1VPtUzMiiM7Iui0r9dJ
+	 k68X4CLF0BNDz7gEmE+3jSlGRFxirTFYsU8gfSgqEgAmCHJL/cZ2ewPPmIR8pxxKM4Sa7
+	 hgD+GOMAhVucRxpN8vS7soGqpcQ0icC1KdGNbX8TPMmNEw9+xMfNIfWxrL792G4I3YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344387;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+	b=FXIvFjEDO19rAQN1Br54QVXHiDcC3P5m4p1xbnhZhmiePwn27M6kyfBNBEITwKfOjQXN
+	 nZp53O4YDiAVcL6nkJKp/qW0Mz6EU8JUiNo1LMAcIMMB57RPds2CsxszoF3o2muOqyKC6
+	 2L7353u9VesPkq6TePHpOM1uu8Tmr5anoqcwu3WlYp9Tqr7ElZgEFbVnEHqf9yWGSJKVr
+	 N8xoUeqv19PG4U84k3msX5oYczupeHtOgFGgoAqphvzbP6Ju2cufGEc0Xe8dQF+69AYYE
+	 SlNHIbbh6to2Ja5Nw1JeEp9OfpN0838hOiu2tDfea+8BlGkReoi2m8oYX3jmmU0F7cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 16F8F1F000C2;
-	Fri,  4 Dec 2026 00:29:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344178;
-	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lsvB+qLc/tYNmeATAp1w02NrJmbRmMHCReNxSBv1GrWa7oF2FRwbfUCoiSLIa1K3D
-	 Mw7T2Go7KXEolHpDQ+UZUt6X8XO25HCPujrtWcx+rZLcPki2Bi/D9dnQoeB0d4FNcx
-	 TKP+TKOsXPVH6Q2GsV7e4poUCdL0GlvFTZr/k6KyHci3KHCMhpaM+CMVeiXbIZnQ81
-	 P+0kMtNuZa2rwe7rYFEWUdewuRMLDppfu/eJCkXsrQ1kAkPSkVziBcrNo36ApxYS23
-	 K5vPmC3hGVV9WzqYze75HAIZHDAvibZUoNk/Vz3XP7tL81Q/dAB6CEReoFcmg1Ka3c
-	 OXIawWcYL8OLg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6B8694135D;
-	Fri,  4 Dec 2026 00:29:37 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 18:29:37 -0600
-Subject: [PATCH ath-next] wifi: ath11k: don't enable uplink OFDMA or
- MU-MIMO on IPQ6018 APs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B3F606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 00:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B3F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f045e399acso1597495ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 16:33:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796344385; x=1796949185; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+        b=W9bGbwqnLYYikg1dqZ5rszNDUZzBoZt5QSCs2SXolHEBKLfJoQtUYv4MpREkhytUzB
+         7QfrmxgTmj2ZiCDRp8pkN49OFnKVClP2L8hJb6KnjvQFl1NR28yKjzVHmmiG0dyZ7GCj
+         hVCOZjXBypG18dBhl9gPSNyhhWKJh2VZJAcjg8MTt95YetZULUau1k91YnXUjTqFiSZH
+         QrNr8zrTkDrvM+UzQ4W5McWkBj9AyHjVMagB4jMl9qed6xBwHUlaP1l/loniYjfYktjc
+         670i07fjrb/mawyZsFH7zoLSFrW0a6WzVdcJFSRNlAsmjGqxmWcisc8RVdh8hMFb/uIG
+         h9AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344385; x=1796949185;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+        b=UsNQf1ya6ZHaIUIXpNBkq8F6ZBjjOfayUd5qPi7WWINYGNxk3EzSOSZqx3I2v2v9j+
+         8jxLTlyH1lC2/nKRrjtx32lMUVfNfPp/TuVG5roZATHe1J+HnOPYGOSnq8G/YRR3HqHW
+         AYXM3tYsJXn5pPrqEhpOOyVUDghY5X7yU5uljn+WvqMNd5OOGDD9QCDO16uAO7VU0R2j
+         fQGpiyVfxDl5QVSvT3KQXNj7xKzYIJiQw9LrnQuYAJeF4Q7AArJV9D32+TFwEmJyMM5c
+         JHXoMIp9Xv3sVydNHwGiVO7z0Ts9vY2/XwMIppnuoIxTNmX3fbLtjobOBAmhQNQphFqN
+         4iIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfJkBDbpRhQ9zMhcDrPlk59ERtx5ESlvJFWBkrzsLPS8hYMZV20gJuKOB9EU2gXcX0RnFFVlWqEo/WJF4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NX3NIXkWPpRNI4oJb8OSQw//aM52HLkPl51p5GRLyjoXnqijT
+	rXTa2YyGgevEcNGdkxagV1FRGlzBdHnWAN4JaBNdGoYlYa5PtJP4J8WVLATYrcnDcVbtzGswXyg
+	74HiXQ2FEsg==
+X-Received: from plbmo16.prod.google.com ([2002:a17:903:a90:b0:2f0:4ed9:64dd])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ef46:b0:2f0:dbe8:bb7d
+ with SMTP id d9443c01a7336-2f1ba224d08mr2258685ad.53.1796344385116; Thu, 03
+ Dec 2026 16:33:05 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:32:45 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,160 +76,131 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAC0KEmsC/x3MMQ6DMAwAwK8gz7WUBJqm/QpigMaAl4BsaJFQ/
+ k7EeMudoCRMCp/qBKEfKy+pwD4q+M59mgg5FoMzzlvjAsquGw6cIglus1AfUdfC5Z+wsU14PX3 w9dtBGVahkY97b7ucL98ID7dtAAAA
+X-Change-Id: 20261028-rust-binder-thread-spindown-414875686392
+X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=5289;
+ i=grahalt@google.com; s=20261202; h=from:subject:message-id;
+ bh=2ayv7Gwsf+9oK6BwHkB6Y6q28NdQVoteHK5rV0ednCI=; b=sKxbZgaPap8/c+8rjYIiuZPsr54J5OQBmJdiI3OvyQU6aK57us/vkF7Q8pXdyGJuR0tH40QfQ
+ RjXlnObSHjqDYu5f1BtoZDKkof2S5ekwnfkX7kx4rbWThRLqZu5ZneM
+X-Mailer: b4 0.14.3
+Message-ID: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+Subject: [PATCH 0/4] rust_binder: add support for idle thread timeout
+From: Nicholas Giunta <grahalt@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
+	Alice Ryhl <aliceryhl@google.com>, 
+	"=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
+	Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-ath11k-ipq6018-ap-ul-mu-v1-1-5099c997afd5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHAJEmsC/yWMSQ7CMAwAv1L5jCU7QJXyFcQhtIaaJaRZUKWqf
- yfAcTSaWSBJVElwaBaI8takL1+BNw30o/NXQR0qgyHTsqEtujwy31HD1BJbdAHLA58FqTN7Z5m
- 6nR2g1iHKReff+Qg1Qi9zhtPfpHK+SZ+/Y1jXDyJv89mFAAAA
-X-Change-ID: 20261203-ath11k-ipq6018-ap-ul-mu-0925a810948d
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344176; l=5587;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=iAmVTuejh0Cf0Kd9Y1h9wGurr4uk+0mXQdThVpghF8c=;
- b=XLJazDgyRK2MhuWbQGSU6+J7IKrHhUAJAozYg3qA9ALAlPxPPyyNkc591X4D4tGzGN0g2ja0H
- 9GIl+NNh6H+CI8Up6pCIUaSg6jCothJuK4cyLMk8oUA4u2yKf1iGy/d
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+This series adds opt-in per-process idle thread timeout support to the
+Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+BR_FINISHED return command, along with kselftest coverage in
+binderfs_test.
 
-IPQ6018 firmware WLAN.HK.2.7.0.1-02409, the build in linux-firmware,
-can stop transmitting for 0.6 to 0.9 s, beacons included, after a
-Basic trigger frame that asks a station for an uplink the station
-doesn't send. On an Arista C-200 AP (IPQ6018) on 5 GHz with an Intel
-BE200 client, air captures showed every gap of 250 ms or more in the
-AP's transmissions beginning right after such a trigger to the BE200:
-Basic triggers for 2 spatial streams at HE-MCS 6 that got no answer
-(the same AP's triggers for one stream were answered and never
-followed by a gap). During a gap the AP answered none of the client's
-RTS, BlockAck requests or data frames. Every station of the radio
-loses the time, and a client that keeps hitting it falls from about
-300 to 30-250 Mbit/s. With the radio in VHT mode there were no
-triggers and no gaps.
+Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+blocked waiting for work indefinitely even after bursts of IPC traffic
+subside, preventing userspace from terminating idle threads and
+reclaiming their resources. With Android's libbinder default of 15 max
+threads, this can leave up to 15 extra threads per process parked in the
+binder driver.
 
-The driver enables uplink OFDMA, and uplink MU-MIMO when the BSS has
-full bandwidth UL MU-MIMO, in WMI_VDEV_PARAM_SET_HEMU_MODE for every
-vdev but a mesh point, and nothing above the driver can turn them
-off. Leave both off for AP vdevs on IPQ6018, so the firmware
-schedules no trigger-based uplink there and stations send with EDCA,
-as with a VHT AP. Station vdevs keep them: they answer triggers, they
-don't send them.
+With this series, a process can opt into idle thread spin-down by
+configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
+to disabled, Delta::ZERO). Only registered looper threads spawned via
+BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+ready thread warm for incoming work, a thread whose timeout expires while
+it is the sole entry in ready_threads defers its timeout until either a
+peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+incoming work arrives (waking it via push_work_inner() to deliver the
+transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
+and Process::remove_thread() decrements started_thread_count on
+BINDER_THREAD_EXIT so threads can be respawned when demand returns.
 
-With this change the same AP and client had no triggers and no gaps
-in three downloads, an upload and two idle minutes, against 43 gaps
-in 8 minutes with the unchanged driver, and the radio stayed in HE.
+Series overview:
+  1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+     Adds a freezable interruptible condvar wait with timeout so Rust
+     Binder threads can time out while still allowing process freeze.
+  2. rust_binder: add support for thread timeout
+     Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+     sole-ready-thread timeout deferral, started_thread_count accounting
+     on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+     include/uapi/linux/android/binder.h.
+  3. selftests/binderfs: extract shared namespace and mount helpers
+     Factors out duplicated userns, binderfs mount/unmount, and
+     binder-control device allocation helpers across existing tests.
+  4. selftests/binderfs: add idle timeout tests
+     Adds FIXTURE(binderfs_idle) tests covering default-disabled
+     behavior, ioctl validation and runtime reset, spin-down/respawn
+     cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+     (with automatic SKIP on kernels without idle timeout support).
 
-The change and this message were written with Claude, an AI coding
-assistant.
+Base and routing:
+This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
+fix process leak on proc file creation failure"). Patch 1 touches
+rust/kernel/sync/condvar.rs and Patches 3-4 touch
+tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
+acceptable to the Rust sync and kselftest maintainers, Acked-by tags
+would allow the full series to go through char-misc-next together.
 
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.7.0.1-02409-QCAHKSWPL_SILICONZ-1
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Testing:
+- scripts/checkpatch.pl --strict (clean except for the expected
+  Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
+  and make LLVM=1 rusttest (6 passed; 0 failed).
+- x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
+  (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
+  CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
+  - rust_kernel_time KUnit suite passed (2/2, covering
+    Delta::to_jiffies_timeout()).
+  - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
+    (binderfs_stress, binderfs_test_privileged,
+    binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
+    runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
+    1 expected privileged skip each) with zero lockdep or atomic-sleep
+    warnings.
+- Cuttlefish Android GKI runs and Android binder integration test suites
+  (default-disabled regression coverage).
+
+Tooling disclosure (Documentation/process/generated-content.rst):
+An AI coding assistant (Gemini) was used to help review concurrency edge
+cases (including sole-ready-thread timeout deferral), refactor and write
+the binderfs_test.c selftests, and draft commit messages and this cover
+letter. All code and descriptions were reviewed, built, and verified by
+the submitter.
+
+Signed-off-by: Nicholas Giunta <grahalt@google.com>
 ---
-Found on Arista C-200 and W-318 APs (IPQ6018) running OpenWrt with
-Linux 6.18 and ath11k from backports 7.2, where the same change runs
-on the C-200. Tested there with the driver loaded from RAM, the
-unchanged driver first in the same hour, each run captured from a
-second AP's radio in monitor mode:
+Nicholas Giunta (4):
+      rust: sync: condvar: add wait_interruptible_freezable_timeout()
+      rust_binder: add support for thread timeout
+      selftests/binderfs: extract shared namespace and mount helpers
+      selftests/binderfs: add idle timeout tests
 
-- unchanged: 2,315 triggers to the client in 8 minutes (111 of them
-  for 2 streams) and 43 transmit gaps of 250 ms or more, 37 right
-  after a Basic trigger; a 60 s download averaged 148 Mbit/s and an
-  idle client still cost a gap every 25 s;
-- with the change: no triggers and no gap in 6.8 minutes; downloads
-  of 316, 296 and 285 Mbit/s, an upload of 489 Mbit/s (407 before),
-  HE-MCS 9 with 2 streams down.
-
-On ath-next the patch is compile-tested only. It touches the end of
-struct ath11k_hw_params, as does "wifi: ath11k: don't send the probe
-request OUI to IPQ6018" (sent 2026-11-29); each applies without the
-other.
-
-With the same client, an IPQ8074 AP (WLAN.HK.2.9.0.1-02146) sent it about
-3,100 Basic triggers for 2 streams at HE-MCS 9-11 with no gap, and a
-QCN9074 AP on 6 GHz showed no stall either, which is why the flag is
-set for IPQ6018 only.
-
-Questions for Qualcomm: is the stall after an unanswered trigger
-known, and is it fixed in a later IPQ6018 build? A limit on the
-spatial streams a trigger asks for, or a fix in the firmware, would
-cost less than turning uplink OFDMA off; if one comes, the flag can
-go.
+ drivers/android/binder/defs.rs                     |   1 +
+ drivers/android/binder/process.rs                  | 110 ++-
+ drivers/android/binder/thread.rs                   | 117 ++-
+ include/uapi/linux/android/binder.h                |  14 +-
+ rust/kernel/sync/condvar.rs                        |  47 +-
+ .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
+ 6 files changed, 881 insertions(+), 270 deletions(-)
 ---
- drivers/net/wireless/ath/ath11k/core.c |  1 +
- drivers/net/wireless/ath/ath11k/hw.h   |  4 ++++
- drivers/net/wireless/ath/ath11k/mac.c  | 11 ++++++++---
- 3 files changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f43..3ffeb2e2ecb31 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -214,6 +214,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 		.cfr_support = false,
- 		.cfr_num_stream_bufs = 0,
- 		.cfr_stream_buf_size = 0,
-+		.ap_ul_mu_broken = true,
- 	},
- 	{
- 		.name = "qca6390 hw2.0",
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..88aabfa748f88 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -231,6 +231,10 @@ struct ath11k_hw_params {
- 	bool cfr_support;
- 	u32 cfr_num_stream_bufs;
- 	u32 cfr_stream_buf_size;
-+	/* the firmware can stop transmitting after an uplink trigger that a
-+	 * station leaves unanswered: no uplink OFDMA or MU-MIMO on an AP
-+	 */
-+	bool ap_ul_mu_broken;
- };
- 
- struct ath11k_hw_ops {
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 04acd526a3ab9..c7f85030b6601 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -3015,10 +3015,15 @@ static bool ath11k_mac_set_he_txbf_conf(struct ath11k_vif *arvif)
- 	}
- 
- 	if (arvif->vif->type != NL80211_IFTYPE_MESH_POINT) {
--		value |= FIELD_PREP(HE_MODE_DL_OFDMA, HE_DL_MUOFDMA_ENABLE) |
--			 FIELD_PREP(HE_MODE_UL_OFDMA, HE_UL_MUOFDMA_ENABLE);
-+		bool ul_mu = arvif->vdev_type != WMI_VDEV_TYPE_AP ||
-+			     !ar->ab->hw_params.ap_ul_mu_broken;
- 
--		if (arvif->vif->bss_conf.he_full_ul_mumimo)
-+		value |= FIELD_PREP(HE_MODE_DL_OFDMA, HE_DL_MUOFDMA_ENABLE);
-+
-+		if (ul_mu)
-+			value |= FIELD_PREP(HE_MODE_UL_OFDMA, HE_UL_MUOFDMA_ENABLE);
-+
-+		if (ul_mu && arvif->vif->bss_conf.he_full_ul_mumimo)
- 			value |= FIELD_PREP(HE_MODE_UL_MUMIMO, HE_UL_MUMIMO_ENABLE);
- 
- 		if (arvif->vif->bss_conf.he_su_beamformee)
-
----
-base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
-change-id: 20261203-ath11k-ipq6018-ap-ul-mu-0925a810948d
+base-commit: 86266f137b5c18d477a2df8168149203852b037d
+change-id: 20261028-rust-binder-thread-spindown-414875686392
 
 Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+-- 
+Nicholas Giunta <grahalt@google.com>
 
