@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370666;
-	b=uQybZQpIbGiIpClXE3jBXGEsDG0UQHeGR1Uv5W/VNBoFJr1euiV4iv+Azl8VaRt1Ij1O
-	 ixIg2R+ZryzjStXFbkgKqGTigwaUa3qeZQtw6GxRhGvT4UQX/A3zl30TNHLzFEC4px1n7
-	 OyuwfinjQQY8DmUizxNmRbA+nQX6ysmXtdYbwf2zSWpLaiyxPTOqNsW4CMOh1thj7ruxq
-	 6YbrhIO/aB3jI2HysoiQrZzK6iQLl+mp7UzNdBOWql1FVM13Utq9LMwoIDSMcWBTSydit
-	 wlXB6RFstsUmqiLPtMacyOqb49o1qeLPW0NtLIIEolLsX5b8PG+GxVFxHX9npYQ2mLw==
+	t=1796370667;
+	b=UAyB1YEvCH3ZJ9QsmHYPNKiNJ8DQbs7Gd8eDKnenQIQEUYlg3M47iAgSm07uoZBd387a
+	 9EbFmZoQp1q5QvE3kdlzcIPF+acGgu5OwK5dXIC8JTT1M3/5slxO/xXOd6dNYcsuiPK2r
+	 1EKCUUGyG1DuGi9Wva5lPWoWloykzbsUoH4VDP+sGvj1jyQMgypKl3GgUvc8lwS3K3nX3
+	 2gu3Z9MzJvR2Sd0agT00IzKCrIOlKtkC6C4vji05xm2amuIZkIwMLWYdvxpvCpGoundRM
+	 ofcdDb8XQk6OhuNzviTk8r4hk5Lomdw4NDQwUmwC5eF7OSIQ2d+7INuBwBizAb41fXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370667;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=BjRj2D/W8LYxHmyq90zDsQNll16TX1fgQM4tNmskpbw=;
-	b=2iDJKZn+fnwL54jgXw3uGftVxsAj4FcvKlKKDEc3LbZIq0vxsBiz4djHzbUjnkmSRqE6
-	 trat3ML53oRkTC9/cfRCjf6OpLX4Dmeb5MKVjUEj62eTLVFTk0WF9wRHKwITvZ1+moENY
-	 GuogYDd5+PDNPlOnVcMkCJRf0aQi4O8LDFXW4qfIW0nAqh5Ea6o14/hF5tV0Cwqqf2Q7j
-	 7gN2iLtJ3rXj8FqghWlYzLIhGzR4kIjYW/HAQbo/Zd2fCkE9nBWVJQbBJ3bpyuwxkPUoF
-	 DWYzguUdg4hdKRz9oM5UzsYQF/ODBM/Zj0MAa9/ZNWKPJQpR696aFu8urV29e1IsZmg==
+	bh=fLu8U0dxnTz+OlaPrICrfP294JdpL5Wrhk3cU+0sOTI=;
+	b=Bl69zloQ+IHq6F1jsdWzds4Mftm8V0peZBhDWFqGMSKpprm/BD0FA4ojEX3zOrX+uFcP
+	 caY4S7japcdXISQI1cCF+bPC3swmyNXLH2rCJKOXRW2BmZbjWVAI/sCJVtcpVI3+Ig1c6
+	 BZtTl398pmhb4ONVe3ewogwc6WnPQwSBTkn+vDx9Zg1ggLqFXAx/ZMozm6AB7nF46rVJT
+	 6wTPOEMLOpzb3NuicZVXCsyQPII/GR0S56PjiJxj1CAZ8UGySF3yHUo+JEYDKtYdtEGII
+	 3kudLNWfjD7nY2WcimwCWkWpPDyLzNyrJF9XOLU1EyAteZNySYdFutDgwM7Elv32FCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cqaEAvtX;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DYoOh2NO;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E3C606A33C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E3C606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3E3606A695
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D3E3606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cqaEAvtX
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DYoOh2NO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Bj
-	Rj2D/W8LYxHmyq90zDsQNll16TX1fgQM4tNmskpbw=; b=cqaEAvtXQ7Mgc1yNke
-	H6R4Pg7uaIiGClzBqd299u1DC+Jk3v3utzaa1PGFY+wwdwjDjPv8+7DCIS9REMll
-	DSmvBKiGMTc6PdGw3thaTJPVi7K8cvCcheOIjV9+bwwRAsbwawkn+gQm+RxY/tbw
-	TjVHcCXuGMfIK9EBKbiRnkbtg=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fL
+	u8U0dxnTz+OlaPrICrfP294JdpL5Wrhk3cU+0sOTI=; b=DYoOh2NOJ1MRdknbw+
+	TRAp0ISwZ55SLzlvmLzoZhyd36+25PvUy5EaA/QMbyQJSjZ1LQyheM+VFlDhdrhD
+	YoCvbwaxXPxH/Ha5ZCqb2bn60lM7ZIv2fZHyQq+HcMDujTfBJmFJwK2Pdm8loGGS
+	mhoFQndkmTNM7u9LbmIuKpa9U=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S6;
-	Fri, 04 Dec 2026 15:50:51 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXndnXcBJr3gk_Iw--.60863S4;
+	Fri, 04 Dec 2026 15:50:50 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
 	liubaolin12138@163.com
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Xuewen Wang <wangxuewen@kylinos.cn>,
+	Dandan Wu <wudandan@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 12/31] ntfs: report attribute record update and cleanup failures
-Date: Fri,  4 Dec 2026 15:49:05 +0800
-Message-Id: <20261204074924.3927421-13-wangxuewen_ky@163.com>
+Subject: [PATCH v7 10/31] ntfs: report LZNT1 and WOF compressed stream errors
+Date: Fri,  4 Dec 2026 15:49:03 +0800
+Message-Id: <20261204074924.3927421-11-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,410 +67,211 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S6
-X-Coremail-Antispam: 1Uf129KBjvAXoW3tr43uFWUZF4UAw1UWr4fAFb_yoW8JF1rto
-	W3Zr4Yyw4v9w1UAw1093WDJr9xua98G3yUJrW5AwsrAan2q3WDC34fJ347Gayruw45Kws0
-	qw1xtws5ZFn3Ary7n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4R1rWcUUUUU
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRuxmmsScNvfeAAA3I
+X-CM-TRANSID:PCgvCgDXndnXcBJr3gk_Iw--.60863S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JFyrKFy8WryDCw47Ar13Arb_yoWxJr1kpF
+	Z3Gr93trWkXrZrWrn3tr4qva1a9348Ww4UCrWxG3W7Xa15twn5tFWjq3ZYgrZYgr95J3sr
+	Ja1DCrWDGF47XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pN380kUUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRqxmmsScNrfUAAA3g
 
-From: Xuewen Wang <wangxuewen@kylinos.cn>
+From: Dandan Wu <wudandan@kylinos.cn>
 
-Attribute creation, removal and relocation can fail after modifying
-metadata without reporting the incomplete update. Report failed record
-restoration, cluster release and cleanup, preserving the initiating
-error separately from recovery failures.
+Compressed I/O can detect malformed LZNT1 data or WOF metadata and
+compressed data without reporting it. Report corruption as EFSCORRUPTED
+and retain underlying read, mapping and allocation errors.
 
-Include incomplete removal after clusters or records have been freed.
-Retain best-effort removal behavior and ordinary early allocation errors;
-successful cluster deallocation remains a zero-status result.
+Also report EIO from LZNT1 block reads and direct reads of nonresident
+WOF tables and chunks. Avoid repeating metadata reports from resident
+WOF mapping and lookup failures.
 
-Let record removal report its own failures without repeating the same
-report in the outer attribute-removal loop.
+Report failed mapping updates after compressed writes and failed
+cluster release separately from the initiating error.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+Signed-off-by: Dandan Wu <wudandan@kylinos.cn>
 ---
 Changes in v7:
-Preserve upstream attribute-inode invalidation after successful removal.
-Use one function-scoped cluster count so later cleanup can detect
-that clusters have already been freed.
+Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
- fs/ntfs/attrib.c | 135 +++++++++++++++++++++++++++++++++++------------
- 1 file changed, 100 insertions(+), 35 deletions(-)
+ fs/ntfs/compress.c | 25 ++++++++++++++++++++++---
+ fs/ntfs/wof.c      | 39 ++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 56 insertions(+), 8 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 3e3705a4dcf7..d365d339571a 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2678,7 +2678,6 @@ int ntfs_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 		goto put_err_out;
- 	}
- 	if (err != -ENOENT) {
--		err = -EIO;
- 		goto put_err_out;
- 	}
- 	a = ctx->attr;
-@@ -2729,7 +2728,9 @@ int ntfs_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 	if (type != AT_ATTRIBUTE_LIST && NInoAttrList(base_ni)) {
- 		err = ntfs_attrlist_entry_add(ni, a);
- 		if (err) {
--			ntfs_attr_record_resize(m, a, 0);
-+			if (ntfs_attr_record_resize(m, a, 0))
-+				ntfs_report_file_metadata_error(VFS_I(base_ni),
-+								-EFSCORRUPTED);
- 			mark_mft_record_dirty(ctx->ntfs_ino);
- 			ntfs_debug("Failed add attribute entry to ATTRIBUTE_LIST.\n");
- 			goto put_err_out;
-@@ -2757,6 +2758,7 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 		__le16 *name, u8 name_len, s64 lowest_vcn, int dataruns_size,
- 		__le16 flags)
+diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+index 416d0fd8a0e2..1f26341eb031 100644
+--- a/fs/ntfs/compress.c
++++ b/fs/ntfs/compress.c
+@@ -805,6 +805,8 @@ lock_retry_remap:
+ 			ntfs_error(vol->sb,
+ 				"ntfs_decompress() failed in inode 0x%llx with error code %i. Skipping this compression block.",
+ 				ni->mft_no, -err);
++			err = -EFSCORRUPTED;
++			ntfs_report_file_metadata_error(VFS_I(ni), err);
+ 			/* Release the unfinished pages. */
+ 			for (; prev_cur_page < cur_page; prev_cur_page++) {
+ 				page = pages[prev_cur_page];
+@@ -857,13 +859,16 @@ map_rl_err:
+ 	goto err_out;
+ 
+ rl_err:
+-	err = -EIO;
++	err = -EFSCORRUPTED;
+ 	up_read(&ni->runlist.lock);
++	ntfs_report_file_metadata_error(VFS_I(ni), -EFSCORRUPTED);
+ 	ntfs_error(vol->sb, "ntfs_rl_vcn_to_lcn() failed. Cannot read compression block.");
+ 	goto err_out;
+ 
+ read_err:
+ 	up_read(&ni->runlist.lock);
++	if (err == -EIO)
++		ntfs_report_file_metadata_error(VFS_I(ni), err);
+ 	ntfs_error(vol->sb, "IO error while reading compressed data.");
+ 
+ err_out:
+@@ -1334,6 +1339,7 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 		int pages_per_cb, unsigned int page_offset,
+ 		struct compress_context *ctx, struct ntfs_compress_workspace *ws)
  {
 +	int report_err = 0;
- 	struct ntfs_attr_search_ctx *ctx;
- 	u32 length;
- 	struct attr_record *a;
-@@ -2802,7 +2804,6 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
+ 	struct ntfs_volume *vol = ni->vol;
+ 	char *outbuf = ws->outbuf, *pbuf;
+ 	u32 compsz, p, insz = ni->itype.compressed.block_size;
+@@ -1462,6 +1468,9 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 		up_write(&ni->runlist.lock);
+ 		ntfs_error(vol->sb, "Failed to merge runlists");
+ 		err = PTR_ERR(rl);
++		if (err != -ENOMEM)
++			err = -EFSCORRUPTED;
++		report_err = err;
+ 		goto free_rlc;
  	}
- 	if (err != -ENOENT) {
- 		pr_err("ntfs_attr_find failed\n");
--		err = -EIO;
- 		goto put_err_out;
- 	}
- 	a = ctx->attr;
-@@ -2857,7 +2858,8 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 		err = ntfs_attrlist_entry_add(ni, a);
- 		if (err) {
- 			pr_err("Failed add attr entry to attrlist\n");
--			ntfs_attr_record_resize(m, a, 0);
-+			if (ntfs_attr_record_resize(m, a, 0))
-+				report_err = -EFSCORRUPTED;
- 			goto put_err_out;
- 		}
- 	}
-@@ -2871,9 +2873,12 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 	err = ntfs_attr_lookup(type, name, name_len, ic,
- 				lowest_vcn, NULL, 0, ctx);
- 	if (err) {
+ 
+@@ -1471,16 +1480,26 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 
+ 	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+ 	up_write(&ni->runlist.lock);
++	if (err)
++		report_err = err;
+ 	goto out;
+ 
+ free_rlc:
+-	if (ntfs_cluster_free_from_rl(vol, rlc))
+-		ntfs_error(vol->sb, "Failed to free hot clusters.");
++	{
++		int free_err = ntfs_cluster_free_from_rl(vol, rlc);
++
++		if (free_err) {
++			ntfs_report_file_metadata_error(VFS_I(ni), free_err);
++			ntfs_error(vol->sb, "Failed to free hot clusters.");
++		}
++	}
+ 	kvfree(rlc);
+ out:
+ 	NInoSetFileNameDirty(ni);
+ 	mark_mft_record_dirty(ni);
+ 
++	if (report_err)
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
+ 	return err;
+ }
+ 
+diff --git a/fs/ntfs/wof.c b/fs/ntfs/wof.c
+index e64f40835957..25b9a87956da 100644
+--- a/fs/ntfs/wof.c
++++ b/fs/ntfs/wof.c
+@@ -294,7 +294,7 @@ static int parse_wof_chunk_table(struct ntfs_inode *base_ni,
+ 		ret = ntfs_bdev_read_from_rl(ni->vol, &ni->runlist,
+ 					     start_sector, sectors, buf);
+ 		if (ret)
+-			return -EIO;
++			return ret;
+ 		buf += sector_off;
+ 	} else {
+ 		struct ntfs_attr_search_ctx *ctx;
+@@ -655,6 +655,7 @@ out_unlock:
+ 
+ int ntfs_read_wof_compressed_block(struct folio *folio)
+ {
++	int report_err = 0;
+ 	struct address_space *mapping = folio->mapping;
+ 	struct ntfs_inode *ni = NTFS_I(mapping->host), *wof_ni;
+ 	struct inode *wof_inode;
+@@ -685,15 +686,20 @@ int ntfs_read_wof_compressed_block(struct folio *folio)
+ 				   WOF_NAME_LEN);
+ 	if (IS_ERR(wof_inode)) {
+ 		err = PTR_ERR(wof_inode);
 +		if (err == -ENOENT) {
 +			err = -EFSCORRUPTED;
 +			report_err = -EFSCORRUPTED;
 +		}
- 		pr_err("%s: attribute lookup failed\n", __func__);
--		ntfs_attr_put_search_ctx(ctx);
--		return err;
-+		goto put_err_out;
- 
+ 		goto out;
  	}
- 	offset = (u8 *)ctx->attr - (u8 *)ctx->mrec;
-@@ -2881,6 +2886,8 @@ static int ntfs_non_resident_attr_record_add(struct ntfs_inode *ni, __le32 type,
- 	return offset;
- put_err_out:
- 	ntfs_attr_put_search_ctx(ctx);
-+	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
- 	return err;
- }
  
-@@ -2893,6 +2900,7 @@ put_err_out:
-  */
- int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- {
-+	int report_err = 0;
- 	struct ntfs_inode *base_ni, *ni;
- 	__le32 type;
- 	int err;
-@@ -2912,8 +2920,10 @@ int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- 
- 	/* Remove attribute itself. */
- 	if (ntfs_attr_record_resize(ctx->mrec, ctx->attr, 0)) {
+ 	wof_ni = NTFS_I(wof_inode);
+ 	if (wof_ni->initialized_size != wof_ni->data_size) {
 +		report_err = -EFSCORRUPTED;
- 		ntfs_debug("Couldn't remove attribute record. Bug or damaged MFT record.\n");
--		return -EIO;
+ 		ntfs_error(vol->sb,
+ 			   "WOF compressed stream is not fully initialized (init %lld, data %lld).",
+ 			   wof_ni->initialized_size, wof_ni->data_size);
+-		err = -EIO;
 +		err = -EFSCORRUPTED;
-+		goto out;
+ 		goto out_iput;
  	}
- 	mark_mft_record_dirty(ni);
- 
-@@ -2924,8 +2934,9 @@ int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- 	if (NInoAttrList(base_ni) && type != AT_ATTRIBUTE_LIST) {
- 		err = ntfs_attrlist_entry_rm(ctx);
- 		if (err) {
-+			report_err = err;
- 			ntfs_debug("Couldn't delete record from $ATTRIBUTE_LIST.\n");
--			return err;
-+			goto out;
- 		}
- 	}
- 
-@@ -2940,19 +2951,21 @@ int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- 	/* Free MFT record, if it doesn't contain attributes. */
- 	if (le32_to_cpu(ctx->mrec->bytes_in_use) -
- 			le16_to_cpu(ctx->mrec->attrs_offset) == 8) {
--		if (ntfs_mft_record_free(ni->vol, ni)) {
-+		err = ntfs_mft_record_free(ni->vol, ni);
+ 	if (NInoNonResident(wof_ni) && !NInoFullyMapped(wof_ni)) {
+@@ -725,21 +731,42 @@ int ntfs_read_wof_compressed_block(struct folio *folio)
+ 		err = parse_wof_chunk_table(ni, wof_ni, chunk_idx, chunk_count,
+ 					    decomp_size, &chunk_offset,
+ 					    &chunk_size, input, input_size);
+-		if (err)
 +		if (err) {
-+			report_err = err;
- 			ntfs_debug("Couldn't free MFT record.\n");
--			return -EIO;
-+			goto out;
- 		}
- 		/* Remove done if we freed base inode. */
- 		if (ni == base_ni)
--			return 0;
-+			goto done;
- 		ntfs_inode_close(ni);
- 		ctx->ntfs_ino = ni = NULL;
- 	}
- 
- 	if (type == AT_ATTRIBUTE_LIST || !NInoAttrList(base_ni))
--		return 0;
-+		goto done;
- 
- 	/* Remove attribute list if we don't need it any more. */
- 	if (!ntfs_attrlist_need(base_ni)) {
-@@ -2960,10 +2973,15 @@ int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- 		struct inode *attr_vi;
- 
- 		ntfs_attr_reinit_search_ctx(ctx);
--		if (ntfs_attr_lookup(AT_ATTRIBUTE_LIST, NULL, 0, CASE_SENSITIVE,
--					0, NULL, 0, ctx)) {
-+		err = ntfs_attr_lookup(AT_ATTRIBUTE_LIST, NULL, 0, CASE_SENSITIVE,
-+				       0, NULL, 0, ctx);
-+		if (err) {
-+			if (err == -ENOENT) {
++			if (err == -EINVAL || err == -EOVERFLOW || err == -ENOENT) {
 +				err = -EFSCORRUPTED;
-+				report_err = -EFSCORRUPTED;
++				report_err = err;
++			} else if (err == -EIO && NInoNonResident(wof_ni)) {
++				/* Resident reads already report errors below. */
++				report_err = err;
 +			}
- 			ntfs_debug("Couldn't find attribute list. Succeed anyway.\n");
--			return 0;
-+			goto done;
- 		}
- 		/* Deallocate clusters. */
- 		if (ctx->attr->non_resident) {
-@@ -2973,17 +2991,22 @@ int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- 			al_rl = ntfs_mapping_pairs_decompress(base_ni->vol,
- 					ctx->attr, NULL, &new_rl_count);
- 			if (IS_ERR(al_rl)) {
-+				if (PTR_ERR(al_rl) != -ENOMEM)
-+					report_err = -EFSCORRUPTED;
- 				ntfs_debug("Couldn't decompress attribute list runlist. Succeed anyway.\n");
--				return 0;
-+				goto done;
- 			}
--			if (ntfs_cluster_free_from_rl(base_ni->vol, al_rl))
-+			err = ntfs_cluster_free_from_rl(base_ni->vol, al_rl);
-+			if (err) {
-+				ntfs_report_file_metadata_error(VFS_I(base_ni), err);
- 				ntfs_debug("Leaking clusters! Run chkdsk. Couldn't free clusters from attribute list runlist.\n");
+ 			goto out_free_input;
++		}
+ 
+ 		err = ntfs_read_wof_chunk(vol, wof_ni, chunk_offset, chunk_size,
+ 					  input, input_size, &chunk_mem);
+-		if (err)
++		if (err) {
++			if (err == -EINVAL || err == -EOVERFLOW || err == -ENOENT) {
++				err = -EFSCORRUPTED;
++				report_err = err;
++			} else if (err == -EIO && NInoNonResident(wof_ni)) {
++				/* Direct block reads do not report metadata errors. */
++				report_err = err;
 +			}
- 			kvfree(al_rl);
- 		}
- 		/* Remove attribute record itself. */
- 		if (ntfs_attr_record_rm(ctx)) {
- 			ntfs_debug("Couldn't remove attribute list. Succeed anyway.\n");
--			return 0;
-+			goto done;
- 		}
+ 			goto out_free_input;
++		}
  
- 		na.mft_no = VFS_I(base_ni)->i_ino;
-@@ -2999,7 +3022,13 @@ int ntfs_attr_record_rm(struct ntfs_attr_search_ctx *ctx)
- 		}
- 
+ 		err = ntfs_wof_decompress_chunk(ws, vol, mapping, folio,
+ 						folio_start, folio_end,
+ 						chunk_idx * ws->comp_unit,
+ 						chunk_mem, chunk_size,
+ 						decomp_size);
+-		if (err)
++		if (err) {
++			if (err != -ENOMEM) {
++				err = -EFSCORRUPTED;
++				report_err = err;
++			}
+ 			goto out_free_input;
++		}
  	}
--	return 0;
-+
-+done:
-+	err = 0;
-+out:
+ 
+ 	if (folio_end > i_size)
+@@ -757,5 +784,7 @@ out:
+ 		folio_clear_uptodate(folio);
+ 	}
+ 	folio_unlock(folio);
 +	if (report_err)
-+		ntfs_report_file_metadata_error(VFS_I(base_ni), report_err);
-+	return err;
++		ntfs_report_file_metadata_error(VFS_I(ni), report_err);
+ 	return err;
  }
- 
- /*
-@@ -3033,7 +3062,7 @@ int ntfs_attr_add(struct ntfs_inode *ni, __le32 type,
- {
- 	struct super_block *sb;
- 	u32 attr_rec_size;
--	int err, i, offset;
-+	int err, i, offset, rollback_err;
- 	bool is_resident;
- 	bool can_be_non_resident = false;
- 	struct ntfs_inode *attr_ni;
-@@ -3110,7 +3139,7 @@ int ntfs_attr_add(struct ntfs_inode *ni, __le32 type,
- retry:
- 	ni_mrec = map_mft_record(ni);
- 	if (IS_ERR(ni_mrec)) {
--		err = -EIO;
-+		err = PTR_ERR(ni_mrec);
- 		goto err_out;
- 	}
- 
-@@ -3133,7 +3162,7 @@ retry:
- 		attr_ni = ni->ext.extent_ntfs_inos[i];
- 		ni_mrec = map_mft_record(attr_ni);
- 		if (IS_ERR(ni_mrec)) {
--			err = -EIO;
-+			err = PTR_ERR(ni_mrec);
- 			goto err_out;
- 		}
- 
-@@ -3199,17 +3228,29 @@ add_non_resident:
- 	attr_vi = ntfs_attr_iget(VFS_I(ni), type, name, name_len);
- 	if (IS_ERR(attr_vi)) {
- 		err = PTR_ERR(attr_vi);
-+		if (err == -ENOENT) {
-+			err = -EFSCORRUPTED;
-+			ntfs_report_file_metadata_error(VFS_I(ni),
-+							-EFSCORRUPTED);
-+		}
- 		ntfs_error(sb, "Failed to open just added attribute");
- 		goto rm_attr_err_out;
- 	}
- 	attr_ni = NTFS_I(attr_vi);
- 
- 	/* Resize and set attribute value. */
--	if (ntfs_attr_truncate(attr_ni, size) ||
--		(val && (ntfs_inode_attr_pwrite(attr_vi, 0, size, val, false) != size))) {
--		err = -EIO;
-+	err = ntfs_attr_truncate(attr_ni, size);
-+	if (!err && val) {
-+		s64 written = ntfs_inode_attr_pwrite(attr_vi, 0, size, val, false);
-+
-+		if (written != size)
-+			err = written < 0 ? written : -EIO;
-+	}
-+	if (err) {
- 		ntfs_error(sb, "Failed to initialize just added attribute");
--		if (ntfs_attr_rm(attr_ni)) {
-+		rollback_err = ntfs_attr_rm(attr_ni);
-+		if (rollback_err) {
-+			ntfs_report_file_metadata_error(VFS_I(ni), rollback_err);
- 			ntfs_error(sb, "Failed to remove just added attribute");
- 		} else {
- 			NInoClearDirty(attr_ni);
-@@ -3226,12 +3267,18 @@ rm_attr_err_out:
- 	/* Remove just added attribute. */
- 	ni_mrec = map_mft_record(attr_ni);
- 	if (!IS_ERR(ni_mrec)) {
--		if (ntfs_attr_record_resize(ni_mrec,
--					(struct attr_record *)((u8 *)ni_mrec + offset), 0))
-+		struct attr_record *a = (struct attr_record *)((u8 *)ni_mrec + offset);
-+
-+		rollback_err = ntfs_attr_record_resize(ni_mrec, a, 0);
-+		if (rollback_err) {
-+			ntfs_report_file_metadata_error(VFS_I(ni), rollback_err);
- 			ntfs_error(sb, "Failed to remove just added attribute #2");
-+		}
- 		unmap_mft_record(attr_ni);
--	} else
-+	} else {
-+		ntfs_report_file_metadata_error(VFS_I(ni), PTR_ERR(ni_mrec));
- 		pr_err("EIO when try to remove new added attr\n");
-+	}
- 
- free_err_out:
- 	/* Free MFT record, if it doesn't contain attributes. */
-@@ -3243,13 +3290,18 @@ free_err_out:
- 			le16_to_cpu(ni_mrec->attrs_offset);
- 		unmap_mft_record(attr_ni);
- 		if (attr_size == 8) {
--			if (ntfs_mft_record_free(attr_ni->vol, attr_ni))
-+			rollback_err = ntfs_mft_record_free(attr_ni->vol, attr_ni);
-+			if (rollback_err) {
-+				ntfs_report_file_metadata_error(VFS_I(ni), rollback_err);
- 				ntfs_error(sb, "Failed to free MFT record");
-+			}
- 			if (attr_ni->nr_extents < 0)
- 				ntfs_inode_close(attr_ni);
- 		}
--	} else
-+	} else {
-+		ntfs_report_file_metadata_error(VFS_I(ni), PTR_ERR(ni_mrec));
- 		pr_err("EIO when testing mft record is free-able\n");
-+	}
- 
- err_out:
- 	return err;
-@@ -3813,7 +3865,7 @@ int ntfs_attr_record_move_away(struct ntfs_attr_search_ctx *ctx, int extra)
- 			ntfs_error(sb, "Can not map mft record for mft_no %lld",
- 					(unsigned long long)ni->mft_no);
- 			mutex_unlock(&base_ni->extent_lock);
--			return -EIO;
-+			return PTR_ERR(m);
- 		}
- 		if (le32_to_cpu(m->bytes_allocated) -
- 		    le32_to_cpu(m->bytes_in_use) < le32_to_cpu(ctx->attr->length) + extra) {
-@@ -3848,11 +3900,16 @@ int ntfs_attr_record_move_away(struct ntfs_attr_search_ctx *ctx, int extra)
- 
- 	err = ntfs_attr_record_move_to(ctx, ni);
- 	if (err) {
-+		int free_err;
-+
- 		ntfs_error(sb, "Couldn't move attribute to MFT record");
--		if (ntfs_mft_record_free(base_ni->vol, ni))
-+		free_err = ntfs_mft_record_free(base_ni->vol, ni);
-+		if (free_err) {
-+			ntfs_report_file_metadata_error(VFS_I(base_ni), free_err);
- 			ntfs_error(sb, "Couldn't free empty MFT record");
--		else
-+		} else {
- 			ntfs_inode_close(ni);
-+		}
- 	}
- 
- 	return err;
-@@ -5724,6 +5781,8 @@ int ntfs_attr_rm(struct ntfs_inode *ni)
- {
- 	struct ntfs_attr_search_ctx *ctx;
- 	int err = 0, ret = 0;
-+	s64 freed = 0;
-+	bool removed = false;
- 	struct ntfs_inode *base_ni;
- 	struct super_block *sb = ni->vol->sb;
- 
-@@ -5735,7 +5794,6 @@ int ntfs_attr_rm(struct ntfs_inode *ni)
- 	/* Free cluster allocation. */
- 	if (NInoNonResident(ni)) {
- 		struct ntfs_attr_search_ctx *ctx;
--		s64 freed;
- 
- 		err = ntfs_attr_map_whole_runlist(ni);
- 		if (err)
-@@ -5749,6 +5807,7 @@ int ntfs_attr_rm(struct ntfs_inode *ni)
- 		freed = ntfs_cluster_free(ni, 0, -1, ctx);
- 		if (freed < 0) {
- 			ret = freed;
-+			ntfs_report_file_metadata_error(VFS_I(base_ni), ret);
- 			ntfs_error(sb,
- 				"Failed to free cluster allocation. Leaving inconstant metadata.\n");
- 		}
-@@ -5758,6 +5817,8 @@ int ntfs_attr_rm(struct ntfs_inode *ni)
- 	/* Search for attribute extents and remove them all. */
- 	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
- 	if (IS_ERR(ctx)) {
-+		if (freed > 0)
-+			ntfs_report_file_metadata_error(VFS_I(base_ni), PTR_ERR(ctx));
- 		ntfs_error(sb, "%s: Failed to get search context", __func__);
- 		return PTR_ERR(ctx);
- 	}
-@@ -5768,11 +5829,15 @@ int ntfs_attr_rm(struct ntfs_inode *ni)
- 			ntfs_error(sb,
- 				"Failed to remove attribute extent. Leaving inconstant metadata.\n");
- 			ret = err;
-+		} else {
-+			removed = true;
- 		}
- 		ntfs_attr_reinit_search_ctx(ctx);
- 	}
- 	ntfs_attr_put_search_ctx(ctx);
- 	if (err != -ENOENT) {
-+		if (freed > 0 || removed)
-+			ntfs_report_file_metadata_error(VFS_I(base_ni), err);
- 		ntfs_error(sb, "Attribute lookup failed. Probably leaving inconstant metadata.\n");
- 		ret = err;
- 	}
 -- 
 2.51.0
 
