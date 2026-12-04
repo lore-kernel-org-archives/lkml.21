@@ -1,58 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369535;
-	b=WfmED4FBxBMYCFgEi+Dx2sU2zWmax9NJIJ2Ncnt3lrOYC5dOO7UNYkIV6JKT7L2Lakmj
-	 TKA7Iu3HeKpdjR1CwXjler9aimvmGBSVdgxcXkTl3jxOzDA3A6dAj6mNVuEh/nSw0yoeq
-	 YBNcrdoxF+jyIpDALnOZPDU59x/Wc/ppZnl4kz+xvsBI4LLfkZvOWhABIHpZc2kQMpRoY
-	 ZM1OpG8YDjJcVBeoWZi5ywyrvJZYF7QmQHicysO2+YGtJhLv3ha0rZwS3hi1UBISGqRks
-	 peak4BkXJcKaree5+UiTU+1WdlPer9E8+dq8Nb7UoEpmX3WNn2mwr29zgveVpf+Xggw==
+	t=1796369539;
+	b=AyuoiQax9gy4cJ176zdaV5M2Mf4ZjUoxrygu4m+46hkIcFJHqRNOY46mj5UJoobry29T
+	 Nam4wMO+bK9Z+wpyvRtzRfzqnsXfLnUkIg2pqxj2pe8sxnBSRpXjJ7e5TmXmrXyy+41cR
+	 IwMt1TbIOm2FxLLAbwonGF1oZ/7JdbR0qOQb2xfhgUOc2rDt/mK4SBznQG5oz+1HXTkrb
+	 ffUN8mpC2icd3ixPX1mLG+sWbE36t25fg2eyFrk2PWh1PIq9V0GbRESSNRYLw7ae9hGtj
+	 GJsGTlljKiBnSvjV+ADyKcw/iy4bHABOSCtdT/NH+C5rCnIj7IYX8k6QoWz+zv2RGQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369535;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=0bOBiLxXKtiOLBZZAIRqK5GOwhNwSjGk9Oab8m8wGVM=;
-	b=MpnGqHBG0nm2SiCjyVYd7PpWZi5braxfg18Z92QLrbAGrR8iYNrzSoagMzcniYiHUUrm
-	 1/Fvi5pnNfIfChofG3LOxCKyD6ZKigNwgIKPlwwYklYxq/2B+dAPi/g3J//d9h5BJLW/i
-	 NMAIKTp/ObFI3fNzuKK9Bm38WaoEO+9EJLF1MTdp3uQ9imeoyWSeWSKCLfATYVvMh8jMf
-	 LW8WrUUTLwY5MJwlI/EQHRElbWNi+i5xWCHMZs5xOQKrT6bwnvsCWJXXGOHqqbo9E8zE3
-	 WLSjGaxwXngrpH8dynn6yWxy8gT8PSTVp+jhsf3XYR1/xw3bu+CI/tUmlTUoHybI0Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vSSXetiA/k3HTaDnGmvXSkfjQhvxU2DZfvx1goE13Do=;
+	b=13bujqdVqF87OkIxSVBsKRlAHFy/MMRvsT7/8hLr5bgyYdwP9Y6DL8JN9u/uAZsd1V6s
+	 mKmDL8Mi4pjGDLkY9YYkHYwbjugrWmSkx5iNZNu/9cyIqLxsYrW/lyWC6tnDBR9qTZ/nL
+	 eER3b8m5DddKEkLuvqomCsz4kIGOknFsHxB6FOjoP27lCDXdVCw7V9gDMAizm7aFuyMci
+	 kIXQ+YljrXBYh4E/cQPkDVwsLVxHGu0EwnG96O8htHkhUidXllDFAa+6zXWWbQcBo6IXT
+	 JG6xkckCiQPB/IqFokGbeFijfpWVKhmV2zYiDjwFfJf8PxYS6sPPd96/aZSjbtgDRFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 440DB606A338;
-	Fri,  4 Dec 2026 07:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 440DB606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O/S3yJZn";
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464DE606A33A
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:32:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 464DE606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O/S3yJZn
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so4990835ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:32:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=0bOBiLxXKtiOLBZZAIRqK5GOwhNwSjGk9O
-	ab8m8wGVM=; b=v1FBIcQpsAmutSOT+qUYakHxBp5A06qlOWhnUXjnX4jktZPIzV
-	MbPHsqIrKHphkGH5ZhiNrtIa9OdGCbQowkuVYEUooMEH9HPiWZshoTrukwJrWbp5
-	Fy4A7V6pHKWkOH/YfPsr35VdwOgYwuLAZWRE2tvOKaYerh6g23ab9Xcro=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzQJobBJr82SKAg--.25214S4;
-	Fri, 04 Dec 2026 15:32:11 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Bradford Love <brad@nextdimension.cc>,
-	linux-media@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796369539; x=1796974339; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vSSXetiA/k3HTaDnGmvXSkfjQhvxU2DZfvx1goE13Do=;
+        b=O/S3yJZnVM2FUSrOnzPffnOPvTZsAigACsX/Y13M8tXocZSLX6qBjCGNrFCvH/LHnz
+         +O2G/au8/wV+qa8EdDU3THV7HvxtZ469vJw2Z/tkWcmzQwojZLG5fUDfMMRtYwGTwDrD
+         FzmR75amD7kQ3hg5Nsbmq9Ls6+LI1dmdDBm3RfhI+usauOx/QpSbb79jxzHiLK5Rvjgq
+         ryM+fZ9HBPEBf44T+iwbrcR1GI9hBVHPT1p4IuyohuVOHrhtnsFVx8Xx+ClSxXdQ0uoY
+         BfZbNKC+GN51u1/1OnRwTV0kB8OTLCbqkug2C1MEMQ0FYkiRjP8eliRAALjMbwtGsLhY
+         R1qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796369539; x=1796974339;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vSSXetiA/k3HTaDnGmvXSkfjQhvxU2DZfvx1goE13Do=;
+        b=l5A1lisycZvYASi97tGRYYj1wrwF6RmUqCEAPRpqqsRLhCJmGKbvsUp9Y2Hi240R+z
+         7gdcsHNVlDwVD+zNZ9669XSFFkaXxwkBBG0LsVaePqYi8ypYbeTVqmA+2HmuhomqCKZX
+         ZqI4v8+oMp5whB02PNrB74SispREk2CGEfHOlBc8xBINPZrs4gfYaG5q4TaH7fbpIaep
+         C1xEKd1ykCg82JTdi5seMrXitDx42sJ+VaT3CrR0STabiD+A3H/IClnVDW1tcIwt+FKD
+         HCVagkBwnhPeA4YKR8XwNyFCIR+q9qAc2R2cAtH7xeaglw/fju1Tou3kJmE5CvStZRjo
+         jp6Q==
+X-Forwarded-Encrypted: i=1; AL+hErEghxY8XxXtavZGyvpslRvv88+lY+XPY+n9T8qGWpYpyYmEbunwPvVarcImyixar59UM/pDVubxQ0JdoTk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2/tzdGf74DFOsE3J4rOSDnc/K0j3ayecblSRPEG8YbWAbgPih
+	QLf7bP+KClirL5BKvJGdOo4+VvYdLOcTB2hEkePjegNLigXt1n+XfMKK
+X-Gm-Gg: AZFdTZcYvzboYAwhRtvsLIjp6bcWaeOEDxtBVLLRhfKmrq+EDm6TXlocjWj4sKwX+yh
+	tpgGB07n7Kl6vHGL7cyPga8nkKbBEBm9mR6IvGd1DjKYr9P+kQLFYgjmqLm6MgXv1huNQqbzvp2
+	0WKZdyPbNZgdpwuDEJNBsGh6n5FIbt6vWS8RBDX6pBEkk6Jkgx3f5V4bGRn+F1uatoqFdowWWli
+	egssQ0bne3aMci1IiieX/XHGwuA+aD105YwVbBXMWh34hXW03ossPZz4CIz9dhB3zCk3lLIDtaM
+	4o422ghlEDNyN2NMlgvLAM9B7OwibtnC0p0dY4aB3YMMmB/GYUuiU5yVEGytfnvhQcTsA6j0TXG
+	zaNECQibcQHr9URb2/p3oxi6qQN1td7RfKse4l2D9sysIg8VbKAr3NIpYsMZyfiYTIXAkDaxxOZ
+	yCFrLxZHCZBPW/e6olKRQOYgZuyEFLAerQ85bTNW3ubBkWn4npvWVqccj0Cf9CH2x87m6pJiavE
+	WmYQ1iOF7wIJtBrVACi74XN/NeGoW2IKUuYk7RfqsteM0yvWDbkInuN0mYQ/RLXk8QEQPz+MmHO
+	0VYq8OyEmdhKnUDC45USTlHRr/S9jQDpOGAlW0y6GIoPkhjW3SC3czzL
+X-Received: by 2002:a17:90b:4485:b0:3b0:b556:ba9b with SMTP id 98e67ed59e1d1-3b5e0653e51mr940107a91.23.1796369538506;
+        Thu, 03 Dec 2026 23:32:18 -0800 (PST)
+Received: from lima-ubuntu.hz.ali.com ([47.246.98.212])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm2606200a91.0.2026.12.03.23.32.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:32:17 -0800 (PST)
+From: Qing Wang <wangqing7171@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Mingwei Zhang <mizhang@google.com>,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 2/2] media: m88ds3103: reject 3103C chip id for other bindings
-Date: Fri,  4 Dec 2026 15:31:51 +0800
-Message-Id: <20261204073151.9330-3-25031212351@stu.xidian.edu.cn>
+	wangqing <wangqing7171@gmail.com>
+Subject: [PATCH] perf/core: Subtract accumulated guest time after guest exit
+Date: Fri,  4 Dec 2026 15:32:06 +0800
+Message-Id: <20261204073206.3395313-1-wangqing7171@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
-References: <20261204073151.9330-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,75 +108,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzQJobBJr82SKAg--.25214S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw47Zw15WFy3Cr18XFWDurg_yoW8ZFyxpF
-	WDGry8AFykXanFka12gw47Ar95Ww1Utryru39rGwnrJ3WfJF4v9r1jqayUXF13AFWxAFWf
-	X3WqqFy29rWrAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPlb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x
-	0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
-	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
-	0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
-	0xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
-	IE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZF
-	pf9x07j4LvtUUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sRhdp2DwABsH
 
-m88ds3103_probe() accepts the 3103C chip id for every i2c device id, but
-only the "m88ds3103b" and "m88ds3103c" bindings create the auxiliary i2c
-client for the internal tuner (dt_client). A 3103C chip probed through
-the plain "m88ds3103" id therefore ends up with dt_client == NULL, while
-m88ds3103_sleep() selects the internal tuner path by chip id and calls
-m88ds3103b_dt_write():
+From: wangqing <wangqing7171@gmail.com>
 
-  general protection fault in m88ds3103b_dt_write
-  m88ds3103_sleep
-  dvb_usb_fe_sleep
-  dvb_frontend_thread
+After perf_put_guest_context(), is_guest_mediated_pmu_loaded() returns
+false. As a result, __perf_event_time_ctx_now() does not subtract
+accumulated guest time even when exclude_guest is set.
 
-The 3103C chip id is unique to that part, and the 3103C initialization
-is only performed for the 3103C binding. Accept it only there; other
-bindings get -ENODEV instead of running a partially initialized
-frontend.
+Fix this by subtracting accumulated guest time from the total context
+time when exclude_guest is set.
 
-Fixes: a05d61fe0a9b ("media: m88ds3103: Implement 3103c chip support")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Fixes: 4593b4b6e218 ("perf: Add a EVENT_GUEST flag")
+Signed-off-by: wangqing <wangqing7171@gmail.com>
 ---
- drivers/media/dvb-frontends/m88ds3103.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ kernel/events/core.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/dvb-frontends/m88ds3103.c b/drivers/media/dvb-frontends/m88ds3103.c
-index d79b88848a8c..40757549fd67 100644
---- a/drivers/media/dvb-frontends/m88ds3103.c
-+++ b/drivers/media/dvb-frontends/m88ds3103.c
-@@ -2089,8 +2089,15 @@ static int m88ds3103_probe(struct i2c_client *client)
- 	switch (dev->chip_id) {
- 	case M88RS6000_CHIP_ID:
- 	case M88DS3103_CHIP_ID:
--	case M88DS3103C_CHIP_ID:
- 		break;
-+	case M88DS3103C_CHIP_ID:
-+		if (dev->chiptype == M88DS3103_CHIPTYPE_3103C)
-+			break;
-+		ret = -ENODEV;
-+		dev_err(&client->dev,
-+			"Chip id 0x%02x requires the m88ds3103c device\n",
-+			dev->chip_id);
-+		goto err_kfree;
- 	default:
- 		ret = -ENODEV;
- 		dev_err(&client->dev, "Unknown device. Chip_id=%02x\n", dev->chip_id);
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad8..0b5127b10786 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -887,6 +887,8 @@ static inline u64 __perf_event_time_ctx_now(struct perf_event *event,
+ 					    struct perf_time_ctx *times,
+ 					    u64 now)
+ {
++	u64 time;
++
+ 	if (is_guest_mediated_pmu_loaded() && event->attr.exclude_guest) {
+ 		/*
+ 		 * (now + times[total].offset) - (now + times[guest].offset) :=
+@@ -895,7 +897,11 @@ static inline u64 __perf_event_time_ctx_now(struct perf_event *event,
+ 		return READ_ONCE(times[T_TOTAL].offset) - READ_ONCE(times[T_GUEST].offset);
+ 	}
+ 
+-	return now + READ_ONCE(times[T_TOTAL].offset);
++	time = now + READ_ONCE(times[T_TOTAL].offset);
++	if (event->attr.exclude_guest)
++		time -= READ_ONCE(times[T_GUEST].time);
++
++	return time;
+ }
+ 
+ #ifdef CONFIG_CGROUP_PERF
 -- 
 2.34.1
 
