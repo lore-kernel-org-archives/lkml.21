@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401732;
-	b=y/ZlcFRcMp9QxccN0qBW5tYtmO2d8rBr/0x8jinaF/rJ9iwbQ9Buh1kpSkMFvjIcjFFZ
-	 P04IRivWX1KFtlxDYvVeE2Ta8YfNv1/95KZYex6u/PMYCwWc3tg90HXZhEsUAj/eaEyzh
-	 lgLIjcLZwwK+/tHseDpS6eZnfFYielFVVUQlcKN5u2hr4KyEr/fg1LaEb+VjOig75zfLn
-	 4rqgECVsDtbLnUQqtHB5jN+QO+ekwF+cLuNOSaYlT8+wXHDyS31TP7Z0Ot5QIQWcQvV0a
-	 VzoyS/wMfuI0pNE0gtLeN72ZLxtT9PZts9Edyo9gWIUQjfHT8WpeMudiEiChphdefQA==
+	t=1796401731;
+	b=cj8X7Mu3wNbGdS8BbVZkn7yDDIU2neZyvM/4rrgi0TvLZJFX6+535phvyajtSauvbKku
+	 rII72aZJXwVqPLN2HQSOmxjwhcOpMWOOdDU1JDtWNVDVIxAVrOq1yEclYNSTUSautlkRX
+	 Vq/608/8X59J6AknmN9KYJ8khLxyX+L9l8/5/Sdk/r6ide7bURxZ56/BNdlIIlLScVp3V
+	 GRqYH+GkbiwaAmYgvhw2lldmmRHotG4heJ0iZNEgxa/sDP8Aa/YyU5S+MXLzDMUmOaV3P
+	 ZQD/zeLMdtj86rAc0cxt0EakFn5bCG0fzNczRujkVjamLVJGWbeyeuftuihrHVJXB4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401732;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4eT4AJfBiOEC78eXDiKba4QRC1we8TmgQRYWvWtit2M=;
-	b=cyh0JbTk+TKCOdziRFcexyhRQ36O5wUn/aqIPf7UUSonejiFDzl+5KeGmyi5jbVQtRTQ
-	 accO3woCeEUn/bQnUoBWd7LOjHekUGToBTX1R9M+j3vwXlCQ1Efjx8Pv707oPWjhNPQi/
-	 tMjIqf4XoUFilcJ0Iz+UwKxm/cRNt5jvnHAzEzSg4Cev//985b+gx+bgND/r+Qle0CJqK
-	 bAEaOWZBn7yael7ZH+Htv1yCIPQX4Qwe1jvax2/WbD+sPrsdhbfqqO7N/X7aRXnnAud6B
-	 5D0xz4eB3axNPs07R1f2EiTMfm6AtsnuiiuV3e3QGyF44Zb88ItCkP9cPusTZxn9aVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lqL1H4yZmPsRf9pBdSsl9yQOzkDNpyh6lra4V9sGsLo=;
+	b=F5EQtask1IPsjJqeMDHOhdOnujD8MyB1BuslQWi+9JItkeW9Tan5FJj3kXQsAgEedD63
+	 4xmkXhtHbWTVLGbcjwR+QwkRDZTuurjQJ3zN07YXAwnGVvQTnZpSaRgXBArjl8SRWDgx6
+	 cf2w68IxNsEfBtvfnYWmdhRuNh8Adv/H36t49sBe+64WJOuHOm1UuYzJKtqwN/2CPh/bO
+	 7X9xXoOQ9mnCWTmFSPu4JuoGxYI3XnaYXsJwGR3vyS0nPPzAONNrshStGowCi11Iwb4Ot
+	 I6odofv67l2+s1P46sU0VJcmVr2oJFjbxpxCfjdyzqaqBbcG6BiK5FzZ0mUMr9pQZGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9+xj9cx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQ5kBds4;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92CC606A338;
-	Fri,  4 Dec 2026 16:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB86606A334
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:28:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB86606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9+xj9cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1648A1F00A08;
-	Fri,  4 Dec 2026 16:28:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401731;
-	bh=4eT4AJfBiOEC78eXDiKba4QRC1we8TmgQRYWvWtit2M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f9+xj9cx+35LBtRYZXA7wX/+xGm2nyQ7QwufZWAUqbd3WipqmS6Q3WgeYpbK62McB
-	 Yn8jjSbJFJHJsn9GbXCzsd2hWiPdeVpU4lLgPqLVSet0fNeVPdZO8c3twE3fpG6f+7
-	 hkET70tvgQJgAFoj8vw3MamNlxwOyZL2I5M3TcUaZA2i/OvvHJGUIAROMkcqWLeXu2
-	 4xldqWSdYn/xxmC3GLt5KzoNGf+U3edUMKcsGY3y1fUxZgt0hXGG8GC/jwTETsRNJN
-	 d6FqGHhJxEFXofJCpI4VqjwRpY+58lCjmoNh3C6NCV/am+oFVgmvgqnnA+ok5c8wIJ
-	 3nb/kihhmTR/g==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fQ5kBds4
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1584241eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 08:28:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796401729; x=1797006529; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lqL1H4yZmPsRf9pBdSsl9yQOzkDNpyh6lra4V9sGsLo=;
+        b=fQ5kBds4BwHKeyDooVe9VNHGwp50rP4icyVjvZ9l3PUJgeXlDWWeY2nDeaemauJD1f
+         4ssaNWnt6yXj3hMjkOYjX/gMEfgRzfKF1b9CFr5CLvJb8D1+PJfgRWwITUtfATlcnFTC
+         V0undVdCCsDCJntkCWKvP+cELeBREo7v1m8X8ZkB2wKkNe5hNAlCxMpr9ANj9E3lq3lQ
+         ZSiB7QnThKzNem6HzbUFlMOMDvRJkTZRNAcDIehYudETboPWBsUlySRAPkCPGL0xBUCs
+         xSeVjcIpGnZDzELxUlTWLo2qKcXL3dgQvnthYJfmd/HRlq/SJrwPGxEQ0+EmyxYd/aAt
+         xdLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796401729; x=1797006529;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lqL1H4yZmPsRf9pBdSsl9yQOzkDNpyh6lra4V9sGsLo=;
+        b=j34uvKkxH4BOh3cBXsybOOq6RMFUCz0FkD7dOtJprSu7Eggk2ShH/TxMVJK+E/oqkW
+         8kqstfFB/F7TFGSgdh/g2R5WJXitYkFdaBKtczpxSOilWbr9W3DPuPcpYjtnlm5f2cMR
+         sy8whVPgOW6aZwazBaOJnH5nNvljBloHmXRHu+SPVrrqoVZTYtrz8ZLR3/wsTXTV6bR9
+         qDESp9iKVxBuPECDZPpqMLVs12OXpXYUCIMpPuOTWXXfuvBmvebO2w3FSMqzz/FAovb2
+         p0dKum304iYMVJd1wr3qDktrSb5gHhXACc2J/5g9b3MT/16GaK08ZnCqDS7D6i0r2FWP
+         8nSA==
+X-Forwarded-Encrypted: i=1; AL+hErHY4Cov3ZexYq8nZqp5FyFxocpsgGbf0p182yzd2Sr84towTYIb3onhP3L/XwSud/CP7Kctu9GwgQd1hGw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYT8m7ZPMEZyFmBg4+BhYLLulzStdWDi7/owgAb5ZfITFhT/M2
+	kfc6aisW2P+s/JT1QTo9TogHNaQNZ6cMLa+xtQ5PNICVCxQ3py6GoqKO
+X-Gm-Gg: AZFdTZeqKPOXV9kODv9g7N59Wdxi1Vz8rI+G3CryjG35yPUd+4qLsIllmbfNYc+mM2/
+	BtFg93GwnbkZv2OUQno9wD71VtDiuqo1PMsCAMKYx+FozEyUE/eWpbIBnM0DWw6MnMpnkMh6m5v
+	RbcZBLjnMyyubgLj1rrgRCXoUnhaZirx9Aw7TgxL8RZriSSSKEYbgz+hUkBfgiRlkyTV766E3TW
+	frv9Ws3WcRfLE4CNDNf/xvDYNhtjscosI9w9S231I1ofqTTK/ZvNQWjYtbFBMnrAuqvsJvMvyJ9
+	jqgvhJhLx+Gy8DZxjnSPlwdi4DtZWIy3+wsbmIiEIlY1n0d2222dnuKhrp+aaPj/ArfnM1PNxyP
+	aEsUZjElS2bDkY2BSmLrqxZbkytgwIGqOYhVZOrJdckyFO1lGLu5tvRnWliSg301O6/ElpUjyH4
+	nzwC/odlq51YL02+9zocWG+AuF4O5i9lv9eaHex06PJnKdr6+Sa9HcbXFfwHyiHJLfd2UbNt2J2
+	c3S+zLh9LXHZj04+Z3JS+kx016mvI1jJif/MIzrgtpBmoDYtCfDlB+3fLG47xH200bDGmDLkXF8
+	ylFi8nwAILHIaeBfnB8xSdEJEdY1iG3cpnf/n9W0ptt6TIfgVazX5QaJvzJzMDGj9yV68RyWKl3
+	VVxH38TCvJGRdc/yiDipVSOEZ1tmO0xOPJRDgvGoWjCeciW8FMQTNXp6UTnlYtRqOzsWBCshW/s
+	8NJir9wXNO9eRkHK3YFHxBX/P5EecVC4lBo7tgmE43oA==
+X-Received: by 2002:a05:693c:821c:b0:387:2ecc:c5bc with SMTP id 5a478bee46e88-3875223f0d8mr2979745eec.41.1796401729138;
+        Fri, 04 Dec 2026 08:28:49 -0800 (PST)
+Received: from kapoor.iiserb.ac.in ([203.18.51.239])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9815193eec.8.2026.12.04.08.28.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:28:48 -0800 (PST)
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Yasin Lee <yasin.lee.x@gmail.com>,
+	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next v2 08/15] xsk: Drop references of a run of buffers at once
-Date: Fri,  4 Dec 2026 17:27:13 +0100
-Message-ID: <20261204162723.755897-9-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
-References: <20261204162723.755897-1-bjorn@kernel.org>
+	Arnav Kapoor <kapoorarnav43@gmail.com>
+Subject: [PATCH v3 6/6] iio: proximity: hx9023s: use plain division in get_samp_freq
+Date: Fri,  4 Dec 2026 21:58:03 +0530
+Message-ID: <20261204162808.923774-7-kapoorarnav43@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204162808.923774-1-kapoorarnav43@gmail.com>
+References: <20261204162808.923774-1-kapoorarnav43@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,243 +105,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the AF_XDP provider drops the page pool reference of a
-buffer inside the redirect, before the driver drops its own. A driver
-that lets go of a page after its last buffer still holds the chunk
-then, so the chunk returns later, on an extra empty descriptor. A
-return in the middle of a poll also shows the RX ring and wakes the
-reader.
+hx9023s_get_samp_freq() computes the fractional part of the sampling
+frequency with div_u64(), but nothing here needs 64 bits: KILO % odr
+is at most 1000, so the dividend is at most 10^9 and fits in an
+unsigned long on 32-bit as well. Use a plain division, and drop the
+linux/math64.h include, which has no other user left after the
+previous patches.
 
-Drop the references of a run of buffers from one chunk together, when
-a buffer comes from another chunk or at the NAPI flush. A chunk that
-this frees returns on the descriptor of the last buffer of the run. A
-return while a run is pending ends the run first. Returns wait for the
-flush of a poll that delivered to the socket, and go out at once
-otherwise.
+No functional change.
 
-Only the queue NAPI delivers, so a run needs no lock and never
-outlives its poll. A receiver that goes during the poll still gets its
-run dropped before its RX ring goes.
-
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 ---
+ drivers/iio/proximity/hx9023s.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Notes (v2changes):
-    Changes in v2:
-    - New in v2, reworked from "xsk: Drop the references of a run of
-      buffers at once" of the v1 full series. The socket dropped its
-      reference to a buffer inside the redirect, before the driver was
-      done with the page, so a chunk that the driver lets go of after its
-      last buffer still came back on an extra empty descriptor. A return
-      while a run is pending ends the run first, so the run's last
-      descriptor is the last one reserved, and returns of a poll that
-      delivered to the socket wait for its flush.
-
- net/xdp/xsk.c    |  2 +-
- net/xdp/xsk_mp.c | 81 +++++++++++++++++++++++++++++++++++++-----------
- net/xdp/xsk_mp.h |  2 +-
- 3 files changed, 65 insertions(+), 20 deletions(-)
-
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 33d4cbee658d..2e37f3b2f82f 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -468,7 +468,7 @@ static void xsk_flush(struct xdp_sock *xs)
- 	struct xsk_mp *mp = xs->pool->mp;
+diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
+index e10463359522..5eb9f07f125a 100644
+--- a/drivers/iio/proximity/hx9023s.c
++++ b/drivers/iio/proximity/hx9023s.c
+@@ -18,7 +18,6 @@
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/irqreturn.h>
+-#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/pm.h>
+@@ -705,7 +704,7 @@ static int hx9023s_get_samp_freq(struct hx9023s_data *data, int *val, int *val2)
  
- 	if (mp)
--		xsk_mp_flush(mp);
-+		xsk_mp_flush(mp, xs);
- 	xskq_prod_submit(xs->rx);
- 	/* The provider releases FILL as it takes it, see xsk_mp_take_fill() */
- 	if (!mp)
-diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-index fa5e715233ad..4cf205fbe2e6 100644
---- a/net/xdp/xsk_mp.c
-+++ b/net/xdp/xsk_mp.c
-@@ -8,9 +8,11 @@
-  * span chunks. Each buffer of a packet that XDP redirects to the socket
-  * becomes one RX descriptor, at the address the device chose.
-  *
-- * The socket drops the page pool reference of each buffer it takes. A chunk
-- * goes back to userspace once nothing in the kernel uses it, if a buffer of
-- * it reached the socket: the descriptor of the buffer that freed it carries
-+ * The socket drops the page pool references of the buffers it takes, those
-+ * of a run of buffers of one chunk together, once a buffer of another chunk
-+ * comes or the NAPI poll ends. A chunk goes back to userspace once nothing
-+ * in the kernel uses it, if a buffer of it reached the socket: the last
-+ * descriptor of the run that freed it carries
-  * XDP_RX_CHUNK_RETURNED, or, when the device lets go of the chunk later, an
-  * empty descriptor at the chunk does:
-  *
-@@ -84,6 +86,13 @@ struct xsk_mp {
- 	 * file.
- 	 */
- 	struct xsk_queue *fq;
-+	/* Chunk of the last buffers the socket took in this NAPI poll, and
-+	 * their number. Their references are dropped together, see
-+	 * xsk_mp_drop_pend(). Set only from the socket taking a buffer until
-+	 * the flush of that poll, or a return in between.
-+	 */
-+	struct net_iov *pend;
-+	u32 pend_nr;
- 	/* Page pool of the chunks that went back to userspace and still count
- 	 * against it, and their number, see xsk_mp_returned()
- 	 */
-@@ -282,19 +291,24 @@ static void xsk_mp_publish(struct xsk_mp *mp, struct xdp_sock *xs)
- 	xs->sk.sk_data_ready(&xs->sk);
+ 	odr = hx9023s_samp_freq_table[index];
+ 	*val = KILO / odr;
+-	*val2 = div_u64((KILO % odr) * MICRO, odr);
++	*val2 = (KILO % odr) * MICRO / odr;
+ 
+ 	return IIO_VAL_INT_PLUS_MICRO;
  }
- 
--/* Drops the reference of the buffer of @niov that the socket took at the
-- * last RX descriptor. Only the owner of the queue changes the count of a
-- * chunk that delivers to the socket, so this needs no atomic.
-+/* Drops the references of the buffers the socket took from one chunk. Only
-+ * the owner of the queue changes the count of a chunk that delivers to the
-+ * socket, so this needs no atomic.
-  */
--static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
--			    struct net_iov *niov)
-+static void xsk_mp_drop_pend(struct xsk_mp *mp, struct xdp_sock *xs)
- {
-+	struct net_iov *niov = mp->pend;
- 	struct xdp_rxtx_ring *ring;
- 	atomic_long_t *count;
- 	long left;
- 
-+	if (!niov)
-+		return;
-+
-+	mp->pend = NULL;
- 	count = netmem_get_pp_ref_count_ref(net_iov_to_netmem(niov));
--	left = atomic_long_read(count) - 1;
-+	left = atomic_long_read(count) - mp->pend_nr;
-+	mp->pend_nr = 0;
- 	if (left > 0) {
- 		/* The device still uses it: its last put hands it off, onto
- 		 * a descriptor that the RX ring keeps room for
-@@ -307,8 +321,9 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
- 		return;
- 	}
- 
--	/* Free: back to userspace with this descriptor, with the count of a
--	 * free netmem
-+	/* Free: back to userspace with the last descriptor of the run, with
-+	 * the count of a free netmem. No return comes between a run and its
-+	 * end, see xsk_mp_hand_off(), so that is the last one reserved.
- 	 */
- 	atomic_long_set(count, 1);
- 	mp->owed -= niov->mp_hand_off;
-@@ -321,6 +336,17 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
- 		XDP_RX_CHUNK_RETURNED;
- }
- 
-+/* The socket takes a buffer of @niov at the next RX descriptor */
-+static void xsk_mp_take_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-+			    struct net_iov *niov)
-+{
-+	if (mp->pend != niov) {
-+		xsk_mp_drop_pend(mp, xs);
-+		mp->pend = niov;
-+	}
-+	mp->pend_nr++;
-+}
-+
- static netmem_ref xsk_mp_alloc_netmems(struct page_pool *pp, gfp_t gfp)
- {
- 	struct xsk_mp *mp = pp->mp_priv;
-@@ -384,6 +410,7 @@ static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
- {
- 	struct net_iov *niov = netmem_to_net_iov(netmem);
- 	struct xsk_mp *mp = pp->mp_priv;
-+	struct net_iov *pending;
- 	struct xdp_sock *xs;
- 
- 	niov->mp_hand_off = 0;
-@@ -405,8 +432,19 @@ static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
- 		return true;
- 	}
- 
-+	/* A NAPI poll that delivered to the socket shows the descriptor with
-+	 * its flush, as when fbnic cleans its rings after its packets or a
-+	 * program drops a packet. A pending run ends first, so that its last
-+	 * descriptor stays the last of the run. A NAPI after its flush, as
-+	 * mlx5 when it reposts, shows the descriptor at once, and so does an
-+	 * owner outside the NAPI, which runs only while the NAPI cannot.
-+	 * Only the NAPI of the queue puts the socket on its flush list.
-+	 */
-+	pending = mp->pend;
-+	xsk_mp_drop_pend(mp, xs);
- 	xsk_mp_return(mp, xs, niov);
--	xsk_mp_publish(mp, xs);
-+	if (!pending && !xs->flush_node.prev)
-+		xsk_mp_publish(mp, xs);
- 	rcu_read_unlock();
- 	return true;
- }
-@@ -760,10 +798,11 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 			goto drop;
- 
- 	/* Room for the packet, and for a return of every chunk that the
--	 * kernel owes after it, so returns never wait: those it owes, and one
--	 * per buffer, as the device may keep the chunk of each
-+	 * kernel owes after it, so returns never wait: those it owes, the
-+	 * pending one, and one per buffer, as each may start a run whose
-+	 * chunk the device keeps
- 	 */
--	k = 2 * n + mp->owed;
-+	k = 2 * n + 1 + mp->owed;
- 	if (xskq_prod_nb_free(xs->rx, k) < k) {
- 		xs->rx_queue_full++;
- 		return -ENOBUFS;
-@@ -782,9 +821,9 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 			       skb_frag_off(frag);
- 			len = skb_frag_size(frag);
- 		}
-+		xsk_mp_take_buf(mp, xs, niov);
- 		__xskq_prod_reserve_desc(xs->rx, addr, len,
- 					 i + 1 < n ? XDP_PKT_CONTD : 0);
--		xsk_mp_drop_buf(mp, xs, niov);
- 	}
- 
- 	if (!head_desc) {
-@@ -800,13 +839,19 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 
- /**
-  * xsk_mp_flush - give back chunks at the end of a NAPI poll
-- * @mp: provider of a socket that received in this poll
-+ * @mp: provider of @xs
-+ * @xs: socket that received in this poll
-+ *
-+ * @xs comes from the flush list, as the provider may have dropped it as
-+ * its receiving socket during the poll, see xsk_mp_del_sock(). Its RX
-+ * ring stays until the poll ends.
-  *
-  * Context: the queue NAPI, from xdp_do_flush(), before the RX ring is
-  * submitted.
-  */
--void xsk_mp_flush(struct xsk_mp *mp)
-+void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs)
- {
-+	xsk_mp_drop_pend(mp, xs);
- 	xsk_mp_flush_returned(mp);
- }
- 
-diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-index b2e3909f282f..3a83b615396b 100644
---- a/net/xdp/xsk_mp.h
-+++ b/net/xdp/xsk_mp.h
-@@ -13,7 +13,7 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_device *dev,
- 		u16 queue_id, u16 flags);
- void xsk_mp_unbind(struct xsk_buff_pool *pool);
- int xsk_mp_wakeup(struct xsk_mp *mp);
--void xsk_mp_flush(struct xsk_mp *mp);
-+void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs);
- void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
- void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
- bool xsk_mp_rx_taken(struct xsk_mp *mp);
 -- 
-2.56.1
+2.53.0
 
