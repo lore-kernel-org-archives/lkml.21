@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420049;
-	b=BbR0H6uq7bvfCq33C95r3EgnST12YXD9qLyhVxHe5xgV2ngfx3t5Kw/49E0m/RQgQs8T
-	 nqPHjKhQdPtvR72S7XsdVqCkXr5h191+6kd+GdiSU0gxwakO2DdUmZ1LyOJSvXnCdt8Vq
-	 QsKnXSg3slcnT8cB/cVMSr9AymbixE1n9S0m4++7VRDUofao2GGoPGiDmiNqhoutRQPbH
-	 QS6piTkz8/ymeyKkHOoqE3C6kxU4mkoUdLbTqicNBhFnYurq51xcpAHI1mYnPNuwmvtgu
-	 w+6OJ3XYRzbK7TXNutaieIg+G1Nw9TX+vl2QaC88LwUcSm4SxNI3+o+HPV7jPvYifvw==
+	t=1796420048;
+	b=OJTVEDPZRS477NgarvIetxrCDsQSt4MUP9xFk/CwWcy8/3BVUEgiqRYncmgvZKiDiklV
+	 POVg0eP1KXScdlTwOzaUVDZCjZYSvfvnctpJlKOeVUZsm3f1Z3jyXEB4ms8ERLEMwiddD
+	 2H3yuUtxvnN/tFa0yx1sj9FEyD8Xu6Ii3XvaeCNKxkymVP7B10vtbhXZajD/G0D1fV34/
+	 Cvze0QLb53YYdDfU9Q+saRP3Hy9fxlsZWuJtdJgOu6sXcKkwrhDbpAmUpdhZ3cB0hUtwE
+	 CMqNtMVsmz2K7/Ye0ImQtH/7yxxSmaCqn+vsJ04eN/IoY+uVlL3dg7IXMr9V8SdOBIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420048;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=miOF897h3agBTp5srEn+QIdh5xzvAxAECqdHqOog2NI=;
-	b=t8bNMTyoE1P/72kT2jKNkTtygQBBOrhunxGwH+GEx2jnVk9/Ve7xrbDkFcHxkKowym3/
-	 57kUdT93L9lX/TPXfIqGiCGqMMWBIPghmoqigZeNzApZuTAfq33WJcbU+LiW6QPUTxqdU
-	 O4EO/4cWzXK4X55SBTGEL5T/eN6q8S8ScsK5TuCllfOqEM85EvAIQGsQceiPpMGvAXq0X
-	 0p+Jbl8yB7RCO/yMOzvomuksvFq+Qm8gXGsfstbXNNLOLPpqaR6VSUfTc9M6E/EH8sAnE
-	 nu2wtnTNNWLvlcbt1R5mvj6wyKyt/WK3b1m754k6yVz7tAnS85eFNg8QABZ6r1p8+Dg==
+	bh=LA40KJvIhNGZS7H8PPlVr16inDxCtT5GXTkQCNfK0u0=;
+	b=x7hR4sRg/j9ULnkK18hmaGhpQXIif16DB0/Rex2dP+1rXRrRWZry8htD91+NFwAfajw4
+	 rzGtz4gtVKoz61LvK/nmMLFzlK126/Rq02irIIeqgqfllUVzK3lcG9UQ0a2Ky57nZdquC
+	 kUA6vPv3CezLq8nSRPFqe+EqBLBL3LjsBMs1pIxabg9zqZQmtzmuRIDGyk18IJWTeC39S
+	 rb4pql37Jx4bs+pN93xteh5i2BAuhg13HYXtLQhqtvmaUMNyX/hOw9hP4/16emlLpRSOW
+	 qkxkyKOTgW9tkgxlf/iVcXmlq9uPIur0fYHNxVazLeNNzaEbfMeGc120t7QrRAsIhiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fgyzrr46;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tGRUo4as;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43477606A33C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43477606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50140606A330;
+	Fri,  4 Dec 2026 21:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50140606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fgyzrr46
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tGRUo4as
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C1462C026E0;
-	Fri,  4 Dec 2026 21:34:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C0EC0603C4;
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 228761A1957;
 	Fri,  4 Dec 2026 21:34:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4126011EA18B6;
-	Fri, 04 Dec 2026 22:34:06 +0100 (CET)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E4D44603C4;
+	Fri,  4 Dec 2026 21:34:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 07A3711EA1870;
+	Fri, 04 Dec 2026 22:34:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420047; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796420045; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=miOF897h3agBTp5srEn+QIdh5xzvAxAECqdHqOog2NI=;
-	b=Fgyzrr46Yy3rX9/5y6YdWrYio+YzfYvPOCz5sbDPuXRe1hcaz791W9u16AijsT+zi9zX4h
-	N454liiuxQYT0PJppIdX/c86KFAwWtGkIPBTgZivwc5PBXXbeZb8RoJ3Jdy29z18zfAi4c
-	swKAe3a5vb5+SBBaETF6OCvSmdiragSUd6hfEerj8gKdOL326z718jpmUrFkFjK8cJ/c9O
-	8KsE+BtQF+ld1DBwmR7lyKu8bzWzfYjAmdBW15kGdnVOgqpfD4rGWG8Yx/8MyCrcC06b8/
-	jLNgCYPK9E/LZMWfVLBpEc0KS44jbDkd3+oaM5rEzeFQHofG84U7TUE+JoFMvQ==
+	bh=LA40KJvIhNGZS7H8PPlVr16inDxCtT5GXTkQCNfK0u0=;
+	b=tGRUo4asa4/ywyNgT4B0zGckqRmjnJM6mNrM3vcbZ3TBYP42z+wQv3mfw9+bEaJcN0RNHl
+	EyYdjikm8fDks+JKFMW8CGzCgIM7qz5NOKKb3nyC3hvQBbzZkFF++VqE+Hbvh+L747Zgce
+	qY8gyFxcND2+twm9jSu+8AhO37P8RlcpPvorg6oPNdJdElPKbt6fO82z+GyjHbJGqhmylu
+	kGAHrhm/UONqWzyuNICuSiXUabDutGfETSV7ZdkvdCyTDufBgj2paA+qORUHdNVJ/MvgH9
+	0sKAF9da1K425qOFUt3Sf6mGQpGjIZykC5CjwpKDtzNvgDO6OHw/2pk0fLXdLg==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Cong Nguyen <congnt264@gmail.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261129171353.476707-1-congnt264@gmail.com>
-References: <20261129171353.476707-1-congnt264@gmail.com>
-Subject: Re: [PATCH] mtd: rawnand: ndfc: clean up the NAND chip if
- registration fails
-Message-Id: <179642004611.1379194.17415758995871613837.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:34:06 +0100
+ Vignesh Raghavendra <vigneshr@ti.com>, Stefan Agner <stefan@agner.ch>, 
+ Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
+ Boris Brezillon <bbrezillon@kernel.org>, 
+ James Hilliard <james.hilliard1@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261129-submit-tegra-nand-irq-teardown-v1-v2-1-3bca5788d65c@gmail.com>
+References: <20261129-submit-tegra-nand-irq-teardown-v1-v2-1-3bca5788d65c@gmail.com>
+Subject: Re: [PATCH v2] mtd: rawnand: tegra: drain the IRQ before disabling
+ the clock
+Message-Id: <179642004367.1379194.3960243015518093180.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:34:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,20 +80,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 30 Nov 2026 00:13:53 +0700, Cong Nguyen wrote:
-> If mtd_device_register() fails in ndfc_chip_init(), the probe fails and
-> ndfc_remove() never runs, so nothing calls nand_cleanup() for the chip
-> that nand_scan() set up.
+On Sun, 29 Nov 2026 00:56:38 -0700, James Hilliard wrote:
+> On unbind or a late probe failure, the NAND clock is disabled before
+> devres releases the IRQ. The handler signals command and DMA completion
+> before its final write to the interrupt-status register, so it can still
+> access the controller after the clock has stopped.
 > 
-> Call nand_cleanup() when mtd_device_register() fails.
-> 
+> Register the runtime PM cleanup before requesting the IRQ. Devres then
+> frees the exclusive IRQ and waits for any running handler before dropping
+> the PM reference, on both removal and probe failure.
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: ndfc: clean up the NAND chip if registration fails
-      commit: 7993ca038bda746868193046edb11c18e2a07aaa
+[1/1] mtd: rawnand: tegra: drain the IRQ before disabling the clock
+      commit: d12bef3b9649bfe73cbd250c3a7a3764835abe8f
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
