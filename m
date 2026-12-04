@@ -1,53 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402469;
-	b=bBtZACpExp3CcsdtJXr6DWL9JzEm1efjAq/MThi8mNrFkdUd331vXO1b5SLaR1bzWv+Q
-	 sza07IkTL+J8sWJQ3mvwCej4xSwihkkQSoK4Am6AWLrl4yYoaWGfJCdYB5c448n8iKxdA
-	 UTcR0DEX1tQgEkDqBIxK9G1OPpGQzKE/gUQV4UInXq+JRGhGGLbOdHUtDmLB2w3gIMup5
-	 qJEDbGYLEkHkYtBhPPzJas4Xb0lEMcBG62b2jay3CAgmRGlLC2Vg2x/uIwWMNbv7HRAid
-	 Z/WRXV+4yH4gJSW1h9h/96RtxkPGraCtauBMi9B4Fy2mXDfzh/mKVDVqTejH6nMo9Yw==
+	t=1796402582;
+	b=UY4AO0Yp648FROU6Ydx5u3h6FdjRdCdo7ng6CXfO9sT0NrxuV/QLa4LZZRmARujtWWtr
+	 xU15w1oCpugNmJLcgyfi5dbThxtOL0hVr6idjp4Rq1hJqGPpVQG29VZwySEFNktNfeLUH
+	 OJKhQPIER4Pcjz47fgbUi/1xP4bEQQbPI1DEjKeu1yxL9O6ufa8rRGOS/hi7jHzgbil48
+	 IGzVkTl1qeubALiQTlZkkQH+3mAn3Lzv3pKNhT6eP/6ENqJhK2uvdIlyYBKeSGA768Cm8
+	 p6gX4HvQRHEhKxgV6Dzdt3i44x8QgGEMgTQyW6Ke/SZyZ7I+fjroXCGx9aIk+arytXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402469;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WmqEVJdOMwmjOry+7AGAUBBThgK8HtwCvtb/yd/fqzU=;
-	b=rfHnvn2FcntMgnDfTLQG0+q2qHy5nS1pHtgkXB/EOaJYLTTfrZviRE6HgiwTL1LY+kCv
-	 bzEdmr6mOO5f49IDi0xyt1vd2rxZBne4Htj4BEeTjyzVwQ/CXO3xOVnuyxriPdduckgH8
-	 qqfXk/pkcB0O/4BfFz5jrWQpmX6emxKAvrEjdVPzkPN2A2SsSkt0mJSerdZVyVp2DZ+br
-	 uV3SIAdtvNxF4RXB8B74QE2TVAqsDJr3iEqXHlLlQIzqtICEYTzYIha4uHfSZtgmv8ryj
-	 PUHhTicy+5ZFxI5V0Eqlm1rb/mO8YTOlywdzD91QnHJD/RHrj8VMCXZUdbLlMDCsxzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402582;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=sB+9sn6fwN9kkcQA/B0g0VHrwiNVXrc96YtyFo/GAK4=;
+	b=viEAQDq9eXOOUEgS9Fg+8PVdRpqWg6v6q3ux0Ig60yYuiddBIvkWWwXbgIY6OW4V9JSf
+	 DRn91ZsHMfyFIFsLBMIXUAb75HNv4Z9rSut//6hbiVUWUb7zLKQXMce6RjbTNsYKiqDyd
+	 c33CFfZ28ar0YmFgd3UFe+qmKPcb64j9PrBW2uU0nL+wqoLXmp9CO7+KPxIIEEyVvyh2b
+	 8CpaHYsZKpOEDnzTAvCV2qdmZfmnG60tnBXvPGMx4LpzpvZcGnk+xE97y/8U3UTMtbx1f
+	 szv3kxuNZAx4Bs34+z6iv1jF8BFzc+CSHMNQqhBb70tHRnrsl4Hs47K2TOAhQKlcqow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNE576A7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=X4YyUPiJ;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18329606A32F;
-	Fri,  4 Dec 2026 16:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D125F606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 16:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D125F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNE576A7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CDD1F000C2;
-	Fri,  4 Dec 2026 16:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402468;
-	bh=WmqEVJdOMwmjOry+7AGAUBBThgK8HtwCvtb/yd/fqzU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HNE576A7N7R34vgBP6W1waNHHz4aeM1/zS2q96pWK6pA/t88mq1tPeOuoMeEIjlDv
-	 pANS3B4VRo+jmzbsh/xsHVMHw6VOoPS//1paPEK+YdApij15R40p0aUiSaUi8xH2rL
-	 cXz8xKLABzAvhpG/OUibK99ocj1Xbj0c6smXX9t0ss/iPatvqc08ZJojYTEc2reC1A
-	 bV/NBw0q7heoZADZhPf/IWoBs7jhhDscobAhD06ZjXtLQweZW0oCg4NtXXunKmMI6U
-	 awVqjHF1OEtgnHki2nyweN9eH3dFlTVzZcwXQ/nJueYffSwB/HDYyj11M2n8Eh2KPG
-	 nu/9YOFCVv8Bw==
-Date: Fri, 04 Dec 2026 06:41:07 -1000
-Message-ID: <96906389c03ade50969027c149e5ca32@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Cheng-Yang Chou <yphbchou0911@gmail.com>, Barret Rhoden <brho@google.com>, Josh Don <joshdon@google.com>, Hao Luo <haoluo@google.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.4-fixes 0/2] sched_ext: Fix two races between fork and scx_post_fork()
-In-Reply-To: <20261204012744.195571-1-hang.zhengyang1010@gmail.com>
-References: <20261204012744.195571-1-hang.zhengyang1010@gmail.com>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=X4YyUPiJ
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id CC9F4240103
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:42:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796402578;
+	bh=sB+9sn6fwN9kkcQA/B0g0VHrwiNVXrc96YtyFo/GAK4=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=X4YyUPiJdllnM2uzA9l347+aO4MMm7KNUh9rgYZmVYq8gcIql8XtUTu3I4Oda8Bs/
+	 nG4LLZvmWN73AbODBa2VNB7mUipqBRkx7+p9f5IlC+Zer+Yh7sFOTwbL7yQL1bkVoG
+	 8uW6UogAWG3YZ9B/BGFuCxGBG7YWhhtAL3RpY/KjtgPSs4uZaiv0EOPtm1u/iDqO4g
+	 g8nplbSH3LJXEHjJF43ICCW0IecKDdjc7C8yhhRzIpXqFtcou+//x36J6NJsXVAJcj
+	 rVn7dL7Dhpoilj//OJ39PWIlxsSRxVuge08dYx6cSrYuRB6r/Q+R6/f7d6Z5fp2+1j
+	 5ebG+jLZxzOuA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgy3P6Grhz9rxK;
+	Fri,  4 Dec 2026 17:42:57 +0100 (CET)
+Message-ID: <b4dd895f6c5495a2e932f81017a616a879373e85.camel@posteo.de>
+Subject: Re: [PATCH 1/2] rust: hwmon: add hwmon abstractions
+From: Markus Probst <markus.probst@posteo.de>
+To: skxby <2374604267@qq.com>, Guenter Roeck <linux@roeck-us.net>
+Cc: Donjuanplatinum <donplat@barrensea.org>, linux-hwmon@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 16:42:58 +0000
+In-Reply-To: <tencent_95E7F9B5CE294CA4027A0CD4C550B454050A@qq.com>
+References: <179213545522.40444.8748988877722946371@qq.com>
+	 <tencent_95E7F9B5CE294CA4027A0CD4C550B454050A@qq.com>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-LYWlKl6A/LvMLMn7wCPR"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,30 +115,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Hello, Hang.
 
-On Fri, Dec 04, 2026 at 01:27:42AM +0000, Hang Zhengyang wrote:
-> Before scx_post_fork() runs, a new task can be reached by
-> sched_setscheduler() (patch 1, since v6.12) and by a cgroup migration to
-> another sub-scheduler (patch 2). Either can make ops.enable() run twice
-> or trip the task state check.
+--=-LYWlKl6A/LvMLMn7wCPR
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for the fixes. Both changes look correct to me. A few style and
-documentation points:
+On Fri, 2026-10-16 at 15:24 +0800, skxby wrote:
+> > > From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 200=
+1
+> From: skxby <2374604267@qq.com>
+> Date: Fri, 16 Oct 2026 15:12:27 +0800
+> Subject: [PATCH 1/2] rust: hwmon: add hwmon abstractions
+>=20
+> Add Rust abstractions for the hwmon subsystem.
+>=20
+> The main type is Registration<T>, which owns and pins its inner state,
+> registers the hwmon device, and unregisters it on drop. A Driver trait
+> provides callbacks for the temperature and chip attribute families; the
+> chip callbacks are optional, following the existing #[vtable] idiom used
+> by other subsystems. Channel configuration masks are derived from the
+> modeled attribute enums.
+>=20
+> This is a rework of the abstraction proposed in the RFC "rust: hwmon:
+> add basic hwmon abstractions" [1], brought up to the current rust tree:
+> registration does not use devm, the sensor type enumeration covers the
+> chip family in addition to the temperature family, and the resource is
+> released explicitly on the registration error path.
+>=20
+> [1] https://lore.kernel.org/all/20260512155747.10136-1-donplat@barrensea.=
+org/
+>=20
+> Signed-off-by: skxby <2374604267@qq.com>
+> ---
+> =C2=A0rust/bindings/bindings_helper.h |   1 +
+> =C2=A0rust/kernel/hwmon.rs            | 491 +++++++++++++++++++++++++++++=
++++
+> =C2=A0rust/kernel/lib.rs              |   2 +
+> =C2=A03 files changed, 494 insertions(+)
+> =C2=A0create mode 100644 rust/kernel/hwmon.rs
+>=20
+please add me to CC.
 
-- The new comments mostly describe what the code does and not why. Can you
-  update them to explain why? The one in switching_to_scx() is also
-  difficult to follow.
+Also, you mentioned "v2 is being finalized" almost 2 months ago [1]. I
+haven't found it on the LKML. If it has been sent, please link me to
+it.
 
-- 1/2: Can switched_from_scx() read the task state once and test that?
+You should also add an entry to the MAINTAINERS file in this patch.
 
-- 2/2: scx_rehome_task() tests for the same condition as 1/2 but in a
-  different style. Can you make it test the same way?
+Thanks
+- Markus Probst
 
-Thanks.
+[1]
+https://lore.kernel.org/all/tencent_3A4DA800AA0FC8C76CB748048FFA0DCC210A@qq=
+.com/
 
---
-tejun
+--=-LYWlKl6A/LvMLMn7wCPR
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS7YMbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS2tAP/1ynJHiYCWViaxcO2fdR
+k6WGv5oUcM7SO2QNsdUMokVTBXmNOlVZpB1PRxy1GGy20Ymw5GRMjpc5oY4fFw+5
+L6mchoooXIwW70lHPZnMcV3e10o4HeytSnyk13IhkCmnKDyqizBFkbEdCgcmechZ
+mngVS/+ApGO09XBJCoIE3yv63mCgRYgxlPR4oHfbDl1Sx/vbg2mkSByXwsvenIJG
+mmzN4+b2I1AZcg6VpJyJ9NuwRxxU2zJptbEXPGgz8Id4ZwkYWHOmJV+hut7uCJXq
+dxvuOozDnodgszFIGMnyf/9KQvHM82djWQVJoDokuXagzIWQJVr2WUsNx8KrJ9iP
+JRz+9j4ADtMyp0CAlA5AHo+Poxzez4ynsTUGgQd4jVorw9KKEGQk6njMB2RF6dL/
+PDU+T4MXcS9T4U9PsVco4LTklQPYW0T8d3JAoV3fg+tQniGMhs+iZETEkmgtzpLL
+cAN61Pq/2IUoq5Rk8giXGQRmE6sO7YL3bVGkl3FBCp+HBL4FMB73rgTZh0Ya26A+
+/z2G1EjoSbUlTJGDSoXQJEYio5UJEnrw0pKzTEMuZ5dtwlOkKtIusQ2hrejhy8Uk
+lgdkN0+YkYJguexA3QnguN49lewR2QEY37pxgvjax6U4vCafoUNoPWEaEZM5dzwr
+RvI3T28g8sOoPlu0TqdhVpIA
+=E2vF
+-----END PGP SIGNATURE-----
+
+--=-LYWlKl6A/LvMLMn7wCPR--
