@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796350844;
-	b=jsyCsew5x7dyV2TJ5AYvpVjkxj3AAtikNmck0YHZVhAMSPWJ5Ey9KY8zvK1zkDa1s9xj
-	 yKzW3pHqpvbCdQgbDTrNVEHQjcDlqRlRYw3mlJJhxPQ1/FR8OvAEotC7CKQ4QdKDXoziw
-	 +go56vvT+eiE0w1Gs9nzjGWwznZMrZntq+Bl6ke8tseIurNnpESwZ+UkMY5fm2jBGUZCr
-	 grrlpaZQYxzg5F/x9FdNTTdDAHni4S17RUSwwi19Iuwtz54+OpfiIjjIUQiRDJzirSHrC
-	 Y5++yI3JvWsw8XnS+yQwLjcPSZfAAxEyxx4HkGeA3zGi88VJlI73QDbD7o237DuR9nA==
+	b=qnUV9FHLr0X3UOK7beH/UoMUFpwF7Bv8iSf9Eb2J0O1nqOarZPyulob4yQZb9Ab2jaxl
+	 r6p/lyHEJ19Zq+MP3OghcbfhLt+IGmdZhOs+j+c3jHKVtzAQR7JBP+4EP1SARhzi/vtw0
+	 FYtcQkTGDNBoDOxrR2ImGm9al+eC7qr2od6f08wdO3D1AR9FFgBvaWutwBKZK9YKx87bB
+	 F8xW3q8P3NQHCRg9u91gIjQPARyCFXKThWo1DsTA2FxDOtYZXcsBLoL4940SZLsi3Jf4S
+	 /Fvw//ag9RV5m/DT20E4dxgDWN6DezzwfUNvNaC55bBbaUJ22GWIxiOtmfTBjJRSbPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796350844;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
@@ -13,99 +13,99 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=/sUzX9nmUg4ph7GfK1NVocafADUyu1XRzTet6PehDDo=;
-	b=zq5+FIi+UY46TWxk57h+JpjV963Og6UkGJ5PYSAeRhLlK++9eHgba+lglraAZ/ENNgMg
-	 pduowfIQ2tuk1wymiSEp0RKiXw6KPojGHIv9gif0s0okLGRZPbnu8/OmxIt789vo/0PYA
-	 CfCHyJiF5eeX+6ik/VF0wlCPfUTTwUGtf0iYfxV1HJQ6k/GIb9mITLaUUKgkeejwsSm+x
-	 oo3wh+VtHSjT5FaAz6cNM2EoIjhsAImllr24eWsnOCSyhZyaVmjAwTZT6y9BBgQQzrPbu
-	 pL4UfJT3ISEVh68JkGQAqrgHvqMe/6r1mM45+j7TYFmMi7Hqlv5YcePrVxMGx/7nRhA==
+	bh=GcZnalplbICUiUbGm2+VNLPHOuUOfTIhAHpxbbVdol4=;
+	b=34MGIQxwNM/MdsxSlaGp9ciaATPSumEsiX1hE14ZYl32cVQiRmXpogClWzOu31BrT19e
+	 EW79zo265zTYN7ytiDjP5wugkDUl6KQiQSI9l+FuwMvMpHG6ARjx/D7xSwtM2S1catPeT
+	 TvTKk/h1GbsYELorD+6J3UZPtDMCdBXFvsXAXmmQrNnp5VtxqtkylgqKF143+X3vqPAvp
+	 3BZK4l3lXFEWcHw+p1nLpOe7+E4RnJQUvIbyqfKGgwY7ySHXk37j16RZilHGgh1fkcKq7
+	 uEdwb1pClKqQ+rVz0FNY07hPGqVUlKFAitFSglVjos+/0D/hJ1B7syCyuWCeMSIw3og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squebb.ca;
 	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=mzaqP6zy;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=oZwTDsnJ;
+	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=lHc8qzp7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2Fjngqet;
 	arc=none smtp.remote-ip=103.168.172.151
 Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAB2606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C334606A337
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAB2606A33C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C334606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=mzaqP6zy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=oZwTDsnJ
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id DF56BEC01F2
+	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=lHc8qzp7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2Fjngqet
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 245F4EC01D8
 	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:20:42 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Thu, 03 Dec 2026 21:20:42 -0500
+  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 21:20:42 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
 	:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to; s=fm1; t=1796350842; x=
-	1796437242; bh=/sUzX9nmUg4ph7GfK1NVocafADUyu1XRzTet6PehDDo=; b=m
-	zaqP6zyAJHeiywl2MMWXpYI60P6OitCTRpcv8rP4daIFWdWwL2ypz9i8bcqqFz8a
-	gpQ1HAPlltpDov+uSgHOWkjL1AMLiFMtGEUMTgs9onr6RFvIlIH7lObBuVYKFpME
-	RF8SbSfjE84Rj7mFbVlKZ1u98PtmuwA4rx2f64drNpYnwVVO2+Gecrj+mO8gTeqU
-	8V5aqdUEMH+VtIJ8svJ0HrAU4rhhrB2WcB2BRRoOgxiXwcxfWZOsigHEj1QLhCI8
-	dTVi6uAUqx6UZ30Qz1YOCfjsdJW3Zg0IMHitr9OzYqiCNPDP/9eXEge/hHOdYrbG
-	vxUyYfJ3eGZkxtaJ1Tv0w==
+	1796437242; bh=GcZnalplbICUiUbGm2+VNLPHOuUOfTIhAHpxbbVdol4=; b=l
+	Hc8qzp7Ve+3F7FuJFtTSrr0ji3onF3zuNqNX+e05Cjb1KNIEhygjbrK8gZkw+1L4
+	E0ZMuCvG6ar1H2VKDuC2Ng9m4ZXzAxjIjMIhOqZNvXEMVB48NsateyKXvoDGKoGa
+	D7vxvVi2QvjnIxAI++o2PKqv2IR1IvX9DIzEvO1tlJKD8DPuTPc4b4rU3XXezce9
+	9IlTK/3yWgPXWfTDKe+tzOyx9CjroWieSkyswD8wOhKxcFlXp/ahqPmLSBOlCNJn
+	NvxcYHi61j1kkyw/YtpI2clT9EYFBkWSiW7ghuQpUuNAkeLlV+tmhE56nfymvYrh
+	mw8TRime0XLX2fNvIl23Q==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796350842; x=1796437242; bh=/
-	sUzX9nmUg4ph7GfK1NVocafADUyu1XRzTet6PehDDo=; b=oZwTDsnJryYy7HRWf
-	nf2WSwTCrcUC8lxQXbv+4OkjvpyUty9kNyPSWCtHDWYFAmjNYYCmLJUyGAtLHH6b
-	WRcYXevLef19yTYmPRxRzISi95UuXXlQepcmp3Ing4pkGMAJzlfY+rbG1gIXdXKQ
-	WUcqIqShqd4S/BVlKYw2K2G1s2nTMZbqkn0KtQ2+BLwiNJJ5tYijMFuPq+fKycvL
-	R8NjYm/2jQ4ti90wOLveTFRnBgqtH7z9WyvRUpyc2LxC8+xqIWJvsRxt/C3z++j8
-	OQqk/xbREpX/+z8fG5GWqomxDAmFN/1/wBJ3/honb076doL+CVZa3VgZHAsfO5qn
-	gBWXw==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796350842; x=1796437242; bh=G
+	cZnalplbICUiUbGm2+VNLPHOuUOfTIhAHpxbbVdol4=; b=2FjngqetTy7mPErEA
+	Ie2jIo4S3McX7gZ0oz2Vy6XoAt6Ro/jjlIHQyxsnVjbliNQF+TluThmsWd+Tjpzr
+	5llBiQEQL5XWFlkM+B12fwYIsF02soypSkuUlzYsPT9JWwFvb/lULQKO/ZTn5Smq
+	U0K/U1Rf7QAU0L40JF6yYz2jQSAi5J9mad38Bd1HLSjZN4EUkRQaiK0+1ceuKwKI
+	/3f1xwDfa2cud2MjjiLGOHwzmGPImP7DFo3Q0zlmbRXEQRGuVI9F9gzo7SGZYThG
+	uaSRJURF3upgeQYEeTAnTCCYr0PooGelJKs/VTIrA7Oe7CSxkAt5kcVmdSSy2CN9
+	Cds9w==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=squebb.ca a=rsa-sha256;
 DKIM2-Signature: i=1; m=1; t=1796350842; d=squebb.ca;
 	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:DHtm5CZhDu+9T/7kLud3Ko4kH5poIL1y94a0mglbt2woeY0
-	X4TzGZkElA4yEEFZM8vOlnN4xxHW5+WEWEtWlGfEZa+/lQPPoegivndXjkBgyhQ8
-	2njD4NrE7oiGpR08j+IiT4hYtnSSxejmrX1Nh95hMSwV7HBKvxILeqvK933pFW3W
-	LT/WsVmJT4S0tKrPEICSt+mN7+A+n5kVtkI7P0OVUXSo1EpPNw42JNql+Cv7EHyk
-	V6mw2nZHipTGCAn/vVbt9T1KmdJHyg4jVvmoCZcag0z4LiksYDPmBqd8U24+1G/y
-	ydtvrnUqleMwDaGlvzYGmKgHLZPy0Wobklved4A==;
+	s=fm1:rsa-sha256:DuMzjQPfGeVvYtvhdI+jR5eAj3hIEX1llQf92gpCcnV9tf8
+	ULMjTZa8aG0gjOX8YHYMKmI7qLU/GJgSL2nUrHpp3aSO0pzrI3PW5HOc9ZNTkL67
+	7yIb7g2NYrOyoiTVjNIs3bzE0u/CvxMX7mQJ38WNb4XYuHApH7eIunxSHMF9z+jx
+	J0VDEboYPi0scgW4qsJCCUKirxFtehgqRsn9iavfsq32onc+Y7Fox41m2KfDh19M
+	nGkX8834L5yK9X235x6K48D56y5bRreusFC9Z7nrlyslZmaxLFeRyS/HV4RtndWI
+	oA0gpX22RcvQ8ppUARLW+w2iPsQP+kWU6l8l8Tw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:p7nAFFnKagOh/EQIrm1M7k6XyrJ1kSb/oX+SOTuRTZY=:HhKjLovlrBmHcfHmCExeBczgErJOr9LsiourmDoArIc=;
-X-ME-Sender: <xms:eiMSa64PY9--A1LTgoHfonP-QgMdxaGK7iToLsdAh8gmmSIBqXX18g>
-    <xme:eiMSa99g-cc3p2Vs0wu_zRUeeuEic-9MV6pFuAx9YEoBuHCVXO1HuQo3g_a1-RiQh
-    Z7SB-iTqDlJ-SeGZer6-k_1un0yysn-E9W1g-sTNSHbmm4NTFs9GO6m>
-X-ME-Received: <xmr:eiMSa5X0pFWp5GRKd4w1dwn7e8ksT2N92GXTD2I_qQUGlvBqtH7zSrOLYeTBtZcTe3wJWj6bbROuBeYGtyaq1Kk1TDs>
-X-ME-Proxy-Cause: dmFkZTFcxepBDbwXJiGX+tH7WvdqfdTwIUZOowWXvSCko0n3eZnQmF8+APQ8IxtNA8LfeS
-    hbCTGE5zBR6Xw7Q3uOYFHVNJT7VRxDqBux5thNm2hFR9ACmPHNFf1pEUuxBTfJbdCWeZHH
-    3PMsX+cQ6DRLpggETRxrQe4B7L1yYPTOBbjTTzM/EGm9rlMMHyhupsZpIk6RVhseAu/i6i
-    ffuUAX7yi++XycNXtVPLmGsKjyxhao4OxKb+v8FmrEGndalcvI/FG5ziG5ZuTnfIsNi01a
-    F5hQ5/QG/PYOrun3VMMTkEHr9jQGJzUE+N9vTKHdqBC6mjEkGdi73tzsXhFc94OVtdjLrO
-    uPrDr8MPidIknHN0Mpnxh6FAdWXuPz3N5ZQGLjKC2KirNAgSrfTW8sm2AG51Zo1j+QLu/E
-    7R+OfaPNZ6preoUUZSu1/xZCVv2OgVkUIUopgYIrVtWPk/s/u++CzGAProNnGY0w195aSE
-    dpUaWtbSyEIwtS1vWIiGoiGQLjmsmN20F7EIP0qWfSZgldUZ4sExjiQi/5ocjEAeWvaNqF
-    jqSGl3udHxjoSKhUhNpMMpuHCeO2RQv79iLxCGtAWrXNCpvYiAkNK0NwFr3A9i7epEUtOe
-    yDTondpR89wVC9gVHfK/N+QLkS4nl+cWSxhuy+o1si/dDOzPyjEMdGwWuktg
-X-ME-Proxy: <xmx:eiMSa4r8vuhJ-dXyF7GaCFTWqsN51ePRCkRAm-eYcDCRZXeWYD721w>
-    <xmx:eiMSa7lA-r4mMF03VMXCyfZsfLeX5jiPTaLl7-g33NS2nVgO-VdtAQ>
-    <xmx:eiMSa43iKLTArMfx-Qeu83Ce3f4_c-CoxckB3kyQEyeEfKu5F8neaw>
-    <xmx:eiMSa4SyLbnoPbCsUm4jvNYH8H1Ie0-_LkFdfDmXOJVzp2JyQ3Wyxg>
-    <xmx:eiMSa2v6Z9KVgINyW9kHApF1lPW0RWVZh8XREjy-jAvSp9cxilGKBV0a>
+Message-Instance: m=1; h=sha256:GjqrgPSc1Sn8j7B2lDBdgLpr/r0OfgIXTAJd0RObYLg=:uB8Il0SLEdX8/8a5WWCubDhu3AyQ0ndggavXHi0TMb4=;
+X-ME-Sender: <xms:eSMSa51vQHqm5LZtREVBrI176AEcHXhCOf2On8elZ7IKeHOLvd4ejg>
+    <xme:eSMSa6Lzv04DH11MB0NpNJbnWdu03SukgBqya8vLWOSa7SNx_aS_cIkvSokPDPnoq
+    OYWtE8v5OYEQloxfAiM-XLwN_dyiKg8TgWxdeOPEdcF_U9zIyM8p5EW>
+X-ME-Received: <xmr:eSMSa5yj0IX7jWJQHtPkEqPeKCE-iSXxrf0voAMw5h2n8lzr4167TA9mF8eE-JssVQ6JRxAMBGCRbU_m9OAUWDwdyaw>
+X-ME-Proxy-Cause: dmFkZTGDUIChJ5E1FVrsf3oBD0u0XvSWJGF1x3aqdZ828n8qXtoqEhuHmGn8MkgSPQmBIL
+    gTARmxhW2rjLlGV/wt8vI2u+zxDsyPAJ6IOdPq2DGP17K3ry+W3q6E0bm2p7r8ZTw2BiPj
+    /wUcQE55eApTh5KxQI91yS6c7NEoK+xXF7s+/rMjPsCmrsbIKbJFykN2upx1NW0caT09r/
+    Av6uMaHHh2sEz1077PSIMnxtSzy/Xl5nLlF0/spmdlqh6Tx2CTXkz6eFGI2i0fPdgkPMkb
+    ADvZyRmKGYQ0DAsuyYkNgHDqQNbOyfeKd2SyrjNKu/aNAJsQZBUGv1jzVmPeGecQpFyoRi
+    2YM8kETKW7JmPZixiRWrGdKePs1lmJno9+T0k/a77Rq6OWMcWxG5eKk9OpvGQ+FOlIZXqh
+    L5P+E7YOgtZFORvDdKB7xcUY5aWXo4LfpoHc2rfMr7bIJS3RbIkJUg1A3mChV+twqgxcEx
+    xfjcrJ9/ywzptDbq7OjjNBz7ShdMCAId2u4ivcdmEs0Ig6EM+nLQ/XklTxrsYYpk3DN82j
+    ow63r9tGFVn1RtPKE82JNmEo/E0p0q9dEgSF0K8e1t5qn0ZRMDQZOV1gdVCFNeM7sOwqGS
+    YX9xfM6Vc+UxfN3vW60pX6qqouoYmvWNj+ZNILBQu0ZMNuljmjBKSIFBX97w
+X-ME-Proxy: <xmx:eSMSa4XMDBck3jaD-R_HMKyfmOkqWYPGt_xVaZ7swhPRaDlgYw92uA>
+    <xmx:eSMSa5hQW8TRZqdILlz_Dn4WZmJIJOjuok7_9EPzYoU8xdX-BA5AfA>
+    <xmx:eSMSa4D-UjZA_zpCLYbOoXTqJ1dzZZudUUoLJP9H1ipOsA7a-9r-SQ>
+    <xmx:eSMSa_vqO3hYzadYWvRPEat3gI4ykJSXxg1Y6tp5WQvU7fRX06yexw>
+    <xmx:eiMSa7YWe3LGDP63XIe8V1Ey-MWSUZApjyro9eBV07YAVcnXwHJR1f2E>
 Feedback-ID: ibe194615:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 21:20:42 -0500 (EST)
+ 3 Dec 2026 21:20:40 -0500 (EST)
 From: Mark Pearson <mpearson-lenovo@squebb.ca>
 To: mpearson-lenovo@squebb.ca
 Cc: derekjohn.clark@gmail.com,
@@ -114,13 +114,12 @@ Cc: derekjohn.clark@gmail.com,
 	ilpo.jarvinen@linux.intel.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 01/13] platform/x86: lenovo: think-lmi: Convert name arrays to pointers
-Date: Thu,  3 Dec 2026 21:20:10 -0500
-Message-ID: <20261204022032.3074618-2-mpearson-lenovo@squebb.ca>
+Subject: [PATCH 00/13] New Lenovo common WMI driver - tlmi
+Date: Thu,  3 Dec 2026 21:20:09 -0500
+Message-ID: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
+In-Reply-To: <mpearson-lenovo@squebb.ca>
 References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,88 +131,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Change the name and display_name properties of the attribute setting
-to be allocated instead of static.
+This series introduces support for a new Lenovo 'common WMI'
+implementation.
 
-Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
----
- drivers/platform/x86/lenovo/think-lmi.c | 24 ++++++++++++++++++++++--
- drivers/platform/x86/lenovo/think-lmi.h |  4 ++--
- 2 files changed, 24 insertions(+), 4 deletions(-)
+The Thinkpad, Thinkstation and ThinkCenter FW teams have implemented new
+WMI methods for interfacing with the BIOS settings. This implementation
+will be available for 2027 platforms and is intended to be common across
+the business units.
 
-diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
-index 2c45c98ec0ec..c060a0a360ca 100644
---- a/drivers/platform/x86/lenovo/think-lmi.c
-+++ b/drivers/platform/x86/lenovo/think-lmi.c
-@@ -1255,6 +1255,8 @@ static void tlmi_attr_setting_release(struct kobject *kobj)
- {
- 	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
- 
-+	kfree(setting->name);
-+	kfree(setting->display_name);
- 	kfree(setting->possible_values);
- 	kfree(setting);
- }
-@@ -1525,6 +1527,8 @@ static int tlmi_sysfs_init(void)
- 		/* check for duplicate or reserved values */
- 		if (tlmi_validate_setting_name(tlmi_priv.attribute_kset,
- 					       tlmi_priv.setting[i]->display_name) < 0) {
-+			kfree(tlmi_priv.setting[i]->name);
-+			kfree(tlmi_priv.setting[i]->display_name);
- 			kfree(tlmi_priv.setting[i]->possible_values);
- 			kfree(tlmi_priv.setting[i]);
- 			tlmi_priv.setting[i] = NULL;
-@@ -1686,10 +1690,24 @@ static int tlmi_analyze(struct wmi_device *wdev)
- 		setting->wdev = wdev;
- 		setting->index = i;
- 
--		strscpy(setting->name, item);
-+		setting->name = kstrdup(item, GFP_KERNEL);
-+		if (!setting->name) {
-+			ret = -ENOMEM;
-+			kfree(item);
-+			kfree(setting);
-+			goto fail_clear_attr;
-+		}
-+
- 		/* It is not allowed to have '/' for file name. Convert it into '\'. */
- 		strreplace(item, '/', '\\');
--		strscpy(setting->display_name, item);
-+		setting->display_name = kstrdup(item, GFP_KERNEL);
-+		if (!setting->display_name) {
-+			ret = -ENOMEM;
-+			kfree(item);
-+			kfree(setting->name);
-+			kfree(setting);
-+			goto fail_clear_attr;
-+		}
- 
- 		/* If BIOS selections supported, load those */
- 		if (tlmi_priv.can_get_bios_selections) {
-@@ -1815,6 +1833,8 @@ static int tlmi_analyze(struct wmi_device *wdev)
- fail_clear_attr:
- 	for (i = 0; i < TLMI_SETTINGS_COUNT; ++i) {
- 		if (tlmi_priv.setting[i]) {
-+			kfree(tlmi_priv.setting[i]->name);
-+			kfree(tlmi_priv.setting[i]->display_name);
- 			kfree(tlmi_priv.setting[i]->possible_values);
- 			kfree(tlmi_priv.setting[i]);
- 		}
-diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
-index 017644323d46..8ced29253f40 100644
---- a/drivers/platform/x86/lenovo/think-lmi.h
-+++ b/drivers/platform/x86/lenovo/think-lmi.h
-@@ -101,8 +101,8 @@ struct tlmi_attr_setting {
- 	struct kobject kobj;
- 	struct wmi_device *wdev;
- 	int index;
--	char name[TLMI_SETTINGS_MAXLEN];
--	char display_name[TLMI_SETTINGS_MAXLEN];
-+	char *name;
-+	char *display_name;
- 	char *possible_values;
- };
- 
+The new driver is called tlmi and can run alongside the existing
+think-lmi driver. Initially the BIOS's will support both interfaces.
+
+The first 5 patches in the series update the existing think-lmi driver
+with changes that means it can share structures with the new tlmi
+driver. They also introduce fixes for issues I found when implementing
+tlmi.
+The remaining patches introduce the new tlmi functionality. I've tried
+to break them up into reviewable chunks.
+
+The tlmi driver for now offers the same functionality as think-lmi -
+with support for modifying BIOS settings and authentication options.
+It also introduces 'platform' settings and 'function' settings.
+
+During implementation I needed some functionality to be common between
+modules. Using the wmi-helpers module seemed a good place for this, but
+please let me know if it's not suitable.
+
+Testing has been done on the X1 Carbon G14, ThinkCenter X Tower and
+Thinkstation P5 G2.
+
+Much of this implementation builds on the recommendations from Armin,
+Derek and Ilpo from the original RFC. Many thanks for the guidance.
+
+Mark Pearson (13):
+  platform/x86: lenovo: think-lmi: Convert name arrays to pointers
+  platform/x86: lenovo: think-lmi: Clean up attributes if not added to
+    list
+  platform/x86: lenovo: think-lmi: cache current value at init
+  platform/x86: lenovo: think-lmi: store attributes as linked list
+  platform/x86: lenovo: tlmi: New tlmi driver for common WMI
+    implementation
+  platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
+  platform/x86: lenovo: tlmi: Retrieve auth information
+  platform/x86: lenovo: Move TLMI helper functions into wmi-helpers
+  platform/x86: lenovo: tlmi: Add authentication sysfs entries
+  platform/x86: lenovo: tlmi: Add platform attribute support
+  platform/x86: lenovo: tlmi: Add function attributes support
+  platform/x86: lenovo: tlmi: Add method identifier
+  docs: ABI: sysfs-class-firmware-attributes: Update Lenovo sections
+
+ .../testing/sysfs-class-firmware-attributes   |  39 +-
+ drivers/platform/x86/lenovo/Kconfig           |   1 +
+ drivers/platform/x86/lenovo/Makefile          |   3 +
+ drivers/platform/x86/lenovo/think-lmi.c       | 193 ++--
+ drivers/platform/x86/lenovo/think-lmi.h       |  72 +-
+ drivers/platform/x86/lenovo/tlmi-attr.c       | 214 ++++
+ drivers/platform/x86/lenovo/tlmi-auth.c       | 958 ++++++++++++++++++
+ drivers/platform/x86/lenovo/tlmi-authdata.c   | 135 +++
+ drivers/platform/x86/lenovo/tlmi-config.c     | 764 ++++++++++++++
+ drivers/platform/x86/lenovo/tlmi-function.c   | 196 ++++
+ drivers/platform/x86/lenovo/tlmi-platform.c   | 212 ++++
+ drivers/platform/x86/lenovo/wmi-helpers.c     |  65 +-
+ drivers/platform/x86/lenovo/wmi-helpers.h     |   5 +
+ 13 files changed, 2788 insertions(+), 69 deletions(-)
+ create mode 100644 drivers/platform/x86/lenovo/tlmi-attr.c
+ create mode 100644 drivers/platform/x86/lenovo/tlmi-auth.c
+ create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
+ create mode 100644 drivers/platform/x86/lenovo/tlmi-config.c
+ create mode 100644 drivers/platform/x86/lenovo/tlmi-function.c
+ create mode 100644 drivers/platform/x86/lenovo/tlmi-platform.c
+
 -- 
 2.43.0
 
