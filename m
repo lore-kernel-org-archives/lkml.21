@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796416449;
-	b=HJFlFG6gu2Nf8FdYAXUFvbKkZ0CP/hPTFFJq9DWq9TxclqGlv+EvKKi7KIvRXIBjQa2a
-	 /GDJjtvWu3YRoMFkNurqK23T1c+vk+49ZNs+cTt2Jeh9L6xy67tORxlYHUJyKQgZ735mI
-	 +AFFzRlo63EAFSEA/jzTVHU0QUneJIZGzUOo3jpFeTe/16qJcGSavaoBWU3gFEI0Qiw/P
-	 cMHaGLkTThbjnDZoIUnNiFfDxHsyo11giCMkhbzHlWxP1e2hlgCubu2EWiSiuf8eHKkjL
-	 XZ73PqOj6CYEoI4kFVgdqoxQ73u5G92wHspdsQTpd5LaiC7VTi7oL50kIO7CE5kIMgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416449;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=M9x105OhSAZWG9Rzu2omFbT8MCjKYwjs9svcRmwNyQY=;
-	b=N1l4ceYkdI2cEvV8toF521XuMRxkxec/4AXXYCqo8zfc18iyznxtBC/CIqhYkjGkZ5qj
-	 xviKhjZvrWXGqm5LZvnbrTdj27RxdlGl1vtKczes9wtxKIIvzqUuSsJUpnt+WcjFSXDYI
-	 kZNlEQkSvd2AwoHNwWAnWDb7eEtw6r9mSmhoC75qn0M/0YcxIyu5Rq+XvczaI6JWHJvTG
-	 5JeyfkvuvpqUEdoCACQGcqiQh9cNoLySObGPfYlFzSQCT67qXCJyOuakdCsWi38xEitYi
-	 ya1GtpkBT+jh6PLyAsM2DSimLJCEyhoI4Lq+IH79IxfrqBqsIMFbDpgFiH/nztqRITw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kYdaWmA1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.33
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013033.outbound.protection.outlook.com [52.101.83.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796416455;
+	b=fAh/8clnHz+AFnv4qqUtOZTYJEWjyMbX5D0eaap8bl1p4Y0sIJh7nAYy6En1OYAj+K5M
+	 IipN62IIvWDwuZtovWWFG+eUVu+3UorVG2cWQoTF4K7E/034bm2QCY6gzZ1SM/NNe3aaM
+	 52IU9r7SB6xkeH+LtLMH/LNb09mYS2F/7s8aEhZXNHMSU1hrRpFR1fy2CBWGDqIYzjKbI
+	 RsXj3/1lneZrGgWOmAyeawPSeo0HYlqUTHP8S6geswDmuVSRei2Agq2vBz3PiYCz7gJBt
+	 Yq2zI59905ArMy8Y3zkQy9z4NsBMikc4EeUStj/nB65exQ+LZHugnMv54B8hngcN0hg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416455;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
+	b=0Wyjj2p1h4RtWXToopvzUw40EdY8GWWCzRL65EjuzZ1gD4PFOWFiPrdDOIVfxdXj0MlE
+	 kyXD8pZKEIFOpJ+HAUMq+au4/piS+m1Uo0XfmwdzGTVKTs9if8mFB3cqQYws4XGPn87g+
+	 q7u9Ubb/FEf6+/Ulnct70x5GKaMtULzoC830n0bR0dJMokfkUrcboRvZNWl0zd7capHuW
+	 4Q80LyGfqEgYcCMIfe3XIgu6A4K+egOHio0zjin1Lrzhs3TsTT7ldgJ6L3xwKTrLZmQzc
+	 WFmvjpeHkZ5rr+wV4s5SllGzjB38AHfZ49aKYTcKqSi/3yAqUAQbbhRCV/qcINsYz7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C302606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C302606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 564DD606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=kYdaWmA1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vQxnYcGCnVYw7ToyW0k0EFpGnucX4MKYv4Qgz0DQRz9Kk5y0k+PUxiufQcFrD7HMIQjOKrH0bZfBnAVWfg9YkY4aT79bo03ulCGXfIDyY/MpSMSVAIkcLXXzaFldC9pyLk5W0J8YYKESJTIEIiwKO9IBZh5K/WlHocUNBMsm660xH/I0WYNtzcWKgrCY3eVroq74Iituy2euH1IvJaNyCujeSU9BbSkgsAJr6HMDrqe8hwyVQ8SexgGhzmaL2Nm2EouWRk9bLxNSYXSptzhJw7HEybkJ8kfmURgO1iBlBvVCIdoSGhoOe8/0C/6gpN60hslZhrIiuGdDNtat4DLDhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M9x105OhSAZWG9Rzu2omFbT8MCjKYwjs9svcRmwNyQY=;
- b=K3XXgDGdmDufvqx0hQc6JmypskNSC6p2+mBHUUxmunhi2k8YCigHvf694F+YsNuigAdfMJs/IyguPX/+A2+Eow4KLKbZnuGx33EtXeeyVPCJ47wp00sB6wQn8ke/ALDNwJ+7616Jf6Tuvi3tK8vnxYMYVEFL47heVGXP0S8szgbNu1iE3X8g5hj19lZmzcky1Vjq0ELbFFyA10euFZhYqPiekCimp7IGWjXDjDsppKWZfYFFeVuBlBkrdDfZWz6UOO/ILy093H+02F3mgfKAimz8zim/bmiPPOmTbhLuXFwkwQ1ospUEnDZ5Hu+j1/vPzE+3gt78bBNA06l4TGftRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M9x105OhSAZWG9Rzu2omFbT8MCjKYwjs9svcRmwNyQY=;
- b=kYdaWmA1iSm1iEbdtFMPp86jF/uJYc6XMaWgGpwyBVpE58prD5FSIDgLsVANWxjE5cjbVgSAzP1Kz9gn9zdGr33ytmA6sFI2M93VBTXQYPLPfv/E6F9+03uL+jxon/m7vlYPSVt6scEC/NnF7sodGEYJZogMR3twV5YgMyqtUJ9qGrAXSv7TKmSlTjX/hrknPo74qwKt5B1wIaXx544DQaXsx3NnxNUP76Zahgr7rahLJ2v7aLdsnrJyFNe+OlCFVVTML9/Cppy3JiELgKyN7wjuIGAE7QHTYXlXLYzs+0mNja9zPTOm0mKygrL6hpZm/d6sU35fJY6wp2AZJLBwDQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM9PR04MB8698.eurprd04.prod.outlook.com (2603:10a6:20b:43d::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 20:34:05 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 20:34:05 +0000
-Date: Fri, 4 Dec 2026 15:34:00 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Manikandan Muralidharan <manikandan.m@microchip.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	adrian.hunter@intel.com, Jm_Liao@asmedia.com.tw,
-	Patrick_Yen@asmedia.com.tw, linux-kernel@vger.kernel.org,
-	linux-i3c@lists.infradead.org
-Subject: Re: [PATCH 3/3] i3c: mipi-i3c-hci: add Microchip quirk to set
- response buffer threshold
-Message-ID: <axMjuCpig4vGZTzh@lizhi-Precision-Tower-5810>
-References: <20261204083449.933526-1-manikandan.m@microchip.com>
- <20261204083449.933526-4-manikandan.m@microchip.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204083449.933526-4-manikandan.m@microchip.com>
-X-ClientProxiedBy: CPAP307CA0005.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3129B1F00A17
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416455;
+	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UsszatWU00q46qPazA2UYWEosDInMPov3e96JziDE8TIeUu1dX4E7mx0wq5jm+kae
+	 G2fScj4iP5vBu0zLtT3uUElub/KIHu8fzdEZ82ej9keimGZ8hNSqpP6Thbqr6UzM1l
+	 sNuxdlZRgodp23CRpSkX9yooBCBuLYOXBwcRhEOUR9UufGtKNkI41G/LYkBGJ+R9TW
+	 ifaO5qMspcCR/olYeeFK/gsGXRSqgoOLWbLh0UpRXQMkAHf5JBN8DYQ8a3MBZEgSA5
+	 cboaqS7qB1oTyM6qlaLaVPraSa+9m0SXIpOrCfz4JXtLk2lWXyGazXcvAuWJLPWPEG
+	 pxRfHcyMJfyfA==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c08539c827so1128260e87.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:34:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGhApd0RtiyV0LiElOftpF65KpesHke28/SmCaA7sKMUpzqsbeS1lYMdnHGeQUawqMPzyUbWxl0xrfJS6o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/n06T7LCgmQwQmYoA2FkX6aNleHITNLc9Zl70euaONl5j1VJMf
+	W4SC2NPnYzBcE4/VxvpNFfLgNXWHiDKvzYstPmmdIA+dBtWU0Af+U7ToKIrQ9Nx18spYuS2evqJ
+	UWlQw1b1OzH7vaymqcgBO4z6/vvvlQnE=
+X-Received: by 2002:a05:6512:1589:b0:5bf:f40e:b54 with SMTP id
+ 2adb3069b0e04-5c3861994d8mr765434e87.56.1796416453628; Fri, 04 Dec 2026
+ 12:34:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,142 +59,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB8698:EE_
-X-MS-Office365-Filtering-Correlation-Id: c12ac674-4b1c-4e0d-bba2-08df5245f0bd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|19092799006|1800799024|10067099003|56012099006|261021121427099003|261026121527099003|261021123027099003|261022075727099003|261102123227099003|261009223027099003|261009221227099003|261009221727099003|261009220027099003|261009223327099003|18002099003|22082099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	2ciyT0kPfNDtzA7zyBj/HMFXC85ERU5TYW6yhBV+pKWdSWhFpGbCbouO1ohEgU+6JQ82a7oImgoVwHIzu5ZJdpavyNMBjFgwZFU52LSsdHWIEthUhZqaj5CkAU3D6Trk3SzvPWOBg32qr9VkPz6ynQ19X0FbJX4OmJjAqD+VTcoUImvj+NDWSmnpyXYjbZWvr6Vos8vtbX7MZe7R+jeZYokOdmiGqbIyrIPJNc8LLtdwLyUdvMZyMlIK4W4YihCaW/jtS4XSD5lICw1xjNFGyiijPv9JyRh6mhNu/9Lqs9+wT903FxVXZ59/h+XygFFH49imCGfDa51szq4BTDNQwXJyX1pom8gB+yk+GPKvxv5QRiQDIFbucKX/PHC8VQKT3DxRkpcvFcYAFciTxtQ0VGPphDGjV3Urm5b5a23s0dLviLGAUkhfNBAczz436z6icIyY3moBKRhStaS9yFu06SzD1G39M4+ZbGM+05kCIOYfZJQ3cu69TJx1U4wAkD0WhD6QvznM9n0cHKg27xWiK8q2Qk+SQ5aVebCRK4vf4sEODBnnrt8VxdGdxVJFEbk/EPT6DYjjmiPb8yBOArjq38WuPcHqK/9+wKgntjlK8ZozKZmj7DdlKoViO6ifzz1RLuWIegUxsNvyl0nC4k+iZo8/Ub7mjpextbND8SGHI+I=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(19092799006)(1800799024)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261021123027099003)(261022075727099003)(261102123227099003)(261009223027099003)(261009221227099003)(261009221727099003)(261009220027099003)(261009223327099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?mbDZJy9bkZqLKp8djFfR81tZUhXxleYiWrngxt3qKEWdGwp/lLJesO8X/OV2?=
- =?us-ascii?Q?DwsFjbCnTPdGu70iPlGd25VKhf5KtidZrrY559B7C0E+I/OufVayUrFOI//b?=
- =?us-ascii?Q?5Y9nFAYDZF6ub9XmS7U2Ofje35ZoEpimtoiVR4Jv3fHQop/X2ufCIeFFbqoa?=
- =?us-ascii?Q?ErjrEhW+f0WQh2v6jQ10A4R83V/MdwBhOVqlLwId2w1yyCVJxQvk0iYUu7M+?=
- =?us-ascii?Q?OXhXhu90biFLeqvJEEHkND5sqV6vUiEV8TlESzpfSsVMOq567i4jtBNpBdbD?=
- =?us-ascii?Q?m7+pyVaEL4hJ5SsV8AvJtLQnnqtIcGmyk7ARrenQ0yutTbhcb30qDIl0bhnF?=
- =?us-ascii?Q?o+YdvS6lLFBjY5IzSyZC3v5rRWEm6XmdrO0t0L4ujY0xD7Dj9btrvfOPTTQQ?=
- =?us-ascii?Q?eB4FltuJpoMMpccU0MQ/daAczhP+IYUyY5rWLKdGIsSkH8RiT9czQtgS7Nv9?=
- =?us-ascii?Q?3n2VGnAmr4tJstwxHYG22npNlectAMvmn/6bzht1KPzXxKRRl+dnJupkETgn?=
- =?us-ascii?Q?Zs3B3ORhbYdPUwH3nVGq6MsdM5RObJxhhUrh6MPHuPyRVUCkrH9HkITaLyQP?=
- =?us-ascii?Q?4v3Nfb/S7GmoQMBka3hJqfRAiI+VRHIH55SAw8lyEI0DJVbaQSAQpb1pa0+Q?=
- =?us-ascii?Q?Kf5lEGjCdRGtaYkbwTe/WxWvEBiHlyUgW+WqkftfME9l1fSgZ3I3yWp3hbCC?=
- =?us-ascii?Q?2K+xPP7nJsMzurbra1hdIZ3Tt/nChhiw34T+OjShjgP/bOy+gymQz4gU1Aal?=
- =?us-ascii?Q?n41CiBOgSKtCJLlRxJ/7GCy48R+TXaYv6H8umnPCYyq1TKMk80jSGSMxgkJK?=
- =?us-ascii?Q?PsivHX9wAE1j4biH1v5WyIA8S/K6WMcuZBiGThpHzP+H5R5DooKcxviVwQDX?=
- =?us-ascii?Q?sSEvzoulHK8iXsW0VgFbYbnZSZKbEHJmhW85qflpdCa3By45NvEeySqgdgkO?=
- =?us-ascii?Q?Fc0KgVcrRY77+Or+AhqELomuO59maWuAfDOWKP3y+OWksQ+cHiGiFD+ODiDN?=
- =?us-ascii?Q?ECN1gT4lPnx5IUgiUh5zScTexdnfz97UixrRUJoGbxcMn8rG4orBbkyjJDFX?=
- =?us-ascii?Q?+Nrmy1EBBpLBhiHPGsSaK15mxnIrXAOmG8OBCF3TnFR/mR801E641wZmGHqN?=
- =?us-ascii?Q?Odo6oO30GadhmPrMyf7LHhjU6Voq0o0MtoXJkLPrlvF1rHnhUTtYkDtQpho6?=
- =?us-ascii?Q?baH9Ge45d4OsON5DYpqmVW6L0VhoF5DVwRUnNNzIjE6pY7eXdFVr3ZBZ+1rO?=
- =?us-ascii?Q?BvB6ogCWcQIA3vG54eZlF7Z31bhQA8rYKECS3GOl283ozPmtfHaWv9vXwpWL?=
- =?us-ascii?Q?eNFqU2V4WMi/yvUi0KyplWDaIokmYpgxC4Eld0avx0kfQxOoIojUyOdsqYkO?=
- =?us-ascii?Q?h37IhNrRDJsdoWFqjnDK2HabBPkrF5PWAv3fQXsKgVS84ZHD2EN00DG8jxMF?=
- =?us-ascii?Q?WgFBoH7OtxU4Onr53jjGguMybru8n18cdBV7WabjIYoVDQJShOnOb8PibtfN?=
- =?us-ascii?Q?QJXvNPo9UcTvnnW7zInr7SsOw2z+DWw1Dxa124mczrltmEeyItujjQpUw/Kd?=
- =?us-ascii?Q?61WbXWLkHwQaXQvMLr85zjbf6u00XDLwAAr2VGHHFl95+nI+bshsbY2VOcxD?=
- =?us-ascii?Q?KUUa5wTHNMnaSZmGUB0zqddYOmz7MPpcCRK9ytgRZK8dV9L9uaIHDoAIjxuV?=
- =?us-ascii?Q?nTVuKQ9ujpk1CmkvfhHetY8BkjX58Vk+E88Xl2i3DoP946pHIXWnXbT1Ni3x?=
- =?us-ascii?Q?tprM4ekApKbZg+rrMHXauikbxQjpnPLjy2gZ+4CUqn2Iu47FF5Ac?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c12ac674-4b1c-4e0d-bba2-08df5245f0bd
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 20:34:05.5881
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: R8+kaqP1CjlfQC5vthgyYOqj0nhRU6QXMnEw+vShXa0Szm1/hvbGQjsY3W7U83F2PX+BLaOvbRLsO1HhBFWrnI6XrY3PRqWXLTdF8pGcyOgcsrM/p2AqbAi+blzSYHZh
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8698
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-9-lee@kernel.org>
+In-Reply-To: <20261203195529.3063246-9-lee@kernel.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 21:34:01 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
+X-Gm-Features: Aa3M54pcG3iBmgjDV1MDryF1v6UuuY-QurgnTJhddsv0fud8vsmcTApyNkbJizk
+Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
+Subject: Re: [PATCH 08/10] tools/thermal/tmon: Open log file with O_NOFOLLOW
+ before validating and truncating
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jacob Pan <jacob.jun.pan@linux.intel.com>, Neil Horman <nhorman@tuxdriver.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 02:04:49PM +0530, Manikandan Muralidharan wrote:
-> The SAMA7D65 I3C controller interprets RESP_BUF_THLD in QUEUE_THLD_CTRL
-> as N+1 entries, so the default threshold of 1 delays the response
-> interrupt until two responses are queued. It must be set to 0 to get an
-> interrupt after every transfer completion.
+On Thu, Dec 3, 2026 at 8:56=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 >
-> Add HCI_QUIRK_MCHP_RESP_BUF_THLD and select the response threshold
-> directly in __hci_pio_init(), so that the register and its cached copy
-> stay consistent across IBI threshold updates, runtime resume and
-> controller reset and restore.
+> prepare_logging() opens /var/tmp/tmon.log with fopen(..., "w+") before
+> checking lstat() for symlinks or ownership.  Because tmon runs as root
+> and fopen("w+") follows symlinks and immediately truncates the target,
+> a local attacker can clobber arbitrary files via a symlink in /var/tmp.
 >
-> Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+> Open the log file with open(..., O_RDWR | O_CREAT | O_NOFOLLOW |
+> O_CLOEXEC, 0600) without O_TRUNC, validate that the opened descriptor
+> refers to a regular file owned by the current user via fstat(), and
+> only then call ftruncate() and fdopen().
+>
+> Fixes: 951fda3d8c64 ("tmon: Check log file for common secuirty issues")
+> Closes: https://sashiko.dev/#/bug/linux-d4578ca3-42ad-4e17-b59d-fc6d213bd=
+412
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  drivers/i3c/master/mipi-i3c-hci/core.c | 2 +-
->  drivers/i3c/master/mipi-i3c-hci/hci.h  | 1 +
->  drivers/i3c/master/mipi-i3c-hci/pio.c  | 8 ++++++--
->  3 files changed, 8 insertions(+), 3 deletions(-)
+>  tools/thermal/tmon/tmon.c | 36 ++++++++++++++++++++++++------------
+>  1 file changed, 24 insertions(+), 12 deletions(-)
 >
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-> index bc71871be2f0..159645b21362 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/core.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-> @@ -1284,7 +1284,7 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
->  	{ .compatible = "mipi-i3c-hci", },
->  	{ .compatible = "microchip,sama7d65-i3c-hci",
->  	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING |
-> -				  HCI_QUIRK_RESP_BUF_THLD) },
-> +				  HCI_QUIRK_MCHP_RESP_BUF_THLD) },
-
-It worth to change to drvdata like
-
-struct
-{
-	u32 flags;
-	int buf_thld;
-}
-
-Frank
->  	{},
->  };
->  MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> index 0137c91e84cf..10015a43cc7e 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-> +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> @@ -181,6 +181,7 @@ struct i3c_hci_dev_data {
->  #define HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET	BIT(8)  /* Do PIO queue SW resets after DMA abort */
->  #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
->  #define HCI_QUIRK_MCHP_OD_PP_TIMING	BIT(10) /* Set OD and PP timings from gclk for Microchip */
-> +#define HCI_QUIRK_MCHP_RESP_BUF_THLD	BIT(11) /* Set resp buf thld to 0 for Microchip platforms */
+> diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
+> index 70a2ec50a461..701163b4a08a 100644
+> --- a/tools/thermal/tmon/tmon.c
+> +++ b/tools/thermal/tmon/tmon.c
+> @@ -8,6 +8,7 @@
+>   */
 >
->  /* Vendor-specific SCL timing registers shared by the quirk files */
->  #define HCI_SCL_I3C_OD_TIMING		0x214
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-> index 439578a6eb54..cf6e97711ea2 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-> @@ -146,7 +146,7 @@ struct hci_pio_data {
+>  #include <getopt.h>
+> +#include <fcntl.h>
+>  #include <unistd.h>
+>  #include <stdio.h>
+>  #include <stdlib.h>
+> @@ -130,37 +131,48 @@ static void start_syslog(void)
 >
->  static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
+>  static void prepare_logging(void)
 >  {
-> -	u32 val, size_val, rx_thresh, tx_thresh, ibi_val;
-> +	u32 val, size_val, rx_thresh, tx_thresh, resp_thresh, ibi_val;
->  	struct hci_pio_data *pio = hci->io_data;
+> -       int i;
+> +       int i, fd;
+>         struct stat logstat;
 >
->  	size_val = pio_reg_read(QUEUE_SIZE);
-> @@ -192,9 +192,13 @@ static void __hci_pio_init(struct i3c_hci *hci, u32 *size_val_ptr)
->  	}
+>         if (!logging)
+>                 return;
+>         /* open local data log file */
+> -       tmon_log =3D fopen(TMON_LOG_FILE, "w+");
+> -       if (!tmon_log) {
+> +       fd =3D open(TMON_LOG_FILE, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOE=
+XEC,
+> +                 0600);
+> +       if (fd < 0) {
+>                 syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
+FILE);
+>                 return;
+>         }
 >
->  	pio->max_ibi_thresh = clamp_val(ibi_val/2, 1, 63);
+> -       if (lstat(TMON_LOG_FILE, &logstat) < 0) {
+> +       if (fstat(fd, &logstat) < 0) {
+>                 syslog(LOG_ERR, "Unable to stat log file %s\n", TMON_LOG_=
+FILE);
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +               close(fd);
+>                 return;
+>         }
+>
+>         /* The log file must be a regular file owned by us */
+> -       if (S_ISLNK(logstat.st_mode)) {
+> -               syslog(LOG_ERR, "Log file is a symlink.  Will not log\n")=
+;
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +       if (!S_ISREG(logstat.st_mode)) {
+> +               syslog(LOG_ERR, "Log file is not a regular file.  Will no=
+t log\n");
+> +               close(fd);
+>                 return;
+>         }
+>
+>         if (logstat.st_uid !=3D getuid()) {
+>                 syslog(LOG_ERR, "We don't own the log file.  Not logging\=
+n");
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +               close(fd);
+> +               return;
+> +       }
 > +
-> +	/* Microchip encodes RESP_BUF_THLD as N+1, so 0 means one response */
-> +	resp_thresh = (hci->quirks & HCI_QUIRK_MCHP_RESP_BUF_THLD) ? 0 : 1;
+> +       if (ftruncate(fd, 0) < 0) {
+> +               syslog(LOG_ERR, "Unable to truncate log file %s\n", TMON_=
+LOG_FILE);
+> +               close(fd);
+> +               return;
+> +       }
 > +
->  	val = FIELD_PREP(QUEUE_IBI_STATUS_THLD, 1) |
->  	      FIELD_PREP(QUEUE_IBI_DATA_THLD, pio->max_ibi_thresh) |
-> -	      FIELD_PREP(QUEUE_RESP_BUF_THLD, 1) |
-> +	      FIELD_PREP(QUEUE_RESP_BUF_THLD, resp_thresh) |
->  	      FIELD_PREP(QUEUE_CMD_EMPTY_BUF_THLD, 1);
->  	pio_reg_write(QUEUE_THLD_CTRL, val);
->  	pio->reg_queue_thresh = val;
+> +       tmon_log =3D fdopen(fd, "w+");
+> +       if (!tmon_log) {
+> +               syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
+FILE);
+> +               close(fd);
+>                 return;
+>         }
+>
 > --
-> 2.43.0
->
+
+Applied as 7.4-rc material, thanks!
