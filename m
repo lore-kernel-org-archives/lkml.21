@@ -1,100 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796346359;
-	b=L15a4fk/El+5pYWJReQ7YsOqxYFTsR85jVLELDeUmpoMeEijhHN9bDNeYzNVuNjFM1wN
-	 P74G9xH7zRFDTW47Ml2OJLAWh8+jJqIfAYC+pOUJOypWK38SukMVIiQ577TUgPE8RtPtY
-	 OWDFNqgLCcSA1uQ4wmMKcEGp0jMZMexn/h4x9wDicq6CRR8TieVW3BUuBdE/t469TRTY7
-	 qfeuagdycGTuFgQXzhvTQMTIIKBTrEB4uZ+u3qIPOkmaOfQEpr/XK6y39JMzCB+ndmyvT
-	 E/hFL/EoBYlOSYOLd2JpAH3+t6zUyUvxCjDisVLXQl+yNjOA/fkb55ii31RFCDIlvoQ==
+	t=1796346406;
+	b=b2xVY9CNK/4psvfd5OhyK+YkCim1Rg8s8jHSPcOaLL4NTVnH16ot6j1ELoXHbj4TQvh3
+	 mmPTTbmbaoqjhcIv2zd5e1h/oAJeWF0VqZufDczYNn5UwE3rX4XLgFvvPJ4l1fmLJB6QT
+	 tqr6JIEMXQCgwcvTWCjEj+/REYxcM5IGbzJJAvPbVwZB4atSoBA696H9UMy5sGlP5hLO7
+	 o9CzfHmo9LAu3GQP9HFwg3txgz1RzuKNUDYkaBO4kXwsXbu1fAg3T8fnk0IDbDmTFllxh
+	 3Nb3Z/ZzmSF34Kv1W48fheNbP1jA6YltRpbAtey5yx/T/41BM9rhcSuLolwiSSeIqkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796346359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796346406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-	b=A2hAr5gd/l4n+TDq8uoFVcnPGPwyrwsoOfmc89yFXUIg66VW3AE8rgzvNn8Ccdx9IDkT
-	 HNBSoxyj6IKbvc64rvYlV5tb8x3lIERYsnlSYmAWeJVGOSXXFz9RhUunHoSRapKNOwilg
-	 UqQAKl1VMaUR4gABH0Fj6UrsmOANN/qLvdaEvjr5o6TH7qBo2gtHa448Co2QRBFTBX66A
-	 hbFHdBH9zfic/JPpwR9cPJXF+44XhYcHiEwZxcl+OJZ1O4a3szi9arb69Ed+GjGwRzVfW
-	 /HTRvkIU+UgY0ZbXTQAyHsQDSCSY30OHfVGNLFLiRsWLJeFz7XGaPKmyKjNLmp7Y1cA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=d9rE1Tg9o8HVJuhxbQiu6JAQUz7k9Z/0gJEcQoPZ6zg=;
+	b=DX1qVwBO4Kw57sgv62dk5Ctip4XUZ0MRaSV96baA9XJ/iUKrHS/kZRq4aAh+FDmfDKyz
+	 zda1xV2dcp2ITyA7VnlIDEtPbivkV7sFhepaZgdNbZkRvmglIwsQA0yExHSH8BSYXWjYq
+	 LZ33enfhkPdm4E1vcadA/8CNZrQKprLJA9AwrSpZt92YDhYyZNUgWH3Xksq9xSK69EfJO
+	 XoRx82KoTQGyPuXkNXw6d7RS78bxHCVMGoGClLsBwT7/aE0MIUd/cWeZYfCfAtw3hl9Qo
+	 f6UKiFdL4dkIVb34bNJmpW+D2UyNIJZBi8KDk4sVAjQGV7oSEBJ6oiC1s4alM47e3Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jG7lUi7/";
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIurAobI;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E754606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E754606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6006F606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6006F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jG7lUi7/
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so132291a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:05:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HIurAobI
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b402824d07so113111a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:06:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796346359; x=1796951159; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796346406; x=1796951206; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=jG7lUi7/PsDkyB8uODkafPNaUNr4kb55SI8iiPe/JagaHgwBAwcueCbqyP/OPD0s9j
-         QVZQUSUCm0X088nSt28MVryxBZCsG4yCM4p+6lqf/S3IPoONO4oLxLMmtj4v69EdewLj
-         2tNz0D9urpeo8/QFMf1R01QVQsMxP46S/yyMTjea4SbD6VTaR1eWdLL0al9OVaPdthaB
-         w2hrP73RKsWCBkO9XuZmi1xycKfRqX5KD7CPV9wub158YJ1qse82Pb0RPVuw7kWn5fT/
-         RLxjECch1cS2EUmTjwZP00xb8BqaLX5SAX31QqOux8ZQ9tqRMhQQLZbxzNnUvbVJ7t1o
-         e7yQ==
+        bh=d9rE1Tg9o8HVJuhxbQiu6JAQUz7k9Z/0gJEcQoPZ6zg=;
+        b=HIurAobITv/pBazfn1q6b8JrMXLxGlCLwcmSQm+6y3wdhEUQP6m2y7sE+aCCcnv93G
+         3gsYA1F09v05fzl5FK47bc4K37SeHgkeBR8+i2tqKn9Fzt3hsmyE2URwTvL89qptf9+h
+         RfYfJSTUGB3iO0Ys2S3SzxcElEnJpOHU1U/seaY2B6nT3uZaZ63alWdd4iPuUHzyZx9W
+         sj+mbiqd8TxbKXsA99ExVOufupKUgKllTYdbZDvMP7AOMQUvpBKUYoPp26kfyZql/rSN
+         pDdor3QMn3ntbcbOQF5GQ7mPe8RceE9hh35xB7c2WmRSlZbM2q+rCyiG5kqJE6jd0gUD
+         2h3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796346359; x=1796951159;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796346406; x=1796951206;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WcSyvFCnz+JQrKoLf9yoiRKGxcNHCXmL45OLmKcUbi4=;
-        b=HCFzuJxqDL1f2s2a0BKmnwoeyC57rIvpaH2W76ZvDF6FRVfa/bP6CTwZPWet+pqh9O
-         M7Xr3eqwffo5EGWuQvN0LhXzCQrzIKJmIWumrkLEfsJTKc9KuCbrkw1cVKrMrqic+cVt
-         j5wjAdZLUM9zXdr1+C2ZZxqzq968ssKlmgGiXbZuNoySLtmZnGx9Y0fss5Jj07h90Rb+
-         9ekPu6+qeJnUpvfM/UQFQd0wfBKTrP83Oh5hvaBLf+WniiKMnj8W/DU/+fVakytStPVp
-         Oq9gP4BbXJ7nPwWQc/Fnf2spZJ1gNAWQP+KXUaKL2yfKZLOpf1SOJ+R1ZQL988CSvTRa
-         UwZg==
-X-Forwarded-Encrypted: i=1; AL+hErG1t5SbuOonpcmfdcI0h9/2zgaeMVvTgJVmq/N+tCVzhvr1K0SlT/LWCz8sYN90PZP4jczuIbvGtXcSpjQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wwAyhZoff/IxzwR6F0EPQJkez/WNSoOyp4RtoUt9v063fsRs/
-	KsikvvNw7MB4iVx3y+g1/PwhLmK/rDwpFc4f2foBYgY2FQuqeHS6X1ut
-X-Gm-Gg: AZFdTZdE7Bm+pF7wUpywMSBiwYBSfo+dSwZNzFSlayfURK3ZebSWFOpEgK+/WgGDK7c
-	suZQZ5Y7vkkeD5ISXZr3aqLCPCm5CEO1M8Ryu6gZukjlOLa0tFDC38+wRc+typffhSbxBiEXC/B
-	IUDx6oWfZ7bJrNiajLiK2L1m+3CCZA/axoGRfP3aIWIy18UvTMATj1BhuLoGjOBJk+hwjzSqvxr
-	X30k9B7vnfLmIQHwFPSPwOl9a+VOXlW3rJWrF84A62w1HkS+jUtbvzhQ0W5exzUyVUGIOlxQtpg
-	8Y5ETqlDzPoeCdjx8hM2w+DyUzClhx6nFc0in3wS5swMycv30DPCMz5hpmfJk6ibXVhaYSdb3Et
-	MRDWy9MDY1I3xYzHoUHIvz7xtMTAUWQOcinkCNpqxtoB7ijCBVC+wsbk2tJBNc3GjE2BoSEE0ki
-	1VokLcElqnNo+Gy4Llyd3ewBbvDXHROij7dRdFwZOAsohtZzqxwH8HAG+plEz/xUDmH81cXUlPo
-	RJnYr6+NV4d8A1pnb+GPO5ggl8jpUzoA58e8pj9smL1LG/7ZnlT6oPGzHxLLx0ho/B7ZMa9UD8K
-	FUFU6PkxI1wSpw/ZPg==
-X-Received: by 2002:a17:90b:57ce:b0:3b3:fe22:2745 with SMTP id 98e67ed59e1d1-3b5e0684d50mr290407a91.45.1796346358575;
-        Thu, 03 Dec 2026 17:05:58 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d78d88sm6836735a91.13.2026.12.03.17.05.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:05:57 -0800 (PST)
-Date: Fri, 4 Dec 2026 10:05:55 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+        bh=d9rE1Tg9o8HVJuhxbQiu6JAQUz7k9Z/0gJEcQoPZ6zg=;
+        b=CXDf6hlRlQzqJrnHh5RjNUfj83GCpiyS1KPyEs+GRkEcB1CgVVXHZyTmh6Lyo4+EXn
+         FAGsybaZ2EPrDWtnjN8306/6Wk2iiDXS70XKl6kpS04EbWF8iuBbR6jdrK0CT6e22nt2
+         ROGmd91LNqjvOidmWkAazNFHhDwAgwejD/lO6AoYOVtFMeut8x/64fCkU4K5ZIOvLYwg
+         Y9xtFcIBpLd9SJc4DOQMG8Pe7btPTgUSdcBAtS3ivQkV6nMqDHpra8L6+ifr9dQFJ19S
+         vbXqX6UJ3CdxYCniYTOLMjeLIHSMDFaXx1OLESuoeEnwDXTrvVnl9fRjmRru8pJrIF9S
+         qu9A==
+X-Forwarded-Encrypted: i=1; AL+hErHkBbbndQtw91SvkvkIKKzBnTyzTaXxhxt9Tgw+kC7CLjItSPqCEWqMIaN7ZN9IfxGq36/JuqLtrZCa6Jg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VrpYn+WtcCDG1DavFiHVFdBCbyr1t0v7tkja9WBd03TllW2jX
+	gR67a4U9ijo8gH/LCPTuwYgGu98wZ7LtUaF1N62MtpJf9XNfXM4rzZ/l
+X-Gm-Gg: AZFdTZcjYgri+kRE6v4cPhK7yJiPGPAJM7GVBohddWsBgTOPOhnexbc51J11fxfQhal
+	/UKifQeC6IC1oY8VayKLVCbFIPDs9ioEvmHIxpPzYpn/CQpe1YxGNo8XPnWodzhrKKCdkPEVuV9
+	/LO5k448iZRN3/7w6L8PR6dTcfzKnRi/Ari92/v2rWw5DDmebgNX2i+R1xg3p5HWAmcasWRB95i
+	j7qiP/URKau3hcFBGdhTJVyGhBOfKEb6n9Si3amleAFznODe/FpjGmmICyFa3E/B9UVPfbNC86A
+	25b/I7FpFBv+W7yTDUN2gQpqRDN1/5yJh746xUEThNDIt+2zr4eUrYFaEvzy7zXH2vvvjNU2Hwb
+	1mnAhmV6Qx0o0QhDg44h2hyDkluYzVMnTgZigpaqqS7l8jt2LZHhJgeIdV+nb2CpCV4bAHAPv3x
+	DYYEJNYZ6gksmRhcoDXZMmy8sBx97eHMUnOh6L59Ktau+tGRzSihbo1jk5MVYoxcpuXskoBx/mV
+	0c2GzwzQSxmpt/dyf9u8VXir4TTQFTP1PdbV4wu+d4JJGKeR5ji742LMEGHPbeem+AHbRh7RHve
+	BMWkjDSJLoWggPRvBt+7lavMECBnUG/B5NaKCJNZLtSYrLGV84q/gyZlYefpppHXQlwDmHpZQ9M
+	3U3y0xGgwGj0k1iEV8MGfNMG8FezTSps/tqsCoevxAZ5pAQ==
+X-Received: by 2002:a17:90b:4d10:b0:3b3:b417:607d with SMTP id 98e67ed59e1d1-3b5e0649161mr295296a91.18.1796346405637;
+        Thu, 03 Dec 2026 17:06:45 -0800 (PST)
+Received: from localhost.localdomain ([183.96.175.225])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef80sm428128b3a.13.2026.12.03.17.06.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 17:06:45 -0800 (PST)
+From: Joonho Lee <mynameisjune111@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>
+Cc: linux-sound@vger.kernel.org,
+	anton.yakovlev@opensynergy.com,
+	mvaralar@redhat.com,
+	tiwai@suse.com,
+	perex@perex.cz,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 10/11] ntfs: zero the rest of a new cluster after a
- short buffered write
-Message-ID: <axIR80g42pw0ZB7C@hyunchul-PC02>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
- <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v33 05/18] ALSA: pcm: serialize linked buffer actions
+Date: Fri,  4 Dec 2026 10:06:39 +0900
+Message-ID: <179634617928.15491.11328437719356026660@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <87zeunx4t9.wl-tiwai@suse.de>
+References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com> <20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com> <87zeunx4t9.wl-tiwai@suse.de>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,79 +110,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-10-e5dd6f77016a@proton.me>
+Content-Transfer-Encoding: 8bit
 
-Hi Ernest,
+Hi Takashi,
 
-> +/*
-> + * Make writeback write all of [start, end), the rest of a cluster that was a
-> + * hole and that a short buffered write filled only in part.  Folios in the
-> + * page cache keep their contents (the zeroes __iomap_write_begin() put
-> + * there, or data an mmap write added meanwhile), and only their blocks in
-> + * the range are dirtied: other clean blocks of the folio may be holes, or
-> + * delalloc clusters the write did not reach, which the caller punches out.
-> + * The rest of the range is zeroed only while the cluster is still delalloc:
-> + * once a write fault or writeback has allocated it, what an mmap write put
-> + * there since may be on the disk only, and zeroing the page cache would
-> + * overwrite it.  The caller holds the invalidate lock.
-> + */
-> +static int ntfs_dirty_cluster_tail(struct inode *inode, loff_t start,
-> +				   loff_t end)
-> +{
-> +	struct folio *folio;
-> +	loff_t next;
-> +	int err = 0;
-> +
-> +	lockdep_assert_held_write(&inode->i_mapping->invalidate_lock);
-> +	while (!err && start < end) {
-> +		folio = filemap_lock_folio(inode->i_mapping,
-> +					   start >> PAGE_SHIFT);
-> +		if (IS_ERR(folio)) {
-> +			next = min_t(loff_t, round_up(start + 1, PAGE_SIZE),
-> +				     end);
-> +			if (ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		} else {
-> +			bool uptodate = folio_test_uptodate(folio);
-> +			size_t off = offset_in_folio(folio, start);
-> +
-> +			next = min_t(loff_t, folio_pos(folio) +
-> +				     folio_size(folio), end);
-> +			if (uptodate)
-> +				iomap_dirty_folio_range(folio, off,
-> +							next - start);
+I checked this on for-next branch, so I'll drop patch 5 from the next
+series.
 
-Instead of marking this range dirty directly, how about zeroing it with
-iomap_zero_range()? __iomap_write_end() marks exactly the zeroed range
-dirty.
-
-    if (ntfs_pos_is_delalloc(inode, start)) {
-        ntfs_zero_range_unkillable(...)
-	continue;
-    }
-
-    folio = filemap_lock_folio(...)
-    if (IS_ERR(folio))
-        continue;
-    if (folio_test_uptodate(folio))
-        folio_mark_dirty(folio);
-    ...
-
-
-> +			folio_unlock(folio);
-> +			folio_put(folio);
-> +			if (!uptodate && ntfs_pos_is_delalloc(inode, start))
-> +				err = ntfs_zero_range_unkillable(inode, start,
-> +								 next - start);
-> +		}
-> +		start = next;
-> +	}
-> +	return err;
-> +}
-> +
--- 
 Thanks,
-Hyunchul
+Joonho
