@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364525;
-	b=iKOoRTVIw3SgL+MHH/rCn2Sm0JnQJeS9dcS5XtZOjGEf1lyvhi2uy3q9QxXERlxpuRQo
-	 saBgVMWRUJXfZs+cjrbGFO6BsQGIGXTrlLCP0LzN0gKpB9iDYg9WPGuuO+DWPRXKrWdv7
-	 VxgND+Ar3/z8Jo1pIP5S7hvjkWYTVNR2itTjmUVvDkRGzmszJZ8IGk+JmVov79rsC/v6e
-	 Hkd3x6eUFAa929Y1dBKt4Pe0sU3gI4Gkxo2gIdi2G0PE3TFzeY8FSCaZpnoXz4EK9PnSw
-	 A6q3DRO4JaGYTxG1sAqcoHXzn0aRTWbKZkM3jd6EVhU24jZM/b2fb773QrrbpnUuPXQ==
+	t=1796364546;
+	b=05H15Ma/s/EHg/7uSIaOe0sZpv+zEse755IoAF9Nt2b8Is8yuTu2dDxopVem1QctFZcp
+	 tGwkAbm9g7oYDBCYHPlaJ8IBg/X7EzUoglp4lJuQeQfw+Em2h3AfQej58Mne1FjjPUBcb
+	 eoBftxgDWpjAPZxLhVq8jpUJtyTmg8/ZqsyFHXYW2djOo48waFoUO7cHwQW2Qc97x3gh5
+	 lOqujIW5dchzBO1kEA/kHZHrcGS0Rb4d4N3Rl/NASXsy1X4zKJFoPgm8O/2NOUAUF8JmU
+	 /slrSDvuZ0tSb0Yb0yBuq/Ml3Fw4mtzvpuhp4vhQqLhDSmKgly7/Zap7kpC2H1hPmTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364525;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=r/iETG15zNidm0BSIqYyMKW58Qcb1FfVUevR3CDjY4E=;
-	b=p4S0FM8V9fbfvwcssA4rxvUjz48iaGpgvpXJYpznedaI6qLpPKUgXd9PB+PwN1xum6hI
-	 bwwmvW1jHb5mplMbm+0NeOkIQdWe/7h2t+SGd3iXLGUcAnR9wrkbS5ziPznRJnQg6ECBD
-	 ugJb7C1gVIJzW3gM9eqmXJVfFsOUh+DAu5gROY+OzjMT0Fk51x/q7SORhbFervHLLMsJY
-	 IRyUUScp4SOCRdLiBQrC38QNIInP4zQT/1+QJ7rSC9v7bkXSKPS1sM7Tbydeq8zYz1B2w
-	 xGHPjELeSmz0LWEIE6ifSbA9r25jWBqJDLD3oX9G0f75rPR8sz1o6CwO3UtjwL07wMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364546;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=IaOzCnKCkzv3IMjGZye/03ZRfdKziSQwqPI4hTHuG5o=;
+	b=dKuwV7NDnWhqZUs2STAkUl19FQi/01lQPD+hciZLZ7hFEwW74fhp+MKeWYdhblEGA4+k
+	 TkgXzYTLwnsuG6X9lV5HN50SBUIbhMetyMTk9HxUIDpIGFmnDYi+faye2+1399LpX+1ys
+	 cO3WP44s9sdMVsO6w1KKEjLC9t+6fSyIsZh6GKdw1YvgHQdDb7we6SasWnnnPc55ImWqE
+	 TFjC5PrIr70GxIHybJIc6eQlmGj1ayiO5PxEynLqAbmMEZtSJQ/612NzXGJBGowE1HlC2
+	 NnIbdq1TfLrHB+v+kWrsbj+eguIottYUt3tgN69GaGEMzelCar9Ebg939VlfkLBXMfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SE4Zl8jP;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FCAA606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FCAA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsGT0ouy;
+	arc=none smtp.remote-ip=95.215.58.164
+Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B4E606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:09:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B4E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SE4Zl8jP
-Received: from [10.94.176.68] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 31D7020B7169;
-	Thu,  3 Dec 2026 22:08:41 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 31D7020B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796364524;
-	bh=r/iETG15zNidm0BSIqYyMKW58Qcb1FfVUevR3CDjY4E=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=SE4Zl8jP5e+y59QBLwzQJF1Nmr51wmke9EPDSWSNKCzsPchKipkp2hhxfZNQ4jX+C
-	 iM0JBnWWNbJ+1OO5WFGcgnAWhZ9+HwT68Jc3GdMTmn9LvAT3L1BuZEtypDIlaZ1XnP
-	 AfBdOT0WmHJ3H1Lp0sWChYH3AhiuXH76nmYRoqk8=
-Message-ID: <78b2c34e-0408-43a8-a4d3-19eb2fa6ecf1@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 11:38:40 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WsGT0ouy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=HSS15Gom3XJ9Q9BwxFm9HJkkF6nlYEMC74kmeekzf2I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364544; v=1; x=1796969344;
+ b=WsGT0ouyBfRLZn0/nEhreKJjP/bVwBTTHnk3NNuFbghI/UZoj3JfBiFQ/NmLAJPv0IUmG7t2
+ BKsDW1kWE2xKeA+rDnXR4RRaUsuhYHzE/1BO7+2/br3KPmsJrNRyx3XkcLZM5vcxoX0RJ86udWE
+ Rq4IFvUUE9Rd3ZDgFVDDGFXg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 77fc720296ff5aa5;
+	Fri, 04 Dec 2026 06:09:03 +0000
+X-Mizu-Trace-ID: 77fc720296ff5aa5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,107 +57,125 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mailbox: zynqmp-ipi: Fix CPU hotplug state cleanup
-To: "Pandey, Radhey Shyam" <radheys@amd.com>, jassisinghbrar@gmail.com,
- michal.simek@amd.com, tanmay.shah@amd.com, saeed.nowshadi@amd.com,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- ssengar@linux.microsoft.com, tgopinath@linux.microsoft.com,
- srivatsa@csail.mit.edu
-References: <20261103062051.676519-1-ptsm@linux.microsoft.com>
- <15903ed0-d3bd-4cf9-a051-ec663411ae38@amd.com>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <15903ed0-d3bd-4cf9-a051-ec663411ae38@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 05/35] mm/hugetlb: report reservations that we actually
+ added from hugetlb_reserve_pages()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+Date: Fri, 4 Dec 2026 14:08:36 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Mina Almasry <almasrymina@google.com>,
+ Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>,
+ James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ linux-mm@kvack.org,
+ linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>,
+ Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <A554CD6E-22FE-4938-BCEB-9634DE5B5A7B@linux.dev>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-On 04-11-2026 11:23, Pandey, Radhey Shyam wrote:
-> On 11/3/2026 11:50 AM, Prasanna Kumar T S M wrote:
->> On driver removal, the CPUHP_AP_ONLINE_DYN CPU hotplug state is removed
->> instead of the its actual state. This can leave the mailbox driver
->> callbacks dangling. Use the actual CPU hotplug state during driver
->> removal.
->>
->> Hotplug registration failures are also ignored, allowing probe to
->> succeed without the callbacks needed to enable interrupts on CPUs
->> brought online later.
->>
->> Fixes: 6ffb1635341be ("mailbox: zynqmp: handle SGI for shared IPI")
+> On Dec 3, 2026, at 19:37, David Hildenbrand (Arm) <david@kernel.org> wrote:
 > 
-> Nit - only first 12 characters of the SHA-1 ID are sufficient.
+> memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
+> of the folio it is about to allocate. If allocating the folio or adding
+> it to the page cache fails, it undoes that reservation, but only if
+> hugetlb_reserve_pages() reported that it actually performed the
+> reservation.
 > 
-> Also describe the failure signature and how the error is reproduced.
+> If the index was already reserved, for example through an mmap() of the
+> same file, memfd_alloc_folio() must not undo that reservation.
+> 
+> However, if hugetlb_reserve_pages() races with another reservation for
+> the same index, region_add_limited() can reserve fewer pages than
+> region_chg() counted. hugetlb_reserve_pages() will then hand back the
+> surplus charges, but still report the number of pages that region_chg()
+> counted.
+> 
+> Consequently, after racing with hugetlbfs_file_mmap() reserving the same
+> index, memfd_alloc_folio() will undo the reservation of the mmap() caller
+> on error, and a later fault at that index can fail with SIGBUS.
+> 
+> Reproduced by artificially delaying hugetlb_reserve_pages() after
+> region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
+> process mmap()s the memfd, and failing the page cache insertion with
+> fault injection. Once all unreserved huge pages are in use, the mmap()
+> caller gets SIGBUS on fault.
+> 
+> Let's fix it by only reporting the reservations that we actually added.
+> Other callers are not affected, as they only care about error vs.
+> success, not the actual number of reserved pages.
+> 
+> This has low urgency, as it requires an allocation failure after racing
+> with an mmap() of the same file.
+> 
+> Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-The issue was identified by code inspection.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> 
->> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
->> ---
->>   drivers/mailbox/zynqmp-ipi-mailbox.c | 14 +++++++++++---
->>   1 file changed, 11 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/ 
->> zynqmp-ipi-mailbox.c
->> index 42d2583e44ca..b0643ee75db0 100644
->> --- a/drivers/mailbox/zynqmp-ipi-mailbox.c
->> +++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
->> @@ -136,6 +136,7 @@ struct zynqmp_ipi_pdata {
->>       unsigned int method;
->>       u32 local_id;
->>       int virq_sgi;
->> +    enum cpuhp_state hp_state;
-> 
-> Warning: drivers/mailbox/zynqmp-ipi-mailbox.c:141 struct member 
-> 'hp_state' not described in 'zynqmp_ipi_pdata'
-> 
->>       int num_mboxes;
->>       struct zynqmp_ipi_mbox ipi_mboxes[] __counted_by(num_mboxes);
->>   };
->> @@ -863,15 +864,22 @@ static int xlnx_mbox_init_sgi(struct 
->> platform_device *pdev,
->>       irq_set_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
->>       /* Setup function for the CPU hot-plug cases */
->> -    cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:starting",
->> -              xlnx_mbox_cpuhp_start, xlnx_mbox_cpuhp_down);
->> +    pdata->hp_state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
->> +              "mailbox/sgi:starting", xlnx_mbox_cpuhp_start,
-> 
-> what is :starting here ?
-> 
-> 
->> +              xlnx_mbox_cpuhp_down);
->> +    if (pdata->hp_state < 0) {
->> +        irq_clear_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
->> +        free_percpu_irq(pdata->virq_sgi, &per_cpu_pdata);
->> +        irq_dispose_mapping(pdata->virq_sgi);
->> +        return pdata->hp_state;
-> 
->   1. The new error path double-frees and then hits BUG().
-> Please reconfirm.
-> 
-> zynqmp_ipi_probe() sets pdata->irq_type before calling 
-> xlnx_mbox_init_sgi(), and its only error label runs
->    zynqmp_ipi_free_mboxes() → xlnx_mbox_cleanup_sgi() whenever irq_type 
-> == IPI_IRQ_TYPE_SGI. So the new unwind runs, then the caller's unwind 
-> repeats
->    irq_clear_status_flags(), free_percpu_irq() and 
-> irq_dispose_mapping(). Before any of that, cleanup calls 
-> cpuhp_remove_state(pdata->hp_state) with the negative errno still in the 
-> field, and _cpuhp_remove_state_cpuslocked() opens with 
-> BUG_ON(cpuhp_cb_check(state)), which rejects anything <= CPUHP_OFFLINE. 
-> A failed hotplug registration now panics instead of failing probe.
-> 
-> 
->> +    }
->>       return ret;
->>   }
->>   static void xlnx_mbox_cleanup_sgi(struct zynqmp_ipi_pdata *pdata)
->>   {
->> -    cpuhp_remove_state(CPUHP_AP_ONLINE_DYN);
->> +    cpuhp_remove_state(pdata->hp_state);
->>       on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
-
+Thanks.
