@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344510;
-	b=KgsSugiCPmoFuDme3XUwSjxuQTH3FiIg9uLHX780yeuh1ZutXoud3CmOyQTkYf5Ev4Cg
-	 I7eGgkGGPoB4FpQbeGNAD+Z8BkQvSq+84+Z+M8Sthz7BYquYbDtg1mLAN+TYCDt1QtT/x
-	 x+Y0wnIndD+YfNx6TS/QxhAp3gnkyTnazHBis+UrCxpfJlJeu4NSBRjmy4Sf+vnUk/Q/Q
-	 eeBJ+5WwHJQt2TQfzM+edLK+yHA5HHAUd9tLguAeQrNO+gPK+dfsUg3FMYwMSUmHwHuix
-	 5RPPU4DL9vYyrgXa/cVgl6iAFcbc73jU2OZm/lnC9DnJmzpAjJXhhY24jTuGnXlDIcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344510;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ukopjMGnRW/XFaTlf1VmUQ9PPLTyUUd7yf/WTLwL+gk=;
-	b=xa9biE3/7Uo+vwHcperosBriUk6uMU+xGt8avzJpyZA0HX5Sd+HvH6ZPNLDRPsA3K37i
-	 ASZb4+rYxLehI72sYzj/UEO+iMXV38m4DY3qYLnFPn5QjuxYArDQFWFze9odXfZoYzOnr
-	 0U+RhLLAaMUp3iQYTyenbYUwN6zxRZaHobExtv01Zx9gU79mhNP/L5ryv0CUGV0VthhXj
-	 B5m+aTdBWU3EMXS9jCqlMNWQ6c1HtKJMMUTYODuZU/DIEhVk82oURuUiQoaNdTRgUYIfV
-	 US+DoQPjq/v98mdgfgdkMHakZIJnaSjGcr5E+Biso3MbrwIrwptTwUW2dvUU0YZmaQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tnLJf0aw;
-	arc=none smtp.remote-ip=203.205.221.231
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796344500;
+	b=gdDwn9avNvCmlH6YpZlHX3OlIGGLUyhMxnRF+n6RvO7BoUlFvbkoieCSAduzvugQt0qw
+	 wpY8qhbSUjlgKS43FH1q6y6BlMWwzU6E06cNPWq2Ff6qWR6kojtOG0cPa+jlrXmhS9DC6
+	 u3+tkiJLKo+dBzzk+movKIwC0fP4seNXw4ciP4NyVBcSVYIePxE/++RASvBccoh9B0XjH
+	 fGF/i4m3KXTuyXqy7iA1CI7gGbhLweZMdOlFO1ghwlOuq9t0wGMBS943dVY4vf/iS8Rhc
+	 nI604JRrpJIv8H4FypJTv9EI5XDQfMbfYZoqXUqXscYOgoY9hEFQfcCAiF1Si6F6sxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344500;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HBvUWIVJtzjoO4LKgxLKJ4ZzRQXaIjAWDrZ+GnojgN0=;
+	b=mLspOlQuLjXFYhBTGX5YGcZBPlPd8qlU/qkIEOxRGa8MCryk6CFvLFwIBL4rcHIIxD5X
+	 KABS6qAuFWsV6E/y4qOqFbcvxPAeZTqbOIydl2l5k5Orb1OKrmChVVvUszY3whJxtim8a
+	 JsfPAvjn1FCL2qsZFSewSwurmk+/3yWIagPmLC/ZaBlZdbc8RyDpa7LkQgst+xrh19md2
+	 5AgDKPsejl+o3DizWTBWFWMKCjiiPAHWbJkGBuZx1D7l8z3fW4IuhySAUpwmMKX654cTS
+	 RU44Mkwn7OddQA9rPQ+8X3hL9nA0WrB25VEp77G2ZYg+N6TpBxOlhRjZSlRebk/XExQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQ6I+kGd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15B3606A334;
-	Fri,  4 Dec 2026 00:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15B3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A807606A32C;
+	Fri,  4 Dec 2026 00:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tnLJf0aw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796344500; bh=ukopjMGnRW/XFaTlf1VmUQ9PPLTyUUd7yf/WTLwL+gk=;
-	h=From:To:Cc:Subject:Date;
-	b=tnLJf0awt6WBKKtgdvd3zcAXIb3Rb0wYpP/qqgbRzELy6T/nTtu8LVtRIi2nJCvqY
-	 vtyKwr2DI/bEN4MMWsBLv2UzgZcAFzveIfBnrGc53Yj4Xt77gXXKvJwpM9qYDX9t/9
-	 1fOK264cdRwdwV2UdS/xWJwHsbCuZ/iVXEzKSWvg=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 8B6B56F2; Fri, 04 Dec 2026 08:34:54 +0800
-X-QQ-mid: xmsmtpt1796344494tq5neslri
-Message-ID: <tencent_06514DECB95B4A2BB120C9373541E0D2890A@qq.com>
-X-QQ-XMAILINFO: OPDQNGCUQ3qLpunXSaH3BgyurA1DZ5CFKpv3oNIVCYAKPKZwogvjoM16pbTzDh
-	 Lkl2lwQLn2L1mEZC38PyRtHDXSAvNi8V506gHyPKBAMbweCSDpajbv5HAIxT1HQr+COQpAeRKdEL
-	 ZneBBXgugjB1Mt0sPTeZTj9lzyi3xvjyvrRy+KrK/iFKxqIDONm9dfdQpNJ7e4ZY5c4tgAex6WXX
-	 OAd2p3TjXa6ys9FuQBR6JCXfWJHiZRBgODNhfgqTq31IJChNDhWteufUblNGrFx7p2aUAsnnnQDm
-	 s8Ge+K03Id5+IaTOz+uMjpoTmkfH2FnljzasnuN7/oRzPEcirylDxGMCWsRNxdW6fZa5ThUntfEb
-	 HDsyuxZm0/E4MZA1ztRJeDVUWYValAhZ/hAVYVP/50AJP9F6OmQJVXBBlEUfvQpz15xzcvmAH6U3
-	 WaZKS1a5D2Mme6VoG06wOmOLNiuYY1YDNKqCyex/fLTu9c8XwHKSAk49FlVdsmwdkYqWtMkLIiJU
-	 VIwgTEJaV084pna22B95zPRby0g0KBFbtCpe1mUhQl5TPuQSDcfkqcb+WDG6KM7x2VAqXiEHRaA4
-	 bfpk2kCZVe48CGxACjnW2+tyUgNV9KLyruypd4rOZFEqe1HH/KqgVOlXBGfOIR7ygfThsdX9IJGT
-	 QChpN2dk2baJ7cT8bLm/rKGXrvHfiKCJVS8QSJkul8MwXKDTQGxgAoJVMfdgkA0UM3ns9tO5t2YB
-	 nX9TtZljMkUW6b0RqazCN/sgG58Y7z301DbFtArB0IHWYmc7oxQz9EUvXR45AdV4uxWCRJ8LPLQn
-	 l0pm/rBcKi9ruw4Zi59nokJeVG7efBqPh6Hd+918f89Op3oH0nZYk+h2ys9dhS9TclYnw0JAPMhR
-	 MFJ/jbZPuK2hH6WGj6e56AKucofdF+V+ktlzOS9pAoJDtY8Jeswxbw1SImfRHK6BF+cANRSJ43qj
-	 MHS8CqJlp4lEr4B4kBOLoGFwzOCeZ+eH0Miwt8iEZrDaNBLpe9oOiP53y3T8IVNpqZgc8I5NYPfk
-	 RCpo6uQxzBDvxo/EcGJIqr89qAxTzUbVB8MonO42dUzD9iO7LeOW9fgm3FzbUXyTGFkG6CDGozhN
-	 +LMKy7
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-ext4@vger.kernel.org
-Cc: tytso@mit.edu,
-	jack@suse.cz,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	djwong@kernel.org,
-	zhaimingbing@cmss.chinamobile.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
-	lkp@intel.com,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH v4] ext4: reject runtime casefold enablement
-Date: Fri,  4 Dec 2026 08:34:50 +0800
-X-OQ-MSGID: <20261204003450.720601-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQ6I+kGd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796344500;
+	b=Q95CJgvAhjPvAQTFg4hWoesSqeNasTU1dprj5VWlvHjtq4ZqEmMCPezdUQdgWDifDxz/
+	 +aMrGaW28tRj4uSM1EIO3SuklfLuZ6FjbSyeCQmJE/phgO50PO6gNNe1lC7LoxNRyunJT
+	 kZs9zA5nxw87Zgjx5EbgFc+2ncNkDbWxrNZgqo/+7LFu6s6nw0YFDPy6ckdG4pc85mVox
+	 sMYFI41YZfiHQG44EXDxSkhauS8EyORg5VXLCFSXf5ADVkISL7Fk1YsZnXAnBHu/d8I97
+	 iSro0NkSZP7arRdKLfAJEYrJYMZlnmidu+O1M9iC5dgISSfXCSpNRQ6NFSO/zQJddCA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796344500;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HBvUWIVJtzjoO4LKgxLKJ4ZzRQXaIjAWDrZ+GnojgN0=;
+	b=ycWJw5F3dEBwA3Woa9OWvgzbm49cKcyaGh+nj7HJ6FIUAU976gy80GxouAQcB+QvYJXy
+	 gdNKkCxpfEaoRAbvHXOXDymJGI4VKT610FFHzcIPRQJ61+neF3WeQNsA4FGxZz4l2Gf8K
+	 0PIEx71v+CBm4cbaPVZLHC6+lva0ePoZ86JkI+ZDb5/Nin1P4iXVIrr+/7mBQmEVkFzh3
+	 GcGWvBxk/w/D4kzXf1JYdbJ5AZzmjyfSppi35gNFVC+NBp8CaKrhZSMAhijWh68XGTh68
+	 3kDsPUYvpHF4CzQKjzRvBWywQSnpcNU5WIjAyEj1qVkyg7MijBR69KNQihXL9KqqKNA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5C8051F0092C;
+	Fri,  4 Dec 2026 00:34:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796344500;
+	bh=HBvUWIVJtzjoO4LKgxLKJ4ZzRQXaIjAWDrZ+GnojgN0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RQ6I+kGdqI+35EXTMXm//E1hqpBMiFXtoLOVjBPtxpczy760Wkprlk21kHr6G8jmY
+	 Mf16/1xb53+jjNVR6IYzaYv/O31liWrlWWxyc/KnuOD1Qszhv3Twctt30nbJMAzPQZ
+	 H+/AHmFDvs1hqlD2J4qkvhGE4+zKbg3t+slRyjlsX/FtlwYexAbSujT+60KImqQnyY
+	 bRfzx0MZOkDx/6LfmJqifv5tI2hVV8r2d5s1Yv7sKh9+rKhs1QOaZEXJMnmeHC5Yhi
+	 COX2rL7IiksnbKpEYICa4qB/CyyAOBujWyUr0bF6PtoTl2Gy5lhC8EPsDALlRjnxX+
+	 fGAvp1eEJqmRg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B29D1417FA;
+	Fri,  4 Dec 2026 00:34:58 +0000 (UTC)
+From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
+Subject: [PATCH v4 0/3] leds: rgb: lp5860: Add I2C support
+Date: Thu, 03 Dec 2026 16:34:46 -0800
+Message-Id: <20261203-add-i2c-support-for-lp5860-v4-0-dd84962336b1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,244 +83,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKYKEmsC/43NQQrCMBCF4atI1o4kE22rK+8hLprJpEbUlKQWR
+ Xp3U10oLqTLHx7fe4jE0XMSm9lDRO598uGSYzmfCTrUl4bB29wCJRZKoYTaWvBIkK5tG2IHLkQ
+ 4tauqkLAuna4MsmFFIgNtZOdvL3y3f3e6miNTN4rj4uBTF+L99d6rcTfpqFegQEtD69KScWW1b
+ c61Py0onMV41ON0CjNlyCCxlHXpVr+U/lAo9V9KZ4rNsiis0zpr39QwDE9DXBO8bAEAAA==
+X-Change-ID: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Steffen Trumtrar <kernel@pengutronix.de>, Nam Tran <trannamatk@gmail.com>
+Cc: Peter LaDow <pladow@gmail.com>, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344498; l=2723;
+ i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
+ bh=p+S5fERJ+SNeY0zMcvfFTCDEWqs5DVqUmh5Uiy2rumY=;
+ b=2zslNivAx7+BbMuEgrvGzXmMOegM5aqeyN4TqnDVO7u0MbQfmFC1nCZ2EGfO8oYlaPzCHQNJ/
+ ep2HekGSv+YCFq0sWARm9fZlZyHKWCwc1xVH+M9X32Ds7TMIJt3UbUJ
+X-Developer-Key: i=pladow@gmail.com; a=ed25519;
+ pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
+X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
+ auth_id=1585
+X-Original-From: Peter LaDow <pladow@gmail.com>
+Reply-To: pladow@gmail.com
 
-When EXT4_IOC_SET_TUNE_SB_PARAM is used to enable the CASEFOLD incompat
-feature on a mounted filesystem, ext4_sb_setparams() commits the feature
-bit to the on-disk superblock and the in-memory sbi->s_es copy while
-sb->s_encoding is left NULL, because ext4_encoding_init() only runs from
-the mount path.  A subsequent FS_IOC_SETFLAGS setting FS_CASEFOLD_FL on
-a directory succeeds, and any lookup in that directory dereferences the
-NULL encoding:
+This series adds I2C bus support for the Texas Instruments LP5860 RGB
+LED matrix driver, documents the I2C Device Tree binding, and
+consolidates common bus initialization logic into the core driver.
 
-Reproducer trace from syzbot:
-  mount(ext4) -> EXT4_IOC_SET_TUNE_SB_PARAM(enables casefold) ->
-  mkdir -> FS_IOC_SETFLAGS(FS_CASEFOLD_FL) -> open triggers lookup ->
-  utf8_casefold(NULL, ...) -> utf8nlookup+0x39 NULL ptr deref -> GPF
-
-Runtime casefold enablement cannot be made safe on a live superblock:
-the feature flag in sbi->s_es, sb->s_encoding, sb->s_encoding_flags and
-the case-insensitive dcache operations are all consumed by lockless
-readers (ext4_match(), dentry allocation, dirhash) and cannot be
-ordered against each other without adding locking to hot paths.  A
-failed utf8_load() after the feature is committed would also leave an
-on-disk CASEFOLD feature that the filesystem can never mount again,
-and concurrent enablement attempts can desync sb->s_encoding_flags
-from the on-disk value.
-
-Reject the enablement at validation time by dropping CASEFOLD from
-EXT4_TUNE_SET_INCOMPAT_SUPP; casefold must be enabled offline with
-tune2fs, which writes the feature and the encoding fields together.
-Standalone encoding updates are rejected as well, as they only served
-the runtime enablement path.
-
-This also fixes a build failure with CONFIG_UNICODE=n, where
-ext4_ioctl_set_tune_sb() referenced sb->s_encoding, which struct
-super_block only defines when CONFIG_UNICODE is enabled.
-
-test_validate_tune_sb_params() is updated to expect -EOPNOTSUPP for
-runtime casefold enablement.
-
-Verified with QEMU/KASAN two-state testing of the reproducer chain
-above: the unpatched kernel reports GPF in utf8nlookup, the patched
-kernel rejects the ioctl with -EOPNOTSUPP and the lookup chain stays
-clean.  fs/ext4/ builds with CONFIG_UNICODE=y and CONFIG_UNICODE=n.
-
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-Link: https://syzbot.org/bug?extid=68178aa1e39c8606392e
-Link: https://lore.kernel.org/all/20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com/
-Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=68178aa1e39c8606392e
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261203190908.N2uDMQIX-lkp@intel.com/
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Signed-off-by: Peter LaDow <pladow@gmail.com>
 ---
-
-An independent fix for this bug was posted by Mingbing Zhai (Link
-above).  This version takes the alternative anticipated in the v3
-cover note and rejects runtime casefold enablement altogether,
-leaving the feature to offline tune2fs, rather than extending the
-runtime enablement path.
-
 Changes in v4:
-  - Switch to rejecting runtime casefold enablement in
-    ext4_validate_tune_sb_params() by dropping CASEFOLD from
-    EXT4_TUNE_SET_INCOMPAT_SUPP: the feature flag in sbi->s_es,
-    sb->s_encoding, sb->s_encoding_flags and the case-insensitive dcache
-    operations are all consumed by lockless readers and cannot be
-    ordered safely against each other on a live superblock, so the
-    runtime enablement path cannot be completed reliably (Sashiko
-    review of v3)
-  - Drop the encoding probe, the tune_sb serialization mutex and the
-    smp_store_release()/READ_ONCE()/NULL-guard machinery, which are no
-    longer needed; ext4_encoding_init() is left unchanged
-  - Fix a build failure with CONFIG_UNICODE=n introduced by the v2/v3
-    s_encoding guards: struct super_block only defines s_encoding when
-    CONFIG_UNICODE is enabled (Sashiko; also caught by the 0-day build
-    robot, see the Closes link)
-  - Drop the now-unused SB_ENC_SUPP_MASK and the encoding branch of
-    ext4_validate_tune_sb_params(); standalone encoding updates are
-    rejected with -EINVAL
-  - Update test_validate_tune_sb_params() to expect -EOPNOTSUPP for
-    runtime casefold enablement
+- Add a dt-bindings patch documenting the LP5860 I2C 7-bit page-zero
+  base address convention (0x40, 0x44, 0x48, or 0x4c) and adding an
+  I2C example node to leds-lp5860.yaml.
+- Consolidate common child-node validation, struct lp5860 allocation,
+  mutex setup, and driver data assignment into lp5860_device_init().
+- Simplify leds-lp5860-i2c to delegate common device initialization to
+  lp5860_device_init(dev, regmap).
 
 Changes in v3:
-  - Drop generic_set_sb_d_ops() call: updating sb->s_d_op at runtime races
-    with concurrent __d_alloc() readers of __s_d_op (Sashiko)
-  - Probe encoding loadability before committing the CASEFOLD feature, and
-    publish sb->s_encoding after the superblock update instead of loading
-    after mnt_drop_write_file(); prevents both an unmountable filesystem
-    when utf8_load() fails and the feature-committed-but-encoding-NULL
-    window (Sashiko)
-  - Serialise concurrent tune_sb enablement with a mutex to avoid leaking
-    a unicode_map (Sashiko)
-  - Publish s_encoding with smp_store_release() before s_encoding_flags
-    (Sashiko)
-  - Reject runtime casefold enablement when CONFIG_UNICODE=n (Sashiko)
-  - Found during QEMU verification: the feature gate in ext4_encoding_init()
-    must be kept; an earlier revision dropped it and broke mount on every
-    ext4 filesystem without casefold
+- Replace magic numbers with named defines for page shift, masks, and counts
+- Drop struct lp5860_i2c wrapper and allocate struct i2c_client array directly
+- Guard page index bounds explicitly in reg_read and reg_write callbacks
+- Remove raw hex slave addresses from the probe error message
+- Declare loop variable inline and document dummy client page addressing
+- Link to v2: https://lore.kernel.org/r/20261120-add-i2c-support-for-lp5860-v2-1-bcb2ce00a7f5@gmail.com
 
 Changes in v2:
-  - Add NULL guard in ext4_match() and use READ_ONCE() on the s_encoding
-    reads in ext4_match(), ext4_fname_setup_ci_filename() and
-    ext4fs_dirhash() (Sashiko)
-  - Call ext4_encoding_init() while still holding the mnt write access
-    (Sashiko)
-  - Add Fixes tag (Sashiko)
-  - Move the ext4_encoding_init() stub for CONFIG_UNICODE=n into ext4.h
+- Use designated initializer (.name = "lp5860") in i2c_device_id table
+- Link to v1: https://patch.msgid.link/20261120-add-i2c-support-for-lp5860-v1-1-30bc97dcbf78@gmail.com
 
- fs/ext4/ioctl-test.c | 12 ++++++------
- fs/ext4/ioctl.c      | 43 +++++++++----------------------------------
- 2 files changed, 15 insertions(+), 40 deletions(-)
+To: Lee Jones <lee@kernel.org>
+To: Pavel Machek <pavel@kernel.org>
+To: Griffin Kroah-Hartman <griffin@kroah.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Steffen Trumtrar <kernel@pengutronix.de>
+To: Nam Tran <trannamatk@gmail.com>
+Cc: linux-leds@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-diff --git a/fs/ext4/ioctl-test.c b/fs/ext4/ioctl-test.c
-index 8cdb4f7dd639b..2108c050c60b5 100644
---- a/fs/ext4/ioctl-test.c
-+++ b/fs/ext4/ioctl-test.c
-@@ -595,8 +595,9 @@ static void test_sb_callbacks_and_setparams(struct kunit *test)
- 
- /*
-  * Verify ext4_validate_tune_sb_params rejects malformed mount_opts, invalid
-- * flags, out-of-range parameters, unsupported feature edits, and standalone
-- * encoding updates, while normalizing DIR_INDEX and CASEFOLD enablement.
-+ * flags, out-of-range parameters, unsupported feature edits, standalone
-+ * encoding updates, and runtime CASEFOLD enablement, while normalizing
-+ * DIR_INDEX enablement.
-  */
- static void test_validate_tune_sb_params(struct kunit *test)
- {
-@@ -686,20 +687,19 @@ static void test_validate_tune_sb_params(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, uuid_is_null(&uu));
- 	KUNIT_EXPECT_EQ(test, sbi->s_def_hash_version, DX_HASH_HALF_MD4);
- 
--	/* Encoding without CASEFOLD -> -EINVAL; with CASEFOLD -> UTF8_12_1 */
-+	/* Standalone encoding updates -> -EINVAL */
- 	memset(&params, 0, sizeof(params));
- 	params.set_flags = EXT4_TUNE_FL_ENCODING;
- 	params.encoding = EXT4_ENC_UTF8_12_1;
- 	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
- 			-EINVAL);
- 
-+	/* Runtime CASEFOLD enablement -> -EOPNOTSUPP */
- 	memset(&params, 0, sizeof(params));
- 	params.set_flags = EXT4_TUNE_FL_EDIT_FEATURES;
- 	params.set_feature_incompat_mask = EXT4_FEATURE_INCOMPAT_CASEFOLD;
- 	KUNIT_EXPECT_EQ(test, ext4_validate_tune_sb_params_test(sb, &params),
--			0);
--	KUNIT_EXPECT_EQ(test, params.encoding, EXT4_ENC_UTF8_12_1);
--	KUNIT_EXPECT_EQ(test, params.encoding_flags, 0);
-+			-EOPNOTSUPP);
- }
- 
- /*
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712c..a2e0fef6ff0ab 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1269,13 +1269,16 @@ static int ext4_ioctl_setuuid(struct file *filp,
- #define EXT4_TUNE_SET_COMPAT_SUPP \
- 		(EXT4_FEATURE_COMPAT_DIR_INDEX |	\
- 		 EXT4_FEATURE_COMPAT_STABLE_INODES)
-+/*
-+ * CASEFOLD is excluded: the feature flag, sb->s_encoding and the dcache
-+ * operations cannot be ordered safely for the lockless readers on a live sb.
-+ */
- #define EXT4_TUNE_SET_INCOMPAT_SUPP \
- 		(EXT4_FEATURE_INCOMPAT_EXTENTS |	\
- 		 EXT4_FEATURE_INCOMPAT_EA_INODE |	\
- 		 EXT4_FEATURE_INCOMPAT_ENCRYPT |	\
- 		 EXT4_FEATURE_INCOMPAT_CSUM_SEED |	\
--		 EXT4_FEATURE_INCOMPAT_LARGEDIR |	\
--		 EXT4_FEATURE_INCOMPAT_CASEFOLD)
-+		 EXT4_FEATURE_INCOMPAT_LARGEDIR)
- #define EXT4_TUNE_SET_RO_COMPAT_SUPP \
- 		(EXT4_FEATURE_RO_COMPAT_LARGE_FILE |	\
- 		 EXT4_FEATURE_RO_COMPAT_DIR_NLINK |	\
-@@ -1287,9 +1290,6 @@ static int ext4_ioctl_setuuid(struct file *filp,
- #define EXT4_TUNE_CLEAR_INCOMPAT_SUPP (0)
- #define EXT4_TUNE_CLEAR_RO_COMPAT_SUPP (0)
- 
--#define SB_ENC_SUPP_MASK (SB_ENC_STRICT_MODE_FL |	\
--			  SB_ENC_NO_COMPAT_FALLBACK_FL)
--
- static int ext4_ioctl_get_tune_sb(struct ext4_sb_info *sbi,
- 				  struct ext4_tune_sb_params __user *params)
- {
-@@ -1407,7 +1407,6 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
- {
- 	struct ext4_sb_info *sbi = EXT4_SB(sb);
- 	struct ext4_super_block *es = sbi->s_es;
--	int enabling_casefold = 0;
- 
- 	if (strnlen(params->mount_opts, sizeof(params->mount_opts)) ==
- 	    sizeof(params->mount_opts))
-@@ -1477,20 +1476,6 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
- 			~le32_to_cpu(es->s_feature_incompat);
- 		params->set_feature_ro_compat_mask &=
- 			~le32_to_cpu(es->s_feature_ro_compat);
--		if (params->set_feature_incompat_mask &
--		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
--			enabling_casefold = 1;
--			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
--				params->encoding = EXT4_ENC_UTF8_12_1;
--				params->set_flags |= EXT4_TUNE_FL_ENCODING;
--			}
--			if (!(params->set_flags &
--			      EXT4_TUNE_FL_ENCODING_FLAGS)) {
--				params->encoding_flags = 0;
--				params->set_flags |=
--					EXT4_TUNE_FL_ENCODING_FLAGS;
--			}
--		}
- 		if (params->set_feature_compat_mask &
- 		    EXT4_FEATURE_COMPAT_DIR_INDEX) {
- 			uuid_t uu;
-@@ -1514,20 +1499,10 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
- 			}
- 		}
- 	}
--	if (params->set_flags & EXT4_TUNE_FL_ENCODING) {
--		if (!enabling_casefold)
--			return -EINVAL;
--		if (params->encoding == 0)
--			params->encoding = EXT4_ENC_UTF8_12_1;
--		else if (params->encoding != EXT4_ENC_UTF8_12_1)
--			return -EINVAL;
--	}
--	if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS) {
--		if (!enabling_casefold)
--			return -EINVAL;
--		if (params->encoding_flags & ~SB_ENC_SUPP_MASK)
--			return -EINVAL;
--	}
-+	if (params->set_flags & EXT4_TUNE_FL_ENCODING)
-+		return -EINVAL;
-+	if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS)
-+		return -EINVAL;
- 
- 	return 0;
- }
--- 
-2.43.0
+---
+Peter LaDow (3):
+      dt-bindings: leds: ti,lp5860: Document I2C interface
+      leds: rgb: lp5860: Consolidate common probe setup in lp5860_device_init()
+      leds: rgb: lp5860: Add I2C interface support
+
+ .../devicetree/bindings/leds/leds-lp5860.yaml      |  45 ++++++++
+ drivers/leds/rgb/Kconfig                           |  12 ++
+ drivers/leds/rgb/Makefile                          |   1 +
+ drivers/leds/rgb/leds-lp5860-core.c                |  30 ++++-
+ drivers/leds/rgb/leds-lp5860-i2c.c                 | 121 +++++++++++++++++++++
+ drivers/leds/rgb/leds-lp5860-spi.c                 |  39 ++-----
+ drivers/leds/rgb/leds-lp5860.h                     |   2 +-
+ 7 files changed, 214 insertions(+), 36 deletions(-)
+---
+base-commit: 6881bcee6db3a7a3f9ff2b5ff01a1b43ee97bc83
+change-id: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
+
+Best regards,
+--  
+Peter LaDow <pladow@gmail.com>
+
 
