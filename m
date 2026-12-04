@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420114;
-	b=G9N6XjjO6kAG/xdZDaM8Z43Q7N5nTtAxaC037JzRHJM8gI76ZAGx4Eeb6oPyVIrd5TX/
-	 oe15TYxgyhb/KXg8Wa8zu+wbkeZKKaz0++eDsiNtdouOnqGXN4E9LAdWFeMjpSj7Ok78a
-	 GvGrYYW8XnI+U4xlu6+4MUjPa5uEzwf8pBlUyhUecA3AMywAmOnpTJ6Pf3v8r1em71HZJ
-	 UWvk+wKCk0RUbNaRMRepMTir9xk6FxjhHQi7KgJkpp4JlpvOO/ezWAtOuJZ7787R4Qb4q
-	 a78/HHFVwESiOzNodlfgvoWglkVK6SmeTkWEy7IQOF6HmvkAeON0uETqKK1lYaOAqRA==
+	t=1796420172;
+	b=Dl+5n+eSJAYDGKT53gFjYTn7fFNBhQR+scdUtfS7pJWJCuSMXbch2bu4PRhrA64jYN8I
+	 TV8OCIOClXeXMlCTeH/1mbVeIGMXdVCSejNv+L+TaaGmroYQ4KmA50Sjw8BlBRr8IDVXY
+	 yg//ovn5/nWZEQ+DOoBgwX/dpdEzeJC3Nkpcq9eSPiQMbmhHKP2txbAoem4EzRCzvQJ7e
+	 4eDks5QqBQlZ04/1HIpELcga1OH8NQDllvckyw+B+s4xNK7U182YssGjqm6fA7rs7oWLM
+	 OWjFqWyMu3XVq/itV2B10ybyf5bnLTHieCe/phqZHHQ0pY5XxIVDXYHybkbLFp/yKMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420114;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P0hlY7xJ8jDXmAdRERssrW99dLzKVf8oHtaxvbah9CE=;
-	b=Z5+eYQkzmUloJCrrlq219yKMvaGEQ6D5QHqKP5hQnNbqLLvioS03ZryYwdO3L0UeB2B5
-	 AIdiZXQ/R1zG979uc+Lmv+vlEuMGvGETfctfWkHTAOgqS+wPucHp4Trm0cfPIpmSzsL60
-	 1krMSraY9PVvCOTQRlJjfrbqS+c6vKnr2bmcJqfWVesXqtxjnsmE7JNZyUFQC3VV6YdBJ
-	 qHH0MJklgLK2Q/zo/lvSuzrlyC99uWBA6DrHQnBzCpNPEpg5lE2PHhNRQdv56DsjPdFSu
-	 leDc/obOXWg0cIW3XERI3KoiloO0/Rxft7GWsjhp56PcmPmX+wxcMZonsKHn5MvOsQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420172;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
+	b=lKJkW9jue+RfIfivC3RRuL87e3WcPpeJWoMbaGD1MfubQf6nPJMSyOyh9Zteb39TbrKR
+	 L8TTPoC8r19M+7uhxDGk0HbYfmZFpGmr2uIxy0IFfjrShKHGvE0Am6JLsY5n0VIuh/63u
+	 EuiQUFviK/LaFR07La1zzlOCe5jQeXJw8vEyLTM4HcKzMQN0z4aQ0Yy/MkkmrzMsyNA6U
+	 Us7oB8IZhoX2zR6LCTwhSFBTyPdb+9+EOBc0abAy5wBiJ4Am54w23qXEsHX352iztyD4X
+	 sNIf6FI1q4falVbPSja/s84jB/V6xPuD3UFgD/E0DwM0FVdv6jyDquUjhYUnFFgckLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nDzXFil/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=hs20+1iH;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=oOxpQ+87;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB744606A322;
-	Fri,  4 Dec 2026 21:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F38606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:36:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F38606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDzXFil/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCCF51F00A10;
-	Fri,  4 Dec 2026 21:35:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420114;
-	bh=P0hlY7xJ8jDXmAdRERssrW99dLzKVf8oHtaxvbah9CE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nDzXFil/3gy0GBR9J1XTWpHhup2wHb3NJJwEC339czUCSVEAIiDf+gj76pK+yfThB
-	 DjqicEDP2FRyL8FCFEiQ4cmPC8gJzreP6n5FFBTrg1WlmX98LnaOQXx663QT+q1kRg
-	 1Cz1zO/6Kh7Fky4SlFV4/7dSpOJfqu+sPkWw+ST2d/gJNigqaI4X9wQyyLFeSkUpF+
-	 e6C699SXSpOkYJzQ/NGflml1dOkgzmCGXCJymeLki72z9MAwHhR1Scc4CTkhv/PHlY
-	 q36DLVpvc2R5opRZnGgfzWbMJV8cgZ1DMRmy3EJnxYdJa/i9PqxRczy84noKpmIF3u
-	 qZ76ItcQ0v3fg==
-Date: Fri, 4 Dec 2026 22:35:11 +0100
-From: Thierry Reding <thierry.reding@kernel.org>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Lee Jones <lee@kernel.org>, Prashant Gaikwad <pgaikwad@nvidia.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Rosen Penev <rosenp@gmail.com>, linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
- provider failure
-Message-ID: <axMx__RDiBnn0QGB@orome>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-3-lee@kernel.org>
- <axK0ZvI1fnH-XuBL@orome>
- <179639463448.3916230.786064231456402771.b4-reply@b4>
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=hs20+1iH;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=oOxpQ+87
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796420171;
+ bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
+ b=hs20+1iHvf9zoEjpZ+ZwMWrl8v9YwEME09unhNQ9XIC8thi8QmgIBWxx1Av4rBvEckNk2Y6ur
+ o4u8tPv7XgEGdGfPkFzVrLSD2RN/uFuHlDvOb4IxYwGlhK8AlhPRuOl6DsB9IDyo5fzXQ2U1rMN
+ 5yjpPy/r33g/VtWJC7t7kGw=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796420171;
+ bh=XOrMFQXYsaQKNyTutgELF+ukJDcZFYhTDLcmrP5QcKI=;
+ b=oOxpQ+87ibkk6fQwI9IWSADLBAeYs9S87x1l0Vv0YJrrcc6/8RQXq8dUGin6YiPsJ1fDBaUrH
+ 6eRgWpcUux4bXK9LOgKtZV9xVWHeoXPDTPh/tpGeSaSGYdqUlO6pr47pYTVYNsNz5EPVHO9YQNB
+ +XsSgxct8ZkEaftn6V/Ll84=
+CFBL-Feedback-ID: 6b133246b6ab394d097fd262:8538425a2ac88e9f36f3775fd88c7417
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b133246b6ab394d097fd262
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <31134d457b20a014ab833c6bb17f9560d0bf4def.camel@maintainer.cc>
+Subject: Re: [PATCH v2 0/3] drm/nouveau: Three fixes from Clang warning audit
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, Elkin Cruz
+ <elkin@google.com>
+Date: Fri, 04 Dec 2026 16:36:05 -0500
+In-Reply-To: <20261203172742.470932-1-irogers@google.com>
+References: <20261203172742.470932-1-irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,75 +89,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="htpdod6ojt6umhhn"
-Content-Disposition: inline
-In-Reply-To: <179639463448.3916230.786064231456402771.b4-reply@b4>
 
+For the whole series:
 
---htpdod6ojt6umhhn
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 02/10] clk: tegra: bpmp: Drop manual clock unregister on
- provider failure
-MIME-Version: 1.0
+Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
 
-On Fri, Dec 04, 2026 at 03:30:34PM +0100, Jerome Brunet wrote:
-> On 2026-12-04 13:41 +0100, Thierry Reding wrote:
-> > On Fri, Nov 27, 2026 at 07:25:26PM +0000, Lee Jones wrote:
-> > > tegra_bpmp_clk_register() registers every clock with
-> > > devm_clk_hw_register(), and tegra_bpmp_register_clocks_one() records
-> > > ERR_PTR values in bpmp->clocks[i] whenever an individual clock fails =
-to
-> > > register.  If of_clk_add_hw_provider() fails,
-> > > tegra_bpmp_unregister_clocks() unconditionally dereferences
-> > > bpmp->clocks[i] and calls clk_hw_unregister(), crashing on any error
-> > > pointer and double-unregistering clocks when devres subsequently unwi=
-nds
-> > > on probe failure.
-> > >=20
-> > > Remove tegra_bpmp_unregister_clocks() and rely on devres to unregister
-> > > the clocks cleanly.
-> > >=20
-> > > Fixes: ca6f2796eef7 ("clk: tegra: Add BPMP clock driver")
-> >=20
-> > Not sure it's really worth porting this back to 10 years worth of stable
-> > trees since there's not been a single report of this ever happening. But
-> > it's also not a very big patch, so might as well leave it here.
-> >=20
-> > Brian, do you want me to take this via the Tegra tree? I already have
-> > that "clk: tegra: bpmp: Do not cache the EMC clock rate" patch in that
-> > tree, and while I don't think it's going to cause any conflicts, seems
-> > reasonable to keep them all together.
+Will push to drm-misc-next in just a moment
+
+On Thu, 2026-12-03 at 09:27 -0800, Ian Rogers wrote:
+> Three fixes in drm/nouveau found while auditing Clang warnings
+> (-Wswitch-enum and -Wconditional-uninitialized) on an x86_64
+> allyesconfig build:
 >=20
-> Hi Thierry,
+> 1. Map NVIF_CONN_TV to DCB_CONNECTOR_TV_0 in
+> nouveau_connector_create().
+> 2. Clean up nv_connector and return ERR_PTR(-EINVAL) instead of NULL
+> on
+> =C2=A0=C2=A0 the default branch in nouveau_connector_create().
+> 3. Initialize primary_crc in crcca7d_set_src() for GB20x RG CRC
+> capture.
 >=20
-> I already applied it. Send what you have. I'd deal with the conflict if
-> there is one.
-
-No problem, thanks.
-
-Thierry
-
---htpdod6ojt6umhhn
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsTMg0ACgkQ3SOs138+
-s6EL9Q/+OcJFiuCU0nKEOBBrp43vX5rZc+jLo3tcutXk5830GTJGcKZU46B4t2Vb
-zOV/F6+W/ioUtJ/wRPESwDdFaVvE9THObhDVdP0mxFtLRGVErLlu+rUus67ycHLg
-Fno1Ak3U9bk5mmJN2e3kEaMbz/bLflXkIRfg/QgziqqAu5TJ/911kZhrATTBffQK
-/fFxgxF7rq494QVZ9+taAwubsEAJaD5YIB3atSr8ncWV1mgChazLqmIaT27TJ+sM
-Z//HSn2zRlyRjfmUCAVgQMZLZHFjEmM8COuaTB9nBDXY4T7Z0XsUWuZU4e1NU5Zx
-hzOMUn+AaE1toptgb32yxPH+Q/M2PF3431MpchstII7KiTTv1MFkB+4t4GutWCWs
-1l6GuHsg8FeztbfXWygFrH/ft9gczsZgKTgzWK3+ladSDGYRKBQoY51co7gJQWm4
-0Gpc1XgYFIHT/s5sYo9IBIZ8aZ61XZKdhBKLfS5Mtmf9U4/PrUVJvfyJk6xIjLd4
-gX4aj3bjoI9FYAwzOe3zkGgZEUYk0QZHoTFK3H6a5ynSOoBWmJ/EFOr+VqZSgrd8
-r2TqVG/Dzv5mt+nHNUAqafKCsdKNz4MW+fBVtL1Wxck62NlbkCQQXy6veKs79ubg
-0xSjGDMpEiWMDcLwWQPofMgED7G0aMOGcUIZzHBlAOU9E00gkx0=
-=eC86
------END PGP SIGNATURE-----
-
---htpdod6ojt6umhhn--
+> Changes in v2:
+> - Split v1 patch 1/2 into two patches (NVIF_CONN_TV mapping and
+> default
+> =C2=A0 error-path cleanup) and aligned the NVIF_CONN_TV case with the
+> =C2=A0 surrounding switch formatting (Lyude Paul).
+> - Carried Reviewed-by from Lyude Paul on patch 3/3 (unchanged from v1
+> =C2=A0 patch 2/2).
+>=20
+> v1: https://lore.kernel.org/r/cover.1795106937.git.irogers@google.com
+>=20
+> Ian Rogers (3):
+> =C2=A0 drm/nouveau: Handle NVIF_CONN_TV in nouveau_connector_create()
+> =C2=A0 drm/nouveau: Fix error cleanup in nouveau_connector_create()
+> default
+> =C2=A0=C2=A0=C2=A0 case
+> =C2=A0 drm/nouveau/kms: Initialize primary_crc for RG CRC capture on GB20=
+x
+>=20
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/crcca7d.c=C2=A0 | 1 +
+> =C2=A0drivers/gpu/drm/nouveau/nouveau_connector.c | 5 ++++-
+> =C2=A02 files changed, 5 insertions(+), 1 deletion(-)
