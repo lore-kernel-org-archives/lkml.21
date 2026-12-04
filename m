@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796377154;
-	b=2Db6QtalY5jfo/B5lJ+dORcbZ5X/o52hXybz7vj/v63tNcke7JYR6fw+UzrgkTJLy0hO
-	 jc5yl/MRgBu5IK0ktznPqArocUgEa2YhtSsEo1yitmGsC4wYC9gEadD/MXjCTFA9Gw8V3
-	 FjQPWP1lVg4JCShz24fEEeK8skk3j4HQ1dt+IMY2o959XIf9gOZZ/0fM/boNDSS6upKco
-	 wR7f+/OK89QxB0wiubRW+AGHY4OQbH2mHNoTbTmrHcfDaD1skgbPjrrHoSwYEkgXZeuS+
-	 BlMJUhTT7BIeZxp3SjpxNNbN5e9dVrYIT56axruCwg7RYxkK1m9CM53lPHYuUBbahlA==
+	b=edq8hERgFbqvLBrH6sBkU+0iolDm/QNLo6Ham2My8T9RkYzHNsgB//8B1hPjXJuHT5hp
+	 QF4XZwLHMsv+0C11BtqBoGHH31OXp5ORHYSQtMRz65PGyP3KaqKlZOFesJFBWcN8uotDH
+	 XeMepwq3Wfz8Mn2LY5wjIPUN0hkNJWv/A45MiG6foPH0HgnzZ+Y0HHVBZv8Q0+maJfKev
+	 sx5jqHZoLoSv34IlHmeuTQCc5XEGyoGsAak/1i1HAGwof5atvQv+oTbVJ7auYh9f6Mqh5
+	 lBwJE/sMgzL4EfxLk0mYu3zfY+gXxbdgGwNgfKXaEMX7W7qbqq+20LFkXGcaV6IqXXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796377154;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
-	b=VYQBwsnHae1ovi90c2k2h3av5wd6ltDypOZRkL4tkqIV6L48FKr14YhPC1QduF+jy+dm
-	 QlZjHAbm+jK7yu/mai7Rh4d35RF8F9XcZM4n+sU76h1BijtuRt1CLm48qJD0s/zJwnqRE
-	 qnCB9txzpIabyiWovFGaGyPG9cy++e7sN4vgIXNiy4YSRLKnBzgIl38bFAW1TYq+P7ftL
-	 WTTmS7gNAK4hcXpIVqyJeYZ69oThnNVGccIuKdo/fwbHQ7yd3jnyM2OTTfzuhmR35dTgu
-	 8SqXkqXOX07lmvJ+vpnS9LSTYejgInGUKRcz4X3VRdV4/00fS9FmM5emeYTmpYy9+MQ==
+	bh=E1U6mz3J1sMul7ia9yCH2Wduo99c+Z/nbXG+T8SWzZI=;
+	b=jerWNWvh7OZQpkg0eNvgGJs0u6x/2+ML49l9qhfzT3jaiDALbi9fTPjO3EYvu+Y03KIH
+	 UplKyHYeFFEAV/JchtVA45mPobHRcdOtm9qoxDt4rOraFJt1tOD+ozyKziqGGPleNEFXN
+	 x9BzlukhBQc8CgNitS1Dcm9+8GCqmkrvSCg2w+yt5PH9/4hvolHbkngKe+hZeJ8zyzB0u
+	 UL628TlVMbnfhqBNCIFGRJgZns8txhJV9ielpIAlpNNbIm3vnfHHECT/3quhl/17T+hzw
+	 m6mKw7U7ACIyDTTXNEqzdVP1Kx27PzgS1uIcJ3Mz/PQFckxZpcSIzXtgbleX6RlOsdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hn3hVsCW;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XYNIuxf+;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE741606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7E8606A322
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:39:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE741606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA7E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hn3hVsCW
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so5564385e9.1
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XYNIuxf+
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so538498a91.1
         for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:39:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796377152; x=1796981952; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
-        b=hn3hVsCWPmpqJOzsOKeGEFdKq8XhZWcWe3kgIUbeJXuOfQopglJxYrABP79qIC/MwH
-         JMT+8wlkRF7RJ4jk0zZmEf9IJpsK+qdcwfNNuq2Wk54rngYc57MFwNTsBKPMAYkQ59cd
-         Bg/Vui4DVxZ0vv3+yMn/+6yTsPPs5frJl6c5drPi5jpcotJsHzl5V02wYT5Fh7i7a9Kk
-         vvGiyPDAXCIq78rxLtHrNcewpS+sNgTJoEcpTrV87P2n60uoZFf4jj8cms1oVxWxIi9+
-         sSheMGbasW0Mtm7mYutoXDxRzDRC+9RtvaaFu2Iz0/XOpGSfLzCgjxc4kMu8ueUwhp2A
-         7yNA==
+        d=chromium.org; s=google; t=1796377153; x=1796981953; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E1U6mz3J1sMul7ia9yCH2Wduo99c+Z/nbXG+T8SWzZI=;
+        b=XYNIuxf+/reShwvZ6vzYBDjOre1oX64yqDJxs+gOPVlkGkSH06NXnsay8mW/tTEyqp
+         z8+15coHhViwFJq3JfvW8brhjoUaEAgsf6P7D/Y5CdlwlJmI/Xw2c3L9BDdI5BsLL8dY
+         70m8PPin+xc8KDiSoKlh6weuTbhSZN4wU8SMo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377152; x=1796981952;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796377153; x=1796981953;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
-        b=vnqUjW94twAFzHygDWaBhYXhAur1k9xWkpovusKdgZaszOfpsI7zpWh8ktWRl7oWd1
-         KaWygHPKF8G1xrxCrY0eHH5ZLwF/17Y27fRdtOTZSJK2g952CEYr7NLbOXHaZqDeavSe
-         zzNyDtxUNluz1Dj0zR8VR8/3MEaIbHPxhPGBZ2V+xHc4FXVVodn11TjginGyG+WOfPzP
-         Og/I1xen2GBVCAHg0X1h2nwG5a3rPQAP8xUpBEN9G1AI2eg7QbI+J7sJ+4AQXOXzLIjK
-         5uRubs4nFDYKWZUNLdAdyp+BizVVWl1ltGvRNcKHjpFpeeEbssOI9DOjf0SxAeQBsPEK
-         OMvA==
-X-Forwarded-Encrypted: i=1; AL+hErF/xPpH9Nv2vGaSo5R4k/uEjhv/CtUING1vl7DVdRtd/PQz30kRbSO10AhPPCkd4bmRppmEWM1abhKgdok=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8wckD2lAh6N0osFmZ52b+kMKpCXiLyW2S4EA3Ir1surq1wEksv
-	OuGRvnqUORMOJ7RiF8Cr4DQwmjaIhjaysm5sUfjA8UxE1Vb+kMaxilnq
-X-Gm-Gg: AZFdTZdNq5R1u1vLyDf/waTfUD/AqZQLs8VQVE2f7RY/MxPMGhv/COkeySt1nz4Goue
-	0/I21lMuZuDw+GbeuYevCQl8hYGkSF8o3R5VGPfwPehG5zd2rFS7MZ2Lm7dvrbysglBGLIkf5l7
-	HnHL7Yv9np7luFQFFUYsoiAVa4z1Cvqf/EUwlQcJOIKvUoyv/EdYzyxoZL18WGvnLmKY+8moOF0
-	Gy9hSr085Wsc5wgJkumWsJVIhc/1iZq+gFXnDS5QfwA1VxP8uREenp7gujWtbLMDXcVmNgI3yxZ
-	M+p7shMnE2ow8CNd28H7oH4LjZcZNNo4Ry8vpZz0eaVoLpGfZm6rSyJtWfNcPxCc3ksBBuFznaV
-	YYR/lSiPFmC9ypvg95v8NBvmoY2yDpzO4Ilec5jdtQlTRAmI3mlukJmcVV3j//g1+EzPThP00vS
-	GDsBvC4082DV7Xz4/AhQdTTHw2r2cspzqOtjLshUuZVEaHootd0HiAed/HcdYQMUdG2lbXo2hhc
-	q1kgpAsrAA1GeQuZCzHtEnfzygOIdT1Wy+h5W5BvEM3U50AjxvvLnBLI7gg37kHzAKt2eiqxHA7
-	eBN2uEYYXUrRkYa6sW33HMHUKkzzuXruT1zpmvHvkd7CWydLCfhxujM=
-X-Received: by 2002:a05:600c:4703:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bbeb8bf3efmr27172405e9.7.1796377152201;
+        bh=E1U6mz3J1sMul7ia9yCH2Wduo99c+Z/nbXG+T8SWzZI=;
+        b=qShtVutF4FQRyzoKKmcgkq52+2MYJREsNgZWTFBVodH/RAYCg4Or0FqNEWKrVCW4tA
+         lYHHshTFtqCbJGQeGlEaNLyWcf0+Md+EU+h+9XnzIUvLf2ju34pN1GrelejRFBrgg65/
+         BbjOhEiIZusRnPx+i0QMGI6KxQtHeEdr+03Jk9vw4jRwTTs3GXDLAyuYD7TANqHX9tWw
+         JOtohekl6Wa5u2UqvIzXo1SxrTnOFdR26T139MrFdlCUHytbvk6NlHo6ThnI29y+CTjX
+         rQl0sFA04XEsAiEwByM1qkXcRl8YQEiGK9qqXomLfOE31lBQI6l1Re4tBM7WVZS+/gvQ
+         eJiA==
+X-Forwarded-Encrypted: i=1; AL+hErGYPk+PhJcC+84dzwCWSFDZt2RLf/tKkeWU2dwdzxXNf4yzhtUD1DrVML0kw5UaZFQZRPEnMuRUwDSnHpA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DTrrm7fS10e9b3PaWH4yfO1XiDAO1Sel7TzBRhvkTsfySOFR+
+	RdAYO2Asw6BDo3Fnld2bQp4ltO4Ch7e3tQ48AoI61VhAaAa4RKi/ScHjDRGMUXmHew==
+X-Gm-Gg: AZFdTZcHc8oPT9mH6dLcPiqLwIGQFD/qfSXhaVvM3YsO05pkY8JLnYZHfNGeQTLB1My
+	IxfNy6OSVo6ztFN9LCDZ+KBdGFYo57UBPvvO8Be7pDV7NSotTCdDr3pbJTkwCoauXuf+NzqfBAP
+	2AOFLas1/97F4yUQjJdSFrGMq/VzfQDnsrjqVkwzYCcJ40wfGmz8BxpeTwTVy/We6gLSe3jqhcf
+	lqzstqXQeFxIfefldRhA54o6AFv9mv0pXqVyrqCLNHACiTLDRw3128WwgbD2fT570YpgiSRLlWO
+	BZ5ccpgZVv7pmsHNhLY+wFyPHsaWtM9fC01iD0vox6VvSJSP3mPexghOvUa+sH7fN58iW+a6C1V
+	G4ttR8zpuiooTozBwoZgfbBztDVTz4DYA+3d3ETF6c9mgfsoeLYOGhZX4YJ3po64ds/jpjufo95
+	iHANn1YQ1og04wDqvyl5tJAPfo4dmuamWjqHPjZHwBVCVoGxms+UUzdI3FLno0hGhrdD7hVsWlI
+	M7TjPdZWLoxP1fw8mfTqERqVQPruH+1zYTJDPmeM2PhJ6BuTVI+MpS1MNaQSQK4l/vNS21j9DYW
+	XJyECp0mgrPmUMF5ab708y5m9JVs5hbVvbt6rDyF2VEtk/sdDJRnWi3GF7aFGTAssoYD2RgVb0P
+	e01ZS
+X-Received: by 2002:a17:90b:3b83:b0:3b3:b8dc:5dff with SMTP id 98e67ed59e1d1-3b5cba6f5c0mr3524651a91.9.1796377152993;
         Fri, 04 Dec 2026 01:39:12 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2aa993sm35425105e9.2.2026.12.04.01.39.11
+Received: from localhost (158.137.197.35.bc.googleusercontent.com. [35.197.137.158])
+        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8de0f0101a7sm1195264b3a.2.2026.12.04.01.39.10
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 01:39:11 -0800 (PST)
-Message-ID: <ebea07dc-c525-4c72-a56b-dea401fd626f@gmail.com>
-Date: Fri, 4 Dec 2026 10:39:10 +0100
+        Fri, 04 Dec 2026 01:39:12 -0800 (PST)
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+To: Benson Leung <bleung@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Guenter Roeck <groeck@chromium.org>
+Cc: chrome-platform@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	shivakumarmar@google.com,
+	shivakumarmar@chromium.org
+Subject: [PATCH v1 1/1] platform/chrome: cros_ec_typec: Re-register cable on late SOP' discovery
+Date: Fri,  4 Dec 2026 09:38:48 +0000
+Message-ID: <20261204093848.3212079-1-shivakumarmar@chromium.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,46 +96,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
- uffd_test_ctx_init() fails
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
- <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/3/26 6:15 PM, Mike Rapoport (Microsoft) wrote:
-> uffd_test_ctx_init() returns on errors without unmapping the test areas
-> it has already allocated, and userfaultfd_open() leaves the userfaultfd
-> open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
-> on to the next one in the same process, so everything allocated for the
-> failed test stays around until the end of the run.
-> 
-> For hugetlb, the leaked areas keep their huge pages reserved, and the
-> following hugetlb tests can fail to allocate their areas and get skipped
-> with a misleading "memory allocation failed".
-> 
-> Unmap the areas allocated so far when uffd_test_ctx_init() fails and
-> close the userfaultfd when userfaultfd_open() fails.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
-> Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+When the EC negotiates with docks that trigger repeated VCONN swaps
+(such as in DRP Try.SRC mode), SOP' cable discovery can be delayed.
+Currently, cros_ec_typec registers the cable sysfs object early with
+blank (0x0) identity VDOs and marks sop_prime_disc_done = true.
 
-LGTM:
+Subsequent SOP' discovery notifications are then ignored, leaving the
+cable identity VDOs blank and core cable descriptor properties (active,
+pd_revision, and plug type) stale.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Update cros_typec_handle_status() and cros_typec_handle_sop_prime_disc()
+to re-evaluate SOP' discovery when a placeholder cable with zero
+id_header is present:
+1. Allow cros_typec_handle_status() to re-invoke SOP' discovery if the
+   registered cable still has a zero id_header.
+2. Keep the existing placeholder cable if valid identity VDOs are still
+   unavailable on a subsequent check.
+3. Once valid SOP' identity VDOs arrive, tear down the placeholder cable
+   (along with its plug and altmodes) via cros_typec_remove_cable()
+   before parsing the new identity and re-registering the cable cleanly.
 
+Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+---
+ drivers/platform/chrome/cros_ec_typec.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/platform/chrome/cros_ec_typec.c b/drivers/platform/chrome/cros_ec_typec.c
+index c7781aea0b88b..8cfce61965674 100644
+--- a/drivers/platform/chrome/cros_ec_typec.c
++++ b/drivers/platform/chrome/cros_ec_typec.c
+@@ -859,6 +859,22 @@ static int cros_typec_handle_sop_prime_disc(struct cros_typec_data *typec, int p
+ 		goto sop_prime_disc_exit;
+ 	}
+ 
++	/*
++	 * If a placeholder cable was registered earlier with zero identity
++	 * (e.g. when SOP' discovery was delayed by VCONN swaps), keep it if
++	 * valid VDOs are still unavailable; otherwise tear it down before
++	 * parsing the new identity so it can be re-registered cleanly.
++	 */
++	if (port->cable) {
++		if (disc->identity_count == 0 || disc->discovery_vdo[0] == 0)
++			return 0;
++
++		dev_dbg(typec->dev,
++			"Port %d: Re-registering cable with valid identity (0x%08x)\n",
++			port_num, disc->discovery_vdo[0]);
++		cros_typec_remove_cable(typec, port_num);
++	}
++
+ 	/* Parse the PD identity data, even if only 0s were returned. */
+ 	cros_typec_parse_pd_identity(&port->c_identity, disc);
+ 
+@@ -1064,7 +1080,9 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
+ 	}
+ 
+ 	if (resp.events & PD_STATUS_EVENT_SOP_PRIME_DISC_DONE &&
+-	    !typec->ports[port_num]->sop_prime_disc_done) {
++	    (!typec->ports[port_num]->sop_prime_disc_done ||
++	     (typec->ports[port_num]->cable &&
++	      typec->ports[port_num]->c_identity.id_header == 0))) {
+ 		u16 sop_prime_revision;
+ 
+ 		/* Convert BCD to the format preferred by the TypeC framework */
 -- 
-cheers,
-jose a. p-a
+2.56.1.915.g69d5ec7298-goog
+
