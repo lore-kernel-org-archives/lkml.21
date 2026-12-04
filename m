@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399204;
-	b=1Diumw/O8zuXTYW8WS6TeIc1FDNa2RH1aFUuVCqp2wyspX7jCWmyCMAqQu/GKRnfdVuO
-	 Sp2jsdJwqmDwZoFwsyjubakcN1QdIo56lqvNOJrHYh5ZSWC39QXt55CtHSL6mXuEuZqXR
-	 WHyfj8Rkx3UfhU7g7wai4LSB6hNrKu8/tYf9Vb3KmxtA6AWknW2avfO/ay6ZznX303zFN
-	 n0EGFFvf1Dg7BN6OmTZROlriWd7zu5K7TbsSkQcZuCS/dl7YO6pu9Y2qCq+3J80GieyYa
-	 0CRrGeaOyBzc06A1IaTjikLguUUA6KTpDKe2K09M7aWERVkC72yQF27PT6bB3G+L5MA==
+	t=1796399242;
+	b=zKqtqFwHGBw2t599mjNBYn5jL1ZLpPimwemzvYS/7Zr4AK8amiZYh3CL4iCEc/tGO4ZT
+	 Xf800RBGK3PXOtU8ahw+38CxfHP1UpAA2p7/CLVLMBTbWJWSR4+8ZCjEnmMj78lPua2wK
+	 y7cj2BCVCB6gpmYKtVTR3cV3BKaEgWd0TbuP+6R1AuoyxUYW3CiCu+0SnjRiZk9q7rtsf
+	 jRB9k8W5WhHlFjm+AM6rdWuZykGdmmbny6eZFPcD8BV144jexDAbH+y7kusPoXFjKr8x4
+	 Ii7GDgnS5JY8OIvbusXC7UXyq884j9HamDW8EATqTU+iLYU0P9G2Peax4BmbU37cL4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399204;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZyS6J0D5Fhen8NwDqZy2XGjoEEiChluOe5DCdK8F5LU=;
-	b=ddvoFWheRl4P1wnVXHHhkPKY3E2fNXL7c0D2Rmw16RU7Ht0LmQLRhiJ4OwewjjvwqoQo
-	 +vbBDpebc815lHZ/t3ZN1Ez5U33JsEzrXgTIm14Qyw4RCHBA9akanGBJ/NG0V9yeUWg1F
-	 5e68Vx5Gfns9J+CZzGJB9sxJFXhM9UrIWoC8UP9bz1PEQmjUZRs8qOhTKUBoW97+fHg6I
-	 fJwJaKKbt2nhlR4DqnXC1sg1rvRhCmeKdcjNK3J8eVXAPEYTzeZ2jDt8MC6qbH7kAliIC
-	 i2raH8rQEhB/bUdO2xGCoJsVwCrtBzFtAIuqCYJUXgS+DgDbyjYOQrAl50SV2uK/58A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399242;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=CiCPB5OF7Qb6wNMtxzpzg+kZx8619IIqlWp2SjOtUrQ5uOFI6pyXgjXB5VF26ZxOkn5E
+	 T8Gk/ZWwRVSAovyg3C1aSHdtWAXIzt1OtBDxmOJrGAMO/Fhztu6/cN+66tZPSRWjAXtQ4
+	 ExjXWcX7vNedCcUbMkecfqER4/xBudHCKf4ilraymLD272nujdPRRYKaSAvp9c+gzIotu
+	 cg6TFs6q6Tl+CHv1EFLBWzGJVnoe/xeWJEAEtIYwxCBt9JRFrB5AXotU5QGdCRMmxHIzj
+	 Hug0H9frvl/FeQpzVV2btj6I96zGFivDcOP1E8kzFGDoptI6n9egCfLpTj005vfgirw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTbeVwAo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFVGBQ9W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42275606A322;
-	Fri,  4 Dec 2026 15:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A33606A322;
+	Fri,  4 Dec 2026 15:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTbeVwAo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7401F000C2;
-	Fri,  4 Dec 2026 15:46:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFVGBQ9W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28CA1F0092C;
+	Fri,  4 Dec 2026 15:47:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796399204;
-	bh=ZyS6J0D5Fhen8NwDqZy2XGjoEEiChluOe5DCdK8F5LU=;
+	s=k20260515; t=1796399241;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gTbeVwAoG94fRV2/t3pkeXumMgRpzZMXEID1Af5K2v5Dk4ysKbbgvBbnbK3LFT7qW
-	 GDxxa2LyiR3/gJQseU1nxhxPY7cx6Y51tmwVv34BZdjWytDRL0LR/nBM/TqA9EpexA
-	 PYj73ChByHlUL3iGFfcsL0wjwBcXLGU3FReRgkqrjB3nwazr0jI8muTpde305PoV0v
-	 eKZNrZ4KciQf5P/2dyD2WaYY83yoDH4CnVWqFUo75K0j7y3fjWF5BMmmsKXQYQM/Kx
-	 QcAE2H6Z+XuuNaWWJn9ub1Aqt8CZV5Rk9Adh8nhJ1Evz5WtzZIpDGaUBWoGjlZANG3
-	 kEFGT4eNxVnUA==
-From: SJ Park <sj@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
-Date: Fri,  4 Dec 2026 07:46:35 -0800
-Message-ID: <20261204154636.4657-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
-References: 
+	b=MFVGBQ9WxfUcRGJoUVCeFplXFsul7IU2dNdir4jfl+hAiSPX7O2rpah/00asqwMc3
+	 uDLryiXgbL/pJRurLsd+ZMqo8V8AJVefEcg1RIaQyhN0Tf3z7EqwFg/4qWSyUoWOVK
+	 QzkDM2ZMtmO/oUCXHEsNUbcdskMClsEvnojaAUlJWT9XN9ke1bfx/HY7nqPY84KYgg
+	 FBhNl5BOoqqnzy2cVTIv4oXZuIvZocSqUy5SbsCFjevRmgu0cWrAgUh60OxQR5AQhg
+	 8hH3CdQQWhIImQVcdlETADvr9HTtJjE4L88dfZSlmFrU1m1FPQb/gm7DwiN9wwjdlC
+	 2ejQC70AnAHhw==
+From: netdev-bot+sinfo@kernel.org
+To: Qing Lee <l.qing95@gmail.com>
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: ipset: do not exceed maxelem when reusing a
+ deleted slot
+Date: Fri, 04 Dec 2026 15:47:20 +0000
+Message-ID: <179639924046.3305.14799040042850658552@kernel.org>
+In-Reply-To: <20261204154307.178115-1-l.qing95@gmail.com>
+References: <20261204154307.178115-1-l.qing95@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,23 +63,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Fri, 4 Dec 2026 18:57:44 +0900 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+Hi!
 
-> This is the start of the stable review cycle for the 7.3.8 release.
-> There are 742 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-This rc kernel passes DAMON functionality test [1] on my test machine.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Tested-by: SJ Park <sj@kernel.org>
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-[1] https://github.com/damonitor/damon-tests/tree/next/corr
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-
-Thanks,
-SJ
-
-[...]
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
