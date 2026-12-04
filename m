@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416313;
-	b=dObGP7rmWHxqRm1GakIkuz5pV7j8tU5fUbQg8Sf6y1WQRhdIfXwEVrzJywyXO/eWbFcI
-	 9VIYFF+Erxo7xDMxVYtkgPIPVRMDG4AWY96q7cwwx5Gvn+mf4LMQj78kQMPO/++CXCwrx
-	 3jWK12jj9Fwe9E2xeo7HaYxvhaHRBHCufOF8tw1ZqSZgi3c9tH/A219Sbtgq/24Uk8Sh2
-	 HtCx/RQ9fQGLYLBJXlkXS9+stKXpE/gH0tp4QrhPQOrZMK7cRcVbiqDoJ+EeTmMxRdI39
-	 xa7inT9aPV43LQe5E03j8Eiuy61Y4hvrslG1xQ055vV3M56sqQnFCUzimVDgKSuZZHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416313;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wLkabxXfAEtamu4dNQIvlThslk5UmX2JXuNFzZc+yso=;
-	b=Brdh4Dr8u6TZpzs6b2IVTv+tyse11b2/Cb66N1MuEUcyGIJdOWmJ+E0AgBr/AN2bciSm
-	 /rwU7vAde/0pYW+cN/tn02rjnLxpd2xR8MDTD2OSC/Xwv0VsEMmDGhwmqZrud/XKa6sbq
-	 MbCV+Fpa+knyZwTuyp4W1NaiuPYpavCgvVHcD9kqhOBEmAG/xOg/NBOjRD/9eFBMKCk4l
-	 Rn2PLR5JUlcGU5uyNRtouRX8UKwuGzkq+k9caygTpgpwxjAP1xHuIBLerFnsditqwlKHS
-	 lmJm75MG4JHyE8MyuDrrmGqq/hYZxaqY7zlYu9cSUHH5CTbP3zIpoYbslxcvXkuU5Ng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9K1xMP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796416326;
+	b=VxCLVCDwCLNHWiLowsoDsC3zUXlcl5w+KMMtyuSi9irvSWQQ+6gEA23lY0pOjWF2Vv2N
+	 XSLXZmRIWO+Plr3Pvzp7W4Db2xj50xW9jY6YrVsgWdilNki+2FwzSCd4Q+Mcu5PfQjGYy
+	 G4LOiesTwGz3sz1YsfND8rzci+6pmlhOrGMjREvgVGd41kf9AkyN/OL9IXSwWhlBEI8LN
+	 SRYhgyytahU5qNOBz/KZifo1h8/2qPaiB67014vOjf+99QkpM8Np9KUPCbF/MlD+vcdlf
+	 1GB03sWXO9MQN9wJxZ1HB9L2tVvAwR7t9PgjTFgl8nNvw3EyiPq44wCcFfhurRbH6LQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416326;
+	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-ZohoMailClient;
+	bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=;
+	b=QFeK2pzIyfiLJj8gKWnZk79OYpLZFpBxbYOgPdJQtrxIQEJa3MhI4asrRLMnvS7vTTbR
+	 BmiSo+O59aGl9irhzqHjUWRuYzRhz6OjAzTIhiOsxmgFaFvvuv/3Mwp475pGhEHxopUCH
+	 sacDUb7sqdbi88ez05zr9ao8ua0QkgRZYd8JjQpy5nzr25QavAqkGRa46avjbyvd9YZ3h
+	 EBGE92QTPeMzIP+1i9zrDrYxBONQMM5qg6Ytx0SDudk/4zNE1clhA+TOg/aIQ31jyq7oM
+	 NkA7qwOJy/jCq/kgeFQU0FBNdmDDqstVbkj+PKHFe8GVtSEkD08cQb1k8DD/YE75sww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=IsSnjsqH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267A5606A322;
-	Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD58606A322;
+	Fri,  4 Dec 2026 20:32:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD58606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9K1xMP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22E1F00A06;
-	Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416312;
-	bh=wLkabxXfAEtamu4dNQIvlThslk5UmX2JXuNFzZc+yso=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y9K1xMP9NBArCsscyZ2OUPj7PGcVud2l/fT8JkwxCoPPOSN759tZQmAkRfQyRiF41
-	 yv4vj4VbJJ05X0yH5DOGqhHbuxatylSr5B8tNIn9bDkvW4uDMkhQHY8N+DGS9cyrW8
-	 ZRqzhmYwqhVL9Vh/CL/aGWY/dQOvknReoKTKTgi26qzBia5jbRLk0vfkxOAqecIsSB
-	 5IqndT7O+9ZTYlcb9dRtZbBbrFz7bVjMNw0Tq1aiW1+kizRpoOoJPKnVaacMu0R+db
-	 /KgdgmlXE5f2msqIRBZWUQCkTGH3l8bNjzj3SbRqofSR7wrMd3F387Bvamwl3eExMu
-	 5cJrSXNhyG3Vg==
-Date: Fri, 4 Dec 2026 14:31:51 -0600
-From: Rob Herring <robh@kernel.org>
-To: EMCP333 <emcp@enser.io>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
-	Vincent Huang <vincent.huang@tw.synaptics.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Casey Connolly <casey.connolly@linaro.org>,
-	linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: input: syna,rmi4: Document wakeup-source
-Message-ID: <20261204203151.GA1173595-robh@kernel.org>
-References: <20261122-b4-rmi4-wakeup-v1-0-1b662be4a9d6@enser.io>
- <20261122-b4-rmi4-wakeup-v1-1-1b662be4a9d6@enser.io>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=IsSnjsqH
+ARC-Seal: i=1; a=rsa-sha256; t=1796416282; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Klk963mcmsrP5ejmCrYIQuZwLiKJCqZARiiky8Zo/vLmKVcuyVQ3wINOArKS6Hs9vCKQ7raqMIvpzDMMO3mP6erOhbYOMUBCkBjvjLFUYBOZZDQHM0mBLlwGnlPfeMNj4dpcYefdE+o607zGgebcB9pNbimHkO58/R7Sxd+pQzg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796416282; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=; 
+	b=VngVwNTC4K79puK7YvR43HDg7YHwDB3OXMJ82kPJjcyCPbTfASagUQV5SPBeTcCKXLM3/lvOMjfHup0NDeK1vUHCQnBepKLDelj0nFxxBCaBdSsc0hFeMtRlLgF/kUyzEDB0lO/oZuCwh9Tj0eF3tOBB+CIRJ+4tbCDctVi+kqU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+	dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=IsSnjsqHO0z0Il/crEqkJ/6dgqDsMuaqk8szMOvVcDpenBDEyI4ZiRv/2DgSbNq6a7nsv3EGV4jaXLk/SdowPem1jQQ9kbadEg+YVbXXYkvhTKeflDP0mORDbsjPBai/kaflnc9TC2L26q9atM1wK8ncCFCcqHbfQjU6tALbvCY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796416279434691.1063522669851;
+	Fri, 4 Dec 2026 12:31:19 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,41 +57,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-b4-rmi4-wakeup-v1-1-1b662be4a9d6@enser.io>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3 1/5] rust: drm: gem: shmem: Do not use
+ drm_gem_shmem_dumb_create()
+From: Daniel Almeida <daniel.almeida@collabora.com>
+In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-1-8ca393e83e20@jannau.net>
+Date: Fri, 4 Dec 2026 17:30:59 -0300
+Cc: Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Sami Tolvanen <samitolvanen@google.com>,
+ Lyude Paul <lyude@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org,
+ nova-gpu@lists.linux.dev,
+ stable@vger.kernel.org,
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <47BD4EF7-8156-41F8-B86F-AE932C09630E@collabora.com>
+References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
+ <20261203-rust-drm-gem-shmem-imported-sgt-v3-1-8ca393e83e20@jannau.net>
+To: Janne Grunau <j@jannau.net>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-ZohoMailClient: External
 
-On Sun, Nov 22, 2026 at 05:13:50AM +0000, EMCP333 wrote:
-> The I2C core already turns a "wakeup-source" property into a
-> wakeup-capable device: of_i2c_get_board_info() sets I2C_CLIENT_WAKE and
-> i2c_device_probe() then calls device_init_wakeup() and
-> dev_pm_set_wake_irq(). rmi_driver additionally arms the attention IRQ
-> with enable_irq_wake() in rmi_disable_irq() when device_may_wakeup() is
-> true.
-
-What Linux does isn't really relevant to the binding.
-
-> 
-> The binding does not list the property, so a board that sets it fails
-> dtbs_check:
-> 
->   sdm845-oneplus-fajita.dtb: synaptics-rmi4-i2c@20 (syna,rmi4-s3706b):
->     Unevaluated properties are not allowed ('wakeup-source' was unexpected)
-> 
-> Allow it.
-
-Why is allowing the correct thing? That's what the commit message should 
-say. That boils down to the synaptics device is capable of waking up a 
-sleeping system by ??? (touch event or ...).
-
-> 
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
-> 
-> Signed-off-by: EMCP333 <emcp@enser.io>
-
-Need a name here.
-
-Rob
+Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
