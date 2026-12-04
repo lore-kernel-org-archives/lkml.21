@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363208;
-	b=154qEGCM5nGIjvjinHvX1WEb4/07UDz/1fddcg6pZCbJqkMzW76hgEbphjXIRLoe9D3s
-	 HN/AjQ/GpjTcVKMjIJ0KnDbp9V/M+Nk7IZojNjCqjqQPeztjH5oSN6Cxur/FYFHSXxN0r
-	 OaaUTNbs7xJo5ffxe6aWVngjzv8fZ6B687D3dUy/lGCuzpHG2XuPPRSlGdmAInqriA5F8
-	 ielYgO9E2597idUnH0Z8e+ei7MjyFpeigYmoIiVgIgFgAipuD3ZJq3aHW5WJ4ULlci1ea
-	 QLRGD95AOZv52hVP4neCYHmNxeDgu/hoR+26BbmMgpN5sW57BTegbjdQIWAel0ocEcg==
+	t=1796363265;
+	b=uVw/NpqKyAG3/ulHiELzitOI+MUL20WYA+CsSkwVK9G0awgSWjXMBH2TruHsqkn56cZ5
+	 X/y3xMrX43tLDtwi3jXdDC4RNIspJyKuM7mr57wgkRTf374diFIjTOUHUSS3LfnHZ6w4W
+	 LoLTHdp3ugYtGtLoy5i4+DjZ1TbAlTJ+DwZFGBSctMtTM9Os84I5Hs4KPJiGBU/xyrv1D
+	 GKN5golg0K8PHNc8mFa8UgtA2PZ35EWZesQzel3+SCyVm/gCasBlt+H0PgnhfNEhHLAYV
+	 VmLAb4h/hXx7yD+NPGGrz5jEq8e4jNjeimwk1k4mU/fVhJVYAlazutAxtn5eAn/7QaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q0Rvc4ADadxEfnXYww4gd39UEhg3tlZ9Ssc3K/uStmA=;
-	b=0ZYROQtGLMsh3+bAJT1p3XhIV+QBbTnZ4+jhq40OCDYIfArkguEFbSeKDiqqupGKfedE
-	 2qzIwqK8TffHFqqnVq8/DnTgfLEiH5Dx0/PAvQlqw3GtqvyG95YjiFosZNa9qpidx8PFk
-	 74ZyjJb0XoyQaNE8xFiiobRMtT6J7PqeSBCGH2EcN0DQQ0hPePLN8N0bzj7l0KQATNfek
-	 f9wMRWDQOXZ9kbyLRBI0RnJ+q30WT4WQtRZjNE++570+URMPMTNHpOtZ/xQLD6tiezMP4
-	 oNuuECgHNkrhl3pOQfxMUkEf8k09ILTIlV1FA/cbKjXDMGE8spT+vd/ctMDfmer0I3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363265;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=mdbuIjzCvvIAntL70ZHDEI6N/lKSGVii734EXnKBdWg=;
+	b=EhjfFEmd1DUgiKQx3ikeFKJZjOnrlfEmHMD8QgcGEksV+W5u2a6vet6Ms+Qi19L15Dqs
+	 xc2FEFR8et6Unc/LwuWxRD9msW9EBkivgxj5I+6zMwhFx98gQztqmI08Ot9P5FzI5BsTn
+	 /OOd+xj2UKM0vwZ83UKjqL349rZOsHLxE6SgaQ/SUP8M+r3MVGAkuWKK0GBfslouRvdP9
+	 6GE2etJFGfw0hz2b9/kknc9NWvfujfFikIdy4HncGXtkNO4h0smt9U4zxeDw/0ezkYeDo
+	 UIuvczaLvC2g3Ce0+E2ZszQaV686Hsn3ufmfvbu8oUgiMuswLwG7CoohJPE6O62YwvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UN9HW2HU;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m54nmdF+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4251606A330
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4251606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D251606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 05:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UN9HW2HU
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so273500b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 21:46:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796363207; x=1796968007; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q0Rvc4ADadxEfnXYww4gd39UEhg3tlZ9Ssc3K/uStmA=;
-        b=UN9HW2HUWeUd35LyJiTxxCvQ2wZlDjXleSuoKtqkb3tqXctkQ3UzOm1Zg28gEFvX5i
-         a11IPR5jz2kEb4NQNIzJy23HemMXrbCxWyA9d8mH1DHJJGHwDevzA0td3hExcpJJvum2
-         c2GXbeNZb0yiAcBVb8zUFHAHFQX2HRI79Ya4tJlrYCPpKnADFv/I5lwt8TDomHnJAvQA
-         FHlLk7eMiwh38YJVwuYOH3/SV5LBrWarNW70QSBHAoI8e6oEO2SdJrEp8oi065Fdm58Z
-         +7Y+ZRekupkgV/Y8WCdSVp2WtfD+Hsstt1JEY/ABrdH27jiyMCsQyxR2kSdPOHvarcaN
-         qavQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796363207; x=1796968007;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q0Rvc4ADadxEfnXYww4gd39UEhg3tlZ9Ssc3K/uStmA=;
-        b=0EGcRBK8p+ZcIRD/FipeleyBEVQEtY3WN41zHUcgMNfBlQuiU2/utEkoG9iQSFQE+D
-         jxbgikYYY5uNmNnILXaTZ80IPlUuqe01CT1h/mGBByAc5ls8qoc1UzL1LTd4zBkWyQkK
-         rO7BdqbU/f+eQUmXgH4WTCZVGZ6RAbAbhhTARQwau/uZjtJk2H4nK/IJPF5LgzeCoyRN
-         X0f3GYDFw7/uZqjd7XhLy4yN34UQ10WMmsz/jqLdh2hDmJ0G2jyuoWR0KRHJr29RPLMY
-         jImMG1PvZwOA39bEJchBHhgyg8N5I1SYDf6ogvQP5nktGKRFvxMQPcV0a5Dof+H6mMlm
-         vl0A==
-X-Forwarded-Encrypted: i=1; AL+hErFSaEXfuOhDFJ30caJszSfpWdyec1gL37HoGj4ExWXKlqfffsJ1EthlY/Rc0C161bfw6JMePkH3bOz9voY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9u5ChZGJo492v5FCxbafeR6NeoREPtg5U6/v8HDwO+OBglVkA5
-	z2hBA3xJ9B0kc68GW21b3ZOygDLp8K1S/3fo5he/xt2Y2zKf1APpd9/1
-X-Gm-Gg: AZFdTZcZwVuLW4K2qH8WDB2qb/HSb/FqsurZGdWtlsmj3FjvcZ6F27J+6hszktgHLJn
-	2xM1VlaUkNs87FIZyqoxEW38eHmyOcbwSiQd+vAppuI+PJjy/Lqwr0tfpjydcS1tATeWQvtVQld
-	HGd3kqw3psTr6FUT9H8XkJkJVn81ig+WVnRzsYW+fnV39D+QkVGA7trL4yim1y5zOrx6b89/TUZ
-	ynJURM9aT0U2ycghKzn+7VE51wggUQABGhibtOgktIbY2z+6spAuUkev+BzgOdTqJdxtT8AqG1o
-	sXrSDQbMY9y5fejzg3W7PDiZNcK2SqKTH/k4OYDFIDHYWgtVYZ1RsQ1oAm8ZXfOocqjwiR/OlsY
-	+2gsGMd/g5OkQC9WtPoyeJgHJz/qnRtK61VoHqLBV9Wsv9lRaotxeSd94NvwAmmBDCZ1VumXBLl
-	Er4f6IqijnxNqbtj+lukZQyrBHOZNUEhIrJGWGzj6TjeplGsFLMzJ2XdQesd177zf+GczRJJqk4
-	+hXdJD1dP44JzUBReMm3lwGH0xwXVBjuK7ZeWeFzKbM0u4ryEvRcL4BRbVPDJkpAgZutGW/si0q
-	hgFB3MDqDODsfviajGTa+IYBLT0ahtqCGw==
-X-Received: by 2002:a05:6a00:6ca9:b0:8dc:e196:d122 with SMTP id d2e1a72fcca58-8de2d425f7emr1080108b3a.26.1796363206837;
-        Thu, 03 Dec 2026 21:46:46 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de121f321asm745490b3a.15.2026.12.03.21.46.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:46:46 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: miquel.raynal@bootlin.com,
-	richard@nod.at,
-	vigneshr@ti.com
-Cc: tudor.ambarus@linaro.org,
-	kyungmin.park@samsung.com,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v3 4/4] mtd: onenand: samsung: accept vmalloc'd bounce buffers
-Date: Fri,  4 Dec 2026 13:46:30 +0800
-Message-Id: <20261204054630.3443342-5-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204054630.3443342-1-leeonion.muyu@gmail.com>
-References: <20261204054630.3443342-1-leeonion.muyu@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m54nmdF+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E181F000CE;
+	Fri,  4 Dec 2026 05:47:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796363265;
+	bh=mdbuIjzCvvIAntL70ZHDEI6N/lKSGVii734EXnKBdWg=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=m54nmdF+z7JB0mOcno9jEQKjWhdykOWDbXa2SofJrnu/isAuMF9vRGc/aXnNVuAdt
+	 LTnYhz4ol06yI/sBnIHBiERTIvcBmzWRbpN9LM0nTzJCqOdJV4TxQMIVuOm0AXynPG
+	 YuKAB0EcKgEKDffdCJMejKkRYZxUwfrzZ9Y6Ibq4KekDBIsbsd8pXeiaU+9i3R3B5h
+	 obrvIn/hbQ1ZWqEMk3P0ZDkN/mK+kH2F6CMHmB21Esws7rU+lLnWl5ies9LrE3aSH+
+	 kxXeWpPzXrF55qt+xzWp1jn/UafvlLBaaJ83Z1Lv2rZ93LZb5sFJ6Q5/EksyZPi/jh
+	 CBMcRO9d9NY8Q==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.phl.internal (Postfix) with ESMTP id C6166F40066;
+	Fri,  4 Dec 2026 00:47:43 -0500 (EST)
+Received: from phl-imap-02 ([10.202.2.81])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 00:47:43 -0500
+X-ME-Sender: <xms:_1MSa9k9r3oIhr5QPxwbgsbNZuZdwqZLOA4huvV5B06UWZe1Nrp8AA>
+    <xme:_1MSazofybstWyx179MdyJsSfWjIufbODV2XMe6lpKuVwnF0JImTSN2itaDN5TPHV
+    gt3C4wdq-Xcd3XOE_-ClDPXUAiklDoeTIc65_2LmAfHIutNfZHIjf6q>
+X-ME-Proxy-Cause: dmFkZTGnUH8yzAMMT7mIACO1QuKuWz45uhEj1dFT7Dy6D2nRLwVGZlfhzBiG76IRYzyzA0
+    3+SmKQ/KVyu8RWDwnbsJpS3iFZnffo8mbp8SwXH5nEVmic7GcN84/p3chNgk+mHQQ2Aklj
+    zGfRcKtAE5Qh96VJs++fWHtGZv4+8zKTnCHz19L4N8bzCeznY91TiK8aGLARYYYQPmPN5u
+    IGJ+PSEpaDfovKSfoVyqbeA2dOtp92igF1gHbmLUtSoWfwuP3CAEi3/PPLG8b9MsiaeKhh
+    44pTZh3RUTtVpdRO7QTiI8Ta8ag4YVNqTWikO5Yke3BmQhJHcKWb4gmuh1cknan0jSwCUZ
+    iWVgRFL9EfrEQ50QMl5M7zlk8ZQe0Gncs434xqYcEHmSlCOSoZIU2oYMroLiIO51hMcHtx
+    6pze22x6HHjnibynNuiZCZLpX25/4h9GTwnwYLZ8mOOHrkw05xt1tChN4Yhz43dzTi5I1k
+    scVLKTxxdQ9BSd/DITJMADWfYpv0njb/LjTf7AM9JCJ27PMgP4I8Mhke877rKyDxHCupQv
+    lmVmSCGdchtsj4MlZIl3m7RHDlQ3lm38N2jAIEPKKEoqigPeOIlwqa2sXAqaWLnGkjRt5p
+    jqBuw8agC/dqhmU09j+j4vHs5zTlffGTwqo9OoUTRAUaWRbQJczTWfEsCruA
+X-ME-Proxy: <xmx:_1MSa1iYdHgOL5mdV3vF-5rjul0jkxvTV8nQeoeKPm6annTxL0NNow>
+    <xmx:_1MSawZsDh4WFreTYinE2LBwyXuhLifLopYEdlVyQc3Tr-fxj-o0BA>
+    <xmx:_1MSaxWEqQe5uiuK7W6kQ8SbNhxV2_UYULFxADTQ7cgSJbd5QQ-0Xg>
+    <xmx:_1MSa4G6oe7BfkZPGXw1QwWBdT6-09K7QsUcz7LiCkQULe0FvcuP-w>
+    <xmx:_1MSa7ZZQk5_FQ1ni9yclR4iJmAKwFmyqcX97lHwVAvpEeKcF0kd8qkh>
+Feedback-ID: ieff94742:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 989C2700069; Fri,  4 Dec 2026 00:47:43 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,30 +77,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AoHIqsiCY7sV
+Date: Thu, 03 Dec 2026 21:47:23 -0800
+From: "Andy Lutomirski" <luto@kernel.org>
+To: "K Prateek Nayak" <kprateek.nayak@amd.com>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "the arch/x86 maintainers" <x86@kernel.org>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>
+Cc: "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ "Rick P Edgecombe" <rick.p.edgecombe@intel.com>,
+ "Andrew Cooper" <andrew.cooper3@citrix.com>, "Kees Cook" <kees@kernel.org>,
+ "Pawan Gupta" <pawan.kumar.gupta@linux.intel.com>
+Message-Id: <c6eab4fb-4288-4a33-ad71-d4af8bc99ca2@app.fastmail.com>
+In-Reply-To: <8de181b8-ac8e-4195-aa80-4bd5252523f1@amd.com>
+References: <20261129222953.9124-1-kprateek.nayak@amd.com>
+ <20261129222953.9124-5-kprateek.nayak@amd.com>
+ <9f3adeab-5fe8-4100-be62-60fd112a807a@app.fastmail.com>
+ <905695ec-4d07-4243-8455-41b53cb00022@app.fastmail.com>
+ <8de181b8-ac8e-4195-aa80-4bd5252523f1@amd.com>
+Subject: Re: [RFC PATCH 04/27] x86/cet: Make kernel shadow stack #CP fatal instead of
+ livelocking
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-The controller's DMA path handles vmalloc'd buffers by mapping
-them page by page.  Opt in to keep large read()/write() transfers
-in one piece under fragmentation.
 
-Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
----
- drivers/mtd/nand/onenand/onenand_samsung.c | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mtd/nand/onenand/onenand_samsung.c b/drivers/mtd/nand/onenand/onenand_samsung.c
-index 8c2d3866a6d6d..a50009345b5cb 100644
---- a/drivers/mtd/nand/onenand/onenand_samsung.c
-+++ b/drivers/mtd/nand/onenand/onenand_samsung.c
-@@ -931,6 +931,8 @@ static int s3c_onenand_probe(struct platform_device *pdev)
- 	if (s3c_read_reg(MEM_CFG_OFFSET) & ONENAND_SYS_CFG1_SYNC_READ)
- 		dev_info(&onenand->pdev->dev, "OneNAND Sync. Burst Read enabled\n");
- 
-+	mtd->allows_vmalloc_bufs = true;
-+
- 	err = mtd_device_register(mtd, pdata ? pdata->parts : NULL,
- 				  pdata ? pdata->nr_parts : 0);
- 	if (err) {
--- 
-2.34.1
+On Thu, Dec 3, 2026, at 7:39 PM, K Prateek Nayak wrote:
+> Hello Andy,
+>
 
+>>> All of these should result in cleanly killing the offending task,
+>>> printing a log, *and still working correctly if it happens multiple
+>>> times*, which means we need to be able to escape from #DF context and
+>>> survive the do_exit experience.  Which will be great fun.
+>>>
+>>> Maybe this series already handles all of this.  Does it?
+>
+> I'm not sure what the right call is for a #CP in kernel mode - that
+> really means someone has messed up the stack / has redirected regs->ip
+> to redirect execution without relying on the CET aware helpers.
+>
+> Since a return address in kernel has been hijacked, I don't think it
+> can be considered safe to allow program to return to the hijacked
+> address and eventually kill the task on exit to usermode right?
+
+...
+
+
+> For #CP in kernel mode, I'm not too sure - I'll love to hear more form
+> the folks who have dealt with security aspects if the fault handler
+> should attempt some form of recovery - we can match the return address
+> on stack to that on the shadow stack but the integrity of the stack
+> at that point is questionable.
+
+
+I think a decent heuristic should be to handle it like kernel stack overflow -- don't return per se but instead kill the offending task.
+
+However, we have a bitrot situation here.  When I wrote the vmap stack code, I made a point of designing it to recover (so we could get logs!) from a stack overflow that got promoted to a double fault.  But I just read the code again and it's clearly broken.  I asked my friendly LLM to trace the bitrot, and it found:
+
+commit 0d00449c7a28a1514595630735df383dec606812
+Author: Peter Zijlstra <peterz@infradead.org>
+Date:   Wed Feb 19 09:46:43 2020 +0100
+
+    x86: Replace ist_enter() with nmi_enter()
+    
+    A few exceptions (like #DB and #BP) can happen at any location in the code,
+    this then means that tracers should treat events from these exceptions as
+    NMI-like. The interrupted context could be holding locks with interrupts
+    disabled for instance.
+
+which caused in_interrupt() to return true in the #DF code, which broke recovery -- we'll kit panic("Fatal exception in interrupt").  And then FRED broke it more because rewind_stack_and_make_dead() never got FRED-ified.
+
+I think we want this to get fixed for CET-SS.  CET-SS is new and, if something goes wrong, we're going to want to see the logs.  I'm inclined to think that any series that enables CET-SS should actually have the property that a #CP that gets promoted to #DF should successfully kill the task and leave the kernel working (unless locks were held, etc, obviously) and allow the log message to be seen.
+
+Paranoid users can turn this off with kernel.panic_on_oops.
+
+--Andy
