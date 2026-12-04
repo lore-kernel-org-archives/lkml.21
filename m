@@ -1,77 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416879;
-	b=KkaPCsIRdp6QvIM+Rtw0J1xxvSdKsMqex6/JTPGtcTLAUMDnU0iHNkIHnSP/KWixOqwA
-	 B59W6ImbWE6lhh/YOLeuJyWbe41/G/FlkWPCxAkh0RjqtszlgqJMdq9SSaeuFloYTktSc
-	 iaIQlL5ggFUfXUPBNsTKNR2NpC654Vf9DjWeQWm5+mlSnBh7ZnKR6GMXWiSU1WfVNQg8j
-	 dqZU2whyR+6HHOrsrvIOPXKyir/s3/hQz/cnQklYJiBFNQyFI3In0CRP57+UCPWJ4GDYM
-	 1o/yL/RUcJYEhQk9pOnGGHvfSHfwLVlkorsxM4vIKT/7y+6qgc97exCGk6GtvxQBuvA==
+	t=1796416944;
+	b=Dlljt9kDQjxNIiXRNWj8cWuWNZQlhj2e8uu0C/jdm2rBAZYl0NGXIKa7f8ISifWoV3dJ
+	 9moTkBe0U0qTW9vIRfPEtcEoRunG70obIibxrsb85emk7d73H8U75We+Q0DvZEKUiINGX
+	 dKQXjX4qi4JO82wTSj/+bBBaQVOlFoug389w6pK96RW+7MMYFLPuxqGlOb+FiEKosaAXE
+	 sZEYEtHjAk6TG2bJk/KMOPBxrWtdl4ukLZ4n6KIxemem9rgAtNBnSVkLx5mNHeY3h0F5O
+	 VfShx9jdEXKj1oHZu+mjtp02B2c8PFWsHfioLJfSzmOEpO7Ei/jIwCrsYztHQD+BflA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416879;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=/sqxVZs3LSPnJuIoIhlZnjlABmTmKTlaUJV7PwDbCRc=;
-	b=u/2JKt4duZWHvSnb3832RBkHAMj0/ram7E2kfpFbWYc0eV6gqNhE1InWZ9oj+/QOegXX
-	 gD6yt3ZejS4wlk+1djUZS/V1yYtHPeiTNN7iUh85W1LK74Sp5Xu+7Pbl2r7dxuMHpn8Et
-	 r8YfmeD8aNXqamu7v/0wTrHtMstbaHAPySnqDzueJuViG09lrjn+SN7vKwBkxhz6k0JYh
-	 irR5fPH5OQC1r7keMFuUtdGngYWP4HfUiEhH3W/UNnEbRGMTXG4/oiAKVNlhLOAQuJVRx
-	 ucB+9HtUSxjpDIBBJ6h2fSP2u9lbPnbytn/QHVdZ3kzsw3l/pJo5VvXvvUzBbUSoLXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+	b=Ob1p4rASRLpbHLzdZMOgRLETYcwXM81UNwefxx205u1kHlTZohWOR8Jogx+SBATgXHL/
+	 uu89DgE5saZQdA3gZ4i/pKlVTV6yuSzNm61Z407Ietbvs0x8NtGnLieq+YrJJic1Nxhht
+	 OXRZWNuOdW3STHxgi6KCM6Vs+0/yVq618LwAs68LOoGnhwv9Jgzsqv/i65yXufMOkO5jW
+	 eaqux/uK3smkLTjeycUbiBo9/nxF2nhErJhbmDz4AVNJJaFe/DdELmTDzejE3VvhF1oVi
+	 ynU/MdL4QNnQSHLtKj38fvB6KzdfvtTMB1ptBA39oTTzreaI/bXe4OwdA/bB2T6cq5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=DIelgsQ8;
-	arc=none smtp.remote-ip=212.227.17.22
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EePpmnaD;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6CF606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6CF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57C8606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E57C8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=DIelgsQ8
-DKIM2-Signature:  i=1; m=1; t=1796416876;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:LOUoEm/TEiWBlggxEdELuwGoSzyo
-   HO4aQbjYEpLOaP1FoDyKRoCwAJXouuCCN1QMaRx0hFV4g5HojaczHXrstr3ShHMVOo6vlSKrFqd
-   Eg4myawumY/4MQW847eH3U9/FPluSYskSJ5JF1bOE3UXtq4tbJK1ajxAW4pVZv7njO6/LQFxecW
-   m6K2k6YC/w2EB3SzHcZa1ntyXfh8WLKW94LztgeBkql8CEHiYDjEhQw9AbcalZ/XphEAbBdUj6C
-   VuK0yTe8bKd8d25KoQ854b0rWPI7yVwTd4VMHqZ538wrHAghemz+PzEg3ejyJ5O4ZXzVhYvT1cB
-   SlmvFEd/NZhSGg==;
-Message-Instance:  m=1;
- h=sha256:
-   SFRvzf+q96LvgiiVr0CAv8pODo4poY/rx6CN+1A/o4w=:
-   cKfZq0a0G73ukHzxysSitoLgmj4lE1NJyGqAh90q730=,
-  sha512:
-   6iJodLsQhz2DYuEpsTC+8SZGQmvjIniLx7XQVoVAuQJbfnRhs2wLopAqAOmSuekv5mZQIcfB6NG8Ds4jbtZH7w==:
-   7o6HPB8eTYxR12jPvGfBumxpkXfAkmoGbKi7Pghb3m6Juhj+tvcImwe3bGMP7i0DlMNBwUct1iluKaRk15g0Ow==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796416864; x=1797021664; i=w_armin@gmx.de;
-	bh=/sqxVZs3LSPnJuIoIhlZnjlABmTmKTlaUJV7PwDbCRc=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=DIelgsQ8mMVdT7ngSs7ETR0lRweKrHfpIS894fieUPCAAXZf3ntugGBkr0TFR92n
-	 ddbopHMVqarPKR0aU2Q8RIp3qwjCW/UaXTpqdhNFC4moRXYkrXgnSqrnrR33Fu61n
-	 M/29yMt3pygVGdPaz2DmPZalkHC7R50yrONJcsorjxZAPYqhdLtEi9GCD9ggLlGOp
-	 smPBsMyld1+xybRL5ReU/29rqFC0p4/PmgFxOk1deyx019B3N/u9rCaZOihk0ZNW3
-	 OSaURlChR6O9FwF9iWjb747ZUMSW/5daU7eRek2OIc5RQ40p93DlpEiXFXjX64EY8
-	 0OBYDn/9jMMXfEQbSg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MIMbU-1xf3jn3Vqu-009ueR; Fri, 04
- Dec 2026 21:41:03 +0100
-Message-ID: <89f8811d-e7ed-4c62-9e36-c31c00c7c1c9@gmx.de>
-Date: Fri, 4 Dec 2026 21:41:01 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EePpmnaD
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so10075225e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:42:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796416942; x=1797021742; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+        b=EePpmnaDLFQ95/vu3d2Bbtes50u/RbH8Ucht0Rlmc04x4EKrfoyaZSGMkzvtMC9w39
+         i9cnnyZCtPdTKzshBle//qrIRvqNtR06cm4ndk7jikDoGDIzrzJcryc0A2b4VNJ8EyrZ
+         IENgOzPJwhus+rrCg+jX4qp8qcvYoFJ/CGK66EQVj22Vx9FgNe6PshmD0tIe6j6u6/Ud
+         nWaBtpZ+xQHrG38Ca9aqw6PupO3aLUFO0lj5Hkuw6r0xVHcY4Sk7fimrh9iewBuWdBHa
+         T7SYFp1lhl2UySmE6twILQxM726K36ixMFy5HivOTleEH4jVvHf2WfpJaFLBI9SIyprg
+         BSAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416942; x=1797021742;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
+        b=Zhn6VGzxFA4w3hzQOwE6p0cNhrR1gTb05S09fSVfkhjgZC46aBN/su8zEaYuJvFmlu
+         Muh0tLNtjUU0c7oKOROt86hylkyhn30xvX3LHjomK4EiwDItukq/FvheCZG0R2uo5Jo5
+         E1H9nE9RIlbc+892pqxCj+eFvihri5EAwFJimuadZG/GSDUK8xOvPW5DFgb9I4+rlNiL
+         fB+iK/JbY/HmjKcjyBA30b11U1SJ5W4HZ/mFYNJAajfdPtDERpopjdijM8tOMOHQGgkp
+         34nt3rmPJCOSPmtmFGs/PJ2UOmGkEy6uGoayMZdtwbshfFQcy4Hdem0FmFh2aLIJwQgh
+         MVEg==
+X-Forwarded-Encrypted: i=1; AL+hErHbyHDje8uKancgBYRdTUz3jFc5B6P22oJDUWTB1ynuMNBaogFKOcziKIU0uC1KMYLP2F6KjdsMhFL5x4A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8I8kaz3uGOR3/BPWy28uY2JBLFBIkgu+cgLpQYnE0i/sjfI2ZQ
+	WbIv7VA6Cn5OuiXn8K+NHfXWoa4SkKiu9H3/Bo/qSWAJJqRGBMFG1LUtJZCKuO/9Bw==
+X-Gm-Gg: AZFdTZfmrMiAg2c51ZzNujge+JZk1k9HSTKo5iDMph0j7+IpEcoKFWDHMzlQ1pRcpM4
+	OrXDwc+k+hzZLltaZM2ecxOMVJeV8uQIJloYDRCq2Ah0ITC6ZNTf1cjiwlVCEdg+7UxEWwR75RE
+	xyqjooBTud7zOcFa8OuTGhJ3GIbSPZVB1im6xqRdk+uv9rqwV3cqBM9OSer/jm4+1Dfj7Fb7Kdt
+	kV+k0yq+LT5GeqHnKkDuSbS/eyjtfmA+twjniyCE+L7DZHv0bvAdAaE3bIgU6SbCaZD1g00vT2z
+	0Cg5XRn0EPYJ93taC6vG3CdhHtz6KAgk+dTVb/yHnOOTh1E1JoWtMtNqWPUinY9vLSDKTq9bylt
+	RFtJrY0dGlH0vrpGaEqPPEintibXmOj+XnpHNylkfoL3ChArEmqZnp0M0E4ZtAxWuWSm/ixLTwn
+	O4smaunLPQPP6buM+lGbhHQdjmIjr8UPMEJaZKWJWA6QLRvcbDzDMxBeHGiRvH0Mo4lYDhsTK2L
+	3D7GeZz7zfb3odNORvja+EDa2jnAZPLZLlbhqo7Npn88vtg3qrVSGlxDf41U9FIGgKcVnYHr3K+
+	Rumvs6tTMTSlDisUYT7Iz8LiuoWqRuICJp0g/FiwuWulDeDUOwVZH3/yaAuzWdEmxDUjhfi1peZ
+	Qx2GgRfiXMENuBvgGdyeQntpHmdFtXfZ27dXZwm1+aQ==
+X-Received: by 2002:a05:600c:e54a:10b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bbeb8d4973mr40644145e9.19.1796416941734;
+        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm7545224f8f.10.2026.12.04.12.42.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
+Date: Fri, 4 Dec 2026 20:42:17 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>, mark.rutland@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sumit.garg@kernel.org,
+	sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org,
+	david@kernel.org, danielmentz@google.com,
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
+Message-ID: <axMlqcGkay7HC2vf@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,180 +107,217 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] rust: wmi: add Driver trait, Adapter and implement
- RegistrationOps
-To: Nick Dowsett <nick42d@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- platform-driver-x86@vger.kernel.org
-References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
- <20261127-rust-wmi-v2-3-5bfafabd6a6e@gmail.com>
- <e622b541-49fd-48ce-87dd-62cb94f8f068@gmx.de>
- <DN7B2PKZDT3G.1I3G9XA75R5O0@gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <DN7B2PKZDT3G.1I3G9XA75R5O0@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:gpj4GryxEKGosQZQyh9R80q+CoAZPlTs7blUaS6g3f9HNYCnotG
- v+ZJfN3uV0L/N2US5E6FJiS6tL3n2fD43nmbqs6VY84DlFsZF74v23NLWH1iRVxr9rqsqQK
- l3YhnkvpvPmPTI1e0Rlcl2c55hhWtbGr/LIaCPtvoKkiKnfRqYMRbCUL62xsDOuxKvVEfS6
- OTo9t2AozmwDj74VhUyzQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:7hCMkZAMC/w=;Rc9sRtjHPI4WsOZo3VBZu6l9HDv
- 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
- zFsieVkNA5BHsnnOeIHclnCW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
 
-Am 29.11.26 um 02:32 schrieb Nick Dowsett:
-> Hi Armin,
->=20
-> Thanks for taking a look.
->=20
->>> +// SAFETY: It's always valid to unregister a registered `wmi_driver`.
->>> +unsafe impl<T: Driver> driver::RegistrationOps for Adapter<T> {
->>> +    unsafe fn register(
->>> +        reg: &Opaque<Self::DriverType>,
->>> +        name: &'static CStr,
->>> +        module: &'static ThisModule,
->>> +    ) -> Result {
->>> +        // SAFETY:
->>> +        // - It's safe to set the fields of `wmi_driver` on initializ=
-ation.
->>> +        // - All set fields meet the invariants of `wmi_driver`.
->>> +        unsafe {
->>> +            // SAFETY: `name` is valid for the static lifetime.
->>> +            (*reg.get()).driver.name =3D name.as_char_ptr();
->>
->> Hi,
->>
->> can drivers set driver.probe_type =3D PROBE_PREFER_ASYNCHRONOUS? If no =
-then please
->> set it here is possible.
->>
->> Thanks,
->> Armin Wolf
->=20
-> At the moment I didn't wrap `probe_type` from `driver.h` so drivers are
-> not able to set this themselves. If I can confirm it's OK to use
-> `PROBE_PREFER_ASYNCHRONOUS` for the reference Clevo driver are you OK if
-> this is hardcoded here for now? If a future consumer of the binding has
-> this requirement they could add a new associated const to `wmi::Driver`
-> defaulting to 'prefer asynchronous' in line with the recommendation from
-> the wmi subsystem docs.
->=20
-> Cheers Nick
->=20
+On Wed, Dec 02, 2026 at 03:47:52PM +0000, Robin Murphy wrote:
+> On 11/11/2026 11:07 am, Vincent Donnefort wrote:
+> > This series is a follow-up to the discussion that has started here [1].
+> > 
+> > When memory is lent to the Secure world via FF-A, CPU speculative
+> > accesses from NS to the lent pages can still occur as long as it retains
+> > a cacheable mapping to it.
+> > 
+> > Ideally, lent memory would be "no-map" but that would mean giving up
+> > MiBs of useful memory, so let's try to do better with the help of a CMA
+> > pool.
+> > 
+> > On arm64, modifying the direct map at runtime is generally restricted
+> > because the linear map defaults to block mapping and splitting blocks at
+> > runtime may trigger fatal page fault, unless the CPU implements BBML3
+> > or the entire direct map was mapped at page granularity from boot.
+> > Forcing last-level mappings system-wide incurs a severe penalty we want
+> > to avoid. Instead, this series introduces targeted last-level mappings
+> > for designated memory regions, along with a generic "lendable-dma-pool"
+> > CMA driver to manage unmapping and remapping on lend/reclaim transitions:
+> 
+> This has a lot of conceptual overlap with the ongoing CoCo work here:
+> 
+> https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
+> 
+> Delegating memory to a Secure TEE should be the exact same thing as
+> delegating memory to a CCA guest in terms of kernel housekeeping - a page
+> goes into a different PAS and we can (and must) no longer touch it, that's
+> that. Shared memory is actually in the same boat too, it's just "delegated"
+> from a guest back to the host, and while the guest does still touch the
+> memory in this case, it's still a change of PAS (from Realm back to NS) with
+> a potentially similar degree of linear map manipulation.
 
-Hardcoding this is fine.
+The way the isolation is enforced changes what the kernel has to do. On a CCA
+host, delegation is internal to KVM and doesn't unmap the linear map at all. So
+there's no abstraction to reuse.
 
-Thanks,
-Armin Wolf
+That series from Aneesh is strictly guest side, and is about sharing memory
+(contrary to lending the memory). And just like CCA on the host, it does leave
+the memory mapped into the linear map. I do not see any abstraction that
+could be reused either.
 
+However, the MEMBLOCK_PTEMAP introduced in this series could benefit CCA guests
+by having a fixed-size pool known to contain last-level mappings while keeping
+the rest of the linear map with block mappings.
+
+> 
+> I appreciate that there are still differences, like some TEEs only being
+> prepared to share specific fixed ranges of memory, that justify some new DT
+> bindings and/or other specific discovery mechanisms, but beyond that can we
+> please try to converge on a single common abstraction of memory state,
+> rather than have multiple different implementations of the same thing? Not
+> to mention the potential for conflicts - what happens if a CCA guest wants
+> to interact directly with a TEE and tries to delegate a Realm IPA through
+> this standalone dma-pool mechanism?
+
+the lendable-dma-pool doesn't delegate, it only lets the caller zap and restore
+the stage-1 direct map. The caller transport driver owns the actual delegation
+protocal.
+
+The guest would need to unmap that memory from its linear map.
+
+Do CCA guests support FF-A anyway? If it does, it would simply have to call the
+dma_zap_direct_map() before lending the memory (doesn't even need a pool, since
+can_set_direct_map() is already true for those guests).
+
+-- 
+Vincent
+
+> 
+> To me this still looks suspiciously like all the previous vendor-specific
+> "secure heap" proposals in a trenchcoat...
+> 
+> Thanks,
+> Robin.
+> 
+> > 
+> > 1. memblock:
+> >     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
+> > 
+> > 2. dma-mapping:
+> >     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
+> >       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
+> >       pages from the direct map and restore them.
+> > 
+> > 3. arm64 direct map support:
+> >     - Implement the "lendable-dma-pool" hooks.
+> > 
+> > 4. OP-TEE support:
+> >     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
+> >       dma_zap_direct_map() and dma_restore_direct_map().
+> > 
+> > Testing:
+> > ========
+> > 
+> > Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
+> > under both SMC and FF-A transports [2]
+> > 
+> > static void dump_direct_map(const char *label)
+> > {
+> > 	printf("\n=== %s ===\n", label);
+> > 	fflush(stdout);
+> > 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
+> > 	fflush(stdout);
+> > }
+> > 
+> > int main(int argc, char *argv[])
+> > {
+> > 	int heap_fd;
+> > 	int dmabuf_fd;
+> > 	struct dma_heap_allocation_data data = { 0 };
+> > 	size_t size = 1024 * 1024; /* 1MB */
+> > 
+> > 	if (argc > 1)
+> > 		size = strtoul(argv[1], NULL, 0);
+> > 
+> > 	dump_direct_map("BEFORE ALLOCATION");
+> > 
+> > 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
+> > 	if (heap_fd < 0) {
+> > 		perror("open /dev/dma_heap/protected,secure-video");
+> > 		return 1;
+> > 	}
+> > 
+> > 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
+> > 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
+> > 
+> > 	data.len = size;
+> > 	data.fd_flags = O_RDWR | O_CLOEXEC;
+> > 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
+> > 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
+> > 		close(heap_fd);
+> > 		return 1;
+> > 	}
+> > 
+> > 	dmabuf_fd = data.fd;
+> > 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
+> > 
+> > 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
+> > 
+> > 	printf("\nReleasing dmabuf_fd...\n");
+> > 	close(dmabuf_fd);
+> > 	close(heap_fd);
+> > 
+> > 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
+> > 
+> > 	return 0;
+> > }
+> > 
+> > [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
+> > [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
+> > 
+> > Changelog:
+> > 
+> > v3:
+> >    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
+> >      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
+> >    - move conflict check to flag-setting time in memblock_setclr_flag()
+> >      (Mike)
+> >    - Rebase onto v7.4-rc1.
+> > 
+> > v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
+> >    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
+> >    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
+> >    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
+> >    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
+> >    - dt-bindings: Document arm,ffa-lend-pool (Rob)
+> >    - Rework the Optee support with a separate ffa_lend_pool.c file.
+> >    - use walk_kernel_page_table_range_lockless() for
+> >      can_set_direct_map_range() to fix folded page table (Sashiko)
+> >    - Add missing TLB flush in ffa_prepare_lend()
+> >    - Disable hibernation
+> >    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
+> > 
+> > v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
+> > 
+> > Vincent Donnefort (8):
+> >    memblock: Introduce MEMBLOCK_PTEMAP
+> >    arm64: Add support for MEMBLOCK_PTEMAP
+> >    dma-contiguous: Expose rmem_cma_ops
+> >    dt-bindings: reserved-memory: Add lendable-dma-pool
+> >    dma-mapping: Introduce lendable-dma-pool
+> >    arm64: Introduce direct_map_is_ptemap()
+> >    arm64: Add support for lendable-dma-pool
+> >    optee: Add support for lendable-dma-pool
+> > 
+> >   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
+> >   arch/arm64/Kconfig                            |   1 +
+> >   arch/arm64/include/asm/set_memory.h           |   6 +
+> >   arch/arm64/mm/dma-mapping.c                   |  71 +++++
+> >   arch/arm64/mm/mmu.c                           |  22 +-
+> >   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
+> >   drivers/tee/optee/protmem.c                   |  48 +++-
+> >   include/linux/dma-map-ops.h                   |   9 +
+> >   include/linux/dma-mapping.h                   |  16 ++
+> >   include/linux/memblock.h                      |   9 +
+> >   kernel/dma/Kconfig                            |   3 +
+> >   kernel/dma/Makefile                           |   1 +
+> >   kernel/dma/contiguous.c                       |   4 +-
+> >   kernel/dma/contiguous.h                       |  10 +
+> >   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
+> >   mm/memblock.c                                 |  39 ++-
+> >   16 files changed, 630 insertions(+), 31 deletions(-)
+> >   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
+> >   create mode 100644 kernel/dma/contiguous.h
+> >   create mode 100644 kernel/dma/lendable.c
+> > 
+> > 
+> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> 
