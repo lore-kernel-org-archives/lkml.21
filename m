@@ -1,114 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383454;
-	b=nqe8QynU7hKaHa22QLu5FUd/okSPPduNbGOXDO9gj3Sy64JzZP3kuUVm6P0yZdnyKlNR
-	 oWci4kyILyAuSeu32G3fM5mXmKaaYXCmMmAjFz2HNti80BZVall/KTjpdaD+cFGkLsHLN
-	 xVzIOIBWygSYXIpOBVyrFGDspg4ALEd/QVWzX11q9FpezDAxuXjfU9Em3k1ema7td+nb7
-	 MUhJMbmRM62HbkClu494wGtLnuNcpwp2JuK7qS0NzZ77qsjgOur+HCk2WKrI6d71BryLV
-	 ZCAw5C3CvN6XSmG5lMEKMqa3QYYnJfcjEJH6rcucQMmohCGrWJrKZjgrI4PrFIiRWZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383454;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796383461;
+	b=2gUr52QG9gCAey0ZmMWehfTrP1LOCTcR7aW6Ow3LcWLDUy1nLpCpgso73g0UDrI5i0Kb
+	 I2fYrMPMWgp6z4K8zOZgv5VpK9B7yyxhYfWwodjCISsbv42Uxab6PWjQw4bLfB6k/WsZp
+	 e4wbzfOM575wEVnbAwIh7NbYAzzjHAIPQHSpSaiLBEjAzV0bmGkEqWkSqroMJ4pNq4JrY
+	 lK1bu6nK8vS07tis5p/cQ10ZgA6rcnYvoqt5Lk0RHNvnRuN5/0deqScbKooj7ZNR1LvOB
+	 LGkLvAHxsmAb//3SQrVwx3c3Y/miwig0IFz8DwQXagCvHbPCiCQXZJjZaJxp/o+WISg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383461;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GztamTfXUGA2uHaH3s7iH+eHiVa7ALQB4dwbGeTKWlw=;
-	b=2kcHCqQe/Z2b+BrsZdh239tNOQXprBVeGXgLgVKPmpkkSflZ01REjCsJrVN8so33pPEV
-	 oaUMyVrOCWA7AIxBIXXzKOomYq6IwNtCAzG/vpmhZJst0ToEFnacRUFK2oZt3asybu0kF
-	 cj3HaPRyeFLN4yoS+uxDpKejDuTjDGXvJS3bNBmEVoxV81tksx1GtJ1sSSDJ0VH+F5bf2
-	 FZGErn5D15lCWMI3WS6pkpsvNPGYOBbPO8v6u9T832jkto9/oOPF3cQLv4xXnMlXD0xI4
-	 7WwV/RO0ByW1ry4ZnIL8WLHJM6QqF/fJSuVl4vhtrJyNWb3A0iiscW/CTLN7UULk65w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UCJyyPcZ;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+	b=zFBznEpLy2v3Ib1j3spLzr/PfUq7z13UyMIY3Zw4bsGbjzuGLcwtfr5MxXsj6gp6t2k5
+	 1R25E0k+bSYVlZQhjOpZJLlkNG04mrBqPJX48xzaGStTj1mtOkXLUfrarlfZTJrdG/6Hw
+	 zt/Q07XvqzgSwT5MSDeqCswh/ZgjcGd/cW6EVPlI0xVxGnF83ZQhG3M18QDvqsVSQHWsC
+	 hsaVaTZBJ8ncwc16PXDIw/zDVRlm8JO8atUnau42nfgSze69U6l6nmQ11UtTUN3BMapIH
+	 EuchZzT+K1+hOOC2Tc7g3eNqj3O/T303ZdH/W6y1UA9v2HfLkXRgBwZegWh2evf4SDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FWd7D8la;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA7D606A6BF
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA7D606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E90606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E90606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UCJyyPcZ
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso385560a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:24:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FWd7D8la
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so420001a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:24:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796383460; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B6qyQxACXGm3FWnqw/V1rsCFvCDL8GbLpwWMLnmuZCDbZqEH36Qgw/2g7lS40KcLzT
+         tCBWuutZBsYw6W77HRsRGXu72vSLGhem85Wtg00X2fn+WfSv1Y5LftTHgG6RDz0esG6J
+         SS/QlrvZJ0pxCTckL2uUxbb/4O3Md2Rl7J5hCKjn5UMQITBenzaNnUfw+cNelOZqRFJT
+         h80W0K0WmO8f4M0tNSz0edIDjT47l4x3Lv+uXeoEZLzUPKAFf8bCgswIFpxQWkwlU74l
+         if3AoWnYa0dub1769uX1hf5LkLmsVy787IpMJ+92kBmNDcl55o7lAsSfEwfQKQRIp1td
+         oVNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        fh=bzXhyCuCG8e52VotL/TYtWtie+Ew98zlDaTq8XdvDdU=;
+        b=r5hHKMCw6bOR+L84xKAa3uBiph+8E80WgWWqOwNIq25BAlvYDFFg3TQnD8CLmgPbtU
+         QO76aL8SneM7P2WkYPAgcDxrTyb1T13X1PukiFqfSDCbL+FquY9hhJPGhJyLp/+3Avuw
+         2ZC23BzmTXqiI4Tikk0sJKMvYbtYNfYMFcuW40PEf713BB1z/o24/21W2S/XgJ4j4Qv2
+         FvRtKXQDQdK+M2rZQ7gygEpXOnrafoH4UsG4nMBwZCnAzGUQgdtKw37mqsISSz9S8WDF
+         V/omvfgfUZvCdijxc1n/epfRJh5BzI301Eurrp9qNrwDSCzB4dUrLuMXcgj+exsDXyWH
+         30jg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383453; x=1796988253; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GztamTfXUGA2uHaH3s7iH+eHiVa7ALQB4dwbGeTKWlw=;
-        b=UCJyyPcZg1ZubdQzBn/trFZmslVbd6PtDi7H5hswjEjAxZBVRQQIr5rEX95g9V6g+R
-         BJx5odjRb+m7Ect4MfIAb7CcZyc8Jo1woOf/zjJYQZAtUg3p2UKZ9VauRcxzYYQKoK7E
-         AV+2xp69HYD+5FIwfkqdEWJ3UGRGNjCL23hX1Vs+C7N5LKE9yneS63mxEdei8gsyMytg
-         gblOB5DGnufBwi2mhkfdf2VKW4dFS5EoFOgoj6FGRgw58lTnqBshyefWnrtERbRf6N17
-         dnR+QRFpZOzwiMNI1cc+3dSRNTfNgghdBbzf7gsVJryh1HAKrGJKTiPFszLHvGK3u6Sx
-         RgKA==
+        d=baylibre.com; s=google; t=1796383460; x=1796988260; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        b=FWd7D8la0j3aVfVei4owRC/eU+M9AjxnRTG0u2/LIYomVvEqmPEphNL3BQp5snrTMf
+         Lwv/D0/ci1LNbgEDyx7tFnpleWePDLW45opa4IoCeHFLOIXQa5rB8v2Emp4WlkgBc17q
+         DxFNLHpERnhJqOZdhPPZXdO2abOHYBedrFxro12O581kS0tLs3YaaVpaD/6kRRW/StJY
+         9Rvl91LQj94AXt/TD+ssqkCoSN34GilXhGcVpXaAQHUkzwFOXEEvelKE57QHfI6Jqulz
+         pUDh/ybF2XEmdC3PJIaegUL8Q+rLBEv2UVHYCnOICdwVsCZRe4W1H9vz8oPqsKbigtlK
+         Cc0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383453; x=1796988253;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GztamTfXUGA2uHaH3s7iH+eHiVa7ALQB4dwbGeTKWlw=;
-        b=mr5qtdMnkOwpClkdKHDAshB5/Ln+Euj9VTs7Iqid1Y3HSg0/FjSxfFV9cLUbuyo764
-         yxHDAHop24thTg64xGnBSAevuFDn22gV7XyVrPplZylY2YGHzGB6QemMsKJ1X5trudUy
-         X48Hx/U5q4Ms2RzM3CRKIvpgw0TpA7B8qRtEZhr/tAVgsLBud7l1+MN4I19aymDYX2aG
-         SxiYNCGFuA4ah6rVSxrp8+fqUjnLFCfI0fxX89VDctCU3vB+3+MRJaaF4YoKhNcFKYXd
-         inJzhBeIfwVYHHP+5LKs3+VEGLs08OCh/+AMqUsrSZtgPcbudWqyrRV96sWs4UJxnqGw
-         kdvQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5MOODXK2EM1IXAn/9pgPDPGsR7iPuuyQYZa/EyL2Qi2eZBJw2d1mD2e04ZOp9VmhS+TAE2Gd48QlXLmg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/67nQzMYD+RSQZt/0u95eTjacL48YaHepJxRjhiuMq2ohHcGl
-	hx1XTClShRJ02VvqMX8hOs0HBRXFnYfuuiGgLzkA5awrqQsLUIDXgj4g
-X-Gm-Gg: AZFdTZdcKPsqmthhgUH6zryjOw0v57ndYLiis+YG6rZ8+AsmDCF+vc6bd2W63Nwpfae
-	jVcMLY7yA432FRhwVVoqppABBAD01QTGkGCjPo/XF6kKk5cnh0ADjQyF/C3YdmZXaJv7ih7wGkx
-	JVVEebY4RYvGmB4g6CTggiVGjyLmC002uh6YoTNsFrztXw+/d2fvSJrTDXrHSzbq2Wk6YPpnPid
-	qWBtkjc4ld/BcuoLZrXqnpHLFVcKi7oIsuXVawElDIogo53XmZwfZ+MdijOEZCaKv50j4nQT+yG
-	e3M26+kSEEGcNjirDEPfTk9C07UCsb3vRnvXRSSI9uD2jd4sKXjHuXE0eC+/Ur/bf+Bplzo5PrO
-	/JvRWk6EdfOBarMgr8FQh8S+uojYg2i+oothEBUVI01rokiHQFcUgxJuEhiH1tnSxizfT/Dp519
-	Obf8rPpV0Tt0I0mEwflubKCAY/36RPHGhGa4aORoiEVIdEZGpVZ9haLXHThP4ePOf2KbEynZlHG
-	6Jsi9EPHt4xJsjVS5fcCLZt7mAHYEiGWLRLxLJY8mqk2x9RkqnPqrt4uF/wpLe4xHX1XIt5+jS2
-	2PYusVwuQRKONbZTk2Pa6K5DHvGJ76xLCdp2/5rrnKYFg4l1KY8iOkEEz8a699ONck2HfZT5tKh
-	V7+ZceCs8/S/c0lbW10vKppFaiTTnythjdz7ByRdHMKEzI7KanOriBdx5SED2eQOaAw==
-X-Received: by 2002:a17:90b:3c09:b0:3b4:1bf1:988a with SMTP id 98e67ed59e1d1-3b5e063e237mr1386288a91.55.1796383452920;
-        Fri, 04 Dec 2026 03:24:12 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm9273523a91.15.2026.12.04.03.24.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:24:12 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Sheetal <sheetal@nvidia.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Kees Cook <kees+treewide@kernel.org>,
-	u.kleine-koenig@baylibre.com,
-	Danilo Krummrich <dakr@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Piyush Patle <piyushpatle228@gmail.com>,
-	Chen Ni <nichen@iscas.ac.cn>,
-	HyeongJun An <sammiee5311@gmail.com>,
-	Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-tegra@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 11/11] ASoC: tegra: tegra210_sfc: Use devm_pm_runtime_enable()
-Date: Fri,  4 Dec 2026 18:22:20 +0700
-Message-ID: <20261204112220.63695-12-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
-References: <20261204112220.63695-1-phucduc.bui@gmail.com>
+        d=1e100.net; s=20260707; t=1796383460; x=1796988260;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=s+Qbu+mLNV99Z6WbC29woLi+9kaKGh01ZvH3DPdwTLM=;
+        b=r8IFqvBnWRs7yOd5ZABspAluQIPS2ubPlnVE8P0cT1pLvkYZnVj5yKtYDzhz5OYJkP
+         gBYiDiYkGbyERoM3c/Of9ODCeDwqpHoiReLhrPdjd/xvUqNwUcRYG0wk7SBBIzhf22zM
+         4r7RrMuL4/l8sFB0EL7nN2UPyK0cjefZjI3T0svtc59GX7H7KMj2+orseWAyVZ+XILhL
+         UJFrvVK1i8PeiZBj8IAhORfLW/wzTFwzOafF9r/vKuWtRsxpLcdCpcjAoRcGY6vojYzR
+         sMPOtZGWDptnjUgMDprswexl1QoNwcdu5e6ix/u/+qAk7dX+EygQrucB/eis3/pNJUYk
+         GtAA==
+X-Forwarded-Encrypted: i=1; AL+hErHshXs0lS/itJfC9FEwTtfoC8/+tOwPO6QItMm85Nk7nktIBQVWTHjylZ3Sp3Mixd65jDdAQqxKQv4f2H8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+q7mVR1qldGE4bq//vWITaqupXxmbUPcFqdU5jaygtf1zOPIi3
+	EWGLdV067HWiCeX/Fvh0loDiGx75SCp3hepvrVvuDMMHJGNaENwVYD2UEA/yQpyKIcVCf3ZdO08
+	I4h79bz1HsNEb4QFG83BiKnTJJj9ylVH3JLH23o0tPQ==
+X-Gm-Gg: AZFdTZcuVohnGaQ20AoxvJbgNrUH8wOYV1MRaijS7EZ2ZvtQ+fHyZwDeUqwbtT7BZ32
+	3Gp/8SLjv1rpfHJi8K6SR+z5smhrO+p1PYlwHMXIkzmWHVK8efwDEFlA3ICXWTM+ZZWJOxQNKeD
+	SH2dj4Qxo7V9V5f6KEmkpYXXmEexW5fi8GVaDPST/slA0N3ycVb9NMLPBHV0AZOjZIFaF9jBuQt
+	jQVzIB5Q9zlbrDxdA35bS2zckjd4vLqG8QoBX5YhdgKtwkLYITzqkm3es58f/+0Z5FG9TGyf5hZ
+	xBmNdlr4YTLPMX+//fQztKwZggrspkL4Zd6XGMRTNp+ejS55BxWymlrUPfC5l8N/wXqVtv2SVfh
+	QZPNqG8vmJLpJ024wZQ75crzZrfuXrhDu+EY=
+X-Received: by 2002:a05:6a21:6450:b0:3e2:7c10:d465 with SMTP id
+ adf61e73a8af0-41562d15437mr1343002637.83.1796383460293; Fri, 04 Dec 2026
+ 03:24:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,58 +103,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com> <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Date: Fri, 4 Dec 2026 12:24:00 +0100
+X-Gm-Features: Aa3M54plhO-uOHiiH5ok6LFHjCH7U9rZNsdaluBcJR5c-cHU6kcX79Mdpe-ri4w
+Message-ID: <CAFGrd9qc_oQzbhr+FeUABx4x=rK=9EZ7HFk=yrenH-WujUePsw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ulf Hansson <ulfh@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Moudy Ho <moudy.ho@mediatek.com>, Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+On Tuesday, 1 December 2026 14:10:25 CET, Nicolas Frattaroli wrote:
+[...]
+> > On the test board, the value that the firmware
+> > reported stayed within one degree of the average of these sensors.
+>
+> Is any sensor compensation already done as part of the GPUEB firmware?
+> Usually hardware has some factory calibration fused into OTP registers,
+> though I don't know whether that's the case specifically for MT8196.
 
-Replace pm_runtime_enable() with devm_pm_runtime_enable()
-and remove the redundant remove callback.
+The efuse holds calibration data for the GPU sensors: lvts_thermal.c
+documents the GPU bytes, and the ChromeOS LVTS driver reads them. On
+the test board, the calibration registers of the GPU LVTS controller
+are already set with no Linux LVTS driver loaded, and the value that
+the GPUEB reports stays within one degree of the average of the two
+GPU sensors, converted with the efuse reference temperature. Which
+firmware programs that calibration, and whether the GPUEB applies more
+on top, is not documented in what I have.
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- sound/soc/tegra/tegra210_sfc.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+[...]
 
-diff --git a/sound/soc/tegra/tegra210_sfc.c b/sound/soc/tegra/tegra210_sfc.c
-index d86cb2276630..d9e5b5a6fb47 100644
---- a/sound/soc/tegra/tegra210_sfc.c
-+++ b/sound/soc/tegra/tegra210_sfc.c
-@@ -3604,6 +3604,10 @@ static int tegra210_sfc_platform_probe(struct platform_device *pdev)
- 
- 	regcache_cache_only(sfc->regmap, true);
- 
-+	err = devm_pm_runtime_enable(&pdev->dev);
-+	if (err)
-+		return err;
-+
- 	err = devm_snd_soc_register_component(dev, &tegra210_sfc_cmpnt,
- 					      tegra210_sfc_dais,
- 					      ARRAY_SIZE(tegra210_sfc_dais));
-@@ -3611,16 +3615,9 @@ static int tegra210_sfc_platform_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, err,
- 				     "can't register SFC component\n");
- 
--	pm_runtime_enable(&pdev->dev);
--
- 	return 0;
- }
- 
--static void tegra210_sfc_platform_remove(struct platform_device *pdev)
--{
--	pm_runtime_disable(&pdev->dev);
--}
--
- static const struct dev_pm_ops tegra210_sfc_pm_ops = {
- 	RUNTIME_PM_OPS(tegra210_sfc_runtime_suspend,
- 		       tegra210_sfc_runtime_resume, NULL)
-@@ -3634,7 +3631,6 @@ static struct platform_driver tegra210_sfc_driver = {
- 		.pm = pm_ptr(&tegra210_sfc_pm_ops),
- 	},
- 	.probe = tegra210_sfc_platform_probe,
--	.remove = tegra210_sfc_platform_remove,
- };
- module_platform_driver(tegra210_sfc_driver)
- 
--- 
-2.43.0
+> ACK from me for the general approach, as for implementation I haven't
+> looked too closely at it but am wondering whether this also means I messed
+> up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+> having a clock provider driver suckling on an auxiliary bus there. Any
+> thoughts on whether that should be refactored, i.e. if there's a benefit?
 
+A split would not change the DT: an auxiliary device created with
+devm_auxiliary_device_create() shares the node of the gpufreq device,
+so the clock provider would stay on that node. The two clocks only
+report the rate that the GPUEB gives, and the DVFS goes through the
+performance states of the power domain, so the clock driver would only
+hold that read. The benefit would be mostly organisational: the clock
+code would live in drivers/clk and reach the clk maintainers, the same
+way the thermal sensor reaches the thermal ones in this series. If you
+and the maintainers find it worth the churn, I can look at it in a
+separate series after this one.
