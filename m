@@ -1,88 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370752;
-	b=Bk1We0FXcCFzKEqlZ1nQbZ7Ush+WQQ+5iRmpkOjA5Nsvm7v0XtxjIzRGtpIRME4AM97X
-	 PiQeT373ccvMTtpsgabxmdvr8mal8bvCMXT+ohfqiAVNWhVk2vuMBs+HWDL2V0Zq7JTXP
-	 0v4ktq8psRKmo7WeCY1FMfh8IeJxV96DKeoa+5lObCgYx90HgNksRYNV7+soFI3I8c4cL
-	 hgTaxXVxy+NuXOoNopJUD56uyRPbZoap+AjEuy6S7d5t1LiqC5LjpF5VDrgLfRIBtVqx+
-	 bFVYxLCAeRZQ8dUuirAi7SPjrtN7LD6ByXVAbbZnaD/0In26Ln7aFx76j5SZC/7N0wg==
+	t=1796370756;
+	b=bspOMbOMzhqYTHndoBq9AiEY4qqe8u+ebRSRCGxdQzcr4G0cHJort9iTvwfgcxeS43Yg
+	 BQ8xaFHS5NFOg1tffUbWCvIb+iw2gOo++02gZtlK3iXz8Ktr6wSAx1qUXhfbg7Mf0hhbs
+	 ///FN10T5MzJ6J9q5wfZ7rKxBGnz196+V2LowJvQy0mZToQTdqaG+oC7w/CLPqcxWR/5F
+	 6wfklaTMkvRPv9oMbovhHdhohS/iTGBfjQ2Wqj24H+ssIwORV8X7o8kPM8szFbaoL5Qrx
+	 JXzD/7JDEPGhNC+/BaMHFNQ4nIn2YdwM8tFIjYCR/+jjkNsxf6LrDJCXtlKUF7ZXIFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370752;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ehy7mTLbG9WKuJA2ZlSGnhfyEjqBEJlo9TV6GoA6usw=;
-	b=XPCb/ZBUqKxNTnA4oJDMkrmCDQLBsWExiD2gOF1cinka49JLyVv/NqASZ0T/KLcD1SmF
-	 aDdBO7Lppi4YS6ra6xVW6XT3KgISMUYT3OY7WJE+/Di8590IhKhbkkfmX18I2VnKwa81u
-	 QAPI1J+//Ckh9znsjnUaJIfnaEhJD3SlPN2tWtSysM5dEp7daCieL2JcFwPgudLV2vTlX
-	 EGM+WZzHjody8g+AnOENGc/CgxnCs40X2nPJl+M194O85+Y9zyYIZ7hz6Be8TBt2er0Xi
-	 d2y2QAcYvjauMsQlivGPCx3hVSoxsje3TEguoSyHKMYUmATo34lc/NdF4CzpgUAnqkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370756;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=ASp18tLi8NjsdKylvEc6fnQU5RMRG67/gDhfB6ErU08=;
+	b=q2rwBe/Gsn6OFvvXCT3rrKETYdIXImnmA7s4MkFPi8mdebz08C+iyTpEiHpllj0vLqxU
+	 YURrKz0s5y0Ec/HyCBJLuJ5YSBIjLAmDgvdTyRp2180X1WIXl6YmSUL0GEYHwj8QFQ6qy
+	 yy1rkrQt2Xxy/1YgVXZ/yMW8CPlOaqnLZAaoSAbE88khqC2F65pW1O/1tWkl+XYRI3eiC
+	 NNIGJql125IvEcgyhLJWmDG0W1Gis5n4/TZDIsIxq38k2WxSFPqF7FClz2eCpWgCod/Ix
+	 Rg8YBZ2z5o4bD/dbvubdTlV6q2VBe5TbYMiXLdo4wruXWuTikCx6XW86aXkhorv1fgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HaN4SErJ;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="KNBW8/vB";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E92606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E92606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6F3606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE6F3606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HaN4SErJ
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so626264a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 23:52:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796370750; x=1796975550; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ehy7mTLbG9WKuJA2ZlSGnhfyEjqBEJlo9TV6GoA6usw=;
-        b=HaN4SErJZVHoTinlX8HhzVkGENYYxg7HmoB9igOlncOPhx+VKiXiZgOOMNP2rY38si
-         hrPQO9rxJbmPQvBflrpd4/U8e/0BSeWAMgiqVMYvhPllsGX/UOenSyMaYJMAuUPrJUHY
-         /v85PWjD07aANOKvOwPnS3W8Wl8ywajcNpSP0nEPDKs17yDxqndsivJ7WWeMv+Tceo16
-         PCmev8qrcfS4jouHGpVLFcziqBrZRTiqJMsKF3r6oPbApqCtrlpoJsb33xWa/Refx6LB
-         oFrTXYeki01kcK7pIecwQElftriJx+LMpxjeqNm43KlKvb+KyySpGnBdcIXRFvbKmUju
-         1Qnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370750; x=1796975550;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ehy7mTLbG9WKuJA2ZlSGnhfyEjqBEJlo9TV6GoA6usw=;
-        b=x8H5rVUkXia9n+QvRLkLLQWZmVe9FHfpledmmB9EMJUG2AgN/AVOu8LX+3pqKy+SPN
-         OQNEKdwsCQz8sPf4qlu0vpQdEWFoTmnDzU30W3rP+DeAEfoeUlWVurOrUPTUo/Qs+iqn
-         y2vFUxtTNhyQQ0BT8sXER+ySSrOQsmRgmU0+JLbJkJ+TIzxjc8wn34jQ88H+F0hUrzSY
-         RDRY0z/qhJq2XgIiPiGNV5qRG4RH65QcLYce6wIDEt9kcyPBPqqyx9x6LCEbBEw7UMm8
-         i81LsYFJ3VQlXQzM1t2zPdd/romGqV1Uvqe56A5WJvdycgtWruQF2Jp0CWtyWthLGDcP
-         1QwQ==
-X-Forwarded-Encrypted: i=1; AL+hErF11pVYFXoZievUBnesAG+I5AVjn6Fgc8yGPvf1VPiiZW2Z/Rmpjm+PFmlLvwLA2wYE4u+budQCchOvUXg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ibai9P+LypzRYHzg95fA8JlhU91cL0EOzpoFcVKf8D1jh0v2x
-	Ov3fu/XVlDW5I4TvBEnOzppIZjIPO2auTcAUmK497G8DMb2KpSVtaFXCAs1TiSqf9FA=
-X-Gm-Gg: AZFdTZfj8N0VPHC/EiUlgF04wYJP42zQjeAS//h9Le3YjZoovqecwQBLVCtxzYR1T51
-	oD4dkVP96FmTlSdxhXS7V//3q3LXk3LRfsDp1zqdNGnRJmuSmhTCdtn9i0l++Npaa7Q3GPQvOjR
-	ZZDuWh3OHwDNS8/rMJQFdxjjPrbZdDXwtuNddRUvUiDUO6kfXzMkbwkZESQmD00f6+lf2PR/4CF
-	Xu9HFs6A+XSpMdFU919qAHBopmc+LZT5pzl63GLVrZ1W+197var1nZHzpt4PlHnqWoXR7U+GoQz
-	J5pKCHFOvaFFC6nDCPw9dyjk7aeZKxuWpurcAie6vukZQdjyKM60RVKei9ZhMivAdiWi7UUM5eK
-	B827+/B9WIb/Er/Yhc+jASjNEkK9jVgQnIO4M/uy1O/7AOLynd46kcXgZ0w2gwT+IxOZCBgjr4i
-	V0KT5dXKlTUHAT8OObvCaFRo3Qh+8ErI7Lnf5l2y3GjlbmI2RD3+J1G1VNfxX4z0X6O2fiYgZe6
-	xAGlF2VL1O3/62qPiFAQWWtllxUpyN134bobCoq2T0UjAdfANcC3PcJD7BsVDaGQv0GQUdei6Pj
-	qgrQAGagk5nRmimDRswN
-X-Received: by 2002:a05:6402:1f8f:b0:6b5:7fe8:5275 with SMTP id 4fb4d7f45d1cf-6bcc1d221d4mr763522a12.38.1796370750056;
-        Thu, 03 Dec 2026 23:52:30 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc55a47sm2568154a91.13.2026.12.03.23.52.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 23:52:29 -0800 (PST)
-Message-ID: <f86f4c2f-74ce-477b-a68e-376350b4c444@suse.com>
-Date: Fri, 4 Dec 2026 18:22:20 +1030
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KNBW8/vB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AS
+	p18tLi8NjsdKylvEc6fnQU5RMRG67/gDhfB6ErU08=; b=KNBW8/vBxmP2xr5jEd
+	cpiSEjzav49RF1/I/7k4sBGnl4mU9CrizTns9Jt7jzlgP15H8k/YjSSRwsgS5TNY
+	EQLsYxgCUh4FP9GNp2XEvvW9Hltq0Wy/0wZ9ehHh80jhBeLt+n2mjYRl/dgfjWnc
+	RSCuJ4AKPSgI3Lhg0C6S4wmLc=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV08acRJrRs_IJw--.14810S3;
+	Fri, 04 Dec 2026 15:51:56 +0800 (CST)
+From: Xuewen Wang <wangxuewen_ky@163.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Xuewen Wang <wangxuewen@kylinos.cn>
+Subject: [PATCH v7 17/31] ntfs: report inode metadata and eviction cleanup errors
+Date: Fri,  4 Dec 2026 15:49:10 +0800
+Message-Id: <20261204074924.3927421-18-wangxuewen_ky@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
+References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,296 +65,647 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] btrfs: re-attach folio private when a released
- folio gets dirtied
-To: listout@listout.xyz, David Sterba <dsterba@suse.com>,
- linux-btrfs@vger.kernel.org
-Cc: Qu Wenruo <quwenruo.btrfs@gmx.com>, Chris Mason <mason@kernel.org>,
- clm@fb.com, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com,
- peterx@redhat.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- syzkaller-bugs@googlegroups.com,
- syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com,
- Brahmajit Das <bdas@suse.de>
-References: <20261203133059.2193197-1-listout@listout.xyz>
- <20261204063235.1033893-1-listout@listout.xyz>
- <20261204063235.1033893-3-listout@listout.xyz>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261204063235.1033893-3-listout@listout.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgCnV08acRJrRs_IJw--.14810S3
+X-Coremail-Antispam: 1Uf129KBjvAXoWfCw47CF4UWw43KFyDAw47Jwb_yoW8tr4UZo
+	W3Ars0vwnY9w1Yyw4jk3WfAasxZa1DCw4rJry5ArsFyFs7X3yqqw4fG347Xay7u3yFgrs0
+	qa4xJFs5JFs7Jr95n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4E73WDUUUUU
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbC8B3Cq2sScR3aUwAA3Y
 
+From: Xuewen Wang <wangxuewen@kylinos.cn>
 
+Report corrupt inode metadata, stale extent references and missing
+required attributes as EFSCORRUPTED. During FILE_NAME synchronization,
+report missing index entries. Also report unused parents unless the
+child is being deleted. Retain best-effort parent lookup handling.
 
-在 2026/12/4 17:02, listout@listout.xyz 写道:
-> From: Brahmajit Das <bdas@suse.de>
-> 
-> syzbot reported an assertion failure in wait_subpage_spinlock():
-> 
->    assertion failed: folio_test_private(folio) && folio_get_private(folio),
->    in fs/btrfs/inode.c:7616
->    kernel BUG at fs/btrfs/inode.c:7616!
->    Call Trace:
->     btrfs_invalidate_folio+0x26e/0xc50
->     extent_writepage fs/btrfs/extent_io.c:2058 [inline]
->     extent_write_cache_pages fs/btrfs/extent_io.c:2843 [inline]
->     btrfs_writepages+0x129f/0x28c0
->     do_writepages+0x338/0x560
->     filemap_fdatawrite_range+0x1ef/0x2f0
->     btrfs_start_ordered_extent_nowriteback+0x305/0x6e0
->     btrfs_page_mkwrite+0x856/0x1a40
->     ...
->     __gup_longterm_locked+0x1032/0x15c0
->     ...
->     blkdev_direct_IO+0x121d/0x17b0
->     aio_read+0x33a/0x4d0
-> 
-> The program does an O_DIRECT read into a MAP_SHARED mapping of a btrfs
-> file, while the same file is being truncated.
-> 
-> A dirty folio of a btrfs data inode is expected to have folio::private,
-> but a folio can lose it while it stays in the page cache and is pinned
-> by an in-flight O_DIRECT read, e.g.:
-> 
->    truncate_inode_partial_folio()
->      folio_invalidate(folio, offset, length)
->        btrfs_invalidate_folio()
->          btrfs_release_folio()          /* folio is clean */
->            __btrfs_release_folio()
->              clear_folio_extent_mapped()
->      folio_split_or_unmap()
->        folio_split()                    /* fails, the folio is pinned */
-> 
-> or from any failed large folio split, as __folio_freeze_split_file()
-> calls filemap_release_folio() before folio_ref_freeze().
-> 
-> When the read completes, the folio is re-dirtied without notifying the
-> fs:
-> 
->    bio_release_pages()
->      folio_mark_dirty_lock()
->        btrfs_data_dirty_folio()
->          filemap_dirty_folio()
-> 
-> If the folio is beyond EOF by then, btrfs_data_dirty_folio() does not
-> touch any btrfs state, and the next writeback calls folio_invalidate()
-> on a folio without private, triggering the above ASSERT() in the
-> bs < folio size case.  If the folio straddles EOF,
-> btrfs_folio_set_fixup_dirty() dereferences the NULL folio private
-> instead.
-> 
-> Fix it by re-attaching the folio private in btrfs_data_dirty_folio()
-> if it is missing, the same way iomap_dirty_folio() allocates its
-> per-folio state, with GFP_NOFS | __GFP_NOFAIL.  This is safe because a
-> folio only loses its private while it is clean, and a clean folio has
-> no writable PTEs, so the atomic callers of ->dirty_folio() that hold
-> the PTE lock never see such a folio.  The bio path above dirties folios
-> from process context, as bio_check_pages_dirty() defers to a workqueue.
-> 
-> The folio was only released, not invalidated, so it can still be
-> uptodate.  The new folio state starts with an empty uptodate bitmap, so
-> sync it with the folio flag there.
-> 
-> Note: syzbot has no reproducer for this issue.  The fix was only build
-> tested, the race has not been reproduced locally.
-> 
-> This patch was written with the help of an AI coding assistant (Claude),
-> from the syzbot report, console log and review feedback.
+Use volume reports for deletion and eviction cleanup. Report failed
+attribute walks even on ENOMEM: deletion still frees the MFT records and
+may leave unvisited allocations behind.
 
-The last two paragraphs look unnecessary to me, and upstream no longer 
-require LLM disclosure.
+At eviction, report dirty base records that the final write failed to
+save, using its errno or EIO if none was returned. Also report discarded
+dirty runlists and extent records. Normal writeback keeps its ENOMEM
+retry behavior; after SB_ACTIVE is cleared, only volume state is updated.
 
-LLM is almost unavoidable these days, but as long as the LLM and you can 
-explain the bug and fix well, I think it's fine.
+Do not repeat errors already reported by attribute lookup or an attribute
+inode loader, including STANDARD_INFORMATION lookup during writeback.
+Leave mapping-pairs corruption reports to the update path. Leave missing
+MFT runlist reports to the block mapper for both base and extent records.
+Keep reports for missing required attributes and locally detected
+corruption, including FILE_NAME checks for extended system files.
 
-I can remove the paragraphs at merge time, and since it looks good to me 
-now:
+Pass report ownership through both checks for extended system files.
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+---
+Changes in v7:
+Remove obsolete metadata signal-error handling. Avoid repeating lookup
+errors in inode, attribute and index loaders, and preserve reports for
+missing required attributes and locally detected corruption. Report
+attribute-list I/O failures in load_attribute_list().
 
-But I'll wait for more feedback, as I'm not an expert on MM, although I 
-trust iomap as the example to follow, feedback from MM people are always 
-appreciated.
+Track report ownership in inode writeback so STANDARD_INFORMATION
+lookup failures are not reported twice; retain the missing-attribute
+report and ENOMEM redirty behavior.
 
-Thanks,
-Qu
+Leave missing MFT runlist reports to the block mapper in both base and
+extent writeback; preserve its errno without a duplicate file report.
 
-> 
-> Reported-by: syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=d6f123d4060990f0f3ff
-> Fixes: 0680cbbf39ca ("btrfs: trigger cow fixup via dirty_folio()")
-> Signed-off-by: Brahmajit Das <bdas@suse.de>
-> ---
-> 
-> Notes:
->      v4:
->      - Allocate with GFP_NOFS | __GFP_NOFAIL like iomap_dirty_folio(), and
->        drop the GFP_NOWAIT failure handling and the extent_writepage()
->        fallback (Qu)
->      - Sync the uptodate bitmap in btrfs_data_dirty_folio() instead of in
->        btrfs_attach_folio_state(), dropping v3 patch 2 (Qu)
->      - v3: https://lore.kernel.org/linux-btrfs/20261203133059.2193197-1-listout@listout.xyz/
->      
->      v3:
->      - Split into a series (Sashiko AI review)
->      - v2: https://lore.kernel.org/linux-btrfs/20261202041853.4184717-1-listout@listout.xyz/
->      
->      v2:
->      - Re-attach the folio private in btrfs_data_dirty_folio() (Qu)
->      - v1: https://lore.kernel.org/linux-btrfs/20261130182637.468143-1-listout@listout.xyz/
-> 
->   fs/btrfs/extent_io.c | 13 ++++++++++---
->   fs/btrfs/extent_io.h |  1 +
->   fs/btrfs/inode.c     | 23 +++++++++++++++++++++++
->   fs/btrfs/subpage.c   |  5 +++--
->   fs/btrfs/subpage.h   |  3 ++-
->   5 files changed, 39 insertions(+), 6 deletions(-)
-> 
-> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-> index 9dded5c670de..9fc36215febf 100644
-> --- a/fs/btrfs/extent_io.c
-> +++ b/fs/btrfs/extent_io.c
-> @@ -923,11 +923,12 @@ static int attach_extent_buffer_folio(struct extent_buffer *eb,
->   		folio_attach_private(folio, prealloc);
->   	else
->   		/* Do new allocation to attach subpage */
-> -		ret = btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_METADATA);
-> +		ret = btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_METADATA,
-> +					       GFP_NOFS);
->   	return ret;
->   }
->   
-> -int set_folio_extent_mapped(struct folio *folio)
-> +int set_folio_extent_mapped_gfp(struct folio *folio, gfp_t gfp)
->   {
->   	struct btrfs_fs_info *fs_info;
->   
-> @@ -939,12 +940,18 @@ int set_folio_extent_mapped(struct folio *folio)
->   	fs_info = folio_to_fs_info(folio);
->   
->   	if (btrfs_is_subpage(fs_info, folio))
-> -		return btrfs_attach_folio_state(fs_info, folio, BTRFS_SUBPAGE_DATA);
-> +		return btrfs_attach_folio_state(fs_info, folio,
-> +						BTRFS_SUBPAGE_DATA, gfp);
->   
->   	folio_attach_private(folio, (void *)EXTENT_FOLIO_PRIVATE);
->   	return 0;
->   }
->   
-> +int set_folio_extent_mapped(struct folio *folio)
-> +{
-> +	return set_folio_extent_mapped_gfp(folio, GFP_NOFS);
-> +}
-> +
->   void clear_folio_extent_mapped(struct folio *folio)
->   {
->   	struct btrfs_fs_info *fs_info;
-> diff --git a/fs/btrfs/extent_io.h b/fs/btrfs/extent_io.h
-> index c55b37cb24b7..1da7606efaad 100644
-> --- a/fs/btrfs/extent_io.h
-> +++ b/fs/btrfs/extent_io.h
-> @@ -285,6 +285,7 @@ int btrfs_writepages(struct address_space *mapping, struct writeback_control *wb
->   int btree_writepages(struct address_space *mapping, struct writeback_control *wbc);
->   void btrfs_btree_wait_writeback_range(struct btrfs_fs_info *fs_info, u64 start, u64 end);
->   void btrfs_readahead(struct readahead_control *rac);
-> +int set_folio_extent_mapped_gfp(struct folio *folio, gfp_t gfp);
->   int set_folio_extent_mapped(struct folio *folio);
->   void clear_folio_extent_mapped(struct folio *folio);
->   
-> diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-> index 95c9530554d0..5d598d143880 100644
-> --- a/fs/btrfs/inode.c
-> +++ b/fs/btrfs/inode.c
-> @@ -10739,6 +10739,29 @@ static bool btrfs_data_dirty_folio(struct address_space *mapping,
->   				    round_up(i_size_read(&inode->vfs_inode),
->   					     fs_info->sectorsize));
->   
-> +	/*
-> +	 * The folio may have lost its private while it stayed in the page
-> +	 * cache, e.g. btrfs_release_folio() from a partial invalidation or
-> +	 * from a failed large folio split, while it was pinned by GUP.  When
-> +	 * the pin is released, the folio is dirtied through here, so
-> +	 * re-attach the private, as every dirty folio is expected to have it.
-> +	 *
-> +	 * Like iomap_dirty_folio(), use __GFP_NOFAIL.  A folio can only lose
-> +	 * its private while it is clean, and a clean folio has no writable
-> +	 * PTEs, so we are never called here for such a folio from the atomic
-> +	 * callers that hold the PTE lock.
-> +	 *
-> +	 * The folio was only released, not invalidated, so it can still be
-> +	 * uptodate.  The new folio state starts with an empty uptodate
-> +	 * bitmap, so sync it with the folio flag.
-> +	 */
-> +	if (unlikely(!folio_test_private(folio))) {
-> +		set_folio_extent_mapped_gfp(folio, GFP_NOFS | __GFP_NOFAIL);
-> +		if (folio_test_uptodate(folio))
-> +			btrfs_folio_set_uptodate(fs_info, folio, page_start,
-> +						 folio_size(folio));
-> +	}
-> +
->   	if (range_end > page_start)
->   		btrfs_folio_set_fixup_dirty(fs_info, folio, page_start,
->   					    range_end - page_start);
-> diff --git a/fs/btrfs/subpage.c b/fs/btrfs/subpage.c
-> index ebf18efe1ea3..c779bf4771b9 100644
-> --- a/fs/btrfs/subpage.c
-> +++ b/fs/btrfs/subpage.c
-> @@ -36,7 +36,8 @@
->    */
->   
->   int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
-> -			     struct folio *folio, enum btrfs_folio_type type)
-> +			     struct folio *folio, enum btrfs_folio_type type,
-> +			     gfp_t gfp)
->   {
->   	struct btrfs_folio_state *bfs;
->   
-> @@ -59,7 +60,7 @@ int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
->   	if (type == BTRFS_SUBPAGE_DATA && !btrfs_is_subpage(fs_info, folio))
->   		return 0;
->   
-> -	bfs = btrfs_alloc_folio_state(fs_info, folio_size(folio), type, GFP_NOFS);
-> +	bfs = btrfs_alloc_folio_state(fs_info, folio_size(folio), type, gfp);
->   	if (IS_ERR(bfs))
->   		return PTR_ERR(bfs);
->   
-> diff --git a/fs/btrfs/subpage.h b/fs/btrfs/subpage.h
-> index 9b106a73d682..83e758af4e4e 100644
-> --- a/fs/btrfs/subpage.h
-> +++ b/fs/btrfs/subpage.h
-> @@ -104,7 +104,8 @@ static inline bool btrfs_is_subpage(const struct btrfs_fs_info *fs_info,
->   }
->   
->   int btrfs_attach_folio_state(const struct btrfs_fs_info *fs_info,
-> -			     struct folio *folio, enum btrfs_folio_type type);
-> +			     struct folio *folio, enum btrfs_folio_type type,
-> +			     gfp_t gfp);
->   void btrfs_detach_folio_state(const struct btrfs_fs_info *fs_info, struct folio *folio,
->   			      enum btrfs_folio_type type);
->   
+Leave mapping-pairs corruption reports to the update path without
+repeating them at the writeback exit; preserve errno and ENOMEM retry.
+
+Validation:
+- One-shot STANDARD_INFORMATION corruption: fsync EUCLEAN, one report.
+- Missing required attribute reports once; healthy fsync is silent.
+- One-shot missing MFT runlist: fsync EUCLEAN, one report; healthy silent.
+- One-shot malformed nonresident DATA: fsync EUCLEAN, one report.
+- Missing required DATA reports once; healthy buffered writes are silent.
+Pass report ownership through the added early $Extend classification call.
+
+ fs/ntfs/attrib.c |   4 +-
+ fs/ntfs/inode.c  | 186 ++++++++++++++++++++++++++++++++++-------------
+ 2 files changed, 138 insertions(+), 52 deletions(-)
+
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 9ab530d711a0..b8c6fff40349 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1185,8 +1185,8 @@ int load_attribute_list(struct ntfs_inode *base_ni, u8 *al_start, const s64 size
+ 
+ 	read = ntfs_inode_attr_pread(attr_vi, 0, size, al_start);
+ 	if (read != size) {
+-		if (read >= 0)
+-			report_err = -EFSCORRUPTED;
++		if (read >= 0 || read == -EIO)
++			report_err = read < 0 ? (int)read : -EFSCORRUPTED;
+ 		iput(attr_vi);
+ 		ntfs_error(base_ni->vol->sb,
+ 			   "Failed to read attribute list, mft = %llu",
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index ab18aeea5654..9e700cdfb14c 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -391,8 +391,10 @@ static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
+ 	int err = 0;
+ 
+ 	actx = ntfs_attr_get_search_ctx(ni, NULL);
+-	if (IS_ERR(actx))
++	if (IS_ERR(actx)) {
++		ntfs_report_metadata_error(ni->vol, PTR_ERR(actx));
+ 		return PTR_ERR(actx);
++	}
+ 	WARN_ON(actx->mrec->link_count != 0);
+ 
+ 	/**
+@@ -402,9 +404,11 @@ static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
+ 	 */
+ 	if (NInoRunlistDirty(ni)) {
+ 		err = ntfs_cluster_free_from_rl(ni->vol, ni->runlist.rl);
+-		if (err)
++		if (err) {
++			ntfs_report_metadata_error(ni->vol, err);
+ 			ntfs_error(sb,
+ 					"Failed to free clusters. Leaving inconsistent metadata.\n");
++		}
+ 	}
+ 
+ 	while ((err = ntfs_attrs_walk(actx)) == 0) {
+@@ -417,19 +421,27 @@ static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
+ 					&new_rl_count);
+ 			if (IS_ERR(rl)) {
+ 				err = PTR_ERR(rl);
++				ntfs_report_metadata_error(ni->vol,
++							   err == -ENOMEM ? err : -EFSCORRUPTED);
+ 				ntfs_error(sb,
+ 					   "Failed to decompress runlist. Leaving inconsistent metadata.\n");
+ 				continue;
+ 			}
+ 
+ 			err = ntfs_cluster_free_from_rl(ni->vol, rl);
+-			if (err)
++			if (err) {
++				ntfs_report_metadata_error(ni->vol, err);
+ 				ntfs_error(sb,
+ 					   "Failed to free attribute clusters. Leaving inconsistent metadata.\n");
++			}
+ 			kvfree(rl);
+ 		}
+ 	}
+ 
++	/* The caller frees the MFT records even if enumeration ran out of memory. */
++	if (err == -ENOMEM)
++		ntfs_report_metadata_error(ni->vol, err);
++
+ 	ntfs_release_dirty_clusters(ni->vol, ni->i_dealloc_clusters);
+ 	ntfs_attr_put_search_ctx(actx);
+ 	return err;
+@@ -587,6 +599,7 @@ inline struct ntfs_inode *ntfs_new_extent_inode(struct super_block *sb,
+ /*
+  * ntfs_is_extended_system_file - check if a file is in the $Extend directory
+  * @ctx:	initialized attribute search context
++ * @vol_err:	cleared when a lookup error has already been reported
+  *
+  * Search all file name attributes in the inode described by the attribute
+  * search context @ctx and check if any of the names are in the $Extend system
+@@ -599,7 +612,8 @@ inline struct ntfs_inode *ntfs_new_extent_inode(struct super_block *sb,
+  *	   0: file is not in $Extend directory
+  *    -errno: failed to determine if the file is in the $Extend directory
+  */
+-static int ntfs_is_extended_system_file(struct ntfs_attr_search_ctx *ctx)
++static int ntfs_is_extended_system_file(struct ntfs_attr_search_ctx *ctx,
++					bool *vol_err)
+ {
+ 	int nr_links, err;
+ 
+@@ -627,22 +641,22 @@ static int ntfs_is_extended_system_file(struct ntfs_attr_search_ctx *ctx)
+ err_corrupt_attr:
+ 			ntfs_error(ctx->ntfs_ino->vol->sb,
+ 					"Corrupt file name attribute. You should run chkdsk.");
+-			return -EIO;
++			return -EFSCORRUPTED;
+ 		}
+ 		if (attr->non_resident) {
+ 			ntfs_error(ctx->ntfs_ino->vol->sb,
+ 					"Non-resident file name. You should run chkdsk.");
+-			return -EIO;
++			return -EFSCORRUPTED;
+ 		}
+ 		if (attr->flags) {
+ 			ntfs_error(ctx->ntfs_ino->vol->sb,
+ 					"File name with invalid flags. You should run chkdsk.");
+-			return -EIO;
++			return -EFSCORRUPTED;
+ 		}
+ 		if (!(attr->data.resident.flags & RESIDENT_ATTR_IS_INDEXED)) {
+ 			ntfs_error(ctx->ntfs_ino->vol->sb,
+ 					"Unindexed file name. You should run chkdsk.");
+-			return -EIO;
++			return -EFSCORRUPTED;
+ 		}
+ 		file_name_attr = (struct file_name_attr *)((u8 *)attr +
+ 				le16_to_cpu(attr->data.resident.value_offset));
+@@ -670,12 +684,14 @@ err_corrupt_attr:
+ 			return 1;	/* YES, it's an extended system file. */
+ 		}
+ 	}
+-	if (unlikely(err != -ENOENT))
++	if (unlikely(err != -ENOENT)) {
++		*vol_err = false;
+ 		return err;
++	}
+ 	if (unlikely(nr_links)) {
+ 		ntfs_error(ctx->ntfs_ino->vol->sb,
+ 			"Inode hard link count doesn't match number of name attributes. You should run chkdsk.");
+-		return -EIO;
++		return -EFSCORRUPTED;
+ 	}
+ 	return 0;	/* NO, it is not an extended system file. */
+ }
+@@ -838,6 +854,8 @@ static int ntfs_read_locked_inode(struct inode *vi)
+ 	err = ntfs_attr_lookup(AT_STANDARD_INFORMATION, NULL, 0, 0, 0, NULL, 0,
+ 			ctx);
+ 	if (unlikely(err)) {
++		/* Lookup reports failures; only absence is diagnosed here. */
++		vol_err = err == -ENOENT;
+ 		if (err == -ENOENT)
+ 			ntfs_error(vi->i_sb, "$STANDARD_INFORMATION attribute is missing.");
+ 		goto unm_err_out;
+@@ -878,6 +896,7 @@ static int ntfs_read_locked_inode(struct inode *vi)
+ 	err = ntfs_attr_lookup(AT_ATTRIBUTE_LIST, NULL, 0, 0, 0, NULL, 0, ctx);
+ 	if (err) {
+ 		if (unlikely(err != -ENOENT)) {
++			vol_err = false;
+ 			ntfs_error(vi->i_sb, "Failed to lookup attribute list attribute.");
+ 			goto unm_err_out;
+ 		}
+@@ -931,6 +950,7 @@ static int ntfs_read_locked_inode(struct inode *vi)
+ 			/* Now load the attribute list. */
+ 			err = load_attribute_list(ni, ni->attr_list, ni->attr_list_size);
+ 			if (err) {
++				vol_err = err != -EFSCORRUPTED && err != -EIO;
+ 				ntfs_error(vi->i_sb, "Failed to load attribute list attribute.");
+ 				goto unm_err_out;
+ 			}
+@@ -957,12 +977,13 @@ skip_attr_list_load:
+ 		if (err)
+ 			goto unm_err_out;
+ 	} else if (err != -ENOENT) {
++		vol_err = false;
+ 		goto unm_err_out;
+ 	}
+ 
+ 	/* Classify $Extend children regardless of their data or index layout. */
+ 	if (ni->mft_no >= FILE_first_user) {
+-		err = ntfs_is_extended_system_file(ctx);
++		err = ntfs_is_extended_system_file(ctx, &vol_err);
+ 		if (err < 0)
+ 			goto unm_err_out;
+ 		if (err > 0)
+@@ -1019,6 +1040,7 @@ view_index_meta:
+ 		err = ntfs_attr_lookup(AT_INDEX_ROOT, name, name_len, CASE_SENSITIVE,
+ 				0, NULL, 0, ctx);
+ 		if (unlikely(err)) {
++			vol_err = err == -ENOENT;
+ 			if (err == -ENOENT)
+ 				ntfs_error(vi->i_sb, "$INDEX_ROOT attribute is missing.");
+ 			goto unm_err_out;
+@@ -1153,6 +1175,7 @@ view_index_meta:
+ 			vi->i_size = ni->initialized_size =
+ 					ni->allocated_size = 0;
+ 			if (err != -ENOENT) {
++				vol_err = false;
+ 				ntfs_error(vi->i_sb, "Failed to lookup $DATA attribute.");
+ 				goto unm_err_out;
+ 			}
+@@ -1171,7 +1194,7 @@ view_index_meta:
+ 			 * name of this inode from the mft record as the name
+ 			 * contains the back reference to the parent directory.
+ 			 */
+-			extend_sys = ntfs_is_extended_system_file(ctx);
++			extend_sys = ntfs_is_extended_system_file(ctx, &vol_err);
+ 			if (extend_sys > 0) {
+ 				if (m->flags & MFT_RECORD_IS_VIEW_INDEX) {
+ 					if (extend_sys == 2) {
+@@ -1348,19 +1371,18 @@ no_data_attr_special_case:
+ 	ntfs_debug("Done.");
+ 	return 0;
+ unm_err_out:
+-	if (!err)
+-		err = -EIO;
++	if (!err || (err == -ENOENT && vol_err))
++		err = -EFSCORRUPTED;
+ 	if (ctx)
+ 		ntfs_attr_put_search_ctx(ctx);
+ 	if (m)
+ 		unmap_mft_record(ni);
+ err_out:
+-	if (err != -EOPNOTSUPP && err != -ENOMEM &&
+-	    err != -EINTR && err != -ERESTARTSYS && vol_err == true) {
++	if (err != -EOPNOTSUPP && err != -ENOMEM && vol_err) {
+ 		ntfs_error(vol->sb,
+ 			"Failed with error code %i.  Marking corrupt inode 0x%llx as bad.  Run chkdsk.",
+ 			err, ni->mft_no);
+-		NVolSetErrors(vol);
++		ntfs_report_file_metadata_error(vi, err);
+ 	}
+ 	return err;
+ }
+@@ -1394,6 +1416,7 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+ 	struct attr_record *a;
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	int err = 0;
++	bool report_error = true;
+ 	u32 ic;
+ 
+ 	ntfs_debug("Entering for i_ino 0x%llx.", ni->mft_no);
+@@ -1431,8 +1454,10 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+ 	ic = ntfs_inode_is_named_stream(ni) ? IGNORE_CASE : CASE_SENSITIVE;
+ 	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+ 			ic, 0, NULL, 0, ctx);
+-	if (unlikely(err))
++	if (unlikely(err)) {
++		report_error = false;
+ 		goto unm_err_out;
++	}
+ 	a = ctx->attr;
+ 	if (ntfs_inode_is_named_stream(ni)) {
+ 		__le16 *disk_name = (__le16 *)((u8 *)a +
+@@ -1607,19 +1632,19 @@ static int ntfs_read_locked_attr_inode(struct inode *base_vi, struct inode *vi)
+ 
+ unm_err_out:
+ 	if (!err)
+-		err = -EIO;
++		err = -EFSCORRUPTED;
+ 	if (ctx)
+ 		ntfs_attr_put_search_ctx(ctx);
+ 	unmap_mft_record(base_ni);
+ err_out:
+-	if (err != -ENOENT && err != -EINTR && err != -ERESTARTSYS)
++	if (err != -ENOENT)
+ 		ntfs_error(vol->sb,
+ 			"Failed with error code %i while reading attribute inode (mft_no 0x%llx, type 0x%x, name_len %i).  Marking corrupt inode and base inode 0x%llx as bad.  Run chkdsk.",
+ 			err, ni->mft_no, ni->type, ni->name_len,
+ 			base_ni->mft_no);
+-	if (err != -ENOENT && err != -ENOMEM &&
+-	    err != -EINTR && err != -ERESTARTSYS)
+-		NVolSetErrors(vol);
++	if (report_error && err != -ENOENT && err != -ENOMEM &&
++	    err != -EOPNOTSUPP)
++		ntfs_report_file_metadata_error(base_vi, err);
+ 	return err;
+ }
+ 
+@@ -1666,6 +1691,7 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi, struct inode *vi)
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct index_root *ir;
+ 	int err = 0;
++	bool report_error = true;
+ 
+ 	ntfs_debug("Entering for i_ino 0x%llx.", ni->mft_no);
+ 	lockdep_assert_held(&base_ni->mrec_lock);
+@@ -1697,6 +1723,7 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi, struct inode *vi)
+ 	err = ntfs_attr_lookup(AT_INDEX_ROOT, ni->name, ni->name_len,
+ 			CASE_SENSITIVE, 0, NULL, 0, ctx);
+ 	if (unlikely(err)) {
++		report_error = err == -ENOENT;
+ 		if (err == -ENOENT)
+ 			ntfs_error(vi->i_sb, "$INDEX_ROOT attribute is missing.");
+ 		goto unm_err_out;
+@@ -1770,8 +1797,9 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi, struct inode *vi)
+ 			m = NULL;
+ 			ctx = NULL;
+ 			goto skip_large_index_stuff;
+-		} else
+-			ntfs_error(vi->i_sb, "Failed to lookup $INDEX_ALLOCATION attribute.");
++		}
++		report_error = false;
++		ntfs_error(vi->i_sb, "Failed to lookup $INDEX_ALLOCATION attribute.");
+ 		goto unm_err_out;
+ 	}
+ 	NInoSetIndexAllocPresent(ni);
+@@ -1827,8 +1855,8 @@ static int ntfs_read_locked_index_inode(struct inode *base_vi, struct inode *vi)
+ 	bvi = ntfs_attr_iget(base_vi, AT_BITMAP, ni->name, ni->name_len);
+ 	if (IS_ERR(bvi)) {
+ 		err = PTR_ERR(bvi);
+-		if (err != -EINTR && err != -ERESTARTSYS)
+-			ntfs_error(vi->i_sb, "Failed to get bitmap attribute.");
++		report_error = err == -ENOENT;
++		ntfs_error(vi->i_sb, "Failed to get bitmap attribute.");
+ 		goto unm_err_out;
+ 	}
+ 	bni = NTFS_I(bvi);
+@@ -1855,8 +1883,10 @@ skip_large_index_stuff:
+ 	 * Make sure the base inode doesn't go away and attach it to the
+ 	 * index inode.
+ 	 */
+-	if (!igrab(base_vi))
++	if (!igrab(base_vi)) {
++		err = -EIO;
+ 		goto unm_err_out;
++	}
+ 	ni->ext.base_ntfs_ino = base_ni;
+ 	ni->nr_extents = -1;
+ 
+@@ -1865,20 +1895,18 @@ skip_large_index_stuff:
+ iput_unm_err_out:
+ 	iput(bvi);
+ unm_err_out:
+-	if (!err)
+-		err = -EIO;
++	if (!err || err == -ENOENT)
++		err = -EFSCORRUPTED;
+ 	if (ctx)
+ 		ntfs_attr_put_search_ctx(ctx);
+ 	if (m)
+ 		unmap_mft_record(base_ni);
+ err_out:
+-	if (err != -EINTR && err != -ERESTARTSYS)
+-		ntfs_error(vi->i_sb,
+-			"Failed with error code %i while reading index inode (mft_no 0x%llx, name_len %i.",
+-			err, ni->mft_no, ni->name_len);
+-	if (err != -EOPNOTSUPP && err != -ENOMEM &&
+-	    err != -EINTR && err != -ERESTARTSYS)
+-		NVolSetErrors(vol);
++	ntfs_error(vi->i_sb,
++		   "Failed with error code %i while reading index inode (mft_no 0x%llx, name_len %i.",
++		   err, ni->mft_no, ni->name_len);
++	if (report_error && err != -EOPNOTSUPP && err != -ENOMEM)
++		ntfs_report_file_metadata_error(base_vi, err);
+ 	return err;
+ }
+ 
+@@ -2450,16 +2478,20 @@ static int ntfs_delete_base_inode(struct ntfs_inode *ni)
+ 	 */
+ 	while (ni->nr_extents) {
+ 		err = ntfs_mft_record_free(ni->vol, *(ni->ext.extent_ntfs_inos));
+-		if (err)
++		if (err) {
++			ntfs_report_metadata_error(ni->vol, err);
+ 			ntfs_error(sb,
+ 				"Failed to free extent MFT record. Leaving inconsistent metadata.\n");
++		}
+ 		ntfs_inode_close(*(ni->ext.extent_ntfs_inos));
+ 	}
+ 
+ 	/* Deallocate base mft record */
+ 	err = ntfs_mft_record_free(ni->vol, ni);
+-	if (err)
++	if (err) {
++		ntfs_report_metadata_error(ni->vol, err);
+ 		ntfs_error(sb, "Failed to free base MFT record. Leaving inconsistent metadata.\n");
++	}
+ 	return err;
+ }
+ 
+@@ -2490,9 +2522,11 @@ void ntfs_evict_big_inode(struct inode *vi)
+ 
+ 	if (NInoDirty(ni)) {
+ 		/* Committing the inode also commits all extent inodes. */
+-		ntfs_commit_inode(vi);
++		int err = __ntfs_write_inode(vi, 1);
+ 
+ 		if (NInoDirty(ni)) {
++			/* Eviction discards the dirty record, so it cannot be retried. */
++			ntfs_report_metadata_error(ni->vol, err ? err : -EIO);
+ 			ntfs_debug("Failed to commit dirty inode 0x%llx.  Losing data!",
+ 				   ni->mft_no);
+ 			NInoClearAttrListDirty(ni);
+@@ -2500,13 +2534,20 @@ void ntfs_evict_big_inode(struct inode *vi)
+ 		}
+ 	}
+ 
++	/* A deferred mapping update can outlive the base record's dirty bit. */
++	if (NInoRunlistDirty(ni))
++		ntfs_report_metadata_error(ni->vol, -EIO);
++
+ 	/* No need to lock at this stage as no one else has a reference. */
+ 	if (ni->nr_extents > 0) {
+ 		int i;
+ 
+ 		for (i = 0; i < ni->nr_extents; i++) {
+-			if (ni->ext.extent_ntfs_inos[i])
++			if (ni->ext.extent_ntfs_inos[i]) {
++				if (NInoDirty(ni->ext.extent_ntfs_inos[i]))
++					ntfs_report_metadata_error(ni->vol, -EIO);
+ 				ntfs_clear_extent_inode(ni->ext.extent_ntfs_inos[i]);
++			}
+ 		}
+ 		ni->nr_extents = 0;
+ 		kvfree(ni->ext.extent_ntfs_inos);
+@@ -2808,11 +2849,15 @@ int ntfs_inode_sync_filename(struct ntfs_inode *ni)
+ 	/* Collect the reparse tag, if any */
+ 	reparse_tag = cpu_to_le32(0);
+ 	if (ni->flags & FILE_ATTR_REPARSE_POINT) {
+-		if (!ntfs_attr_lookup(AT_REPARSE_POINT, NULL,
+-					0, CASE_SENSITIVE, 0, NULL, 0, ctx)) {
++		err = ntfs_attr_lookup(AT_REPARSE_POINT, NULL, 0,
++				       CASE_SENSITIVE, 0, NULL, 0, ctx);
++		if (!err) {
+ 			rpp = (struct reparse_point *)((u8 *)ctx->attr +
+ 					le16_to_cpu(ctx->attr->data.resident.value_offset));
+ 			reparse_tag = rpp->reparse_tag;
++		} else if (err == -ENOENT) {
++			ntfs_report_file_metadata_error(VFS_I(ni),
++							-EFSCORRUPTED);
+ 		}
+ 		ntfs_attr_reinit_search_ctx(ctx);
+ 	}
+@@ -2826,6 +2871,9 @@ int ntfs_inode_sync_filename(struct ntfs_inode *ni)
+ 
+ 		index_vi = ntfs_iget(sb, MREF_LE(fn->parent_directory));
+ 		if (IS_ERR(index_vi)) {
++			if (PTR_ERR(index_vi) == -ENOENT && !NInoBeingDeleted(ni))
++				ntfs_report_file_metadata_error(VFS_I(ni),
++								-EFSCORRUPTED);
+ 			ntfs_error(sb, "Failed to open inode %lld with index",
+ 					(long long)MREF_LE(fn->parent_directory));
+ 			continue;
+@@ -2851,6 +2899,11 @@ int ntfs_inode_sync_filename(struct ntfs_inode *ni)
+ 
+ 		err = ntfs_index_lookup(fn, sizeof(struct file_name_attr), ictx);
+ 		if (err) {
++			if (err == -ENOENT) {
++				err = -EFSCORRUPTED;
++				ntfs_report_file_metadata_error(index_vi,
++								-EFSCORRUPTED);
++			}
+ 			ntfs_debug("Index lookup failed, inode %llu",
+ 					index_ni->mft_no);
+ 			ntfs_index_ctx_put(ictx);
+@@ -2921,7 +2974,8 @@ int ntfs_get_block_mft_record(struct ntfs_inode *mft_ni, struct ntfs_inode *ni)
+ 	rl = mft_ni->runlist.rl;
+ 	if (!rl) {
+ 		ntfs_error(mft_ni->vol->sb, "$MFT runlist is not present");
+-		return -EIO;
++		ntfs_report_metadata_error(mft_ni->vol, -EFSCORRUPTED);
++		return -EFSCORRUPTED;
+ 	}
+ 
+ 	/* Seek to element containing target vcn. */
+@@ -2961,6 +3015,7 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 	struct mft_record *m;
+ 	int err = 0;
+ 	bool need_iput = false;
++	bool report_error = true;
+ 
+ 	ntfs_debug("Entering for %sinode 0x%llx.", NInoAttr(ni) ? "attr " : "",
+ 			ni->mft_no);
+@@ -3002,13 +3057,22 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 		if (!err)
+ 			NInoClearRunlistDirty(ni);
+ 		up_write(&ni->runlist.lock);
+-		if (err)
++		if (err) {
++			/* Mapping-pairs corruption is reported at its source. */
++			report_error = err != -EFSCORRUPTED;
+ 			goto unm_err_out;
++		}
+ 	}
+ 
+ 	err = ntfs_inode_sync_standard_information(vi, m);
+-	if (err)
++	if (err) {
++		/* Lookup reports its errors; a missing required attribute is local. */
++		if (err == -ENOENT)
++			err = -EFSCORRUPTED;
++		else
++			report_error = false;
+ 		goto unm_err_out;
++	}
+ 
+ 	/*
+ 	 * when being umounted and inodes are evicted, write_inode()
+@@ -3026,8 +3090,11 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 		down_read(&mft_ni->runlist.lock);
+ 		err = ntfs_get_block_mft_record(mft_ni, ni);
+ 		up_read(&mft_ni->runlist.lock);
+-		if (err)
++		if (err) {
++			/* The block mapper already reported this error. */
++			report_error = false;
+ 			goto unm_err_out;
++		}
+ 
+ 		err = write_mft_record(ni, m, sync);
+ 		if (err)
+@@ -3045,6 +3112,7 @@ int __ntfs_write_inode(struct inode *vi, int sync)
+ 			err = ntfs_get_block_mft_record(mft_ni,
+ 						   ni->ext.extent_ntfs_inos[i]);
+ 			if (err) {
++				report_error = false;
+ 				mutex_unlock(&ni->extent_lock);
+ 				up_read(&mft_ni->runlist.lock);
+ 				mutex_unlock(&ni->mrec_lock);
+@@ -3106,7 +3174,8 @@ err_out:
+ 		mark_inode_dirty(vi);
+ 	else {
+ 		ntfs_error(vi->i_sb, "Failed (error %i):  Run chkdsk.", -err);
+-		NVolSetErrors(ni->vol);
++		if (report_error)
++			ntfs_report_file_metadata_error(vi, err);
+ 	}
+ 	if (need_iput)
+ 		iput(vi);
+@@ -3175,8 +3244,10 @@ static struct ntfs_inode *ntfs_extent_inode_open(struct ntfs_inode *base_ni,
+ 			    seq_no != le16_to_cpu(ni_mrec->sequence_number)) {
+ 				ntfs_error(sb, "Found stale extent mft reference mft=%llu",
+ 						ni->mft_no);
++				ntfs_report_file_metadata_error(VFS_I(base_ni),
++								-EFSCORRUPTED);
+ 				unmap_mft_record(ni);
+-				return ERR_PTR(-EIO);
++				return ERR_PTR(-EFSCORRUPTED);
+ 			}
+ 			unmap_mft_record(ni);
+ 			goto out;
+@@ -3239,8 +3310,9 @@ int ntfs_inode_attach_all_extents(struct ntfs_inode *ni)
+ 		return 0;
+ 
+ 	if (!ni->attr_list) {
++		ntfs_report_file_metadata_error(VFS_I(ni), -EFSCORRUPTED);
+ 		ntfs_debug("Corrupt in-memory struct.\n");
+-		return -EINVAL;
++		return -EFSCORRUPTED;
+ 	}
+ 
+ 	/* Walk through attribute list and attach all extents. */
+@@ -3817,6 +3889,11 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
+ 				       CASE_SENSITIVE,
+ 				       0, NULL, 0, ctx);
+ 		if (err) {
++			if (err == -ENOENT && !ntfs_inode_is_named_stream(ni)) {
++				err = -EFSCORRUPTED;
++				ntfs_report_file_metadata_error(vi,
++								-EFSCORRUPTED);
++			}
+ 			ntfs_error(vi->i_sb, "Failed to look up attr %#x", ni->type);
+ 			ntfs_attr_put_search_ctx(ctx);
+ 			mutex_unlock(&mrec_ni->mrec_lock);
+@@ -3898,6 +3975,11 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 				       CASE_SENSITIVE,
+ 				       0, NULL, 0, ctx);
+ 		if (ret) {
++			if (ret == -ENOENT) {
++				ret = -EFSCORRUPTED;
++				ntfs_report_file_metadata_error(vi,
++								-EFSCORRUPTED);
++			}
+ 			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
+ 			return ret;
+ 		}
+@@ -4167,6 +4249,10 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 			       CASE_SENSITIVE,
+ 			       0, NULL, 0, ctx);
+ 	if (ret) {
++		if (ret == -ENOENT && !ntfs_inode_is_named_stream(ni)) {
++			ret = -EFSCORRUPTED;
++			ntfs_report_file_metadata_error(vi, -EFSCORRUPTED);
++		}
+ 		ntfs_attr_put_search_ctx(ctx);
+ 		ntfs_error(vi->i_sb, "Failed to look up attr %#x", ni->type);
+ 		goto out_unlock;
+-- 
+2.51.0
 
