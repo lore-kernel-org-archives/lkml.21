@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350733;
-	b=DQHB1IKyVnkjKR/x8Euo10Puk/pFifbgG6o57nHNeBi6W2Mc4CaSjzQJpXaYzZhVlSUi
-	 L6K3EE6v9t85fl8Lz3JUaIeHAb6BAzyG5T3dNjgtFiaRQhbvegYmUU/beCT876Y0JRg/r
-	 ET+2NxP8n5ZTYbJC0Lyvi+2/uxqM1tteV/fMo1jNwgc3Y+pxyVvc+qTd+y+VTJBAuBBlZ
-	 eXMOwxXPbThRXDuvT+2qOn4FlpQ2Ss2HDqD44/Ht6Q64XZRbjVbRVU7vkwJ0sDk5iWWJy
-	 k8M272WzIO19cHacuIwrhLMENDvi5qk3qCHGEOq0t69B2ipwoPMSNAtzCyZirHRJDdg==
+	t=1796350731;
+	b=b1R7PE3oGvF9yQtz0xIWoiiqigVFL6AnkfxSg+fRrFWbveTOruDtwZ/cn7gfTIftSyP4
+	 EMygM0YjgpjId0Aw2M3ICstYRLurvHXum9AfpiD3EM7m+w9gR2it4nd0VD4eptzCDxj+8
+	 Knq/jrOAidoSeAI0mDRhz8fiXcr1cjZZtVqM5n4FqexHWIOf9zLUDrxsmMacxSsmMJHqJ
+	 x9Btgq/pCkm6ZK1oKpWbs8+6s+Au4NTX/ECZ7uiq8ltDityvC2FmEMkMFhDUjHGGjRSHJ
+	 ofyDx8QWK+vZQ0lrxY50+Un+0C/VW9Uvv8UCGCvOSPTFI635YZRf4fOTqrr2WKuuYBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350731;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XzTzpBbNEhPeAzYCshXceyNxApMoToCSf3cYlR5aaFE=;
-	b=IFEfSK/nu3IxMhl/O4tcPYc8t04PAltuh82RQhYtB3pGklTWFkdh+rumoKA2u/c+hOXP
-	 M8y5wT1NsVkWMocj8cZSKlSCCd+bS0GueTxs7h9Be50YOIR2S8ijbNwU3JEgfWL8Qy2j4
-	 JIRhmljHCTH03m1e653na8DM2XNjzAQUSBKZTdk4S2qNDEqNavyORGosnu4f1iQ+Qk8gi
-	 GGp1r8529Xi1t9EMdmSDrDonIUwsxro0BpdiDDLBWS1Xmg/wb/uAC7JX0tHBmKur1MuWt
-	 Dq0couDBKrszCXvDph3n5LCeUFHg4KLzhmMrgmY/A5KtpgwiqrrCk44JuWIgXJuzUJQ==
+	bh=ggR3rayt6ljWGixmHN+zHiclfSKifQOC5mwy3Cwi3B8=;
+	b=H3+hRfzDhW2cyNPd7x/NPheVVQQNiksFE3VinpOu6LgMVl2gbp7ZJ174Lu9ETwaqva0g
+	 ipV6gFWKr3y3QyIvghDtTDFe2il/CimqwLB8namVQCs77RgRkPB0aA6kvIXo9MUkGHB2x
+	 WAUa6mkiwbd0YQTYWzs9OpkPPlkJ7z1U+eyUtI4yEGJDqwGxZ+2LyP8rmZI1D7KYyMB6H
+	 fPMaCVMj1lrJw9ojp8nWJihmsP5ND2FacHil/x27JD1h2wTInmIQMQL9rKEyk18t6bg85
+	 iiGANKTcLhEt3zblcgnsfIusLGzq8JZsSvDyyxKIt/DmxCsndqRGSe3YYScHm+H1Auw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek2JhzhB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkNgQD5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598E7606A334;
-	Fri,  4 Dec 2026 02:18:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek2JhzhB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2C81F000C2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A267C606A322;
 	Fri,  4 Dec 2026 02:18:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkNgQD5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 574841F000C2;
+	Fri,  4 Dec 2026 02:18:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350732;
-	bh=XzTzpBbNEhPeAzYCshXceyNxApMoToCSf3cYlR5aaFE=;
+	s=k20260515; t=1796350731;
+	bh=ggR3rayt6ljWGixmHN+zHiclfSKifQOC5mwy3Cwi3B8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ek2JhzhBpi51rQL3ZZ98bPSDm00AGdCNheB9xu8+gakJoBQ79ETQANA6154zpATCa
-	 UV9gH6mxH3dGngWSFYSwxfZwCunW988gIkxbPfb4RQlzW8WLJeeHockxt6RUUWaGJz
-	 zYsR6l3aud6+tMJ9C9pn6BwxwAzBZtP/uGXDAf0zN5biyGxfLFSBCB+gI0YTbFiJAp
-	 PVeN9Obv2XEqM7ETRviKbfNQIF3tBfy22/nqixNtWPDBnedKK2h7mlWgkcZJbX2Wsl
-	 K/1lw1ZkEpNd6VIUPcOYTl/YXGjF4vrkZNBY8bauLRzbPe9SmTz4DyyStL1WMm+XMd
-	 382M9Pzdbn1Ug==
-Subject: Re: [PATCH net-next v19 15/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
+	b=ZJkNgQD5TiGfh51JZEsetDfTq7A0bxBZ0H4KPP30W4CMj96XOaiPK0F66qp9WTf1R
+	 +/9Fdy0ZQu1hDIM49w9CrHGJsz2c+ebBXpKkfAxEbXOIbL7QTJ3QUpUk46vx8lISBR
+	 IXzalXS5wTiwpdgEqoTEF94LAo3vMLZseIVw+nq7IE5sayMi+elFrpMEeQ3Zoixl+6
+	 vxsDAfm4z205OWP1gIonQkEvhs9+TOYEEHB9dIKdPfXXGywNEa3wlriWyCWcPz+5Rc
+	 Z5fjC3w/MyYCrwYLlMOak+U2EkOOYY/xQPaTTqEeApeq6KDLBfSUT2qt+7pewu9EN3
+	 wYDNc+HsT+mzA==
+Subject: Re: [PATCH net-next v19 10/15] net: dsa: realtek: rtl8365mb: add
+ family D SDS13 PCS support
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Fri, 04 Dec 2026 02:18:51 +0000
-Message-ID: <179635073149.3146.8834479666757845007@kernel.org>
-In-Reply-To: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
-References: <b894096a-5620-4a31-b2b4-4979e29e7ac1@yahoo.com>
+Date: Fri, 04 Dec 2026 02:18:49 +0000
+Message-ID: <179635072993.3146.4719994977464012754@kernel.org>
+In-Reply-To: <68b3e791-8ac2-41fd-887f-b82a81d45338@yahoo.com>
+References: <68b3e791-8ac2-41fd-887f-b82a81d45338@yahoo.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -79,97 +79,115 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In rtl8365mb_pcs_config()
-  (drivers/net/dsa/realtek/rtl8365mb_main.c), DIGITAL_INTERFACE_SELECT…
+- [Medium] On family D, rtl8365mb_pcs_config() in
+  drivers/net/dsa/realtek/rtl8365mb_main.c never programs the EXT0 mode…
 
 --
 
-net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
+net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
 
-This patch adds the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the
-chip table as the first family D chip. That makes the family D code paths
-from the earlier patches reachable. The new rtl8365mb_family_d leaves
-jam_table unset and maps the SerDes to port 6 / EXT0 and the RGMII
-interface to port 7 / EXT1.
+This commit extends the rtl8365mb RTL8367S SGMII/HSGMII PCS code to
+family D switches. On family D the SerDes is reached through the indexed
+SDS13 window, and SDS_MISC has a different layout. Family D gets its own
+tuning tables, SDS_MISC programming and link state handling. The family C
+path is unchanged.
 
 > diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> index b3fc6fbfac7c8..2b7b364542a6c 100644
+> index 4fd79dbb2d691..4a8a04fc6d755 100644
 > --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 > +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> @@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
->  	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
->  };
->  
-> +static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-> +	.family = RTL8365MB_FAMILY_D,
-> +	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
+> @@ -1576,34 +1664,67 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
 
 [ ... ]
 
-> @@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
->  		},
->  		.num_tx_queues = 8,
->  	},
-> +	{
-> +		.name = "RTL8367S-VB",
-> +		.chip_id = 0x6642,
-> +		.chip_ver = 0x0010,
-> +		.family_info = &rtl8365mb_family_d,
-> +		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-> +		.extints = {
-> +			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-> +			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-> +				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-> +		},
-> +		.num_tx_queues = 8,
-> +	},
->  };
+> +		misc_mask = RTL8365MB_D_SDS_MISC_CFG_MASK;
+> +		misc_val  = RTL8365MB_D_SDS_MISC_PA33PC_EN |
+> +			    RTL8365MB_D_SDS_MISC_PA12PC_EN |
+> +			    RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0 | sds_mode;
+> +	} else {
+> +		/* Mux the SerDes to MAC8 in the requested mode */
+> +		misc_mask = RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
+> +			    RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK;
+> +		misc_val  = (sds_mode == RTL8365MB_EXT_PORT_MODE_SGMII) ?
+> +			    RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
+> +			    RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK;
+> +	}
+> +
+>  	ret = regmap_update_bits(priv->map, RTL8365MB_SDS_MISC_REG,
+> -				 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK,
+> -				 mode == RTL8365MB_EXT_PORT_MODE_SGMII ?
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK);
+> +				 misc_mask, misc_val);
+>  	if (ret)
+>  		return ret;
+>  
+> -	val = mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+> -	ret = regmap_update_bits(priv->map,
+> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
+> -				 val);
+> -	if (ret)
+> -		return ret;
+> +	/* On family D, SDS_MISC selects the SerDes mode. id (1) refers to
+> +	 * RGMII port 7 on RTL8367S-VB and must not be overwritten. The EXT0
+> +	 * field of DIGITAL_INTERFACE_SELECT is not programmed here and keeps
+> +	 * its power-on or strap default; whether the vendor sequence sets it
+> +	 * for the SerDes was not verified, but the link came up on all tested
+> +	 * boards.
+> +	 */
+> +	if (!is_d) {
+> +		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+> +		ret = regmap_update_bits(priv->map,
+> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
+> +					 val);
+> +		if (ret)
+> +			return ret;
+> +	}
 
 [Severity: Medium]
-This entry puts the SerDes on EXT0, and rtl8365mb_family_d has no
-jam_table. On family D, does anything ever program the EXT0 mode field
-(bits[3:0]) of DIGITAL_INTERFACE_SELECT (0x1305)?
+On family D, does anything program the EXT0 mode nibble (bits 3:0) of
+DIGITAL_INTERFACE_SELECT_REG0 (0x1305) for the SerDes port 6 / MAC6?
 
-In rtl8365mb_pcs_config(), the only write to that register is skipped on
-family D:
+The whole DIGITAL_INTERFACE_SELECT write in rtl8365mb_pcs_config() is
+skipped when is_d is set. Family D has no init jam table, so it never gets
+the family C { 0x1305, 0xC000 } entry either.
 
-drivers/net/dsa/realtek/rtl8365mb_main.c:rtl8365mb_pcs_config() {
-    ...
-	/* On family D, SDS_MISC selects the SerDes mode. id (1) refers to
-	 * RGMII port 7 on RTL8367S-VB and must not be overwritten. The EXT0
-	 * field of DIGITAL_INTERFACE_SELECT is not programmed here and keeps
-	 * its power-on or strap default; whether the vendor sequence sets it
-	 * for the SerDes was not verified, but the link came up on all tested
-	 * boards.
-	 */
-	if (!is_d) {
-		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
-		ret = regmap_update_bits(priv->map,
-					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
-    ...
-}
+The only other family D write to this register is in
+rtl8365mb_ext_config_rgmii(). That write only updates the extint id 1
+nibble, which is used by the RGMII port 7:
 
-On family C, the jam table in rtl8365mb_setup() also writes
-{ 0x1305, 0xC000 }. Here fi->jam_table is NULL, so that write is skipped
-as well. On family D, rtl8365mb_ext_config_rgmii() only writes the EXT1
-nibble (bits[7:4]) for port 7.
+	ret = regmap_update_bits(
+		priv->map, RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(extint->id),
+		RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(extint->id),
+		RTL8365MB_EXT_PORT_MODE_RGMII
+			<< RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(
+				   extint->id));
 
-That leaves the EXT0 field and bits[15:14] at whatever value they have
-after rtl8365mb_reset_chip(), which is the power-on or strap value.
+After rtl8365mb_reset_chip(), the EXT0 interface mode therefore keeps
+whatever value the strap or EEPROM set. SDS_MISC is still written with
+MAC6_SEL_SDS0 plus the SGMII/HSGMII mode, and the PCS is treated as
+configured.
 
-What happens on a board where that default leaves EXT0 in a non-SerDes
-or disabled mode? rtl8365mb_d_ext_config_forcemode() would still force
-MAC6 up from mac_link_up(), and pcs_get_state() only reads the SerDes
-link bit. Could the CPU port then report link up but pass no traffic,
-with no error logged?
+Suppose a board's straps leave EXT0 disabled or in a parallel-bus mode.
+Could MAC6 and the SDS_MISC mux then disagree, so that the port 6 SerDes
+link is dead or unreliable and the driver does not notice?
 
-If the hardware ignores the EXT0 nibble once SDS_MISC selects
-RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0, there is no problem. Can that be
-checked against the vendor RTL8367D sequence? If not, should the EXT0
-field be programmed explicitly for the SerDes on family D?
+The commit message says that whether the vendor RTL8367D sequence programs
+this field was not verified, and that "the link came up on all tested
+boards". This is still the case after the RTL8367S-VB chip entry is added
+later in the series.
+
+Would it be possible to program EXT0 explicitly for SGMII/HSGMII on
+family D? Or at least read it back and warn when it does not match the
+requested SerDes mode?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/59c7992d-1c83-4bf1-a2f4-c853d4777190%40yahoo.com
