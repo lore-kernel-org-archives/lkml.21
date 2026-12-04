@@ -1,69 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414456;
-	b=NiTSd2oYbEwL0LXP7OJkX119/ilV1u3crTlBYMkyJqplEnG8CKg6CYsf1WVcfSnPV9LS
-	 JF+kimekf3JhlwpTZvgqEnKVEOICHxKXFqkVVY34DJnYtqjbXT3Ie62BXnP+5ux+tZUxr
-	 6FpoHXNB0mSCuIgkgL9+en6tKYfQLsDFIvv1I97oNaZ3pbSGhNBD+R0ZAoU2gdSWaZPDi
-	 7872QlGcT/Lu3ebxvI+0mBzLU+7ieY54RL/vrWvfE6k8fzJvVX5ighiWIto88C+pmWRgk
-	 rQB6PjrppDb+ou6GzbqjxMYc6qneely8R6LtuewmdW4V+EdT1tXkYgp5e+xcKXk1s/w==
+	t=1796414513;
+	b=lakzogcW6J3lPGCrNJ1BgPUN0qRMhAXv2qvMHztuebm/y+Lh4ulmyAW2/PfsuBYLdpAy
+	 pLdm9Mc08ZPysDyBPhwVoqIr1FIi0ByVGLnU3vxGVzFlwWgDjVKs5BK12VkRBy5heyW96
+	 Qlm0QahOwSMUIqX7CdBOBzlL+gyN4EaYqfFrq3YCnRWQvurHtafAh/cQ7O7PXB0WIjkOm
+	 +GIh6vgKSG/ldbRvLTpBR1PJsD0cNS/h8EjdBt1P9JsVeuuxLr7yr6UD2as7tAcCq/XmQ
+	 ZE//kpTMGGrjQ2CpZ4Wtg3jJVx0ePCVZweA4T6+8xXVltPYLvevNVdYkMRkSPalPZeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414456;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QHG8iUzQ4YYfNMwfClEehOQTRWS1ui7b2bekw/qRHns=;
-	b=tFLfAxLLR9BeX0dvRJ11zfCNF8VZcLcvfrxPQK2KxicOWwYARrebRbXjIgNfkWozWM8p
-	 ZEcy+5MpH1+i074Uhe6DuvwHOXh4rkH1cZWaqYZTF7e6J8+HHLkQFminvL2/84cyzlA97
-	 +manx0boXsm7sqRLtFJovVsF4ql2l4AotZ0qJ6tJ4JRePb1qcArwg6bPWiL4Vx1cntSGq
-	 DD6xLwIQ7Bp7MwZu09AX8SvfJcFQUZIX9pT448XqhncM0dcbcC65hbdAmFw91Tu5t1pPV
-	 y3E8kR+kn68dEgvGuSaCDzfqL01Vb1Ks73WY4T0yPnkcr6LC1ujdMkC6gy+pOF/4JvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414513;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=otv9ZuxucfiEl1v6Bc3ndsCkvqCr9xFUCmWr+eX/FNk=;
+	b=QCmCm8qHKYEloZcA3oZejU4yYU+3DjmYDZ0/E1ohgzID50ocr/H3OvapPjz6HGfHXJgN
+	 +1RaK6mJiPBFmMzXJf2F8O6byLmlNqdmhleF98cy4uAYpKMbUgg6jt0JKUwgD4Vo5K6gf
+	 4JGQAjiKv/qZPLFHvWP9HKOtAFEuf+VrY3sqdUVDbY7dFwfFbJe261QW4Cp278pKv3VzD
+	 /ytFx5Omdr8liJ4bpukUTuK8k5F1gTwVUAfIpzWZwaxwx9qW2a7AJja4RuTH6zuIUzzOc
+	 wrolFaFdR/1oHTtafDwv2NAZWZg03RHMx7ZyWTXPfG81iY94XvhL0CAeRuek/i5IHOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdcrppD0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=SvjoFnBE;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FA9606A322;
-	Fri,  4 Dec 2026 20:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F352A606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F352A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdcrppD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66BEC1F00936;
-	Fri,  4 Dec 2026 20:00:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414456;
-	bh=QHG8iUzQ4YYfNMwfClEehOQTRWS1ui7b2bekw/qRHns=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DdcrppD0wHTA2twZs5O1++qb2UrbUwmRO4eZBjM9081wkD1m2hFYCN+LBp6z/mcT4
-	 +s10/cB4Kirk3UOzAvowRgZaLhJvD2RxsQyNDrZDmfNgjRrB196MdpUKrBbNKA/3Vf
-	 T0DWA5+re0tspysPBphsPjnyd7tgKdmbaLnCEEEvN+HRKAUG3BFr/okxgD1n82yX1N
-	 fV7OTwsb38bjju+4t0qMKyir5sByposyL1BTGNvjibTuZUwL5qVL0G9D2ID2XeaIfu
-	 7ECVK5EJSPAJ+OicWaU+BOuU0tHX+kBSnuMaI5bUF7JKuXYR6kiSyYL5A0HJZvcUYW
-	 WDVrGRKo3KgRQ==
-Date: Fri, 4 Dec 2026 20:00:47 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: <Varshini.Rajendran@microchip.com>
-Cc: <ehristev@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
- <andy@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
- <conor+dt@kernel.org>, <Nicolas.Ferre@microchip.com>,
- <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
- <srini@kernel.org>, <marcelo.schmitt@analog.com>, <radu.sabau@analog.com>,
- <joshua.crofts1@gmail.com>, <jorge.marques@analog.com>,
- <Jonathan.Santos@analog.com>, <jishnu.prakash@oss.qualcomm.com>,
- <antoniu.miclaus@analog.com>, <duje@dujemihanovic.xyz>,
- <mazziesaccount@gmail.com>, <linux-iio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v6 07/17] iio: adc: at91-sama5d2_adc: adapt the driver
- for sama7d65
-Message-ID: <20261204200047.3d021cff@jic23-hlaptop>
-In-Reply-To: <ba5925c3-4f08-4acb-bc1b-8e79bd74ad7a@microchip.com>
-References: <20260806074024.531259-1-varshini.rajendran@microchip.com>
-	<20260806074024.531259-8-varshini.rajendran@microchip.com>
-	<20260815212113.65e60919@jic23-huawei>
-	<20260907031716.0e5ceb9a@jic23-huawei>
-	<ba5925c3-4f08-4acb-bc1b-8e79bd74ad7a@microchip.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=SvjoFnBE
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b4cc095c0bso2968077b3.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:01:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796414512; x=1797019312; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=otv9ZuxucfiEl1v6Bc3ndsCkvqCr9xFUCmWr+eX/FNk=;
+        b=SvjoFnBEcxtxDOc+Hqq1ejCnFJWjAAqLJUY0zY0SXsCCR3oeGIe6Gbb9ei1aDTi+PN
+         fPvqzCQ37x1SbJmbOeO9jMJUYJadU6VE7aEt47JLtYCEA6DkIqrf0hD2wdjdlINDKhfW
+         fMRZ3QwGUFsKfjkAz0uV0X4ED5jbaKLjDW6/8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414512; x=1797019312;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=otv9ZuxucfiEl1v6Bc3ndsCkvqCr9xFUCmWr+eX/FNk=;
+        b=C+J5oFVeupCfGHTBScZ87DlZW8eHelCmIUpbE1iJg57MxGLZedM1Q1ws5oPYCRquuW
+         CK18NafvkYo5ld5LU/p83G6lKEr4PCtTOtaiguoGQQqIbHrngjpoRq8QpqSHa+kyc4BA
+         SCTWBj4Q+64hCmE9LmBO9H06w9j7d/6/eTF+7TBEKJUpkJ8oJNbn6C626oZGuJmyCYf/
+         9vlgmNK3sibNXBQIKOyiW2UoOxvzth4guQNGCBfYO8P3KfEZOUk8OslXFTzAehl+TFTc
+         W9ZCImLVu3zcsP/6kzBD8hy1hW62G2KGTZ1FMjnJ9C3fexkFP9p4pgG/RMwhEH4psMjM
+         bQOA==
+X-Forwarded-Encrypted: i=1; AL+hErGI+siXIvwbnOPrrXwClibhSKP+dN/cYZep9DlMi9DZbmeti20i3q4cTG2NDM9mc0TR6G0DhiA59mb8LfA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjGLHXmFBL4oT5nhulKNF8x9dAUR2PaVFoCo0G3MnbJaD5l0FP
+	2XWevVe1QYcoeWf1WR4grkLL5waSKJ5PrFDZo2/GkrdFeWXBAf1cqBEsTrIdIFyZziw=
+X-Gm-Gg: AZFdTZelp65P5N1+PZeFafs1+aX67KRnsW6chiTzJ0OIuHQS652iX+6wrbSt4wQoCIs
+	M79TsSodAfZCInXYoYl75jRw0hq6vPe83R2TIIlMlgaOsH6CvCAjhH9STJk9mwCoPUmO8e2TKrq
+	T2rD39RydsXly7ea0OZ+VBzV71JNDUZ3RrDbOfaec9bADWk96kdzjwpbPoDs9yvEE1r7se+SnLq
+	DOH/tsfJKK7AZ5HpgzovT7i1IEz+aNgwg6UdZzhLKMNt9rmAiW55C7+cAu4laz3Lohbu1WR3lnd
+	C2SpdTBDSuR+pHVEY4/dP0WcUsL2oVz0BQafBDFwLHB7FEXupbiscTcx4ZI29iB4wL+FISQ99qk
+	fA0Q1a2kkB6b9oBHrBArPeHKqO1DAuklwRW8LR30yvoq316QABsaly41lNIzFe+cxevTiGIx47v
+	8z2cjBi3mLvfUEqIFoU2kcb01T4WTB3I5PAu+fBKI2WtKzLCsXvoJyPSJ5JbQoJ8uHGifP1QbJk
+	SJpf4sPZPU0zhZIKnL6yU4YnhrTK+qGe2Npmg66h7Wh9SWUHveM/lMoVFiM3+dVxxMbk2g/N2Y5
+	/52cA7guLxM5GmPVT1hpgqJvB9AZfMgr0E3WKtwiEqGPO+V3Yfn/GebIznF7JL0/oJGnICnA15+
+	IDchF3ml2XVYcXDVDyB4VsKxf7kAHekzyYJZocIOeqfosFL7a0i32GO4ntTfVXUnEX8bdiYIQbr
+	D1V0rGj3f/WTM1sRRsBfimu6+ns3nwYrW3e8WU7yk2yyRkpmSF3RgmeXbEtkAHRBKc8keM8UGdS
+	ZhiIucXaMFdrnpyCttVc34=
+X-Received: by 2002:a05:690c:4cbc:b0:8b4:c991:47b1 with SMTP id 00721157ae682-8b660d9e3e1mr12389257b3.59.1796414511725;
+        Fri, 04 Dec 2026 12:01:51 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d846besm14125527b3.25.2026.12.04.12.01.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:01:51 -0800 (PST)
+Date: Fri, 04 Dec 2026 12:01:48 -0800
+Message-ID: <cover.1796410817.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH 0/2] netconsole: give the console of each target a unique name
+To: Breno Leitao <leitao@debian.org>,
+    Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Gustavo Luiz Duarte <gustavold@gmail.com>,
+    linux-kselftest@vger.kernel.org,
+    netdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    pmladek@suse.com,
+    john.ogness@linutronix.de,
+    printk@lists.linux.dev,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,180 +107,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, 2 Dec 2026 06:29:10 +0000
-<Varshini.Rajendran@microchip.com> wrote:
+0d97bae9abbe ("netconsole: register one console per target") calls the
+console of a target netcons_<target name>, but only 15 characters of
+that fit and a target made through configfs always has index 0, so
+targets whose names start with the same seven characters all register
+a console with the same name and index. At the moment that only means
+that /proc/consoles can't tell them apart, but with the per-console
+loglevel series [0] applied on top, the second such target fails to get
+its directory in /sys/class/console, and the replay trigger planned for
+netconsole [1] would go by the same names.
 
-> Hi Jonathan,
-> 
-> On 9/7/26 7:47 AM, Jonathan Cameron wrote:
-> > EXTERNAL EMAIL: Do not click links or open attachments unless you know the content is safe
-> > 
-> > On Sat, 15 Aug 2026 21:21:13 +0100
-> > Jonathan Cameron <jic23@kernel.org> wrote:
-> >   
-> >> On Thu, 6 Aug 2026 13:10:14 +0530
-> >> Varshini Rajendran <varshini.rajendran@microchip.com> wrote:
-> >>  
-> >>> Add support for sama7d65 ADC. The differences are highlighted with the
-> >>> compatible. The calibration data layout is the main difference.
-> >>>
-> >>> Update Kconfig help text to mention SAMA7 SoC family support.
-> >>>
-> >>> Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>  
-> >>
-> >> The Sashiko feedback on this one is interesting.
-> >>
-> >> https://sashiko.dev/#/patchset/20260806074024.531259-1-varshini.rajendran%40microchip.com
-> >>
-> >> The timestamp in the chan_spec array isn't the last one - the
-> >> timestamp comes after it which is going to break in various
-> >> unhelpful ways - as iio_push_to_buffers_with_timestamp() requires
-> >> the timestamp to be the last scan index.
-> >>
-> >> in at91_adc_trigger_handler_nodma() there is a comment saying
-> >> that it can only be used with voltage channels. That's fine but
-> >> if they aren't useful, why are the scan_index values not -1
-> >> which is how we hide those interfaces for channels for which
-> >> buffered capture is not supported.
-> >>
-> >> Given you have the hardware set up, can you check if the
-> >> scan_elements/*_en is there for the temp channel and
-> >> that for cases where it is enabled, we get an error in the
-> >> buffer preenable callback?
-> >>
-> >> So I think it's a false positive but fair enough given the
-> >> current user interfaces seems likely to be rather odd.
-> >>
-> >> Please sanity check all this.  
-> > This is still open.  I'm going to mark the series as expecting
-> > a new version in patchwork as it's been sitting a while without
-> > activity and loose track of status after a week or two!
-> > 
-> > Jonathan  
-> 
-> Apologies for the delay in response.
-> 
-> I did the sanity testing you asked for and below are the findings.
-> 
->   - scan_elements & in_temp_en entries are present. in_temp_index = 31,
->     in_timestamp_index = 24.
->   - temp only: enabling the buffer fails with -EINVAL, but from the IIO
->     core, not from the driver. The temp channel has no scan_type
->     (storagebits = 0), so the scan is 0 bytes and the kfifo rejects it.
+Patch 1 gives a new target the lowest index which no other target with
+the same console name has. Two such targets then become, say,
+netcons_target_0 and netcons_target_1, and a target with a short name
+like foo is still netcons_foo0.
 
->   - temp + voltage1: also -EINVAL, for the same reason (the 0-byte
->     element makes the whole scan size 0).
->   - temp + timestamp: accepted, but every sample contains only the
->     timestamp. The trigger handler walks active_scan_mask up to
->     num_channels (26), so scan index 31 is never even looked at.
-> 
-> So I agree it is a false positive: the temperature channel can never
-> deliver data in a buffer, so the timestamp is never misplaced. The 
-> interface is odd though, since in_temp_en is offered at all. If you 
-> would like it hidden (scan_index = -1), I can send that as a separate 
-> cleanup patch. It needs the DT lookup to change too, because the thermal 
-> sensor refers to the channel as <&adc 31> and at91_adc_fwnode_xlate() 
-> matches on scan_index. It is the same on sama7g5.
+Patch 2 adds a selftest which creates two such targets and checks that
+/proc/consoles lists a different console for each, since no test looks
+at the console names so far.
 
-I would like the scan_index = -1. As to the use of scan_index in xlate:
-Can we special case that one channel in the of_xlate() with suitable
-descriptive comment so we remember why this is being done?
+Breno, 0d97bae9abbe says that names can collide, so you may well have
+your own plans for this already. Patch 1 keeps the names you chose and
+only uses the index to tell them apart, but please do tell me if you'd
+rather go about it another way.
 
-Jonathan
+This is based on net-next, since nothing else has 0d97bae9abbe yet.
+
+[0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+[1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+
+Chris Down (2):
+  netconsole: give the console of each target a unique name
+  selftests: netconsole: check that targets get distinct console names
+
+ drivers/net/netconsole.c                      | 43 +++++++++++-
+ .../selftests/drivers/net/netconsole/Makefile |  1 +
+ .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
+ 3 files changed, 113 insertions(+), 1 deletion(-)
+ create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
 
 
-
-> 
-> >>
-> >> One other thing inline.
-> >>
-> >> Jonathan
-> >>
-> >>  
-> >>> ---
-> >>>   drivers/iio/adc/Kconfig            |  2 +-
-> >>>   drivers/iio/adc/at91-sama5d2_adc.c | 30 ++++++++++++++++++++++++++++++
-> >>>   2 files changed, 31 insertions(+), 1 deletion(-)
-> >>>
-> >>> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> >>> index 3755a81c1efd..85b443853a08 100644
-> >>> --- a/drivers/iio/adc/Kconfig
-> >>> +++ b/drivers/iio/adc/Kconfig
-> >>> @@ -647,7 +647,7 @@ config AT91_SAMA5D2_ADC
-> >>>      select IIO_TRIGGERED_BUFFER
-> >>>      help
-> >>>        Say yes here to build support for Atmel SAMA5D2 ADC which is
-> >>> -     available on SAMA5D2 SoC family.
-> >>> +     available on SAMA5D2 and SAMA7 SoC families.
-> >>>
-> >>>        To compile this driver as a module, choose M here: the module will be
-> >>>        called at91-sama5d2_adc.
-> >>> diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
-> >>> index 3e9feb824a66..c1e5139a058c 100644
-> >>> --- a/drivers/iio/adc/at91-sama5d2_adc.c
-> >>> +++ b/drivers/iio/adc/at91-sama5d2_adc.c
-> >>> @@ -528,6 +528,15 @@ static const struct at91_adc_temp_calib_layout sama7g5_temp_calib = {
-> >>>      .p1_scale = { .numerator = 1000, .denominator = 1 },
-> >>>   };
-> >>>
-> >>> +static const struct at91_adc_temp_calib_layout sama7d65_temp_calib = {
-> >>> +   .tag_idx = 1,
-> >>> +   .p1_idx = 3,
-> >>> +   .p4_idx = 2,
-> >>> +   .p6_idx = 5,
-> >>> +   .min_len = 11,
-> >>> +   .p1_scale = { .numerator = 1, .denominator = 1000 },
-> >>> +};
-> >>> +
-> >>>   /* Temperature sensor calibration - Vtemp voltage sensitivity to temperature. */
-> >>>   #define AT91_ADC_TS_VTEMP_DT               (2080U)
-> >>>
-> >>> @@ -766,6 +775,24 @@ static const struct at91_adc_platform sama7g5_platform = {
-> >>>      .temp_calib_layout = &sama7g5_temp_calib,
-> >>>   };
-> >>>
-> >>> +static const struct at91_adc_platform sama7d65_platform = {
-> >>> +   .layout = &sama7g5_layout,
-> >>> +   .adc_channels = &at91_sama7g5_adc_channels,
-> >>> +   .nr_channels = AT91_SAMA7G5_SINGLE_CHAN_CNT +
-> >>> +                  AT91_SAMA7G5_DIFF_CHAN_CNT +
-> >>> +                  AT91_SAMA7G5_TEMP_CHAN_CNT,
-> >>> +   .max_channels = ARRAY_SIZE(at91_sama7g5_adc_channels),
-> >>> +   .max_index = AT91_SAMA7G5_MAX_CHAN_IDX,
-> >>> +   .hw_trig_cnt = AT91_SAMA7G5_HW_TRIG_CNT,
-> >>> +   .osr_mask = GENMASK(18, 16),
-> >>> +   .oversampling_avail = { 1, 4, 16, 64, 256 },
-> >>> +   .oversampling_avail_no = 5,
-> >>> +   .chan_realbits = 16,
-> >>> +   .temp_sensor = true,
-> >>> +   .temp_chan = AT91_SAMA7G5_ADC_TEMP_CHANNEL,  
-> >> Is this ever used?  
-> 
-> No this is not used anywhere. v7 will have this dropped.
-> 
-> >>  
-> >>> +   .temp_calib_layout = &sama7d65_temp_calib,
-> >>> +};
-> >>> +
-> >>>   static int at91_adc_chan_xlate(struct iio_dev *indio_dev, int chan)
-> >>>   {
-> >>>      int i;
-> >>> @@ -2632,6 +2659,9 @@ static const struct of_device_id at91_adc_dt_match[] = {
-> >>>      }, {
-> >>>              .compatible = "microchip,sama7g5-adc",
-> >>>              .data = &sama7g5_platform,
-> >>> +   }, {
-> >>> +           .compatible = "microchip,sama7d65-adc",
-> >>> +           .data = &sama7d65_platform,
-> >>>      }, {
-> >>>              /* sentinel */
-> >>>      }  
-> >>
-> >>  
-> >   
-> 
-> 
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+-- 
+2.56.1
 
