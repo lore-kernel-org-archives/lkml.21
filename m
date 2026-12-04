@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399615;
-	b=C7PKiviAtBVLPRCQW9ET4Lq2AUqQ5+T/6HF8ccwkuNRy2vUvGxU7zC7O1Ug2E7Dp7x61
-	 wKuouGodXqY2DLXczSogWahXALS7auJy36s88dBhTTZnaaP9kuOusC66lJpyYldLdPLcq
-	 whSOauRnhBbs7UBsnSaWdJY2aDRSKkyrixLYSfBbYprLKLdXs17z40MLtBaFWiKd8JM+w
-	 dh7pJ7sx14G/a+SMvopzuUXm1WJRIerkb/ZIeEWx6vO2jyuJcOA6rlyf+3kNk4eXiO1cv
-	 uWWKd2cuRhVXglYiwEsotEzZFbnFJ+JWoI+8pp4Bw/NOO/K6pUc29kk16MbbfW0HiQQ==
+	t=1796399667;
+	b=WKBBSRrKOKO1srm32PHYGb2I5P6S+Z7SwuxMzlO1igu9VKQIB5bJg40cD1geIs4DN3ck
+	 ucmlC6a2hWqB0PS4bZI4rXCt6oABfrHxwcOxmQSiATh9ZJDPOL850rWGEriiN5xyB30lD
+	 l6ypdEYZuReDQS72DMA+MTvfmRN6eHz2RQK52Hd0v3alfD/xisN262wjAW36CYGqTHDk0
+	 0vmvydaX52KLck7x0c2UaeY0OTTTVZcgiOBRLvyEX7pjYHpJUw4rPvQFMAXGfXbpl7gqB
+	 5uOMvgXj6JEm2fDGo93jK4vVcAaZo0CBgqhh1FnEmTUwYHkebrqgrQjuQDAZxUw3L7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
-	b=I/U1+bntxu22SGj3kjA9lnaQu5bP4IFy99rITTD5M8iG5x3CXW/GgkuMcTqkpswdrrPz
-	 1XRTTleW4pZC7Fvby98QNDWGlKNP0AiFVE2DBVZm6HcM0VOkaO6b1/NvIk8qJuEfoXnsl
-	 EE+gNw3+FjWj4nSa3zaz+tCeOVQoaMARLnXK3d5GyXD2swDcjLejK7G9Xm+2wGrCjzSLn
-	 iZoAZ8PCQg6Gg3GVDQhbUvPLfciaz9UUCEkd44g3s0z/cNiAWHHzKDdDeeNMTIdux2z7k
-	 f79FbQGd9nnw+Hy9ggmj8Dsa4xOwYyhRex7iB7HuxHEyrj996vnW1dJtXuvc5MB0Ygg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399667;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Hx0FFIfmllhF09SSs9t9R63EvjqKhE5HawLijRO5Vks=;
+	b=4blJYv6tcSRe88dLEUIqV9a0dvTw3xphPYw92n1hn48CWwLzXJRdIbVtAtRjBo7ldX7v
+	 NRSrt5MVCdSxOZi0bU3dboMLYaQFntDCbN8PSMeHy1o3uG28C9Pnl/HnAL1jnr/cqGFkF
+	 VIM0XEfTT4DSal5FkHtn+8zXBhv/5kfrB700Geyz5UkJewA7YDOtRj5A07WluGlYZxXxh
+	 7CpxiVt7Va4p9hHZUzUm3kLguKJ82jpj9V0PejWYhhdn+OYG4MePlYHjp2ENcBu3gW2+m
+	 xfHIVfmgQ0zSWK7VEcAQYPcKKwAmZyS8Bm6L+N5UifqAhC9PVhEuBCdeWKyxDyE9Egg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GYpNNHsh;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wYSeunY6;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406BE60A5BFE
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406BE60A5BFE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DD7606A338;
+	Fri,  4 Dec 2026 15:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DD7606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GYpNNHsh
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso760712f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:53:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796399614; x=1797004414; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
-        b=GYpNNHshUqwzbDDJ45HWKIM6wLtKZlTRP6jGEdlO0Ripki1kZwOIQxOE0p5ACwPofq
-         aurIA4KDm3EpSFbvrwT9S3ca1AcDGH28CfCb41WSZeX+7lVMi/lT1TVxE6EoWoMkknP9
-         PlFDbNMXtiDsfpQzqruTMDohw8LARpT8OC1tzGO0jO9Omegrv6qa8x4UfmkUp7u/cGDz
-         wPvJZO+PkO/kKmba9PHQcziVRG2KR2NEB4+MQNQ3bnCWFAqMZdTW6odeaXuyi7dIHUhB
-         9IjQW03T2sGAX+6+acVLyOGgEKd2CQUt79QnIYwsCpVx6haK5cjC1BIIb7hDsAUywMxm
-         e6fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399614; x=1797004414;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PSgD/W68YaH7efqr8taXp8ELBnYE9u43mcbHYxUuxMs=;
-        b=RDbcVRRDzCR75tHScCyGtnmQNwhpJRDC6P3XABDexkM02jgwSpYJaMk5vn+Wm1FlgJ
-         wPq3FDza71cIzsb4V8bQRxvgtXN+FskKV/pikWWMz1coftkNaqysHIkQJZCWMotrBT1j
-         H6rB9Hq6ncF/xu2gk8seIHH0KElwAmVELui4A1qbGEU1gYoozUDDnNHzE2yqOcejrg/8
-         dv+6qXmXSUHYIPiSyLBvNBxHfp++1ICpzYjhsmxP9LuUd0W8CstLWtOZEU8IahgiwZvk
-         L6WdOIAQFvsLA0ArSrPhTZtBzXEzW6f2owz2qBQt4flvOCwdT+d770XuKn+UYy7mf1qc
-         kBAg==
-X-Forwarded-Encrypted: i=1; AL+hErFmcKid1YsdIKSeSSlNsdOX9zAuMyvA1v5fSknGl54rvyds7wrXudIB0e5WVqNK2I1lcDUkQEKTZEko65c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3JHQ+vqOyrpHJZ/VFGPZpxsiKVSPlriynwpYYj/MKuQKMVl4q
-	AJB3r0jKHU1sqaYRRKh7DD/w5PjR2pabbrEaslzxdVCAv0q+gS3UuB9VvZ9SriXKEcs=
-X-Gm-Gg: AZFdTZccKgN1Oy7y3xbl8RJu8uqLmqStZU9a5FhoKD4OtvgSac56tCgSs0K+/zJ8sqQ
-	H2spRUBxv3JErGuxjdcS8lXZG6rEcttC+cZtURRTthU3iE7F7riD8SYZThzv92DTJtxKOIw2xfP
-	vOqsR3gQMDtUpKOXTtb1iXj1G1UFuyJqZAi6a1kmhWMmYSoVCAWQRd/hGtkcEo0KTRTYPoh95Iz
-	YWTbC2Oakur7yTu1ODSP5rLAxw8UIV6RmsZ8xGMRFyVxLyggF1XngUU9/P3mkbOC85ZAKsTTIBm
-	KA9FQ+RdxHVEoD8u/2Vejj8zDprLB3kAHUA05ZH3HDDNXEd5SHo7/a91pgCyupfYgwPJZYnvBZO
-	w+8tqsAL9P23LUHkaaXBpgStfczZ0xGtZRpYKW8ZZRjf0gKwAX7Z7nuJ1zJj3XtjAibd2DNHhzv
-	LmnewRA0yYQ1BiRHKzoHBGAM+zTVsNZuo8bL44haVNxg5ULFKms9Q3v+1xM6eM0pFko/5Q1zduF
-	Dx/SEwlJ6sQ/1AWpWXtm10pZOOtEp4hx1ZNqUQ2vs6LW1mHqblUIEK48k54g3jKK+2NTSAaOy2Y
-	wECs8/anX2bHAj6ant4wX2grDglV2ZO8BSoYoUcYB3dHPQf7Eg==
-X-Received: by 2002:a05:6000:4a19:b0:497:9e2a:b1e with SMTP id ffacd0b85a97d-4d1e7999141mr5145342f8f.9.1796399613488;
-        Fri, 04 Dec 2026 07:53:33 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm6397857f8f.37.2026.12.04.07.53.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:53:33 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Fri, 04 Dec 2026 16:53:20 +0100
-Subject: [PATCH v3 12/19] ASoC: qcom: lpass: add support for MI2S_SENARY &
- MI2S_SEPTENARY
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wYSeunY6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796399666; x=1827935666;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=j0l2+rsH9s7jB3cPU1I+iw4V/Td/+iLfhA9cjz16xCs=;
+  b=wYSeunY6eEQAXhJ45UNWJxQbfyEE+itK+pjbpnWC1pmeiTdgkCcYdqHG
+   TJw3tGHo4U1YFRFsxUwtvLToGT1VreXPP+8F4vNK32XXeZzad6nCW4Rim
+   6Ub6ubWfrtRrAN54GibckYwSOFGCd5WqDic39QKIdKwNEGWv+Zyf41iIY
+   AuZgaMmqDkSq0lgsXLvgGTsk//r1UjRH3481o6dLdEqZpBXjp5GiKdBjQ
+   19xqeoqBHoifEUlfqUwkTJgHrZxgK1/MI843BMsfBUV+UV4SAmnRtNQjk
+   b1ZAZu9XcCfuWWXqkcnfA0XTWWKBxh6vsA9Bab2nRpWdQ/M/Cave1Z3az
+   A==;
+X-CSE-ConnectionGUID: 7erzIybGSJG9FaUBbZFF7A==
+X-CSE-MsgGUID: lxZ3qDYcRkygdd8l2jl64g==
+X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
+   d="scan'208";a="234494369"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 08:54:20 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 4 Dec 2026 08:54:19 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 08:54:18 -0700
+Date: Fri, 4 Dec 2026 10:54:16 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: Thomas Gleixner <tglx@kernel.org>
+CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
+	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
+	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
+ controller
+Message-ID: <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
+References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
+ <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
+ <874icwpzlk.ffs@fw13>
+ <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
+ <87ecbyodnb.ffs@fw13>
+ <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
+ <87wlppmhz7.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,166 +89,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-topic-sm8650-el2-v3-12-8384ef0ac751@linaro.org>
-References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-In-Reply-To: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>, 
- Venkata Prasad Potturu <quic_potturu@quicinc.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4946;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=yVnb29DE2IGNQ7oDvcYRLuCZxgQifYpU3d0rHMopktY=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrEuHuPJTsVwAst4hmibJ8jJ51i3giHDIx24JIbz+a
- pUbp7LiJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCaxLh7gAKCRB33NvayMhJ0REZD/
- 4+ZZV6kY+z5zJPt+O4zmKE1w/0LOB0LXL8zQsVwTL5dDKVVxIT61OuzqKpVekxvsEuBv4JmfKiPmKj
- 1CGNQvp+vpoWFY9NicfQ9oUiJZ1jgfS64sq2SO7nfMXG7M90SDcwmpnE82H1uA2sfXvWw5QceYAa/2
- mLdJB+dg8dnnOsGNAHAAclF09pJqkgVH3vZ3idVfBTcqu1xBc+XCt5UMteP7rLj/P6+NYsdfeTfako
- T4Bd+KmnkNtNndLwW82gOgGDWvdZGyIn/TiCyEEjKar5mDhZo0e2JwqWwRTJfBdT6YJolqsxJ8TZwf
- AV+ieM/EdgyNHMbRUGJM+tooiWqsrPbogI3sqO310EwfUaEMxyfRhNi/Vk+8BoYk8Gjg7fhxUUDmfw
- 1bn6NHYmIhmxH8h4Z4s5tAtX0TH1OEgqSA/BF7FNpss/+c6TaxuvTHzqZyWBdExsfBzfvH8Vcyjck2
- ledEBT5XoW314096C8hKicieiCjOA8Z84FL4vwGNdcy34rKwoqWE0g50vmaFamBShgpk8NsSMS45J3
- hMZHL6RdHrPekHE4fFhdoZtgK97yBmYSIe8qHjpqKHvNo9/TgZ0XXZMktXWFjgezu8uzh5T+APq67o
- 4utrp6UrAramVRhL5/ccbxbc0mFVM1YkVYSD7OmpXAuuwEIFvaDlKaw1mVqw==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <87wlppmhz7.ffs@fw13>
 
-Now we use the helper to translate the DAI id into a proper
-MI2S port index, we can add support for the MI2S_SENARY &
-MI2S_SEPTENARY ports.
+On Fri, Dec 04, 2026 at 11:57:00AM +0100, Thomas Gleixner wrote:
+> On Thu, Dec 03 2026 at 13:14, Charles Perry wrote:
+> 
+> > On Thu, Dec 03, 2026 at 11:35:20AM +0100, Thomas Gleixner wrote:
+> >> On Wed, Dec 02 2026 at 17:20, Charles Perry wrote:
+> >> > On Tue, Dec 01, 2026 at 08:31:19PM +0100, Thomas Gleixner wrote:
+> >> >> > +	 * Clear it, then dispatch only the sources whose line is still high.
+> >> >> > +	 */
+> >> >> > +	writel(pending, intc->base + P64H_NVM_INTC_STATUS);
+> >> >> 
+> >> >> What happens in the case that there is only BIT(N) pending in STATUS and
+> >> >> that bit is not set in ENABLED?
+> >> >
+> >> > That happens only with PREEMPT_RT.
+> >> 
+> >> I don't think that's a PREEMPT_RT issue. That's an issue related to
+> >> threaded interrupts. Just add 'threadirqs' on the kernel command line
+> >> with a !RT kernel and you should observe the same.
+> >
+> > I've tested 'threadirqs' with !RT and I observe the same thing as with RT.
+> 
+> Not a surprise.
+> 
+> Let's look how level interrupt controllers work in general:
+> 
+> Hardware			CPU
+> 
+> Line is raised
+>                                 interrupt is raised
+>                                   interrupt()
+>                                     handle_level_irq()
+>                                       mask_ack()
+>                                       device_handler()
+> Line is cleared                                       ...
+>                                       unmask()
+> 
+> The mask_ack() does two things:
+> 
+>     1) It masks the interrupt so the it can't be raised again until the
+>        device handler completed. That's required because with level type
+>        the interrupt line stays raised until the device handler cleared
+>        it in the device.
+> 
+>     2) It acks the interrupt, which resets the logic in the interrupt
+>        chip to raise the interrupt in the CPU again.
+>        
+> So if ACK happens without masking the interrupt stays asserted or the
+> ACK might cause a 1-0-1 transition in some chips.
+> 
+> Threaded mode does not really change this:
+> 
+>      interrupt is raised
+>        interrupt()
+>          handle_level_irq()
+>            mask_ack()
+>            wake_thread()
+>            return	// interrupt stays masked
+> 
+>      thread()
+>        device_handler()
+>        unmask()
+> 
+> All what changes is the timing.
+> 
+> So this sequence:
+> 
+>    pending = read(STATUS) & read(ENABLE);
+> 
+>    write(pending, STATUS);
+> 
+>    pending &= read(STATUS);
 
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
----
- sound/soc/qcom/lpass-platform.c | 14 +++++++++++++-
- sound/soc/qcom/lpass.h          |  3 +++
- 2 files changed, 16 insertions(+), 1 deletion(-)
+This read() was on VALUE, see my diagram below.
 
-diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
-index 1e4fd1396b40..e2e1a6992871 100644
---- a/sound/soc/qcom/lpass-platform.c
-+++ b/sound/soc/qcom/lpass-platform.c
-@@ -274,6 +274,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(dai_id);
- 		map = drvdata->mi2s_lpaif[port_id]->map;
- 		drvdata->mi2s_lpaif[port_id]->substream[dma_ch] = substream;
-@@ -303,6 +304,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
- 	data->dma_ch = dma_ch;
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 	case LPASS_DP_RX:
- 		ret = regmap_write(map, LPAIF_DMACTL_REG(v, dma_ch, dir, data->i2s_port), 0);
- 		if (ret) {
-@@ -361,6 +363,7 @@ static int lpass_platform_pcmops_close(struct snd_soc_component *component,
- 
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(dai_id);
- 		drvdata->mi2s_lpaif[port_id]->substream[data->dma_ch] = NULL;
- 		break;
-@@ -400,6 +403,7 @@ static struct lpaif_dmactl *__lpass_get_dmactl_handle(const struct snd_pcm_subst
- 
- 	switch (cpu_dai->driver->id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(cpu_dai->driver->id);
- 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 			dmactl = drvdata->mi2s_lpaif[port_id]->rd_dmactl;
-@@ -442,6 +446,7 @@ static int __lpass_get_id(const struct snd_pcm_substream *substream,
- 
- 	switch (cpu_dai->driver->id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
- 			id = pcm_data->dma_ch;
- 		else
-@@ -481,6 +486,7 @@ static struct regmap *__lpass_get_regmap_handle(const struct snd_pcm_substream *
- 
- 	switch (cpu_dai->driver->id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(cpu_dai->driver->id);
- 		map = drvdata->mi2s_lpaif[port_id]->map;
- 		break;
-@@ -518,6 +524,7 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
- 	int id;
- 	int bitwidth;
- 	unsigned int dai_id = cpu_dai->driver->id;
-+	unsigned int port_id;
- 	int ret, dma_port;
- 
- 	dmactl = __lpass_get_dmactl_handle(substream, component);
-@@ -568,7 +575,9 @@ static int lpass_platform_pcmops_hw_params(struct snd_soc_component *component,
- 	case MI2S_TERTIARY:
- 	case MI2S_QUATERNARY:
- 	case MI2S_QUINARY:
--		dma_port = drvdata->mi2s_intf[dai_id] + v->dmactl_audif_start;
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
-+		port_id = mi2s_port_id(dai_id);
-+		dma_port = drvdata->mi2s_intf[port_id] + v->dmactl_audif_start;
- 		ret = regmap_fields_write(dmactl->intf, id,
- 						LPAIF_DMACTL_AUDINTF(dma_port));
- 		if (ret) {
-@@ -811,6 +820,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
- 		case MI2S_TERTIARY:
- 		case MI2S_QUATERNARY:
- 		case MI2S_QUINARY:
-+		case MI2S_SENARY ... MI2S_SEPTENARY:
- 			reg_irqclr = LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
- 			val_irqclr = LPAIF_IRQ_ALL(ch);
- 
-@@ -910,6 +920,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
- 		case MI2S_TERTIARY:
- 		case MI2S_QUATERNARY:
- 		case MI2S_QUINARY:
-+		case MI2S_SENARY ... MI2S_SEPTENARY:
- 			reg_irqen = LPAIF_IRQEN_REG(v, LPAIF_IRQ_PORT_HOST);
- 			val_mask = LPAIF_IRQ_ALL(ch);
- 			val_irqen = 0;
-@@ -1064,6 +1075,7 @@ static irqreturn_t lpass_dma_interrupt_handler(
- 	case MI2S_TERTIARY:
- 	case MI2S_QUATERNARY:
- 	case MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		port_id = mi2s_port_id(dai_id);
- 		map = drvdata->mi2s_lpaif[port_id]->map;
- 		reg = LPAIF_IRQCLEAR_REG(v, LPAIF_IRQ_PORT_HOST);
-diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
-index 78125048b064..4407996fb145 100644
---- a/sound/soc/qcom/lpass.h
-+++ b/sound/soc/qcom/lpass.h
-@@ -45,6 +45,7 @@ static inline bool is_mi2s_port_id(int dai_id)
- {
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
- 		return true;
- 	default:
- 		return false;
-@@ -56,6 +57,8 @@ static inline int mi2s_port_id(int dai_id)
- 	switch (dai_id) {
- 	case MI2S_PRIMARY ... MI2S_QUINARY:
- 		return dai_id;
-+	case MI2S_SENARY ... MI2S_SEPTENARY:
-+		return MI2S_QUINARY + (dai_id - MI2S_SENARY) + 1;
- 	default:
- 		return 0;
- 	}
+> 
+> does not make sense for a sanely designed level type controller which
+> usually does:
+> 
+>    STATUS = LINESTATE & ENABLED
+> 
+> and if it has multiple input lines then the output is simply:
+> 
+>     OUTLINE = STATUS(0) | STATUS(1) .... | STATUS(N)
+> 
+> From your code and comments it seems STATUS is latched which does not
+> make sense.
+
+We have 3 registers, VALUE, STATUS and ENABLE. VALUE is the live output of
+the device, STATUS reflects a latched value of each input and ENABLE
+controls which output gets muxed:
+
+              +----------------------------------------+              
+              | nvm-intc                               |              
+              |                                        |              
+              |                                        |              
++--------+   VALUE[0] +------+ STATUS[0] +---+   +---+ |              
+| Device |----|------>| Edge |---------->|   |   |   | |              
+|        |    |       |      |           |   |   |   | |              
++--------+    |       +------+           |AND|   |   | |              
+              |                          |   |-->|   | |    +--------+
+              |                          |   |   |   | |    | APLIC  |
+              |             ENABLE[0]--->|   |   |   | |    |        |
+              |                          +---+   |   | |    |        |
+              |                                  |   |----->|        |
++--------+  VALUE[1]  +------+ STATUS[1] +---+   |OR | |    |        |
+| Device |----------->| Edge |---------->|   |   |   | |    |        |
+|        |    |       |      |           |   |   |   | |    |        |
++--------+    |       +------+           |AND|-->|   | |    +--------+
+              |                          |   |   |   | |              
+              |                          |   |   |   | |              
+              |             ENABLE[1]--->|   |   |   | |              
+              |                          +---+   |   | |              
+              |                                  |   | |              
+              |             ...                  |   | |              
+              +----------------------------------+---+-+              
+
+Is it a problem that ENABLE doesn't prevent VALUE from latching STATUS?
+
+> 
+> But even then it does not explain how the status bit stays raised with
+> the mask_ack() sequence of the level handler.
+
+Because ENABLE acts on the output, it doesn't prevent VALUE from latching
+STATUS. So if another interrupt happens while calling the device handler
+STATUS will be high, even though ENABLE is 0.
+
+> 
+> That makes me very confident that these SoCs are redefining the future
+> for space and mission critical applications :)
+
+I'm sure it will with your help!
 
 -- 
-2.34.1
-
+Thanks,
+Charles
