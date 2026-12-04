@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420040;
-	b=mZ9E4N8wZ+dqRSK58ugBnEL4172YUGAALQMpsRpaBQhhyTC/LldhnAB1xq7MGjbgQQek
-	 CtF4aZXjcQdkkRLyEt7SuFuQ5364TYoDQ7FEiCOeYgPEa2h9xvwfrK/fgr3mdbHlxTUJ5
-	 Xc3vDDmCivsJ/AGT6QLZXmLud8hBwRmFcLc/cwPczE8w4vpIrc9w7BhtuEY0uzzslMQ2r
-	 NEM754aIXfl565GANfN4NIt5BVmM9UUo59vPIhdJSP255fFRls5N7w58NUwZB8hCu1FIX
-	 NavvMLCSkctuUFIosSZ1OWhGqk/aZ85HVePvajYyrUbhkOIlEmBCoWT/k1BeHbXfN9Q==
+	t=1796420041;
+	b=Il+OTe2iHwHqKQhm+lIxb9tgF0kQNN33fe860gECEQYWxBtwOsDuD6Pv16/Kn4CgM82w
+	 ixqQ6i/EJYVqGZ2KHHIIa7dONHl+3gnZP8MHKoQXe9y8RAT+4Ko4nbHMYW0oHdOo7Na4n
+	 VkOMe2gUu2+TLKskCDkr6i20Yp0FMfXX7PjKUgCKav9vRlMLszTBL5e15Kut+C3drUHJ8
+	 Hb+1vt37ORPe5LIv1mKXJkg7PwstVGO4jT1y1dTCX0inL77Ka7dCPUiR9Be2UqRbpkUaz
+	 1ZxBw0DxO1bmpQdP/Jd/Py7y+RYT3YUNL/sB3ek+DkFM3AV5mpKO2g4QBAWNS+NmcEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420041;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=6Bl9ckZtREe1RH6jLBOgpkm9DosVd9r95j/SDqbnw+c=;
-	b=4E8B9Xp1xLrxn5LKI+NV7Lio37+K3krnatS0TMbVwRs17A60sKoUVt1O/1RzRZNDD1Nn
-	 68rlsIAshlNFj/Vg5KNrl5CGIwzgkwIaZUuwxun8FCO79TuBRqUYqs1EJrErd8LkUPdf8
-	 KR0OiNZgpNgeKGKxG4rt0SCSz7vm4E3Nkbpu1AyJSEZHsCicK6zSIvFaYXm+GimvKYC1c
-	 yXn7MtnAaT5laR8qnge+ajca59UfY6iV63MS9BVxqLT4F7iN9+8IW9VQOiqKXwnmPdG9J
-	 dHd1RaO47WLEmF2yzwf0nGMTjvqoJbWmjhK5t6FAM4bhehs7fcbmCcUTAvNv+WN0ipQ==
+	bh=NLY5bjcRJ/+FatNTTRiuN33lNpi6b5JjrtZR82OCFGQ=;
+	b=rgDN1CFCfY0uUQNLgp33hZ/C9tiW9GMcpo+jBmhMqSZa/Z/GbMgE6r/rpbi4od9PVdcs
+	 f0+Gg+EDlh+eTlGzlQWGTiv1dashqK6GhQaJDLasyzb170KBgxk/0w7G2SX7rPUEgtcqq
+	 evpT2hDrEXwbWSVYeeNg1f8DhwgKB6MX+7zRwGE2yuq0pIDHJnyYDANiviiolAAzfLHt4
+	 MLZhAHaji3OIMvfSOOm1L7zXjY/THJKrWdbnKubCiUSIpAOjKDdBcPvTJfdXv830RY8xh
+	 vR2BjU7/rQcgCXMkiOJO8F/scOSmvt1qbFN1y9XsrblKSF6fI0UxtxtKppjyNunp+dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=abXspohr;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oXsel76O;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F1B606A339
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F1B606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C34B606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 21:34:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C34B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=abXspohr
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oXsel76O
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 25FDC1A1938;
-	Fri,  4 Dec 2026 21:33:59 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3138D1A1943;
+	Fri,  4 Dec 2026 21:34:00 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E8BC0603C4;
-	Fri,  4 Dec 2026 21:33:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8078011EA1870;
-	Fri, 04 Dec 2026 22:33:56 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 055A5603C4;
+	Fri,  4 Dec 2026 21:34:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D2EBF11EA0CC9;
+	Fri, 04 Dec 2026 22:33:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420038; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796420039; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=6Bl9ckZtREe1RH6jLBOgpkm9DosVd9r95j/SDqbnw+c=;
-	b=abXspohrY/ttiEPxtmU11EKFT22SzEQlFs8j1QTgymWFa+xvco9nA52pH6LKNw6YUkAOMT
-	Ul9jqWJPTtujij8Wb6tVjM5dh5sqE17vfbtdQlCvDUoEozUrlOXZsEm2xSnN3mF4311AL/
-	m00ZeUZ8XH6qNeD8NOpEBAdGlEzwG9/3jW0Rkwm9BA7X/BssEwsgIdfZRiVFAlwwD8TG+Y
-	G/0ySqml7XiXST2fcpGSTyynRTngix8Sq7LQY69Ffq7ktr+xM9DILRiWIMnQR3rrnzBjji
-	T8VcFTKxUMAth0BfgeyhVM7iyCSwLXlAOVCIDg0lZP8YPi+MNuUQ6LRf/00sqA==
+	bh=NLY5bjcRJ/+FatNTTRiuN33lNpi6b5JjrtZR82OCFGQ=;
+	b=oXsel76OKsQdgUDjXRc1o5wENwaDRS2znPiWKWecYgr7bcGnAc6LlDpNSJap9dT+64HFWs
+	B5kvaS4e2FGF2Pi8MdlmAZZxdd8QViV4B4N/afLMl8hgtg4BBUfJr5W91BXrTB1fALcHlt
+	eOYJ8qebNf329joNMJXI8UVcsA2AjmTA0lROSzQQvYSfZwMZisrnRgN9A9yf/U1U31A3MT
+	SRxyDmgJT9xDKjfcwwGOu6/XvYo4Oo4nOXClYHcDEkLI63wy6SvSXbUprprusu4Br1PgAv
+	qI8bkR6kDHDPNMSfx5LclvCyP2hxL16gAqYSTTwMbMEPXxBHgfNEEnA73vOKxg==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Ho Jie Feng <hjf3108@gmail.com>
+To: richard@nod.at, vigneshr@ti.com, Ping Li <leeonion.muyu@gmail.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261123165702.641230-1-hjf3108@gmail.com>
-References: <20261123165702.641230-1-hjf3108@gmail.com>
-Subject: Re: [PATCH] mtd: spinand: fmsh: add support for FM25S01
-Message-Id: <179642003640.1379194.98006364775263230.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:56 +0100
+In-Reply-To: <20261125122135.44696-1-leeonion.muyu@gmail.com>
+References: <20261125115108.4147741-1-leeonion.muyu@gmail.com>
+ <20261125122135.44696-1-leeonion.muyu@gmail.com>
+Subject: Re: [PATCH v5 0/3] mtd: rawnand: protect DMA engines from
+ vmalloc'd buffers
+Message-Id: <179642003874.1379194.1550309232456991743.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:33:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,16 +75,24 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 24 Nov 2026 00:57:01 +0800, Ho Jie Feng wrote:
-> Add the original FudanMicro FM25S01 (1 Gbit, 2048 + 128 bytes per page,
-> 64 pages per block, 1-bit on-die ECC per 512 bytes).
+On Wed, 25 Nov 2026 20:21:32 +0800, Ping Li wrote:
+> While discussing a proposal to also allocate the mtdchar read/write
+> bounce buffers with kvmalloc() [1], an audit showed that raw NAND
+> controllers may DMA the buffers handed by the NAND core without
+> declaring NAND_USES_DMA, so nand_base never bounces non-linear-map
+> buffers for them (see the use_bounce_buf logic in
+> nand_do_read_ops()/nand_do_write_ops()).
 > 
-> 
+> [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: spinand: fmsh: add support for FM25S01
-      commit: 390fd2b83044cd4628049a09fdb80e97cc641f4d
+[1/3] mtd: rawnand: intel: declare NAND_USES_DMA
+      commit: 9c6cf2bb11ca99bdbf789d17d59f5cc3044c0459
+[2/3] mtd: rawnand: intel: unmap the DMA buffer in ebu_dma_start()
+      commit: c408988a803b0bc2ebbc9402210d7a1f5a35cb48
+[3/3] mtd: rawnand: r852: declare NAND_USES_DMA
+      commit: bb29c651f8ecb8aa005630d7739859bbc2760714
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
