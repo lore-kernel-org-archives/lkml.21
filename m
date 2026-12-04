@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409956;
-	b=nP0F4CI9Fk0bUT+/0+rE/osMC2fMMsnejVUhNrytfl3VO/Lg6kUg3ptwIBF22tJlVKTn
-	 yia8lGePnPA8DdTcWI/Im6xTHWS/cb4KhEAix8/JvuGyAOIZrXiFbVIutWMnUmUtOGwGl
-	 KIGftbxBYwWWEFHYqxei2bTj1JooEmbfHe5bA18CjtJIWQhVqnr87rsqos0qRl2Qd3rMi
-	 IeBYi12f3os1sDphAK2PHWYD2x/XQkXLiRo6e1/+150Ws31J4MFov+Ixg68QKbcNYjWoe
-	 2Ab14teAOwHEZlMsS31iO8K5CrXss0WPenf+5jOqkD23ZkmGq5o8PttM48j+iwduUfA==
+	t=1796410007;
+	b=mr1mbOSSVrcQIXDtMYemJUzo36t9vizsifh/CDXzvmmIfOXG7aRDx5PUCf6+AJkXi411
+	 p5E9Xpw/6k4gmxG17bhPdGq4bnlKMf9IyuqUniZzbAu840tCAH5BZTuca6pG2BS+3EwHQ
+	 CesKh0IJYHsSk8kec1NAYMl1CNCFPTfrOH0RzzuZbOEwBp0V0WK/02Dlv7Xn3+1OQqVFv
+	 Xm2LxmvxZumGf1/2H8rAcxTSWW8rK21o2KDHdvX7k8j18wYCyu3arCeOeCwCi9fMzB04+
+	 paXiEFtoa0DpdM0AVNB/NFd4jcVPD1CafhRS8UCxR868LHDi0bFQDmZx9H+Fv5av7Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409956;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RJd9ADiJnGIH2/KoPJ+a9mIS6JYdX78OMEOwNFxeH7w=;
-	b=4ACDwu2p1dBFHIrJ2cxx3YU59ZBT0zPGb2BSlrnk+msqORlt0a6jHBtKoZtLYMZqNINU
-	 lUm84dokxVc8bmf0m0zKE6bNCCfBPBM1U0g/MXplJmlC1mu5jS127uW8dSky4k7z08Ooa
-	 +P7MMZJ2KUqXfcsJOK8zyoBoaEbRMVCjvAxrzIfUZY3DoCt7a5+TvHIS5kV8jsptX0Flr
-	 4bPNNjZm7IB7olU0R1gWwBZcjVNyEnRQfo3OTIlzzuieEJjgLh+AOa78e8Y1GsNtw8V/2
-	 RKOhZa7BildPTFaTAPWjN6jc2A8hPrNj1lCowWmcPlBt0rH0LKJ2qTWPZIvs95LmzNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410007;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=r1x0C870V+Tgn2fqoccwwEIi5GNq8QJCFZ+0+8aAB2I=;
+	b=sQf1oQkvAOvucaXinDGFuT9qgHyfnxKaW9W6OTSPvooj53iaBkpGsREnA4hPKt981n1D
+	 b2nuYzj4KAxSwtHyff47ovjdDL2PpWQ7M1UrthxcOYl6RNgXPcJNCed4KpDH7/iV3ffuV
+	 pmsGXJyvXyeV37nXeoWX/353foUFVHwe0/XMtC2mOaeLiIekijKnA2f6qolsr430YaCbs
+	 M0D4HU3ZiFDD7OCItRFseHpNPKH6dhGFMKG0xqWVViZByrlipLNjuIJYJlwKKhgS33Avv
+	 gXQ4DckkTmWVaaDxYwe6s1CGy8NJzh7ooOHqf6zMbf1hOe/go1GozteS6TAVUq7Ke3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=h+J1S1VS;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEqMc7+f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E05606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E05606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F51606A322;
+	Fri,  4 Dec 2026 18:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=h+J1S1VS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796409953; x=1796669153;
-	bh=RJd9ADiJnGIH2/KoPJ+a9mIS6JYdX78OMEOwNFxeH7w=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=h+J1S1VSJUGQblM1hh/kDlBE7NWqTxJlBGGjcCnsYZZz9GrLGPbzp3wZj+H/fopwg
-	 eedTNuDZ1NZb36j/vhdMq+1qFt6L5EbUVz4hzOKJFJfOdUVMjkY9z8zNVu+RnxpTYe
-	 OUEWa1dD/WdHBY+mpDMw37z/FjnT+rtq4avWFtqTiz/6tyJweDx21zpE/HnTy87yhO
-	 XtEcbXKVMfJCMEVnaxErE7DNZzrEaKKm523EbdYKDrR0HoLyqRPBtSF6tNLmuBr16N
-	 a2DQyEIuNQm54nF8I2qKjr8+uogHcPg9Qgo0rGlrTm/S1N6DEq9GlwSjx6K2bu45qQ
-	 SQlYc94mddOlg==
-Date: Fri, 04 Dec 2026 18:45:47 +0000
-To: Baolin Liu <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: linkinjeon@kernel.org, hyc.lee@gmail.com, ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v1 01/13] ntfs: limit writeback allocation to the dirty range
-Message-ID: <179640993906.154108.3521906504217124720.b4-reply@b4>
-In-Reply-To: <20261203040352.1161120-2-liubaolin12138@163.com>
-References: <20261203040352.1161120-1-liubaolin12138@163.com> <20261203040352.1161120-2-liubaolin12138@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: de7d933e0a3bdf9c7c9bcc4196ae659bcd95ae5b
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEqMc7+f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00FE11F00936;
+	Fri,  4 Dec 2026 18:46:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410007;
+	bh=r1x0C870V+Tgn2fqoccwwEIi5GNq8QJCFZ+0+8aAB2I=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=TEqMc7+fj++8GUxBrwWwaigjxAV0VwWsNVGxLCIzTzszIGwjifKEY/Q1fWnqcy2F3
+	 DZT8wFUwngP14ho/CYA0wfC9vitVxH/PpT3sdqtXl5bLPQzL3oJ9JRDlqi5BgItLmz
+	 774UFlNf4ScMlSYD0QXk6NHAn1G74BuDzRudCi+3y9NmxMmu4Wir9AzJXeFaiRyIr/
+	 VQL7mUi5oUV7kTgOXS4xt1rYr9hgkiwRXP78aAtIrTIvCkNPhKRqwt3ADtEovh2fY0
+	 88XwNESaC0Mt0QG+t24lGWuB3YQ+eFWqKglDEfmobCe9QS54yzBqGDVethOumHGtUK
+	 oMFkCrGMhUmxw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id B3EE6CE0865; Fri,  4 Dec 2026 10:46:46 -0800 (PST)
+Date: Fri, 4 Dec 2026 10:46:46 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Ziwei Dai <ziwei.dai@unisoc.com>
+Cc: rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun.feng@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, lina.yang@unisoc.com
+Subject: Re: [PATCH] rcu: Stop re-initializing ->boost_mtx on every boost
+ cycle
+Message-ID: <54f4e89b-d235-4cc6-b381-6012e5b8abfc@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261204100830.226336-1-ziwei.dai@unisoc.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,54 +73,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204100830.226336-1-ziwei.dai@unisoc.com>
 
-Hi Baolin,
+On Fri, Dec 04, 2026 at 06:08:30PM +0800, Ziwei Dai wrote:
+> rcu_boost() calls rt_mutex_init_proxy_locked() on the permanently
+> embedded rcu_node::boost_mtx at the beginning of every boost cycle.
+> That helper runs __rt_mutex_base_init(), which rewrites lock->wait_lock
+> via raw_spin_lock_init().
+> 
+> The rewritten spinlock may still be in use by the task that was
+> boosted in the previous cycle.  That task releases ->boost_mtx with
+> rt_mutex_futex_unlock() from rcu_preempt_deferred_qs_irqrestore(),
+> and it does so *after* raw_spin_unlock_irqrestore_rcu_node().
+> rnp->lock therefore does not serialize that release against the next
+> round's re-initialization, contrary to what the comment in rcu_boost()
+> claims.
+> 
+> Nothing else serializes the two, either.  rt_mutex_futex_unlock()
+> clears ->owner under ->wait_lock, and only then releases ->wait_lock.
+> As soon as ->owner is NULL, the rt_mutex_lock()/rt_mutex_unlock() pair
+> of the boost kthread takes the fast path, which does not touch
+> ->wait_lock at all.  The kthread can thus complete that pair, return
+> from rcu_boost(), enter rcu_boost() again and re-initialize
+> ->boost_mtx while the previous owner is still inside the wait_lock
+> critical section of its rt_mutex_futex_unlock().
+> 
+> When this happens, the non-atomic rewrite lands on a spinlock that
+> another CPU currently holds.  On ARM32, which uses ticket spinlocks,
+> this was observed on a 32-bit ARM system with CONFIG_DEBUG_SPINLOCK=y
+> during a reboot stress test (the RCU boost code there is identical to
+> mainline) as a lock word going from 0x00010000 (next=1, owner=0:
+> held) to 0x00010001 (next=1, owner=1: free) while the real holder was
+> still inside the critical section: the re-initialization clears the
+> lock word, the unlock of the previous holder increments the owner
+> ticket, and the next acquisition of the boost kthread then "succeeds"
+> on a lock word with owner == next.  The unlock of the boost kthread
+> fails
+> 
+> 	SPIN_BUG_ON(!raw_spin_is_locked(lock), lock, "already unlocked");
+> 
+> in debug_spin_unlock() and panics:
+> 
+>   BUG: spinlock already unlocked on CPU#1, rcub/0/22
+>   lock: rcu_state+0x6c/0x880, .magic: dead4ead, .owner: rcub/0/22, .owner_cpu: 1
+> 
+> On architectures using qspinlocks the tail/pending encoding of a
+> queued waiter is lost instead, so the failure is expected to be less
+> obvious there (a hang or silent corruption rather than a clean BUG()).
+> 
+> Fix it by initializing ->boost_mtx exactly once, in
+> rcu_spawn_one_boost_kthread(), before the boost kthread is published
+> via ->boost_kthread_task and hence before any rcu_boost() can run.
+> Each boost cycle now only transfers ownership through the new
+> rt_mutex_boost_set_owner(), which is rt_mutex_init_proxy_locked() minus
+> the destructive re-initialization.
+> 
+> This is safe because the waiters tree is always empty at the start of a
+> boost cycle: rcu_boost() is only called by the single per-rcu_node
+> boost kthread, which completes its rt_mutex_lock()/rt_mutex_unlock()
+> pair before returning.  A WARN_ON_ONCE() documents and checks that
+> invariant.
+> 
+> Fixes: 02a7c234e540 ("rcu: Suppress lockdep false-positive ->boost_mtx complaints")
+> Reported-by: Houtang Zhang <houtang.zhang@unisoc.com>
+> Signed-off-by: Ziwei Dai <ziwei.dai@unisoc.com>
 
-On Thu, Dec 03, 2026 at 12:03:40PM +0800, Baolin Liu wrote:
-> A buffered write into a hole reserves space before copying user data.
-> If the copy faults partway through, writeback can allocate the clean
-> remainder of the reservation because it maps up to allocated_size.
-> After fsync and cache eviction, reads can expose old disk contents
-> instead of zeros.
+Good catch, and nice fix, at least from an RCU viewpoint.  ;-)
 
-Patch 13 of my delalloc series v5 [1] fixes the same bug in a different
-way: writeback maps up to the end of the dirty folios that follow the
-one being written, and zeroes a cluster larger than a page on the disk
-only when some of its folios below initialized_size are not dirty.  I
-ran your patch, ported onto patches 1-12 of v5, through our reproducers
-on the current ntfs-next.  It passes the same ones as patch 13
-(killed_short_write_wb, hole_fill_stale, stale_wb_race and the others).
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-Mapping one dirty range at a time costs time with clusters larger than
-a page, because every new cluster is zeroed on the disk before its
-first folio is written.  fsync() of 384 MiB written into new space, 3
-runs each, on a kernel without debug options:
-
-  cluster size     your patch       patch 13         ntfs-next
-  512 B, 4 KiB     98-113 ms        111-140 ms       172-204 ms
-  64 KiB           242-260 ms       110-120 ms       170-177 ms
-
-Your patch also makes mkwrite_past_init pass, which patch 13 does not.
-That test stores through a shared mapping 2 MiB into a file whose
-initialized size is 4 KiB, and then reads the tail of the first cluster.
-Your patch zeroes the whole first cluster when the first 4 KiB are
-written back, so the tail happens to be zero.  From reading the code, a
-cluster allocated another way, for example by fallocate(), would still
-show old data there; I have not tested that.  Zhan's "ntfs: zero up to a
-page that a shared mapping makes writable" [2] fixes that case where it
-starts, when the write fault moves the initialized size.
-
-Would you be fine with dropping 1/13 from the large folio series and
-basing it on the delalloc series instead?  I have not tested the large
-folio patches on top of v5.
-
-[1] https://lore.kernel.org/all/20261204-b4-ntfs-delalloc-fixes-v5-0-1cd026=
-7df2cd@proton.me/
-[2] https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gm=
-ail.com/
-
-Thanks,
-Ernest
-
+> ---
+>  kernel/locking/rtmutex_api.c    | 35 +++++++++++++++++++++++++++++++++
+>  kernel/locking/rtmutex_common.h |  2 ++
+>  kernel/rcu/tree_plugin.h        | 29 ++++++++++++++++++++++++++-
+>  3 files changed, 65 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
+> index eb18b09..19422b7 100644
+> --- a/kernel/locking/rtmutex_api.c
+> +++ b/kernel/locking/rtmutex_api.c
+> @@ -294,6 +294,41 @@ void __sched rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+>  	rt_mutex_set_owner(lock, proxy_owner);
+>  }
+>  
+> +/**
+> + * rt_mutex_boost_set_owner - make an initialized rt_mutex appear to be held
+> +		      by @proxy_owner
+> + * @lock:		the rt_mutex, which must have been initialized already
+> + * @proxy_owner:	the task to set as owner
+> + *
+> + * No locking. Caller has to do serializing itself.
+> + *
+> + * Counterpart of rt_mutex_init_proxy_locked() for RCU priority boosting,
+> + * which reuses a single, permanently embedded rt_mutex
+> + * (rcu_node::boost_mtx) for every boost cycle.  This performs exactly the
+> + * same owner assignment, but deliberately does *not* re-initialize @lock
+> + * and therefore does not rewrite lock->wait_lock.
+> + *
+> + * Re-initializing ->wait_lock is not possible once the mutex is in use.
+> + * The task which was boosted in the previous cycle releases ->boost_mtx
+> + * via rt_mutex_futex_unlock(), and it does so without holding the rcu_node
+> + * lock.  The ->owner = NULL store in that path happens while ->wait_lock
+> + * is held, so the fast path of rt_mutex_lock() can already succeed at
+> + * that point.  Rewriting ->wait_lock from the boost kthread in this
+> + * window lands on a spinlock which the other CPU still holds, which
+> + * corrupts the lock word (on ARM32 ticket spinlocks the previous holder
+> + * then trips "BUG: spinlock already unlocked") or, worse, lets two CPUs
+> + * run inside the wait_lock protected section at the same time.
+> + *
+> + * Callers must initialize @lock once, up front, and use this function for
+> + * every subsequent ownership transfer.  @lock must be free and have no
+> + * waiters queued when this is called.
+> + */
+> +void __sched rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
+> +				      struct task_struct *proxy_owner)
+> +{
+> +	rt_mutex_set_owner(lock, proxy_owner);
+> +}
+> +
+>  /**
+>   * rt_mutex_proxy_unlock - release a lock on behalf of owner
+>   *
+> diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
+> index c38b7bd..6167c87 100644
+> --- a/kernel/locking/rtmutex_common.h
+> +++ b/kernel/locking/rtmutex_common.h
+> @@ -81,6 +81,8 @@ struct rt_wake_q_head {
+>  extern void rt_mutex_init_proxy_locked(struct rt_mutex_base *lock,
+>  				       struct task_struct *proxy_owner)
+>  	__must_hold(&lock->wait_lock);
+> +extern void rt_mutex_boost_set_owner(struct rt_mutex_base *lock,
+> +				     struct task_struct *proxy_owner);
+>  
+>  extern void rt_mutex_proxy_unlock(struct rt_mutex_base *lock)
+>  	__must_hold(&lock->wait_lock);
+> diff --git a/kernel/rcu/tree_plugin.h b/kernel/rcu/tree_plugin.h
+> index ae5d21b..11f5acf 100644
+> --- a/kernel/rcu/tree_plugin.h
+> +++ b/kernel/rcu/tree_plugin.h
+> @@ -1222,9 +1222,22 @@ static int rcu_boost(struct rcu_node *rnp)
+>  	 * rnp->lock also resolves races between our priority boosting
+>  	 * and task t's exiting its outermost RCU read-side critical
+>  	 * section.
+> +	 *
+> +	 * But rnp->lock does not cover the release of ->boost_mtx itself:
+> +	 * the task boosted in the previous cycle drops it with
+> +	 * rt_mutex_futex_unlock() *after* it has dropped rnp->lock, so that
+> +	 * release can still be in flight here.  Never re-initialize
+> +	 * ->boost_mtx, as that would rewrite ->wait_lock while the other CPU
+> +	 * might still hold it.  ->boost_mtx was initialized once by
+> +	 * rcu_spawn_one_boost_kthread(), so only transfer the ownership.
+> +	 *
+> +	 * The waiters tree must be empty here: rcu_boost() is only ever
+> +	 * called by this rcu_node's single boost kthread, which completes
+> +	 * its rt_mutex_lock()/rt_mutex_unlock() pair before returning.
+>  	 */
+>  	t = container_of(tb, struct task_struct, rcu_node_entry);
+> -	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, t);
+> +	WARN_ON_ONCE(!RB_EMPTY_ROOT(&rnp->boost_mtx.rtmutex.waiters.rb_root));
+> +	rt_mutex_boost_set_owner(&rnp->boost_mtx.rtmutex, t);
+>  	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
+>  	/* Lock only for side effect: boosts task t's priority. */
+>  	rt_mutex_lock(&rnp->boost_mtx);
+> @@ -1334,6 +1347,20 @@ static void rcu_spawn_one_boost_kthread(struct rcu_node *rnp)
+>  	if (WARN_ON_ONCE(IS_ERR(t)))
+>  		return;
+>  
+> +	/*
+> +	 * Initialize ->boost_mtx exactly once, here, before it is made
+> +	 * reachable through ->boost_kthread_task and therefore before the
+> +	 * first rcu_boost() can run.  Passing a NULL proxy owner leaves the
+> +	 * mutex unlocked and unowned, and applies the same lockdep class to
+> +	 * ->wait_lock that rt_mutex_init_proxy_locked() used to re-apply on
+> +	 * every boost cycle.
+> +	 *
+> +	 * rcu_boost() only transfers the ownership of ->boost_mtx from now
+> +	 * on, so that ->wait_lock is never rewritten while the task boosted
+> +	 * in the previous cycle may still be inside rt_mutex_futex_unlock().
+> +	 */
+> +	rt_mutex_init_proxy_locked(&rnp->boost_mtx.rtmutex, NULL);
+> +
+>  	raw_spin_lock_irqsave_rcu_node(rnp, flags);
+>  	rnp->boost_kthread_task = t;
+>  	raw_spin_unlock_irqrestore_rcu_node(rnp, flags);
