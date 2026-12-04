@@ -1,73 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372611;
-	b=nivepU2pM99nQJxxh7nfrOpXdkUL+8Qeqzn4H1FDYGfTP/9eApbflrnl1+X4oGi7A1qv
-	 qQ+qth784mcl5sLOVaH2Fvtfl74r7JaxnC9drzEIzlh6LwelIWZMnE5NJE73/4+tkxhx1
-	 n4pZVmRk9EE9tKGjovZaUKyUF+iGZr+KNMrMJNFDlWzdQuXPmwlcxdwc2LEyIWtT/EO0T
-	 j7AlXSyHpHm9rngcasQqRNocGJgKwFiB9A3HB/V/s5Rp1kic5Ic+YCCuuqYC6YQ9ggqfx
-	 kqkDVFMjGkWk3CdLwGZ7NczXa0zFywz8UvzywYMOP4JzqCI/85yfwKnZ50v39VKTORg==
+	t=1796372645;
+	b=hUYDgg+uNQD7Nf4h+SrtkmN4crnupFBE9i/n1cr0/LeVfJYH8NsDVb0uzqcmpjekHH46
+	 LloVeCt2Fix49BgyfFvK540cKnwZMD6T54OEAtC+qbbmLgSHjd9AA7MSL8q+lez5nGIT5
+	 FaiLNN1GEsBn1wX//u/Rtt9v+V32zMhRdhsGhfbMq9D5OHnfMbgGV2lvscs31rOskhJF3
+	 mkwRtZKtQpz+sgCz1C/wkrLNnf1wCykq+xdEINszR6pq26pByLTVyetzIDBhyvsB+AeRC
+	 mOu14BabeV2jXxrnH/Z5+hogqfsNLJ3HCRCkMS4ztz+Y4iQbcwJjbfWmPeGNGaPCXEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372611;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zO60znW8h7qJJn94oZHxOcbAfw6im9McBWBXwE0WsIs=;
-	b=jMDRGj/4hiE4dJ/r+22Sk+qzHjFO1AlJs9zXESTXNTdWXoRUhZCMmu/nc9IdBNwBO/dd
-	 jD2sWTyH6the1YDyCIQECfbP7FmeJnrgdz360XkSlpHqDfeP52/YCyY/2R5Stz9iD2vZ3
-	 Ur1V1xNRmVzzkpoqt4PsgDBent4ooN4PeZVnxqSK5diOZbvxkQ48t/F0si+Rk2uB7dWcS
-	 6x17ckW5Xc3Z6xw1Hh8SPqD/08rtDVT/0Ghmr88tu6S9N3HuL1SoPEFM9efDX5tRgh8dy
-	 DkE7owuUv8AG0zVaUeoVC8CiCnwa4Jqbk9afMqaNhvDcm+BCyxi7yDxK2wKaATFOBvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=V0RiDhyBHrF92cxe2jRkiUWkoYWHj5/88JZdF0KQQoo=;
+	b=hhD2+Ur9VyAYPj9pKP8pn9BK0mUOJn9l263/RZ0DlfdKdZ9AQxiaQffTCgK0dlYBn+Oy
+	 5McWh4nCnzb+0Lgm1O7sFxuy4G1C8CBDVYuk5FKwsNOs8HG3iCC1TF7PRSkvu6LGUkguJ
+	 0zIICeMcWjzZ09hpNehnf9dXGKxsbG7iX6j7DPK2EQJHL8uf97EsN/DrgloyhGjCtztXf
+	 Y6bYkP0rxZPky5L65EqcsxfaXQosE02djIaOkWJed/eb5s3Rp6S46Mhqgbu25xY5gNflp
+	 NWzQ5fLWIsXztcqHBnZBv1eEa7VjBr19JjDug+XqDfV3D+IcxzYMEcwFr3It+LpDSCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=AgHdRuho;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MG2hgKR6;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8FF606A32F
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA8FF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9D4606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 08:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9D4606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=AgHdRuho
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=zO60
-	znW8h7qJJn94oZHxOcbAfw6im9McBWBXwE0WsIs=; b=AgHdRuho1UpIHR3Fji+1
-	hFzBZYcVFGcmV0nZn3RnKHixLT+cPa7aCtRtjVJk8EBYyT6KF5JibsDLh+e86DDP
-	2jJVjb3lk797MImZVjAQRhuh4/HgINMhOGdXRSmfLb7CrLNCvsGKjh8YSc2JMXWF
-	kwwkkIaiIfpBjpP+wAmNsw0QYAzhApHGqoQlvaq+iXIXO2/q2HBS33QdnW5N9Gnm
-	SHtsHv5qF3EGfrxbaG8q1/YMV1F26uXwpaDYZo2JJrSqxptQ+UTLxBaDouIUTDt4
-	D9fCMayUZvJnORgUnxoST1jLsbaxCXPUY4UdaKWwtSKuPNsSZhTAwZxW4TQSQpmq
-	HQ==
-Received: (qmail 623964 invoked from network); 4 Dec 2026 09:23:28 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 4 Dec 2026 09:23:28 +0100
-X-UD-Smtp-Session: l3s3148p1@6gwvl8phjrEujnsU
-Date: Fri, 4 Dec 2026 09:23:27 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Kyle Hendry <khendry@reliablecontrols.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: clock: r9a06g032-sysctrl: Document
- reset cells
-Message-ID: <axJ4ewZd1rhpSSiZ@shikoro>
-References: <20261126-rzn1-miic-resets-v4-0-4f73af81d779@reliablecontrols.com>
- <20261126-rzn1-miic-resets-v4-1-4f73af81d779@reliablecontrols.com>
- <20261202-elite-silver-coucal-ca87c7@quoll>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MG2hgKR6
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so3742565e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 00:24:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796372644; x=1796977444; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V0RiDhyBHrF92cxe2jRkiUWkoYWHj5/88JZdF0KQQoo=;
+        b=MG2hgKR6O4X3PrWUENFNrtPjgHVh6ub5Xum9A+ROXlQ4F4/YTHmaZIerSblKUS1R1s
+         /jbx8YtE7fMRMoiOVOC/SS5jg2fZcdL/Ig44g2ZC5LZ6xIUqdzLpGxAb4OGhxJW6Wvku
+         hgj3vP/I2ojHeuo30kgfLTbgZJdBp9S/UCmiSufBKJBFnqnQuiB12VDA5CUp0kVddTu7
+         biEc2fi8M9warSYV3EU5vFRBxtyoYhHM3tgbQw6/4W2G5lhLC3QuGkXeOw4HMVPOHq/f
+         XUPiDMZPGCbRZDoJAi9HNwzJoImKyvGkRVjwZ/t0EFmAUPEv4vyiybvmyokxPKbEZowm
+         8mNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372644; x=1796977444;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V0RiDhyBHrF92cxe2jRkiUWkoYWHj5/88JZdF0KQQoo=;
+        b=0FgIT9HS9VzBcRnBbOvhgeootMtYa8WbuWgnriASlhNG/ZItvnh4HCiPLGkItrf6j+
+         1rkLs9T+CLEFLTdw+03FD+XLGRgIn+MT5zG8OFw32uYsfGL7EeYlpvMWVTPQQo83e7ti
+         oUmZh96Zx3qeoeKDdc2FJPoTRhly9NIws+Xy6Vl6NQ2k4Le3Kd+vw10G7wIx7mHwZbez
+         j9QRgZOl4uXloCvwcF0iRzug2yBxsEmxbC4PAVf0AdQCSJC8nZQe8+04AFpohV+1F3mW
+         mxTomO7rU8nwqaFkgG8lXwXoIuFuYdLI9Fq8VN2Orno9Mf5jWxlZ8gaN3lRQf1bBSyKh
+         capg==
+X-Forwarded-Encrypted: i=1; AL+hErFmOWbs0bGOgo9BKwNoc2Zqf1sO5/QHaY7Xm/OLzCsrBx3U7TKbHD1OtKllSiKNHr4h2Rx6jrOP9rWNBpQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AZbSJfqG3yglVkApgiZ15qs+eHOZL5xxNLNNbd9zQyGqovLzd
+	orw1a+FVh3GD+efLQGDB6NyhCOqgTF3w3FdLeB5UKh9APqXUVLItiQ514eqcoH25O+8=
+X-Gm-Gg: AZFdTZfUpCioPc1Lc7+hoas2iggJejR2VpA5yWdX+cv1/J+NNBfTMQg3NMoRJICbzYO
+	3POV0NLyzgJE7LtXyGM2HzJxyPExXQocHJ4GI3KfeydBi3jYffMjydnkJmvrb4xNmT1Q1knClKf
+	tA8mldDqUBilYHQ7joWFczJYHKixHIAnoXy85rErE9vxs6ApftkQfSzbyXlvq4vkXh04TPbypp3
+	aD8pqZwb24SqVgFwzdkJEDWE53qNzkqMvDQYHaTs9Gcy61Mx+YR4yCJz+HolZJNZtmP+9VkXMxj
+	Jxb0z1KN2ZWz6gAYZDYrCb6lNd0KSLP3m3eB4DvhQ0k6M6KmLbWX3upAV6UykrdkzJhK0Iyd30d
+	yhAtnuay9mZPEmdrVieetohuayjVZZB8FHE2iZc++mce3vEkF/omHF7nRIhydljr8QGF4fdUT7w
+	KwCdjdj57mpODzD2xHTaN8crv1rRVgG0YW4bwAURTouX0EH3+GDNU29fe3+UBdhxu/Fi/oASX+W
+	r9ePRdB2/RNAQu3MQEbbjnbk9p98oZZaw9R0nrJF4HY/g2kpD3pTKnj1n9ZiOaAUghHBJPH1QwJ
+	lpCBjE35R/Ncn6POxi/BLR+SbH3UkVBzgi0gbykmMQ==
+X-Received: by 2002:a05:600c:1f8c:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bbeb8ae8cemr23729385e9.13.1796372643832;
+        Fri, 04 Dec 2026 00:24:03 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6fb7casm22004185e9.4.2026.12.04.00.24.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:24:03 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:24:02 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from
+ the oom killer
+Message-ID: <axJ4opmpMaWVsIdc@tiehlicka>
+References: <20261202095450.296675-10-mhocko@kernel.org>
+ <20261202212147.379270-1-mhocko@kernel.org>
+ <axE2JCDKYtHkXh0r@gremlin>
+ <d67a9553-e1db-47db-b6d2-203617c988cb@paulmck-laptop>
+ <axGw2wieU-VXyFdF@tiehlicka>
+ <71c575f6-60e6-48cf-9673-2727458733f4@paulmck-laptop>
+ <axHUMPDrfaKgT7VR@tiehlicka>
+ <ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,50 +109,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NLiagRSh4MLhva8T"
-Content-Disposition: inline
-In-Reply-To: <20261202-elite-silver-coucal-ca87c7@quoll>
-
---NLiagRSh4MLhva8T
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop>
 
+On Thu 03-12-26 13:36:50, Paul E. McKenney wrote:
+> On Thu, Dec 03, 2026 at 09:42:24PM +0100, Michal Hocko wrote:
+> > On Thu 03-12-26 12:02:00, Paul E. McKenney wrote:
+[...]
+> > > And yes, my concern is that RCU grace periods are blocked on reclaim
+> > > while reclaim blocks on an RCU grace period.  But maybe this code is
+> > > guaranteed to run in its own kthreads or similar?
+> > 
+> > Yes, oom_reaper itself is running in a dedicated kernel thread. Is that
+> > sufficient? I thought we could have an indirect dependency chain
+> > 
+> > RCU grace period			oom_reaper		oom_victim
+> > allocates memory						[blocked]
+> > 	looping in reclaim		rcu_barrier();
+> > 					[blocked]
+> > 					MMF_OOM_SKIP
+> 
+> Good point, RCU would need to do non-blocking allocations to avoid
+> that dependency chain.
 
-> > @@ -56,6 +59,7 @@ required:
-> >    - clocks
-> >    - clock-names
-> >    - '#clock-cells'
-> > +  - '#reset-cells'
->=20
-> That's ABI break without explanation/mentioning in commit msg.
+Or pre-allocate so that it doesn't block from inside of the grace
+period.
 
-Ouch, yes. Darn, I mixed this up when reviewing another series at the
-same time. Sorry! :(
+Anyway, thanks for the insight. I will drop the barrier from the
+oom_reaper and also the global memory reclaim 
+https://lore.kernel.org/all/20261202095450.296675-9-mhocko@kernel.org/T/#u
 
-I guess our best option is to leave #reset-cells optional and change the
-driver to only apply the reset-controller if that property is present?
-
-
---NLiagRSh4MLhva8T
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsSeHsACgkQFA3kzBSg
-KbbJ4Q/+LtRXbzuBNBO/GEobD3wz7HKycc0kZt+zVlgxiFMaVFgKvGFboZtTkMw2
-uVYu1k2Cs+YUazD6Iv5ILJ8+bqZ3v5mpyCt2iT+nsj9xFW6oIh4orXoQjo4BROis
-qIgs7UXMVOcZu0vU87eJvBqf+d2shqO7bK+LgnaSxfxPSgrhjnf/iuXCADJ3QYVW
-X+qI81kjUAd02II9gt5C0A6iGkNgv3xCgU8nKh0zKycV0BUBqxwxA0iCKkE8trnz
-oxKftb0Bx+c5v3SYm5m66q8zJ+WhHdpICldsWrBXaWg0qwRaLJc6Azzjk6q4TJTm
-1NYufmWGFBwscZRc4YR1HXCxiu7SV3b7eDqT6u40hjDkhLswncXwmgNoBZbkm9Yx
-FqpAIgX3q/6Y5H8+8PqecMp+hLK6qHCDQhn/rauoQpzquGgRZLovZa/Dqgmng9q9
-spkEPNGOQovUHUcJdSfMfnOQVCg+PKqemMuu5+cgunaVLMFOOl2F/Fexi0SB9dpz
-iFdIhKT+moc/EFWrelsdvFpuc+z+8rjSulZ4lhxw22e79YOZC0Ex2SxTlm52mzWx
-uJvXlB+Ldh639jseUvcAeietfh6gHV5mkxAMjNhymKniub8T+ZNlhTSg3Rz/BwrM
-JYdKa8eqSYRShzBNxAzHTdlM69mSM1kOxgfpmpMWtXpFPMeNiyQ=
-=GN6r
------END PGP SIGNATURE-----
-
---NLiagRSh4MLhva8T--
+Thanks!
+-- 
+Michal Hocko
+SUSE Labs
