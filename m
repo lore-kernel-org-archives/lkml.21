@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409779;
-	b=YnXOsHzgJpi9RgeAiUFLOAkG+2tJQFBt1QeDoTQr3JhtA2bE0Svdb3ZBhr4SndDyW029
-	 PYx6TuB3mSX/EgZ90Paror78EgnYlv7orlMSdTS4eamD1x6GD4ljDFajZQyMowOgd7tX0
-	 JW8atMDgnBc89KbIhusMv6fNkShgfNwlWrd8e8vlol5v+N87qzdCglzLkuqljqb6Af8cL
-	 gBRSpXnbxsvl29RL7frjtzWdOvIpCCxYjXVi2ShxLHoD7yoC2j2taj3C4Uyh9an3FpGba
-	 ercVDX0k7rUuAjcAxbL/vzhLieZLm/VcoGxK/U1Ca9xRph9pewYN3vCY9Go4MwYLODQ==
+	t=1796409781;
+	b=XF+21OlaY+kDiYhxJmDqs0pgi3uMZ+pVl+JoNJKZY91Xmr92lw0HeX19QSJs5i/Fw9gJ
+	 Od1bfy6WKOwVE7IVUAAyfx7qEbj9BcaI2S5kNG5sV+mX/NA61bRinfrSzFX0xCKk/Hu/K
+	 ZRLr9Yaym30nJ8QrEAwxqbRxvQI9PQ9qos2zPY0EO6uJA2Ue7lhGyrdtTeQMd4IFBe1Te
+	 oKGkjAEFj3YIaz7/QBDxB5SY+T/3Q87ZBPOczLkDdyDPm1h2xs+ugCnzIyvoohDK6nyEg
+	 9pYoMR0/NBWWh0/oBafVndqW54UTeJJDFu6CduCSFYDZ8je9blgo4HrVRewNBjfpPLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409779;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=w98ibStYqCIobIuNHlQiRsdSL70apq5YdfrNzaABd2g=;
-	b=DVKVt/2V0qA2j6Ml0oMeou4NK4BhIdIWcUI2r2tQkBICMJoawjzMwxNOAx/2zUegYhxW
-	 v7epWnqtEyZRVMxtEyDgBGoqXFn4/1E+qbc/W5o3t8xExLl74YHBiM+0eMsMJjhCmKelX
-	 lkuYJxJcKVMOI2gcR7d6SGepnzZaS2MSyye8cwUWMMDzt9yw19X/khLczy1NFy7lSEcPe
-	 ImeKpvmMX6wVwq772O06CCosLwz7Al5kMvi+HT/3C9pYc+C8pNfZVen6udh3sRf/7DJsL
-	 psWipr/rfg0lmKP51u3NgiB2gbmhqVmuLsUdAkc7oIcgoQLW13Z3JObnUSnfD4C8pWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409781;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6/ZDVtEy4DJ7cDuAVy+6RzLINk1FwDTcvxKe3dBzAkE=;
+	b=zNpBpu7b43f/+Ba/s57GeeGSV80PeUs2zmwo0WTtiZx0i/0MicwPrW5bvWrBeaMyHBO5
+	 LajjJeSLjrD4tQP20V2MPhGfYQGC1zTURKh5K9+q7Y174I9pAjG+tzXp65ipVw31jg2e2
+	 1XIowmJCtR48VEumL4uUxpUTl32zS8UOQF5JDqnokQi4Zr3aZ5bhEmjYDrQJC7b/NHhFk
+	 kCf5EG+pp/HBo1XRRVnJ3uWtPFeiIQH2nflcsZI9lrgNq7KJMXnWVm3Duh3eWB8m/D/zR
+	 Dky6o4X9xATrDi4tEd9+g9zcNALWYhJhlwTzgCFPu6LE8K653pwWdB1//7lMMbpBSUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLdZw8A6;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=P8UxTbji;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAE606A322;
-	Fri,  4 Dec 2026 18:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60EAE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC11606A336
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC11606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLdZw8A6
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=P8UxTbji
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921d2f3d65dso13772076d6.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:43:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796409780; x=1827945780;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=w98ibStYqCIobIuNHlQiRsdSL70apq5YdfrNzaABd2g=;
-  b=WLdZw8A6MyTanrL7A2uboXrNXojuOoWxhbiN6AL9hgTZt6MIvX3cPS2b
-   b7UB/agjm+HJZcnd7YOn2y89+F2teJWAcYhE7P92ScQoZpcOoGQOAeC1S
-   culPzMojkF2oHrepi6uIX6r5mqa9oLTYNKB6NVgG8471zRWcKnU5sksxw
-   yMFKauX4+vx42GLWKFN+woFrjCV9+eBkbsHuTPLj5B5xkcWUq8l2n4mPX
-   g0RSoQsoOjuAzCwGgBB6hE1IFkZK2mASPSIfW4gKYFf9BzLzyhFobpal4
-   qKSB7R6uLWJFbIKxVouMvZ48kWWbMkTTfcboGtIWk7lP0cOi9kCjSnG4Y
-   A==;
-X-CSE-ConnectionGUID: LzjmCUpwQQKdFsAozYqM3Q==
-X-CSE-MsgGUID: efJwvihKQWGWCBo8/NuKzQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5407378"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5407378"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:42:59 -0800
-X-CSE-ConnectionGUID: Pc8HilurRR++5FtFg4vgDA==
-X-CSE-MsgGUID: t2YZmlErRemzEzZNrgTXQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14437665"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:42:55 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Hans de Goede <hansg@kernel.org>, Vishnu Sankar <vishnuocv@gmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J . Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
- Huang Wei <huangwei@kylinos.cn>, platform-driver-x86@vger.kernel.org, 
- ibm-acpi-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
-In-Reply-To: <20261204115429.177264-1-vishnuocv@gmail.com>
-References: <20261204115429.177264-1-vishnuocv@gmail.com>
-Subject: Re: [PATCH v3 1/2] platform/x86: thinkpad_acpi: Add helper to read
- fan RPM registers
-Message-Id: <179640976862.24655.8018587857197070381.b4-ty@b4>
-Date: Fri, 04 Dec 2026 20:42:48 +0200
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796409780; x=1797014580; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6/ZDVtEy4DJ7cDuAVy+6RzLINk1FwDTcvxKe3dBzAkE=;
+        b=P8UxTbjii6Mv43ecd+gRdEW2NHeFitWEuf4/Rg7g+tYFOKG6xmATqpMhNgVPIGh8px
+         Po8igAsy7umIzzBRWlONsokZkigFYCYTltEPkLa8TR1Cwq/OqT4H7jyQKthwR/o4ujEa
+         vJMRgjsdTwkxEVh3vZ/oIFDumYPrC+RU8tZwRlpT39zdFPWNYDWjF6SiAjs2Z6pEGi1w
+         Ji12Kv48odqRaAxjHPbJOVGB1eFjnd7jEAp4QyAiFuLCQN5PKFtwYVyUxvDjJywM64f6
+         inYgdk4YVaj2Jw0L1umJNKkAb4iBdEy6a+qCCxulDhmKZinf7Ie276NwarKlgV1l+uSt
+         d2cA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796409780; x=1797014580;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6/ZDVtEy4DJ7cDuAVy+6RzLINk1FwDTcvxKe3dBzAkE=;
+        b=j2ZbTGMqQUFPNmx0m0p4aDMErsjdSoXpQ6+vZu7jOUy9VcOwQDuzGJTWw8qLTrJEt1
+         XwQXbcNEVimmSula6vuAaw4MNO72gxNyIiWCjm2w/1lw+d9ZB3aBp79OxLqSwhkj1rmo
+         RgjjiOt45DR+l+ohaKwoZXq2qCEfritw9NpErh/Cqdxe821E2T0YxZB4+Balj51brzyc
+         nNEOJajp0PbIspcAjxX20SAd4MubO6odOS5/Tu5SGCJ/5PuNozZfHPD2wLulnnlkoA+4
+         P7maWGhVcejhF2LNKK3R6E1T1iKPEMYFuXKcg151RPaBMlN5Jxdb3okELIldlFYsqg91
+         KGZg==
+X-Forwarded-Encrypted: i=1; AL+hErGtbCtNH/1DlDjdd0h2szOqBZV0bOa4i06pkEFKDo0hu1mM1A5C9z2BQy0kM+YfL91T5BtX5V+WrHOv0jQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp5hUo3g3PNeP9MKd2DyBDJLzoV+zLXpfQTx2HCCRyWzQl0H89
+	nlFEQF+hs8QDBQefXz5ST+qxe8c/Y72LWVJu60TfFdkOmtkqc0D2K98vHZP/583CPxQ=
+X-Gm-Gg: AZFdTZdzl5v59J5zeE5WtL+pEorV0jpEmZoA4W2cFzC1WSCX2zHu0A/hJWz3LHSZtnV
+	DEJHNJ38JKXybppTOZi7COfwhLpzJQy5sgIXzOteirkLTBR3aKBWW+GkeeJuMp0hChUCu8BvMvn
+	5KsC5O4ODXAv+BIB6/zXoOlttvpvy3sKlGjjMvWkQWngqIEInF6+etBg4MFIWM9plCYi/80Bj1x
+	+DkLKvkFffpoe56P5lmh/EU4QhjW7Kg8mBe5UgLgS27X5r5DGqNJ0lkrbGJpgxY8wYc81aIzLo5
+	xzEoKnP+DKFLlvF9SyRlF2sb2YgGEW0HgLILD+T3Mw4rloPTSqlW0PN7FEPdxM54D4A4beXYamZ
+	2QocGRHIueMXgAxAcfy6q2bFIgABti3dF9WSq0oJVSDMb7poXcwzjv3WMrO9TtcKcEYTVxni/cS
+	IikxUa/KcNorpM0w5f3dJ2NXNA+6v3g+rkO7m6h1lElowILqodAe6TkmiTMVlQBTHDM7IzkWqqJ
+	BIvmVTlkXupat2JZiVGrRgf5dBrfS0B/bmZMZVG+SEyhsM9hrdagpY5Ss860CxSWqDfBI38ypcN
+	TMzggWNXSr4CIu2oLFFnBiQKjDwkLfARRLB0Dr1GNNsfgAoNV2ZtYhEmm9sVZlzfyLRx2H5Gm0T
+	+SLSeiE/MzhiCKcPofUJ2
+X-Received: by 2002:a05:6214:5a06:b0:921:d8a9:84ce with SMTP id 6a1803df08f44-921e26a362emr46657666d6.55.1796409780029;
+        Fri, 04 Dec 2026 10:43:00 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:62:766c:1c4a:276e])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05801f1sm28228006d6.23.2026.12.04.10.42.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 10:42:59 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 1/2] net: mctp: don't hold a zero-refcount socket in mctp_key_alloc()
+Date: Fri,  4 Dec 2026 13:42:57 -0500
+Message-ID: <20261204184258.70828-2-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204184258.70828-1-bugs@stellman-greene.com>
+References: <20261204184258.70828-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,37 +104,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 20:54:28 +0900, Vishnu Sankar wrote:
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-> fan_get_speed() and fan2_get_speed() both open-code reading the 16-bit
-> fan RPM value from an EC register pair. Move this into a fan_read_rpm()
-> helper that takes the register offset, so the following change can add
-> another register pair and a different read method in one place.
-> 
-> No functional change intended.
-> 
-> [...]
+mctp_dst_input() finds the bound socket with mctp_lookup_bind() under
+RCU only, without holding a reference. If a concurrent close drops
+the last reference after that lookup, mctp_key_alloc() calls
+sock_hold() on a zero refcount, which saturates it and warns, and
+mctp_key_unref() later underflows it.
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+Take the reference with refcount_inc_not_zero() and fail the key
+allocation if the socket is already at zero.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+The issue was found by Claude Opus 5.5 and Claude Fable 5.2
+running Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix and this changelog were drafted with OpenAI GPT-6 (Codex)
+and reviewed by me.
 
-The list of commits applied:
-[1/2] platform/x86: thinkpad_acpi: Add helper to read fan RPM registers
-      commit: 9d5a71c29d7bcd302d9b39aa8fb9e157df15935c
-[2/2] platform/x86: thinkpad_acpi: Fix fan speed reporting on X9 Gen 1
-      commit: 94f56401ac6e9316708574c40d5b87ee125459b7
+Fixes: de8a6b15d965 ("net: mctp: add an explicit reference from a mctp_sk_key to sock")
+Reviewed-by: Jeremy Kerr <jk@codeconstruct.com.au>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: no code change; add Jeremy Kerr's Reviewed-by.
+v1: https://lore.kernel.org/netdev/20261202164958.49945-1-bugs@stellman-greene.com/
 
---
- i.
+Tested on net 3c8881ee9806 (7.4.0-rc5) in arm64 QEMU with KASAN, using
+the KUnit case in 2/2, which sets a zero sk_refcnt on a bound socket
+(the close race itself wasn't reproduced): it hit the "addition on 0"
+and "underflow" refcount warnings without this fix and passed with it.
+
+ net/mctp/route.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/net/mctp/route.c b/net/mctp/route.c
+index 96fd75ea7..5bc3a8e09 100644
+--- a/net/mctp/route.c
++++ b/net/mctp/route.c
+@@ -239,7 +239,10 @@ static struct mctp_sk_key *mctp_key_alloc(struct mctp_sock *msk,
+ 	key->valid = true;
+ 	spin_lock_init(&key->lock);
+ 	refcount_set(&key->refs, 1);
+-	sock_hold(key->sk);
++	if (!refcount_inc_not_zero(&msk->sk.sk_refcnt)) {
++		kfree(key);
++		return NULL;
++	}
+ 
+ 	return key;
+ }
+-- 
+2.53.0
 
