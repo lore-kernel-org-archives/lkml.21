@@ -1,58 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382511;
-	b=p9dcJcsGvzxtAlIpxPNI+cTEnKs31qY2TRgRgOGCDfPWzsUW2mfgjEJAPeZSf9C+/QIt
-	 cY1ctz01WvYSp96mWvmbvaXzeOOB43GLZhT/Ejxkmjpgz9JCIRd84kA3mwRwrywd5XeIz
-	 tEJeGcDcO+ZET/XINRNWScwMYoKA7CpLjqG+pDAWvAmE2Jnd527zd2/N+JtaCCquLEqga
-	 S8JmujUzlwVn+CknkBlyt+T2Y98acR6Zw58yqYRIEwcLJRIxK3AiXsOrLqVYKjFwvtrDQ
-	 j+EytO+LTRmpHPavQLcyVyMtxTgYGAZI54qbIAKSqPP1LiPY/fgboNJGXonkbyfEd8g==
+	t=1796382548;
+	b=R7iWywcD3HPDmdR8Cc4swPCX+j5Kr+ByxD5Msi+QugKi3w4NuY7Vxxup6oGXLQSVxZY3
+	 t076SfQoZwbEAwICDtRm+5rxulyXDkOFt3rbnue0ZFmvskg7X6pDfFDicXQ7znD++dRbZ
+	 MA6MPPOgHn6/q5mUzdUc7M4epT2i5CQRMnXlVYnQ5XDuMrOd8IqeiOihxczSDHKXNg7j+
+	 +PHBTnk73h7ZNYerit8NMYk+NBceaFmAgwJF5UhD5TQ3oWBDgSI8eCiNVnE4p9EbICTdZ
+	 dCE2mtjxTsNogWOtmhaSpudW1yGgV0XrbNWGZyGBn0c+JBXaJBEQ3z+POYRqmwNEaxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382511;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=NLaeuegwO3iSY/B+ZCGK2WbzAZDIvp3xI1OnzU25t8U=;
-	b=ygAaoN6H6tdlbyfZV3hahwqoUuwyQM6IzOj4aVBL5htcBZDah96IAhPhVtarphuczKHG
-	 vGnEo/CD5BKirXCNIDygzkr6F4Jkgd9zNOrY9cNQejQXC3DVzjjWLQ35gjyf89R4wJvyK
-	 bPyrtWbVIKrax40HhMVDo1JeHc8Haz4nLsW9jbqBD2gopQB2rRSpiLp4NuvdX0u5Dxb05
-	 imTj/nXvSPGAW7CTE983vBbv/rBGM+oObB9XII35ncJ8bJuGJJkGRiUeoKugYD30fsaKo
-	 YSO7m2RDc2t316t2TMrlTtJ7w+/VpkqEZqkK94b9p0wzM3hwjZwT/5elfISzky5woDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382548;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=XVkHk0Sy/Lwe21UxF0iwaQVSsGcP8CyydjMQAJCinlo=;
+	b=YeqQcOUraLnZq9oeyMLp0Kb5CXoaN+ior7kFMFaLVtwTCMU7h+as83oi+qppzSdfPbCh
+	 QKHsgXCHiWF77pfYdVsxlE4dlXg9bZl9HiCtwWx5o6vhx9maQi/8KPK6ost2bKyj9qQ/e
+	 Pj05YpCmTTPmD0Wbu9G11watU/+8/1LrVTk3T/tUMnDwtkOOnSgHBHuAF0CPLO2HR8MMO
+	 ARI45pCX/zEuvXpe4pl1E8Qo02jAcmgypCT1IQz7EezYGkLseUaX250cWk21jHQQ8ZHtR
+	 en1slsGZ+TblRD5o6yjsP+iiHToR9dXnilbC1xo7+SrBfIAJS2oQBTYRwOhtNErR3dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jCYBlXJx;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ZrL+/WY+";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC11606A683;
-	Fri,  4 Dec 2026 11:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC11606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4821606A33A
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4821606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jCYBlXJx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 06FD3C026D8;
-	Fri,  4 Dec 2026 11:08:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2AC26603C4;
-	Fri,  4 Dec 2026 11:08:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E8AA11EA1964;
-	Fri, 04 Dec 2026 12:08:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382507; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=NLaeuegwO3iSY/B+ZCGK2WbzAZDIvp3xI1OnzU25t8U=;
-	b=jCYBlXJx0qCgwxKdRvxLDsKUIqDzosOr7qtI3rz3Ni0j+roNH54axl3qU0ylbxZQzV62lV
-	8WwpZvXNfFN8EYqHq0shTFRuTHISvsIEi48BuqN9ATyCU8/287XncelVzy5spqDAaLZwu5
-	ytBtZWM4moOFhRjHAr28lxeCSoWRog7ZjGp4v4iDRMqTSdZBlmhVF4650O5PLdlAhKstk4
-	7sHjrNZC7zhPsd0EZ7UD8ZJ/uVN67uJBisA36FpP7a9qVXOsspQRbL1Ec2ljTEWDG3wjXq
-	Hc9ozhEDnHneUZchgJrigKZAM2OnS1MPDip1u0HzbkkJES0kHbnGpngE/2zIgA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Fri, 04 Dec 2026 12:08:13 +0100
-Subject: [PATCH] mtd: spi-nor: Report missing SR2 support as -EOPNOTSUPP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZrL+/WY+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796382548; x=1827918548;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=XVkHk0Sy/Lwe21UxF0iwaQVSsGcP8CyydjMQAJCinlo=;
+  b=ZrL+/WY+w6ORZhNcwpKlOHCshKn821Qv6qae8ihxe5A3JGxJCDRAJzAs
+   CvnrptBNECdCoRuozEN4FjqUmyx3g1ucVoPFa9uAk65e80BN+gqhkq9Ue
+   FVedsOgGonhuyJ3t3H2ZiPbqScubg5xrMhfOIdCfDWopdXuLOtrChJubP
+   SZ+x2N0YUzcFMcfWJNBPx7S0tWOxhCoJ03o+bikL3ZwHGdJPshp1gz5f8
+   RnnTOTw6dkEtpLHoVHf57zgzkUmtr8Lk918azA2SlQ1f85WDLpUYyTnNu
+   DtDjxIl2ZhwXIWmKO0brX7bCDQLkTaa6HqXHHKh3gPUkJsGN0wcb7Z9rm
+   Q==;
+X-CSE-ConnectionGUID: f9rJlO/sTDufdg9i3l1QzQ==
+X-CSE-MsgGUID: SRv5GsHsT7yhwKgsCQOZ9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5224940"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5224940"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:09:07 -0800
+X-CSE-ConnectionGUID: +021UuynSKiUQ2+7ajaL5A==
+X-CSE-MsgGUID: icEg4digTDeAZezEKme1/A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13917218"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:09:04 -0800
+Date: Fri, 4 Dec 2026 13:09:02 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Johan Hovold <johan@kernel.org>
+Cc: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] devres: update node debug info on in-place
+ devm_krealloc()
+Message-ID: <axKfToclbs9z5hb7@ashevche-desk.local>
+References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
+ <axFVq1Fy8RH4T9wt@ashevche-desk.local>
+ <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
+ <axKEOJQmHug5dS3I@ashevche-desk.local>
+ <axKHziVVY2-pWpoH@hovoldconsulting.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,65 +87,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-winbond-upstreaming-fix-sr2-einval-v1-1-ab136bfb2129@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2NQQqDQAwAvyI5G9gNpWK/UnrY1agBGyWxtiD+v
- YvHgWHmAGcTdnhUBxjv4rJogVhX0E1JR0bpCwMFukcKN/yK5kV7/Ky+Gae36IiD/NCNkEX3NGP
- bUGhjzqGLA5TQalyMa/J8necfX3CFJ3QAAAA=
-X-Change-ID: 20261204-winbond-upstreaming-fix-sr2-einval-972091bb0c1f
-To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Miquel Raynal <miquel.raynal@bootlin.com>
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKHziVVY2-pWpoH@hovoldconsulting.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Commit 63489002d397 ("mtd: spi-nor: Refactor Read Status/Write Status
-support") made spi_nor_read_sr2() return -EINVAL when opcodes.read_sr2
-is unset. This does not only happen with flashes lacking SR2, but also
-when the controller cannot issue the read opcode.
+On Fri, Dec 04, 2026 at 10:28:46AM +0100, Johan Hovold wrote:
+> On Fri, Dec 04, 2026 at 11:13:28AM +0200, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 08:39:19AM +0800, Eric Yun Lin Chiang wrote:
+> > > On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
+> > > > Do we really support shrinking for realloc() in kernel?
+> > > > I am under the impression that we don't, so in such a case info should
+> > > > not be updated. Please, check this and confirm.
+> > > 
+> > > devm_krealloc() accepts a smaller size and returns the same pointer,
+> > > like krealloc() does, but no memory is given back. My changelog said
+> > > "shrunk", which made it sound otherwise.
+> > > 
+> > > The patch only changes the size recorded in the node's debug info, so
+> > > on its own it only changes debug output, which is not much of a reason.
+> > > I wrote it as groundwork for letting KASAN check devres allocations
+> > > against the requested size rather than the rounded-up bucket, and I
+> > > should not have sent it without that context. Please consider this one
+> > > withdrawn. I will come back with the KASAN part as one RFC series,
+> > > together with a concrete case it catches.
+> > 
+> > Doesn't matter. We should not lie to the users of the traces. If size was not
+> > shrunk, it is not changed based on what the caller of krealloc() asked for.
+> > If you want to add that to the trace, it should be an additional field or
+> > so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
+> > but I have no idea what will be a perception of any of these approaches.
+> 
+> I believe krealloc() can shrink, unlike devm_krealloc().
 
-The OTP NVMEM registration path treats -EOPNOTSUPP as "OTP unsupported"
-and ignores it, but not -EINVAL. Probe may therefore fail on Intel SPI
-platforms with chips featuring an OTP region.
+Do we have a test case for that? Because as I read the __do_krealloc()
+I see that *sometimes* (if some conditions happen)it might allocate a new
+buffer with a smaller size.  kasan_krealloc() in all three cases returns
+the same address back without any reallocation done.
 
-Return -EOPNOTSUPP instead, restoring the v7.3 behaviour for
-spi_nor_otp_is_locked_sr2().
+Where am I wrong?
 
-Fixes: 63489002d397 ("mtd: spi-nor: Refactor Read Status/Write Status support")
-Cc: stable@vger.kernel.org
-Reported-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-Closes: https://lore.kernel.org/linux-mtd/111cfeb5ffc603883b6573c62e49675bc3924b0a.camel@linux.intel.com/
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
----
-Build tested only.
----
- drivers/mtd/spi-nor/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-index a04d22d2e2e1..2374e1f5fadb 100644
---- a/drivers/mtd/spi-nor/core.c
-+++ b/drivers/mtd/spi-nor/core.c
-@@ -842,7 +842,7 @@ int spi_nor_read_sr2(struct spi_nor *nor, u8 *sr2)
- 	struct spi_nor_flash_parameter *params = nor->params;
- 
- 	if (!params->opcodes.read_sr2)
--		return -EINVAL;
-+		return -EOPNOTSUPP;
- 
- 	return spi_nor_read_sr_ll(nor, params->opcodes.read_sr2, sr2, 1);
- }
-
----
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261204-winbond-upstreaming-fix-sr2-einval-972091bb0c1f
-
-Best regards,
 -- 
-Miquel Raynal <miquel.raynal@bootlin.com>
+With Best Regards,
+Andy Shevchenko
+
 
