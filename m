@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648098;
-	b=ee7aeAflnA0wAnmYu4vWpc0kJuA8iP2xuRrJ8LUkLzwWqsYyK6QFxS5fwDPVc3X1clAs
-	 0XbuJbLEK31OR3p5KQuSdei0bsXn2O1bv0MDsITHJ0AHUNYcS3Wtbd9pKXOkpySW4Rmj9
-	 65m1Ez0s/2hq46tl8lY6XH9CN4hNP/QFhxRXh8Fsp5q3Itx74oXiXJN0t1vECDPUThPp7
-	 KwcfpE3QJiN9Cqhhbn3QfnQz5679cfeMw5Mg7MvxNf6KEMkSeAqnhAExrX4YjzR60i0kC
-	 4zF3midASghqS4+IjckyWUUtssOqiLutGUva/S2HbGDHJtr35QLBsB54yKcYxTIQ6mg==
+	t=1796648103;
+	b=gsm5o0FkV5B5BiIQefLjJZECHunOTjYrasCZS76UhssEXNiU4U6ovsH9MLMyJGKHmUd6
+	 DSTO5rA9piuaK+N60++Ql1TkVOXiQhI4yok3ed3f7hkHTZFIkGTUYvPatPtbAQq+aXWDS
+	 iMkH0O6c41sol4dKwsCyO3i4f9FdrTOC9/dMj9mR029t7dUeNfSUi/iSoeURbN9AYObhu
+	 mx5ocicRaVs11Vul+c8iviEVcW0OUxm/KTz8WmjtfdjktDMuyUODH9G4Uq3SHZ8TgANAY
+	 dhsk86gKaK5z7eK68MSt78TPbPkTCXzAhPT87F2WedYsJ8ivys2hVGreduWdRDf7SlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648103;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZRswfuI7SqA6Qfz/8CmyNaVEqlX7iD6F0aQkGJBXowo=;
-	b=FgQ4Pk4VlJ+nRiZdOdmJL++Wi8pjHxil+T2gSsoImMdtnpV77SXmsgYbhQ6aCGIlNuLA
-	 r6BXuJ9EXE028hQ5rMbP95LwtBCKRKtfdkm93zOXB546PCLK9gY3Q/3io58dexugxitck
-	 uGy8vNvZzTK0kSc2V5qYmxHndmHNpq0BK9/G6kQxjqln5cgSMIXbgqSDyDr+Ab6ar/VAQ
-	 qkjtUV+uTGqK72mcFeC15SbkniyjVxrurFBRx5TrSG3O3X0yhEvrBOkPczEC7wh7iI/6+
-	 Jlv00P6Kay2oSM2isnwCteJrJN9yORHzWR7uwuNDcqLlScPKR5S7XfAF/3KuFmw+5+w==
+	bh=6zFqtWUImgpFiigB95qvZyvgVoZ+uvXY+0vsiXenrS0=;
+	b=tuwrVfxYioX5g8OYuR4ziXW3Kx3gKyHhH+IVfSZp96TYw6+s7XoRrYwEJ+sM2y5CG3E2
+	 K5QHB4SnFzrZVj3pkmcOfklNErBqUnqADYEJwlwJxGt3CobVdWfOMQrrgvhEKxt6gja7C
+	 cNCE7jIOswUaD0NTIEBKqYzjCzrXdsbgjTlbr4f4l2K1sbF1pXSol18AsJ1gbLZWTPo2K
+	 wr4nO7vh/dBKBGhIHGJuxsAel9dqsvEfFK/RulcRAVa24nPhp/CrxbUH5CQfREup65Rzf
+	 oCllvw3lMuFRfX4TzFB2XqPC3o4mhxaeGXaHxh8aVZ26RZtaShRdmZZD+PcGF5Pi2NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwSvEAc0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmEqddaQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD3A606A31D;
-	Mon,  7 Dec 2026 12:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C31606A31D;
+	Mon,  7 Dec 2026 12:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwSvEAc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CDF1F00936;
-	Mon,  7 Dec 2026 12:54:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmEqddaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989B1F00A1A;
+	Mon,  7 Dec 2026 12:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648097;
-	bh=ZRswfuI7SqA6Qfz/8CmyNaVEqlX7iD6F0aQkGJBXowo=;
+	s=k20260515; t=1796648102;
+	bh=6zFqtWUImgpFiigB95qvZyvgVoZ+uvXY+0vsiXenrS0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=EwSvEAc0UGq/ZghhNhc8CFqUQ4kGZukXkG+sTLpEOEbTaMTDQPf8TOsdBrGMfjb41
-	 8twNZbK/vl1Uv+DWHrnNFaFB5gth+wRCfJn1HaIGaLhO5XDwIwht0sNeEAmfXT/HH0
-	 L7w7l1JHk0dDM1WEPcwJoaQLzONA2Z+U9OFdJElpOheqcOS4+4PEW4yHtVyGfWjmGC
-	 ZrPbACHzEBmgL4za92SuyPXRHjSJcRSa1av3zDo7B//5WfktDJZ/rGKECH0pogAnmt
-	 RpgUl/x6HHFHEffUj9qky7SHZ6I8jskoFxgr8wmVKkjFiNdCXvIV3VZ/qyOXBYZXTD
-	 4uicKaQSwtb4Q==
+	b=jmEqddaQcRdHQC+d2+hY7xEPRkBa5Ay6nR8d2tnAWCwnN9qvvtH3pCaBK7w25LVgQ
+	 GaTZsOYja550MTNf/yyt23wJt2GPMS3luNu/03tLXauq6bvz2vWSZdX7n6wCc6LzfC
+	 wqbT0kPk1YnMwdOe4sk2wG5sKAuiP5Z3oDDOEZ9Lw9o5nPTGyznHxMKrrY18zweT3H
+	 Qmc9JSHragJqpX58HJ3QyT7EVPZH/+LygKp9JK48/6q7oIWsVntIqDZNPV5R2LOiHB
+	 ymvBN3hdXH2jgcT1vljjV4Rr++uQUu+zmI8JzRKi2rQB8RxIYuMPhuO8GDP2ysC3BC
+	 mVrNYP/ExOuwQ==
 From: Mark Brown <broonie@kernel.org>
-To: Yang Siyuan <hsyysy@163.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, 
- Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
- linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261127153024.2348805-1-hsyysy@163.com>
-References: <20261127153024.2348805-1-hsyysy@163.com>
-Subject: Re: [PATCH] ASoC: rockchip: i2s-tdm: add I2S_XFER to register
- defaults
-Message-Id: <179641086940.164407.13443811624907943907.b4-ty@b4>
-Date: Fri, 04 Dec 2026 19:01:09 +0000
+To: Olivier Moysan <olivier.moysan@foss.st.com>, phucduc.bui@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, linux-sound@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>
+In-Reply-To: <20261201094343.26675-1-phucduc.bui@gmail.com>
+References: <20261201094343.26675-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH v2 0/2] ASoC: stm32: spdifrx: Fix resource handling and
+ startup
+Message-Id: <179640683479.164407.13426494504969365464.b4-ty@b4>
+Date: Fri, 04 Dec 2026 17:53:54 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,17 +67,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
- h=from:subject:message-id; bh=oSwuN4dPbGUgR9iKTUEXyYWrPaqEEHz6BkRgiNl3iyg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1syzWsuW4Omctyer7F39u6yeD9/P5b+LPDpFaP46k
- WNnMqYd6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEuPYw/JW3692zZNMvhz0H
- l7sd2fPcrtg0+O2+4NPPGQ5OtWiQ22HHyHAw2VOD7enu/SJ6/I4VfnOnv+y7qH9zJl/kS5sOnrc
- B71kA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1529; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=i6FLM87OfUoFuKDHVzJWDknpq/yYJH+3rvAT8UxHRbs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1iwK1J+ryioesYZf2/lDfvOH4u9bOoV43n29N6mZ4
+ 0VOhsfMjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEbTnDXymLuZ0/Xd/1LmQ4
+ 2FX85J1n+b2377/auFv3fXYM+9rfZMXI8NhBwmKbTcs7hcPnRB/ZSsVqyCx8u5cxP2rewU5r1n2
+ cHAA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 27 Nov 2026 23:30:24 +0800, Yang Siyuan wrote:
-> ASoC: rockchip: i2s-tdm: add I2S_XFER to register defaults
+On Tue, 01 Dec 2026 16:43:41 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: stm32: spdifrx: Fix resource handling and startup
+> 
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> This series improves resource management and error handling in the
+> STM32 SPDIFRX driver.
+> It also ensures the clock is enabled before setting the substream
+> pointer.
+> 
+> [...]
 
 Applied to
 
@@ -84,8 +96,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: rockchip: i2s-tdm: add I2S_XFER to register defaults
-      https://git.kernel.org/broonie/sound/c/56d213a97606
+[1/2] ASoC: stm32: spdifrx: Use devm helpers and drop remove callback
+      https://git.kernel.org/broonie/sound/c/ca50658417d5
+[2/2] ASoC: stm32: spdifrx: Enable clock before setting substream
+      https://git.kernel.org/broonie/sound/c/70659284d20e
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
