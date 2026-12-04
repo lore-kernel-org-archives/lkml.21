@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416944;
-	b=Dlljt9kDQjxNIiXRNWj8cWuWNZQlhj2e8uu0C/jdm2rBAZYl0NGXIKa7f8ISifWoV3dJ
-	 9moTkBe0U0qTW9vIRfPEtcEoRunG70obIibxrsb85emk7d73H8U75We+Q0DvZEKUiINGX
-	 dKQXjX4qi4JO82wTSj/+bBBaQVOlFoug389w6pK96RW+7MMYFLPuxqGlOb+FiEKosaAXE
-	 sZEYEtHjAk6TG2bJk/KMOPBxrWtdl4ukLZ4n6KIxemem9rgAtNBnSVkLx5mNHeY3h0F5O
-	 VfShx9jdEXKj1oHZu+mjtp02B2c8PFWsHfioLJfSzmOEpO7Ei/jIwCrsYztHQD+BflA==
+	t=1796417051;
+	b=2kkHvrLRTfHuDYpBMFoVCbsFvI1lInme9MEXCX+L2r1IQuDNYiI2ffI82VQ4EVZXFTpu
+	 MHfyurBX+1EdyBwNhHnbCn/fIeQR2gkBLkvopv3b2JD0DtFztfzp8cFGeq36SfrKtjBei
+	 Kr6Y3a8B48uYJhqPkECSm0FL77XDesYMCdf6fS9Va9oGe20AufTbNwr7RoiCY/6Ek1K+q
+	 ilSkF9244z15Iq5Fcq82qkZCScjZs1ApM0blIpkeUV+Vog698MOMwRzctE1hM2i8E87jL
+	 qcrXsYEKQSK0F+fJpsYbq6lTvvbb3Cks0kTG5gPCitoquFA79cssrof2hbBaCjY4nGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417051;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
-	b=Ob1p4rASRLpbHLzdZMOgRLETYcwXM81UNwefxx205u1kHlTZohWOR8Jogx+SBATgXHL/
-	 uu89DgE5saZQdA3gZ4i/pKlVTV6yuSzNm61Z407Ietbvs0x8NtGnLieq+YrJJic1Nxhht
-	 OXRZWNuOdW3STHxgi6KCM6Vs+0/yVq618LwAs68LOoGnhwv9Jgzsqv/i65yXufMOkO5jW
-	 eaqux/uK3smkLTjeycUbiBo9/nxF2nhErJhbmDz4AVNJJaFe/DdELmTDzejE3VvhF1oVi
-	 ynU/MdL4QNnQSHLtKj38fvB6KzdfvtTMB1ptBA39oTTzreaI/bXe4OwdA/bB2T6cq5Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
+	b=zrFyhv4GQrN6r15wzAW/vIfSn5i/yUXsiDqOerkdV0EaIt9eN2v7vdsqS4uW5HVXkL0R
+	 3QsYy3UUH5gGO6IF7V4ngKxLbh/l6DSDSS6iXuO4U4u6Q8oZeD5IPDmDDi3XHuHfl/bdE
+	 3RLMGY97+KKANQzWB5HEXB7l1OmOBQXWjrbk3ve16VQ4YZZH4xRuREjS8vmwgjNjjOBZx
+	 qboDqi1wReUEbXT6UYf4p8hbM22qxoGVDwCXw4YuQE6DXiFBDxLR8aXZRG6I3GtU0wGTT
+	 j+BPx9yqYP9rT4Nr7ppJ/UZEWYPMpk8Xx+hXgVJVHBPlqvAINvXQJpv5Ifgc5nRv5fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EePpmnaD;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzD3m5Z7;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57C8606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:42:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E57C8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6834606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6834606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EePpmnaD
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so10075225e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:42:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AzD3m5Z7
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so836568f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:44:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796416942; x=1797021742; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
-        b=EePpmnaDLFQ95/vu3d2Bbtes50u/RbH8Ucht0Rlmc04x4EKrfoyaZSGMkzvtMC9w39
-         i9cnnyZCtPdTKzshBle//qrIRvqNtR06cm4ndk7jikDoGDIzrzJcryc0A2b4VNJ8EyrZ
-         IENgOzPJwhus+rrCg+jX4qp8qcvYoFJ/CGK66EQVj22Vx9FgNe6PshmD0tIe6j6u6/Ud
-         nWaBtpZ+xQHrG38Ca9aqw6PupO3aLUFO0lj5Hkuw6r0xVHcY4Sk7fimrh9iewBuWdBHa
-         T7SYFp1lhl2UySmE6twILQxM726K36ixMFy5HivOTleEH4jVvHf2WfpJaFLBI9SIyprg
-         BSAQ==
+        d=gmail.com; s=20260707; t=1796417049; x=1797021849; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
+        b=AzD3m5Z71uoXGqEpsModX4GiN5xR0VMtVA6JsFnCibhuMAEWrkGaere9Z/TJMQaBxy
+         6J0uB9EdGOBRE2Mh2saBSy74prum2MfmnWe0Vpx4Gu4nSiQKC5jQib7MHV795M+nfNUB
+         iK09PqQcsY65E37K3xeuHGhmiI/6kV69nGMgxpcHDc2hdNqrR6Ka9fFqbqgzOgD0HQrk
+         gs/aZkRpWqWyHjc3f1yY7Q6M7DTtCLNB4nx1qHUU5nHSocMh58lnUFGtnP+27xtGT1bq
+         IHFhP4KpSvV7RzweDJb5YRdMQn0xpqC1oEfEbWWY+dsCXcoPCQYMSq288zHWyMq0NagF
+         hSdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796416942; x=1797021742;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OJ3y4sZBNMK953EnD3r2gchFL14yy9/qdMM63ShMHpg=;
-        b=Zhn6VGzxFA4w3hzQOwE6p0cNhrR1gTb05S09fSVfkhjgZC46aBN/su8zEaYuJvFmlu
-         Muh0tLNtjUU0c7oKOROt86hylkyhn30xvX3LHjomK4EiwDItukq/FvheCZG0R2uo5Jo5
-         E1H9nE9RIlbc+892pqxCj+eFvihri5EAwFJimuadZG/GSDUK8xOvPW5DFgb9I4+rlNiL
-         fB+iK/JbY/HmjKcjyBA30b11U1SJ5W4HZ/mFYNJAajfdPtDERpopjdijM8tOMOHQGgkp
-         34nt3rmPJCOSPmtmFGs/PJ2UOmGkEy6uGoayMZdtwbshfFQcy4Hdem0FmFh2aLIJwQgh
-         MVEg==
-X-Forwarded-Encrypted: i=1; AL+hErHbyHDje8uKancgBYRdTUz3jFc5B6P22oJDUWTB1ynuMNBaogFKOcziKIU0uC1KMYLP2F6KjdsMhFL5x4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8I8kaz3uGOR3/BPWy28uY2JBLFBIkgu+cgLpQYnE0i/sjfI2ZQ
-	WbIv7VA6Cn5OuiXn8K+NHfXWoa4SkKiu9H3/Bo/qSWAJJqRGBMFG1LUtJZCKuO/9Bw==
-X-Gm-Gg: AZFdTZfmrMiAg2c51ZzNujge+JZk1k9HSTKo5iDMph0j7+IpEcoKFWDHMzlQ1pRcpM4
-	OrXDwc+k+hzZLltaZM2ecxOMVJeV8uQIJloYDRCq2Ah0ITC6ZNTf1cjiwlVCEdg+7UxEWwR75RE
-	xyqjooBTud7zOcFa8OuTGhJ3GIbSPZVB1im6xqRdk+uv9rqwV3cqBM9OSer/jm4+1Dfj7Fb7Kdt
-	kV+k0yq+LT5GeqHnKkDuSbS/eyjtfmA+twjniyCE+L7DZHv0bvAdAaE3bIgU6SbCaZD1g00vT2z
-	0Cg5XRn0EPYJ93taC6vG3CdhHtz6KAgk+dTVb/yHnOOTh1E1JoWtMtNqWPUinY9vLSDKTq9bylt
-	RFtJrY0dGlH0vrpGaEqPPEintibXmOj+XnpHNylkfoL3ChArEmqZnp0M0E4ZtAxWuWSm/ixLTwn
-	O4smaunLPQPP6buM+lGbhHQdjmIjr8UPMEJaZKWJWA6QLRvcbDzDMxBeHGiRvH0Mo4lYDhsTK2L
-	3D7GeZz7zfb3odNORvja+EDa2jnAZPLZLlbhqo7Npn88vtg3qrVSGlxDf41U9FIGgKcVnYHr3K+
-	Rumvs6tTMTSlDisUYT7Iz8LiuoWqRuICJp0g/FiwuWulDeDUOwVZH3/yaAuzWdEmxDUjhfi1peZ
-	Qx2GgRfiXMENuBvgGdyeQntpHmdFtXfZ27dXZwm1+aQ==
-X-Received: by 2002:a05:600c:e54a:10b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bbeb8d4973mr40644145e9.19.1796416941734;
-        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm7545224f8f.10.2026.12.04.12.42.21
+        d=1e100.net; s=20260707; t=1796417049; x=1797021849;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eic7SGmr77uWNzINDCyhcriWZF+7RaE41R6NaL8QlK0=;
+        b=aB1lwaxZsqRNfMlcNPZEXRN5+SU6nAvpmGXCWVCOIRq7+RGKXiAWpIMuCPOOznknUj
+         r57woS2H65OojA44meUA3caBOT3Au4YplGJOE0s2wx0pLjX3zQSWPi3KDp5co+K0kLUN
+         O/yq34c4UiHQLC87W3y52Rsj/ZDQsv4Dgb5xuMzbivS9fCekJiw93K48aSQiqkpj3vbB
+         Dq+LD6xjHOgdVeoafSfGNhSbLNxKXue4PhAyQkk266OPcB+Z4Z1uzApS1KylIpxwrf3P
+         Jo4wenDZCgk2Qu57C4BR0hIh88m9sl3uwAZdgsiwrVDGZ98+CzZb+RBjTjpWYzQOw0q9
+         jHqw==
+X-Forwarded-Encrypted: i=1; AL+hErGpkCiI5sA8MzGakXyc9h5uIB0Sy2pnc3K5+SWwSgeJm3xdJK233jHLnGTYit30WNGT1mWmzkLBu+NMCd4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7mrT6ak4ASW2T8VdMBg3xqYW1Vax6O9IMBwYqmGLoCW58w66T
+	9V3LnqQzjVhDyBvL3iK1JErXiUDtR/jWJyxba7Um/mQPWsB4Jzs6kaDI
+X-Gm-Gg: AZFdTZfJEY4E/EAujjvrDdyMzr6/fm8CR7BFLG3OHnd1w2ffbWObYeNNKIvUP+TGH8F
+	SOKus+d79ewcZHy4zxe9KxtfI0UCd1r0/I3XzQmitj2/Wh/DcJAi2jtZGRt8KBCxKgI1HYWkkwb
+	wk9OZePS8rwuoa97cfkeFV5Y8U1qZrmEz1OFl6f+8kSTMQk7XkJPm0iTufLHzKRqoqeuQxpVahF
+	TrQP7/nF5OV925/xgarskEJcxtLXG3MRFo8LeJMPsImJ3Ww642/oiI+IvpsL1513wNLkwb5R253
+	vjLiQOlXjewcoVW37zEWrfajBU65AeS0QWzqEhIzQvHiIIK6fPFYsTln0rrgPXoaG+McyInwUGX
+	b4D1KQrAdUSrjonHFkZeyXevS1HPWaHkaB+G7y3V2GhzPJEVLpe1LiWD7XqHRQclrKon4FKOLXy
+	lMjmlNFWU4O71YHbhEtMPNScOjwRTub6DXnYcvf3dCIFLQ+Uc2BLjZIB6Qb3FAIDV5C5fK3KNBd
+	3DxgAtfLBF1uL0eaBRE4YcnZGWYBPgc0LCJ8Gb2NPCZ6TppFqI9Pf/M5UZPNd8zKw+Y35o7+pE9
+	3I7CBxIIS5DxSbLj2X9fJK/rwbddK3twO7LhxZhkYcWY
+X-Received: by 2002:a05:6000:2f87:b0:490:71a7:6f51 with SMTP id ffacd0b85a97d-4d1ea5a8a51mr5947676f8f.45.1796417048946;
+        Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+Received: from turbo.teknoraver.net ([195.182.211.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm7851524f8f.41.2026.12.04.12.44.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:42:21 -0800 (PST)
-Date: Fri, 4 Dec 2026 20:42:17 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
-	akpm@linux-foundation.org, m.szyprowski@samsung.com,
-	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>, mark.rutland@arm.com,
-	hch@lst.de, ryan.roberts@arm.com, sumit.garg@kernel.org,
-	sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org,
-	david@kernel.org, danielmentz@google.com,
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
-	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-Message-ID: <axMlqcGkay7HC2vf@google.com>
-References: <20261111110738.872947-1-vdonnefort@google.com>
- <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
+        Fri, 04 Dec 2026 12:44:08 -0800 (PST)
+From: Matteo Croce <technoboy85@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>,
+	"Nemo D'ACREMONT" <nemo.dacremont@dacremont.xyz>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v5 0/6] e1000e: add XDP support
+Date: Fri,  4 Dec 2026 21:43:54 +0100
+Message-ID: <20261204204400.87468-1-technoboy85@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,217 +108,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 03:47:52PM +0000, Robin Murphy wrote:
-> On 11/11/2026 11:07 am, Vincent Donnefort wrote:
-> > This series is a follow-up to the discussion that has started here [1].
-> > 
-> > When memory is lent to the Secure world via FF-A, CPU speculative
-> > accesses from NS to the lent pages can still occur as long as it retains
-> > a cacheable mapping to it.
-> > 
-> > Ideally, lent memory would be "no-map" but that would mean giving up
-> > MiBs of useful memory, so let's try to do better with the help of a CMA
-> > pool.
-> > 
-> > On arm64, modifying the direct map at runtime is generally restricted
-> > because the linear map defaults to block mapping and splitting blocks at
-> > runtime may trigger fatal page fault, unless the CPU implements BBML3
-> > or the entire direct map was mapped at page granularity from boot.
-> > Forcing last-level mappings system-wide incurs a severe penalty we want
-> > to avoid. Instead, this series introduces targeted last-level mappings
-> > for designated memory regions, along with a generic "lendable-dma-pool"
-> > CMA driver to manage unmapping and remapping on lend/reclaim transitions:
-> 
-> This has a lot of conceptual overlap with the ongoing CoCo work here:
-> 
-> https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
-> 
-> Delegating memory to a Secure TEE should be the exact same thing as
-> delegating memory to a CCA guest in terms of kernel housekeeping - a page
-> goes into a different PAS and we can (and must) no longer touch it, that's
-> that. Shared memory is actually in the same boat too, it's just "delegated"
-> from a guest back to the host, and while the guest does still touch the
-> memory in this case, it's still a change of PAS (from Realm back to NS) with
-> a potentially similar degree of linear map manipulation.
+This series adds XDP support to the e1000e driver, with multi-buffer
+frames, XDP_TX, XDP_REDIRECT and .ndo_xdp_xmit.
 
-The way the isolation is enforced changes what the kernel has to do. On a CCA
-host, delegation is internal to KVM and doesn't unmap the linear map at all. So
-there's no abstraction to reuse.
+As suggested in the v4 review, the Rx path is reworked first: the three
+Rx routines, and the clean_rx and alloc_rx_buf function pointers, are
+replaced by a single routine using the libeth helpers, and XDP is built
+on top of it:
 
-That series from Aneesh is strictly guest side, and is about sharing memory
-(contrary to lending the memory). And just like CCA on the host, it does leave
-the memory mapped into the linear map. I do not see any abstraction that
-could be reused either.
+- patch 1 processes Tx completions from NAPI also in MSI-X mode (82574),
+  as page_pool buffers can't be returned from hard interrupt context;
+- patch 2 disables NAPI in e1000e_down(), as a page_pool tied to a NAPI
+  instance can only be destroyed while the NAPI is disabled;
+- patch 3 removes the packet split Rx routine;
+- patch 4 replaces the two remaining Rx routines with a single one:
+  buffers are allocated from a libeth page_pool and assembled into an
+  xdp_buff, which can span multiple descriptors, then converted into an
+  skb;
+- patch 5 adds XDP support, including XDP_TX and XDP_REDIRECT, for both
+  single and multi-buffer frames;
+- patch 6 adds .ndo_xdp_xmit, so that the device can be a redirect
+  target, with or without a program attached.
 
-However, the MEMBLOCK_PTEMAP introduced in this series could benefit CCA guests
-by having a fixed-size pool known to contain last-level mappings while keeping
-the rest of the linear map with block mappings.
+The hardware only supports power of two Rx buffer sizes, so it is always
+programmed for 2 KB buffers, and frames bigger than that span multiple
+descriptors. With the standard MTU, long packet reception is disabled
+and frames never exceed a VLAN tagged frame, so the buffers are
+allocated just big enough for it, two per 4 KB page.
 
-> 
-> I appreciate that there are still differences, like some TEEs only being
-> prepared to share specific fixed ranges of memory, that justify some new DT
-> bindings and/or other specific discovery mechanisms, but beyond that can we
-> please try to converge on a single common abstraction of memory state,
-> rather than have multiple different implementations of the same thing? Not
-> to mention the potential for conflicts - what happens if a CCA guest wants
-> to interact directly with a TEE and tries to delegate a Realm IPA through
-> this standalone dma-pool mechanism?
+The device has a single Tx queue, shared with the regular transmit path,
+so XDP_TX and .ndo_xdp_xmit place the frames on it with the Tx queue lock
+held. The libeth_xdp Tx helpers assume dedicated XDP queues, e.g. a frame
+can be split across bulk flushes, so like ice the Tx side is handled by
+the driver.
 
-the lendable-dma-pool doesn't delegate, it only lets the caller zap and restore
-the stage-1 direct map. The caller transport driver owns the actual delegation
-protocal.
+Attaching or removing a program resets the device, as the Rx buffers
+are reallocated with the XDP headroom. Programs without frags support
+are rejected when the MTU allows jumbo frames, and the MTU can't be
+raised above 1500 while one is attached.
 
-The guest would need to unmap that memory from its linear map.
+User visible changes: the copybreak module parameter and the
+rx_header_split ethtool statistic are removed, as the copy and the
+header split Rx paths they refer to are gone.
 
-Do CCA guests support FF-A anyway? If it does, it would simply have to call the
-dma_zap_direct_map() before lending the memory (doesn't even need a pool, since
-can_set_direct_map() is already true for those guests).
+Tested in QEMU, with three emulated 82574L devices connected to the same
+hub, one of them moved into a network namespace as the remote end:
+- drivers/net/xdp.py selftest: 21 of 27 tests pass, the other 6 are the
+  qstats ones, as e1000e doesn't report queue stats; same result with
+  MSI-X and with legacy interrupts;
+- UDP frames reflected with XDP_TX, with a redirect to the same device
+  and with a redirect to another e1000e without a program attached:
+  250 single buffer frames of 18 to 1472 bytes and 450 multi-buffer
+  frames of up to 8972 bytes in each mode, none lost or corrupted;
+- 60 seconds of bidirectional TCP traffic (8.95 GB) while about 180k
+  frames were reflected onto the same Tx rings with XDP_TX and redirect,
+  with 17 reconfigurations in the meantime (ring sizes, MTU, program,
+  link down and up): no corrupted frame, and the device works normally
+  afterwards;
+- no page_pool left with in-flight pages after the interfaces go down;
+- the same on a kernel with KASAN, lockdep, DMA API debugging, kmemleak
+  and a strict IOMMU, without any warning or leak report.
+The other driver selftests give the same results with and without this
+series. ping.py's native XDP tests fail, as they ping right after
+attaching the program, while the link is still down after the device
+reset; without this series one of them is skipped, the other fails.
 
+Tested on an Intel 82574L (PCIe x1), connected at 1 Gbps through a
+switch to a Realtek RTL8111, which generates the traffic with pktgen.
+The RTL8111 can't send more than about 0.53 Mpps of 64 byte frames,
+below the 82574L line rate, and the 82574L handles all of them in every
+mode, so this is the load of the CPU handling its interrupts at that
+rate, with generic XDP before the series and native XDP after it:
+
+                     before    after
+  no program           53%      51%
+  XDP_DROP             19%     4.5%
+  XDP_PASS             58%      54%
+  XDP_TX               28%     8.5%
+  XDP_REDIRECT         28%      11%
+
+XDP_REDIRECT sends the frames back on the same device, as there is no
+other e1000e. TCP throughput is 941 Mbit/s in both directions, with and
+without the series, and with and without a program attached. The
+XDP_TX and redirect tests done in QEMU pass also on hardware, with
+MSI-X, MSI and legacy interrupts, and with the link at 100 Mbps. The
+device keeps working after 12 reconfigurations under 0.15 Mpps of
+XDP_TX and redirect traffic, without leaving page_pool pages in flight.
+
+v4: https://lore.kernel.org/all/20260323182823.5813-1-teknoraver@meta.com/
+
+v5:
+- rework the Rx path to use libeth with a single Rx routine, and add
+  multi-buffer support (Maciej)
+- take the Tx queue lock for XDP_TX, as the ring is shared with the
+  regular transmit path (Aleksandr)
+- don't put the program reference on ndo_bpf failure, it's done by the
+  core (Aleksandr), the interface is now reset with down/up which can't
+  fail
+- .ndo_xdp_xmit still stops at the first frame which doesn't fit: the
+  caller frees the remaining ones and reports them as dropped with the
+  xdp_devmap_xmit tracepoint, so they are not lost silently (Aleksandr)
+- clean the Tx ring from NAPI also in MSI-X mode, freeing XDP buffers
+  from the hard interrupt handler was not allowed
+- fix the cover letter, this series is not about AF_XDP (Maciej)
+v4: bugfixes
+v3: removed a leftover file.
+v2: added a missing 'select PAGE_POOL' which triggered a build failure
+with some configurations.
+
+Matteo Croce (6):
+  e1000e: clean the Tx ring from NAPI in MSI-X mode
+  e1000e: disable NAPI when bringing the interface down
+  e1000e: remove packet split Rx
+  e1000e: use libeth for Rx buffer management
+  e1000e: add XDP support
+  e1000e: add .ndo_xdp_xmit support
+
+ .../device_drivers/ethernet/intel/e1000e.rst  |   15 -
+ drivers/net/ethernet/intel/Kconfig            |    1 +
+ drivers/net/ethernet/intel/e1000e/e1000.h     |   66 +-
+ drivers/net/ethernet/intel/e1000e/ethtool.c   |    1 -
+ drivers/net/ethernet/intel/e1000e/netdev.c    | 1853 +++++++----------
+ drivers/net/ethernet/intel/e1000e/param.c     |    6 -
+ 6 files changed, 792 insertions(+), 1150 deletions(-)
+
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
-Vincent
+2.56.1
 
-> 
-> To me this still looks suspiciously like all the previous vendor-specific
-> "secure heap" proposals in a trenchcoat...
-> 
-> Thanks,
-> Robin.
-> 
-> > 
-> > 1. memblock:
-> >     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
-> > 
-> > 2. dma-mapping:
-> >     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
-> >       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
-> >       pages from the direct map and restore them.
-> > 
-> > 3. arm64 direct map support:
-> >     - Implement the "lendable-dma-pool" hooks.
-> > 
-> > 4. OP-TEE support:
-> >     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
-> >       dma_zap_direct_map() and dma_restore_direct_map().
-> > 
-> > Testing:
-> > ========
-> > 
-> > Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
-> > under both SMC and FF-A transports [2]
-> > 
-> > static void dump_direct_map(const char *label)
-> > {
-> > 	printf("\n=== %s ===\n", label);
-> > 	fflush(stdout);
-> > 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
-> > 	fflush(stdout);
-> > }
-> > 
-> > int main(int argc, char *argv[])
-> > {
-> > 	int heap_fd;
-> > 	int dmabuf_fd;
-> > 	struct dma_heap_allocation_data data = { 0 };
-> > 	size_t size = 1024 * 1024; /* 1MB */
-> > 
-> > 	if (argc > 1)
-> > 		size = strtoul(argv[1], NULL, 0);
-> > 
-> > 	dump_direct_map("BEFORE ALLOCATION");
-> > 
-> > 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
-> > 	if (heap_fd < 0) {
-> > 		perror("open /dev/dma_heap/protected,secure-video");
-> > 		return 1;
-> > 	}
-> > 
-> > 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
-> > 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
-> > 
-> > 	data.len = size;
-> > 	data.fd_flags = O_RDWR | O_CLOEXEC;
-> > 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
-> > 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
-> > 		close(heap_fd);
-> > 		return 1;
-> > 	}
-> > 
-> > 	dmabuf_fd = data.fd;
-> > 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
-> > 
-> > 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
-> > 
-> > 	printf("\nReleasing dmabuf_fd...\n");
-> > 	close(dmabuf_fd);
-> > 	close(heap_fd);
-> > 
-> > 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
-> > 
-> > 	return 0;
-> > }
-> > 
-> > [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
-> > [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
-> > 
-> > Changelog:
-> > 
-> > v3:
-> >    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
-> >      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
-> >    - move conflict check to flag-setting time in memblock_setclr_flag()
-> >      (Mike)
-> >    - Rebase onto v7.4-rc1.
-> > 
-> > v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
-> >    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
-> >    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
-> >    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
-> >    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
-> >    - dt-bindings: Document arm,ffa-lend-pool (Rob)
-> >    - Rework the Optee support with a separate ffa_lend_pool.c file.
-> >    - use walk_kernel_page_table_range_lockless() for
-> >      can_set_direct_map_range() to fix folded page table (Sashiko)
-> >    - Add missing TLB flush in ffa_prepare_lend()
-> >    - Disable hibernation
-> >    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
-> > 
-> > v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
-> > 
-> > Vincent Donnefort (8):
-> >    memblock: Introduce MEMBLOCK_PTEMAP
-> >    arm64: Add support for MEMBLOCK_PTEMAP
-> >    dma-contiguous: Expose rmem_cma_ops
-> >    dt-bindings: reserved-memory: Add lendable-dma-pool
-> >    dma-mapping: Introduce lendable-dma-pool
-> >    arm64: Introduce direct_map_is_ptemap()
-> >    arm64: Add support for lendable-dma-pool
-> >    optee: Add support for lendable-dma-pool
-> > 
-> >   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
-> >   arch/arm64/Kconfig                            |   1 +
-> >   arch/arm64/include/asm/set_memory.h           |   6 +
-> >   arch/arm64/mm/dma-mapping.c                   |  71 +++++
-> >   arch/arm64/mm/mmu.c                           |  22 +-
-> >   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
-> >   drivers/tee/optee/protmem.c                   |  48 +++-
-> >   include/linux/dma-map-ops.h                   |   9 +
-> >   include/linux/dma-mapping.h                   |  16 ++
-> >   include/linux/memblock.h                      |   9 +
-> >   kernel/dma/Kconfig                            |   3 +
-> >   kernel/dma/Makefile                           |   1 +
-> >   kernel/dma/contiguous.c                       |   4 +-
-> >   kernel/dma/contiguous.h                       |  10 +
-> >   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
-> >   mm/memblock.c                                 |  39 ++-
-> >   16 files changed, 630 insertions(+), 31 deletions(-)
-> >   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
-> >   create mode 100644 kernel/dma/contiguous.h
-> >   create mode 100644 kernel/dma/lendable.c
-> > 
-> > 
-> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> 
