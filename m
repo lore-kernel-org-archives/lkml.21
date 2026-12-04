@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398711;
-	b=Dy4E9sVx8gixRsK+lhlMyjkUlklPLyvtYvCGZd+wslMZXTKACIEI8Y/URO7SGLu3BgUf
-	 /HmMNy8cdHhhxG8hPEAD4KzwYMJotg06Xd9azVXwIF3/s58xioAikxo/m9tnC6hCo3ck9
-	 cG+09C3W7KLktXdf/2ix80fb4W0/jsB9yljFQJ6z537ZHYt5TS4+Ig7abnNqWoV4ukyty
-	 7HP9ajD0mig+9CHcFNHkcVsdaK4y5710p7vclp1oc8j0PG5CN/xbGQSlVTQPSkHz6Hlvc
-	 wnsBrpE2wJmUg5K+oapRHTpzGDYLrUK3MaAztktyKV2pvreEUNNIH4wAN3Q9TKKuodQ==
+	t=1796398714;
+	b=E3LnrT9guC1kd1sOLpCAdjkT7omeUPo4IX+e5xv9DNO+U8ytKBPfMy9AL3oEozdf0j67
+	 LG7P8+EI7cfhK+M/MW0lNPNu1/iJrfteFwoZ/OYfERMgoYwwnvBgCu4YAGY4stzMLyL4X
+	 afO06eAipahok9tyEd8oag/vs/xYQp+xwOwGzgDFMZq+odyY7CsFE0yiKhWM4w9HEYBtp
+	 QgO45GQDTNhB8jEwrySOBDP2tbE8dRN4PvtLcdcYVPLK1ci8taZo+CCw8GfkFi/0/QUuj
+	 zAvw/p1L5bdzlPI07PNZyHNmUalK67nQuyOo8doaQMbLKT+EVBha7dCOM9yBKLdXnzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Prp1Iuo+P4EizkxC3CIF2S0FnwdeFeR2i1YSAu4vjk8=;
-	b=CQFuB4qDm2A+VzrjE54WgRL+XonRXfkqrKEKyFVbHsw9/6rAoSulFwCyiOHImZNfcDPG
-	 3+dSReTT7nyV+cHWb041guio1lqmdKTMBbOEGM1HnOO4pt70mXQeWMekJFdyKWPhQyuNk
-	 1HdH6IihiXWSUf4sy7+VhYm8HFxxA71yltYjW+tiUEyMdY4MoMihCkqs3v2UnPBgZG7Gv
-	 7FsWmrmsFKJyfTD+qvHGbPPEeSvjKZ5WyRAcFwyMOlG39uyXHPt5iEB/IEwtj8/3HBOMX
-	 g3tzSblxJnsgaU2TzaT8chhs4WmLuch2otMWZ3HY+R/fIFxUNxIUAtH6Jryuv1uPyXA==
+	bh=L/lVVsGRQox99SQma2798qgzyzy8cANHkBJy1bwihtc=;
+	b=LjHiLGEWRfHc5Ac/260ABID1k/y9D8NjxZPKD7zC0y0QlH9uTO9lS0n873iptz81d4yn
+	 mir+00dq2oay3CGy0ReKRyKuDGK0paE5XD+1Ds/spiLsG8eWE5aCSaDhOvmWTvoWn4i0F
+	 /k17pvpcRcxYSB+6YAvBBmCpM7Fnoj4Ka7qSdz1/AIpttdmOPdAPCTYGQw+P8JUjG2HL9
+	 rrqZ6Gmmk4A9IjkP/OpYejiJz73AOFxw8D2znMNleLS6AQN3QaWXV9WPLrfTRYL0V0A07
+	 5Oquq3NoV+HGhNd7+C+tF69Q6BWrvIEnJiHqjrp/aSvIipf76d8dmC84zB2MB6lW2VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ZZPp2T13;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=S23TpNOZ;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B83606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B83606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5EE606A693
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5EE606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ZZPp2T13
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3874cf7625cso1306245eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:38:30 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=S23TpNOZ
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so1732898eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 07:38:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796398710; x=1797003510; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1796398713; x=1797003513; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Prp1Iuo+P4EizkxC3CIF2S0FnwdeFeR2i1YSAu4vjk8=;
-        b=ZZPp2T136cSxROhlud4KEnecYBn+F0QVuq7ckWvNy5OLecW25+JNR9x366/OZsVUcJ
-         gfadSOVWXu/+QLeNQST1vIwMADHBKHYpAqVIiIvIBMFSSE6YOtkGKu2Z55YgF6Nz2LUp
-         Q/9MtboRoARL0a+HcfRS7mMIc0o6waL4g2SAs=
+        bh=L/lVVsGRQox99SQma2798qgzyzy8cANHkBJy1bwihtc=;
+        b=S23TpNOZ5XcHBvG9v2fH1KJ6BfOVbI/i6y1MhFDU5Tw2GBOUqRSiqZYs5XxKf3g4vN
+         C7UG28oVNKbUPrHOx2eU88Ydl3r8sRs2coTQIlB/S9KEyQQdAw15Ac2zB/d/7awd22Up
+         5QTcdhbqZqbptIJazADPtnFFGMKlKdxhzKR/c=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398710; x=1797003510;
+        d=1e100.net; s=20260707; t=1796398713; x=1797003513;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Prp1Iuo+P4EizkxC3CIF2S0FnwdeFeR2i1YSAu4vjk8=;
-        b=LkPK5Sr9s8+TQlZAobPXYHTyF6gzIL2VGj2PLC4kDFdpmR17rqDxEq51Ms7dgF3VaC
-         T71eUi1XWiR7HhPGMC/q0vCi3jX6RXVSkmcgjYSLUBAKdPI8hhnxnL18JJ3q0iPxxgDq
-         3LoibiFzn9rgjICuIHHHgpquTVBAr9oF4l03LCc+srU3OdwupqsXgFGrVAPwhUy4iNXj
-         0JhyyxQorDOqPOvjniKnE1L63n0lV1tTkfIt6EEEyQgIZNsbYnEn7H3LRO63yf3sGXJ6
-         0z+KND2Y875irRUghHkm81GNUMjAJHh5v1v9t9Ir7m0lQYHemU7fO64fazp3/B18cp8L
-         dFDg==
-X-Forwarded-Encrypted: i=1; AL+hErGpmGkN8z5bHer0VJ2BZoCCqyykdkhjETFWzaHQiE+fX5a4c60seUcsSDqSLxOq1e2YQ+HXY4jYRVAg2Go=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjb91BNhahe6rvrBGo6NIddhM6rHSu1DrMke2LOskwL1CB2voP
-	wVImmesIraNbQokJqcBkt8BxLs2Gd0uA47rjwE4PHyYWWWJH/D185J7QDnj6RGqiRQ==
-X-Gm-Gg: AZFdTZcuZKL+UwT6AztLWEuBQbRdJZ2Dc8/89rbBYIVPHtyzOs+uVByjUw+bpuy97k5
-	8nm08Nb/FaFZI0wZntFB3TZFwp9pHZPZV+yMYuYBqYsFFZp8/f9dgsmA9TlKMS2lLGlYR6f671h
-	57Xt6RpiMF/iO2jxr/KZCsLG4Ztg+iLu0BRNWfSYk1Qj1+qk+uYJgjchhIZ7kgxntLRolGxdOHu
-	BbosmGBXI9Bhi2kiEEaJj1VtaOXn2+FKwANNTNBb35XD2f96PrbA8B3jNFBiBH5G5J5jG3KcjRZ
-	MI/KmZGNmLcvK7AMDuGr9o93mOtTMXCd+PcIHMqIzgVMc0fj5NVlWtRMEi7ODpyHCeAYU1Vcik4
-	MR3vdS/7m1IUwMTxoTli9YiPzs2BGirjaD5QmIw3fG8TZX594sh3aRr4GEDc2v6mD1cg5XUgZDE
-	FPrI3ijAG+NIyiRNZzYlbVq0cruzML+DgQl+XiyWBLbvdrGNgYGPYIrPaOXqauDFxYcReOT/zkC
-	fq+3LYnSoytQaUiXSFnhQu/cQzT+zs9viSjUPpu6y/6jP7HYogGVQQ6oNRJJrjONqz4Xhw4OuJX
-	bIWEgkRa/lsEgqbZ9Hzlw/35MWFfZFdIDyAGhzts1w/se5Kq2y0Fn/DX/SJXXuAPR6jfZbrj/Wn
-	Qi66DXuisHoiIA9RZu4Wvnakb07RnK5vYcQ==
-X-Received: by 2002:a05:7300:104:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38752154100mr2239040eec.16.1796398709712;
-        Fri, 04 Dec 2026 07:38:29 -0800 (PST)
+        bh=L/lVVsGRQox99SQma2798qgzyzy8cANHkBJy1bwihtc=;
+        b=CvXYSfU8TQ0/0jdtlPB/Wh6oR4fKctM6symmYByhr0srkFOV+OLtBsvEdI/tH9KwyC
+         Z4GkDQJUBdS33p9JRcgCHvDfnJRaYh3grWbr7c8dI3bd6dSjGhaxL2i3knhfbuj81Y0d
+         /nezAeydEggQG6TARHB02/pR8gI0Pyrr6hu/IFPia1LdVf792hRtQXf2QpIfquLvXRKA
+         Cq7TjW+sloEKy1VrUHe1TDGa+SBdJz3S2BDjkcivr6dEYjfJB+UPho1GQ/CX+f47g+jj
+         X+Xep63JhLkvL5W2kc/tQ2xzFIDE5I89Eu7OwrmDuxVgAbV8bh+sRJ0d4RZb5bgO6INC
+         FQ7A==
+X-Forwarded-Encrypted: i=1; AL+hErF2+N7bRuu4UbJa46eYYv+2JZrIMvDBoj6I9xBy/5MpoTsYur/ijNM+aShqEWkK+us/EC9GY+YzoIRMgzI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9X8GAvvUMOM/AY063M68eAGnZD/jYCjSbzjXeVAAZh4DaoZ47l
+	ESmv9ij7W1R8hZP19WkBUWhkvqugxqy+3qx03Y+RBSdTVqcUFaG6EWf20QnBH5itvQ==
+X-Gm-Gg: AZFdTZedLEGs7l0GTiBU8MXcBTKYBPggLiWGyRVSP54LQkgIGlNdzkBCdXcQIglASL2
+	gQWsGkp6IzGzT+CSsoFeW9wWSeQcaWI3xsO7QdOu+sOCZfwKoJwgq9rZms5oSVaqAe8F/RYcBrl
+	CjDYWkX8AsNLWnHvUmccE7Dmi5G8MdSG8RJVTLSQha0sE+sVduEIp47Rzvr6Fn320SkDtEliy07
+	YLBTiiuosEaUF3gnG4WVmpiOFBpv1DmQ0vze4I8fcLE9YSk7ZsL3uhgAguXofEzuDYGWw9knqdh
+	eRRZdaeVCn93SoXex9FyIqih2atTTi6A/GHxRD56H5GNrnuqjBOsvG76j89BAv8ade4DM0D22zX
+	GO3+0/l9gvJfiJLGuRhMnJ5vVA7qx+3PSaNG92RYZJw4MOrFSdobZJDRPfv4IxV4i8bQ6Fn+1iA
+	xbudMnVuVHlK8dRCnmP7jZOTbHC/bRsZ1EBgmEji+O8XXfs26sYTCNF/HuL9J6saHOuOs4dJ6UK
+	1bjJK6U8MyR//EIPsvUNlycDWOOYoeZ3owGkhSQyoQr0h9qtOgJVDkUGEIqsjkoGlU3y19QsC3m
+	zdy5IOPzbELof5kUjwewtM3DZ8wITRkYNmUTci2WAyWL+6z/4oTDYYueAWzMnnvRhi3riPi4sQE
+	KfuOFoyPrMQDpzX9gG1NvxSGaY7bsJ/a3
+X-Received: by 2002:a05:7300:ac82:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-387520ec644mr2799727eec.16.1796398712831;
+        Fri, 04 Dec 2026 07:38:32 -0800 (PST)
 Received: from dianders.sjc.corp.google.com ([2a00:79e0:2e7c:8:fba:375a:d40:ff68])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9518875eec.8.2026.12.04.07.38.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm9518875eec.8.2026.12.04.07.38.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:38:28 -0800 (PST)
+        Fri, 04 Dec 2026 07:38:31 -0800 (PST)
 From: Douglas Anderson <dianders@chromium.org>
 To: Devicetree-compiler@vger.kernel.org,
 	David Gibson <david@gibson.dropbear.id.au>,
@@ -95,9 +95,9 @@ Cc: Conor Dooley <conor+dt@kernel.org>,
 	Chen-Yu Tsai <wenst@chromium.org>,
 	linux-kernel@vger.kernel.org,
 	Douglas Anderson <dianders@chromium.org>
-Subject: [PATCH v5 2/8] libpydt: Add DeviceTree live tree representation
-Date: Fri,  4 Dec 2026 07:36:39 -0800
-Message-ID: <20261204153756.1926794-3-dianders@chromium.org>
+Subject: [PATCH v5 3/8] libfdt: overlay: Update base /__local_fixups__ on apply
+Date: Fri,  4 Dec 2026 07:36:40 -0800
+Message-ID: <20261204153756.1926794-4-dianders@chromium.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261204153756.1926794-1-dianders@chromium.org>
 References: <20261204153756.1926794-1-dianders@chromium.org>
@@ -112,438 +112,1094 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-`pylibfdt`'s `Fdt` and `FdtRo` classes operate directly on flattened
-device tree blobs, where inserting or deleting nodes and properties
-shifts subsequent node offsets. That works well for in-place queries and
-localized edits, but makes multi-tree comparison, structural diffing,
-and bottom-up tree construction (as needed by the upcoming `fdtfactor`
-tool) awkward and error-prone.
+When a base device tree is compiled with `dtc -L` (`--local-fixups`), it
+contains a root `/__local_fixups__` node recording the byte offsets of
+all phandle references in its properties (for example, so an OS kernel
+can identify phandle cells at runtime, so a composite `.dtb` built by
+`fdtoverlay` such as Linux's `foo-dtbs := base.dtb bar.dtbo` retains
+complete phandle metadata for tools like `fdtfactor`, or so a merged
+tree matches what `dtc -L` produces).
 
-Add `pylibfdt/libpydt.py` providing `DeviceTree`, an in-memory live tree
-representation where each node holds `props` (a dict mapping property
-name to `libfdt.Property`) and `children` (a dict mapping child node
-name to child `DeviceTree`), along with `unflatten()` and `flatten()` to
-convert between `FdtRo`/`Fdt` blobs and live trees, and helpers for path
-lookup, node creation, and pre-order traversal.
+`fdt_overlay_apply()` updates the base tree's `/__symbols__` via
+`overlay_symbol_update()`, but leaves the base tree's
+`/__local_fixups__` untouched. As a result, applying an overlay to a
+base tree with `/__local_fixups__` leaves `/__local_fixups__` missing
+the phandle references introduced by the overlay (both from the
+overlay's `/__local_fixups__` and from its resolved `/__fixups__`), and
+leaves stale offsets if the overlay overwrites a base property that
+previously had phandle references.
 
-Add unit tests in `tests/libpydt_tests.py` covering `DeviceTree`
-round-tripping, subtree unflattening, duplicate-name and corrupt-tree
-rejection, and navigation helpers.
+Add `overlay_local_fixups_update()`, controlled by a 3-state
+compile-time `FDT_OVERLAY_LOCAL_FIXUPS` setting in
+`libfdt/libfdt_internal.h`:
 
-Reviewed-by: Simon Glass <sjg@chromium.org>
+- `0` (`FDT_OVERLAY_LOCAL_FIXUPS_IGNORE`): Leave `/__local_fixups__`
+  untouched. This is the `#ifndef` fallback in `libfdt_internal.h` so
+  that size-sensitive embedded environments (such as U-Boot SPL) that
+  vendor `libfdt` directly get negligible code-size impact and no
+  behavior change unless they opt in.
+- `1` (`FDT_OVERLAY_LOCAL_FIXUPS_STRIP`): Delete `/__local_fixups__`
+  from the base tree if present (~50 bytes of code), avoiding leaving a
+  stale/incomplete `/__local_fixups__` node in the merged tree.
+- `2` (`FDT_OVERLAY_LOCAL_FIXUPS_UPDATE`): Fully update the base tree's
+  `/__local_fixups__` node when present (clearing entries for
+  overwritten properties, merging offsets from the overlay's
+  `/__local_fixups__` and `/__fixups__` in sorted ascending order, and
+  pruning any subnodes that become empty). This is enabled by default in
+  `dtc`'s Meson (`-Doverlay-local-fixups=2`) and Make
+  (`OVERLAY_LOCAL_FIXUPS=2`) builds for desktop tools and tests.
+
 Assisted-by: Gemini:gemini-pro-prerelease
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 ---
 
-(no changes since v4)
+Changes in v5:
+- Make fdt_add_empty_subnode_() static via
+  VISIBLE_IF_LOCAL_FIXUPS_UPDATE when FDT_OVERLAY_LOCAL_FIXUPS !=
+  FDT_OVERLAY_LOCAL_FIXUPS_UPDATE so non-UPDATE builds inline it back
+  into fdt_add_subnode_namelen(), and temper the code-size wording in
+  libfdt_internal.h and the commit message (Simon Glass)
 
 Changes in v4:
-- Start the commit message with the motivation for a live tree and
-  condense the summary (Simon Glass)
-- Rename devicetree.py to libpydt.py (under pylibfdt/) to avoid
-  colliding with PyPI's python-devicetree package, and move its unit
-  tests into a separate tests/libpydt_tests.py file (Simon Glass, David
-  Gibson)
-- Unflatten the tree in a single O(n) pass using fdt.next_node() instead
-  of recursive O(d * n) fdt.subnodes() traversal, raising FdtException
-  on corrupt/truncated trees, and add a unit test (David Gibson, Simon
-  Glass)
-- Implement DeviceTree.walk() iteratively with an explicit stack instead
-  of recursive yield from, and populate node.props directly in
-  unflatten()
-- Drop redundant fdt.pack() call from DeviceTree.flatten() (David
-  Gibson)
-- Drop get_*/set_* typed wrapper methods from DeviceTree in favor of
-  Property.as_*() and Property.from_*() plus DeviceTree.set_prop()
-  (David Gibson)
-- Drop unnecessary copy.deepcopy() and compare unordered node/child sets
-  instead of ordered lists in round-trip test (David Gibson)
+- Split out internal helper fdt_add_empty_subnode_() so
+  overlay_fragment_local_fixups() avoids passing an in-blob pointer to
+  fdt_add_subnode_namelen() or casting fdt_get_name() (Simon Glass)
+- Add test cases in tests/overlay.c where the overlay target has no
+  existing subnode under /__local_fixups__, with /__local_fixups__ both
+  before and after the target in the blob (Simon Glass)
+- Pass OVERLAY_LOCAL_FIXUPS to tests/run_tests.sh, adjust
+  fdtoverlay_tests for all three modes, and use 4-space indentation
+  (Simon Glass, David Gibson)
 
 Changes in v3:
-- Move NodeTree out of pylibfdt/libfdt.i into a new devicetree.py module
-  and rename it to DeviceTree (David Gibson)
-- Store libfdt.Property objects in self.props instead of raw bytes
+- Move constifying fdto in overlay_apply_node() into a standalone
+  preparatory patch (David Gibson)
+- Gate `/__local_fixups__` handling behind a 3-state compile-time
+  `FDT_OVERLAY_LOCAL_FIXUPS` flag (`0=ignore`, `1=strip`, `2=update`),
+  defaulting to `0` (`IGNORE`) in `libfdt_internal.h` for embedded
+  builds and `2` (`UPDATE`) in Meson/Make desktop builds (Simon Glass,
+  David Gibson)
+- Rewrite commit message in the present tense with motivation up front,
+  and update `fdt_overlay_apply()` documentation in `libfdt/libfdt.h`
+  (Simon Glass)
+- Require a strict relative path in `overlay_create_path()` and return
+  `-FDT_ERR_BADOVERLAY` on empty path components or trailing `'/'`
   (David Gibson)
-- Return a packed libfdt.Fdt object from flatten() instead of raw bytes
-  and use fdt.set_boot_cpuid_phys() (David Gibson, Simon Glass)
-- Raise ValueError in unflatten() on duplicate property or sibling
-  subnode names (Simon Glass)
+- Eliminate the 256-byte `namebuf` limit in
+  `overlay_fragment_local_fixups()` by re-reading the node name from the
+  shifted ancestor offset after `fdt_add_subnode_namelen()` (David
+  Gibson, Simon Glass)
+- Return `-FDT_ERR_BADVALUE` instead of `-FDT_ERR_BADSTRUCTURE` in
+  `overlay_add_local_fixup_offset()` when an existing
+  `/__local_fixups__` property length is not a multiple of 4 (David
+  Gibson, Simon Glass)
+- Drop redundant `overlay_validate_local_fixups()` pre-pass and inline
+  single-use helpers (Simon Glass)
 
 Changes in v2:
-- Split live tree representation out of fdtfactor (David Gibson)
+- New patch updating base /__local_fixups__ in libfdt
+  fdt_overlay_apply() instead of stripping /__local_fixups__ by default
+  (David Gibson)
 
- pylibfdt/libpydt.py    | 184 +++++++++++++++++++++++++++++++++++++++++
- pylibfdt/meson.build   |   2 +
- tests/libpydt_tests.py | 106 ++++++++++++++++++++++++
- tests/meson.build      |   2 +-
- tests/run_tests.sh     |  13 ++-
- 5 files changed, 302 insertions(+), 5 deletions(-)
- create mode 100644 pylibfdt/libpydt.py
- create mode 100644 tests/libpydt_tests.py
+ Makefile                 |   6 +-
+ libfdt/fdt_overlay.c     | 525 ++++++++++++++++++++++++++++++++++++++-
+ libfdt/fdt_rw.c          |  38 ++-
+ libfdt/libfdt.h          |   7 +
+ libfdt/libfdt_internal.h |  29 +++
+ meson.build              |   5 +
+ meson_options.txt        |   2 +
+ tests/Makefile.tests     |   6 +-
+ tests/meson.build        |   1 +
+ tests/overlay.c          | 154 ++++++++++++
+ tests/run_tests.sh       |  32 +++
+ 11 files changed, 787 insertions(+), 18 deletions(-)
 
-diff --git a/pylibfdt/libpydt.py b/pylibfdt/libpydt.py
-new file mode 100644
-index 000000000000..6d8501f432ca
---- /dev/null
-+++ b/pylibfdt/libpydt.py
-@@ -0,0 +1,184 @@
-+# SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause)
-+"""libpydt - Non-flattened in-memory device tree representation in Python."""
+diff --git a/Makefile b/Makefile
+index a5dd1ee0c662..0e105081dcbd 100644
+--- a/Makefile
++++ b/Makefile
+@@ -21,7 +21,11 @@ CONFIG_LOCALVERSION =
+ # See libfdt_internal.h for details
+ ASSUME_MASK ?= 0
+ 
+-CPPFLAGS = -I libfdt -I . -DFDT_ASSUME_MASK=$(ASSUME_MASK)
++# Control how fdt_overlay_apply() handles base /__local_fixups__ (0=ignore, 1=strip, 2=update)
++# See libfdt_internal.h for details
++OVERLAY_LOCAL_FIXUPS ?= 2
 +
-+import libfdt
-+
-+
-+class DeviceTree:
-+    """In-memory live tree representation of a devicetree node and its subtree.
-+
-+    `props` and `children` are public dictionaries intended to be accessed and
-+    manipulated directly by callers (e.g. `node.props['status'].as_str()`,
-+    `node.props.get('reg')`, `node.children.get('soc')`), with `set_prop()`
-+    provided as a convenience for inserting a `libfdt.Property` under its own
-+    `prop.name`.
-+
-+    Attributes:
-+        props: Dict mapping property name (str) to `libfdt.Property`.
-+        children: Dict mapping child node name (str) to child `DeviceTree`.
-+    """
-+
-+    def __init__(self):
-+        self.props = {}
-+        self.children = {}
-+
-+    @classmethod
-+    def unflatten(cls, fdt, offset=0):
-+        """Unflatten an FdtRo subtree starting at `offset` into a DeviceTree.
-+
-+        Args:
-+            fdt: An `FdtRo` (or `Fdt`) instance.
-+            offset: Starting node offset (default 0 for the root node).
-+
-+        Returns:
-+            A `DeviceTree` representing the node at `offset` and its
-+            descendants.
-+
-+        Raises:
-+            ValueError: If a node contains duplicate property names or
-+                duplicate sibling subnode names.
-+        """
-+        stack = []
-+        depth = 0
-+        while depth >= 0:
-+            node = cls()
-+            props = node.props
-+            for prop in fdt.properties(offset):
-+                name = prop.name
-+                if name in props:
-+                    raise ValueError(f'Duplicate property {name!r}')
-+                props[name] = prop
-+            if depth == 0:
-+                stack = [node]
-+            else:
-+                parent = stack[depth - 1]
-+                subname = fdt.get_name(offset)
-+                if subname in parent.children:
-+                    raise ValueError(f'Duplicate subnode {subname!r}')
-+                parent.children[subname] = node
-+                del stack[depth:]
-+                stack.append(node)
-+            offset, depth = fdt.next_node(offset, depth)
-+            if offset < 0:
-+                libfdt.check_err(offset)
-+        return stack[0]
-+
-+    def _flatten_subtree(self, sw, name):
-+        """Recursively write this DeviceTree and its children into an FdtSw.
-+
-+        Args:
-+            sw: An `FdtSw` sequential-write instance.
-+            name: Node name for this subtree (empty string `''` for root).
-+        """
-+        with sw.add_node(name):
-+            for prop_name, val in self.props.items():
-+                sw.property(prop_name, val)
-+            for child_name, child_node in self.children.items():
-+                child_node._flatten_subtree(sw, child_name)
-+
-+    def flatten(self, mem_rsv=(), boot_cpuid_phys=0):
-+        """Serialize this root DeviceTree into a packed `libfdt.Fdt` object.
-+
-+        Args:
-+            mem_rsv: Iterable of (address, size) tuples for the FDT memory
-+                reservation block.
-+            boot_cpuid_phys: Physical boot CPU ID for the FDT header.
-+
-+        Returns:
-+            Packed `libfdt.Fdt` instance.
-+        """
-+        sw = libfdt.FdtSw()
-+        for addr, size in mem_rsv:
-+            sw.add_reservemap_entry(addr, size)
-+        sw.finish_reservemap()
-+        self._flatten_subtree(sw, '')
-+        fdt = sw.as_fdt()
-+        fdt.set_boot_cpuid_phys(boot_cpuid_phys)
-+        return fdt
-+
-+    def set_prop(self, prop):
-+        """Insert or replace a `libfdt.Property` in `self.props` under `prop.name`.
-+
-+        Args:
-+            prop: `libfdt.Property` instance to store at `self.props[prop.name]`.
-+        """
-+        self.props[prop.name] = prop
-+
-+    def get_node(self, path):
-+        """Look up a descendant DeviceTree by path without modifying the tree.
-+
-+        Follows the slash-separated node names in `path` starting from `self`
-+        (leading, trailing, and repeated `'/'` characters are ignored, so
-+        `'/soc/i2c@4000'` and `'soc/i2c@4000'` behave identically, and `''` or
-+        `'/'` returns `self`). If any component along `path` is not present in
-+        `children`, returns `None`.
-+
-+        Args:
-+            path: Slash-separated node path starting from `self` (e.g.
-+                `'/soc/i2c@4000'` or `'soc/i2c@4000'`).
-+
-+        Returns:
-+            The `DeviceTree` at `path`, or `None` if not found.
-+        """
-+        node = self
-+        for part in path.split('/'):
-+            if not part:
-+                continue
-+            node = node.children.get(part)
-+            if node is None:
-+                return None
-+        return node
-+
-+    def create_path(self, path):
-+        """Return the descendant DeviceTree at `path`, creating missing nodes.
-+
-+        Looks up a child or deeper descendant `DeviceTree` by following the
-+        slash-separated node names in `path` starting from `self` (leading,
-+        trailing, and repeated `'/'` characters are ignored, so
-+        `'/soc/i2c@4000'` and `'soc/i2c@4000'` behave identically). If any
-+        node along `path` does not exist yet in `children`, a new empty
-+        `DeviceTree` is created for it automatically (similar to `mkdir -p`).
-+        Passing `''` or `'/'` returns `self`.
-+
-+        Example:
-+            root = DeviceTree()
-+            # Automatically creates root.children['soc'] and
-+            # root.children['soc'].children['i2c@4000'], and returns the
-+            # 'i2c@4000' DeviceTree.
-+            i2c = root.create_path('/soc/i2c@4000')
-+            i2c.set_prop(libfdt.Property.from_str('status', 'okay'))
-+
-+        Args:
-+            path: Slash-separated node path starting from `self` (e.g.
-+                `'/soc/i2c@4000'` or `'soc/i2c@4000'`).
-+
-+        Returns:
-+            The `DeviceTree` instance at `path`.
-+        """
-+        node = self
-+        for part in path.split('/'):
-+            if not part:
-+                continue
-+            if part not in node.children:
-+                node.children[part] = type(self)()
-+            node = node.children[part]
-+        return node
-+
-+    def walk(self, path=''):
-+        """Yield `(path, node)` pairs for this subtree in pre-order.
-+
-+        Args:
-+            path: Path prefix for `self` (defaults to `''` for the root node,
-+                producing paths like `''`, `'/soc'`, `'/soc/i2c@4000'`).
-+
-+        Yields:
-+            Tuple of `(path, node)` for `self` followed in pre-order by each
-+            descendant `DeviceTree`.
-+        """
-+        stack = [(path, self)]
-+        while stack:
-+            cur_path, node = stack.pop()
-+            yield cur_path, node
-+            prefix = cur_path.rstrip('/')
-+            for name, child in reversed(node.children.items()):
-+                stack.append((f'{prefix}/{name}', child))
-diff --git a/pylibfdt/meson.build b/pylibfdt/meson.build
-index b13d8021497f..ccf6c1bf78a6 100644
---- a/pylibfdt/meson.build
-+++ b/pylibfdt/meson.build
-@@ -19,3 +19,5 @@ pylibfdt = py.extension_module(
-   dependencies: [libfdt_dep, py.dependency()],
-   install: true,
- )
-+
-+py.install_sources('libpydt.py', pure: false)
-diff --git a/tests/libpydt_tests.py b/tests/libpydt_tests.py
-new file mode 100644
-index 000000000000..0f3d8d68945a
---- /dev/null
-+++ b/tests/libpydt_tests.py
-@@ -0,0 +1,106 @@
-+# SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause)
-+# libpydt - Tests for in-memory DeviceTree representation in Python
-+#
-+
-+import sys
-+import unittest
-+
-+sys.path.insert(0, '../pylibfdt')
-+import libfdt
-+from libfdt import FdtSw, Property
-+import libpydt
-+
-+
-+class DeviceTreeTests(unittest.TestCase):
-+    """Test class for libpydt.DeviceTree"""
-+
-+    def setUp(self):
-+        with open('test_tree1.dtb', mode='rb') as f:
-+            self.fdt = libfdt.FdtRo(f.read())
-+
-+    def testRoundTrip(self):
-+        """Test unflattening and flattening a tree via DeviceTree"""
-+        tree = libpydt.DeviceTree.unflatten(self.fdt)
-+        self.assertIsInstance(tree.props['compatible'], Property)
-+        rsvmap = self.fdt.get_mem_rsv_list()
-+        cpuid = self.fdt.boot_cpuid_phys()
-+        fdt2 = tree.flatten(rsvmap, cpuid)
-+        self.assertIsInstance(fdt2, libfdt.Fdt)
-+        self.assertEqual(rsvmap, fdt2.get_mem_rsv_list())
-+        self.assertEqual(cpuid, fdt2.boot_cpuid_phys())
-+
-+        tree2 = libpydt.DeviceTree.unflatten(fdt2)
-+        nodes1 = {
-+            path: (n.props, set(n.children.keys()))
-+            for path, n in tree.walk()
-+        }
-+        nodes2 = {
-+            path: (n.props, set(n.children.keys()))
-+            for path, n in tree2.walk()
-+        }
-+        self.assertEqual(nodes1, nodes2)
-+
-+    def testUnflattenSubtree(self):
-+        """Test unflattening a non-root subtree offset"""
-+        suboff = self.fdt.path_offset('/subnode@1')
-+        sub = libpydt.DeviceTree.unflatten(self.fdt, suboff)
-+        self.assertEqual('subnode1', sub.props['compatible'].as_str())
-+        self.assertEqual({'subsubnode', 'ss1'}, set(sub.children.keys()))
-+
-+    def testDuplicates(self):
-+        """Test that DeviceTree.unflatten() rejects duplicate names"""
-+        sw_prop = FdtSw()
-+        sw_prop.finish_reservemap()
-+        with sw_prop.add_node(''):
-+            sw_prop.property_u32('dup', 1)
-+            sw_prop.property_u32('dup', 2)
-+        with self.assertRaises(ValueError):
-+            libpydt.DeviceTree.unflatten(sw_prop.as_fdt())
-+
-+        sw_node = FdtSw()
-+        sw_node.finish_reservemap()
-+        with sw_node.add_node(''):
-+            with sw_node.add_node('dup'):
-+                pass
-+            with sw_node.add_node('dup'):
-+                pass
-+        with self.assertRaises(ValueError):
-+            libpydt.DeviceTree.unflatten(sw_node.as_fdt())
-+
-+    def testCorruptTree(self):
-+        """Test that DeviceTree.unflatten() raises FdtException on corrupt trees"""
-+        with open('truncated_property.dtb', mode='rb') as f:
-+            fdt_trunc = libfdt.FdtRo(f.read())
-+        with self.assertRaises(libfdt.FdtException):
-+            libpydt.DeviceTree.unflatten(fdt_trunc)
-+
-+        # Truncate size_dt_struct so the tree ends mid-subnode
-+        corrupt = self.fdt.as_bytearray()
-+        fdt_corrupt = libfdt.FdtRo(corrupt)
-+        fdt_corrupt._fdt[36:40] = (32).to_bytes(4, 'big')
-+        with self.assertRaises(libfdt.FdtException):
-+            libpydt.DeviceTree.unflatten(fdt_corrupt)
-+
-+    def testNavigationAndProps(self):
-+        """Test DeviceTree navigation and property setting"""
-+        root = libpydt.DeviceTree()
-+        self.assertIs(root, root.get_node(''))
-+        self.assertIs(root, root.get_node('/'))
-+        self.assertIsNone(root.get_node('/soc/i2c@4000'))
-+
-+        i2c = root.create_path('/soc/i2c@4000')
-+        self.assertIs(i2c, root.get_node('/soc/i2c@4000'))
-+        self.assertIs(i2c, root.get_node('soc/i2c@4000'))
-+        self.assertEqual({'', '/soc', '/soc/i2c@4000'},
-+                         {path for path, _ in root.walk()})
-+        self.assertEqual({'/', '/soc', '/soc/i2c@4000'},
-+                         {path for path, _ in root.walk('/')})
-+
-+        i2c.set_prop(Property.from_str('status', 'okay'))
-+        self.assertEqual('okay', i2c.props['status'].as_str())
-+        i2c.set_prop(Property.from_uint32('#address-cells', 1))
-+        self.assertEqual(1, i2c.props['#address-cells'].as_uint32())
-+
-+
-+if __name__ == '__main__':
-+    unittest.main()
-diff --git a/tests/meson.build b/tests/meson.build
-index 97fb15a64ea8..662213788196 100644
---- a/tests/meson.build
-+++ b/tests/meson.build
-@@ -120,7 +120,7 @@ if not pylibfdt_enabled
- else
-   env += [
-     'PYTHON=' + py.full_path(),
--    'PYTHONPATH=' + meson.project_build_root() / 'pylibfdt',
-+    'PYTHONPATH=' + meson.project_build_root() / 'pylibfdt' + ':' + meson.project_source_root() / 'pylibfdt',
-     'NO_PYTHON=0',
-   ]
- endif
-diff --git a/tests/run_tests.sh b/tests/run_tests.sh
-index 467a9dc3520d..8053de9953d6 100755
---- a/tests/run_tests.sh
-+++ b/tests/run_tests.sh
-@@ -1216,17 +1216,16 @@ fdtoverlay_tests() {
-     run_wrap_test test "$bd" = "$pd"
++CPPFLAGS = -I libfdt -I . -DFDT_ASSUME_MASK=$(ASSUME_MASK) -DFDT_OVERLAY_LOCAL_FIXUPS=$(OVERLAY_LOCAL_FIXUPS)
+ WARNINGS = -Wall -Wcast-qual -Wmissing-prototypes -Wnested-externs \
+ 	-Wpointer-arith -Wredundant-decls -Wshadow -Wsign-compare \
+ 	-Wstrict-prototypes -Wwrite-strings
+diff --git a/libfdt/fdt_overlay.c b/libfdt/fdt_overlay.c
+index b7da3dd33d2f..e9a4fd5eb1d3 100644
+--- a/libfdt/fdt_overlay.c
++++ b/libfdt/fdt_overlay.c
+@@ -1035,9 +1035,8 @@ static int overlay_split_fragment_path(const char *path, int path_len,
+  * overlay_symbol_update() updates the symbols of the base tree with the
+  * symbols of the applied overlay
+  *
+- * This is the last step in the device tree overlay application
+- * process, allowing the reference of overlay symbols by subsequent
+- * overlay operations.
++ * This step in the device tree overlay application process allows
++ * the reference of overlay symbols by subsequent overlay operations.
+  *
+  * returns:
+  *      0 on success
+@@ -1151,6 +1150,522 @@ static int overlay_symbol_update(void *fdt, void *fdto)
+ 	return 0;
  }
  
--pylibfdt_tests () {
--    run_dtc_test -I dts -O dtb -o test_props.dtb "$SRCDIR/test_props.dts"
-+run_python_tests () {
-     TMP=/tmp/tests.stderr.$$
--    $PYTHON "$SRCDIR/pylibfdt_tests.py" -v 2> $TMP
-+    $PYTHON "$1" -v 2> $TMP
- 
-     # Use the 'ok' message meaning the test passed, 'ERROR' meaning it failed
-     # and the summary line for total tests (e.g. 'Ran 17 tests in 0.002s').
-     # We could add pass + fail to get total tests, but this provides a useful
-     # sanity check.
-     pass_count=$(grep "ok$" $TMP | wc -l)
--    fail_count=$(grep "^ERROR: " $TMP | wc -l)
-+    fail_count=$(grep "^ERROR: \|^FAIL: " $TMP | wc -l)
-     total_tests=$(sed -n 's/^Ran \([0-9]*\) tests.*$/\1/p' $TMP)
-     cat $TMP
-     rm $TMP
-@@ -1237,6 +1236,12 @@ pylibfdt_tests () {
-     tot_tests=$((tot_tests + $total_tests))
- }
- 
-+pylibfdt_tests () {
-+    run_dtc_test -I dts -O dtb -o test_props.dtb "$SRCDIR/test_props.dts"
-+    run_python_tests "$SRCDIR/pylibfdt_tests.py"
-+    run_python_tests "$SRCDIR/libpydt_tests.py"
++#if FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_UPDATE
++/**
++ * overlay_create_path - Create a relative path under a parent node
++ * @fdt: Base Device Tree blob
++ * @parent: Node offset of the starting parent node
++ * @path: Relative path to traverse (must not start or end with '/' or contain "//")
++ * @path_len: Length of @path in bytes
++ *
++ * overlay_create_path() walks the slash-separated path components in @path
++ * starting at @parent, creating any missing intermediate subnodes along the
++ * way.
++ *
++ * returns:
++ *      Node offset of the resolved or created subnode on success
++ *      Negative error code on failure
++ */
++static int overlay_create_path(void *fdt, int parent, const char *path,
++			       int path_len)
++{
++	int node = parent;
++
++	while (path_len > 0) {
++		const char *sep = memchr(path, '/', path_len);
++		int comp_len = sep ? (sep - path) : path_len;
++		int next;
++
++		if (!comp_len)
++			return -FDT_ERR_BADOVERLAY;
++
++		next = fdt_subnode_offset_namelen(fdt, node, path, comp_len);
++		if (next == -FDT_ERR_NOTFOUND)
++			next = fdt_add_subnode_namelen(fdt, node, path,
++						       comp_len);
++		if (next < 0)
++			return next;
++		node = next;
++
++		if (!sep)
++			break;
++		path += comp_len + 1;
++		path_len -= comp_len + 1;
++		if (!path_len)
++			return -FDT_ERR_BADOVERLAY;
++	}
++
++	return node;
 +}
 +
- while getopts "vt:me" ARG ; do
-     case $ARG in
- 	"v")
++/**
++ * overlay_fragment_local_fixups - Find or create a fragment's target under /__local_fixups__
++ * @fdt: Base Device Tree blob
++ * @fdto: Device tree overlay blob
++ * @fragment: Node offset of the fragment in @fdto
++ * @create: Whether to create missing subnodes under /__local_fixups__
++ *
++ * overlay_fragment_local_fixups() resolves the target of @fragment in @fdt and
++ * locates (or creates, when @create is true) the corresponding node at the
++ * same path under @fdt's /__local_fixups__ subtree.
++ *
++ * returns:
++ *      Node offset of the corresponding /__local_fixups__ node on success
++ *      Negative error code on failure
++ */
++static int overlay_fragment_local_fixups(void *fdt, const void *fdto,
++					 int fragment, bool create)
++{
++	int root_lf, target, cur_fdt, node;
++
++	root_lf = fdt_subnode_offset(fdt, 0, "__local_fixups__");
++	if (root_lf < 0)
++		return root_lf;
++
++	target = fdt_overlay_target_offset(fdt, fdto, fragment, NULL);
++	if (target < 0)
++		return target;
++
++	cur_fdt = 0;
++	node = root_lf;
++	while (cur_fdt != target) {
++		int subnode, ancestor = -FDT_ERR_INTERNAL;
++		const char *name;
++		int namelen, next_lf;
++
++		fdt_for_each_subnode(subnode, fdt, cur_fdt) {
++			if (subnode <= target)
++				ancestor = subnode;
++			else
++				break;
++		}
++		if (ancestor < 0)
++			return ancestor;
++
++		name = fdt_get_name(fdt, ancestor, &namelen);
++		if (!name)
++			return namelen;
++
++		next_lf = fdt_subnode_offset_namelen(fdt, node, name, namelen);
++		if (next_lf == -FDT_ERR_NOTFOUND && create) {
++			int old_struct_size = fdt_size_dt_struct(fdt);
++			char *new_name;
++
++			next_lf = fdt_add_empty_subnode_(fdt, node, namelen,
++							 &new_name);
++			if (next_lf < 0)
++				return next_lf;
++			if (next_lf <= ancestor) {
++				int delta = fdt_size_dt_struct(fdt) -
++					    old_struct_size;
++
++				target += delta;
++				ancestor += delta;
++				name = fdt_get_name(fdt, ancestor, NULL);
++			}
++			memcpy(new_name, name, namelen);
++		} else if (next_lf < 0) {
++			return next_lf;
++		}
++
++		cur_fdt = ancestor;
++		node = next_lf;
++	}
++
++	return node;
++}
++
++/**
++ * overlay_clear_overwritten_local_fixups - Remove local fixups for overwritten properties
++ * @fdt: Base Device Tree blob
++ * @target_lf: Node offset in @fdt's /__local_fixups__ subtree
++ * @fdto: Device tree overlay blob
++ * @overlay: Node offset in @fdto's __overlay__ subtree
++ *
++ * overlay_clear_overwritten_local_fixups() recursively deletes properties under
++ * @target_lf that correspond to properties overwritten by @overlay in @fdto.
++ *
++ * returns:
++ *      0 on success
++ *      Negative error code on failure
++ */
++static int overlay_clear_overwritten_local_fixups(void *fdt, int target_lf,
++						  const void *fdto, int overlay)
++{
++	int prop, subnode;
++
++	fdt_for_each_property_offset(prop, fdto, overlay) {
++		const char *name;
++		const void *val;
++		int len, ret;
++
++		val = fdt_getprop_by_offset(fdto, prop, &name, &len);
++		if (!val)
++			return len;
++
++		ret = fdt_delprop(fdt, target_lf, name);
++		if (ret && ret != -FDT_ERR_NOTFOUND)
++			return ret;
++	}
++
++	fdt_for_each_subnode(subnode, fdto, overlay) {
++		const char *name;
++		int namelen, sub_lf, ret;
++
++		name = fdt_get_name(fdto, subnode, &namelen);
++		if (!name)
++			return namelen;
++
++		sub_lf = fdt_subnode_offset_namelen(fdt, target_lf, name,
++						    namelen);
++		if (sub_lf == -FDT_ERR_NOTFOUND)
++			continue;
++		if (sub_lf < 0)
++			return sub_lf;
++
++		ret = overlay_clear_overwritten_local_fixups(fdt, sub_lf,
++							     fdto, subnode);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++/**
++ * overlay_add_local_fixup_offset - Insert a sorted u32 offset into a local fixup property
++ * @fdt: Base Device Tree blob
++ * @lf_node: Node offset in @fdt's /__local_fixups__ subtree
++ * @name: Property name to update
++ * @name_len: Length of @name in bytes
++ * @poffset: Byte offset of the phandle reference within the target property
++ *
++ * overlay_add_local_fixup_offset() inserts @poffset in ascending sorted order
++ * (ignoring duplicates) into the u32 array property @name on @lf_node.
++ *
++ * returns:
++ *      0 on success
++ *      Negative error code on failure
++ */
++static int overlay_add_local_fixup_offset(void *fdt, int lf_node,
++					  const char *name, int name_len,
++					  uint32_t poffset)
++{
++	const fdt32_t *old_val;
++	fdt32_t *vals;
++	void *prop_data;
++	int old_len, count, i, idx, ret;
++
++	old_val = fdt_getprop_namelen(fdt, lf_node, name, name_len, &old_len);
++	if (!old_val && old_len != -FDT_ERR_NOTFOUND)
++		return old_len;
++
++	if (!old_val) {
++		old_len = 0;
++		count = 0;
++		idx = 0;
++	} else {
++		if (old_len % sizeof(uint32_t))
++			return -FDT_ERR_BADVALUE;
++		count = old_len / sizeof(uint32_t);
++		idx = count;
++		for (i = 0; i < count; i++) {
++			uint32_t cur = fdt32_ld(old_val + i);
++
++			if (cur == poffset)
++				return 0;
++			if (cur > poffset) {
++				idx = i;
++				break;
++			}
++		}
++	}
++
++	ret = fdt_setprop_placeholder_namelen(fdt, lf_node, name, name_len,
++					      old_len + sizeof(uint32_t),
++					      &prop_data);
++	if (ret)
++		return ret;
++
++	vals = prop_data;
++	if (idx < count)
++		memmove(vals + idx + 1, vals + idx,
++			(count - idx) * sizeof(uint32_t));
++	fdt32_st(vals + idx, poffset);
++
++	return 0;
++}
++
++/**
++ * overlay_merge_fixups_into_local_fixups - Record resolved /__fixups__ for a fragment
++ * @fdt: Base Device Tree blob
++ * @fdto: Device tree overlay blob
++ * @fragment: Node offset of the current fragment in @fdto
++ * @target_frag_name: Name of @fragment
++ * @target_frag_len: Length of @target_frag_name in bytes
++ * @target_lfp: In/out cached node offset of @fragment under @fdt's /__local_fixups__
++ *
++ * overlay_merge_fixups_into_local_fixups() parses external phandle references
++ * belonging to @fragment in @fdto's /__fixups__ node and records their resolved
++ * property byte offsets in @fdt's /__local_fixups__ subtree.
++ *
++ * returns:
++ *      0 on success
++ *      Negative error code on failure
++ */
++static int overlay_merge_fixups_into_local_fixups(void *fdt, const void *fdto,
++						  int fragment,
++						  const char *target_frag_name,
++						  int target_frag_len,
++						  int *target_lfp)
++{
++	int fixups_off, prop;
++
++	fixups_off = fdt_subnode_offset(fdto, 0, "__fixups__");
++	if (fixups_off == -FDT_ERR_NOTFOUND)
++		return 0;
++	if (fixups_off < 0)
++		return fixups_off;
++
++	fdt_for_each_property_offset(prop, fdto, fixups_off) {
++		const char *value, *label;
++		int len;
++
++		value = fdt_getprop_by_offset(fdto, prop, &label, &len);
++		if (!value)
++			return len;
++
++		do {
++			const char *path, *name, *frag_name, *rel_path;
++			uint32_t path_len, name_len, poffset;
++			int frag_name_len, rel_path_len, lf_node, ret;
++
++			ret = overlay_parse_fixup_entry(&value, &len, &path,
++							&path_len, &name,
++							&name_len, &poffset);
++			if (ret)
++				return ret;
++
++			ret = overlay_split_fragment_path(path, path_len,
++							  &frag_name,
++							  &frag_name_len,
++							  &rel_path,
++							  &rel_path_len);
++			if (ret < 0)
++				return ret;
++			if (!ret)
++				continue;
++
++			if (frag_name_len != target_frag_len ||
++			    memcmp(frag_name, target_frag_name,
++				   frag_name_len) != 0)
++				continue;
++
++			if (*target_lfp < 0) {
++				*target_lfp = overlay_fragment_local_fixups(
++					fdt, fdto, fragment, true);
++				if (*target_lfp < 0)
++					return *target_lfp;
++			}
++
++			lf_node = overlay_create_path(fdt, *target_lfp,
++						      rel_path, rel_path_len);
++			if (lf_node < 0)
++				return lf_node;
++
++			ret = overlay_add_local_fixup_offset(fdt, lf_node,
++							     name, name_len,
++							     poffset);
++			if (ret)
++				return ret;
++		} while (len > 0);
++	}
++
++	return 0;
++}
++
++/**
++ * overlay_prune_empty_local_fixups - Remove empty subnodes from /__local_fixups__
++ * @fdt: Base Device Tree blob
++ * @lf_node: Node offset in @fdt's /__local_fixups__ subtree
++ *
++ * overlay_prune_empty_local_fixups() recursively deletes any child subnodes
++ * under @lf_node that have neither properties nor subnodes remaining.
++ *
++ * returns:
++ *      0 on success
++ *      Negative error code on failure
++ */
++static int overlay_prune_empty_local_fixups(void *fdt, int lf_node)
++{
++	int subnode = fdt_first_subnode(fdt, lf_node);
++
++	while (subnode >= 0) {
++		int next, ret;
++
++		ret = overlay_prune_empty_local_fixups(fdt, subnode);
++		if (ret < 0)
++			return ret;
++
++		next = fdt_next_subnode(fdt, subnode);
++		if (fdt_first_property_offset(fdt, subnode) == -FDT_ERR_NOTFOUND &&
++		    fdt_first_subnode(fdt, subnode) == -FDT_ERR_NOTFOUND) {
++			int old_struct_size = fdt_size_dt_struct(fdt);
++
++			ret = fdt_del_node(fdt, subnode);
++			if (ret < 0)
++				return ret;
++			if (next >= 0)
++				next += fdt_size_dt_struct(fdt) -
++					old_struct_size;
++		}
++		subnode = next;
++	}
++
++	return 0;
++}
++
++/**
++ * overlay_fragment_update_local_fixups - Update base /__local_fixups__ for one fragment
++ * @fdt: Base Device Tree blob
++ * @fdto: Device tree overlay blob
++ * @fragment: Node offset of the fragment in @fdto
++ * @ov_lf_root: Node offset of /__local_fixups__ in @fdto (or -FDT_ERR_NOTFOUND)
++ *
++ * overlay_fragment_update_local_fixups() clears any base /__local_fixups__
++ * entries overwritten by @fragment, then merges phandle offsets for @fragment
++ * from @fdto's /__local_fixups__ and /__fixups__ subtrees.
++ *
++ * returns:
++ *      0 on success
++ *      Negative error code on failure
++ */
++static int overlay_fragment_update_local_fixups(void *fdt, const void *fdto,
++						int fragment, int ov_lf_root)
++{
++	const char *frag_name;
++	int frag_name_len, overlay, target_lf, lf_frag, lf_overlay, ret;
++
++	overlay = fdt_subnode_offset(fdto, fragment, "__overlay__");
++	if (overlay == -FDT_ERR_NOTFOUND)
++		return 0;
++	if (overlay < 0)
++		return overlay;
++
++	frag_name = fdt_get_name(fdto, fragment, &frag_name_len);
++	if (!frag_name)
++		return frag_name_len;
++
++	target_lf = overlay_fragment_local_fixups(fdt, fdto, fragment, false);
++	if (target_lf < 0 && target_lf != -FDT_ERR_NOTFOUND)
++		return target_lf;
++
++	if (target_lf >= 0) {
++		ret = overlay_clear_overwritten_local_fixups(fdt, target_lf,
++							     fdto, overlay);
++		if (ret)
++			return ret;
++	}
++
++	lf_overlay = -FDT_ERR_NOTFOUND;
++	if (ov_lf_root >= 0) {
++		lf_frag = fdt_subnode_offset_namelen(fdto, ov_lf_root,
++						     frag_name, frag_name_len);
++		if (lf_frag >= 0)
++			lf_overlay = fdt_subnode_offset(fdto, lf_frag,
++							"__overlay__");
++		else if (lf_frag != -FDT_ERR_NOTFOUND)
++			return lf_frag;
++	}
++	if (lf_overlay < 0 && lf_overlay != -FDT_ERR_NOTFOUND)
++		return lf_overlay;
++
++	if (lf_overlay >= 0) {
++		if (target_lf < 0)
++			target_lf = overlay_fragment_local_fixups(fdt, fdto,
++								  fragment,
++								  true);
++		if (target_lf < 0)
++			return target_lf;
++
++		ret = overlay_apply_node(fdt, target_lf, fdto, lf_overlay);
++		if (ret)
++			return ret;
++	}
++
++	return overlay_merge_fixups_into_local_fixups(
++		fdt, fdto, fragment, frag_name, frag_name_len, &target_lf);
++}
++
++/**
++ * overlay_local_fixups_update - Update base /__local_fixups__ with overlay fixups
++ * @fdt: Base Device Tree blob
++ * @fdto: Device tree overlay blob
++ *
++ * overlay_local_fixups_update() updates the base device tree's
++ * /__local_fixups__ subtree (when present) by walking each overlay fragment in
++ * application order, clearing entries for properties overwritten by that
++ * fragment, and merging phandle reference offsets from @fdto's
++ * /__local_fixups__ and /__fixups__ subtrees.
++ *
++ * This is part of the device tree overlay application process, when you want
++ * the merged device tree to retain complete local phandle fixup metadata.
++ *
++ * returns:
++ *      0 on success
++ *      Negative error code on failure
++ */
++static int overlay_local_fixups_update(void *fdt, const void *fdto)
++{
++	int root_lf, ov_lf_root, fragment, ret;
++
++	root_lf = fdt_subnode_offset(fdt, 0, "__local_fixups__");
++	if (root_lf == -FDT_ERR_NOTFOUND)
++		return 0;
++	if (root_lf < 0)
++		return root_lf;
++
++	ov_lf_root = fdt_subnode_offset(fdto, 0, "__local_fixups__");
++	if (ov_lf_root < 0 && ov_lf_root != -FDT_ERR_NOTFOUND)
++		return ov_lf_root;
++
++	/*
++	 * Process fragments in application order so that if a later fragment in
++	 * fdto overwrites a property modified by an earlier fragment, the
++	 * earlier fragment's local fixups for that property are cleared first.
++	 */
++	fdt_for_each_subnode(fragment, fdto, 0) {
++		ret = overlay_fragment_update_local_fixups(fdt, fdto, fragment,
++							   ov_lf_root);
++		if (ret)
++			return ret;
++	}
++
++	root_lf = fdt_subnode_offset(fdt, 0, "__local_fixups__");
++	if (root_lf < 0)
++		return root_lf;
++
++	return overlay_prune_empty_local_fixups(fdt, root_lf);
++}
++#elif FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_STRIP
++static int overlay_local_fixups_update(void *fdt, const void *fdto)
++{
++	int root_lf = fdt_subnode_offset(fdt, 0, "__local_fixups__");
++
++	if (root_lf == -FDT_ERR_NOTFOUND)
++		return 0;
++	if (root_lf < 0)
++		return root_lf;
++
++	return fdt_del_node(fdt, root_lf);
++}
++#else
++static int overlay_local_fixups_update(void *fdt, const void *fdto)
++{
++	return 0;
++}
++#endif
++
+ int fdt_overlay_apply(void *fdt, void *fdto)
+ {
+ 	uint32_t delta;
+@@ -1191,6 +1706,10 @@ int fdt_overlay_apply(void *fdt, void *fdto)
+ 	if (ret)
+ 		goto err;
+ 
++	ret = overlay_local_fixups_update(fdt, fdto);
++	if (ret)
++		goto err;
++
+ 	/*
+ 	 * The overlay has been damaged, erase its magic.
+ 	 */
+diff --git a/libfdt/fdt_rw.c b/libfdt/fdt_rw.c
+index 1f2c56f400a7..9a292d5a2589 100644
+--- a/libfdt/fdt_rw.c
++++ b/libfdt/fdt_rw.c
+@@ -378,8 +378,9 @@ int fdt_delprop(void *fdt, int nodeoffset, const char *name)
+ 	return fdt_splice_struct_(fdt, prop, proplen, 0);
+ }
+ 
+-int fdt_add_subnode_namelen(void *fdt, int parentoffset,
+-			    const char *name, int namelen)
++VISIBLE_IF_LOCAL_FIXUPS_UPDATE
++int fdt_add_empty_subnode_(void *fdt, int parentoffset, int namelen,
++			   char **namep)
+ {
+ 	struct fdt_node_header *nh;
+ 	int offset, nextoffset;
+@@ -388,14 +389,6 @@ int fdt_add_subnode_namelen(void *fdt, int parentoffset,
+ 	uint32_t tag;
+ 	fdt32_t *endtag;
+ 
+-	FDT_RW_PROBE(fdt);
+-
+-	offset = fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
+-	if (offset >= 0)
+-		return -FDT_ERR_EXISTS;
+-	else if (offset != -FDT_ERR_NOTFOUND)
+-		return offset;
+-
+ 	/* Try to place the new node after the parent's properties */
+ 	tag = fdt_next_tag(fdt, parentoffset, &nextoffset);
+ 	/* the fdt_subnode_offset_namelen() should ensure this never hits */
+@@ -415,9 +408,32 @@ int fdt_add_subnode_namelen(void *fdt, int parentoffset,
+ 
+ 	nh->tag = cpu_to_fdt32(FDT_BEGIN_NODE);
+ 	memset(nh->name, 0, FDT_TAGALIGN(namelen+1));
+-	memcpy(nh->name, name, namelen);
+ 	endtag = (fdt32_t *)((char *)nh + nodelen - FDT_TAGSIZE);
+ 	*endtag = cpu_to_fdt32(FDT_END_NODE);
++	*namep = nh->name;
++
++	return offset;
++}
++
++int fdt_add_subnode_namelen(void *fdt, int parentoffset,
++			    const char *name, int namelen)
++{
++	char *namep;
++	int offset;
++
++	FDT_RW_PROBE(fdt);
++
++	offset = fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
++	if (offset >= 0)
++		return -FDT_ERR_EXISTS;
++	else if (offset != -FDT_ERR_NOTFOUND)
++		return offset;
++
++	offset = fdt_add_empty_subnode_(fdt, parentoffset, namelen, &namep);
++	if (offset < 0)
++		return offset;
++
++	memcpy(namep, name, namelen);
+ 
+ 	return offset;
+ }
+diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
+index c69a18edf09f..c2f47a7d3e87 100644
+--- a/libfdt/libfdt.h
++++ b/libfdt/libfdt.h
+@@ -2472,6 +2472,13 @@ int fdt_del_node(void *fdt, int nodeoffset);
+  * fdt_overlay_apply() will apply the given device tree overlay on the
+  * given base device tree.
+  *
++ * If the base device tree contains a /__symbols__ node, it is updated with
++ * any symbols from the overlay. If the base device tree contains a
++ * /__local_fixups__ node, how it is handled depends on the build-time
++ * FDT_OVERLAY_LOCAL_FIXUPS setting (see libfdt_internal.h): left untouched
++ * (IGNORE), deleted (STRIP), or updated to reflect phandle references in the
++ * merged tree (UPDATE, the default when built via dtc's build system).
++ *
+  * Expect the base device tree to be modified, even if the function
+  * returns an error.
+  *
+diff --git a/libfdt/libfdt_internal.h b/libfdt/libfdt_internal.h
+index eefea2a3ccf3..3da52f565603 100644
+--- a/libfdt/libfdt_internal.h
++++ b/libfdt/libfdt_internal.h
+@@ -99,6 +99,35 @@ static inline uint64_t fdt64_ld_(const fdt64_t *p)
+ #define FDT_PARENT_MAX_DEPTH 32
+ #endif
+ 
++/*
++ * Controls how fdt_overlay_apply() handles a /__local_fixups__ node in the
++ * base device tree:
++ *   0 (FDT_OVERLAY_LOCAL_FIXUPS_IGNORE): Leave /__local_fixups__ untouched
++ *     (negligible code-size impact and preserves historical behavior; default
++ *     when building libfdt standalone without dtc's build system).
++ *   1 (FDT_OVERLAY_LOCAL_FIXUPS_STRIP): Delete /__local_fixups__ from the
++ *     base device tree so a stale/incomplete /__local_fixups__ node is not
++ *     left behind (~50 bytes of code).
++ *   2 (FDT_OVERLAY_LOCAL_FIXUPS_UPDATE): Fully update /__local_fixups__ in
++ *     the base device tree with the overlay's local and resolved external
++ *     phandle fixups (default when building via dtc's Meson/Make build).
++ */
++#define FDT_OVERLAY_LOCAL_FIXUPS_IGNORE	0
++#define FDT_OVERLAY_LOCAL_FIXUPS_STRIP	1
++#define FDT_OVERLAY_LOCAL_FIXUPS_UPDATE	2
++
++#ifndef FDT_OVERLAY_LOCAL_FIXUPS
++#define FDT_OVERLAY_LOCAL_FIXUPS	FDT_OVERLAY_LOCAL_FIXUPS_IGNORE
++#endif
++
++#if FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_UPDATE
++#define VISIBLE_IF_LOCAL_FIXUPS_UPDATE
++int fdt_add_empty_subnode_(void *fdt, int parentoffset, int namelen,
++			   char **namep);
++#else
++#define VISIBLE_IF_LOCAL_FIXUPS_UPDATE	static
++#endif
++
+ /*
+  * Defines assumptions which can be enabled. Each of these can be enabled
+  * individually. For maximum safety, don't enable any assumptions!
+diff --git a/meson.build b/meson.build
+index 2a8af7546f6b..ed6a31a1d6c1 100644
+--- a/meson.build
++++ b/meson.build
+@@ -29,6 +29,11 @@ add_project_arguments(
+   language: 'c'
+ )
+ 
++add_project_arguments(
++  '-DFDT_OVERLAY_LOCAL_FIXUPS=' + get_option('overlay-local-fixups').to_string(),
++  language: 'c'
++)
++
+ yamltree = 'yamltree.c'
+ yaml = dependency('yaml-0.1', version: '>=0.2.3', required: get_option('yaml'))
+ if not yaml.found()
+diff --git a/meson_options.txt b/meson_options.txt
+index a866b172e802..ac8ea4aa2a9f 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -2,6 +2,8 @@ option('tools', type: 'boolean', value: true,
+        description: 'Build tools')
+ option('assume-mask', type: 'integer', value: 0,
+        description: 'Control the assumptions made (e.g. risking security issues) in the code.')
++option('overlay-local-fixups', type: 'integer', value: 2,
++       description: 'Control how fdt_overlay_apply() handles base /__local_fixups__ (0=ignore, 1=strip, 2=update)')
+ option('yaml', type: 'feature', value: 'auto',
+        description: 'YAML support')
+ option('valgrind', type: 'feature', value: 'auto',
+diff --git a/tests/Makefile.tests b/tests/Makefile.tests
+index dfb2fe529590..af3b19eed827 100644
+--- a/tests/Makefile.tests
++++ b/tests/Makefile.tests
+@@ -81,18 +81,18 @@ tests_clean:
+ 	rm -rf $(TESTS_CLEANDIRS)
+ 
+ check:	tests ${TESTS_BIN} $(TESTS_PYLIBFDT)
+-	cd $(TESTS_PREFIX); ./run_tests.sh
++	cd $(TESTS_PREFIX); OVERLAY_LOCAL_FIXUPS=$(OVERLAY_LOCAL_FIXUPS) ./run_tests.sh
+ 
+ ifeq ($(NO_VALGRIND),1)
+ checkm:
+ 	@echo "make checkm requires valgrind, but NO_VALGRIND=1"
+ else
+ checkm: tests ${TESTS_BIN} $(TESTS_PYLIBFDT)
+-	cd $(TESTS_PREFIX); ./run_tests.sh -m
++	cd $(TESTS_PREFIX); OVERLAY_LOCAL_FIXUPS=$(OVERLAY_LOCAL_FIXUPS) ./run_tests.sh -m
+ endif
+ 
+ checkv:	tests ${TESTS_BIN} $(TESTS_PYLIBFDT)
+-	cd $(TESTS_PREFIX); ./run_tests.sh -v
++	cd $(TESTS_PREFIX); OVERLAY_LOCAL_FIXUPS=$(OVERLAY_LOCAL_FIXUPS) ./run_tests.sh -v
+ 
+ ifneq ($(DEPTARGETS),)
+ -include $(TESTS_DEPFILES)
+diff --git a/tests/meson.build b/tests/meson.build
+index 662213788196..42cb0c32716a 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -129,6 +129,7 @@ if not yaml.found()
+ else
+   env += 'NO_YAML=0'
+ endif
++env += 'OVERLAY_LOCAL_FIXUPS=' + get_option('overlay-local-fixups').to_string()
+ 
+ run_test_types = [
+   'libfdt',
+diff --git a/tests/overlay.c b/tests/overlay.c
+index fb05712cd56d..336b0d160300 100644
+--- a/tests/overlay.c
++++ b/tests/overlay.c
+@@ -9,6 +9,7 @@
+ #include <stdio.h>
+ 
+ #include <libfdt.h>
++#include "libfdt_internal.h"
+ 
+ #include "tests.h"
+ #include "util.h"
+@@ -192,6 +193,156 @@ static void *open_dt(char *path)
+ 	return copy;
+ }
+ 
++static void fdt_overlay_local_fixups(char *base_path, char *overlay_path)
++{
++	void *fdt_base = open_dt(base_path);
++	void *fdt_overlay = open_dt(overlay_path);
++	int lf, tn, stn;
++
++	/*
++	 * Add a /__local_fixups__ subtree to the base tree before applying
++	 * the overlay:
++	 * - /__local_fixups__/test-node: test-int-property = <0> (overwritten
++	 *   by the overlay with a non-phandle value)
++	 * - /__local_fixups__/test-node/sub-test-node:
++	 *   new-sub-test-property = <0> (overwritten by the overlay, leaving
++	 *   sub-test-node empty so it should be pruned in UPDATE mode)
++	 */
++	lf = fdt_add_subnode(fdt_base, 0, "__local_fixups__");
++	CHECK(lf < 0);
++	tn = fdt_add_subnode(fdt_base, lf, "test-node");
++	CHECK(tn < 0);
++	CHECK(fdt_setprop_u32(fdt_base, tn, "test-int-property", 0));
++	stn = fdt_add_subnode(fdt_base, tn, "sub-test-node");
++	CHECK(stn < 0);
++	CHECK(fdt_setprop_u32(fdt_base, stn, "new-sub-test-property", 0));
++
++	CHECK(fdt_overlay_apply(fdt_base, fdt_overlay));
++
++#if FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_UPDATE
++	{
++		unsigned long val = 0;
++
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-int-property", 0, &val) !=
++		      -FDT_ERR_NOTFOUND);
++		CHECK(fdt_path_offset(
++			      fdt_base,
++			      "/__local_fixups__/test-node/sub-test-node") !=
++		      -FDT_ERR_NOTFOUND);
++
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-phandle", 0, &val));
++		CHECK(val != 0);
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-phandle", 1, &val));
++		CHECK(val != 4);
++
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-several-phandle", 0, &val));
++		CHECK(val != 0);
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-several-phandle", 1, &val));
++		CHECK(val != 4);
++	}
++#elif FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_STRIP
++	CHECK(fdt_path_offset(fdt_base, "/__local_fixups__") !=
++	      -FDT_ERR_NOTFOUND);
++#else
++	{
++		unsigned long val = 0;
++
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-int-property", 0, &val));
++		CHECK(val != 0);
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-phandle", 0, &val) != -FDT_ERR_NOTFOUND);
++	}
++#endif
++
++	free(fdt_base);
++	free(fdt_overlay);
++}
++
++static void fdt_overlay_local_fixups_create(char *base_path, char *overlay_path,
++					    bool lf_after_target)
++{
++	void *fdt_base = open_dt(base_path);
++	void *fdt_overlay = open_dt(overlay_path);
++	int lf, tn;
++
++	/*
++	 * Create an empty /__local_fixups__ node (with no test-node child)
++	 * either before or after /test-node in the blob, so that
++	 * overlay_fragment_local_fixups() must create /__local_fixups__/test-node
++	 * during fdt_overlay_apply().
++	 */
++	if (lf_after_target) {
++		uint32_t ph;
++
++		tn = fdt_path_offset(fdt_base, "/test-node");
++		CHECK(tn < 0);
++		ph = fdt_get_phandle(fdt_base, tn);
++		CHECK(!ph);
++		CHECK(fdt_del_node(fdt_base, tn));
++		lf = fdt_add_subnode(fdt_base, 0, "__local_fixups__");
++		CHECK(lf < 0);
++		tn = fdt_add_subnode(fdt_base, 0, "test-node");
++		CHECK(tn < 0);
++		CHECK(fdt_setprop_u32(fdt_base, tn, "phandle", ph));
++		lf = fdt_path_offset(fdt_base, "/__local_fixups__");
++		CHECK(lf <= tn);
++	} else {
++		lf = fdt_add_subnode(fdt_base, 0, "__local_fixups__");
++		CHECK(lf < 0);
++		tn = fdt_path_offset(fdt_base, "/test-node");
++		CHECK(tn < 0);
++		CHECK(lf >= tn);
++	}
++
++	CHECK(fdt_overlay_apply(fdt_base, fdt_overlay));
++
++#if FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_UPDATE
++	{
++		unsigned long val = 0;
++
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-phandle", 0, &val));
++		CHECK(val != 0);
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-phandle", 1, &val));
++		CHECK(val != 4);
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-several-phandle", 0, &val));
++		CHECK(val != 0);
++		CHECK(fdt_getprop_u32_by_poffset(
++			      fdt_base, "/__local_fixups__/test-node",
++			      "test-several-phandle", 1, &val));
++		CHECK(val != 4);
++	}
++#elif FDT_OVERLAY_LOCAL_FIXUPS == FDT_OVERLAY_LOCAL_FIXUPS_STRIP
++	CHECK(fdt_path_offset(fdt_base, "/__local_fixups__") !=
++	      -FDT_ERR_NOTFOUND);
++#else
++	CHECK(fdt_path_offset(fdt_base, "/__local_fixups__") < 0);
++	CHECK(fdt_path_offset(fdt_base, "/__local_fixups__/test-node") !=
++	      -FDT_ERR_NOTFOUND);
++#endif
++
++	free(fdt_base);
++	free(fdt_overlay);
++}
++
+ int main(int argc, char *argv[])
+ {
+ 	void *fdt_base, *fdt_overlay;
+@@ -220,6 +371,9 @@ int main(int argc, char *argv[])
+ 	if (fdt_path_offset(fdt_base, "/__symbols__") >= 0) {
+ 		fdt_overlay_local_phandle(fdt_base);
+ 		fdt_overlay_local_phandles(fdt_base);
++		fdt_overlay_local_fixups(argv[1], argv[2]);
++		fdt_overlay_local_fixups_create(argv[1], argv[2], false);
++		fdt_overlay_local_fixups_create(argv[1], argv[2], true);
+ 	}
+ 
+ 	PASS();
+diff --git a/tests/run_tests.sh b/tests/run_tests.sh
+index 8053de9953d6..75f06e38b58b 100755
+--- a/tests/run_tests.sh
++++ b/tests/run_tests.sh
+@@ -11,6 +11,10 @@ if [ -z "$PYTHON" ]; then
+     PYTHON=python3
+ fi
+ 
++if [ -z "$OVERLAY_LOCAL_FIXUPS" ]; then
++    OVERLAY_LOCAL_FIXUPS=2
++fi
++
+ if [ -n "$NO_PYTHON" ]; then
+     if [ "$NO_PYTHON" != "0" ]; then
+         no_python=true
+@@ -1214,6 +1218,34 @@ fdtoverlay_tests() {
+ 
+     shorten_echo "check phandle to noda d wasn't overwritten:	"
+     run_wrap_test test "$bd" = "$pd"
++
++    # verify how /__local_fixups__ in a -L base blob is handled when applying an overlay
++    run_dtc_test -@ -L -I dts -O dtb -o overlay_base_phandle_lf.test.dtb "$SRCDIR/overlay_base_phandle.dts"
++    run_wrap_test $FDTOVERLAY -i overlay_base_phandle_lf.test.dtb -o overlay_base_phandle_lfO.test.dtb overlay_overlay_phandle.test.dtb
++    run_dtc_test -@ -L -I dts -O dtb -o overlay_base_lf.test.dtb "$SRCDIR/overlay_base.dts"
++    run_wrap_test $DTPUT overlay_base_lf.test.dtb -cp /__local_fixups__/test-node/sub-test-node
++    run_wrap_test $DTPUT overlay_base_lf.test.dtb /__local_fixups__/test-node/sub-test-node new-sub-test-property -tu 0
++    run_dtc_test -@ -I dts -O dtb -o overlay_overlay.fdtoverlay.test.dtb "$SRCDIR/overlay_overlay.dts"
++    run_wrap_test $FDTOVERLAY -i overlay_base_lf.test.dtb -o overlay_base_lfO.test.dtb overlay_overlay.fdtoverlay.test.dtb
++    if [ "$OVERLAY_LOCAL_FIXUPS" -eq 2 ]; then
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/b a
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/b d
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/c b
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/d a
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/d b
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/d c
++
++        run_fdtget_test "0 4" overlay_base_lfO.test.dtb /__local_fixups__/test-node test-phandle
++        run_fdtget_test "0 4" overlay_base_lfO.test.dtb /__local_fixups__/test-node test-several-phandle
++        run_test check_path overlay_base_lfO.test.dtb not-exists "/__local_fixups__/test-node/sub-test-node"
++    elif [ "$OVERLAY_LOCAL_FIXUPS" -eq 1 ]; then
++        run_test check_path overlay_base_phandle_lfO.test.dtb not-exists "/__local_fixups__"
++        run_test check_path overlay_base_lfO.test.dtb not-exists "/__local_fixups__"
++    else
++        run_fdtget_test 0 overlay_base_phandle_lfO.test.dtb /__local_fixups__/b a
++        run_wrap_error_test $DTGET overlay_base_phandle_lfO.test.dtb /__local_fixups__/b d
++        run_fdtget_test 0 overlay_base_lfO.test.dtb /__local_fixups__/test-node/sub-test-node new-sub-test-property
++    fi
+ }
+ 
+ run_python_tests () {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
