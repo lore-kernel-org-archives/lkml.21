@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424609;
-	b=GCzYTioRiJz8O4dUVk/owtNNnjp83arMYNHIAua8aZqffaPWdu+/CAGdlbeslwz2/Lwf
-	 CL4QTbu7eQcydTnN8x6bwCxhYslFK3EtI9R2REo0DCZhnoyBkAiTmMD0JrfwmfOswPkhi
-	 tvY0pyRHNc1f7jIFpozpc9VMJ27J/iPX1chntF2RZxVHfMAhZUTgY0+EEzn9VDLiYq9k+
-	 3dJEytU8cSasyE+udyoGjhpZ19wmlN5B07RkPEj4Y5o7IrFAueLg8a9UB0X656odCyNlh
-	 iDcaIjRluOrW+OGmxxs2Ix56vQBTintj9bNveStkEthxpJDjiwunR+mDVWNmjPa9TBg==
+	t=1796424614;
+	b=FGVlALgnjesQJEVudXTXNPlRmQkrWN/9fOY09eEndiYtC1sKIM5h23DR87sGMuS6AZUJ
+	 mrovGcuNb7Sb6kCkNt4xCoyBhsB44jiQUan3hAjYN2nymaPuWFl8/kP8uR5osa9FU3CxU
+	 b+vhXjg9nTDXVQ8NPvX6aR/T26VIPTO3yDZZmPm4EFmNkKWAWR7TvAneSA1XYTW+Oklcb
+	 emplrNdltjLwfJ6HkdWdUgH62FSZU1dqzvxYOtUNVh2fAp72mQeIjYryJGyBzTWCJhDsy
+	 X5Q5rRKrk3KD6Z2IfuhUztw0YbwtTlSPiMeI+F5rTCz2Ve14eXQ5KOIrvr+sKagnOJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424614;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=G7R1GJts2yOa7kk3yuAlEcddYqiUNFhrMlKpKCn/VJg=;
-	b=l62HCLB7YN2npVNky8OJK80tqL9sVnpzVDxSzGoXls9CaoLzUDHSC+6PFC6Xf1+iu/A8
-	 Vte6OcU1bg69eFpbL5gRWazmSDgRC6w3LvVYSI/MGO+1KDNMvRJazYHAGV/C5/j6UWaI+
-	 QTVxKMDHoodoHZCrvYN93Z5xzoLSs5PsjSRE9JaSXPc0YcrKZiW3dO+nKKzz7pgywtq3w
-	 WOEc5IFiZ+PIfmCDT4FUpdv/QrqJTbvKEZL6Z8PNqVGZgoFoCgp7mRZScY1qbSEz7ghR+
-	 8icx9vyYi4scyUHvdqSgBLb+zQ6IxfQfDJamnD7jOknU8MCGThGyWvTrHNqG9l9Kzug==
+	bh=FWhFcYK1iyIeNpbyNktQ+2YkVblvqj9dao8fcUEQVkU=;
+	b=Rar2KkzRDhKtKHQ6TW2Pgcs2byW7yN7SUhRexQ8CFwutyPvb0GPr7MDc0IJ3Y2vkht6T
+	 PzT2cyDUG20W/YaGh2+6fbOIgFU8ijFEQ0SM8SZCC3NamfmcwlfLEngrcrOS5NZu4TJ6a
+	 G5O/ppO555DhE6QEioo3bkh5m8gJQV2EfASKhNG0FIUlcxaGwSdm6qDWVxRVglEcDs4Tc
+	 TLffCOdtCLP4qKE74UsN26Nre+Jf7ovIsd2KVXdF0KMbn1A7+SM5fr2154y9137dqgpZM
+	 pZPj0Qk1dyuof6nCQMpKbNImlD4LLX0MznV1EWUXfjXVQDkBV6yNnfivDgS+KsmuCGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeKACdaz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXb6oSLi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C65606A32D;
-	Fri,  4 Dec 2026 22:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1450606A332;
+	Fri,  4 Dec 2026 22:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeKACdaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FBD21F00936;
-	Fri,  4 Dec 2026 22:50:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXb6oSLi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812511F00A06;
+	Fri,  4 Dec 2026 22:50:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424609;
-	bh=G7R1GJts2yOa7kk3yuAlEcddYqiUNFhrMlKpKCn/VJg=;
+	s=k20260515; t=1796424614;
+	bh=FWhFcYK1iyIeNpbyNktQ+2YkVblvqj9dao8fcUEQVkU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JeKACdazvQXFtKB47owd77HHsSIOns+iyevKx9hjWXecoGB9dTZjTkLvJWG4Gipkd
-	 M+qtupQWWXAblv2u3RRTedp/wwmxxEk1xuxgVQeHeB+nIOQZAatpK8gV4CMd4xFoyK
-	 +xUx9tgKEVTMfv48XBBmZ21ZciIl1/MvU13qbQWJMHhgKFGzFCAJWzyXUy61h+zxYi
-	 sQSqk9LRN3UpcR/BNeHJCTwcB/jH9syre8aTwV9R3hIA0tnehGGaI8IHCWgm3AIyUY
-	 PXnQ9sQiKlKyrGMCyZtZsd0JaKixb91T0K9EbweVm37553QoiYq52c1bThyLa0AV35
-	 oZe479QixuBAg==
-Message-ID: <sashiko-outbox-250773@kernel.org>
+	b=VXb6oSLinYnG/AxyX1CP96zhEYcFg0LVurPy1FAKenNSOIG9WPFRYIKJHX1N289cL
+	 cIT0UApoyRwlTIarAwvysGmNhGwfM8LeEJbMtO+Wb34n7G1WOqqo9XaIh3MatvxL0W
+	 TqJ7VdyV+Qh7IwMZdqsS4OxoZ14IyxMC/Kw4ZuTG5oD63taQiN4EUDpyY7y+k3fvvc
+	 2damx0xtBMLzbqwFx/4GDVyzrXDAHWvW5AOvGZhRW1JHfMTlo5j3JBy7foLjGanN3b
+	 ZSU52k63o2uH8Zsg6LMy+cOLIgyNxPEsTddVvNHvx8aYUmVHFyV4UWFADIHWVHld6T
+	 HAOinEKFFCvSA==
+Message-ID: <sashiko-outbox-250777@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/11] kconfig-audit: Add schema for policy files
+Subject: Re: [PATCH v2 05/11] kconfig-audit: Split policy schema for
+ component reuse
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ahmed S. Darwish" <darwi@linutronix.de>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
  Schier" <nsc@kernel.org>, "Julian Braha" <julianbraha@gmail.com>, "Emanuele
@@ -52,12 +53,12 @@ Cc: "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Frederic
  Barbosa" <debarbos@redhat.com>, =?utf-8?b?WmJpZ25pZXcgSsSZZHJ6ZWpld3Nr?=
  =?utf-8?b?aS1Tem1law==?= <zbyszek@amutable.com>, "Daan De Meyer" <daan.j.demeyer@gmail.com>, "Luca
  Boccassi" <luca.boccassi@gmail.com>, linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org, linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203224916.118064-2-darwi@linutronix.de>
+In-Reply-To: <20261203224916.118064-6-darwi@linutronix.de>
 References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-2-darwi@linutronix.de>
+ <20261203224916.118064-6-darwi@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:50:07 +0000
+Date: Fri, 04 Dec 2026 22:50:13 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,82 +70,118 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] kconfig-audit: policy schema name pattern rejects lowercase
-  Kconfig symbols
-- [Low] kconfig-audit: non-canonical https:// URI in Draft-07 $schema
-- [Low] kconfig-audit: docs_hint schema pattern allows # in URI
-  fragments
+- [Low] kconfig-audit: deprecated RefResolver in
+  SchemaFile._create_validator()
+- [Low] kconfig-audit: symlinked schemas break $ref in
+  SchemaFile.parse()
+- [Low] kconfig-audit: uncaught RefResolutionError in
+  Helpers.validate_yaml()
 --
 
-commit 922516e5e1ce33b868280571209d1adde89b4e80
+commit 754cf81ebb9a7fce9acd73e9326b44ad0a081fd7
 Author: Ahmed S. Darwish <darwi@linutronix.de>
 
-kconfig-audit: Add schema for policy files
+kconfig-audit: Split policy schema for component reuse
 
-This commit defines the JSON Schema for kconfig-audit policy files in
-tools/kconfig-audit/schema/policy-v1.yml and documents the purpose of each
-field.
+This commit extracts the common rule schema into schema/rule.yml so
+policy-v1.yml can reference it via $ref, and updates audit.py to build a
+Draft7Validator with a local file:// RefResolver for sibling schema
+files.
 
-> diff --git a/tools/kconfig-audit/schema/policy-v1.yml b/tools/kconfig-aud=
-it/schema/policy-v1.yml
-> new file mode 100644
-> index 0000000000000..10672226415be
-> --- /dev/null
-> +++ b/tools/kconfig-audit/schema/policy-v1.yml
-> @@ -0,0 +1,139 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
+> diff --git a/tools/kconfig-audit/audit.py b/tools/kconfig-audit/audit.py
+> index eac25740becab..94ff427715d11 100755
+> --- a/tools/kconfig-audit/audit.py
+> +++ b/tools/kconfig-audit/audit.py
+
+[ ... ]
+
+> @@ -249,12 +249,7 @@ class Helpers:
+>      def validate_yaml(yaml: YamlDict, schema: Schema, f_name: str) -> No=
+ne:
+>          """Validate a parsed YAML mapping against passed JSON Schema"""
+>          try:
+> -            # For regex validation, manually enforce a format checker
+> -            jsonschema.validate(
+> -                yaml,
+> -                schema,
+> -                format_checker=3Djsonschema.FormatChecker(),
+> -            )
+> +            schema.validator.validate(yaml)
+>          except jsonschema.exceptions.ValidationError as e:
+>              error(
+>                  f'{f_name} does not match its schema\n'
+
+[Severity: Low]
+Should validate_yaml() also catch jsonschema.exceptions.RefResolutionError?
+
+Draft7Validator.check_schema() only validates metaschema grammar, so $ref
+targets are resolved lazily during schema.validator.validate().  Because
+RefResolutionError does not inherit from ValidationError, a broken $ref
+escapes with a traceback and exit status 1 instead of os.EX_DATAERR.
+
+[ ... ]
+
+>      def parse(self) -> Schema:
+>          """Parse and validate a policy schema file"""
+> =20
+> -        schema =3D Schema(self.yaml)
+> +        rule_schema_f =3D self.schema_f.parent / 'rule.yml'
+> +        rule_schema_y =3D Helpers.load_yaml(rule_schema_f)
 > +
-> +"$schema": "https://json-schema.org/draft-07/schema#"
+> +        self._check_schema(rule_schema_f, rule_schema_y)
+> +        self._check_schema(self.schema_f, self.schema_y)
+> +
+> +        validator =3D self._create_validator({
+> +            rule_schema_f.resolve().as_uri(): rule_schema_y,
+> +        })
 
 [Severity: Low]
-Should $schema use the canonical Draft-07 URI
-"http://json-schema.org/draft-07/schema#" instead of https://?
+Can resolving rule_schema_f and self.schema_f independently break $ref
+lookup when schema files are symlinked?
 
-Draft-07 identifies its meta-schema with http://, and validators match
-$schema as a literal URI identifier rather than following HTTP redirects.
-External validators that dispatch on $schema (such as check-jsonschema)
-will not recognize the https:// URI as Draft-07 and will reject it or warn.
+If policy-v1.yml or rule.yml is individually symlinked to a different
+directory or basename (as in Nix or symlink-farm packaging), resolving
+rule.yml relative to base_uri in _create_validator() will miss the
+preloaded store key and fall back to remote loading, failing validation.
+
+Resolving self.schema_f.parent once and deriving both URIs from that
+directory would keep base_uri and the store keys aligned.
 
 [ ... ]
 
-> +        #
-> +        # Exact kernel configuration symbol to check.
-> +        #
-> +        # Example: CONFIG_PREEMPT_RT
-> +        #
-> +        name:
-> +          type: string
-> +          pattern: '^CONFIG_[A-Z0-9_]+$'
+> +    def _create_validator(self, store: dict[str, YamlDict]) -> YamlValid=
+ator:
+> +        """Create a schema validator for resolving sibling '$ref' entrie=
+s"""
+> +
+> +        resolver =3D jsonschema.RefResolver(
+> +            base_uri=3Dself.schema_f.resolve().as_uri(),
+> +            referrer=3Dself.schema_y,
+> +            store=3Dstore,
+> +        )
+> +
+> +        return jsonschema.Draft7Validator(
+> +            self.schema_y,
+> +            resolver=3Dresolver,
+> +            # For regex entries validation, manually enforce a format ch=
+ecker
+> +            format_checker=3Djsonschema.FormatChecker(),
+> +        )
 
 [Severity: Low]
-Does this pattern reject valid Kconfig symbols that contain lowercase
-letters?
+Will jsonschema.RefResolver and the resolver=3D argument emit deprecation
+warnings on jsonschema >=3D 4.18.0?
 
-scripts/kconfig/lexer.l allows [A-Za-z0-9_-] in symbol names, and mainline
-Kconfig files define symbols such as CONFIG_VFPv3 and CONFIG_SCx200.  Any
-policy referencing one of those symbols will fail schema validation;
-relaxing the pattern to '^CONFIG_[A-Za-z0-9_-]+$' would match Kconfig.
+Both were deprecated in favor of referencing.Registry passed via registry=
+=3D.
+Because audit.py runs as __main__, Python's default warning filter prints
+both DeprecationWarning messages to stderr on every run, and fails under
+python3 -W error or once jsonschema removes RefResolver.
 
-[ ... ]
-
-> +        # If `docs_hint` is any other string, that string is used direct=
-ly as
-> +        # the HTML fragment identifier.
-> +        #
-> +        docs_hint:
-> +          type: string
-> +          anyOf:
-> +            - const: config
-> +            - pattern: '^\S+$'   # URI fragments cannot have spaces
-
-[Severity: Low]
-Can docs_hint accept '#' characters and produce malformed rationale URLs?
-
-Because '#' is non-whitespace, '^\S+$' allows values like "#my-section",
-which is an easy mistake given the "#config-drm" example above and causes
-the checker to emit a double-hash URL ("##my-section").  Tightening the
-pattern to '^[^\s#]+$' and noting to omit a leading '#' would prevent this.
+Preferring referencing.Registry when available and falling back to
+RefResolver for older jsonschema would avoid the warnings while keeping
+compatibility.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203224916.1180=
-64-1-darwi@linutronix.de?part=3D1
+64-1-darwi@linutronix.de?part=3D5
