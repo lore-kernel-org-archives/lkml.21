@@ -1,103 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423250;
-	b=kXhSCaV6VKOV+UP50GZvpoLItexikFo+lZM7Q94oeCmDgwsW5kapEIbPKb8aCCLvb9n1
-	 mBS9UxU5uK2cD84ntzK+R8Gl/GK99GTVfXNGchT/z4pM5iaFNerWZnnk5Sc7WFS9Z4T9q
-	 QZYG9RueqbncHYycKsgW9iUQp65nXdKunqFQ2CnB9b0h5rzCLAB9WuxqWe9EoX0NCNrCx
-	 QlELpB6MQ4vPC88Tte1/T0SPCrgKuFf33jxzJiyF9CXnd756sgUtv5H1y8Z4+cceHjoBF
-	 H7AUHqawpwsjKwwlKoH3xL8ZWI1VbA1cX3ziEcbVTkh/opMJldXZecDr8zyXizXKgmA==
+	t=1796423289;
+	b=yXZ0ke8ilM5H3a8bEAdJcaAD6KuwRjOCYV4nrR2jbLgj0TjdEcHodhNizpRd/6sSWcaZ
+	 wDNO7fFpRgljyw7Cjx3d8sgA4DNV9YrAuuAaoyvmjF3rMFDlbKuOcm8EmO83+tj4r8shO
+	 Q/lFh3bRvtWvlyETFkXux6LNH8+X4PiJ4XvMoyxYypHGlNWJ+nrZCt7QVmfGD+WPzyURS
+	 F/wSJ/7SkpLdCCu1MqaVoan6ZeBP8GVDMj38lWWBX4moTmJBbnd/86e8zN9KiApbgwjTU
+	 iwzeSJxIIwy7SheBr3ecGkNbKLcG7pFaePn7KmvwHYw7auGkdxispYZZVeXyyqH0KMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423289;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HbetmiTA9VYlKaKXNgGTNAbJqTN9ERZ0U5egC9oqVFc=;
-	b=SH8ZB1P8Ly7bs1wdpBQ/hegF/Bq7eNqjGLIJDlFHo3+a88R1AXxJDNGo6EQ4FDzl6/0q
-	 0rR+biSRZ5SXL3jTwpM9sighFQHf2M+f0jMu2xb+RErvUJqli4Hn8aI4JddmgZKt+WwmA
-	 gGOFgfwt/+MqcVa3017bjRxeFu5Lb89F9MYohXhL6SdKG/8D7RlEcAGTCasGtFxM3vlA8
-	 T5xuRDY3CwkEBnsoOL0++MHXfHo2rt9TRLuVvSYLa0Mbco4f3ROqafHAYOMmjP4mZ+1qN
-	 oPrVEeOJZU4S5bgqnAitL8PxqbGT7/I53iO973mr9K81OEhOrku6DJi/+QgJhR/QNrQ==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=2gjuRXdRg3Ue47V394WvSlgLvU4ndEdoBTZjHHjsEwA=;
+	b=QYs3OpCmuhcxrSqLFEP6DB5z7RdCWL8CT8Ugn36I28VHFSd4V3TJB1nxXfAKLJ0OCuek
+	 fptJjVEDkX4ifNFytC7MSa+l8t8bdc5XQ5WAXJtbuVqTIeR3DvBVJCFI/Oh/gPdipmTKk
+	 HJlwAl4FIDczygOjTWcft/kwWgLVFfiv8dVkh0LR6fUB8Y8WrZLT1TCfc64oorFdpMSKl
+	 lJ87MUJSGR+SZYdL0FqlAc3gbRwce0Gvc22i/2EHU4260tUuJmfYCa1HG7fc4gJWsSVQl
+	 K6JUzYgArwxE6MmxJ1eOa827F7VL0ieathrqaGy/SIW2RWEJ+Xl168snkbDK/AyDdrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bMlTMWeX;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLT2g+hd;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20252606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20252606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8047606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8047606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bMlTMWeX
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so7015ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:27:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLT2g+hd
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-85a5455bd3cso865252a34.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:28:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796423249; x=1797028049; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HbetmiTA9VYlKaKXNgGTNAbJqTN9ERZ0U5egC9oqVFc=;
-        b=bMlTMWeXWqI+4Q2/w08PvkI0+rbQEFgVL13hYab0HqNak+Cks7RkNcWnq2qZKDZwy0
-         tB1U+rGRNC79NaM4u/KYwMgkEFXKA6sS5GrGWfkF7lO8Wp9/OPjikHcCSuCgJCYE1F8x
-         dA75vdXn5iQ/Kuh/8Uwr7xqcazEKaZJ/GbwhliVVn86M2TEy4bxFYI9s7jgWOV96fZ1O
-         pfq+xyCQmiptCtW2ySV+SKF1BiHvc+sYDanLf2/KE9O+y6NIq5NUDOTNYTtCDltGEsOU
-         VPMfQXn4jhzon4jKPMYhmaIFJEtZpaL/wJJsMOeLBeAwEMozYFQW5VJJVLmDVYS1u7Wd
-         fJAg==
+        d=gmail.com; s=20260707; t=1796423288; x=1797028088; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2gjuRXdRg3Ue47V394WvSlgLvU4ndEdoBTZjHHjsEwA=;
+        b=nLT2g+hdzips1IXcCKdD1hQWQzMUjZnvkR6VgiziGjHneumjqfH/GT3rUz73J1pZUC
+         HCiZcnf/cGxcyCeB1MB7Nzp8fTPdSk/HR4qVQXQty/Tf4qo7uXwQd/LGGYBXajk/IanZ
+         aayZGWddMr0FFfuGjgyHKuBNVyqz1+3kAoAGcfLQn8FcO9ZvwdXwsaJ6Naouy2++DbAv
+         rIoqffbVT3kILWemhpni8xZWi6uJN6sE0g6BkTY7PPDRRRmWwxPPnnkL6loPg9ofOt1Q
+         xN0UJfak9s8hLJl5YRVUdHpsuYOhB1EBIjbreftChwwWiDtX/LRMyS4BCOAZTojOWziw
+         dYmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423249; x=1797028049;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HbetmiTA9VYlKaKXNgGTNAbJqTN9ERZ0U5egC9oqVFc=;
-        b=SJ6IBRG5rFuLz8ZWjqlJUiBepdX0nGz3GPU3ieY1uL0BtHelWA35wr1CMJcmgZz1ca
-         XXXvilzBMJQt8ZqhZlecFdh0ay6aCxi995t3sxKudKfeJ86vk3VUX2n52TvT82AhNmP6
-         e7IoNMfYljIwLxy4m9ahKF2T4Fs1AoT2Ryq+5gcEEsDE0HriWo+lKCF6NXsVAdHdbLCL
-         T+z/W8o8DcN7QYIZgThZhfAtUdpRXpHh5b40r/kH1ERESvlpVsg29m1JoAImJb/2MsEy
-         HAQn+gchGdHQdphq65hzPaBK6ikZAyBERv6+hcWdBiTF5fQLpodP3yumrTiwoveEkNFq
-         iiAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFINSRdobavtZhI1OLfQBZ0DaOxBpXJDeMvTlUU/lnSA4Aw5u4c7Bk850afDDlIO95hiD3PNgWEgJrZwgs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEytCA6SPTgPj2dVTPRyyaZ0Nl7jjWtbRKTH7bIeXmj6FKqxWZ8
-	vjLe3PYLSTyGfkEMqlbHnb8ku3VisVfdZSG8NvaetJDw7rza0eXUCLT38BtzHSvIgQ==
-X-Gm-Gg: AZFdTZdp7sFWDwllyS0a2xj20QsNCzvVhN1ZiYCFTiBXvG+TM1EYan1a1a2EPLeFMY2
-	hebRs4HIHIFTO998jIVGAPpB2ksain1+Ijql/Le8Igi0qbDHoduMMe0XnlEjj8rUUp4jqDrfTkB
-	95CeM+KJqV7YGd+VhbKGz7puP4C27i3NDYpFks2C/uZizDWnuGC2JZVPpestl4WL3/04P0y9g4m
-	effp/k8xqX7/4JMKxCVdzpQI9sV8C7e4AHfE0Mv99DD/Jg9/NAaQAgNK+rFoNBXTzQ6JN1MzQzr
-	sfsryNduoGy9ySOs3+rEjpjSYmxw+nUDPMd6NsqyQJ8MDVJstmj480DAyq/UoMMV1r/aBCZXz/U
-	tQj0Dbnkhwi44fSB0q6k4DIRTNTxQNEcfZ9N2Kol5KXmMCDgSF4tjj1WSFYo4XU/l89qAnkYUsg
-	8lpdCzpePlpadAwmZ+vNdkEq2AG6h0dHSlpXJfl7tJFv/duAYAMkAHHRLsxUBWboLzkDRDD8SX9
-	EDC7C5+za1eN1CcJ97LXcBkYgL1RWGgLqGDr4UdOYLN1hvyuSNZxQ7CSB8/Y/497rBxOh700nMn
-	bzFOgAvfIPxgytr/aoxMwOtw/4RW6YoyLACYIdNjx8TH+ZaIrxZiqfbYLLsssiRptKkwJpf4eEU
-	iniLddpprbx7AD8ML/UJPbw==
-X-Received: by 2002:a17:903:3ba5:b0:2f1:b893:6697 with SMTP id d9443c01a7336-2f1f4d3e7b5mr303115ad.22.1796423248678;
-        Fri, 04 Dec 2026 14:27:28 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881b3sm5900746a91.2.2026.12.04.14.27.27
+        d=1e100.net; s=20260707; t=1796423288; x=1797028088;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2gjuRXdRg3Ue47V394WvSlgLvU4ndEdoBTZjHHjsEwA=;
+        b=P7BLSppJDsGMRxZFiSgUz9yHEEDULKmYrGXLWFQgxCTQSGPmqkzxNBRi4tOnfZ0QVy
+         VCexT+2cJ06yqF33nBte/Psjms6Si6X2SiD4Xq0YKCLhu2woKBU1exO9O1LUCqztIldg
+         zcma3gLmD4tPE7HoHzlhD6TmefcznSrX03kMWkCp4M1JPJMH1Al7rvseqhJSKLxsjN+J
+         dD9/zdcwBX2eKUVGVyhOmKrEF6k/uRmZNrq/hF4xz7I8rICBxQq6VWnzRM5isUQ3Th1P
+         J5HOQnOhnB1GLIWuNqEJcdwg7GiuubP16uFG3fm47Rd/ibxKO+IbvCPAZUZbg/IGQUr8
+         rbhA==
+X-Forwarded-Encrypted: i=1; AL+hErGLTb6+RUuxrzcN9bXMLnY8LzqrQyMly9fXNFQe3cYRS504P7hl1lCNri/H8fAyVkfUrTJjOOO+ilL/Q+c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JNRviGcF0HnKF3mX1qI/hI8rDhah+if2FaQORSc95zBSiqlE8
+	Z8k7Us3DsM8gfz0ZpEmD25rJhfVdWFE8nrMGl4UcZ6u0gKqM4l8jiHVz
+X-Gm-Gg: AZFdTZf7RtFzD+J5O4f3tuTClnMNMe1bLhcEK/BuWK5eXjWZTBZdFlvYy3Tl2Ba+kRf
+	e7pRg0V75Ej5hh+IYdoMsY+jZayU5uJErnxb1nBT255tYikaJMXc6DnlNl9yK6nLGRafjUKPu6/
+	zunweO55+V4T9nSKukNUXB9kkR/eV7iZt66BA/HST/OW6GKSTxcqUVTfern8OzCgQiljKJUTyby
+	e50i4JhpQxkxAuKlYAODbxdNjC2dI/jabxf82FOzQ0YmnuJH9GoMGd+0uT/Zbgipliz+t0s5MdU
+	aTLgVM7s73C/cCHKwXoTn3O+bK5nTsg/AV59BeNPTtEfKZSzsWnDTHmYmnmpYwFylb4K0GpweTy
+	19AT3y05KLTgpWu+ZFL291LqV0N4aSWgpbyqwE9ocFG9OFP685h0CMeU+yKD+X4RudYBCT6HarA
+	QX0n4m/1uqGwKtPDedidfFxzP3DIVMYmlfkuKv8Gn4qF4wpA60PvbE6Jn+99l0cI2zqrg/0JX6K
+	Tb552CbZKrNerl8uYtA/T4d0lh+Fb5bAWYuqlQ2i6FRDIxre8WAXd+KthYKZzuUoV6LMJnhzz+L
+	OGYn3kD9OgcEfolZa0Wq8ltdmascJsn4fuOyzfzv4G09sO+3k1D1FIfudcE9ywBFecbM0lKx+c1
+	NOKvMxfEU7L3cYpKBUbXbUUNPBdG6GmHKtShr98wMAiiY95+bseFbsuUfz8qPb8clRdjKUPRMmq
+	/2yd7551kZOuXYYP7ben/Ih7FfNN4ZowePYL9XeTxTmvQYt1cjuWL67wrHKGyY5cwhR4uyh0a3s
+	g2b
+X-Received: by 2002:a05:6830:912:b0:863:f35e:bf85 with SMTP id 46e09a7af769-863f8993cc9mr3831507a34.8.1796423287656;
+        Fri, 04 Dec 2026 14:28:07 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f815f24dsm3380060a34.3.2026.12.04.14.28.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:27:27 -0800 (PST)
-Date: Fri, 4 Dec 2026 22:27:25 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
-	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Pranjal Shrivastava <praan@google.com>, 
-	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
-	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 14/18] iommu/vt-d: Handle reattach of the restored
- domain
-Message-ID: <axM3S7pYriOG-zUf@google.com>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-15-skhawaja@google.com>
- <7465e210-295a-431e-8621-9a93b22c0a24@linux.intel.com>
+        Fri, 04 Dec 2026 14:28:07 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v4 0/2] mtd: rawnand: serialize OTP and BBT recovery
+ operations
+Date: Fri, 04 Dec 2026 15:28:00 -0700
+Message-Id: <20261204-submit-rawnand-operation-locking-v1-v4-0-8478be1637dd@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,366 +95,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <7465e210-295a-431e-8621-9a93b22c0a24@linux.intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XRQW7DIBAF0KtErEs1gI1pVr1H1QXGgzNtDCkQt
+ 1XkuxcnXVhdpRKbLw3vo+HCMibCzPa7C0s4U6YYamgedswdbBiR01AzkyC1EGB4PvcTFZ7sZ7B
+ h4PGEyZZ6iR+je6cw8llwYaE3Hjujh4ZV6ZTQ09e15eX1livzhq6s9DpxoFxi+r4+Yxbr3P8a6
+ wHe6hYEeNd60z+Pk6Xjo4sTWxtnuTGlvM+U1QQFvTO68+C6v6bamvo+U1XTDap7apSSXqqtudx
+ Wk/DjXP+h/O5rWX4AwgHGq6UBAAA=
+X-Change-ID: 20261108-submit-rawnand-operation-locking-v1-1a0b8fe786d4
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Arseniy Krasnov <AVKrasnov@sberdevices.ru>, 
+ Kyle Roeschley <kyle.roeschley@ni.com>, 
+ Boris Brezillon <bbrezillon@kernel.org>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-On Fri, Dec 04, 2026 at 03:33:17PM +0800, Baolu Lu wrote:
->On 11/23/26 12:49, Samiullah Khawaja wrote:
->>Reattach the restored domain to the preserved device using restored
->>domain ID. While reattaching do not setup the context and PASID entries
->>as those are preserved during liveupdate.
->>
->>Note that in this phase nothing clears IOMMU_SER_FLAG_INCOMING of the
->>restored domain or the restored state of the device, so the restored
->>domain cannot be replaced yet. Replacing it is left to a later phase.
->>
->>Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
->>---
->>  drivers/iommu/intel/iommu.c      |  36 ++++++-
->>  drivers/iommu/intel/iommu.h      |  20 ++++
->>  drivers/iommu/intel/liveupdate.c | 170 +++++++++++++++++++++++++++++++
->>  3 files changed, 224 insertions(+), 2 deletions(-)
->>
->>diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
->>index a487b6ca0415..3b31d0962e33 100644
->>--- a/drivers/iommu/intel/iommu.c
->>+++ b/drivers/iommu/intel/iommu.c
->>@@ -3174,6 +3174,25 @@ intel_iommu_domain_alloc_second_stage(struct device *dev,
->>  	return &dmar_domain->domain;
->>  }
->>+/*
->>+ * A restored device translates through the preserved page table, so use the
->>+ * stage of its preserved RID_PASID entry. The stage allocators reject flags
->>+ * that the stage doesn't support.
->>+ */
->>+static struct iommu_domain *
->>+intel_iommu_domain_alloc_restored(struct device *dev, struct intel_iommu *iommu,
->>+				  u32 flags)
->>+{
->>+	switch (intel_iommu_restored_pgtt(dev)) {
->>+	case PASID_ENTRY_PGTT_FL_ONLY:
->>+		return intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
->>+	case PASID_ENTRY_PGTT_SL_ONLY:
->>+		return intel_iommu_domain_alloc_second_stage(dev, iommu, flags);
->>+	default:
->>+		return ERR_PTR(-EINVAL);
->>+	}
->>+}
->>+
->>  static struct iommu_domain *
->>  intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
->>  				      const struct iommu_user_data *user_data)
->>@@ -3185,6 +3204,9 @@ intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
->>  	if (user_data)
->>  		return ERR_PTR(-EOPNOTSUPP);
->>+	if (dev_iommu_restored_state(dev))
->>+		return intel_iommu_domain_alloc_restored(dev, iommu, flags);
->
->Hmm, this check is based on the device's state, not on the caller's
->intent. Could the restore path in iommu core tell the driver explicitly
->(through a @flags bit) that it is allocating the restored domain? Add a
->attribute for this domain, ...
+Macronix OTP reads and writes switch the chip into a special mode.
+Another NAND operation can reach the chip before it leaves that mode.
+Run OTP callbacks under the same chip and controller locks as normal
+I/O, including the wait for a suspended chip to resume.
 
-Yes, that is more deterministic. I will add a flag for this and use it
-here.
->
->>+
->>  	/* Prefer first stage if possible by default. */
->>  	domain = intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
->>  	if (domain != ERR_PTR(-EOPNOTSUPP))
->>@@ -3325,6 +3347,9 @@ static int intel_iommu_attach_device(struct iommu_domain *domain,
->>  {
->>  	int ret;
->>+	if (dev_iommu_restored_state(dev))
->>+		return intel_iommu_attach_restored_device(domain, dev);
->
->... and, here check the domain attribute instead.
+Bad-block table recovery also issues NAND commands outside the normal
+read/write wrappers. Take the same locks when writing a bad-block marker
+after a table write or erase fails.
 
-We still need to check here that the device is a restored device when
-taking the attach_restored_device() path. I will also check that the
-domain is a restored domain here.
->
->>+
->>  	device_block_translation(dev);
->>  	ret = paging_domain_compatible(domain, dev);
->>@@ -3568,16 +3593,23 @@ static void intel_iommu_release_device(struct device *dev)
->>  		info->pasid_enabled = 0;
->>  	}
->>+	if (dev_iommu_restored_state(dev))
->>+		intel_iommu_detach_restored_device(dev);
->> +>   	mutex_lock(&iommu->iopf_lock);
->>  	if (dev_is_pci(dev) && pci_ats_supported(to_pci_dev(dev)))
->>  		device_rbtree_remove(info);
->>  	mutex_unlock(&iommu->iopf_lock);
->>-	if (sm_supported(iommu) && !dev_is_real_dma_subdevice(dev) &&
->>+	if (!dev_iommu_restored_state(dev) && sm_supported(iommu) &&
->>+	    !dev_is_real_dma_subdevice(dev) &&
->>  	    !context_copied(iommu, info->bus, info->devfn))
->>  		intel_pasid_teardown_sm_context(dev);
->>-	intel_pasid_free_table(dev);
->>+	if (!dev_iommu_restored_state(dev))
->>+		intel_pasid_free_table(dev);
->>+	else
->>+		kfree(info->pasid_table);
->
->Nit: dev_iommu_restored_state() is now evaluated three times in this
->function. Read it once into a local variable?
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-Agreed. Will update.
->
->>  	intel_iommu_debugfs_remove_dev(info);
->>  	kfree(info);
->>  }
->>diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
->>index 633747672c22..7e397eed391a 100644
->>--- a/drivers/iommu/intel/iommu.h
->>+++ b/drivers/iommu/intel/iommu.h
->>@@ -1322,6 +1322,10 @@ void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd);
->>  void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
->>  					       struct iommu_hw_ser *iommu_ser);
->>  void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu);
->>+int intel_iommu_attach_restored_device(struct iommu_domain *domain,
->>+				       struct device *dev);
->>+int intel_iommu_detach_restored_device(struct device *dev);
->>+u16 intel_iommu_restored_pgtt(struct device *dev);
->>  #else
->>  static inline void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd)
->>  {
->>@@ -1335,6 +1339,22 @@ static inline void intel_iommu_liveupdate_restore_root_table(struct intel_iommu
->>  static inline void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
->>  {
->>  }
->>+
->>+static inline int intel_iommu_attach_restored_device(struct iommu_domain *domain,
->>+						     struct device *dev)
->>+{
->>+	return -EOPNOTSUPP;
->>+}
->>+
->>+static inline int intel_iommu_detach_restored_device(struct device *dev)
->>+{
->>+	return -EOPNOTSUPP;
->>+}
->>+
->>+static inline u16 intel_iommu_restored_pgtt(struct device *dev)
->>+{
->>+	return 0;
->>+}
->>  #endif
->>  #ifdef CONFIG_INTEL_IOMMU_SVM
->>diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
->>index 34651698b8e9..f907e52576e5 100644
->>--- a/drivers/iommu/intel/liveupdate.c
->>+++ b/drivers/iommu/intel/liveupdate.c
->>@@ -444,6 +444,176 @@ void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
->>  		      iommu->name);
->>  }
->>+static void domain_detach_restored_iommu(struct dmar_domain *domain,
->>+					 struct intel_iommu *iommu)
->>+{
->>+	struct iommu_domain_info *info;
->>+
->>+	/*
->>+	 * Unlike domain_detach_iommu(), the restored domain ID is not freed
->>+	 * here. A restored device can be removed and probed again while its
->>+	 * preserved context and PASID entries still use this domain ID, so it
->>+	 * stays reserved. Once iommufd reclaims the restored domain, the
->>+	 * normal detach path frees it.
->>+	 */
->>+	guard(mutex)(&iommu->did_lock);
->>+	info = xa_load(&domain->iommu_array, iommu->seq_id);
->>+	if (--info->refcnt == 0) {
->>+		xa_erase(&domain->iommu_array, iommu->seq_id);
->>+		kfree(info);
->>+	}
->>+}
->>+
->>+static int domain_attach_restored_iommu(struct dmar_domain *domain,
->>+					struct intel_iommu *iommu,
->>+					struct iommu_device_ser *device_ser)
->>+{
->>+	struct iommu_domain_info *info, *curr;
->>+	struct iommu_domain_ser *domain_ser;
->>+	struct iommu_hw_ser *iommu_hw_ser;
->>+	int restored_did;
->>+	int ret;
->>+
->>+	if (!iommu_domain_restored_state(&domain->domain))
->>+		return -EINVAL;
->>+
->>+	if (!device_ser->attachment.domain_phys ||
->>+	    !device_ser->iommu_phys)
->>+		return -EINVAL;
->>+
->>+	domain_ser = phys_to_virt(device_ser->attachment.domain_phys);
->>+	if (domain_ser->restored_domain != &domain->domain)
->>+		return -EINVAL;
->>+
->>+	iommu_hw_ser = phys_to_virt(device_ser->iommu_phys);
->>+	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL ||
->>+	    iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
->>+		return -EINVAL;
->>+
->>+	restored_did = device_ser->attachment.attachment_id;
->>+	if (!ida_exists(&iommu->domain_ida, restored_did))
->>+		return -EINVAL;
->>+
->>+	info = kzalloc_obj(*info);
->>+	if (!info)
->>+		return -ENOMEM;
->>+
->>+	guard(mutex)(&iommu->did_lock);
->>+	curr = xa_load(&domain->iommu_array, iommu->seq_id);
->>+	if (curr) {
->>+		kfree(info);
->>+		if (WARN_ON(curr->did != restored_did))
->>+			return -EINVAL;
->>+
->>+		curr->refcnt++;
->>+		return 0;
->>+	}
->>+
->>+	info->refcnt	= 1;
->>+	info->did	= restored_did;
->>+	info->iommu	= iommu;
->>+	curr = xa_cmpxchg(&domain->iommu_array, iommu->seq_id,
->>+			  NULL, info, GFP_KERNEL);
->>+	if (curr) {
->>+		ret = xa_err(curr) ? : -EBUSY;
->>+		goto err_unlock;
->>+	}
->>+
->>+	return 0;
->>+
->>+err_unlock:
->>+	kfree(info);
->>+	return ret;
->
->nit: cleanup.h asks no mix of goto-type unwind and guard(). Just kfree()
->and return inline.
+---
+Changes in v4:
+- Rebase on the accepted Macronix OTP error fix and drop the external
+  prerequisite.
+- Link to v3: https://patch.msgid.link/20261126-submit-rawnand-operation-locking-v1-v3-0-cd3794332f23@gmail.com
 
-This was also pointed out by sashiko, but I kept it as is since it is
-done this way in the intel/iommu.c file in domain_attach_iommu(). I will
-update this.
+Changes in v3:
+- Run raw NAND OTP callbacks under core-managed chip/controller locking
+  and resume handling; keep target selection in the device-specific
+  callbacks.
+- Keep helper visibility changes with the BBT recovery patch that uses
+  them.
+- Link to v2: https://patch.msgid.link/20261122-submit-rawnand-operation-locking-v1-v2-0-030bc867f0c7@gmail.com
 
-I can send out a separate patch to update iommu.c file also for
-consistency.
->
->>+}
->>+
->>+/**
->>+ * intel_iommu_attach_restored_device() - Restore device domain attachment after live update
->>+ * @domain: Restored domain
->>+ * @dev: Restored device
->>+ *
->>+ * Return: 0 on success, or negative error code.
->>+ */
->>+int intel_iommu_attach_restored_device(struct iommu_domain *domain,
->>+				       struct device *dev)
->>+{
->>+	struct iommu_device_ser *device_ser = dev_iommu_restored_state(dev);
->>+	struct device_domain_info *info = dev_iommu_priv_get(dev);
->>+	struct dmar_domain *dmar_domain = to_dmar_domain(domain);
->>+	struct intel_iommu *iommu = info->iommu;
->>+	unsigned long flags;
->>+	int ret;
->>+
->>+	if (!device_ser)
->>+		return -EINVAL;
->>+
->>+	ret = domain_attach_restored_iommu(dmar_domain, iommu, device_ser);
->>+	if (ret)
->>+		return ret;
->>+
->>+	info->domain = dmar_domain;
->>+	info->domain_attached = true;
->>+	spin_lock_irqsave(&dmar_domain->lock, flags);
->>+	list_add(&info->link, &dmar_domain->devices);
->>+	spin_unlock_irqrestore(&dmar_domain->lock, flags);
->>+
->>+	return 0;
->>+}
->>+
->>+int intel_iommu_detach_restored_device(struct device *dev)
->>+{
->>+	struct device_domain_info *info = dev_iommu_priv_get(dev);
->>+	struct intel_iommu *iommu = info->iommu;
->>+	struct iommu_domain *domain;
->>+	unsigned long flags;
->>+
->>+	if (!info->domain_attached || !info->domain)
->>+		return -EINVAL;
->>+
->>+	domain = &info->domain->domain;
->>+	if (!iommu_domain_restored_state(domain))
->>+		return -EINVAL;
->>+
->>+	info->domain_attached = false;
->>+
->>+	spin_lock_irqsave(&info->domain->lock, flags);
->>+	list_del(&info->link);
->>+	spin_unlock_irqrestore(&info->domain->lock, flags);
->>+
->>+	domain_detach_restored_iommu(info->domain, iommu);
->>+	info->domain = NULL;
->>+
->>+	return 0;
->>+}
->>+
->>+/**
->>+ * intel_iommu_restored_pgtt() - Get the translation type of a restored device
->>+ * @dev: Restored device
->>+ *
->>+ * Return: PGTT of the preserved RID_PASID entry of @dev, or 0 if the entry is
->>+ * not present. Without a preserved PASID table the IOMMU is in legacy mode,
->>+ * which only supports second stage, so PASID_ENTRY_PGTT_SL_ONLY is returned.
->>+ */
->>+u16 intel_iommu_restored_pgtt(struct device *dev)
->>+{
->>+	struct iommu_device_ser *ser = dev_iommu_restored_state(dev);
->>+	struct pasid_entry *table, *pte;
->>+	struct pasid_dir_entry *dir;
->>+
->>+	if (!ser->intel.pasid_table)
->>+		return PASID_ENTRY_PGTT_SL_ONLY;
->
->Legacy vs. scalable mode should be decided with sm_supported(iommu), not
->by whether a PASID table was preserved. In scalable mode, a restored
->device without a preserved PASID table is an error, but here it is
->silently treated as second stage.
+Changes in v2:
+- Rebase on nand/next after the BBT logging change.
+- Apply the Macronix locking change on top of the posted OTP error
+  propagation fix; both touch the OTP cleanup path.
+- Link to v1: https://patch.msgid.link/20261108-submit-rawnand-operation-locking-v1-v1-0-565010fc5f8b@gmail.com
 
-Agreed. The sm_supported(iommu) and pasid_table preservation is already
-checked early during restore to sanity check that the configuration of
-the new kernel matches with the previous kernel. Here we can check
-sm_supported(iommu) again to use second stage.
->
->The PASID table has already been restored into info->pasid_table in
->intel_iommu_probe_device(). It's simpler to look up the RID_PASID entry
->through that instead of parsing the serialized physical address again.
+---
+James Hilliard (2):
+      mtd: rawnand: serialize OTP operations in the core
+      mtd: rawnand: serialize bad-block marker writes during BBT recovery
 
-This sounds good to me. I will update this.
->
->>+
->>+	dir = phys_to_virt(ser->intel.pasid_table);
->>+	table = get_pasid_table_from_pde(&dir[IOMMU_NO_PASID >> PASID_PDE_SHIFT]);
->>+	if (!table)
->>+		return 0;
->>+
->>+	pte = &table[IOMMU_NO_PASID & PASID_PTE_MASK];
->>+	if (!pasid_pte_is_present(pte))
->>+		return 0;
->>+
->>+	return pasid_pte_get_pgtt(pte);
->>+}
->>+
->>  enum pasid_lu_op {
->>  	PASID_LU_OP_PRESERVE = 1,
->>  	PASID_LU_OP_UNPRESERVE,
->
->Thanks,
->baolu
->
+ drivers/mtd/nand/raw/internals.h     |   2 +
+ drivers/mtd/nand/raw/nand_base.c     | 110 ++++++++++++++++++++++++++++++++++-
+ drivers/mtd/nand/raw/nand_bbt.c      |   2 +
+ drivers/mtd/nand/raw/nand_macronix.c |  32 +++++-----
+ include/linux/mtd/rawnand.h          |  24 ++++++++
+ 5 files changed, 151 insertions(+), 19 deletions(-)
+---
+base-commit: dab547f4666f6649360053a95104b8c4480f46a8
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
+change-id: 20261108-submit-rawnand-operation-locking-v1-1a0b8fe786d4
 
-Thanks,
-Sami
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
