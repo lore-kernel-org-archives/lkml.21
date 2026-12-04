@@ -1,69 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413353;
-	b=ILNhhx3j4tAdrktoUyUOZQPSkW+8JCD3ftAhztY1DrgPFG/9EXC3OJuXuenSsupzKPwy
-	 9cDF09M32gLiXRC3GnQBwIywkhMmPL77Kzz37w6bfdM5DJ9QuSaPqhPQLZcp215rLNS5S
-	 dTD0uYljtAOspZ6+/ZauFV8o1qu4gost3r4hi82vJ9WZWkP7C7y5L96WjS1cBRB4tGkeX
-	 nYKhv0Liir1l5jcDyQ6rCtef0D+VVnLL9e29Cx0/m0imoNeIZEtUVVu3izyJIIQXNbfAG
-	 CauNl2og7aRu7gT+7jDnjjJpgkOVxgG2Bb+UVq5tqbiZaNiA/pRGGQAuUqQhyBqgfvw==
+	t=1796413355;
+	b=43T8R7B9UHEcbipf/z1GQBTx5Z+fn7PY81DloV0+TiEXQwwn8v4AeOMfmU4FGnSuYUYw
+	 V/Ok3ri8KxREwmtvs0wt72poqfsdHzZGpGdnhIiMZMZLQlv86E1Gf9ElPQ7i9NWWGGXZ6
+	 i89l9TH6HM6rHRt2x1FsxnlChgKr9/9c7pLV9Kh19kZWbWJq/zKXx7uMAewSGPHglFAoQ
+	 bcM7ToevNf1H6JWOH5os6sKxP8wFb4TYuXfSWqnMJfKqYe+cjQv/HOoqZjCmhWnCOzEvq
+	 JiRywx73Dga8u3GN9rj9kXXsw2ovBzJ3NbJsz6LJGQ3Oun23GlD8k3IVaQVxubbOVeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
-	b=VIVAajRuarSFnHpm4qThi9cQNk9rtmjWioobWs0DP5I9Uu2iIOy2pBOHTHj/EMo/utn/
-	 c51QDJ0BOWeAKid2XWFTb5a/XOtQ/sl23OYT0ui0PRwvjhsDkfHxiOlUM9hkMRIp5RMke
-	 bAP12L9rzsq+lJuuhnkEm2qoBctLLcXQDc+XWhvelXbTzLp7XYCC3L6etdC+7uah6GW0w
-	 GnPRrGiL1M+J2vm+Ya3QOWlwN83CrMnFFv0gp38WypH2zOKokQPhD2DSChMTc4dF6uuzP
-	 uAOn37lZOeNiqBBo7bXoTGRzXTBuypwHlTYDbWkAh2kOMfLadVtblZlDKc+96PGvQfQ==
+	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
+	b=inskHaHXyD9I8TLQBfFaA74fAbXN3Uydn1EsaiAYSQ3d+p2b9oMvu0dfd2IGxYiNtZYj
+	 N9S8oJVMFetka0EQTax2VatkVEZwB2y1+pZOONAuoXdWe5C6AKFu6WjYgAgj+sVIytPd6
+	 WMC5dvuzQjcsxQQcExbgjbJYuBQAHJVLQmQtVYSOrfUGCvvWPQiFPBwffiW6vqWi0ldUZ
+	 H1lgplDw2bVZsefjwqUN/XjH+qF+m9TsKbJYygpzNIm4y0sljfIlrjpW99nYiqTk1XZ3R
+	 vu24oNU1s1gN9yV0SP3zRrks9nMkNsQFxvMwe3I1g9SEPek2iwX4Bwg8BAhr7S7kdMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A6B6;
-	Fri,  4 Dec 2026 19:42:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8921960A261F;
+	Fri,  4 Dec 2026 19:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61C711F00A17;
-	Fri,  4 Dec 2026 19:42:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsidOt72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A521F00A1A;
+	Fri,  4 Dec 2026 19:42:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413353;
-	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
+	s=k20260515; t=1796413355;
+	bh=Z1tmF6zw5dm4gbZsH/utuSWpdzLYCvUZacjJMwS6ZAk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N8gP3jtAHTR5pYE3krJVh/CNMjrOfpvYpP9dzqqK3VZ4Tk3NTzdK2DT+wL+/FW2fN
-	 Zvcg0bgWZHn+3E3PpDkqIisNk6roI5yBDCS6PA2DKvKlXnxgQzdT2Wpq6NjiztpQPz
-	 OOwYln6DUiCF3nocJs9R9gZnSEZnYPdFmXshwoAogGg7s2+MUkUBnGDK1xqx3YrjND
-	 bWXkh+vec1uRlKncOBH4/rIkUiQjm1kEDKSTTo++qEhihw0q4EZH7LYXYH9y9zJJYM
-	 ycBZewmiA4cwfRtHJW9ZY4RfeCeN1UvEmwQoj0rdNW0S2bN8bjOhwP+NUyPnB4fLFf
-	 +w063NO2pxsCA==
+	b=RsidOt72LvRBFZOvF0mBJJ5GeOtxGvbP30c7d425dWovEUfaRdK+UQQnEQaB87BZ/
+	 60lshAlAD3akkQ49sQ6Th8Fzg0X1hWTccEuTTM9kg2zBoH6CgXJJQfTTXYDimgMuj8
+	 3dDIgFqeoLQKzuptEfhz631KZhXAn2jmmBKLlos0EuoHyHqM89h1eZtmct1MmPJQ66
+	 bDy1R9zOs+jPmYZqKL7Lou04BItEHYFQmIlZ60nsiHlndMqRerO0f7J2z9vXppEGkc
+	 TRDPDdotHcSxMAuvLkWaKIW5J4wjdSPizanCi7inDVmewTJryNSD3IpUx0gkj4jIyO
+	 lscD1n4S7uNuQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Casey Connolly <casey.connolly@linaro.org>,
-	Sebastian Reichel <sre@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Fabricio Akio <fabricioakio@gmail.com>
-Cc: Robin Snyders <robin@snyders.xyz>,
-	David Heidelberg <david@ixit.cz>,
-	phone-devel@vger.kernel.org,
-	Richard Acayan <mailingradian@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+	Juerg Haefliger <juerg.haefliger@canonical.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger state changes
-Date: Fri,  4 Dec 2026 13:42:08 -0600
-Message-ID: <179641334329.1124094.1272201683424242276.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/3] Add HP EliteBook 6 G1q support
+Date: Fri,  4 Dec 2026 13:42:10 -0600
+Message-ID: <179641334345.1124094.12462324213893022320.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
-References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
+In-Reply-To: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
+References: <20261013-add-elitebook-6-dts-v1-0-f22e67fc7f9d@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,24 +69,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
-> qcom_smbx does not handle the charger's chg-state-change interrupt, so
-> a charge completing is not notified and consumers can keep a stale
-> status. Allow the interrupt in the binding, handle it in the driver,
-> and describe it for PM660 and PMI8998.
+On Tue, 13 Oct 2026 16:40:55 +0200, Juerg Haefliger wrote:
+> This series adds initial support for the HP EliteBook 6 G1q laptop
+> (SKU B16TPAV, 32GB, WWAN), based on the Snapdragon X1P42100 SoC.
 > 
-> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
-> tree: each charging-state change is notified and the battery status
-> follows. The PMI8998 patch is untested on hardware.
+> It's very similar to the existing HP OmniBook X14 but comes with an
+> additional built-in fingerprint reader and Ethernet port, so the DT is
+> largely a copy-paste from OmniBook.
 > 
 > [...]
 
 Applied, thanks!
 
-[3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
-      commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
-[4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
-      commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
+[1/3] dt-bindings: arm: qcom: Document HP EliteBook 6 G1q
+      commit: dce39a27ac5235ffa17e815778bc7b58bd9a1a80
 
 Best regards,
 -- 
