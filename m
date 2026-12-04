@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383712;
-	b=rlu+ZjbOhTX0o4OfGmsTr/kqm5eQq5IdTCoIl7Zrgag3y8E1/5WSlAJXJBjilJkrN/ab
-	 sM8a8kvb6wBq5yTS7GIytKZLM8wNOtB4Qj51mCz0i2bZTvRrUR/IYxB/lQ1jJKjfS2ClS
-	 ojUlhjUQQIPE0F/PBdODnsMTzQieCX2dowln9BK4sumBFYOevzTrdp3YXiQ6oAaUsonor
-	 Yb/mTW9xq3StQI87z488KUlDXH3+nL2Mq8AFNnuT/JF/GUfVTBeBS7+TG+wfnI6Fx4GxN
-	 1bSd8yjs65jb9mSvozlrhtCppOJ0kL8Ayrd4N4ZLDS/NeP8u51txarIZD5crh+S+MJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383712;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=m1jipmCzfHsxClG17eA3xWSfJYg0CvPPZe0cX1HG0/A=;
-	b=ivhDMu9wEP7UaGNFV4yCpLbdq52eHk95XfaRK5qp/PrYvsSQiiu+ZiaoNdEfXeXmUI82
-	 TMsmuP0h2U1cM/Gzt6MCV5HA2Sxz7TmsoEFTyZKRal78xBZkz2fGLmh2LcCfFNsFY9ut9
-	 lQp90X9q7zPkOl0AqzCqYrrqewAq8zxzFwY4ofqQDyNnG5Ir9Bj/mzAHOz8PCCUXLa/Qd
-	 YcjXEVnGcGcGvUPycf/rnRf4sdT/eqHk9Kw7gC6zv79C5Pvo8wgSPyn2sE7x6APGRRO0D
-	 bkCssr1HT5CMbLnFbRq6KfmA67wbSxxXqaf/DdtZnleEEWAedSmr7msd6aKpSIKQAYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="LG7Sw/gh";
-	arc=none smtp.remote-ip=195.10.208.52
-Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.130
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796383723;
+	b=GxFO8LyW3KGzCxTZge1CxuXKWxnRHbW09spSi3TBW5WqidB1L2AIUESl+gZnkjPt8nKd
+	 28o8fNn+W+MiAxQfNSgSocEdyycI0nuXF5OPLHPtipM6khn1t+K+xnqD8Mp1BFddAht6s
+	 jteVZfAxAugjQBpmylsJNYs9n6911SH1dZGUSf8p7B63yI3jcqdvA0aLc/MzvrsEhn10C
+	 zwAnXWsn2VlZ0QXhpEg4Z6P/bcDs3wRMtq5232nblbUWlbRoCcNz/SbNDIQ4DLZcD8Iv6
+	 cYjEMvsvX4fq2rqrpCS08QOI3si6XS4K0U/YI/A6X2pI+uFA4LO0Lc+QYbwPIJcCtmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ALgFqi25Hgz787/zeYRf3a/YzF6pjDSR2HLuw1JvNXE=;
+	b=3e+9Mxg7lqA2O+yY7SViGEeysr5UhAB3U6I7fzhdHcYlkvYWBy5/l4FbbTCnwHa0djlH
+	 ciMAkQ28WtnUoYglhpbV+GjxFD9eq3Rk91nLHz/gFvavnOT6XkX+LAps/tYr436uUNSyt
+	 wGtjz1mUUXb7Ut0ctILbfZT2f99gvQst0ap2j8lBJoXhHpsA4+2wsCz/bg3bBbG9FsZNT
+	 0LT+cOyCyEAOUvFaDZa/dINoZwT1ash8pit5q9ewTkRQovzQvPlTkDt9MGE6a4Es8sd9E
+	 FBSTMSxQRe6xBCNtsikJ2i3Cj8+XfruoTMAXUinPjziyJn+yhWZd0vBU4ECdiWBfNYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ICg/BC56";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7244F606A332;
-	Fri,  4 Dec 2026 11:28:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7244F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FB0606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FB0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LG7Sw/gh
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jgq4P28KyzLmPX;
-	Fri, 04 Dec 2026 12:28:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796383701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m1jipmCzfHsxClG17eA3xWSfJYg0CvPPZe0cX1HG0/A=;
-	b=LG7Sw/ghhLIEwWTk6HM2Tw8vrWOqqACkU0JTGxSCjhWcz34SoanijdnFKkggBC3RE1XySP
-	RxAKGy7VkjOOikYqh8htDDdNWjxCTWvCezBmaa9VD5wd8Ac46RfwXsW5QtLUhRhlaHIlAu
-	d/2sXMaNZqJMBSL775aFVU1n91+BYrmHK0rbW//EiZ/TiKrAub+6x0ZJJRm9vpBE3l1adY
-	zaiTTEigIAIh1VNOYN3zkRGAApefk+yG1TExy8tW50N2kAzHAT4Jsbhr+EeZia1iSRsXqB
-	BUTedWhr7q2YkjVWeaRIabzpFn2M9nGw0Mir0gcymbbggxeCB/bA9ShZh+6jVQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev@vger.kernel.org
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH net-next 2/2] ipv6: allocate the flush serial under each table's lock
-Date: Fri,  4 Dec 2026 12:28:04 +0100
-Message-ID: <97a514831d146250ac95222f55ee5a9334b624d1.1796382778.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796382778.git.ralf@mandelbit.com>
-References: <cover.1796382778.git.ralf@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ICg/BC56
+Received: by mail-oo2-f2.google.com with SMTP id 006d021491bc7-71ad760fdddso169220eaf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:28:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796383722; cv=none;
+        d=google.com; s=arc-20260327;
+        b=I7M7VGJ20FYUo4o+napf3FgpwkYNoNTL6FT5VoaOEUReFJyB7BBbIE4IxIUpu0E/ix
+         cubPriM+meiW3NzxkJjCGYXMIb65w3kYWOkGZDytBNSBO8shTKkUqRvnbp1TD2nF01cE
+         cEIZWaHwViHC/nSPhO8KEFfd2r2AAh+xkHCGw+s/0t4hpK02Gy/wT1qyb1/nV4PiUQte
+         KNr1g1LuVxpYbBtFC4he+ArF1kThWqNBlNgPyIFDTunOjtmkASm875DwaAh36mRoVjB/
+         nDtEOXgjMJoXJ9/nXPmMonTBVSN4UpC8mcuZIDTwYYRHC3hU2IwVDM55gsYPVW8kERJz
+         mvkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ALgFqi25Hgz787/zeYRf3a/YzF6pjDSR2HLuw1JvNXE=;
+        fh=/UmJeic4207IyYbFLWLyag5gg/MrXJz2H+MwvLRb0xY=;
+        b=bfmdj6CuLebQcy5Grq6y4bzjYk5dtP0uj9i7V2xJPJzB2R07EFaHQUsQ7JBRDZpgLi
+         kEt4fm/4v9/wSpgoDSfWZPAAQsJtY3mnotwniRzgSEDdjACaxELFHuY8Tey691Tgapiz
+         n44V0W2Zk+xRMWExYLRcwUOlPUAYgTzOXoG3HFptQ4r4mFja9yv8SkM4XZNCCNXz5sps
+         5vcxlaEdul8YL6GYCrf3YewM/9uNRY+1n7D2yRabZs/mJZisBUcqCvSyrp4BS8PsCQis
+         qjZiGRKzEgdBZsWFtKUpa/bNRWepTd8JhyyuVqcGNVjtCspES9oZfUtD/svnmgzmiMKe
+         /+mg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796383722; x=1796988522; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ALgFqi25Hgz787/zeYRf3a/YzF6pjDSR2HLuw1JvNXE=;
+        b=ICg/BC56q2mJ2dNaY9kfts99YqWAQJHQDU5x5OiXQpI4WtuoD4QlZ08VyL1th0LCs6
+         SqLe1OdR34wPCcsDh3FBKsw6MFskRvakd3k2QUdMI4QE4+87PQKkifsDToJZj9RyLF0f
+         0VMdCeM/j6O4WIz2RO9697UkjGGQEIUTE/ljmYb3wZ4hb94UqV8xl03ufLdf8htkUdHD
+         cPnqA8PLrabzF2eILwJoi1YoPEbAAkE8kid7/2Lydw1GOs7z5oeHKzNcfcuWkJyT1/ty
+         +iacTt4DSoSfmfazK08RY5BGD8kjYxS/p5fy7B5DoX0pUPXNum5cCi6McuNPNaTKzgRE
+         zrMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383722; x=1796988522;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ALgFqi25Hgz787/zeYRf3a/YzF6pjDSR2HLuw1JvNXE=;
+        b=VgYDEQfie8jhQ8xxKtEBP4LWuXgkrX4MbyCyKGjk/bN9F0Utr5RXOXUD31q3xeORYJ
+         njEO8B4lxUGH1WacTHW4ckvrXbnldl8N+WC9bAWlp8Yi+GFZnkLBT5fxe+1Efuws/b23
+         oVV+Ey/T7tPDzxkzHu+5Kcm5BVfHD0D9rXwEXmtIw+GFrm6zYsubwyqAmylQxeoJpJHD
+         YmCQwkGAA4DpM4ls+OdnozJX9TLCcT81TVj3zeFzxn5P1wNjshmFBeZv12JcZ9KGVy1J
+         2wSTIOpsb+0Y/MmeXh5Efo1N9uxyV6MjN4c1k9Dj9odEk8OpabT8ytgqS9qzJcAJMmjn
+         OdCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqk+Ez/TtT7zVuLBV07oaYeQ7QQM89zTi5j7HsWFB3+OOZMI4OnssVAb1+T9axGN8VAbHQCJAwqM6QflI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PTqjDFbE/0zlpOyPrvfvdC/qBKd7wSOH6x8kDnNdMzmh32b5i
+	gOTi2W61KMQyT1CCLbsTILpCY9cRBeg9X6WAsw63R0E/N4Xgwdi70KqLKivPamET2sFa7C6PbvG
+	mi29ZNAmq3rFAYf1h5DSB0s42zY7nYHU=
+X-Gm-Gg: AZFdTZdkInmFcudtl8Qe0sRf72gtlPRjsqJ3Riy0RpMHN0B4na2CPb8Y8teUGicw+FJ
+	sevwAsTVdaQKRSbYWRp/9B4rWb23LUnYFsfCUnSqilJc/cSj5NDoVPMYZpyECWvshC5IUR9AnmV
+	1r1KYy58foCf4F1F7FD6LH1ryYafAzPMz6p+35Z9mDQmh5cBRqhk2kzS6haELTnnF43qrBzTkpH
+	apAlePpWj1w1a9oTUdf0eB2Q7M9W2i/2BTzwZyOtJoz6iM4NgVneAACO+B5LnQ+3CWK3PDdMZbX
+	lrLXSxngI8nS3YjZnCNNFvOFOZPhgZWv45B1fRc+CfCGMG2YUrIagBXndKH9eOPvg2DQOvtAGW+
+	m4RIiR+daXBPGGOV9s5tLq8Eb9D6QvNGQkEn3EI16hWv/IzVBg66sQ7Fzh+Scap4Zz1jEh9Widw
+	StQktJJD/Bk2Pm0sPBGFW2Ogbxei9kgtJqA9jVEVPOLG18htesQ3to
+X-Received: by 2002:a05:6820:1518:b0:716:c04a:4771 with SMTP id
+ 006d021491bc7-71bf203da86mr1309812eaf.24.1796383722131; Fri, 04 Dec 2026
+ 03:28:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,72 +104,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jgq4P28KyzLmPX
+References: <20261120103753.56194-1-dennylin0707@gmail.com>
+In-Reply-To: <20261120103753.56194-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 4 Dec 2026 03:28:31 -0800
+X-Gm-Features: Aa3M54qByUkK8aVzy65aOgiTj4w54IU5tZ2Q0fSKf4emd4w-yMY7gjZIF8OJqV0
+Message-ID: <CAGEkeHfzmbaS8MHt3gc-f2VLnxStYLZwvan_q5onWJCgYVGHVA@mail.gmail.com>
+Subject: Re: [PATCH v2] dmaengine: qcom: hidma: avoid world-writable channel
+ sysfs files
+To: okaya@kernel.org, vkoul@kernel.org
+Cc: Frank.Li@kernel.org, andy.shevchenko@gmail.com, 
+	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
+	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Frank Li <Frank.Li@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
 
-fib6_flush_trees allocates one serial and then walks the tables with
-__fib6_clean_all, which takes each table's tb6_lock in turn. A route
-change in a table the walk has not reached yet stamps its nodes with a
-newer serial, which the walk then overwrites with the older one, so the
-node's serial goes backwards.
+On Fri, Nov 20, 2026 at 2:37 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> hidma_mgmt_init_sys() creates the per-channel priority and weight
+> attributes with S_IRUGO | S_IWUGO, so any local user can write them.
+> A write stores the new value and calls hidma_mgmt_setup(), which
+> programs it into the channel's QoS register.
 
-Allocate a fresh serial for each table once its tb6_lock is held, so
-that no writer can stamp a newer serial in that table before the walk
-does.
+Vinod, gentle ping. This has Frank's Reviewed-by, and it still applies
+cleanly to dmaengine next. Could this be picked up?
 
-This is a preparation for validating dsts by comparing serials by age,
-which needs node serials never to go backwards.
-
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
----
- net/ipv6/ip6_fib.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index c2ed54d39f9d..7a31490890d3 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -139,6 +139,8 @@ static int fib6_new_sernum(struct net *net)
- 
- enum {
- 	FIB6_NO_SERNUM_CHANGE = 0,
-+	/* A fresh serial for each table, allocated under its tb6_lock */
-+	FIB6_NEW_SERNUM = -1,
- };
- 
- void fib6_update_sernum(struct net *net, struct fib6_info *f6i)
-@@ -2337,6 +2339,7 @@ static void __fib6_clean_all(struct net *net,
- {
- 	struct fib6_table *table;
- 	struct hlist_head *head;
-+	int table_sn = sernum;
- 	unsigned int h;
- 
- 	rcu_read_lock();
-@@ -2344,8 +2347,10 @@ static void __fib6_clean_all(struct net *net,
- 		head = &net->ipv6.fib_table_hash[h];
- 		hlist_for_each_entry_rcu(table, head, tb6_hlist) {
- 			spin_lock_bh(&table->tb6_lock);
--			fib6_clean_tree(net, &table->tb6_root,
--					func, sernum, arg, skip_notify);
-+			if (sernum == FIB6_NEW_SERNUM)
-+				table_sn = fib6_new_sernum(net);
-+			fib6_clean_tree(net, &table->tb6_root, func,
-+					table_sn, arg, skip_notify);
- 			spin_unlock_bh(&table->tb6_lock);
- 		}
- 	}
-@@ -2367,9 +2372,7 @@ void fib6_clean_all_skip_notify(struct net *net,
- 
- static void fib6_flush_trees(struct net *net)
- {
--	int new_sernum = fib6_new_sernum(net);
--
--	__fib6_clean_all(net, NULL, new_sernum, NULL, false);
-+	__fib6_clean_all(net, NULL, FIB6_NEW_SERNUM, NULL, false);
- }
- 
- /*
--- 
-2.56.1
-
+Thanks,
+Hungyu
