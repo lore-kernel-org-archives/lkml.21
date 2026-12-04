@@ -1,141 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415577;
-	b=ysGRjZQyphFA4kkljnyQYphFksNubIK9Kox2pWEPskFIce0S+y/wmrg/RPJdO3ZO0zib
-	 VFEaMc+iA+AF1xcCMLvmBRo9thOhhYcT+vrpdVeZldPNHTG0lLdIQ/MnOvVoWcSbM01p4
-	 y85Kq5fpZGiY6bdfrhRvNXxujh22GjsdRQYglYaV/wBoMsc6I/EwLYQ0/9zXClMAIy7OY
-	 /cKqB9KlhESjTWWVXV6UfMsIR4Z32OZl992nLlOW3b9gSaIYXCyb0EJO/eRyMhz2YGenx
-	 uFFi/8+NybTz//cmzGc2lYvPEbThtKvlrbIZQXZvlMbIh3dYVKxL3l1J86BAYafE+lQ==
+	t=1796415584;
+	b=I8Ziin6UEnN75Y7VPznKZuqHeZEwIEd8nKUrrfYnFLVzMt7Hq3et/zIAqWAmyWcaIbrJ
+	 gJDbFkUnmOSSsa/FBuRBbmaQJDnWSrpePtz4pZGncNIJOHJE1Ts9syTBOP+053v6TDoBj
+	 C6JK5vyMjyPsRuN7aeJZ2VNrgHjlgPXPEWeENwU/Jli5bISXkP11OrrX8Noglmu0y2fCQ
+	 UMYpdyIvBNdOiUaB6BepY4OZX+Cg3VV4hf4W3Z4sUnn7YKs4w5bm+LVsmK/1WlnJr9BUD
+	 9cASUibcWqmvB+h7rA3DOCV2I9iymhnyBWG8EHZn5rxTTjhCv3ZifJ//gzr9UaECuEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415577;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=PoWW3AJqaZeMwRP3Zgu6RZUhxtc2964Qp3VzM/JioxM=;
-	b=bRwLnPS8bMo7qh/5yVcpz0lck2ACZWQQN8ggYiqiMSzKfA3RyOV/dX9FhQsqEyvPm2Oj
-	 BsgWtHlR7YZG7ZIoiFDOKhHC0TbNc5f0RaY3MYEaCO29FkRKoSiuilJgmx6Yge2LVM0jt
-	 1Ut7S0O6hLvoFScZ8jcmpA4nmy2scez19Xn+AAne4hqoWj0/lolWTxQxR+Tk0uZbEWRvX
-	 vb3w8pDQsEipE5ws3ANHuE543eccjyHLNz5YnqbbPyWQtfXRqrZFDmewvfJ1utNoJbx5T
-	 4MwgWFnPJYDFq7ewUuz2KL39zQaa0XJk+n5EiDHeVUW/NCK/8RN/J6N0qbZtNW7G6aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=w7ZUG4Zjdh7CYhPlx+AD79yJp4e0pZFEl3ZERG4+rOU=;
+	b=b9+CyjK0f3EQhOzmC7uOvmnYost/nWqKyIH2Zw1tLwvTEtgISzIfENpd0BNM+CTArDrt
+	 TR11gtEvsN70fEKECWtLe0td3VW6krwa5lW5nhulGmVNuBmwtj0iimr0t2NsYTbTQVRgk
+	 jxBeFxPZpps9Ge0VNDE+y5IuGeK3a1QRToWKOZOuW5wNhsDvMZN8v3dr4sH2qmLyGNUFF
+	 SLYMS1Cn+jmE9CQynQHMu6bgQciICaXx+5Bk+TiP1XIFtnRGt26yzYsccJrPfqFDbS835
+	 o9+3YmEzZxNmSXHVTzp9CNzF8EYhVpTwJCpp1zHnYSJp7HmZ361tggthc21VlNmYzLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eCWYy4PT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JIIDQUou;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UJlFNX7x;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E609606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E609606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEDF606A333
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEDF606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eCWYy4PT;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JIIDQUou
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796415576;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PoWW3AJqaZeMwRP3Zgu6RZUhxtc2964Qp3VzM/JioxM=;
-	b=eCWYy4PTeOMwWKXsAq2N4eJJhVClb6/Sx0QBzfsFgiU0UDtIYl9uiNPdxlBp4kSdeZ0xUQ
-	gdv2GVNLYXMhdQ8exzgXmZembBvGT/SW6DAxBE1nk8ZWLmNkWeuHmtabcwtIuxzGyeRHfT
-	QnUvsIWVjIe76X2IjaCu4wkLvaRXeho=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-619-9ugKWkmeMpq1fmTr2ka9rQ-1; Fri, 4 Dec 2026 20:19:34 +0000
-X-MC-Unique: 9ugKWkmeMpq1fmTr2ka9rQ-1
-X-Mimecast-MFC-AGG-ID: 9ugKWkmeMpq1fmTr2ka9rQ_1796415573
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb68d624baso11803425e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:19:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=UJlFNX7x
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8a72cead747so3400487b3.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:19:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796415573; x=1797020373; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PoWW3AJqaZeMwRP3Zgu6RZUhxtc2964Qp3VzM/JioxM=;
-        b=JIIDQUouDvowaklYW5pJYUhya6e9ycaRqL/UF7F0lhv4OVvi9oLt94YuqOxEWIjiVh
-         ZosqeYLpRBK9kFxc8evtxwxOE+yuO7VNxWYeM/ddGqC47aEhRwGNUqnnFnQODiSDeC3q
-         zeSndIehd546usagxXyLNq72fK+AboE1drZqzRtzcYxptWJ2+Sfhrdpke/ulAFHZ+/MW
-         N/IQqxq2MHa3UD5STnQfYev79E4yjsRGIKDCP8uq02oYmxW3dp0ZAOJEs6qvhCSxX9ht
-         VW74vciB8DEBuSs1JPmPp+2SLfSLNU607vKsl7naHQwFxOOOiSj8fXqQSQJX1a+JfiHd
-         KKRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415573; x=1797020373;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1796415583; x=1797020383; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PoWW3AJqaZeMwRP3Zgu6RZUhxtc2964Qp3VzM/JioxM=;
-        b=pllTm8ne/zg4wHfByhTgNBjTMv5kW2NLpVuHXI/6NjzjNVltTe+dUZjts/sJ8QtLQR
-         GZIN72It7BhwlxG2XjsaH4SEmrt1IesX0PKZyTXFtNDz0AR833Q6nPz3XXBUfI4RCNb7
-         qsHrfQgrQ7YUtJo0RiMqoe7ZaSFxSlYvz74ASCnp7qnHenZ+t5tG5YgdHiryYPyGwga+
-         WTFhyrjiHv18GMIYuX2zJBrCRseyYN0SdkIu7SI5iP27JEr/Q4ZXWXUOjw4tRJhh5a31
-         XOMHyY8JlAVcIpq44uLGsDUj0F+7AD0174Bs4nUHZ4gY7FI63QfhyMfzgE8sCB7mzrQ4
-         rLxQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOThbVL/23duIQx2LnSk9DQ+5gF3UW4l5OqOBy1r4T8O4eo/k4KKuLbIf0DYkevxoixTBYCMAKv5+yFz8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aCeDp21lAvhI/doM0kKvXQbjXm9ua5WUhiM9mvMzZ+a5n1vqy
-	Rmvg4gZnwBJaYnvDmPyEjzPmJBuRMInADQoLJOT3HyDjpP46eAKXEFT2PVcEirdj0Cpq1OeM/ym
-	QsJDB21WGSUViQDdT3sYi55JCyAGTnSgtyMbJ7dRKlzwO2V9fvLQtUX7XFQt0hMiEtQ==
-X-Gm-Gg: AZFdTZcVvjPx+aFp53BvKUpKQGU0A/b+PFCooZ7/twUdY+qH/6Kv2PTsAeoKK7Dka8w
-	mJ7mTi0zn59Axdqpe9Na+i9Fg1vaEOQOoYJTwbvLR3LPG9qaBOiVTcj2T+csrat1lvuUKlMqVhm
-	zofOWgb6y4D4zdFYK6j4f9L63Mef1FkuycYCiZzGPz4v8I0nmfeRzIx3L7seyC4yzh1yKAewjfi
-	YXPAuX0MHgfWLh/6/td2lxBGAt/ils9ne8PVg8BiNsdNJWvifG7GdCxXSniPDWqusu7x8X32GgD
-	QJ1VhIda/YU0RaoK0aYrY0v9ck3FggG0EiyqWmPigzsTOfmMhdGNhtdshZ4czftzrRx5+mXDdpD
-	JsZVFShZUwPd2+Z8LrOuxraNBs6KwZHDPvdFmpZVNGX6ChpWZcnbO/zYk1+WZzXmhekuM8jEK/E
-	bLdl/5zc2/Q3ZNpqv9zTLWUJvSb6bKoAMpCg==
-X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr60664905e9.16.1796415573180;
-        Fri, 04 Dec 2026 12:19:33 -0800 (PST)
-X-Received: by 2002:a05:600c:8b64:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bbeb89563bmr60664695e9.16.1796415572869;
-        Fri, 04 Dec 2026 12:19:32 -0800 (PST)
-Received: from vschneid-thinkpadt14sgen2i.remote.csb (213-44-135-146.abo.bbox.fr. [213.44.135.146])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm7059447f8f.7.2026.12.04.12.19.30
+        bh=w7ZUG4Zjdh7CYhPlx+AD79yJp4e0pZFEl3ZERG4+rOU=;
+        b=UJlFNX7xFnj9mnQQz4wXZm0P0osH5nK/vGr6e+C2uFA5nH7tTKr9iZs69XG9e8fZQa
+         Os5WAF9hOgDq6gdoewuObIBZvWe7MKMZjjxLgzIbCMuJfNaTdynED7bajr3I9IaelYWk
+         1GUvN8PwdjRkBg/QZm0sKXPDvpLy8a1086GYk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796415583; x=1797020383;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w7ZUG4Zjdh7CYhPlx+AD79yJp4e0pZFEl3ZERG4+rOU=;
+        b=wxpVKnryQ38+x5jo6PnGE3yq4IWX2mYlI5YFlI3qkF+lSzbpwREMCfr5Mim4DAI3Rd
+         zN/6poKWkjoCqkdZKougGELcPLpGYfA4UKY/VORX6EHj4QwSQ6scvwqQXWmb9sfSmoHC
+         uZbz7yWtpJErUhrccshWXPrJLCPJee0ASNE25uPE/3yIlhxALqlrK2+Y1sQFLKpPisLF
+         aawjBk4BlKUfu7jaEEjA0xD4GWTkpPoKI41yE1gsWlFgRO5C0MKwWnc5Cv2wNM6Qgfm0
+         5EfdADLQrzZ5HLDlQrD2Q5DJ798DA7r0zAIeAxzqvAg3oWDOi4JZfz6ndN1oIrL5epUS
+         YqJw==
+X-Forwarded-Encrypted: i=1; AL+hErHr1wJ8xP7nDCWpK33zRGyOHIpVNY23JdzcaY1Nw4j1DwnpnpGrYpHMQ6axfyaiD8jN2TgmBLGNtGzELCo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEU0Q+/7M4trSEqz3SYQB0Oq+JXpsFV0/U3zgcqNetBX0Zy8eUP
+	dSAVeU5NRc0iwW+WPaLzt2avkkvItTPiy5p2gUtVaFGkGJW25YqlIPrj7V98eHlb0LI=
+X-Gm-Gg: AZFdTZczCfsY5BAzQd7i/88QUpWbmS9TCYxMBlI9mDKuPsAlxR6ev2mtLFvFd+BQzmu
+	NbadKRa+TBKuIP+U1pgdxvwewP+/IPDlfVaKwvfbNjPvzS7suH0VukwYzz/UlxoVak7HxL2z/ay
+	YHYcl7aIMHZUNip95/A9gc545BSHyRebdKJmDAFOt1XCK/+AeKiDxX67pbIaIS7BhDgxK+9SIfU
+	YQIHVw/cdVZAQxvMnWg6mxIZXH2Tcw0jaEXo9FY2TZLrDvvE1qcUkGXXCS50Y3Syb4zdNotJMt2
+	ZCd7yYn74hAvPshrtiZvJ/Fv/LqLyqozR+ar8xofbAA9wFh3AcKWv1Aa6QEtsudIRAPHhhgjvua
+	jSscd5obLnQ6Tz20vcizSnmdoa1kfBpgXzGJMVmax3MEhOX7x94EovZ+ijhzh/LyxKr+j/QDBHj
+	NzEpP8p9a1kvaQULSUMUm8StwCWpVt6D5OWrp5D4P9rjY67jsOJyMbJzDnbKVaOai2eAkGCmQbz
+	LUZR/RhSi1E1R9rONr9+wkNaeEQQykcTWNy+XtNLm/yIsGqQs6Na0kE9/0TiNc5ALaEsnvkc4j7
+	qA7Y2FQtyQuFT+hAnU80lXyXpluAYFTUkbOQ3WgBxmIRkBw0vsEPozmclQav+Y2lw4J+8ORAu7E
+	TPBINa2ZwEBe/vOlPkrQ0LKwEq4bwCcNaObXcllFdJMgTMEbQu4fBd+L3+MP2uI+x9jQbeJdCH0
+	KWqbQQE1WFKBxIVdqqqNsoPDEEwImnplIrsDtHtgMxF6pElMliv1sjECYj/TrkMAYiAWuvOic9e
+	7J+f4p+vD1NjpuS/S1hb1A=
+X-Received: by 2002:a05:690c:698c:b0:8b4:c1ef:7a62 with SMTP id 00721157ae682-8b660d910eamr14381187b3.49.1796415583109;
+        Fri, 04 Dec 2026 12:19:43 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e12321sm13869297b3.44.2026.12.04.12.19.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:19:32 -0800 (PST)
-From: Valentin Schneider <vschneid@redhat.com>
-To: Andy Lutomirski <luto@kernel.org>, Linux Kernel Mailing List
- <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, the arch/x86
- maintainers <x86@kernel.org>
-Cc: Thomas Gleixner <tglx@linutronix.de>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, "Peter Zijlstra (Intel)"
- <peterz@infradead.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, Josh
- Poimboeuf <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd
- Bergmann <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul
- E. McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Steven
- Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, Sami
- Tolvanen <samitolvanen@google.com>, "David S. Miller"
- <davem@davemloft.net>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel
- Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>,
- Boqun Feng <boqun.feng@gmail.com>, Uladzislau Rezki <urezki@gmail.com>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Mel Gorman
- <mgorman@suse.de>, Andrew Morton <akpm@linux-foundation.org>, Masahiro
- Yamada <masahiroy@kernel.org>, Han Shen <shenhan@google.com>, Rik van Riel
- <riel@surriel.com>, Jann Horn <jannh@google.com>, Dan Carpenter
- <dan.carpenter@linaro.org>, Oleg Nesterov <oleg@redhat.com>, Juri Lelli
- <juri.lelli@redhat.com>, Clark Williams <williams@redhat.com>, Tomas
- Glozar <tglozar@redhat.com>, Yair Podemsky <ypodemsk@redhat.com>, Marcelo
- Tosatti <mtosatti@redhat.com>, Daniel Wagner <dwagner@suse.de>, Petr
- Tesarik <ptesarik@suse.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Dan
- Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung Vincent Chiu
- <pak-hung.chiu@qube-rt.com>, Linus Torvalds <torvalds@linuxfoundation.org>
-Subject: Re: Exact context tracking (Re: [PATCH v10 00/10] x86: Quiesce
- text_poke() IPIs)
-In-Reply-To: <306681de-7c6b-4a04-bbf8-5a1e2d30cf6f@app.fastmail.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
- <0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
- <xhsmhecc1ntib.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
- <35f7bf0d-651a-4d90-b0af-b4daa53f1f8a@app.fastmail.com>
- <xhsmh5wxcnetm.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
- <f41e27af-8db1-4ac9-a4e9-d25c5daa3b33@app.fastmail.com>
- <306681de-7c6b-4a04-bbf8-5a1e2d30cf6f@app.fastmail.com>
-Date: Fri, 04 Dec 2026 21:19:30 +0100
-Message-ID: <xhsmhecbwssrx.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+        Fri, 04 Dec 2026 12:19:42 -0800 (PST)
+Date: Fri, 04 Dec 2026 12:19:40 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Suseendran Bhaskaran <suseendranb@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>, Dan Williams <djbw@kernel.org>,
+	David Hildenbrand <david@kernel.org>, Alexander Graf <graf@amazon.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Changyuan Lyu <changyuanl@google.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>,
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>,
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+	x86@kernel.org
+Subject: Re: [RFC PATCH 01/11] mm/cma: clamp multi-range search to 4G and
+	honor memblock flags
+In-Reply-To: <20261202001946.1226273-2-suseendranb@google.com>
+References: <20261202001946.1226273-1-suseendranb@google.com>
+	<20261202001946.1226273-2-suseendranb@google.com>
+Message-ID: <axMgXKkaFfD7OKoG@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -145,23 +119,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On 03/12/26 21:11, Andy Lutomirski wrote:
-> Anyone want to try this?  Valentin?  This is a big project.  Also, Valentin, there is a lot in here that needs to be dealt with one way or another in any scheme that defers kernel TLB flushes or text_poke serialization.
->
+Hi Suseendran,
 
-Heh, I need to digest all of that; some of it sounds like what I already
-had in the context_tracking version of this.
+Suseendran Bhaskaran writes:
+>It also passes MEMBLOCK_NONE to for_each_free_mem_range() instead of
+>choose_memblock_flags(). On KHO boots, hugetlb_cma_reserve() runs in
+>mm_core_init_early() while kho_noprsrv_only is active and before
+>kho_memory_init() reserves preserved pages in memblock.reserved, so
+>ignoring choose_memblock_flags() can place multi-range CMA areas directly
+>over KHO preserved memory.
 
-Wrt tracking deferred work, playing with the CR3 RMW sequence has made me
-really appreciate having a single, unified & idempotent sequence. You don't
-have to track anything, you don't have to care about nested NMIs, you just
-execute the same thing every time you enter the kernel.
+This looks great, and I tested and the behaviour is much better,
+thanks. As an aside, I'm about to post an RFC series which allocates
+the hugetlb_cma area the same way as boot-time HugeTLB pages, so that
+KHO doesn't count it when sizing bootmem. A side effect is that if
+the next kernel can't fit the area in a single range outside bootmem,
+it goes to the multi-range fallback instead of taking a range inside
+bootmem. So that series makes this walk easier to hit after a KHO kexec,
+and it can't go in without this fixed.
 
-Yes it's expensive, but if it's limited to NOHZ_FULL CPUs then who cares.
+>Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
+>Fixes: d59f43b57480 ("memblock: add support for scratch memory")
 
-So yeah I'm going back to fiddling with context_tracking, but it'll be a
-bit different than last time.
+The 4 GiB part of this has since been fixed by Mike's "mm/cma: fix
+handling of free ranges that cross 4G for multi-range areas" [0], which
+is in mm-new now, so this patch no longer applies there. That also did
+the #ifdef CONFIG_PHYS_ADDR_T_64BIT change, so what's left is the
+memblock flags and the wraparound check below. With the 4 GiB part gone,
+c009da4258f9 is no longer what's being fixed. The flags part goes back
+to d59f43b57480, since the multi-range walk already used MEMBLOCK_NONE
+before free memory in memblock could hold preserved pages.
 
-> --Andy
+>+		orig_start = max_t(phys_addr_t, start, SZ_4G);
+>+		start = ALIGN(orig_start, align);
+>+		if (start < orig_start || start >= end)
+
+I don't think the wraparound can happen. For ALIGN() to wrap, a free
+range would have to start within align of the top of phys_addr_t, and
+memblock memory is nowhere near there. __memblock_find_range_bottom_up()
+does the same round_up() without such a check, so I'd just drop it.
+
+Perhaps you could send the flags fix by itself as a separate patch as
+you offered in the cover letter? That would selfishly make my life a
+lot easier, since then I can base my series on that.
+
+Thanks!
+
+Chris
+
+[0]: https://lore.kernel.org/r/20261202113910.1412130-1-rppt@kernel.org
