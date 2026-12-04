@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364194;
-	b=qBPYldyqa1R1Aph3ywMVs7NgjE6oiX+wBDvtxEUM5p9Ukgu4VROk1SrqVaEA1BGmgMoq
-	 z8DN3nicCC66mO8qtlGo9LNfrC6zUiZy/ZCFTcrOiCxWooVUsCg+qE4s8xWowuQDg1JOG
-	 iMwp/I5nMh6FDvvg5ISlwbhYxl8XLF/vL/1czcd6+gVAhd4HfOU/+cN1nqA+PXRW5Z9Mg
-	 twQqkEnpiqj8IvE+wxfRpQ4k/yDt/migN6RXtiGVS7LtK3EIpNZ3SdX9/HAR+2RZGm/we
-	 m6kbujCjRWQ7SJU/a0G9YD2esqFpRPBYCCxDyWJayY45Ya5/RCOKwJdN+LO82Sav0qA==
+	t=1796364190;
+	b=ENNB0Zkg3J85V9TbF+crQGX9RMqx4WJsV+6aj8kbQDu8o1A2bveqYiS+PUNEjxoABs6V
+	 qoXIjBrPLwpTV/chksUk55LTFuIQrlp6sTz83+OywpShLINWlbYp/dh68QkkghL1S82nH
+	 zWP329A2Qw3mYWUOuH8LtUaeSP775C0HYnR/PaU4h4rTrfbXC07thHEW8B+DV8uR5EDA7
+	 z+ANqb0NnzOo+AGVfPBKm/U7cL9OH3taXkaKHf4VbdWK81iXdU2GJO9REp/C18by9FbWg
+	 kZqzcJPlRy06S4SuYMTEWS7rqPzRnyHmn+K2jVhrJEG2i7mUDzuyU3h78G5+P/l6lTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364194;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Newsgroups;
-	bh=X+D3t9WuMRMLAmqi0MUOtY4fJ+G9J8VgOtI4J+h2Y1c=;
-	b=jq0bO1FCvBhlDZBFm1mb77BDmo39ftvO096HxLmvaCroEGk4dlwW/PZoEtgIqJd5W2hm
-	 sBRs7wtK86K/zmz8dsdURbygvtfpAURLbZfjyZvpK7q6j+P3tvR2KULfAC94L36laJf8a
-	 uBdeyHAIDeUobb87AqFS6VzuIi3p0JHkZKdzQt6ys8U8J7vkdfLbZ4deKpv8vggTPcJQj
-	 LvVEaVz1NPxV47skIh2pRvUQlsedk3Cm5YkzqupZ6Hv7AD6GeOHenXgiVO1Zi5fjqWWs8
-	 Ulg89/6n+S2S20IVKM3FqpmPjFDyuKg1K5Xh42XXJlMA7DWbrTcdTiqUuLPppui6UbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364190;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=WX/rGPcAgudMwxFn96We2ERFqu6dTG3OI0+0qZDt+Tg=;
+	b=4LLko5CmRANieH+b26qS/FNeGVXmfdp/Ah8deHCxoOEVxlYozmrSeeQ0B8Ussgf1Rw31
+	 KD3oQjY2BDEywVCJ89FPbe2X+z3DgyV6fktPHlOACZOjDEmFS1SHxOJhYTuS/IosGSavv
+	 r7ocjOs+hfy3ejUe16EoQ85I2Wvv/XJ9W6sDZMAe/JijyW0yi+rmoG4PF2kXx9seUafKR
+	 YwvkTkHdOHe5PekBJ6E/+nK0fbAveqS6FZNDO3HcNFIlXcZDkZpSE/l4FKkfmy0Cef+0O
+	 3AbsFbfnoRojzTXW2kUfGXL/t6UfmNiB0DWmD3/0lWNO3XzEIRCq/MAZyqDG9gdEPvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=GcVz04TA;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wJWb3iNC;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3516D606A32D;
-	Fri,  4 Dec 2026 06:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3516D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7029D606A32F;
+	Fri,  4 Dec 2026 06:03:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7029D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=GcVz04TA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
-	content-type:references:reply-to;
-	bh=X+D3t9WuMRMLAmqi0MUOtY4fJ+G9J8VgOtI4J+h2Y1c=; b=GcVz04TAkdXiXjlr9B1yFt1IDJ
-	JEnKP0coEzwF5mTlwcJaKclXWnl/bPGCvnXLSUgGpafgola9L9JJ63B/L9AwfD3HarPH8SIZq7Ht7
-	Sc0Wval3apONLKmp9Ky/3x2DM154qZNCQJN4Xy5bYYEHcJzNeqPTTfguQVzV/TTaR3ykBEvw28kMQ
-	AG6PGYdsadKvD9gttbV3nob1pHZEFatOtJOAgFQ0+GnU9OppYfVkZSQGS1UukIFukjo+YAThUJV7k
-	Rd8rj49PkJqNarrRdwrp1R0DPXmZ4TQlOjtRBOkwYi95L4s/mfseTz976RK1Vk1gZVF76Z/QVrS5N
-	6bZU1inQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMNy-00000005F6x-2Ht0;
-	Fri, 04 Dec 2026 14:03:11 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:03:10 +0800
-Date: Fri, 4 Dec 2026 14:03:10 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: shyckless@gmail.com
-Cc: ashish.kalra@amd.com, john.allen@amd.com, thomas.lendacky@amd.com,
-	linux-kernel@vger.kernel.org, linux-crypto@vger.kernel.org
-Subject: Re: [PATCH] crypto: ccp: Require a writable file for SNP_COMMIT
-Message-ID: <axJXnl9A5MI-KS7Q@gondor.apana.org.au>
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=wJWb3iNC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796364123;
+	bh=WX/rGPcAgudMwxFn96We2ERFqu6dTG3OI0+0qZDt+Tg=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=wJWb3iNCViPVI3sHLR/7da1bQ7AaGMZDdxcoIOaK/UYIZjj2US1Z+adh/56jlgmoa
+	 6lYXRNtz44uAuhczQISHIXkPUSunS9yVy+Rie33rnfx05Zdd4uK9u0xbIsrMpoJ8tD
+	 S+FkhnzROJRXWJxrGliCMlqydNN3WtN3LIJwMxsQ=
+X-QQ-mid: esmtpgz13t1796364122t3982262e
+X-QQ-Originating-IP: ZdXTIupR8NHKSMIZgnDJz8BsevDgeLeh59MFzZlhkQU=
+Received: from = ( [183.48.244.222])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 14:01:59 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5743493020452660379
+EX-QQ-RecipientCnt: 18
+From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Date: Fri, 04 Dec 2026 06:01:35 +0000
+Subject: [PATCH v5 5/5] MAINTAINERS: Add entry for SpacemiT timer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,50 +63,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118-ccp-sev-v1-1-76894536031f@gmail.com>
-X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-spacemit-soc-timer-v5-5-c863b6ffc645@linux.spacemit.com>
+References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
+In-Reply-To: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=896;
+ i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
+ bh=JFB+ADNoy1EOzitKWB71dWZr9eVlaWb5pgrLhSxP8c0=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNlC4bY3y7LCrIWUSx/2SOyt3L6/6MtBcxf3B9N4u93Zc
+ m3eMCV2lLIwiHExyIopsnQ/4NlW4BNlWyBQ6Aszh5UJZAgDF6cATEStlpHhXmm6yYVNSp7vVr8u
+ 32NRnPo7kvPmy73P7Ry3L5lzstf+BiPDjq+GXz91BG1akK1+KDngX8MfB6kZ7gs7IlLyNm2+lsT
+ ICgA=
+X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
+ fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: NyTsQ4JOu2J2Ac6lHAqFDOgMxFwf8Kg5bed7F5M7Vq+oBsZHDXZ3pbgw
+	41hGEYebPcMcta7ovDItckVEAq23YqUGQP6wczRipdZ530Qni/BiN36zMXororqGLtZakY3
+	Tr8fMBpxwJN819df52rsaoI2v92gasjX+oCj8eFT8YX4zsaxtp3REOuweMKJ95zQFV/V1/6
+	NOqK2b82wCpmZ/VuM1blZ5XhmcZ2P2/vFjvEd4fnEmksI2ivXWzAKxfwliyhWwQoP6gzEXG
+	khGrpTH1kfHJDL9RAgkhzQIPmtA9ZX4CssJf8UGWV9xK2LzPvHR36Dz0SW4rq8W4nNVtK7K
+	EheCqBFiWR5jp4/2a0fSsWjFEkZhNW0zuN19ppipbnpOO9SGFOvZKxvswubwBsiWj4JMEy2
+	fuQjiWKvZ5HTXoybeTfxbk2MWYRBHeRn6BSSJBePxPWvW6p/rzbR0/cGdXjWjKZUY2Bb4O9
+	rz+NAAUEK2UGMrf32+BsPJx3HL6OJv2P2KD+VpK5x6suHgVR4blchY/jP77yQ7Pvk8qfvpF
+	3AGMXrddPjdDnMqAlxohAxMkJ1Tfgf0/Bv0GLm7NDJFfhxDYTaMpcJvoqAlHgOPyKzC/0iw
+	X/XvluntFL3gl5pfxGANlBIlzw7GmN1YdI+oLumxOFKiCBeIfXb1kx4mr4ehll7AdorbDtL
+	rwyUrFXKPIEjuYvXV9C/T10dErN6otRsPMIiJ860K3ZOEqh+jJlPHmlDGplxGdIq+mRCRQ0
+	KagR86Xpwkrr+/3h99VWymn8CsQPD3j/4NwD3GEFlmGdSNbSbdmdt4VP8FqAM22kPt3YPip
+	vfsYWxRFcRTad6Zv2YRZ/mXJeJmq96isIun7ha7t2x31CMXg2FoCgUJSqbvaGURir2TN/P6
+	+1o8C1TMtH6/WZ7Ttkg8djHI9jteZymwjSgortDotjxyt5daZQn4PiTS39iqvHzuKPuH7WZ
+	yOsRat9WC9vTQUg2X4Ayjxb7YBPXMVBnbxMua8fpa8wQGf2fKl9mCuhlp2b9uZh8P39XMa+
+	kNCWtdJPl1EGDMTZDZge6xwzoZ9IBAhN/n8N1YmvIRUBqFq044B0/kOOQ7VCJahiLStFkKI
+	eB6I6+B9xcrUpCNBAd57WYpffUBklx+yOqLBpX72urC2WgXtrB6wdU=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> sev_ioctl() works out whether the file was opened for writing and passes
-> that down to every command that changes platform state:
-> 
->        bool writable = file->f_mode & FMODE_WRITE;
->        ...
->        case SNP_SET_CONFIG:
->                ret = sev_ioctl_do_snp_set_config(&input, writable);
-> 
-> SNP_COMMIT is the exception. sev_ioctl_do_snp_commit() takes no writable
-> argument and runs SEV_CMD_SNP_COMMIT unconditionally, so a process that
-> opened /dev/sev read-only can still commit the SNP firmware version.
-> Committing the current firmware updates the committed version and the
-> reported TCB, and prevents rolling back to a previously committed
-> firmware version -- the kind of state change the FMODE_WRITE check
-> exists to gate.
-> 
-> Pass writable to sev_ioctl_do_snp_commit() and reject the command with
-> -EPERM on a read-only file, like the other state-changing commands
-> (reset, PEK/PDH gen, PEK import, SNP_SET_CONFIG, VLEK_LOAD).
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: fad133c79afa ("crypto: ccp: Add the SNP_COMMIT command")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Compile tested only (x86_64, W=1 and sparse show no new warnings). I
-> don't have an SEV-SNP platform.
-> ---
-> drivers/crypto/ccp/sev-dev.c | 7 +++++--
-> 1 file changed, 5 insertions(+), 2 deletions(-)
+Add a maintainer entry for the SpacemiT K1/K3 timer binding and
+clocksource driver.
 
-Patch applied.  Thanks.
+Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+---
+ MAINTAINERS | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..e607e9cb07a0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26372,6 +26372,12 @@ S:	Maintained
+ F:	drivers/reset/spacemit/
+ F:	include/dt-bindings/reset/spacemit,k3-resets.h
+ 
++SPACEMIT TIMER DRIVER
++M:	Troy Mitchell <troy.mitchell@linux.spacemit.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
++F:	drivers/clocksource/timer-spacemit.c
++
+ SPANISH DOCUMENTATION
+ M:	Carlos Bilbao <carlos.bilbao@kernel.org>
+ R:	Avadhut Naik <avadhut.naik@amd.com>
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.56.0
+
