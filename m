@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415123;
-	b=xmbN7MJYtmjIBLqbX6pBB3Ev9rcodUX752oc4kskY2+EbGFqittlVGb+5s8Pg+H3VrHg
-	 ag4BeIIPHaa3sVSxdxxus1EjU4As9WhKFDQ51KoBHp+m1Hqa5lSyHlKbV3gkWWgkeqQjI
-	 fwF1zW/kEJ9rqxkbulivIxRDVHNvGdoHzM2HluxymFm46Bc5v7/iH0ZaDJhofFi5T0XvC
-	 c3NyKjWF+aADoltSxOFkazPteaegB77KN7xLHagvhJrAylD1j9xDLNUpZqLB0TSZ2329A
-	 IM0PXaWFFDu1aQ6vQbT3PAY7qDL5IbYcw9n3XP+j987oJmPgv+LM2p5BFXOyvhd7dtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415123;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.217.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796415135;
+	b=xWKV7VNhsdZQ1702GlyMupmCV5nTJgTb6SC1y/E7C09lr7tGgJl4S6XRswD7gtrjZ915
+	 mHsb17nt3IYo84yy+9Gua39xLdMmiCoFMTLvwsCiQQOcv19IbugPorH9mwCwEIp6Z8S2O
+	 kghaQ0BEJ+8sa5Jd7F2haKvWpVmDb4tPqZewvHKdF1FO3lm+KBnHSWMxgMpAi7oQOLoB6
+	 /4NUm+ZQa0HiKqAmL/OzSb9xE9UQH3/5K0ZRfi0QZ6fLeLBFvc5qwJzliJSryJr8Ji+7/
+	 YdLkNIwMjPg6jKdVwJnGYr625BGXkqqfbJwPZFy7R+ouiailcLpKqDltSmS+h5OVawQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=On5q+gkZsDbLqUTUkQHVABiP/IAaziuPDHbbOJ9z8KQ=;
-	b=BKAoN/rWypsmNljyJkIAZW6BOvR2GWKQjkAj3yvsz5ZFSUY6uaRP8AYG279+MrCIoih7
-	 ZzPUfQpKrxBvd3QDC2aFWG0csWfM2qNXFQg2MrAh9XMplrFLtCHvl9o6XK5OAMWpV0zhq
-	 Q68Zk42e3o5HmbS3bDzIOQRZi3mdUOFeHcyhxIP2xMXlMiV06t7wRbOh/WdFuw6j+dG43
-	 CvIL+68NrRInpwZou5xiiyvpu1yA9SwX68wXE+ymmsh2Ln6VpJAe+uxUZPxGFxZz7sbAo
-	 Lne+/Vk67SaWFIR+AuNx5ltBy5VgmP4jHKNo/vCxh5X23WMg0MAORYMk+n4nyTvLaKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=htZnuk20ZaC2s3xUX+J7QBzAfMSMIf1m1Uk836/GsOc=;
+	b=fz6cuiDfJtuyBAtYOx9AsleWmUbyJnv7VhSUvCX1Qk8l/nwb2y3pmeuU6a93Ofxo9VLN
+	 jYIyYOE8Y6rv1O1+ETWm3zpYEouWRR00/DCl3UZ9pG3tzUoRPiZy4L5m7LyVm94qr/Pla
+	 O7u9W004dE3bHDxzTnAF11c14NSojAM72xbj/RZ/42G9ciP+iAc4Trlz2Cyk6YkpMgURg
+	 xOiUbsdEmf6nB8rKp7c3dV+KpeebazYVSGLYh1bRzXFZ1T11zXNg70z/8iOM26NaDaFJR
+	 lEX/nEMKocA3HlsaGIk1bFRBT3nBQMQ9euJZZGVL9XTBNIYXYEr5Ys78NHuWzCQUahA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gv0hkkgI;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scVA5aM7;
+	arc=fail smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB02606A336
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:12:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB02606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA61606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 20:12:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA61606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gv0hkkgI
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2af4c8d00so701323c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:12:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scVA5aM7
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7d65662077cso735778137.3
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 12:12:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796415134; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vh1rXWenqgCn3aYI1vF7hfICCvnb0xsIwj6caKDCOpLtt5kOcdahj4285WbQU787j4
+         nFAOKgXVoi3dTwAWTF1DItUbkMIS55CJ+VTrwKHEKhJsSdHGe4LLVriDE2vTteYxQBV6
+         /wAvDqavQfJhnu4o70x7vxowbC5QcUPi1RshSVTjUmgpTlCo49ZRnnPzfuaOeHDWb7iW
+         YoQi6zk6wMZoATpKtcGVCKjJ0SO4jk0WVAlGu0z2+PywSIG1BTTK1a6A4AONndOLQ438
+         O6ZOSSqsvRgKNAUF87Cp6rqWhJeLkr4NRKPQmcW21/czlLOR2fbxSxtZF+PRhr7eMEkx
+         mYtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=htZnuk20ZaC2s3xUX+J7QBzAfMSMIf1m1Uk836/GsOc=;
+        fh=JPg2UVCC7Fqg9x84seZs+L417a9uQhotn6nJHHfB4sI=;
+        b=jvTizYNr2+pKuxe/h2NFq2dzjcnuS0K9NnZnWJhbJ8ajVuUyUNx9Fvz16n8P1uzUpQ
+         rTd/670nRB01QqOJyC4LdHr7NY5+MClYFNHCfFV/aYWAZkdXtxLS/KGuojCoXKUq7VCH
+         1GsXFzCKWdnfhoTets5Vi+POLHxjTPdKib+e87KTMiuxMNmLVurlAWO+Z0IXfVJxXn0M
+         KJMLTnN87+/gvGCaPVqrjd/DwU0u5GkizLGXOfVWq7thzx1LoUFOGFqAdT4werb8f0jf
+         wsjdYUXgUoWrisHdhIitRh3x5TAyti3Lq2FX5E18a+ZSwkyvUK8tpS5w6YRqnfvXtmid
+         7ETA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796415123; x=1797019923; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=On5q+gkZsDbLqUTUkQHVABiP/IAaziuPDHbbOJ9z8KQ=;
-        b=Gv0hkkgIUZ7C+lj6oVH+UjEggzz3VUyh6XE+CnZeBJk+iUhMtWGXO9nu5QC4Ia2vJu
-         QsqwuMRcUB1fpPjEDR15slm40SMGJMpg8TQvOxmGvAe8lPba5AIfgSCnC5pC8LoxxuZR
-         beRFwlAumS3MOu9/52z+8SQ22mwHBOmSytWyYKijjKJqKm92icZKDERZS3JaCI3xpDe6
-         wMqAq+uKQeTzfPWtukGvLxVnxywO3b5oJNDTe1uNBhF4Z5C+1VF3ZBu+zdQRlXl6Mu04
-         wuka0Pyv0hfXUbEdCvNRk0EgfgijChEqRcJ9cWb6vg29OG2APUF3cQk/yP9W4PJjhL6M
-         kFsQ==
+        d=gmail.com; s=20260707; t=1796415134; x=1797019934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=htZnuk20ZaC2s3xUX+J7QBzAfMSMIf1m1Uk836/GsOc=;
+        b=scVA5aM7c4ErUTGbw9mJpcY81Ao0uiMGOkyIcfDaMWT8JwpcFZ8njdvhgkLE2LTeYc
+         odasM38XlzKDi8GjTa97Ra3wJJRbqPhULxAYY+hhYgmk1oxrNqCK0UB9VCuVNyFtSMQN
+         +zNblqDgC6MU7LZiOnjcYq78R56WxfK8TqU/zvj7ippUboX+pNKvmtGhqJ1+ANNZGPzh
+         wyhsLZ9c69mHaTiskgwAs5VAxuqdHRfF6sNzn7P9XYyAVnz8Pi+Ux66ma/2fxb/gMVNL
+         5cqlBBSt3QRM6aAIeUcd8WPl3aygOcxi/5KhFgS59HM1IfGOnsNwlcdCFxJDGjshT42G
+         x1Cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415123; x=1797019923;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=On5q+gkZsDbLqUTUkQHVABiP/IAaziuPDHbbOJ9z8KQ=;
-        b=N6cAm52j+bC/a3eaf4i/jStC5apT8YY/Fk9DsGfUQABgkdNeXQxcpByTKnolL7KF+2
-         4HRSpdHim0CpKMGHjbykLOgDJgUGQdVDrND4xUgUfdlFz9K1ayzcGAgxzdqtANMfRYmH
-         Mnb5/A2jN8XVHI6fu04GuwIEo3v7O3+c+VVPKS67DFOE78MrqC1R0SqFk9UNgC9uWsZ9
-         ercnFeYWVRLi1UixO83cv7ERnP+1Bt7JXXS8VMl233X0+bjLiqATKBbcfwXc6nJzzzSs
-         duDpGehV9h6etOFItcDmdk5HtqXww7fZ6tLuo/aOpPjQ9AJD8JPySdS08y8DznatcP3m
-         ZW5w==
-X-Forwarded-Encrypted: i=1; AL+hErHgqZaEc/85UCHdhDpURoTFFrcCLP+VJvUS47o9zCHVmPaOf2EXbrkJCCLs1HEOEC95AOU6ur+bgS1OTAM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tcjDIMUbeVk0yusdDSVIo+Z+mH2l4PVB3MDRhDHX7HMBVqwNC
-	GPXnVLj3Nxh3eJ1v+Bntf1OWzYhcvbcGNa33bvrjFfqRkHhL8LNkgpbn
-X-Gm-Gg: AZFdTZcWJd2LbYDTYDvUcnlYPPUa5oQoB4zUcPOjOzknTKsZ6h96Pz2FrIO4AgB35UY
-	0WoO7ohY83ZkgkavSi/A501WjCMy4ZrpIj2pbl8dK9lcxDskzDwXN8EAVKV64W9HQ2NcniOlUDX
-	6UUSOBUA30WK2vInaOi19RZw0m1vLi6EMn4aUTCKZ2eEJ7uPKJgf+Bl4ibkVoS593k73UubBzaM
-	klbd9qiHfQM5KuzFC1bakuSC9L4J8dB+e+WICCrqkG1QWhbdT0C8/ASG56SH0wPV84BNMGsko+D
-	OglN1ObjtA/9fNNefSVmkngFA4c39JjGZD2yVeXQ0u7p9ztgDtz3X4/VfCPYWnK6Kh6bP+6mnll
-	A1NfR59rbYEvdaGiUAQXHtBE/rBk3aI7+C6gr9P9XPkfda77k32pFAW5kONHAkWnO89xVsqN9SI
-	edWK9CePzwT6wXNndG/A3HvvOY23SEeLvq2nrq0hbBuQ+68Ob5MsPM/Xh2e46LR6wgZLGi4w8P3
-	PL749uSLzf7GHWwy9LhEtEzInlQ6o8dJRzquZgzTBvz0Mtbw86vw7RDxTqRK3vzkPZaA139sUjZ
-	Ch1GuVxEu1QK2lRTo9IS7gL3wl2+6GKUccYHwa+HAizf813vAn5dGITKJnmJnyXjsrYWmw==
-X-Received: by 2002:a05:701b:4204:10b0:168:3243:c911 with SMTP id a92af1059eb24-1b5d7233433mr2956544c88.37.1796415122375;
-        Fri, 04 Dec 2026 12:12:02 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm10344603c88.8.2026.12.04.12.12.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:12:01 -0800 (PST)
-Date: Fri, 04 Dec 2026 12:12:00 -0800
-Message-ID: <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>,
-	mfd@lists.linux.dev,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering platform device
-In-Reply-To: <axMYwoqm-MtmhL6_@ashevche-desk.local>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com> <axMYwoqm-MtmhL6_@ashevche-desk.local>
+        d=1e100.net; s=20260707; t=1796415134; x=1797019934;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=htZnuk20ZaC2s3xUX+J7QBzAfMSMIf1m1Uk836/GsOc=;
+        b=GzPH6e1JT+f4zahdsJHBPIebRc43uTKhom1N8GqFq4yqbyepNQiuuZix/nkqFVeG1W
+         fCqA6raKkyiT1oAZR4lEAuprnvU9sicnp9sKykL6nbKKNX/kDg2cjfNG/jpBKdtyDMdL
+         nc3ttgWUMANmU/M4OOoprfHeYn7yIbfTl3vuu1f1OfI9Y25eSNgwRKcGW6uShr3d7kx7
+         GYjSbP9hpWiOlIzqy9tTWQdVsPDXdJhn1pJUiKG65nmOZBZq7B0HveFMFZ3qsy7GdrK1
+         y2mhqkFz5nbBWzynXBZq5pfyWeRNkqbVT4T81pW0+hTNWXmSqR6WvFhz8oImDBxOTkVl
+         48uw==
+X-Forwarded-Encrypted: i=1; AL+hErG1uokaOO5HLw6XWeEZE4YuAUhtEoQuxLBJXeFFeF5jfNd3JkPnYzfCYM/f232dhaPVU3UsAR4hyg1dyss=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8czPP2jpWFwwId6s8ch2/eEpCm2ok/LV7O2O7MVCeAJPsuVLz5
+	seR3N9wAElidQtP2o/MViXPqiOFecJF/ZWaeuhXf1Uk0EXpIkZZSAbTvd5JrpUvKieBEYOa7V6D
+	7zYY7OhduwRnqDgTrphjKJ4orSrx0lHY=
+X-Gm-Gg: AZFdTZcasaoD28PTgm4pR8zLtbJFvzveTJIOc/oJ/4qgvXUhDLp4QH2XJhuq3qrjx3P
+	oY9reuyD76AGXEzruBbi3n1DhMVKsDeGwR59dQB7bZ9s8tSp+4UnlO5E1DGfwK04ClIHWDWL2je
+	oX9XQSV9rOcNuQpn5/ylTDRTCbDi0WI7QOb3LBC3UyBIKYGPDdugS2988E83cPZBIt5aVAfOUUU
+	60hY0xr+at6Br5fCxvxAjpXEyqloM0vtkkG1P+C65plQFZRWwsfEd5sDrVCq3py631ykWy9hM7N
+	PGlvFlbS7CLVIQrbhqKp3cxzBol3zVH+lQw1cXTCaWBZ/Qr6JZh8TwabEghUvy3B6xUeI5wpTZN
+	tRMaxd83pxmrsANWExWku63yxi8wQvckahD/ecotBmJ2zSXLh/Tz10eQXYLm5K9n9osmZZpzAuq
+	mUN8m5HZS3mfVVi2rxAMVLkXYe3516hQ3QCBkIMBtBjcDnptCNCnluELdZs/tIL6d06UOZiu6PH
+	IxGfx0h5RR/qJDfFnkcNKw9A5vtxTE=
+X-Received: by 2002:a05:6102:4408:b0:7da:c675:10cc with SMTP id
+ ada2fe7eead31-7daec7ea5b5mr3057312137.21.1796415134289; Fri, 04 Dec 2026
+ 12:12:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,60 +106,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
+ <2026120446-unmanaged-divinely-cd16@gregkh>
+In-Reply-To: <2026120446-unmanaged-divinely-cd16@gregkh>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Fri, 4 Dec 2026 13:12:03 -0700
+X-Gm-Features: Aa3M54r8QrjR4atcmRw72Ro-Myw62nRFJiGsvuhmz0_ROSHiFtHcRRMbSIzHXo0
+Message-ID: <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
+Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
+	Andy Shevchenko <andy@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Raul E Rangel <rrangel@chromium.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Andy,
-
-On Fri, Dec 04, 2026 at 09:47:14PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
-> > mfd_add_device() attaches cell->swnode before calling
-> > platform_device_add(), but mfd_remove_devices_fn() calls
-> > device_remove_software_node() before platform_device_unregister().
-> >
-> > If the child driver propagates dev_fwnode() to a sub-device (for
-> > example, i2c-designware sharing its fwnode with the i2c_adapter
-> > device on Intel LPSS), removing the software node first clears
-> > fwnode->secondary while the sub-device is still registered. When
-> > platform_device_unregister() subsequently tears down the child,
-> > software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> > sub-device and skips cleanup, leaking a swnode reference and
-> > leaving a stale sysfs symlink that triggers a warning on rebind:
-> >
-> > sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> >
-> > Move device_remove_software_node() after platform_device_unregister()
-> > (device_for_each_child_reverse() holds a reference on dev throughout
-> > mfd_remove_devices_fn()). Because acpi_unbind_one() calls
-> > set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
-> > when fn == dev->parent->fwnode, also clear the parent's secondary
-> > fwnode when the child shared its parent's fwnode so rebinding does
-> > not fail with -EBUSY.
+On Fri, Dec 4, 2026 at 3:07=E2=80=AFAM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
 >
-> I believe it's a local hack against bigger issue which is discussed here
-> https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
+> <snip>
 >
-> I Cc'ed people from that thread. Meanwhile, can you test the proposed series
-> and confirm if it fixes your issue or not?
+> Wait, why are you sending multiple patches for 8250 that are NOT in a
+> series?  What order are you expecting me to apply these in?
 
-My series will not fix this on its own. We still need to reorder
-software node removal so it stays intact while child devices are being
-torn down.
+I posted them separately because the two series that build on them
+need different fixes. These independent patches actually do not
+depend on each other and can be applied in any order.
 
-What my series does fix is the shared_fwnode/set_secondary_fwnode()
-workaround in this patch. Once device_del() unbinds the driver first and
-tears down i2c_adapter while the secondary link is intact,
-set_primary_fwnode(&pdev->dev, NULL) sees that pdev->dev attached the
-secondary node, moves it onto pdev->dev.fwnode, and clears fn->secondary
-automatically.
+The series that depend on them however do require their listed
+dependencies to be applied first.
 
-Also, on non-ACPI shared primary nodes where acpi_unbind_one() does not
-run, clearing dev->parent's secondary fwnode before calling
-device_remove_software_node(&pdev->dev) makes dev_to_swnode(&pdev->dev)
-return NULL and actually leaks cell->swnode's reference.
+>
+> Here's how they look in my mbox:
+>
+>    1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: lock =
+RX DMA timeout flushing
+>    6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release t=
+he transmit PM reference on shutdown
+>    8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calculate=
+ TX length before preparing DMA flow control
+>   10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account f=
+or partial receive DMA delivery to TTY
+>   12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check DMA=
+ channel configuration errors
+>   13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent D=
+MA callbacks from restarting a closing port
+>   15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear RX =
+trigger callbacks when removing a port
+>   18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: preser=
+ve BUSY-safe fractional divisor programming
+>
+> What's the odds that's the correct order?  (hint, not likely....)
 
-Thanks.
+The order in your mbox works. I checked the posted patches against
+tty-next, and any order gives the same result. It's the two later
+series that need some of these fixes first: DMA cancellation [0] uses
+six of them, and H616/A523 [1] uses the DW divisor and RX trigger
+callback fixes.
 
--- 
-Dmitry
+[0] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-cancel-v1-v14=
+-0-b691fec8097d@gmail.com/
+[1] https://lore.kernel.org/r/20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb=
+4f79635@gmail.com/
+
+> Please send these as patch series.  Think about the reciever of your
+> patches please.
+
+I didn't think the individual patches needed an ordering note, since
+none of the eight conflicts with or depends on another.
+
+In general when I'm sending patches where there are dependencies
+or ordering requirements those will appear in the b4 metadata as
+prerequisites and/or in a cover letter or patch notes.
+
+I didn't put the 8 patches in a series because I didn't want to imply
+that they depended on each other or imply that they needed to be
+reviewed/applied together or in a specific order.
+
+The two series that do depend on the independent patches
+explicitly list their requirements.
+
+>
+> greg k-h
