@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348748;
-	b=X9ODVk8Myn5foFgZvygmVj0JkIz2IwaZMn8OMoP+kFN1qLtKCEdt8CH3j+Lis3sbiijZ
-	 lJJCbRjowSpF6yW7ycpP/KgvIiicdHztswcQq8P1kRR+zMeqIpeOzWtLyficOxBRy4BVd
-	 InyfHwyzhaOnmG68NDfdav3eUoXo8rRASeee58A41jE+BtY1Kxz0jWinMsuCSIySbDssC
-	 TxO3zavc78l9gUdwbYgcb7P/+59G0FLrDpxaDlF94lORaIaoJ8YGexKopQNz0nAittO5M
-	 vDD86pMb8Hrssmme2FPG/vUnmxmCVokzuhfRaJH6QS4PjjR11tekmhlPChnG13HL/Mw==
+	t=1796348864;
+	b=Pso439dskH9EODq0IW6jP06E+WZ4DPmgmkUyt0wqYVFT3jQitmK8Y1a3dW5wjT3bHZRr
+	 ZJarR+wmnMbRnzA23dKPLcg7TwEbtcgyt8Zlj6GSqXln6dYNYFeJ3iC3StMRsD/21TYrK
+	 nEU8mX83WCf2zGpPG+9pT6ViY2Lz13uvqVTwUPgEDhsAh9xg/pTAHle8/juv3OYfKT7GC
+	 VH1SPQeTawcc0sy7aNHPGPffmP9DB7tzeCH/fr75qSzWnh/0Sa/yQoC/jQEjo99LIpSru
+	 96y7HVyPQWDu6Z//T5MYjudQVaWQ+IDLGJEO9jnLwcK/PtdhOOTjWHkZtZRl5/cT16g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348748;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=udIOw0IQFiTk2tK2pLWczT2A69xCdNusIwV9zqLS5qg=;
-	b=RTvsLBjzy2LvYY68oWyUPRfzv5yQl/Rs+XiUOFVtUXkmIwHkEWguxRercufDvDNgSTcv
-	 k/NHt/wXvI/K9eAlF8svsd+c4sL8lZTJ9HnoZiDbQz5CbYMSFa47B9xu/xKJJVsfh0TeI
-	 3vlihjlDcPMOWpUDz9cCy9xLdtWkMsRGRMuCFgM5s0QTHmxZGzrc5HTvmVqQAFr2nzfqj
-	 LpX6BPbnFb1DrNzuIH57hOAaht4L2laftVRLR7UEF34dQVGzpjyUcLpfiQi5vDySVdSzo
-	 4rkcjncZyMLviOXr3kKOhH/iY2fA6HEO457d2WQQe6am0D8a9zWP25iV61+vD4I9nQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796348864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FxadgiZ635fl9N9cZDmDTrXvqbapzxuu33Kqzstys7k=;
+	b=CglxoDdScVwDhFDJlrr1z6XG2jYLOe2jpK0+3ZhYWinWLfO8gyKHEPVNVx6fT1+PG/I8
+	 nwNE12Ncho0AX/jKNx488zHHr14xqN0XAUKpzIDUHiOc1kZzr/Tboitp0XrbdAFQ1Di19
+	 qftSxwLc4zD7kXq63mukjuzMCTP6QIxOg8wO5VqcEnSrOauXkxJ0CcwNttBbTeTJYN185
+	 9x6YXClku8JNTE7+93PN1Kq2092k7ty57pyW79m5bPsIfYfZNdChuS2B2CNwG3l8X2BDJ
+	 jI84ET7XHWNHwjfBHGFfJuNILZ14NV7AweHF5Q55H+BzZSXvVlbNPj1oPqmsTdCziOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iJaJ6Rw4;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH6X7AYk;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6936E606A32C;
-	Fri,  4 Dec 2026 01:45:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6936E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492D6606A32F
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 01:47:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 492D6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iJaJ6Rw4
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH6X7AYk
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9210357af78so25345986d6.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 17:47:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796348748; x=1827884748;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=udIOw0IQFiTk2tK2pLWczT2A69xCdNusIwV9zqLS5qg=;
-  b=iJaJ6Rw4q+BSeEP9XLiE3/TVdR5Vm/Bn/ebqSsRyXR8gqHrK5cAPwKaC
-   +iSnjzCJqD7fZtNZRxGQ+nbW9nEq/9dwr9tj1HlRlDHzShi8DdDvf/4uP
-   5sEel2zI8mZGy3RqEvSaEHtMI31Vd7YmavR3/xwck6cIlm6/2VwbeX/vB
-   SvPESHuPIzkkP3TqGXoYABG7egHBJHrCIBuuf0jGpeYCfDKZ05KBJ9jkU
-   6odbqVMo9MWODqjFrHMBUqT0s7sZg7q3nQLcRtCK3sngreOqyJBNqhYnE
-   CGO2UN0XRNW1yiO/jMIDNKi8bdip8tCv6JEen0e8IjMh2AO0rA1E5uuwH
-   A==;
-X-CSE-ConnectionGUID: 7PrV2JhnTdm2JskxrS+ZQA==
-X-CSE-MsgGUID: 9E/69987TTezy8g/D9Z+Ng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5224283"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5224283"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:45:47 -0800
-X-CSE-ConnectionGUID: 1jfHwSsjQKaFeYR9LDMp/g==
-X-CSE-MsgGUID: riT73p1CQZaaxb+o0K5DNQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14238445"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 17:45:42 -0800
-Message-ID: <12413e8c-5c07-45c7-a0bc-70a6c99b2370@linux.intel.com>
-Date: Fri, 4 Dec 2026 09:45:39 +0800
+        d=google.com; s=20260707; t=1796348863; x=1796953663; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FxadgiZ635fl9N9cZDmDTrXvqbapzxuu33Kqzstys7k=;
+        b=qH6X7AYkzTfK7EOEljvmRCy6qMP6xL9Y4od0x1V5ja1XbH+21JiYvw7O7gbOq5Lif8
+         HT9bal/fKvih6ZJX5vUcd5TpIxfyjcr0a6hDmnxNMZByyy6wQcW/SzAuU4dQfqQzEia0
+         XENGQRkifGSsvIBFQrwYYWKnQZpfk8GMe4UwOQFumeZvYDbNTYljGcecBHKq70oVhond
+         QKhki1NqEqGvmtxW6K25rT8vSAm4dlIoD/0GjUX/7qWACwHq6v345Zpc+lmqkuxQP77k
+         1m9FlREkyhpXiPRTtTP7WO3MY4fEjpVGWjF6U0RDXKF2jRBt2N2o6tMik1ojsLbW8EtF
+         pomA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796348863; x=1796953663;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FxadgiZ635fl9N9cZDmDTrXvqbapzxuu33Kqzstys7k=;
+        b=Gk5HzUnHw39zwsY8oS0oweOhycrMaYH96pmDxNva0SMTcgU14EX4F0LQ/J9TyWibQ6
+         TNXX5yTQX1lyeOUhPsqXzJMm5gxynYZs21pnkS2YBQnHDO8rPjT2SHa93LBQzF3kJgCy
+         fiFcr3xDJQyouCGEoXZaufibAahLcu2wzHlSsSBwKUUjQjy0P4BlsukIEB3Y+nh5A+2n
+         Vg7nIjd/MLvd9AxZmYUntGr2F2YgUYKg2aAlsfayhye4u2k3flGvWlmUDgCy1ACdLXl7
+         vXb+JJKsZtqOUKChD6bHdSrWGRIKB7v7IYqTgzbP1jyERNLNY8Rx8EcNxLWzE+ZPgLnU
+         tJtA==
+X-Forwarded-Encrypted: i=1; AL+hErF6Htz+3kN1G/7duKVOfHz/tE9kR5sYNr3IidrO307em5fIzABwOt44Cpco4veJSmzYSHmh5frVNnzW55I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cgrKWWiocdDFyKEGfiuMK2vQKlWdH0Pcmag6nt4x27pGN0gu+
+	rDX+aRulzLnzZ+wguXOIzZNyacR6PLp9Y5Mm2k0Q/6PHYfXMAQOF7WcChuM47atyUYI1tyCrDxX
+	TcucS0SAMow==
+X-Received: from qtcpa22-n1.prod.google.com ([2002:a05:622a:e2d6:10b0:536:52e6:fd86])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1e18:b0:55b:8787:dc2e
+ with SMTP id d75a77b69052e-55e38d7e896mr7068521cf.33.1796348862944; Thu, 03
+ Dec 2026 17:47:42 -0800 (PST)
+Date: Thu, 03 Dec 2026 20:47:42 -0500
+In-Reply-To: <20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,45 +77,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Vipin Sharma <vipinsh@google.com>,
- Pranjal Shrivastava <praan@google.com>, David Matlack <dmatlack@google.com>,
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Andrew Morton <akpm@linux-foundation.org>, Ankit Soni <Ankit.Soni@amd.com>,
- Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 01/18] liveupdate: Export symbols needed by modules
-To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- David Woodhouse <dwmw2@infradead.org>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-2-skhawaja@google.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261123044949.3610702-2-skhawaja@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail.com>
+Message-ID: <willemb.116a9b9179e16@google.com>
+Subject: Re: [PATCH net-next v2 0/3] net: ipa: add Qualcomm SC8180X (IPA v4.1) support
+From: willemb@google.com
+To: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Alex Elder <elder@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Robert Ijtsma <robertijtsma@gmail.com>, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
-> From: Vipin Sharma<vipinsh@google.com>
-> 
-> Export liveupdate_register_file_handler() and
-> liveupdate_unregister_file_handler() so live update file handlers can
-> be registered from modules. iommufd uses them in a subsequent commit,
-> and it can be built as a module.
-> 
-> Reviewed-by: Samiullah Khawaja<skhawaja@google.com>
-> Reviewed-by: Pranjal Shrivastava<praan@google.com>
-> Signed-off-by: David Matlack<dmatlack@google.com>
-> Signed-off-by: Vipin Sharma<vipinsh@google.com>
-> [skhawaja: reworded the commit message for iommufd]
-> Signed-off-by: Samiullah Khawaja<skhawaja@google.com>
+Robert Ijtsma via B4 Relay wrote:
+> Add Devicetree binding documentation, IPA v4.1 register definitions, and
+> SC8180X configuration data for the Qualcomm IP Accelerator v4.1 present
+> on the SC8180X SoC.
+
+> Register layouts, resource group limits, and shared/IMEM regions were
+> cross-referenced against the downstream Qualcomm msm-4.14 poipu/sm8150
+> IPA v4.1 driver and SC8180X devicetree definitions. The corresponding
+> sc8180x.dtsi node will be submitted separately via the Qualcomm SoC
+> tree.
+
+> Tested end-to-end on Microsoft Surface Pro X SQ2 (SC8180X) with the
+> integrated Snapdragon X24 LTE modem over rmnet_ipa0 (QMAP / MAPv4).
+
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 > ---
->   kernel/liveupdate/luo_file.c | 2 ++
->   1 file changed, 2 insertions(+)
+> Changes in v2:
+> - Drop deprecated imem_addr/imem_size from SC8180X ipa_mem_data so the
+>    IPA IMEM slice is obtained from devicetree (Konrad Dybcio).
+> - Omit v4.2+ SSPND_PA_NO_START_STATE and v4.2-only SSPND_PA_NO_BQ_STATE
+>    from ipa_regs_v4_1 IPA_TX_CFG field masks.
+> - Set IPA_ENDPOINT_AP_COMMAND_TX .tre_count = 256 to match .event_count,
+>    omit unreferenced modem endpoints (MODEM_COMMAND_TX and MODEM_LAN_RX),
+>    index ipa_resource_src/dst using IPA_RESOURCE_TYPE_* and
+>    IPA_RSRC_GROUP_* enums, and express .backward_compat with BIT(BCR_*)
+>    flags.
+> - Pick up Krzysztof Kozlowski's Reviewed-by on patch 1/3.
+> - Link to v1:  
+> https://patch.msgid.link/20261125-qcom-ipa-sc8180x-v1-0-48a889acbe6b@gmail.com
 
-Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+IPA maintainers PTAL
