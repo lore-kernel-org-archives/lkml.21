@@ -1,55 +1,192 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370028;
-	b=IMtl48osahxWAdI71YM3iU+aLvdux9sH/H51A/+rqSbx4FXUHPFEKYGCQW9cR80clS50
-	 zUys+xht4Au+5xrHufpHS+dhd9C9wFGOnm8wxUOT5rxyxRy+GWGBFJtykxC9bHJGqOs8J
-	 FL9aqG0gX2TkQ7TTH6s1FpCWbkXBZ1kJ8agrGfEIVm1bRnTGV5rqcxA8tHZCc4vjRiFVs
-	 9NgnKDUJz1Yq8hx62tBgFAsKy6f/CmzXOuB/bSzZJO7WeBBLfm8+r56kpYUTSfd0BKf5T
-	 B0TMpNjNBRijA/EIbtm5Anqbg9FqpPxbkKvT9EZyKvltbBOaUKPnU51jaGr7K9ajjuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370028;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/WRds+MjtidIcWYT2fQ50u/M5uBfVtv+xCTdbOy2feo=;
-	b=3wnSg4i/mq8/Nua3WSUFpQ8ri0Qy8aOpkpIrBpZ9DFbZsNcdyxWeiiOHZv9vvAzQUPXG
-	 Bu7yqnyw+so8uz8myr66QWLqLMU+OP4ooRrR5NnRJJKtzrNw6wa7U+8PokCYIMvb4MUKP
-	 8KkkHVzAPo7MwYJXDxITvdhTG+GF0x06OWsFdKCHGAVh9/oS+H6fGisDsnjjHjqkUcJLa
-	 CkCmjiB5E5TEVMKpPsmzdPGT5spwTORnoUX8crwcnw0hQOxSNCLwFd9LXgdeZvsaa8z5U
-	 ZO5wHbly+/yeTLAHoMF7goaSxkqzRfPhfU/oWtnt73s/adwtg84wNEVGa5rtfY5yLog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 485C1606A322;
-	Fri,  4 Dec 2026 07:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 485C1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796370118;
+	b=SOnCsP/Nc5K5KWfYCRyHKKEqwrL83+ZF+6umsChs6D5MJESLm/zzfZq9pKs0w/WMc6Wj
+	 QAFnk7y/r7PIaZjFx7u+Hw/tko8aIBh1fNxmx9zPKYNqCaVILK+SYtEioyq+P+DxO2ntq
+	 cdmbhtK3kti/lGgNoOKX/D4fICoafPOwDcwdOWHN7KV7uL5wJSor2tzkDY/63tuY2NtgK
+	 wvUz0gTO/Gl+OO4uxeHrWJxN5ahtvYxHl1zboZdQmD6jt7xCBT8JOdefIll15WiXg2G/1
+	 Ydvd+MsB/BNco4NG3jlBhrT3NfLBcdKcsREJtjayDyeF2/yXOhzOm1geZuChokn+DjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370118;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=RzAJyiadjmTKpwc8O/xOHF8AQTBZdUzDfllJm9KJMsM=;
+	b=v+dQV+SR1UAkMkAbB8/RR0nHs9pUk7JyKbwctNsL0szVEHHFDwRXhYT4vc03o6SKysck
+	 WV3T/0LFRqZYx4rIDAGS2JzvPomV8Bzk6CQ4DT0vOIu3YvD7PcDD53QhJUMBX+yNCLvNV
+	 K3yLd/T/Ax16eyHOADDqXcLGoPEiL41wjcVUoEhPWdD4MhBU+Mf1t3TzkqpHb8rnHVt1W
+	 V6ZFmzR05Z/5y68a/g9NEcjE1nyuJP722iVPkQYathvs2Bc3Y2OhtCGoy4ITXUqOzUIVS
+	 wHNSMBwRFUqxe3BqGl7xcF3/BrGnS9t2BgmK+F7HRUrjDHYY5PoHaek+N0zYfYnrQGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dpAnOH1L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5F9606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B5F9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dpAnOH1L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=/WRds+Mjti
-	dIcWYT2fQ50u/M5uBfVtv+xCTdbOy2feo=; b=BHUdf3psXr4/1AWBtgkKRR8IZY
-	nhK3UTuO7vOAd4o0p4t7W7MOD0/PK/xMSrAuNlz7lE3jcLsygkJHuGpxxzb1rRiQ
-	IPCvJK+N3uZjVF2Xf6oLNNvTdAAgmIsU/kOvW24VwINzNdcPDnA155unMJcqlYw2
-	FZCUuurfTUO12RA/c=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBGjwRabhJrmHCKAg--.25133S2;
-	Fri, 04 Dec 2026 15:40:10 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Antti Palosaari <crope@iki.fi>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: dvb-usb-v2: keep dvb_usb_device alive until frontend release
-Date: Fri,  4 Dec 2026 15:40:09 +0800
-Message-Id: <20261204074500.kern178-v2@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796370117; x=1827906117;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=RzAJyiadjmTKpwc8O/xOHF8AQTBZdUzDfllJm9KJMsM=;
+  b=dpAnOH1LO69QdfQJPiwUazE1QYL/yd7UIUU8qq2TypSQ+Ldq/allS277
+   9q9r7pZ5ARFWtiDK5gwMwDzAJ4m0VuzgSiOf8L/Y1f1UWrdrS7GI1dEfQ
+   Uvi5wpRqubYqjrZMbrLTLhbu7AQMV94whitqn2S6DvJhmcuwQU80hVi+v
+   wvdVslx8/EQ7qAbasfRKQla8xlizuDpcetEUs4JFyv28U2cPRrat+NG2i
+   Jwqk+atUm9TtdZ601lRTs0LXcfoTCsqzgX/JyJeX6EIQ9YdEXB6i7KZx1
+   eKvhq5t/nVc+/8h9AxrSBNDDKUll4YWXtCMJaGVfFaH8sbXgVTJ4m+hsk
+   A==;
+X-CSE-ConnectionGUID: auOrw25WRlWJ9xJEyfqVtw==
+X-CSE-MsgGUID: /RrTswI1SCaMKMqTrAo1iA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5207725"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5207725"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:41:56 -0800
+X-CSE-ConnectionGUID: XZCeoBV0Qbe4PaGtYGxYPg==
+X-CSE-MsgGUID: DrciB6zaTDC3YxOSbcz9XQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15987002"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:41:55 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 23:41:54 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 23:41:54 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.54) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 23:41:54 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pPad+6tCrNCqXdDtUawfNfqgJMzNPLP34p7zH5eVoF1pTqJ4nQtxIJ9KFopfumA1eceIusIMNhkcMpM+yEMBpoeOMwhnMJm2zftzJWncgMhCQInQ13pfrXUtJn+WfmzylluUzerZjaJPbvieCApM8+4FYreuSIwDjtQRlNzfYMUOFsWqt/0c/TWh4QcuEVtBQx/5yUuwbVxgZtxzAVlV6D9Krk7+5Q9Ck1mKyXY2l+Km30LGyfh2x74By4b55w5HCeeNHKCG7aMgEqGRV6yF9onX+ZwgFznqWXLLPWps2FMIYoFXDMrGFHiGwMIyiozrB2WbrBaavXItH5JneoKL/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RzAJyiadjmTKpwc8O/xOHF8AQTBZdUzDfllJm9KJMsM=;
+ b=fVbNU0wAgZOUfyNvJH2TeWU3Z4KjkTf7pMFB2tBtr5MmkGmXQA7dtDZAwvi+UEagtkeasASgQG3sa745hrNLMroO4YjgG6VIS5MAEkcu7ajMkS3URtJhhpBxiX4oDHQ2IhIa5EGj8SxH7aZ6TiLzuOwKjCsraJ/zZ302vLBdO87uvltkiilM7JUL5G7YKSovMA6rezvMN7f6AWO/Onb98Cpc/1GVl/CGPC5PidhwlSgZ8EdDcc6YeslHOA4qQpoe/3VHBCH517t1RoTsIh2FPqhAuAWhXoBIvR0yZFqD0aqW0C6Z6L3jaQCtjMh8LO4Isqthfx04FviT2wZDLmDxhQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from BL1PR11MB5383.namprd11.prod.outlook.com (2603:10b6:208:318::20)
+ by SA0PR11MB4541.namprd11.prod.outlook.com (2603:10b6:806:94::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 07:41:51 +0000
+Received: from BL1PR11MB5383.namprd11.prod.outlook.com
+ ([fe80::4277:f517:aed1:ff1]) by BL1PR11MB5383.namprd11.prod.outlook.com
+ ([fe80::4277:f517:aed1:ff1%7]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 07:41:50 +0000
+From: "Shankar, Uma" <uma.shankar@intel.com>
+To: "Nikula, Jani" <jani.nikula@intel.com>, "intel-gfx@lists.freedesktop.org"
+	<intel-gfx@lists.freedesktop.org>, "intel-xe@lists.freedesktop.org"
+	<intel-xe@lists.freedesktop.org>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Linus
+ Torvalds" <torvalds@linux-foundation.org>, Dave Airlie <airlied@redhat.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>, Joonas Lahtinen
+	<joonas.lahtinen@linux.intel.com>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, "Brost, Matthew"
+	<matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
+	=?utf-8?B?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: RE: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
+ maintainership
+Thread-Topic: [PATCH 1/2] MAINTAINERS: Change drm/i915 and Intel display
+ maintainership
+Thread-Index: AQHdg2abhFvTnPOUK0yhzJNr6C8vpbdMfh6A
+Date: Fri, 4 Dec 2026 07:41:50 +0000
+Message-ID: <BL1PR11MB5383C45EE1F4057C53C07426F44A2@BL1PR11MB5383.namprd11.prod.outlook.com>
+References: <20261203204011.28738-1-jani.nikula@intel.com>
+In-Reply-To: <20261203204011.28738-1-jani.nikula@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL1PR11MB5383:EE_|SA0PR11MB4541:EE_
+x-ms-office365-filtering-correlation-id: db384b50-08c9-4f6a-3353-08df51da0f27
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261021123027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261009221227099003|261009223027099003|11063799006;
+x-microsoft-antispam-message-info: VQGkGIqTSM0PywDbIMfUoikIaaJkxAN8+90djS4+WFc7Cl385vSG/mlNmJBkQtxa6EJXR7g6Yf4ILjn5fBfzwFQvdFuL03EpQxrCCyriFh5BndyFgk5ic/cXccolMTiMLke7qqSt2I9eZ+W8UmESTKcavCLpOxLTf1HLya+q2aKO4mqKGiO0jgdfmobG+iEs6eoLT0fDSgZVo5I7Zv+qPrcpFFy/MRrYqr6hRN2+JddOcH1vKloB+RGSexHwpmnB2YkH3+RkSVMj1KVuGKmkQXKwqHnt9RD5e9rEhwlVXYuW/pZXyaerqjxINmcpjbd+aJZnWlGPaKoibr/WhMrjjKf+k7xhpj+TOn3CSZgbvvT4mEq7aya+FPNosxkwk/Pbcj34ySS51oVxIM/WoJFq3lGgoCyctXeAKsqwVYQnKZ2AdOF/5SLz/MhpnJfi/F6crasrGEdSCvWv1i5xWx9az4i/d1tMF9l1nXsR6TxULtkzwQyDO2WE/qb26/U4kSMKUlkbYabUcHMMdT9gkAh+vMJdjAeACbbWguZ71p5TVF99AAh00hWCHn7i65DujV5XZb9Hf8iZce3VEsd/o6lrH+V0AjoaOmVTouytuAsGIz2bN3Xmd8UoTOoF3sRG/tQLudwSRH0+VuMGqNCHu+azPKGG+URW4GFj8J8Cz/PIjyvIh2XjcdQw3DJGb5kzKrxL
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR11MB5383.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261009221227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?d3JiNHZibytZUmhEZ3hDL3FDaFB3RS92WFNPNFEwcWszM0tjMjBBVXJRWkJu?=
+ =?utf-8?B?clVtS0lVRUZpM3ZuMzNYaEFNejljdG0xanp1OWhGY25ndDBOcTlHRW9YaUJ2?=
+ =?utf-8?B?Nyt2VGVaVGxuelhVWnFoQVRGeGZhTzZINERZVmE0Y2dvblB4Mms3L3ZpWi9J?=
+ =?utf-8?B?TlZETkt5Q2VhdGlaaFpSc2dEbVczYlFWVWlpMWNLaHBYTnJKV3ZtTWQ3dGhp?=
+ =?utf-8?B?UmdsVzhMaWU3T1M4cUZwVkNZNlZwVkRuaDlzaEpjUW5NUm5scmVIYmpXa0Jw?=
+ =?utf-8?B?c0dnaGlYeForeENIbmJhbXIybEVUSHI0bmUydFJ2Wkk1bVZlRmp3alRSUTQ4?=
+ =?utf-8?B?UEtnNTRmZTIydXU5NXkwOXFXSXpYS3J5bnJhbU1VTlA5N2dWVTB0cDhhT3RM?=
+ =?utf-8?B?UzZRNmlZdUQ4Ym5SZ1dDbUVmWmY1TXJkQ0RqY3NEd1pDaDA4THVWdEJTMzRl?=
+ =?utf-8?B?SmhUVlFZeUZkMzd2bFduYkZhMS9ncXJpc2R0ekpUUENFeS9GSXBaViswV0hl?=
+ =?utf-8?B?QlhZTHpvYWZEam5ralBMdG94NU12c0Jna1d6NmZvdDJlREhpOCsyRTlVRWFh?=
+ =?utf-8?B?dGVYTXEzWTBzRCtVQ3NOV0NsaFFmc0RwNXFVRk1SMjE5R0F6TG5yVE1hWUN4?=
+ =?utf-8?B?dFVLTmxDUGRjS01RQmFxUHBYZGdpb21GcEpWTWN0cTIreVhIOHJqeVRlZDlE?=
+ =?utf-8?B?a0wwZjlFTGpjb2VmR2NNcWpnbEFSV1ZKTmZicGhkZVR4VGI5Tm9Ob2xRTVFW?=
+ =?utf-8?B?OXJlQTEvTFVnbDRxY3JLczRIM0N3b2lsY3phOGtHZDg4a3ZiVUppN1UzVG1n?=
+ =?utf-8?B?YU5Bb2lFQThBM1JWQkpKMG9KU2ovQzdFaHVpb0NzS0FSeVYvOG1vSjlCQnZp?=
+ =?utf-8?B?UXFHWXNJbWhBZVcwdkVMMDNEYnlvNXl1Mm9DeUE0L0w4ckJNN3hncE15T250?=
+ =?utf-8?B?UEw0cmh0dVhLNGRKNFZpWitRVGc4QmpRNnhCWkpUT0hhK1VkNHdHWk9Ja05y?=
+ =?utf-8?B?OE84bjc5emZ0UHM0bm15T2RTejJ5VWRYL0crL3NEMjAxZHpLaXNrR1pMOW5S?=
+ =?utf-8?B?MjZXeTRWNzVqRGdkUzQyVUxPQjdaakFLVXNrL3BuZUtCd1Y1NFQvRHdjYnVy?=
+ =?utf-8?B?dm1WMEMvNmZTOXk4NTVtcjd6azBFSFpDZVVoNVdYNkJ6aitvSGdocXcxUWpa?=
+ =?utf-8?B?WGtjYk96VitGUjAreGJPN0JzRjhVakJuOExJM3RIc1hMOXdQM0pMWHJuRWpP?=
+ =?utf-8?B?VXRmNDk1QVI5QUtvNHhVVHFieGhDTFN0UU83Z0tXODhnak9tbkJzNGdjdkp6?=
+ =?utf-8?B?VTBNZkl4VFMxeUk4Zk9HbjlpbkxTaGhLRDVEWHlRTUVFZXloYVhmNzE0N0FM?=
+ =?utf-8?B?UnJVS0NBOFdjYWtnMk9JcCtTQnFtLzI2ZTAyNFZVZnZuQzVwNkpJVVE1TGl0?=
+ =?utf-8?B?UGZtQ2h5a1lWUFFZeFFLOGdBeEJIUERLWEdiQ08wVDR1WXNQaTdvREF2NXJ5?=
+ =?utf-8?B?cjVoMmc3L3UrM0tvTnF5NXBhSXk1dnY4Z3liS0wvV05pUUNjTGdReDltUHB3?=
+ =?utf-8?B?S1YvN2ZNdmZFZmJZRFhGdE0xVlcrbGxhc1BjaG9MQU1BRVdwSHFoQVA4Z2hh?=
+ =?utf-8?B?VFM4dXJPOURvNVNjMjIwY1B2Y0lXS3VTcjhXck5LZTFiN0NYSURKS3VrNUEz?=
+ =?utf-8?B?bm82bjIyMnBBTFZaM3NIZDFJUnNKMWlOY1VyMGU2TEV0SnBtMHkray9RS2VJ?=
+ =?utf-8?B?aFoyTEN3R1o3RGk1ejJHWU1vellnVkQ2a3NwaUZIbkxVU1VndTdRNmlLUXdx?=
+ =?utf-8?B?QXMyQzV1eHFNTDVqTGFHb0ptY296U2xrbVNzSlh1ZUd2c2RLQnNrUTRCK2tX?=
+ =?utf-8?B?d1pEMC9IMFNlWlJRdGFtZ296WngzTG1QVnd4RjFsMUlwa1ZXREE5SzNOcW9L?=
+ =?utf-8?B?QkE1SDFwdWlvREFBTld2R3hYQ1Faa2NPWVF5ZDlxRU0wZk5nVjc4dzZxeVJz?=
+ =?utf-8?B?RndKVnduSnJiK3EyV2lVK2hsL3YxdDg2ei96djB3TEVaLzU3Vjg1Sy9IL09y?=
+ =?utf-8?B?ZFBrTUptVE56NUF6SndUZzFEK2NaY2Q4Nlh5bUhXTDhJbmdzdk5BN0t4c3Jx?=
+ =?utf-8?B?SWRWZDNpNXM2K3dnaFV4TkpObUdsbXJOQVJkT0NkRHAySlhHZnIyVHZvZDZa?=
+ =?utf-8?B?SVZmRmNNa1d5ZVh3dnVpd1Q2aWZIWWRvVkYxK0RvdHZGSFREdWMvV0tXVG41?=
+ =?utf-8?B?RGUzMmFrOUM3NnNjNzBnMHFxWkRBc05ubE80YjZtUDVJRGZ0Vk5BRHVMR1c0?=
+ =?utf-8?Q?XxWKsogWmpH0RRWJP+?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,319 +196,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkBGjwRabhJrmHCKAg--.25133S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3AFWxJrW8ZF4UAry8CF1fCrg_yoWDGr17pF
-	Z5KFW5KFWUJrn3Ww4DAwn8WrsY9a1vya4rKa47Kw13uF1fG34xGry8K3Z8trs5Grn7Cr4q
-	qw42gFyUAF4UCFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4xMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5qPftUUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sRhdp2DwACsE
+X-Exchange-RoutingPolicyChecked: kc2Zuqzg5BJihlP2KCl9xH6qRqQx8K8VRrhXiJ/cGG+oTx2wm96NjECIMMCM7BfyjsPK5DMbZgLdIgwu4srM+nhX02KukoYF9u12ADq+NDV1+3cuZsNBwtBOSu9/J4wBONF6xfxvcaJXMjya5gVLW/vIGXq2TPoNgnOmZ6AJF/WATvn1lQ6EEnTnpKfmCTKjEp+kVwZwAw4sta8gaPCSzfbZOlRPYqXKH4QF980OfCB6tc6U+BQIFkAlct/X5hxAL13X3H46mBWRlIBO7TB/pJVD+ohAXRFvTu9WfqXdqDeaaOwN5IekaswfD9eJE2TAjlZNgKhfNNvUBu18gdxCbw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR11MB5383.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: db384b50-08c9-4f6a-3353-08df51da0f27
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 07:41:50.8426
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: kpc2zNQrOHY3KPCc9vZiJqCeqz+qfdQYGSaB4LgQd+t69joaRHBYTWQFedbcUojoWbBoSF8D3KDI7J3DQoxT0A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR11MB4541
+X-OriginatorOrg: intel.com
 
-A frontend character device that is still open when the USB device goes
-away is released after dvb_usbv2_disconnect() has freed the
-struct dvb_usb_device that hosts its dvb_adapter.  dvb_frontend_release()
-then takes fe->dvb->mdev_lock and writes into freed memory:
-
-  KASAN: slab-use-after-free in mutex_lock
-  Write of size 8 at addr ffff88800aa30690
-  ...
-  dvb_frontend_release (dvb_frontend.c:2942)
-  __fput (fs/file_table.c:512)
-  ...
-  kfree (mm/slub.c:6802)
-  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
-
-The frontend and its struct dvb_device survive, because the open file
-holds a reference to both, but nothing keeps the parent dvb_usb_device
-alive.  The same happens when probe fails after the frontend has been
-registered: the error path frees the device while a file descriptor may
-already be open.
-
-Add a reference count to struct dvb_usb_device.  Every registered
-frontend takes one reference and drops it from a wrapper around
-fe->ops.release, which the DVB core calls when the frontend is finally
-freed, after dvb_frontend_release() has returned.  Disconnect and the
-probe error path mark the device dead and drop the framework reference;
-the I2C adapter, the driver's disconnect callback and the private data
-are released with the last reference.  The transfer helper and the
-frontend init/sleep callbacks check ->dead and return -ENODEV instead of
-using a device that is gone.
-
-The same signature was seen with four different dvb-usb-v2 drivers
-(gl861, az6007, lmedm04 and au6610), so the lifetime has to be handled
-by the framework rather than by a single driver.
-
-Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
-Cc: stable@vger.kernel.org
-
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-Changes in v2:
-- add the missing kernel-doc entry for the new fe_release member,
-  reported by Media CI.
-
- drivers/media/usb/dvb-usb-v2/dvb_usb.h      | 12 +++
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 94 +++++++++++++++++++--
- drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c  |  3 +
- 3 files changed, 101 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-index ecdc20d45132..35c24236387a 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-@@ -11,6 +11,7 @@
- 
- #include <linux/usb/input.h>
- #include <linux/firmware.h>
-+#include <linux/kref.h>
- #include <media/rc-core.h>
- #include <media/media-device.h>
- 
-@@ -325,6 +326,7 @@ struct usb_data_stream {
-  * @fe: adapter frontends
-  * @fe_init: rerouted frontend-init function
-  * @fe_sleep: rerouted frontend-sleep function
-+ * @fe_release: saved frontend-release callback
-  */
- struct dvb_usb_adapter {
- 	const struct dvb_usb_adapter_properties *props;
-@@ -350,6 +352,7 @@ struct dvb_usb_adapter {
- 	struct dvb_frontend *fe[MAX_NO_OF_FE_PER_ADAP];
- 	int (*fe_init[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
- 	int (*fe_sleep[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
-+	void (*fe_release[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
- };
- 
- /**
-@@ -360,6 +363,10 @@ struct dvb_usb_adapter {
-  * @rc_polling_active: set when RC polling is active
-  * @intf: pointer to the device's struct usb_interface
-  * @udev: pointer to the device's struct usb_device
-+ * @kref: reference count; the object is freed once the last user that
-+ *  can outlive USB disconnect (a frontend file descriptor) drops its
-+ *  reference
-+ * @dead: set when the USB device is gone; transfers must not touch it
-  * @rc: remote controller configuration
-  * @powered: indicated whether the device is power or not
-  * @usb_mutex: mutex for usb control messages
-@@ -379,6 +386,11 @@ struct dvb_usb_device {
- 	bool rc_polling_active;
- 	struct usb_interface *intf;
- 	struct usb_device *udev;
-+
-+	/* lifetime */
-+	struct kref kref;
-+	bool dead;
-+
- 	struct dvb_usb_rc rc;
- 	int powered;
- 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d250433d..4a82590bd363 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include "dvb_usb_common.h"
-+#include <linux/module.h>
- #include <media/media-device.h>
- 
- static int dvb_usbv2_disable_rc_polling;
-@@ -88,6 +89,34 @@ static int dvb_usbv2_i2c_exit(struct dvb_usb_device *d)
- 	return 0;
- }
- 
-+static void dvb_usbv2_device_release(struct kref *kref)
-+{
-+	struct dvb_usb_device *d = container_of(kref, struct dvb_usb_device,
-+						kref);
-+
-+	/*
-+	 * Last reference: no frontend file descriptor can start a callback
-+	 * or an I2C transfer any more.  Release what the disconnect path
-+	 * had to keep around for those callbacks.
-+	 */
-+	dvb_usbv2_i2c_exit(d);
-+	if (d->props->disconnect)
-+		d->props->disconnect(d);
-+	kfree(d->priv);
-+	usb_put_dev(d->udev);
-+	kfree(d);
-+}
-+
-+static void dvb_usbv2_device_get(struct dvb_usb_device *d)
-+{
-+	kref_get(&d->kref);
-+}
-+
-+static void dvb_usbv2_device_put(struct dvb_usb_device *d)
-+{
-+	kref_put(&d->kref, dvb_usbv2_device_release);
-+}
-+
- #if IS_ENABLED(CONFIG_RC_CORE)
- static void dvb_usb_read_remote_control(struct work_struct *work)
- {
-@@ -556,6 +585,10 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 	int ret;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+
-+	if (d->dead)
-+		return -ENODEV;
-+
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
-@@ -595,6 +628,10 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 	int ret;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+
-+	if (d->dead)
-+		return -ENODEV;
-+
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
-@@ -630,6 +667,27 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 	return ret;
- }
- 
-+static void dvb_usbv2_fe_release(struct dvb_frontend *fe)
-+{
-+	struct dvb_usb_adapter *adap = fe->dvb->priv;
-+	struct dvb_usb_device *d = adap_to_d(adap);
-+	void (*release)(struct dvb_frontend *) = adap->fe_release[fe->id];
-+
-+	if (release) {
-+		release(fe);
-+#ifdef CONFIG_MEDIA_ATTACH
-+		/*
-+		 * __dvb_frontend_free() detaches fe->ops.release, which is
-+		 * this wrapper now, so the driver callback is left attached.
-+		 * Drop the reference dvb_attach() took instead.
-+		 */
-+		dvb_detach(release);
-+#endif
-+	}
-+
-+	dvb_usbv2_device_put(d);
-+}
-+
- static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- {
- 	int ret, i, count_registered = 0;
-@@ -661,9 +719,27 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- 		adap->fe[i]->ops.init = dvb_usb_fe_init;
- 		adap->fe_sleep[i] = adap->fe[i]->ops.sleep;
- 		adap->fe[i]->ops.sleep = dvb_usb_fe_sleep;
-+		adap->fe_release[i] = adap->fe[i]->ops.release;
-+
-+		/*
-+		 * A frontend file descriptor can outlive USB disconnect.  Hold
-+		 * a reference for the whole frontend lifetime, so the release
-+		 * callback the core invokes when the frontend is finally freed
-+		 * still runs against a live dvb_usb_device.
-+		 */
-+		dvb_usbv2_device_get(d);
-+#ifdef CONFIG_MEDIA_ATTACH
-+		__module_get(THIS_MODULE);
-+#endif
-+		adap->fe[i]->ops.release = dvb_usbv2_fe_release;
- 
- 		ret = dvb_register_frontend(&adap->dvb_adap, adap->fe[i]);
- 		if (ret < 0) {
-+			adap->fe[i]->ops.release = adap->fe_release[i];
-+#ifdef CONFIG_MEDIA_ATTACH
-+			module_put(THIS_MODULE);
-+#endif
-+			dvb_usbv2_device_put(d);
- 			dev_err(&d->udev->dev,
- 					"%s: frontend%d registration failed\n",
- 					KBUILD_MODNAME, i);
-@@ -840,9 +916,10 @@ static int dvb_usbv2_exit(struct dvb_usb_device *d)
- {
- 	dev_dbg(&d->udev->dev, "%s:\n", __func__);
- 
-+	d->dead = true;
-+
- 	dvb_usbv2_remote_exit(d);
- 	dvb_usbv2_adapter_exit(d);
--	dvb_usbv2_i2c_exit(d);
- 
- 	return 0;
- }
-@@ -912,6 +989,9 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 		goto err;
- 	}
- 
-+	kref_init(&d->kref);
-+	usb_get_dev(udev);
-+
- 	d->intf = intf;
- 	d->name = driver_info->name;
- 	d->rc_map = driver_info->rc_map;
-@@ -992,11 +1072,12 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 	return 0;
- err_free_all:
- 	dvb_usbv2_exit(d);
--	if (d->props->disconnect)
--		d->props->disconnect(d);
-+	dvb_usbv2_device_put(d);
-+	goto err;
- err_kfree_priv:
- 	kfree(d->priv);
- err_kfree_d:
-+	usb_put_dev(d->udev);
- 	kfree(d);
- err:
- 	dev_dbg(&udev->dev, "%s: failed=%d\n", __func__, ret);
-@@ -1018,11 +1099,8 @@ void dvb_usbv2_disconnect(struct usb_interface *intf)
- 
- 	dvb_usbv2_exit(d);
- 
--	if (d->props->disconnect)
--		d->props->disconnect(d);
--
--	kfree(d->priv);
--	kfree(d);
-+	usb_set_intfdata(intf, NULL);
-+	dvb_usbv2_device_put(d);
- 
- 	pr_info("%s: '%s:%s' successfully deinitialized and disconnected\n",
- 		KBUILD_MODNAME, drvname, devname);
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-index 7e817ea506c6..c942a754aab8 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-@@ -13,6 +13,9 @@ static int dvb_usb_v2_generic_io(struct dvb_usb_device *d,
- {
- 	int ret, actual_length;
- 
-+	if (d->dead)
-+		return -ENODEV;
-+
- 	if (!wbuf || !wlen || !d->props->generic_bulk_ctrl_endpoint ||
- 			!d->props->generic_bulk_ctrl_endpoint_response) {
- 		dev_dbg(&d->udev->dev, "%s: failed=%d\n", __func__, -EINVAL);
--- 
-2.34.1
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogTmlrdWxhLCBKYW5pIDxq
+YW5pLm5pa3VsYUBpbnRlbC5jb20+DQo+IFNlbnQ6IEZyaWRheSwgRGVjZW1iZXIgNCwgMjAyNiAy
+OjEwIEFNDQo+IFRvOiBpbnRlbC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnOyBpbnRlbC14ZUBs
+aXN0cy5mcmVlZGVza3RvcC5vcmc7IGRyaS0NCj4gZGV2ZWxAbGlzdHMuZnJlZWRlc2t0b3Aub3Jn
+DQo+IENjOiBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnOyBOaWt1bGEsIEphbmkgPGphbmku
+bmlrdWxhQGludGVsLmNvbT47IExpbnVzDQo+IFRvcnZhbGRzIDx0b3J2YWxkc0BsaW51eC1mb3Vu
+ZGF0aW9uLm9yZz47IFNoYW5rYXIsIFVtYQ0KPiA8dW1hLnNoYW5rYXJAaW50ZWwuY29tPjsgRGF2
+ZSBBaXJsaWUgPGFpcmxpZWRAcmVkaGF0LmNvbT47IFNpbW9uYSBWZXR0ZXINCj4gPHNpbW9uYS52
+ZXR0ZXJAZmZ3bGwuY2g+OyBKb29uYXMgTGFodGluZW4gPGpvb25hcy5sYWh0aW5lbkBsaW51eC5p
+bnRlbC5jb20+Ow0KPiBWaXZpLCBSb2RyaWdvIDxyb2RyaWdvLnZpdmlAaW50ZWwuY29tPjsgVHZy
+dGtvIFVyc3VsaW4gPHR1cnN1bGluQHVyc3VsaW4ubmV0PjsNCj4gTWFhcnRlbiBMYW5raG9yc3Qg
+PG1hYXJ0ZW4ubGFua2hvcnN0QGxpbnV4LmludGVsLmNvbT47IEJyb3N0LCBNYXR0aGV3DQo+IDxt
+YXR0aGV3LmJyb3N0QGludGVsLmNvbT47IE1heGltZSBSaXBhcmQgPG1yaXBhcmRAa2VybmVsLm9y
+Zz47IFRob21hcw0KPiBIZWxsc3Ryw7ZtIDx0aG9tYXMuaGVsbHN0cm9tQGxpbnV4LmludGVsLmNv
+bT47IFRob21hcyBaaW1tZXJtYW5uDQo+IDx0emltbWVybWFubkBzdXNlLmRlPg0KPiBTdWJqZWN0
+OiBbUEFUQ0ggMS8yXSBNQUlOVEFJTkVSUzogQ2hhbmdlIGRybS9pOTE1IGFuZCBJbnRlbCBkaXNw
+bGF5DQo+IG1haW50YWluZXJzaGlwDQo+IA0KPiBUbyBicmVhayBwYXR0ZXJucywgeW91IGhhdmUg
+dG8gYnJlYWsgcGF0dGVybnMuDQo+IA0KPiBBZnRlciAxMisgeWVhcnMgb2YgZHJtL2k5MTUgbWFp
+bnRhaW5lcnNoaXAsIGl0J3MgdGltZSB0byBtb3ZlIG9uLg0KDQpUaGFua3MgSmFuaSBmb3IgYWxs
+IHRoZSBjb250cmlidXRpb25zIGFzIG1haW50YWluZXIgYW5kIGd1aWRlIHRvIEludGVsIHRlYW0N
+CmFuZCB0aGUgY29tbXVuaXR5IGluIGdlbmVyYWwuIEJpZyBzaG9lcyB0byBmaWxsLCB3aWxsIHRy
+eSB0byBrZWVwIHVwIHRoZSBzdGFuZGFyZHMNCnlvdSBoYXZlIHNldC4NCg0KVGhhbmtzICYgUmVn
+YXJkcywNClVtYSBTaGFua2FyDQoNCj4gSmFuaSBvdXQsIFVtYSBpbi4NCj4gDQo+IEZpeGVzOiA0
+N2Y5NTY0NzdkYzYgKCJNQUlOVEFJTkVSUzogVXBkYXRlcyBmb3IgZHJtL2k5MTUiKQ0KPiBDYzog
+TGludXMgVG9ydmFsZHMgPHRvcnZhbGRzQGxpbnV4LWZvdW5kYXRpb24ub3JnPg0KPiBDYzogVW1h
+IFNoYW5rYXIgPHVtYS5zaGFua2FyQGludGVsLmNvbT4NCj4gQWNrZWQtYnk6IERhdmUgQWlybGll
+IDxhaXJsaWVkQHJlZGhhdC5jb20+DQo+IEFja2VkLWJ5OiBTaW1vbmEgVmV0dGVyIDxzaW1vbmEu
+dmV0dGVyQGZmd2xsLmNoPg0KPiBBY2tlZC1ieTogSm9vbmFzIExhaHRpbmVuIDxqb29uYXMubGFo
+dGluZW5AbGludXguaW50ZWwuY29tPg0KPiBBY2tlZC1ieTogUm9kcmlnbyBWaXZpIDxyb2RyaWdv
+LnZpdmlAaW50ZWwuY29tPg0KPiBBY2tlZC1ieTogVHZydGtvIFVyc3VsaW4gPHR1cnN1bGluQHVy
+c3VsaW4ubmV0Pg0KPiBTaWduZWQtb2ZmLWJ5OiBKYW5pIE5pa3VsYSA8amFuaS5uaWt1bGFAaW50
+ZWwuY29tPg0KPiANCj4gLS0tDQo+IA0KPiBDYzogTWFhcnRlbiBMYW5raG9yc3QgPG1hYXJ0ZW4u
+bGFua2hvcnN0QGxpbnV4LmludGVsLmNvbT4NCj4gQ2M6IE1hdHRoZXcgQnJvc3QgPG1hdHRoZXcu
+YnJvc3RAaW50ZWwuY29tPg0KPiBDYzogTWF4aW1lIFJpcGFyZCA8bXJpcGFyZEBrZXJuZWwub3Jn
+Pg0KPiBDYzogVGhvbWFzIEhlbGxzdHLDtm0gPHRob21hcy5oZWxsc3Ryb21AbGludXguaW50ZWwu
+Y29tPg0KPiBDYzogVGhvbWFzIFppbW1lcm1hbm4gPHR6aW1tZXJtYW5uQHN1c2UuZGU+DQo+IC0t
+LQ0KPiAgTUFJTlRBSU5FUlMgfCA0ICsrLS0NCj4gIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlv
+bnMoKyksIDIgZGVsZXRpb25zKC0pDQo+IA0KPiBkaWZmIC0tZ2l0IGEvTUFJTlRBSU5FUlMgYi9N
+QUlOVEFJTkVSUw0KPiBpbmRleCBlYjQ0MWYyYTM3MWEuLjk0MWU2NDAxOGQzYiAxMDA2NDQNCj4g
+LS0tIGEvTUFJTlRBSU5FUlMNCj4gKysrIGIvTUFJTlRBSU5FUlMNCj4gQEAgLTEzMzgxLDggKzEz
+MzgxLDggQEAgRjoJZHJpdmVycy9tdGQvZGV2aWNlcy9tdGRfaW50ZWxfZGcuYw0KPiAgRjoJaW5j
+bHVkZS9saW51eC9pbnRlbF9kZ19udm1fYXV4LmgNCj4gDQo+ICBJTlRFTCBEUk0gRElTUExBWSBG
+T1IgWEUgQU5EIEk5MTUgRFJJVkVSUw0KPiAtTToJSmFuaSBOaWt1bGEgPGphbmkubmlrdWxhQGxp
+bnV4LmludGVsLmNvbT4NCj4gIE06CVJvZHJpZ28gVml2aSA8cm9kcmlnby52aXZpQGludGVsLmNv
+bT4NCj4gK006CVVtYSBTaGFua2FyIDx1bWEuc2hhbmthckBpbnRlbC5jb20+DQo+ICBMOglpbnRl
+bC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnDQo+ICBMOglpbnRlbC14ZUBsaXN0cy5mcmVlZGVz
+a3RvcC5vcmcNCj4gIFM6CVN1cHBvcnRlZA0KPiBAQCAtMTMzOTIsMTAgKzEzMzkyLDEwIEBAIEY6
+CWRyaXZlcnMvZ3B1L2RybS94ZS9jb21wYXQtaTkxNS1oZWFkZXJzDQo+ICBGOglpbmNsdWRlL2Ry
+bS9pbnRlbC8NCj4gDQo+ICBJTlRFTCBEUk0gSTkxNSBEUklWRVIgKE1ldGVvciBMYWtlLCBERzIg
+YW5kIG9sZGVyIGV4Y2x1ZGluZyBQb3Vsc2JvLA0KPiBNb29yZXN0b3duIGFuZCBkZXJpdmF0aXZl
+KQ0KPiAtTToJSmFuaSBOaWt1bGEgPGphbmkubmlrdWxhQGxpbnV4LmludGVsLmNvbT4NCj4gIE06
+CUpvb25hcyBMYWh0aW5lbiA8am9vbmFzLmxhaHRpbmVuQGxpbnV4LmludGVsLmNvbT4NCj4gIE06
+CVJvZHJpZ28gVml2aSA8cm9kcmlnby52aXZpQGludGVsLmNvbT4NCj4gIE06CVR2cnRrbyBVcnN1
+bGluIDx0dXJzdWxpbkB1cnN1bGluLm5ldD4NCj4gK006CVVtYSBTaGFua2FyIDx1bWEuc2hhbmth
+ckBpbnRlbC5jb20+DQo+ICBMOglpbnRlbC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnDQo+ICBT
+OglTdXBwb3J0ZWQNCj4gIFc6CWh0dHBzOi8vZHJtLnBhZ2VzLmZyZWVkZXNrdG9wLm9yZy9pbnRl
+bC1kb2NzLw0KPiAtLQ0KPiAyLjQ3LjMNCg0K
