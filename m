@@ -1,100 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796383477;
-	b=AxgjG1VDCVpJz6UtL4fC7eqi4i7rnCijrJ2jshlwvmfrYjn6/0tRFw0aL6KLgHrUbcZo
-	 IJ64UaY95/OoSFkWhsCrznngmsPmiial3bkLDhSGzIhJvuVWclffcbfhbv22RvB+v5agA
-	 RtShriL6eQizJ0jGsQOQ+aVsv64Ayax4/MViI8HnF7hLWc4SFmohGu+sn4XAIBfTIsJjm
-	 Ld/1hqSO+ZW3skNU51zLluoM4arGnWl0xBCNXo4+RzgQwyorJtH7j6kjGG0o2oPCLMx2a
-	 a7/1SA4yonWX/v3Vbj9nwi78f3OaIFA4KZTXrjzD2VjGqSxrmmQ7abU4oTu2T6ZxGlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-	b=qTmG256ik9d0k3HkYnDK7SkDeglTkqljJmz4c7Uc+csclUpUCz1gPuZPnSbQ1vcqN8Y2
-	 OcbYgpRQpcBkaIUY33JjYdrBpjn5rTFW3Fruiiy7ZF45PJfeNmKl13OhltTNfwblaCas/
-	 sHQf1ieEzgmdqlq/AdMPUAp1HzrVPiWyaZacfoCk2AmFpSRoGuS0zUsmTtQnGP6UJU5m6
-	 xnBLfEP/9FMgNpMqkB2ZKOMijN7kNw+ho2165YaLIiShxjkuagoTZY6oTywsOsWLFKYe+
-	 u0KDd2R3yorStW3EU7TwDEwJ0i/wWYEUXxdKU1M+dBaWC4wzHRm8x4bzMuh8L115rcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RfXM7xzK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796383522;
+	b=MHXnfGgw6y9ux6JArjlhEACpy6YRTEE4OUzTKYJIFvvY0sYEnyd0nf46MLU1Ux9Z+hmD
+	 usNQWWVIdm8Oa553s2mL24aKsMOE4glWCR3YYopQCjqCaDjhjl+3vRbOTDU+jlZtet1SD
+	 G7EUvom9qqI3DSrsae1w4JdpMp/3HnrW7FvrkS5D1uTA0TIRAJsEi9DazTtarft1L+5X9
+	 WXSnpkV+7iduIE3ym5mbYyisWPVvVzgWmpt9aezg1rFp5qXdCwnmYe3k/rkWMp4Yc2UxR
+	 hl3qWDbcKy+H1pY4sFliZ3OvsgKRFUqwaQkbFgarGfAKwaDzChdcoKGpC638/I452qA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383522;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=TCep6vRdhBauonk+acS32ihYZ53/qIj5yx2NKBJ3WQY=;
+	b=Nf3t7QNAqRIEvwrU6T3YDffEwaWoKiRRMZ2KJfPyzvJq1OJ/u1ScQ7fXvPWHQjUO4Y1r
+	 2kuBB47EJS87lDwbzWsMhhYNdTO8uziu+u4xOCHu30OL0fIyou+aqN4P+K5nVGu9SJkK4
+	 ftLMAj/jAxYMx7mg+YhXcaxgU2AW6lESS83e4JdoAij/Bghv4XImmIYTsAp52OlfS/Ts0
+	 ERE+HVCfMLCmRBSAFU2mw47ctEFjk6rO7s7xmspzAy/Po2wZC01+ynMFRT1kuBx9RplZ0
+	 1+qDbQHo9xNrktT2lKHmFBIWf6V0aHvXnnJBxWhB2QQZ4onMdfgJ1AetQfyHIqtGkKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="eBUaE/By";
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD47606A337
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD47606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E997606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E997606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RfXM7xzK
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5273da69b9so10203666b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:24:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796383475; cv=none;
-        d=google.com; s=arc-20260327;
-        b=n8surHEaexnkVRCZWneByEGpgxYmjnQACFuk2gTDXSWugscF4wr7JMXa3RjyoKAArx
-         QTmQOAJRhbMxylwHP2uR1aI3gDKk/18Kod7TjemBQrXgo9o3x4k5QSw1a6aIbQ195494
-         zMiFjAsv0HxZDXqU80+hoOGJYE03GdYEKPvzb3n/qToLJBSNJnW3vFxntBSDYASUixPo
-         cLeUtWd+T+3Slgc/+b/jNka7zeok6v/iofqLUyNMGiW5xzU1laRKzjBXpbClsHNNrUX/
-         3GJw+EPlgEi0EWHGeJORzL6zSnNALj/KEH06N+XDovxAD/LCQj0ppP8DENmecMrRMGEV
-         ILdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-        fh=y8Qn+1DNRGKH15Utas+GbAiLjNgXH1s+04UlEIiILsI=;
-        b=RqhXWMgnZJVYQ9Y4boKKW2I69VJu3ZeIfTlB/x7lgBeH2Y8LaQnyOOGcwBdjC7AdFo
-         WeArHJHz0Cz/1RD2sPU+Ksb0ank2rTJ87fMzQE0sVKSUwzr0bUjWAipYnSmqllVnL5LJ
-         uCCcXrcBUGUTtcz/9U4h95HKhhz1iSeMgyyzVQ7K2Uu4U3AmqcSF/xnlFt21FabPgVFy
-         Dnq+ss3xcIXy38NFiZ2f2XsYY7WtEMegIeY00YfTTQF8aMLjDP/SgCpTwmBqNfAoqzTj
-         J0tsGrQzUM2AT8AxVTjxM4keVP2pZWQpOQUy2ylY7visBReZmEILQ0KBYh2BRWcdkyk7
-         hCBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796383475; x=1796988275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-        b=RfXM7xzKf7R2kS7MtXZ7r3XndxG/iGCbklMmmuQdeZy6DCk8f7z2Ze3fPo2rMJm1Ww
-         jEmxUS9aBNLKt2MA0sCj563On8jkGkYGoUAF+f8i7kRhtOsOrbAeakbEON8Uj1jtddWr
-         kVwJLdRs5okIHrQS07SB8e9v7EBfbLPrUel7vLu1tQELkyWmG+TK8bo5+zmUEInTLokA
-         ESTT2NCbfRhyFItQH7CX3rK89aIwToKdvLGpjW3oazxXZB/VyGdOprOW6vQcIIBRZpNT
-         Oea/XwR72rD6r067pYZLF35O3TnKVNvcNNQJR4Am5DgDk0jPYExnLSOtDwlfMB7ndCsA
-         mvzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383475; x=1796988275;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mwS3thYGKssgL5we9uBO2sKZxyY0spYH+o44N6bpItU=;
-        b=nDo7a3ttQVruPhQXfXHF+wBIlWv6T0xQ+V2ciL/ipHJNe4UcIhU6r7HzecQ5kKDB7t
-         3JV78wl5ST5l1KLMkfUE213i1UO3UUATQ+V2qOhMUx9fcZeeXlHTNbNF1zh5XFwcCRhs
-         XgL8nuoLmpo2xebfIAeBfH3jHklHLv+TzyJe/uZt0GP9bU/WxrlEbQNLXd6bg3r9PH9W
-         U01rl9vz5ro+oDPS4bt/7q1TlikFFcKmOGxnRWXZrOxgt8fzY7gwpuFXjoyyS31eAlpG
-         x6VsE1OhaKJ0TTsjIKmvUdfPeZKL77Fd6AnlO/PHPFePPvhbukLrWsnrjKkoC54dITT6
-         sPQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUbp838ueeR9Z6FNHwc9L9W/YfEjVvy1MCO+8WGL5UyGFjA2O/91i2Yu2edGmzglKpOLgvpSE6XzYy4dw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vGSBhdGWzYvH+FhFZ1HRlQqLiVYR7p1yl2D0/S6DvB59VK8Eb
-	OQJ6R3pt4vBRTDp+qkRtuwQE5bAwWlyt+Zcgey5kJ6wZrZtuPRKRz/PYgC05qxdCg0N6bqo6G6i
-	rgg8cNZe9B0weJoGvkDTaj+n5VGOvdfU1nVJ5J6rhLg==
-X-Gm-Gg: AZFdTZfKi2dQcW8UFvEuT3/U2Q8bMMVQz9/GZx18lSybnLdwiltHIwVTw3zBpbpRH3Y
-	YuEMoDHve6frb8Csj8UeLuV3fHLGMBST8D0sPd7RxXu+Ya+D+6dBi4oV4GyxjFSQR2V8Lsre/LJ
-	60pe+a4qoL2tGwGHCNa8NJWkN5u05hZNL9PEPmf73oHrM0dfYXpygUQsQ1yDqbrEQGWTqe5/PMs
-	Xz2cixnGvhyPc9yOHutmXwYLZVGtrz84y9F/swV+z//3K8xlBpnEPKPq1yutmonH0eEYbRTzD6V
-	a/cRfB5dbK8nAaLOAT4SYSVPhaHWbvBV2wt3tpvyVI6Dtca/llbItcDNo4Dr7xBi1fRM/35xVVy
-	uLqCl8tsxqSfW2DyJMjNoq2p3wG+uFsYBO9mgH3EduIa+ALBvzI/kSeE/FzlQ1fk2/YJ+
-X-Received: by 2002:a17:907:a88e:b0:c46:8913:d89d with SMTP id
- a640c23a62f3a-c52621cb828mr104163466b.14.1796383474925; Fri, 04 Dec 2026
- 03:24:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=eBUaE/By
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796383521; x=1827919521;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=n413w2omktDViKeuzwtx1oPXZgW4DN8U8VXQvt4xBkg=;
+  b=eBUaE/Byl5Ng6fQFTAVw0RkKGqBPonmATJ9sUhPG9eg0fuzYlCUr4dpl
+   /qIZaA8NrUCBECbWBYLp3kvX2o71atHU7+HLRXWieytaVNwFmPwPHxpF6
+   4ZEmIyv/Gl2Fb6t5QeqtkHI8SrcIAUNWhdpF8Y2EMygol28HFdkV57SIc
+   1JS5JxV8OctROqQF2e50QMTzSOjknqTaeeGBcklVaarQMsHd54vnq9TYV
+   DwsPoroqGWlWKn0MuHmR3N+9/9Oc/QHCsXB1rEeVarWCyOvorCw2LWbVl
+   XY9QFOm2DTBSTRpIKBmnbpeBRxZfiFABO4LbudX1MWQ5tuJAbviBHUn9X
+   A==;
+X-CSE-ConnectionGUID: jcNWpL8ERU2LDfiRgrrzaQ==
+X-CSE-MsgGUID: eBU+A944ReG03ysm7lCHSQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="264249304"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
+   d="scan'208";a="264249304"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:25:14 +0900
+Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 0EBE41C1C701
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:14 +0000 (UTC)
+Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id C45748D82A5
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:25:13 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.40.253])
+	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 4DA6D1800656;
+	Fri,  4 Dec 2026 11:25:08 +0000 (UTC)
+Date: Fri, 4 Dec 2026 20:25:05 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org, 
+	gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev, 
+	oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com, 
+	sdonthineni@nvidia.com, lpieralisi@kernel.org
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Message-ID: <axKhzXOwZKl_hnwM@FCCLS0092175.localdomain>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,141 +91,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
- <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net> <20261204094552.62ffd53b@pumpkin>
-In-Reply-To: <20261204094552.62ffd53b@pumpkin>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 4 Dec 2026 15:24:24 +0400
-X-Gm-Features: Aa3M54rSU9mht6NKRyu_MMROgD-Wwj-sxm4Y2kYV8PS8KFg79gCP5D5996zIUtw
-Message-ID: <CAKTNdwEF6nYP5-TuzkMi2CP2eV5TXarZEnEW5SQ4Cc7u_p4ovQ@mail.gmail.com>
-Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
- device ID
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, Ryan Leung <untilscour@protonmail.com>, 
-	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 
-Hi David,
-
-On Fri, Dec 4, 2026 at 1:45=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Wed, 25 Nov 2026 23:36:40 +0400
-> Alexey Charkov <alchark@flipper.net> wrote:
->
-> > Bootloaders on several platforms derive a stable MAC address from an
-> > identifier unique to the chip, such as a SoC serial number in OTP
-> > memory, so that boards without dedicated storage for an address still
-> > get a persistent one. They patch the result into the device tree they
-> > pass on, which leaves kernels started any other way, e.g. straight from
-> > the SPL in Falcon mode, with a random address changing on every boot.
-> >
-> > Derive the address in of_get_mac_address() instead, as the last resort
-> > after any stored one, from a "unique-id" NVMEM cell. Doing it here
-> > rather than in individual drivers lets any controller with a device tre=
-e
-> > node use it, including PCIe ones. Pick the derivation by the compatible
-> > of the referenced cell, as the algorithms differ between vendors, and
-> > index the addresses by the device's "ethernetN" alias, which is how the
-> > bootloaders assign them to interfaces.
-> >
-> > Start with Rockchip, whose bootloaders hash the CPU ID as a lowercase
-> > hex string with SHA-256 and XOR the index into the last octet. Follow
-> > U-Boot's rockchip_setup_macaddr() exactly, so that both yield the same
-> > addresses.
-> >
-> > Suggested-by: Andrew Lunn <andrew@lunn.ch>
-> > Signed-off-by: Alexey Charkov <alchark@flipper.net>
+On 12/04 09:57, Steven Price wrote:
+> On 03/12/2026 19:05, Suzuki K Poulose wrote:
+> > Right now, we configure and activate the RMM at boot. This is not ideal
+> > if there are no users for it (e.g, KVM is not enabled in CCA mode with
+> > kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+> > hibernation. Delay the RMM activation and leave it to a user (KVM or
+> > PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
+> > to serialize the activation requests.
+> > 
+> > Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
+> > Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 > > ---
-> >  net/core/of_net.c | 105 ++++++++++++++++++++++++++++++++++++++++++++++=
-++++++--
-> >  1 file changed, 103 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/net/core/of_net.c b/net/core/of_net.c
-> > index 93ea425b9248..1f9858d2d444 100644
-> > --- a/net/core/of_net.c
-> > +++ b/net/core/of_net.c
-> > @@ -4,7 +4,9 @@
-> >   *
-> >   * Initially copied out of arch/powerpc/kernel/prom_parse.c
-> >   */
-> > +#include <crypto/sha2.h>
-> >  #include <linux/etherdevice.h>
-> > +#include <linux/hex.h>
-> >  #include <linux/kernel.h>
-> >  #include <linux/of_net.h>
-> >  #include <linux/of_platform.h>
-> > @@ -97,6 +99,99 @@ int of_get_mac_address_nvmem(struct device_node *np,=
- u8 *addr)
+> >  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+> >  include/linux/arm-rmi-cmds.h   |  1 +
+> >  2 files changed, 54 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+> > index 77255a90e0a6..8e53d4ff9ade 100644
+> > --- a/drivers/firmware/arm_rmm/rmi.c
+> > +++ b/drivers/firmware/arm_rmm/rmi.c
+> > @@ -15,9 +15,12 @@
+> >  
+> >  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+> >  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+> > +static bool rmm_ready_for_activation;
+> >  static bool arm64_rmm_active;
+> >  static bool arm64_rmi_is_available;
+> >  
+> > +static DEFINE_MUTEX(rmm_mutex);
+> > +
+> >  /* is_rmm_active: Returns if the RMM is ACTIVE */
+> >  bool is_rmm_active(void)
+> >  {
+> > @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
+> >  	return regs.a0;
 > >  }
-> >  EXPORT_SYMBOL(of_get_mac_address_nvmem);
-> >
-> > +#define ROCKCHIP_CPUID_LEN   16
+> >  
+> > -static int rmi_configure(void)
+> > +static int __init rmi_configure(void)
+> >  {
+> >  	unsigned long granule_feature;
+> >  	unsigned long granule_size;
+> > @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+> >  	return register_memory_notifier(&rmi_memory_nb);
+> >  }
+> >  
+> > -static int __init arm64_init_rmi(void)
+> > +static int rmm_do_activate(void)
+> >  {
+> >  	int ret;
+> >  
+> > -	/* If we can't agree on the RMI ABI version, don't proceed further */
+> > -	ret = rmi_check_version();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_read_features();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_configure();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> >  	/* Activate the RMM */
+> >  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+> >  	if (!sro)
+> > @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+> >  	/* Mark the RMM is usable */
+> >  	WRITE_ONCE(arm64_rmi_is_available, true);
+> >  	pr_info("RMI configured\n");
+> > +	return 0;
+> > +}
+> > +
 > > +
 > > +/*
-> > + * Rockchip bootloaders hash the CPU ID as a lowercase hex string with=
- SHA-256
-> > + * and XOR the index into the last octet, see rockchip_setup_macaddr()=
- in
-> > + * U-Boot's arch/arm/mach-rockchip/board.c.
+> > + * rmm_activate - Activate the RMM if it is usable.
+> > + *
+> > + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> > + * ACTIVE).
 > > + */
-> > +static int of_mac_from_rockchip_cpuid(const u8 *id, size_t len, int in=
-dex,
-> > +                                   u8 *addr)
+> > +int rmm_activate(void)
 > > +{
-> > +     char hex[ROCKCHIP_CPUID_LEN * 2];
-> > +     u8 digest[SHA256_DIGEST_SIZE];
+> > +	int ret;
 > > +
-> > +     if (len !=3D ROCKCHIP_CPUID_LEN || index > U8_MAX)
-> > +             return -EINVAL;
+> > +	guard(mutex)(&rmm_mutex);
 > > +
-> > +     bin2hex(hex, id, ROCKCHIP_CPUID_LEN);
-> > +     sha256(hex, sizeof(hex), digest);
->
-> If you are going to use sha256() (or pretty much and other hash
-> function for that matter) you might just as well hash the ascii string.
-> sha256() does seem a little excessive, jhash() would do even though it
-> only returns 32 bits.
->
-> > +
-> > +     memcpy(addr, digest, ETH_ALEN);
-> > +     addr[0] &=3D 0xfe;        /* clear the multicast bit */
-> > +     addr[0] |=3D 0x02;        /* set the locally administered bit */
-> > +     addr[5] ^=3D index;
->
-> That doesn't look that good to me.
-> Setting the 'locally administered' bit doesn't really help with uniquenes=
-s.
-> There certainly used to be plenty of physical ethernet cards that had
-> 'locally administered' MAC addresses burnt into their EEPROMs.
->
-> It would be better to use the same OUI (first 24 bits) that Linux uses
-> for 'random' MAC addresses - just with a random number that is fixed
-> for the specific hardware.
->
-> IIRC 'locally administered' addresses mostly exist for DecNet where the
-> MAC address was set by the local network administrator and was used to
-> allocate a 32bit value that identified the machine (cf an IP address).
+> > +	if (!READ_ONCE(rmm_ready_for_activation))
+> > +		return -ENXIO;
+> > +	if (READ_ONCE(arm64_rmi_is_available))
+> > +		return 0;
+> > +	if (READ_ONCE(arm64_rmm_active))
+> > +		return -ENXIO;
+> 
+> Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
+> 
+>  * rmm_ready_for_activation is used only in this function and
+> arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
+> use WRITE_ONCE() which makes this look extra dodgy.
+> 
+>  * The other two have some minor justification because we have the
+> functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
+> hence pair with WRITE_ONCE() when setting. Although AFAICT those
+> WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
+> rmm_do_active() call below), so there's no actual need for the
+> READ_ONCE() here. My preference would be to switch to the helpers rather
+> than encode the READ_ONCE here.
 
-I'm following the existing derivation used by Rockchip algorithms
-already implemented in bootloaders both upstream [1] and downstream
-[2], so I'd rather not deviate from that logic to ensure we arrive at
-the same MAC addresses from the same CPUID.
+nit:
+KVM now checks the return value of rmm_activate() rather than calling
+is_rmi_available(). Are there any other callers planned? If not, could
+we drop the exported accessor?
 
-[1] https://elixir.bootlin.com/u-boot/v2026.10/source/arch/arm/mach-rockchi=
-p/board.c#L326-L364
-[2] https://github.com/rockchip-linux/u-boot/blob/1c535d65b8509f388d09e49fb=
-6961f49fda35a1d/board/rockchip/evb_rk3399/evb-rk3399.c#L77-L108
-
-Best regards,
-Alexey
+Thanks,
+Kohei
