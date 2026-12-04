@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410293;
-	b=0ufrzTk2dmJIrM6HwtDfjm0qVFmeyLGY8UqkmxEjp3apuawHLFoIedeY3EsgxXIXx1HA
-	 9cN5iNLHNbGd7QeRnE1maDmYAN0lB8vfshC2VFRsyIoybcNO+ElFuJdlrmuqEcd9BoLJt
-	 NZBzSRMtD4HDp/U8nF42RzbhTQwAA8AvQ6YyHQzrtKR/wtjCD0U4RWA6BIAmzEv2us5WN
-	 FEkIBl8bm0pHZuiiUeO+R9uFvKHVCDHz65Lb0F0oULLXpnufBSropuy1Udo7p4yb7QwHY
-	 FyRWumNFh66iOPDLgcPHT49C/GTIpe3NkEhfBMEAM8vLuOOBqeH6ZCfSACAE8VvOyPg==
+	t=1796410297;
+	b=ZagzbuLfPUJ6omU+oKCoBCOV1mIwR9M9hnouIZjTur2r0AMXEyqI8IHHWvIofCmU2hUC
+	 kXGeoUMwnDIE15V+zROkU+SH3njinEQLyjnM5S4B4S2gunX6tghP5r01iXKs6AODE9C5S
+	 EUiLGzeebwn1K+JhDdcfqBqbQQqdcvAaGZbw/cYc4DrabKJo0gITexYGWrNiG9sNezuXa
+	 /MeEaBx6MNjY3KtG7euFxW0omUB1Y+7DU1qMRoeDa0NwiVMnLUj4ZFYLUwHU1O0CxXBgx
+	 tMLqmRTwlViuSzKgMLkhzbw4M6OPlw/6tU5Baahk9p+cZgyUUxVX+HnZ/begp+nGtKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
-	b=J88oGIYYP/bhYWLR3AtZ8IXN6IK6WUDmDd2Sn50re+65PNPu47CT40C4MaoqXMtLZkvd
-	 PON39a4Od6JAd2go8mt2Iz+ztbXS+WbFjbA6FOfDUAdfkswCb6ThReYyN4B05/OqHfRSz
-	 cOcuEEV+vxuWt2Zg9r2zuxBe1xiqWuBm6c8gR8jhxvQsg6lKROyc/ZkQm3As+4q5piSlN
-	 CEsvFvwMTnnn7ksgVAciw6GqFiFSld9k+4xLuXN/lvR8mUwADdLTUiWmOBZAkHaeoe2ic
-	 Tn4/Q3pISv4vE05GYyNsE7yae4/iHPCvxX+Id/81DYVQ3oWl6zviXnAWDKtKhO/4jlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410297;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
+	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
+	 To:X-Mailer;
+	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
+	b=wbSApdbTKD+DsrWzOgQPshheYjnbwY0f1uyzZg0F+MeoSwaUPrCTh+FQLFmZzW3icLLR
+	 JVVxlmeLd0GX3DEkhndrmgli6xJYnBYV+/LXufkImOSSQer54XdXESridtGU7Aa6Dnv2q
+	 heyB4BAqXjXuzyVy5uQKmBErM/b67cGaqh2yFgQb9IwuQ3x5a/N3TOariwmkkM3kkgW7n
+	 TVp20DPSnQ77AQtHuCB3kiSFAZPbaKUXCP68l+7ot/fVgKvqN4B3kx7LYGIeTI3iCRS2i
+	 AVxUB/LG7t3FU6vRbjM+/LNaJz1uRvUffP4lJhEtmvj5r9tj7eUE3MOanL1xXcPI6bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GMLUi/K0";
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
+	arc=none smtp.remote-ip=95.215.58.49
+Received: from mta1.migadu.com (out-49.mta1.migadu.com [95.215.58.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C813B606A680
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C813B606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12039606A335
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 18:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12039606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMLUi/K0
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5adf7eacdso296547c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 10:51:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410292; x=1797015092; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
-        b=GMLUi/K023flpRwt2CEqI6YwEFLBmbSdOfzLd45a1cBUc9vmbFscPISnCT1KbhbgiY
-         Md7T0paH6IGgooAfvew1NJ1g4sZQW+Kp6xSNcSpwF3g3rR75fD4l2dMKN7e+LXdW/ZW+
-         qRZf9PfjWAz2P0IDrGEiczhCHJqcuEZgiBiexHzFodvuvTxCgChHekatyexUhH6uJxUz
-         36xZPe5bkfcyKmGl6FDrOIIw9D6ehHnW2KktlzemRnqFafAiE8XBJk2HYA3XA7Bfmly9
-         q7XnrvuYvy9iNsRcMrPNBQfYiWJSie3HCc7z/jQjYtZnUrVogwKNv6YVYy+jr5fRNySl
-         L2HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410292; x=1797015092;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2YkqTx+crth3Kbd83D+59ziru/VXkGwF3KvpHyENnQ0=;
-        b=x0MVUJ2+X/AfP6l2g9la1X8O0ecf5YxXyGvu5n5cM17wMYAL2W1VVME6dfO8YXj5xD
-         csEKePchs/tgQzrr4n2H0jPWwaQP26l/v7n+CgCe6ZAkCgZdPYNof6/hqolaTfMSvH5d
-         cMr5+8/h/5NvH5nXecFezaQRr6zMvdNx7ohCc82aZfTCaNuuyFcvb20LYlezfuyDBs3f
-         IDIcdiPwcTscRmazIC5dwhLgeocelO4KjuXjovtrZgDktvlHtdMwU2UzbWJ4qwc3cU5v
-         3Q3z+RZ5tOzrwKn/9ka3lkOdaFIomSSpPJ+4Ui8oTOrH8iaVhqGvTzYZtdx87/Y+cPIN
-         ObMA==
-X-Forwarded-Encrypted: i=1; AL+hErH5h6tRzLb5m3qp0jwvaB8bp8XxL4EWkjnHLmFlulQlNuFv1sCoaF8wVeG8mD1Vliu4o9LgUU9MlUDqIYw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iPLIEKLhl7Ajf9UzANXcAaIEUXnleMmkGOf1nhp/yzDsPXU7d
-	b4zGdhM6aj7LPaPnbVapAy7jCY8ebeDFdUiuwV/0FlxhIFmyo+klS7fy
-X-Gm-Gg: AZFdTZf9MJ8grJZkUJO/h1rJn9YesnFSfR2zZchpDAGqAJG6UmC36Qtm8u7Kw+5TWqt
-	Kk+maPACsAAm2XWrVsQtYoaOtoVutM/IslIDT2E1Fvafzv8BzIDScx6VWKo0Oj8jvHPmL3P0Fme
-	8pa5N42bNHkp3bg8LsumitanzNg8kd9htCbIo77EJy42o5cQagqM8UZsuAqd4rDAzQfoXCyqNfL
-	Ks+ld6Ap9MfC5uCr2wMc4xerT20TaVuDf4tWSejv12IvSjMCuy6K9rj9RZQ2mUBVWtCTCpaw0Mr
-	RGIGK8fZGR2cUn9lKhazcp1iHHSzLGYys3fNVfMJGiJ59tA12OrlxTit5oL6aKgPF2T/cDH0JNc
-	1Gdk5cOdJPgEIrXizi3gNGDHHShFJMZ71SQ9XzoCud5IgwogWAWWu6UjpCJC7zHZCjf9gMq6SkW
-	RnI7wX/PwTyQbGe6tUrpQ3wcCYNRwhKAhOlG1CcLRJXrPMR9vkLdLhgFTZR5rLHlqf/t5LDmmyZ
-	uvt3wwL/TlxYcy5rBAb+jvH4bAoFfOI+lb0ueSFhr7SxsBQlpLnmhHCvLOM9/7CEj9sDZLJVx1h
-	u2Cvl7c8AInvr6aG5VpjFNkBjbfPptoeiPYzapyUyCGiFM4+kfKmtR6BmTeWT/ndSTY=
-X-Received: by 2002:a05:7023:e57:20b0:166:b307:5855 with SMTP id a92af1059eb24-1b5d6fd6306mr2661873c88.0.1796410291711;
-        Fri, 04 Dec 2026 10:51:31 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm9324498c88.5.2026.12.04.10.51.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:51:31 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Petr Cvek <petrcvekcz@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: pxa27x_udc: Keep ep->lock while queueing on ep0
-Date: Fri,  4 Dec 2026 10:51:28 -0800
-Message-Id: <20261204185128.1688263-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796410289; v=1; x=1797015089;
+ b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
+ UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
+ X0GpXbdvcIcFKafxoleX2IjE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
+	Fri, 04 Dec 2026 18:51:28 +0000
+X-Mizu-Trace-ID: c914a38758e8f9c5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Aditya Garg <aditya.garg@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,100 +58,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
+Date: Sat, 5 Dec 2026 00:21:14 +0530
+Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>,
+ =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: iPad Mail (24B156)
 
-pxa_ep_queue() adds the request to ep->queue under ep->lock, drops the
-lock, and then runs the ep0 data stage: it writes or reads the ep0 FIFO,
-completes the request, or removes it again with ep_del_request() on an
-unexpected state. ep_del_request() is documented as "Context: ep->lock
-held". The ep0 interrupt path, handle_ep0(), works on the same queue
-and FIFO. When a gadget queues on ep0 from process context, as FunctionFS
-or a UVC gadget does after a delayed setup reply, interrupts are on and
-the UDC interrupt can run handle_ep0() in the middle of this sequence.
 
-The ep0 block ran under the lock until commit 5e23e90f3388 ("USB:
-pxa27x_udc: Fix deadlocks on request queueing"). That commit released
-the lock before it to avoid a deadlock when a completion handler queues
-a new request, and noted that ep0 still needed a proper fix. req_done()
-can already drop the lock around the completion when it gets the flags,
-as nuke() and handle_ep() use it.
 
-Keep ep->lock held for the ep0 block and pass &flags to the completion
-helpers, so the lock is still released while the gadget's completion
-runs. A 2017 RFC took the lock in the same way for the OUT data stage.
+> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
+el.com> wrote:
+>=20
+> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+>>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+>=20
+> ...
+>=20
+>>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+>>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+>>>> +        return -ENODEV;
+>>>=20
+>>> This is a hack. And it's even indented wrongly.
+>>=20
+>> Do you have a better idea to avoid using duplicate devices?
+>=20
+> The commit message is poorly written to advice anything.
+> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
+ith.
+> Can MAC case be enumerated differently? When the SMS driver is not compile=
+d
+> this one is still in use, why is it not a problem? So, there are many unas=
+wered
+> questions...
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
+MC reported values are more reliable so we developed a driver for that. But i=
+f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
+ther from SMC. So we need to disable it from ACPI.
 
-Link: https://lore.kernel.org/all/7670be97-1199-3c5c-8959-4b982d0fb9cf@tul.cz/
-Fixes: 5e23e90f3388 ("USB: pxa27x_udc: Fix deadlocks on request queueing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+One way is to simply check is the device is a Mac and disable ACPI permanent=
+ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
+o that we don't loose battery.
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested; I do not have this hardware, and I
-    have not observed the race myself.
-
- drivers/usb/gadget/udc/pxa27x_udc.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/pxa27x_udc.c b/drivers/usb/gadget/udc/pxa27x_udc.c
-index df5cca43afbe..d20ccbe332d7 100644
---- a/drivers/usb/gadget/udc/pxa27x_udc.c
-+++ b/drivers/usb/gadget/udc/pxa27x_udc.c
-@@ -1102,13 +1102,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 	_req->actual = 0;
- 
- 	ep_add_request(ep, req);
--	spin_unlock_irqrestore(&ep->lock, flags);
- 
- 	if (is_ep0(ep)) {
- 		switch (dev->ep0state) {
- 		case WAIT_ACK_SET_CONF_INTERF:
- 			if (length == 0) {
--				ep_end_in_req(ep, req, NULL);
-+				ep_end_in_req(ep, req, &flags);
- 			} else {
- 				ep_err(ep, "got a request of %d bytes while"
- 					"in state WAIT_ACK_SET_CONF_INTERF\n",
-@@ -1121,12 +1120,12 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 		case IN_DATA_STAGE:
- 			if (!ep_is_full(ep))
- 				if (write_ep0_fifo(ep, req))
--					ep0_end_in_req(ep, req, NULL);
-+					ep0_end_in_req(ep, req, &flags);
- 			break;
- 		case OUT_DATA_STAGE:
- 			if ((length == 0) || !epout_has_pkt(ep))
- 				if (read_ep0_fifo(ep, req))
--					ep0_end_out_req(ep, req, NULL);
-+					ep0_end_out_req(ep, req, &flags);
- 			break;
- 		default:
- 			ep_err(ep, "odd state %s to send me a request\n",
-@@ -1135,7 +1134,9 @@ static int pxa_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
- 			rc = -EL2HLT;
- 			break;
- 		}
-+		spin_unlock_irqrestore(&ep->lock, flags);
- 	} else {
-+		spin_unlock_irqrestore(&ep->lock, flags);
- 		if (!recursion_detected)
- 			handle_ep(ep);
- 	}
--- 
-2.25.1
-
+I understand the issue with commit messages. The author's native language is=
+n't English so he is unable to communicate properly and thus is using AI to w=
+rite the messages. I'll try and help him here.=
