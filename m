@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361859;
-	b=ihNZoe6Gigt2rH5DX/E4z/ilviN+h2su1raj7i7JBQLBb5wcTbc09PM4jqZpAeLqxY3X
-	 k95FVPfa9eLy5y8KazOGleWoKbf4tlRYsgWGzja/hWeztVqJIsYDZXw3GjztDnIByEZVP
-	 PR1ApMOvLKO09BVe0JMeJeyUObUHCZX8CMcCESm9tWY3GU6S9Xj5gCZy4fLEaleBtg1w5
-	 MUY19kkJXIkfwhHZxOn87kQtlXBbLuI51sfRpZl5LkUw1eLohGSU85iMhXGrEsoNvOfHz
-	 PDkBkyCTXZelHJZDUP3cjLU6JZR5ops97KmgOfA4CMabnQ6bIkOnuUVTBHUpXKJrMqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361859;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+SL7ay5RKnYkFATju/wSyRkL6bNZuGuUHmgJm8lSKmo=;
-	b=yf6aOTnx/fbUbWw05tZmyP8BnFSdcfezMdvUXwb73Z3V9xaHh39UdAXjZ5/o8B2A4hSM
-	 ymzFhNu8CBonepCe2Knq0WhYzJdP8tOZNbCbj7rLvRmjqFzm5yLDCDaFwhvI27Wlj56qU
-	 Ikzi1tSacXhLHivbOCghyy9RI2GMp39CaFq/+16MSVMT1+71LWKmON+KGht3WBmCDdjyi
-	 528CJ484JmHIMD1duIdOvfSoFRz3VXL4vJ8e6lRGKI1Yo7TqJ7amVBtrzoNmecr+N4Q1S
-	 RDTuH9j3iyW0e62vQxVY2Zbo/01WYhZ/KXTv7gC+NKqt0ZnjOzKSNkBHy9/CPeXPx3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64207606A32C;
-	Fri,  4 Dec 2026 05:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64207606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=+SL7ay5RKn
-	YkFATju/wSyRkL6bNZuGuUHmgJm8lSKmo=; b=QrK3oYbWu5E0kAKC8GHXsVVva7
-	tG0LYsGLyYbcayREpNtXJU5Gag3fxMFWvgEjUQGtwOueoS0GocAfQetrhMhwcVCj
-	K72NIinWjDs2xk8k7bCY86DbaQvz3Tsw9gv3z9STkhosM4aDyTeu+1pBkgu0sn2L
-	/Pf1fH8UTNspN8dD8=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDW2v1xThJrBQCJAg--.42911S2;
-	Fri, 04 Dec 2026 13:24:02 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Antti Palosaari <crope@iki.fi>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-usb-v2: keep dvb_usb_device alive until frontend release
-Date: Fri,  4 Dec 2026 13:24:00 +0800
-Message-Id: <20261204052500.kern178-v1@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796361985;
+	b=fxgdMkjrrbsCx3NIIrYoZuRBJKJ+xp1MQfY/XVGnrI7EHuC8IthfEiABfWnrXLXSrECy
+	 ODNeEMSVd4D1K9YwuBAy5lh+4L/6mYglFpl510NYRF54nhq0Vd5IVjtDlUi4ieER4s4dx
+	 mMQabh+COWIkjqEB2Qy6oSrVXIx1SCvNwRzhwapI+j03Jzm3KI1JDNyBcfDXG+aL5QuCu
+	 zj0BeJUHv0nQIxgCKfY0OQ2YP4FPW1UahPjx8Jm63icUSX/KTr0kmuyT5fAB0YcIwUOsU
+	 8zo0Jo4b6woZ/OeJtfZKSKhB2ABRJJUfhoCMxFxIUV7AYkWjWmU9IXwQGQxT1cN3Kdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361985;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=V59oPbcNJ5M6n5fIT3jjIEyLJbFKC6POZ8FTO3rZjP8=;
+	b=NonvDEHXRh03tOKh8gGIuJOrPMSC3rMHVQIv7HDfk3RZlbm+or5KuCcaYR2A0LdSJoHu
+	 mxEH/727StNq3gBurIgBG6A6zMe9vFCFedzf6+TPOO3qsxEnZ3XTdECvSmeib9fblVOCK
+	 Y+F0L4FGJZYDjSfDrzfJkZCmw0sv45MhhY0Szlc2AgINQjz0v51T9udqoqgXdubyuC3g7
+	 /5m/+90R5hQcI8viyZKo+Bhe0jSNARG2zHZjB/CIUo3GUeUEfOxno+BGRQ0SBXwaWX94D
+	 JptbbTIVQxOXD1ObzWyKP8yJiombxZad4LUoAIO3x/Cu+8uwlw+axyQd3WCLIqs5RUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rgbGVrfN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.39
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011039.outbound.protection.outlook.com [52.101.52.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4042E606A322;
+	Fri,  4 Dec 2026 05:26:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4042E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rgbGVrfN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UyNK9JVhRIjwC2DSEr0ZbuWA0SPtfTmXHDjfrlfbg3F/IcCrUyxR4rjjOwiprwUjCOGNFlOaQqDkOOOSGVEYuptJDM4+mvz/UKkSONMGDu73PlFxdAEVFyizlMqG+CEoTqi8RXNhoj+GrzNtZSfRBE7sB3eG6WCfQfvU0stjpmrN/9susV5HcC6hRykxlz3i1/DM1LoB6ScwtwT+7GSYN1vKeTERKjS7B9jWd4gCIVH8m0fX9Zn4I3fOc6iBX9slyScA8+d8Ddp0BR7oUp1i/Y9cw9e1VWsBFk2wDI0APUU4t0AKCmaI3tr29mQwrcEDL6JGsCKzgTMsQgvT8nxtbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V59oPbcNJ5M6n5fIT3jjIEyLJbFKC6POZ8FTO3rZjP8=;
+ b=cwkBXRfF+oioGFLOlyP1ppFfF+hgZRdizoX8kFzwmdWX5NVdYn1Rjiyl86hinklFmsGqtsdmJoKmTRKBhP4VfEx+2b7dMLs77HnWql+T8f1qLl8WdIlaoaiPCTvTGgE3ZlnvVaROQ9D0EhdCFkrzGolhvaU1m0qyYOyaCgbYbnuvrdhSRMbcEQW3fMqEvXiUn7ms/LawCHVPy8OYFsbBnxil+CDGL4aMK00kdW6ERdUD1D/ga0srz/B+53fenHDDx94ruS0AsSJelPqEmM2/xUmnkYO+XB1/yPOoipG4gnF0GzH8dgbEDZ+HWBoui4odobjynN3ciuhbxUJ1CQIExw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=V59oPbcNJ5M6n5fIT3jjIEyLJbFKC6POZ8FTO3rZjP8=;
+ b=rgbGVrfN+b4au5GCwwoITo9NzvEcs2XX6j4J3tO0LIJjmjlNseQFg623bOEoqf874sSBt5o9VSTgvwTaVzgCT+Hy4c/D6vLZsO4V0nWE9zuTjhKsSDg3QbLCcJeKkFDWSMQ8T/7Y985++/mzQhc8CLqvEfGyUzVg6py5RYS0y40=
+Received: from MW4PR04CA0379.namprd04.prod.outlook.com (2603:10b6:303:81::24)
+ by PH7PR12MB7284.namprd12.prod.outlook.com (2603:10b6:510:20b::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 05:26:20 +0000
+Received: from BY1PEPF0002696A.namprd05.prod.outlook.com
+ (2603:10b6:303:81:cafe::ab) by MW4PR04CA0379.outlook.office365.com
+ (2603:10b6:303:81::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 05:26:19 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BY1PEPF0002696A.mail.protection.outlook.com (10.167.244.154) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 05:26:19 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 23:26:17 -0600
+Received: from xhdakumarma40.xilinx.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 23:26:15 -0600
+From: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+To: Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <git@amd.com>, <amitrkcian2002@gmail.com>,
+	Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+Subject: [PATCH] arm64: versal-net: Remove cdns,is-dma property
+Date: Fri, 4 Dec 2026 10:56:05 +0530
+Message-ID: <20261204052605.1707151-1-amit.kumar-mahapatra@amd.com>
+X-Mailer: git-send-email 2.44.4
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,306 +109,61 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkDW2v1xThJrBQCJAg--.42911S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3AFWxJrW8ZF4UAry8CF1fCrg_yoWfuFykpF
-	WkKFW5KFWUJrn3Ww4DAwn8WFZY9a1vya4rGa47Kw13uF1fC34xGry8K3Z8trs5Grn7Cr1D
-	Xw47WFyUAF4UCFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
-	4UYxBIdaVFxhVjvjDU0xZFpf9x07bOpBhUUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgURD2sRiE1fzQAAs0
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0002696A:EE_|PH7PR12MB7284:EE_
+X-MS-Office365-Filtering-Correlation-Id: 088bb5a8-f1c0-44fc-24b0-08df51c72050
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|82310400026|1800799024|376014|10067099003|261021121427099003|261021123027099003|261026121527099003|261028144727099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261009223027099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	dlNM6okyZkuUccUAKIUX4YLP4t4iAx/DL5sicxnVZSIG+WJZdO2NZx/TzoFbFXPcO74XCZsTGSmdHnNqpisgtvVyqD+VQfQcZiTTc8GN8S9VOy3C1mL+qwk0XzPzjn3+RoTs1g7V6nxkD96trkZHXHcPhBXkI5QheJxEuZsuCHOMzjg6QspkmDk8872mDU0DJneEa496qbCAFjZdAk69uUi5xbvcDrhMcvjFiO9adMBn2S/grMFkhm+TNczhi+FZBZHM7+rCxwz6fba51puSWfufs4uWNZVk+VenIOcqzcsvo+I2da5o3W+58OK0ZQZQE3W2tVVC73hPWUYdewLf9UdrlU32olR/eOmMVSeQKz4l5693nsge57tVQDgmpxIlce/cNMrfMkHBNEY/rULpsrpyVnS1lf3acRKYlDJ/2lEzkFf1YVdKwBGmiRziasAZbJcJp+uh7aYX6JzR7Yi3HoAHX/Yj1Xbh/Kth3aYbHvhk6qPHuxsENczKmXQN3kPBEc+UHj/5K+83hzkPLkfZiOXzuhOY9CNjbTUxrzP/QhsGK+/0XYfmyL1/RJ3yf7mf+oyG0dme7mL2CqFpW94ZYHxqAJcTqjTR9Pz5BDnl9OnWW2yMQ3f+X/HfUqEsMJ8rFWyx+IA/AVGrwPwPxYm8wYwBgB4Vfgk3NwqB/4Kl0RSV1WD04s5VI0QNIi3DVOTYV6ZC76vdF2PMfJnG1C2svA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(82310400026)(1800799024)(376014)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261028144727099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	oeIjhojwuTfSu6OnDPstyttRlLLGjvpvGOyEBDiCltNgP3cvir/GdcoPlU/6zQmzGl6Fbpvfz4T1woqAJ/38KxezjqmRBcccYD/a9jRyWsKMKPwiAZo4OmC1ggM5yFO3WCmmaFv3emdd4t8FAEBTksR4nxjik00BwF+mtX0J/+cbh5RZhcdUdX0Z6Dhnk4z9vJwqmaP+XBg3MuWaDmYD33WmBD0Dvu2NVur77Sbt8R8rDBNg2Hl81/VFh7Hnq7mJnWAH4KuwXCvBlct/jwLDikE79tBVEzyLuu2h808Wa2cq3+p05UNtivQKVhj/RUjSPQm/hfcxyJmklXcc7oWF0TVfuaGm7628RvXhLFkZTNB8QZab/ivc0F4T6QR/exLYqJ9iU5wDFgnKzocQpkmxBsTV+LEd6ItNUVc+mrNj2yj1TpJq6ewO04R+1N8K8x/7
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 05:26:19.1311
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 088bb5a8-f1c0-44fc-24b0-08df51c72050
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0002696A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7284
 
-A frontend character device that is still open when the USB device goes
-away is released after dvb_usbv2_disconnect() has freed the
-struct dvb_usb_device that hosts its dvb_adapter.  dvb_frontend_release()
-then takes fe->dvb->mdev_lock and writes into freed memory:
+cdns,is-dma is not documented in the Cadence QSPI binding. dt-validate
+cannot determine its type, and a board that enables the OSPI controller
+fails dtbs_check with "'cdns,is-dma' was unexpected".
 
-  KASAN: slab-use-after-free in mutex_lock
-  Write of size 8 at addr ffff88800aa30690
-  ...
-  dvb_frontend_release (dvb_frontend.c:2942)
-  __fput (fs/file_table.c:512)
-  ...
-  kfree (mm/slub.c:6802)
-  dvb_usbv2_disconnect (dvb_usb_core.c:1025)
+The property was only ever read by U-Boot, and U-Boot commit
+55e097ec88af ("spi: cadence: Remove cdns,is-dma DT property") replaced it
+with a check of the compatible string. No Linux driver reads it. Remove
+it.
 
-The frontend and its struct dvb_device survive, because the open file
-holds a reference to both, but nothing keeps the parent dvb_usb_device
-alive.  The same happens when probe fails after the frontend has been
-registered: the error path frees the device while a file descriptor may
-already be open.
-
-Add a reference count to struct dvb_usb_device.  Every registered
-frontend takes one reference and drops it from a wrapper around
-fe->ops.release, which the DVB core calls when the frontend is finally
-freed, after dvb_frontend_release() has returned.  Disconnect and the
-probe error path mark the device dead and drop the framework reference;
-the I2C adapter, the driver's disconnect callback and the private data
-are released with the last reference.  The transfer helper and the
-frontend init/sleep callbacks check ->dead and return -ENODEV instead of
-using a device that is gone.
-
-The same signature was seen with four different dvb-usb-v2 drivers
-(gl861, az6007, lmedm04 and au6610), so the lifetime has to be handled
-by the framework rather than by a single driver.
-
-Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
-Cc: stable@vger.kernel.org
-
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Fixes: 99adc5299f7a ("arm64: versal-net: Add description for b2197-00 revA board")
+Signed-off-by: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
 ---
- drivers/media/usb/dvb-usb-v2/dvb_usb.h      | 11 +++
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 94 +++++++++++++++++++--
- drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c  |  3 +
- 3 files changed, 100 insertions(+), 8 deletions(-)
+ arch/arm64/boot/dts/xilinx/versal-net.dtsi | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-index ecdc20d45132..7580c464086e 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-@@ -11,6 +11,7 @@
+diff --git a/arch/arm64/boot/dts/xilinx/versal-net.dtsi b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+index 21bb917bcba1..1a6b415bb72b 100644
+--- a/arch/arm64/boot/dts/xilinx/versal-net.dtsi
++++ b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+@@ -946,7 +946,6 @@
+ 			interrupts = <0 182 4>;
+ 			cdns,fifo-depth = <256>;
+ 			cdns,fifo-width = <4>;
+-			cdns,is-dma = <1>; /* u-boot specific */
+ 			cdns,trigger-address = <0xc0000000>;
+ 		};
  
- #include <linux/usb/input.h>
- #include <linux/firmware.h>
-+#include <linux/kref.h>
- #include <media/rc-core.h>
- #include <media/media-device.h>
- 
-@@ -350,6 +351,7 @@ struct dvb_usb_adapter {
- 	struct dvb_frontend *fe[MAX_NO_OF_FE_PER_ADAP];
- 	int (*fe_init[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
- 	int (*fe_sleep[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
-+	void (*fe_release[MAX_NO_OF_FE_PER_ADAP]) (struct dvb_frontend *);
- };
- 
- /**
-@@ -360,6 +362,10 @@ struct dvb_usb_adapter {
-  * @rc_polling_active: set when RC polling is active
-  * @intf: pointer to the device's struct usb_interface
-  * @udev: pointer to the device's struct usb_device
-+ * @kref: reference count; the object is freed once the last user that
-+ *  can outlive USB disconnect (a frontend file descriptor) drops its
-+ *  reference
-+ * @dead: set when the USB device is gone; transfers must not touch it
-  * @rc: remote controller configuration
-  * @powered: indicated whether the device is power or not
-  * @usb_mutex: mutex for usb control messages
-@@ -379,6 +385,11 @@ struct dvb_usb_device {
- 	bool rc_polling_active;
- 	struct usb_interface *intf;
- 	struct usb_device *udev;
-+
-+	/* lifetime */
-+	struct kref kref;
-+	bool dead;
-+
- 	struct dvb_usb_rc rc;
- 	int powered;
- 
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d250433d..4a82590bd363 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include "dvb_usb_common.h"
-+#include <linux/module.h>
- #include <media/media-device.h>
- 
- static int dvb_usbv2_disable_rc_polling;
-@@ -88,6 +89,34 @@ static int dvb_usbv2_i2c_exit(struct dvb_usb_device *d)
- 	return 0;
- }
- 
-+static void dvb_usbv2_device_release(struct kref *kref)
-+{
-+	struct dvb_usb_device *d = container_of(kref, struct dvb_usb_device,
-+						kref);
-+
-+	/*
-+	 * Last reference: no frontend file descriptor can start a callback
-+	 * or an I2C transfer any more.  Release what the disconnect path
-+	 * had to keep around for those callbacks.
-+	 */
-+	dvb_usbv2_i2c_exit(d);
-+	if (d->props->disconnect)
-+		d->props->disconnect(d);
-+	kfree(d->priv);
-+	usb_put_dev(d->udev);
-+	kfree(d);
-+}
-+
-+static void dvb_usbv2_device_get(struct dvb_usb_device *d)
-+{
-+	kref_get(&d->kref);
-+}
-+
-+static void dvb_usbv2_device_put(struct dvb_usb_device *d)
-+{
-+	kref_put(&d->kref, dvb_usbv2_device_release);
-+}
-+
- #if IS_ENABLED(CONFIG_RC_CORE)
- static void dvb_usb_read_remote_control(struct work_struct *work)
- {
-@@ -556,6 +585,10 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 	int ret;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+
-+	if (d->dead)
-+		return -ENODEV;
-+
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
-@@ -595,6 +628,10 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 	int ret;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
-+
-+	if (d->dead)
-+		return -ENODEV;
-+
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
-@@ -630,6 +667,27 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 	return ret;
- }
- 
-+static void dvb_usbv2_fe_release(struct dvb_frontend *fe)
-+{
-+	struct dvb_usb_adapter *adap = fe->dvb->priv;
-+	struct dvb_usb_device *d = adap_to_d(adap);
-+	void (*release)(struct dvb_frontend *) = adap->fe_release[fe->id];
-+
-+	if (release) {
-+		release(fe);
-+#ifdef CONFIG_MEDIA_ATTACH
-+		/*
-+		 * __dvb_frontend_free() detaches fe->ops.release, which is
-+		 * this wrapper now, so the driver callback is left attached.
-+		 * Drop the reference dvb_attach() took instead.
-+		 */
-+		dvb_detach(release);
-+#endif
-+	}
-+
-+	dvb_usbv2_device_put(d);
-+}
-+
- static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- {
- 	int ret, i, count_registered = 0;
-@@ -661,9 +719,27 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- 		adap->fe[i]->ops.init = dvb_usb_fe_init;
- 		adap->fe_sleep[i] = adap->fe[i]->ops.sleep;
- 		adap->fe[i]->ops.sleep = dvb_usb_fe_sleep;
-+		adap->fe_release[i] = adap->fe[i]->ops.release;
-+
-+		/*
-+		 * A frontend file descriptor can outlive USB disconnect.  Hold
-+		 * a reference for the whole frontend lifetime, so the release
-+		 * callback the core invokes when the frontend is finally freed
-+		 * still runs against a live dvb_usb_device.
-+		 */
-+		dvb_usbv2_device_get(d);
-+#ifdef CONFIG_MEDIA_ATTACH
-+		__module_get(THIS_MODULE);
-+#endif
-+		adap->fe[i]->ops.release = dvb_usbv2_fe_release;
- 
- 		ret = dvb_register_frontend(&adap->dvb_adap, adap->fe[i]);
- 		if (ret < 0) {
-+			adap->fe[i]->ops.release = adap->fe_release[i];
-+#ifdef CONFIG_MEDIA_ATTACH
-+			module_put(THIS_MODULE);
-+#endif
-+			dvb_usbv2_device_put(d);
- 			dev_err(&d->udev->dev,
- 					"%s: frontend%d registration failed\n",
- 					KBUILD_MODNAME, i);
-@@ -840,9 +916,10 @@ static int dvb_usbv2_exit(struct dvb_usb_device *d)
- {
- 	dev_dbg(&d->udev->dev, "%s:\n", __func__);
- 
-+	d->dead = true;
-+
- 	dvb_usbv2_remote_exit(d);
- 	dvb_usbv2_adapter_exit(d);
--	dvb_usbv2_i2c_exit(d);
- 
- 	return 0;
- }
-@@ -912,6 +989,9 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 		goto err;
- 	}
- 
-+	kref_init(&d->kref);
-+	usb_get_dev(udev);
-+
- 	d->intf = intf;
- 	d->name = driver_info->name;
- 	d->rc_map = driver_info->rc_map;
-@@ -992,11 +1072,12 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 	return 0;
- err_free_all:
- 	dvb_usbv2_exit(d);
--	if (d->props->disconnect)
--		d->props->disconnect(d);
-+	dvb_usbv2_device_put(d);
-+	goto err;
- err_kfree_priv:
- 	kfree(d->priv);
- err_kfree_d:
-+	usb_put_dev(d->udev);
- 	kfree(d);
- err:
- 	dev_dbg(&udev->dev, "%s: failed=%d\n", __func__, ret);
-@@ -1018,11 +1099,8 @@ void dvb_usbv2_disconnect(struct usb_interface *intf)
- 
- 	dvb_usbv2_exit(d);
- 
--	if (d->props->disconnect)
--		d->props->disconnect(d);
--
--	kfree(d->priv);
--	kfree(d);
-+	usb_set_intfdata(intf, NULL);
-+	dvb_usbv2_device_put(d);
- 
- 	pr_info("%s: '%s:%s' successfully deinitialized and disconnected\n",
- 		KBUILD_MODNAME, drvname, devname);
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-index 7e817ea506c6..c942a754aab8 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_urb.c
-@@ -13,6 +13,9 @@ static int dvb_usb_v2_generic_io(struct dvb_usb_device *d,
- {
- 	int ret, actual_length;
- 
-+	if (d->dead)
-+		return -ENODEV;
-+
- 	if (!wbuf || !wlen || !d->props->generic_bulk_ctrl_endpoint ||
- 			!d->props->generic_bulk_ctrl_endpoint_response) {
- 		dev_dbg(&d->udev->dev, "%s: failed=%d\n", __func__, -EINVAL);
 -- 
-2.34.1
+2.44.4
 
