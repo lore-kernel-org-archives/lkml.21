@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413366;
-	b=GMv9/Zmq5exGA9KxACptJkF360xg+TueuXo/VorfEzP+VkgOh/rHPIEMiKTDDfCl5b/r
-	 PuiuJ6hP5GHB46OOYgGQ1vQMLkZmgBTiocFrk0KzM2so1Vj+t6td+EubVZKxzpxgT6qQm
-	 DRTav7ro3uw+3ZxS5vozL0XLIiHfQnhxpbW5bvX67CHKlxBIr/i49FZaC/Rj05a/nKtMq
-	 ZOB+Elli4c2FYypg1fd8fNh9jsvhi55bAKJRd3b4a0AGCrWq0/A60K1zd73HeUilX95lB
-	 Vtd6LZrgXQsaV3/7jyOJijyYgPpDCwkBnpxjJBC1Cm/vAldk4dNgBQ4lr/XXj8KNNcA==
+	t=1796413357;
+	b=hYf087Mlyl1cGqZWsq24JHrWA5TgM1rFXXLPYUtP3GVpKOWcmhBi3/fG8cqW3OSBBJ+k
+	 1FFgCy/mqiipqJEEdmu1MEyWEhmaEeS+RCs1s73KrhReQApe1O8OzZvMj9Qb8xNTJjkoj
+	 iDLSioM9V4dzCMm0v5siNeTi9x0oL0PmilQm+ZniEnYiQH101bWWQQbCI9lb8a40Ih1GH
+	 W401zpSTmGTZ6r5J38CTbD/fJFILXHs4SRJu1Av2nJWSYo5sfoUqipafJuLPn4j8N7JWQ
+	 iuDLlA3nrUNgfg3o8MQz/EFyaqspIeqxJD2O9rXhyeU5QrZieaMFOeTCnLS37mhZ2dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413357;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=k15RJNIubd2bi6j2OkC3V+vG21dyiSHiZzgAuCUkp3Q=;
-	b=y9E/pYXlnTfT/7ore96U1QGLrmaa/f7Ko7luJZLpfrKOrpM0BKLjeC9y7VP8AM66Bfdb
-	 EjKHJEdNOKHfXUHQ4moWPmr/t9VKGsbHQy1Ub+G0MZ91wuDCTHTcdksghg7HeWrARJJdl
-	 cw5gU4jiKdAO0hsoXqz0rdYwNarpFZcRAPuZPkTHG336p5bWyTWd1m7DZGXL2V4U/3Suw
-	 mdHQYjke6ejKQ/kYefm1dNDv6f4FJxf55w9cc0ksq4EWGzrPUY+oZaB+TEBdFeIfOr0Im
-	 AG24yUtQA7kYAFAhdKeBFGqUc/mZ2uaVjX9ocb+R/CduxE/SDKmQ4+QrcpXu8wz8WAg==
+	bh=G4nIPE3re/tnYLG8VM/NcrdpMIVwTrLAh/mDuh0SzaM=;
+	b=SdveOSVifMS1Y86aMd0OymLyoZsN0Lrxv0SY3yLLjcFVssP9SJGxsYyZqzchXNP9CiJi
+	 6NBtcKyXj6q3l2u/uXvLzchZ2RA1LiTMn9mAMHBUhPDAg4wo8CYQDhTapibo3Tm3xpFQV
+	 8jCT6W5rtvKiygw4IZOB5+t5ty74mCe/PhLb0lMvgk1nfGjGTr1T0F6987Kb2P9d/xuS8
+	 pkiCOCXmJ+OGYTbllHn+IcRFQT9jSi/Wo6GNoJy3s+da25FnNGdZhTqr2x7du8JIK8TXu
+	 HXXvCt77Fksd145VGvL8NBvatOiH0ucP4oMTqDtBGvjC6qVCHg8u96HkKcRV2ka/19w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQYzJMz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKGmLHi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E9260A5BC9;
-	Fri,  4 Dec 2026 19:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB7D606A322;
+	Fri,  4 Dec 2026 19:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQYzJMz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E161F00AC6;
-	Fri,  4 Dec 2026 19:42:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKGmLHi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829051F00A1C;
+	Fri,  4 Dec 2026 19:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413366;
-	bh=k15RJNIubd2bi6j2OkC3V+vG21dyiSHiZzgAuCUkp3Q=;
+	s=k20260515; t=1796413357;
+	bh=G4nIPE3re/tnYLG8VM/NcrdpMIVwTrLAh/mDuh0SzaM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfQYzJMzV5jeEJIhfoLNSGtG/htei07JxaK/m+i/tS+0vuK61p7BeUS9LLDdLvHgV
-	 uhjANCtntQO5PPZ2MgWeOkRLXhVVjl0C9c9fYr+WaJp1x8vjTOKbhnZeA/oYeyYsyg
-	 EwJCt9KmKAbtIdRkucnrZUvdsBXtLBOMXX6W8kSyJdbb8LEsCx0RkZl7FNQ6XAwu1y
-	 edyrTOfEb0PRForHib2jzHQInGIxpB4CerDuOKsG1vfcI5ZDH9h9TD79gayanfsz2x
-	 6+pWulf3sOfGNCw7bx65qwRwCP5IMc30hAUoqmmdK8RKmn3zHzYforKSkkthOMlX4g
-	 PzEXxKvfJJN4w==
+	b=fKGmLHi5nqhYrjt1RgAhbWpYo/zb6lsFxPljVeK7OeLauHostrdZv1aYi2GOFRNtA
+	 ldi8M00FHdL3qgtmc/h0jHkqbHhYGwwUAREBmzCezMg0AXIigXYn1hTbiDINObgnxJ
+	 2kQsKRnIFe8lTYp2QZVwSVjncJGF7qXdxWpR//MW4mxKAehISxpB6Hw8j5iT2f6s+F
+	 AcWQTscTg0W2aPyGOC7pkrtehtOhAYKm1g2gZDQNj4T8xSw5a2R0TrGu4xE/HlUo/g
+	 wJVDy7lbSRj6Not9jrCQUEkvQdSw3pRJiFcgri9goDD9ZLS3qEM1qj3soo9IdEnevk
+	 sWte+ZBBzJgfw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	devicetree@vger.kernel.org,
+	Karthik S <karthik.s@oss.qualcomm.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH RESEND] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-Date: Fri,  4 Dec 2026 13:42:20 -0600
-Message-ID: <179641334325.1124094.15927078234237014485.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] arm64: dts: qcom: qcs6490-rb3gen2: Add HDMI and DP audio support
+Date: Fri,  4 Dec 2026 13:42:12 -0600
+Message-ID: <179641334370.1124094.5221106521111930616.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203151226.4108394-1-shengchao.guo@oss.qualcomm.com>
-References: <20261203151226.4108394-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261026132517.1133138-1-karthik.s@oss.qualcomm.com>
+References: <20261026132517.1133138-1-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,20 +69,31 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 03 Dec 2026 23:12:26 +0800, Shawn Guo wrote:
-> Commit d8005dd04efc ("arm64: dts: qcom: nord: wire up GPI DMA for QUP
-> I2C/SPI engines") put the QCOM_GPI_SPI channels of SE 0-3, 7, 8, 11
-> and 12 into the uartN nodes instead of their spiN siblings, and left
-> spi4 and spi14..spi19 without any. The UART nodes now carry dmas
-> properties the GENI UART binding doesn't allow, and 15 of 18 SPI
-> engines can't use GPI DMA.
+On Mon, 26 Oct 2026 18:55:14 +0530, Karthik S wrote:
+> This series adds audio support for the QCS6490 RB3Gen2 (kodiak) board.
+> 
+> The board features an LT9611UXC HDMI bridge connected over secondary
+> MI2S and a USB-C DisplayPort output. This series enables audio output
+> over both paths:
+> 
+> Changes included in this series:
+> - Patch 1/3: Enable secondary MI2S pinctrl and add the MI2S dai-link
+>   for HDMI audio output via the LT9611UXC bridge, and sort wsa-dai-link
+>   to maintain alphabetical order
+> - Patch 2/3: Add #sound-dai-cells to the LT9611UXC node to allow it
+>   to be referenced as a sound DAI provider
+> - Patch 3/3: Add a DisplayPort dai-link to enable audio over USB-C DP
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] arm64: dts: qcom: nord: Fix GPI DMA wiring of QUP SPI engines
-      commit: a2116845add7cc00b741914ad4f21338d508057a
+[1/3] arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable secondary mi2s
+      commit: de9392271abd86d1d1870054e1c8435a7258a376
+[2/3] arm64: dts: qcom: qcs6490-rb3gen2: Add sound-dai-cells to lt9611
+      commit: 3a81bb6534c09b68545d59d4e435bac66fcb38be
+[3/3] arm64: dts: qcom: qcs6490-rb3gen2: kodiak: Enable DP audio
+      commit: 0b3376ae656721ab1bdefb3f946b92a306822bf3
 
 Best regards,
 -- 
