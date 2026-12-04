@@ -1,65 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390633;
-	b=UMNXjp8J3no4zcgx5pYu2pE8BPBXLcsYau4j8cR5hkfvzI0iJXwYVeZqVYP+B5GsA0Ks
-	 QY94ihvcQtesJPqU+RpvK8su+B1KO4n6Fn5zK2N9087metBfVyqHqLKUDWYytDcl13p8h
-	 zdsTvw1KxBS9JfAaa423BQBSjmUsY9cqXav7edmWcu+oJSLwb9hBpXyHPDs6simrRSEoM
-	 ZpuXNhP5hHql8CrfMmca/2lEH2CZw8mjwwNmwlSGKlOgHjAAUIaA9UuRowUq36tZEQPis
-	 4DBkvqDwXBq0Gklnc8WaRSk/NC++AdiNIHpRR8ikmwNju87DBhPlxr4w0qJDefiJwvQ==
+	t=1796390647;
+	b=GF6XAaLCDLIFL/TdQP2lLpTLw/DbBU0qNz65i9+x1Rca19qFz5vuTA1qQLrhjW4zNQR8
+	 iRPfLyQ0xNGHLruRPDEbMFy0HoAOrH361N8Qn8OH93mW/r7Q8W/xz74ehpMy5q6JHad9X
+	 ih+uzMV0Vz0IMVs74W5PQJkKStonQSbrfA1rfL2Vv6a349jfRQJwSkDTHs1g3ETdo7w2r
+	 gWGlT0ob2C3O9PiylHhVSDbgnJ57149vD5IXvxfu03bgU9iPMObPABo7xvRWGKIkDIUzG
+	 b6PUfVXlNuqYJ5gEawNus/t1vWFM1eE2psbQqpV98AjSbnCby6T7cRCiaW75Xcd/Qtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390633;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qVD456jVBZpwc75lc7A377CohfoyFroYmPVNU+Slap4=;
-	b=tmp4PSA8byXwbfGEDyFhoTZJTVxQnxsOBHdStKuW+DwR7ridXe/3D4mhNx4DgmkJHFIM
-	 9Ov43oqpX043N9FOxCpAIc2kBhNYtMBLUI0WeRp0bdekmq9nWClOQ+bmc7wbtiMpZbNBE
-	 h33fwyVde6EhZHJVaW0peUW5Ci8/ICcVAA+03Bcd+mlYTeK9s6mCXB0S+1bog/kVuapr5
-	 bZ7Et+CcNonRJNWcJopDWwuVY8hrVhvhz3a8wrPCesBRkNTUK+OLXlL+m3gOIvVLoOtDa
-	 REFKN2H4SHd3DX4BVempF1GV3wmNuOrtuC7kKwSKx6wqigIAx+c32krLrZMUyYej8mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+	b=i6TbQF5nZWFr6d2fIyPGYYWuBUgnCIx0CeUWtLHZkGmo9JlHdLCIlN2M6ls2s7+vrEZC
+	 6cuX3dKuR+W0rBr8DfnjMrOIhaGetJ8W14MgZMEp2gz6uHUvWJKkzhU54YpZ/Bbq9+sqI
+	 Qo2b3Pdo8mKQ4+qtstIxO3umtwpcpx+sZLcBEw4I3aZvCu06X7btLiqfgxLc5j+HGGzH/
+	 13rlpfDm5k0VGA0rg5yDm7hCDAzrBWnM0N5zF4HV+FiWxTh94j+vCsPT0kOCfyGT9VYKn
+	 V/GWqtixbPy7LsdegnoS6YTawDgPgFGZiqp9mxDKUKAK+69zJAA38Jbeb147cSt9i3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWGnyKCA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZkcOiwf;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02696606A339;
-	Fri,  4 Dec 2026 13:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D93D606A330
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 13:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D93D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWGnyKCA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792FA1F00934;
-	Fri,  4 Dec 2026 13:23:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390632;
-	bh=qVD456jVBZpwc75lc7A377CohfoyFroYmPVNU+Slap4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oWGnyKCA47pLHwej47onyd8yKSmDN3zII6kMLKQ5hKLI7cOCva8ZdYc/6are5/+wK
-	 nK7jkW9eHZ8hFIdV8YIeWlCjMSUYqi3UKe9GNQgdbUyjVagRtQiHFh6tqEtDeRMez7
-	 7uz9s2Rb1oBd5PI4cqQx0mHyNvsjWegu1NHiBt8pDoUYCoYsxHsH9vgjmPQs2OXibQ
-	 9EVxvyu2xykxToADILmAaguXVdSaw+4oIiwqm6LK8rvww36KTZ7GKbAvUX10pZjCbM
-	 Oh9sfSp4Ntkzq2wDCLOIycku6ajYmAHTtjLWIHloT+tu6iCGZd+yrwOEjdqevkW4sc
-	 nSnG94clgwjBQ==
-Date: Fri, 4 Dec 2026 07:23:50 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v4 1/2] dt-bindings: net: Add Synaptics SL2610
- DWMAC
-Message-ID: <20261204132350.GA2486400-robh@kernel.org>
-References: <20261202151531.28480-1-jszhang@kernel.org>
- <20261202151531.28480-2-jszhang@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZkcOiwf
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso1286610eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 05:24:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390647; x=1796995447; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+        b=TZkcOiwfpsoFmJKa17fyoftmZqc9E8y6EK6LQrT6PKFt+pmcrHrIZnmbZ++51fzeVN
+         AfiOAKQHAvr3ACxrHifyjgIrfwPXCCszWbqPD9lZCE8TSCuBTdoI4AxnxxklSNuYkvqg
+         1hbPHrINk99L5L3zZhdDo9VHUQwgN654+h6ztCqumF1CtsBr0gQbzOLae3JrUvj84jLb
+         T0EqVvWEIZ8MQYjrbiR/lJBfV8NX3NTAOsCq6w3nslWOkYxU3jeNsAgLtVRokRCzKUS+
+         hVLU/KH6/Dj2W04+QUcmUKZw6GhYVqpsMl5mOoPUjV0i2mmfuRiq9di3WJc7oKXDkzs/
+         l7JA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390647; x=1796995447;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+        b=nkdYwu3uJYqCvhwppLtTXy8g2D7+FDOrRSw/PWUd7r9K3FCGwc50CH0kO9vCNeWxZ/
+         Z/7l0UPFfYXHY8utptwz6hIsAZYGEe9xsVDdZHDc8zgNfGfoWt2MJiCqfb4Jwr9VQAQN
+         pyEuZKk5cGT2Ji8/f5zBLF/K1u6c/Ug9vw1qcGNFYUHECZfF0/ZMUpQi805ygCGccLDl
+         YK5PxnFJNG4lS+TO0g99t1St4YYPvVF04zd0GIWFRYsyRLJSUFz1u5uWwThoi5rLYb2s
+         kPFU2qJIaY3nCqEanjQP2TUYkb/baIuBr6qkJggAkuAhIdedP7uDNsoJFcFlEx383pDk
+         PCLg==
+X-Forwarded-Encrypted: i=1; AL+hErFD8v5BZBmW3E9uqIcBNpa92n5Zp9us7570pLdbo9t8two2vkMduDUa6yRdq1TXVLndRG8MaJX5pITPFcs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUwCR5BewYDnd3M87VIr9K+BJMCyfCSH+Euq199vEcqhO3UwtD
+	vZpA63piWx7XolfxGFD+ffBwDlREZpJVE/nxedj9WebMKcSRQMvJAYg=
+X-Gm-Gg: AZFdTZeEviE/2H81vCy5CrKbtrmNe38foogM43sXbs5lRPCui1cH553keyMVNEPXzGv
+	UvipKmyEHcVQR6s09Zv7HCJvvbzxQvoPGyew0P47vRj0UZVKF6ws3Fi3FL2QuG/s8ZW7ZrCbUnT
+	jD2JNGCTnG2zjnJnIDRH6lF3bf2YSVdYhPdkDx6FaHt3+A3M6nnxqojOPhLKNEPaeahnyP9idnj
+	qvgipcdRst4a3GYjjikA+wbEzMEzVqnXFCQX8m8fifrkF4goOouwoO9HzGGmLYJpI7AL4VjzdHv
+	Fg/AfjL6m2vByu/Wsi+qwS9o1tsCMlbHcMHafhyZym+C1NLIe1PMOfK2Px/qeP0YOeqq6ubwR+8
+	LVcmZS0xNGTLpyYxo5QNzfuVPhqWOSqVa/IPIxHqPvKaGoT8jf0ORp6a/kuFNguDbLWCO25zQCO
+	dO3Edg4icdZhO5BN129zvlrrAHAnl0OrzbgQmCnutiiCemHSfPJKlRVDCquAgLSwNG2ZfXah+AH
+	Q0wLqbXmlXZ3OYdFH6wy9+Pm3H3aLQhe2k80Yk+eflGXNsjM3WQ3xrKoOvMr3NLMroy+pJrDq8D
+	+egtbupHjbV2CZeq2YHB/+mUUwDxTCi8B0eZPJSrF7cdECkxl2kMWWeC8R8uzXM=
+X-Received: by 2002:a05:693c:83dc:10b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-38751fe20abmr2126645eec.3.1796390646330;
+        Fri, 04 Dec 2026 05:24:06 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.23.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:24:05 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 12/14] hwmon/macsmc: add more types
+Date: Fri,  4 Dec 2026 08:12:52 -0500
+Message-ID: <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,146 +151,351 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202151531.28480-2-jszhang@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 11:15:30PM +0800, Jisheng Zhang wrote:
-> Describe the Synaptics SL2610 integration of DWMAC 5.20. The PHY
-> interface mode and the routing of the shared MDC/MDIO signals are
-> controlled through system-controller registers.
-> 
-> Add the compatible to the common DWMAC schema and show a PHY connected
-> to MAC1's MDIO bus in the example.
-> 
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-> ---
->  .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
->  .../bindings/net/syna,sl2610-dwmac.yaml       | 124 ++++++++++++++++++
->  2 files changed, 125 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+SMC keys come in many data types, and Intel Macs use a lot
+that macsmc-hwmon couldn't read, such as the signed fixed
+point types like sp1e.
 
-Please fix sashiko issues.
+Add support for the common integer and fixed point types,
+and allow writing fan speeds.
 
-> 
-> diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
-> index 69d88a9b1925..619c389d8838 100644
-> --- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
-> +++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
-> @@ -120,6 +120,7 @@ properties:
->          - sophgo,sg2044-dwmac
->          - starfive,jh7100-dwmac
->          - starfive,jh7110-dwmac
-> +        - syna,sl2610-dwmac
->          - tesla,fsd-ethqos
->          - thead,th1520-gmac
->          - ultrarisc,dp1000-gmac
-> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-> new file mode 100644
-> index 000000000000..37f91fdfddb1
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
-> @@ -0,0 +1,124 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/syna,sl2610-dwmac.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Synaptics SL2610 DesignWare Ethernet MAC
-> +
-> +maintainers:
-> +  - Jisheng Zhang <jszhang@kernel.org>
-> +
-> +description: |
+Tested-by: Ihor Odainyi <pv4k@odayny.com>
+Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
+Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+---
+ drivers/hwmon/macsmc-hwmon.c | 310 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 310 insertions(+)
 
-Don't need '|'.
+diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
+index 1500ec2cc..14b68cf8c 100644
+--- a/drivers/hwmon/macsmc-hwmon.c
++++ b/drivers/hwmon/macsmc-hwmon.c
+@@ -221,6 +221,313 @@ static int macsmc_hwmon_read_key(struct apple_smc *smc,
+ 			*val = (long)ioft;
+ 		break;
+ 	}
++	/* unsigned 8-bit integer */
++	case __SMC_KEY('u', 'i', '8', ' '): {
++		u8 ui8 = 0;
++
++		ret = apple_smc_read_u8(smc, sensor->macsmc_key, &ui8);
++		if (ret)
++			return ret;
++
++		*val = ui8 * scale;
++		break;
++	}
++	/* signed 8-bit integer */
++	case __SMC_KEY('s', 'i', '8', ' '): {
++		s8 si8 = 0;
++
++		ret = apple_smc_read_s8(smc, sensor->macsmc_key, &si8);
++		if (ret)
++			return ret;
++
++		*val = si8 * scale;
++		break;
++	}
++	/* unsigned 16-bit integer */
++	case __SMC_KEY('u', 'i', '1', '6'): {
++		u16 ui16 = 0;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
++		if (ret)
++			return ret;
++
++		*val = (s64)ui16 * scale;
++		break;
++	}
++	/* signed 16-bit integer */
++	case __SMC_KEY('s', 'i', '1', '6'): {
++		s16 si16 = 0;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &si16);
++		if (ret)
++			return ret;
++
++		*val = (s64)si16 * scale;
++		break;
++	}
++	/* unsigned 32-bit integer */
++	case __SMC_KEY('u', 'i', '3', '2'): {
++		u32 ui32 = 0;
++
++		ret = apple_smc_read_u32(smc, sensor->macsmc_key, &ui32);
++		if (ret)
++			return ret;
++
++		*val = (s64)ui32 * scale;
++		break;
++	}
++	/* signed 32-bit integer */
++	case __SMC_KEY('s', 'i', '3', '2'): {
++		s32 si32;
++
++		ret = apple_smc_read_s32(smc, sensor->macsmc_key, &si32);
++		if (ret)
++			return ret;
++
++		*val = (s64)si32 * scale;
++		break;
++	}
++	/* 2.14 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '2', 'e'): {
++		u16 fp2e;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp2e);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp2e), scale, BIT(14));
++		break;
++	}
++
++	/* 3.13 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '3', 'd'): {
++		u16 fp3d;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp3d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
++		break;
++	}
++
++	/* 4.12 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '4', 'c'): {
++		u16 fp4c;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp4c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp4c), scale, BIT(12));
++		break;
++	}
++
++	/* 5.11 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '5', 'b'): {
++		u16 fp5b;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp5b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp5b), scale, BIT(11));
++		break;
++	}
++
++	/* 6.10 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '6', 'a'): {
++		u16 fp6a;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp6a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp6a), scale, BIT(10));
++		break;
++	}
++
++	/* 8.8 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '8', '8'): {
++		u16 fp88;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp88);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp88), scale, BIT(8));
++		break;
++	}
++	/* 14.2 fixed point decimal */
++	case __SMC_KEY('f', 'p', 'e', '2'): {
++		/*
++		 * fpe2 is only used for fan stats and fan control
++		 * so precision is not needed
++		 */
++		u16 fpe2;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fpe2);
++		if (ret)
++			return ret;
++
++		*val = (be16_to_cpu(fpe2) >> 2);
++		break;
++	}
++	/* 1.14 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '1', 'e'): {
++		s16 sp1e;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp1e);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp1e), scale, 1 << 14);
++		break;
++	}
++
++	/* 2.13 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '2', 'd'): {
++		s16 sp2d;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp2d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp2d), scale, 1 << 13);
++		break;
++	}
++
++	/* 3.12 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '3', 'c'): {
++		s16 sp3c;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp3c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp3c), scale, 1 << 12);
++		break;
++	}
++
++	/* 4.11 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '4', 'b'): {
++		s16 sp4b;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp4b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp4b), scale, 1 << 11);
++		break;
++	}
++
++	/* 5.10 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '5', 'a'): {
++		s16 sp5a;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp5a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp5a), scale, 1 << 10);
++		break;
++	}
++
++	/* 6.9 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '6', '9'): {
++		s16 sp69;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp69);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp69), scale, 1 << 9);
++		break;
++	}
++
++	/* 7.8 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '7', '8'): {
++		s16 sp78;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp78);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp78), scale, 1 << 8);
++		break;
++	}
++
++	/* 8.7 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '8', '7'): {
++		s16 sp87;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp87);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp87), scale, 1 << 7);
++		break;
++	}
++
++	/* 9.6 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '9', '6'): {
++		s16 sp96;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp96);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp96), scale, 1 << 6);
++		break;
++	}
++
++	/* 10.5 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'a', '5'): {
++		s16 spa5;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spa5);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spa5), scale, 1 << 5);
++		break;
++	}
++
++	/* 12.3 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'c', '3'): {
++		s16 spc3;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spc3);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spc3), scale, 1 << 3);
++		break;
++	}
++
++	/* 13.2 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'd', '2'): {
++		s16 spd2;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spd2);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spd2), scale, 1 << 2);
++		break;
++	}
++
++	/* 15.0 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'f', '0'): {
++		s16 spf0;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spf0);
++		if (ret)
++			return ret;
++
++		*val = (s64)(s16)be16_to_cpu(spf0) * scale;
++		break;
++	}
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -263,6 +570,9 @@ static int macsmc_hwmon_write_key(struct apple_smc *smc,
+ 	/* unsigned 8-bit integer */
+ 	case __SMC_KEY('u', 'i', '8', ' '):
+ 		return apple_smc_write_u8(smc, sensor->macsmc_key, val);
++	/* 14.2 fixed point decimal */
++	case __SMC_KEY('f', 'p', 'e', '2'):
++		return apple_smc_write_u16(smc, sensor->macsmc_key, cpu_to_be16(val << 2));
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+-- 
+2.55.0
 
-> +  The Ethernet controllers share one external MDC/MDIO interface. Only
-> +  one controller may contain an enabled MDIO child node, describing all
-> +  devices on the shared bus. Other controllers reference those devices
-> +  through phy-handle and omit or disable their MDIO child nodes.
-> +
-> +select:
-> +  properties:
-> +    compatible:
-> +      contains:
-> +        const: syna,sl2610-dwmac
-> +  required:
-> +    - compatible
-> +
-> +allOf:
-> +  - $ref: snps,dwmac.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: syna,sl2610-dwmac
-> +      - const: snps,dwmac-5.20
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  interrupt-names:
-> +    const: macirq
-> +
-> +  clocks:
-> +    items:
-> +      - description: MAC clock
-> +      - description: Peripheral register interface clock
-> +      - description: PTP reference clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: stmmaceth
-> +      - const: pclk
-> +      - const: ptp_ref
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  reset-names:
-> +    const: stmmaceth
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +  syna,syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> +    items:
-> +      - items:
-> +          - description: Phandle to the SL2610 system controller.
-> +          - description: Offset of the Ethernet interface control register.
-> +    description:
-> +      Phandle and register offset used to configure the Ethernet PHY
-> +      interface mode.
-> +
-> +  phy-mode:
-> +    enum:
-> +      - rmii
-> +      - rgmii
-> +      - rgmii-id
-> +      - rgmii-rxid
-> +      - rgmii-txid
-> +
-> +required:
-> +  - compatible
-> +  - clocks
-> +  - clock-names
-> +  - syna,syscon
-> +  - phy-mode
-> +
-> +dependencies:
-> +  resets: [reset-names]
-
-It's a bit odd the reset is optional. Either the SoC has resets or it 
-doesn't.
-
-> +  reset-names: [resets]
-
-The core schemas cover this dependency.
-
-Rob
