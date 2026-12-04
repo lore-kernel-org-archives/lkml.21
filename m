@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395690;
-	b=LsssQqeYh+Lat6qYmTt0wgySrDhwT+UxZz+FBZGcwJn4EfcFUk2/gHDCtXmBJUEL6K9F
-	 iUi0ka9bRq0CrZrtHKtFjUHvl1NPolbocnmBKrtGsaTnv1z+wfSisF7rSufq+pPmEZv8K
-	 9yCkXNSsccEqSoVRkpTPqJCjebW4T+JLIHJuLxRtopPEIpqTWRvGdMILrDI34b2CkJo8B
-	 V6nBjP3cOSDvfPgnel1sN9GdLImbC3x7w/QFExwvtFaMZoKmpjVExQXvPsGey/sc+vGfi
-	 VdPsKddACdBgwPluqqKZ6i9hpndT3HapAZKKc9hHDsncM+p54lrgLbbEtzjEPxTK52w==
+	t=1796395757;
+	b=DwIjTD6909JNGGos5qP2pqB0Ge7H47ke/BCL1n4NNTPBXpG21nsOAozrVQjC9Xj0V/dG
+	 wPmEYElD7/RyZg72TAC8pz6lH92jSU7v5OMIVWNEPtB1aYEshGE/HgmBBl6KVljodryV2
+	 1Rv5Us1D7uHRjB7xQ+YBKiZjxbWtNvoXn89worbwam7qhoAAJtkicIfvd7MeJidEDrMK8
+	 1ZU4/QNRIl+MSE4o24hEtLRCIbkhYseI6Fy0DvSS0lIaGJFTkCIgImLnWv6m58vNYGOQR
+	 HQd8wOVaaHYju+VXfRBdd7ZR4kiFLGgwATl2EFxtpx8wFDpm8kmyESMLrxc4AMifLMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395690;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ClR/m19I4VML5yIiyKayPuQHENVgy0gOTxsoLqzRAEo=;
-	b=ZiRfdeGd6BNLBj806IkI6/dd977DpgvzIJ69T6Yt9l9pCkgTphddQgTQwdbKkGzYHALn
-	 PcgjYTJfuTaOB+qaddV9l6yvweo++VfBtTUzlY1Uh3GzMWId00cZ4g7xOTwmsdv63RWAJ
-	 83eVvWOqnGSg8lKhlSYvS5TuGGRhnxpGYmkN3s6sMwP3OoSEzKGH74fLhKoZH20egYa9+
-	 DuK8vD6vMeDzfl9RAnercdMig5P+0FsAB1s9bM9pxe/j6iVU6ICld/nljMuBMR83CMNk4
-	 T6Add7jFIbHKFrPBiYnu1ihi0H5uIEbNtQfNUsHc2XLqGDHq8cepFDhL4I/zq75PZoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395757;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BH9PiBPSneIDGhI17JIreRLBeJhSclyLeDLml8cGOIs=;
+	b=d8YSrlWXhA3FVg0D9GX+3szV08BFAIENlcOwXIh3+wPPNzrh/nXNa3Z3U4rN49n2oAzp
+	 mPLPQVEcVOOHStH9FJhb/HlzqI3r91Jzs05SYN893zXzXZ7W4KsZd6oNzXUTnwMv/ao7H
+	 JaSggVuu0qKoAlAEsCOPXBSj/zJqM5Sf0oJFF7IUGFcUicMbPaKhdHO/03vDpzRmqoDmc
+	 DihP4ZZ+MDgUG24foH65a35VABvuJaUEIsz2riw657aGmjy8EJuxZh8QgxZ4+jeQEA8uZ
+	 JKovMO6tAqY6FjTRgNXw7mqOqiExgmGQenw1pXYLnKvro1pYf33gEdm0Znp7OEXVHBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDu7wg9O;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a9O8auC9;
+	arc=none smtp.remote-ip=95.215.58.32
+Received: from mta1.migadu.com (out-32.mta1.migadu.com [95.215.58.32])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0130F606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:48:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0130F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49671606A33C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:49:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49671606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDu7wg9O
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso543545a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:48:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796395689; x=1797000489; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ClR/m19I4VML5yIiyKayPuQHENVgy0gOTxsoLqzRAEo=;
-        b=CDu7wg9OF/8eyLUGSTN2aIStDwGIrUf/yiP1Nm92McdqnaIIgeNQK+X9xFTB3kDFsj
-         YV+2DShjukpS8npvNU3hRmo7sHxiZtHsy8G6YUju+IyoBcDpDgCKwHQqNQocfgvLCuoS
-         cpHWOsGRxg92AXEGK/OhvN3N/V7/yKAxH+mSEeRm2AmlarwtqFKzwW8cuS62Whp0G4zY
-         Hsc39hVVK3/HDEggotxJhMkLjK9TFNF1e82n0PDe4rV8mdVtQTg2AU1SyJx0UzKWc8xf
-         EvmcnXkMoUTFLa3K4CADLvWVH5yJYpigIJ9ItC3t3FyUt7dXQZPyTfTqMCM01nza8RGO
-         w9Hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796395689; x=1797000489;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ClR/m19I4VML5yIiyKayPuQHENVgy0gOTxsoLqzRAEo=;
-        b=F6MhgrizofzBqDIEfSr99LjwEc8N93+FZVrC2gUTOzIxyr2H1DYmJWRH8Ngw6uxWTI
-         rqqSb1noVsM7bJv7P589AeoiUW3BT59JlZjpbVF3yePgItd2mKrWeYT50XfKcxdT2o+W
-         qdbb1pfP5lwTVAs074nJde7fF2ZzQKBLa+6q34xNug5qG1OiBufmRF22ZUPUiJ6ILmcN
-         h0n13WDXlY7l2/Bvv+ar60dPX2u1v0ijSyqKEZNtGPFaJiaykr3PCM/NflsRpcFfY8Ry
-         ozrpFxk5nE7yowa2cA6hPQB+5d1vHtKJVagfyunJQtGw2ZrFtC6iMxmM8QHf29qv5Mwa
-         h69g==
-X-Forwarded-Encrypted: i=1; AL+hErFAdiLxRQBn7yiWHuPk/D5P5FML4IeSZ4vUh8HJpIEbMRmS4j1p3/iFICftofKpN8zFfAx3iB8b907LOeU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDJGR2EuoB94RrUF2KfqmrfV4G+RCPsYAnUwbxT4FWhvcfKBVY
-	9Nc5wOrqt5CHdzSGhR0CMyMo1eE8WTrgSmoucYn9Gj9YKiGWdWPCVyfe
-X-Gm-Gg: AZFdTZfLpWI9khMf+2toPcTazsndJv1YSOWJSJ64P8r+IMbIVkH42bLzrpoI6HWDtgb
-	SEkfU7xUi+nuuXv/3ca2re60HdPbelIoFQKHsfbIGeYlfz+S4+DixjqZ85fFogY7lXk7j1+PxEs
-	x5UCJdX/LFjI4h4Bszk1IuTW6ztm+/XEkMxeQCiInKgfjZLQPZCUQfjbXULaSmSijfNcMqCTdYQ
-	vLN0JJmjdAJXPX+cGfMXZIbonuCmX5Jxytrnn6+CuL29wA7q2wpbMY7d63L2FisH2V5SGiWqKYZ
-	G4Df1BGBL2S2QHttZR3Q6CjPsGGdRTuyZcx8puXRrSt27a6QFUaSxicNKUAeVGMMO2HsjgxuTjY
-	9SfMPpmTrEAjQlO21pELgGaUS7GatyJKgRs+Qdn+QwqsXdLH/gJy10+C9A6okjhgBMh66MuAO9b
-	+wL7IZgOTS8uexq1mapo6tWv5xLoR0n9y1KCA1Wtp1QPnWyCSIakZNsNQ3P/x9ktkkpOiQToxMM
-	YTKdKVyVmhs5CQrJaytcazJyyprDFHerUB3/f12lvHhbtKyN/PPcX6qT+4N2lMttddKpaPLRg3f
-	f1mb2AyTgYf8qz/r+T5lh6gVFckv+bHAH2TO47xIGPWe7TGO9tRx
-X-Received: by 2002:a17:90b:3901:b0:3b4:52b:4dd with SMTP id 98e67ed59e1d1-3b5e06c6053mr1943077a91.65.1796395689090;
-        Fri, 04 Dec 2026 06:48:09 -0800 (PST)
-Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12358ee24sm1492642a12.11.2026.12.04.06.48.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:48:08 -0800 (PST)
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mm/fake-numa: fix leak of the distance table copy on errors
-Date: Fri,  4 Dec 2026 23:47:54 +0900
-Message-ID: <20261204144756.1993910-1-ekffu200098@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202164612.1573222-1-rppt@kernel.org>
-References: <20261202164612.1573222-1-rppt@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a9O8auC9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FURXE7uMfn105AxWi2fNbZa/6hli5r23lurWmRvOHvI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796395755; v=1; x=1797000555;
+ b=a9O8auC93z3q7cxgPUG5z/BCZNuV09KS6H5ZWI7IyKK3m+aXyHFAjFyOlcZPl8Gcgp+8Enca
+ x0n10YtNMFmo5CtmboJpiIreWrtSYR69v06pbgAuflvKdHG/v8GePGXiAGVeLMDqxnxako3FXhj
+ i50KpM4ny+4qgp/vMiR8ZKxE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a6070a5bd4e6f196;
+	Fri, 04 Dec 2026 14:49:14 +0000
+X-Mizu-Trace-ID: a6070a5bd4e6f196
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
+Date: Fri, 4 Dec 2026 20:18:54 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,28 +58,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+To: Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+ <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 06:46:11PM +0200, Mike Rapoport wrote:
-> From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
->
-> numa_emulation() copies the physical distance table before calling
-> fix_pxm_node_maps(), but if fix_pxm_node_maps() fails, the copy is never
-> freed.
->
-> This only happens with numa=fake= setups that fix_pxm_node_maps() already
-> warns about, and leaks a single page on systems with up to 64 nodes.
->
-> Free the copy at no_emu. memblock_free() ignores NULL, so this is safe for
-> the errors that happen before the table is copied.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-96a473a0-2815-4091-910e-970513fa6467
-> Fixes: 63db8170bf34 ("mm/fake-numa: allow later numa node hotplug")
 
-Looks good to me. Thank you :)
 
-Reviewed-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
+>> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+>> work correctly on T2 Macs, so the clock from the SMC is
+>> used instead.
+>>
+>> On these machines the time offset is kept in the SMC instead
+>> of NVMEM, and the clock rate is read from the SMC too.
+> 
+> ...
+> 
+>> +static bool force_clkm;
+>> +module_param(force_clkm, bool, 0644);
+>> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
+> 
+> No, why?!
+> 
+> ...
+> 
+>>  struct macsmc_rtc {
+>>  	struct device *dev;
+>>  	struct apple_smc *smc;
+>>  	struct rtc_device *rtc_dev;
+>>  	struct nvmem_cell *rtc_offset;
+>> +	uint8_t shift;
+> 
+> No, use kernel types.
+> 
+>> +	bool async_rtc;
+>>  };
+> 
+> ...
+> 
+>> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+>> +{
+>> +	u64 request = 0xffffffffffffULL;
+>> +	u64 response = 0;
+>> +	int i, j, ret;
+>> +
+>> +	for (i = 0; i < 4; i++) {
+>> +		for (j = 0; j < 40; j++) {
+>> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+>> +			if (ret == RTC_BYTES)
+>> +				break;
+>> +		}
+>> +		if (ret != RTC_BYTES)
+>> +			continue;
+>> +
+>> +		msleep(20);
+>> +
+>> +		for (j = 0; j < 20; j++) {
+>> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+>> +			if (ret == RTC_BYTES) {
+>> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+>> +					return -EAGAIN;
+>> +
+>> +				if (response != 0xffffffffffffULL) {
+>> +					*ctr = response;
+>> +					return RTC_BYTES;
+>> +				}
+>> +			}
+>> +			fsleep(1000);
+>> +		}
+>> +	}
+>> +
+>> +	return -EIO;
+>> +}
+> 
+> Really, folks, read the last a year code or so to understand why the above is
+> no go (style-wise). It's your homework, you can find all of the typical issues
+> in the mailing list archives.
+> 
+> ...
+> 
+>> +MODULE_ALIAS("platform:macsmc-rtc");
+> 
+> Are you sure it's a best approach?
+> 
+> ...
+> 
+> Overall impression that you copied'n'pasted AI slop without much effort made on
+> editing and understanding. Also looks like each patch requires a logical split
+> to a mini-series.
+> 
 
-Best Regards,
-Sang-Heon Jeon
+The whole code is being developed before AI was compatible enough to generate all this. Thanks for the AI insight. The logical split is good enough IMO. Pretty much same as what Asahi Linux did. I would be nicer if you could elaborate the split by a few examples rather than just making a statement.
+
