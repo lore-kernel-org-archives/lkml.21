@@ -1,106 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393947;
-	b=vxRuSvl82geycHCzE5mOyWYWbvhCXtqm1+upEyXhsxa2Fa4CKj3bZFImJr5j12bUObLy
-	 +uwksJE/4pYBR2VilEAoWdsBGDzNaZiq9Rj/jSjGoxvNwbGpYHpNKlXcwsOoGNM2ahRiN
-	 e/l7dyMbhqZsvSRMDjwx9Trsl6hG03jMyDpweJcahjF81XiiiSdwNaiLSj3lRm0YlHuLk
-	 /jtpDsBnb5jq+5MF941UJD7HKOQW7ou/IbNRl9V6VmcptSvJkwKncoJ90uM0m4InVC3L6
-	 2635e+T5jsO4t5Yh4E6MI3aqDHZMeD72RndV3dMaVERTTzlDZGlchhEo9Bq/oAlbc6g==
+	t=1796393984;
+	b=4aXi0zE0JOT9CoMZ06MlyRbHLPewynmM+UJnjCpiZFL67IwSR6gBLcbai46ZpYwRhZIj
+	 yJ2ENr6Lf0jH2ZHc29M1JFTSbDWBeBdAo7QkcIhd5fBAvjhz2mkWQ9va4Z1kSqr8qwB0U
+	 ghdsMPlycOCmsBMLgvXqosMXB9WrovCS2FmVjXsh+/W9DZT4p3KQ1htwdNyqI6mwKfirh
+	 qYj5NYAGm+R9+VeLm07OlBgsLGrO4ywVxoZXf5NMfxl+BWOGWz7dXS8cIdAJD6gh7rOIP
+	 7XszYU6EOA0byqYrBJdhrC19vj3OOm8fGQ8BHknbl+r9H98aLLZlrEDRO4/3Tir+piA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
-	b=eY2zVqdMpTAYQKS8c3h5muEPvuPNMJ0ik0XRm1T2TV8P+cOuam0ny7E3zqYtXWG4GtNW
-	 o8KEJMQBLtg1PXAXC6x4CMWX1X5Sl3ltBz38zMbtiBgDCGZvltI7stRWBLdd5K5EumGTD
-	 FonEQcQkD2p3m/6ypm/hdepEscncgFGco80cm15jrsW8fUbPuzRsg8F1SZVKC8/yaUg8K
-	 fBEB7uKR6Nn7AmQu/w/o7XsIZD7yhsXb/4oGTpSiwO7K/Nrvyg1U9oaAZ7fK/Sf7pdHSF
-	 lupVN/OD8oMrYQf8z/e4fWCjb6nzPId812rnamyLQKg1UsNHThxBkkfVnGUKwMxcg3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393984;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+	b=UQ0zLNnNMrbryh4ngq3N+5SG/hgSt8ky9YhxaVr2fNYFC8W5b0LCIWbx50Bs9I9YBnOW
+	 QlG/zWo9EBQ/n+WVcY+jT5mH6ubAjsrz4/A2+OBzEAcl72DWnN9oPUk+7HHwAMH9zeFnC
+	 6a5KzXI6pA0UkwSlJHiXtT+CEokM1dTph8fOKFq5hytdMugEeFCyZT0cm77f2slWmXQfc
+	 8TmlxApZBahQxU3Tcp35mEleDsFGCr+dEv3BHnYTWfaaHwfga3LhhyrJQ7B4IB5zRc2OY
+	 tZrUkI2FMSRN0U3RQjmuViR0jyydTJZ6iVbmhB1011cd5iLaS2sTPC8krrwFvZOBDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633B9606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 14:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 633B9606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D994606A32C;
+	Fri,  4 Dec 2026 14:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D994606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaHQtzGE
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so5329395e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:19:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796393946; x=1796998746; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
-        b=vaHQtzGEoB14HFqp35yNNBi54ODSRn/sucqHvRFMDjb8mtpurO8cUt/03Y2MCKHQjw
-         k5ctiKOjH2ReWbrwc8A8UZKu2aCP/cP5LcwMFULXgi/Ltp4ZpArXaFCRYthWEHfzsi2I
-         FAjEZjnapKiBq9VjDAyEMEiXGaqRDpvR2rIUQVxgKzMXyJp04OXRH32QLV/uoMKR2jOn
-         hVPLuJWnj1aJX9Wkz/ZM0XZ1nOd2P8TiJ2/h+em+mynAOwk0uUOD4BbDqUrBQC+ZPtwb
-         W9rDP3jsmJdAVzYM95j7mQWbXC5RU3wKOBzSkw21tqyUdxQJ3hBHuQO9FLEgmQ/qgRYG
-         4WdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796393946; x=1796998746;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sEvQKqYs7/4uCVbMQ9qEmjEtrxQ91k/h7PNK+Isj0HY=;
-        b=DPDUB9l+RkzS3PQ81DKckAC6jWQaYFTp8ciBxWmyal7mSmxfd5p1NJODgeYrhphRDM
-         Y8N8plk9GHfoOOEsYr1bl97hnwhG9jCy6m3RTzLLemT2+wJ0sJHMcDHmpJ/mu7qS6uA1
-         kmiXU6m6rcg/jd5SM7l1/u/EczUSYPCfuiH6qdDN9+fEvwgUx59PAhC2zskT7epgXCRV
-         265EdTaDgoeNyr3VVCw4RAwXJeGJNHNrG5u/3erwMIhseYeR2rR1FTE3hkrhWhpzncBr
-         SNXCH719NFd7wZTHQcCY5SgqH4w8hkU+kM28IatXiRC86sOce6sCWvCJRgirt23JeLG4
-         DQtA==
-X-Gm-Message-State: APuU4Z+9+ZnqRnUMzQEhwpqpd34jisaQhwiTJwtulb5qqcYRnRt2N0w1
-	RYejR8rg29TpNMEBvM5zZhyskMmi3qPNdpcEgv3+mu1szV+/5Mt5L7Go
-X-Gm-Gg: AZFdTZcKhHY6Wjm6v/dLbVmBeD/ow4dtlMEJ80CrT1hoD0MR5UHNJCmUpkPLb64XOis
-	TA/T+ZDMSrR8njGUA8n7Ybd7vv6rosty67+9LIKyg9vNFSG+2hs/xx/fDxY6DwCPWIOYd6W1hgJ
-	/qRGCKV5ZU7kO3fv+gc39pZ88wkKG2jzBpH2uYaYOmswuou30WzlvMIoMC8JPWcubH1Rf5pD1N4
-	LxooW1/vuNZLPJM5MVD7pTyjBWHcXqd2idbXv81bFotkx0ukseoQdwqTlT2E5pqWH6KtKZabKA4
-	ZL5dTuF57IGIKRowzCxwEBJVUPJQ4p207r/IMblpB5yQUMHTXmISsg0+i8bhGsxSWUi/SOC7+6u
-	Cojj1nufO4dKQHAlTfwrnSyQLv6T0mlu7rLwzrcWd2u7XN4f5LWqTTqGXgzu06088SAspB1Pzp6
-	G5rFqvoSARNuJU06lH0AxMkpFa7QIIVbivSfhKyJB3UnLa/Ee6hPiqAwGOIQQAoPILxhIvkeDT7
-	HP3LcOlC1eHCYHv8yqjVL7ZrHsVy2MWYdAAcgYOH1d9h8UlcBXS+b99yWJ+9iE0Th1KJvI9GcJa
-	vj1pn/4S9lDL6rsAEN8RMhAD6YF0tYdweCEdMMWe
-X-Received: by 2002:a05:600c:8888:b0:4a2:1612:6367 with SMTP id 5b1f17b1804b1-4bbeb8cdd71mr32404555e9.15.1796393945489;
-        Fri, 04 Dec 2026 06:19:05 -0800 (PST)
-Received: from runham-think.mpi-sp.org ([141.5.46.6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f9fesm54627025e9.10.2026.12.04.06.19.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:19:04 -0800 (PST)
-From: MahnurA <s.mahnur.a@gmail.com>
-To: alexei.starovoitov@gmail.com,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	bpf@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	jolsa@kernel.org,
-	martin.lau@linux.dev,
-	s.mahnur.a@gmail.com,
-	sdf@fomichev.me,
-	song@kernel.org,
-	yonghong.song@linux.dev
-Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on sk_common_release
-Date: Fri,  4 Dec 2026 15:19:02 +0100
-Message-ID: <20261204141902.605584-1-s.mahnur.a@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
-References: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796393984; x=1827929984;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+  b=BfO0W7F4H0NcOBnuW+yMy0vrc7ApFfVexJbEL8M2lspW4LoEKwY1E8ki
+   aqquUY2YVxoM36Sdtmg2RZlB7LcljCgXyrzz1bMQdeJPdec0jXSwVFCrj
+   vb/8UNrumClE9d1BKKBM5Tl/A3o+KKWKM0bwY2MIFm6qlahHfvtV5zlc3
+   pO7J1RpnO0wtfDmmN7TR0iaILw2vkm2aRIZPLwgJhRcaXRfV3Px7xdQnP
+   mlLfxyM4sGISFm/QGlZmoUu9nK96ZdFUD1f2T1Ye3jIljstr2X4LlqCbt
+   RTEXagnyL0ATae1rZ8asA3oY7n6NsPGm9vvhV1fnMNXADWlzeVHAdvCsV
+   A==;
+X-CSE-ConnectionGUID: NnPuMwOzTty3VULBf/oKQw==
+X-CSE-MsgGUID: h5xgBb28SK24DEKIpl0n/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5261194"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5261194"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:31 -0800
+X-CSE-ConnectionGUID: uMp9hYK4Ss+4kYGW1utrYQ==
+X-CSE-MsgGUID: 5YgDIjtFSBaUunTamDd1JA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13895413"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:19 -0800
+Date: Fri, 4 Dec 2026 16:19:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axLL5X8wA-DULZgY@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,106 +115,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri Aug 21, 2026 at 7:30 PM CEST, Andrii Nakryiko wrote:
-> +/* Functions that can free the socket that they take as an argument */
-> +static const char * const sk_free_funcs[] = {
-> +	"__sk_free",
-> +	"__vsock_release",
-> +	"dgram_close",
-> +	"l2tp_ip6_close",
-> +	"l2tp_ip_close",
-> +	"mctp_sk_close",
-> +	"pep_sock_close",
-> +	"ping_close",
-> +	"pn_sock_close",
-> +	"raw_close",
-> +	"rawv6_close",
-> +	"sctp_close",
-> +	"sk_common_release",
-> +	"sk_destruct",
-> +	"sk_free",
-> +	"sk_prot_free",
-> +	"sock_gen_put",
-> +	"udp_lib_close",
-> +	"unix_release_sock",
+On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> Add a backend that talks to the SMC on Intel Macs over ACPI.
+> It supports the old I/O port interface, and also MMIO and
+> interrupt-driven completion, which applesmc doesn't have.
+> If an interrupt is missed it falls back to polling.
+> 
+> This is the base that lets the macsmc drivers replace
+> applesmc.
+
+...
+
+> +#include <linux/acpi.h>
+> +#include <linux/bits.h>
+
+> +#include <linux/byteorder/generic.h>
+
+Wrong, the asm/byteorder.h has to be used.
+
+> +#include <linux/cleanup.h>
+> +#include <linux/compiler.h>
+> +#include <linux/completion.h>
+> +#include <linux/device.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+
+> +#include <linux/ioport.h>
+
+> +#include <linux/iopoll.h>
+
+With this, io.h is not required.
+
+> +#include <linux/kfifo.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm.h>
+> +#include <linux/reboot.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/workqueue.h>
+
+...
+
+> +#define SMC_TIMEOUT_MS			1000
+
+Why not (1 * MSEC_PER_SEC) here ?
+
+...
+
+> +struct apple_smc_acpi {
+> +	struct device *dev;
+> +
+> +	u8 __iomem *iomem_base;
+> +	u32 iomem_base_addr, iomem_base_size;
+> +	bool is_mmio;
+> +
+> +	u16 port_base;
+> +	bool has_port;
+> +
+> +	int irq;
+
+> +	bool has_interrupt;
+
+Why? Isn't non-positive value means no interrupt?
+
+> +	bool interrupt_enabled;
+
+Why? Isn't IRQ core provides something for this?
+
+> +	struct completion cmd_done;
+> +
+> +	struct blocking_notifier_head event_handlers;
+> +	struct work_struct shutdown_work;
+> +	struct work_struct notifier_work;
+> +
+> +	DECLARE_KFIFO(event_fifo, u8, 64);
+> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
+> +	spinlock_t event_lock;
 > +};
 > +
-> +bool bpf_prog_args_freed(const struct bpf_prog *prog)
-> +{
-> +	enum bpf_attach_type atype = prog->expected_attach_type;
 > +
-> +	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
-> +	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
-> +		return false;
-> +	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
-> +			    prog->aux->attach_func_name) >= 0;
+
+Why double blank line?
+
+> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
+> +{
+> +	u8 status;
+> +	int ret;
+> +
+> +	if (smc->interrupt_enabled) {
+> +		reinit_completion(&smc->cmd_done);
+> +		if (wait_for_completion_timeout(&smc->cmd_done,
+> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+> +			return 0;
+> +
+> +		smc->interrupt_enabled = 0;
+> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
+> +	}
+> +
+> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
+> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
+> +				false, smc->port_base + SMC_IO_CMD_PORT);
+> +	if (ret)
+> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
+> +
+> +	return ret;
+> +}
+
+...
+
+> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
+> +{
+> +	int i;
+> +
+> +	for (i = 3; i >= 0; i--) {
+> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
+> +			return -EIO;
+> +	}
+
+Missing blank line.
+
+> +	return 0;
+
+This should use proper __be32 type instead.
+
 > +}
 > +
->  int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
->  		       u32 arg_no)
->  {
-> @@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
->  	info->reg_type = PTR_TO_BTF_ID;
->  	if (prog_args_trusted(prog))
->  		info->reg_type |= PTR_TRUSTED;
-> +	else if (bpf_prog_args_freed(prog))
-> +		info->reg_type |= PTR_UNTRUSTED;
->  
->  	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
->  		info->reg_type |= PTR_MAYBE_NULL;
+> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
+> +{
+> +	int ret;
 
-This plugs the hole temporarily. Not sure if this is the right way or what could be a better way. The list of functions is probably not exhaustive(?), and will need to be updated in line with the kernel. I also think that a bunch of such untrusted pointers probably occur in some way with other helpers and normal kernel functioning so it is a bit of a whack-a-mole situation. The verifier is correctly rejecting the program, but now the error message is not clear enough I think to highlight that this is an attachment point issue specifically. An example below:
+> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +	if (!ret)
 
-libbpf: prog 'bpf_prog0': -- BEGIN PROG LOAD LOG --
-0: R1=ctx() R10=fp0
-; int BPF_PROG(bpf_prog0, struct sock *sk) { @ bpf_prog0.c:7
-0: (79) r1 = *(u64 *)(r1 +0)
-func 'sk_common_release' arg0 has btf_id 145052 type STRUCT 'sock'
-1: R1=untrusted_ptr_sock()
-; bpf_skc_to_tcp_sock(sk); @ bpf_prog0.c:11
-1: (85) call bpf_skc_to_tcp_sock#137
-R1 type=untrusted_ptr_ expected=sock_common, sock, tcp_sock, xdp_sock, ptr_, trusted_ptr_
+Huh?! This is way non-standard. Don't do that.
+This is a semantic mistake.
 
-Verification failed: Call Type Safety: Invalid call argument
+> +		return ret;
+> +
+> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +}
 
-Reason:
-  The first argument (R1) to bpf_skc_to_tcp_sock does not satisfy the verifier contract: it has type
-  untrusted_ptr_, but this argument accepts sock_common, sock, tcp_sock, xdp_sock, ptr_,
-  trusted_ptr_.
+...
 
-At:
-  bpf_prog0 @ bpf_prog0.c:11:5
-  Source context:
-       9 | ...
-      10 | ...
-  >>> 11 |     bpf_skc_to_tcp_sock(sk);
-         |     ^-- error: invalid first argument (R1) for bpf_skc_to_tcp_sock
-      12 | ...
-      13 | ...
-  Instruction context:
-      0 | (79) r1 = *(u64 *)(r1 +0)
-  >>> 1 | (85) call bpf_skc_to_tcp_sock#137
-      2 | (b7) r0 = 0
-      3 | (95) exit
+> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> +	{"APP0001", 0},
+> +	{}
+> +};
 
-Causal path:
-  bpf_prog0 @ bpf_prog0.c:7:5
-  Source context:
-      5 | ...
-      6 | ...
-  >>> 7 | int BPF_PROG(bpf_prog0, struct sock *sk) {
-        | ^-- update: R1 changed from context pointer at offset 0 to untrusted_ptr_ type=(struct
-        |     sock) at offset 0
-      8 | ...
-      9 | ...
-  Instruction context:
-  >>> 0 | (79) r1 = *(u64 *)(r1 +0)
-      1 | (85) call bpf_skc_to_tcp_sock#137
-      2 | (b7) r0 = 0
+Where have you been last half a year?
 
-Suggestion:
-  Pass a value with one of the accepted pointer or scalar types for this call.
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
