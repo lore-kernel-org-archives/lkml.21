@@ -1,62 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383261;
-	b=3gv51AlVmk663NJlq3Ng0XALZQhQF8MdeWofD+JJCMuWGSp92FNFPlLB3ggURSLDOgJ0
-	 fVSGma7PWxLGA72XtwsH+AI7iU8lSXH+79/oT3PQOgFXSscD11WkLkgnGXUMKTTP+CdOR
-	 shDmo+1kL17rFksRqfy5vMHqV703KPEQYPIfuPHgTGwTJRfLZ260uaRARPUREGQn3rCdh
-	 HKVvtx6XLLeC0skHS4D2oob7t4qOJuXGTWFwuFjZZAy8HqaCU7F54XUgib2B93NwqyLu6
-	 eNdV6ctC5Wjr08HTQ2tbmXeKv0u+mI8aQHhX2SI9yZk2WXOJabG0DQtE2A0Ih/cyujg==
+	t=1796383277;
+	b=okNWkcUcJtHWiZUg509+TuM4CsIOxUGwwrGw+bCI5tJEtlUtEyecp7QVCHc1sQg67Ipy
+	 ZUVDGUyGEcg1FUyAxs9ATlg31vARHItgaND5shI8Lbxtuc7iFrH8mJPHRegPYl82ktTM+
+	 25qVydxEVDFIqtukuaA8/s99PupbnJ9m6gEtb6H0hgrYJCJMARnf+ERdnHq3I9km8PiJ7
+	 IyZWqxFS+/61c5M8kiI7w2hfhii5ZbvOfTWRZQyNJ/Q6B1t7FPcW+P73ABv0OnTrQLkhT
+	 kr4lkh9ha86ZAqym1je9NZQCtkHXSclH9PRVS5dKnOXWL8EiZRBT3Eo7HAQfy3ZTr6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383261;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=4GtYjiZZqM2W5urW2vzGx8qXptGVDRWHzQx2oVKH460=;
-	b=KXonQGswsJXEU2XmhdmYr/UTJ5p5aXGHcizbU1GHNTiVWcMTYsa1z8eGk7d9eQStiUYm
-	 YS8JKy2OxkE49vJ785/KuyjOyHydOmbZBryvfL/5pfKko55QlnGLz44Tdpeptk4pyrByR
-	 5zukiceY6ahkl0vfzEQo8KQdINllYtujYNr0PHczrZ82gfPM161YfzHVTEpzQQYktGf1g
-	 MI6L52T9lCqiRtAAIWaBWw9ffNqt7hbWU7UgzknFsUoI9jQABt4F1M2Kl94fAQgKMYuIy
-	 +oU/k4imGaFgfWeqjOOczrok/FB9lZf6nUdS+xay1aWYiqwrNS2GkqUha2k6NSryvbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fglGtPlPornySKUmWKmYMke/+iF+4QKkQJ+kPOzmGQU=;
+	b=4AFG4ZVIyRQWI4737jrTA2iuqrG/QCLKdO4GamzCNE0EM2yoiHxf8xxij3iIV3vsagxL
+	 Ak8W1pDQY4lg2IlJCE+mei9EJtNAF+fe8dhEUIGUmntEh8Mnqtf5YQO17EcmJDGk123k3
+	 A0URoqVYJXa3EqT94+PumRjUxgVPfCgiBv3+WIXtdeRuunEe4fou/tqwasi4PabjPdXIY
+	 axNhjP6WI7o0eZFZiqY+T5/awXYV77mKWXP8nHm5Ikyq76fKVL30zgjNDxrh/v7ynKura
+	 FpDEzz8tr6FlvkurKi801CzKOdFEenV60P4mj3UxK1iM1jCzfROIJJS7L1ET3rIFXKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=sTEV8M9w;
-	arc=none smtp.remote-ip=84.16.66.174
-Received: from smtp-42ae.mail.infomaniak.ch (smtp-42ae.mail.infomaniak.ch [84.16.66.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tI+/4LzE";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CD9606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CD9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F04606A332
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 11:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F04606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=sTEV8M9w
-Received: from smtp-3-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246b])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgpvm0lFhzqd2;
-	Fri,  4 Dec 2026 12:20:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796383251;
-	bh=4GtYjiZZqM2W5urW2vzGx8qXptGVDRWHzQx2oVKH460=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=sTEV8M9wgXqv7ztAITIAr3LHNKql0VcPTkrN+XoxyLI8SX9cCKwSKDJFOZvaPxj5G
-	 8FY+18e+Jgw9rJyod+xwMOnZ4759amUClmAq9J/Fq3w2vdWLp1gDv5aBDiMOcfilum
-	 Ea2zV21YxWnfEXPjXFVx9RV0KPRLroxEQCL/UTWc=
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgpvk61mdzLNL;
-	Fri,  4 Dec 2026 12:20:50 +0100 (CET)
-Date: Fri, 4 Dec 2026 12:20:50 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
-	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org
-Subject: Re: [GIT PULL] Landlock fixes for v7.4-rc6
-Message-ID: <20261204.phoo5Ehaicoh@digikod.net>
-References: <20261203192223.1259240-1-mic@digikod.net>
- <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tI+/4LzE
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so3699095e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 03:21:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796383276; x=1796988076; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fglGtPlPornySKUmWKmYMke/+iF+4QKkQJ+kPOzmGQU=;
+        b=tI+/4LzEcxMExcpQm2cYaUc0HpiZIvYhIKTc0ceMXfl10HiHBIhpxAznsor+upprxf
+         THyRAOd8H2+ew2nj15fjeLSa1UYmmMlG9G+Iw9GWSMp1xXKNypqh/w/n9ySkSd2UfQe4
+         AVYYj1b22X+6CN/yXSWbIq0c6MAR71yhz4MwVwWcnQCCv2h9PheyW6It32eiM0qxI8oz
+         c8Uj5teDJZFD1mPVqmrHJpJ7wirav+8U7JfXM2eO94Ca8Ii3kXy3uHaFYFQ3GKHp9+R7
+         TzrVkSBqRg86vuI/gahaAgYhV1oTsHiAEmaio9MFC3KSVfNYPQy/XtBWZVbeaR9GJIMD
+         ZZYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796383276; x=1796988076;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fglGtPlPornySKUmWKmYMke/+iF+4QKkQJ+kPOzmGQU=;
+        b=QRCv6sOBgLaBq76lJf0oMrDemM9gonaFhdFdoWFX19abFkjl5HvFNgW42MMvr7bCPf
+         VN2PHhUzUKRx9lBZqIbgmZqmq79x4Lg12Xr7Dkmhzd3+MKIlOOgOmQbSbjTC0Ves/pQh
+         2MnQKU0BiUclx9XIGnYmNtU23W1j1GBxkxj6tvyrbMs/nCYvcpylImIB33KxG86QqBs8
+         Exdk5KQPr06RBNeT3jwaSqtz6sabVAWJaLn0iPL7uImqs2PHmP1JtI3Rhb9nVYz6z/1g
+         b8Hauzo/7Qjbrae1CYw+M4LZEYviW48paXEONJJU7ZTOGDbRe3ku27SH2dzQN+1nDoHk
+         VNKw==
+X-Forwarded-Encrypted: i=1; AL+hErGPMveFlyOOwuftpqs0Em34D8N7UKhoZAsIlmSQi2bKFR3oUz20FeCLpBxuKlo5Zj0EAm39I+uK+KAxVzg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RrW6tdErLvCPJr4nKpRRgE93We5sB0Ena7/0W7koIPQkriGt7
+	Jw3b7tj/YbX1UkU+5xokbX593nJ2TirKRDcRdmTtmaCoznWLkjO0/0Xc
+X-Gm-Gg: AZFdTZe5V4knGeh2dAB5Bu/O6G/FbwlMxz4BteMMe8i4e6JFNKO3NDVm40CciOR3rJ0
+	coOn1mRgmfhW21UxjPCadsFN7KmXI02fqJDA9Eh1DKiBuIctrhmUGHmxhyL4V+zA6nWn0dLyqa3
+	7ApDWmni4dVTQh5TLB7w4Cq3NcSmHIQGB9AvZmYk57cy9v9+/2EcHm4XEYm3G9BHguAGNIh18vW
+	XI/Snh59rQiA9jecm78DmrYtY4riBx7f4Nq/yP/CI0/nLHkRfESM5PSjtRzTT4xAINgAiyTYkAr
+	odj+B+3yhmMkZJmCt6h2nB0mMBmP42GB+JxFSW+5zgwdHbd7z0H4WmRlnwQ6+Kr52JIZD2jIZKP
+	jkoj9gxwJGIoj9RcwcwM3RrEyx9S1Nibvl0nAiuM6O6s8o/JlKc1K2h+6DzL8mxeK02iIvaBPps
+	hO0CSfccBToSmfVgC6L3RJ67Y77HTUZsWxR9P/j1n1lj2oxInQSbjUnej5oSK0Z1Kd3DhnB+2MP
+	omLVq0M5fkxe8AjZqUl0jmow5OZR+mdjavRtVcV3JbFsILVSw5G2a4T/LqCg7yyvtu5zuC6kGQ8
+	nCxGRY0LPSoPl+8KwnQa4+WhZEHaeqXM1z5E7b2cHWBxRumu3YiSi//cNXqqm4bSt/5fzkYqr2T
+	h
+X-Received: by 2002:a05:600c:828e:b0:4a2:392:9de2 with SMTP id 5b1f17b1804b1-4bbeb8ede8dmr30219875e9.28.1796383275509;
+        Fri, 04 Dec 2026 03:21:15 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm150432515e9.10.2026.12.04.03.21.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 03:21:15 -0800 (PST)
+Message-ID: <7c01cbd8-2ed1-4445-9ac0-6bffc19acaf6@gmail.com>
+Date: Fri, 4 Dec 2026 12:21:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,54 +93,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
-X-Infomaniak-Routing: alpha
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 22/35] mm/hugetlb: serialize private faults with
+ truncation
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-22-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-22-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 12:30:05PM -0800, Linus Torvalds wrote:
-> On Thu, 3 Dec 2026 at 11:22, Mickaël Salaün <mic@digikod.net> wrote:
-> >
-> > Please pull these changes for v7.4-rc6 .
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> When we fault in a folio in a MAP_PRIVATE hugetlb mapping at an index
+> without a page cache folio, hugetlb_no_page() checks that the index is
+> not beyond EOF, allocates a new anonymous folio and maps it. Truncation
+> first updates i_size under the invalidate lock, and then unmaps the
+> truncated range from all VMAs.
 > 
-> No.
+> For page cache folios, we recently started rechecking EOF under
+> filemap_invalidate_lock_shared() to handle exactly that.
 > 
-> I'm not taking some random new core signal flag like this for some
-> random security module. That's against the whole point of having a
-> security layer.
+> However, nothing serializes the allocation of anonymous folios with
+> truncation: if truncation unmaps the range after we checked EOF, but
+> before we mapped the new folio, the folio stays mapped beyond EOF.
 > 
-> What makes landlock so special here, and why would it need special
-> flags in the signal structure?
-
-Landlock needs to serialize TSYNC callers in each thread group without
-holding exec_update_lock across an unbounded wait [1].  seccomp updates
-sibling filter state directly under siglock, with cred_guard_mutex
-against exec.  Landlock's siblings update their own credentials through
-task work [2].  A competing caller must restart, not block, so it can
-run the winner's task work.
-
-An unused bit in signal_struct has the right lifetime and doesn't grow
-the structure.  siglock protects the bit, not the wait.
-A Landlock-owned table adds storage, lookup, insertion and removal, plus
-allocation and freeing if entries are heap-backed.
-
-The original RFC also discussed set*id() and capability updates [3];
-neither changes here.  I posted v3 for review [4].  The signal code now
-manages the reservation instead of Landlock setting the bit directly.
-Landlock still handles the restart.  Does this address your concern?
-
+> Consequently, accessing the truncated range does not raise SIGBUS, and
+> the process keeps the folio mapped until it unmaps it.
 > 
-> And I see another pointless "Link:" that points to the same
-> information that is in the commit message, but none of the discussion
-> that resulted in reviews etc. This is garbage, and I need explanations
-> for why some security module is so special that it wants to modify the
-> signal flags.
+> Reproduced by artificially delaying hugetlb_no_page() before allocating
+> the folio, while another thread truncates the file: the page beyond EOF
+> stays mapped.
+> 
+> Let's fix it by also rechecking EOF under the invalidate lock for
+> anonymous folios, and holding it until we mapped the folio, such that
+> truncation will unmap it.
+> 
+> Like faults in shared mappings, faults in private mappings now briefly take
+> the invalidate lock in read mode, and might have to wait for a concurrent
+> truncation. Which seems to be the right thing to do.
+> 
+> This has low urgency, as it requires racing a page fault in a private
+> mapping with truncation. No need to CC stable.
+> 
+> Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-The Link pointed to the patch, not the discussion.  Christian's reply
-explains why we need to get off exec_update_lock here [1].
+LGTM:
 
-[1] https://patch.msgid.link/20261124-gehisst-modeerscheinung-hermelin-b3e1d5983901@brauner
-[2] https://patch.msgid.link/CAG48ez3MxN524ge_sZeTwL0FEDASaSTb-gm1vPO8UwpijTeHqw@mail.gmail.com
-[3] https://patch.msgid.link/20250310.990b29c809af@gnoack.org
-[4] https://patch.msgid.link/20261204111754.1452982-1-mic@digikod.net
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+-- 
+cheers,
+jose a. p-a
