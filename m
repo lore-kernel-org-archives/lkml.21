@@ -1,109 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796405061;
-	b=SZ+a3iHCTz7k5KWD+mghLtNF+ErPfrOBAdoEHd3MhmAjoYEe95eEyxT/wwJoVT57Fx8/
-	 Q7h9kAh78AUiNiw1WKcAPAvZlcDcYYrVIaVWyjgARa/ARbWqQ/R8fuFKP2+e25mQFTjfc
-	 3gAU2oXx7ZzaiWzD8xf9cbhb3Bs0WEQR7f+TekJ8+S0lfmliIqXaUU0W3OcXzHPl5tMX5
-	 G3AOe24SeKgT5Ww4hjc/Roiji90AiA+kGp9YNCgLpYQ5/HCV1qI2khSg2n8qBXA9RiTlL
-	 Cwe7wZZX69D5lkCTAJyLB2desXHqzvgR88n+wdN5Gt/wYyio6BVIiIlhgsdqzKGM01w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405061;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796405086;
+	b=YM/UFfnsFoSN9UW64xl7Q7IEHRNXfTOktJYa5HjfAJwfli3ninIic6kD32JxOAn9MRnx
+	 1aj3nqZt1EnnDoCE8tyQHJjL1/vPHLC/im3vlQeL6LwVlsO6RGzfDUqCF8oof/YPVh2r0
+	 gsskSrjupSwCbLHVBOyE6lph/UAOWE5dx/imBbRV4mlZYpZxJPcJuA/75M8mDvtDHluDn
+	 /Cno43h2r5LLAVNeghRtiiRHprNVIGE2HJR+K2hoguY2Bowkld0qenuamAOSpSGI4tYKZ
+	 dskZAICGLlJ2b2RK1kBFfTraS904+9wZGtjRGuCbSM4A0NfKBBBt9DNi4TBJm27MqOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405086;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Tyr2+zj3pDFHzMCS6o7BbEqJrQ/uEuJ5a3ZCxfFw8Vo=;
-	b=MxxkGFRQ5ZTiDrLRMqBv5wvjXIikoUnfr3Hfd7M9j9roaNgXifP5tvzq6L3zWDT4Ad7f
-	 AjsFuxzT05mIZ0p/6WBc6JRymTyBQH5WQ8CfNDOOTBx6FhW0RnH9Y1GcldeVuS1zEcRMO
-	 E+CMZ2738nl2JTNg+uZoA1/K5tdomMe9VmzcVQzZ87PpgLaqxkV0U4LOKIs/JqE2pUim6
-	 usJv0YEvCpGs8llp3S9ebhKdtnEJkhJvryNJevQqk4uWVa0EdwjYoivAobAuviOm1phJp
-	 4D13ug3c1YfKBqaaZMeHX2w2Jzuf6x5Ttr3qCkiZoHR8mW0Q7qnayviB1VRYV2cq+/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CTwfhri5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.45
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010045.outbound.protection.outlook.com [52.101.193.45])
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=MreJQmfiCmmLNj1A4/Pu4HJbS8QTFaAqBSuX/bPZ7LQ=;
+	b=cuTcztSeW1jhp9KqLA5t0QFgkhdU6ImZXx6pb0II+XUgccL+w6UIkNAyndJ4sgf7Ng1d
+	 vj1g2DpU2fFaxK1nVtNhOe2+hAJia0/nttW+N/xefdftyG8o+U/vTWaitq6n6ETYF5TQ1
+	 JjDbkdigWZiE5PC/DVn6quxdw9tkf/Ql7xvoeibqzhYNnQG3BzK225t2XiXxHrqVkjydk
+	 fhU0iiOQt+2jdfQJ3JaNEGhC10V81M7bCcw/1iwfqQ3St+vsztlWDNKnxFXv3FeFLHpap
+	 +Z0wLAvNDfbiuETdfyJh0uum5t1zuDex2NkDsybYMUDvxoWHG6vSzX7DNbhLSTPluQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iuAaRYCq;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4F1606A32C;
-	Fri,  4 Dec 2026 17:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4F1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD913606A32D
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:24:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD913606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CTwfhri5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cS6jkNvSUtvLGUB4lTtjfHT3gV9/Ozrt5RwYrLdKKFFye2tH9+CqkTRXtUG4tJQ7uGpKbCfl7fMlxisw3n9zqFoQhgb4uPti6XQtgaTu8X+W0Cs6kV9bOs3izHCC0/5AOxAmyhuVNelfO52mhjsu7pSJKvMqAU+GtjmdSf09/H2DymKxT9sBNTSSMl7SJgspd3v1fkRDgNLQeGWYa0gWlmfiC4AJV52iW5JgDMtyNZxGIOz2jWrDXLehau+B5TvqB1gA5C1B+wlfCKhXpsaguCSbqL15gA8Fq7S7ciXxp0OwG3Jab+U9rOJmGWMZJM+WWbDrOXbfKKgXB9m0yvyD0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tyr2+zj3pDFHzMCS6o7BbEqJrQ/uEuJ5a3ZCxfFw8Vo=;
- b=AWCU2iz2v2J9ENIvTKxLOK++5U/eGWTyYQkFOcTeV4WAc21ohen8szQkgMBY0qd+UCkbvjJe7SGXCMchd2/dvtFpWFg2ldvih5dRg2LOPi34ssNF56lXdfGRo5YeuXDOn60ocJPHlOwXNSHL74ffzInLCXvveos7rcf8pUup/561kmMPkLbRRmh9X8ye6tnjvVlH0lELWljNJb3bcjb43gyEaReFjGXMmxiMOyJEPEeovpz3yXnWPn0pprQ8/wKASLPFaKIMe1e3qzTZCxn2Z4aX2ZS8LVTEX9yTfWVUxskUp3oaV2DnR+k9KvO4HUdTGmEirCv8iUQrCbidHd/Hfg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tyr2+zj3pDFHzMCS6o7BbEqJrQ/uEuJ5a3ZCxfFw8Vo=;
- b=CTwfhri5wca9dIkOnsY9JALk0PJ9ZGg8BuWYOseIUqNXHtTPj8VOTp+mcoZGEPPEXkq4zI2ir0xEXLagn32YuPpaHmVYr8dOE1F7MeViMeTC9TjIrYqfKy8Qa/z3zY5mXSHTyRdMKCQAaDcWf0b68ZIj3bWtQznw0HfzmftSDWg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by CY1PR12MB9601.namprd12.prod.outlook.com (2603:10b6:930:107::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 17:24:14 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 17:24:12 +0000
-Message-ID: <b48e21a6-bcac-4c72-bdea-6e36082c1248@amd.com>
-Date: Fri, 4 Dec 2026 11:24:09 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 06/19] fs/resctrl: Introduce data structures for kernel
- mode configuration
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Babu Moger <babu.moger@amd.com>, tony.luck@intel.com, ben.horgan@arm.com,
- Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
- binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
- peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
- prathyushi.nangia@amd.com, kim.phillips@amd.com,
- ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1794437052.git.babu.moger@amd.com>
- <4c86fe8b1d5d5e405faa67d19b5f6a236843b093.1794437052.git.babu.moger@amd.com>
- <faebd292-992d-4405-b69d-3a122667cecf@intel.com>
- <d9c96e84-2780-411b-8c7a-b6025c06df98@amd.com>
- <450a267c-3cf8-4cca-8292-b73546d18e3a@intel.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <450a267c-3cf8-4cca-8292-b73546d18e3a@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SA5PEPF000004AC.namprd11.prod.outlook.com
- (2603:10b6:80f:fc04::4fb) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iuAaRYCq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796405085;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MreJQmfiCmmLNj1A4/Pu4HJbS8QTFaAqBSuX/bPZ7LQ=;
+	b=iuAaRYCqorR6nwOV0bPOKRuJByvW7wkxaDRO9mMpjt5qla7CthD3pbaZUQoW6GJHooQOfb
+	bBZLlhu4AY5fQVBtyxwktT5/j7MstCQeWIGyACj3ZBM17XqcTHpFWzMQW0dzmt3ERxFYCN
+	NsCjks9KwrNSqFJzZccn6CqrMEvPQS4=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-57-3YVOdKMBM-2Ph7fca9j-ug-1; Fri,
+ 4 Dec 2026 17:24:39 +0000
+X-MC-Unique: 3YVOdKMBM-2Ph7fca9j-ug-1
+X-Mimecast-MFC-AGG-ID: 3YVOdKMBM-2Ph7fca9j-ug_1796405076
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id AA7F5187A679;
+	Fri,  4 Dec 2026 17:24:35 +0000 (UTC)
+Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0D06EBAF;
+	Fri,  4 Dec 2026 17:24:28 +0000 (UTC)
+Message-ID: <7f61b962-b2ac-4aee-b009-559c4c47deec@redhat.com>
+Date: Fri, 4 Dec 2026 18:24:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,183 +71,244 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|CY1PR12MB9601:EE_
-X-MS-Office365-Filtering-Correlation-Id: cc5e9eca-5afa-4348-58d4-08df522b69f6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003|261021121427099003|261102123227099003|261009223027099003|18002099003|4143699003|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	ftuo+2lbQPla4rU63g+KtFeefjhshNSn6iEo88rcP+FwnAvSbAFNfcRXO80FpoJvAtL9hMQ+sxjN3jjMH0eIwHuY96tgCW6zJOUMZ7uqP6/N+SkUTCpt4/87lRsINwUdXr/jhZgmSQd8+ylgICd1s9LjwsyHjhZ7fCpn3KbDLH1xlidlT06P0iY5bwQ4tCifhdCdXmRoQXxxssLV/Iq/Xvc0koVJAucrrd76+qAf8bUi2K4SnNC6EbHRvhVP37ztQ4YFuVa1dNmYQhAzKrfPUADNhued6aQj1peLLtq0rH205K4lGsXyrhcvVSxMRLgP1RhqdjPWWEoujV1fjdDZ4MmaslJiXeoNmLXTdvEEuoo2WSsX5CJoLbuO5qGLBAkUOVgJktJvnhR0lElc4vmRxSWxosLNKwx7yMc1meGFm2GZ6JbgXXdQptk9Cdze2nEklz/wt12dSwQE1pIE29gDKCcyzip6UQSYkBNyWMMZTLzwlz4oGDk3Xwb1z66Ru3njrpn0se9zVlHcKohgHz1kvuP8cRVuCBjNVtGqNkd+sXicr/RxjeMLfJEC67Fo00KZexes8b8uFi3m36ciHtwhT4DJN6MgtULI80yeBraBw3p2pI7gm6xR0xXHlKZNaDY+mYsgWJzAz65XNnQBFJRX5xjTGPPQiSJqTkT3PfZBit4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(4143699003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dUQxS1FKUUpyVTlsdi85OXhaYW1SVkZ0eERYakVjVWpqZWo1N0tBelp0QU9t?=
- =?utf-8?B?NEc3SzQrREo1UjdsODlCa3BmeW9qYWp0b2JsTjNCaURwSzFFa2lZYkIrbHZF?=
- =?utf-8?B?dXR5c2ZtMzhiUjZoZzBQZWZ6NjdGT09lTmlLRUVTQlZmOHNkQTkxUHlsaFYr?=
- =?utf-8?B?bUtOR0xoTjNienoxWVdLYlVrNU15Si9jZnY1SjRrMkVRb3ltaFNiaUMxM2hG?=
- =?utf-8?B?R3dlcmhIR1p1WXF4dHdqZ2RNQWpNRCtQMk52dnRMTlNXWmppanBpWkR5RzF2?=
- =?utf-8?B?UTJaazYyK2FqQkZZTmlMVjR2YzhFd3FkNjFOeDFHNEJDTEdma1BzeFVzNEtO?=
- =?utf-8?B?K3FBa29UNjdSQ2Rad1FjRFNBSnJWeHZXMjNjNjA0aHE0cUZJTUM0NVhCYmJ2?=
- =?utf-8?B?a1ZHUGdLMVRjc3ZqYXhqYzFaazNxSWVhY2oxNWE1SGQwRFc2ZDczWUxaa211?=
- =?utf-8?B?RlBERnBQc09GSE5BQnk2WStDeGQxUFFTVVBDZUVtWVFlVElrVDBMQmpweWxX?=
- =?utf-8?B?MVBvcEErWUhhMjBuMVZSM1NoMFNYa2x1VVN5M2U4Y2VENHBYUHRGNmZhMDVl?=
- =?utf-8?B?WFZYUVQ5Z2NKSlRwN2FyazRPT2F2ODcxNnVyT2JxblhKRndFRmRuOXdRWEl0?=
- =?utf-8?B?UC83V1A3cVV0WDJ4bVd3aU1VeThwQ0RmWVMvQXRiTHVKUEJxNmczNGhHNC8x?=
- =?utf-8?B?V1RoUm5vOW8xamczWi9FNzJlZ01KQkNzMk11clUzYm93QjJzL1g1dkhmYTRV?=
- =?utf-8?B?b05reWxCRjlwOHFtV2ZzMmZCRHZibzF3bnBQUkxUQnI5bm13N0JBZSt4Q3pr?=
- =?utf-8?B?ZHVobytrWk04M2F1QlVaVFo1Y1dZcVZOcWVvZHVwUTVGYUhzOTc1ajE1eENi?=
- =?utf-8?B?MDJuU3pTbFhMTDh0d3o4V0dhR2laQTlVN3lsdTBIcCsrVzN4ajB3MjZDQUhR?=
- =?utf-8?B?VUhQaG9GdlZPSUNOTFphQ0drSDdtY21IN0xxUy9IM3Y0ZE1GakNLdUlPSllG?=
- =?utf-8?B?bjF2SDRPUWxuZzNDR3lScVhYUVNTQngvN09FdWtpcThNSFE2bERwOHR2UkZv?=
- =?utf-8?B?VzlpOUJoUzBlSjRPRnhnTFVENVduL2dReU9jNm9wVzI2c3Zvb0lPR2ZsVFBa?=
- =?utf-8?B?VDJHSzY2M2w4N054dDdQcW5NaU9INCtYQUJUSVZ0ck9GR3cxMTVLRFM1bEVJ?=
- =?utf-8?B?VkY0NGVXWlIyUWFaM3pVNnJRaXh4RWROMHZZMStNeEpoSE5rR1NiL3ZLdC9U?=
- =?utf-8?B?aU1vY3VwTGdzaDVwUXcwTXNhQWdSQkc1UVR0WHp0TTFZTXZraVRnUDJ0Rk5t?=
- =?utf-8?B?MzBuYVpBQStlYXZ4RkphMDErZW51SVJIc1haNWRyWVhKQklBQlQ1Wjh6ODMr?=
- =?utf-8?B?Q0tiZnVGQmUvY0dGWGFFWG9IeHlZVkxTN05rVXZvTjA3TmE2MEFiVkZoYmsr?=
- =?utf-8?B?Unh0K2lkZHYvSnVldW1zaWhPcWswSzVXRjlYWEJzZkRrSEtVRi9uTGZsWGo1?=
- =?utf-8?B?MmlDVjVvZGs1Yk93eFIzWXBzY2pzK01RUHExMkFiQkNYMkZ5RmZyY29uWHll?=
- =?utf-8?B?c2FoMGJIL2QzZzNoQVExZjI0VWdMYy9Gc0ZGejVaeWVpaDRPSzIyWUVQU0l6?=
- =?utf-8?B?MXVpVXFxcHdYVEJ3T2Rjb25pR1lPd21EUFBISnA2a01JbU5GSTJtN2pPeDF3?=
- =?utf-8?B?NHlZVzkyckVBK1hZV3U5YWNhcmxEOTRCY1I5WmVDSTc1czR3bnR6RkQ3V0tj?=
- =?utf-8?B?b3RPdXhZbUtaNWVwVjcvbE9oQzVwSFdXbzJpdlVlVkRRL0ptL0tZeE5Scmty?=
- =?utf-8?B?dW1lUDRMTXEyZ3JVY3dpUmdwNXBKQ3ZuSEtMTzhZN214cFhKUnBNWUdZRTNM?=
- =?utf-8?B?NlBhakdRLzNMRXh2eHNIZW16S2I4UGVXZzM4TkNJYVNHVDdHQ0lleFRXdzRJ?=
- =?utf-8?B?TUJXNlNYVXZTVmVqKzhxUnR4am82R0xCczV4U0YvMFhPUWZGaGx4N25jc0Vx?=
- =?utf-8?B?ZllxU1Jod3RCLzc3OEJSSkJ6clh5Uyt3UnN3WWozNFNrNDlYaDJyUHNpQm04?=
- =?utf-8?B?Y2Y4Wk81bFYzVElKMzV5TzBVUU9hWldneThUN29HR0NMbGcwOW9JS3ptU0pm?=
- =?utf-8?B?bVZaQlN0ODhXVmxXSXJDOVE0aGtxYjQwYytTeFc3WWNJVndSdGRzRktMWGVR?=
- =?utf-8?B?OEpzWjUwb3gxeW1xZlJNYlN4eUszMStoRnhFdkNuRGlpRUZHbExmUkNLcTNk?=
- =?utf-8?B?NmtzK2VsV05PNnJsVlBYbFBlMWxaYzBDRDVaTDNTMlJGN3o3MDRQOFNVK3Bl?=
- =?utf-8?Q?wj1kQ2jCIh54I3r6Nx?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc5e9eca-5afa-4348-58d4-08df522b69f6
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:24:12.6650
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FBYKPjBgtXeAYQeZuAJtXfBCzu1sawRZN1gPgleIQyGufOb1+5ftZpYRRUslt58E
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9601
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 00/19] dpll: single-owner pins, board wiring
+ as pin links
+To: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Jiri Pirko
+ <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ "Lobakin, Aleksander" <aleksander.lobakin@intel.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+ Min Li <min.li@microchip.com>, "Nitka, Grzegorz" <grzegorz.nitka@intel.com>,
+ Karol Kolacinski <karol.kolacinski@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ "Oros, Petr" <poros@redhat.com>
+References: <20261126203231.934632-1-ivecera@redhat.com>
+ <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+In-Reply-To: <MW4PR11MB6984F03386BB443ABE4CD5309B4A2@MW4PR11MB6984.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Hi Reinette,
+On 12/4/26 13:00, Kubalewski, Arkadiusz wrote:
+> [...]
+> 
+> Hi Ivan, Looks good at least in theory :)
 
-On 12/4/2026 10:33 AM, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 12/4/26 8:21 AM, Moger, Babu wrote:
->> On 12/1/2026 10:51 PM, Reinette Chatre wrote:
->>> On 11/11/26 2:43 PM, Babu Moger wrote:
-> 
->>>> ---
->>>>    fs/resctrl/internal.h | 27 +++++++++++++++++++++++++++
->>>>    1 file changed, 27 insertions(+)
->>>>
->>>> diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
->>>> index e62a277dee85..38aa0c0cfb7e 100644
->>>> --- a/fs/resctrl/internal.h
->>>> +++ b/fs/resctrl/internal.h
->>>> @@ -314,6 +314,33 @@ struct mbm_state {
->>>>        u32    prev_bw;
->>>>    };
->>>>    +/**
->>>> + * enum kmode_state - Kernel mode association state.
->>>
->>> Could this make clear that the state applies to one ID at a time? For example,
->>>      "Source of a CLOSID or RMID used by kernel work"
+Thanks for looking at it.
+
+>> For a driver
+>> TX reference and recovered clock, before and after (the first PF of the
+>> adapter creates the muxes):
 >>
->> Sure.
->>
->>   * enum kmode_state - Source of a CLOSID or RMID used by kernel work.
->>   *                    The state applies to one ID at a time, either the
->>   *                    :qCLOSID or the RMID.
 > 
-> The second sentence may not be necessary but up to you. Mind the typo though.
+> This is where first confusion comes, I don't get the examples, you
+> Mention 'before and after', don't see this here, probably needs a fix
+> on a proper submission.
 
-Sure.
+Right, the labels got lost. The first block is the ice code today, the
+second one is the code after the series. I'll mark them.
 
+>>   pin = fwnode_dpll_pin_find(fwnode, &tracker); /* or wait for it */
+>>   dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
+>>   dpll_pin_on_pin_register(zl_input, rclk_pin, &rclk_ops, priv);
+>>
+>>   pin = dpll_pin_get(txc_clock_id, idx, THIS_MODULE, &prop, &tracker);
+>>   dpll_pin_link_add(pin, fwnode);
+>>   dpll_pin_register(txc_dpll, pin, &txclk_ops, priv);
+>>   dpll_device_register(mux, DPLL_TYPE_GENERIC, &mux_ops, adapter_mux);
+>>   dpll_pin_link_add(mux_out, rclk_fwnode);
+>>   dpll_pin_register(mux, mux_out, &out_ops, adapter_mux);
+>>   dpll_pin_register(mux, rclk_pin, &rclk_ops, priv);
+>>
+> 
+> Why mux is a device if we already have mux type pins?
+> Without a dpll-device the pins are not visible? It is the only reason?
+
+It is the main one. A pin is shown only while it is registered with a
+DPLL, or under a parent pin that is, and its state always belongs to
+such a parent: setting the state on a parent pin calls the driver once
+for each DPLL of that parent. Under I1 the DPLL has to be one of ice,
+and ice has none that the CGU mux feeds. I looked at registering the
+mux with TXC, but TXC is per PF and selects the TX reference, so the
+recovered clock would show up as a TXC input, which it is not.
+
+>> For user space (ids from the GNR-D below)
+>> The zl3073x output OUT3 (id 36) no longer lists the ice TXC DPLLs as
+>> parents; it is linked with the EXT_SYNCE pins of the eight PFs, which
+>> are inputs of their TXC DPLLs:
+>>
+>>   {'id': 36, 'module-name': 'zl3073x', 'package-label': 'OUT3',
+>>    'parent-device': [{'parent-id': 11, 'direction': 'output', ...}],
+>>    'link': [{'id': 4}, {'id': 8}, ..., {'id': 26}]}
+> 
+> A attribute name 'link' seems a bit confusing as id is used for both
+> dplls and pins, we could make sure that link refers explicitly only
+> to pins and means only that within docs.
+
+Agreed. I'll rename it to 'linked-pin', like 'parent-pin', so the name
+says what the nested id is, and the docs will say it is a pin id.
+
+>>   {'id': 4, 'module-name': 'ice', 'board-label': 'EXT_SYNCE',
+>>    'parent-device': [{'parent-id': 1, 'direction': 'input', ...}],
+>>    'link': [{'id': 36}]}
 > 
 >>
->>>
->>>> + * @KMODE_INHERIT:    Inherit the CLOSID or RMID from the user task.
->>>> + * @KMODE_ASSIGN:     Use the CLOSID or RMID from the backing resource group.
->>>> + */
->>>> +enum kmode_state {
->>>> +    KMODE_INHERIT,
->>>> +    KMODE_ASSIGN
->>>> +};
-> 
-> ...
-> 
->>>> + */
->>>> +struct resctrl_kmode_cfg {
->>>> +    DECLARE_BITMAP(supported, RESCTRL_NUM_KERNEL_MODES);
->>>> +    enum resctrl_kernel_mode    active;
->>>> +    enum kmode_state        ctrl;
->>>> +    enum kmode_state        mon;
->>>> +    struct rdtgroup            *rdtgrp;
->>>
->>> Looking ahead there is one more RESCTRL_GLOBAL_ENABLE_PER_CPU data structure:
->>> the cpumask that tracks which online CPUs has RESCTRL_GLOBAL_ENABLE_PER_CPU
->>> enabled. Later patch adds that to every resource group (rdtgroup::kmode_cpu_mask).
->>>
->>> A system may have many resource groups (num CLOSIDs x num RMIDs) and with
->>> a large NR_CPUS a struct cpumask can get large.
->>>
->>> It seems wasteful to have a per-resource group struct cpumask when only
->>> one resource group ever needs it.
->>>
->>> Could the RESCTRL_GLOBAL_ENABLE_PER_CPU mode properties all be together here
->>> and also include the cpumask on which the mode is enabled?
->>>
->>>      * @cpu_mask:    CPUs on which %RESCTRL_GLOBAL_ENABLE_PER_CPU is enabled.
->>>      *        Contains only online CPUs. Empty while
->>>      *        %RESCTRL_GLOBAL_ENABLE_PER_CPU is not active.
->>>
+>> The port pin of eno1np0 (id 2) had the zl3073x inputs as parent pins.
+>> It is now an input of the muxes 2 and 3, and RCLK0 (id 0) is linked
+>> with REF1P (id 29):
 >>
->> Yes, this can be done. However, it changes a few other aspects of the implementation as well.
+>>   {'id': 2, 'module-name': 'ice', 'type': 'synce-eth-port',
+>>    'parent-device': [{'parent-id': 2, 'state': 'connected', ...},
+>>                      {'parent-id': 3, 'state': 'disconnected', ...}]}
+>>   {'id': 0, 'board-label': 'RCLK0', 'link': [{'id': 29}], ...}
 >>
->> With this approach, we would no longer need:
+>> pin-set {"id": 2, "parent-device": {"parent-id": 2, "state":
+>> "connected"}} routes the port and disconnects the one routed before.
+>> The clock-id of the port pin is the adapter index instead of the DSN.
+>> The E825 pins exist without zl3073x too.
 >>
->> Patch 11: Add support for hidden resource group files
->> Patch 17: Control visibility of global per-CPU kernel mode group files
-> 
-> Why? Moving the CPU mask to struct resctrl_kmode_cfg only changes how resctrl stores
-> the data, not how it is exposed to user space. The data continues to be unique
-> to the resource group associated with RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode. Only
-> the resource group assigned to the active RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode
-> should have kmode_cpus and kmode_cpus_list visible and when the user accesses
-> those files resctrl will show/write resctrl_kmode_cfg::cpu_mask.
-> 
+>> What it removes
+>> Core: everything under driver API above, cross-owner on-pin registration
+>> is rejected. ice: the notifier work, the firmware node parent pins and
+>> the foreign pin references. The tolerance for a DPLL without
+>> registrations (33f016b23a21) stays: on E810 the recovered clock pins of
+>> the PFs without the CGU stay registered with the DPLLs of the PF with
+>> the CGU when that PF goes first.
 >>
->> The remaining challenge is finding a clean way to display the CPU mask when RESCTRL_GLOBAL_ENABLE_PER_CPU is enabled.
+>>   core (dpll_core, dpll_netlink, dpll.h)  +224/-173
+>>   ice                                     +727/-503
+>>   KUnit tests and build                   +563
+>>   docs, spec, uapi                        +69
+>>   exported symbols 21 -> 20 (+2 for KUnit only), ops unchanged
 >>
->> What are your thoughts on handling that?
-> I do not expect any changes to how this data is exposed to user space.
+>> ice grows, as the PFs of an ASIC share the muxes and the adapter
+>> records the routing. An E825 with N ports had N+1 DPLL devices (TXC per
+>> port, TSPLL) and 2N ice pins, now N+3 devices and 3N+3 ice pins. A mux
+>> is not a DPLL, but the generic type is for devices outside the EEC and
+>> PPS classes, and two driver-local devices replace two core mechanisms:
+>> cross-owner on-pin registration and a MUX parent of another driver.
+>>
+>> Locking series: v3 is on hold until the direction is agreed. On top of
+>> this the rule for drivers becomes "your callbacks run under your lock",
+>> and options A-E are not needed.
+>>
+>> Status: W=1 build at every patch, full build, sparse, kernel-doc,
+>> ynl-regen, htmldocs, KUnit (12 tests, UML, lockdep). Tested on a GNR-D
+>> platform with a dual NAC E825 and a ZL80132B: links, routing of all
+>> eight ports with notifications, the recovered clock at the zl3073x
+>> inputs, PF reset, CORER, GLOBR, PF unbind and bind, zl3073x reload and
+>> the TX reference; the test script and its results are in [5]. Not
+>> tested: EMPR, and the recovered clock of the second NAC, whose ports had
+>> no link. Prepared with the help of an AI coding assistant.
+>>
+>> Questions
+>> 1. The E825 TX reference and recovered clock views change. Fine, or
+>>    should netlink translate the old view?
 > 
-> The problem is not clear to me. Could you please elaborate?
+> We shall never break userspace, right?
+
+Agreed. Both views are in releases already: the recovered clock pins
+under the zl3073x inputs since v7.0 (ad1df4f2d591), the zl3073x output
+pins on the TXC DPLLs since v7.2 (5db36ee62849, c191b319f208), and the
+time reference on TSPLL comes with v7.4 (41dfc378867f). I'll look at
+keeping the old view next to the new one, translated in netlink from
+the links:
+- a port pin would also be reported under the zl3073x input that its
+   mux output is linked with, and setting its state there would route
+   the mux
+- a zl3073x pin linked with EXT_SYNCE or TIME_REF would also be
+   reported on the TXC or TSPLL DPLL, and setting its state there would
+   set the state of the ice pin
+Both would run only ice callbacks, so the objects would stay
+single-owner.
+
+>> 2. Is a mux fine as a generic DPLL device that reports locked while it
+>>    routes a port, and are N+3 DPLL devices for N ports fine?
 > 
+> Not sure if the number of dplls itself is problematic but number of the
+> same type could be, in the end user needs a way to determine which is which.
 > 
+> Mux type pin is still there, why not use it, could link the pin and
+> such linked pin is available for userspace as long as the linked is?
 
-My bad.
+That would give the link a meaning beyond the wire (I4) and tie the
+ice objects to zl3073x again: the mux pin and the routing of all ports
+would come and go with the zl3073x pin. With the device, the ice pins
+exist on their own, also without zl3073x loaded, and a request about
+them runs only ice callbacks.
 
-My mistake.
+>> 3. The two muxes share module, clock-id and type, so device-id-get
+>>    finds neither. Is finding them through their output pins enough?
+> 
+> Yeah, that's some issue I was thinking ad.2, seems a bit problematic to me.
 
-We are still planning to add the files "kmode_cpus" and 
-"kmode_cpus_list" to each group when the group is created.
-The visibility handling remains unchanged and will continue to work as 
-implemented in this series.
+device-id-get cannot tell apart DPLLs that differ only in the index
+the driver gives them. That is already so for a zl3073x with more
+channels of one type, for example all channels are PPS when the
+firmware has no dpll-types. User space can find a mux through its
+pins: from the netdev, its port pin lists both muxes as parents, and
+from the zl3073x side, the input is linked with RCLK0 or RCLK1, whose
+parent is the mux. For a direct lookup, device-id-get would need
+another key, such as the device index or a label. Do you see a user
+that needs it, or is the lookup through the pins enough?
 
-The data representing these files has been moved from struct rdtgroup to 
-struct resctrl_kmode_cfg.
+>> 4. The firmware still types the zl3073x inputs as MUX. Leave it?
+> 
+> The idea is that mux is moved away from zl right? But this seems fine as
+> long as it links with mux-type something.
 
-Sorry for the confusion.
+Yes, the mux is in the NIC, so it moves to ice. The zl3073x input is
+linked with RCLK0 or RCLK1, the output pin of the mux device. Those
+are typed EXT, as they have no child pins. I'll leave the firmware
+type as it is.
+
+>> 5. The ice pin does not know the frequency on the wire. Omit it, as
+>>    now, or read it from a firmware node property?
+> 
+> This could be also a problem for some designs, frequency may change due to
+> link speed changes, as we design time-critical stuff we shall be sure that
+> it would be possible in the future to read/write the frequency from driver
+> over the linked pin?
+
+Each end of a link stays a normal pin of its driver, so frequency ops
+can be added to it at any time. ice sets the divider of the recovered
+clock by the link speed, so if the frequency is to be reported, ice
+can do it on RCLK0 and RCLK1, its own pins, and user space reads both
+ends of the link. What the series rules out is one driver reading or
+setting the frequency of a pin of another driver through the link.
+Nothing passes the frequency between the two drivers today either:
+the recovered clock pin of ice has no frequency ops, and zl3073x does
+not listen to the notifier chain.
+The link is a nest, so a link attribute can be added later if one is
+needed - or a link attribute with path delay (in ps) between two pins
+could be useful for userspace to compute proper delay compensation.
+
+>> 6. Should the locking series be rebased on top of this?
+>>
+> 
+> Those needs to be serialized?
+
+Yes, this series first. With single-owner pins a request runs the
+callbacks of one driver only, so the locking series shrinks to the
+model from the other thread: dpll_lock protects only the objects and
+each driver serializes its own callbacks, as PTP drivers do. Without
+this series it needs one of the options A-E.
 
 Thanks,
-Babu
+Ivan
 
