@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796351192;
-	b=tlVTdh7dp7tyKGEYBslCzJo0Y8qCpva4Aodqc1bObyIUolReqrrKuCzT8ZpDBiYDs6ap
-	 38o1zi+D8Y/xguHNM4rjsTTLrpYr2Oafp+4e5FMyA4oZA01q9oUU0jeJUH771boIzaiT7
-	 YmVjfY3KkdY6z0midICHxqXipZJu8KiPju1zizfNQWd56QFMDceF4mYqImkaXGLjbTfUb
-	 BaX4qVE6cnpgk0eKunJs8W3at1SvUBJym1rQiNead7p3x6ltHCyEHoW3WK9GmvZjhEOkf
-	 AsyAhtSAwmjLYzkq6zkIaF7QdBXIlMPpqi9kxyUO/7vJviVM7d3WtkAVafBSj7BiF+Q==
+	b=pAVQzoESNJUdxtc2rNdPyBwP9pEMjzV3n9BAa8zMOcxVIyYNwZFs4ttVnP8WZCY0pFI9
+	 8VtpLpDP+NZi0ZRWokU63CKJOjrn0lP8gnfYXNwy2P8zl4BfRIQFLIPwheTC3QhD3Y3C0
+	 My1p+oHKzLR1FJjflrNefzdzhFOfW3QRIDkgrIZc/Ds8uPMqfWieDprgBrzjuY6xweGc9
+	 JiHHnSp39CBa4nKNiXSzimczuiGyeYWV1pGMaOOLjBzLgAZqyPtBhCfYAi9udCxsgEtrW
+	 OEtjickuGZSqWL1s4LU45SXiOtYya+4yT61lz1lBwb4W66qe3U/CsO1xL3bXHZPkgYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796351192;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=JaeUvdhMw/mGwvKLRRZSAjevzVLWiUDyVzra72hrQ3k=;
-	b=kpzTm24PCrDNUxdg8zcOYNrelQ99A76s4W9hG9ZuY0ym4IbEuThNEg2HiHTXeIgHkdx9
-	 y+/LEcbqtswbFIZdv53bR4l4YS6cn0MjXPdgOZHnjLcOZ3PGqVjD8t2D8oihbsMK4876f
-	 FIB1N25hEB6BzqE8VBA1yaAE84PzrzzhSKIpKWKmKWZ8BVnhTcRACpmObyiJiCoIlMyVr
-	 a66gI6bnVe4CgjJuaWFCig8M3yDG3Y0tb0+nQ50e5jdBmb3K1zbHBlwaMXOUFIbJJXmC4
-	 3hqiMNNDzvkAQtqpxguymcBTJZJK8WhFsdhstcMeRD70Vjx1MIXf29P3iaABFVuL+/Q==
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
+	b=mHAVlxaCYmMr48w30witDYXFwoQOo6jmwRDsOHht4jiiQy3posfcpVFPLhrybdvSmV80
+	 6cTb6BST0DUOiKRqleCpeKWd+Hkvcur3tOPHWVFN4IHuY7TvS9lQutG0anlfVRYjio301
+	 QJbMPPEWOER1gCfjR+ACr2ex4taZRbiyPQao+WFpsFuN7Y+tVkmlEkhQ1157dLB0R/JfP
+	 +qigj+NovWNla87hlHfNMA5Pp7ncjSlbtsYTiRmH5PdFPuAPiVxUn+J0V11cVUsIGwQll
+	 136ZV5tGvf7+rZU8un/7uu2mKV/VdpLfSgw30Wld8KKKxDlNWST0DmX2r+/EBWHKVUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2Kmvihe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D95B5606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D963C606A32F
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2Kmvihe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDF1C1F0092C;
-	Fri,  4 Dec 2026 02:26:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKg+NreA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727821F00936
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 02:26:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796351192;
-	bh=JaeUvdhMw/mGwvKLRRZSAjevzVLWiUDyVzra72hrQ3k=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=o2Kmvihe11PavSW6bMYDl6vIzlTZfwPGCHDKdGLmtrVHoSUlPUwyw+kCIcwt/I9/m
-	 AoC2psw8EcxxbJ3oMg0PIMB9y0BE4491cgISZ4kZsiWLjXEUepL8QLEecVN96SJKzX
-	 CCMXNatIm8E9S9TykCAGloV1JtYp2TLG31boLc8q8NZUNknaUdlyH2tbkQvx60i0a3
-	 IwHK/UuikK/Dten1XKA04qJKpe4JMHO6tEO1uOzhmpbEnqvpNb2D1vBDd/4uGd6hxF
-	 XHkOSt/zfKvPUAOvwJKkN+qj7szKYPD5WmzVT8Vqo8bAg3ruOrspjVNdQzCH91MjNT
-	 RM63ywgEUKDaw==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 0396EF40066;
-	Thu,  3 Dec 2026 21:26:30 -0500 (EST)
-Received: from phl-imap-02 ([10.202.2.81])
-  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 21:26:31 -0500
-X-ME-Sender: <xms:1iQSayeg-z3r5AHJwXB7HHzCC6oumNY-oq4ItoGwJqX-VmechD5WxQ>
-    <xme:1iQSa3AOicfH-yEVr5N0ToOvwbIlHlfAhU_gUOXKA68iUU5WHgZfzIFAfesVCJuVE
-    _mfgyXojPKOacJ1oxqdYnQ_WNPb13nR4LZSysipzdoWtyoe96OiIBSx>
-X-ME-Proxy-Cause: dmFkZTF4o1exwK3OBjgZg/Zgy4MCImNlpp9mSap4j2JOj0g+gmoyEU5Pu/Ngg5oYjY7C+F
-    hKZwBtiKXU5idr22wzFURYyGd8i+Fj4NLDQPOJlK0KusKo7rZXoyrJ8A33mu3ZIB4ZyA+u
-    EoCt+9lUGD1qyEUEIg+UYGinm2GdI++z3Tiss4KRtStc+Dxzfgs4BiCyMoeVT7zTv0CcTB
-    y3YdVbqYlVHHKef49/fl+BuN9uPbw/HNyxLsQrnaOLMATyY5PaxqOFL6GLkgH15QHDcCsg
-    VCqHp9fHKBXmYIZR/gXCSnv6Ctu2e8JGZ1T8J3Bi36+theA8I1ZwBN65cdlgoVQ55xIWAS
-    YUha+f9DrWhBE++1KAw6DPXujQ5j/GirTnNjpCwpomL4FWrrR1T3B6n4CM7+Wsmun4Dofl
-    X1A3QhOUoWYa/7rbbrwHmPq7ccTV8ae0XtdGuB6ixeBrWguxOWnb/bNi/KMdH8VW1pP4Oe
-    1U6hATrXBtKd2RfXIUbV0RuCAcE5gPsSMxw/xFgxiYh3H1HeaoJ5LWJ0OmkFM8jwrGDkRZ
-    uabXuAKvKvv85hnr+ebCE199ZtXVqUKBqCsOu655lsuQqZdJAfPbXMv8KIqeOITW7Ymqx+
-    3JrxCKxq8ycDl774CahAoT5doRDguPof79y+zA2eBtzCewIocVfQheYqbmNQ
-X-ME-Proxy: <xmx:1iQSayaoJwOpUb61EWVmZqo8PqLygmZnhEbGzBEbyjXn5QrRxC0M9A>
-    <xmx:1iQSa7w6Z0LDWgFfrg4STWROnvzKp1ypjxOpDHEG3OqykF9zRm0_1Q>
-    <xmx:1iQSa5ML-a61PxTXxhzWDhjdqf-FGTv4rBc1wuSenf7Z0wG1cRsjKQ>
-    <xmx:1iQSayefYcuXQpP7Q55ywv2sGZItCM2jmzTJZNC9GhIYAiGg-YJujQ>
-    <xmx:1iQSa2TYa3CKaFMb9QJN30W7Ny54ihoRij4Uosljzy6M2_jsjH7EVPWD>
-Feedback-ID: ieff94742:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id D5E13700065; Thu,  3 Dec 2026 21:26:30 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	bh=5fJvAP+cfBbSEO/t0oOf5NyOQ1lbNLWZ32jhwfDtzeU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PKg+NreAVQrHszU5rcXFYIPBZI3xLFv61MDL8LiBV1ivTD+TN74ZJNzkk//zYEBcg
+	 TDeGMyzdJOzfCJaizf2w7Z5ggtNf9v+Lb9VY7t9svxkCCG5XSX33kPQpra9ZhPvzYJ
+	 XWNxV4/yOR+IYPgkLvqGeAZxwZ6CufzPHm9rkZmGbDIqKAOQm9QlOw/1V43ZxCKek7
+	 pLLagijNOeosP5U/5pcX1q7vetEySTxpFJlfX1stVWm9G/n/5QlzRo8Tj6liL0FsIh
+	 UHesOCTPBAqtV0OZ2cwYeKUe3g6x8sPyxlTxvhNj6vWxBfF5jQ8GmRwFJZ1AvKE1uC
+	 vfMMpOiGE+HXQ==
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so725435e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 18:26:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFqFjceBISB22F3XCSxp6pPT4+6qcn1pLsUyeb0CbBdTMx1D5nfwFIxvliOmHfZmxe1nWB6NCMz3dEqg28=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Q9t9HkKQzZ6sTEO9Ac910/fD3Ji7FDduXX+HqAvMxwALGWHfk
+	wJcs+snwQdjeWmYPF1mJTLCcNtCqhED2EV9PW+/BWrFyOPf0AnZByDop0dAA0Pmf92WB7rJqAE7
+	Y9sTSBu0K0qRN1ivDVO4JfApeHjeMSok=
+X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id
+ 5b1f17b1804b1-4bbeb8f6cf9mr5067285e9.32.1796351191167; Thu, 03 Dec 2026
+ 18:26:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,85 +59,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 03 Dec 2026 18:26:09 -0800
-From: "Andy Lutomirski" <luto@kernel.org>
-To: "K Prateek Nayak" <kprateek.nayak@amd.com>,
- "Dave Hansen" <dave.hansen@linux.intel.com>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "the arch/x86 maintainers" <x86@kernel.org>,
- "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>
-Cc: "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- "Rick P Edgecombe" <rick.p.edgecombe@intel.com>,
- "Andrew Cooper" <andrew.cooper3@citrix.com>, "Kees Cook" <kees@kernel.org>,
- "Pawan Gupta" <pawan.kumar.gupta@linux.intel.com>
-Message-Id: <905695ec-4d07-4243-8455-41b53cb00022@app.fastmail.com>
-In-Reply-To: <9f3adeab-5fe8-4100-be62-60fd112a807a@app.fastmail.com>
-References: <20261129222953.9124-1-kprateek.nayak@amd.com>
- <20261129222953.9124-5-kprateek.nayak@amd.com>
- <9f3adeab-5fe8-4100-be62-60fd112a807a@app.fastmail.com>
-Subject: Re: [RFC PATCH 04/27] x86/cet: Make kernel shadow stack #CP fatal instead of
- livelocking
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org> <awztAhy5Kj-EhUUe@thelio>
+In-Reply-To: <awztAhy5Kj-EhUUe@thelio>
+From: Guo Ren <guoren@kernel.org>
+Date: Fri, 4 Dec 2026 10:26:17 +0800
+X-Gmail-Original-Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
+X-Gm-Features: Aa3M54rfbTT1FQoJUawAob2e1O3VYUZr738PPluJTecMdxrtC-WCUP6XGHPpN_w
+Message-ID: <CAJF2gTThuyvU1qoz6JdDUG1+OfJkMr-tOO6DQrst2nY9t565mw@mail.gmail.com>
+Subject: Re: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
+To: Drew Fustini <fustini@kernel.org>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Inochi Amaoto <inochiama@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, Chen Wang <chen.wang@linux.dev>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, sophgo@lists.linux.dev, 
+	Alexandre Ghiti <alexghiti@rivosinc.com>, Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, 
+	Chen Wang <unicorn_wang@outlook.com>, Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Nov 30, 2026 at 11:27=E2=80=AFAM Drew Fustini <fustini@kernel.org> =
+wrote:
+>
+> On Mon, Nov 30, 2026 at 01:58:35AM +0000, GUO Ren (XuanTie) wrote:
+> > The early version of C-SKY C910 core has a store merge buffer
+>
+> It is confusing to me that this now says C-SKY. If it is going to be
+> changed from the previous revision, then I think there needs to be an
+> explanation. It is not clear what the difference is between T-HEAD and
+> C-SKY.
+>
+> > delay problem. The store merge buffer could improve the store queue
+> > performance by merging multi-store requests, but when there are not
+> > continued store requests, the prior single store request would be
+> > waiting in the store queue for a long time. That would cause
+> > significant problems for communication between multi-cores. This
+> > problem was found on sg2042 platform with the qspinlock lock torture
+> > test.
+> >
+> > So appending a fence w.o could immediately flush the store merge
+> > buffer and let other cores see the write result.
+> >
+> > This will apply the WRITE_ONCE errata to handle the non-standard
+> > behavior via appending a fence w.o instruction for WRITE_ONCE().
+> >
+> > This problem is only observed on the sg2042 hardware platform: it
+> > takes hours of locktorture stress testing to trigger the livelock
+> > once, and an interrupt can break the livelock. No user space
+> > application has been observed to hit this problem, so there is no
+> > need to modify user space WRITE_ONCE(). The vDSO code runs in user
+> > space context as well, so its WRITE_ONCE() does not need the errata
+> > fence either.
+> >
+> > Acked-by: Arnd Bergmann <arnd@arndb.de>
+> > Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
+> > Reviewed-by: Leonardo Bras <leobras@redhat.com>
+> > Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+> > Tested-by: Han Gao <gaohan@iscas.ac.cn>
+> > Tested-by: Yao Zi <me@ziyao.cc>
+> > Cc: Chen Wang <unicorn_wang@outlook.com>
+> > Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
+> > Cc: Paul Walmsley <pjw@kernel.org>
+> > Cc: Drew Fustini <fustini@kernel.org>
+> > Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
+> > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > Reviewed-by: Drew Fustini <fustini@kernel.org>
+> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+> [..]
+> > diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
+> > index 4f77b3c6d7fd..dfa99f1cfd4e 100644
+> > --- a/arch/riscv/Kconfig.errata
+> > +++ b/arch/riscv/Kconfig.errata
+> > @@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
+> >
+> >         If you don't know what to do here, say "Y".
+> >
+> > +config ERRATA_THEAD_WRITE_ONCE
+> > +     bool "Apply C-SKY WRITE_ONCE errata"
+>
+> Also, here it is ERRATA_THEAD_WRITE_ONCE but "C-SKY WRITE_ONCE"
 
+Thanks, Drew, for the feedback.
 
-On Thu, Dec 3, 2026, at 5:14 PM, Andy Lutomirski wrote:
-> On Sun, Nov 29, 2026, at 2:29 PM, K Prateek Nayak wrote:
->> A kernel-mode shadow stack #CP (NEAR-RET or FAR-RET/IRET) ends up in
->> do_unexpected_cp(), which does WARN_ONCE() and returns to a shadow stack
->> with mismatch. Returning executes that instruction again and faults
->> again. After the first WARN this repeats silently forever. For example,
->> IRET-to-self in sync_core() on a CPU without SERIALIZE just hangs the
->> machine.
->>
->> Nothing can be fixed up at that point. Handle kernel-mode shadow stack
->> regular stack top vs the shadow stack top for RET, and the RIP in the
->> IRET/ERETS frame vs the shadow stack LIP for FAR-RET/IRET. Then die().
->> A code path that returns somewhere the shadow stack doesn't expect now
->> shows up as a one-line oops naming both targets, instead of a hang or a
->> WARN storm.
->>
->
->>  static void do_kernel_cp_fault(struct pt_regs *regs, unsigned long 
->> error_code)
->>  {
->>  	if ((error_code & CP_EC) != CP_ENDBR) {
->> @@ -156,36 +229,16 @@ DEFINE_IDTENTRY_ERRORCODE(exc_control_protection)
->>  		else
->>  			do_unexpected_cp(regs, error_code);
->>  	} else {
->> -		if (cpu_feature_enabled(X86_FEATURE_IBT))
->> +		if (cpu_feature_enabled(X86_FEATURE_KERN_SHSTK) &&
->> +		    (error_code & CP_EC) != CP_ENDBR)
->> +			do_kernel_shstk_cp(regs, error_code);
->> +		else if (cpu_feature_enabled(X86_FEATURE_IBT))
->>  			do_kernel_cp_fault(regs, error_code);
->>  		else
->>  			do_unexpected_cp(regs, error_code);
->>  	}
->>  }
->
->
-> When I did all the vmap stack overrun code, I made a point of 
-> explicitly analyzing and testing the behavior of the related faults, 
-> *including when either the code that faulted or the handler, at any 
-> stage including asm, overran the stack*.
->
-> This needs the same treatment.  If we somehow overrun the shadow stack 
-> (unlikely but far from impossible, especially if something like the BPF 
-> JIT or retpolines mess up outrageously) or if we somehow corrupt SSP.
->
-> And we need to cover the case where SSP points to non-shstk memory.  
-> (Off the top of my head this will end up double-faulting, and we will 
-> hit either the IST or the FRED_RSP table, and that needs testing too.)
->
-> All of these should result in cleanly killing the offending task, 
-> printing a log, *and still working correctly if it happens multiple 
-> times*, which means we need to be able to escape from #DF context and 
-> survive the do_exit experience.  Which will be great fun.
->
-> Maybe this series already handles all of this.  Does it?
+To clarify the naming change: XuanTie is the RISC-V processor brand.
+The early C910 (and related C9xx) cores were developed as part of the
+C-SKY lineage. After Alibaba acquired C-SKY Microsystems in 2018 and
+formed T-Head, the brand transitioned, but for these early silicon
+revisions the vendor identification remains tied to C-SKY. This is a
+legacy naming issue rather than a recent rebranding. Specifically:
 
-I meant to mention: there should be LKDTM mechanisms to deliberately trigger these sorts of failures.
+ - XuanTie is the RISC-V processor brand of C-SKY Microsystems Co., Ltd.
+ - JEDEC JEP106AB lists C-SKY Microsystems Co., Ltd. as the
+manufacturer associated with ID 0x5b7.
+
+That is why the commit message and Kconfig help text now say =E2=80=9CC-SKY=
+=E2=80=9D.
+The Kconfig symbol itself stays ERRATA_THEAD_WRITE_ONCE for
+consistency with the existing T-Head errata infrastructure (e.g.
+ERRATA_THEAD_GHOSTWRITE). I=E2=80=99ll update the commit log with this brie=
+f
+historical note and tighten the Kconfig description to make the
+C-SKY/XuanTie relationship explicit.
+
+References:
+[1] https://www.xrvm.com/product/xuantie/C930
+[2] https://www.xrvm.com/declaration
+[3] https://www.jedec.org/standards-documents/docs/jep-106ab
+
+--
+Best Regards
+ GUO Ren
