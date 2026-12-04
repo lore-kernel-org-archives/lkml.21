@@ -1,111 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398884;
-	b=bUAx3bHPY6mL1TC8HVZdKMmevE4AqbHO9ohNiVBjcqAW2nz1nCq7D9DR5oeImIt6Be6U
-	 JiHHbkbcgtljHTM+A1/wgMZnDNZ+9qAk0Di/1RZv/6j28zQ4Nvfh6lfUsJ2LvSxEBVogI
-	 WXxiQcrwB4jEFSzKSe5jBw8nY4yap59ZcfnUlXNkBW3AykxLteel250IVuXIe9a8cLBR3
-	 lOmwapACEMCx//RHyHycq0lx6GkXHFmB9j84CTCUZ84EjqBE8kSjIbAZMK71XIymeTdZ9
-	 k0ayc30H0szssPNZjXBLctaDzw4RzsiOSwmE0Cjy+fucGO2p1HAGSYmJ/Wifzw/Qo7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398884;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=idUL3OuvuEE2f1TY3CPRuOabr+g6zi1GW+kos3+YqgE=;
-	b=F85p5NrMRtFdgGEiGeDvcNd10moMk/ODDNQxNy/hTs2DWQdnRgUgfOUldzyHIixraCvx
-	 v8fdK4Ts3Tz2OjV+ry7C9dM8VJ+i4fVVBYl/U/OWari8gs6sAshCcMQ+Ip/i2m0tyr0Ls
-	 mMHB/I3Oar7f4nUF1lhGSg3vJycx1j8JptG8uCr+glv18RONJ6zCXNc5Veqeid+agLQQc
-	 zvAdNsce6VL3M9ia9JzvQ8jsscDVBfJdFp7LOgRnrNuzpVvfCxsg5R3z1SNMSZVQUXASw
-	 Qt1wAGgsodY0KRmHs7tmaMCaAESofkfxqpFQscoVxlOX+LIleE6wCR3g7ecFjddQEEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=IMGzEy16;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=37UfvsED;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.73
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796398879;
+	b=IYAvRTWxTVYnBxW1hVUvfy1cjebBSnEsPz695IQK8OQEAEN6MGxz1CEGXNgpJejrZumO
+	 8eBhafdBNUiO1iDO1NsqdenbR3HAG8j811204CAhXauaVMwzMVwQN+Lxeeik6ww+ozPTM
+	 V5MGmDrDdfhDG5EFrjpgRZh0Xg5qI9NTkHIdVk2SUOHwA3saAvPD7pV8xCY5qzXoPxnit
+	 4vYWaDWrJBpexRdj10dut4iXwaq2Waz9eWr+PktOBwpG/JDlHIK1ZtlqPoh09I3L9QfX5
+	 CGyJm/CydsTmqqatlPHBKoQZviWGb+mXPyPsr84AUXyFYmKK8DIfHzJ5vIPElPowE/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398879;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LTLkDTRVJDeMXgibGbyMfW2qrGTw8k33WpRiUla8/yg=;
+	b=l7pqpsDL/ODqWwrx2jQCKzAz68hdK5EyrYyMPgC+H4zpcvIdI5/s1JA4uY1walorCcPq
+	 aXS4NzXcd54xQhwhvnzPBRu+0SNStqyxRIAAAM+T8XExWpCa1SwfW83j3QTRS0xRo3nK0
+	 aQE7AcU9jdBm/4ZJ8gtpXpLRzfKzidp4YE94jH2dBr6QWL3rujYlqKlyztlcTzF2Wn+8b
+	 hEuamtIhXpsCbNO55QAMQGynlYtDo1B0JeEeYWP3DmbnzsIrcb4SUgv3mz7SDWEm6KzdZ
+	 +u90CrinuNOU4vzCBBfwXOQ6w5uds5270usHKflB+ttnr5HB78g2TCS19jbE31cMy+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=aJKagjoH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.73
+Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020073.outbound.protection.outlook.com [52.101.189.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AF8606A332
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 15:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51AF8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C8A606A322;
+	Fri,  4 Dec 2026 15:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93C8A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm1 header.b=IMGzEy16;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=37UfvsED
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6CE311400140
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:41:23 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 10:41:23 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796398882;
-	 x=1796485282; bh=idUL3OuvuEE2f1TY3CPRuOabr+g6zi1GW+kos3+YqgE=; b=
-	IMGzEy16Mojn8fS96qBfe6U8uX1SDn6vBa/DXcGQppZIyZfwf+YECNEKljmn268d
-	gnniPErXCPxoDCerphQ5UJC/dVCa91mcknPg83GEgCvprHdM+LPP4OMNK81XpEKr
-	GpyVoY0Kraf8qLklrI0jGJAR/gx6yTjIA52J+UGB7OgNZSsC2jVWyEG/ZKywybkV
-	PSrpoq6NiqTfKwTQEqtf/oT3ifWHeAkIOaWEOjeEtW2a5c8z5QepWXHFk4IYS+zW
-	2v700twQ2gy56aorCMDWoW0CsQbOG1Qh4EiB1hNrjOdGabHcFooDFbh08tfgdKBk
-	MN0z0GBR483PU9HfvKEKNw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796398882; x=
-	1796485282; bh=idUL3OuvuEE2f1TY3CPRuOabr+g6zi1GW+kos3+YqgE=; b=3
-	7UfvsEDREgzmVIJM15P95zeGiBdWUCEQYcVxmohBfyPQIxa0VX17bqdHn9YyIXbe
-	qucir7pVIQYp6CDPHhWtkmeNqRCqdzRrhMpdAL2mix1Z9ww1yP3cESXKqpA3rbeq
-	kkd6YTXXop7JEKICBcnAv3JatvVTugDajqSD4eBsFqZY2X8CkolMFfSOhvtWy1kO
-	Y3u+ZjFHFLcob/3idlbqt4sHyWD+1cq1a6bbDIH4kUXX3ToEMq8UZod8Y2v477hB
-	w6q1FmKPQy+/APYegkKEZI9FHL88jiGjkoW04CnyD3ww7vf3kKDgfzUudT7kMHKT
-	NOtZhdn3DxhOs8fRBrlyQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796398882; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:UyLrlOEYvXiUTa1hc+7LTEOm1gBYvz32Rg0iw5w4zTwtrLM
-	a22O8jlTNFFA5Na7qtmnZb1/Cfh9n+wd592ErlzsdZCtqvSZw+GdtIwRTfe2y4U9
-	zTg2Wg3tMyjrk4/XVfOQN50W+VuxWur2pXbeuz9DEaA4QSroFYNiDaNcFc3Tn30S
-	KlZecsCuH6gSEmcdHZOAMAFdA7OciOYnwiUYRPtkd2hO9IeNCmlV/iZBiVBZ3hwv
-	UbiAXGcLFNNCKr/ru7rz+ZVG9KrLyhpWulWmv3BebqC/vxlwgBCPwxORbgY0Fdbs
-	ibr++TyeeKSbGvCu21xlmeEAAkRzi68eirIoDSg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A8A9R4f0P7/fYLjwPBn6ZNUeQC8/LDO5RhSRlBmr6/E=:uu1KF5hYpRoSxJ87S+bGlQ76uGTcX7OrahA7+4YV6Rg=;
-X-ME-Sender: <xms:It8Sa61CIaawY_ADL-M5Kod36F4K9MDFCR5DxESbgeGMx6tyli0wdw>
-    <xme:It8Sa36lG_cMCF8FCTyKY7r7cmgezk1mf4cgQRK455RpGsRzJk0qcRNK7sgcwqFf-
-    H8KPyQEZHp4F-YsO_knYrc2veuqIOTPwnCJ3vdZuPNlA2Sud7DS_XPF>
-X-ME-Proxy-Cause: dmFkZTEBXlncSncUw/3w6+dFQmwg3Xtl8TMzAUTp8XbueoDtyDsO6QUuyMhxpZV+/LK5tK
-    lSXR9qW5qL7Mla7vU1NNEOZXF7ScsCdzo/UWs73sB1sWbOGCXDFg3bY0NY27zPsmNcdv4x
-    C2SVVkXEWy79fL9ZgBgtH2Ddqgl7HpRt/uw+/MqeE/amD2mUAjAG3I8slZPerMhFDUesAm
-    fBIvFR8n0R3CfKRhLxOK7vWiUkaYN5EQ/WSbvQ7wGJidKX83EZYy6nmCru5NmZHXhY51zv
-    nP7uqTzrWjDDNqt+barIeR6u2iPJ8ZlpKJpxqQZd4K53ogDq2mvj6nBuxfPEBHS4QMQjFG
-    qbGBhCKYgFaBrq+FIyWQYGpsRPZaKAR3KwydJspSpx9msyDM9A8xQkPxoaAmectQIPb10U
-    XkX2Z/6YO3B3EAP/6bEeVnM/t6TDuK2r1foPTIfimebNhJItwn1PBzjrKcD8rYg5J04uMQ
-    OXYb3kRtBJaAQPwY42Lv7AEvUIXyMKch0IdbV2pfUgc0//WsqICHLzQcKW31GR8xGFu91T
-    un318t12l+WWHUs63l2IKyoBuKxN2c0H8dy/XEZiBN1+5gis6YwcuqPjn61HMMbrRehhEN
-    n16qEURBrTJg/oGFvvEg55yldxvjVUkg/onUTLinrTQDrEMdEkBPOw7rmwHw
-X-ME-Proxy: <xmx:It8Sayb2JYF99R8QF9kDm50PYrlFQNZfXeqaqCq36X5xauaFa1SOOQ>
-    <xmx:It8Sa3r2JfYlDNM-YMDJrHC1AIf9FrZ1iGrDlATZOgl31diygntaLg>
-    <xmx:It8Sa_NpV9mznzdTL1kfRdelpS9QA1e3-Y4O2SO8nvy4b7Un2G1l3w>
-    <xmx:It8Sa6rcGwguQJHcellGFs8HmmB4RogBi-MzoHGpmNFpTjQYnpdIDg>
-    <xmx:It8Sa5RFZ0fjIEDPSGTaVSRwOHw0hKJugSPHrddHkWGvArUQky4dprAp>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 1906B2C00085; Fri,  4 Dec 2026 10:41:22 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=aJKagjoH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qdfz3+SxqmWy2GfGI3Ldcn9tIRp02uJU+jP6QZvn7mKMdMpJQFjKIrYdQ9RYG8PDyWoQxj8+naJx4CedyUsZIdOL1ry05SUui1HpQs8jVoRatgplXfOSh0oDM2WskkohZNybwlx3YWtv6pvhv6uur9/MtBkkI+woXQkRBydLCiFXk7qD7Hxm/iKEEQIHmsaRAvFbQUvQFXeDTVveAjGOgjnYZ8qihir7/0brKuM54WztmCgJsP4L1hrZGvEndaMLdj98reejNPZBkK9BR/M4WC+1mmGu0OFiCLNn+yQNcTgr7MhvEj4frzOYOKqomutf4NJT6If35Q2kIltFqKC1JA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LTLkDTRVJDeMXgibGbyMfW2qrGTw8k33WpRiUla8/yg=;
+ b=Y/V4D2jpiySEKO+VUthWFxN376E3rEbKoppnBfNKnmsS3AuU79PIwoUYQ1SkBUwqLAWzR/ncw2pgeWxIESwruxoGi0DQQ9dYYCN6fI/C4WMkVa53g+zamGJUxAdo/HCb7t68dvHADLb9gP2zkjqAIxD90hoadjIcB9d54g5YGR2P/ZRcmQ5a5VkN2B+Jim/qQX96X7L+VS7D1JCZ1H44HmZkuULfxk6sVaN/h6tDgEvXv/jzn65nTM5IBIZ6lNxjPafy3F+O2u6rjrGz3Mta1h8s/C5uANcfx6Tzt2bqle3hY46EFqEbS14/kpiBeODkX75PTJWi445d9ljLj9uw6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LTLkDTRVJDeMXgibGbyMfW2qrGTw8k33WpRiUla8/yg=;
+ b=aJKagjoHc+V1TU/jiY8DX7ul0w+B8Q77iWCab4XFuBZV4mCBH2VJy8Y1c0d7T5Zlih680M3DIckZmwkqPwtcE4WWxvTy258VCzta1hyog4nsJDnRMOIxjX90P0JKVUC9lwLyBz0JWIY+zuLXdkEc653HWTKLMV8bBQAhdyNgpkBHUq3sXK6YWsu+IkgbPgWY6bAh6YmzBCATRkgZFvHtNBldIiPKQVR/mW8A4+YBT3ivliF0C9vHsdoXJJNz7BhazIByJ25IivDTaSjxMar7kz5Ab1DuEtwgx+flzgWT/DqaqiboRyhzApzVxjv5A4vo43MQL+NXiLDKRE81/AZZWA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT5PR01MB477683.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1b7::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 15:41:15 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 15:41:14 +0000
+Message-ID: <e9de6675-b1b6-438d-81ca-d4310380f80a@efficios.com>
+Date: Fri, 4 Dec 2026 10:41:13 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] tracepoint: Fix stale probe data in system call
+ tracepoints
+To: Andrea Parri <parri.andrea@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ bpf@vger.kernel.org
+References: <20261204153452.17096-1-parri.andrea@gmail.com>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <20261204153452.17096-1-parri.andrea@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQZPR01CA0083.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:84::24) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,447 +100,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AXbU8V2B7AcF
-Date: Fri, 04 Dec 2026 10:41:01 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>
-Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org
-Message-Id: <c7cf1c6f-bf62-45f3-806b-6f4cb6cd6a35@app.fastmail.com>
-In-Reply-To: <cf568550a9d43376c3a004d4c55aaeabff6b4639.camel@rong.moe>
-References: <mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
- <20261204022032.3074618-7-mpearson-lenovo@squebb.ca>
- <cf568550a9d43376c3a004d4c55aaeabff6b4639.camel@rong.moe>
-Subject: Re: [PATCH 06/13] platform/x86: lenovo: tlmi: Add BIOS attributes sysfs
- entries
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT5PR01MB477683:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3cad632e-3b26-4524-c4e3-08df521d07be
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|366016|1800799024|376014|23010399003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	t5HUqEQVzm2SkTwyM60evho/h9hD9VVvrHzzk1Jj+D5a6KUno/tI26LlmClvGDUblwd6WGNIhf+vM369eID0vtnBceVZqhxfaZLESVRvivJYMq/tOQtYRxcoCays1Y4Xk6fgtJsvpQsdJSNUvLZ1kY/X28iQzQYlyojlfTW/R5dLk9zHkzEUyxFFpS/WPeCbCpr+rkVxu42a7oR83RL5COgEvXV16/02gPe2m+d7prXpOJlCJG5lt5BIMrMd4LvTrPTBaGg10/QQhQeMywBv+Z1jitP0xp5/u9yiRWhyVbQ/U9ced40+4EnRy50XCeO5AW0oiSCkFFumghBczrLwQOaq6GduRoEwlSK4CoJWIHGqezbsGXiW1yqlhrGyI0EIYBp87+gGLtL0BI59eJD7GJZOlJ4siZyKmKrw5uCmSmciglfVxn5HH6FoiKo72lhfmp4UTmcv6Pl1SAMnXLnpMZ+njArYwI0NoxMSu/IZOTMh8NZtSzw33bEe/bawUcFiOm4+66/nFd/i3R1rTv+2UFsOysVB7wGrN+QnTUntQxH/kAAFX3VX40rBVTh3zU4fvtQvexlc8c+yFau17yHyNkqVtafR1xG6lT9NrQiL3zU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(366016)(1800799024)(376014)(23010399003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TThQR0VONkZHWHIzQnl0Yk9KVWI1R0JZNTFoNENjd1pkMUVrcUlKR3BiTlhK?=
+ =?utf-8?B?c0F0M2tESTJXNUU5R0FLV2JNc0E0NFpPTXVML2U1Znh0QTFsQVNnR0ZTMUtw?=
+ =?utf-8?B?eGZ6d1VaTFZJYjVnbTdJbElISW16SVBMMmJPeTg4WGVFVEdXbmZKaEZHOW9L?=
+ =?utf-8?B?NE1wQmh5WHJEc2NHekVOSDJjTWg3anVXOHV2Q3dONG1OMXJaMHRwQjllSFlj?=
+ =?utf-8?B?WGc3RzYzdDBWUW4vZUFxNGxFT1VQU2x6d1FLdVhCS0FKOFJSSzcxZVM4djY5?=
+ =?utf-8?B?QW1XejRXOC9YRFRWaTRjV0pHMGQ5TC9EcS9NVHRYMDkvVkdOWldCVlZOcnJ1?=
+ =?utf-8?B?S3RlSTlNUjNqcDlsNVBFRHJDdXBNQW1OT1ZZQ0RGdnJrMHdPOUlIZ3BvWXgz?=
+ =?utf-8?B?YmNaWjN1UkxWcHJ1b1lBcldQMis3eCtNUXZucU9vMVE2bXpFZUhHZGZPcVBV?=
+ =?utf-8?B?M3hxSm1haDJZNjg2Mkdxamdza01rcFVJTnlxNXdGOS9TRForT0U1M0ZrNG5J?=
+ =?utf-8?B?Wkw0eTFLRzBJZXBHU2dCQU1wUnp2bmpHNXNtTkE1ZUJPbEJTeEtWVk4xWmds?=
+ =?utf-8?B?RWtscTBWUVUzL0I2UDU3M3dFWjAxamZiUk1mTENCNms5Yk9lRDF3djMwOFJJ?=
+ =?utf-8?B?ano5UmxhZzFvaDRrS09vNzdzMTBDdzNMMXluNE85N0JjdTB1dU9INVNuYVNu?=
+ =?utf-8?B?N1hjNitrbUVYMWk5Vmg2VzFMQW9uQWhvWjBuWmxxK2JwTXVrZG5ERytsWVEz?=
+ =?utf-8?B?R0xDaTQvVllDUG5BeUlHNzM4OWlZRndqRjN6RkgwZDJJYVdkRTZ5QXhBdTZS?=
+ =?utf-8?B?b3lFYlkyQ3haZlBabWxQdStpWHBIZHlTTlNmaXg3ejBYYldudEVCUmUxdU9q?=
+ =?utf-8?B?d2VzamtxMm9obXBIemk4d2JHVkJZRVBHV2RiYjRXaWc3L0tkSTlHa0o3WmJq?=
+ =?utf-8?B?K05xTGZYcDd6ck9IM0lubktTaVF2ZW1kSThSVW5MN0F2S0RlVS9EV0RqVDU4?=
+ =?utf-8?B?b0JWOVh4RkNQZVRjNjZyYTB6aHhRZloyUE9MSmRuTzFKdnFMZHpDNkU2dUsy?=
+ =?utf-8?B?ZDhGalBIbWxNUmV0WjlPUXR4ODRQeUpFNDBWWnpkVDg2NXd0QldZZkFIUlBs?=
+ =?utf-8?B?elIvUUFJWFUxUzBHT0hUU0kxbFRWY2xQMGp4cjhIblVMQXRBZk8waVlQNHdm?=
+ =?utf-8?B?MzZvU0RLdlVPWkZTeDZJaHdUeXlFY0JTSG1wcUhLenZRbTJQYTFyRTQrbDlO?=
+ =?utf-8?B?R090dGZ0T3lCUkdndWpUOXhjNXpNS1JBb3Z1WU92bkNZaE1KR0VMd3RZdEts?=
+ =?utf-8?B?WUpxSHJyelZaa2ZENUpaNTRzWGh0elFYSmhCdUdoQUhQQkJQNDc3SUozVXIz?=
+ =?utf-8?B?ZmpJMFJtTEtQZ1Z4NXhGVlp1M2dyRGhQY3pHNUp3UDMwTjgwRDZkUElLS2Fs?=
+ =?utf-8?B?dk01UmNwU3NpOCtLdGNMZ3lTdmw4YS94UVVKT3VJN214ZWRSQW1TQmdDVlFo?=
+ =?utf-8?B?cEVJaUhZNEcySjZBbC9ka2VERWRZaUlvS2w4MmRxZ1NZWCtSbzgwRzNpM0xK?=
+ =?utf-8?B?VkY5c2MrNzlaaW1NYUhsTkpaNkxHRDgwUDl2azZ0QUxhUitqNVpIZTlYcDU3?=
+ =?utf-8?B?K05HY3dMTHcxdkkwd0tIcWRCN0hDemVlYUFRTmdybjRqV1lIRmk3UHVZcjcr?=
+ =?utf-8?B?L0Q2NGZueXl6cGZwdmVwaU5JZmFtS3oyaHpramllZ2lHaGhONDA5dFhlMWRV?=
+ =?utf-8?B?SHhNR0tLd09oZTlPZmlLWkphbTVFZWZLVHZ0V1g2dkFGWlUxSUtwU1RmeHpL?=
+ =?utf-8?B?cDZKSys2VmltTWs0QVlTYnIzOGpNTkROa1MycVQrMmphTXpWcCtqMkxkckJx?=
+ =?utf-8?B?THZ4cFhLUmlkcHBteGErQkZkYjNORElScVRWVWFKYkVxMGYvUm5HemdTUDE2?=
+ =?utf-8?B?b3M3N2NiRG12TXNiV0lOS1QyaWZkMHd0YXBFZzlQWWZ5QTFEc0p4SW5WY1Qx?=
+ =?utf-8?B?bWZ5c2RPMENyM1VhRW9ZOTA4aVB0ZFNpb1FaN1ZqdDJONlNVbno5TXpSRGJj?=
+ =?utf-8?B?S3A2akdGOURmNkZ6SkpPZFRrUVFqODJ0TGlRWkIvZjI3ZjB5Wi9sVHRKQzNp?=
+ =?utf-8?B?YURrNjdEUGx4QVV5YUxjR2N4SFFBb3E0M25Kc0hhRnJNL1NMUmVDNHNzdmVk?=
+ =?utf-8?B?NGdraGlMOEkvMENGdlJSQVRBdDVBdFRMYThuTTUvaHg5WEVRTTl1aEtIdklo?=
+ =?utf-8?B?UCtNbHVkRFpucEszeUYvYTh0cERhckIrdjRlQk8vaXJxSmJjWjluK3BHS0py?=
+ =?utf-8?B?QVp1RDBvUjZLQXJZM2E4TVNWM2s1N3VOOFBjc1dVZUhrZVpBUEo1U2ljQWht?=
+ =?utf-8?Q?AMEZyqkfLl5WSBIkH66iwPtqMPKxmurFSyaeV07diTnGZ?=
+X-MS-Exchange-AntiSpam-MessageData-1: Z9MtjjQwODoYpzUvkJMHkBYbQEFATU4jCcg=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3cad632e-3b26-4524-c4e3-08df521d07be
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:41:14.8345
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: j8dKv1KFaL2GMChp3PDCxsK8W7xv5mel2Sxg/eOkDpGQHDvz65XmvNKFuT8BGhMbyiu7lckI4w6XjqMaDFMeXzD1Sab+s720rwlo/izbMnk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT5PR01MB477683
+
+On 2026-12-04 10:34, Andrea Parri wrote:
+> System call tracepoints protect their probes with RCU Tasks Trace
+> only, but switching a static call to a single probe waits only for RCU
+> and tracepoint_srcu readers.  A preempted reader can then call the new
+> probe with the old probe's data, and crash in ftrace_syscall_enter() or
+> bpf_trace_run2().
+> 
+> Patch 1 fixes this by keeping the static call of faultable tracepoints
+> on __traceiter_*(), which loads each probe together with its data.
+> 
+> Patch 2 drops what faultable tracepoints no longer need: the static
+> call update and the grace period snapshots and waits.  Patch 1 alone
+> fixes the bug, so patch 2 can wait for the next merge window, or be
+> squashed into patch 1 if that is preferred.
+> 
+> Tested on v7.4-rc5 in x86-64 KVM guests, with the test-only hook below
+> the --- of patch 1, which also has the reproducer for 2 -> 1.  Both
+> race sequences oops in 3 of 3 runs without the series, and in none
+> with patch 1 alone or with both patches.  ftracetest: 164 passed,
+> 0 failed in all three cases.
+> 
+> With perf_syscall_enter() as the only sys_enter probe, getppid() takes
+> 153.6 ns with the series and 153.2 ns without it.  With patch 1 alone,
+> whose reader path is the same, another pair of builds measured 155.9
+> and 153.7 ns: a difference of 2.2 ns, against 0.4 ns for the series.
+> 
+> The bug was found with the help of an LLM, which was also used to write
+> both patches, their changelogs and the tests.
+
+Why not just fix tp_rcu_cond_sync() to handle the rcu tasks trace
+sychronization which seems to be missing ?
+
+Thanks,
+
+Mathieu
 
 
+> 
+> Andrea Parri (2):
+>   tracepoint: Always use the iterator for faultable tracepoints
+>   tracepoint: Drop static call switching for faultable tracepoints
+> 
+>  kernel/tracepoint.c | 34 ++++++++++++++++++++++++----------
+>  1 file changed, 24 insertions(+), 10 deletions(-)
+> 
 
-On Fri, Dec 4, 2026, at 8:44 AM, Rong Zhang wrote:
-> Hi Mark,
->
-> On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
->> Implement the sysfs entries for the attribute settings, along with the
->> ability to modify and query them.
->> 
->> Implement the save_settings and pending_reboot sysfs entries.
->> 
->> Signed-off-by: Mark Pearson <mpearson-lenovo@squebb.ca>
->> ---
->>  drivers/platform/x86/lenovo/think-lmi.h   |   1 +
->>  drivers/platform/x86/lenovo/tlmi-attr.c   |   4 +-
->>  drivers/platform/x86/lenovo/tlmi-config.c | 362 ++++++++++++++++++++++
->>  3 files changed, 366 insertions(+), 1 deletion(-)
->> 
->> diff --git a/drivers/platform/x86/lenovo/think-lmi.h b/drivers/platform/x86/lenovo/think-lmi.h
->> index 82f3644b9089..07a235b3a886 100644
->> --- a/drivers/platform/x86/lenovo/think-lmi.h
->> +++ b/drivers/platform/x86/lenovo/think-lmi.h
->> @@ -148,5 +148,6 @@ struct think_lmi {
->>  /* Used by tlmi to sync the different sub-drivers */
->>  struct component_match;
->>  void tlmi_attr_match_add(struct device *master, struct component_match **matchptr);
->> +void tlmi_attr_release_setting(struct tlmi_attr_setting *setting);
->>  
->>  #endif /* !_THINK_LMI_H_ */
->> diff --git a/drivers/platform/x86/lenovo/tlmi-attr.c b/drivers/platform/x86/lenovo/tlmi-attr.c
->> index 04c2ecf5053b..8818010a45cd 100644
->> --- a/drivers/platform/x86/lenovo/tlmi-attr.c
->> +++ b/drivers/platform/x86/lenovo/tlmi-attr.c
->> @@ -21,7 +21,7 @@
->>  #include <linux/wmi.h>
->>  #include "think-lmi.h"
->>  
->> -static void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
->> +void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
->
-> This was introduced by the previous patch. Please avoid unnecessary back-
-> and-forth changes.
->
-Sure. The change is just because in this patch tlmi-config needs to use that function - hence the change, but not a problem
 
->>  {
->>  	if (setting) {
->>  		list_del(&setting->node);
->> @@ -33,6 +33,7 @@ static void tlmi_attr_release_setting(struct tlmi_attr_setting *setting)
->>  		kfree(setting);
->>  	}
->>  }
->> +EXPORT_SYMBOL_NS_GPL(tlmi_attr_release_setting, "TLMI-ATTR");
->>  
->>  #define ATTRDATA_ENTRIES 8 /*number of entries returned from BIOS */
->>  
->> @@ -157,6 +158,7 @@ static void tlmi_attr_component_unbind(struct device *attr_dev, struct device *c
->>  	struct tlmi_attr_setting *attr, *na;
->>  	struct think_lmi *td = d;
->>  
->> +	/* This should not be needed - but make sure settings list is clear */
->>  	list_for_each_entry_safe(attr, na, &td->settings, node)
->>  		tlmi_attr_release_setting(attr);
->>  }
->> diff --git a/drivers/platform/x86/lenovo/tlmi-config.c b/drivers/platform/x86/lenovo/tlmi-config.c
->> index 9f57b0ba8dc5..ef5efae2e395 100644
->> --- a/drivers/platform/x86/lenovo/tlmi-config.c
->> +++ b/drivers/platform/x86/lenovo/tlmi-config.c
->> @@ -18,6 +18,7 @@
->>  #include <linux/mutex.h>
->>  #include <linux/mutex_types.h>
->>  #include <linux/stddef.h>
->> +#include <linux/string_helpers.h>
->>  #include <linux/types.h>
->>  #include <linux/wmi.h>
->>  #include "think-lmi.h"
->> @@ -28,6 +29,359 @@
->>  #define SET_ID          1
->>  #define SAVE_ID         2
->>  
->> +static DEFINE_MUTEX(tlmi_config_lock);
->> +
->> +/* ---- Helper functions---- */
->> +
->> +static ssize_t tlmi_populate_string_buffer(char *buffer, size_t buffer_len, const char *str)
->> +{
->> +	struct wmi_string *wmistr = (struct wmi_string *)buffer;
->> +	u16 len;
->> +	int ret;
->> +
->> +	if (!str || !buffer)
->> +		return -EINVAL;
->> +
->> +	ret = wmi_string_from_utf8s((struct wmi_string *)buffer, buffer_len, str, strlen(str));
->
-> Use wmistr you introduced above.
->
-> Passing buffer_len is incorrect, see also
-> drivers/platform/wmi/tests/string_kunit.c for examples.
->
-This function gave me so many headaches. Thanks for the pointers.
-
->> +	if (ret < 0)
->> +		return ret;
->> +
->> +	len = le16_to_cpu(wmistr->length);
->> +	wmistr->length = cpu_to_le16(len - 2); /* Remove the extra null added */
->> +	return len; /* minus extra null and + the length field */
->> +}
->> +
->> +/* Send request to BIOS and scan return buffer for error codes */
->> +static int tlmi_request(struct wmi_device *wdev, u8 instance, u32 method_id,
->> +			struct wmi_buffer *wmibuf)
->> +{
->> +	struct wmi_buffer wmibuf_return = {0, NULL};
->
-> = {};
-
-ack
-
->
->> +	char errstr[32];
->> +	int ret;
->> +
->> +	ret = wmidev_invoke_method(wdev, instance, method_id, wmibuf, &wmibuf_return,
->> +				   sizeof(struct wmi_string));
->> +	if (!ret && wmibuf_return.data) {
->> +		/* extract error string */
->> +		if (wmibuf_return.length < 2 || wmibuf_return.length > sizeof(errstr) * 2)
->
-> The buffer's length contains the wmi_string's length field, why not
-> subtract it? And you didn't check the wmi_string's validity.
->
-Not following this one I'm afraid - but I assume it's the same as what sashiko has highlighted? Let me know if you mean something different to sashiko.
-
->> +			ret = -EINVAL;
->> +		else
->> +			ret = wmi_string_to_utf8s((struct wmi_string *)wmibuf_return.data, errstr,
->> +						  sizeof(errstr));
->> +		kfree(wmibuf_return.data);
->
-> Why not:
->
-> 	if (...)
-> 		return -EINVAL;
->
-> 	struct wmi_string *wmistr __free(kfree) = wmibuf_return.data;
->
-> 	ret = wmi_string_to_utf8s();
->
-Ack - that does look better
-
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		if (!strcmp("Success", errstr))
->> +			return 0;
->> +		else if (!strcmp("Not Supported", errstr))
->> +			return -EOPNOTSUPP;
->> +		else if (!strcmp("Invalid Parameter", errstr))
->> +			return -EINVAL;
->> +		else if (!strcmp("Access Denied", errstr))
->> +			return -EACCES;
->> +		else if (!strcmp("System Busy", errstr))
->> +			return -EBUSY;
->> +		else if (!strcmp("System Locked", errstr))
->> +			return -EACCES;
->> +		dev_warn(&wdev->dev, "Unknown error condition %s\n", errstr);
->> +		return -EIO;
->
-> -EPROTO?
->
-Ack - that's nicer
-
->> +	}
->> +	return ret;
->> +}
->> +
->> +static ssize_t common_type_show(char *possible_values, char *buf)
->> +{
->> +	if (possible_values) {
->> +		/* Figure out what setting type is as BIOS does not return this */
->> +		if (strchr(possible_values, ';'))
->> +			return sysfs_emit(buf, "enumeration\n");
->> +	}
->> +	/* Anything else is going to be a string */
->> +	return sysfs_emit(buf, "string\n");
->> +}
->> +
->> +static ssize_t common_current_value_store(char *name, const char *buf, int wmi_id,
->
-> `name' should be const char * if you are not intended to manipulate it.
->
->> +					  struct think_lmi *td)
->> +{
->> +	char *new_setting __free(kfree) = NULL;
->> +	char *wmidata __free(kfree) = NULL;
->
-> Move them to where the resources are allocated.
->
->> +	size_t namelen, valuelen;
->> +	struct wmi_buffer wmibuf;
->> +	char *start;
->> +	int ix = 0;
->> +
->> +	/* If a save has been done then a reboot is needed */
->> +	if (td->reboot_required)
->> +		return -EPERM;
->> +
->> +	/* Strip out CR if one is present */
->
-> \n is LF.
->
->> +	new_setting = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
->> +	if (!new_setting)
->> +		return -ENOMEM;
->
-> I am not in favor of the idea of abusing kstrdup_and_replace(), because:
->
-> - Only the trailing LF should be stripped
-> - You don't take the advantage of the sysfs buffer size
->
-> I'd suggest:
->
-> 	if (size && buf[size - 1] == '\n')
-> 		size -= 1;
-> 	if (!size)
-> 		return -EINVAL;
->
-> 	char *new_setting __free(kfree) = kmemdup_nul(buf, size, GFP_KERNEL);
->
-> If LF in between is not allowed, please return -EINVAL instead of
-> silently clipping the string.
->
-
-Funnily enough this bit is borrowed directly from think-lmi. It's probably not needed here as the FW teams are giving much cleaner strings now...but seemed sensible to keep it just in case.
-
-Personally I prefer the original but I don't feel strongly about it.
-
->> +
->> +	/* Calculate and alloc buffer for command string */
->> +	namelen = struct_size_t(struct wmi_string, chars, strlen(name) + 1);
->> +	valuelen = struct_size_t(struct wmi_string, chars, strlen(new_setting) + 1);
->> +	wmibuf.length = namelen + valuelen;
->> +	wmidata = kzalloc(wmibuf.length, GFP_KERNEL);
->> +	wmibuf.data = wmidata;
->> +	if (!wmibuf.data)
->> +		return -ENOMEM;
->> +
->> +	/* build argument buffer from inputs */
->> +	start = wmibuf.data;
->> +	ix = tlmi_populate_string_buffer(start, namelen, name);
->> +	if (ix < 0)
->> +		return ix;
->> +
->> +	start += ix;
->> +	ix = tlmi_populate_string_buffer(start, valuelen, new_setting);
->> +	if (ix < 0)
->> +		return ix;
->> +
->> +	return tlmi_request(td->config_wdev, 0, wmi_id, &wmibuf);
->> +}
->> +
->> +/* ---- Attribute sysfs ---- */
->> +static inline struct tlmi_attr_setting *to_tlmi_attr_setting(struct kobject *kobj)
->> +{
->> +	return container_of(kobj, struct tlmi_attr_setting, kobj);
->> +}
->> +
->> +static ssize_t display_name_show(struct kobject *kobj, struct kobj_attribute *attr,
->> +				 char *buf)
->> +{
->> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
->> +
->> +	return sysfs_emit(buf, "%s\n", setting->display_name);
->> +}
->> +
->> +static ssize_t current_value_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
->> +{
->> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
->> +
->> +	guard(mutex)(&tlmi_config_lock);
->> +
->> +	if (!setting->current_value)
->> +		return sysfs_emit(buf, "unknown\n");
->> +	return sysfs_emit(buf, "%s\n", setting->current_value);
->> +}
->> +
->> +static ssize_t possible_values_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
->> +{
->> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
->> +
->> +	return sysfs_emit(buf, "%s\n", setting->possible_values);
->> +}
->> +
->> +static ssize_t type_show(struct kobject *kobj, struct kobj_attribute *attr,
->> +			 char *buf)
->> +{
->> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
->> +
->> +	return common_type_show(setting->possible_values, buf);
->> +}
->> +
->> +static ssize_t current_value_store(struct kobject *kobj,
->> +				   struct kobj_attribute *attr,
->> +				   const char *buf, size_t count)
->> +{
->> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
->> +	struct think_lmi *td = dev_get_drvdata(&setting->wdev->dev);
->> +	int ret;
->> +
->> +	guard(mutex)(&tlmi_config_lock);
->> +
->> +	ret = common_current_value_store(setting->name, buf, SET_ID, td);
->> +	if (!ret) {
->> +		char *s;
->> +
->> +		td->save_required = true;
->> +		/* Update setting so read back shows correctly */
->> +		s = kstrdup_and_replace(buf, '\n', '\0', GFP_KERNEL);
->
-> ??? Please don't repeat the same operation twice.
-
-Yep - fair.
->
->> +		kfree(setting->current_value);
->> +		/* if kstrdup fails, we'll handle it in the show */
->> +		setting->current_value = s;
->> +		return count;
->> +	}
->> +	return ret;
->> +}
->> +
->> +static struct kobj_attribute attr_display_name = __ATTR_RO(display_name);
->> +
->> +static struct kobj_attribute attr_possible_values = __ATTR_RO(possible_values);
->> +
->> +static struct kobj_attribute attr_current_val = __ATTR_RW_MODE(current_value, 0600);
->> +
->> +static struct kobj_attribute attr_type = __ATTR_RO(type);
->> +
->> +static struct attribute *tlmi_attrs[] = {
->> +	&attr_display_name.attr,
->> +	&attr_current_val.attr,
->> +	&attr_possible_values.attr,
->> +	&attr_type.attr,
->> +	NULL
->> +};
->> +
->> +static const struct attribute_group tlmi_attr_group = {
->> +	.attrs = tlmi_attrs,
->> +};
->> +__ATTRIBUTE_GROUPS(tlmi_attr);
->> +
->> +static void tlmi_attr_setting_release(struct kobject *kobj)
->> +{
->> +	struct tlmi_attr_setting *setting = to_tlmi_attr_setting(kobj);
->> +
->> +	tlmi_attr_release_setting(setting);
->> +}
->> +
->> +static const struct kobj_type tlmi_attr_setting_ktype = {
->> +	.release        = &tlmi_attr_setting_release,
->> +	.sysfs_ops	= &kobj_sysfs_ops,
->> +	.default_groups = tlmi_attr_groups,
->> +};
->> +
->> +/* ---- sysfs entries --------------------------------------------------------- */
->> +static ssize_t pending_reboot_show(struct kobject *kobj, struct kobj_attribute *attr,
->> +				   char *buf)
->> +{
->> +	struct think_lmi *td = dev_get_drvdata(kobj_to_dev(kobj->parent));
->> +
->
-> Why doesn't this need guard(mutex)(&tlmi_config_lock)?
-
-It probably should
->
->> +	return sysfs_emit(buf, "%d\n", td->pending_changes);
->> +}
->> +
->> +static struct kobj_attribute pending_reboot = __ATTR_RO(pending_reboot);
->> +
->> +static ssize_t save_settings_show(struct kobject *kobj, struct kobj_attribute *attr,
->> +				  char *buf)
->> +{
->> +	struct think_lmi *td = dev_get_drvdata(kobj_to_dev(kobj->parent));
->> +
->
-> Ditto?
-
-ack
-
->
->> +	return sysfs_emit(buf, "%d\n", td->save_required);
->> +}
->> +
->> +static ssize_t save_settings_store(struct kobject *kobj, struct kobj_attribute *attr,
->> +				   const char *buf, size_t count)
->> +{
->> +	struct think_lmi *td = dev_get_drvdata(kobj_to_dev(kobj->parent));
->> +	char *wmidata __free(kfree) = NULL;
->> +	struct wmi_buffer wmibuf;
->> +	int ret = 0;
->> +
->> +	/* save command triggered by writing 'save' */
->> +	if (!sysfs_streq(buf, "save"))
->> +		return -EINVAL;
->> +
->> +	/* Use lock in case multiple WMI operations needed */
->> +	guard(mutex)(&tlmi_config_lock);
->> +
->> +	/* Check there is actually something to save */
->> +	if (!td->save_required)
->> +		return -ENOENT;
->
-> Returning -ENOENT on a file could be confusing IMO.
->
-> Though thinklmi is already doing so, sigh...
->
-Yeah. I'm happy to change it to something else. Will look into that for v2.
-Two wrongs don't make a right etc.
-
-Mark
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
