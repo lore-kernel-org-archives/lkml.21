@@ -1,75 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411379;
-	b=y6AsOI3Mn7zXDmEgh/xa8uU17eNR1oOMZkb4vc0ishZUPuaYJXkImp6wkf/TE+mA2bIf
-	 KGqKMlwjDvZdC8UE/J4aBpl3A0Ktj9HlfCMupNZURRClJJAvXE8Su/KbCwes0ghfuCdEM
-	 ZSVqGuzNoEx1MFUqJU9o9/WVpn1QlxDJ/YRnFAAYt5l6Gd5WF4k6ehoKw1w//TctuxsE4
-	 LjvwxVdo9uJ6Jz2qyaLbWmtgu+AzUU5t33AOKBK7GRfLMiSzf9yvH5WLmqkZFfkXKndLe
-	 9IALpmxgmcsnaMgOWAGsrCuTsif5ItinNN66a9GbySd2L8+yB0EvKTxVI/Kt29VxrKg==
+	t=1796411431;
+	b=UGziITsCldoLndrmshkpatkOGQu8M+lHRpILa5zgNV68VPzupXnhPGoRs59lz97EOZwZ
+	 Ux5GVeK5DY0o7421p8RXW7+cdMbwWuQZD7M3vagT3VSz/e9lM0g+v00r7NnEsD5qnjUvh
+	 I75htZjA/s2GwjlIfL0IWFC8FYc82rYuX3zZgcwh+vE0ABHhPwV4XbHAlXsAdlLVNtpQa
+	 ULTS+ksl4c4UwbFyHo+hpSl32I9gX4ANHc1dq/hAi1iV/S6cZuoYAPSCxBfc6YwP4yNns
+	 lYLb9SR9zlQ2dDwzV+aRte2s0tTtni7DpGJs9/BWaKc+fKXxa1E0YVd4KklFz3qb8ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411379;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ssyyhMEXcMnFfjjydAKWiM1RrnyUc6w7fgPSOkDS5qQ=;
-	b=jPwLFSVAxPg8+YVKjIKaHZGgHwRbJIM5qGwD2pA4mdji8o+y0GFZW1OvsOr0IgqFktIy
-	 DKU7ZgFvWWtkxzR3G1KNPQcrtRMkBMjb7lEVP4DOWyN0fxHiu7ZrKzumbuR7eVUz3VmwX
-	 xqJ0W1qPUPMeTIqyV7IwSBkhHSWRYvq3w/2YmaU1ieMUXbQk9VLwmuUX9pUs7Id+/KB9Q
-	 FKFdSUL3VQ9HiTLxnZfcdCJAFb03YTS1ktWZcO2zMBu8vUSnT3qJ703Yt3Ixs+TsqWz0m
-	 X/6Hy0cXOsTxl8LLAjB2u62XX6A7F6BXgXT4ZSJSBFHfIixLUQ2Q8kG47wOxwBftu3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411431;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=bqIdKSPA753AQtcbyd03M7iiz2UHr0xQWLMkw4kBM/M=;
+	b=zB3IFo30izb5dYu3Kyr7CGFWm12cSGVWen2We3563xhfz00xTNg/2GBz/O9022Uno1UB
+	 DRqDePgoM5u++GQr3XKV/dfxUuG1Nz3gRHluuIpOJdxhdXfH3UpX3WsnFFiUZtZ97/yRX
+	 I8kOa/8qUFRrHMqEvIultz3AjO72IIRkdPr5a7N/hLwMXSN9nTZSnpNuDrzLVQ3yJL4dS
+	 CJU0+QLgXyUk0nVAynwzzghXZMhTaD+1cIb+m5CvbxZlKdlWlUSHqnaS18R8PI5RfXdeo
+	 uMafUBjPi3cDozw/bNJ+FDW6HMJgQBAyiPMfvhPuYLHXGNNSBFVUWn5t51bpOgu5Img==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jE9ZfrRw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Dc/Qi8yA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F3D606A322
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7577C606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jE9ZfrRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA961F00A06;
-	Fri,  4 Dec 2026 19:09:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dc/Qi8yA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8651F00A07;
+	Fri,  4 Dec 2026 19:10:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796411378;
-	bh=ssyyhMEXcMnFfjjydAKWiM1RrnyUc6w7fgPSOkDS5qQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jE9ZfrRw36kf1SpHiro0Flr8D+IGUXW1xjQwBQ6O6lqUV3lmIegtjwl+yTbEXukGS
-	 AL5hHWbiv6lIlSvqmpnVM8yiDHNJZHNqA4G9gdyAO+N/RsBfqKw3FX2rlA1L2moi+f
-	 aoQqzQSXCepAcmY+wxx9jiV6RpC6FGyLCpQbR1+nWGqFa79F+c58USZVQ0U1dc1teP
-	 ojDac8tR2hFnhHP794LijfxZJt/IdEG0y4/L7wupPzanampNFpvXSIOwvOG9V+Sy97
-	 O9hl7sDcXg+qD/wppk5oDVV5Nil2s0gsAFp0cVEvD/o3pyKNUSwKMS33mGYZl4xArf
-	 eKUCuL4WswvAw==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8125A198003A;
-	Fri,  4 Dec 2026 14:09:36 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Fri, 04 Dec 2026 14:09:36 -0500
-X-ME-Sender: <xms:7w8Ta95L7pniPGs_WmX-Qc-4jQ3OEHusxTfdvwGqOxLvFy4JrmbGWg>
-    <xme:7w8Ta13gd6Y0exx5h0euL011xItv9rkxzFCuG6TOhrxcbOJE8JMWT_lAQ-0QmxRpL
-    QyuQGL1_m7DDSUKBeEXiN7wKmOa_bRpspOszK70ClUVTekWPyFLJyGb>
-X-ME-Received: <xmr:7w8TazeMYh5BuDITOjv8GP0DfaKu_sb-i081-zmaFd9d9AaWFPkvVpTNGvYvU8LI_Qs>
-X-ME-Proxy-Cause: dmFkZTEYqKrrznVcq5LUgJd2tvzVquEt3Dv/lKsJnqW3eL63A4tn7COxofCIFpBP722w8M
-    X7Zq5fDXXgXhZae57w/HlnhQZ0LSx0c8c/N7VPA9LoPZs9xA38A08e72jirPzMLBJH25ci
-    swknSNMT2jzfFJ/YB+6ONRj/dvFnhe4P8aiPxF8nIlN8ddDJ71X4Qx6dirLPm5qxJOcI8s
-    mnZI7dj4FfC8GNhd2//UKrBEJ0oNqlPuIySn67ZVhhxOVU8tuJrZWpxg58PHCkFSeEQ10l
-    nj66KpRylVR4BDQfyi/gCKdfxgN9oja/uheGrubvUrWgs4//gGTbajUX15w4eOkmrAu2XP
-    cQIRcgF45yFol+jJJI7fyTq12+R3k+zyH83MiLRX/mONc5Vxc1umlLVvP7ivMoY+di18GW
-    srFHB+b19enqBuqr9I7PaqxWk9Lw+ADYeWB/aKcka+QCJHJK30Z97F9fNp2ftBoQW1XeEP
-    fioRvdtblP2oxqp+7l6xnoBbLn+Ei1hv61XCIVEBlMySpriZEw1KW7noKml5MS9wM6Ap/q
-    owv9CpczB4fBa5v8xg85JNnNgFAma/bbY6V87ydmPb7PuyuQyLK0LW//pJ8O5+XdlGinJx
-    dWSHwEhBhm2XjvATmY3x0xgZVMU1YspD4bcHCU4Fo6xTgZaksDJicbSEisbA
-X-ME-Proxy: <xmx:8A8Ta7chcW1qnJAy-kqWa2eVzrmMXS3KoPdRyr06lHq9R5nu5BKD9g>
-    <xmx:8A8Ta-ygbe9SnPoYv2yYRnpO6JwSL8lfbS2EZmCinmdjf9lUrfmugg>
-    <xmx:8A8Ta6_6gAAeL_lIs4XB-9brhwVt0FrOMnHuv9P1KzH87QfIqZCHMQ>
-    <xmx:8A8Ta-jKLDscN_SQGP5YkiFEmyt1jm8kGOoIgwC5ZAw8YZKGGHVv4g>
-    <xmx:8A8Ta5E0jADrFdMJBo5EGfu1-gM6nvay2SmRoawyCgAvc7g646yAQ-IQ>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 14:09:34 -0500 (EST)
-Message-ID: <481c3eb1-ae17-46c1-a853-615d7ddc4a12@kernel.org>
-Date: Fri, 4 Dec 2026 20:09:33 +0100
+	s=k20260515; t=1796411431;
+	bh=bqIdKSPA753AQtcbyd03M7iiz2UHr0xQWLMkw4kBM/M=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Dc/Qi8yA5ZL5fWHVl6F13g3u1em46bofxyWQbOvIZYSS7TDqMcETfAeWRVaBiXhq3
+	 OPHd/CD2eWNAD3SHxatZD6kd6cqi5LghHZa5Yr3NLxn38c5dA+VudZjVsLdR4pgUdM
+	 RTMMxwcsqsCLeM7hfBcGGgp4SvWFFqp8+wlv+fImtJ74zsiUArFQ3gsF7jzYv56BaI
+	 ml4QHxj2wCXBfkpFPerDFK2Egfu1QPthYW6062iEcBU9pPbwVkmJ2S1yMl0ipBU9KM
+	 9RS4UIV3/7eI5UhTGr9unMhN48++LlSA+DCMJu0wVQec1f2WLas44xqKLkxSabslaL
+	 B1IKZV3uFDBFg==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.phl.internal (Postfix) with ESMTP id AC6E0F4006A;
+	Fri,  4 Dec 2026 14:10:28 -0500 (EST)
+Received: from phl-imap-02 ([10.202.2.81])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 14:10:28 -0500
+X-ME-Sender: <xms:JBATa18Oo5YF_nsrvLqXt0YUWCV4aJQma82668Y7Go3mBqbkvyroyw>
+    <xme:JBATa0hMeR-Z71uJfsDmXYpfCt90PF6ZQShs8ylDN56n3JjSezAEdkkCBKhkR0omK
+    Fr8xC8jKDDIofZHyuKGcGFyl8L47U496S6n-1LM6MZppHALC0E-6QMN>
+X-ME-Proxy-Cause: dmFkZTFUIea0ohE1cBrE8rQ1vIz+1OpEx3pWFtijuEE/vM5X7opCAZ4Tvh9NoYI4v++EGl
+    5UWLwYeR24Bxh1KtuI147HJZ+xzVLj9LEUCFHSw8dn8bth/7UinxL+sfGGkYn2BOWsJNWK
+    UjxFitmVGbFWMLJ3jFHXEUBrmz+jrwUXHVzR/QSajWZYMywOBLSpGOqc8PbGBA9DvfBdH3
+    xyQjgWMi0+V98rc9LSQvdOgAbq704HDiCA6/b61l0PkFrcGgVvlIht1qOwSzN6KUlyX2yd
+    VfNWkMGX6YT6A1m3uWmPKCQBBYdCzzAUVmwxuqTDAZSuSk2MMMqnGP4oMNmUwc6FPsCHOF
+    bRGuQAApdON7fPwOw2tYPMXfmvNYu6peNTXAdgfWJNwV87i7y8bxRxywcx+I7GqHuJodcv
+    TPcRE6MX6rWo2byBJSjiDKkKeu6QfT8WK7Uc5FQLPUNkEhTsAZbt8oWURyQ0BxiAUAOrmT
+    3cSEVH4fPWykzVRM4aNIxiydsnxjfx35XI58tt8ubvOpQKIIreuyauvw85IF5jv8zDG4PQ
+    Vjfk43N3SSxQhCwx4XbezoaGDzJgWU1WjRFb/2zinbjD4EzZsmvV4bEcnBnbIpPccySODR
+    2vHMhR6bGcwpuZfRs9B97PI3vDhOLbm3JG89eC0gt2llxVDFLaNWEqvxOEZg
+X-ME-Proxy: <xmx:JBATa75i1iFWz3A2xh1VCzUxTSqcmR88y-m82YMc_vo6hG8cfAycTg>
+    <xmx:JBATa5_UmPWX55IT-TOtT6Eq-32ycGVN2x8c5WYHxZ9WUszAdKrwIA>
+    <xmx:JBATa1Z4TrioWZ5ogcAsV_5H9ENgypih88V62t-BXmhTUfQAniGhGg>
+    <xmx:JBATa5OQfN8ShbbF6T0fDYAjf_QnHY3YmEOi0KiOh3sJhiYu-gWwFw>
+    <xmx:JBATa8IlG5wNs_ywz1Bewor3Lf2cAt86NZd7Z30ZyFPJ997exi3SR3MP>
+Feedback-ID: ieff94742:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 72777700065; Fri,  4 Dec 2026 14:10:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,28 +77,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/3] rust: spi: add SPI driver abstractions
-To: Mark Brown <broonie@kernel.org>
-Cc: Shuai Liu <847807867@qq.com>, linux-spi@vger.kernel.org,
- rust-for-linux@vger.kernel.org, ojeda@kernel.org,
- linux-kernel@vger.kernel.org
-References: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com>
- <50ec630e-68c1-401d-b0a7-565c0c313ffc@sirena.org.uk>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <50ec630e-68c1-401d-b0a7-565c0c313ffc@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AhcdI-Rdw43c
+Date: Fri, 04 Dec 2026 11:10:08 -0800
+From: "Andy Lutomirski" <luto@kernel.org>
+To: "Valentin Schneider" <vschneid@redhat.com>,
+ "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
+ linux-mm@kvack.org, "the arch/x86 maintainers" <x86@kernel.org>
+Cc: "Thomas Gleixner" <tglx@linutronix.de>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Josh Poimboeuf" <jpoimboe@kernel.org>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>,
+ "Frederic Weisbecker" <frederic@kernel.org>,
+ "Paul E. McKenney" <paulmck@kernel.org>, "Jason Baron" <jbaron@akamai.com>,
+ "Steven Rostedt" <rostedt@goodmis.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ "Sami Tolvanen" <samitolvanen@google.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
+ "Joel Fernandes" <joelagnelf@nvidia.com>,
+ "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun.feng@gmail.com>,
+ "Uladzislau Rezki" <urezki@gmail.com>,
+ "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,
+ "Mel Gorman" <mgorman@suse.de>, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Masahiro Yamada" <masahiroy@kernel.org>, "Han Shen" <shenhan@google.com>,
+ "Rik van Riel" <riel@surriel.com>, "Jann Horn" <jannh@google.com>,
+ "Dan Carpenter" <dan.carpenter@linaro.org>,
+ "Oleg Nesterov" <oleg@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>,
+ "Clark Williams" <williams@redhat.com>, "Tomas Glozar" <tglozar@redhat.com>,
+ "Yair Podemsky" <ypodemsk@redhat.com>,
+ "Marcelo Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>,
+ "Petr Tesarik" <ptesarik@suse.com>,
+ "Shrikanth Hegde" <sshegde@linux.ibm.com>,
+ "Dan Beimborn" <Dan.Beimborn@qube-rt.com>,
+ "Pak Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>,
+ "Linus Torvalds" <torvalds@linuxfoundation.org>
+Message-Id: <901aa103-9b95-4de8-beeb-097eaa27bc18@app.fastmail.com>
+In-Reply-To: <306681de-7c6b-4a04-bbf8-5a1e2d30cf6f@app.fastmail.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+ <0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
+ <xhsmhecc1ntib.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+ <35f7bf0d-651a-4d90-b0af-b4daa53f1f8a@app.fastmail.com>
+ <xhsmh5wxcnetm.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+ <f41e27af-8db1-4ac9-a4e9-d25c5daa3b33@app.fastmail.com>
+ <306681de-7c6b-4a04-bbf8-5a1e2d30cf6f@app.fastmail.com>
+Subject: Re: Exact context tracking (Re: [PATCH v10 00/10] x86: Quiesce text_poke()
+ IPIs)
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 12/4/26 8:07 PM, Mark Brown wrote:
-> On Sat, Nov 14, 2026 at 09:05:04AM +0800, Shuai Liu wrote:
->> Add the Rust abstractions for the SPI driver subsystem, allowing SPI
->> drivers to be written in Rust.
-> 
-> Are there any thoughts on this from the Rust side?
+For the record, lest I confuse someone...
 
-If you give me a few days I will have a look from the driver core side of things.
+On Thu, Dec 3, 2026, at 9:11 PM, Andy Lutomirski wrote:
+>
+> So all this discussion of whether it's safe to run, say, the idle code 
+> while we may have stale TLB entries is 8 years out of date.  We already 
+> do!
 
-Thanks,
-Danilo
+I typed this, realized it was obvious nonsense, and I thought I deleted it but did not.
+
+We may run the idle code with stale userspace leaf entries in the TLB, but that doesn't mean it's safe to run with stale *kernel* leaf entries in the TLB.
