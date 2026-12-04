@@ -1,64 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404443;
-	b=dED0tJCSyRNa/7NGRBvLHbnbGF7VF9L9diNIfZ0hAZlT8rOPxXsBrdT6mSo9Cw5c1/oV
-	 hMgKQCysSMlu+KlycLSgnr4BT9Es3+37SLR/Tx9uuglhUsqjdK1anajR4hnMPnCB82OI0
-	 6/dhZET17y7imMSftYC5F2CLAKN9OgaiHH9QgzC6kGicR3ra0H+BkjU3n84R5pkomi/Rv
-	 G5NsYBhTfr3EBV/KB1eAiOcsc5bshnbXR1vcK2CR7J6urCx+Cp4+4BDeds2OljqDLu1RL
-	 MXQ/+rwwTZeojUAGvglN1e7dYTDcXXGRn12ffU/z+PncqKhJrTN2JNAE6Tb7ewNtHaA==
+	t=1796404450;
+	b=aCLjEMdwWXkhNcaJpI3EbQ1lKQTzPZikMv8MQmI3tNOAP+YaWETqIY8U8IPrgwhGDFgx
+	 4uGgxthysSPLd4aNnDcPPWSOvf7yEKsbBOpr35bRvsbyiK4ko5p+T8+8aBnr50BH0BER0
+	 WkMndxSziFRRM7qJ0py1XIQw0uGcQwgaTJN1PQSvynzUG8xa8MXnZrbRRI9lOMvmWlKah
+	 hTNLRL0eyHUU/wM+MiHs9gagf9OPfIg1DIhD0M2XauarhpK8gUZVlyDe00U4qrqnp+DOp
+	 VJpLqQvDTFsrBjSyA2Cl/Q6k7hdWKowXHYiz/tSp6n96UB0Y7gI81rFeKBl2fP5LnpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404443;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=hlVn2GK+d6TezIDPAbshO2wfzAvWoLlSXNMq+FuQVDQ=;
-	b=FGuT3sX6QXnFLIKs92JHIAJB3uAbTcl3Y2c6pnDkxhGwfejYuydIoJTVNSEwLlO7wLsm
-	 +OGOEEbNH02f2uMzhapKp/5hDw6OAI/sMVQlKJG4BM/AdxkWw0W7CO6uXeTbhlKJye15J
-	 iaROL1+wa+LRkJU0M098vRoY5/zyFiopWPXVvAs/FiKFnI527Ofk35IIL7lDE4GwmmFEm
-	 oVBRd/rC6MZjxTQTNgVFv5zcne1+s/YXoM8CSC04y/jjq1bdeigB8nZd6W6nYsYBCxJyC
-	 FC3eVU2U8zyP4dVZ9bOo6zicJVmoa7ufpWLMUNFtxqOvGpXgcwobDEqBPNQVW5yqyHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404450;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xwjURuJRzDSfaNR3nyo8LIobEkA35XDfntyi6/ZIHZw=;
+	b=LlTxn+QNNlz+t3VQHvLT3mATsnmUl0KRX0RE7z7gsQxK/TyvSXB6dpawLRb/LCnyAj0P
+	 FxVP/DHuEn7aOgijx7BJze4SWpa79QIuFre66mRh1eEEGsQ+hu1feGNHqpt2MhFUKoZdP
+	 6W+DD+JLHV4/7vMm7oZbZGcNwu+L9P98fn9Pt+Z4jMn1j/KTYAFFFmT00eUJNvBNAV2nC
+	 uqeE/8Q5TJ9BWxwG4QLVORHXmYd2VZrd0Yjcycug0SqeU9jkX2lSgk8UG2a9gYaLAxYGc
+	 HDa2zq+pYZKIraze/QejoxJza73lTaqbbL/0V/m5MA/2lbTPfY6x+uGO8AAyV2/x06Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onTxWQt3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=K7gxk+lb;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CRySBF0K;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E16606A322;
-	Fri,  4 Dec 2026 17:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0349B606A337
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 17:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0349B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onTxWQt3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0AB01F0093B;
-	Fri,  4 Dec 2026 17:14:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404443;
-	bh=hlVn2GK+d6TezIDPAbshO2wfzAvWoLlSXNMq+FuQVDQ=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=onTxWQt30MGLgJY8IMNfUiTgo5R+qjFWl31o/k+GyrTuB16PWj614UZCmp+j7C6DD
-	 mtfJ69tHs48o5UtkrdlDmalZQxYJXwNnFjsh6lRElXCrEuOqNulPGHB5vAvgTxgo4X
-	 YZYCVE6Jjjlj96E6mnjtRDgvebG/IJ/+JI9JmNx2RuBTWodX0LeQQ+CDJPO97/MIa6
-	 z1CS5AFWiFZ6qspVX5wqBfHAaMhn0iAq8o6g1ts4PiOqjYRt2Kr9T/5Mo9EITmaB8R
-	 HFZKmO8Cd4TPYO3LBMSbtnhV2UyVP3gv/PuVcBz6o3mg3nJ2PESSawXPUouR/NNKQ5
-	 YBa+lfrHka7Dw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96CC03808236;
-	Fri,  4 Dec 2026 17:14:03 +0000 (UTC)
-Subject: Re: [GIT PULL] MM  hotfixes for 7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261203140116.163f7c5d1373ef130e16eeed@linux-foundation.org>
-References: <20261203140116.163f7c5d1373ef130e16eeed@linux-foundation.org>
-X-PR-Tracked-List-Id: <mm-commits.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261203140116.163f7c5d1373ef130e16eeed@linux-foundation.org>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm tags/mm-hotfixes-stable-2026-12-03-13-49
-X-PR-Tracked-Commit-Id: 858187069c7923cadd022db0fdbc563a57720287
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 92d2746e2e6169138918209a813a4dbc14eaa473
-Message-Id: <179640444205.1284963.17729143606065245678.pr-tracker-bot@kernel.org>
-Date: Fri, 04 Dec 2026 17:14:02 +0000
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-mm@kvack.org, mm-commits@vger.kernel.org, linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=K7gxk+lb;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CRySBF0K
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 608ED7A010C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 12:14:08 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Fri, 04 Dec 2026 12:14:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796404447;
+	 x=1796490847; bh=xwjURuJRzDSfaNR3nyo8LIobEkA35XDfntyi6/ZIHZw=; b=
+	K7gxk+lb/Ahuhzm4B0MLCbUbMhqDYYo6TG7Ps9cKs9AU/lGwhmrS7iASKayHRjiA
+	ZEWkboaEFvL3zEQyKjNaSVdIaUBEzyKeSTttUV7PiKHtfI/Kg80hlcDF4/BY6ZIn
+	mRN2jQ7gqK342DR8sd5sFbpNV+ys6bEzt6mu884rVyqHmUjUOLvr2AuH+HMHV/uh
+	UAp9tEZRttEaCToaIzfce0x6yroKkAuehhCVMKhEFR8R21sEqWWvSavOLzdjUeJl
+	RTbTOHqmoLgEvwl05ptluszpuN1o/0Gxq5IpmHGWHKbt0fKj74bUW8e3I8YIXFpN
+	haCRSJ6naZ7DsdaAlk44dw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796404447; x=
+	1796490847; bh=xwjURuJRzDSfaNR3nyo8LIobEkA35XDfntyi6/ZIHZw=; b=C
+	RySBF0KGLrvLFN34+Bo+ymQLwXwM05GQosPxOzKt7po8MBKc7YupcUd3Apsn7hSF
+	jBJZ+xjMjVInyFA63MYl+VAwYcV0Wmbnaubgr6vD4CBoqFEFlXYJZKhmewHkOPaG
+	qG4RANRnU4uGba7M8mgvZUpjhAHbDcbe6pIvdTPVir4NrvRafUJa+5ZPZscxScrX
+	Pcdt/xgsAQzmrgI9jbhfgExhvUZleoif+RrzoIyR9KJD4tvROxu8yPFKIiGEAIoC
+	HgKIr88Km3MCqaIGqvFk0/DS9VxqrU4l+fY2s+ptXYuWUlaXxL0QYrSWsSxyaXSI
+	SJABghMkEUmrAN3xq4/VA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796404447; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Nmek1XBTDJSVEI7w7gpG51eOxhiFL2wViwSN4c1NFByNI6X
+	AQjjlCsT9WghWqoPU1NbcqoPTzLPBoEAUzbVsruL0JE5KHJQ9cC2OZyc8ygXgPv+
+	OTGuDltysa5amPjzgmWRkf/LUQbpK49QT4KEvsvPChVoKweZbmCCSpaykMJRuZWw
+	NVvQ19G5vdaklwDuZ2ppCSCEcHgRugpAa0Csr3shCTrTz8yfn+wMJnzLg0UnKn4D
+	4szpQVNSWEJqz8modXjO13CMvRkfAYcSwJ30IC0gFk/qMd892DYBuTQHuBQHRr0v
+	8a0VUuhpVtLuegjJ8xbFsK7cYJ32tkE4x/gY4SQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:E+dxJruvJSHyJ/33JKB2Oc2j8AfKzLgUfKJa2vG6yD8=:50aX+NTneBBM4A465qHlnRhbqGvkqjxDfkz8Ht7GRvg=;
+X-ME-Sender: <xms:3vQSazY5wsbJUblppm9KnwD9ZCTFECYxEiUQD75fL9hUDMkGriNuQw>
+    <xme:3vQSa4ZX44qnPUGhdj6OS9CXZFQ1t1DOGu7qY2wukd9peqwWuESb-oiDVgUvPyvQW
+    wR9R8U25nUPLY1lV7ZmvIZ07DJuBgB157T6AsBm27h_9czeo6fJ6HQ>
+X-ME-Received: <xmr:3vQSawwRt9rz1CiWUC7GhmlCHJoUHOcbhMsyT5tOsicKOrsON6BobJaItrr0Vw>
+X-ME-Proxy-Cause: dmFkZTE8XhQQHu2knbaHjxXcs4jS+3Kg7fW5yNrXr8HjeE8uMC6D7YuZEbhgF0F9EpwDzY
+    hmJrcvnSWUKzq36ADFdX0CeYsIC9JqqZhEkWkAErmOkTy4+rVN7OEpjIRaFQwq6NSIfewo
+    OQa9bt7PA7yG4yb0ICDjrvVVQY/3yp78TPopN2Ww2+32yLhaAMn/ElceQr1J39PBFbI8Tx
+    IfyG0bhCiCACKnNi6R0luKTVo+8BZr7zU6PemhC1/Kl4r2lbIUpnOFkF+fk29fqR6+NANv
+    4kciumHEEtGkx1FMjZJF0WoWBsOdhzfCaYM5yTkDkot0tRNDQVTUVKJn+IDosqJakoc9KL
+    latQSD3HrAVfTJlUX7RqoM0IeRzG5hKKLCG0Dr6+gwVJilhWneBdDg6x8vPuizIOl8bJBF
+    jywLZHOH3+EbRAD6jr/sbYIQSM3UjwhSNxC5WffZppu6QUn5hl29frVbxBa4Y7dcXTJTog
+    RnYQ63Du2IBlgkCKmxN2h8hTwaT5eXVRo2CIZBa/r8yryPwh4MyJ4MtZZ2vPwSb61T3Fqk
+    eUMSxmwUbnsF4fsYzyNdP2Xu3tctSagauK/yIw329cZSGEImPhzzdb0rTVfuvRpjxdzVMS
+    +Bv3BHJNVJy9w958MnHbWYJ1iLv54BWi7b5tuCs7PqaBQQqaH88+Nyl3MOGQ
+X-ME-Proxy: <xmx:3vQSa8caxXpustIlxST1uWtDJH8uC2ZRcFoX6bDUL-Bck42ojXRVJw>
+    <xmx:3vQSa97y6SanveWdbi4jmKuWnp7aSXhXi9HZ9KNm5YdFtqbNWnDJDg>
+    <xmx:3vQSa5Ji8IxE6V_YNwrP8YBZKXctr8Lgr_wpRA-BlwiZa1MY-eMTcQ>
+    <xmx:3vQSa9xnz2y_J4VXCSvKtSHVY0mV1lZUSfIc9Up15xjwF7NIhz5vsQ>
+    <xmx:3_QSa_mOMJ8-VjIFjm9TGEn6VwP-7b4ODHmkg2j4PYCjVETmx2l_8y7p>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 12:14:05 -0500 (EST)
+Date: Fri, 4 Dec 2026 10:14:03 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Suyuan Wang <shyckless@gmail.com>
+Cc: tpearson@raptorengineering.com, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, alex@shazbot.org, maddy@linux.ibm.com
+Subject: Re: [PATCH v2] vfio/spapr: Check the whole IOVA range in
+ VFIO_IOMMU_MAP_DMA
+Message-ID: <20261204101403.6ab8973b@shazbot.org>
+In-Reply-To: <20261201205558.1318-1-shyckless@gmail.com>
+References: <20261201205558.1318-1-shyckless@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +126,120 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The pull request you sent on Thu, 3 Dec 2026 14:01:16 -0800:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm tags/mm-hotfixes-stable-2026-12-03-13-49
+LGTM.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/92d2746e2e6169138918209a813a4dbc14eaa473
+PowerPC folks, please ack the macro change.
 
-Thank you!
+Timothy, please review.  Thanks,
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Alex
+
+On Wed,  2 Dec 2026 04:55:58 +0800
+Suyuan Wang <shyckless@gmail.com> wrote:
+
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> VFIO_IOMMU_MAP_DMA checks the request with iommu_tce_put_param_check(),
+> which only checks one page against the DMA window:
+> 
+>     #define iommu_tce_put_param_check(tbl, ioba, gpa)          \
+>             (iommu_tce_check_ioba((tbl)->it_page_shift,        \
+>                             (tbl)->it_offset, (tbl)->it_size,  \
+>                             (ioba), 1) ||                      \
+> 
+> tce_iommu_ioctl() then maps the whole size:
+> 
+>     ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
+>     ...
+>     ret = tce_iommu_build(container, tbl,
+>                     param.iova >> tbl->it_page_shift,
+>                     param.vaddr,
+>                     param.size >> tbl->it_page_shift,
+>                     direction);
+> 
+> tce_iommu_build() and tce_iommu_build_v2() write one TCE per page,
+> entry + i for i up to the page count, and nothing below them checks the
+> index. On PowerNV, iommu_tce_xchg_no_kill() goes through pnv_tce_xchg()
+> to pnv_tce(), which for a single level table ends with
+> 
+>     return tmp + idx;
+> 
+> where tmp is it_base. So a mapping that starts inside the window and
+> runs past its end writes TCEs past the end of the table. Each of them
+> holds the host physical address of one of the caller's pages plus
+> permission bits. v2 also stores the caller's userspace addresses past
+> the end of it_userspace, through the same pnv_tce() lookup.
+> 
+> To get there the caller needs an enabled SPAPR TCE container with a
+> group attached and valid memory behind the whole range (preregistered
+> for v2), which is what QEMU sets up for device passthrough.
+> 
+> VFIO_IOMMU_UNMAP_DMA already checks the whole range, as
+> iommu_tce_clear_param_check() takes a page count. Give
+> iommu_tce_put_param_check() an npages argument too, and pass the number
+> of pages being mapped. tce_iommu_ioctl() is its only caller.
+> 
+> This relies on commit 0b271f7d7f5e ("powerpc/iommu: Fix the overflow
+> validation in iommu_tce_check_ioba"), before which
+> iommu_tce_check_ioba() ignored npages, so stable trees need that commit
+> too.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 5ffd229c0273 ("powerpc/vfio: Implement IOMMU driver for VFIO")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Compile tested only (powerpc64le, powernv_defconfig, W=1), I don't
+> have a PowerNV machine to try passthrough.
+> 
+> Changes in v2:
+> - Extend iommu_tce_put_param_check() with an npages argument instead
+>   of adding a second iommu_tce_check_ioba() call (Alex).
+> - Cc powerpc folks, the macro is in arch/powerpc/include/asm/iommu.h.
+> 
+> v1: https://lore.kernel.org/all/20261113-vfio-spapr-v1-1-e3107da71f5c@gmail.com/
+> ---
+>  arch/powerpc/include/asm/iommu.h    | 4 ++--
+>  drivers/vfio/vfio_iommu_spapr_tce.c | 3 ++-
+>  2 files changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/powerpc/include/asm/iommu.h b/arch/powerpc/include/asm/iommu.h
+> index eafdd63cd6c4..33583dfca9e8 100644
+> --- a/arch/powerpc/include/asm/iommu.h
+> +++ b/arch/powerpc/include/asm/iommu.h
+> @@ -306,10 +306,10 @@ extern int iommu_tce_check_gpa(unsigned long page_shift,
+>  		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
+>  				(tbl)->it_offset, (tbl)->it_size, \
+>  				(ioba), (npages)) || (tce_value))
+> -#define iommu_tce_put_param_check(tbl, ioba, gpa)                 \
+> +#define iommu_tce_put_param_check(tbl, ioba, gpa, npages)         \
+>  		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
+>  				(tbl)->it_offset, (tbl)->it_size, \
+> -				(ioba), 1) ||                     \
+> +				(ioba), (npages)) ||              \
+>  		iommu_tce_check_gpa((tbl)->it_page_shift, (gpa)))
+>  
+>  extern void iommu_flush_tce(struct iommu_table *tbl);
+> diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
+> index 1c0eec228cc6..f92db3c2f02d 100644
+> --- a/drivers/vfio/vfio_iommu_spapr_tce.c
+> +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
+> @@ -948,7 +948,8 @@ static long tce_iommu_ioctl(void *iommu_data,
+>  				return -EINVAL;
+>  		}
+>  
+> -		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
+> +		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr,
+> +				param.size >> tbl->it_page_shift);
+>  		if (ret)
+>  			return ret;
+>  
+
