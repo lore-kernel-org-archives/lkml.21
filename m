@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423391;
-	b=W2eMtfzllOnAU0fQwOgrUMkdfMbupv2huqQrCp7g3EFkwxMtIP0H3wV5+F+WFSKbzXkJ
-	 K/frSWAFPZbnzARzwTBjy6iHtRLPJOmbGmsO38i8EPitKV/2fAMZpb/CFgblrvu9yUM3E
-	 Sl+uS6GwPOMIEIpOeIWXMqKSEawC4nttz642ktGCuYB5Fs3d8a/OWnrnXb3mQr33znMA+
-	 WI39xRZ1SO45GLRQi2uHVVJu+7E4FCW2tccyDRFYVuFyi83aZXsAtHu3WLdbYlzwM6PwU
-	 LeBm9ixRt9oeBa7NPGkwAlz3kgrhFfewMLWiZvqu79RKwF6hXIr2dJpCSbfqpEPsADA==
+	t=1796423499;
+	b=fq0mONgDL0osEdMZwwi8JLn4zwG7c30E/NB+mBsWgNEXNHLMiDSxZYkQ1hYmQPno/Wzq
+	 GdFwIInyypo8mnCE1c80cf3YOSBNZo9uWQKnEDuQFBwyfvbsrlkUb8bzznZSNYOm2oyq/
+	 cUU4NxN5skcuVlvfEj2OIEt9aq457aWMMSfQm+7j5CPHxDR+0Hy+U1HHV97/6dLCP+3yk
+	 +L6+h+ZCI9JKzkhVTaFbpSvbnbpXAiK9fnccCaXVLWCABZiDnKWGck+0yrRUn1AqonqSy
+	 WkCUI2OHUP2Rhy1l1D+OFevNKMBDfHn7/rnZM2qu5GcYlYm5CD/queJEE6Q1ulXPs9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=0HIv0A2Wg2s1Q85IJ++4vHmP54K5CL/ZuBXnm7eDuSs=;
-	b=4pMWSGn8Dojk36vuxDmx3SgZ+bmSYc8EC0e9od8GCiemmDRBRX3iLy3afMSJyMDFj0+I
-	 ojAuVDm0Qw3ksc4XF13W152FmaTAUoMx8yJ2OMF9dfs4rDYzzMUrmGu4HRa4aSLG0OfGd
-	 +lsRu4EYtbaVxcwxQ8/032aBEowmeDTrEPpfgXoA15tTGY8Xy2iLDOp9ZxAxZafN38PhI
-	 esz88H8ChxeXiuKgeO/iyXL6oSNJJDTknZW6xRzr0zWAX1ATMd+Cg7kRAL5wShcAqN8jT
-	 xYwtXr8ifAthupOkBOWTQXzaV7jgusnkQmE5QFLXUX/cXOyESF+vdA2EdzhOUrGLjPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423499;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lhB9WoZDl1cQ3FabsE0Wrf+z0bbq8aOkc7jUhu/cKzU=;
+	b=k2ktqi9ZeykeEtUB0tm1Xh3PCshuztPvv8ZjNcCfIfuX0EcDp4nCx9GPZHABWCB5XqNU
+	 MYgfesuFZK8ACpXv4IFUhKQVB6NQIpo+S7SaEppKlleGk29giTfQgFHmxZRW4MxfYmoPy
+	 3geedwhwbCiRleQfRDWgwK9m0UvmRaSKSVTwaNBtphmwrb2qQ+JtrhlGdbMx6VrZXTBWj
+	 CGviJbuES/JINoRUJj0lrTGxkcOyQ1mmYtR7xfPxUYI6a5d0IIOAruYKCiWU9e5Qh0Rjs
+	 0HOvnr68YQQcDcuM5Tak0FJa35bfThyV2XTVNIKLbb8lQshQf52WYievKzzh6SeELEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfMl8lU7;
-	arc=none smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KMP0FRvk;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2A0606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 22:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A2A0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D332606A322;
+	Fri,  4 Dec 2026 22:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D332606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MfMl8lU7
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4d02cee5554so573919fac.3
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 14:29:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423390; x=1797028190; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0HIv0A2Wg2s1Q85IJ++4vHmP54K5CL/ZuBXnm7eDuSs=;
-        b=MfMl8lU7KQwXXlZx0EdCJ4vddNPudqAd/bAeyS6G+tcN9OiVyzjvY/S8s5zfIpojfO
-         MTMCb1XQR8Hgeo7YAPuVkGUEIhEWXNnkNsu9OHIWVtFUCiAIstZZJZYh/aqbM0LBpEyk
-         IIObJQ5dbHPxnZXDcb/cGoczWtq/tVMJrIySP6in1MnhbO+SMQBf9K5/qNk3TA7H/IMj
-         BsRkg3BNV4+DCzJ7SmojPgD2w9sRpLnqVqMvOSnqnN21XuZaXIff6LNQmGNNBbFYF5Dq
-         3NH53TUh1aAKJEneoL/P0QGFePfC4nwTHOxQLWRAQi7IKbpkZSnnX8sKtOoWkPSF3jAG
-         RXkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423390; x=1797028190;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=0HIv0A2Wg2s1Q85IJ++4vHmP54K5CL/ZuBXnm7eDuSs=;
-        b=cW6nBiRivSHRhUbXfZWHQfVzZLag/OTgmJSNsrOlruka0XKpNj/9XLoNHZ/fKPN799
-         qCzAEQ/I065JpgeQb3Bs0HE5wtlgpDy9SGI09o7JfkK1hI8nAfC3WtaiRMgoc7ski0dc
-         kEWAqway5DL5jisaZk/VZX8nENkhD82Z4mCNRQ5wrBx1eepSr0fhJ7vFXvRLnTvFM5Pd
-         tqpp/s2++7AaSGgOGO9HYg1vEkoe38fXzJN7ONzP9Bfequ5XOZGgWmWM/1s6i1Wy79Sm
-         RkdNuzOe3Ie0nyiTD5jHRMkMKW+rj3OWqY60Vkhoo3hwfrOe5Dq9ae91MshU2VFZugan
-         NQvA==
-X-Forwarded-Encrypted: i=1; AL+hErHyLoxSNOqTAkRHA5UNgnVo/99UAwWFHdUKEp58Qlyyhsuz/iXtujdFgcW6cWa6+O/SzMDNhadEwwXht6I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8BGbd7wySkC+igPGQjnuqEdgc50xXHkLB4kVh30qNsPVySumM
-	7zIDFs5MU4YpxHWFvHwP4ASmGzypINWyrfceRPDanyTkDXnTDfmkf//J
-X-Gm-Gg: AZFdTZfBuF+jFKXMvhxX+tyr0ec8P6RxkUHh3ksSqnCrJEZxrkttXOxrWVP7VGdVi7o
-	kttcqQoOzSzTwqx4fPFjTL2138JPIdXj+UG9xjTPsM31Iq65rnNytkUotsPArLjkCS5fkjoKS3l
-	l5Pttpz7OZCaLAaDcH3cSH0JktCqkyKLwbTe5uifiuO7IK+JfMhNR5mbMneqYI86QBbcFnTVTgK
-	u30eU9tKFr4P45/6bfrX7F6dtUFnl/x/hFEuB/EVNzPo26fGsppka3AvvRcwKBCTuc22N0/X5oZ
-	b8MF4uKe6NiqM1vtfBHfcJJkepVeLN3zjaJ1M1JVDjd6H2jEBpyjJozXgtqnrWaHBm7cnWRFli8
-	YHU7JNOTrFRls6TSFx+Io6TnF/F+UK2Uo+nz2NkylGc9xob+mrM5zPkjjqg5gwQ/XLb2idrtFUu
-	lufLXapcrNnwnvBmwO4aEPljUEPHOaAqCGUUyttTc5F4U1NPRsuLTN0DnzDp8Ireqkthr1fHL1T
-	g1uKFsoJGkRKg7FaR4rcC3QMFBTRWCXWv2ew7VFABHmcWAtrl1PasV6T+Xoofyc4KWi7Gf3jZe/
-	1PgRVEvcQmBg3x0WkayJ1FegXY9mNIJQbg49xubFgA/HkVIM145JdvqmTjbGb1V+fdeqv4nsFJG
-	g8VZikf2P8kr0+ipb1QSI4VaAlhoecikIVu6t3LABiku+Feyc+Maq29Kn6vUK11/pje5frvEa0Q
-	O5CkOJVt5NaRUM3iXVRN4495o0PsPtcUvkBdUUmCiEe9VRwdRh64Gz6g==
-X-Received: by 2002:a05:6871:3312:b0:49e:59ea:71f3 with SMTP id 586e51a60fabf-4e3d70f07c6mr2741778fac.40.1796423390214;
-        Fri, 04 Dec 2026 14:29:50 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3c097ada5sm2161356fac.12.2026.12.04.14.29.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:29:49 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 15:29:36 -0700
-Subject: [PATCH v3] mtd: take a reference when opening an unpartitioned
- master
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KMP0FRvk
+Received: from [IPV6:2a03:a780:1ab:100::816] (unknown [IPv6:2a03:a780:1ab:100::816])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 7028453404AA;
+	Fri, 04 Dec 2026 23:31:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796423496;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=lhB9WoZDl1cQ3FabsE0Wrf+z0bbq8aOkc7jUhu/cKzU=;
+	b=KMP0FRvkL9odhAgQgzBUeu8wdsc0sPMRINucgpw6sKwcpwoO1DXzSNH6kSa3fu2xZAdNfF
+	Dbi2V6SL/DYpXGZyaDnpBxkykBByIdCi6fCkH9akLXExDGZHArlgh3HRpcE8XN1IVcBo/q
+	sj/Pdog2wOs2SWF2/qXsuTbKHJh5oyk=
+Message-ID: <1fbe3a82-b7d2-43bc-a90a-73cb6f73f1c0@ixit.cz>
+Date: Fri, 4 Dec 2026 23:31:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,92 +60,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 5/5] arm64: dts: qcom: sdm845-google: Add STM FTS
+ touchscreen support
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Henrik Rydberg <rydberg@bitmath.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Petr Hodina <petr.hodina@protonmail.com>, linux-input@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20260925-stmfts5-v8-0-0fcf49e2c85f@ixit.cz>
+ <20260925-stmfts5-v8-5-0fcf49e2c85f@ixit.cz> <avKYaYOdaeSn2YoN@zenbook>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <avKYaYOdaeSn2YoN@zenbook>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-mtd-master-open-reference-v1-v3-1-8db0cbd1fe62@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPTW7DIBAF4KtErDuNofWPuuo9qi7G49eYqOAIq
- JUq8t07JJssUwkWj0Efj4vJSB7ZvO0uJmH12S9Rw8vTzsjM8QDyk2bjGtdZ2wyUf8bgC4UyUeB
- ckGg5IVLCFxKigFZLbMe+7SaZ8NoblU469efrKx+ft6zMEVIqXW+MnEFj4ihzPVJ9X3fEudTx7
- HNZ0u+15Wor879CuiwNvWWWQTo07fshsP9+liWYWmh1d6ZrHjOdmq04OOg/wf29uW3bH3VaH4d
- bAQAA
-X-Change-ID: 20261108-submit-mtd-master-open-reference-v1-a1b756dcde47
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
 
-With CONFIG_MTD_PARTITIONED_MASTER disabled, a flash device with no
-partitions still gets a /dev/mtdX node. Opening that node does not take
-a reference on the master MTD. If the driver unregisters the flash
-before the file is closed, the core can unregister the MTD device and
-its NVMEM provider while the file is still open.
+On 10/11/2026 05:12, Bjorn Andersson wrote:
+> On Fri, Sep 25, 2026 at 11:22:23PM +0200, David Heidelberg via B4 Relay wrote:
+>> From: Petr Hodina <petr.hodina@protonmail.com>
+>>
+>> Basic touchscreen connected to second i2c bus.
+>>
+>> Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>> Co-developed-by: David Heidelberg <david@ixit.cz>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++++++++-
+>>   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi  |  2 +-
+>>   2 files changed, 19 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> index fa89be500fb85..51c835dca43f1 100644
+>> --- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> @@ -21,17 +21,34 @@ &framebuffer0 {
+>>   	stride = <(1080 * 4)>;
+>>   };
+>>   
+>>   &i2c2 {
+>>   	clock-frequency = <1000000>;
+>>   
+>>   	status = "okay";
+>>   
+>> -	/* ST,FTS @ 49 */
+>> +	touchscreen@49 {
+>> +		compatible = "st,stmfts5";
+>> +		reg = <0x49>;
+>> +
+>> +		pinctrl-0 = <&touchscreen_irq_n>, <&touchscreen_reset>;
+>> +		pinctrl-names = "default";
+>> +
+>> +		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
+>> +
+>> +		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
+> 
+> It's not clear to me how this worked or when it started failing, but due
+> to a conflict with the reboot-mode binding dt-validate crashes when we
+> reach this property.
+> 
+> I opened a PR to handle it here:
+> https://github.com/devicetree-org/dt-schema/pull/212
 
-Take a master reference for a handle on the master and drop it when the
-handle is released. A handle on a partition still takes a master
-reference only when CONFIG_MTD_PARTITIONED_MASTER is enabled.
+Thank you,
 
-Fixes: 264725e35fbc ("mtd: Clean refcounting with MTD_PARTITIONED_MASTER")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes in v3:
-- Rebase on mtd/next after the module-reference ordering change in
-  __put_mtd_device().
-- Link to v2: https://patch.msgid.link/20261120-submit-mtd-master-open-reference-v1-v2-1-5c2e2ede4ea7@gmail.com
+I see !212 is merged, is this one ready to go?
 
-Changes in v2:
-- Clarify which handles take a master reference and what is released early.
-- Link to v1: https://patch.msgid.link/20261108-submit-mtd-master-open-reference-v1-v1-1-871aac8c6e05@gmail.com
----
- drivers/mtd/mtdcore.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Thanks
+David
 
-diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
-index 0d041892e173..7d3215e44671 100644
---- a/drivers/mtd/mtdcore.c
-+++ b/drivers/mtd/mtdcore.c
-@@ -1321,6 +1321,7 @@ EXPORT_SYMBOL_GPL(get_mtd_device);
- int __get_mtd_device(struct mtd_info *mtd)
- {
- 	struct mtd_info *master = mtd_get_master(mtd);
-+	bool master_ref = mtd == master || IS_ENABLED(CONFIG_MTD_PARTITIONED_MASTER);
- 	int err;
- 
- 	if (master->_get_device) {
-@@ -1341,7 +1342,7 @@ int __get_mtd_device(struct mtd_info *mtd)
- 		mtd = mtd->parent;
- 	}
- 
--	if (IS_ENABLED(CONFIG_MTD_PARTITIONED_MASTER))
-+	if (master_ref)
- 		kref_get(&master->refcnt);
- 
- 	return 0;
-@@ -1428,6 +1429,7 @@ void __put_mtd_device(struct mtd_info *mtd)
- 	struct mtd_info *master = mtd_get_master(mtd);
- 	/* master can be freed in _put_device */
- 	struct module *owner = master->owner;
-+	bool master_ref = mtd == master || IS_ENABLED(CONFIG_MTD_PARTITIONED_MASTER);
- 
- 	while (mtd) {
- 		/* kref_put() can relese mtd, so keep a reference mtd->parent */
-@@ -1438,7 +1440,7 @@ void __put_mtd_device(struct mtd_info *mtd)
- 		mtd = parent;
- 	}
- 
--	if (IS_ENABLED(CONFIG_MTD_PARTITIONED_MASTER))
-+	if (master_ref)
- 		kref_put(&master->refcnt, mtd_device_release);
- 
- 	/* must be the last use of master */
-
----
-base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/next
-change-id: 20261108-submit-mtd-master-open-reference-v1-a1b756dcde47
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+> 
+> Regards,
+> Bjorn
+> 
+>> +		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
+>> +
+>> +		avdd-supply = <&vreg_l19a_3p3>;
+>> +		vdd-supply = <&vreg_l14a_1p8>;
+>> +
+>> +		touchscreen-size-x = <1080>;
+>> +		touchscreen-size-y = <2160>;
+>> +	};
+>>   };
+>>   
+>>   &mdss_dsi0 {
+>>   	vdda-supply = <&vdda_mipi_dsi0_1p2>;
+>>   
+>>   	status = "okay";
+>>   
+>>   	panel@0 {
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> index f1379857e2742..6ae1973aa8ac7 100644
+>> --- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> @@ -504,17 +504,17 @@ firmware-pins {
+>>   
+>>   	touchscreen_reset: ts-reset-state {
+>>   		pins = "gpio99";
+>>   		function = "gpio";
+>>   		drive-strength = <8>;
+>>   		bias-pull-up;
+>>   	};
+>>   
+>> -	touchscreen_pins: ts-pins-gpio-state {
+>> +	touchscreen_irq_n: ts-irq-n-gpio-state {
+>>   		pins = "gpio125";
+>>   		function = "gpio";
+>>   		drive-strength = <2>;
+>>   		bias-disable;
+>>   	};
+>>   
+>>   	touchscreen_i2c_pins: qup-i2c2-gpio-state {
+>>   		pins = "gpio27", "gpio28";
+>>
+>> -- 
+>> 2.55.0
+>>
+>>
 
