@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796380082;
-	b=XBka7Z3/ryr1gIwsUJgnCP8OdSovyUXRSJF5KgnKDVB4JZ/ZXZl0+i9Oo20qQu8lO++W
-	 33ZTnpZ5FpuPo3fuIYFaQnZZZ5vAUdf3bx0rqHmne049h1kw7JBev/6V6PM/+nartgFEs
-	 8QqR/S0MjeGhlcYMMkh2kY9NFfjxwis7hZkvHdqN2FhbRe4vUFtWGkzh/CVKBjKd5gpJz
-	 mu/YzBVnl4khHqqLmVk3ZXRsqBjMwoHyQ6cHtwJgLtXPEhX8u5oPcm3NOxabzO5ooklZ2
-	 X32+7cQ/PXQuVH+khwca+uV5TV+ibTy76vQt6oZN1YSdfrYi+/F0QxfKdMaWzD2e/4Q==
+	t=1796380084;
+	b=A21lfzABZIvHQomrsGEfO6okLymNPnRqf3eUhNzony/7aD9DZWsFdLG88gu5ql94PARV
+	 2kWC5fxdDfkjiNq7F3XCAS8Au5iw52Ez7iUUoXPcKFwDnVaZkz9HCxu8AhuTEs69EBibV
+	 IFwWN3E4PbXfIrz+ydzcBSiOaYoiMQ5l4qDddu1lFW67VDPoPBU+wSLzT/vWZ1vtwAiMq
+	 XcVqxxYAibg/eSJGcz996any3FbhPYDZ7QxZI0ndidCiFQe1qkLeRKToCtTxHIOKJUApz
+	 jTsId1rscKMHpbg9pe2Wc5TEKieITLJHoQpVwOeVx+RUj8ymDRg2yW13LSC6c4uVq9A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380084;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EBMD0VgVfyfCBH37OJWL0zYZr7n0iyhWzu9mNuI0v4s=;
-	b=DEDNCUx0IPBqRxxBCUpFNpT2jZBwu3zev9IFJQIvyGXVp6Ntsx1kYeY2gFiu3tezyhrr
-	 BNoh2ZMxw2qSjOtU04bkFiMW2lTDknXPUqubEbOEBg+YnHcAcQp10LIXm47dAoQ03Q/rQ
-	 nutpDwq0J9SccBDiQv5gRGxEqss9UoXUAlFm3892YziHee3LqCmn4rKamB4ER+hQAFP+o
-	 lqvvag6efisC33r+O0PmFJowZp51TubuMPOl7MBIKhpNSNLz5ei24aNIrqT9tNXcpKM2l
-	 ZzdVhXPYYF/RY2HRL3vqvcVykeBtfm7KEzSbWMg34Tl15aZxqvl9l8OXJinckH2rAAA==
+	bh=7IFHJzJDaYIt80nLagVx8DC+AE/0UjAVqB9x8cbxIvg=;
+	b=sQt9FurmMs4gUldQppkHzST0TJm0PkM73E70biccBjs+miie9KrRCA3javEK4AhQ50dk
+	 iGgO/kLRIhUnb7Cncp/DFLCV753ZhlE4u/cwhv8sIFwlssNgt/NUoU8dVdZqOk0a87iBw
+	 2bPyXH0tF432863YgNUznfhpTLuVyH1QZHRyfVw80hT4PZL5ftN5wjWF4L9okwJnBunz/
+	 rYvuj1CpMbLefwALJRmRxJFkD5862gNHtsFSWV7xGvsBu0HcXTtJeFHoDts3deM6YBJns
+	 MG1PzTg+1sLC3qF4/BZAiS6fWBmNI6hiUfoO3aRQrg3QYhYH4w/6iR0CIqSg80sGvPg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAMwfaBv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SS3RiDjn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC03C606A32C;
-	Fri,  4 Dec 2026 10:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFCB606A32D;
+	Fri,  4 Dec 2026 10:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAMwfaBv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SS3RiDjn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796380082;
-	b=OzEsfAvUHvGo/za4/VXQEvpKzb4pSclqP8DZJ06KkFHbqNZn5orsooCNhYwnaOdaMXa4
-	 pD8TgtimYVUmd01/D8jbqidSG93+UZhuZ1ly3loq6AsGTVS7LvAw5lgzcFUV8OEtMerUm
-	 C5WuzIlWXAi07KnvZD93NVVwPKoT55+mE/YYiazWbi0jCwKW6H+yjZY5+tL2KVrbM/JS4
-	 gJKe6JlPWQcMjNdbsSiJe9l2ikeeS08ObaFqOAPwpV4R1M0Zl0ni/PdKd5kFIXEXYDKyW
-	 i1w1TFYYDrHcxYEgRhTuCooDaq/Ru3B50oy3BY2u96mINqB2GcGUTF4qGT6/3nMTv9Q==
+	t=1796380083;
+	b=bagr4xJg297Y4g8xF9W/Mwb35XawVwyiF2avdhQHAaGryJZh6WPOnzToFCVn3s6hOE2L
+	 qqcobFJ8ADeMbfHxCfwqDRbYETuhF/KnPEzkH8tiWcyNFgEkxYj+UwwUSO99qJf0BSvTp
+	 cwwO8GYtciZPsNTxT4ks+dqeJNCgl5+GwWGUl1DqjjpNDrGLxTbxsZU7R4LZA0myEAnLb
+	 pIQPDdvGE7l7V2B2RS8tY1CVR1U1Kfobtuc4WMlVA2+HmCzaXcrByYaghMI6tgWNFxOIk
+	 x9J/j1+yIRFqeAXok1P3jFLfwgc5BaIJl4WBQKhvgJDdSf/wCysOJ3f+6/Tdugf79yA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796380082;
+	c=relaxed/relaxed; t=1796380083;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EBMD0VgVfyfCBH37OJWL0zYZr7n0iyhWzu9mNuI0v4s=;
-	b=Az7fXUkNIcEZ8akqfDzikFDvTr9Xme6Kmg7zkfARZgWAuZnMsZ9XmSFsx+zh8detyiiB
-	 052asbingSyAUuU/dxNUUjJ71EE+V1Us/ZKJqdoXsQPO7T2BR6RUk9baRq/MJeGP+XFAD
-	 zhzyObH/sCrYvdFHJAj/ygX6+yZdPoUA+ZelVopNLhJE4yjp11ypckqEyG5kiW/truJMF
-	 NUCHdXdmElaeHTpQKMBDxBR340rb7zjxgwbfcut/Md5ALXJV6n3jT5dh+OIudA8mpD8pm
-	 cDZMIEOuCVz0JIrlJGByb65xYW10CSFmcUwl8N0E2Du7+B/KsdYFMEntoitKXNKoFbg==
+	bh=7IFHJzJDaYIt80nLagVx8DC+AE/0UjAVqB9x8cbxIvg=;
+	b=t7i6dQTz8q0W61EXaM4saeHacqcs1wepXPzhgm/kkmUM9s48pGjTYWpAv1w536BjgtzI
+	 Ngcfl+w/EfDm/DvZ/YfdWVjvV+91yCZSDWgiGZkWL/b8Hi2EDcs6tR2f5Tc7N8Ed1rPHR
+	 oRvesJj2t3X+NyhbNtjCEP027RO5cf67ihTxNgI8jV0KwvgB3ZZGbKwQ3Ymhxmr/zshGX
+	 gfgcop5SGy4Go43WGARZLsSzvoc52VkNOb/oAeQikFAcdQYwRqAd1w65U1brNXDxOdoKf
+	 ZheX546Y8l21sR7zYeB+qMMC/qQ4WBIViXQbdoNcrKiZMm2tGtgXC1YZSxD02NJqwZA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0C8EE1F000CE;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2FFE41F0092C;
 	Fri,  4 Dec 2026 10:28:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380082;
-	bh=EBMD0VgVfyfCBH37OJWL0zYZr7n0iyhWzu9mNuI0v4s=;
+	s=k20260515; t=1796380083;
+	bh=7IFHJzJDaYIt80nLagVx8DC+AE/0UjAVqB9x8cbxIvg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QAMwfaBv7YeOgOjuKT0BrXDo4AuqWakMfFjfEDYOZaFAI2ypz8l1x7Jfp6OhamGOa
-	 rVmhaqho5pRGMN4DCvm7uJk7f11Om8NUoSDdmMCZTSWy0ekoSwmAPOcrKdSUOuO+Ah
-	 lmdrJW0HqeZd43PID0FxpnQJdjB++QgzmGDSUB+AWMix4zyD3/XMBJNf1pHHiSqyuW
-	 fkeKeqt/C0B4JeoDd5pFUeiOuLz1mPMRXMJwmO/MdRlS9sxHKd7vAoeMiz0+MQ4COF
-	 Pc1va03eY8nSuyZR6kfcDXw8aOLPdDlule5nN7Qg437Unciv9daIZRP4OA31bN7x13
-	 9VTC5D88plU/Q==
+	b=SS3RiDjnr38nZldBpf6YOoQlC70oPl2msztgdJRA9SpzllGfod0OAUP8I4juosGJ7
+	 A7QdZo6FW8EmhZ0O0DYVWlRmtTqnLcXuLPnTNCBcQttPKUaOiss6dY82zjapBm8Gm6
+	 vyQv78a8/psvfMfyE754R29Q/XO7h8nnlLRvhSj27T8a7I1IaQvwhtJaVs3XhT2zLd
+	 A+hFz6R9bcGsL0rBRGcoeLI4o7vbM6LyqXZzYwnnr/nvgKN/1Lp2iEfQQAe+7PSfOY
+	 gKprQpo6nXjZe4gqj4RiuoALeUTWEpOP9ekJgVjE6pHPtjJk9OQsEOXJtk5j5FZoDR
+	 eKSbVKUEpHFHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C3924DA24;
+	by lkml.kernel.org (Postfix) with ESMTP id B18C04DA28;
 	Fri,  4 Dec 2026 10:28:01 +0000 (UTC)
 From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 11:27:59 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add Xiaomi 13 Ultra
+Date: Fri, 04 Dec 2026 11:28:00 +0100
+Subject: [PATCH 2/2] arm64: dts: qcom: Add Xiaomi 13 Ultra
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-upstream-ishtar-dts-v1-1-b11242304cd1@gmail.com>
+Message-Id: <20261204-upstream-ishtar-dts-v1-2-b11242304cd1@gmail.com>
 References: <20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com>
 In-Reply-To: <20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -93,11 +93,11 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Zhongyuan Zhang <zhongyuan026@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380080; l=804;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796380080; l=22616;
  i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=v3qJ1WByC/kY8wIiRsKQGFV1Zuh9GEulG6EkQX9Ka4U=;
- b=Zfd0STLDgqUhJpRr/tHZKyH+QNC6rF3aDEycuUWpx9zuqqcSUuikUHj+jdsZu7Xhvj/cFp53i
- KeT/SvKiJFxC7JxD3I4NcuI9SIKKrJuqP11HWtFD4sWlL54ZNvh7ZuT
+ bh=b16teL2ACwOWq/3Rh7F2hM2pl8rEuPFURAHUQz+j7bM=;
+ b=wb7ogt2sP3PFSGYipEoru98orRZXrNj2XsEQD6JGj1NMdzKfxvFfpkQ8IOOgf0ToEUQfZpDXo
+ gawUAKai7DnAXFREu6HG7HGUgQOw6Oib9lPV3G8GiFY3Aw1MCLMODqM
 X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
  pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
 X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
@@ -108,27 +108,874 @@ Content-Transfer-Encoding: 7bit
 
 From: Zhongyuan Zhang <zhongyuan026@gmail.com>
 
-Document the compatible for the Xiaomi 13 Ultra (codename ishtar), a
-phone based on the Snapdragon 8 Gen 2 (SM8550).
+Add a device tree for the Xiaomi 13 Ultra (codename ishtar), a phone
+based on the Snapdragon 8 Gen 2 (SM8550).
+
+Described hardware: UFS storage, USB-C through pmic_glink (dual role,
+FSA4480 SBU mux), power and volume keys, GPU, ADSP, the WCN7850 with
+Wi-Fi on PCIe and Bluetooth on UART, and the bootloader framebuffer.
+The board values (regulators, GPIOs, reserved memory) come from the
+device tree of the phone's own firmware.
+
+The display clock controller is disabled so that the bootloader keeps
+driving the framebuffer; with it enabled, the display goes dark as
+soon as its unused clocks are turned off. Only one PM8010 is
+populated, and the second one is disabled together with its thermal
+zone.
+
+Tested on hardware: booted from RAM on top of next-20261203, with the
+default kernel command line. Verified: UFS (all LUNs and partitions
+enumerate), the framebuffer console, power and volume keys, ADSP
+(firmware boots; the battery, USB power supply and UCSI port appear
+through pmic_glink), USB peripheral mode, GPU (firmware loads, render
+node present), Bluetooth (firmware loads; discovery works once a public
+address is set) and Wi-Fi (scans and connects, with the ath12k rfkill
+change posted separately).
+
+The display panel, touchscreen, audio, cameras, modem and the other
+remoteprocs are not described yet.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/Makefile                 |   1 +
+ arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 816 ++++++++++++++++++++++
+ 2 files changed, 817 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index badf99e92d32..28ca989c71aa 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1225,6 +1225,7 @@ properties:
-               - samsung,gts9wifi
-               - samsung,q5q
-               - sony,pdx234
-+              - xiaomi,ishtar
-           - const: qcom,sm8550
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 38baa0d88b4d..530d09b52fd4 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -497,6 +497,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8550-qrd.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8550-samsung-gts9wifi.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8550-samsung-q5q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8550-sony-xperia-yodo-pdx234.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8550-xiaomi-ishtar.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8650-ayaneo-pocket-s2.dtb
  
-       - items:
+ sm8650-hdk-display-card-dtbs	:= sm8650-hdk.dtb sm8650-hdk-display-card.dtbo
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
+new file mode 100644
+index 000000000000..29260a2145d7
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
+@@ -0,0 +1,816 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026, Zhongyuan Zhang <zhongyuan026@gmail.com>
++ */
++
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++#include "sm8550.dtsi"
++#include "pm8010.dtsi"
++#include "pm8550.dtsi"
++#include "pm8550b.dtsi"
++#define PMK8550VE_SID 5
++#include "pm8550ve.dtsi"
++#include "pm8550vs.dtsi"
++#include "pmk8550.dtsi"
++#include "pmr735d_a.dtsi"
++
++/ {
++	model = "Xiaomi 13 Ultra";
++	compatible = "xiaomi,ishtar", "qcom,sm8550";
++	chassis-type = "handset";
++
++	aliases {
++		serial1 = &uart14;
++	};
++
++	chosen {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		framebuffer@b8000000 {
++			compatible = "simple-framebuffer";
++			reg = <0x0 0xb8000000 0x0 0x1194000>;
++			width = <1440>;
++			height = <3200>;
++			stride = <(1440 * 4)>;
++			format = "a8r8g8b8";
++			clocks = <&gcc GCC_DISP_HF_AXI_CLK>;
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		pinctrl-0 = <&volume_up_n>;
++		pinctrl-names = "default";
++
++		key-volume-up {
++			label = "Volume Up";
++			linux,code = <KEY_VOLUMEUP>;
++			gpios = <&pm8550_gpios 6 GPIO_ACTIVE_LOW>;
++			debounce-interval = <15>;
++			linux,can-disable;
++			wakeup-source;
++		};
++	};
++
++	pmic-glink {
++		compatible = "qcom,sm8550-pmic-glink", "qcom,pmic-glink";
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		connector@0 {
++			compatible = "usb-c-connector";
++			reg = <0>;
++			power-role = "dual";
++			data-role = "dual";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					pmic_glink_hs_in: endpoint {
++						remote-endpoint = <&usb_1_dwc3_hs>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					pmic_glink_ss_in: endpoint {
++						remote-endpoint = <&usb_dp_qmpphy_out>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					pmic_glink_sbu: endpoint {
++						remote-endpoint = <&fsa4480_sbu_mux>;
++					};
++				};
++			};
++		};
++	};
++
++	reserved-memory {
++		xbl_ramdump_mem: xbl-ramdump-region@81200000 {
++			reg = <0x0 0x81200000 0x0 0x280000>;
++			no-map;
++		};
++
++		aop_image_mem: aop-image-region@81c00000 {
++			reg = <0x0 0x81c00000 0x0 0x60000>;
++			no-map;
++		};
++
++		dump_display_mem: dump-display-region@a4a80000 {
++			reg = <0x0 0xa4a80000 0x0 0x800>;
++			no-map;
++		};
++
++		/*
++		 * The bootloader will only keep display hardware enabled
++		 * if this memory region is named exactly 'splash_region'
++		 */
++		splash-region@b8000000 {
++			reg = <0x0 0xb8000000 0x0 0x2b00000>;
++			no-map;
++		};
++
++		llcc_lpi_mem: llcc-lpi-region@ff800000 {
++			reg = <0x0 0xff800000 0x0 0x600000>;
++			no-map;
++		};
++	};
++
++	thermal-zones {
++		/delete-node/ pm8010-n-thermal;
++	};
++
++	vph_pwr: vph-pwr-regulator {
++		compatible = "regulator-fixed";
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	wcn7850-pmu {
++		compatible = "qcom,wcn7850-pmu";
++
++		pinctrl-0 = <&wlan_en>, <&bt_default>, <&pmk8550_sleep_clk>;
++		pinctrl-names = "default";
++
++		wlan-enable-gpios = <&tlmm 80 GPIO_ACTIVE_HIGH>;
++		bt-enable-gpios = <&tlmm 81 GPIO_ACTIVE_HIGH>;
++
++		vdd-supply = <&vreg_s5g_0p8>;
++		vddio-supply = <&vreg_l15b_1p8>;
++		vddaon-supply = <&vreg_s2g_0p8>;
++		vdddig-supply = <&vreg_s4e_0p9>;
++		vddrfa1p2-supply = <&vreg_s4g_1p3>;
++		vddrfa1p8-supply = <&vreg_s6g_1p8>;
++
++		regulators {
++			vreg_pmu_rfa_cmn: ldo0 {
++				regulator-name = "vreg_pmu_rfa_cmn";
++			};
++
++			vreg_pmu_aon_0p59: ldo1 {
++				regulator-name = "vreg_pmu_aon_0p59";
++			};
++
++			vreg_pmu_wlcx_0p8: ldo2 {
++				regulator-name = "vreg_pmu_wlcx_0p8";
++			};
++
++			vreg_pmu_wlmx_0p85: ldo3 {
++				regulator-name = "vreg_pmu_wlmx_0p85";
++			};
++
++			vreg_pmu_btcmx_0p85: ldo4 {
++				regulator-name = "vreg_pmu_btcmx_0p85";
++			};
++
++			vreg_pmu_rfa_0p8: ldo5 {
++				regulator-name = "vreg_pmu_rfa_0p8";
++			};
++
++			vreg_pmu_rfa_1p2: ldo6 {
++				regulator-name = "vreg_pmu_rfa_1p2";
++			};
++
++			vreg_pmu_rfa_1p8: ldo7 {
++				regulator-name = "vreg_pmu_rfa_1p8";
++			};
++
++			vreg_pmu_pcie_0p9: ldo8 {
++				regulator-name = "vreg_pmu_pcie_0p9";
++			};
++
++			vreg_pmu_pcie_1p8: ldo9 {
++				regulator-name = "vreg_pmu_pcie_1p8";
++			};
++		};
++	};
++};
++
++&adspslpi_mem {
++	reg = <0x0 0x9ea00000 0x0 0x4680000>;
++};
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8550-rpmh-regulators";
++		qcom,pmic-id = "b";
++
++		vdd-bob1-supply = <&vph_pwr>;
++		vdd-bob2-supply = <&vph_pwr>;
++		vdd-l1-l4-l10-supply = <&vreg_s6g_1p8>;
++		vdd-l2-l13-l14-supply = <&vreg_bob1>;
++		vdd-l3-supply = <&vreg_s4g_1p3>;
++		vdd-l5-l16-supply = <&vreg_bob1>;
++		vdd-l6-l7-supply = <&vreg_bob1>;
++		vdd-l8-l9-supply = <&vreg_bob1>;
++		vdd-l11-supply = <&vreg_s4g_1p3>;
++		vdd-l12-supply = <&vreg_s6g_1p8>;
++		vdd-l15-supply = <&vreg_s6g_1p8>;
++		vdd-l17-supply = <&vreg_bob2>;
++
++		vreg_bob1: bob1 {
++			regulator-name = "vreg_bob1";
++			regulator-min-microvolt = <3600000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_bob2: bob2 {
++			regulator-name = "vreg_bob2";
++			regulator-min-microvolt = <2720000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1b_1p8: ldo1 {
++			regulator-name = "vreg_l1b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2b_3p0: ldo2 {
++			regulator-name = "vreg_l2b_3p0";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4b_1p8: ldo4 {
++			regulator-name = "vreg_l4b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l5b_3p1: ldo5 {
++			regulator-name = "vreg_l5b_3p1";
++			regulator-min-microvolt = <3104000>;
++			regulator-max-microvolt = <3104000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6b_1p8: ldo6 {
++			regulator-name = "vreg_l6b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7b_1p8: ldo7 {
++			regulator-name = "vreg_l7b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8b_1p8: ldo8 {
++			regulator-name = "vreg_l8b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9b_2p9: ldo9 {
++			regulator-name = "vreg_l9b_2p9";
++			regulator-min-microvolt = <2960000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l11b_1p2: ldo11 {
++			regulator-name = "vreg_l11b_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12b_1p8: ldo12 {
++			regulator-name = "vreg_l12b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13b_3p0: ldo13 {
++			regulator-name = "vreg_l13b_3p0";
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l14b_3p2: ldo14 {
++			regulator-name = "vreg_l14b_3p2";
++			regulator-min-microvolt = <3200000>;
++			regulator-max-microvolt = <3200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l15b_1p8: ldo15 {
++			regulator-name = "vreg_l15b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l16b_2p8: ldo16 {
++			regulator-name = "vreg_l16b_2p8";
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l17b_2p5: ldo17 {
++			regulator-name = "vreg_l17b_2p5";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <2504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "c";
++
++		vdd-l3-supply = <&vreg_s4e_0p9>;
++
++		vreg_l3c_0p9: ldo3 {
++			regulator-name = "vreg_l3c_0p9";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "d";
++
++		vdd-l1-supply = <&vreg_s4e_0p9>;
++
++		vreg_l1d_0p88: ldo1 {
++			regulator-name = "vreg_l1d_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-3 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "e";
++
++		vdd-l1-supply = <&vreg_s4e_0p9>;
++		vdd-l2-supply = <&vreg_s4e_0p9>;
++		vdd-l3-supply = <&vreg_s4g_1p3>;
++		vdd-s4-supply = <&vph_pwr>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		vreg_s4e_0p9: smps4 {
++			regulator-name = "vreg_s4e_0p9";
++			regulator-min-microvolt = <904000>;
++			regulator-max-microvolt = <984000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s5e_1p1: smps5 {
++			regulator-name = "vreg_s5e_1p1";
++			regulator-min-microvolt = <1080000>;
++			regulator-max-microvolt = <1120000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1e_0p88: ldo1 {
++			regulator-name = "vreg_l1e_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2e_0p9: ldo2 {
++			regulator-name = "vreg_l2e_0p9";
++			regulator-min-microvolt = <904000>;
++			regulator-max-microvolt = <970000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3e_1p2: ldo3 {
++			regulator-name = "vreg_l3e_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-4 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++		qcom,pmic-id = "f";
++
++		vdd-l1-supply = <&vreg_s4e_0p9>;
++		vdd-l2-supply = <&vreg_s4e_0p9>;
++		vdd-l3-supply = <&vreg_s4e_0p9>;
++		vdd-s4-supply = <&vph_pwr>;
++
++		vreg_s4f_0p5: smps4 {
++			regulator-name = "vreg_s4f_0p5";
++			regulator-min-microvolt = <500000>;
++			regulator-max-microvolt = <700000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1f_0p9: ldo1 {
++			regulator-name = "vreg_l1f_0p9";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2f_0p88: ldo2 {
++			regulator-name = "vreg_l2f_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3f_0p9: ldo3 {
++			regulator-name = "vreg_l3f_0p9";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-5 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++		qcom,pmic-id = "g";
++
++		vdd-l1-supply = <&vreg_s4g_1p3>;
++		vdd-l2-supply = <&vreg_s4g_1p3>;
++		vdd-l3-supply = <&vreg_s4g_1p3>;
++		vdd-s1-supply = <&vph_pwr>;
++		vdd-s2-supply = <&vph_pwr>;
++		vdd-s4-supply = <&vph_pwr>;
++		vdd-s5-supply = <&vph_pwr>;
++		vdd-s6-supply = <&vph_pwr>;
++
++		vreg_s1g_1p2: smps1 {
++			regulator-name = "vreg_s1g_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1300000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s2g_0p8: smps2 {
++			regulator-name = "vreg_s2g_0p8";
++			regulator-min-microvolt = <800000>;
++			regulator-max-microvolt = <1000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		/* No SMPS3 on this board: cmd-db has no resource for it */
++
++		vreg_s4g_1p3: smps4 {
++			regulator-name = "vreg_s4g_1p3";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1352000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s5g_0p8: smps5 {
++			regulator-name = "vreg_s5g_0p8";
++			regulator-min-microvolt = <500000>;
++			regulator-max-microvolt = <1004000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s6g_1p8: smps6 {
++			regulator-name = "vreg_s6g_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1g_1p2: ldo1 {
++			regulator-name = "vreg_l1g_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2g_1p2: ldo2 {
++			regulator-name = "vreg_l2g_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3g_1p2: ldo3 {
++			regulator-name = "vreg_l3g_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-6 {
++		compatible = "qcom,pm8010-rpmh-regulators";
++		qcom,pmic-id = "m";
++
++		vdd-l1-l2-supply = <&vreg_s4g_1p3>;
++		vdd-l3-l4-supply = <&vreg_bob2>;
++		vdd-l5-supply = <&vreg_s6g_1p8>;
++		vdd-l6-supply = <&vreg_s6g_1p8>;
++		vdd-l7-supply = <&vreg_bob1>;
++
++		vreg_l1m_1p056: ldo1 {
++			regulator-name = "vreg_l1m_1p056";
++			regulator-min-microvolt = <1056000>;
++			regulator-max-microvolt = <1056000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2m_1p056: ldo2 {
++			regulator-name = "vreg_l2m_1p056";
++			regulator-min-microvolt = <1056000>;
++			regulator-max-microvolt = <1056000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3m_2p8: ldo3 {
++			regulator-name = "vreg_l3m_2p8";
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4m_2p8: ldo4 {
++			regulator-name = "vreg_l4m_2p8";
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l5m_1p8: ldo5 {
++			regulator-name = "vreg_l5m_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6m_3p2: ldo6 {
++			regulator-name = "vreg_l6m_3p2";
++			regulator-min-microvolt = <3200000>;
++			regulator-max-microvolt = <3200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7m_2p9: ldo7 {
++			regulator-name = "vreg_l7m_2p9";
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2904000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++/* Keep the bootloader-initialised display clocks for simple-framebuffer */
++&dispcc {
++	status = "disabled";
++};
++
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	firmware-name = "qcom/sm8550/Xiaomi/ishtar/a740_zap.mbn";
++};
++
++&i2c_hub_2 {
++	clock-frequency = <400000>;
++
++	status = "okay";
++
++	typec-mux@42 {
++		compatible = "fcs,fsa4480";
++		reg = <0x42>;
++
++		mode-switch;
++		orientation-switch;
++
++		port {
++			fsa4480_sbu_mux: endpoint {
++				remote-endpoint = <&pmic_glink_sbu>;
++			};
++		};
++	};
++};
++
++&i2c_master_hub_0 {
++	status = "okay";
++};
++
++&pcie0 {
++	pinctrl-0 = <&pcie0_default_state>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&pcie0_phy {
++	vdda-phy-supply = <&vreg_l1e_0p88>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
++
++	status = "okay";
++};
++
++&pcie0_port0 {
++	reset-gpios = <&tlmm 94 GPIO_ACTIVE_LOW>;
++	wake-gpios = <&tlmm 96 GPIO_ACTIVE_LOW>;
++
++	wifi@0 {
++		compatible = "pci17cb,1107";
++		reg = <0x10000 0x0 0x0 0x0 0x0>;
++
++		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
++		vddaon-supply = <&vreg_pmu_aon_0p59>;
++		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
++		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
++		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
++		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
++		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
++		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
++		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
++	};
++};
++
++/* The second PM8010 is not populated on this board */
++&pm8010_n {
++	status = "disabled";
++};
++
++&pm8550_gpios {
++	volume_up_n: volume-up-n-state {
++		pins = "gpio6";
++		function = "normal";
++		power-source = <1>;
++		bias-pull-up;
++		input-enable;
++	};
++};
++
++&pm8550b_eusb2_repeater {
++	vdd18-supply = <&vreg_l15b_1p8>;
++	vdd3-supply = <&vreg_l5b_3p1>;
++};
++
++&pmk8550_gpios {
++	pmk8550_sleep_clk: sleep-clk-state {
++		pins = "gpio3";
++		function = "func1";
++		input-disable;
++		output-enable;
++		bias-disable;
++		power-source = <0>;
++	};
++};
++
++&pon_pwrkey {
++	status = "okay";
++};
++
++&pon_resin {
++	linux,code = <KEY_VOLUMEDOWN>;
++
++	status = "okay";
++};
++
++&qupv3_id_1 {
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/sm8550/Xiaomi/ishtar/adsp.mbn",
++			"qcom/sm8550/Xiaomi/ishtar/adsp_dtb.mbn";
++
++	status = "okay";
++};
++
++&sleep_clk {
++	clock-frequency = <32000>;
++};
++
++&tlmm {
++	gpio-reserved-ranges = <32 8>;
++
++	bt_default: bt-default-state {
++		bt-en-pins {
++			pins = "gpio81";
++			function = "gpio";
++			drive-strength = <16>;
++			bias-disable;
++		};
++
++		sw-ctrl-pins {
++			pins = "gpio82";
++			function = "gpio";
++			bias-pull-down;
++		};
++	};
++
++	wlan_en: wlan-en-state {
++		pins = "gpio80";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-pull-down;
++	};
++};
++
++&uart14 {
++	status = "okay";
++
++	bluetooth {
++		compatible = "qcom,wcn7850-bt";
++
++		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
++		vddaon-supply = <&vreg_pmu_aon_0p59>;
++		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
++		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
++		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
++		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
++		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
++
++		max-speed = <3200000>;
++	};
++};
++
++&ufs_mem_hc {
++	reset-gpios = <&tlmm 210 GPIO_ACTIVE_LOW>;
++
++	vcc-supply = <&vreg_l17b_2p5>;
++	vcc-max-microamp = <1300000>;
++	vccq-supply = <&vreg_l1g_1p2>;
++	vccq-max-microamp = <1200000>;
++	vdd-hba-supply = <&vreg_l3g_1p2>;
++
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l1d_0p88>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
++
++	status = "okay";
++};
++
++&usb_1 {
++	status = "okay";
++};
++
++&usb_1_dwc3_hs {
++	remote-endpoint = <&pmic_glink_hs_in>;
++};
++
++&usb_1_hsphy {
++	vdd-supply = <&vreg_l1e_0p88>;
++	vdda12-supply = <&vreg_l3e_1p2>;
++
++	phys = <&pm8550b_eusb2_repeater>;
++
++	status = "okay";
++};
++
++&usb_dp_qmpphy {
++	vdda-phy-supply = <&vreg_l3f_0p9>;
++	vdda-pll-supply = <&vreg_l3e_1p2>;
++
++	status = "okay";
++};
++
++&usb_dp_qmpphy_out {
++	remote-endpoint = <&pmic_glink_ss_in>;
++};
++
++&xo_board {
++	clock-frequency = <76800000>;
++};
 
 -- 
 2.56.0
