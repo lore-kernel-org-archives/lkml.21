@@ -1,69 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427421;
-	b=D7N53R1sYHM0mZ7UKwxKl3oExDQUPF563MRa4YtxbjDfNW826hKwLJM467YXJfl5lPTc
-	 KCh+i7hunmGUW1M4d7HN5lYhpzc8GM1/MVaz4b6ejgrfdg5DMfPikZzsct2JZy1Y92r/E
-	 Qb5gDZmXjIOsfQ2s14W72Yb9bB3tvXlTShxfhn3wgMeHEuZ5SPwCu3RXMRubtpGLCv7wA
-	 jMZuNVdVcfmI7nUNnCF8k8mFQ98JCjWiZKUE1gI8mfEFzB7ymFcNHBSV7OzxhQO30P2K0
-	 vYH08V16VaL1AMCUo/CB7gzMG700xdgreHSpF1TvpCXE12kFVR/mV1cfapzwGlVDshw==
+	t=1796427436;
+	b=iuJmyx44+WcN7T+WTyJyosyED3Dyy2cxmhzYz3p0M56eYWsqdAyoQ+1umATZQ78e0yxE
+	 8wkzPbQDtX9+242XJZueVAaOSTmmyt0KEsT4LN77Zp4wYCMS9oAhLVRqD7YZpfsf0W7he
+	 NgWKrjfHrrENXqc95TH+Oad20uQx9a3LcroiMXyhAD+QeuD6OO53XKshZQsyNz087j1Qy
+	 w8pOktpq0ogQ604fvPf5GAGMdIf0Y/KqEPNVlgfOnNSgb+rU119JMJR1rsI9j/H7NEmk5
+	 qVjdcMyUhIJSv4uAMdJj/qvtuSyxy0UXBiL1J7XiKoDtjSnSX6c2TT97yqbi0I2JPwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
-	b=aRkX/sTM1Y7ximBdEzjnmraob54VgQxsK5XGbY3EMVhkWEKF6NBG3hDRUshl269Wzz2h
-	 5UlEw9rs3wsHOKraUpAgCAVUfTkeUuLODrtX9ySDZ4T35pYVeYfrDmRIJSz3SxnYQGPE4
-	 0e7G1qg5zlT24k5l8j0pUT/ArluJ6tK5wmveffCO7TVZNQMLy+8DxX6PSja1EKq6fLtDE
-	 92sV4Bb7EtlvkB5EZCup7xJfnI53gUPnSSzpRlQuhoDyeCrQHPr8FREyyUL3yzywoxDPp
-	 ursCOkBGLLPmIC/7WJdHRW7sODbgD3oH2YKGYJUJHrawbb7yzIS/XAq2gHtav+4knOw==
+	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
+	b=s2w+wXKLJbeKUciGmN2ErxIcpMCmNiK5nUJ7udgWiXetmrKe7ZMaLFimn0IzuyWloE3j
+	 nM+YFon71jW5hnDn6t5dEcnX+qk8l0+20ORsSWEiM+6TCQNJEEhlAVdoQsoelgGMci1lr
+	 XbdQSx1cEj0iA61P8Aalv+73+G63d6v+x/k7KKq92EsNfamWZwk7pEhRTR3C1PStvdEIU
+	 ZaS97hRotdm85uLix+voiDjbPCU094hVKJp95fPypo3yF6TBXC+QmJoqVUE+POjDRlOA3
+	 gxpWBdl+K2sS7/+xalEZg8E+At1kOkboPs/2SMSt1BB1YRTFFZwIJ/sD52uwBp6gjYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxjE5/P1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHGY9IPs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C803B606A333;
-	Fri,  4 Dec 2026 23:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31B960A3819;
+	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxjE5/P1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A71F00A1E;
-	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHGY9IPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A381F00A12;
+	Fri,  4 Dec 2026 23:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427421;
-	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
+	s=k20260515; t=1796427436;
+	bh=twrtOfMe4P5OY/FRh9QwNXhlFrTZSRrR0fHoDLsAev4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxjE5/P18wETJ2jTZ+BrueZdgp4VEqL08CO3jBbAwAoL+CGhGWZNhmOw1KTQbTH9/
-	 ptqMXKopTxFDW0MhNKqiz58RHWLwbD6+7hCMnhbY8HVin6axh6wiNsCGnehPEcagW2
-	 d+S+UJ+dxe0kkpzIhmrPpVsxvGn9I+5a3uhZZWkhm8XNkrlj4JeiUlzakb5+Ij0bBj
-	 nItZxXLcWgXNRzr3VP3wVQzvVQ4V4zJPH4PXIflZ7PdehuFPMeUNEGbg0qNQTR0Uf+
-	 WdXtjaTQkdb5mP4SsQp5TFzvlujCD6AvOpaWkghUrQTL6Ust8hq4x8O9dEgjWuXbuI
-	 U2lVeghcJJwRw==
+	b=VHGY9IPsHRd2cnldMyaKi4leV18C5gf/AbOuSVegPGh9gOENAoHlmrTLwq6mPsWB/
+	 MVFcwAutH/slilr/QBadDHiGZ2LER/QeKwW8abk4ZgzhQdAtOIzmeJp1MJ7qDNoGDb
+	 OUb5s6jYNvZkujexqqbPF16MEWPsyZttREiy9FwKyUXPmoGphqnXz/RccKamthD5QK
+	 Objfkx6bbcb6g+KLcCrTFJTK5dW/aRKOd3Gzy/qNwfE7l5FgV4zJdtRVSFtV31pvWa
+	 Yc1ZAPdyDW4BTtWu+0gIudF17xLRQU3GpM4UIWaNMH/dZ1+IlF4XDPYbUz89w8JKMJ
+	 nkVZZjZvGT+xw==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ilia Lin <ilia.lin@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org,
+	Yige Jiang <yigejiang86@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Drop DT bindings with IDs
-Date: Fri,  4 Dec 2026 17:36:19 -0600
-Message-ID: <179642739310.1649732.16200048724164511077.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
+Date: Fri,  4 Dec 2026 17:36:34 -0600
+Message-ID: <179642739336.1649732.13819572268204543899.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
-References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
+In-Reply-To: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
+References: <20261202233909.fe2f84b3eae2.llcc-edac@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,22 +66,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 23 Nov 2026 23:12:09 +0100, Krzysztof Kozlowski wrote:
-> Changes in v2:
-> - Fix order of QCOM_ID_IPQ5404 and QCOM_ID_QCS9100
-> - Keep QCOM_ID_QRB5165 and QCOM_ID_SM7225, as these are the last ones
->   allowed to use that DT ABI
-> - Commit msg fixups
-> - Link to v1: https://patch.msgid.link/20261122-qcom-socinfo-id-dt-bindings-v1-0-eeee0ffa25da@oss.qualcomm.com
+On Thu, 03 Dec 2026 03:15:46 +0800, Yige Jiang wrote:
+> qcom_llcc_probe() registers the qcom_llcc_edac platform device but
+> keeps the returned pointer only in a local variable. Nothing unregisters
+> the child when the LLCC driver is unbound.
+> 
+> The child's platform data contains pointers to the LLCC device's
+> managed regmaps. Those are freed on unbind while the EDAC device
+> remains bound, so its polling work or interrupt handler can access
+> freed memory. The remaining child also prevents its replacement from
+> being registered on a subsequent bind.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] soc: qcom: socinfo: Copy new SoC IDs from bindings
-      commit: d7875a9f4dbbfc4a37e612ac51c7f9ac5907b10d
-[2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID constants
-      commit: 8186173ce76b80dc4f5de1a90993bf08a846b853
+[1/1] soc: qcom: llcc-qcom: Unregister the EDAC device on unbind
+      commit: 1e5bbf63105d0b367efc6df0bf87c7fde0f91995
 
 Best regards,
 -- 
