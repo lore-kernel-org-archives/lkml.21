@@ -1,65 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796390736;
-	b=NWb9BT5tUOxelmNUhrkxCNSq476HQu06gCsvn4rbSxtrnSzGCT4JWVQaGUd8uWlVTjUN
-	 +niBXmHZOK/JyNXpCzEK8NqI3XPCGG4DAnxfgHSH68zz1wl1h9LdMc8i1KPe0OSKyLNIZ
-	 dGDex7oH6CIymkMlDmDLJDSXoPR+dTRGlswESYqIUITPyj3S64g8SiU0l+L8Oaz7dGC/B
-	 UKN8ACo5yb3JVW81c9WaYav93p/5hl8SZ+GzAFKKnOs73R7pHnXKH+mCe/zx3KZDRDAkf
-	 g2uJMLfuEzpd81umnstj6l9bl4poSxngJKJoiMK2iKu88v4TuR/XGsZ/tKqMlbk5o1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390736;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=;
-	b=n+sEl+5bqo9wtdfFrig9lzGnZ3jurFkwlzCfPhWgagCT60y8Df48XQeMGVAuT/s3wM37
-	 FVczbfjBA/GI61CJhI/zLNHsuJ9Acd/niP7Bo08bnOmflzaNg0LaEBlwt0rtcGM7eYiwI
-	 O74kzReCZG8hAuWrzj5Tkeji83duKw+Z/pcJbp84koETFCLqqcgkarytUfx0EcBFjz4PF
-	 nvlDzv383fZ139at+GBC5BXfAYRrhTzI1IwU5KPnoOug+hZxpsdNz5UIw7rJASFJsuNha
-	 uekqxl8/Sk5ZrMP/I00Ciyghcm+XgSPaGiuq6Lw97/jujnUwsr6MJySykCGRHGLYNIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c4EFgIOl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796390771;
+	b=dm1C6/x1OREFYiX4N+tjl6QFjfSyFhsyk752GSanLaPqFccEi6ZxDgXomayxYsx2OTlC
+	 2dyRcbjy7+CfzFP9y2YXrCeD1CHo1E6c+7jbyf8OzgTxaSHhgkW+hQx2LUj+7CC8M8Yr+
+	 I7P494P4FhQJaPEJvmYS5qLrlQvuLpgmemiNLpwRuwu9kzg+6pPMh1fK+/opall6k1rV/
+	 CgsvUMJ82HxQu9XMuhogkYr9cXHmEj2G8LxGHFZvVMCzPZWfkwSj21FDHCKVzhrWuhav3
+	 m9f2rjJHJRBXZOzCNAyEtv6P64V3GXc+MCcqz+RBQI48JdNeKQr6yROwMpq7kqg+ayA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=/Ffr78ZLI17yCOi4ZJf+HFLrua58KyNPeeyJQuWJdHQ=;
+	b=p80gbFWvw0qAiek16LYVB2ml7XUACmAyEHiqeVZ+uotHAMGMBf63alcMgcHlKcYUS6eV
+	 gbNctRSmKljj+XSssxmY4YrKnf/NxBa8Bxv0hWM8f/sz5usnBQYlz1Jx+r7CMiOWAZ9jV
+	 xDLcmkvWwsykOpu3ijiKt1SNU4SBZcMpk6O2KixccVNGh2avbsPzyvOjgR9Mqjy8OMvFn
+	 NafsE8rxd0WTKPIozmxbL4KB5gCIHyrcOwhrPw2zZsugV+yH+tmIPWLilw3/lv0By0fjD
+	 QPDfPw/o93lf4QbVeTdAGU3K5Z52tWWlSEFiMlQ+ov8QlYf5/ZwKMEoglbPygWnWAoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNG2d2iW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF323606A332;
-	Fri,  4 Dec 2026 13:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF323606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E30606A322;
+	Fri,  4 Dec 2026 13:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=c4EFgIOl
-ARC-Seal: i=1; a=rsa-sha256; t=1796390717; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Oam/9EM3tDqs0s9c2Zx/Qp0R/7bNaVv4Lgyl3KhipSjLNPJKLdCi4OZ19LxlvIW6mHJ2cRQTRfEKUp4TGoz4KLhNNAzNJ2My8c3FHmxZaENjKR7PA0uRLbBXczx17iO3Yj+Om7rmxwohU+Y8oQxBHRjHZ9u9EdiLN8RUqo1KOGA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796390717; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=; 
-	b=Rx6jQhK7EEYmMc+hmd4RMVH2x1T14IGqWfZPWh7/rH5fVkZJi8t37/Aj8zE6T/ePXqpg6dyGH1bRji78VauI/ufkppvG28p3jiJnLLn8zu+1Y5i6a7bBlSYOaW2ZjQLiIa1uD0PeOX/xheDFFkgDDwUD2cAax3aubk9jk8NojUo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=c4EFgIOlV8oHFiwsN4kjZ1aasgrByktu2DhrpsGqdrJnj6v2H/iYybd7L+QyDvqhZeAIXJCB3c5401b8Azrmmqe/iwXv8LcuK1sfqLZ/rdg4Um79oLhkZkK5lSBHQiKo8vBktOWkLipK1HUdFXUqUbNYVZOs8PJLa5UB1Xt50AOQKOf8UuAKPPbb+RqtOCrmyLc4MGv+SscpvziSE8CsBC5yGjfse/iz5Oh8GStP0YyWnYzHCq89rbfEmwqFYhid1HGcl43PWdCGLlQcpBFGukTyVfffRojDa8oli51nHdZGV9zYzPWUv2eZZJOnocUGnSIwFJqqwzcxncOVL2SnzQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=vLghmfM0kgQf4Iz8QM9TLfDZSnI5HRrluMSC6Xjv+8E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796390715300385.0604925578115;
-	Fri, 4 Dec 2026 05:25:15 -0800 (PST)
-Message-ID: <43de629a47286b8681658ed4bf0e3cf09a74e3b1.camel@rong.moe>
-Subject: Re: [PATCH 00/13] New Lenovo common WMI driver - tlmi
-From: Rong Zhang <i@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>
-Cc: derekjohn.clark@gmail.com, hansg@kernel.org,
- ilpo.jarvinen@linux.intel.com, 	platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-References: <mpearson-lenovo@squebb.ca>
-		 <20261204022032.3074618-1-mpearson-lenovo@squebb.ca>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:19:47 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNG2d2iW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5E91F0092C;
+	Fri,  4 Dec 2026 13:25:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796390770;
+	bh=/Ffr78ZLI17yCOi4ZJf+HFLrua58KyNPeeyJQuWJdHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eNG2d2iWg0XhCIfiagfASGPyvzxSBbgG6N7FirJr7jVxiD98E4wFBMh0gZMpSCoon
+	 2ZZPYmCWbdUv7Egz3YNed4wJmONuRrfEur3FTbmKV6KXQu9aw/Fq5lT3QsHCKvW2C1
+	 W/YG5scWgz552ztPuCqVUt/lt6tx6mEMguye4kxAWgJ9jy4BDVOnjHWjxf3L3Ehhvb
+	 /X24MSWtB2cZoB3gCw/aGfkjcUWHEiXukMIJ6JPyG6DmwmsnZnfDQy9QFun9Sx5Ztc
+	 6NnbxTt2+U2KpVMUl7/bpLrp9r/BZd17SqYqFeOI1bSCVvVYVtgYbp7Cp3Ci4LTCgk
+	 HNLJ0d+nk2YrQ==
+Date: Fri, 4 Dec 2026 13:25:56 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
+	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
+ for MGLRU
+Message-ID: <axK_Nog6MjDXGHqx@gremlin>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
+ <axKudfuJamQd_i0G@gremlin>
+ <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,91 +81,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
 
-Hi Mark,
+On Fri, Dec 04, 2026 at 09:11:19PM +0800, Kairui Song wrote:
+> On Fri, Dec 4, 2026 at 8:19 PM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+> >
+> > On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
+> > > From: Kairui Song <kasong@tencent.com>
+> > >
+> > > For the active/inactive LRU, madvise clears PG_referenced so that one more
+> > > access is not enough to reactivate a folio, and keeps PG_workingset on a
+> > > folio demoted out of the active list so its refault is still accounted as
+> > > a workingset refault (PSI).
+> > >
+> > > MGLRU keeps that history in the folio's refs count instead, which now
+> > > lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
+> > > those bits directly corrupts the count. The two hints want different
+> > > things:
+> > >
+> > > - MADV_COLD resets the count in folio_deactivate(), which also requests
+> > >   deactivation.
+> > > - MADV_PAGEOUT clears non-workingset refs and caps the rest at
+> > >   LRU_REFS_WORKINGSET after isolation, before handing the folio to
+> > >   reclaim_pages(). The hint marks the folio as cold, so the
+> > >   eviction shadow records the capped count and does not inflate the
+> > >   eviction/refault counters of the hot tiers that drive aging, while
+> > >   folios at or above the workingset threshold keep their PSI
+> > >   classification.
+> > >
+> > > PG_young is cleared for both LRUs as before, so the referenced walk does
+> > > not count stale history as a recent access.
+> > >
+> > > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > > Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> > > Signed-off-by: Kairui Song <kasong@tencent.com>
+> >
+> > It'd be nice for us to figure out a way eventually to make this modular re:
+> > reclaim backends.
+>
+> Don't worry, anything that looks not so nice here won't stay for too long :-D
 
-Thanks for working on this.
+Awesome :)
 
-On Thu, 2026-12-03 at 21:20 -0500, Mark Pearson wrote:
-> This series introduces support for a new Lenovo 'common WMI'
-> implementation.
->=20
-> The Thinkpad, Thinkstation and ThinkCenter FW teams have implemented new
-> WMI methods for interfacing with the BIOS settings. This implementation
-> will be available for 2027 platforms and is intended to be common across
-> the business units.
->=20
-> The new driver is called tlmi and can run alongside the existing
-> think-lmi driver. Initially the BIOS's will support both interfaces.
->=20
-> The first 5 patches in the series update the existing think-lmi driver
-> with changes that means it can share structures with the new tlmi
-> driver. They also introduce fixes for issues I found when implementing
-> tlmi.
-> The remaining patches introduce the new tlmi functionality. I've tried
-> to break them up into reviewable chunks.
->=20
-> The tlmi driver for now offers the same functionality as think-lmi -
-> with support for modifying BIOS settings and authentication options.
-> It also introduces 'platform' settings and 'function' settings.
->=20
-> During implementation I needed some functionality to be common between
-> modules. Using the wmi-helpers module seemed a good place for this, but
-> please let me know if it's not suitable.
->=20
-> Testing has been done on the X1 Carbon G14, ThinkCenter X Tower and
-> Thinkstation P5 G2.
->=20
-> Much of this implementation builds on the recommendations from Armin,
-> Derek and Ilpo from the original RFC. Many thanks for the guidance.
->=20
-> Mark Pearson (13):
->   platform/x86: lenovo: think-lmi: Convert name arrays to pointers
->   platform/x86: lenovo: think-lmi: Clean up attributes if not added to
->     list
->   platform/x86: lenovo: think-lmi: cache current value at init
->   platform/x86: lenovo: think-lmi: store attributes as linked list
->   platform/x86: lenovo: tlmi: New tlmi driver for common WMI
->     implementation
->   platform/x86: lenovo: tlmi: Add BIOS attributes sysfs entries
->   platform/x86: lenovo: tlmi: Retrieve auth information
->   platform/x86: lenovo: Move TLMI helper functions into wmi-helpers
->   platform/x86: lenovo: tlmi: Add authentication sysfs entries
->   platform/x86: lenovo: tlmi: Add platform attribute support
->   platform/x86: lenovo: tlmi: Add function attributes support
->   platform/x86: lenovo: tlmi: Add method identifier
->   docs: ABI: sysfs-class-firmware-attributes: Update Lenovo sections
+>
+> > The implementation looks sensible and you're breaking things out sensibly also
+> > so not objecting to it though :)
+> >
+> > Also hopefully Gregory's rework of the cold/pageout bits can make this even
+> > nicer (I realise I owe review on that, swamped etc. :)
+>
+> Totally understandable :), BTW, any spoiler available for that rework?
+> I have quite a few ambitious plans for maybe related parts, mostly
+> included in the cover letter and previous discussions, hopefully,
+> there won't be too many conflicts.
 
-Sashiko found quite a lot of issues in the series, so I am not going to
-seriously review this series yet, in case you'd need to change the design
-a lot in the next revision.
+Am thinking of this series, it's on my TODO for review but my TODO is
+infinite... :)
 
-That being said, I will glance at each patch and see if I have some
-additional suggestions on the design.
+https://lore.kernel.org/linux-mm/20261014183024.2075709-1-gourry@gourry.net/
 
-Thanks,
-Rong
 
->=20
->  .../testing/sysfs-class-firmware-attributes   |  39 +-
->  drivers/platform/x86/lenovo/Kconfig           |   1 +
->  drivers/platform/x86/lenovo/Makefile          |   3 +
->  drivers/platform/x86/lenovo/think-lmi.c       | 193 ++--
->  drivers/platform/x86/lenovo/think-lmi.h       |  72 +-
->  drivers/platform/x86/lenovo/tlmi-attr.c       | 214 ++++
->  drivers/platform/x86/lenovo/tlmi-auth.c       | 958 ++++++++++++++++++
->  drivers/platform/x86/lenovo/tlmi-authdata.c   | 135 +++
->  drivers/platform/x86/lenovo/tlmi-config.c     | 764 ++++++++++++++
->  drivers/platform/x86/lenovo/tlmi-function.c   | 196 ++++
->  drivers/platform/x86/lenovo/tlmi-platform.c   | 212 ++++
->  drivers/platform/x86/lenovo/wmi-helpers.c     |  65 +-
->  drivers/platform/x86/lenovo/wmi-helpers.h     |   5 +
->  13 files changed, 2788 insertions(+), 69 deletions(-)
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-attr.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-auth.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-authdata.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-config.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-function.c
->  create mode 100644 drivers/platform/x86/lenovo/tlmi-platform.c
+--
+Cheers, Lorenzo
