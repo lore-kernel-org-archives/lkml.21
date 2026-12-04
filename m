@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370602;
-	b=2KXhuZgqNBb+wiPW0VodcGiCpGhBXGIbeeAovr4ffuH15VZvtecYQlydLBWo3h6j3oLQ
-	 8s5b6s8MH1s9HHzwmu3JtH9FD/sID01EqalsBnpFZOYB7yoqxTK1q56qC6/k8HTlkd0Lb
-	 kgZo9EqAtlPx3R/r4/gntt6E3r2krSLw3ez3KjqHP97uqPn4M0RwU86KPE6ntQyZ7Vv3w
-	 whaoiNC3+iHYrT3Awcv9gUfbMCPV+AbVzHT9cnon4VXtzchaxex1Z1PUnllhMAKNhZzTY
-	 9jltgb55TWL5KwPehmgravkCUJMxO3Sz/zWSste2HM3zh55RBhHQDUih/0hUpif5wSg==
+	t=1796370603;
+	b=pp1Fomn4Bd16gej//8nOWYMuqLdvI3yfr+FI6prWlRxNjstTe1MSzCpi/2gk9afWYK7r
+	 zbYuqGgMFS6ZW8/mrkSEFTqYYqFv4kfddqFbtxrM//3UFelyOhvxtsjp2U6POAddiqJPj
+	 1iaHiSfKF3L2u7zhesr2643OfCK7gkGWHJjIYAQbpNcaaf1sNEA7Z30KMEOOWaArS91AB
+	 xqWTr7i08I+K0SCXjtWYqAGeKQlOhX64xaCmXOdBq7KH8LbN43RuMMtfu6nShOCTa4XQI
+	 9rQVFaMpVXfqlYkGQbjolyjdi45joWiGofaZxUMQp4mruGFhgeigWmHaOs2vKw/HdWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370603;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=MWaSOh/sCiAY40JdPTk90GkDHYPLtNdn+ary0OUsPPk=;
-	b=PaLpwWSrpBxg4KJKNeXkN1HZ/w7xZsJ7VpH5NO1aui2Su2678DcnINxLeRrradH8z/HJ
-	 SfIK+aaCDbqVSg5N4fVFIG7ZS6qqJsvNIdHqQdTi+X3fgEGmJc3uAfGsutNBWThrr/NWm
-	 9S4/YnTZCoGnJa5Lv2ETUi8IYrNIdmKlCZ/Db6q8qAJJtnBllx1BxB5snJC1UrBueVwCB
-	 R0wQwuYgaGzT7F9RykNjyqmCs618u3zI+7WeC1G/C+05m6GKQVvqtf4w+kKZwkjw25+XM
-	 IHu72TWw9mOogbOuycDF/B7cl9GQEf3U7W298hADJInLuq6SdEgH60/9qrpqpv38cmQ==
+	bh=TpYqqjzjFU3YiyTCKvTybUP2ATsFy0SKYp94r0qO1Lo=;
+	b=ka3eNqlHX2TunDpdEsVheh9nlSWdO0h0RtvzlVmAqKcfZHeEJFY23HRbvtgcY4XiVjgo
+	 apohHUH8qzyYlfSyzdyuBIY3hzn3aIQBqv+4kRaE1C/hudr4Gu9g1OhXqn5iX64ITzBbE
+	 suwH/mKiGddP6ctf3DDZ5wxQ928rZEFj1mbgny3sDyGoSupmRwvDwE0cvKAlfilRqpvvC
+	 /5ypu8ydDKBVni8NNDIPkzXSSqvEbA3jBvosei8tWjSjUSDVushLd0xYMInYZ2vR/TeKv
+	 S23t3hRzuOZY/OrBkWmpgzLGAIf8DQaMGaJonezhCXrX2yWX/f1LPBs+9yCP9an+I/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DkLceXn9;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPwplVbZ;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB21606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B175A606A32C
 	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 07:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB21606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B175A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DkLceXn9
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VPwplVbZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MW
-	aSOh/sCiAY40JdPTk90GkDHYPLtNdn+ary0OUsPPk=; b=DkLceXn9pMJboXKGw+
-	CUIcQXNIV30f9gPScKt/cmRg0S13cdxN4Ve7enhp6dVkkB/ArJ8Di/zVsPLbTaMd
-	y2QFP8IEuJByNmRPYLqRftqpMYf/NNP+C/+kE46hOuhrkqnU1ZHTCjpzKPl+IPj6
-	2eMkNsuMxkfUt9epvVi6xuLKM=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Tp
+	YqqjzjFU3YiyTCKvTybUP2ATsFy0SKYp94r0qO1Lo=; b=VPwplVbZ00WEDzWsjO
+	b2Ql1PhUZd/4/Vaq1EchoSu6y3Nfdqp1DsXNJAF/hlB7+M1z+OBRV6GRmLR1jLLz
+	H7ZZDnAaSwlBVzmxx/jTOynWB/YKcJJj9mAAbcfjyGw/mtaPW8QBJmB1m5IMvN/s
+	ZZh0D8yiEiQAnjmf0qROUWXC4=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDHQ4GUcBJrYj1wJw--.8797S3;
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDHQ4GUcBJrYj1wJw--.8797S4;
 	Fri, 04 Dec 2026 15:49:42 +0800 (CST)
 From: Xuewen Wang <wangxuewen_ky@163.com>
 To: linkinjeon@kernel.org,
@@ -51,9 +51,9 @@ Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Xuewen Wang <wangxuewen@kylinos.cn>,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v7 01/31] ntfs: preserve synchronous buffered read errors
-Date: Fri,  4 Dec 2026 15:48:54 +0800
-Message-Id: <20261204074924.3927421-2-wangxuewen_ky@163.com>
+Subject: [PATCH v7 02/31] ntfs: preserve compressed I/O preparation errors
+Date: Fri,  4 Dec 2026 15:48:55 +0800
+Message-Id: <20261204074924.3927421-3-wangxuewen_ky@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261204074924.3927421-1-wangxuewen_ky@163.com>
 References: <20261204074924.3927421-1-wangxuewen_ky@163.com>
@@ -67,22 +67,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDHQ4GUcBJrYj1wJw--.8797S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18Cr1kWryDGw4kAw4UCFg_yoW8ZFy5pF
-	Z8Cas8Ka1xGr47uFn3tFZ8A3WS9ry8JayUXFW09w1ak3WYy3s0gas5K3WYyF1rKa4UGw1r
-	Wr4rtrWqgF15AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zZjgJJUUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzhagiWsScJYeRQAA31
+X-CM-TRANSID:PygvCgDHQ4GUcBJrYj1wJw--.8797S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFy7uw1fCr1rGF4fuF47twb_yoW8ur4Up3
+	ya9rWkKw4xX3WUXws7ta1Y9F1xX3y8KayUGr4UK3W3AanxKrn2qF48tFn3ur40yry3Xa98
+	Za1DG3y7GrWjvaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pNsjUiUUUUU=
+X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzhegiWsScJceUgAA3i
 
 From: Xuewen Wang <wangxuewen@kylinos.cn>
 
-iomap_read_folio() discards errors from the mapping callback. Returning
-success from ntfs_read_folio() then makes the page-cache reader report EIO
-instead of the original allocation or metadata lookup error.
+Compressed reads discard compression-buffer allocation and runlist mapping
+errors at cleanup, returning EIO instead. Compressed writes also replace
+mapping-pairs update errors with EIO.
 
-Capture a negative mapping result through the iomap iterator's private
-pointer and return it from read_folio. Keep asynchronous completion and
-partial-read handling unchanged.
+Save allocation and mapping results before cleanup and return the original
+errno. Keep EIO for an invalid runlist result with no more specific error,
+and preserve the result of updating mapping pairs after compressed writes.
 
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
@@ -90,52 +90,65 @@ Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 Changes in v7:
 Rebase onto ntfs-next 660cb7022966; retain the v6 logical change.
 
- fs/ntfs/aops.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ fs/ntfs/compress.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index d0d1a8402bc4..d02d8dde833e 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -49,6 +49,18 @@ static const struct iomap_read_ops ntfs_iomap_bio_read_ops = {
- 	.submit_read		= ntfs_iomap_bio_submit_read,
- };
+diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
+index da6cfac13d3b..416d0fd8a0e2 100644
+--- a/fs/ntfs/compress.c
++++ b/fs/ntfs/compress.c
+@@ -595,11 +595,13 @@ do_next_cb:
+ 	nr_cbs--;
  
-+static int ntfs_read_folio_iomap_next(const struct iomap_iter *iter,
-+				      struct iomap *iomap, struct iomap *srcmap)
-+{
-+	int *error = iter->private;
-+	int ret;
-+
-+	ret = ntfs_read_iomap_next(iter, iomap, srcmap);
-+	if (ret < 0)
-+		*error = ret;
-+	return ret;
-+}
-+
- /*
-  * ntfs_read_folio - Read data for a folio from the device
-  * @file:	open file to which the folio @folio belongs or NULL
-@@ -73,6 +85,7 @@ static int ntfs_read_folio(struct file *file, struct folio *folio)
- 		.cur_folio = folio,
- 		.ops = &ntfs_iomap_bio_read_ops,
- 	};
-+	int err = 0;
+ 	mutex_lock(&ntfs_cb_lock);
+-	if (!ntfs_compression_buffer)
+-		if (allocate_compression_buffers()) {
++	if (!ntfs_compression_buffer) {
++		err = allocate_compression_buffers();
++		if (err) {
+ 			mutex_unlock(&ntfs_cb_lock);
+ 			goto err_out;
+ 		}
++	}
  
- 	/*
- 	 * Only $DATA attributes can be encrypted and only unnamed $DATA
-@@ -104,8 +117,9 @@ static int ntfs_read_folio(struct file *file, struct folio *folio)
- 			return ntfs_read_compressed_block(folio);
+ 
+ 	cb = ntfs_compression_buffer;
+@@ -643,7 +645,8 @@ lock_retry_remap:
+ 			 * duration.
+ 			 */
+ 			up_read(&ni->runlist.lock);
+-			if (!ntfs_map_runlist(ni, vcn))
++			err = ntfs_map_runlist(ni, vcn);
++			if (!err)
+ 				goto lock_retry_remap;
+ 			mutex_unlock(&ntfs_cb_lock);
+ 			goto map_rl_err;
+@@ -854,6 +857,7 @@ map_rl_err:
+ 	goto err_out;
+ 
+ rl_err:
++	err = -EIO;
+ 	up_read(&ni->runlist.lock);
+ 	ntfs_error(vol->sb, "ntfs_rl_vcn_to_lcn() failed. Cannot read compression block.");
+ 	goto err_out;
+@@ -874,7 +878,7 @@ err_out:
  	}
- 
--	iomap_read_folio(ntfs_read_iomap_next, &ctx, NULL);
--	return 0;
-+	/* iomap_read_folio() otherwise discards synchronous mapping errors. */
-+	iomap_read_folio(ntfs_read_folio_iomap_next, &ctx, &err);
+ 	kfree(pages);
+ 	kfree(completed_pages);
+-	return -EIO;
 +	return err;
  }
  
  /*
+@@ -1467,8 +1471,6 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
+ 
+ 	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
+ 	up_write(&ni->runlist.lock);
+-	if (err)
+-		err = -EIO;
+ 	goto out;
+ 
+ free_rlc:
 -- 
 2.51.0
 
