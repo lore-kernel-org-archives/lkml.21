@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375119;
-	b=Gk1HijhSZnugGqwnw5k4RdXT8OM4NGrKq+qX59c4RUrdaaldykq8PxaYaRshmGf0LiUo
-	 gKU9yXF47+ldCmSlEFG2uT/iKetB/EnwHOc/dZhTFJ+4rgzhynMS05bbZ0b2zQYamkDvf
-	 jYfQw0eqYQmAp9r49VFXVuekjFWgJ+QWH2RS31bTrNigiuSDbp8gLnGgjDa+s0veiVp3E
-	 R283BOD0CAD1p5pubjVLkijiRWoLqAgTDV03Y6wpyeHe8fp59MgYhq+YFUTX01lsZT3A5
-	 jSe/wSeKDO8kwmxdz9+9xK1oWVvg9wI/v1FviB8qNasDJidgfxpC5u87hVhIoTSUe0Q==
+	t=1796375125;
+	b=g+YNfUDCknrShMhoGcwQq5ZWL8cLCOskvxcKCVKV/ZGR0i4gYhxq1fzsUY3e1ZenrJQb
+	 uBMgf0RUyXRUHEu0wgEVj7PrNXPI+nFgc3e5DKxXCE7DK3vkk+sqtZH8Wx/GeR+qrnUuv
+	 QtIzXjGviS6Ntp0GiPpqJfhNMC+dHNwQ5lUtvjhkTNSvw/YVgtkb1jAVYH1Vw+aWPqgsh
+	 AhWjgN40DPAUCz399qgq2YOFaKodDUNVcUtYLlbUDZeZ7eOgldYuZhGtzmpun6BcAUqUj
+	 He9L6Gv79riGZj5i2+/jPUnpoBED0CbO4SnQlg4vniOvjWKjWBBJywAx3fANLgsBqHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375119;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wS8EW94V/Ooyim52fpcnBYTYoVjncxfy1ZGH2lu8KyI=;
-	b=Xe60VwMfchSwHMcGoyrjneGvPpRy01ZcmyBYgnk5kOgYZPZovSQImYpIXg9Mhh5ZKItB
-	 UmWT5cRKXROcw8B5Q3W0AklShIPKNT7r1s9ra9h6vZ/BmEwF/zE/kA+DaJKdMFw42z4Cv
-	 OCWR78YHOxl3FYG3xvFbr5fDW9HPKOZtJ4rDqGym5lAocmrH/Ff1Xk8mcE/yrq4U4eRwm
-	 XT5j0RA3+ddf+mOa+QuUv81f5jRqHWlP0aie6z3RT2hXK+t2yWhm8YLP6a0e7soUORnCw
-	 IgSSON1bpCqnDPe5hrLPPd5gx9/2KUuqSE1A6QxW416R2Uhfc02y7ZHbHDSKqcMAvXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5Din56Bd59oG4t85R7MamUMBlmctptNNQUe6rqkwsUQ=;
+	b=qnePSBtFqpylhFHZ7wEjSGyqkZmdL8fNyfyGsUjVf8cYCAMZyHWymhOvB/9SvWg0sX0O
+	 PSSBO4wVmI6xZPUfBZhc2FwfOxM+LaEkP4AsNTMd1kGlRnDdBHilWw/VEFhofs8sEhFpH
+	 V32DMKoIoBd0lORm+RHOusa6Oy3XyPmWn+UwVGJsvsrCkPELt7Kjakx+/4P0i4oeU7G4H
+	 8HpD6D35qkHx6KKzkNayL+847WMR5l6PPMCtnE5quYonsVgQXJM+it8lRvsB409lMTkZ1
+	 vPVWQlJvO4FkjyX7IAYg+SoKekhOtWlyNULodo/qPqto2Reo9nlvdnngA1Ll1jswLxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DBDA606A32C;
-	Fri,  4 Dec 2026 09:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBDA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HQ9j8BZ3;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA83606A685
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 09:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA83606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HQ9j8BZ3
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso838113eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 01:05:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=wS8EW94V/O
-	oyim52fpcnBYTYoVjncxfy1ZGH2lu8KyI=; b=cDJG5Z6rDVGetwr/prb5JigYYY
-	caionZD+FW3mLFkVo9RoyuelYjzgVoY5IMt9mj/fAOmwpClmKVC1naHCcsJDottO
-	isgCcVi4eGkhDxZHkzm4WvMMB+mHJ4uQ5I+93MACsVxTYb3OgCyfsXRbWcxnTLlD
-	2Tj0cJ+JJIMCukq5o=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkC22gA6ghJrL9OKAg--.4871S2;
-	Fri, 04 Dec 2026 17:04:58 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Bernie Thompson <bernie@plugable.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH 0/2] fbdev: fix udlfb shadow buffer and framebuffer registration
-Date: Fri,  4 Dec 2026 17:04:55 +0800
-Message-Id: <20261204090457.7130-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1796375124; x=1796979924; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5Din56Bd59oG4t85R7MamUMBlmctptNNQUe6rqkwsUQ=;
+        b=HQ9j8BZ3Bna8J9GvHvQSfIC0MAsGpiAXLkEjEQwmiEnOFNfw7L+lh30sp/IN3YJwAz
+         TL2uu7XnE4aCXUjvGzJ0bdeq8lSgGabSNce86UdHzKsw4+KmpLBkyrHiFEBUo6m4P28n
+         AicmcDv9vy5wMdpQKuCLrQjcGrkcIp8/hW0cpQsDKWZL4E09xwa7hsv3YosuduZYSdOL
+         D4HnV++2k0NY0Mb6h+z1LFpFfx+YoeJCpXG+n3OID1LIqzT4GqDGqrvhEntjZpOqY4DZ
+         hnlp1F+dLiyoGct/OwsXaY5kgOxWGpc9rIAd1tVEI0jRRhy1G7WT6sksgwox4+dtcBKy
+         xWPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796375124; x=1796979924;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5Din56Bd59oG4t85R7MamUMBlmctptNNQUe6rqkwsUQ=;
+        b=vSAWBCcKJ/BC/uHH9TvlCu214nghiG59Cjtt5Wk80b6KOB/eHAlsPZnZRAMjwlz6UP
+         CeOcx/N5FQ8alhCsI/2KJ5wrN5/1UDyPQAuuLVkMHBjLC3w6hxMFpZjc53sx03pIQqxr
+         9XrrL7VgfZCJVwMbpzkuE7RutZTbXmdVJ3ZaZEUKV07L6DaN+AGmif5HVM1HjfAlcCcR
+         I1U5CxFEiVxt7yBmde9LMNGfUFLd3VaeNRBCMvqVlg9jRvxcUWl6USR+xTalScjxhjdH
+         B/fNSrrnQ6H8SKSo+zmss+hdOZVO/dTwI3SP2igOk5OOTPCmz/fRXQTkRsa4UR/4jDSr
+         nrtw==
+X-Gm-Message-State: APuU4Z8Dez7B37RVpDSK2cXAkgQ70P1xFwTJo2e2+g6KBwgVDP6m/QCs
+	8oFBjJO7xEYfjifwwzG+b950GNBe1Qt/lQgyiAQUT5HyeReqD+xtlyO1
+X-Gm-Gg: AZFdTZdjXFPYmaq0lpfihPYERaWM+vKCFSeYEFuCzhs7yhAtxa/Kkhg+AS5MIG7BmEu
+	1rE7sv/sGEc2OlZi7bNTgsl6SC7wc5ZCPE+rn4sewGXxwdskGsD8LoBoJ6JhPg/ZWKDw/aUQSHt
+	G5QijwFWGzEaBNEv2FLsR46ZL/8A8NdULyg1cZes9x8czBtqstN5W8zS9n04HgOoSfd07k/xXGq
+	zgeXxhG1OdEC7B9OYvUG2bVD0uW0C1kzTFHvxINqxlFWIoTRcB46CwmnWr7/p55sBLcQ4O/f06j
+	kN1fJPpiRBelSPQk2iJvOuZDlafuwY22bpz9bkK1QfZ2AEWc/ilnjZDmC452aFKEK6zB95OR50A
+	MMonzbxp2LH6ACKNGdDG1GgZcqJu6F3+tUa714Y96gQiVdbDTabNXrayZHvbys/sqgJ2MF+g8LX
+	kNHIYzZz1BbnKY5X4OkdhwC3T21Zqcef5hKGPtHEWxZC9d2Jp4TqyY4TTNmGKQb8qROE+zxPBzG
+	vLq4aF1P5LbOSD09RKbfDpMz45sEWMKHe5hPcgJwUivstN4SHNMhShRGNPXDrrovD/X/i9xxVRQ
+	Yee8Dk9u8/rrLUp+7YZYqS964XRixSdmE5EXu9Nh+HaHnJ15nfdb
+X-Received: by 2002:a05:693c:830d:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-3875212957fmr1453635eec.13.1796375123986;
+        Fri, 04 Dec 2026 01:05:23 -0800 (PST)
+Received: from localhost.localdomain ([103.149.158.169])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm8639193eec.7.2026.12.04.01.05.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:05:23 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: sreekuttan2156239@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: [PATCH v2] ALSA: hda: Reset jack_detect on failure
+Date: Fri,  4 Dec 2026 09:03:00 +0000
+Message-ID: <20261204090300.3099-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
+References: <20261204074922.2913-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,51 +99,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkC22gA6ghJrL9OKAg--.4871S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrZr1xAFyfKFyxCw4fAFyxZrb_yoWkKrg_ua
-	4v9rykG3W8GFnxCF1xCr4DZrWIkayrZrn29w1DJr98GryfArs5GF4kZr1rZFs7Ja13Jrn3
-	Ar9a9r48uw4a9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUb6kYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF
-	Wl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j
-	6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
-	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUg_gCUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQURD2sRhdqG0wAAsq
 
-These patches fix two independent problems in the fbdev paths used by
-the udlfb driver. Both were found while analyzing failures observed on
-a DisplayLink USB adapter; the changes are compile-tested only and no
-hardware testing was performed.
+Reset jack_detect to 0 when enabling jack
+detection fails.
 
-Patch 1 fixes an out-of-bounds read when the framebuffer is switched to
-a larger mode while the shadow buffer is disabled or its allocation
-fails. The driver kept the previous, smaller shadow buffer and
-dlfb_render_hline() used it to compare lines of the larger framebuffer.
+This allows a later call to try enabling
+jack detection again.
 
-Patch 2 fixes framebuffer registration reporting a failure after the
-framebuffer has already been registered. A failed console takeover is
-not fatal for the framebuffer itself, but drivers treated the error as
-fatal, freed the live fb_info and left a dangling entry in
-registered_fb[]; the next open then dereferenced freed memory.
+Fixes: 01a61e12b460 ("ALSA: hda - Create jack-detection kcontrols")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+v2:
+ - Add Fixes Trailer.
 
-Based on v7.3.5.
+ sound/hda/common/jack.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-YuanZhe Liu (2):
-  fbdev: udlfb: drop stale shadow buffer when the framebuffer grows
-  fbdev: fbmem: don't fail registration when fbcon cannot take over
-
- drivers/video/fbdev/core/fbmem.c |  8 +++++++-
- drivers/video/fbdev/udlfb.c      | 12 ++++++++++--
- 2 files changed, 17 insertions(+), 3 deletions(-)
-
+diff --git a/sound/hda/common/jack.c b/sound/hda/common/jack.c
+index 6b8aa1a6c008..9fda0bdd97e9 100644
+--- a/sound/hda/common/jack.c
++++ b/sound/hda/common/jack.c
+@@ -364,8 +364,10 @@ snd_hda_jack_detect_enable_callback_mst(struct hda_codec *codec, hda_nid_t nid,
+ 	err = snd_hda_codec_write_cache(codec, nid, 0,
+ 					 AC_VERB_SET_UNSOLICITED_ENABLE,
+ 					 AC_USRSP_EN | jack->tag);
+-	if (err < 0)
++	if (err < 0) {
++		jack->jack_detect = 0;
+ 		return ERR_PTR(err);
++	}
+ 	return callback;
+ }
+ EXPORT_SYMBOL_GPL(snd_hda_jack_detect_enable_callback_mst);
 -- 
-2.34.1
+2.55.0
 
