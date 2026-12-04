@@ -1,76 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413868;
-	b=tl2TkZOoPkqcMoxW+NGJocIcBUVVlD+kldmhiHeKyb8e0iyfdwnRqmjU2LXSptZDo6u6
-	 ZTnMjLv8Zh2i6ZP76FkMZjBRmOedPup52QzPnS3u/j0U95TshhGp0Rj7H0s2aj4xBFqbB
-	 c0Sj8xGPu6sMr7nUSNWQWcBcD0qRFTL5hc2Hh0/zke1YmC62Dlw/jhuI9wtrNceBqSjoc
-	 frofhn3I9jUxqMt5GrwXZ2AW4J3rGuQDzUubtvcgA69WvYzwRt13aW8LlyMRGhRM/Tmnf
-	 nubr7hv033GV99/ahB1O3wW1muwocPFsv0YSn07c84EE7CQ/UoKlySg20r8/NnG3ecg==
+	t=1796413886;
+	b=xCQIdEbnx+nvkMW2kCKlFbJSNLOStpOMTyz8jwSQTJNh36NqPR93wAeMWpjK/y2PNpaW
+	 NEHRg4N83TvXTKXobSoPs5NGgXvs0G7r8GKPpi8WuqN1UbT1QAgO+i9FrodgdpFpxFV9W
+	 I14FiGkBZLvpTRG1X4RS5d6A1bqitz7WI1QtGxl6CA8I6DrdH8TB0qFTJJGELjB/mxHwC
+	 OdjWRJDAXyV22TJdGla8kFzx1Nq6nwDUb1oDzup3xojl7QgGzvaNJJJrBiOQqduh6dYUZ
+	 KCi803zluviZR5tGKrWUywwnYoFqoJ8P/MaHIc7tNk3qKCFLq9Sp3RHnFSrunaLAoFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413868;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=mN/UJzVZvIVZRgx1/En2cdC8dGPxNAHTZ+xa7DE7sgg=;
-	b=wAqTMBSwJ670BiTgJ8mF077FCvHzhOFy6EqqY1VUeT6ROQJMjgudL0FSHmpn9YSR3O8s
-	 rZ1zinLC/ojUFwN/HarUyBRWGZajmRUYRi4oHUi5Nnb98Yq5aa53/b0vfIVz43o6POIhU
-	 +QKB3+n4tEUEy6AQD9Nw3CVpLVihLEI5omxVG+ckspSNhQxI51MYBH7WUJ+n7af9HtDBu
-	 JFOQn/fdntvVDf9GBYkcDl66fhj1fkzdnoA1o53U3B4awdqEcONver5N5/hSTpQbQVySl
-	 Gy4XIGYmnrEGwNKczCfIjXqBuw7MBjFO1xGO4udgyYk1UUExaE/HdTKDBwFxx7SAGNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413886;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FMCAifmASbJRZDEGbCx87lV0ieNifext1ED6LygSmGY=;
+	b=FlW4RoZfd0aBNJbjJ1uV9HOnLQSVpz4KX1c/kRq2m5nTE3AwGWKf5Do3R1GF5ZMTJII+
+	 hSzxqTpry1K2YG+Cp9WdGzCvQ5/muXr4L0RtqLS+u3LMrWTZhsXWUqTaXkhK6aCwnqE2x
+	 /tFIL+UDQ1zIXBi1YwQYriLHi3JH5hTMdzuO7QaePUpU7MhJmzDJuXOkaXlycL8IXg665
+	 +nR7Qs0HZYhhAAvW2X/uR4HQ08pOPtpg2DQeF2hOszpuJidu4JsMchEiW88YbvZOE1Sbq
+	 nMbCDzko+hbf5/J62MtwvR7gbLfWGdyXFE16g2MwfUyY7vWmDzIKvPxT6odPTFbZWnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=hxGLVNHq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Vy67VhcI;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yods3Ntb;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CE0606A322;
-	Fri,  4 Dec 2026 19:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CE0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FC3606A32C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44FC3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=hxGLVNHq;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Vy67VhcI
-Date: Fri, 04 Dec 2026 19:51:03 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796413865;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mN/UJzVZvIVZRgx1/En2cdC8dGPxNAHTZ+xa7DE7sgg=;
-	b=hxGLVNHqhirvFJHfZ5x8r9/VETck738hf4kTPIvzUbXkOca55mBr1X573DsLw+NB65nB0A
-	gKbLQ2oiktwekRtzhRes7VY7ID1oRDw+MCBrqCq7BW4GJhrpzm5Nt8uwB2DiVHrq0OKmUk
-	vuQ/gD+iA3KDd0bAbbMxS9mdVc2LdOKvCBctv2BaTkJZcWsfIDN0vbm0H++Vn4KoEpGZen
-	BGf55t5sSzUONmMyTSkau5dhfpZkV8dNVgsKUMmM8EXwJcF5jkErkNv3Fhhky6LefVLTxW
-	3sAoLYCqJuGjdlffHL5nnm8hnzTmGMRZ08w7fGzeivIcHH7gfoAZMHiA7d/Zog==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796413865;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mN/UJzVZvIVZRgx1/En2cdC8dGPxNAHTZ+xa7DE7sgg=;
-	b=Vy67VhcIiM7sIu09pf7Ooi/msbNom63jS1lw54Nmbwtl/QeFEmm8KPH9qssbDD2HLtGzyu
-	6cT+aPMSeFqcBxDw==
-From: "tip-bot2 for Lorenzo Pieralisi" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/gic-v3: Rename nmi to pseudo_nmi
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, Mark Brown <broonie@kernel.org>,
- Ada Couprie Diaz <ada.coupriediaz@arm.com>,
- Vladimir Murzin <vladimir.murzin@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Jinjie Ruan <ruanjinjie@huawei.com>, Marc Zyngier <maz@kernel.org>,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261203095224.110598-1-vladimir.murzin@arm.com>
-References: <20261203095224.110598-1-vladimir.murzin@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yods3Ntb
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b589050416so1609742c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:51:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796413885; x=1797018685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FMCAifmASbJRZDEGbCx87lV0ieNifext1ED6LygSmGY=;
+        b=Yods3NtbkrdTRmnqp0MQQCYiFoXS5ZMMLyIkU4BrRoMtBMVL6VugdFQsMfXRV2V+rN
+         MsfDnATprcXVEYP2c+YOLwSuiiEvjp5Q084w1TrHNbGX1jN25ZdEvvHGKmtKyQc6X7I6
+         pk5LCCB8DgEL0SE0MuPbhD/QCgfwJDmV8rhZ36L2azlbfiV1mk0JQ75RTN9XmznLp9A9
+         SWaI73dEq8pBSYQn6qVEhkMJb5kFk1zwLRJI3W6CXyJLsLIidH3d9meq3DhBL0ah3bA0
+         EH9XoQv+MqKe9xSzOpPeViEF+2EnwfH9Rc+XQXjFtvkA0JniWHozGYx2vo/ORJk8KZ7V
+         i/SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796413885; x=1797018685;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FMCAifmASbJRZDEGbCx87lV0ieNifext1ED6LygSmGY=;
+        b=Kd9Tr3U8eeIjpACbNrM+iuDxBNm1YFYNFR+Gb9OdUchKL03PX5wNmieN4NGv92xNaW
+         5gAai3VjCttjbX+6EnQJBfDcqEJYvX0NDYxcG5IQw0pRWBA/c3EGjUfvsKxV6y/EPpfb
+         GN1A1ahNKvIaO9BiWAtrLhOfWdVxYul6kDkObkfIMpZwDoKZab2g/Lh/vEpW/BhwvZBx
+         qt9iC/GoZMdnoPpQdQVu+vIaKgRV5FFd/+NbjBSbVKdwuR3r/RS4iXEY5sXnOWgUrz5D
+         Sc4eNbZxiz55NOiCnSdCGNAwb3Zyd/7TzmKueUfHVaV5r65C7AywoEYAgxLA5eM5t+VU
+         5laQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwITZXfXJ2otBLCZ01H2fDsL7WVupXjqw5DtWRWI9aH5N3sd0cfz7YsoAgYQlkJhiy56GfbQOeu+aBA8Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NSxMAmKN4NddQ2+AC0+bejIyFQhhpChFfoAXsiVE3KHzl025S
+	6BKnfnkogBHFL9KA4mhclhB5v1SbIk4sH4u8MEqoxzyd1KsAnk0E5cAV
+X-Gm-Gg: AZFdTZekeaCHoaUnWsYsYlPfj7iVLS78xIWqxj0B+Q4EmkX/W4hdigG3wax8rrgnZAs
+	i8x5uxcKPLiM1x+mOX9gvKjKGHbZdi8wsVkbdam9+CROF5T1VjH587nubdgGs1RyQO2ACVVMcYL
+	hc2bOaFGSB0CQiBLf8r2eE3n0ucoBxxFjffKkmgRujAtRIV+qjkevN7d3ljIbZdL2lwQyevc1IX
+	zF0F5k50Fz7oSTsJ80TiqvvXH1WBR7Hbm50JF+41WfSD5jaREk+JFXYAA87tkORsHwH1FfIkevn
+	L7+n5huzQ1Du8I5TeC69SOdnZ/SNGgoKsmRBXYkNJlTo7HXvgFn0km6jn6DpPS0qrPdskCMXy+3
+	UiVSQjHuX+xg4RjulDfl/NGxf8XvnwOI9CWkytQ87Qs0szTBYfFOeP8mmZwxs3srP+y7/HK3jTb
+	dwV8evsmzyGxxyrsnnMKk8PF+0wCKkKdop77S4dHGpvrsfIIKIVuqKlJc19nxvAIHSoUvMlk7l/
+	5x0l0Nu2MVMo8Pp5IA3PXlDZSQqO0Y3eP+VBTRc7JeDgCMenLLrkBuyHwYzP8BaBXfx1+fq7SAG
+	it8i6EDn+F5hVxXOGTReTsYAqaY0C+fMLoec5KpaHlgiZ4XnM+VrIulWq49ihZaOt1w=
+X-Received: by 2002:a05:7022:e80d:b0:1b2:41af:c21c with SMTP id a92af1059eb24-1b5d711b4d7mr3415070c88.39.1796413884711;
+        Fri, 04 Dec 2026 11:51:24 -0800 (PST)
+Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm10459974c88.0.2026.12.04.11.51.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:51:24 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] md: reject inconsistent reshape state during assembly
+Date: Sat,  5 Dec 2026 04:51:20 +0900
+Message-ID: <179637501342.1425433.17124866246346683813@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,161 +97,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179641386344.2082270.258811557780805610.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the irq/drivers branch of tip:
+slot_store() permits a slot below raid_disks + delta_disks while a
+reshape prepares additional slots. The v0.90 and v1.x validators can
+copy a nonzero delta_disks from a superblock whose reshape_position is
+MaxSector. The stale delta lets slot_store() pass an out-of-range slot
+to a personality whose table was allocated for raid_disks only.
 
-Commit-ID:     0b1f3ec94340d91f1328bee164a7fb302d9de266
-Gitweb:        https://git.kernel.org/tip/0b1f3ec94340d91f1328bee164a7fb302d9=
-de266
-Author:        Lorenzo Pieralisi <lpieralisi@kernel.org>
-AuthorDate:    Thu, 03 Dec 2026 09:52:24=20
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Fri, 04 Dec 2026 20:47:48 +01:00
+KASAN reports:
 
-irqchip/gic-v3: Rename nmi to pseudo_nmi
+  BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.c:2106)
+  Call Trace:
+   raid10_add_disk (drivers/md/raid10.c:2106)
+   slot_store (drivers/md/md.c:3370)
+   rdev_attr_store (drivers/md/md.c:3788)
 
-Currently, the terms "NMI" and "pseudo-NMI" are used
-interchangeably. That creates confusion with upcoming FEAT_GICv3_NMI
-support. Rename helper functions and variables related to pseudo-NMI
-to make the code paths clearer and more explicit.
+Validate the freshest superblock's raw reshape tuple before
+validate_super() commits it to mddev. This makes a failed RUN_ARRAY retry
+metadata again. Treat an implicit RAID0 layout as the canonical -1 on both
+sides of the comparison so ordinary RAID0 arrays remain valid.
 
-Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Acked-by: Marc Zyngier <maz@kernel.org>
-Link: https://patch.msgid.link/20261203095224.110598-1-vladimir.murzin@arm.com
+Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a spare.")
+Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.5403557298223708081@gmail.com/
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 ---
- drivers/irqchip/irq-gic-v3.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+Changes in v2:
+- Validate the raw superblock before committing its geometry to mddev, so a
+  failed RUN_ARRAY retry cannot skip the check.
+- Canonicalize an implicit RAID0 layout to -1 on both sides of the comparison.
+- Keep Fixes: ba1b41b6b4e3 because that commit made stale delta_disks expand
+  slot_store()'s accepted index range. These changes address the Sashiko AI
+  review:
+  https://lore.kernel.org/all/sashiko-outbox-248433@kernel.org/
 
-diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-index 9487364..d9049c0 100644
---- a/drivers/irqchip/irq-gic-v3.c
-+++ b/drivers/irqchip/irq-gic-v3.c
-@@ -87,7 +87,7 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
- #define GIC_LINE_NR	min(GICD_TYPER_SPIS(gic_data.rdists.gicd_typer), 1020U)
- #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
-=20
--static bool nmi_support_forbidden;
-+static bool pseudo_nmi_support_forbidden;
-=20
- /*
-  * There are 16 SGIs, though we only actually use 8 in Linux. The other 8 SG=
-Is
-@@ -117,7 +117,7 @@ static bool nmi_support_forbidden;
-  * - Figure 4-7 Secure read of the priority field for a Non-secure Group 1
-  *   interrupt.
+v1: https://lore.kernel.org/all/179631974158.3729010.8619704387637000613@gmail.com/
+
+The bug was found with an LLM-guided test generator. The original report is at
+https://lore.kernel.org/linux-raid/179489219553.3099317.5403557298223708081@gmail.com/.
+A reproducer is available on request.
+
+ drivers/md/md.c | 56 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c71c3b043496..519695040e6c 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -3916,6 +3916,57 @@ static struct md_rdev *md_import_device(dev_t newdev, int super_format, int supe
+  * Check a full RAID array for plausibility
   */
--static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmis);
-+static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmi);
-=20
- static u32 gic_get_pribits(void)
+ 
++static bool inactive_reshape_is_consistent(struct mddev *mddev,
++					   struct md_rdev *rdev)
++{
++	int level, layout, new_level, new_layout;
++
++	if (mddev->major_version == 0) {
++		mdp_super_t *sb = page_address(rdev->sb_page);
++
++		if (sb->minor_version < 91 ||
++		    sb->reshape_position != (sector_t)-1)
++			return true;
++
++		level = sb->level;
++		layout = level == 0 ? -1 : sb->layout;
++		new_level = sb->new_level;
++		new_layout = new_level == 0 ? -1 : sb->new_layout;
++
++		return level == new_level &&
++		       layout == new_layout &&
++		       sb->chunk_size == sb->new_chunk &&
++		       sb->delta_disks == 0;
++	}
++
++	if (mddev->major_version == 1) {
++		struct mdp_superblock_1 *sb = page_address(rdev->sb_page);
++		u32 features = le32_to_cpu(sb->feature_map);
++
++		if (!(features & MD_FEATURE_RESHAPE_ACTIVE) ||
++		    le64_to_cpu(sb->reshape_position) != (sector_t)-1)
++			return true;
++
++		level = le32_to_cpu(sb->level);
++		layout = le32_to_cpu(sb->layout);
++		new_level = le32_to_cpu(sb->new_level);
++		new_layout = le32_to_cpu(sb->new_layout);
++		if (!(features & MD_FEATURE_RAID0_LAYOUT)) {
++			if (level == 0)
++				layout = -1;
++			if (new_level == 0)
++				new_layout = -1;
++		}
++
++		return level == new_level &&
++		       layout == new_layout &&
++		       sb->chunksize == sb->new_chunk &&
++		       sb->delta_disks == 0;
++	}
++
++	return true;
++}
++
+ static int analyze_sbs(struct mddev *mddev)
  {
-@@ -187,7 +187,7 @@ static void __init gic_prio_init(void)
- 				pr_warn("Broken GIC integration, security disabled\n");
- 		} else {
- 			pr_warn("Broken GIC integration, pNMI forbidden\n");
--			nmi_support_forbidden =3D true;
-+			pseudo_nmi_support_forbidden =3D true;
- 		}
- 	}
-=20
-@@ -514,10 +514,10 @@ static void gic_unmask_irq(struct irq_data *d)
- 	gic_poke_irq(d, GICD_ISENABLER);
- }
-=20
--static inline bool gic_supports_nmi(void)
-+static inline bool gic_supports_pseudo_nmi(void)
- {
- 	return IS_ENABLED(CONFIG_ARM64_PSEUDO_NMI) &&
--	       static_branch_likely(&supports_pseudo_nmis);
-+	       static_branch_likely(&supports_pseudo_nmi);
- }
-=20
- static int gic_irq_set_irqchip_state(struct irq_data *d,
-@@ -600,7 +600,7 @@ static int gic_irq_nmi_setup(struct irq_data *d)
- {
- 	struct irq_desc *desc =3D irq_to_desc(d->irq);
-=20
--	if (!gic_supports_nmi())
-+	if (!gic_supports_pseudo_nmi())
+ 	struct md_rdev *rdev, *freshest, *tmp;
+@@ -3941,6 +3992,11 @@ static int analyze_sbs(struct mddev *mddev)
  		return -EINVAL;
-=20
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -628,7 +628,7 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
- {
- 	struct irq_desc *desc =3D irq_to_desc(d->irq);
-=20
--	if (WARN_ON(!gic_supports_nmi()))
-+	if (WARN_ON(!gic_supports_pseudo_nmi()))
- 		return;
-=20
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -806,7 +806,7 @@ static inline void gic_complete_ack(u32 irqnr)
-=20
- static bool gic_rpr_is_nmi_prio(void)
- {
--	if (!gic_supports_nmi())
-+	if (!gic_supports_pseudo_nmi())
- 		return false;
-=20
- 	return unlikely(gic_read_rpr() =3D=3D GICV3_PRIO_NMI);
-@@ -913,7 +913,7 @@ static void __gic_handle_irq_from_irqsoff(struct pt_regs =
-*regs)
-=20
- static void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
- {
--	if (unlikely(gic_supports_nmi() && !interrupts_enabled(regs)))
-+	if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
- 		__gic_handle_irq_from_irqsoff(regs);
- 	else
- 		__gic_handle_irq_from_irqson(regs);
-@@ -1164,7 +1164,7 @@ static void gic_cpu_sys_reg_init(void)
- 	/* Set priority mask register */
- 	if (!gic_prio_masking_enabled()) {
- 		write_gicreg(DEFAULT_PMR_VALUE, ICC_PMR_EL1);
--	} else if (gic_supports_nmi()) {
-+	} else if (gic_supports_pseudo_nmi()) {
- 		/*
- 		 * Check that all CPUs use the same priority space.
- 		 *
-@@ -1958,15 +1958,15 @@ static const struct gic_quirk gic_quirks[] =3D {
  	}
- };
-=20
--static void gic_enable_nmi_support(void)
-+static void gic_enable_pseudo_nmi(void)
- {
--	if (!gic_prio_masking_enabled() || nmi_support_forbidden)
-+	if (!gic_prio_masking_enabled() || pseudo_nmi_support_forbidden)
- 		return;
-=20
- 	pr_info("Pseudo-NMIs enabled using %s ICC_PMR_EL1 synchronisation\n",
- 		gic_has_relaxed_pmr_sync() ? "relaxed" : "forced");
-=20
--	static_branch_enable(&supports_pseudo_nmis);
-+	static_branch_enable(&supports_pseudo_nmi);
-=20
- 	if (static_branch_likely(&supports_deactivate_key))
- 		gic_eoimode1_chip.flags |=3D IRQCHIP_SUPPORTS_NMI;
-@@ -2050,7 +2050,7 @@ static int __init gic_init_bases(phys_addr_t dist_phys_=
-base,
- 	gic_prio_init();
- 	gic_dist_init();
- 	gic_cpu_init();
--	gic_enable_nmi_support();
-+	gic_enable_pseudo_nmi();
- 	gic_smp_init();
- 	gic_cpu_pm_init();
-=20
+ 
++	if (!inactive_reshape_is_consistent(mddev, freshest)) {
++		pr_warn("md: %s: inconsistent reshape state\n", mdname(mddev));
++		return -EINVAL;
++	}
++
+ 	super_types[mddev->major_version].
+ 		validate_super(mddev, NULL/*freshest*/, freshest);
+ 
