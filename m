@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427398;
-	b=lIIVc5NvHzSS7+FmFGdoLZ0OX6Ts/eB+fqWXBf/koohSxj8XYHISM/w7etVfxvJo27d7
-	 wxeRY/UKWio7ux+jvn1nlqwV+8UHC2Pc0MN+I3m9llnsbZxK2/ykv04wU6l0CNzjt7cnX
-	 E9NFXtTLSRiJwqB4wABKb7t9yplIzjEx3QPLadazq+uohA1CwknselNFiM9MsMmwvW41d
-	 0gKdFG2jqQffOsd5D+68XxodPk8+8/Ho3S5AYQSPqUV+mDgH24hHN7MdAfKO1sI8kk8Ur
-	 9cqV+4MXHSuajCAHPoTCfM6kzVXYOJijeef4hXdSGBut37TKw3k70qI2X2LT3UllnbQ==
+	t=1796427402;
+	b=fNvfwNZcgZlbnYHQwOIXS5idPCO27ThlZT+Ug4liFht8XhXn4N9GjXtUHzCd0td3b1tM
+	 I8maAFHcf/516qTOSU6GE6Vtiis2J1VDFwhmiZcK4v9NdmYycmb7OmaRBbMIhBjLeT6YH
+	 ZyXON5jZsFH5F7xLXQnwCzqXueSLxmnGVc7Y43349FUnCnsr9p4YUfZX8W2q8zJJf8eZs
+	 S63ieY+Qa25BmMnSN3yzscB8BC7Q+WqUhWtOr+jW867FyM+PMtCsEcnG6rGX2kYmioyB/
+	 rrc8gvFEL5sgVRKTM+XDsAApb5gBoGOLk3I15QOYtWeUv17ENbJu7KTjStrySWYr7aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427398;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427402;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HMe1VhE61uLPFVBi2gonRtMRLklYZGrpV0zUnVNe1tA=;
-	b=BqE2eOnYp2wW2BRMg5PD1bgBj0HRiNwWQmqgRjCiV0kuRy+a8CHODvB8/o4etFnV83zI
-	 VSqRbZAy/6Dbr8XPGa1jp7BDyqnlfRls+4eRn14iS0xOc5c3OuMef8s2zNtxjD0mbLuNF
-	 UO8M7PAGm+TbbDPmniAVg+wl/whIU6619sNQiav3HFhSpQ8J7r9Z4Mw5OpxBeoPSEMTJm
-	 gEUWMNtVQdl7XkWxGy7DrafhPgVnsprT3Uj8YB7FOAvuLJon27E46T01Ym/cqp1FcGKRm
-	 fKs6NprW+/Dar6t6CW6NZrTIyZNJPs5IAdTE1xrf2koDvQUVLcbnDS5+r5Imvy46ZoA==
+	bh=1gfwk2dBp3NbBYEyLOf80gloeqaV/tI5s3PpAHCpJg4=;
+	b=qgLjtlR9cGmYSfugWS7exKeXfBDZBTaj78CSzlFSFmeb0MXseFkDD67YedpGM8KWw6Yn
+	 EML8APnnlzMF1/91TnaGu8zN/CgadwSLssZcsl7Uflvy019iv02xu36ZXZMNAMgydszO4
+	 E/iL/Yj61J0+TBi8Nv0qknO7da4RMFgGJJ44z5/jBZ51/1eEC6n+Y4+9i4nDx9S2gys/v
+	 ttQj9//4DIn7JhkpmIGrIPksVvD7o68faglslJB2/Ym6ajTT8tRZ4N8FZh629dKq9BGGk
+	 vY4G0orRfQxfki3FBk8InXJzj1Rm118MX8WGWHoXgz43c62/Yav8lJ2QkOaBt0L/jCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3Ror8u3;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Au3Gs7/8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300B0606A32C
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 23:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300B0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB87606A698;
+	Fri,  4 Dec 2026 23:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3Ror8u3
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38699cf08dfso1972591eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 15:36:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796427397; x=1797032197; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HMe1VhE61uLPFVBi2gonRtMRLklYZGrpV0zUnVNe1tA=;
-        b=s3Ror8u3wXMpw3GUCR38r0AjgvcojKDhFq859Roa4Lv/6sYj9OmthstPBwrj/6mKgn
-         w5DbyAgHw6xCctypbIHJDFKQf46WVYPk7DWFPISKYgTRwXC1Emb+QtXPSJrWwL5ZQeKh
-         8ltcN+Gfqq/KMIK9yfhVrCyMbDVOVXGcb+vdCSsWe4qrqfVtUQ8ZbOkySDFbGRt0xiHR
-         l5+JxsLT2VhQewt2x/tfmxGDvtOULVri/RvfpOBGxBcqsDqA1weP78nBzMJkMm7UENHp
-         lZZULk+PVB3w7xhwLx8iLbSNhtnFYHR5tE/vsu9NaA4MPUQZhqccwGM1fXZNttQBx4hu
-         KjHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796427397; x=1797032197;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HMe1VhE61uLPFVBi2gonRtMRLklYZGrpV0zUnVNe1tA=;
-        b=QVNbsrkNQeefTDReuOYEqWf1sfqm+DXgh7zmSWjNrtNe07OjZdIzqQrY08FaP5k8/9
-         QUprbpj42m4bEZPpGN7cPhjRkk3sR/FAh2uNTNlRcnjQE5rDQZfJuhz5BmryYS+5HaMc
-         jGOY18YpF58+EZHKFfFaspjqwx865a7dns285khcJdDaH+l9nCr5hwtLT8oEDP+WDjuK
-         k0pY9xKVFw4n1uYkDnlKqHanYsmt65KoyiTg0xNjY7ovAo3UCrc3QXDxHWx+WAPfcn3V
-         1KSVeTDPL3GRGmBnhLZObRuyESXcpbo0q5cb+uexG1CTKxrcWu3Ve2aIxXvixUKZ86gA
-         F5pw==
-X-Forwarded-Encrypted: i=1; AL+hErEdMnN6Ge0hThLcGxf8CIiuAR3NKiQM/5SJRX7lcOUK9X3VxURTLCIxh4espOS2hs2rkYVzcqIzoPtG+dQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYmLak0nEhBTNBmKPnmn8R2rWgSrHvHSEnm9cYPXiONeOfkyyW
-	UtyIqC9OFBDzg7VsFfWP5rAmyYZH8OgyZhr+PLYDLSIxIpnoNCKkEPaKLF9CtigQ
-X-Gm-Gg: AZFdTZcxgRIvbEOPR1A0WKLRwD6v5bjZqjj6hiVsT09UD3sfqWRjquksfmtCvRgHlOZ
-	rEUvTiyfhGCiQLzLSEitHqnhK2klEp0rrXSTsgxvW/HG3FzknDqdluxr9WKsATdIHLZCTdK8SJO
-	llaeh3Hp1CKVNO1AekzhJRIPjIYnhb9f67jsJ2H5RzPeRrFZb/v9k6sIr+jCughma3WVdmVhP5L
-	gq5F4c5RNG36KmiOXl796CnV6o7oToELJY0APs3DHpYeizAiVcvzDssmX+1KUNawY8B0GbK5mmT
-	1NzoYzHI9ArBscTvpmIShdmNHo+V6kJQRK8hSfyyVPbSoGD4AUWmmMWbKXRVwN6DX6juxY1rF5G
-	ES80lLSlt31wsqFnHTcNpOfmVpJBTnWiYavlXhpBD2kxv5XXcLuf9qr9WPxIzjzHMG4adtKK+tg
-	I/J2CnE6MVA3p9zdMw1Wh7r3hvSpqxkQa9CsHvjhuZpO6o7J5d6bQB36PCqkPXGn0vQEcqlMwHQ
-	375VIHOGzkbcPIqGPat22V/zyC6zAa0Aws5OIUCL7kcc+In5E4V825W2cOEkpACytDQBW+u1rVt
-	fjA4EPyP2YJbVvdxHK4U0Q==
-X-Received: by 2002:a05:7301:4309:b0:387:4952:474c with SMTP id 5a478bee46e88-38752142299mr3283474eec.21.1796427397013;
-        Fri, 04 Dec 2026 15:36:37 -0800 (PST)
-Received: from localhost.localdomain ([2804:7f0:bf02:eff9::31f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm10476150eec.17.2026.12.04.15.36.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:36:36 -0800 (PST)
-From: Augusto Carneiro <gutoohk@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Augusto Carneiro <gutoohk@gmail.com>
-Subject: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Date: Fri,  4 Dec 2026 20:36:11 -0300
-Message-ID: <20261204233611.3062683-1-gutoohk@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Au3Gs7/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 896001F00A12;
+	Fri,  4 Dec 2026 23:36:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796427402;
+	bh=1gfwk2dBp3NbBYEyLOf80gloeqaV/tI5s3PpAHCpJg4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Au3Gs7/88D08fRyrjTFsFMdvm5yVLPVaaTWHjM4Ou6h8uBnqRZ9SDsU+Q2Qgo9Oxg
+	 j21eeH5HpOFAywEcjTgae4cm/3HAHulZER/YqyiIbeiQSzxv3wMSvoM/URlpscvRXR
+	 3RvKQaIV31yF3faVgEoH+K+R6YBJGnVfgu5+4XX8bt3ir/Rbx74KU7kJwrEtR1/2wU
+	 brhPaCbGHZJxXo4atUIPf6PqwOFCwO5gWk0AEpq/kbA9sGiFuW5Gev4p9nUqwDyiD0
+	 6M02AmwZHGVCnxrM/Ufr+Qd1vg0jT56SHxxX5a0FVfpjvv0smHDK+ZcM7APf4sVzFO
+	 WHjoZdbHjIeng==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Roman Linev <admin@mswin.me>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: dispcc-sm8250: Don't park mdp_clk_src at registration
+Date: Fri,  4 Dec 2026 17:36:02 -0600
+Message-ID: <179642739297.1649732.17845524447176885102.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261122024001.375239-1-admin@mswin.me>
+References: <20261122024001.375239-1-admin@mswin.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,58 +64,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On the HP Laptop 17-by4xxx with an RTL8821CE, the firmware repeatedly
-fails to leave deep LPS, logging the following every 2-4 seconds:
 
-  rtw88_8821ce 0000:01:00.0: firmware failed to leave lps state
+On Sun, 22 Nov 2026 05:40:01 +0300, Roman Linev wrote:
+> Parking disp_cc_mdss_mdp_clk_src at registration time breaks the EFI
+> GOP framebuffer on the HUAWEI MateBook E Go 2022 (gaokun2, SC8180X):
+> the panel goes dark as soon as dispcc-sm8250 probes and stays dark,
+> while simpledrm keeps rendering into the framebuffer.
+> 
+> Use clk_rcg2_shared_no_init_park_ops for disp_cc_mdss_mdp_clk_src, as
+> was done for sc8280xp and x1e80100, so registering the clock no longer
+> reconfigures it. The firmware framebuffer then keeps working until the
+> display driver takes over, as long as its other resources (MDSS_GDSC,
+> the MDP branch and the display PLL) stay enabled.
+> 
+> [...]
 
-Each failure briefly stalls traffic, which shows up as audible dropouts
-in real-time audio such as video calls. On the affected machine about
-19,000 of these messages were logged in 24 hours, with good signal
-(-37 dBm on 5 GHz).
+Applied, thanks!
 
-Setting rtw88_core.disable_lps_deep=y and rtw88_pci.disable_aspm=y
-makes the errors stop, so add a DMI quirk that applies both
-automatically, as is already done for other HP models.
+[1/1] clk: qcom: dispcc-sm8250: Don't park mdp_clk_src at registration
+      commit: da435413e63682318f38651c436d2e95eb39008e
 
-Tested on an HP Laptop 17-by4xxx (SKU 568B7UA#ABA, RTL8821CE, firmware
-24.11.0) running 7.2.11 with this change applied: with no module
-options set, both parameters read Y after probe, and no "failed to
-leave lps state" messages were logged in 45 minutes of use. Only the
-combination of both quirks was tested, not each one alone.
-
-The problem was diagnosed and this patch prepared with the help of an
-AI coding assistant (Claude Code with Claude Opus 5.5); the submitter
-reviewed and tested it.
-
-Signed-off-by: Augusto Carneiro <gutoohk@gmail.com>
----
- drivers/net/wireless/realtek/rtw88/pci.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index d612a6b3a..5e0ef0edf 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1810,6 +1810,16 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
- 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
- 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
- 	},
-+	{
-+		.callback = rtw_pci_disable_caps,
-+		.ident = "HP Laptop 17-by4xxx",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 17-by4xxx"),
-+		},
-+		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
-+					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
-+	},
- 	{
- 		.callback = rtw_pci_disable_caps,
- 		.ident = "ASUS TUF Gaming A15 FA506II",
+Best regards,
 -- 
-2.56.0
-
+Bjorn Andersson <andersson@kernel.org>
