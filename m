@@ -1,74 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381896;
-	b=rwiZwdPe9NhRGXNuvjLjtFnhDNb/7ZhcuuvVZk6bzPOcgrQ7f4j1fd4yWP33iBPpdD83
-	 VvnZfluLcn5scrUH67yP/WUdsxIWjHnb1t9YrmnII0/Kv6J8ZhGqcajfupLru1lwzSyPq
-	 byZtC21U0EU8HMhHNSGePRixClnhAP6FBobuzVFcsRwovFU9e6lJicix7xcImi6nJ5idZ
-	 CtzIuooOkJsnMzqISSKdWHt8Lh/j40sO0MvlRzu2owd2QvlZV7FsGVF/h2dWYG3Hlo4g4
-	 d4ty5EjNFpQJKFQgQBfsMGBY0fzv46xqr2jAz/eeaDLhFWzugp7XbF6g9fblMRXjVuQ==
+	t=1796381898;
+	b=vQcGU3zhzOWL6Lqtl4rBuuz6t8L9k0uftFLG+GUICSbCYG7tGIRYQtItoE8HZP+11oLG
+	 0G4j/lZmKMkur8cV+ea15p6P4XaWQaavClFenG3yE5iWV8MPa4/g01LR+dCzgl8ysHH+T
+	 zT/j1S8LJPbGfbEFWc6DT8cT3b3yiyfXSmQ/DFwyQIiAuY9tuRlQpBwpbdN0SSr3GPggY
+	 zmP3Pk6elM4BwcupqxXiNzQ7cIR9GZNudmo4poUqFQDZpQV6baEHwe+jiHGzkv94vjV+u
+	 QNl1GLAra5yXdAkTpZixZRB33JcJo/DfEfQrAzliRdTc9tNdKVTgnwDbdASNbJgcSBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381896;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=sh20fU4VbNIpUHqRmqT2i688FjY/U/u6FVMdkIrDeRY=;
-	b=q132FvoMzSsRWad4a5SFPfEyBZiUeF1tJJhgKPXsukN6UXVMIQzzVypYiHCpUgi8qb94
-	 jqVozS4F9Fmm7UfhdGAu5QK4akbYPBoZKEXOMBvW0pJ3Tv7kCVU4H3UnYIGtIbpNaJdC8
-	 gQcT0BgrD2IKkoWHLhBMOa2MffEgMffNIwdaBaOe/ZHB96S685rvYMQW1v0X2rXpercxL
-	 dZJ02IwxPsET/kOJkBTsDEBhqhLgfv91i4L3cST/17hgG4UAN2+iOgL9OpO6spuXoEbgO
-	 BjrI5MHz6krXw8uKTwT8BA6/QU613/kGc22pTha24wFA2FF3prCBr53M1N/kN2arX5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381898;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YjCet3Hs5ZF2AWBKnxrEpOa2Ow1nzsyQ1/K1K+iZbdQ=;
+	b=4sf+LldpBG6bKvYiOrLuLM9AH2y6SFOCmXKZmFDalN54HklvqgE1pu61eoEwGiclDLq6
+	 jyInNJlv2OcT7IXId2sFyrVDoGB8vaTBK/GLVKLL+XgrOih0ZUfmCnASw8x6F+sDIFczs
+	 WUZkGlIPGUzcWVa1YstgUgxj24Kl1195GPZAppOiuJ5iVFCUb7xit9pzQ97Y43X43c5af
+	 hfVchxbzm1I4L7kg4mS4DD6UL1YB9HzK2FHQFLSadh223znYYi7GSfRaDhf4G7on+2e5r
+	 6tO98k0EsIbo1QWOEKLC+1C8iOpQeOfTi5xjleGIeHw39AXJs7x+L6FCh7R6oxmk2jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=nIBHTyiV;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJRXfPP6;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BB8606A330;
-	Fri,  4 Dec 2026 10:58:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BB8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612EA606A33C
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 10:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612EA606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=nIBHTyiV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=sh20fU4VbNIpUHqRmqT2i688FjY/U/u6FVMdkIrDeRY=; b=nIBHTyiVV/KrkKLAD9MacC6VQ3
-	ncUnfrgynwbOwwEWwns2yVK7G3UyAmNREl3gaedSYcW71+Yl4q2UcKDWaIGylw6LMR7MoDGhbJWWu
-	Uj8h5B3UCCIcmujJt9T8EGygwk4Uu9YBtixim39Zesw4j3CQnefrqQKqNKtC7AHdbzHdaeVE4lMRB
-	AlQGDIkDP1+lbMUNTtrZ5Ibo7+RMjTmdi8KlmaomJnHx8eYLf53B3ZZ1lugZjJ01JdU8/FrilnfuS
-	DoTY2jBu5Is7JYdHkmMNa+Hq+l74mBGGcs4FOjqYggEMr8pCrTWCIM+xmvdsbTUJF6bRYf6bnuo5R
-	CmtE2sVw==;
-Received: from sslproxy06.your-server.de ([78.46.172.3])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xZQzO-000Iaq-3D;
-	Fri, 04 Dec 2026 11:58:07 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xZQzO-0003BA-1p;
-	Fri, 04 Dec 2026 11:58:06 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-pci@vger.kernel.org
-Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Alex Elder <elder@riscstar.com>
-Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
-Date: Fri, 04 Dec 2026 11:58:05 +0100
-Message-ID: <5372347.31r3eYUQgx@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <20261105212412.591931-1-elder@riscstar.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJRXfPP6
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso395032f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 02:58:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796381897; x=1796986697; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YjCet3Hs5ZF2AWBKnxrEpOa2Ow1nzsyQ1/K1K+iZbdQ=;
+        b=GJRXfPP68hJXrjV/nmCCRZp5XnkZfptUtsVVkhe8H5U5NeOXrhzlfZNAdQQ/VHKkK0
+         0HJG25MnOCoyKYJJBFSYDEmJ8oOs7+/JbY7jVsWT+1g28aKA6iN58l32RRK61MwyhXLG
+         +6U6qSDl4t+7mfwhHgY0t47/o8QFxerv/bJTm4SALguHLvF08mqhz4Pre1wKATb8CGKI
+         E8udMi/Cjxnwefy5KI+hqM5ky6pcxlR5PjXf6gGFbhleeYPMeE5hr+ka8ZHTcMGLGm0l
+         62Jla4sdcnXpFWjUaJv/PYkHUpK6+iilJJK65lUuPh8nFiusiy+FrKyFq9yc9U23NxGT
+         2HMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381897; x=1796986697;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YjCet3Hs5ZF2AWBKnxrEpOa2Ow1nzsyQ1/K1K+iZbdQ=;
+        b=nUfVs6SaZvVEdXdt92UDKuQaejH5s+pFzTGyE1phNDYEt7Iia/w2FGIiNNj3MKBK1M
+         ZVY101ef0tf+vanmrjYEsb4JoNMvNCmdyAyi3D98VY3DE1d78YBhA6fnICg1Hgre5pir
+         wAScB13NGGVacxKozGbVacQH5nezcY0TCJ0MBnTj1t8DfQ1wFtNg14Wnz0MgcjYg2/Vl
+         kaFDdRgCynCf3J9EO5d3fegoTgRvJUxMpsMXUePUr0eQGkmzX1H8Q9io/uO/hek5C71i
+         RROUC7xiKWdhvI9alOXYrKWE2H+zxUhj+TLuc+WYBpesZ8EcUiGOovDaolV2OZ9pRnXH
+         0IcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjOAjziXOkiw+Njwi59AaBBjtd5SWXnbhkJ4CFdXlloR++qX45MvMVn8pLGnb2Zm8R/iLZ4WzorwMU7SE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zPnLm0cQLDwL1uGyVRWQr2ZoeFE3rmc0jgGOf6lmg8i+D2fFT
+	TeiOyvoryyKyDmcztBr54TDN6MfqBF9g/lGxAaJ1/huqZ01KubaaEeHi
+X-Gm-Gg: AZFdTZf9gPQ/kE4FWbb23gZiKzSzbw0tj/Y7wJYkPXAwEETf1qSCzTnVDMTSkM6lpK1
+	+pYdxHG1cQvkvsN6s67j+eHw5E3E+omsXIlw/Au3fH8EC9I5rw7qUF3L8GcVhbpp/HEQClc1fK7
+	E33ioTimv+gUmyokwwY5wbDB183yh0TWDOvE8eCNo6EVVofbUj8aHr7/+AqhYbIYc6N50jtSDIS
+	Zw9qJrBoHBvdcN0d4WFFeNm45iQ0cuv73f20qe+pboPZZ8noN8uUx1F2x1i4jLAn5epZsVygmR6
+	k/FqGKXcC8YTDnsJIk776jP7g2CZzEKUtsgTyz6wfwScATbOCjLDqFmp+CREj8/yKngAW8YXflk
+	y5IgB6SxYNy/VQ2bdudPm7B5qBkW9Rh8WAnlRRsb7FhTtAUzcRIr3TaeXc2Y9bM6pQuACqXuoSr
+	I16oR53g9KgMhOLSPnEAKUH+xouYjf0MIFooxbIOojUOsV5DM8U9QUBlOcxmDOthFGk18HCGTto
+	mO+QKVqKVP5n3Lji3uX9LRuSGKE0zYx6vq6ZUx7vDxM3oxI6yLFK7ZD2ZjC52yhxkWi3991ZHS2
+	MxyTZbg6qAZc4iNU4UfPUmv5TTERlwIMoAd9dcXkN9o4ByTdFVS/1SBe
+X-Received: by 2002:a5d:56ce:0:b0:4cb:8315:ba1a with SMTP id ffacd0b85a97d-4d1ec91887fmr2597102f8f.50.1796381896721;
+        Fri, 04 Dec 2026 02:58:16 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm5856187f8f.9.2026.12.04.02.58.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:58:16 -0800 (PST)
+Message-ID: <f36fdb19-e61b-45ef-a356-fb47a1751a7e@gmail.com>
+Date: Fri, 4 Dec 2026 11:58:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,106 +92,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28201/Fri Dec  4 07:28:40 2026)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 14/35] hugetlbfs: fix integer overflow when punching
+ holes
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
+ <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Christian Brauner <brauner@kernel.org>,
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>,
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>,
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+On 12/3/26 12:37 PM, David Hildenbrand (Arm) wrote:
+> hugetlbfs_punch_hole() rounds up the offset to find the first full huge
+> page in the hole, and zeroes the partial huge page before it, starting at
+> the offset.
+> 
+> However, if the offset falls into the last possible huge page below
+> LLONG_MAX, but not at its start, rounding up overflows and hole_start
+> becomes LLONG_MIN.
+> 
+> Consequently, we will zero from the start of that huge page, not from the
+> offset.
+> 
+> Reproduced by allocating that huge page with fallocate(), placing data in
+> it through udmabuf, and punching a hole starting inside it: the data
+> before the hole gets zeroed.
+> 
+> Let's fix it by clamping hole_start to offset + len on overflow, as
+> there are no full huge pages in the hole in that case.
+> 
+> This has low urgency: hugetlbfs supports neither write() nor mmap() of
+> that last huge page, so only something like udmabuf could place data
+> there, which no reasonable use case does. No need to CC stable.
+> 
+> Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Am Donnerstag, 5. November 2026, 22:24:10 Mitteleurop=C3=A4ische Normalzeit=
- schrieb Alex Elder:
-> This series fixes a bug in PCI devicetree handling code.
->=20
-> If a PCI endpoint function is represented in devicetree, and it
-> implements a PCI endpoint bus, its ranges property must be created
-> dynamically.  This is because the PCI function's BAR addresses are
-> assigned during PCI enumeration, and a static ranges property cannot
-> assume a particular static BAR address matches what was assigned.
->=20
-> The solution is to dynamically generate a ranges property for PCI
-> functions defined in devicetree that implement a PCI endpoint bus.
+LGTM:
 
-Thanks for the series. I've picked your dynamic_ranges-v4 branch and
-managed to create DT devices for BARs on a FPGA attached to
-an imx8mp, including the dynamic ranges.
-But I noticed I had to add my own PCIe fixup regarding
-of_pci_make_dev_node for it to take effect. Is this really necessary
-or can it be done automatically?
-=46WIW:
-Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr
 
-Best regards,
-Alexander
-
->=20
-> 					-Alex
->=20
-> Note: this series depends on the patch "PCI: of: drop the reg_num
-> argument to of_pci_set_address()" found in this series:
->   https://lore.kernel.org/lkml/20261105153801.435566-5-elder@riscstar.com/
->=20
-> The entire series (based on v7.4-rc1 and including that series as
-> prerequisite) is available here:
->   https://github.com/riscstar/linux/tree/outgoing/dynamic_ranges-v4
->=20
-> Version 3 is available here:
->   https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.co=
-m/
->=20
-> Between version 3 and version 4:
-> - Dramatically simplified the description in this cover letter.  See
->   earlier versions for a more lengthy explanation.
-> - Dropped the first patch, which allowed a null pointer for the flags
->   argument to of_pci_get_addr_flags().  This wasn't really necessary
->   and didn't really add value.
-> - Indicated clearly that Andrea della Porta has tested this series on
->   the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
->   The current statically-defined ranges property works for this system,
->   and when the necessary PCI quirk is enabled, the dynamically generated
->   ranges property works correctly as well.
->=20
-> Between version 2 and version 3:
-> - The ranges property for a PCI endpoint with an existing devicetree node
->   is only updated if its ranges property has an empty value (i.e., it is
->   "ranges;", or is not defined)
->=20
-> Version 2 is available here:
->   https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.co=
-m/
->=20
-> Between version 1 and version 2:
-> - Included the first patch (which was previously posted in a different
->   series)
-> - Modified the last patch so the ranges property is updated only for
->   PCI endpoints having at least one "pci-ep-bus" node
-> - Rebased on v7.3-rc2 (and the prerequisite series)
->=20
-> Version 1 is available here:
->   https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.co=
-m/
->=20
->=20
->=20
-> Alex Elder (2):
->   PCI: of: introduce of_pci_build_prop_ranges()
->   PCI: of: introduce of_pci_update_endpoint_node_ranges()
->=20
->  drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
->  drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
->  drivers/pci/pci.h         |   1 +
->  3 files changed, 173 insertions(+), 51 deletions(-)
->=20
->=20
-> base-commit: 8c786803613eb0d3352417509611d1db877c65af
->=20
-
-
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
-
-
+-- 
+cheers,
+jose a. p-a
