@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413115;
-	b=dQofrFNydJxbdHZic6k27rifTzvPd1VkpfqLiwem3XA5gtzb7sNtaxR/Oa2HNjiTxxPp
-	 3Q/QBffMXbHOkUwTVzwOE0wieGRwg0Gp1na5QuOJ/VCpiNtPqzNfoeSULmkRwM/nOHxUL
-	 f0s7EuJpbY/BIZQdpyUw6RIqTJriSQVVgZX5Wvys3uE3nCvrPHwjuD9PzViGtZ224NPFr
-	 O/u088PRdyHQnW1VPCUalFoV7+ggnzUxNVw5oxfCdmXcmyFBlJ0wpGmWxZzGctawtwsm0
-	 fRnCwZgLzGhh6mQTRuFv4//0bSFcgs/4uad2EK+p5+DG/9Kay9ySZIqJF9rIHBERd4g==
+	t=1796413150;
+	b=ODAhJSM+RaMd2g26xhwhK2SbjHRXAQRVaDbc6M42MAtGVGHlr56x1FoUgQaSz3Afj5dJ
+	 nBA50k4bI4Yjygmvy9vm+egyWmyGF2gqXs9aa0TpY1cm71B7UjWL+vA/3Bv2BQVcG3bcO
+	 ZlJmfXNCzwdj3JAhYicsUb02dFMD8ZmIxrXsNnVPzeIM/lQ3WLRr3bqHZNvUTnE/AjT0q
+	 7g54CCMFHiirGBTmjGhrPXx1uRyqhtL6dDD4hDruxiie2ckQpNsK96sYXhPA48VkTeAdu
+	 DoXLTOwvFxrVdTTYaCDIepWtOTwoIfDt4UVNu97Vz4EFRE984P7+CJ7pwzGybL9t/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413115;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CctA3sTODI10avmjBWgDCu34zabX+jXKRU08h7eBi98=;
-	b=Kr0bcQNvRyXtmIE847E5MGLv80k26tSu0CvrCFyTIRK/ZypVC1ZGjet433K5xPIkcfNi
-	 5LUprK5qYpQe6+HUvd2k1ChuJQeCH6fs+pURP3ECZO/WmwQQ23k/JF0eXkWWED+7XoOw+
-	 o/myv/rOk3qrtAgCf5nYOveR/bSz0dNXANAF81+PrJY5Ll6AhtjVhXSXZqoYwNA6o/oXH
-	 GYgNjKP4c61HlvQJmR+tpZrq0eusfw1QK14quOo4x6YUjk1p1NMnn4NUYn5J24P1YxGjf
-	 VM+jnP2adbstxRyG8P9sjYKUo+66wCbwtz35Mw4f/uKw+rbm7JO/7eyZO0ybP83OWBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413150;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=5PsxgDPBDnJcsE5g0Rae6RoCPjSOQuIcJ+v1LzngbIg=;
+	b=uYO7rrjDH+4WaV+YIqjgKE4F8xCetk2Il1rHKLwaMCiDTyA8zwlBV6OkIdMjuBB04nqD
+	 5yQbl1qGlxSIk8eFy/NGyjd3XFTgYbTackXPZqFs1JjEqlzSTAl70JCm2TQvjQrDQxACX
+	 zBvxCujUNoPhkjNd6Wh8LE1/hCJjNXkjFPPFXboQUN2Cv1KxAisnMv5WH5rG/pUVJXUzD
+	 8ee28Jap6WC7uhlMQdd825FBRQDqDn3UCzZnCj6hFfW0OYAxCajo6tqWNcntKShgtCMc0
+	 sDNu6x4LVGsa4DHQe1qaFTwqbHdU5Fyc3eW0iKAS2jriwt0k91Zp/rQDl11hkS5QlYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L4/Z6FE+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABDE606A32D
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:38:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4/Z6FE+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2243A1F0093B
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 19:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413115;
-	bh=CctA3sTODI10avmjBWgDCu34zabX+jXKRU08h7eBi98=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=L4/Z6FE+qrAArB1W+UdwYTcJDb5qvXtp+Zg9EjhJVJecbGKDdRtUeZBF2FRZLAL+l
-	 D+uuexQ7YX8X/IqhcZ/AEiZfyW3/kG6WlJkUpV5brLinZBQiTy+ElEYjmK0kaPxTu3
-	 LRiCNxPJIPjbe6XnQauQ0KvWQj9NfH1T16GyZxNmhnCGSXI/JCCkdywkoi/WuCeWSP
-	 p54rUL7HGoYPi7WQECf6Xt88qmlBWoOf85ug4XeuXSL7IqcfqE0b/rYpjTR8e8P20n
-	 jkycUgs/oyJrluzlGsCMX8BvWlqdI2ecTpyIa5lQpvpjBct0L0oL2XDhGMTaRugUqv
-	 dZKcxQVt7g88w==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so12031861fa.1
-        for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 11:38:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHaQfQd0TKqUDmU4x1FKy1cx/p5OVGeq9NwH333vMqgTM41RjZsjLNnqSnXSZoeRGkRbRNqqhaw89xSriM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5EZ9sywsEh8cNM+yte5a/vNRtK3GFnbgImHxORPQ8Z5+x7lzf
-	oY0BtGDYTjvY4uKCtWNDqZJyPKpdZ5Q39BgcLrSwf4IhoCOhY9zmWUPDj9lh2iSRRUAHBsOxnM1
-	6OWEZH0ORq7JLx6mLAOC9H/QI74tt8AE=
-X-Received: by 2002:a05:6512:2527:b0:5c0:cb8:cd61 with SMTP id
- 2adb3069b0e04-5c385ee890emr803502e87.0.1796413113553; Fri, 04 Dec 2026
- 11:38:33 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99596606A322;
+	Fri,  4 Dec 2026 19:39:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99596606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1400:b6fc:7b90:6b35:724f:c910] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xZZ7Y-00Cjpq-2i;
+	Fri, 04 Dec 2026 20:39:04 +0100
+From: John Crispin <john@phrozen.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v2 2/3] mfd: add Airoha GPIO system controller driver
+Date: Fri,  4 Dec 2026 20:38:56 +0100
+Message-Id: <20261204193857.3801624-3-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204193857.3801624-1-john@phrozen.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,132 +69,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 20:38:19 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gErd+kW72Y4bobwQcjqbEr5pakzzjE5z4cYGwppNDZVw@mail.gmail.com>
-X-Gm-Features: Aa3M54pnfZ5eamCM8qGfHRd3gqrfafNJOpBziia_chqkygmU8QwAkEBCutyS66M
-Message-ID: <CAJZ5v0gErd+kW72Y4bobwQcjqbEr5pakzzjE5z4cYGwppNDZVw@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] PM: runtime: add new runtime metrics and summary
-To: Joshua Crofts <crofts@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Samuel Wu <wusamuel@google.com>, linux-pm@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:57=E2=80=AFAM Joshua Crofts <crofts@kernel.org> =
-wrote:
->
-> Add a new set additional PM runtime metrics to improve power management
-> debugging and reporting (these metrics may be useful to userspace utiliti=
-es
-> such as Powertop).
->
-> MOTIVATION:
-> The current implementation only measures the duration a device spends in
-> suspended or active mode, which is very limiting. We can't find out how m=
-any
-> times a device changed state or what its shortest suspend cycle was.
->
-> This overview would be useful for detecting power "thrashing" and tuning
-> autosuspend delays. Currently, sysfs only shows the total time a device s=
-pent
-> in active and suspended mode; from an energy standpoint, a continuous 50
-> second suspension is different from a device cycling 1000 times for 50ms =
-each
-> (these transitions can be pretty power-hungry). This could help userspace
-> utilities like PowerTOP to more effectively determine what is causing an
-> increased power consumption.
->
-> NEW FEATURES:
-> This series introduces the following new metrics:
-> - resume_count : number of successful transitions to active
-> - suspend_count: number of successful transitions to suspended
-> - last_suspended_time: duration of the most recent sleep cycle (ns)
-> - min_suspended_time / max_suspended_time: shortest and longest sleep
->   cycle durations to help detect power thrashing (ns)
->
-> By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
-> the following table describing the power stats of each device with
-> runtime PM enabled:
->
-> Device                           Status        Resumes Suspends   Active(=
-ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
-> -------------------------------------------------------------------------=
--------------------------------------------------
-> 0000:00:02.0                     active              1        0        45=
-688            0          0          0          0
-> 0000:00:1f.0                     active              1        0        45=
-687            0          0          0          0
-> 0000:00:1f.2                     active              1        0        45=
-686            0          0          0          0
-> 0000:00:1f.3                     suspended           1        1         1=
-658        44028          0          0          0
-> 00:03:0                          active             15       14        19=
-627        25899         42          5      14811
-> 00:03:0.0                        active             14       13        19=
-626        25900         42          5      14811
->
-> TESTING:
-> Tested with an x86_64 defconfig kernel and QEMU.
->
-> AI ASSISTANCE:
-> Gemini was used to prepare this series.
->
-> Signed-off-by: Joshua Crofts <crofts@kernel.org>
-> ---
-> Changes in v4:
-> - Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
->   add their stubs if debugfs isn't enabled (Rafael)
-> - Fix timestamp calculations as pointed out by Sashiko
-> - Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-8=
-1a966953a81@kernel.org
->
-> Changes in v3:
-> - Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
->   non-debugfs enabled systems (Rafael)
-> - Fix runtime status transition fixes flagged by Sashiko
-> - Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-=
-a3d8654baf8f@kernel.org
->
-> Changes in v2:
-> - Drop sysfs patch as it would have a non-negligible impact on boot times=
- and
->   the debugfs summary is enough (Samuel Wu)
-> - Expand cover letter
-> - Fix Sashiko findings - typo in commit message, race condition, duplicat=
-e
->   function call
-> - Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-=
-12ebf283db78@kernel.org
->
-> To: "Rafael J. Wysocki" <rafael@kernel.org>
-> To: Pavel Machek <pavel@kernel.org>
-> To: Len Brown <lenb@kernel.org>
-> To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> To: Danilo Krummrich <dakr@kernel.org>
-> To: Johan Hovold <johan@kernel.org>
-> Cc: linux-pm@vger.kernel.org
-> Cc: driver-core@lists.linux.dev
-> Cc: linux-kernel@vger.kernel.org
->
-> ---
-> Joshua Crofts (2):
->       PM: runtime: add additional suspend/resume metrics
->       PM: runtime: add debugfs entry for pm_runtime_summary
->
->  drivers/base/power/runtime.c | 151 +++++++++++++++++++++++++++++++++++++=
-++++++
->  include/linux/pm.h           |  18 +++++-
->  2 files changed, 168 insertions(+), 1 deletion(-)
-> ---
+The GPIO system controller of the AN7589 holds the pin controller and
+the PWM controller. The pin controller is a child node. The PWM
+controller has no node, so register it as an MFD cell.
 
-Please look at Sashiko's feedback on this series
+Signed-off-by: John Crispin <john@phrozen.org>
+---
+Changes in v2:
+- Drop <linux/mod_devicetable.h> (Uwe).
 
-https://sashiko.dev/#/patchset/20261130-pm-runtime-summary-v4-0-154a4c079ea=
-7%40kernel.org
+ MAINTAINERS                      |  1 +
+ drivers/mfd/Kconfig              | 11 +++++++++
+ drivers/mfd/Makefile             |  1 +
+ drivers/mfd/airoha-gpio-sysctl.c | 42 ++++++++++++++++++++++++++++++++
+ 4 files changed, 55 insertions(+)
+ create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
 
-and see what can be done to make it not complain.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 857ad039c997..196b0be1ab8b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22334,6 +22334,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,an7589-pinctrl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml
++F:	drivers/mfd/airoha-gpio-sysctl.c
+ F:	drivers/pinctrl/airoha/pinctrl-airoha.c
+ F:	drivers/pinctrl/airoha/pinctrl-an7589.c
+ 
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 81b5cb566996..65afbb32ad16 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -32,6 +32,17 @@ config MFD_ADP5585
+ 	  the core APIs _only_, you have to select individual components like
+ 	  the GPIO and PWM functions under the corresponding menus.
+ 
++config MFD_AIROHA_GPIO_SYSCTL
++	tristate "Airoha GPIO system controller"
++	select MFD_CORE
++	depends on ARCH_AIROHA || COMPILE_TEST
++	depends on OF
++	help
++	  Say yes here to add support for the GPIO system controller of the
++	  Airoha AN7589 SoC. The block holds the pin controller and the PWM
++	  controller. This driver registers the PWM controller, you have to
++	  select the PWM driver under the corresponding menu.
++
+ config MFD_ALTERA_A10SR
+ 	bool "Altera Arria10 DevKit System Resource chip"
+ 	depends on ARCH_INTEL_SOCFPGA && SPI_MASTER=y && OF
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 0697f8bbb65f..02e01adbc261 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -200,6 +200,7 @@ obj-$(CONFIG_AB8500_CORE)	+= ab8500-core.o ab8500-sysctrl.o
+ obj-$(CONFIG_MFD_TIMBERDALE)    += timberdale.o
+ obj-$(CONFIG_PMIC_ADP5520)	+= adp5520.o
+ obj-$(CONFIG_MFD_ADP5585)	+= adp5585.o
++obj-$(CONFIG_MFD_AIROHA_GPIO_SYSCTL)	+= airoha-gpio-sysctl.o
+ obj-$(CONFIG_MFD_KEMPLD)	+= kempld-core.o
+ obj-$(CONFIG_MFD_INTEL_QUARK_I2C_GPIO)	+= intel_quark_i2c_gpio.o
+ obj-$(CONFIG_LPC_SCH)		+= lpc_sch.o
+diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-sysctl.c
+new file mode 100644
+index 000000000000..40b3251200f3
+--- /dev/null
++++ b/drivers/mfd/airoha-gpio-sysctl.c
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Airoha GPIO system controller
++ *
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
++
++#include <linux/array_size.h>
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++static const struct mfd_cell an7589_gpio_sysctl_cells[] = {
++	MFD_CELL_NAME("airoha-an7589-pwm"),
++};
++
++static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
++{
++	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
++				    an7589_gpio_sysctl_cells,
++				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
++				    NULL, 0, NULL);
++}
++
++static const struct of_device_id airoha_gpio_sysctl_of_match[] = {
++	{ .compatible = "airoha,an7589-gpio-sysctl" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, airoha_gpio_sysctl_of_match);
++
++static struct platform_driver airoha_gpio_sysctl_driver = {
++	.probe = airoha_gpio_sysctl_probe,
++	.driver = {
++		.name = "airoha-gpio-sysctl",
++		.of_match_table = airoha_gpio_sysctl_of_match,
++	},
++};
++module_platform_driver(airoha_gpio_sysctl_driver);
++
++MODULE_AUTHOR("John Crispin <john@phrozen.org>");
++MODULE_DESCRIPTION("Airoha GPIO system controller driver");
++MODULE_LICENSE("GPL");
+-- 
+2.34.1
+
