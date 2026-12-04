@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365356;
-	b=dgxfoBOA86sDzKsNiaJWb1TSHWJ2HjXEIARNOViQTP/Z64pQayFDxOxjWe0LGMLFXQpc
-	 KVClQL9jJY5MP1sOr2Sq1kNr1X856J3RJQg9BK9fUy2GTQIZk7T9qZ9/2WMFZCXQlMRBJ
-	 ZctyNZx0cMxY6xXtx/kY8DOchkxDZPPrI0TWK3w46mE9Svw4MxuVrekK9DuPRHEYw/oAV
-	 FeO977uRNNAilqLZyT0+lJ0HxOi1bsQSRwtP6wO1ktKigHhVgQqlo5/PZJnICvQ+BBq3E
-	 1nK7r9ijx+Rqo765boS7/gChdcnCPsQ73hzHOj6Siyw3pm3xxqPgGbtWl7zONzkgvBw==
+	t=1796365359;
+	b=c2Pz72GBiTKGrI9js3QooWb2PQFyqYv2RIieKngTjorAczSZvKOoZbaTgR5bI+c6O8bN
+	 7B4q/TNRymPQj64ADptuVDyc7sclQ+83gTfLC0N4kLrSVOLHdN7ReJ5ZDllz67/Of12Jg
+	 xSXcbT2aNoZVVWpmHEBaVBnRqeS5ifM+So8LJ5nf9/hI0qJENWhoiuzNiSNfWTNZKTabG
+	 yP4cDDD2lSbjPzdlKA5iGnB4qkzLxx7B16AtYQbCPt0414Ko86w78bJhJSwQ+rCrFq3jc
+	 DTlRAwRcbCbFsVe/prlUewyZzsNTWQh7wRsyBwJDSOrWbQuprV0om6PUl1NJFiAGVTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365359;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,97 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=rKdRc+1r0PCJm3nGXZGvRsl6OeGs3aANbPDVr4jqDQg=;
-	b=w2DbR2kiOppz3kN6tAiDP7Lj5nJ75kjcULqDepc0GySvSpk4GSqP/OJf97+Vqocmp/yx
-	 KRd+GR2h2IkcJRCDgojjs7alvgbd6PPu1eotYEfiCK8Gd4QpYgv5BvJPD7PAlmHlumQK1
-	 mqQwUl48dWc3V7JI/nf3o3gsok9aQYKboa+KoyP/6sV2nvhPAkhSXR6cI4B/Hrp728jSr
-	 Otr5IXbvI6x+oqnqfDZJDF54PfB8Na8EyC+trua6ZRYYl/6ugSueAKH2wagUQeLjc0o01
-	 D2DCrqtatiydHY8ku68L72e9ARwrbBuCcG1wbqXcIK4+GojsCdzGT4dRXlqBv09HnuA==
+	bh=1L7YPTowawjPjkmUAbxjbd0cAo5GRJW7ddP2hy31qP8=;
+	b=UZXYev5z5SBtjnAB7MYEaZobHmoR2btvlERMse2Qs/ziXLjsQGPcnj/f7aWHg5mflCv3
+	 8h0P0laQ3duhvFuLIa/6oo+gD9PkB9DAZJ6b0imjXU+3sCfWR8ycNIrO18tHlmuAuhB6j
+	 PCdIEVoml0cDgbPMt/0b1nIJ4D+Pkb9qarbJ78GbLdWkHHM/itw1w9rNc5LKU0VjJPcpb
+	 F663dLk1wxLL82gqY74mDrvzwxSVGBJDUuvmiKiz6HVoord7nDLs9T6OxZ8iHjENf1Uko
+	 kfTQ8hkgU7guyXntNsTQIG9TBA5il0YrqWo3Z9BfDA8zNHKuezUaOAWSVKYWtUttO9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="THj95O2/";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dpDWNTG+;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lEzb2Raq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d8I5mROq;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DC8606A33E
-	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3DC8606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC452606A322
+	for <linux-kernel@vger.kernel.org>; Fri,  4 Dec 2026 06:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC452606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THj95O2/;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dpDWNTG+
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lEzb2Raq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d8I5mROq
 Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GVWx2075988
-	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 06:22:34 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Hrrp2078313
+	for <linux-kernel@vger.kernel.org>; Fri, 4 Dec 2026 06:22:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	rKdRc+1r0PCJm3nGXZGvRsl6OeGs3aANbPDVr4jqDQg=; b=THj95O2/wdfsXIGT
-	zvGEl+aVFtvsxptxivFuudvAR2SdDFVfkA0d+AYpZKUUD0iUvhrvR1b1cBtcdLZU
-	Tp/50as5wNnwW0CmrWSID2fdPTLlQS8bW89tMdoEM9T9VPyh3BiuzHpAo3txm9Nv
-	T8K0hD4dPq9qUemfxQPgmdIsUzWl5E4bKJb8SQ4J/NOg9jA2AOwUBERFr7b6Ymkq
-	cKo/ectFsWuQhaHQ6OGx09EmbC0sues9sNqQZCwqwMkgHEAoPS4LkgWNtR7aekOe
-	bHO19PGtRykiDv5773HBH+3eIMACiCXEOLIp9BJ4KnxuzAnfCj3MwDJFeI+nZ6Ll
-	KGgVTQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qg71m-1
+	1L7YPTowawjPjkmUAbxjbd0cAo5GRJW7ddP2hy31qP8=; b=lEzb2Raq5FeYCs2f
+	Xi5nkv96aogfni6Z0o/fUvlC0McghXCNJ1518KILAbNVitSyl2LnTXi1nfEoZ4aj
+	apRqqLEh0+24oE2Y+3SMOkyu2v5/Loxos2H3Z1/wxpxz2yka4Uytwd1+uqZbRKcq
+	2YruQJm/I/yt38Yb/77Cay9hBzulf0izSTlQC6NfKCppOQtcS6DuxU77GlWTV9yr
+	iQFTOR9m9dW5YBOkFARxT5sCmZTMYFLPdWtCf4Ia7alToxqakpw/WH8J5eWKEoZ3
+	qIbvttIaMDNS5PASXn6bM+uMJAZOUKveW7UxaQrJ3N9gW/AM/8LPsMx+0OJFmKvR
+	s7ACUA==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qg71s-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:22:34 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a59717b0c0so415370b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:22:34 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 04 Dec 2026 06:22:37 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a0522cdaf3so478538b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 22:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796365354; x=1796970154; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796365357; x=1796970157; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rKdRc+1r0PCJm3nGXZGvRsl6OeGs3aANbPDVr4jqDQg=;
-        b=dpDWNTG+WRfH5iLTSw+m78OevCI+LvElHkJDwNPGOLMJgxwhMKLSe/B7ojAr7esPu5
-         +M+LHgClEX21oh4L3/Smcrq9j+RgWKuZM6P9XJq6FmCeiJp9M6U887RfOcID5WpyqDlu
-         +SzQyp0q+1/fwfHWo/AXzyyAs3lQhlA+DZC7UrgcA5TyIPeDtPIxtoCkSu0iVvyQwd9F
-         YbRGKGpW7SKFkd8JN8eCrOH9lRgjBnYaRZt5FvM8tB2M4Kfmi7QBeggsavVas9kav08g
-         iXywUXhaFSbvDeuXGBCVfrS02Je1iC0u20DVOyKGk1ERn7e8KYoKBB3ALc/KYR+uL9U8
-         YIaw==
+        bh=1L7YPTowawjPjkmUAbxjbd0cAo5GRJW7ddP2hy31qP8=;
+        b=d8I5mROqKEOc25cnKi9yxrZPp2gNaDCyOvNghNCcrxQmLRLvG5jWLxufMB3O0kqVQz
+         NY0Nn8BFQTbPxqgyMXqvuJDh00YAVXa8jcDfgkCjCct8lLRTlydub40zGO33DEfJXjuZ
+         ACjZMECzL+6lt1ok9l/lAl+Rtd+p2IwwtjN0+B7K/vPMPUPmsm8H/aCCa1utDluA9PNw
+         7PW7bWs/cTqc5a/G/xtDXcdrSt0k8TvCePGNkhHOYF/IcaMY1DhPDGP1FU5sKleibtCU
+         2QLkeLqJQlsLhAjqejUzoE1pxfEfVh0HQ2UVHkwjjrUVstaBRGmDEZ3y+J/pRN3aCpqP
+         xRrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365354; x=1796970154;
+        d=1e100.net; s=20260707; t=1796365357; x=1796970157;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rKdRc+1r0PCJm3nGXZGvRsl6OeGs3aANbPDVr4jqDQg=;
-        b=GiK6mKrZ4n3K3d2KAF3zXlRd1+8EPQcDQSCy96LWKDmuP8KIjWBMDw7QtcfiXdyNb6
-         jHXN4ntux4A8KctdvJ5HLc8dRJdKJwX32ucnceeMsbHn8T/TJ9wKgIPz5ZLkK1TFpbO3
-         ksijYE4Fzz1FqLtbaki/040kgoeQ6Oo339n+xMecWTEyb7OCMdIc9XVuVVvLXG697o49
-         9s680kubeo2ge7BnpCxytSesLXLCrWYZvHLMJs0hBI7BnKleFSX9vnOVmqbZ/H3e23nL
-         7EOUd+Mnrr1760Uiy+eyJ5VyDCdGj3mNRpPOnWFSPfnHyoQILyZQPawRG/T5/cAcVKQR
-         XhjA==
-X-Forwarded-Encrypted: i=1; AL+hErFVy+jwVT6r9yVeeG4bsC0id132gtVevnqyEg6yYUhFYpQtKNxzyAYhL9PWEVmpKPQOt2G4oI6+ty2bJkw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wPQHZwPJSZJJkRTuLG8kRWzf5rP6cTVEa5H8f8oIBt9bVNUml
-	QztepZXVPhjECVEfUmkOFfDwT5IhfoJWtL7EYUwSNr8Z0YqH06I9BX02Z5shopzk4Nq7O7lcYqX
-	CVWMfzLH8vvRDLjbj/trTF0c+95h1F8P30GHDEwaUJPs+4DkTCB5nxlvbvBg74jIxeKQ=
-X-Gm-Gg: AZFdTZckEtLVQLcYU3ldhz62bW8bPTm35lmc1hVVEAdyI+2DejsIl5bgla5uXHxS3MQ
-	IYeT6CMwD0ITBFuAM45Z4KjSzd95i5DBWwK8pNddNOmu/8jzjJvovSNcmyE50d2gG+rp3A5V9y5
-	btk12upwOKomp/uAZOqCaVUasaFda0qeYOJuFUnIgrPr8OUFnGeDaErOtiFTrO3P7x6qCr1VsCe
-	3eW4R9btmGCnSsAzzNst4MIqi2dElIGVNb81LMKeeVbrEOSovBKxnL+ovSTQbVWLVu4hOZWYm4J
-	fICsqVdDKZxSobg7rv7iT6/XEj52IfDBU/YgR1++PsfY5UdIEOAM8HoITszpMUayoyxQ/lgnKEL
-	bi5nm2g4BdCeSDCOrFAlNLD6vfwrRZr7PXCsKx0RnOJ/czgWDKEi8XeWYBuKz5FAoOyMhjjP9ht
-	p2hXTYIxF/1hg705ZpZxvWbgoom6Pu/9dY
-X-Received: by 2002:a05:6a00:e15:b0:8a3:23c1:c0e3 with SMTP id d2e1a72fcca58-8de2f38d09dmr962088b3a.59.1796365353554;
-        Thu, 03 Dec 2026 22:22:33 -0800 (PST)
-X-Received: by 2002:a05:6a00:e15:b0:8a3:23c1:c0e3 with SMTP id d2e1a72fcca58-8de2f38d09dmr962068b3a.59.1796365353090;
-        Thu, 03 Dec 2026 22:22:33 -0800 (PST)
+        bh=1L7YPTowawjPjkmUAbxjbd0cAo5GRJW7ddP2hy31qP8=;
+        b=dEkVjP1XsbeayDzE3Vh8GcbENF6pN8bYebDY3h9Rs9Cv7gZPeoiSWJP24q36oxOpmw
+         v1TvSclWodEFFjckVpOEIPmJ0Ee0eZe9dZLndEHcA+QE/qufufxJnTQt+7qUoqnX27Cp
+         yBUD93Wk1MXVfdP9opD7nC9EhZsHBXLrAp2kVjdBklWqjv8MGYsD+33Q+1ACGriodaOV
+         cRGqAj3caDPpv3MUWXkTmZpjEjgHAmIfX/+/Yw7n4GBFE4SMSKnNhbtgqopeQIlEDTX6
+         hHdnR/NmFYKzHCXovLfiX1HyaBBbBojSzLnQnej41lvBsukkQVQdb0Gu36QTpcR1WyoV
+         ijSw==
+X-Forwarded-Encrypted: i=1; AL+hErEzNN3KQ/1/7rTjvo+R9osI6Z6B+23G3RXxXlbV23nmFUlGQ8L+YjWnArC/2zbmJ8Ko3GxECmS9tRGVFcg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91C0cT/ah/cV1cgufTfqdpH2aWyNRk1jeF/6miYYzalFeUNOrc
+	P1kC+3u/U8Bsus684FwPnyWCPxdK2XPlfz80H0DmBjVc8RQ6ebmxvZSTLnTs8SHd8b+LZFKXJip
+	ToUP+zVdDaSmNM7NTAaPrHpH21XqksKn9BxoP9wYkl/nZWzsXh5wpk9jRud9HZbW2F3c=
+X-Gm-Gg: AZFdTZc/lcMR99sp/8j9jDS4j/BeXRmxOWHu64RrDgT4KX//H+LHkG6LLIloRi918Ac
+	EhpbiOaPLxGUhlLX5ddGYDi8oT0mbnNb7oWNMTQQCIvjPjm/Vh1poennqZmczJXOpRoWsgQlzVZ
+	6+MizZePJh5vK9UH/c6o+pZWFf9K7Os4RycDCYZfu5kBvdrgBsTuL90dCnLmZDjBdyXeUFApbuM
+	lhyuVwzS+TAObLNP3zTIewmPrfHvTpUhUqukGMaVlrEL0BVB/0c2kHJkPiaeNO/Ft9eQ5hv/duY
+	pLThYsda9gQz/lPSfn5wRcVAg2rqZw47io6ZkNxdRk3OrhfJQxS5QbLVrbjmMunvrboHYCFyu3/
+	UmVZVQs/1LJHZ5PtjaJ4VWyuaW94hyTHatKQTIsy62L2NrHyL4+Gc8x8qLC21dbu1yPlUMJqZYN
+	wYqpt905bDNIOxKYWgA4/9h3I/Mh+kZykj
+X-Received: by 2002:a05:6a00:2e97:b0:8a0:7c97:52a1 with SMTP id d2e1a72fcca58-8de2e5cf6f3mr1089993b3a.48.1796365356464;
+        Thu, 03 Dec 2026 22:22:36 -0800 (PST)
+X-Received: by 2002:a05:6a00:2e97:b0:8a0:7c97:52a1 with SMTP id d2e1a72fcca58-8de2e5cf6f3mr1089970b3a.48.1796365355902;
+        Thu, 03 Dec 2026 22:22:35 -0800 (PST)
 Received: from alfred-sh01-lnx.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1397d865sm806197b3a.56.2026.12.03.22.22.30
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1397d865sm806197b3a.56.2026.12.03.22.22.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:22:32 -0800 (PST)
+        Thu, 03 Dec 2026 22:22:35 -0800 (PST)
 From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 14:22:25 +0800
-Subject: [PATCH v5 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
- Ethernet MAC layout
+Date: Fri, 04 Dec 2026 14:22:26 +0800
+Subject: [PATCH v5 2/5] nvmem: layouts: add Qualcomm eFuse Ethernet MAC
+ address layout driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,8 +118,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-nvmem-byte-mask-for-split-macaddr-v5-1-13c12a99383f@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-nvmem-byte-mask-for-split-macaddr-v5-2-13c12a99383f@oss.qualcomm.com>
 References: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
 In-Reply-To: <20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -129,32 +129,32 @@ To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796365347; l=4319;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796365347; l=8543;
  i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
- bh=TX/NJnCxNC5w9WFbIWMfwtQySG4Tq5scyXVd03S7K4A=;
- b=jJHaOacrHoxs/DWNvJMEX7e8MyiR9ERuSGnZ1aJrmTtw7c2OcVyF6yjbv9eRb/RMTpHjQEbfq
- sC5xCVw9QvxBOTuc4fXgPwekUOrOj+zJKlHeg/6gcuC49Uo6pFmBc+D
+ bh=Y4jrHFshy5XRXDZ20J4rvKCbcILpx91keizEbtERYn8=;
+ b=9hnOP0Z982ef0rKlLnq0E389sY8s7KshnTJzcVKJzDdtHFaKbg15DVB4M8xuKcZGFCk3OGyG6
+ doLRZNxmahnDblmbBsRD1B3CV5HaPMji46gBQgqc8vGnvqiyFUGVT23
 X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
  pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
-X-Authority-Analysis: v=2.4 cv=Cpsq4X4D c=1 sm=1 tr=0 ts=6b125c2a cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Authority-Analysis: v=2.4 cv=Cpsq4X4D c=1 sm=1 tr=0 ts=6b125c2d cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=MMB8tABw5GYY5NK98d4A:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX7qsKKYQnv0Z/
- 8Jq1n931jHSc+ah9ScNmMTsxQWHymonD2+y81jTYO0wQZ+kFEIJqjs8VnSfNrHXgGUVFv32SleF
- xUVCQoqEZL5lKKNH1g4m6OP8xa3CFAE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX7Z2CgM9HT9Lq
- S0+4dDajKCeFlWb+RQ1NVZfTF5qIBaFrIA3+m8qJ9B3WByIB6Kurvr5j9kI8YrWl3h60NTfYwzb
- IVKfploBdiczkB5RMA7Q7KwedmoLkZ2b31xssMVbAKwMy1ariUyU+9ZNeGA4yG0AOxuR75x7Rxm
- 3c6qX7FnHuwRDfbUBQh/6wXFVW+6VnJwrtavtKZChLlcWrNDmjxrs3z7KK3o+15HJLDxF6NsFiI
- mMEcK5oqv1BI9WOz6hAnDUEt6MuMSU15tTePfxUpaE/CE4AM055SY4zpxuQ0BeILrloL4HdmwN3
- EGb7sBL/uPna3kua2oCQzRBa1btjB9LSz5A8pcQR+J2injExMdejkQvrzotxmLLih3Ju8OwjVX5
- l+emKucF1ZzuJ9vnqUJiobdo4vdJunmZRHTn8zZvbg5BYuB09hmj9M4TsfCuNEkOeLRqfpftw7V
- ll7sesyin6w2HvwyR4g==
-X-Proofpoint-GUID: GaLypriTbWX75epB3J0ZLGX9c9Ntt4Mv
-X-Proofpoint-ORIG-GUID: GaLypriTbWX75epB3J0ZLGX9c9Ntt4Mv
+ a=EUspDBNiAAAA:8 a=0WXaSwNvcwcRLOVIoC4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX97CXGq47KDXQ
+ eeSy960pACu8yN2pgZhwe0jnx35X0dHXVyOZ/NW9NvI5QXhEqrxud3/Ys/E+HTEKYoz0iP+v5wf
+ Ke3FG+T9FkqZFZnShPMUckUi2o30kEk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAyNSBTYWx0ZWRfX6054bW6Buu2s
+ I7QI40Q0TDJuPH4o6xJYBemGBkSYbe2J7NB7suJ3gcAr2dCl9vSAl/SZoH8oASB/PIJjQG4E4L1
+ CUQ2n9lAM1nUqhUSCjtuAfkf8+VaL4Vmm66Z5YuJKD/xISmVrnX3Y/pGBvMHJri3XQXiPjwF+Gq
+ PlBPNWacfiDiCSxhoHYQ0eZzzA+w5+Gja+FLYe2T3f8MDKjDYuFHE79M/VFvgxSwT7cfTQRN2z/
+ bIr8bsxL/alRltJEIxfJ6CG6wheTrUlPjtm061W36iQ1frZcvL4b0rte34zXbNAr1LPmyBw6E3r
+ ns5j4LVK9aU0pkxOkgc0hyIZgdvf+Z3J1AkU+H8Kvb7TVY5/+LN72IPdjAtW6v+SnCLNtupUtMB
+ IilleCy8xbDaOGmGneahLmy5wQT+UqITVnNqXvi9VICF/iRXYjN3kDmhOIFInROnwMFyDiZcERC
+ TQ8BfbEa2/GVkwfxvsw==
+X-Proofpoint-GUID: 4eUJCm25XbnS_d2JfKBIOsV5EzZ19lO9
+X-Proofpoint-ORIG-GUID: 4eUJCm25XbnS_d2JfKBIOsV5EzZ19lO9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
@@ -164,130 +164,268 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040025
 
-Add a device tree binding for the Qualcomm eFuse Ethernet MAC address
-NVMEM layout driver. The layout handles cells whose bytes in the QFPROM
-may not be contiguous.
+Add an NVMEM layout driver for reading Ethernet MAC addresses from
+Qualcomm eFuse (QFPROM). The driver supports two cell layouts:
 
-Each cell node specifies the physical eFuse offset and size via reg.
-An optional byte-mask property selects which physical bytes contribute
-to the 6-byte output MAC address; selected bytes are compacted in
-ascending bit-index order. Without byte-mask the cell is read as a
-plain contiguous 6-byte block.
+- Contiguous: six consecutive eFuse bytes form the MAC directly.
+- Non-contiguous: a byte-mask device tree property selects which
+  physical bytes within the eFuse span contribute to the output MAC.
+  Bit i set means byte i is included; selected bytes are compacted
+  in ascending bit-index order into a 6-byte output.
 
-Also add qcom,nord-qfprom to the QFPROM compatible list; this SoC uses
-the layout and its compatible is referenced in the binding example.
+QFPROM hardware requires 4-byte word-aligned reads. For non-contiguous
+cells the actual read length is ALIGN(fls(byte_mask), 4); for
+contiguous cells it is ALIGN(ETH_ALEN, 4). Both paths are validated
+against the eFuse device size at layout probe time to prevent
+out-of-bounds hardware accesses.
 
 Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 ---
- .../bindings/nvmem/layouts/qcom,efuse-eth-mac.yaml | 87 ++++++++++++++++++++++
- .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |  1 +
- 2 files changed, 88 insertions(+)
+ drivers/nvmem/layouts/Kconfig        |  11 ++
+ drivers/nvmem/layouts/Makefile       |   1 +
+ drivers/nvmem/layouts/qcom-eth-mac.c | 203 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 215 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-eth-mac.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-eth-mac.yaml
+diff --git a/drivers/nvmem/layouts/Kconfig b/drivers/nvmem/layouts/Kconfig
+index 5e586dfebe47..d60bce199b8e 100644
+--- a/drivers/nvmem/layouts/Kconfig
++++ b/drivers/nvmem/layouts/Kconfig
+@@ -37,6 +37,17 @@ config NVMEM_LAYOUT_U_BOOT_ENV
+ 
+ 	  If unsure, say N.
+ 
++config NVMEM_LAYOUT_QCOM_ETH_MAC
++	tristate "Qualcomm Ethernet MAC address layout"
++	depends on OF
++	help
++	  Reads Ethernet MAC addresses from Qualcomm eFuse (QFPROM).
++	  Supports cells with non-contiguous byte layouts via an optional
++	  byte-mask property that selects and compacts physical eFuse bytes
++	  into the 6-byte output MAC address.
++
++	  Say Y if your Qualcomm SoC stores Ethernet MAC addresses in eFuse.
++
+ endmenu
+ 
+ endif
+diff --git a/drivers/nvmem/layouts/Makefile b/drivers/nvmem/layouts/Makefile
+index dd6c6c70b1a9..127a4aae420d 100644
+--- a/drivers/nvmem/layouts/Makefile
++++ b/drivers/nvmem/layouts/Makefile
+@@ -7,3 +7,4 @@ obj-$(CONFIG_NVMEM_LAYOUTS) += fixed-layout.o
+ obj-$(CONFIG_NVMEM_LAYOUT_SL28_VPD) += sl28vpd.o
+ obj-$(CONFIG_NVMEM_LAYOUT_ONIE_TLV) += onie-tlv.o
+ obj-$(CONFIG_NVMEM_LAYOUT_U_BOOT_ENV) += u-boot-env.o
++obj-$(CONFIG_NVMEM_LAYOUT_QCOM_ETH_MAC) += qcom-eth-mac.o
+diff --git a/drivers/nvmem/layouts/qcom-eth-mac.c b/drivers/nvmem/layouts/qcom-eth-mac.c
 new file mode 100644
-index 000000000000..545aeb1741ce
+index 000000000000..990b096a0a5f
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-eth-mac.yaml
-@@ -0,0 +1,87 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/nvmem/layouts/qcom,efuse-eth-mac.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/nvmem/layouts/qcom-eth-mac.c
+@@ -0,0 +1,203 @@
++// SPDX-License-Identifier: GPL-2.0-only
++// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++/*
++ * Qualcomm Ethernet MAC address nvmem layout driver
++ *
++ * Each cell node carries an optional "byte-mask" — a bitmask where bit i
++ * means physical byte i in the eFuse span contributes to the output MAC.
++ * Valid bytes are compacted in ascending bit-index order into output
++ * positions 0..hweight(byte-mask)-1; remaining output bytes are zeroed.
++ * Without "byte-mask" the cell is read as a plain contiguous ETH_ALEN block.
++ *
++ * Example (SA8797P eth1 — physical bytes 0-4,6 are the MAC, byte 5 belongs
++ * to eth0 and must be skipped):
++ *   reg       = <0x0 0x7>;   // physical span: bytes 0-6
++ *   byte-mask = <0x5f>;      // bits 0,1,2,3,4,6 → output[0..5]
++ *
++ * QFPROM reads are 4-byte word-aligned; raw_len is rounded up accordingly.
++ */
++#include <linux/bitops.h>
++#include <linux/etherdevice.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/nvmem-consumer.h>
++#include <linux/nvmem-provider.h>
++#include <linux/of.h>
++#include <linux/slab.h>
 +
-+title: Qualcomm Ethernet MAC address NVMEM layout
++/* QFPROM register reads are 4-byte word aligned */
++#define QCOM_QFPROM_WORD_SIZE    4U
 +
-+maintainers:
-+  - Hongmei Xu <hongmei.xu@oss.qualcomm.com>
++struct qcom_eth_mac_priv {
++	u32 byte_mask;
++	u32 raw_len;
++	struct device *dev;
++};
 +
-+description:
-+  Layout for reading Ethernet MAC addresses from Qualcomm eFuse (QFPROM).
-+  Each cell node declares the physical eFuse offset via reg. An optional
-+  byte-mask property selects which physical bytes contribute to the 6-byte
-+  output MAC; selected bytes are compacted in ascending bit-index order and
-+  unset positions are zero-filled. Without byte-mask the cell is read as a
-+  plain contiguous 6-byte block.
++static int qcom_eth_mac_post_process(void *priv, const char *id, int index,
++				     unsigned int offset, void *buf, size_t bytes)
++{
++	struct qcom_eth_mac_priv *p = priv;
++	u8 *out = buf;
++	u32 out_idx = 0;
++	u8 *raw;
++	u32 i;
 +
-+select: false
++	raw = kmemdup(buf, p->raw_len, GFP_KERNEL);
++	if (!raw)
++		return -ENOMEM;
 +
-+properties:
-+  compatible:
-+    const: qcom,efuse-eth-mac
++	memset(out, 0, bytes);
 +
-+  "#address-cells":
-+    const: 1
++	for (i = 0; i < p->raw_len && out_idx < bytes; i++) {
++		if (p->byte_mask & BIT(i))
++			out[out_idx++] = raw[i];
++	}
 +
-+  "#size-cells":
-+    const: 1
++	kfree(raw);
++	dev_dbg(p->dev, "post_process %s: mask=0x%02x out=%pM\n",
++		id, p->byte_mask, out);
++	return 0;
++}
 +
-+patternProperties:
-+  "^eth[0-9]+-mac@[0-9a-f]+$":
-+    type: object
-+    description: Ethernet MAC address cell
++static int qcom_eth_mac_add_cells(struct nvmem_layout *layout)
++{
++	struct nvmem_device *nvmem = layout->nvmem;
++	struct device *dev = &layout->dev;
++	struct device_node *layout_node;
++	struct device_node *child;
++	int ret = 0;
 +
-+    properties:
-+      reg:
-+        maxItems: 1
-+        description:
-+          Physical span within the NVMEM device as <offset size>. The
-+          driver uses byte-mask to determine the actual read length;
-+          size is informational and conventionally set to the physical
-+          span of the MAC bytes in the eFuse.
++	layout_node = of_nvmem_layout_get_container(nvmem);
++	if (!layout_node) {
++		dev_err(dev, "add_cells: no nvmem-layout container node\n");
++		return -ENOENT;
++	}
 +
-+      byte-mask:
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        description:
-+          Bitmask where bit i means physical byte i in the eFuse span
-+          contributes to the output MAC address. Valid bytes are compacted
-+          in ascending bit-index order; output positions beyond
-+          hweight(byte-mask) are zero-filled. The number of set bits must
-+          not exceed ETH_ALEN (6). Absent when all 6 bytes are contiguous.
++	for_each_child_of_node(layout_node, child) {
++		struct nvmem_cell_info info = {};
++		u32 reg[2];
++		u32 byte_mask = 0;
 +
-+    required:
-+      - reg
++		if (of_property_read_u32_array(child, "reg", reg, 2)) {
++			dev_err(dev, "missing reg in %pOF\n", child);
++			ret = -EINVAL;
++			goto out;
++		}
 +
-+    additionalProperties: false
++		info.name   = child->name;
++		info.offset = reg[0];
++		info.bytes  = ETH_ALEN;
++		info.np     = of_node_get(child);
 +
-+required:
-+  - compatible
++		of_property_read_u32(child, "byte-mask", &byte_mask);
 +
-+additionalProperties: false
++		if (byte_mask) {
++			struct qcom_eth_mac_priv *priv;
++			u32 raw_len;
 +
-+examples:
-+  - |
-+    efuse: efuse@360d4320 {
-+        compatible = "qcom,nord-qfprom", "qcom,qfprom";
-+        reg = <0x0 0x360d4320 0x0 0x8>;
++			if (hweight32(byte_mask) > ETH_ALEN) {
++				dev_err(dev, "%pOF: byte-mask 0x%x has more than %d bits set\n",
++					child, byte_mask, ETH_ALEN);
++				of_node_put(info.np);
++				ret = -EINVAL;
++				goto out;
++			}
 +
-+        nvmem-layout {
-+            compatible = "qcom,efuse-eth-mac";
-+            #address-cells = <1>;
-+            #size-cells = <1>;
++			raw_len = ALIGN((u32)fls(byte_mask), QCOM_QFPROM_WORD_SIZE);
 +
-+            eth0_mac: eth0-mac@0 {
-+                reg = <0x0 0x6>;
-+            };
++			dev_dbg(dev, "%pOF: byte_mask=0x%x hweight=%d raw_len=%u\n",
++				 child, byte_mask, hweight32(byte_mask), raw_len);
 +
-+            eth1_mac: eth1-mac@0 {
-+                reg = <0x0 0x7>;
-+                byte-mask = <0x5f>;
-+            };
-+        };
-+    };
++			if (info.offset + raw_len > nvmem_dev_size(nvmem)) {
++				dev_err(dev, "%pOF: offset %u + raw_len %u exceeds device size %zu\n",
++					child, info.offset, raw_len,
++					nvmem_dev_size(nvmem));
++				of_node_put(info.np);
++				ret = -EINVAL;
++				goto out;
++			}
 +
-+...
-diff --git a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
-index 566304ed4c78..d7f48d4ed1ba 100644
---- a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
-+++ b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
-@@ -42,6 +42,7 @@ properties:
-           - qcom,msm8976-qfprom
-           - qcom,msm8996-qfprom
-           - qcom,msm8998-qfprom
-+          - qcom,nord-qfprom
-           - qcom,qcm2290-qfprom
-           - qcom,qcs404-qfprom
-           - qcom,qcs615-qfprom
++			priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++			if (!priv) {
++				of_node_put(info.np);
++				ret = -ENOMEM;
++				goto out;
++			}
++
++			priv->byte_mask        = byte_mask;
++			priv->raw_len          = raw_len;
++			priv->dev              = dev;
++			info.raw_len           = raw_len;
++			info.read_post_process = qcom_eth_mac_post_process;
++			info.priv              = priv;
++		} else {
++			/* contiguous cell: word-align the read to avoid read overlap */
++			info.raw_len = ALIGN(ETH_ALEN, QCOM_QFPROM_WORD_SIZE);
++
++			if (info.offset + info.raw_len > nvmem_dev_size(nvmem)) {
++				dev_err(dev, "%pOF: offset %u + %zu exceeds device size %zu\n",
++					child, info.offset, info.raw_len,
++					nvmem_dev_size(nvmem));
++				of_node_put(info.np);
++				ret = -EINVAL;
++				goto out;
++			}
++		}
++
++		ret = nvmem_add_one_cell(nvmem, &info);
++		if (ret) {
++			of_node_put(info.np);
++			dev_err(dev, "failed to add cell %s: %d\n", info.name, ret);
++			goto out;
++		}
++
++		dev_dbg(dev, "%pOF: added cell '%s' offset=%u bytes=%u raw_len=%zu\n",
++			 child, info.name, info.offset, info.bytes, info.raw_len);
++
++		/*
++		 * Mark the cell fwnode as not-a-device so fw_devlink stops
++		 * blocking ethernet on this supplier link.  Must be called
++		 * after nvmem_add_one_cell() so the fwnode exists.
++		 * fw_devlink_refresh_fwnode() cannot be used here because the
++		 * efuse device is still in probe and not yet DL_DEV_DRIVER_BOUND.
++		 */
++		fw_devlink_purge_absent_suppliers(of_fwnode_handle(child));
++	}
++
++out:
++	of_node_put(child);
++	of_node_put(layout_node);
++	return ret;
++}
++
++static int qcom_eth_mac_probe(struct nvmem_layout *layout)
++{
++	layout->add_cells = qcom_eth_mac_add_cells;
++
++	return nvmem_layout_register(layout);
++}
++
++static void qcom_eth_mac_remove(struct nvmem_layout *layout)
++{
++	nvmem_layout_unregister(layout);
++}
++
++static const struct of_device_id qcom_eth_mac_of_match[] = {
++	{ .compatible = "qcom,efuse-eth-mac" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, qcom_eth_mac_of_match);
++
++static struct nvmem_layout_driver qcom_eth_mac_layout = {
++	.driver = {
++		.name           = "qcom-eth-mac-layout",
++		.of_match_table = qcom_eth_mac_of_match,
++	},
++	.probe  = qcom_eth_mac_probe,
++	.remove = qcom_eth_mac_remove,
++};
++module_nvmem_layout_driver(qcom_eth_mac_layout);
++
++MODULE_DESCRIPTION("Qualcomm Ethernet MAC nvmem layout driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.34.1
