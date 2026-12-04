@@ -1,110 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393585;
-	b=EGnSX4LE5wa65K6NyFotgnUiBQBzyxDkg4/+UKfTxYYv0No/FuqsW+X9vUxyRRDe4Ing
-	 cVGOX0lhTlrua8aI0KS0jt8Lsojjun09Lve60Bv8ePXwY1Da15z9iEdaRP4Z3LHmpRBy3
-	 X3uS8yWV4KDdV0GO90dpsAyZzy2LefX36DzAR7popXVbp0FD7sDRPVb43pr+DpfoaH8ET
-	 vdPhIgG0ejv1hUnUbwmTL9hxagK7iKa77qG3fu9deV5Yweav5ypoyVhe8S1DN5vaJN7we
-	 3XZREEQdPg1tPMGYK3tuERU8a3w6fZVwgubER8nsFNBNRY2pdz1VzJL4Nz4/w2hkKDw==
+	t=1796393643;
+	b=nWhl7PmIT+OWYYPTHH59Gtjiku85/pDOrvJpJOYXowUbI61qr8eOVRYce9gsXhHJP7Ky
+	 dp8eY2dGfW8qiPbFN4n/bmTQEV/v2IqNVzKJsxC7PbBcgUPGwFbicvxtq6+Hw/WxE/tu7
+	 AeSK8VVWDSsVJO50e3rghrSzcYf6qqaPyrNJEQBIPSoSqhSzKuUvJ4JHQKlZ9S+qvpg+Q
+	 FqvlnCXwtt+fTEdfcmJ7p92w+kAuPqmWzt467QxPTELSJBLeooh+ryKBY8WQm1hH4nnXe
+	 WrxIUuDMn40QxCKyOqj+2tXeEShX+RMNNmrpByKjBbUAXHnGBCgjN5pjCZyLrdX3u7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393585;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
-	b=qZlFpypcDYLkigg6WjRHCXFenN+vT0XLYWonQIGO246whkL0SoE/9OCutYSEiDjuaSqJ
-	 4iUuUJOOXFWbTRzKlZEgbloD446f3qIaaRZRz3lWqup/KBtzuJtWMGIf9v+8Dk+wIfYy7
-	 kUSNc1lbWihLkL2MFgafRHybmkIFIa7wiWjsfFtbliDLp3t/AOwIoYBEO+gRYkEtzZebj
-	 992kYMtFNr9FQ/37ZNi5QmjWSVIUaN3EInlG4SWmSZKWcMhhqUzHhbnqoxBIsuZQkYtkq
-	 QnUGrxxuSnPh15MOpdNnGwBSmIuYDfDTWKX9b3H8aJ3IcddVPjtk7ZfhAUK32tDg1gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393643;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	b=gU9heWj043Ws7JeUDE75R3xki6H/VWgsa5ARrgmdJtv/AMkrPVpXCTHUJqc8rx0bAMsF
+	 45saGZ8jbVoldS+djq1J9vNrGjN78C/YwTZ4s1Tq5BRqWc0EHV71Q8U6vDfulfmpO+giK
+	 buyM/auvWEG1uVQOuogrX27/cqLb1hJTqFy/5Rd+gcQS2mPd25esW74QURegJH8t8brBo
+	 5B+860ZClIByCk+SbdqBeWjLPus9IXfogXFtXxhSMhp49sl2P8M+g3+YKNvEa2+VkuvHi
+	 QpL8NhyUSDT3lBwqHnynHZTXYQSwCDrzUQA5QbGT+w95bCvnl0TJe8sgFVhRlOBpjoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AAE606A32C;
-	Fri,  4 Dec 2026 14:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56AAE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CE606A322;
+	Fri,  4 Dec 2026 14:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796393586; x=1827929586;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
-  b=mKV12Hqh9faPCUWDngj/zAwKldmw14Jln08GLfAHoSWCjl9Kiwwaoc3h
-   DebLgpGP68RddI24BAx81ySvJb04kyN1eruEavtEcnAf15WT5GBSlIh5F
-   RHJw2+MTzQRKmRCJn2uYK3lqzdFz4PViGay8EsELp6tRsYvcrKbs52h80
-   GGQH3xNqzgwEBhFk8b11EtntZqAGPkKiAQT7KcBCDTJki3aUxXdjTZp3f
-   qMjNTn61HS7d58UwdonFf80ulXhuv3aUKGUMg3d86NixXoGzgyqg4yPhp
-   2G9+Qsj0GHl8NNgUXcew7cKVNfV/EcPt+t8fsKRzMQtl+3bvEmFL6I1KH
-   g==;
-X-CSE-ConnectionGUID: 93F5xHBGTGiFn7+vsxlaWQ==
-X-CSE-MsgGUID: 5dfcBGZEQSqqK36Bt1rilA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5393364"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5393364"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:13:05 -0800
-X-CSE-ConnectionGUID: 05K2PdLZT4GEB+xRSYZy8g==
-X-CSE-MsgGUID: Jnc9HB3ER0+xB/GWgTndcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15848120"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:12:53 -0800
-Date: Fri, 4 Dec 2026 16:12:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AC31F000CE;
+	Fri,  4 Dec 2026 14:13:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393643;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aGQdqoMnneN3OHBpUL8G14UryZdv8DQjniS+sqgfd5X0OYv0c6LyVlBLqujoE1AiD
+	 36AOufr+RT0EyHuMNeGajD80DZXEnuan8zmIqaHWopCthIQHvv88X3tz6CGz3HTO3Z
+	 4yfZSNB2B1ECHvsBU21Iyu+u5M5l82/zRSDLK8Ue65RsRWYoWMNERMOxEjlTeUJIAu
+	 miRs6iPsFDxE9gyirakpU45qup0X0Jr9ryBmKeiXmKBveTgp6hwhbLJJLeC+PquGTN
+	 K8v6blFGtNehAkb4/EodXhfzdjsr3gxLkbq6sL6hKxMY+lN0z6wZc/py/YokyZXR02
+	 pSBf7brdONMjQ==
+Date: Fri, 4 Dec 2026 14:13:53 +0000
+From: Will Deacon <will@kernel.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Joerg Roedel <jroedel@suse.de>,
+	Srinath Mannam <srinath.mannam@broadcom.com>,
+	Oza Pawandeep <quic_poza@quicinc.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+	devicetree@vger.kernel.org, kvm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+Message-ID: <axLKody1BAlHudmx@willie-the-truck>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,95 +83,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 
-On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
+On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+> The IOVA allocator tracks address ranges by page frame number (PFN).
+> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+> the PFN are lost.
+> A reserved region that ends at the top of the address space then gets
+> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+> bridge windows above 16TiB and the reservation after the last PCI DMA
+> window hit the same problem.
+> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+> clamp the end one PFN below the anchor. The allocator never hands out
+> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+> nothing changes there.
+
+Do you have a crash log you could include here?
+
+There is some driver code doing similar things, does that need fixing
+too? (see e.g. ipu7_get_fw_code_region()).
+
+> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> ---
+>  drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
 > 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
-
-...
-
-> +static bool force_clkm;
-> +module_param(force_clkm, bool, 0644);
-> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
-
-No, why?!
-
-...
-
->  struct macsmc_rtc {
->  	struct device *dev;
->  	struct apple_smc *smc;
->  	struct rtc_device *rtc_dev;
->  	struct nvmem_cell *rtc_offset;
-> +	uint8_t shift;
-
-No, use kernel types.
-
-> +	bool async_rtc;
->  };
-
-...
-
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>  	return res_a->res->start > res_b->res->start;
+>  }
+>  
+> +/*
+> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+> + */
+> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
 > +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
+> +	u64 lo = start >> iova_shift(iovad);
+> +	u64 hi = end >> iova_shift(iovad);
 > +
-> +	for (i = 0; i < 4; i++) {
-> +		for (j = 0; j < 40; j++) {
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
-> +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
-> +	}
-> +
-> +	return -EIO;
+> +	if (lo < ULONG_MAX)
+> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
 > +}
 
-Really, folks, read the last a year code or so to understand why the above is
-no go (style-wise). It's your homework, you can find all of the typical issues
-in the mailing list archives.
+I appreciate that you're trying to fix an existing issue here, but the
+terminology used in the IOVA code is really confusing to me. iova_pfn()
+shifts a virtual address (the "va" in "iova" to get a pfn, which is
+completely different to how we think about this on the CPU side where
+the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+It would be good to remove iova_pfn() altogether, if we can.
 
-...
+Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+so poor old dma-iommu.c gets caught in the middle a bit here.
 
-> +MODULE_ALIAS("platform:macsmc-rtc");
+Anyway, I think what you have here is fine, I just think that we could
+probably do more.
 
-Are you sure it's a best approach?
-
-...
-
-Overall impression that you copied'n'pasted AI slop without much effort made on
-editing and understanding. Also looks like each patch requires a logical split
-to a mini-series.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Will
